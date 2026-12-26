@@ -71,7 +71,7 @@ The line from $(0, 2)$ to $(3, 0)$ has the heights $\tfrac43$ and $\tfrac23$ ove
 Each factor $X^2 \pm 2X + 2$ has the points $(0, 1)$, $(1, 1)$ and $(2, 0)$. Its line goes from $(0, 1)$ to $(2, 0)$, with the same slope as the long one. The two lines, one after the other, make the line of the product, and they meet at the whole point.
 :::
 
-This suggests an explanation. If a polynomial is a product, each factor uses up a part of the line. The parts begin and end at whole points. So if there is no whole point in between, there is no factorisation. It remains to prove it.
+This suggests an explanation. Suppose that no point lies below the line, as in these pictures. If the polynomial is a product, each factor uses up a part of the line, and the parts begin and end at whole points. So if there is no whole point in between, there should be no factorisation into two polynomials of positive degree. It remains to prove it. If a point lies below the line, this fails: $X^2 + 3X + 2 = (X + 1)(X + 2)$ has the points $(0, 1)$, $(1, 0)$ and $(2, 0)$ for $p = 2$.
 
 ## Push a line up from below
 
@@ -116,7 +116,7 @@ Let $f = a_nX^n + \cdots + a_0$ have rational coefficients, with $n \ge 1$ and $
 
 Let the line fall by $m$ altogether, so $m = (\text{height of } a_0) - (\text{height of } a_n)$. It may also rise, then $m$ is negative. Then it falls by $s = \tfrac mn$ at each step. Over the place $k$ it has a whole height exactly if $\tfrac{mk}n$ is a whole number. So the second condition says that *$m$ and $n$ have no common divisor greater than $1$*.
 
-Now let $f = gh$, where $g$ has degree $k$ and the first and last coefficients $b_0$ and $b_k$. Use the lines of slope $s$. By the first condition the line that is pushed up touches the picture of $f$ at both ends.
+Now let $f = gh$, where $g$ has degree $k$ and the first and last coefficients $b_0$ and $b_k$. Use the lines that fall by $s$ at each step. By the first condition the line that is pushed up touches the picture of $f$ at both ends.
 
 :::pause
 Show that then the pushed line touches the picture of $g$ at both ends, too. *Hint:* $w(g)$ is at most the height of $b_0$, and the same holds for $h$. Add the two inequalities.
@@ -194,7 +194,7 @@ This works for every prime number $p$, because [$p$ divides all the numbers $\tb
 If $p$ is a prime number, $1 + X + \cdots + X^{p - 1}$ is irreducible in $\mathbb{Z}[X]$, the ring of polynomials with integer coefficients.
 :::
 
-If the number of terms is not prime, it is false: $1 + X + X^2 + X^3 = (1 + X)(1 + X^2)$. The zeros of $1 + X + \cdots + X^{p - 1}$ are the corners of a regular polygon with $p$ corners, except the corner $1$. So no polynomial of smaller positive degree with rational coefficients is $0$ at any of them.
+If the number of terms is a product $ab$ with $a, b > 1$, it is false: the sum is $(1 + X + \cdots + X^{a - 1})(1 + X^a + \cdots + X^{(b - 1)a})$. For four terms this is $(1 + X)(1 + X^2)$. The zeros of $1 + X + \cdots + X^{p - 1}$ are the $p$-th roots of $1$ except $1$ itself. Together with $1$ they divide the unit circle into $p$ equal parts. So no polynomial of smaller positive degree with rational coefficients is $0$ at any of them.
 
 :::write whole-proof proof | The first criterion, from memory
 Let $p$ be a prime number and $f = a_nX^n + \cdots + a_0$ a polynomial with integer coefficients and $n \ge 1$. Let $p$ divide $a_0, \dots, a_{n - 1}$ but not $a_n$, and let $p^2$ not divide $a_0$. Prove that $f$ is not a product of two polynomials of positive degree with integer coefficients. You may use that polynomials over the field $\mathbb{F}_p$ of remainders modulo $p$ factor in only one way.
@@ -211,7 +211,7 @@ Since $X$ is irreducible over $\mathbb{F}_p$ and factorisation is unique, modulo
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Let the constant term not be $0$. Draw over each place the exponent of $p$ in the coefficient. If no point lies below the line from the first to the last, it is made of the lines of the factors.
+- Take a polynomial of positive degree whose constant term is not $0$. Over its place, draw the exponent of $p$ in each coefficient other than $0$. If no point lies below the line from the first to the last, it is made of the lines of the factors.
 - If moreover this line meets no whole point between its ends, the polynomial is irreducible over the rational numbers.
 - A whole point on the line leaves room for a factor. It does not prove that there is one.
 - If the picture says nothing, replace $X$ by $X + 1$ or by $X$ plus another integer, and draw again.

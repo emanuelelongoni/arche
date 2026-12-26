@@ -156,7 +156,7 @@ With each step the field changes. So even if one wants to know the answer only f
 
 ::drills roots
 
-:::write whole-proof proof | A root is no power in its field, from memory
+:::write whole-proof proof | In its field the new root is no power with the same odd prime exponent, from memory
 Let $q$ be an odd prime number, $K$ a field, and let $a$ in $K$ be no $q$th power. You may use that then $X^q - a$ is irreducible, so that there is a larger field $L$ with an element $\beta$, where $\beta^q = a$ and $1, \beta, \dots, \beta^{q - 1}$ is a basis of $L$ over $K$. Prove that $\beta$ is no $q$th power in $L$.
 +++ hint
 Look at the determinant of the multiplication by an element of $L$.

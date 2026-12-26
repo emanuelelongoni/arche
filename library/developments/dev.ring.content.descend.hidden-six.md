@@ -135,11 +135,9 @@ In the same way $2X + 1 - w$ is primitive. But their product is divisible by $2$
 
 [^no]: A constant that divides $2$ and $3$ divides $1$. In a product $(aX + b)(cX + d)$ we would have $ac = 2$. Only $\pm1$ and $\pm2$ divide $2$, as we shall see. So $a$ or $c$ is $\pm1$, and $-\tfrac ba$ or $-\tfrac dc$ would be a root among our numbers. But the roots are $\tfrac12(-1 \pm w)$.
 
-This is no accident. Whenever an [irreducible][^irr] element $q$ divides a product $ab$, but neither $a$ nor $b$, look at
+This is no accident. Whenever an irreducible element $q$ divides a product $ab$, but neither $a$ nor $b$, look at
 
 $$\begin{aligned} &(qX + a)(qX + b) \\ &\quad = q^2X^2 + q(a + b)X + ab . \end{aligned}$$
-
-[^irr]: Neither $0$ nor a unit, and not a product of two elements that are both no units.
 
 Both factors are primitive, since only units divide both $q$ and $a$, or both $q$ and $b$: a divisor of $q$ is a unit or $q$ times a unit, and $q$ divides neither $a$ nor $b$. But $q$ divides the whole product. So Gauss's lemma holds only where such a $q$ does not exist.
 

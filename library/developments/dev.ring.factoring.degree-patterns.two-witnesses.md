@@ -133,8 +133,8 @@ So there is no such factorisation.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If a prime number does not divide the leading coefficient, every rational factor leaves a factor of the same degree modulo this prime.
-- Each prime allows some degrees and excludes others. A degree is possible only if every such prime allows it.
+- For every rational factor there is one of the same degree with integer coefficients. If a prime number does not divide the leading coefficient, that one leaves a factor of the same degree modulo this prime.
+- Each such prime gives a list of the degrees that it allows. Sometimes these are all degrees. A degree is possible only if it is in every one of these lists.
 - Factors modulo primes do not prove that there is a rational factor of smaller positive degree. $X^4 + 1$ is irreducible over the rational numbers and is a product of two factors of degree $2$ modulo every prime number.
 - For odd $p$ the number $p^2 - 1$ is divisible by $8$. This is why every irreducible factor of $X^4 + 1$ modulo $p$ has degree $1$ or $2$.
 :::

@@ -40,7 +40,7 @@ What does this step do to $q^2 + p^2$?
 $(q + hp)^2 + (p - hq)^2 = (1 + h^2)(q^2 + p^2)$, since the terms with $2hqp$ cancel.
 :::
 
-So the point [moves outwards in every step][^spirals], whatever $h$ is. With $h = \frac{1}{10}$ it is after a hundred turns, or $6283$ steps, more than $10^{13}$ times too far out. The implicit method, which takes both directions at the end of the step, divides by $1 + h^2$ in place of multiplying. With it the swing comes to rest.
+So a point other than $(0, 0)$ [moves outwards in every step][^spirals], whatever $h \ne 0$ is. With $h = \frac{1}{10}$ it is after a hundred turns, or $6283$ steps, more than $10^{13}$ times too far out. The implicit method, which takes both directions at the end of the step, divides by $1 + h^2$ in place of multiplying. With it the swing comes to rest.
 
 [^spirals]: ![spirals]
   The swing in three calculations: outwards, inwards, and round and round.
@@ -49,7 +49,7 @@ Now change one letter. First calculate the new speed, and then use *it* for the 
 
 $$p_1 = p - hq, \qquad q_1 = q + h\,p_1 .$$
 
-This costs nothing. It is still only of order $1$. But the points stay on a closed curve.
+This costs nothing. It is still only of order $1$. But if $h$ is less than $2$, the points stay on a closed curve.
 
 :::pause
 Some of the calculated points for $h = 1$ from $(1, 0)$ are $(0, -1)$, $(-1, -1)$, $(-1, 0)$, $(0, 1)$, $(1, 1)$. For which number $c$ does $q^2 + p^2 + c\,qp$ have the same value at all of them?
@@ -94,10 +94,10 @@ $$p_1 = p + h\,b(q), \qquad q_1 = q + h\,a(p_1)$$
 is a bijection of $\mathbb{R}^{2n}$. If $a$ and $b$ are continuously differentiable, it keeps volumes.
 :::
 
-The true motion keeps volumes too, for every law of this form. In Euler's step for the swing areas grow by the factor $1 + h^2$. So a calculation cannot stay on a closed curve: the region inside would have to become larger and yet be the same.
+For such $a$ and $b$ the true motion keeps volumes too, as long as it goes on. In Euler's step for the swing areas grow by the factor $1 + h^2$. So for $h \ne 0$ no closed curve around a region can be carried onto itself: the region inside would have to become larger and yet be the same.
 
 :::note
-*More than volume.* If the force comes from an energy, the true motion keeps something finer than volume, a sum of areas. The step made of shears [keeps this too](/atom/ana.steps.shears).
+*More than volume.* Suppose that the whole law comes from an energy, $a = \nabla K$ and $b = -\nabla U$ with twice continuously differentiable $K$ and $U$. Then the true motion keeps something finer than volume, a sum of areas. The step made of shears [keeps this too](/atom/ana.steps.shears).
 :::
 
 ## Rounding, for once without loss

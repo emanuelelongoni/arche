@@ -140,7 +140,7 @@ Try the matrix with $1$ on the diagonal and in the last column, and $-1$ below t
 
 $$\begin{pmatrix} 1 & 0 & 0 & 1 \\ -1 & 1 & 0 & 1 \\ -1 & -1 & 1 & 1 \\ -1 & -1 & -1 & 1 \end{pmatrix}$$
 
-No exchange is needed, since every column has entries of absolute value $1$ only. Now add the first row to all others. The last column becomes $1, 2, 2, 2$. Add the second row to those below: $1, 2, 4, 4$. Then $1, 2, 4, 8$. [It doubles each time][^double], and with $n$ rows the last entry is $2^{n-1}$.
+No exchange is needed: in each step before the last column, all entries of the pivot column from the pivot downwards have the absolute value $1$. Now add the first row to all others. The last column becomes $1, 2, 2, 2$. Add the second row to those below: $1, 2, 4, 4$. Then $1, 2, 4, 8$. [It doubles each time][^double], and with $n$ rows the last entry is $2^{n-1}$.
 
 [^double]: ![double]
   The last column for eight rows, after the last step. The other entries of the matrix never exceed $1$.

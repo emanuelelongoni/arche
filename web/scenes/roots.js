@@ -40,9 +40,10 @@ const spread = (x) => {
 const coefficient = (k) => ({ name: `a${"₀₁₂₃₄₅"[k]}`, at: (x) => by(sums(x)[k], (-1) ** k) });
 const W = turn(TAU / 3);
 const V = turn(-TAU / 3);
-const under = (n, of) => (x, said, last) => follow(of(x, said), n, last);
+/** A root of `of`, which is followed. What stands under it is kept, so that one can see whether a step is too large for it. */
+const under = (n, of, first = () => null) => Object.assign((x, said, last) => follow(of(x, said), n, last ?? first(x)), { of });
 const FIVE = [1, 2, 3, 4, 5].map(coefficient);
-const TWO = [{ ...coefficient(1), name: "b" }, { ...coefficient(2), name: "c" }, { name: "D", at: spread }, { name: "√D", root: true, at: (x, _, last) => follow(spread(x), 2, last ?? sub(x[0], x[1])) }];
+const TWO = [{ ...coefficient(1), name: "b" }, { ...coefficient(2), name: "c" }, { name: "D", at: spread }, { name: "√D", root: true, at: under(2, spread, (x) => sub(x[0], x[1])) }];
 const NEAR = [[-0.02, -0.06], [-0.22, -0.03]];
 const THREE = [
   { name: "D", at: spread },
@@ -152,6 +153,24 @@ const note = (o) => {
   o.past.push(o.x);
   if (o.past.length > 6400) o.past.splice(0, 1600);
 };
+/** Goes on to other places in a straight line, in steps so small that nothing under a root moves by more than half its size. False if it would become zero. */
+export const advance = (o, x, deep = 0) => {
+  const [from, said] = [o.x, o.said];
+  const under = () => o.clocks.map((c, i) => c.at.of?.(o.x, o.said, i) ?? null);
+  const old = under();
+  o.x = x;
+  o.said = say(o, said);
+  const fresh = under();
+  const small = old.every((r, i) => !r || size(sub(fresh[i], r)) <= size(r) / 2);
+  Object.assign(o, { x: from, said });
+  if (small) {
+    o.x = x;
+    note(o);
+    return true;
+  }
+  if (deep > 40) return false;
+  return advance(o, from.map((z, i) => by(add(z, x[i]), 0.5)), deep + 1) && advance(o, x, deep + 1);
+};
 /** One small step of a dance; roots stay with their colour, and `stand` says which place each one holds. */
 export const step = (o) => {
   const move = o.dance[o.done];
@@ -250,10 +269,7 @@ export default {
       let z = o.disc.from(q);
       if (size(z) > 1) z = by(z, 1 / size(z));
       const rest = o.s.x.filter((_, j) => j !== o.held);
-      for (const w of lead(o.s.x[o.held], z, rest)) {
-        o.s.x = o.s.x.map((v, j) => (j === o.held ? w : v));
-        note(o.s);
-      }
+      for (const w of lead(o.s.x[o.held], z, rest)) if (!advance(o.s, o.s.x.map((v, j) => (j === o.held ? w : v)))) break;
     });
     const end = () => {
       if (o.held === null) return;
@@ -262,10 +278,7 @@ export default {
       const rest = s.x.filter((_, j) => j !== o.held);
       const spot = s.home.findIndex((h) => size(sub(h, s.x[o.held])) < 0.14 && !rest.some((v) => size(sub(v, h)) < APART));
       const way = spot < 0 ? [] : lead(s.x[o.held], s.home[spot], rest);
-      for (const w of way) {
-        s.x = s.x.map((v, j) => (j === o.held ? w : v));
-        note(s);
-      }
+      for (const w of way) if (!advance(s, s.x.map((v, j) => (j === o.held ? w : v)))) break;
       if (spot >= 0 && size(sub(s.x[o.held], s.home[spot])) < 1e-6) s.stand[o.held] = spot;
       o.held = null;
     };
@@ -441,7 +454,7 @@ const show = (g, o, b, small) => {
   if (!used.roots) hint(g, "roots", "Drag a point", cx, cy + R * 0.06, 1, PALE, `600 ${px}px ${FACE}`);
   // What has come of it.
   if (moving) {
-    if (s.dance.length > 4) word(g, `${s.done + 1} of ${s.dance.length}`, b.x + b.w, b.y + (small ? 2 : 6), px * 0.9, PALE, "right");
+    if (s.dance.length > 4 && s.done < s.dance.length) word(g, `${s.done + 1} of ${s.dance.length}`, b.x + b.w, b.y + (small ? 2 : 6), px * 0.9, PALE, "right");
     return;
   }
   const placed = s.x.every((z) => s.home.some((h) => size(sub(h, z)) < 1e-6));

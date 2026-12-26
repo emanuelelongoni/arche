@@ -204,12 +204,19 @@ const squares = ({ g, o }, runs, m, { sides = false, shift = 0, count = Infinity
 };
 /** The name of the shape, each digit in the colour of its squares. */
 const row = ({ g, foot, narrow }, digits, tail = "", lit = null) => {
-  const size = narrow ? 23 : 34;
+  let size = narrow ? 23 : 34;
   g.font = `600 ${size}px ${FACE}`;
-  const gap = size * 0.55;
+  let gap = size * 0.55;
   const words = [...digits.map(String), ...(tail ? [tail] : [])];
   let wide = words.reduce((s, d) => s + g.measureText(d).width + gap, -gap);
-  while (wide > foot.w && words.length > 3) {
+  // Before an equation all digits have to stand, so the type becomes smaller.
+  if (tail.includes("=") && wide > foot.w) {
+    size *= foot.w / wide;
+    gap = size * 0.55;
+    g.font = `600 ${size}px ${FACE}`;
+    wide = words.reduce((s, d) => s + g.measureText(d).width + gap, -gap);
+  }
+  while (!tail.includes("=") && wide > foot.w && words.length > 3) {
     words.splice(words.length - (tail ? 2 : 1), 1);
     wide = words.reduce((s, d) => s + g.measureText(d).width + gap, -gap);
     if (!tail) words[words.length - 1] = "…";

@@ -49,7 +49,7 @@ const newtonDigits = (n) => {
 };
 /** Two places, and a small number that is not zero in powers of ten. */
 const figure = (v) => {
-  if (Math.abs(v) < 1e-9) return "0";
+  if (Math.abs(v) < 1e-9) return v ? "≈ 0" : "0";
   if (Math.abs(v) >= 0.005) return v.toFixed(2).replace("-", "−");
   const e = Math.floor(Math.log10(Math.abs(v)));
   const m = (v / 10 ** e).toFixed(1).replace("-", "−");
@@ -577,9 +577,12 @@ const plane = (pen, b) => {
   });
   const det = A[0] * A[3] - A[1] * A[2];
   if (!small) {
-    const [tx, ty] = [b.x + b.w / 2, y + r + 4];
-    word(g, `${figure(A[0])}  ${figure(A[1])}`, tx, ty - 24, 16, VIOLET);
-    word(g, `${figure(A[2])}  ${figure(A[3])}`, tx, ty - 3, 16, VIOLET);
+    const [tx, ty] = [b.x + b.w / 2, y + r + 78];
+    // Where the determinant is small, two places would give it the wrong sign.
+    const entry = (v) => (Math.abs(det) < 0.05 ? v.toFixed(4).replace("-", "−") : figure(v));
+    word(g, `${entry(A[0])}  ${entry(A[1])}`, tx, ty - 24, 16, VIOLET);
+    word(g, `${entry(A[2])}  ${entry(A[3])}`, tx, ty - 3, 16, VIOLET);
+    if (Math.abs(det) < 0.05) word(g, "rounded to four places", tx, ty + 17, 14, VIOLET);
   }
   word(g, `determinant ${figure(det)}`, b.x + b.w / 2, y + r + (small ? 14 : 30), size, RED, "center", 600);
   o.grips.push({

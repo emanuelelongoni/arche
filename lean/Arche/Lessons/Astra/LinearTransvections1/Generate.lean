@@ -227,7 +227,7 @@ private theorem lift_T (g : SL(n,F)) (h : g ∈ Subgroup.closure (allT (Fin n) F
     rw [smul_inv_smul] at ax
     exact ⟨by rw [ax.1,inv_smul_smul], ax.2.symm⟩
 
-private theorem residual (g : SL(n+1,F)) (h : ∀ x, tailLin (g • x) = tailLin x)
+private theorem residual (g : SL(n+1,F)) (h : ∀ x : Fin (n+1) → F, tailLin (g • x) = tailLin x)
     (fix : g • (Pi.single 0 1 : Fin (n+1) → F) = Pi.single 0 1) :
     g ∈ Subgroup.closure (allT (Fin (n+1)) F) := by
   let f : Module.Dual F (Fin (n+1) → F) :=
@@ -293,3 +293,54 @@ private theorem viaTail (n : ℕ) (g : SL(n+1,F)) :
         rw [mul_smul, inv_smul_eq_iff.mpr kfix.symm, af]
     have m := mul_mem (inv_mem hs) (mul_mem r hk)
     simpa [a] using m
+
+private theorem normalize (v : Fin (n+2) → F) (hv : v ≠ 0) :
+    ∃ k ∈ Subgroup.closure (elems (Fin (n+2)) F), k • v = Pi.single 0 1 := by
+  obtain ⟨k,hk,_,i,hi,hx⟩ := off v hv
+  let c := (1 - (k • v) 0) / (k • v) i
+  have clear (s : Finset (Fin (n+2))) (hn : 0 ∉ s) :
+      ∃ g ∈ Subgroup.closure (elems (Fin (n+2)) F),
+        (g • v) 0 = 1 ∧ ∀ j ∈ s, (g • v) j = 0 := by
+    induction s using Finset.induction_on with
+    | empty =>
+      refine ⟨_, mul_mem (elemMem hi.symm c) hk, ?_, by simp⟩
+      rw [mul_smul, elem_act]
+      simp [c, div_mul_cancel₀ _ hx]
+    | @insert j s hj ih =>
+      obtain ⟨g, hg, one, rest⟩ := ih (fun h => hn (Finset.mem_insert_of_mem h))
+      have h : j ≠ 0 := fun e => hn (e ▸ Finset.mem_insert_self j s)
+      refine ⟨_, mul_mem (elemMem h (-(g • v) j)) hg, ?_⟩
+      rw [mul_smul, elem_act]
+      constructor
+      · simp [one,Pi.single_eq_of_ne h.symm]
+      intro l hl
+      rcases Finset.mem_insert.mp hl with rfl|hl
+      · simp [one]
+      · simp [rest l hl, Pi.single_eq_of_ne (show l ≠ j from fun e => hj (e ▸ hl))]
+  obtain ⟨g,hg,one,rest⟩ := clear (Finset.univ.erase 0) (by simp)
+  refine ⟨g,hg,funext fun i => ?_⟩
+  by_cases h : i = 0
+  · simp [h,one]
+  · rw [rest i (by simp [h]), Pi.single_eq_of_ne h]
+
+private theorem row (a : Fin (n+1) → F) (ha : a 0 = 0) :
+    ∃ g ∈ Subgroup.closure (elems (Fin (n+1)) F), ∀ i : Fin (n+1),
+      g • (Pi.single i 1 : Fin (n+1) → F) = Pi.single i 1 + a i • Pi.single 0 (1 : F) := by
+  have build (s : Finset (Fin (n+1))) (hn : 0 ∉ s) :
+      ∃ g ∈ Subgroup.closure (elems (Fin (n+1)) F), ∀ i : Fin (n+1),
+        g • (Pi.single i 1 : Fin (n+1) → F) =
+        Pi.single i 1 + (if i ∈ s then a i else 0) • Pi.single 0 (1 : F) := by
+    induction s using Finset.induction_on with
+    | empty => exact ⟨1,one_mem _,by simp⟩
+    | @insert j s hj ih =>
+      obtain ⟨g,hg,act⟩ := ih (fun h => hn (Finset.mem_insert_of_mem h))
+      have h : j ≠ 0 := fun e => hn (e ▸ Finset.mem_insert_self j s)
+      refine ⟨_, mul_mem (elemMem h.symm (a j)) hg, ?_⟩
+      intro i
+      rw [mul_smul, act, elem_act]
+      by_cases eq : i = j
+      · subst i; simp [hj]
+      · simp [eq, Pi.single_eq_of_ne eq.symm, Pi.single_eq_of_ne h]
+  obtain ⟨g,hg,act⟩ := build (Finset.univ.erase 0) (by simp)
+  refine ⟨g,hg,fun i => ?_⟩
+  by_cases h : i = 0 <;> simp [act, h, ha]

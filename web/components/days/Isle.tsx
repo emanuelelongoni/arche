@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { scaleFor, TURN } from "../../lib/days/isle";
 import { Stage, type PostProps } from "./Stage";
 
-// The copy is smaller by this factor and turned by this angle.
-const SCALE = 0.42;
-const TURN = -0.42;
-const COS = SCALE * Math.cos(TURN);
-const SIN = SCALE * Math.sin(TURN);
 /** Smooth hills: where, how wide, how high. */
 const HILLS = [[0.3, 0.4, 0.22, 1], [0.56, 0.62, 0.25, 1.05], [0.74, 0.34, 0.17, 0.95], [0.45, 0.26, 0.12, 0.5], [0.86, 0.66, 0.13, 0.6], [0.18, 0.72, 0.12, 0.55], [0.62, 0.2, 0.1, 0.35], [0.36, 0.78, 0.1, 0.4]];
 const TINTS = [[205, 224, 222], [221, 234, 230], [238, 241, 222], [221, 231, 205], [196, 214, 172], [160, 187, 136], [122, 155, 102], [84, 119, 72], [58, 88, 50]];
@@ -71,6 +67,9 @@ function lay(canvas: HTMLCanvasElement) {
   let at = canvas.clientWidth > 820 ? [0.68, 0.46] : [0.5, 0.5];
   const draw = () => {
     // The copy stays on the map.
+    const scale = scaleFor(W, H);
+    const COS = scale * Math.cos(TURN);
+    const SIN = scale * Math.sin(TURN);
     const hx = (W * Math.abs(COS) + H * Math.abs(SIN)) / 2 + 4;
     const hy = (W * Math.abs(SIN) + H * Math.abs(COS)) / 2 + 4;
     const X = Math.min(W - hx, Math.max(hx, at[0] * W));
@@ -86,8 +85,8 @@ function lay(canvas: HTMLCanvasElement) {
       m = m.multiply(once);
       g.setTransform(m);
       g.shadowColor = "rgba(21,36,27,.35)";
-      g.shadowBlur = 22 * D * SCALE ** i;
-      g.shadowOffsetY = 8 * D * SCALE ** i;
+      g.shadowBlur = 22 * D * scale ** i;
+      g.shadowOffsetY = 8 * D * scale ** i;
       g.drawImage(map, 0, 0);
       g.shadowColor = "transparent";
     }

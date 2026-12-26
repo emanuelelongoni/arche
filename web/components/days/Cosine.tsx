@@ -19,7 +19,7 @@ export function Cosine() {
     <figure className="cosine">
       <div className="cosine__keys">
         <label>
-          Any number{" "}
+          A number{" "}
           <input
             inputMode="decimal"
             value={typed}
@@ -44,7 +44,7 @@ export function Cosine() {
           </li>
         ))}
       </ol>
-      <figcaption>The key “cos” of a calculator, with angles in radians. What it means does not matter here. Begin with your year of birth, or with anything else.</figcaption>
+      <figcaption>The key “cos” of a calculator, with angles in radians. What it means does not matter here. Begin with your year of birth, or with any other number that has at most nine digits before the point.</figcaption>
     </figure>
   );
 }

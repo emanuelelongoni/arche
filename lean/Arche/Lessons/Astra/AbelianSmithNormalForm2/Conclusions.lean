@@ -17,7 +17,7 @@ lemma compare {F : Type*} [AddCommGroup F] {n k : ℕ} (H : AddSubgroup F)
   obtain ⟨f⟩ := quotient a
   obtain ⟨g⟩ := quotient b
   let i : Model (n-k) d ≃+ Model (n-k) e :=
-    ((AddEquiv.prodComm _ _).trans f.symm).trans (g.trans (AddEquiv.prodComm _ _))
+    ((AddEquiv.prodComm).trans f.symm).trans (g.trans (AddEquiv.prodComm))
   exact Layers.sortedEqual d e a.1 a.2.1 b.1 b.2.1
     (Layers.readLayers d e a.1 b.1 (fun p _ j => Layers.invariant i p j)).2
 

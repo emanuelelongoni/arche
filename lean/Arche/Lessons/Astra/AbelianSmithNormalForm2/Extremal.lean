@@ -1,4 +1,5 @@
 import Arche.Lessons.Astra.AbelianSmithNormalForm2.Aligned
+import Arche.Lessons.Astra.AbelianSmithNormalForm2.Kernel
 
 namespace Arche.Lessons.Astra.AbelianSmithNormalForm2.Extremal
 
@@ -86,7 +87,8 @@ theorem align (b : Basis (Fin n) ℤ F) (L : X →ₗ[ℤ] F) (inj : Function.In
     let T : LinearMap.ker p →ₗ[ℤ] LinearMap.ker f :=
       (L.comp (LinearMap.ker p).subtype).codRestrict _ (fun z => z.property)
     have ti : Function.Injective T := fun _ _ e => Subtype.ext (inj (congrArg Subtype.val e))
-    obtain ⟨k,⟨D⟩⟩ := Submodule.nonempty_basis_of_pid b (LinearMap.ker f)
+    obtain ⟨k,⟨D⟩⟩ : ∃ k : ℕ, Nonempty (Basis (Fin k) ℤ (LinearMap.ker f)) :=
+      ⟨n-1,Kernel.kernelBasis b f y fy⟩
     obtain ⟨E,_,_⟩ := extY D
     have nk : n = k + 1 := by
       simpa using (finrank_eq_card_basis b).symm.trans (finrank_eq_card_basis E)

@@ -1,0 +1,24 @@
+id: ana.steps.midpoint
+kind: statement
+cluster: ana-steps
+status: draft
+title: Look at the middle of the step
+gist: If one takes the direction from half a step ahead, the error of the whole calculation has the square of the
+  step size.
+body: |-
+  Let $f:\mathbb R^d\to\mathbb R^d$ be twice continuously differentiable, and let $|f|\le M_0$, $\|Df\|\le L$ and $\|D^2f\|\le M_2$ everywhere, with $L>0$. Let $y'=f(y)$ on $[0,T]$. The *midpoint method* is
+  $$z_{k+1}=z_k+h\,f\bigl(z_k+\tfrac h2f(z_k)\bigr).$$
+  A step that begins on the solution at $y(t)$ misses $y(t+h)$ by at most
+  $$h^3\Bigl(\tfrac7{24}M_2M_0^2+\tfrac16L^2M_0\Bigr).$$
+  So the method has the order $2$: for $z_0=y(0)$ and $h=\frac TN\le1$ the error at each of the times $kh\le T$ is at most $C'h^2$ with a number $C'$ that depends only on $M_0,L,M_2$ and $T$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.one-step
+  capability: read
+  reason: The order of a single step gives the order of the whole calculation.
+- atom: ana.deriv.taylor
+  capability: read
+  reason: The error of a step is compared by Taylor's formula.

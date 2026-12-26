@@ -1,0 +1,22 @@
+id: ana.steps.stages
+kind: statement
+cluster: ana-steps
+status: draft
+title: Why s questions give at most the order s
+gist: A method that asks for the direction s times in each step multiplies by a polynomial of degree at most s,
+  and the exponential series is longer.
+body: |-
+  An *explicit Runge–Kutta method* with $s\ge1$ stages is given by real numbers $a_{ij}$ for $1\le j<i\le s$ and $b_1,\ldots,b_s$. One step for $y'=f(y)$ leads from $x$ to
+  $$x+h\sum_{i=1}^sb_ik_i,\qquad k_i=f\Bigl(x+h\sum_{j<i}a_{ij}k_j\Bigr).$$
+
+  (a) There is a polynomial $R$ of degree at most $s$ with $R(0)=1$, which depends only on the method, such that one step for $y'=\lambda y$ with $\lambda\in\mathbb C$ leads from $x$ to $R(h\lambda)x$.
+
+  (b) Let $p\ge0$ be an integer. If the method has the order $p$ for the solution $e^t$ of $y'=y$ on $[0,1]$, then $R(z)-\sum_{j\le p}\frac{z^j}{j!}$ is divisible by $z^{p+1}$, and $p\le s$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.one-step
+  capability: read
+  reason: The order of a method.

@@ -1,0 +1,168 @@
+owner: dev.lin.numeric.descent.narrow-valley
+piles:
+- name: lowest
+  title: Down along the axes
+  show: 2
+  place: after "together go too far"
+  note: '*Solve one equation, and you stand lower.* For how much lower, use the residual of that equation. And before you
+    speak of a lowest point, make sure that there is one.'
+  items:
+  - id: dev.lin.numeric.descent.narrow-valley/two-steps
+    marks: {purpose: step-down, capability: apply, about: [lin.numeric.gauss-seidel], needs: [], world: a function of two
+        variables, load: 1, belief: One must know the gradient at every point.}
+    form: numbers
+    question: Let $f(x, y) = x^2 + xy + y^2 - 4x - 6y$. Begin at $(0, 0)$. First go to the lowest point on the line in the
+      direction of the $x$-axis, and from there to the lowest point on the line in the direction of the $y$-axis.
+    rows:
+    - $x$ after the first step
+    - $y$ after the second step
+    - By how much $f$ has fallen in both steps together
+    answer:
+    - 2
+    - 2
+    - 8
+    explanation: For $y = 0$ one has $f = x^2 - 4x$, which is least for $x = 2$, with the value $-4$. For $x = 2$ one has
+      $f = y^2 - 4y - 4$, which is least for $y = 2$, with the value $-8$. The two equations solved in turn are $2x + y
+      = 4$ and $x + 2y = 6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NarrowValley.lean
+      declaration: Arche.Drills.Items.NarrowValley.two_steps
+      scope: To be written.
+  - id: dev.lin.numeric.descent.narrow-valley/which-are-bowls
+    marks: {purpose: recognise-a-bowl, capability: recognise, about: [lin.numeric.gauss-seidel], needs: [], world: 2 by
+        2 matrices, load: 2, belief: Positive entries make a bowl.}
+    form: choice
+    many: true
+    question: For which of these symmetric matrices $A$ has $\frac12\langle x, Ax \rangle$ its only lowest point at $x =
+      0$?
+    options:
+    - $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & -2 \\ -2 & 5 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+    notes:
+    - ''
+    - Try $(1, -1)$.
+    - ''
+    - Is $0$ the only lowest point?
+    answer:
+    - 0
+    - 2
+    explanation: All eigenvalues must be positive. For two rows this means that trace and determinant are positive. The
+      matrices have the determinants $3$, $-3$, $1$ and $0$, and all traces are positive. For the second one $(1, -1)$ gives
+      $-1$. For the last one all multiples of $(1, -1)$ give $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NarrowValley.lean
+      declaration: Arche.Drills.Items.NarrowValley.which_are_bowls
+      scope: To be written.
+- name: conjugate
+  title: The other right angle
+  show: 2
+  place: after "which is the solution"
+  note: '*Multiply one of the two by the matrix first.* Only then take the usual product. Two directions that look perpendicular
+    on paper may fail, and two that look slanted may pass.'
+  items:
+  - id: dev.lin.numeric.descent.narrow-valley/find-conjugate
+    marks: {purpose: conjugate-directions, capability: apply, about: [ana.optimisation.conjugate], needs: [], world: 2 by
+        2 matrices, load: 1, belief: Conjugate means perpendicular in the picture.}
+    form: numbers
+    question: Two vectors $p, q$ are called conjugate for $A$ if $\langle p, Aq \rangle = 0$. Find $t$ and $s$.
+    rows:
+    - $(t, 1)$ is conjugate to $(1, 1)$ for $A = \begin{pmatrix} 1 & 0 \\ 0 & 4 \end{pmatrix}$
+    - $(1, s)$ is conjugate to $(1, 0)$ for $A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$
+    answer:
+    - -4
+    - -2
+    explanation: For the first matrix $A(1, 1) = (1, 4)$, and $\langle (t, 1), (1, 4) \rangle = t + 4$. For the second $A(1,
+      0) = (2, 1)$, and $\langle (1, s), (2, 1) \rangle = 2 + s$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NarrowValley.lean
+      declaration: Arche.Drills.Items.NarrowValley.find_conjugate
+      scope: To be written.
+  - id: dev.lin.numeric.descent.narrow-valley/where-is-third
+    marks: {purpose: best-in-a-span, capability: explain, about: [ana.optimisation.conjugate], needs: [], world: any symmetric
+        matrix, load: 2, belief: 'Each step uses only the last direction, so the point is best only on the last line.'}
+    form: choice
+    many: true
+    question: Let $A$ be symmetric with positive eigenvalues, $b \ne 0$ and $f(x) = \frac12\langle x, Ax \rangle - \langle
+      b, x \rangle$. The method of conjugate gradients begins at $0$, and it does not end before $x_3$. In exact calculation,
+      which sentences are always true?
+    options:
+    - $x_3 - x_2$ is a multiple of the residual $b - Ax_2$.
+    - No point $c_0b + c_1Ab + c_2A^2b$ lies lower than $x_3$.
+    - $x_3$ is the solution of $Ax = b$.
+    - If $A$ has three rows, then $x_3$ is the solution of $Ax = b$.
+    notes:
+    - This would be steepest descent.
+    - ''
+    - Only for special $A$ or $b$, or few rows.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The point $x_3$ is the lowest one in the span of $b, Ab, A^2b$. If $A$ has only three rows, this span is
+      the whole space here, because the method did not end earlier, and $x_3$ is the solution. The next direction corrects
+      the residual $r_2$, so it is in general not a multiple of $r_2$, and no more than $x_3 = x_2 + \alpha_2p_2$ is said.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NarrowValley.lean
+      declaration: Arche.Drills.Items.NarrowValley.where_is_third
+      scope: To be written.
+- name: polynomials
+  title: One at zero, small elsewhere
+  show: 2
+  place: after "may need"
+  note: '*Forget the vectors.* Mark the eigenvalues on a line, and ask how small a polynomial with the value one at zero
+    can be there. Its degree is the number of steps.'
+  items:
+  - id: dev.lin.numeric.descent.narrow-valley/steps-needed
+    marks: {purpose: count-eigenvalues, capability: apply, about: [lin.numeric.few-eigenvalues], needs: [], world: large
+        matrices, load: 2, belief: The number of steps is the number of rows.}
+    form: numbers
+    question: How many steps does the method of conjugate gradients need at most in exact calculation, for the worst right
+      side $b$ and the start $0$?
+    rows:
+    - A diagonal matrix with six rows and the entries $1, 1, 2, 2, 2, 5$
+    - $7$ times the identity with $1000$ rows
+    - $I + 3vv^{\mathsf T}$ with $1000$ rows and a vector $v$ of length $1$
+    answer:
+    - 3
+    - 1
+    - 2
+    explanation: It needs as many steps as there are different eigenvalues, if $b$ has a part in each of the eigenspaces.
+      For the last matrix the vectors perpendicular to $v$ have the eigenvalue $1$, and $v$ has the eigenvalue $1 + 3 =
+      4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NarrowValley.lean
+      declaration: Arche.Drills.Items.NarrowValley.steps_needed
+      scope: To be written.
+  - id: dev.lin.numeric.descent.narrow-valley/guaranteed-steps
+    marks: {purpose: square-root-of-condition, capability: apply, about: [ana.optimisation.conjugate], needs: [], world: any
+        symmetric matrix, load: 2, belief: A hundred times the condition number means a hundred times the work.}
+    form: choice
+    question: A bound says that after $k$ steps the error is at most $2\left(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\right)^k$
+      times the first one. For a matrix with $\kappa = 100$ it guarantees some accuracy after $K$ steps. For a matrix with
+      $\kappa = 10\,000$, after about how many steps does it guarantee the same?
+    options:
+    - $K$, as before
+    - $10K$
+    - $100K$
+    - $10\,000K$
+    notes:
+    - The factor has changed.
+    - ''
+    - Look at the square root.
+    - Compare the two condition numbers with each other.
+    answer: 1
+    explanation: For large $\kappa$ the factor is about $1 - \frac{2}{\sqrt\kappa}$, and about $\frac{\sqrt\kappa}{2}$ steps
+      are needed to divide the error by $e$. So the number of steps grows like $\sqrt\kappa$, which is $10$ and then $100$.
+      Whether the method really needs so many depends on where the eigenvalues lie.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NarrowValley.lean
+      declaration: Arche.Drills.Items.NarrowValley.guaranteed_steps
+      scope: To be written.

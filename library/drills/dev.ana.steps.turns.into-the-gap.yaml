@@ -1,0 +1,162 @@
+owner: dev.ana.steps.turns.into-the-gap
+piles:
+- name: commutator
+  title: What the order does
+  show: 2
+  place: after the note on the bound
+  note: '*Multiply in both orders.* Only the difference of the two products counts. Matrices that are made from one and
+    the same matrix by powers and sums never disagree about the order.'
+  items:
+  - id: dev.ana.steps.turns.into-the-gap/one-commutator
+    marks: {purpose: calculate-commutator, capability: apply, about: [ana.steps.two-motions], needs: [], world: 2 by 2 matrices,
+      load: 1, belief: A diagonal matrix commutes with every matrix.}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$.
+      All entries but the upper right one of $AB$, $BA$ and $[A, B]$ are $0$. What is the upper right one?
+    rows:
+    - $AB$
+    - $BA$
+    - $[A, B]$
+    answer:
+    - 6
+    - 2
+    - 4
+    explanation: In $AB$ the columns of $A$ are multiplied by $1$ and $3$, so the entry is $6$. In $BA$ the rows are multiplied
+      by $1$ and $3$, so it is $2$. And $6 - 2 = 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoTheGap.lean
+      declaration: Arche.Drills.Items.IntoTheGap.one_commutator
+      scope: To be written.
+  - id: dev.ana.steps.turns.into-the-gap/nothing-lost
+    marks: {purpose: when-order-counts, capability: recognise, about: [ana.steps.two-motions], needs: [], world: 2 by 2
+        matrices, load: 2, belief: Nothing is lost only if one matrix is a multiple of the other.}
+    form: choice
+    many: true
+    question: In which cases is $e^{hA}e^{hB} = e^{h(A + B)}$ for all $h > 0$? All matrices have two rows and two columns.
+    options:
+    - $A$ and $B$ are diagonal.
+    - $B = A^2$
+    - $B = 3A + 1$, where $1$ is the identity matrix
+    - $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Calculate $AB$ and $BA$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Diagonal matrices commute, and so does $A$ with $A^2$ and with $3A + 1$. If the commutator is $0$, nothing
+      is lost. For the two matrices in the last case the commutator is diagonal with the entries $1$ and $-1$, so for some
+      $h$ the two sides differ.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoTheGap.lean
+      declaration: Arche.Drills.Items.IntoTheGap.nothing_lost
+      scope: To be written.
+- name: palindrome
+  title: Better turns
+  show: 2
+  place: after "does a half step remain"
+  note: '*Read each list from right to left.* If it is the same list, the step with the opposite time takes it back. And
+    ask how the error falls when the number of rounds is doubled.'
+  items:
+  - id: dev.ana.steps.turns.into-the-gap/which-palindromes
+    marks: {purpose: read-from-behind, capability: recognise, about: [ana.steps.two-motions], needs: [], world: products
+        of exponentials, load: 2, belief: Every product of exponentials is undone by changing the sign of the time.}
+    form: choice
+    many: true
+    question: Let $S(h)$ be a product of exponentials. For which of them is $S(-h)S(h) = 1$ for all matrices $A$, $B$ and
+      all $h$?
+    options:
+    - $e^{hA}e^{hB}$
+    - $e^{\frac h2B}e^{hA}e^{\frac h2B}$
+    - $e^{\frac h3A}e^{hB}e^{\frac{2h}{3}A}$
+    - $e^{\frac h4A}e^{\frac h2B}e^{\frac h2A}e^{\frac h2B}e^{\frac h4A}$
+    notes:
+    - Undo the factors in the opposite order.
+    - ''
+    - Read the times from behind.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: To undo a product one undoes the factors in the opposite order. So $S(-h)$ is the inverse of $S(h)$ if
+      the list of factors is the same from both ends. For the first one the inverse is $e^{-hB}e^{-hA}$, and this is $S(-h)
+      = e^{-hA}e^{-hB}$ only if the exponentials commute. In the third the list from behind is $\frac23A, B, \frac13A$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoTheGap.lean
+      declaration: Arche.Drills.Items.IntoTheGap.which_palindromes
+      scope: To be written.
+  - id: dev.ana.steps.turns.into-the-gap/how-many-rounds
+    marks: {purpose: errors-and-rounds, capability: apply, about: [ana.steps.two-motions], needs: [], world: two ways of
+        taking turns, load: 1, belief: Half the error always needs twice the rounds.}
+    form: numbers
+    question: Suppose that the error is exactly a constant times $\frac1n$ for simple turns and a constant times $\frac{1}{n^2}$
+      for a palindrome, where $n$ is the number of rounds.
+    rows:
+    - 'Simple turns: error $0.04$ with $10$ rounds. How many for $0.001$?'
+    - 'Palindrome: error $0.0025$ with $10$ rounds. How many for $0.0001$?'
+    answer:
+    - 400
+    - 50
+    explanation: For simple turns the error must become $40$ times smaller, so one needs $40 \cdot 10$ rounds. For the palindrome
+      it must become $25 = 5^2$ times smaller, so one needs $5 \cdot 10$ rounds.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoTheGap.lean
+      declaration: Arche.Drills.Items.IntoTheGap.how_many_rounds
+      scope: To be written.
+- name: robot
+  title: Back and forth
+  show: 2
+  place: after "closed under sums and under commutators"
+  note: '*Draw it.* Follow the place and the direction separately. Taking back a drive after a turn is a drive along another
+    line.'
+  items:
+  - id: dev.ana.steps.turns.into-the-gap/large-moves
+    marks: {purpose: follow-the-robot, capability: apply, about: [ana.steps.two-motions], needs: [], world: a robot in the
+        plane, load: 1, belief: What is taken back leaves nothing.}
+    form: numbers
+    question: The robot stands at $(0, 0)$ and looks along the first axis. It drives $2$ forwards, turns left by a right
+      angle, drives $2$ backwards, and turns right by a right angle. Where does it stand?
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 2
+    - -2
+    explanation: After the first drive it stands at $(2, 0)$. Then it looks along the second axis, and $2$ backwards leads
+      to $(2, -2)$. The last turn does not change the place.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoTheGap.lean
+      declaration: Arche.Drills.Items.IntoTheGap.large_moves
+      scope: To be written.
+  - id: dev.ana.steps.turns.into-the-gap/other-order
+    marks: {purpose: calculate-commutator, capability: explain, about: [ana.steps.two-motions], needs: [], world: any two
+        matrices, load: 2, belief: The two orders differ by half the commutator.}
+    form: choice
+    question: What is the term with $h^2$ in $e^{hA}e^{hB} - e^{hB}e^{hA}$?
+    options:
+    - $\frac{h^2}{2}[A, B]$
+    - $h^2[A, B]$
+    - $0$
+    - $h^2(A^2 - B^2)$
+    notes:
+    - This is the difference from the common motion.
+    - ''
+    - Try two matrices that do not commute.
+    - The squares occur in both products.
+    answer: 1
+    explanation: In the first product the term with $h^2$ is $\frac12A^2 + AB + \frac12B^2$, and in the second it is $\frac12B^2
+      + BA + \frac12A^2$. The difference is $AB - BA$. Each of the two products misses $e^{h(A + B)}$ by half of this, in
+      opposite directions.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoTheGap.lean
+      declaration: Arche.Drills.Items.IntoTheGap.other_order
+      scope: To be written.

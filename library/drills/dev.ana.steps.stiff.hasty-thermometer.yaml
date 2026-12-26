@@ -1,0 +1,159 @@
+owner: dev.ana.steps.stiff.hasty-thermometer
+piles:
+- name: overshoot
+  title: How long may a step be?
+  show: 2
+  place: after "A narrow valley is a stiff law"
+  note: '*Look at a deviation.* Forget the solution and ask by which number one step multiplies a small difference. Its
+    sign tells whether one has run through the goal, and its size whether one comes back.'
+  items:
+  - id: dev.ana.steps.stiff.hasty-thermometer/longest-step
+    marks: {purpose: longest-step, capability: apply, about: [ana.approx.euler-method], needs: [], world: linear laws, load: 2,
+      belief: The slow unknown decides about the step.}
+    form: numbers
+    question: For which largest $h = \frac1n$ do differences between two calculations with Euler's method not grow? Give
+      $n$. In the last row the two unknowns do not influence each other.
+    rows:
+    - $y' = -50y$
+    - $y' = -200\,(y - t)$
+    - $x' = -x$, $y' = -400y$
+    answer:
+    - 25
+    - 100
+    - 200
+    explanation: 'A difference is multiplied by $1 - ch$ for the law $y'' = -c\,(y - g(t))$. We need $ch \le 2$, so $h \le
+      \frac2c$. This is $\frac{1}{25}$, then $\frac{1}{100}$. In the last law both factors $1 - h$ and $1 - 400h$ count,
+      and the faster one decides: $h \le \frac{2}{400}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HastyThermometer.lean
+      declaration: Arche.Drills.Items.HastyThermometer.longest_step
+      scope: To be written.
+  - id: dev.ana.steps.stiff.hasty-thermometer/what-does-it-look-like
+    marks: {purpose: factor-of-a-step, capability: recognise, about: [ana.approx.euler-method], needs: [], world: linear
+        laws, load: 1, belief: 'If the method does not explode, it looks like the solution.'}
+    form: choice
+    question: Euler's method is used for $y' = -10y$, $y(0) = 1$ with $h = \frac{3}{20}$. What do the calculated values
+      do?
+    options:
+    - They decrease to $0$ and stay positive.
+    - They change their sign in each step, and their absolute values grow.
+    - They change their sign in each step and tend to $0$.
+    - They are $0$ from the first step on.
+    notes:
+    - Calculate the first step.
+    - The absolute value of the factor is less than $1$.
+    - ''
+    - For which $h$ would this happen?
+    answer: 2
+    explanation: Each step multiplies by $1 - 10 \cdot \frac{3}{20} = -\frac12$. The values are $1, -\frac12, \frac14, -\frac18,
+      \dots$ The true solution stays positive.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HastyThermometer.lean
+      declaration: Arche.Drills.Items.HastyThermometer.what_does_it_look_like
+      scope: To be written.
+- name: implicit
+  title: The direction at the end
+  show: 2
+  place: after "only how much the solution bends"
+  note: '*Solve for the new value.* It stands on both sides of the equation. To see whether a law pulls together, compare
+    the speeds at two places: the higher one must not have the greater speed.'
+  items:
+  - id: dev.ana.steps.stiff.hasty-thermometer/implicit-by-hand
+    marks: {purpose: solve-the-step, capability: apply, about: [ana.steps.implicit], needs: [], world: linear laws, load: 2,
+      belief: One puts the old value into f.}
+    form: numbers
+    question: Carry out steps of the implicit method $x = z + hf(t + h, x)$ with $h = 1$.
+    rows:
+    - '$y'' = -9y$, from $1000$: after one step'
+    - '$y'' = -9y$, from $1000$: after two steps'
+    - '$y'' = -2\,(y - t)$, from $9$ at the time $2$: after one step'
+    answer:
+    - 100
+    - 10
+    - 5
+    explanation: For $y' = -9y$ we have $x = z - 9x$, so $x = \frac{z}{10}$. For $y' = -2\,(y - t)$ from $z = 9$ at $t =
+      2$ we have $x = 9 - 2(x - 3)$, so $3x = 15$ and $x = 5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HastyThermometer.lean
+      declaration: Arche.Drills.Items.HastyThermometer.implicit_by_hand
+      scope: To be written.
+  - id: dev.ana.steps.stiff.hasty-thermometer/which-pull-together
+    marks: {purpose: pull-together, capability: recognise, about: [ana.steps.implicit], needs: [], world: laws for one number,
+      load: 2, belief: The term with y alone decides.}
+    form: choice
+    many: true
+    question: For which laws $y' = f(y)$ of a real number is $(f(x) - f(w))(x - w) \le 0$ for all $x$ and $w$?
+    options:
+    - $f(y) = -y^3$
+    - $f(y) = y$
+    - $f(y) = -5y + \sin y$
+    - $f(y) = -y + 2\sin y$
+    notes:
+    - ''
+    - The higher one is, the faster one rises.
+    - ''
+    - Look at the slope at $0$.
+    answer:
+    - 0
+    - 2
+    explanation: The condition says that $f$ does not increase anywhere. The derivatives are $-3y^2 \le 0$, then $1$, then
+      $-5 + \cos y < 0$, and $-1 + 2\cos y$, which is $1$ at $y = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HastyThermometer.lean
+      declaration: Arche.Drills.Items.HastyThermometer.which_pull_together
+      scope: To be written.
+- name: compare
+  title: Three methods, one motion
+  show: 2
+  place: after "its error is less than 10^{-8}"
+  note: '*Three factors.* For the law with one constant they are 1 + z, 1/(1 − z) and (2 + z)/(2 − z). Here z is the step
+    times the constant, and it may be an imaginary number.'
+  items:
+  - id: dev.ana.steps.stiff.hasty-thermometer/three-factors
+    marks: {purpose: compare-methods, capability: apply, about: [ana.steps.trapezium], needs: [], world: a fast decay, load: 2,
+      belief: The trapezium rule cannot change the sign.}
+    form: numbers
+    question: One step with $h = 1$ for $y' = -6y$, from the value $1000$. The implicit method gives $\frac{1000}{7}$. What
+      do the other two give?
+    rows:
+    - Euler's method
+    - The trapezium rule
+    answer:
+    - -5000
+    - -500
+    explanation: Euler's method multiplies by $1 - 6 = -5$. The trapezium rule multiplies by $\frac{1 - 3}{1 + 3} = -\frac12$.
+      The true value is $1000e^{-6} \approx 2.5$, so here even the implicit method is far away, but it has the right sign.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HastyThermometer.lean
+      declaration: Arche.Drills.Items.HastyThermometer.three_factors
+      scope: To be written.
+  - id: dev.ana.steps.stiff.hasty-thermometer/going-round
+    marks: {purpose: compare-methods, capability: select, about: [ana.steps.trapezium], needs: [], world: a motion on a
+        circle, load: 2, belief: A more exact method keeps the circle.}
+    form: choice
+    question: The solutions of $y' = iy$ go round on circles in the complex plane. For which methods do the calculated values
+      stay on a circle around $0$, for every $h > 0$ and every start?
+    options:
+    - Euler's method
+    - The implicit method of Euler
+    - The trapezium rule
+    - The midpoint method $z \mapsto z + hf(z + \frac h2f(z))$
+    notes:
+    - It goes outwards.
+    - It goes inwards.
+    - ''
+    - It goes outwards, but only a little.
+    answer: 2
+    explanation: The factors are $1 + ih$ with the absolute value $\sqrt{1 + h^2} > 1$, then $\frac{1}{1 - ih}$ with $\frac{1}{\sqrt{1
+      + h^2}} < 1$. For the trapezium rule $2 + ih$ and $2 - ih$ have the same absolute value. For the midpoint method the
+      square of the absolute value of $1 + ih - \frac{h^2}{2}$ is $1 + \frac{h^4}{4}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HastyThermometer.lean
+      declaration: Arche.Drills.Items.HastyThermometer.going_round
+      scope: To be written.

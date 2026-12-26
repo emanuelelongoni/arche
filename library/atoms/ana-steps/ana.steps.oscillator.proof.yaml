@@ -1,0 +1,49 @@
+id: ana.steps.oscillator.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Three matrices with two rows
+gist: Each step is a matrix, and one looks for a quadratic form that it does not change.
+body: |-
+  *The idea*
+
+  The mixed step is made of two shears. Its determinant is $1$, and if its trace lies between $-2$ and $2$, it is a rotation in suitable coordinates.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $(q+hp)^2+(p-hq)^2=(1+h^2)(q^2+p^2)$. The implicit step is $q=q_1-hp_1$, $p=p_1+hq_1$, so by the same formula $q^2+p^2=(1+h^2)(q_1^2+p_1^2)$.
+
+  *Step 2.* The form in (b) is kept. As $q_1=q+hp_1$, we have $q_1^2-hq_1p_1=q_1(q_1-hp_1)=q_1q=q^2+hqp_1$. So the left side is $q^2+p_1(p_1+hq)=q^2+p_1p=q^2+p^2-hqp$.
+
+  *Step 3.* The bounds hold. As $2|qp|\le q^2+p^2$, the form lies between $(1-\frac h2)(q^2+p^2)$ and $(1+\frac h2)(q^2+p^2)$. So $(1-\frac h2)(q_k^2+p_k^2)\le(1+\frac h2)(q_0^2+p_0^2)$, and in the same way with the two exchanged.
+
+  *Step 4.* Part (c) holds. The matrix of the step is $M=\begin{pmatrix}1-h^2&h\\-h&1\end{pmatrix}$, with the determinant $1$ and the trace $2-h^2\le-2$. For $h>2$ the eigenvalues are real, different and have the product $1$, so one of them has an absolute value greater than $1$. For $h=2$ the only eigenvalue is $-1$, and $M\ne-1$. So $M=-(1+D)$ with $D\ne0$, $D^2=0$, and $M^k=(-1)^k(1+kD)$ is unbounded. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.oscillator
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Euler's two methods
+- id: s2
+  output: The form in (b) is kept.
+  title: The form that is kept
+- id: s3
+  output: The bounds hold.
+  title: The bounds
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Large steps
+hypotheses:
+- hypothesis: h is less than 2
+  used_in:
+  - s3

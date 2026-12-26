@@ -1,0 +1,55 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Let it drive forwards by h"'
+  claim: Start at 0 looking along the first axis. After the moves forwards by h, left turn by h, backwards by h, right turn
+    by h the robot looks along the first axis again and stands at (h - h cos h, -h sin h).
+  lean:
+    path: lean/Arche/Developments/IntoTheGap/Claim1.lean
+    declaration: Arche.Developments.IntoTheGap.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Pause on the terms with h^2
+  claim: The coefficient of h^2 in e^{hA}e^{hB} is A^2/2+AB+B^2/2, in e^{h(A+B)} it is (A^2+AB+BA+B^2)/2, and in e^{hA/2}e^{hB}e^{hA/2}
+    it is (A+B)^2/2.
+  lean:
+    path: lean/Arche/Developments/IntoTheGap/Claim2.lean
+    declaration: Arche.Developments.IntoTheGap.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"A rotation out of two shears"'
+  claim: 'For A with rows (0,1),(0,0) and B with rows (0,0),(-1,0): A^2=B^2=0, e^{hA}=1+hA, e^{hB}=1+hB, [A,B] is diagonal
+    with the entries -1, 1, and e^{t(A+B)} is the rotation with rows (cos t, sin t), (-sin t, cos t).'
+  lean:
+    path: lean/Arche/Developments/IntoTheGap/Claim3.lean
+    declaration: Arche.Developments.IntoTheGap.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Expand this up to h^2"'
+  claim: e^{hD}e^{hT}e^{-hD}e^{-hT} = 1 + h^2 [D,T] + O(h^3) for all square matrices D, T of the same size. For the matrices
+    D, T of the page [D,T] has the single entry -1 in row 2, column 3.
+  lean:
+    path: lean/Arche/Developments/IntoTheGap/Claim4.lean
+    declaration: Arche.Developments.IntoTheGap.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"one can also come as near as one likes"'
+  claim: Let G be a closed subset of the invertible real d by d matrices that contains products and inverses of its elements,
+    and let e^{tA}, e^{tB} be in G for all real t. Then e^{t(A+B)} and e^{t[A,B]} are in G for all real t.
+  lean:
+    path: lean/Arche/Developments/IntoTheGap/Claim5.lean
+    declaration: Arche.Developments.IntoTheGap.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "A rotation as three shears"
+  claim: For 0 < t < pi, b = sin t and a = (cos t - 1)/sin t the product of the three shears is the rotation by t. For any
+    function r from Z to Z the map (x,y) -> (x + r(y), y) is a bijection of Z^2.
+  lean:
+    path: lean/Arche/Developments/IntoTheGap/Claim6.lean
+    declaration: Arche.Developments.IntoTheGap.Claim6.certificate
+    scope: To be written.
+    status: open

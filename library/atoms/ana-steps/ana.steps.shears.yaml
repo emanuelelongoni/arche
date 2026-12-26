@@ -1,0 +1,23 @@
+id: ana.steps.shears
+kind: statement
+cluster: ana-steps
+status: draft
+title: Steps made of shears lose nothing
+gist: If place and speed are changed one after the other, each step can be undone exactly and keeps every volume.
+body: |-
+  Let $a,b:\mathbb R^n\to\mathbb R^n$ be maps and $h$ a real number. For $q'=a(p)$, $p'=b(q)$ let one step lead from $(q,p)$ to
+  $$p_1=p+h\,b(q),\qquad q_1=q+h\,a(p_1).$$
+
+  (a) This is a bijection of $\mathbb R^{2n}$, for all maps $a$ and $b$. Its inverse is $q=q_1-h\,a(p_1)$, $p=p_1-h\,b(q)$.
+
+  (b) If $a$ and $b$ are continuously differentiable, its derivative has the determinant $1$ everywhere, and it keeps the volume of every measurable set.
+
+  (c) If $a=\nabla K$ and $b=-\nabla U$ with twice continuously differentiable functions $K$ and $U$, its derivative is a symplectic matrix everywhere.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.symplectic-determinant
+  capability: read
+  reason: Symplectic matrices.

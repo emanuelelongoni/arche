@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: nine-digits-from-three
+  title: Nine digits from three
+  question: |-
+    You have a poor machine that solves systems with three digits, and a good one that can only add and multiply, with twelve digits. Can the two together find a solution that is right to nine digits?
+
+    1. Let $y$ be the answer of the poor machine to $Ax = b$. Let the good machine calculate $r = b - Ay$. Which system would you give to the poor machine next, and what would you do with its answer?
+    2. Try it by hand with $4x + y = 9$, $x + 3y = 5$. Round the first answer roughly on purpose.
+    3. Suppose that the poor machine returns for each right side $r$ the vector $Cr$, with one fixed matrix $C$. When does your procedure converge from every start? Which reading of this inquiry decides it?
+    4. Suppose that $C$ is the exact inverse of $A + E$ with $\|E\| \le \varepsilon\|A\|$. By which factor does each round reduce the error, at least? For which condition numbers does this help?
+    5. Where exactly are the twelve digits needed, and what happens if $r$ too is calculated with three?
+  good:
+    - "The rule of part 1 is written as one step from $y$ to a new $y$, and its fixed point is found."
+    - "Part 4 gives a condition on $\\varepsilon$ and the condition number, and says what remains unknown when it fails."
+    - "Part 5 is tried in an example, with the numbers written down."
+  note: |-
+    Two checks. The error is multiplied by $I - CA$ in each round. If $\varepsilon\kappa < \frac12$, the bound that you find in part 4 should be less than $1$.
+  why: |-
+    *A cheap method and an exact question.* The poor machine only has to point in about the right direction. What decides how exact the answer becomes is how exactly the question is asked again. Computers use this procedure, called iterative refinement, to gain speed.
+- id: the-lost-part-of-a-sum
+  title: The lost part of a sum
+  question: |-
+    When a small number is added to a large one, its last digits are lost. Can one find out afterwards what was lost, on the same machine?
+
+    1. Calculate with three decimal digits. Let $a = 1000$ and $b = 7.89$. What is the rounded sum $s$? Now calculate $s - a$ and then $b - (s - a)$, each with rounding. What do you get?
+    2. Try other pairs with $a > b > 0$. Is the result always the exact error of the sum? Collect cases before you try to prove anything.
+    3. Use this to add a long list. Carry a second number along that collects what was lost, and give it back at the right moment. Write the procedure down in a few lines.
+    4. Add $1000$ and then $0.4$ ten times, in the ordinary way and with your procedure.
+    5. Compare how the possible error grows with the length of the list in both ways. Is there a list for which your procedure fails?
+  good:
+    - "For part 2 it is said for which bases and sizes the statement was tested or proved, and which case was hard."
+    - "The procedure of part 3 is tried on a list whose exact sum is known."
+    - "A failure in part 5 is shown by numbers, not only suspected."
+  note: |-
+    Two checks. In part 1 the rounded sum is $1010$, and the last calculation gives $-2.11$. That is the exact sum minus the rounded one. In part 4 the exact sum is $1004$. With three digits the nearest number is $1000$, so look also at the second number that you carry along.
+  why: |-
+    *An error that can be calculated is no longer an error.* The digits have fallen off the end of one number, and they fit into another. The idea is due to several people in the 1950s and 1960s, among them William Kahan, whose two equations opened this inquiry.
+- id: which-page-comes-first
+  title: Which page comes first?
+  question: |-
+    A small web has four pages. Page 1 links to 2 and 3, page 2 to 3, page 3 to 1, and page 4 to 3. A page is important if important pages link to it. That sounds like a circle. Make a definition out of it.
+
+    1. Let somebody start on some page and follow one of its links, chosen with equal chances, again and again. Write the chances of one step as a matrix. What does it mean that a distribution on the pages does not change in a step?
+    2. Find such a distribution for this web. Which equation for an eigenvector is it?
+    3. Now let the person, before each step, throw a coin that shows heads with the chance $\alpha < 1$. With heads they follow a link, and otherwise they go to a page chosen at random. Show that two starting distributions come closer to each other in each step by the factor $\alpha$ at least. In which measure of distance?
+    4. How many steps are enough for an error of one millionth if $\alpha = 0.85$? Does the number of pages occur?
+    5. Real webs have pages without any links, and people who set links in order to be found. What would you change, and what would your change do to the matrix?
+  good:
+    - "The matrix and the side from which it is multiplied fit together, and the entries of each distribution add up to $1$."
+    - "Part 3 is a proof that holds for every finite web in which each page has a link."
+    - "Part 5 names a decision that mathematics alone does not make."
+  note: |-
+    Two checks. In part 2 the pages $1, 2, 3, 4$ get $\frac25, \frac15, \frac25, 0$. In part 4 it is enough to have $2 \cdot 0.85^k \le 10^{-6}$ if one adds up the absolute values of the differences, and this holds from $k = 90$ on.
+  why: |-
+    *An eigenvector as a definition.* The method of the last reading, multiplying again and again, becomes a walk, and an idea from chance theory makes it converge fast on a web of any size. The search engine Google began with a ranking of this kind.

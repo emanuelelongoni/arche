@@ -8,6 +8,7 @@ readings:
   - id: how-errors-enlarged
     question: Whose fault is a wrong answer?
     role: spine
+    exists: dev.lin.numeric.condition.whose-fault
     answer: >-
       Often nobody's. If two lines are nearly parallel, a tiny shift of one of them moves their common point far away. The factor by which a relative error can grow is the condition number, the quotient of the largest and the smallest stretching. Its inverse is the relative distance to the nearest matrix without an inverse. What one can always see is the residual. It tells how near the problem is that was really solved, and only together with the condition number does it tell how near the answer is.
     opening: >-
@@ -38,6 +39,7 @@ readings:
   - id: spoiled-by-the-method
     question: Can a good problem be spoiled by the way it is solved?
     role: spine
+    exists: dev.lin.numeric.elimination.small-pivot
     answer: >-
       Yes. With three digits, elimination gives $x=0$ for a system whose answer is nearly $(1,1)$ and which enlarges errors by a factor less than three. A huge multiplier has wiped out one of the equations. Exact calculation cannot see this, since every order of the equations gives the same answer there. Each rounding can be read as a small change of an entry, and then one sees that the change is small compared with the calculated factors, which may be much larger than the matrix.
     opening: >-
@@ -65,6 +67,7 @@ readings:
   - id: where-digits-go
     question: Which steps never enlarge an error?
     role: spine
+    exists: dev.lin.numeric.orthogonal.error-carried-back
     answer: >-
       Those that keep all lengths. An error made after a rotation can be turned back into the first matrix, and it has the same size there. So a system that is made triangular by rotations gives the exact answer to a system whose data differ by a few roundings for each step. This holds for every matrix, however difficult. If the answer is still wrong, the problem was to blame.
     opening: >-
@@ -92,6 +95,7 @@ readings:
   - id: without-touching-matrix
     question: Can a poor guess repair itself?
     role: spine
+    exists: dev.lin.numeric.repetition.two-people
     answer: >-
       Yes, if each round makes every possible error smaller. Solve the first equation for the first unknown, the second for the second, and begin again. If the diagonal outweighs the rest of its row, the largest error shrinks in each round. In general the repetition settles from every start exactly if all eigenvalues of its matrix are less than one in absolute value, though the error may grow at first. Rounding does no lasting harm, because a wrong step is only a new start.
     opening: >-
@@ -119,6 +123,7 @@ readings:
   - id: how-large-system-solved-by
     question: How does one walk downhill without zigzagging?
     role: spine
+    exists: dev.lin.numeric.descent.narrow-valley
     answer: >-
       By choosing each new direction so that it does not spoil what was gained in the old ones. If the matrix is symmetric with positive eigenvalues, the solution is the lowest point of a bowl. The method of Gauss and Seidel goes down along the axes, and steepest descent runs from one side of a valley to the other. Conjugate gradients find after $k$ steps the best point that can be written with $k$ products by the matrix. How good this is becomes a question about polynomials that are $1$ at $0$ and small at the eigenvalues.
     opening: >-
@@ -147,6 +152,7 @@ readings:
   - id: how-can-eigenvalues-found-at
     question: How are all eigenvalues found at once?
     role: spine
+    exists: dev.lin.numeric.eigenvalues.where-the-error-points
     answer: >-
       By repetition, since there is no formula for them. Multiplying a vector by the matrix again and again turns it towards the eigenvector with the largest eigenvalue. Solving a shifted system again and again turns it towards the eigenvector whose eigenvalue is next to the shift, and there a difficult matrix is a help. The factorisation into orthonormal columns and a triangle, repeated, does this for a line, a plane and all larger subspaces of a chain at the same time. For a symmetric matrix the eigenvalues found are hardly wrong, for others they may be.
     opening: >-

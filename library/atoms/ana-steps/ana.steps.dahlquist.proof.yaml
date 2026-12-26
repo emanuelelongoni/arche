@@ -1,0 +1,82 @@
+id: ana.steps.dahlquist.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: The equation that does nothing decides
+gist: For the equation y' = 0 the method must not produce anything by itself, and this is also enough.
+body: |-
+  *The idea*
+
+  For $y'=0$ the method is a recursion that knows nothing of $h$. If it can grow, it makes something large out of the smallest error. If it cannot, all errors only add up.
+
+  *The argument*
+
+  *Step 1.* If the method converges, it satisfies the root condition. Otherwise there is an unbounded real solution $x_k$ of $\sum_ja_jx_{k+j}=0$ by [[ana.steps.recursion-bounded]]. Take $f=0$, $y=0$ and $T=1$. Let $c_N=\max_{k\le N}|x_k|$, which tends to $\infty$, and for large $N$ let $z^{(N)}_k=x_k/\sqrt{c_N}$. This is calculated by the method, and the first $m$ values tend to $0$. But $\max_{k\le N}|z^{(N)}_k|=\sqrt{c_N}\to\infty$.
+
+  *Step 2.* If it converges, it is consistent. For $f=0$, $y=1$ and the starting values $1$ the method calculates one sequence $x_k$ that does not depend on $N$. By convergence $\max_{k\le N}|x_k-1|\to0$. These numbers do not decrease with $N$, so $x_k=1$ for all $k$, and $\sum_ja_j=0$. Now let $f=1$, $y=t$, $T=1$ and $z_j=jh$ for $j<m$. Then $z_k=hx_k$, where $x_k$ does not depend on $h$, $x_j=j$ for $j<m$ and $\sum_ja_jx_{k+j}=\beta$ with $\beta=\sum_jb_j$. Let $\alpha=\sum_jja_j=\varrho'(1)$. As $\varrho(1)=0$ and the zero $1$ is simple by the first step, $\alpha\ne0$. The sequence $\frac\beta\alpha k$ solves the same recursion. So $x_k-\frac\beta\alpha k$ is bounded by [[ana.steps.recursion-bounded]], and $z_N=\frac{x_N}N\to\frac\beta\alpha$. By convergence this is $y(1)=1$. So $\alpha=\beta$.
+
+  *Step 3.* Let the method be consistent, and let $y$ be a solution on $[0,T]$. Then $d_k=\sum_ja_jy(t_{k+j})-h\sum_jb_jy'(t_{k+j})$ satisfies $|d_k|\le h\,\omega(h)$ for all $k\le N-m$, with $\omega(h)\to0$ for $h\to0$. The derivative $y'$ is uniformly continuous on $[0,T]$. So $y(t_k+jh)=y(t_k)+jh\,y'(t_k)+o(h)$ and $y'(t_{k+j})=y'(t_k)+o(1)$, uniformly in $k$. Inserting this, the terms with $y(t_k)$ and with $hy'(t_k)$ vanish by consistency.
+
+  *Step 4.* Let also the root condition hold. Let $e_k=y(t_k)-z_k$, $E_k=\max_{i\le k}|e_i|$ and $E=E_{m-1}$. Then there is a number $K$ that depends only on the $a_j$, such that for all $k\le N$ with $B=\sum_j|b_j|$
+  $$|e_k|\le K\Bigl(E+T\omega(h)+hLB\sum_{i<k}E_i\Bigr).$$
+  Subtract the equations of the method. This gives $\sum_ja_je_{k+j}=g_k$ with $|g_k|\le hLB\,E_{k+m-1}+h\,\omega(h)$. Let $u_k$ be the solution of the recursion without a right side with $u_0=\cdots=u_{m-2}=0$ and $u_{m-1}=1$, and let $e'_k$ be the one that begins with $e_0,\ldots,e_{m-1}$. Then
+  $$e_k=e'_k+\sum_{i=0}^{k-m}u_{k-1-i}\,g_i\qquad(k\ge m),$$
+  because both sides satisfy the same recursion and begin in the same way. By [[ana.steps.recursion-bounded]], applied to each coordinate, all $|u_k|$ and all $\frac{|e'_k|}E$, if $E\ne0$, are bounded by a number $K$, which may depend on $d$ too. There are at most $N=\frac Th$ numbers $g_i$, and the indices $i+m-1$ in them are different and at most $k-1$.
+
+  *Step 5.* The method converges. The right side of the fourth step does not decrease with $k$, so it bounds $E_k$ too. With $A=K(E+T\omega(h))$ and $c=hKLB$ we have $E_k\le A+c\sum_{i<k}E_i$, and by induction $E_k\le A(1+c)^k\le Ae^{KLBT}$. If the starting values converge, then $E\to0$, so $A\to0$. $\blacksquare$
+
+  *Remarks*
+
+  If $|d_k|\le Ch^{p+1}$ and the starting values are wrong by at most $C'h^p$, the same estimate gives an error of at most a constant times $h^p$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.dahlquist
+requires:
+- atom: ana.steps.recursion-bounded
+  capability: read
+  reason: Which recursions stay bounded, used in both directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If the method converges, it satisfies the root condition.
+  title: The root condition is necessary
+- id: s2
+  output: If it converges, it is consistent.
+  title: Consistency is necessary
+  after:
+  - s1
+- id: s3
+  output: Let the method be consistent, and let $y$ be a solution on $[0,T]$.
+  title: The error of one step
+- id: s4
+  output: Let also the root condition hold.
+  title: The errors as a sum
+  after:
+  - s3
+- id: s5
+  output: The method converges.
+  title: Convergence
+  after:
+  - s4
+hypotheses:
+- hypothesis: The method is convergent
+  used_in:
+  - s1
+  - s2
+- hypothesis: The method is consistent
+  used_in:
+  - s3
+- hypothesis: The root condition
+  used_in:
+  - s4
+- hypothesis: f is Lipschitz in y
+  used_in:
+  - s5

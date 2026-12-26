@@ -1,0 +1,48 @@
+id: x.ana.steps.areas.solution
+kind: solution
+cluster: ana-steps
+status: draft
+title: Neither shear changes the area
+gist: In each half of the step something parallel to the other factor is added.
+body: |-
+  *The idea*
+
+  $A(q,p)$ is a determinant. It does not change if a multiple of one column is added to the other.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $A(q,p+cq)=A(q,p)$ for every number $c$, and $A(q+h\tilde p,\tilde p)=A(q,\tilde p)$.
+
+  *Step 2.* Part (b) holds. The area of the triangle with the corners $0,q_k,q_{k+1}$ is $\frac12|A(q_k,q_{k+1})|$. As $q_{k+1}=q_k+h\,p_{k+1}$, this is $\frac{|h|}2|A(q_k,p_{k+1})|$, and by the first step $A(q_k,p_{k+1})=A(q_k,p_k)$, which is the same number for all $k$.
+
+  *Step 3.* It has not, except in special cases. In Euler's method $q$ and $p$ change at the same time, and
+  $$\begin{gathered}A(q+hp,\,p+hgq)\\=A(q,p)+h^2g\,A(p,q)\\=(1-h^2g)\,A(q,p).\end{gathered}$$
+  For an attracting force $g<0$, so the areas grow in each step, if $h\ne0$ and $A(q,p)\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  This is how Newton proved the second law of Kepler. He let the planet move in short straight pieces and gave it a push towards the sun after each, and at the end he let the pieces become infinitely short.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.steps.areas
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two halves
+- id: s2
+  output: Part (b) holds.
+  title: The triangles
+  after:
+  - s1
+- id: s3
+  output: It has not, except in special cases.
+  title: Euler's method

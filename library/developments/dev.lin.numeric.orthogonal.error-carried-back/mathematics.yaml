@@ -1,0 +1,92 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Let F be the numbers with three decimal digits, with rounding to a nearest number after each operation. For A with
+    the rows (1, 0.99), (0.99, 1) the calculated product of the transpose and A has all entries 1.98. The rotation with
+    r, c, s calculated in this way (1.41, 0.709, 0.702) gives the triangle with the rows (1.40, 1.40), (0, 0.014) and turns
+    (1.99, 1.99) into (2.81, 0.01). The exact rotation gives the lower right entry 0.0199/sqrt(1.9801), which lies between
+    0.01414 and 0.01415.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim1.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"A good method and a bad answer"'
+  claim: Solving 1.40x+1.40y=2.81, 0.014y=0.01 with three digits gives y=0.714, x=1.29. For this pair the left sides of
+    the first system are 1.99686 and 1.9911.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim2.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Which matrix E must be added"'
+  claim: For invertible G1, G2 and A1 = G1 A + F1, A2 = G2 A1 + F2 the matrix E = G1^{-1}F1 + G1^{-1}G2^{-1}F2 is the only
+    one with G2 G1 (A+E) = A2.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim3.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Margin note on the size of a matrix
+  claim: For a real matrix the norm |A| is at most |A|_F, and |GA|_F = |A|_F if G keeps all lengths.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim4.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Margin note on the order of the zeros
+  claim: Let the first p-1 columns of a matrix be zero below the diagonal, and column p be zero in the rows p+1,...,q-1.
+    A rotation of the rows p and q that makes the entry (q,p) zero keeps all these zeros.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim5.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"A detour that costs half of the digits"'
+  claim: For an invertible real matrix A the condition number of A^T A is the square of that of A. For the matrix of the
+    opening it is 39601.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim6.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"Rotations avoid the detour"'
+  claim: Let A have m >= n rows and independent columns, and let G keep lengths with GA = (R; 0), R upper triangular with
+    n rows, and Gb = (c; d). Then |b-Ax| is least exactly for the x with Rx = c, and the least value is |d|.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim7.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Solution of "Home without growing"
+  claim: Let G_1,...,G_k keep all lengths, a_i = G_i a_{i-1} + f_i, |f_i| <= eta |a_{i-1}|. Then there is e with a_k = G_k...G_1(a_0+e)
+    and |e| <= ((1+eta)^k - 1)|a_0|.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim8.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem "A line through three points"
+  claim: The sum (q-1)^2+(m+q-3)^2+(2m+q-4)^2 is least exactly for m=3/2, q=7/6, and the least value is 1/6.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim9.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem "One mirror for a whole column"
+  claim: Let v be in R^n and not a nonnegative multiple of e_1, and w = v-|v|e_1. Then the reflection x -> x - 2<x,w>/<w,w>
+    w sends v to |v|e_1.
+  lean:
+    path: lean/Arche/Developments/ErrorCarriedBack/Claim10.lean
+    declaration: Arche.Developments.ErrorCarriedBack.Claim10.certificate
+    scope: To be written.
+    status: open

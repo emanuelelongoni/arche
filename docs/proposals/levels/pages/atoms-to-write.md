@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-115 atoms that the proposed readings need and the library does not hold: 101 statement, 6 definition, 1 example, 5 proof, 1 construction, 1 comparison.
+112 atoms that the proposed readings need and the library does not hold: 98 statement, 6 definition, 1 example, 5 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -37,7 +37,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-109 atoms.
+106 atoms.
 
 ### Groups
 
@@ -182,9 +182,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says that the square root cannot be improved by a method that knows nothing special about the group. That nothing special helps for the curves that are used is a hope and not a theorem. |
 | statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. For the other direction the best chance of a prover has to be calculated in polynomial space, by a recursion over all conversations. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
-| statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
-| statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |
-| statement | No explicit Runge–Kutta method is stable in the whole left half-plane | Why must some steps be tiny although nothing happens? | Stiff equations force implicit methods. |
 | statement | Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence | What must be proved besides exactness? | The principle of uniform boundedness at work. |
 | statement | An explicit scheme for the transport equation can converge for all smooth initial values only if its domain of dependence contains that of the equation in the limit | How fast must a grid pass on the news? | The condition of Courant, Friedrichs and Lewy. |
 | statement | Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace | Why is the calculated answer nearly the best one? | It turns an equation into a question of approximation. |

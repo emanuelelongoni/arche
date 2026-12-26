@@ -1,0 +1,42 @@
+id: ana.steps.false-more-exact.witness
+kind: witness
+cluster: ana-steps
+status: draft
+title: A rule of order three that explodes
+gist: The rule with the smallest error in a single step multiplies old errors by minus five each time.
+body: |-
+  Let
+  $$z_{k+2}=-4z_{k+1}+5z_k+h\bigl(4f(t_{k+1},z_{k+1})+2f(t_k,z_k)\bigr).$$
+
+  *A single step is very exact*
+
+  For $y=1,t,t^2,t^3$ and exact old values it gives the exact new value. By a shift of time and since both sides are linear in $y$ it is enough to check $t_k=0$. There the equations say $1=-4+5$, $2h=-4h+h(4+2)$, $4h^2=-4h^2+h\cdot4\cdot2h$ and $8h^3=-4h^3+h\cdot4\cdot3h^2$. So for a four times continuously differentiable $y$ only the remainder of its Taylor polynomial of degree three counts, which is at most a constant times $h^4$, and its derivative at most a constant times $h^3$.
+
+  *Many steps are a disaster*
+
+  Take $y'=0$ with the solution $y=0$, and the starting values $z_0=0$ and $z_1=h$. They tend to the right ones. The rule becomes $z_{k+2}+4z_{k+1}-5z_k=0$, with the zeros $1$ and $-5$ of $w^2+4w-5$. So
+  $$z_k=\frac h6\bigl(1-(-5)^k\bigr).$$
+  At the time $1$, for $k=N=\frac1h$, this is $\frac{1-(-5)^N}{6N}$, and its absolute value tends to $\infty$.
+
+  *What is true*
+
+  The rule is consistent, but it does not satisfy the root condition. By [[ana.steps.dahlquist]] both are needed. Halving the step makes it worse, since then the error is multiplied by $-5$ twice as often.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: ana.steps.false-more-exact
+requires:
+- atom: ana.steps.recursion-bounded
+  capability: read
+  reason: A zero of absolute value five.
+- atom: ana.steps.dahlquist
+  capability: read
+  reason: What is missing for convergence.
+parts:
+- id: a-single-step-is-very-exact
+  title: A single step is very exact
+- id: many-steps-are-a-disaster
+  title: Many steps are a disaster
+- id: what-is-true
+  title: What is true

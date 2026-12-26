@@ -1,0 +1,26 @@
+id: x.ana.steps.areas
+kind: problem
+cluster: ana-steps
+status: draft
+title: Equal areas, step by step
+gist: A calculated planet obeys the second law of Kepler exactly, for every size of the step.
+body: |-
+  A planet in the plane has the place $q\ne0$ and the speed $p$, and the force on it points to the sun at $0$ or away from it: $q'=p$, $p'=g(|q|)\,q$ with some function $g:(0,\infty)\to\mathbb R$. For $q=(q_1,q_2)$ and $p=(p_1,p_2)$ let $A(q,p)=q_1p_2-q_2p_1$.
+
+  (a) Show that $A$ does not change in a step $\tilde p=p+h\,g(|q|)\,q$, $\tilde q=q+h\,\tilde p$, as long as no place is $0$.
+
+  (b) Let $q_0,q_1,q_2,\ldots$ be the calculated places. Show that the triangles with the corners $0,q_k,q_{k+1}$ all have the same area.
+
+  (c) Does Euler's method have this property?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: ana.steps.shears
+  capability: apply
+- atom: ana.steps.symmetric
+  capability: apply
+cue: hinted
+difficulty:
+- idea

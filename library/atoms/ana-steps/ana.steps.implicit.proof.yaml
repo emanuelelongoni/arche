@@ -1,0 +1,57 @@
+id: ana.steps.implicit.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Multiply by the new distance
+gist: The product of the equation for the difference with the difference itself has no harmful term.
+body: |-
+  *The idea*
+
+  Take the difference of two steps and multiply it by the new difference. The part with $f$ is not positive.
+
+  *The argument*
+
+  *Step 1.* Let $x=z+hf(t+h,x)+r$ and $x'=z'+hf(t+h,x')$. Then $|x-x'|\le|z-z'|+|r|$. For
+  $$|x-x'|^2=\langle z-z'+r,x-x'\rangle+h\langle f(t+h,x)-f(t+h,x'),x-x'\rangle\le(|z-z'|+|r|)\,|x-x'|.$$
+  If $x\ne x'$, divide by $|x-x'|$. With $r=0$ this is (a).
+
+  *Step 2.* We have $y(t_{k+1})=y(t_k)+hf(t_{k+1},y(t_{k+1}))+r_k$ with $|r_k|\le\frac{h^2M}2$. This is Taylor's formula at the end of the step: $y(t_k)=y(t_{k+1})-hy'(t_{k+1})+r_k'$ with $|r_k'|\le\frac{h^2M}2$.
+
+  *Step 3.* By the first step with $x=y(t_{k+1})$ and $x'=z_{k+1}$ we get $|y(t_{k+1})-z_{k+1}|\le|y(t_k)-z_k|+\frac{h^2M}2$. So after $k$ steps the error is at most $k\,\frac{h^2M}2=\frac{t_kM}2h$. $\blacksquare$
+
+  *Remarks*
+
+  The bound contains no Lipschitz constant of $f$. The price is that in each step an equation has to be solved. If $V$ has finite dimension and $f$ is continuous, it always has a solution. This is not proved here. For $f(t,x)=Ax+c(t)$ it follows from (a), because $1-hA$ is then injective.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.implicit
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $x=z+hf(t+h,x)+r$ and $x'=z'+hf(t+h,x')$.
+  title: One step brings nothing apart
+- id: s2
+  output: We have $y(t_{k+1})=y(t_k)+hf(t_{k+1},y(t_{k+1}))+r_k$ with $|r_k|\le\frac{h^2M}2$.
+  title: The error of a true step
+- id: s3
+  output: By the first step with $x=y(t_{k+1})$ and $x'=z_{k+1}$ we get $|y(t_{k+1})-z_{k+1}|\le|y(t_k)-z_k|+\frac{h^2M}2$.
+  title: The errors add up
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The inequality for f
+  used_in:
+  - s1
+  - s3
+- hypothesis: y has a bounded second derivative
+  used_in:
+  - s2

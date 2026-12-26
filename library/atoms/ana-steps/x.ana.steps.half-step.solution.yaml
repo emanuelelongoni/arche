@@ -1,0 +1,42 @@
+id: x.ana.steps.half-step.solution
+kind: solution
+cluster: ana-steps
+status: draft
+title: Subtract the known part of the error
+gist: Twice the better value minus the worse one has no error of the first order.
+body: |-
+  *The idea*
+
+  The two results are both too small, one by about twice as much as the other.
+
+  *The argument*
+
+  *Step 1.* We have $\ln z_n=n\ln\bigl(1+\frac1n\bigr)=1-\frac1{2n}+O\bigl(\frac1{n^2}\bigr)$. So $z_n=e\cdot e^{-\frac1{2n}+O(1/n^2)}=e\bigl(1-\frac1{2n}\bigr)+O\bigl(\frac1{n^2}\bigr)$.
+
+  *Step 2.* Take $2z_{2n}-z_n$. By the first step this is $2e\bigl(1-\frac1{4n}\bigr)-e\bigl(1-\frac1{2n}\bigr)+O\bigl(\frac1{n^2}\bigr)=e+O\bigl(\frac1{n^2}\bigr)$.
+
+  *Step 3.* The numbers are $z_1=2$, $z_2=\frac94=2.25$ and $z_4=\bigl(\frac54\bigr)^4=\frac{625}{256}\approx2.441$. So $2z_2-z_1=2.5$ and $2z_4-z_2\approx2.633$. The first combination is nearer to $e$ than $z_4$, although it needs only three steps in all and $z_4$ needs four. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.steps.half-step
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\ln z_n=n\ln\bigl(1+\frac1n\bigr)=1-\frac1{2n}+O\bigl(\frac1{n^2}\bigr)$.
+  title: The first error
+- id: s2
+  output: Take $2z_{2n}-z_n$.
+  title: The combination
+  after:
+  - s1
+- id: s3
+  output: The numbers are $z_1=2$, $z_2=\frac94=2.25$ and $z_4=\bigl(\frac54\bigr)^4=\frac{625}{256}\approx2.441$.
+  title: The numbers
+  after:
+  - s2

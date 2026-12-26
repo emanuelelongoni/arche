@@ -1,0 +1,23 @@
+id: ana.steps.trapezium
+kind: statement
+cluster: ana-steps
+status: draft
+title: The mean of the two ends
+gist: The rule that takes the mean of the directions at both ends decays exactly when the true solution does.
+body: |-
+  The *trapezium rule* goes from $z$ at the time $t$ to a point $x$ with $x=z+\frac h2\bigl(f(t,z)+f(t+h,x)\bigr)$, where $h>0$. For $y'=\lambda y$ with $\lambda\in\mathbb C$ and $h\lambda\ne2$ one step multiplies by
+  $$R(h\lambda)=\frac{1+\frac{h\lambda}2}{1-\frac{h\lambda}2}.$$
+
+  (a) $|R(z)|<1$ if and only if $\operatorname{Re}z<0$, and $|R(z)|=1$ if and only if $\operatorname{Re}z=0$, for $z\ne2$.
+
+  (b) So for each $h>0$ the calculated values tend to $0$ if and only if the solutions of $y'=\lambda y$ do.
+
+  (c) $R(z)\to-1$ for $|z|\to\infty$. For the implicit method of Euler the factor is $\frac1{1-z}$, which tends to $0$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.no-explicit
+  capability: read
+  reason: No explicit method has this property.

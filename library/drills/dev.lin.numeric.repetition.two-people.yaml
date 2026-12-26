@@ -1,0 +1,173 @@
+owner: dev.lin.numeric.repetition.two-people
+piles:
+- name: rounds
+  title: One round
+  show: 2
+  place: after "that it leaves alone"
+  note: '*Which value is the newest one?* The two methods differ only in this. For the test on the size of the diagonal,
+    look at one row at a time, and divide by the entry on the diagonal.'
+  items:
+  - id: dev.lin.numeric.repetition.two-people/one-round
+    marks: {purpose: do-one-round, capability: apply, about: [lin.numeric.dominant], needs: [], world: two equations, load: 1,
+      belief: Both methods give the same numbers after one round.}
+    form: numbers
+    question: Solve the first equation of $2x + y = 8$, $x + 2y = 10$ for $x$ and the second for $y$, beginning with $x
+      = 0$, $y = 0$. Jacobi's method uses the old values in both equations. The method of Gauss and Seidel puts the new
+      $x$ into the second equation. What are the values after one round?
+    rows:
+    - $x$ in both methods
+    - $y$ in Jacobi's method
+    - $y$ in the method of Gauss and Seidel
+    answer:
+    - 4
+    - 5
+    - 3
+    explanation: From $y = 0$ the first equation gives $x = 4$ in both methods. With the old $x = 0$ the second one gives
+      $y = \frac{10}{2} = 5$, and with the new $x = 4$ it gives $y = \frac{10 - 4}{2} = 3$. The solution is $(2, 4)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPeople.lean
+      declaration: Arche.Drills.Items.TwoPeople.one_round
+      scope: To be written.
+  - id: dev.lin.numeric.repetition.two-people/row-test
+    marks: {purpose: test-the-diagonal, capability: recognise, about: [lin.numeric.dominant], needs: [], world: 2 by 2 matrices,
+      load: 1, belief: A large diagonal entry in one row is enough.}
+    form: choice
+    many: true
+    question: In which of these matrices is, in each row, the absolute value of the diagonal entry larger than the sum of
+      the absolute values of the other entries?
+    options:
+    - $\begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 2 \\ 1 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 5 \\ \frac1{10} & 1 \end{pmatrix}$
+    - $\begin{pmatrix} -4 & 3 \\ 1 & -2 \end{pmatrix}$
+    notes:
+    - ''
+    - Is $2$ larger than $2$?
+    - Look at the first row.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'Take absolute values and compare row by row: $3 > 1$ and $4 > 2$ in the first matrix, $4 > 3$ and $2 >
+      1$ in the last one. In the second matrix the first row has $2$ and $2$, and in the third it has $1$ and $5$. For these
+      two the test says nothing. Jacobi''s method converges for them all the same, because the products $\frac22 \cdot \frac13$
+      and $5 \cdot \frac1{10}$ are less than $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPeople.lean
+      declaration: Arche.Drills.Items.TwoPeople.row_test
+      scope: To be written.
+- name: longrun
+  title: In the end, and on the way
+  show: 2
+  place: after "speak about the end only"
+  note: '*Two different questions.* Whether all errors die out is decided by the eigenvalues, complex ones included. What
+    an error does in the first rounds has to be calculated from the matrix.'
+  items:
+  - id: dev.lin.numeric.repetition.two-people/which-die-out
+    marks: {purpose: decide-by-eigenvalues, capability: recognise, about: [lin.numeric.iteration], needs: [], world: 2 by
+        2 matrices, load: 2, belief: All entries must be less than one.}
+    form: choice
+    many: true
+    question: For which matrices $G$ does $G^kx$ tend to $0$ for every vector $x$ in the plane?
+    options:
+    - $\begin{pmatrix} 0.9 & 100 \\ 0 & 0.9 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 2 \\ 0.3 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0.5 & 0.6 \\ 0.6 & 0.5 \end{pmatrix}$
+    - $\begin{pmatrix} -1 & 0 \\ 0 & 0.5 \end{pmatrix}$
+    notes:
+    - ''
+    - ''
+    - Try $(1, 1)$.
+    - Try $(1, 0)$.
+    answer:
+    - 0
+    - 1
+    explanation: This happens if and only if all eigenvalues have absolute values less than $1$. They are $0.9$ twice, then
+      $\pm\sqrt{0.6}$, then $1.1$ and $-0.1$, and $-1$ and $0.5$. In the third matrix $(1, 1)$ is multiplied by $1.1$ in
+      each step. In the fourth $(1, 0)$ jumps to $(-1, 0)$ and back.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPeople.lean
+      declaration: Arche.Drills.Items.TwoPeople.which_die_out
+      scope: To be written.
+  - id: dev.lin.numeric.repetition.two-people/first-worse
+    marks: {purpose: worse-before-better, capability: apply, about: [lin.numeric.false-each-step, lin.numeric.iteration],
+      needs: [], world: 2 by 2 matrices, load: 2, belief: With small eigenvalues every step helps.}
+    form: numbers
+    question: Let $G = \begin{pmatrix} \frac12 & 12 \\ 0 & \frac12 \end{pmatrix}$ and $x_0 = (0, 8)$, and $x_{k+1} = Gx_k$.
+      What is the first entry of $x_1$, $x_2$, $x_3$ and $x_4$?
+    rows:
+    - $x_1$
+    - $x_2$
+    - $x_3$
+    - $x_4$
+    answer:
+    - 96
+    - 96
+    - 72
+    - 48
+    explanation: 'The second entry is halved each time: $8, 4, 2, 1$. The first one is half of the old first entry plus
+      $12$ times the old second entry: $96$, then $48 + 48$, then $48 + 24$, then $36 + 12$. Both eigenvalues are $\frac12$,
+      so in the end everything tends to $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPeople.lean
+      declaration: Arche.Drills.Items.TwoPeople.first_worse
+      scope: To be written.
+- name: forget
+  title: What remains of a mistake
+  show: 2
+  place: after "asking it often"
+  note: '*Follow one mistake alone.* It is multiplied by the same factor in every later round. If a new one is made each
+    time, they form a geometric series, and one adds them up.'
+  items:
+  - id: dev.lin.numeric.repetition.two-people/limit-of-errors
+    marks: {purpose: sum-of-mistakes, capability: apply, about: [lin.numeric.self-correction], needs: [], world: a repetition,
+      load: 2, belief: The errors of a thousand rounds add up to a thousand times one error.}
+    form: numbers
+    question: In a repetition the distance from the solution is multiplied by at most $q$ in each round, and then an error
+      of length at most $\frac{1}{1000}$ is added. The first guess and the errors are not known. Which bound for the distance
+      can one give in the limit of many rounds? Write it in thousandths, as small as possible.
+    rows:
+    - $q = \frac12$
+    - $q = \frac{9}{10}$
+    - $q = \frac{99}{100}$
+    answer:
+    - 2
+    - 10
+    - 100
+    explanation: The errors add up to at most $\frac{1}{1000}(1 + q + q^2 + \cdots) = \frac{1}{1000} \cdot \frac{1}{1 -
+      q}$. The first guess fades away. If all errors point in the same direction and have the largest allowed size, the
+      distance comes as close to this sum as one likes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPeople.lean
+      declaration: Arche.Drills.Items.TwoPeople.limit_of_errors
+      scope: To be written.
+  - id: dev.lin.numeric.repetition.two-people/one-mistake
+    marks: {purpose: sum-of-mistakes, capability: explain, about: [lin.numeric.self-correction], needs: [], world: a repetition,
+      load: 1, belief: A mistake stays in the calculation for ever.}
+    form: choice
+    question: A repetition $x_{k+1} = Gx_k + c$ satisfies $\|Gx\| \le \frac12\|x\|$ for all $x$. In one single round a vector
+      of length $1$ is added by mistake. How far is the sequence ten rounds later, at most, from where it would have been
+      without the mistake?
+    options:
+    - $1$
+    - $\frac{1}{1024}$
+    - $\frac{1}{20}$
+    - This depends on $c$.
+    notes:
+    - The mistake is multiplied by $G$, too.
+    - ''
+    - The factors are multiplied, not added.
+    - Subtract the two sequences.
+    answer: 1
+    explanation: The difference of the two sequences is multiplied by $G$ in each round, and $c$ drops out. After ten rounds
+      its length is at most $\frac{1}{2^{10}} = \frac{1}{1024}$. The start and the number of the round do not matter.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPeople.lean
+      declaration: Arche.Drills.Items.TwoPeople.one_mistake
+      scope: To be written.

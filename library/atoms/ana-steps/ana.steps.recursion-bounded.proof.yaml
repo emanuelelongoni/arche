@@ -1,0 +1,48 @@
+id: ana.steps.recursion-bounded.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Write the sequence as a power series
+gist: The power series of such a sequence is a rational function, and its partial fractions show how fast the sequence
+  grows.
+body: |-
+  *The idea*
+
+  The recursion says that the power series with the coefficients $x_k$ becomes a polynomial when it is multiplied by a fixed polynomial.
+
+  *The argument*
+
+  *Step 1.* If the condition fails, there is an unbounded sequence. Let $\varrho(w)=0$ with $|w|>1$. Then $x_k=w^k$ is a solution, and it is unbounded. Let $|w|=1$ and $\varrho(w)=\varrho'(w)=0$. Then $x_k=kw^k$ is a solution, because
+  $$\sum_ja_j(k+j)w^{k+j}=kw^k\varrho(w)+w^{k+1}\varrho'(w)=0.$$
+  If the $a_j$ are real, the real and the imaginary parts of $x_k$ are solutions too, and one of them is unbounded.
+
+  *Step 2.* If the condition holds, every solution is bounded. Let $q(s)=\sum_ja_{m-j}s^j$. With the zeros $w_1,\ldots,w_m$ of $\varrho$, each as often as it occurs, $q(s)=\prod_i(1-w_is)$. In the formal product of $q(s)$ and $\sum_kx_ks^k$ the coefficient of $s^{k+m}$ is $\sum_ja_jx_{k+j}=0$ for $k\ge0$. So $\sum_kx_ks^k=\frac{P(s)}{q(s)}$ with a polynomial $P$. By partial fractions this is a polynomial plus a sum of terms $\frac{c}{(1-ws)^i}$, where $w\ne0$ is a zero of $\varrho$ and $i$ is at most its multiplicity. The coefficient of $s^k$ in such a term is $c\binom{k+i-1}{i-1}w^k$. For $|w|<1$ it tends to $0$. For $|w|=1$ we have $i=1$, and its absolute value is $|c|$.
+
+  *Step 3.* There is one constant. A solution is determined by its first $m$ terms. Let $x^{(i)}$ be the solution with $x^{(i)}_i=1$ and $x^{(i)}_j=0$ for the other $j<m$. By the second step it is bounded by some $K_i$. Every solution is $\sum_{i<m}x_ix^{(i)}$, so $K=\sum_iK_i$ will do. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.recursion-bounded
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the condition fails, there is an unbounded sequence.
+  title: Zeros that spoil it
+- id: s2
+  output: If the condition holds, every solution is bounded.
+  title: Zeros that do no harm
+- id: s3
+  output: There is one constant.
+  title: One constant for all
+  after:
+  - s2
+hypotheses:
+- hypothesis: The zeros outside and on the unit circle
+  used_in:
+  - s1
+  - s2

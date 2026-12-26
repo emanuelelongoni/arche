@@ -1,0 +1,30 @@
+id: ana.steps.symmetric
+kind: statement
+cluster: ana-steps
+status: draft
+title: Symmetry in time gives an even order
+gist: If a step backwards undoes a step forwards, the first error that remains has an even power, so a rule of order
+  one is already of order two.
+body: |-
+  Let $f:\mathbb R^d\to\mathbb R^d$ be infinitely differentiable, and let $\Phi:(-\delta,\delta)\times\mathbb R^d\to\mathbb R^d$, $(h,x)\mapsto\Phi_h(x)$, be infinitely differentiable with $\Phi_0(x)=x$ and
+  $$\Phi_{-h}(\Phi_h(x))=x\qquad\text{for all }h,x.$$
+  Let $x\in\mathbb R^d$, and let $\phi_h(x)$ be the value at the time $h$ of the solution of $y'=f(y)$ with $y(0)=x$. Let $p\ge1$, and suppose that for every $x$
+  $$\phi_h(x)-\Phi_h(x)=c(x)\,h^{p+1}+O(h^{p+2})\qquad(h\to0),$$
+  where $c$ is continuous and the bound in $O$ is the same for all points in some neighbourhood of $x$. If $c(x)\ne0$ for some $x$, then $p$ is even.
+
+  *An example*
+
+  For $q'=a(p)$, $p'=b(q)$ let one step be
+  $$p'=p+\tfrac h2b(q),\qquad q_1=q+h\,a(p'),\qquad p_1=p'+\tfrac h2b(q_1).$$
+  This is called *leapfrog*. A step with $-h$ undoes it, and it agrees with the solution up to terms with $h^2$ at least. So its order is at least $2$, if $a$ and $b$ are infinitely differentiable.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.one-step
+  capability: read
+  reason: The order of a method.
+parts:
+- id: an-example
+  title: An example

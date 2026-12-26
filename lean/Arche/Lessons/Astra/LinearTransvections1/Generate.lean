@@ -101,14 +101,15 @@ private theorem memAll {g : SpecialLinearGroup ι F} (u : ι → F) (f : Module.
       apply Matrix.ext_of_mulVec_single
       intro i
       change g • (Pi.single i (1 : F)) = (1 : Matrix ι ι F) *ᵥ _
-      rcases z with z|z <;> simp [hg, z]
+      rw [one_mulVec, hg]
+      rcases z with z|z <;> simp [z]
     rw [e]; exact one_mem _
   exact Subgroup.subset_closure ⟨u, f, (not_or.mp z).1, (not_or.mp z).2, h, hg⟩
 
 private theorem elem_act {i j : ι} (h : i ≠ j) (c : F) (x : ι → F) :
     SpecialLinearGroup.transvection h c • x = x + (c * x j) • Pi.single i (1 : F) := by
-  simp [SpecialLinearGroup.smul_def, SpecialLinearGroup.transvection_coe, Matrix.add_mulVec,
-    single_mulVec_eq, Pi.single_smul']
+  change ((1 : Matrix ι ι F) + single i j c) *ᵥ x = _
+  rw [add_mulVec, one_mulVec, single_mulVec_eq]
 
 private theorem elem_sub : elems ι F ⊆ Subgroup.closure (allT ι F) := by
   rintro _ ⟨t,rfl⟩
@@ -124,7 +125,8 @@ private theorem prod_mem (L : List (TransvectionStruct ι F)) :
   | cons t L ih =>
     rw [List.map_cons, List.prod_cons]
     exact ⟨mul_mem (Subgroup.subset_closure ⟨t, rfl⟩) ih.1, by
-      rw [SpecialLinearGroup.coe_mul, toSpecialLinearGroup_coe, ih.2]; rfl⟩
+      change t.toMatrix * (L.map toSpecialLinearGroup).prod.val = _
+      rw [ih.2]; rfl⟩
 
 def Generates (n : ℕ) (F : Type*) [Field F] : Prop :=
   Subgroup.closure (elems (Fin (n+1)) F) = ⊤ ∧ Subgroup.closure (allT (Fin (n+1)) F) = ⊤
@@ -139,19 +141,155 @@ theorem byRows (n : ℕ) (F : Type*) [Field F] :
     obtain ⟨L,R,h⟩ := reduce g.val (g.2.trans_ne one_ne_zero)
     have eq : (L.map toSpecialLinearGroup).prod * g * (R.map toSpecialLinearGroup).prod = 1 := by
       apply Subtype.ext
-      rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, (prod_mem L).2,
-        (prod_mem R).2, h]
+      change (L.map toSpecialLinearGroup).prod.val * g.val * (R.map toSpecialLinearGroup).prod.val = 1
+      rw [(prod_mem L).2, (prod_mem R).2, h]
       simp [g.2]
     have : g = (L.map toSpecialLinearGroup).prod⁻¹ * (R.map toSpecialLinearGroup).prod⁻¹ :=
       eq_inv_mul_iff_mul_eq.mpr (eq_inv_of_mul_eq_one_left eq)
     rw [this]
     exact mul_mem (inv_mem (prod_mem L).1) (inv_mem (prod_mem R).1)
-  exact ⟨⟨he, top_unique (he ▸ Subgroup.closure_le.mpr elem_sub)⟩, reduce⟩
+  refine ⟨⟨he, top_unique ?_⟩, reduce⟩
+  rw [← he]
+  exact (Subgroup.closure_le _).2 elem_sub
 
-#check Matrix.ext_of_mulVec_single
-#check LinearMap.det_toMatrix'
-#check LinearMap.transvection.det
-#check Matrix.SpecialLinearGroup.smul_def
-#check Pi.single_smul
-#check Pi.single_smul'
-end Arche.Lessons.Astra.LinearTransvections1.Generate
+
+private theorem elemMem {i j : ι} (h : i ≠ j) (c : F) :
+    SpecialLinearGroup.transvection h c ∈ Subgroup.closure (elems ι F) :=
+  Subgroup.subset_closure ⟨⟨i,j,h,c⟩,rfl⟩
+
+private theorem trans (u : ι → F) (f : Module.Dual F (ι → F)) (h : f u = 0) :
+    ∃ g ∈ Subgroup.closure (allT ι F), ∀ x, g • x = x + f x • u := by
+  let g : SpecialLinearGroup ι F := ⟨LinearMap.toMatrix' (LinearMap.transvection f u),
+    by rw [LinearMap.det_toMatrix', LinearMap.transvection.det, h, add_zero]⟩
+  have act (x : ι → F) : g • x = x + f x • u := by
+    change LinearMap.toMatrix' (LinearMap.transvection f u) *ᵥ x = _
+    rw [LinearMap.toMatrix'_mulVec]
+    rfl
+  exact ⟨g, memAll u f h act, act⟩
+
+private theorem off (v : Fin (n+2) → F) (hv : v ≠ 0) :
+    ∃ k ∈ Subgroup.closure (elems (Fin (n+2)) F), (k = 1 ∨ k ∈ elems (Fin (n+2)) F) ∧
+    ∃ i, i ≠ 0 ∧ (k • v) i ≠ 0 := by
+  by_cases h : ∃ i, i ≠ 0 ∧ v i ≠ 0
+  · exact ⟨1, one_mem _, .inl rfl, by rwa [one_smul]⟩
+  push Not at h
+  have h0 : v 0 ≠ 0 := fun z => hv (funext fun i => if hi : i = 0 then hi.symm ▸ z else h i hi)
+  have ne : (1 : Fin (n+2)) ≠ 0 := one_ne_zero
+  refine ⟨_, elemMem ne (1 : F), .inr ⟨⟨1,0,ne,1⟩,rfl⟩, 1, ne, ?_⟩
+  simp [elem_act, h 1 ne, h0]
+
+/-- At most two steps to the first basis vector. The first (if needed)
+makes the vector independent of it, then a functional takes value 1 on both. -/
+private theorem move (v : Fin (n+2) → F) (hv : v ≠ 0) :
+    ∃ s ∈ Subgroup.closure (allT (Fin (n+2)) F), s • v = Pi.single 0 1 := by
+  obtain ⟨k, _, kt, i, hi, hx⟩ := off v hv
+  have hk : k ∈ Subgroup.closure (allT (Fin (n+2)) F) :=
+    kt.elim (fun e => e.symm ▸ one_mem _) (fun h => elem_sub h)
+  let w := k • v
+  let f : Module.Dual F (Fin (n+2) → F) := LinearMap.proj 0 +
+    ((1 - w 0) / w i) • LinearMap.proj i
+  have f1 : f (Pi.single 0 1) = 1 := by simp [f, Pi.single_eq_of_ne hi]
+  have fw : f w = 1 := by
+    change w 0 + (1 - w 0) / w i * w i = 1
+    rw [div_mul_cancel₀ _ hx, add_sub_cancel]
+  obtain ⟨g,hg,act⟩ := trans (Pi.single 0 1 - w) f (by rw [map_sub, f1, fw, sub_self])
+  refine ⟨g*k, mul_mem hg hk, ?_⟩
+  rw [mul_smul, act, fw, one_smul]
+  exact add_sub_cancel _ _
+
+private def tailLin : (Fin (n+1) → F) →ₗ[F] (Fin n → F) where
+  toFun x i := x i.succ
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+private theorem lift_T (g : SL(n,F)) (h : g ∈ Subgroup.closure (allT (Fin n) F)) :
+    ∃ k ∈ Subgroup.closure (allT (Fin (n+1)) F), ∀ x : Fin (n+1) → F,
+      tailLin (k • x) = g • tailLin x ∧ (k • x) 0 = x 0 := by
+  induction h using Subgroup.closure_induction with
+  | mem g hg =>
+    obtain ⟨u, f, _, _, hz, ha⟩ := hg
+    let v : Fin (n+1) → F := Fin.cons 0 u
+    have tv : tailLin v = u := by funext i; simp [tailLin, v]
+    obtain ⟨k, hk, act⟩ := trans v (f.comp tailLin) (by rw [LinearMap.comp_apply, tv, hz])
+    refine ⟨k, hk, fun x => ?_⟩
+    rw [act, map_add, map_smul, tv, ha]
+    exact ⟨rfl, by simp [v]⟩
+  | one => exact ⟨1,one_mem _,fun x => by simp⟩
+  | mul g h _ _ i j =>
+    obtain ⟨k, hk, a⟩ := i
+    obtain ⟨l, hl, b⟩ := j
+    exact ⟨k*l, mul_mem hk hl, fun x => by
+      rw [mul_smul, mul_smul, (a _).1, (a _).2, (b _).1, (b _).2]; exact ⟨rfl,rfl⟩⟩
+  | inv g _ i =>
+    obtain ⟨k, hk, a⟩ := i
+    refine ⟨k⁻¹, inv_mem hk, fun x => ?_⟩
+    have ax := a (k⁻¹ • x)
+    rw [smul_inv_smul] at ax
+    exact ⟨by rw [ax.1,inv_smul_smul], ax.2.symm⟩
+
+private theorem residual (g : SL(n+1,F)) (h : ∀ x, tailLin (g • x) = tailLin x)
+    (fix : g • (Pi.single 0 1 : Fin (n+1) → F) = Pi.single 0 1) :
+    g ∈ Subgroup.closure (allT (Fin (n+1)) F) := by
+  let f : Module.Dual F (Fin (n+1) → F) :=
+    (LinearMap.proj 0).comp g.val.mulVecLin - LinearMap.proj 0
+  have a (x : Fin (n+1) → F) : f x = (g • x) 0 - x 0 := rfl
+  apply memAll (Pi.single 0 1) f (by rw [a, fix, sub_self])
+  intro x
+  funext i
+  cases i using Fin.cases with
+  | zero => simp [a]
+  | succ i =>
+    simp only [Pi.add_apply, Pi.smul_apply, Pi.single_eq_of_ne (Fin.succ_ne_zero _),
+      smul_zero, add_zero]
+    exact congrFun (h x) i
+
+private theorem viaTail (n : ℕ) (g : SL(n+1,F)) :
+    g ∈ Subgroup.closure (allT (Fin (n+1)) F) := by
+  induction n with
+  | zero =>
+    have hg : g = 1 := by
+      apply Subtype.ext
+      ext i j
+      fin_cases i; fin_cases j
+      have h := g.2
+      rw [det_fin_one] at h
+      exact h
+    rw [hg]; exact one_mem _
+  | succ n ih =>
+    let e : Fin (n+2) → F := Pi.single 0 1
+    have he : e ≠ 0 := fun h => one_ne_zero (α := F) (by simpa [e] using congrFun h 0)
+    have hv : g • e ≠ 0 := fun h => he ((MulAction.injective g) (h.trans (smul_zero g).symm))
+    obtain ⟨s, hs, hv'⟩ := move _ hv
+    let a := s * g
+    have af : a • e = e := (mul_smul s g e).trans hv'
+    have col (i) : a.val i 0 = e i := by
+      change a.val *ᵥ Pi.single 0 1 = e at af
+      rw [mulVec_single_one] at af
+      exact congrFun af i
+    let b : SL(n+1,F) := ⟨a.val.submatrix Fin.succ Fin.succ, by
+      have d := a.2
+      rw [det_succ_column_zero, Fin.sum_univ_succ] at d
+      simpa [col,e] using d⟩
+    have ab (x : Fin (n+2) → F) : tailLin (a • x) = b • tailLin x := by
+      funext i
+      change (a.val *ᵥ x) i.succ = (b.val *ᵥ (fun j => x j.succ)) i
+      rw [mulVec, dotProduct, Fin.sum_univ_succ, col]
+      simp [e, b, mulVec, dotProduct]
+    obtain ⟨k, hk, act⟩ := lift_T b (ih b)
+    have kfix : k • e = e := by
+      funext i
+      cases i using Fin.cases with
+      | zero => exact (act e).2
+      | succ i =>
+        have t : tailLin e = 0 := by funext j; simp [tailLin,e]
+        have q := (act e).1
+        rw [t,smul_zero,← t] at q
+        exact congrFun q i
+    have r : a*k⁻¹ ∈ Subgroup.closure (allT (Fin (n+2)) F) := by
+      apply residual
+      · intro x
+        rw [mul_smul, ab, ← (act _).1, smul_inv_smul]
+      · change (a*k⁻¹) • e = e
+        rw [mul_smul, inv_smul_eq_iff.mpr kfix.symm, af]
+    have m := mul_mem (inv_mem hs) (mul_mem r hk)
+    simpa [a] using m

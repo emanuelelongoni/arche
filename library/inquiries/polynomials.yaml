@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: your-own-method
+  title: A method that always ends
+  question: |-
+    Somebody gives you polynomials with integer coefficients and wants to know for each whether it factors over the rational numbers into two polynomials of positive degree.
+
+    1. Write a plan: which test do you try first, which next, and why in this order? Use tests with prime numbers, with values, with slopes and with derivatives.
+    2. Try your plan on $X^4 + X + 1$, $X^5 - 5X + 5$, $X^4 - 10X^2 + 1$, $X^6 + 4X^3 + 8$ and $X^8 + X^4 + 1$, and on two polynomials that you make yourself: one that should be easy for the plan and one that should be hard.
+    3. Does your plan always come to an end with the right answer? If not, find a method that does, even if it is slow. *A way to begin:* if $g$ divides $f$, then $g(0)$ divides $f(0)$, and $g(1)$ divides $f(1)$. How many values determine $g$?
+    4. How much work is your slow method for degree $10$? What would you improve first?
+  good:
+    - "For each polynomial there is a proof at the end, either two factors or a reason why there are none."
+    - "The slow method comes with a proof that it always ends and that its answer is right."
+    - "It is said what happens when one of the values is $0$."
+  note: |-
+    Three of the five polynomials are irreducible over the rational numbers, and two factor.
+  why: |-
+    *Turn single tricks into a method.* A trick may fail. A method says what comes next, and why it has to stop.
+- id: how-many-stay-whole
+  title: How many polynomials are irreducible?
+  question: |-
+    1. List the irreducible polynomials modulo $2$ of degree $1$, $2$, $3$ and $4$. How many of all $2^n$ polynomials of degree $n$ are irreducible? If you can, let a program go on to degree $8$, and do the same modulo $3$ with leading coefficient $1$.
+    2. Guess roughly which part of all polynomials of degree $n$ is irreducible.
+    3. Now take all permutations of $n$ things. Which part of them moves all things around in one single cycle? Prove your answer.
+    4. Compare. A polynomial modulo $p$ has a list of the degrees of its irreducible factors, and a permutation has a list of the lengths of its cycles. How often does each list occur, for degree $3$ and degree $4$ modulo $2$, $3$ and $5$, and for permutations of $3$ and $4$ things?
+    5. How far does the likeness go? Where does it fail, and does the failure become smaller for large $p$?
+  good:
+    - "The tables are checked by adding up: all polynomials of a degree must occur once."
+    - "The statement on permutations is proved, and that on polynomials is called a guess, unless it is proved."
+    - "It says what to do with repeated factors, which have no counterpart among the permutations."
+  note: |-
+    Modulo $2$ the numbers of irreducible polynomials of degree $1$ to $6$ are $2, 1, 2, 3, 6, 9$. Modulo $3$, with leading coefficient $1$, they are $3, 3, 8, 18$ for degree $1$ to $4$. These numbers were found by a program.
+  why: |-
+    *Count the same thing in two places.* Permutations and polynomials have nothing to do with each other at first sight, and their numbers say something else.
+- id: fermat-for-polynomials
+  title: Fermat's equation with polynomials
+  question: |-
+    Take polynomials with complex coefficients.
+
+    1. Find polynomials $f$, $g$, $h$, not all constant and without a common root, with $f^2 + g^2 = h^2$. What does your example have to do with right triangles?
+    2. Now let $f^3 + g^3 = h^3$, with the same conditions. Differentiate the equation, and combine the two equations so that $h$ disappears. What must $h^2$ divide? Compare the degrees.
+    3. What do you get for other exponents $n \ge 3$? Where does the argument fail for $n = 2$?
+    4. Try the same with whole numbers in the place of the polynomials. Which step has no counterpart?
+    5. Look for another question on whole numbers that becomes easier for polynomials, and one that does not.
+  good:
+    - "The case in which the combination of $f$, $g$ and their derivatives is $0$ is treated."
+    - "It is shown, and not only said, that $f$, $g$ and $h$ have in pairs no common root."
+    - "The last parts name the missing tool exactly."
+  note: |-
+    For whole numbers the statement for all $n \ge 3$ is Fermat's last theorem, proved by Wiles in 1995 with very different means. We quote this. For polynomials one page is enough.
+  why: |-
+    *Take a hard question to an easier world.* Polynomials have a derivative and numbers have none. Here one can see how much this one tool is worth.

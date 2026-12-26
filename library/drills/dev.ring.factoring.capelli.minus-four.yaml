@@ -1,0 +1,150 @@
+owner: dev.ring.factoring.capelli.minus-four
+piles:
+- name: reasons
+  title: Is there a reason?
+  show: 3
+  place: before "One prime number"
+  note: '*Two questions are enough.* Is the constant a power whose exponent is a prime divisor of $n$? And if $4$ divides
+    $n$, is it $-4$ times a fourth power? The field matters for both.'
+  items:
+  - id: dev.ring.factoring.capelli.minus-four/factors-over-q
+    marks: {purpose: find-the-reason, capability: recognise, about: [ring.factoring.capelli], needs: [], world: rational
+        polynomials, load: 2}
+    form: choice
+    many: true
+    question: Which of these polynomials factor over the rational numbers into two polynomials of positive degree?
+    options:
+    - $X^5 - 8$
+    - $X^6 - 8$
+    - $X^9 + 27$
+    - $X^4 + 9$
+    - $X^8 + 324$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: $8 = 2^3$, and $3$ divides $6$. $-27 = (-3)^3$, and $3$ divides $9$. $-324 = -4 \cdot 81 = -4 \cdot 3^4$,
+      and $4$ divides $8$. But $8$ is no fifth power, and $-9$ is neither a square nor $-4$ times a fourth power.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour2/Rational.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour2.Rational.factors
+      scope: "All five rational factorization decisions with two positive degrees."
+  - id: dev.ring.factoring.capelli.minus-four/exponents-for-a
+    marks: {purpose: find-the-reason, capability: apply, about: [ring.factoring.capelli], needs: [], world: rational polynomials,
+      load: 1}
+    form: choice
+    question: For which $n \ge 1$ does $X^n - 9$ factor over the rational numbers into two polynomials of positive degree?
+    options:
+    - for no $n$
+    - for all $n \ge 2$
+    - exactly for the even $n$
+    - exactly for the multiples of $4$
+    answer: 2
+    explanation: $9 = 3^2$ is a square, and no $q$th power for an odd prime number $q$. It is positive, so it is not $-4b^4$.
+      So only the prime number $2$ gives a reason, and it has to divide $n$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour2/Rational.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour2.Rational.exponents
+      scope: "For every positive exponent as in the page criterion, factorization into two positive degrees iff even."
+  - id: dev.ring.factoring.capelli.minus-four/field-matters
+    marks: {purpose: find-the-reason, capability: recognise, about: [ring.factoring.capelli], needs: [], world: any field,
+      load: 2, belief: 'A polynomial is irreducible or not, whatever the field.'}
+    form: choice
+    many: true
+    question: Over which of these fields does $X^4 + 1$ factor into two polynomials of positive degree?
+    options:
+    - the rational numbers
+    - the real numbers
+    - all $r + si$ with rational $r$ and $s$
+    - the field with $5$ elements
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: 'The two reasons are: $-1$ is a square in the field, or $-1 = -4b^4$, which means $4b^4 = 1$. Among the
+      real numbers $b = \tfrac1{\sqrt2}$ satisfies this. In the field of all $r + si$ with rational $r$, $s$ and in the
+      field with $5$ elements $-1$ is a square, since $2^2 = -1$ modulo $5$. Among the rational numbers there is neither.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour2/Fields.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour2.Fields.fields
+      scope: "All four answers, rational coordinates of the Gaussian field, both factorization criteria as alternatives and the numerical witnesses."
+- name: roots
+  title: Powers in the larger field
+  show: 3
+  place: before "A root is no power in its field, from memory"
+  note: '*Use the determinant of multiplication.* It is multiplicative, and for a root of odd prime degree it gives the
+    number back. For square roots compare the coefficients instead.'
+  items:
+  - id: dev.ring.factoring.capelli.minus-four/root-is-a-square
+    marks: {purpose: power-in-the-larger-field, capability: recognise, about: [ring.factoring.capelli], needs: [], world: rational
+        numbers, load: 2, belief: 'If a is no square, its root is none in the larger field.'}
+    form: choice
+    many: true
+    question: Let $\beta$ be a complex number with $\beta^2 = a$, where $a$ is a rational number and no square of a rational
+      number. For which $a$ is $\beta$ a square of some $x + y\beta$ with rational $x$ and $y$?
+    options:
+    - $a = -1$
+    - $a = -4$
+    - $a = -16$
+    - $a = -\tfrac14$
+    - $a = 2$
+    answer:
+    - 1
+    - 3
+    explanation: This holds exactly for $a = -4x^4$ with a rational $x \ne 0$. $-4$ belongs to $x = 1$, and $-\tfrac14 =
+      -4 \cdot \tfrac1{16}$ to $x = \tfrac12$. Here $\bigl(\tfrac12 + \tfrac12 i\bigr)^2 = \tfrac i2$. For $-1$ and $-16$
+      one would need $x^4 = \tfrac14$ or $x^4 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour2/Root.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour2.Root.root
+      scope: "General equivalence for nonsquare rational a and all five decisions for either complex root."
+  - id: dev.ring.factoring.capelli.minus-four/determinant-of-multiplication
+    marks: {purpose: use-the-determinant, capability: apply, about: [ring.factoring.capelli], needs: [], world: a field
+        of cube roots, load: 1}
+    form: numbers
+    question: Let $\beta$ be the real cube root of $5$. The numbers $r + s\beta + t\beta^2$ with rational $r$, $s$, $t$
+      form a vector space with the basis $1, \beta, \beta^2$. What is the determinant of the multiplication by the given
+      number?
+    rows:
+    - $\beta$
+    - $\beta^2$
+    - $2$
+    answer:
+    - 5
+    - 25
+    - 8
+    explanation: Multiplication by $\beta$ moves the basis elements around, and the last one goes to $5 \cdot 1$. This gives
+      $5$. Determinants of products are products, so $\beta^2$ gives $25$. Multiplication by $2$ stretches three basis elements
+      by $2$, which gives $8$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour2/Det.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour2.Det.determinant
+      scope: "Power basis in the field generated by the real cube root of five and all three multiplication determinants."
+  - id: dev.ring.factoring.capelli.minus-four/degree-of-the-root
+    marks: {purpose: find-the-degree, capability: apply, about: [ring.factoring.capelli], needs: [], world: real roots,
+      load: 2, belief: The nth root of a number always has degree n.}
+    form: numbers
+    question: What is the smallest degree of a polynomial, other than $0$, with rational coefficients that has the given
+      real number as a root?
+    rows:
+    - $\sqrt[9]2$
+    - $\sqrt[4]9$
+    - $\sqrt[5]4$
+    - $\sqrt[6]{25}$
+    answer:
+    - 9
+    - 2
+    - 5
+    - 3
+    explanation: $X^9 - 2$ and $X^5 - 4$ are irreducible, because $2$ is no cube and $4$ is no fifth power. $\sqrt[4]9 =
+      \sqrt3$ is a root of $X^2 - 3$. And $\sqrt[6]{25} = \sqrt[3]5$ is a root of $X^3 - 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour2/Degree.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour2.Degree.degree
+      scope: "All four real radicals, their minimal polynomials and least possible degrees via the single-edge criterion."

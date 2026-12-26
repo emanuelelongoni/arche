@@ -1,0 +1,139 @@
+owner: dev.ring.factoring.count.five-equations
+piles:
+- name: equations
+  title: Solutions count factors
+  show: 3
+  place: before "An element that splits"
+  note: '*Count boxes, not elements.* Each irreducible factor gives a field, and in each field exactly the constants solve
+    the equation. The number of solutions is a power of $p$ whose exponent is the number of factors.'
+  items:
+  - id: dev.ring.factoring.count.five-equations/factors-from-solutions
+    marks: {purpose: count-by-dimension, capability: apply, about: [ring.factoring.count], needs: [], world: polynomials
+        modulo p, load: 1}
+    form: numbers
+    question: Let $f$ be a polynomial of positive degree without repeated factors, with coefficients modulo $p$. The equation
+      $a^p = a$ has the given number of solutions among the remainders modulo $f$. How many irreducible factors has $f$?
+    rows:
+    - $p = 2$, $8$ solutions
+    - $p = 5$, $5$ solutions
+    - $p = 3$, $9$ solutions
+    - $p = 2$, $16$ solutions
+    answer:
+    - 3
+    - 1
+    - 2
+    - 4
+    explanation: 'With $r$ factors there are $p^r$ solutions: $8 = 2^3$, $5 = 5^1$, $9 = 3^2$ and $16 = 2^4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Solutions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Solutions.rows
+      scope: "For all four rows derive the number of distinct monic irreducible factors from the fixed-point count in the quotient and the squarefree hypothesis."
+  - id: dev.ring.factoring.count.five-equations/solutions-in-a-field
+    marks: {purpose: solve-in-a-field, capability: apply, about: [ring.factoring.count], needs: [], world: finite fields,
+      load: 1, belief: By Fermat every element satisfies the equation.}
+    form: choice
+    question: In a field with $8$ elements every element satisfies $a^8 = a$, and it contains $0$ and $1$. How many of its
+      elements satisfy $a^2 = a$?
+    options:
+    - $2$
+    - $8$
+    - $1$
+    - $4$
+    answer: 0
+    explanation: $a^2 - a = a(a - 1)$ has at most two roots in a field, and $0$ and $1$ are roots. The other six elements
+      satisfy $a^8 = a$, but not $a^2 = a$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Solutions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Solutions.eight
+      scope: "For every field of size eight exactly zero and one are fixed by squaring and all eight are fixed by the eighth power."
+  - id: dev.ring.factoring.count.five-equations/without-the-derivative
+    marks: {purpose: check-the-hypothesis, capability: explain, about: [ring.factoring.count], needs: [], world: polynomials
+        modulo p, load: 1, belief: 'If only the constants solve the equation, f is irreducible.'}
+    form: choice
+    question: Modulo $2$ let $f = X^2$. Among the remainders modulo $f$ the solutions of $a^2 = a$ are only $0$ and $1$.
+      What can one conclude?
+    options:
+    - $f$ is irreducible.
+    - $f$ has exactly two different irreducible factors.
+    - The equation is not linear here.
+    - The count tells nothing about irreducibility here, because a factor is repeated.
+    answer: 3
+    explanation: $X^2 = X \cdot X$ is not irreducible. If a factor may be repeated, only two solutions do not mean that $f$ is irreducible. Here the derivative
+      of $f$ is $0$, so $f$ divides it, and one sees that a factor is repeated.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Repeated.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Repeated.withoutTheDerivative
+      scope: "All four options. Squaring is linear, X² has a repeated factor and zero derivative, and only 0 and 1 are fixed both here and for an irreducible quintic."
+- name: cycles
+  title: Double and come back
+  show: 3
+  place: before "The dimension is the number of factors, from memory"
+  note: '*Follow a remainder modulo $n$.* Multiply by $p$ until it comes back. Do not forget the cycle of zero. The numbers
+    of steps are the degrees of the factors.'
+  items:
+  - id: dev.ring.factoring.count.five-equations/count-the-cycles
+    marks: {purpose: count-by-cycles, capability: apply, about: [ring.factoring.roots-of-unity], needs: [], world: polynomials
+        modulo p, load: 2}
+    form: numbers
+    question: How many irreducible factors has the polynomial modulo $2$?
+    rows:
+    - $X^5 - 1$
+    - $X^7 - 1$
+    - $X^{15} - 1$
+    answer:
+    - 2
+    - 3
+    - 5
+    explanation: 'Modulo $5$: $\{0\}$ and $\{1, 2, 4, 3\}$. Modulo $7$: $\{0\}$, $\{1, 2, 4\}$ and $\{3, 6, 5\}$. Modulo
+      $15$: $\{0\}$, $\{5, 10\}$, $\{1, 2, 4, 8\}$, $\{3, 6, 12, 9\}$ and $\{7, 14, 13, 11\}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Cycles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Cycles.countTheCycles
+      scope: "The exact three factor counts from the full orbit tables for doubling modulo 5, 7 and 15."
+  - id: dev.ring.factoring.count.five-equations/degrees-modulo-three
+    marks: {purpose: count-by-cycles, capability: apply, about: [ring.factoring.roots-of-unity], needs: [], world: polynomials
+        modulo p, load: 2}
+    form: choice
+    question: Which degrees have the irreducible factors of $X^8 - 1$ modulo $3$?
+    options:
+    - $1, 7$
+    - $1, 1, 6$
+    - $1, 1, 2, 2, 2$
+    - $1, 1, 1, 1, 4$
+    - $2, 2, 2, 2$
+    answer: 2
+    explanation: 'Multiply by $3$ modulo $8$: $\{0\}$, $\{4\}$ (since $12 = 4$), $\{1, 3\}$, $\{2, 6\}$ and $\{5, 7\}$.
+      So the degrees are $1, 1, 2, 2, 2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Cycles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Cycles.degreeChoices
+      scope: "All five degree lists checked via the five orbits of tripling modulo eight, including arbitrary reordering."
+  - id: dev.ring.factoring.count.five-equations/splitting-element
+    marks: {purpose: split-with-an-element, capability: explain, about: [ring.factoring.count], needs: [], world: polynomials
+        modulo p, load: 2, belief: One element of B always separates all factors.}
+    form: choice
+    many: true
+    question: Let $f$ be a polynomial modulo $2$ with leading coefficient $1$, without repeated factors, and with exactly
+      three irreducible factors. Let $h$ be a polynomial, not constant and of smaller degree than $f$, such that $f$ divides
+      $h^2 - h$. Which statements are true?
+    options:
+    - $f = \gcd(f, h) \cdot \gcd(f, h + 1)$
+    - Exactly one of the two greatest common divisors is irreducible.
+    - Both greatest common divisors are irreducible.
+    - $h$ divides $f$.
+    answer:
+    - 0
+    - 1
+    explanation: In each of the three boxes $h$ is $0$ or $1$, and not the same in all three, since $h$ is not a constant
+      modulo $f$. So $f = \gcd(f, h) \cdot \gcd(f, h + 1)$ with two factors of positive degree. One of them is irreducible
+      and the other is a product of two irreducible polynomials. So one element $h$ does not separate all three.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Split.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Split.splitting
+      scope: "Product and exactly one irreducible gcd, with X⁴−X and X³ refuting the proposed divisibility."

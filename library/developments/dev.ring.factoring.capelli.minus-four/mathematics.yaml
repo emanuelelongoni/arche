@@ -1,0 +1,62 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: X^4 + 4b^4 = (X^2 - 2bX + 2b^2)(X^2 + 2bX + 2b^2) over every commutative ring. Over Q, X^n + 4 with n at least 1 is a product of two polynomials
+    of positive degree if and only if 4 divides n.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/Binomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.Binomials.minus_four
+    scope: "The factorization identity holds for any two elements of any commutative ring, including the indeterminate and constant in a polynomial ring. Uses the existing Capelli certificate to characterize positive-degree rational factors of X^n + 4 for every positive n."
+- id: m2
+  place: '"One prime number"'
+  claim: Let q be prime, K a field and a in K no q-th power. Then X^q - a is irreducible over K.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/Binomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.Binomials.prime_case
+    scope: "For every field and prime q, a non-qth-power gives an irreducible binomial. Reuses the existing constant-term and coprime-exponent proof."
+- id: m3
+  place: '"Where the number -4 comes from"'
+  claim: Let a in K be no square, b^2 = a in a larger field. If b or -b is (x + yb)^2 with x, y in K, then a = -4x^4. If b = -4c^4 with c in K(b), then
+    a = -4x^4 for some x in K.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/EvenRoot.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.EvenRoot.even_root
+    scope: "For a nonsquare a in any field and a square root b in an extension, derives a = −4x^4 for the given x whenever either sign of b is (x+yb)^2. Also descends the exceptional fourth power from K(b) to K."
+- id: m4
+  place: '"Odd prime numbers"'
+  claim: Let q be an odd prime, a in K no q-th power, L = K(b) with b^q = a. The determinant of multiplication by b on L over K is a. If b = c^r in L for
+    a prime r, a is an r-th power in K. If b = -4c^4 in L, a = -4d^4 with d in K. So b is no q-th power in L.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/OddRoot.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.OddRoot.odd_root
+    scope: "For an odd prime root b of a non-qth-power in any field, multiplication by b on K(b) has determinant a. Descends powers of any natural exponent and −4 times fourth powers, excluding b being a qth power in its own field."
+- id: m5
+  place: '"Odd prime numbers", the last question'
+  claim: The cube root of 4 is the square of an element of the field that it generates over Q.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/Cube.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.Cube.square_in_generated_field
+    scope: "For every cube root of four in a field over the rationals, its square divided by two lies in its generated field, cubes to two and squares to the given root."
+- id: m6
+  place: '"Take the root in two steps"'
+  claim: X^9 - 2 is irreducible over Q. If X^m - b is irreducible over K(b), where b is a root of the irreducible polynomial X^q - a over K, then X^(qm)
+    - a is irreducible over K.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/Tower.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.Tower.certificate
+    scope: "Proves X^9−2 irreducible over the rationals via two cubic steps, and the general tower criterion from irreducibility over K and K(b), with b in any extension and no extra basis hypothesis."
+- id: m7
+  place: The problem "The piano has no pure intervals"
+  claim: For m at least 1 the polynomial X^m - 2 is irreducible over Q. If s > 0 and s^12 = 2, s^k is rational if and only if 12 divides k, and 1, s, ...,
+    s^11 are linearly independent over Q.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCapelliMinusFour1/Piano.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCapelliMinusFour1.Piano.certificate
+    scope: "Proves irreducibility of X^m−2 for positive m, rationality of powers of the positive twelfth root exactly at multiples of twelve for natural and integer exponents, and linear independence of powers zero through eleven. Uses the valuation of two for rationality."

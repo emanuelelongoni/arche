@@ -1,0 +1,159 @@
+owner: dev.ring.circle.cut.one-point-removed
+piles:
+- name: circle
+  title: Which denominators help on the circle?
+  show: 3
+  place: before "The same for numbers"
+  note: '*Look for a zero on the circle.* A denominator turns every ideal that contains one of its powers into the whole
+    ring. Ask which points disappear, and what this does to odd and even lists.'
+  items:
+  - id: dev.ring.circle.cut.one-point-removed/helpful-denominators
+    marks: {purpose: choose-a-denominator, capability: recognise, about: [ring.circle.cut], needs: [], world: functions
+        on the circle, load: 2, belief: Every denominator that is not a unit helps.}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. For which $f$ does every ideal of $T[\tfrac1f]$, the ring of all fractions $\tfrac
+      a{f^k}$ with $a$ in $T$ and $k \ge 0$, have one generator?
+    options:
+    - $\cos t$
+    - $2 - \cos t$
+    - $3$
+    - $1 + \cos t$
+    - $\sin t - \cos t$
+    - $\cos^2t + 2\sin^2t$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: This holds exactly if $f$ has a zero on the circle. $\cos t$ and $1 + \cos t$ and $\sin t - \cos t$ have
+      one. $2 - \cos t$ and $3$ have none, and $\cos^2t + 2\sin^2t = 1 + \sin^2t$ is at least $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleCutOnePointRemoved2/Circle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved2.Circle.helpful
+      scope: "All six decisions about principal ideals in the specified localizations by testing zeros of trigonometric polynomials."
+  - id: dev.ring.circle.cut.one-point-removed/project-the-point
+    marks: {purpose: project, capability: apply, about: [ring.circle.cut], needs: [], world: the plane, load: 1}
+    form: numbers
+    question: Project a point $(x, y)$ of the unit circle from $(0, 1)$ to the horizontal axis. It goes to $s = \tfrac x{1
+      - y}$. Find $s$.
+    rows:
+    - $(1, 0)$
+    - $(0, -1)$
+    - $(\tfrac45, \tfrac35)$
+    - $(-\tfrac35, \tfrac45)$
+    answer:
+    - 1
+    - 0
+    - 2
+    - -3
+    explanation: $\tfrac1{1 - 0} = 1$ and $\tfrac0{1 + 1} = 0$. And $\tfrac{4/5}{1 - 3/5} = \tfrac{4/5}{2/5} = 2$, and $\tfrac{-3/5}{1
+      - 4/5} = -3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleCutOnePointRemoved2/Circle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved2.Circle.project
+      scope: "All four real values by substitution in the supplied projection formula."
+  - id: dev.ring.circle.cut.one-point-removed/list-after-removal
+    marks: {purpose: see-what-disappears, capability: apply, about: [ring.circle.cut, ring.circle.ideals], needs: [], world: functions
+        on the circle, load: 2}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Admit the denominator $f = \cos t$, whose zeros are $\tfrac\pi2$ and $\tfrac{3\pi}2$.
+      Which ideals of $T$ become the whole ring in $T[\tfrac1f]$?
+    options:
+    - all functions that are $0$ at $\tfrac\pi2$
+    - all multiples of $\sin t$
+    - all multiples of $1 - \sin t$
+    - all multiples of $1 - \cos t$
+    answer:
+    - 0
+    - 2
+    explanation: An ideal becomes the whole ring exactly if it contains a power of $\cos t$. So its list must contain no
+      other points than $\tfrac\pi2$ and $\tfrac{3\pi}2$. How often they occur does not matter, because a power of $\cos
+      t$ has them as often as one likes. $\sin t$ and $1 - \cos t$ are $0$ at $t = 0$, where no power of $\cos t$ is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleCutOnePointRemoved2/Circle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved2.Circle.removal
+      scope: "All four extended ideals tested for equality with the whole ring via membership of a cosine power."
+- name: numbers
+  title: Division by two
+  show: 3
+  place: before "One generator with the half, from memory"
+  note: '*Units and pieces.* With the half all powers of two are units. A number that was a product of two trouble makers
+    can now fall apart. The norm $a^2 + 5b^2$ helps to find the pieces.'
+  items:
+  - id: dev.ring.circle.cut.one-point-removed/units-with-the-half
+    marks: {purpose: find-units, capability: recognise, about: [ring.factors.five-half], needs: [], world: a + b√−5, load: 1}
+    form: choice
+    many: true
+    question: Let $w = \sqrt{-5}$, and let $R$ be the ring of all $a + bw$ with integers $a$ and $b$. Let $R[\tfrac12]$
+      be the ring of all $\tfrac z{2^k}$ with $z$ in $R$. Which elements have an inverse in $R[\tfrac12]$?
+    options:
+    - $2$
+    - $-4$
+    - $3$
+    - $1 + w$
+    - $\tfrac18$
+    - $7$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: $2$, $-4$ and $\tfrac18$ have inverses. If an element $z$ of $R$ has an inverse in $R[\tfrac12]$, then $zz^\prime = 2^k$
+      with some $z^\prime$ in $R$, so the norm of $z$ is a power of $2$. But $3$ and $1 + w$ and $7$ have the norms $9$,
+      $6$ and $49$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleCutOnePointRemoved2/Half.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved2.Half.units
+      scope: "All six unit decisions, including the value of the inverse cube, plus the norm obstruction for integral numerators and the three norms."
+  - id: dev.ring.circle.cut.one-point-removed/split-with-the-half
+    marks: {purpose: split-again, capability: recognise, about: [ring.factors.five-half], needs: [], world: a + b√−5, load: 2,
+      belief: What is irreducible in the smaller ring stays irreducible.}
+    form: choice
+    many: true
+    question: Let $w = \sqrt{-5}$, and let $R$ be the ring of all $a + bw$ with integers $a$ and $b$. Which of the numbers
+      $3$, $7$, $1 + w$, $1 + 2w$ and $3 + w$ are prime in $R[\tfrac12]$, the ring of all $\tfrac z{2^k}$ with $z$ in $R$?
+    options:
+    - $3$
+    - $7$
+    - $1 + w$
+    - $1 + 2w$
+    - $3 + w$
+    answer:
+    - 2
+    - 4
+    explanation: $3 = \tfrac12(1 + w)(1 - w)$, and $7 = \tfrac12(3 + w)(3 - w)$, and $1 + 2w = -\tfrac12(1 - w)(3 - w)$.
+      No factor other than $\pm\tfrac12$ is a unit, so these three are not prime. $1 + w$ and $3 + w$ are.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleCutOnePointRemoved2/Half.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved2.Half.split
+      scope: "All five primality decisions, the three splittings, the prime factors and the unit factors."
+  - id: dev.ring.circle.cut.one-point-removed/true-about-denominators
+    marks: {purpose: see-what-disappears, capability: explain, about: [ring.circle.cut, ring.factors.five-half], needs: [],
+      world: integral domains, load: 2, belief: Denominators always repair factorisation.}
+    form: choice
+    many: true
+    question: Let $R$ be an integral domain and $f \ne 0$ an element. Let $R[\tfrac1f]$ be the ring of all $\tfrac a{f^k}$
+      with $a$ in $R$ and $k \ge 0$. Which statements are always true?
+    options:
+    - If every ideal of $R$ has one generator, so has every ideal of $R[\tfrac1f]$.
+    - If $f$ is a unit of $R$, then $R[\tfrac1f] = R$.
+    - An irreducible element of $R$ is irreducible in $R[\tfrac1f]$.
+    - In $R[\tfrac1f]$ factorisation is unique.
+    answer:
+    - 0
+    - 1
+    explanation: 'If $a$ generates the ideal of all elements of $R$ in $J$, it generates $J$. So one generator is inherited.
+      If $f$ is a unit, nothing is added. An irreducible element of $R$ can become a unit or a product: $3$ is irreducible
+      among the numbers $a + b\sqrt{-5}$ and splits after division by $2$ is allowed. And $f = 1$ repairs nothing.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleCutOnePointRemoved2/General.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved2.General.general
+      scope: "Both universal properties and counterexamples to both other choices, including the splitting of three and the denominator one."

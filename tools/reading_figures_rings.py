@@ -1105,3 +1105,222 @@ with Fig("rows", 118) as f:
         f.text(10, y + 5, f"modulo {p}", "start", 12)
         for d in range(5):
             f.dot(X(d), y, "a" if d in sums(ds) else "c", 7)
+
+
+# ---------------------------------------------------------------- What if a prime divides almost all coefficients?
+folder("dev.ring.factoring.one-edge.a-tilted-line")
+
+with Fig("heights", 104) as f:
+    height = lambda a: next(k for k in range(20) if a % 2 ** (k + 1))
+    s = 18
+    for x0, name, cs in ((14, "_X_³ + 4", (4, 0, 0, 1)), (92, "_X_⁴ + 4", (4, 0, 0, 0, 1)), (194, "_X_² − 2_X_ + 2", (2, -2, 1))):
+        n, y0 = len(cs) - 1, 66
+        for i in range(n + 1):
+            for h in range(3):
+                f.dot(x0 + s * i, y0 - s * h, "h", 1.6)
+        a, b = height(cs[0]), height(cs[-1])
+        f.line(x0, y0 - s * a, x0 + s * n, y0 - s * b, "l")
+        for i, c in enumerate(cs):
+            if c:
+                f.dot(x0 + s * i, y0 - s * height(c), "a", 4)
+        for i in range(1, n):
+            if (a * (n - i) + b * i) % n == 0:
+                f.dot(x0 + s * i, y0 - s * (a * (n - i) + b * i) // n, "c", 4.5)
+        f.text(x0 + s * n / 2, 96, name, size=12)
+
+with Fig("table", 150) as f:
+    s, x0, y0, i0, j0 = 22, 70, 20, 2, 1
+    for i in range(5):
+        for j in range(4):
+            if i < i0 or j < j0:
+                f.path(f"M{x0 + s * i} {y0 + s * j}h{s}v{s}h{-s}Z", "wash")
+    for i in range(5):
+        for j in range(4):
+            f.path(f"M{x0 + s * i} {y0 + s * j}h{s}v{s}h{-s}Z", "h")
+            if i + j == i0 + j0:
+                f.dot(x0 + s * i + s / 2, y0 + s * j + s / 2, "a" if (i, j) == (i0, j0) else "c", 5)
+    f.text(x0 + s * i0 + s / 2, 13, "_i_₀", size=13)
+    f.text(x0 - 14, y0 + s * j0 + 16, "_j_₀", size=13)
+    f.text(x0 + s * 2.5, 134, "_i_", size=13)
+    f.text(x0 + s * 5 + 14, y0 + s * 2 + 4, "_j_", size=13)
+
+
+# ---------------------------------------------------------------- What stands in the place of a missing divisor?
+folder("dev.ring.circle.ideals.three-points")
+
+with Fig("pairs", 72) as f:
+    P = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    for n, pairs in enumerate((((0, 2), (1, 3)), ((0, 1), (2, 3)), ((0, 3), (1, 2)))):
+        cx, cy, r = 43 + 85 * n, 36, 27
+        f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 72):.1f} {cy + r * math.sin(2 * math.pi * i / 72):.1f}" for i in range(72)) + "Z", "h")
+        for a, b in pairs:
+            f.line(cx + r * P[a][0], cy - r * P[a][1], cx + r * P[b][0], cy - r * P[b][1], "l")
+        for x, y in P:
+            f.dot(cx + r * x, cy - r * y, "a", 4)
+
+
+# ---------------------------------------------------------------- Must one be able to divide in order to have one generator?
+folder("dev.ring.euclid.nineteen-principal.double-the-quotient")
+
+with Fig("discs", 214) as f:
+    s, ox, oy, h = 40, 108, 150, math.sqrt(19) / 2
+    grid = [(a + b / 2, b * h) for b in (0, 1) for a in range(-3, 4)]
+    grid = [(x, y) for x, y in grid if -1.7 <= x <= 2.7]
+    for x, y in grid:
+        f.path("M" + "L".join(f"{ox + s * (x + math.cos(2 * math.pi * i / 72)):.1f} {oy - s * (y + math.sin(2 * math.pi * i / 72)):.1f}" for i in range(72)) + "Z", "h")
+    for x, y in grid:
+        f.dot(ox + s * x, oy - s * y, "b", 3)
+    assert min(math.hypot(x - .25, y - h / 2) for x, y in grid) > 1
+    f.line(ox, oy, ox + s / 2, oy - s * h, "l")
+    f.dot(ox + s / 4, oy - s * h / 2, "a", 4.5)
+    f.text(ox - 4, oy + 18, "0", size=13)
+    f.text(ox + s + 2, oy + 18, "1", size=13)
+    f.text(ox + s / 2 + 8, oy - s * h - 6, "_θ_", "start", 14)
+
+
+# ---------------------------------------------------------------- Can one see that a factor occurs twice without finding it?
+folder("dev.ring.multiple.remove.nobody-looked")
+
+with Fig("graph", 150) as f:
+    F = lambda x: x ** 5 - x ** 4 - 3 * x ** 3 + x * x + 3 * x + 1
+    X, Y = lambda x: 90 + 62 * x, lambda y: 96 - 24 * y
+    g = (1 + math.sqrt(5)) / 2
+    assert max(abs(F(g)), abs(F(1 - g)), abs(F(-1))) < 1e-9
+    f.path(f"M8 {Y(0)}H248", "h")
+    xs = [-1.22 + 3.24 * i / 200 for i in range(201)]
+    f.path("M" + "L".join(f"{X(x):.1f} {Y(F(x)):.1f}" for x in xs if -2.1 < F(x) < 3.8), "l")
+    for x in (-1, 1 - g, g):
+        f.dot(X(x), Y(0), "a", 4)
+    f.text(X(-1) - 6, Y(0) - 10, "−1", size=13)
+
+
+# ---------------------------------------------------------------- Can X itself be a product?
+folder("dev.ring.factoring.x-itself.two-sheets")
+
+with Fig("sheets", 122) as f:
+    for k, (name, a, b) in enumerate((("modulo 2", "_X_", "1"), ("modulo 3", "1", "_X_"))):
+        y = 34 + 46 * k
+        f.path(f"M70 {y}H232L248 {y + 32}H86Z", "wash")
+        f.text(4, y + 21, name, "start", 12)
+        f.text(124, y + 22, a, size=16)
+        f.text(196, y + 22, b, size=16)
+    f.text(116, 20, "3_X_ + 4", size=13)
+    f.text(190, 20, "4_X_ + 3", size=13)
+
+
+# ---------------------------------------------------------------- Is it enough to look at the prime ideals?
+folder("dev.ring.gcd.prime-criterion.worst-exception")
+
+with Fig("hit", 140) as f:
+    def oval(cx, cy, rx, ry, tilt, cls):
+        c, s = math.cos(tilt), math.sin(tilt)
+        P = [(rx * math.cos(2 * math.pi * i / 72), ry * math.sin(2 * math.pi * i / 72)) for i in range(72)]
+        f.path("M" + "L".join(f"{cx + c * x - s * y:.1f} {cy + s * x + c * y:.1f}" for x, y in P) + "Z", cls)
+    oval(128, 102, 30, 21, 0, "wash")
+    oval(96, 74, 84, 44, .35, "l")
+    oval(160, 74, 84, 44, -.35, "l")
+    f.text(128, 107, "_M_")
+    for x, y, n in ((44, 52, "_s_"), (212, 52, "_s_′"), (122, 60, "_ss_′")):
+        f.dot(x, y, "a", 4)
+        f.text(x + 12, y + 5, n, "start", 13)
+
+
+# ---------------------------------------------------------------- How does one check a factorisation in many variables?
+folder("dev.ring.poly.grid.put-in-numbers")
+
+with Fig("grid", 156) as f:
+    n = 0
+    for x in range(6):
+        for y in range(6):
+            zero = (x - y) * (x + y - 5) == 0
+            n += zero
+            f.dot(63 + 26 * x, 143 - 26 * y, "a" if zero else "h", 5 if zero else 3)
+    assert n == 12
+
+
+# ---------------------------------------------------------------- Can unique factorisation be repaired by admitting denominators?
+folder("dev.ring.circle.cut.one-point-removed")
+
+with Fig("proj", 138) as f:
+    cx, cy, r = 92, 72, 54
+    f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 90):.1f} {cy + r * math.sin(2 * math.pi * i / 90):.1f}" for i in range(90)) + "Z", "h")
+    f.path(f"M4 {cy}H252", "l")
+    for x, y in ((4 / 5, 3 / 5), (12 / 13, -5 / 13), (-5 / 13, -12 / 13)):
+        s = x / (1 - y)
+        ex, ey = (s, 0) if s > x > 0 and y > 0 else (x, y)
+        f.line(cx, cy - r, cx + r * ex, cy - r * ey, "l")
+        f.dot(cx + r * x, cy - r * y, "a", 4)
+        f.dot(cx + r * s, cy, "b", 3.5)
+    f.dot(cx, cy - r, "c", 5)
+    f.text(cx - 14, cy - r - 2, "_q_", size=14)
+    f.text(cx + 2 * r, cy + 20, "_s_", size=14)
+
+
+# ---------------------------------------------------------------- Is at least the number of factors the same?
+folder("dev.ring.factors.carlitz.black-beads")
+
+with Fig("strings", 128) as f:
+    for k in range(4):
+        x = 20 + 66 * k
+        f.path(f"M{x - 12} 34a12 12 0 0 1 12 -12H{x + 18}a12 12 0 0 1 0 24H{x}a12 12 0 0 1 -12 -12Z", "l")
+        f.dot(x, 34, "a", 6)
+        f.dot(x + 18, 34, "c", 6)
+    for k in range(2):
+        x = 26 + 132 * k
+        f.path(f"M{x - 14} 96a14 14 0 0 1 14 -14H{x + 72}a14 14 0 0 1 0 28H{x}a14 14 0 0 1 -14 -14Z", "l")
+        for i in range(4):
+            f.dot(x + 24 * i, 96, "a" if k == 0 else "c", 6)
+
+
+# ---------------------------------------------------------------- Why is factorisation unique on the sphere and not on the circle?
+folder("dev.ring.circle.sphere.one-minus-height")
+
+with Fig("table", 124) as f:
+    f.text(134, 18, "circle", size=13)
+    f.text(208, 18, "sphere", size=13)
+    for k, name in enumerate(("real", "complex")):
+        f.text(84, 55 + 48 * k, name, "end", 13)
+        for j in range(2):
+            x, y = 97 + 74 * j, 28 + 48 * k
+            f.path(f"M{x} {y}h74v48h-74Z", "h")
+            f.text(x + 37, y + 29, "no" if (k, j) == (0, 0) else "?", size=15)
+
+
+# ---------------------------------------------------------------- When does a power minus a number factor?
+folder("dev.ring.factoring.capelli.minus-four")
+
+with Fig("tower", 160) as f:
+    for y, basis in ((144, "1"), (84, "1, _β_, _β_²"), (24, "1, _α_, …, _α_⁸")):
+        f.dot(70, y, "a", 4)
+        f.text(88, y + 5, basis, "start", 14)
+    f.line(70, 138, 70, 90, "l")
+    f.line(70, 78, 70, 30, "l")
+    f.text(58, 119, "_β_³ = 2", "end", 12)
+    f.text(58, 59, "_α_³ = _β_", "end", 12)
+
+
+# ---------------------------------------------------------------- Can one count the factors modulo a prime before finding any?
+folder("dev.ring.factoring.count.five-equations")
+
+with Fig("boxes", 96) as f:
+    x = 18
+    for cols, rows in ((2, 1), (2, 2), (4, 2)):
+        w, h = 14 + 20 * cols, 14 + 20 * rows
+        f.path(f"M{x} {90 - h}h{w}v{h}h-{w}Z", "l")
+        for i in range(cols):
+            for j in range(rows):
+                f.dot(x + 17 + 20 * i, 73 - 20 * j, "a" if j == 0 and i < 2 else "h", 5 if j == 0 and i < 2 else 3.5)
+        x += w + 9
+
+with Fig("cycles", 116) as f:
+    f.text(36, 64, "0", size=16)
+    f.path("M44 52a13 13 0 1 0 -16 0", "l")
+    for cx, names in ((104, "124"), (200, "365")):
+        P = [(cx + 34 * math.sin(2 * math.pi * k / 3), 62 - 34 * math.cos(2 * math.pi * k / 3)) for k in range(3)]
+        for k in range(3):
+            (x0, y0), (x1, y1) = P[k], P[(k + 1) % 3]
+            f.text(x0, y0 + 5, names[k], size=16)
+            dx, dy = (x1 - x0) / math.hypot(x1 - x0, y1 - y0), (y1 - y0) / math.hypot(x1 - x0, y1 - y0)
+            ax, ay, bx, by = x0 + 13 * dx, y0 + 13 * dy, x1 - 13 * dx, y1 - 13 * dy
+            f.line(ax, ay, bx, by, "l")
+            f.path(f"M{bx - 7 * dx - 3.5 * dy:.1f} {by - 7 * dy + 3.5 * dx:.1f}L{bx:.1f} {by:.1f}L{bx - 7 * dx + 3.5 * dy:.1f} {by - 7 * dy - 3.5 * dx:.1f}", "l")

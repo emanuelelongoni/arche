@@ -82,7 +82,7 @@ Here is a reason that treats all odd primes at once. Let $p$ be an odd prime num
 
 [Make a root of $g$][^adjoin]: let $E$ be the ring of the polynomials over $\mathbb{F}_p$, where $g$ counts as $0$. As $g$ is irreducible, $E$ is a field. If $d$ is the degree of $g$, each element of $E$ is given by exactly one polynomial of degree less than $d$, so $E$ has $p^d$ elements. Let $x$ be the element that belongs to the letter $X$. As $g$ divides $X^4 + 1$, we have $x^4 = -1$, and so $x^8 = 1$.
 
-[^adjoin]: [Can one add a root that is not there?](/read/dev.ring.quotient.kill.adjoin-root)
+[^adjoin]: [How does one adjoin a root?](/read/dev.ring.quotient.kill.adjoin-root)
 
 :::pause
 Show that $m^2 - 1$ is divisible by $8$ for every odd integer $m$. What follows for $x^{p^2}$?

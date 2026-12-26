@@ -1,0 +1,62 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: search-for-two
+  title: Look for a second factorisation
+  question: |-
+    For a whole number $n \ge 1$ take all numbers $a + bw$ with integers $a$ and $b$, where $w^2 = -n$. The number $a^2 + nb^2$ is the norm of $a + bw$, and norms are multiplied.
+
+    1. Let $n$ be one of $1, 2, 3, \dots, 15$. Look for an element with two different factorisations into irreducible factors. Make a table that shows what you found, by hand or with a program.
+    2. For which $n$ did you find none? Can you prove for some of these that there is none?
+    3. Is there one element, or one kind of element, that has two factorisations for all large $n$? *A way to begin:* what can divide $2$?
+    4. In some of your examples both factorisations have the same number of factors, and perhaps in others not. For which $n$ did you find two different numbers? What would you have to know to be sure for the others?
+  good:
+    - "For each example it is shown that the factors cannot be split, and that they are not the same up to units."
+    - "It is said clearly for which $n$ something is proved, and for which $n$ nothing was found."
+    - "The general statement in the third part names the $n$ for which it holds, and the proof uses this."
+  note: |-
+    Only for $n = 1$ and $n = 2$ is factorisation unique in this ring. Try for $n \ge 3$ to factor $n$ or $n + 1$, whichever is even, in a second way. If one also admits halves where they fit, there are more such rings. A theorem of Heegner, Baker and Stark gives the whole list for negative numbers under the root, and it ends with $-163$. We quote this theorem and do not prove it.
+  why: |-
+    *Search, then find the one reason behind many examples.* Fifteen small searches look different, and one element explains nearly all of them.
+- id: functions-on-curves
+  title: Five curves, five rings
+  question: |-
+    For each of these curves take the real polynomials in $x$ and $y$, where two count as equal if their difference is a multiple of the equation of the curve:
+
+    - the parabola $y = x^2$,
+    - the hyperbola $xy = 1$,
+    - the circle $x^2 + y^2 = 1$,
+    - the curve $y^2 = x^3$,
+    - the pair of lines $xy = 0$.
+
+    1. Draw the curves. Which of the rings are integral domains?
+    2. Which elements are units? Compare the parabola and the hyperbola.
+    3. In which of the rings is factorisation unique? Where it is not, give an element with two factorisations.
+    4. Can you see the answer in the pictures? Say what a function with a single simple zero at a given point would mean, and where on each curve there is one.
+    5. Take a curve of your own.
+  good:
+    - "For the parabola and the hyperbola the ring is described by polynomials in one letter, and this is used."
+    - "For the curve $y^2 = x^3$ the points are written as $(t^2, t^3)$, and it is asked which polynomials in $t$ occur."
+    - "What the pictures suggest is kept apart from what is proved."
+  why: |-
+    *Let algebra and geometry explain each other.* A failure of factorisation has a place on the curve. Sometimes it is one bad point, and sometimes it is the whole curve.
+- id: map-of-properties
+  title: A map of six properties
+  question: |-
+    An integral domain can have these properties:
+
+    - one can divide with a remainder that is smaller,
+    - every ideal has one generator,
+    - any two elements have a greatest common divisor,
+    - every element, other than $0$ and the units, is a product of irreducible elements,
+    - irreducible elements are prime,
+    - factorisation exists and is unique.
+
+    1. Draw an arrow from one property to another if the first implies the second. Say for each arrow where it was proved, or prove it.
+    2. For each missing arrow look for a ring that shows that it must be missing. Take the rings that you have met: the integers, the numbers with $\sqrt{-5}$ and with $\sqrt{-19}$, the functions on the circle, the polynomials with integer coefficients and others.
+    3. Which gaps remain? What would a ring look like that fills one of them?
+    4. Which two properties together are the same as the last one? Find all such pairs.
+  good:
+    - "Every arrow has a reason, and every missing arrow has an example or a question mark."
+    - "It is said which arrows follow from others, so that the map stays readable."
+    - "The definition of each property is written down exactly, with the exceptions for $0$ and the units."
+  why: |-
+    *Bring order into many theorems.* A map shows at once what is known, what is only believed and which example is still missing.

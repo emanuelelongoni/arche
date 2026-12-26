@@ -2020,7 +2020,7 @@ Because one even permutation, used again under other names, gives all of them. I
 ### Why has the symmetric group on six points one symmetry too many?
 
 1. **When is an automorphism conjugation by a permutation?** 8 atoms.
-   - *Needs, traced:* [What can one note about a permutation if the notes are to be multiplied?](#alternating) · [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does an isomorphism keep?](#homs)
+   - *Needs, traced:* [What can one note about a permutation if the notes are to be multiplied?](#alternating) · [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles)
 2. **How do six points give six other points?** 8 atoms.
    - *Needs, traced:* [What can one note about a permutation if the notes are to be multiplied?](#alternating) · [Where do the other symmetries come from?](#aut) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [Which groups are sharply transitive on triples?](#multiply) · [When is an automorphism conjugation by a permutation?](#outer-six)
 

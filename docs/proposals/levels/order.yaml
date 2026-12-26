@@ -832,9 +832,8 @@ exact/which-modules-lose-nothing:
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 extensions-modules/what-pair-extensions-add-up:
   exact/what-chasing-diagram-really-prove: mod.exact.extensions uses mod.exact.five
-  factorise/how-chase-without-choosing: cat.abelian.yoneda-ext uses cat.abelian.elements
   factorise/there-enough-objects-catch-every: cat.abelian.yoneda-ext uses cat.abelian.injectives
-  factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.exactness
+  factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.elements
   local/free-near-every-point: mod.exact.extensions uses mod.exact.projective
 extensions-modules/what-tor-ext-continue:
   exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
@@ -854,8 +853,8 @@ complexes/how-total-complex-read-by:
   quotient-group/cosets-form-a-group: mod.columns.match uses grp.cosets.quotient-group, and 3 more
 complexes/what-remains-when-only-homology-counts:
   extensions-modules/what-tor-ext-continue: mod.homological.acyclic uses mod.exact.long
-  factorise/how-chase-without-choosing: cat.derived.triangles uses cat.abelian.elements, and 1 more
   factorise/there-enough-objects-catch-every: mod.homological.acyclic uses cat.abelian.injectives
+  factorise/what-needed-linear-algebra-without: cat.derived.triangles uses cat.abelian.elements, and 1 more
   local/which-properties-can-checked-at: mod.homological.acyclic uses mod.exact.flat
 spectral-sequences/what-filtered-complex-converge:
   homs/dividing-out-the-kernel: mod.columns.pages uses grp.homs.first-isomorphism, and 1 more
@@ -867,8 +866,7 @@ gabriel/what-cloud-points-look-like:
   gabriel/what-representations-line: ring.quivers.barcode uses ring.quivers.interval, and 1 more
   homology/why-has-boundary-no-boundary: ring.quivers.barcode uses top.simplicial.boundary
 krull-schmidt/why-local-endomorphism-rings-enough:
-  factorise/how-chase-without-choosing: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
-  factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.exactness, and 1 more
+  factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
   several/what-commuting-operators-share: grp.lie.polar uses lin.spectral.normal-commuting, and 1 more
@@ -943,20 +941,36 @@ deform-product/first-step:
   higher-cohomology/what-subgroup-know: grp.cohomology.cyclic uses grp.cohomology.shapiro
 loops-of-symmetry/central-term:
   lie-solvable/how-semisimplicity-tested: ring.lie.semisimple uses ring.lie.cartan
+factorise/what-image-without-elements:
+  through-maps/what-can-cancelled: cat.factor.sets-unique uses cat.cancel.injective, and 3 more
+factorise/what-can-ignored:
+  factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
+factorise/there-enough-objects-catch-every:
+  choice/how-many-forms-choice-appear: mod.exact.baer uses grp.order.zorn
+  factorise/what-needed-linear-algebra-without: cat.abelian.injective-hull uses cat.abelian.elements, and 1 more
+  infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
+free-forget/what-mean-free-on-something:
+  arrows-first/why-knowing-all-maps-out: cat.adjunction.four-forms uses cat.yoneda.core, and 1 more
+  subgroups/generate: grp.free.free-group-needs-rank-generators uses grp.foundations.generated-by-commuting, and 1 more
+free-forget/what-right-adjoint-preserve:
+  free-forget/what-mean-free-on-something: cat.adjunction.limits uses cat.adjunction.four-forms
+  monads/what-algebra-for-monad: cat.adjunction.kleisli uses cat.adjunction.monad
+free-forget/when-functor-have-adjoint:
+  free-forget/what-mean-free-on-something: cat.adjunction.freyd uses cat.adjunction.four-forms
+  free-forget/what-right-adjoint-preserve: cat.adjunction.freyd uses cat.adjunction.limits
 monads/what-algebra-for-monad:
-  free-forget/choices-fit: cat.adjunction.monad uses cat.adjunction.four-forms, and 1 more
+  free-forget/what-mean-free-on-something: cat.adjunction.monad uses cat.adjunction.four-forms, and 1 more
 monads/how-one-recognise-category-algebras:
   opens/what-replaces-sequences-when-sequences: cat.monads.compact uses top.compact.ultrafilter
 monads/what-algebra-monad-have-with:
-  arrows-first/why-knowing-all-maps-out: cat.adjunction.reflective uses cat.yoneda.restricted
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck, and 1 more
 yoneda-density/what-presheaves-for:
   arrows-first/why-knowing-all-maps-out: cat.adjunction.density uses cat.yoneda.core, and 1 more
   best-solution/one-object-answers: cat.yoneda.restricted uses cat.yoneda.hom
-  free-forget/choices-fit: cat.adjunction.cocompletion uses cat.adjunction.four-forms
+  free-forget/what-mean-free-on-something: cat.adjunction.cocompletion uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.cocompletion uses cat.adjunction.limits
 yoneda-density/what-best-way-extend-functor:
-  free-forget/choices-fit: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
+  free-forget/what-mean-free-on-something: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.kan-adjoint uses cat.adjunction.limits
   induction/what-adjoint-restriction: grp.chars.frobenius uses grp.chars.induced-formula
 functions-objects/what-take-name-function:

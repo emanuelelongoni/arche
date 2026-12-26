@@ -13,4 +13,12 @@ theorem variances_of_sums {Y : Fin 4 → Ω → ℝ} (H : Model P v Y) :
     Var[estimate Y ![1,1,-1,0]; P] = 3*v := by
   norm_num [H.var,Fin.sum_univ_succ]
 
+
+theorem which_are_uncorrelated {Y : Fin 3 → Ω → ℝ} (H : Model P v Y) :
+    cov[estimate Y ![1,1,0],estimate Y ![1,-1,0]; P] = 0 ∧
+    cov[estimate Y ![1,0,0],estimate Y ![1,1,0]; P] ≠ 0 ∧
+    cov[estimate Y ![1/3,1/3,1/3],estimate Y ![2/3,-1/3,-1/3]; P] = 0 ∧
+    cov[estimate Y ![1,-1,0],estimate Y ![1,1,-2]; P] = 0 := by
+  norm_num [H.cov,Fin.sum_univ_three,H.pos.ne']
+
 end Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Lengths

@@ -45,8 +45,7 @@ references:
 - tech.play-ping-pong
 annotations:
   uses_note:
-  - '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]],
-    [[grp.free.basis-criterion]].'
+  - '[[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].'
   packaging:
   - Direct, with a downward induction along the letters of the word ([[tech.play-ping-pong]]).
 requires:
@@ -62,3 +61,8 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Turn the moved-point test into injectivity of the induced map.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePingPong1/Letters.lean
+  declaration: Arche.Lessons.Astra.FreePingPong1.Letters.certificate
+  scope: Pairwise disjoint sets indexed by the signed letters, outside point, inverse equivalence and free basis
+    by induction on reduced words.

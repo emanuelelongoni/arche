@@ -1386,7 +1386,7 @@ Linear algebra with limits.
    - *Needs, traced:* [Can countably many thin sets fill the plane?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.
 4. **What do convex compact sets look like?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What is no longer compact?](#banach) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](topology.md#homology)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What is no longer compact?](#banach) · [Must some point stay where it is?](topology.md#homology)
 
 <a id="compact-operators"></a>
 

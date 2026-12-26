@@ -63,6 +63,17 @@ theorem projection (s : Finset ℤ) (c : ℤ → ℂ) (N : ℕ) (x : T) :
 
 def dirichlet (N : ℕ) : F := ∑ n ∈ band N, e n
 
+lemma expansion (M : ℕ) (h : 0 < M) :
+    K M = ∑ i ∈ (band M).filter (fun i => i.natAbs < M),
+      (1 - (i.natAbs : ℂ) / M) • e i := by
+  rw [K, poly, Finset.sum_filter]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  unfold w
+  split
+  · next hi =>
+      rw [Nat.cast_sub hi.le, sub_div, div_self (by exact_mod_cast h.ne' : (M : ℂ) ≠ 0)]
+  · next hi => rw [Nat.sub_eq_zero_of_le (le_of_not_gt hi), Nat.cast_zero, zero_div]; ext x; simp
+
 theorem fejer_limit (N : ℕ) :
     TendstoUniformly (fun M x => S N (K M) x) (dirichlet N) atTop ∧
     ∀ M : ℕ, 0 < M → (∫ x, ‖K M x‖ ∂μ) = 1 := by

@@ -48,8 +48,11 @@ lemma realize (a b c : ℕ) (h : a ≤ 9) (i : b ≤ a) (j : c ≤ b)
     have r := rk_succ_le N k
     have d : ranks a b c (k+1) ≤ ranks a b c k := by
       clear e ih hn r
-      simp only [ranks]
-      split_ifs <;> omega
+      rcases k with _|_|_|k
+      · exact h
+      · exact i
+      · exact j
+      · rfl
     rw [plus] at ih ⊢
     omega
 
@@ -73,7 +76,8 @@ lemma check (T : End ℂ V) (dim : finrank ℂ V = 9) (a b c : ℕ) (h : Fits T 
   have e : fall T = drops a b c := by unfold fall drops; rw [r]
   refine ⟨e,?_,?_⟩
   · intro root
-    have cond := (squares.1 ℂ V T).1 root
+    obtain ⟨S,eq⟩ := root
+    have cond : CondC T := eq.symm ▸ necessary S
     unfold CondC at cond
     rw [e] at cond
     exact ⟨cond 1 le_rfl,cond 2 (by decide)⟩

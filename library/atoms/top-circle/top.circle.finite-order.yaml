@@ -1,0 +1,25 @@
+id: top.circle.finite-order
+kind: statement
+cluster: top-circle
+status: draft
+title: If all points return at the same time, the map is a rotation in disguise
+gist: An orientation-preserving homeomorphism of the circle of which some power is the identity becomes a rotation
+  when every point gets the average of its shifted images as its new name.
+body: |-
+  Let $F:\mathbb R\to\mathbb R$ be continuous and strictly increasing with $F(x+1)=F(x)+1$, and let $f$ be the homeomorphism of $\mathbb R/\mathbb Z$ that it gives. Let $q\ge1$ be an integer such that $f^q$ is the identity. Then there is an integer $p$ with $F^q(x)=x+p$ for all $x$, and there is a homeomorphism $\varphi$ of the circle with
+  $$\varphi(f(x))=\varphi(x)+\frac pq\qquad\text{for all }x\in\mathbb R/\mathbb Z.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.rotation-number
+  capability: read
+  reason: Know lifts of circle maps and the rotation number.
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know what topologically conjugate means.
+relations:
+- relation: contrasts-with
+  target: top.circle.false-factor
+  reason: Without the assumption the names can fail to exist.

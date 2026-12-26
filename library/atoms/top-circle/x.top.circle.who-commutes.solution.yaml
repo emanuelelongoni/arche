@@ -1,0 +1,49 @@
+id: x.top.circle.who-commutes.solution
+kind: solution
+cluster: top-circle
+status: draft
+title: In the right names all of them are rotations
+gist: The change of names of Denjoy's theorem turns the whole set into the group of rotations.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a homeomorphism $\varphi$ of the circle such that $g\mapsto\varphi\circ g\circ\varphi^{-1}$ maps $Z$ bijectively onto the set of all rotations. By [[top.dynamics.rotation-number]] (b) $\alpha=\rho(F)$ is irrational, and by [[top.circle-maps.denjoy]] $f$ is conjugate to the rotation $R_\alpha$. By [[top.circle-maps.commuting]] (c) one homeomorphism $\varphi$ turns $f$ into $R_\alpha$ and each $g\in Z$ into a rotation. Conversely, for a rotation $R$ the map $\varphi^{-1}\circ R\circ\varphi$ commutes with $f$, since $R$ commutes with $R_\alpha$. It preserves the orientation, because $R$ does.
+
+  *Step 2.* Part (a) holds. The condition $g(x)=y$ says that the rotation $\varphi\circ g\circ\varphi^{-1}$ carries $\varphi(x)$ to $\varphi(y)$. There is exactly one such rotation.
+
+  *Step 3.* Part (b) holds. The bijection of Step 1 respects composition, and the rotations form a group isomorphic to $\mathbb R/\mathbb Z$.
+
+  *Step 4.* Both fail for $f(x)=x+\frac12$. The function $G(x)=x+\frac1{20}\sin4\pi x$ has the derivative $1+\frac\pi5\cos4\pi x>0$ and satisfies $G(x+\frac12)=G(x)+\frac12$. So it gives $g\in Z$. It fixes $0$, as the identity does, and it is not the identity. So (a) fails. For (b) let $K(x)=x+\frac1{40}\sin8\pi x$. Its derivative $1+\frac\pi5\cos8\pi x$ is positive and $K(x+\frac12)=K(x)+\frac12$, so $K$ gives an element of $Z$ too. It does not commute with $g$ on the circle: $G(K(\frac18))=\frac18+\frac1{20}$, and $K(G(\frac18))=K(\frac7{40})=\frac7{40}+\frac1{40}\sin\frac{7\pi}5$ differs from $\frac18+\frac1{20}=\frac7{40}$ by less than $\frac1{40}$ and not by $0$. So $Z$ is not commutative. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.circle.who-commutes
+requires:
+- atom: top.dynamics.rotation-number
+  capability: apply
+  reason: Without a periodic point the rotation number is irrational.
+- atom: top.circle-maps.denjoy
+  capability: apply
+  reason: The map is conjugate to a rotation.
+- atom: top.circle-maps.commuting
+  capability: apply
+  reason: A commuting homeomorphism becomes a rotation too.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a homeomorphism $\varphi$ of the circle such that $g\mapsto\varphi\circ g\circ\varphi^{-1}$ maps
+    $Z$ bijectively onto the set of all rotations.
+- id: s2
+  output: Part (a) holds.
+- id: s3
+  output: Part (b) holds.
+- id: s4
+  output: Both fail for $f(x)=x+\frac12$.
+lean:
+  path: lean/Arche/Lessons/Astra/TopCircle3/Commute.lean
+  declaration: Arche.Lessons.Astra.TopCircle3.Commute.who_commutes
+  scope: The orientation-preserving centralizer acts simply transitively and is isomorphic to the circle group.
+    Both conclusions fail for the half turn, by the two sine lifts.

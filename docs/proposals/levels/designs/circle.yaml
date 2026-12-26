@@ -1,0 +1,179 @@
+title: Maps of the circle
+question: When is a map of the circle a rotation in disguise?
+answer: >-
+  An orientation-preserving homeomorphism of the circle has one average speed, up to whole turns, its rotation number. If this number is irrational, the points of every orbit lie on the circle in the same order as those of the
+  rotation by this number, and a continuous map that may join points turns the one into the other. It joins none if the map has two continuous derivatives with the first one positive, or if one orbit is dense. A single continuous derivative is not enough.
+  If the number is rational, some points close up, and the map is a rotation in disguise only if all points do.
+belongs: >-
+  A reading belongs if it compares a continuous map of the circle with a rotation, or with multiplication by a whole number. How evenly the multiples of a number are spread belongs to number theory, averages
+  along orbits belong to ergodic theory, and the disturbance of rotations in more dimensions belongs to small divisors.
+readings:
+  - id: where-irrational-rotation-send-point
+    question: What does an orbit look like that never closes and never spreads out?
+    role: spine
+    answer: >-
+      Every step of a rotation keeps all distances. For an irrational angle the orbit still comes near every place, and it does so in an orderly way: at each moment the points visited divide the circle into arcs of at most
+      three lengths.
+    opening: >-
+      Mark a point on a circle of circumference $1$, go forward by $\frac{3-\sqrt5}2\approx0.382$, mark again, and go on until there are eight marks. Measure the gaps between neighbouring marks. You find only two lengths, about $0.146$ and $0.090$. Take one mark more. How many lengths do you expect
+      now, and how many after a hundred marks with another step?
+    able:
+      - prove that the marks of a rotation leave gaps of at most three lengths
+      - predict which gap the next mark will cut
+      - say why an irrational rotation has a dense orbit and still no unpredictable one
+    needs:
+      spread/they-come-near-every-place: The multiples of an irrational number come near every point of the circle, and they are evenly spread.
+      first-orbits/one-orbit-everywhere: What it means that one orbit comes near every place.
+      first-orbits/predict: What it means that a small error grows.
+    atoms: [nt.approx.kronecker, nt.equidistribution.three-gaps]
+    shows:
+      proofs: [nt.equidistribution.three-gaps.proof]
+    leads:
+      circle/what-rotation-number: Now bend the rotation a little, so that the steps are no longer equal. Is there still one angle?
+      ergodic/which-averages-along-orbit-converge: The share of the time that an orbit spends in an arc is the length of the arc. For which maps does something like this hold?
+      continued/what-continued-fraction-give: The moments at which only two lengths occur are ruled by the continued fraction of the angle.
+    note: >-
+      The wrong turn is that an orbit which never closes makes the gaps more and more irregular. The step of the opening is irrational. A step of exactly $0.382$ would close after $500$ steps. Draw the circle after $5$, $8$, $9$ and $13$ marks. The proof has one idea: the rotation carries a gap to a gap, unless a new or a lost mark interferes, and this happens
+      in at most three places. That the largest of three lengths is the sum of the others falls out when one also runs the rotation backwards. Kronecker's theorem is quoted from spread/they-come-near-every-place, which lists the theorem of the three gaps as well. The page that is written second refers to the first.
+      Close with x.nt.approx.leading-digits.
+
+  - id: what-rotation-number
+    question: Has a map of the circle one angle, although each point moves by a different amount?
+    role: spine
+    answer: >-
+      Yes, if it is a homeomorphism that keeps the orientation. Choose a lift, a function on the line that describes the map. In the long run all points have the same average step, counted with its sign, because no point can overtake another. Another lift changes this number by a whole number. It is rational exactly if some orbit closes. It changes continuously with the lift, and modulo one it changes continuously with the map of the circle. A conjugacy that keeps the orientation keeps it modulo one, and one that reverses the orientation changes its sign.
+    opening: >-
+      A homeomorphism of the circle that keeps the orientation is given by an increasing function $F$ on the line with $F(x+1)=F(x)+1$. You do not know $F$. Somebody has repeated it five times, begun at $0$, and measured the way: $0.41$, $0.77$, $1.18$, $1.62$, $2.02$. The steps have the lengths $0.41$, $0.36$, $0.41$, $0.44$, $0.40$. Another starting point may give other steps. What can you say about the average
+      step of that other point after a million repetitions?
+    able:
+      - define the rotation number by a lift and prove that it exists and does not depend on the point
+      - bound the rotation number from a few points of one orbit
+      - prove that it is rational exactly if there is a periodic point
+      - show that two rotations are the same up to names only if their angles are equal or opposite modulo one
+    needs:
+      first-orbits/same-motion: What it means that two systems are conjugate.
+      continuity/why-no-value-skipped: The intermediate value theorem.
+      nearness/what-is-complete: Cauchy sequences of real numbers converge.
+      coverings/what-can-lifted: A path on the circle lifts to the line.
+      circle/where-irrational-rotation-send-point: The orbits of a rotation.
+    atoms: [top.dynamics.rotation-number, top.circle-maps.continuity, top.circle.which-rotation]
+    shows:
+      proofs: [top.dynamics.rotation-number.proof, top.circle.which-rotation.proof]
+    leads:
+      circle/what-order-remembers: The rotation number is one number. How much of the map does it remember?
+      circle/what-families-circle-maps: The rotation number depends continuously on the map. How does it move if one turns a knob?
+    note: >-
+      The wrong turn is to look for the angle in the derivative or in the length of one step. The heart is $F^n(x)\le F^n(y)\le F^n(x)+1$ for $x\le y\le x+1$: on the line the points keep their places in the queue. Introduce the lift with the opening, where turns are counted. In the first step of the proof the sequence $a_n=F^n(0)$ satisfies
+      $|a_{n+m}-a_n-a_m|\le1$, and this alone gives the limit. Of top.circle-maps.continuity do part (a) in full. It is the tool for everything later. Parts (b) to (e) can be quoted with their short proofs folded in. Compare with x.top.fixed.seven-kinds, where on the line the factor
+      could be hidden. Close with x.top.circle.five-steps, which has the numbers of the opening. x.top.circle-maps.product is a good second problem: two maps of rotation number zero whose composite has a positive one.
+
+  - id: what-order-remembers
+    question: How much of a map of the circle does its rotation number remember?
+    role: spine
+    answer: >-
+      If the number is irrational, the order of every orbit. The points can then be renamed by the places that the rotation gives them, and this renaming respects the steps, though it may join points. If the number is rational, it can remember very little, and
+      no renaming of this kind need exist.
+    opening: >-
+      Run an unknown homeomorphism of the circle that keeps the orientation and has the rotation number $\sqrt2-1$. Mark the points $x$, $f(x)$, $f^2(x)$, up to $f^{10}(x)$. You do not know the map, and you do not know a single distance. Can you still say in which order the eleven marks lie on
+      the circle?
+    able:
+      - put the points of an orbit in order from the rotation number alone
+      - build the renaming from one orbit and prove that it is continuous
+      - decide from a dense orbit whether the renaming joins points
+      - turn a map of which a power is the identity into a rotation by an average
+    needs:
+      circle/what-rotation-number: Lifts, the rotation number, and how it is compared with a fraction.
+      spread/they-come-near-every-place: The numbers $n\alpha+m$ are dense if $\alpha$ is irrational.
+      first-orbits/same-motion: Factors and conjugacies.
+      fixed/attract-or-hold: The map of the circle on which all points run to one gate.
+    atoms: [top.circle-maps.semiconjugacy, top.circle.finite-order]
+    shows:
+      proofs: [top.circle-maps.semiconjugacy.proof, top.circle.finite-order.proof]
+      refutes: [top.circle.false-factor]
+    leads:
+      circle/when-there-change-coordinates: When does the renaming join no points?
+      symbols/how-complicated-must-sequence: Rotate by an irrational $\alpha$ with $0<\alpha<1$. At each moment write $1$ if the point is in the arc $[1-\alpha,1)$ and $0$ if it is not. Which sequences of two letters arise?
+    note: >-
+      The wrong turn is that the same rotation number makes two maps the same. For a rational number the map with one gate breaks it, and for an irrational one the next page does. The order for the opening is the one of the numbers $n(\sqrt2-1)$ modulo $1$. The proof of the theorem of Poincaré has one idea: name the point
+      $F^n(0)+m$ by $n\alpha+m$. The names are increasing and dense, so all other points get their names by squeezing. Draw both lines, one above the other. For a map with a finite order the names come from an average instead. There is no single argument for both, so do not promise one. Part (c) of the theorem tells what is left open. Close with
+      x.top.circle.two-sets-of-names, where for a finite order the names are not unique.
+
+  - id: when-there-change-coordinates
+    question: How smooth must a map be to be a rotation in disguise?
+    role: spine
+    answer: >-
+      Two continuous derivatives, with the first one positive, are enough if no orbit closes, and one continuous derivative is not. If the map were no rotation in disguise, there would be an arc whose images never meet. They would have to become short in both directions of time, and a derivative of bounded variation
+      forbids this.
+    opening: >-
+      Cut the circle at the points of one orbit of an irrational rotation, and put a small arc into each cut, shorter and shorter, in both directions of time, so that all together have a finite length. Let the new map carry each new arc onto the next one. No orbit of the new map closes. Is any of its orbits dense, and how
+      smooth can you make the map?
+    able:
+      - explain what an arc has to do whose images never meet
+      - prove Denjoy's theorem from the bound for the derivatives
+      - describe the counterexample with one derivative and say which hypothesis it misses
+      - determine all homeomorphisms that commute with a map without periodic points whose lift has two continuous derivatives and $F'>0$
+    needs:
+      circle/what-order-remembers: The renaming, and that it joins points exactly if no orbit is dense.
+      derivative-first/what-rules: The chain rule and the mean value theorem.
+      spread/they-come-near-every-place: There are times at which the rotation comes nearer to the start than ever before.
+    atoms: [top.circle-maps.distortion, top.circle-maps.denjoy, top.circle-maps.counterexample, top.circle-maps.commuting]
+    shows:
+      proofs: [top.circle-maps.distortion.proof, top.circle-maps.denjoy.proof]
+      refutes: [top.circle-maps.false-irrational]
+    leads:
+      fixed/perfect-coordinates: Near a fixed point of a complex map one asks for the same kind of coordinate. There a multiplier on the unit circle can make it impossible.
+    note: >-
+      The wrong turn is that smoothness cannot matter for a question about continuous names. The heart of the proof is a product of derivatives along $q$ steps forwards, compared with one along $q$ steps backwards, at a time $q$ of closest return. The arcs between the matched points do not overlap, so the differences of $\log F'$ add up to
+      at most the variation $V$. Draw these arcs for $q=5$. Then two lines finish Denjoy's theorem. The function $F^q+F^{-q}$ has a derivative of at least $2e^{-V/2}$, by the inequality between the two means, so by the mean value theorem the two images of an arc cannot both become short. The proof in the library integrates instead. Of the counterexample show the construction of the opening and the condition that the quotient of neighbouring lengths tends to $1$. Leave the calculation folded in. The theorem gives continuous names only. Whether they are smooth is another question, and the
+      answer depends on the angle. The library does not have this yet. Both the theorem and the counterexample are Denjoy's, from 1932. Close with x.top.circle.who-commutes. It treats the homeomorphisms that keep the orientation. There are no others: one that reverses it would give $\alpha=-\alpha$ modulo one, which no irrational $\alpha$ satisfies.
+
+  - id: what-families-circle-maps
+    question: Why does a rhythm lock?
+    role: spine
+    answer: >-
+      Because a crossing survives small changes. If some points are ahead after $q$ steps and others behind, compared with $p$ whole turns, this stays so for all near maps, and it holds the average speed at $\frac pq$. A cycle with a multiplier between $0$ and $1$ gives such a crossing. In the family $x+a+\frac b{2\pi}\sin2\pi x$ with $0<b\le1$ every rational rotation number belongs to a whole interval of values $a$, and every irrational one to a single value.
+    opening: >-
+      Two clocks that influence each other may tick at slightly different rates. Take the map $x\mapsto x+a+\frac b{2\pi}\sin2\pi x$ with $b=0.8$ begin at $0$ and compute the average step after $100000$ repetitions. For $a=0.49$, $a=0.50$ and $a=0.51$ it is $0.500$, rounded to three places, and for $a=0.53$ it is $0.519$. For the first three values the limit is even exactly $\frac12$. Why does it not move at first?
+    able:
+      - show that a rational rotation number survives small changes if the graph of an iterate crosses the shifted diagonal
+      - prove that in this family each irrational rotation number belongs to one parameter only
+      - describe the graph of the rotation number as a function of $a$
+    needs:
+      circle/what-rotation-number: The rotation number is continuous and monotone in the map, and how it is compared with a fraction.
+      fixed/one-number: The multiplier of a cycle, and that a cycle with a small multiplier attracts.
+      continuity/why-no-value-skipped: The intermediate value theorem.
+    atoms: [top.circle-maps.arnold]
+    shows:
+      proofs: [top.circle-maps.arnold.proof]
+    leads:
+      circle/when-there-change-coordinates: At a parameter with an irrational rotation number and $b<1$ the map is a rotation in disguise.
+      interval/what-period-three-imply: For maps of an interval a cycle of length three forces all other lengths. On a circle it does not.
+    note: >-
+      The wrong turn is that a continuous function which takes every rational value on a whole interval can take no other values. It takes all of them. Draw the staircase for $b=0.8$ and the tongues in the plane of $a$ and $b$. The first idea of the page is the crossing: if $F^q(x)-x-p$ changes its sign, it does so for all near parameters. The proof that no tongue is a single line needs one theorem
+      from complex analysis, that two analytic functions on a connected open set are equal if they agree at infinitely many different points that converge to a point of this set. Here the functions are defined on the whole plane. Name it (ana.complex.identity). Give the interval for the number $0$ by hand, part (e). For the lead on intervals use top.dynamics.false-circle, the rotation by a third. Do not claim how large the set of parameters with an irrational number is. Close with x.top.circle.locked-clock.
+
+  - id: wound-twice
+    question: What if the map winds the circle round itself twice?
+    role: tangent
+    answer: >-
+      Then its model is doubling and no longer a rotation. Every continuous map of degree $d$ with $|d|\ge2$ has multiplication by $d$ as a factor, and for a given lift $F$ there is exactly one continuous function $h$ on the line with $h(x+1)=h(x)+1$ and $h(F(x))=d\,h(x)$ for all $x$. If the map stretches all distances on the line by a factor above one, the renaming joins no points.
+    opening: >-
+      Double each point of the circle and shake it a little: $x\mapsto2x+\frac1{10}\sin2\pi x$. For doubling exactly $2^n-1$ points are back after $n$ steps. How many are there now? Try $n=1$ and $n=2$ with a drawing.
+    able:
+      - find the renaming as the limit of $\frac{F^n(x)}{d^n}$ and prove that it exists
+      - say why expansion makes the renaming a homeomorphism, and give a map of degree two that is not doubling in disguise
+      - show that $|d^n-1|$ points are back after $n$ steps if the map expands, and give a map of the same degree with more of them
+    needs:
+      circle/what-rotation-number: Lifts of maps of the circle.
+      first-orbits/one-orbit-everywhere: Doubling, its dense orbit and its cycles.
+      fixed/names-on-the-line: A change of names with an invertible derivative keeps the multiplier.
+    atoms: [top.circle-maps.degree]
+    shows:
+      proofs: [top.circle-maps.degree.proof]
+      refutes: [top.circle-maps.false-degree]
+    leads:
+      hyperbolic-dyn/why-chaos-survive-small-changes: If a map is close to doubling and its derivative is close to $2$ everywhere, it is doubling with other names. Hyperbolic automorphisms of a torus, which are invertible, have the same property. Closeness of the values alone is not enough.
+      degree/how-often-map-cover-sphere: The number $d$ is the degree of the map. What takes its place in higher dimensions?
+    note: >-
+      The wrong turn is that irregular maps need irregular counting. The limit $\lim\frac{F^n(x)}{d^n}$ should remind the reader of the rotation number, $\lim\frac{F^n(x)}n$. There one divides by the time and gets one number for all points, and here one divides by $d^n$ and gets a name for each. Each step makes a new bounded error, and the one of step $n+1$ is divided by $d^{n+1}$. For $d=3$ and $F(x)=3x$ the circle map of $x+\frac12$ is a renaming too, so uniqueness needs the exact equation on the line. That expansion matters is shown by a map that agrees with doubling except near $0$, where it stands still on a short interval: it has infinitely many fixed points.
+      Then ask what the graph of the new names looks like for the map of the opening. It is continuous and increasing, and to the right of $0$ it is steeper than every line. Close with x.top.circle.steep-names.

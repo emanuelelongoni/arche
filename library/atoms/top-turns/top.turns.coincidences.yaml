@@ -1,0 +1,22 @@
+id: top.turns.coincidences
+kind: statement
+cluster: top-turns
+status: draft
+title: Two hands of a clock meet at least as often as their turns differ
+gist: Two continuous maps of the circle to itself with degrees m and n agree at no fewer than |m-n| points.
+body: |-
+  Let $f,g:S^1\to S^1$ be continuous. There are at least $|\deg f-\deg g|$ points $z\in S^1$ with $f(z)=g(z)$.
+
+  For $f(z)=z^m$ and $g(z)=z^n$ with integers $m\ne n$ there are exactly $|m-n|$ such points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.degree
+  capability: read
+  reason: Degrees of maps of the circle.
+relations:
+- relation: generalises
+  target: x.top.loops.fixed-points
+  reason: A map without fixed points never agrees with the identity, so its degree is 1.

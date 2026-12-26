@@ -50,5 +50,33 @@ import Arche.Lessons.Next.N14Orbits.TwoPhotographs
 import Arche.Lessons.Next.N14Orbits.TwoRunners
 import Arche.Lessons.Next.N14Orbits.WatchedQuantity
 import Arche.Lessons.Next.N14Orbits.WhatMapsKeep
+import Arche.Lessons.Next.N14Return.Boole
+import Arche.Lessons.Next.N14Return.BoundedGaps
+import Arche.Lessons.Next.N14Return.Criterion
+import Arche.Lessons.Next.N14Return.DigitsAgain
+import Arche.Lessons.Next.N14Return.FalseDenseTimes
+import Arche.Lessons.Next.N14Return.FalseEventually
+import Arche.Lessons.Next.N14Return.FalseMultiples
+import Arche.Lessons.Next.N14Return.FalseTwice
+import Arche.Lessons.Next.N14Return.FirstDigit
+import Arche.Lessons.Next.N14Return.Golden
+import Arche.Lessons.Next.N14Return.Halve
+import Arche.Lessons.Next.N14Return.LoadedCoin
+import Arche.Lessons.Next.N14Return.LongRuns
+import Arche.Lessons.Next.N14Return.MeanWait
+import Arche.Lessons.Next.N14Return.NearStart
+import Arche.Lessons.Next.N14Return.NoEndlessRow
+import Arche.Lessons.Next.N14Return.Overlap
+import Arche.Lessons.Next.N14Return.OwnPiece
+import Arche.Lessons.Next.N14Return.Rate
+import Arche.Lessons.Next.N14Return.SecondArrival
+import Arche.Lessons.Next.N14Return.ShiftedSquares
+import Arche.Lessons.Next.N14Return.SomeReturn
+import Arche.Lessons.Next.N14Return.Sums
+import Arche.Lessons.Next.N14Return.Twice
+import Arche.Lessons.Next.N14Return.TwoPoles
+import Arche.Lessons.Next.N14Return.WhichLists
+import Arche.Lessons.Next.N14Return.WhichMotion
+import Arche.Lessons.Next.N14Return.Window
 
 -- Certificates of lane n14 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n14` writes the imports.

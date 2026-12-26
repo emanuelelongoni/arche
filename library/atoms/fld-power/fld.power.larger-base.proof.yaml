@@ -1,0 +1,53 @@
+id: fld.power.larger-base.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: A cycle moved in larger steps
+gist: The roots form one cycle of length n, and over the larger field one moves m places at a time, so the cycle
+  falls into g pieces.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a field $K$ that contains $F'$ and has $q^{mn}$ elements. This is [[fld.power.one-field]], applied to $F'$ with $q^m$ elements.
+
+  *Step 2.* The map $\varphi(x)=x^q$ moves the $n$ roots of $f$ in $K$ in one cycle of length $n$. The degree $n$ divides $mn$. So by [[fld.power.orbit-polynomial]], for $F\subseteq K$, the polynomial $f$ has $n$ different roots in $K$, and they form one orbit of $\varphi$.
+
+  *Step 3.* The factors of $f$ over $F'$ are as claimed. Apply [[fld.power.orbit-polynomial]] to $F'\subseteq K$. The map is now $x\mapsto x^{q^m}$, which is $\varphi^m$. Each orbit of $\varphi^m$ on the roots of $f$ is the set of roots of a monic irreducible polynomial in $F'[X]$, whose degree is the size of the orbit. The product of these polynomials is $f$, since both have the same $n$ simple roots. Number the roots by the residues modulo $n$ so that $\varphi$ adds $1$. Then $\varphi^m$ adds $m$. The multiples of $m$ modulo $n$ are the multiples of $g$, and there are $\frac ng$ of them. So every orbit of $\varphi^m$ has $\frac ng$ elements, and there are $g$ orbits. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.larger-base
+requires:
+- atom: fld.power.one-field
+  capability: apply
+  reason: There is a field over F' of every degree.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: The irreducible factors are the orbits.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a field $K$ that contains $F'$ and has $q^{mn}$ elements.
+  title: A field for both
+- id: s2
+  output: The map $\varphi(x)=x^q$ moves the $n$ roots of $f$ in $K$ in one cycle of length $n$.
+  title: One cycle
+  after:
+  - s1
+- id: s3
+  output: The factors of $f$ over $F'$ are as claimed.
+  title: Larger steps
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/LargerBase.lean
+  declaration: Arche.Lessons.Next.N3Finite.LargerBase.main
+  scope: For finite fields F ⊆ F' with q and q^m elements and f monic and irreducible of degree n over F, f is the
+    product over F' of a set of exactly gcd(m, n) different monic irreducible polynomials of degree n / gcd(m, n);
+    f stays irreducible exactly if m and n are coprime, and splits exactly if n divides m. The proof takes the field
+    with q^(mn) elements, the cycle of the n roots and the orbits of the m-th power of the q-th power map, as in
+    the prose. That the product of the factors is f is shown by coprime divisors of f and a comparison of degrees,
+    not by comparing the two sets of roots.

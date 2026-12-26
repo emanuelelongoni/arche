@@ -1,0 +1,60 @@
+id: fld.power.eg-eight
+kind: example
+cluster: fld-power
+status: draft
+title: Eight elements on two rings
+gist: In the field with eight elements squaring rotates three beads in two ways, once with exponents and once with
+  coordinates.
+body: |-
+  Let $K=\mathbb F_2(a)$ with $a^3=a+1$. This field has $8$ elements, and $a$ generates $K^\times$, because $7$ is a prime and $a\ne1$. The other powers are
+  $$a^4=a^2+a,\quad a^5=a^2+a+1,\quad a^6=a^2+1,\quad a^7=1 .$$
+
+  *Exponents*
+
+  Write the exponents with three binary digits. Squaring moves the digits one place to the left, and the first one goes to the end.
+
+  - $001,010,100$ are $a,a^2,a^4$. These are the roots of $X^3+X+1$.
+  - $011,110,101$ are $a^3,a^6,a^5$. These are the roots of $X^3+X^2+1$.
+  - $111$ is $a^7=1$, the root of $X+1$, and $000$ is $0$, the root of $X$.
+
+  These are the four necklaces with three beads in two colours.
+
+  *Coordinates*
+
+  Squaring is linear over $\mathbb F_2$. In the basis $1,a,a^2$ it is not a rotation, since $a^2$ goes to $a^4=a^2+a$. Take $b=a^3=a+1$ instead. Then $b^2=a^2+1$ and $b^4=a^2+a+1$ form a basis with $b$. For example $a=b^2+b^4$ and $1=b+b^2+b^4$. Write $c_2c_1c_0$ for $c_0b+c_1b^2+c_2b^4$. Then $a$ is $110$, its square $a^2=b+b^4$ is $101$, and $a^4=b+b^2$ is $011$. Squaring is a rotation again.
+
+  *What each picture knows*
+
+  The element $a$ is $001$ in the first picture and $110$ in the second. In the first one a product of nonzero elements is a sum of numbers modulo $7$, but a sum of two elements cannot be read off the digits in a simple way. In the second one a sum is found by adding digit by digit modulo $2$, but a product of two different elements is not so easy to find.
+
+  The elements $a,a^2,a^4$ do not form a basis, because their sum is $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.digits
+  capability: apply
+  reason: The words of the exponents.
+- atom: fld.power.normal-basis
+  capability: apply
+  reason: A basis that squaring permutes.
+relations:
+- relation: illuminates
+  target: fld.power.necklaces
+  reason: The four orbits are four necklaces.
+parts:
+- id: exponents
+  title: Exponents
+- id: coordinates
+  title: Coordinates
+- id: what-each-picture-knows
+  title: What each picture knows
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Eight.lean
+  declaration: Arche.Lessons.Next.N3Finite.Eight.eg_eight
+  scope: 'That such a field exists, and for each one all the calculations: 8 elements, the powers of a, the words
+    of the exponents and their rotation by squaring, the roots of the four polynomials, the four necklaces, the
+    basis 1, a, a^2 in which squaring is no rotation, the basis b, b^2, b^4 for b = a^3 with the coordinates of
+    1, a, a^2, a^4 and their rotation, products by exponents modulo 7, sums digit by digit, and that a, a^2, a^4
+    is not a basis. The sentences that sums or products "cannot be seen" in a picture are not formalised.'

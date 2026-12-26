@@ -16,7 +16,8 @@ theorem certificate :
     have hi : max B r⁻¹ < ‖w‖ := by
       apply lt_of_lt_of_le _ (im_le_norm w)
       rw [div_lt_iff₀ (by positivity)] at hn
-      simp [w]
+      have e : w.im = (log c).im + n * (2*Real.pi) := by simp [w]
+      rw [e]
       linarith
     obtain ⟨h1,h2⟩ := max_lt_iff.mp hi
     have hw : 0 < ‖w‖ := lt_trans (by positivity) h2
@@ -28,7 +29,7 @@ theorem certificate :
     · rw [one_div, inv_inv]
       simp [w, exp_add, exp_nat_mul_two_pi_mul_I, exp_log hc]
   · intro c hc z
-    rw [norm_exp, Real.exp_inj, one_div]
+    rw [norm_exp, Real.exp_eq_exp, one_div]
     by_cases hz : z = 0
     · simp [hz, Ne.symm hc]
     rw [and_iff_right hz, inv_re, div_eq_iff (normSq_pos.mpr hz).ne']
@@ -39,6 +40,10 @@ theorem certificate :
     rw [e]
     simp only [normSq_apply, sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
     field_simp
-    constructor <;> intro h <;> linear_combination (norm := ring) h
+    constructor
+    · intro h; linear_combination -4*c*h
+    · intro h
+      apply mul_left_cancel₀ (show -4*c ≠ 0 by positivity)
+      linear_combination h
 
 end Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Circle

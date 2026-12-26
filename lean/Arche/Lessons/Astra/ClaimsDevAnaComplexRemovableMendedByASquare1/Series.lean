@@ -81,7 +81,7 @@ lemma qden {n : ℕ} (hn : 0 < n) : 0 < 1 - q^n := by
 lemma complex_den {n : ℕ} (hn : 0 < n) : 1 - (q:ℂ)^n ≠ 0 := by
   exact_mod_cast (qden hn).ne'
 
-lemma partial {n : ℕ} (hn : 0 < n) {z : ℂ} (h : IsPrimitiveRoot z n) :
+lemma filterSum {n : ℕ} (hn : 0 < n) {z : ℂ} (h : IsPrimitiveRoot z n) :
     (∑ j ∈ range n, (1 - (q:ℂ)*z^j)⁻¹) = n / (1-(q:ℂ)^n) := by
   apply (eq_div_iff (complex_den hn)).mpr
   rw [Finset.sum_mul]
@@ -123,14 +123,16 @@ lemma average (n : ℕ) (hn : 0 < n) :
       push_cast
       congr 1
       ring
-    rw [inv_pow, ← e, ← show F (w (2*π*j/n)) = _ from rfl,formula]
+    rw [inv_pow, ← e]
+    change _ = F (w (2*π*j/n))
+    rw [formula]
     push_cast
     ring
   apply Complex.ofReal_injective
   unfold avg
   rw [ofReal_div,ofReal_sum]
   have hsum := Finset.sum_congr (s₁ := range n) rfl (fun j _ => point j)
-  rw [← Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,partial hn hz,partial hn hz.inv] at hsum
+  rw [← Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,filterSum hn hz,filterSum hn hz.inv] at hsum
   simp only [sum_const, card_range, nsmul_eq_mul,mul_one] at hsum
   push_cast
   have sn : (Real.sqrt 3 : ℂ) ≠ 0 := by exact_mod_cast (show Real.sqrt 3 ≠ 0 by positivity)
@@ -139,3 +141,30 @@ lemma average (n : ℕ) (hn : 0 < n) :
   field_simp
   field_simp at hsum
   linear_combination hsum
+
+lemma error (n : ℕ) (hn : 0 < n) :
+    |avg n - 1/Real.sqrt 3| = 2*|q|^n / (Real.sqrt 3*(1-q^n)) := by
+  rw [average n hn]
+  have sd : 0 < Real.sqrt 3 := by positivity
+  have dd := qden hn
+  rw [show (1+q^n)/(Real.sqrt 3*(1-q^n))-1/Real.sqrt 3 =
+    2*q^n/(Real.sqrt 3*(1-q^n)) by field_simp;ring,
+    abs_div, abs_of_pos (mul_pos sd dd), abs_mul, abs_pow, abs_of_pos (by norm_num : (0:ℝ)<2)]
+
+lemma accuracy :
+    |avg 11 - 1/Real.sqrt 3| < 1/10^6 ∧ 1/10^6 < |avg 10 - 1/Real.sqrt 3| := by
+  have lo := q_bounds.1
+  have hi := q_bounds.2
+  have h11 : |q|^11 ≤ 0.27^11 := by gcongr
+  have h10 : (0.26:ℝ)^10 ≤ |q|^10 := by gcongr
+  have h10' : |q|^10 ≤ 0.27^10 := by gcongr
+  have h1 : 0.99 ≤ 1-q^11 := by rw [← abs_pow] at h11; linarith [le_abs_self (q^11)]
+  have h2 : 1-q^10 ≤ 1.01 := by rw [← abs_pow] at h10'; linarith [neg_le_abs (q^10)]
+  have sd : 0 < Real.sqrt 3 := by positivity
+  constructor
+  · rw [error 11 (by decide), div_lt_iff₀ (mul_pos sd (qden (by decide)))]
+    have d := mul_le_mul root_bounds.1.le h1 (by norm_num) sd.le
+    linarith
+  · rw [error 10 (by decide), lt_div_iff₀ (mul_pos sd (qden (by decide)))]
+    have d := mul_le_mul root_bounds.2.le h2 (qden (by decide)).le (by norm_num)
+    linarith

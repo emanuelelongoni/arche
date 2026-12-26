@@ -75,5 +75,23 @@ theorem endpoints : (∫ x in (-1.955 : ℝ)..1.955, gaussianPDFReal 0 1 x) < 19
       linarith [pi_lt_d20]
     linarith [(abs_le.mp (approx 1.965 (by norm_num) (by norm_num))).1]
 
+set_option maxHeartbeats 1500000 in
+theorem printed : 0.949 < (∫ x in (-1.96 : ℝ)..1.96, gaussianPDFReal 0 1 x) ∧
+    (∫ x in (-1.96 : ℝ)..1.96, gaussianPDFReal 0 1 x) < 0.951 := by
+  have hp : 0 < √(2 * π) := by positivity
+  rw [density,lt_inv_mul_iff₀ hp,inv_mul_lt_iff₀ hp]
+  have hq : 2.380 < q 1.96 ∧ q 1.96 < 2.382 := by
+    norm_num [q, Finset.sum_range_succ, Nat.factorial]
+  have err := abs_le.mp (approx 1.96 (by norm_num) (by norm_num))
+  constructor
+  · have s : √(2 * π) < 2.507 := by
+      rw [Real.sqrt_lt (by positivity) (by norm_num)]
+      linarith [pi_lt_d20]
+    linarith [hq.1,err.1]
+  · have s : 2.506 < √(2 * π) := by
+      rw [Real.lt_sqrt (by norm_num)]
+      linarith [pi_gt_d20]
+    linarith [hq.2,err.2]
+
 end Arche.Lessons.Astra.ClaimsDevProbLineResidualThreeAngles1.Normal
 

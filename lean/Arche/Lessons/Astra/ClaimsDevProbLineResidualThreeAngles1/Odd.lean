@@ -106,5 +106,45 @@ private lemma three : bracket (pdf 3) 3.18 := by
 
 theorem endpoints : bracket (pdf 1) 12.71 ∧ bracket (pdf 3) 3.18 := ⟨one,three⟩
 
-end Arche.Lessons.Astra.ClaimsDevProbLineResidualThreeAngles1.Odd
+private lemma symmetric (b : ℝ) : (∫ x in (-b)..b, pdf 3 x) = 2 * G b := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => derivativeThree t)
+    (continuousThree.intervalIntegrable _ _)]
+  simp only [G, neg_div, arctan_neg, neg_sq]
+  ring
 
+private lemma narrowStrip (a b : ℝ) (ha : 3 ≤ a) (hab : a ≤ b) :
+    2 * G b - 2 * G a ≤ 0.1 * (b-a) := by
+  have bound : ∀ t ∈ Set.Ico a b, ‖pdf 3 t‖ ≤ 0.05 := by
+    intro t ht
+    have h : 3 ≤ t := ha.trans ht.1
+    have hp : (3:ℝ) ≤ π * √3 := by
+      simpa using mul_le_mul (by linarith [pi_gt_d6] : (3:ℝ) ≤ π)
+        (le_sqrt_of_sq_le (by norm_num : (1:ℝ)^2 ≤ 3)) (by norm_num) pi_pos.le
+    have hs : (4:ℝ) ≤ 1 + t^2/3 := by nlinarith
+    rw [densityThree,Real.norm_of_nonneg (by positivity),div_le_iff₀ (by positivity),
+      div_le_iff₀ (by positivity)]
+    calc
+      (2:ℝ) ≤ 0.05 * 4^2 * 3 := by norm_num
+      _ ≤ _ := by gcongr
+  have e := norm_image_sub_le_of_norm_deriv_le_segment'
+    (fun t _ => (derivativeThree t).hasDerivWithinAt) bound b (Set.right_mem_Icc.mpr hab)
+  rw [Real.norm_eq_abs] at e
+  linarith [le_abs_self (G b - G a)]
+
+theorem printed :
+    (0.949 < (∫ x in (-12.71 : ℝ)..12.71, pdf 1 x) ∧
+      (∫ x in (-12.71 : ℝ)..12.71, pdf 1 x) < 0.951) ∧
+    (0.949 < (∫ x in (-3.18 : ℝ)..3.18, pdf 3 x) ∧
+      (∫ x in (-3.18 : ℝ)..3.18, pdf 3 x) < 0.951) := by
+  constructor
+  · rw [integralOne _ (by norm_num), lt_div_iff₀ pi_pos, div_lt_iff₀ pi_pos]
+    obtain ⟨hl,hu⟩ := angles 12.71⁻¹ (by norm_num)
+    constructor <;> linarith [pi_lt_d6,pi_gt_d6]
+  · have e := three
+    rw [bracket,symmetric,symmetric] at e
+    rw [symmetric]
+    constructor
+    · linarith [narrowStrip 3.18 (3.18+0.005) (by norm_num) (by norm_num)]
+    · linarith [narrowStrip (3.18-0.005) 3.18 (by norm_num) (by norm_num)]
+
+end Arche.Lessons.Astra.ClaimsDevProbLineResidualThreeAngles1.Odd

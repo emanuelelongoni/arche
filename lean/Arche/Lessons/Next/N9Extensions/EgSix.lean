@@ -98,7 +98,8 @@ theorem card_torsion {H : Type*} [AddCommGroup H] {g : ℕ} [NeZero g] (e : H �
       exact (smul_eq_zero.mp this).resolve_left (by omega)
     · intro h
       exact ⟨g, NeZero.pos g, Prod.ext (by simp [h]) (by simp)⟩
-  have tr (y : H) : IsOfFinAddOrder (e y) ↔ IsOfFinAddOrder y := e.injective.isOfFinAddOrder_iff
+  have tr (y : H) : IsOfFinAddOrder (e y) ↔ IsOfFinAddOrder y := 
+    Function.Injective.isOfFinAddOrder_iff (f := e.toAddMonoidHom) e.injective
   let f : {y : H // IsOfFinAddOrder y} ≃ ZMod g :=
     { toFun := fun y => (e y.1).2
       invFun := fun c => ⟨e.symm (0, c), by
@@ -208,4 +209,3 @@ theorem eg_six :
     exact (card_torsion (AddEquiv.refl (ℤ × ZMod g))).symm.trans (card_torsion e)
 
 end Arche.Lessons.Next.N9Extensions.EgSix
-#print axioms Arche.Lessons.Next.N9Extensions.EgSix.eg_six

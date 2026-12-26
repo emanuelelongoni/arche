@@ -23,16 +23,20 @@ open Arche.Lessons.ExactSequences.CyclicExtensions (times restrictMap)
 /-! ### Step 1: six rules -/
 
 /-- The homomorphism `ℤ/6 → ℚ/ℤ` that sends `k` to the class of `ak/6`. -/
-def chi (a : ℤ) : ZMod 6 →ₗ[ℤ] Circle :=
-  (ZMod.lift 6 ⟨zmultiplesHom Circle ((a / 6 : ℚ) : Circle), by
+def chi (a : ℤ) : ZMod 6 →ₗ[ℤ] Characters.Circle :=
+  (ZMod.lift 6 ⟨zmultiplesHom Characters.Circle ((a / 6 : ℚ) : Characters.Circle), by
     refine (AddCircle.coe_eq_zero_iff (1 : ℚ) (x := 6 • (a / 6 : ℚ))).mpr ⟨a, ?_⟩
-    rw [zsmul_eq_mul, nsmul_eq_mul]
+    rw [zsmul_eq_mul]
+    rw [zsmul_eq_mul]
     push_cast
     ring⟩).toIntLinearMap
 
-theorem chi_apply (a k : ℤ) : chi a (k : ZMod 6) = ((a * k / 6 : ℚ) : Circle) := by
-  refine (ZMod.lift_coe 6 _ k).trans ?_
-  change ((k • (a / 6 : ℚ) : ℚ) : Circle) = _
+theorem chi_apply (a k : ℤ) : chi a (k : ZMod 6) = ((a * k / 6 : ℚ) : Characters.Circle) := by
+  have h : chi a (k : ZMod 6) = k • ((a / 6 : ℚ) : Characters.Circle) := by
+    rw [chi, AddMonoidHom.coe_toIntLinearMap, ZMod.lift_coe]
+    rfl
+  rw [h]
+  change ((k • (a / 6 : ℚ) : ℚ) : Characters.Circle) = _
   rw [zsmul_eq_mul]
   congr 1
   ring
@@ -123,8 +127,8 @@ theorem hom_card (X : Type) [AddCommGroup X] :
     have h : v 1 = w 1 := congrArg Subtype.val h
     exact LinearMap.ext fun c => by rw [gen c, map_nsmul, map_nsmul, h]
   · rintro ⟨x, hx⟩
-    refine ⟨(ZMod.lift 2 ⟨zmultiplesHom X x, by simpa using hx⟩).toIntLinearMap, Subtype.ext ?_⟩
-    have := ZMod.lift_coe 2 ⟨zmultiplesHom X x, by simpa using hx⟩ 1
+    refine ⟨(ZMod.lift 2 ⟨zmultiplesHom X x, (natCast_zsmul x 2).trans hx⟩).toIntLinearMap, Subtype.ext ?_⟩
+    have := ZMod.lift_coe 2 ⟨zmultiplesHom X x, (natCast_zsmul x 2).trans hx⟩ 1
     simpa using this
 
 /-- `Ext(ℤ/2,X)` is `X/2X`, by `mod.exact.eg-extensions`. -/
@@ -143,7 +147,7 @@ theorem quotient_card (X : Type) [AddCommGroup X] [Finite X] (m : ℕ)
   have h₃ : Nat.card (times X 2).range = m := h₁
   have pos : 0 < m := by have := Nat.card_pos (α := X); omega
   rw [h₂, h₃] at h
-  exact (Nat.eq_of_mul_eq_mul_left pos (by first | exact h | (rw [h]; ring))).symm
+  exact (Nat.eq_of_mul_eq_mul_left pos h).symm
 
 /-- All six groups have two elements. -/
 theorem six_cards :
@@ -197,11 +201,11 @@ theorem terms : ∃ δ : (ZMod 2 →ₗ[ℤ] ZMod 2) →ₗ[ℤ] Ext (times ℤ 
 are odd, and `4` times an odd number is not divisible by `8`. -/
 theorem no_lift : ¬ ∃ h : ZMod 4 →ₗ[ℤ] ZMod 8, red8.comp h = red4 := by
   rintro ⟨h, hh⟩
-  have over : red8 (h 1) = 1 := (DFunLike.congr_fun hh 1).trans (by change ZMod.castHom _ _ 1 = 1; simp)
+  have above : red8 (h 1) = 1 := (DFunLike.congr_fun hh 1).trans (map_one (ZMod.castHom (by decide : 2 ∣ 4) (ZMod 2)))
   have kill : 4 • h 1 = 0 := by
     rw [← map_nsmul, show 4 • (1 : ZMod 4) = 0 by decide, map_zero]
   have odd : ∀ b : ZMod 8, ZMod.castHom (by decide : 2 ∣ 8) (ZMod 2) b = 1 → 4 • b ≠ 0 := by decide
-  exact odd (h 1) over kill
+  exact odd (h 1) above kill
 
 /-- The extension of the pairs splits only if `f` can be lifted. -/
 theorem lift_of_section {B C M : Type*} [AddCommGroup B] [AddCommGroup C] [AddCommGroup M]
@@ -224,7 +228,7 @@ elements, and the maps are in turn an isomorphism, `0`, an isomorphism, `0`, an 
 `ℤ/4 → ℤ/2`. The two extensions of `ℤ/4`, by `2ℤ/8` and by `2ℤ/4`, consist of the pairs `(b,x)` with
 `b ≡ x` modulo `2`; the first does not split, the second does. -/
 theorem staircase :
-    ((∀ a k : ℤ, chi a (k : ZMod 6) = ((a * k / 6 : ℚ) : Circle) ∧
+    ((∀ a k : ℤ, chi a (k : ZMod 6) = ((a * k / 6 : ℚ) : Characters.Circle) ∧
         (chi a (k : ZMod 6) = 0 ↔ 6 ∣ a * k)) ∧
       (∀ a : ℤ, ∃ x : middle (chi a), x.val = ((a / 6 : ℚ), 1) ∧ proj (chi a) x = 1 ∧
         6 • x = incl (chi a) a) ∧
@@ -292,4 +296,3 @@ theorem staircase :
       (LinearMap.id.prod LinearMap.id).codRestrict _ fun _ => rfl, fun _ => rfl⟩
 
 end Arche.Lessons.Next.N9Extensions.Staircase
-#print axioms Arche.Lessons.Next.N9Extensions.Staircase.staircase

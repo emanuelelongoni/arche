@@ -46,28 +46,26 @@ theorem axes : (Ideal.span {X 0} ⊓ Ideal.span {X 1} : Ideal (Poly K)) =
   have ndvd : ¬ (X 1 : Poly K) ∣ X 0 := by
     rw [X_dvd_X]
     simp
-  obtain ⟨b, rfl⟩ := ((prime_X (R := K) (1 : Fin 2)).dvd_or_dvd hy).resolve_left ndvd
+  obtain ⟨b, rfl⟩ := ((prime_X : Prime (X 1 : Poly K)).dvd_or_dvd hy).resolve_left ndvd
   rw [Ideal.span_singleton_mul_span_singleton, Ideal.mem_span_singleton]
   exact ⟨b, by ring⟩
 
 theorem origin_eq : origin K = idealOfVars (Fin 2) K := by
-  rw [idealOfVars]
-  congr 1
-  ext f
-  simp [Fin.exists_fin_two, eq_comm]
+  refine congrArg Ideal.span (Set.ext fun f => ?_)
+  rw [Set.mem_range, Fin.exists_fin_two]
+  exact ⟨fun h => h.imp Eq.symm Eq.symm, fun h => h.imp Eq.symm Eq.symm⟩
 
-/-- The two coefficients of the linear part, as a map on `(x,y)`. -/
-def linear : (origin K).restrictScalars K →ₗ[K] (Fin 2 → K) :=
-  (LinearMap.pi fun i => MvPolynomial.lcoeff K (Finsupp.single i 1)) ∘ₗ Submodule.subtype _
+/-- The two coefficients of the linear part. -/
+def linear : Poly K →ₗ[K] (Fin 2 → K) :=
+  LinearMap.pi fun i => MvPolynomial.lcoeff K (Finsupp.single i 1)
 
-theorem linear_apply (f : (origin K).restrictScalars K) (i : Fin 2) :
-    linear f i = coeff (Finsupp.single i 1) (f : Poly K) := rfl
+theorem linear_apply (f : Poly K) (i : Fin 2) : linear f i = f.coeff (Finsupp.single i 1) := rfl
 
 /-- An element of `(x,y)` without linear part lies in the square, and conversely. -/
-theorem linear_eq_zero (f : (origin K).restrictScalars K) :
-    linear f = 0 ↔ (f : Poly K) ∈ origin K * origin K := by
-  have mem : (f : Poly K) ∈ origin K := f.2
-  rw [origin_eq] at mem ⊢
+theorem linear_eq_zero {f : Poly K} (mem : f ∈ origin K) :
+    linear f = 0 ↔ f ∈ origin K * origin K := by
+  rw [origin_eq] at mem
+  rw [show origin K * origin K = idealOfVars (Fin 2) K * idealOfVars (Fin 2) K by rw [origin_eq]]
   rw [← pow_one (idealOfVars (Fin 2) K), mem_pow_idealOfVars_iff'] at mem
   rw [← pow_two, mem_pow_idealOfVars_iff']
   constructor
@@ -94,10 +92,10 @@ theorem X_mem (i : Fin 2) : (X i : Poly K) ∈ origin K := by
   · exact Ideal.subset_span (by simp)
   · exact Ideal.subset_span (by simp)
 
-theorem linear_X (i : Fin 2) : linear (K := K) ⟨X i, X_mem i⟩ = Pi.single i 1 := by
+theorem linear_X (i : Fin 2) : linear (X i : Poly K) = Pi.single i 1 := by
   funext j
-  rw [linear_apply, coeff_X']
-  simp [Pi.single_apply, Finsupp.single_left_inj, eq_comm]
+  rw [linear_apply, coeff_single_X]
+  simp [Pi.single_apply]
 
 /-- The class of `x` or of `y` in `I/I²`, for `I = (x,y)`. -/
 def var (K : Type u) [Field K] (i : Fin 2) : Modulo (origin K ⊓ origin K) (origin K * origin K) :=
@@ -109,10 +107,10 @@ theorem plane : ∃ e : Modulo (origin K ⊓ origin K) (origin K * origin K) ≃
   let S : Submodule (Poly K) (Poly K) := origin K ⊓ origin K
   let N : Submodule (Poly K) S := Submodule.comap S.subtype (origin K * origin K)
   let ψ : S →ₗ[K] (Fin 2 → K) :=
-    linear ∘ₗ (LinearMap.restrictScalars K (Submodule.inclusion (inf_le_left : S ≤ origin K)))
+    linear ∘ₗ S.subtype.restrictScalars K
   have ker : ψ.ker = N.restrictScalars K := by
     ext f
-    exact linear_eq_zero (Submodule.inclusion (inf_le_left : S ≤ origin K) f)
+    exact linear_eq_zero f.2.1
   have unit (i) : ψ ⟨X i, X_mem i, X_mem i⟩ = Pi.single i 1 := linear_X i
   have sur : Surjective ψ := by
     intro c

@@ -1,5 +1,6 @@
 import Arche.Lessons.Homological.BaerSum
 import Arche.Lessons.Next.N9Extensions.Move
+import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-! `mod.glue.towers.proof`: when a module with three given layers exists. -/
 
@@ -144,7 +145,7 @@ theorem cocycle_descends (φ : Q.X 1 →ₗ[R] A) (h : Cocycle Q φ) :
     obtain ⟨y, rfl⟩ := (Q.exact 0 x).mp (congrArg Subtype.val hx)
     exact LinearMap.congr_fun h y
   exact ⟨LinearMap.liftOfSurjective (ontoKernel_surjective Q) ⟨φ, le⟩,
-    LinearMap.equivOfSurjective_apply (ontoKernel_surjective Q) le⟩
+    fun _ => LinearMap.equivOfSurjective_apply (ontoKernel_surjective Q) le⟩
 
 /-- `f : K → A` represents an extension if and only if `Q₁ → K → A` does. -/
 theorem represents_descends (S : Extension R A C) {φ : Q.X 1 →ₗ[R] A} {f : Q.ε.ker →ₗ[R] A}
@@ -352,7 +353,8 @@ theorem towers :
     obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R C
     let e : (ULift.{v} (Fin n) → R) ≃ₗ[R] (Fin n → R) := LinearEquiv.funCongrLeft R R Equiv.ulift.symm
     let π : (ULift.{v} (Fin n) → R) →ₗ[R] C := f ∘ₗ e.toLinearMap
-    have : Module.Free R π.ker := π.ker.free_of_isPrincipalIdealRing
+    obtain ⟨_, ⟨b⟩⟩ := Submodule.nonempty_basis_of_pid (Pi.basisFun R (ULift.{v} (Fin n))) π.ker
+    have : Module.Free R π.ker := Module.Free.of_basis b
     exact ⟨π.ker, ULift.{v} (Fin n) → R, inferInstance, inferInstance, inferInstance, inferInstance,
       π.ker.subtype, π, inferInstance, inferInstance, Submodule.subtype_injective _,
       LinearMap.exact_subtype_ker_map π, hf.comp e.surjective⟩

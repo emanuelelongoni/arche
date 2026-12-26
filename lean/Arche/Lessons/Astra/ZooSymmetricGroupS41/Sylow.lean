@@ -73,3 +73,48 @@ lemma order_eight (H : Subgroup G) :
       exact hp
     exact ⟨p,Subgroup.eq_of_le_of_card_ge (fun g hg => le ⟨g,hg,rfl⟩) (by rw [h,eight])⟩
   · rintro ⟨p,rfl⟩; exact eight p
+
+lemma meet {p q : Pairing} (h : p ≠ q) : P p ⊓ P q = V := by
+  have two : ∀ t : Perm Pairing, ∀ a b, a ≠ b → t a = a → t b = b → t = 1 := by
+    decide +kernel
+  refine le_antisymm (fun g hg => ?_) (le_inf (image_two _ (eight p)).1 (image_two _ (eight q)).1)
+  rw [← ker_eq, MonoidHom.mem_ker]
+  exact two (φ g) p q h hg.1 hg.2
+
+lemma P_inj : Function.Injective P := by
+  intro p q eq
+  by_contra h
+  have e := meet h
+  rw [eq, inf_idem] at e
+  have c := eight q
+  rw [e,card_V] at c
+  contradiction
+
+-- The quarter-turn follows the square in the cyclic order 0,2,1,3.
+abbrev rot : G := c[0,2,1,3]
+
+def turn (i : ZMod 4) : G := rot ^ i.val
+
+def symmetry : DihedralGroup 4 → G
+  | .r i => turn i
+  | .sr i => swap 0 1 * turn i
+
+def symmetries : DihedralGroup 4 →* G where
+  toFun := symmetry
+  map_one' := by decide +kernel
+  map_mul' := by decide +kernel
+
+lemma square : Function.Injective symmetries ∧ symmetries.range = P p1 := by
+  have inj' : Function.Injective symmetries := by
+    exact show ∀ a b, symmetry a = symmetry b → a = b by decide +kernel
+  refine ⟨inj',Subgroup.eq_of_le_of_card_ge ?_ ?_⟩
+  · rintro _ ⟨x,rfl⟩
+    exact (show ∀ x, symmetry x • p1 = p1 by decide +kernel) x
+  · rw [eight,← Nat.card_congr (MonoidHom.ofInjective inj').toEquiv,DihedralGroup.nat_card]
+    decide
+
+lemma dihedral (p : Pairing) : Nonempty (P p ≃* DihedralGroup 4) := by
+  obtain ⟨g,hg⟩ := φ_surjective (swap p1 p)
+  have e : p = g • p1 := by change p = φ g p1;rw [hg,swap_apply_left]
+  exact ⟨(MulAction.stabilizerEquivStabilizer e).symm.trans
+    ((MulEquiv.subgroupCongr square.2.symm).trans (MonoidHom.ofInjective square.1).symm)⟩

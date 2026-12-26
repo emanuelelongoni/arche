@@ -1,6 +1,7 @@
 import Arche.Lessons.CertFour.PermSmall.NormalS4
 import Arche.Lessons.CertFour.PermSmall.S4ModV
 
+open scoped commutatorElement
 namespace Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 open Equiv Equiv.Perm Arche.Lessons.CertFour.PermSmall.Shared
 open Arche.Lessons.CertFour.PermSmall.NormalS4

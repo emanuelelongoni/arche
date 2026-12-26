@@ -89,7 +89,8 @@ lemma orb_gen {x y : G} (h : x.cycleType = y.cycleType) : zpowers y ∈ O (zpowe
 
 lemma prime {H : L} {p : ℕ} (hp : p.Prime) (h : Nat.card H = p) :
     ∃ x : G, x.cycleType.lcm = p ∧ H = zpowers x := by
-  obtain ⟨x,hx⟩ := exists_prime_orderOf_dvd_card' p hp (show p ∣ Nat.card H by rw [h])
+  have : Fact p.Prime := ⟨hp⟩
+  obtain ⟨x,hx⟩ := exists_prime_orderOf_dvd_card' p (show p ∣ Nat.card H by rw [h])
   refine ⟨x.val, by rw [lcm_cycleType,orderOf_coe,hx],?_⟩
   exact (eq_of_le_of_card_ge (zpowers_le.mpr x.property)
     (by rw [Nat.card_zpowers,orderOf_coe,hx,h])).symm
@@ -128,7 +129,7 @@ lemma order4 {H : L} (h : Nat.card H = 4) :
       (isCyclic_iff_exists_orderOf_eq_natCard.mpr ⟨x,e⟩)
     have d := orderOf_dvd_natCard x
     apply orderOf_dvd_iff_pow_eq_one.mp
-    have : orderOf x ∣ 4 := h ▸ d
+    have : orderOf x ∣ 4 := by rwa [h] at d
     have := Nat.le_of_dvd (by decide : 0 < 4) this
     interval_cases orderOf x <;> omega
   by_cases has : ∃ y ∈ H, t.cycleType = y.cycleType
@@ -144,7 +145,7 @@ lemma order4 {H : L} (h : Nat.card H = 4) :
       refine ⟨(MulAut.conj g).symm y, (cmem _ _).mpr ?_, (MulAut.conj g).apply_symm_apply _⟩
       apply (MulAut.conj g).injective
       rw [map_mul,map_mul,MulEquiv.apply_symm_apply]
-      exact congrArg Subtype.val (mul_comm (⟨y,hy'⟩ : H) ⟨_,hy⟩)
+      exact congrArg Subtype.val (mul_comm' (⟨y,hy'⟩ : H) ⟨_,hy⟩)
     exact (eq_of_le_of_card_ge le (by rw [card_map_of_injective (MulAut.conj g).injective,
       csize,h])).symm
   right; left
@@ -161,5 +162,54 @@ lemma order12 {H : L} (h : Nat.card H = 12) : H = A 4 := by
   · rw [card_V] at h; contradiction
   · exact e
   · rw [card_top,card_S4] at h; contradiction
+
+
+lemma of_fix {X : Type} [MulAction G X] (x : X) (all : ∀ y, ∃ g : G, g • x = y) :
+    O (stabilizer G x) = Set.range (stabilizer G : X → L) := by
+  ext K
+  constructor
+  · rintro ⟨g,rfl⟩
+    exact ⟨ConjAct.ofConjAct g • x,stabilizer_smul_eq_stabilizer_map_conj _ _⟩
+  rintro ⟨y,rfl⟩
+  obtain ⟨g,rfl⟩ := all y
+  exact ⟨ConjAct.toConjAct g,(stabilizer_smul_eq_stabilizer_map_conj _ _).symm⟩
+
+lemma six_range : O (Six.stab 3) = Set.range Six.stab :=
+  of_fix _ (fun y => ⟨swap 3 y,swap_apply_left _ _⟩)
+
+lemma eight_range : O (stabilizer G p1) = Set.range (stabilizer G : Pairing → L) := by
+  apply of_fix
+  intro y
+  rcases pairing_cases y with rfl|rfl|rfl
+  · exact ⟨1,one_smul _ _⟩
+  · exact ⟨swap 1 2,by decide +kernel⟩
+  · exact ⟨swap 1 3,by decide +kernel⟩
+
+lemma klein_types : IsKleinFour V ∧ IsKleinFour (C t) := by
+  refine ⟨klein _ card_V ?_,klein _ csize ?_⟩
+  · exact fun x => Subtype.ext ((show ∀ x : G, x ∈ V → x^2 = 1 by decide +kernel) x.val x.property)
+  · exact fun x => Subtype.ext ((show ∀ x : G, x*t = t*x → x^2 = 1 by decide +kernel)
+      x.val ((cmem _ _).mp x.property))
+
+lemma generators : C t = closure ({t, swap 2 3} : Set G) := by
+  apply le_antisymm
+  · intro x hx
+    have e : ∀ x : G, x*t = t*x → x = 1 ∨ x = t ∨ x = swap 2 3 ∨ x = t * swap 2 3 := by decide +kernel
+    have ht : t ∈ closure ({t, swap 2 3} : Set G) := subset_closure (by simp)
+    have hs : swap 2 3 ∈ closure ({t, swap 2 3} : Set G) := subset_closure (by simp)
+    rcases e x ((cmem _ _).mp hx) with rfl|rfl|rfl|rfl
+    exacts [one_mem _,ht,hs,mul_mem ht hs]
+  apply closure_le.mpr
+  rintro x (rfl|hx)
+  · exact (cmem _ _).mpr rfl
+  rw [Set.mem_singleton_iff] at hx
+  subst x
+  exact (cmem _ _).mpr (by decide)
+
+noncomputable def rep : Fin 11 → L :=
+  ![⊥, zpowers t, zpowers d1, zpowers a, zpowers b, V, C t,
+    Six.stab 3, stabilizer G p1, A 4, ⊤]
+def orders : Fin 11 → ℕ := ![1,2,2,3,4,4,4,6,8,12,24]
+def sizes : Fin 11 → ℕ := ![1,6,3,4,3,1,3,4,3,1,1]
 
 end Arche.Lessons.Astra.ZooSymmetricGroupS41.Census

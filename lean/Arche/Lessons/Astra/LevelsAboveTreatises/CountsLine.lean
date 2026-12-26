@@ -69,7 +69,7 @@ lemma recover (m : ℕ) (u v : ℤ) (d : Fin (l+1) → ℤ) : steps (fromSteps m
 
 lemma unique {x y : Values m l} (hm : m ≤ 1) (hd : steps x = steps y)
     (hu : line x 0 1 = line y 0 1) (hv : line x 1 1 = line y 1 1) : x = y := by
-  have hc : x none = y none := by rw [← total, ← total, hd]
+  have hc : x none = y none := by rw [← total x, ← total y, hd]
   have hl (k : ℕ) (hk : k ≤ l) : line x 2 k = line y 2 k := by
     induction k with
     | zero => exact hc
@@ -77,11 +77,11 @@ lemma unique {x y : Values m l} (hm : m ≤ 1) (hd : steps x = steps y)
       have h := congrFun hd ⟨k,by omega⟩
       change line x 2 k - line x 2 (k+1) = line y 2 k - line y 2 (k+1) at h
       rw [ih (by omega)] at h
-      exact sub_left_inj.mp h
+      exact sub_right_inj.mp h
   funext i
   rcases i with _|⟨k,t⟩
   · exact hc
-  rw [← line_succ, ← line_succ]
+  rw [← line_succ x k t, ← line_succ y k t]
   fin_cases k
   · change Fin m at t
     rw [show t.val = 0 by omega]
@@ -90,6 +90,40 @@ lemma unique {x y : Values m l} (hm : m ≤ 1) (hd : steps x = steps y)
     rw [show t.val = 0 by omega]
     exact hv
   · exact hl _ t.isLt
+
+open CountsPoints
+
+theorem transfer {I : Type} [Fintype I] {n : ℕ} (b : Bool) (q : (I → ℤ) → ℤ)
+    (f : (I → ℤ) → Fin n → ℤ)
+    (sq : ∀ x, ∑ i, f x i ^ 2 = 2 * q x)
+    (sum : ∀ x, b = true → (∑ i, f x i) = 0)
+    (inj : Function.Injective f)
+    (sur : ∀ y : Point n b, ∃ x, f x = y.val)
+    (zero : q 0 = 0) :
+    (∀ x, x ≠ 0 → 0 < q x) ∧
+    Nat.card {x // q x = 1} = n.choose 2 * (if b then 2 else 4) := by
+  constructor
+  · intro x hx
+    have nonneg (x : I → ℤ) (i : Fin n) (_ : i ∈ univ) := sq_nonneg (f x i)
+    by_contra! h
+    have eq : ∑ i, f x i ^ 2 = 0 := le_antisymm (by rw [sq]; omega) (sum_nonneg (nonneg x))
+    have z : ∑ i, f 0 i ^ 2 = 0 := by rw [sq,zero,mul_zero]
+    apply hx
+    apply inj
+    funext i
+    exact (sq_eq_zero_iff.mp ((sum_eq_zero_iff_of_nonneg (nonneg x)).mp eq i (mem_univ i))).trans
+      (sq_eq_zero_iff.mp ((sum_eq_zero_iff_of_nonneg (nonneg 0)).mp z i (mem_univ i))).symm
+  · let g : {x // q x = 1} → Point n b :=
+      fun x => ⟨f x.val,by rw [sq,x.property,mul_one],sum x.val⟩
+    have hg : Function.Bijective g := by
+      constructor
+      · exact fun _ _ h => Subtype.ext (inj (congrArg Subtype.val h))
+      · intro y
+        obtain ⟨x,hx⟩ := sur y
+        have h := sq x
+        rw [hx,y.property.1] at h
+        exact ⟨⟨x,by omega⟩,Subtype.ext hx⟩
+    exact (Nat.card_congr (Equiv.ofBijective g hg)).trans (count n b)
 
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.CountsLine

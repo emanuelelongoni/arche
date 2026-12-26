@@ -4,6 +4,9 @@ import Arche.Lessons.Astra.AnaDensityAnalysis1.PushForward
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Signed
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Variation
 import Arche.Lessons.Astra.AnaDensityAnalysis2.Coins
+import Arche.Lessons.Astra.AnaDensityAnalysis3.Coins
+import Arche.Lessons.Astra.AnaDensityAnalysis3.Disc
+import Arche.Lessons.Astra.AnaDensityAnalysis3.Periods
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.InMeasure
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Linear
@@ -14,6 +17,9 @@ import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Vitali
 import Arche.Lessons.Astra.AnaIntegrateAnalysis2.Diagonal
 import Arche.Lessons.Astra.AnaIntegrateAnalysis2.Mean
 import Arche.Lessons.Astra.AnaIntegrateAnalysis2.Parameter
+import Arche.Lessons.Astra.AnaIntegrateAnalysis3.Arctan
+import Arche.Lessons.Astra.AnaIntegrateAnalysis3.Fractions
+import Arche.Lessons.Astra.AnaIntegrateAnalysis3.Quarter
 import Arche.Lessons.Astra.AnaLengthAnalysis1.Dust
 import Arche.Lessons.Astra.AnaLengthAnalysis1.Extension
 import Arche.Lessons.Astra.AnaLengthAnalysis1.Metric
@@ -23,6 +29,11 @@ import Arche.Lessons.Astra.AnaLengthAnalysis1.Vitali
 import Arche.Lessons.Astra.AnaLengthAnalysis2.Agreement
 import Arche.Lessons.Astra.AnaLengthAnalysis2.Extension
 import Arche.Lessons.Astra.AnaLengthAnalysis2.FiniteCovers
+import Arche.Lessons.Astra.AnaLengthAnalysis3.CountVolume
+import Arche.Lessons.Astra.AnaLengthAnalysis3.Dust
+import Arche.Lessons.Astra.AnaLengthAnalysis3.Independence
+import Arche.Lessons.Astra.AnaLengthAnalysis3.Simplex
+import Arche.Lessons.Astra.AnaLengthAnalysis3.Small
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Limits

@@ -39,11 +39,16 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $A_q$ be the set of all $x\in[0,1]$ with $|x-\frac pq|<q^{-2-\varepsilon}$ for some whole number $p$. Then
-    $|A_q|\le4q^{-1-\varepsilon}$.
+  output: Let $A_q$ be the set of all $x\in[0,1]$ with $|x-\frac pq|<q^{-2-\varepsilon}$ for some whole number $p$.
+    Then $|A_q|\le4q^{-1-\varepsilon}$.
   title: One denominator
 - id: s2
   output: Almost every $x$ has only finitely many such pairs.
   title: All denominators
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis3/Fractions.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis3.Fractions.certificate
+  scope: Includes interval bound and summability, almost everywhere finiteness of integer numerator and positive
+    denominator pairs on the entire real line, and infinitely many such pairs for every irrational at exponent two.

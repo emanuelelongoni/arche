@@ -44,9 +44,14 @@ steps:
   output: $AQ$ is a tile for $L$ with the volume $|\det A|$.
   title: The first tile
 - id: s3
-  output: Let $R\subseteq\mathbb Z^n$ contain exactly one element of each coset of $L$. Then $E=\bigcup_{r\in R}(Q+r)$ is
-    a tile for $L$, and its volume is the number of cosets.
+  output: Let $R\subseteq\mathbb Z^n$ contain exactly one element of each coset of $L$. Then $E=\bigcup_{r\in R}(Q+r)$
+    is a tile for $L$, and its volume is the number of cosets.
   title: The second tile
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis3/CountVolume.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis3.CountVolume.certificate
+  scope: For any integral square matrix of nonzero determinant, compares the volume of the image of the half-open
+    unit cube with that of a union of one cube per coset, proving the lattice index is the absolute determinant.

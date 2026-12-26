@@ -45,9 +45,9 @@ theorem invert_or_kill :
     exact ⟨eq, hz, fun hu => incompatible hu ⟨_, hz, eq⟩⟩
   refine ⟨hi,hk,fun _ => ?_⟩
   have hpos : 0 < g := Int.gcd_pos_of_ne_zero_right c (by omega)
-  rcases eq_or_lt_of_le hpos with h|h
+  rcases eq_or_lt_of_le (show 1 ≤ g from hpos) with h|h
   · exact Or.inl ⟨hi h.symm, incompatible (hi h.symm)⟩
-  · exact Or.inr ⟨(hk h).2.2, _, (hk h).2.1, (hk h).1⟩
+  · exact Or.inr ⟨⟨_, (hk h).2.1, (hk h).1⟩, (hk h).2.2⟩
 
 private lemma common {K : Type*} [Field K] (s : Finset ℕ) (h : ∀ i ∈ s, (i : K) ≠ 0) :
     (∑ i ∈ s, (i : K)⁻¹) * ∏ i ∈ s, (i : K) =
@@ -66,7 +66,7 @@ private lemma cancelInverses (p : ℕ) [Fact p.Prime] (ho : Odd p) :
     simpa using mt (ZMod.natCast_eq_zero_iff 2 p).mp this
   calc
     _ = ∑ a ∈ (univ : Finset (ZMod p)).erase 0, a⁻¹ := by
-      apply sum_bij' (fun i _ => (i : ZMod p)) (fun a _ => a.val)
+      apply sum_bij' (fun (i : ℕ) _ => (i : ZMod p)) (fun a _ => a.val)
       · intro i hi
         obtain ⟨hi,hp⟩ := mem_Ico.mp hi
         exact mem_erase.mpr ⟨mt (ZMod.natCast_eq_zero_iff i p).mp
@@ -94,7 +94,7 @@ theorem harmonic_sum :
   constructor
   · norm_num [show Ico 1 (5 : ℕ) = {1,2,3,4} by decide]
   intro p hp ho a b hb he
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   let s := Ico 1 p
   let d : ℤ := ∏ i ∈ s, (i : ℤ)
   let c : ℤ := ∑ i ∈ s, ∏ j ∈ s.erase i, (j : ℤ)

@@ -65,7 +65,7 @@ private lemma grouping (ho : Odd p) : (∃ k : ZMod p, k^2 = -1) ↔ p % 4 = 1 :
     have h := size {k, -k, 0, 1, -1} (by
       intro a
       rw [← hk, sq_eq_sq_iff_eq_or_eq_neg]
-      simp
+      simp [hk]
       tauto)
     have h₃ : -k ≠ 1 := fun e => h₂ (neg_eq_iff_eq_neg.mp e)
     simp [card_insert_of_notMem, hn, ZMod.ne_neg_self ho h₀, h₀, h₁, h₂, h₃] at h

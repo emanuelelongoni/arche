@@ -29,7 +29,7 @@ def E := S.F.biUnion (powersetCard 2)
 def chi : ℤ := S.V.card - (S.E.card : ℤ) + S.F.card
 def star (v : α) := S.F.filter fun t => v ∈ t
 def valence (v : α) := (S.star v).card
-lemma vertex {t} (ht : t ∈ S.F) : t ⊆ S.V := fun v hv => mem_biUnion.mpr ⟨t,ht,hv⟩
+lemma vertex {t} (ht : t ∈ S.F) : t ⊆ S.V := fun _v hv => mem_biUnion.mpr ⟨t,ht,hv⟩
 lemma memV {v} : v ∈ S.V ↔ ∃ t ∈ S.F, v ∈ t := mem_biUnion
 lemma memE {e} : e ∈ S.E ↔ e.card = 2 ∧ ∃ t ∈ S.F, e ⊆ t := by
   simp only [E,mem_biUnion,mem_powersetCard]

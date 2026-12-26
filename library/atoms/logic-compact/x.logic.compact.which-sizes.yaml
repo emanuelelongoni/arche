@@ -1,0 +1,31 @@
+id: x.logic.compact.which-sizes
+kind: problem
+cluster: logic-compact
+status: draft
+title: Which sets of sizes can be described?
+gist: With only the equality sign one sentence describes few collections of sizes, and a list describes more.
+body: |-
+  The language has no symbols except $=$. Let $A$ be a set of numbers $n\ge1$.
+
+  (a) For which $A$ is there a sentence whose finite models are exactly the sets with $n\in A$ elements?
+
+  (b) For which $A$ is there a list of sentences whose models, finite or infinite, are exactly the sets with $n\in A$ elements?
+
+  (c) For which $A$ is there a list of sentences whose finite models are exactly the sets with $n\in A$ elements?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.eg-sizes
+  capability: read
+  reason: The space of the sizes.
+- atom: logic.compact.space-of-theories
+  capability: apply
+  reason: Lists are closed sets, and sentences are sets that are open and closed.
+exercises:
+- atom: logic.compact.space-of-theories
+  capability: apply
+cue: named
+difficulty:
+- idea

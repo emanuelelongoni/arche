@@ -142,10 +142,93 @@ lemma common : ∃ w, sameBasis V W w := by
   rw [he]
   exact hW
 
-#check LinearMap.ker_domRestrict
-#check LinearMap.range_domRestrict
-#check Submodule.map_comap_eq
-#check Submodule.finrank_map_eq_of_injective
-#check Finset.card_filter_add_card_filter_not
-#check Set.image_eq_range
-#check Basis.mk_apply
+def count (p : Fin n → Prop) [DecidablePred p] (j : Fin (n+1)) :=
+  (Finset.univ.filter fun k : Fin n => k.val < j.val ∧ p k).card
+
+lemma jump (p : Fin n → Prop) [DecidablePred p] (j : Fin n) :
+    count p j.castSucc < count p j.succ ↔ p j := by
+  let s := Finset.univ.filter fun k : Fin n => k.val < j.val ∧ p k
+  have he : (Finset.univ.filter fun k : Fin n => k.val < j.succ.val ∧ p k) =
+      if p j then insert j s else s := by
+    ext k
+    simp [s]
+    split <;> grind
+  unfold count
+  rw [he]
+  have hn : j ∉ s := by simp [s]
+  split <;> simp_all [s, Finset.card_insert_of_notMem]
+
+variable {V W} {w : Equiv.Perm (Fin n)}
+
+lemma dimension (hw : sameBasis V W w) (i j : Fin (n+1)) :
+    finrank F (V.space i ⊓ W.space j : Submodule F (Fin n → F)) =
+      count (fun k => (w k).val < i.val) j := by
+  obtain ⟨b, hv, hu⟩ := hw
+  let s := Finset.univ.filter fun k : Fin n => k.val < j.val ∧ (w k).val < i.val
+  have he : V.space i ⊓ W.space j = Submodule.span F ((b ∘ w) '' (s : Set (Fin n))) := by
+    rw [hv, hu, Set.image_comp, Set.image_comp]
+    ext x
+    rw [Submodule.mem_inf, Basis.mem_span_image, Basis.mem_span_image, Basis.mem_span_image,
+      ← Set.subset_inter_iff]
+    apply iff_of_eq; congr 1
+    ext k
+    simp [s, Equiv.image_eq_preimage_symm, and_comm]
+  rw [he, Set.image_eq_range]
+  have hi := (b.linearIndependent.comp w w.injective).comp (fun k : ↥s => k.1) Subtype.val_injective
+  exact (finrank_span_eq_card hi).trans (Fintype.card_coe _)
+
+theorem flags (V W : Flag F n) : ∃! w, sameBasis V W w := by
+  obtain ⟨w, hw⟩ := common V W
+  refine ⟨w, hw, fun v hv => ?_⟩
+  ext j
+  have test (i : Fin (n+1)) : (v j).val < i.val ↔ (w j).val < i.val := by
+    rw [← jump (fun k => (v k).val < i.val) j, ← jump (fun k => (w k).val < i.val) j,
+      ← dimension hv, ← dimension hv, ← dimension hw, ← dimension hw]
+  exact le_antisymm (Nat.le_of_lt_succ ((test (w j).succ).mpr (Nat.lt_succ_self _)))
+    (Nat.le_of_lt_succ ((test (v j).succ).mp (Nat.lt_succ_self _)))
+
+lemma cols (g : GL (Fin n) F) (i : Fin (n+1)) :
+    (g • std F n).space i = Submodule.span F (g.val.col '' {k : Fin n | k.val < i.val}) := by
+  rw [smul_space]
+  change (stdSpace F n i.val).map _ = _
+  rw [stdSpace, Submodule.map_span, ← Set.image_comp]
+  congr 2
+  funext k
+  change g.val *ᵥ Pi.single k 1 = g.val.col k
+  rw [Matrix.mulVec_single_one]
+
+lemma permCols (g : GL (Fin n) F) (w : Equiv.Perm (Fin n)) :
+    (g * P F w).val.col = g.val.col ∘ w := by
+  funext i j
+  change (g.val * (P F w).val) j i = g.val j (w i)
+  simp [Matrix.mul_apply, P_apply]
+
+lemma orbit : sameBasis V W w ↔
+    ∃ h : GL (Fin n) F, h • std F n = V ∧ (h * P F w) • std F n = W := by
+  constructor
+  · rintro ⟨b, hv, hu⟩
+    have hg : IsUnit (Matrix.of fun i j => b j i) := linearIndependent_col_iff_isUnit.mp b.linearIndependent
+    refine ⟨hg.unit, CompleteFlag.ext (funext fun i => ?_), CompleteFlag.ext (funext fun j => ?_)⟩
+    · rw [cols, hv]; rfl
+    · rw [cols, permCols, hu]; rfl
+  · rintro ⟨h, rfl, rfl⟩
+    have hi := linearIndependent_col_iff_isUnit.mpr h.isUnit
+    have hs : ⊤ ≤ Submodule.span F (Set.range h.val.col) := by
+      rw [← topSpace (h • std F n), cols]
+      exact Submodule.span_mono (Set.image_subset_range _ _)
+    refine ⟨Basis.mk hi hs, fun i => ?_, fun j => ?_⟩
+    · rw [cols, Basis.coe_mk]
+    · rw [cols, permCols, Basis.coe_mk]
+
+lemma cell_iff (g : GL (Fin n) F) : g ∈ cell F w ↔ sameBasis (std F n) (g • std F n) w := by
+  rw [orbit]
+  constructor
+  · rintro ⟨b, hb, c, hc, rfl⟩
+    exact ⟨b, smul_std_iff.mpr hb, by rw [mul_smul (b * _), smul_std_iff.mpr hc]⟩
+  · rintro ⟨b, hb, he⟩
+    refine ⟨b, smul_std_iff.mp hb, (b * P F w)⁻¹ * g, smul_std_iff.mp ?_, by group⟩
+    rw [mul_smul, ← he, inv_smul_smul]
+
+theorem partition (g : GL (Fin n) F) : ∃! w : Equiv.Perm (Fin n), g ∈ cell F w := by
+  simp_rw [cell_iff]
+  exact flags _ _

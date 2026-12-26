@@ -1,3 +1,7 @@
+import TauCeti.Topology.Constructions.SumProd
+import TauCeti.Topology.Covering.Prod
+import TauCeti.Topology.Covering.Sigma
+import TauCeti.Topology.Covering.Comp
 import Arche.Developments.Treatises.Loops6
 
 namespace Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Loops
@@ -57,8 +61,8 @@ abbrev part (c : Quotient (reachable σ)) :=
 def withinPart (c : Quotient (reachable σ)) (i : Fin 2) : Perm (part σ c) where
   toFun x := ⟨σ i x, (Quotient.sound (s := reachable σ) ⟨[(i,true)], rfl⟩).symm.trans x.property⟩
   invFun x := ⟨(σ i).symm x, (Quotient.sound (s := reachable σ) ⟨[(i,false)], rfl⟩).symm.trans x.property⟩
-  left_inv x := Subtype.ext ((σ i).symm_apply_apply _)
-  right_inv x := Subtype.ext ((σ i).apply_symm_apply _)
+  left_inv _x := Subtype.ext ((σ i).symm_apply_apply _)
+  right_inv _x := Subtype.ext ((σ i).apply_symm_apply _)
 
 theorem walk_part (c : Quotient (reachable σ)) (w : Word (Fin 2)) (x : part σ c) :
     (walk (withinPart σ c) w x).val = walk σ w x.val := by
@@ -72,7 +76,7 @@ theorem walk_part (c : Quotient (reachable σ)) (w : Word (Fin 2)) (x : part σ 
 theorem component_cover (c : Quotient (reachable σ)) :
     ∃ (E : Type) (_ : TopologicalSpace E) (p : E → Both),
       PathConnectedSpace E ∧ Builds p (withinPart σ c) := by
-  haveI : Nonempty (part σ c) := ⟨⟨c.out, Quotient.out_eq c⟩⟩
+  have : Nonempty (part σ c) := ⟨⟨c.out, Quotient.out_eq c⟩⟩
   apply Loops6.build
   intro x y
   obtain ⟨w, hw⟩ := Quotient.exact (x.property.trans y.property.symm)
@@ -80,33 +84,56 @@ theorem component_cover (c : Quotient (reachable σ)) :
 
 open Set
 
-/-- Trivialise on a smaller patch. -/
-private theorem shrink {E : Type} [TopologicalSpace E] {p : E → Both}
-    {U V : Set Both} {F : Type} [TopologicalSpace F] (h : V ⊆ U)
-    (H : p ⁻¹' U ≃ₜ U × F) (e : ∀ x, (H x).1.val = p x) :
-    ∃ G : p ⁻¹' V ≃ₜ V × F, ∀ x, (G x).1.val = p x := by
-  refine ⟨{
-    toFun := fun x => (⟨p x, x.property⟩, (H ⟨x, h x.property⟩).2)
-    invFun := fun y => ⟨H.symm (⟨y.1, h y.1.property⟩, y.2), by
-      rw [mem_preimage, ← e, H.apply_symm_apply]
-      exact y.1.property⟩
-    left_inv := fun x => by
-      apply Subtype.ext
-      let z : p ⁻¹' U := ⟨x, h x.property⟩
-      have a : (⟨p x.val, h x.property⟩, (H z).2) = H z :=
-        Prod.ext (Subtype.ext (e z).symm) rfl
-      exact congrArg Subtype.val ((congrArg H.symm a).trans (H.symm_apply_apply z))
-    right_inv := fun y => by
-      apply Prod.ext
-      · apply Subtype.ext
-        dsimp
-        rw [← e, H.apply_symm_apply]
-      · exact congrArg Prod.snd (H.apply_symm_apply (⟨y.1, h y.1.property⟩, y.2))
-    continuous_toFun := by
-      have h' : Continuous fun x : p ⁻¹' V => (⟨x.val, h x.property⟩ : p ⁻¹' U) := by fun_prop
-      refine Continuous.prodMk (Continuous.subtype_mk ?_ _) (H.continuous.comp h').snd
-      simpa only [Function.comp_def, e] using (H.continuous.comp h').fst.subtype_val
-    continuous_invFun := by fun_prop
-  }, fun _ => rfl⟩
+/-- First retain the orbit label in the base, then forget it via a finite
+trivial cover. Finiteness lets the trivialising patches be intersected. -/
+private theorem assemble {ι : Type} [Finite ι] {E : ι → Type} [∀ i, TopologicalSpace (E i)]
+    (p : ∀ i, E i → Both) (hp : ∀ i, IsCoveringMap (p i)) :
+    IsCoveringMap (fun x : Σ i, E i => p x.1 x.2) := by
+  let : TopologicalSpace ι := ⊥
+  have : DiscreteTopology ι := ⟨rfl⟩
+  let T := (Homeomorph.sigmaEquivProd ι Both).trans (Homeomorph.prodComm _ _)
+  have h := (TauCeti.isCoveringMap_sigmaMap (X := fun _ => Both) p hp).homeomorph_comp T
+  have finite (x : Both) : ((Prod.fst : Both × ι → Both) ⁻¹' {x}).Finite := by
+    exact (Set.finite_range (fun i : ι => (x,i))).subset (by
+      rintro ⟨y,i⟩ (hy : y = x)
+      exact ⟨i, by simp [hy]⟩)
+  exact TauCeti.isCoveringMap_fst.comp h finite
+
+/-- Any two permutations of a finite set of storeys build a covering. No
+transitivity is required: take one connected covering per orbit. -/
+theorem arbitrary_cover [Finite S] :
+    ∃ (E : Type) (_ : TopologicalSpace E) (p : E → Both), Builds p σ := by
+  choose E t p he using component_cover σ
+  let : ∀ i, TopologicalSpace (E i) := t
+  have hp := fun i => (he i).2.1
+  choose s hs using fun i => (he i).2.2
+  let q (x : Σ i, E i) := p x.1 x.2
+  have hq : IsCoveringMap q := assemble p hp
+  let pack : (Σ i, {x : E i // p i x = ring}) ≃ {x // q x = ring} :=
+    { toFun := fun x => ⟨⟨x.1, x.2.val⟩, x.2.property⟩
+      invFun := fun x => ⟨x.val.1, ⟨x.val.2, x.property⟩⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  let label := (sigmaFiberEquiv (Quotient.mk (reachable σ))).symm.trans
+    ((sigmaCongrRight s).trans pack)
+  have spec (i) (x : part σ i) : (label x.val).val = Sigma.mk i (s i x).val := by
+    obtain ⟨x, rfl⟩ := x
+    rfl
+  refine ⟨_, _, q, hq, label, ?_⟩
+  intro w x Γ up h0
+  let i := Quotient.mk (reachable σ) x
+  let y : part σ i := ⟨x, rfl⟩
+  have start : cord w 0 = p i (s i y) := by rw [Path.source]; exact (s i y).2.symm
+  let Δ := (hp i).liftPath (cord w).toContinuousMap (s i y) start
+  have hu (t) : p i (Δ t) = cord w t := congrFun ((hp i).liftPath_lifts _ _ start) t
+  have hz : Δ 0 = s i y := (hp i).liftPath_zero ..
+  let Λ : C(unitInterval, Σ j, E j) := ⟨fun t => ⟨i, Δ t⟩, continuous_sigmaMk.comp Δ.continuous⟩
+  have heq : Γ 1 = Λ 1 := by
+    rw [lift_end hq (label x) Γ up h0]
+    exact (lift_end hq (γ := cord w) (label x) Λ hu
+      (congrArg (Sigma.mk i) hz)).symm
+  rw [heq]
+  change Sigma.mk i (Δ 1) = (label (walk σ w y.val)).val
+  rw [hs i w y Δ hu hz, ← walk_part σ i w y, spec]
 
 end Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Loops

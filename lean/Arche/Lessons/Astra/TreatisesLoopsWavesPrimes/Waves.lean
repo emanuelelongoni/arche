@@ -1,4 +1,4 @@
-import Arche.Developments.Treatises.Waves
+import Arche.Developments.Treatises.Waves2
 import Arche.Lessons.FourierPointwise.Gibbs
 
 namespace Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Waves
@@ -24,7 +24,7 @@ theorem continued {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1))
   have te : odd f x = total c x := by
     have h0 := Int.fract_nonneg (x/2)
     have h1 := Int.fract_lt_one (x/2)
-    unfold odd ext
+    unfold odd Arche.Developments.Treatises.Waves.ext
     split
     · rename_i h
       rw [eq _ ⟨by linarith, by linarith⟩,
@@ -48,10 +48,10 @@ theorem pluck_motion (h : ℝ) {a : ℝ} (h0 : 0 < a) (h1 : a < 1) (x c t : ℝ)
   have S := ((H (x+c*t)).add (H (x-c*t))).div_const 2
   convert S using 1
   funext n
-  simp only [plucked_share h0 h1 (Nat.succ_pos n), mul_add, mul_sub, sin_add, sin_sub]
+  simp only [plucked_share h0 h1 (show 1 ≤ n+1 by omega), mul_add, mul_sub, sin_add, sin_sub]
   ring
 
-open Filter Topology MeasureTheory Arche.Lessons.FourierPointwise
+open Filter Topology _root_.MeasureTheory Arche.Lessons.FourierPointwise
 noncomputable section
 
 def offset (N : ℕ) : ℝ := 1 / (2*N+1)
@@ -77,7 +77,7 @@ lemma remote {b : ℝ} (hb : b ∈ Ioo (0:ℝ) 1) :
       (by simpa using offset_lim.abs.const_mul (1/m))
     filter_upwards [offset_lim.eventually (gt_mem_nhds he)] with N hN
     have d : 0 < offset N := by unfold offset; positivity
-    have i := (Shared.D_cont N).intervalIntegrable
+    have i (p q : ℝ) : IntervalIntegrable (Shared.D N) volume p q := (Shared.D_cont N).intervalIntegrable p q
     unfold Kernel.P
     rw [← intervalIntegral.integral_add_adjacent_intervals (i 0 b) (i b (b+offset N)),
       add_sub_cancel_left]
@@ -92,7 +92,7 @@ lemma remote {b : ℝ} (hb : b ∈ Ioo (0:ℝ) 1) :
   have s := Gibbs.converge b
   rw [Gibbs.w_in hb.1 hb.2] at s
   simpa only [sub_zero, zero_add] using
-    (((dif.sub offset_lim).add s).congr (g := fun N => Gibbs.s N (b + offset N))
+    (((dif.sub offset_lim).add s).congr (f₂ := fun N => Gibbs.s N (b + offset N))
       (fun N => by simp only [Gibbs.s_eq]; ring))
 
 lemma saw (N : ℕ) (y : ℝ) :
@@ -127,7 +127,7 @@ lemma split_sum {a A B J : ℝ} {f r : ℝ → ℝ} (ha : a ∈ Ioo (0:ℝ) 1)
       have j : IntervalIntegrable (fun t => (p + (B-A-J)*t)*sin (k*t)) volume b d :=
         Continuous.intervalIntegrable (by fun_prop) _ _
       have e (t : ℝ) (ht : t ∈ Ioo b d) : f t * sin (k*t) = R t + (p + (B-A-J)*t)*sin (k*t) := by
-        rw [he t ht, add_mul]; rfl
+        rw [he t ht, add_mul]
       refine ⟨?_, i, ?_⟩
       · rw [intervalIntegrable_iff_integrableOn_Ioo_of_le h]
         exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le h).mp (i.add j)).congr_fun
@@ -150,3 +150,92 @@ lemma split_sum {a A B J : ℝ} {f r : ℝ → ℝ} (ha : a ∈ Ioo (0:ℝ) 1)
   rw [mul_comm π (n:ℝ)]
   ring
 
+/-- For an interior jump J with an absolutely summable continuous remainder,
+the first peak scale gives the same excess per unit jump as at an endpoint.
+A and B are arbitrary one-sided values at the two ends of the string. -/
+theorem inside {a A B J : ℝ} {f r : ℝ → ℝ} (ha : a ∈ Ioo (0:ℝ) 1)
+    (hr : ContinuousOn r (Icc 0 1)) (hs : Summable fun n => |share r n|)
+    (hl : ∀ x ∈ Ioo 0 a, f x = r x + (A + (B-A-J)*x))
+    (hu : ∀ x ∈ Ioo a 1, f x = r x + (A+J + (B-A-J)*x)) :
+    Tendsto (fun N => partialSum f N (a+2*offset N)) atTop
+      (𝓝 (r a + (A+J + (B-A-J)*a) + J*(Gibbs.G - 1/2))) := by
+  have xa : Tendsto (fun N => a+2*offset N) atTop (𝓝 a) := by
+    simpa using (offset_lim.const_mul 2).const_add a
+  have xu := (uniform hr hs).tendsto_comp (hr a ⟨ha.1.le,ha.2.le⟩)
+    (tendsto_nhdsWithin_iff.mpr ⟨xa, xa.eventually (Icc_mem_nhds ha.1 ha.2)⟩)
+  have first : Tendsto (fun N => Gibbs.s N (offset N)) atTop (𝓝 Gibbs.G) := by
+    have e := Gibbs.J_lim.sub offset_lim
+    rw [sub_zero] at e
+    exact e.congr fun N => (Gibbs.at_first N).symm
+  have left := remote (b := a/2) ⟨by linarith [ha.1], by linarith [ha.2]⟩
+  have right := remote (b := (a+1)/2) ⟨by linarith [ha.1], by linarith [ha.2]⟩
+  have lim := ((xu.add (left.const_mul (2*A))).sub (right.const_mul (2*B))).add
+    ((first.add (remote ha)).const_mul J)
+  refine (lim.congr fun N => ?_).trans (le_of_eq ?_)
+  · rw [split_sum ha hr hl hu]
+    ring_nf
+  · congr 1; ring
+
+/-- The right peak at an interior jump, for two smooth pieces. The function can
+have any values at the endpoints and at the jump itself. -/
+theorem interior_gibbs {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) {f v w : ℝ → ℝ}
+    (hv : ContDiff ℝ 2 v) (hw : ContDiff ℝ 2 w)
+    (hl : ∀ x ∈ Ioo 0 a, f x = v x) (hu : ∀ x ∈ Ioo a 1, f x = w x) :
+    Tendsto (fun N : ℕ => partialSum f N (a+2/(2*N+1))) atTop
+      (𝓝 (w a + (w a - v a) * ((2/π * (∫ t in (0:ℝ)..π, sin t / t) - 1)/2))) := by
+  let A := v 0
+  let B := w 1
+  let J := w a - v a
+  let l := fun x => v x - (A + (B-A-J)*x)
+  let u := fun x => w x - (A+J + (B-A-J)*x)
+  have cl : ContDiff ℝ 2 l := hv.sub (by fun_prop)
+  have cu : ContDiff ℝ 2 u := hw.sub (by fun_prop)
+  let r := fun x => if x ≤ a then l x else u x
+  have cr : Continuous r := by
+    refine Continuous.if_le cl.continuous cu.continuous continuous_id continuous_const ?_
+    intro x h
+    change x = a at h
+    subst x
+    unfold l u J
+    ring
+  let z : ℕ → ℝ → ℝ := fun n => if n = 0 then r else fun x => if x ≤ a then deriv l x else deriv u x
+  have chain : Chain a 1 z := by
+    constructor
+    · intro j hj
+      obtain rfl : j = 0 := by omega
+      exact cr.continuousOn
+    · intro j hj x _ hx
+      obtain rfl : j = 0 := by omega
+      change HasDerivAt r (if x ≤ a then deriv l x else deriv u x) x
+      rcases lt_or_gt_of_ne hx with h|h
+      · rw [ite_eq_left h.le]
+        refine (cl.differentiable (by norm_num) x).hasDerivAt.congr_of_eventuallyEq ?_
+        filter_upwards [gt_mem_nhds h] with y hy using ite_eq_left hy.le
+      · rw [ite_eq_right (not_le.mpr h)]
+        refine (cu.differentiable (by norm_num) x).hasDerivAt.congr_of_eventuallyEq ?_
+        filter_upwards [lt_mem_nhds h] with y hy using ite_eq_right (not_le.mpr hy)
+    · exact ⟨deriv l, deriv u, (contDiff_succ_iff_deriv (n := 1) |>.mp cl).2.2,
+        (contDiff_succ_iff_deriv (n := 1) |>.mp cu).2.2,
+        fun x hx => ite_eq_left hx.2.le, fun x hx => ite_eq_right (not_le.mpr hx.1)⟩
+  obtain ⟨C, bound⟩ := quiet ha.1.le ha.2.le chain (by
+    intro j hj _
+    obtain rfl : j = 0 := by omega
+    simp [z, r, ha.1.le, ha.2, l, u, A, B])
+  have sr : Summable fun n => |share r n| := by
+    refine Summable.of_nonneg_of_le (fun _ => abs_nonneg _) (fun n => ?_)
+      ((Real.summable_one_div_nat_pow.mpr one_lt_two).mul_left C)
+    rcases n.eq_zero_or_pos with rfl | hn
+    · simp [share_zero]
+    · rw [← mul_div_assoc, mul_one]
+      exact bound n hn
+  have h := inside (A := A) (B := B) (J := J) (f := f) ha cr.continuousOn sr
+    (fun x hx => by rw [hl x hx]; simp [r, hx.2.le, l])
+    (fun x hx => by rw [hu x hx]; simp [r, not_le.mpr hx.1, u])
+  refine (h.congr fun N => ?_).trans (le_of_eq ?_)
+  · unfold offset; ring_nf
+  · congr 1
+    simp only [r, le_refl, ite_true, l, J, Gibbs.G]
+    ring
+
+end
+end Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Waves

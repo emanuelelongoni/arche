@@ -1,5 +1,6 @@
 import Arche.Lessons.Next.N9Extensions.EgEight
 import Mathlib.Tactic
+import Arche.Lessons.Astra.ExtensionsCentralExtensions1.Enumeration
 
 
 namespace Arche.Lessons.Astra.ExtensionsCentralExtensions1.Forms
@@ -173,6 +174,69 @@ theorem injectiveLifts : Injective form := by
     exact (ef x y).trans (by rw [h]; exact (eg x y).symm)
   exact hf.trans (e ▸ hg.symm : QuotientAddGroup.mk f = _)
 
+
+def Results : Prop :=
+  (∀ g x, T.rightHom g = up x → g*g = inc T (form (cls T) x)) ∧
+  (∀ x y, form (cls T) (x+y) - form (cls T) x - form (cls T) y = (skew (cls T)).1 x y) ∧
+  (∀ g h x y, T.rightHom g = up x → T.rightHom h = up y →
+    g*h = inc T ((skew (cls T)).1 x y) * (h*g)) ∧
+  (∀ q : V → F, q 0 = 0 ↔ ∃! t, q = coefficients t) ∧
+  (∀ c : C, form c 0 = 0) ∧
+  (∀ q : V → F, q 0 = 0 → ∃! c, form c = q) ∧
+  (∀ c : C, ∃ (L : Type) (_ : Group L) (S : Extension L) (_ : Acts S), cls S = c) ∧
+  (∀ {L : Type*} [Group L] (S : Extension L) [Acts S],
+    Nonempty (T.Equiv S) ↔ form (cls T) = form (cls S)) ∧
+  Nat.card C = 8 ∧
+  (∀ f : Z2 (Up V) F, ∀ x, form (QuotientAddGroup.mk f) x = f.val (up x) (up x)) ∧
+  Nat.card G = 8 ∧
+  (∀ g x, T.rightHom g = up x → (orderOf g = 4 ↔ x ≠ 0 ∧ form (cls T) x = 1)) ∧
+  Middle G (form (cls T)) ∧
+  (∀ i j k : F, form (cls T) = quad i j k → ((∀ g h : G, g*h = h*g) ↔ k = 0)) ∧
+  (∀ n : Fin 4, (Finset.univ.filter (fun t : F × F × F =>
+      weight (coefficients t) = n.val)).card = ![1,3,3,1] n)
+
+theorem conclude (hi : Injective form)
+    (hp : ∀ x y, form (cls T) (x+y) - form (cls T) x - form (cls T) y = (skew (cls T)).1 x y) :
+    Results T := by
+  have one (q : V → F) (h : q 0 = 0) : ∃! c, form c = q := by
+    obtain ⟨⟨i,j,k⟩,rfl,-⟩ := uniqueForm q h
+    exact ⟨cl i j k,form_cl _ _ _,fun _ e => hi (e.trans (form_cl i j k).symm)⟩
+  have bij : Bijective (fun t : F × F × F => cl t.1 t.2.1 t.2.2) := by
+    constructor
+    · rintro ⟨i,j,k⟩ ⟨i',j',k'⟩ e
+      have u := uniqueForm _ (zeroAt (cl i j k))
+      exact u.unique (form_cl i j k : form (cl i j k) = coefficients (i,j,k))
+        ((congrArg form e).trans (form_cl i' j' k') : form (cl i j k) = coefficients (i',j',k'))
+    · intro c
+      obtain ⟨⟨i,j,k⟩,e,-⟩ := uniqueForm _ (zeroAt c)
+      exact ⟨(i,j,k), hi ((form_cl i j k).trans e.symm)⟩
+  refine ⟨square T,hp,SharedGroups.commutator T,fun q => ⟨uniqueForm q,?_⟩,zeroAt,one,
+    realised,?_,?_,form_mk,size T,orderFour T,identify T hi,?_,?_⟩
+  · rintro ⟨⟨i,j,k⟩,rfl,-⟩
+    simp [coefficients,quad]
+  · intro L _ S _
+    exact (classes T S).2.1.trans hi.eq_iff.symm
+  · rw [← Nat.card_congr (Equiv.ofBijective _ bij)]
+    simp [F]
+  · intro i j k he
+    exact commutative_iff T (hi (he.trans (form_cl _ _ _).symm))
+  · decide
+
+theorem bySquares : Results T ∧ (type_of% weights) := ⟨conclude T injectiveLifts (polarLifts T), weights⟩
+
+theorem byTables : Enumeration.Result ∧ (type_of% weights) ∧ Results T := by
+  refine ⟨Enumeration.enumeration, weights, conclude T Enumeration.injective ?_⟩
+  intro x y
+  obtain ⟨f,hf⟩ := QuotientAddGroup.mk_surjective (cls T)
+  obtain ⟨m,hm⟩ := Enumeration.tables.symm.surjective f
+  change Enumeration.build m = f at hm
+  rw [← hf, ← hm, form_mk, form_mk, form_mk, skew_mk]
+  let w := Enumeration.matrix m
+  change w (x+y) (x+y) - w x x - w y y = w x y - w y x
+  rw [map_add w, AddMonoidHom.add_apply, map_add, map_add, CharTwo.sub_eq_add,
+    CharTwo.sub_eq_add, CharTwo.sub_eq_add]
+  have z := CharTwo.add_self_eq_zero (w x x + w y y)
+  linear_combination z
 
 
 end Arche.Lessons.Astra.ExtensionsCentralExtensions1.Forms

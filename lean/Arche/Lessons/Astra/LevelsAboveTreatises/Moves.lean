@@ -134,6 +134,70 @@ theorem tally (hc : Q.Connected) (hp : ∀ x : I → ℤ, x ≠ 0 → 0 < form Q
     · exact fun x _ => s_s hp i x
     · exact fun x _ => s_s hp i x
   rw [← size,← size,bij,card_erase_add_one one]
+lemma good {Q : Quiv I A} (hl : Dynkin.OnList Q) (x : I → ℤ) (hx : x ≠ 0) :
+    0 < form Q x := by
+  have p := Dynkin.pos_of_onList hl (fun i => (x i:ℝ)) (by
+    intro h; apply hx; ext i; simpa using congrFun h i)
+  unfold form at *
+  exact_mod_cast p
+
+def bill (Q : Quiv I A) (i j : I) := 2 * unit j i - nb Q i (unit j)
+
+lemma bill_sum (x : I → ℤ) (i : I) :
+    ∑ j, bill Q i j * x j = 2*x i - nb Q i x := by
+  unfold bill nb
+  simp only [sub_mul,sum_sub_distrib,mul_assoc,← mul_sum,sum_mul]
+  congr 1
+  · simp [unit,Pi.single_apply]
+  · rw [sum_comm]
+    apply sum_congr rfl
+    intro a _
+    simp [add_mul,sum_add_distrib,ite_mul,unit,Pi.single_apply]
+    <;> split_ifs <;> simp_all
+
+def afterMove (Q : Quiv I A) (i : I) (c : I → ℝ) (j : I) := c j - c i * bill Q i j
+
+theorem legal (c : I → ℝ) (i : I) (h : c i < 0) :
+    Plays Q c (afterMove Q i c) i := by
+  refine ⟨h,fun x => ?_⟩
+  have e := congrArg (Int.cast : ℤ → ℝ) (bill_sum (Q := Q) x i)
+  push_cast at e
+  simp only [val,afterMove,sub_mul,sum_sub_distrib,mul_assoc,← mul_sum,e]
+  ring
+
+lemma done (c : I → ℝ) (h : ∀ i, 0 ≤ c i) : count Q c = 0 := by
+  have : IsEmpty {x // Red Q c x} := ⟨fun ⟨x,hx⟩ =>
+    hx.2.not_ge (sum_nonneg fun i _ => mul_nonneg (h i) (by exact_mod_cast hx.1.2 i))⟩
+  exact Nat.card_eq_zero_of_isEmpty
+
+lemma start : count Q (fun _ => -1) = positive Q := by
+  have eq : Red Q (fun _ => -1) = Pos Q := by
+    funext x
+    apply propext
+    refine ⟨And.left,fun hx => ⟨hx,?_⟩⟩
+    have ne := nz hx.1
+    obtain ⟨i,hi⟩ := Function.ne_iff.mp ne
+    have hi' : 0 < x i := lt_of_le_of_ne (hx.2 i) (Ne.symm hi)
+    have h : 0 < ∑ j, (x j:ℝ) := sum_pos' (fun j _ => by exact_mod_cast hx.2 j)
+      ⟨i,mem_univ _,by exact_mod_cast hi'⟩
+    simpa [val] using h
+  rw [count,positive,eq]
+
+inductive Play (Q : Quiv I A) : (I → ℝ) → (I → ℝ) → ℕ → Prop
+  | nil (x) : Play Q x x 0
+  | cons {x y z i n} : Plays Q x y i → Play Q y z n → Play Q x z (n+1)
+
+theorem length (hc : Q.Connected) (hl : Dynkin.OnList Q) {c d n} (p : Play Q c d n) :
+    count Q c = count Q d + n ∧ ((∀ i, 0 ≤ d i) ↔ n = count Q c) := by
+  have eq : count Q c = count Q d + n := by
+    induction p with
+    | nil => simp
+    | cons h _ ih => rw [tally hc (good hl) h,ih]; omega
+  refine ⟨eq,fun h => by rw [eq,done d h,zero_add],fun h i => ?_⟩
+  by_contra! hi
+  have := tally hc (good hl) (legal d i hi)
+  omega
+
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.Moves
 

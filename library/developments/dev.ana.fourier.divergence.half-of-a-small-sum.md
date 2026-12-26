@@ -209,6 +209,7 @@ $|D_N|$ is at most $2N + 1$, and also at most $\frac1{2|t|}$ for $0 < |t| \le \f
    $$\begin{aligned}L_N &\le 2 + 2\int_{1/(2N + 1)}^{1/2}\frac{dt}{2t}\\&= 2 + \ln\bigl(N + \tfrac12\bigr) .\end{aligned}$$
 
    As $N + \frac12 \le \frac32N$ and $\ln\frac32 < 1$, this is at most $3 + \ln N$.
+
 2. Let $\varepsilon > 0$. There is a finite sum $p$ of waves with $|f - p| \le \varepsilon$ everywhere, for example an average $\sigma_Mf$. For large $N$ we have $S_Np = p$. So $|S_Nf(0)| \le |p(0)| + |S_N(f - p)(0)| \le |p(0)| + \varepsilon(3 + \ln N)$. Divide by $\ln N$. For large $N$ the result is less than $2\varepsilon$.
 3. The harmonic sum up to $n$ is at most $1 + \ln n$, so $S_Nf(0)$ is between $j\ln2$ and $j\ln2 + \frac1{j^2}$. And $\ln N = (j^3 + 1)\ln2$. So here $S_Nf(0)$ grows like $\sqrt[3]{\ln N}$. With other weights and numbers $n_j$ one comes closer to $\ln N$. But one never reaches a fixed part of it.
 :::

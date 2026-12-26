@@ -28,7 +28,7 @@ Why do the fractions between $0$ and $1$ have the length zero, although there is
 One can put them in a row $q_1, q_2, q_3, \dots$. Cover $q_k$ by an interval of the length $\frac\varepsilon{2^k}$. The sum of all these lengths is $\varepsilon$.
 :::
 
-So "almost every" does not mean "all but finitely many". The exceptions may be infinitely many, and they may lie close to every point. But one can not fill an interval with them.
+So "almost every" does not mean "all but finitely many". The exceptions may be infinitely many, and they may lie close to every point. But they cannot fill an interval.
 
 The words fit well to waves. The share $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$ does not change if $f$ is changed on a set of length zero. So for functions that are only [integrable][^integrable] one cannot hope to get back the value at a given point. Almost every point is the most that one can ask for.
 
@@ -71,6 +71,7 @@ Let $\varepsilon > 0$. As $x$ is a Lebesgue point, there is a $\delta \le \frac1
    $$\frac N{4 \cdot 4^k} \cdot \varepsilon\frac{2^{k + 1}}N = \frac\varepsilon{2 \cdot 2^k} .$$
 
    For all rings together this gives at most $\varepsilon$.
+
 3. From $\delta$ to $\frac12$ it is at most $\frac1{4N\delta^2}\int_0^{1/2}\varphi$, and this tends to $0$ for $N \to \infty$.
 
 So for large $N$ the difference is at most $3\varepsilon$.
@@ -116,7 +117,7 @@ $$S^*f(x) = \sup_{N \ge 0}|S_Nf(x)| .$$
 This is [the worst that ever happens at $x$][^largest]. It may be infinite. For the running intervals the corresponding function is $1$ everywhere, although each single $f_k$ is small as a whole. This is the difference that one has to control.
 
 [^largest]: ![largest]
-  Black: a function $f$ that is $1$ on an interval of the length $\frac14$ and $0$ elsewhere. Red: the largest of the numbers $|S_Nf(x)|$ for $N \le 200$.
+  Thin line: a function $f$ that is $1$ on an interval of the length $\frac14$ and $0$ elsewhere. Red line: the largest of the numbers $|S_Nf(x)|$ for $N \le 200$.
 
 How does one say that $S^*f$ is not too large? For a function $g \ge 0$ with an integrable square there is a simple rule: the points where $g(x) > t$ have at most the length $\frac{\|g\|^2}{t^2}$.
 
@@ -184,7 +185,7 @@ Multiplying by a wave does not change the size at any point. So all the cuts, fo
 
 [^riesz]: [The conjugate function](/atom/ana.hardy.conjugate). The operation $P$ is the conjugate function in another form.
 
-But in $S^*f(x)$ the worst $N$ may be another one at every point $x$. So the turn $e_N$ is another one at every point, too, and it no longer drops out. One has to control all choices $N(x)$ together, however wild they are. This is where the fifty years went.
+But in $S^*f(x)$ the worst $N$ may be another one at every point $x$. So the turn $e_N$ is another one at every point, too, and it no longer drops out. One has to control all choices $N(x)$ together, however wild they are. This is the hard part.
 
 :::pause
 For $p = 1$ even the mean does not work. The weights $F_M$ satisfy $\int_0^1|F_M| = 1$. What does $S_NF_M$ tend to for $M \to \infty$? Why is this bad?

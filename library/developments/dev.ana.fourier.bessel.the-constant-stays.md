@@ -112,6 +112,7 @@ For the second part write $f - \sum c_ne_n = (f - S_Nf) + \sum(\hat f(n) - c_n)e
 $$\begin{aligned}&\Bigl\|f - \sum c_ne_n\Bigr\|^2\\&\qquad = \|f - S_Nf\|^2 + \sum|c_n - \hat f(n)|^2 .\end{aligned}$$
 
   Take all $c_n = 0$. This gives $\|f - S_Nf\|^2 = \|f\|^2 - \sum|\hat f(n)|^2$. Put this in, and (b) is there.
+
 3. A square of a length is not negative. So $\sum_{|n| \le N}|\hat f(n)|^2 \le \|f\|^2$ for every $N$. Such sums can only grow with $N$, and they stay below $\|f\|^2$. So they converge, and then the terms tend to $0$.
 :::
 

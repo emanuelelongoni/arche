@@ -218,6 +218,7 @@ The two halves of the sum are geometric series. Note that $q^2 + 4q + 1 = 0$. Fo
    $$\frac{1 - q^2}{(1 - qz)(1 - q\bar z)} = \frac{1 - q^2}{1 + q^2 - 2q\cos t} .$$
 
    As $1 + q^2 = -4q$, this is $\frac{1 - q^2}{-2q(2 + \cos t)}$. And $q^2 = 7 - 4\sqrt3$, so $1 - q^2 = 4\sqrt3 - 6 = -2q\sqrt3$. So the sum is $\frac{\sqrt3}{2 + \cos t}$.
+
 2. The average of $e^{ikt}$ over the points is $1$ if $n$ divides $k$, and $0$ otherwise. So
 
    $$\begin{aligned}A_n &= \frac1{\sqrt3}\bigl(1 + 2q^n + 2q^{2n} + \cdots\bigr)\\&= \frac1{\sqrt3} \cdot \frac{1 + q^n}{1 - q^n} .\end{aligned}$$
@@ -242,5 +243,6 @@ For the first part take the integral over a very large circle. For the third par
 2. Near $1$ we have $F(z) = \frac{g(z)}{(z - 1)^3}$ with a holomorphic $g$ with $g(1) = -\frac16$. The residue of $\frac{F(z)}{z^{n + 1}}$ is the coefficient of $(z - 1)^2$ in $g(z)z^{-n - 1}$. The first three coefficients of $z^{-n - 1}$ are $1$, $-(n + 1)$ and $\frac{(n + 1)(n + 2)}2$. So we get a polynomial in $n$, whose term of degree $2$ is $-\frac{n^2}{12}$.
 
    At $-1$ the factor $1 - z^2$ has the slope $2$, and the others are $2$ and $2$. So the residue is $\frac1{8(-1)^{n + 1}} = -\frac{(-1)^n}8$. At $\omega$ the factor $1 - z^3$ has the slope $-3\omega^2$, and $(1 - \omega)(1 - \omega^2) = 3$. So the residue is $-\frac1{9\omega^{n + 3}} = -\frac{\omega^{-n}}9$. The two together give $-\frac29\cos\frac{2\pi n}3$.
+
 3. So $a_n = p(n) + \frac{(-1)^n}8 + \frac29\cos\frac{2\pi n}3$ with $p(n) = \frac{n^2}{12} + bn + c$. From $a_0 = a_1 = 1$ we get $c = \frac{47}{72}$ and $b = \frac12$. (And $a_2 = 2$ agrees.) So $p(n) = \frac{(n + 3)^2}{12} - \frac7{72}$. The distance of $a_n$ from $\frac{(n + 3)^2}{12}$ is at most $\frac7{72} + \frac18 + \frac29 = \frac49$. This is less than $\frac12$, and $a_n$ is a whole number.
 :::

@@ -234,6 +234,7 @@ $2\cos\alpha\cos\beta = \cos(\alpha + \beta) + \cos(\alpha - \beta)$. Use the po
    $$\cos\pi a = \frac{\sin\pi a}\pi\Bigl(\frac1a + \sum_{n \ge 1}\frac{2a}{a^2 - n^2}\Bigr) .$$
 
    Divide by $\frac{\sin\pi a}\pi$, which is not $0$.
+
 3. We have $\frac{\pi\cot\pi a - 1/a}{2a} = -\sum\frac1{n^2 - a^2}$. The left side tends to $-\frac{\pi^2}6$. For $|a| \le \frac12$ the terms on the right are at most $\frac4{3n^2}$, so one may go to the limit in each term. The sum is $\frac{\pi^2}6$.
 :::
 
@@ -258,6 +259,7 @@ For the second part put the pieces together to one integral from $0$ to $N$, and
    $$G = N(1 + i^{-N})\int_{-\infty}^\infty e^{2\pi iNv^2}\,dv ,$$
 
    and with $w = \sqrt N\,v$ the integral is $\frac C{\sqrt N}$.
+
 4. For $N = 1$ we have $G = 1$, so $1 = (1 - i)C$, and $C = \frac{1 + i}2$. Hence
 
    $$G = \sqrt N \cdot \frac{(1 + i)(1 + i^{-N})}2 .$$

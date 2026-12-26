@@ -197,6 +197,7 @@ Go back on the ray with the angle $\frac{2\pi}n$. For the third part substitute 
    $$(1 - a^{2m})I = -\frac{2\pi i}na^m .$$
 
    Divide by $a^m$. As $a^{-m} - a^m = -2i\sin\frac{\pi m}n$, we get $I = \frac{\pi/n}{\sin(\pi m/n)}$.
+
 2. As $\frac{\sin u}u \to 1$ for $u \to 0$, the limit is $1$. For large $n$ the function $\frac1{1 + x^n}$ is almost $1$ for $x < 1$ and almost $0$ for $x > 1$. The graph approaches a square with the side $1$.
 3. With $u = x^n$ we have $dx = \frac1nu^{1/n - 1}du$, so $x^{m - 1}dx = \frac1nu^{m/n - 1}du$. Multiply the first result by $n$. This proves the formula for all fractions between $0$ and $1$. Both sides are continuous in $s$, and near every $s$ there are fractions.
 :::
@@ -218,6 +219,7 @@ Take $f(z) = \cot\pi z\cot\pi hz\cot\pi kz$. It has the period $1$. Go round a r
    $$\begin{aligned}f(z) = \frac1{\pi^3hkz^3}&\Bigl(1 - \frac{\pi^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2h^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2k^2z^2}3 - \cdots\Bigr) ,\end{aligned}$$
 
    and the coefficient of $\frac1z$ is $-\frac{1 + h^2 + k^2}{3\pi hk}$. Add up and multiply by $\pi$.
+
 2. For $h = 1$ the sum $B$ has no terms. So the sum is $k\bigl(-1 + \frac{2 + k^2}{3k}\bigr) = \frac{(k - 1)(k - 2)}3$.
 
 The first sum belongs to counting with remainders modulo $k$, the second to remainders modulo $h$. One would not expect them to have anything to do with each other. They meet in the poles of one function.

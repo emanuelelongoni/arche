@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: soft-edges
+  title: How sharp, how smooth?
+  question: |-
+    The partial sums draw a jump steeply, but they rise too high beside it. The averages never rise too high, but they draw the jump less steeply. Look for something in between.
+
+    1. Let $\varphi$ be a continuous function on $[0, 1]$ with $\varphi(0) = 1$, and let $T_Nf = \sum_{|n| \le N}\varphi\bigl(\frac{|n|}N\bigr)\hat f(n)e_n$. Which $\varphi$ belongs, nearly, to the averages, and which one would belong to the partial sums?
+    2. Write a program that draws $T_Nf$ for a function with a jump. Try at least four functions $\varphi$. Measure two things: how much the curve rises too high, and how wide the region is in which it climbs.
+    3. Look at the jump through a microscope that magnifies $N$ times. Find a formula, with an integral over $[0, 1]$, for the curve that one sees in the limit.
+    4. When does $T_N$ never leave the range of the values of $f$? Give a condition on the weight that belongs to $T_N$, and prove that it is enough.
+    5. Can both faults be small at the same time? Say what you have proved, what you have measured, and what you only believe.
+  good:
+    - "The way in which the width of the climb is measured is stated, and it is the same for all functions $\\varphi$."
+    - "The formula in the third part gives back the curve for the partial sums if one puts $\\varphi = 1$."
+    - "The condition in the fourth part is tested on the averages."
+    - "Proofs, measurements and conjectures are kept apart."
+  note: |-
+    For the saw with the coefficients $\frac1{\pi n}$ of $\sin2\pi nx$ put $x = \frac s{2N}$. The sum becomes a sum of areas of rectangles.
+  why: |-
+    *A choice, not a fault.* The shares of a function do not say how it should be put together again. Every rule has a price, and one can calculate it.
+- id: worse
+  title: Worse, and at more places
+  question: |-
+    There is a continuous function whose partial sums at $0$ are not bounded. How bad can it be?
+
+    1. Let $\varepsilon_1, \varepsilon_2, \dots$ be positive numbers that tend to $0$, as slowly as one likes. Show that there is a continuous $f$ with $|S_Nf(0)| \ge \varepsilon_N\ln N$ for infinitely many $N$. Compare this with the fact that $\frac{S_Nf(0)}{\ln N}$ tends to $0$ for every continuous $f$.
+    2. Let $x_1, \dots, x_m$ be different points. Construct a continuous function whose partial sums are not bounded at each of them.
+    3. Find one continuous function whose partial sums are not bounded at any fraction. You may construct it, or show that it exists.
+    4. By Carleson's theorem the bad points of a continuous function form a set of length zero. Is there a contradiction to the third part? Explain it to someone who says: "But the fractions are everywhere."
+    5. Which properties of $f$ would make all this impossible? Collect as many as you can, with reasons.
+  good:
+    - "In the first part it is said exactly to which maps the principle of bounded norms is applied, and why their norms are not bounded."
+    - "In the second part it is shown that the pieces do not repair each other's damage."
+    - "The fourth part uses the definition of length zero."
+    - "The list in the last part contains a condition at a single point and one on the whole circle."
+  note: |-
+    In the third part suppose that every continuous function had bounded partial sums at some fraction. The fractions can be written in a row. One of the ways to go on uses that a complete space is not a union of countably many closed sets without inner points.
+  why: |-
+    *Between a theorem and its limit.* One proves that something is always smaller than a bound, and then that the bound cannot be made better. Only both together say how things are.
+- id: three-parts
+  title: Easy case, approximation, bound
+  question: |-
+    To prove that $S_Nf(x) \to f(x)$ at almost every point one needs an easy case, an approximation, and a bound for the largest partial sum. The same pattern occurs at many places.
+
+    1. Write the pattern down as a theorem about linear maps $T_1, T_2, \dots$ from a normed space to another one, for convergence in the norm. Prove it. Is the bound also necessary?
+    2. Find at least three theorems that you know which can be proved with it. Name the three parts each time. (Averages, areas computed from values at points, and turned or shifted functions are places to look at.)
+    3. For each of your examples take away one of the three parts. Does the theorem become false? Give examples.
+    4. For convergence at almost every point the bound speaks of the *largest* of all values. Show with an example that a bound for each single $T_N$ is not enough there.
+    5. Which of the three parts is the difficult one in your examples? Is it always the same?
+  good:
+    - "The theorem in the first part says where the limit lives and which space must be complete, if any."
+    - "One of the three examples does not come from Fourier series."
+    - "Every counterexample is checked: the parts that are left do hold."
+    - "In the fourth part the maps are linear, or it is said openly that they are not."
+  why: |-
+    *Learn a proof once and use it many times.* Whoever knows the three parts knows what to look for, and where the work will be.

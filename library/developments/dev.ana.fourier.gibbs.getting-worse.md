@@ -217,11 +217,13 @@ For the first part write $q$ with two saws. For the second part look for rectang
    $$\frac4\pi\sum_{k = 1}^n\frac{\sin u_k}{2k - 1} = \frac2\pi\sum_{k = 1}^n\frac{\sin u_k}{u_k} \cdot \frac\pi n .$$
 
    The $u_k$ are the midpoints of $n$ intervals of the width $\frac\pi n$. So the limit is $2G \approx 1.179$.
+
 3. The shares of $q$ are $\frac2{\pi in}$ for odd $n$, and $0$ for even $n$. Left out are the odd $n$ with $|n| > 2n_0 - 1$, where $n_0$ is the number of terms. So the mean square error is
 
    $$2\sum_{k > n_0}\frac4{\pi^2(2k - 1)^2} .$$
 
    Now $(2k - 1)^2 > (2k - 1)^2 - 1 = 4k(k - 1)$, so each $\frac1{(2k - 1)^2}$ is less than $\frac14\bigl(\frac1{k - 1} - \frac1k\bigr)$. The sum of these for $k > n_0$ is $\frac1{4n_0}$. So the error is less than $\frac8{\pi^2} \cdot \frac1{4n_0} < \frac1{4n_0}$.
+
 4. Both. The brightness beside the edge is about $1.18$ in the place of $1$, but only in a strip whose width is about $\frac1n$. In the mean a high and very narrow error costs little. Which of the two counts depends on what one wants to do with the picture. An eye that follows edges is not a mean.
 :::
 

@@ -186,5 +186,6 @@ In part 3 use $\sin k\theta\cos\theta - \cos k\theta\sin\theta = \sin(k - 1)\the
   $$\frac{4n}{\cos\theta}\sum_k|c_k|^2\sin k\theta\,\sin(k - 1)\theta .$$
 
   Here $\cos\theta > 0$, as $n \ge 3$. For $k = 0$ and $k = 1$ the term is $0$. For $2 \le k \le n - 1$ both angles lie between $0$ and $\pi$, so both sines are positive. So the difference is at least $0$, and it is $0$ exactly if $z_j = c_0 + c_1w_1(j)$. For $c_1 \ne 0$ this is a regular polygon, run through once counterclockwise.
+
 4. If all sides have the length $\ell$, the left side is $n\ell^2$. So $A \le \frac{n\ell^2}{4\tan\theta}$, with equality only for the regular polygon.
 :::

@@ -221,6 +221,7 @@ $\frac1f = \bar f$. The share of $e^{2\pi ikx}$ in $f'$ is $2\pi ik\,c_k$. Use [
    $$\int_0^1f'(x)\overline{f(x)}\,dx = \sum_k2\pi ik\,c_k\overline{c_k} .$$
 
    As $|f| = 1$, we have $\bar f = \frac1f$. So the left side is $\int\frac{f'}f$, and this is $2\pi i$ times the winding number of the path $f$ around $0$. So $n$ is this winding number.
+
 2. $|n| \le \sum|k||c_k|^2 < 1$, so $n = 0$. Follow the angle: $f(x) = e(g(x))$ with a continuous real $g$ on $[0, 1]$, and $g(1) - g(0) = n = 0$. So $g$ can be continued with the period $1$.
 3. For example $f(x) = e^{2\pi i\sin2\pi x}$. If only finitely many shares were not $0$, then $f$ would be a finite sum of powers of $z = e^{2\pi ix}$ with exponents between $-m$ and $m$, for some $m$. As a finite sum of waves $f$ makes sense for complex $x$ too, and grows for $x = iy$ and $y \to -\infty$ at most like $e^{2\pi m|y|}$. But by the [identity theorem](/read/dev.ana.complex.identity.halving-each-time) it is $e^{2\pi i\sin2\pi x}$ also there, and $2\pi i\sin(2\pi iy) = -\pi(e^{2\pi y} - e^{-2\pi y})$. For $y \to -\infty$ this exponent grows like $\pi e^{2\pi|y|}$, so $f$ grows faster than every such bound.
 :::

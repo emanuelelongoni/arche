@@ -208,6 +208,7 @@ What is $g'$? For which $n$ does the average of $e_n$ over a piece of length $h$
   $$\hat g(n) = \frac{e_n(h) - 1}{2\pi inh}\,\hat f(n) .$$
 
   And $\hat g(0) = \hat f(0)$, since both functions have the same average.
+
 2. $g$ has one more continuous derivative than $f$. In the shares one sees the new factor $\frac1n$.
 3. If $h$ is irrational. Then $nh$ is never a whole number for $n \ne 0$, so $e_n(h) \ne 1$, and one can divide. So all shares of $f$ are known, and they determine $f$. If $h = \frac pq$ is a fraction, then the wave $e_q$ becomes $0$. So $f$ and $f + e_q$ have the same sliding average.
 :::

@@ -22,6 +22,8 @@ theorem certificate {G : Type*} [Group G] {n : ℕ} {a b : G}
     ext g
     constructor
     · rintro ⟨ha,hb⟩
+      change g ∈ zpowers b at hb
+      change g ∈ zpowers a at ha
       rw [mem_zpowers_iff_mem_range_orderOf,h.order_b,Finset.mem_image] at hb
       obtain ⟨i,hi,rfl⟩ := hb
       rw [Finset.mem_range] at hi
@@ -49,7 +51,7 @@ theorem certificate {G : Type*} [Group G] {n : ℕ} {a b : G}
     · simp [zpow_add, mul_assoc]
     · have r := mul_inv_eq_iff_eq_mul.mp
         (Arche.Lessons.Next.N11Portraits.ReversedHalf.conj_power h.invert k)
-      simp only [Fin.val_one, pow_one, neg_one_mul, pow_add, zpow_add]
+      simp only [pow_one, neg_one_mul, pow_add, zpow_add]
       rw [← mul_assoc, mul_assoc (a^i), r]
       simp only [mul_assoc]
   · intro F _ x y u

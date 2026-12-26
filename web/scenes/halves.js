@@ -149,9 +149,11 @@ export const shape = (kind, level) => (stock[kind + level] ??= SHAPES[kind][leve
 
 // ── The four ways to count ───────────────────────────────────────────────────────────────────
 /** What is left at each corner if a triangle takes its half from the corner of middle height. */
+/** Whether corner b is higher than corner a. Of two equally high ones the later counts as higher. */
+export const above = (h, b, a) => h[b] > h[a] || (h[b] === h[a] && b > a);
 export const byHeight = (s, h) =>
   s.round.map((r, a) => {
-    const up = r.map((e) => h[e.to] > h[a]);
+    const up = r.map((e) => above(h, e.to, a));
     const turns = up.filter((u, i) => u !== up[(i + 1) % up.length]).length;
     return { k: 1 - turns / 2, turns, top: turns === 0 && !up[0] };
   });
@@ -497,7 +499,7 @@ const middle = (pen) => {
   const pick = (o.pick[o.kind] ??= Math.max(0, ks.findIndex((q, i) => q.k === -1 && l.shown.has(i))));
   const mine = new Set(s.round[pick].filter((e) => {
     const [a, b] = s.f[e.face].filter((q) => q !== pick);
-    return h[a] > h[pick] !== h[b] > h[pick];
+    return above(h, a, pick) !== above(h, b, pick);
   }).map((e) => e.face));
   const land = heightColour(s, h);
   paint(pen, s, l, (i) => (mine.has(i) ? GOLD : land(i)), 0.8);
@@ -505,7 +507,7 @@ const middle = (pen) => {
   if (l.shown.has(pick) && !l.hidden(l.at[pick])) {
     const ring = s.round[pick].map((e) => l.at[e.to]);
     stroke(g, [...ring, ring[0]], INK, small ? 2 : 3);
-    for (const { to } of s.round[pick]) disc(g, l.at[to][0], l.at[to][1], small ? 5 : 7.5, h[to] > h[pick] ? "#fff" : INK, INK, 2);
+    for (const { to } of s.round[pick]) disc(g, l.at[to][0], l.at[to][1], small ? 5 : 7.5, above(h, to, pick) ? "#fff" : INK, INK, 2);
     disc(g, l.at[pick][0], l.at[pick][1], small ? 7 : 10, PLUS, "#fff", 2.5);
   }
   const { peaks, passes, hollows } = tally(ks);

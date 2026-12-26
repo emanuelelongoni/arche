@@ -509,7 +509,7 @@ const circle = (pen, m, colour, width) => {
   }
   flush();
 };
-const name = (d) => (d > 1.004 ? "an ellipse" : d < 0.996 ? "a hyperbola" : "a parabola");
+const name = (d) => (d > 1 ? "an ellipse" : d < 1 ? "a hyperbola" : "a parabola");
 const curve = (pen) => {
   const { g, o, b, small, px } = pen;
   const m = walk(o.dist ?? 1.7);

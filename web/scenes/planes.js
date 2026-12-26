@@ -20,7 +20,16 @@ const STEPS = [[1, 0, -1], [2, 0, -2], [2, 1, 3], [1, 2, -2 / 7], [0, 2, 1 / 7],
 const after = (stage) => {
   const R = FIRST.map((r) => [...r]);
   STEPS.forEach(([i, j, m], k) => {
-    const t = clamp(stage - k);
+    const t = seg(stage - k, 0.3, 0.7);
+    if (t > 0) R[i] = add(R[i], R[j], m * ease(t));
+  });
+  return R;
+};
+/** The first equations after the moves of a reader; x counts the moves, the last one may be on its way. */
+const played = (trail, x) => {
+  const R = [...FIRST];
+  trail.forEach(({ i, j, m }, k) => {
+    const t = clamp(x - k);
     if (t > 0) R[i] = add(R[i], R[j], m * ease(t));
   });
   return R;
@@ -28,7 +37,7 @@ const after = (stage) => {
 /** The equations at whole stages, and how clearly they may be read in between, where they are on their way. */
 const read = (stage) => {
   const near = Math.round(stage);
-  return [after(near).map((q) => says(q, near < 4)), Math.max(0, 1 - 2.4 * Math.abs(stage - near))];
+  return [after(near).map((q) => says(q, near < 4)), Math.max(0, 1 - Math.abs(stage - near) / 0.3)];
 };
 const TENT = [FIRST[0], FIRST[1], [2, 3, 0, 9]];
 /** A point within the tent. Each two of its planes meet along (-3, 2, 1), and one must look along that to see through. */
@@ -211,11 +220,11 @@ export default {
   setup() {
     const o = this;
     const cv = o.cv;
-    Object.assign(o, { yaw: 0.62, pitch: 0.42, turned: 0, own: FIRST, swing: null, lit: pressed(board("00000 01000 00000 00010 00100")), show: false, picture: PICTURES[0].map((r) => [...r]), print: -99, race: null, size: 0 });
+    Object.assign(o, { yaw: 0.62, pitch: 0.42, turned: 0, own: FIRST, trail: [], swing: null, lit: pressed(board("00000 01000 00000 00010 00100")), show: false, picture: PICTURES[0].map((r) => [...r]), print: -99, race: null, size: 0 });
     o.cut = stamps(o.picture);
     const act = {
       swing: () => {
-        if (o.swing) return;
+        if (o.swing || o.back) return;
         // The first time it is the move of which the text speaks.
         if (o.own === FIRST) {
           o.swing = { i: 1, j: 0, m: -1, t: performance.now() };
@@ -232,8 +241,9 @@ export default {
         }
       },
       home: () => {
-        o.swing = null;
-        o.back = { from: o.own, yaw: o.yaw, pitch: o.pitch, t: performance.now() };
+        if (o.back) return;
+        if (o.swing) Object.assign(o, { trail: [...o.trail, o.swing], swing: null });
+        o.back = { yaw: o.yaw, pitch: o.pitch, t: performance.now() };
       },
       lampnew: () => {
         o.lit = Math.random() < 0.6 ? pressed(Math.floor(Math.random() * 2 ** 25)) : Math.floor(Math.random() * 2 ** 25);
@@ -647,7 +657,9 @@ export default {
     g.textAlign = "center";
     g.font = this.font(f, 500);
     const row = (v) => `(${v.map((x) => (x < -0.02 ? "−" : "") + num(x)).join(", ")})`;
-    g.fillText(V.map(row).join("   "), cx, r.y + r.h - (narrow ? 20 : 34), r.w);
+    // On the way the numbers are rounded.
+    const exact = V.flat().every((x) => Math.abs(x - Math.round(x)) < 1e-6);
+    g.fillText((exact ? "" : "≈ ") + V.map(row).join("   "), cx, r.y + r.h - (narrow ? 20 : 34), r.w);
     const det = dot(V[0], cross(V[1], V[2]));
     const size = Math.abs(det).toFixed(2).replace(/\.?0+$/, "");
     g.fillText(`Volume ${size}, determinant −${size}`, cx, r.y + r.h + (narrow ? 0 : -2));
@@ -701,21 +713,22 @@ export default {
     this.cv.style.touchAction = Math.round(p) === 5 ? "none" : "";
     // What a reader has done with the planes, and the way back.
     const ms = performance.now();
-    let own = this.own;
+    let trail = this.trail;
+    let x = trail.length;
     if (this.swing) {
-      const { i, j, m, t } = this.swing;
-      const u = still ? 1 : clamp((ms - t) / 1500);
-      this.gone = clamp(3 * u);
-      own = own.map((q, k) => (k === i ? add(q, this.own[j], m * ease(u)) : q));
-      if (u === 1) Object.assign(this, { own, swing: null });
+      const u = still ? 1 : clamp((ms - this.swing.t) / 1500);
+      this.gone = clamp(5 * u);
+      trail = [...trail, this.swing];
+      x += clamp((u - 0.2) / 0.8);
+      if (u === 1) Object.assign(this, { trail, own: played(trail, trail.length), swing: null });
     }
+    // On the way back the moves are undone one after another, the last one first. So the common point never moves.
     if (this.back) {
-      const u = still ? 1 : clamp((ms - this.back.t) / 900);
-      own = this.back.from.map((q, k) => q.map((v, c) => mix(v, FIRST[k][c], ease(u))));
-      this.own = own;
+      const u = still ? 1 : clamp((ms - this.back.t) / Math.min(2600, 500 + 400 * x));
+      x *= 1 - u;
       this.yaw = mix(this.back.yaw, 0.62, ease(u));
       this.pitch = mix(this.back.pitch, 0.42, ease(u));
-      if (u === 1) Object.assign(this, { own: FIRST, back: null });
+      if (u === 1) Object.assign(this, { trail: [], own: FIRST, back: null });
     }
     if (!this.turned && !still) this.yaw = 0.62 + 0.28 * Math.sin(now * 0.22);
     if (p < 2.6) {
@@ -723,21 +736,21 @@ export default {
       const len = p < 1 ? 0 : p > 1 ? 6 : 2 * go("steps") + go("floor") + 3 * go("walls");
       const k = seg(p, 0.2, 0.8);
       const tent = seg(p, 1.25, 1.95);
-      const base = p < 1 ? own.map((q, i) => q.map((v, c) => mix(v, FIRST[i][c], k))) : after(len);
-      const rows = base.map((q, i) => q.map((v, c) => mix(v, TENT[i][c], tent)));
+      const base = p < 1 ? played(trail, x * (1 - k)) : after(len);
+      const rows = base.map((q, i) => q.map((v, c) => mix(v, TENT[i][c], seg(tent, 0.25, 0.75))));
       // Before the steps begin, the first plane swings about its line with the second, as the page moves.
-      const x = p === 1 ? past(this, "steps") : 0;
-      const hinge = p === 1 ? seg(x, -470, -390) * (1 - seg(x, -90, -10)) : 0;
-      const t = hinge * 1.4 * Math.sin(((x + 470) / 460) * 2 * Math.PI);
+      const at = p === 1 ? past(this, "steps") : 0;
+      const hinge = p === 1 ? seg(at, -470, -390) * (1 - seg(at, -90, -10)) : 0;
+      const t = hinge * 1.4 * Math.sin(((at + 470) / 460) * 2 * Math.PI);
       if (hinge > 0) rows[0] = add(FIRST[0], FIRST[1], t);
       // Look along the tent, so that one sees through it.
       let [words, clear] = read(p < 1 ? 0 : len);
-      if (p < 0.5 && own !== FIRST) [words, clear] = this.swing ? [this.own.map((q) => says(q)), 1 - this.gone] : this.back ? [words, 0] : [own.map((q) => says(q)), 1];
-      if (hinge > 0.5) words = [`E₁ ${t < 0 ? "−" : "+"} ${Math.abs(t).toFixed(1)} E₂ = 0`, ...words.slice(1)];
-      if (tent > 0) [words, clear] = [tent < 0.5 ? words : TENT.map((q) => says(q)), Math.abs(2 * tent - 1)];
+      if (p < 0.8 && trail.length) [words, clear] = [this.own.map((q) => says(q)), this.back || k > 0 ? 0 : this.swing ? 1 - this.gone : 1];
+      if (hinge > 0) words = [`E₁ ${t < 0 ? "−" : "+"} ${Math.abs(t).toFixed(2)} E₂ = 0`, ...words.slice(1)];
+      if (tent > 0) [words, clear] = [tent < 0.5 ? words : TENT.map((q) => says(q)), clamp(4 * Math.abs(tent - 0.5) - 1)];
       // The tent is first seen from the side, and then along its lines.
       const side = this.p >= 2 && this.p < 3 ? 1 - ease(clamp((past(this, "tent") + 40) / 260)) : p < 2 ? 1 : 0;
-      this.planes(g, 1 - seg(p, 2.15, 2.5), rows, mix(2.2, 0.55, tent), POINT.map((v, i) => mix(v, INSIDE[i], tent)), mix(this.yaw, (this.yaw - 0.62) * (this.turned ? 1 : 0.12) + ALONG[0] + 0.5 * side, tent), mix(this.pitch, this.pitch - 0.42 + ALONG[1] + 0.12 * side, tent), 1 - seg(tent, 0.05, 0.4), words, clear, hinge);
+      this.planes(g, 1 - seg(p, 2.15, 2.5), rows, mix(2.2, 0.55, tent), POINT.map((v, i) => mix(v, INSIDE[i], tent)), mix(this.yaw, (this.yaw - 0.62) * (this.turned ? 1 : 0.12) + ALONG[0] + 0.5 * side, tent), mix(this.pitch, this.pitch - 0.42 + ALONG[1] + 0.12 * side, tent), 1 - seg(tent, 0, 0.25), words, clear, hinge);
       window.__planes = words;
     }
     const near = (k) => (p === k ? 1 : ease(clamp(1.35 - 2.7 * Math.abs(p - k))));

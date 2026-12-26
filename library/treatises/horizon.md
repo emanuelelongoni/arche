@@ -13,7 +13,7 @@ A floor of square tiles, and a picture of it. *Take hold of the four golden corn
 
 You can pull as you like, as long as the four corners stay a convex quadrilateral. Then there is exactly one floor that fits. Lines that are parallel on the floor run to one point in the picture, and the points of all directions lie on one line, the horizon. The diagonals run to two points of it. (Seen straight from above, all these points are infinitely far away.)
 
-A picture like this one keeps no length and no angle. It does not keep the middle of a segment, nor that two lines are parallel. What is left? *Straight lines remain straight, and a point on a line remains on it.* It sounds like very little. **But this little has a geometry of its own**, with theorems about lines that need no ruler with marks, and with one curve where the usual geometry has three.
+A picture like this one need not keep lengths or angles, nor the middle of a segment, nor that two lines are parallel. What is left? *Straight lines remain straight, and a point on a line remains on it.* It sounds like very little. **But this little has a geometry of its own**, with theorems about lines that need no ruler with marks, and with one curve where the usual geometry has three.
 
 ## Through the eye
 @ Where do parallel lines meet?
@@ -45,7 +45,7 @@ Three lamps at the edge of a street stand at equal distances. *Drag the fourth.*
 
 [[view|Another view]] [[third|Put it in its place]] [[away|Send it far away]]
 
-In the picture the lamps $A$, $B$, $C$ need not be at equal distances. They are only if the street is parallel to the glass. Lengths are lost, and so are their ratios. But this ratio of ratios is kept:
+In the picture the lamps $A$, $B$, $C$ need not be at equal distances. They are only if the street is parallel to the glass. (In the picture, the point $t$ of the street has a coordinate $\frac{at+b}{ct+d}$. From $t=0$ to $1$ it grows by $\frac{ad-bc}{d(c+d)}$, and from $1$ to $2$ by $\frac{ad-bc}{(c+d)(2c+d)}$. These are equal only if $c=0$. Then no point of the street has its picture at infinity, and that is so only if it is parallel to the glass.) Lengths are lost, and so are their ratios. But this ratio of ratios is kept:
 $$R=\frac{AC\cdot BD}{BC\cdot AD}.$$
 
 [[#cross]]*Proof.* Let $E$ be the eye and $h$ its distance from the line on which the four points lie. The triangle $AEC$ has the area $\frac12h\cdot AC$, and also $\frac12\,EA\cdot EC\cdot\sin(AEC)$. So
@@ -84,9 +84,9 @@ A circle is painted on the floor. *Drag up and down to walk*, towards it and int
 
 [[ellipse|Before it]] [[parabola|On its edge]] [[hyperbola|Inside]]
 
-[[#conic]]Look towards the middle, through an upright glass. From outside one sees an ellipse. If one stands on the edge, the curve opens, and one sees a parabola. Its arms run away from the horizon, downwards and to both sides. If one stands in the circle, one sees a hyperbola. Its second branch, the dashed one, is what lies behind you: the rays from there go through the eye and reach the glass above the horizon.
+[[#conic]]Look straight ahead, along a line over the middle of the circle, through an upright glass that stands square to this line. From outside one sees an ellipse. If one stands on the edge, the curve opens, and one sees a parabola. Its arms run away from the horizon, downwards and to both sides. If one stands in the circle, one sees a hyperbola. Its second branch, the dashed one, is what lies behind you: the rays from there go through the eye and reach the glass above the horizon.
 
-*Why?* Let the circle be $x^2+y^2=1$, and stand at the distance $d$ from its middle. In suitable units the point $(x,y)$ of the floor has the picture
+*Why?* Let the circle be $x^2+y^2=1$, and let the eye be above the point $(0,-d)$. It looks in the direction of the $y$-axis, and the glass is square to that. In suitable units, with $V$ measured downwards from the height of the eye, the point $(x,y)$ of the floor has the picture
 $$U=\frac x{y+d},\qquad V=\frac1{y+d},$$
 and $V=0$ is the horizon. So $x=\frac UV$ and $y=\frac1V-d$. Put this into the equation of the circle and multiply by $V^2$:
 $$U^2+(1-dV)^2=V^2 .$$
@@ -119,7 +119,7 @@ Then $F$ is divisible by the equation of the circle $K$. For with $K=x^2+y^2-z^2
 $$l_1l_3l_5-\lambda\,l_2l_4l_6=K\cdot m,$$
 The left side is not zero everywhere, for on the first side, away from the other lines, only the second product is left. It has the degree $3$, so $m$ has the degree $1$, and $m=0$ is a line. Where the first side meets the fourth, $l_1=l_4=0$, and the left side is zero. The point is not on the circle, for the first side meets the circle only in the points $1$ and $2$, and the fourth only in $4$ and $5$. So $m$ is zero there. The same holds for the other two pairs.
 
-We have proved it for a circle. But the theorem speaks only of points and lines, and an invertible matrix keeps these. We have seen one ellipse, one parabola and one hyperbola as pictures of the circle. Every other one comes from these by moving, turning and stretching in two directions, and matrices do this too. So the theorem holds for each ellipse, each parabola and each hyperbola, as you see if you stand elsewhere. Only the points where the sides meet may lie at infinity.
+We have proved it for a circle. But the theorem speaks only of points and lines, and an invertible matrix keeps these. We have seen one ellipse, one parabola and one hyperbola as pictures of the circle. Every other one comes from these by moving, turning and stretching in two directions, and matrices do this too. So the theorem holds for each ellipse, each parabola and each hyperbola, as you see if you stand elsewhere. Even if all six points can be seen, the points where the sides meet may lie at infinity.
 
 ## Points for lines
 @ What if the two words are exchanged?

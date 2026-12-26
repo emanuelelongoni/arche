@@ -24,7 +24,7 @@ Let the lens stand over the point with the abscissa $a$ and enlarge $M$ times. A
 $$M\left(f\left(a+\tfrac xM\right)-f(a)\right).$$
 The curve is straight from very near if this comes as close as we like to $mx$, for one number $m$ and for all $x$ in the lens at once. Write $h$ for the small step $\frac xM$. Then this says
 $$f(a+h)=f(a)+mh+r(h),\qquad\frac{r(h)}h\to0 .$$
-For the difference to the line, seen in the lens, is $M\,r(h)$. This is $x\cdot\frac{r(h)}h$, and $x$ is never larger than the lens. And if this becomes small for all $x$ in the lens, then also at its edge, where $x$ is a fixed number, and so $\frac{r(h)}h$ becomes small. At $h=0$ nothing is left over, $r(0)=0$.
+For the difference to the line, seen in the lens, is $M\,r(h)$. This is $x\cdot\frac{r(h)}h$, and $x$ is never larger than the lens. Conversely, choose two places $d$ and $-d$ in the lens, with $d>0$. For a small step $h\ne0$ enlarge $\frac d{|h|}$ times. Then $h$ stands at one of the two, and the difference there is $d\cdot\left|\frac{r(h)}h\right|$. If it becomes small, $\frac{r(h)}h$ does too. At $h=0$ nothing is left over, $r(0)=0$.
 
 We call $m$ the *slope* of $f$ at $a$, and write $f'(a)$. *It is not a quotient of nothing by nothing. It is the line that one sees.*
 
@@ -65,7 +65,7 @@ Whoever looks from near has only to multiply. If $g$ undoes $f$ and both have sl
 
 Suppose that a car never drives faster than $100$. Then after two hours it is at most $200$ away. Everybody believes this. But "faster" is said of single moments, which last no time, and "after two hours" of a whole way. What leads from one to the other?
 
-Slopes have a sign here: where the curve falls, the slope is negative.
+Slopes have a sign here. A line that goes down to the right has a negative slope, and $-1$ is larger than $-2$.
 
 *If $f$ has a slope at each point of $[u,v]$, and the chord over $[u,v]$ has the slope $s$, then somewhere the slope of $f$ is at least $s$, and somewhere it is at most $s$.* {steep}
 
@@ -137,9 +137,9 @@ $$f\left(a+\tfrac x{\sqrt n}\right)^n\;\to\;e^{-\frac c2x^2}.$$ {bell}
 
 **Which hill it was has been forgotten.** Only $c$ is left. That is one reason why the bell stands in so many places: it is what remains of any hill of this kind when many equal factors come together.
 
-One of them is hidden in $n!$, for this is the area under $t^ne^{-t}$ from $0$ on. (The slope of $t^ne^{-t}$ is $nt^{n-1}e^{-t}-t^ne^{-t}$, and for $n\ge1$ this function is $0$ at the beginning and tends to $0$ far away. So the area for $n$ is $n$ times the area for $n-1$, and for $0$ it is $1$.) The top is at $t=n$. Measure across in units of $n$, so $t=ns$. Then the function is $\left(\frac ne\right)^n$ times the $n$-th power of $s\,e^{1-s}$, a hill with the top at $1$ and with $c=1$. In the lens, $t=n+\sqrt n\,x$, so
+One of them is hidden in $n!$, for this is the area under $t^ne^{-t}$ from $0$ on. (The slope of $t^ne^{-t}$ is $nt^{n-1}e^{-t}-t^ne^{-t}$, and for $n\ge1$ the function $t^ne^{-t}$ is $0$ at the beginning and tends to $0$ far away. So the area for $n$ is $n$ times the area for $n-1$, and for $0$ it is $1$.) The top is at $t=n$. Measure across in units of $n$, so $t=ns$. Then the function is $\left(\frac ne\right)^n$ times the $n$-th power of $s\,e^{1-s}$, a hill with the top at $1$ and with $c=1$. In the lens, $t=n+\sqrt n\,x$, so
 $$n!=\sqrt n\left(\frac ne\right)^n\cdot A_n,$$
-where $A_n$ is the area under the curve in the lens. This curve tends to $e^{-x^2/2}$ at each $x$. {T0: The areas tend to the area under the bell too. For that it is not enough that the curves do. But all of them lie below one curve with a finite area, $e^{-x^2/2}$ on the left of $0$ and $e^{-x^2/(2+2x)}$ on the right, and that is enough.} {T0: [The area under the bell](R:dev.ana.integral.gaussian.under-the-bell) $e^{-x^2/2}$ is $\sqrt{2\pi}$.} So
+where $A_n$ is the area under the curve in the lens. It begins at $x=-\sqrt n$, where $t=0$, and we let it be $0$ to the left of that. This curve tends to $e^{-x^2/2}$ at each $x$. {T0: The areas tend to the area under the bell too. For that it is not enough that the curves do. But all of them lie below one curve with a finite area, $e^{-x^2/2}$ on the left of $0$ and $e^{-x^2/(2+2x)}$ on the right, and that is enough.} {T0: [The area under the bell](R:dev.ana.integral.gaussian.under-the-bell) $e^{-x^2/2}$ is $\sqrt{2\pi}$.} So
 $$n!\approx\sqrt{2\pi n}\left(\frac ne\right)^n .$$ {stirling}
 For $n=10$ this gives $3598696$, and $10!$ is $3628800$. There is [another way to it](R:dev.ana.series.stirling.pack-of-cards), with a pack of cards.
 
@@ -156,7 +156,7 @@ Now $h$ is a small arrow, and $A$ is a linear map. It has a table of four number
 
 What we knew stays true. If one map follows another, the linear maps follow one another, so the tables are multiplied, and the proof is the same word for word. And there is something new to read off: the parallelogram in the lens has $|\det A|$ times the area of the square. The sign of the determinant says whether it has been turned over. This is [how an area begins to change](R:dev.ana.linearise.determinant.percents-add).
 
-Take the map that squares a complex number $z=x+iy$. Because $(z+h)^2=z^2+2zh+h^2$, its linear map is multiplication by $2z$. So in the lens the squares are only turned and enlarged, and they stay squares. At $z=0$ the linear map is $0$ and the lens shows nothing. There one needs the second lens again, and it shows the squaring itself. It takes $h$ to $h^2$ and doubles the angle that $h$ makes with the axis to the right.
+Take the map that squares a complex number $z=x+iy$. Because $(z+h)^2=z^2+2zh+h^2$, its linear map is multiplication by $2z$. So for $z\ne0$ the squares in the lens are only turned, and stretched $2|z|$ times, and they stay squares. At $z=0$ the linear map is $0$, and it presses them into a point. There one needs the second lens again, and it shows the squaring itself. It takes $h$ to $h^2$. The angle through which one turns from the axis on the right to $h$ is doubled, where full turns do not count.
 
 In this fold the determinant is $0$ along a whole line. The squares are pressed flat there, and beyond it the net comes back on itself. {T0: Where the determinant is not $0$ and the linear map changes continuously with the point, the map can be undone near the point. This is the inverse function theorem.}
 

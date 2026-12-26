@@ -24,7 +24,7 @@ On the ring it is $0$, whatever you do. On the double ring it is $-2$. On this p
 
 [[ball|A ball]] [[ring|A ring]] [[double|A double ring]]
 
-[[#mesh]]We look only at surfaces that are made of finitely many flat or bent triangles. They are glued along whole edges, two at each edge, and round every corner the triangles form a single closed round. Such a surface is *closed*: it has no border. We also ask that it is in one piece.
+[[#mesh]]We look only at surfaces that are made of finitely many flat or bent triangles. Each has three different corners. Two different triangles have nothing in common, or one corner, or one whole edge. Two triangles lie at each edge, and round every corner the triangles form a single closed round. Such a surface is *closed*: it has no border. We also ask that it is in one piece.
 
 Let there be $V$ corners, $E$ edges and $F$ triangles. Each triangle has three edges, and each edge belongs to two triangles, so $3F=2E$. Hence
 $$V-E+F=V-\tfrac32F+F=V-\tfrac12F .$$
@@ -35,12 +35,12 @@ $$\sum_v k(v)=V-\tfrac12F=\chi .$$
 
 That is the whole idea. A triangle can share by height, by angle, or equally, and each rule tells something else about the surface. But the sum knows nothing of the rule.
 
-*And it does not depend on the triangles.* Put a new corner into a triangle and join it to the three others: there is one corner more, and there are two triangles more. Put a new corner on an edge and join it to the two corners opposite: the same. In a quadrilateral of two triangles take the other diagonal: nothing changes. {T0: From any division of a surface into triangles one comes to any other by such steps and their reverses, if one may also bend the edges. So $\chi$ belongs to the surface.} For the ball we shall not need this.
+*And it does not depend on the triangles.* Put a new corner into a triangle and join it to the three others: there is one corner more, and there are two triangles more. Put a new corner on an edge and join it to the two corners opposite: the same. In a quadrilateral of two triangles take the other diagonal, if it is not an edge already: nothing changes. {T0: From any division of a surface into triangles one comes to any other by such steps and their reverses, if one may also bend the edges. So $\chi$ belongs to the surface.} For the ball we shall not need this.
 
 ## By height
 @ Why do the passes balance the peaks?
 
-[[#middle]]Give every corner a height, no two the same. Then each triangle has a highest corner, a lowest one and *one in the middle*. Let it take the whole half from the corner in the middle.
+[[#middle]]Give every corner a height, no two the same. (If two are equally high, number the corners and let the one with the larger number count as the higher one. The picture does so.) Then each triangle has a highest corner, a lowest one and *one in the middle*. Let it take the whole half from the corner in the middle.
 
 What is left at a corner $v$? Walk once round it, along the edges opposite to it. You meet corners that are higher than $v$ and corners that are lower. A triangle at $v$ takes from $v$ exactly if one of its two other corners is higher and one is lower. So $v$ loses $\frac12$ at each change between higher and lower. *Press a corner, and see.*
 
@@ -48,10 +48,10 @@ What is left at a corner $v$? Walk once round it, along the edges opposite to it
 - Two changes: one side goes up and the other down. That is an ordinary slope, and $k(v)=0$.
 - Four changes: up, down, up, down. That is a *pass*, and $k(v)=-1$.
 
-[[#sum]]There can be six changes too, and then $k(v)=-2$; one may count that as two passes in one place. So
+[[#sum]]There can be more changes too. With $2j$ of them, where $j\ge2$, one has $k(v)=1-j$, and we count that as $j-1$ passes in one place. So
 $$\text{peaks}-\text{passes}+\text{hollows}=\chi .$$
 
-A new mountain on a slope brings a peak, and it brings a pass between itself and the higher land. One cannot have the one without the other.
+If the land changes and there is one peak more, and as many hollows as before, there is one pass more too. One cannot have the one without the other.
 
 There is always a highest corner and a lowest one. *So on a ring there are always at least two passes*, for the sum is $0$. {T0: For a smooth surface with a smooth height, on which the ground is level only at ordinary peaks, passes and hollows, the same is true. Marston Morse made a theory of it.}
 
@@ -60,7 +60,7 @@ There is always a highest corner and a lowest one. *So on a ring there are alway
 
 [[#angle]]Now the triangles are flat, and each takes from its corners by their angles: from a corner with the angle $\alpha$ it takes $\frac{\alpha}{360^\circ}$. The three angles make $180^\circ$, so it is one half in all.
 
-Let $s$ be the sum of the angles that meet at $v$. Then $k(v)=1-\frac s{360^\circ}$. So $360^\circ-s$ is what is missing at the corner to a full turn. Cut the corner open and lay it flat, and it is the gap. At a corner of a cube three right angles meet, and $90^\circ$ are missing. There are eight corners, and $8\cdot90^\circ=720^\circ$. *Pull the corners of the solid in the picture.*
+Let $s$ be the sum of the angles that meet at $v$. Then $k(v)=1-\frac s{360^\circ}$. So $360^\circ-s$ is what is missing at the corner to a full turn. Cut the corner open and lay it flat, and it is the gap. (If the angles make more than a full turn, the pieces overlap, and the overlap is a gap with a minus.) At a corner of a cube three right angles meet, and $90^\circ$ are missing. There are eight corners, and $8\cdot90^\circ=720^\circ$. *Pull the corners of the solid in the picture.*
 
 **All that is missing makes $360^\circ\cdot\chi$ together.** On everything that is a ball it is $720^\circ$. René Descartes knew this for convex solids, and it stands in a manuscript of which only a copy was left.
 
@@ -68,7 +68,7 @@ Whoever makes one corner sharper takes something from the others. On the ring th
 
 [[ball|A ball]] [[ring|A ring]]
 
-[[#girard]]*Why is it $2$ for the ball?* Here is a proof that needs no steps from one division to another. Draw the triangles on a sphere of radius $1$, with arcs of great circles for edges. Now angles may be more than one expects: **a triangle with the angles $\alpha,\beta,\gamma$, in radians, has the area $\alpha+\beta+\gamma-\pi$.**
+[[#girard]]*Why is it $2$ for the ball?* Here is a proof that needs no steps from one division to another. Draw the triangles on a sphere of radius $1$, with arcs of great circles for edges, and each so small that it lies within less than half of the sphere. Now angles may be more than one expects: **a triangle with the angles $\alpha,\beta,\gamma$, in radians, has the area $\alpha+\beta+\gamma-\pi$.**
 
 *Proof.* Two great circles that cross at the angle $\alpha$ bound two opposite slices, and these cover the part $\frac{2\alpha}{2\pi}$ of the sphere, that is, $4\alpha$ of its area $4\pi$. The three circles of the triangle give three such pairs. Together they cover the whole sphere once, but the triangle and its opposite one three times. So $4\alpha+4\beta+4\gamma=4\pi+4A$, where $A$ is the area. $\square$
 
@@ -101,14 +101,14 @@ And if every country has the same number $n$ of neighbours, on a ball, and at le
 
 [[ball|A ball]] [[ring|A ring]] [[double|A double ring]]
 
-[[#crown]]{T0: A wind that blows along a smooth surface, without jumps, obeys the same law. Walk once round a place without wind, in a small circle, and count how often the wind turns round with you. That is $1$ for a crown, a source or a drain, and $-1$ where two streams meet and part. If there are only finitely many calm places, these numbers add up to $\chi$. Henri Poincaré proved it for surfaces, and Heinz Hopf in all dimensions in 1926.}
+[[#crown]]{T0: A wind that blows along a smooth surface, without jumps, obeys the same law. Walk once round a place without wind, in a small circle, and count how often the wind has turned round, measured against a direction that stands still. That is $1$ for a whirl, a source or a drain, and $-1$ where two streams meet and part. If there are only finitely many calm places, these numbers add up to $\chi$. Henri Poincaré proved it for surfaces, and Heinz Hopf in all dimensions in 1926.}
 
-So at every moment there is a place on the Earth where no wind blows along the ground, if the wind has no jumps. A ball with hair has a crown, however one combs it. A ring can be combed.
+So at every moment there is a place on the Earth where no wind blows along the ground, if the wind has no jumps. On a ball with hair there is always a place where it does not lie smoothly, however one combs it. A ring can be combed.
 
 ## Handles
 @ Which numbers can come out?
 
-[[#handle]]Cut a triangle out of a surface, and another one far from it. Glue the two borders together, corner to corner. The surface has a handle now, or if the triangles lay on two surfaces, these have become one. Three pairs of corners have become three corners, and two triangles are gone. So $V-\frac12F$ changes by $-3+1=-2$.
+[[#handle]]Cut a triangle out of a surface, and another one far from it. Glue the two borders together, corner to corner. Seen from outside, one goes round to the left and the other to the right as they are glued. The surface has a handle now, or if the triangles lay on two surfaces, these have become one. (If both go round in the same sense, the number is the same, but the surface has only one side, and it has no place in space without cutting through itself.) Three pairs of corners have become three corners, and two triangles are gone. So $V-\frac12F$ changes by $-3+1=-2$.
 
 [[ball|A ball]] [[ring|A ring]] [[double|A double ring]]
 
@@ -116,7 +116,7 @@ So at every moment there is a place on the Earth where no wind blows along the g
 $$\chi=2-2g .$$
 The ring is a ball with one handle and has $0$. And what we saw becomes a law for all of them. On a ball with $g$ handles there are at least $2g$ passes. The angles that are missing make $720^\circ\cdot(1-g)$. If $g\ne1$, one cannot comb it.
 
-{T0: And there is nothing else. Every closed surface in space is a ball with handles, however it is bent and knotted. So this one number says which surface it is.} Whoever walks over a planet in the fog, and adds up what is missing at the corners, knows in the end how many handles it has.
+{T0: And there is nothing else. Every closed surface in space is a ball with handles, if one asks only how it hangs together, and not how it lies in space or is knotted there. So this one number says which surface it is.} Whoever walks over a planet in the fog, and adds up what is missing at the corners, knows in the end how many handles it has.
 
 ## What stands behind the number
 @ Is it only a number?
@@ -127,7 +127,14 @@ The ring is a ball with one handle and has $0$. And what we saw becomes a law fo
 
 The picture shows how the wind finds them. All corners but one blow towards that one, each into the first edge on its way. Then all triangles but one are reached across the edges that are left, each from its neighbour, and the edge between them blows into it. What stays calm is $1$ corner, $1$ triangle and $2g$ edges. Each of these edges, with the ways from its two ends to the calm corner, closes a round. These are the closed ways.
 
-{T0: This holds in every dimension. Count the corners, less the edges, and the triangles added, less the solid cells, and so on. The result is the number of pieces, less the number of independent loops, and the number of independent cavities added, and so on. The left side can be counted by anyone who has cut the thing into pieces. The right side does not depend on the pieces. And if one replaces the numbers by groups, they say more than the sum: that is homology.}
+*Why does this work, and why are these all?* We call a set of edges a *round* if an even number of them meets at each corner. The border of a set of triangles is a round: it consists of the edges with only one of the two triangles in the set. The ways to the calm corner contain no round except the empty one, for take the corner of it that is farthest out, and only one edge meets there.
+
+- All triangles are reached. If not, the border of those that are reached would consist of edges on the ways, for across every other edge one can go on. And it would not be empty.
+- So $V-1$ edges are on the ways, $F-1$ are crossed by the wind, and $E-(V-1)-(F-1)=2-\chi=2g$ are calm.
+- No sum of some of the $2g$ closed ways is a border. For the wind crosses none of their edges. So if a triangle belongs to the set, the one from which it was reached does too, and the other way round. Then all belong to it or none, and the border is empty. But each calm edge lies in only one of the closed ways.
+- Every other round comes from these and from borders. Take the edges of it that the wind crosses, those nearest to the calm triangle first, and add the border of the triangle behind each. That can bring in only such edges as lie farther out. Then no such edge is left. For each calm edge that is left add its closed way. What remains lies on the ways, and so it is empty.
+
+{T0: This holds in every dimension, for everything that is made of finitely many cells. Count the corners, less the edges, and the triangles added, less the solid cells, and so on. The result is the number of pieces, less the number of independent loops, and the number of independent cavities added, and so on, where they are counted modulo two as here, or with the numbers of another field. The left side can be counted by anyone who has cut the thing into pieces. The right side does not depend on the pieces. And if one replaces the numbers by groups, they say more than the sum: that is homology.}
 
 How loops can tell a space from another is told in [Loops and coverings](/treatise/loops). Here they were only counted.
 

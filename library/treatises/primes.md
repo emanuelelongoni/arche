@@ -32,7 +32,7 @@ The other way round, the middle number is the largest in its row, so it is at le
 
 $$\pi(2n)\ \ge\ \frac{n\log4-\log(2n+1)}{\log 2n} .$$ {lower}
 
-Add up the first bound over $\frac x2$, $\frac x4$, $\frac x8$ and so on, down to $\sqrt x$. Up to there each logarithm is at least half of $\log x$, and below there are at most $\sqrt x$ primes. So it holds, with a larger constant, for all primes up to $x$. So $\pi(x)$ stays between two multiples of $\frac x{\log x}$. {chebyshev} This was Chebyshev's discovery, about 1850. The gold curve is drawn by the finer rule that near $t$ one number in $\log t$ is prime, $\displaystyle\mathrm{li}(x)=\int_0^x\frac{dt}{\log t}$, where the infinite parts on both sides of $t=1$ cancel.
+Take the first bound for all powers of two $n$ from $\sqrt x$ to $x$, and add. Each $\log n$ is at least half of $\log x$, the $n$ add up to at most $2x$, and below the first of them there are at most $2\sqrt x$ primes, which is little against $\frac x{\log x}$. So the bound holds, with a larger constant, for all primes up to $x$. For the other side take for $n$ the whole part of $\frac x2$. If $x$ is large, this gives a multiple of $\frac x{\log x}$, and for the small $x$ from $2$ on one makes the constant smaller. So $\pi(x)$ stays between two multiples of $\frac x{\log x}$. {chebyshev} This was Chebyshev's discovery, about 1850. The gold curve is drawn by the finer rule that near $t$ one number in $\log t$ is prime, $\displaystyle\mathrm{li}(x)=\int_0^x\frac{dt}{\log t}$, where the infinite parts on both sides of $t=1$ cancel.
 
 ## From ten million
 @ Why is the prime number theorem true?
@@ -43,25 +43,31 @@ The steps have melted into a line, and the line lies on the curve. The rule prom
 
 $$\zeta(s)=\sum_{n}\frac1{n^s}=\prod_p\frac1{1-p^{-s}} .$$
 
-This holds where the real part of $s$ is larger than $1$, and from there $\zeta$ is continued to the line where it is $1$. At $s=1$ it is infinite, and that infinity alone would give the main term. What could spoil it is a zero of $\zeta$ on the line above and below, at $s=1+it$ with $t\ne0$. A zero there would mean that the primes prefer places where $\cos(t\log p)$ is near $-1$, and the staircase would sway for ever.
+This holds where the real part of $s$ is larger than $1$, and from there $\zeta$ is continued to the line where it is $1$. At $s=1$ it is infinite, and that infinity alone would give the main term. What could spoil it is a zero of $\zeta$ on the line above and below, at $s=1+it$ with $t\ne0$. Roughly, a zero there would mean that the primes prefer places where $\cos(t\log p)$ is near $-1$, and the staircase would sway for ever.
 
-*There is none.* If the $\cos(t\log p)$ are near $-1$ for nearly all primes, then the $\cos(2t\log p)$ are near $+1$, and $\zeta$ would be infinite at $1+2it$, where it is not. The whole argument rests on one inequality,
+*There is none.* The whole argument rests on one inequality,
 
 $$3+4\cos\theta+\cos2\theta=2(1+\cos\theta)^2\ge0 .$$ {line}
+
+Let $\sigma>1$. The logarithm of the product says that $\log|\zeta(\sigma+it)|$ is the sum of $\frac{\cos(kt\log p)}{k\,p^{k\sigma}}$ over all primes $p$ and all $k\ge1$. Take $\theta=kt\log p$ in the inequality, and add all of them up:
+
+$$\zeta(\sigma)^3\;|\zeta(\sigma+it)|^4\;|\zeta(\sigma+2it)|\ \ge\ 1 .$$
+
+Now let $\sigma$ fall to $1$. The first factor grows like $\frac1{(\sigma-1)^3}$. If $1+it$ were a zero, the second would shrink at least like $(\sigma-1)^4$. And the third stays bounded, since $\zeta$ is infinite only at $1$. So the product would tend to $0$, and it cannot.
 
 ## Down again, onto the curve
 Now take the law away. The picture shows $\pi(x)-\mathrm{li}(x)$, enlarged. The disorder is back.
 
 It is not mere noise. {T:This section and the next tell what Riemann saw. The proofs need complex analysis, which none of our pages teaches yet.} Riemann found in 1859 that this line is a steady drift downwards, about $\frac{\sqrt x}{\log x}$, and on top of it a sum of waves, one for each pair of zeros $\beta\pm i\gamma$ of $\zeta$ in the strip between $0$ and $1$. The proof was completed in 1895. The wave is, up to a shift and a factor that changes slowly, $x^\beta\cos(\gamma\log x)$. The height $\gamma$ is a frequency, and $\beta$ says how fast the wave grows. High waves are quieter, about in proportion to $\frac1\gamma$. The first has $\gamma=14.13\ldots$
 
-The zeros lie in pairs with $\beta$ and $1-\beta$ at the same height, so no wave can grow more slowly than $\sqrt x$ unless its partner grows faster. **The Riemann hypothesis says that all $\beta$ are $\tfrac12$:** all waves grow at the same rate, and the primes are as orderly as they can be. From $x=2$ on, the error would then be at most a multiple of $\sqrt x\log x$, and the converse is true as well. {riemann} Nobody knows whether it is so.
+The zeros lie in pairs with $\beta$ and $1-\beta$ at the same height, and all these waves share a factor $\frac1{\log x}$. Leave it aside. Then a wave that grows more slowly than $\sqrt x$ has a partner that grows faster. **The Riemann hypothesis says that all $\beta$ are $\tfrac12$:** all waves grow at the same rate, and the primes are as orderly as they can be. From $x=2$ on, the error would then be at most a multiple of $\sqrt x\log x$, and the converse is true as well. {riemann} Nobody knows whether it is so.
 
 From $2$ up to ten million the white line stays below the gold one, and it does so as far as anyone has counted. {T0:This was found by counting, with a machine.} The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
 
 ## Riemann's waves
 @ What does the zeta function know?
 
-Count the primes in another way, and the waves can be seen one by one. At every power of a prime $p$ let the staircase rise by $\log p$: at $2$ by $\log2$, at $3$ by $\log 3$, at $4$ again by $\log2$, at $6$ not at all. Call its height $\psi(x)$. This staircase has the plainest law of all. The prime number theorem says no more and no less than that $\frac{\psi(x)}x$ tends to $1$. {psi} For each prime up to $x$ adds at most $\log x$, and all but a vanishing share of them add nearly as much.
+Count the primes in another way, and the waves can be seen one by one. At every power of a prime $p$ let the staircase rise by $\log p$: at $2$ by $\log2$, at $3$ by $\log 3$, at $4$ again by $\log2$, at $6$ not at all. Call its height $\psi(x)$. This staircase has the plainest law of all. The prime number theorem says no more and no less than that $\frac{\psi(x)}x$ tends to $1$. {psi} For each prime up to $x$ adds at most $\log x$ in all. And however small $\varepsilon>0$ is, at most $x^{1-\varepsilon}$ of them add less than $(1-\varepsilon)\log x$. By Chebyshev's bound that is a vanishing share.
 
 And there is a formula for it, *with nothing left over*. For every $x>1$ that is not a power of a prime,
 
@@ -84,11 +90,13 @@ The last digits $1,3,7,9$ form a group under multiplication, so they have waves 
 
 $$L(\chi)=\sum_n\frac{\chi(n)}{n}=\prod_p\frac1{1-\frac{\chi(p)}{p}} ,$$
 
-where numbers with other last digits count as $0$, and the primes are taken in their order. {T:For the three that are not constant, the sum and the product have a value only because of that order. That they are equal is not proved here.} For the constant $\chi$ it is infinite, and this feeds all four roads alike. A road could only run dry if some other $L(\chi)$ were $0$. For take logarithms, as at the beginning. If $L(\chi)$ is not $0$, the sum of $\frac{\chi(p)}p$ stays bounded. Combine the four sums, and on each road the sum of $\frac1p$ has no bound. For the one above,
+where numbers with other last digits count as $0$, and the primes are taken in their order. {T:For the three that are not constant, the sum and the product converge in this order, though not in every order. That they are equal is not proved here.} For the constant $\chi$ it is infinite, and this feeds all four roads alike. A road could only run dry if some other $L(\chi)$ were $0$. For take logarithms, as at the beginning. If $\chi$ is not constant and $L(\chi)$ is not $0$, the products up to $x$ tend to a number that is not $0$. So from some $x$ on one can choose their logarithms near one of the logarithms of $L(\chi)$. Each new prime changes them by $-\log\bigl(1-\frac{\chi(p)}p\bigr)$, and that differs from $\frac{\chi(p)}p$ by at most $\frac1{p^2}$. So the sum of $\frac{\chi(p)}p$ stays bounded.
+
+Now choose a last digit $a$. Add up $\overline{\chi(a)}\,\chi(n)$ over the four $\chi$. This gives $4$ if $n$ ends in $a$, and otherwise $0$, for then it is a sum of all fourth roots of $1$, or of $1$ and $-1$ twice. So on the road $a$ the sum of $\frac1p$ is a quarter of four sums. The one for the constant $\chi$ has no bound, and the other three are bounded. So no road runs dry, if the three $L(\chi)$ are not $0$. For the one above,
 
 $$\begin{aligned}L(\chi)=&\ \Bigl(1-\tfrac13-\tfrac17+\tfrac19\Bigr)\\&+\Bigl(\tfrac1{11}-\tfrac1{13}-\tfrac1{17}+\tfrac1{19}\Bigr)+\cdots ,\end{aligned}$$
 
-and every bracket is positive, because $\frac1x$ falls more and more slowly. The other two take the values $i$ and $-i$ on $3$ and $7$, and the real part of their sum, $1-\frac19+\frac1{11}-\frac1{19}+\cdots$, is positive as well. **So all four roads go on for ever.** {roads} This is the way of Dirichlet's proof of 1837. For ten the last step is easy, and in general it is the hard one. That they share the primes equally in the long run needs the same for all $1+it$. {T:The four roads share equally in the long run. This is the prime number theorem for progressions.}
+and every bracket is positive, because $\frac1x$ falls more and more slowly. The other two take the values $i$ and $-i$ on $3$ and $7$, and the real part of each of the two series, $1-\frac19+\frac1{11}-\frac1{19}+\cdots$, is positive as well. **So all four roads go on for ever.** {roads} This is the way of Dirichlet's proof of 1837. For ten the last step is easy, and in general it is the hard one. That they share the primes equally in the long run needs the same for all $1+it$. {T:The four roads share equally in the long run. This is the prime number theorem for progressions.}
 
 ## The law was in the distance
 From near, the primes show no pattern. From far they have one, and it is smooth. Enlarge the difference, and there are waves. At every height the same trick was at work. Do not look at single primes. Look at one number, or one function, in which all of them take part: the middle number of Pascal's triangle, $\zeta$, $\psi$. And look from both sides, for the zeros say where the primes are, and the primes say where the zeros are.

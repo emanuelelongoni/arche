@@ -722,7 +722,8 @@ infinite-galois/which-fields-almost-algebraically-closed:
 transcendence/what-all-algebraically-closed-fields:
   adjoin/there-field-where-nothing-missing: logic.models.closed-fields uses fld.galois.closure
   choice/how-many-forms-choice-appear: fld.transcendental.closed-extension uses grp.order.zorn, and 1 more
-  compactness/what-compactness-what-build: logic.models.closed-fields uses logic.models.compactness
+  compactness/how-large-can-models: logic.models.closed-fields uses logic.models.vaught
+  compactness/how-ultraproduct-prove-again: logic.models.closed-fields uses logic.models.compactness
   sizes/are-two-copies-more-than-one: fld.transcendental.complex-automorphisms uses set.size.square, and 2 more
   sizes/how-two-injections-turned-into: fld.transcendental.complex-automorphisms uses set.size.schroeder-bernstein, and 1 more
   sizes/what-always-larger: fld.transcendental.steinitz uses set.size.algebraic
@@ -931,42 +932,26 @@ simplicial-cats/when-two-worlds-same-homotopy:
   fibrations/what-homotopy-groups-know: cat.model.quillen-equivalence uses top.cells.whitehead
   same-everywhere/when-categories-same: cat.model.homotopy-category uses cat.adjunction.equivalence
   simplicial-cats/what-simplicial-set: cat.model.quillen-equivalence uses cat.simplicial.realisation
-compactness/what-compactness-what-build:
-  compactness/compactness-logic-compactness-spaces: logic.models.compactness uses top.compact.ultrafilter
-  compactness/how-ultraproduct-prove-again: logic.models.compactness uses logic.models.los
-compactness/how-ultraproduct-prove-again:
-  choice/how-many-forms-choice-appear: logic.models.boolean-ultrafilter uses grp.order.zorn
-  compactness/compactness-logic-compactness-spaces: logic.models.los uses top.compact.ultrafilter
-compactness/how-large-can-models:
-  compactness/what-compactness-what-build: logic.models.lowenheim-skolem uses logic.models.compactness
-  sizes/are-two-copies-more-than-one: logic.models.lowenheim-skolem uses set.size.square
-compactness/why-injective-polynomial-maps-hit:
-  adjoin/there-field-where-nothing-missing: logic.models.closed-fields uses fld.galois.closure
-  choice/how-many-forms-choice-appear: logic.models.closed-fields uses grp.order.zorn
-  compactness/what-compactness-what-build: logic.models.closed-fields uses logic.models.compactness
-  sizes/are-two-copies-more-than-one: logic.models.closed-fields uses set.size.square
-compactness/what-finite-pieces-tell-group:
-  compactness/what-compactness-what-build: logic.models.ordered-groups uses logic.models.compactness
-  pid-modules/what-modules-over-principal-ideal: logic.models.ordered-groups uses mod.pid.structure
 categorical/what-type:
   compactness/how-large-can-models: logic.types.counting uses logic.models.lowenheim-skolem, and 1 more
-  compactness/what-compactness-what-build: logic.types.omitting uses logic.models.compactness, and 1 more
+  compactness/how-ultraproduct-prove-again: logic.types.omitting uses logic.models.compactness, and 1 more
   lattices/which-lattices-come-from-boolean: logic.types.type uses logic.models.stone
 categorical/which-theories-have-one-countable:
   categorical/what-type: logic.types.ryll-nardzewski uses logic.types.omitting
   compactness/how-large-can-models: logic.types.ryll-nardzewski uses logic.models.lowenheim-skolem
 categorical/what-cannot-told-apart:
-  compactness/what-compactness-what-build: logic.types.indiscernibles uses logic.models.compactness
+  compactness/how-ultraproduct-prove-again: logic.types.indiscernibles uses logic.models.compactness
   ramsey/what-happens-infinite-sets: logic.types.indiscernibles uses comb.ramsey.hypergraph
 categorical/when-one-large-size-decides:
   compactness/how-large-can-models: logic.types.strongly-minimal uses logic.models.lowenheim-skolem
   sizes/what-fits-into-list: logic.types.strongly-minimal uses set.size.countable-union
 definable/which-properties-finite-graphs-have:
-  compactness/what-compactness-what-build: logic.models.zero-one uses logic.models.compactness
+  compactness/how-large-can-models: logic.models.zero-one uses logic.models.vaught
+  compactness/how-ultraproduct-prove-again: logic.models.zero-one uses logic.models.compactness
   limit-integral/how-close-almost-everywhere-everywhere: logic.models.random-graph uses ana.measure.borel-cantelli
   truth/when-axioms-decide-everything: logic.models.random-graph uses logic.models.dense-orders
 definable/what-can-theory-define-without:
-  compactness/what-compactness-what-build: logic.proof-theory.beth uses logic.models.compactness
+  compactness/how-ultraproduct-prove-again: logic.proof-theory.beth uses logic.models.compactness
   cut/can-every-detour-removed: logic.proof-theory.interpolation uses logic.proof-theory.calculus
 definable/what-can-defined-with-addition:
   ordered/what-prevents-order: logic.real.elimination uses logic.real.closed, and 1 more
@@ -993,7 +978,7 @@ nonstandard/how-counting-give-measure:
   measure/what-length-for-complicated-set: logic.nonstandard.loeb uses ana.lebesgue.caratheodory
   nonstandard/how-one-calculate-with-them: logic.nonstandard.loeb uses logic.nonstandard.internal, and 1 more
 cut/can-every-detour-removed:
-  compactness/what-compactness-what-build: logic.proof-theory.herbrand uses logic.models.compactness
+  compactness/how-ultraproduct-prove-again: logic.proof-theory.herbrand uses logic.models.compactness
 proofs-programs/when-must-computation-end:
   one-argument/can-program-use-own-number: logic.lambda.system-t uses logic.diagonal.ackermann
   proofs-programs/what-term-compute: logic.lambda.normalisation uses logic.lambda.church-rosser, and 1 more
@@ -2327,10 +2312,6 @@ fractals/what-self-similarity-give:
   measure/what-length-for-complicated-set: ana.fractals.frostman uses ana.measure.generator
 lattices-flow/what-space-lattices:
   hyperbolic/what-angles-determine: geo.hyperbolic.modular uses geo.hyperbolic.area
-algorithms/how-one-sort:
-  independence/why-may-expectations-always-added: comb.algorithms.quicksort uses prob.finite.expectation
-algorithms/what-shortest-way:
-  network/why-largest-flow-smallest-cut: comb.flows.edmonds-karp uses comb.flows.max-flow
 hard/why-question-p-np-difficult:
   hard/what-more-time-space-buy: logic.complexity.oracles uses logic.complexity.savitch
 hard/what-program-prove:

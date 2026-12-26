@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Literata;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/literata-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/literata-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/literata-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Newsreader;
   font-style: normal;
   font-weight: 400;
@@ -363,6 +384,12 @@
   --c: #17130C;
   --k: #A3200F;
   --ff: Bricolage,sans-serif;
+}
+.treatise[data-style=halves] {
+  --b: #F08A4B;
+  --c: #1D0F2B;
+  --k: #5A0A34;
+  --ff: Literata,serif;
 }
 .treatise[data-style=best] {
   --b: #F3E6CC;

@@ -15,6 +15,7 @@ const SCENES = {
   lens: () => import("./lens.js"),
   game: () => import("./game.js"),
   grids: () => import("./grids.js"),
+  halves: () => import("./halves.js"),
   groups: () => import("./groups.js"),
   best: () => import("./best.js"),
 };

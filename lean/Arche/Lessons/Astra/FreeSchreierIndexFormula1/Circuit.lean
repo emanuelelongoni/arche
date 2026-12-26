@@ -26,7 +26,8 @@ theorem certificate {X : Type*} (H : Subgroup (FreeGroup X)) [H.Normal]
   have cm : mk c ∈ H := by
     have := Subgroup.Normal.conj_mem w hw (mk u)⁻¹
     rw [he] at this
-    simpa [mul_assoc] using this
+    rw [inv_inv, ← mul_assoc, ← mul_assoc, inv_mul_cancel, one_mul, inv_mul_cancel_right] at this
+    exact this
   have allv : ∀ a : Cosets H, a ∈ coreVertices H := by
     rintro ⟨g⟩
     have loop : move H (mk c) (coset H g) = coset H g := by

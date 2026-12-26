@@ -62,7 +62,7 @@ lemma exists_num (p : Trans G Ω) : ∃ e : G ⧸ stab p.val ≃ Ω, num _ e = p
   refine ⟨e,Prod.ext ?_ ?_⟩
   · ext g y
     obtain ⟨⟨h⟩,rfl⟩ := e.surjective y
-    rw [num_apply _ e g h]
+    refine (num_apply _ e g h).trans ?_
     change p.val.1 (g*h) p.val.2 = p.val.1 g (p.val.1 h p.val.2)
     rw [map_mul]; rfl
   change p.val.1 1 p.val.2 = p.val.2
@@ -146,12 +146,12 @@ lemma join_bij [Finite Ω] : Function.Bijective
   · intro q
     let _ := Fintype.ofFinite Ω
     let S := (orb q).toFinset
-    have mem (x : Ω) : x ∈ S ↔ ∃ g, q.1 g q.2 = x := by simp [S, orb]
+    have mem (x : Ω) : x ∈ S ↔ ∃ g, q.1 g q.2 = x := Set.mem_toFinset (s := orb q) (a := x)
     have stable (g : G) (x : Ω) : q.1 g x ∈ S ↔ x ∈ S := by
       rw [mem,mem]
       constructor
       · rintro ⟨h,hh⟩
-        exact ⟨g⁻¹*h,by rw [map_mul,Perm.mul_apply,hh,map_inv,Perm.inv_apply_self]⟩
+        exact ⟨g⁻¹*h,by rw [map_mul,Perm.mul_apply,hh,map_inv,Perm.inv_def,Equiv.symm_apply_apply]⟩
       rintro ⟨h,rfl⟩
       exact ⟨g*h,by rw [map_mul];rfl⟩
     let y : S := ⟨q.2,(mem _).mpr ⟨1,by simp⟩⟩
@@ -193,11 +193,11 @@ lemma total (n k : ℕ) :
     k * k.factorial ^ n =
       ∑ i ∈ range k, (k-(i+1)).factorial ^ n * N (n+1) (i+1) := by
   have h := decompose (n+1) k
-  rw [← powerset_univ, sum_powerset, card_univ, sum_range_succ'] at h
+  rw [← powerset_univ, sum_powerset, card_univ, Fintype.card_fin, sum_range_succ'] at h
   have zero : Nat.card (Trans (F (n+1)) (∅ : Finset (Fin k))) = 0 := by
-    haveI : IsEmpty (Trans (F (n+1)) (∅ : Finset (Fin k))) :=
+    have : IsEmpty (Trans (F (n+1)) (∅ : Finset (Fin k))) :=
       ⟨fun p => Finset.notMem_empty _ p.val.2.property⟩
-    exact Nat.card_eq_zero_of_isEmpty
+    simp
   simp only [powersetCard_zero, sum_singleton, zero, zero_mul, add_zero] at h
   apply mul_left_cancel₀ (Nat.factorial_pos k).ne'
   rw [mul_sum]
@@ -211,12 +211,12 @@ lemma total (n k : ℕ) :
           Nat.card (Trans (F (n+1)) S) * (k-S.card).factorial ^ (n+1) =
             N (n+1) (i+1) * (i+1).factorial * (k-(i+1)).factorial ^ (n+1) := by
         have eq := (mem_powersetCard.mp hs).2
-        haveI : Nonempty S := by
+        have : Nonempty S := by
           obtain ⟨x,hx⟩ := card_pos.mp (show 0 < S.card by omega)
           exact ⟨⟨x,hx⟩⟩
         rw [trans_count,Nat.card_eq_fintype_card (α := ↥S), Fintype.card_coe,eq]
         rfl
-      rw [sum_congr rfl t, sum_const, smul_eq_mul, card_powersetCard, card_univ,
+      rw [sum_congr rfl t, sum_const, smul_eq_mul, card_powersetCard, card_univ, Fintype.card_fin,
           pow_succ]
       calc
         _ = k.choose (i+1) * (i+1).factorial * (k-(i+1)).factorial *
@@ -241,7 +241,7 @@ lemma unrestricted (π : Fin n → Perm Ω) (x : Ω) :
   change FreeGroup.lift π g x = y at hg
   change FreeGroup.lift π k x = z at hk
   refine ⟨_,⟨k*g⁻¹,rfl⟩,?_⟩
-  rw [map_mul,map_inv,Perm.mul_apply,← hg, Perm.inv_apply_self,hk]
+  rw [map_mul,map_inv,Perm.mul_apply,← hg, Perm.inv_def,Equiv.symm_apply_apply,hk]
 
 lemma connected (n k : ℕ) :
     Nat.card {π : Fin n → Perm (Fin (k+1)) // transitive π} = k.factorial * N n (k+1) := by
@@ -255,7 +255,7 @@ lemma connected (n k : ℕ) :
   have h := Nat.card_congr e
   rw [Nat.card_prod,Nat.card_fin,trans_count,Nat.card_fin,Nat.factorial_succ] at h
   apply mul_right_cancel₀ (Nat.succ_ne_zero k)
-  exact h.trans (by unfold N; ring)
+  exact h.trans (by unfold N; ac_rfl)
 
 lemma recurrence (n k : ℕ) :
     N (n+1) (k+1) = (k+1) * (k+1).factorial ^ n -
@@ -279,8 +279,12 @@ theorem certificate :
     [1,2,3,4,5].map (N 2) = [1,3,13,71,461] ∧
     [1,2,3,4].map (N 3) = [1,7,97,2143] := by
   refine ⟨connected,fun n => ⟨base n,two n,recurrence n⟩,?_,?_⟩
-  · norm_num [List.map, recurrence, sum_range_succ, Nat.factorial]
-  · norm_num [List.map, recurrence, sum_range_succ, Nat.factorial]
+  · have a := recurrence 1 4; have b := recurrence 1 3; have c := recurrence 1 2; have d := two 1; have e := base 1
+    norm_num [sum_range_succ, Nat.factorial] at *
+    omega
+  · have b := recurrence 2 3; have c := recurrence 2 2; have d := two 2; have e := base 2
+    norm_num [sum_range_succ, Nat.factorial] at *
+    omega
 
 end
 

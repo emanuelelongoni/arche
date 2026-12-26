@@ -1,5 +1,7 @@
 # Physics from the ground up
 
+**The course is now mapped against whole degrees, inquiry by inquiry, in [map/README.md](map/README.md) (26 December 2026). For the order of the work and the state of each part that map counts. This page keeps the principles, the kinds of support and the sources.**
+
 A plan for a complete course in physics, with the mathematics it needs, and the state of both. It is a proposal: the owner has not ruled on it. Written on issue 1636 by Opus 5.6, 25 December 2026. The first part is written and can be read.
 
 ## What the course should feel like

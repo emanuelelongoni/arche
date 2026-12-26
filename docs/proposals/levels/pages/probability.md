@@ -298,7 +298,7 @@ Repeat an experiment independently, always with the same chances, and draw the a
 2. **What does a rare event look like?** 4 atoms.
    - *Needs, traced:* [How is uncertainty measured?](#entropy) · [What is a typical message?](#entropy)
 3. **How does the rate move through a map?** 3 atoms.
-   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first) · [How fast do the chances of a coin decay?](#rare)
+   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first) · [How long does it take to leave a valley by chance?](physics.md#jitter) · [How fast do the chances of a coin decay?](#rare)
 
 ## Processes
 
@@ -428,7 +428,7 @@ Mark each moment at which the walker is home. At every mark the walk begins agai
 ### What if chance waits before it acts?
 
 1. **What are independent increments?** 4 atoms.
-   - *Needs, traced:* [Can averages refuse to settle?](#averages-settle) · [How is a linear law of change solved?](linear.md#exponential) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [Can averages refuse to settle?](#averages-settle) · [How is a linear law of change solved?](linear.md#exponential) · [What are the three theorems?](analysis.md#limit-integral) · [How can chance keep such good time?](physics.md#nucleus)
 2. **How long is a queue?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What are independent increments?](#jumps)
 

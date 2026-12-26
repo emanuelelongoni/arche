@@ -8,9 +8,47 @@ treatises:
     inquiries:
       - id: before-forces
       - id: law-of-force
+      - id: turning
+        question: What does a turning body keep?
+        readings:
+          - id: why-wheel-not-fall
+            question: Why does a spinning wheel not fall over?
+            role: spine
+            atoms:
+              - geo.mechanics.rigid
+              - x.geo.mechanics.angular-momentum
+            missing:
+              - kind: statement
+                what: The angular momentum of a system about a fixed point changes at the rate of the total torque if the inner forces act along the joining lines
+                why: The library does not state it.
+              - kind: statement
+                what: A heavy symmetric top can turn steadily about the vertical, and the slow rate is nearly torque over angular momentum when it spins fast
+                why: The library does not state it.
+          - id: why-book-tumble
+            question: Why does a thrown book tumble about only one of its axes?
+            role: spine
+            atoms:
+              - geo.mechanics.rigid
+              - lin.spectral.real-spectral
+            missing:
+              - kind: statement
+                what: The tensor of inertia of a rigid body is symmetric, and its eigenvectors are perpendicular axes of free rotation
+                why: The library does not state it.
+          - id: what-pushes-on-turntable
+            question: What pushes someone who stands on a turntable?
+            role: spine
+            atoms:
+              - phys.observers.galilei
+            missing:
+              - kind: statement
+                what: In a steadily rotating frame the equation of motion gains exactly two terms, one for the distance from the axis and one for the velocity
+                why: The library does not state it.
+              - kind: statement
+                what: The plane of a long pendulum turns at the rate of the Earth times the sine of the latitude, to first order in that rate
+                why: The library does not state it.
   - id: motion
     title: Motion
-    about: Paths that make something stationary.
+    about: Paths that make something stationary, and what they keep.
     inquiries:
       - id: action
         question: Why does a motion make its action stationary?
@@ -60,6 +98,591 @@ treatises:
               - geo.mechanics.oscillators
               - geo.mechanics.rigid
               - ana.ode.boundary
+      - id: slow-change
+        question: What stays when a law changes slowly?
+        readings:
+          - id: which-coordinates
+            question: Which changes of coordinates keep the laws of motion?
+            role: spine
+            atoms:
+              - geo.mechanics.hamilton
+              - geo.mechanics.poisson
+              - geo.mechanics.symplectic-determinant
+            missing:
+              - kind: statement
+                what: A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form
+                why: The library does not state it.
+              - kind: statement
+                what: A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change
+                why: The library does not state it.
+          - id: what-shortened-thread-keep
+            question: What does a swing keep while its thread is slowly shortened?
+            role: spine
+            atoms:
+              - ana.rates.swing
+              - geo.mechanics.squeezing
+            missing:
+              - kind: statement
+                what: For an oscillator whose frequency changes slowly by a given factor, energy divided by frequency changes as little as one likes if the change is slow enough
+                why: The library does not state it.
+      - id: many-parts
+        question: What is the mechanics of something with infinitely many parts?
+        readings:
+          - id: row-of-beads
+            question: When does a row of beads become a string?
+            role: spine
+            atoms:
+              - geo.mechanics.oscillators
+              - ana.pde.wave
+              - ana.variations.euler-lagrange
+            missing:
+              - kind: statement
+                what: The normal frequencies of a loaded string with fixed ends tend to those of the continuous string as the beads get finer
+                why: The library does not state it.
+          - id: what-field-keep
+            question: What does a symmetry of a field keep?
+            role: spine
+            atoms:
+              - ana.variations.noether
+            missing:
+              - kind: statement
+                what: Every one-parameter symmetry of the Lagrangian of a field gives a current whose divergence is zero on solutions
+                why: The library does not state it.
+          - id: symmetric-law-one-sided
+            question: How can a symmetric law have a one-sided answer?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Small motions about a lowest point of a potential that is kept by rotations contain one of frequency zero, if the rotations move that point
+                why: The library does not state it.
+  - id: light
+    title: Waves and light
+    about: How a push travels, and why light behaves like one.
+    inquiries:
+      - id: travelling
+        question: How does a push travel?
+        readings:
+          - id: what-pulse-do-at-end
+            question: What does a pulse do at the end of its rope?
+            role: spine
+            atoms:
+              - ana.pde.wave
+            missing:
+              - kind: statement
+                what: At the joint of two strings a wave is split into a returning and a passing part, and the energies add up
+                why: The library does not state it.
+          - id: how-fast-is-heap
+            question: How fast is a wave that is made of waves?
+            role: spine
+            atoms:
+              - ana.asymptotics.stationary-phase
+            missing:
+              - kind: statement
+                what: A packet with a narrow band of frequencies moves at the derivative of frequency by wave number, up to a spreading that is bounded by the second derivative
+                why: The library does not state it.
+          - id: which-notes
+            question: Which notes does a string, a pipe or a drum have?
+            role: spine
+            atoms:
+              - x.ana.unbounded.string
+              - ana.pde.eigenvalues
+            missing:
+              - kind: statement
+                what: A pipe that is closed at one end has only the odd multiples of its lowest frequency
+                why: The library does not state it.
+      - id: rays
+        question: Which way does light take?
+        readings:
+          - id: why-shortest-time
+            question: Why does light seem to choose the shortest time?
+            role: spine
+            atoms:
+              - x.ana.variations.light
+              - ana.variations.euler-lagrange
+            missing:
+              - kind: statement
+                what: At a plane boundary the path of stationary time is the one that obeys the law of refraction, and no other
+                why: The library does not state it.
+          - id: what-lens-do
+            question: How does a lens bring the rays together?
+            role: spine
+            atoms:
+              - geo.conics.focal
+            missing:
+              - kind: statement
+                what: In the approximation of small angles every row of lenses is a matrix, of determinant one in suitable units, and an image is formed where its upper right entry is zero
+                why: The library does not state it.
+          - id: where-bright-lines
+            question: Where do the bright curves in a cup come from?
+            role: tangent
+            atoms: []
+            missing:
+              - kind: statement
+                what: The envelope of the rays reflected in a circle is found by a vanishing derivative, and the brightness grows like one over the square root of the distance to it, away from its cusps
+                why: The library does not state it.
+      - id: interference
+        question: How can light and light make darkness?
+        readings:
+          - id: why-two-slits-make-stripes
+            question: Why do two slits make stripes?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The mean brightness of two waves of the same frequency is the sum of the two and a term with the cosine of their phase difference
+                why: The library does not state it.
+          - id: what-disc-do-to-light
+            question: What does a compact disc do to light?
+            role: spine
+            atoms:
+              - ana.finfourier.poisson
+            missing:
+              - kind: statement
+                what: Far behind a screen the amplitude is the Fourier transform of the opening, and the error is small when the distance is large compared with the square of the width over the wavelength
+                why: The library does not state it.
+              - kind: statement
+                what: The first dark ring behind a round opening lies at an angle of about 1.22 times wavelength over width
+                why: The library does not state it.
+          - id: why-lamps-make-no-stripes
+            question: Why do two lamps make no stripes?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For equal brightness the contrast of the stripes is the modulus of the normalised correlation of the two waves
+                why: The library does not state it.
+              - kind: statement
+                what: The correlation in time of a steady light is the Fourier transform of its spectrum
+                why: The library does not state it.
+          - id: what-sunglasses-know
+            question: What do three pairs of sunglasses know about light?
+            role: spine
+            atoms:
+              - geo.quaternions.hopf
+              - ana.quantum.eg-qubit
+            missing:
+              - kind: statement
+                what: A polariser lets through the square of the cosine of the angle, and a third one between two crossed ones lets light through again
+                why: The library does not state it.
+              - kind: statement
+                what: States of polarisation are the points of a sphere, on which plates act as rotations
+                why: The library does not state it.
+  - id: charges
+    title: Charges and fields
+    about: From a comb that bends water to the light of a lamp.
+    inquiries:
+      - id: still-charges
+        question: What fills the space between two charges?
+        readings:
+          - id: what-pull-look-like
+            question: What does one charge do to all of space?
+            role: spine
+            atoms:
+              - x.ana.forms.point-charge
+              - ana.flux.shell
+              - ana.distributions.fundamental
+          - id: why-safe-in-car
+            question: Why is one safe in a car when lightning strikes?
+            role: spine
+            atoms:
+              - ana.pde.maximum
+              - ana.potential.energy
+            missing:
+              - kind: statement
+                what: In a cavity without charges in a conductor the field is zero
+                why: The library does not state it.
+              - kind: statement
+                what: The potential outside given conductors is determined by their voltages, if it fades far away
+                why: The library does not state it.
+          - id: what-from-afar
+            question: What does a heap of charges look like from afar?
+            role: spine
+            atoms:
+              - ana.pde.harmonic
+            missing:
+              - kind: statement
+                what: Outside a ball that holds all charges the potential is a sum of terms that fall like the powers of the distance, with spherical harmonics as coefficients
+                why: The library does not state it.
+      - id: currents
+        question: What does a moving charge add?
+        readings:
+          - id: what-goes-round-wire
+            question: What goes round a wire?
+            role: spine
+            atoms:
+              - ana.forms.winding
+              - ana.forms.stokes
+            missing:
+              - kind: statement
+                what: The magnetic field of a steady current is the integral over the current with the inverse square, and it satisfies Ampère's law
+                why: The library does not state it.
+          - id: why-circles
+            question: Why does a charge run in circles?
+            role: spine
+            atoms:
+              - ana.rates.swing
+            missing:
+              - kind: statement
+                what: In a constant magnetic field a charge moves on a helix with a period that does not depend on its speed
+                why: The library does not state it.
+              - kind: statement
+                what: In slowly varying fields the centre of the circle drifts, at a rate given to first order
+                why: The library does not state it.
+          - id: how-magnet-make-current
+            question: How does a magnet make a current?
+            role: spine
+            atoms:
+              - ana.forms.stokes
+            missing:
+              - kind: statement
+                what: The rate of the flux through a moving loop is the sum of a part from the changing field and a part from the motion of the loop
+                why: The library does not state it.
+      - id: what-maxwell-added
+        question: What did Maxwell add, and why did he have to?
+        readings:
+          - id: what-one-term-saves
+            question: What does one more term save?
+            role: spine
+            atoms:
+              - ana.forms.maxwell
+            missing:
+              - kind: statement
+                what: Without the added term the equations contradict the conservation of charge when a capacitor is charged
+                why: The library does not state it.
+              - kind: statement
+                what: The equations keep the two that contain no rates true for all times if they are true once
+                why: The library does not state it.
+          - id: why-light
+            question: Why is there light in empty space?
+            role: spine
+            atoms:
+              - ana.pde.wave
+              - ana.forms.maxwell
+            missing:
+              - kind: statement
+                what: In empty space each component of the two fields solves the wave equation, and a plane wave has both fields perpendicular to its direction and to each other
+                why: The library does not state it.
+          - id: where-energy-goes
+            question: Where is the energy of a lamp on its way to the eye?
+            role: spine
+            atoms:
+              - ana.flux.work
+            missing:
+              - kind: statement
+                what: The energy of the fields in a region changes by the flux of a vector through its edge and by the work on the charges
+                why: The library does not state it.
+              - kind: statement
+                what: The momentum that light carries gives a pressure of its flux divided by its speed
+                why: The library does not state it.
+      - id: matter-answers
+        question: Why is glass clear and copper not?
+        readings:
+          - id: what-atom-do-with-wave
+            question: What does an atom do when a wave passes?
+            role: spine
+            atoms:
+              - ana.rates.push-damped
+            missing:
+              - kind: statement
+                what: A thin gas of damped oscillators has a refractive index that rises with the frequency outside its lines
+                why: The library does not state it.
+          - id: what-happens-at-surface
+            question: What does a surface send back?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The returned part of a plane wave at a plane boundary is given by the two indices and the angle, and for one polarisation there is an angle at which nothing returns
+                why: The library does not state it.
+          - id: how-far-into-metal
+            question: How far does a wave get into a metal?
+            role: spine
+            atoms:
+              - ana.pde.heat-kernel
+            missing:
+              - kind: statement
+                what: In a good conductor a wave falls by a fixed factor over a depth that goes like one over the square root of the frequency
+                why: The library does not state it.
+          - id: why-delay-means-colour
+            question: Why does every filter need a delay?
+            role: tangent
+            atoms:
+              - ana.hardy.boundary
+            missing:
+              - kind: statement
+                what: If an answer never comes before its cause, the real and the imaginary part of the response determine each other
+                why: The library does not state it.
+      - id: shaken-charge
+        question: Why does a shaken charge shine?
+        readings:
+          - id: what-late-news-do
+            question: What does one see of a charge that has already moved on?
+            role: spine
+            atoms:
+              - ana.pde.wave
+            missing:
+              - kind: statement
+                what: The wave equation in space with a source has the solution that uses the source at the earlier time, and it is the only one that is zero before the source begins
+                why: The library does not state it.
+          - id: how-much-light
+            question: How much does an accelerated charge radiate?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: The radiated power of a slowly moving charge is proportional to the square of its acceleration, with the angle's sine squared as its pattern
+                why: The library does not state it.
+          - id: why-sky-blue
+            question: Why is the sky blue?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: Light scattered by things much smaller than its wavelength goes with the inverse fourth power of the wavelength
+                why: The library does not state it.
+      - id: circuits
+        question: What does a circuit remember?
+        readings:
+          - id: why-lamp-fade
+            question: Why does the small lamp fade and not go out?
+            role: spine
+            atoms:
+              - ana.rates.memory
+              - ana.rates.lag
+            missing:
+              - kind: statement
+                what: A capacitor and a resistor obey the equation of a memory that fades
+                why: The library does not state it.
+          - id: how-radio-choose
+            question: How does a radio choose one station?
+            role: spine
+            atoms:
+              - ana.rates.push-damped
+            missing:
+              - kind: statement
+                what: The width of a resonance divided by its frequency is one over the quality, up to terms of higher order
+                why: The library does not state it.
+          - id: how-current-divide
+            question: How does a current divide among many ways?
+            role: spine
+            atoms:
+              - comb.spectra.resistance
+              - comb.spectra.rayleigh
+            missing:
+              - kind: statement
+                what: Among all flows with given inlet and outlet, not only those that come from a voltage, the electric one loses the least energy
+                why: The library does not state it.
+          - id: how-amplify
+            question: How can a weak signal steer a strong one?
+            role: tangent
+            atoms: []
+            missing:
+              - kind: statement
+                what: With strong feedback the gain of an amplifier is given by the feedback alone, up to one over the open gain
+                why: The library does not state it.
+  - id: spacetime
+    title: Space and time
+    about: One speed for everyone, and then matter that tells clocks how to run.
+    inquiries:
+      - id: relativity
+        question: What follows if light has the same speed for everyone?
+        missing:
+          - kind: statement
+            what: The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$
+            why: The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent.
+        readings:
+          - id: why-velocities-not-add
+            question: Why do velocities not add?
+            role: spine
+            atoms:
+              - geo.spacetime.lorentz
+              - geo.spacetime.velocities
+          - id: what-four-vectors-circles-spinors
+            question: What do four-vectors, circles and spinors share?
+            role: bridge
+            joins:
+              - circles
+              - clifford
+              - rotations
+              - quadratic
+            atoms:
+              - geo.inversion.moebius
+              - ring.clifford.spin
+              - grp.linear.su2-covers-so3
+              - lin.forms.inertia
+      - id: gauge
+        question: What is a force, if it is a way of comparing directions?
+        readings:
+          - id: what-parallel-transport-measure
+            question: What does parallel transport measure?
+            role: spine
+            atoms:
+              - geo.riemannian.parallel
+              - geo.riemannian.curvature
+              - top.bundles.cocycles
+              - ana.forms.curvature
+              - ana.forms.maxwell
+      - id: rest-energy
+        question: What does a body at rest still have?
+        readings:
+          - id: what-collisions-keep-fast
+            question: What do very fast collisions keep?
+            role: spine
+            atoms:
+              - phys.observers.energy-momentum
+              - geo.spacetime.lorentz
+            missing:
+              - kind: statement
+                what: The mass of a system of two particles is at least the sum of their masses, with equality only if they move together
+                why: The library does not state it.
+          - id: how-light-push
+            question: How can light push an electron?
+            role: spine
+            atoms:
+              - geo.spacetime.velocities
+            missing:
+              - kind: statement
+                what: The change of wavelength of light that is scattered by an electron at rest depends on the angle alone
+                why: The library does not state it.
+          - id: how-heavy-from-light
+            question: What does it take to make something heavy?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The least energy of a beam that makes given particles from a target at rest is found from the invariant mass
+                why: The library does not state it.
+      - id: moving-fields
+        question: How does a magnet look to someone who runs past it?
+        readings:
+          - id: one-field
+            question: Are there two fields or one?
+            role: spine
+            atoms:
+              - ana.forms.maxwell
+            missing:
+              - kind: statement
+                what: Under a change of steady observer the electric and magnetic fields are parts of one two-form, and two combinations of them stay the same
+                why: The library does not state it.
+          - id: why-wire-pull
+            question: Why does a neutral wire pull a moving charge?
+            role: spine
+            atoms:
+              - geo.spacetime.velocities
+            missing:
+              - kind: statement
+                what: The force of a current on a charge that moves along with it is the electric force in the frame of the charge
+                why: The library does not state it.
+          - id: why-potentials
+            question: Why keep potentials that cannot be measured?
+            role: spine
+            atoms:
+              - ana.forms.poincare
+              - ana.forms.connection
+            missing:
+              - kind: statement
+                what: Two potentials give the same field on a simply connected region exactly if they differ by a gradient
+                why: The library does not state it.
+              - kind: statement
+                what: The phase of a wave round a solenoid depends on the flux inside, although the field outside is zero
+                why: The library does not state it.
+      - id: falling-geometry
+        question: How can matter tell clocks how to run?
+        readings:
+          - id: why-clock-upstairs-faster
+            question: Why does a clock upstairs run faster?
+            role: spine
+            atoms:
+              - phys.observers.free-fall
+            missing:
+              - kind: statement
+                what: From the equivalence of a lift and a field follows the shift of a frequency between two heights, to first order
+                why: The library does not state it.
+          - id: how-straight-be-orbit
+            question: How can an orbit be a straight line?
+            role: spine
+            atoms:
+              - geo.riemannian.geodesics
+            missing:
+              - kind: statement
+                what: In a static metric that is nearly flat, slow geodesics obey Newton's law with the potential in the coefficient of time
+                why: The library does not state it.
+          - id: what-tides-know
+            question: What do the tides know that a falling lift does not?
+            role: spine
+            atoms:
+              - geo.riemannian.jacobi
+              - geo.riemannian.curvature
+            missing:
+              - kind: statement
+                what: The relative acceleration of neighbouring free bodies is given by the curvature
+                why: The library does not state it.
+          - id: which-law-for-curvature
+            question: Which law can curvature obey?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The Einstein tensor has divergence zero for every metric
+                why: The library does not state it.
+              - kind: statement
+                what: In the limit of slow bodies and weak fields Einstein's equation becomes Poisson's
+                why: The library does not state it.
+      - id: near-heavy-star
+        question: What happens close to a very heavy star?
+        readings:
+          - id: what-round-star-do
+            question: What does a round mass do to space and time?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A round solution of Einstein's equation in empty space is the one that Schwarzschild found, and it is static outside its critical radius
+                why: The library does not state it.
+          - id: why-mercury-turn
+            question: Why does the orbit of Mercury not close?
+            role: spine
+            atoms:
+              - ana.ode.kepler
+            missing:
+              - kind: statement
+                what: The first correction to a Kepler orbit in this metric turns it by an angle proportional to mass over semi-latus rectum
+                why: The library does not state it.
+              - kind: statement
+                what: Light that passes a star is bent by twice the angle that a falling body at its speed would have in Newton's theory
+                why: The library does not state it.
+          - id: what-is-horizon
+            question: What is so special about the horizon?
+            role: spine
+            atoms:
+              - geo.riemannian.false-complete
+            missing:
+              - kind: statement
+                what: At the critical radius the metric can be continued in other coordinates, and no path into the future leads back out
+                why: The library does not state it.
+      - id: ripples
+        question: What does a distant collision do to a ruler?
+        readings:
+          - id: what-wave-of-geometry
+            question: What moves when geometry has a wave?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In empty space small changes of the metric obey the wave equation in suitable coordinates, and two polarisations remain
+                why: The library does not state it.
+          - id: why-pitch-rise
+            question: Why does the pitch rise at the end?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: With the quadrupole formula the frequency of two circling masses grows by a law whose time to the end is an integral that is finite
+                why: The library does not state it.
   - id: quantum-t
     title: Small things
     about: Hilbert space as a place where things happen.
@@ -127,9 +750,350 @@ treatises:
               - ring.clifford.spin
               - ring.clifford.exceptional
               - ring.clifford.dirac
+      - id: old-fails
+        question: What could the old physics not explain?
+        readings:
+          - id: what-lamp-threshold-know
+            question: Why does dim blue light do what bright red light cannot?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: If light gives its energy in portions proportional to the frequency, the greatest energy of the electrons is a straight line with the same slope for all metals
+                why: The library does not state it.
+          - id: one-at-a-time
+            question: What do single particles draw on a screen?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Probabilities that come from the square of a sum differ from sums of probabilities by a term that can be negative
+                why: The library does not state it.
+          - id: why-lines-of-colour
+            question: Why does a gas shine in a few colours only?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Differences of terms of the form one over a whole square give all the lines of hydrogen, with sums of some two of their frequencies as further lines
+                why: The library does not state it.
+      - id: wave-in-box
+        question: What can a wave do in a box?
+        readings:
+          - id: why-steps
+            question: Why does being shut in make steps?
+            role: spine
+            atoms:
+              - ana.ode.boundary
+              - x.ana.unbounded.string
+            missing:
+              - kind: statement
+                what: Every well on the line, however shallow, holds at least one bound state
+                why: The library does not state it.
+          - id: how-through-wall
+            question: How can something get through a wall it cannot climb?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The part that passes a rectangular barrier falls exponentially with its width, up to a bounded factor
+                why: The library does not state it.
+              - kind: statement
+                what: Passing and returned parts add up to one for a barrier of any shape
+                why: The library does not state it.
+          - id: why-even-steps
+            question: Why are the steps of a swing all alike?
+            role: spine
+            atoms:
+              - ring.noncomm.weyl
+              - ana.hilbert.uncertainty
+            missing:
+              - kind: statement
+                what: From the commutation rule and a lowest state follows the whole ladder of the oscillator, with even steps
+                why: The library does not state it.
+          - id: how-wave-spread
+            question: Why does a free particle spread?
+            role: spine
+            atoms:
+              - ana.asymptotics.stationary-phase
+            missing:
+              - kind: statement
+                what: The width of a free packet grows, and the square of it is a quadratic polynomial in the time
+                why: The library does not state it.
+      - id: states-move
+        question: How does a state change when nobody looks?
+        readings:
+          - id: why-one-generator
+            question: Why does every steady change have one energy behind it?
+            role: spine
+            atoms:
+              - ana.semigroups.stone
+            missing:
+              - kind: statement
+                what: The mean of an observable that commutes with the energy does not change
+                why: The library does not state it.
+          - id: how-means-move
+            question: When do the means move like a thrown ball?
+            role: spine
+            atoms:
+              - geo.mechanics.poisson
+            missing:
+              - kind: statement
+                what: The means of place and momentum obey Newton's law with the mean of the force, and with the force at the mean if the potential is at most quadratic
+                why: The library does not state it.
+          - id: what-spin-do-in-field
+            question: What does a spin do in a magnetic field?
+            role: spine
+            atoms:
+              - grp.linear.su2-covers-so3
+              - geo.quaternions.rotation
+            missing:
+              - kind: statement
+                what: A spin one half in a constant field turns on its sphere at a rate proportional to the field
+                why: The library does not state it.
+              - kind: statement
+                what: A small field that turns at the right rate flips the spin completely, however small it is
+                why: The library does not state it.
+      - id: shapes-of-atoms
+        question: Why do atoms have the shapes they have?
+        readings:
+          - id: why-whole-numbers-of-turning
+            question: Why does turning come in steps?
+            role: spine
+            atoms:
+              - ring.lie.sl2
+              - x.ring.lie.cross-product
+            missing:
+              - kind: statement
+                what: In the functions on a sphere each ladder of odd length occurs once, and none of even length
+                why: The library does not state it.
+          - id: why-hydrogen
+            question: Which energies can hydrogen have?
+            role: spine
+            atoms:
+              - ana.unbounded.hydrogen
+            missing:
+              - kind: statement
+                what: The bound energies of the hydrogen atom are minus a constant over a whole square, each with the square as its multiplicity
+                why: The library does not state it.
+              - kind: statement
+                what: The additional multiplicity comes from a second conserved vector, as in Kepler's problem
+                why: The library does not state it.
+          - id: how-turnings-add
+            question: How do two turnings add?
+            role: spine
+            atoms:
+              - ring.lie.clebsch-gordan
+              - ring.lie.sl2-reducible
+      - id: same-things
+        question: What if two things cannot be told apart?
+        readings:
+          - id: what-swap-do
+            question: What does it mean to swap two electrons?
+            role: spine
+            atoms:
+              - lin.exterior.power
+            missing:
+              - kind: statement
+                what: The alternating states of two particles are zero where both are in the same state
+                why: The library does not state it.
+          - id: why-helium-two
+            question: Why are there two kinds of helium lines?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For two electrons in different states the exchange term lowers the energy of the alternating spatial state
+                why: The library does not state it.
+      - id: nearly
+        question: How does one calculate what cannot be solved?
+        readings:
+          - id: what-small-change-do
+            question: What does a small change do to the steps?
+            role: spine
+            atoms:
+              - lin.spectral.real-spectral
+            missing:
+              - kind: statement
+                what: A simple eigenvalue changes to first order by the mean of the change, with a bound for the rest
+                why: The library does not state it.
+              - kind: statement
+                what: A small change of size g mixes two levels that are closer than g, and they do not cross
+                why: The library does not state it.
+          - id: what-magnet-do-to-lines
+            question: What does a magnet do to the colours of a flame?
+            role: spine
+            atoms:
+              - ring.lie-representations.highest
+            missing:
+              - kind: statement
+                what: A weak uniform field splits a level of size j into evenly spaced levels, twice j and one of them
+                why: The library does not state it.
+          - id: how-good-guess
+            question: Why is a guess always too high?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The mean energy of any state is at least the lowest energy, and an error of the state enters only in the square
+                why: The library does not state it.
+          - id: when-wave-like-ray
+            question: When does a wave behave like a ray again?
+            role: spine
+            atoms:
+              - ana.asymptotics.airy
+            missing:
+              - kind: statement
+                what: In the approximation of short waves a well with two soft ends encloses in the plane of place and momentum a whole number and a half of units
+                why: The library does not state it.
+          - id: how-often-jump
+            question: How often does an atom jump?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Under a weak steady push into a continuum the rate of leaving is constant for times that are neither too short nor too long
+                why: The library does not state it.
+      - id: throwing
+        question: What does one learn by throwing things at a thing?
+        readings:
+          - id: what-shadow-know
+            question: What does a cross-section measure?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The classical cross-section of the inverse square goes with the inverse fourth power of the sine of half the angle
+                why: The library does not state it.
+          - id: what-weak-target-show
+            question: What does a weak target show of its inside?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: To first order the scattered amplitude is the Fourier transform of the potential
+                why: The library does not state it.
+          - id: what-slow-waves-see
+            question: What do slow waves see?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The total cross-section is given by the forward amplitude
+                why: The library does not state it.
+              - kind: statement
+                what: At low energy one number, the scattering length, is enough
+                why: The library does not state it.
+      - id: atom-and-light
+        question: How does light talk to an atom?
+        readings:
+          - id: how-atom-swing
+            question: What does an atom do in steady light?
+            role: spine
+            atoms:
+              - grp.linear.su2-covers-so3
+            missing:
+              - kind: statement
+                what: A two-level system in resonance goes up and down completely, and off resonance only in part
+                why: The library does not state it.
+          - id: why-laser
+            question: Why does a laser need three levels?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In balance with thermal light the rates of the three processes are bound by two relations
+                why: The library does not state it.
+              - kind: statement
+                what: With two levels light alone cannot hold more than half of the atoms above in the steady state
+                why: The library does not state it.
+          - id: how-light-cool
+            question: How can light cool a gas?
+            role: spine
+            atoms:
+              - ana.rates.memory
+            missing:
+              - kind: statement
+                what: Two opposite beams below resonance act as a friction for slow atoms
+                why: The library does not state it.
+          - id: when-light-grains
+            question: When does light come in grains?
+            role: spine
+            atoms:
+              - ana.quantum.state
+            missing:
+              - kind: statement
+                what: For light of any changing brightness two detectors click together at least as often as by chance; a single atom never makes both click at once
+                why: The library does not state it.
+      - id: everyday-world
+        question: Why does the everyday world not look like this?
+        readings:
+          - id: what-part-know
+            question: What does a part of a system know?
+            role: spine
+            atoms:
+              - ana.quantum.state
+              - ana.quantum.schmidt
+              - ana.quantum.false-marginal
+            missing:
+              - kind: statement
+                what: A part of a pure state is pure exactly if the state is a product
+                why: The library does not state it.
+          - id: how-environment-look
+            question: What happens when the surroundings look?
+            role: spine
+            atoms:
+              - ana.quantum.kraus
+            missing:
+              - kind: statement
+                what: A steady change of states without memory has a generator of one form
+                why: The library does not state it.
+              - kind: statement
+                what: Off the diagonal the state of a system fades when its surroundings tell the alternatives apart
+                why: The library does not state it.
+          - id: what-readings-of-theory
+            question: Which accounts of a measurement are there?
+            role: tangent
+            atoms:
+              - ana.quantum.kochen-specker
+              - ana.quantum.bell
+            missing:
+              - kind: statement
+                what: Each of the main accounts gives up at least one of three assumptions that together contradict the predictions
+                why: The library does not state it.
+      - id: all-paths
+        question: What if a particle takes every path?
+        readings:
+          - id: how-steps-become-paths
+            question: How does a sum over paths come out of small steps?
+            role: spine
+            atoms:
+              - ana.semigroups.products
+            missing:
+              - kind: statement
+                what: The product formula for the unitary motion of a particle in a potential
+                why: The library does not state it.
+          - id: why-imaginary-time
+            question: What becomes better in imaginary time?
+            role: spine
+            atoms:
+              - prob.brownian.motion
+            missing:
+              - kind: statement
+                what: The heat equation with a potential is solved by a mean over Brownian paths
+                why: The library does not state it.
+          - id: where-one-path-return
+            question: Where does the one path come back?
+            role: spine
+            atoms:
+              - ana.asymptotics.stationary-phase
+            missing:
+              - kind: statement
+                what: For quadratic energies the sum over paths is given exactly by the classical path
+                why: The library does not state it.
   - id: matter
     title: Large numbers of things
-    about: Statistics and fields.
+    about: What can be said when nobody can follow each part.
     inquiries:
       - id: heat
         question: How does heat arise from motion that can be reversed?
@@ -148,41 +1112,1167 @@ treatises:
               - prob.entropy.gibbs
               - prob.ising.curie-weiss
               - prob.deviations.varadhan
-      - id: relativity
-        question: What follows if light has the same speed for everyone?
-        missing:
-          - kind: statement
-            what: The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$
-            why: The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent.
+      - id: engines
+        question: What can heat not do?
         readings:
-          - id: why-velocities-not-add
-            question: Why do velocities not add?
+          - id: why-no-engine-better
+            question: Why can no engine be better than the best?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: All reversible engines between two temperatures have the same yield, and it defines the scale of temperature
+                why: The library does not state it.
+          - id: what-entropy-of-state
+            question: What is it that does not depend on the way?
             role: spine
             atoms:
-              - geo.spacetime.lorentz
-              - geo.spacetime.velocities
-          - id: what-four-vectors-circles-spinors
-            question: What do four-vectors, circles and spinors share?
-            role: bridge
-            joins:
-              - circles
-              - clifford
-              - rotations
-              - quadratic
+              - ana.flux.work
+              - ana.forms.poincare
+            missing:
+              - kind: statement
+                what: Heat divided by temperature is the differential of a function of the state on a simply connected region of states
+                why: The library does not state it.
+          - id: which-energy-count
+            question: Which energy counts at a given temperature?
+            role: spine
             atoms:
-              - geo.inversion.moebius
+              - prob.deviations.legendre
+            missing:
+              - kind: statement
+                what: The free energy is the Legendre transform of the energy, and it is smallest in balance
+                why: The library does not state it.
+          - id: why-pressure-melt
+            question: Why does water boil sooner on a mountain?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Along the line of balance of two phases the slope is latent heat over temperature and change of volume
+                why: The library does not state it.
+          - id: when-gas-condense
+            question: When does a gas become a liquid?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For the equation of van der Waals the two densities that stand side by side are found from two equal areas
+                why: The library does not state it.
+      - id: counting-states
+        question: What does one learn from counting alone?
+        readings:
+          - id: why-exponential
+            question: Why is a high energy exponentially rare?
+            role: spine
+            atoms:
+              - prob.entropy.gibbs
+              - prob.deviations.gibbs
+          - id: what-one-sum-know
+            question: How can one sum know everything?
+            role: spine
+            atoms:
+              - prob.deviations.varadhan
+            missing:
+              - kind: statement
+                what: Mean and variance of the energy are derivatives of the logarithm of the partition function
+                why: The library does not state it.
+          - id: why-heat-capacity-freeze
+            question: Why do some motions freeze?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Each quadratic term of the energy holds half a unit of temperature in the classical limit, and less in a quantum oscillator
+                why: The library does not state it.
+          - id: why-mixing-count
+            question: Does it matter whether atoms have names?
+            role: tangent
+            atoms: []
+            missing:
+              - kind: statement
+                what: Without the division by the permutations the entropy of a gas is not additive
+                why: The library does not state it.
+      - id: cold-crowds
+        question: What do identical things do in the cold?
+        readings:
+          - id: what-oven-glow-know
+            question: What does the glow of an oven know?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The energy of light in balance is finite with quantised oscillators and infinite without
+                why: The library does not state it.
+              - kind: statement
+                what: Its total goes with the fourth power of the temperature
+                why: The library does not state it.
+          - id: why-metal-not-warm
+            question: Why do the electrons of a metal hold so little heat?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The heat capacity of free fermions is linear in the temperature near zero
+                why: The library does not state it.
+          - id: what-crowd-one-state
+            question: When do all atoms choose the same state?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In three dimensions free bosons fill their lowest state below a critical temperature, in one and two not
+                why: The library does not state it.
+      - id: jitter
+        question: What does jitter know about friction?
+        readings:
+          - id: why-same-kicks-slow
+            question: Why does what pushes a grain also slow it?
+            role: spine
+            atoms:
+              - prob.brownian.motion
+              - prob.processes.ito
+            missing:
+              - kind: statement
+                what: In balance the strength of the noise is fixed by friction and temperature
+                why: The library does not state it.
+              - kind: statement
+                what: The mean square way of a kicked particle grows first with the square of the time and then linearly
+                why: The library does not state it.
+          - id: how-leave-valley
+            question: How long does it take to leave a valley by chance?
+            role: spine
+            atoms:
+              - prob.deviations.principle
+            missing:
+              - kind: statement
+                what: The mean time to leave a well grows exponentially with its depth over the temperature
+                why: The library does not state it.
+          - id: what-equality-hold-far
+            question: What still holds far from balance?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The mean of the exponential of minus the work over temperature is given by the difference of the free energies
+                why: The library does not state it.
+      - id: gas-forget
+        question: How does a gas forget?
+        readings:
+          - id: where-arrow-enter
+            question: Where does the direction of time come in?
+            role: spine
+            atoms:
+              - prob.entropy.second-law
+              - prob.chains.kac
+            missing:
+              - kind: statement
+                what: For Boltzmann's equation the entropy does not go down, and it stands still only for Maxwell's distributions
+                why: The library does not state it.
+          - id: why-air-sticky
+            question: Why is thin air as sticky as thick air?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: In a gas of hard balls the viscosity does not depend on the density, in the approximation of the mean free path
+                why: The library does not state it.
+          - id: how-gas-become-fluid
+            question: How does a gas become a fluid?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The first moments of Boltzmann's equation give the balances of mass, momentum and energy
+                why: The library does not state it.
+      - id: about-to-change
+        question: Why do so different things behave alike when they are about to change?
+        readings:
+          - id: what-all-magnets-share
+            question: What does every simple model of a change have in common?
+            role: spine
+            atoms:
+              - prob.ising.curie-weiss
+              - prob.ising.phase-transition
+            missing:
+              - kind: statement
+                what: For a smooth symmetric free energy with a positive term of fourth order the magnetisation grows like the square root below the critical point
+                why: The library does not state it.
+          - id: what-stepping-back-do
+            question: What happens when one steps back again and again?
+            role: spine
+            atoms:
+              - prob.ising.one-dimension
+              - prob.ising.duality
+            missing:
+              - kind: statement
+                what: Summing over every second spin of a chain gives a chain again, with another strength
+                why: The library does not state it.
+              - kind: statement
+                what: Exponents are given by the derivative of the step at its fixed point
+                why: The library does not state it.
+          - id: why-dimension-count
+            question: Why does the dimension decide?
+            role: spine
+            atoms:
+              - prob.ising.peierls
+            missing:
+              - kind: statement
+                what: In two dimensions a continuous symmetry is not broken at positive temperature, for forces of short range
+                why: The library does not state it.
+  - id: stuff
+    title: Water, rubber, copper, glass
+    about: Why the things around us behave so differently, although they are made of the same few parts.
+    inquiries:
+      - id: flowing
+        question: What does water do when it is pushed?
+        readings:
+          - id: where-push-come-from
+            question: Why is the pressure low where the flow is fast?
+            role: spine
+            atoms:
+              - ana.forms.divergence
+            missing:
+              - kind: statement
+                what: Along a line of a steady flow without friction the sum of pressure, height and half the square of the speed is constant
+                why: The library does not state it.
+          - id: what-smoke-ring-keep
+            question: Why does a smoke ring keep its shape?
+            role: spine
+            atoms:
+              - ana.forms.stokes
+            missing:
+              - kind: statement
+                what: In a flow without friction the circulation along a loop that moves with the fluid does not change
+                why: The library does not state it.
+          - id: what-hold-wing
+            question: What holds up a wing?
+            role: spine
+            atoms:
+              - ana.conformal.riemann
+            missing:
+              - kind: statement
+                what: A flow without curl round a profile exerts a force proportional to the circulation, and none against the stream
+                why: The library does not state it.
+          - id: what-sticky-water-do
+            question: What changes when water is sticky?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: A slow ball feels a drag proportional to its speed
+                why: The library does not state it.
+              - kind: statement
+                what: In a pipe the steady flow is a paraboloid, and goes with the fourth power of the radius
+                why: The library does not state it.
+      - id: unsteady
+        question: When does a smooth flow break?
+        readings:
+          - id: which-number-decide
+            question: Which number decides?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: Two flows of the same shape and the same Reynolds number are the same up to units
+                why: The library does not state it.
+          - id: why-small-waves-grow
+            question: Why do small waves grow?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Between two layers that slide on each other every small wave grows, and the shorter the faster, if nothing else acts
+                why: The library does not state it.
+          - id: what-hydraulic-jump
+            question: What is the ring in the kitchen sink?
+            role: spine
+            atoms:
+              - ana.conservation.jump
+              - ana.pde.burgers
+            missing:
+              - kind: statement
+                what: In shallow water mass and momentum decide which jumps can stand
+                why: The library does not state it.
+          - id: how-whirls-hand-down
+            question: How do large whirls feed small ones?
+            role: spine
+            atoms:
+              - phys.observers.scale-free
+            missing:
+              - kind: statement
+                what: If only the flow of energy counts, the spectrum goes with a power of minus five thirds, by units
+                why: The library does not state it.
+      - id: yielding
+        question: How does a solid give way?
+        readings:
+          - id: what-push-inside
+            question: What does a push inside a body look like?
+            role: spine
+            atoms:
+              - lin.spectral.real-spectral
+            missing:
+              - kind: statement
+                what: The force on a small surface is linear in its normal, and the matrix is symmetric
+                why: The library does not state it.
+          - id: why-long-ruler-sag
+            question: Why does a ruler twice as long sag so much more?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: A loaded beam obeys an equation of fourth order, and the end sags with a power of the length
+                why: The library does not state it.
+          - id: when-column-buckle
+            question: When does a column buckle?
+            role: spine
+            atoms:
+              - ana.ode.boundary
+            missing:
+              - kind: statement
+                what: The least load at which a column buckles is an eigenvalue and goes with the inverse square of the length
+                why: The library does not state it.
+          - id: what-earthquake-tell
+            question: What do two waves of one earthquake tell?
+            role: spine
+            atoms:
+              - ana.pde.wave
+            missing:
+              - kind: statement
+                what: In a solid that is the same in all directions there are two kinds of waves, and the pressing one is the faster
+                why: The library does not state it.
+      - id: seeing-crystals
+        question: How does one see an order that is too small for light?
+        readings:
+          - id: which-grids
+            question: Which grids are there?
+            role: spine
+            atoms:
+              - grp.crystal.seventeen
+              - grp.crystal.group
+              - grp.linear.crystallographic-restriction
+          - id: what-spots-know
+            question: What do the spots of X-rays know?
+            role: spine
+            atoms:
+              - ana.finfourier.poisson
+              - geo.lattice.basis-change
+            missing:
+              - kind: statement
+                what: The waves that a grid sends out strongly are the points of its dual grid
+                why: The library does not state it.
+          - id: how-crystal-tremble
+            question: How does a crystal tremble?
+            role: spine
+            atoms:
+              - geo.mechanics.oscillators
+              - ana.finfourier.circulant
+            missing:
+              - kind: statement
+                what: A chain with two kinds of atoms has two bands of frequencies with a gap
+                why: The library does not state it.
+              - kind: statement
+                what: At low temperature the heat capacity of a solid goes with the third power of the temperature
+                why: The library does not state it.
+      - id: copper-and-glass
+        question: Why does copper conduct and glass not?
+        readings:
+          - id: what-periodic-field-do
+            question: What does a periodic field do to a wave?
+            role: spine
+            atoms:
+              - ana.finfourier.circulant
+              - ana.ode.exponential
+            missing:
+              - kind: statement
+                what: The bounded solutions of an equation of second order with a periodic potential are built from waves times periodic functions
+                why: The library does not state it.
+              - kind: statement
+                what: Their energies fill bands, with gaps between them
+                why: The library does not state it.
+          - id: why-half-full
+            question: Why must a band be half full?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A full band carries no current
+                why: The library does not state it.
+          - id: what-hole-is
+            question: How can nothing carry a current?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A band with one empty state answers fields like one particle of positive charge
+                why: The library does not state it.
+              - kind: statement
+                what: The sign of the carriers is read from the voltage across a strip in a magnetic field
+                why: The library does not state it.
+      - id: gates
+        question: How can a crystal be made to decide?
+        readings:
+          - id: what-few-foreign-atoms-do
+            question: What do a few foreign atoms do?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The product of the numbers of electrons and holes depends on the temperature alone
+                why: The library does not state it.
+          - id: why-one-way
+            question: Why does a junction let current through one way only?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The current through an ideal junction is an exponential of the voltage minus one
+                why: The library does not state it.
+          - id: how-switch
+            question: How does one crystal switch another?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A voltage on a plate opens a channel, and two such switches make every logical table
+                why: The library does not state it.
+      - id: little-magnets
+        question: Why are a few metals magnets and most are not?
+        readings:
+          - id: why-spins-agree
+            question: What makes neighbouring spins agree?
+            role: spine
+            atoms:
+              - prob.ising.curie-weiss
+            missing:
+              - kind: statement
+                what: The exchange energy of two electrons can be written as a product of their spins
+                why: The library does not state it.
+          - id: how-order-travel
+            question: How does a disturbance travel through a magnet?
+            role: spine
+            atoms:
+              - geo.mechanics.oscillators
+            missing:
+              - kind: statement
+                what: The lowest excitations of a chain of equal spins that all point one way are waves whose energy goes with the square of the wave number while that is small
+                why: The library does not state it.
+          - id: why-domains
+            question: Why does a piece of iron not pull another?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Walls between regions have a width that balances two energies
+                why: The library does not state it.
+      - id: for-ever
+        question: How can a current flow for ever?
+        readings:
+          - id: why-magnet-float
+            question: Why does a magnet float above a cold disc?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In a superconductor a magnetic field falls exponentially below the surface
+                why: The library does not state it.
+          - id: how-weak-pull-pair
+            question: How can the weakest pull make a pair?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Above a filled sea any attraction, however weak, binds two electrons, and the energy is not analytic in the strength
+                why: The library does not state it.
+          - id: why-flux-in-steps
+            question: Why does the flux come in steps?
+            role: spine
+            atoms:
+              - top.turns.circle-integers
+            missing:
+              - kind: statement
+                what: Round a ring the phase of a single-valued wave turns a whole number of times
+                why: The library does not state it.
+      - id: hall-numbers
+        question: Why is a resistance a whole number?
+        readings:
+          - id: what-field-do-to-plane
+            question: What does a strong field do to electrons in a plane?
+            role: spine
+            atoms:
+              - ana.rates.swing
+            missing:
+              - kind: statement
+                what: In a constant magnetic field the energies are those of an oscillator, each with as many states as there are flux units
+                why: The library does not state it.
+          - id: where-whole-number
+            question: Where does the whole number come from?
+            role: spine
+            atoms:
+              - top.bundles.line-classes
+            missing:
+              - kind: statement
+                what: The Hall conductance of a full band is the Chern number of a line bundle over a torus
+                why: The library does not state it.
+          - id: what-edge-must-do
+            question: What must happen at the edge?
+            role: spine
+            atoms:
+              - top.bundles.clutching
+            missing:
+              - kind: statement
+                what: Between two regions with different Chern numbers a chain model has states at the edge that cannot be removed
+                why: The library does not state it.
+      - id: among-many
+        question: What is an electron among many others?
+        readings:
+          - id: how-count-without-names
+            question: How does one count without names?
+            role: spine
+            atoms:
+              - lin.exterior.power
+            missing:
+              - kind: statement
+                what: Operators that add and remove a particle generate all others, by their commutation rules
+                why: The library does not state it.
+          - id: why-crowd-like-one
+            question: Why does a crowd behave like single electrons?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Near the edge of a filled sea the rate of collisions goes with the square of the distance to the edge
+                why: The library does not state it.
+          - id: when-stop
+            question: When do electrons stop although there is room?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For two sites and two electrons a strong repulsion leaves an exchange of the spins only
+                why: The library does not state it.
+      - id: soft
+        question: Why does rubber pull back?
+        readings:
+          - id: why-disorder-pull
+            question: How can disorder pull?
+            role: spine
+            atoms:
+              - prob.deviations.cramer
+            missing:
+              - kind: statement
+                what: A random chain with held ends pulls with a force that is proportional to the temperature and to the extension
+                why: The library does not state it.
+          - id: how-rods-agree
+            question: When do rods agree on a direction?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For long thin rods the balance of two entropies gives a jump to an ordered state
+                why: The library does not state it.
+      - id: living
+        question: How does a cell use its jitter?
+        readings:
+          - id: how-swim-without-coasting
+            question: How does one swim where nothing coasts?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In a flow without inertia a motion that is retraced leads nowhere
+                why: The library does not state it.
+          - id: how-far-diffuse
+            question: How big can a cell be that waits for its food?
+            role: spine
+            atoms:
+              - prob.brownian.scaling
+            missing:
+              - kind: statement
+                what: The steady flow by diffusion into a ball is proportional to its radius and not to its surface
+                why: The library does not state it.
+          - id: how-nerve-fire
+            question: How does a nerve send a signal that does not fade?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A system of a fast and a slow variable has a threshold and returns to rest after a large excursion
+                why: The library does not state it.
+  - id: particles
+    title: Nuclei and particles
+    about: What is left when everything has been taken apart.
+    inquiries:
+      - id: nucleus
+        question: What holds a nucleus together, and what breaks it?
+        readings:
+          - id: why-iron
+            question: Why is iron the end of the road?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: The formula for the mass of a drop has one line of stable nuclei and a greatest binding for each particle
+                why: The library does not state it.
+          - id: how-chance-keep-time
+            question: How can chance keep such good time?
+            role: spine
+            atoms:
+              - prob.processes.poisson
+              - ana.rates.one-way
+            missing:
+              - kind: statement
+                what: A chain of decays with very different rates with a long-lived first member comes to a balance in which all rates of decay nearly agree
+                why: The library does not state it.
+          - id: why-half-lives-differ
+            question: Why do some nuclei live for microseconds and others for ages?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The logarithm of the half-life of alpha decay is nearly linear in one over the square root of the energy
+                why: The library does not state it.
+      - id: families
+        question: What is the world made of, as far as anyone has found?
+        readings:
+          - id: how-find-short-lived
+            question: How does one find what lives too short to be seen?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The width of a resonance and the lifetime have a product of one unit of action
+                why: The library does not state it.
+          - id: why-eightfold
+            question: Why do the particles come in eights and tens?
+            role: spine
+            atoms:
+              - ring.lie-representations.sl-three
+            missing:
+              - kind: statement
+                what: The product of three copies of the standard representation of SU(3) splits into one, two eights and a ten
+                why: The library does not state it.
+          - id: what-mirror-show
+            question: What does a mirror not show?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A mean of a spin times a momentum is zero if the mirror image is as likely
+                why: The library does not state it.
+          - id: how-neutrinos-change
+            question: How can a particle change its kind on the way?
+            role: spine
+            atoms:
+              - ana.quantum.state
+            missing:
+              - kind: statement
+                what: For two kinds the chance of a change is a sine squared of distance over energy
+                why: The library does not state it.
+      - id: what-is-particle
+        question: What is a particle?
+        readings:
+          - id: why-field-is-many-swings
+            question: How does a field come to have particles?
+            role: spine
+            atoms:
+              - ring.noncomm.weyl
+            missing:
+              - kind: statement
+                what: A free field in a box is a family of independent oscillators, and their steps add like particles
+                why: The library does not state it.
+          - id: why-first-order
+            question: What did Dirac ask for?
+            role: spine
+            atoms:
+              - ring.clifford.dirac
               - ring.clifford.spin
-              - grp.linear.su2-covers-so3
-              - lin.forms.inertia
-      - id: gauge
-        question: What is a force, if it is a way of comparing directions?
+            missing:
+              - kind: statement
+                what: A first-order equation whose square is the wave equation with mass needs matrices of size four in space and time
+                why: The library does not state it.
+          - id: why-antimatter
+            question: Why must there be antimatter?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For a free field, commutators vanish at distances that light cannot cover only if both kinds of waves are kept
+                why: The library does not state it.
+          - id: what-mass-and-spin-label
+            question: What do mass and spin label?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The irreducible unitary representations of the motions of spacetime with positive mass are given by a mass and a spin
+                why: The library does not state it.
+      - id: pictures
+        question: How can pictures be a calculation?
         readings:
-          - id: what-parallel-transport-measure
-            question: What does parallel transport measure?
+          - id: why-pairs
+            question: Why do all sums come down to pairs?
             role: spine
             atoms:
-              - geo.riemannian.parallel
-              - geo.riemannian.curvature
-              - top.bundles.cocycles
+              - prob.gaussian.wick
+              - prob.gaussian.isserlis-graph
+          - id: what-integral-in-one-variable
+            question: What does a field at a single point already show?
+            role: spine
+            atoms:
+              - ana.asymptotics.eg-divergent
+            missing:
+              - kind: statement
+                what: The series for the integral of the exponential of minus a square and a small fourth power counts graphs, divided by their symmetries, and diverges
+                why: The library does not state it.
+          - id: what-electron-throw
+            question: What do two electrons do to each other?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: To lowest order the exchange of a light particle of mass m gives a force of range one over m
+                why: The library does not state it.
+      - id: infinite-answers
+        question: How can an infinite answer be made finite?
+        readings:
+          - id: what-cut-off-hide
+            question: What does a cut-off hide?
+            role: spine
+            atoms:
+              - ana.gamma.euler-maclaurin
+            missing:
+              - kind: statement
+                what: A sum of whole numbers with a smooth cut-off is a term that grows and a constant that does not depend on the cut-off
+                why: The library does not state it.
+          - id: why-strength-run
+            question: Why does a strength depend on the distance?
+            role: spine
+            atoms:
+              - ana.rates.travel-time
+            missing:
+              - kind: statement
+                what: A coupling whose rate of change with the logarithm of the scale is proportional to its square blows up at a finite scale in one direction and fades slowly in the other
+                why: The library does not state it.
+          - id: which-theories-forget
+            question: What does a far observer not need to know?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Terms of higher dimension fade with the inverse powers of the large mass
+                why: The library does not state it.
+      - id: heavy-carriers
+        question: Why do some carriers of force have a mass?
+        readings:
+          - id: what-if-frames-everywhere
+            question: What does a freedom at every point force?
+            role: spine
+            atoms:
+              - ana.forms.connection
               - ana.forms.curvature
-              - ana.forms.maxwell
+            missing:
+              - kind: statement
+                what: For a group that does not commute the curvature contains a term in which the field meets itself
+                why: The library does not state it.
+          - id: how-mass-from-nothing
+            question: How can empty space give a mass?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: If a gauge field is coupled to a field with a circle of lowest points, the motion along the circle disappears and the gauge field gains a mass
+                why: The library does not state it.
+          - id: why-never-one-quark
+            question: Why does nobody see a single quark?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: With the known kinds of quarks the coupling of the strong force falls at short distances, to lowest order
+                why: The library does not state it.
+  - id: sky
+    title: Sky and Earth
+    about: What can be known of things that nobody can put on a table.
+    inquiries:
+      - id: how-far
+        question: How does one know how far away a star is?
+        readings:
+          - id: what-two-eyes-know
+            question: How far do two eyes reach?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For small angles distance is base over angle, and the relative errors agree to first order
+                why: The library does not state it.
+          - id: how-ladder
+            question: How does one step carry the next?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In a chain of comparisons the squares of the relative errors add if the errors are independent
+                why: The library does not state it.
+          - id: what-colour-tell
+            question: What does the colour of a galaxy tell?
+            role: spine
+            atoms:
+              - geo.spacetime.velocities
+            missing:
+              - kind: statement
+                what: The shift of a spectral line of a moving source is the factor by which clocks and distances change together
+                why: The library does not state it.
+      - id: stars
+        question: How does a star stay up, and how does it end?
+        readings:
+          - id: why-star-not-fall
+            question: Why does the sun not fall in?
+            role: spine
+            atoms:
+              - geo.mechanics.virial
+              - ana.flux.shell
+            missing:
+              - kind: statement
+                what: A ball of gas in balance that loses energy gets hotter if its pressure is that of an ordinary gas of single atoms
+                why: The library does not state it.
+          - id: why-big-stars-die-young
+            question: Why do big stars die young?
+            role: spine
+            atoms:
+              - phys.observers.pi
+            missing:
+              - kind: statement
+                what: Under stated laws of transport the brightness grows with a power of the mass that is greater than one
+                why: The library does not state it.
+          - id: why-limit
+            question: Why can a dead star not be heavier than a limit?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For the pressure of very fast electrons there is a balance for one mass only
+                why: The library does not state it.
+      - id: galaxies
+        question: What do the turning galaxies not tell?
+        readings:
+          - id: what-weigh-by-turning
+            question: How does one weigh what does not shine?
+            role: spine
+            atoms:
+              - ana.flux.shell
+            missing:
+              - kind: statement
+                what: A flat curve of speeds means a mass that grows in proportion to the distance, if the mass is round
+                why: The library does not state it.
+          - id: when-cloud-fall
+            question: When does a cloud fall in?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In a uniform gas waves longer than a certain length grow, in Jeans' calculation, whose background is not a solution
+                why: The library does not state it.
+          - id: how-galaxy-bend-light
+            question: How does a galaxy draw a ring?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A lens on the line of sight makes a ring whose angle goes with the root of the mass
+                why: The library does not state it.
+      - id: expanding
+        question: What does it mean that the universe expands?
+        readings:
+          - id: what-grow-without-centre
+            question: How can everything move away without a centre?
+            role: spine
+            atoms:
+              - phys.observers.galilei
+              - geo.affine.map
+            missing:
+              - kind: statement
+                what: The only field of velocities that looks the same from every point that moves with it is linear
+                why: The library does not state it.
+          - id: what-filling-decide
+            question: How does the filling decide the future?
+            role: spine
+            atoms:
+              - ana.rates.travel-time
+            missing:
+              - kind: statement
+                what: In flat space with matter alone the scale grows with the power two thirds, and with a constant term exponentially
+                why: The library does not state it.
+          - id: what-first-light-know
+            question: What does the oldest light know?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Thermal light stays thermal when the universe grows, with a temperature that falls with the scale
+                why: The library does not state it.
+          - id: why-quarter-helium
+            question: Why is a quarter of the matter helium?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: If the balance of neutrons and protons freezes at a ratio, the share of helium by mass follows
+                why: The library does not state it.
+      - id: other-worlds
+        question: How does one find a planet that nobody can see?
+        readings:
+          - id: what-dip-tell
+            question: What does a tiny dip in the light tell?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Depth and length of a transit give the size of the planet against its star and the density of the star, on a circular orbit
+                why: The library does not state it.
+          - id: what-wobble-tell
+            question: What does a wobble tell?
+            role: spine
+            atoms:
+              - phys.force.two-bodies
+              - ana.ode.kepler
+            missing:
+              - kind: statement
+                what: The speed of the star gives the mass of the planet times the sine of an unknown angle
+                why: The library does not state it.
+          - id: how-warm-there
+            question: How warm is it there?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A planet that takes up light and gives off heat has a temperature with the fourth root of the received light
+                why: The library does not state it.
+      - id: gas-of-charges
+        question: What does a gas of charges do?
+        readings:
+          - id: why-charges-hide
+            question: Why do charges hide one another?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In a hot gas of charges the potential of one falls exponentially beyond a certain length
+                why: The library does not state it.
+          - id: how-gas-ring
+            question: How does a gas of charges ring?
+            role: spine
+            atoms:
+              - ana.rates.swing
+            missing:
+              - kind: statement
+                what: Displaced electrons swing with a frequency given by their density alone
+                why: The library does not state it.
+          - id: how-wave-fade-without-friction
+            question: How can a wave fade although nothing rubs?
+            role: spine
+            atoms:
+              - ana.asymptotics.false-derivative
+            missing:
+              - kind: statement
+                what: For the linearised equation without collisions the field fades while the distribution does not
+                why: The library does not state it.
+          - id: why-lines-frozen
+            question: Why are field lines carried along?
+            role: spine
+            atoms:
+              - ana.forms.vector-fields
+            missing:
+              - kind: statement
+                what: In a perfect conductor that moves the flux through every moving loop is constant
+                why: The library does not state it.
+      - id: warm-earth
+        question: Why is the Earth not frozen?
+        readings:
+          - id: how-cold-without-air
+            question: How cold would it be without air?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The balance of a ball that takes up light over a disc and gives off heat over a sphere gives a factor of four
+                why: The library does not state it.
+          - id: what-blanket-do
+            question: What does a gas do that lets light in and holds heat?
+            role: spine
+            atoms:
+              - ana.rates.memory
+            missing:
+              - kind: statement
+                what: In a grey atmosphere in balance the temperature at the ground grows with the optical depth
+                why: The library does not state it.
+          - id: what-doubling-do
+            question: What does a doubling do?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Feedbacks add in the denominator, so an even error in them is not an even error in the warming
+                why: The library does not state it.
+          - id: how-slow-ocean
+            question: How long does it take?
+            role: spine
+            atoms:
+              - ana.rates.memory
+              - ana.rates.lag
+            missing:
+              - kind: statement
+                what: Two layers with different capacities approach the balance with two times
+                why: The library does not state it.
+      - id: wind
+        question: Why does the wind go round a low and not into it?
+        readings:
+          - id: why-round
+            question: Why along the lines and not across them?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: In a slow flow on a turning body pressure and turning balance, and the wind blows along the lines of equal pressure
+                why: The library does not state it.
+          - id: why-air-colder-above
+            question: Why is it colder on the mountain?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Air that rises without exchange of heat cools at a rate given by gravity and heat capacity
+                why: The library does not state it.
+          - id: how-far-forecast
+            question: How far ahead can the weather be known?
+            role: spine
+            atoms:
+              - ana.rates.memory
+            missing:
+              - kind: statement
+                what: If errors double in a fixed time, better instruments add only a fixed time each time they are twice as good
+                why: The library does not state it.
+  - id: knowing
+    title: How one knows
+    about: 'Errors, noise, simulations and units: what stands between a measurement and a sentence.'
+    inquiries:
+      - id: how-sure
+        question: How does one know how wrong a number is?
+        readings:
+          - id: what-spread-tell
+            question: What does the spread of twenty readings tell?
+            role: spine
+            atoms:
+              - prob.limits.clt
+            missing:
+              - kind: statement
+                what: The mean of n independent errors is spread by one over the square root of n
+                why: The library does not state it.
+          - id: how-errors-travel
+            question: How does an error travel through a formula?
+            role: spine
+            atoms:
+              - ana.linearise.chain
+            missing:
+              - kind: statement
+                what: To first order the variance of a function is given by its derivative, and the page shows when that fails
+                why: The library does not state it.
+          - id: what-not-shrink
+            question: Which error does not shrink?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A common shift of all readings is not reduced by repeating
+                why: The library does not state it.
+          - id: when-surprise
+            question: When is a surprise large enough?
+            role: spine
+            atoms:
+              - prob.statistics.neyman-pearson
+            missing:
+              - kind: statement
+                what: If one looks in many places, a rare reading somewhere is not rare
+                why: The library does not state it.
+      - id: weak-signal
+        question: How is a weak signal found in noise?
+        readings:
+          - id: what-knowing-pitch-give
+            question: What does it help to know the pitch?
+            role: spine
+            atoms:
+              - ana.hilbert.orthonormal
+            missing:
+              - kind: statement
+                what: In noise that is equally strong at all pitches, among all linear filters the one that is matched to the signal has the greatest ratio of signal to noise
+                why: The library does not state it.
+          - id: how-often-look
+            question: How often must one look?
+            role: spine
+            atoms:
+              - ana.transform.sampling
+              - ana.wavelets.aliasing
+          - id: which-noise-stay
+            question: Which noise can never be removed?
+            role: spine
+            atoms:
+              - prob.processes.poisson
+            missing:
+              - kind: statement
+                what: The number of independent arrivals has a spread that is the root of its mean
+                why: The library does not state it.
+      - id: believing-computers
+        question: When may one believe a simulation?
+        readings:
+          - id: why-planets-spiral
+            question: Why do the planets on the screen spiral away?
+            role: spine
+            atoms:
+              - geo.mechanics.squeezing
+            missing:
+              - kind: statement
+                what: A step that keeps the symplectic form keeps a nearby energy for a long time
+                why: The library does not state it.
+              - kind: statement
+                what: Euler's step multiplies the energy of a swing by a factor greater than one
+                why: The library does not state it.
+          - id: how-chance-calculate
+            question: How can chance calculate a balance?
+            role: spine
+            atoms:
+              - prob.chains.metropolis
+              - prob.mixing.hastings
+          - id: what-check-first
+            question: What does one check before one believes?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: If the error goes with a power of the step, three step sizes show the power and the limit
+                why: The library does not state it.
+      - id: who-decides-second
+        question: What is a second, and who decides?
+        readings:
+          - id: what-fixed-by-agreement
+            question: Which numbers are true by agreement?
+            role: spine
+            atoms:
+              - phys.observers.units
+              - phys.observers.one-constant
+            missing:
+              - kind: statement
+                what: Fixing seven constants fixes seven units, if the matrix of the exponents is invertible
+                why: The library does not state it.
+          - id: how-clock-tell-from-clock
+            question: How does one tell which of two clocks is wrong?
+            role: spine
+            atoms:
+              - prob.statistics.uniform
+            missing:
+              - kind: statement
+                what: With three independent clocks the instability of each is found from the three comparisons
+                why: The library does not state it.

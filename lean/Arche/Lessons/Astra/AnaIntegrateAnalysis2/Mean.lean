@@ -172,7 +172,7 @@ theorem witness :
       filter_upwards [h,ae_restrict_mem measurableSet_Icc] with x lim hx
       exact divergent hx 0 lim
     rw [ae_iff] at empty
-    simpa [Real.volume_Icc] using empty
+    simp [Real.volume_Icc] at empty
   · filter_upwards [ae_restrict_mem measurableSet_Icc,
       ae_restrict_of_ae (Measure.ae_ne volume (0:ℝ))] with x hx hne
     exact first (lt_of_le_of_ne hx.1 (Ne.symm hne))

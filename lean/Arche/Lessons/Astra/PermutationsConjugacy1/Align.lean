@@ -160,5 +160,42 @@ theorem written (e : α ≃ Point l c)
       ((show R ≤ R ⊔ W from le_sup_left) u.property)
       ((show W ≤ R ⊔ W from le_sup_right) w.property)
 
+/- Zero multiplicity for lengths absent from the written decomposition. -/
+open Classical in
+def counts (τ : Perm α) (i : ℕ) :=
+  if h : i ∈ Lengths τ then multiplicity τ ⟨i,h⟩ else 0
+
+/-- Count by matching cycles of equal size and choosing the position of each
+image of the first letter. The one-element cycles are included throughout.
+The pointwise description and both subgroups work for every numbering
+and choice of starting letters, by 'written' above. -/
+theorem certificate (τ : Perm α) :
+    letI : Fintype (Lengths τ) := Fintype.ofFinite _
+    (∀ a : Lengths τ, 0 < a.val ∧ 0 < multiplicity τ a ∧
+      multiplicity τ a = if a.val = 1 then Nat.card (fixedPoints τ)
+        else τ.cycleType.count a.val) ∧
+    (∑ a : Lengths τ, a.val * multiplicity τ a) = Fintype.card α ∧
+    Nat.card (Z τ) = (∏ i ∈ Finset.Icc 1 (Fintype.card α), i ^ counts τ i * (counts τ i).factorial) ∧
+    ∃ e : α ≃ Point (M := Lengths τ) Subtype.val (multiplicity τ),
+      (∀ x, e (τ x) = tau _ _ (e x)) ∧
+      (∀ a i (t : ℤ), e.symm ⟨a,i,t⟩ = (τ ^ t) (basePoint e a i)) ∧
+      GeneralConclusions τ e ∧ Describes τ e := by
+  classical
+  letI : Fintype (Lengths τ) := Fintype.ofFinite _
+  obtain ⟨info,sum,e,step,read,aligned⟩ := permuteCyclesAndRotateThemGeneral τ
+  refine ⟨info,sum,?_,e,step,read,aligned,written e step read Subtype.val_injective⟩
+  obtain ⟨_,_,card,_⟩ := aligned
+  refine card.trans (Finset.prod_of_injOn Subtype.val Subtype.val_injective.injOn ?_ ?_ ?_)
+  · intro a _
+    have h := Finset.single_le_sum (f := fun b : Lengths τ => b.val * multiplicity τ b)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ a)
+    rw [sum] at h
+    exact Finset.mem_Icc.mpr ⟨(info a).1,(Nat.le_mul_of_pos_right _ (info a).2.1).trans h⟩
+  · intro i _ hi
+    have h : i ∉ Lengths τ := fun h' => hi ⟨⟨i,h'⟩,Finset.mem_univ _,rfl⟩
+    simp [counts,h]
+  · intro a _
+    simp [counts,a.property]
+
 end
 end Arche.Lessons.Astra.PermutationsConjugacy1.Align

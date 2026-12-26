@@ -1,0 +1,46 @@
+id: prob.walks.last-zero.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: One cut, two known factors
+gist: Before the last tie the walk is free and home, and after it the walk does not come home. The two parts have
+  the same kind of chance.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The time $2k$ is the last one at $0$ if the walk is at $0$ after $2k$ steps and the other $2n-2k$ steps, taken as a walk of their own from $0$, do not come back to $0$. The first event depends only on the first $2k$ steps and the second only on the other ones, so they are independent. The first has the chance $a_k$, and by [[prob.finite.no-return]] the second has the chance $a_{n-k}$.
+
+  *Step 2.* Part (b) holds. The formula in (a) does not change if $k$ and $n-k$ are exchanged. For $0\le k<n$ let $m=n-k$. By [[prob.walks.at-home]](a)
+  $$\frac{p_{k+1}}{p_k}=\frac{2k+1}{2k+2}\cdot\frac{2m}{2m-1}.$$
+  This is less than $1$ if and only if $(2k+1)\,2m<(2k+2)(2m-1)$, that is, if $k+1<m$. This means $2k+1<n$.
+
+  *Step 3.* Part (c) holds. The walk is at $0$ at the start, so there is a last time at $0$, and the chances $p_0,\ldots,p_n$ have the sum $1$. Multiply by $4^n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.last-zero
+requires:
+- atom: prob.finite.no-return
+  capability: apply
+  reason: It gives the chance of not coming back, for the part after the last tie.
+- atom: prob.walks.at-home
+  capability: apply
+  reason: The quotient of neighbouring chances to be level.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Cut the path
+- id: s2
+  output: Part (b) holds.
+  title: The shape
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The sum
+  after:
+  - s1

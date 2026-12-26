@@ -1,0 +1,52 @@
+id: prob.walks.visits.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Count the visits in two ways
+gist: Counted by times, the visits give the sum of the chances to be home, and counted one after the other they
+  give a geometric series.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $j\ge0$ and $m\ge0$, let $A$ be an event that is determined by $s_1,\ldots,s_j$ and implies $X_j=e$, and let $B$ be a set of sequences of $m$ elements of $G$; then $P(A,(X_{j+1},\ldots,X_{j+m})\in B)=P(A)\,P((X_1,\ldots,X_m)\in B)$. If $X_j=e$, then $X_{j+i}=s_{j+1}\cdots s_{j+i}$. These products are made from the later steps in the same way as $X_1,\ldots,X_m$ from the first ones. The later steps are independent of the first $j$, and they have the same law as $s_1,\ldots,s_m$.
+
+  Part (a) follows. If $X_n=e$, let $j$ be the first return. Take for $A$ the event that $j$ is the first return, and let $B$ say that the walk is at $e$ after $n-j$ further steps. Add over $j=1,\ldots,n$.
+
+  *Step 2.* Part (b) holds. Let $f_n^{(k)}$ be the chance that the $k$-th return happens at the time $n$, and $r_k=\sum_nf_n^{(k)}$ the chance of at least $k$ returns. We have $r_0=1$ and $r_1=F$. By the first step $f_n^{(k+1)}=\sum_{j<n}f_j^{(k)}f_{n-j}$ for $k\ge1$. Add over all $n$. All terms are at least $0$, so the order does not matter, and $r_{k+1}=r_kF$. The chance of infinitely many returns is the limit of $r_k$, because these events become smaller with $k$. It is $1$ for $F=1$ and $0$ for $F<1$.
+
+  *Step 3.* Part (c) holds. Let $V$ be the number of visits, the start included. It is the sum over $n\ge0$ of the variables that are $1$ if $X_n=e$ and $0$ otherwise. By [[ana.measure.monotone]] $E(V)=\sum_nu_n$. It is also the sum over $k\ge0$ of the variables that are $1$ if there are at least $k$ returns and $0$ otherwise. So $E(V)=\sum_kF^k$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.visits
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: What the later steps do is independent of the earlier ones.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: The mean of a sum of nonnegative variables is the sum of their means.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $j\ge0$ and $m\ge0$, let $A$ be an event that is determined by $s_1,\ldots,s_j$ and implies $X_j=e$,
+    and let $B$ be a set of sequences of $m$ elements of $G$; then $P(A,(X_{j+1},\ldots,X_{j+m})\in B)=P(A)\,P((X_1,\ldots,X_m)\in
+    B)$.
+  title: Cut at a return
+- id: s2
+  output: Part (b) holds.
+  title: The chance of many returns
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Two ways to count
+  after:
+  - s2
+hypotheses:
+- hypothesis: The steps are independent and have the same law
+  used_in:
+  - s1

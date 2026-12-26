@@ -1,0 +1,50 @@
+id: x.prob.walks.blind-alleys.solution
+kind: solution
+cluster: prob-walks
+status: draft
+title: Blind alleys do not count
+gist: One may choose a function that is constant along each blind alley, and then the blind alleys have no energy.
+body: |-
+  *The answer*
+
+  (b) The sum is less than $\frac43$. (c) The bound says that the chance of a return is at least $\frac1{d-1}$, and this is the exact value.
+
+  *The argument*
+
+  *Step 1.* Part (a). The vertices at the distance $n\ge1$ from $a$ lie on a regular hexagon with the side $n$, and there are $6n$ of them. A corner of the hexagon has one neighbour at the distance $n-1$, and each of the $6(n-1)$ other vertices has two. So $c_n=6+12(n-1)=12n-6$. As $\sum\frac1{12n-6}=\infty$, a return is certain by [[prob.walks.closed-streets]].
+
+  *Step 2.* Part (b). The vertices at the distance $n-1$ are $n-1$ itself and the ends of the blind alleys at $n-2$. So the edges to the distance $n$ are the one from $n-1$ to $n$ and the $4^{n-1}$ blind alleys at $n-1$. So $c_n=1+4^{n-1}$, and $\sum\frac1{c_n}<\sum_{n\ge1}4^{1-n}=\frac43$. For $N\ge1$ let $f(k)=1-\frac kN$ for $k\le N$ and $f(k)=0$ for $k>N$, and give $f$ the value $f(k)$ at the ends of all blind alleys at $k$. This function is $1$ at $0$ and $0$ outside a finite set. The blind alleys contribute nothing to its energy, and the edges of the half-line contribute $N\cdot\frac1{N^2}=\frac1N$. By [[prob.walks.fewer-streets]](a) the chance never to come back is at most $\frac1N$ for every $N$, so it is $0$.
+
+  *Step 3.* Part (c). There are $d(d-1)^{n-1}$ vertices at the distance $n\ge1$, and each has one neighbour at the distance $n-1$. So $c_n=d(d-1)^{n-1}$, and
+  $$\sum_{n\ge1}\frac1{c_n}=\frac1d\cdot\frac1{1-\frac1{d-1}}=\frac{d-1}{d(d-2)}.$$
+  By [[prob.walks.closed-streets]](a) $d(1-F)\le\frac{d(d-2)}{d-1}$. So $F\ge1-\frac{d-2}{d-1}=\frac1{d-1}$. By [[prob.walks.tree]] equality holds.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.walks.blind-alleys
+requires:
+- atom: prob.walks.closed-streets
+  capability: apply
+  reason: It bounds the chance never to come back by the numbers of streets.
+- atom: prob.walks.fewer-streets
+  capability: apply
+  reason: Any function of small energy shows that a return is certain.
+- atom: prob.walks.tree
+  capability: apply
+  reason: The exact chance of a return in the tree.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: Triangles
+- id: s2
+  output: Part (b).
+  title: Blind alleys
+- id: s3
+  output: Part (c).
+  title: The tree

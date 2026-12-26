@@ -1,0 +1,27 @@
+id: prob.walks.closed-streets
+kind: statement
+cluster: prob-walks
+status: draft
+title: No plan of closed streets can lose a walker in the plane
+gist: If only few streets lead from each distance to the next, a walker surely comes home, however many streets
+  are closed.
+body: |-
+  Let $G$ be an infinite connected graph in which every vertex has only finitely many neighbours, and let $a$ be a vertex. For $n\ge1$ let $c_n$ be the number of the edges that connect a vertex at the distance $n-1$ from $a$ with one at the distance $n$. A walker goes in each step to one of the neighbours, each with the same chance, independently of the past.
+
+  (a) $\deg(a)(1-F)\le\Bigl(\sum_{k=1}^n\frac1{c_k}\Bigr)^{-1}$ for every $n\ge1$, where $F$ is the chance that a walker who starts at $a$ returns to $a$.
+
+  (b) If $\sum\frac1{c_n}=\infty$, a return to $a$ is certain, on $G$ and on every connected subgraph of $G$ that contains $a$ and at least one edge.
+
+  (c) In particular a return is certain on every connected subgraph with at least one edge of the square grid, the graph with the vertex set $\mathbb Z^2$ in which $(x,y)$ is connected with $(x\pm1,y)$ and $(x,y\pm1)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.fewer-streets
+  capability: read
+  reason: The chance never to come back is bounded by the energy of any function.
+relations:
+- relation: generalises
+  target: prob.finite.polya
+  reason: For the whole grid this is the case of the plane.

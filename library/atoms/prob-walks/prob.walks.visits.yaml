@@ -1,0 +1,29 @@
+id: prob.walks.visits
+kind: statement
+cluster: prob-walks
+status: draft
+title: At each return everything begins again
+gist: The number of visits home is known from the chance of one return, and its mean is the sum of the chances to
+  be home at the single times.
+body: |-
+  Let $G$ be a countable group with the neutral element $e$, for example $\mathbb Z^d$ with addition. Let $s_1,s_2,\ldots$ be independent random elements of $G$ with the same law. The walk is at $X_n=s_1s_2\cdots s_n$ after $n$ steps, and $X_0=e$. A *return* is a time $n\ge1$ with $X_n=e$. Let $u_n=P(X_n=e)$, let $f_n$ be the chance that $n$ is the first return, and let $F=f_1+f_2+\cdots$ be the chance that there is a return.
+
+  (a) $u_n=f_1u_{n-1}+f_2u_{n-2}+\cdots+f_nu_0$ for $n\ge1$.
+
+  (b) For every $k\ge0$ the chance of at least $k$ returns is $F^k$. So if $F=1$, there are almost surely infinitely many returns, and if $F<1$, there are almost surely only finitely many.
+
+  (c) The mean number of visits to $e$, with the start included, is
+  $$u_0+u_1+u_2+\cdots=1+F+F^2+\cdots=\frac1{1-F},$$
+  which is read as $\infty$ if $F=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: Independent steps with the same law.
+relations:
+- relation: generalises
+  target: prob.finite.polya
+  reason: There the walk moves to one of the neighbours in a lattice.

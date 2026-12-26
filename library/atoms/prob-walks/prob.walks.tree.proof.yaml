@@ -1,0 +1,35 @@
+id: prob.walks.tree.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Only the distance matters
+gist: At every corner but home one street leads back and all others lead away, so the distance from home is a walk
+  with an unfair coin.
+body: |-
+  *The argument*
+
+  *Step 1.* As long as the walker is not at $a$, the distance to $a$ grows by $1$ with the chance $\frac{d-1}d$ and becomes smaller by $1$ with the chance $\frac1d$, independently of the past. In a tree there is exactly one path without repetitions from a vertex $x\ne a$ to $a$. It begins with one of the $d$ neighbours of $x$. This neighbour is nearer to $a$ by $1$. For each other neighbour $y$ the path from $y$ to $a$ goes through $x$, so $y$ is farther away by $1$.
+
+  *Step 2.* The claim holds. After the first step the distance is $1$. Until the walker is at $a$, the distance moves like the walk in [[prob.walks.tilted]] with $p=\frac{d-1}d$ and $q=\frac1d$, starting at $1$. So $a$ is reached with the chance $\min\bigl(1,\frac qp\bigr)=\frac1{d-1}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.tree
+requires:
+- atom: prob.walks.tilted
+  capability: apply
+  reason: It gives the chance to reach zero from the height one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: As long as the walker is not at $a$, the distance to $a$ grows by $1$ with the chance $\frac{d-1}d$ and
+    becomes smaller by $1$ with the chance $\frac1d$, independently of the past.
+  title: The distance
+- id: s2
+  output: The claim holds.
+  title: The way home
+  after:
+  - s1

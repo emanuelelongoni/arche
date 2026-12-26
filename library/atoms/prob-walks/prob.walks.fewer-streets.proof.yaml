@@ -1,0 +1,46 @@
+id: prob.walks.fewer-streets.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Push the border away
+gist: The chance never to come back is the limit of the chances to get far away first, and each of these is a least
+  energy.
+body: |-
+  *The argument*
+
+  For $n\ge1$ let $B_n$ be the set of the vertices at the distance $n$ from $a$, and let $G_n$ be the graph of the vertices at a distance of at most $n$, with all edges of $G$ between them. It is finite, because every vertex has finitely many neighbours, and it is connected. As $G$ is infinite and connected, $B_n$ is not empty.
+
+  *Step 1.* Let $e_n$ be the chance that the walker reaches $B_n$ before returning to $a$; then $e_n\to1-F_G$. A vertex at a distance less than $n$ has the same neighbours in $G$ and in $G_n$. So until it reaches $B_n$ the walk on $G$ is a walk on $G_n$. By [[prob.chains.hitting-finite]] it almost surely reaches $B_n$ or returns to $a$. So up to an event of chance $0$ a walker who never returns reaches each $B_n$ before returning. Conversely a walker who returns does so after some number $t$ of steps, and has not reached $B_{t+1}$ before. The events "$B_n$ is reached before a return" become smaller with $n$. So their chances tend to the chance that no return happens.
+
+  *Step 2.* Part (a) holds. By the first step and [[prob.walks.escape]], used for $G_n$ and $B_n$, the number $\deg_G(a)\,e_n$ is the least value of $\mathcal E_{G_n}(f)$ for the functions $f$ on $G_n$ with $f(a)=1$ and $f=0$ on $B_n$. Continue such a function by $0$ to all vertices of $G$. Then $\mathcal E_G(f)=\mathcal E_{G_n}(f)$, since on all other edges both values are $0$. In this way one gets exactly the functions on $G$ with $f(a)=1$ that are $0$ at all distances of at least $n$. Each function that is $0$ outside a finite set is of this kind for some $n$. So the infimum is the limit of the numbers $\deg_G(a)\,e_n$, which decrease with $n$.
+
+  *Step 3.* Part (b) holds. If $H$ is finite, a return is certain on $H$, by [[prob.chains.hitting-finite]], and the left side is $0$. Let $H$ be infinite. If $f$ is a function on $G$ with $f(a)=1$ that is $0$ outside a finite set, its restriction to $H$ has the same two properties, and $\mathcal E_H(f)\le\mathcal E_G(f)$, because $H$ has fewer edges or the same. So the infimum for $H$ is at most the one for $G$. By (a) this is the inequality. If $F_G=1$, the right side is $0$. As $\deg_H(a)\ge1$, we get $F_H=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.fewer-streets
+requires:
+- atom: prob.walks.escape
+  capability: apply
+  reason: It turns the chance to reach the border into a least energy.
+- atom: prob.chains.hitting-finite
+  capability: apply
+  reason: In a finite connected graph the walker almost surely reaches any given vertex.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $e_n$ be the chance that the walker reaches $B_n$ before returning to $a$; then $e_n\to1-F_G$.
+  title: A border at distance n
+- id: s2
+  output: Part (a) holds.
+  title: The infimum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Fewer streets
+  after:
+  - s2

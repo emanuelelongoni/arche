@@ -1,0 +1,53 @@
+id: prob.walks.diagonal.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Multiply the chances and add over the times
+gist: The chance to be level is about one divided by the square root of the time, and its powers have a finite sum
+  from the third one on.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The $d$ coins are independent, and each is level after $2n$ rounds with the chance $a_n$. After an odd number of rounds no coin is level.
+
+  *Step 2.* For $d\le2$ we have $F=1$. The rounds are independent and have the same law, so $X_n$ is a walk as in [[prob.walks.visits]] with $G=\mathbb Z^d$. The numbers $na_n^2$ increase by [[prob.walks.at-home]](b), so $a_n^2\ge\frac{a_1^2}n=\frac1{4n}$ for $n\ge1$. Moreover $a_n\ge a_n^2$. So the sum of the $a_n^d$ is infinite for $d=1$ and $d=2$. By [[prob.walks.visits]](c) this means $F=1$, and by (b) there almost surely are infinitely many returns.
+
+  *Step 3.* Part (c) holds. The numbers $(n+\frac12)a_n^2$ decrease and are $\frac12$ for $n=0$. So $a_n\le(2n+1)^{-1/2}$. We have $a_1^3=\frac18$ and $a_2^3=\frac{27}{512}$. The function $(2x+1)^{-3/2}$ decreases, so
+  $$\sum_{n=0}^\infty a_n^3\le1+\frac18+\frac{27}{512}+\int_2^\infty(2x+1)^{-3/2}\,dx=1+\frac18+\frac{27}{512}+\frac1{\sqrt5}<\frac{13}8.$$
+  Here $\frac{27}{512}<0.05274$ and $\frac1{\sqrt5}<0.44722$. By [[prob.walks.visits]](c) $\frac1{1-F}<\frac{13}8$, so $F<\frac5{13}<\frac25$.
+
+  *Step 4.* For $d\ge3$ we have $F<1$. As $a_n\le1$, we have $a_n^d\le a_n^3$. So the sum of the chances is finite, and [[prob.walks.visits]] gives $F<1$ and almost surely only finitely many returns. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.diagonal
+requires:
+- atom: prob.walks.visits
+  capability: apply
+  reason: A return is certain exactly if the chances to be home have an infinite sum.
+- atom: prob.walks.at-home
+  capability: apply
+  reason: It gives bounds for the chance that one coin is level.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All coins at once
+- id: s2
+  output: For $d\le2$ we have $F=1$.
+  title: One and two coins
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Three coins
+  after:
+  - s1
+- id: s4
+  output: For $d\ge3$ we have $F<1$.
+  title: More coins
+  after:
+  - s3

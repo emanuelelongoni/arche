@@ -1,0 +1,43 @@
+id: prob.walks.closed-streets.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Fall slowly where many streets lead on
+gist: A function that falls between two distances by an amount inversely proportional to the number of streets has
+  a small energy.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $R=\sum_{k=1}^n\frac1{c_k}$. As $G$ is infinite and connected, all $c_k$ are at least $1$. Let $f$ be the function whose value at the distance $j$ from $a$ is $1-\frac1R\sum_{k=1}^j\frac1{c_k}$ for $j\le n$, and $0$ for $j>n$. Then $f(a)=1$, and $f$ is $0$ outside a finite set. The distances of the two ends of an edge differ by at most $1$. Edges within one distance contribute $0$ to the energy, and the $c_k$ edges between the distances $k-1$ and $k$ contribute $c_k\cdot\frac1{R^2c_k^2}$ together, for $k\le n$. So
+  $$\mathcal E_G(f)=\frac1{R^2}\sum_{k=1}^n\frac1{c_k}=\frac1R.$$
+  Use [[prob.walks.fewer-streets]](a).
+
+  *Step 2.* Part (b) holds. The right side in (a) tends to $0$ for $n\to\infty$, and $\deg(a)\ge1$. So $F=1$. For subgraphs use [[prob.walks.fewer-streets]](b).
+
+  *Step 3.* Part (c) holds. The grid looks the same from each of its vertices, so let $a=(0,0)$. The distance of $(x,y)$ is $|x|+|y|$. For $n\ge1$ there are $4n$ points at the distance $n$. The four points on the axes have one neighbour at the distance $n-1$, and the $4(n-1)$ others have two. So $c_n=4+8(n-1)=8n-4$, and $\sum\frac1{8n-4}=\infty$. A connected subgraph of the grid with at least one edge contains some vertex $a$, and (b) holds for each choice of $a$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.closed-streets
+requires:
+- atom: prob.walks.fewer-streets
+  capability: apply
+  reason: The energy of one function bounds the chance never to come back, and this bound passes to subgraphs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One function
+- id: s2
+  output: Part (b) holds.
+  title: Certain return
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The square grid
+  after:
+  - s2

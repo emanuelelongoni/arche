@@ -1,0 +1,23 @@
+id: prob.walks.escape
+kind: statement
+cluster: prob-walks
+status: draft
+title: The chance to escape is a least energy
+gist: Multiplied by the number of streets at home, the chance to get away before coming back is the least value
+  of a sum of squares.
+body: |-
+  Let $G$ be a connected finite graph, $a$ a vertex, and $B$ a nonempty set of vertices that does not contain $a$. A walker goes in each step from a vertex to one of its neighbours, each with the same chance, independently of the past. Let $e$ be the chance that a walker who starts at $a$ reaches $B$ before returning to $a$. For a real function $f$ on the vertices let $\mathcal E(f)=\sum_{xy}(f(x)-f(y))^2$, where the sum runs over the edges. Then
+  $$\deg(a)\cdot e=\min\{\mathcal E(f):f(a)=1,\ f=0\text{ on }B\}.$$
+  The least value is taken at the function $h$, where $h(x)$ is the chance that a walker who starts at $x$ reaches $a$ before $B$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.harmonic
+  capability: read
+  reason: The chance to reach one set before another is a function that averages over the neighbours.
+relations:
+- relation: generalises
+  target: comb.spectra.rayleigh
+  reason: There the second pole is a single vertex, and the least value is one divided by the resistance.

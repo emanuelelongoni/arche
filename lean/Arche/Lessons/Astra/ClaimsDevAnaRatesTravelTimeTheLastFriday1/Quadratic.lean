@@ -79,7 +79,7 @@ private lemma travel {y : ℝ} (hy : 0 < y) :
     convert! (hasDerivAt_inv (pos s hs).ne').const_mul (-200) using 1
     ring
   have hi : ContinuousOn (fun s : ℝ => 200/s^2) (uIcc 1 y) :=
-    continuousOn_const.div (by fun_prop) (fun s hs => pow_ne_zero _ (pos s hs).ne')
+    (continuousOn_const (c := (200 : ℝ))).div (continuousOn_id.pow 2) (fun s hs => pow_ne_zero _ (pos s hs).ne')
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h hi.intervalIntegrable]
   simp only [inv_one]
   ring
@@ -103,8 +103,9 @@ theorem m1 :
     have h := sub_pos.mpr ht.2
     convert! (hasDerivAt_const t (200:ℝ)).div
       ((hasDerivAt_const t (200:ℝ)).sub (hasDerivAt_id' t)) h.ne' using 1
-    simp [curve]
-    ring
+    unfold curve
+    field_simp
+    <;> ring
   · intro I hI h0 x init ode
     have ho (t) (ht : t ∈ I) : HasDerivWithinAt x (1/200 * x t ^ 2) I t := by
       rw [show 1/200 * x t ^ 2 = x t ^ 2 / 200 by ring]
@@ -112,6 +113,7 @@ theorem m1 :
     obtain ⟨bound, eq, _⟩ := m5 (by norm_num : (0:ℝ) < 1/200) zero_lt_one hI h0 x init ho
     refine ⟨by norm_num at bound; exact bound, fun t ht hn => ?_⟩
     rw [(eq t ht hn).2.2, curve, show (1:ℝ)-1/200*1*t = (200-t)/200 by ring]
+    rw [div_div_eq_mul_div]
     ring
   · intro c _ I x hx t ht
     rw [mul_div_assoc]

@@ -92,6 +92,7 @@ lemma no_principal (s : Multiset R) (hs : ∀ x ∈ s, Irreducible x ∧ ¬ Prim
 theorem lengths (h : ENat.card (Classes R) = N) (s t : Multiset R)
     (hs : ∀ x ∈ s, Irreducible x ∧ ¬ Prime x) (ht : ∀ y ∈ t, Irreducible y)
     (e : Associated s.prod t.prod) : 2 * t.card ≤ N * s.card := by
+  classical
   have B (x : R) (hx : Irreducible x) : otherCount (span {x}) ≤ N := by
     have hx0 : span {x} ≠ (0 : Ideal R) := by simpa using hx.ne_zero
     exact (Multiset.card_le_card (Multiset.filter_le _ _)).trans

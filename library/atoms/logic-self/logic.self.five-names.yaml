@@ -1,0 +1,55 @@
+id: logic.self.five-names
+kind: explanation
+cluster: logic-self
+status: draft
+title: One line, five names
+gist: Cantor, Russell, Turing, Kleene and Gödel use the same table argument, and they differ in the reason why the
+  changed diagonal is a row or is not.
+body: |-
+  In each case the table is $r(t_0,t)$, the change is $j$, and one asks whether the changed diagonal $t\mapsto j(r(t,t))$ is a row.
+
+  *Something is missing*
+
+  *Cantor.* To each $a\in A$ belongs a set $S_a\subseteq A$. The entry $r(a,b)$ says whether $b\in S_a$, and $j$ exchanges yes and no. No answer is its own opposite. So the set of all $b$ with $b\notin S_b$ is none of the sets $S_a$.
+
+  *Russell.* Rows and columns are the elements of a set $A$ of sets, and $r(x,y)$ says whether $y\in x$. Again $j$ exchanges yes and no. So the set $\{y\in A:y\notin y\}$ is no element of $A$.
+
+  *Turing.* Rows and columns are numbers of programs, and $r(e,x)$ says whether $\varphi_e(x)$ is defined. Again $j$ exchanges yes and no. If a program could decide whether $\varphi_x(x)$ is defined, then the changed diagonal would be a row, because a program could be defined exactly where $\varphi_x(x)$ is not.
+
+  *Something speaks of itself*
+
+  *Kleene.* Let $r(v,x)$ be a number of the program "find $\varphi_v(x)$, and if there is a value $w$, do what the program $w$ does". Two numbers are related if they belong to the same function, and $j$ is a total computable function $f$. The changed diagonal $x\mapsto f(r(x,x))$ is total and computable, so it is $\varphi_v$ for some $v$. So $r(v,x)$ and $f(r(x,x))$ belong to the same function for all $x$. The crossing gives a program $e=r(v,v)$ that computes the same function as $f(e)$.
+
+  *Gödel.* Rows and columns are numbers of formulas with one free variable, and $r(a,c)$ is the sentence that one gets by putting the number $c$ into the formula $a$. Two sentences are related if the theory proves that they are equivalent. For a formula $B$ let $j(S)$ be the sentence $B(\ulcorner S\urcorner)$. The changed diagonal is a row, since the theory can compute what it means to put a number into a formula. The crossing gives a sentence $G$ that is equivalent to $B(\ulcorner G\urcorner)$.
+
+  *How to tell the two cases apart*
+
+  The change in the first three tables leaves no entry as it is. So the changed diagonal cannot be a row. In the last two tables one proves that it is a row, and then the change must leave some entry as it is, up to the relation.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.self.scheme-up-to
+  capability: read
+  reason: The line that all five share.
+relations:
+- relation: illuminates
+  target: logic.diagonal.halting
+  reason: The third table.
+- relation: illuminates
+  target: logic.diagonal.recursion-theorem
+  reason: The fourth table.
+- relation: illuminates
+  target: logic.diagonal.fixed-point
+  reason: The fifth table.
+- relation: illuminates
+  target: cat.size.russell
+  reason: The second table.
+parts:
+- id: something-is-missing
+  title: Something is missing
+- id: something-speaks-of-itself
+  title: Something speaks of itself
+- id: how-to-tell-the-two-cases-apart
+  title: How to tell the two cases apart

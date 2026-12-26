@@ -1,0 +1,35 @@
+id: x.logic.self.has-a-model
+kind: problem
+cluster: logic-self
+status: draft
+title: Can it be true somewhere?
+gist: That a sentence is true in some structure cannot even be confirmed by waiting, although for finite structures
+  it can.
+body: |-
+  Take the language of [[logic.self.church]]. Call a sentence *possible* if it is true in some structure, and *finitely possible* if it is true in some structure with finitely many elements.
+
+  (a) Show that no program can list the possible sentences.
+
+  (b) Show that a program can list the finitely possible sentences.
+
+  (c) Conclude that some possible sentence is not finitely possible. Find such a sentence in a language with one relation symbol with two places.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.self.church
+  capability: apply
+  reason: No algorithm decides what is true in all structures.
+- atom: logic.truth.completeness
+  capability: apply
+  reason: What is true in all structures can be derived.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: A set is decidable if it and its complement are listable.
+exercises:
+- atom: logic.self.church
+  capability: apply
+cue: hinted
+difficulty:
+- idea

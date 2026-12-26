@@ -1,0 +1,44 @@
+id: logic.self.no-truth-predicate.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: If this sentence is true, the moon is made of cheese
+gist: A sentence G that says "if G is true, then A" forces A.
+body: |-
+  *The argument*
+
+  This is Curry's paradox. Let $A$ be any sentence.
+
+  *Step 1.* There is a sentence $G$ such that $T$ proves $G\leftrightarrow(\operatorname{Tr}(\ulcorner G\urcorner)\to A)$. Apply [[logic.diagonal.fixed-point]] (b) to the formula $\operatorname{Tr}(x)\to A$.
+
+  *Step 2.* $T$ proves $A$. By assumption $T$ proves $G\leftrightarrow\operatorname{Tr}(\ulcorner G\urcorner)$. So it proves $G\leftrightarrow(G\to A)$. If $G$ were false, then $G\to A$ would be true, and so $G$ would be true. So $T$ proves $G$, then $G\to A$, and then $A$. $\blacksquare$
+
+  *Remarks*
+
+  In the proof of [[logic.modal.loeb]] the place of $\operatorname{Tr}(\ulcorner G\urcorner)$ is taken by $\Box G$, "there is a proof of $G$". From $G$ one may go to $\Box G$ if $G$ has been proved. One may not go back from $\Box G$ to $G$ inside the theory. This is why Löb's theorem has an assumption, and why no contradiction arises.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.no-truth-predicate
+requires:
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: Sentences that speak about themselves.
+relations:
+- relation: same-idea-as
+  target: logic.modal.loeb.proof
+  reason: The same sentence with "can be proved" in place of "is true".
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a sentence $G$ such that $T$ proves $G\leftrightarrow(\operatorname{Tr}(\ulcorner G\urcorner)\to
+    A)$.
+  title: The sentence
+- id: s2
+  output: $T$ proves $A$.
+  title: It forces A

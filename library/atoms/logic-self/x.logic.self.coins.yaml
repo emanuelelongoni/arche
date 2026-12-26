@@ -1,0 +1,29 @@
+id: x.logic.self.coins
+kind: problem
+cluster: logic-self
+status: draft
+title: A thousand and ten coins
+gist: Nearly every row of coins has no short description, and no program can list infinitely many such rows.
+body: |-
+  (a) A coin is tossed $1010$ times, and the result is written as a word $x$ in $0$ and $1$. Show that $C(x)>1000$ with a chance of more than $99.8$ percent.
+
+  (b) Call a word $x$ *incompressible* if $C(x)\ge|x|$. Show that there are infinitely many incompressible words, and that a program that lists only incompressible words lists only finitely many.
+
+  (c) A theory as in [[logic.self.no-proof-of-complexity]] gets all true sentences $\kappa(x,n)$ as new axioms. All provable sentences of the new theory are still true. Which assumption of the theorem fails now?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.self.no-proof-of-complexity
+  capability: read
+  reason: Most words are complicated, and this cannot be shown for a single one.
+- atom: logic.diagonal.complexity-facts
+  capability: apply
+  reason: Descriptions by a program.
+exercises:
+- atom: logic.self.no-proof-of-complexity
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

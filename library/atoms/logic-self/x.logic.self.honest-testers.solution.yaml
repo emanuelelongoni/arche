@@ -1,0 +1,45 @@
+id: x.logic.self.honest-testers.solution
+kind: solution
+cluster: logic-self
+status: draft
+title: A lie shows itself
+gist: Search for a program that the tester has called endless and that stops.
+body: |-
+  *The answer*
+
+  (c) That the tester is honest.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The number $i$ is not in $H$ exactly if there are $x$ and $t$ such that within $t$ steps $\varphi_i(x)$ has stopped with the value $0$ and $\varphi_x(x)$ has stopped. A program goes through all triples $(i,x,t)$ and lists the $i$ for which it finds this.
+
+  *Step 2.* Part (b) holds. Whether $i\in H$ depends only on the function $\varphi_i$. The function that is defined nowhere is honest. The constant function $0$ is not honest, because there is a program that stops on its own number. So $H$ is neither empty nor all of $\mathbb N$, and by [[logic.diagonal.rice]] it is not decidable. If $H$ were listable, then by (a) and [[logic.diagonal.listable]] it would be decidable.
+
+  *Step 3.* Part (c). The function $b$ of [[logic.self.blind-spot]] is computable. So a machine can compute the same number as the friend. But the answer is true only if the tester is honest. By (b) no program confirms this for all honest testers. The friend has been told. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.self.honest-testers
+requires:
+- atom: logic.diagonal.rice
+  capability: apply
+  reason: A decidable set that depends only on the function is empty or everything.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: A set is decidable if it and its complement are listable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Lies can be found
+- id: s2
+  output: Part (b) holds.
+  title: Honesty cannot be confirmed
+- id: s3
+  output: Part (c).
+  title: The friend

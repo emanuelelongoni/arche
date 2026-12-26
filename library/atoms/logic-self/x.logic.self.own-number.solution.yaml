@@ -1,0 +1,40 @@
+id: x.logic.self.own-number.solution
+kind: solution
+cluster: logic-self
+status: draft
+title: Compare the input with yourself
+gist: The program looks whether the input is its own number, and a second number of the same function has lost this
+  property.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $g(x,y)=0$ if $y=x$, and let $g(x,y)$ not be defined otherwise. This is computable. By [[logic.diagonal.recursion-theorem]] (b) there is $e$ with $\varphi_e(y)=g(e,y)$ for all $y$.
+
+  *Step 2.* Part (b) holds. For a computable partial function $\psi$ let $S$ be the set of all $i$ with $\varphi_i=\psi$. It is not empty, it is not all of $\mathbb N$, and it depends only on the function. By [[logic.diagonal.rice]] it is not decidable. Every finite set is decidable. So $S$ is infinite.
+
+  *Step 3.* Part (c) holds. Take $e$ from (a). It is in $K$. By (b) there is $e'\ne e$ with $\varphi_{e'}=\varphi_e$. This function is defined only at $e$, so $\varphi_{e'}(e')$ is not defined, and $e'\notin K$. So the question whether $x\in K$ is not a question about the function $\varphi_x$ alone, and Rice's theorem does not speak about it. That $K$ is not decidable needs its own proof, or a translation. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.self.own-number
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: apply
+  reason: A program may use its own number.
+- atom: logic.diagonal.rice
+  capability: apply
+  reason: A finite set of numbers is decidable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Stop only on yourself
+- id: s2
+  output: Part (b) holds.
+  title: Many numbers
+- id: s3
+  output: Part (c) holds.
+  title: The same function

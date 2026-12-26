@@ -1,0 +1,47 @@
+id: logic.self.no-proof-of-complexity.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: The first word that is proved to be complicated
+gist: The program that looks for such a proof would be a short description of the word.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a computable partial function $V$ from words to words that does the following with the binary expansion of a number $n\ge1$. It goes through the list of the provable sentences and through all words until it finds a word $x$ for which $\kappa(x,n)$ is in the list, and it gives the value $x$. If there is no such word, $V$ is not defined.
+
+  *Step 2.* There is $n_0$ as claimed. Let $n\ge1$, and suppose that some $\kappa(x,n)$ is provable. Then $V$ finds a word $x$ with this property. As $\kappa(x,n)$ is true, $C(x)>n$. The binary expansion of $n$ has at most $1+\log_2n$ digits. By [[logic.diagonal.complexity-facts]] (a) there is a constant $c$ that does not depend on $n$ with $C(x)\le1+\log_2n+c$. So $n<1+\log_2n+c$. This is false for all large $n$.
+
+  *Step 3.* At most $2^{n+1}-1$ words $x$ have $C(x)\le n$. There are $1+2+\cdots+2^n=2^{n+1}-1$ words of length at most $n$, and each of them describes at most one word. $\blacksquare$
+
+  *Remarks*
+
+  The bound $n_0$ belongs to the theory and to the way in which words are described. A stronger theory can have a larger one. It does not say anything about a single word: each true sentence $\kappa(x,n)$ can be taken as a new axiom.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.no-proof-of-complexity
+requires:
+- atom: logic.diagonal.complexity-facts
+  capability: apply
+  reason: A program gives descriptions that are at most a constant longer than its inputs.
+relations:
+- relation: same-idea-as
+  target: logic.diagonal.complexity-facts.proof
+  reason: There the function C itself would be computed, here a proof about it is searched for.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a computable partial function $V$ from words to words that does the following with the binary
+    expansion of a number $n\ge1$.
+  title: A search for a proof
+- id: s2
+  output: There is $n_0$ as claimed.
+  title: Too short
+- id: s3
+  output: At most $2^{n+1}-1$ words $x$ have $C(x)\le n$.
+  title: Counting

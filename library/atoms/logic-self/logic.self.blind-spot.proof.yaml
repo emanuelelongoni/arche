@@ -1,0 +1,47 @@
+id: logic.self.blind-spot.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: A program that stops if it is said not to stop
+gist: The program v waits until the tester says that v never stops, and then it stops.
+body: |-
+  *The argument*
+
+  *Step 1.* The partial function $g$ with $g(i,x)=0$ if $\varphi_i(x)=0$, and not defined otherwise, is computable: run $\varphi_i(x)$, and if a value comes that is not $0$, run for ever. By [[logic.diagonal.universal]] (b) there is a total computable $b$ with $\varphi_{b(i)}(x)=g(i,x)$.
+
+  *Step 2.* Part (a) holds. For $h=\varphi_i$ and $v=b(i)$ the value $\varphi_v(v)$ is defined exactly if $h(v)=0$. Suppose that $h(v)=0$. Then $\varphi_v(v)$ is defined. But $h$ is honest, so it is not defined. This is a contradiction. So $h(v)$ is not $0$, and $\varphi_v(v)$ is not defined.
+
+  *Step 3.* Part (b) holds. The partial function $h'$ is computable, because only one value has been changed. By (a) the new answer is right, so $h'$ is honest. Let $\varphi_{i'}=h'$ and $v'=b(i')$. By (a) $h'(v')$ is not $0$, and $h'(v)=0$. So $v'\ne v$. $\blacksquare$
+
+  *Remarks*
+
+  If the complement of $K$ were listable, a tester could say $0$ exactly for its members. It would be honest and have no blind spot. So this is a second proof of the second half of [[logic.diagonal.halting-listable]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.blind-spot
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Build the number of the tester into a program.
+relations:
+- relation: same-idea-as
+  target: logic.diagonal.halting.proof
+  reason: A program that does the opposite.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: 'The partial function $g$ with $g(i,x)=0$ if $\varphi_i(x)=0$, and not defined otherwise, is computable:
+    run $\varphi_i(x)$, and if a value comes that is not $0$, run for ever.'
+  title: The program
+- id: s2
+  output: Part (a) holds.
+  title: The blind spot
+- id: s3
+  output: Part (b) holds.
+  title: The repair

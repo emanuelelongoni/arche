@@ -1,0 +1,29 @@
+id: logic.self.no-proof-of-complexity
+kind: statement
+cluster: logic-self
+status: draft
+title: Nearly all long words are complicated, and none can be shown to be
+gist: In a given theory with true theorems there is a bound such that no word can be proved to be more complicated
+  than this bound.
+body: |-
+  As in [[logic.diagonal.incompleteness]] let a set of sentences be given, with the subsets of the true and of the provable sentences, such that every provable sentence is true and a program can list the provable ones. For every word $x$ and every $n\in\mathbb N$ let $\kappa(x,n)$ be a sentence that can be computed from $x$ and $n$ and that is true if and only if $C(x)>n$.
+
+  Then there is $n_0$ such that for $n\ge n_0$ no sentence $\kappa(x,n)$ is provable, whatever the word $x$ is.
+
+  But for each $n$ all words are examples of a true $\kappa(x,n)$, except at most $2^{n+1}-1$.
+
+  This is a theorem of Chaitin.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.complexity
+  capability: read
+  reason: The length of the shortest description of a word.
+- atom: logic.diagonal.incompleteness
+  capability: read
+  reason: Sentences, true ones and provable ones.
+- atom: logic.diagonal.complexity-facts
+  capability: read
+  reason: Most words have no short description.

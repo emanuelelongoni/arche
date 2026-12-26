@@ -1,0 +1,42 @@
+id: x.logic.self.coins.solution
+kind: solution
+cluster: logic-self
+status: draft
+title: The first long word in the list
+gist: A list of infinitely many such words would give a short description of a long one.
+body: |-
+  *The answer*
+
+  (c) A program can no longer list the provable sentences.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. At most $2^{1001}-1$ words have a description with at most $1000$ letters. There are $2^{1010}$ words of length $1010$, and all have the same chance. So the chance of $C(x)\le1000$ is less than $2^{1001}/2^{1010}=\frac1{512}<0.002$.
+
+  *Step 2.* Part (b) holds. By [[logic.diagonal.complexity-facts]] (b) with $k=0$ there is an incompressible word of each length. Suppose that a program lists infinitely many incompressible words and no others. Let $V$ send the binary expansion of $n\ge1$ to the first word of the list with a length of at least $n$. There is one, since only finitely many words are shorter. This word $x$ satisfies $n\le|x|\le C(x)\le1+\log_2n+c$ with a constant $c$. This is false for large $n$.
+
+  *Step 3.* Part (c) holds. In the new theory $\kappa(x,n)$ is provable for each $x$ and all $n<C(x)$. So the claim of the theorem is false for the new theory: for each $n$ there is $x$ with $C(x)>n$. All sentences that it proves are true. So the assumption that fails is that a program can list them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.self.coins
+requires:
+- atom: logic.diagonal.complexity-facts
+  capability: apply
+  reason: Descriptions by a program, and the number of words with a short description.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Counting
+- id: s2
+  output: Part (b) holds.
+  title: A list
+- id: s3
+  output: Part (c) holds.
+  title: The new theory

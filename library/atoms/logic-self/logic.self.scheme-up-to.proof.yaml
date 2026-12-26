@@ -1,0 +1,32 @@
+id: logic.self.scheme-up-to.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: Look at one entry
+gist: Only the entry is used at which the row and the diagonal meet.
+body: |-
+  *The argument*
+
+  *Step 1.* The assumption holds for all $t$, so also for $t=t_0$. This is the claim. $\blacksquare$
+
+  *Remarks*
+
+  Nothing is used about $T$, $K$, $j$ or $\sim$. All the work in the applications lies in the question whether the changed diagonal is a row.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.scheme-up-to
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: read
+  reason: Rows, diagonal and change.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The assumption holds for all $t$, so also for $t=t_0$.
+  title: The crossing

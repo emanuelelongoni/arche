@@ -1,0 +1,40 @@
+id: logic.self.false-true-everywhere.witness
+kind: witness
+cluster: logic-self
+status: draft
+title: A program that stops at no number
+gist: In some world of numbers the program v does stop, but at a time that is not one of our numbers.
+body: |-
+  *The example*
+
+  *Step 1.* Take the sentence $\nu(v)$ of [[logic.self.case-by-case]] for $T=\mathrm{PA}$. It is true in $\mathbb N$, and $\mathrm{PA}$ does not prove it. So no contradiction follows from $\mathrm{PA}$ together with $\neg\nu(v)$. By [[logic.truth.model-existence]] there is a structure $M$ in which all axioms of $\mathrm{PA}$ and $\neg\nu(v)$ are true.
+
+  *Step 2.* In $M$ there is an element $t$ with $C(\overline v,\overline v,t)\ne0$. For each $n\in\mathbb N$ $\mathrm{PA}$ proves $C(\overline v,\overline v,\overline n)=0$, so $t$ is not the value of a numeral in $M$. In this world the program $v$ stops, but at a time after all our times.
+
+  *What is true*
+
+  By the completeness theorem $\mathrm{PA}$ proves exactly the sentences that are true in all structures in which its axioms are true. So the theorem that every such truth has a proof, and the theorem that some truth about the numbers has none, do not contradict each other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.self.false-true-everywhere
+requires:
+- atom: logic.self.case-by-case
+  capability: apply
+  reason: A true sentence that arithmetic does not prove, although it proves each case.
+- atom: logic.truth.model-existence
+  capability: apply
+  reason: A set of sentences without a contradiction has a model.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Take the sentence $\nu(v)$ of [[logic.self.case-by-case]] for $T=\mathrm{PA}$.
+  title: A model
+- id: s2
+  output: In $M$ there is an element $t$ with $C(\overline v,\overline v,t)\ne0$.
+  title: The time

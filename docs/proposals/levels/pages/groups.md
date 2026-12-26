@@ -570,10 +570,8 @@ When a remainder separates none from some. A finite set on which a group acts is
    - *Needs* [Why is a subgroup of index two normal?](#index): A subgroup of index two is normal.
    - *Needs* [How do the cosets form a group?](#quotient-group): The chain of central steps is built by dividing by the centre.
    - *Needs* [When may an argument pass from the quotient to the group?](#quotient-group): A group that is cyclic modulo a central subgroup is abelian. This settles order $p^2$.
-   - *Leads to* [What do the two central series count?](#nilpotent): Divide by the centre and begin again. The group is climbed in central steps.
-   - *Leads to* [Can there be finite quaternions?](fields.md#finite-fields): In a finite ring with $1 \neq 0$ in which every element but $0$ has an inverse, the nonzero elements form a group. Its class equation, with an argument about divisors, proves that the multiplication is commutative.
    - *Leads to* [How many commutators can one nest before nothing is left?](#nilpotent): Divide by the centre and begin again. The group is climbed in central steps.
-   - *Leads to* [Why is a finite division ring commutative?](fields.md#finite-fields): In a finite ring with $1 \neq 0$ in which every element but $0$ has an inverse, the nonzero elements form a group. Its class equation, with an argument about divisors, proves that the multiplication is commutative.
+   - *Leads to* [Can there be finite quaternions?](fields.md#finite-fields): In a finite ring with $1 \neq 0$ in which every element but $0$ has an inverse, the nonzero elements form a group. Its class equation, with an argument about divisors, proves that the multiplication is commutative.
 4. **What do rings of beads know about prime numbers?** *(tangent)* **Exists:** `dev.grp.actions.lucas-congruence.rings-of-beads`. 4 atoms.
    - *Answer:* Fermat's congruence, Lucas's congruence and more. Turn a ring of $p$ beads, or the columns of an array with $p$ rows, and the arrangements that do not change are few and easily counted. For Lucas's congruence in full one leaves a few further places unturned.
    - *Opening:* Make all rings of five beads in three colours. Of the $243$ words, three have one colour only. The other $240$ fall into groups of five.

@@ -461,7 +461,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
    - *Needs* [Can infinitely many structures vote on what is true?](#compactness): A sentence is true in the result exactly if a winning set of voters calls it true.
    - *Needs* [What do all algebraically closed fields have in common?](fields.md#transcendence): An algebraically closed field of characteristic 0 with the size of the line is the field of the complex numbers.
    - *Needs* [Is there a field where nothing is missing?](fields.md#adjoin): Every field has an algebraic closure.
-   - *Needs* [Which contains which?](fields.md#finite-fields): Finitely many algebraic elements over the field with p elements lie in a finite field.
+   - *Needs* [Which finite field lies in which?](fields.md#finite-fields): Finitely many algebraic elements over the field with p elements lie in a finite field.
    - *Needs* [Has a square more points than its side?](#sizes): There are as many sequences of zeros and ones, and as many sequences of natural numbers, as real numbers.
    - *Needs* [How are two injections turned into a bijection?](#sizes): Two injective maps, one each way, give a bijection.
    - *Needs* [What fits into a list?](#sizes): The polynomials over a finite field can be listed.

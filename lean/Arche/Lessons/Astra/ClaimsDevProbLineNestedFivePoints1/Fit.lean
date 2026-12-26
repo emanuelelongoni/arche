@@ -21,7 +21,7 @@ private lemma normal {d : ℕ} (hd : d ≤ 4) {p : ℝ[X]} {r : ℝ} (hp : p.nat
     Best d p r := by
   refine ⟨hp,hr,fun q hq => ?_⟩
   have bound : (p-q).natDegree < d+1 :=
-    Nat.lt_succ_of_le (natDegree_sub_le.trans (max_le hp hq))
+    Nat.lt_succ_of_le ((natDegree_sub_le p q).trans (max_le hp hq))
   have ortho : ∑ i, (height i - p.eval (place i)) * (p-q).eval (place i) = 0 := by
     simp_rw [eval_eq_sum_range' bound, Finset.mul_sum]
     rw [Finset.sum_comm]
@@ -69,7 +69,8 @@ theorem certificate :
   case refine_9 => norm_num [quartic]
   all_goals
     apply normal (by decide)
-    · simp only [line, quadratic, cubic, quartic]; compute_degree!
+    · try simp only [line, quadratic, cubic, quartic]
+      compute_degree!
     · norm_num [error, Fin.sum_univ_succ, height, place, line, quadratic, cubic, quartic]
     · intro j hj
       rw [Finset.mem_range] at hj

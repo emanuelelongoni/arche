@@ -8,20 +8,22 @@ The order: first the pieces that no program can find, which the [plan](astra-bat
 
 ## The prompt
 
-It never changes. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
+It is the same for every session. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
 
-> Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`.
+> Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your worktree to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
 
-Paste it into as many as four sessions; each finds its own work. When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks.
+Three sessions are the best number on one machine: Lean's memory limits certificates to about six files at once, and each session finds its own work. When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks.
 
 ### What the reviewer does
 
 You are GPT-6.3 Astra. If you are another model, stop and say so. You write certificates and reviews. You change no atom, reading, page or tool, you merge nothing, and you do not ask the owner for decisions: what needs one goes into your report.
 
 1. Work in a fresh worktree of your own at `origin/main`: other sessions do the same beside you. Run the commands `tools/astra_work.py` below at its root.
-2. Run `python3 tools/astra_work.py next`. It claims a piece of work for you and prints it: a review, or proofs to certify. If it names notes of the writer, read what they say about your piece. They are hints, not proofs.
+2. Before each piece run `git fetch origin && git checkout --detach origin/main` in that worktree, and read this section again: it may have changed. Then run `python3 tools/astra_work.py next`. It claims a piece of work for you and prints it: a review, or proofs to certify. If it names notes of the writer, read what they say about your piece. They are hints, not proofs.
 3. Do the piece as described below, and hand it in.
 4. Go back to step 2 until it says that nothing is left. Do not stop after one piece, and do not wait for an answer.
+
+Use subagents where the parts of a piece do not depend on each other: one for each family of proofs, or one that tries to refute a text while you derive it. You answer for what they bring. Read their Lean statements against the atoms yourself, let only one of them write a given file, and run at most two Lean processes at a time in one session, because other sessions share the machine. Only you run `save`, `finish` and `post`.
 
 #### A review
 
@@ -36,7 +38,7 @@ The files are in the worktree `build/work`, which `next` prepares, Mathlib inclu
 
 1. State the claim as the atom states it, with every part, the same hypotheses and the same generality. For a proof follow the atom's own route: two proofs of one statement share the statement and not the argument. A step may use Mathlib; if Mathlib proves the whole statement, prove it by the atom's route all the same, unless the atom cites that result. For a witness or a solution only the claim counts, with all that its answer says.
 2. No `sorry`, no `native_decide`, no `axiom`. Define nothing so that a claim becomes easier or empty; try your definitions on a small case.
-3. Write only in the folder that `next` names: one file for each family, common definitions in `Shared.lean`, each file with the namespace of its path. Compile with `lake env lean <file>` in `build/work/lean`, one Lean process at a time.
+3. Write only in the folder that `next` names: one file for each family, common definitions in `Shared.lean`, each file with the namespace of its path. Compile with `lake env lean <file>` in `build/work/lean`.
 4. For each certificate add a line to `certificates.txt` in that folder: `atom id | lean/Arche/…/<File>.lean | Full.Declaration.Name | scope`. The scope says in plain words what is proved, and what of the atom it leaves out or does differently.
 5. After each certificate: `python3 tools/astra_work.py save <name> -m "<what is new>"`. It pushes your work, so that nothing is lost at a usage limit, and it keeps your claim. If it says that the piece is no longer yours, leave it and ask for the next.
 6. If a claim or a step is false or imprecise, do not bend the theorem. Leave the certificate out and report what is wrong, with a counterexample and a corrected sentence. If one proof resists after an honest effort, leave it and say how far you came.

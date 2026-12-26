@@ -1,38 +1,27 @@
-# "Right everywhere, wrong as a whole" (issue 1582): what Astra should certify and review
+# "Right everywhere, wrong as a whole" (issue 1582): hints for Astra
 
-State on 26 December 2026, 00:50 Rome. Base branch: `claude/inquiry-uniform-fibres`. Everything below was written by Opus 5.6.
+State on 26 December 2026, 01:20 Rome. Written by Opus 5.6. Nobody but Opus 5.6 has read these texts.
 
-## To certify in Lean
+## Without a certificate, merged into the base branch (PR 1717)
 
-Nothing for the ten readings below: all their drills and all 68 claims in their `mathematics.yaml` have certificates, and so have all proofs, solutions and witnesses of the clusters `grp-repairs`, `top-choices` and `nt-places`. Certificates for later readings are added here when the readings are written.
+- `dev.nt.quadratic.hasse-minkowski.one-new-prime` (3 drills, 5 claims). Hints: the Hilbert symbol `hilb` and its rules are in `lean/Arche/Lessons/QuadraticForms/Shared.lean`; Legendre's theorem, the product formula, the local theorem on four and five unknowns and the theorem of Hasse and Minkowski are certified beside it. For m2 write "both halves take t" as `hilb t t = 1` and `hilb (3t) (7t) = 1`. m4 follows at once from 3*3^2 + 5*20^2 = 2027. For m5 use the theorem, x^2 + y^2 + z^2 = 0 at odd primes, and remainders modulo 8.
+- `dev.nt.places.quartic.one-sign-too-many` (3 drills, 5 claims). Hints: m3 is the certificate of `nt.places.quartic.proof`, m4 is contained in that of `nt.places.selmer.proof`, m5 goes like that of `nt.padic.local-global-fails.proof` with reciprocity from Mathlib. m2 divides the primes by whether -1, 2 and 17 are squares, not by remainders modulo 8.
+- `dev.top.sheaves.partition.everybody-gives-way` (3 drills, 4 claims, PR 1723). Hints: m4 is the certificate of `top.sheaves.partition.proof` in degree one, applied to logarithms. m3 is a finite sum with integers w_k from Bezout for the numbers n_k^N.
+- `dev.top.sheaves.nerve.impossible-triangle` (2 drills, 3 claims, PR 1723). Hints: m1 and m2 are elementary; the certificates of `x.top.choices.impossible-figure.solution` and `top.choices.heights.proof` contain most of it. m3 is rank and nullity; the example is a finite computation.
+- `dev.grp.extensions.group-from-cocycle.one-equation-is-enough` (2 drills, 5 claims). Hints: m1, m2, m3 and the drill `cube-compared` are finite computations with at most nine elements. For m3 an equivalence keeps the cube of an element over 1. m4: the tenfold of (a, x) is (xk, 0). m5: f is fixed by f(t,t) = m with 2m = 0, and a change of representatives adds 0. The Lean file `lean/Arche/Lessons/GroupProofs/ExtensionsCohomology2/GroupFromCocycle.lean` holds the general construction.
 
-One statement is quoted without a certificate, and the page says so:
+## A claim that stands without a certificate, and the page says so
 
-| Where | Claim | Hint |
-|---|---|---|
-| `dev.nt.places.approximation.who-pays`, after the box "The p-adic numbers"; atom `nt.padic.numbers` | The classes of Cauchy sequences of fractions for the size at p, modulo sequences with limit 0, form a field; the size extends to it; every Cauchy sequence in it converges. | Mathlib: `Padic`, `padicNormE`, `CompleteSpace ℚ_[p]` (`Mathlib/NumberTheory/Padics/PadicNumbers.lean`) |
+- `dev.nt.places.approximation.who-pays` and the definition `nt.padic.numbers`: the classes of Cauchy sequences of fractions for the size at p form a field, the size extends to it, and every Cauchy sequence in it converges. Mathlib: `Padic`, `padicNormE`, `CompleteSpace` for the p-adic numbers.
 
-## To review independently (nobody but Opus 5.6 has read them)
+## Where a reviewer should look first
 
-Readings, `library/developments/<id>.md` with `library/drills/<id>.yaml`:
+Faults of earlier rounds stood in closing summaries, captions and margin notes: a missing "other than zero", "need not" said as "is not", one direction shown for an equivalence.
 
-1. `dev.comb.heights.loops.which-sign-is-wrong` (PR 1588)
-2. `dev.grp.sections.cocycle.square-roots` (PR 1599)
-3. `dev.top.sheaves.sheaf.near-each-point` (PR 1609)
-4. `dev.top.sheaves.exact.around-the-lamp` (PR 1611)
-5. `dev.top.choices.classes.paper-rings` (PR 1616)
-6. `dev.nt.places.approximation.who-pays`, `dev.nt.padic.hensel.what-will-last`, `dev.nt.quadratic.formulas.every-second-number` (PR 1655)
-7. `dev.nt.quadratic.product.never-alone`, `dev.nt.quadratic.ternary.down-and-up` (PR 1703)
-
-1 to 6 are in `main`, 7 only in the base branch.
-
-Where faults are most likely, from the earlier rounds: closing summaries, captions and margin notes. Look for a missing "other than zero", "need not" said as "is not", one direction shown for an equivalence, and the cases a square, a = b, p = 2, infinity.
-
-Sentences to test first:
-
-- `never-alone`: the reduction of the product formula to the pairs −1, −1; −1, 2; −1, p; 2, p; p, q. "Conversely the formula contains all three."
-- `down-and-up`: the passage from b to b' at places where a is a square; "The number |a| + |b| becomes smaller in each step, as long as the larger one is at least 2"; the paragraph on groups where a is a square at a place.
-- `every-second-number` and `square-roots`: the theorem about the group with two kinds of elements, and the sentence that says which map connects the two pages.
-- `around-the-lamp`, `paper-rings`: every sentence of the form "the same idea".
-
-Atoms of these inquiries: clusters `grp-repairs`, `top-choices`, `nt-places`. Designs: `docs/proposals/levels/designs/cocycle.yaml`, `sheaves.yaml`, `hasse.yaml`.
+- `dev.nt.quadratic.product.never-alone`: the reduction of the product formula to the pairs -1,-1; -1,2; -1,p; 2,p; p,q.
+- `dev.nt.quadratic.ternary.down-and-up`: the step from b to b' at places where a is a square; the paragraph on groups.
+- `dev.nt.quadratic.hasse-minkowski.one-new-prime`: what each place demands of t, above all at 2; the paragraph on five unknowns, which is only an idea; the problem on three squares.
+- `dev.nt.places.quartic.one-sign-too-many`: the case where -1 is a square and 2 is not; the note "Two likenesses".
+- `dev.nt.quadratic.formulas.every-second-number`, `dev.grp.sections.cocycle.square-roots`: the group with two kinds of elements, and the sentence that says which map connects the two pages.
+- `dev.grp.extensions.group-from-cocycle.one-equation-is-enough`: the paragraph that proves "Extensions are tables, up to the choice", the note on the group of classes, and the sentence on the strips of paper.
+- `dev.top.sheaves.exact.around-the-lamp`, `dev.top.choices.classes.paper-rings`, `dev.top.sheaves.sheaf.near-each-point`, `dev.comb.heights.loops.which-sign-is-wrong`: every sentence that says "the same idea".

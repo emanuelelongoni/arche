@@ -95,7 +95,7 @@
   "missing": ""
  },
  {
-  "mark": "T5",
+  "mark": "T6",
   "theorems": [
    "Arche.Developments.Treatises.Primes.share",
    "Arche.Developments.Treatises.Primes.line_characters"
@@ -141,10 +141,11 @@
   "theorems": [
    "Arche.Developments.Treatises.Primes2.promise",
    "Arche.Developments.Treatises.Primes3.ten_million",
-   "Arche.Developments.Treatises.Primes2.below"
+   "Arche.Developments.Treatises.Primes2.below",
+   "Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Count.jumps"
   ],
-  "says": "li(10^7) lies between 664918.3 and 664918.5, pi(10^7) is exactly 664579, and so pi(10^7) < li(10^7).",
-  "missing": "That pi(x) < li(x) for all x from 2 to ten million is certified only at ten million itself."
+  "says": "li(10^7) lies between 664918.3 and 664918.5, pi(10^7) is exactly 664579, and so pi(10^7) < li(10^7). To have pi(x) < li(x) for all real x from 2 to a bound it is enough to test the primes up to the bound.",
+  "missing": "The test at each prime up to ten million was done by machine and not in Lean."
  },
  {
   "mark": "small counts",
@@ -197,7 +198,7 @@
    "Arche.Developments.Treatises.Primes.not_zero"
   ],
   "says": "For the constant function the sum has no bound; every bracket is positive and the brackets add up to L(chi); for the other three functions the series converges and its real part is positive.",
-  "missing": "That L(chi) is also the product over the primes in their order, at s = 1. TauCeti has it, but needs about 1160 more files compiled."
+  "missing": "The product over the primes has its own note."
  },
  {
   "mark": "riemann",
@@ -205,6 +206,14 @@
    "Arche.Developments.Treatises.Primes2.riemann_hypothesis"
   ],
   "says": "The Riemann hypothesis holds if and only if there is a number C such that |π(x) − li(x)| is at most C√x log x for every x from 2 on.",
+  "missing": ""
+ },
+ {
+  "mark": "T5",
+  "theorems": [
+   "Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Primes.ordered_product"
+  ],
+  "says": "For each of the three, and for every such function that is not constant, the product over the primes up to B tends to the value of the sum as B grows.",
   "missing": ""
  }
 ]

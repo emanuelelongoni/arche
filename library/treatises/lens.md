@@ -36,9 +36,9 @@ We call $m$ the *slope* of $f$ at $a$, and write $f'(a)$. *It is not a quotient 
 $$T(x)=s(x)+\frac{s(2x)}2+\frac{s(4x)}4+\dots$$
 It has no gap, for what comes after the $n$-th term is never more than $2^{-n}$. Go nearer, and there are always new tents.
 
-*$T$ has a slope at no point.*
+*$T$ has a slope at no point.* {takagi}
 
-*Proof.* If a curve has the slope $m$ at $a$, then chords over smaller and smaller intervals that contain $a$ have slopes that tend to $m$. For let $u\le a\le v$ and $u<v$. The chord over $[u,v]$ has the slope $m$, up to an error of at most
+*Proof.* If a curve has the slope $m$ at $a$, then chords over smaller and smaller intervals that contain $a$ have slopes that tend to $m$. {chords} For let $u\le a\le v$ and $u<v$. The chord over $[u,v]$ has the slope $m$, up to an error of at most
 $$\frac{|r(v-a)|+|r(u-a)|}{v-u},$$
 and the two numbers $v-a$ and $a-u$ together make $v-u$. So if $|r(h)|\le\varepsilon|h|$ over the interval, the error is at most $\varepsilon$.
 
@@ -67,7 +67,7 @@ Suppose that a car never drives faster than $100$. Then after two hours it is at
 
 Slopes have a sign here: where the curve falls, the slope is negative.
 
-*If $f$ has a slope at each point of $[u,v]$, and the chord over $[u,v]$ has the slope $s$, then somewhere the slope of $f$ is at least $s$, and somewhere it is at most $s$.*
+*If $f$ has a slope at each point of $[u,v]$, and the chord over $[u,v]$ has the slope $s$, then somewhere the slope of $f$ is at least $s$, and somewhere it is at most $s$.* {steep}
 
 [[#halve]]*Proof.* Cut the interval into halves. The slope of the chord is the mean of the slopes of the two half chords. So one of them has a slope at least as large as the whole.
 
@@ -79,7 +79,7 @@ Take that half and halve it again, and go on. The intervals have one point $a$ i
 
 What comes over this bridge at once:
 
-*A function whose slope is $0$ everywhere on an interval is constant there.* For each chord has the slope $0$.
+*A function whose slope is $0$ everywhere on an interval is constant there.* {still} For each chord has the slope $0$.
 
 *Two functions with the same slopes everywhere on an interval differ there by a constant.* For their difference has the slope $0$.
 
@@ -88,7 +88,7 @@ $$\frac{F(x+h)-F(x)}h$$
 lies between the least and the greatest value of $f$ over the step, and both tend to $f(x)$. So
 $$F'(x)=f(x) .$$
 *The slope of the area is the height.* If somebody has any function $G$ with the slopes $f$, it differs from $F$ by a constant, and so the area from $u$ to $v$ is
-$$G(v)-G(u) .$$
+$$G(v)-G(u) .$$ {area}
 To measure a whole area it is enough to know two values of a function. The slopes of $\frac{x^3}3$ are $x^2$. So the area under the parabola from $0$ to $1$ is $\frac13$.
 
 ## Pretend
@@ -102,7 +102,7 @@ $$x-\frac{x^2-2}{2x}=\frac12\left(x+\frac2x\right).$$
 [[step|Once more]] [[again|From 1]]
 
 From $1$ one gets $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$. *The number of correct digits doubles at each step*, roughly. Why so fast? Calculate how far the new number is from $\sqrt2$:
-$$\frac12\left(x+\frac2x\right)-\sqrt2=\frac{(x-\sqrt2)^2}{2x} .$$
+$$\frac12\left(x+\frac2x\right)-\sqrt2=\frac{(x-\sqrt2)^2}{2x} .$$ {newton}
 If the error was a thousandth, it is less than a millionth now. The lens says why. Seen from near, a curve and its line differ by something that is small even against the step. We shall see now how small.
 
 ## When the line is gone
@@ -114,7 +114,7 @@ If a curve has a slope at the top of a hill, the line there is level, and the le
 
 *Let $f$ have a slope at each point near $a$, and let $f'$ have the slope $c$ at $a$. Then*
 $$f(a+h)=f(a)+f'(a)\,h+\tfrac c2h^2+r(h),$$
-*and $\frac{r(h)}{h^2}$ tends to $0$.*
+*and $\frac{r(h)}{h^2}$ tends to $0$.* {second}
 
 *Proof.* The remainder $r$ is a function of $h$, and $r(0)=0$. Its slope at $h$ is $f'(a+h)-f'(a)-ch$. That $f'$ has the slope $c$ at $a$ says just this: for each $\varepsilon>0$ we have $|r'(h)|\le\varepsilon|h|$ as soon as $h$ is small enough. Now go over the bridge. Between $0$ and $h$ no slope of $r$ is larger than $\varepsilon|h|$ in size. We use this for $r$ and for $-r$ and get $|r(h)|\le\varepsilon|h|\cdot|h|$.
 
@@ -131,7 +131,7 @@ Let $f$ be a positive function with a top of height $1$ at the place $a$, and le
 
 But follow it with a lens that enlarges $\sqrt n$ times across. In the lens the needle stands still, and it has a shape. For each $x$
 
-$$f\left(a+\tfrac x{\sqrt n}\right)^n\;\to\;e^{-\frac c2x^2}.$$
+$$f\left(a+\tfrac x{\sqrt n}\right)^n\;\to\;e^{-\frac c2x^2}.$$ {bell}
 
 *Proof.* At the top there is a parabola, $f(a+h)=1-\frac c2h^2+r(h)$. The logarithm has the slope $1$ at $1$, so $\log f(a+h)=-\frac c2h^2+\varrho(h)$, and $\varrho(h)$ is small against $h^2$. Put $h=\frac x{\sqrt n}$ and multiply by $n$. The first term becomes $-\frac c2x^2$, whatever $n$ is, and the second tends to $0$.
 
@@ -140,7 +140,7 @@ $$f\left(a+\tfrac x{\sqrt n}\right)^n\;\to\;e^{-\frac c2x^2}.$$
 One of them is hidden in $n!$, for this is the area under $t^ne^{-t}$ from $0$ on. (The slope of $t^ne^{-t}$ is $nt^{n-1}e^{-t}-t^ne^{-t}$, and for $n\ge1$ this function is $0$ at the beginning and tends to $0$ far away. So the area for $n$ is $n$ times the area for $n-1$, and for $0$ it is $1$.) The top is at $t=n$. Measure across in units of $n$, so $t=ns$. Then the function is $\left(\frac ne\right)^n$ times the $n$-th power of $s\,e^{1-s}$, a hill with the top at $1$ and with $c=1$. In the lens, $t=n+\sqrt n\,x$, so
 $$n!=\sqrt n\left(\frac ne\right)^n\cdot A_n,$$
 where $A_n$ is the area under the curve in the lens. This curve tends to $e^{-x^2/2}$ at each $x$. {T0: The areas tend to the area under the bell too. For that it is not enough that the curves do. But all of them lie below one curve with a finite area, $e^{-x^2/2}$ on the left of $0$ and $e^{-x^2/(2+2x)}$ on the right, and that is enough.} {T0: [The area under the bell](R:dev.ana.integral.gaussian.under-the-bell) $e^{-x^2/2}$ is $\sqrt{2\pi}$.} So
-$$n!\approx\sqrt{2\pi n}\left(\frac ne\right)^n .$$
+$$n!\approx\sqrt{2\pi n}\left(\frac ne\right)^n .$$ {stirling}
 For $n=10$ this gives $3598696$, and $10!$ is $3628800$. There is [another way to it](R:dev.ana.series.stirling.pack-of-cards), with a pack of cards.
 
 ## In the plane
@@ -167,7 +167,7 @@ A lens for lines, a lens for parabolas, and one may go on, to $M^3$, to $M^4$ an
 
 [[#flat]]Here is $e^{-1/x^2}$, with the value $0$ at $x=0$. Stand at $0$. The lens shows a level line. Enlarge the height $M^2$ times, $M^5$ times, $M^{100}$ times: it comes as close as you like to a level line, if only $M$ is large. For at the place $x\ne0$ in the lens one sees
 $$M^k\,e^{-M^2/x^2},$$
-and an exponential beats every power. It does so for all $x$ in the lens at once, for the value is largest at the edge. *Every lens at $0$ says that there is nothing. And yet the function is $0$ nowhere else.*
+and an exponential beats every power. It does so for all $x$ in the lens at once, for the value is largest at the edge. {flat} *Every lens at $0$ says that there is nothing. And yet the function is $0$ nowhere else.*
 
 So one point is not enough, however closely one looks. What one sees from near, where there is something to see, is a small and simple thing, a number, a parabola, a table. To know the whole on an interval, the slopes at all its points and one height are enough, and it is the halving that leads from one point to the next. The lens makes things easy, and the line without gaps makes them add up.
 

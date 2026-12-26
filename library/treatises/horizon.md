@@ -30,7 +30,7 @@ If two lines on the floor are parallel, the two planes from the eye through them
 
 [[#frame]]Why do four corners decide everything? A picture of a picture is given by an invertible matrix, which takes lines through zero to lines through zero. Multiples of a matrix do the same, if the factor is not zero.
 
-*Let four points be given, no three on one line, and four others of the same kind. Then exactly one matrix, up to a factor, takes the first to the first, the second to the second, and so on.*
+*Let four points be given, no three on one line, and four others of the same kind. Then exactly one matrix, up to a factor, takes the first to the first, the second to the second, and so on.* {frame}
 
 *Proof.* Choose vectors $v_1,v_2,v_3,v_4$ on the four lines through zero. The first three form a basis, so $v_4=c_1v_1+c_2v_2+c_3v_3$. No $c_i$ is zero, for otherwise three of the points would lie on one line. So we may take $c_iv_i$ in the place of $v_i$, and then
 $$v_4=v_1+v_2+v_3 .$$
@@ -52,7 +52,7 @@ $$R=\frac{AC\cdot BD}{BC\cdot AD}.$$
 $$AC=\frac{EA\cdot EC}{h}\,\sin(AEC),$$
 and likewise for the other three. In $R$ all factors $EA$, $EB$, $EC$, $ED$ and $h$ cancel, and there remains
 $$R=\frac{\sin(AEC)\,\sin(BED)}{\sin(BEC)\,\sin(AED)}.$$
-This depends only on the four rays. If all four points have a picture, the points on the street and the points on the glass lie on the same rays, so $R$ is the same for both.
+This depends only on the four rays. If all four points have a picture, it does not matter where on their rays they are. The points on the street and the points on the glass lie on the same rays, so $R$ is the same for both. {cross}
 
 On the street, let the lamps stand at $0$, $1$, $2$ and, beyond the third, at $x$. Then $R=\frac{2(x-1)}{x}$. If the fourth is in its place, $x=3$, this is $\frac43$. So in *every* picture of four lamps at equal distances one measures $\frac43$, from wherever it was taken. And if one measures $R$ in a photograph, one knows $x=\frac2{2-R}$, though nobody knows where the camera was. The farther away the fourth lamp is, the nearer is $R$ to $2$, and $2$ belongs to the horizon itself. [A car on a road](R:dev.geo.infinity.cross-ratio.the-car) can be found like this.
 
@@ -73,7 +73,7 @@ Let the two triangles lie in one plane, and let $A,A'$ and $B,B'$ and $C,C'$ lie
 
 Take a point $S$ outside the plane, and on the line $OS$ a point $S'$ that is neither $O$ nor $S$. The lines $AS$ and $A'S'$ lie in the plane through $OA$ and $OS$, so they meet, in a point $A''$. It is not in the old plane, for $AS$ meets that plane only in $A$, and $A'S'$ only in $A'$. In the same way one gets $B''$ and $C''$. Seen from $S$, these three points cover $A$, $B$ and $C$, so they do not lie on one line. They span a new plane, and it cuts the old one in a line $m$.
 
-Now $AB$ and $A''B''$ lie in a plane through $S$. So they meet, and they can do so only on $m$. The same is true of $A'B'$ and $A''B''$, with $S'$. But $A''B''$ meets $m$ in only one point. So $AB$ and $A'B'$ meet there.
+Now $AB$ and $A''B''$ lie in a plane through $S$. So they meet, and they can do so only on $m$. The same is true of $A'B'$ and $A''B''$, with $S'$. But $A''B''$ meets $m$ in only one point. So $AB$ and $A'B'$ meet there. {desargues}
 
 This is the theorem of Girard Desargues, who was an engineer and architect, from the seventeenth century. The third dimension is not only a convenience. There are planes made of points and lines in which the theorem is false, for instance [one with a sheet of glass in it](R:dev.geo.projective.moulton.half-of-glass). Such a plane is no plane of a space in which points, lines and planes meet as they do here.
 
@@ -105,7 +105,7 @@ Take six different points of the circle, in any order, and join each with the ne
 
 [[stand|Stand elsewhere]] [[mix|Other points]]
 
-[[#pascal]]*The first side meets the fourth, the second the fifth, and the third the sixth. These three points lie on one line.* Blaise Pascal found this when he was sixteen.
+[[#pascal]]*The first side meets the fourth, the second the fifth, and the third the sixth. These three points lie on one line.* {pascal} Blaise Pascal found this when he was sixteen.
 
 *Proof.* Let $l_1=0,\dots,l_6=0$ be the equations of the sides. We compare the products
 $$l_1l_3l_5\qquad\text{and}\qquad l_2l_4l_6 .$$
@@ -128,7 +128,7 @@ A line of the projective plane has an equation $ax+by+cz=0$. It is given by thre
 $$ax+by+cz=0 .$$
 This does not change if the two triples change places.
 
-[[#dual]]*Drag the three points.* To each belongs the line of its colour, the one with the same numbers (here with a sign, so that $[a:b:-1]$ is the line $ax+by=1$). *When the points lie on one line, the three lines go through one point.*
+[[#dual]]*Drag the three points.* To each belongs the line of its colour, the one with the same numbers (here with a sign, so that $[a:b:-1]$ is the line $ax+by=1$). *When the points lie on one line, the three lines go through one point.* {dual}
 
 [[collinear|Put them on one line]]
 

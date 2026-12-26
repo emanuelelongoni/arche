@@ -84,7 +84,7 @@ The last digits $1,3,7,9$ form a group under multiplication, so they have waves 
 
 $$L(\chi)=\sum_n\frac{\chi(n)}{n}=\prod_p\frac1{1-\frac{\chi(p)}{p}} ,$$
 
-where numbers with other last digits count as $0$, and the primes are taken in their order. {T0:For the three that are not constant, the sum and the product have a value only because of that order. That they are equal is not proved here.} For the constant $\chi$ it is infinite, and this feeds all four roads alike. A road could only run dry if some other $L(\chi)$ were $0$. For take logarithms, as at the beginning. If $L(\chi)$ is not $0$, the sum of $\frac{\chi(p)}p$ stays bounded. Combine the four sums, and on each road the sum of $\frac1p$ has no bound. For the one above,
+where numbers with other last digits count as $0$, and the primes are taken in their order. {T:For the three that are not constant, the sum and the product have a value only because of that order. That they are equal is not proved here.} For the constant $\chi$ it is infinite, and this feeds all four roads alike. A road could only run dry if some other $L(\chi)$ were $0$. For take logarithms, as at the beginning. If $L(\chi)$ is not $0$, the sum of $\frac{\chi(p)}p$ stays bounded. Combine the four sums, and on each road the sum of $\frac1p$ has no bound. For the one above,
 
 $$\begin{aligned}L(\chi)=&\ \Bigl(1-\tfrac13-\tfrac17+\tfrac19\Bigr)\\&+\Bigl(\tfrac1{11}-\tfrac1{13}-\tfrac1{17}+\tfrac1{19}\Bigr)+\cdots ,\end{aligned}$$
 

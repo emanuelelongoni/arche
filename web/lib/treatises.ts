@@ -37,7 +37,7 @@ export interface Treatise {
 const DIR = path.join(ROOT, "library/treatises");
 const SUBJECTS = path.join(ROOT, "library/subjects");
 const ARCS = path.join(ROOT, "library/arcs");
-const NAMESPACE = "Arche.Developments.Treatises.";
+const NAMESPACE = /^Arche\.(Developments\.Treatises|Lessons\.Astra\.\w+)\./;
 const marked = new Marked({ gfm: true });
 export const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
 

@@ -33,7 +33,7 @@ In this page a sentence may speak of the points and of their order. It may use "
 
 Now two worlds, as at the beginning. You choose in either of them, and the page answers in the other.
 
-*If the page can hold $n$ rounds, however you play, then every sentence of depth at most $n$ is true in both worlds or false in both.*
+*If the page can hold $n$ rounds, however you play, then every sentence of depth at most $n$ is true in both worlds or false in both.* {depth}
 
 *Proof.* We show a little more. Suppose that some points $a_1,\dots,a_k$ have been chosen in the one world and $b_1,\dots,b_k$ in the other, and that the page can hold $n$ more rounds. Then the two worlds agree on everything of depth at most $n$ that one can say about the chosen points.
 
@@ -50,7 +50,7 @@ How should one play? As at the beginning, you against the page.
 
 [[five|5 and 6]] [[seven|7 and 8]] [[long|7 and 20]] [[fourth|One more round]]
 
-[[#rows]]*Two finite rows with at least $2^n-1$ points each cannot be told apart in $n$ rounds.*
+[[#rows]]*Two finite rows with at least $2^n-1$ points each cannot be told apart in $n$ rounds.* {rows}
 
 *Proof.* Think of a wall at both ends of each row. Between two neighbours among the chosen points and the walls there is a gap, and we measure it in steps. The page takes care of this: when $r$ rounds are left, corresponding gaps are *equal, or both at least $2^r$*.
 
@@ -66,7 +66,7 @@ Suppose that $r$ rounds are left, and that two corresponding gaps have $g$ and $
 
 So with $n$ moves one can count up to $2^n-2$, and after that all finite rows look alike.
 
-**No sentence says "the number of points is even".** For it would have some depth $n$. The rows with $2^n-1$ and with $2^n$ points agree on it, and one of the two numbers is odd.
+**No sentence says "the number of points is even".** {parity} For it would have some depth $n$. The rows with $2^n-1$ and with $2^n$ points agree on it, and one of the two numbers is odd.
 
 ## Worlds without end
 @ Can a sentence see that a point is missing?
@@ -77,11 +77,11 @@ Above there are all numbers of a line, and below only the fractions. There are f
 
 [[clear|Clear the lines]]
 
-So the page can hold any number of rounds. **All sentences about the order that are true for the line are true for the fractions.** So no sentence about the order of the points says that the line has no gaps. One can say it if one may speak of sets of points: every set that has a point, and a bound to the right, has a least such bound. [There are other ways to say it](R:dev.ana.line.equivalent-forms.six-promises) if one can also calculate with the points.
+So the page can hold any number of rounds. **All sentences about the order that are true for the line are true for the fractions.** {line} So no sentence about the order of the points says that the line has no gaps. One can say it if one may speak of sets of points: every set that has a point, and a bound to the right, has a least such bound. [There are other ways to say it](R:dev.ana.line.equivalent-forms.six-promises) if one can also calculate with the points.
 
 [[#beyond]]And here is a stranger world. Above are the numbers $0,1,2,\dots$. Below are the same, and after all of them comes a copy of all the integers $\dots,-2,-1,0,1,2,\dots$ in their usual order. Each new point is larger than every number of the first part.
 
-Play. The rule for rows helps the page here as well. A gap may now have infinitely many points, and then it counts as larger than each $2^r$. Only equal *finite* gaps are copied. The rest is as before, for it needs only this: from a chosen point one can take any finite number of steps to the right, and in an infinite gap also from its right end to the left, if this is a chosen point. The wall on the right is infinitely far away in both worlds, so the page never has to count from there. So no sentence about the order sees that there is something behind the numbers.
+Play. The rule for rows helps the page here as well. A gap may now have infinitely many points, and then it counts as larger than each $2^r$. Only equal *finite* gaps are copied. The rest is as before, for it needs only this: from a chosen point one can take any finite number of steps to the right, and in an infinite gap also from its right end to the left, if this is a chosen point. The wall on the right is infinitely far away in both worlds, so the page never has to count from there. So no sentence about the order sees that there is something behind the numbers. {beyond}
 
 {T0: Even if the sentences may use addition and multiplication, there is a world of this kind, though not the one drawn here. Every sentence that is true for the numbers is true in it, and it has a number $c$ that is larger than $0$, than $1$, than $2$ and so on. This follows from the compactness theorem: if each finite part of a list of sentences is true in some world, the whole list is true in one. The list has all true sentences about the numbers, and $c>0$, $c>1$, $c>2$ and so on. A finite part of it is true for the ordinary numbers, if one takes $c$ large enough.}
 
@@ -102,7 +102,7 @@ Now let two worlds be given in which all choices of fewer than $n$ wishes can be
 
 *So all these worlds, of whatever size, agree on every sentence of depth at most $n$.* And as $N$ grows, almost every world is one of them: add the bound above for $m=0,1,\dots,n-1$, and the sum of these $n$ terms still tends to $0$. Therefore:
 
-**For each sentence, the share of all ways to join $N$ given points in which it is true tends to $0$ or to $1$.**
+**For each sentence, the share of all ways to join $N$ given points in which it is true tends to $0$ or to $1$.** {chance}
 
 There is nothing in between. That some three points are joined to one another is true almost always, and that some point is joined to no other, almost never. And "the number of points is even" is true for every second $N$ always and for the others never. So here too no sentence says it.
 
@@ -117,7 +117,7 @@ Not at all. A single world with finitely many points can be described completely
 
 [[three|Three rounds]] [[four|Four rounds]]
 
-And whoever wins has said something. *If you can win in $n$ rounds, some sentence of depth at most $n$ is true in one of the two worlds and false in the other.* So the game and the sentences see exactly the same.
+And whoever wins has said something. *If you can win in $n$ rounds, some sentence of depth at most $n$ is true in one of the two worlds and false in the other.* {converse} So the game and the sentences see exactly the same.
 
 *Proof.* Take a world in which $k$ points are chosen. We write down a statement about them that holds in another world, for $k$ points there, exactly if the page can hold $n$ rounds between the two. For $n=0$ it says which of the points are the same and how each pair stands. For $n$ rounds it says two things. For each point $x$ of our world, there is a point for which the statement for $n-1$ rounds holds that we wrote down for the chosen points together with $x$. And every point fulfils one of these statements. The first part answers your moves in our world, and the second your moves in the other.
 

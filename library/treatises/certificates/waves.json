@@ -18,9 +18,10 @@
  {
   "mark": "pluck",
   "theorems": [
-   "Arche.Developments.Treatises.Waves.pluck"
+   "Arche.Developments.Treatises.Waves.pluck",
+   "Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Waves.pluck_motion"
   ],
-  "says": "For 0 < a < 1 and n ≥ 1 the shape made of two straight pieces with height h at a has c_n = 2h/(π²a(1-a)) · sin(nπa)/n²; for a = 1/5 the fifth share is 0; the shares have a finite sum, and the sums of waves converge uniformly to the shape.",
+  "says": "For 0 < a < 1 and n ≥ 1 the shape made of two straight pieces with height h at a has c_n = 2h/(π²a(1-a)) · sin(nπa)/n²; for a = 1/5 the fifth share is 0; the shares have a finite sum, and the sums of waves converge uniformly to the shape. With these shares the infinite sum of the moving waves is, at every time, the mean of two copies of the plucked shape, continued as an odd function, that travel in opposite directions.",
   "missing": ""
  },
  {
@@ -38,7 +39,7 @@
    "Arche.Developments.Treatises.Waves.gibbs_general"
   ],
   "says": "For the shape 1, continued as an odd function (so it jumps from -1 to 1), the sum of N waves at u/(Nπ) tends to (2/π)∫_0^u sin t/t dt for every real u; this limit is strictly largest at u = π; its value there lies between 1.1789 and 1.1790; each sum with N ≥ 1 is highest on [0,1] at 1/(2M), M the number of odd waves up to N; for large N it rises above 1 by between 0.0894 and 0.0896 of the jump; and at any fixed distance from the ends the sums converge uniformly to 1. The scaled limit for u ≥ 0 also holds for every continuous f on [0,1] with f(0) = 1 for which the shares of f - 1 have a finite sum.",
-  "missing": "A jump at an inner place of the string, and general functions with a jump, are not covered."
+  "missing": "A jump at an inner place has its own note."
  },
  {
   "mark": "fejer",
@@ -66,13 +67,13 @@
   "missing": "That leaving out the mirror image below 0 describes the sounds drawn is not covered."
  },
  {
-  "mark": "T1",
+  "mark": "T2",
   "theorems": [],
   "says": "Not certified here. TauCeti has the theorem (TauCeti.Green.green_ac_jordan in TauCeti.Analysis.Green.Jordan), but it needs 897 modules to be compiled.",
   "missing": "Green's theorem for a curve without crossings."
  },
  {
-  "mark": "T2",
+  "mark": "T3",
   "theorems": [
    "Arche.Developments.Treatises.Waves.plancherel"
   ],
@@ -80,7 +81,7 @@
   "missing": ""
  },
  {
-  "mark": "T3",
+  "mark": "T4",
   "theorems": [],
   "says": "Physics, left out.",
   "missing": "The physical reading of f and its transform."
@@ -100,5 +101,13 @@
   ],
   "says": "A shift by a multiplies x -> e^{2πixξ} by one number of absolute value 1.",
   "missing": ""
+ },
+ {
+  "mark": "T1",
+  "theorems": [
+   "Arche.Lessons.Astra.TreatisesLoopsWavesPrimes.Waves.interior_gibbs"
+  ],
+  "says": "Certified in part: for two pieces with continuous second derivatives that meet at a jump, the sum of N waves at the distance 2/(2N + 1) to the right of it tends to the value on the right, passed by the same share of the jump as at the end. That the sum is highest there is not certified.",
+  "missing": "That this place is the highest near the jump."
  }
 ]

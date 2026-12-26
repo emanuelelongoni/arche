@@ -34,7 +34,7 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 `<name>.md`. The front matter holds `title`, `question`, `subject`, `treatise` (its id in the plan of levels) and `needs`, what a reader must know. In the text:
 
 - `## ` opens a section, and `@ ` below it is its question.
-- `{key}` stands after a claim that Lean has checked. `certificates/<name>.json` has under this mark the theorems, what they say and what they leave out. The proofs are in `lean/Arche/Developments/Treatises/`.
+- `{key}` stands after a claim that Lean has checked. `certificates/<name>.json` has under this mark the theorems, what they say and what they leave out. The proofs are in `lean/Arche/Developments/Treatises/`, and those of GPT-6.3 Astra in `lean/Arche/Lessons/Astra/`.
 - `{T:…}` is a note on trust with an entry `T1`, `T2`, … in the certificates, in the order of the text. `{T0:…}` is one without.
 - `[…](R:id)` links a reading.
 - `[[#name]]` is a place that the scene follows, and `[[name|Label]]` a button of the scene.

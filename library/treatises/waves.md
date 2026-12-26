@@ -43,7 +43,7 @@ Where the shape jumps, they do not. Look at the lower line. Beside the jump the 
 
 $$\frac2\pi\int_0^{u}\frac{\sin t}{t}\,dt ,$$
 
-whose highest point is at $u=\pi$. Its value there is $1.179$, where it ought to be $1$. So the sum rises too high by about nine hundredths of the jump, for ever. {gibbs} {T0:The same happens at a jump inside, if the shape is smooth on both sides of it.} Only the place where it does so moves closer to the edge.
+whose highest point is at $u=\pi$. Its value there is $1.179$, where it ought to be $1$. So the sum rises too high by about nine hundredths of the jump, for ever. {gibbs} {T:The same happens at a jump inside, if the shape is smooth on both sides of it.} Only the place where it does so moves closer to the edge.
 
 There is a cure. Do not take the last sum, but the average of the first $N$ sums, and count the empty sum, which is $0$, as the first. [[#cure]]This replaces each value of $f$ by an average of its neighbours, if $f$ is continued beyond the ends as an odd function. The neighbour at the distance $t$ has the weight
 

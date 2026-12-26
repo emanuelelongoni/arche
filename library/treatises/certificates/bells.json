@@ -2,10 +2,11 @@
  {
   "mark": "walk",
   "theorems": [
-   "Arche.Developments.Treatises.Bells.walk"
+   "Arche.Developments.Treatises.Bells.walk",
+   "Arche.Lessons.Astra.TreatisesNew.Weaving.step"
   ],
-  "says": "For every n ≥ 2 there is a sequence of rows w 0, ..., w (n!) in which every step exchanges two neighbours, w (n!) = w 0, and every permutation of n places is w k for exactly one k < n!.",
-  "missing": "For n = 2 the walk goes over and back by the same exchange. The Lean statement gives existence; the weaving of the proof is used inside it but is not stated separately."
+  "says": "For every n ≥ 2 there is a sequence of rows w 0, ..., w (n!) in which every step exchanges two neighbours, w (n!) = w 0, and every permutation of n places is w k for exactly one k < n!. And the step of the proof: on n bells, n at least 2, weaving the new bell into any closed round of all orders gives a closed round of all orders on n + 1 bells.",
+  "missing": "For n = 2 the walk goes over and back by the same exchange."
  },
  {
   "mark": "parity",
@@ -132,10 +133,11 @@
   "mark": "holt",
   "theorems": [
    "Arche.Developments.Treatises.Bells3.holt",
-   "Arche.Developments.Treatises.Bells3.singles"
+   "Arche.Developments.Treatises.Bells3.singles",
+   "Arche.Lessons.Astra.TreatisesNew.Peal.lastRows"
   ],
-  "says": "The written-out list of 360 calls (PEAL in web/scenes/bells.js), begun in rounds, gives 5040 rows, pairwise different, among them every row of seven bells, and arrives at rounds. Its singles are exactly the calls 357 and 360.",
-  "missing": "That John Holt's own peal had these properties is history and not covered. That the last three leads are the three bobs of the small circle run backwards is not stated in Lean for this peal, and was checked by running the scene's own list; that a bob lead backwards is a bob lead is Bells3.bob_backwards."
+  "says": "The written-out list of 360 calls (PEAL in web/scenes/bells.js), begun in rounds, gives 5040 rows, pairwise different, among them every row of seven bells, and arrives at rounds. Its singles are exactly the calls 357 and 360. The last 42 rows of the peal are the 42 rows of the small circle, as a set.",
+  "missing": "That John Holt's own peal had these properties is history and not covered. That the last 42 rows come in the opposite order is not stated in Lean and was checked by running the scene's own list; that a bob lead backwards is a bob lead is Bells3.bob_backwards."
  },
  {
   "mark": "two",

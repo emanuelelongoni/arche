@@ -33,7 +33,7 @@ No larger number does. If $t$ divides both sides, it divides what is left after 
 And there is a second gain. What is left is always one length minus some times another. So each length on the way is a combination of the two sides:
 $$\begin{aligned}147&=1071-2\cdot462,\\21&=462-3\cdot147=7\cdot462-3\cdot1071 .\end{aligned}$$
 So whatever the whole numbers $a,b\geq1$ are, there are whole numbers $x,y$, perhaps negative, with
-$$ax+by=\gcd(a,b).$$
+$$ax+by=\gcd(a,b).$$ {gcd}
 That is all we need for the next question.
 
 ## The same blocks
@@ -53,7 +53,7 @@ How do we know that nothing is missing in ours? Because we can cut squares.
 $$p\,(xb)+(ab)\,y=b .$$
 Both terms on the left are multiples of $p$, and so $b$ is one.
 
-In the small world $9$ divides $21\cdot21$ and does not divide $21$. In ours, let a number be written as a product of primes in two ways. The first prime of one side divides the other side, so it divides one of the primes there, and so it is that prime. Cancel both and go on. In the end nothing is left on either side. **There is only one way**, up to the order.
+In the small world $9$ divides $21\cdot21$ and does not divide $21$. In ours, let a number be written as a product of primes in two ways. The first prime of one side divides the other side, so it divides one of the primes there, and so it is that prime. Cancel both and go on. In the end nothing is left on either side. **There is only one way**, up to the order. {one}
 
 ## A name for a shape
 @ What if it never ends?
@@ -80,7 +80,7 @@ A rectangle of $\pi$ by $1$. There are $3$ squares, and a strip remains. It hold
 [[#seven]]This strip would hold $15$ squares, so it is very narrow beside the last ones. Throw it away. What is left is a finite cutting with the name $3,7$, and
 $$3+\frac17=\frac{22}7 .$$
 
-[[#thousand]]Or go on: $15$ squares, then $1$. And now what remains is so narrow that it holds $292$. In the picture it is the line at the edge of the square. Throw it away, and the name is $3,7,15,1$. This is $\frac{355}{113}$, and it differs from $\pi$ by less than $0.0000003$.
+[[#thousand]]Or go on: $15$ squares, then $1$. And now what remains is so narrow that it holds $292$. In the picture it is the line at the edge of the square. Throw it away, and the name is $3,7,15,1$. This is $\frac{355}{113}$, and it differs from $\pi$ by less than $0.0000003$. {pi}
 
 *The rule is: stop just before a large digit.* How much it helps can be said exactly. To put $a$ squares beside a rectangle with the sides $u,v$ makes $u,v$ into $au+v,\,u$. This is what the table
 $$\begin{pmatrix}a&1\\1&0\end{pmatrix}$$
@@ -89,7 +89,7 @@ $$\begin{pmatrix}3&1\\1&0\end{pmatrix}\begin{pmatrix}7&1\\1&0\end{pmatrix}=\begi
 In the first column stands the fraction, and in the second the one with a digit less. Write $p,q$ and $p',q'$ for the two columns. Each factor has the determinant $-1$, and so
 $$pq'-p'q=\pm1 .$$
 Let $x$ be the exact ratio of the strip that remains. With nothing thrown away, the number is $\alpha=\frac{xp+p'}{xq+q'}$, and so
-$$\left|\alpha-\frac pq\right|=\frac{|p'q-pq'|}{q\,(xq+q')}\le\frac1{x\,q^2}.$$
+$$\left|\alpha-\frac pq\right|=\frac{|p'q-pq'|}{q\,(xq+q')}\le\frac1{x\,q^2}.$$ {error}
 And $x$ is at least the next digit. For $\frac{355}{113}$ it is more than $292$. An arbitrary denominator $q$ promises an error of no more than $\frac1{2q}$, and here it is less than $\frac1{292\,q^2}$.
 
 Why there is a $292$ in the name of $\pi$, nobody knows.
@@ -106,11 +106,11 @@ $$3^2+2^2=13 .$$
 
 [[prime|Another prime]]
 
-It always works. *Let $p>2$ be a prime that leaves $1$ on division by $4$. Then there is an $n<\frac p2$ such that $p$ divides $n^2+1$. The name of $\frac pn$ is the same backwards, and the rectangle that is left at the middle has sides $x,y$ with $x^2+y^2=p$.*
+It always works. *Let $p>2$ be a prime that leaves $1$ on division by $4$. Then there is an $n<\frac p2$ such that $p$ divides $n^2+1$. The name of $\frac pn$ is the same backwards, and the rectangle that is left at the middle has sides $x,y$ with $x^2+y^2=p$.* {middle}
 
 *Proof.* That there is an $n$ is an older theorem, linked below. If it is more than half of $p$, take $p-n$.
 
-A fraction has two names, and their lengths differ by one. Take the one with an even number of digits, and multiply its tables. In the first column stand $p$ and $n$, for they have no common divisor. Let $p',n'$ be the second column. There is an even number of factors with the determinant $-1$, so
+A fraction has two names, and their lengths differ by one, for the last digit $a\ge2$ can also be written as $a-1,1$. Take the one with an even number of digits, and multiply its tables. In the first column stand $p$ and $n$, for they have no common divisor. Let $p',n'$ be the second column. There is an even number of factors with the determinant $-1$, so
 $$pn'-p'n=1 .$$
 So $p$ divides $p'n+1$. It also divides $n\cdot n+1$, and so it divides the difference $n(p'-n)$. But $n$ and $p'$ both lie between $0$ and $p$. So $p'=n$, and *the table is the same when it is turned over its diagonal*.
 
@@ -129,7 +129,7 @@ Perhaps we have been too greedy. Nobody forces us to take the largest square. [[
 
 So could a clever person cut a rectangle of $\sqrt2$ by $1$ into finitely many squares, large and small, in any order?
 
-*If a rectangle can be cut into finitely many squares, the ratio of its sides is a fraction.*
+*If a rectangle can be cut into finitely many squares, the ratio of its sides is a fraction.* {dehn}
 
 *Proof.* Suppose that the sides are $1$ and $\alpha$, that $\alpha$ is not a fraction, and that somebody has cut it. Draw every line of the cut right through the rectangle. This gives finitely many lengths.
 
@@ -162,12 +162,12 @@ From the first, $(\varepsilon-a)\,x=b$. Multiply the second, $\varepsilon-d=cx$,
 $$\begin{aligned}(\varepsilon-a)(\varepsilon-d)&=bc,\\\varepsilon^2-(a+d)\,\varepsilon\pm1&=0 ,\end{aligned}$$
 for $ad-bc=\pm1$. Let $\varepsilon'$ be the other root. Then $\varepsilon+\varepsilon'$ is the whole number $a+d$, and $\varepsilon\varepsilon'=\pm1$. So $\varepsilon'$ is smaller than $1$ in size, and its powers die out. And the sums $s_k=\varepsilon^k+\varepsilon'^k$ are whole numbers, all of them, because
 $$s_{k+1}=(a+d)\,s_k\mp s_{k-1},$$
-and the first two are $s_0=2$ and $s_1=a+d$.
+and the first two are $s_0=2$ and $s_1=a+d$. {powers}
 So $\varepsilon^k$ is a whole number, up to something that dies out.
 
 A number that satisfies an equation with whole coefficients and with $1$ in front deserves [to be called whole](R:dev.nt.whole.powers.which-numbers-are-whole) itself. Here even more is true. The inverse of $\varepsilon$ is $\varepsilon'$ or $-\varepsilon'$, so it is whole as well. Among the ordinary whole numbers only $1$ and $-1$ have a whole inverse. *A shape that comes back brings a new one.*
 
-And which shapes come back? From $cx+d=\varepsilon$ and $ax+b=\varepsilon x$ we get $cx^2+(d-a)x-b=0$. So $x$ solves an equation of degree two with whole coefficients. {T0: Conversely, the name of every irrational number that solves such an equation repeats itself from some place on. Lagrange proved it in 1770.} So $\sqrt[3]2$, which solves no such equation, never comes back. Its name begins $1,3,1,5,1,1,4,1,1,8$, and nobody knows whether its digits stay below some bound.
+And which shapes come back? From $cx+d=\varepsilon$ and $ax+b=\varepsilon x$ we get $cx^2+(d-a)x-b=0$. So $x$ solves an equation of degree two with whole coefficients. {T: Conversely, the name of every irrational number that solves such an equation repeats itself from some place on. Lagrange proved it in 1770.} So $\sqrt[3]2$, which solves no such equation, never comes back. Its name begins $1,3,1,5,1,1,4,1,1,8$, and nobody knows whether its digits stay below some bound.
 
 ## What one act knows
 @ Why does cutting squares know so much?

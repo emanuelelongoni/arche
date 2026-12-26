@@ -26,7 +26,7 @@ This is division with remainder, and all the rest follows from it.
 
 Call a set of numbers of the grid an *ideal* if it contains $0$, all sums of its elements, and all multiples of its elements by any number of the grid. The multiples of $\alpha$ are an example. We write $(\alpha)$ for it, and $(\alpha,\beta)$ for the smallest ideal with $\alpha$ and $\beta$. It consists of all $\alpha x+\beta y$ with $x$ and $y$ from the grid.
 
-*Here every ideal consists of the multiples of one number.* If it has only the number $0$, that is clear. Otherwise take a shortest $\alpha\ne0$ in it. If $\beta$ is in the ideal, then so is $\rho=\beta-\kappa\alpha$. It is shorter than $\alpha$, so it is $0$.
+*Here every ideal consists of the multiples of one number.* {circles} If it has only the number $0$, that is clear. Otherwise take a shortest $\alpha\ne0$ in it. If $\beta$ is in the ideal, then so is $\rho=\beta-\kappa\alpha$. It is shorter than $\alpha$, so it is $0$.
 
 The numbers $1,-1,i,-i$ divide everything, and no others do, for they are the only ones with the norm $1$. We say that a number is *split* if it is written as a product of two numbers, neither of them one of these four. A *Gaussian prime* is a number other than $0$ and these four that cannot be split.
 
@@ -41,7 +41,7 @@ The marked squares are the Gaussian primes. *Touch a dot*, and you see how it fa
 
 *A prime number that leaves the remainder $3$ on division by $4$ does not fall apart*, for squares leave $0$ or $1$, and so $a^2+b^2$ never leaves $3$.
 
-*One that leaves $1$ always falls apart.* For there is an $n$ such that $p$ divides $n^2+1$ [as one shows with a factorial](R:dev.nt.whole.gaussian-table.when-i-is-admitted). So $p$ divides $(n+i)(n-i)$, but neither of the two factors. By the last section a number that cannot be split does not do that. So $p$ can be split, and $p=a^2+b^2$. The discs have proved a theorem of Fermat.
+*One that leaves $1$ always falls apart.* For there is an $n$ such that $p$ divides $n^2+1$ [as one shows with a factorial](R:dev.nt.whole.gaussian-table.when-i-is-admitted). So $p$ divides $(n+i)(n-i)$, but neither of the two factors. By the last section a number that cannot be split does not do that. So $p$ can be split, and $p=a^2+b^2$. The discs have proved a theorem of Fermat. {fermat}
 
 ## Holes
 @ What is different with √−5?
@@ -73,7 +73,7 @@ Multiplied by $\alpha$, this is again a number in $I$ that is shorter than $\alp
 
 The first cannot be. For then $\frac s2\alpha$ would be in $I$, and so would $s$ times this, which is $-\frac52\alpha$. Together with $3\alpha$ that gives $\frac12\alpha$, which is too short.
 
-So either $I$ consists of the multiples of $\alpha$, or the middles of the rectangles belong to it as well, and all of them. In the second case $I=\frac\alpha2\,(2,1+s)$. **Every ideal other than $0$ is the grid or $P$, turned and stretched.** The holes had been filled long ago.
+So either $I$ consists of the multiples of $\alpha$, or the middles of the rectangles belong to it as well, and all of them. In the second case $I=\frac\alpha2\,(2,1+s)$. **Every ideal other than $0$ is the grid or $P$, turned and stretched.** {two} The holes had been filled long ago.
 
 ## The shapes multiply
 @ Does it repair the factoring?
@@ -83,7 +83,7 @@ The product $IJ$ of two ideals consists of all sums of products of an element of
 [[pp|P · P]] [[pq|P · Q]] [[qq|Q · Q′]]
 
 [[#product]]Let $Q=(3,1+s)$ and $Q'=(3,1-s)$. One calculates with the generators. In $P\cdot P$ there are $4$, $2(1+s)$ and $(1+s)^2=-4+2s$. All are divisible by $2$, and $2=2(1+s)-(1+s)^2-4$. So
-$$\begin{aligned}P\cdot P&=(2),&Q\cdot Q'&=(3),\\[2pt] P\cdot Q&=(1+s),&P\cdot Q'&=(1-s).\end{aligned}$$
+$$\begin{aligned}P\cdot P&=(2),&Q\cdot Q'&=(3),\\[2pt] P\cdot Q&=(1+s),&P\cdot Q'&=(1-s).\end{aligned}$$ {products}
 *Both ways to factor $6$ are the same,* $(6)=P\cdot P\cdot Q\cdot Q'$, only joined in other pairs.
 
 And this holds for all numbers here. Since $P\cdot P=(2)$, the product of two ideals of the second shape has the first. So for each ideal $I\ne0$ there is a $J$ (namely $(1)$ or $P$) such that $IJ=(\delta)$ consists of the multiples of one number. Two things follow.
@@ -114,20 +114,20 @@ $$2p=x^2+5y^2 .$$
 
 [[#twenty]]The table has $20$ numbers in each row. *Touch a prime number.* The numbers $2$ and $5$ stand apart. Of the others, the green ones are of the first kind, the red ones of the second, and the grey ones divide no $n^2+5$. **The shape is always the same in a column.**
 
-*Why?* If $p=x^2+5y^2$, then $p$ leaves the same remainder as $x^2$ on division by $5$, so $1$ or $4$. And one of $x,y$ is odd and the other even, so on division by $4$ the remainder is $1$. Together that is $1$ or $9$ modulo $20$. If $2p=x^2+5y^2$, then $2p$ leaves $1$ or $4$ on division by $5$, so $p$ leaves $3$ or $2$. And $x$ and $y$ are both odd, for if both were even, $4$ would divide $2p$. So $2p$ leaves the remainder $6$ on division by $8$, and $p$ leaves $3$ on division by $4$. That is $3$ or $7$ modulo $20$.
+*Why?* If $p=x^2+5y^2$, then $p$ leaves the same remainder as $x^2$ on division by $5$, so $1$ or $4$. And one of $x,y$ is odd and the other even, so on division by $4$ the remainder is $1$. Together that is $1$ or $9$ modulo $20$. If $2p=x^2+5y^2$, then $2p$ leaves $1$ or $4$ on division by $5$, so $p$ leaves $3$ or $2$. And $x$ and $y$ are both odd, for if both were even, $4$ would divide $2p$. So $2p$ leaves the remainder $6$ on division by $8$, and $p$ leaves $3$ on division by $4$. That is $3$ or $7$ modulo $20$. {twenty}
 
-{T0: And every prime number that leaves $1$, $3$, $7$ or $9$ divides some $n^2+5$. This is a case of quadratic reciprocity.}
+{T: And every prime number that leaves $1$, $3$, $7$ or $9$ divides some $n^2+5$. This is a case of quadratic reciprocity.}
 
 ## Forty primes
 @ How much does it help if there is only one shape?
 
 Calculate $x^2+x+41$ for $x=0,1,2,\dots$ One gets $41$, $43$, $47$, $53$, and so on. *Touch a tile.*
 
-[[#forty]]*For all $x$ from $0$ to $39$ this is a prime number.* Leonhard Euler knew that. It is no accident, and one can see it from a grid.
+[[#forty]]*For all $x$ from $0$ to $39$ this is a prime number.* {forty} Leonhard Euler knew that. It is no accident, and one can see it from a grid.
 
 Let $\omega=\frac{1+\sqrt{-163}}2$ and take the grid of all $a+b\omega$. Its norm is
 $$\begin{aligned}N(a+b\omega)&=a^2+ab+41b^2\\[2pt] &=\left(a+\tfrac b2\right)^2+\tfrac{163}4b^2 .\end{aligned}$$
-The cells are very high, and discs of radius $1$ cover only a small part of them. {T0: Yet all ideals of this grid other than $0$ have one shape.} So let $q$ be a prime number that divides $x^2+x+41$, which is the norm of $x+\omega$. The ideal $(q,\,x+\omega)$ contains one in $q$ of all numbers: send $a+b\omega$ to the remainder of $a-bx$, which respects products because $\omega^2-\omega+41=0$ and $q$ divides $(-x)^2-(-x)+41$. As it consists of the multiples of one number, $q$ is a norm:
+The cells are very high, and discs of radius $1$ cover only a small part of them. {T: Yet all ideals of this grid other than $0$ have one shape.} So let $q$ be a prime number that divides $x^2+x+41$, which is the norm of $x+\omega$. The ideal $(q,\,x+\omega)$ contains one in $q$ of all numbers: send $a+b\omega$ to the remainder of $a-bx$, which respects products because $\omega^2-\omega+41=0$ and $q$ divides $(-x)^2-(-x)+41$. As it consists of the multiples of one number, $q$ is a norm:
 $$q=\left(a+\tfrac b2\right)^2+\tfrac{163}4b^2 .$$
 Here $b\ne0$, for $q$ is not a square. So $q\ge\frac{163}4$, that is, $q\ge41$. *But for $x\le39$ the number $x^2+x+41$ is smaller than $41^2$.* If it were not prime, it would have a prime factor below $41$. So it is prime. For $x=40$ it is $41^2$.
 

@@ -14,7 +14,7 @@ readings:
     answer: >-
       Exactly the part that does not change. Let $U$ be a linear map of a Hilbert space that keeps lengths. The averages of $x,Ux,U^2x,\ldots$ tend to the projection of $x$ to the vectors with $Uz=z$. For a difference $y-Uy$ the sums collapse to $y-U^ny$ and stay bounded. Conversely, bounded sums occur only for such differences.
     opening: >-
-      Add $\cos1+\cos2+\cos3+\cdots$ with angles in radians. After a million members the sum is $-0.35$. On the whole way it was never above $0.543$ and never below $-1.543$. Why can a million numbers of a size up to $1$ not do more?
+      A point runs round a circle of radius $1$ and advances by the angle $1$ in each step, measured in radians. Add up its first coordinates: $\cos1+\cos2+\cos3+\cdots$ After a million steps the sum is $-0.35$. On the whole way it was never above $0.543$ and never below $-1.543$. Why can a million numbers of a size up to $1$ not do more?
     able:
       - find the limit of averages by splitting off the part that does not change
       - prove von Neumann's theorem from sums that collapse
@@ -34,11 +34,12 @@ readings:
       ana.semigroups.ergodic: The same proof with an integral over time in place of the sum. It belongs to semigroups of operators, and one line in the margin is enough.
     leads:
       ergodic/which-averages-along-orbit-converge: This is a statement about the mean square. What does the average along one single orbit do?
-      cocycle/when-may-better-choice-made: There a table that depends on choices is repaired by a better choice. Here the sums $x+Ux+\cdots+U^{n-1}x$ are such a table with one entry for each number of steps, and the better choice is $y$. The two are alike, and this page proves its case alone. The centre of the bounded sums does the work of an average over a finite group.
+      cocycle/why-coprime-orders-always-split: There the correction is found by averaging over a finite group. Here the centre of the bounded sums does this work. The two are alike.
+      cocycle/when-may-better-choice-made: There a table of errors, which depends on a chosen section, is removed by a correction. Here nothing is chosen, but the question is alike, whether a given vector $x$ can be removed by a vector $y$ with $x=y-Uy$. This page proves its case alone.
     note: >-
       The wrong turn is that a function with the mean zero is a difference, so that its sums stay bounded. It breaks for doubling and $\cos2\pi x$. The members $\cos(2\pi2^kx)$ are perpendicular, so the sum of $n$ of them has the length $\sqrt{n/2}$. It is only a limit of differences. Its averages still die, but
-      as slowly as $\frac1{\sqrt n}$. Begin with the cosines, where each one is a difference of two neighbours. Then ask the reader for $\cos^21+\cos^22+\cdots$, whose averages tend to $\frac12$: here is the part that does not change. After this the theorem says that these two kinds are all, up to limits. The step to dwell on is that a vector which is
-      perpendicular to all differences does not change. The proof that bounded sums have a centre comes last. A cloud that a motion carries into itself has a centre, and the centre stays. The picture shows a plane with the line of the fixed vectors, the sums of $x$ that climb along this line while they circle, and the averages that shrink to the shadow of $x$ on it.
+      as slowly as $\frac1{\sqrt n}$. Begin with the cosines, where each one is a difference of two neighbours. Say at once what this means for the average: it is a bounded number divided by $n$, so it tends to $0$, and $0$ is the average of the first coordinate over the whole circle. Sums can collapse without any formula, and this is why the page goes on to Hilbert spaces. Here $U$ takes a function $f$ to $f\circ T$ for a step $T$ that keeps a measure. Then ask the reader for $\cos^21+\cos^22+\cdots$, whose averages tend to $\frac12$: here is the part that does not change. After this the theorem says that these two kinds are all, up to limits. The step to dwell on is that a vector which is
+      perpendicular to all differences does not change. The proof that bounded sums have a centre comes last. A bounded cloud that a motion carries into itself has a centre, and the centre stays. The picture shows a rotation of space about an axis. The axis consists of the fixed vectors. The sums of $x$ climb along it while they circle, and the averages tend to the shadow of $x$ on it.
       $L^2$ is used as an example of a Hilbert space, and its completeness is quoted. Close with x.ana.orbit-means.two-shifts.
 
   - id: which-averages-along-orbit-converge
@@ -54,7 +55,7 @@ readings:
       - prove that almost every point of a region spends a positive share of its time there
     needs:
       ergodic/what-averaging-leaves: The averages converge in the mean square.
-      return/why-almost-every-point-return: What it means that a step keeps a measure, and what holds for almost every point.
+      return/why-almost-every-point-return: Orbits $x,T(x),T^2(x),\ldots$, what it means that a step keeps a measure, and what holds for almost every point.
       limit-integral/what-three-theorems: Monotone and dominated convergence.
     helps:
       limit-integral/may-one-integrate-either-order: Functions with an integrable square, and what convergence in the mean square gives for a subsequence.
@@ -66,7 +67,7 @@ readings:
       ergodic/when-is-space-indivisible: The limit may depend on the orbit. When is it the same for almost all?
       averages-settle/why-average-coins-converge: Endless independent tosses with one law are a motion that forgets the first toss. The theorem of this page, together with the next one, contains the law of large numbers for them. A theorem carries it.
     note: >-
-      The lamp comes first. The answer is no: the harmonic series grows beyond all bounds, so the light passes every place again and again. After a million minutes it has gone round only fourteen times, so no one who watches for an hour will guess it. So small mean squares say nothing about a single place, and the page before
+      The lamp comes first. The answer is no: the harmonic series grows beyond all bounds, so the light passes every place again and again. After a million minutes it has gone round only fourteen times. The lit arcs tend to $0$ in the mean square and at no single place. So small mean squares say nothing about a single place, and the page before
       does not answer the question. A second wrong turn is that for a bounded function the average hardly moves in one step, so it must settle. The sequence with ones at the places $m$ with $4^j\le m<2\cdot4^j$ breaks it: the share of its ones swings for ever between $\frac13$ and more than $\frac12$. Of the refuted claim ana.ergodic.false-everywhere use here only this point. That its shift cannot be divided is read on the next page.
       Then the proof by blocks. Tell it first for a function between $0$ and $1$ and for waiting times below one bound $N$. There it is a count: cut the orbit into blocks with a large mean and a rest of fewer than $N$ points. Then let the waiting times be unbounded on a set $B$ of small measure, and pay for it by making the function large on $B$. The last sentence of the theorem, on ergodic maps, waits for
       the next page. The proof by an inequality for the largest sum, ana.ergodic.birkhoff.proof, is shorter and stays in the margin, with ana.ergodic.birkhoff.comparison. The picture is a row of cells, cut into coloured blocks with some grey single cells and a grey rest at the end. Close with x.ana.orbit-means.positive-share, which says more than the theorem on return.
@@ -75,14 +76,13 @@ readings:
     question: When do almost all starts give the same average?
     role: spine
     answer: >-
-      Exactly if every set that the step does not change has the measure $0$ or $1$. Such a step is called ergodic for the measure. Then the share of time that almost every orbit spends in a region is the measure of the region. One and the same step can be ergodic for many measures, and for any two of them the typical starts have nothing in common.
+      Let the step keep a measure of total size one. Almost all starts give the same average, for every integrable function, exactly if every set that the step does not change has the measure $0$ or $1$. Such a step is called ergodic for the measure. Then the share of time that almost every orbit spends in a region is the measure of the region.
     opening: >-
       Begin with a number between $0$ and $1$ and repeat the step $x\mapsto4x(1-x)$ a million times. How often is the number below $0.1$? From $0.3$, from $0.31$ and from $0.77$ a computer gives $20.5\,\%$, $20.5\,\%$ and $20.4\,\%$. Who has fixed this number, and why is it not $10\,\%$?
     able:
       - prove that a step is ergodic by carrying a crowded place around, or by stretching small places over everything
       - carry a measure along a map between two motions, and read off a share of time
       - divide a space that can be divided
-      - say why different coins have different typical records
     needs:
       ergodic/which-averages-along-orbit-converge: For almost every start the averages converge.
       first-orbits/same-motion: A map between two motions.
@@ -91,28 +91,57 @@ readings:
       spread/they-come-near-every-place: The multiples of an irrational number come near every place.
     helps:
       independence/when-does-one-say-nothing: A step is ergodic exactly if any two regions are independent on the average over the time between them.
-    atoms: [ana.ergodic.ergodic, ana.measure.rotation, ana.orbit-means.stretching, ana.orbit-means.strangers]
+    atoms: [ana.ergodic.ergodic, ana.measure.rotation, ana.orbit-means.stretching]
     shows:
-      proofs: [ana.ergodic.ergodic.proof, ana.measure.rotation.proof-by-a-crowded-interval, ana.orbit-means.stretching.proof, ana.orbit-means.strangers.proof]
-      examples: [ana.orbit-means.eg-parabola, ana.orbit-means.eg-coins]
+      proofs: [ana.ergodic.ergodic.proof, ana.measure.rotation.proof-by-a-crowded-interval, ana.orbit-means.stretching.proof]
+      examples: [ana.orbit-means.eg-parabola]
     leads:
-      ergodic/which-digits-typical: Doubling moves the binary digits of a number. What does the same theorem say about the digits of a continued fraction?
+      ergodic/several-weights: The weight of the parabola was found from a circle. Can one step have several weights that are all fair?
+      ergodic/without-formulas: Here places are carried or stretched by a formula. How does one see that a space cannot be divided when no share can be computed?
       ergodic/every-start: The start $0.75$ rests under the parabola and is an exception. When are there none?
       ergodic/what-stronger-than-ergodic: Every region gets its share of time. Does the motion also forget where it began?
     note: >-
       The wrong turn is that the average over the space is taken with length. It breaks at once, because the parabola does not keep length: the starts that land in $[0,0.1]$ have together only the length $0.051$. So ask for a weight that the step keeps. The parabola is the shadow of doubling on the circle under $h(\theta)=\sin^2\pi\theta$. So its weight is the shadow of length, and
-      $\frac2\pi\arcsin\sqrt{0.1}=0.2048$. A computer rounds in each step, so its shares are an illustration and no proof. Say so. The second wrong turn is that one makes an unchanged set from a small arc by adding all its images, and so divides every space. For an irrational rotation this set is the whole circle. A single orbit is unchanged too, but it has the measure zero and divides nothing. The two proofs of ergodicity
-      are one idea. A set of positive measure almost fills some small place. A rotation carries this place everywhere, and doubling stretches it over everything. The picture is the parabola's histogram, high at both ends, above the circle that is projected to its diameter. The page is long. The coins may stand in a frame of their own at the end, where a single endless record tells which coin was used.
-      Close with x.ana.orbit-means.divide.
+      $\frac2\pi\arcsin\sqrt{0.1}=0.2048$. A computer rounds in each step, so its shares are an illustration and no proof. Say so. The second wrong turn is that one makes an unchanged set from a small arc by adding all its images and preimages, and so divides every space. For an irrational rotation this set is the whole circle. Under it an orbit in both directions is unchanged too, but it is countable, so it has the measure zero and divides nothing.
+      The two proofs of ergodicity are related. A rotation carries one crowded place everywhere. Stretching gives an unchanged set at every small place at least a fixed part of its share in the whole, and leaves no room for its complement. State part (c) of ana.ergodic.ergodic, on overlaps, with its proof, since the page on mixing begins there. The picture is the parabola's histogram, high at both ends, above the circle that is projected to its diameter.
+      Close with x.ana.orbit-means.divide. For its part (d) give the hint that the function of an arc lies between two continuous functions with nearly the same integral, and that a continuous function on a circle lies between two step functions of this kind.
+
+  - id: several-weights
+    question: Can one step have several fair weights?
+    role: spine
+    answer: >-
+      Yes, even infinitely many. For any two different measures of total size one for which the same step is ergodic there is a set that has the full measure for the one and the measure zero for the other. So their typical starts have nothing in common, and an endless orbit tells to which measure it belongs. If two such measures are mixed, the space can be divided, and an ergodic measure is no mixture of two different measures that the step keeps.
+    opening: >-
+      Two coins look alike. The one shows heads with the chance $\frac12$, the other with the chance $\frac13$. Someone has tossed one of them and hands us the record. If the record has ten tosses, or a million, both coins could have made it. What if it has no end?
+    able:
+      - say why different coins have different typical records
+      - find a set that separates two ergodic measures of one step
+      - tell what the averages along an orbit do under a mixture of two measures
+    needs:
+      ergodic/when-is-space-indivisible: Ergodic steps, the share of time in a region, and the proof by stretching.
+      averages-settle/why-average-coins-converge: Endless independent tosses exist for every coin.
+    helps:
+      chance-means/how-can-chance-zero-happen: Each single record without end has the chance zero. There the coin is fair, and here the same holds for either coin.
+    atoms: [ana.orbit-means.strangers]
+    shows:
+      proofs: [ana.orbit-means.strangers.proof]
+      examples: [ana.orbit-means.eg-coins]
+    leads:
+      ergodic/every-start: Some steps have many weights. What follows if there is only one?
+      ergodic/which-digits-typical: For the coins the weights were given. For the digits of a continued fraction one has to find the weight first.
+    note: >-
+      The wrong turn is that no record can decide, because every beginning is possible with both coins. This is true for each finite record. An endless record escapes it: the share of heads settles at $\frac12$ for the one coin and at $\frac13$ for the other, except on sets of chance zero, and no record can do both. The tosses become a motion by striking out the first one. The shift is one map, and the coins are its weights. The proof that it
+      is ergodic for each coin is the stretching of the page before, with the words as small places. Then comes the theorem, whose proof does the same: ask the orbit for its share of time in a region to which the two measures give different sizes. On the circle the same coins say that doubling has, besides length, many other fair weights, and each of these lives on a set of length $0$. This is hard to believe, so show the first steps of the weight for $p=\frac13$ as a staircase.
+      That is the picture. A second small case is a rotation by a half turn, where each pair of opposite points carries a weight of its own. Close with x.ana.orbit-means.secret-coin. There a coin is chosen in secret: each toss shows heads with the chance $\frac12$, and the share of heads almost never tends to $\frac12$.
 
   - id: which-digits-typical
     question: Which digits are typical?
     role: spine
     answer: >-
       For almost every number each digit in base ten has the share one tenth. In the continued fraction of almost every number the digit $1$ has the share $\log_2\frac43$, about $41.5\,\%$, the digit $k$ has the share $\log_2\bigl(1+\frac1{k(k+2)}\bigr)$, and the geometric mean of the digits tends to $2.685\ldots$
-      The weight that decides this is not length but $\frac1{\ln2}\cdot\frac{dx}{1+x}$.
+      For the continued fraction the weight that decides this is not length but $\frac1{\ln2}\cdot\frac{dx}{1+x}$.
     opening: >-
-      Type a number between $0$ and $1$, press $\frac1x$, write down the whole part and take it away, and go on. For $\pi-3$ this gives $7,15,1,292,1,1,\ldots$ Among the first thousand of these digits $413$ are ones. For $\sqrt[3]2-1$ there are $422$, and for $e-2$ there are $667$. Which of the three is the odd one out?
+      Type a number between $0$ and $1$, press $\frac1x$, write down the whole part and take it away, and go on. For $\pi-3$ this gives $7,15,1,292,1,1,\ldots$ Among the first thousand of these digits $413$ are ones. For $\sqrt[3]2-1$ there are $422$, and for $e-2$ there are $667$. Which of the three is the odd one out, and what do the two others come near to?
     able:
       - find the share of a digit in a typical continued fraction
       - explain where Gauss's weight comes from
@@ -135,66 +164,36 @@ readings:
       ergodic/every-start: For $\pi$ the library knows no proof that any digit has a share at all. The theorem speaks about almost all numbers and names none. When can one say something about one given start?
     note: >-
       The odd one out is $e$. Its digits follow the rule $1,2,1,1,4,1,1,6,1,\ldots$, so two thirds are ones, and it is no typical number. For the two others $413$ and $422$ are near $415$, but nobody has told us a proof. Say that these are counts and not theorems. The wrong turn is to use length: the first digit is $1$ on the interval from $\frac12$ to $1$, so one
-      expects one half. But the second digit is $1$ on a set of the length $2\ln2-1=0.386$. The step changes length, so one needs another weight. Do not write down Gauss's weight. Let the reader keep the digits that have been read. Then the step moves a digit from the future $x$ to the past $y$ and can be undone, and it keeps the symmetric weight $\frac{dx\,dy}{(1+xy)^2}$. Its shadow
-      on the $x$-axis is Gauss's weight. The picture is the square cut into standing strips by the first digit of $x$, and the same square cut into lying strips by the first digit of $y$. The step lays the ones down as the others. The proof that the step is ergodic is the stretching of the page before with the constant $\frac12$. Of the proof on digits show the first and the third part, and fold the second. Close with x.ana.ergodic.levy.
+      expects one half. But the second digit is $1$ on a set of the length $2\ln2-1=0.386$. The step changes length, so one needs another weight. Do not write down Gauss's weight, let the reader find it. Keep the digits that have been read. Then the step moves a digit from the future $x$ to the past $y$ and can be undone. Put $\xi=-\frac1y$. Now the step does the same to both numbers: $x$ goes to $\frac1x-a$ and $\xi$ to $\frac1\xi-a$. For such a step the weight $\frac{dx\,d\xi}{(x-\xi)^2}$ does not change. In $x$ and $y$ it is $\frac{dx\,dy}{(1+xy)^2}$, and its shadow
+      on the $x$-axis is Gauss's weight, up to the factor that makes the whole $1$. This is in the remarks of ana.orbit-means.past-and-future.proof. The picture is the square cut into standing strips by the first digit of $x$, and the same square cut into lying strips by the first digit of $y$. The step lays the ones down as the others. The proof that the step is ergodic has the idea of stretching, but it is done with length, which the step does not keep, and with the constant $\frac12$. Afterwards one uses that Gauss's weight and length have the same sets of measure zero. So prove it anew and do not quote ana.orbit-means.stretching. The first step of ana.ergodic.gauss-map.proof shows again that the weight is kept, so leave it out. Of the proof on digits show the first and the third part. Of the second keep open the line that says why one mean settles and the other does not: the logarithm of the first digit has a finite integral, and the first digit has not. Close with x.ana.ergodic.levy, with a hint for the product of $x,G(x),\ldots,G^{n-1}(x)$.
 
-  - id: every-start
-    question: When are there no exceptions at all?
+  - id: without-formulas
+    question: How does one see that a space cannot be divided when no share can be computed?
     role: spine
     answer: >-
-      Let the step be continuous and the space compact, metric and not empty. Then there is always an invariant mean of the continuous functions. The averages of each continuous function converge uniformly over all starts to a constant exactly if there is only one such mean. An irrational rotation has only one, and there the same holds for the shares of time in arcs.
+      By two families of lines. Take a continuous function. On a line of the one family two points come together in the future, so the average over the future depends only on this line. On a line of the other family they come together in the past, and the same holds for the average over the past. The two averages agree almost everywhere. By the theorem of Fubini there is one line of the second family on which they agree at almost every point, and so the future average is one number for almost all points.
     opening: >-
-      Write down the first digits of $1,2,4,8,16,32,\ldots$ Among the first $46$ of these numbers five begin with $8$, and none begins with $7$. Is $7$ rarer than $8$?
+      A baker cuts a square of dough by a vertical line into two unequal pieces, stretches both to the full width, presses them flat and stacks them. Areas are kept. The places $(0.2,0.9)$ and $(0.2,0.1)$ are far apart, but if the cut stands at $\frac13$ they are after ten rounds only $0.002$ apart. What does this say about the averages, along their two orbits, of a quantity that changes continuously from place to place?
     able:
-      - decide whether the word almost can be dropped
-      - prove convergence by showing that there is no second mean
-      - pass from continuous functions to arcs
+      - run Hopf's argument for a map with a direction that shrinks and one that stretches
+      - say where it is used that the two averages agree only almost everywhere
+      - see why a map without a shrinking direction escapes the argument
     needs:
-      ergodic/which-averages-along-orbit-converge: The averages may fail to converge at single points.
-      compact/what-compactness-mean-for-distance: In a compact metric space every sequence has a convergent subsequence.
-      spread/they-come-near-every-place: The multiples of an irrational number are evenly spread.
-    helps:
-      complete-reducibility/what-averaging-prove-over-what: A compact group has exactly one invariant mean of its continuous functions. A single step may have many.
-    atoms: [ana.ergodic.invariant-mean, ana.orbit-means.arcs-uniformly]
+      ergodic/what-averaging-leaves: The limit in the mean square is the projection to the functions that do not change.
+      ergodic/which-averages-along-orbit-converge: The averages converge for almost every start.
+      ergodic/when-is-space-indivisible: What an ergodic step is.
+      invariant/which-lines-map-keep: Eigenvectors, here of a matrix with two rows.
+      limit-integral/may-one-integrate-either-order: A property that holds almost everywhere holds almost everywhere on almost every line, and continuous functions approximate the others.
+    atoms: [ana.orbit-means.dough, ana.ergodic.torus]
     shows:
-      proofs: [ana.ergodic.invariant-mean.proof, ana.orbit-means.arcs-uniformly.proof]
-      examples: [ana.orbit-means.eg-leading-digits]
+      proofs: [ana.orbit-means.dough.proof, ana.ergodic.torus.proof-by-directions]
     leads:
-      ergodic/hidden-motion: The powers of two follow a rotation. What can one say about $2,16,512,65536,\ldots$, the powers $2^{n^2}$?
-      amenable/which-groups-allow-mean: The mean exists because one can average over longer and longer times. For which groups can one do the same? The construction is alike there.
+      ergodic/what-stronger-than-ergodic: Lines show that the dough cannot be divided. Does it also forget where a crumb began?
+      symbols/what-subshift: Write down for each round in which piece a point lies. The dough becomes an endless row in both directions, and the round becomes a shift. This page does not prove it.
     note: >-
-      The answer to the opening is no. The next number is $2^{46}=70\,368\,744\,177\,664$, and among the first thousand $7$ leads $56$ times and $8$ only $52$ times. The theorem for almost every start is of no use, because there is one start, the number $1$. The wrong turn is that a continuous ergodic step is fair to every start. Under doubling $0$ rests. The step to dwell on is the second half of part (b). If the averages
-      did not converge uniformly, one would have bad starts at later and later times, and by compactness these would produce a second invariant mean. So a failure becomes an object, and the object is excluded. The density of the polynomials in the distances, which the first part uses, is the theorem of Stone and Weierstrass, top.compact.stone-weierstrass. Quote it. That invariant means belong to measures is Riesz's theorem.
-      Nothing on this page needs it. The picture is a circle with nine arcs for the nine digits and a point that moves by $\log_{10}2$. Its first $46$ places all miss the arc of $7$. Close with x.ana.orbit-means.isometry.
-
-  - id: hidden-motion
-    question: How can one learn about a sequence that is no orbit?
-    role: spine
-    answer: >-
-      By a space with one more coordinate in which the sequence is the shadow of an orbit. The squares $n^2\alpha$ are the second coordinates of an orbit on the torus. For irrational $\alpha$ this motion has only one invariant mean, so the squares are evenly spread over the circle. With more coordinates one gets all polynomials with an irrational leading coefficient.
-    opening: >-
-      Take from the powers of two only those whose exponent is a square: $2,16,512,65536,33554432,\ldots$ Among the first thousand of them $303$ begin with $1$. Among the first thousand powers of two it was $301$. Is that luck?
-    able:
-      - build a motion that has a given polynomial sequence as its shadow
-      - prove that a tower over a motion with one mean has only one mean
-      - find the share of a pair of first digits
-    needs:
-      ergodic/every-start: Invariant means, and what follows if there is only one.
-      fourier-series/how-much-of-each-wave: Waves with different frequencies are perpendicular.
-      compact/what-compactness-mean-for-distance: The torus is a compact metric space.
-    helps:
-      return/what-furstenberg-s-idea-say: There too a sequence becomes a point of a system.
-    atoms: [ana.orbit-means.tower]
-    shows:
-      proofs: [ana.orbit-means.tower.proof]
-      examples: [ana.orbit-means.eg-squares-motion]
-    leads:
-      spread/how-evenness-tested: Weyl proved the same for polynomials by differences of the sequence. Here a motion does it, and the lower coefficients do not matter for the speed. A theorem carries it, for polynomials with an irrational leading coefficient.
-      ergodic/what-stronger-than-ergodic: This motion is fair to every start. Does it forget anything?
-    note: >-
-      The wrong turn is that a part of an evenly spread sequence is evenly spread. It breaks if one keeps only the $n$ for which $n\alpha$ lies in the first half of the circle. The next try is to make $n^2\alpha$ an orbit on the circle. It fails, because the next step $(2n+1)\alpha$ depends on $n$ and not only on the place. So the place must carry $n\alpha$ as well. Do the proof for two circles only, with
-      $R(x,y)=(x+\alpha,y+2x+\alpha)$. It has five lines and one idea. An invariant mean gives a wave the same value as its averages along the orbits. All members of such an average turn with $y$ in the same way, so the square of its absolute value does not depend on $y$, and one floor below the mean is known. There the waves are perpendicular, and the value is $\frac1n$. State the tower for more circles, and fold its proof. The older proof
-      nt.equidistribution.polynomials.proof-by-a-skew-map needs the pointwise theorem and quotes Riesz. Name it in the margin. The picture is the torus as a square with vertical circles that are turned by more and more, and the shadow on the vertical axis. Close with x.ana.orbit-means.two-digits. There the squares are independent of the numbers themselves, and the doubles are not.
+      The wrong turn is to walk from any point to any other by one vertical and one horizontal piece and to conclude at once. The future average does not change on the vertical piece, and the past average not on the horizontal one. But at the corner the two must be equal, and they are equal only almost everywhere. Fubini chooses a line on which almost no point is bad. Say in one line why the baker's round can be undone. Say that the first
+      averages, for continuous functions, are constant, and that the step to all sets is a separate one. Then do the torus, for the matrix with the rows $2,1$ and $1,1$. Do only what changes: the lines slant, functions on the torus are lifted to the plane, and one sentence says why the map keeps area. For the rest refer to the dough, and use upper limits as there. The proof by waves, ana.ergodic.torus.proof, gives more, namely mixing, and the next page says what this is. The treatise library/treatises/film.md tells it for this map. Link it, and compare. Hopf used the idea for the motion along shortest lines on closed surfaces of negative curvature. This is quoted and not proved.
+      The picture is the square with one vertical and one horizontal line, and the same square after one round. Close with x.ana.orbit-means.three-strips.
 
   - id: what-stronger-than-ergodic
     question: Does a motion that is fair to every region also forget where it began?
@@ -209,59 +208,34 @@ readings:
       - follow the proof that a set of pairs which does not change comes from such a function
     needs:
       ergodic/when-is-space-indivisible: Ergodic steps, and the averages of overlaps.
-      compact-operators/which-operators-almost-finite: A compact self-adjoint operator has eigenspaces of finite dimension for all numbers except zero, and nothing is left over.
+      spectral/what-remains-when-dimension-infinite: A compact self-adjoint operator has perpendicular eigenvectors, and nothing is left over. For each number except zero the eigenspace has finite dimension.
+      spectral/which-complex-operators-have-orthonormal: A linear map of a complex space of finite dimension that keeps lengths commutes with its adjoint, so it has a basis of eigenvectors.
       limit-integral/may-one-integrate-either-order: Measures on pairs.
-      spectral/why-has-symmetric-matrix-orthonormal: In finite dimension enough eigenvectors exist.
+      measure/what-length-for-complicated-set: Two finite measures that agree on the rectangles agree on all measurable sets of pairs.
     helps:
       return/what-furstenberg-s-idea-say: There overlaps of a region with its preimages are patterns in a set of numbers.
     atoms: [ana.ergodic.mixing, ana.orbit-means.two-copies]
     shows:
       proofs: [ana.ergodic.mixing.proof, ana.orbit-means.two-copies.proof]
+      examples: [ana.orbit-means.eg-band]
       refutes: [ana.ergodic.false-power]
     leads:
-      ergodic/without-formulas: For doubling one computes the overlaps. How does one see that a space cannot be divided when nothing can be computed?
       ergodic/three-at-once: Two far moments forget each other. Do three?
       entropy-dyn/how-fast-orbits-separate: Mixing says that a motion forgets, and not how much is lost in each step. Entropy measures this.
     note: >-
-      The wrong turn is that two independent copies of a fair motion form a fair motion. Two runners who both advance by $\alpha$ keep their distance for ever. So the pairs with a distance below $\frac14$ form a set of the measure $\frac12$ that does not change. The other small case is the exchange of two points, whose square is not ergodic. Then ask the reader what could prevent two copies from being fair, and collect: a distance that is kept, a cycle, a function that is only
-      multiplied. The theorem says that all of these are one thing, a function that is multiplied by a number. Prove (a) to (b) and (b) to (c) in full. Both are short. The way back is the surprise. A set of pairs that does not change is the kernel of an operator that commutes with the motion. Since it is compact, it cuts out spaces of finite dimension, and there the motion has eigenvectors. Tell this first in one paragraph with a finite space, where the set of pairs is a matrix
-      of zeros and ones, and then with the operator. There are motions with the property (b) that are not mixing. State this and quote it, since no atom shows one. The picture is the torus of pairs with a slanting band that the motion keeps. Close with x.ana.orbit-means.any-partner.
-
-  - id: without-formulas
-    question: How does one see that a space cannot be divided when nothing can be computed?
-    role: spine
-    answer: >-
-      By two families of lines. Along the one family two points come together in the future, so averages over the future are constant there. Along the other they come together in the past. Almost everywhere the two averages are equal. So the common value is constant along both families, and by the theorem of Fubini it is one number for almost all points.
-    opening: >-
-      A baker cuts a square of dough by a vertical line into two unequal pieces, stretches both to the full width, presses them flat and stacks them. Areas are kept. The places $(0.2,0.9)$ and $(0.2,0.1)$ are far apart, but if the cut stands at $\frac13$ they are after ten rounds only $0.002$ apart. What does this say about the average of any quantity along their two orbits?
-    able:
-      - run Hopf's argument for a map with a direction that shrinks and one that stretches
-      - say where it is used that the two averages agree only almost everywhere
-      - see why a map without a shrinking direction escapes the argument
-    needs:
-      ergodic/what-averaging-leaves: The limit in the mean square is the projection to the functions that do not change.
-      ergodic/which-averages-along-orbit-converge: The averages converge for almost every start.
-      ergodic/when-is-space-indivisible: What an ergodic step is.
-      limit-integral/may-one-integrate-either-order: A property that holds almost everywhere holds almost everywhere on almost every line, and continuous functions approximate the others.
-    helps:
-      ergodic/what-stronger-than-ergodic: For linear maps of the torus waves even show mixing. Lines show less and need no formula.
-    atoms: [ana.orbit-means.dough, ana.ergodic.torus]
-    shows:
-      proofs: [ana.orbit-means.dough.proof, ana.ergodic.torus.proof-by-directions]
-    leads:
-      symbols/how-complicated-must-sequence: Write down for each round in which piece a point lies. The dough becomes an endless row in both directions, and the round becomes a shift. This page does not prove it.
-    note: >-
-      The wrong turn is to walk from any point to any other by one vertical and one horizontal piece and to conclude at once. The future average does not change on the vertical piece, and the past average not on the horizontal one. But at the corner the two must be equal, and they are equal only almost everywhere. Fubini chooses a line on which almost no point is bad. Say that the first
-      averages, for continuous functions, are constant, and that the step to all sets is a separate one. Then do the torus with slanting lines, for the matrix with the rows $2,1$ and $1,1$. The proof by waves, ana.ergodic.torus.proof, gives mixing. The treatise library/treatises/film.md tells it for this map. Link it, and compare. Hopf used the idea for the motion along shortest lines on surfaces of negative curvature. This is quoted and not proved.
-      The picture is the square with one vertical and one horizontal line, and the same square after one round. Close with x.ana.orbit-means.three-strips.
+      Begin with the overlaps. For both motions their averages tend to $\frac14$, as the page on ergodic steps says. But for the turn the distance of the overlap from $\frac14$ is $\frac18$ on the average, and for doubling it is $0$. This leads to the absolute values in part (b). A motion with (b) is called weakly mixing. Say so in the margin. Mixing gives (b), because the averages of a sequence that tends to $0$ tend to $0$. Then ask whether two independent copies of a fair motion,
+      side by side, form a fair motion, and let the reader write down a guess. The wrong turn is yes. Two runners who both advance by $\alpha$ keep their distance for ever. So the pairs with a distance below $\frac14$ form a set of the measure $\frac12$ that does not change. The other small case is the exchange of two points. Two copies of it side by side are not ergodic, and its double step is not either. Collect what could prevent two copies from being fair: a distance that is
+      kept, a cycle, a function that is only multiplied. The theorem says that all of these are one thing, a function that is multiplied by a number. Prove (a) to (b) and (b) to (c) in full. Both are short. The way back is the surprise. Ask first where an eigenvector should come from, since a map that keeps lengths need not have one in infinite dimension. Then take the band of the runners as an operator, ana.orbit-means.eg-band. One of its eigenspaces is the plane of cosine
+      and sine, and the motion turns this plane. So the kept band gives back the function that turns, and one sees why complex values are needed. In general a set of pairs that does not change is the kernel of an operator that commutes with the motion. It is compact, so it cuts out spaces of finite dimension, and there the motion has eigenvectors. Fold the proof that the operator is compact and the last step, that the set has the measure $0$ or $1$ once the operator has only constant values. State the test of mixing on simple sets
+      and fold its proof. There are motions with the property (b) that are not mixing. State this and quote it from R. V. Chacon, Weakly mixing transformations which are not strongly mixing, Proc. Amer. Math. Soc. 22 (1969), 559 to 562. No atom shows one. The picture is the torus of pairs with the slanting band. Close with x.ana.orbit-means.any-partner. For its part (b) give a second hint, that at the second place one asks about $T(x)$.
 
   - id: three-at-once
     question: If any two far moments forget each other, do three?
     role: tangent
     answer: >-
-      Not if time has two directions. There is a rule for coins in a half plane under which any two windows become independent when they are moved far apart, while three single places at arbitrarily large distances determine each other. For one step and one direction of time the question is open, as far as the library knows.
+      Not always, if time has two directions. There is a rule for coins in a half plane under which any two windows become independent when they are moved far apart, while three single places at arbitrarily large distances determine each other. For one step and one direction of time the question is open, as far as the library knows.
     opening: >-
-      Toss a coin for each place of an endless row. Below each neighbouring pair write $0$ if the two agree and $1$ if not, and go on in this way, row after row. The first place of row $1023$ depends on all $1024$ coins above it. The first place of row $1024$ depends on two coins only. Why?
+      Toss a coin for each place of a row without ends, and call this row $0$. Below each neighbouring pair write $0$ if the two agree and $1$ if not, and go on in this way, row after row. Each place of row $1023$ depends on $1024$ coins of row $0$. Each place of row $1024$ depends on only two of them. Why?
     able:
       - decide the independence of sums of coins by linear algebra
       - prove that two far windows are independent
@@ -282,3 +256,60 @@ readings:
       The wrong turn is that places which are independent in pairs at great distance are independent all together. The three places $(0,2^n)$, $(0,0)$ and $(2^n,0)$ break it: all three are $0$ with the chance $\frac14$ and not $\frac18$. Begin with small rows. The rows $1$, $2$ and $4$ show the pattern. Then name the cell in column $i$ and row $j$ by the polynomial $u^i(1+u)^j$
       over the field with two elements. Independence of coins is linear independence, and moving is multiplication. This is the idea of the page. For two windows compare degrees: a far move makes the polynomials too long or puts them in the wrong place. The passage to all events is quoted from the page on mixing. The example is Ledrappier's, from 1978, there on the whole plane. The question for one step is Rokhlin's, from 1949, and a survey of 2024 calls it
       open. Search again before the page is written. The picture is Pascal's triangle modulo two, hanging from the row of coins, with two points only in the rows $2^n$. Close with x.ana.orbit-means.three-terms.
+
+  - id: every-start
+    question: When are there no exceptions at all?
+    role: spine
+    answer: >-
+      Let the step be continuous and the space compact, metric and not empty. Then there is always an invariant mean of the continuous functions. The averages of each continuous function converge uniformly over all starts to a constant exactly if there is only one such mean. An irrational rotation has only one, and there the same holds for the shares of time in arcs.
+    opening: >-
+      Write down the first digits of $1,2,4,8,16,32,\ldots$ Among the first $46$ of these numbers five begin with $8$, and none begins with $7$. Is $7$ rarer than $8$?
+    able:
+      - decide whether the word almost can be dropped
+      - prove convergence by showing that there is no second mean
+      - pass from continuous functions to arcs
+    needs:
+      ergodic/which-averages-along-orbit-converge: The averages may fail to converge at single points.
+      compact/what-compactness-mean-for-distance: For every radius finitely many balls cover a compact metric space, so countably many of its points come near every point.
+      spread/they-come-near-every-place: The multiples of an irrational number are evenly spread.
+    helps:
+      complete-reducibility/what-averaging-prove-over-what: A compact group has exactly one invariant mean of its continuous functions. A single step may have many.
+    atoms: [ana.ergodic.invariant-mean, ana.orbit-means.arcs-uniformly]
+    shows:
+      proofs: [ana.ergodic.invariant-mean.proof, ana.orbit-means.arcs-uniformly.proof]
+      examples: [ana.orbit-means.eg-leading-digits]
+    leads:
+      ergodic/hidden-motion: The powers of two follow a rotation. What can one say about $2,16,512,65536,\ldots$, the powers $2^{n^2}$?
+      amenable/which-groups-allow-mean: The mean exists because one can average over longer and longer times. For which groups can one do the same? The construction is alike there.
+    note: >-
+      The answer to the opening is no. The next number is $2^{46}=70\,368\,744\,177\,664$, and among the first thousand $7$ leads $56$ times and $8$ only $52$ times. The theorem for almost every start is of no use, because there is one start, the number $1$. The wrong turn is that a continuous ergodic step is fair to every start. Under doubling $0$ rests. The step to dwell on is the second half of part (b). If the averages
+      did not converge uniformly, one would have bad starts at later and later times. A choice of a subsequence, made for countably many functions one after the other, turns them into a second invariant mean. That countably many functions are enough is where compactness enters. So a failure becomes an object, and the object is excluded. Say what a mean is here: a rule that gives each continuous function a number, is linear, is never negative on functions that are never negative, and gives the constant $1$ the number $1$. The density of the polynomials in the distances, which the first part uses, is the theorem of Stone and Weierstrass, top.compact.stone-weierstrass. Quote it. That invariant means belong to measures is Riesz's theorem.
+      Nothing on this page needs it. The picture is a circle with nine arcs for the nine digits and a point that moves by $\log_{10}2$. Its first $46$ places all miss the arc of $7$. Close with x.ana.orbit-means.isometry.
+
+  - id: hidden-motion
+    question: What if a sequence is no orbit of a continuous step?
+    role: spine
+    answer: >-
+      Sometimes it is the shadow of an orbit in a space with more coordinates. The squares $n^2\alpha$ are the second coordinates of an orbit on the torus. For irrational $\alpha$ this motion has only one invariant mean, so the squares are evenly spread over the circle. With more coordinates one gets all polynomials of degree at least one with an irrational leading coefficient.
+    opening: >-
+      Take from the powers of two only those whose exponent is a square: $2,16,512,65536,33554432,\ldots$ Among the first thousand of them $303$ begin with $1$. Among the first thousand powers of two it was $301$. Is that luck?
+    able:
+      - build a motion that has a given polynomial sequence as its shadow
+      - prove that a tower of circles over an irrational rotation, each turned by a nonzero whole multiple of the point below, has only one mean
+      - find the share of a pair of first digits
+    needs:
+      ergodic/every-start: Invariant means, and what follows if there is only one.
+      fourier-series/how-much-of-each-wave: Waves with different frequencies are perpendicular.
+      compact/what-compactness-mean-for-distance: The torus, the product of two circles, is a compact metric space.
+    helps:
+      return/what-furstenberg-s-idea-say: There too a sequence becomes a point of a system.
+    atoms: [ana.orbit-means.tower]
+    shows:
+      proofs: [ana.orbit-means.tower.proof]
+      examples: [ana.orbit-means.eg-squares-motion]
+    leads:
+      spread/how-evenness-tested: Weyl proved the same for polynomials by differences of the sequence. Here a motion does it, and the lower coefficients do not matter for the speed. A theorem carries it, for polynomials of degree at least one with an irrational leading coefficient.
+    note: >-
+      The wrong turn is that a part of an evenly spread sequence is evenly spread. It breaks if one keeps only the $n$ for which $n\alpha$ lies in the first half of the circle. The next try is to make $n^2\alpha$ an orbit on the circle. It fails for every continuous step: the next step $(2n+1)\alpha$ depends on $n$, and there are members as close together as one likes whose successors lie far apart. So the place must carry $n\alpha$ as well. Do the proof for two circles only, with
+      $R(x,y)=(x+\alpha,y+2x+\alpha)$. It has five lines and one idea. An invariant mean gives a wave the same value as its averages along the orbits. All members of such an average turn with $y$ in the same way, so the square of its absolute value does not depend on $y$, and one floor below the mean is known. There the waves are perpendicular, and the value is $\frac1n$. State the tower for more circles, and fold its proof. The older proof
+      nt.equidistribution.polynomials.proof-by-a-skew-map needs the pointwise theorem and quotes Riesz. Name it in the margin. The picture is the torus as a square with vertical circles that are turned by more and more, and the shadow on the vertical axis. Close with x.ana.orbit-means.two-digits. There the squares are independent of the numbers themselves, and the doubles are not.

@@ -64,7 +64,6 @@ private theorem contents (S : Sylow p (Perm (Fin p))) :
       (fun he => h (Subtype.ext (orderOf_eq_one_iff.mp he))), ?_⟩
     rintro h rfl
     exact hp.out.ne_one (h.symm.trans orderOf_one)
-    omega
   refine ⟨hc, S.toSubgroup.one_mem, he, ?_⟩
   let := Fintype.ofFinite S
   rw [← Nat.card_congr (Equiv.subtypeEquivRight he), Nat.card_eq_fintype_card,
@@ -96,7 +95,7 @@ theorem move_up (g : Perm (Fin 5)) (hg : g.cycleType = {5}) :
     have hs : u • S = S := (fix S).mpr rfl u
     exact hR (MulAction.injective u (he.trans hs.symm))
   have horb : Fintype.card (orbit (Subgroup.zpowers g) R) ∣ 5 := by
-    refine dvd_of_mul_right_eq _ ?_
+    refine dvd_of_mul_right_eq (Fintype.card (stabilizer (Subgroup.zpowers g) R)) ?_
     exact (card_orbit_mul_card_stabilizer_eq_card_group (Subgroup.zpowers g) R).trans
       (Nat.card_eq_fintype_card.symm.trans hg')
   have hn : Fintype.card (orbit (Subgroup.zpowers g) R) = 5 :=

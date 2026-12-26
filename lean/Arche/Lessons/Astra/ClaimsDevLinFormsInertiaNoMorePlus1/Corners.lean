@@ -61,7 +61,7 @@ theorem certificate (A : M n) (s : A.IsSymm)
     let G := Pᵀ * A * P
     have gc : cut G = Bᵀ * cut A * B := by
       ext i j
-      simp [G, cut, Matrix.mul_apply, Fin.sum_univ_castSucc, P]
+      simp [G, cut, Matrix.mul_apply, Fin.sum_univ_castSucc, P, Function.swap]
     have off (i : Fin n) : (A * P) i.castSucc t = 0 := by
       have e := congrFun solve i
       simp [mulVec, dotProduct, cut, b, t] at e
@@ -76,9 +76,8 @@ theorem certificate (A : M n) (s : A.IsSymm)
     have last : G t t = A.det / (cut A).det := by
       apply (eq_div_iff nz).2
       have e := expand G gr
-      rw [gc, det_mul, det_mul, det_transpose, db, one_mul, mul_one] at e
-      rw [← show G.det = G t t * (cut A).det from e]
-      simp [G, detP]
+      rw [gc] at e
+      simpa [G, detP, db, t] using e.symm
     refine ⟨P, detP, ?_⟩
     change G = _
     ext i j
@@ -92,6 +91,7 @@ theorem certificate (A : M n) (s : A.IsSymm)
     · rename_i i j
       have e := congrArg (fun X : M n => X i j) (gc.trans hb)
       simp [cut, diagonal_apply] at e
-      simpa [diagonal_apply, ratios, cut, d] using e
+      simp [diagonal_apply]
+      exact e
 
 end Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Corners

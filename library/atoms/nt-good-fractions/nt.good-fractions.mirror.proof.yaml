@@ -1,0 +1,61 @@
+id: nt.good-fractions.mirror.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Transpose the product
+gist: The matrices of the digits are symmetric, so transposing reverses their order, and it replaces a fixed number
+  by minus one over it.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\begin{pmatrix}p&p'\\q&q'\end{pmatrix}$ be the product of the matrices $\begin{pmatrix}a_j&1\\1&0\end{pmatrix}$ for $j=0,\ldots,l-1$. It fixes $\alpha$, so $\alpha$ and $\bar\alpha$ are the roots of $qX^2+(q'-p)X-p'$. The factors are symmetric. So the transposed matrix is the product in the reverse order, and it fixes the number $\gamma$ with the reversed period. Therefore $\gamma$ is a root of $p'X^2+(q'-p)X-q$. The roots of this polynomial are $-\frac1\alpha$ and $-\frac1{\bar\alpha}$, as one sees by inserting $X=-\frac1Z$. Since $\gamma>0>-\frac1\alpha$, we get $\gamma=-\frac1{\bar\alpha}$.
+
+  *Step 2.* Part (b) holds. The number $\beta=a_0+\sqrt d$ has the digits $2a_0,a_1,a_2,\ldots$ It is larger than $1$, and $\bar\beta=a_0-\sqrt d$ lies between $-1$ and $0$. By [[nt.units.periodic]] its digits are periodic from the beginning. The least period is that of $a_1,a_2,\ldots$, which is $l$. So $a_l=2a_0$. By (a) the digits of $-\frac1{\bar\beta}=\frac1{\sqrt d-a_0}$ have the period $a_{l-1},\ldots,a_1,2a_0$. But this number is $[a_1;a_2,\ldots]$, with the period $a_1,\ldots,a_{l-1},2a_0$. Compare.
+
+  *Step 3.* For $k\ge0$ the number $\alpha_k$ that belongs to $\sqrt d$ is $\frac{P_k+\sqrt d}{Q_k}$ with integers $P_k,Q_k$, and $Q_k$ divides $d-P_k^2$. For $k=0$ take $0$ and $1$. If it holds for $k$, put $P_{k+1}=a_kQ_k-P_k$. Then $\alpha_{k+1}=\frac{Q_k}{\sqrt d-P_{k+1}}=\frac{P_{k+1}+\sqrt d}{Q_{k+1}}$ with $Q_{k+1}=\frac{d-P_{k+1}^2}{Q_k}$. This is an integer, because $P_{k+1}\equiv-P_k\pmod{Q_k}$, and $Q_{k+1}$ divides $d-P_{k+1}^2$.
+
+  *Step 4.* Part (c) holds. By (b) the digits $a_1,a_2,\ldots$ can be continued to a sequence with the period $l$ over all integers, and then $a_j=a_{-j}$. The digits of $\alpha_m$ are $a_m,a_{m+1},\ldots,a_{m+l-1}$ and so on. Read backwards the $i$-th digit is $a_{m+l-1-i}$, for $i\ge0$. It is equal to $a_{m+i}$, since the two places have the sum $2m+l-1=2l$. So by (a) $\alpha_m=-\frac1{\bar\alpha_m}$. With $P=P_m$ and $Q=Q_m$ this says $\frac{P^2-d}{Q^2}=-1$. As $\alpha_m>1$ and $-1<\bar\alpha_m<0$, the difference $\frac{2\sqrt d}Q$ and the sum $\frac{2P}Q$ of the two are positive. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.mirror
+requires:
+- atom: nt.units.periodic
+  capability: apply
+  reason: Purely periodic numbers are the reduced ones.
+- atom: nt.units.pell-fraction
+  capability: apply
+  reason: The digits of a square root are periodic after the first one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The transposed matrix
+- id: s2
+  output: Part (b) holds.
+  title: The digits of the square root
+  after:
+  - s1
+- id: s3
+  output: For $k\ge0$ the number $\alpha_k$ that belongs to $\sqrt d$ is $\frac{P_k+\sqrt d}{Q_k}$ with integers
+    $P_k,Q_k$, and $Q_k$ divides $d-P_k^2$.
+  title: Integers in the complete quotients
+- id: s4
+  output: Part (c) holds.
+  title: The middle of an odd period
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Mirror.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Mirror.mirror
+  scope: 'All three parts. (a) for every irrational number whose digits have a period l ≥ 1 from the beginning,
+    with the other root of its quadratic equation; (b) and (c) for every non-square d ≥ 2 and the least period l
+    of a_1, a_2, …; in (c) the number α_m is (P+√d)/Q with positive integers P, Q and d = P²+Q². The proof has the
+    four steps of the prose: the transposed product, the number a_0+√d, the integers P_k, Q_k with Q_k dividing
+    d-P_k², and the middle of the period. The reduced numbers and the formula for α_k come from the certificates
+    of nt.units.periodic and nt.units.pell-fraction.'

@@ -1,0 +1,61 @@
+id: nt.good-fractions.same-end.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Far out the matrix is drowned
+gist: If k is large, the denominators grow so much that the given matrix no longer disturbs their order, and then
+  the digits can be read off.
+body: |-
+  *The idea*
+
+  Multiplying by the matrix of (ii) changes the denominators $q_k$ into about $(c\alpha+d)q_k$, up to an error that stays bounded. So for large $k$ they are still positive and in the right order.
+
+  *The argument*
+
+  *Step 1.* Statement (i) implies (ii). By (a) and (b) of [[nt.approx.convergents]] a number $\alpha$ comes from $\alpha_r$ by a matrix with integer entries and the determinant $\pm1$. The same holds for $\beta$ and $\beta_s=\alpha_r$. Inverses and products of such matrices are again such matrices.
+
+  *Step 2.* Let (ii) hold with $c\alpha+d>0$, which can be reached by changing all signs. Put
+  $$P=ap_k+bq_k,\quad P'=ap_{k-1}+bq_{k-1},\quad Q=cp_k+dq_k,\quad Q'=cp_{k-1}+dq_{k-1}.$$
+  Then $Q>Q'>0$ and $Q\ge2$ for all large $k$. By (c) of [[nt.approx.convergents]] $p_k=q_k\alpha+\varepsilon_k$ with $|\varepsilon_k|<1$. So $Q=(c\alpha+d)q_k+c\varepsilon_k$ and $Q'=(c\alpha+d)q_{k-1}+c\varepsilon_{k-1}$. The second is positive for large $k$. For the difference we get
+  $$Q-Q'\ge(c\alpha+d)(q_k-q_{k-1})-2|c|.$$
+  This is positive for large $k$, because $q_k-q_{k-1}\ge q_{k-2}$ tends to $\infty$.
+
+  *Step 3.* Statement (ii) implies (i). By (b) of [[nt.approx.convergents]] $\alpha=\frac{p_k\alpha_{k+1}+p_{k-1}}{q_k\alpha_{k+1}+q_{k-1}}$. So
+  $$\beta=\frac{P\alpha_{k+1}+P'}{Q\alpha_{k+1}+Q'}\qquad\text{with}\qquad PQ'-P'Q=\pm1.$$
+  Take $k$ so large that the second step applies. By [[nt.good-fractions.recognise]] $\alpha_{k+1}$ is one of the numbers $\beta_s$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.same-end
+requires:
+- atom: nt.good-fractions.recognise
+  capability: apply
+  reason: It shows the digits of the second number.
+- atom: nt.approx.convergents
+  capability: apply
+  reason: It writes the number with its convergents and bounds their errors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (i) implies (ii).
+  title: Digits are matrices
+- id: s2
+  output: Let (ii) hold with $c\alpha+d>0$, which can be reached by changing all signs.
+  title: The new denominators
+- id: s3
+  output: Statement (ii) implies (i).
+  title: The digits come back
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/SameEnd.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.SameEnd.same_end
+  scope: 'For irrational α and β: α_r = β_s for some r, s ≥ 0 if and only if β = (aα+b)/(cα+d) with integers and
+    ad-bc = ±1; and α_r = β_s holds exactly if the partial quotients from these places on are the same. The proof
+    has the three steps of the prose and uses the certificate of nt.good-fractions.recognise. The paragraph "The
+    idea" is not formalised.'

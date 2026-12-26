@@ -1,0 +1,49 @@
+id: nt.good-fractions.eg-octave
+kind: example
+cluster: nt-good-fractions
+status: draft
+title: How many steps make an octave
+gist: Fifty-three equal steps in an octave serve the fifth and the major third at the same time, and twelve serve
+  only the fifth.
+body: |-
+  *The numbers*
+
+  In music an octave doubles the frequency, a pure fifth multiplies it by $\frac32$ and a pure major third by $\frac54$. If the octave is cut into $q$ equal steps, the fifth is $q\log_2\frac32$ steps and the third is $q\log_2\frac54$ steps. One wants both to be near integers.
+
+  | $q$ | fifth | major third |
+  |---|---|---|
+  | $12$ | $7.0196$ | $3.8631$ |
+  | $28$ | $16.3790$ | $9.0140$ |
+  | $53$ | $31.0030$ | $17.0622$ |
+  | $84$ | $49.1369$ | $27.0420$ |
+
+  *What one sees*
+
+  The number $12$ is good for the fifth, and $28$ is good for the third. The number $84$ is a multiple of both. But from $12$ to $84$ the error of the fifth grows by the factor $7$. So good denominators for single numbers cannot be combined by multiplying them. The number $53$ serves both.
+
+  *What the theorem promises*
+
+  For $m=2$ and $N=7$ there is a $q\le49$ for which both errors are less than $\frac17$ of a step. In fact $q=12$ does this. The error of the third is $0.1369$ there. For $N=16$ the theorem allows $q\le256$, and $q=53$ is enough.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: nt.good-fractions.simultaneous
+  reason: Two numbers are approximated with one denominator.
+parts:
+- id: the-numbers
+  title: The numbers
+- id: what-one-sees
+  title: What one sees
+- id: what-the-theorem-promises
+  title: What the theorem promises
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Octave.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Octave.octave
+  scope: The two intervals as logarithms, all eight entries of the table to four decimals, the factor 7 for the
+    error of the fifth at 84 = 7·12 = 3·28, and for N = 7 and N = 16 both the promise of nt.good-fractions.simultaneous
+    and the denominators 12 and 53. The entry for 28 and the fifth is certified as 16.3790, because 28·log₂(3/2)
+    = 16.378950…; the text of 26 December 2026 has 16.3789, which must be corrected. The verdicts "good for" and
+    "serves" are not formalised beyond these numbers.

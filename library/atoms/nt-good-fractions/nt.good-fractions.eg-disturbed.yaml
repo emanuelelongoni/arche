@@ -1,0 +1,43 @@
+id: nt.good-fractions.eg-disturbed
+kind: example
+cluster: nt-good-fractions
+status: draft
+title: A short disturbance
+gist: A matrix with determinant one changes only the first digits of a number, while doubling a number changes them
+  for ever.
+body: |-
+  *Determinant one*
+
+  Let $\varphi=\frac{1+\sqrt5}2=[1;1,1,1,\ldots]$. The matrix $\begin{pmatrix}3&7\\2&5\end{pmatrix}$ has the determinant $1$, and
+  $$\frac{3\varphi+7}{2\varphi+5}=[1;2,3,1,1,1,\ldots].$$
+
+  *Determinant one again*
+
+  We have $\sqrt2=[1;2,2,2,\ldots]$ and
+  $$\frac{3\sqrt2+1}{2\sqrt2+1}=[1;2,1,2,2,2,\ldots].$$
+
+  *Determinant two*
+
+  The number $2\sqrt2=\frac{2\sqrt2+0}{0\cdot\sqrt2+1}$ has the partial quotients $2,1,4,1,4,1,4,\ldots$ So $\sqrt2$ and $2\sqrt2$ have different ends. By the theorem there is no matrix with integer entries and the determinant $\pm1$ that carries one to the other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: nt.good-fractions.same-end
+  reason: Two matrices with determinant plus or minus one and one with determinant two are compared.
+parts:
+- id: determinant-one
+  title: Determinant one
+- id: determinant-one-again
+  title: Determinant one again
+- id: determinant-two
+  title: Determinant two
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Disturbed.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Disturbed.disturbed
+  scope: All digits of φ, of (3φ+7)/(2φ+5), of √2, of (3√2+1)/(2√2+1) and of 2√2, the three determinants, that √2
+    and 2√2 have no common complete quotient, and that no integer matrix with determinant ±1 carries √2 to 2√2,
+    by the certificate of nt.good-fractions.same-end. The digits after the disturbance come from the certificate
+    of nt.good-fractions.recognise.

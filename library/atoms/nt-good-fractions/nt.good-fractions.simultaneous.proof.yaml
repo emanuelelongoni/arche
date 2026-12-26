@@ -1,0 +1,41 @@
+id: nt.good-fractions.simultaneous.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Too many points in a cube
+gist: The fractional parts of the multiples are points in a cube, and two of them lie in the same small box.
+body: |-
+  *The argument*
+
+  *Step 1.* Two of the numbers $0,1,\ldots,N^m$, say $j<k$, have the property that for every $i$ the fractional parts of $j\alpha_i$ and $k\alpha_i$ differ by less than $\frac1N$. Cut the cube $[0,1)^m$ into $N^m$ boxes whose sides are intervals $[\frac tN,\frac{t+1}N)$. For each $k$ the fractional parts of $k\alpha_1,\ldots,k\alpha_m$ are a point of the cube. There are $N^m+1$ values of $k$, so two of these points lie in one box.
+
+  *Step 2.* Part (a) holds with $q=k-j$. We have $1\le q\le N^m$. The number $q\alpha_i$ is the difference of the two fractional parts plus an integer $p_i$.
+
+  *Step 3.* Part (b) holds. For the $q$ of part (a) we have $\frac1N\le q^{-1/m}$, so $|q\alpha_i-p_i|<q^{-1/m}$. Divide by $q$. It remains to show that infinitely many $q$ occur when $N$ varies. Let $\alpha_i$ be irrational and $q$ fixed. Then $q\alpha_i$ has a positive distance from the nearest integer. This distance is less than $\frac1N$ for every $N$ to which $q$ belongs. So $q$ belongs to finitely many $N$ only. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.simultaneous
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two of the numbers $0,1,\ldots,N^m$, say $j<k$, have the property that for every $i$ the fractional parts
+    of $j\alpha_i$ and $k\alpha_i$ differ by less than $\frac1N$.
+  title: Two points share a box
+- id: s2
+  output: Part (a) holds with $q=k-j$.
+  title: Their difference
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Infinitely many denominators
+  after:
+  - s2
+hypotheses:
+- hypothesis: one of the numbers is irrational
+  used_in:
+  - s3

@@ -1,0 +1,26 @@
+id: x.nt.good-fractions.display
+kind: problem
+cluster: nt-good-fractions
+status: draft
+title: Which fraction was it?
+gist: From ten decimals on a display one finds the fraction, and one can say when it is certain.
+body: |-
+  Somebody divides two positive integers and tells you the result $0.1353383459$. All ten decimals are rounded correctly.
+
+  (a) Find a fraction with a small denominator that gives this result.
+
+  (b) Show that no other fraction with a denominator below $70000$ does.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.euclid
+  capability: apply
+  reason: Euclid's algorithm gives the digits of the decimal fraction.
+exercises:
+- atom: nt.good-fractions.exact-criterion
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,24 @@
+id: nt.good-fractions.symmetries
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: The symmetries of a number
+gist: An irrational number is fixed by an integer matrix other than plus or minus the identity exactly if its digits
+  repeat, and all such matrices are powers of one.
+body: |-
+  Let $\alpha$ be irrational, and let $G$ be the group of all matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with integer entries, $ad-bc=\pm1$ and $\frac{a\alpha+b}{c\alpha+d}=\alpha$.
+
+  (a) If $\alpha$ is not a root of a quadratic polynomial with integer coefficients, then $G=\{1,-1\}$.
+
+  (b) If $\alpha=[a_0;a_1,a_2,\ldots]$ is periodic from the beginning with the least period $l$, then
+  $$G=\{\pm\eta^k:k\in\mathbb Z\}\qquad\text{with}\qquad\eta=\begin{pmatrix}a_0&1\\1&0\end{pmatrix}\cdots\begin{pmatrix}a_{l-1}&1\\1&0\end{pmatrix}.$$
+
+  (c) If $\alpha$ is any irrational root of a quadratic polynomial with integer coefficients, then there is an $\eta\in G$ of infinite order with $G=\{\pm\eta^k:k\in\mathbb Z\}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.units.periodic
+  capability: read
+  reason: It says which numbers have periodic digits.

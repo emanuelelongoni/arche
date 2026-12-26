@@ -1,0 +1,34 @@
+id: nt.good-fractions.exact-criterion
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: When a fraction is a convergent
+gist: A fraction is a convergent of an irrational number exactly if its error is below one over its denominator
+  times the sum of two denominators.
+body: |-
+  Let $\alpha$ be irrational and $\frac pq$ a fraction in lowest terms with $q\ge1$. The fraction has two expansions $[b_0;b_1,\ldots,b_n]$ with integers $b_0$ and $b_1,\ldots,b_n\ge1$. Take the one with even $n$ if $\frac pq<\alpha$ and with odd $n$ if $\frac pq>\alpha$. Let $q'$ be the denominator of $[b_0;\ldots,b_{n-1}]$, and $q'=0$ if $n=0$.
+
+  (a) The fraction $\frac pq$ is a convergent of $\alpha$ if and only if
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{q\,(q+q')}.$$
+
+  (b) If $\bigl|\alpha-\frac pq\bigr|<\frac1{2q^2}$, then $\frac pq$ is a convergent of $\alpha$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.good-fractions.recognise
+  capability: apply
+  reason: It shows the digits.
+relations:
+- relation: generalises
+  target: nt.units.half-square
+  reason: The bound there is one half over the square of the denominator, which is never larger.
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/ExactCriterion.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.ExactCriterion.exact_criterion
+  scope: 'For irrational α and p/q in lowest terms: the expansion with the parity that belongs to the side of p/q
+    exists and is the only one with this parity, the criterion (a) with the denominator q'' of the shortened expansion
+    (0 if n = 0), and (b). The proof solves for the remainder ω as in the prose and uses steps 2 and 3 of nt.good-fractions.recognise.
+    The remark (the bound lies between 1/(2q²) and 1/q², and 4/3 is no convergent of √2) is the separate theorem
+    remark.'

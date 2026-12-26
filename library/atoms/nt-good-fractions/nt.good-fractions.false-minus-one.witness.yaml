@@ -1,0 +1,48 @@
+id: nt.good-fractions.false-minus-one.witness
+kind: witness
+cluster: nt-good-fractions
+status: draft
+title: Thirty-four
+gist: Two solutions in fractions give a solution modulo every number, but the period of the square root of thirty-four
+  is even.
+body: |-
+  *The example*
+
+  Let $d=34$.
+
+  *Solutions modulo every number*
+
+  We have $\bigl(\frac53\bigr)^2-34\bigl(\frac13\bigr)^2=-1$ and $\bigl(\frac35\bigr)^2-34\bigl(\frac15\bigr)^2=-1$. Let $m=3^am'$, where $3$ does not divide $m'$. Modulo $m'$ the number $3$ has an inverse $u$, and $x=5u$, $y=u$ is a solution. Modulo $3^a$ the number $5$ has an inverse $v$, and $x=3v$, $y=v$ is a solution. By the Chinese remainder theorem there are integers $x,y$ that agree with the first pair modulo $m'$ and with the second modulo $3^a$. They are a solution modulo $m$.
+
+  *No solution in integers*
+
+  We have $\sqrt{34}=[5;\overline{1,4,1,10}]$, with the least period $4$. By [[nt.units.pell-fraction]] there is no solution with $-1$.
+
+  *What is true*
+
+  For a prime $d\equiv1\pmod4$ there is always a solution [[nt.good-fractions.minus-one-prime]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.good-fractions.false-minus-one
+requires:
+- atom: nt.units.pell-fraction
+  capability: apply
+  reason: Minus one can be reached exactly if the period is odd.
+parts:
+- id: the-example
+  title: The example
+- id: solutions-modulo-every-number
+  title: Solutions modulo every number
+- id: no-solution-in-integers
+  title: No solution in integers
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/FalseMinusOne.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.FalseMinusOne.false_minus_one
+  scope: 'For d = 34: the two solutions in fractions, a solution of x²-34y² ≡ -1 modulo every m ≥ 1 by the inverses
+    of 3 and 5 and the Chinese remainder theorem, the least period 4 of √34, no solution of x²-34y² = -1 in integers,
+    and the negation of the claim for all non-square d ≥ 2. The absence of solutions comes from the certificate
+    of nt.units.pell-fraction, as in the prose. The last paragraph on primes is the certificate of nt.good-fractions.minus-one-prime.'

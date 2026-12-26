@@ -1,0 +1,18 @@
+id: nt.good-fractions.coth
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: A number with digits in arithmetic progression
+gist: The hyperbolic cotangent of one over an integer s has the partial quotients s, 3s, 5s and so on.
+body: |-
+  (Euler, Lambert) For every integer $s\ge1$
+  $$\coth\frac1s=\frac{e^{2/s}+1}{e^{2/s}-1}=[s;3s,5s,7s,\ldots].$$
+  In particular $\frac{e+1}{e-1}=[2;6,10,14,\ldots]$ and $\frac{e^2+1}{e^2-1}=[1;3,5,7,\ldots]$. So these numbers are irrational, and none of them is a root of a quadratic polynomial with integer coefficients. The same holds for $e$ and $e^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.units.periodic
+  reason: These digits have a rule, but they do not repeat.

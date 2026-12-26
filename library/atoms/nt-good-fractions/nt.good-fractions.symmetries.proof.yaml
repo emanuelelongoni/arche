@@ -1,0 +1,57 @@
+id: nt.good-fractions.symmetries.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: A symmetry shifts the digits
+gist: A symmetry can be arranged so that it writes the number in terms of itself in the way in which digits do,
+  and then it is a whole number of periods.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The equation says $c\alpha^2+(d-a)\alpha-b=0$. If $\alpha$ is no root of a quadratic polynomial with integer coefficients, then $c=0$. Then $ad=\pm1$ and $(d-a)\alpha=b$, so $a=d$ and $b=0$, because $\alpha$ is irrational. In the same way every element of $G$ with $c=0$ is $\pm1$, for every irrational $\alpha$.
+
+  *Step 2.* Let $\alpha$ be periodic from the beginning and $g=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in G$ with $c\ne0$. After replacing $g$ by one of $\pm g,\pm g^{-1}$ we have $c\ge1$ and $0\le d\le c$. If moreover $c=1$, then $ad-bc$ is $-1$ for $d=0$ and $1$ for $d=1$. By [[nt.units.periodic]] $\alpha>1$, and the other root $\bar\alpha$ satisfies $-1<\bar\alpha<0$. Let $\lambda=c\alpha+d$ and $\bar\lambda=c\bar\alpha+d$. The column $(\alpha,1)$ is multiplied by $\lambda$ under $g$, and $(\bar\alpha,1)$ by $\bar\lambda$. So $\lambda\bar\lambda=ad-bc=\pm1$. Since $\lambda$ is irrational, one of $\pm\lambda,\pm\lambda^{-1}$ is larger than $1$. So we may assume $\lambda>1$, and then $|\bar\lambda|<1$. Now $c(\alpha-\bar\alpha)=\lambda-\bar\lambda>0$, so $c\ge1$. And $d=\bar\lambda-c\bar\alpha$ lies strictly between $-1$ and $c+1$. Finally let $c=1$. If $d=0$, then $\bar\lambda=\bar\alpha<0$. If $d=1$, then $\bar\lambda=\bar\alpha+1>0$. This gives the sign of $\lambda\bar\lambda$.
+
+  *Step 3.* Part (b) holds. Clearly $\eta\in G$. Under $\eta$ the column $(\alpha,1)$ is multiplied by a number larger than $1$, which is $q_{l-1}\alpha+q_{l-2}$. So under $\eta^k$ it is multiplied by the $k$-th power of this number, and all powers of $\eta$ are different. Let $g\in G$, not $\pm1$, be arranged as in the second step. We apply [[nt.good-fractions.recognise]] to $\alpha=\frac{a\alpha+b}{c\alpha+d}$ with $\omega=\alpha>1$. So $g$ is the product of the matrices of the first $n+1$ partial quotients of $\alpha$, and $\alpha_{n+1}=\alpha$. Then $n+1$ is a period, so it is a multiple of $l$, and $g$ is a power of $\eta$.
+
+  *Step 4.* Part (c) holds. By [[nt.units.periodic]] some $\alpha_k$ is periodic from the beginning, and $\alpha$ comes from $\alpha_k$ by an integer matrix $A$ with the determinant $\pm1$. The matrix $g$ fixes $\alpha_k$ exactly if $AgA^{-1}$ fixes $\alpha$. So (b) carries over. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.symmetries
+requires:
+- atom: nt.units.periodic
+  capability: apply
+  reason: Periodic digits belong to quadratic numbers, and purely periodic ones to reduced numbers.
+- atom: nt.good-fractions.recognise
+  capability: apply
+  reason: It reads digits from a matrix.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Numbers of higher degree
+- id: s2
+  output: Let $\alpha$ be periodic from the beginning and $g=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in G$ with $c\ne0$.
+  title: The size of the entries
+- id: s3
+  output: Part (b) holds.
+  title: A power of the period
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Quadratic numbers in general
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Symmetries.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Symmetries.symmetries
+  scope: 'G is a subgroup of GL₂(ℤ), the group of all integer matrices with determinant ±1. All three parts: (a)
+    G = {1,-1} if α is no root of a quadratic polynomial with integer coefficients; (b) G = {±η^k} for the product
+    η of the matrices of the least period; (c) for every irrational quadratic α an η in G of infinite order with
+    G = {±η^k}. The proof has the four steps of the prose. That η has infinite order is shown by its factor cα+d
+    > 1, not by the growth of the entries.'

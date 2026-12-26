@@ -1,0 +1,32 @@
+id: nt.good-fractions.recognise
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: An equation that shows the digits
+gist: If a number is written with an integer matrix of determinant one or minus one and a remainder larger than
+  one, then the first column of the matrix is a convergent.
+body: |-
+  Let $p,p',q,q'$ be integers with $q\ge1$, $0\le q'\le q$ and $pq'-p'q=\pm1$. Let $\omega>1$ be a real number and
+  $$\alpha=\frac{p\,\omega+p'}{q\,\omega+q'}.$$
+  If $q=1$, suppose also that $pq'-p'q$ is $1$ for $q'=1$ and $-1$ for $q'=0$.
+
+  Then there are an $n\ge0$ and integers $b_0$ and $b_1,\ldots,b_n\ge1$ with
+  $$\begin{pmatrix}b_0&1\\1&0\end{pmatrix}\cdots\begin{pmatrix}b_n&1\\1&0\end{pmatrix}=\begin{pmatrix}p&p'\\q&q'\end{pmatrix}\qquad\text{and}\qquad\alpha=[b_0;b_1,\ldots,b_n,\omega].$$
+  So if $\alpha$ is irrational, then $b_0,\ldots,b_n$ are its first partial quotients, $\frac pq$ is a convergent, and $\omega$ is the number $\alpha_{n+1}$ of [[nt.approx.continued-fraction]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.matrix
+  capability: apply
+  reason: It writes a continued fraction as a product of matrices.
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Recognise.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Recognise.recognise
+  scope: 'The whole statement: the product of the digit matrices, α = [b₀; b₁, …, bₙ, ω], and for irrational α the
+    first partial quotients, the convergent, the column before it and ω = α_{n+1}, all for the partial quotients
+    of the certificate of nt.approx.continued-fraction. The digits are the first n+1 terms of a sequence whose later
+    terms are not used. The three steps are those of the prose, with the two expansions of a fraction, the product
+    and the determinant taken from the certificates of nt.digits.euclid and nt.digits.matrix. The remark on the
+    condition for q = 1 is the separate theorem condition_needed.'

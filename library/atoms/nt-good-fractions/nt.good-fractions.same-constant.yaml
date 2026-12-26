@@ -1,0 +1,22 @@
+id: nt.good-fractions.same-constant
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: Numbers with the same end resist equally
+gist: The best constant in the approximation of an irrational number by fractions depends only on the end of its
+  digits.
+body: |-
+  For an irrational number $\alpha$ let $M(\alpha)$ be the supremum of all $c>0$ for which there are infinitely many fractions $\frac pq$ in lowest terms with $q\ge1$ and
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{c\,q^2}.$$
+  It may be $\infty$. If $\beta=\frac{a\alpha+b}{c\alpha+d}$ with integers and $ad-bc=\pm1$, then $M(\beta)=M(\alpha)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: nt.good-fractions.same-end
+  reason: Numbers with the same end are connected by such a matrix.
+- relation: illuminates
+  target: nt.continued-fractions.markov
+  reason: The constant defined there depends only on the end.

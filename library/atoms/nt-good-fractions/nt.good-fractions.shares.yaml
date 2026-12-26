@@ -1,0 +1,27 @@
+id: nt.good-fractions.shares
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: The share of large digits
+gist: Among the numbers with given first digits those whose next digit is large have a fixed share at least, so
+  numbers with bounded digits have length zero.
+body: |-
+  Let $M\ge1$ and $k\ge0$ be integers. All numbers here are irrational.
+
+  (a) Let $a_1,\ldots,a_k\ge1$ be integers. The numbers in $(0,1)$ whose first digits after $0$ are $a_1,\ldots,a_k$ are the irrational numbers of an interval. Those among them with $a_{k+1}>M$ are the irrational numbers of a smaller interval, whose length has the share
+  $$\frac{1+\beta}{M+1+\beta}\ge\frac1{M+1},\qquad\text{with}\quad\beta=\frac{q_{k-1}}{q_k}.$$
+
+  (b) The numbers in $(0,1)$ with $a_1,\ldots,a_k\le M$ lie in finitely many intervals of total length at most $\bigl(\frac M{M+1}\bigr)^k$.
+
+  (c) The set of all irrational numbers whose partial quotients are bounded has Lebesgue measure $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: nt.continued-fractions.bounded
+  reason: By this theorem the numbers with bounded digits are the badly approximable ones.
+- relation: contrasts-with
+  target: ana.ergodic.digits
+  reason: That theorem describes all digits of almost every number, and its proof is much deeper.

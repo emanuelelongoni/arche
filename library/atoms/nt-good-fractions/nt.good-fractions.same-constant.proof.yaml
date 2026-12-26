@@ -1,0 +1,53 @@
+id: nt.good-fractions.same-constant.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Move the fractions too
+gist: The same matrix moves the fractions near the first number to fractions near the second, and it changes the
+  error times the square of the denominator by a factor that tends to one.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\frac xy$ be a fraction in lowest terms with $y\ge1$, let $u=ax+by$ and $v=cx+dy$, and let $v\ne0$. Then $\frac uv$ is in lowest terms, and
+  $$v^2\Bigl|\beta-\frac uv\Bigr|=y^2\Bigl|\alpha-\frac xy\Bigr|\cdot\frac{|c\frac xy+d|}{|c\alpha+d|}.$$
+  Since the matrix has an inverse with integer entries, a common divisor of $u$ and $v$ divides $x$ and $y$. The formula follows from
+  $$\frac{a\alpha+b}{c\alpha+d}-\frac{at+b}{ct+d}=\frac{(ad-bc)(\alpha-t)}{(c\alpha+d)(ct+d)}$$
+  for $t=\frac xy$, because $v=y(ct+d)$.
+
+  *Step 2.* We have $M(\beta)\ge M(\alpha)$. By [[nt.approx.criterion]] $M(\alpha)\ge1$. Let $0<c_1<c_0<M(\alpha)$. There are infinitely many fractions $\frac xy$ with $y^2|\alpha-\frac xy|<\frac1{c_0}$. They converge to $\alpha$, because each denominator occurs only finitely often. So the last factor in the first step tends to $1$, and for all but finitely many of them $v\ne0$ and $v^2|\beta-\frac uv|<\frac1{c_1}$. Different fractions $\frac xy$ give different $\frac uv$. So $M(\beta)\ge c_1$.
+
+  *Step 3.* We have $M(\beta)=M(\alpha)$. The inverse matrix carries $\beta$ to $\alpha$, and its determinant is $\pm1$ too. Use the second step for it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.same-constant
+requires:
+- atom: nt.approx.criterion
+  capability: apply
+  reason: There are infinitely many fractions with the constant one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\frac xy$ be a fraction in lowest terms with $y\ge1$, let $u=ax+by$ and $v=cx+dy$, and let $v\ne0$.
+  title: The error of the moved fraction
+- id: s2
+  output: We have $M(\beta)\ge M(\alpha)$.
+  title: The constant does not become smaller
+  after:
+  - s1
+- id: s3
+  output: We have $M(\beta)=M(\alpha)$.
+  title: Equality
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/SameConstant.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.SameConstant.same_constant
+  scope: M(α) is the supremum in the extended real numbers of all c > 0 for which infinitely many rational numbers
+    r satisfy |α-r| < 1/(c·den(r)²). For irrational α and integers with ad-bc = ±1, M((aα+b)/(cα+d)) = M(α); also
+    M(α) ≥ 1, and the value ∞ occurs (digits 1, 2, 3, …). The proof has the three steps of the prose, with an explicit
+    bound in place of the limit of the last factor. M(α) ≥ 1 is taken from the error formula for convergents, not
+    from nt.approx.criterion.

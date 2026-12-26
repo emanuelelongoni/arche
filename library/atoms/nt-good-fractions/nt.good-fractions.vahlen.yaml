@@ -1,0 +1,23 @@
+id: nt.good-fractions.vahlen
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: One of two neighbours is very good
+gist: Of two successive convergents at least one has an error below one half over the square of its denominator.
+body: |-
+  (Vahlen) Let $\alpha$ be irrational and $k\ge1$. At least one of the two convergents $\frac pq=\frac{p_{k-1}}{q_{k-1}}$ and $\frac pq=\frac{p_k}{q_k}$ satisfies
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{2q^2}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.continued-fractions.hurwitz
+  reason: Three successive convergents allow a better constant.
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Vahlen.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Vahlen.vahlen
+  scope: The whole statement, for irrational α and k ≥ 1. The proof adds the two errors to 1/(qq') by the sides
+    and the determinant of the certificate of nt.approx.convergents, and excludes the equal case q = q' = 1 as in
+    the prose.

@@ -1,0 +1,56 @@
+id: x.nt.good-fractions.three-cosines.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: One denominator for three numbers
+gist: The cosine is near one if its argument is near a multiple of the full turn, and one integer brings all three
+  arguments there.
+body: |-
+  *The answer*
+
+  There is such an $n$ with $1\le n\le77^3=456533$.
+
+  *The argument*
+
+  *Step 1.* There are integers $n,p_1,p_2,p_3$ with $1\le n\le77^3$ for which $n\alpha_i-p_i$ has an absolute value less than $\frac1{77}$ for $i=1,2,3$, where $\alpha_1=\frac1{2\pi}$, $\alpha_2=\frac{\sqrt2}{2\pi}$ and $\alpha_3=\frac{\sqrt3}{2\pi}$. This is (a) of [[nt.good-fractions.simultaneous]] with $m=3$ and $N=77$.
+
+  *Step 2.* This $n$ is as wanted. The three arguments $n$, $n\sqrt2$ and $n\sqrt3$ are $2\pi n\alpha_i$. They differ from $2\pi p_i$ by less than $\frac{2\pi}{77}$. Since $\cos x\ge1-\frac{x^2}2$ for all real $x$, the sum of the three cosines is larger than
+  $$3-\frac32\Bigl(\frac{2\pi}{77}\Bigr)^2=3-\frac{6\pi^2}{5929}>3-0.01,$$
+  because $6\pi^2<59.29$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=0$ the sum is $3$. The solution shows that the waves come back near their start, and for every bound below $3$ in place of $2.99$ it works in the same way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.three-cosines
+requires:
+- atom: nt.good-fractions.simultaneous
+  capability: apply
+  reason: It finds one denominator for three numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are integers $n,p_1,p_2,p_3$ with $1\le n\le77^3$ for which $n\alpha_i-p_i$ has an absolute value
+    less than $\frac1{77}$ for $i=1,2,3$, where $\alpha_1=\frac1{2\pi}$, $\alpha_2=\frac{\sqrt2}{2\pi}$ and $\alpha_3=\frac{\sqrt3}{2\pi}$.
+  title: Three numbers with one denominator
+- id: s2
+  output: This $n$ is as wanted.
+  title: The cosines
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/ThreeCosines.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.ThreeCosines.three_cosines
+  scope: 'The whole statement: an n with 1 ≤ n ≤ 77³ = 456533 for which the sum of the three cosines is larger than
+    2.99. The proof applies part (a) of the certificate of nt.good-fractions.simultaneous to the three numbers of
+    the prose with N = 77, and then uses cos x ≥ 1 - x²/2 and 6π² < 59.29. The remark (the sum is 3 for n = 0, and
+    every bound below 3 is exceeded by some n ≥ 1) is the separate theorem remark.'

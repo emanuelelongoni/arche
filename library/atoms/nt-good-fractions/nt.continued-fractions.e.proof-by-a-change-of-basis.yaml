@@ -1,0 +1,68 @@
+id: nt.continued-fractions.e.proof-by-a-change-of-basis
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Slide a matrix along the digits
+gist: The digits of a simpler number are turned into the digits of e by moving a matrix with determinant minus two
+  through the product.
+body: |-
+  *The idea*
+
+  We have $e=\frac{w+1}{w-1}$ with $w=\frac{e+1}{e-1}=[2;6,10,14,\ldots]$. The digits of $w$ are matrices, and so is the step from $w$ to $e$. One lets this last matrix pass through the others.
+
+  *The argument*
+
+  Let $D(a)=\begin{pmatrix}a&1\\1&0\end{pmatrix}$ and $C=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. A matrix $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ carries a number $x$ to $\frac{ax+b}{cx+d}$, and a product carries it step by step.
+
+  *Step 1.* For every integer $m\ge0$ we have $C\,D(4m+2)=D(1)\,D(2m)\,D(1)\,C$. Both sides are $\begin{pmatrix}4m+3&1\\4m+1&1\end{pmatrix}$.
+
+  *Step 2.* For every $n\ge1$ the number $e$ is the image of $u_n=\frac{w_n+1}{w_n-1}$ under $\prod_{m=0}^{n-1}D(1)D(2m)D(1)$, where $w_n=[4n+2;4n+6,\ldots]$. By [[nt.good-fractions.coth]] $w$ is the image of $w_n$ under $D(2)D(6)\cdots D(4n-2)$. So $e$ is the image of $w_n$ under $C\,D(2)\cdots D(4n-2)$. By the first step this product is $\prod_{m=0}^{n-1}D(1)D(2m)D(1)\cdot C$.
+
+  *Step 3.* The partial quotients of $e$ are $2,1,2,1,1,4,1,1,6,1,\ldots$ and $e$ is irrational. We have $D(1)D(0)D(1)=D(2)$. So by the second step
+  $$e=[2;1,2,1,1,4,1,\ldots,1,2n-2,1,u_n]\qquad\text{with }u_n>1.$$
+  All digits after the first are at least $1$, and the last entry is larger than $1$. So each digit before it is the greatest integer below the number that begins with it, and these are the first partial quotients of $e$. This holds for every $n$, so the digits do not end. $\blacksquare$
+
+  *Remarks*
+
+  The matrix $C$ has the determinant $-2$. So [[nt.good-fractions.same-end]] does not apply, and the digits of $e$ and of $w$ have different ends.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.continued-fractions.e
+requires:
+- atom: nt.good-fractions.coth
+  capability: apply
+  reason: It gives the digits of the simpler number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every integer $m\ge0$ we have $C\,D(4m+2)=D(1)\,D(2m)\,D(1)\,C$.
+  title: An identity of matrices
+- id: s2
+  output: For every $n\ge1$ the number $e$ is the image of $u_n=\frac{w_n+1}{w_n-1}$ under $\prod_{m=0}^{n-1}D(1)D(2m)D(1)$,
+    where $w_n=[4n+2;4n+6,\ldots]$.
+  title: Slide it along
+  after:
+  - s1
+- id: s3
+  output: The partial quotients of $e$ are $2,1,2,1,1,4,1,1,6,1,\ldots$ and $e$ is irrational.
+  title: These are the digits
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/EulerMatrix.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.EulerMatrix.euler
+  scope: The identity C·D(4m+2) = D(1)D(2m)D(1)·C for every m ≥ 0; for every n ≥ 1 the number e is the image of
+    u_n > 1 under the product of the blocks D(1)D(2m)D(1) with m < n; e is the sum of 1/k!, it is irrational, and
+    its partial quotients are 2 and then the blocks 1, 2m, 1 for m ≥ 1. The digits of (e+1)/(e-1) come from the
+    certificate of nt.good-fractions.coth; the older certificate of nt.continued-fractions.e by integrals is not
+    used. The digits are read off by moving C through one digit at a time, which is the product of the second step
+    cut into its blocks. Of the remark only det C = -2 is proved, as EulerMatrix.remark; that the digits of e and
+    of w have different ends is not formalised.

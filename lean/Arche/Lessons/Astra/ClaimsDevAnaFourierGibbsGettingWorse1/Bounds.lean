@@ -42,7 +42,7 @@ lemma half (N : ℕ) {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1/2) :
     intervalIntegral.integral_finsetSum fun k _ => (D_cont k).intervalIntegrable _ _
   have lo := intervalIntegral.integral_nonneg (μ := volume) hx (fun t _ => pos t)
   have up := intervalIntegral.integral_mono_interval (μ := volume) le_rfl hx hu
-    (Filter.Eventually.of_forall pos) (Continuous.intervalIntegrable (f := B) (by unfold B; fun_prop) 0 (1/2))
+    (Filter.Eventually.of_forall pos) (Continuous.intervalIntegrable (u := B) (by unfold B; fun_prop) 0 (1/2))
   rw [hi] at lo
   rw [hi,hi] at up
   simp only [P,D_half,Finset.sum_const,Finset.card_range,nsmul_eq_mul] at up

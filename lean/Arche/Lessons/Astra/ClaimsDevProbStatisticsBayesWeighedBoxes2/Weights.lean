@@ -26,7 +26,6 @@ theorem odds :
   unfold A B
   rw [div_pow, div_pow, one_pow]
   field_simp
-  <;> ring
 
 end
 

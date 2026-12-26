@@ -30,7 +30,8 @@ lemma distinct (j : Fin 3) (hne : j ≠ 2) : law j ≠ law 2 := by
   intro h
   have e := chance j
   rw [h, chance] at e
-  fin_cases j <;> norm_num [heads] at e hne
+  fin_cases j <;> norm_num [heads] at e
+  exact hne rfl
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : ℕ → Ω → Bool}
@@ -45,13 +46,28 @@ lemma never {w : Fin 3 → ℝ} (h : w 2 = 0) : ¬ Learns P X w := by
     simp [posterior, h]
   exact zero_ne_one (tendsto_nhds_unique z hω)
 
+def Defined (X : ℕ → Ω → Bool) (w : Fin 3 → ℝ) : Prop :=
+  ∀ n : ℕ, ∀ ω : Ω, 0 < ∑ j, w j * ∏ i ∈ Finset.range n, mass j (X i ω)
+
+omit [MeasurableSpace Ω] in
+lemma defined (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) (h1 : 0 < w 1) : Defined X w := by
+  intro n ω
+  have t (j : Fin 3) : 0 < ∏ i ∈ Finset.range n, mass j (X i ω) :=
+    Finset.prod_pos fun _ _ => positive _ _
+  exact Finset.sum_pos' (fun j _ => mul_nonneg (hw j) (t j).le)
+    ⟨1, Finset.mem_univ _, mul_pos h1 (t 1)⟩
+
 theorem will_they_agree (h : Sample P (law 2) X) :
     Learns P X ![1/3, 1/3, 1/3] ∧ Learns P X ![99/200, 99/200, 1/100] ∧
     ¬ Learns P X ![1/2, 1/2, 0] ∧ ¬ Learns P X ![0, 1, 0] ∧
+    Defined X ![1/3, 1/3, 1/3] ∧ Defined X ![99/200, 99/200, 1/100] ∧
+    Defined X ![1/2, 1/2, 0] ∧ Defined X ![0, 1, 0] ∧
     ∀ n ω, posterior ![1/2, 1/2, 0] mass X n 2 ω = 0 ∧
       posterior ![0, 1, 0] mass X n 2 ω = 0 ∧ posterior ![0, 1, 0] mass X n 1 ω = 1 := by
   have good (w : Fin 3 → ℝ) (hw : 0 < w 2) : Learns P X w := converge density hw distinct h
-  refine ⟨good _ (by norm_num), good _ (by norm_num), never (by simp), never (by simp), ?_⟩
+  refine ⟨good _ (by norm_num), good _ (by norm_num), never (by simp), never (by simp),
+    ?_, ?_, ?_, ?_, ?_⟩
+  all_goals try exact defined _ (by intro i; fin_cases i <;> norm_num) (by norm_num)
   intro n ω
   have ht : 0 < ∏ i ∈ Finset.range n, mass 1 (X i ω) :=
     Finset.prod_pos fun i _ => positive 1 _

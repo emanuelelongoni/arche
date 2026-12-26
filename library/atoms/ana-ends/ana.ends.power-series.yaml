@@ -1,0 +1,27 @@
+id: ana.ends.power-series
+kind: statement
+cluster: ana-ends
+status: draft
+title: Near a point where the equation breaks down
+gist: If the equation breaks down in a mild way, one solution is a power times a power series, and the other one may need
+  a logarithm.
+body: |-
+  (Fuchs, Frobenius) Let $R>0$, and let $b(x)=\sum_{n\ge0}b_nx^n$ and $c(x)=\sum_{n\ge0}c_nx^n$ be power series with complex coefficients that converge for $|x|<R$. Consider the equation
+  $$x^2u''+x\,b(x)\,u'+c(x)\,u=0\qquad(0<x<R).$$
+  Such a point $0$ is called a *regular singular point*. Let $I(r)=r(r-1)+b_0r+c_0$, and let $r_1,r_2$ be the roots of $I$, with $\operatorname{Re}r_1\ge\operatorname{Re}r_2$. For $x>0$ let $x^r=e^{r\ln x}$.
+
+  (a) There is a solution $u_1(x)=x^{r_1}\sum_{n\ge0}a_nx^n$ with $a_0=1$, and the series converges for $|x|<R$.
+
+  (b) If $r_1-r_2$ is not an integer, there is in the same way a solution $u_2(x)=x^{r_2}\sum_{n\ge0}d_nx^n$ with $d_0=1$, and $u_1,u_2$ are linearly independent.
+
+  (c) If $r_1-r_2$ is an integer, there are a number $K$ and a power series that converges for $|x|<R$ such that
+  $$u_2(x)=K\,u_1(x)\ln x+x^{r_2}\sum_{n\ge0}d_nx^n$$
+  is a solution, and $u_1,u_2$ are linearly independent. If $r_1=r_2$, then $K\ne0$. If $r_1\ne r_2$, it can happen that $K=0$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.series.radius
+  capability: read
+  reason: Know power series and where they converge.

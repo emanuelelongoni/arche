@@ -1,0 +1,45 @@
+id: set.order.false-largest-first.witness
+kind: witness
+cluster: set-order
+status: draft
+title: Six numbers under divisibility
+gist: The largest group leaves two numbers behind that cannot stay together.
+body: |-
+  *The example*
+
+  *Step 1.* The claim fails for the numbers $2,3,4,5,14,30$, ordered by divisibility. Here $2$ divides $4$, $14$ and $30$, and $3$ and $5$ divide $30$. The set $\{3,4,5,14\}$ is an antichain. No other antichain has four elements: with $2$ only $3$ and $5$ can stand, and with $30$ only $4$ and $14$. So this set is taken first. It leaves $2$ and $30$, which are comparable, and so one gets three antichains. But $\{2,3,5\}$ and $\{4,14,30\}$ are two.
+
+  *Where the argument stops*
+
+  *Step 2.* The number of antichains is decided by the longest chain, and a large antichain need not meet every longest chain. The set $\{3,4,5,14\}$ misses the chain $2,30$. The set of all minimal elements meets every longest chain, because a longest chain begins with a minimal element.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: set.order.false-largest-first
+requires:
+- atom: grp.order.height-and-levels
+  capability: compare
+  reason: Minimal elements are the right group to take away.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for the numbers $2,3,4,5,14,30$, ordered by divisibility.
+  title: Six numbers
+- id: s2
+  output: The number of antichains is decided by the longest chain, and a large antichain need not meet every longest
+    chain.
+  title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/LargestFirst.lean
+  declaration: Arche.Lessons.Next.N8Order.LargestFirst.largest_first
+  scope: Both steps. The rule "take a largest antichain, then one of the rest" is defined for every finite set in
+    a partial order; for the six numbers {3,4,5,14} is the only largest antichain, the rule always gives three antichains,
+    and {2,3,5}, {4,14,30} are two, so the claim is false. 2, 30 is a longest chain that the first set misses, and
+    in every partially ordered set each longest finite chain that is not empty contains a minimal element. That
+    the longest chain decides the least number of antichains is the theorem on levels, certified with its own atom
+    and not repeated.

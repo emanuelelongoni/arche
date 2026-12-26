@@ -1,0 +1,222 @@
+title: Fields and groups
+question: How do the fields in between match the subgroups?
+answer: >-
+  A finite group of automorphisms of a field fixes a smaller field, and the degree over it is the order of the group. So different groups fix different fields. In a finite Galois extension the large field is also Galois over every field in between, and so every such field belongs to exactly one subgroup. Large groups belong to small fields. The group announces fields before anybody has seen them, and it says how many symmetries and how many copies each of them has. For infinite groups half of this is still true for free. What can fail is that a group or a field comes back when one goes over and returns.
+belongs: >-
+  A reading belongs if it goes from a group of automorphisms to a field or back. When an extension has as many automorphisms as its degree is known from the inquiry on symmetric extensions. The group of a given equation, solutions by radicals, and infinite Galois extensions are inquiries of their own.
+readings:
+  - id: what-group-automorphisms-fix
+    question: What does a group of automorphisms fix?
+    role: spine
+    answer: >-
+      A field. If the group is finite, one finds its elements by adding up over the group, and the large field has as its degree over the fixed field exactly the order of the group. This holds for every field and every finite group, and no further automorphism fixes the same field.
+    opening: >-
+      Take a number other than $0$ and $1$. Apply $x\mapsto1-x$ and $x\mapsto\frac1x$ as often as you like. From $3$ you get $3,-2,\frac13,-\frac12,\frac23,\frac32$ and nothing else. Their sum is $3$. Start with $5$ instead: $5,-4,\frac15,-\frac14,\frac45,\frac54$, and the sum is $3$ again. The product is $1$ both times. Now start with $2$. Only $2,-1,\frac12$ come, but each of them in two ways. Counted twice, they have the sum $3$ and the product $1$ again. Now add the squares of the six numbers. Is this result the same for every start too? And if it is not, which other starts give the same result as $3$?
+    able:
+      - find the degree of a field over the fixed field of a finite group without knowing the fixed field
+      - prove that a guessed function generates the fixed field by comparing two degrees
+      - produce fixed elements by adding up over the group, and say when such a sum tells nothing
+    needs:
+      symmetric-extension/when-many-enough: What an automorphism over a field is, and that a finite extension has at most as many of them as its degree.
+      seen-from-below/one-equation-or-none: The degree of the field of one element is the degree of its minimal polynomial.
+      elimination/how-many-solutions: Homogeneous linear equations with more unknowns than equations have a solution that is not $0$, over every field.
+    helps:
+      orbit-counting/average: Adding up over a group, there in order to count orbits.
+      projective/what-photograph-keeps: The cross-ratio of four points on a line. Only the last section uses it.
+    atoms: [fld.galois.artin, fld.galois.independence, fld.between.orbit-sum, fld.between.four-points]
+    shows:
+      terms: [fld.galois.group]
+      proofs: [fld.galois.artin.proof-by-equations, fld.galois.independence.proof, fld.between.orbit-sum.proof, fld.between.four-points.proof]
+    leaves:
+      fld.galois.equivalent: Four ways to say Galois. Known from the inquiry on symmetric extensions.
+      fld.fixing.checklist: A field $K$ lies in the fixed field of $J$ exactly if $J$ lies in the group of $K$. A line of the next page.
+      fld.fixing.degree: An extension of degree $1$ is no extension. Known.
+      fld.fixing.index: A subgroup of index $1$ is the whole group. Known.
+      fld.fixing.generator: An automorphism fixes the field of an element exactly if it fixes the element. A line, used in the examples.
+    leads:
+      galois/why-nothing-lost-either-direction: Every subgroup has its field. Has every field in between its subgroup?
+      descent/what-form-object-look-like: Adding up over the group finds fixed vectors in larger spaces too, and the shortest relation shows that they stay independent over the large field.
+      separable/one-theorem-behind-both: Another proof looks at the ring that the group generates together with all multiplications. It works for derivations too.
+    note: >-
+      The sum of the squares is $\frac{289}{18}$ for $3$, and for $5$ it is $\frac{8661}{200}$, so it is not constant. But it is the same for all six numbers that belong to one start. Constant is one thing and fixed is another, and this is the turn of the page. Then pass from numbers to functions: $f(x)\mapsto f(1-x)$ is an automorphism of the field $\mathbb Q(x)$. Always add over the group and not over the different images, so that $2$ is counted twice in the opening. Let $j$ be the function of the exercise x.fld.galois.six-functions, which is the worked example of the page. The sum of the squares is $2j-3$, and the page finds that every expression with the same value for all six functions is a rational function of $j$. A comparison of degrees does it: the variable satisfies an equation of degree $6$ over the field of $j$. Nobody has to guess $j$. The polynomial with the six functions as its roots is $T^6-3T^5+eT^4-(2e-5)T^3+eT^2-3T+1$. It reads the same from both ends, since the six are closed under $x\mapsto\frac1x$, and it has the same value at $0$ and $1$, since they are closed under $x\mapsto1-x$. So all coefficients lie in $\mathbb Q(e)$, and the variable has degree at most $6$ over this field. The sum of the squares is $9-2e$, and $j=6-e$. So the number of the opening generates everything that is fixed.
+      The wrong turn is this. The polynomial with the orbit of $a$ as its roots has fixed coefficients, so each element has at most the degree $|G|$, and so the extension has at most the degree $|G|$. It breaks at the second so. In $\mathbb F_p(x,y)$ over the field of the $p$th powers every element has at most the degree $p$, and the extension has degree $p^2$ (fld.galois.false-primitive). That example has no symmetries. For a fixed field the step could be repaired with the theorem on one generator, because all elements are separable, but here is a way without it. The repair is the proof that teaches most, the shortest solution of a system with more unknowns than equations. Its first step is known to the reader as the bound for the number of automorphisms, so show the second step. Pause where an automorphism is applied to all equations: they only change places. The independence of automorphisms is the same trick, and it is the reason why the sums over the group are not all $0$, also when the order of the group is $0$ in the field.
+      The last section is geometry, and it may be folded. The six functions are the six values that the cross-ratio of four points takes when the points are reordered. So $j$ decides which sets of four points on a line can be photographed onto each other. Two facts on the cross-ratio are quoted. If the page gets too long, leave this section out and point to the statement. The picture is the graph of $j$ over the real numbers with horizontal lines. A line above $\frac{27}4$ meets it in six points, and the one at $\frac{27}4$ touches it at $-1$, $\frac12$ and $2$. Close with x.fld.between.fixed-functions.
+
+  - id: why-nothing-lost-either-direction
+    question: Do the subgroups find every field in between?
+    role: spine
+    answer: >-
+      Yes, and each exactly once, if the extension is finite and Galois. The way from a group to its field and back is the theorem of Artin. The way from a field to its group and back works for another reason: the large field is Galois over every field in between. So one list, read in two directions, contains all fields and all subgroups.
+    opening: >-
+      Let $c=\sqrt[4]2$, and let $L$ be the field of all four complex roots $c,ic,-c,-ic$ of $X^4-2$. Which fields lie between the rational numbers and $L$? One sees $\mathbb Q$ and $L$, then $\mathbb Q(\sqrt2)$, $\mathbb Q(i)$, $\mathbb Q(i\sqrt2)$, then $\mathbb Q(\sqrt2,i)$, $\mathbb Q(c)$, $\mathbb Q(ic)$. These are eight. But the automorphisms of $L$ are the symmetries of the square of the four roots, and this group has ten subgroups. Are there two more fields, or do two subgroups go without?
+    able:
+      - list all fields between two given ones from the subgroups of the group, with a generator for each
+      - read the degree of a field as an index, and find intersections and joins of fields in the group
+      - decide whether a number generates the whole field by looking at what fixes it
+    needs:
+      galois/what-group-automorphisms-fix: The theorem of Artin, and sums over the group. They work for the roots of an equation as they do for substitutions.
+      symmetric-extension/when-many-enough: The ways to say Galois. From them it follows that a Galois extension of $K$ is Galois over every field in between.
+      symmetric-extension/what-may-roots-do: The eight symmetries of the square of the roots of $X^4-2$.
+    helps:
+      two-orders/fits-all-of-these: Two lists that are read in opposite directions, and what is free about them.
+      subgroups/lattice: The pattern of all subgroups of a group.
+    atoms: [fld.galois.correspondence, fld.between.meet-join]
+    shows:
+      proofs: [fld.galois.correspondence.proof, fld.between.meet-join.proof]
+      examples: [fld.between.eg-ten-fields]
+      refutes: [fld.between.false-middle-step]
+    leaves:
+      fld.fixing.degree-index: The degree is the index. Part of the theorem.
+      fld.fixing.reverse: Both ways reverse inclusions. Part of the theorem.
+      fld.fixing.bounds: Intersections and joins in the example with eight corners. A case of the statement on intersections and joins.
+    leads:
+      galois/what-symmetries-has-middle-field: The ten fields do not look alike. Some have a symmetric place in the diagram and some come in pairs. What does the subgroup say about the field itself?
+      constructible/which-lengths-out-reach: An extension of degree $4$ without a field of degree $2$ in it gives a length that ruler and compass do not reach, though its degree is a power of $2$.
+      dual/what-subspace-become-among-measurements: Subspaces of a space and of its dual are matched in the same reversed way. The two theorems are only alike. There one extends measurements from a subspace and compares dimensions, and here one needs automorphisms.
+      descent/which-rings-are-finite-sets: The correspondence is a case of a larger one, between rings that fall apart over $L$ and finite sets on which the group acts. A field in between belongs to the set of the cosets of its group.
+      infinite-galois/why-topology-needed: For an infinite Galois extension a subgroup may be lost. Which ones are kept?
+    note: >-
+      Leave both diagrams empty in two places at first. The missing groups are those of the reflections that exchange neighbouring corners. An orbit sum finds the field of the first, $c+ic=(1+i)c$. The fourth power of this number is $-8$, so the group has announced a root of $X^4+8$ before anybody saw it.
+      The wrong turn is that over and back must be the identity because both ways are defined by the same condition. The condition gives only that a field lies in the field that comes back. The inclusion is proper for $\mathbb Q$ below $\mathbb Q(\sqrt[3]2)$, where two fields have the same trivial group. Let the reader find which step of the proof uses that no root is missing. The proof that teaches most is the short proof of the theorem, because its two halves have different reasons. Finding ten fields does not show that there is no eleventh, so ask for this before the theorem. Say as a result of the page that the group of $K(a)$ is formed by the automorphisms that fix $a$, so that the degree of $a$ is the number of its images. The next pages use it.
+      A second wrong turn is that a degree $4$ always goes in two steps of $2$. In a Galois extension it does, since a group with four elements has a subgroup with two. For a root of $X^4-2X-2$ it does not. That this polynomial is irreducible is Eisenstein's criterion, which is quoted. The picture is the diagram of the ten subgroups upside down beside the diagram of the ten fields. Close with x.fld.between.cube-root.
+
+  - id: what-symmetries-has-middle-field
+    question: Which symmetries does a field in between have itself?
+    role: spine
+    answer: >-
+      Those that come from automorphisms of the large field that carry it to itself. In the group they form the normaliser $N$ of the subgroup $H$, and what is left of them on the field in between is $N/H$. The images of the field under all automorphisms, itself included, are one for each conjugate of $H$. So the degree is the number of symmetries times the number of copies, and the field is Galois over the small one exactly if it has only one copy.
+    opening: >-
+      Go back to the ten fields between $\mathbb Q$ and the field of the four roots $c,ic,-c,-ic$ of $X^4-2$. The quarter turn sends $c$ to $ic$, so it carries the field $\mathbb Q(c)$ to the field $\mathbb Q(ic)$. The two are different, and they are copies of each other. The field $\mathbb Q(\sqrt2,i)$ also has degree $4$, but every automorphism carries it to itself. The group of $\mathbb Q(c)$ consists of the identity and the reflection in the diagonal through $c$ and $-c$. That of $\mathbb Q(\sqrt2,i)$ consists of the identity and the half turn. Both have two elements. Could you have told from the way in which these two groups lie among the eight symmetries, without looking at the fields, that the first field has a twin and the second has none?
+    able:
+      - find the automorphisms of a field in between from the normaliser of its group
+      - count the copies of a field, and decide when two fields in between are isomorphic over the small one
+      - decide from the group whether a field in between is Galois over the small one
+    needs:
+      galois/why-nothing-lost-either-direction: The correspondence, and the example with ten fields.
+      places-for-a-field/how-many-places: An extension has at most as many embeddings as its degree.
+      quotient-group/centralisers-and-normalisers: The normaliser of a subgroup.
+      homs/dividing-out-the-kernel: A homomorphism onto a group makes it a quotient by the kernel.
+      galois/what-group-automorphisms-fix: The degree over the fixed field is the order of the group. So the number of automorphisms divides the degree.
+    helps:
+      places-for-a-field/every-or-none: Normal extensions have the same image under all embeddings.
+      coset-actions/conjugate-subgroups: Conjugate subgroups give the same action.
+    atoms: [fld.galois.normal-subgroups, fld.between.middle-symmetries]
+    shows:
+      proofs: [fld.galois.normal-subgroups.proof, fld.between.middle-symmetries.proof]
+      examples: [fld.between.eg-three-quartics]
+      refutes: [fld.galois.false-tower]
+    leads:
+      coset-actions/maps: The embeddings of the field in between are the cosets of its group, with the large group acting on them. The maps of such a set to itself that respect the action are $N/H$ too, and by the theorem here this is the same count.
+      coverings/how-coverings-match-subgroups: A covering of a space has symmetries as well, and there too they are a normaliser divided by a subgroup. That needs its own hypotheses and its own proof.
+      group-of-equation/what-cubic-show: For an irreducible cubic over $\mathbb Q$ whose group is all of $S_3$, the subgroup of order $3$ is the only normal one between the ends. Its field is generated by one square root, and the page says which.
+      radicals/what-radical-step-look-like: A normal subgroup with a commutative quotient is what adjoining a root leaves in the group, once the roots of $1$ are there.
+    note: >-
+      The answer to the opening is yes. If one conjugates the reflection with a quarter turn, one gets the reflection in the other diagonal. The half turn stays the half turn under every conjugation. After the theorem come the fields of degree $4$ with $4\cdot1$, $2\cdot2$ and $1\cdot4$ as the numbers of symmetries and copies. That symmetries times copies is the degree has been met before with embeddings. New is that both numbers can be read in the group. A root of $X^4-2X-2$ gives one symmetry and four copies, by the page before: a symmetry that is not the identity would produce a field of degree $2$ inside.
+      The wrong turn is to take a symmetry of the large field and restrict it to the field in between. It breaks because the image need not be the same field: the quarter turn carries $\mathbb Q(c)$ to $\mathbb Q(ic)$. What is true is that the image belongs to the conjugate subgroup. The proof that teaches most is that of the statement on symmetries and copies. A count of embeddings gives that every symmetry of the field in between comes from above. The rest is one conjugation. The known theorem on normal subgroups is its extreme case. Ask also for the smallest field in between over which $M$ is Galois. It is the field $L^N$, and for $\mathbb Q(c)$ it is $\mathbb Q(\sqrt2)$. That two Galois steps need not make one is known. Now the group shows the reason: a normal subgroup of a normal subgroup need not be normal.
+      The picture is the diagram of the ten fields once more. Two pairs are joined by a double arrow, and the six fields that every automorphism carries to themselves are drawn in another colour. Close with x.fld.between.copies.
+
+  - id: what-all-eighth-roots-unity
+    question: Which square roots hide in a regular polygon?
+    role: tangent
+    answer: >-
+      One for each subgroup of index $2$ in the group of units modulo the number $n$ of corners. For an odd prime number $p$ of corners there is exactly one, the square root of $p$ or of $-p$, depending on the remainder of $p$ modulo $4$. For eight corners there are three, $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$.
+    opening: >-
+      Number the corners of a regular heptagon on the unit circle by $0,\dots,6$, with corner $0$ at the number $1$. Add the corners $1$, $2$ and $4$ as complex numbers. The sum is $\frac{-1+\sqrt{-7}}2$. Seven equal steps round a circle, and out comes a square root. The corners $1$, $2$ and $3$ give nothing of the kind. What is special about $1,2,4$, and does the heptagon hide the square root of another number, one that is not a rational multiple of $\sqrt{-7}$?
+    able:
+      - find all fields of degree $2$ in the field of an $n$th root of unity for small $n$
+      - write a square root as a sum of roots of unity
+      - decide from the set of exponents which degree a sum of roots of unity has, if the number of corners is prime
+    needs:
+      galois/why-nothing-lost-either-direction: Fields of degree $2$ belong to subgroups of index $2$, and the degree of a number is the number of its images.
+      cyclic/units-prime: The units modulo a prime number form a cyclic group.
+      cyclic/every-divisor: A cyclic group has one subgroup for each divisor of its order.
+    atoms: [fld.between.one-square-root, fld.galois.cyclotomic, nt.reciprocity.gauss-sum-square]
+    shows:
+      proofs: [fld.between.one-square-root.proof, nt.reciprocity.gauss-sum-square.proof]
+      examples: [fld.between.eg-heptagon]
+    leaves:
+      fld.fixing.fields: The five fields for eight corners. Contained in the example.
+      fld.fixing.groups: Their groups. Contained in the example.
+      fld.fixing.bounds: Intersections and joins for eight corners. A drill.
+      fld.fixing.rows: Which exponents fix which square root. A drill.
+      fld.fixing.signs: The signs of the three square roots under the exponents. A drill.
+      fld.fixing.squares: The squares of the three numbers. A line of the example.
+    leads:
+      reciprocity/how-one-see-law-quadratic: Let $q$ be an odd prime number different from $p$. The automorphism $\zeta\mapsto\zeta^q$ changes the sign of the hidden square root or not. Reading this sign in two ways proves the law of quadratic reciprocity.
+      constructible/which-polygons-can-drawn: A polygon can be drawn if its field goes up in steps of degree $2$. The first step is the square root of this page.
+      kummer/which-fields-made-roots-unity: Every square root of a whole number lies in some field of roots of unity. Which other numbers do?
+      polynomials/which-roots-belong-together: The three pairings of the roots of $X^4+1$ gave three factorisations. Here they belong to the three subgroups with two elements.
+    note: >-
+      Do the heptagon by hand first. The corners $3,5,6$ give the only other image, the two sums add up to $-1$, and in their product the nine terms are three times $1$ and each of $\zeta,\dots,\zeta^6$ once. Say before the theorem that for each unit $a$ modulo $n$ there is exactly one automorphism with $\zeta\mapsto\zeta^a$, and that there are no others. For a prime number $n$ this is Eisenstein's criterion, and in general it is the theorem on roots of unity. Both are quoted. Define the symbol in the Gauss sum on the page: it is $1$ for the squares and $-1$ for the other units, and half of the units are squares.
+      The wrong turn is that any three corners do it. The corners $1,2,3$ have six different images, so their sum has degree $6$. Only a set that a large subgroup preserves gives a small degree. The calculation of the square of the Gauss sum may be folded, since the page has done it for $7$. The proof that teaches most is the one of the theorem, because the group says that there is one square root before anybody calculates.
+      The picture is the heptagon with the two triangles $1,2,4$ and $3,5,6$, and the octagon with three ways to pair the corners $1,3,5,7$. In one of the pairings the sum of a pair is $0$ and says nothing. Close with x.fld.between.corners.
+
+  - id: why-nothing-missing-complex-numbers
+    question: How can a group find a root of an equation?
+    role: tangent
+    answer: >-
+      By leaving no room for fields. The real numbers contribute that real polynomials of odd degree have a real root, and that complex numbers have complex square roots. A group of finite order has a subgroup for the prime number $2$, and a group whose order is a power of $2$ greater than $1$ has a subgroup of index $2$. The correspondence turns these subgroups into fields that analysis forbids. So no larger field of finite degree lies above the complex numbers.
+    opening: >-
+      The graph of $X^5-X-1$ must cross the axis. That of $X^6+X+1$ need not, and it does not. Why must this equation have a complex solution all the same? For odd degree the graph gives a reason, and for degree $2$ the square root does. You know one proof that puts the two together. It passes to sums of pairs of roots, whose number is $15$ here, until the degree is odd. Now take all roots at once, and look at the group of the field that they generate. Could a group of finite order see what is odd and what is even in one stroke?
+    able:
+      - say where each of the two facts about real and complex numbers enters the proof
+      - turn a statement that no extension of a certain degree exists into one that a group has no subgroup of a certain index
+      - carry the argument over to other fields in which odd degrees are impossible
+    needs:
+      galois/why-nothing-lost-either-direction: The correspondence, with the index as the degree.
+      adjoin/one-square-root-for-all: The theorem itself, and the two facts about real and complex numbers.
+      sylow/existence: A finite group has a subgroup whose order is the full power of $2$ in the order of the group.
+      separable/when-one-element-enough-generate: A finite extension in characteristic $0$ is generated by one element.
+    helps:
+      subgroups/maximal: In a finite group every proper subgroup lies in a maximal one.
+    atoms: [ana.complex.fundamental-algebra]
+    shows:
+      proofs: [ana.complex.fundamental-algebra.proof-by-galois-theory]
+    leads:
+      ordered/what-special-about-real-numbers: The square root of a complex number can be found with real square roots alone, by a formula without angles. Then the proof uses of the real numbers only an order, square roots of positive elements and roots for odd degree. In every field with these properties one square root of $-1$ is enough for all equations.
+      sylow/existence: Here a theorem on groups that seemed to be about counting proves something about equations.
+      p-groups/what-maximal-subgroups-p-group: That a group whose order is a power of $p$ greater than $1$ has a subgroup of index $p$ is quoted here. It is the reason why such groups can be climbed in steps of $p$.
+    note: >-
+      The reader has seen a proof with sums of roots. Say in a line what is different: there the degree of an equation is made odd step by step, and here all roots are taken together, and the group is taken apart. The wrong turn is to take the field of one root, of degree $6$ or $8$, and to go down by halves. The page on the correspondence showed an extension of degree $4$ with nothing in between, so such fields need a reason. The theorem of Sylow removes the odd part. Only then is the order of the group a power of $2$, and there, unless the group is trivial, a subgroup of index $2$ exists. This last fact is quoted.
+      The proof that teaches most is the only one. Draw it as a tower: the real numbers, the complex numbers, and a larger field $E$, with two dotted fields that the group demands and analysis forbids. The atom cites the degree as an index from an atom without a proof. It is part of the theorem of the correspondence. Close with x.fld.between.powers-of-two.
+
+  - id: what-common-all-such-reversals
+    question: How much of the correspondence holds without any theorem?
+    role: bridge
+    joins: [two-orders, infinite-galois]
+    answer: >-
+      For every group of automorphisms of every field the closed groups and the closed fields correspond, and this holds without any theorem. The work is to know what is closed. One theorem answers it for finite distances. If a field has finite degree over a closed one, or a group contains a closed one with finite index, then it is closed too, and degree and index agree. Below something closed nothing is promised.
+    opening: >-
+      Which rational functions with rational coefficients satisfy $f(x+1)=f(x)$? Only the constants. So the one substitution $x\mapsto x+1$ leaves no more functions alone than all substitutions $x\mapsto\frac{ax+b}{cx+d}$ with $ad-bc\ne0$ together. Now ask back which substitutions leave these functions alone. The answer is all of them. One substitution went out, and everything came back. Do the same with $x\mapsto1-x$. The functions that it leaves alone are left alone by no other substitution except the identity, so nothing is added. The first substitution generates an infinite group, and the second a group with two elements. Why should this matter?
+    able:
+      - find the closure of a group of substitutions and of a field of rational functions in simple cases
+      - prove that something is closed by comparing a finite degree with a finite index
+      - say which part of the correspondence holds for any relation and which needs fields
+    needs:
+      galois/why-nothing-lost-either-direction: The correspondence for finite Galois extensions.
+      galois/what-group-automorphisms-fix: The shortest solution of a system of equations.
+      two-orders/fits-all-of-these: Asking for everything that fits and asking back is a closure, for every relation.
+      places-for-a-field/how-many-places: An extension has at most as many embeddings as its degree.
+    atoms: [fld.between.closed-steps, grp.order.galois-closure]
+    shows:
+      proofs: [fld.between.closed-steps.proof]
+      examples: [fld.between.eg-one-variable]
+    leaves:
+      grp.order.galois-closed-elements-correspond: That closed things correspond. Known from the inquiry on two orders.
+      cat.polarity.adjunction: The same for any relation. Known there.
+      cat.polarity.bounds: Everything lies in its closure. Known there.
+      cat.polarity.closures: Over and back is a closure. Known there.
+      cat.polarity.halfway: Three times is the same as once. Known there.
+      cat.polarity.images: The closed sets are the images. Known there.
+      cat.adjunction.posets: Pairs of maps between ordered sets. It belongs to the inquiry on adjoints with at most one arrow.
+      grp.abelian.annihilator-correspondence: The same reversal for subgroups of a finite commutative group and its characters. It belongs to duality.
+      grp.abelian.double-annihilator: The closure is trivial there. It belongs to duality.
+      fld.descent.split-algebras: Rings that fall apart over a Galois extension. It belongs to descent.
+    leads:
+      infinite-galois/why-topology-needed: The theorem here holds for infinite groups as well, but only at a finite distance above something closed. For an infinite Galois extension a topology says which subgroups are closed.
+      adjoint-order/where-has-this-been-met: The free half of the theorem is met in many places. In each of them the question what is closed has its own answer.
+      two-orders/fits-all-of-these: Here is a case in which one can say what is closed.
+    note: >-
+      Recall the free half in three lines and do not prove it again. The wrong turn is that for infinite groups everything is lost. It breaks at the group of $x\mapsto1-x$, which sits in the same infinite group and comes back unharmed. So not the size of the surrounding group matters, but whether something closed lies below at a finite distance. The trivial group is closed, and a finite group contains it with finite index. The word above is the main point. The field $\mathbb Q(x)$ is closed and has degree $3$ over $\mathbb Q(x^3)$, and yet $\mathbb Q(x^3)$ is not closed. Closed always refers to one large group. Fix it once, as the group of all automorphisms of $\mathbb Q(x)$. That these are the substitutions of the opening is quoted. Show also by hand why $f(x+1)=f(x)$ forces a constant: if $f\ne0$ had a complex zero or pole $r$, then also $r+1,r+2,\dots$, but there are only finitely many. A rational function without complex zeros and poles is constant. A shorter reason comes with the example.
+      The proof that teaches most is the third step: four numbers in a row that begin and end with $n$. The first two steps are the two halves of the theorem of Artin, and only the second one, the shortest solution with one equation for each coset, needs to be shown again.
+      The picture shows two ladders side by side. A pair with the distance $n$ on one side has at most the distance $n$ on the other, and above a closed rung the distances agree. Hang the second ladder upside down, since larger groups belong to smaller fields. Say at the end that the theorem of Artin and the whole correspondence for finite Galois extensions are contained in the last part of the statement. For the first take for $G$ all automorphisms of $L$, and for the second all automorphisms of $L$ over $K$, so that $L^G=K$. Close with x.fld.between.closures.

@@ -1,0 +1,61 @@
+id: ring.climb.primes-below.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: A largest ideal for which it fails
+gist: An ideal without such primes that is as large as possible would be prime itself or could be split into two
+  larger ones.
+body: |-
+  *The argument*
+
+  *Step 1.* Every ideal of $R$ has such prime ideals. Suppose that some ideals have none. By [[ring.chains.maximal]] there is one, $I$, that lies in no larger one. It is not $R$, because for $R$ one can take $n=0$. It is not prime, because for a prime ideal one can take the ideal itself. So there are $a,b\notin I$ with $ab\in I$. The ideals $I+(a)$ and $I+(b)$ are larger than $I$. So they have such prime ideals, with products inside $I+(a)$ and $I+(b)$. All these prime ideals contain $I$, and the product of all of them lies in
+  $$(I+(a))(I+(b))\subseteq I+(ab)=I .$$
+  So $I$ has such prime ideals too, and this is a contradiction.
+
+  *Step 2.* A prime ideal $Q$ with $I\subseteq Q$ contains some $P_i$. Otherwise there is for each $i$ an $a_i\in P_i\setminus Q$. The product of the $a_i$ lies in $P_1\cdots P_n\subseteq Q$, and this contradicts that $Q$ is prime. For $n=0$ we have $I=R$, and there is no $Q$. If $Q$ is minimal among the prime ideals over $I$, then $Q=P_i$.
+
+  *Step 3.* Part (c) holds. If $a^k\in I$, then $a^k\in P_i$ and so $a\in P_i$ for each $i$. Conversely let $a$ lie in all $P_i$ and $n\ge1$. Then $a^n\in P_1\cdots P_n\subseteq I$. For $n=0$ both sides are $R$.
+
+  *Step 4.* Part (d) holds. As $I\subseteq P_i$, each zero of $P_i$ is a zero of $I$. Conversely let $c$ be a zero of $I$ and of no $P_i$. Then there are $f_i\in P_i$ with $f_i(c)\ne0$. The product of the $f_i$ lies in $I$ and is not $0$ at $c$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.climb.primes-below
+requires:
+- atom: ring.chains.maximal
+  capability: apply
+  reason: A nonempty family of ideals has a member that lies in no other.
+- atom: ring.chains.finitely-many
+  capability: read
+  reason: The ring of polynomials in (d) is Noetherian.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every ideal of $R$ has such prime ideals.
+  title: Primes with a small product
+- id: s2
+  output: A prime ideal $Q$ with $I\subseteq Q$ contains some $P_i$.
+  title: The primes at the bottom
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Powers in the ideal
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Zeros
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/PrimesBelow.lean
+  declaration: Arche.Lessons.Next.N9Climb.PrimesBelow.primes_below
+  scope: 'All four parts, by the steps of the prose: a largest ideal without such primes and the product (I+(a))(I+(b)),
+    elements outside a prime ideal for (b), the n-th power for (c) and a product of polynomials that are not zero
+    at a point for (d). Parts (b) to (d) are proved for every family as in (a), with n = 0 allowed. Mathlib''s theorems
+    on products of primes and on finitely many minimal primes in Noetherian rings are not used.'

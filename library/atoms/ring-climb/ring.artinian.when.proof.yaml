@@ -1,0 +1,65 @@
+id: ring.artinian.when.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: Cut the ring into vector spaces
+gist: A finite product of maximal ideals that is zero cuts the ring into layers that are vector spaces, and there
+  up and down are the same.
+body: |-
+  *The argument*
+
+  *Step 1.* If (a) or (b) holds, there are maximal ideals $M_1,\dots,M_n$ with $M_1\cdots M_n=0$. For (a) this is [[ring.artinian.zero-product]]. For (b) apply [[ring.climb.primes-below]] to the ideal $0$. The prime ideals that it gives are maximal.
+
+  *Step 2.* Let $L_k=M_1\cdots M_k$, with $L_0=R$ and $L_n=0$. If (a) or (b) holds, then $L_{k-1}/L_k$ is a vector space of finite dimension $d_k$ over the field $R/M_k$. It is a vector space, because $M_kL_{k-1}=L_k$. Its subspaces are the quotients $J/L_k$ with ideals $J$ between $L_k$ and $L_{k-1}$. Under (a) no descending sequence of them goes on for ever, and under (b) no climbing one. By [[ring.artinian.dimension]] the dimension is finite in both cases.
+
+  *Step 3.* If (a) or (b) holds, then (c) holds with $N=d_1+\dots+d_n$. For an ideal $J$ let $f_k(J)$ be the dimension of the subspace $\bigl((J\cap L_{k-1})+L_k\bigr)/L_k$. If $J\subseteq J'$, then $f_k(J)\le f_k(J')$. We show that $J\subset J'$ makes at least one of these numbers larger. Suppose that all are equal. Then $(J\cap L_{k-1})+L_k=(J'\cap L_{k-1})+L_k$ for all $k$. We show $J'\cap L_k\subseteq J$ for $k=n,n-1,\dots,0$. For $k=n$ it is clear. Let it hold for $k$, and let $x\in J'\cap L_{k-1}$. Then $x=y+z$ with $y\in J\cap L_{k-1}$ and $z\in L_k$. So $z=x-y\in J'\cap L_k\subseteq J$, and $x\in J$. For $k=0$ we get $J'\subseteq J$. So along a chain of different ideals the sum $f_1+\dots+f_n$ grows by at least $1$ at each step, and it lies between $0$ and $N$.
+
+  *Step 4.* (c) implies (a), and (a) implies (b) and the last claim. If (c) holds, a sequence that descends can change at most $N$ times, and so can one that climbs. So $R$ is Artinian and Noetherian. If (a) holds, then (c) holds by Step 3, so $R$ is Noetherian. Let $P$ be a prime ideal and $M_1\cdots M_n=0$ as in Step 1. As $P$ contains this product, it contains some $M_i$, and $P=M_i$ because $M_i$ is maximal. So every prime ideal is one of the $M_i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.artinian.when
+requires:
+- atom: ring.artinian.zero-product
+  capability: apply
+  reason: In an Artinian ring 0 is a product of maximal ideals.
+- atom: ring.climb.primes-below
+  capability: apply
+  reason: In a Noetherian ring a product of prime ideals is 0.
+- atom: ring.artinian.dimension
+  capability: apply
+  reason: For subspaces of a vector space climbing or descending without end is the same as infinite dimension.
+- atom: mod.first.quotient-ring
+  capability: apply
+  reason: What a maximal ideal kills is a vector space over the quotient field, with the same submodules.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) or (b) holds, there are maximal ideals $M_1,\dots,M_n$ with $M_1\cdots M_n=0$.
+  title: Maximal ideals with the product 0
+- id: s2
+  output: Let $L_k=M_1\cdots M_k$, with $L_0=R$ and $L_n=0$.
+  title: The layers have finite dimension
+  after:
+  - s1
+- id: s3
+  output: If (a) or (b) holds, then (c) holds with $N=d_1+\dots+d_n$.
+  title: A bound for all chains
+  after:
+  - s2
+- id: s4
+  output: (c) implies (a), and (a) implies (b) and the last claim.
+  title: Back again
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/ArtinianRings.lean
+  declaration: Arche.Lessons.Next.N9Climb.ArtinianRings.when
+  scope: 'The three equivalent conditions and the finiteness of the set of prime ideals, by the four steps of the
+    prose: the layers L/ML as vector spaces of finite dimension over R/M, and the sum of the dimensions of ((J∩L)+ML)/ML,
+    which grows along a chain. That a Noetherian ring has a product of prime ideals equal to 0, and that a vector
+    space with a chain condition has finite dimension, are taken from Mathlib.'

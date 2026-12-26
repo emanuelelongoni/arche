@@ -67,8 +67,17 @@ requires:
   reason: A shear based at an element of the Frattini subgroup induces the identity on the quotient.
 - atom: grp.pgroups.normal-meets-centre
   capability: apply
-  reason: A nontrivial Frattini subgroup contains a nontrivial central element, from which a power of
-    order p is obtained.
+  reason: A nontrivial Frattini subgroup contains a nontrivial central element, from which a power of order p is
+    obtained.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The injective homomorphism from the forms realizes the indicated subgroup among the automorphisms.
+lean:
+  path: lean/Arche/Lessons/PGroups/CentralShears.lean
+  declaration: Arche.Lessons.PGroups.CentralShears.powersAddTheDisplacement
+  scope: 'All four parts for a group of order p^n, following the prose: the iterates of the shear add the displacement,
+    the inverse is the power p-1, homomorphisms to Z/p kill the Frattini subgroup and are counted by their values
+    on a basis of G/Phi(G), and an element of order p in the intersection of Z(G) and Phi(G) gives p^d elements
+    of K. The group Z/p is written multiplicatively and K is defined by its membership condition; the cited upper
+    bound for K, the basis theorem and the description of Phi(G) are proved here or in an imported file. The remark
+    that the dihedral group of order 8 and Q8 attain the bounds is not formalised.'

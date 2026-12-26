@@ -1,0 +1,54 @@
+id: top.mapping.uniform-on-compacts.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: Cut the compact set into pieces on which the map hardly moves
+gist: A compact image has room inside an open set, and in the other direction finitely many wishes for small pieces
+  give uniform closeness.
+body: |-
+  *The idea*
+
+  A compact set inside an open set has a positive distance from the outside. Conversely one cuts $K$ into compact pieces on which $f$ hardly moves, and wishes for each piece that it goes into a small ball.
+
+  *The argument*
+
+  *Step 1.* Every neighbourhood of $f$ contains a set $N(f,K,\varepsilon)$. A neighbourhood of $f$ contains a finite intersection $S(K_1,U_1)\cap\dots\cap S(K_m,U_m)$ with $f(K_j)\subseteq U_j$. For $m=0$ this is $C(X,Y)$, and $K=\varnothing$ will do. For each $j$ there is $\varepsilon_j>0$ such that all points of $Y$ whose distance from some point of $f(K_j)$ is less than $\varepsilon_j$ lie in $U_j$. If $K_j=\varnothing$ or $U_j=Y$, every $\varepsilon_j$ will do. Otherwise the distance of $y$ from the closed set $Y\setminus U_j$ is a continuous function of $y$ and positive on $U_j$. So on the nonempty compact set $f(K_j)$ it has a least value, by Step 1 of [[top.mapping.compact-films.proof]] for its negative. This value is positive, and we take it for $\varepsilon_j$. Let $K=K_1\cup\dots\cup K_m$, and let $\varepsilon$ be the least of the $\varepsilon_j$. For $g\in N(f,K,\varepsilon)$ and $x\in K_j$ we have $d(g(x),f(x))<\varepsilon_j$, so $g(x)\in U_j$.
+
+  *Step 2.* Every set $N(f,K,\varepsilon)$ is a neighbourhood of $f$. The sets $\{x\in K:d(f(x),f(p))<\frac\varepsilon4\}$ with $p\in K$ are open in $K$ and cover $K$. So finitely many of them cover $K$, for points $p_1,\dots,p_m$. Let $K_i=\{x\in K:d(f(x),f(p_i))\le\frac\varepsilon4\}$. This set is closed in $K$, so it is compact. Let $U_i$ be the open ball around $f(p_i)$ with radius $\frac\varepsilon2$. The set $S(K_1,U_1)\cap\dots\cap S(K_m,U_m)$ is open and contains $f$. Let $g$ belong to it and let $x\in K$. Then $x\in K_i$ for some $i$, and
+  $$d(g(x),f(x))\le d(g(x),f(p_i))+d(f(p_i),f(x))<\tfrac\varepsilon2+\tfrac\varepsilon4<\varepsilon.$$
+
+  *Step 3.* Parts (b) and (c) hold. By (a) the sequence converges to $f$ if and only if for all $K$ and $\varepsilon$ almost all $f_n$ lie in $N(f,K,\varepsilon)$. This is uniform convergence on each $K$. Let $X$ be compact and not empty. Then $N(f,X,\varepsilon)$ is the open ball around $f$ with the radius $\varepsilon$ for $D$, because the greatest distance is less than $\varepsilon$ if and only if all distances are. It lies in $N(f,K,\varepsilon)$ for each $K$. So the balls and the neighbourhoods of the compact-open topology contain each other. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.uniform-on-compacts
+requires:
+- atom: top.mapping.compact-films.proof
+  capability: read
+  reason: Its first step shows that a continuous real function on a nonempty compact space has a greatest value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every neighbourhood of $f$ contains a set $N(f,K,\varepsilon)$.
+  title: Finitely many wishes allow a margin
+- id: s2
+  output: Every set $N(f,K,\varepsilon)$ is a neighbourhood of $f$.
+  title: A margin follows from finitely many wishes
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Sequences, and compact spaces
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/UniformOnCompacts.lean
+  declaration: Arche.Lessons.Next.N4Mapping.UniformOnCompacts.uniform_on_compacts
+  scope: All of (a), (b) and (c), by the steps of the prose, without Mathlib's theorems on compact convergence.
+    Uniform convergence on K is written out with ε and n₀. The finite intersection in Step 1 is treated by induction
+    on the number of wishes, with the union of the compact sets and the least margin. In (c) the topology is that
+    of the distance D of CompactFilms.lean, for X compact and not empty.

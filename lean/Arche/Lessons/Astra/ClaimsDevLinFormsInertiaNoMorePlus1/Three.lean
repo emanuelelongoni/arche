@@ -18,7 +18,7 @@ theorem certificate (c : ℝ) :
       ext i j
       rw [gram_apply, entry]
       split
-      · subst j; simp [real_inner_self_eq_norm_sq, hu]
+      · subst j; simp [hu]
       · exact hp _ _ (by assumption)
     have h : G.PosDef := he ▸ posDef_gram_of_linearIndependent hv
     have a := h.dotProduct_mulVec_pos (x := ![1,1,1]) (by intro z; simpa using congrFun z 0)
@@ -48,9 +48,10 @@ theorem certificate (c : ℝ) :
       exact ne_of_gt (mul_pos (pow_pos (by linarith) _) (by linarith))
     · intro i
       have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M i i) he
-      simp [gram_apply, entry, real_inner_self_eq_norm_sq] at h
-      nlinarith [norm_nonneg (v i)]
+      simp [gram_apply, entry] at h
+      rcases h with h|h <;> linarith [norm_nonneg (v i)]
     · intro i j hij
-      rw [← gram_apply ℝ v, he, entry, if_neg hij]
+      change gram ℝ v i j = c
+      rw [he, entry, if_neg hij]
 
 end Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Three

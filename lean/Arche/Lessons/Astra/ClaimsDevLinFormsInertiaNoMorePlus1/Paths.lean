@@ -10,16 +10,16 @@ abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 abbrev Vec (n : ℕ) := Fin n → ℝ
 variable {n : ℕ}
 def space (n : ℕ) : Set (Mat n) := {A | A.IsSymm ∧ A.det ≠ 0}
-def p (A : Mat n) := QuadraticForm.sigPos A.toQuadraticForm'
-def m (A : Mat n) := QuadraticForm.sigNeg A.toQuadraticForm'
-def gl (n : ℕ) : Set Mat n := {A | A.det ≠ 0}
+def p (A : Mat n) := sigPos A.toQuadraticForm'
+def m (A : Mat n) := sigNeg A.toQuadraticForm'
+def gl (n : ℕ) : Set (Mat n) := {A | A.det ≠ 0}
 
 /-- Move the stretching factor linearly to the identity. -/
 def shrink (U P : Mat n) (t : ℝ) : Mat n := U * ((1 - t) • P + t • (1 : Mat n))
 
 lemma removeStretch (U P : Mat n) (hu : U ∈ gl n) (hp : P.PosDef) :
     Continuous (shrink U P) ∧ shrink U P 0 = U * P ∧ shrink U P 1 = U ∧
-    ∀ t ∈ I, shrink U P t ∈ gl n (n : ℕ) := by
+    ∀ t ∈ I, shrink U P t ∈ gl n := by
   refine ⟨by unfold shrink; fun_prop, by simp [shrink], by simp [shrink], ?_⟩
   intro t ht
   have pos : ((1 - t) • P + t • (1 : Mat n)).PosDef := by
@@ -50,24 +50,80 @@ lemma positive (A : Mat n) (ha : 0 < A.det) : JoinedIn (gl n) A 1 := by
   change (γ t).val.det ≠ 0
   rcases Rotations.det_pm (γ t) with h | h <;> rw [h] <;> norm_num
 
-#check QuadraticForm.sigPos_of_equiv_weightedSumSquares
-#check QuadraticMap.weightedSumSquares_apply
-#check QuadraticMap.PosDef
-#check Matrix.toLinearMap₂'_apply'
-#check Matrix.dotProduct_mulVec
-#check dotProduct_mulVec
-#check Matrix.vecMul_transpose
-#check IsLocallyConstant.apply_eq_of_preconnectedSpace
-#check isLocallyConstant_iff_eventually_eq
-#check Set.ncard_eq_toFinset_card
-#check Finset.exists_subset_cardinality_eq
-#check norm_smul_inv_norm
-#check isCompact_sphere
-#check Matrix.diagonal_mul_diagonal
-#check Matrix.IsSymm.conjTranspose_mul_mul
-#check QuadraticMap.map_smul
-#check QuadraticForm.sigPos_isGreatest
-#check QuadraticMap.posDef_iff
-#check Matrix.IsSymm
-#check Matrix.mulVec_single_one
-#check dotProduct_single_one
+open QuadraticMap
+lemma near (Q : I → QuadraticForm ℝ (Vec n))
+    (hq : Continuous fun z : I × Vec n => Q z.1 z.2) (s : I)
+    (U : Submodule ℝ (Vec n)) (hu : ((Q s).restrict U).PosDef) :
+    ∀ᶠ t in 𝓝 s, ((Q t).restrict U).PosDef := by
+  let c : I × U → ℝ := fun z => Q z.1 z.2.val
+  have hc : Continuous c := hq.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
+  have h : ({s} : Set I) ×ˢ Metric.sphere (0 : U) 1 ⊆ {z | 0 < c z} := by
+    rintro ⟨t,u⟩ ⟨rfl : t = s, hu'⟩
+    apply hu u
+    intro he
+    simp [he] at hu'
+  obtain ⟨T,W,hT,_,st,w,tw⟩ := generalized_tube_lemma isCompact_singleton
+    (isCompact_sphere _ _) (isOpen_lt continuous_const hc) h
+  filter_upwards [hT.mem_nhds (st (Set.mem_singleton s))] with t ht
+  intro u ne
+  have hs : ‖u‖⁻¹ • u ∈ Metric.sphere (0 : U) 1 := by
+    rw [Metric.mem_sphere, dist_zero_right, norm_smul, Real.norm_of_nonneg (by positivity),
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr ne)]
+  have hpos : 0 < (Q t).restrict U (‖u‖⁻¹ • u) := tw (show (t, _) ∈ T ×ˢ W from ⟨ht,w hs⟩)
+  rw [QuadraticMap.map_smul, smul_eq_mul] at hpos
+  exact pos_of_mul_pos_right hpos (by positivity)
+
+lemma lower (Q : I → QuadraticForm ℝ (Vec n))
+    (hq : Continuous fun z : I × Vec n => Q z.1 z.2) (s : I) :
+    ∀ᶠ t in 𝓝 s, sigPos (Q s) ≤ sigPos (Q t) := by
+  obtain ⟨U,hU,hu⟩ := (sigPos_isGreatest (Q s)).1
+  filter_upwards [near Q hq s U hu] with t ht
+  exact (sigPos_isGreatest (Q t)).2 ⟨U,hU,ht⟩
+
+lemma eval (A : Mat n) (x : Vec n) : A.toQuadraticForm' x = x ⬝ᵥ A *ᵥ x := by
+  simp [Matrix.toQuadraticForm', Matrix.toLinearMap₂'_apply']
+
+lemma diagQ (d : Vec n) : (diagonal d).toQuadraticForm' = weightedSumSquares ℝ d := by
+  ext1 x
+  rw [eval, weightedSumSquares_apply, dotProduct]
+  exact Finset.sum_congr rfl fun i _ => by simp [mulVec_diagonal]; ring
+
+lemma uniqueM {A B : Mat n} (a : A.IsSymm) (b : B.IsSymm)
+    (e : ∀ x, x ⬝ᵥ A *ᵥ x = x ⬝ᵥ B *ᵥ x) : A = B := by
+  ext i j
+  have E := e (Pi.single i 1 + Pi.single j 1)
+  have F := e (Pi.single i 1)
+  have G := e (Pi.single j 1)
+  simp only [mulVec_add, add_dotProduct, dotProduct_add, single_one_dotProduct,
+    mulVec_single_one, col_apply] at E F G
+  linarith [a.apply i j,b.apply i j]
+
+lemma congruence {A : Mat n} (ha : A.IsSymm) {d : Vec n}
+    (e : Equivalent A.toQuadraticForm' (weightedSumSquares ℝ d)) :
+    ∃ P : Mat n, A = Pᵀ * diagonal d * P := by
+  obtain ⟨f⟩ := e
+  let P := LinearMap.toMatrix' f.toLinearMap
+  refine ⟨P, uniqueM ha ?_ ?_⟩
+  · simp [Matrix.IsSymm, Matrix.mul_assoc]
+  intro x
+  rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x Pᵀ, vecMul_transpose, ← eval, ← eval,
+    diagQ]
+  unfold P
+  rw [LinearMap.toMatrix'_mulVec]
+  exact (f.map_app x).symm
+
+lemma counts {A : Mat n} {d : Vec n} (e : Equivalent A.toQuadraticForm' (weightedSumSquares ℝ d)) :
+    p A = (pos d).card ∧ m A = (negs d).card := by
+  unfold p m
+  rw [QuadraticForm.sigPos_of_equiv_weightedSumSquares e, QuadraticForm.sigNeg_of_equiv_weightedSumSquares e]
+  constructor <;> rw [Set.ncard_eq_toFinset_card] <;> congr 1 <;> ext <;> simp [pos, negs]
+
+lemma normal {A : Mat n} (ha : A ∈ space n) :
+    ∃ d : Vec n, (∀ i, d i ≠ 0) ∧ Equivalent A.toQuadraticForm' (weightedSumSquares ℝ d) := by
+  have h := QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared A.toQuadraticForm'
+  rw [Module.finrank_fin_fun] at h
+  obtain ⟨d,_,e⟩ := h
+  obtain ⟨P,hP⟩ := congruence ha.1 e
+  have nz := ha.2
+  rw [hP, det_mul, det_mul, det_diagonal] at nz
+  exact ⟨d,fun i hi => nz (by rw [Finset.prod_eq_zero (Finset.mem_univ i) hi]; simp),e⟩

@@ -22,13 +22,13 @@ lemma weighted (d e : Fin n → ℝ) (hp : (pos d).card = (pos e).card)
     rcases s with _|_|_
     · change (Finset.univ.filter fun i => f i = 0).card =
         (Finset.univ.filter fun i => g i = 0).card
-      simpa [f,g,SignType.sign_eq_zero_iff,zeros] using hz
+      simpa [f,g,sign_eq_zero_iff,zeros] using hz
     · change (Finset.univ.filter fun i => f i = -1).card =
         (Finset.univ.filter fun i => g i = -1).card
-      simpa [f,g,SignType.sign_eq_neg_one_iff,negs] using hm
+      simpa [f,g,sign_eq_neg_one_iff,negs] using hm
     · change (Finset.univ.filter fun i => f i = 1).card =
         (Finset.univ.filter fun i => g i = 1).card
-      simpa [f,g,SignType.sign_eq_one_iff,pos] using hp
+      simpa [f,g,sign_eq_one_iff,pos] using hp
   let b := fun s => Fintype.equivOfCardEq (same s)
   let σ := Equiv.ofFiberEquiv b
   have key (i) : g (σ i) = f i := Equiv.ofFiberEquiv_map b i
@@ -45,13 +45,14 @@ lemma weighted (d e : Fin n → ℝ) (hp : (pos d).card = (pos e).card)
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 
-private lemma coord (Q : QuadraticForm ℝ V) (a : Basis (Fin n) ℝ V) (d : Fin n → ℝ)
+omit [FiniteDimensional ℝ V] in
+lemma coord (Q : QuadraticForm ℝ V) (a : Basis (Fin n) ℝ V) (d : Fin n → ℝ)
     (h : ∀ x, Q x = ∑ i, d i * (a.repr x i)^2) :
     Equivalent Q (weightedSumSquares ℝ d) := by
   refine ⟨⟨a.equivFun,?_⟩⟩
   intro x
   rw [h,weightedSumSquares_apply]
-  simp [sq]
+  simp [_root_.sq]
 
 theorem certificate (Q : QuadraticForm ℝ V) (R : QuadraticForm ℝ W)
     (a : Basis (Fin n) ℝ V) (b : Basis (Fin n) ℝ W) (d e : Fin n → ℝ)
@@ -62,7 +63,7 @@ theorem certificate (Q : QuadraticForm ℝ V) (R : QuadraticForm ℝ W)
   · rintro ⟨f⟩
     have repr (x : V) : Q x = ∑ i, e i * ((b.map f.toLinearEquiv.symm).repr x i)^2 := by
       rw [← f.map_app x,k]
-      simp
+      simp only [Basis.map_repr,LinearEquiv.symm_symm]; rfl
     have t := inertia a Q d h (b.map f.toLinearEquiv.symm) e repr
     exact ⟨t.2.1,t.2.2.1⟩
   · rintro ⟨hp,hm⟩

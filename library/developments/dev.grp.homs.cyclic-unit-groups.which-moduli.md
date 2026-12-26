@@ -11,6 +11,9 @@ assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.totient, capability: apply}
   - {atom: grp.products.crt, capability: apply}
+  - {atom: grp.foundations.order-divides-group-order, capability: apply}
+  - {atom: grp.foundations.subgroups-of-cyclic, capability: apply}
+  - {atom: grp.products.order-in-product, capability: apply}
 mathematics: dev.grp.homs.cyclic-unit-groups.which-moduli/mathematics.yaml
 ---
 
@@ -27,7 +30,7 @@ Which of the numbers $10$, $12$, $14$, $16$ and $25$ do you expect to behave lik
 
 ## Splitting the units
 
-A residue modulo $15$ is known when one knows it modulo $3$ and modulo $5$. This is the Chinese remainder theorem. And a residue is [a unit modulo $15$][^fifteen] exactly when it is a unit modulo $3$ and modulo $5$.
+All moduli on this page, and their factors, are positive whole numbers. A residue modulo $15$ is known when one knows it modulo $3$ and modulo $5$. This is the Chinese remainder theorem. And a residue is [a unit modulo $15$][^fifteen] exactly when it is a unit modulo $3$ and modulo $5$.
 
 [^fifteen]: ![fifteen]
   The residues modulo $15$, sorted by their remainders modulo $5$ (to the right) and modulo $3$ (upwards). The units stand in the frame.
@@ -63,7 +66,7 @@ Now we see what goes wrong modulo $15$. The units form a product of a cyclic gro
 :::pause
 Let $n$ be divisible by two different odd primes, or by $4$ and an odd prime. Show that the units modulo $n$ are not cyclic.
 +++
-Then $n$ is a product of two factors $q$ and $m$ without a common divisor except $1$, both larger than $2$: take for $q$ the full power of an odd prime. Then $m$ is still divisible by the other odd prime, or by $4$. For every $m > 2$ the number $\varphi(m)$ is even, because $-1$ is a unit of order two, and the order of an element divides the order of the group. So both factors of $(\mathbb{Z}/q)^\times \times (\mathbb{Z}/m)^\times$ have an element $-1$ of order two. In the product $(-1, 1)$ and $(1, -1)$ generate two different subgroups with two elements. In a cyclic group there is only one.
+Then $n$ is a product of two factors $q$ and $m$ without a common divisor except $1$, both larger than $2$: take for $q$ the full power of an odd prime. Then $m$ is still divisible by the other odd prime, or by $4$. For every $m > 2$ the number $\varphi(m)$ is even, because $-1$ is a unit of order two, and the order of an element divides the order of the group. So both factors of $(\mathbb{Z}/q)^\times \times (\mathbb{Z}/m)^\times$ have an element $-1$ of order two. In the product $(-1, 1)$ and $(1, -1)$ generate two different subgroups with two elements. In a cyclic group there is at most one.
 :::
 
 What is left are the numbers $p^e$ and $2p^e$ for odd primes $p$, and the powers of $2$. The factor $2$ in $2p^e$ does no harm, for modulo $2$ there is only one unit. So we look at the powers of a prime.
@@ -90,7 +93,7 @@ By the binomial theorem
 
 $$(1 + p^ju)^p = 1 + p \cdot p^ju + \binom{p}{2}p^{2j}u^2 + \cdots + p^{pj}u^p .$$
 
-The second term is $p^{j+1}u$. All later terms are divisible by $p^{j+2}$. For the terms between the second and the last one, the binomial coefficient is divisible by $p$, and so the term is divisible by $p^{2j+1}$, and $2j + 1 \ge j + 2$. The last term is divisible by $p^{pj}$. If $p$ is odd, then $pj \ge 3j \ge j + 2$. If $p = 2$ and $j \ge 2$, then $2j \ge j + 2$.
+For $p = 2$ the third term is already the last one, so there are only three. The second term is $p^{j+1}u$. All later terms are divisible by $p^{j+2}$. For the terms between the second and the last one, the binomial coefficient is divisible by $p$, and so the term is divisible by $p^{2j+1}$, and $2j + 1 \ge j + 2$. The last term is divisible by $p^{pj}$. If $p$ is odd, then $pj \ge 3j \ge j + 2$. If $p = 2$ and $j \ge 2$, then $2j \ge j + 2$.
 
 So $u' = u + p \cdot (\ldots)$, and this is not divisible by $p$. Repeat this $k$ times.
 :::
@@ -109,10 +112,10 @@ A unit $g$ modulo $n$ is called a *primitive root* modulo $n$ if every unit modu
 
 Now we have an element of order $p^{e-1}$. If we find one of order $p - 1$, we are done: the numbers $p - 1$ and $p^{e-1}$ have no common divisor except $1$, and in an abelian group the product of two elements with such orders has the product of the orders as its order.
 
-A primitive root $g$ modulo $p$ has order $p - 1$ modulo $p$. Modulo $p^e$ its order may be larger. But we can correct it.
+Let $g$ be an integer that is a primitive root modulo $p$. It has order $p - 1$ modulo $p$. Modulo $p^e$ its order may be larger, and it depends on which integer we take: $2$ and $8$ are the same modulo $3$, but not modulo $9$. We can correct the order.
 
 :::pause
-Let $g$ be a primitive root modulo $p$, and let $h = g^{p^{e-1}}$. Show that $h$ has order $p - 1$ modulo $p^e$.
+Let the integer $g$ be a primitive root modulo $p$, and let $h = g^{p^{e-1}}$. Show that $h$ has order $p - 1$ modulo $p^e$.
 +++
 We have $h^{p-1} = g^{(p-1)p^{e-1}}$. The exponent is the number of all units modulo $p^e$, so this is $1$. So the order of $h$ divides $p - 1$.
 
@@ -152,7 +155,7 @@ So the units $5^i$ and $-5^i$ with $0 \le i < 2^{e-2}$ are all different, for $5
 Let $e \ge 3$. Every unit modulo $2^e$ is $5^i$ or $-5^i$ with $0 \le i < 2^{e-2}$, and in only one way. The group of units is the direct product of $\langle -1 \rangle$, with $2$ elements, and $\langle 5 \rangle$, with $2^{e-2}$ elements. It is not cyclic.
 :::
 
-The two subgroups have only $1$ in common, and their products are all units. Both have even order, so each contains an element of order two, and in a cyclic group there is only one.
+The two subgroups have only $1$ in common, and their products are all units. Both have even order, so each contains an element of order two, and in a cyclic group there is at most one.
 
 The reason why $2$ is different can be seen above, where one more factor $p$ appeared each time. For $p = 2$ we had to assume that $j \ge 2$. The second problem below is about $3 = 1 + 2$, where $j = 1$.
 
@@ -165,7 +168,7 @@ The units modulo $n$ form a cyclic group exactly when $n$ is $1$, $2$, $4$, $p^e
 :::atom grp.homs.cyclic-unit-groups.proof-coprime-cyclic-factors | Collect the pieces
 For the numbers in the list, the group is trivial, or it has two elements, or it is the group of units modulo $p^e$, which we know to be cyclic. For $2p^e$ this is because the units modulo $2$ are trivial.
 
-Let $n$ be any other number. If $n$ is a power of $2$, it is at least $8$, and the group is not cyclic. Otherwise $n$ is divisible by two different odd primes, or by $4$ and an odd prime. Then the group of units splits into two factors of even order, and it has two subgroups with two elements.
+Let $n$ be any other number. If $n$ is a power of $2$, it is at least $8$, and the group is not cyclic. Otherwise $n$ is divisible by two different odd primes, or by $4$ and an odd prime. Then the group of units splits into two factors of even order, and it has at least two different subgroups with two elements.
 :::
 
 :::recall guess
@@ -197,7 +200,7 @@ The factors are cyclic with $4$ and $6$ elements, so the largest order is $\oper
 :::write whole-proof proof | Two parts of the theorem
 (a) Let $n = qm$, where $q$ and $m$ are both larger than $2$ and have no common divisor except $1$. Prove that the units modulo $n$ do not form a cyclic group.
 
-(b) Let $p$ be an odd prime and $e \ge 1$. Prove that the units modulo $p^e$ form a cyclic group. You may use that there is a primitive root $g$ modulo $p$, that $1 + p$ has order $p^{e-1}$ modulo $p^e$, and that there are $(p - 1)\,p^{e-1}$ units modulo $p^e$.
+(b) Let $p$ be an odd prime and $e \ge 1$. Prove that the units modulo $p^e$ form a cyclic group. You may use that there is an integer $g$ that is a primitive root modulo $p$, that $1 + p$ has order $p^{e-1}$ modulo $p^e$, and that there are $(p - 1)\,p^{e-1}$ units modulo $p^e$.
 +++ hint
 In (a) find a unit $u$ that is $1$ modulo $q$ and $-1$ modulo $m$. What is its square?
 +++ hint

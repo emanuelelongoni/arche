@@ -46,8 +46,8 @@ piles:
     - 2
     - 8
     - 4
-    explanation: Look at each prime power in the modulus. Modulo a power of an odd prime only $1$ and $-1$ have the square
-      $1$, because the units form a cyclic group. Modulo $2$ there is only $1$. The choices are free. $45 = 9 \cdot 5$ gives
+    explanation: Look at each prime power in the modulus. Let $p$ be an odd prime, and let $p^e$ divide $x^2 - 1 = (x - 1)(x + 1)$. The two factors differ by $2$, so $p$ does not
+      divide both. So $p^e$ divides one of them, and only $1$ and $-1$ have the square $1$ modulo $p^e$. Modulo $2$ there is only $1$. The choices are free. $45 = 9 \cdot 5$ gives
       $2 \cdot 2$, $49 = 7^2$ gives $2$, $105 = 3 \cdot 5 \cdot 7$ gives $2 \cdot 2 \cdot 2$, and $70 = 2 \cdot 5 \cdot
       7$ gives $1 \cdot 2 \cdot 2$.
     lean:

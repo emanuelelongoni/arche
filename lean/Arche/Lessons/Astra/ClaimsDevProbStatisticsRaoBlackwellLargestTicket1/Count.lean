@@ -8,7 +8,7 @@ An impossible prefix contributes the empty interval. -/
 def low (a b c : ℕ) :=
   (Icc (c+1) 40).filter fun (d : ℕ) => 2*((a+b+c+d : ℚ)/4)-1 < d
 
-def failures := ∑ i ∈ range 40, ∑ j ∈ range 40, ∑ k ∈ range 40,
+@[irreducible] def failures := ∑ i ∈ range 40, ∑ j ∈ range 40, ∑ k ∈ range 40,
     (low (1+i) (2+i+j) (3+i+j+k)).card
 
 lemma last (i j k : ℕ) :
@@ -48,17 +48,19 @@ lemma eval (f : ℕ → ℕ) (n : ℕ) : ∑ i ∈ range n, f i = total f n := b
   | succ n ih => rw [sum_range_succ, ih, total]
 
 set_option maxHeartbeats 1500000 in
+theorem checkcalc : total (fun i => total (fun j => (36-3*i-2*j)*(36-3*i-2*j+1)) 40) 40 = 31962 := by decide +kernel
+
+set_option maxHeartbeats 1500000 in
 theorem count : failures = 15981 := by
   have cancel (x : ℕ) (h : 2*x = 31962) : x = 15981 := by omega
   apply cancel
-  unfold failures
+  rw [failures]
   simp_rw [last]
   rw [mul_sum]
   have t (i j : ℕ) := tri 40 (36-3*i-2*j) (by omega)
   simp_rw [show ∀ i, 2 * (∑ j ∈ range 40, ∑ k ∈ range 40, (36-3*i-2*j-k)) = ∑ j ∈ range 40, (36-3*i-2*j)*(36-3*i-2*j+1) from fun i => by rw [mul_sum]; simp_rw [t]]
   simp_rw [eval]
-  trace_state
-  decide
+  exact checkcalc
 
 theorem fraction :
     (failures : ℚ) / (Nat.choose 40 4 : ℚ) = 15981/91390 ∧

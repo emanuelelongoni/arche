@@ -25,10 +25,10 @@ piles:
     explanation: From $y = 0$ the first equation gives $x = 4$ in both methods. With the old $x = 0$ the second one gives
       $y = \frac{10}{2} = 5$, and with the new $x = 4$ it gives $y = \frac{10 - 4}{2} = 3$. The solution is $(2, 4)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPeople.lean
-      declaration: Arche.Drills.Items.TwoPeople.one_round
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople2/Rounds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Rounds.one_round
+      scope: "Both first rounds from zero and the exact joint solution, including uniqueness."
   - id: dev.lin.numeric.repetition.two-people/row-test
     marks: {purpose: test-the-diagonal, capability: recognise, about: [lin.numeric.dominant], needs: [], world: 2 by 2 matrices,
       load: 1, belief: A large diagonal entry in one row is enough.}
@@ -54,10 +54,10 @@ piles:
       two the test says nothing. Jacobi''s method converges for them all the same, because the products $\frac22 \cdot \frac13$
       and $5 \cdot \frac1{10}$ are less than $1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPeople.lean
-      declaration: Arche.Drills.Items.TwoPeople.row_test
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople2/Rounds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Rounds.row_test
+      scope: "Checks strict diagonal dominance in each matrix and proves convergence of Jacobi from any start for all four via two-step contraction."
 - name: longrun
   title: In the end, and on the way
   show: 2
@@ -88,10 +88,10 @@ piles:
       $\pm\sqrt{0.6}$, then $1.1$ and $-0.1$, and $-1$ and $0.5$. In the third matrix $(1, 1)$ is multiplied by $1.1$ in
       each step. In the fourth $(1, 0)$ jumps to $(-1, 0)$ and back.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPeople.lean
-      declaration: Arche.Drills.Items.TwoPeople.which_die_out
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Powers.which_die_out
+      scope: "Four characteristic polynomial factorizations, convergence for every start for the first two matrices, and explicit nondecaying eigenvectors for the last two."
   - id: dev.lin.numeric.repetition.two-people/first-worse
     marks: {purpose: worse-before-better, capability: apply, about: [lin.numeric.false-each-step, lin.numeric.iteration],
       needs: [], world: 2 by 2 matrices, load: 2, belief: With small eigenvalues every step helps.}
@@ -112,10 +112,10 @@ piles:
       $12$ times the old second entry: $96$, then $48 + 48$, then $48 + 24$, then $36 + 12$. Both eigenvalues are $\frac12$,
       so in the end everything tends to $0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPeople.lean
-      declaration: Arche.Drills.Items.TwoPeople.first_worse
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Powers.first_worse
+      scope: "All four exact iterates, double eigenvalue one half and convergence to zero."
 - name: forget
   title: What remains of a mistake
   show: 2
@@ -139,8 +139,9 @@ piles:
     - 10
     - 100
     explanation: The errors add up to at most $\frac{1}{1000}(1 + q + q^2 + \cdots) = \frac{1}{1000} \cdot \frac{1}{1 -
-      q}$. The first guess fades away. If all errors point in the same direction and have the largest allowed size, the
-      distance comes as close to this sum as one likes.
+      q}$. The first guess fades away. And no smaller bound is right for all repetitions. Take $x \mapsto qx$ on the
+      line, from $0$ and with the error $+\frac{1}{1000}$ in each round. The distance after $n$ rounds is $\frac{1}{1000}(1
+      + q + \cdots + q^{n-1})$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoPeople.lean
@@ -167,7 +168,7 @@ piles:
     explanation: The difference of the two sequences is multiplied by $G$ in each round, and $c$ drops out. After ten rounds
       its length is at most $\frac{1}{2^{10}} = \frac{1}{1024}$. The start and the number of the round do not matter.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPeople.lean
-      declaration: Arche.Drills.Items.TwoPeople.one_mistake
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople2/Mistake.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Mistake.one_mistake
+      scope: "From a unit difference at any round, proves cancellation for any additive contraction and common offset, the ten-round bound, and equality for scalar halving."

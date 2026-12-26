@@ -3,7 +3,7 @@ kind: witness
 cluster: ana-steps
 status: draft
 title: A rule of order three that explodes
-gist: The rule with the smallest error in a single step multiplies old errors by minus five each time.
+gist: The rule with the smallest error in a single step can multiply an old error by about minus five in each step.
 body: |-
   Let
   $$z_{k+2}=-4z_{k+1}+5z_k+h\bigl(4f(t_{k+1},z_{k+1})+2f(t_k,z_k)\bigr).$$
@@ -40,3 +40,8 @@ parts:
   title: Many steps are a disaster
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaStepsComputation3/Witness.lean
+  declaration: Arche.Lessons.Astra.AnaStepsComputation3.Witness.witness
+  scope: Exact cubics and uniform vector C4 local bound, consistency and roots, converging starts, closed form,
+    divergence and strict worsening on halving.

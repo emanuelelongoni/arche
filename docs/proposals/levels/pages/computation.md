@@ -1076,7 +1076,7 @@ One follows the direction for a short time, asks again, and goes on. This leads 
    - *Afterwards the reader can* prove the error bound of the implicit method, in which no exponential occurs
    - *Afterwards the reader can* compare how three methods treat a very fast decay
    - *Needs* [Do many small errors stay small?](#small-steps): The method of Euler and its bound.
-   - *Needs* [How is a linear law of change solved?](linear.md#exponential): Solutions of y' = λy with complex λ, and what the real part means.
+   - *Needs* [What can one do in a space whose points are maps?](analysis.md#operators): The law $x' = Ax$ and its only solution $e^{tA}x(0)$. A complex number λ is such a map of the plane.
    - *Leads to* [How does one walk downhill without zigzagging?](#numerics): Each implicit step for many unknowns is a large system of equations.
    - *Leads to* [How fast must a grid pass on the news?](#grid): Heat on a fine grid is a law of change with very fast parts, and so an explicit method needs tiny steps in time.
    - *For the writer:* The equation of the page is $y'=-1000(y-\cos t)$, and the tea is only the picture for it. Give the numbers of the script: with 499 steps the error is 7, with 1000 steps it is $3\cdot10^{-7}$, and the implicit method has $3\cdot10^{-5}$ with ten steps. The proof for the implicit method is the heart. One multiplies by the new difference, and the term with the law drops out because it is not positive. The wrong turn is that a method of higher order would help. Then compare the trapezium rule, which keeps the decay, but only barely for a very fast one. Pictures: the solution with the fan of steep directions around it, and the sets of $z$ with $|R(z)|\le1$ for three methods.
@@ -1102,7 +1102,7 @@ One follows the direction for a short time, asks again, and goes on. This leads 
    - *Afterwards the reader can* bound the error of many short turns by the commutator
    - *Afterwards the reader can* say why a palindrome of motions is better
    - *Afterwards the reader can* split a law of change into two parts that can be solved exactly
-   - *Needs* [How is a linear law of change solved?](linear.md#exponential): The exponential of a matrix solves a linear law of change.
+   - *Needs* [What can one do in a space whose points are maps?](analysis.md#operators): The exponential of a matrix solves a linear law of change.
    - *Needs* [What must a step not lose?](#small-steps): Shears that take turns, and the symmetry in time.
    - *Leads to* [When are two groups the same near the identity and yet different?](groups.md#at-the-identity): The whole series behind the first term, in which only commutators occur.
    - *Leads to* [How does a group come out of its velocities?](groups.md#at-the-identity): If a closed group of matrices contains two motions, it contains their common motion, because it is a limit of turns.

@@ -25,10 +25,10 @@ piles:
       for $1$, and $(1, 0) = \frac12(1, 1) + \frac12(1, -1)$. So the entries are $\frac{3^k + 1}{2}$ and $\frac{3^k - 1}{2}$,
       and their quotient tends to $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
-      declaration: Arche.Drills.Items.WhereTheErrorPoints.three_steps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Powers.three_steps
+      scope: "Both eigenvectors and the initial decomposition, three full iterates, exact coordinates for all k and the limit of their ratio."
   - id: dev.lin.numeric.eigenvalues.where-the-error-points/fastest-choice
     marks: {purpose: choose-a-shift, capability: select, about: [lin.numeric.inverse-iteration, ana.approx.power-iteration],
       needs: [], world: 3 by 3 matrices, load: 2, belief: A matrix that nearly has no inverse must be avoided.}
@@ -47,8 +47,8 @@ piles:
     - ''
     - How far are $9$ and $10$ from $8$?
     answer: 2
-    explanation: In each step the wrong parts shrink by the quotient of the second largest absolute value of an eigenvalue
-      and the largest one. For $A$ this is $\frac{9}{10}$. For $A^{-1}$ the eigenvalues are $\frac{1}{10}, \frac19, 1$,
+    explanation: Compared with the leading part, each other part shrinks in each step by the quotient of the absolute
+      values of its eigenvalue and the leading one. In the long run the part with the largest quotient decides. For $A$ this quotient is $\frac{9}{10}$. For $A^{-1}$ the eigenvalues are $\frac{1}{10}, \frac19, 1$,
       so it is $\frac19$. For the third matrix they are $20$, $-\frac{1}{0.95}$ and $-\frac{1}{8.95}$, so it is $\frac{0.05}{0.95}
       = \frac{1}{19}$. For the last one the distances from $8$ are $2, 1, 7$, so it is $\frac12$.
     lean:
@@ -83,10 +83,10 @@ piles:
       $R = Q^{\mathsf T}A$ has $s = \frac{12 + 48}{5} = 12$ and $t = \frac{-16 + 36}{5} = 4$. Check: $5 \cdot 4 = 20 = 36
       - 16$, the determinant of $A$. As $RQ = Q^{-1}AQ$, it has the trace of $A$, which is $3 + 12$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
-      declaration: Arche.Drills.Items.WhereTheErrorPoints.one_factorisation
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2/QR.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.QR.one_factorisation
+      scope: "The explicit rotation, unique positive diagonal triangular factor, similarity, determinant and both traces."
   - id: dev.lin.numeric.eigenvalues.where-the-error-points/first-column
     marks: {purpose: chain-of-spaces, capability: explain, about: [lin.further.qr], needs: [], world: any invertible matrix,
       load: 2, belief: The first column of Q is an eigenvector.}
@@ -108,10 +108,10 @@ piles:
       of $\hat{Q}$. And it is the first column of $A^k$, that is, $A^ke_1$. For large $k$ this line is often close to that
       of an eigenvector. That needs a condition, and it is in general not an equality.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
-      declaration: Arche.Drills.Items.WhereTheErrorPoints.first_column
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2/QR.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.QR.first_column
+      scope: "Line identity in every positive size and an orthogonal three-cycle disproving the three alternative answers."
 - name: trust
   title: How far can they move?
   show: 2
@@ -141,10 +141,10 @@ piles:
       a vector in the middle between their eigenvectors passes the test with $\mu = 1$. And nothing says that $\mu$ is near
       the largest eigenvalue.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
-      declaration: Arche.Drills.Items.WhereTheErrorPoints.small_residual
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2/Residual.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Residual.small_residual
+      scope: "General Euclidean residual bound via an orthonormal eigenbasis and explicit counterexamples to proximity of an eigenvector or the largest eigenvalue."
   - id: dev.lin.numeric.eigenvalues.where-the-error-points/corner
     marks: {purpose: root-of-a-change, capability: apply, about: [lin.numeric.false-eigenvalues], needs: [], world: matrices
         with a chain, load: 1, belief: Eigenvalues move by about the size of the change.}
@@ -162,7 +162,7 @@ piles:
     explanation: $|\lambda|$ is the $n$th root of $\varepsilon$. For $n = 2$ it is $\frac{1}{100}$, a hundred times the
       change. For $n = 3$ and $n = 4$ it is $\frac{1}{10}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
-      declaration: Arche.Drills.Items.WhereTheErrorPoints.corner
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2/Corner.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Corner.corner
+      scope: "Every complex eigenvalue of the stated matrix satisfies the power equation in all positive dimensions. The three resulting moduli and reciprocals are exact."

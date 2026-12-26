@@ -31,7 +31,7 @@ lemma twoSides {t : Finset α} (ht : t ∈ S.F) (v : α) (hv : v ∈ t) :
   have a : ((S.E.filter (v ∈ ·)).filter (· ⊆ t)) = (powersetCard 2 t).filter (v ∈ ·) := by
     rw [← S.edges ht]
     ext e
-    simp [and_comm, and_left_comm, and_assoc]
+    simp [and_comm, and_left_comm]
   have b : (powersetCard 2 t).filter (fun e => v ∉ e) = powersetCard 2 (t.erase v) := by
     ext e
     simp only [mem_filter, mem_powersetCard, Finset.subset_iff, mem_erase]
@@ -45,7 +45,7 @@ lemma twoSides {t : Finset α} (ht : t ∈ S.F) (v : α) (hv : v ∈ t) :
 lemma border_round (f : Finset α → Bit) : Round S (border S f) := by
   intro v _
   unfold incidence border
-  simp_rw [sum_filter (p := fun t => _ ⊆ t)]
+  simp_rw [sum_filter (s := S.F)]
   rw [sum_comm]
   apply Finset.sum_eq_zero
   intro t ht
@@ -110,7 +110,9 @@ lemma dual_constant (H : Dual S D) {f : Finset α → Bit} (h : ∀ e ∈ D, bor
   obtain ⟨hc,hs⟩ := S.memE.mp (H.edges he)
   have ha : {t,u} = S.F.filter (e ⊆ ·) := by
     apply eq_of_subset_of_card_le
-    · simp [ht,hu,het,heu]
+    · intro x hx
+      simp only [mem_insert, mem_singleton] at hx
+      rcases hx with rfl | rfl <;> simp [*]
     · rw [S.twice e hc hs]
       simp [htu]
   have z := h e he
@@ -126,5 +128,52 @@ lemma border_empty (H : Dual S D) {f : Finset α → Bit} (h : ∀ e ∈ D, bord
   rw [sum_congr rfl (g := fun _ => f t) (fun u hu =>
     dual_constant H h u (mem_filter.mp hu).1 t ht), sum_const,
     S.twice e hc ⟨t,ht,het⟩, CharTwo.two_nsmul]
+
+/-- A square restriction with zero kernel realizes every labeling. -/
+lemma solve {X Y : Type*} [DecidableEq X] (A : Finset X) (B : Finset Y)
+    (hc : A.card = B.card) (L : (X → Bit) → Y → Bit)
+    (sub : ∀ a b y, L (a - b) y = L a y - L b y)
+    (ker : ∀ a, (∀ x, x ∉ A → a x = 0) → (∀ y ∈ B, L a y = 0) → ∀ x ∈ A, a x = 0)
+    (u : Y → Bit) : ∃ a, (∀ x, x ∉ A → a x = 0) ∧ ∀ y ∈ B, L a y = u y := by
+  let extn (a : A → Bit) (x : X) := if h : x ∈ A then a ⟨x,h⟩ else 0
+  let g (a : A → Bit) (y : B) := L (extn a) y
+  have hg : Function.Bijective g := by
+    refine (Fintype.bijective_iff_injective_and_card g).mpr ⟨?_, by simp [Fintype.card_fun,hc]⟩
+    intro a b hab
+    have hz := ker (extn a - extn b) (fun x hx => by simp [extn,hx]) (by
+      intro y hy
+      rw [sub]
+      exact sub_eq_zero.mpr (congrFun hab ⟨y,hy⟩))
+    funext x
+    simpa [extn, x.property, sub_eq_zero] using hz x x.property
+  obtain ⟨a,ha⟩ := hg.2 (fun y => u y)
+  exact ⟨extn a, fun x hx => by simp [extn,hx], fun y hy => congrFun ha ⟨y,hy⟩⟩
+
+lemma inc_sub (S : Surface α) (a b : Finset α → Bit) (v : α) :
+    incidence S (a-b) v = incidence S a v - incidence S b v := by
+  simp [incidence, sum_sub_distrib]
+
+lemma close (H : Primal S T) (u : Finset α → Bit) :
+    ∃ a, Round S a ∧ ∀ e, e ∉ T → a e = u e := by
+  obtain ⟨r,hr⟩ := card_pos.mp (show 0 < S.V.card by rw [← H.size]; omega)
+  have hc : T.card = (S.V.erase r).card := by rw [card_erase_of_mem hr, ← H.size]; omega
+  obtain ⟨b,hb,hb'⟩ := solve T (S.V.erase r) hc (incidence S) (inc_sub S)
+    (fun a ha h v hv => tree_empty H (root_round S hr h) (fun e _ => ha e) v (H.edges hv))
+    (incidence S u)
+  refine ⟨u - b, root_round S hr ?_, ?_⟩
+  · intro v hv
+    rw [inc_sub,hb' v hv,sub_self]
+  · intro e he
+    simp [hb e he]
+
+lemma match_border (H : Dual S D) (u : Finset α → Bit) :
+    ∃ f, ∀ e ∈ D, border S f e = u e := by
+  obtain ⟨r,hr⟩ := S.inhabited
+  have hc : (S.F.erase r).card = D.card := by rw [card_erase_of_mem hr, ← H.size]; omega
+  obtain ⟨f,_,h⟩ := solve (S.F.erase r) D hc (border S)
+    (by intros; simp [border, sum_sub_distrib]) (by
+      intro a ha h t ht
+      rw [dual_constant H h t (mem_erase.mp ht).2 r hr, ha r (notMem_erase _ _)]) u
+  exact ⟨f,h⟩
 
 end Arche.Lessons.Astra.TreatisesHalvesZero.Loops

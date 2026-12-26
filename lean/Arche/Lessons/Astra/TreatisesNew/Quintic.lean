@@ -181,32 +181,133 @@ theorem selmer :
   have := isSolvable_gal_of_irreducible h hi (by simpa [f] using hx)
   exact Group.isSolvable_of_surjective (f := e.toMonoidHom) e.surjective
 
+/-- Permutations of a transcendence basis extend over the algebraic closure. -/
+private theorem extend_basis {F ι : Type} [Field F] [Algebra F ℂ] (v : ι → ℂ)
+    (hv : IsTranscendenceBasis F v) (π : Perm ι) :
+    ∃ σ : ℂ ≃+* ℂ, (∀ a : F, σ (algebraMap F ℂ a) = algebraMap F ℂ a) ∧
+      ∀ i, σ (v i) = v (π i) := by
+  let A := Algebra.adjoin F (Set.range v)
+  have := IsAlgClosed.isAlgClosure_of_transcendence_basis v hv
+  let b := hv.1.aevalEquiv
+  let e : A ≃ₐ[F] A := (b.symm.trans (MvPolynomial.renameEquiv F π)).trans b
+  let σ := IsAlgClosure.equivOfEquiv ℂ ℂ e.toRingEquiv
+  have he (a : A) : σ (algebraMap A ℂ a) = algebraMap A ℂ (e a) :=
+    IsAlgClosure.equivOfEquiv_algebraMap ℂ ℂ e.toRingEquiv a
+  refine ⟨σ, fun a => ?_, fun i => ?_⟩
+  · rw [IsScalarTower.algebraMap_apply F A ℂ a, he, e.commutes]
+  · have hb (j) : algebraMap A ℂ (b (MvPolynomial.X j)) = v j := by
+      exact (hv.1.algebraMap_aevalEquiv (MvPolynomial.X j)).trans (MvPolynomial.aeval_X _ _)
+    rw [← hb i, he]
+    simp only [e, AlgEquiv.trans_apply, AlgEquiv.symm_apply_apply,
+      MvPolynomial.renameEquiv_apply, MvPolynomial.rename_X, hb]
+
+open Cardinal in
+private theorem choose_five (S : Set ℂ) (hS : S.Countable) :
+    ∃ x : Fin 5 → ℂ, Function.Injective x ∧ ∀ π : Perm (Fin 5),
+      ∃ σ : ℂ ≃+* ℂ, (∀ s ∈ S, σ s = s) ∧ ∀ i, σ (x i) = x (π i) := by
+  classical
+  let F := IntermediateField.adjoin ℚ S
+  have hf : #F ≤ ℵ₀ := (IntermediateField.cardinalMk_adjoin_le ℚ S).trans
+    (sup_le (sup_le mk_le_aleph0 (le_aleph0_iff_set_countable.mpr hS)) le_rfl)
+  obtain ⟨T, ht⟩ := exists_isTranscendenceBasis F ℂ
+  have : Uncountable ℂ := Complex.ofReal_injective.uncountable
+  have ht' : #ℂ = #T := IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt'
+    _ ht hf aleph0_lt_mk
+  have : Infinite T := by
+    constructor
+    intro h
+    have htlt := mk_lt_aleph0 T
+    rw [← ht'] at htlt
+    exact (not_lt_of_ge (aleph0_lt_mk (α := ℂ)).le) htlt
+  let j : Fin 5 ↪ T := (Fin.valEmbedding (n := 5)).trans (Infinite.natEmbedding T)
+  refine ⟨fun i => (j i).val, Subtype.val_injective.comp j.injective, fun π => ?_⟩
+  obtain ⟨σ, hσ, he⟩ := extend_basis _ ht (π.viaEmbedding j)
+  refine ⟨σ, fun s hs => hσ ⟨s, IntermediateField.subset_adjoin ℚ S hs⟩, fun i => ?_⟩
+  simpa only [viaEmbedding_apply] using he (j i)
+
+private theorem unsolvable {K : Type} [Field K] [CharZero K] [Algebra K ℂ] (x : Fin 5 → ℂ)
+    (hx : Function.Injective x) (q : K[X]) (hdeg : q.natDegree = 5)
+    (hπ : ∀ π : Perm (Fin 5), ∃ σ : Gal(ℂ/K), ∀ i, σ (x i) = x (π i))
+    (i : Fin 5) (hi : aeval (x i) q = 0) : x i ∉ solvableByRad K ℂ := by
+  classical
+  intro h
+  let m := minpoly K (x i)
+  have hmin : Irreducible m := minpoly.irreducible (isIntegral_of_mem_solvableByRad h)
+  have hd : m.natDegree ≤ 5 := by
+    rw [← hdeg]
+    exact natDegree_le_of_dvd (minpoly.dvd K (x i) hi) (fun he => by simp [he] at hdeg)
+  have hroot (j) : x j ∈ m.rootSet ℂ := by
+    obtain ⟨σ, hσ⟩ := hπ (swap i j)
+    have he : σ (x i) = x j := by simpa using hσ i
+    refine mem_rootSet.mpr ⟨hmin.ne_zero, ?_⟩
+    rw [← he, aeval_algHom_apply, show aeval (x i) m = 0 from minpoly.aeval _ _, map_zero]
+  let r : Fin 5 → m.rootSet ℂ := fun j => ⟨x j, hroot j⟩
+  have hr : Function.Injective r := fun j k hjk => hx (congrArg Subtype.val hjk)
+  have hcard : Fintype.card (Fin 5) = Fintype.card (m.rootSet ℂ) := by
+    refine le_antisymm (Fintype.card_le_of_injective r hr) ?_
+    rw [card_rootSet_eq_natDegree hmin.separable (IsAlgClosed.splits _), Fintype.card_fin]
+    exact hd
+  let e := Equiv.ofBijective r ((Fintype.bijective_iff_injective_and_card r).mpr ⟨hr, hcard⟩)
+  have : Fact (m.map (algebraMap K ℂ)).Splits := ⟨IsAlgClosed.splits _⟩
+  let ρ := galActionHom m ℂ
+  have hsurj : Function.Surjective ρ := by
+    intro τ
+    obtain ⟨σ, hσ⟩ := hπ ((e.trans τ).trans e.symm)
+    refine ⟨restrict m ℂ σ, ?_⟩
+    apply Equiv.ext
+    intro a
+    obtain ⟨j, rfl⟩ := e.surjective a
+    apply Subtype.ext
+    rw [show ρ = galActionHom m ℂ from rfl, galActionHom_restrict]
+    change σ (x j) = _
+    rw [hσ]
+    change (e (e.symm (τ (e j)))).val = _
+    rw [e.apply_symm_apply]
+  have := isSolvable_gal_minpoly h
+  exact not_isSolvable_fin_5
+    (Group.isSolvable_of_surjective (f := (Equiv.permCongrHom e.symm).toMonoidHom.comp ρ)
+      ((Equiv.permCongrHom e.symm).surjective.comp hsurj))
+
+/-- Even allowing any countably many fixed complex constants, some monic quintic
+has no root obtainable by arithmetic and arbitrary nested radicals from those
+constants and its coefficients. -/
+theorem noFormula (S : Set ℂ) (hS : S.Countable) :
+    ∃ f : ℂ[X], f.Monic ∧ f.natDegree = 5 ∧
+      ∀ z, f.eval z = 0 →
+        z ∉ solvableByRad (IntermediateField.adjoin ℚ (S ∪ Set.range f.coeff)) ℂ := by
+  classical
+  obtain ⟨x, hx, hp⟩ := choose_five S hS
+  let f : ℂ[X] := ∏ i, (X-C (x i))
+  have hd : f.natDegree = 5 := by simp [f, natDegree_finsetProd_X_sub_C_eq_card]
+  let K := IntermediateField.adjoin ℚ (S ∪ Set.range f.coeff)
+  have hf : f ∈ lifts (algebraMap K ℂ) := by
+    rw [lifts_iff_coeff_lifts]
+    exact fun n => ⟨⟨_, IntermediateField.subset_adjoin _ _ (Or.inr ⟨n, rfl⟩)⟩, rfl⟩
+  obtain ⟨q, hq⟩ := (mem_lifts _).mp hf
+  have hdeg : q.natDegree = 5 := by rw [← hq, natDegree_map] at hd; exact hd
+  have hπ (π : Perm (Fin 5)) : ∃ σ : Gal(ℂ/K), ∀ i, σ (x i) = x (π i) := by
+    obtain ⟨σ, hs, he⟩ := hp π
+    have hmap : f.map σ.toRingHom = f := by
+      simp only [f, Polynomial.map_prod, Polynomial.map_sub, map_X, map_C, RingEquiv.coe_toRingHom, he]
+      exact Equiv.prod_comp π (fun i => X-C (x i))
+    have hfix (a : ℂ) (ha : a ∈ K) : σ a = a := by
+      induction ha using IntermediateField.adjoin_induction with
+      | mem a ha =>
+        rcases ha with ha | ⟨n, rfl⟩
+        · exact hs a ha
+        · rw [← show (f.map σ.toRingHom).coeff n = σ (f.coeff n) from coeff_map _ _, hmap]
+      | algebraMap a => simp
+      | add a b _ _ ha hb => rw [map_add, ha, hb]
+      | inv a _ ha => rw [map_inv₀, ha]
+      | mul a b _ _ ha hb => rw [map_mul, ha, hb]
+    have hsmul (a : K) (b : ℂ) : σ (a • b) = a • σ b := by
+      change σ (a.val * b) = a.val * σ b
+      rw [map_mul, hfix _ a.property]
+    exact ⟨{ σ with map_smul' := hsmul }, he⟩
+  refine ⟨f, monic_prod_X_sub_C _ _, hd, fun z hz => ?_⟩
+  have hz' := hz
+  simp only [f, eval_prod, eval_sub, eval_X, eval_C, Finset.prod_eq_zero_iff, sub_eq_zero] at hz'
+  obtain ⟨i, _, rfl⟩ := hz'
+  exact unsolvable x hx q hdeg hπ i (by rw [← eval_map_algebraMap, hq]; exact hz)
+
 end Arche.Lessons.Astra.TreatisesNew.Quintic
-open Polynomial
-#check Polynomial.natDegree_finsetProd_X_sub_C_eq_card
-#check Polynomial.natDegree_prod_of_monic
-#check Polynomial.natDegree_prod
-#check Polynomial.natDegree_le_of_dvd
-#check Polynomial.monic_prod_X_sub_C
-#check Polynomial.eval_finsetProd
-#check Polynomial.eval_prod
-#check Polynomial.eval_map_algebraMap
-#check Polynomial.map_prod
-#check Polynomial.map_finsetProd
-#check MvPolynomial.renameEquiv
-#check MvPolynomial.renameEquiv_apply
-#check Cardinal.aleph0_lt_mk
-#check Cardinal.mk_le_aleph0
-#check Infinite.natEmbedding
-#check Equiv.Perm.viaEmbedding
-#check Equiv.Perm.viaEmbedding_apply
-#check Polynomial.aeval_algHom_apply
-#check Polynomial.aeval_def
-#check Polynomial.aeval_eq_eval_map
-#check minpoly.dvd
-#check Polynomial.lifts_iff_coeff_lifts
-#check Polynomial.mem_lifts
-#check Polynomial.mapRingHom_apply
-#check Equiv.prod_comp
-#check Fintype.bijective_iff_injective_and_card
-#check IsAlgClosed.isAlgClosure_of_transcendence_basis

@@ -15,7 +15,7 @@ theorem separation (S : Submonoid R) (I : Ideal R) (hI : Avoids S I) :
   · have ⟨M, hIM, hM⟩ := zorn_le_nonempty₀ {J : Ideal R | Avoids S J}
       (fun c hc chain J hJ => ?_) I hI
     · exact ⟨M, ⟨hIM, hM.1⟩, fun _ h le => hM.2 h.2 le⟩
-    · letI : Nonempty c := ⟨⟨J, hJ⟩⟩
+    · let : Nonempty c := ⟨⟨J, hJ⟩⟩
       refine ⟨sSup c, Set.disjoint_left.mpr fun x hx => ?_, fun _ => le_sSup⟩
       obtain ⟨p,hp⟩ := (Submodule.mem_iSup_of_directed _ chain.directed).mp (sSup_eq_iSup' c ▸ hx)
       exact Set.disjoint_left.mp (hc p.property) hp

@@ -24,10 +24,10 @@ piles:
     explanation: The factor for $n = \pm1$ is $e^{-4\pi^2T} = \frac12$. For $n = \pm2$ it is $e^{-16\pi^2T} = (\frac12)^4
       = \frac1{16}$, and $64 \cdot \frac1{16} = 4$. The average does not change.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FinePatternGone.lean
-      declaration: Arche.Drills.Items.FinePatternGone.after_one_halving
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierHeatFinePatternGone2/Halving.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Halving.certificate
+      scope: "Explicit periodic heat solution, uniqueness, existence of a halving time and both decay factors giving the unique heights 5, 4 and 4."
   - id: dev.ana.fourier.heat.fine-pattern-gone/which-have-a-past
     marks: {purpose: look-into-the-past, capability: explain, about: [ana.fourier.heat], needs: [], world: a ring, load: 3,
       belief: Every smooth temperature has a past.}
@@ -55,10 +55,10 @@ piles:
       for some $t > 0$. A function with a corner is not smooth. The shares $2^{-|n|}$ fall much more slowly than every $e^{-cn^2}$
       with $c > 0$. For $e^{-n^2}$ begin with the shares $e^{-n^2/2}$, which have a finite sum, and take $4\pi^2t = \frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FinePatternGone.lean
-      declaration: Arche.Drills.Items.FinePatternGone.which_have_a_past
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierHeatFinePatternGone2/Past.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Past.certificate
+      scope: "All five reachability decisions for real periodic heat solutions with continuous initial data, including construction of the geometric and Gaussian Fourier profiles."
 - name: principle
   title: What cannot happen
   show: 1
@@ -90,14 +90,14 @@ piles:
     - 2
     - 4
     explanation: The share at $0$ has the factor $1$. The largest value never grows, and the least never falls. The difference
-      of the two solutions satisfies the equation and is at most $0$ at the beginning, so it remains so. A cold place beside
-      a warm one gets warmer. And $\cos2\pi x$ becomes $e^{-4\pi^2t}\cos2\pi x$, which is $0$ at $x = \frac14$ at all times
-      and never constant.
+      of the two solutions satisfies the equation and is at most $0$ at the beginning, so it remains so. The temperature
+      $\cos2\pi x$ becomes $e^{-4\pi^2t}\cos2\pi x$. So its coldest place, $x = \frac12$, gets warmer. And it stays $0$
+      at $x = \frac14$ at all times and is never constant.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FinePatternGone.lean
-      declaration: Arche.Drills.Items.FinePatternGone.what_always_holds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierHeatFinePatternGone2/Principle.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Principle.certificate
+      scope: "Mean conservation, bounds and comparison for all classical periodic solutions, with warming at a cosine minimum and no finite flattening for this example."
 - name: plate
   title: A round plate
   show: 2
@@ -122,10 +122,10 @@ piles:
     explanation: 'The waves of frequency $\pm1$ get the factor $r$, those of frequency $\pm2$ the factor $r^2$. At $\frac12$
       we have $r = \frac12$ and $x = 0$: $4 + 3 + 2$. At $-\frac12$ we have $x = \frac12$: $4 - 3 + 2$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FinePatternGone.lean
-      declaration: Arche.Drills.Items.FinePatternGone.disc_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierHeatFinePatternGone2/Plate.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Plate.disc_values
+      scope: "Every real or complex harmonic extension continuous up to the boundary has values 4, 9 and 3, by Poisson uniqueness and the real part of a quadratic."
   - id: dev.ana.fourier.heat.fine-pattern-gone/bounds-by-the-weight
     marks: {purpose: estimate-with-the-weight, capability: apply, about: [ana.fourier.disc], needs: [], world: a disc, load: 3,
       belief: Only the greatest value on the edge gives a bound inside.}
@@ -142,7 +142,7 @@ piles:
     explanation: For $r = \frac12$ the weight lies between $\frac13$ and $3$. As $f \ge 0$, the integral of $P_rf$ lies
       between $\frac13$ and $3$ times the average of $f$, and this average is $u(0) = 6$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FinePatternGone.lean
-      declaration: Arche.Drills.Items.FinePatternGone.bounds_by_the_weight
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierHeatFinePatternGone2/Plate.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Plate.bounds_by_the_weight
+      scope: "Every harmonic plate continuous up to the edge, with nonnegative edge data and centre value six, lies between 2 and 18 at radius one half."

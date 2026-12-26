@@ -21,13 +21,13 @@ piles:
     - 3
     - 3
     - 0.5
-    explanation: $f$ has the shares $3$ at $0$, $4$ at $\pm1$ and $2$ at $\pm3$. The wave $e_n$ occurs in $4 - |n|$ of the
-      four sums. So the factors are $1$, $\frac34$ and $\frac14$, which gives $3$, $3$ and $\frac12$.
+    explanation: $f$ has the shares $3$ at $0$, $4$ at $\pm1$ and $2$ at $\pm3$. For $|n| \le 3$ the frequency $n$ belongs
+      to $4 - |n|$ of the four sums. So the factors are $1$, $\frac34$ and $\frac14$, which gives $3$, $3$ and $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.averaged_shares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Weights.averaged_shares
+      scope: "Identifies the given cosine polynomial, original coefficients, four-term average and all three requested coefficients."
   - id: dev.ana.fourier.unique.invisible-to-powers/both-weights
     marks: {purpose: compare-the-weights, capability: explain, about: [ana.fourier.fejer], needs: [], world: weights, load: 3,
       belief: A partial sum stays between the least and the greatest value of the function.}
@@ -50,18 +50,20 @@ piles:
     explanation: Both weights have the total $1$, so constants are not changed, and both have the same average as $f$, since
       the factor of $e_0$ is $1$. The weight of $\sigma_5$ is never negative, so $\sigma_5f$ stays between the bounds of
       $f$. The weight $D_5$ of $S_5$ has negative parts. If $f \ge 0$ is large only where $D_5(-t)$ is negative, then $S_5f(0)
-      < 0$.
+      < 0$. For example $h(x) = 2(1 - \cos6\pi x)^2 = 3 - 4\cos6\pi x + \cos12\pi x$ has values from $0$ to $8$, and $S_5h(0)
+      = 3 - 4 = -1$. So $\frac h4 - 1$ has absolute values of at most $1$, and its sum $S_5$ has the value $-\frac54$ at
+      $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.both_weights
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Weights.both_weights
+      scope: "Constant and mean preservation for both operators, interval preservation for Fejér, both kernels and explicit counterexamples to positivity and the unit bound for the partial sum."
 - name: unique
   title: What is known then?
   show: 2
   place: after the sentence on pointing at a single place
   note: '*Can you find every share?* If the data give all the shares, they give the function. If a share is missing, change
-    just this one.'
+    it, and for a real function its partner at $-n$ as well.'
   items:
   - id: dev.ana.fourier.unique.invisible-to-powers/what-determines-f
     marks: {purpose: decide-what-is-known, capability: apply, about: [ana.fourier.unique], needs: [], world: a circle, load: 2,
@@ -86,10 +88,10 @@ piles:
       divide the share by $e_n(\frac13)$. If the share at $5$ is missing, one can add $\cos10\pi x$. And $f(x)$ and $f(x
       + \frac14)$ have shares of the same sizes, but they are different for $f(x) = \cos2\pi x$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.what_determines_f
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Unique.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Unique.what_determines_f
+      scope: "Real uniqueness from nonnegative modes, uniqueness from shifted coefficients, and the stated cosine counterexamples for missing modes and magnitudes."
   - id: dev.ana.fourier.unique.invisible-to-powers/no-odd-shares
     marks: {purpose: turn-shares-into-a-symmetry, capability: apply, about: [ana.fourier.unique], needs: [], world: a circle,
       load: 2, belief: 'If the odd frequencies are missing, the function is even.'}
@@ -111,10 +113,10 @@ piles:
       and for odd $n$ both are $0$. So it has the same shares as $f$, and they determine the function. The function $\sin4\pi
       x$ shows that the first and the third claim are false.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.no_odd_shares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Unique.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Unique.no_odd_shares
+      scope: "Half-period for continuous complex functions without odd modes, and the real sine example failing evenness and quarter-period."
 - name: parseval
   title: Lengths from shares
   show: 2
@@ -138,10 +140,10 @@ piles:
       - S_1f$ only the frequencies with $|n| \ge 2$ remain: $2(\frac1{16} + \frac1{64} + \cdots) = 2 \cdot \frac1{12} =
       \frac16$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.geometric_shares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Lengths.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Lengths.geometric
+      scope: "Both squared L² norms on the unit circle via Parseval and subtraction of the three central modes."
   - id: dev.ana.fourier.unique.invisible-to-powers/product-of-two
     marks: {purpose: compute-a-product, capability: apply, about: [ana.fourier.parseval], needs: [], world: the mean square,
       load: 2, belief: The average of a product is the product of the averages.}
@@ -152,10 +154,10 @@ piles:
     explanation: $g$ is real, so the integral is $\sum\hat f(n)\overline{\hat g(n)}$. The shares of $g$ are $1$ at $0$ and
       $2$ at $\pm1$. This gives $1 \cdot 1 + \frac12 \cdot 2 + \frac12 \cdot 2 = 3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.product_of_two
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Lengths.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Lengths.product
+      scope: "Integral over the unit interval for the specified continuous periodic functions. Expands the cosine directly and uses the three coefficients."
 - name: signs
   title: How often must it cross?
   show: 1
@@ -180,7 +182,7 @@ piles:
     explanation: In the three cases the shares are $0$ for $|n| \le N$ with $N = 0$, $N = 2$ and $N = 4$. So there are at
       least $2N + 2$ changes. The functions $\cos2\pi x$, $\cos6\pi x$ and $\cos10\pi x$ have no more.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
-      declaration: Arche.Drills.Items.InvisibleToPowers.least_changes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierUniqueInvisibleToPowers2/Signs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Signs.least_changes
+      scope: "Sharp lower bounds 2, 6 and 10 on cyclic sign alternations, counting the last-to-first pair, with exact cosine witnesses."

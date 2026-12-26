@@ -1,0 +1,27 @@
+id: x.comb.disorder.steps
+kind: problem
+cluster: comb-disorder
+status: draft
+title: The step gets the colour too
+gist: Show that a long row of equal steps in one colour can be found whose step has the same colour.
+body: Let $k\ge2$ and $c\ge1$. Show that there is $N$ such that for every colouring of $\{1,\ldots,N\}$ with $c$
+  colours there are $a\ge1$ and $d\ge1$ for which all the numbers $d,a,a+d,\ldots,a+(k-1)d$ have the same colour
+  and are at most $N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.van-der-waerden
+  capability: apply
+  reason: It gives a much longer row of one colour.
+relations:
+- relation: generalises
+  target: comb.ramsey.schur
+  reason: A row with two terms and its step are two numbers and their sum.
+- relation: generalises
+  target: comb.ramsey.van-der-waerden
+  reason: There nothing is said about the step.
+cue: named
+difficulty:
+- idea

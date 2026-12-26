@@ -23,10 +23,10 @@ piles:
     explanation: $z - \sin z = \frac{z^3}6 - \cdots$, and $1 - \cos z = \frac{z^2}2 - \cdots$. Further $e^z - 1 = z + \cdots$,
       so the last function begins with $z^3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalvingEachTime.lean
-      declaration: Arche.Drills.Items.HalvingEachTime.orders_at_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexIdentityHalvingEachTime2/Orders.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime2.Orders.orders_at_zero
+      scope: "The three exact analytic orders at zero are 3, 2 and 3."
   - id: dev.ana.complex.identity.halving-each-time/order-arithmetic
     marks: {purpose: calculate-with-orders, capability: apply, about: [ana.complex.local-form], needs: [], world: power
         series, load: 2, belief: The order of a sum is the sum of the orders.}
@@ -45,10 +45,10 @@ piles:
     explanation: Let $f = (z - a)^2f_1$ and $g = (z - a)^3g_1$ with $f_1(a) \ne 0 \ne g_1(a)$. Then $fg = (z - a)^5f_1g_1$,
       and $f + g = (z - a)^2(f_1 + (z - a)g_1)$, and the bracket is $f_1(a) \ne 0$ at $a$. And $\frac gf = (z - a)\frac{g_1}{f_1}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalvingEachTime.lean
-      declaration: Arche.Drills.Items.HalvingEachTime.order_arithmetic
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexIdentityHalvingEachTime2/Orders.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime2.Orders.order_arithmetic
+      scope: "Product, sum and quotient orders 5, 2 and 1, with analyticity and the zero value of the quotient at the shared zero."
 - name: identity
   title: Enough, or not enough?
   show: 2
@@ -84,10 +84,10 @@ piles:
       is $0$ near $\frac12$, and this spreads. In the second case the zeros crowd at $1$, which does not belong to the disc:
       $\sin\frac\pi{1 - z}$ has these zeros. And a polynomial can have any thousand points as its zeros.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalvingEachTime.lean
-      declaration: Arche.Drills.Items.HalvingEachTime.which_force_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexIdentityHalvingEachTime2/Force.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime2.Force.certificate
+      scope: "All five unit disc decisions with the boundary sine example and a polynomial with any prescribed thousand distinct zeros."
   - id: dev.ana.complex.identity.halving-each-time/which-values-at-one-over-n
     marks: {purpose: find-the-only-candidate, capability: explain, about: [ana.complex.identity], needs: [], world: near
         $0$, load: 3, belief: 'If the values converge, there is a holomorphic function with these values.'}
@@ -113,10 +113,10 @@ piles:
       be $-z$, because of the odd $n$. In the last case $f(\frac1n)^2 = \frac1n$, so $f(z)^2 = z$ near $0$. The left side
       has a zero of even order at $0$, the right side one of order $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalvingEachTime.lean
-      declaration: Arche.Drills.Items.HalvingEachTime.which_values_at_one_over_n
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexIdentityHalvingEachTime2/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime2.Values.certificate
+      scope: "All four eventual interpolation decisions for functions holomorphic on some disc about zero, with witnesses and both impossibility proofs."
 - name: bounded
   title: On the whole plane
   show: 2
@@ -151,10 +151,10 @@ piles:
       $f'e^f$ is $0$, and $e^f$ is never $0$, so $f' = 0$. But $\sin z$ is bounded on the real line, and $e^{2\pi iz}$ has
       the period $1$, and neither is constant.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalvingEachTime.lean
-      declaration: Arche.Drills.Items.HalvingEachTime.which_are_constant
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexIdentityHalvingEachTime2/Constant.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime2.Constant.certificate
+      scope: "All three sufficient conditions for constancy and both nonconstant entire examples for real-axis boundedness and periodicity."
   - id: dev.ana.complex.identity.halving-each-time/slow-growth
     marks: {purpose: bound-the-degree, capability: apply, about: [ana.complex.liouville], needs: [], world: the plane, load: 3,
       belief: Three values never determine a function.}
@@ -166,7 +166,7 @@ piles:
       $r > 0$. For $k \ge 3$ this tends to $0$ if $r$ grows. So $f(z) = 1 + bz + cz^2$. From $b + c = 1$ and $-b + c = 3$
       we get $c = 2$ and $b = -1$. So $f(2) = 1 - 2 + 8 = 7$. (This polynomial satisfies the bound.)
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalvingEachTime.lean
-      declaration: Arche.Drills.Items.HalvingEachTime.slow_growth
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexIdentityHalvingEachTime2/Growth.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime2.Growth.certificate
+      scope: "The quadratic satisfies every hypothesis, including the global fractional growth bound. Cauchy estimates prove uniqueness and the value seven."

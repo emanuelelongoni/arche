@@ -1,0 +1,16 @@
+id: ana.integrate.false-mean
+kind: refuted-claim
+cluster: ana-integrate
+status: draft
+title: Small in the mean and small at the points
+gist: If the integrals of functions tend to zero, the functions might tend to zero at almost every point.
+body: Let $f_1,f_2,\ldots\ge0$ be measurable functions on $[0,1]$ with $\int_0^1f_n(x)\,dx\to0$. Then $f_n(x)\to0$ for almost
+  every $x$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.integrate.in-measure
+  capability: read
+  reason: Know what follows for a subsequence.

@@ -4,8 +4,9 @@ piles:
   title: Look at the edge
   show: 2
   place: after the statement that the image is open
-  note: '*Where to look.* On a closed disc a largest absolute value must be sought on the edge only. For the least one ask
-    first whether the function has a zero in the disc.'
+  note: '*Where to look.* For a function that is continuous on a closed disc and holomorphic inside, the largest absolute
+    value is taken on the edge, and nowhere else unless the function is constant. For the least one ask first whether the
+    function has a zero in the disc.'
   items:
   - id: dev.ana.complex.open-mapping.pins-on-a-table/greatest-and-least
     marks: {purpose: find-extremes-on-the-edge, capability: apply, about: [ana.complex.open-mapping], needs: [], world: the
@@ -25,10 +26,10 @@ piles:
       and both are taken. The function has no zero in the disc. So its least absolute value is taken on the edge, too. But
       $z^2 + \frac14$ is $0$ at $\frac i2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.greatest_and_least
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Pins.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Pins.greatest_and_least
+      scope: "Sharp extrema on the closed disc, nonvanishing for the first polynomial, boundary squaring and a zero for the second."
   - id: dev.ana.complex.open-mapping.pins-on-a-table/four-pins
     marks: {purpose: read-a-product-of-distances, capability: apply, about: [x.ana.plane.far-value], needs: [], world: the
         disc, load: 2, belief: The product is largest if the pins are spread evenly.}
@@ -46,16 +47,16 @@ piles:
       and no distance on the table is larger than $2$. In the second case turn the table so that the pins are the solutions
       of $z^4 = 1$. The product is $|z^4 - 1|$. This is at most $1 + 1$, and $2$ is taken where $z^4 = -1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.four_pins
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Pins.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Pins.four_pins
+      scope: "Sharp products 16 and 2 for any common hole and any rotation of the square, including the distance factorization."
 - name: hollow
   title: The lowest points
   show: 2
   place: after the remark on eigenvalues
-  note: '*Turn the landscape upside down.* Where a function is not zero, its reciprocal is holomorphic, and hollows become
-    peaks. And ask whether there is a lowest point at all.'
+  note: '*Turn the landscape upside down.* Where a holomorphic function is not zero, its reciprocal is holomorphic, and
+    hollows become peaks. And ask whether there is a lowest point at all.'
   items:
   - id: dev.ana.complex.open-mapping.pins-on-a-table/lowest-point
     marks: {purpose: decide-about-lowest-points, capability: explain, about: [ana.complex.open-mapping, ana.complex.fundamental-algebra],
@@ -82,10 +83,10 @@ piles:
       is not constant the least value exists, because $|f|$ becomes large far away. But $|e^z| = e^x$ comes as close to
       $0$ as one likes and is never $0$. The same function shows that the last statement fails.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.lowest_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Lowest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Lowest.lowest
+      scope: "Both universal implications and the entire nonconstant exponential counterexample to both others. Uses Liouville on the bounded reciprocal and polynomial growth."
   - id: dev.ana.complex.open-mapping.pins-on-a-table/ways-down
     marks: {purpose: find-a-way-down, capability: apply, about: [ana.complex.fundamental-algebra], needs: [], world: polynomials,
       load: 2, belief: From each point there is one steepest way down.}
@@ -101,10 +102,10 @@ piles:
     explanation: $1 + 8z^3$ is least in absolute value where $z^3$ is $-t^3$. This holds at three points, which divide the
       circle evenly. For $2 - z^5$ it is where $z^5 = t^5$, and there are five such points.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.ways_down
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Ways.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Ways.ways_down
+      scope: "All positive radii, both sets of minimizing points, counts and equal spacing."
 - name: disc
   title: A disc into itself
   show: 3
@@ -129,10 +130,10 @@ piles:
       then $g(z) = \frac{f(z)}z$ is also $0$ at $0$. And $|g| \le 1$. If $g$ is not constant, it maps the disc into itself,
       so $|g(\frac12)| \le \frac12$. If it is constant, it is $0$. So $|f(\frac12)| \le \frac14$, and $z^2$ reaches it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.how_far_from_the_centre
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Schwarz.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Schwarz.how_far_from_the_centre
+      scope: "Sharp maxima 1/2 and 1/4 for holomorphic disc self-maps fixing zero, the second with order at least two. Both attained."
   - id: dev.ana.complex.open-mapping.pins-on-a-table/one-point-decides
     marks: {purpose: use-equality-in-schwarzs-lemma, capability: explain, about: [ana.complex.schwarz], needs: [], world: the
         disc, load: 2, belief: Two values cannot determine a holomorphic function.}
@@ -153,10 +154,10 @@ piles:
     explanation: The point $\frac12$ keeps its distance from $0$. So $f(z) = cz$ with $|c| = 1$, and $c = i$. Hence $f(\frac
       i3) = i \cdot \frac i3 = -\frac13$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.one_point_decides
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Schwarz.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Schwarz.one_point_decides
+      scope: "The hypotheses force the rotation by i throughout the open disc, giving minus one third and excluding both other values."
   - id: dev.ana.complex.open-mapping.pins-on-a-table/move-a-point
     marks: {purpose: calculate-with-symmetries-of-the-disc, capability: apply, about: [ana.complex.disc-automorphisms],
       needs: [], world: the disc, load: 1, belief: A symmetry of a disc keeps the centre.}
@@ -174,7 +175,7 @@ piles:
       and $\frac32$. So this symmetry of the disc carries $\frac12$ to the centre and leaves the two points $1$ and $-1$
       of the edge where they are.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/PinsOnATable.lean
-      declaration: Arche.Drills.Items.PinsOnATable.move_a_point
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable2/Disc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable2.Disc.move
+      scope: "All three requested values, endpoint arithmetic and denominator nonvanishing throughout the closed disc. Does not reprove the general disc symmetry assertion."

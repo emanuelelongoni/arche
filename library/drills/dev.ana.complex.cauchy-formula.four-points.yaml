@@ -19,14 +19,14 @@ piles:
     answer:
     - 5
     - -1
-    explanation: At each of the four points $\omega$ the average of $\omega^k$ is $0$ for $k$ not divisible by $4$. So $c_0$
-      is the average of the values, $5$. And $c_2$ is the average of $p(\omega)\omega^{-2}$. The numbers $\omega^{-2}$ are
+    explanation: The average of $\omega^k$ over the four points $\omega$ is $0$ for $k$ not divisible by $4$. So $c_0$ is
+      the average of the values, $5$. And $c_2$ is the average of $p(\omega)\omega^{-2}$. The numbers $\omega^{-2}$ are
       $1, -1, 1, -1$. So $c_2 = \frac{2 - 4 + 6 - 8}4 = -1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.four_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Corners.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Corners.four_values
+      scope: "The stated four samples of an arbitrary complex cubic force constant coefficient 5 and quadratic coefficient −1."
   - id: dev.ana.complex.cauchy-formula.four-points/too-few-points
     marks: {purpose: average-over-a-polygon, capability: apply, about: [ana.plane.roots-of-unity], needs: [], world: polynomials,
       load: 2, belief: The average over the corners is always the value in the centre.}
@@ -43,10 +43,10 @@ piles:
       Together $1 - 0 + 2 = 3$. For $n = 5$ the average of $z^4$ is $0$, too, and only $2$ remains. This is the value at
       $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.too_few_points
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Corners.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Corners.too_few_points
+      scope: "Averages over the full sets of fourth and fifth roots of unity are 3 and 2, by a general average formula for n greater than one."
 - name: formula
   title: Read off, do not calculate
   show: 2
@@ -71,10 +71,10 @@ piles:
       outside, so $\frac{w^2}{w - 3}$ is holomorphic for $|w| < 3$, and the closed path gives $0$. In the third read off
       $e^w$ at $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.inside_or_outside
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Circles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Circles.inside_or_outside
+      scope: "The three normalized counterclockwise circle integrals are 1, 0 and 1, and the exterior-pole integrand is holomorphic on the open disc of radius 3."
   - id: dev.ana.complex.cauchy-formula.four-points/two-averages
     marks: {purpose: average-over-a-circle, capability: apply, about: [ana.complex.cauchy-formula], needs: [], world: the
         plane, load: 1, belief: The average depends on the radius.}
@@ -91,10 +91,10 @@ piles:
     explanation: 'Both functions are holomorphic on the whole plane. So the average over a circle is the value in the centre:
       $e^0 = 1$, and $1^2 + 3 = 4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.two_averages
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Circles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Circles.two_averages
+      scope: "The angular circle averages are 1 and 4 for the two specified entire functions."
 - name: series
   title: How far, and which
   show: 4
@@ -120,10 +120,10 @@ piles:
       the distance $\sqrt{16 + 9} = 5$. The last function breaks down only at $2$, at the distance $3$ from $-1$. In each
       case the function is holomorphic up to there and not bounded near that point, so the radius is exactly this distance.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.how_far_does_it_converge
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Radii.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Radii.how_far_does_it_converge
+      scope: "Actual local power series with exact radii 3, 5 and 3. The upper bounds follow from the nonvanishing numerators at the poles."
   - id: dev.ana.complex.cauchy-formula.four-points/bound-the-derivatives
     marks: {purpose: bound-coefficients, capability: apply, about: [ana.complex.analytic], needs: [], world: power series,
       load: 2, belief: The second derivative at zero is the second coefficient.}
@@ -140,10 +140,10 @@ piles:
     explanation: $|a_1| \le \frac62 = 3$, and $f'(0) = a_1$. Further $|a_2| \le \frac64 = \frac32$, and $f''(0) = 2a_2$.
       So $|f''(0)| \le 3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.bound_the_derivatives
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Bounds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Bounds.bound_the_derivatives
+      scope: "For every entire function satisfying the circle bound both first and second derivative norms at zero are at most 3."
   - id: dev.ana.complex.cauchy-formula.four-points/which-borders
     marks: {purpose: recognise-border-values, capability: recognise, about: [ana.plane.false-boundary], needs: [], world: the
         circle, load: 3, belief: Every continuous function on the circle continues inside to a holomorphic one.}
@@ -171,10 +171,10 @@ piles:
       The real part of $w$ is $\frac12(w + \frac1w)$ and gives $\pi i$ for $k = 0$. And $\frac1{2w - 1}$ breaks down at
       $\frac12$, inside, and gives $\pi i$ for $k = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.which_borders
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Borders.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Borders.which_borders
+      scope: "All five extension decisions on the closed unit disc and the moment obstruction with the three stated nonzero integrals."
   - id: dev.ana.complex.cauchy-formula.four-points/what-survives
     marks: {purpose: pass-to-a-limit, capability: explain, about: [ana.complex.morera], needs: [], world: the disc, load: 3,
       belief: 'If functions converge uniformly, so do their derivatives.'}
@@ -201,7 +201,7 @@ piles:
       $f$ need not continue to a larger disc: a function there would have the same series, but this diverges for $|z| >
       1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourPoints.lean
-      declaration: Arche.Drills.Items.FourPoints.what_survives
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexCauchyFormulaFourPoints2/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints2.Limits.what_survives
+      scope: "Holomorphic limit and derivative convergence on compact subsets, with counterexamples to uniform derivative convergence throughout the disc and to extension. The latter uses a pole at 1 in place of the series example."

@@ -165,10 +165,10 @@ By the table a derivative becomes a multiplication on the way there. On the way 
 
 $$\begin{aligned}S(f') &= (Sf)' ,\\S(xf) &= x\,S(f) .\end{aligned}$$
 
-So $S$ is a linear map that commutes with $\frac d{dx}$ and with the multiplication by $x$. How many such maps are there?
+So $S$ is a complex-linear map that commutes with $\frac d{dx}$ and with the multiplication by $x$. How many such maps are there?
 
 :::write commuting proof | What commutes with both
-Let $S$ be a linear map from $\mathcal S$ to itself with $S(f') = (Sf)'$ and $S(xf) = x\,S(f)$ for all $f$.
+Let $S$ be a complex-linear map from $\mathcal S$ to itself, so that $S(cf) = c\,S(f)$ for complex numbers $c$, too. Suppose that it satisfies with $S(f') = (Sf)'$ and $S(xf) = x\,S(f)$ for all $f$.
 
 1. Let $f(a) = 0$. Show that $(Sf)(a) = 0$. You may use that $f(x) = (x - a)g(x)$ with [a function $g$ in $\mathcal S$][^divide].
 2. Conclude that there is a function $c$ with $(Sf)(a) = c(a)f(a)$ for all $f$ and all $a$. In other words, the value of $Sf$ at $a$ depends only on the value of $f$ at $a$.

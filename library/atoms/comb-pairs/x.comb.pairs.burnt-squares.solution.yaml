@@ -1,0 +1,43 @@
+id: x.comb.pairs.burnt-squares.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: Only k - 1 lines may be left
+gist: If k rooks cannot stand, k - 1 lines contain all good squares, so at most (k - 1)n squares are good.
+body: |-
+  *The answer*
+
+  $n(n-k+1)$ squares.
+
+  *The argument*
+
+  *Step 1.* It is enough to burn $n-k+1$ whole rows. Then only $k-1$ rows contain good squares, and each has room for one rook.
+
+  *Step 2.* Fewer burnt squares do not stop $k$ rooks. Suppose that $k$ rooks cannot stand. Then the largest number of good squares in different rows and columns is at most $k-1$. By [[comb.order.konig]] there are at most $k-1$ rows and columns that contain all good squares. They contain at most $(k-1)n$ squares. So at least $n^2-(k-1)n=n(n-k+1)$ squares are burnt. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.burnt-squares
+requires:
+- atom: comb.order.konig
+  capability: apply
+  reason: It gives k - 1 lines that contain all good squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to burn $n-k+1$ whole rows.
+  title: So many are enough
+- id: s2
+  output: Fewer burnt squares do not stop $k$ rooks.
+  title: Fewer are not enough
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Konig.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Konig.burntSquares
+  scope: n(n-k+1) is the least number of burnt squares after which k rooks cannot stand, for 1<=k<=n. Any n-k+1
+    whole rows are enough; for the lower bound the certified theorem of König gives at most k-1 rows and columns
+    with all good squares. Rooks attack along the whole row and column, also across burnt squares, as in the problem.

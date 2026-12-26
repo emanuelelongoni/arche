@@ -455,7 +455,7 @@ Whether a positive integer $a$ is a square modulo an odd prime $p$ that does not
 ### What do sums of roots of unity count?
 
 1. **What are Gauss and Jacobi sums?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which contains which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which finite field lies in which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 2. **How many points has a curve modulo $p$?** 5 atoms.
    - *Needs, traced:* [What are Gauss and Jacobi sums?](#gauss-sums)
 
@@ -805,7 +805,7 @@ Every number is built from primes, and one knows how many numbers there are. Thi
    - *Afterwards the reader can* use one prime in an interval to prove that $n!$ is no square and $1+\frac12+\cdots+\frac1n$ no integer, for $n\ge2$
    - *Needs* [What does a binomial coefficient know about primes?](#primes-first): Which primes divide $\binom{2n}n$, and that for $n\ge3$ none with $\frac23n<p\le n$ does.
    - *Needs* [How many primes are there up to $x$?](#primes-first): The product of the primes up to $n$ is at most $4^n$, and $\binom{2n}n$ is at least $\frac{4^n}{2n}$.
-   - *Leads to* [What prevents a matching?](combinatorics.md#matching-c): Join two numbers if their sum is a prime. Then odd numbers are joined only to even ones, except that $1$ can stand beside $1$, and the pairs are a matching that uses every number. Here it is built by hand, and there one asks in general when it exists.
+   - *Leads to* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c): Join two numbers if their sum is a prime. Then odd numbers are joined only to even ones, except that $1$ can stand beside $1$, and the pairs are a matching that uses every number. Here it is built by hand, and there one asks in general when it exists.
    - *Leads to* [Can one walk to infinity on the Gaussian primes with steps of bounded length?](rings.md#gaussian): On the line a walker with steps of bounded length does not get far, because of the gaps. In the plane one can walk around a gap.
    - *Leads to* [Do the primes that end in 7 ever stop?](#primes-first): How the primes are shared among the last digits.
    - *For the writer:* The wrong turn: "near $x$ about one number in $\ln x$ is a prime, so the next one is about $\ln x$ away". A mean gives no bound for the largest value. After $1327$, where $\ln x$ is about $7$, the next prime is $1361$. And the bounds of the last page, with the constants $\frac16$ and $5$, do not even exclude that $n$ and $2n$ have the same number of primes. So one goes back to the number $\binom{2n}n$. The proof that teaches most is Bertrand's: take away the first stripe of the barcode, the second is empty anyway, and what is left cannot build so large a number. Fold the estimate of $\log_2y$, the fourth step. The gaps come first, with $30030$: from $30032$ to $30043$ none is prime. The picture is ten numbers as five arcs over the point $5\frac12$. The first prime is used for the large numbers, and what remains is the same problem for fewer numbers: $1009$ pairs $9,\ldots,1000$, then $11$ pairs $3,\ldots,8$, then $3$ pairs $1,2$. For the harmonic sum multiply by $\frac{n!}p$, where $p$ is a prime with $p\le n<2p$; the atom says the same with the absolute value of $p$. In the statement on matchings leave out the pair $1+1$, since the numbers are different. That infinitely many gaps are below one fixed bound was proved by Zhang in 2013, and whether a prime lies between any two neighbouring squares is not known. Both are quoted in one line. Problems: x.nt.primes.factorial-square and x.nt.spread.distinct.
@@ -975,7 +975,7 @@ Cubic curves and functions with many symmetries.
 3. **Why do finitely many points generate all?** 5 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [How does a matrix describe an abelian group?](groups.md#fg-abelian)
 4. **How many points are there modulo a prime?** 2 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Is there a field with $8$ elements, and is there only one?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
 
 <a id="modular-forms"></a>
 

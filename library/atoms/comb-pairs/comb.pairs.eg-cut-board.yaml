@@ -1,0 +1,46 @@
+id: comb.pairs.eg-cut-board
+kind: example
+cluster: comb-pairs
+status: draft
+title: A board with two damaged corners
+gist: A chessboard without six squares has equally many squares of both colours left, and four squares with only
+  three neighbours show that dominoes cannot cover it.
+body: |-
+  *The board*
+
+  Take the squares $(i,j)$ with $0\le i,j\le7$ of a chessboard. A square is even if $i+j$ is even, and odd otherwise. A domino covers two squares with a common side, so one even and one odd square. Remove the odd squares $(0,3)$, $(1,2)$, $(2,1)$ and the even squares $(5,5)$, $(6,6)$, $(7,7)$. Then $29$ even and $29$ odd squares are left, and each of them still has a neighbour.
+
+  *Four squares with three neighbours*
+
+  Consider the even squares $(0,0)$, $(1,1)$, $(0,2)$ and $(2,0)$. Among the squares that are left
+
+  - $(0,0)$ has the neighbours $(0,1)$ and $(1,0)$,
+  - $(1,1)$ has the neighbours $(0,1)$ and $(1,0)$,
+  - $(0,2)$ has the neighbour $(0,1)$,
+  - $(2,0)$ has the neighbours $(1,0)$ and $(3,0)$.
+
+  Together these are only the three squares $(0,1)$, $(1,0)$ and $(3,0)$. In a covering the four squares would need four different partners. So the $58$ squares cannot be covered by $29$ dominoes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.hall
+  capability: compare
+  reason: The four squares are a group with too few candidates.
+relations:
+- relation: illuminates
+  target: comb.games.false-colours
+  reason: Here every remaining square still has a neighbour.
+parts:
+- id: the-board
+  title: The board
+- id: four-squares-with-three-neighbours
+  title: Four squares with three neighbours
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Hall.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Hall.cutBoard
+  scope: 'All parts of the example: a domino covers one even and one odd square, 29 even and 29 odd squares are
+    left, each has a neighbour, and the neighbours of the four squares are the listed ones. No set of disjoint dominoes
+    has exactly the 58 squares as its union, since the four squares would need four different partners among three;
+    the number 29 of dominoes need not be assumed.'

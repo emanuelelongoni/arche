@@ -1,0 +1,20 @@
+id: comb.series.almost-connected
+kind: statement
+cluster: comb-series
+status: draft
+title: Large graphs hang together
+gist: The share of the connected graphs among all graphs on n named points tends to one.
+body: Let $n\ge5$, and let $q=n\,2^{-n/2}$. Then $q<1$, and among the $2^{\binom n2}$ graphs with the vertices $1,\ldots,n$
+  the share of those that are not connected is at most $\frac q{1-q}$. This bound tends to $0$ for $n\to\infty$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.series.connected-graphs
+  capability: compare
+  reason: It gives the exact numbers, and this statement gives their size.
+relations:
+- relation: illuminates
+  target: comb.series.connected-graphs
+  reason: The logarithm changes the numbers less and less.

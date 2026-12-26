@@ -1,0 +1,57 @@
+id: comb.series.pointings.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Trees on a circle and trees on a line
+gist: A map permutes some points and hangs trees on them, a path from head to tail orders them, and the map that
+  moves nobody shows that no rule can respect all names.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $M\cong S\circ A$. Let $f$ be a map from $U$ to itself, and let $Z$ be the set of all $x$ with $f^k(x)=x$ for some $k\ge1$. Beginning at any $x$ and repeating $f$ one reaches $Z$, because $U$ is finite. Let $c(x)$ be the first point of $Z$ on this way, with $c(x)=x$ for $x\in Z$. The sets of all $x$ with the same $c(x)$ form a partition of $U$. In the block of $z\in Z$ join each $x\ne z$ to $f(x)$. This connects all points with $z$, with one edge less than there are points, so by [[comb.graphs.tree]] it is a tree. Mark $z$ in it. The map $f$ permutes $Z$, and so it permutes the blocks. Conversely let a partition of $U$, a tree with a marked vertex on each block, and a permutation of the blocks be given. Let $f$ send each unmarked $x$ to the next vertex on the path to the marked one, and each marked vertex to the marked vertex of the next block. The two constructions are inverse to each other. They use no names, so they commute with the transport.
+
+  *Step 2.* We have $W\cong L\circ A$. In a tree with head and tail let $v_1,\ldots,v_k$ be the path from the head to the tail. Remove the edges of this path. Each of the remaining $k$ trees contains exactly one $v_i$, and we mark it. The path orders the trees. Conversely join the marked vertices of ordered trees to a path, and mark its first and its last vertex as head and tail.
+
+  *Step 3.* Part (a) holds. A set with $k\ge1$ elements has $k!$ permutations and $k!$ linear orders. So for each partition of $U$ into trees with a marked vertex there are equally many structures of both kinds. There are $n^n$ maps.
+
+  *Step 4.* Part (b) holds. The identity $f=\mathrm{id}$ satisfies $\sigma f\sigma^{-1}=f$ for all $\sigma$. So the tree $\Phi(\mathrm{id})$ would be carried to itself by every $\sigma$, and its head would be fixed by every permutation of $U$. But $U$ has at least two elements. An isomorphism $M\cong W$ would contain such a map $\Phi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.pointings
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A connected graph with one edge less than vertices is a tree.
+- atom: comb.species.operations
+  capability: apply
+  reason: Structures of both kinds are put together from trees with a marked vertex.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $M\cong S\circ A$.
+  title: Maps
+- id: s2
+  output: We have $W\cong L\circ A$.
+  title: Trees with head and tail
+- id: s3
+  output: Part (a) holds.
+  title: The numbers
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: No rule for all names
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Pointings.lean
+  declaration: Arche.Lessons.Next.N7Series.Pointings.pointings
+  scope: 'Parts (a) and (b) in full, for finite sets in Lean''s lowest universe: natural isomorphisms M ≅ S∘A and
+    W ≅ L∘A for the substitution of species, |W[U]| = |M[U]| = n^n for n ≥ 1, no map M[U] → W[U] that commutes with
+    all permutations if |U| ≥ 2, and M ≇ W. The constructions are those of the prose, on the maps that send each
+    vertex of a rooted tree to the next one towards the root: stop at the first periodic point and permute the periodic
+    points; cut the path from head to tail and keep its order, and join ordered roots to a path. Both species pass
+    through forests with a structure on the set of roots, and the counts are compared partition by partition.'

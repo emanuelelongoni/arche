@@ -1,5 +1,5 @@
 import Arche.Lessons.LieGroups.Polar
-import Arche.Lessons.Forms.Inertia
+import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Inertia
 
 namespace Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Paths
 open Matrix Arche.Lessons.LieGroups Arche.Lessons.Forms.Inertia Filter
@@ -154,7 +154,7 @@ lemma orientation (P : Mat n) (hP : P.det ≠ 0) (d : Vec n) :
     ∃ R : Mat n, 0 < R.det ∧ Rᵀ * diagonal d * R = Pᵀ * diagonal d * P := by
   rcases hP.lt_or_gt with ht | ht
   · cases isEmpty_or_nonempty (Fin n) with
-    | inl h => simp at ht
+    | inl h => norm_num at ht
     | inr h =>
       obtain ⟨i⟩ := h
       let r : Vec n := fun j => if j = i then -1 else 1
@@ -165,7 +165,7 @@ lemma orientation (P : Mat n) (hP : P.det ≠ 0) (d : Vec n) :
         ext j
         by_cases he : j = i <;> simp [r,he]
       refine ⟨diagonal r * P, by rw [det_mul,neg,neg_one_mul]; exact neg_pos.mpr ht, ?_⟩
-      rw [transpose_mul, mul_assoc Pᵀ, ← mul_assoc _ (diagonal r), eq, ← mul_assoc]
+      rw [transpose_mul, mul_assoc Pᵀ, ← mul_assoc _ (diagonal r), mul_assoc Pᵀ, eq]
   · exact ⟨P,ht,rfl⟩
 
 lemma reduce {A : Mat n} (ha : A ∈ space n) {d : Vec n}
@@ -182,3 +182,75 @@ lemma reduce {A : Mat n} (ha : A ∈ space n) {d : Vec n}
     rw [det_mul,det_mul,det_transpose]
     exact mul_ne_zero (mul_ne_zero hx (right_ne_zero_of_mul (left_ne_zero_of_mul ne))) hx)
   simpa only [eq,← hP,transpose_one,one_mul,mul_one] using j
+
+lemma classify {A B : Mat n} (ha : A ∈ space n) (hb : B ∈ space n) :
+    JoinedIn (space n) A B ↔ p A = p B := by
+  constructor
+  · rintro ⟨γ,h⟩
+    simpa using invariant γ γ.continuous h 0 1
+  intro hp
+  obtain ⟨d,_,e⟩ := normal ha
+  obtain ⟨f,_,g⟩ := normal hb
+  have hm : m A = m B := by
+    have := pm ha
+    have := pm hb
+    omega
+  have eq := Inertia.weighted d f ((counts e).1.symm.trans (hp.trans (counts g).1))
+    ((counts e).2.symm.trans (hm.trans (counts g).2))
+  exact (reduce ha (e.trans eq)).trans (reduce hb g).symm
+
+lemma example_of (k : Fin (n+1)) : ∃ A : space n, p A.val = k.val := by
+  obtain ⟨S,_,hS⟩ := Finset.exists_subset_card_eq
+    (s := (Finset.univ : Finset (Fin n))) (n := k.val) (by simp; omega)
+  let d : Vec n := fun i => if i ∈ S then 1 else -1
+  have e : Equivalent (diagonal d).toQuadraticForm' (weightedSumSquares ℝ d) := by
+    rw [diagQ]
+    exact Equivalent.refl _
+  have ep : pos d = S := by
+    ext i
+    by_cases hi : i ∈ S <;> simp [pos,d,hi]
+  refine ⟨⟨diagonal d, by simp [Matrix.IsSymm], ?_⟩, (counts e).1.trans (by rw [ep,hS])⟩
+  rw [det_diagonal]
+  refine Finset.prod_ne_zero_iff.mpr fun i _ => ?_
+  unfold d
+  split <;> norm_num
+
+lemma components (n : ℕ) : Nat.card (ZerothHomotopy (space n)) = n + 1 := by
+  choose A h using (example_of (n := n))
+  let f : Fin (n+1) → ZerothHomotopy (space n) := fun k => Quotient.mk _ (A k)
+  have bij : Function.Bijective f := by
+    constructor
+    · intro i j he
+      have hj : Joined (A i) (A j) := Quotient.exact he
+      have hp := (classify (A i).property (A j).property).mp
+        ((joinedIn_iff_joined (A i).property (A j).property).mpr hj)
+      exact Fin.ext ((h i).symm.trans (hp.trans (h j)))
+    · intro q
+      induction q using Quotient.inductionOn with
+      | h B =>
+        have := pm B.property
+        let i : Fin (n+1) := ⟨p B.val, by omega⟩
+        refine ⟨i, Quotient.sound ?_⟩
+        exact ((classify (A i).property B.property).mpr (h i)).joined_subtype
+  rw [← Nat.card_congr (Equiv.ofBijective f bij), Nat.card_fin]
+
+lemma nearby (γ : I → Mat n) (hc : Continuous γ) (s : I) (U : Submodule ℝ (Vec n))
+    (hu : ((γ s).toQuadraticForm'.restrict U).PosDef) :
+    ∀ᶠ t in 𝓝 s, ((γ t).toQuadraticForm'.restrict U).PosDef := by
+  apply near (fun t => (γ t).toQuadraticForm') _ s U hu
+  simp only [eval, dotProduct, mulVec]
+  fun_prop
+
+theorem certificate (n : ℕ) :
+    (∀ γ : I → Mat n, Continuous γ → ∀ s (U : Submodule ℝ (Vec n)),
+      ((γ s).toQuadraticForm'.restrict U).PosDef →
+      ∀ᶠ t in 𝓝 s, ((γ t).toQuadraticForm'.restrict U).PosDef) ∧
+    (∀ A : Mat n, ∀ d : Vec n, Equivalent A.toQuadraticForm' (weightedSumSquares ℝ d) →
+      p A = (pos d).card) ∧
+    (∀ γ : I → Mat n, Continuous γ → (∀ t, γ t ∈ space n) → ∀ s t, p (γ s) = p (γ t)) ∧
+    (∀ A B : Mat n, A ∈ space n → B ∈ space n → (JoinedIn (space n) A B ↔ p A = p B)) ∧
+    Nat.card (ZerothHomotopy (space n)) = n + 1 :=
+  ⟨nearby, fun _ _ e => (counts e).1, invariant, fun _ _ => classify, components n⟩
+
+end
+end Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Paths

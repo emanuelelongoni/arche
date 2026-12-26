@@ -52,6 +52,6 @@ theorem certificate (c : ℝ) :
       rcases h with h|h <;> linarith [norm_nonneg (v i)]
     · intro i j hij
       change gram ℝ v i j = c
-      rw [he, entry, if_neg hij]
+      rw [he, entry, ite_eq_right hij]
 
 end Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Three

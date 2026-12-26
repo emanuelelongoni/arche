@@ -1,0 +1,42 @@
+id: comb.series.coins-backwards.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Each factor changes its sign
+gist: Putting 1/X for X turns each factor into minus a power of X times the same factor, so one coin of every kind
+  is paid in advance.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The series of the numbers $N(n)$ for $n\ge0$ is $\frac1Q$ with $Q=\prod_i(1-X^{a_i})$. The degree of $Q$ is $s\ge1$, and its highest coefficient is $(-1)^k\ne0$. So [[comb.series.backwards]] applies, over the rational numbers. Because
+  $$\frac1{1-X^{-a}}=-\frac{X^a}{1-X^a},$$
+  we get $\sum_{n\ge1}N(-n)X^n=-\frac1{Q(1/X)}=(-1)^{k-1}\prod_i\frac{X^{a_i}}{1-X^{a_i}}$. The factor $\frac{X^a}{1-X^a}=X^a+X^{2a}+\cdots$ stands for at least one coin of the value $a$.
+
+  *Step 2.* Part (b) holds. Take one coin of each kind away. This shows that the number in (a) is the number of ways to pay $n-s$, which is $N(n-s)$ for $n\ge s$ and $0$ for $1\le n<s$. So $N(-n)=(-1)^{k-1}N(n-s)$ holds for $n\ge s$, and $N(-n)=0$ for $1\le n<s$. In the second case also $1\le s-n<s$, so $N(n-s)=0$, and the equation holds. For $n\le0$ put $n'=s-n\ge s$. The equation for $n'$ is $N(n-s)=(-1)^{k-1}N(-n)$, which is the one for $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.coins-backwards
+requires:
+- atom: comb.series.backwards
+  capability: apply
+  reason: The past belongs to the fraction at 1/X with a minus sign.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The fraction at 1/X
+- id: s2
+  output: Part (b) holds.
+  title: The mirror
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Backwards.lean
+  declaration: Arche.Lessons.Next.N7Series.Backwards.coinsBackwards
+  scope: Both parts for any k >= 1 coins of positive values, and the zeros N(-1) = ... = N(-s+1) = 0. The continuation
+    takes rational values, and it is also proved that exactly one exists. Part (a) uses comb.series.backwards and
+    the change of sign of each factor, part (b) takes one coin of each kind away.

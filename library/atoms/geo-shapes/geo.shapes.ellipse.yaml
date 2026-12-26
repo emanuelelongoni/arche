@@ -1,0 +1,30 @@
+id: geo.shapes.ellipse
+kind: statement
+cluster: geo-shapes
+status: draft
+title: The ellipse in a triangle and the zeros of a derivative
+gist: The ellipse that touches the three sides at their midpoints has its foci at the two places where the derivative
+  of the polynomial with the corners as zeros vanishes.
+body: |-
+  Let the complex numbers $a,b,c$ be in counterclockwise order the corners of a triangle, let $g,P,Q$ be as in [[geo.shapes.parts]], and let $f(z)=(z-a)(z-b)(z-c)$.
+
+  (a) The map $\varphi(z)=g+Qz+P\bar z$ is an affine bijection of the plane that carries $1,\omega,\omega^2$ to $a,b,c$. The image $E$ of the circle $|z|=\frac12$ contains the midpoint of each side, and all its other points are inside the triangle.
+
+  (b) $E$ is an ellipse with the centre $g$ and the half axes $\frac12(|Q|+|P|)$ and $\frac12(|Q|-|P|)$. Its foci are the two numbers $z$ with $(z-g)^2=PQ$, which are equal exactly if the triangle is equilateral.
+
+  (c) $f(g+z)=z^3-3PQ\,z-(P^3+Q^3)$ and $f'(g+z)=3\,(z^2-PQ)$. So the zeros of $f'$ are the foci of $E$. The two formulas hold for any three complex numbers $a,b,c$, also if they lie on one line or are equal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.parts
+  capability: apply
+  reason: The two equilateral parts give the axes and the foci.
+- atom: geo.conics.focal
+  capability: read
+  reason: It says what the half axes and the foci of an ellipse are.
+relations:
+- relation: illuminates
+  target: ring.roots.gauss-lucas
+  reason: For three zeros the zeros of the derivative are not only in the triangle, their exact place is known.

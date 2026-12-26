@@ -19,17 +19,13 @@ source:
   last: 290
 cited_uses:
 - atom: grp.homs.correspondence
-  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
-    [[grp.solvable.solvable-simple-is-prime-order]].'
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
 - atom: grp.homs.simple-group
-  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
-    [[grp.solvable.solvable-simple-is-prime-order]].'
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
 - atom: grp.solvable.closure-properties
-  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
-    [[grp.solvable.solvable-simple-is-prime-order]].'
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
 - atom: grp.solvable.solvable-simple-is-prime-order
-  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
-    [[grp.solvable.solvable-simple-is-prime-order]].'
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
 proves: grp.solvable.maximal-normal-prime-index
 scope_review: reconciled
 references:
@@ -55,3 +51,11 @@ requires:
 - atom: grp.cosets.index
   capability: apply
   reason: Read the index of the maximal normal subgroup as the order of its quotient.
+lean:
+  path: lean/Arche/Lessons/Solvable/MaximalNormalPrimeIndex.lean
+  declaration: Arche.Lessons.Solvable.MaximalNormalPrimeIndex.maximal_normal_prime_index
+  scope: Part 1 for an arbitrary solvable group, finite or not, and part 2 for a finite non-trivial one. As in the
+    text, the quotient by a maximal normal subgroup is simple by the correspondence theorem and solvable, hence
+    of prime order, and part 2 takes a proper normal subgroup of largest order. That simple solvable groups are
+    abelian and simple abelian groups have prime order is taken from Mathlib; the second route to part 2 and the
+    example of the rational numbers are not formalised.

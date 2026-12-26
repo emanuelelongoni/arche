@@ -1,0 +1,106 @@
+id: ana.orbit-means.two-copies.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: A divided pair gives a function that turns
+gist: A set of pairs that does not change is the kernel of a compact operator that commutes with the motion, and
+  its eigenspaces have finite dimension, so the motion has eigenvectors there.
+body: |-
+  *The idea*
+
+  The hard part is to come from (c) back to (a). A set of pairs that does not change gives an operator that commutes with $f\mapsto f\circ T$. In infinite dimension a map that keeps lengths need not have an eigenvector. The operator cuts out spaces of finite dimension, and there it has one.
+
+  *The argument*
+
+  Let $H=L^2(\mu)$ with complex values and $Uf=f\circ T$. This map is linear and keeps scalar products.
+
+  *Step 1.* (a) implies (b). Let $a_i=\mu(T^{-i}(A)\cap B)$ and $p=\mu(A)\mu(B)$. Use (c) of [[ana.ergodic.ergodic]] for $T\times T$, first with the sets $A\times X$ and $B\times X$, then with $A\times A$ and $B\times B$. The averages of the $a_i$ tend to $p$, and those of the $a_i^2$ tend to $p^2$. So the averages of $(a_i-p)^2=a_i^2-2pa_i+p^2$ tend to $0$. By the inequality of Cauchy and Schwarz the square of the average of the $|a_i-p|$ is at most the average of their squares.
+
+  *Step 2.* (b) implies (c). By (b) and linearity $\frac1n\sum_{i<n}\bigl|\langle U^if,g\rangle-\int f\,d\mu\int\overline g\,d\mu\bigr|\to0$ if $f$ and $g$ have finitely many values. Such functions are dense in $H$, and all members of the sum change by at most $2\varepsilon\|g\|$ if $f$ changes by a function of length $\varepsilon$, and in the same way for $g$. So this holds for all $f,g\in H$. Let $Uf=\lambda f$ with $|\lambda|=1$. If $\lambda\ne1$, then $\int f\,d\mu=\int f\circ T\,d\mu=\lambda\int f\,d\mu$ shows $\int f\,d\mu=0$. With $g=f$ each member of the sum is $|\lambda^i|\,\|f\|^2=\|f\|^2$. So $f=0$. If $\lambda=1$, we get $\|f\|^2=\bigl|\int f\,d\mu\bigr|^2$. So $\bigl\|f-\int f\,d\mu\bigr\|^2=\|f\|^2-\bigl|\int f\,d\mu\bigr|^2=0$, and $f$ is constant.
+
+  *Step 3.* Let $E\subseteq X\times X$ be measurable with $(T\times T)^{-1}(E)=E$, let $F=1_E$, and let
+  $$(Kg)(x)=\int F(x,y)\,g(y)\,d\mu(y).$$
+  Then $K:H\to H$ is a compact operator with $KU=UK$ and $K^*U=UK^*$. For every kernel $F$ with finite $\iint|F|^2$ the inequality of Cauchy and Schwarz gives $\|Kg\|\le\bigl(\iint|F|^2\bigr)^{1/2}\|g\|$. The measurable sets that can be approximated by finite unions of rectangles $A\times B$ contain all rectangles and are closed under complements and countable unions, so all measurable sets can. If $F$ is replaced by the function of a finite union of rectangles, the operator has an image of finite dimension. So $K$ is compact by [[ana.hilbert.compact]]. As $F(T(x),T(y))=F(x,y)$ and $T$ preserves $\mu$,
+  $$(UKg)(x)=\int F(T(x),y)\,g(y)\,d\mu(y)=\int F(T(x),T(y))\,g(T(y))\,d\mu(y)=(KUg)(x).$$
+  The operator $K^*$ has the kernel $F(y,x)$, which has the same property.
+
+  *Step 4.* If (c) holds, all functions $Kg$ are constant almost everywhere. The operator $L=KK^*$ is compact, $\langle Lf,g\rangle=\langle f,Lg\rangle$, and $LU=UL$. Let $V$ be the eigenspace of $L$ for a number $\kappa\ne0$. By [[ana.hilbert.spectral]] it has finite dimension. As $LU=UL$, $U$ maps $V$ to itself, and it keeps lengths. By [[lin.spectral.normal]] $V$ has a basis of eigenvectors of $U$. Their eigenvalues have the absolute value $1$, so by (c) they are constant functions. So all eigenvectors of $L$ for numbers different from $0$ are constant. By [[ana.hilbert.spectral]] $L$ vanishes on every $f$ that is perpendicular to the constants. For such $f$ we have $\|K^*f\|^2=\langle Lf,f\rangle=0$, so $\langle Kg,f\rangle=\langle g,K^*f\rangle=0$ for all $g$. So $Kg$ is a constant.
+
+  *Step 5.* (c) implies (a). Let $h(y)=\int F(x,y)\,d\mu(x)$. For measurable $A,B$ let $g=1_B$. By the fourth step $Kg$ is constant almost everywhere, and by [[ana.measure.fubini]] the constant is $\int Kg\,d\mu=\int_Bh\,d\mu$. So
+  $$\iint_{A\times B}F(x,y)\,d\mu(x)\,d\mu(y)=\int_AKg\,d\mu=\mu(A)\int_Bh\,d\mu=\iint_{A\times B}h(y)\,d\mu(x)\,d\mu(y).$$
+  By [[ana.measure.generator]] $F(x,y)=h(y)$ for almost all pairs. And $h(T(y))=\int F(x,T(y))\,d\mu(x)=\int F(T(x),T(y))\,d\mu(x)=h(y)$. By (c) with $\lambda=1$ $h$ is constant almost everywhere. So $F$ is constant almost everywhere, and $E$ has the measure $0$ or $1$. $\blacksquare$
+
+  *Remarks*
+
+  A mixing map has the property (b). An irrational rotation has not: it multiplies the function $e^{2\pi ix}$ by $e^{2\pi i\alpha}$, and the pairs of points with a distance less than $\frac14$ form a set that $T\times T$ does not change.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.two-copies
+requires:
+- atom: ana.ergodic.ergodic
+  capability: apply
+  reason: For an ergodic map the averages of the overlaps tend to the product of the measures.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrals over pairs, and that a measure on the product is known from the rectangles.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Two finite measures that agree on the rectangles agree on all measurable sets of pairs.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: An operator that can be approximated by operators of finite rank is compact.
+- atom: ana.hilbert.spectral
+  capability: apply
+  reason: A compact self-adjoint operator has eigenspaces of finite dimension, and nothing is left over.
+- atom: lin.spectral.normal
+  capability: apply
+  reason: A linear map of a complex space of finite dimension that keeps lengths has a basis of eigenvectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Two copies give the average of the squares
+- id: s2
+  output: (b) implies (c).
+  title: No turning function
+  after:
+  - s1
+- id: s3
+  output: Let $E\subseteq X\times X$ be measurable with $(T\times T)^{-1}(E)=E$, let $F=1_E$, and let $(Kg)(x)=\int
+    F(x,y)\,g(y)\,d\mu(y)$.
+  title: An unchanged set of pairs as an operator
+- id: s4
+  output: If (c) holds, all functions $Kg$ are constant almost everywhere.
+  title: The operator has only constant values
+  after:
+  - s3
+- id: s5
+  output: (c) implies (a).
+  title: The set of pairs has the measure zero or one
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $\mu(X)=1$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/TwoCopies.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.TwoCopies.two_copies
+  scope: The equivalence of (a), (b) and (c) for every probability space, with no assumption that L² is separable,
+    by the five steps of the prose. Steps 1 and 2 are in TwoCopiesForward.lean, steps 3 and 4 (the compact operator
+    K with the kernel of the unchanged set, and L = KK*) in TwoCopiesOperator.lean, the approximation by finite
+    unions of rectangles in Rectangles.lean; the forms of ergodicity, compact operators, the two spectral theorems
+    and the uniqueness of measures come from Archē's certificates, Tonelli's theorem from Mathlib. Step 5 is written
+    with measures of sections instead of integrals of 0-1 functions. The remark on mixing maps is the theorem mixing_weak
+    of the same file; the remark on the irrational rotation is not formalised.

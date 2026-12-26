@@ -1,0 +1,54 @@
+id: mod.lost.two-networks.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Edges above, vertices below
+gist: The sums on the common part, the pairs of sums on the two parts and the sums on the whole form two short exact
+  sequences, one for edges and one for vertices, and the boundary map joins them.
+body: |-
+  *The argument*
+
+  *Step 1.* For a set $Y$ let $k^Y$ be the space with the basis $Y$. The rows
+  $$\begin{array}{ccccccccc}0&\to&k^{E(P\cap Q)}&\to&k^{E(P)}\oplus k^{E(Q)}&\to&k^E&\to&0\\0&\to&k^{V(P\cap Q)}&\to&k^{V(P)}\oplus k^{V(Q)}&\to&k^V&\to&0\end{array}$$
+  with the maps $c\mapsto(c,-c)$ and $(p,q)\mapsto p+q$ are exact. The first map is injective. The second one is surjective, because each edge and each vertex lies in $P$ or in $Q$. If $p+q=0$, then $p=-q$ uses only what lies in both parts, so $(p,q)=(p,-p)$ comes from the left.
+
+  *Step 2.* Part (a) holds. The boundary maps $d$ carry the first row to the second, and the squares commute. Their kernels are the spaces $H_1$ and their cokernels the spaces $H_0$. By [[mod.exact.snake]] the sequence is exact, also at both ends. For $\delta(x)$ take the element $(p,q)$ over $x$. As $dp+dq=dx=0$, the pair $(dp,dq)=(dp,-dp)$ comes from $dp\in k^{V(P\cap Q)}$.
+
+  *Step 3.* Part (b) holds, since the alternating sum of the dimensions in (a) is $0$ [[mod.exact.euler]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.two-networks
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The exact sequence of kernels and cokernels.
+- atom: mod.exact.euler
+  capability: apply
+  reason: The alternating sum of the dimensions is 0.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a set $Y$ let $k^Y$ be the space with the basis $Y$.
+  title: Two rows
+- id: s2
+  output: Part (a) holds.
+  title: The snake
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds, since the alternating sum of the dimensions in (a) is $0$ [[mod.exact.euler]].
+  title: Count
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/TwoNetworks.lean
+  declaration: Arche.Lessons.Next.N9Lost.TwoNetworks.two_networks
+  scope: Both parts, over every field, for finite graphs with several edges and edges with equal ends allowed. The
+    rows c -> (c,-c) and (p,q) -> p+q for edges and for vertices are shown to be exact as in Step 1, and the certified
+    snake lemma gives the sequence with its explicit maps and the rule for the connecting map, including that dp
+    uses only common vertices. Part (b) follows by applying rank and nullity to each map of the sequence, in place
+    of a citation of the alternating sum.

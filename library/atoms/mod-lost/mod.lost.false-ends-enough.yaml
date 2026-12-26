@@ -1,0 +1,19 @@
+id: mod.lost.false-ends-enough
+kind: refuted-claim
+cluster: mod-lost
+status: draft
+title: Is it enough to keep injective and surjective maps?
+gist: It is claimed that an additive construction that keeps injective maps injective and surjective maps surjective
+  keeps short exact sequences.
+body: Let $T$ assign to each abelian group $A$ an abelian group $T(A)$ and to each homomorphism $f:A\to B$ a homomorphism
+  $T(f):T(A)\to T(B)$, with $T(\mathrm{id})=\mathrm{id}$, $T(gf)=T(g)T(f)$ and $T(f+f')=T(f)+T(f')$. If $T(f)$ is
+  injective for each injective $f$ and surjective for each surjective $f$, then $T$ carries short exact sequences
+  to short exact sequences.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Short exact sequences.

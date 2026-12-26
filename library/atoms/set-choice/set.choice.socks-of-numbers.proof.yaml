@@ -1,0 +1,63 @@
+id: set.choice.socks-of-numbers.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Two mirror images cannot both have more than half
+gist: The set fills most of some interval, its mirror image fills most of the mirrored one, and rational shifts
+  change neither.
+body: |-
+  *The idea*
+
+  The set $A$, its mirror image and the rational numbers fill the line. Moving $A$ by a rational number changes nothing. So $A$ and its mirror image should be equally dense everywhere, with a share of one half. But a measurable set has a share near $1$ in some interval.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $x+\mathbb Q=-x+\mathbb Q$, then $2x$ is rational, and so is $x$. So for irrational $x$ the pair has two different classes. Choose one class from every pair, and let $A$ be the union of the chosen classes.
+
+  *Step 2.* The set $A$ and the set $-A$ of all $-a$ with $a\in A$ have no common element, their union is the set of all irrational numbers, and $A+q=A$ and $-A+q=-A$ for every rational $q$. The set $-A$ is the union of the classes that were not chosen. All classes are unchanged by rational shifts.
+
+  *Step 3.* Part (b) holds. Suppose that $A$ is measurable. Then $-A$ is measurable with the same length. Both cannot have the length $0$, because the irrational numbers do not. So $|A|>0$. Apply [[ana.measure.crowded]] to a Borel set inside $A$ with the same length. There is an interval $I$ of positive length with $|A\cap I|>\frac34|I|$. So $|{-A}\cap(-I)|>\frac34|I|$. Choose a rational $q$ such that the interval $J=-I+q$ arises from $I$ by a shift of less than $\frac18|I|$. Since $-A+q=-A$, we have $|{-A}\cap J|>\frac34|I|$. The part of $J$ outside $I$ has a length less than $\frac18|I|$. So $|{-A}\cap I|>\frac58|I|$. Then $A\cap I$ and $-A\cap I$ are disjoint sets in $I$ whose lengths have a sum larger than $|I|$, which is impossible. $\blacksquare$
+
+  *Remarks*
+
+  For one pair, or finitely many, one can say which class one means, for example the one that contains $\sqrt2$. "The class of the positive one of the numbers $x$ and $-x$" is no rule, because each class contains positive and negative numbers.
+
+  By a theorem of Solovay, which is quoted here, the usual axioms with dependent choice in place of the axiom of choice do not prove that there is a set of real numbers that is not Lebesgue measurable. He assumes that a certain stronger list of axioms is consistent. So under this assumption dependent choice does not give a choice from all these pairs.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.socks-of-numbers
+requires:
+- atom: ana.measure.crowded
+  capability: apply
+  reason: A set of positive length fills more than three quarters of some interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The pairs
+- id: s2
+  output: The set $A$ and the set $-A$ of all $-a$ with $a\in A$ have no common element, their union is the set
+    of all irrational numbers, and $A+q=A$ and $-A+q=-A$ for every rational $q$.
+  title: Symmetries
+- id: s3
+  output: Part (b) holds.
+  title: No length
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Socks.lean
+  declaration: Arche.Lessons.Next.N8Choice.Socks.socks
+  scope: 'The statement about pairs and both parts: for irrational x the classes of x and −x are different mirror
+    images; every choice of one class from each pair gives a union of classes with exactly one class from each pair,
+    so there is such a set; and no such set is Lebesgue measurable, that is, none differs from a Borel set only
+    by a part of a Borel set of length 0. The proof follows the three steps, with the certified theorem on crowded
+    intervals and a rational shift of the mirrored interval. That the choice needs only families of two-element
+    sets is visible in the form of the statement, since the choice function on the pairs is an explicit input, but
+    Lean cannot certify that no more choice is used elsewhere; the remarks, among them the theorem of Solovay, are
+    not formalised.'

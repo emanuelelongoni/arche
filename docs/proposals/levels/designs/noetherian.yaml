@@ -1,0 +1,248 @@
+title: Lists that must end
+question: What can be proved about a ring whose ideals cannot climb for ever?
+answer: >-
+  That every ideal has a finite list of generators, that every climb of ideals stops, and that every nonempty family of ideals has a member that lies in no other, are one condition. It proves that things are finite without finding them and without a bound. It survives one more variable, so finitely many of infinitely many equations say everything, and finitely many words test all pairs of codes. The ideal of a set of equations is replaced by finitely many prime ideals, and more exactly by finitely many primary ideals. If the ideals of a commutative ring with $1$ cannot descend for ever, they cannot climb for ever either, and only finitely many prime ideals are left.
+belongs: >-
+  A reading belongs if a chain of ideals or submodules that must stop does the work. How many steps a chain of prime ideals can have belongs with dimension, the calculation of a good list of generators with Gröbner bases, invariants of groups with their own inquiry, and ideals that are products of primes with Dedekind domains. The decomposition of a finite commutative ring into local rings is told where rings are split.
+readings:
+  - id: what-finite-generation-give
+    question: Can one go on for ever naming elements that are missing?
+    role: spine
+    answer: >-
+      Not in a Noetherian ring, however the elements are chosen. That every such list ends says the same as that every ideal has finitely many generators, and the same as that every nonempty family of ideals has a member that lies in no other member. There need not be a bound for the length of the list. In a commutative ring it is enough to know that the prime ideals have finitely many generators.
+    opening: >-
+      I think of an ideal of the integers, and you want to find generators. You name $64$ from it, and I say that $48$ is missing. Now you have the multiples of $16$. I say $40$, and you have those of $8$. I say $12$, and you have those of $4$. After your first number, if it is not $0$, you know how often I can still answer, at most as often as it has prime factors, counted with repetition. For $64$ this is six times. Now play with polynomials with integer coefficients. You name $X$. I may answer $2^{100}$, then $2^{99}$, then $2^{98}$ and so on, and instead of $100$ I could have taken any other number. So you know no bound after your first move. Must I still run out of answers?
+    able:
+      - decide whether a ring is Noetherian, by finite lists or by a climb that does not stop
+      - prove a statement on all ideals by taking an ideal, as large as possible, for which it fails
+      - say why no bound for the length of a climb follows
+    needs:
+      unique-factorisation/why-principal-ideal-domains-factorial: If each ideal has one generator, climbs of ideals stop, because the union of the climb is an ideal too.
+      unique-factorisation/enough-to-look-at-prime-ideals: There one generator for each prime ideal gives one for every ideal. The proof is recalled where it is used again.
+      kill/maps-out: The ideals of a quotient are the ideals above the one that is divided out.
+    atoms: [ring.chains.finish, ring.chains.reverse, ring.chains.maximal, ring.climb.cohen]
+    shows:
+      proofs: [ring.chains.reverse.proof, ring.climb.cohen.proof]
+      examples: [ring.chains.uniform.witness]
+      refutes: [ring.chains.uniform, ring.chains.pair]
+    leaves:
+      ring.chains.unfinished: Polynomials in infinitely many variables. The ideal of all variables has no finite list. The first example of a ring that is not Noetherian, two lines.
+      ring.chains.two-tests: A sequence of ideals that climbs or descends stops if its intersections with one fixed ideal and its sums with this ideal stop. It is used for quotients.
+      ring.chains.union: The union of a climb is an ideal. Known from factoring.
+      ring.chains.capture: A finite list for the union lies in one ideal of the climb. This is the step of ring.chains.reverse.proof that matters, and it is said there.
+      ring.chains.finite-ideals: A ring with finitely many ideals satisfies both conditions. A line.
+      ring.chains.pid: One generator for each ideal is a finite list. A line.
+    leads:
+      noetherian/why-one-more-variable-no: The game with integer polynomials always ends. Why?
+      strength/which-processes-end-for-reason: The hydra game ends as well, although nobody sees a bound at the beginning. The reason is the same. One can give each ideal of a Noetherian ring the least ordinal that is larger than the ordinals of all larger ideals. In a climb these ordinals descend, and ordinals cannot descend for ever.
+      dimension-ring/what-one-equation: How long can a chain of prime ideals be?
+    note: >-
+      Play first, then define. The wrong turn is that every climb stops, so there must be a longest one. It breaks in the integers already, since $(2^{100})\subset(2^{99})\subset\dots\subset(1)$ has $100$ steps, and $100$ can be any number. Each of these ideals has one generator, so short lists do not mean short climbs. A second trap is the word maximal. In the family of the multiples of $4$, the multiples of $6$ and the multiples of $12$ two members lie in no other one, and neither contains the other. The word Noetherian is explained at once, by the game that always ends. After $X$ only the constant terms count, so in the opening I must lose, and the reader can see it. For another first move of yours the page leaves the question to the next one, and says so. The proof that teaches most is that finite lists stop every climb. Set it beside the one for a single generator and let the reader change one word. Then give the statement on prime ideals. It looks like a use of the third form of the condition, for the family of the ideals without a finite list. But the ring is not known to be Noetherian. So Zorn's lemma, which is quoted, has to give the member that lies in no other. The union of a chain of such ideals is again without a finite list. For the example say that all rings of this page are commutative. For other rings the page means two-sided ideals, and in one line it says that right ideals give a different condition. The picture has two staircases. The one for the integers has a known largest number of steps after the first move, and the one for integer polynomials stands behind a door. Close with x.ring.chains.functions, where continuous functions give a climb that never stops.
+
+  - id: why-one-more-variable-no
+    question: Can infinitely many equations say more than finitely many?
+    role: spine
+    answer: >-
+      Not if they are polynomial equations in finitely many unknowns with coefficients in a field, or in any commutative Noetherian ring. If every ideal of $R$ has a finite list of generators, so has every ideal of $R[X]$. The reason is that the leading coefficients in an ideal of $R[X]$ cannot go on being new. The proof does not say how many equations are enough.
+    opening: >-
+      Let $x,y,z,w$ be rational numbers with $x+y=z+w$ and $x^2+y^2=z^2+w^2$. Then also $x^3+y^3=z^3+w^3$, and $x^n+y^n=z^n+w^n$ for every $n\ge1$. Two equations contain infinitely many. The first one alone does not, since $1+4=2+3$ and $1+16\ne4+9$. Here a trick helps, because the two equations determine the sum and the product of each pair. Now let dice write infinitely many polynomial equations with integer coefficients in three unknowns. Are there again finitely many of them with the same solutions as all?
+    able:
+      - replace an infinite system of polynomial equations by a finite part, and say what the proof does not tell
+      - find generators for an ideal of integer polynomials from the leading coefficients in each degree
+      - explain why one more variable does no harm, and where infinitely many variables do
+    needs:
+      noetherian/what-finite-generation-give: Naming missing elements comes to an end.
+      kill/polynomial-ring: Polynomials with coefficients in any ring, and their values in larger rings.
+    atoms: [ring.chains.hilbert, ring.chains.finitely-many, ring.climb.equations]
+    shows:
+      proofs: [ring.chains.hilbert.proof-by-least-degree, ring.climb.equations.proof]
+      examples: [ring.chains.hilbert-example]
+    leaves:
+      ring.chains.leading-ideals: The leading coefficients of each degree form an ideal, and these ideals climb. An older proof of the theorem collects generators for all of them.
+      ring.chains.integer-acc: Climbs of ideals of the integers stop. Known from the first page.
+      ring.chains.polynomial: Polynomials in one variable over a field. Each ideal has one generator there.
+    leads:
+      invariants/why-there-finitely-many-generators: Hilbert wanted a finite list of polynomials from which all invariants of a group can be made. With a way to average, this theorem gives it.
+      groebner/what-division-by-several-polynomials: Which finite list allows one to decide by division whether a polynomial lies in the ideal?
+      noetherian/two-codes: What else can be written as infinitely many equations?
+    note: >-
+      The wrong turn is to choose polynomials of the ideal whose leading coefficients generate all leading coefficients, and to divide by them. Let the reader try it with the polynomials in $\mathbb Z[X]$ whose coefficients of $1$ and of $X$ are even. The leading coefficient of $X^2$ is $1$, so $X^2$ alone seems to be enough. But $2$ is in the ideal and is no multiple of $X^2$. A polynomial can be shifted up in degree by $X$, and not down. So low degrees come first, and this is the idea of the new proof. Play the game of the first page in $R[X]$, and always name a missing polynomial of the least possible degree. If the game did not end, the leading coefficients would be a game in $R$ that does not end. This proof teaches most. Give it for commutative rings, and name the older one in a line. Before the theorem on equations say why common zeros depend only on the ideal, since a combination of the equations holds wherever they hold. Then the theorem takes three lines, since each of finitely many generators uses only finitely many of the given polynomials. Say that the common zeros agree in every larger commutative ring too. The picture has the degree going up, and over each degree the leading coefficients that are available so far. They only become more, and multiplication by $X$ carries them one floor up. Close with x.ring.climb.two-of-infinitely-many. Its part (a) is the opening, so give only the hint there, and its last part shows that three generators can be needed.
+
+  - id: how-chain-conditions-pass-between
+    question: Can a part need more generators than the whole?
+    role: spine
+    answer: >-
+      It can need more, and sometimes infinitely many. Over a commutative Noetherian ring every submodule of a finitely generated module is finitely generated. Quotients and rings of fractions of such a ring are Noetherian too. A subring need not be. It is, if the ring can be projected onto it by an additive map that fixes $1$ and respects multiplication by the elements of the subring.
+    opening: >-
+      The ring $K[x,y]$ is generated as an ideal by the single element $1$. The ideal of all polynomials without terms of degree less than $100$ needs $101$ generators. Can a part be so bad that no finite number is enough? For ideals of $K[x,y]$, with a field $K$, the last page says no. But take a smaller ring, the ring $A$ of the polynomials in $x$ and $y$ that become a constant if one puts $x=0$. In $A$ the polynomials that become $0$ form an ideal, and no finite list generates it, although $x$ alone seems to do.
+    able:
+      - decide for a subring of a polynomial ring whether it is Noetherian, by a projection, by finitely many polynomials from which it is made, or by a climb
+      - prove that submodules of finitely generated modules are finitely generated, one generator at a time
+      - use a climb of kernels to show that a map onto the same module is injective
+    needs:
+      noetherian/why-one-more-variable-no: Polynomial rings over a field are Noetherian.
+      kill/maps-out: The ideals of a quotient.
+      ring-actions/what-ring-has-a-basis: A module with $n$ generators is a quotient of $R^n$.
+    helps:
+      ideal-points/what-does-a-fraction-need: Rings of fractions, where every ideal comes from the ring below.
+      local/when-generators-at-one-point: There the argument needed submodules with finitely many generators, and here is the class of rings over which all submodules of finitely generated modules are of this kind.
+    atoms: [ring.comm.noetherian-modules, ring.quotient.chain-conditions, ring.climb.retract, ring.climb.surjective]
+    shows:
+      proofs: [ring.comm.noetherian-modules.proof, ring.climb.retract.proof, ring.climb.surjective.proof]
+      examples: [ring.climb.false-subring.witness]
+      refutes: [ring.climb.false-subring]
+    leaves:
+      ring.comm.fraction-ideals: Every ideal of a ring of fractions comes from an ideal below. Two lines, with the ideal of the numerators.
+      ring.chains.finite: Finite rings satisfy both conditions. A line.
+      ring.chains.field: A field has two ideals. A line.
+      ring.chains.integer-pattern: The integers satisfy one condition and not the other. It belongs to the last page.
+      ring.chains.failure: The condition fails for polynomials in infinitely many variables. Said on the first page.
+    leads:
+      noetherian/why-finitely-many-pieces: The third form of the condition, a member of a family that lies in no other, has not done much yet.
+      free/how-many-generators-subgroup-need: A subgroup of a free group with two generators may need infinitely many. Which subgroups need only finitely many?
+      invariants/why-there-finitely-many-generators: For the polynomials that a finite group leaves fixed the projection is the average over the group, if its order can be inverted.
+    note: >-
+      The wrong turn is that a climb of ideals in the subring is a climb in the ring, and must stop there. Let the reader follow the ideals of $A$ that are generated by $x$, by $x,xy$, by $x,xy,xy^2$ and so on. In $A$ they grow at each step. Every element of $A$ is a constant plus $x$ times a polynomial of $K[x,y]$. So in degree $1$ in $x$ the elements $x,xy,\dots,xy^n$ give only $x$ times polynomials in $y$ of a degree of at most $n$. In $K[x,y]$ all of them generate the multiples of $x$. So the climb stands still above and goes on below. Keep two questions apart on the whole page, the one on submodules over one ring, with a good answer, and the one on a smaller ring, with a bad one. Then ask what would forbid the bad case, and the projection appears by itself. The proof that teaches most is the one for submodules. It takes one generator at a time and collects the last coefficients in an ideal, as the leading coefficients were collected before. The theorem on kernels holds over every ring. Multiplication by $2$ on the fractions $\frac a{2^n}$ modulo the integers is onto and not injective, and the kernels of its powers climb for ever. For groups the same proof works with normal subgroups. Both are cases of one theorem on groups on which a set of operators acts, and a line says so. The picture is the plane with the line $x=0$ pinched to a point, for real numbers. Close with x.ring.climb.parts.
+
+  - id: two-codes
+    question: Are finitely many words enough to test whether two codes agree?
+    role: bridge
+    answer: >-
+      For every set of words over a finite alphabet finitely many of its words are enough, and the same ones for all pairs of codes. Words become matrices without losing anything, agreement on a word becomes four polynomial equations, and finitely many equations say as much as all. The proof does not find the words.
+    opening: >-
+      A code replaces each letter by a word. Nobody asks that the message can be read back, and a letter may even be left out. One code writes $0$ for $a$ and $10$ for $b$, another one writes $01$ for $a$ and $0$ for $b$. Both turn $ab$ into $010$. But $aabb$ becomes $001010$ with the first and $010100$ with the second. Now somebody has two codes that agree on $ab$ and on $aabb$. Then they agree on $aaabbb$ and on all words of this kind, whatever the codes are. Two words test infinitely many. What if the set of words has no rule that anyone can see?
+    able:
+      - write agreement of two codes on a word as polynomial equations in the entries of matrices
+      - read a word off its matrix
+      - find a small set of test words in simple cases, and say why the general proof gives none
+    needs:
+      noetherian/why-one-more-variable-no: Finitely many of infinitely many polynomial equations with integer coefficients say everything.
+    atoms: [ring.climb.words-as-matrices, ring.climb.powers-of-two-letters, ring.climb.test-words]
+    shows:
+      proofs: [ring.climb.words-as-matrices.proof, ring.climb.powers-of-two-letters.proof, ring.climb.test-words.proof]
+    leads:
+      finite-memory/what-can-be-found-out: How many words must one test to know a language that a finite memory can recognise? There the number of states gives a bound.
+      free/when-two-free-generators-appear: The same two matrices with $2$ in place of $1$ generate a free group. There the inverses are allowed too.
+    note: >-
+      This was a conjecture of Ehrenfeucht, and it was proved in 1985 by Albert and Lawrence and independently by Guba, whose paper appeared in 1986. The wrong turn is to count letters. Agreement gives linear equations for the lengths of the code words, and finitely many of them are enough, since the rows of the equations span a space of finite dimension. This is true and too weak, because the images of $ab$ and of $ba$ are always equally long. One needs numbers for which the order counts, so one takes matrices. The proof that the two matrices lose nothing is a small machine. In the product the larger row shows the first letter, which one takes away, and then one looks again. The proof that teaches most is the translation. Write the four equations for the word $ab$ with all $16$ variables first. No property of the set of words is used. The integers are Noetherian, so the theorem on infinitely many equations applies with integer coefficients. The number of letters in the codes does not matter, because more letters can be written with two, and this deserves a paragraph. Prove the case of $ab$ and $aabb$ by hand before it, with words that commute, and say at once that such a proof does not go further. It does not need the fact that commuting words are powers of one word. The picture is the machine, which takes the first letter from the matrix of $aab$. Close with x.ring.climb.test-sets, whose last part lets the reader run the machine to its end.
+
+  - id: why-finitely-many-pieces
+    question: Into how many pieces can the solutions of equations fall?
+    role: spine
+    answer: >-
+      Into finitely many, each given by a prime ideal. For every ideal $I$ of a commutative Noetherian ring there are finitely many prime ideals, not necessarily different, that contain $I$ and whose product lies in $I$. Every prime ideal over $I$ contains one of them. So only finitely many prime ideals are minimal over $I$, and the elements that have a power in $I$ are those that lie in all of them.
+    opening: >-
+      The equations $xy=0$ and $xz=0$ in space have a plane and a line as solutions, two pieces of different kind, which meet in a point. The equation $\sin t=0$ has infinitely many solutions, each a piece of its own. No system of polynomial equations in one unknown has exactly these, since a polynomial other than $0$ has only finitely many zeros. In space polynomial equations can have infinitely many solutions. Can one need infinitely many pieces for them, if a piece is what cannot be written as two smaller sets of solutions of polynomial equations?
+    able:
+      - find the prime ideals that are minimal over a given ideal, from a product that lies in it
+      - prove a statement on all ideals by looking at an ideal, as large as possible, for which it fails
+      - show with infinitely many minimal prime ideals that a ring is not Noetherian
+    needs:
+      noetherian/what-finite-generation-give: Every nonempty family of ideals has a member that lies in no other.
+      spectrum/which-functions-vanish-everywhere: The elements that lie in all prime ideals over $I$ are those with a power in $I$.
+      spectrum/how-prime-ideals-treat-products: A prime ideal that contains a product contains a factor, and minimal prime ideals stand for pieces.
+    atoms: [ring.climb.primes-below, ring.chains.maximal]
+    shows:
+      proofs: [ring.climb.primes-below.proof]
+      examples: [ring.climb.eg-sine]
+    leads:
+      ramsey/what-happens-infinite-sets: If one cuts instead, every branch of the cutting ends. That the whole cutting ends then follows from König's lemma, since each cut makes two parts.
+      noetherian/one-partner-for-all: Prime ideals also appear as largest ideals of elements that kill something.
+      nullstellensatz/what-points-say-about-polynomials: Which prime ideals can be seen by points?
+    note: >-
+      The wrong turn is to cut. If $ab$ lies in $I$, then the zeros of $I$ are those of $I+(a)$ and those of $I+(b)$ together. Cut these again, and go on. Each branch climbs, so each branch ends, and therefore the cutting ends. The last step needs a reason, since a tree in which every branch ends can be infinite if a vertex may have infinitely many children. Here each cut makes two parts, and König's lemma helps. But the reader now sees the shorter way. Do not cut, and take an ideal, as large as possible, for which the claim fails. It is neither the whole ring nor prime, so it can be cut once, and both parts satisfy the claim. This proof teaches most. Compare it with the page on nilpotent elements. There part (c) came from Zorn's lemma for every ring, and here from the climb alone. Be careful with the word piece. A piece in the sense of the opening may look separated, as the two branches of $xy=1$ over the real numbers. And the zeros of a prime ideal need not be one piece. In $\mathbb R[x,y]$ the polynomial $x^2(x-1)^2+y^2$ generates a prime ideal that has just two zeros. To get pieces in that sense, take for $I$ the ideal of all polynomials that are zero on the whole set. Then the zeros of each minimal prime ideal over $I$ are one piece, and this answers the opening. Over the real numbers the ideal of $x^2+y^2$ in $\mathbb R[x,y]$ is prime and has one zero, so a prime ideal may show less than one expects, and pieces may even be empty. The functions that are holomorphic on the whole plane form a ring where the sine has infinitely many minimal prime ideals, and this answers the opening from the other side. The picture is the plane with the line, and beside it the tree of cuts. Cutting at $xy$ gives $(x)$ and $(y,xz)$, and cutting this one gives $(x,y)$ and $(y,z)$. Of the three leaves the one for $(x,y)$ is superfluous, because its line lies in the plane. Close with x.ring.climb.pieces.
+
+  - id: one-partner-for-all
+    question: If each element of an ideal kills something, is there one thing that all of them kill?
+    role: spine
+    answer: >-
+      For an ideal of a commutative Noetherian ring yes, and for its action on a finitely generated module other than $0$ as well. Among the elements that kill something other than $0$ one looks for the largest ideals that kill a common element. They are prime, only finitely many prime ideals arise from elements in this way, and an ideal that is covered by finitely many prime ideals lies in one of them. Without the chain condition the answer can be no.
+    opening: >-
+      Among the integers modulo $6$ the number $2$ kills $3$ and the number $3$ kills $2$, but only $0$ is killed by both. This is no surprise, since $2+3$ kills only $0$. So take a set that is closed under sums and multiples, an ideal. Take infinite sequences of zeros and ones, and calculate modulo $2$ in each place. The sequences with only finitely many ones form an ideal, and each of them kills a sequence that is not $0$. For example $1,1,0,0,0,\dots$ times $0,0,1,1,1,\dots$ is $0$. But only the sequence $0$ is killed by all of them. Can the same happen in a ring that is made of polynomials in finitely many variables?
+    able:
+      - find the prime ideals that are the annihilator of one element, for $\mathbb Z/n$ and for small quotients of polynomial rings
+      - decide whether an ideal contains an element that kills only $0$
+      - find a common vector in the kernels of commuting nilpotent operators
+    needs:
+      noetherian/how-chain-conditions-pass-between: Climbs of submodules of a finitely generated module stop.
+      noetherian/why-finitely-many-pieces: The same way of proof, with an ideal that lies in no other of its family.
+    atoms: [ring.depth.associated, ring.comm.avoidance]
+    shows:
+      proofs: [ring.depth.associated.proof, ring.comm.avoidance.proof]
+      examples: [ring.climb.false-common-partner.witness, ring.climb.eg-three-lines]
+      refutes: [ring.climb.false-common-partner]
+    leads:
+      noetherian/what-replaces-prime-factorisation-for: For the module $R/I$ the prime ideals of this page are the radicals of the components in every minimal decomposition of $I$ into primary ideals.
+      depth/what-regular-sequence: If an ideal has an element that kills nothing, divide by it and ask again. How often is this possible?
+      annihilate/when-one-vector-carry-whole: There one looks for a vector that no smaller polynomial kills, and here for a vector that a whole family kills.
+    note: >-
+      The wrong turn is to test generators. In $K[x,y]/(xy)$ the class of $x$ kills that of $y$, so $x$ and $y$ are both killed by something. But $x+y$ kills only $0$. If $(x+y)f$ is a multiple of $xy$, put $x=0$ and then $y=0$, and $f$ is a multiple of both. So sums are what counts, and for sums one needs prime ideals. The proof that teaches most is that a largest annihilator is prime. If $ab$ kills $z$ and $b$ does not, then $bz$ is not $0$ and is killed by at least as much as $z$, so by no more, and $a$ kills $z$ too. From ring.depth.associated take parts (a), (b) and (c). Part (d) is for later and a line names it. Then prove that an ideal in a union of finitely many prime ideals lies in one of them, and show with eight elements that the word prime is needed. The picture is the plane over the field with two elements, four points that are covered by three lines through $0$. Close with x.ring.climb.nilpotent-family, where commuting nilpotent matrices generate an ideal of this kind. That is a theorem which carries over, not a likeness.
+
+  - id: what-replaces-prime-factorisation-for
+    question: What is left of factorisation into primes?
+    role: spine
+    answer: >-
+      Every ideal other than the whole ring, in a commutative Noetherian ring, is an intersection of finitely many primary ideals. In the integers these are $0$ and the multiples of $p^k$ with a prime $p$ and $k\ge1$. In general a primary ideal need not be a power of a prime ideal, and a power of a prime ideal need not be primary. The prime ideals that belong to the components are determined by the ideal, if no component is superfluous and no prime ideal occurs twice. So are the components whose prime ideal contains no other one of them. The other components are not determined.
+    opening: >-
+      The multiples of $72$ are the common multiples of $8$ and $9$. Now take the integer polynomials whose constant term is a multiple of $4$. They form the ideal $(4,X)$, and the only prime ideal that contains it is $P=(2,X)$. But $P$ is larger than $(4,X)$, and $P^2=(4,2X,X^2)$ does not contain $X$. So $(4,X)$ is not a product of prime ideals, and not an intersection of powers of prime ideals either. Must it be accepted as a building block of its own, and how many new kinds of blocks does one need?
+    able:
+      - test whether an ideal is primary, by the zero divisors of the quotient
+      - decompose small ideals of polynomials and check that no component is superfluous
+      - say which parts of a decomposition somebody else must find too
+    needs:
+      noetherian/one-partner-for-all: Prime ideals that are the annihilator of one element.
+      noetherian/why-finitely-many-pieces: The minimal prime ideals over an ideal.
+    helps:
+      unique-factorisation/what-stands-for-missing-divisor: Ideals in place of missing divisors.
+    atoms: [ring.primary.decomposition]
+    shows:
+      proofs: [ring.primary.decomposition.proof]
+      examples: [ring.primary.eg-two-decompositions, ring.climb.false-prime-power.witness]
+      refutes: [ring.climb.false-prime-power]
+    leads:
+      dedekind/which-rings-have-this-property: In which rings is every ideal other than $0$ a product of prime ideals after all?
+      canonical/how-factors-polynomial-split-space: For an operator the minimal polynomial is a product of powers of different irreducible polynomials, and the space is the direct sum of the kernels that belong to them.
+      groebner/how-unknowns-eliminated: How can such intersections be calculated?
+    note: >-
+      The reader has three hopes in turn. Every ideal is a product of prime ideals, or an intersection of powers of prime ideals, or at least there is only one decomposition into primary ideals. The opening ends the first two, and the page says openly that $(4,X)$ is itself a block. The third one breaks at $(x^2,xy)=(x)\cap(x^2,xy,y^2)=(x)\cap(x^2,y)$. The point at the origin lies on the line $x=0$, and one cannot see on the line how thick the point is. The proof that teaches most is Step 1 of ring.primary.decomposition.proof. An ideal other than $R$ that is not an intersection of two larger ones is primary, because the elements that $b^n$ kills cannot go on growing with $n$. Give Steps 1 and 2 on the page, and the steps on uniqueness in a fold. That a decomposition exists follows as on the page on pieces, from an ideal, as large as possible, that has none. The refuted claim is a cone with a line on it. The square of the ideal of the line contains $xy=z^2$. If one equation gave the line near the tip, the square would be primary there. So the example needs the tip. The picture is the line with a thick point, and for each constant $c$ a small arrow at the origin in another direction that gives the same ideal. Close with x.ring.climb.hidden-point. It answers a question that was left open when $ab=0$ was looked at as a shape.
+
+  - id: what-if-ideals-cannot-descend
+    question: What if ideals cannot descend for ever either?
+    role: spine
+    answer: >-
+      Then much more is true. In a commutative ring with $1$ in which every descending sequence of ideals stops, every climbing one stops too, and there is even one bound for the number of steps in all chains of ideals. Every prime ideal is maximal, and there are only finitely many. Conversely a commutative Noetherian ring in which every prime ideal is maximal has this property. The condition looks like the mirror image of the first one and is much stronger.
+    opening: >-
+      Go down from all of $\mathbb Z/72$ to $0$ through ideals, as slowly as you can, for example by the multiples of $1,2,4,8,24$ and then $0$. These are five steps, and no way has more. In the integers one can go down for ever, by $2,4,8,16$ and so on, but one cannot go up for ever. Now turn it round. Is there a commutative ring in which every way down ends and some way up does not?
+    able:
+      - find the largest number of steps in a chain of ideals of $\mathbb Z/n$ and of $K[x]/(f)$
+      - bound the number of maximal ideals of a ring that has finite dimension over a field
+      - point to the steps of the proof that need the element $1$
+    needs:
+      noetherian/why-finitely-many-pieces: In a commutative Noetherian ring $0$ is a product of prime ideals. This serves the converse. If ideals cannot descend, the page finds such a product in another way.
+      ring-actions/what-one-element-generates: A module that a maximal ideal kills is a vector space over the quotient field.
+      dimension/how-one-basis-exchanged-for: In a space of finite dimension a proper subspace has a smaller dimension.
+      spectrum/what-open-sets-mean: An element that lies in no maximal ideal is a unit.
+    helps:
+      split-ring/finite-rings: A finite commutative ring is a product of local rings.
+      split-ring/many-ideals: Different maximal ideals are independent of one another, for the closing problem.
+      first-rings/what-characteristic: If $c$ copies of $1$ add up to $0$, then $c$ copies of every element do.
+    atoms: [ring.artinian.partition, ring.artinian.zero-product, ring.artinian.when, ring.artinian.dimension]
+    shows:
+      proofs: [ring.artinian.partition.proof, ring.artinian.zero-product.proof, ring.artinian.when.proof]
+    leaves:
+      ring.artinian.noetherian: Down implies up. A part of ring.artinian.when, with an older proof.
+      ring.artinian.primes: Prime ideals are maximal. A part of ring.artinian.when.
+      ring.artinian.finite: There are finitely many maximal ideals. A part of ring.artinian.when.
+      ring.artinian.nilpotent: The elements that lie in all maximal ideals form an ideal with a power equal to $0$. This follows at once from the product of maximal ideals that is $0$.
+      ring.artinian.field: A domain in which ideals cannot descend for ever is a field. A line after ring.artinian.partition.
+      ring.artinian.decomposition: Such a ring is a product of local ones. It is told for finite rings where rings are split, with idempotents. The proof here takes powers of the maximal ideals and the Chinese remainder theorem.
+      ring.artinian.product: In such a ring the product of two different prime ideals is their intersection, because they are coprime.
+      ring.artinian.product-acc: The older proof takes away one maximal ideal at a time. ring.artinian.when replaces it.
+      ring.chains.pieces: Two ideals, one inside the other, are equal if they are equal inside a third ideal and modulo it. This is what makes a step visible in a layer.
+      ring.chains.minimal: The mirror image of the statement on families, used in the proof.
+      ring.chains.hopkins: For left ideals of a ring that need not be commutative, down implies up as well. For two-sided ideals it does not, by ring.chains.false-two-sided.
+    leads:
+      jordan-holder/two-complete-dismantlings-give-same: The number of steps of a way that leaves nothing out does not depend on the way. For groups on which a ring acts the theorem of Jordan and Hölder says this.
+      dedekind/which-rings-have-this-property: In the integers every quotient by an ideal other than $0$ has this property. Which domains are like this?
+    note: >-
+      The wrong turn is a group. The fractions with a power of $2$ as denominator, modulo the integers, have only finite proper subgroups. So every way down ends, and the subgroups generated by $\frac12,\frac14,\frac18$ and so on go up for ever. Give this group a multiplication and there is the example. Every product turns out to be $0$. For $2^na=0$ and $b=2^nc$ give $ab=2^na\cdot c=0$. So it is a ring without a $1$, and it has the wanted property. So the proof must use the $1$, and the reader should look for the place. Begin with $(a)\supseteq(a^2)\supseteq\cdots$. Where it stops one finds $a^k(1-ar)=0$, so each element is a unit or kills something other than $0$. A domain of this kind is a field, so every prime ideal is maximal. The proof that teaches most cuts the ring into layers. In the opening the way down is a product of maximal ideals that grows factor by factor, since $72=2\cdot2\cdot2\cdot3\cdot3$. Take away one maximal ideal after the other from the product that is $0$. Each layer is a vector space. In a space of infinite dimension choose $v_0,v_1,v_2,\dots$, each outside the span of the ones before. The spans of $v_0,\dots,v_n$ climb and those of $v_n,v_{n+1},\dots$ descend. So for vector spaces up and down are the same. A strict step is strict in some layer, so the number of steps in the ring is at most the sum of the dimensions, and bases of the layers give a way with exactly this number. In $K[x,y]/(x^2,xy,y^2)$ a layer has the dimension $2$, and there are as many slowest ways down as lines through $0$ in a plane. The product that is $0$ comes from the page on pieces if the ring is Noetherian, and from a smallest product of maximal ideals if ideals cannot descend. Set the two side by side. Only the first move is a mirror image, a largest bad ideal and a smallest product. The step from $a=ab$ to $a=0$ has no partner. That every prime ideal is maximal is not enough alone, since the sequences of zeros and ones have this property and climb for ever. There $a^2=a$ for each element, so a quotient that is a domain has two elements. The picture is a parabola that is cut by horizontal lines, over the complex numbers. The functions on the cut $x^2=c$ always form a ring with chains of two steps. For $c\ne0$ there are two points, and for $c=0$ one thick one. Close with x.ring.climb.steps.

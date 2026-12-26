@@ -21,6 +21,19 @@ source:
   original: true
 references: []
 proves: comb.walks.connected
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The moves are the steps of a walk. A function with the same value at neighbours does not change in any
+    step, so it has the same value at both ends of the walk.
+  distance: 1
+  span:
+  - s1
+- atom: tech.open-and-closed
+  citation: The vertices that can be reached from $x$ include $x$, and with each vertex also its neighbours. So
+    no edge leads out of this set, and by (b) it contains all vertices.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: comb.graphs.graph
   capability: apply

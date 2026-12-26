@@ -1,0 +1,40 @@
+id: logic.compact.commutative.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Two bad signs give an element of finite order
+gist: If neither sign works, two sums can be combined so that the new element disappears.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that both choices fail. Then there are $m,n\ge1$ and sums $s,t$ of elements $h_i$, possibly without any summand, such that
+  $$s+ng=0,\qquad t-mg=0.$$
+  Here $n$ and $m$ are not $0$, since no sum of the $h_i$ alone is $0$. Take the first equation $m$ times and the second one $n$ times and add. This gives $ms+nt=0$. The left side is again a sum of elements $h_i$. So it has no summand, and $s=t=0$ are empty sums. Then $ng=0$, so $g$ has finite order, against the assumption.
+
+  *Step 2.* Part (b) holds. Let $g_1,\ldots,g_k\ne0$. By Step 1 one can choose the signs one after another, beginning with no element at all. In a commutative group a conjugate of an element is the element itself. So these signs are as [[logic.compact.signs]] demands, and there is an order. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.commutative
+requires:
+- atom: logic.compact.signs
+  capability: apply
+  reason: Signs for finitely many elements give an order.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One more element
+- id: s2
+  output: Part (b) holds.
+  title: An order
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/Commutative.lean
+  declaration: Arche.Lessons.Next.N8Compact.Commutative.commutative
+  scope: Parts (a) and (b), by the two steps of the prose. Sums are taken over non-empty lists of indices, so repetitions
+    are allowed. (a) follows from the equations s + ng = 0 and t - mg = 0, of which m times the first and n times
+    the second are added; (b) chooses the signs one after another, beginning with no element, and applies the certified
+    theorem on signs to the same group written with multiplication.

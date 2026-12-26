@@ -1,0 +1,24 @@
+id: comb.colours.konig-edges
+kind: statement
+cluster: comb-colours
+status: draft
+title: As many rounds as games of one team
+gist: The edges of a finite graph with two sides can be coloured with D colours if no vertex has more than D edges.
+body: (König) Let $G$ be a finite graph whose vertices are divided into two sides such that each edge joins the
+  two sides. Let every vertex have at most $\Delta$ neighbours. Then the edges can be coloured with $\Delta$ colours
+  such that any two edges with a common end have different colours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Edges and degrees are used.
+relations:
+- relation: generalises
+  target: comb.order.regular
+  reason: There every vertex has the same number of edges.
+- relation: contrasts-with
+  target: comb.chromatic.vizing
+  reason: Without two sides one more colour can be necessary.

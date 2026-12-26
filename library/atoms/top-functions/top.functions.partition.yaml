@@ -1,0 +1,32 @@
+id: top.functions.partition
+kind: statement
+cluster: top-functions
+status: draft
+title: Weights with sum one for every open covering of a metric space
+gist: For a covering of a metric space by open sets there are nonnegative functions with sum one, each at work inside
+  one set, and near each point only finitely many at work.
+body: |-
+  Let $X$ be a metric space and let $(U_i)_{i\in I}$ be a family of open sets with the union $X$. There are continuous functions $\rho_i:X\to[0,1]$, one for each $i\in I$, with the following properties.
+
+  (a) The closure of the set where $\rho_i\ne0$ lies in $U_i$.
+
+  (b) Each point of $X$ has a neighbourhood on which only finitely many of the functions $\rho_i$ are different from the constant $0$.
+
+  (c) $\sum_{i\in I}\rho_i(x)=1$ for every $x\in X$.
+
+  Such a family is called a *partition of unity* for the covering.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.paracompact
+  capability: read
+  reason: For infinite coverings it supplies sets of which only finitely many come near a point.
+relations:
+- relation: illuminates
+  target: top.weights.normalise
+  reason: Dividing by the total is the last step here too.
+- relation: illuminates
+  target: geo.manifolds.partition
+  reason: On a manifold the functions can even be chosen smooth.

@@ -1,0 +1,22 @@
+id: prob.walks.arcsine
+kind: statement
+cluster: prob-walks
+status: draft
+title: The arcsine law for the last tie
+gist: For long fair games the share of the time until the last tie follows a fixed law that is densest at its two
+  ends.
+body: |-
+  A walk on $\mathbb Z$ starts at $0$ and makes $2n$ steps, each $1$ or $-1$ with the chance $\frac12$, independently. Let $L_n$ be the last time at which it is at $0$. For every $x$ with $0\le x\le1$
+  $$P(L_n\le2nx)\to\frac2\pi\arcsin\sqrt x\qquad(n\to\infty).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.last-zero
+  capability: read
+  reason: The exact law for a given number of steps.
+relations:
+- relation: illuminates
+  target: prob.brownian.arcsine
+  reason: The last zero of Brownian motion before time one follows the same law.

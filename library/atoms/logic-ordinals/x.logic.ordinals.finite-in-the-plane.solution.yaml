@@ -1,0 +1,47 @@
+id: x.logic.ordinals.finite-in-the-plane.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: A staircase, and a row that nobody has touched
+gist: Infinitely many columns have together only countably many black heights, and at any other height they are
+  all white.
+body: |-
+  *The answer*
+
+  (c) Exactly for the finite and the countable sets.
+
+  *The argument*
+
+  *Step 1.* It is possible if $X$ is finite or countable. Number the elements of $X$ as $x_0,x_1,x_2,\ldots$ without repetition, and colour $(x_i,x_j)$ black if $j\le i$, and white otherwise. The column of $x_i$ has the $i+1$ black points with $j\le i$, or fewer. The row of $x_j$ has at most the $j$ white points with $i<j$. This proves (a).
+
+  *Step 2.* It is impossible if $X$ is uncountable. Let $u_0,u_1,u_2,\ldots$ be different elements of $X$, which exist by [[set.size.countable-subset]]. In each of the columns of these elements there are finitely many black points. So the set of all $y$ for which some $(u_n,y)$ is black is finite or countable, by [[set.size.countable-union]]. As $X$ is uncountable, there is another $y\in X$. For this $y$ all points $(u_n,y)$ are white, and these are infinitely many in one row. This proves (b) and (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.finite-in-the-plane
+requires:
+- atom: set.size.countable-union
+  capability: apply
+  reason: Countable unions of countable sets.
+- atom: set.size.countable-subset
+  capability: apply
+  reason: An infinite set contains a sequence of different elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is possible if $X$ is finite or countable.
+  title: A staircase
+- id: s2
+  output: It is impossible if $X$ is uncountable.
+  title: A free row
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/FiniteInThePlane.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.FiniteInThePlane.finite_in_the_plane
+  scope: 'All three parts, for non-empty sets X, by the two steps of the prose: the staircase colouring, and a row
+    that none of infinitely many chosen columns touches in a black point. The elements are numbered by an injective
+    map to the natural numbers, which may leave numbers unused.'

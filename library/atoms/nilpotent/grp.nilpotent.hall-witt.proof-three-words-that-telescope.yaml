@@ -38,7 +38,20 @@ annotations:
   - Only the definitions of the commutator and of a conjugate.
   packaging:
   - 'Direct: a computation with words, organised by a cyclic substitution.'
+techniques:
+- atom: tech.telescope
+  citation: The three commutators are $u^{-1}v$, $v^{-1}w$ and $w^{-1}u$ for three words $u,v,w$. In the product
+    each word meets its inverse, and the neutral element remains.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Reverse each word when taking its inverse so that adjacent factors cancel in the cyclic product.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/HallWittIdentity.lean
+  declaration: Arche.Lessons.Nilpotent.HallWittIdentity.three_words_that_telescope
+  scope: The identity for any three elements of any group, with [a, b] = a⁻¹b⁻¹ab and conjugation a^b = b⁻¹ab as
+    in the statement. Each factor is shown to be u⁻¹v for the word u of the prose and its cyclic substitutions,
+    and the product then telescopes. The remark that neither the inverses nor the conjugations can be left out rests
+    on examples in other atoms and is not part of this certificate.

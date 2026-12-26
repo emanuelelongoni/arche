@@ -1,0 +1,44 @@
+id: comb.pairs.permutation.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: Cut the even cycles
+gist: Hall's theorem gives a permutation, and in each of its cycles of even length every second step is an edge
+  of a matching.
+body: |-
+  *The argument*
+
+  *Step 1.* Statements (a) and (b) are equivalent. Use [[comb.order.hall]] with $A=V$, where $N(x)$ is the set of the neighbours of $x$. The vertices with a neighbour in $S$ are those in $N(S)$. A matching of $A$ is an injective map from $V$ to $V$, and so a permutation.
+
+  *Step 2.* Statement (b) implies (c). Divide $\sigma$ into cycles. There is no fixed point, since no vertex is its own neighbour. In a cycle $x_1,\ldots,x_{2k}$ of even length take the edges $x_1x_2,x_3x_4,\ldots,x_{2k-1}x_{2k}$. A cycle of odd length has at least three elements, and it is a cycle of the graph.
+
+  *Step 3.* Statement (c) implies (b). Let $\sigma$ exchange the two ends of each edge, and let it move each vertex of an odd cycle to the next one. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.permutation
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Each vertex is matched with a neighbour.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statements (a) and (b) are equivalent.
+  title: From sets to a permutation
+- id: s2
+  output: Statement (b) implies (c).
+  title: From a permutation to edges and odd cycles
+- id: s3
+  output: Statement (c) implies (b).
+  title: Back again
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Permutation.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Permutation.permutation
+  scope: The equivalence of (a), (b) and (c) for every finite graph, by the three steps of the prose and the certified
+    theorem of Hall. Statement (c) is a partition of the set of vertices into sets that are the two ends of an edge
+    or the vertices of a cycle of odd length n >= 3, given as an injective family indexed by the integers modulo
+    n.

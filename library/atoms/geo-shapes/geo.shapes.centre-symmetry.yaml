@@ -1,0 +1,21 @@
+id: geo.shapes.centre-symmetry
+kind: statement
+cluster: geo-shapes
+status: draft
+title: What symmetry says about centres
+gist: Symmetry fixes all centres of an equilateral triangle, halves the freedom for an isosceles one and says nothing
+  about the others, while affine maps leave only the centroid.
+body: |-
+  (a) Let $Z$ be a centre. If $T$ is equilateral, then $Z(T)$ is the centroid of $T$. If $T$ is isosceles with $|AB|=|AC|$, then $Z(T)$ is on the axis of symmetry, the line through $A$ and the midpoint of $BC$.
+
+  (b) Let $T$ be a triangle with three different sides, and let $p$ be any point of the plane. Then there is a centre $Z$ with $Z(T)=p$.
+
+  (c) The centroid is an affine centre, and it is the only one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.centre
+  capability: read
+  reason: The statement is about all rules of this kind.

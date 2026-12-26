@@ -1,0 +1,194 @@
+title: The fan of averages
+question: When do averages settle down?
+answer: >-
+  Repeat an experiment independently, always with the same chances, and draw the average after each repetition. All possible histories form a fan of paths. If a single result has a finite mean, counted without sign, almost every
+  path finally stays as close to the mean as one likes. If it has none, almost every path of averages is unbounded. The typical size of the total error does not shrink. For a fair coin it grows like the square root of the number of
+  repetitions, and only the division makes it small.
+belongs: >-
+  A reading belongs if it asks what happens to an average, or to an event about all repetitions, when their number grows without end. How the error is distributed around the mean belongs to the bell curve, how unlikely a large error
+  is belongs to rare events, and what a single variable or finitely many independent ones do comes before.
+readings:
+  - id: what-variance-promise
+    question: What does a variance promise?
+    role: spine
+    answer: >-
+      That little weight lies far from the mean. The weight at a distance of at least $a$ is at most the variance divided by $a^2$. If one averages $n$ variables with the same variance that are independent in pairs, the variance is
+      divided by $n$. So for each width that is allowed around the mean, the weight outside tends to zero. For the two sides together it promises no more.
+    opening: >-
+      A fair coin shows exactly $50$ heads in $100$ tosses with a chance of about $8\%$. It shows exactly $5000$ heads in $10\,000$ tosses with a chance of only $0.8\%$. So perfect balance becomes rarer and rarer. In which sense does
+      the share of heads settle at one half, then?
+    able:
+      - bound the chance of a large error from a mean or from a variance
+      - find how many repetitions make an error of a given size unlikely enough
+      - show with an example that the bound is nearly reached, and with another one that it can be far too large
+      - prove that a count is probably not zero, from its mean and its variance
+    needs:
+      independence/why-may-expectations-always-added: Expectations of sums, and variances of sums of variables that are independent in pairs.
+      independence/are-pairs-enough: The many parities of a few tosses, which are independent in pairs. They are the example in which the bound is nearly reached.
+    atoms: [prob.finite.markov-chebyshev, prob.finite.second-moment]
+    shows:
+      proofs: [prob.finite.markov-chebyshev.proof, prob.finite.second-moment.proof]
+    leads:
+      function-limits/can-polynomials-imitate-every-function: Toss a coin with the chance $x$ for heads $n$ times. The mean value of a continuous function at the share of heads is a polynomial in $x$, and the variance is at most $\frac1{4n}$ for every $x$ at once. Together with the uniform continuity of the function this proves the theorem of Weierstrass, by [[ana.integral.weierstrass.proof-by-coin-tosses]].
+      averages-settle/what-is-never-paid-back: The error of the share becomes small. What becomes of the difference between the numbers of heads and tails?
+    note: >-
+      The wrong turn is that to settle means to hit one half exactly. It breaks at the two numbers of the opening. A width has to be allowed, and then the reader can ask how much weight lies outside. The proof that teaches most is the
+      first line of prob.finite.markov-chebyshev.proof, where the weight at the values $X\ge a$ is compared with the mean of a variable $X\ge0$. Chebyshev's inequality is this line for the square of the distance. The atom states the law
+      of averages for independent variables. For pairs take the inequality together with prob.finite.expectation (c). The picture is the fan of the shares of heads for many paths, cut at three times, with the weight in each cut drawn
+      beside it. It gathers in a strip around one half. The first inequality of the theorem on second moments is the case where the distance is the mean itself. The second one needs the inequality of Cauchy and Schwarz and says
+      something also when the variance is large. Fold it. Recall in a line what a variance is, and say for whom the bound is good: for the parities at the end, and not for independent tosses. Say that the variables live on finitely many
+      outcomes here. The page on endless repetitions repeats the one line with integrals. Close with x.prob.averages.few-coins, where a single outcome carries nearly the whole variance.
+
+  - id: what-is-never-paid-back
+    question: Does luck even out?
+    role: spine
+    answer: >-
+      The share does, and the lead typically does not. After $n$ fair tosses the numbers of heads and tails differ typically by about the square root of $n$. After ten heads in a row the average lead stays ten, however long one goes on.
+      The share of heads comes close to one half because the lead typically grows only like $\sqrt n$ and is divided by $n$.
+    opening: >-
+      A fair coin has shown heads ten times in a row. Its later tosses do not depend on this. After a thousand more tosses the share of heads is very probably close to one half. So are the later tosses likely to bring more tails than
+      heads, to make up for the ten? And is the lead of heads after these tosses, counted without sign, probably smaller than ten, or larger?
+    able:
+      - keep apart what happens to a sum and what happens to an average
+      - bound the chance that the numbers of heads and tails differ by little, and the chance that they differ by much
+      - find the mistake in an argument that a result is overdue
+    needs:
+      averages-settle/what-variance-promise: Chebyshev's inequality, for the lead and for the share.
+      independence/when-does-one-say-nothing: The later tosses are independent of the first ten.
+    helps:
+      counting-means/how-many-choices: Binomial coefficients. The page recalls that the middle one is the largest.
+    atoms: [prob.averages.lead]
+    shows:
+      proofs: [prob.averages.lead.proof]
+      examples: [prob.averages.false-paid-back.witness]
+      refutes: [prob.averages.false-paid-back]
+    leads:
+      orders-first/none-inside-another: Let the steps have different sizes $a_1,\ldots,a_n$, each at least $1$, and choose the signs at random. A sum still lies in a given half-open interval of length $2$ with a chance of at most $2^{-n}\binom n{\lfloor n/2\rfloor}$. This is a theorem, [[comb.order.littlewood-offord]], and it is proved by a theorem on families of sets of which none contains another.
+      walks/depend-on-dimension: The lead is a walk on the line with steps of length one. It moves away like $\sqrt n$, and yet it comes back to zero again and again. What happens in the plane and in space?
+      averages-settle/why-average-coins-converge: At each late time the share is probably close to one half. Does one path stay there?
+    note: >-
+      The wrong turn is that the share tends to one half, so the difference must tend to zero. It breaks when the reader multiplies by $n$: the share is $\frac12+\frac{D_n}{2n}$, and $D_n$ may grow as long as it grows more slowly than
+      $n$. The proof that teaches most is part (b) of the lead, where the square of a product of fractions is seen to be small by moving the factors. Fold the case of an odd $n$. The picture is the fan of the first page before the
+      division, the paths of $D_n$ with the two curves $\pm\sqrt n$ drawn in, outside of which about a third of the paths are at any late time, and beside it the same paths after the division. They are the same data. Say what "typically
+      about $\sqrt n$" means: the chance to be below $\delta\sqrt n$ is at most a little more than $\delta$, and the chance to be above $C\sqrt n$ is at most $\frac1{C^2}$. Close with x.prob.averages.after-ten-heads, which answers the
+      opening: on average the later tosses bring as many heads as tails. The lead is the number of heads minus the number of tails, and this has to be said at once. All of this is about the typical size at one time. A single path does
+      come back to zero, as the last page shows, so do not write that a lead is never paid back. That the lead is divided by $n$ is only half of the reason: with an unfair coin the lead is divided by $n$ too, but it grows like $n$.
+
+  - id: why-average-coins-converge
+    question: Why does the average of coins converge?
+    role: spine
+    answer: >-
+      Because the chances of a large error at the times $1,4,9,\dots$ have a finite sum, so that almost surely only finitely many of these errors happen, and because between two such times an average of bounded numbers can hardly move.
+      It is not enough that the chance of an error tends to zero. Then errors can become rare and still never stop.
+    opening: >-
+      A lamp flashes in minute $n$ with the chance $\frac1n$, for $n=1,2,3,\dots$, and the minutes are independent of each other. In each late minute it is probably dark. Will it stay dark from some minute on? And a fair coin that is
+      tossed for ever: at each late time the share of heads is probably close to one half. Will it stay close from some time on?
+    able:
+      - say the difference between a statement about each late time and a statement about all late times together
+      - decide with sums of chances whether independent events happen infinitely often
+      - prove that averages converge almost surely by looking at a sparse sequence of times first
+      - give independent variables with the mean zero whose averages are probably small at each late time and almost surely do not converge
+    needs:
+      averages-settle/what-variance-promise: The bound for the error of an average. For the first $n$ tosses the space is finite, so the bound holds as it was proved there.
+      chance-means/how-can-chance-zero-happen: The chances of endless tosses, what "almost surely" means, and that countably many events of chance zero have the chance zero together. Also that the chance of a union is at most the sum of the chances, if from each event one takes the earlier ones away.
+      independence/are-pairs-enough: Independence of whole families of events, and independence in pairs. The page adds in a line that the complements of independent events are independent.
+      chance-means/what-can-one-coin-imitate: An event of any given chance can be made from tosses of a fair coin. So the lamp can be made from endless tosses that are split into rows, with one row for each minute.
+      series/which-tests-decide: The sum of $\frac1n$ is infinite and the sum of $\frac1{k^2}$ is finite.
+    helps:
+      limit-integral/what-three-theorems: An expectation on a general space is an integral. The folded second proof uses that a sum of nonnegative variables may be integrated term by term.
+      limit-integral/how-close-almost-everywhere-everywhere: The theorem of Borel and Cantelli for measures. The page proves both halves for chances.
+    atoms: [ana.measure.borel-cantelli, prob.averages.bounded, ana.measure.strong-law, prob.averages.many-from-one]
+    shows:
+      terms: [ana.measure.probability]
+      proofs: [ana.measure.borel-cantelli.proof, prob.averages.bounded.proof, ana.measure.strong-law.proof]
+      examples: [prob.averages.false-weak-enough.witness, ana.measure.false-borel-cantelli.witness]
+      refutes: [prob.averages.false-weak-enough, ana.measure.false-borel-cantelli]
+    leads:
+      ergodic/which-digits-typical: The binary digits of a number chosen uniformly between $0$ and $1$ are fair tosses. So for almost every number the shares of the zeros and of the ones tend to one half. By [[prob.limits.normal-numbers]] almost every number has in each base $b$ each block of $m$ digits with the share $b^{-m}$ in the limit, for all blocks and bases at once.
+      averages-settle/when-averages-never-settle: The coin has only two results. What if a single result can be as large as one likes?
+    note: >-
+      The lamp comes first and alone. The reader finds its law without a theorem: the chance that it is dark from minute $n>1$ to minute $m$ is $\frac{n-1}n\cdot\frac n{n+1}\cdots\frac{m-1}m=\frac{n-1}m$, and this tends to zero for
+      $m\to\infty$. So almost surely it flashes again after every minute. With $\frac1{n^2}$ in place of $\frac1n$ it almost surely stays dark from some minute on, since the chance of any flash after minute $n$ is at most a tail of a
+      finite sum. Then come both halves of the theorem of Borel and Cantelli. The second one replaces the collapsing product by $1-p\le e^{-p}$. The refuted claim with the intervals from $0$ to $\frac1n$ is a pause of four lines on the
+      question where independence was used. Draw a table with a row for each history and a column for each minute, so that "infinitely often" and "from some time on" can be seen. Only now comes the coin. The wrong turn is to add up
+      Chebyshev's bounds $\frac1{4n\varepsilon^2}$ over all $n$ and to conclude from the infinite sum that the errors go on. These are only upper bounds. The chances themselves have a finite sum, as the folded proof with fourth powers
+      shows. And even an infinite sum of chances would decide nothing here, because errors at different times are not independent. So the proof broke and not the claim. Ask at which times the sum would be finite. The proof that teaches
+      most is the one of prob.averages.bounded, squares first and then the gaps. Give it for the coin, and ask afterwards what was used: a common bound, equal means, independence in pairs. The answer is the theorem. A step that slips
+      away easily is the passage from one $\varepsilon$ to all of them, through $1,\frac12,\frac13,\dots$ and countably many events of chance zero. The picture shows whole paths in a funnel with gates at the square numbers, drawn with
+      equal distances in $\sqrt n$ and up to at least $400$, since after the gate at $k^2$ the share of heads can still move by about $\frac1k$. The counterexample is the lamp again: at the time $2^k$, with the chance $\frac1k$, one
+      wins or loses $2^k$. That independent variables with given laws exist is quoted from prob.averages.many-from-one with its one idea, the rows. Quote only the first paragraph of ana.measure.strong-law with its folded proof, because
+      the second paragraph gives away the next page. The proof bounds the mean of the fourth power, and Markov's inequality then bounds the chance of an error. Close with x.prob.averages.no-bound, where the gaps have to be filled in
+      another way. x.ana.measure.digits is a second problem, and for it prob.averages.bounded is enough.
+
+  - id: when-averages-never-settle
+    question: Can averages refuse to settle?
+    role: spine
+    answer: >-
+      Yes. If a single result has no finite mean, counted without sign, then in independent repetitions one result after another is so large that it disturbs the average alone, and almost surely the averages are unbounded. If the mean
+      is finite in this sense, the averages converge to it almost surely. So for independent repetitions of one experiment the mean decides everything, and a variance is not needed.
+    opening: >-
+      You had to wait for the bus, and now you ask friends, one after the other, until one had to wait longer. All waiting times are independent, follow the same law, and never agree exactly. The chance that you have to ask at least $n$
+      friends is $\frac1n$. Play this again every evening, independently, and write down the average number of friends that you had to ask. For every $n$ the chance is more than $9\%$ that on at least one of the first $n$ evenings you
+      had to ask at least $10n$ friends. That evening alone lifts the average to ten or more. Will the average settle if you go on long enough?
+    able:
+      - decide from the law of one result whether the averages of independent repetitions converge
+      - show that a single result can disturb an average infinitely often
+      - prove statements about variables without a bound by cutting them off
+      - explain why the convergence of all shares does not give the convergence of the average
+    needs:
+      averages-settle/why-average-coins-converge: Averages of bounded variables, and both halves of the theorem of Borel and Cantelli, which are proved there.
+      chance-means/can-fair-bets-be-unfair: The mean of a waiting time as a sum of chances, and the law of the opening, which has an infinite mean.
+    atoms: [prob.averages.no-mean, prob.martingales.strong-law]
+    shows:
+      proofs: [prob.averages.no-mean.proof, prob.martingales.strong-law.proof-by-truncation]
+    leads:
+      ergodic/which-digits-typical: The digits of the continued fraction of almost every number behave alike. The share of each digit settles, and the averages of the digits tend to infinity, by [[ana.ergodic.digits]]. Those digits are not independent, so another theorem gives the averages of bounded functions there. The cut at a height that grows afterwards is the same as in [[x.prob.averages.shares-settle]].
+      fair-games/what-martingale: The strong law has a second proof, in which one looks at the averages backwards in time. Then they form a fair game that is read backwards, and such a game always converges, by [[prob.martingales.reverse]].
+    note: >-
+      The wrong turn is to give each result a sign by a toss of a coin and to hope that symmetry makes the averages settle at zero. It breaks at a single result. If the averages converged, the last result divided by $n$ would tend to
+      zero, since it is the difference of two sums. But infinitely often it is larger than $1$ in size. This shows that the averages do not converge. The same step with $Kn$ in place of $n$, for every $K$, shows that they are unbounded.
+      That is the proof of prob.averages.no-mean, and the one that teaches most. For the $9\%$ calculate $1-(1-\frac1{10n})^n$, which is larger than $1-e^{-1/10}>0.095$ for every $n\ge1$. An infinite sum of chances
+      $1+\frac12+\frac13+\cdots$ is not yet a proof that the average grows without bound, and the page should say what is missing. The picture is a fan whose paths jump up again and again, and sink back slowly after each jump. Large
+      jumps never stop. For the strong law show the cut of the variables at the height $i$ and quote the rest, or fold it. State that the results are independent and have the same law. Without the same law the mean alone is not enough,
+      as the refuted claim of the page before shows. Without independence neither: let all results be copies of the first one. Close with x.prob.averages.shares-settle, where the law of the opening makes every share settle and the
+      average grow without bound.
+    helps:
+      limit-integral/what-three-theorems: The expectation of a sum of infinitely many nonnegative variables is the sum of the expectations.
+
+  - id: which-events-far-future-certain
+    question: Which events of the far future are certain?
+    role: spine
+    answer: >-
+      In a sequence of independent experiments every event that does not change if finitely many of them are changed has the chance zero or one. So the far future holds no even chances. The theorem does not say which of the two it is.
+      For this one needs another argument, often a symmetry or a sum of chances.
+    opening: >-
+      Toss a fair coin for each of the numbers $1,\frac12,\frac13,\frac14,\dots$ to choose its sign, and add them up: $\pm1\pm\frac12\pm\frac13\pm\cdots$. With all signs plus the sum is infinite, and with alternating signs the series
+      converges. Somebody says: "It converges with the chance one half, that is only fair." Can this be?
+    able:
+      - decide whether an event depends on the beginning, on the far future only, or on the beginning as well as on the far future
+      - prove that an event has the chance zero or one, and find out which with a second argument
+      - show that a series with random signs converges almost surely if the squares have a finite sum
+      - show that in endless fair tossing the lead changes infinitely often
+    needs:
+      averages-settle/why-average-coins-converge: The theorem of Borel and Cantelli, and independence on a general probability space.
+      averages-settle/what-is-never-paid-back: The lead of heads over tails.
+      chance-means/how-can-chance-zero-happen: The events of endless tossing, that the chances are the only ones that no turning over of a single toss changes, and that every finite word almost surely occurs, [[x.prob.chance.every-word]].
+    helps:
+      limit-integral/how-close-almost-everywhere-everywhere: Statements that hold almost everywhere.
+      series/what-power-series-at-border: The radius of convergence of a power series, for the closing problem. It is best taken as the supremum of the numbers $r\ge0$ for which the terms $|X_n|r^n$ are bounded. Then one sees that the first terms do not matter.
+    atoms: [prob.limits.zero-one, prob.limits.random-signs, prob.averages.lead-changes]
+    shows:
+      proofs: [prob.limits.zero-one.proof, prob.limits.random-signs.proof-by-a-maximal-inequality, prob.averages.lead-changes.proof]
+    leads:
+      series/what-power-series-at-border: Take independent coefficients for a power series. Its radius of convergence does not depend on the first coefficients, so almost surely it is one fixed number, although the series is random.
+      fair-games/when-must-converge: 'The series with random signs is a game with fair bets whose squares have a finite sum. Its convergence is a case of a theorem about such games. That the bets shrink is not enough: with $\frac1{\sqrt n}$ in place of $\frac1n$ the series almost surely does not converge, which the library does not prove yet.'
+    note: >-
+      That an average converges is an event of the far future too, so its chance is zero or one. With this sentence the page joins the two before it. The wrong turn is that every event about infinitely many tosses belongs to the far
+      future. It breaks at the event that the sum of the series is positive. This makes sense only after the convergence is proved, so it comes late on the page. If all signs are turned over, the sum changes its sign, so the sum is
+      positive and negative with the same chance. This chance is not zero, because the sum is not almost surely zero: the first sign alone changes it by $2$. A finer trap is the event that heads and tails are level infinitely often. It
+      is almost certain, but it is no event of the far future, since another first toss turns HTHT... into a path that is never level again. So its proof goes through two events that are, that the lead has no upper bound and that it has
+      no lower bound. The proof that teaches most is the one of the theorem, where an event is independent of itself, so that its chance $p$ satisfies $p=p^2$. The reader has met this equation with the die that has a prime number of
+      sides. The picture is the fan with its beginning cut off. An event of the far future does not notice the cut. Quote [[ana.measure.generator]] for the step from beginnings to all events. Close with x.prob.limits.radius. The first
+      ability needs a bridge that no atom gives: if an event does not change when the first $n$ tosses are changed, put fixed results in their place, and it is described by the later tosses alone. The opening is answered in two steps,
+      and the page says so at its end. The theorem excludes one half, and the finite sum of the squares decides that the chance is one. For the random signs show the first step, where one stops at the first large sum, and fold the
+      second. The proof about the lead also uses that the tosses are independent.

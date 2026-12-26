@@ -29,6 +29,13 @@ source:
   original: true
 references: []
 proves: lin.multilinear.tensor-basis
+techniques:
+- atom: tech.kill-all-but-one
+  citation: To a relation $\sum c_{ij}v_i\otimes w_j=0$ one applies a linear map that is 1 on $v_k\otimes w_l$ and
+    0 on all other $v_i\otimes w_j$. Only $c_{kl}=0$ is left.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: lin.tensor.universal
   capability: apply

@@ -1,0 +1,42 @@
+id: fld.equation.values.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: The coefficients are the elementary symmetric values
+gist: The elementary symmetric polynomials of the roots are the coefficients up to sign, and every symmetric polynomial
+  is a polynomial in them.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Multiply out the product. If $f=x^n+a_1x^{n-1}+\cdots+a_n$, then $a_k=(-1)^ks_k(\alpha_1,\ldots,\alpha_n)$. So all $s_k(\alpha_1,\ldots,\alpha_n)$ lie in $R$. By [[fld.equation.symmetric]] $P$ is a polynomial in $s_1,\ldots,s_n$ with coefficients in $R$. So its value lies in $R$.
+
+  *Step 2.* Part (b) holds. A coefficient of $\prod_j(y-P_j)$ is, up to sign, an elementary symmetric polynomial of the $P_j$. A permutation of the variables only changes their order, so the coefficient is a symmetric polynomial in $R[t_1,\ldots,t_n]$. Apply the first step to it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.values
+requires:
+- atom: fld.equation.symmetric
+  capability: apply
+  reason: Symmetric polynomials are polynomials in the elementary ones.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One symmetric polynomial
+- id: s2
+  output: Part (b) holds.
+  title: A list that is permuted
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Values.lean
+  declaration: Arche.Lessons.Next.N3Equation.Values.main
+  scope: 'Both parts, for a subring R of any commutative ring S. The steps are those of the prose: the coefficients
+    of f are the elementary symmetric values up to sign, and the certified fld.equation.symmetric; in (b) each coefficient
+    is up to sign an elementary symmetric polynomial of the P_j and so symmetric. That a permutation only changes
+    the order of the list is stated as: for each permutation of the variables there is a permutation of the places
+    of the list.'

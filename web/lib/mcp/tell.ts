@@ -5,6 +5,7 @@ import { exercise } from "../review/exercise";
 import { atomTitle } from "../render";
 import { hasAtom, incoming, KIND, kindName, loadAtom, type Atom } from "../repo";
 import { answer } from "../search/search";
+import { acrossSubjects, isSentence, occurrences } from "../techniques";
 
 export const SITE = "https://www.arche.academy";
 const DRAFT = "Status: draft. The owner of Archē has not accepted it yet.";
@@ -72,6 +73,10 @@ export function open(id: string): string | null {
   const parts = [`# ${nameOf(id)}\n${kindName(a.kind)} ${id}. ${addressOf(id)}\n${DRAFT}`, plain(a.body), leanOf(a)];
   if (a.proves) parts.push(`It proves: ${nameOf(a.proves)} (${a.proves})`);
   if (a.kind === "problem") parts.push(x.solutions.length ? "The library has a solution, which is not shown here." : "The library has no solution to it.");
+  if (a.kind === "technique") {
+    const work = acrossSubjects(occurrences(id)).slice(0, 12);
+    if (work.length) parts.push(`At work, among ${x.atWork.length} proofs, in:\n${work.map((o) => line(o.about, loadAtom(o.proof)?.techniques?.find((t) => t.atom === id && isSentence(t.citation ?? ""))?.citation)).join("\n")}`);
+  }
   if (x.proofs.length) parts.push(`Proofs in the library:\n${x.proofs.map((p) => line(p)).join("\n")}`);
   const shown = shownIn(id);
   if (shown.length) parts.push(`Readings that lead to it:\n${shown.map((r) => `- ${plain(r.title)} (${r.id}) ${addressOf(r.id)}`).join("\n")}`);
@@ -91,6 +96,7 @@ export function connections(id: string): string | null {
     list("How it is related", (a.relations ?? []).filter((r) => hasAtom(r.target)).map((r) => line(r.target, `${r.relation.replaceAll("-", " ")}. ${r.reason ?? ""}`))),
     lists("Related to it, as they say themselves", x.relatedBy),
     lists("Techniques at work in it or in its proofs", techniques),
+    lists("Proofs in which this technique is at work", x.atWork),
     lists("Comparisons", x.comparisons),
     lists("Examples", x.examples),
     lists("False claims near it", x.falseClaims),

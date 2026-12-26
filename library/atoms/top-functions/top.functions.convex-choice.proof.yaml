@@ -1,0 +1,45 @@
+id: top.functions.convex-choice.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: Average with weights that are zero where a choice is not defined
+gist: At each point the result is a mean of finitely many allowed values.
+body: |-
+  *The idea*
+
+  A mean of allowed values is allowed. The weights change continuously and switch off each local choice before the border of the region where it is defined.
+
+  *The argument*
+
+  *Step 1.* Let $(\rho_p)_{p\in X}$ be a partition of unity for the covering by the sets $U_p$, as in [[top.functions.partition]]. The map that is $\rho_ps_p$ on $U_p$ and $0$ outside is continuous on $X$. On the open set $U_p$ this is clear. The closure of the set where $\rho_p\ne0$ lies in $U_p$. So each point outside $U_p$ has a neighbourhood on which $\rho_p=0$, and there the map is $0$.
+
+  *Step 2.* The sum $s=\sum_p\rho_ps_p$ is continuous, and $s(x)\in C_x$. Near each point only finitely many terms are different from $0$. So $s$ is continuous. For $x\in X$ let $p_1,\dots,p_k$ be the indices with $\rho_p(x)>0$. Then $x\in U_{p_i}$, the values $s_{p_i}(x)$ lie in $C_x$, and $s(x)$ is their mean with the positive weights $\rho_{p_i}(x)$, whose sum is $1$. As $C_x$ is convex, $s(x)\in C_x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.convex-choice
+requires:
+- atom: top.functions.partition
+  capability: apply
+  reason: It gives weights for the covering by the neighbourhoods.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $(\rho_p)_{p\in X}$ be a partition of unity for the covering by the sets $U_p$, as in [[top.functions.partition]].
+  title: Extend each weighted choice by zero
+- id: s2
+  output: The sum $s=\sum_p\rho_ps_p$ is continuous, and $s(x)\in C_x$.
+  title: The sum is an allowed choice
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/ConvexChoice.lean
+  declaration: Arche.Lessons.Next.N4Functions.ConvexChoice.choice
+  scope: The statement for maps to Euclidean space of dimension m, with the partition of unity of the certified
+    atom, each weighted choice extended by zero, and the mean with positive weights at each point. The two steps
+    are proved for values in any real normed space.

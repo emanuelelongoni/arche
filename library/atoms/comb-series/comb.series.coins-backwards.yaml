@@ -1,0 +1,25 @@
+id: comb.series.coins-backwards
+kind: statement
+cluster: comb-series
+status: draft
+title: Paying negative amounts
+gist: If the number of ways to pay is continued to negative amounts by its recurrence, it counts, up to a sign,
+  the ways in which every kind of coin is used.
+body: |-
+  Let $k\ge1$ and let $a_1,\ldots,a_k\ge1$ be integers, not necessarily different, with the sum $s$. For $n\ge0$ let $N(n)$ be the number of $(x_1,\ldots,x_k)$ with integers $x_i\ge0$ and $a_1x_1+\cdots+a_kx_k=n$. Continue $N$ to all integers by the linear recurrence that belongs to the denominator $(1-X^{a_1})\cdots(1-X^{a_k})$.
+
+  (a) For $n\ge1$ the number $(-1)^{k-1}N(-n)$ counts the $(x_1,\ldots,x_k)$ with integers $x_i\ge1$ and $a_1x_1+\cdots+a_kx_k=n$.
+
+  (b) For all integers $n$ we have $N(-n)=(-1)^{k-1}N(n-s)$. In particular $N(-n)=0$ for $1\le n<s$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.series.backwards
+  capability: read
+  reason: The sequence is continued to negative numbers there.
+relations:
+- relation: same-idea-as
+  target: geo.lattice-polytopes.reciprocity
+  reason: Points in the interior are counted there by the same function at negative numbers.

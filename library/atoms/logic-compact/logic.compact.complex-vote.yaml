@@ -1,0 +1,30 @@
+id: logic.compact.complex-vote
+kind: statement
+cluster: logic-compact
+status: draft
+title: The complex numbers are the result of a vote
+gist: Take for each prime an algebraically closed field in which every element is algebraic over the field with
+  p elements, and let them vote.
+body: |-
+  For each prime number $p$ let $K_p$ be an algebraic closure of the field $\mathbb F_p$ with $p$ elements. Let $\mathcal U$ be an ultrafilter on the set of prime numbers that contains no finite set.
+
+  (a) The ultraproduct of the fields $K_p$ with respect to $\mathcal U$ is isomorphic to the field $\mathbb C$.
+
+  (b) A sentence in the language of rings that is true in $K_p$ for all but finitely many $p$ is true in $\mathbb C$.
+
+  *What it does not give.* The isomorphism is found with the axiom of choice. It says nothing about distances or limits in $\mathbb C$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.los
+  capability: read
+  reason: Ultraproducts.
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: Ultrafilters that contain no finite set.
+relations:
+- relation: illuminates
+  target: logic.models.closed-fields
+  reason: There the same transfer is proved without ultrafilters.

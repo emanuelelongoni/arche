@@ -174,16 +174,18 @@ export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): 
     const own = answers[of];
     // What was there may be forgotten, so an old answer says less than a new one, and the doubt comes back by itself.
     const there = rest[of] ? still(rest[of], now) : 1;
-    const last = new Map(own.map((l) => [`${l.drill}#${l.case ?? ""}`, l]));
-    const kept = [...last.values()].sort((a, b) => b.at - a.at);
+    // Answers on its own page are given after reading it.
+    const read = own.find((l) => l.by !== "next")?.at ?? Infinity;
+    const after = (at: number) => (at >= read ? { after: true } : {});
     const says = s.says[r.id];
-    for (const l of kept.slice(0, LATEST)) {
+    const latest = (ls: Logged[]) => [...new Map(ls.map((l) => [`${l.drill}#${l.case ?? ""}`, l])).values()].sort((a, b) => b.at - a.at).slice(0, LATEST);
+    for (const l of [...latest(own.filter((l) => l.at < read)), ...latest(own.filter((l) => l.at >= read))]) {
       // What they say about themselves replaces the answers before it.
       if (says && l.at < says.at) continue;
       const q = r.questions.find((x) => x.id === l.drill);
-      out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there });
+      out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there, ...after(l.at) });
     }
-    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12 });
+    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12, ...after(says.at) });
   });
   return out;
 }
@@ -426,7 +428,7 @@ export const TAKES = { back: 2, assess: 6, write: 10, step: 10 };
 /** More than so many questions about old things in one go would be a chore. */
 const MOST_BACK = 6;
 /** After so many readings since the last assessment, or so many days with any, a few questions are worth their time. */
-const CHECK = { readings: 6, days: 14 };
+const CHECK = { readings: 12, days: 28 };
 
 /** The subject about which most is doubtful: read since and answered only on its own page, or faded. Null if none is. */
 export function mostDoubt(d: NextData, b: Belief, log: Logged[]): number | null {
@@ -439,9 +441,10 @@ export function mostDoubt(d: NextData, b: Belief, log: Logged[]): number | null 
   return most > 0 ? n.indexOf(most) : null;
 }
 /**
- * The subject in which a check is due, or null. Measured on invented learners (docs/proposals/next/evidence.md), when
- * exactly it comes matters little; that it comes at all matters much. So it follows the work and not the calendar:
- * after some readings, or after two weeks in which there was at least one. Who does not study is asked nothing.
+ * The subject in which a check is due, or null. For invented learners (docs/proposals/next/evidence.md) it changes
+ * little whether and when it comes, since every reading brings answers of its own. It stays, but seldom, for readers
+ * who leave out the questions or learn elsewhere, which nobody has measured. It follows the work and not the calendar:
+ * after some readings, or after four weeks in which there was at least one. Who does not study is asked nothing.
  */
 export function doubtful(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null {
   const since = s.ended ?? (log.length ? log[0].at - 1 : now);

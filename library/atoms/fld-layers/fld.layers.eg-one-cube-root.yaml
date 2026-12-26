@@ -1,0 +1,39 @@
+id: fld.layers.eg-one-cube-root
+kind: example
+cluster: fld-layers
+status: draft
+title: One number for a cube root and a square root
+gist: In characteristic 3 the sum of an inseparable and a separable generator gives both back, and two independent
+  cube roots cannot be merged.
+body: "*One is enough*\n\nLet $K=\\mathbb F_3(t)$, let $i^2=-1$ and $b^3=t$, and let $L=K(i,b)$. The element $i$\
+  \ has degree $2$, since $-1$ is not a square in $\\mathbb F_3(t)$, and $b$ has degree $3$. So $[L:K]=6$. Let $\\\
+  gamma=b+i$. Then\n$$\\gamma^3=b^3+i^3=t-i .$$\nSo $i=t-\\gamma^3$ and $b=\\gamma-i$, and $L=K(\\gamma)$.\n\n*Counting\
+  \ with the theorem*\n\nThe field $KL^3$ contains $t$, $i^3=-i$ and $b^3=t$, so it is $K(i)$, and $[L:K(i)]=3$.\
+  \ So $n=1$.\n\n*Two are needed*\n\nLet $K=\\mathbb F_3(s,t)$ and $L=K(b,c)$ with $b^3=s$ and $c^3=t$. Then $KL^3=K$\
+  \ and $[L:K]=9$. So $n=2$, and no single element generates $L$. \n\nNow adjoin square roots of finitely many elements\
+  \ of $K$ in addition, and call the new field $L'$. Let $R$ be the field that the square roots generate over $K$.\
+  \ Its degree is a power of $2$. The third powers $b^3=s$ and $c^3=t$ lie in $K$, and the third power of a square\
+  \ root $r$ of $d$ is $dr$. So $KL'^3=R$. The degree $[L':R]$ is at most $9$. It is divisible by $9$, because $9$\
+  \ divides $[L':K]=[L':R][R:K]$. So again $n=2$. The square roots cost nothing."
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.layers.generators
+  capability: apply
+  reason: The number of generators is found from the degree over the field of p-th powers.
+parts:
+- id: one-is-enough
+  title: One is enough
+- id: counting-with-the-theorem
+  title: Counting with the theorem
+- id: two-are-needed
+  title: Two are needed
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/CubeRoot.lean
+  declaration: Arche.Lessons.Next.N3Layers.CubeRoot.one_cube_root
+  scope: All claims, for any fields with the stated generators and equations; the theorem fields_exist in the same
+    file shows that such fields exist for both examples. F_3(s, t) is a field generated over F_3 by two algebraically
+    independent elements. The last remark is proved for square roots of finitely many elements, by counting degrees
+    that are not divisible by 3.

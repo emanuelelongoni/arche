@@ -24,10 +24,10 @@ piles:
     explanation: 'Take the product with each pattern, and divide by the product of the pattern with itself: $\tfrac{12}3$,
       $\tfrac62$ and $\tfrac{12}6$. Check: $4a + 3b + 2c = (9, 0, 3)$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.part_of_each
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Patterns.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Patterns.part_of_each
+      scope: "Checks perpendicularity, all three dot product ratios and the unique expansion."
   - id: lin.spectral.real-spectral/rebuild-the-matrix
     marks: {purpose: perpendicular-eigenvectors, capability: apply, about: [lin.spectral.real-spectral, lin.spectral.self-adjoint-real],
       needs: [], world: plane, load: 2, belief: Two eigenvalues and one eigenvector are not enough.}
@@ -45,10 +45,10 @@ piles:
     explanation: The other eigenvectors are perpendicular to $(1, 2)$, so $(2, -1)$ is one. From $p + 2q = 6$ and $2p -
       q = 2$ follow $p = 2$ and $q = 2$. From $q + 2r = 6 \cdot 2$ follows $r = 5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.rebuild_the_matrix
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Patterns.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Patterns.rebuild_the_matrix
+      scope: "In row coordinates the stated eigenpairs are equivalent to the three given entries. Derives perpendicularity of the second eigenvector."
   - id: lin.spectral.real-spectral/which-have-one
     marks: {purpose: recognise-self-adjoint, capability: recognise, about: [lin.spectral.real-spectral], needs: [], world: plane,
       load: 1, belief: Every matrix with a basis of eigenvectors has a perpendicular one.}
@@ -71,10 +71,10 @@ piles:
     explanation: Exactly the symmetric ones. The third has the eigenvectors $(1, 0)$ and $(3, 1)$ and their multiples, and
       no two of them are perpendicular. The fourth has no real eigenvector.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.which_have_one
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Plane.which_have_one
+      scope: "All four basis choices, full eigenvector description for the triangular example and no real eigenvectors for the quarter turn."
 - name: moves
   title: Ask the eigenvalues
   show: 3
@@ -107,10 +107,10 @@ piles:
       follows $\lambda = 1$, since $\lambda$ is real. From $\lambda^2 = 1$ follows only $\lambda = \pm 1$, and both signs
       may occur in one operator: a reflection. From $\lambda^2 = \lambda$ follows $\lambda = 0$ or $1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.equations
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Operators.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Operators.equations
+      scope: "All four choices for finite-dimensional real inner product spaces, with orthogonal projection onto the range and an explicit plane reflection counterexample."
   - id: lin.spectral.real-spectral/extreme-values
     marks: {purpose: values-on-the-sphere, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: space,
       load: 2, belief: 'The smallest value of a form is $0$, or the opposite of the largest.'}
@@ -126,10 +126,10 @@ piles:
     explanation: The matrix has $0$ on the diagonal and $1$ elsewhere. It sends $(1, 1, 1)$ to $2\,(1, 1, 1)$, and each
       vector with $x + y + z = 0$ to its negative. So the eigenvalues are $2$ and $-1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.extreme_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Patterns.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Patterns.extreme_values
+      scope: "Exact greatest and least values with unit vectors attaining both, using sums of squares."
   - id: lin.spectral.real-spectral/a-high-power
     marks: {purpose: many-steps, capability: apply, about: [lin.spectral.real-spectral, lin.nearest.projection], needs: [],
       world: plane, load: 2}
@@ -145,10 +145,10 @@ piles:
     explanation: The part along $(4, -3)$ is halved each time and tends to $0$. The part along $(3, 4)$ stays. It is $\tfrac{30
       + 20}{25}\,(3, 4) = (6, 8)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.a_high_power
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Operators.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Operators.highPower
+      scope: "Every iterate and convergence to (6,8) on the real plane. The two given images suffice without using symmetry."
 - name: proofs
   title: What each proof uses
   show: 3
@@ -180,10 +180,10 @@ piles:
       other two one would need an eigenvector, and $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ has only eigenvalues
       with the square $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.only_rational
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/RationalAndRotation.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.RationalAndRotation.only_rational
+      scope: "Both general perpendicularity statements and the symmetric counterexample, ruling out rational eigenvectors even with real eigenvalues and hence a perpendicular eigenbasis."
   - id: lin.spectral.real-spectral/one-turn
     marks: {purpose: turn-in-a-plane, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: space, load: 2,
       belief: A turn that makes one entry $0$ leaves the other entries as they are.}
@@ -200,10 +200,10 @@ piles:
       $a_{13}, a_{23}$ are turned into each other, so $a_{13}^2 + a_{23}^2 = 4$ stays, and it counts twice. The sum of all
       squares is $53$ before and after.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.one_turn
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/RationalAndRotation.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.RationalAndRotation.one_turn
+      scope: "Existence and all clearing rotations in the first two axes. Orthogonality, invariant sums 4 and 53 and diagonal and off-diagonal totals 45 and 8."
   - id: lin.spectral.real-spectral/best-without-symmetry
     marks: {purpose: use-of-symmetry, capability: explain, about: [lin.spectral.real-spectral], needs: [], world: plane,
       load: 2, belief: At the largest value every map only stretches.}
@@ -215,7 +215,7 @@ piles:
       none is an eigenvector. In the proof the terms $\langle Tu, w \rangle$ and $\langle Tw, u \rangle$ are put together,
       and this needs the symmetry.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SpectralPage.lean
-      declaration: Arche.Drills.Items.SpectralPage.best_without_symmetry
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinSpectralRealSpectral1/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Plane.best_without_symmetry
+      scope: "The nonsymmetric quarter turn has zero quadratic form, so every unit vector maximizes it and none is an eigenvector."

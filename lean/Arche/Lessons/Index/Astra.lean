@@ -89,6 +89,9 @@ import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Problems
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Rivals
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Table
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave
+import Arche.Lessons.Astra.ClaimsCatBidualDual1.Binary
+import Arche.Lessons.Astra.ClaimsCatBidualDual1.Dimension
+import Arche.Lessons.Astra.ClaimsCatBidualDual1.Plane
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Additive
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Baire
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Ruler
@@ -349,6 +352,10 @@ import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Nearest
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Neighbours
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Recording
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Sum
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Operators
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Patterns
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.Plane
+import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral1.RationalAndRotation
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Maps
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Questions
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Statistics

@@ -143,10 +143,37 @@ theorem second (φ ψ : H →* MulAut (C q)) :
   · rintro ⟨b,e⟩
     exact ⟨1,b,fun h n => by rw [e]; rfl⟩
 
+
+theorem apart (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
+    (φ : C q →* MulAut (C (p^2))) (ψ : C q →* MulAut (C p × C p))
+    (σ : C (p^2) →* MulAut (C q)) (τ : C p × C p →* MulAut (C q)) :
+    ¬ Nonempty ((C (p^2) ⋊[φ] C q) ≃* ((C p × C p) ⋊[ψ] C q)) ∧
+    ¬ Nonempty ((C q ⋊[σ] C (p^2)) ≃* (C q ⋊[τ] (C p × C p))) := by
+  constructor
+  · rintro ⟨f⟩
+    exact different hp hq ne (G := (C p × C p) ⋊[ψ] C q)
+      (by rw [SemidirectProduct.card,Nat.card_prod,card_C,card_C,sq])
+      (f.toMonoidHom.comp inl) inl (f.injective.comp inl_injective) inl_injective
+  · rintro ⟨f⟩
+    exact different hp hq ne (G := C q ⋊[τ] (C p × C p))
+      (by rw [SemidirectProduct.card,Nat.card_prod,card_C,card_C,sq,mul_comm q])
+      (f.toMonoidHom.comp inr) inr (f.injective.comp inr_injective) inr_injective
+
+theorem trivialRuns (A : Type*) [CommGroup A] (q : ℕ) :
+    Nonempty ((A ⋊[1] C q) ≃* A × C q) ∧ Nonempty ((C q ⋊[1] A) ≃* A × C q) :=
+  ⟨⟨mulEquivProd⟩,⟨mulEquivProd.trans MulEquiv.prodComm⟩⟩
+
+theorem sizes (ca : Nat.card A = p^2) (φ : C q →* MulAut A) (ψ : A →* MulAut (C q)) :
+    Nat.card (A ⋊[φ] C q) = p^2*q ∧ Nat.card (C q ⋊[ψ] A) = p^2*q := by
+  rw [SemidirectProduct.card,SemidirectProduct.card,ca,card_C,mul_comm q]
+  exact ⟨rfl,rfl⟩
+
 theorem certificate :
     (type_of% (@split)) ∧ (type_of% (@same)) ∧ (type_of% (@every)) ∧
     (type_of% (@different)) ∧ (type_of% (@cross)) ∧ (type_of% (@Prime.certificate)) ∧
-    (type_of% (@second)) ∧ (type_of% (@Criterion.direct)) ∧ (type_of% (@two_lists)) :=
-  ⟨@split,@same,@every,@different,@cross,@Prime.certificate,@second,@Criterion.direct,@two_lists⟩
+    (type_of% (@second)) ∧ (type_of% (@Criterion.direct)) ∧ (type_of% (@two_lists)) ∧
+    (type_of% (@apart)) ∧ (type_of% (@trivialRuns)) ∧ (type_of% (@sizes)) :=
+  ⟨@split,@same,@every,@different,@cross,@Prime.certificate,@second,@Criterion.direct,@two_lists,
+    @apart,@trivialRuns,@sizes⟩
 
 end Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Scheme

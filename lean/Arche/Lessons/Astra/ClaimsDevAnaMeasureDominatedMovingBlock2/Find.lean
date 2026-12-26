@@ -18,7 +18,7 @@ private theorem block_estimate (x : ℝ) (hx : 1 ≤ x) :
   have hu := Nat.ceil_lt_add_one (zero_le_one.trans hx)
   have hn1 := hx.trans hn
   refine ⟨⌈x⌉₊,by exact_mod_cast hn1,hn,hu,?_⟩
-  rw [block, if_pos hn]
+  rw [block, ite_eq_left hn]
   exact (one_div_le_one_div_of_le (by linarith) hu.le).trans (le_abs_self _)
 
 /-- Rounding 1/x up gives an even stronger bound than the one in the answer. -/
@@ -97,7 +97,7 @@ theorem certificate :
     rw [abs_mul,abs_of_pos (exp_pos _)]
     exact mul_le_of_le_one_right (exp_pos _).le (abs_sin_le_one _)
   · intro x
-    apply csSup_le ⟨_,1,le_rfl,rfl⟩
+    refine csSup_le (Set.Nonempty.image _ (nonempty_Ici)) ?_
     rintro _ ⟨n,-,rfl⟩
     exact cos_bound n x
 

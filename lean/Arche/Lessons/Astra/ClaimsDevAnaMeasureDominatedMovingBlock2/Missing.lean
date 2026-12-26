@@ -10,8 +10,9 @@ def slope (t x : ℝ) := (3 * t ^ 2 - 2 * t ^ 4 * x) * Real.exp (-(t ^ 2) * x)
 private lemma derivative (t x : ℝ) : HasDerivAt (fun u => f u x) (slope t x) t := by
   have h := hasDerivAt_id' t
   convert (h.pow 3).mul (((h.pow 2).neg.mul_const x).exp) using 1
-  simp [slope]
-  ring
+  · rfl
+  · simp [slope]
+    ring
 
 private lemma areas (t : ℝ) :
     IntegrableOn (f t) (Ici 0) ∧ IntegrableOn (slope t) (Ici 0) ∧
@@ -19,7 +20,10 @@ private lemma areas (t : ℝ) :
   rw [integrableOn_Ici_iff_integrableOn_Ioi, integrableOn_Ici_iff_integrableOn_Ioi,
     integral_Ici_eq_integral_Ioi, integral_Ici_eq_integral_Ioi]
   by_cases ht : t = 0
-  · simp [ht, f, slope]
+  · subst t
+    have h₁ : f 0 = fun _ => 0 := by ext; simp [f]
+    have h₂ : slope 0 = fun _ => 0 := by ext; simp [slope]
+    simp [h₁, h₂]
   have hp := sq_pos_of_ne_zero ht
   have a := integrableOn_exp_mul_Ioi (neg_neg_of_pos hp) 0
   have b : IntegrableOn (fun x => x * Real.exp (-(t ^ 2) * x)) (Ioi 0) := by
@@ -31,7 +35,7 @@ private lemma areas (t : ℝ) :
   have split : slope t = fun x => 3 * t ^ 2 * Real.exp (-(t ^ 2) * x) -
       2 * t ^ 4 * (x * Real.exp (-(t ^ 2) * x)) := by
     ext x; unfold slope; ring
-  rw [split, if_neg ht]
+  simp only [split, ht, ↓reduceIte]
   have A := integral_exp_mul_Ioi (neg_neg_of_pos hp) 0
   refine ⟨a.const_mul _, (a.const_mul _).sub (b.const_mul _), ?_, ?_⟩
   · unfold f
@@ -40,7 +44,7 @@ private lemma areas (t : ℝ) :
   · rw [integral_sub (a.const_mul _) (b.const_mul _), integral_const_mul, integral_const_mul,
       A, B, mul_zero, Real.exp_zero]
     field_simp
-    <;> ring
+    ring
 
 private lemma test (x : ℝ) (hx : 0 < x) : slope (1 / √x) x = 1 / (Real.exp 1 * x) := by
   have h : (1 / √x) ^ 2 = 1 / x := by rw [div_pow, one_pow, Real.sq_sqrt hx.le]
@@ -48,7 +52,7 @@ private lemma test (x : ℝ) (hx : 0 < x) : slope (1 / √x) x = 1 / (Real.exp 1
   rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul, h, neg_mul, one_div_mul_cancel hx.ne',
     Real.exp_neg]
   field_simp
-  <;> ring
+  ring
 
 private lemma noRoof : ¬∃ g : ℝ → ℝ, IntegrableOn g (Ici 0) ∧
     ∀ᶠ t in 𝓝 (0 : ℝ), ∀ x ≥ 0, |slope t x| ≤ g x := by

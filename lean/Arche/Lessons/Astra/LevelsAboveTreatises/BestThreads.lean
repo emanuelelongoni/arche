@@ -68,7 +68,7 @@ lemma attain (t : V) (connected : ∃ d, Way G s t d) :
         apply Set.mem_insert_of_mem
         refine Set.mem_iUnion.mpr ⟨x,a,⟨p,?_⟩,rfl⟩
         push_cast at h
-        linarith [low x y e]
+        linarith [low _ _ e]
   obtain ⟨a,p⟩ := connected
   obtain ⟨n,hn⟩ := exists_nat_gt (a/m)
   have ha := ((div_lt_iff₀ pos).mp hn).le

@@ -20,7 +20,7 @@ lemma sizes {p : ℕ} (hp : p.Prime) :
     intro x hx
     obtain ⟨y,rfl⟩ := mem_powers.mp hx
     rw [mem_killed,← pow_mul,← eq]
-    exact pow_card_eq_one' y
+    exact pow_card_eq_one'
   have cp := (CoprimeSplitting.killed_coprime (A := A) pos co.symm).coprime_dvd_left
     (Subgroup.card_dvd_of_le le)
   have card := (((Component.power A (p^e)).2.2.2.2 inferInstance).1)
@@ -38,6 +38,7 @@ def mu (A : Type*) [CommGroup A] : Parts A →* A where
   map_one' := by simp
   map_mul' f g := by simp [Finset.prod_mul_distrib]
 
+omit [Finite A] in
 lemma orderProd (f : Parts A) (s : Finset (I A)) :
     orderOf (∏ i ∈ s, (f i : A)) = ∏ i ∈ s, orderOf (f i : A) := by
   have hp (i : I A) := (Nat.mem_primeFactors.mp i.property).1
@@ -86,14 +87,14 @@ lemma image {p : ℕ} (hp : p.Prime) :
     obtain ⟨k,hk⟩ := mem_primaryComponent_iff_orderOf.mp x.property
     have dvd : orderOf (x : A) ∣ q := orderOf_dvd_of_pow_eq_one (congrArg Subtype.val hx)
     have cop : (orderOf (x : A)).Coprime q := hk.symm ▸ co.pow_left k
-    exact Subtype.ext (orderOf_eq_one_iff.mp (by simpa [Nat.gcd_eq_left dvd] using cop.gcd_eq_one))
+    exact Subtype.ext (orderOf_eq_one_iff.mp ((Nat.gcd_eq_left dvd).symm.trans cop.gcd_eq_one))
   apply le_antisymm
   · intro x hx
     obtain ⟨y,hy⟩ := Finite.surjective_of_injective inj ⟨x,hx⟩
     exact mem_powers.mpr ⟨y,congrArg Subtype.val hy⟩
   · intro x hx
     obtain ⟨y,rfl⟩ := mem_powers.mp hx
-    exact Bezout.power_mem y (pow_card_eq_one' y) p
+    exact Bezout.power_mem y (pow_card_eq_one') p
 
 theorem certificate (A : Type*) [CommGroup A] [Finite A] :
     Function.Bijective (mu A) ∧
@@ -113,11 +114,11 @@ theorem certificate (A : Type*) [CommGroup A] [Finite A] :
   · intro hn
     refine ⟨Bezout.gcd_one _ hn, Bezout.coefficients _ hn, ?_⟩
     intro c hc f i
-    have h := Bezout.decompose hc (mu A f) (pow_card_eq_one' _)
+    have h := Bezout.decompose hc (mu A f) (pow_card_eq_one')
     let g : Parts A := fun j => ⟨_,(h.1 j j.property).2⟩
     have eq : mu A g = mu A f := (Finset.prod_coe_sort _ _).trans h.2.2
     have ef : f = g := bij.1 eq.symm
     exact (congrArg (fun y : Parts A => (y i : A)) ef).trans
-      (by simp only [g,Bezout.split,if_pos i.property])
+      (by simp only [g,Bezout.split,ite_eq_left i.property])
 end
 end Arche.Lessons.Astra.AbelianPrimaryDecomposition1.Count

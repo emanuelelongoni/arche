@@ -12,17 +12,20 @@ abbrev Good (P : Mat) := 0 ≤ P 0 0 ∧ 0 ≤ P 0 1 ∧ 0 ≤ P 1 0 ∧ 0 ≤ P
 lemma more {P : Mat} (hp : P = 1 ∨ Good P) : Good (T*P) ∧ Good (L*P) := by
   rcases hp with rfl|⟨a,b,c,d,e⟩
   · decide
-  simp [Good,T,L,Matrix.mul_apply,Fin.sum_univ_two]
+  have l (i j : Fin 2) : (L*P) i j = L i 0 * P 0 j + L i 1 * P 1 j := by change (L.val * P.val) i j = _; rw [Matrix.mul_apply,Fin.sum_univ_two]; rfl
+  have t (i j : Fin 2) : (T*P) i j = T i 0 * P 0 j + T i 1 * P 1 j := by change (T.val * P.val) i j = _; rw [Matrix.mul_apply,Fin.sum_univ_two]; rfl
+  simp only [Good,l,t]
+  simp [T,L]
   omega
 
 lemma pairT : bar S * bar U = bar T := by
   have inv : (bar S)⁻¹ = bar S := inv_eq_of_mul_eq_one_right (by
-    rw [← sq,← ordS]; exact pow_orderOf_eq_one _)
+    rw [← sq,← map_pow]; exact (ker _).mpr (.inr sqS))
   rw [← eqT,map_mul,map_inv,inv]
 
 lemma pairL : bar S * bar (U^2) = bar L := by
   have inv : (bar S)⁻¹ = bar S := inv_eq_of_mul_eq_one_right (by
-    rw [← sq,← ordS]; exact pow_orderOf_eq_one _)
+    rw [← sq,← map_pow]; exact (ker _).mpr (.inr sqS))
   rw [← eqL,map_mul,map_inv,inv]
 
 abbrev Tail (P R : Mat) := (P = 1 ∨ Good P) ∧ (R = 1 ∨ R = S)

@@ -1,7 +1,7 @@
 title: Sums of squares
 question: Which numbers are sums of squares, and in how many ways?
 answer: >-
-  Two squares are enough exactly for the positive integers in which every prime that is $3$ modulo $4$ occurs to an even power. Three are enough for all natural numbers except those of the form $4^a(8b+7)$, and four are always enough. With two and with four squares there is a rule for products, so it suffices to treat primes. For a prime one begins with a multiple and makes it smaller. With three squares there is no such rule, and one takes a way through fractions. The number of ways is given by divisors, for two squares counted with signs and for four squares added up. These formulas say more than one asked for. The one for two squares contains the area of a disc.
+  Among the positive integers two squares are enough exactly for those in which every prime that is $3$ modulo $4$ occurs to an even power. Three are enough for all natural numbers except those of the form $4^a(8b+7)$, and four are always enough. With two and with four squares there is a rule for products, so sums of squares for primes give sums of squares for their products. For a prime one begins with a multiple and makes it smaller. With three squares there is no such rule, and one takes a way through fractions. The number of ways is given by divisors, for two squares counted with signs. For four squares one adds up the divisors that are not multiples of $4$. These formulas say more than one asked for. The one for two squares contains the area of a disc.
 belongs: >-
   A reading belongs if it asks whether, how often or how near to a given number the squares of integers add up to something. Right triangles with integer sides are told in the inquiry on equations in integers, other forms such as $x^2+2y^2$ in the inquiries on Gaussian integers and on binary forms, and solutions in fractions in the inquiry on equations of degree two.
 readings:
@@ -11,10 +11,10 @@ readings:
     answer: >-
       By making the multiple smaller. If $mp$ is a sum of two squares and $1<m<p$, one replaces the two numbers by their smallest remainders modulo $m$ and multiplies. A factor $m^2$ can be cancelled, and what remains is a sum of two squares again, with a multiple at most half as large. A prime $p$ that is $1$ modulo $4$ has such a multiple, because $-1$ is a square modulo $p$. So it is a sum of two squares. An odd prime that is $3$ modulo $4$ is not.
     opening: >-
-      Is the prime $773$ a sum of two squares? One can try the $27$ squares below it. But for a prime with a hundred digits nobody can try. Something else can be calculated quickly even then, a number whose square is one less than a multiple of the prime. Here $317^2+1^2=100490=130\cdot773$. So $130$ times $773$ is a sum of two squares. Can one get rid of the $130$?
+      Is the prime $773$ a sum of two squares? One can try the $27$ squares below it. But for a prime with a hundred digits nobody can try. Something else can be calculated quickly even then, as the page shows, a number whose square is one less than a multiple of the prime. Here it is $317$, and $317^2+1^2=100490=130\cdot773$. So $130$ times $773$ is a sum of two squares. Can one get rid of the $130$?
     able:
       - write a prime as a sum of two squares, if a square root of $-1$ modulo the prime is given
-      - explain where the proof uses that the multiple is smaller than the prime
+      - explain why the factor $m$ must not be $p$ itself, and how the proof secures this
       - find the step that fails if $x^2+y^2$ is replaced by $x^2+5y^2$
     needs:
       reciprocity/which-numbers-squares: Modulo an odd prime $p$ the number $-1$ is a square exactly if $p$ is $1$ modulo $4$.
@@ -36,9 +36,9 @@ readings:
       binary-forms/what-first-cases: The primes of the form $x^2+2y^2$ and $x^2+3y^2$.
       determinant/what-map-do-to-volume: The rule for products says that determinants multiply, for matrices of one special shape.
     note: >-
-      The rule for products comes first, with $65=4^2+7^2=8^2+1^2$. Then the wrong turn. One would like to divide $317$ and $1$ by something, but $130$ is not a square and nothing cancels. Multiply instead by a second sum of two squares that is divisible by $130$. Then $130^2$ comes out. The smallest such sum comes from the remainders $57$ and $1$. The proof that teaches most is this step, done once with numbers and then in general. The new multiple is $25$, then $5$, then $1$.
-      Ask where $m<p$ is used. If $m$ divided both $x$ and $y$, it would divide $p$, and only for $1<m<p$ is this impossible. Then try $x^2+5y^2$ with $p=3$. The number $6=1^2+5\cdot1^2$ is twice $3$, but $3$ itself is not of this form. The remainders modulo $2$ are $1$ and $1$ again, with the sum $6=2\cdot3$, so the multiple goes from $2$ to $3$ and not down. The bound is $\frac{m^2}4+5\frac{m^2}4$, larger than $m^2$. This prepares the page on four squares, where the bound is exactly $m^2$. The picture is a staircase with the steps $130,25,5,1$ and the pairs of numbers on them.
-      The comparison is a map of six proofs and closes the page. Two of them are told elsewhere and only linked. How one finds $317$ is one line. $2$ is no square modulo $773$, and $2^{193}\equiv317$, where $193=\frac{773-1}4$. Drill: $p=1009$ with $469^2+1=218\cdot1009$.
+      The rule for products comes first, with $65=4^2+7^2=8^2+1^2$. Then the wrong turn. One would like to divide by $130$, and $130$ is itself a sum of two squares, even in two ways, $9^2+7^2$ and $11^2+3^2$. Multiply by it. With $9$ and $7$ the rule for products gives $317\cdot9+7=130\cdot22$ and $317\cdot7-9=130\cdot17$, and one is done at once, $773=22^2+17^2$. With $11$ and $3$ it gives $3490$, which is not divisible by $130$. Why? What matters is that the new pair $(u,v)$ is congruent to a multiple of the old one modulo $130$. The remainders of $317$ and $1$ always have this property. The smallest are $57$ and $1$, and $57^2+1=25\cdot130$. The proof that teaches most is this step, done once with numbers and then in general. The new multiple is $25$, then $5$, then $1$.
+      Ask where $m<p$ is used. If $m$ divided both $x$ and $y$, it would divide $p$, and this is impossible unless $m$ is $1$ or $p$. The first multiple is smaller than $p$, so $m=p$ never occurs. Then try $x^2+5y^2$ with $p=3$. The number $6=1^2+5\cdot1^2$ is twice $3$, but $3$ itself is not of this form. The remainders modulo $2$ are $1$ and $1$ again, with the sum $6=2\cdot3$, so the multiple goes from $2$ to $3$ and not down. The bound is $\frac{m^2}4+5\frac{m^2}4$, larger than $m^2$. This prepares the page on four squares, where the bound is exactly $m^2$. The picture is a staircase with the steps $130,25,5,1$ and the pairs of numbers on them.
+      The comparison is a map of six proofs and closes the page. Two of them are told on other pages and only linked. A seventh, by continued fractions, is on the page continued/what-period-backwards. How one finds $317$ is one line. $2$ is no square modulo $773$, and $2^{193}\equiv317$, where $193=\frac{773-1}4$. Drill: $p=1009$ with $469^2+1=218\cdot1009$.
 
   - id: which-numbers-two-squares
     question: When does one prime factor spoil everything?
@@ -46,7 +46,7 @@ readings:
     answer: >-
       If it is $3$ modulo $4$ and occurs an odd number of times. Such a prime can divide $x^2+y^2$ only if it divides both $x$ and $y$, and then its square divides the sum. So it enters twice. All other primes are harmless. A positive integer is a sum of two squares exactly if every prime that is $3$ modulo $4$ occurs in it to an even power.
     opening: >-
-      The numbers $3,6,12,15,21,24,30,33$ are not sums of two squares, where $0$ is allowed as a square. But $9,18,36,45,72,81,90$ are. All of them are multiples of $3$. What does $3$ do to two squares, and why does a second factor $3$ repair what the first one spoiled?
+      The numbers $3,6,12,15,21,24,30,33$ are not sums of two squares, where $0$ is allowed as a square. But $9,18,36,45$ are. With $27$ it fails again, and with $81$ it works again. All these numbers are multiples of $3$. What does $3$ do to two squares, and why does a second factor $3$ repair what the first one spoiled? The number $63=9\cdot7$ fails too. Which other primes behave like $3$?
     able:
       - decide from the factorisation whether a number is a sum of two squares
       - build a representation of a number from representations of its prime factors
@@ -67,13 +67,37 @@ readings:
       The wrong turn is to let two bad primes cancel, as minus times minus. $21=3\cdot7$ is not a sum of two squares, because each bad prime has to come twice by itself. The second trap is to think that all factors of a sum of two squares are such sums. $9=3^2+0^2$ has the factor $3$. The proof that teaches most is Step 1. If $q$ divides $x^2+y^2$ and not $y$, then $\frac xy$ is a square root of $-1$ modulo $q$, and there is none.
       The picture is the square of the numbers from $1$ to $100$ with the $43$ good ones coloured and a ring around each multiple of $3$. Close with the years from $2023$ to $2027$. Up to $1000$ there are $33$ percent good numbers, and up to a million about $22$ percent. A theorem of Landau says that the share tends to $0$. Quote it, and say that it is not proved here. Problem: x.nt.squares.hypotenuses.
 
+  - id: how-far-to-next
+    question: How far is it to the next sum of two squares?
+    role: tangent
+    answer: >-
+      As far as one likes, if one may choose where to begin. There are gaps longer than any given number. But compared with the numbers the gaps are short. From $n$ one never has to go further than about $2\sqrt2\,\sqrt[4]n$, and this takes three lines.
+    opening: >-
+      The number $1493$ is a sum of two squares, and the next one is $1508$. This is a step of length $15$. Up to two million the longest step has the length $48$, from $1853866$ to $1853914$. Do the steps grow without bound? And what can one promise, before looking, for a step that begins near two million?
+    able:
+      - construct a given number of consecutive integers none of which is a sum of two squares
+      - find a sum of two squares close to a given number without searching
+    needs:
+      sums-squares/which-numbers-two-squares: A prime that is $3$ modulo $4$ must occur an even number of times.
+      split-ring/many-ideals: Remainders for several moduli can be prescribed at will, if the moduli are coprime in pairs.
+      primes-first/which-classes-contain-infinitely-many: There are infinitely many primes that are $3$ modulo $4$.
+    atoms: [nt.counting-squares.gaps, nt.counting-squares.next]
+    shows:
+      proofs: [nt.counting-squares.gaps.proof, nt.counting-squares.next.proof]
+    leads:
+      primes-first/how-large-can-gap: The same question for primes. Long gaps are easy there too, but good promises are hard.
+      gaussian/can-one-walk-to-infinity: The same trick makes large discs without Gaussian primes.
+    note: >-
+      The wrong turn is to make each of the numbers a multiple of a bad prime. But $9$ and $18$ are multiples of $3$ and are sums of two squares. It is enough to ask for exactly one factor $q$, by $n+i\equiv q\pmod{q^2}$. Let the reader find two neighbours with $3$ and $7$. $n=299$ works, because $300$ is divisible by $3$ and not by $9$, and $301$ by $7$ and not by $49$. The proof that teaches most is the second one, because it costs so little. Take the largest square that fits and then the first square that is large enough for the rest. For the step from $1853866$, apply it to the next integer. It promises a length of at most $106$.
+      Whether a smaller power of $n$ than $\sqrt[4]n$ would do is an open question, as far as a search in December 2026 shows. The bound goes back to Bambah and Chowla in 1947. Check this again before the page is written. The picture is a ring around the centre without any crossing of the squared paper, between the circles with the radii $\sqrt{1493}$ and $\sqrt{1508}$. Problem: x.nt.counting-squares.three-neighbours.
+
   - id: how-many-ways
     question: In how many ways is a number a sum of two squares?
     role: spine
     answer: >-
-      Count the divisors that are $1$ modulo $4$, subtract the number of those that are $3$ modulo $4$, and multiply by $4$. This is the number of pairs of integers, where order and signs count. A prime has only one way up to order and signs. So an odd number with two really different ways is not prime, and the two ways even give a factor.
+      Count the divisors that are $1$ modulo $4$, subtract the number of those that are $3$ modulo $4$, and multiply by $4$. This is the number of pairs of integers, where order and signs count. A prime has at most one way up to order and signs. So an odd number with two really different ways is not prime, and the two ways even give a factor.
     opening: >-
-      $1000009=1000^2+3^2=972^2+235^2$. From these two lines one can conclude that $1000009$ is not a prime number, and four divisions with remainder give the factor $3413$. How can two ways to write a number as a sum know how to write it as a product?
+      $1000009=1000^2+3^2=972^2+235^2$. From these two lines one can conclude that $1000009$ is not a prime number, and four divisions with remainder give the factor $3413$. How can two ways to write a number as a sum know how to write it as a product? So it is worth knowing how many ways a number has. For $5$ there are eight pairs $(x,y)$ of integers with $x^2+y^2=5$, if order and signs count. For $21$ there is none. For $325$ there are $24$.
     able:
       - find the number of ways from the factorisation of a number
       - find a number with at least a given number of ways
@@ -82,18 +106,18 @@ readings:
       whole-numbers/what-becomes-of-a-prime: The Gaussian primes, and that Gaussian integers have only one factorisation up to units.
       sums-squares/when-prime-sum-two-squares: The rule for products with its two signs.
     helps:
-      sums-squares/which-numbers-two-squares: The formula is $0$ exactly for the numbers that are excluded there.
+      sums-squares/which-numbers-two-squares: For the numbers that are excluded there the number of ways is $0$, and the formula must give this.
     atoms: [nt.squares.unique, nt.q-series.two-squares]
     shows:
       proofs: [nt.squares.unique.proof, nt.q-series.two-squares.proof-by-gaussian-factors]
     leads:
       sums-squares/what-circle-knows: Add the formula up over all numbers in a disc.
       sums-squares/how-many-ways-four: The same question for four squares. The Gaussian integers do not help there, but this formula does.
-      zeta-fields/how-many-ideals-have-given: A quarter of the number of ways counts the ideals of $\mathbb Z[i]$ with a given norm. In other number fields only the ideals can be counted in this way.
+      zeta-fields/how-many-ideals-have-given: A quarter of the number of ways counts the ideals of $\mathbb Z[i]$ with a given norm. In most other number fields the elements can no longer be counted like this, and one counts ideals.
       partitions-q/how-product-turned-into-sum: The same formula can be read off an identity between a product and a sum. There one asks nothing about prime factors.
     note: >-
       The wrong turn is "the more divisors, the more ways". $1155=3\cdot5\cdot7\cdot11$ has $16$ divisors and no way, and $1105=5\cdot13\cdot17$ has $8$ divisors and $32$ pairs. So the divisors must be counted with signs. That the difference is never negative is a surprise, and the proof explains it. Both sides fall into the same factors, one for each prime. The proof that teaches most is this one. At a prime $p$ that is $1$ modulo $4$ and occurs $a$ times one can take the factor $\pi$ from $0$ to $a$ times, and the other factors are its mirror image $\bar\pi$. This gives $a+1$ choices, and $a+1$ is also the number of the divisors of $p^a$. At a prime that is $3$ modulo $4$ the signs give $1-1+1-\cdots$.
-      The picture is the circle with the radius $\sqrt{1105}$ and its $32$ grid points, and beside it three switches for $5$, $13$ and $17$ with two positions each. Four quarter turns make $4\cdot2^3=32$. The first proof on primes needs only the rule for products, so do it first, and then factor $1000009$. Euclid's algorithm for $1000009$ and $972\cdot3-235\cdot1000$ ends after four divisions with $3413$, and $1000009=293\cdot3413$. Problem: x.nt.squares.two-representations. Give the numbers of the opening there as a check and not as new.
+      The case of $1105$ is told on the page about Gaussian primes, so recall it in a line. The picture is the circle with the radius $\sqrt{325}$ and its $24$ grid points, for $325=5^2\cdot13$. Beside it stands a switch for $5$ with three positions and one for $13$ with two. Four quarter turns make $4\cdot3\cdot2=24$. Here one sees why it is $a+1$ and not $2^a$. The first proof on primes needs only the rule for products, so do it first, and then factor $1000009$. Euclid's algorithm for $1000009$ and $972\cdot3-235\cdot1000$ ends after four divisions with $3413$, and $1000009=293\cdot3413$. Problem: x.nt.squares.two-representations. Give the numbers of the opening there as a check and not as new.
 
   - id: what-circle-knows
     question: What has a circle to do with the odd numbers?
@@ -101,14 +125,14 @@ readings:
     answer: >-
       Count the grid points in a large disc twice. As an area the number is about $\pi R^2$. By the formula for the number of ways it is about $4R^2\bigl(1-\frac13+\frac15-\frac17+\cdots\bigr)$. Both errors are small compared with $R^2$. So the sum in brackets is $\frac\pi4$.
     opening: >-
-      Divide $100$ by $1,3,5,7,\ldots$ and drop the fractions. This gives $100,33,20,14,11,9,7,6,5,5,4,4,\ldots$ Add and subtract in turn, up to $100$ divided by $99$, and multiply by $4$. The result is $316$. Now draw a circle with the radius $10$ on squared paper, around a crossing. Besides the centre it contains $316$ crossings, those on the circle included. Where is the circle hidden in the first calculation?
+      Divide $100$ by $1,3,5,7,\ldots$ and drop the fractions. This gives $100,33,20,14,11,9,7,6,5,5,4,4,\ldots$ Add and subtract in turn, up to $100$ divided by $99$, and multiply by $4$. The result is $316$. Now draw a circle with the radius $10$ on squared paper, around a crossing. Besides the centre it contains $316$ crossings, those on the circle included. The number is close to the area $100\pi=314.16$, as it should be. But where is the circle hidden in the first calculation?
     able:
       - turn a sum over divisors into a sum over multiples
       - bound a sum with alternating signs by its first term, and say which conditions this needs
       - carry the argument over to another grid
     needs:
       sums-squares/how-many-ways: The number of ways as a count of divisors with signs.
-      series/which-tests-decide: Sums whose terms alternate in sign and shrink to $0$.
+      series/may-terms-moved: A series whose terms alternate in sign and fall to $0$ has a value, and the error is at most the first term left out.
     atoms: [geo.lattice.gauss-circle, nt.counting-squares.pi-from-counting]
     shows:
       proofs: [geo.lattice.gauss-circle.proof, nt.counting-squares.pi-from-counting.proof]
@@ -118,7 +142,7 @@ readings:
       sums-squares/how-many-ways-four: For four squares there is a formula with divisors too.
     note: >-
       The wrong turn is to drop the rounding and to hope. Every single error is less than $1$. But for $N=2500$ there are $1250$ odd numbers up to $N$, and the sizes of the errors add up to $523$. Nothing said so far keeps the sum of the errors small. The signs do. Beyond $\sqrt N$ the terms alternate and do not grow, so the whole rest is no larger than its first term, which is at most $\sqrt N$. Up to $\sqrt N$ there are few terms. Cutting at $\sqrt N$ is a tool that returns, so say it once in general. The proof that teaches most is this one.
-      The picture is the disc with a unit square around each crossing, and beside it the bars $100,-33,20,\ldots$ that shrink. Gauss's bound comes from this picture. The squares cover a disc with a slightly smaller radius and stay inside one with a slightly larger radius. For the radius $30$ one gets $2820$ crossings and $\frac{2820}{900}=3.133\ldots$ Say that this is a bad way to calculate $\pi$. After a hundred terms the sum gives $3.1316$. Problem: x.nt.counting-squares.hexagons.
+      The picture is the disc with a unit square around each crossing, and beside it the bars $100,-33,20,\ldots$ that shrink. Gauss's bound comes from this picture. The squares cover a disc with a slightly smaller radius and stay inside one with a slightly larger radius. For the radius $30$ one gets $2820$ crossings and $\frac{2820}{900}=3.133\ldots$ Say that this is a bad way to calculate $\pi$. After a hundred terms four times the sum is $3.1316$. Problem: x.nt.counting-squares.hexagons.
 
   - id: why-four-squares-suffice
     question: Why do four squares suffice?
@@ -126,7 +150,7 @@ readings:
     answer: >-
       Modulo a prime $-1$ need not be a square, but it is always a sum of two squares. So some multiple $mp$ of an odd prime $p$ with $m<p$ is a sum of four squares, in fact of three squares and $0$. A rule for products of sums of four squares makes $m$ smaller until it is $1$. The same rule carries the result from primes to all numbers.
     opening: >-
-      $7$ is $4+1+1+1$, and three squares are not enough. $15$, $23$, $28$ and $31$ need four squares too. Look for a number that needs five. Nobody has ever found one. Is there a reason? Take $31$. It divides no number of the form $a^2+1$. But $4^2+13^2+1^2=186=6\cdot31$.
+      $7$ is $4+1+1+1$, and three squares are not enough. $15$, $23$, $28$ and $31$ need four squares too. Look for a number that needs five. Nobody has ever found one. Is there a reason? Take $31$. It is $3$ modulo $4$, so it divides no number of the form $a^2+1$. But $4^2+13^2+1^2=186=6\cdot31$.
     able:
       - find a multiple $mp$ with $m<p$ that is a sum of four squares, for a small prime $p$
       - carry out one step of the descent with four numbers
@@ -134,13 +158,14 @@ readings:
     needs:
       sums-squares/when-prime-sum-two-squares: The descent for two squares.
     helps:
-      remainders/how-many-solutions-must-there: There it follows from a general theorem that every class modulo $p$ is a sum of two squares. Here pigeonholes are enough.
+      remainders/how-many-solutions-must-there: A general theorem on the number of solutions shows on that page that every class modulo $p$ is a sum of two squares. For the class of $-1$ this page needs only pigeonholes.
+      reciprocity/points-on-a-sphere: The same pigeonholes, for every class modulo $p$, in two lines.
     atoms: [nt.squares.euler-four, nt.counting-squares.minus-one, nt.squares.four-squares]
     shows:
       proofs: [nt.squares.euler-four.proof, nt.counting-squares.minus-one.proof, nt.squares.four-squares.proof-descent-without-even-case]
       refutes: [nt.squares.false-three]
-      compares: [nt.squares.four-squares.comparison]
     leaves:
+      nt.squares.four-squares.comparison: It compares two other proofs, by a descent with a step for even multiples and by volume. The descent of this page has no such step.
       nt.squares.minkowski: A theorem on convex bodies that gives another proof. It belongs to the inquiry on lattice points.
       geo.quaternions.composition: In which dimensions there is a rule for products. A deeper theorem, only quoted here.
     leads:
@@ -151,18 +176,43 @@ readings:
       undecidable-math/which-sets-equations-describe: Because of this theorem an equation in integers can say that a number is not negative.
     note: >-
       The wrong turn is to copy the descent for two squares word for word. There the new multiple is at most $\frac m2$. With four remainders of size at most $\frac m2$ the sum of the squares is at most $4\cdot\frac{m^2}4=m^2$, so the new multiple might be $m$ again. Do not turn away. Look at the case in which this happens. All four remainders are $\pm\frac m2$, so the four numbers are $\frac m2$ times odd numbers. Four odd squares add up to a multiple of $4$, so $m^2$ divides $mp$, and $m$ divides $p$. This cannot be. The proof that teaches most is this look at the bad case. Older proofs treat even $m$ by a step of their own. One sentence is enough for them.
-      For $31$ let the reader do the step. The remainders of $4,13,1,0$ modulo $6$ are $-2,1,1,0$, with the sum of squares $6$, and one gets $31=1^2+5^2+2^2+1^2$. The rule for products comes from matrices of size two with complex entries. Do it for two squares first, where the entries are real. Picture: the staircase for $773$ beside the one for $79$, with the steps $2$ and $1$, from $6^2+11^2+1^2+0^2=2\cdot79$. The first of these begins with $130$, and this is only because the root of $-1$ was not chosen small. Problem: x.nt.counting-squares.two-doubled.
+      For $31$ let the reader do the step. The remainders of $4,13,1,0$ modulo $6$ are $-2,1,1,0$, with the sum of squares $6$, and one gets $31=1^2+5^2+2^2+1^2$. The rule for products comes from matrices of size two with complex entries. Do it for two squares first, where the entries are real. Picture: the staircase for $773$ beside the one for $79$, with the steps $2$ and $1$, from $6^2+11^2+1^2+0^2=2\cdot79$. The first begins with $130$, because the only square roots of $-1$ modulo $773$ are $317$ and $-317$. For $a^2+b^2+1$ there is a choice, and for $79$ a small pair was taken. Say at the beginning that the rule for four squares is the new object of the page. Problem: x.nt.counting-squares.two-doubled.
 
-  - id: how-many-ways-four
-    question: Why has $2^{100}$ only $24$ ways to be a sum of four squares?
+  - id: what-about-three
+    question: What about three?
     role: spine
     answer: >-
-      Because the number of ways is $8$ times the sum of those divisors that are not multiples of $4$. For $2^{100}$ these are $1$ and $2$. The heart is a count for four odd squares. There the formula for two squares gives a count with signs of the solutions of a linear equation, and nearly all of them cancel in pairs.
+      Exactly the numbers $4^a(8b+7)$ are not sums of three squares. That these fail is seen modulo $8$. That all others succeed lies deeper. There is no rule for products here, so primes do not help. One finds three fractions first. Then a line through a sphere leads from fractions to integers.
     opening: >-
-      Count the quadruples of integers, with order and signs, whose squares add up to $n$. For $n=1,2,\ldots,8$ there are $8,24,32,24,48,96,64,24$. All these numbers are divisible by $8$, and the quotients are $1,3,4,3,6,12,8,3$. The sums of the divisors of $n$ are $1,3,4,7,6,12,8,15$. Six times out of eight they agree. What do four squares know about divisors? And what is wrong with $4$ and $8$?
+      $3=1+1+1$ and $5=4+1+0$, but the product $15$ is not a sum of three squares. So it is not enough to know the primes. The first numbers that fail are $7,15,23,28,31,39,47,55,60$. And here is a riddle. $3=\bigl(\frac53\bigr)^2+\bigl(\frac13\bigr)^2+\bigl(\frac13\bigr)^2$. Think of the sphere $x^2+y^2+z^2=3$, and draw the line through this point and the nearest point with integer coordinates, $(2,0,0)$. It meets the sphere again at $(1,1,1)$. Is this an accident?
+    able:
+      - decide whether a number is a sum of three squares
+      - turn a sum of two or three squares of fractions into one of integers, by hand
+      - say at which step the proof fails for four squares, and find a nearest point for which the line still helps
+    needs:
+      hasse/what-changes-with-four: A positive integer that is not of the form $4^a(8b+7)$ is a sum of three squares of fractions. This is a problem with solution on the page that is written there. The page here quotes it in a box, and one can read on without knowing the proof.
+    helps:
+      sums-squares/why-four-squares-suffice: Four squares have a rule for products, and there one can begin with primes.
+    atoms: [nt.squares.not-three, nt.counting-squares.fractions-to-integers, nt.quadratic.three-squares, nt.quadratic.triangular, nt.counting-squares.no-odd-rule]
+    shows:
+      proofs: [nt.squares.not-three.proof, nt.counting-squares.fractions-to-integers.proof, nt.quadratic.triangular.proof]
+    leads:
+      clifford/how-many-fields-directions-has: In which dimensions is there a rule for products? Only in $1$, $2$, $4$ and $8$. The question about directions on a sphere is a relative of this one.
+    note: >-
+      The proof that teaches most is the way from fractions to integers. Do it first in the plane, for $5=\bigl(\frac{11}5\bigr)^2+\bigl(\frac25\bigr)^2$. The nearest point is $(2,0)$, and the line leads to $(1,-2)$. This circle with its line is the picture. Put the line into the equation of the circle. One root is known, so the other is a fraction. In general the line only makes the denominator smaller, and one has to repeat it. For $13=\bigl(\frac{61}{17}\bigr)^2+\bigl(\frac6{17}\bigr)^2$ the denominators are $17$, $5$ and $1$. The new denominator is the old one times the square of the distance to the nearest point. In space this distance is at most $\frac{\sqrt3}2<1$.
+      The wrong turn is to go on to four squares. For $7=\bigl(\frac52\bigr)^2+3\bigl(\frac12\bigr)^2$ the nearest points with integer coordinates are at distance $1$, and the estimate says nothing. The line through $(2,0,0,0)$ leads to halves again. Do not conclude that the line cannot help. There are $16$ nearest points, and the line through $(2,1,0,0)$ leads to $(1,2,-1,-1)$. Whether it helps depends on whether $y\cdot y-n$ is even, and among the nearest points there is always one for which it is. As on the page about four squares it pays to look at the bad case. The atom proves the theorem for at most three squares, so tell this in a margin note, with the calculation for $7$ only.
+      The theorem on three squares is then put together from three parts, the quotation on fractions, the line, and remainders modulo $8$. Do not show the older proof nt.quadratic.three-squares.proof, whose first step uses the language of another inquiry and whose second step is the line again. For the excluded numbers even fractions fail, since $t^2n$ has the same form as $n$. So $15$ excludes every bilinear rule for products with rational coefficients. That there is none with real coefficients either, in any odd dimension from $3$ on, is nt.counting-squares.no-odd-rule, a margin note without proof. Close with triangular numbers. Problem: x.nt.counting-squares.odd-numbers.
+
+  - id: how-many-ways-four
+    question: What do four squares know about divisors?
+    role: spine
+    answer: >-
+      The number of ways to write $n$ as a sum of four squares is $8$ times the sum of those divisors of $n$ that are not multiples of $4$. The heart is a count for four odd squares with the sum $4u$, where $u$ is odd. There the formula for two squares gives a count with signs of the solutions of $xd+ye=2u$ in positive odd numbers. Those with $d\ne e$ cancel in pairs, and those with $d=e$ give the sum of the divisors of $u$.
+    opening: >-
+      Count the quadruples of integers, with order and signs, whose squares add up to $n$. For $n=1,2,\ldots,8$ there are $8,24,32,24,48,96,64,24$. All these numbers are divisible by $8$, and the quotients are $1,3,4,3,6,12,8,3$. The sums of the divisors of $n$ are $1,3,4,7,6,12,8,15$. Six times out of eight they agree. What is wrong with $4$ and $8$? And where do the divisors come from, when one only adds squares?
     able:
       - find the number of ways for a given integer from its divisors
-      - explain why a further factor $2$ brings no new ways, once the number is even
+      - explain why the number of ways does not change if an even number is doubled
       - check that a map which pairs off solutions leads back and changes the sign
     needs:
       sums-squares/how-many-ways: The number of ways for two squares.
@@ -173,75 +223,27 @@ readings:
     shows:
       proofs: [nt.counting-squares.four-odd.proof, nt.modforms.four-squares.proof-by-pairing]
     leads:
-      modular-forms/which-identities-follow-from-small: There the same formula follows because a space of functions has no room for two different ones. The pairing works for this formula, and the small space gives many others.
+      modular-forms/which-identities-follow-from-small: The same formula follows there because a space of functions has no room for two different ones. The pairing is made for this formula, and the small space gives many others.
       sums-squares/where-halves-help: The number $24$ comes back as the number of units in a ring.
     note: >-
-      The wrong turn is $8\sigma(n)$, where $\sigma(n)$ is the sum of all divisors. It is right for $1,2,3$ and breaks at $4$. The repair is a remark on parity. A sum of four squares that is divisible by $4$ has four odd terms or none, and one that is divisible by $8$ has none. So all ways to write $8$ are doubled ways to write $2$. After this the page goes in two parts. First four odd squares. Then sums and differences, which carry the count to all numbers in three short steps.
-      The proof that teaches most is the pairing. Write $\chi(d)$ for the sign of an odd $d$, plus if $d$ is $1$ and minus if $d$ is $3$ modulo $4$. One counts solutions of $xd+ye=2u$ in positive odd numbers with the sign $\chi(d)\chi(e)$. Those with $d=e$ give the sum of the divisors. For $d>e$ one passes to $kx+le=u$. One exchanges $k$ and $l$ and corrects the other two numbers by a division with remainder. Since $u$ is odd, one of $k$ and $l$ is even and the other odd, so the sign turns by itself. Do it first for $u=3$, where the solutions with $d>e$ are few enough to join them by hand. The picture shows them in two rows, plus above and minus below, with lines between partners. Problem: x.nt.counting-squares.twenty-four. It asks for the $24$ ways of the title, so do not list them on the page.
-
-  - id: what-about-three
-    question: What about three?
-    role: spine
-    answer: >-
-      Exactly the numbers $4^a(8b+7)$ are not sums of three squares. That these fail is seen modulo $8$. That all others succeed lies deeper. There is no rule for products here, so primes do not help. One finds three fractions first. Then a line through a sphere leads from fractions to integers.
-    opening: >-
-      $3=1+1+1$ and $5=4+1+0$, but the product $15$ is not a sum of three squares. So it is not enough to know the primes. And here is a riddle. $3=\bigl(\frac53\bigr)^2+\bigl(\frac13\bigr)^2+\bigl(\frac13\bigr)^2$. Draw the line through this point of the sphere and the nearest point with integer coordinates, $(2,0,0)$. It leaves the sphere at $(1,1,1)$. Is this an accident?
-    able:
-      - decide whether a number is a sum of three squares
-      - turn a sum of two or three squares of fractions into one of integers, by hand
-      - explain why the line does not help with four squares
-    needs:
-      hasse/what-changes-with-four: An equation of degree two in four unknowns has a rational solution if it has one at every place. The page quotes this for the fractions.
-    helps:
-      sums-squares/why-four-squares-suffice: Four squares have a rule for products, and there one can begin with primes.
-      determinant/what-map-do-to-volume: Determinants multiply, and a matrix has the same determinant as its transpose. The margin note on odd dimensions uses this.
-    atoms: [nt.squares.not-three, nt.counting-squares.fractions-to-integers, nt.quadratic.three-squares, nt.quadratic.triangular, nt.counting-squares.no-odd-rule]
-    shows:
-      proofs: [nt.squares.not-three.proof, nt.counting-squares.fractions-to-integers.proof, nt.quadratic.three-squares.proof, nt.quadratic.triangular.proof, nt.counting-squares.no-odd-rule.proof]
-    leads:
-      clifford/how-many-fields-directions-has: In which dimensions is there a rule for products? Only in $1$, $2$, $4$ and $8$. The question about directions on a sphere is a relative of this one.
-    note: >-
-      The wrong turn is that the line always works. Try four squares and $7=\bigl(\frac52\bigr)^2+3\bigl(\frac12\bigr)^2$. The nearest points with integer coordinates have the distance $1$, and the denominator stays $2$. In three dimensions the distance is at most $\frac{\sqrt3}2<1$, and this is all that the proof uses. The proof that teaches most is this one. Do it first in the plane, for $5=\bigl(\frac{11}5\bigr)^2+\bigl(\frac25\bigr)^2$. The nearest point is $(2,0)$, and the line leads to $(1,-2)$. This circle with its line is the picture.
-      Be open about what is quoted. That a number which is not of the form $4^a(8b+7)$ is a sum of three squares of fractions follows from a theorem of Hasse and Minkowski. The page uses it and does not prove it. So the proof of the theorem on three squares is complete up to this quotation. For the excluded numbers even fractions fail, since $t^2n$ has the same form as $n$. That there is no rule for products is stronger than the example $15$, which excludes only a rule with integers. The proof for odd dimensions is short, by a determinant that is its own negative, and is a margin note. Close with triangular numbers. Problem: x.nt.counting-squares.odd-numbers.
-
-  - id: how-far-to-next
-    question: How far is it to the next sum of two squares?
-    role: tangent
-    answer: >-
-      As far as one likes, if one may choose where to begin. There are gaps of every length. But compared with the numbers the gaps are short. From $n$ one never has to go further than about $2\sqrt2\,\sqrt[4]n$, and this takes three lines.
-    opening: >-
-      Between $1493$ and $1508$ there is no sum of two squares. Up to two million the longest such step has the length $48$, from $1853866$ to $1853914$. Do the steps grow without bound? And can one promise, before looking, that a step from a number near two million is not longer than a few hundred?
-    able:
-      - construct a given number of consecutive integers none of which is a sum of two squares
-      - find a sum of two squares close to a given number without searching
-    needs:
-      sums-squares/which-numbers-two-squares: A prime that is $3$ modulo $4$ must occur an even number of times.
-      split-ring/which-remainders-occur: Remainders for coprime moduli can be prescribed at will.
-      primes-first/which-classes-contain-infinitely-many: There are infinitely many primes that are $3$ modulo $4$.
-    atoms: [nt.counting-squares.gaps, nt.counting-squares.next]
-    shows:
-      proofs: [nt.counting-squares.gaps.proof, nt.counting-squares.next.proof]
-    leads:
-      primes-first/how-large-can-gap: The same question for primes. Long gaps are easy there too, but good promises are hard.
-      gaussian/can-one-walk-to-infinity: The same trick makes large discs without Gaussian primes.
-    note: >-
-      The wrong turn is to make each of the numbers a multiple of a bad prime. But $9$ and $18$ are multiples of $3$ and are sums of two squares. One has to ask for exactly one factor $q$, by $n+i\equiv q\pmod{q^2}$. Let the reader find two neighbours with $3$ and $7$. $n=299$ works, because $300$ is divisible by $3$ and not by $9$, and $301$ by $7$ and not by $49$. The proof that teaches most is the second one, because it costs so little. Take the largest square that fits and then the first square that is large enough for the rest. For $n=1853866$ it promises a step below $106$.
-      Whether a smaller power of $n$ than $\sqrt[4]n$ would do is an open question, as far as a search in December 2026 shows. The bound goes back to Bambah and Chowla in 1947. Check this again before the page is written. The picture is a ring around the centre without any crossing of the squared paper, between the circles with the radii $\sqrt{1493}$ and $\sqrt{1508}$. Problem: x.nt.counting-squares.three-neighbours.
+      Begin with a surprise that needs no theorem. A sum of four squares that is divisible by $4$ has four odd terms or none, and one that is divisible by $8$ has none. So $2^{100}$ can be halved in its roots until only $4$ is left, and it has as many ways as $4$, which are $24$. So factors $2$ hardly matter. The next step is the passage from $n$ to $2n$ by $(a+b,a-b,c+d,c-d)$. For odd $u$ it gives three times as many ways for $2u$ as for $u$, because there are three ways to join four places in two pairs. This is the first picture. The number of ways for $4u$ is the same as for $2u$. Now count $4u$ again. All even gives as many as $u$, and all odd gives $16N(u)$, where $N(u)$ counts the positive odd quadruples. So $u$ has $8N(u)$ ways, and this explains the $8$. The reader makes a table, $N(u)=1,4,6,8,13$ for $u=1,3,5,7,9$. This is the sum of the divisors. Why?
+      So the proof of nt.modforms.four-squares.proof-by-pairing comes first and nt.counting-squares.four-odd last. The second one is the proof that teaches most. Define $\chi(d)$, plus $1$ if $d$ is $1$ and minus $1$ if $d$ is $3$ modulo $4$, and note that $\chi(d)\chi(e)=(-1)^{(d-e)/2}$. So the sign depends only on $k=\frac{d-e}2$. From $xd+ye=x(d-e)+(x+y)e$ one sees that $l=\frac{x+y}2$ deserves a name too, and the equation is $kx+le=u$. The condition $y>0$ becomes $x<2l$. Since $u$ is odd, one of $k$ and $l$ is even and the other odd. So whoever exchanges $k$ and $l$ changes the sign.
+      Here is the wrong turn. Exchange $k$ with $l$ and $x$ with $e$. For $u=3$ and $u=5$ this is perfect. For $u=7$ it sends $(k,l,x,e)=(2,1,1,5)$ to $(1,2,5,1)$, and there $y$ would be $-1$. The repair is a division with remainder. Divide $e=5$ by $2k=4$, keep the remainder $1$, and hand the quotient to the other side. The partner is $(1,2,1,3)$. The second picture shows the ten solutions with $d>e$ for $u=7$ in two rows, plus above and minus below, with five lines. The remainder is exactly what makes the way back lead home. Unlike on the earlier page about pairings the exceptions, $d=e$, lie outside the set that is paired. Show also the small steps that are easily passed over. In $a^2+b^2=2m$ with odd $m$ both numbers are odd, so dividing by $4$ leaves the positive ones, and a product of two sums over divisors is one sum over $(x,d,y,e)$. Do this once for $u=3$. Problem: x.nt.counting-squares.twenty-four. The page has said that $2^{100}$ has $24$ ways, but the list and the other numbers with $24$ ways are for the reader.
 
   - id: where-halves-help
     question: Why does the grid in four dimensions need its middles?
     role: tangent
     answer: >-
-      Because the middle of a cell is at distance exactly $1$ from the corners, and division with remainder needs a distance less than $1$. Among the quaternions with integer coordinates it fails for this reason. Add the middles to the grid. Then one can divide with remainder, every left ideal has one generator, and every odd prime is $q\bar q$ for some $q$. This proves the theorem on four squares again.
+      Because the middle of a cell is at distance exactly $1$ from the corners, and division with remainder needs a distance less than $1$. For the quaternions with integer coordinates this is the reason why it fails. Add the middles to the grid. Then one can divide with remainder, every left ideal has one generator, and every odd prime is $q\bar q$ for some $q$. This proves the theorem on four squares again.
     opening: >-
-      In the plane the middle of a unit square is at distance $0.707$ from the corners. In space the middle of a cube is at distance $0.866$. In four dimensions it is $\sqrt{4\cdot\frac14}=1$. The plane has the Gaussian integers, where one divides with remainder by going to the nearest grid point. In four dimensions there are the quaternions $a+bi+cj+dk$ with integers $a,b,c,d$. The nearest grid point is closer than $1$, except for a single point of each cell. Can one get around this one point?
+      In the plane the middle of a unit square is at distance $0.707$ from the corners. In space the middle of a cube is at distance $0.866$. In four dimensions it is $\sqrt{4\cdot\frac14}=1$. The plane has the Gaussian integers, where one divides with remainder by going to the nearest grid point. In four dimensions there are the quaternions $a+bi+cj+dk$ with integers $a,b,c,d$. They are multiplied by the table for $i,j,k$, where $ij=k$ but $ji=-k$, and lengths multiply. So the rule for products of four squares is their multiplication. If one could divide with remainder here, the theorem on four squares would follow as the one on two squares does, by factoring a prime, and without any descent. The nearest grid point is closer than $1$, except for a single point in each cell of the grid. Can one get around this one point?
     able:
       - divide one quaternion by another with a remainder, after the middles have been added
       - show that a certain left ideal of the smaller ring has no single generator
       - pass from halves to integers by multiplying with a unit
     needs:
       sums-squares/why-four-squares-suffice: That a prime divides some $a^2+b^2+1$, and the rule for products.
-      unique-factorisation/how-division-with-remainder-make: Division with remainder gives one generator for every ideal.
+      unique-factorisation/how-division-with-remainder-make: Division with remainder gives one generator for every ideal of a commutative ring. The same argument is made here for left ideals, which one may multiply from the left.
     helps:
       sums-squares/how-many-ways-four: The number of ways for four squares. Only the problem uses it.
     atoms: [geo.quaternions.algebra, nt.squares.four-squares]
@@ -252,5 +254,5 @@ readings:
       gaussian/which-quadratic-rings-allow-division: Among the numbers $a+b\sqrt{-3}$ the middle of a cell is at distance $1$ too, and there too the halves help.
       spin/what-quaternions-know-about-rotation: The $24$ units become the $12$ rotations of a tetrahedron.
     note: >-
-      The wrong turn is the hope that one point in each cell does not matter. The left ideal of $2$ and $1+i+j+k$ shows that it does. It has $8$ classes. The multiples of one element $\delta\ne0$ have $N(\delta)^2$ classes, and $8$ is not a square. So look at the middle as a new number and not as an exception. It is $h=\frac12(1+i+j+k)$, it satisfies $h^2=h-1$, and $h^6=1$. The $8$ units $\pm1,\pm i,\pm j,\pm k$ become $24$.
+      The wrong turn is the hope that one point in each cell does not matter. The left ideal of $2$ and $1+i+j+k$ shows that it does. The ring falls into $8$ classes modulo this ideal. Modulo the multiples $q\delta$ of one element $\delta\ne0$ it falls into $N(\delta)^2$ classes, and $8$ is not a square. So look at the middle as a new number and not as an exception. It is $h=\frac12(1+i+j+k)$, it satisfies $h^2=h-1$, and $h^6=1$. The $8$ units $\pm1,\pm i,\pm j,\pm k$ become $24$.
       The proof that teaches most is the one for the generator and the prime, Steps 2 and 3. Multiplication is not commutative, so say each time on which side one multiplies. That lengths multiply is the only thing the page needs to know about quaternions besides the table of $i,j,k$. The picture is a square with its middle, a cube with its middle and a table of the distances $\frac{\sqrt n}2$ for $n=1,2,3,4$. Problem: x.nt.counting-squares.hurwitz-count.

@@ -18,12 +18,16 @@ body: |-
 
   *Remarks*
 
-  For $k=1$ these are $8,9,10$, and for $k=2$ they are $80,81,82$.
+  For $k=1$ these are $8,9,10$, and for $k=2$ they are $80,81,82$. The second step also follows from [[nt.squares.which]], since a number that is $3$ modulo $4$ has a prime factor of this kind to an odd power.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
 solves: x.nt.counting-squares.three-neighbours
+requires:
+- atom: nt.squares.which
+  capability: read
+  reason: It gives a second reason why four neighbours are too many.
 parts:
 - id: answer
   title: The answer

@@ -1,0 +1,55 @@
+id: ana.orbit-means.eg-coins
+kind: example
+cluster: ana-orbit-means
+status: draft
+title: One shift and many coins
+gist: The shift on endless rows of tosses keeps the law of every coin, and for each coin it cannot be divided. So
+  one and the same motion has infinitely many different weights.
+body: |-
+  *The setting*
+
+  Let $X=\{0,1\}^{\mathbb N}$, $\sigma(x_0,x_1,x_2,\ldots)=(x_1,x_2,\ldots)$ and $0<p<1$. Let $\mu_p$ be the law of independent tosses that show $1$ with the chance $p$. So a word $w$ of length $m$ with $k$ ones is the beginning of $x$ with the chance $p^k(1-p)^{m-k}$.
+
+  *The shift is ergodic for each coin*
+
+  The shift preserves $\mu_p$, because the tosses from the second on have the same law as all tosses together. Let $\mathcal I$ be the set of the sets $I_w$ of all rows that begin with a word $w$. Every measurable set can be approximated by disjoint unions of finitely many of them. If $w$ has the length $m$, then whether $\sigma^m(x)\in A$ depends only on the tosses after the first $m$. So $\mu_p(\sigma^{-m}(A)\cap I_w)=\mu_p(A)\,\mu_p(I_w)$. By [[ana.orbit-means.stretching]] with $c=1$ the shift is ergodic.
+
+  *Different coins*
+
+  By [[ana.ergodic.birkhoff]] for $f(x)=x_0$ the share of the ones in $x_0,\ldots,x_{n-1}$ tends to $p$ for $\mu_p$-almost every $x$. Let $E_p$ be the set of all $x$ for which this share tends to $p$. Then $\mu_p(E_p)=1$, and the sets $E_p$ for different $p$ are disjoint. So one endless row of tosses tells which coin was used, except for rows of chance $0$.
+
+  *On the circle*
+
+  Read $x$ as the number with the binary digits $x_0,x_1,\ldots$ Then the shift becomes doubling, and $\mu_{1/2}$ becomes length. For $p\ne\frac12$ the measure $\mu_p$ gives the weight $1$ to a set of length $0$, although every single point has the weight $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.orbit-means.stretching
+  capability: apply
+  reason: A shift carries each set of rows with a given beginning evenly over the whole space.
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: The share of ones along almost every row.
+relations:
+- relation: illuminates
+  target: ana.orbit-means.strangers
+  reason: The weights for different coins live on sets that have nothing in common.
+parts:
+- id: the-setting
+  title: The setting
+- id: the-shift-is-ergodic-for-each-coin
+  title: The shift is ergodic for each coin
+- id: different-coins
+  title: Different coins
+- id: on-the-circle
+  title: On the circle
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Coins.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Coins.coins
+  scope: 'For each p with 0 < p < 1: the weight of a word, the shift preserves μ_p and is ergodic (by the stretching
+    theorem with c = 1), the set E_p of the rows with the share p of ones has weight 1, and these sets are disjoint.
+    On the circle: the shift becomes doubling, μ_{1/2} becomes length, points have weight 0, and for p ≠ 1/2 a set
+    of length 0 has weight 1. The prose gives no reason for the statements on the circle; the proof compares both
+    sides under the first toss, and takes the set of length 0 from the certified ana.orbit-means.strangers.'

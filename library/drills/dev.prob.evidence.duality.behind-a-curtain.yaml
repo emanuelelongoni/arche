@@ -24,10 +24,10 @@ piles:
       $N < 100$. For two tickets it is $\binom52 : \binom N2 = \frac{20}{N(N-1)}$, and this is larger than $\frac{1}{20}$
       exactly if $N(N-1) < 400$. We have $20 \cdot 19 = 380$ and $21 \cdot 20 = 420$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BehindACurtain.lean
-      declaration: Arche.Drills.Items.BehindACurtain.read_the_column
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Tickets.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Tickets.read_the_column
+      scope: "Counts uniform subsets of the tickets with maximum at most five for any N ≥ 5, then proves the two greatest nonrejected values 99 and 20."
   - id: dev.prob.evidence.duality.behind-a-curtain/level-of-a-rule
     marks: {purpose: find-the-level, capability: apply, about: [prob.evidence.confidence], needs: [], world: three parameters,
       load: 2, belief: The level is an average over the parameters.}
@@ -48,10 +48,10 @@ piles:
       + \frac14$. The third list contains $\theta$ exactly if $X \ne \theta$, with the chance $\frac12$. In each case the
       chance is the same for all $\theta$. The third list is longer than the first one and no surer.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BehindACurtain.lean
-      declaration: Arche.Drills.Items.BehindACurtain.level_of_a_rule
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Rules.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Rules.level_of_a_rule
+      scope: "For the three labels encoded cyclically in Fin 3, computes every row and the three minimum coverages 1/2, 3/4 and 1/2."
   - id: dev.prob.evidence.duality.behind-a-curtain/after-the-data
     marks: {purpose: level-and-condition, capability: explain, about: [prob.evidence.false-ninety-five], needs: [], world: two
         coins, load: 2, belief: The level also holds for everybody who has seen the data.}
@@ -77,10 +77,10 @@ piles:
       agree, it is right exactly if both coins show heads, which has the chance $\frac14 : \frac12 = \frac12$. The average
       over the two cases, each with the chance $\frac12$, is $\frac12 \cdot 1 + \frac12 \cdot \frac12 = \frac34$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BehindACurtain.lean
-      declaration: Arche.Drills.Items.BehindACurtain.after_the_data
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Rules.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Rules.after_the_data
+      scope: "Enumerates independent fair tosses for each real parameter. Computes overall success, probabilities of agreement and difference and conditional success for both events, deciding all four options."
 - name: intervals
   title: What follows, and what does not?
   show: 3
@@ -111,13 +111,12 @@ piles:
     answer:
     - 2
     explanation: 'The level is a promise of the method for every true share. The first sentence gives a chance to one fixed
-      share. The second speaks of the persons and not of the share. The fourth confuses the true share with a new interval:
-      another interval may lie elsewhere. And $40$ per cent is rejected at this level, but it is not impossible.'
+      share. The second speaks of the persons and not of the share. The fourth speaks of a new estimate, and the level says nothing about where that will lie. And $40$ per cent is rejected at this level, but it is not impossible.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BehindACurtain.lean
-      declaration: Arche.Drills.Items.BehindACurtain.newspaper
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Poll.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Poll.newspaper
+      scope: "Extracts the coverage guarantee for all real percentages. A binary poll with rational percentages supplies counterexamples for the four other options, using a randomized report and its midpoint as the estimate."
   - id: dev.prob.evidence.duality.behind-a-curtain/nothing-happened
     marks: {purpose: rule-of-three, capability: apply, about: [prob.evidence.eg-nothing-happened], needs: [], world: sixty
         trials, load: 1, belief: 'If nothing has happened, the chance of a failure is $0$.'}
@@ -142,10 +141,10 @@ piles:
       = \frac{1}{30}$ about $0.13$. For $\theta = \frac{1}{20}$ it is at most $e^{-3} < 0.05$, and for $\theta = \frac{1}{10}$
       it is still smaller.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BehindACurtain.lean
-      declaration: Arche.Drills.Items.BehindACurtain.nothing_happened
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Poll.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Poll.nothing_happened
+      scope: "From independent success events computes the exact probability of no failure in sixty trials and compares all four proposed probabilities to the cutoff."
   - id: dev.prob.evidence.duality.behind-a-curtain/median-between
     marks: {purpose: interval-for-the-median, capability: apply, about: [prob.evidence.confidence], needs: [], world: some
         observations, load: 1, belief: Without a normal law nothing can be said.}
@@ -163,7 +162,7 @@ piles:
     explanation: It fails only if all observations lie on the same side of $m$. For $n$ observations this has the chance
       $2 \cdot \frac{1}{2^n}$, so the answers are $1 - \frac{2}{4}$, $1 - \frac{2}{16}$ and $1 - \frac{2}{32}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BehindACurtain.lean
-      declaration: Arche.Drills.Items.BehindACurtain.median_between
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidenceDualityBehindACurtain2/Median.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Median.median_between
+      scope: "For independent observations of a common atomless real law and any median, derives coverage by sample extrema for n ≥ 1 and evaluates it for 2, 4 and 5."

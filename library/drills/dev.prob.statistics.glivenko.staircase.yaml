@@ -25,18 +25,17 @@ piles:
       \frac34$ it has the height $\frac12$ between them, and the distance is $\frac14$ at $\frac14$ and nearly $\frac14$
       just before $\frac34$. For $\frac14, \frac12$ it has the height $1$ from $\frac12$ on, and there the distance is $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.largest_distance
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Counts.largest_distance
+      scope: "Exact suprema over all real thresholds by the three empirical CDFs against the uniform CDF."
   - id: dev.prob.statistics.glivenko.staircase/which-families
     marks: {purpose: uniform-family, capability: explain, about: [prob.statistics.glivenko, prob.statistics.false-all-sets],
       needs: [], world: four families, load: 2, belief: 'If each single set comes right in the end, then all of them do
         at once.'}
     form: choice
     many: true
-    question: The observations are independent and spread evenly from $0$ to $1$. For which families of sets does the share
-      of the observations tend to the chance for all sets of the family at once, with the chance $1$?
+    question: The observations are independent and spread evenly from $0$ to $1$. For which families of sets does the share of the observations tend to the chance uniformly over the family, with the chance $1$? That is, the supremum of the errors over all sets of the family tends to $0$.
     options:
     - all intervals $[a, b]$ with $0 \le a < b \le 1$
     - all finite subsets of $[0, 1]$
@@ -50,20 +49,20 @@ piles:
     answer:
     - 0
     - 2
-    explanation: For the intervals the share is a difference of two values of the staircase. A finite family needs only
+    explanation: For the interval $[a, b]$ the share is $F_n(b)$ minus the height of the staircase just before $a$. So its error is at most twice the largest distance between the staircase and $F$. A finite family needs only
       the law of large numbers for each set. Among the finite sets is the set of the observations, with the share $1$ and
       the chance $0$. And the open sets contain unions of very short intervals around all observations.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.which_families
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Families.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Families.which_families
+      scope: "Uniform almost sure convergence for intervals and ten fixed measurable sets, failure for finite sets and relative opens. Simultaneous pointwise convergence does hold on finite sets."
 - name: duel
   title: The angle between two laws
   show: 2
   place: before "A whole family of laws"
   note: '*Multiply, take the root, add.* For densities on an interval the sum becomes an integral. The number $\rho$ is
-    $1$ only for equal laws and $0$ only for laws that have no possible result in common.'
+    $1$ only for equal laws. It is $0$ only if some set has the chance $1$ under one law and the chance $0$ under the other.'
   items:
   - id: dev.prob.statistics.glivenko.staircase/affinity-of-two-laws
     marks: {purpose: calculate-affinity, capability: apply, about: [prob.statistics.affinity], needs: [], world: coins and
@@ -82,10 +81,10 @@ piles:
       are $1$ on $[0, 1]$ and $\frac14$ on $[0, 4]$, so the product has the root $\frac12$ on $[0, 1]$ and $0$ elsewhere.
       In the last case the product is $0$ everywhere.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.affinity_of_two_laws
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Affinity.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Affinity.affinity_of_two_laws
+      scope: "Bernoulli masses and uniform densities, both overlaps and all affinity integrals."
   - id: dev.prob.statistics.glivenko.staircase/wrong-winner
     marks: {purpose: bound-wrong-choice, capability: apply, about: [prob.statistics.maximum], needs: [], world: three laws,
       load: 2, belief: One takes the largest affinity and forgets the other duels.}
@@ -108,15 +107,15 @@ piles:
     explanation: 'Add the bounds for the two duels: $\left(\frac12\right)^3 + \left(\frac14\right)^3 = \frac18 + \frac{1}{64}
       = \frac{9}{64}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.wrong_winner
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Affinity.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Affinity.wrong_winner
+      scope: "The maximum likelihood error bound for iid data and the least offered number implied by the sum of affinity powers."
 - name: smooth
   title: One divided by a square root
   show: 3
   place: before the write "Intervals in place of rays"
-  note: '*Four times the data, half the error.* This holds for averages and for the best explanation in a smooth family.
+  note: '*Four times the data, half the error.* This is meant for the typical size of the error: exactly for the standard deviation of an average, and in the limit for the best explanation in a smooth family.
     Where an edge moves with the parameter, other laws hold.'
   items:
   - id: dev.prob.statistics.glivenko.staircase/approximate-interval
@@ -139,10 +138,10 @@ piles:
     explanation: Here $\hat\theta = 0.2$ and $\frac{1}{nI(\hat\theta)} = \frac{0.2 \cdot 0.8}{400} = 0.0004$. The root is
       $0.02$, and $1.96 \cdot 0.02 = 0.0392$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.approximate_interval
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Wald.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Wald.approximate_interval
+      scope: "Bernoulli log likelihood maximized at 0.2 on the open parameter interval, information from both log derivatives, exact width and unique offered rounding."
   - id: dev.prob.statistics.glivenko.staircase/new-samples
     marks: {purpose: count-resamples, capability: apply, about: [prob.statistics.bootstrap], needs: [], world: three observations,
       load: 2, belief: Most new samples are the old sample in another order.}
@@ -160,10 +159,10 @@ piles:
       Without the order one counts how often each of the three was chosen, and there are $\binom53 = 10$ ways to write $3$
       as a sum of three such numbers.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.new_samples
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Counts.new_samples
+      scope: "Ordered draws with replacement, permutations and uniform probability, unordered samples as multisets."
   - id: dev.prob.statistics.glivenko.staircase/what-does-it-promise
     marks: {purpose: read-the-limit, capability: explain, about: [prob.evidence.likelihood-limit], needs: [], world: the
         limit theorem, load: 2, belief: For large samples the observations themselves become normal.}
@@ -188,7 +187,7 @@ piles:
       $\hat\theta_n$ is close to $\theta_0$, and it says nothing about other solutions. It gives no $n$ from which on the
       normal law may be used. And an approximation of the law of the error says nothing about the law of a single observation.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Staircase.lean
-      declaration: Arche.Drills.Items.Staircase.what_does_it_promise
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsGlivenkoStaircase2/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase2.Limits.what_does_it_promise
+      scope: "Rescale the stated normal CDF limit, check three roots and discrete observations in a regular Bernoulli example, and show that modifying index 30 can preserve both asymptotic conditions while missing the CDF by at least one half."

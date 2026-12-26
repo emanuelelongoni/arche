@@ -1,0 +1,23 @@
+id: comb.colours.regions
+kind: statement
+cluster: comb-colours
+status: draft
+title: Planes that cut the space
+gist: The planes on which the coordinates of two neighbours are equal divide the space into as many regions as there
+  are orientations without a round trip.
+body: Let $G$ be a finite graph with the vertices $1,\ldots,n$, where $n\ge1$. Remove from $\mathbb R^n$ all points
+  $x$ with $x_u=x_v$ for some edge $uv$. The rest falls into $(-1)^nP(-1)$ regions, that is, connected components,
+  where $P(q)$ is the number of colourings of $G$ with $q$ colours. The regions correspond to the acyclic orientations
+  of $G$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.chromatic.reciprocity
+  capability: read
+  reason: It counts the orientations.
+relations:
+- relation: illuminates
+  target: comb.chromatic.reciprocity
+  reason: The number for minus one colour becomes a number of regions.

@@ -127,7 +127,7 @@ The vectors $(1, \dots, 1)$ and $x' = (x_1', \dots, x_n')$ are perpendicular and
 The mean of $\sum a_iY_i$ is $c\sum a_i + d\sum a_ix_i$. For $a = tx'$ the first sum is $0$, and the second one is $t\sum x_i'x_i = t\sum x_i'^2 = tS$. So $t = \frac1S$. The list $\frac1Sx'$ lies in $W$, so it is the shortest one. Its squared length is $\frac{1}{S^2} \cdot S = \frac1S$.
 :::
 
-So the slope is known with the variance $\frac{\sigma^2}{S}$, and *this number is known before a single height has been measured*. It depends on the places only. Put them far apart. If the places must lie between $-1$ and $1$ and their number $n$ is even, the surest slope comes from [half of them at each end][^ends], with $S = n$.
+So the slope is known with the variance $\frac{\sigma^2}{S}$, and *the factor $\frac1S$ is known before a single height has been measured*. It depends on the places only. Put them far apart. If the places must lie between $-1$ and $1$ and their number $n$ is even, the surest slope comes from [half of them at each end][^ends], with $S = n$.
 
 [^ends]: Always $S \le \sum x_i^2 \le n$, since $\bar x$ is the number for which $\sum (x_i - \bar x)^2$ is least.
 
@@ -214,7 +214,7 @@ There are four stones and four weighings, on the balance from the beginning.
 
 (b) In a plan with $n$ weighings let $x$ be the column that says where the first stone lies: $1$ for left, $-1$ for right, $0$ for not used. Show that no linear unbiased estimate of its weight has a variance below $\frac{1}{n}\sigma^2$.
 
-(c) Three stones and three weighings: show that no plan reaches $\frac13\sigma^2$ for all three stones.
+(c) Three stones and three weighings, with $\sigma > 0$: show that no plan has an unbiased list with the variance $\frac13\sigma^2$ for each of the three stones.
 +++ hint
 (a) Look for four perpendicular columns that contain only $1$ and $-1$. (b) What is $a^{\mathsf T}x$? Use the inequality of Cauchy and Schwarz. (c) When does equality hold in (b)? Which products can two columns with three entries $\pm1$ have?
 +++
@@ -252,7 +252,7 @@ At the places $-1$, $0$, $1$ one measures the heights of a line $y = c + dx$.
 
 (b) Show that these two estimates are uncorrelated.
 
-(c) Now let the places be $0$, $1$, $2$. Find the weights for the height above $0$. Are the estimates of this height and of the slope still uncorrelated? If the slope is estimated too large, in which direction is the height above $0$ likely to be wrong?
+(c) Now let the places be $0$, $1$, $2$. Find the weights for the height above $0$. Are the estimates of this height and of the slope still uncorrelated? What is their covariance, and what does its sign say about the two errors?
 +++ hint
 Two sums $a^{\mathsf T}Y$ and $a'^{\mathsf T}Y$ are uncorrelated exactly if $a^{\mathsf T}a' = 0$, provided $\sigma > 0$. Why?
 +++
@@ -260,5 +260,5 @@ Two sums $a^{\mathsf T}Y$ and $a'^{\mathsf T}Y$ are uncorrelated exactly if $a^{
 
 (b) The mean of the product of the errors $a^{\mathsf T}\varepsilon$ and $a'^{\mathsf T}\varepsilon$ is $\sigma^2a^{\mathsf T}a'$, because only the products $\varepsilon_i\varepsilon_i$ have a mean different from $0$. Here $a^{\mathsf T}a' = 0$.
 
-(c) The height above $0$ is the height above the centre $1$ minus the slope. So its weights are $\left(\frac13, \frac13, \frac13\right) - \left(-\frac12, 0, \frac12\right) = \left(\frac56, \frac13, -\frac16\right)$. The product with $\left(-\frac12, 0, \frac12\right)$ is $-\frac5{12} - \frac1{12} = -\frac12$. So the two are negatively correlated: a line that is too steep passes through the centre at about the right height, and so it tends to be too low at $0$.
+(c) The height above $0$ is the height above the centre $1$ minus the slope. So its weights are $\left(\frac13, \frac13, \frac13\right) - \left(-\frac12, 0, \frac12\right) = \left(\frac56, \frac13, -\frac16\right)$. The product with $\left(-\frac12, 0, \frac12\right)$ is $-\frac5{12} - \frac1{12} = -\frac12$. So the covariance is $-\frac12\sigma^2$. The product of the two errors is negative on average: a line that is too steep passes through the centre at about the right height, and so it lies too low at $0$. This is a statement about a mean. How likely each sign is depends on the law of the errors.
 :::

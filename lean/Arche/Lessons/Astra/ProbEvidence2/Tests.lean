@@ -26,9 +26,12 @@ lemma ct (u : Fin 20) :
   change (∑ i : Fin 20, ∑ _ : Fin 49, if i = u then 1 else 0 : ℕ) +
     (∑ j : Fin 10, if j.val = u.val then 1 else 0 : ℕ) = _
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_ite,mul_zero,
-    Finset.sum_ite_eq',Finset.mem_univ,if_true]
-  revert u
-  decide
+    Finset.sum_ite_eq',Finset.mem_univ,ite_true]
+  by_cases hu : u.val < 10
+  · have hh (j : Fin 10) : j.val = u.val ↔ j = ⟨u.val,hu⟩ := by rw [Fin.ext_iff]
+    simp only [hh, Finset.sum_ite_eq', Finset.mem_univ,ite_true,hu,mul_one]
+  · have hh (j : Fin 10) : j.val ≠ u.val := by omega
+    simp [hh,hu]
 
 lemma cf (v : Fin 5) : count (fun i => rejectF i v) = 8 := by
   classical
@@ -59,8 +62,9 @@ theorem witness :
     · change ((Finset.univ.filter fun u => a = u).card : ℚ) / 20 = _
       norm_num [Finset.filter_eq,Finset.filter_eq']
     · change ((Finset.univ.filter fun u : Fin 20 => j.val = u.val).card : ℚ) / 20 = _
-      revert j
-      decide
+      have he : (Finset.univ.filter fun u : Fin 20 => j.val = u.val) =
+          {(⟨j.val, by omega⟩ : Fin 20)} := by ext; simp [Fin.ext_iff,eq_comm]
+      rw [he]; norm_num
   · rintro ⟨v,b⟩
     have e : rejectF (v,b) = fun u => v ≠ u := rfl
     norm_num [count,e,Finset.filter_ne,Finset.card_erase_of_mem]

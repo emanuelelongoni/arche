@@ -24,7 +24,8 @@ body: |-
   In the first integral $t-s\ge\frac t2$. So if $t$ stays in a closed interval in $(0,\infty)$, then $f(t-s)$ is bounded there, and $|g|$ is integrable near $0$. By [[ana.measure.dominated]] the integral is continuous in $t$. The same holds for the second one. Now let $b>a$ and $t\ge2$. Then $|f(r)|e^{-br}$ and $|g(r)|e^{-br}$ are at most a constant $C$ for $r\ge1$ and have finite integrals $I$ and $J$ over $(0,\infty)$. So $|(f*g)(t)|e^{-bt}\le CJ+CI$. On $[1,2]$ the function is bounded as it is continuous. That it is integrable near $0$ follows from the next step with $|f|$ and $|g|$.
 
   *Step 5.* The transform is the product. Let $\operatorname{Re}p>a$. The function $e^{-pr}f(r)\,e^{-ps}g(s)$ is absolutely integrable over all pairs $r,s>0$. By [[ana.measure.fubini]] its integral is $F(p)G(p)$. Put $r=t-s$, for fixed $s$, and exchange the integrals:
-  $$F(p)G(p)=\int_0^\infty\int_s^\infty e^{-pt}f(t-s)g(s)\,dt\,ds=\int_0^\infty e^{-pt}\int_0^tf(t-s)g(s)\,ds\,dt.\ \blacksquare$$
+  $$F(p)G(p)=\int_0^\infty\int_s^\infty e^{-pt}f(t-s)g(s)\,dt\,ds=\int_0^\infty e^{-pt}\int_0^tf(t-s)g(s)\,ds\,dt.$$
+  The inner integral on the right is $(f*g)(t)$. $\blacksquare$
 source:
   path: docs/proposals/levels/designs/to-algebra.yaml
   original: true

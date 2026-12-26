@@ -29,21 +29,25 @@ lemma size (h : ℝ) : ‖factor h‖ ^ 2 = 1+h^2 := by
 private lemma iterNorm (h : ℝ) (n : ℕ) (z : ℂ) : ‖(step h)^[n] z‖ = ‖factor h‖ ^ n * ‖z‖ := by
   rw [iterate,norm_mul,norm_pow]
 
-theorem m1 : (10 : ℝ)^13 < 1.01^3141 ∧
-    ∃ c : ℝ, 10^13 < c ∧ ∀ z : ℂ, ‖(step (1/10))^[6283] z‖ = c * ‖z‖ := by
-  have hnum : (10 : ℝ)^13 < 1.01^3141 := by
-    calc
-      _ < (2.7 : ℝ)^31 := by norm_num
-      _ ≤ ((1.01 : ℝ)^100)^31 := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-      _ ≤ _ := by rw [← pow_mul]; exact pow_le_pow_right₀ (by norm_num) (by decide)
-  refine And.intro hnum (Exists.intro (‖factor (1/10)‖ ^ 6283) (And.intro ?_ (iterNorm (1/10) 6283)))
+private lemma consequence (n : ℕ) (hnum : (10 : ℝ)^13 < 1.01^n) :
+    (10 : ℝ)^13 < 1.01^n ∧
+    ∃ c : ℝ, 10^13 < c ∧ ∀ z : ℂ, ‖(step (1/10))^[2*n+1] z‖ = c * ‖z‖ := by
+  refine ⟨hnum, ‖factor (1/10)‖ ^ (2*n+1), ?_, iterNorm (1/10) _⟩
   have hs := size (1/10)
   rw [show (1:ℝ) + (1/10)^2 = 1.01 by norm_num] at hs
   have h : 1 ≤ ‖factor (1/10)‖ := by nlinarith [norm_nonneg (factor (1/10))]
   calc
-    _ < (1.01 : ℝ)^3141 := hnum
-    _ = ‖factor (1/10)‖ ^ (2*3141) := by rw [pow_mul,hs]
-    _ ≤ _ := pow_le_pow_right₀ h (by decide)
+    _ < (1.01 : ℝ)^n := hnum
+    _ = ‖factor (1/10)‖ ^ (2*n) := by rw [pow_mul,hs]
+    _ ≤ _ := pow_le_pow_right₀ h (Nat.le_succ _)
+
+theorem m1 : (10 : ℝ)^13 < 1.01^3141 ∧
+    ∃ c : ℝ, 10^13 < c ∧ ∀ z : ℂ, ‖(step (1/10))^[6283] z‖ = c * ‖z‖ := by
+  apply consequence 3141
+  calc
+    _ < (2.7 : ℝ)^31 := by norm_num
+    _ ≤ ((1.01 : ℝ)^100)^31 := pow_le_pow_left₀ (by norm_num) (by norm_num) _
+    _ ≤ _ := by rw [← pow_mul]; exact pow_le_pow_right₀ (by norm_num) (by decide)
 
 theorem m4 (h : ℝ) :
     (∀ z, (step h z).re = z.re + h*z.im ∧ (step h z).im = z.im - h*z.re) ∧

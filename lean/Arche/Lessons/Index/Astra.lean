@@ -79,6 +79,7 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Best
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Distances
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Signs
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Singular
+import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Nearest
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Order
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Paths
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Shear

@@ -230,7 +230,7 @@ private lemma construct (hn : 3 ≤ n) (mod : n % 4 = 2) (i : ZMod n) :
     have two : (r 1 : D n)^2 ∈ side n i := subset_closure (by simp)
     exact (never hn ev i ((mul_mem_cancel_left (pow_mem two (n/4))).mp hh)).elim
   have c := isComplement'_of_card_mul_and_disjoint (by rw [cs,sz,DihedralGroup.nat_card,mul_comm]) dis
-  exact ⟨by rw [eq_bot_iff_card,cs]; omega, by rw [eq_bot_iff_card,sz]; decide,
+  exact ⟨by rw [ne_eq,eq_bot_iff_card,cs]; omega, by rw [ne_eq,eq_bot_iff_card,sz]; decide,
     normal_of_index_eq_two idx, normal_of_le_center e.le, c.sup_eq_top,dis.eq_bot⟩
 
 private lemma transport {X Y : Type*} [Group X] [Group Y] (e : X ≃* Y) (d : decomposes X) :
@@ -241,8 +241,8 @@ private lemma transport {X Y : Type*} [Group X] [Group Y] (e : X ≃* Y) (d : de
   have hs : Function.Surjective f := e.surjective
   exact ⟨A.map f,B.map f, mt (A.map_eq_bot_iff_of_injective hi).mp ha,
     mt (B.map_eq_bot_iff_of_injective hi).mp hb, na.map f hs, nb.map f hs,
-    by rw [← Subgroup.map_sup,s,map_top,f.range_eq_top_of_surjective hs],
-    by rw [← Subgroup.map_inf _ _ _ hi,t,map_bot]⟩
+    by rw [← Subgroup.map_sup,s,Subgroup.map_top,f.range_eq_top_of_surjective hs],
+    by rw [← Subgroup.map_inf _ _ _ hi,t,Subgroup.map_bot]⟩
 
 theorem inspect (hn : 3 ≤ n) : decomposes (D n) ↔ n % 4 = 2 := by
   have : NeZero n := ⟨by omega⟩
@@ -265,6 +265,50 @@ private lemma remak [Finite G] (c : Nat.card G = 2) : Indecomposable G := by
     have v := card_lt_of_lt (bot_lt_iff_ne_bot.mpr d.2.1)
     rw [card_bot] at u v
     nlinarith
+
+def classification (m : ℕ) : Prop :=
+  let n := 2*m
+  (∀ A B : Subgroup (D n), split A B ↔
+    ((A = side n 0 ∨ A = side n 1) ∧ B = axis n) ∨
+    ((B = side n 0 ∨ B = side n 1) ∧ A = axis n)) ∧
+  side n 0 ≠ side n 1 ∧ axis n = center (D n) ∧ Nat.card (axis n) = 2 ∧
+  Indecomposable (axis n) ∧ ∀ i : ZMod n, Nonempty (side n i ≃* D m) ∧ Indecomposable (side n i)
+
+theorem normalSubgroups :
+    (∀ n : ℕ, 3 ≤ n → (decomposes (D n) ↔ n % 4 = 2)) ∧
+    ∀ m : ℕ, 3 ≤ m → Odd m → classification m := by
+  refine ⟨fun _ h => inspect h, ?_⟩
+  intro m hm odd
+  let n := 2*m
+  have hn : 3 ≤ n := by unfold n; omega
+  have : NeZero n := ⟨by omega⟩
+  have ev : Even n := ⟨m,by unfold n; omega⟩
+  have mod : n % 4 = 2 := by obtain ⟨k,hk⟩ := odd; unfold n; omega
+  obtain ⟨e,sz⟩ := axisInfo hn ev
+  refine ⟨?_, ?_, e,sz,remak sz, ?_⟩
+  · intro A B
+    constructor
+    · intro d
+      rcases orient d with h | h
+      · exact Or.inl (listSide hn d h).2
+      · exact Or.inr (listSide hn d.flip h).2
+    · rintro ⟨(rfl|rfl),rfl⟩ | ⟨(rfl|rfl),rfl⟩
+      · exact construct hn mod 0
+      · exact construct hn mod 1
+      · exact (construct hn mod 0).flip
+      · exact (construct hn mod 1).flip
+  · intro eq
+    have z : sr 0 ∈ side n 0 := subset_closure (by simp)
+    have o : sr 1 ∈ side n 0 := eq.symm ▸ (show sr 1 ∈ side n 1 from subset_closure (by simp))
+    exact never hn ev 0 (by simpa using mul_mem z o)
+  · intro i
+    have iso : Nonempty (side n i ≃* D m) := by
+      have t := sideIso (n := n) i
+      rw [gcdEven ev,show n/2=m by unfold n; omega] at t
+      exact t
+    refine ⟨iso, (nontrivial_iff_ne_bot _).mpr (construct hn mod i).1, fun d => ?_⟩
+    have h := (inspect hm).mp (transport iso.some d)
+    omega
 
 
 end

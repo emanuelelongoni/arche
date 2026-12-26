@@ -236,5 +236,43 @@ theorem half_stick :
       ← ENNReal.ofReal_sub _ a.le]
     norm_num
 
+theorem prices :
+    price (cuts (1/2)) = 1 ∧ price (dust (1/2)) = ENNReal.ofReal (1/2) ∧
+    cuts (1/2) ∪ dust (1/2) = Icc 0 1 ∧ price (cuts (1/2) ∪ dust (1/2)) = 1 := by
+  have a : (0 : ℝ) < 1/2 := by norm_num
+  have b : (1/2 : ℝ) < 1 := by norm_num
+  have cd := unit_partition a b
+  have ds : dust (1/2) ⊆ Icc (0 : ℝ) 1 := by
+    rw [← initial (s := 1/2)]
+    exact iInter_subset _ 0
+  have cs : cuts (1/2) ⊆ Icc (0 : ℝ) 1 := by rw [cd]; exact sdiff_subset
+  have dense : closure (cuts (1/2)) = Icc (0 : ℝ) 1 := by
+    refine Subset.antisymm (closure_minimal cs isClosed_Icc) ?_
+    intro x hx
+    by_contra neg
+    obtain ⟨l,r,⟨hl,hr⟩,free⟩ := mem_nhds_iff_exists_Ioo_subset.mp
+      (isClosed_closure.isOpen_compl.mem_nhds neg)
+    have stay (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) (tt : t ∈ Ioo l r) : t ∈ dust (1/2) := by
+      by_contra nt
+      exact free tt (subset_closure (by rw [cd]; exact ⟨ht,nt⟩))
+    have hxd := stay x hx ⟨hl,hr⟩
+    rcases hx.2.eq_or_lt with e | e
+    · obtain ⟨y,hy,yx⟩ := exists_between (max_lt (show 0 < x by linarith) hl)
+      obtain ⟨hy0,hyl⟩ := max_lt_iff.mp hy
+      have hyd := stay y ⟨hy0.le,yx.le.trans hx.2⟩ ⟨hyl,yx.trans hr⟩
+      obtain ⟨z,⟨yz,zx⟩,hz⟩ := between hyd hxd yx
+      exact free (show z ∈ Ioo l r from ⟨hyl.trans yz,zx.trans hr⟩) (subset_closure hz)
+    · obtain ⟨y,xy,hy⟩ := exists_between (lt_min e hr)
+      obtain ⟨hy1,hyr⟩ := lt_min_iff.mp hy
+      have hyd := stay y ⟨hx.1.trans xy.le,hy1.le⟩ ⟨hl.trans xy,hyr⟩
+      obtain ⟨z,⟨xz,zy⟩,hz⟩ := between hxd hyd xy
+      exact free (show z ∈ Ioo l r from ⟨hl.trans xz,zy.trans hyr⟩) (subset_closure hz)
+  have both : cuts (1/2) ∪ dust (1/2) = Icc 0 1 := by rw [cd, sdiff_union_of_subset ds]
+  have bounded := Metric.isBounded_Icc (0 : ℝ) 1
+  have dc : IsClosed (dust (1/2)) := isClosed_iInter (closed (1/2))
+  rw [price_eq (bounded.subset cs),dense,price_eq (bounded.subset ds),dc.closure_eq,
+    length_dust a b,both,price_eq bounded,isClosed_Icc.closure_eq,Real.volume_Icc]
+  simp
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust

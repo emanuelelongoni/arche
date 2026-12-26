@@ -128,7 +128,7 @@ private theorem alt_upper : Nat.card (Sylow 2 (alternatingGroup (Fin 5))) ≤ 5 
   intro S T e
   let s := Finset.univ.erase (f S)
   have h4 : Nat.card s = 4 := by simp [Nat.card_eq_fintype_card, s]
-  letI := alternatingGroup.subsingleton_two_sylow h4
+  let := alternatingGroup.subsingleton_two_sylow h4
   let j := alternatingGroup.ofSubtype s
   have le (P : Sylow 2 (alternatingGroup (Fin 5))) (he : f P = f S) :
       P.toSubgroup ≤ j.range := by
@@ -172,3 +172,41 @@ private theorem alt_five_two : Nat.card (Sylow 2 (alternatingGroup (Fin 5))) = 5
   unfold Nat.ModEq at odd
   change 15 ≤ Nat.card (Sylow 2 (alternatingGroup (Fin 5))) * 4 at bound
   omega
+
+/-- The second table, in page order. For odd primes (and 2 in S₃), every element
+of order p here is a single p-cycle. For the other entries in the 2-column we
+use the Klein four group in A₄, fixed points in A₅, and a count of elements
+covered by the Sylow subgroups. -/
+theorem table :
+    Nat.card (Sylow 2 (Perm (Fin 3))) = 3 ∧
+    Nat.card (Sylow 3 (Perm (Fin 3))) = 1 ∧
+    Nat.card (Sylow 2 (alternatingGroup (Fin 4))) = 1 ∧
+    Nat.card (Sylow 3 (alternatingGroup (Fin 4))) = 4 ∧
+    Nat.card (Sylow 2 (Perm (Fin 4))) = 3 ∧
+    Nat.card (Sylow 3 (Perm (Fin 4))) = 4 ∧
+    Nat.card (Sylow 2 (alternatingGroup (Fin 5))) = 5 ∧
+    Nat.card (Sylow 3 (alternatingGroup (Fin 5))) = 10 ∧
+    Nat.card (Sylow 5 (alternatingGroup (Fin 5))) = 6 ∧
+    Nat.card (Sylow 2 (Perm (Fin 5))) = 15 ∧
+    Nat.card (Sylow 3 (Perm (Fin 5))) = 10 ∧
+    Nat.card (Sylow 5 (Perm (Fin 5))) = 6 := by
+  refine ⟨?_, ?_, ?_, ?_, symm_two 4 (.inl rfl), ?_, alt_five_two, ?_, ?_,
+    symm_two 5 (.inr rfl), five_three, ?_⟩
+  · exact Nat.mul_right_cancel (by decide : 0 < 1)
+      (symm_count 3 2 (by decide) (by decide) (by decide) (by decide))
+  · exact Nat.mul_right_cancel (by decide : 0 < 2)
+      (symm_count 3 3 (by decide) (by decide) (by decide) (by decide))
+  · let := alternatingGroup.subsingleton_two_sylow (Nat.card_fin 4)
+    exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
+  · exact Nat.mul_right_cancel (by decide : 0 < 2)
+      (alt_count 4 3 (by decide) (by decide) (by decide) (by decide) (by decide))
+  · exact Nat.mul_right_cancel (by decide : 0 < 2)
+      (symm_count 4 3 (by decide) (by decide) (by decide) (by decide))
+  · exact Nat.mul_right_cancel (by decide : 0 < 2)
+      (alt_count 5 3 (by decide) (by decide) (by decide) (by decide) (by decide))
+  · exact Nat.mul_right_cancel (by decide : 0 < 4)
+      (alt_count 5 5 (by decide) (by decide) (by decide) (by decide) (by decide))
+  · exact Nat.mul_right_cancel (by decide : 0 < 4)
+      (symm_count 5 5 (by decide) (by decide) (by decide) (by decide))
+
+end Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Table

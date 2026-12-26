@@ -9,7 +9,7 @@ def B (K : Type*) [Ring K] : Matrix (Fin 2) (Fin 2) K := !![1, 1; 1, -1]
 lemma square {K : Type*} [Field K] {v : Fin 2 → K} {a : K}
     (hv : v ≠ 0) (he : B K *ᵥ v = a • v) : a^2 = 2 := by
   have sq : B K * B K = (2 : K) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-    ext i j; fin_cases i <;> fin_cases j <;> norm_num [B, mul_fin_two, Matrix.one_apply] <;> ring
+    ext i j; fin_cases i <;> fin_cases j <;> norm_num [B, mul_fin_two, Matrix.one_apply]
   have h := congrArg (fun x => B K *ᵥ x) he
   change B K *ᵥ B K *ᵥ v = B K *ᵥ a • v at h
   rw [mulVec_mulVec, sq, smul_mulVec, one_mulVec, mulVec_smul, he, smul_smul] at h
@@ -74,7 +74,7 @@ lemma entries (c s : ℝ) (h : c^2+s^2=1) :
     turned c s = !![1+6*c*s, 3*(c^2-s^2), 2*s;
       3*(c^2-s^2), 1-6*c*s, 2*c; 2*s, 2*c, 5] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [turned,R,A,mul_apply,Fin.sum_univ_three] <;>
+  fin_cases i <;> fin_cases j <;> simp only [turned,Matrix.mul_apply,Matrix.transpose_apply,Fin.sum_univ_three] <;> simp [R,A] <;>
     first | ring1 | linear_combination h
 
 theorem one_turn :
@@ -99,7 +99,7 @@ theorem one_turn :
     linear_combination (18*(c^2+s^2+1)+8)*h
   refine ⟨?_,?_,ha,?_⟩
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [R,mul_apply,Fin.sum_univ_three,Matrix.one_apply] <;>
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply,Matrix.transpose_apply,Fin.sum_univ_three] <;> simp [R] <;>
       first | ring1 | linear_combination h
   · rw [entries _ _ h]
     simp
@@ -108,7 +108,7 @@ theorem one_turn :
     have hd : diagSq (turned c s) = 45 := by
       rw [entries _ _ h] at hz ⊢
       simp [diagSq,Fin.sum_univ_three] at hz ⊢
-      linear_combination 18*(c^2+s^2+1)*h - 6*(c^2-s^2)*hz
+      linear_combination 18*(c^2+s^2+1)*h - 18*(c^2-s^2)*hz
     refine ⟨hd,?_⟩
     have e (M : Mat) : offSq M + diagSq M = allSq M := by
       unfold offSq diagSq allSq

@@ -24,7 +24,7 @@ private theorem coords (A : M) (v : V) (t : ℝ) :
       A 1 0 * v 0 + A 1 1 * v 1 = t * v 1 := by
   rw [← (WithLp.ofLp_injective 2).eq_iff]
   change A *ᵥ v.ofLp = t • v.ofLp ↔ _  -- equality of underlying coordinate functions
-  simp [funext_iff, Fin.forall_fin_two, mulVec, dotProduct, Fin.sum_univ_two]
+  simp [funext_iff, Fin.forall_fin_two]
 
 private theorem zero (v : V) (h : v 0 = 0) (k : v 1 = 0) : v = 0 := by
   ext i
@@ -106,10 +106,11 @@ theorem best_without_symmetry :
   have q (v : V) : ⟪A.toEuclideanLin v,v⟫ = 0 := by
     change v.ofLp ⬝ᵥ star (A *ᵥ v.ofLp) = 0
     simp [A, dotProduct, Fin.sum_univ_two]
-    <;> ring
+    ring
   refine ⟨q, ⟨EuclideanSpace.basisFun (Fin 2) ℝ 0,
     (EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.1 0⟩,
-    fun u _ => ⟨fun v _ => by change ⟪A.toEuclideanLin v,v⟫ ≤ ⟪A.toEuclideanLin u,u⟫; rw [q,q], turn u⟩, ?_⟩
+    fun u _ => ⟨fun v _ => by
+      change ⟪A.toEuclideanLin v,v⟫ ≤ ⟪A.toEuclideanLin u,u⟫; rw [q,q], turn u⟩, ?_⟩
   intro h
   have hA := isSymmetric_toEuclideanLin_iff.mp h
   obtain ⟨b,hb⟩ := spectral hA

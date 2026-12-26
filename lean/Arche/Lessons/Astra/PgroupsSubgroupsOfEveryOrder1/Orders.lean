@@ -56,12 +56,54 @@ private theorem byElement (hp : p.Prime) (hg : Nat.card G = p ^ n) (k : ℕ) (hk
 
 theorem quotientByCentralElement (hp : p.Prime) (hg : Nat.card G = p ^ n) :
     (∀ k ≤ n, ∃ N : Subgroup G, N.Normal ∧ Nat.card N = p ^ k) ∧
-    (∀ d ∣ Nat.card G, ∃ N : Subgroup G, N.Normal ∧ Nat.card N = d) := by
+    (∀ d, d ∣ Nat.card G → ∃ N : Subgroup G, N.Normal ∧ Nat.card N = d) := by
   refine ⟨byElement hp hg, fun d hd => ?_⟩
   obtain ⟨k, hk, rfl⟩ := (Nat.dvd_prime_pow hp).1 (hg ▸ hd : d ∣ p ^ n)
   exact byElement hp hg k hk
 
-#check Subgroup.eq_of_le_of_card_ge
-#check Subgroup.card_subgroup_dvd_card
-#check Subgroup.card_dvd_of_le
-#check Subgroup.card_map_of_injective
+def Positioned (G : Type*) [Group G] (d : ℕ) : Prop :=
+  ∃ N : Subgroup G, N.Normal ∧ Nat.card N = d ∧
+    (d ≤ Nat.card (center G) → N ≤ center G) ∧
+    (Nat.card (center G) ≤ d → center G ≤ N)
+
+private theorem byCentre (hp : p.Prime) (hg : Nat.card G = p ^ n) (k : ℕ) (hk : k ≤ n) :
+    Positioned G (p ^ k) := by
+  induction n using Nat.strong_induction_on generalizing G k with
+  | h n ih =>
+    have : Fact p.Prime := ⟨hp⟩
+    have : Finite G := Nat.finite_of_card_ne_zero (hg ▸ pow_ne_zero _ hp.ne_zero)
+    obtain ⟨c, hc, ec⟩ := (Nat.dvd_prime_pow hp).1
+      (hg ▸ (center G).card_subgroup_dvd_card : Nat.card (center G) ∣ p ^ n)
+    by_cases small : k ≤ c
+    · obtain ⟨K, hK⟩ :=
+        AbelianSubgroupsOfEveryOrder.quotient_by_an_element_of_order_p hp ec k small
+      let N := K.map (center G).subtype
+      have sub : N ≤ center G := by
+        rintro _ ⟨x, -, rfl⟩
+        exact x.2
+      have en : Nat.card N = p ^ k :=
+        (card_map_of_injective (center G).subtype_injective).trans hK
+      refine ⟨N, centralNormal sub, en, fun _ => sub, fun h => ?_⟩
+      exact (eq_of_le_of_card_ge sub (en.symm ▸ h : Nat.card (center G) ≤ Nat.card N)).ge
+    · have cpos : 0 < c := by
+        have e := hp.one_lt.trans_le (PCentre.centreFixed hg (by omega)).2.1
+        by_contra! hc0
+        rw [ec, Nat.le_zero.1 hc0, pow_zero] at e
+        exact lt_irrefl _ e
+      have eq : Nat.card (G ⧸ center G) = p ^ (n - c) := by
+        have e := card_eq_card_quotient_mul_card_subgroup (center G)
+        rw [hg, ec, ← pow_sub_mul_pow p hc] at e
+        exact Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos c) e.symm
+      obtain ⟨M, hm, em, -⟩ := ih (n - c) (by omega) eq (k - c) (by omega)
+      obtain ⟨N, hn, sub, en⟩ := liftNormal _ M hm
+      rw [em, ec, pow_sub_mul_pow p (by omega : c ≤ k)] at en
+      refine ⟨N, hn, en, fun h => ?_, fun _ => sub⟩
+      exact (eq_of_le_of_card_ge sub (en.symm ▸ h : Nat.card N ≤ Nat.card (center G))).ge
+
+theorem throughTheWholeCentre (hp : p.Prime) (hg : Nat.card G = p ^ n) :
+    (∀ k ≤ n, Positioned G (p ^ k)) ∧ (∀ d, d ∣ Nat.card G → Positioned G d) := by
+  refine ⟨byCentre hp hg, fun d hd => ?_⟩
+  obtain ⟨k, hk, rfl⟩ := (Nat.dvd_prime_pow hp).1 (hg ▸ hd : d ∣ p ^ n)
+  exact byCentre hp hg k hk
+
+end Arche.Lessons.Astra.PgroupsSubgroupsOfEveryOrder1.Orders

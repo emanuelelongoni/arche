@@ -131,7 +131,7 @@ It is $0$ if and only if $f$ and $g$ have a common factor of positive degree.
 
 If $f$ and $g$ have integer coefficients, the matrix has integer entries, and the resultant is an integer $\rho$. Now take everything modulo $p$. If $p$ does not divide the leading coefficients, [the degrees remain, and the matrix modulo $p$ is the matrix for the polynomials modulo $p$][^lead]. So the resultant modulo $p$ is the remainder of $\rho$.
 
-[^lead]: If $p$ divides a leading coefficient, the degree falls, and the matrix for the smaller degree is another one. Then a prime that divides $\rho$ may still be no meeting prime. For $2X + 1$ and $2X + 3$ the resultant is $4$, and modulo $2$ both are the constant $1$.
+[^lead]: If $p$ divides a leading coefficient, a degree falls, or a polynomial becomes $0$ altogether. Then the matrix modulo $p$ need not belong to the polynomials modulo $p$, and one has to look at these directly. A prime that divides $\rho$ may still be no meeting prime. For $2X + 1$ and $2X + 3$ the resultant is $4$, and modulo $2$ both are the constant $1$.
 
 :::atom ring.factoring.meeting-primes | At which primes do two polynomials meet?
 Let $f$ and $g$ have integer coefficients and positive degrees, and let $\rho$ be their resultant.
@@ -169,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Repeated division finds the common roots as the roots of one polynomial, the greatest common divisor. No root has to be known.
 - The greatest common divisor does not change if one passes to a larger field, because $uf + vg = d$ remains true.
 - Let $f$ be irreducible over $K$, and let $g$ have coefficients in $K$, too. If $f$ and $g$ have one common root in some larger field, $f$ divides $g$.
-- Let two polynomials have integer coefficients. A prime number at which they meet divides the resultant. If a prime divides the resultant and neither of the leading coefficients, they do meet there, in some field that contains $\mathbb{F}_p$. If it divides a leading coefficient, one has to look at the remainders themselves.
+- Let two polynomials have integer coefficients and positive degrees. A prime number at which they meet divides the resultant. If a prime divides the resultant and neither of the leading coefficients, they do meet there, in some field that contains $\mathbb{F}_p$. If it divides a leading coefficient, one has to look at the remainders themselves.
 :::
 
 ## Problems

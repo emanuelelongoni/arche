@@ -72,11 +72,12 @@ theorem implicit_step (hd : Differentiable ℝ U) (x z : Space n) (h : ℝ) (hh 
     simp at e
     exact le_trans (le_add_of_nonneg_right (by positivity)) e
 
-theorem valley (hd : Differentiable ℝ U) (hc : ConvexOn ℝ Set.univ U) (x z : Space n)
-    (h : ℝ) (hh : 0 < h)
-    (hm : ∀ y, U x + ‖x-z‖^2/(2*h) ≤ U y + ‖y-z‖^2/(2*h)) :
-    (∀ w, 0 ≤ ⟪∇ U x - ∇ U w,x-w⟫) ∧ x = z - h • ∇ U x ∧ U x ≤ U z :=
-  ⟨monotone hd hc x, implicit_step hd x z h hh hm⟩
+theorem valley (hd : Differentiable ℝ U) (hc : ConvexOn ℝ Set.univ U) :
+    (∀ x w : Space n, 0 ≤ ⟪∇ U x - ∇ U w,x-w⟫) ∧
+    (∀ (x z : Space n) (h : ℝ), 0 < h →
+      (∀ y, U x + ‖x-z‖^2/(2*h) ≤ U y + ‖y-z‖^2/(2*h)) →
+        x = z - h • ∇ U x ∧ U x ≤ U z) :=
+  ⟨monotone hd hc, implicit_step hd⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaStepsStiffHastyThermometer1.Gradient

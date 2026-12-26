@@ -34,6 +34,12 @@ const STORIES: Partial<Record<PostId, ComponentType>> = {
   whole: dynamic(() => import("./stories/Whole")),
   isle: dynamic(() => import("./stories/Isle")),
   lamps: dynamic(() => import("./stories/Lamps")),
+  seventh: dynamic(() => import("./stories/Seventh")),
+  wager: dynamic(() => import("./stories/Wager")),
+  pair: dynamic(() => import("./stories/Pair")),
+  solid: dynamic(() => import("./stories/Solid")),
+  midnight: dynamic(() => import("./stories/Midnight")),
+  names: dynamic(() => import("./stories/Names")),
 };
 const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${date}`);
 

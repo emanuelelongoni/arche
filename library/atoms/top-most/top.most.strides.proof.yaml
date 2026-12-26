@@ -8,7 +8,7 @@ gist: The intervals from na to nb overlap as soon as n is large, so every short 
 body: |-
   *The idea*
 
-  A single stride misses nearly everything. But all strides between $a$ and $b$ together reach everything that is far enough away. So a condition on one late hit can always be met by a small change of the stride.
+  A single stride misses nearly everything. But all strides between $a$ and $b$ together reach everything that is far enough away. So a condition on one late hit can always be met by a small change of the stride. And what holds late for all strides of an interval holds everywhere far away.
 
   *The argument*
 
@@ -16,9 +16,11 @@ body: |-
 
   *Step 2.* Part (a) holds. The points of $(0,\infty)$ that lie in all $G_N$ are those with infinitely many multiples in $U$. By Step 1 each set $(0,\infty)\setminus G_N$ is closed in $(0,\infty)$ and contains no interval. So the others form a meagre set. The sets $G_N\cup(-\infty,0)$ are open and dense in $\mathbb R$. By [[top.most.baire]] (a), used in $\mathbb R$ with the open set $(a,b)$, some point of $(a,b)$ lies in all of them.
 
-  *Step 3.* Part (b) holds. If $f(t)$ does not tend to $0$, there is $\varepsilon>0$ such that the open set $U$ of all $t$ with $|f(t)|>\varepsilon$ is not bounded. By (a) there is $x$ with $|f(nx)|>\varepsilon$ for infinitely many $n$, against the hypothesis. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $\varepsilon>0$. For $N\ge1$ let $F_N$ be the set of all $x\in[1,2]$ with $|f(nx)|\le\varepsilon$ for all $n\ge N$. It is closed, because $f$ is continuous. For each $x\in[1,2]$ the sequence $f(nx)$ tends to $0$, so the sets $F_N$ cover $[1,2]$, which is a complete space. By [[top.most.baire]] (b) some $F_N$ contains an interval $(c,d)$ with $1\le c<d\le2$. By Step 1, with $c,d$ in the place of $a,b$, there is $M\ge N$ such that the intervals $(nc,nd)$ with $n\ge M$ cover $(Mc,\infty)$. So each $t>Mc$ is $nx$ for some $n\ge N$ and $x\in F_N$, and $|f(t)|\le\varepsilon$. $\blacksquare$
 
   *Remarks*
+
+  Part (b) also follows from (a). If $f(t)$ does not tend to $0$, there is $\varepsilon>0$ for which the open set of all $t$ with $|f(t)|>\varepsilon$ is not bounded, and by (a) one stride hits it infinitely often.
 
   In (b) the function must be continuous. Let $f$ be $1$ at the roots of the prime numbers and $0$ elsewhere. If $nx=\sqrt p$ and $mx=\sqrt q$ for different primes $p,q$, then $\sqrt{p/q}$ is rational, which is false. So for each $x$ at most one multiple has the value $1$, and $f(t)$ does not tend to $0$.
 source:
@@ -51,4 +53,4 @@ steps:
   output: Part (b) holds.
   title: Functions that fade along each stride
   after:
-  - s2
+  - s1

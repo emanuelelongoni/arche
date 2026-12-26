@@ -8,7 +8,7 @@ gist: Replace each jump by a ramp, and use that the rational numbers and their c
 body: |-
   *The answer*
 
-  (a) and (c) hold. In (b) one can take $h_k(x)=\sum_{n=1}^k2^{-n}\min\bigl(1,\max(0,k(x-r_n))\bigr)$.
+  (a), (c) and (d) hold. In (b) one can take $h_k(x)=\sum_{n=1}^k2^{-n}\min\bigl(1,\max(0,k(x-r_n))\bigr)$.
 
   *The argument*
 
@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* The functions $h_k$ in the answer converge to $f$ at each point. Each $h_k$ is continuous. For fixed $x$ and $n$ the number $\min(1,\max(0,k(x-r_n)))$ is $0$ for all $k$ if $x\le r_n$, and it is $1$ for all large $k$ if $x>r_n$. Let $N\ge1$. For large $k$ the first $N$ terms of $h_k(x)$ are those of $f(x)$, and all others have together at most the sum $2^{-N}$ in both. So $|h_k(x)-f(x)|\le2^{-N}$.
 
-  *Step 3.* Part (c) holds. For $k\ge1$ let $G_k$ be the union of all open intervals $V$ such that $|g(y)-g(z)|<\frac1k$ for all $y,z\in V$. This set is open. If $g$ is continuous at $x$, then $x$ lies in all $G_k$. Conversely, if $x\in G_k$, then $|g(y)-g(x)|<\frac1k$ for all $y$ near $x$. So the points of continuity are the intersection of the $G_k$. Suppose that this intersection is $\mathbb Q$. Then each $G_k$ contains $\mathbb Q$, so it is dense. For each rational $q$ the set $\mathbb R\setminus\{q\}$ is open and dense too. By [[top.most.baire]] (a) these countably many sets have a common point. It is rational and different from every rational number, a contradiction. $\blacksquare$
+  *Step 3.* Part (c) holds. For $k\ge1$ let $G_k$ be the union of all open intervals $V$ such that $|g(y)-g(z)|<\frac1k$ for all $y,z\in V$. This set is open. If $g$ is continuous at $x$, then $x$ lies in all $G_k$. Conversely, if $x\in G_k$, then $|g(y)-g(x)|<\frac1k$ for all $y$ near $x$. So the points of continuity are the intersection of the $G_k$. Suppose that this intersection is $\mathbb Q$. Then each $G_k$ contains $\mathbb Q$, so it is dense. For each rational $q$ the set $\mathbb R\setminus\{q\}$ is open and dense too. By [[top.most.baire]] (a) these countably many sets have a common point. It is rational and different from every rational number, a contradiction.
+
+  *Step 4.* Part (d) holds. By [[top.most.pointwise-limit]] the function $u$ is continuous at some point $c$ of the given interval, and we may take $c$ inside it. Near $c$ the values of $u$ differ from $u(c)$ by less than $1$. They are whole numbers, so they are equal to $u(c)$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -26,6 +28,9 @@ requires:
 - atom: top.most.baire
   capability: apply
   reason: Countably many dense open sets have a common point.
+- atom: top.most.pointwise-limit
+  capability: apply
+  reason: A limit of continuous functions is continuous at some point of each interval.
 parts:
 - id: answer
   title: The answer
@@ -41,3 +46,6 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Where a function is continuous
+- id: s4
+  output: Part (d) holds.
+  title: Limits that are whole numbers

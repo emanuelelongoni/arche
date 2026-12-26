@@ -136,7 +136,7 @@ theorem baseCase (F : Type*) [Field F] : elems (Fin 1) F = ∅ ∧ allT (Fin 1) 
   · rintro _ ⟨u,f,hu,hf,h,_⟩
     have nz : u 0 ≠ 0 := fun e => hu (funext fun i => by fin_cases i; exact e)
     apply hf
-    ext v
+    apply LinearMap.ext; intro v
     have eq : (v 0 / u 0) • u = v := by
       funext i; fin_cases i; exact div_mul_cancel₀ _ nz
     calc

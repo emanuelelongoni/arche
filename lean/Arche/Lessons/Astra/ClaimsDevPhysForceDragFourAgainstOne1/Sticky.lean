@@ -43,7 +43,6 @@ theorem certificate {m g b : ℝ} (hm : 0 < m) (hg : 0 < g) (hb : 0 < b) :
       unfold speed
       simp only [Pi.neg_apply]
       field_simp
-      <;> ring
   refine ⟨by unfold W; positivity, by unfold W τ; field_simp, by simp [speed],
     by simp [way], sol, ?_, ?_⟩
   · have h : Tendsto (fun t : ℝ => exp (-t / τ m b)) atTop (𝓝 0) :=

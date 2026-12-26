@@ -125,7 +125,7 @@ So each finite group of rotations stands beside a net of the list. The rotations
 ## Matrices
 @ Is that a coincidence?
 
-[[#kay]]A rotation of the sphere can be written as a matrix with two rows and two columns of complex numbers, which preserves lengths and has the determinant $1$. It can be done in two ways, $M$ and $-M$. {T0: The product of two such matrices belongs to the product of the rotations, and every matrix of this kind belongs to a rotation.} So the matrices that belong to a group of $N$ rotations are a group $G$ of $2N$ matrices. *Press a knot.*
+[[#kay]]{T0: A rotation of the sphere can be written as a matrix with two rows and two columns of complex numbers, which preserves lengths and has the determinant $1$. It can be done in two ways, $M$ and $-M$. The product of two such matrices belongs to the product of the rotations, and every matrix of this kind belongs to a rotation.} So the matrices that belong to a group of $N$ rotations are a group $G$ of $2N$ matrices. *Press a knot.*
 
 [[gtetra|Tetrahedron]] [[gcube|Cube]] [[gicosa|Dodecahedron]]
 

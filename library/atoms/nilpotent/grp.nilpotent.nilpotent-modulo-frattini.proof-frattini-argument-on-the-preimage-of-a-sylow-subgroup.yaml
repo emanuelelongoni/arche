@@ -2,13 +2,13 @@ id: grp.nilpotent.nilpotent-modulo-frattini.proof-frattini-argument-on-the-preim
 kind: proof
 cluster: nilpotent
 status: draft
-body: Put $F=\Phi(G)$ and take a Sylow $p$-subgroup $P$ of $N$. By [[grp.sylow.sylow-of-quotient]], $PF/F$
-  is a Sylow $p$-subgroup of $N/F$. Since $N/F$ is nilpotent, this subgroup is unique and hence characteristic
-  in $N/F$. It is normal in $G/F$, since $N/F$ is normal there. Its preimage $PF$ is therefore normal
-  in $G$. The subgroup $P$ is Sylow in $PF$ because it already has full $p$-power order in $N$. By [[grp.sylow.frattini-argument]],
-  $G=(PF)N_G(P) = F N_G(P)$, using $PF=FP$ and $P\le N_G(P)$. By [[grp.nilpotent.frattini-supplement]],
-  $N_G(P)=G$. Thus each Sylow subgroup of $N$ is normal, proving nilpotency. Apply this to $N=G$ for one
-  direction of the last assertion. The converse follows because quotients of nilpotent groups are nilpotent.
+body: Put $F=\Phi(G)$ and take a Sylow $p$-subgroup $P$ of $N$. By [[grp.sylow.sylow-of-quotient]], $PF/F$ is a
+  Sylow $p$-subgroup of $N/F$. Since $N/F$ is nilpotent, this subgroup is unique and hence characteristic in $N/F$.
+  It is normal in $G/F$, since $N/F$ is normal there. Its preimage $PF$ is therefore normal in $G$. The subgroup
+  $P$ is Sylow in $PF$ because it already has full $p$-power order in $N$. By [[grp.sylow.frattini-argument]], $G=(PF)N_G(P)
+  = F N_G(P)$, using $PF=FP$ and $P\le N_G(P)$. By [[grp.nilpotent.frattini-supplement]], $N_G(P)=G$. Thus each
+  Sylow subgroup of $N$ is normal, proving nilpotency. Apply this to $N=G$ for one direction of the last assertion.
+  The converse follows because quotients of nilpotent groups are nilpotent.
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references:
@@ -27,12 +27,11 @@ requires:
   reason: The image of a Sylow subgroup of N is Sylow in its quotient by the Frattini subgroup.
 - atom: grp.nilpotent.finite-characterisation
   capability: apply
-  reason: Nilpotence of the quotient gives a unique Sylow subgroup, and normality of all original Sylow
-    subgroups proves nilpotence.
+  reason: Nilpotence of the quotient gives a unique Sylow subgroup, and normality of all original Sylow subgroups
+    proves nilpotence.
 - atom: grp.homs.characteristic-in-normal
   capability: apply
-  reason: The unique Sylow subgroup of the normal quotient is characteristic there and normal in the ambient
-    quotient.
+  reason: The unique Sylow subgroup of the normal quotient is characteristic there and normal in the ambient quotient.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Taking its preimage produces the normal subgroup PF.
@@ -45,3 +44,11 @@ requires:
 - atom: grp.nilpotent.closure-properties
   capability: apply
   reason: Taking a quotient preserves nilpotence.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/NilpotentModuloFrattini.lean
+  declaration: Arche.Lessons.Nilpotent.NilpotentModuloFrattini.frattini_argument_on_the_preimage
+  scope: 'The whole statement for finite G: a normal subgroup N containing the Frattini subgroup F is nilpotent
+    if N/F, taken as the image of N in G/F, is nilpotent; and G is nilpotent if and only if G/F is. The steps are
+    those of the prose: PF is normal in G as the preimage of a characteristic subgroup of N/F, P is Sylow in PF,
+    and the Frattini argument with the absence of a proper supplement of F (both from Mathlib) makes P normal. The
+    characterisation of finite nilpotent groups by normal Sylow subgroups is Archē''s own certificate.'

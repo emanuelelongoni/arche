@@ -1,0 +1,16 @@
+id: nt.remainders.false-every-clock
+kind: refuted-claim
+cluster: nt-remainders
+status: draft
+title: Does a root modulo every number give an integer root?
+gist: It is claimed that a polynomial with a root modulo every positive integer has a root among the integers.
+body: Let $f$ be a polynomial in one variable with integer coefficients. If for every $m\ge1$ there is an integer
+  $x$ with $f(x)\equiv0\pmod m$, then there is an integer $x$ with $f(x)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.remainders.one-modulus
+  capability: compare
+  reason: For linear equations the corresponding claim is true.

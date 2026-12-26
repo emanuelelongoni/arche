@@ -33,11 +33,16 @@ annotations:
 requires:
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
-  reason: A maximal subgroup is normal of index p and nontrivial because the group has order at least
-    p squared.
+  reason: A maximal subgroup is normal of index p and nontrivial because the group has order at least p squared.
 - atom: grp.pgroups.normal-meets-centre
   capability: apply
   reason: The maximal subgroup meets the centre nontrivially and contains a central element of order p.
 - atom: grp.pgroups.central-shear-automorphisms
   capability: apply
   reason: The quotient map and chosen central element give a nonidentity shear of order p.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutomorphismOfOrderP.lean
+  declaration: Arche.Lessons.PGroups.AutomorphismOfOrderP.shear_along_a_maximal_subgroup
+  scope: For every prime p, every finite p-group of order at least p^2 has an automorphism of order p. As in the
+    prose, it is the shear along a maximal subgroup by a central element of order p in that subgroup; that the shear
+    is an automorphism of order p is taken from the certified theorem on central shears.

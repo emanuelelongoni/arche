@@ -1,0 +1,36 @@
+id: ring.climb.surjective.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: The kernels of the powers
+gist: The kernels of the powers of the map climb, and where two of them agree the kernel of the map itself must
+  be zero.
+body: |-
+  *The argument*
+
+  *Step 1.* There is an $n\ge1$ with $\ker f^n=\ker f^{n+1}$. The submodules $\ker f\subseteq\ker f^2\subseteq\cdots$ form a climb, and it stops.
+
+  *Step 2.* If $f(x)=0$, then $x=0$. As $f$ is surjective, so is $f^n$, and $x=f^n(y)$ for some $y\in M$. Then $f^{n+1}(y)=f(x)=0$. So $y\in\ker f^{n+1}=\ker f^n$ and $x=f^n(y)=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.climb.surjective
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an $n\ge1$ with $\ker f^n=\ker f^{n+1}$.
+  title: Two kernels agree
+- id: s2
+  output: If $f(x)=0$, then $x=0$.
+  title: The kernel is zero
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/Surjective.lean
+  declaration: Arche.Lessons.Next.N9Climb.Surjective.surjective
+  scope: The full statement for a left module over any ring with 1, not necessarily commutative. The hypothesis
+    is that every ascending sequence of submodules becomes constant; it is applied to the kernels of the powers
+    of the map, as in the prose.

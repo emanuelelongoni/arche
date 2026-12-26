@@ -88,10 +88,9 @@ annotations:
     [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
     [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
   packaging:
-  - 'Strong induction on $|G|$, with the same case split as the Schur–Zassenhaus proof; in the hard cases a second split,
-    on whether the normaliser of a Sylow subgroup is all of $G$. The induction hypothesis is applied to
-    groups that are neither quotients of $G$ by $M$ nor preimages of subgroups of $G/M$: to $N_G(Q)$ and
-    to $G/Q$.'
+  - 'Strong induction on $|G|$, with the same case split as the Schur–Zassenhaus proof; in the hard cases a second
+    split, on whether the normaliser of a Sylow subgroup is all of $G$. The induction hypothesis is applied to groups
+    that are neither quotients of $G$ by $M$ nor preimages of subgroups of $G/M$: to $N_G(Q)$ and to $G/Q$.'
 requires:
 - atom: grp.solvable.p-complement
   capability: apply
@@ -104,8 +103,8 @@ requires:
   reason: Retain solvability in each smaller group to which the induction is applied.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: Form products with the normal p-subgroup and with the chosen preimage of a minimal normal subgroup
-    of the quotient.
+  reason: Form products with the normal p-subgroup and with the chosen preimage of a minimal normal subgroup of
+    the quotient.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Show the Sylow subgroup fills the preimage together with the normal p-subgroup, and compute the orders
@@ -122,3 +121,12 @@ requires:
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: Align the Sylow traces before invoking induction in a normaliser or quotient.
+lean:
+  path: lean/Arche/Lessons/Solvable/HallInduction.lean
+  declaration: Arche.Lessons.Solvable.HallInduction.hall_by_frattini
+  scope: Existence and conjugacy of Hall subgroups, for every finite solvable group and every set of primes. The
+    induction and the cases 1, 2a and 2c are lemmas shared with the Schur-Zassenhaus proof; the hard case is done
+    as in the text, with the layer A above M, a Sylow q-subgroup, G = M N(Q), and induction in the normaliser or
+    in the quotient. The Frattini argument and Sylow's theorems come from Mathlib, that H meets A in a Sylow subgroup
+    is seen from the order and the index instead of the exact order, and the closing comparison of the two proofs
+    is not formalised.

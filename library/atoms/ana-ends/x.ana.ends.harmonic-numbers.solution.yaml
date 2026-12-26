@@ -1,0 +1,42 @@
+id: x.ana.ends.harmonic-numbers.solution
+kind: solution
+cluster: ana-ends
+status: draft
+title: Harmonic numbers
+gist: The recursion for the coefficients adds one reciprocal at each step.
+body: |-
+  *The answer*
+
+  $d_n=-2H_n\dfrac{(-1)^n}{(n!)^2}$. So $u(x)=B(x)\ln x+2x-\frac34x^2+\cdots$
+
+  *The argument*
+
+  *Step 1.* The condition for $d_n$ is $n^2d_n+d_{n-1}=-2n\frac{(-1)^n}{(n!)^2}$ for $n\ge1$, with $d_0=0$. For $y=B\ln x$ we have $xy'=xB'\ln x+B$ and $(xy')'=(xB')'\ln x+2B'$. As $(xB')'=-B$, we get $(xy')'+y=2B'$. For $\sum d_nx^n$ the coefficient of $x^{n-1}$ in $(xu')'+u$ is $n^2d_n+d_{n-1}$, and the coefficient of $x^{n-1}$ in $2B'$ is $2n\frac{(-1)^n}{(n!)^2}$. The sum of both has to be $0$.
+
+  *Step 2.* The formula holds. Let $d_n=\frac{(-1)^n}{(n!)^2}t_n$ with $t_0=0$. As $n^2\frac{(-1)^n}{(n!)^2}=-\frac{(-1)^{n-1}}{((n-1)!)^2}$, the condition becomes $t_n-t_{n-1}=-\frac2n$. So $t_n=-2H_n$. The series converges for all $x$, since $H_n\le n$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+solves: x.ana.ends.harmonic-numbers
+requires:
+- atom: x.ana.ends.harmonic-numbers
+  capability: read
+  reason: Know the question.
+- atom: ana.ends.power-series
+  capability: read
+  reason: Know the form of the second solution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The condition for $d_n$ is $n^2d_n+d_{n-1}=-2n\frac{(-1)^n}{(n!)^2}$ for $n\ge1$, with $d_0=0$.
+  title: The recursion
+- id: s2
+  output: The formula holds.
+  title: Solve it
+  after:
+  - s1

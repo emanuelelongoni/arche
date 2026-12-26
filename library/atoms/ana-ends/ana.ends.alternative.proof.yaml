@@ -1,0 +1,53 @@
+id: ana.ends.alternative.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: Start well and see how one arrives
+gist: Begin at the left end with a solution of the full equation. The identity tells whether it arrives at the right end
+  as it should.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.ends.one-end]] the solutions of $Lu=0$ that satisfy the condition at $a$ form a space of dimension $1$, and $y$ is one of them.
+
+  *Step 2.* If there is an admissible $u$ with $Lu=f$, the integral is $0$. By [[ana.ends.identity]] (b) $\int fy=\int y\,Lu=\int u\,Ly=0$.
+
+  *Step 3.* If the integral is $0$, there is a solution. Let $u$ be the function with $Lu=f$ and $u(a)=u'(a)=0$, from [[ana.ends.one-end]]. It satisfies the condition at $a$. By [[ana.ends.identity]] (a)
+  $$0=\int_a^bfy\,dx=\int_a^b(y\,Lu-u\,Ly)\,dx=p(b)\bigl(u(b)y'(b)-u'(b)y(b)\bigr).$$
+  So $(u(b),u'(b))$ is a multiple of $(y(b),y'(b))$, for this vector is not $0$ by [[ana.ends.one-end]]. As $y$ satisfies the condition at $b$, so does $u$. By (a) the other solutions are the functions $u+ty$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.alternative
+requires:
+- atom: ana.ends.alternative
+  capability: read
+  reason: Know the claim.
+- atom: ana.ends.one-end
+  capability: apply
+  reason: Solve from one end.
+- atom: ana.ends.identity
+  capability: apply
+  reason: Compare the solution with the shape that stands by itself.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One free shape
+- id: s2
+  output: If there is an admissible $u$ with $Lu=f$, the integral is $0$.
+  title: The condition is necessary
+- id: s3
+  output: If the integral is $0$, there is a solution.
+  title: The condition is enough
+  after:
+  - s1
+hypotheses:
+- hypothesis: There is an admissible $y\ne0$ with $Ly=0$
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -63,8 +63,7 @@ techniques:
 requires:
 - atom: grp.foundations.lattice-of-z
   capability: apply
-  reason: Use Bézout’s identity successively to express one as a linear combination of the complementary
-    factors.
+  reason: Use Bézout’s identity successively to express one as a linear combination of the complementary factors.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Compute the order of each chosen power from the exponent dividing the original order.
@@ -73,8 +72,7 @@ requires:
   reason: Ensure that two exponents naming the same source element give the same tuple.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Add exponents to check the homomorphism and use the linear combination to recover the original
-    element.
+  reason: Add exponents to check the homomorphism and use the linear combination to recover the original element.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Use the computed trivial kernel to make the auxiliary homomorphism injective.
@@ -83,8 +81,13 @@ requires:
   reason: Upgrade injection to bijection since each group has d elements.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: Conclude that the cyclic group is the internal product of the subgroups from the multiplication
-    isomorphism.
+  reason: Conclude that the cyclic group is the internal product of the subgroups from the multiplication isomorphism.
 - atom: grp.foundations.cyclic-classification
   capability: apply
   reason: Identify each cyclic group by its order.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsCrt1/Split.lean
+  declaration: Arche.Lessons.Astra.ProductsCrt1.Split.splitting
+  scope: Any group and nonempty finite index type with decidable equality. Complementary powers and orders, product
+    decompositions, multiplication equivalence with Bézout inverse and trivial kernel, and cyclic residue models.
+    Uses the Bézout route from Products.ChineseRemainder.

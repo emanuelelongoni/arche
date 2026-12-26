@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the twist congruence: conjugate again and again.**
 
-  *Idea.* Conjugation by $b$ is a homomorphism, so it raises the exponent of any power of $a$ to the power $t$; doing it $n$ times raises it to the power $t^n$, and doing it $n$ times is doing nothing when $b^n = e$.
+  *Idea.* Conjugation by $b$ is a homomorphism, so it sends $a^i$ to $a^{it}$: it multiplies the exponent of any power of $a$ by $t$. Doing it $n$ times multiplies the exponent by $t^n$, and doing it $n$ times is doing nothing when $b^n = e$.
 
   Write $c_b(x) = b x b^{-1}$. It is a homomorphism from $G$ to $G$, because $c_b(x) c_b(y) = b x b^{-1} b y b^{-1} = b xy b^{-1} = c_b(xy)$. A homomorphism sends $x^i$ to $c_b(x)^i$ for every integer $i$, negative ones included, since it sends inverses to inverses.
 
@@ -48,8 +48,7 @@ references:
 - grp.foundations.order-of-power
 annotations:
   uses_note:
-  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
-    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Part 1 by induction on $k$; parts 2 to 4 direct.
 requires:
@@ -67,5 +66,10 @@ requires:
   reason: Identify a generator for the units of the prime field and count the p-th roots as powers of it.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Rule out any nonidentity solution when the two orders are coprime and show the specified solutions
-    include every subgroup of order p.
+  reason: Rule out any nonidentity solution when the two orders are coprime and show the specified solutions include
+    every subgroup of order p.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders2pPqAndPSquared1/Repeat.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders2pPqAndPSquared1.Repeat.certificate
+  scope: All four parts by iterated conjugation, conjugate order and counting powers of a generator of the units,
+    including uniqueness and generation of the subgroup.

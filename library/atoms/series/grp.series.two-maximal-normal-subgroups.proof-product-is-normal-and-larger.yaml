@@ -54,8 +54,8 @@ requires:
   reason: Form the normal product and normal intersection of the two maximal normal subgroups.
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
-  reason: Force the strictly larger normal product to be all of G and translate simplicity of each quotient
-    into maximal normality of the intersection.
+  reason: Force the strictly larger normal product to be all of G and translate simplicity of each quotient into
+    maximal normality of the intersection.
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: Identify the quotient by either maximal normal subgroup with the opposite subgroup modulo the intersection.
@@ -65,3 +65,8 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the quotient by the intersection with the full product once all pairs are in the image.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesJordanHolder1/Diamond.lean
+  declaration: Arche.Lessons.Astra.SeriesJordanHolder1.Diamond.productIsNormalAndLarger
+  scope: Maximality forces the normal product to be G. Second isomorphism gives the sides and simplicity. An explicit
+    lift gives the product isomorphism.

@@ -36,8 +36,7 @@ references:
 - grp.nilpotent.stability-group
 annotations:
   uses_note:
-  - '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
-    [[grp.actions.cauchy]].'
+  - '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
   packaging:
   - Reduction to an element of prime order; induction from the bottom of the chain upwards; contradiction.
 requires:
@@ -53,5 +52,9 @@ requires:
     in it.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The coset sizes and each element order have prime divisors among those of the corresponding
-    ambient group.
+  reason: The coset sizes and each element order have prime divisors among those of the corresponding ambient group.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentStabilityGroups1/Coprime.lean
+  declaration: Arche.Lessons.Astra.NilpotentStabilityGroups1.Coprime.fixedPointsInEachCoset
+  scope: Finite groups, no normality. Prime support for the stability group and its elements and the coprime consequence
+    via fixed points on individual cosets.

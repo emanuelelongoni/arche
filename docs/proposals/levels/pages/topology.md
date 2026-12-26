@@ -220,7 +220,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Leads to* [If I undo as well as possible, and then undo this as well as possible, am I back?](categories.md#adjoint-order): A function carries topologies forward and back. The topology carried back from $\sigma$ lies in $\tau$ exactly if $\sigma$ lies in the one carried forward from $\tau$. Such a pair is an adjunction between ordered sets, and its two sides are not alike.
    - *Leads to* [What does it mean for a family of maps to vary continuously?](#function-spaces): A set of maps gets its topology from the wish that families of maps can be tested.
    - *Leads to* [When is there a smallest closed set around every set?](algebra.md#two-orders): The operation that generates a topology from a family of sets is a closure, as generating a subgroup is. The topologies are the families that it does not change.
-   - *Leads to* [Which lattices have a dimension?](algebra.md#lattices): The topologies on a set form a lattice, and so do the subspaces of a vector space. In dimension $n$ every maximal chain of subspaces has $n$ steps. For topologies this fails: on three points some maximal chains have $4$ steps and others $5$.
+   - *Leads to* [When can one count what a lattice is made of?](algebra.md#lattices): The topologies on a set form a lattice, and so do the subspaces of a vector space. In dimension $n$ every maximal chain of subspaces has $n$ steps. For topologies this fails: on three points some maximal chains have $4$ steps and others $5$.
    - *For the writer:* The page has the form of a table with two columns, maps in and maps out, coarsest and finest. The proofs stand side by side, and the steps on uniqueness mirror each other. But the two are not dual in every respect. The final topology is given directly and the initial one has to be generated, because the final topology is an intersection of topologies, one for each map, and the initial one has to contain a union of topologies, which need not be a topology. Say this. It is the place to name duality. The older statements [[top.choice.map-in]] and [[top.choice.map-out]] are the cases of two maps. The page does not have to show them.
 6. **How do gluing and matching work with spaces?** **Exists:** `dev.top.limits.pushout.factor.two-climbers`. 4 atoms.
    - *Answer:* Two spaces are glued along a third by a disjoint union followed by a quotient. Two maps into one space are matched by a product followed by a part. So all four constructions are used, and each of the two results has the property one expects, that maps which agree where they must are one map.
@@ -1204,11 +1204,11 @@ Algebra from pieces.
 
 1. **Why has a boundary no boundary?** 6 atoms.
 2. **How are holes computed from two halves?** 4 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology)
 3. **What follows from the bare fact that a sphere cannot be shrunk to a point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How often does a map cover a sphere?](#degree)
 4. **Why does the count not depend on the triangles?** 4 atoms.
-   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
 
 <a id="euler"></a>
 
@@ -1409,7 +1409,7 @@ Three subjects of a master's course that begin with homology.
 ### Which holes in a cloud of points are real?
 
 1. **What does it mean that a hole lasts?** 2 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
+   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
    - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
    - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
 

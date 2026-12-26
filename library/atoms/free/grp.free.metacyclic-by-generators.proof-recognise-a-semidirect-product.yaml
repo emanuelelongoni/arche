@@ -40,8 +40,8 @@ references:
 - grp.products.semidirect-product
 annotations:
   uses_note:
-  - '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
-    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+  - '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]], [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]]
+    (Steps 1, 2 and 4).'
   packaging:
   - 'Direct: an instance of a general construction.'
 requires:
@@ -56,5 +56,10 @@ requires:
   reason: Give the constructed semidirect product its group structure and order.
 - atom: grp.products.semidirect-structure
   capability: apply
-  reason: Use the standard embeddings and pair factorisation for the generators, their orders and the
-    conjugation relation.
+  reason: Use the standard embeddings and pair factorisation for the generators, their orders and the conjugation
+    relation.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeWordsAndRelations1/Models.lean
+  declaration: Arche.Lessons.Astra.FreeWordsAndRelations1.Models.semi
+  scope: The existence statement, using a unit acting on a cyclic group in a semidirect product. Includes exact
+    orders, generation, unique coordinates and both multiplication formulas.

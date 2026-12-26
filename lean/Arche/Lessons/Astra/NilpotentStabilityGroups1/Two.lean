@@ -130,9 +130,11 @@ def restore (d : Cr N) : A N :=
      invFun := fun g => (d.val (π N g)).val⁻¹ * g
      left_inv := by
        intro g
+       dsimp only
        rw [map_mul, proj, one_mul, inv_mul_cancel_left]
      right_inv := by
        intro g
+       dsimp only
        rw [map_mul, map_inv, proj, inv_one, one_mul, mul_inv_cancel_left]
      map_mul' := by
        intro g h
@@ -169,7 +171,7 @@ theorem eqN (h : N ≤ center G) : Z N = N := by
   refine inf_eq_left.mpr ?_
   exact fun x hx y _ => Subgroup.mem_center_iff.mp (h hx) y
 
-def commN (h : N ≤ center G) : CommGroup N where
+@[instance_reducible] def commN (h : N ≤ center G) : CommGroup N where
   mul_comm x y := Subtype.ext (Subgroup.mem_center_iff.mp (h y.property) x)
 
 theorem trivial_action (h : N ≤ center G) (x : G ⧸ N) (z : Z N) :
@@ -183,9 +185,9 @@ theorem ordinary (h : N ≤ center G) (d : G ⧸ N → Z N) :
   simp only [Crossed, trivial_action N h]
 
 def homIso (h : N ≤ center G) :
-    letI := commN N h
+    letI : CommGroup N := commN N h
     Cr N ≃* (G ⧸ N →* N) := by
-  letI := commN N h
+  letI : CommGroup N := commN N h
   let e : Z N ≃* N := MulEquiv.subgroupCongr (eqN N h)
   exact {
     toFun := fun d => e.toMonoidHom.comp
@@ -197,3 +199,6 @@ def homIso (h : N ≤ center G) :
     left_inv := fun d => Subtype.ext (funext fun x => e.symm_apply_apply (d.val x))
     right_inv := fun f => MonoidHom.ext (fun x => e.apply_symm_apply (f x))
     map_mul' := fun d d' => MonoidHom.ext (fun x => e.map_mul (d.val x) (d'.val x)) }
+#check MulEquiv.subgroupCongr
+#check MulEquiv.isMulCommutative
+#check MonoidHom.instMul

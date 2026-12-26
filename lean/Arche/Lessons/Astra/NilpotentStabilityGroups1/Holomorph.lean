@@ -70,7 +70,7 @@ theorem bound (h : ∀ i, (C.term i).Normal) :
   have hx : (inl x : Γ C) ∈ T C 0 := ⟨x,by rw [C.start]; trivial,rfl⟩
   have hd : (inr a : Γ C) ∈ D C (n-1) := ⟨a,ha,rfl⟩
   have m := depth C h 0 (n-1) (commutator_mem_commutator hx hd)
-  rw [displacement,T,C.stop _ (by omega),map_bot,mem_bot,← map_one
+  rw [displacement,T,C.stop _ (by omega),Subgroup.map_bot,mem_bot,← map_one
     (inl : G →* Γ C),inl_inj,mul_inv_eq_one] at m
   exact m.symm
 

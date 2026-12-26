@@ -108,7 +108,7 @@ theorem tally (hc : Q.Connected) (hp : ∀ x : I → ℤ, x ≠ 0 → 0 < form Q
   have mem (b x) : x ∈ F b ↔ Red Q b x := by simp [F]
   have size (b) : (F b).card = count Q b := by
     unfold F
-    rw [← Set.ncard_eq_toFinset_card]; rfl
+    rw [← Set.ncard_eq_toFinset_card _ _]; rfl
   have one : unit i ∈ F c := (mem _ _).mpr ⟨⟨form_single hp i,by
     intro j; simp [unit,Pi.single_apply]; split <;> simp⟩,by rw [single]; exact h.1⟩
   have si : s Q i (unit i) = -unit i := by

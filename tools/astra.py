@@ -9,7 +9,8 @@
 
 Batches in Codex take their work from here through tools/astra_work.py.
 
-A unit is one reading, one treatise, one page of a subject, one inquiry or its design, one page of an atom, one file of drills, one family of drills, or one atom, with
+A unit is one reading, one treatise, one page of a subject, one arc, one atlas, one inquiry or its design, one
+page of an atom, one file of drills, one family of drills, one story of the day on the site, or one atom, with
 everything that belongs to it. `<kind>:<id>` names it: `reading:dev.grp.cosets.product-formula.size`,
 `page:grp.cosets.coset`, `drills:practise`, `family:squeeze`, `atom:grp.cosets.coset`.
 
@@ -26,6 +27,7 @@ import functools
 import hashlib
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -53,12 +55,12 @@ RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "treatise": "library/treatises", "subject": "library/subjects",
-         "inquiry": "library/inquiries",
-         "design": "docs/proposals/levels/designs", "page": "library/pages", "drills": "library/drills",
-         "family": "library/drills/families"}
-ORDER = ["reading", "treatise", "subject", "page", "inquiry", "design", "drills", "family", "atom"]
-ENDS = {"reading": "md", "treatise": "md", "subject": "md", "page": "md"}  # the others are YAML
-UNIT = re.compile(r"(reading|treatise|subject|inquiry|design|page|drills|family|atom):([A-Za-z0-9_][\w.-]*)")
+         "arc": "library/arcs", "atlas": "library/atlas", "inquiry": "library/inquiries",
+         "design": "docs/proposals/levels/designs", "page": "library/pages", "guide": "library/guides", "drills": "library/drills",
+         "family": "library/drills/families", "story": "web/components/days/stories"}
+ORDER = ["reading", "treatise", "subject", "arc", "atlas", "page", "guide", "inquiry", "design", "drills", "family", "story", "atom"]
+ENDS = {"reading": "md", "treatise": "md", "subject": "md", "arc": "md", "atlas": "md", "page": "md", "guide": "md", "story": "tsx"}  # the others are YAML
+UNIT = re.compile(r"(reading|treatise|subject|arc|atlas|inquiry|design|page|guide|drills|family|story|atom):([A-Za-z0-9_][\w.-]*)")
 
 
 # ---- the text, from git ----
@@ -70,7 +72,7 @@ class Tree:
         self.sha = git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
         self.files = {}
         for line in git("ls-tree", "-r", "-z", self.sha, "--", "library", "lean/Arche",
-                        KINDS["design"]).split("\0"):
+                        KINDS["design"], "web/components/days", "web/lib/days").split("\0"):
             if line:
                 meta, path = line.split("\t", 1)
                 mode, _, blob = meta.split()
@@ -108,7 +110,7 @@ class Tree:
             own = self.beside.get(name, [])
         elif kind == "treatise":
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
-        elif kind == "page":
+        elif kind in ("page", "guide"):
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:
             own = [p for p in (f"{base}.{ENDS.get(kind, 'yaml')}",) if p in self.files]
@@ -134,7 +136,19 @@ class Tree:
         atoms = {self.atoms[w] for w in words if w in self.atoms}
         atoms |= {self.atoms[f"{w}.solution"] for w in words if f"{w}.solution" in self.atoms}
         lean = {p for p in re.findall(r"lean/Arche/[\w/]+\.lean", text) if p in self.files}
-        return sorted((atoms | lean) - set(self.parts(unit)))
+        return sorted((atoms | lean | self.imported(unit)) - set(self.parts(unit)))
+
+    def imported(self, unit):
+        """What a story shows and computes with: the files that it imports, and those that they import."""
+        found, todo = set(), self.parts(unit) if unit.startswith("story:") else []
+        while todo:
+            path = todo.pop()
+            for name in re.findall(r"""from ["'](\.[^"']+)["']""", self.read(path)):
+                aim = posixpath.normpath(posixpath.join(posixpath.dirname(path), name))
+                new = {p for p in (aim, f"{aim}.ts", f"{aim}.tsx") if p in self.files} - found
+                found |= new
+                todo += new
+        return found
 
 
 @functools.cache

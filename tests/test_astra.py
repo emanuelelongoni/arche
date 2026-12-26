@@ -164,8 +164,27 @@ def test_a_link_in_the_tree_is_not_followed(repo):
     assert "reading:dev.z" not in astra.Tree("HEAD").units()
 
 
-def test_a_subject_is_one_page_of_prose(repo):
-    head = commit(repo, {"library/subjects/groups.md": "Groups.\n", "library/subjects/README.md": "No unit.\n"})
+def test_a_subject_an_arc_and_an_atlas_are_one_page_of_prose(repo):
+    head = commit(repo, {"library/subjects/groups.md": "Groups.\n", "library/arcs/best.md": "Best.\n", "library/atlas/lists.md": "Lists.\n", "library/subjects/README.md": "No unit.\n"})
     tree = astra.Tree(head)
     assert [u for u in tree.units() if u.startswith("subject:")] == ["subject:groups"]
     assert tree.parts("subject:groups") == ["library/subjects/groups.md"]
+    assert {"arc:best", "atlas:lists"} <= set(tree.units())
+    assert tree.parts("atlas:lists") == ["library/atlas/lists.md"]
+
+
+def test_a_story_of_the_day_comes_with_what_it_computes(repo):
+    stories = "web/components/days/stories"
+    head = commit(repo, {f"{stories}/Wager.tsx": 'import { Target } from "../Target";\n', "web/lib/days/target.ts": "export {};\n",
+                         "web/components/days/Target.tsx": "import { towards } from '../../lib/days/target';\n",
+                         "web/lib/days/other.ts": "export {};\n"})
+    tree = astra.Tree(head)
+    assert "story:Wager" in tree.units() and tree.parts("story:Wager") == [f"{stories}/Wager.tsx"]
+    assert tree.context("story:Wager") == ["web/components/days/Target.tsx", "web/lib/days/target.ts"]
+
+
+def test_a_guide_is_read_with_its_claims(repo):
+    guide = "library/guides/reading-a-proof"
+    tree = astra.Tree(commit(repo, {f"{guide}.md": "Read.\n", f"{guide}.mathematics.yaml": "- id: one\n"}))
+    assert [u for u in tree.units() if u.startswith("guide:")] == ["guide:reading-a-proof"]
+    assert tree.parts("guide:reading-a-proof") == [f"{guide}.md", f"{guide}.mathematics.yaml"]

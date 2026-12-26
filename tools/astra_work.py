@@ -105,7 +105,7 @@ def take(claim):
     claims = board()
     for other in claims:
         if other["comment"] < claim["comment"] and holds(other, claims) and (
-                set(other["units"]) & set(claim["units"]) or other["name"] == claim["name"]):
+                taken([other])[0] & set(claim["units"]) or other["name"] == claim["name"]):
             astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
             return False
     return True
@@ -161,14 +161,15 @@ def target_of(text):
 def open_files(tree, among=None):
     """Files of drills, pages and readings that hold a claim whose certificate is still open."""
     return [p for p in tree.files if (among is None or p in among) and p.endswith(".yaml") and (
-        p.startswith(("library/drills/", "library/pages/")) or p.endswith("/mathematics.yaml"))
+        p.startswith(("library/drills/", "library/pages/", "library/guides/")) or p.endswith("/mathematics.yaml"))
         and re.search(r"^ *status: open$", tree.read(p), re.M)]
 
 
-def uncertified(library, busy):
+def uncertified(library, busy, dealt):
     """(tier, tree, branch, unit, lesson, statement, weight) for each proof without a certificate that nobody has.
 
-    A file of drills or claims with open certificates is one unit, and a piece of its own.
+    A file of drills or claims with open certificates is one unit, and a piece of its own. `dealt` holds, for
+    files that were a piece before, the entries that are done or were left with a reason.
     """
     out, seen = [], set(busy)
     base_branch = astra.AHEAD.removeprefix("origin/") if library.base is not library.main else "main"
@@ -189,7 +190,8 @@ def uncertified(library, busy):
     for place, tree, branch, names, kinds in places:
         for path in open_files(tree, library.changed.get(branch)):
             # what is certified in the base branch, perhaps through a copy of the pull request, is done
-            if f"file:{path}" not in seen and (path not in base.files or path in still_open):
+            if f"file:{path}" not in seen and (path not in base.files or path in still_open) and (
+                    f"file:{path}" not in dealt or fresh_entries(tree, path, dealt[f"file:{path}"])):
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))
         for name in names:
@@ -227,9 +229,34 @@ def fresh_name(stem, claims, folders=()):
     return f"{stem}{n}"
 
 
+def fresh_entries(tree, path, dealt):
+    return [i for i in open_entries(tree.read(path)) if f"{path}#{i}" not in dealt]
+
+
+def answered_for(claim):
+    """The entries that a closed piece certified or left with a reason; None if its branch is gone."""
+    listed = astra.git("show", f"origin/{branch_of(claim['name'])}:{FOLDER}/{claim['name']}/certificates.txt", fails=True)
+    return {line.split("|")[0].strip() for line in listed.splitlines()} | set(claim.get("left", [])) if listed else None
+
+
+def taken(claims):
+    """(units that nobody else gets, {file: entries dealt with} for closed files, where a later entry is new work)."""
+    busy, dealt = set(), {}
+    for c in claims:
+        if not holds(c, claims):
+            continue
+        closed = c["state"] == "done" and c.get("turn") == CLOSED and c["units"][0].startswith("file:")
+        entries = answered_for(c) if closed else None
+        if entries is None:
+            busy |= set(c["units"])
+        else:
+            dealt.setdefault(c["units"][0], set()).update(entries)
+    return busy, dealt
+
+
 def to_certify(library, claims):
-    busy = {u for c in claims if holds(c, claims) for u in c["units"]}
-    todo = uncertified(library, busy)
+    busy, dealt = taken(claims)
+    todo = uncertified(library, busy, dealt)
     if not todo:
         return None
     tier = min(t[0] for t in todo)
@@ -238,11 +265,15 @@ def to_certify(library, claims):
     some = sorted((t for t in todo if t[4] == first[4]), key=lambda t: (-t[6], t[5], t[3]))[:CERTIFY]
     folders = {p.split("/")[4] for p in library.base.files if p.startswith(f"{FOLDER}/") and p.count("/") > 4}
     stem = camel(" ".join(first[4])) if first[0][2] >= 0 else camel("claims " + about(first[3]))
-    return {"name": fresh_name(stem, claims, folders), "kind": "certify",
-            "units": [t[3] for t in some], "start": first[2]}
+    piece = {"name": fresh_name(stem, claims, folders), "kind": "certify",
+             "units": [t[3] for t in some], "start": first[2]}
+    if first[3] in dealt:
+        piece["only"] = fresh_entries(first[1], first[3][5:], dealt[first[3]])
+    return piece
 
 
-def to_review(library, claims, records):
+def to_review(library, claims, records, only=None):
+    """The next text to read; with `only`, the first of these units that Astra has not read, in their order."""
     busy = {u for c in claims if holds(c, claims) for u in c["units"]}
     done = {(r["unit"], r["text"]) for r in records[0]}
     todo = []  # (unit, tree), the most important first
@@ -255,6 +286,8 @@ def to_review(library, claims, records):
     for u, t in todo:
         first.setdefault(u, t)
     todo = {u: t for u, t in first.items() if u not in busy}
+    if only is not None:
+        todo = {u: todo[u] for u in only if u in todo}
     if not todo:
         return None
     unit, tree = next(iter(todo.items()))
@@ -302,6 +335,9 @@ def choose(kind, claims, library, todo, records):
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
     if asked:
         return asked
+    urgent = to_review(library, claims, records, todo.get("first", [])) if kind != "certify" else None
+    if urgent:
+        return urgent
     lately = [c["kind"] for c in claims if c["state"] != "back" and age(c) < WEEK]
     order = [kind] if kind else sorted(["certify", "review"], key=lately.count)
     for k in order:
@@ -460,7 +496,9 @@ def next_piece(kind, wait):
         if "asked" in claim:
             print(f"{claim['asked']['task']}\n")
         elif claim["units"][0].startswith("file:"):
-            print(f"Certify every entry of {claim['units'][0][5:]} with `status: open`.\n"
+            which = f"these entries of {claim['units'][0][5:]}: {', '.join(claim['only'])}" if "only" in claim \
+                else f"every entry of {claim['units'][0][5:]} with `status: open`"
+            print(f"Certify {which}.\n"
                   "First field of each line of the list: <this file>#<id of the entry>.")
         else:
             print("\n".join(u[5:] for u in claim["units"]))
@@ -521,7 +559,7 @@ def finish(claim, path, settled):
     have = {line.split("|")[0].strip() for line in rows if line.strip()}
     asked = [u[5:] for u in claim["units"] if u.startswith("atom:")]
     for path in (u[5:] for u in claim["units"] if u.startswith("file:")):
-        asked += [f"{path}#{i}" for i in open_entries((work() / path).read_text(encoding="utf-8"))]
+        asked += [f"{path}#{i}" for i in claim.get("only") or open_entries((work() / path).read_text(encoding="utf-8"))]
     left = [a for a in asked if a not in have]
     silent = [a for a in left if a.split("#")[-1] not in text]
     if silent:
@@ -560,9 +598,8 @@ def show_board():
             state = "handed back" if followed(c, claims) else c.get("turn", OPUS)
         print(f"{state:15}{c['kind']:9}{c['name']:34}round {c.get('round', 1)}, {len(c['units'])} units, "
               f"{len(c.get('left', []))} left  {c.get('said', c['url'])}")
-    busy = {u for c in claims if holds(c, claims) for u in c["units"]}
     counts = defaultdict(int)
-    for (place, _, kind), *_ in uncertified(library, busy):
+    for (place, _, kind), *_ in uncertified(library, *taken(claims)):
         waits = place < len(library.pulls)
         counts["in pull requests" if waits else "files of claims" if kind < 0 else f"of kind {PROVED[kind]}"] += 1
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))

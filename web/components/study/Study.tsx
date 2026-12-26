@@ -15,7 +15,7 @@ export function Study() {
   useEffect(() => {
     set(null);
     // The page of the day is there to be moved about, not written on.
-    if (path === "/" || /^\/(board|day)(\/|$)/.test(path) || path === "/desk" || path === "/account") return;
+    if (path === "/" || /^\/(board|day)(\/|$)/.test(path) || path === "/desk" || path === "/account" || /^\/(offline|privacy|reports)$/.test(path)) return;
     let leave = () => {};
     // After the page has been put in place, and its title with it.
     const wait = setTimeout(() => {

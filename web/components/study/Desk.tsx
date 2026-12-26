@@ -141,6 +141,9 @@ export function Desk({ children }: { children?: ReactNode }) {
       )}
       {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and reading you keep, will be here.</p>}
       <Copy papers={papers} />
+      <p className="quiet">
+        Pages you have opened stay on this device: <Link href="/offline">what can be read without a connection</Link>.
+      </p>
     </div>
   );
 }

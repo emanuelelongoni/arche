@@ -274,3 +274,49 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")  # the corrected text counts as read
     w.main(["next", "review"])
     assert "Nothing is left" in capsys.readouterr().out
+
+
+def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.z.md").write_text("A page.\n")
+    (desk / w.NOTES / "plan.json").write_text('{"skip": [], "asked": [], "first": ["page:grp.none", "page:grp.z"]}')
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "first")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    w.main(["next"])
+    assert "page:grp.z" in capsys.readouterr().out
+    w.main(["next"])
+    assert "page:grp.z" not in capsys.readouterr().out
+
+
+def test_a_claim_added_to_a_finished_file_is_new_work(desk, github, tmp_path, monkeypatch, capsys):
+    page = desk / "library/pages/grp.x.mathematics.yaml"
+    page.parent.mkdir()
+
+    def write(*ids):
+        page.write_text("".join(f"- id: {i}\n  lean:\n    status: open\n" for i in ids))
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", "claims")
+        git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")
+    write("one", "two")
+    run = w.run
+    monkeypatch.setattr(w, "run", lambda *a, **k: "ACCEPTED" if "lean_accept.py" in str(a[1]) else run(*a, **k))
+    report = tmp_path / "report.md"
+    name = str(page.relative_to(desk))
+    w.main(["next", "certify"])
+    assert f"every entry of {name}" in capsys.readouterr().out
+    certificate(desk, "ClaimsGrpX1", [f"{name}#one"])
+    report.write_text(f"## {astra.NAME} certificates: ClaimsGrpX1\ntwo is hard.\n")
+    w.main(["finish", "ClaimsGrpX1", "--report", str(report)])
+    report.write_text("## Opus 5.6 answer: ClaimsGrpX1\nThanks.\n")
+    w.main(["answer", "ClaimsGrpX1", "--close", "--report", str(report)])
+    claims, library = w.board(), w.Library()
+    assert not w.to_certify(library, claims)["units"][0].startswith("file:")  # nothing new in it
+    write("one", "two", "three")
+    capsys.readouterr()
+    w.main(["next", "certify"])
+    said = capsys.readouterr().out
+    assert "ClaimsGrpX2: certify" in said and f"these entries of {name}: three" in said
+    with pytest.raises(SystemExit, match="grp.x.mathematics.yaml#three$"):
+        report.write_text(f"## {astra.NAME} certificates: ClaimsGrpX2\n")
+        w.main(["finish", "ClaimsGrpX2", "--report", str(report)])

@@ -65,4 +65,18 @@ theorem counterexample (K : Type*) [Field K] :
   refine ⟨f, fun p => rfl, hf, miss, eq, ?_⟩
   simpa only [eq] using (trail f hf 1 miss).2.2.1
 
+theorem which_line {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
+    (f : Module.End K V) (hf : Function.Injective f) (y : V) (hy : y ∉ LinearMap.range f) :
+    (∀ n : ℕ, (f ^ n) y ∈ LinearMap.range (f ^ n) ∧
+      (f ^ n) y ∉ LinearMap.range (f ^ (n + 1))) ∧
+    Function.Injective (fun n : ℕ => (f ^ n) y) ∧
+    LinearIndependent K (fun n : ℕ => (f ^ n) y) ∧
+    ¬FiniteDimensional K V ∧
+    (∀ L : Type, ∀ [Field L],
+    ∃ f : Module.End L L[X], (∀ p, f p = X * p) ∧ Function.Injective f ∧
+      (1 : L[X]) ∉ LinearMap.range f ∧ (∀ n : ℕ, (f ^ n) 1 = X ^ n) ∧
+      LinearIndependent L (fun n : ℕ => (X : L[X]) ^ n)) := by
+  obtain ⟨reach, inj, ind, inf⟩ := trail f hf y hy
+  exact ⟨reach, inj, ind, inf, fun L _ => counterexample L⟩
+
 end Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Trail

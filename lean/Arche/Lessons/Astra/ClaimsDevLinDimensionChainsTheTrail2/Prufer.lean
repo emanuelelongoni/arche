@@ -226,12 +226,14 @@ theorem ker_eq (n : ℕ) : (double ^ n).ker = P two n := by
     have hle : P two k ≤ (double ^ n).ker := by
       rwa [← hk, AddSubgroup.zmultiples_le]
     have he := AddMonoidHom.mem_ker.mp (hle (AddSubgroup.mem_zmultiples (frac two 1 k)))
+    change (double ^ n) (frac two 1 k) = 0 at he
     rw [dbl_pow,← addOrderOf_dvd_iff_nsmul_eq_zero,order_frac] at he
     have hkn : k ≤ n := (Nat.pow_dvd_pow_iff_le_right Nat.prime_two.one_lt).mp he
     exact P_mono hkn (hk ▸ AddSubgroup.mem_zmultiples _)
-  · rw [P, AddSubgroup.zmultiples_le, AddMonoidHom.mem_ker, dbl_pow,
+  · rw [P, AddSubgroup.zmultiples_le]
+    change (double ^ n) (frac two 1 n) = 0
+    rw [dbl_pow,
       ← addOrderOf_dvd_iff_nsmul_eq_zero,order_frac]
-    exact dvd_refl _
 
 theorem killed :
     Function.Surjective double ∧
@@ -243,10 +245,46 @@ theorem killed :
     Nat.card double.ker = 2 ∧ Nat.card (double ^ 2).ker = 4 ∧ Nat.card (double ^ 3).ker = 8 := by
   have card (n : ℕ) : Nat.card (double ^ n).ker = 2^n := by
     rw [ker_eq, card_P]
-    rfl
   refine ⟨onto,dbl_frac,dbl_pow,?_,?_,card,by simpa using card 1,card 2,card 3⟩
   · intro n x
-    rw [← AddMonoidHom.mem_ker,ker_eq,P,AddSubgroup.mem_zmultiples_iff]
+    change x ∈ (double ^ n).ker ↔ _
+    rw [ker_eq,P,AddSubgroup.mem_zmultiples_iff]
     simp [zsmul_frac,eq_comm]
   · simp_rw [ker_eq]
     exact P_strictMono
+
+theorem no_descent (H : ℕ → AddSubgroup D) : ¬ StrictAnti H := by
+  intro h
+  have ex (n : ℕ) : ∃ m, H (n+1) = P two m :=
+    proper_eq_P _ (ne_top_of_lt ((h (Nat.lt_succ_self n)).trans_le le_top))
+  choose a ha using ex
+  apply not_strictAnti_of_wellFoundedLT a
+  intro n m hnm
+  apply (P_strictMono (p := two)).lt_iff_lt.mp
+  rw [← ha,← ha]
+  exact h (Nat.succ_lt_succ hnm)
+
+def ACC (G : Type*) [Group G] : Prop :=
+  ¬ ∃ H : ℕ → Subgroup G, (∀ n, (H n).Normal) ∧ StrictMono H
+
+theorem normal_condition {G : Type*} [Group G] (f : Monoid.End G)
+    (hf : Function.Surjective f) (h : ACC G) : Function.Injective f := by
+  rw [injective_iff_map_eq_one]
+  intro a ha
+  by_contra hne
+  apply h
+  refine ⟨fun n => (f ^ n).ker, fun n => inferInstance, strictMono_nat_of_lt_succ fun n => ?_⟩
+  rw [pow_succ']
+  apply lt_of_le_not_ge
+  · intro x hx
+    change (f ^ n) x = 1 at hx
+    change f ((f ^ n) x) = 1
+    rw [hx,map_one]
+  intro he
+  obtain ⟨x,hx⟩ := hf.iterate n a
+  change (f ^ n) x = a at hx
+  have hmx : x ∈ (f * f ^ n).ker := by
+    change f ((f ^ n) x) = 1
+    rw [hx,ha]
+  have hz : (f ^ n) x = 1 := he hmx
+  exact hne (hx.symm.trans hz)

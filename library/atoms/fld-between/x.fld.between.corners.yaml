@@ -1,0 +1,30 @@
+id: x.fld.between.corners
+kind: problem
+cluster: fld-between
+status: draft
+title: Which sums of corners are quadratic?
+gist: Square roots are written with roots of unity, and among all sums of three corners of a heptagon the quadratic
+  ones are found.
+body: |-
+  (a) Let $\zeta=e^{2\pi i/5}$. Write $\sqrt5$ as a sum of the numbers $\pm\zeta^k$ with $k=1,2,3,4$.
+
+  (b) Find all fields of degree $2$ over $\mathbb Q$ in $\mathbb Q(e^{2\pi i/12})$.
+
+  (c) Let $\zeta=e^{2\pi i/7}$. For which sets of three different exponents $a,b,c$ among $1,\dots,6$ does $\zeta^a+\zeta^b+\zeta^c$ have degree $2$ over $\mathbb Q$? Which degree do the other sums have?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: The degree of an element is the number of its images.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The automorphisms multiply the numbers of the corners by a unit.
+exercises:
+- atom: fld.galois.cyclotomic
+  capability: apply
+cue: hinted
+difficulty:
+- idea

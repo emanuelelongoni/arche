@@ -1,0 +1,27 @@
+id: top.mapping.uniform-on-compacts
+kind: statement
+cluster: top-mapping
+status: draft
+title: For targets with a distance the wishes mean uniform closeness on compact sets
+gist: The compact-open topology says that two maps are close if their greatest distance on some compact set is small.
+body: |-
+  Let $X$ be a topological space and $Y$ a metric space with the distance $d$. For $f\in C(X,Y)$, a compact set $K\subseteq X$ and $\varepsilon>0$ let
+  $$N(f,K,\varepsilon)=\{g\in C(X,Y):d(g(x),f(x))<\varepsilon\text{ for all }x\in K\}.$$
+
+  (a) The sets $N(f,K,\varepsilon)$ are neighbourhoods of $f$ in the compact-open topology, and every neighbourhood of $f$ contains one of them.
+
+  (b) A sequence $f_1,f_2,\dots$ in $C(X,Y)$ converges to $f\in C(X,Y)$ if and only if on each compact set $K\subseteq X$ it converges uniformly to $f$.
+
+  (c) If $X$ is compact and not empty, the compact-open topology comes from the distance $D(f,g)=\max_{x\in X}d(f(x),g(x))$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.wishes
+  capability: read
+  reason: The compact-open topology and the sets $S(K,U)$.
+relations:
+- relation: illuminates
+  target: ana.contract.sup-norm
+  reason: On a compact space the compact-open topology is the one of the greatest distance.

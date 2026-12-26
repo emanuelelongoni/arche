@@ -128,9 +128,11 @@ theorem byCentralizers : classes := by
     refine (Finset.card_eq_sum_card_fiberwise (s := U) (t := T) (f := cycleType)
       (fun x hx => (Finset.mem_filter.mp hx).2)).trans (Finset.sum_congr rfl ?_)
     intro m hm
-    congr 1
-    ext x; simp [U, and_iff_right_of_imp, fun h : x.cycleType = m => h.symm ▸ hm,mem_row]
-  simp [T, Finset.sum_insert] at total
+    apply congrArg Finset.card
+    ext x; simp [U,mem_row]; exact fun h => h.symm ▸ hm
+  unfold T at total
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton] at total
   have cap := Finset.card_le_univ U
   rw [← Nat.card_eq_fintype_card,card_S4] at cap
   refine ⟨⟨by omega,by omega,by omega,by omega,by omega⟩,fun x y => ⟨?_,?_⟩⟩
@@ -149,3 +151,71 @@ theorem byCentralizers : classes := by
     · exact oneClass t2 (by omega) hx (h.symm.trans hx)
     · exact oneClass t3 (by omega) hx (h.symm.trans hx)
     · exact oneClass t4 (by omega) hx (h.symm.trans hx)
+
+def properties (x : S) : Prop :=
+  (x.cycleType = 0 ∧ orderOf x = 1 ∧ sign x = 1) ∨
+  (x.cycleType = {2} ∧ orderOf x = 2 ∧ sign x = -1) ∨
+  (x.cycleType = {2,2} ∧ orderOf x = 2 ∧ sign x = 1) ∨
+  (x.cycleType = {3} ∧ orderOf x = 3 ∧ sign x = 1) ∨
+  (x.cycleType = {4} ∧ orderOf x = 4 ∧ sign x = -1)
+
+lemma props (x : S) : properties x := by
+  unfold properties
+  rw [sign_of_cycleType, ← lcm_cycleType]
+  have h := types x
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at h
+  rcases h with h|h|h|h|h <;> rw [h] <;> decide +kernel
+
+open Classical in
+def orders (k : ℕ) := Finset.univ.filter (fun x : S => orderOf x = k)
+
+lemma distributions :
+    (orders 1).card = 1 ∧ (orders 2).card = 9 ∧ (orders 3).card = 8 ∧ (orders 4).card = 6 := by
+  have he : orders 1 = row 0 ∧ orders 2 = row {2} ∪ row {2,2} ∧
+      orders 3 = row {3} ∧ orders 4 = row {4} := by
+    refine ⟨?_,?_,?_,?_⟩ <;> ext x <;> simp only [orders, Finset.mem_filter,Finset.mem_univ,
+      true_and,Finset.mem_union,mem_row] <;>
+      rcases props x with ⟨h,e,_⟩|⟨h,e,_⟩|⟨h,e,_⟩|⟨h,e,_⟩|⟨h,e,_⟩ <;> rw [e,h] <;> decide
+  obtain ⟨a,b,c,d,e⟩ := choosing.1
+  have hd : Disjoint (row {2}) (row {2,2}) := by
+    rw [Finset.disjoint_left]
+    intro x h h'
+    exact (by decide : ({2} : Multiset ℕ) ≠ {2,2}) ((mem_row.mp h).symm.trans (mem_row.mp h'))
+  rw [he.1,he.2.1,he.2.2.1,he.2.2.2,Finset.card_union_of_disjoint hd,a,b,c,d,e]
+  decide
+
+lemma expo : Monoid.exponent S = 12 := by
+  apply Nat.dvd_antisymm
+  · apply Monoid.exponent_dvd.mpr
+    intro x
+    rcases props x with ⟨_,e,_⟩|⟨_,e,_⟩|⟨_,e,_⟩|⟨_,e,_⟩|⟨_,e,_⟩ <;> rw [e] <;> decide
+  · have h := Nat.lcm_dvd (Monoid.order_dvd_exponent r) (Monoid.order_dvd_exponent q)
+    rw [← lcm_cycleType, ← lcm_cycleType,show r.cycleType = {3} by decide +kernel,
+      show q.cycleType = {4} by decide +kernel] at h
+    exact h
+
+lemma center : Subgroup.center S = ⊥ := by
+  refine eq_bot_iff.mpr fun x hx => ?_
+  have h : row x.cycleType = {x} := by
+    ext y
+    rw [mem_row, eq_comm, ← choosing.2,Finset.mem_singleton]
+    constructor
+    · intro hy
+      obtain ⟨z,rfl⟩ := isConj_iff.mp hy
+      rw [Subgroup.mem_center_iff.mp hx z, mul_inv_cancel_right]
+    · rintro rfl; exact IsConj.refl _
+  have hh := congrArg Finset.card h
+  rw [Finset.card_singleton] at hh
+  obtain ⟨_,b,c,d,e⟩ := choosing.1
+  rcases props x with ⟨h,_,_⟩|⟨h,_,_⟩|⟨h,_,_⟩|⟨h,_,_⟩|⟨h,_,_⟩
+  · exact cycleType_eq_zero.mp h
+  all_goals rw [h] at hh; omega
+
+theorem byChoices :
+    (row 0 = {1} ∧ row {2} = transpositions ∧ row {2,2} = doubles ∧
+      row {3} = triples ∧ row {4} = fours) ∧ classes ∧ (∀ x, properties x) ∧
+    ((orders 1).card = 1 ∧ (orders 2).card = 9 ∧ (orders 3).card = 8 ∧ (orders 4).card = 6) ∧
+    Monoid.exponent S = 12 ∧ centralizers ∧ Subgroup.center S = ⊥ :=
+  ⟨choices,choosing,props,distributions,expo,central,center⟩
+
+end Arche.Lessons.Astra.ZooSymmetricGroupS41.Cycles

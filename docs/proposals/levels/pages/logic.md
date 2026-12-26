@@ -145,7 +145,7 @@ From counting. A first element, a next one for each, and no way back: this descr
    - *Needs* [What is a negative number, and what is a fraction?](#numbers): Every ordered field contains the rational numbers.
    - *Helped by* [What are the natural numbers, if all we know is what comes next?](#numbers): There the same was shown for the natural numbers.
    - *Leads to* [What is missing between the fractions?](analysis.md#line-gaps): Two more things follow from the one line about least upper bounds. A rising sequence of real numbers with an upper bound converges, and closed intervals, each of which contains the next, have a common point. So both hold in all three books.
-   - *Leads to* [What is compactness, and what does it build?](#compactness): There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
+   - *Leads to* [If finitely many demands can always be met, can all of them be met at once?](#compactness): There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
    - *For the writer:* Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the picture is a square that is a little too small or a little too large. In the uniqueness proof a real number is known from the fractions below it. Square roots are needed at its end, to see that a map that respects sums and products also respects the order, since the positive numbers are the squares of the others. This is an idea that returns: what looks like an additional structure may be hidden in the calculation. Problem to use: `x.set.numbers.two-decimals`.
 
 <a id="sentences"></a>
@@ -195,7 +195,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Needs* [What changes if "every" and "some" change places?](#sentences): The defining formulas use several quantifiers.
    - *Helped by* [When can a map be undone?](#maps): A symmetry is a bijection of the structure with itself.
    - *Leads to* [What does an isomorphism keep?](groups.md#homs): Isomorphic groups satisfy the same sentences. The theorem carries across without change.
-   - *Leads to* [What is compactness, and what does it build?](#compactness): The converse fails. There are structures with the same true sentences as the natural numbers that are not isomorphic to them.
+   - *Leads to* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The converse fails. There are structures with the same true sentences as the natural numbers that are not isomorphic to them.
    - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): A point that a symmetry moves cannot be singled out by a description. Shifts move every integer, so the order alone does not name a zero. Take a group with more than one element and remember only how it moves its own elements. Then no element can be singled out as the origin.
    - *For the writer:* Answer the telephone question with complex conjugation. The complex numbers may be used here as pairs of real numbers with the usual product. If the reader has not met them, take the ordered integers and ask for the number $0$. This is one of the ideas that return everywhere: the symmetries of a structure and what can be said in it determine each other as far as they can. In the false claim the counting argument is the one by which Cantor showed that there are more sets of numbers than numbers. The theorem on four squares is quoted.
 5. **What is a proof?** **Exists:** `dev.logic.sentences.rules.every-number-is-zero`. 1 atoms.
@@ -333,7 +333,7 @@ Because a list of sentences that does not contradict itself has a model, and the
    - *Needs* [What is a proof?](#sentences): Derivable sentences are true in every structure.
    - *Leads to* [How does one show that an equation does not follow?](algebra.md#laws): For equations one single algebra refutes all equations that do not follow, and the derivations need only replacing equals by equals.
    - *Leads to* [What can a theory of arithmetic not prove about itself?](#one-argument): One can add more true axioms. As long as a machine can recognise them, some true sentence about numbers still has no derivation. Its denial is then true in some other world.
-   - *Leads to* [Why do injective polynomial maps hit everything?](#compactness): A theorem about the complex numbers is proved there with finite fields. For each number of variables and each degree it is one sentence, and this sentence is true in every algebraically closed field. So by completeness it can be derived from their axioms.
+   - *Leads to* [How can counting in finite sets prove something about the complex numbers?](#compactness): A theorem about the complex numbers is proved there with finite fields. For each number of variables and each degree it is one sentence, and this sentence is true in every algebraically closed field. So by completeness it can be derived from their axioms.
    - *For the writer:* The wrong turn is "it is true, and everything true has a proof". It stops at the word true. The rules have other models beside the numbers, and what the rules lack is induction. The proof that teaches most has four lines and turns "it has no proof" into "its denial causes no contradiction". The picture has two columns, sentences with a derivation and sentences with a counterexample. Soundness says that no sentence stands in both, and completeness that each stands in one. Close with x.logic.truth.root-of-two.
 4. **Can a few axioms answer every question?** 2 atoms.
    - *Answer:* Sometimes. If the axioms have no finite model and all their countable models are isomorphic, every sentence or its negation can be derived. This is so for dense orders without ends. So the rational and the real numbers agree on every sentence about their order.
@@ -349,7 +349,7 @@ Because a list of sentences that does not contradict itself has a model, and the
    - *Helped by* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): What it means that the line has no gaps.
    - *Leads to* [If every truth has a proof, can a machine find out what is true?](#truth): If each question has an answer, can it be found by searching?
    - *Leads to* [How does one go back and forth?](#categorical): Cantor's theorem is proved there in the way that works for many other structures.
-   - *Leads to* [How large can models be?](#compactness): Infinite models can be made larger, and uncountable ones smaller, without changing what is true in them. So for axioms without finite models one uncountable size with only one model can do the same work.
+   - *Leads to* [Can sentences tell the size of a world?](#compactness): Infinite models can be made larger, and uncountable ones smaller, without changing what is true in them. So for axioms without finite models one uncountable size with only one model can do the same work.
    - *For the writer:* The wrong turn is the sentence "every non-empty set with an upper bound has a least one". It stops at "every set", since the sentences here speak of elements only. The proof that teaches most says that an open question would give two worlds, and they are the same world. The picture shows two roads from the axioms, one to a world with the sentence and one to a world without it, and an isomorphism between their ends. Close with x.logic.truth.dense-ends.
 5. **If every truth has a proof, can a machine find out what is true?** *(bridge)* 1 atoms.
    - *Answer:* If it can recognise the axioms, it finds each proof by listing all of them. If there is none, the search may go on for ever, and a search through all finite structures need not help, since there may be only infinite counterexamples. If such axioms decide everything, a search always ends. It also ends for sentences without the equality sign that speak only of properties of single things.
@@ -371,20 +371,114 @@ Because a list of sentences that does not contradict itself has a model, and the
 
 ### What does the finiteness of proofs force on infinite structures?
 
-1. **What is compactness, and what does it build?** 3 atoms.
-   - *Needs, traced:* [Is the compactness of logic the compactness of spaces?](#compactness) · [How does an ultraproduct prove it again?](#compactness)
-2. **How does an ultraproduct prove it again?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](#choice) · [Is the compactness of logic the compactness of spaces?](#compactness)
-3. **How large can models be?** 1 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
-4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
+Demands that never clash in finite number do not clash at all, because a clash would have a proof, and a proof is finite. So there are worlds that nobody had asked for, with numbers beyond all numbers. For the same reason there are things that no list of sentences can say. One can let infinitely many structures vote on what is true, and then the complex numbers turn out to be the result of a vote among fields in which one can count.
+
+*What belongs here.* A reading belongs if a structure is found, or excluded, because every finite part of a list of sentences has a model. That a consistent list has a model is proved before, in *truth*. What many elements at once can look like, and which theories have one model of a given size, comes in *categorical*. How one calculates with infinitely small numbers belongs to *nonstandard*.
+
+1. **If finitely many demands can always be met, can all of them be met at once?** 4 atoms.
+   - *Answer:* Yes, if the demands are sentences and one does not insist on a particular world. A contradiction would be a proof, and a proof uses only finitely many of the demands. So there is a world in which every true sentence about the natural numbers is still true, and in which one number is larger than 1, 2, 3 and all the others.
+   - *Opening:* Is there a number greater than 0 that is divisible by 1, 2, 3 and so on up to 10? Yes, for example 2520. Up to 100 there is one too, and up to every bound. Is there one for all? Not among the numbers we know, since n is not divisible by n + 1. But suppose somebody claims to have one, somewhere else. By which true sentence about numbers could you refute them?
+   - *Afterwards the reader can* write demands on an unknown element as sentences with a new constant
+   - *Afterwards the reader can* prove that a finite part of a list has a model, and conclude for the whole list
+   - *Afterwards the reader can* replace "infinitely many numbers" by "one new number", and back
+   - *Needs* [Can a world be made out of words?](#truth): A list of sentences without a contradiction has a finite or countable model.
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): What is true in all models of a list has a derivation from it.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): What a formula can say about the elements of a structure.
+   - *Needs* [What is always larger?](#sizes): There are more sets of numbers than numbers.
+   - *Helped by* [What can a proof by induction use?](#numbers): Every nonempty set of natural numbers has a least element. The wrong turn uses it.
+   - *Leads to* [When can the elements of a group be put in order?](#compactness): Here the world is new. When can one read an answer about the old one out of it?
+   - *Leads to* [How does one calculate with them?](#nonstandard): The same step with the real numbers gives numbers that are larger than 0 and smaller than every fraction 1/n.
+   - *Leads to* [How does one go back and forth?](#categorical): The countable worlds beyond the numbers all look the same if one sees only their order.
+   - *For the writer:* The wrong turn goes down from the new number, c, c - 1, c - 2 and so on, and says that a set of numbers without a least element is impossible. It is impossible for sets that a formula describes. So no formula describes the old numbers, and this is part (b) of logic.models.nonstandard. The proof that teaches most is the one for "infinitely many", since the reader carries a sentence there and back. The picture is a ray, then a fog, then lines without ends, with an arrow that goes down for ever and never reaches the ray. Close with x.logic.compact.which-primes, which the opening prepares.
+2. **When can the elements of a group be put in order?** *(bridge)* 3 atoms.
+   - *Answer:* When for any finitely many elements one can say which are to be positive without getting 1 as a product of positive ones and their conjugates. So the question is decided by finite pieces. This works because each element has only two possibilities. If an element had infinitely many, all finite pieces could be good and the whole bad.
+   - *Opening:* The integers are ordered, and adding the same number on both sides changes nothing in "less than". Try to do this with the moves "one step to the right" and "turn the strip over, then one step", where a strip of paper is moved along itself. No move except standing still ever returns to the start, however often it is repeated. Which moves would you call positive?
+   - *Afterwards the reader can* decide whether a question about an infinite thing reduces to its finite pieces
+   - *Afterwards the reader can* show that a group can be ordered by looking at finitely many elements at a time
+   - *Afterwards the reader can* find in a group the reason why it has no order
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The compactness theorem, and how one uses new constants.
+   - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): What a group is.
+   - *Needs* [Can every order be made from rankings, and how many does it take?](#order-laws): Total orders.
+   - *Helped by* [If any finitely many wishes can be granted, can all?](topology.md#compact): The same theorem on finite choices, there as a theorem on a compact space of attempts.
+   - *Helped by* [In how many forms does choice appear?](#choice): The groups on this page may be of any size.
+   - *Leads to* [What can not be said, even with infinitely many sentences?](#compactness): That something is finite is not decided by its finite pieces. Can one say it at all?
+   - *Leads to* [What prevents a matching?](combinatorics.md#matching-c): Infinitely many people find different partners as soon as any finitely many of them do, if each of them has only finitely many candidates.
+   - Joins: [What do the laws of a group already force?](groups.md#group-laws)
+   - *For the writer:* The wrong turn is to order larger and larger pieces, one after another. Each step may overturn all earlier ones, and one must ask for all signs at once. Say that the theorem is used here for languages of any size, and that its proof follows on the page about votes. The proof that teaches most is the last step for logic.compact.signs, where the wish "no product is 1" turns out to contain all laws of an order. The picture is the plane of pairs of integers, with an arrow b that a move a turns round. Close with x.logic.compact.commuting-powers.
+3. **What can not be said, even with infinitely many sentences?** 1 atoms.
+   - *Answer:* That a set is finite, that a graph is connected, that a group is simple. In each case larger and larger examples would have a common relative in which the property is lost. If a property and its opposite can both be said by lists, then one sentence says it.
+   - *Opening:* "There are at least 1000 things" is one sentence, though a long one, with 1000 variables. "There are infinitely many things" is a list of such sentences. Now say "there are finitely many things". You may use infinitely many sentences. Take five minutes.
+   - *Afterwards the reader can* prove that no list of sentences describes a given property
+   - *Afterwards the reader can* decide whether one sentence, a list, or a list for the opposite describes a property
+   - *Afterwards the reader can* find the sentence that two lists for a property and its opposite make possible
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): New constants, and finite parts of a list.
+   - *Needs* [When can one get from every point to every other?](combinatorics.md#graph-means): Paths in graphs, and what it means that a graph is connected.
+   - *Needs* [What can be made of a single permutation if one may rename the points?](groups.md#alternating): The even permutations of at least five things form a simple group.
+   - *Leads to* [Can sentences tell the size of a world?](#compactness): Finite sizes can be told apart. What about the infinite ones?
+   - *Leads to* [Is the compactness of logic the compactness of a space?](#compactness): Two lists that fill everything between them give one sentence. There one sees this as a picture.
+   - *Leads to* [Which properties of finite graphs have a probability of zero or one?](#definable): What sentences say about large finite graphs.
+   - *For the writer:* The wrong turn is to deny the list for "infinite". The denial is an "or" with infinitely many parts, and that is neither a sentence nor a list. The proof that teaches most is the one for logic.compact.one-sentence. It turns a contradiction into a sentence. Then show the simple groups, where the number of factors grows and the reader sees what gets lost. The picture is a row of longer and longer paths with marked ends, and below it a graph in two pieces. x.logic.models.connected is the exercise in the middle, and x.logic.compact.four-kinds closes the page.
+4. **Can sentences tell the size of a world?** 3 atoms.
+   - *Answer:* They can tell each finite size, and none of the infinite ones. Every infinite structure for a countable language has a countable part that agrees with it on all sentences, and larger relatives of every size. So no list describes the real numbers. If all models of one uncountable size are the same and there is no finite model, the list decides every sentence.
+   - *Opening:* There is a list of real numbers such that the numbers in the list satisfy exactly the same sentences about adding, multiplying and comparing as all real numbers do. But the real numbers fit on no list. So is it not true that there are uncountably many of them?
+   - *Afterwards the reader can* build a countable part that agrees with the whole, round after round
+   - *Afterwards the reader can* tell a part that is only isomorphic to the whole from one that agrees with it on its elements
+   - *Afterwards the reader can* prove with one uncountable size that a list of axioms decides every sentence
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The compactness theorem.
+   - *Needs* [Can a few axioms answer every question?](#truth): One countable model decides everything.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences.
+   - *Needs* [What fits into a list?](#sizes): Finite sequences from a list can be listed.
+   - *Needs* [Has a square more points than its side?](#sizes): An infinite set is as large as its square.
+   - *Needs* [Why is there always a basis?](linear.md#basis): Every vector space has a basis.
+   - *Helped by* [When is there a smallest closed set around every set?](algebra.md#two-orders): Closing a set under operations, round after round.
+   - *Leads to* [When does one uncountable size decide all the others?](#categorical): If all models of one uncountable size are the same, is this so for the other uncountable sizes?
+   - *Leads to* [Can infinitely many structures vote on what is true?](#compactness): Is there a way to a new world that does not go through sentences and proofs?
+   - *For the writer:* The answer to the opening is that "uncountable" speaks of maps from the numbers to the real numbers, and the sentences here speak of numbers only. The wrong turn is to close the part once. New elements bring new questions, so countably many rounds are needed. The proof that teaches most is part (a) of logic.models.lowenheim-skolem, where "there is" is treated like an operation. The simple groups follow as a surprise, since the last page showed that no list says "simple". The picture is a thread through the line that gets denser with each round. Close with x.logic.compact.rationals-and-reals.
+5. **Can infinitely many structures vote on what is true?** 3 atoms.
+   - *Answer:* Yes, if the winning sets of voters form an ultrafilter. The rules for "and" and "not" force this. Then the result of the vote is a structure, and a sentence is true in it exactly if a winning set of voters calls it true. The compactness theorem follows, for languages of any size and without a word about proofs.
+   - *Opening:* Three fields vote, the integers modulo 5, 7 and 17. Is -1 a square? Yes, no, yes. Is 2 a square? No, yes, yes. Both motions are carried by two votes to one. Now the motion "both are squares". No, no, yes. It is rejected. What is wrong with majorities, and is there a way of voting for which this never happens?
+   - *Afterwards the reader can* derive the rules for winning sets from the rules for "and" and "not"
+   - *Afterwards the reader can* decide sentences in a field that arises from a vote of the fields with p elements
+   - *Afterwards the reader can* prove the compactness theorem with the finite parts of a list as voters
+   - *Needs* [What if a filter decides about every set?](topology.md#convergence): Ultrafilters, and that there are some that contain given sets.
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The compactness theorem for countable languages.
+   - *Needs* [Which remainders are squares?](numbers.md#reciprocity): When -1 is a square modulo a prime.
+   - *Needs* [Do the primes that end in 7 ever stop?](numbers.md#primes-first): Infinitely many primes leave a given remainder.
+   - *Leads to* [How can counting in finite sets prove something about the complex numbers?](#compactness): Which well-known field is the result of such a vote?
+   - *Leads to* [How does one calculate with them?](#nonstandard): If all voters are the field of the real numbers, the result contains numbers beyond all real ones.
+   - *Leads to* [Can votes be added up fairly?](combinatorics.md#together-c): The groups that get their way under a fair rule for elections satisfy the same rules. So with finitely many voters there is a dictator.
+   - *For the writer:* The wrong turn after the majority is to demand that all agree. Then the result is a product of rings, in which (1,0,0) times (0,1,0) is 0, and "not" fails. The proof that teaches most is the step "there is" for logic.models.los. Each voter names a witness of its own, and the family of these is one element. The picture is a table with the primes above, the sentences at the side and one more column with the result. Close with x.logic.compact.roots-of-unity.
+6. **How can counting in finite sets prove something about the complex numbers?** *(bridge)* 3 atoms.
+   - *Answer:* The complex numbers are the result of a vote among fields in which every finite set of elements lies in a finite field. What is a sentence and holds in almost all of these holds for the complex numbers too. So polynomial maps from complex space to itself that never take a value twice take every value, because this is true for maps of a finite set to itself.
+   - *Opening:* On the rational numbers x³ never takes a value twice, and it misses 2. On the real numbers it misses nothing. Now take ten polynomials in ten complex unknowns, and let somebody guarantee that different points go to different points. Can a point be missed? No, never. The proof does not solve a single equation. It counts.
+   - *Afterwards the reader can* write a claim about all polynomials of bounded degree as one sentence
+   - *Afterwards the reader can* prove it in a field that is a union of finite fields by counting
+   - *Afterwards the reader can* say why the method does not reach the rational numbers
+   - *Needs* [Can infinitely many structures vote on what is true?](#compactness): A sentence is true in the result exactly if a winning set of voters calls it true.
+   - *Needs* [What do all algebraically closed fields have in common?](fields.md#transcendence): An algebraically closed field of characteristic 0 with the size of the line is the field of the complex numbers.
+   - *Needs* [Is there a field where nothing is missing?](fields.md#adjoin): Every field has an algebraic closure.
+   - *Needs* [Which contains which?](fields.md#finite-fields): Finitely many algebraic elements over the field with p elements lie in a finite field.
+   - *Needs* [What is always larger?](#sizes): The set of the sequences of zeros and ones is not countable.
+   - *Leads to* [Is the compactness of logic the compactness of a space?](#compactness): In which sense do the primes tend to characteristic 0?
+   - *Leads to* [How do equations and points mirror each other?](rings.md#nullstellensatz): Equations without a common solution have a certificate for this. Another proof of the theorem of this page reduces such certificates to finite fields.
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
-5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
-   - Joins: [What do the laws of a group already force?](groups.md#group-laws) · [Why does everything that is true in every structure have a proof?](#truth)
-6. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
-   - Joins: [What does compactness let one do?](topology.md#compact) · [What is left of distance when only the open sets are kept?](topology.md#opens) · [How much disorder is possible?](combinatorics.md#ramsey) · [When can everyone be matched?](combinatorics.md#matching-c) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
+   - *For the writer:* The wrong turn is to look for a finite set of complex numbers that the map takes to itself. In characteristic 0 no finite set that contains 1 is closed under addition, so one has to leave the complex numbers. The proof that teaches most has three moves, a finite set, a union, a vote. The picture is a tower of finite fields for each prime, side by side, and the complex plane as the result, without its distances. Say that a direct count of the elements gives the isomorphism and that nobody can write it down by a rule that is known. Close with x.logic.compact.involution, in which only the counting changes.
+7. **Is the compactness of logic the compactness of a space?** *(bridge)* 1 atoms.
+   - *Answer:* Yes, word for word. The points are the possible worlds, as far as sentences can tell them apart. Lists of sentences are the closed sets, single sentences are the sets that are open and closed, and the theorem says that the space is compact. That a product of finite spaces is compact is not enough for a proof, since a row of answers may respect "and" and "not" and still belong to no world.
+   - *Opening:* Take a language with no signs except "equal". What can its sentences tell apart? Only the sizes 1, 2, 3 and so on, and "infinite". Draw these worlds as points. Where does the last point lie? Every sentence that is true for infinite sets is true for all finite sets that are large enough.
+   - *Afterwards the reader can* translate "follows from", "one sentence" and "a list" into inclusions, open sets and closed sets
+   - *Afterwards the reader can* draw the space of the worlds for a simple language
+   - *Afterwards the reader can* say which kind of compactness an argument uses
+   - *Needs* [Is there one margin for all points?](topology.md#compact): The definition of a compact space.
+   - *Needs* [What does it cost that every product of compact spaces is compact?](topology.md#compact): Products of compact spaces are compact.
+   - *Needs* [What can not be said, even with infinitely many sentences?](#compactness): Two lists for a property and its opposite give one sentence.
+   - *Needs* [Can a few axioms answer every question?](#truth): All infinite sets agree on every sentence that uses only the equality sign.
+   - *Needs* [How can counting in finite sets prove something about the complex numbers?](#compactness): What is true for almost all primes is true for the complex numbers.
+   - *Leads to* [What is a type?](#categorical): With formulas about several elements instead of sentences one gets a space for each number of elements.
+   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): The points 0, 2, 3, 5 and so on are also the prime ideals of the integers, with fewer open sets.
+   - *Leads to* [Why need the isomorphism theorems be proved only once?](algebra.md#structures): Every Boolean algebra has such a space of points.
+   - Joins: [What does compactness let one do?](topology.md#compact)
+   - *For the writer:* The wrong turn is "then the theorem on products proves the compactness theorem". The row that denies every sentence that begins with a quantifier refutes it. The proof that teaches most is part (a), because it is a translation and nothing more. The picture shows 1, 2, 3 and so on running into the point "infinite", and below it 2, 3, 5, 7 and so on running into 0. Close with x.logic.compact.which-sizes.
 
 <a id="categorical"></a>
 
@@ -392,22 +486,22 @@ Because a list of sentences that does not contradict itself has a model, and the
 
 1. **How does one go back and forth?** 5 atoms.
 2. **What is a type?** 4 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [What is compactness, and what does it build?](#compactness) · [Which lattices come from Boolean spaces?](algebra.md#lattices)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [Which lattices come from Boolean spaces?](algebra.md#lattices)
 3. **Which theories have one countable model?** 2 atoms.
-   - *Needs, traced:* [What is a type?](#categorical) · [How large can models be?](#compactness)
+   - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What happens in infinite sets?](combinatorics.md#ramsey)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [What happens in infinite sets?](combinatorics.md#ramsey)
 5. **When does one uncountable size decide all the others?** 2 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [What fits into a list?](#sizes)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [What fits into a list?](#sizes)
 
 <a id="definable"></a>
 
 ### What can be defined once the language is fixed?
 
 1. **Which properties of finite graphs have a probability of zero or one?** 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Can a few axioms answer every question?](#truth)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Can a few axioms answer every question?](#truth)
 2. **What can a theory define without saying so?** 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Can every detour be removed?](#cut)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [Can every detour be removed?](#cut)
 3. **What can be defined with addition, multiplication and order?** 4 atoms.
    - *Needs, traced:* [What prevents an order?](fields.md#ordered) · [Which statements about real numbers can be decided?](#real-algebra)
 
@@ -437,7 +531,7 @@ Because a list of sentences that does not contradict itself has a model, and the
 ### What would infinitesimals be?
 
 1. **How does one calculate with them?** 3 atoms.
-   - *Needs, traced:* [How does an ultraproduct prove it again?](#compactness)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
 2. **How does counting give measure?** 2 atoms.
    - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
 
@@ -450,7 +544,7 @@ Proofs as objects.
 ### What does a proof contain besides its theorem?
 
 1. **Can every detour be removed?** 3 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
 2. **What does an intuitionistic proof give?** 4 atoms.
 
 <a id="proofs-programs"></a>
@@ -824,4 +918,4 @@ Often a whole number, and often that something must happen. If everything that i
 3. **How does a condition decide a formula?** 6 atoms.
    - *Needs, traced:* [What do dense sets ask of a filter?](#forcing)
 4. **Which universe holds nothing that it need not hold?** 2 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)

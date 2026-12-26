@@ -1,0 +1,49 @@
+id: logic.compact.eg-primes-vote
+kind: example
+cluster: logic-compact
+status: draft
+title: All primes vote
+gist: The fields with p elements vote on every sentence, and the result is a field of characteristic zero in which
+  every element is a sum of two squares.
+body: |-
+  *The vote*
+
+  Let $\mathcal U$ be an ultrafilter on the set of prime numbers that contains no finite set. Let $F$ be the ultraproduct of the fields $\mathbb F_p$ with respect to $\mathcal U$. By [[logic.models.los]] a sentence is true in $F$ if and only if the set of the primes $p$ for which it is true in $\mathbb F_p$ belongs to $\mathcal U$.
+
+  *What does not depend on the ultrafilter*
+
+  The axioms of fields are true in every $\mathbb F_p$, so $F$ is a field. For a prime $q$ the sentence "$q\cdot1=0$" is true for only one voter. So it is false in $F$, and $F$ has characteristic $0$. In every $\mathbb F_p$ each element is a sum of two squares, by [[x.nt.modular.two-squares-mod-p]]. So this is true in $F$ too. In particular $-1=a^2+b^2$ in $F$, and so $0=1+a^2+b^2$. In an ordered field squares are not negative and $1>0$. So $F$ cannot be made an ordered field.
+
+  *What depends on it*
+
+  Is $-1$ a square in $F$? For $p>2$ it is a square in $\mathbb F_p$ exactly if $p$ leaves the remainder $1$ on division by $4$, by [[nt.reciprocity.minus-one]]. There are infinitely many primes with the remainder $1$ and infinitely many with the remainder $3$. Let $A$ be one of these two sets. Any finitely many of the sets $A\setminus E$ with finite $E$ have a common element. So by [[top.compact.ultrafilter]] (a) there is an ultrafilter that contains all of them. It contains $A$ and no finite set. If $A$ is the first set, $-1$ is a square in $F$, and if $A$ is the second one, it is not. So two such votes can give fields that are not isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.los
+  capability: apply
+  reason: A sentence is true in the result exactly if a large set of voters calls it true.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: An ultrafilter that contains given sets.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: When minus one is a square modulo a prime.
+- atom: x.nt.modular.two-squares-mod-p
+  capability: apply
+  reason: Every class modulo p is a sum of two squares.
+- atom: nt.primes.mod-four
+  capability: read
+  reason: Infinitely many primes leave the remainder three on division by four.
+- atom: nt.primes.one-mod-four
+  capability: read
+  reason: Infinitely many primes leave the remainder one on division by four.
+parts:
+- id: the-vote
+  title: The vote
+- id: what-does-not-depend-on-the-ultrafilter
+  title: What does not depend on the ultrafilter
+- id: what-depends-on-it
+  title: What depends on it

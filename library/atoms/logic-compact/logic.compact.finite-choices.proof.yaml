@@ -1,0 +1,43 @@
+id: logic.compact.finite-choices.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Write the wish as a theory
+gist: A finite set of allowed values can be put into one sentence with "or".
+body: |-
+  *The idea*
+
+  A model of the theory need not be the set $V$. But it contains a name for each place, and at each named place one of finitely many sentences is true.
+
+  *The argument*
+
+  *Step 1.* Take a constant $c_v$ for each $v\in V$, and a relation symbol $R_a$ with one place for each element $a$ of a set $F_v$. Let $T$ consist of the following sentences. For each $v$: exactly one of the finitely many sentences $R_a(c_v)$ with $a\in F_v$ is true. For each condition, with its finite set $E$: one of the finitely many families $(a_v)_{v\in E}$ of values that satisfy it has the property that $R_{a_v}(c_v)$ is true for all $v\in E$. If no family satisfies the condition, this sentence is $\bot$.
+
+  *Step 2.* Every finite part of $T$ has a model. It contains the sentences of only finitely many conditions. Let $f$ be a choice that satisfies these. Take $V$ as the set of elements, or a set with one element if $V$ is empty. Let $v$ be the value of $c_v$, and let $R_a$ be true for $v$ if $f(v)=a$. Then the sentences for all $v$ are true, and so are those for the finitely many conditions.
+
+  *Step 3.* There is a choice that satisfies all conditions. By [[logic.models.compactness]] $T$ has a model. For $v\in V$ let $f(v)$ be the $a\in F_v$ for which $R_a(c_v)$ is true in it. This is a choice, and the sentences for the conditions say that it satisfies them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.finite-choices
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: For a language of any size.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Take a constant $c_v$ for each $v\in V$, and a relation symbol $R_a$ with one place for each element $a$
+    of a set $F_v$.
+  title: A list of sentences
+- id: s2
+  output: Every finite part of $T$ has a model.
+  title: Finite parts
+- id: s3
+  output: There is a choice that satisfies all conditions.
+  title: Read off the choice

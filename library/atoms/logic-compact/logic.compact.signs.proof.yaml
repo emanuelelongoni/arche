@@ -1,0 +1,39 @@
+id: logic.compact.signs.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Decide for each element whether it is positive
+gist: Each element has two possibilities, and each condition concerns finitely many elements.
+body: |-
+  *The argument*
+
+  *Step 1.* If there is such an order, the condition holds. For each $i$ either $g_i>1$ or $g_i^{-1}>1$. Choose $e_i$ with $g_i^{e_i}>1$. Then $xg_i^{e_i}x^{-1}>xx^{-1}=1$, and products of elements larger than $1$ are larger than $1$. So $1$ is not among them.
+
+  *Step 2.* If the condition holds, there is a map $e$ that gives each $g\ne1$ a sign $e(g)$, such that $1\notin P(g_1^{e(g_1)},\ldots,g_k^{e(g_k)})$ for any finitely many $g_1,\ldots,g_k\ne1$. For each finite set of elements $\ne1$ this is one condition on the signs of these elements. Take finitely many of these conditions, and let $g_1,\ldots,g_k$ be all elements that occur in them. The signs that one gets for $g_1,\ldots,g_k$ satisfy all of them, since $P$ becomes smaller if elements are left out. So by [[logic.compact.finite-choices]] all conditions can be satisfied at once.
+
+  *Step 3.* The map $e$ gives an order. Let $P$ be the set of the $g\ne1$ with $e(g)=1$. If $g\ne1$, exactly one of $g$ and $g^{-1}$ is in $P$: if both signs were $1$, then $g\cdot g^{-1}=1$ would be a forbidden product, and if both were $-1$, the product $g^{-1}\cdot g$ would be. If $g,h\in P$, then $gh\in P$. First $gh\ne1$, since this is a product of elements with the sign $1$. If $e(gh)$ were $-1$, then $(gh)^{-1}\cdot g\cdot h=1$ would be forbidden. If $g\in P$ and $x\in G$, then $xgx^{-1}\in P$, because otherwise $(xgx^{-1})^{-1}\cdot xgx^{-1}=1$ would be a forbidden product of a chosen element and of a conjugate of $g$.
+
+  Let $x<y$ if $x^{-1}y\in P$. For $x\ne y$ exactly one of $x<y$ and $y<x$ holds. If $x<y$ and $y<z$, then $x^{-1}z=x^{-1}y\cdot y^{-1}z\in P$. We have $(gx)^{-1}gy=x^{-1}y$ and $(xg)^{-1}yg=g^{-1}(x^{-1}y)g$. So $x<y$ implies $gx<gy$ and $xg<yg$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.signs
+requires:
+- atom: logic.compact.finite-choices
+  capability: apply
+  reason: The values are the two signs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is such an order, the condition holds.
+  title: An order gives signs
+- id: s2
+  output: If the condition holds, there is a map $e$ that gives each $g\ne1$ a sign $e(g)$, such that $1\notin P(g_1^{e(g_1)},\ldots,g_k^{e(g_k)})$
+    for any finitely many $g_1,\ldots,g_k\ne1$.
+  title: Signs for all elements at once
+- id: s3
+  output: The map $e$ gives an order.
+  title: The signs give an order

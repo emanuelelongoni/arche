@@ -1,0 +1,42 @@
+id: x.logic.compact.which-primes.solution
+kind: solution
+cluster: logic-compact
+status: draft
+title: One structure has room for few sets
+gist: A countable structure can show only countably many sets of primes, and there are more.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Add a constant $c$. Let $T$ consist of all sentences of $L$ that are true in $\mathbb N$, of the sentences "$p$ divides $c$" for the primes $p\in A$, and of the sentences "$p$ does not divide $c$" for the other primes. A finite part of $T$ mentions only finitely many primes. It is true in $\mathbb N$ if the value of $c$ is the product of those of them that lie in $A$, where the empty product is $1$. By [[logic.compact.countable]] $T$ has a finite or countable model. It is not finite, because $x<x+1$ is true in it for all $x$ and $<$ is an order.
+
+  *Step 2.* There are at least as many as real numbers. Take one structure from each class of isomorphic ones, and let $K$ be the set of these. An element $c$ of a structure $M$ gives the set of the prime numbers that divide it. An isomorphism takes the value of $1+\cdots+1$ to the value of $1+\cdots+1$, so isomorphic structures give the same sets. By (a) each set of primes is given by some pair $(M,c)$ with $M\in K$. Each $M$ is countable, so there are at most $|K\times\mathbb N|$ pairs. The sets of primes are as many as the real numbers, by [[set.size.continuum]]. So $K$ is infinite, and $|K\times\mathbb N|=|K|$ by [[set.size.square]]. So $|K|\ge|\mathbb R|$.
+
+  *Step 3.* There are not more. Each of these structures is isomorphic to one whose set of elements is $\mathbb N$. Such a structure is given by two maps $\mathbb N\times\mathbb N\to\mathbb N$, a subset of $\mathbb N\times\mathbb N$ and two elements. By [[set.size.continuum]] there are as many of these as real numbers. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.compact.which-primes
+requires:
+- atom: logic.compact.countable
+  capability: apply
+  reason: A model for all demands.
+- atom: set.size.continuum
+  capability: apply
+  reason: The sets of primes are as many as the real numbers.
+- atom: set.size.square
+  capability: apply
+  reason: The size of a product of two sets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One set of primes
+- id: s2
+  output: There are at least as many as real numbers.
+  title: At least so many
+- id: s3
+  output: There are not more.
+  title: Not more

@@ -1,0 +1,34 @@
+id: logic.compact.simple-subgroups.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: The conjugating elements are witnesses
+gist: That h is a product of k conjugates of g is a statement about g and h, and an elementary part contains the
+  conjugating elements.
+body: |-
+  *The argument*
+
+  *Step 1.* Let the language have the symbols $\cdot$, ${}^{-1}$ and $1$. By [[logic.models.lowenheim-skolem]] (a) there is a countable infinite elementary substructure $H$ of $G$ with $A\subseteq H$. It is a subgroup, since it is closed under the operations.
+
+  *Step 2.* The group $H$ is simple. Let $g\ne1$ and $h$ be elements of $H$. As $G$ is simple, the smallest normal subgroup of $G$ that contains $g$ is $G$. So $h$ is a product of conjugates of $g$ and $g^{-1}$ in $G$, say
+  $$h=x_1g^{e_1}x_1^{-1}\cdots x_kg^{e_k}x_k^{-1}\quad\text{with }x_i\in G,\ e_i\in\{1,-1\}.$$
+  For these fixed $k,e_1,\ldots,e_k$ the statement "there are $x_1,\ldots,x_k$ with this equation" is a formula with the values $g$ and $h$ from $H$. It is true in $G$, so it is true in $H$. So $h$ lies in every normal subgroup of $H$ that contains $g$. Hence such a subgroup is $H$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.simple-subgroups
+requires:
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: A countable elementary substructure that contains a given set.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let the language have the symbols $\cdot$, ${}^{-1}$ and $1$.
+  title: An elementary subgroup
+- id: s2
+  output: The group $H$ is simple.
+  title: It is simple

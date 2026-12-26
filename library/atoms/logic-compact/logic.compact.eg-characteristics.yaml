@@ -1,0 +1,47 @@
+id: logic.compact.eg-characteristics
+kind: example
+cluster: logic-compact
+status: draft
+title: The primes converge to zero
+gist: The possible worlds of algebraically closed fields are one point for each prime and one for characteristic
+  zero, and the primes converge to it.
+body: |-
+  *The points*
+
+  Take the language of rings. By [[logic.models.closed-fields]] (b) two algebraically closed fields of the same characteristic have the same true sentences. So these fields give one point $t_p$ for each prime $p$ and one point $t_0$ for characteristic $0$. The set $X$ of these points is closed in the space of all theories, since the algebraically closed fields are the models of a list of sentences. So it is compact.
+
+  *The topology*
+
+  The sentence $p\cdot1=0$ separates $t_p$ from all other points of $X$. So each single $t_p$ is open in $X$. Let $\varphi$ be a sentence with $t_0\in[\varphi]$. By [[logic.models.closed-fields]] (c) it is true in algebraically closed fields of all characteristics $p$ except finitely many. So every open set around $t_0$ contains almost all $t_p$.
+
+  *What one sees*
+
+  A sentence that is true in $\mathbb C$ is true near $\mathbb C$, that is, for almost all primes. A sentence that is true for infinitely many primes is true in $\mathbb C$, because $t_0$ is in the closure of each infinite set of points $t_p$. The proof that injective polynomial maps are surjective [[logic.types.ax]] walks along the primes to this limit.
+
+  *A second look*
+
+  The points of $X$ are numbered by $0,2,3,5,7,\ldots$, like the prime ideals $(0),(2),(3),(5),\ldots$ of $\mathbb Z$. In the usual topology on the set of prime ideals the point $(0)$ lies in every nonempty open set, so that space is not a Hausdorff space. The topology of $X$ has more open sets. In it for each prime $p$ also the set $\{t_p\}$ is open.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.space-of-theories
+  capability: read
+  reason: The space of all possible worlds.
+- atom: logic.models.closed-fields
+  capability: apply
+  reason: The characteristic decides every sentence.
+relations:
+- relation: same-idea-as
+  target: logic.compact.eg-sizes
+  reason: Again one point is the limit of a sequence.
+parts:
+- id: the-points
+  title: The points
+- id: the-topology
+  title: The topology
+- id: what-one-sees
+  title: What one sees
+- id: a-second-look
+  title: A second look

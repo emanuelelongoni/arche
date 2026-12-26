@@ -1,0 +1,20 @@
+id: logic.compact.simple-subgroups
+kind: statement
+cluster: logic-compact
+status: draft
+title: Small simple groups inside large ones
+gist: Every countable set of elements of an infinite simple group lies in a countable simple subgroup.
+body: Let $G$ be an infinite simple group and let $A\subseteq G$ be a finite or countable set. Then there is a countable
+  infinite simple subgroup $H$ of $G$ with $A\subseteq H$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.lowenheim-skolem
+  capability: read
+  reason: Elementary substructures of a given size.
+relations:
+- relation: illuminates
+  target: logic.compact.false-simple-groups
+  reason: No list of sentences says that a group is simple, and yet simplicity passes to these subgroups.

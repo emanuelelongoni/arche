@@ -1,0 +1,37 @@
+id: logic.compact.infinitely-many.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Carry one sentence each way
+gist: That there are solutions beyond every bound is a sentence, and that there are none beyond a fixed bound is
+  one too.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For each natural number $k$ the sentence "if $x\le k$, then $x=0$ or $x=1$ or … or $x=k$" is true in $\mathbb N$ for all $x$. So it is true in $M$. As $<$ is a total order in $\mathbb N$, it is one in $M$. So a new element is larger than $k$.
+
+  *Step 2.* Suppose that $\varphi(n)$ is true for infinitely many $n$. Then the sentence $\forall y\,\exists x\,(y<x\land\varphi(x))$ is true in $\mathbb N$, so also in $M$. Take a new element for $y$. The element $x$ that one gets is larger than a new element, so larger than every natural number. So it is new.
+
+  *Step 3.* Suppose that $\varphi(n)$ is true for only finitely many $n$. Let $k$ be larger than all of them. Then the sentence $\forall x\,(\varphi(x)\to x<k)$ is true in $\mathbb N$, so also in $M$. By (a) no new element has the property $\varphi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.infinitely-many
+requires:
+- atom: logic.models.nonstandard
+  capability: read
+  reason: The same sentences are true in both structures.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Nothing new lies below a number
+- id: s2
+  output: Suppose that $\varphi(n)$ is true for infinitely many $n$.
+  title: From infinitely many to a new one
+- id: s3
+  output: Suppose that $\varphi(n)$ is true for only finitely many $n$.
+  title: From a new one to infinitely many

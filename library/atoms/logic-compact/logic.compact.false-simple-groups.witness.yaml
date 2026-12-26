@@ -1,0 +1,50 @@
+id: logic.compact.false-simple-groups.witness
+kind: witness
+cluster: logic-compact
+status: draft
+title: Longer and longer products
+gist: In large alternating groups one needs more and more conjugates of a 3-cycle, and in the limit no number is
+  enough.
+body: |-
+  *The example*
+
+  *Step 1.* Suppose that $T$ is such a set. Add two constants $g$ and $h$, the sentence $g\ne1$, and for each $k\ge1$ the sentence $\sigma_k$: $h$ is not a product of at most $k$ factors of the form $xgx^{-1}$ or $xg^{-1}x^{-1}$. This is one sentence, since there are only finitely many ways to choose the number of factors and the signs.
+
+  *Step 2.* Every finite part has a model. Let $k$ be the largest number for which $\sigma_k$ occurs, and let $n=3k+5$. The group $A_n$ is simple by [[grp.permutations.an-simple]]. Let $g$ be the $3$-cycle $(1\,2\,3)$, and let $h$ be a product of $k+1$ disjoint $3$-cycles. A conjugate of $g$ or $g^{-1}$ is a $3$-cycle. So a product of at most $k$ of them moves at most $3k$ points. But $h$ moves $3k+3$ points. So $\sigma_1,\ldots,\sigma_k$ are true.
+
+  *Step 3.* By [[logic.models.compactness]] there is a model $G$ of everything. As a model of $T$ it is simple. The products of conjugates of $g$ and $g^{-1}$ form a normal subgroup of $G$ that contains $g\ne1$. So it is $G$, and $h$ is such a product, with some number $k$ of factors. This contradicts $\sigma_k$.
+
+  *What is true*
+
+  For each fixed $k$ one can say "for all $g\ne1$ and all $h$, $h$ is a product of at most $k$ conjugates of $g$ and $g^{-1}$". The groups with more than one element in which this is true are simple. But no $k$ is enough for all simple groups.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.compact.false-simple-groups
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: All demands together have a model.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Alternating groups on at least five points are simple.
+relations:
+- relation: illuminates
+  target: grp.renaming.three-cycle
+  reason: There the number of factors that is needed is bounded by a number that grows with the degree.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Suppose that $T$ is such a set.
+  title: The demands
+- id: s2
+  output: Every finite part has a model.
+  title: Finite parts
+- id: s3
+  output: By [[logic.models.compactness]] there is a model $G$ of everything.
+  title: The contradiction

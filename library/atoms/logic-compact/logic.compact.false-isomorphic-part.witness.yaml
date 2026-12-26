@@ -1,0 +1,37 @@
+id: logic.compact.false-isomorphic-part.witness
+kind: witness
+cluster: logic-compact
+status: draft
+title: Who is the smallest?
+gist: Without the zero the one is the smallest number, and with it the one is not.
+body: |-
+  *The example*
+
+  *Step 1.* Let $M$ be $\{0,1,2,\ldots\}$ with its order, and $N$ the part $\{1,2,3,\ldots\}$. The map $n\mapsto n+1$ is an isomorphism from $M$ to $N$. Let $\varphi(x)$ be the formula "there is no $y$ with $y<x$". Then $\varphi(1)$ is true in $N$ and false in $M$.
+
+  *Step 2.* By [[logic.sentences.isomorphism]] the same *sentences* are true in $M$ and $N$. The isomorphism takes $0$ to $1$. So the number $1$ has in $N$ the properties that $0$ has in $M$. The claim speaks about one and the same element in both structures.
+
+  *What is true*
+
+  A part $N$ is elementary if for every formula $\varphi(x,y_1,\ldots,y_k)$ and all values $b_i\in N$ the following holds: if some $a\in M$ makes $\varphi(a,b_1,\ldots,b_k)$ true in $M$, then some $a\in N$ does so in $M$. This is the first step of the proof of [[logic.models.lowenheim-skolem]]. Here $\varphi(x,y)$ is $x<y$ and $b=1$. The only witness is $0$, and it is missing in $N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.compact.false-isomorphic-part
+requires:
+- atom: logic.sentences.isomorphism
+  capability: apply
+  reason: Isomorphic structures have the same true sentences.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Let $M$ be $\{0,1,2,\ldots\}$ with its order, and $N$ the part $\{1,2,3,\ldots\}$.
+  title: The numbers without zero
+- id: s2
+  output: By [[logic.sentences.isomorphism]] the same *sentences* are true in $M$ and $N$.
+  title: What went wrong

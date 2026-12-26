@@ -1,0 +1,49 @@
+id: logic.compact.blocks.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Take the half
+gist: Half of a new number is new and far below it, its double is far above it, and the half of a sum lies between.
+body: |-
+  *The argument*
+
+  In $\mathbb N$ the following are true for all elements, and they can be said by sentences. So they are true in $M$. The usual rules for sums and for the order hold. If $x+z=y+z$, then $x=y$. If $x<y$, then $y=x+z$ for some $z\ne0$. Every $x\ne0$ is $y+1$ for some $y$, and nothing lies between $y$ and $y+1$. Every $x$ is $y+y$ or $y+y+1$ for some $y$.
+
+  *Step 1.* The block of $0$ is $\mathbb N$, and each other block is ordered like $\mathbb Z$. If $a=0+n$, then $a\in\mathbb N$, and $0=a+n$ is only possible for $a=0$. Now let $c$ be new. Then $c$ is not $0$, so there is $c-1$ with $(c-1)+1=c$, and $c-1$ is new too. In this way one gets $c-1,c-2,\ldots$ The block of $c$ consists of these elements and of $c,c+1,c+2,\ldots$, and they are ordered like $\mathbb Z$.
+
+  *Step 2.* If $a<b$ are not near, then every element of the block of $a$ is below every element of the block of $b$. Let $b=a+z$. Then $z\notin\mathbb N$, so $z$ is new and larger than every natural number. Let $a'$ be near $a$ and $b'$ near $b$. There is $n\in\mathbb N$ with $a'\le a+n$ and $b\le b'+n$. Since $2n<z$, we get $a'+n\le a+2n<a+z=b\le b'+n$, so $a'<b'$. This proves the rest of (a).
+
+  *Step 3.* There is no first and no last block among the new ones. Let $c$ be new, and let $c=h+h$ or $c=h+h+1$. If $h$ were in $\mathbb N$, then $c$ would be too. So $h$ is new. As $c$ is $h+h$ or $h+(h+1)$ and the second summand is new, $h$ lies below $c$ and is not near $c$. In the same way $c+c$ lies above $c$ and is not near $c$.
+
+  *Step 4.* Between two blocks there is a third. Let $a<b$ be new and not near, and let $a+b=m+m$ or $a+b=m+m+1$. Then $a\le m\le b$. If $m=a+n$ with $n\in\mathbb N$, then $a+b=a+a+2n$ or $a+b=a+a+2n+1$, so $b=a+2n$ or $b=a+2n+1$, against the assumption. If $b=m+n$, then $a+m+n=m+m$ or $a+m+n=m+m+1$. So $a+n=m$ or $a+n=m+1$, and $m$ would be near $a$, which was just excluded. So $m$ is near neither of the two. By Step 2 its block lies between their blocks. $\blacksquare$
+
+  *Remarks*
+
+  If $M$ is countable, there are countably many blocks. By Cantor's theorem [[logic.models.dense-orders]] the blocks other than $\mathbb N$ are then ordered like $\mathbb Q$. So all countable $M$ with new elements are the same as ordered sets. As structures with $+$ and $\cdot$ they are not all the same [[x.logic.compact.which-primes]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.blocks
+requires:
+- atom: logic.compact.infinitely-many
+  capability: apply
+  reason: New elements are larger than all natural numbers.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The block of $0$ is $\mathbb N$, and each other block is ordered like $\mathbb Z$.
+  title: One block
+- id: s2
+  output: If $a<b$ are not near, then every element of the block of $a$ is below every element of the block of $b$.
+  title: Two blocks
+- id: s3
+  output: There is no first and no last block among the new ones.
+  title: No first and no last
+- id: s4
+  output: Between two blocks there is a third.
+  title: Always another one between

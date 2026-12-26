@@ -1,0 +1,37 @@
+id: logic.compact.countable.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: A proof is finite
+gist: If there is no model, a contradiction can be derived, and the derivation uses only a finite part.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. A derivation of $\bot$ from $T$ would use only finitely many sentences of $T$, and it would be a derivation of $\bot$ from this finite part $T_0$. By [[logic.sentences.soundness]] $\bot$ would be true in a model of $T_0$. But $T_0$ has a model, and $\bot$ is never true. So $T$ is consistent, and by [[logic.truth.model-existence]] it has a finite or countable model.
+
+  *Step 2.* Part (b) holds. By [[logic.truth.completeness]] $\varphi$ can be derived from $T$. The derivation uses only a finite part $T_0$ of $T$. By [[logic.sentences.soundness]] $\varphi$ is true in every model of $T_0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.countable
+requires:
+- atom: logic.truth.model-existence
+  capability: apply
+  reason: A consistent set of sentences has a finite or countable model.
+- atom: logic.truth.completeness
+  capability: apply
+  reason: What is true in all models can be derived.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: What can be derived is true in all models.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A model of everything
+- id: s2
+  output: Part (b) holds.
+  title: A finite reason

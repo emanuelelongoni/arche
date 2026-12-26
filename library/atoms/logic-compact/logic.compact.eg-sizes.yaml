@@ -1,0 +1,37 @@
+id: logic.compact.eg-sizes
+kind: example
+cluster: logic-compact
+status: draft
+title: The sizes 1, 2, 3 and so on, and infinite
+gist: With nothing but the equality sign the possible worlds form a sequence of points that converges to one more
+  point.
+body: |-
+  *The points*
+
+  Take the language without symbols. A structure is a non-empty set. For each $n\ge1$ all sets with $n$ elements have the same true sentences. This gives a point $t_n$. By [[logic.truth.eg-only-equality]] all infinite sets have the same true sentences too. This gives one more point $t_\infty$. They are all different, since for each $n$ there is a sentence $\varepsilon_n$ that says "there are exactly $n$ elements".
+
+  *The topology*
+
+  Each single point $t_n$ is an open set, namely $[\varepsilon_n]$. An open set that contains $t_\infty$ contains a set $[\varphi]$ with $\varphi$ true in all infinite sets. By [[logic.truth.eg-only-equality]] there is $N$ such that $\varphi$ is true in every set with at least $N$ elements. So every open set around $t_\infty$ contains all but finitely many of the points $t_n$. Conversely each set that contains $t_\infty$ and all but finitely many $t_n$ is open: it is $[\neg\varepsilon_{n_1}\wedge\cdots\wedge\neg\varepsilon_{n_k}]$ if $n_1,\ldots,n_k$ are the missing sizes. So the space looks like the numbers $1,\frac12,\frac13,\ldots$ together with their limit $0$.
+
+  *What one sees*
+
+  Without the point $t_\infty$ the space is not compact, since it is covered by its single points. So the compactness theorem fails if only finite structures are admitted. The sentences "there are at least $n$ elements" show it directly: each finitely many of them have a finite model, and all together have none.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.space-of-theories
+  capability: read
+  reason: The space of all possible worlds.
+- atom: logic.truth.eg-only-equality
+  capability: apply
+  reason: All infinite sets have the same true sentences.
+parts:
+- id: the-points
+  title: The points
+- id: the-topology
+  title: The topology
+- id: what-one-sees
+  title: What one sees

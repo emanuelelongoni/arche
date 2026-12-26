@@ -1,0 +1,57 @@
+id: logic.compact.complex-vote.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: Count the result
+gist: The result is algebraically closed, has characteristic zero and has as many elements as there are real numbers,
+  and only one such field exists.
+body: |-
+  *The argument*
+
+  Let $K$ be the ultraproduct.
+
+  *Step 1.* $K$ is an algebraically closed field of characteristic $0$. The axioms of fields, and for each $n\ge1$ the sentence "every polynomial of degree $n$ with leading coefficient $1$ has a root", are true in all $K_p$. For a prime $q$ the sentence $q\cdot1=0$ is true only in $K_q$. By [[logic.models.los]] the first ones are true in $K$ and the last ones are false.
+
+  *Step 2.* $K$ has at most as many elements as $\mathbb R$. Each $K_p$ is countable, since its elements are roots of polynomials with coefficients in $\mathbb F_p$. So the product of the $K_p$ has at most the size of $\mathbb N^{\mathbb N}$, which is that of $\mathbb R$ by [[set.size.continuum]]. Every element of $K$ is the class of an element of the product.
+
+  *Step 3.* $K$ has at least as many elements as $\mathbb R$. Let $p_1<p_2<\cdots$ be the primes. The field $K_{p_n}$ is infinite. So there is an injective map $j_n$ from the set of the sequences of zeros and ones of length $n$ to $K_{p_n}$. For an infinite sequence $s$ of zeros and ones let $s|n$ be its beginning of length $n$, and let $a(s)$ be the class of the family with the member $j_n(s|n)$ at $p_n$. If $s\ne t$, then $s|n\ne t|n$ for all sufficiently large $n$. So the two families agree at only finitely many places, and $a(s)\ne a(t)$, as $\mathcal U$ contains no finite set. There are as many such sequences as real numbers.
+
+  *Step 4.* Parts (a) and (b) hold. By [[set.size.schroeder-bernstein]] $K$ has the size of $\mathbb R$. By [[fld.transcendental.steinitz]] $K$ is isomorphic to $\mathbb C$. An ultrafilter as assumed exists by [[top.compact.ultrafilter]] (a), applied to the sets whose complement is finite. Let a sentence be true in $K_p$ for all $p$ outside a finite set $E$. As $E\notin\mathcal U$, the complement of $E$ is in $\mathcal U$. So the sentence is true in $K$ by [[logic.models.los]], and in $\mathbb C$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.complex-vote
+requires:
+- atom: logic.models.los
+  capability: apply
+  reason: Sentences pass to the ultraproduct.
+- atom: fld.transcendental.steinitz
+  capability: apply
+  reason: An algebraically closed field of characteristic 0 with the size of the line is the field of the complex
+    numbers.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: There is an ultrafilter without finite sets.
+- atom: set.size.continuum
+  capability: apply
+  reason: Sequences of natural numbers are as many as the real numbers.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Two injections give a bijection.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $K$ is an algebraically closed field of characteristic $0$.
+  title: Which field is it?
+- id: s2
+  output: $K$ has at most as many elements as $\mathbb R$.
+  title: Not too large
+- id: s3
+  output: $K$ has at least as many elements as $\mathbb R$.
+  title: Large enough
+- id: s4
+  output: Parts (a) and (b) hold.
+  title: The isomorphism and the sentences

@@ -81,4 +81,50 @@ theorem noSwap (g : FreeGroup X) {u v : FreeGroup X} (e : (tree X).Adj u v)
   have c : y = bar y := distinct u (show u * mk [y] = u * mk [bar y] by rw [mk_bar, eq_mul_inv_iff_mul_eq]; exact b)
   cases y with | mk x s => cases s <;> simp [bar] at c
 
+
+def edge (p : FreeGroup X × X) := s(p.1,p.1 * of p.2)
+
+theorem edges {u v : FreeGroup X} : (tree X).Adj u v ↔ s(u,v) ∈ Set.range edge := by
+  constructor
+  · intro h
+    obtain ⟨⟨x,_|_⟩, rfl⟩ := adj.mp h
+    · refine ⟨(u * (of x)⁻¹,x), ?_⟩
+      change s(u * (of x)⁻¹,u * (of x)⁻¹ * of x) = s(u,u * (of x)⁻¹)
+      rw [inv_mul_cancel_right,Sym2.eq_swap]
+    · exact ⟨(u,x),rfl⟩
+  · rintro ⟨⟨g,x⟩,h⟩
+    have e : (tree X).Adj g (g * of x) := adj.mpr ⟨(x,true),rfl⟩
+    rcases Sym2.eq_iff.mp h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · exact e
+    · exact e.symm
+
+theorem edge_inj : Function.Injective (edge (X := X)) := by
+  rintro ⟨g,x⟩ ⟨k,y⟩ h
+  change s(g,g * of x) = s(k,k * of y) at h
+  rcases Sym2.eq_iff.mp h with ⟨rfl,e⟩ | ⟨rfl,e⟩
+  · exact Prod.ext rfl (FreeGroup.of_injective (mul_left_cancel e))
+  · have c : (y,true) = (x,false) := distinct k
+      (show k * of y = k * (of x)⁻¹ from eq_mul_inv_iff_mul_eq.mpr e)
+    simp at c
+
+theorem fixed (g : H) (u : FreeGroup X) (h : g • u = u) : g = 1 :=
+  Subtype.ext (mul_right_cancel (h.trans (one_mul u).symm : g.val * u = 1 * u))
+
+theorem certificate (H : Subgroup (FreeGroup X)) :
+    (tree X).IsTree ∧
+    (∀ u v, (tree X).Adj u v ↔ ∃ y : X × Bool, u * mk [y] = v) ∧
+    (∀ u : FreeGroup X, Function.Injective (fun y : X × Bool => u * mk [y])) ∧
+    (∀ u v, (tree X).Adj u v ↔ s(u,v) ∈ Set.range edge) ∧
+    Function.Injective (edge (X := X)) ∧
+    (∀ g u v : FreeGroup X, (tree X).Adj u v → (tree X).Adj (g * u) (g * v)) ∧
+    (∀ g u : FreeGroup X, g * u = u → g = 1) ∧
+    (∀ g u v : FreeGroup X, (tree X).Adj u v → g * u = v → g * v = u → False) ∧
+    (∀ (g : H) u v, (tree X).Adj u v → (tree X).Adj (g • u) (g • v)) ∧
+    (∀ (g : H) (u : FreeGroup X), g • u = u → g = 1) ∧
+    (∀ (g : H) u v, (tree X).Adj u v → g • u = v → g • v = u → False) ∧
+    ∀ d v, v ∈ MulAction.orbit H d ↔ coset H d = coset H v :=
+  ⟨isTree,fun _ _ => adj,distinct,fun _ _ => edges,edge_inj,fun g _ _ => left g,
+   fun _ u h => mul_right_cancel (h.trans (one_mul u).symm),fun g _ _ => noSwap g,
+   fun g _ _ => act g,fixed,fun g _ _ => noSwap g.val,orbit H⟩
+
 end Arche.Lessons.Astra.FreeNielsenSchreier1.Action

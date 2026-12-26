@@ -33,7 +33,7 @@ lemma unions {C : Set (Set V)} (all : ∀ D ∈ C, Good Γ G v₀ D)
   · intro d hd g hg
     obtain ⟨B,hB,hd⟩ := Set.mem_sUnion.mp hd
     obtain ⟨E,hE,hg⟩ := Set.mem_sUnion.mp hg
-    obtain ⟨U,hU,b,e⟩ := chain.directedOn hB hE
+    obtain ⟨U,hU,b,e⟩ := chain.directedOn B hB E hE
     exact (all U hU).2.2 d (b hd) g (e hg)
 
 lemma extend (h : Good Γ G v₀ D) (hz : Eligible Γ G D z) : Good Γ G v₀ (insert z D) := by
@@ -120,6 +120,37 @@ theorem countable (ht : Γ.IsTree) (G : Type*) [Group G] [MulAction G V]
     | succ n ih =>
       rw [next, step]
       split
-      · exact extend ih (Nat.find_spec _)
+      · rename_i h; exact extend ih (Nat.find_spec h)
       · exact ih
 
+  have hu : Good Γ G v₀ U := by
+    refine unions ?_ ?_ (Set.range_nonempty A)
+    · rintro _ ⟨n,rfl⟩
+      exact good n
+    · rintro _ ⟨m,rfl⟩ _ ⟨n,rfl⟩ _
+      exact (le_total m n).imp (fun h => mono h) (fun h => mono h)
+  refine ⟨hu.1,hu.2.1,full ht act hu ?_⟩
+  intro z hz
+  obtain ⟨j,rfl⟩ := onto z
+  obtain ⟨⟨d,hd,adj⟩,out⟩ := hz
+  obtain ⟨_,⟨m,rfl⟩,hd⟩ := Set.mem_sUnion.mp hd
+  have avail (n : ℕ) : Eligible Γ G (A (m+n)) (list j) := by
+    refine ⟨⟨d,mono (by omega : m ≤ m+n) hd,adj⟩,?_⟩
+    rintro ⟨a,ha,hg⟩
+    exact out ⟨a,Set.mem_sUnion.mpr ⟨_,⟨m+n,rfl⟩,ha⟩,hg⟩
+  have ex (n : ℕ) : ∃ i, Eligible Γ G (A (m+n)) (list i) := ⟨j,avail n⟩
+  let pick (n : ℕ) : Fin (j+1) := ⟨Nat.find (ex n),Nat.lt_succ_of_le (Nat.find_min' (ex n) (avail n))⟩
+  have diff (n k : ℕ) (lt : n < k) : pick n ≠ pick k := by
+    intro eq
+    have mem : list (pick n) ∈ A (m+n+1) := by
+      rw [next, step, dite_eq_left (ex n)]
+      exact Set.mem_insert _ _
+    rw [eq] at mem
+    exact (Nat.find_spec (ex k)).2 ⟨_,mono (by omega : m+n+1 ≤ m+k) mem,1,one_smul _ _⟩
+  have inj : Function.Injective pick := by
+    intro n k eq
+    exact le_antisymm (le_of_not_gt fun h => diff k n h eq.symm) (le_of_not_gt fun h => diff n k h eq)
+  haveI := Finite.of_injective pick inj
+  exact not_finite ℕ
+
+end Arche.Lessons.Astra.FreeNielsenSchreier1.Orbits

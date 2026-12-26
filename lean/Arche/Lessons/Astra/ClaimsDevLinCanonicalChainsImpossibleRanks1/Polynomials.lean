@@ -112,3 +112,33 @@ theorem ranks (t : ℝ) :
     change D t (D t (D t (q a b c d e f))) = 0
     rw [D_q,D_q,D_q]
     simp [q]
+
+/-- Substitute y+s*x for the second variable. -/
+def shear (s : ℝ) : P →ₐ[ℝ] P := aeval ![x, y+C s*x]
+
+lemma shear_q (s a b c d e f : ℝ) :
+    shear s (q a b c d e f) = q a (b+c*s) c (d+e*s+f*s^2) (e+2*f*s) f := by
+  simp [shear, q, x, y, algebraMap_eq, map_ofNat]
+  ring
+
+theorem change_variables :
+    shear (-1) x = x ∧ shear (-1) y = y-x ∧
+    (∀ s p, p ∈ V → shear s p ∈ V ∧ shear (-s) (shear s p) = p) ∧
+    (∀ p ∈ V, pderiv 0 (shear (-1) p) + pderiv 1 (shear (-1) p) =
+      shear (-1) (pderiv 0 p)) := by
+  refine ⟨by simp [shear,x], by simp [shear,x,y,sub_eq_add_neg], ?_, ?_⟩
+  · intro s p hp
+    obtain ⟨a,b,c,d,e,f,rfl⟩ := expand_q p hp
+    rw [shear_q, shear_q]
+    exact ⟨q_mem .., by congr 1 <;> ring⟩
+  · intro p hp
+    obtain ⟨a,b,c,d,e,f,rfl⟩ := expand_q p hp
+    simp [shear,q,x,y,algebraMap_eq,pderiv_X]
+    ring
+
+theorem operators (p : P) :
+    D 0 p = pderiv 0 p ∧ D 1 p = pderiv 0 p + pderiv 1 p := by
+  simp [D]
+
+end
+end Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks1.Polynomials

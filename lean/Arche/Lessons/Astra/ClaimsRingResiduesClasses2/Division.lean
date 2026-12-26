@@ -77,12 +77,48 @@ private lemma cancelInverses (p : ℕ) [Fact p.Prime] (ho : Odd p) :
       · intro i hi; exact ZMod.val_natCast_of_lt (mem_Ico.mp hi).2
       · intro a _; exact ZMod.natCast_zmod_val a
       · intro i _; rfl
-    _ = ∑ a : ZMod p, a⁻¹ := by rw [sum_erase_eq_of_mem (mem_univ _)]; simp
+    _ = ∑ a : ZMod p, a⁻¹ := by simp
     _ = ∑ a : ZMod p, a := Equiv.sum_comp (Equiv.inv (ZMod p)) id
     _ = 0 := by
       have e : -(∑ a : ZMod p, a) = ∑ a : ZMod p, a := by
         rw [← sum_neg_distrib]
         exact Equiv.sum_comp (Equiv.neg (ZMod p)) id
-      apply (mul_eq_zero.mp _).resolve_left hn
-      rw [two_mul, ← e] -- pair each residue with its negative
+      refine (mul_eq_zero.mp ?_).resolve_left hn
+      rw [two_mul]; nth_rw 1 [← e] -- pair each residue with its negative
       exact neg_add_cancel _
+
+theorem harmonic_sum :
+    (∑ i ∈ Ico 1 (5 : ℕ), (i : ℚ)⁻¹) = 25 / 12 ∧
+    ∀ p : ℕ, p.Prime → Odd p → ∀ a b : ℤ, b ≠ 0 →
+      (a : ℚ) / b = ∑ i ∈ Ico 1 p, (i : ℚ)⁻¹ → (p : ℤ) ∣ a := by
+  constructor
+  · norm_num [show Ico 1 (5 : ℕ) = {1,2,3,4} by decide]
+  intro p hp ho a b hb he
+  letI : Fact p.Prime := ⟨hp⟩
+  let s := Ico 1 p
+  let d : ℤ := ∏ i ∈ s, (i : ℤ)
+  let c : ℤ := ∑ i ∈ s, ∏ j ∈ s.erase i, (j : ℤ)
+  have den (i) (hi : i ∈ s) : (i : ZMod p) ≠ 0 :=
+    mt (ZMod.natCast_eq_zero_iff i p).mp (Nat.not_dvd_of_pos_of_lt (mem_Ico.mp hi).1 (mem_Ico.mp hi).2)
+  have dc : (d : ZMod p) ≠ 0 := by
+    unfold d
+    push_cast
+    exact prod_ne_zero_iff.mpr den
+  have cc : (c : ZMod p) = 0 := by
+    unfold c
+    push_cast
+    rw [← common s den, cancelInverses p ho, zero_mul]
+  have q : (a : ℚ) / b * d = c := by
+    rw [he]
+    unfold d c
+    push_cast
+    apply common
+    intro i hi
+    exact_mod_cast (show i ≠ 0 from Nat.ne_of_gt (mem_Ico.mp hi).1)
+  rw [div_mul_eq_mul_div, div_eq_iff (by exact_mod_cast hb)] at q
+  have z : a * d = c * b := by exact_mod_cast q
+  have zp := congrArg (fun i : ℤ => (i : ZMod p)) z
+  simp only [Int.cast_mul, cc, zero_mul] at zp
+  exact (ZMod.intCast_zmod_eq_zero_iff_dvd a p).mp ((mul_eq_zero.mp zp).resolve_right dc)
+
+end Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Division

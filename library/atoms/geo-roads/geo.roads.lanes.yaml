@@ -12,7 +12,7 @@ body: |-
 
   (b) If $d\kappa(s)\le1$ for all $s$, the length of $\gamma_d$ is $L-2\pi md$.
 
-  In particular, let $\gamma$ have no crossings and be run through with the inside on its left, so that $m=1$. Then the lane at the distance $d>0$ outside is longer by $2\pi d$ as long as no bend to the right has a radius less than $d$.
+  If $\gamma$ has no crossings, then $m$ is $1$ or $-1$ by [[geo.curves.rotation-index]]. Let it be run through in the direction with $m=1$. One says that the inside is then on the left. The lane at the distance $d>0$ on the right, that is, outside, is longer by $2\pi d$ as long as no bend to the right has a radius less than $d$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -21,7 +21,6 @@ requires:
 - atom: geo.curves.curvature
   capability: read
   reason: It defines the direction, the normal vector and the curvature.
-relations:
-- relation: uses
-  target: geo.curves.rotation-index
+- atom: geo.curves.rotation-index
+  capability: read
   reason: For a road without crossings the number of turns is one or minus one.

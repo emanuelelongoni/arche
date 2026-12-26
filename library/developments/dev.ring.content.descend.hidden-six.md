@@ -38,7 +38,7 @@ First take the fractions out of the given factor: $\tfrac12X + \tfrac13 = \tfrac
 The *content* of a polynomial with whole coefficients that is not $0$ is the greatest whole number that divides all its coefficients. The content of $20X^2 - 30X + 50$ is $10$.
 
 :::atom ring.content.primitive | Primitive polynomials
-Let $R$ be an [integral domain][^domain]. A polynomial with coefficients in $R$ is **primitive** if only units of $R$ divide all its coefficients. For $R = \mathbb{Z}$ this means that its content is $1$.
+Let $R$ be an [integral domain][^domain]. A polynomial with coefficients in $R$ is **primitive** if only units of $R$ divide all its coefficients. A polynomial over $\mathbb{Z}$ is primitive exactly if it is not $0$ and has the content $1$.
 :::
 
 [^domain]: A commutative ring with $1 \ne 0$ in which a product is $0$ only if a factor is. A *unit* is an element with an inverse in the ring.
@@ -71,7 +71,7 @@ The same works for every prime $p$, and one can say it without a sum. Replace al
 
 In particular, if a whole number other than $\pm1$ divides all coefficients of a product, so does one of its prime factors $p$, and then $p$ divides all coefficients of one factor.
 
-[^mod]: The numbers $0, 1, \dots, p - 1$ are added and multiplied like hours on a clock with $p$ hours. [Which maps start at a quotient?](/read/dev.ring.quotient.kill.maps-out)
+[^mod]: The numbers $0, 1, \dots, p - 1$ are added and multiplied like hours on a clock with $p$ hours. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 :::atom ring.content.gauss | Gauss's lemma
 The product of two primitive polynomials with whole coefficients is primitive.
@@ -137,13 +137,13 @@ In the same way $2X + 1 - w$ is primitive. But their product is divisible by $2$
 
 [^no]: A constant that divides $2$ and $3$ divides $1$. In a product $(aX + b)(cX + d)$ we would have $ac = 2$. Only $\pm1$ and $\pm2$ divide $2$, as we shall see. So $a$ or $c$ is $\pm1$, and $-\tfrac ba$ or $-\tfrac dc$ would be a root among our numbers. But the roots are $\tfrac12(-1 \pm w)$.
 
-This is no accident. Whenever $q$ cannot be split and divides a product $ab$, but neither $a$ nor $b$, look at
+This is no accident. Whenever an irreducible element $q$ divides a product $ab$, but neither $a$ nor $b$, look at
 
 $$\begin{aligned} &(qX + a)(qX + b) \\ &\quad = q^2X^2 + q(a + b)X + ab . \end{aligned}$$
 
 Both factors are primitive, since only units divide both $q$ and $a$, or both $q$ and $b$: a divisor of $q$ is a unit or $q$ times a unit, and $q$ divides neither $a$ nor $b$. But $q$ divides the whole product. So Gauss's lemma holds only where such a $q$ does not exist.
 
-And if each irreducible element is prime, then [factorisation is unique](/read/dev.ring.factors.pid-unique.two-halves), up to order and units. Conversely, with unique factorisation every element that is not $0$ or a unit has a prime factor, and the proof of Gauss's lemma works.
+And if each irreducible element is prime, then [two factorisations of the same element into irreducible elements agree](/read/dev.ring.factors.pid-unique.two-halves), up to order and units. For unique factorisation one also needs that every element, other than $0$ and the units, has such a factorisation. Conversely, with unique factorisation every element that is not $0$ or a unit has a prime factor, and the proof of Gauss's lemma works.
 
 :::atom ring.factoring.gauss-converse | Gauss's lemma and unique factorisation
 Let $D$ be an integral domain in which every element that is neither $0$ nor a unit is a product of irreducible elements. Then the product of two primitive polynomials with coefficients in $D$ is always primitive if and only if $D$ has unique factorisation.
@@ -171,7 +171,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A polynomial with rational coefficients, not $0$, is a rational number times a primitive polynomial with whole coefficients.
 - Gauss's lemma: products of primitive polynomials with whole coefficients are primitive. Modulo a prime, a product is $0$ only if a factor is.
 - If a polynomial with whole coefficients can be split into two factors of positive degree with rational coefficients, then one can move a suitable number from one to the other, and both get whole coefficients.
-- Gauss's lemma needs that elements which cannot be split are prime. Where such an element is not prime, the lemma fails.
+- Gauss's lemma needs that every irreducible element is prime. Where an irreducible element is not prime, the lemma fails.
 :::
 
 ## Problems

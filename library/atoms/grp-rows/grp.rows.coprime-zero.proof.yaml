@@ -1,0 +1,57 @@
+id: grp.rows.coprime-zero.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: An average that is an algebraic integer
+gist: Since the two numbers are coprime, the value divided by the degree is an algebraic integer, and it is an average
+  of roots of unity, so it is zero or all the roots are equal.
+body: |-
+  *The argument*
+
+  *Step 1.* There are integers $u,v$ with $u|C|+v\chi(e)=1$. Multiply by $\frac{\chi(c)}{\chi(e)}$:
+  $$\frac{\chi(c)}{\chi(e)}=u\,\frac{|C|\chi(c)}{\chi(e)}+v\,\chi(c).$$
+  The fraction on the right side is an algebraic integer by [[grp.chars.central-character]], and $\chi(c)$ is one as a sum of roots of unity. So the left side is an algebraic integer by [[grp.chars.integers]].
+
+  *Step 2.* By [[grp.extensions.character-values]] there is a basis of eigenvectors of $\rho(c)$, and the $\chi(e)$ eigenvalues are roots of unity. The left side is their average. By [[grp.chars.average]] it is $0$ or all eigenvalues are equal. In the first case $\chi(c)=0$. In the second case $\rho(c)$ is a multiple of the identity. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.coprime-zero
+requires:
+- atom: grp.chars.central-character
+  capability: apply
+  reason: The size of the class times the value divided by the degree is an algebraic integer.
+- atom: grp.chars.average
+  capability: apply
+  reason: An average of roots of unity that is an algebraic integer is zero, or the roots are equal.
+- atom: grp.chars.integers
+  capability: apply
+  reason: Sums and products of algebraic integers.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: There is a basis of eigenvectors, and the eigenvalues are roots of unity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $u,v$ with $u|C|+v\chi(e)=1$.
+  title: An algebraic integer
+- id: s2
+  output: By [[grp.extensions.character-values]] there is a basis of eigenvectors of $\rho(c)$, and the $\chi(e)$
+    eigenvalues are roots of unity.
+  title: An average
+hypotheses:
+- hypothesis: The two numbers are coprime
+  used_in:
+  - s1
+  note: To divide by the degree alone.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/CoprimeZero.lean
+  declaration: Arche.Lessons.Next.N11Rows.CoprimeZero.coprime_zero
+  scope: 'For an irreducible complex representation of a finite group on a space V of finite dimension, a class
+    C whose size is coprime to dim V, and c in C: the character is 0 at c, or the operator of c is a multiple of
+    the identity. The steps are those of the prose: integers u and v from the coprimality, the equation that makes
+    the value divided by the degree an algebraic integer, a basis of eigenvectors with roots of unity as eigenvalues,
+    and the certified theorem on averages of roots of unity. The degree is written as the dimension of V.'

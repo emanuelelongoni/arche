@@ -44,5 +44,25 @@ import Arche.Lessons.Next.N11Quiet.OrdersMultiply
 import Arche.Lessons.Next.N11Quiet.OverS3
 import Arche.Lessons.Next.N11Quiet.TwoCommutators
 import Arche.Lessons.Next.N11Quiet.WayToCommutator
+import Arche.Lessons.Next.N11Rows.AFourFromClasses
+import Arche.Lessons.Next.N11Rows.AverageByProduct
+import Arche.Lessons.Next.N11Rows.ClassNumbers
+import Arche.Lessons.Next.N11Rows.Coefficient
+import Arche.Lessons.Next.N11Rows.Columns
+import Arche.Lessons.Next.N11Rows.CommutatorCoefficient
+import Arche.Lessons.Next.N11Rows.CoprimeZero
+import Arche.Lessons.Next.N11Rows.FiveAndTwelve
+import Arche.Lessons.Next.N11Rows.GaloisValues
+import Arche.Lessons.Next.N11Rows.HalfWithoutProducts
+import Arche.Lessons.Next.N11Rows.ManyFactors
+import Arche.Lessons.Next.N11Rows.NormalSubgroups
+import Arche.Lessons.Next.N11Rows.OddOrder
+import Arche.Lessons.Next.N11Rows.OneFaithfulRow
+import Arche.Lessons.Next.N11Rows.RealClasses
+import Arche.Lessons.Next.N11Rows.SmallestDegree
+import Arche.Lessons.Next.N11Rows.SquaresOfTheAbelianisation
+import Arche.Lessons.Next.N11Rows.Surfaces
+import Arche.Lessons.Next.N11Rows.ThreeSets
+import Arche.Lessons.Next.N11Rows.ZerosFromSizes
 
 -- Certificates of lane n11 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n11` writes the imports.

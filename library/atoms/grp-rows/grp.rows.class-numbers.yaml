@@ -1,0 +1,28 @@
+id: grp.rows.class-numbers
+kind: statement
+cluster: grp-rows
+status: draft
+title: The table comes from the multiplication of classes
+gist: The way in which the conjugacy classes multiply gives equations for one number for each class, and their solutions
+  are the rows of the character table.
+body: |-
+  Let $G$ be a finite group. For classes $C,D,E$ of conjugate elements let $n_{CDE}$ be the number of pairs $(x,y)\in C\times D$ with $xy=z$, where $z$ is a fixed element of $E$. This number does not depend on $z$. Consider the families $(w_C)$ of complex numbers, one for each class, with
+  $$w_{\{e\}}=1,\qquad w_Cw_D=\sum_En_{CDE}\,w_E\quad\text{for all }C,D .$$
+
+  (a) They are exactly the families $w_C=\dfrac{|C|\,\chi(C)}{\chi(e)}$ for the irreducible complex characters $\chi$ of $G$, where $\chi(C)$ is the value on $C$. Different $\chi$ give different families.
+
+  (b) For such a family $\displaystyle\chi(e)^2=|G|\Big/\sum_C\frac{|w_C|^2}{|C|}$.
+
+  So the numbers $n_{CDE}$ determine the character table.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.central-character
+  capability: read
+  reason: A class acts on an irreducible representation as a number.
+relations:
+- relation: contrasts-with
+  target: grp.extensions.false-character-table-determines-group
+  reason: The table does not determine the group, so the products of the classes do not determine it either.

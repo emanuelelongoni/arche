@@ -1,0 +1,47 @@
+id: logic.ordinals.lines.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Give each member of the line a step of its own
+gist: The heights of the steps are 1, one half, one quarter and so on, in the order of a list and not in the order
+  of the line.
+body: |-
+  *The argument*
+
+  *Step 1.* If there is such an $f$, its values form a set of real numbers that is well-ordered by the usual order. By [[set.choice.well-ordered-reals]] it is countable. As $f$ is injective, $\alpha$ is finite or countable.
+
+  *Step 2.* Let $\alpha$ be finite or countable, and let $a_0,a_1,a_2,\ldots$ be a list of its elements, each of them once. For $x\in\alpha$ let $f(x)$ be the sum of the numbers $2^{-j}$ over all $j$ with $a_j<x$. Then $0\le f(x)\le2$. If $x<y$ and $x=a_i$, then $f(y)$ contains all summands of $f(x)$ and also $2^{-i}$. So $f(x)<f(y)$. Let $\lambda<\alpha$ be a limit ordinal and $\varepsilon>0$. Finitely many summands of $f(\lambda)$ have a sum larger than $f(\lambda)-\varepsilon$. They belong to finitely many $a_j<\lambda$. As $\lambda$ is a limit ordinal, there is $x<\lambda$ larger than all of these, and $f(x)>f(\lambda)-\varepsilon$. This proves (a) and (b).
+
+  *Step 3.* Part (c) holds. By the assumption on $f$ all values lie between $0$ and $2$. Let $r$ be the limit of a sequence $f(x_0),f(x_1),\ldots$ If some $x$ occurs infinitely often, then $r=f(x)$. Otherwise one can choose a part of the sequence that is strictly increasing: take a member $x_n$ that is as small as possible and occurs there for the last time, then one that is as small as possible among all later ones, and so on. Let $\lambda$ be the least upper bound of this part. It is at most the largest element of $\alpha$, so $\lambda\in\alpha$, and it is a limit ordinal. As $f$ is increasing, the limit of the values is $\sup_{x<\lambda}f(x)=f(\lambda)$. So $r=f(\lambda)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.lines
+requires:
+- atom: set.choice.well-ordered-reals
+  capability: apply
+  reason: Well-ordered sets of real numbers are countable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is such an $f$, its values form a set of real numbers that is well-ordered by the usual order.
+  title: Only countable lines
+- id: s2
+  output: Let $\alpha$ be finite or countable, and let $a_0,a_1,a_2,\ldots$ be a list of its elements, each of them
+    once.
+  title: Steps of all heights
+- id: s3
+  output: Part (c) holds.
+  title: Closed
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Lines.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Lines.lines
+  scope: 'All three parts, for Mathlib''s ordinals, with the ordinal α read as the set of all smaller ordinals.
+    The steps are those of the prose: the values form a well-ordered set of reals, countable by the certificate
+    of set.choice.well-ordered-reals; the map is the sum of 2^-j over the numbers j of the elements before x; closedness
+    by a constant or strictly increasing part of a sequence. The elements are numbered by an injective map to the
+    natural numbers, which may leave numbers unused, where the prose has a list without gaps. "Between 0 and 2"
+    includes both ends.'

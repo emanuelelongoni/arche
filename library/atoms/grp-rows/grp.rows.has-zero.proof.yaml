@@ -1,0 +1,71 @@
+id: grp.rows.has-zero.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: Whole numbers leave no room below one
+gist: The product of the values at all generators of a cyclic group is an integer, so if no value is zero the average
+  of the squares is at least one there, and the total becomes too large.
+body: |-
+  *The argument*
+
+  Suppose that $\chi(g)\ne0$ for all $g$.
+
+  *Step 1.* Let $c\in G$ have the order $n>1$, and let $J$ be the set of the numbers $j$ with $1\le j<n$ that are coprime to $n$. The elements $c^j$ with $j\in J$ are the generators of $\langle c\rangle$. Let $\zeta=e^{2\pi i/n}$, and let $\zeta^{a_1},\dots,\zeta^{a_d}$ be the eigenvalues of $c$. Then $\chi(c^j)=\sum_i\zeta^{ja_i}$. By [[fld.galois.cyclotomic]] there is for each $j\in J$ an automorphism $\sigma_j$ of $\mathbb Q(\zeta)$ with $\sigma_j(\zeta)=\zeta^j$, so $\sigma_j(\chi(c))=\chi(c^j)$. These are all automorphisms of the Galois extension $\mathbb Q(\zeta)/\mathbb Q$. So $\prod_{j\in J}\chi(c^j)$ is fixed by all of them, and it is rational. It is an algebraic integer, so it is an integer by [[grp.chars.integers]], and it is not $0$. Hence $\prod_{j\in J}|\chi(c^j)|^2\ge1$.
+
+  *Step 2.* The arithmetic mean of positive numbers is at least the geometric mean. So $\sum_{j\in J}|\chi(c^j)|^2\ge|J|$.
+
+  *Step 3.* Each element other than $e$ generates exactly one cyclic subgroup other than $\{e\}$. Add the inequality of Step 2 over all these subgroups:
+  $$\sum_{g\ne e}|\chi(g)|^2\ge|G|-1 .$$
+  By [[grp.extensions.character-orthogonality]] the sum over all $g$ is $|G|$. So $\chi(e)^2\le1$, which contradicts $\chi(e)>1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.has-zero
+requires:
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The symmetries of the field of the roots of unity move the values at the generators of a cyclic group
+    among each other.
+- atom: grp.chars.integers
+  capability: apply
+  reason: A rational algebraic integer is an integer.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: The squares of the absolute values have the average one.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: Each value is a sum of roots of unity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $c\in G$ have the order $n>1$, and let $J$ be the set of the numbers $j$ with $1\le j<n$ that are
+    coprime to $n$.
+  title: The product over the generators
+- id: s2
+  output: The arithmetic mean of positive numbers is at least the geometric mean.
+  title: The average over the generators
+- id: s3
+  output: Each element other than $e$ generates exactly one cyclic subgroup other than $\{e\}$.
+  title: All together
+hypotheses:
+- hypothesis: The degree is greater than one
+  used_in:
+  - s3
+  note: The value at e alone contributes at least four.
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s3
+  note: The values are sums of roots of unity, and there is an average.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/GaloisValues.lean
+  declaration: Arche.Lessons.Next.N11Rows.GaloisValues.hasZero
+  scope: 'An irreducible complex character of a finite group with χ(e) > 1 has the value 0 somewhere; the character
+    is that of an irreducible representation on a finite-dimensional complex space. The proof follows Steps 1 to
+    3: the values χ(c^j) in ℚ(ζ), the automorphisms that permute them, their product as a nonzero integer, the inequality
+    of the means, and the sum over the cyclic subgroups with the orthogonality relation. Of the Galois group only
+    what the proof uses is stated: every automorphism is a σ_j with j coprime to n. That every such j occurs is
+    not stated. The attribution to Burnside is not covered.'

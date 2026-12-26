@@ -76,8 +76,10 @@ Why did this work for the property "has no single generator"? Would it also work
 +++
 A generator is a single element, so it appears already in one member of the chain. This is why the union has no new generator.
 
-For smallest exceptions one would take the intersection of a chain. It may have one generator though the members have none. For example it may be $\{0\} = (0)$. So here the argument does not work.
+For smallest exceptions one would take the intersection of a chain. It may have one generator though the members have none. For example take the polynomials in $X$ and $Y$ with rational coefficients, and for each $n \ge 0$ the ideal of all $X^n(aX + bY)$ with polynomials $a$ and $b$. None of these ideals [has a single generator][^xy], and each contains the next. But only $0$ is divisible by every power of $X$, so the intersection is $\{0\} = (0)$. So here the argument does not work.
 :::
+
+[^xy]: For $n = 0$ a generator would divide $X$ and $Y$, so it would be a constant other than $0$. But every $aX + bY$ is $0$ at the point $(0, 0)$. For $n \ge 1$ a generator is $X^nc$, and cancelling $X^n$ one sees that $c$ would generate the ideal for $n = 0$.
 
 :::recall guess
 Compare with your guess.
@@ -149,7 +151,7 @@ Now suppose that some $c \ne 0$ is not in $S$. By the fact no multiple of $c$ is
 
 So every element other than $0$ is a unit or a product of prime elements and a unit. And [factorisations into prime elements are unique][^match].
 
-[^match]: A prime factor of one side divides a factor of the other side. An irreducible element that is a product of a unit and prime elements is a unit times one prime element, so all irreducible elements are prime.
+[^match]: [Why does one generator for every ideal make factorisation unique?](/read/dev.ring.factors.pid-unique.two-halves) A prime factor of one side divides a factor of the other side. An irreducible element that is a product of a unit and prime elements is a unit times one prime element, so all irreducible elements are prime.
 
 ::drills avoid
 

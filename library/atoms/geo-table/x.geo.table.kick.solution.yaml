@@ -22,6 +22,9 @@ source:
 references: []
 solves: x.geo.table.kick
 requires:
+- atom: geo.table.focal-product
+  capability: apply
+  reason: It turns the number into the half axes of the ellipse.
 - atom: geo.table.caustic
   capability: apply
   reason: The number k stays the same along the path.

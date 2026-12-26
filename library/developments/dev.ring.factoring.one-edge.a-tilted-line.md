@@ -71,7 +71,7 @@ The line from $(0, 2)$ to $(3, 0)$ has the heights $\tfrac43$ and $\tfrac23$ ove
 Each factor $X^2 \pm 2X + 2$ has the points $(0, 1)$, $(1, 1)$ and $(2, 0)$. Its line goes from $(0, 1)$ to $(2, 0)$, with the same slope as the long one. The two lines, one after the other, make the line of the product, and they meet at the whole point.
 :::
 
-This suggests an explanation. Suppose that no point lies below the line, as in these pictures. If the polynomial is a product, each factor uses up a part of the line, and the parts begin and end at whole points. So if there is no whole point in between, there should be no factorisation into two polynomials of positive degree. It remains to prove it. If a point lies below the line, this fails: $X^2 + 3X + 2 = (X + 1)(X + 2)$ has the points $(0, 1)$, $(1, 0)$ and $(2, 0)$ for $p = 2$.
+This suggests an explanation. Take a polynomial of positive degree whose constant term is not $0$. Suppose that no point lies below the line, as in these pictures. If the polynomial is a product, each factor uses up a part of the line, and the parts begin and end at whole points. So if there is no whole point in between, there should be no factorisation into two polynomials of positive degree. It remains to prove it. If a point lies below the line, this fails: $X^2 + 3X + 2 = (X + 1)(X + 2)$ has the points $(0, 1)$, $(1, 0)$ and $(2, 0)$ for $p = 2$.
 
 ## Push a line up from below
 
@@ -194,7 +194,7 @@ This works for every prime number $p$, because [$p$ divides all the numbers $\tb
 If $p$ is a prime number, $1 + X + \cdots + X^{p - 1}$ is irreducible in $\mathbb{Z}[X]$, the ring of polynomials with integer coefficients.
 :::
 
-If the number of terms is a product $ab$ with $a, b > 1$, it is false: the sum is $(1 + X + \cdots + X^{a - 1})(1 + X^a + \cdots + X^{(b - 1)a})$. For four terms this is $(1 + X)(1 + X^2)$. The zeros of $1 + X + \cdots + X^{p - 1}$ are the $p$-th roots of $1$ except $1$ itself. Together with $1$ they divide the unit circle into $p$ equal parts. So no polynomial of smaller positive degree with rational coefficients is $0$ at any of them.
+If the number of terms is a product $ab$ with $a, b > 1$, it is false: the sum is $(1 + X + \cdots + X^{a - 1})(1 + X^a + \cdots + X^{(b - 1)a})$. For four terms this is $(1 + X)(1 + X^2)$. The zeros of $1 + X + \cdots + X^{p - 1}$ are the $p$-th roots of $1$ except $1$ itself. Together with $1$ they divide the unit circle into $p$ equal parts. As the sum is irreducible, no polynomial of smaller positive degree with rational coefficients is $0$ at any of the $p$-th roots of $1$ other than $1$.
 
 :::write whole-proof proof | The first criterion, from memory
 Let $p$ be a prime number and $f = a_nX^n + \cdots + a_0$ a polynomial with integer coefficients and $n \ge 1$. Let $p$ divide $a_0, \dots, a_{n - 1}$ but not $a_n$, and let $p^2$ not divide $a_0$. Prove that $f$ is not a product of two polynomials of positive degree with integer coefficients. You may use that polynomials over the field $\mathbb{F}_p$ of remainders modulo $p$ factor in only one way.

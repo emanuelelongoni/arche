@@ -5,7 +5,7 @@
    "Arche.Developments.Treatises.Bells.walk"
   ],
   "says": "For every n ≥ 2 there is a sequence of rows w 0, ..., w (n!) in which every step exchanges two neighbours, w (n!) = w 0, and every permutation of n places is w k for exactly one k < n!.",
-  "missing": "The text says 'any number of bells'. For one bell there is no neighbour and no step, so n ≥ 2 is asked. For n = 2 the walk goes over and back by the same exchange. The Lean statement gives existence; the weaving of the proof is used inside it but is not stated separately."
+  "missing": "For n = 2 the walk goes over and back by the same exchange. The Lean statement gives existence; the weaving of the proof is used inside it but is not stated separately."
  },
  {
   "mark": "parity",
@@ -85,7 +85,7 @@
    "Arche.Developments.Treatises.Bells2.bell_one",
    "Arche.Developments.Treatises.Bells2.card_heads"
   ],
-  "says": "There are 360 even rows with bell 1 in front, and every permutation of the seven bells is the row number k (from 0 to 13) of the plain lead that begins with g, for exactly one such row g and one k. The same holds for bobs, and for any choice of plain or bob that reaches no lead twice. In each lead bell 1 stands in each place once in an even row and once in an odd one.",
+  "says": "There are 360 even rows with bell 1 in front, and every permutation of the seven bells is the row number k (from 0 to 13) of the plain lead that begins with g, for exactly one such row g and one k. The same holds for bobs, and for any choice of plain or bob, one for each of the 360 rows, that reaches no lead twice (lead_any). In each lead bell 1 stands in each place once in an even row and once in an odd one.",
   "missing": ""
  },
  {
@@ -134,8 +134,8 @@
    "Arche.Developments.Treatises.Bells3.holt",
    "Arche.Developments.Treatises.Bells3.singles"
   ],
-  "says": "The written-out list of 360 calls (the one in peal.json), begun in rounds, gives 5040 rows, pairwise different, among them every row of seven bells, and arrives at rounds. Its singles are exactly the calls 357 and 360.",
-  "missing": "That John Holt's own peal had these properties is history and not covered. That the last three leads are the three bobs of the small circle run backwards is not stated for this peal; that a bob lead backwards is a bob lead is Bells3.bob_backwards."
+  "says": "The written-out list of 360 calls (PEAL in web/scenes/bells.js), begun in rounds, gives 5040 rows, pairwise different, among them every row of seven bells, and arrives at rounds. Its singles are exactly the calls 357 and 360.",
+  "missing": "That John Holt's own peal had these properties is history and not covered. That the last three leads are the three bobs of the small circle run backwards is not stated in Lean for this peal, and was checked by running the scene's own list; that a bob lead backwards is a bob lead is Bells3.bob_backwards."
  },
  {
   "mark": "two",

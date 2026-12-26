@@ -13,7 +13,7 @@ A church bell is swung in a full circle, and a ringer can hold it back or hurry 
 
 In 1677 Fabian Stedman explained the game with five men on five stools, who change places so that "they may sit sixscore times in a row, and not twice alike". Five bells have $5\cdot4\cdot3\cdot2\cdot1=120$ orders. Seven have $5040$, and to ring them takes about three hours.
 
-Nobody reads from paper. The ringers follow a few rules, over and over. *Can such rules lead through every order once, and home?* For seven bells and the oldest rules the question stood open for more than a century, and what settled it can be said in a few lines. But first one must see what permutations keep.
+The ringers do not read the rows from paper. Each follows the way of one bell, by a few rules used over and over, and a *conductor* calls out now and then that a rule changes. *Can such rules lead through every order once, and home?* For one old method on seven bells, with its two usual ways of going on, the answer was proved only in 1886. It can now be said in a few lines. But first one must see what permutations keep.
 
 ## One neighbour at a time
 @ Can one walk through all orders?
@@ -61,7 +61,7 @@ Start the same rule at one of those. The changes ask only for places, and not fo
 
 So the art is to know when to leave the rule, for one change, and pass into a new room.
 
-[[#lead]]On seven bells an old method, *Grandsire*, does it like this. A *lead* has $14$ changes, always the same, and each exchanges three pairs. Bell $1$, red in the picture, walks from the front to the back and to the front again. In every row its place and the parity of the row tell how far the lead has gone: it stands in each place twice, once in an even row and once in an odd one. So from any row one can find the row with which its lead began. If the leads begin with the even rows that have bell $1$ in front, *every one of the $5040$ rows is in exactly one lead*. {lead} There are $360$ such rows, half of $6!$. So there are $360$ leads.
+[[#lead]]On seven bells an old method, *Grandsire*, does it like this. A *plain lead* has $14$ changes, always the same, and each exchanges three pairs. Bell $1$, red in the picture, walks from the front to the back and to the front again. In every row its place and the parity of the row tell how far the lead has gone: it stands in each place twice, once in an even row and once in an odd one. Let the leads begin with the even rows that have bell $1$ in front. There are $360$ such rows, half of $6!$. Now take any row. The place of bell $1$ and the parity tell the number of changes since its lead began. Undo that many, and one has the first row. So *every one of the $5040$ rows is in exactly one of these $360$ leads*. {lead}
 
 ## Plain or bob
 @ What is there to choose?
@@ -71,7 +71,11 @@ At the end of a lead the conductor decides. If there is silence, the lead ends p
 - a *plain* lead moves five of the bells round one circle of five,
 - a *bob* moves six of them round two circles of three.
 
-[[#wheel]]Here are the $360$ leads as points, each with an arrow to the lead that follows. If all are plain, they form $72$ circles of five. If all are bobs, $120$ circles of three. To ring everything means to choose plain or bob for every lead so that **all $360$ lie on one circle**.
+[[#wheel]]Here are the $360$ leads as points, each with an arrow to the lead that follows. If all are plain, they form $72$ circles of five. If all are bobs, $120$ circles of three.
+
+Does every row still occur once if some leads are plain and others bobs? The two kinds agree in their first thirteen rows. They can differ only in the fourteenth. But the last change is the same for both, so the fourteenth row is found from the first row of the next lead, by undoing that change. If each of the $360$ first rows is reached by exactly one arrow, then the fourteenth rows are the same as before, all together, and none comes twice.
+
+A round of all $5040$ rows has $360$ leads, and they must begin with $360$ different rows. So to ring everything with plain leads and bobs means to choose one of the two for every lead so that **all $360$ lie on one circle**.
 
 [[allp|All plain]] [[allb|All bobs]] [[flip|Change one room]] [[seek|Search]]
 
@@ -97,14 +101,16 @@ W. H. Thompson proved it in 1886, by looking at cases. R. A. Rankin saw in 1948 
 
 [[#near]]No lead comes back to its beginning after one step or after two, whichever they are. So each circle has at least three leads. With all $360$ leads on circles there are at least two of these, and so *none has more than $357$*. {near} The search reaches that: one circle of $357$ leads and one of three bobs. That is $4998$ rows, and $42$ are missing.
 
-[[#single]]Then one needs a third call. At a *single* the last change exchanges two pairs in place of three. So it leads from an even row with bell $1$ in front to an odd one. After it the leads begin with odd rows. The changes of a bob are the same when they are read from the end. So a bob that is called there runs through the rows of one of the old bobs, backwards. A second single leads back to the even rows.
+[[#single]]Then one needs a third call. At a *single* the last change exchanges two pairs in place of three. So it leads from an even row with bell $1$ in front to an odd one. After it the leads begin with odd rows.
 
-So go round the large circle, and call a single at the end of its $357$th lead. Now ring the small circle backwards, with three bobs, and turn the last of them into the second single, at the end of the $360$th lead. **All $5040$ rows have been rung, each once, and the bells are at home.** {holt}
+A bob can be rung backwards. Between its $14$ rows there are $13$ changes, and these are the same when they are read from the end. Each change undoes itself. So whoever starts at the last row of a bob, and rings a bob from there, meets its $14$ rows in the opposite order. The change that joins one lead to the next undoes itself too. So a whole circle of bobs can be rung backwards.
+
+It remains to join the two circles. In the peal drawn here the $357$th lead begins with $1467352$. As a bob it would reach $1325476$ and then go home to $1234567$. Instead call a single: in the last change only places $4$ and $5$ and places $6$ and $7$ are exchanged. That gives $1324567$, which is the last of the $42$ rows of the small circle, if that is begun at $1235476$. So ring the small circle backwards, in three leads. They end at $1235476$. There exchange the same two pairs once more, and the row is $1234567$. This is the second single, at the end of the $360$th lead. **All $5040$ rows have been rung, each once, and the bells are at home.** {holt}
 
 [[ringend|Hear the last three leads, or stop]]
 
-On 7 July 1751, at St Margaret's in Westminster, John Holt had such a peal rung for the first time. His two singles, it is recorded, stand at the end of the $357$th lead and of the $360$th. He did not ring. He sat with the ringers and called from a paper. The one drawn here is not his. The search found it.
+On 7 July 1751 a peal with two singles by John Holt was rung for the first time, at St Margaret's in Westminster. The Cumberland Youths' record of a later ringing of it, in 1796, says that he sat in a chair, with his manuscript in his hand, and called from it. In his peal too, by modern accounts, the singles stand at the end of the $357$th lead and of the $360$th. The peal drawn here is another one, found by the search.
 
-He could not know that two singles were necessary. Without singles it is impossible by the theorem. With only one the last row would be odd, and the bells would not be at home. {two}
+Thompson's theorem explains why he needed at least two. Without singles it is impossible. With only one the last row would be odd, and the bells would not be at home. {two}
 
 ::inquiries

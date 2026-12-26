@@ -148,11 +148,11 @@ test("on the second day a key pressed often enough forgets where it began", asyn
   await page.getByRole("link", { name: "Read the story" }).click();
   const row = page.locator(".cosine li");
   for (const start of ["3", "-1987"]) {
-    await page.getByLabel("Any number").fill(start);
+    await page.getByLabel("A number").fill(start);
     for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "ten times" }).click();
     await expect(row.last()).toHaveText(/70\s*0\.739085133/);
   }
-  await page.getByLabel("Any number").fill("x");
+  await page.getByLabel("A number").fill("x");
   await expect(page.getByRole("button", { name: "ten times" })).toBeDisabled();
 });
 

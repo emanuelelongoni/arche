@@ -62,7 +62,7 @@ export const POSTS: Record<PostId, Post> = {
   isle: {
     id: "isle",
     family: "move",
-    title: "A map of the island lies on the island. One point is exactly over itself.",
+    title: "A small map lies on a large one of the same island. One point is exactly over itself.",
     say: "Drag the small map wherever you like. There is always such a point, and never a second one.",
     read: { href: "#story", text: "Read the story" },
     ways: [

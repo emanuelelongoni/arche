@@ -1,0 +1,30 @@
+id: top.most.false-converse.witness
+kind: witness
+cluster: top-most
+status: draft
+title: The upper half of the plane with the fractions on its edge
+gist: The open half-plane carries the conclusion of the theorem, and the fractions on the edge would have to be
+  complete.
+body: |-
+  Let $P=\{(x,y)\in\mathbb R^2:y>0\}$ and $X=P\cup\{(q,0):q\in\mathbb Q\}$, with the distance of the plane.
+
+  *The hypothesis holds.* Let $D_1,D_2,\dots$ be dense open subsets of $X$, and let $V$ be a nonempty open subset of $X$. The set $P$ is open and dense in $X$. So $V\cap P$ is a nonempty open subset of the plane. The sets $D_n\cap P$ are open in the plane, and every nonempty open subset of $P$ meets each of them. So the sets $G_n=(D_n\cap P)\cup\{(x,y):y<0\}$ are open and dense in the plane. By [[top.most.baire]] (a) some point of $V\cap P$ lies in all $G_n$, so in all $D_n$.
+
+  *What fails*
+
+  Suppose that $X$ has a complete metric with the same open sets. The set $Q=\{(q,0):q\in\mathbb Q\}$ is closed in $X$, so it is complete for this metric. It is countable, not empty and has no isolated point. This contradicts [[top.most.countable-complete]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.most.false-converse
+requires:
+- atom: top.most.countable-complete
+  capability: apply
+  reason: A countable space without isolated points has no complete metric.
+- atom: top.most.baire
+  capability: apply
+  reason: Dense open sets in the plane have common points in each open set.
+parts:
+- id: what-fails
+  title: What fails

@@ -855,7 +855,7 @@ Ideals, units and the way primes behave.
 1. **What does it take for a series of $p$-adic numbers to converge?** 5 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](#approximations)
 2. **Where are the zeros?** 3 atoms.
-   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [What exists because most things are like it?](topology.md#baire) · [Which primes lie over a given one?](rings.md#integral) · [What are the modules over a principal ideal domain?](rings.md#pid-modules) · [What do many coprime ideals give?](rings.md#split-ring)
+   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Can countably many thin sets fill the plane?](topology.md#baire) · [Which primes lie over a given one?](rings.md#integral) · [What are the modules over a principal ideal domain?](rings.md#pid-modules) · [What do many coprime ideals give?](rings.md#split-ring)
 3. **What do Bernoulli numbers know?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Why are the units modulo a prime cyclic?](groups.md#cyclic)
 

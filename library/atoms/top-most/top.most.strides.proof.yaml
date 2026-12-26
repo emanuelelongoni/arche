@@ -1,0 +1,54 @@
+id: top.most.strides.proof
+kind: proof
+cluster: top-most
+status: draft
+title: The multiples of a short interval cover everything far away
+gist: The intervals from na to nb overlap as soon as n is large, so every short interval of strides contains one
+  that hits a target late.
+body: |-
+  *The idea*
+
+  A single stride misses nearly everything. But all strides between $a$ and $b$ together reach everything that is far enough away. So a condition on one late hit can always be met by a small change of the stride.
+
+  *The argument*
+
+  *Step 1.* For $N\ge1$ the set $G_N$ of all $x>0$ with $nx\in U$ for some $n\ge N$ is open, and it meets each interval $(a,b)$ with $0<a<b$. It is a union of the open sets $\{x:nx\in U\}$. Let $M$ be an integer with $M\ge N$ and $M>\frac a{b-a}$. For $n\ge M$ we have $nb>(n+1)a$, so the intervals $(na,nb)$ and $((n+1)a,(n+1)b)$ overlap. Hence the intervals $(na,nb)$ with $n\ge M$ cover $(Ma,\infty)$. Since $U$ is not bounded, it contains some $t>Ma$, and $t=nx$ with $n\ge M$ and $x\in(a,b)$. So $x\in G_N$.
+
+  *Step 2.* Part (a) holds. The points of $(0,\infty)$ that lie in all $G_N$ are those with infinitely many multiples in $U$. By Step 1 each set $(0,\infty)\setminus G_N$ is closed in $(0,\infty)$ and contains no interval. So the others form a meagre set. The sets $G_N\cup(-\infty,0)$ are open and dense in $\mathbb R$. By [[top.most.baire]] (a), used in $\mathbb R$ with the open set $(a,b)$, some point of $(a,b)$ lies in all of them.
+
+  *Step 3.* Part (b) holds. If $f(t)$ does not tend to $0$, there is $\varepsilon>0$ such that the open set $U$ of all $t$ with $|f(t)|>\varepsilon$ is not bounded. By (a) there is $x$ with $|f(nx)|>\varepsilon$ for infinitely many $n$, against the hypothesis. $\blacksquare$
+
+  *Remarks*
+
+  In (b) the function must be continuous. Let $f$ be $1$ at the roots of the prime numbers and $0$ elsewhere. If $nx=\sqrt p$ and $mx=\sqrt q$ for different primes $p,q$, then $\sqrt{p/q}$ is rational, which is false. So for each $x$ at most one multiple has the value $1$, and $f(t)$ does not tend to $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.strides
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: Countably many dense open sets have a common point in each interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $N\ge1$ the set $G_N$ of all $x>0$ with $nx\in U$ for some $n\ge N$ is open, and it meets each interval
+    $(a,b)$ with $0<a<b$.
+  title: The strides that hit late form a dense open set
+- id: s2
+  output: Part (a) holds.
+  title: Infinitely many hits
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Functions that fade along each stride
+  after:
+  - s2

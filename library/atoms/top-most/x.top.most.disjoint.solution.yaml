@@ -1,0 +1,55 @@
+id: x.top.most.disjoint.solution
+kind: solution
+cluster: top-most
+status: draft
+title: Walk from another piece to its border
+gist: Near some point of the border only one piece touches the border, but from any other piece nearby one reaches
+  its own border first.
+body: |-
+  *The answer*
+
+  There are no such sets $F_1,F_2,\dots$ In (c) the answer is yes, the sets $\{x\}$ will do.
+
+  *The argument*
+
+  *Step 1.* The set $E$ is closed and not empty. The inner points of $F_n$ form an open subset of $[0,1]$, and $E$ is the complement of the union of these sets. If $E$ is empty, each $F_n$ is open in $[0,1]$. Then $F_1$ and the union of the others are two disjoint nonempty open subsets with the union $[0,1]$. This is impossible, [[top.connected.intervals]].
+
+  *Step 2.* There are $n$ and an open interval $I$ with $E\cap I\ne\varnothing$ and $E\cap I\subseteq F_n$. The closed set $E$ is a complete metric space, and the closed sets $E\cap F_1,E\cap F_2,\dots$ cover it. Use [[top.most.baire]] (b).
+
+  *Step 3.* This is a contradiction. Let $x\in E\cap I$. Then $x\in F_n$, and $x$ is not an inner point of $F_n$. So there is $y\in I\cap[0,1]$ with $y\notin F_n$, say $y\in F_m$ with $m\ne n$. Suppose that $y<x$. The case $y>x$ is its mirror image. Let $z$ be the least upper bound of all $s\in[y,x]$ with $[y,s]\subseteq F_m$. Since $F_m$ is closed, $z\in F_m$, so $z\ne x$ and $z<x$. In every neighbourhood of $z$ there are points greater than $z$ outside $F_m$. So $z$ is not an inner point of $F_m$, and it is not an inner point of another $F_k$, because it lies in $F_m$. Hence $z\in E\cap I\subseteq F_n$. But $F_m$ and $F_n$ have no common point.
+
+  *Step 4.* In (c) take all sets $\{x\}$ with $x\in[0,1]$. They are closed, disjoint and not empty. There are uncountably many of them, as there must be. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.disjoint
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: It is used for the closed set of all border points.
+- atom: top.connected.intervals
+  capability: apply
+  reason: An interval is not the union of two disjoint nonempty open subsets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $E$ is closed and not empty.
+  title: The border is closed and not empty
+- id: s2
+  output: There are $n$ and an open interval $I$ with $E\cap I\ne\varnothing$ and $E\cap I\subseteq F_n$.
+  title: A piece of the border belongs to one set
+  after:
+  - s1
+- id: s3
+  output: This is a contradiction.
+  title: The contradiction
+  after:
+  - s2
+- id: s4
+  output: In (c) take all sets $\{x\}$ with $x\in[0,1]$.
+  title: Without a list

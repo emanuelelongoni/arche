@@ -1,0 +1,49 @@
+id: top.most.baire.proof
+kind: proof
+cluster: top-most
+status: draft
+title: Balls inside balls
+gist: Choose a small closed ball in the first set, in it a smaller one in the second set, and so on, and completeness
+  gives a point in all of them.
+body: |-
+  *The idea*
+
+  To stay out of a thin set one needs only a little room. So one keeps a whole ball at each step and never a single point. The balls shrink, and completeness gives the point in which they meet.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $U\cap G_1$ is open, and it is not empty, because $G_1$ is dense. So there are $x_1\in X$ and $0<r_1\le\frac12$ such that the closed ball $\{y:d(y,x_1)\le r_1\}$ lies in $U\cap G_1$. If $x_n$ and $r_n$ have been chosen, let $B_n=\{y:d(y,x_n)<r_n\}$. The set $B_n\cap G_{n+1}$ is open and not empty. So there are $x_{n+1}$ and $0<r_{n+1}\le2^{-(n+1)}$ such that $\{y:d(y,x_{n+1})\le r_{n+1}\}\subseteq B_n\cap G_{n+1}$. For $m\ge n$ the point $x_m$ lies in $B_n$, so $d(x_m,x_n)<2^{-n}$. Hence the centres form a Cauchy sequence, and they have a limit $x$. For each $n$ all $x_m$ with $m\ge n$ lie in the closed ball around $x_n$, so $x$ does too. This ball lies in $G_n$, and for $n=1$ also in $U$.
+
+  *Step 2.* Part (b) holds. Suppose that no $F_n$ contains a nonempty open subset of $U$. Let $G_n=(X\setminus F_n)\cup(X\setminus\overline U)$. This set is open. It is dense. For let $V$ be open and not empty. If $V$ is not contained in $\overline U$, it meets $X\setminus\overline U$. Otherwise it contains a point of $\overline U$, so $V\cap U$ is a nonempty open subset of $U$. It is not contained in $F_n$, so $V$ meets $X\setminus F_n$. By Step 1 some $x\in U$ lies in all $G_n$. Since $x\in\overline U$, it lies in no $F_n$, against the hypothesis.
+
+  *Step 3.* Part (c) holds. Suppose that the set of these points is countable, and let $x_1,x_2,\dots$ be a list that contains all of them. By (a) there is at least one. The sets $G_n\setminus\{x_n\}$ are open. They are dense. For if $V$ is open and not empty, so is $V\cap G_n$, and it is not the set $\{x_n\}$, because $x_n$ is not isolated. By Step 1 some point of $U$ lies in all $G_n\setminus\{x_n\}$. It lies in all $G_n$ and is not on the list, a contradiction. Finally, if $U$ were the union of nowhere dense sets $A_1,A_2,\dots$, the closed sets $\overline{A_n}$ would cover $U$, against (b). $\blacksquare$
+
+  *Remarks*
+
+  The closed balls are used only to keep the limit inside. In (b) the sets must be closed. The line is the union of the rational and the irrational numbers, and neither set contains an interval.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.baire
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Nested balls meet all the dense open sets
+- id: s2
+  output: Part (b) holds.
+  title: Closed sets that cover
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One more point can always be avoided
+  after:
+  - s1

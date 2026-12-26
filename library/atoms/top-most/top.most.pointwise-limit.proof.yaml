@@ -1,0 +1,49 @@
+id: top.most.pointwise-limit.proof
+kind: proof
+cluster: top-most
+status: draft
+title: One stage serves on a small ball
+gist: For each error the points for which one stage is good enough form closed sets, so inside each open set there
+  is a ball on which one stage serves.
+body: |-
+  *The idea*
+
+  At each point some stage is good enough for ever after. The stage depends on the point. But on some ball in each region one stage serves for all points.
+
+  *The argument*
+
+  *Step 1.* For $k\ge1$ and $N\ge1$ let $F_{k,N}$ be the set of all $x$ with $|f_m(x)-f_n(x)|\le\frac1k$ for all $m,n\ge N$, and let $G_k$ be the union over $N$ of the interiors of the sets $F_{k,N}$. Then $G_k$ is open and dense. Each set $F_{k,N}$ is closed, as an intersection of closed sets. For fixed $k$ they cover $X$, because the sequence $f_1(x),f_2(x),\dots$ converges for each $x$. By [[top.most.baire]] (b) each nonempty open set contains a nonempty open subset of some $F_{k,N}$, and this lies in $G_k$.
+
+  *Step 2.* If $x$ lies in all $G_k$, then $f$ is continuous at $x$. Let $k\ge1$, and let $x$ lie in the interior $V$ of $F_{k,N}$. For $y\in V$ let $m\to\infty$ in $|f_m(y)-f_N(y)|\le\frac1k$. This gives $|f(y)-f_N(y)|\le\frac1k$. Since $f_N$ is continuous, $|f_N(y)-f_N(x)|\le\frac1k$ for all $y$ in some neighbourhood of $x$ in $V$. For these $y$ we have $|f(y)-f(x)|\le\frac3k$.
+
+  *Step 3.* The theorem holds. By Step 2 the points at which $f$ is not continuous lie in the union of the sets $X\setminus G_k$. These are closed and nowhere dense by Step 1. By [[top.most.baire]] (a) each nonempty open set contains a point of all $G_k$. If $g$ is differentiable, then $g'(x)$ is the limit of the continuous functions $n\bigl(g(x+\frac1n)-g(x)\bigr)$ of $x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.pointwise-limit
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: Closed sets that cover an open set, and countably many dense open sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge1$ and $N\ge1$ let $F_{k,N}$ be the set of all $x$ with $|f_m(x)-f_n(x)|\le\frac1k$ for all $m,n\ge
+    N$, and let $G_k$ be the union over $N$ of the interiors of the sets $F_{k,N}$.
+  title: Near most points one stage is good enough
+- id: s2
+  output: If $x$ lies in all $G_k$, then $f$ is continuous at $x$.
+  title: Continuity there
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: Most points, and derivatives
+  after:
+  - s1
+  - s2

@@ -1,0 +1,42 @@
+id: top.most.no-share.proof
+kind: proof
+cluster: top-most
+status: draft
+title: Append ones, then append zeros
+gist: Whatever the first terms are, a long run of ones brings the share near one, so the condition holds on a dense
+  open set.
+body: |-
+  *The idea*
+
+  A finite beginning decides nothing about the share in the long run. Enough ones after it bring the share near $1$, and then enough zeros bring it near $0$.
+
+  *The argument*
+
+  *Step 1.* For $k,N\ge1$ let $G_{k,N}$ be the set of all $x$ for which some $n\ge N$ has $s_n(x)>1-\frac1k$. This set is open. If $n$ serves for $x$, it serves for all $y$ with $d(x,y)<2^{-n}$, because these agree with $x$ at the first $n$ places.
+
+  *Step 2.* The set $G_{k,N}$ is dense. Let $x\in X$ and $l\ge1$. Let $y$ agree with $x$ at the first $l$ places and have ones at all others. Then $d(x,y)<2^{-l}$ and $s_n(y)\ge\frac{n-l}n$ for $n\ge l$, and this tends to $1$. So $y\in G_{k,N}$. In the same way the set $G'_{k,N}$ of all $x$ for which some $n\ge N$ has $s_n(x)<\frac1k$ is open and dense.
+
+  *Step 3.* The theorem holds. By Steps 1 and 2 the complements of the sets $G_{k,N}$ and $G'_{k,N}$ are closed and nowhere dense. There are countably many of them. A point that lies in none of them has the property. The space is complete. If $x^{(1)},x^{(2)},\dots$ is a Cauchy sequence, then at each place the entries finally stand still, and the sequence of these final entries is the limit. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.no-share
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k,N\ge1$ let $G_{k,N}$ be the set of all $x$ for which some $n\ge N$ has $s_n(x)>1-\frac1k$.
+  title: A condition on finitely many places is open
+- id: s2
+  output: The set $G_{k,N}$ is dense.
+  title: Every beginning can be continued so that the condition holds
+- id: s3
+  output: The theorem holds.
+  title: Countably many conditions
+  after:
+  - s1
+  - s2

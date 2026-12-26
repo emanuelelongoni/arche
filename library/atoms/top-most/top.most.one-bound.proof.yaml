@@ -1,0 +1,39 @@
+id: top.most.one-bound.proof
+kind: proof
+cluster: top-most
+status: draft
+title: Sort the points by their bounds
+gist: The points with the bound m form a closed set, and one of these sets contains a ball.
+body: |-
+  *The idea*
+
+  Each point has a bound of its own. Put the points with the bound $1$ into one set, those with the bound $2$ into another, and so on. These are countably many sets, and they are closed.
+
+  *The argument*
+
+  *Step 1.* For $m\ge1$ the set $F_m$ of all $x\in X$ with $|f(x)|\le m$ for all $f\in T$ is closed. For each single $f$ the set where $|f|\le m$ is closed, because $f$ is continuous. The set $F_m$ is the intersection of these sets.
+
+  *Step 2.* The claim holds. Let $V$ be open and not empty. By the hypothesis each point lies in some $F_m$. So the sets $F_1,F_2,\dots$ cover $V$. By [[top.most.baire]] (b) some $F_m$ contains a nonempty open set $U\subseteq V$. On $U$ the number $c=m$ is a bound for all $f\in T$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.one-bound
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: One of countably many closed sets that cover an open set contains an open part of it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m\ge1$ the set $F_m$ of all $x\in X$ with $|f(x)|\le m$ for all $f\in T$ is closed.
+  title: The points with a given bound form a closed set
+- id: s2
+  output: The claim holds.
+  title: One of the sets contains an open set
+  after:
+  - s1

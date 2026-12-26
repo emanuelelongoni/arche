@@ -1,0 +1,208 @@
+title: Baire's theorem
+question: What does completeness force to exist?
+answer: >-
+  A point outside countably many thin closed sets, in every ball of a complete space. So if countably many closed sets fill a complete space, one of them contains a ball. A bound for each point becomes one bound for a ball, a limit of continuous functions is continuous at most points, and a continuous function without any derivative exists because most of them are so. Most is meant without a measure here, and the word can disagree with length. The conclusion of the theorem speaks only about open and closed sets, so it also shows that no distance makes the rational numbers complete.
+belongs: >-
+  A reading belongs if its main step is that countably many closed sets fill a complete space, or that countably many open conditions are met at once. What a complete space is, and how a space is completed, is asked in *What can be said about nearness with nothing but distances?* What the theorem says about linear maps between complete spaces belongs to *What goes wrong in infinitely many dimensions?*
+readings:
+  - id: why-can-small-sets-not
+    question: Can countably many thin sets fill the plane?
+    role: spine
+    answer: >-
+      No. If none of countably many closed sets contains a disc, every disc contains a point that lies in none of them. One finds it by putting discs into each other, each one off the next set, and completeness gives a point in all the discs. The same holds in every nonempty complete metric space, with balls in the place of discs. Among the rational numbers it fails.
+    opening: >-
+      Draw all lines $y=ax+b$ with fractions $a$ and $b$. They come as near to every point of the plane as you like. Is there a point on none of them? The point $(\sqrt2,\sqrt3)$ is one. From $\sqrt3=a\sqrt2+b$ one gets $3=2a^2+b^2+2ab\sqrt2$, so $ab=0$, and then $\sqrt3$ or $\sqrt{\frac32}$ would be a fraction. Now somebody replaces each of the lines by a closed set of points of their own choice, dust or a curve with infinitely many arms. You are told only that none of these sets contains a disc. Is there still a point on none of them?
+    able:
+      - decide whether a set is nowhere dense, meagre, or neither
+      - find a point outside countably many given closed sets, in any given ball
+      - say at which word the proof fails for the rational numbers
+    needs:
+      nearness/what-is-complete: Cauchy sequences, complete spaces, and closed balls that lie in each other.
+      without-distance/what-a-set-touches: The closure of a set, and dense sets.
+      sizes/what-fits-into-list: The fractions, and the pairs of fractions, can be put on a list.
+    helps:
+      compact/what-yes-no-questions-reach: There is a curve that fills a square, so one has to be careful with the word thin.
+      sizes/what-always-larger: The real numbers do not fit into a list. The first proof there excludes one number at each digit.
+    atoms: [top.most.baire]
+    shows:
+      terms: [top.most.meagre, top.baire.complete]
+      proofs: [top.most.baire.proof]
+      refutes: [top.baire.lost]
+    leaves:
+      ana.fourier.baire: The part with closed sets, for the whole space.
+      top.baire.nested: The part with dense open sets. Its proof is spread over the next seven statements.
+      top.baire.fit: One closed ball fits into two open sets. Part of Step 1.
+      top.baire.build: The sequence of balls. Part of Step 1.
+      top.baire.tail: Later centres lie in earlier balls. Part of Step 1.
+      top.baire.cauchy: The centres form a Cauchy sequence. Part of Step 1.
+      top.baire.keep: The limit lies in all the sets. Part of Step 1.
+      top.baire.count: Countable families can be put on a list. A line.
+      top.baire.closed: Closed balls are closed. A line.
+      top.baire.closed-limit: Closed sets contain their limits. A line.
+      top.baire.rationals: What the rational numbers are as a metric space.
+    leads:
+      baire/when-one-bound-serves-somewhere: Read the theorem backwards. If countably many closed sets do fill the space, one of them contains a ball.
+      choice/one-step-after-another: The proof chooses a ball again and again, each one depending on the one before. For all complete spaces together the theorem says the same as a weak form of the axiom of choice, by a theorem, set.choice.baire.
+    note: >-
+      Two wrong turns. The first is to count. A vertical line over an irrational number meets each of the lines of the opening in one point, and it has uncountably many points, so something is left. This breaks as soon as a thin set may contain a piece of every vertical line. The second is to take a point off the first set, near it a point off the first two, and so on, and to go to the limit. The limit may lie on the first set. So keep room. Choose no point but a closed disc off the first set, and in it a closed disc off the second. The radii have to go to $0$, so that the centres form a Cauchy sequence. This is Step 1, and it teaches most. Let the reader give the radii. Then hand them the rational numbers and ask at which word the proof fails. It is the limit. The list of all fractions $q_1,q_2,\dots$ with the sets $\{q_n\}$ shows that the theorem itself fails, and this is top.baire.lost in plain words. Say what the words nowhere dense, meagre and most mean, and that most is an honest word only where the theorem holds. In part (b) the sets must be closed, since the line is the union of the rational and the irrational numbers. Part (c) says once more that the real numbers do not fit into a list, now for each nonempty complete space without isolated points. Picture, a disc, a curve through it, a smaller disc off the curve, a second curve, a third disc. The problem x.top.most.shift closes the page, and the older x.top.baire.strip is a drill.
+
+  - id: when-one-bound-serves-somewhere
+    question: If each point has its own bound, is there a common one?
+    role: spine
+    answer: >-
+      Not for all points, even on the interval $[0,1]$. But if the points with a given bound form a closed set and the space is complete, every ball contains a smaller ball with one bound. What the one ball is good for depends on the problem. A short interval of strides reaches everything far away, and a linear subspace that contains a ball is the whole space.
+    opening: >-
+      Put a target at each of the places $\sqrt2,\sqrt3,\sqrt5,\sqrt7,\sqrt{11},\dots$, one for every prime. Walk from $0$ with a fixed stride $x$, to $x$, $2x$, $3x$ and so on. No stride hits two of these points exactly, for from $nx=\sqrt p$ and $mx=\sqrt q$ it would follow that $\sqrt{p/q}$ is a fraction. Now give each target a width, as narrow as you like and narrower each time, a hair, then a millionth of a hair. Is there a stride that hits infinitely many targets? And is there one between $1$ and $1.01$?
+    able:
+      - turn "for each point some number" into countably many closed sets, and conclude that one of them contains a ball
+      - find an example in which each point has a bound and the space has none
+      - show that a normed space with a countable infinite basis is not complete
+    needs:
+      baire/why-can-small-sets-not: Closed sets that fill a ball, and dense open sets.
+      nearness/what-lengths-say: Norms, and subspaces of finite dimension.
+      nearness/what-is-complete: A normed space of finite dimension is complete, so it is closed in every larger one.
+      basis/when-family-give-every-vector: What a basis is, for the last problem.
+    helps:
+      compact/how-local-facts-become-finite: If each point has a bound that also serves near it, a compact space has one bound.
+    atoms: [top.most.one-bound, top.most.strides]
+    shows:
+      proofs: [top.most.one-bound.proof, top.most.strides.proof]
+      refutes: [top.most.false-one-bound]
+    leads:
+      baire/when-some-derivative-vanishes: For each point some derivative is zero. Is one of them zero everywhere?
+      banach/what-completeness-force-on-family: For linear maps the ball can be moved to the origin and stretched, so one bound serves for the unit ball. That is a theorem, ana.fourier.uniform-boundedness.
+    note: >-
+      Give one number at once. The strides between $1$ and $1.01$, all together, reach every place beyond $100$, because the intervals from $n$ to $1.01n$ overlap from $n=100$ on. So one target that lies far away can be hit by a small change of the stride, and after that the stride may still be changed a little without losing the hit. This is how infinitely many targets are hit, and it is the theorem of the page before. Then turn the question round. If a continuous function fades along each stride, does it fade? The wrong turn is that this is clear. The number $N$ after which $f(nx)$ is small depends on $x$, and one wants the largest $N$. There is none in general. But for a short interval of strides there is one, and that is enough, as the number $100$ shows. The remark after the proof says where continuity is used, with the targets of the opening. Then state what has been done, as a principle, and this is the theorem on one bound. Compare it with the first page about compactness. There each point has a bound that serves near it, and one bound serves everywhere. Here each point has only a bound of its own, and one bound serves somewhere. The tents of the refuted claim show that compactness does not help here. Picture, the intervals $[n,1.01n]$ as tiles on a line, with gaps that close at $100$. The problem x.top.most.dimension closes the page.
+
+  - id: when-some-derivative-vanishes
+    question: Must a function be a polynomial if at each point one of its derivatives vanishes?
+    role: tangent
+    answer: >-
+      Yes, if it has derivatives of every order on the whole line. Baire's theorem gives an interval on which one derivative vanishes, and there the function is a polynomial. The points that have no such interval around them form a closed set without isolated points. This set is a complete space, and if it is not empty, the theorem for it leads to a contradiction.
+    opening: >-
+      The fourth derivative of $x^3-x$ is $0$ everywhere. No derivative of $e^x$ is $0$ anywhere. Between these two there is room. Suppose that somebody shows you a function $f$ with derivatives of every order and says only this. "Name a point. I will name a number $n$ such that the $n$th derivative of $f$ is $0$ at your point." You ask for $0$ and hear $7$, for $\frac13$ and hear $1000$, for $\pi$ and hear $2$. There may be no pattern and no largest number. What can you say about $f$?
+    able:
+      - apply Baire's theorem to a closed subset instead of the whole space
+      - prove that an interval is not the union of infinitely many disjoint nonempty closed sets on a list
+    needs:
+      baire/when-one-bound-serves-somewhere: From some number for each point to one number on an interval.
+      nearness/what-is-complete: A closed subset of a complete space is complete.
+      derivative-first/what-rules: Derivatives of polynomials, and the derivative as a limit.
+      connected/what-map-two-colours-detect: An interval is in one piece, for the last problem.
+    atoms: [top.most.vanishing-derivative]
+    shows:
+      proofs: [top.most.vanishing-derivative.proof]
+    leads:
+      sheaves/what-sheaf: Along an interval polynomials that agree near each point fit together to one polynomial. Which properties of a function can be checked near each point?
+    note: >-
+      The page has one theorem and one idea, that the bad points are a complete space of their own. First use Baire's theorem on the line. Inside each interval there is an interval on which one derivative is $0$, so $f$ is a polynomial there. The wrong turn is to stop here and to say that these polynomials must fit together. Draw a staircase that is constant on many intervals and climbs all the same. Between the intervals a dust of points may remain, and at the dust anything might happen. So look at the dust. It is closed, so it is complete. It has no isolated point, because two polynomials that meet at one point, with all derivatives continuous there, are the same. The proof that teaches most is Step 3. Near a point of the dust there are other points of the dust, and the difference quotient may be formed with these alone. So all higher derivatives vanish on this piece of the dust. The degrees of the polynomials between are then forced from the ends, and the dust is gone. That $f$ has all derivatives is used in Steps 1, 3 and 4, and the reader should find the places. Picture, a line with intervals marked $0$, $3$, $7$ and the dust between them. The problem x.top.most.disjoint closes the page. It uses the theorem for a closed set again.
+
+  - id: how-broken-can-a-limit-be
+    question: How discontinuous can a limit of continuous functions be?
+    role: spine
+    answer: >-
+      It can jump at every fraction. But in every interval it has points at which it is continuous, and most points are of this kind. So a function that is continuous nowhere is no limit of continuous functions, and the derivative of a differentiable function on the line is continuous at most points.
+    opening: >-
+      Let $D(x)$ be $1$ if $x$ is a fraction and $0$ if not. It has a formula. Take the number $(\cos(m!\,\pi x))^{2n}$, let first $n$ and then $m$ go to infinity. At $x=\frac23$ the cosine is $1$ or $-1$ as soon as $m\ge3$, and the value is $1$. If $x$ is not a fraction, $m!\,x$ is never a whole number, the powers fade, and the value is $0$. So $D$ is made from continuous functions by two limits. Can somebody more clever do it with one?
+    able:
+      - prove that a given function is no limit of continuous functions, or write it as one
+      - show that no function is continuous exactly at the fractions
+    needs:
+      baire/when-one-bound-serves-somewhere: Sort the points by a number that belongs to them, and find a ball on which one number serves.
+      exchange/which-limit-first: Convergence at each point, uniform convergence, and that a uniform limit of continuous functions is continuous.
+      derivative-first/what-rules: Derivatives.
+    helps:
+      continuity/how-bad-can-function: A function that is continuous exactly at the irrational numbers.
+    atoms: [top.most.pointwise-limit]
+    shows:
+      proofs: [top.most.pointwise-limit.proof]
+      refutes: [top.most.false-one-limit]
+    leaves:
+      ana.cont.continuous-at-irrationals: Continuous exactly at the irrational numbers is possible, exactly at the rational numbers is not. The page on badly discontinuous functions shows it by nested intervals. The last problem here gives another proof.
+    leads:
+      limit-integral/how-close-almost-everywhere-everywhere: There too uniform convergence is found again after something small has been taken away, and small is meant by length. The two are only alike.
+    note: >-
+      The wrong turn is patience. The functions $x^n$ on $[0,1]$ converge to a function with one break. Put such a break at the first fraction with the height $\frac12$, at the second one with the height $\frac14$, and so on. The sum breaks at every fraction, and it is still a limit of continuous functions. This is the last problem of the page. So it seems that with more patience one gets every point. It cannot be done, because at most points one stage is good enough for a whole neighbourhood. The proof is the one of the last page. For an error $\varepsilon$ each point has a stage from which on the functions differ by at most $\varepsilon$ among each other. The points with the same stage form a closed set. So in every interval there is a smaller one on which one stage serves for all points. This is uniform convergence again, up to $\varepsilon$, on small intervals. Say that for different $\varepsilon$ the intervals differ, and that one needs a point for which all of them work. Such points exist by the first form of Baire's theorem. So the page uses both forms. For derivatives give $x^2\sin\frac1x$, with the value $0$ at $0$, whose derivative swings between numbers near $-1$ and $1$ close to $0$. A derivative can be broken, but not everywhere. Picture, this derivative, and below it a line on which the intervals with one stage get denser. The problem x.top.most.breaks closes the page.
+
+  - id: what-exists-because-most-things
+    question: Can one find a thing by showing that most things are like it?
+    role: spine
+    answer: >-
+      Yes. The continuous functions on $[0,1]$ form a complete space for the greatest distance. Those with a derivative at some point lie in countably many closed sets without a ball, so most continuous functions have a derivative nowhere. The proof names none. Its gain is that countably many wishes of this kind can be granted together.
+    opening: >-
+      Let $s(x)$ be the distance from $x$ to the nearest whole number, and add zigzags, $T(x)=s(x)+\frac12s(2x)+\frac14s(4x)+\cdots$. At $x=\frac13$ every zigzag has the height $\frac13$, so $T(\frac13)=\frac23$. Now measure the slope of the chord over $[0,1]$, over $[0,\frac12]$, $[\frac14,\frac12]$, $[\frac14,\frac38]$ and so on, always the half that contains $\frac13$. One finds $0,1,0,1$, and it goes on like this for ever. So $T$ has no slope at $\frac13$, and it has none at any other point. Is this a rare monster? Take any curve that you can draw, and allow an error of a thousandth. How many monsters lie within the error?
+    able:
+      - write a wish as countably many conditions, each of which excludes only a closed set without a ball
+      - prove that a function exists that satisfies two such wishes at once
+      - tell the difference between "near every function there is one" and "most functions are so"
+    needs:
+      baire/why-can-small-sets-not: Meagre sets, and that a complete space is not one.
+      contraction/when-law-change-fix-future: The continuous functions form a complete space for the greatest distance.
+      compact/what-compactness-mean-for-distance: A sequence of points in $[0,1]$ has a convergent subsequence.
+      derivative-first/what-rules: The derivative as a limit of slopes.
+    helps:
+      continuity/how-bad-can-function: Functions that are continuous and still far from smooth are announced there.
+      function-limits/can-polynomials-imitate-every-function: Near every continuous function on $[0,1]$ there is a polynomial. The page quotes it.
+    atoms: [ana.second-proofs.nowhere, ana.deriv.nowhere]
+    shows:
+      proofs: [ana.second-proofs.nowhere.proof, ana.deriv.nowhere.proof]
+    leads:
+      baire/what-does-most-mean: Most is a word without a number here. Does it agree with chance?
+      first-orbits/one-orbit-everywhere: That an orbit comes near every place is a wish for each region. In this way a dense orbit is found by a theorem.
+      chance-exists/what-average-guarantee: In finite sets one shows that a thing exists because its probability is positive. The two are only alike, since here nothing is counted.
+    note: >-
+      Prove first that $T$ has no derivative at any point. The slope over the interval of the $k$th stage that contains the point is a whole number and changes by $1$ from each stage to the next. The wrong turn comes after that. "They are everywhere, so they are most." The polynomials are everywhere too, since there is one near every continuous function. And if $p$ is a polynomial and $c\ne0$, then $p+cT$ has no derivative anywhere. So one monster alone puts a monster near everything, and Baire's theorem is not needed for that. What the theorem adds is that the others are few. They lie in countably many closed sets $F_n$ without a ball. The proof that teaches most is Steps 2 and 3 of the theorem. The set $F_n$ is closed because $[0,1]$ is compact. The point with the bounded slopes may move with the function, but it cannot run away. It contains no ball, because a fine zigzag of a small height is steeper than $n$. Step 4 of the proof in the library moves a ball by hand. The page can replace it by the theorem of the first page, which works inside every ball. End with two wishes at once, no derivative anywhere and monotone on no interval. One example for both would have to be found with some work, and the theorem gives it for nothing. Picture, a smooth curve in a ribbon and a zigzag in the same ribbon, and beside it the first four stages of $T$. The problem x.top.most.monotone closes the page.
+
+  - id: what-does-most-mean
+    question: Can most points lie in a set of length zero?
+    role: tangent
+    answer: >-
+      Yes. The line is the union of a meagre set and a set of length zero, so each part is negligible in one sense and nearly everything in the other. For most sequences of tosses the share of heads does not converge, and with probability one it converges to one half. Both senses of most allow countably many conditions at once, and a theorem in one of them says nothing in the other.
+    opening: >-
+      Toss a coin for ever and write $1$ for heads and $0$ for tails. By the law of large numbers the share of heads tends to $\frac12$ with probability $1$. By Baire's theorem the share has no limit for most sequences. It comes as near to $0$ and as near to $1$ as you like, again and again. The two theorems speak about the same sequences, and both are right. Test the second one. Give me any $1000$ results, and I go on with $99000$ heads. The share is now at least $0.99$. What can you do against this?
+    able:
+      - say for a set in which sense it is small, by coverings with short intervals or by closed sets without an interval
+      - show that a condition on late terms holds for most sequences
+      - find numbers that are transcendental because fractions come too close to them
+    needs:
+      baire/why-can-small-sets-not: Meagre sets, and what most points means.
+      sizes/what-fits-into-list: The fractions can be put on a list.
+      line-gaps/how-many-ways-can-one: Countably many open intervals that cover an interval have together a greater length.
+    helps:
+      chance-means/how-can-chance-zero-happen: What it means that a set of endless sequences of tosses has the chance zero.
+      averages-settle/why-average-coins-converge: The law of large numbers. The page quotes its strong form.
+    atoms: [top.most.two-mosts, top.most.no-share]
+    shows:
+      proofs: [top.most.two-mosts.proof, top.most.no-share.proof]
+    leaves:
+      ana.measure.strong-law: The share of heads tends to one half with probability one. The page quotes it.
+    leads:
+      ergodic/which-digits-typical: Almost all numbers, in the sense of length, are normal. In their binary digits both digits have the share $\frac12$. That is a theorem, prob.limits.normal-numbers. Most numbers, in the sense of this page, are not normal.
+    note: >-
+      The wrong turn is to take one of the two for the true one, or to think that an open set that comes near every point must be long. Open an umbrella over each fraction, all umbrellas together at most $1$ millimetre wide. What is dry? Nearly everything, in the sense of length. And yet the wet set is open and dense. Halve all umbrellas, and halve them again. What is wet under all of these stages? Certainly the fractions, but by part (c) of Baire's theorem uncountably many other numbers too. This is the first proof, and it teaches most. The second proof is the game of the opening. Any beginning can be continued so that the share gets close to $1$, and after that so that it gets close to $0$. A finite beginning decides nothing. Say what a set of length zero is, a set that can be covered by countably many open intervals of a total length as small as one likes. For the claim about normal numbers in the lead use the proof of the theorem on shares for the digits of the numbers between $0$ and $1$. Only the fractions with a power of $2$ below have two sequences of digits. Picture, two scales, one for length and one for thickness, and the line cut into two heaps that each scale calls nothing. The problem x.top.most.liouville closes the page. It quotes Liouville's inequality, and nobody has to exhibit a number.
+
+  - id: what-topology-knows-of-completeness
+    question: Can a space be made complete without changing which sequences converge?
+    role: tangent
+    answer: >-
+      Sometimes. A new distance with the same convergent sequences can push missing points to infinity, even countably many at once, so the irrational numbers have a complete distance. The rational numbers have none. The reason is Baire's theorem. Its hypothesis speaks about a distance, but its conclusion speaks only about open and closed sets.
+    opening: >-
+      The numbers between $-1$ and $1$ are not complete, because two ends are missing. The reader has stretched this interval so that the ends lie infinitely far away. The same sequences converge, and now nothing is missing. The irrational numbers have a hole at every fraction. Can all these holes be pushed away at once, by one new distance? And if this works, does it work for the rational numbers too, which have a hole at every irrational number?
+    able:
+      - give a complete distance for a complete space from which countably many points have been taken away
+      - prove that a space has no complete distance
+      - say which part of Baire's theorem survives a change of the distance
+    needs:
+      baire/why-can-small-sets-not: Baire's theorem in both forms.
+      nearness/what-is-complete: Two distances with the same convergent sequences, of which only one is complete.
+      compact/what-can-added-space-make: Hausdorff spaces in which every point has a compact neighbourhood.
+    atoms: [top.metrisation.polish, top.most.countable-complete, top.second-proofs.baire]
+    shows:
+      proofs: [top.metrisation.polish.proof, top.most.countable-complete.proof, top.second-proofs.baire.proof]
+      examples: [top.metrisation.eg-irrationals]
+      refutes: [top.most.false-converse]
+    leads:
+      recognise/what-interval-line-rationals: Every nonempty countable metric space without isolated points is a copy of the rational numbers, by a theorem, top.characterisations.rationals. So the theorem about countable spaces speaks about one space only.
+      real-sets/what-infinite-games-decide: Two players choose smaller and smaller intervals. The second one can force the result out of a set exactly if the set is meagre, by a theorem, logic.games.banach-mazur.
+    note: >-
+      Begin with one hole. If the point $q$ is missing, add the difference of the numbers $\frac1{|x-q|}$ to the distance. A sequence that runs into the hole is no Cauchy sequence any more. For countably many holes add such terms, each cut off at $1$ and with the weights $\frac12,\frac14,\frac18,\dots$ This is the first half of the example, and Steps 1 and 2 of the proof about intersections of open sets. Show these two steps only, for the irrational numbers. The converse, Steps 3 and 4, stays in a fold. The wrong turn is to try the same for the rational numbers. There are too many holes for a sum of a series. But perhaps a cleverer distance exists? None does, and the proof is one line. The points themselves are countably many closed sets, and none of them is open. Then ask how the theorem can say something about all distances at once. Its conclusion does not mention a distance. So one may ask for which spaces the conclusion holds. It holds for complete metric spaces and for Hausdorff spaces in which each point has a compact neighbourhood. Put the two proofs side by side, balls with radii that go to $0$ and closed sets in a compact one. The skeleton is the same, and the last point is found in two ways. The refuted claim shows that the conclusion does not make a metric space complete. Picture, a segment whose ends are bent up to walls of infinite height, and then walls at all fractions, lower and lower. The problem x.top.most.new-distance closes the page.

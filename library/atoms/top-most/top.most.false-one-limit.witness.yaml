@@ -1,0 +1,27 @@
+id: top.most.false-one-limit.witness
+kind: witness
+cluster: top-most
+status: draft
+title: One at the fractions, zero elsewhere
+gist: Powers of a cosine with a factorial inside give the function that is one at the rational numbers and zero
+  elsewhere, and it is continuous nowhere.
+body: |-
+  Let $f_{m,n}(x)=\bigl(\cos(m!\,\pi x)\bigr)^{2n}$. If $m!\,x$ is an integer, the cosine is $1$ or $-1$, and $f_{m,n}(x)=1$ for all $n$. Otherwise its square is less than $1$, and $f_{m,n}(x)\to0$ for $n\to\infty$. So $g_m(x)$ is $1$ if $m!\,x$ is an integer, and $0$ if not.
+
+  If $x=\frac pq$ with $q\ge1$, then $m!\,x$ is an integer for all $m\ge q$, and $g(x)=1$. If $x$ is irrational, $m!\,x$ is never an integer, and $g(x)=0$.
+
+  *What fails*
+
+  Each interval contains rational and irrational numbers. So $g$ is not continuous at any point. By [[top.most.pointwise-limit]] it is not a limit of continuous functions.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.most.false-one-limit
+requires:
+- atom: top.most.pointwise-limit
+  capability: apply
+  reason: A limit of continuous functions on the line is continuous somewhere.
+parts:
+- id: what-fails
+  title: What fails

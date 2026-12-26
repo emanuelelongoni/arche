@@ -1,0 +1,29 @@
+id: top.most.meagre
+kind: definition
+cluster: top-most
+status: draft
+title: Nowhere dense sets, meagre sets, and most points
+gist: A meagre set is a countable union of sets whose closures contain no nonempty open set, and most points have
+  a property if the others form a meagre set.
+body: |-
+  Let $X$ be a topological space.
+
+  - A subset $A$ of $X$ is *nowhere dense* if its closure $\overline A$ contains no nonempty open subset of $X$.
+  - A subset of $X$ is *meagre* if it is the union of countably many nowhere dense sets.
+  - *Most points* of $X$ have a property if the points without it form a meagre set.
+
+  A closed set is nowhere dense if and only if its complement is dense. Subsets of nowhere dense sets are nowhere dense, and subsets of meagre sets are meagre.
+
+  The union of countably many meagre sets is meagre. So if each one of countably many properties holds for most points, all of them together hold for most points.
+
+  In $\mathbb R$ every finite set is nowhere dense. The set $\mathbb Q$ is meagre, as a union of countably many points, but its closure is $\mathbb R$, so it is not nowhere dense.
+
+  *When the word is honest.* In the space $\mathbb Q$ every subset is meagre, and most points have any property, also one that no point has. The word says something only in spaces in which no nonempty open set is meagre. The complete metric spaces are of this kind. That is Baire's theorem.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: The definition uses closures.

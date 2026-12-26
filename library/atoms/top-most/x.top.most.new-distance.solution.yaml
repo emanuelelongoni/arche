@@ -1,0 +1,41 @@
+id: x.top.most.new-distance.solution
+kind: solution
+cluster: top-most
+status: draft
+title: Count the holes, or count the lines
+gist: Countably many missing points can be pushed away, but a set that is a countable union of thin closed lines
+  cannot be complete.
+body: |-
+  *The answer*
+
+  There is one for the sets in (a) and (b), and none for the set in (c).
+
+  *The argument*
+
+  *Step 1.* The sets in (a) and (b) have such a metric. The first is the intersection of the open sets $\mathbb R\setminus\{\frac1n\}$ with $n\ge1$. It is not open, because $0$ belongs to it. The second is the plane without the countably many points whose two coordinates are rational, so it is the intersection of the open sets $\mathbb R^2\setminus\{(p,q)\}$ with $p,q\in\mathbb Q$. Use [[top.metrisation.polish]].
+
+  *Step 2.* The set $X$ in (c) has no such metric. It is the union of the countably many sets $A_q=\{(q,y):y\in\mathbb R\}$ and $B_q=\{(x,q):x\in\mathbb R\}$ with $q\in\mathbb Q$. They are closed in $X$. None of them contains a nonempty open subset of $X$. Let $(q,y)\in A_q$. For each $\delta>0$ there is a rational $q'\ne q$ with $|q'-q|<\delta$, and $(q',y)$ lies in $X$ and not in $A_q$. For $B_q$ exchange the coordinates. By [[top.most.baire]] (b), with $U=X$, there is no complete metric with these open sets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.new-distance
+requires:
+- atom: top.metrisation.polish
+  capability: apply
+  reason: Intersections of countably many open sets have a complete metric with the same topology.
+- atom: top.most.baire
+  capability: apply
+  reason: One of countably many closed sets that cover a complete space contains a nonempty open set.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets in (a) and (b) have such a metric.
+  title: Countably many missing points
+- id: s2
+  output: The set $X$ in (c) has no such metric.
+  title: Countably many lines

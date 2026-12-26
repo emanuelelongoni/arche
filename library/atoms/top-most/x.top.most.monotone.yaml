@@ -1,0 +1,28 @@
+id: x.top.most.monotone
+kind: problem
+cluster: top-most
+status: draft
+title: Two wishes at once
+gist: Most continuous functions on the unit interval are monotone on no interval and have no derivative at any point.
+body: |-
+  Let $C$ be the space of all continuous functions $[0,1]\to\mathbb R$ with the distance $\max|f-g|$. A function is monotone on an interval if it does not decrease there or does not increase there.
+
+  (a) Let $0\le p<q\le1$. Show that the functions in $C$ that are monotone on $[p,q]$ form a closed set that contains no ball of positive radius.
+
+  (b) Show that most $f\in C$ are monotone on no interval $[p,q]$ with $p<q$.
+
+  (c) Show that there is $f\in C$ that is monotone on no interval of positive length and has no derivative at any point of $[0,1]$, and that such a function lies in each ball of $C$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.meagre
+  capability: read
+  reason: What most points means.
+exercises:
+- atom: ana.second-proofs.nowhere
+  capability: apply
+- atom: top.most.baire
+  capability: apply
+cue: hinted

@@ -1,0 +1,53 @@
+id: x.top.most.monotone.solution
+kind: solution
+cluster: top-most
+status: draft
+title: A small dent destroys monotony
+gist: A tent of height half epsilon on a tiny interval changes a function by less than epsilon and makes it go down
+  and up.
+body: |-
+  *The answer*
+
+  All three claims hold.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $M$ be the set of all $f\in C$ that do not decrease on $[p,q]$. If $f_k\to f$ and $f_k(x)\le f_k(y)$ for all $k$, then $f(x)\le f(y)$. So $M$ is closed. Let $f\in C$ and $\varepsilon>0$. There is an interval $[c,c+\delta]\subseteq[p,q]$ with $\delta>0$ on which $|f(x)-f(c)|<\frac\varepsilon4$. Let $\varphi$ be the function that is $0$ outside $[c,c+\delta]$, has the value $\frac\varepsilon2$ at $c+\frac\delta2$ and is linear between. For $g=f-\varphi$ we have $g(c)=f(c)$ and $g(c+\frac\delta2)<f(c)+\frac\varepsilon4-\frac\varepsilon2<g(c)$. So $g\notin M$, and the distance of $f$ and $g$ is $\frac\varepsilon2$. Hence $M$ contains no ball. The set of the functions that do not increase on $[p,q]$ consists of all $-f$ with $f\in M$, so the same holds for it. The union of two closed sets without a ball is closed and contains no ball. For a ball in the union contains a point outside the first set, and a smaller ball around it lies in the second.
+
+  *Step 2.* Part (b) holds. Each interval of positive length contains some $[p,q]$ with rational $p<q$. So the functions that are monotone on some interval lie in the union of countably many sets as in (a).
+
+  *Step 3.* Part (c) holds. By [[ana.second-proofs.nowhere]] (a) the functions with a derivative somewhere lie in countably many closed sets without a ball. With those of Step 2 there are still countably many. By [[ana.contract.sup-norm]] the space $C$ is complete. By [[top.most.baire]] (b) countably many such sets do not cover a ball. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.monotone
+requires:
+- atom: ana.second-proofs.nowhere
+  capability: apply
+  reason: Most continuous functions have no derivative at any point.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: The space of continuous functions is complete.
+- atom: top.most.baire
+  capability: apply
+  reason: A property of most points holds for a point in each ball.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Functions that are monotone on one interval
+- id: s2
+  output: Part (b) holds.
+  title: Countably many intervals suffice
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Both wishes
+  after:
+  - s2

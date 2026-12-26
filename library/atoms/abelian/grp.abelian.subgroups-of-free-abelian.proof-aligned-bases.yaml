@@ -42,8 +42,13 @@ techniques:
 requires:
 - atom: grp.abelian.aligned-bases
   capability: apply
-  reason: The aligned-basis theorem yields a basis of the subgroup consisting of multiples of some ambient
-    basis vectors.
+  reason: The aligned-basis theorem yields a basis of the subgroup consisting of multiples of some ambient basis
+    vectors.
 - atom: grp.abelian.rank-well-defined
   capability: apply
   reason: The number of vectors in this basis is the rank of the subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm1/Aligned.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm1.Aligned.subgroup
+  scope: A finite integral basis of the ambient group gives a basis of the subgroup with at most as many elements
+    and its rank, via maximal-image adapted bases.

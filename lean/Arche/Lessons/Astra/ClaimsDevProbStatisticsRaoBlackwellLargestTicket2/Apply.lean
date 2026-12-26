@@ -84,7 +84,7 @@ theorem does_the_limit_apply :
     refine ⟨7, ?_⟩
     have h0 := ht.1
     norm_num [dp, heads, Nat.choose, deriv_pow]
-    <;> positivity
+    positivity
   · intro h
     have hh := Set.ext_iff.mp h (1/2)
     norm_num [interval] at hh

@@ -9,7 +9,7 @@ export interface RegionsState {
   b: number;
   rest: number;
 }
-export const REGIONS: RegionsState = { a: 1, ab: 2, b: 1, rest: 1 };
+export const REGIONS: RegionsState = { a: 1, ab: 2, b: 0, rest: 2 };
 const MOST = 6;
 
 type Region = keyof RegionsState;

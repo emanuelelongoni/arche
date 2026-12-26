@@ -14,7 +14,7 @@ A company opens in a village with forty inhabitants. It hires twenty people, and
 >
 > *The company hired 30 percent locals.*
 
-[Both are true][^hired]. Six is 15 percent of forty, and 30 percent of twenty. The six people are the same, and so are the two sets, the locals and the people hired. But the first sentence measures the six against all the locals, and the second against all who were hired.
+[Both are true][^hired]. Six is 15 percent of forty, and 30 percent of twenty. The six people are the same, and so are the two sets, the locals and the people hired.
 
 [^hired]: ![hired]
   Above, the forty locals. Below, the twenty who were hired. The dark part is the same six people.
@@ -31,21 +31,19 @@ A single exception would be enough. Several have been proposed. We look at three
 
 ## "Only"
 
-*Only fish swim.* To check this one looks at the animals that are not fish. "Only" is not conservative, and nobody doubts it. The question is whether it is a word like "every". [Kai von Fintel and Lisa Matthewson][^only] recall three reasons why it is not:
+*Only fish swim.* To check this one looks at the animals that are not fish. If we read the sentence in this way, "only" is not conservative. [Some have taken it for a determiner][^taken], and then the claim is false. [Kai von Fintel and Lisa Matthewson][^only] recall three reasons against this:
 
-- "Only" goes with names, as in *only John slept*. One does not say "every John".
+- "Only" goes with names, as in *only John slept*. One does not say "every John" of one particular John.
 - "Only" can stand on top of another determiner, as in *only two books were bought*.
 - "Only" can go with what is no noun at all: *John only bought jewelry*.
+
+[^taken]: *Read.* Shane Steinert-Threlkeld and Jakub Szymanik say so in a survey of 2026, [open here](https://arxiv.org/abs/2611.15804), and Jacopo Romoli names De Mey (1996) for it. *Read* means that we have opened the source itself. *Read through* means that somebody else reports it.
 
 [^only]: *Read.* "Universals in semantics", *The Linguistic Review* 25 (2008), page 163, [open here](http://web.mit.edu/fintel/fintel-matthewson-2008-universals.pdf). The three sentences are theirs. They call the arguments familiar, and take "only" for a word more like an adverb.
 
 So "only" keeps other company than "every". The reasons are taken from grammar and do not mention what the word means, and this is what makes them worth something. If one said instead "it cannot be a determiner, since it is not conservative", one would have made the claim true by never letting it be tested.
 
-:::pause
-Richard Zuber has described words in Polish that are related to "only" in meaning, and he takes them for determiners that are not conservative. What would you ask about these words before you give up the claim?
-+++
-What was asked about "only". Do they go with names? Can they stand on top of another determiner? Do they go with verbs? If they behave like "every" and still look outside the noun, they count against the claim. [We have not read his article][^zuber], so we cannot say what he answers.
-:::
+Richard Zuber has described words in Polish that are related to "only" in meaning, and he takes them for determiners that are not conservative. [We have not read his article][^zuber]. One would have to ask about these words what was asked about "only": whether they go with names, on top of determiners, and with verbs.
 
 [^zuber]: *Read through* von Fintel and Matthewson, page 163. They quote its conclusion: "even though natural languages have non-conservative determiners, the class of such determiners is still very restricted."
 
@@ -61,11 +59,13 @@ One can hear this as true. But of all Scandinavians those who have won the prize
 
 Then the set that is looked at is the second one, the winners. "Many" would keep to that set, and not to the Scandinavians.
 
-And here there is no escape as with "only". "Many" does what determiners do. [Von Fintel and Matthewson][^genuine] write that such cases are "genuine problems for the strong conservativity universal", and that they are still being investigated.
+Here the answer that was given for "only" is not so easily available. "Many" stands where determiners stand, though it also has uses that "every" lacks, as in *the many fish* and *too many fish*. [Von Fintel and Matthewson][^genuine] write that such cases are "genuine problems for the strong conservativity universal", and that they are still being investigated. Others hold that [there are independent reasons][^independent] for not counting the supposed exceptions as determiners.
 
-[^genuine]: *Read.* Page 163, written in 2008. Others think that there are independent reasons for not counting the supposed exceptions as determiners. So write Tyler Knowlton, John Trueswell and Anna Papafragou in 2022, page 367, [open here](https://platform.openjournals.nl/PAC/article/download/21748/23450/53448). They refer to several works, among them two by Maribel Romero on "many", which we have not read.
+[^genuine]: *Read.* Page 163, written in 2008.
 
-One can defend a weaker claim, though. In this example the word is conservative after all, only from the other end. Edward Keenan saw "the whiff of generality" in this: perhaps every such word keeps to *one* of its two sets.
+[^independent]: *Read.* So write Tyler Knowlton, John Trueswell and Anna Papafragou in 2022, page 367, [open here](https://platform.openjournals.nl/PAC/article/download/21748/23450/53448). They refer to several works, among them two by Maribel Romero on "many", which we have not read.
+
+One can also defend a weaker claim. If the sentence really means what Westerståhl heard, the word keeps to one of its sets after all, but to the second. Edward Keenan saw "the whiff of generality" in this: perhaps every such word keeps to *one* of its two sets.
 
 :::pause
 If a relation may keep to its first set or to its second, does the weaker claim still exclude anything? Think of "there are exactly as many $A$ as $B$".
@@ -73,7 +73,7 @@ If a relation may keep to its first set or to its second, does the weaker claim 
 Yes. To compare the numbers one has to see all of $A$ and all of $B$, so this relation keeps to neither. For an example, let $A$ and $B$ have one element each and nothing in common. The numbers are equal. But $A \cap B$ is empty, and its number is not equal to that of $A$, nor to that of $B$.
 :::
 
-And what about a word that keeps to both?
+And what about a word that keeps to both? Call the *reverse* of $Q$ the relation that says about $(A, B)$ what $Q$ says about $(B, A)$. "Only" is the reverse of "every". That $Q$ keeps to its second set means that its reverse is conservative.
 
 :::atom logic.quantifiers.both-ways | Conservative in both directions
 Let $Q$ be a conservative relation between two sets of things. The following are equivalent.
@@ -106,7 +106,7 @@ Back to the company. In English the two sentences differ in the little words "of
 
 [^french]: *Read.* Dorothy Ahn and Uli Sauerland, "The Grammar of Relative Measurement", summary for the conference SALT 25 (2015), [open here](https://web.stanford.edu/dept/linguistics/events/salt25/abstracts/salt25_submission_90.pdf). The first example with the company is theirs too, with 30 percent in both sentences and without a village. They add examples from German, Korean and Mandarin. For Mandarin they say that one and the same sentence can have both readings.
 
-Dorothy Ahn and Uli Sauerland call the first the conservative and the second the *reversed* reading. The second measures against the other set, the people who saw the film.
+The first of each pair measures the common part against the set of the noun: all the locals, all the journalists. Dorothy Ahn and Uli Sauerland call the first the conservative and the second the *reversed* reading. The second measures against the other set: all who were hired, all who saw the film. In English, they say, the reversed reading is much more restricted, and in all the languages they looked at the noun has to be in focus, which in English one hears as a stress.
 
 :::recall guess
 
@@ -115,12 +115,12 @@ Does the sentence "the company hired 30 percent locals" keep to its first set, t
 +++
 To the second. Whoever knows which of the people hired are locals knows whether it is true. How many other locals there are does not matter. So it is conservative from the other end, like "many Scandinavians".
 
-The sentence with "of the" keeps to the first set, the locals.
+This answers the question from the beginning: the sentence that can be checked by looking at the locals alone is the other one, with "of the".
 :::
 
-Is this now the exception? [The two authors do not draw this conclusion][^structure]. They propose that the two sentences are built differently, although they look so much alike. In "30 percent of the locals" the number and the noun belong together and make one phrase. In "30 percent locals" the number belongs, in what we understand, to the whole statement about hiring, and the stress on *locals* says what is being compared. If so, "30 percent" is no counterexample. It does not make a phrase with "locals" in the way in which "every" makes one with "fish".
+Is this now the exception? [The summary by the two authors][^structure] does not speak about the claim. It proposes that the two sentences are built differently, although they look so much alike. In "30 percent of the locals" the number and the noun belong together and make one phrase. In "30 percent locals" the number belongs, in what we understand, to the whole statement about hiring, and the stress on *locals* says what is being compared: roughly, "of those whom the company hired, 30 percent were *locals*". If so, one can say that "30 percent" is no counterexample. It does not make a phrase with "locals" in the way in which "every" makes one with "fish".
 
-[^structure]: *Read.* From the same summary. That the claim about determiners would then be safe is our conclusion. A longer article by the two appeared in *The Linguistic Review* in 2017, [here](https://doi.org/10.1515/tlr-2017-0001), and it is not open.
+[^structure]: *Read.* From the same summary. That the claim about determiners could then be kept is our conclusion, not theirs. A longer article by the two appeared in *The Linguistic Review* in 2017, [here](https://doi.org/10.1515/tlr-2017-0001). It is not open, and we have not read it. Its title speaks of "a syntax of non-conservative construals", so it does call this reading non-conservative.
 
 ## Three ways to answer an exception
 
@@ -136,7 +136,7 @@ Each of them can be right, and each can be abused. The first two keep the claim 
 
 ## Languages without such words
 
-There is another doubt, and it goes deeper. Not every language seems to have words like "every". Barwise and Cooper had claimed in 1981 that all languages do. Von Fintel and Matthewson collect [what has been said against it][^lack]: Mohawk, Navajo, Warlpiri and several others have been described as lacking determiners of this kind, or phrases of the kind of "every fish". Matthewson herself studied St'át'imcets, a Salish language of British Columbia. There a word for "all" cannot be put directly to a noun, and an article always has to come between:
+There is another doubt, and it goes deeper. Not every language seems to have words like "every". Barwise and Cooper had claimed in 1981 that all languages do. Von Fintel and Matthewson collect [what has been said against it][^lack]: Mohawk, Navajo, Warlpiri and several others have been described as lacking determiners of this kind, or phrases of the kind of "every fish". Matthewson herself studied St'át'imcets, a Salish language of British Columbia. There a word for "all" cannot be combined directly with a noun, and an article always has to come between:
 
 > *tákem i syáqts7a q'weláw'em.* All the women picked berries.
 
@@ -150,17 +150,17 @@ No. The sentence says something about each determiner of the language, and there
 What such a language refutes is the *other* claim, that every language has determiners. The two are easily mixed up. The first would even be true if no language had any.
 :::
 
-So the exceptions in the first part and the languages in the second threaten two different claims. One could reply that these languages say the same things by other means. Here is what somebody [found who looked][^thirty-three]: in a survey of 33 languages all had words for "all" and for "some", of whatever kind. About two thirds of them seemed to have no other words of the strong kind, such as "most". But this rests on grammar books, which often fail to mention such things.
+So "only", "many" and "30 percent" threaten one claim, and the languages without determiners another. For this other one, von Fintel and Matthewson see a consensus that it is not correct. But these languages may say the same things by other means. [In a survey of 33 languages][^thirty-three] all had words for "all" and for "some", of whatever kind.
 
-[^thirty-three]: *Read through* von Fintel and Matthewson, pages 165 and 166, who report a survey by Matthewson (2004). They warn that a word for "most" often turns up on a closer look, for example as a noun meaning "the greater part".
+[^thirty-three]: *Read through* von Fintel and Matthewson, pages 165 and 166, who report a survey by Matthewson (2004). About two thirds of the languages seemed to have no word for "most" or the like. But grammar books often fail to mention such a word, and it turns up on a closer look, for example as a noun meaning "majority".
 
 ## Where this leaves the claim
 
-Von Fintel and Matthewson wrote in 2008 that the claim may be ["fraying at the edges"][^fraying]. Romoli called it at about the same time "a robust and accepted generalization, which has persisted through the years, despite putative counterexamples". Both had the same examples before them. They do not disagree about any sentence, but about how much an example weighs that can also be understood in another way.
+Von Fintel and Matthewson wrote in 2008 that the claim may be ["fraying at the edges"][^fraying]. Romoli called it at about the same time "a robust and accepted generalization, which has persisted through the years, despite putative counterexamples". Romoli does not say here which counterexamples he means. How much an example weighs depends on whether it can also be understood in another way, and there one may differ without disagreeing about any fact of a language.
 
-[^fraying]: *Read.* Von Fintel and Matthewson, pages 163 and 164, and Jacopo Romoli, "Toward a structural account of conservativity", page 374, [open here](https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/download/478/411/).
+[^fraying]: *Read.* Von Fintel and Matthewson, pages 163 and 164. They go on that the investigation of the limits "is still a promising avenue of research". And Jacopo Romoli, "Toward a structural account of conservativity", page 374, [open here](https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/download/478/411/).
 
-We do not decide it. But one can say what would. It would take a word that behaves in every respect like "every", in a sentence that cannot reasonably be taken apart in another way, and that is not conservative. If it keeps to neither of its two sets, the weaker claim falls with the stronger one.
+We do not decide it. But one can say what would refute the claim. It would take a word that behaves in every respect like "every", in a sentence that cannot reasonably be taken apart in another way, and that is not conservative. If it keeps to neither of its two sets, the weaker claim falls with the stronger one.
 
 ## What to take with you
 

@@ -273,8 +273,9 @@ We understand sentences nobody has said before. One proposal is that a meaning i
 - **What the reader works on:** Sets the reader draws, a count with proof, an invented word to be learned, the published experiments
 - **Mathematics that helps:** `maps`
 - **Source to begin with:** Hunter and Lidz 2013, as Spenader and de Villiers report it
-- **Source to begin with:** Spenader and de Villiers 2019, https://slpl.science.uva.nl/AC/AC2019/uploaded_files/inlineitem/Spenader_and_de_Villiers_Are_conservative_quantifie.pdf (abstract and introduction read)
-- **Source to begin with:** Ramotowska, van Maanen and Szymanik 2026, Cognition; Knowlton, Trueswell and Papafragou 2022: both report an advantage for conservative words in adults (known from search extracts only, not opened)
+- **Source to begin with:** Spenader and de Villiers 2019, https://slpl.science.uva.nl/AC/AC2019/uploaded_files/inlineitem/Spenader_and_de_Villiers_Are_conservative_quantifie.pdf (read)
+- **Source to begin with:** Ramotowska, van Maanen and Szymanik 2026, https://doi.org/10.1016/j.cognition.2026.106523 (read)
+- **Source to begin with:** Knowlton, Trueswell and Papafragou 2022, https://platform.openjournals.nl/PAC/article/download/21748/23450/53448 (read)
 - **Source to begin with:** Steinert-Threlkeld and Szymanik 2026, https://arxiv.org/abs/2611.15804 (abstract and contents read)
 - **Topics:** Quantifiers, what no determiner means, words such as "any"; Experiments on meaning; Sets, relations, logic, algebra and trees for linguists
 

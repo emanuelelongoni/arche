@@ -67,10 +67,12 @@ export function Gleeb({ state, onChange }: { state?: GleebState; onChange?: (s: 
   const [run, setRun] = useState<Run | null>(null);
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [told, setTold] = useState(false);
+  const [shown, setShown] = useState(false);
   const begin = (meaning: Meaning) => {
     setRun(start(meaning));
     setAnswers([]);
     setTold(false);
+    setShown(false);
     onChange?.({ meaning });
   };
 
@@ -95,12 +97,23 @@ export function Gleeb({ state, onChange }: { state?: GleebState; onChange?: (s: 
         <p aria-live="polite">
           In the last {TEST} pictures you were right {right} times. Somebody who only guesses is right {TEST / 2} times on average.
         </p>
-        <p>
-          The sentence meant: <b>{words[run.meaning]}.</b>
-        </p>
-        <button type="button" className="gleeb__go" onClick={() => begin(run.meaning === "all" ? "only" : "all")}>
-          Learn the other word
-        </button>
+        {shown ? (
+          <>
+            <p>
+              The sentence meant: <b>{words[run.meaning]}.</b>
+            </p>
+            <button type="button" className="gleeb__go" onClick={() => begin(run.meaning === "all" ? "only" : "all")}>
+              Learn the other word
+            </button>
+          </>
+        ) : (
+          <>
+            <p>Before you ask for the meaning, write down what you think it is.</p>
+            <button type="button" className="gleeb__go" onClick={() => setShown(true)}>
+              Tell me the meaning
+            </button>
+          </>
+        )}
       </div>
     );
   }

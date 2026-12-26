@@ -17,7 +17,7 @@ According to a claim of 1981, none that looks outside its noun. "Every fish swim
 *What belongs here.* A reading belongs if it asks which meanings a word that is put to a noun can have, and why. The mathematics is small, and it makes the question exact. The pages show the positions and do not decide between them. How several such words act on one another in a sentence is an inquiry of its own.
 
 1. **What does "every" say about two sets?** **Exists:** `dev.ling.quantity.every.who-swims`. 1 atoms.
-   - *Answer:* It says that the first set is contained in the second. "Some", "no", "most" and "only" are relations between two sets as well. The first four never depend on what lies outside the first set, and "only" does. One can hear the difference by saying the first word twice.
+   - *Answer:* It says that the first set is contained in the second. "Some", "no", "most" and "only" are relations between two sets as well. The first four never depend on what lies outside the first set, and "only" does. One can hear the difference by saying the noun twice.
    - *Opening:* Five animals live by a pond, three of them fish. Which of them must you look at to know whether every fish is swimming? And whether only fish are swimming?
    - *Afterwards the reader can* read a word like "every" as a relation between two sets
    - *Afterwards the reader can* test whether such a relation is conservative, by a proof or by one situation

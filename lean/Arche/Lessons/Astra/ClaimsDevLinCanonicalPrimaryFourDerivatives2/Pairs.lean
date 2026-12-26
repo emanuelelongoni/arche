@@ -50,4 +50,38 @@ theorem hundredth_power :
   · rw [formula]
     norm_num
 
+def Diagonalizable (D : Mat) : Prop :=
+  ∃ P Q : Mat, P * Q = 1 ∧ Q * P = 1 ∧ ∃ f : Fin 2 → ℝ, Q * D * P = diagonal f
+
+theorem right_pair :
+    let T : Mat := !![1,1;0,2]
+    ∀ D N : Mat, (T = D + N ∧ Diagonalizable D ∧ IsNilpotent N ∧ Commute D N) ↔
+      D = T ∧ N = 0 := by
+  intro T D N
+  constructor
+  · rintro ⟨eq,_,⟨k,hk⟩,comm⟩
+    have hc : T * N = N * T := by rw [eq, add_mul, mul_add, comm.eq]
+    have h₀ := congrArg (fun M : Mat => M 0 0) hc
+    have h₁ := congrArg (fun M : Mat => M 0 1) hc
+    norm_num [T, Matrix.mul_apply, Fin.sum_univ_two] at h₀ h₁
+    have hp (n : ℕ) : (N^n) 1 0 = 0 ∧ (N^n) 0 0 = (N 0 0)^n ∧ (N^n) 1 1 = (N 1 1)^n := by
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two, ih.1, ih.2.1, ih.2.2, h₀]
+    have a := (hp k).2.1
+    have b := (hp k).2.2
+    rw [hk, Matrix.zero_apply] at a b
+    have u := eq_zero_of_pow_eq_zero a.symm
+    have v := eq_zero_of_pow_eq_zero b.symm
+    have hN : N = 0 := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> norm_num <;> linarith
+    exact ⟨by simpa [hN] using eq.symm, hN⟩
+  · rintro ⟨rfl,rfl⟩
+    refine ⟨by simp, ?_, ⟨1,pow_one _⟩, Commute.zero_right _⟩
+    refine ⟨!![1,1;0,1], !![1,-1;0,1], ?_, ?_, ![1,2], ?_⟩ <;>
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        norm_num [T, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.diagonal_apply]
+
 end Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Pairs

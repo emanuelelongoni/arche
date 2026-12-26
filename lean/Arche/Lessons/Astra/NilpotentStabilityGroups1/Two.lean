@@ -195,10 +195,34 @@ def homIso (h : N ≤ center G) :
         map_one' := at_one N d
         map_mul' := (ordinary N h d.val).mp d.property }
     invFun := fun f => ⟨fun x => e.symm (f x),
-      (ordinary N h _).mpr (fun x y => by simp)⟩
+      (ordinary N h (fun x => e.symm (f x))).mpr (fun x y => by simp)⟩
     left_inv := fun d => Subtype.ext (funext fun x => e.symm_apply_apply (d.val x))
     right_inv := fun f => MonoidHom.ext (fun x => e.apply_symm_apply (f x))
     map_mul' := fun d d' => MonoidHom.ext (fun x => e.map_mul (d.val x) (d'.val x)) }
-#check MulEquiv.subgroupCongr
-#check MulEquiv.isMulCommutative
-#check MonoidHom.instMul
+/-- Stability over the two successive factors, identified with crossed
+homomorphisms by displacement. In the central case the action disappears. -/
+theorem certificate :
+    Z N = (center N).map N.subtype ∧ (Z N).Normal ∧
+    (∀ m ∈ N, ∀ z : Z N, m * z.val = z.val * m) ∧
+    (∀ g : G, ∀ z : Z N, (action N (π N g) z).val = g*z.val*g⁻¹) ∧
+    (∀ a : MulAut G, a ∈ A N ↔ (∀ m ∈ N, a m = m) ∧ ∀ g, g⁻¹ * a g ∈ N) ∧
+    (∀ d : G ⧸ N → Z N, d ∈ Cr N ↔ ∀ x y, d (x*y) = d x * action N x (d y)) ∧
+    IsMulCommutative (Cr N) ∧
+    (∃ e : A N ≃* Cr N, (∀ a g, ((e a).val (π N g)).val = a.val g*g⁻¹) ∧
+      ∀ d g, (e.symm d).val g = (d.val (π N g)).val * g) ∧
+    IsMulCommutative (A N) ∧
+    ∀ h : N ≤ center G,
+      Z N = N ∧ (∀ x z, action N x z = z) ∧
+      (∀ d, Crossed N d ↔ ∀ x y, d (x*y) = d x*d y) ∧
+      (letI : CommGroup N := commN N h
+       Nonempty (A N ≃* (G ⧸ N →* N))) := by
+  refine ⟨centre_eq N, inferInstance, fun m hm z => z.property.2 m hm,
+    action_apply N, ?_, fun _ => Iff.rfl, inferInstance, ⟨iso N, fun _ _ => rfl,
+      fun _ _ => rfl⟩, (iso N).isMulCommutative.mpr inferInstance, ?_⟩
+  · intro a
+    exact and_congr_right fun _ => forall_congr' fun g => eq_comm.trans QuotientGroup.eq
+  · intro h
+    let : CommGroup N := commN N h
+    exact ⟨eqN N h, trivial_action N h, ordinary N h, ⟨(iso N).trans (homIso N h)⟩⟩
+
+end Arche.Lessons.Astra.NilpotentStabilityGroups1.Two

@@ -34,24 +34,24 @@ lemma offset : Tendsto (fun x => time x - x) atTop (𝓝 (log 2)) := by
     rw [← Real.exp_le_exp, time, exp_arcosh (Real.one_le_exp_iff.mpr hx)]
     exact le_add_of_nonneg_right (sqrt_nonneg _)
   have tail : Tendsto (fun x => exp (-(time x))) atTop (𝓝 0) :=
-    tendsto_exp_atBot.comp large.neg_atTop
+    tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp large)
   have lim := (tendsto_const_nhds (x := (2 : ℝ))).div
     (tendsto_const_nhds (x := (1 : ℝ)) |>.add (tail.pow 2)) (by norm_num)
   have loglim := lim.log (by norm_num)
   norm_num only [zero_pow (by decide : 2 ≠ 0), add_zero, div_one] at loglim
   refine loglim.congr' ?_
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with x hx
+  simp only [Pi.div_apply]
   apply Real.exp_injective
   rw [exp_log (by positivity), exp_sub, ← solves hx, cosh_eq, exp_neg]
   have p := exp_pos (time x)
   field_simp
-  ring
 
 lemma earlier {x : ℝ} (hx : 0 < x) : time (2 * x) < 2 * time x := by
   have ht : 0 < time x := arcosh_pos (Real.one_lt_exp_iff.mpr hx)
   apply (cosh_strictMonoOn.lt_iff_lt (time_nonneg (by positivity : 0 ≤ 2*x))
     (show 0 ≤ 2 * time x by positivity)).mp
-  rw [cosh_two_mul, solves hx.le, solves (by positivity : 0 ≤ 2*x), Real.exp_two_mul]
+  rw [cosh_two_mul, solves hx.le, solves (by positivity : 0 ≤ 2*x), two_mul, exp_add, ← sq]
   exact lt_add_of_pos_right _ (sq_pos_of_pos (sinh_pos_iff.mpr ht))
 
 theorem certificate {ℓ g : ℝ} (hl : 0 < ℓ) (hg : 0 < g) :

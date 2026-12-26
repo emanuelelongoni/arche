@@ -11,14 +11,13 @@ private lemma compareZero (f g : ℝ → ℝ) (hz : f 0 = 0)
     monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
       (fun x _ => (hd x).continuousAt.continuousWithinAt)
       (fun x _ => (hd x).hasDerivWithinAt) (fun x hx => hg x (interior_subset hx))
-  exact hz ▸ hm (Set.left_mem_Ici) hu hu
+  simpa only [hz] using hm (show (0 : ℝ) ∈ Set.Ici 0 by simp) (Set.mem_Ici.mpr hu) hu
 
 private lemma tanhDeriv (x : ℝ) : HasDerivAt tanh (1 - tanh x ^ 2) x := by
   have h := (hasDerivAt_sinh x).div (hasDerivAt_cosh x) (cosh_pos x).ne'
   rw [show tanh = (fun t => sinh t / cosh t) from funext tanh_eq_sinh_div_cosh]
   convert h using 1
   field_simp [(cosh_pos x).ne']
-  <;> ring
 
 private lemma tanhUpper {u : ℝ} (hu : 0 ≤ u) : tanh u ≤ u := by
   apply sub_nonneg.mp
@@ -33,7 +32,8 @@ private lemma tanhLower {u : ℝ} (hu : 0 ≤ u) : u - u ^ 3 / 3 ≤ tanh u := b
     (fun x => x ^ 2 - tanh x ^ 2) (by simp) ?_ ?_ hu
   · intro x
     have d := hasDerivAt_id' x
-    convert (tanhDeriv x).sub (d.sub ((d.pow 3).div_const 3)) using 1 <;> ring
+    convert (tanhDeriv x).sub (d.sub ((d.pow 3).div_const 3)) using 1
+    ring
   · intro x hx
     have h : 0 ≤ tanh x := by
       rw [tanh_eq_sinh_div_cosh]
@@ -69,11 +69,13 @@ theorem certificate :
     intro x
     have d := hasDerivAt_id' x
     convert (logDeriv x).sub (((d.pow 2).div_const 2).sub ((d.pow 4).div_const 12))
-      using 1 <;> ring
+      using 1
+    ring
   · apply sub_nonneg.mp
     refine compareZero (fun x => x ^ 2 / 2 - log (cosh x))
       (fun x => x - tanh x) (by simp) ?_ (fun _ hx => sub_nonneg.mpr (tanhUpper hx)) hu
     intro x
-    convert (((hasDerivAt_id' x).pow 2).div_const 2).sub (logDeriv x) using 1 <;> ring
+    convert (((hasDerivAt_id' x).pow 2).div_const 2).sub (logDeriv x) using 1
+    ring
 
 end Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne1.Bounds

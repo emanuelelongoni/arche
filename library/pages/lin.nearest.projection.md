@@ -152,7 +152,7 @@ Put $x = v - m$ and $y = m - p$. Then $x + y = v - p$ and $x - y = v - 2m + p = 
 $$\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2 .$$
 This gives $d^2 = \|v - m\|^2 + \|m - p\|^2$, and $m \ne p$. So $\|v - m\| < d$.
 
-This is the reason why, in a complete space, the points that come near the least distance must come near each other. Only midpoints occur in it, so it holds for convex sets too.
+This is the reason why points of $U$ that come near the least distance must come near each other. In a complete space such a sequence then has a limit. Only midpoints occur in the argument, so it holds for convex sets too.
 :::
 
 ## Techniques
@@ -191,7 +191,7 @@ Let $x$ be in $U$, and compare the lengths of $x$ and of $(P + Q)x$. Use that $\
 *Let $U$ and $W$ be perpendicular.* For $v \in V$ put $p = Pv + Qv$, a point of $U + W$. For $u \in U$ we have $\langle v - Pv - Qv, u \rangle = 0$, because $v - Pv$ and $Qv$ are both perpendicular to $u$. In the same way it is $0$ for the vectors of $W$. So $p$ is the nearest point of $U + W$, and $P + Q$ is the orthogonal projection onto $U + W$.
 
 *Let $R = P + Q$ be an orthogonal projection.* A projection makes no vector longer. Let $x \in U$. Then $Rx = x + Qx$, and
-$$\|x\|^2 \ge \langle Rx, x \rangle = \langle x, x \rangle + \langle Qx, x \rangle = \|x\|^2 + \|Qx\|^2 .$$
+$$\begin{aligned} \|x\|^2 &\ge \langle Rx, x \rangle = \langle x, x \rangle + \langle Qx, x \rangle \\ &= \|x\|^2 + \|Qx\|^2 . \end{aligned}$$
 Here we used $\langle Rx, x \rangle = \|Rx\|^2$ and $\langle Qx, x \rangle = \|Qx\|^2$, which hold because $x - Rx$ is perpendicular to $Rx$, and $x - Qx$ to $Qx$. So $Qx = 0$. This says that $x$ is perpendicular to $W$.
 :::
 

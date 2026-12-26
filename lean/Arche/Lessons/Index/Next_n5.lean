@@ -24,6 +24,7 @@ import Arche.Lessons.Next.N5GoodFractions.MinusOnePrime
 import Arche.Lessons.Next.N5GoodFractions.Mirror
 import Arche.Lessons.Next.N5GoodFractions.MissingDigit
 import Arche.Lessons.Next.N5GoodFractions.Octave
+import Arche.Lessons.Next.N5GoodFractions.ProductOfRests
 import Arche.Lessons.Next.N5GoodFractions.Recognise
 import Arche.Lessons.Next.N5GoodFractions.RootOfE
 import Arche.Lessons.Next.N5GoodFractions.SameConstant
@@ -33,6 +34,7 @@ import Arche.Lessons.Next.N5GoodFractions.ShortPeriods
 import Arche.Lessons.Next.N5GoodFractions.Simultaneous
 import Arche.Lessons.Next.N5GoodFractions.Symmetries
 import Arche.Lessons.Next.N5GoodFractions.ThreeCosines
+import Arche.Lessons.Next.N5GoodFractions.TwentyNine
 import Arche.Lessons.Next.N5GoodFractions.Vahlen
 import Arche.Lessons.Next.N5Irrational.BeukersBound
 import Arche.Lessons.Next.N5Irrational.Cosine

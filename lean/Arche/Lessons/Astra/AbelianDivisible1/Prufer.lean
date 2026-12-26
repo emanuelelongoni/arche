@@ -228,6 +228,7 @@ lemma proper (H : AddSubgroup (P p)) (hh : H ≠ ⊤) : ∃ k, H = L p hp k := b
     rwa [← eg,zmultiples_le]
   exact (strict p hp).monotone e mem
 
+include hp in
 lemma count (x : P p) (n : ℕ) (hn : 0 < n) :
     Nat.card {y : P p // n • y = x} = p^(n.factorization p) := by
   obtain ⟨z,hz⟩ := divP p hp n hn x
@@ -237,7 +238,7 @@ lemma count (x : P p) (n : ℕ) (hn : 0 < n) :
   refine Equiv.subtypeEquiv (Equiv.subRight z) (fun y => ?_)
   change n • y = x ↔ y-z ∈ L p hp _
   obtain ⟨k,e⟩ := primary p hp (y-z)
-  rw [layer,← addOrderOf_dvd_iff_nsmul_eq_zero,e,pow_dvd_pow_iff_le_right hp.one_lt,
+  rw [layer,← addOrderOf_dvd_iff_nsmul_eq_zero,e,Nat.pow_dvd_pow_iff_le_right hp.one_lt,
     ← hp.pow_dvd_iff_le_factorization hn.ne',← e,addOrderOf_dvd_iff_nsmul_eq_zero,smul_sub,hz,
     sub_eq_zero]
 
@@ -247,7 +248,53 @@ lemma quotient (k : ℕ) : Nonempty ((P p ⧸ L p hp k) ≃+ P p) := by
   rw [e]
   exact ⟨QuotientAddGroup.quotientKerEquivOfSurjective f (divP p hp _ (pow_pos hp.pos _))⟩
 
-#check AddSubgroup.subtypeEquivOfEq
-#check AddSubgroup.topEquiv
-#check AddSubgroup.card_eq_one
-#check Infinite.of_injective
+include hp in
+lemma divisible_iff (H : AddSubgroup (P p)) : Divisible H ↔ H = ⊥ ∨ H = ⊤ := by
+  constructor
+  · intro h
+    by_cases t : H = ⊤
+    · exact Or.inr t
+    obtain ⟨k,rfl⟩ := proper p hp H t
+    left
+    refine eq_bot_iff.mpr (fun x hx => mem_bot.mpr ?_)
+    obtain ⟨y,hy⟩ := h (p^k) (pow_pos hp.pos _) ⟨x,hx⟩
+    exact (congrArg Subtype.val hy).symm.trans ((layer p hp k y.val).mp y.property)
+  · rintro (rfl|rfl) n hn x
+    · exact ⟨0,Subsingleton.elim _ _⟩
+    · obtain ⟨y,hy⟩ := divP p hp n hn x.val
+      exact ⟨⟨y,mem_top _⟩,Subtype.ext hy⟩
+
+lemma contains_one (H : AddSubgroup (P p)) (h : H ≠ ⊥) : L p hp 1 ≤ H := by
+  by_cases t : H = ⊤
+  · rw [t]; exact le_top
+  obtain ⟨k,rfl⟩ := proper p hp H t
+  exact (strict p hp).monotone (Nat.one_le_iff_ne_zero.mpr fun e => h (e ▸ zeroL p hp))
+
+theorem largestOrderPresent :
+    (∀ k, addOrderOf (gen p hp k) = p^k ∧ IsAddCyclic (L p hp k) ∧
+      Nat.card (L p hp k) = p^k ∧ ∀ x : P p, x ∈ L p hp k ↔ p^k • x = 0) ∧
+    StrictMono (L p hp) ∧ (∀ x : P p, ∃ k, x ∈ L p hp k) ∧
+    (∀ x : P p, ∃ k : ℕ, addOrderOf x = p^k) ∧ Infinite (P p) ∧
+    Nat.card {x : P p // p • x = 0} = p ∧ Divisible (P p) ∧
+    (∀ x : P p, ∀ n : ℕ, 0 < n → Nat.card {y : P p // n • y = x} = p^(n.factorization p)) ∧
+    (∀ H : AddSubgroup (P p), H ≠ ⊤ → (∃ k, H = L p hp k) ∧ Finite H ∧ IsAddCyclic H) ∧
+    (∀ H : AddSubgroup (P p), Divisible H ↔ H = ⊥ ∨ H = ⊤) ∧
+    (∀ H K : AddSubgroup (P p), H ≠ ⊥ → K ≠ ⊥ → ¬ Disjoint H K) ∧
+    ∀ k, Nonempty ((P p ⧸ L p hp k) ≃+ P p) := by
+  refine ⟨fun k => ⟨order p hp k,isAddCyclic_zmultiples _,card p hp k,layer p hp k⟩,
+    strict p hp,cover p hp,primary p hp,?_,?_,divP p hp,count p hp,?_,divisible_iff p hp,
+    ?_,quotient p hp⟩
+  · apply Infinite.of_injective (gen p hp)
+    intro i j e
+    exact (strict p hp).injective (congrArg zmultiples e)
+  · simpa [hp.factorization_self] using count p hp 0 p hp.pos
+  · intro H ht
+    obtain ⟨k,rfl⟩ := proper p hp H ht
+    exact ⟨⟨k,rfl⟩,finiteL p hp k,isAddCyclic_zmultiples _⟩
+  · intro H K hh hk dis
+    have h := dis (contains_one p hp H hh) (contains_one p hp K hk)
+    exact ((strict p hp) zero_lt_one).not_ge (by rw [zeroL]; exact h)
+
+end
+
+end Arche.Lessons.Astra.AbelianDivisible1.Prufer

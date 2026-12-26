@@ -23,9 +23,34 @@ theorem same {i j : ℕ} (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
   have co : (Nat.card N).Coprime (Nat.card H) := by
     rw [cn,ch]
     exact (((Nat.coprime_primes hp hq).mpr ne).pow_left i).pow_right j
-  rw [criterionCoprimeWithPrimePowerActor φ ψ q j ch co]
-  exact ⟨fun ⟨a,b,e⟩ => ⟨a,b,(Criterion.compat φ ψ a b).mpr e⟩,
-    fun ⟨a,b,e⟩ => ⟨a,b,(Criterion.compat φ ψ a b).mp e⟩⟩
+  have := Fact.mk hp
+  have : Finite (N ⋊[ψ] H) := Finite.of_equiv (N × H) equivProd.symm
+  let L := (inl : N →* N ⋊[φ] H).range
+  let R := (inl : N →* N ⋊[ψ] H).range
+  have syl (S : Subgroup (N ⋊[ψ] H)) (c : Nat.card S = Nat.card N) :
+      ∃ P : Sylow p (N ⋊[ψ] H), P.toSubgroup = S := by
+    have isp : IsPGroup p S := IsPGroup.iff_card.mpr ⟨i,c.trans cn⟩
+    have idx : S.index = Nat.card H := by
+      apply Nat.eq_of_mul_eq_mul_left (show 0 < Nat.card S from Nat.card_pos)
+      rw [S.card_mul_index,SemidirectProduct.card,c]
+    exact ⟨isp.toSylow (by rw [idx,ch];exact fun h => ne ((Nat.prime_dvd_prime_iff_eq hp hq).mp (hp.dvd_of_dvd_pow h))),rfl⟩
+  constructor
+  · rintro ⟨f⟩
+    have cL : Nat.card L = Nat.card N :=
+      (Nat.card_congr (MonoidHom.ofInjective (inl_injective (φ := φ))).toEquiv).symm
+    obtain ⟨P,hP⟩ := syl (L.map f.toMonoidHom)
+      ((Nat.card_congr (f.subgroupMap L).toEquiv).symm.trans cL)
+    obtain ⟨Q,hQ⟩ := syl R
+      (Nat.card_congr (MonoidHom.ofInjective (inl_injective (φ := ψ))).toEquiv).symm
+    have normal : Q.toSubgroup.Normal := hQ.symm ▸ (show R.Normal from semidirectBaseNormal ψ)
+    have := Sylow.unique_of_normal Q normal
+    have base := hP.symm.trans ((congrArg Sylow.toSubgroup (Subsingleton.elim P Q)).trans hQ)
+    have pair := criterionImageComplement φ ψ f base
+    obtain ⟨g,hg⟩ := criterionPrimePowerComplementsConjugate ψ q j ch co _ pair.1 pair.2
+    obtain ⟨a,b,h⟩ := criterionConverseMoveComplement φ ψ f base g hg
+    exact ⟨a,b,(Criterion.compat φ ψ a b).mpr h⟩
+  · rintro ⟨a,b,h⟩
+    exact ⟨criterionIsoByFormula φ ψ a b ((Criterion.compat φ ψ a b).mp h)⟩
 
 theorem split [Finite G] (N H : Subgroup G) [N.Normal]
     (card : Nat.card N * Nat.card H = Nat.card G) (co : (Nat.card N).Coprime (Nat.card H)) :

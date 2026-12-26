@@ -18,7 +18,7 @@ lemma invert (x : C p) : multiplierAction i hi.dvd half x = x⁻¹ := by
       rfl
     rcases sq_eq_one_iff.mp e with a | a
     · have h := orderOf_dvd_of_pow_eq_one (show i^2 = 1 from Units.ext a)
-      omega
+      rw [hi] at h; omega
     · exact a
   rw [show half = ofAdd (1 : ZMod 4) ^ 2 by decide,map_pow,multiplierAction_generator,← map_pow]
   change ofAdd ((i^2).val * x.toAdd) = ofAdd (-x.toAdd)
@@ -28,7 +28,7 @@ lemma involution {g : F i hi} (h : g.right = half) : orderOf g = 2 := by
   apply orderOf_eq_prime
   · rw [sq]
     apply SemidirectProduct.ext
-    · rw [mul_left,h,invert,one_left,mul_inv_cancel]
+    · rw [mul_left,h,invert i hi,one_left,mul_inv_cancel]
     · rw [mul_right,h,one_right]; decide
   · intro e
     rw [e,one_right] at h
@@ -64,9 +64,9 @@ lemma trivialCentre (odd : Odd p) : center (F i hi) = ⊥ := by
   have comm := mem_center_iff.mp hg
   have left : g.left = 1 := by
     have t := congrArg SemidirectProduct.left (comm (inr half))
-    simp only [mul_left,left_inr,right_inr,one_mul,map_one,mul_one,invert] at t
+    simp only [mul_left,left_inr,right_inr,one_mul,map_one,mul_one,invert i hi] at t
     by_contra hn
-    have hd := orderOf_dvd_of_pow_eq_one (show g.left^2 = 1 by rw [sq,← t,inv_mul_cancel])
+    have hd := orderOf_dvd_of_pow_eq_one (show g.left^2 = 1 by rw [sq]; exact (congrArg (· * g.left) t.symm).trans (inv_mul_cancel _))
     rw [primeOrder _ hn] at hd
     have := Nat.le_of_dvd (by decide : 0 < 2) hd
     have := hp.out.two_le
@@ -91,8 +91,9 @@ lemma trivialCentre (odd : Odd p) : center (F i hi) = ⊥ := by
   exact mem_bot.mpr (SemidirectProduct.ext left right)
 
 lemma faithful (odd : Odd p) : Row p (F i hi) true 1 p 0 := by
-  refine row hp.out odd ?_ ?_ ?_ ?_ ?_
-  · rw [SemidirectProduct.card,cardC,cardC,mul_comm]
+  have sz : Nat.card (F i hi) = 4*p := by rw [SemidirectProduct.card,cardC,cardC,mul_comm]
+  have : Finite (F i hi) := Nat.finite_of_card_ne_zero (by rw [sz]; have := hp.out.pos; omega)
+  refine row hp.out odd sz ?_ ?_ ?_ ?_
   · rw [trivialCentre i hi odd,Subgroup.card_bot]
   · let e : {g : F i hi // orderOf g = 2} ≃ C p :=
       { toFun := fun g => g.val.left
@@ -103,10 +104,52 @@ lemma faithful (odd : Odd p) : Row p (F i hi) true 1 p 0 := by
     exact (Nat.card_congr e).trans (cardC p)
   · have : IsEmpty {g : F i hi // orderOf g = 2*p} :=
       ⟨fun g => (orders i hi odd g.val).2 g.property⟩
-    exact Nat.card_eq_zero_of_isEmpty
+    exact Nat.card_eq_zero.mpr (Or.inl this)
   · refine iff_of_true ⟨inr (ofAdd (1 : ZMod 4)),?_⟩ rfl
     rw [orderOf_injective _ inr_injective]
     exact ZMod.addOrderOf_one _
+
+
+lemma existsUnit (h : p % 4 = 1) : ∃ t : (ZMod p)ˣ, orderOf t = 4 := by
+  classical
+  have hd : 4 ∣ Fintype.card (ZMod p)ˣ := by rw [ZMod.card_units]; omega
+  have pos := Nat.totient_pos.mpr (by decide : 0 < 4)
+  rw [← IsCyclic.card_orderOf_eq_totient hd,Finset.card_pos] at pos
+  obtain ⟨x,hx⟩ := pos
+  exact ⟨x,(Finset.mem_filter.mp hx).2⟩
+
+omit hp in
+lemma apart {G H : Type} [Group G] [Group H] {z w a b c d : ℕ} {u v : Bool}
+    (r : Row p G u z a b) (s : Row p H v w c d) (h : ¬ (z = w ∧ u = v)) :
+    ¬ Nonempty (G ≃* H) := fun ⟨e⟩ => h (separate r s e)
+
+theorem certificate (odd : Odd p) :
+    Row p (C (4*p)) true (4*p) 1 (p-1) ∧
+    Row p (C (2*p) × C 2) false (4*p) 3 (3*(p-1)) ∧
+    Row p (DihedralGroup (2*p)) false 2 (2*p+1) (p-1) ∧
+    Row p (QuaternionGroup p) true 2 1 (p-1) ∧
+    ¬ Nonempty (C (4*p) ≃* C (2*p) × C 2) ∧
+    ¬ Nonempty (C (4*p) ≃* DihedralGroup (2*p)) ∧
+    ¬ Nonempty (C (4*p) ≃* QuaternionGroup p) ∧
+    ¬ Nonempty (C (2*p) × C 2 ≃* DihedralGroup (2*p)) ∧
+    ¬ Nonempty (C (2*p) × C 2 ≃* QuaternionGroup p) ∧
+    ¬ Nonempty (DihedralGroup (2*p) ≃* QuaternionGroup p) ∧
+    (p % 4 = 1 → ∃ t : (ZMod p)ˣ, orderOf t = 4) ∧
+    ∀ (t : (ZMod p)ˣ) (ht : orderOf t = 4),
+      Row p (F t ht) true 1 p 0 ∧
+      ¬ Nonempty (C (4*p) ≃* F t ht) ∧
+      ¬ Nonempty (C (2*p) × C 2 ≃* F t ht) ∧
+      ¬ Nonempty (DihedralGroup (2*p) ≃* F t ht) ∧
+      ¬ Nonempty (QuaternionGroup p ≃* F t ht) := by
+  have a := cyclic odd
+  have b := pair odd
+  have c := dihedral odd
+  have d := dicyclic odd
+  refine ⟨a,b,c,d,apart a b (by simp),apart a c (by simp),apart a d (by omega),
+    apart b c (by omega),apart b d (by simp),apart c d (by simp),existsUnit,?_⟩
+  intro t ht
+  have e := faithful t ht odd
+  exact ⟨e,apart a e (by omega),apart b e (by simp),apart c e (by simp),apart d e (by simp)⟩
 
 end
 end Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Compare

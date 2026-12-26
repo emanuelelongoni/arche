@@ -69,3 +69,17 @@ theorem isItIrreducible (c : Classes R) (hc : orderOf c = 4) (x : R)
     apply H {P} (Multiset.le_add_right _ _) (by simp)
     · intro e; have := congrArg Multiset.card e; simp at this
     · simpa using u
+#check IsRelPrime.pow_right
+#check IsRelPrime.mul_dvd
+#check Irreducible.associated_of_dvd
+#check Associated.irreducible
+#check Multiset.exists_cons_of_mem
+#check Multiset.dvd_prod
+#check Multiset.isUnit_prod_iff
+#check Multiset.prod_eq_unit_iff
+#check pow_right_injective₀
+#check IsUnit.of_pow_isUnit
+#check IsUnit.of_mul_eq_one
+#check pow_eq_pow_iff_right
+#check pow_right_injective
+#check pow_injective_of_not_isUnit

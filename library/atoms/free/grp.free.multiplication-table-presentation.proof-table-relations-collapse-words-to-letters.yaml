@@ -37,11 +37,15 @@ annotations:
 requires:
 - atom: grp.free.presentation-is-largest-model
   capability: apply
-  reason: Use the table relators in the presented group and extend the table assignment to the original
-    group.
+  reason: Use the table relators in the presented group and extend the table assignment to the original group.
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Show the named elements are closed under products and inverses and contain the identity.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Conclude that the subgroup of named elements is the whole presented group.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentations1/Table.lean
+  declaration: Arche.Lessons.Astra.FreePresentations1.Table.certificate
+  scope: All groups, including the prescribed isomorphism. The finite case counts raw relator words before reduction,
+    showing that different ordered pairs give distinct words.

@@ -1,0 +1,26 @@
+id: x.ana.integrate.quarter-of-pi
+kind: problem
+cluster: ana-integrate
+status: draft
+title: A square with two values
+gist: Integrate one function over a square in both orders.
+body: |-
+  For $0<x\le1$ and $0<y\le1$ let $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$.
+
+  (a) Calculate $\int_0^1\bigl(\int_0^1f(x,y)\,dy\bigr)dx$ and $\int_0^1\bigl(\int_0^1f(x,y)\,dx\bigr)dy$.
+
+  (b) What can you conclude about $\int_0^1\int_0^1|f(x,y)|\,dy\,dx$ without calculating it? Confirm it by an estimate.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know when two integrals may be exchanged.
+exercises:
+- atom: ana.measure.fubini
+  capability: apply
+cue: unnamed
+difficulty:
+- length

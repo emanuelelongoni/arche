@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* There are $1$ modulo $p$ subgroups of order $p^k$, and conjugation moves them in orbits whose sizes are powers of $p$. The orbits cannot all have size divisible by $p$, so one has size $1$: a normal subgroup.
 
-  Let $0 \le k \le n$. By [[grp.pgroups.counting-subgroups]], with the central-subgroup proof, $s_k(G) \equiv 1 \pmod p$; the central-subgroup proof does not assume that a subgroup of order $p^k$ exists. Let $G$ act on the set $\mathcal{S}_k$ of subgroups of order $p^k$ by conjugation, as in the whole-centre proof. The orbit of $H$ has size $[G : N_G(H)]$ by [[grp.actions.orbit-stabiliser-index]], a divisor of $p^n$, so a power of $p$. The sizes of the orbits add up to $s_k(G)$, which is not divisible by $p$, so not every orbit has size divisible by $p$: some orbit has size $1$. Its one member $H$ satisfies $g H g^{-1} = H$ for all $g$, so $H$ is a normal subgroup of order $p^k$. In the language of the fixed-point congruence ([[grp.actions.fixed-point-congruence]]): $\nu_k(G) \equiv s_k(G) \equiv 1 \pmod p$, so $\nu_k(G) \ne 0$. $\blacksquare$
+  Let $0 \le k \le n$. By [[grp.pgroups.counting-subgroups]] the number $s_k(G)$ of subgroups of order $p^k$ satisfies $s_k(G) \equiv 1 \pmod p$. We take this from its pair-counting proof, [[grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups]], which does not assume that a subgroup of order $p^k$ exists. Let $G$ act on the set $\mathcal{S}_k$ of subgroups of order $p^k$ by conjugation. The orbit of $H$ has size $[G : N_G(H)]$ by [[grp.actions.orbit-stabiliser-index]], a divisor of $p^n$, so a power of $p$. The sizes of the orbits add up to $s_k(G)$, which is not divisible by $p$, so not every orbit has size divisible by $p$: some orbit has size $1$. Its one member $H$ satisfies $g H g^{-1} = H$ for all $g$, so $H$ is a normal subgroup of order $p^k$. In the language of the fixed-point congruence ([[grp.actions.fixed-point-congruence]]): $\nu_k(G) \equiv s_k(G) \equiv 1 \pmod p$, so $\nu_k(G) \ne 0$. $\blacksquare$
 
-  Using the whole-centre proof here instead of the central-subgroup proof would not be circular, only roundabout: the whole-centre proof goes through [[grp.pgroups.counting-normal-subgroups]], which already says $\nu_k(G) \equiv 1$, hence $\nu_k(G) \ne 0$.
+  Taking the count from its other proof, [[grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre]], would not be circular, only roundabout: that proof goes through [[grp.pgroups.counting-normal-subgroups]], which already says $\nu_k(G) \equiv 1 \pmod p$, hence $\nu_k(G) \ne 0$.
 source:
   path: lessons/groups/pgroups/08-counting-subgroups.md
   first: 298
@@ -29,6 +29,8 @@ references:
 - grp.actions.orbit-stabiliser-index
 - grp.pgroups.counting-normal-subgroups
 - grp.pgroups.counting-subgroups
+- grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre
+- grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups
 annotations:
   uses_note:
   - '[[grp.pgroups.counting-subgroups]] (by the pair-counting proof), [[grp.actions.orbit-stabiliser-index]], [[grp.actions.fixed-point-congruence]].'

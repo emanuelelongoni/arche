@@ -546,7 +546,7 @@ From products and equalisers. A diagram is a list of equations between entries, 
    - *Afterwards the reader can* say why a limit of groups is never empty
    - *Needs* [How many constructions are needed for all limits?](#matching): The limit of sets as the set of matching families.
    - *Helped by* [What happens if the digits go on to the left?](numbers.md#approximations): Numbers that are known by their remainders modulo all powers of $10$ or of $p$.
-   - *Helped by* [What happens in infinite sets?](combinatorics.md#ramsey): König's lemma on trees, and the theorem of this page on endless chains of finite sets, say the same.
+   - *Helped by* [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey): König's lemma on trees, and the theorem of this page on endless chains of finite sets, say the same.
    - *Leads to* [Which conditions follow from the others?](#matching): Some conditions of a system may be left out without any loss.
    - *Leads to* [When does an approximate root become a root?](numbers.md#hasse): An equation with integer coefficients that can be solved modulo every power of $p$ has a solution in the $p$-adic integers. The solutions modulo $p^n$ are finite sets in a chain, so [[cat.match.chain]] gives a proof. The proof in [[nt.padic.equations-modulo-powers]] uses convergent sequences instead.
    - *Leads to* [Is the compactness of logic the compactness of a space?](logic.md#compactness): The colouring of a graph from its finite parts is one case of the compactness of logic, which holds for sentences about any number of things.

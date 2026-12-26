@@ -1,0 +1,42 @@
+id: x.nt.good-fractions.cantor-sums.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: Share out the digits
+gist: Half of the number has an expansion to the base three, and each of its digits is half the sum of two digits
+  that are zero or two.
+body: |-
+  *The answer*
+
+  Every number in $[0,2]$ is such a sum. There are two ways to see it.
+
+  *The argument*
+
+  *Step 1.* The digits show it. Let $z\in[0,2]$ and $\frac z2=\sum_{k\ge1}\frac{e_k}{3^k}$ with $e_k\in\{0,1,2\}$. Each $e_k$ is half the sum of two numbers $c_k,c'_k\in\{0,2\}$. For $e_k=1$ take $2$ and $0$. Then $z=\sum\frac{c_k}{3^k}+\sum\frac{c'_k}{3^k}$.
+
+  *Step 2.* The gaps show it as well. Keep two intervals $A$ and $B$ of the same length $3^{-n}$ from the $n$-th stage with $z\in A+B$. The gap in $A$ is as long as each of the two pieces beside it. So after cutting $A$ the sums with $B$ still contain $z$, since the gap is not longer than $B$. Now cut $B$. Its gap has the length $3^{-n-1}$, and this is the length of the new $A$. So one of the pieces is right again. In the limit one gets two elements of $C$ with the sum $z$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.cantor-sums
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The digits show it.
+  title: Digits
+- id: s2
+  output: The gaps show it as well.
+  title: Gaps
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/CantorSums.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.CantorSums.cantorSums
+  scope: 'Every number z from 0 to 2 is the sum of two elements of Cantor''s set, defined by taking out middle thirds,
+    which is the set of the numbers with ternary digits 0 and 2 (this description is taken from Mathlib). Both ways
+    of the solution: the digits of z/2 are shared out, each being half the sum of two digits 0 or 2; and two chains
+    of intervals of the n-th stage, cut in turn by the lemma that a gap not longer than the other interval does
+    no harm, keep z in their sum, and their common points have the sum z.'

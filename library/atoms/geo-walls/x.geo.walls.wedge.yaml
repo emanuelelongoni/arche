@@ -1,0 +1,29 @@
+id: x.geo.walls.wedge
+kind: problem
+cluster: geo-walls
+status: draft
+title: The shadow of a wedge
+gist: Five inequalities with a helper become six without it.
+body: |-
+  Let $S$ be the set of the $(x,y,t)\in\mathbb R^3$ with
+  $$x\le t,\qquad-x\le t,\qquad y\le2-t,\qquad-y\le2-t,\qquad t\le1 .$$
+
+  (a) For which $(x,y)$ is there a $t$ with $(x,y,t)\in S$? Give the answer by inequalities without $t$.
+
+  (b) Find the vertices of $S$ and of its shadow in the $(x,y)$-plane.
+
+  (c) How many inequalities does one need for the shadow?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.walls.shadows
+  capability: read
+  reason: It says that a shadow is a polytope.
+exercises:
+- atom: geo.walls.shadows
+  capability: apply
+cue: named
+difficulty:
+- idea

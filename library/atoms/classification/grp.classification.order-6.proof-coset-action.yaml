@@ -63,8 +63,8 @@ annotations:
 relations:
 - relation: uses
   target: grp.actions.coset-action
-  reason: The proof turns the action on the three cosets of a subgroup of order 2 into a homomorphism
-    to S_3 whose kernel lies in that subgroup.
+  reason: The proof turns the action on the three cosets of a subgroup of order 2 into a homomorphism to S_3 whose
+    kernel lies in that subgroup.
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -77,11 +77,15 @@ requires:
   reason: Combine an involution and an element of order three in the abelian case to obtain a generator.
 - atom: grp.actions.coset-action
   capability: apply
-  reason: Construct a map to permutations of the three left cosets and locate its kernel inside the order-two
-    subgroup.
+  reason: Construct a map to permutations of the three left cosets and locate its kernel inside the order-two subgroup.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Deduce injectivity of the action after ruling out the nontrivial kernel.
 - atom: grp.zoo.s3
   capability: interpret
   reason: Read the order-three cycles and transpositions in S_3 to transport the inversion relations.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersUpTo1/SixCoset.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersUpTo1.SixCoset.certificate
+  scope: Inversion parity, the order-four subgroup contradiction, the three-coset action and direct enumeration
+    in S3 prove the full classification and relations.

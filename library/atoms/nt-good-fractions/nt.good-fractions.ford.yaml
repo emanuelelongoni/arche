@@ -1,0 +1,31 @@
+id: nt.good-fractions.ford
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: Ford's circles
+gist: Over every fraction stands a circle that touches the line, and two such circles touch each other exactly if
+  the fractions are neighbours.
+body: |-
+  For a fraction $\frac pq$ in lowest terms with $q\ge1$ let $C(\frac pq)$ be the circle with the radius $\frac1{2q^2}$ that lies above the line and touches it at the point $\frac pq$.
+
+  (a) Let $\frac pq\ne\frac{p'}{q'}$ be two such fractions. If $pq'-p'q=\pm1$, then the two circles touch from outside. Otherwise they have no point in common, and neither lies inside the other.
+
+  (b) If $pq'-p'q=\pm1$, then $C\bigl(\frac{p+p'}{q+q'}\bigr)$ touches both circles.
+
+  (c) The vertical line over a real number $\alpha$ meets the inside of $C(\frac pq)$ if and only if $\bigl|\alpha-\frac pq\bigr|<\frac1{2q^2}$. So for an irrational $\alpha$ it enters only circles over convergents of $\alpha$, and it enters at least one of the circles over any two successive convergents.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: nt.approx.dirichlet.proof-by-mediants
+  reason: The mediant belongs to the circle in the gap between two circles that touch.
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Ford.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Ford.ford
+  scope: Parts (a), (b) and (c) for circles given by their equations in the coordinate plane, and that C(p/q) lies
+    above the line and meets it only in p/q. Touching from outside means that the closed discs, and also the circles,
+    have exactly one common point; otherwise the closed discs are disjoint, so that no circle lies inside the other.
+    Part (b) includes that the mediant is in lowest terms. The proof computes the distance of the centres as in
+    step 1, and proves by hand what this distance says about two circles, which the prose takes as known.

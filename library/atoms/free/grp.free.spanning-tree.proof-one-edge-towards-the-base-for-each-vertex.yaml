@@ -41,17 +41,17 @@ source:
   last: 417
 cited_uses:
 - atom: grp.free.coset-graph
-  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
-    [[grp.free.schreier-transversal]] (the definition).'
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]]
+    (the definition).'
 - atom: grp.free.labelled-graph
-  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
-    [[grp.free.schreier-transversal]] (the definition).'
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]]
+    (the definition).'
 - atom: grp.free.schreier-transversal
-  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
-    [[grp.free.schreier-transversal]] (the definition).'
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]]
+    (the definition).'
 - atom: grp.free.walks-in-folded-graphs
-  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
-    [[grp.free.schreier-transversal]] (the definition).'
+  citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]]
+    (the definition).'
 proves: grp.free.spanning-tree
 scope_review: reconciled
 references:
@@ -64,15 +64,13 @@ annotations:
   - '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]]
     (the definition).'
   packaging:
-  - Direct, with inductions on the distance from the base vertex and on the length of a walk. The choice
-    of the edges $e_v$ uses the axiom of choice when there are infinitely many vertices; when the edges
-    can be listed (for instance when $X$ is countable and the graph is a coset graph) the first suitable
-    edge in the list can be taken.
+  - Direct, with inductions on the distance from the base vertex and on the length of a walk. The choice of the
+    edges $e_v$ uses the axiom of choice when there are infinitely many vertices; when the edges can be listed (for
+    instance when $X$ is countable and the graph is a coset graph) the first suitable edge in the list can be taken.
 requires:
 - atom: grp.free.labelled-graph
   capability: apply
-  reason: Use labelled steps and their inverses to build shortest walks and test possible backtracking
-    in the tree.
+  reason: Use labelled steps and their inverses to build shortest walks and test possible backtracking in the tree.
 - atom: grp.free.walks-in-folded-graphs
   capability: apply
   reason: Use uniqueness of a walk with prescribed label, and reduction of the labels of reduced walks.
@@ -82,3 +80,8 @@ requires:
 - atom: grp.free.schreier-transversal
   capability: apply
   reason: Show the converse construction from a prefix-closed collection of unique coset representatives.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula1/Trees.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula1.Trees.certificate
+  scope: Shortest trees by one parent per vertex, last-edge bijection, loop exclusion and orientation, cardinality,
+    folded labels and prefixes, exact Schreier correspondence and extension across added edges.

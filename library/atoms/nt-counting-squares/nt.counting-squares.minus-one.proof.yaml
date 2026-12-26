@@ -1,0 +1,36 @@
+id: nt.counting-squares.minus-one.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: Two sets that are too large to be disjoint
+gist: The squares take up a little more than half of the remainders, and so do the numbers minus one minus a square.
+body: |-
+  *The argument*
+
+  *Step 1.* There are integers $a,b$ with $0\le a,b\le\frac{p-1}2$ and $a^2\equiv-1-b^2\pmod p$. For $0\le a<a'\le\frac{p-1}2$ the prime $p$ divides neither $a'-a$ nor $a'+a$, so $a^2\not\equiv a'^2$. So the numbers $a^2$ have $\frac{p+1}2$ different remainders, and so have the numbers $-1-b^2$. Together these would be $p+1$ remainders. There are only $p$, so one occurs in both sets.
+
+  *Step 2.* We have $a^2+b^2+1=mp$ with $1\le m<p$. The left side is positive and at most $2\cdot\frac{(p-1)^2}4+1$. This is less than $p^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.minus-one
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $a,b$ with $0\le a,b\le\frac{p-1}2$ and $a^2\equiv-1-b^2\pmod p$.
+  title: A common remainder
+- id: s2
+  output: We have $a^2+b^2+1=mp$ with $1\le m<p$.
+  title: The size
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5SquareSums/MinusOne.lean
+  declaration: Arche.Lessons.Next.N5SquareSums.MinusOne.minus_one
+  scope: 'The whole statement, for a prime number p ≠ 2, with the bounds |a|, |b| < p/2 in the real numbers and
+    1 ≤ m < p. The two steps are those of the prose: the squares of 0, …, (p-1)/2 have different remainders because
+    p divides neither a'' - a nor a'' + a, the two sets of (p+1)/2 remainders cannot be disjoint, and the size of
+    the left side bounds m.'

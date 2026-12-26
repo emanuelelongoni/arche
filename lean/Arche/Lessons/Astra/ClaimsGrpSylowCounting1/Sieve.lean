@@ -29,4 +29,19 @@ theorem order_eighty_four (h : Nat.card G = 84) :
   have one := (only _).mp (tests (p := 7) (a := 1) (m := 12) h (by decide))
   exact ⟨only, one, fun P => ⟨sylowCard (n := 1) (m := 12) h (by decide) P, normalOfOne one P⟩⟩
 
+theorem order_seventy_two (h : Nat.card G = 72) :
+    (∀ n : ℕ, (n ∣ 8 ∧ n % 3 = 1) ↔ n = 1 ∨ n = 4) ∧
+    (Nat.card (Sylow 3 G) = 1 ∨ Nat.card (Sylow 3 G) = 4) := by
+  have : Finite G := Nat.finite_of_card_ne_zero (by omega)
+  have : Fact (Nat.Prime 3) := ⟨by decide⟩
+  have sieve : ∀ n : ℕ, (n ∣ 8 ∧ n % 3 = 1) ↔ n = 1 ∨ n = 4 := by
+    intro n
+    constructor
+    · rintro ⟨d,r⟩
+      have := Nat.le_of_dvd (by decide : 0 < 8) d
+      have key : ∀ k ∈ List.range 9, k ∣ 8 → k % 3 = 1 → k = 1 ∨ k = 4 := by decide
+      exact key n (List.mem_range.mpr (by omega)) d r
+    · rintro (rfl | rfl) <;> decide
+  exact ⟨sieve, (sieve _).mp (tests (p := 3) (a := 2) (m := 8) h (by decide))⟩
+
 end Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve

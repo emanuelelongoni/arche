@@ -27,10 +27,10 @@ piles:
       rounded to $1010$. (3) $37 \cdot 37 = 1369$. (4) $1000 + 1 = 1001$ is rounded to $1000$, and the difference is $0$
       and not $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SmallPivot.lean
-      declaration: Arche.Drills.Items.SmallPivot.three_digits
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEliminationSmallPivot2/Digits.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot2.Digits.three_digits
+      scope: "All four results with rounding after each operation, for any nearest three-digit decimal rounding function."
   - id: dev.lin.numeric.elimination.small-pivot/which-operations
     marks: {purpose: losing-digits, capability: recognise, about: [lin.numeric.rounding, lin.numeric.many-roundings], needs: [],
       world: real numbers, load: 2, belief: Every operation loses about the same number of digits.}
@@ -58,10 +58,10 @@ piles:
       together at most $\frac{a + b}{1000}$. In a difference the errors may be as large, but $a - b$ may be tiny. For $a
       = 1.001$ and $b = 1$ an error of $\frac{1}{1000}$ in $b$ alone is as large as the result.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SmallPivot.lean
-      declaration: Arche.Drills.Items.SmallPivot.which_operations
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEliminationSmallPivot2/Errors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot2.Errors.which_operations
+      scope: "For arbitrary allowed input errors proves the product and quotient bounds of 1 percent and the sum bound of one thousandth, with the given 100 percent subtraction error example."
 - name: backward
   title: For which question is it right?
   show: 2
@@ -92,16 +92,16 @@ piles:
     explanation: $3 \cdot 0.333 = 0.999$. If the right side is kept, the coefficient must be $\frac{1}{0.333} = \frac{1000}{333}$,
       which is $3.003003\ldots$ But $3.33 \cdot 0.333 = 1.10889$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SmallPivot.lean
-      declaration: Arche.Drills.Items.SmallPivot.one_third
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEliminationSmallPivot2/Backward.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot2.Backward.one_third
+      scope: "Checks all four equations at 0.333, the exact product 1.10889 and the unique coefficient for right side 1."
   - id: dev.lin.numeric.elimination.small-pivot/count-factors
     marks: {purpose: move-error-to-data, capability: apply, about: [lin.numeric.triangular, lin.numeric.many-roundings],
       needs: [], world: one equation, load: 2, belief: The errors belong to the result.}
     form: numbers
     question: A machine calculates $x = \frac{p - cy}{a}$, and each of its operations gives the exact result times some
-      $1 + \delta$. One wants to read this as an exact equation $a^\prime x + c^\prime y = p$ with the same $p$. How many
+      $1 + \delta$ with $|\delta| < 1$, and $a \ne 0$. One wants to read this as an exact equation $a^\prime x + c^\prime y = p$ with the same $p$. How many
       of the factors $1 + \delta$, or inverses of such factors, does one put into each coefficient?
     rows:
     - In $a^\prime$
@@ -113,10 +113,10 @@ piles:
       \delta_2)}{a}(1 + \delta_3)$. Divide by the factors that belong to the whole bracket. Then $c^\prime = c(1 + \delta_1)$,
       and $a^\prime = \frac{a}{(1 + \delta_2)(1 + \delta_3)}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SmallPivot.lean
-      declaration: Arche.Drills.Items.SmallPivot.count_factors
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEliminationSmallPivot2/Backward.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot2.Backward.count_factors
+      scope: "For nonzero divisor and nonzero subtraction and division factors, gives the two inverse factors and single direct factor as lists, counts them and proves the exact equation with unchanged right side."
 - name: pivots
   title: Danger on the way
   show: 2
@@ -147,7 +147,7 @@ piles:
     - 3
     explanation: The multiplier is the lower left entry, divided by the upper left one. It is $1000$, $\frac{1}{1000}$,
       $\frac12$ and $500$. In the first matrix the last entry becomes $1 - 1000$, and in the fourth $3 + 500 = 503$, where
-      the largest entry was $3$. A small pivot does no harm if the entry below it is small too.
+      the largest entry was $3$. In the third matrix the pivot is small, but the entry below it is only half as large.
     lean:
       status: open
       path: lean/Arche/Drills/Items/SmallPivot.lean
@@ -174,7 +174,7 @@ piles:
       the second row is added to the two below, which gives $8, 12, 18, 18$, and at last $18 + 9 = 27$. Each step multiplies
       by $\frac32$. The other columns below the diagonal become $0$, and nothing else changes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SmallPivot.lean
-      declaration: Arche.Drills.Items.SmallPivot.grow_by_half
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEliminationSmallPivot2/Rows.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot2.Rows.grow_by_half
+      scope: "Exact pivot row elimination gives all intermediate matrices and the final column 8, 12, 18, 27 with ratio 3/2."

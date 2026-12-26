@@ -24,10 +24,10 @@ piles:
     explanation: 'The length of $(3, 4)$ is $5$, so $c = \frac35$ and $s = \frac45$. The rotation sends $(x, y)$ to $(cx
       + sy,\ cy - sx)$. For $(5, 10)$ this is $(3 + 8,\ 6 - 4)$. Check: $25 + 100 = 121 + 4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
-      declaration: Arche.Drills.Items.ErrorCarriedBack.turn_a_vector
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack2/Turn.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Turn.vector
+      scope: "Determines the unique positive radius, both rotation coefficients and both output entries, and checks squared length."
   - id: dev.lin.numeric.orthogonal.error-carried-back/how-many-rotations
     marks: {purpose: make-a-zero, capability: apply, about: [lin.numeric.qr-solve], needs: [], world: 6 by 6 matrices, load: 2,
       belief: Rotations destroy the zeros that are already there.}
@@ -45,10 +45,10 @@ piles:
       directly below the diagonal have to be cleared. The rotation of the rows $p$ and $p + 1$ makes a zero in column $p$.
       In the columns before, both rows have zeros already, and the rows further down are not touched.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
-      declaration: Arche.Drills.Items.ErrorCarriedBack.how_many_rotations
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack2/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Count.how_many_rotations
+      scope: "Constructs 15 turns for any real 6 by 6 matrix and 5 for upper Hessenberg, preserving marked zeros. Already clear entries may use identity."
 - name: home
   title: Sent back to the start
   show: 2
@@ -75,10 +75,10 @@ piles:
     answer: 2
     explanation: $HGE = F$, so $E = (HG)^{-1}F = G^{-1}H^{-1}F$. The step made last is undone first.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
-      declaration: Arche.Drills.Items.ErrorCarriedBack.which_error_at_start
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack2/Turn.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Turn.back
+      scope: "Unique error formula in any unital ring, including square matrices with both factors invertible."
   - id: dev.lin.numeric.orthogonal.error-carried-back/who-does-not-enlarge
     marks: {purpose: send-error-back, capability: recognise, about: [lin.numeric.qr-solve], needs: [], world: 2 by 2 matrices,
       load: 2, belief: A matrix with determinant one keeps lengths.}
@@ -103,10 +103,10 @@ piles:
       $\frac12 I$, which halves all lengths. For the third matrix $M^{-1} = \begin{pmatrix} 1 & 0 \\ -10 & 1 \end{pmatrix}$
       sends $(1, 0)$ to $(1, -10)$, although all entries on its diagonal are $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
-      declaration: Arche.Drills.Items.ErrorCarriedBack.who_does_not_enlarge
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack2/Turn.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Turn.choices
+      scope: "Checks all four inverse tests using preimages and squared Euclidean lengths, including the shear witness and exact scaling."
 - name: squares
   title: The price of a detour
   show: 2
@@ -131,10 +131,10 @@ piles:
     explanation: $\frac{300}{3} = 100$. The matrix $A^{\mathsf T}A$ is diagonal with the entries $90\,000$ and $9$. For
       $A^{-1}$ the factors are $\frac13$ and $\frac{1}{300}$, with the same quotient as for $A$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
-      declaration: Arche.Drills.Items.ErrorCarriedBack.condition_of_product
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack2/Stretch.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Stretch.product
+      scope: "Extremal Euclidean stretching factors attained on axes give 100, 10000 and 100 for D, its Gram matrix and its inverse."
   - id: dev.lin.numeric.orthogonal.error-carried-back/what-is-promised
     marks: {purpose: promise-of-method, capability: apply, about: [lin.numeric.nearby, lin.numeric.qr-solve], needs: [],
       world: any matrix, load: 2, belief: A good method gives a good answer.}
@@ -158,7 +158,7 @@ piles:
       here. That does not mean that the answer must be wrong. The errors may lie in a harmless direction, and they may even
       be $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
-      declaration: Arche.Drills.Items.ErrorCarriedBack.what_is_promised
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack2/Stretch.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Stretch.promise
+      scope: "Euclidean residual with induced norm and a single invertible system of condition 10^20 admitting both zero and millionfold relative error."

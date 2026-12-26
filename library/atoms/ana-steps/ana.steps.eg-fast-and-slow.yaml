@@ -21,8 +21,8 @@ body: |-
 
   We calculate up to $t=1$ in double precision.
 
-  - With $100$ steps the error of Euler's method is about $10^{95}$, with $499$ steps about $7$, and with $1000$ steps about $3\cdot10^{-7}$.
-  - The error of the implicit method is with $10$ steps already less than $0.00003$.
+  - With $100$ steps the absolute error of Euler's method is about $3\cdot10^{95}$, with $499$ steps about $7$, and with $1000$ steps about $3\cdot10^{-7}$.
+  - The absolute error of the implicit method is with $10$ steps already less than $0.00003$.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -41,3 +41,9 @@ parts:
   title: Two deviations
 - id: an-experiment
   title: An experiment
+lean:
+  path: lean/Arche/Lessons/Astra/AnaStepsComputation5/Fast.lean
+  declaration: Arche.Lessons.Astra.AnaStepsComputation5.Fast.certificate
+  scope: Exact solution and uniqueness, continuous deviations, slow component within 0.001 of cosine, transient
+    and speed bounds, and both Euler factors with sharp stability range. Double precision outputs are a separately
+    reproduced experiment outside Lean.

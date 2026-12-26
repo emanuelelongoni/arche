@@ -27,10 +27,10 @@ piles:
       so both factors are $1$. Seven times the identity multiplies all lengths by $7$, and $\frac77 = 1$. The last matrix
       sends $(1, 1)$ to $3\,(1, 1)$ and $(1, -1)$ to $1 \cdot (1, -1)$, and these directions are perpendicular.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoseFault.lean
-      declaration: Arche.Drills.Items.WhoseFault.three_matrices
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Factors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault2.Factors.three_matrices
+      scope: "All four invertibility checks, exact attained stretch extrema, condition numbers and worst relative gains, including perpendicular eigendirections for the final matrix."
   - id: dev.lin.numeric.condition.whose-fault/worst-change
     marks: {purpose: where-errors-grow, capability: select, about: [ana.approx.condition], needs: [], world: 2 by 2 matrices,
       load: 2, belief: Only the direction of the error matters.}
@@ -54,10 +54,10 @@ piles:
       $b$ lies along $(1, 1)$ and $e$ along $(1, -1)$. The relative change is then $100 \cdot \frac1{100} = 1$. If both
       lie on the same line, it is $\frac1{100}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoseFault.lean
-      declaration: Arche.Drills.Items.WhoseFault.worst_change
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Worst.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault2.Worst.worst_change
+      scope: "Two-sided inverse and sharp global relative change bound 1 with equality exactly in the second configuration. Computes the other three ratios."
 - name: residual
   title: What does the residual know?
   show: 2
@@ -91,10 +91,10 @@ piles:
       a bound for the condition number nothing follows for the distance of $y$ from $x$, since going back can enlarge the
       relative error by any factor. And $\kappa(A) \ge 1$ says that an error may be enlarged. It need not be.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoseFault.lean
-      declaration: Arche.Drills.Items.WhoseFault.what_follows
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Residual.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault2.Residual.what_follows
+      scope: "Both implications for every real invertible matrix, and examples for every amplification K > 1 with equal relative residuals giving amplification K or 1."
   - id: dev.lin.numeric.condition.whose-fault/calculate-backward
     marks: {purpose: residual-or-error, capability: apply, about: [lin.numeric.residual], needs: [], world: a diagonal matrix,
       load: 2, belief: One divides by the length of b alone.}
@@ -116,10 +116,10 @@ piles:
       = 2$. The lengths of $b$ and $y$ are $5$, so the denominator is $2 \cdot 5 + 5 = 15$ and $\varepsilon = \frac{\sqrt5}{15}$,
       about $0.15$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoseFault.lean
-      declaration: Arche.Drills.Items.WhoseFault.calculate_backward
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Data.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault2.Data.calculate_backward
+      scope: "All entries and Euclidean norms, denominator 15 and least relative data change √5/15 via the residual theorem, with bounds for rounding to 0.15."
 - name: nearest
   title: Nearly impossible
   show: 2
@@ -148,10 +148,10 @@ piles:
       $4$ to $0$ is a change with $\|E\| = 4$. The determinant $400$ plays no role. Relative to $\|A\| = 100$ the change
       is $\frac1{25}$, and $25$ is the condition number.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoseFault.lean
-      declaration: Arche.Drills.Items.WhoseFault.smallest_change
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Data.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault2.Data.smallest_change
+      scope: "Minimum Euclidean operator norm 4 over all singularizing real perturbations, attained by cancelling the second entry. Includes determinant, condition 25 and relative size 1/25."
   - id: dev.lin.numeric.condition.whose-fault/which-is-hardest
     marks: {purpose: units-do-not-count, capability: select, about: [lin.numeric.false-determinant, ana.approx.condition],
       needs: [], world: 2 by 2 matrices, load: 2, belief: A small determinant means a difficult system.}
@@ -171,7 +171,7 @@ piles:
     explanation: The condition numbers are $1$, $10^6$, $10$ and $1$. The first matrix has the smallest determinant, $10^{-12}$,
       and it only changes the unit. The second has the determinant $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WhoseFault.lean
-      declaration: Arche.Drills.Items.WhoseFault.which_is_hardest
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericConditionWhoseFault2/Factors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault2.Factors.which_is_hardest
+      scope: "Sharp stretch factors and worst relative gains for all four matrices, with exact determinants and comparisons."

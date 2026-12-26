@@ -14,7 +14,7 @@ $$M=\begin{pmatrix}3&2&1\\2&3&1\\1&2&3\end{pmatrix}.$$
 
 [[ones|One each]] [[two|1, 1, −3]] [[third|2, −3, 2]] [[answer|The answer]]
 
-*The table stays the same on this whole page.* What changes is what one gives it: three numbers $x,y,z$, for the three sorts. It returns the three totals $3x+2y+z$, $2x+3y+z$ and $x+2y+3z$. Set the numbers below the picture and try to hit the three marks. The next section finds them. From there on you may set them as you like, and every picture shows what the table makes of them.
+*The whole page returns to this one table.* Only once does one of its nine numbers change, to show what can go wrong. What changes otherwise is what one gives it: three numbers $x,y,z$, for the three sorts. It returns the three totals $3x+2y+z$, $2x+3y+z$ and $x+2y+3z$. Set the numbers below the picture and try to hit the three marks. The next section finds them. From there on you may set them as you like, and see which pictures answer.
 
 ## Before 263: something to clear away
 @ How does one find what was given?
@@ -51,7 +51,7 @@ The table turns nearly every arrow into another direction. In the picture each d
 [[#three]]Three of them stay where they are, each with its opposite:
 $$M\begin{pmatrix}1\\1\\1\end{pmatrix}=6\begin{pmatrix}1\\1\\1\end{pmatrix},\quad M\begin{pmatrix}1\\1\\-3\end{pmatrix}=2\begin{pmatrix}1\\1\\-3\end{pmatrix},$$
 $$M\begin{pmatrix}2\\-3\\2\end{pmatrix}=1\begin{pmatrix}2\\-3\\2\end{pmatrix}.$$
-How does one find such numbers? If $M$ multiplies some arrow by $\lambda$, then the table $M-\lambda$, with $\lambda$ taken away from each of the three numbers on the diagonal, sends this arrow to zero. So its box is flat. Its volume is $-(\lambda^3-9\lambda^2+20\lambda-12)$, and this is zero for $\lambda=1,2,6$ and for no other number.
+How does one find such numbers? If $M$ multiplies an arrow other than zero by $\lambda$, then the table $M-\lambda$, with $\lambda$ taken away from each of the three numbers on the diagonal, sends this arrow to zero. So its three columns lie in one plane, and its box is flat. Its volume is $-(\lambda^3-9\lambda^2+20\lambda-12)$, and this is zero for $\lambda=1,2,6$ and for no other number.
 
 The question came from the sky. Lagrange and Laplace had asked how the paths of the planets shift over the centuries, and met equations of this kind. Augustin-Louis Cauchy has [the planets in the title of his paper](https://arxiv.org/pdf/0704.2931), but he writes on tables that are symmetric about their diagonal, of any size. For them there are always such directions, and enough to make a set of axes, all [at right angles to one another](R:dev.lin.spectral.symmetric.tilted-ellipse).
 
@@ -67,7 +67,7 @@ Arthur Cayley writes one letter for the whole table. Tables, he says, "[comport 
 So there is $M^2$, and $M^3$, and one can put a table into an equation. Cayley finds a "remarkable theorem". Take the equation for the three numbers of the last section and write the table itself for the unknown. A plain number now means that many times the table that changes nothing. Then
 $$M^3-9M^2+20M-12=0 .$$
 
-[[#walk]]Check one place, the first: $78-9\cdot14+20\cdot3-12=0$. The picture tests all nine at once, on your three numbers. Go along $M^3v$, then $-9M^2v$, then $20Mv$, then $-12v$, and *you stand where you began*, whatever $v$ is.
+[[#walk]]Check one place, the first: $78-9\cdot14+20\cdot3-12=0$. The picture checks the nine places in turn. Below them the four steps are drawn for your three numbers $v$, flattened from space to the page. Go along $M^3v$, then $-9M^2v$, then $20Mv$, then $-12v$, and *you stand where you began*, whatever $v$ is.
 
 For our table there is a short reason. The left side is $(M-1)(M-2)(M-6)$, in any order. Each of the three directions is sent to zero by one of the factors, and every arrow is a sum of arrows along them. For any table one needs [another](R:dev.lin.annihilate.own.four-zeros). Cayley himself had checked the tables with two and with three rows, "but I have not thought it necessary to undertake the labour of a formal proof of the theorem in the general case of a matrix of any degree."
 
@@ -76,26 +76,26 @@ And the farmer's question is answered once more. The equation says $M(M^2-9M+20)
 ## 1888: without the axes
 @ How much of the table is only a way of writing?
 
-Giuseppe Peano, following Hermann Grassmann's book of 1844, [says what the things are that one adds and stretches](https://mathshistory.st-andrews.ac.uk/HistTopics/Abstract_linear_spaces/): any things at all for which certain rules hold. They need not be triples of numbers. They become triples only when one has chosen axes. And a rule that takes sums to sums and multiples to multiples becomes a table only then.
+Giuseppe Peano, following Hermann Grassmann's book of 1844, [says what the things are that one adds and stretches](https://mathshistory.st-andrews.ac.uk/HistTopics/Abstract_linear_spaces/): any things at all for which certain rules hold. They need not be triples of numbers. If three axes reach everything and none of them can be spared, then choosing them turns each thing into a triple. And a rule from these things to themselves that takes sums to sums and multiples to multiples becomes a square table only with this choice.
 
 So one map has many tables, one for each choice.
 
 [[axes|Other axes]]
 
-The arrow and what becomes of it stay where they are. Only the three axes change, and with them all nine numbers. But three things do not change: the sum along the diagonal, $9$; the sum of the three small determinants about the diagonal, $20$; and the volume of the box, $12$. For they are the numbers in the equation for $\lambda$, and whether an arrow is multiplied by $\lambda$ [has nothing to do with the axes](R:dev.lin.bases.matrix.two-tables).
+The arrow and what becomes of it stay where they are. Only the axes change, and the same map may now have another table. But three things do not change: the sum along the diagonal, $9$; the sum of the three small determinants that are left if one strikes out a row and the column with the same number, $20$; and the volume of the box, $12$. For they are the numbers in the equation for $\lambda$. Whether an arrow is multiplied by $\lambda$ [has nothing to do with the axes](R:dev.lin.bases.matrix.two-tables), so on all axes the equation begins with $\lambda^3$ and has the solutions $1$, $2$ and $6$, and only one equation of the third degree does that.
 
 [[#own]]Now take the three directions of 1829 as the axes. The table becomes
 $$\begin{pmatrix}6&0&0\\0&2&0\\0&0&1\end{pmatrix}.$$
 On these axes the totals $39,34,26$ read $33\tfrac34$, $3\tfrac14$ and $1$. To find what was given, one divides by $6$, by $2$ and by $1$. *All the work has gone into the choice of the axes.*
 
-Not every map can be written so simply. The table with the rows $1,1$ and $0,1$ keeps only one line in the plane, and no choice of axes makes it diagonal.
+Not every map can be written so simply. The table with the rows $1,1$ and $0,1$ keeps only one line through zero, and no choice of axes makes it diagonal.
 
 ## 1907 and 1998: chances
 @ What becomes of a walk after a long time?
 
-In each row of our table the numbers add up to $6$. Divide by $6$, and each row is a list of chances. Think of three places. Whoever is at the first stays there with the chance $\tfrac36$, goes to the second with $\tfrac26$ and to the third with $\tfrac16$. The other two rows speak for the other two places. The three numbers below the picture say in which proportion the walkers begin, where anything below zero counts as nothing. Or press a place, and all of them begin there.
+In each row of our table the numbers add up to $6$. Divide by $6$, and each row is a list of chances. Think of three places. Whoever is at the first stays there with the chance $\tfrac36$, goes to the second with $\tfrac26$ and to the third with $\tfrac16$. The other two rows speak for the other two places. The three numbers below the picture say in which proportion the walkers begin, where anything below zero counts as nothing. If none is above zero, a third of the walkers begins at each place. Or press a place, and all of them begin there.
 
-After a few steps one can no longer see where they began. Of the $200$ walkers about $70$ are at the first place, $80$ at the second and $50$ at the third. For if one multiplies the rows of $M$ by $7,8,5$ and adds them up, one gets $42,48,30$, and that is six times $7,8,5$. The other two numbers of the table, $2$ and $1$, are now $\tfrac13$ and $\tfrac16$, and their powers die away.
+Now the table works on rows. If the row $p$ holds the chances of being at the first, the second and the third place, then $\tfrac16pM$ holds them one step later. Multiply the rows of $M$ by $7,8,5$ and add them up. This gives $42,48,30$, six times $7,8,5$, so the proportion $7:8:5$ stays as it is. Every other beginning differs from it by a sum of multiples of $(-1,0,1)$ and $(1,-1,0)$. At each step the first of these is multiplied by $\tfrac26$ and the second by $\tfrac16$, and soon nothing is left of either. So wherever the $200$ walkers began, after some steps one expects about $70$ of them at the first place, $80$ at the second and $50$ at the third. Their real numbers go on swaying about these.
 
 In 1907 Oskar Perron proves that [every table of positive numbers behaves like this](https://arxiv.org/pdf/1801.05252): one of its numbers is positive and larger than the size of all others, and there is a direction for it whose coordinates are all positive. The year before, Andrei Markov had begun to study chances that [depend on what came just before](https://digitalcommons.liberty.edu/honors/1097).
 
@@ -104,13 +104,13 @@ In 1998 Sergey Brin and Lawrence Page describe [a new search engine](https://sna
 ## What comes back
 @ Was it there from the start?
 
-Here are the six readings together. Change the three numbers once more, and all of them answer.
+Here are the six readings together. Change the three numbers once more, and see which of them answer. The box does not: it belongs to the table alone.
 
-The numbers $1$, $2$ and $6$ are in each. The box has the volume $1\cdot2\cdot6=12$. Sum of the diagonal: $1+2+6=9$. The equation of the table is $(M-1)(M-2)(M-6)=0$. The walk forgets its beginning like the powers of $\tfrac26$. If one chooses the axes at will, these three numbers are all that is left: every table with three rows whose numbers are $1,2,6$ is our map, seen on other axes.
+The numbers $1$, $2$ and $6$ are in each. The box has the volume $1\cdot2\cdot6=12$. Sum of the diagonal: $1+2+6=9$. The equation of the table is $(M-1)(M-2)(M-6)=0$. The walk forgets its beginning at least as fast as the powers of $\tfrac26$ die away. If one chooses the axes at will, these three numbers are all that is left: every table with three rows whose numbers are $1,2,6$ is our map, seen on other axes.
 
 And one of them stood in the field from the first day. **Each of the three lots has six bundles.** If a bundle of each sort gave the same, each lot would give six times as much. Nobody has to calculate for that: it is the direction $(1,1,1)$, and it is multiplied by $6$.
 
-But the farmer does not choose the axes at will. The question was about good, middling and poor grain, and its answer, $9\tfrac14$, $4\tfrac14$, $2\tfrac34$, is on these axes and no others. The chances too are tied to them: on other axes some of the nine numbers can be negative, and then they are no chances.
+But the farmer does not choose the axes at will. The question was about good, middling and poor grain, and only on the axes that belong to these three do the numbers $9\tfrac14$, $4\tfrac14$, $2\tfrac34$ say what a bundle of each gives. The chances too are tied to them: on other axes some of the nine numbers can be negative, and then they are no chances.
 
 ## Around it
 @ Where does the likeness stop?
@@ -118,12 +118,12 @@ But the farmer does not choose the axes at will. The question was about good, mi
 Nearly every subject makes tables. With each neighbour there is a point where the likeness stops.
 
 - **Groups.** The tables of one size that can be taken back form [a group](/subject/groups), and the volume of the box turns their products into products of numbers. But a group knows only one operation. Tables can also be added, and then some of them cannot be taken back.
-- **Fields.** The rule with the rods needs only the four operations, so it works in every field. But the same table may say something else there. In the field of two elements $1+1=0$. There $12$ is $0$, the first row and the third become equal, and the table cannot be taken back.
+- **Fields.** The rule with the rods needs only the four operations, so it can be carried over to every field, with some care. One may multiply an equation only by a number that is not zero, and in the field with five elements the book's $5$ is zero. And if a zero stands where one wants to clear away, one first exchanges two columns of the board. Also the same table may say something else there. In the field of two elements $1+1=0$. There $12$ is $0$, the first row and the third become equal, and the table cannot be taken back.
 - **Rings.** If one admits only whole numbers, one may not divide by $12$. Then [only one triple of whole totals in twelve](R:dev.lin.det.division.one-in-five) comes from whole $x,y,z$: in each block of $12\cdot12\cdot12$ of them exactly $144$.
 - **Geometry.** A table that can be taken back sends lines to lines and planes to planes, and parallel ones stay parallel. Of lengths and right angles it knows nothing. They have to be added as a further choice.
-- **Analysis.** Seen from very near, a smooth map is a table, its derivative at that point. But in spaces of functions there is no end to the axes, and there a map that takes sums to sums can keep all things apart and still not reach everything.
+- **Analysis.** Seen from very near, a smooth map is a table, its derivative at that point. But for all polynomials the list of axes $1,x,x^2,\dots$ has no end. And there a map of this kind can keep all things apart and still not reach everything: multiplying by $x$ does so, for it never gives $1$.
 - **Combinatorics.** Write $1$ where two points of a network are joined, and $0$ where not. The powers of this table count the walks. But two different networks can have the same numbers $\lambda$, so these do not tell what the network looks like.
-- **Physics.** In quantum mechanics a quantity is given by a map. If it can take only finitely many values, they are the numbers $\lambda$ of this map. But for place and momentum $PQ-QP$ is a fixed number that is not zero, times the map that changes nothing. No two tables of finite size can do that, for the diagonal of $PQ-QP$ always adds up to $0$.
+- **Physics.** In quantum mechanics a quantity is given by a map. If it can take only finitely many values, they are the numbers $\lambda$ of this map. But place and momentum are of another kind. Take the smooth functions on the line that, with all their derivatives, fall off faster than any power of $x$. On them $Q$ multiplies by $x$, and $P$ is the derivative times $-i\hbar$. Then $PQ-QP$ multiplies every function by the same number, $-i\hbar$. No two tables of finite size can do that, for the diagonal of $PQ-QP$ always adds up to $0$.
 
 ## The parts
 @ Where does one go in?

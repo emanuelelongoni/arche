@@ -1,5 +1,5 @@
 // The subject of linear algebra: one table of nine numbers from the Nine Chapters, and how it has been read since.
-// The table never changes. The reader sets the three numbers it is given, and every picture is computed from both.
+// The table is the same in all pictures; only the box, at `flat`, has another number in its last place. The reader sets the three numbers it is given, and every picture is computed from both.
 import { clamp, ease, hint, mix, past, seg, still, used } from "./engine.js";
 
 const BACK = "#43281A";
@@ -519,18 +519,24 @@ const boxes = (pen, b, mini) => {
   edges.forEach((e, k) => {
     const q = see(scale(e, 1));
     const l = Math.hypot(q[0] - O[0], q[1] - O[1]) || 1;
-    if (many < 0.3 || !k) label(g, k || many < 0.3 ? "abc"[k] : push > 0.6 ? "t" : "x a", clamp(q[0] + ((q[0] - O[0]) / l) * 18, b.x + 12, b.x + b.w - 12), clamp(q[1] + ((q[1] - O[1]) / l) * 18 + 6, b.y + 14, b.y + b.h - foot), narrow ? 17 : 22, k || many < 0.3 ? SORT[k] : RED, 600);
+    if (many < 0.3 || !k) label(g, k || !many ? "abc"[k] : push === 1 ? "t" : many >= 0.45 && push < 0.02 ? "x a" : "", clamp(q[0] + ((q[0] - O[0]) / l) * 18, b.x + 12, b.x + b.w - 12), clamp(q[1] + ((q[1] - O[1]) / l) * 18 + 6, b.y + 14, b.y + b.h - foot), narrow ? 17 : 22, k || many < 0.3 ? SORT[k] : RED, 600);
   });
   const px = narrow ? 17 : 24;
   const y0 = b.y + b.h - foot + (narrow ? 22 : 32);
   const mx = b.x + b.w / 2;
-  if (flat > 0.02) {
-    const d = 5 * s - 3;
-    label(g, `s = ${s.toFixed(2)}`, mx, y0, px, INK, 400);
+  const settled = o.v.every((n, i) => n === o.u[i]);
+  const n = (k) => (settled ? say(k) : k.toFixed(2).replace("-", "−"));
+  if (many > 0.02 && many < 1) {
+    // Between two pictures only the volume of the box that is drawn can be said.
+    label(g, `volume ${volume(edges).toFixed(2).replace("-", "−")}`, mx, y0 + px * 0.7, px, RED, 600, "center", b.w);
+  } else if (flat > 0.02) {
+    const shown = Math.round(s * 100) / 100;
+    const d = 5 * shown - 3;
+    label(g, `s = ${shown.toFixed(2)}`, mx, y0, px, INK, 400);
     label(g, d < 0.005 ? "volume 0" : `volume 5s − 3 = ${d.toFixed(2)}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
-  } else if (many > 0.05) {
-    label(g, `volume of the box with t for a: ${say(x)} · 12 = ${say(12 * x)}`, mx, y0, px, INK, 400, "center", b.w);
-    label(g, `x = ${say(12 * x)} ∶ 12 = ${say(x)}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
+  } else if (many > 0.02) {
+    label(g, `volume of the box with t for a: ${n(x)} · 12 = ${n(12 * x)}`, mx, y0, px, INK, 400, "center", b.w);
+    label(g, `x = ${n(12 * x)} ∶ 12 = ${n(x)}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
   } else {
     // The six products, each with its way through the table.
     const u = b.w / 6;
@@ -689,8 +695,10 @@ const axes = (pen, b, mini) => {
   const { g, o, ms, narrow } = pen;
   const V = times(swing(o.yaw + (still ? 0 : 0.1 * Math.sin(ms / 2800)), o.pitch), ROOM);
   const t = still ? 1 : ease(clamp((ms - o.t0) / 900));
-  const now = [0, 1, 2].map((k) => add(scale(o.from[k], 1 - t), o.axes[k], t));
-  const own = o.axes === OWN;
+  // The old axes go with their table before the new ones come with theirs: halfway between, three arrows can lie in one plane.
+  const now = t < 0.5 ? o.from : o.axes;
+  const there = Math.abs(2 * t - 1);
+  const own = now === OWN;
   const tall = b.h > b.w * 1.1;
   const pic = mini ? b : tall ? { x: b.x, y: b.y, w: b.w, h: b.h * 0.56 } : { x: b.x, y: b.y, w: b.w * 0.58, h: b.h };
   const [cx, cy] = [pic.x + pic.w / 2, pic.y + pic.h / 2];
@@ -703,12 +711,14 @@ const axes = (pen, b, mini) => {
   const far = Math.max(size(w), size(o.v), 0.01);
   // The axes are drawn as lines through zero, and the arrow on each is one step along it.
   const step = 0.42 / Math.max(1, Math.min(...now.map(size)));
-  now.forEach((e, k) => {
-    const d = unit(e);
-    line(g, [see(scale(d, -1)), see(d)], SORT[k], mini ? 1 : 1.4);
-    for (let n = 1; mini ? 0 : n * step * size(e) < 1; n++) [1, -1].forEach((s) => dot(g, ...see(scale(e, s * n * step)).slice(0, 2), 2, SORT[k]));
-    arrow(g, see([0, 0, 0]), see(scale(e, step)), SORT[k], mini ? 3 : 5);
-  });
+  faded(g, there, () =>
+    now.forEach((e, k) => {
+      const d = unit(e);
+      line(g, [see(scale(d, -1)), see(d)], SORT[k], mini ? 1 : 1.4);
+      for (let n = 1; mini ? 0 : n * step * size(e) < 1; n++) [1, -1].forEach((s) => dot(g, ...see(scale(e, s * n * step)).slice(0, 2), 2, SORT[k]));
+      arrow(g, see([0, 0, 0]), see(scale(e, step)), SORT[k], mini ? 3 : 5);
+    }),
+  );
   const [A, B] = [see(scale(o.v, 0.95 / far)), see(scale(w, 0.95 / far))];
   arrow(g, see([0, 0, 0]), A, INK, mini ? 2 : 3.6);
   arrow(g, see([0, 0, 0]), B, RED, mini ? 2 : 3.6);
@@ -716,15 +726,15 @@ const axes = (pen, b, mini) => {
   const f = narrow ? 15 : 20;
   label(g, "v", clamp(A[0] - 14, pic.x + 8, pic.x + pic.w - 8), clamp(A[1] - 8, pic.y + 14, pic.y + pic.h), f, INK, 600);
   label(g, "Mv", clamp(B[0] + 20, pic.x + 14, pic.x + pic.w - 14), clamp(B[1] - 10, pic.y + 14, pic.y + pic.h), f, RED, 600);
-  const T = seen(o.axes);
+  const T = seen(now);
   const box = tall ? { x: b.x, y: b.y + b.h * 0.6, w: b.w, h: b.h * 0.4 } : { x: b.x + b.w * 0.61, y: b.y, w: b.w * 0.39, h: b.h };
   const s = tall ? Math.min(box.w * 0.15, box.h * 0.27) : Math.min(box.w / 3.1, box.h * 0.14, 62);
   const near = tall || narrow;
   const px = s * 0.5;
   const gx = tall ? box.x + 6 : box.x + (box.w - 3 * s) / 2;
   const gy = near ? box.y + 22 : box.y + box.h * 0.2;
-  label(g, own ? "on the kept directions" : o.base ? "on these axes" : "on good, middling, poor", gx + 1.5 * s, gy - (near ? 8 : 16), near ? 13 : 17, INK, 400, "center", tall ? 3.6 * s : box.w);
-  faded(g, seg(t, 0.5, 1), () => grid(g, T, gx, gy, s, px, (i, j) => (i === j ? RED : INK)));
+  label(g, own ? "on the kept directions" : now !== AXES[0] ? "on these axes" : "on good, middling, poor", gx + 1.5 * s, gy - (near ? 8 : 16), near ? 13 : 17, INK, 400, "center", tall ? 3.6 * s : box.w);
+  faded(g, there, () => grid(g, T, gx, gy, s, px, (i, j) => (i === j ? RED : INK)));
   const facts = [["9", "sum along the diagonal"], ["20", "sum of the small determinants"], ["12", "volume of the box"]];
   const small = T[0][0] * T[1][1] - T[0][1] * T[1][0] + T[1][1] * T[2][2] - T[1][2] * T[2][1] + T[0][0] * T[2][2] - T[0][2] * T[2][0];
   const n = [T[0][0] + T[1][1] + T[2][2], small, volume(T)];

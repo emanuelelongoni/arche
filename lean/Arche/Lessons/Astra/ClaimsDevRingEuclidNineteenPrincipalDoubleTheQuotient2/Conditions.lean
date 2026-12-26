@@ -7,7 +7,7 @@ namespace Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuoti
 
 open Polynomial UniqueFactorizationMonoid
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
 /-- A size may be extended arbitrarily to zero. Only sizes of nonzero elements are needed. -/
 theorem combination (s : R → ℕ)
@@ -67,5 +67,19 @@ theorem counterexample :
     unfold factors
     rw [normalizedFactors_mul ha hb, Multiset.card_add]
     exact Nat.le_add_right _ _
+
+/-- Options zero and one suffice. The same polynomial ring refutes options two and three. -/
+theorem certificate :
+    (∀ (A : Type*) [CommRing A] [IsDomain A] (s : A → ℕ),
+      ((∀ a b : A, a ≠ 0 → ∃ q : A, b - q * a = 0 ∨ s (b - q * a) < s a) →
+        IsPrincipalIdealRing A) ∧
+      ((∀ a b : A, a ≠ 0 → ¬ a ∣ b →
+        ∃ x y : A, a * x + b * y ≠ 0 ∧ s (a * x + b * y) < s a) →
+        IsPrincipalIdealRing A)) ∧
+    (∀ a b : ℤ[X], a ≠ 0 → ¬ a ∣ b → ∃ c : ℤ[X], c ≠ 0 ∧ factors c < factors a) ∧
+    (∀ a b : ℤ[X], a ≠ 0 → b ≠ 0 → factors a ≤ factors (a * b)) ∧
+    (1 : ℤ[X]) ∉ Ideal.span {2, X} ∧
+    ¬ (Ideal.span {(2 : ℤ[X]), X}).IsPrincipal ∧ ¬ IsPrincipalIdealRing ℤ[X] :=
+  ⟨fun _ _ _ s => ⟨remainder s, combination s⟩, counterexample⟩
 
 end Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Conditions

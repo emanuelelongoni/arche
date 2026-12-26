@@ -220,3 +220,25 @@ test("the conjuror answers from the open table too, and says which results are t
   await page.getByRole("button", { name: "Name them" }).click();
   await expect(page.getByText("reads results up to a million million")).toBeVisible();
 });
+
+test("the days of the calendar page end where they are said to end", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-02T12:00:00+01:00"));
+  await page.goto("/");
+  const day = page.getByLabel("Your birthday, or any day");
+  await day.fill("2099-12-30");
+  await page.getByRole("button", { name: "A day later" }).click();
+  await expect(day).toHaveValue("2099-12-31");
+  await expect(page.getByRole("button", { name: "A day later" })).toBeDisabled();
+});
+
+test("on one line the triangle has no seven pieces, and the page says so", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-28T12:00:00+01:00"));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Cut it up" }).click();
+  await expect(page.getByText("Seven pieces of the same area")).toBeVisible();
+  for (const n of [1, 2, 3]) {
+    await page.getByRole("button", { name: `Corner ${n}` }).focus();
+    for (let i = 0; i < 45; i++) await page.keyboard.press("ArrowDown");
+  }
+  await expect(page.getByText("The three corners lie on one line")).toBeVisible();
+});

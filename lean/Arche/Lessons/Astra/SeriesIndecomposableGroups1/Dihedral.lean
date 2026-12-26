@@ -1,0 +1,195 @@
+import Mathlib
+import Arche.Lessons.GroupSeries.Defs
+import Arche.Lessons.Next.N11Portraits.Shared
+
+namespace Arche.Lessons.Astra.SeriesIndecomposableGroups1.Dihedral
+
+open Arche.Lessons.GroupSeries.Defs DihedralGroup Subgroup
+open scoped commutatorElement Pointwise
+
+noncomputable section
+
+abbrev D := DihedralGroup
+variable {n m : ℕ} {G F : Type*} [Group G] [Group F]
+
+def split (H K : Subgroup G) := H ≠ ⊥ ∧ K ≠ ⊥ ∧ IsDirectProduct H K
+def decomposes (G : Type*) [Group G] := ∃ H K : Subgroup G, split H K
+
+namespace split
+variable {H K : Subgroup G}
+lemma flip (d : split H K) : split K H :=
+  ⟨d.2.1,d.1,d.2.2.2.1,d.2.2.1,(sup_comm _ _).trans d.2.2.2.2.1,
+    (inf_comm _ _).trans d.2.2.2.2.2⟩
+lemma comp (d : split H K) : H.IsComplement' K := by
+  have := d.2.2.2.1
+  apply isComplement'_of_disjoint_and_mul_eq_univ (disjoint_iff.mpr d.2.2.2.2.2)
+  rw [← Subgroup.mul_normal, d.2.2.2.2.1, coe_top]
+lemma proper (d : split H K) : H ≠ ⊤ := by
+  intro eq
+  exact d.2.1 (by simpa [eq] using d.2.2.2.2.2)
+lemma comm (d : split H K) {a b : G} (ha : a ∈ H) (hb : b ∈ K) : a * b = b * a :=
+  commute_of_normal_of_disjoint H K d.2.2.1 d.2.2.2.1 d.comp.disjoint a b ha hb
+lemma equiv (d : split H K) : Nonempty ((H × K) ≃* G) := by
+  let f : H × K →* G := MonoidHom.mk' (fun z => z.1.val * z.2.val) (by
+    rintro ⟨a,b⟩ ⟨c,e⟩
+    change a.val * c.val * (b.val * e.val) = a.val * b.val * (c.val * e.val)
+    rw [← mul_assoc, mul_assoc a.val c.val, d.comm c.property b.property]
+    group)
+  exact ⟨MulEquiv.ofBijective f d.comp⟩
+end split
+
+def side (n : ℕ) (i : ZMod n) : Subgroup (D n) := closure {r 1 ^ 2, sr i}
+def axis (n : ℕ) : Subgroup (D n) := zpowers (r 1 ^ (n/2))
+def rot (n : ℕ) : Subgroup (D n) := zpowers (r 1)
+variable {H K : Subgroup (D n)}
+
+private lemma rotate [NeZero n] (i : ZMod n) : (r i : D n) ∈ rot n := by
+  obtain ⟨j,rfl⟩ := ZMod.intCast_surjective i
+  exact ⟨j, r_one_zpow j⟩
+
+private lemma outside [NeZero n] (h : ¬ H ≤ rot n) : ∃ i, sr i ∈ H := by
+  obtain ⟨g,hg,ng⟩ := Set.not_subset.mp h
+  cases g with
+  | r i => exact absurd (rotate i) ng
+  | sr i => exact ⟨i,hg⟩
+
+private lemma sideIso [NeZero n] (i : ZMod n) :
+    Nonempty (side n i ≃* D (n / Nat.gcd n 2)) := by
+  let A := side n i
+  let x : A := ⟨sr i, subset_closure (by simp)⟩
+  let y : A := ⟨sr (i+2), by
+    have hu : (r 1 : D n) ^ 2 ∈ side n i := subset_closure (by simp)
+    simpa [x] using (side n i).mul_mem x.property hu⟩
+  have hx : orderOf x = 2 := (Subgroup.orderOf_coe x).symm.trans (orderOf_sr i)
+  have hy : orderOf y = 2 := (Subgroup.orderOf_coe y).symm.trans (orderOf_sr (i+2))
+  have eq : (x*y).val = (r 1 : D n) ^ 2 := by
+    change sr i * sr (i+2) = _
+    simp
+  have ord : orderOf (x*y) = n / Nat.gcd n 2 := by
+    rw [← Subgroup.orderOf_coe, eq, orderOf_pow, orderOf_r_one]
+  have gen : closure {x,y} = ⊤ := by
+    apply (map_injective A.subtype_injective)
+    rw [Subgroup.map_top, A.range_subtype]
+    apply le_antisymm (map_subtype_le _)
+    change Subgroup.closure {(r 1 : D n)^2,sr i} ≤ _
+    rw [Subgroup.closure_le]
+    have xm : x ∈ Subgroup.closure ({x,y} : Set A) := subset_closure (by simp)
+    have ym : y ∈ Subgroup.closure ({x,y} : Set A) := subset_closure (by simp)
+    rw [Set.insert_subset_iff, Set.singleton_subset_iff]
+    exact ⟨⟨x*y, mul_mem xm ym, eq⟩, ⟨x,xm,rfl⟩⟩
+  obtain ⟨e,_⟩ := Arche.Lessons.Next.N11Portraits.Shared.two_involutions rfl hx hy gen
+  rw [← ord]
+  exact ⟨e.symm⟩
+
+private lemma sideCard [NeZero n] (i : ZMod n) : Nat.card (side n i) = 2 * (n / Nat.gcd n 2) :=
+  (Nat.card_congr (sideIso i).some.toEquiv).trans DihedralGroup.nat_card
+
+private lemma gcdEven (h : Even n) : n.gcd 2 = 2 := Nat.gcd_eq_right (even_iff_two_dvd.mp h)
+private lemma gcdOdd (h : Odd n) : n.gcd 2 = 1 :=
+  (Nat.prime_two.coprime_iff_not_dvd.mpr (by simpa [← even_iff_two_dvd] using h)).symm
+
+private lemma properSide [NeZero n] (hn : 3 ≤ n) (d : split H K) {i : ZMod n} (hi : sr i ∈ H) :
+    Even n ∧ H = side n i ∧ Nat.card H = n ∧ Nat.card K = 2 := by
+  have two : (r 1 : D n)^2 ∈ H := by
+    have hu := H.mul_mem hi (d.2.2.1.conj_mem _ hi (r 1))
+    simp only [r_mul_sr,inv_r,sr_mul_r,sr_mul_sr] at hu
+    have hv := H.inv_mem hu
+    rw [inv_r, show -(i-1 + -1-i) = 2 by ring] at hv
+    simpa using hv
+  have le : side n i ≤ H := by
+    rw [side, Subgroup.closure_le,Set.insert_subset_iff,Set.singleton_subset_iff]
+    exact ⟨two,hi⟩
+  have c := d.comp.card_mul_card
+  rw [DihedralGroup.nat_card] at c
+  have lb : 2 ≤ Nat.card K := by
+    have lt := card_lt_of_lt (bot_lt_iff_ne_bot.mpr d.2.1)
+    rw [card_bot] at lt
+    exact lt
+  have ub : Nat.card H ≤ n := by nlinarith
+  have ev : Even n := by
+    by_contra not
+    have l := card_le_of_le le
+    rw [sideCard, gcdOdd (Nat.not_even_iff_odd.mp not)] at l
+    omega
+  have sc := sideCard i
+  rw [gcdEven ev] at sc
+  have dv := even_iff_two_dvd.mp ev
+  have eq := eq_of_le_of_card_ge le (by omega)
+  have hc : Nat.card H = n := by rw [← eq]; omega
+  rw [hc, mul_comm] at c
+  exact ⟨ev,eq.symm,hc,Nat.eq_of_mul_eq_mul_right (by omega) c⟩
+
+private lemma axisInfo [NeZero n] (hn : 3 ≤ n) (ev : Even n) :
+    axis n = center (D n) ∧ Nat.card (axis n) = 2 := by
+  constructor
+  · rw [axis, r_one_pow, center_eq_closure_of_even_ne_two ev (by omega)]
+  · rw [axis, Nat.card_zpowers, orderOf_pow_of_dvd (by omega : n/2 ≠ 0) (by
+      rw [orderOf_r_one]; exact ⟨2, by have := even_iff_two_dvd.mp ev; omega⟩),
+      orderOf_r_one]
+    exact Nat.div_eq_of_eq_mul_left (by omega) (by have := even_iff_two_dvd.mp ev; omega)
+
+private lemma centralFactor {A B : Subgroup G} (d : split A B) (ab : IsMulCommutative A) :
+    A ≤ center G := by
+  intro x hx
+  apply mem_center_iff.mpr
+  intro g
+  obtain ⟨a,ha,b,hb,rfl⟩ := Set.mem_mul.mp (Set.eq_univ_iff_forall.mp (IsComplement.mul_eq d.comp) g)
+  have hax : a*x=x*a := congrArg Subtype.val (ab.is_comm.comm (⟨a,ha⟩ : A) ⟨x,hx⟩)
+  rw [mul_assoc, ← d.comm hx hb, ← mul_assoc, hax, mul_assoc]
+
+private lemma special [NeZero n] (hn : 3 ≤ n) (d : split H K) (ev : Even n)
+    (ck : Nat.card K = 2) : K = axis n := by
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have := isCyclic_of_prime_card ck
+  have le := centralFactor d.flip (IsCyclic.isMulCommutative (α := K))
+  obtain ⟨e,sz⟩ := axisInfo hn ev
+  rw [← e] at le
+  exact eq_of_le_of_card_ge le (by omega)
+
+private lemma reduceSide [NeZero n] (ev : Even n) (i : ZMod n) :
+    side n i = side n 0 ∨ side n i = side n 1 := by
+  let k := i.val
+  have mem : (sr i : D n) ∈ side n ((k%2 : ℕ) : ZMod n) := by
+    have eq : i = ((k%2 : ℕ) : ZMod n) + ↑(2*(k/2)) := by
+      rw [← Nat.cast_add, Nat.mod_add_div, ZMod.natCast_zmod_val]
+    have u : (r 1 : D n)^2 ∈ side n ((k%2 : ℕ) : ZMod n) := subset_closure (by simp)
+    have v : (sr ((k%2 : ℕ) : ZMod n) : D n) ∈ side n ((k%2 : ℕ) : ZMod n) :=
+      subset_closure (by simp)
+    have t := mul_mem v (pow_mem u (k/2))
+    rw [← pow_mul,r_one_pow,sr_mul_r,← eq] at t
+    exact t
+  have le : side n i ≤ side n ((k%2 : ℕ) : ZMod n) := by
+    rw [side, Subgroup.closure_le,Set.insert_subset_iff,Set.singleton_subset_iff]
+    exact ⟨subset_closure (by simp),mem⟩
+  have eq := eq_of_le_of_card_ge le (by rw [sideCard,sideCard])
+  rcases Nat.mod_two_eq_zero_or_one k with h | h
+  · left; simpa [h] using eq
+  · right; simpa [h] using eq
+
+private lemma notrot : (sr 0 : D n) ∉ rot n := by
+  rintro ⟨j,h⟩
+  rw [r_one_zpow] at h
+  contradiction
+
+private lemma listSide [NeZero n] (hn : 3 ≤ n) (d : split H K) (h : ¬ H ≤ rot n) :
+    n % 4 = 2 ∧ (H = side n 0 ∨ H = side n 1) ∧ K = axis n := by
+  obtain ⟨i,hi⟩ := outside h
+  obtain ⟨ev,hs,_,ck⟩ := properSide hn d hi
+  have eq := special hn d ev ck
+  refine ⟨?_, hs ▸ reduceSide ev i, eq⟩
+  have dv := even_iff_two_dvd.mp ev
+  by_contra no
+  have le : K ≤ H := by
+    rw [eq, axis, zpowers_le, hs, show n/2 = 2*(n/4) by omega, pow_mul]
+    exact pow_mem (subset_closure (by simp)) _
+  exact d.2.1 ((inf_eq_right.mpr le).symm.trans d.2.2.2.2.2)
+
+private lemma orient (d : split H K) : (¬ H ≤ rot n) ∨ (¬ K ≤ rot n) := by
+  by_contra! h
+  have le := sup_le h.1 h.2
+  rw [d.2.2.2.2.1] at le
+  exact notrot (le (mem_top _))
+
+
+end
+end Arche.Lessons.Astra.SeriesIndecomposableGroups1.Dihedral

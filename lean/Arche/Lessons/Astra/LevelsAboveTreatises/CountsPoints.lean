@@ -64,12 +64,54 @@ theorem twoSquares (y : Fin n → ℤ) (h : ∑ i, y i ^ 2 = 2) :
       rcases small i with hi|hi|hi <;> norm_num [hi]
     simp_rw [eq] at h
     rw [← sum_filter] at h
-    simpa using h
+    simp at h
+    exact_mod_cast h
   · intro i hi
     rcases small i with e|e|e
     · exact ⟨false,e.symm⟩
     · contradiction
     · exact ⟨true,e.symm⟩
+
+lemma sign_inj : Function.Injective sign := by decide
+
+lemma make_bij : Function.Bijective (make (n:=n) (b:=b)) := by
+  constructor
+  · rintro ⟨s,p⟩ ⟨t,q⟩ he
+    have e : put s p = put t q := congrArg Subtype.val he
+    have st : s = t := by
+      apply Subtype.ext
+      ext i
+      rw [← support s p, ← support t q, e]
+    subst t
+    have h1 := congrFun e (fst s)
+    have h2 := congrFun e (snd s)
+    rw [first,first] at h1
+    rw [second,second] at h2
+    exact Prod.ext rfl (Subtype.ext (Prod.ext (sign_inj h1) (sign_inj h2)))
+  · rintro ⟨y,h,hb⟩
+    obtain ⟨hc,hs⟩ := twoSquares y h
+    let s : Pair n := ⟨_,hc⟩
+    have mem (i) : i ∈ s.val ↔ y i ≠ 0 := by simp [s]
+    obtain ⟨p,hp⟩ := hs (fst s) ((mem _).mp (by rw [(spec s).2]; simp))
+    obtain ⟨q,hq⟩ := hs (snd s) ((mem _).mp (by rw [(spec s).2]; simp))
+    have hz (i) (hi : i ∉ s.val) := not_ne_iff.mp (mt (mem i).mpr hi)
+    have ok : b = true → sign p + sign q = 0 := by
+      rw [hp,hq,← sumPair s y hz]
+      exact hb
+    refine ⟨(s,⟨(p,q),ok⟩), Subtype.ext ?_⟩
+    change put s (⟨(p,q),ok⟩ : Signs b) = y
+    funext i
+    unfold put
+    split_ifs with h1 h2
+    · exact h1.symm ▸ hp
+    · exact h2.symm ▸ hq
+    · exact (hz i (by simp [(spec s).2,h1,h2])).symm
+
+theorem count (n : ℕ) (b : Bool) :
+    Nat.card (Point n b) = n.choose 2 * (if b then 2 else 4) := by
+  rw [← Nat.card_congr (Equiv.ofBijective make make_bij), Nat.card_prod,
+    Nat.card_eq_fintype_card, Fintype.card_finset_len, Fintype.card_fin]
+  cases b <;> congr 1 <;> rw [Nat.card_eq_fintype_card] <;> decide
 
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.CountsPoints

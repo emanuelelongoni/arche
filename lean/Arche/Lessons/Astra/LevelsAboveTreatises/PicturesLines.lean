@@ -65,11 +65,11 @@ theorem three {a b c : Plane K} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
     (by rw [scaled hx, scaled hy]; exact hab)
   refine ⟨g.symm, ?_, ?_, ?_⟩
   · rw [← transport g, g.apply_symm_apply, hg]
-    simp [X, scaled hx]
+    simp [scaled hx]
   · rw [← transport g, g.apply_symm_apply, hg]
-    simp [Y, scaled hy]
+    simp [scaled hy]
   · rw [← transport g, g.apply_symm_apply, hg]
-    simp [D, he]
+    simp [he]
 
 def Different {n : ℕ} (p : Fin n → Plane K) : Prop :=
   (∀ i, p i ≠ 0) ∧ Function.Injective (fun i => line (p i))
@@ -111,17 +111,17 @@ theorem four (p : Fin 4 → Plane K) (hp : Different p) :
     simp [Y]
   have hs : line (g (p 3)) = line (1, y/x) := by
     rw [he, ← scaled hx0 (1, y/x)]
-    simp [hx0]
+    simp [mul_div_cancel₀ _ hx0]
   have h0 : y/x ≠ 0 := by
     intro e
     apply hp.2.ne (show (3:Fin 4) ≠ 0 by decide)
     apply (transport g).mp
-    rw [hs, e, hx]; rfl
+    rw [hs, e, hx]
   have h1 : y/x ≠ 1 := by
     intro e
     apply hp.2.ne (show (3:Fin 4) ≠ 2 by decide)
     apply (transport g).mp
-    rw [hs, e, hd]; rfl
+    rw [hs, e, hd]
   have hk : Same p (gen (y/x)) := by
     refine ⟨g, ?_⟩
     intro i
@@ -131,6 +131,78 @@ theorem four (p : Fin 4 → Plane K) (hp : Different p) :
     · exact hd
     · exact hs
   exact ⟨_, ⟨h0,h1,hk⟩, fun m hm => uniqueSlope (trans (symm hm.2.2) hk)⟩
+
+theorem nonzero {n : ℕ} {a b : Fin n → Plane K} (h : Same a b) (i : Fin n) :
+    a i = 0 ↔ b i = 0 := by
+  obtain ⟨g,hg⟩ := h
+  rw [← g.map_eq_zero_iff, ← lineZero, hg, lineZero]
+
+theorem matching {n : ℕ} {a b : Fin n → Plane K} (h : Same a b) (i j : Fin n) :
+    line (a i) = line (a j) ↔ line (b i) = line (b j) := by
+  obtain ⟨g,hg⟩ := h
+  rw [← transport g, hg, hg]
+
+theorem preserves {n : ℕ} {a b : Fin n → Plane K} (h : Same a b) (ha : Different a) :
+    Different b :=
+  ⟨fun i e => ha.1 i ((nonzero h i).mpr e), fun i j he => ha.2 ((matching h i j).mpr he)⟩
+
+theorem affine (x y : K) : line (1,x) = line (1,y) ↔ x = y := by
+  refine ⟨fun h => ?_, by rintro rfl; rfl⟩
+  obtain ⟨a, ha⟩ := scalar.mp h
+  simp only [Prod.smul_mk, smul_eq_mul, mul_one, Prod.mk.injEq] at ha
+  simpa [ha.1] using ha.2
+
+theorem vertical (x : K) : line (1,x) ≠ line (Y K) := by
+  intro h
+  obtain ⟨a, ha⟩ := scalar.mp h
+  simp [Y, a.ne_zero] at ha
+
+def triple (K : Type*) [Field K] : Fin 3 → Plane K := ![X K, Y K, D K]
+
+theorem firstThree (K : Type*) [Field K] : Different (triple K) := by
+  have h : line (X K) ≠ line (D K) := fun h => zero_ne_one ((affine 0 1).mp h)
+  constructor
+  · intro i
+    fin_cases i <;> simp [triple, X, Y, D, Prod.mk_eq_zero]
+  · intro i j
+    fin_cases i <;> fin_cases j <;> intro e <;> first
+      | rfl
+      | exact (h e).elim
+      | exact (h e.symm).elim
+      | exact (vertical (0:K) e).elim
+      | exact (vertical (0:K) e.symm).elim
+      | exact (vertical (1:K) e).elim
+      | exact (vertical (1:K) e.symm).elim
+
+theorem normalized {p : Fin 3 → Plane K} (h : Different p) : Same p (triple K) := by
+  obtain ⟨g, hx, hy, hd⟩ := three (h.1 0) (h.1 1) (h.1 2)
+    (h.2.ne (by decide)) (h.2.ne (by decide)) (h.2.ne (by decide))
+  refine ⟨g, ?_⟩
+  intro i
+  fin_cases i
+  · exact hx
+  · exact hy
+  · exact hd
+
+theorem allowed (l : K) (h0 : l ≠ 0) (h1 : l ≠ 1) : Different (gen l) := by
+  have h (i : Fin 3) : gen l i.castSucc = triple K i := by fin_cases i <;> rfl
+  have hne (i : Fin 3) : line (gen l 3) ≠ line (gen l i.castSucc) := by
+    fin_cases i
+    · exact fun e => h0 ((affine l 0).mp e)
+    · exact vertical l
+    · exact fun e => h1 ((affine l 1).mp e)
+  constructor
+  · intro i
+    cases i using Fin.lastCases with
+    | last => change ((1,l) : Plane K) ≠ 0; simp [Prod.mk_eq_zero]
+    | cast j => rw [h]; exact (firstThree K).1 j
+  · intro i j
+    cases i using Fin.lastCases <;> cases j using Fin.lastCases
+    · exact fun _ => rfl
+    · exact fun e => False.elim (hne _ e)
+    · exact fun e => False.elim (hne _ e.symm)
+    · simp only [h]
+      exact fun e => congrArg Fin.castSucc ((firstThree K).2 e)
 
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.PicturesLines

@@ -23,8 +23,9 @@ lemma inside [Finite G] (a : G) (d : ℕ) :
         exact ⟨⟨g,hg⟩, (Subgroup.orderOf_mk g hg).trans ho,rfl⟩
       rintro ⟨y,hy,rfl⟩
       exact ⟨y.property,(Subgroup.orderOf_coe y).trans hy⟩
-    rw [eq, Set.ncard_image_of_injective _ Subtype.val_injective, Set.ncard,
-      Nat.card_eq_fintype_card, Fintype.card_subtype]
+    rw [eq, Set.ncard_image_of_injective _ Subtype.val_injective]
+    change Nat.card {g : zpowers a // orderOf g = d} = _
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
     exact IsCyclic.card_orderOf_eq_totient (by rwa [← Nat.card_eq_fintype_card, Nat.card_zpowers])
   · have eq : {g : G | g ∈ zpowers a ∧ orderOf g = d} = ∅ :=
       Set.eq_empty_of_forall_notMem fun g h => hd (h.2 ▸ orderOf_dvd_of_mem_zpowers h.1)
@@ -80,7 +81,8 @@ theorem certificate (hn : 1 ≤ n) (h : IsDicyclic n a b) :
       · simp [hg,four g hg]
     have dis : Disjoint {g : G | g ∈ zpowers a ∧ orderOf g = 4} (zpowers a : Set G)ᶜ :=
       Set.disjoint_left.mpr fun _ h1 h2 => h2 h1.1
-    rw [eq,Set.ncard_union_eq dis,inside,h.order_a,count,show 4 ∣ 2*n ↔ Even n by
+    rw [eq,Set.ncard_union_eq dis,inside,h.order_a,count]
+    simp only [show 4 ∣ 2*n ↔ Even n by
       rw [even_iff_two_dvd]; omega, show Nat.totient 4 = 2 by decide]
     split <;> omega
   · intro large
@@ -98,9 +100,9 @@ theorem certificate (hn : 1 ≤ n) (h : IsDicyclic n a b) :
     · ext g
       have m : e g ∈ center (QuaternionGroup n) ↔ g ∈ center G := by
         rw [← map_center_eq e]
-        exact mem_map_iff_mem_of_injective e.injective
+        exact ⟨fun ⟨x,hx,t⟩ => e.injective t ▸ hx, fun hg => ⟨g,hg,rfl⟩⟩
       rw [SetLike.mem_coe,← m,mem,Set.mem_insert_iff,Set.mem_singleton_iff,
-        ← e.injective.eq_iff (a₁ := g) (a₂ := 1), ← e.injective.eq_iff (a₁ := g) (a₂ := a^n),
+        ← e.injective.eq_iff (a := g) (b := 1), ← e.injective.eq_iff (a := g) (b := a^n),
         map_one,map_pow,ea,QuaternionGroup.a_one_pow]
 
 end Arche.Lessons.Astra.ZooDicyclicGroups1.Orders

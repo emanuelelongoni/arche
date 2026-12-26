@@ -14,14 +14,14 @@ theorem scalars (hd : ∃ i, 0 < d i) (M : Mats K Q d) :
   have fixed (u : Kˣ) : scale u ∈ stabilizer (Gd K d) M := by
     rw [mem_stabilizer_iff, smul_eq_iff]
     intro a x
-    change (u : K) • M a x = M a ((u : K) • x)
+    change M a ((u : K) • x) = (u : K) • M a x
     rw [map_smul]
   rw [← Nat.card_units]
   refine Nat.card_le_card_of_injective (fun u => (⟨scale u, fixed u⟩ : stabilizer (Gd K d) M)) ?_
   intro u v huv
   obtain ⟨i, hi⟩ := hd
   have he := congrFun (congrArg Subtype.val huv) i
-  have hx := congrArg (fun e : (Fin (d i) → K) ≃ₗ[K] _ => e (fun _ => 1) ⟨0, hi⟩) he
+  have hx := congrArg (fun e : (Fin (d i) → K) ≃ₗ[K] (Fin (d i) → K) => e (fun _ => 1) ⟨0, hi⟩) he
   change (u : K) * 1 = (v : K) * 1 at hx
   exact Units.ext (by simpa using hx)
 

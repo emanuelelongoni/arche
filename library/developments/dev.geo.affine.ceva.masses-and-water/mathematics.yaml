@@ -91,9 +91,9 @@
 - id: m6
   place: '"Points and lines change places"'
   claim: >-
-    For an affine function h and masses a, b, c with sum s nonzero, h of the balance point is (a h(A) + b h(B) + c h(C))/s; so the balance point lies on the line
-    h = 0 iff a h(A) + b h(B) + c h(C) = 0. Multiplying all masses by a nonzero number does not change the balance point, and multiplying h by a nonzero number does
-    not change the line. The affine function with three equal nonzero values has no zeros. With the values 1, 1, 1 the equation is a + b + c = 0.
+    For an affine function h and masses a, b, c with sum s nonzero, h of the balance point is (a h(A) + b h(B) + c h(C))/s; so h is 0 at the balance point iff a h(A) + b h(B) + c h(C) = 0. The zeros of h
+    form a line if h is not constant. Multiplying all masses by a nonzero number does not change the balance point, and multiplying h by a nonzero number does not change
+    the set of its zeros. The affine function with three equal nonzero values has no zeros. With the values 1, 1, 1 the equation is a + b + c = 0.
   lean:
     path: lean/Arche/Developments/MassesAndWater/Claim6.lean
     declaration: Arche.Developments.MassesAndWater.Claim6.certificate
@@ -110,13 +110,13 @@
   place: Problem "Out of the plane" (Desargues by lifting)
   claim: >-
     The theorem of Desargues as stated on the page, in a plane of a three-dimensional affine space over any field, proved by the lifting of the page: C1 = C + n,
-    C1' = O + t(C1 - O) for C' = O + t(C - O), n not in the direction of the plane; the planes ABC1 and A'B'C1' are different and meet in a line; P and points Q1,
-    R1 above Q and R lie in both; so P, Q, R lie on one line.
+    C1' = O + t(C1 - O) for C' = O + t(C - O), n not in the direction of the plane; the planes ABC1 and A'B'C1' are different and meet in a line; P and points Q1, R1 whose projections along n
+    are Q and R lie in both; so P, Q, R lie on one line.
   lean:
     path: lean/Arche/Developments/MassesAndWater/Claim7.lean
     declaration: Arche.Developments.MassesAndWater.Claim7.certificate
     scope: 'The theorem of Desargues as stated on the page, over any field, for a figure in a plane of a space of dimension 3, with every step of the lifting: for
-      each shift n outside the plane the two lifted planes are different and meet in a line, P lies in both, the points above Q and R exist and lie in both, and the
+      each shift n outside the plane the two lifted planes are different and meet in a line, P lies in both, points with the projections Q and R along n exist and lie in both, and the
       shadow of a line is a line or a point. A second part gives the theorem in every space of dimension 2, as the plane X x 0 of X x K. The certificate also shows
       that the pairs of sides are on different lines, and it does not use that the corners of each triangle are not on one line.'
     status: certified
@@ -128,14 +128,15 @@
 - id: m8
   place: Problem "Rates and prices", and the market in "Once round the triangle"
   claim: >-
-    For a finite set of goods and rates r(i,j) > 0 with r(j,i) = 1/r(i,j) for i different from j there are prices p(i) > 0 with r(i,j) = p(i)/p(j) for all pairs iff
+    For a finite set of goods and rates r(i,j) > 0 with r(j,i) = 1/r(i,j) for i different from j there are prices p(i) > 0 with r(i,j) = p(i)/p(j) for all pairs
+    of different goods iff
     r(i,j) r(j,k) r(k,i) = 1 for any three different goods. Two price lists for the same rates differ by one positive factor, and every positive factor is allowed.
-    If rates are given only for the edges of a finite tree, with r(j,i) = 1/r(i,j), there are always prices that give them.
+    If rates are given only for the edges of a finite tree with at least one dot, with r(j,i) = 1/r(i,j), there are always prices that give them.
   lean:
     path: lean/Arche/Developments/MassesAndWater/Claim8.lean
     declaration: Arche.Developments.MassesAndWater.Claim8.certificate
-    scope: 'All parts of the claim, for any set of goods, finite or not. The trees are those of Mathlib, and they are shown to be the drawings of the page: exactly
-      one way between any two different dots without using a line twice. The prices on a tree are the products of the rates along the way. The three rates of the
+    scope: 'All parts of the claim, for any set of goods, finite or not. The trees are those of Mathlib, and for a nonempty set of dots they are shown to be the drawings of the page: exactly
+      one way between any two different dots without using a line twice. The price of a good on a tree is the product of the rates along the way from it to the good chosen as the unit. The three rates of the
       market and the price of twelve loaves are included.'
     status: certified
     axioms:

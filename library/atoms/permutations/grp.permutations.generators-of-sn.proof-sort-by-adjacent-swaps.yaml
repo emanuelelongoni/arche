@@ -32,8 +32,8 @@ references:
 - grp.permutations.conjugation-relabels
 annotations:
   uses_note:
-  - '[[grp.foundations.generated-subgroup]]; for part (ii) also [[grp.permutations.conjugation-relabels]].
-    Not the cycle decomposition.'
+  - '[[grp.foundations.generated-subgroup]]; for part (ii) also [[grp.permutations.conjugation-relabels]]. Not the
+    cycle decomposition.'
   packaging:
   - Induction on $n$, by an explicit procedure.
 techniques:
@@ -50,11 +50,16 @@ techniques:
 requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: Use the one-line notation and the right-to-left composition rule to identify right multiplication
-    with swapping entries.
+  reason: Use the one-line notation and the right-to-left composition rule to identify right multiplication with
+    swapping entries.
 - atom: grp.permutations.cycle
   capability: apply
   reason: Use adjacent transpositions as involutions to undo the sorting swaps.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Express each remaining adjacent transposition as a conjugate of one involving 1.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Induction.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Induction.sorting
+  scope: All three sets by moving the largest remaining entry rightward, recursively sorting with an explicit list
+    of adjacent swaps and trading the generators by conjugation.

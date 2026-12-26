@@ -1,0 +1,26 @@
+id: x.geo.walls.two-polygons
+kind: problem
+cluster: geo-walls
+status: draft
+title: Two polygons make a solid of dimension four
+gist: The pairs of points of two polygons form a simple solid. When has it as many corners as possible?
+body: |-
+  Let $A$ be a polygon with $a$ sides and $B$ one with $b$ sides, both convex and with their inside. Let $P\subseteq\mathbb R^4$ be the set of all $(x,y)$ with $x\in A$ and $y\in B$.
+
+  (a) Show that $P$ is a simple polytope of dimension $4$ with $a+b$ facets and $ab$ vertices.
+
+  (b) For which $a$ and $b$ has $P$ as many vertices as a polytope of dimension $4$ with $a+b$ facets can have?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.walls.pairs
+  capability: apply
+  reason: It says how many corners are missing.
+exercises:
+- atom: geo.walls.pairs
+  capability: apply
+cue: named
+difficulty:
+- idea

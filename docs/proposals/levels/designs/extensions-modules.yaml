@@ -1,0 +1,221 @@
+title: Stuck together
+question: In how many ways can two modules be stuck together?
+answer: >-
+  To put a module $C$ on top of a module $A$, lift the generators of $C$ and write down what their relations have become. They become elements of $A$, and only the choice of the lifts may change them. So the ways are the maps from the relations to $A$, up to those that extend to the generators. They can be added, and side by side is their zero. The same group says what stops a map from being lifted, so it continues the sequence of the linear maps where it broke off. For the tensor product a second construction continues the sequence on the other side. For groups there are more ways. If the kernel is central and the quotient commutative, the commutators of lifts show which ways are new.
+belongs: >-
+  A reading belongs if it finds, adds or compares the ways in which one module sits on top of another, or continues a sequence by what such ways or common multiples measure. What a sequence keeps belongs with exact sequences. Why any resolution will do and how long it must be belong with resolutions, and extensions of groups that act on the kernel belong with cocycles.
+readings:
+  - id: what-new-element-may-obey
+    question: What do you get if you add to the integers a new number $x$ with $6x=2$?
+    role: spine
+    answer: >-
+      Not a third, but a group in which $3x-1$ is an element of order $2$. In general an extension of $C$ by $A$ is known from what the relations of $C$ become in $A$. For $C=\mathbb Z/m$ this is a single rule $mx=a$ with $a\in A$. Two rules give the same way exactly if their right sides differ by an $m$-fold, because $x$ may be replaced by $x+b$ with $b\in A$.
+    opening: >-
+      Take the whole numbers and a new element $x$, and ask only for $6x=2$. Is $x$ one third? Put $t=3x-1$. Then $2t=0$, but nothing says that $t=0$. So there is an element of order $2$. Now ask for $6x=8$ instead. This is nothing new, since $x+1$ does it if $6x=2$. How many rules $6x=a$ are really different? How many different groups do they give?
+    able:
+      - find the group that arises from the integers by a rule $mx=a$
+      - decide whether two rules are the same way, and whether they give the same group
+      - list the extensions of one finite cyclic group by another, and count those of a finite abelian group by a finite one
+    needs:
+      exact/which-modules-lose-nothing: From a projective module every map can be lifted, and a module with a basis is projective.
+      sequences/a-way-back: Sequences that split, and when a cyclic group comes apart.
+      pid-modules/which-rings-keep-bases: Submodules of $R^n$ have a basis over a principal ideal domain.
+      exact/what-exact-sequence-say: What a sequence keeps for the maps to $A$.
+    helps:
+      cocycle/what-section-fail-by: The same search for a good choice, for groups.
+    atoms: [mod.exact.extensions, mod.glue.one-rule, mod.glue.as-many]
+    shows:
+      proofs: [mod.exact.extensions.proof, mod.glue.one-rule.proof, mod.glue.as-many.proof]
+      examples: [mod.glue.eg-six, mod.exact.eg-extensions]
+    leads:
+      extensions-modules/what-pair-extensions-add-up: The rules $6x=2$ and $6y=3$ can be added. Can the groups?
+      extensions-modules/when-can-corner-be-cleared: Over the polynomials in one variable the relation that has to be lifted is $tx=Bx$, and the rules are the corners of block matrices.
+    note: >-
+      There are six rules and four groups. Say first when two extensions count as the same, since the opening leaves this open. The first wrong turn is to divide $6x=2$ by $2$. In a module one may not divide in general, and $t$ is exactly the element that dividing would kill. The second is that $6x=1$ and $6x=5$ are the same way because both give $\mathbb Z$. An equivalence fixes the old numbers and sends $x$ to $y+k$, and $6(y+k)=5+6k$ is never $1$. The proof that teaches most is the one of mod.exact.extensions. Go through it first with $P=\mathbb Z$ and one relation, where it reads as follows. Lift the generator, look at what $m$ times it has become, and change the lift. Then say it again for any $P$. Say that with a projective module instead of a free one nothing changes. In mod.glue.as-many the step to dwell on is that there are as many independent relations as generators. The picture shows the plane of the integer points $(a,k)$ with the six vectors $(a,-6)$ for $a=0,\dots,5$. The integer points on the segment from $(0,0)$ to such a vector stand for the elements of finite order, and both ends stand for $0$. Close with x.mod.glue.rules.
+
+  - id: what-pair-extensions-add-up
+    question: Can one add two ways of sticking modules together?
+    role: spine
+    answer: >-
+      Yes. Take the pairs of elements that lie over the same element of $C$, and let an element of $A$ count the same in the first place and in the second. The rules are then added, and the ways form a commutative group. Its zero is the way that splits. The opposite of an extension has the same middle module and the same projection, but $a$ stands where $-a$ stood. For $r\ge1$ the sum of $r$ copies of $E$ is what one gets from the multiplication by $r$ on $A$, and also from the multiplication by $r$ on $C$.
+    opening: >-
+      Add to the whole numbers an $x$ with $6x=2$, and in a second copy a $y$ with $6y=3$. In the first group $3x-1$ has the order $2$, and in the second $2y-1$ has the order $3$. Now let $z$ be the pair of $x$ and $y$, let whole numbers count the same in both places, and keep only what $z$ and the whole numbers generate. Then $6z=5$. In this group no element except $0$ has a finite order. Where have the elements of order $2$ and $3$ gone?
+    able:
+      - add two extensions by hand, and find the opposite and the order of a class
+      - change the bottom or the top of an extension along a map, and say when the result splits
+      - show that over a commutative ring every extension splits if the two modules have coprime annihilators
+    needs:
+      extensions-modules/what-new-element-may-obey: An extension is a rule, up to a change of the lifts.
+    helps:
+      cocycle/what-group-law-cohomology-add: The same construction for groups with an action.
+      sequences/two-ends-and-a-middle: Two different middle groups for the same ends.
+    atoms: [mod.homological.baer-sum, mod.glue.move, mod.glue.coprime]
+    shows:
+      proofs: [mod.homological.baer-sum.proof, mod.glue.move.proof, mod.glue.coprime.proof]
+    leaves:
+      cat.abelian.yoneda-ext: The same sum in any abelian category with enough injective objects. There an extension is found from a map into a quotient of an injective object.
+    leads:
+      extensions-modules/what-stops-map-from-lifting: The extension $Ek$ splits exactly if $k$ can be lifted. So an extension is what stands in the way.
+      cocycle/why-coprime-orders-always-split: For groups the order of a finite quotient kills every class, if the kernel is abelian. The kernel need not lie in the centre there.
+    note: >-
+      The element $3x-1$ lies over $3$. A partner would be some $3y+k$, and twice the pair gives $3+2k$, which is not $0$. The wrong turn is that the sum is known from the two groups. The rules $6x=1$ and $6x=5$ both give $\mathbb Z$. But $1+1=2$ gives $\mathbb Z\oplus\mathbb Z/2$, and $1+5$ gives $\mathbb Z\oplus\mathbb Z/6$. It breaks at the words the group. What is added are the maps as well. Let the reader begin with the direct sum of the two extensions. It has two copies of $A$ and two of $C$, and the two repairs are forced. The proof that teaches most is Step 3 of mod.glue.move.proof. A section of the pairs is a lift, and a retraction is an extended map. Then coprime orders take one line, because $1=i+j$ and both summands kill the class. The picture is for $A=\mathbb Z$ and shows two staircases over the same floor plan. Over each element of $C$ there is one step on every floor, and in the sum the heights are added, up to whole floors. Close with x.mod.glue.sum.
+
+  - id: what-stops-map-from-lifting
+    question: What stops a map from being lifted?
+    role: spine
+    answer: >-
+      An extension, and these failures can be added. Let $A$ be a submodule of $B$ and let $f$ be a map from $M$ to $B/A$. The pairs of an element of $B$ and an element of $M$ over the same element of $B/A$ form an extension of $M$ by $A$, and it splits exactly if $f$ can be lifted to $B$. So the sequence of the maps from $M$ goes on with the extensions of $M$ by $A$, by $B$ and by $B/A$. If every element of the abelian group $M$ has a finite order, the ways to put $M$ on top of $\mathbb Z$ correspond to the homomorphisms $M\to\mathbb Q/\mathbb Z$.
+    opening: >-
+      Send $k$ modulo $4$ to $\frac k4$ of a full turn. As a map to the turns modulo $1$ this respects sums, and you know that no map to the fractions that respects sums lies over it. So build what one would need. Over each $k$ put a point at every height $\frac k4+n$ with a whole number $n$. This is a spiral staircase with four steps to a floor. What do you get if $k$ goes to $\frac k2$ of a turn? And if every $k$ goes to $0$?
+    able:
+      - decide by an extension whether a map lifts
+      - continue a sequence of maps from $M$ by three terms and compute them for finite groups
+      - find the middle group that belongs to a homomorphism from a finite abelian group into $\mathbb Q/\mathbb Z$
+    needs:
+      extensions-modules/what-pair-extensions-add-up: The extension of the pairs over a map.
+      exact/what-chasing-diagram-really-prove: The snake lemma, and how one computes its connecting map.
+      exact/when-can-every-map-be-extended: Every map from a subgroup to $\mathbb Q$ can be extended.
+      exact/what-exact-sequence-say: What a sequence keeps for the maps from $M$, and the clock of the fractions modulo $1$.
+      pid-modules/which-rings-keep-bases: A finitely generated abelian group without torsion has a basis.
+    atoms: [mod.glue.six, mod.glue.characters]
+    shows:
+      proofs: [mod.glue.six.proof, mod.glue.characters.proof]
+    leads:
+      extensions-modules/when-does-tower-stop-growing: If the relations of $M$ form a projective module, the last map is surjective. What happens if they do not?
+      duality-ab/how-many-characters-has-finite: A finite abelian group has as many characters as elements. Their values are roots of unity, and these are the turns in $\mathbb Q/\mathbb Z$. So there are as many ways to put it on top of $\mathbb Z$.
+      coverings/what-can-lifted: The staircase is the part of the line over four points of the circle. A path can always be lifted there, and a closed one may end on another floor.
+    note: >-
+      Four steps up are one floor, so the staircase is the rule $4x=1$ of the first page. For half turns there are two staircases, one inside the other. The point $(\frac12,1)$ generates one of them, $(0,2)$ has order $2$, and the group is $\mathbb Z\oplus\mathbb Z/2$. For the zero map there is a flat ring on each floor. That the extension splits exactly if the map lifts was shown with the sum, so recall it in two lines. The wrong turn is that the story ends if there is no lift. It breaks when one asks which maps fail in the same way. Two maps give the same extension exactly if their difference can be lifted. So the failures form a group, and the sequence goes on in it. For $\mathbb Z$ in $\mathbb Q$, and an $M$ in which all elements have finite order, different maps give different extensions. Show the other case with the reduction $\mathbb Z/4\to\mathbb Z/2$, which lifts along itself and gives the same extension as $0$. Fix the module $P$ once and for all. The proof that teaches most is Step 1 of mod.glue.six.proof. The snake, which so far computed with numbers, is applied to two rows of maps. Its kernels are the maps from $M$ and its cokernels are the extensions of $M$. Do Step 2 slowly, since it says that the connecting map is the construction by pairs. The last two maps change the bottom of an extension. Read exactness at $\operatorname{Ext}(M,A)$ in these words. The extensions that split when $A$ is enlarged to $B$ are those that come from a map to $B/A$. For the integers prove part (b) of mod.glue.characters before part (c). The elements of finite order stand at the height $0$. With coverings one compares the construction, not the theorem. This page speaks of modules only. The picture shows the three buildings of the opening side by side. Close with x.mod.glue.staircase.
+
+  - id: what-tor-ext-continue
+    question: Why does the clock with $8$ hours lose as much under sixfold as the clock with $6$ hours under eightfold?
+    role: spine
+    answer: >-
+      Because behind both losses stand the same numbers, the common multiples of $6$ and $8$ that are not multiples of $48$. Let $M$ and $N$ be modules over a commutative ring, and write $N$ as a projective module $Q$ modulo $L$. What $M\otimes L$ loses in $M\otimes Q$ consists of the common elements of two submodules, up to products, and $M$ and $N$ play the same part in it. This module is called $\operatorname{Tor}_1(M,N)$. It continues the sequence of the tensor products to the left, and $M$ is flat exactly if it is $0$ for every $N$.
+    opening: >-
+      Multiply by $6$ on the clock with $8$ hours. You get $0,6,4,2,0,6,4,2$, so the hour $4$ is sent to $0$ and is lost. Multiply by $8$ on the clock with $6$ hours. You get $0,2,4,0,2,4$, so the hour $3$ is sent to $0$. If one counts the hour $0$, two hours go to $0$ on each clock, and $2$ is the greatest common divisor of $6$ and $8$. But is there a reason that does not count, a way from the lost hour of one clock to the lost hour of the other? Compute $6\cdot4$ and $8\cdot3$.
+    able:
+      - find what a clock loses from common multiples
+      - compute $\operatorname{Tor}_1$ for two finitely generated abelian groups and for the quotients of a ring by two ideals
+      - continue a sequence of tensor products by three terms to the left
+      - use that a quotient is flat to show that nothing is lost
+    needs:
+      modules-first/what-tensor-product-keep-what: What a tensor product loses, for a sequence taken modulo $r$.
+      exact/when-do-solutions-come-from-ring: Flat modules.
+      exact/which-modules-lose-nothing: Projective modules, and every module is a quotient of one.
+      exact/what-chasing-diagram-really-prove: The snake lemma.
+    helps:
+      extensions-modules/what-stops-map-from-lifting: The same use of the snake for maps instead of tensor products.
+    atoms: [mod.glue.common, mod.glue.six-left]
+    shows:
+      proofs: [mod.glue.common.proof, mod.glue.six-left.proof]
+    leaves:
+      mod.homological.flat: Flat and Tor once more, with a test by finitely generated ideals. The test is stated on the page.
+      mod.tor.cyclic: For finite cyclic groups Tor is cyclic, and its order is the greatest common divisor of their orders. It is read off the common multiples.
+      mod.tor.recover: The elements that $m$ kills, as the opening finds them.
+      mod.homological.balance: The symmetry in all degrees. One line on the page about towers.
+    leads:
+      extensions-modules/when-does-tower-stop-growing: What stands further to the left?
+      homology/how-holes-computed-from-two: Long sequences for spaces. They too are made by connecting maps.
+    note: >-
+      Both products are $24$, the only common multiple between $0$ and $48$. The wrong turn is that what is lost under sixfold belongs to the $8$ alone, or to the map. The reader arrives from modules-first with a formula for one scalar $r$, in which the two sides look different. It breaks when the same $24$ is found twice. A second trap is to read Tor as what $M$ and $N$ have in common. For $M=N=\mathbb Z$ it is $0$. The proof that teaches most is Step 2 of mod.glue.common.proof. Both tensor products are quotients of submodules of one module, and the kernel can be read off. The symmetry is then seen and not computed. For any submodule $A$ of any $B$ what $M\otimes A$ loses is $\operatorname{Tor}_1(M,B/A)$ modulo what comes from $\operatorname{Tor}_1(M,B)$. The latter is $0$ if $B$ is flat. For sums of cyclic groups add one line, that the kernel in part (a) respects finite direct sums. Use the kernel in part (a) as the definition on this page, and say that the usual definition by a resolution comes with the towers. In mod.glue.six-left.proof only name the rows and let the reader apply the snake. The picture shows the numbers from $0$ to $48$ wound eight times round a clock with $6$ hours and six times round a clock with $8$ hours. Between the two ends only $24$ stands at the top of both. Close with x.mod.glue.overlap. The first half of x.mod.homological.torsion explains the name, since $\operatorname{Tor}_1(\mathbb Q/\mathbb Z,A)$ is isomorphic to the group of the elements of finite order in $A$. Its second half waits for the page about towers.
+
+  - id: when-does-tower-stop-growing
+    question: If it is given how the lower two of three layers are stuck together, and how the upper two are, can all three be built?
+    role: spine
+    answer: >-
+      Not always. If the lower two layers and the upper two are given, a tower with all three exists exactly if one element of a second group is $0$. This group is $\operatorname{Ext}^2$, and one finds it from the relations between the relations. For finitely generated modules over a principal ideal domain every such tower exists. Over $\mathbb Z/4$ there are three layers with given joints that cannot be built, and there the list of the groups $\operatorname{Ext}^n$ need not end.
+    opening: >-
+      Take three layers with two elements each. Stick the lower two together to a clock with $4$ hours, and the upper two as well. What stands there is a clock with $8$ hours. Now build under the rule that $4$ times anything is $0$. The lower two layers obey it, and so do the upper two. Can you build a module with three layers under this rule, in which each two neighbours are stuck together as before?
+    able:
+      - decide in small cases whether a tower exists
+      - compute $\operatorname{Ext}^n$ and $\operatorname{Tor}_n$ from a resolution that repeats itself
+      - continue the sequences of maps and of tensor products to all degrees
+    needs:
+      extensions-modules/what-stops-map-from-lifting: The sequence of six terms, and when its last map is surjective.
+      extensions-modules/what-pair-extensions-add-up: The change of the bottom of an extension.
+      exact/what-one-long-sequence-compute: The long exact sequence that belongs to a short one of complexes.
+      pid-modules/which-rings-keep-bases: Over a principal ideal domain the relations have a basis.
+    helps:
+      extensions-modules/what-tor-ext-continue: The first group on the side of the tensor product.
+    atoms: [mod.glue.towers, mod.homological.long]
+    shows:
+      proofs: [mod.glue.towers.proof, mod.homological.long.proof]
+      terms: [mod.homological.resolution]
+      examples: [mod.glue.eg-tower, mod.homological.false-finite.witness]
+      refutes: [mod.homological.false-finite]
+    leaves:
+      mod.homological.lifting: Two resolutions of one module give isomorphic groups. Quoted here, and proved with resolutions.
+      mod.homological.coefficients: Tor explains how homology depends on the coefficients. It belongs with homology.
+    leads:
+      resolutions/why-may-one-choose-any: The groups were computed from one resolution. Why does another one give the same?
+      resolutions/what-length-measure: For which rings is there always a last group?
+      canonical/what-chains-nilpotent-operator: Over $K[t]$ there are chains of every length. If $t^2=0$ is required, a chain of length three cannot be built, although each two neighbours fit.
+    note: >-
+      The answer to the last question is no. An element over the top has a double that lies over the middle, and the double of this one is not $0$. So its fourfold is not $0$. The wrong turn is to extend twice. The upper extension has the kernel $B$, and one needs an extension with the kernel $X$ that becomes the given one when $A$ is divided out. The second trap is that it is a question of size. The sum of three groups with two elements obeys the rule, but its neighbours are stuck together in another way, side by side. The proof that teaches most is Step 1 of mod.glue.towers.proof. The towers are the extensions by $X$, and dividing by $A$ is a change of the bottom. So the question is whether a class has a preimage, and an exact sequence answers it. Of mod.homological.long.proof show only the second place, where one resolution is enough and the long sequence of complexes is applied. Fold the rest. Then compute over $\mathbb Z/4$, where the relations between the relations are the same again. Say in one line that $\operatorname{Tor}_n$ is symmetric in all degrees. The picture shows three blocks with two overlapping brackets, and below it the three groups with the tower as the missing preimage. Close with x.mod.glue.three-layers.
+
+  - id: when-can-corner-be-cleared
+    question: When can the corner of a block matrix be cleared?
+    role: spine
+    answer: >-
+      The matrices with the blocks $A$, $X$, $0$ and $B$ are the extensions of one operator by another. A shear changes $X$ by some $AY-YB$, and what then remains of $X$ is its class. The corner can be cleared exactly if $\operatorname{tr}(ZX)=0$ for all $Z$ with $ZA=BZ$. If the matrix is similar to the one with $X=0$ in any way at all, then a shear does it.
+    opening: >-
+      A space with an operator is a module, and one such module on top of another is a matrix with a block of zeros. Take the matrix with the rows $(0,1,s)$, $(0,0,t)$ and $(0,0,0)$. The two blocks have the sizes $2$ and $1$, and the corner is the column of $s$ and $t$. If $t=0$, one can add a multiple of the second basis vector to the third, and $s$ disappears. Such a change is a shear. If $t=1$, no change of basis removes the corner. The square of the matrix is not $0$, and with an empty corner it would be. Now somebody proves by a huge calculation that a matrix with $200$ rows is similar to the one in which its corner is replaced by zeros. The change of basis they found mixes everything. Must there also be a shear that does it?
+    able:
+      - solve $AY-YB=X$, or find a matrix $Z$ that forbids a solution
+      - find the dimension of the space of the classes of corners for small blocks
+      - decide whether a system of linear differential equations with constant coefficients and a block of zeros can be separated by a constant shear, and separate it if it can
+      - say why counting proves that a sequence splits, and where this fails
+    needs:
+      extensions-modules/what-new-element-may-obey: An extension is a rule, up to a change of the lifts.
+      extensions-modules/what-pair-extensions-add-up: The sum of two extensions.
+      invariant/what-kept-subspace-look-like: An invariant subspace seen as a block of zeros.
+      annihilate/what-if-polynomials-scalars: A space with an operator as a module over the polynomials.
+      exact/what-exact-sequence-say: The maps from $C$ into the three modules of a sequence.
+    helps:
+      dual/what-subspace-become-among-measurements: A subspace is known from the functionals that vanish on it.
+    atoms: [mod.glue.corner, mod.glue.fits]
+    shows:
+      proofs: [mod.glue.fits.proof, mod.glue.corner.proof]
+      refutes: [mod.exact.false-split]
+      examples: [mod.exact.false-split.witness]
+    leaves:
+      lin.invariant.blocks: Recalled in the first line.
+    leads:
+      canonical/can-larger-field-make-similar: Two matrices that become similar over a larger field were similar before. This too is shown by a count and not by a formula for the change of basis.
+      exponential/how-linear-law-change-solved: If $x'=Ax+Xy$, $y'=By$ and $AY-YB=-X$, then $u=x-Yy$ satisfies $u'=Au$. So the two parts can be solved one by one.
+    note: >-
+      The answer to the opening is yes. The wrong turn is to look for the shear inside the given change of basis. It breaks because the isomorphism need not respect the two maps. The proof that teaches most is Step 1 of mod.glue.fits.proof. Nobody finds the shear. One counts the maps from $C$ to the middle module until the lift of the identity must be there. Then ask what was used. Without finiteness the claim is false, and the witness of mod.exact.false-split is an infinite sum in which there is always room for one more. For finitely generated modules over noetherian commutative rings the claim holds by a theorem of Miyata. This is quoted, not proved. Of mod.glue.corner.proof show Steps 2 and 5, and leave the others to the reader. Say that the space of the classes has the same dimension as the space of the $Y$ with $AY=YB$, while the test uses the $Z$ with $ZA=BZ$. The picture shows the plane of the corners $(s,t)$ of the opening. The shears move a point along the horizontal line through it, so the classes are these lines. Close with x.mod.glue.corner. It quotes from x.lin.bilinear.equation that every corner can be cleared if $A$ and $B$ are complex and have no common eigenvalue.
+
+  - id: what-common-extensions-modules-groups
+    question: What do groups have more than modules?
+    role: bridge
+    joins: [cocycle]
+    answer: >-
+      Let $Q$ and $A$ be abelian groups. Every extension of $Q$ by $A$ as modules over $\mathbb Z$ is one of groups, and the two recipes for the sum give the same result. The central extensions of groups that are missing among the modules are seen by the commutators of lifts. If $Q$ is a sum of cyclic groups, every bilinear map $\beta:Q\times Q\to A$ with $\beta(x,x)=0$ for all $x$ occurs. These maps are called alternating. So for finite $Q$ and $A$ the number of classes of central extensions is the number for modules times the number of alternating maps.
+    opening: >-
+      The dihedral group and the quaternion group with $8$ elements both have a centre with two elements, and the quotient is the group of four elements in which every square is the neutral element. Add them as extensions of this quotient by the centre. The sum is commutative. Add the quaternion group to itself, and you get the group in which every element except the neutral one has order $2$. How can two groups that are not commutative have a commutative sum?
+    able:
+      - decide from a table of errors whether the middle group is commutative
+      - count the central extensions of a finite abelian group by a finite abelian group
+      - write down a table of errors with given commutators
+      - say where the sum of extensions uses that the kernel is commutative
+    needs:
+      extensions-modules/what-pair-extensions-add-up: The sum of extensions of modules.
+      extensions-modules/what-new-element-may-obey: There are as many classes as maps, for finite groups.
+      cocycle/what-group-law-cohomology-add: The sum of extensions of groups.
+      cocycle/which-errors-build-group: Tables of errors and the groups that they build.
+      cocycle/which-groups-cover-given-group: The commutators of lifts in a central extension, and the eight extensions of the four-group by a group of two elements.
+      fg-abelian/why-every-finite-abelian-group: A finite abelian group is a sum of cyclic groups.
+    atoms: [mod.glue.among-groups, grp.extensions.commutator-pairing, grp.extensions.central-extensions-of-c2-by-v4]
+    shows:
+      proofs: [mod.glue.among-groups.proof]
+      examples: [mod.glue.eg-eight]
+      compares: [grp.cohomology.baer-sum.comparison]
+    leaves:
+      grp.extensions.split-iff-class-zero: An extension of groups splits exactly if its class is $0$. One line beside the same sentence for modules.
+      grp.cohomology.baer-sum: The sum for groups. Its three steps are recalled in the comparison.
+    leads:
+      cocycle/when-kernel-not-abelian: If the kernel is not commutative, errors cannot be averaged. For coprime orders there is still a complement.
+    note: >-
+      The commutators are added too, and in a group with two elements $1+1=0$. In the reading on the sum for groups the same two groups gave the quaternion group. There the subgroup was cyclic with four elements, and the quotient acted on it. Say this at once, or the reader will find a contradiction. The wrong turn is that an extension with a symmetric table of errors is the zero. The extension $\mathbb Z/4$ of $\mathbb Z/2$ by $\mathbb Z/2$ has a symmetric table and does not split. The proof that teaches most is Step 3 of mod.glue.among-groups.proof. One would like to take half of the alternating map, but one may not divide by $2$ if $A$ has two elements. Instead one puts the summands in an order and keeps the part below the diagonal. Recall that the commutator of two lifts depends only on the elements below them and is bilinear, and prove it in a margin. Then read the table of the eight classes again, as four commutative ones and two alternating maps. The comparison of the two sums comes last. It says in which step a commutative kernel is needed. The picture shows the eight classes as the corners of a cube, with the four commutative ones on one face. Adding the class of the quaternion group exchanges this face with the opposite one. Close with x.mod.glue.groups.

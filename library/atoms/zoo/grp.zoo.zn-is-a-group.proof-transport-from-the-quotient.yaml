@@ -15,7 +15,7 @@ body: |-
 
   $$\rho(r_n(a + b)) = (a + b) + n\mathbb{Z} = \rho(a) + \rho(b).$$
 
-  So the operation $a + b := r_n(a + b)$ is exactly the operation obtained by carrying the group structure of $\mathbb{Z}/n\mathbb{Z}$ back along the bijection $\rho$: the "sum" of $a$ and $b$ is $\rho^{-1}(\rho(a) + \rho(b))$. A set with an operation that a bijection carries onto a group is itself a group, with identity, inverses and associativity carried back along the bijection; commutativity is carried back in the same way, and $\mathbb{Z}/n\mathbb{Z}$ is abelian because $(a + b) + n\mathbb{Z} = (b + a) + n\mathbb{Z}$, a quotient of the abelian group $\mathbb{Z}$. So $\mathbb{Z}/n$ is an abelian group and $\rho$ is an isomorphism. Its identity is $\rho^{-1}(n\mathbb{Z}) = 0$; the inverse of $k$ is $\rho^{-1}(-k + n\mathbb{Z})$, which is $0$ for $k = 0$ and $n - k$ for $1 \le k \le n - 1$, since $-k$ and $n - k$ differ by $n$. Composing the quotient map $\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ with $\rho^{-1}$ gives $\pi$, a surjective homomorphism with kernel $n\mathbb{Z}$, which is part 2; part 3 follows from part 2 as in Step 5 of the transport proof. $\blacksquare$
+  So the operation $a + b := r_n(a + b)$ is exactly the operation obtained by carrying the group structure of $\mathbb{Z}/n\mathbb{Z}$ back along the bijection $\rho$: the "sum" of $a$ and $b$ is $\rho^{-1}(\rho(a) + \rho(b))$. A set with an operation that a bijection carries onto a group is itself a group, with identity, inverses and associativity carried back along the bijection; commutativity is carried back in the same way, and $\mathbb{Z}/n\mathbb{Z}$ is abelian because $(a + b) + n\mathbb{Z} = (b + a) + n\mathbb{Z}$, a quotient of the abelian group $\mathbb{Z}$. So $\mathbb{Z}/n$ is an abelian group and $\rho$ is an isomorphism. Its identity is $\rho^{-1}(n\mathbb{Z}) = 0$; the inverse of $k$ is $\rho^{-1}(-k + n\mathbb{Z})$, which is $0$ for $k = 0$ and $n - k$ for $1 \le k \le n - 1$, since $-k$ and $n - k$ differ by $n$. Composing the quotient map $\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ with $\rho^{-1}$ gives $\pi$, a surjective homomorphism with kernel $n\mathbb{Z}$, which is part 2; part 3 follows from part 2 as in Step 5 of [[grp.zoo.zn-is-a-group.proof-reduce-from-the-integers]]. $\blacksquare$
 source:
   path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
   first: 243
@@ -30,6 +30,7 @@ scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group
+- grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 annotations:
   uses_note:
   - '[[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]], division with remainder.'
@@ -39,3 +40,9 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Transports the operation and identities along the identification with additive cosets.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers1/ResidueGroup.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers1.ResidueGroup.transport
+  scope: All three numbered parts on explicit integer representatives by transporting the quotient via the coset
+    bijection, including inverse formulas, signed multiples, kernel and order for n = 1 too. Excludes the incorrect
+    non-closure aside.

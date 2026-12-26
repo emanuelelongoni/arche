@@ -51,12 +51,16 @@ requires:
   reason: Extend a bijection of generating sets and its inverse to mutually inverse homomorphisms.
 - atom: grp.free.homs-from-a-free-group
   capability: apply
-  reason: Get a bijection between homomorphisms into the group of order two and assignments of the free
-    generators.
+  reason: Get a bijection between homomorphisms into the group of order two and assignments of the free generators.
 - atom: grp.free.cardinality-of-free-group
   capability: apply
   reason: Distinguish infinite ranks by the cardinalities of the underlying free groups.
 - atom: grp.free.free-group-unique
   capability: apply
-  reason: Compare any two free bases by their isomorphic free groups and interpret the image of the symbol
-    set as a basis.
+  reason: Compare any two free bases by their isomorphic free groups and interpret the image of the symbol set as
+    a basis.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeRank1/Rank.lean
+  declaration: Arche.Lessons.Astra.FreeRank1.Rank.certificate
+  scope: Full equivalence including arbitrary infinite sets, image bases, rank independence and rank values. Counts
+    maps to C2 for finite ranks and uses word cardinality for infinite ranks.

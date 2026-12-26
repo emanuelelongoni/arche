@@ -2,7 +2,7 @@
 # Make Lean and the pinned Mathlib ready on a fresh Linux machine, for example a Claude Code cloud session.
 #
 #   bash tools/cloud_lean.sh            inside a checkout: installs what is missing, then links the packages
-#   curl -sSfL <raw URL of this file> | bash -s -- <branch>     as an environment's setup script, before a checkout exists
+#   (cd arche && bash tools/cloud_lean.sh) || true              as an environment's setup script, which runs beside the checkout
 #
 # The packages live in $ARCHE_LEAN (default /opt/arche-lean), so a cached environment keeps them.
 # Hosts needed: github.com and its download hosts, and cache.mathlib.org.

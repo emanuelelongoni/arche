@@ -1,0 +1,55 @@
+"""tools/check.py: which Lean modules a change concerns."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import check  # noqa: E402
+
+
+def library(root, **files):
+    for path, text in files.items():
+        file = root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(text, encoding="utf-8")
+    return root
+
+
+def example(tmp_path):
+    return library(tmp_path, **{
+        "lean/Arche.lean": "import Arche.Lessons\n",
+        "lean/Arche/Lessons.lean": "/- All of them. -/\nimport Arche.Lessons.A\nimport Arche.Lessons.B -- two\n",
+        "lean/Arche/Lessons/A.lean": "module\n\npublic import Mathlib\n\ntheorem Arche.a : True := trivial\n",
+        "lean/Arche/Lessons/B.lean": "import Arche.Lessons.A\n\ntheorem Arche.b : True := trivial\n",
+        "lean/Arche/Lessons/C.lean": "import Mathlib\n\ntheorem Arche.c : True := trivial\n",
+        "library/atoms/x/x.a.yaml": "lean:\n  path: lean/Arche/Lessons/A.lean\n  declaration: Arche.a\n",
+        "library/atoms/x/x.b.yaml": "lean:\n  declaration: Arche.b\n  path: lean/Arche/Lessons/B.lean\n",
+        "library/drills/x.yaml": "- lean:\n    path: 'lean/Arche/Lessons/C.lean'\n    declaration: 'Arche.c'\n",
+    })
+
+
+def test_a_module_brings_those_that_import_it_but_not_the_lists(tmp_path):
+    assert check.lean_scope({"lean/Arche/Lessons/A.lean"}, example(tmp_path)) == (
+        ["Arche.Lessons.A", "Arche.Lessons.B"], ["Arche.a", "Arche.b"], [])
+
+
+def test_a_changed_atom_or_drill_brings_the_module_that_it_names(tmp_path):
+    root = example(tmp_path)
+    assert check.lean_scope({"library/atoms/x/x.b.yaml"}, root)[:2] == (["Arche.Lessons.B"], ["Arche.b"])
+    assert check.lean_scope({"library/drills/x.yaml"}, root)[:2] == (["Arche.Lessons.C"], ["Arche.c"])
+
+
+def test_a_list_or_a_text_brings_nothing(tmp_path):
+    assert check.lean_scope({"lean/Arche/Lessons.lean", "docs/x.md"}, example(tmp_path)) == ([], [], [])
+
+
+def test_an_import_of_a_deleted_module_is_reported(tmp_path):
+    root = example(tmp_path)
+    (root / "lean/Arche/Lessons/A.lean").unlink()
+    broken = check.lean_scope({"lean/Arche/Lessons/A.lean"}, root)[2]
+    assert len(broken) == 2 and all("Arche.Lessons.A, which does not exist" in line for line in broken)
+
+
+def test_an_atom_that_names_a_missing_module_keeps_it_so_that_the_build_fails(tmp_path):
+    root = library(example(tmp_path), **{
+        "library/atoms/x/x.d.yaml": "lean:\n  path: lean/Arche/Lessons/D.lean\n  declaration: Arche.d\n"})
+    assert check.lean_scope({"library/atoms/x/x.d.yaml"}, root)[0] == ["Arche.Lessons.D"]

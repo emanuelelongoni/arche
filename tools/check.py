@@ -1,0 +1,228 @@
+"""Run the checks that a change needs, in the session that made it. GitHub runs none of them on a pull request.
+
+    python3 tools/check.py                       # everything this branch needs, compared with origin/main
+    python3 tools/check.py --base origin/claude/inquiry-uniform-fibres
+    python3 tools/check.py --record              # ...and note the result on the pushed commit, for its pull request
+    python3 tools/check.py --only lean           # one part: content, tests, lean or web
+    python3 tools/check.py --full                # all Python tests and all of Lean (hours without an earlier build)
+
+What each part does:
+
+- content: the validators and linters on the whole library, some 30 seconds together.
+- tests: the Python tests that the change can affect (tools/affected_tests.py).
+- lean: builds each changed module, every module that imports one, and each module that a changed atom,
+  page or drill names; then asks Lean for every declaration that the library names in them. Other modules
+  cannot have changed. A new toolchain or package version builds everything.
+- web: only for a change in web/: types, tests, the build, and every page of the built site.
+
+What it does not see: two modules, both sound, that give the same name to different things. Only a build of
+all of Lean finds that; GitHub makes one twice a week (.github/workflows/validate.yml).
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from affected_tests import changed_paths  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO = "emanuelelongoni/arche"
+PARTS = ("content", "tests", "lean", "web")
+PINS = {"lean/lakefile.toml", "lean/lake-manifest.json", "lean/lean-toolchain"}
+IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(Arche(?:\.\w+)*)[ \t]*$", re.M)
+PATH = r"path: ['\"]?(lean/\S+?\.lean)['\"]?"
+NAME = r"declaration: ['\"]?([^\s'\"]+)['\"]?"
+NAMED = re.compile(rf"^\s*(?:- )?(?:{PATH}\s*\n\s*{NAME}|{NAME}\s*\n\s*{PATH})\s*$", re.M)
+
+
+# ---- which Lean modules a change concerns ----
+
+def module(path):
+    return path[len("lean/"):-len(".lean")].replace("/", ".")
+
+
+def only_imports(text):
+    """A file that only gathers others: rebuilding it would build them all."""
+    text = re.sub(r"/-.*?-/|--[^\n]*", "", text, flags=re.S)
+    return not re.sub(r"^\s*(?:(?:public |meta )*import .*|module)\s*$", "", text, flags=re.M).strip()
+
+
+def lean_scope(changed, root=ROOT):
+    """(modules to build, declarations to ask for, imports of ours that lead nowhere)."""
+    texts = {path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
+             for path in [root / "lean/Arche.lean", *sorted((root / "lean/Arche").rglob("*.lean"))] if path.exists()}
+    names = {module(path) for path in texts}
+    importers, gathers, broken = defaultdict(set), set(), []
+    for path, text in texts.items():
+        if only_imports(text):
+            gathers.add(module(path))
+        for other in IMPORT.findall(text):
+            importers[other].add(module(path))
+            if other not in names:
+                broken.append(f"{path} imports {other}, which does not exist")
+    named = defaultdict(set)
+    chosen = {module(path) for path in changed if path in texts}
+    for path in (root / "library").rglob("*.yaml"):
+        relative = path.relative_to(root).as_posix()
+        for before, after, first, last in NAMED.findall(path.read_text(encoding="utf-8")):
+            file, declaration = before or last, after or first
+            named[module(file)].add(declaration)
+            if relative in changed:
+                chosen.add(module(file))
+    # A module that was deleted concerns those that still import it: `broken` names them.
+    pending = [name for name in chosen if name not in gathers]
+    build = set(pending)
+    while pending:
+        for name in importers[pending.pop()] - build - gathers:
+            build.add(name)
+            pending.append(name)
+    return sorted(build), sorted(set().union(*(named[name] for name in build))) if build else [], broken
+
+
+# ---- running ----
+
+def run(command, cwd=ROOT, **options):
+    """(passed, output, seconds)"""
+    start = time.time()
+    done = subprocess.run(command, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **options)
+    return done.returncode == 0, done.stdout, time.time() - start
+
+
+class Report:
+    def __init__(self):
+        self.failed, self.passed = [], []
+
+    def add(self, name, result):
+        good, output, seconds = result
+        print(f"{'ok  ' if good else 'FAIL'} {name} ({seconds:.0f} s)", flush=True)
+        if not good:
+            print("\n".join("     " + line for line in output.strip().splitlines()[-60:]), flush=True)
+        (self.passed if good else self.failed).append(name)
+        return good
+
+
+def content(report, fork, full):
+    py = lambda *words: [sys.executable, *words]  # noqa: E731
+    jobs = {
+        "atoms": py("tools/validate_atoms.py"),
+        "drills": py("tools/drills.py"),
+        "pages": py("tools/pages.py"),
+        "levels": py("tools/levels.py"),
+        "frozen graph": py("tools/validate.py"),
+        "anchor file": py("tools/gen_anchor_check.py", "--check"),
+        "book indexes": py("tools/book_index.py", "--check"),
+        "conflict markers and home paths": py("tools/check_tree.py", "--base", fork),
+        "edits against earlier versions": py("tools/lint_atom_edits.py", "--base", fork),
+    }
+    with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+        for name, result in zip(jobs, pool.map(run, jobs.values())):
+            report.add(name, result)
+
+
+def tests(report, fork, full):
+    if full:
+        command = [sys.executable, "tools/affected_tests.py", "--run", "tests/conftest.py"]
+    else:
+        command = [sys.executable, "tools/affected_tests.py", "--run", "--base", fork]
+    report.add("Python tests", run(command))
+
+
+def lean(report, fork, full):
+    changed = set(changed_paths(fork))
+    full = full or bool(changed & PINS)
+    modules, declarations, broken = lean_scope(changed)
+    report.add("Lean imports", (not broken, "\n".join(broken), 0))
+    if not full and not modules:
+        print("     no Lean module is concerned")
+        return
+    if not (ROOT / "lean/.lake/packages/mathlib").exists():
+        report.add("Lean", (False, "Lean is not ready here: run `bash tools/cloud_lean.sh` first.", 0))
+        return
+    environment = dict(os.environ, PATH=f"{Path.home()}/.elan/bin:{os.environ['PATH']}")
+    if full:
+        modules = ["Arche"]
+        declarations = run([sys.executable, "tools/validate_atoms.py", "--lean-checks"])[1]
+    else:
+        declarations = "".join(f"import {name}\n" for name in modules) + "".join(
+            f"#check {name}\n" for name in declarations)
+    print(f"     building {'all of Lean' if full else f'{len(modules)} modules'}", flush=True)
+    if not report.add("Lean build", run(["lake", "build", *modules], ROOT / "lean", env=environment)):
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        file = Path(folder) / "declarations.lean"
+        file.write_text(declarations, encoding="utf-8")
+        report.add("Lean declarations that the library names",
+                   run(["lake", "env", "lean", str(file)], ROOT / "lean", env=environment))
+
+
+def web(report, fork, full):
+    if not full and not any(path.startswith("web/") for path in changed_paths(fork)):
+        print("     nothing in web/ has changed")
+        return
+    folder = ROOT / "web"
+    if not (folder / "node_modules").exists() and not report.add("npm ci", run(["npm", "ci"], folder)):
+        return
+    for step in ("check:types", "check:inquiries", "test:unit", "build", "test:browser"):
+        if not report.add(f"web {step}", run(["npm", "run", step], folder)) and step == "build":
+            return
+    server = subprocess.Popen(["npx", "next", "start", "-p", "3100"], cwd=folder, start_new_session=True,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        wait = "until curl -sf -o /dev/null http://localhost:3100/desk; do sleep 1; done"
+        report.add("web pages", run(["bash", "-c", f"timeout 60 sh -c '{wait}' && "
+                                     "npm run check:pages -- http://localhost:3100"], folder))
+    finally:
+        os.killpg(server.pid, 15)
+
+
+def git(*words):
+    return subprocess.run(["git", *words], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def record(report, parts, base, full):
+    """A mark on the commit, which GitHub shows on its pull request. It costs no minutes."""
+    if git("status", "--porcelain"):
+        raise SystemExit("Not recorded: there are changes that are not committed.")
+    words = f"failed: {', '.join(report.failed)}" if report.failed else f"{', '.join(parts)}: passed"
+    body = {"state": "failure" if report.failed else "success", "context": "checks in the session",
+            "description": f"{words}{' (everything)' if full else f' (against {base})'}"[:140]}
+    done = subprocess.run(["gh", "api", f"repos/{REPO}/statuses/{git('rev-parse', 'HEAD')}", "--input", "-"],
+                          input=json.dumps(body), capture_output=True, text=True)
+    if done.returncode:
+        raise SystemExit(f"Not recorded. Push the commit first. {done.stderr.strip()}")
+    print(f"recorded on {git('rev-parse', '--short', 'HEAD')}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--base", default="origin/main", help="the branch that the change goes into")
+    parser.add_argument("--only", action="append", choices=PARTS, help="run this part only; may be given twice")
+    parser.add_argument("--full", action="store_true", help="all Python tests, all of Lean and the site")
+    parser.add_argument("--record", action="store_true", help="note the result on the pushed commit")
+    args = parser.parse_args()
+    parts = [part for part in PARTS if part in (args.only or PARTS)]
+    try:
+        fork = git("merge-base", args.base, "HEAD")
+    except subprocess.CalledProcessError as error:
+        parser.error(error.stderr.strip())
+    report = Report()
+    for part in parts:
+        print(f"-- {part}", flush=True)
+        globals()[part](report, fork, args.full)
+    print(f"\n{len(report.passed)} passed, {len(report.failed)} failed"
+          + (f": {', '.join(report.failed)}" if report.failed else ""))
+    if args.record:
+        record(report, parts, args.base, args.full)
+    raise SystemExit(1 if report.failed else 0)
+
+
+if __name__ == "__main__":
+    main()

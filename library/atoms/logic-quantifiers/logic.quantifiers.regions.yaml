@@ -1,0 +1,24 @@
+id: logic.quantifiers.regions
+kind: statement
+cluster: logic-quantifiers
+status: draft
+title: Two regions decide
+gist: Being conservative is the same as depending on two of the four regions only.
+body: |-
+  Let $E$ be a set and $Q$ a relation between two subsets of $E$. The following are equivalent.
+
+  (a) $Q$ is conservative.
+
+  (b) If $A,B,B'\subseteq E$ and $A\cap B=A\cap B'$, then $Q(A,B)$ and $Q(A,B')$ have the same value.
+
+  (c) There is a map $R$ that gives each pair of disjoint subsets of $E$ one of the values true and false, so that for all $A,B\subseteq E$ the value of $Q(A,B)$ is the value of $R(A\setminus B,A\cap B)$.
+
+  If they hold, there is only one such $R$. Conversely, for each map $R$ of this kind, (c) defines a conservative relation $Q$.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.conservative
+  capability: apply
+  reason: The first of the three conditions is defined there.

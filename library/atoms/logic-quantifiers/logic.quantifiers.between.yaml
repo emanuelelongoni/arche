@@ -1,0 +1,30 @@
+id: logic.quantifiers.between
+kind: definition
+cluster: logic-quantifiers
+status: draft
+title: Relations between two sets
+gist: A word such as "every" can be read as a question about two sets, which is answered by yes or no.
+body: |-
+  Let $E$ be a set. A *quantifier on* $E$, more exactly a relation between two subsets of $E$, is a map $Q$ that gives each pair $(A,B)$ of subsets of $E$ one of the values true and false. One writes $Q(A,B)$ for "the value of $Q$ at $(A,B)$ is true".
+
+  The two sets cut $E$ into four regions, some of which may be empty: $A\setminus B$, $A\cap B$, $B\setminus A$, and the rest $E\setminus(A\cup B)$.
+
+  *Examples.*
+
+  - $\mathrm{every}(A,B)$ if $A\subseteq B$.
+  - $\mathrm{some}(A,B)$ if $A\cap B\neq\varnothing$.
+  - $\mathrm{no}(A,B)$ if $A\cap B=\varnothing$.
+  - $\mathrm{most}(A,B)$ if $|A\cap B|>|A\setminus B|$, for finite $E$.
+  - $\mathrm{only}(A,B)$ if $B\subseteq A$.
+
+  The *reverse* of $Q$ is the relation $Q^{\leftarrow}$ with $Q^{\leftarrow}(A,B)$ if $Q(B,A)$. So "only" is the reverse of "every". The relation $Q$ is *symmetric* if it is equal to its reverse, as "some" and "no" are.
+
+  With this reading, $\mathrm{every}(\varnothing,B)$ is true for every $B$.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: set.maps.pairs
+  capability: read
+  reason: A relation between two sets is a map on pairs of subsets.

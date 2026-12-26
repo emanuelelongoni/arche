@@ -1,0 +1,36 @@
+id: logic.quantifiers.regions.proof
+kind: proof
+cluster: logic-quantifiers
+status: draft
+title: Forget what lies outside
+gist: The pair of the two regions inside the first set carries the same information as the first set and the common part.
+body: |-
+  *Step 1.* (a) implies (b). Let $A\cap B=A\cap B'$. By (a), $Q(A,B)$ has the value of $Q(A,A\cap B)=Q(A,A\cap B')$, and this is the value of $Q(A,B')$.
+
+  *Step 2.* (b) implies (c). For disjoint $U,V\subseteq E$ let $R(U,V)$ be the value of $Q(U\cup V,V)$. Take $A,B\subseteq E$ and put $U=A\setminus B$ and $V=A\cap B$. These are disjoint, with $U\cup V=A$. So $R(A\setminus B,A\cap B)$ is the value of $Q(A,A\cap B)$. Since $A\cap(A\cap B)=A\cap B$, this is by (b) the value of $Q(A,B)$.
+
+  *Step 3.* Every $R$ as in (c) defines a conservative relation. Replacing $B$ by $A\cap B$ changes neither of the two regions, since $A\setminus(A\cap B)=A\setminus B$ and $A\cap(A\cap B)=A\cap B$. So $Q(A,B)$ and $Q(A,A\cap B)$ have the same value. In particular (c) implies (a).
+
+  *Step 4.* There is only one such $R$. Let $U$ and $V$ be disjoint. For $A=U\cup V$ and $B=V$ one has $A\setminus B=U$ and $A\cap B=V$. So $R(U,V)$ must be the value of $Q(U\cup V,V)$. $\blacksquare$
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+proves: logic.quantifiers.regions
+requires:
+- atom: logic.quantifiers.conservative
+  capability: apply
+  reason: Replace the second set by its part in the first.
+steps:
+- id: s1
+  title: The common part decides
+  output: (a) implies (b).
+- id: s2
+  title: Read off the two regions
+  output: (b) implies (c).
+- id: s3
+  title: The regions do not change
+  output: Every $R$ as in (c) defines a conservative relation.
+- id: s4
+  title: No choice for R
+  output: There is only one such $R$.

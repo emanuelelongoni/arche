@@ -1,0 +1,42 @@
+id: logic.quantifiers.counted.proof
+kind: proof
+cluster: logic-quantifiers
+status: draft
+title: Give each element a place
+gist: A pair of subsets is a choice of a region for every element, and a relation is a choice of yes or no for every pair.
+body: |-
+  *Step 1.* There are $4^n$ pairs of subsets of $E$. To give a pair $(A,B)$ is to say of each element whether it lies in $A\setminus B$, $A\cap B$, $B\setminus A$ or outside both. These are four possibilities for each of $n$ elements, chosen independently.
+
+  *Step 2.* There are $3^n$ pairs $(U,V)$ of disjoint subsets of $E$. Here each element lies in $U$, in $V$ or in neither, and these are three possibilities.
+
+  *Step 3.* A finite set with $k$ elements has $2^k$ maps to $\{\text{true},\text{false}\}$. A relation between two subsets of $E$ is such a map on the set of all pairs, which has $4^n$ elements by Step 1. This gives $2^{4^n}$.
+
+  *Step 4.* There are $2^{3^n}$ conservative relations. By [[logic.quantifiers.regions]] each conservative relation belongs to exactly one map $R$ on the pairs of disjoint subsets, and each such map gives a conservative relation. Different relations have different maps, since $R$ determines $Q$. By Steps 2 and 3 there are $2^{3^n}$ maps $R$. $\blacksquare$
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+proves: logic.quantifiers.counted
+requires:
+- atom: logic.quantifiers.regions
+  capability: apply
+  reason: Conservative relations are the same as maps on the pairs of disjoint subsets.
+- atom: set.maps.subsets-as-maps
+  capability: recognise
+  reason: A choice of yes or no for each element, here for each pair.
+steps:
+- id: s1
+  title: Four places
+  output: There are $4^n$ pairs of subsets of $E$.
+- id: s2
+  title: Three places
+  output: There are $3^n$ pairs $(U,V)$ of disjoint subsets of $E$.
+- id: s3
+  title: Yes or no for each
+  output: A finite set with $k$ elements has $2^k$ maps to $\{\text{true},\text{false}\}$.
+- id: s4
+  title: One map for each
+  output: There are $2^{3^n}$ conservative relations.
+  after:
+  - s2
+  - s3

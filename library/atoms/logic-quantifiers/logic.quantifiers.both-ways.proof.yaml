@@ -1,0 +1,36 @@
+id: logic.quantifiers.both-ways.proof
+kind: proof
+cluster: logic-quantifiers
+status: draft
+title: Cut on one side, then on the other
+gist: The condition for the relation cuts the second set down to the common part, and the condition for the reverse cuts the first.
+body: |-
+  *Step 1.* (a) implies (c). Let $A,B\subseteq E$. Since $Q$ is conservative, $Q(A,B)$ has the value of $Q(A,A\cap B)$. That the reverse is conservative says that $Q(X,Y)$ always has the value of $Q(X\cap Y,Y)$. For $X=A$ and $Y=A\cap B$ this gives the value of $Q(A\cap B,A\cap B)$. This depends only on $A\cap B$.
+
+  *Step 2.* (c) implies (b). Since $A\cap B=B\cap A$, the values of $Q(A,B)$ and $Q(B,A)$ are the same.
+
+  *Step 3.* (b) implies (a). If $Q$ is symmetric, its reverse is $Q$ itself, and $Q$ is conservative.
+
+  *Step 4.* "Every" on $E\neq\varnothing$ is not symmetric. Indeed $\varnothing\subseteq E$, and $E\subseteq\varnothing$ is false. $\blacksquare$
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+proves: logic.quantifiers.both-ways
+requires:
+- atom: logic.quantifiers.conservative
+  capability: apply
+  reason: It is used for the relation and for its reverse.
+steps:
+- id: s1
+  title: Cut twice
+  output: (a) implies (c).
+- id: s2
+  title: The common part has no order
+  output: (c) implies (b).
+- id: s3
+  title: The same relation
+  output: (b) implies (a).
+- id: s4
+  title: The example
+  output: '"Every" on $E\neq\varnothing$ is not symmetric.'

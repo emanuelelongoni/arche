@@ -118,13 +118,25 @@ const TABLES = [[[4, -2], [-1, 3], [3, 4], [2, 1]], [[-2, 4], [1, 0], [4, 1], [3
 /** What a mixture of the rows is good for; `s` is the share of the first. */
 export const sure = (table, s) => Math.min(...table.map((c) => s * c[0] + (1 - s) * c[1]));
 /** What the best one is good for, from the corners at which the smallest line changes. */
-export const value = (table) => {
+export const value = (table) => sure(table, fairest(table));
+const fairest = (table) => {
   const at = [0, 1];
   for (const a of table) for (const b of table) {
     const d = a[0] - a[1] - b[0] + b[1];
     if (d) at.push(clamp((b[1] - a[1]) / d));
   }
-  return Math.max(...at.map((s) => sure(table, s)));
+  return at.reduce((m, s) => (sure(table, s) > sure(table, m) ? s : m));
+};
+
+/** My best mixture: the point of the shape whose larger coordinate is smallest. It is a corner, or lies on the diagonal. */
+export const holding = (shape) => {
+  const at = [...shape];
+  shape.forEach((a, i) => {
+    const b = shape[(i + 1) % shape.length];
+    const [u, v] = [a[0] - a[1], b[0] - b[1]];
+    if (u * v < 0) at.push([0, 1].map((c) => a[c] + ((b[c] - a[c]) * u) / (u - v)));
+  });
+  return at.reduce((m, q) => (Math.max(...q) < Math.max(...m) ? q : m));
 };
 
 export default {
@@ -136,7 +148,7 @@ export default {
       flow: THREADS.map(() => 0), side: new Set(["A"]), sent: null,
       slope: null, heights: { A: 9, B: 0, C: 8, D: 3, E: 5, F: 7, G: 1 },
       ...stirred(), settling: 0,
-      stand: [1.5, 5.9], end: [7, 3.4], turn: -0.35,
+      stand: [1.5, 5.9], end: [7, 3.4], turn: 0.3,
       table: 0, mine: [2.4, 2.2], share: 0.25,
       halves: false,
       low: null, high: null, station: -1, held: null, spots: [], k: 0,
@@ -300,6 +312,11 @@ const line = (g, points, colour, w, dash = []) => {
   g.stroke();
   g.setLineDash([]);
 };
+/** Rounded, for `dir` -1 downwards and for 1 upwards, so that a bound stays a bound. */
+const bound = (v, dir) => {
+  const r = Math.round(v * 1000) / 1000;
+  return show(Math.abs(r - v) < 1e-9 ? r : (dir < 0 ? Math.floor(v * 1000) : Math.ceil(v * 1000)) / 1000);
+};
 const show = (v) => (Math.abs(v - Math.round(v)) < 5e-4 ? String(Math.round(v)) : v.toFixed(3)).replace("-", "−");
 const tip = (pen, text, y = pen.b.y - pen.px * 0.3) => hint(pen.g, `best${pen.o.k}`, text, pen.b.x + pen.b.w / 2, y, 1, INK, `600 ${pen.px}px ${FACE}`);
 
@@ -317,9 +334,18 @@ const meter = (pen, low, high, from, to, lowText, highText) => {
   const thick = small ? 8 : 11;
   if (l !== null) line(g, [[b.x, y], [X(l), y]], LOW, thick);
   if (h !== null) line(g, [[X(h), y], [b.x + b.w, y]], HIGH, thick);
-  if (low !== null && high !== null && Math.abs(low - high) < 1e-3 && Math.abs(l - h) < 0.02 * (to - from)) ball(g, X(low), y, thick * 1.05, "#fff", INK, 3);
-  word(g, low === null ? `${lowText}: ?` : `${lowText}: ${show(low)}`, b.x, y - px * 0.85, px, LOW, "left", 600);
-  word(g, high === null ? `${highText}: ?` : `${highText}: ${show(high)}`, b.x + b.w, y - px * 0.85, px, HIGH, "right", 600);
+  // A number beyond the end of the scale: the bar is cut there.
+  if (h !== null && h > to) {
+    for (const d of [0.45, 0.8]) line(g, [[b.x + b.w * (1 - 0.01) - thick * d - 1, y + thick * 0.8], [b.x + b.w * (1 - 0.01) - thick * d + 5, y - thick * 0.8]], pen.paper, 2.5);
+  }
+  const met = low !== null && high !== null && Math.abs(low - high) < 1e-6;
+  const said = (v, dir) => (met && Math.abs(show(v).replace("−", "-") - v) > 1e-9 ? ` ≈ ${show(v)}` : `: ${bound(v, dir)}`);
+  if (met && Math.abs(l - h) < 0.02 * (to - from)) ball(g, X(low), y, thick * 1.05, "#fff", INK, 3);
+  const texts = [lowText + (low === null ? ": ?" : said(low, -1)), highText + (high === null ? ": ?" : said(high, 1))];
+  g.font = `600 ${px}px ${FACE}`;
+  const tight = texts.reduce((s, t) => s + g.measureText(t).width, px) > b.w;
+  word(g, texts[0], b.x, y - px * (tight ? 1.95 : 0.85), px, LOW, "left", 600);
+  word(g, texts[1], b.x + b.w, y - px * 0.85, px, HIGH, "right", 600);
 };
 
 const board = (pen) => {
@@ -468,7 +494,7 @@ const net = (pen, p) => {
       if (n !== "A" && n !== "B") o.spots.push({ x, y, r: 40, act: () => (o.side.has(n) ? o.side.delete(n) : o.side.add(n)) });
     });
     tip(pen, "Press a knot to move the border", b.y - px * 0.1);
-    meter(pen, out(o.flow, "A"), width(o.side), 0, 25, "water", "border");
+    meter(pen, out(o.flow, "A"), width(o.side), 0, 33, "water", "border");
   }
   if (k === 4) {
     const terms = THREADS.map(([a, c], e) => o.slope[e] * (o.heights[a] - o.heights[c]));
@@ -543,7 +569,7 @@ const net = (pen, p) => {
       g.fillRect(x - r, y + r - 2 * r * o.volts[n], 2 * r, 2 * r);
       g.restore();
       ball(g, x, y, r, null, HIGH, 3);
-      word(g, n === "A" || n === "B" ? n : o.volts[n].toFixed(2).slice(1), x, y + r * 0.3, r * 0.86, INK, "center", 600);
+      word(g, n === "A" || n === "B" ? n : o.volts[n].toFixed(2).replace(/^0/, ""), x, y + r * 0.3, r * 0.86, INK, "center", 600);
     }, (n, x, y) => {
       if (n !== "A" && n !== "B") o.spots.push({ x, y, r: 36, act: () => Object.assign(o, { settling: 0 }) && settleKnot(o.volts, n) });
     });
@@ -571,8 +597,8 @@ const wall = (pen) => {
     ball(g, ...X([x, y]), u * (0.07 + 0.05 * (i % 3)), ["#F7E08A", "#F4A9B8", "#7DBB5E", "#fff"][i % 4]);
   }
   g.restore();
-  // The wall touches the garden on the side of p. `turn` is the direction from the wall to p.
-  const n = [-Math.cos(o.turn), Math.sin(-o.turn) * -1];
+  // The wall touches the garden on the side of p. `turn` is the direction from p to the wall, and n the opposite one.
+  const n = [-Math.cos(o.turn), -Math.sin(o.turn)];
   const c = Math.max(...GARDEN.map((q) => dot2(q, n)));
   const far = dot2(o.stand, n) - c;
   const foot = [o.stand[0] - far * n[0], o.stand[1] - far * n[1]];
@@ -600,7 +626,7 @@ const wall = (pen) => {
     if (Math.hypot(...less(k, s)) > 0.8) o.stand = s;
   });
   tip(pen, "Drag the blue end and the red post", b.y - px * 0.1);
-  meter(pen, Math.max(0, far), Math.hypot(...less(o.end, o.stand)), 0, 9, "wall", "rope");
+  meter(pen, Math.max(0, far), Math.hypot(...less(o.end, o.stand)), 0, 9, far > 0 ? "wall" : "the wall is not between", "rope");
 };
 
 const players = (pen) => {
@@ -651,17 +677,27 @@ const players = (pen) => {
   g.restore();
   T.forEach((c) => ball(g, ...X(c), small ? 5 : 7, INK));
   ball(g, ...X([v, v]), small ? 5 : 7, LOW, "#fff", 2);
-  const hold = [v + 2.3 * dir[0], v + 2.3 * dir[1]];
+  // The grip stays inside the plot.
+  const room = Math.min(2.3, dir[0] ? (v + 2.8) / -dir[0] : 9, dir[1] ? (4.8 - v) / dir[1] : 9);
+  const hold = [v + room * dir[0], v + room * dir[1]];
   ball(g, ...X(hold), small ? 9 : 12, LOW, "#fff", 3);
   ball(g, ...X(o.mine), small ? 10 : 13, HIGH, "#fff", 3);
-  o.spots.push({ x: X(o.mine)[0], y: X(o.mine)[1], r: 36, move: (e) => (o.mine = nearest(back(e), H)) });
+  o.spots.push({ x: X(o.mine)[0], y: X(o.mine)[1], r: 36, move: (e) => {
+    const q = nearest(back(e), H);
+    const z = holding(H);
+    o.mine = Math.hypot(...less(q, z)) < 0.12 ? z : q;
+  } });
   o.spots.push({ x: X(hold)[0], y: X(hold)[1], r: 36, move: (e) => {
     const [x, y] = less(back(e), [v, v]);
     const [q, r] = [Math.max(0, y), Math.max(0, -x)];
-    if (q + r > 0.2) o.share = q / (q + r);
+    if (q + r <= 0.2) return;
+    // Whole parts in a hundred, or your best mixture if it is that near.
+    const [share, z] = [q / (q + r), fairest(T)];
+    o.share = Math.abs(share - z) < 0.012 ? z : Math.round(share * 100) / 100;
   } });
   const right = box[0] + box[2];
-  if (!small) word(g, `rows ${show(Math.round(o.share * 100))} : ${show(100 - Math.round(o.share * 100))}`, right - 6, box[1] + box[3] - 8, px * 0.9, LOW, "right", 600);
+  const part = Math.round(o.share * 1000) / 10;
+  if (!small) word(g, `rows ${Math.abs(part - o.share * 100) < 1e-9 ? "" : "≈ "}${String(part)} : ${String(Math.round((100 - part) * 10) / 10)}`, right - 6, box[1] + box[3] - 8, px * 0.9, LOW, "right", 600);
   meter(pen, v, m, -3, 5, "you get at least", "at most");
 };
 

@@ -364,11 +364,13 @@ const rubbing = (o, x, y, u) => {
   };
   o.over = on;
 };
+/** More than eight signs are wrong, and what is left lies within eight signs of a word that was never printed. The page cannot see that; we can. */
+const misled = (o) => o.wrong.length > 8 && !!o.found.word;
 const saying = ({ g, o, px }, x, y, wide) => {
   const n = o.wrong.length;
   const text = o.found.word ? letters(o.found.word) : null;
-  word(g, text ?? "…", x, y, Math.min(px * 2.5, wide / 6.2), text ? INK : PINK);
-  const told = n === 0 ? "26 signs, all as they were printed" : !text ? `${n} of 26 signs are wrong. That is too many` : `${n} of 26 signs ${n === 1 ? "is" : "are"} wrong, and the page still reads this`;
+  word(g, text ?? "…", x, y, Math.min(px * 2.5, wide / 6.2), text && n < 9 ? INK : PINK);
+  const told = n === 0 ? "26 signs, all as they were printed" : misled(o) ? `${n} of 26 signs are wrong, and this is a different word` : !text ? `${n} of 26 signs are wrong. That is too many` : `${n} of 26 signs ${n === 1 ? "is" : "are"} wrong, and the page still reads this`;
   word(g, told, x, y + px * 1.55, px * 0.92, n > 8 ? PINK : INK, "center", 400);
 };
 const placed = ({ b, small }, share) => {
@@ -758,9 +760,9 @@ const seeking = (pen) => {
   const quiet = o.found.s.every((v) => !v);
   line = row(o.found.s, line, quiet ? "The values at 1, α, …, α¹⁶ are all zero" : "The values at 1, α, …, α¹⁶ are not all zero", (v) => (v ? INK : PALE));
   const n = found?.length;
-  const told = !found ? "No word is within eight signs of this" : n ? `L is zero at ${n} ${n === 1 ? "place" : "places"}: ${n === 1 ? "this sign is" : "these signs are"} wrong` : "So no sign is wrong";
+  const told = !found ? "No word is within eight signs of this" : misled(o) ? `${o.wrong.length} are wrong, and the page is misled to these ${n}` : n ? `L is zero at ${n} ${n === 1 ? "place" : "places"}: ${n === 1 ? "this sign is" : "these signs are"} wrong` : "So no sign is wrong";
   line = row(upto(SIGNS), line + px * 1.7, told, (j) => (found?.includes(j) ? PINK : PALE));
-  word(g, o.found.word ? letters(o.found.word) ?? "…" : "…", cx, line + px * 1.9, px * 1.5, found ? INK : PINK);
+  word(g, o.found.word ? letters(o.found.word) ?? "…" : "…", cx, line + px * 1.9, px * 1.5, found && !misled(o) ? INK : PINK);
   hint(g, "zero7", "Rub here", x + w * 0.62, y - px * 0.5, 1, BLUE, `700 ${px}px ${FACE}`);
 };
 
@@ -774,5 +776,5 @@ const closing = (pen) => {
   const zero = o.found.s.every((v) => !v);
   ["2 = 0", "α⁸ + α⁴ + α³ + α² + 1 = 0"].forEach((t, i) => word(g, t, cx, line + i * px * 1.7, px * 1.25, BLUE));
   word(g, zero ? "g = 0, and then the square is 0" : "g = 0, and the square is not 0", cx, line + px * 3.4, px * 1.25, zero ? BLUE : PINK);
-  word(g, zero ? TEXT : o.found.word ? `${o.wrong.length} wrong, and still: ${letters(o.found.word)}` : "Too much is gone", cx, line + px * 5.1, px, INK, "center", 400);
+  word(g, zero && !misled(o) ? TEXT : misled(o) ? "Too much is gone, and the page is misled" : o.found.word ? `${o.wrong.length} wrong, and still: ${letters(o.found.word)}` : "Too much is gone", cx, line + px * 5.1, px, INK, "center", 400);
 };

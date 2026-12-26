@@ -192,7 +192,7 @@ export default {
     Object.assign(o, {
       net: null, c: [], moves: 0, auto: false, next: 0, pulse: null, station: -1,
       arms: [3, 5], threads: 1, begin: [-5, -3], solid: [2, 3, 5], spin: [0.5, -0.35], group: "gicosa", knot: 0,
-      lines: [...LINES], count: 4, goal: null, angle: 0.0, turning: false, last: 6, held: null, spots: [],
+      lines: [...LINES], count: 4, change: null, angle: 0.0, turning: false, last: 6, held: null, spots: [],
     });
     const lay = (net, c) => Object.assign(o, { net, near: beside(net), c, moves: 0, auto: false, pulse: null });
     const some = (net) => {
@@ -235,18 +235,9 @@ export default {
       icosa: () => (o.solid = [2, 3, 5]),
       prism: () => (o.solid = [2, 2, 6]),
       ...Object.fromEntries(Object.keys(GROUPS).map((k) => [k, () => Object.assign(o, { group: k, knot: 0 })])),
-      threelines: () => Object.assign(o, { count: 3, goal: LINES }),
-      fourlines: () => Object.assign(o, { count: 4, goal: LINES }),
-      straight: () => {
-        const l = ratio(o.lines);
-        o.goal = [0, Math.PI / 2, Math.PI / 4, Math.atan(l)].map((a, i) => {
-          // The shorter way round, for a line is the same after half a turn.
-          let d = (a - o.lines[i]) % Math.PI;
-          if (d > Math.PI / 2) d -= Math.PI;
-          if (d < -Math.PI / 2) d += Math.PI;
-          return o.lines[i] + d;
-        });
-      },
+      threelines: () => Object.assign(o, { count: 3, lines: [...LINES], change: null }),
+      fourlines: () => Object.assign(o, { count: 4, lines: [...LINES], change: null }),
+      straight: () => (o.change ??= { ...straighten(o.lines), since: performance.now() }),
       still: () => Object.assign(o, { turning: false, home: true }),
       turning: () => Object.assign(o, { turning: true, home: false }),
       r5: () => (o.last = 5),
@@ -615,29 +606,66 @@ const group = (pen) => {
 
 /** What is left of the fourth line when the first three have become y = 0, x = 0 and y = x. */
 export const ratio = ([a, b, c, d]) => (Math.sin(d - a) * Math.sin(b - c)) / (Math.sin(b - d) * Math.sin(c - a));
+const wedge = (a, b) => a[0] * b[1] - a[1] * b[0];
+/**
+ * The change of coordinates that makes the first three lines y = 0, x = 0 and y = x, as a path of invertible maps, the same for all lines.
+ * If it exchanges left and right, the plane is first turned over like a sheet of glass (`over`).
+ */
+export const straighten = (angles) => {
+  const v = angles.map((t) => [Math.cos(t), Math.sin(t)]);
+  const parts = (over) => {
+    const [a, b, c] = v.map(([x, y]) => [x, over ? -y : y]);
+    const [k, l] = [wedge(a, c), wedge(c, b)];
+    return [[k * b[1], -k * b[0]], [-l * a[1], l * a[0]]];
+  };
+  const over = wedge(...parts(false)) < 0;
+  let m = parts(over);
+  const size = Math.sqrt(wedge(...m));
+  m = m.map((r) => r.map((q) => q / size));
+  // A rotation after a positive map: both can be reached from the identity without ever losing a dimension.
+  const turn = Math.atan2(m[1][0] - m[0][1], m[0][0] + m[1][1]);
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  const p = [m[0].map((q, i) => c * q + s * m[1][i]), m[0].map((q, i) => -s * q + c * m[1][i])];
+  const at = (t) => {
+    const flat = over ? Math.cos(Math.PI * clamp(t * 2)) : 1;
+    const e = ease(over ? clamp(t * 2 - 1) : t);
+    const go = ([x, y]) => {
+      const q = p.map((r, i) => (1 - e) * [x, y][i] + e * (r[0] * x + r[1] * y));
+      const [u, w] = [Math.cos(e * turn), Math.sin(e * turn)];
+      return [u * q[0] - w * q[1], w * q[0] + u * q[1]];
+    };
+    return { flat, lines: v.map(([x, y]) => (over && t < 0.5 ? [x, y * flat] : go([x, over ? -y : y]))) };
+  };
+  return { at, over, left: ratio(angles) };
+};
 const lines = (pen) => {
   const { g, o, b, small, px } = pen;
-  if (o.goal) {
-    let far = 0;
-    o.lines = o.lines.map((a, i) => {
-      far = Math.max(far, Math.abs(o.goal[i] - a));
-      return still ? o.goal[i] : mix(a, o.goal[i], 0.09);
-    });
-    if (far < 0.002) [o.lines, o.goal] = [[...o.goal], null];
+  let seen = null;
+  if (o.change) {
+    const t = still ? 1 : (pen.now - o.change.since) / (o.change.over ? 2600 : 1500);
+    if (t < 1) seen = o.change.at(clamp(t));
+    else [o.lines, o.change] = [[0, Math.PI / 2, Math.PI / 4, Math.atan(o.change.left)], null];
   }
+  const left = o.change ? o.change.left : ratio(o.lines);
+  // While the plane is being turned over, one sees the disc from the side.
+  const flat = seen && o.change.over && seen.flat > -1 ? seen.flat : null;
   const R = Math.min(b.w / 2 - px, (b.h - px * 5) / 2);
   const [cx, cy] = [b.x + b.w / 2, b.y + R + px * 0.4];
-  ball(g, cx, cy, R, DEEP);
+  g.beginPath();
+  g.ellipse(cx, cy, R, R * Math.abs(flat ?? 1), 0, 0, 2 * Math.PI);
+  g.fillStyle = DEEP;
+  g.fill();
   const colours = [INK, INK, INK, RED];
   for (let i = 0; i < o.count; i++) {
-    const [x, y] = [Math.cos(o.lines[i]), Math.sin(o.lines[i])];
+    let [x, y] = seen ? seen.lines[i] : [Math.cos(o.lines[i]), Math.sin(o.lines[i])];
+    if (flat === null) [x, y] = [x / Math.hypot(x, y), y / Math.hypot(x, y)];
     line(g, [[cx - R * x, cy + R * y], [cx + R * x, cy - R * y]], colours[i], i === 3 ? 5 : 3.5);
     for (const s of [1, -1]) {
       const [X, Y] = [cx + s * R * x, cy - s * R * y];
       if (s === 1) ball(g, X, Y, small ? 13 : 17, colours[i]), word(g, String(i + 1), X, Y + px * 0.34, px, i === 3 ? "#fff" : DEEP, "center", 600);
       o.spots.push({ x: X, y: Y, r: 34, move: ([mx, my]) => {
+        if (o.change) return;
         const want = Math.atan2(-(my - cy) * s, (mx - cx) * s);
-        o.goal = null;
         // No two lines may fall together.
         const free = o.lines.every((l, j) => j === i || j >= o.count || Math.abs(Math.sin(l - want)) > 0.06);
         if (free) o.lines[i] = want;
@@ -645,8 +673,7 @@ const lines = (pen) => {
     }
   }
   ball(g, cx, cy, 6, GOLD);
-  const l = ratio(o.lines);
-  word(g, o.count === 3 ? "Nothing is left over." : `Left over: λ = ${signed(Math.abs(l) > 99 ? Math.round(l) : l.toFixed(3))}`, cx, b.y + b.h - px * 2, px * 1.25, GOLD, "center", 600);
+  word(g, o.count === 3 ? "Nothing is left over." : `Left over: λ = ${signed(Math.abs(left) > 99 ? Math.round(left) : left.toFixed(3))}`, cx, b.y + b.h - px * 2, px * 1.25, GOLD, "center", 600);
   tip(pen, "Drag the ends of the lines", b.y + b.h - px * 0.3);
 };
 

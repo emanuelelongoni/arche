@@ -13,14 +13,14 @@ Here are knots joined by threads, with a number on each. *Press a red number, on
 
 So you mend one place and damage the places beside it. When no number is below zero, the game is over. Does it come to an end?
 
-That depends on the net. For some nets it always ends, however the numbers are and however you play. For others it can go on for ever. The nets for which it always ends make a short list. This list has been found again in the study of solids, of matrices, of pictures made of maps, and of the closest packing of balls, by people who were not looking for it.
+That depends on the net. (Our nets have finitely many knots and hang together. No thread goes from a knot to itself, and between two knots there is at most one, unless we say otherwise. If a net falls into pieces, each piece is a game of its own.) For some nets it always ends, however the numbers are and however you play. For others it can go on for ever. The nets for which it always ends make a short list. This list has been found again in the study of solids, of matrices, of pictures made of maps, and of the closest packing of balls, by people who were not looking for it.
 
 An atlas has no first page. One opens it with a question and turns every map to it. This page puts one question to all of mathematics: *which list appears?*
 
 ## A scale
 @ How can one be sure that a game never ends?
 
-[[#scale]]In the picture each knot has a weight too, the small yellow number. The weights are chosen so that they *balance*:
+[[#scale]]In the picture each knot has a weight too, the small yellow number. The weights are chosen so that they *balance*. That means: all of them are greater than zero, and
 
 *twice the weight of a knot is the sum of the weights of its neighbours.*
 
@@ -58,7 +58,7 @@ Take only two knots, and note for each how much it has been raised so far. These
 
 [[one|One thread]] [[two|Two threads]] [[three|Three threads]]
 
-[[#walk]]*The corners of the walk all lie on one curve.* With one thread it is an ellipse. The walk cannot leave it, and has to end. With two threads between the knots, each of which demands its payment, it is a parabola, and with three it is a hyperbola. Along these one can walk for ever. *Drag the two numbers at the beginning.*
+[[#walk]]*The corners of the walk all lie on one curve.* For the two negative numbers with which the picture begins, and with one thread, it is an ellipse. The corners cannot leave it, and the walk has to end. With two threads between the knots, each of which demands its payment, it is a parabola, and with three it is a hyperbola. Along these one can walk for ever. *Drag the two numbers at the beginning.* (For some beginnings the curve is less than that. With $-1$ and $1$ and two threads it is a pair of parallel lines, and here too the walk goes on for ever.)
 
 The same is true of every net. At the beginning let the number $a_v$ stand at the knot $v$, and let $x_v$ be how much $v$ has been raised, that is, the sum of all $t$ with which it was pressed. Each raising by $t$ adds $2t$ to its number and takes $t$ from its neighbours. So the number at $v$ is now
 $$c_v=a_v+2x_v-\sum_{u\text{ beside }v}x_u .$$
@@ -98,7 +98,11 @@ If $x$ is a positive root and not the one with a single $1$ at $v$, then $x'$ is
 
 So with each move the number of positive roots with a value below zero falls by exactly $1$. When it is $0$, no knot is below zero, for the knots are among the roots. **Every way to play takes equally many moves: as many as there are positive roots whose value is below zero at the beginning.** And here the numbers of the game need not be whole.
 
-If one begins with $-1$ everywhere, every positive root is below zero. So the game counts them: $\frac{n(n+1)}2$ for a chain with $n$ knots, $n(n-1)$ for a fork with $n$, and $36$, $63$ and $120$ for the last three.
+If one begins with $-1$ everywhere, every positive root is below zero. So the game counts them, and one game is enough for each net. For the last three it takes $36$, $63$ and $120$ moves.
+
+For the two rows without end one can count without playing. In a chain
+$$\begin{aligned}2Q(x)&=x_1^2+(x_1-x_2)^2+\dots\\&\quad+(x_{n-1}-x_n)^2+x_n^2 .\end{aligned}$$
+If this is $2$, exactly two of the squares are $1$. So a positive root is $1$ on some stretch of the chain and $0$ elsewhere, and there are $\frac{n(n+1)}2$ stretches. For a fork $2,2,r$ with $n=r+2$ knots let $e_1,\dots,e_n$ be the units on $n$ axes at right angles. Write $e_1-e_2$, $e_2-e_3$ and so on to $e_{n-1}-e_n$ on the knots of a chain, and $e_{n-1}+e_n$ on the last knot, which hangs on $e_{n-2}-e_{n-1}$. Each of these arrows has the scalar product $2$ with itself, $-1$ with its neighbours and $0$ with the others. So $2Q(x)$ is the square of the length of the sum of all arrows, each taken $x_v$ times. Such sums are exactly the points with whole coordinates that add up to an even number. For it to be $2$, two coordinates are $1$ or $-1$ and the others $0$. That makes $4\cdot\frac{n(n-1)}2$ roots, and half of them, $n(n-1)$, are positive.
 
 ## The solids
 @ What have three fractions to do with the cube?
@@ -116,7 +120,7 @@ $$\frac1p+\frac1q+\frac1r=1+\frac2N .$$
 $$2-\frac2N=\sum_i\left(1-\frac1{n_i}\right) .$$
 The left side is at least $1$ and less than $2$. On the right each term is at least $\frac12$ and less than $1$. So there are two orbits or three. If there are two, $\frac1{n_1}+\frac1{n_2}=\frac2N$. No $n_i$ is larger than $N$, so both are $N$. Then every rotation leaves both poles alone, and there is one axis. If there are three, this is the formula. $\square$
 
-So each finite group of rotations stands beside a net of the list. The rotations about one axis go with the chains. The solutions $2,2,r$ belong to a flat polygon with two sides, and $N=2r$. The others are $2,3,3$ with $N=12$, for the tetrahedron, $2,3,4$ with $N=24$, for the cube, and $2,3,5$ with $N=60$, for the dodecahedron. The three numbers say how often the solid comes back to itself in one turn about the middle of an edge, about a corner and about the middle of a face. [The solids themselves](R:dev.geo.motions.solids.three-pentagons) show that these groups exist.
+So each finite group of rotations stands beside a net of the list. The rotations about one axis go with the chains. The solutions $2,2,r$ have $N=2r$. For $r\ge3$ they are the rotations of a flat polygon with $r$ corners that may also be turned over. For $r=2$ they are the half turns about three axes at right angles, and the rotation that does nothing. The others are $2,3,3$ with $N=12$, for the tetrahedron, $2,3,4$ with $N=24$, for the cube, and $2,3,5$ with $N=60$, for the dodecahedron. The three numbers say how often the solid comes back to itself in one turn about the middle of an edge, about a corner and about the middle of a face. [The solids themselves](R:dev.geo.motions.solids.three-pentagons) show that these groups exist.
 
 ## Matrices
 @ Is that a coincidence?
@@ -125,15 +129,15 @@ So each finite group of rotations stands beside a net of the list. The rotations
 
 [[gtetra|Tetrahedron]] [[gcube|Cube]] [[gicosa|Dodecahedron]]
 
-$G$ can act on other spaces besides the plane $V=\mathbb C^2$ of these matrices. {T0: Every action of $G$ on a complex space of finite dimension falls into smallest ones that cannot be split, and only finitely many different ones $W_0,W_1,\dots$ occur. The squares of their dimensions $d_0,d_1,\dots$ add up to the number of elements of $G$.} Draw a knot for each $W_i$. Combine $V$ with $W_i$ into the space $V\otimes W_i$, which has the dimension $2d_i$, and let it fall into its parts. For each $W_j$ among them draw a thread from $i$ to $j$. {T0: From $j$ to $i$ there are then equally many, and the net hangs together.} No thread goes from a knot to itself. For $-1$ is in $G$ and acts on each $W_i$ as $1$ or as $-1$, and on $V\otimes W_i$ in the other way.
+$G$ can act on other spaces besides the plane $V=\mathbb C^2$ of these matrices. We ask only for *linear* actions, by matrices. {T0: Every linear action of $G$ on a complex space of finite dimension falls into smallest ones that cannot be split. Up to a change of basis there are only finitely many of these, $W_0,W_1,\dots$ The squares of their dimensions $d_0,d_1,\dots$ add up to the number of elements of $G$.} Draw a knot for each $W_i$. Combine $V$ with $W_i$ into the space $V\otimes W_i$, which has the dimension $2d_i$, and let it fall into its parts. {T0: $W_j$ occurs among them as often as $W_i$ occurs among the parts of $V\otimes W_j$.} Draw as many threads between $i$ and $j$, each for both directions together. {T0: The net hangs together.} No thread goes from a knot to itself. For $-1$ is in $G$ and commutes with everything. So in each action the part on which it acts as $1$ and the part on which it acts as $-1$ are carried to themselves, and in a $W_i$, which cannot be split, only one of the two is there. On $V\otimes W_i$ it then acts in the other way.
 
 [[#dims]]Now count dimensions:
 $$2d_i=\sum_{j\text{ beside }i}d_j .$$
-**The net is balanced, and its weights are the dimensions.**
+**The net is balanced, and its weights are the dimensions.** (If several threads go from $i$ to $j$, then $d_j$ is counted once for each of them. So it is with the payments in the game.)
 
-*And the balanced nets are only those of the first section*, apart from two knots with two threads. For let $w$ be the weights of a balanced net that hangs together. Two knots with two threads are balanced already, with the weights $1$ and $1$, so they count as a ring of two knots here. The net contains one of those we know. Otherwise it would be on the list, and $Q$ would be positive. But $2Q(w)=\sum w_v\bigl(2w_v-\sum_{u\text{ beside }v}w_u\bigr)=0$. So let $u$ be the weights of the known net inside, and compute $\sum u_v\bigl(2w_v-\sum w\bigr)$ over its knots. It is $0$, because $w$ is balanced. If one collects it by the $w$ instead, those inside get the factor $0$, because $u$ is balanced. What is left are the threads that do not belong to the known net, each with a negative sign. So there are none, and the net is the known one.
+*And the balanced nets are only those of the first section*, apart from two knots with two threads. For let $w$ be the weights of a balanced net that hangs together. Two knots with two threads are balanced already, with the weights $1$ and $1$, so they count as a ring of two knots here. The net contains one of those we know. Otherwise it would be on the list, and $Q$ would be positive. But $2Q(w)=\sum w_v\bigl(2w_v-\sum_{u\text{ beside }v}w_u\bigr)=0$. So let $u$ be the weights of the known net inside, and compute $\sum u_v\bigl(2w_v-\sum_{t\text{ beside }v}w_t\bigr)$ over its knots. It is $0$, because $w$ is balanced. Now collect it in another way. The terms $2u_vw_v$ and the threads of the known net make $0$ together, because $u$ is balanced. What is left are the threads at its knots that do not belong to it. Such a thread from $v$ to $t$ takes off $u_vw_t$, and $u_tw_v$ besides if $t$ is a knot of the known net too. All weights are greater than zero, so there are no such threads. As the net hangs together, it is the known one.
 
-{T0: And it is always the right one. Take away a knot of weight $1$. What remains is the net whose arms are the three numbers of the poles.} So for the dodecahedron it is $2,3,6$, with the weights $1,2,3,4,5,6,4,2,3$. The sum of their squares is $120$, and that is $2\cdot60$. For the cube one gets $48$, and for the tetrahedron $24$.
+{T0: And it is always the right one. If the poles have three numbers, take away a knot of weight $1$, and what remains is the net whose arms are these three. If all $N$ rotations turn about one axis, the balanced net is a ring of $2N$ knots, and without one of them it is a chain.} So for the dodecahedron the balanced net is $2,3,6$, with the weights $1,2,3,4,5,6,4,2,3$, and without the knot of weight $1$ it is $2,3,5$. The sum of their squares is $120$, and that is $2\cdot60$. For the cube one gets $48$, and for the tetrahedron $24$.
 
 John McKay noticed this around 1980. It can be checked group by group. {T0: There is also a reason, in the geometry of the surface that one gets if one glues together the points of $\mathbb C^2$ that $G$ exchanges.}
 
@@ -144,17 +148,17 @@ John McKay noticed this around 1980. It can be checked group by group. {T0: Ther
 
 [[threelines|Three lines]] [[fourlines|Four lines]] [[straight|Straighten]]
 
-The fourth line cannot be brought to a fixed place. Its slope $\lambda$ is left over, [a number that no change of coordinates removes](R:dev.geo.infinity.cross-ratio.the-car). So there are finitely many pictures with three lines, and as many with four as there are numbers.
+The fourth line cannot be brought to a fixed place. (Where the change needs a reflection, the picture turns the plane over like a sheet of glass.) Its slope $\lambda$ is left over, [a number that no change of coordinates removes](R:dev.geo.infinity.cross-ratio.the-car). So all pictures with three different lines are the same one. With four different lines there is one for each $\lambda$ except $0$ and $1$, and so infinitely many.
 
-In general let a net be given, and on each thread an arrow, in either direction. Put a space of finite dimension at each knot and a linear map on each arrow. We call that a *picture*. Two pictures count as the same if one can turn one into the other by changing the bases. For which nets are there, for each choice of the dimensions, only finitely many pictures?
+In general let a net be given, and on each thread an arrow, in either direction. Put a space of finite dimension at each knot and a linear map on each arrow. We call that a *picture*. Two pictures count as the same if one can turn one into the other by changing the bases. For which nets are there, for each choice of the dimensions, only finitely many pictures? Over a field with finitely many elements that is always so. So we ask it of infinite fields, and of the finite ones we ask more: that for each choice of the dimensions one bound holds for all of them together.
 
-[[#gabriel]]Count over a field with $s$ elements. Let $d_v$ be the dimensions. The maps can be chosen in $s$ to the power $\sum_{\text{threads}}d_ud_v$ ways. The changes of bases are fewer than $s$ to the power $\sum d_v^2$. And $s-1$ of them, where all the bases are stretched by the same factor, change nothing. So each picture has at most $\frac1{s-1}\,s^{\sum d_v^2}$ forms, and there are at least
+[[#gabriel]]Count over a field with $s$ elements. Let $d_v$ be the dimensions, not all of them $0$. The maps can be chosen in $s$ to the power $\sum_{\text{threads}}d_ud_v$ ways. The changes of bases are fewer than $s$ to the power $\sum d_v^2$. And $s-1$ of them, where all the bases are stretched by the same factor, change nothing. So each picture has at most $\frac1{s-1}\,s^{\sum d_v^2}$ forms, and there are at least
 $$(s-1)\,s^{-Q(d)}$$
-different pictures. *If $Q(d)\le0$, this grows with $s$.* So if the number is to stay bounded for all fields, $Q(d)$ must be positive for all dimensions. Outside the list it is not: take the weights of a balanced net inside as dimensions, and $0$ elsewhere.
+different pictures. *If $Q(d)\le0$, this grows with $s$.* So if the number is to stay bounded for all finite fields, $Q(d)$ must be positive for all dimensions except zero everywhere. Outside the list it is not: take the weights of a balanced net inside as dimensions, and $0$ elsewhere.
 
-{T0: Over a field with infinitely many elements one compares dimensions instead of numbers, and finds infinitely many pictures if $Q(d)\le0$.}
+{T0: Over a field with infinitely many elements one compares dimensions instead of numbers, and finds infinitely many pictures if $Q(d)\le0$ and not all $d_v$ are $0$.}
 
-**So only nets of the list can have a finite answer.** The cross with the dimensions $2;1,1,1,1$ has $Q=4+4-8=0$, and those are the four lines. Over the fields with $s=2,3,5$ elements a machine counted $15$ pictures each time with the dimensions $2;1,1,1$, and $51$, $52$ and $54$ with $2;1,1,1,1$.
+**So only for nets of the list can the answer be finite in this sense.** The cross with the dimensions $2;1,1,1,1$ has $Q=4+4-8=0$, and those are the four lines. Over the fields with $s=2,3,5$ elements a machine counted $15$ pictures each time with the dimensions $2;1,1,1$, and $51$, $52$ and $54$ with $2;1,1,1,1$, all arrows pointing to the middle. Among these are also the pictures in which lines fall together or maps are zero. One can count them by hand. An arrow that is not zero gives a line. If at most three different lines occur, only this matters: which arrows are zero, and which of the others give the same line. For $0,1,2,3,4$ arrows that are not zero that makes $1,1,2,5,14$ ways, and with four different lines there are $s-2$ more. So there are $1+3\cdot1+3\cdot2+5=15$ pictures with three arrows, and $1+4\cdot1+6\cdot2+4\cdot5+14+(s-2)=s+49$ with four.
 
 {T0: And on the list the answer is finite. Every picture falls into building blocks, in only one way, and there is exactly one block for each positive root, with the numbers of the root as its dimensions. For $E_8$ there are $120$.} Peter Gabriel proved it in 1972. He had asked about maps, and found the list.
 
@@ -167,9 +171,9 @@ different pictures. *If $Q(d)\le0$, this grows with $s$.* So if the number is to
 
 [[still|The shadow with thirty corners]] [[turning|Let it turn]]
 
-In the plane a coin touches at most six others, and six coins fit exactly. In space a ball touches at most twelve. {T0: In eight dimensions the largest number is $240$, and this is the only way to reach it. And no packing of equal balls in eight dimensions is denser than this one.} Maryna Viazovska proved the last in 2016.
+In the plane a coin touches at most six others, and six coins fit exactly. In space a ball touches at most twelve. {T0: In eight dimensions the largest number is $240$, and the $240$ balls round one ball can lie in no other way, apart from rotations and reflections of the whole. And no packing of equal balls in eight dimensions is denser than this one.} Maryna Viazovska proved the last in 2016.
 
-{T0: And the grid can count. The number of points with $Q(x)=n$ is $240$ times the sum of the cubes of the divisors of $n$.} For $n=2$ that gives $240\cdot(1+8)=2160$.
+{T0: And the grid can count. For each whole number $n\ge1$ the number of points with $Q(x)=n$ is $240$ times the sum of the cubes of the divisors of $n$.} For $n=2$ that gives $240\cdot(1+8)=2160$.
 
 ## One knot too many
 @ What happens when the list ends?
@@ -180,7 +184,7 @@ In the plane a coin touches at most six others, and six coins fit exactly. In sp
 
 With $2,3,6$ the sum of the fractions is exactly $1$. The angles of the triangle add up to $\pi$, and that is a triangle in the ordinary plane. The mirrors repeat it without end. This is the net with the balanced weights, on which a game need not end.
 
-With $2,3,7$ the sum is less than $1$, and so the angles are too small for a plane. The triangle lives in the [plane with more than one parallel](/inquiry/hyperbolic), which is drawn here in a disc. All its triangles have the same size there.
+With $2,3,7$ the sum is less than $1$, and so the angles are too small for a plane. The triangle lives in the [plane with more than one parallel](/inquiry/hyperbolic), which is drawn here in a disc. The mirror images of our triangle all have the same size there, though towards the rim they are drawn smaller.
 
 [[#area]]On the sphere of radius $1$ the triangle has the area $\pi\left(\frac1p+\frac1q+\frac1r-1\right)$. [Half of every triangle](/treatise/halves) tells where such a rule comes from. For $2,3,5$ this is $\frac\pi{30}$, and the sphere has the area $4\pi$, so there are $120$ triangles. The whole number
 $$pqr\left(\frac1p+\frac1q+\frac1r-1\right)=qr+pr+pq-pqr$$
@@ -191,8 +195,8 @@ is $3$, $2$, $1$, $0$, $-1$ for $r=3,4,5,6,7$. So $E_8$ is the last before zero.
 
 [[#plate]]Here is the whole list. It has two rows without end, and three nets that belong to no row.
 
-For the game, the maps and the packing the reason is one and the same: $Q$ is positive. For the solids it is the sum of three fractions, which decides whether $Q$ is positive. The matrices lead back to the balanced nets of the first section. One inequality was met in five ways.
+For the game and the maps the reason is one and the same: $Q$ is positive. It is also what makes the points $x$ a grid in a space with lengths, and because $Q$ is whole, they keep their distance. (That the packing of $E_8$ is the densest is more than that, and has a proof of its own.) For the solids it is the sum of three fractions, which decides whether $Q$ is positive. The matrices lead back to the balanced nets of the first section. One inequality was met in five ways.
 
-Only one thing we have not explained: why the *same* three numbers appear at the poles of the solid and on the arms of its net. We have checked it, and that is less than to understand it. {T0: The list appears in still more places, among them the simple Lie algebras in which all roots have the same length.} Vladimir Arnold asked in 1976 for a common origin of all of them.
+What we took on trust is marked. One thing among it is a riddle more than the rest: why the *same* three numbers appear at the poles of the solid and on the arms of its net. This is what McKay noticed. The picture shows the nets and dimensions as they are known for three groups. That they balance, and that the squares add up to $2N$, one can check there. It does not show that these nets come from the groups, and it is no reason. {T0: The list appears in still more places, among them the simple Lie algebras in which all roots have the same length.} Vladimir Arnold asked in 1976 for a common origin of all of them.
 
 ::steps

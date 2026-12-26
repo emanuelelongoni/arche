@@ -28,7 +28,7 @@ What is behind it is one act, the simplest there is. One says of a thing that is
 
 Must something else become zero? No. Let $N$ be the multiples of $12$. If $s$ and $t$ are in $N$, then
 $$\begin{aligned}(a+s)+(b+t)&=(a+b)+(s+t),\\(a+s)(b+t)&=ab+(at+sb+st),\end{aligned}$$
-and both brackets are in $N$. So sums and products do not notice which of the equal numbers one takes. This needs only two things: *a sum of things from $N$ is in $N$, and so is every multiple of a thing in $N$.* Such an $N$ is called an *ideal*. In place of the whole numbers we may take any *ring*. That is a place where one can add, subtract and multiply by the usual rules, here always with $ab=ba$.
+and both brackets are in $N$. So sums and products do not notice which of the equal numbers one takes. This needs only three things: *$0$ is in $N$, a sum of things from $N$ is in $N$, and so is every multiple of a thing in $N$.* Such an $N$ is called an *ideal*. In place of the whole numbers we may take any *ring*. That is a place where one can add, subtract and multiply by the usual rules, here always with a $1$ and with $ab=ba$. A multiple of $s$ is then $rs$ with any $r$ from the ring, and $-s$ is one of them.
 
 [[#two]]And if one declares two numbers zero, $12$ and $18$? Then $18-12=6$ is zero. With $12$ and $7$ even $1$ is zero, for $1=3\cdot12-5\cdot7$, and then everything is.
 
@@ -59,7 +59,7 @@ The proof used nothing but the single declaration. So it holds for polynomials w
 
 *Proof.* Let $f(a)=0$. Then $f$ becomes zero if one says $x-a=0$, so $f=(x-a)h$, and $h$ has the degree $d-1$. If $f$ is zero at another place $b$, then $(b-a)\,h(b)=0$, and so $h(b)=0$. So $f$ has at most one zero more than $h$. Go on in this way until the degree is $0$. $\square$
 
-One has to be able to divide. If $8=0$, then $x^2-1$ is zero at $1$, $3$, $5$ and $7$.
+We only used that two things that are not zero have a product that is not zero. So the same holds for whole numbers. But without this it can fail. If $8=0$, then $x^2-1$ is zero at $1$, $3$, $5$ and $7$.
 
 ## Two at once
 @ What if the nothing has parts?
@@ -76,7 +76,7 @@ The confusion was only in the order. Sort the rows and columns by the remainder 
 
 Here $1=3\cdot5-2\cdot7$. So the number that leaves $a$ on division by $5$ and $b$ on division by $7$ is $15b-14a$.
 
-[[#curve]]The same line of algebra draws curves. *Move the four points.* If $a$ and $b$ are different numbers in a field, then $x-a$ and $x-b$ together make $1$, for $\frac{(x-b)-(x-a)}{a-b}=1$. Multiply the three lines for $1,4$, for $2,4$ and for $3,4$, and one sees that $(x-1)(x-2)(x-3)$ and $x-4$ make $1$ too. So one can take $(x-1)(x-2)(x-3)(x-4)=0$ apart step by step. A polynomial that is known up to this product is known by its values at $1,2,3,4$, and every four values occur. The pale curves are all equal to the dark one there, for they pass through the same points. Exactly one of them has a degree below four.
+[[#curve]]The same line of algebra draws curves. *Move the four points.* If $a$ and $b$ are different numbers in a field, then $x-a$ and $x-b$ together make $1$, for $\frac{(x-b)-(x-a)}{a-b}=1$. In the picture the numbers are the real ones, where $1,2,3,4$ are different. Multiply the three lines for $1,4$, for $2,4$ and for $3,4$, and one sees that $(x-1)(x-2)(x-3)$ and $x-4$ make $1$ too. So one can take $(x-1)(x-2)(x-3)(x-4)=0$ apart step by step. A polynomial that is known up to this product is known by its values at $1,2,3,4$, and every four values occur. The pale curves are all equal to the dark one there, for they pass through the same points. Exactly one of them has a degree below four.
 
 *So a polynomial of degree below $k$ is known by its values at any $k$ different places, and these may be anything.* [It is one theorem with that on remainders](R:dev.ring.interpolation.crt.three-theorems).
 
@@ -85,25 +85,27 @@ Here $1=3\cdot5-2\cdot7$. So the number that leaves $a$ on division by $5$ and $
 
 [[#order]]Begin with the polynomials with whole coefficients. Declare two things zero: a prime $p$, and $x^2+1$. What is left are the numbers $a+bi$, where $a$ and $b$ are remainders of $p$, and there are $p^2$ of them. *It does not matter which one is declared first*, for in the end the same things are zero.
 
-But one sees different things on the two ways. The picture shows the $p^2$ numbers with $0$ in the middle. Black are those that make nothing with another one that is not zero.
+But one sees different things on the two ways. The picture shows the $p^2$ numbers with $0$ in the middle. Black or blue are those that make nothing with some number that is not zero. The blue ones among them are those for which $a^2+b^2$, as the picture shows $a$ and $b$, is $p$ itself.
+
+Which are they? Multiply $z=a+bi$ by $\bar z=a-bi$, and it gives $a^2+b^2$. If this is not zero, divide $\bar z$ by it, and there is a number that makes $1$ with $z$. Then $z$ makes nothing only with $0$. If it is zero, but $z$ is not, then $z$ makes nothing with $\bar z$, which is not zero either. And $0$ makes nothing with $1$. *So we look for the $a+bi$ with $a^2+b^2=0$.*
 
 [[pfive|5]] [[pseven|7]] [[peleven|11]] [[pthirteen|13]] [[ptwentynine|29]]
 
 *First $p$, then $x^2+1$.* In the field where $p=0$, does $x^2+1$ have parts? Only if it has a zero there, a number $k$ with $k^2=-1$. Let $p$ be odd, and put the $p-1$ numbers that are not zero into groups: $a$ with $-a$, $\frac1a$ and $-\frac1a$. In general that is four different numbers. There is one group of only two in any case, $1$ and $-1$. And there is another of two, $k$ and $-k$, if $k^2=-1$ for some $k$. There cannot be more, for a polynomial of degree two has at most two zeros. So:
 
-- If $p$ leaves $1$ on division by $4$, there is such a $k$, and there are two black lines through $0$: the numbers $a+bi$ with $a=kb$ and those with $a=-kb$. (A line that leaves the picture on one side comes in again on the other.)
-- If $p$ leaves $3$, there is none. Nothing is black except $0$, and we have a field with $p^2$ numbers.
+- If $p$ leaves $1$ on division by $4$, there is such a $k$, and $a^2+b^2=(a-kb)(a+kb)$. So two lines through $0$ are marked: the numbers $a+bi$ with $a=kb$ and those with $a=-kb$. (A line that leaves the picture on one side comes in again on the other.)
+- If $p$ leaves $3$, there is none. If $b$ were not zero and $a^2+b^2=0$, then $\frac ab$ would be such a $k$. So only $0$ is marked, and we have a field with $p^2$ numbers.
 
 [[#circle]]*First $x^2+1$, then $p$.* Now we stand in the plane of the numbers $a+bi$ with whole $a$ and $b$, and ask whether $p$ has parts there. **If $p$ leaves $1$ on division by $4$, then $p=a^2+b^2=(a+bi)(a-bi)$.**
 
 *Proof.* Let $m$ be the whole part of $\sqrt p$. There are $(m+1)^2$ pairs $(u,v)$ with $0\le u,v\le m$, and that is more than $p$. So two different pairs give the same $u-kv$ where $p=0$. Let $a$ and $b$ be the differences of their first and of their second numbers. Then $a=kb$ there, and $a^2+b^2=(k^2+1)\,b^2=0$. So $a^2+b^2$ is a multiple of $p$. It is not $0$, and it is less than $2p$, because $a^2$ and $b^2$ are less than $p$. $\square$
 
-In the picture these points are blue, on the circle of radius $\sqrt p$. If $p$ leaves $3$, it is no sum of two squares. For $p=a^2+b^2$ would say $(a+bi)(a-bi)=0$, where only $0$ makes nothing. (Another way to the two squares is to [cut a rectangle](/treatise/squares).)
+In the picture these points are blue, on the circle of radius $\sqrt p$. If $p$ leaves $3$, it is no sum of two squares. For $p=a^2+b^2$ says $(a+bi)(a-bi)=0$ where $p=0$. There one of the two is zero, and so $a$ and $b$ are both multiples of $p$. But then $a^2+b^2$ is a multiple of $p^2$, and $p$ is not. (Another way to the two squares is to [cut a rectangle](/treatise/squares).)
 
 ## Every byte a number
 @ Can one divide 256 things?
 
-[[#bytes]]A sign of the square is a row of eight, each black or white, $1$ or $0$. There are $256$ such rows. If one says $256=0$, one cannot divide, for $2\cdot128=0$. But we may choose otherwise.
+[[#bytes]]A sign of the square is a row of eight, each $1$ or $0$. (On paper black is $1$ and light is $0$, but not everywhere. Number the rows and the columns from $0$. Where the two numbers add up to a multiple of $3$, black and light have been exchanged before printing, so that no large patches arise. The page first undoes this. The $26$ signs take $208$ of the $441$ places. The rest are the eyes and other marks by which a phone finds its way.) There are $256$ such rows. If one says $256=0$, one cannot divide, for $2\cdot128=0$. But we may choose otherwise.
 
 First say $2=0$. Only $0$ and $1$ are left, and that is a field. Now take the polynomials with these coefficients, and read a row of eight as one of degree below $8$. So $01001101$ is $x^6+x^3+x^2+1$. If some polynomial of degree $8$ is declared zero, these rows are exactly the remainders. So they can be added and multiplied. The picture is the table of products of the $255$ rows that are not zero.
 
@@ -118,7 +120,7 @@ If this had parts, one of them would have a degree from $1$ to $4$. There are $3
 ## Nine signs and seventeen more
 @ How does one write so that it can be spoilt?
 
-[[#signs]]The words STILL HERE take nine signs, and in the picture these are blue. The seventeen black ones say nothing new. They are chosen so that the whole obeys a law.
+[[#signs]]The words STILL HERE take nine signs, and in the picture these are blue. ($13$ bits say what kind of text it is and how long, two letters take $11$ bits together, the space being a letter too, and four zeros say that it is over. That makes $13+55+4=72=9\cdot8$.) The seventeen black ones say nothing new. They are chosen so that the whole obeys a law.
 
 *Press a sign to see it alone.*
 
@@ -134,7 +136,7 @@ Multiply these lines by any numbers and add them. So for every polynomial $P$ of
 $$c_1P(\beta_1)+\cdots+c_nP(\beta_n)=0 .$$
 Now choose $P$ as the product of all $x-\beta_j$ except one. It has a degree of at most $16$, and it is zero at all the $\beta_j$ except that one. So one term is left alone, and it is not zero. That cannot be. $\square$
 
-So if at most eight signs are wrong, only one word fits. For two words, each with at most eight signs different from what one sees, would differ from each other in at most sixteen. If nine are wrong, no word is so near, and the page sees at least that it cannot read. And if one knows *which* signs are missing, seventeen may be missing: any nine of the $26$ determine all the others.
+So if at most eight signs are wrong, only one word fits. For two words, each with at most eight signs different from what one sees, would differ from each other in at most sixteen. If exactly nine are wrong, no word is so near, for another one would differ from the right one in at most $17$. Then the page sees at least that it cannot read. If more are wrong, even that is not certain: what is left can lie near to a different word. And if one knows *which* signs are missing, seventeen may be missing: any nine of the $26$ determine all the others.
 
 Irving Reed and Gustave Solomon found such codes in 1960. {T0: They are as good as can be: whenever $q^9$ words of $26$ signs are chosen from an alphabet of $q$ signs, with $q\ge2$, some two of them differ in at most $18$.}
 
@@ -152,15 +154,17 @@ where the $\beta_j=\alpha^{i_j}$ belong to the $n$ spoilt places and the $e_j$ a
 [[#locate]]*Look for a polynomial that is zero at the spoilt places.* Take $L=x^m+l_{m-1}x^{m-1}+\cdots+l_0$ with unknown coefficients, and ask that
 $$l_0s_k+l_1s_{k+1}+\cdots+s_{k+m}=0$$
 for all $k$ with $0\le k\le16-m$.
-These are linear equations for the $l_i$. The page tries $m=1$, then $m=2$, and so on, until they can be solved.
+These are linear equations for the $l_i$. The page tries $m=1$, then $m=2$, and so on up to $m=8$. It stops at the first $m$ for which they have exactly one solution, this $L$ is zero at $m$ of the $26$ places, and the word mended there obeys the law. If there is no such $m$, it says that it cannot read.
 
-**If at most eight signs are wrong, this happens first at $m=n$, and then $L=(x-\beta_1)\cdots(x-\beta_n)$.**
+**If $n$ signs are wrong, and $n$ is from $1$ to $8$, the equations can first be solved at $m=n$, and the only solution there is $L=(x-\beta_1)\cdots(x-\beta_n)$.**
 
 *Proof.* Put in what the $s_k$ are. The equation says
 $$\sum_je_j\,L(\beta_j)\,\beta_j^k=0\qquad(0\le k\le16-m).$$
 The $L$ in the claim is zero at all $\beta_j$, so it is a solution for $m=n$. Now let $L$ be any solution with $m\le n\le8$. Then, as before, $\sum_je_jL(\beta_j)P(\beta_j)=0$ for all $P$ of degree at most $16-m$. That is at least $8$, and the product of all $x-\beta_j$ except one has the degree $n-1\le7$. So each $e_jL(\beta_j)$ is zero, and $L$ is zero at all $n$ places. So its degree is at least $n$. And if it is $n$, it is the product. $\square$
 
-Now try the $26$ places. Where $L$ is zero, the sign is wrong. The same choice of $P$, put into the $s_k$, gives each $e_j$ alone. Take the errors away, and the word is there.
+Now try the $26$ places. Where $L$ is zero, the sign is wrong. Let $P$ be the product of all $x-\beta_i$ except $x-\beta_j$. The same combination, made of the $s_k$ with the coefficients of $P$, is $e_jP(\beta_j)$. Divide it by $P(\beta_j)$, which is not zero, and there is $e_j$. Take the errors away, and the word is there.
+
+All this rests on the condition that at most eight signs are wrong. The page cannot know whether that is so, for it sees only the signs as they are. *We know more than it does*, because the picture remembers what was printed. So below the square it says when the page has been misled. It takes long rubbing to come to that.
 
 Nothing was used in all this but the zeros of polynomials, and that one may divide.
 
@@ -175,6 +179,6 @@ And however many things one declares zero, {T0: in polynomials in finitely many 
 
 [[eight|Spoil eight signs]] [[mend|Mend it]]
 
-In the square there are three declarations, one upon the other. The first is $2=0$, and there is black and white. The second is $\alpha^8+\alpha^4+\alpha^3+\alpha^2+1=0$, and eight of them are one number, by which one may divide. The third is $g=0$. It is the question that the page puts to what it sees: *is this zero?* If it is not, the page can say what has happened to it.
+In the square there are three declarations, one upon the other. The first is $2=0$, and there is black and white. The second is $\alpha^8+\alpha^4+\alpha^3+\alpha^2+1=0$, and eight of them are one number of a field, where one may divide by every number except zero. The third is $g=0$. It is the question that the page puts to what it sees: *is this zero?* If it is not, something is wrong. And if no more than eight signs are, the page can say which, and what stood there.
 
 ::inquiries

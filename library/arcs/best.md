@@ -4,14 +4,14 @@ question: How can one know that nothing is better?
 subject: Mathematics
 arc: best
 needs: >-
-  Very little is needed: to add, to read a table, and once the inequality of Cauchy and Schwarz, which bounds a sum of products by two sums of squares. In two places it is used that a continuous function on a closed and bounded set has a greatest and a smallest value.
+  Very little is needed: to add, to read a table, and once the inequality of Cauchy and Schwarz, which bounds a sum of products by two sums of squares. In two places it is used that a continuous function has a greatest and a smallest value on a closed and bounded set of the plane, or of a space of finite dimension, if the set is not empty.
 ---
 
 Lay dominoes on the board. Each covers two squares side by side, and no two may overlap. *Press a square near the edge it shares with its neighbour.*
 
 [[more|Is there room for more?]] [[bare|Clear the board]]
 
-You will get to ten or eleven. Can one lay twelve? There are $24$ squares, $12$ dark and $12$ light. If you try for an hour and fail, you know that you have failed, and nothing else.
+You will probably get to nine, ten or eleven. Can one lay twelve? There are $24$ squares, $12$ dark and $12$ light. If you try for an hour and fail, you know that you have failed, and nothing else.
 
 To show that something is possible, one does it. But how does one show that nothing better is possible? This page follows one answer through dominoes, threads, water, electric current, walls and games. *Whoever wants the best has an opponent on the other side, who wants something else. When the two meet, both are finished.*
 
@@ -45,7 +45,7 @@ On this board the eleven marks say what an hour of trying could not.
 
 The opponent gives each knot a height. They must obey one rule: *the ends of a thread of length $\ell$ differ in height by at most $\ell$.* Then on any way from $A$ to $B$ one goes down by at most its length. So the difference in height between $A$ and $B$ is never greater than the length of a way.
 
-[[#hang]]And now take the net by the knot $A$ and lift it. If the threads do not catch in one another, each knot sinks as deep as the threads allow, and that is the length of the shortest way from $A$ to it. These depths obey the rule. For if $u$ and $v$ are joined by a thread of length $\ell$, one can go to $u$ and then along the thread, so $v$ is at most $\ell$ deeper than $u$. **So the shortest way is as long as the greatest difference in height.** Climb from $B$ along threads that are taut, and you have it.
+[[#hang]]And now take the net by the knot $A$ and lift it. What will it do, if the threads do not catch in one another? Each knot sinks until a row of taut threads holds it. That is what one expects of a net, and it can be checked without one. *Let the depth of each knot be the length of the shortest way from $A$ to it.* These depths obey the rule. For if $u$ and $v$ are joined by a thread of length $\ell$, one can go to $u$ and then along the thread, so $v$ is at most $\ell$ deeper than $u$, and just so the other way round. So all knots can be at these depths at once, one below the other on a vertical line, with some of the threads slack. (The picture puts them side by side, so that one can see them.) And no knot can be deeper, for the rule holds along every way from $A$. **So the shortest way is as long as the greatest difference in height.** The last thread of a shortest way is taut, and so is the one before it. Climb from $B$ along taut threads, and you have it.
 
 [[lift|Lift the net at A]] [[lay|Lay it down]]
 
@@ -62,9 +62,9 @@ The one side looks for something short, and the other for something high. Nobody
 
 [[#full]]**The greatest flow is the smallest border.** Lester Ford and Delbert Fulkerson proved it in 1956.
 
-*Proof.* Let water flow. Begin at $A$, and go through every pipe that could carry more in the direction in which you go. (If water comes towards you, one can hold some of it back, and that counts as well.) *Can one get to $B$ like this?* Then along this way more can be sent. *If not*, draw the border round all the knots that were reached. Every pipe across it is full, outwards. So as much water flows as the border can carry. And if one begins without water, then, as the widths are whole numbers, each step sends at least $1$ more, and it ends after finitely many steps. $\square$
+*Proof.* Let water flow. Begin at $A$, and go through every pipe that could carry more in the direction in which you go. (If water comes towards you, one can hold some of it back, and that counts as well.) *Can one get to $B$ like this?* Then along this way more can be sent. *If not*, draw the border round all the knots that were reached. Every pipe across it is full, outwards. So as much water flows as the border can carry. It remains to see that one comes to an end. Begin without water, and send each time as much more as the narrowest place on the way allows. The widths are whole numbers, so all flows stay whole, and each step sends at least $1$ more. That can happen only finitely often. $\square$
 
-You have seen this proof before. Join a source to all dark squares and a drain to all light ones, with pipes of width $1$. Then dominoes are water, a walk through the dominoes is a way on which more can be sent, and the marks are the border.
+You have seen this proof before. Take pipes in which water may flow in one direction only. The proof stays the same, but to a border one counts only the pipes that lead out across it. Lay a pipe of width $1$ from a source to each dark square, and one from each light square to a drain. From each dark square lay a pipe to every light one beside it, and make it so wide that it never matters, say $100$. If the water flows in whole units, each dark square passes on at most one, and each light square takes at most one. So the units between them are dominoes. A walk that makes room for one more is a way on which more can be sent. And a narrowest border never crosses a wide pipe. It pays for the dark squares on the far side and for the light ones on the near side, and these are the marks: if a place for a domino had none, a wide pipe would cross the border there.
 
 ## One line
 @ Why can the two sides never pass each other?
@@ -77,7 +77,7 @@ The picture shows a net on a slope. Water flows through it, $F$ in all from $A$ 
 
 $$\sum_{\text{threads}}\text{flow}\cdot\text{drop}\;=\;F\cdot D .$$
 
-[[#sum]]**The sum never changes.** For collect it knot by knot. The height of a knot is counted once for each unit that flows out of it, and is taken off once for each unit that flows in. At a knot in between, this cancels. At $A$ it leaves $F$ times the height of $A$, and at $B$ it takes off $F$ times the height of $B$.
+[[#sum]]**As long as the water, $A$ and $B$ stay as they are, the sum does not change, wherever the knots in between are.** For collect it knot by knot. The height of a knot is counted once for each unit that flows out of it, and is taken off once for each unit that flows in. At a knot in between, this cancels. At $A$ it leaves $F$ times the height of $A$, and at $B$ it takes off $F$ times the height of $B$.
 
 Now read off what we had.
 
@@ -100,13 +100,13 @@ $$Q=\sum\frac{\text{flow}^2}{w} .$$
 
 [[#squeeze]]*Then $\frac1Q$ is at most $P$, whatever one has chosen.* For by the one line, and by Cauchy and Schwarz,
 $$\begin{aligned}1&=\sum\text{flow}\cdot\text{drop}\\[2pt] &=\sum\frac{\text{flow}}{\sqrt w}\cdot\sqrt w\,\text{drop}\;\le\;\sqrt{Q\,P} .\end{aligned}$$
-Press a knot, and it takes the voltage with which $P$ is smallest: the mean of its neighbours, weighted with the conductances. Press a loop, and a current runs round it that makes $Q$ as small as this loop can. *Knots push the blue number down, and loops push the red one up.*
+Press a knot, and it takes the voltage with which $P$ is smallest: the mean of its neighbours, weighted with the conductances. Press a loop, and a current runs round it that makes $Q$ as small as this loop can. (If the other voltages stay, $P$ depends on $x$, the one at the knot, as $\sum w\,(x-v)^2$ does, where $v$ runs through the neighbours. That is smallest at the weighted mean. If a current $x$ is added round a loop, $Q$ depends on it as $\sum(f\pm x)^2/w$ does, with the flows $f$ on the threads of the loop. That has a smallest value too.) *Knots push the blue number down, and loops push the red one up.*
 
 [[#meet]]**The two sides meet in the conductance of the net.** Suppose that every knot in between has the weighted mean of its neighbours. Then the currents $w\cdot\text{drop}$ lose nothing at the knots. Let $C$ be their total strength. By the one line, applied to this current and these voltages, $P=\sum w\cdot\text{drop}\cdot\text{drop}=C$. It is not $0$, for somewhere between $A$ and $B$ there is a drop. Divide the current by $C$, and it has strength $1$ and $Q=\frac P{C^2}=\frac1C$. So $\frac1Q=P=C$.
 
 And there are such voltages. They are given by as many linear equations as there are knots in between. If one puts the voltage $0$ at $A$ and at $B$, only zeros solve them: the greatest value can be a mean of its neighbours only if they all have it too, and so on up to $A$ or $B$, so it is $0$, and the same holds for the smallest. And if the equations with zeros on the right have [no other solution](R:dev.lin.systems.how-many-solutions), then as many equations as unknowns can always be solved, in one way.
 
-So even whoever stops early knows how far they may be from the truth. It lies between the two numbers.
+So even whoever stops early knows how far they may be from the truth. It lies between the two numbers. (Below the picture the red one is rounded down and the blue one up, so that this stays true of what you read.)
 
 ## A wall
 @ What is nearest?
@@ -117,30 +117,30 @@ You lay a rope from $p$ into the garden, and its length is a number from above. 
 
 [[#perp]]**The shortest rope is as long as the farthest wall.**
 
-*Proof.* There is a point $q$ of the garden that is nearest to $p$, because the garden is closed. Build the wall through $q$, at a right angle to the rope. Suppose that a point $k$ of the garden stood on this side of it. Then the segment from $q$ to $k$ would leave $q$ at an angle of less than $90^\circ$ to the rope, and at its beginning it would come nearer to $p$. But it lies in the garden, and $q$ was nearest. So the wall has the whole garden behind it, and its distance from $p$ is the length of the rope. $\square$
+*Proof.* There is a point $q$ of the garden that is nearest to $p$. For take any point of the garden. Only what is no farther from $p$ than this one matters. That is a closed and bounded set, and on it the distance has a smallest value. Build the wall through $q$, at a right angle to the rope. Suppose that a point $k$ of the garden stood on this side of it. Then the segment from $q$ to $k$ would leave $q$ at an angle of less than $90^\circ$ to the rope, and at its beginning it would come nearer to $p$. But it lies in the garden, and $q$ was nearest. So the wall has the whole garden behind it, and its distance from $p$ is the length of the rope. $\square$
 
-The same holds in space, and for coordinates of any number. If there is a subspace in place of the garden, this is [the shadow of a stick](R:dev.lin.nearest.shadow.stick-and-table). And if one has two convex sets without a common point, one of them closed and bounded and the other closed, then a wall fits between them, at a right angle to the shortest rope from the one to the other. If neither is bounded, [this can fail](R:dev.geo.between.wall.sea-and-garden).
+The same holds in space, and for coordinates of any number. If there is a subspace in place of the garden, this is [the shadow of a stick](R:dev.lin.nearest.shadow.stick-and-table). And let there be two convex sets that are not empty and have no common point, both closed and one of them bounded. The distance to the other set has a smallest value on the bounded one, so there is a shortest rope from the one to the other. It stands at a right angle to a wall at either end, by the same proof. Put a wall between these two, halfway, and it touches neither set. If neither is bounded, there need not be a shortest rope, nor [a wall that keeps clear of both](R:dev.geo.between.wall.sea-and-garden).
 
 ## Two players
 @ What if the opponent is really there?
 
-[[#table]]You choose one of two rows, and I choose one of four columns, both in secret. The table says what I then pay you. If I knew your choice, I would choose badly for you, and you would do the same to me. So we both leave it to chance. You fix how often you choose each row, and I fix it for my columns.
+[[#table]]You choose one of two rows, and I choose one of four columns, both in secret. The table says what I then pay you. If I knew your choice, I would choose badly for you, and you would do the same to me. So we both leave it to chance. You fix how often you choose each row, and I fix it for my columns, and then each of us draws without knowing what the other has drawn.
 
 Draw each column as a point: to the right what I pay if you choose the first row, and upwards what I pay for the second. *My mixtures are the points of the shape between them.* If I mix as the point $x=(x_1,x_2)$ says, then on average you get at most the larger of $x_1$ and $x_2$. *Drag the blue point.*
 
 [[deal|Another table]]
 
-*Your mixtures are directions.* If you choose the rows in the shares $s_1$ and $s_2$, a point $c$ brings you $s_1c_1+s_2c_2$. All points that bring you equally much lie on a line. Push this line from below against the shape. What it says there you will get on average, whatever I do. *Turn the red line.*
+*Your mixtures are directions.* If you choose the rows in the shares $s_1$ and $s_2$, a point $c$ brings you $s_1c_1+s_2c_2$. All points that bring you equally much lie on a line. Push this line from below against the shape. At least what it says there you will get on average, whatever I do. *Turn the red line.*
 
 So what you can be sure of is never more than what I can hold you to. For if you play your mixture and I play mine, there is one number, $s_1x_1+s_2x_2$. It is at least what your line says, and at most the larger of $x_1$ and $x_2$.
 
 [[#corner]]**With the best mixtures the two are equal.** John von Neumann proved it in 1928.
 
-*Proof.* Let $t$ be the smallest number to which I can hold you: there is a point in my shape with both coordinates at most $t$, and for no $t'<t$ is there one. Take such a $t'$. The corner of all points with both coordinates at most $t'$ has nothing in common with my shape. So a wall fits between them. That is, there are numbers $s_1,s_2$, not both $0$, such that $s_1c_1+s_2c_2$ is larger for every point $c$ of my shape than for every point of the corner. Neither of them is negative, for in the corner one can go as far to the left and as far down as one likes. So we can divide them by their sum, and they are shares. Compare with the point $(t',t')$ of the corner: against every column you get more than $t'$ on average.
+*Proof.* My shape is closed and bounded. So among its points there is one whose larger coordinate is as small as possible. Let this coordinate be $t$. It is the smallest number to which I can hold you: there is a point in my shape with both coordinates at most $t$, and for no $t'<t$ is there one. Take such a $t'$. The corner of all points with both coordinates at most $t'$ has nothing in common with my shape. So a wall fits between them. That is, there are numbers $s_1,s_2$, not both $0$, such that $s_1c_1+s_2c_2$ is larger for every point $c$ of my shape than for every point of the corner. Neither of them is negative, for in the corner one can go as far to the left and as far down as one likes. So we can divide them by their sum, and they are shares. Compare with the point $(t',t')$ of the corner: against every column you get more than $t'$ on average.
 
-So for each $t'<t$ you have a mixture that is good for more than $t'$. What a mixture guarantees depends continuously on the shares, so there is a best one. It guarantees at least every $t'<t$, and so it guarantees $t$. $\square$
+So for each $t'<t$ you have a mixture that is good for more than $t'$. What a mixture guarantees is the smallest of finitely many numbers $s_1c_1+s_2c_2$, one for each column. So it depends continuously on the shares, and there is a best mixture. It guarantees at least every $t'<t$, and so it guarantees $t$. $\square$
 
-The wall is your best mixture. With more rows it is the same proof in more dimensions.
+So your best mixture is a wall too, between my shape and the corner that belongs to $t$ itself. There the two sides may touch. With more rows it is the same proof in more dimensions.
 
 ## Where they do not meet
 @ Is there always an other side?
@@ -151,10 +151,10 @@ Where did the proof of Kőnig break? It needed dark and light squares, and here 
 
 [[halves|Allow halves]] [[wholes|Only whole ones]]
 
-There are two ways out. *One can allow halves.* Three half dominoes, one in each place, and half a mark on each square: that is $\frac32$ on both sides. {T0: With fractions the two sides always meet, on every such picture, and more generally wherever one looks for the greatest value of a linear expression under linear inequalities. That is the duality of linear programming, and the wall proves it.}
+There are two ways out. *One can allow halves*, and all other parts that are not negative. The parts of dominoes that lie on one square may add up to at most $1$, and the marks at the two ends of each place must add up to at least $1$. The marks are still never fewer: if each part of a domino is multiplied by the marks at its two ends, it does not become smaller, and collected square by square the sum is at most that of all marks. Now three half dominoes, one in each place, and half a mark on each square make $\frac32$ on both sides. {T0: With such parts the two sides always meet, on every such picture. And there is a more general law. Look for the greatest value of a linear expression in finitely many numbers that obey finitely many linear inequalities, each with $\le$ or $\ge$. If there are such numbers at all, and the expression cannot become as large as one likes, then an opponent of the same kind reaches the same value. That is the duality of linear programming, and it can be proved with the wall.}
 
 *Or one can look for a better opponent.* Take away some squares, say $s$ of them, and suppose that what remains falls into pieces, of which $o$ have an odd number of squares. In each odd piece a square stays bare, unless a domino joins it to one of the squares taken away. So at least $o-s$ squares stay bare. With the three squares one takes away none, and there is one odd piece. {T0: And there is always a choice for which this number is exactly reached. Claude Berge proved it in 1958, after a theorem of William Tutte.}
 
-And sometimes nobody knows an opponent. Take many towns, and ask for a round trip through all of them that is shorter than a given length. If there is one, whoever has found it can show it, and everybody can check it quickly. {T0: But if there is none, no kind of proof is known that would always be short. Whether there is one is an open question. It is the question whether NP equals coNP.}
+And sometimes nobody knows an opponent. Take many towns, with distances that are whole numbers, and ask for a round trip through all of them that is no longer than a given length. If there is one, whoever has found it can show it, and everybody can check it quickly. {T0: But if there is none, no kind of proof is known that would always be short and quick to check. (Short and quick means here: bounded by a fixed power of the length of the question, with all numbers written in digits.) Whether there is one is an open question. As the round trip is among the hardest questions of its kind, NP, it is the question whether NP equals coNP.}
 
 ::steps

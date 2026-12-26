@@ -1,0 +1,30 @@
+id: x.top.most.liouville
+kind: problem
+cluster: top-most
+status: draft
+title: Numbers that are too close to fractions
+gist: The numbers with extremely good approximations by fractions are most numbers, they have length zero, and all
+  of them are transcendental.
+body: |-
+  Let $L$ be the set of all real numbers $x$ such that for every $n\ge1$ there are integers $p$ and $q$ with $q\ge2$ and
+  $$0<\Bigl|x-\frac pq\Bigr|<\frac1{q^n}.$$
+
+  (a) Show that most real numbers belong to $L$.
+
+  (b) Show that for every $\varepsilon>0$ the set $L\cap[0,1]$ is covered by countably many open intervals whose lengths have a sum less than $\varepsilon$.
+
+  (c) Show that no $x\in L$ is a root of a polynomial with integer coefficients that is not the polynomial $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.meagre
+  capability: read
+  reason: Most means all but a meagre set.
+exercises:
+- atom: top.most.two-mosts
+  capability: apply
+- atom: nt.approx.liouville
+  capability: apply
+cue: hinted

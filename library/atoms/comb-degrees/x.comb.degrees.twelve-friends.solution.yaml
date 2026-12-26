@@ -1,0 +1,55 @@
+id: x.comb.degrees.twelve-friends.solution
+kind: solution
+cluster: comb-degrees
+status: draft
+title: Remainders of nd
+gist: The number of closed walks of length p must be divisible by p, and for p equal to two, three and five this
+  depends only on the remainder of d.
+body: |-
+  *The answer*
+
+  (a) $228$ pairs and $76$ groups of three. The length $5$ shows it. (b) Exactly if $d$ is even, leaves the remainder $0$ or $2$ after division by $3$, and leaves the remainder $0$ or $2$ after division by $5$. The smallest one is $d=12$.
+
+  *The argument*
+
+  *Step 1.* The numbers $c_k$ of closed walks of length $k$ satisfy $c_2=c_3=nd$ and $c_5=nd(d^2+d-1)$. By [[comb.graphs.friendship.proof-by-closed-walks]] we have $c_k=nd^{k-2}+(d-1)c_{k-2}$ for $k\ge2$. With $c_0=n$ and $c_1=0$ this gives $c_2=n+(d-1)n=nd$, $c_3=nd$ and $c_5=nd^3+(d-1)nd$. By the same proof $c_p$ is divisible by $p$ for every prime number $p$.
+
+  *Step 2.* Part (a) holds. For $d=8$ we have $n=57$ and $nd=456$. Each pair of friends gives $2$ closed walks of length $2$, so there are $228$ pairs. Each group of three gives $6$ closed walks of length $3$, so there are $76$ groups. Both are integers. But $c_5=456\cdot71=32376$ is not divisible by $5$.
+
+  *Step 3.* Part (b) holds. The number $n=d(d-1)+1$ is odd, so $nd$ is even exactly if $d$ is even. After division by $3$, for $d$ with the remainders $0,1,2$ the number $n$ has the remainders $1,1,0$, so $nd$ is divisible by $3$ exactly for the remainders $0$ and $2$. After division by $5$, for $d$ with the remainders $0,1,2,3,4$ the number $n$ has the remainders $1,1,3,2,3$ and $d^2+d-1$ the remainders $4,1,0,1,4$. So $c_5$ is divisible by $5$ exactly for the remainders $0$ and $2$. The even numbers $4$, $6$, $8$ and $10$ are excluded, $4$ and $10$ by $3$, and $6$ and $8$ by $5$. The number $12$ passes. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.degrees.twelve-friends
+requires:
+- atom: comb.graphs.friendship.proof-by-closed-walks
+  capability: apply
+  reason: It gives the recursion and the division into groups of p.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $c_k$ of closed walks of length $k$ satisfy $c_2=c_3=nd$ and $c_5=nd(d^2+d-1)$.
+  title: The numbers of closed walks
+- id: s2
+  output: Part (a) holds.
+  title: Eight friends
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The remainders
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Friends.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Friends.twelveFriends
+  scope: 'The recurrence for closed walks, the values c_2, c_3, c_5, the divisibility of c_p by p, and that c_2
+    and c_3 are 2 times the pairs and 6 times the groups of three are proved for every group with these properties
+    and d >= 1, so that the step is not empty (three mutual friends have d=2). Part (a): 228, 76, c_5=32376 is not
+    divisible by 5, and there is no such group with d=8. Part (b): the condition on d for all d >= 3 and the smallest
+    value 12, by the tables of remainders modulo 2, 3 and 5.'

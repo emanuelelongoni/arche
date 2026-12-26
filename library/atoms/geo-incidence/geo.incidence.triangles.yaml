@@ -1,0 +1,23 @@
+id: geo.incidence.triangles
+kind: statement
+cluster: geo-incidence
+status: draft
+title: Every division into triangles has the same number of triangles
+gist: If points are the corners of triangles that fill their convex hull and hold no further points, the number
+  of triangles is known from the points before one draws.
+body: |-
+  Let $S$ be a set of $n$ points of the plane that do not all lie on one line. Let $h$ be the number of points of $S$ that lie on the boundary of the convex hull $\operatorname{conv}S$. A *division* of $S$ is a finite set of triangles whose corners are points of $S$ not on one line, such that no triangle contains a point of $S$ other than its corners, the interiors of the triangles are disjoint, and the union of the triangles is $\operatorname{conv}S$.
+
+  (a) $S$ has a division.
+
+  (b) Every division of $S$ has exactly $2n-h-2$ triangles.
+
+  (c) The sides of the triangles of a division are exactly $3n-h-3$ different segments.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: geo.lattice-polytopes.unimodular
+  reason: There the points are the lattice points of a polygon.

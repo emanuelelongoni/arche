@@ -1,0 +1,23 @@
+id: geo.incidence.crossing
+kind: statement
+cluster: geo-incidence
+status: draft
+title: What the crossing lemma needs
+gist: From a weak bound for all parts of a graph one gets a strong bound for the number of crossing pairs, and nothing
+  about the drawing is used.
+body: |-
+  Let $G$ be a finite graph without loops and multiple edges, with $n\ge1$ vertices and $e$ edges. Let $X$ be a set of unordered pairs of edges of $G$, such that the two edges of a pair have no common end. Suppose:
+
+  for every set $U$ of vertices and every set $F$ of edges of $G$ with both ends in $U$, if no pair of $X$ has both edges in $F$, then $|F|\le3|U|$.
+
+  (a) Then $|X|\ge e-3n$.
+
+  (b) If $e\ge4n$, then $|X|\ge\dfrac{e^3}{64n^2}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: comb.probabilistic.crossing
+  reason: There the pairs are the crossings of a drawing in which edges with a common end do not cross.

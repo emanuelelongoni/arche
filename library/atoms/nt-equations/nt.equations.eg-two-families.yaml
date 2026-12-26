@@ -1,0 +1,50 @@
+id: nt.equations.eg-two-families
+kind: example
+cluster: nt-equations
+status: draft
+title: One solution need not lead to all
+gist: The equation in which a square is seven more than twice a square has two chains of solutions, and climbing
+  from the first never meets the second.
+body: |-
+  *The equation*
+
+  We look for positive integers with $x^2-2y^2=7$. The first solutions are $(3,1)$, $(5,3)$, $(13,9)$, $(27,19)$, $(75,53)$.
+
+  *A step up and a step down*
+
+  If $(x,y)$ is a solution, then so are
+  $$U(x,y)=(3x+4y,\,2x+3y)\quad\text{and}\quad D(x,y)=(3x-4y,\,3y-2x),$$
+  because $(3x\pm4y)^2-2(3y\pm2x)^2=x^2-2y^2$. The two steps undo each other. The step $U$ makes positive solutions larger. It leads from $(3,1)$ to $(13,9)$ and $(75,53)$, and never to $(5,3)$.
+
+  *All solutions*
+
+  Let $(x,y)$ be a solution in positive integers with $y\ge6$. Then $D(x,y)$ is one too, with a smaller second number. For $9x^2=18y^2+63>16y^2$ gives $3x>4y$. From $y^2\ge36>28$ we get $9y^2>8y^2+28=4x^2$, so $3y>2x$. And $x^2>y^2$ gives $3y-2x<y$. So one can go down until $y\le5$. There $2y^2+7$ is $9$, $15$, $25$, $39$, $57$, and only $(3,1)$ and $(5,3)$ are solutions. So every solution lies on the chain that climbs from $(3,1)$ or on the one that climbs from $(5,3)$.
+
+  *What one sees*
+
+  Climbing shows that there are infinitely many solutions. To find all of them one has to go down and see where one arrives. The step $D$ leads from $(5,3)$ to $(3,-1)$. So the second chain comes from the first solution too, but only after a change of sign.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.diophantine.markov
+  reason: There a single solution leads to all others.
+parts:
+- id: the-equation
+  title: The equation
+- id: a-step-up-and-a-step-down
+  title: A step up and a step down
+- id: all-solutions
+  title: All solutions
+- id: what-one-sees
+  title: What one sees
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/TwoFamilies.lean
+  declaration: Arche.Lessons.Next.N5Equations.TwoFamilies.twoFamilies
+  scope: 'The positive solutions of x² - 2y² = 7 are exactly the pairs Uⁿ(3, 1) and Uⁿ(5, 3) with n ≥ 0, by the
+    descent of the prose: for y ≥ 6 the step D gives a positive solution with a smaller second number, and for y
+    ≤ 5 only (3, 1) and (5, 3) are solutions. Also proved: U and D keep x² - 2y² and undo each other, U makes positive
+    solutions larger, the chain of (3, 1) passes through (13, 9) and (75, 53) and never meets (5, 3), the five solutions
+    listed are all with y ≤ 53, there are infinitely many, and D(5, 3) = (3, -1).'

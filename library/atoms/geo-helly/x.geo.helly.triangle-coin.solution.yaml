@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Let $M$ be the middle of $AB$. For every point $X$ we have $(A-X)\cdot(B-X)=|X-M|^2-\frac14|A-B|^2$. So the angle at $X$ in the triangle $AXB$ is at least $90^\circ$ exactly if $X$ lies in the disc with the diameter $AB$.
+  Let $M$ be the middle of $AB$. For every point $X$ we have $(A-X)\cdot(B-X)=|X-M|^2-\frac14|A-B|^2$. So for $X\ne A,B$ the angle at $X$ in the triangle $AXB$ is at least $90^\circ$ exactly if $X$ lies in the disc with the diameter $AB$.
 
   *Step 1.* Part (a) holds. The disc with the diameter $AB$ contains $C$. Its centre is the middle of $A$ and $B$, which lie on its boundary. By [[geo.helly.smallest-ball]] (b) it is the smallest.
 
@@ -44,3 +44,10 @@ steps:
   title: The example
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Helly/TriangleCoin.lean
+  declaration: Arche.Lessons.Next.N10Helly.TriangleCoin.triangle_coin
+  scope: All three parts in the Euclidean plane, with unoriented angles. The disc on the diameter AB is described
+    by the angle as in the prose, and (a) and (b) follow from geo.helly.smallest-ball (b). In (b) it is also proved
+    that there is only one circle through the three points. In (c) the smallest disc and the only circle through
+    the points are given by centre and radius.

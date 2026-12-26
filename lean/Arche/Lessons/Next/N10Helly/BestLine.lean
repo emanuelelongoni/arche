@@ -50,6 +50,24 @@ lemma lower {x₁ x₂ x₃ y₁ y₂ y₃ l : ℝ} (h0 : 0 < l) (h1 : l < 1) (h
   rw [h, abs_le]
   constructor <;> nlinarith
 
+/-- The remark: the first step as a proof by a sum. If `2 e < h`, the functions `e + d₁`, `e - d₂` and
+`e + d₃` of `a` and `b` have a weighted sum that is a negative constant. So no line has an error of at
+most `e`. -/
+lemma by_sum {x₁ x₂ x₃ y₁ y₂ y₃ l e : ℝ} (h0 : 0 < l) (h1 : l < 1)
+    (hx : x₂ = l * x₁ + (1 - l) * x₃) (he : e < (y₂ - l * y₁ - (1 - l) * y₃) / 2) :
+    (∀ a b, l * (e + (y₁ - a * x₁ - b)) + (1 - l) * (e + (y₃ - a * x₃ - b)) +
+      (e - (y₂ - a * x₂ - b)) = 2 * e - (y₂ - l * y₁ - (1 - l) * y₃)) ∧
+    2 * e - (y₂ - l * y₁ - (1 - l) * y₃) < 0 ∧
+    ¬ ∃ a b, |y₁ - a * x₁ - b| ≤ e ∧ |y₂ - a * x₂ - b| ≤ e ∧ |y₃ - a * x₃ - b| ≤ e := by
+  have sum (a b : ℝ) : l * (e + (y₁ - a * x₁ - b)) + (1 - l) * (e + (y₃ - a * x₃ - b)) +
+      (e - (y₂ - a * x₂ - b)) = 2 * e - (y₂ - l * y₁ - (1 - l) * y₃) := by rw [hx]; ring
+  have neg : 2 * e - (y₂ - l * y₁ - (1 - l) * y₃) < 0 := by linarith
+  refine ⟨sum, neg, fun ⟨a, b, e₁, e₂, e₃⟩ => ?_⟩
+  have p₁ := mul_nonneg h0.le (show 0 ≤ e + (y₁ - a * x₁ - b) by linarith [(abs_le.1 e₁).1])
+  have p₃ := mul_nonneg (sub_pos.2 h1).le
+    (show 0 ≤ e + (y₃ - a * x₃ - b) by linarith [(abs_le.1 e₃).1])
+  linarith [sum a b, (abs_le.1 e₂).2]
+
 /-- Part (a). -/
 lemma part_a [DecidableEq ι] {i j k : ι} (hij : x i < x j) (hjk : x j < x k) {a b : ℝ}
     (hi : y i = a * x i + b) (hk : y k = a * x k + b) :
@@ -169,7 +187,10 @@ lemma part_c : IsError px py Set.univ (1 / 2) (3 / 4) (3 / 4) ∧
 smallest error of a line is half of the vertical distance of the second from the line `y = a x + b`
 through the first and the third. (b) For `k` points a smallest error exists, and it is the greatest
 of the smallest errors of three of the points. (c) For the four given points the line
-`y = x / 2 + 3 / 4` has the smallest error, `3 / 4`, and it is the only one with this error. -/
+`y = x / 2 + 3 / 4` has the smallest error, `3 / 4`, and it is the only one with this error. The last
+part is the remark: for three points with `x₂ = l x₁ + (1 - l) x₃`, `h = y₂ - l y₁ - (1 - l) y₃` and
+`e < h / 2` the weighted sum of the three functions of `a` and `b` is `2 e - h < 0`, so no line has an
+error of at most `e`. -/
 theorem best_line :
     (∀ x y : Fin 3 → ℝ, StrictMono x →
       (∃ a b, y 0 = a * x 0 + b ∧ y 2 = a * x 2 + b) ∧
@@ -179,9 +200,16 @@ theorem best_line :
       ∃ e, IsSmallest x y Set.univ e ∧
         IsGreatest {e | ∃ i j l, i < j ∧ j < l ∧ IsSmallest x y {i, j, l} e} e) ∧
     (IsError px py Set.univ (1 / 2) (3 / 4) (3 / 4) ∧ IsSmallest px py Set.univ (3 / 4) ∧
-      ∀ a b, IsError px py Set.univ a b (3 / 4) → a = 1 / 2 ∧ b = 3 / 4) := by
+      ∀ a b, IsError px py Set.univ a b (3 / 4) → a = 1 / 2 ∧ b = 3 / 4) ∧
+    (∀ x₁ x₂ x₃ y₁ y₂ y₃ l e : ℝ, 0 < l → l < 1 → x₂ = l * x₁ + (1 - l) * x₃ →
+      e < (y₂ - l * y₁ - (1 - l) * y₃) / 2 →
+      (∀ a b, l * (e + (y₁ - a * x₁ - b)) + (1 - l) * (e + (y₃ - a * x₃ - b)) +
+        (e - (y₂ - a * x₂ - b)) = 2 * e - (y₂ - l * y₁ - (1 - l) * y₃)) ∧
+      2 * e - (y₂ - l * y₁ - (1 - l) * y₃) < 0 ∧
+      ¬ ∃ a b, |y₁ - a * x₁ - b| ≤ e ∧ |y₂ - a * x₂ - b| ≤ e ∧ |y₃ - a * x₃ - b| ≤ e) := by
   refine ⟨fun x y hx => ⟨exists_line (hx (by decide)) _ _, fun a b h0 h2 => ?_⟩,
-    fun k hk x y hx => part_b hk hx y, part_c⟩
+    fun k hk x y hx => part_b hk hx y, part_c,
+    fun _ _ _ _ _ _ _ _ h0 h1 hx he => by_sum h0 h1 hx he⟩
   have := part_a (y := y) (hx (show (0 : Fin 3) < 1 by decide)) (hx (show (1 : Fin 3) < 2 by decide))
     h0 h2
   rwa [show ({0, 1, 2} : Finset (Fin 3)) = univ by decide, coe_univ] at this

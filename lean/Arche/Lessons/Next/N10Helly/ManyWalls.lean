@@ -24,54 +24,54 @@ lemma step1 {C : Fin k → Set E} {f : Fin k → E →ᵃ[ℝ] ℝ} (h : Walls C
     · exact h.1 i x (hx i hi)
   linarith [h.2 x]
 
-/-- Step 2. The product of the sets and the diagonal are separated in the space of all lists. -/
+/-- Step 2. The lists of the differences `y i - y k` from the last point, for `y i ∈ C i`, form a
+compact convex set `M`, and `0 ∉ M`. An affine function that separates `0` from `M` gives the `l i`.
+(Here `k = m + 1`, and `Fin.last m` is the last index. For `k = 0` every point is common.) -/
 lemma step2 {C : Fin k → Set E} (hc : ∀ i, IsCompact (C i)) (cv : ∀ i, Convex ℝ (C i))
     (h : ¬ ∃ x, ∀ i, x ∈ C i) :
     ∃ (l : Fin k → E →L[ℝ] ℝ) (c : ℝ), c < 0 ∧ (∑ i, l i = 0) ∧
       ∀ y : Fin k → E, (∀ i, y i ∈ C i) → 0 < ∑ i, l i (y i) + c := by
-  -- the product `P` and the diagonal `D`
-  let P : Set (Fin k → E) := Set.univ.pi C
-  let D : Submodule ℝ (Fin k → E) := LinearMap.range (LinearMap.pi fun _ => LinearMap.id)
-  have diag : ∀ x : E, (fun _ => x) ∈ D := fun x => ⟨x, rfl⟩
-  have closed : IsClosed (D : Set (Fin k → E)) := by
-    have : (D : Set (Fin k → E)) = {y | ∀ i j, y i = y j} := by
-      ext y
-      constructor
-      · rintro ⟨x, rfl⟩ i j; rfl
-      · intro hy
-        rcases k.eq_zero_or_pos with rfl | hk
-        · exact ⟨0, Subsingleton.elim _ _⟩
-        · exact ⟨y ⟨0, hk⟩, funext fun i => hy _ i⟩
-    rw [this]
-    simp only [Set.ofPred_forall]
-    exact isClosed_iInter fun i => isClosed_iInter fun j =>
-      isClosed_eq (continuous_apply i) (continuous_apply j)
-  have disj : Disjoint (D : Set (Fin k → E)) P := by
-    rw [Set.disjoint_left]
-    rintro _ ⟨x, rfl⟩ hx
-    exact h ⟨x, fun i => hx i trivial⟩
-  obtain ⟨g, u, v, hD, huv, hP⟩ := geometric_hahn_banach_closed_compact D.convex closed
-    (convex_pi fun i _ => cv i) (isCompact_univ_pi hc) disj
-  -- the separating function is `∑ l i (y i) + c`
-  let l (i : Fin k) : E →L[ℝ] ℝ := g.comp (ContinuousLinearMap.single ℝ (fun _ => E) i)
-  have split (y : Fin k → E) : ∑ i, l i (y i) = g y := by
-    simp only [l, ContinuousLinearMap.comp_apply, ContinuousLinearMap.single_apply]
+  rcases k with _ | m
+  · exact absurd ⟨0, fun i => i.elim0⟩ h
+  -- `M` is the image of the product under the linear map `T`
+  let T : (Fin (m + 1) → E) →L[ℝ] (Fin m → E) := ContinuousLinearMap.pi fun i =>
+    ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (m + 1) => E) i.castSucc -
+      ContinuousLinearMap.proj (Fin.last m)
+  have hT (y : Fin (m + 1) → E) (i : Fin m) : T y i = y i.castSucc - y (Fin.last m) := rfl
+  let M : Set (Fin m → E) := T '' Set.univ.pi C
+  have compact : IsCompact M := (isCompact_univ_pi hc).image T.continuous
+  have convex : Convex ℝ M := (convex_pi fun i _ => cv i).linear_image T.toLinearMap
+  -- if `0 ∈ M`, all `y i` are equal, and this is a common point
+  have zero : (0 : Fin m → E) ∉ M := by
+    rintro ⟨y, hy, h0⟩
+    refine h ⟨y (Fin.last m), fun i => ?_⟩
+    induction i using Fin.lastCases with
+    | last => exact hy _ trivial
+    | cast i =>
+      have : y i.castSucc = y (Fin.last m) := sub_eq_zero.1 (by rw [← hT, h0]; rfl)
+      exact this ▸ hy i.castSucc trivial
+  -- the function `g - v` is negative at `0` and positive on `M`
+  obtain ⟨g, u, v, h0, huv, hM⟩ := geometric_hahn_banach_closed_compact (convex_singleton 0)
+    isClosed_singleton convex compact (Set.disjoint_singleton_left.2 zero)
+  have h0 : 0 < u := by simpa using h0 0 rfl
+  -- its linear part is `∑ a i (z i)`
+  let a (i : Fin m) : E →L[ℝ] ℝ := g.comp (ContinuousLinearMap.single ℝ (fun _ => E) i)
+  have split (w : Fin m → E) : ∑ i, a i (w i) = g w := by
+    simp only [a, ContinuousLinearMap.comp_apply, ContinuousLinearMap.single_apply]
     rw [← map_sum, univ_sum_single]
-  have neg (x : E) : (∑ i, l i) x + -v < 0 := by
-    have := hD _ (diag x)
-    rw [← split] at this
-    rw [_root_.sum_apply]
-    linarith
-  refine ⟨l, -v, by simpa using neg 0, ?_, fun y hy => ?_⟩
-  · -- a linear function that is bounded above is `0`
-    ext x
-    by_contra hx
-    have hx : (∑ i, l i) x ≠ 0 := hx
-    have := neg ((v / (∑ i, l i) x) • x)
-    rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hx] at this
-    linarith
-  · have := hP y fun i _ => hy i
-    rw [split]
+  -- the last function is minus the sum of the others
+  let l : Fin (m + 1) → E →L[ℝ] ℝ := Fin.lastCases (-∑ i, a i) a
+  have l_last : l (Fin.last m) = -∑ i, a i := Fin.lastCases_last
+  have l_cast (i : Fin m) : l i.castSucc = a i := Fin.lastCases_castSucc i
+  refine ⟨l, -v, by linarith, ?_, fun y hy => ?_⟩
+  · simp only [Fin.sum_univ_castSucc, l_last, l_cast, add_neg_cancel]
+  · -- for `z i = y i - y k` the value is `∑ l i (y i) - v`
+    have value : ∑ i, l i (y i) = g (T y) := by
+      rw [← split, Fin.sum_univ_castSucc, l_last]
+      simp only [l_cast, hT, map_sub, sum_sub_distrib, _root_.neg_apply, _root_.sum_apply]
+      ring
+    have := hM (T y) ⟨y, fun i _ => hy i, rfl⟩
+    rw [value]
     linarith
 
 /-- Step 3. Subtract the least values and divide by their sum. -/

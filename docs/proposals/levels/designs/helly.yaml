@@ -80,7 +80,7 @@ readings:
     leads:
       inequalities/what-certifies-there-none: If the sets are finitely many half-spaces, the functions are given up to factors that are not negative, and such a sum exists without compactness.
     note: >-
-      The wrong turn is to put a wall between two of the discs, which cannot be done, since any two overlap. Then one puts a wall between the third disc and the common part of the first two. This wall exists, but it speaks of the common part, and nobody sees what it says about each of the two. Three walls must work together. The proof that teaches most is Step 2 of geo.helly.many-walls.proof. For two sets one looked at the differences $y_1-y_2$, and for three sets one looks at the pairs $(y_1-y_3,\,y_2-y_3)$. Draw this for three intervals on a line, where the pairs fill a convex region of the plane that misses the origin, and then do $k$ sets. The wrong turn can be repaired by hand in the example, and the page may do so. The two circles of the discs around $a$ and $b$ have tangents at the tip of their common part, and suitable multiples of these two and of the line $y=\frac12$ under the third disc add up to a negative number. Of geo.convex.caratheodory show part (b), and say in a sentence why the affine functions on $\mathbb R^n$ have the dimension $n+1$. For infinitely many sets use Helly's theorem first. The remark at the end proves Helly's theorem again for compact sets, and the page should say what is new, a proof that can be handed on. The picture is the three discs, a half-plane around each, and a small empty triangle between the three half-planes. For closed sets that are not bounded such functions need not exist. The two sets of geo.between.false-gap, which come as close to each other as one likes, have none. Close with x.geo.helly.best-line, where three measured points out of many decide which line is best. Its sets are strips that are not bounded, so the theorem of the page does not give the walls, but the remark at the end of the solution shows them.
+      The wrong turn is to put a wall between two of the discs, which cannot be done, since any two overlap. Then one puts a wall between the third disc and the common part of the first two. This wall exists, but it speaks of the common part, and nobody sees what it says about each of the two. Three walls must work together. The proof that teaches most is Step 2 of geo.helly.many-walls.proof. For two sets one looked at the differences $y_1-y_2$, and for three sets one looks at the pairs $(y_1-y_3,\,y_2-y_3)$. Draw this for three intervals on a line, where the pairs fill a convex region of the plane that misses the origin, and then do $k$ sets. The wrong turn can be repaired by hand in the example, and the page may do so. The two circles of the discs around $a$ and $b$ have tangents at the tip of their common part, and the functions $1-0.9x-ty$, $1+0.9(x-1.8)-ty$ and $2t(y-\frac12)$ with $t=\sqrt{0.19}$ have the sum $0.38-t<0$. Of geo.convex.caratheodory show part (b), and say in a sentence why the affine functions on $\mathbb R^n$ have the dimension $n+1$. For infinitely many sets use Helly's theorem first. The remark at the end proves Helly's theorem again for compact sets, and the page should say what is new, a proof that can be handed on. The picture is the three discs, a half-plane around each, and a small empty triangle between the three half-planes. For closed sets that are not bounded such functions need not exist. The two sets of geo.between.false-gap, which come as close to each other as one likes, have none. Close with x.geo.helly.best-line, where three measured points out of many decide which line is best. Its sets are strips that are not bounded, so the theorem of the page does not give the walls, but the remark at the end of the solution shows them.
 
   - id: when-can-wall-put-between
     question: Which points of a convex set do the walls find?
@@ -96,20 +96,19 @@ readings:
     needs:
       helly/where-does-smallest-coin-lie: The hull of a compact set is compact, and at most $n+1$ points are needed for an average.
       positive-weights/when-does-wall-fit: A wall between a point and a convex set.
-    atoms: [geo.convex.separation, geo.convex.extreme, geo.helly.max-at-corner, geo.helly.farthest]
+    atoms: [geo.convex.nearest-point, geo.convex.separation, geo.convex.extreme, geo.helly.max-at-corner, geo.helly.farthest]
     shows:
-      proofs: [geo.convex.separation.proof, geo.convex.extreme.proof, geo.helly.max-at-corner.proof, geo.helly.farthest.proof]
+      proofs: [geo.convex.nearest-point.proof, geo.convex.separation.proof, geo.convex.extreme.proof, geo.helly.max-at-corner.proof, geo.helly.farthest.proof]
       refutes: [geo.helly.false-corner-alone, geo.helly.false-corners-closed]
       examples: [geo.helly.false-corner-alone.witness, geo.helly.false-corners-closed.witness]
     leaves:
-      geo.convex.nearest-point: The page on the wall between two sets proves it in a few lines.
       geo.convex.cone-closed: It is needed for systems of inequalities.
     leads:
       polytopes/what-face: What if a set has only finitely many corners?
       positive-matrices/when-chain-settle: The matrices of numbers that are not negative, with the sum 1 in every row and column, form a compact convex set. Its corners are the permutations.
       banach/what-convex-compact-sets-look: In spaces of infinite dimension averages of corners need not be enough, and one may need limits of them.
     note: >-
-      The wrong turn is that a corner is a point that some wall touches alone. For the hull of the unit discs around $(-1,0)$ and $(1,0)$ the point $(1,1)$ is a corner, and the only wall there contains the whole segment from $(-1,1)$ to $(1,1)$. But inside this segment the point is an end. So the repair is a wall inside the wall, and this is the induction of the proof. The proof that teaches most is Step 1 of geo.convex.extreme.proof. Of geo.convex.separation part (a) is known, and only the limit in part (b) is new. The picture is the band with the line of height 1, and beside it a cube that is touched in a face, an edge and a corner. A closed half-plane is not bounded and an open disc is not closed, and neither has a corner. In space the corners need not form a closed set. In the induction work in the smallest flat that contains $C$. Otherwise a wall may contain a flat disc in space entirely, and nothing is gained. Close with geo.helly.farthest. A point of the set that is farthest from some place is a corner with a wall of its own. So the point $(1,1)$ of the band is farthest from no place at all, which the reader can also see by trying.
+      The wrong turn is that a corner is a point that some wall touches alone. For the hull of the unit discs around $(-1,0)$ and $(1,0)$ the point $(1,1)$ is a corner, and the only wall there contains the whole segment from $(-1,1)$ to $(1,1)$. But inside this segment the point is an end. So the repair is a wall inside the wall, and this is the induction of the proof. The proof that teaches most is Step 1 of geo.convex.extreme.proof. Say first in a few lines what the nearest point of a closed convex set does, since the last page uses it too. Of geo.convex.separation part (a) is known then, and only the limit in part (b) is new. The picture is the band with the line of height 1, and beside it a cube that is touched in a face, an edge and a corner. A closed half-plane is not bounded and an open disc is not closed, and neither has a corner. In space the corners need not form a closed set. In the induction work in the smallest flat that contains $C$. Otherwise a wall may contain a flat disc in space entirely, and nothing is gained. Close with geo.helly.farthest. A point of the set that is farthest from some place is a corner with a wall of its own. So the point $(1,1)$ of the band is farthest from no place at all, which the reader can also see by trying.
 
   - id: is-there-middle
     question: Has a cloud a middle?
@@ -117,7 +116,7 @@ readings:
     answer: >-
       On a line the median has at least half of the points on each side, itself included. In the plane half is too much to ask, but there is always a place such that every closed half-plane that contains it contains at least a third of the points. In a space of dimension $d$ the number is $\frac1{d+1}$, and no larger number works for all clouds.
     opening: >-
-      Three friends live at the corners of a triangle and vote on a place to meet. Everybody votes for the nearer of two places. Whatever place is proposed, somebody finds another that gets at least two of the three votes against it. So the voting never ends. How badly must the best place lose, if there are a thousand friends?
+      Three friends live at the corners of a triangle and vote on a place to meet. Everybody votes for the nearer of two places. Whatever place is proposed, somebody finds another that gets at least two of the three votes against it. So the voting never ends. How badly can even the best place lose, if there are a thousand friends?
     able:
       - test whether a place is a middle, and find one for a few points
       - use Helly's theorem by choosing large sets and counting what they miss
@@ -150,7 +149,7 @@ readings:
     needs:
       helly/what-few-points-decide: Radon's theorem, the case of two groups.
       helly/is-there-middle: The middle of a cloud.
-      positive-weights/when-does-wall-fit: The nearest point of a closed convex set, and the wall through it.
+      helly/when-can-wall-put-between: The nearest point of a closed convex set, and the wall through it.
     atoms: [geo.discrete.colourful-caratheodory, geo.discrete.tverberg]
     shows:
       proofs: [geo.discrete.colourful-caratheodory.proof, geo.discrete.tverberg.proof]
@@ -158,6 +157,6 @@ readings:
     leaves:
       geo.discrete.helly-variants: Helly's theorem with colours and with fractions. The proof there puts the points in an order, and this is a second idea.
     leads:
-      degree/what-combinatorial-coverings-sphere-prove: Radon's theorem holds for every continuous map of a simplex to the space, not only for affine ones.
+      degree/what-combinatorial-coverings-sphere-prove: Radon's theorem holds for every continuous map of a simplex with $d+2$ corners to a space of dimension $d$, not only for affine ones. Two disjoint faces have images that meet.
     note: >-
       The wrong turn is to repeat Radon's theorem. Four crumbs give two groups and a point. Take four such fours and apply the theorem to their four points. This does give a point in four hulls, but it uses 16 crumbs, and 10 are enough. Nothing is wrong, only wasteful, since each step forgets everything but one point. The proof that teaches most is that of geo.discrete.colourful-caratheodory. Three triangles, red, green and blue, contain the origin. Choose one corner of each colour so that the hull comes as near to the origin as possible. If it misses the origin, two of the corners already give the nearest point, and the third can be exchanged for one of its own colour on the other side. Show this first in the plane. Then do the step to geo.discrete.tverberg for $r=3$, with three vectors of the plane that have the sum zero and do not lie on one line. The page may end after the colours if it becomes long. The picture is the three coloured triangles with a bad choice and one exchange, and beside it seven crumbs with their point. Close with x.geo.discrete.centre-point, a second proof that every cloud has a middle.

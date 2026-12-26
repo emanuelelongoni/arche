@@ -4,64 +4,64 @@
   claim: 7, −5 and 19 are congruent modulo 12, and the class of 7 contains −17. 5·7, 5·(−5) and 17·7 are congruent to 11
     modulo 12, and 2027·4 to 8.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.twelve_keys
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Keys.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Keys.twelve_keys
+    scope: "All seven signed residue calculations modulo twelve."
 - id: large-power
   place: What one can do with it
   claim: The last three digits of 7^100 are 001, 7^20 is congruent to 1 modulo 1000, and 7^100 has 85 digits.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.large_power
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Keys.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Keys.large_power
+    scope: "The residue at exponent twenty gives the last three digits at exponent one hundred. Exact decimal power bounds certify the digit count."
 - id: table
   place: the table of places
   claim: 'For every integer n ≥ 1 sums and products of integers respect congruence modulo n, and i^k = i^l holds for integers
     k, l exactly when 4 divides k − l. For real numbers that count as the same if they differ by an integer multiple of
     360, sums respect the classes, and products do not: 0 and 360 are in one class, half of 0 and half of 360 are not.'
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.table
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Classes.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Classes.table
+    scope: "Integer sums and products, the full period criterion for integer powers of i, addition of real angles and the half-angle counterexample."
 - id: only-these
   place: There are no other ways
   claim: 'For every equivalence relation on ℤ that respects sums there is exactly one integer n ≥ 0 with: a ~ b exactly
     when n divides a − b. Such a relation also respects products.'
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.only_these
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Classes.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Classes.only_these
+    scope: "The zero class has a unique nonnegative generator, including the trivial subgroup case. Its divisibility criterion gives product compatibility."
 - id: no-order
   place: No order fits
   claim: Let n ≥ 1. A transitive relation < on ℤ/n for which x < x never holds and x < y implies x + z < y + z is empty.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.no_order
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Keys.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Keys.no_order
+    scope: "Any irreflexive transitive translation-invariant relation is empty by iterating the shift n times, including modulus one."
 - id: no-way-back
   place: No choice of members respects sums
   claim: Let n ≥ 1. Every additive map from ℤ/n to ℤ is zero. If n ≥ 2, no map s from ℤ/n to ℤ that chooses a member in
     each class is additive.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.no_way_back
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Keys.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Keys.no_way_back
+    scope: "Every function preserving addition vanishes by n-fold addition. For n at least two there is no additive choice of integer representatives."
 - id: what-if
   place: the table of changes
   claim: 'Modulo 1 there is one class. For n = 0 the relation is equality. Having squares with the same last digit is an
     equivalence relation on ℤ that respects products and not sums (1, 9). 0 and 10 are congruent modulo 10, and 2^0 and
     2^10 are not. For even a, b: if a ≡ b modulo 10, then a/2 ≡ b/2 modulo 5, and not always modulo 10 (2, 12).'
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.what_if
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Keys.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Keys.what_if
+    scope: "All modulus zero and one claims, last-digit equivalence of squares and its product and sum behavior, exponent example, halving rule and counterexample. The halving congruence for integer division even works without parity."
 - id: invert-or-kill
   place: Dividing
   claim: 'Modulo 12 the product [7][7] is [1], [4][3] is [0], and [2][k] is never [1]. Let n ≥ 1, let c be an integer and
@@ -69,26 +69,26 @@
     So for c not divisible by n exactly one of the two holds: some product [c][d] is [1], or some product [c][d] with [d]
     ≠ [0] is [0].'
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.invert_or_kill
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Division.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Division.invert_or_kill
+    scope: "All three examples, Bezout inverse, explicit nonzero annihilator n/g, exclusion of an inverse and the exclusive alternative."
 - id: fractions
   place: Classes of fractions
   claim: Let n ≥ 1. The rational numbers that can be written with a denominator coprime to n form a ring, and a/b ↦ [a][b]^(−1),
     for b coprime to n, is a well-defined map to ℤ/n that respects sums and products and sends 1 to 1. Modulo 1000 it sends
     1/7 to 143, 1/3 to 667 and 10/21 to 810.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.fractions
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Fractions.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Fractions.fractions
+    scope: "Identifies the subring of rationals with admissible nonzero denominators. The unital ring homomorphism has the given value for every presentation and all three examples modulo 1000."
 - id: harmonic-sum
   place: the problem
   claim: Let p be an odd prime, and let a, b be integers, b ≠ 0, with a/b = 1 + 1/2 + … + 1/(p − 1). Then p divides a. For
     p = 5 the sum is 25/12.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/TwelveKeys.lean
-    declaration: Arche.Drills.Claims.TwelveKeys.harmonic_sum
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsRingResiduesClasses2/Division.lean
+    declaration: Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Division.harmonic_sum
+    scope: "All odd primes and arbitrary representations with nonzero denominator, plus the exact value at five. After permuting inverses, pairs residues with negatives to sum them."

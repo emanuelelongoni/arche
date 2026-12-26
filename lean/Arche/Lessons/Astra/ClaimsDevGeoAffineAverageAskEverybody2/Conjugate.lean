@@ -107,12 +107,13 @@ theorem counter [NeZero p] (hp : 1 < p) : Example p := by
   have card : Nat.card (C p) = p := by
     rw [Nat.card_congr (Multiplicative.toAdd : C p ≃ ZMod p),
       Nat.card_eq_fintype_card, ZMod.card]
-  have pow (g : C p) : g ^ p = 1 := card ▸ pow_card_eq_one' (x := g)
+  have pow (g : C p) : g ^ p = 1 := by
+    simpa only [card] using pow_card_eq_one' (x := g)
   refine ⟨by rw [Nat.card_prod, card], fun x => ?_, axis_card p,
     fun m => ⟨isLine m, line_card m⟩, allLines, fun _ _ => distinct, ?_⟩
   · exact Prod.ext (pow x.1) (pow x.2)
   · intro h
-    letI : Fact (1 < p) := ⟨hp⟩
+    let : Fact (1 < p) := ⟨hp⟩
     exact zero_ne_one (distinct (h (axis p) (line 0) (line 1) (axis_card p)
       (line_card 0) (isLine 0) (isLine 1)))
 

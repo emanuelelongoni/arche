@@ -1,0 +1,54 @@
+id: prob.walks.escape.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: The mixed term vanishes
+gist: The function given by the walk averages over the neighbours, so any change of it that keeps the prescribed
+  values adds a sum of squares.
+body: |-
+  *The argument*
+
+  Let $A=\{a\}\cup B$. As $G$ is connected, $A$ can be reached from every vertex. By [[prob.chains.harmonic]] the walk almost surely reaches $A$, we have $h(a)=1$ and $h=0$ on $B$, and for each $x\notin A$ the value $h(x)$ is the mean of the values of $h$ at the neighbours of $x$.
+
+  *Step 1.* For any two functions $f,g$ on the vertices
+  $$\sum_{xy}(f(x)-f(y))(g(x)-g(y))=\sum_xg(x)\sum_{y\sim x}(f(x)-f(y)),$$
+  where the left sum runs over the edges and $y\sim x$ means that $y$ is a neighbour of $x$. The edge $xy$ contributes $g(x)(f(x)-f(y))+g(y)(f(y)-f(x))$ to the right side.
+
+  *Step 2.* If $f(a)=1$ and $f=0$ on $B$, then $\mathcal E(f)\ge\mathcal E(h)$. Let $g=f-h$. Then $g=0$ on $A$. For $x\notin A$ the inner sum $\sum_{y\sim x}(h(x)-h(y))$ is $0$, because $h(x)$ is the mean over the neighbours. So the mixed sum of $h$ and $g$ is $0$, and $\mathcal E(f)=\mathcal E(h+g)=\mathcal E(h)+\mathcal E(g)\ge\mathcal E(h)$.
+
+  *Step 3.* We have $\mathcal E(h)=\deg(a)\,e$. Use the first step with $f=g=h$. The vertices outside $A$ contribute $0$, and so do those in $B$, where $h=0$. The vertex $a$ contributes $\sum_{y\sim a}(1-h(y))$. The walker who starts at $a$ goes to each neighbour $y$ with the chance $\frac1{\deg(a)}$, and from there reaches $B$ before $a$ with the chance $1-h(y)$. So the sum is $\deg(a)\,e$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.escape
+requires:
+- atom: prob.chains.harmonic
+  capability: apply
+  reason: The chances h are the only function with the prescribed values that averages over the neighbours elsewhere.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For any two functions $f,g$ on the vertices $\sum_{xy}(f(x)-f(y))(g(x)-g(y))=\sum_xg(x)\sum_{y\sim x}(f(x)-f(y))$.
+  title: A sum by vertices
+- id: s2
+  output: If $f(a)=1$ and $f=0$ on $B$, then $\mathcal E(f)\ge\mathcal E(h)$.
+  title: The least value
+  after:
+  - s1
+- id: s3
+  output: We have $\mathcal E(h)=\deg(a)\,e$.
+  title: The value at the walk
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/Escape.lean
+  declaration: Arche.Lessons.Next.N12Walks.Escape.escape
+  scope: For every finite connected graph and, for each vertex x, any walk from x on a probability space (random
+    vertices, where after every course of the first n steps each neighbour is next with the same conditional chance),
+    e and h are the chances of the events in the statement; the number of streets at a times e is the least energy,
+    taken at h. The three steps are those of the prose. The cited facts on harmonic functions, that h averages over
+    the neighbours and that a or B is almost surely reached, are proved again from the first step and a maximum
+    principle, in a form that also allows an infinite graph with finitely many vertices outside B.

@@ -1,0 +1,55 @@
+id: x.logic.ordinals.growth.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: Climb over everything so far
+gist: Countably many functions can always be overtaken together, and at every countable stage only countably many
+  stand before.
+body: |-
+  *The answer*
+
+  (a) For example $h(n)=1+\max(g_0(n),\ldots,g_n(n))$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n\ge i$ the number $g_i(n)$ is one of those of which the maximum is taken. So $g_i(n)<h(n)$.
+
+  *Step 2.* Part (b) holds. Choose for each finite or countable non-empty set $C$ of functions one function that is larger than all its members in the sense of $\prec$, which exists by (a). For a finite set repeat its members. By recursion [[logic.ordinals.recursion]] let $f_0$ be the function $0$, and for $0<\beta<\omega_1$ let $f_\beta$ be the function chosen for the set of all $f_\alpha$ with $\alpha<\beta$. This set is finite or countable, because $\beta$ is.
+
+  *Step 3.* Part (c) holds. Otherwise $\alpha\mapsto r(f_\alpha)$ would be a map from $\omega_1$ to $\mathbb R$ that preserves the order. By [[logic.ordinals.lines]] (a) $\omega_1$ would be countable, against [[logic.sets.omega-one]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.growth
+requires:
+- atom: logic.ordinals.recursion
+  capability: apply
+  reason: A rule that looks at everything before.
+- atom: logic.ordinals.lines
+  capability: apply
+  reason: No uncountable ordinal fits into the real line.
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Omega one is uncountable, and each of its elements is countable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Overtake a sequence
+- id: s2
+  output: Part (b) holds.
+  title: Overtake at every stage
+- id: s3
+  output: Part (c) holds.
+  title: No measure of speed
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Growth.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Growth.growth
+  scope: 'All three parts, by the steps of the prose: the function 1 + max(g₀(n), …, gₙ(n)), the recursion along
+    ω₁ with one chosen function for each finite or countable set of functions, and the contradiction with part (a)
+    of logic.ordinals.lines and the uncountability of ω₁, both taken from their certificates. Ordinals are Mathlib''s.'

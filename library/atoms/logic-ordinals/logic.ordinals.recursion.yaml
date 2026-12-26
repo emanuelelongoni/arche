@@ -1,0 +1,20 @@
+id: logic.ordinals.recursion
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: A rule that looks at everything before
+gist: On a well-ordered set a rule that gives a value from all earlier values determines exactly one function.
+body: |-
+  Let $W$ be a well-ordered set and $Y$ a set. For $w\in W$ let $W_{<w}$ be the set of all elements before $w$. Let $G$ be a rule that gives an element $G(w,h)\in Y$ for each $w\in W$ and each function $h:W_{<w}\to Y$. Then there is exactly one function $f:W\to Y$ such that for all $w\in W$
+  $$f(w)=G(w,\,f|_{W_{<w}}),$$
+  where $f|_{W_{<w}}$ is $f$ on the elements before $w$.
+
+  *Example.* For $W=\mathbb N$ and $G(n,h)=h(n-1)+h(n-2)$ for $n\ge2$, with $G(0,h)=0$ and $G(1,h)=1$, one gets the Fibonacci numbers. If $W$ is longer than $\mathbb N$, some $w$ has no last element before it. The rule then has to use all earlier values at once, for example their least upper bound.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: Well-ordered sets.

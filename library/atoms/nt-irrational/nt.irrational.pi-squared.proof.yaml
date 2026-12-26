@@ -1,0 +1,52 @@
+id: nt.irrational.pi-squared.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: The sine in place of the exponential function
+gist: If the square of pi were a fraction, an integral with the sine would be a positive integer less than one.
+body: |-
+  *The argument*
+
+  Suppose that $\pi^2=\frac ab$ with integers $a,b\ge1$. For $n\ge1$ let $f(x)=\frac{x^n(1-x)^n}{n!}$. By the second step of [[nt.irrational.exponential.proof]] all derivatives of $f$ at $0$ and $1$ are integers.
+
+  *Step 1.* Let
+  $$F=b^n\bigl(\pi^{2n}f-\pi^{2n-2}f''+\pi^{2n-4}f^{(4)}-\cdots+(-1)^nf^{(2n)}\bigr).$$
+  Then $F(0)$ and $F(1)$ are integers, and $F''+\pi^2F=\pi^2a^nf$. The coefficient $b^n\pi^{2n-2j}=a^{n-j}b^j$ is an integer for $0\le j\le n$. In $F''+\pi^2F$ all members cancel except $b^n\pi^{2n+2}f=\pi^2a^nf$, because $f^{(2n+2)}=0$.
+
+  *Step 2.* We have $\pi\int_0^1a^nf(x)\sin(\pi x)\,dx=F(0)+F(1)$. For
+  $$\bigl(F'(x)\sin\pi x-\pi F(x)\cos\pi x\bigr)'=\bigl(F''(x)+\pi^2F(x)\bigr)\sin\pi x=\pi^2a^nf(x)\sin\pi x.$$
+  Integrate from $0$ to $1$ and divide by $\pi$.
+
+  *Step 3.* This is impossible for large $n$. The integrand is positive for $0<x<1$ and at most $\frac{a^n}{n!}$. So $0<F(0)+F(1)\le\frac{\pi a^n}{n!}$, and this is less than $1$ for large $n$. But $F(0)+F(1)$ is an integer. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.pi-squared
+requires:
+- atom: nt.irrational.exponential.proof
+  capability: apply
+  reason: The same polynomial is used, and its derivatives at the ends are integers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F=b^n\bigl(\pi^{2n}f-\pi^{2n-2}f''+\pi^{2n-4}f^{(4)}-\cdots+(-1)^nf^{(2n)}\bigr)$.
+  title: A function with integer values at the ends
+- id: s2
+  output: We have $\pi\int_0^1a^nf(x)\sin(\pi x)\,dx=F(0)+F(1)$.
+  title: The integral is an integer
+  after:
+  - s1
+- id: s3
+  output: This is impossible for large $n$.
+  title: The integral is too small
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/PiSquared.lean
+  declaration: Arche.Lessons.Next.N5Irrational.PiSquared.piSquared
+  scope: The numbers π², π and ∑_{n ≥ 1} 1/n² are irrational. The proof has the three steps of the prose; the integrality
+    of the derivatives of f comes from the certificate for the powers of e. The value π²/6 of the sum is taken from
+    Mathlib, and Mathlib's own theorem on π is not used.

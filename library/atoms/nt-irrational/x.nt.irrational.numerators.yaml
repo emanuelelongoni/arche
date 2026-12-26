@@ -1,0 +1,26 @@
+id: x.nt.irrational.numerators
+kind: problem
+cluster: nt-irrational
+status: draft
+title: Two sums with towers of two
+gist: Of two sums with the same denominators one is irrational and the other is one.
+body: |-
+  (a) Is $\frac13+\frac1{15}+\frac1{255}+\cdots=\sum_{n\ge1}\frac1{2^{2^n}-1}$ rational?
+
+  (b) Is $\frac23+\frac4{15}+\frac{16}{255}+\cdots=\sum_{n\ge0}\frac{2^{2^n}}{2^{2^{n+1}}-1}$ rational? Write $x=2^{-2^n}$ and look for a difference.
+
+  (c) The denominators are the same. Why does the theorem on unit fractions not decide (b)?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.irrational.unit-fractions
+  capability: apply
+  reason: It decides the first sum.
+exercises:
+- atom: nt.irrational.unit-fractions
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

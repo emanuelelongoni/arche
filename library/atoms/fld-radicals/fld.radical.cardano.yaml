@@ -1,0 +1,29 @@
+id: fld.radical.cardano
+kind: statement
+cluster: fld-radicals
+status: draft
+title: The formula for the cubic from an expression in its roots
+gist: A sum of the three roots with cube roots of 1 as factors takes six values, but its cube only two, and these
+  satisfy a quadratic equation with known coefficients.
+body: |-
+  Let $K$ be a field whose characteristic is not $3$, and let $\omega\in K$ satisfy $\omega^2+\omega+1=0$. Let $p,q\in K$, and let $x^3+px+q=(x-x_1)(x-x_2)(x-x_3)$ with $x_i$ in $K$ or in a larger field. Put
+  $$u=x_1+\omega x_2+\omega^2x_3,\qquad v=x_1+\omega^2x_2+\omega x_3 .$$
+
+  (a) Then $uv=-3p$ and $u^3+v^3=-27q$. So $u^3$ and $v^3$ are the two roots of $y^2+27qy-27p^3$. The three roots are
+  $$x_1=\tfrac13(u+v),\qquad x_2=\tfrac13(\omega^2u+\omega v),\qquad x_3=\tfrac13(\omega u+\omega^2v) .$$
+
+  (b) If $u'$ and $v'$ are any two elements of the larger field with $u'v'=-3p$ and $u'^3+v'^3=-27q$, then $\frac13(u'+v')$, $\frac13(\omega^2u'+\omega v')$ and $\frac13(\omega u'+\omega^2v')$ are the three roots in some order.
+
+  With $U=\frac u3$ and $V=\frac v3$ this is the formula of Cardano: $x=U+V$ with $UV=-\frac p3$, where $U^3$ and $V^3$ are the roots of $y^2+qy-\frac{p^3}{27}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.resolvent
+  capability: read
+  reason: Expressions in the roots and the values that arise by permuting them.
+relations:
+- relation: illuminates
+  target: fld.cubic.depress
+  reason: It is applied after the square term has been removed.

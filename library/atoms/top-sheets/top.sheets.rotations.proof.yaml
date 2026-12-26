@@ -1,0 +1,63 @@
+id: top.sheets.rotations.proof
+kind: proof
+cluster: top-sheets
+status: draft
+title: Half the angle, and the sphere forgets loops
+gist: The loop of k full turns lifts to a path from 1 to (-1)^k.
+body: |-
+  *The idea*
+
+  A rotation by the angle $\theta$ has the quaternion $\cos\frac\theta2+\sin\frac\theta2\,n$. After one full turn this has only got from $1$ to $-1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The group $\{1,-1\}$ acts on $S^3$ by multiplication. The points of $S^3$ at a distance less than $1$ from a point $q$ form an open set $V$, and $-V$ is disjoint from it, because $q$ and $-q$ have the distance $2$. By [[top.coverings.free-quotient]] $S^3\to S^3/\{1,-1\}$ is a covering with two sheets, and as $S^3$ is simply connected by [[top.loops.sphere]], the fundamental group of the quotient has two elements. By [[geo.quaternions.rotation]] (b) $\rho$ gives a bijection from $S^3/\{1,-1\}$ to $\mathrm{SO}(3)$. It is continuous, because the entries of the matrix of $\rho(q)$ are polynomials in the coordinates of $q$. The quotient is compact and $\mathrm{SO}(3)$ is a Hausdorff space. So by [[top.infinity.bijection]] it is a homeomorphism.
+
+  *Step 2.* Part (b) holds. By [[geo.quaternions.rotation]] (a) the path $\widetilde\delta(s)=\cos(\pi ks)+\sin(\pi ks)\,n$ in $S^3$ is a lift of $\delta_k$. It begins at $1$ and ends at $\cos\pi k=(-1)^k$. By [[top.coverings.free-quotient]] (b) the class of $\delta_k$ corresponds to the element $(-1)^k$ of $\{1,-1\}$. It is trivial exactly if $k$ is even. $\blacksquare$
+
+  *Remarks*
+
+  The loop $\delta_2$ is the product $\delta_1\cdot\delta_1$. So (b) says that a full turn, made twice, can be contracted. Along a belt that is held at both ends one can read a path of rotations, one for each place, which tells how the belt is turned there. If the ends keep their directions, a movement of the belt is a homotopy with fixed ends. So a belt with one full twist can never be made straight in this way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.sheets.rotations
+requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: The map to the rotations is onto, and two quaternions give the same rotation exactly if they are equal
+    or opposite.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: The quotient by a free action is a covering, and the group is the group of loops below.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Loops on the sphere of dimension three can be contracted.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The covering
+- id: s2
+  output: Part (b) holds.
+  title: The full turns
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Rotations.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Rotations.rotations
+  scope: Parts (a) and (b), with SO(3) as the group of the orthogonal 3×3 matrices of determinant 1. The matrix
+    of v ↦ qvq⁻¹, its surjectivity onto SO(3) and its two preimages (geo.quaternions.rotation) are imported from
+    the certificate for the fibrations; the covering by the action of {1,-1}, the fundamental group and the lift
+    cos(πks) + sin(πks)n are proved here as in the prose. Part (b) holds for every loop at 1 in SO(3) whose value
+    at s is the rotation about n by the angle 2πks, and such a loop exists. The remarks on the belt are not formalised.

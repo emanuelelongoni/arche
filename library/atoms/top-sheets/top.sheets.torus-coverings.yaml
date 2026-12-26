@@ -1,0 +1,30 @@
+id: top.sheets.torus-coverings
+kind: statement
+cluster: top-sheets
+status: draft
+title: The coverings of a torus
+gist: A torus has as many path connected coverings with n sheets as the sum of the divisors of n, and all the spaces
+  above are tori.
+body: |-
+  Let $T=S^1\times S^1$ and $n\ge1$.
+
+  (a) Up to isomorphism $T$ has exactly $\sigma(n)$ path connected coverings with $n$ sheets, where $\sigma(n)$ is the sum of the positive divisors of $n$. For each of them the space above is homeomorphic to $T$.
+
+  (b) For $n=2$ the three coverings are given by the maps
+  $$(z,w)\mapsto(z^2,w),\qquad(z,w)\mapsto(z,w^2),\qquad(z,w)\mapsto(zw,zw^{-1})$$
+  from $T$ to $T$. No two of them are isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.classification
+  capability: read
+  reason: Coverings and subgroups.
+relations:
+- relation: illuminates
+  target: top.coverings.classification
+  reason: Coverings with homeomorphic spaces need not be isomorphic.
+- relation: generalises
+  target: grp.sums.count-lattices
+  reason: The number of subgroups of index n, seen as a number of spaces.

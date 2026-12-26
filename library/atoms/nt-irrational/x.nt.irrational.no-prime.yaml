@@ -1,0 +1,25 @@
+id: x.nt.irrational.no-prime
+kind: problem
+cluster: nt-irrational
+status: draft
+title: Must it be a prime?
+gist: Show that the proof that e is transcendental works with integers that are coprime to a certain number in place
+  of primes.
+body: |-
+  In the proof that $e$ is transcendental a large prime $p$ is used. Suppose that $a_0+a_1e+\cdots+a_ne^n=0$ with integers $a_k$, $a_0\ne0$ and $n\ge1$. Take instead any integer $m>1$ that has no common divisor greater than $1$ with $n!\cdot a_0$, and
+  $$f(x)=\frac{x^{m-1}(x-1)^m\cdots(x-n)^m}{(m-1)!}.$$
+  Which steps stay true? Name infinitely many such $m$ without speaking of primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.transc.e.proof
+  capability: read
+  reason: The question is about this proof.
+exercises:
+- atom: nt.transc.e.proof
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

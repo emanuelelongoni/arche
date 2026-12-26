@@ -1,0 +1,30 @@
+id: x.fld.equation.biquadratic
+kind: problem
+cluster: fld-equation
+status: draft
+title: Four roots with two signs
+gist: For a quartic without odd powers the group is read off from two numbers that may or may not be squares.
+body: |-
+  Let $K$ be a field whose characteristic is not $2$, and let $f=x^4+bx^2+d$ be irreducible over $K$. Its roots are $u,-u,v,-v$. Let $G$ be its group.
+
+  (a) Show that $G$ has $4$ or $8$ elements.
+
+  (b) Show: if $d$ is a square in $K$, then $G$ consists of the identity and the three products of two disjoint exchanges of roots. If $d(b^2-4d)$ is a square in $K$, then $G$ is cyclic with $4$ elements. In all other cases $G$ has $8$ elements.
+
+  (c) Find the groups of $x^4-5x^2+5$, $x^4-2$ and $x^4+1$ over $\mathbb Q$.
+
+  Hint. What does a symmetry do to $uv$ and to $u^2-v^2$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.resolvent
+  capability: read
+  reason: Expressions and the group.
+exercises:
+- atom: fld.equation.resolvent
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,75 @@
+id: nt.irrational.lcm-upper.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: One half, one third, one seventh and one forty-second
+gist: Four unit fractions that add up to one give a quotient of factorials that has one factor p for every power
+  of a prime p between n over forty-two and n.
+body: |-
+  *The idea*
+
+  For every power of a prime $p$ between $\frac n{42}$ and $n$ a quotient of factorials should have a factor $p$, and it should be easy to estimate. Because $\frac12+\frac13+\frac17+\frac1{42}=1$, the quotient $M_n$ grows only like a power of a constant.
+
+  *The argument*
+
+  For real $x\ge0$ let $E(x)=\lfloor x\rfloor-\lfloor\frac x2\rfloor-\lfloor\frac x3\rfloor-\lfloor\frac x7\rfloor-\lfloor\frac x{42}\rfloor$.
+
+  *Step 1.* We have $0\le E(x)\le3$ for all $x\ge0$, and $E(x)\ge1$ for $1\le x<42$. Let $m=\lfloor x\rfloor$. Then $\lfloor\frac xk\rfloor=\lfloor\frac mk\rfloor$ for each integer $k\ge1$. Since $m=\frac m2+\frac m3+\frac m7+\frac m{42}$, the number $E(x)$ is the sum of the fractional parts of $\frac m2,\frac m3,\frac m7,\frac m{42}$. So it is an integer that is at least $0$ and less than $4$. For $1\le m<42$ the last fractional part is positive.
+
+  *Step 2.* Part (a) holds. Let $p$ be a prime. By [[nt.primes.legendre]] its exponent in $M_n$ is $\sum_{i\ge1}E(\frac n{p^i})$, because $\lfloor\lfloor\frac nk\rfloor/p^i\rfloor=\lfloor\frac n{kp^i}\rfloor$. By the first step this is not negative, and it is at least the number of $i\ge1$ with $\frac n{42}<p^i\le n$. The exponent of $p$ in $d_n$ is the number of $i\ge1$ with $p^i\le n$, and in $d_{\lfloor n/42\rfloor}$ it is the number of $i\ge1$ with $p^i\le\frac n{42}$.
+
+  *Step 3.* We have $M_n\le n^3\cdot2^{n/2}\,3^{n/3}\,7^{n/7}\,42^{n/42}$. Let $n_1,n_2,n_3,n_4$ be the four whole parts and $s$ their sum. By the first step $n-3\le s\le n$. In the multinomial expansion of $1=\bigl(\frac12+\frac13+\frac17+\frac1{42}\bigr)^s$ one member is
+  $$\frac{s!}{n_1!\,n_2!\,n_3!\,n_4!}\cdot2^{-n_1}3^{-n_2}7^{-n_3}42^{-n_4},$$
+  so it is at most $1$. And $\frac{n!}{s!}\le n^{n-s}\le n^3$.
+
+  *Step 4.* Part (b) holds. Let $C=2^{1/2}3^{1/3}7^{1/7}42^{1/42}$. By the second and the third step $d_n\le n^3C^n\,d_{\lfloor n/42\rfloor}$ for $n\ge1$. Use this again for $\lfloor\frac n{42}\rfloor$, and so on, until $0$ is reached. This takes at most $1+\ln n$ rounds, and the exponents of $C$ add up to at most $n(1+\frac1{42}+\frac1{42^2}+\cdots)=\frac{42}{41}n$. So
+  $$d_n\le n^{3(1+\ln n)}\,\bigl(C^{42/41}\bigr)^n.$$
+  Now $C^{42}=2^{22}\cdot3^{15}\cdot7^7$, and this is less than $3.03^{41}$. So $C^{42/41}<3.03$. Finally $n^{3(1+\ln n)}\le\bigl(\frac{3.1}{3.03}\bigr)^n$ for all large $n$, because $\frac{\ln n(1+\ln n)}n\to0$. $\blacksquare$
+
+  *Remarks*
+
+  (Hanson) With the whole sequence $2,3,7,43,1807,\ldots$ in place of four numbers one gets $d_n<3^n$ for all $n\ge1$. The true rate is $e$, by the prime number theorem.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.lcm-upper
+requires:
+- atom: nt.primes.legendre
+  capability: apply
+  reason: It gives the exponent of a prime in a factorial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $0\le E(x)\le3$ for all $x\ge0$, and $E(x)\ge1$ for $1\le x<42$.
+  title: A sum of whole parts
+- id: s2
+  output: Part (a) holds.
+  title: The least common multiple divides
+  after:
+  - s1
+- id: s3
+  output: We have $M_n\le n^3\cdot2^{n/2}\,3^{n/3}\,7^{n/7}\,42^{n/42}$.
+  title: The quotient of factorials is not too large
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: Repeat
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/LcmUpper.lean
+  declaration: Arche.Lessons.Next.N5Irrational.LcmUpper.lcmUpper
+  scope: 'Part (a): for n ≥ 1 the product of the four factorials divides n!, and d_n divides M_n d_⌊n/42⌋. Part
+    (b): there is an N with d_n ≤ 3.1^n for all n ≥ N; no value of N is given. The proof has the four steps of the
+    prose (Legendre''s formula, one member of the multinomial expansion obtained from three binomial expansions,
+    and the rounds n, ⌊n/42⌋, … as an induction on logarithms), including C^42 = 2^22·3^15·7^7 < 3.03^41. The remarks
+    (Hanson''s bound 3^n and the true rate e) are not formalised.'

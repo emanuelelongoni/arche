@@ -1,0 +1,27 @@
+id: top.turns.notes
+kind: statement
+cluster: top-turns
+status: draft
+title: How many bearings decide how often one went round
+gist: The number of turns is the sum of the shortest angles between notes if the path never gets opposite to the
+  last note, and without a bound on the speed no list of times is enough.
+body: |-
+  Let $S^1$ be the set of all complex numbers $z$ with $|z|=1$, let $e(t)=e^{2\pi it}$, and for $z\in S^1$ with $z\ne-1$ let $\ell(z)$ be the number in $(-\frac12,\frac12)$ with $e(\ell(z))=z$. Let $\alpha:[0,1]\to S^1$ be continuous with the lift $\widetilde\alpha$, and let $0=s_0<s_1<\dots<s_N=1$.
+
+  (a) If $\alpha(s)\ne-\alpha(s_{k-1})$ for all $k$ and all $s\in[s_{k-1},s_k]$, then
+  $$\widetilde\alpha(1)-\widetilde\alpha(0)=\sum_{k=1}^N\ell\Bigl(\frac{\alpha(s_k)}{\alpha(s_{k-1})}\Bigr).$$
+
+  (b) Let $L\ge0$ with $|\widetilde\alpha(s)-\widetilde\alpha(s')|\le L|s-s'|$ for all $s,s'$. Then the condition in (a) holds if $s_k-s_{k-1}<\frac1{2L}$ for all $k$, or if $L=0$.
+
+  (c) If $\alpha$ is a loop, there is a loop $\beta$ in $S^1$ with $\beta(s_k)=\alpha(s_k)$ for all $k$ and $\deg\beta=\deg\alpha+1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.path-lifting
+  capability: read
+  reason: The angle along a path.
+- atom: top.loops.degree
+  capability: read
+  reason: The degree of a loop is the number of its turns.

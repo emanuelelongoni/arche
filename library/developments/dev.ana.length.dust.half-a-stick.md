@@ -74,7 +74,7 @@ $$\begin{aligned}&\lambda^*(A_1 \cup A_2 \cup \cdots) \\ &\quad\le \lambda^*(A_1
 
 The whole never costs more than its parts. This was easy. But now one has to worry about the stick itself. Could somebody cover $[0, 1]$ with a very clever sequence that costs only one half? Then everything would fall apart.
 
-Nobody can. This is the only place where something must be known about the line, and [we know it][^promise]: open intervals that cover $[a, b]$ have together a length of more than $b - a$. If the intervals of a cover are not open, make the $n$-th one longer by $\frac\varepsilon{2^n}$ and open. This costs $\varepsilon$ more. So every cover costs at least $b - a$, and
+Nobody can. This is the only place where something must be known about the line, and [we know it][^promise]: open intervals that cover $[a, b]$ have together a length of more than $b - a$. If the intervals of a cover are not open, make the $n$-th one longer by $\frac\varepsilon{2^n}$ and open. This costs at most $\varepsilon$ more. So every cover costs at least $b - a$, and
 
 $$\lambda^*([a, b]) = b - a .$$
 
@@ -208,10 +208,10 @@ A set $A$ of real numbers is measurable if and only if for every $\varepsilon > 
 :::pause
 Let $A$ be measurable with $\lambda^*(A)$ finite. Find $O$. You need one good cover and one good cut.
 +++
-Take a cover of $A$ that costs less than $\lambda^*(A) + \frac\varepsilon2$. Make its intervals open and a little longer, for $\frac\varepsilon2$ more. Their union $O$ is open and costs less than $\lambda^*(A) + \varepsilon$. Now cut $O$ by $A$: $\lambda^*(O) = \lambda^*(A) + \lambda^*(O \setminus A)$. So $\lambda^*(O \setminus A) < \varepsilon$.
+Take a cover of $A$ that costs less than $\lambda^*(A) + \frac\varepsilon2$. Make its intervals open and a little longer, for at most $\frac\varepsilon2$ more. Their union $O$ is open and costs less than $\lambda^*(A) + \varepsilon$. Now cut $O$ by $A$: $\lambda^*(O) = \lambda^*(A) + \lambda^*(O \setminus A)$. So $\lambda^*(O \setminus A) < \varepsilon$.
 :::
 
-For *every* set $A$ there is an open set around it that costs hardly more than $A$. The point is that then the difference is cheap, and for this $A$ has to cut $O$ well. [The other direction][^other], and sets of infinite length, need a few lines more.
+For *every* set $A$ of finite outer length, measurable or not, there is an open set $O$ around it that costs less than $\lambda^*(A) + \varepsilon$. But only if $A$ cuts $O$ well does it follow that the difference $O \setminus A$ is cheap. [The other direction][^other], and sets of infinite length, need a few lines more.
 
 [^other]: [The whole proof](/atom/ana.length.open-outside). One uses that open sets cut well, and that a set is measurable if it differs from measurable sets by as little as one likes.
 

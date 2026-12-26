@@ -1,0 +1,55 @@
+id: grp.rows.normal-subgroups.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: Let the quotient act on itself
+gist: Each of the sets is the kernel of a representation, and a normal subgroup is the kernel of the regular representation
+  of the quotient, which falls into irreducible parts.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\rho$ have the character $\chi$. By [[grp.extensions.character-values]] $\chi(g)=\chi(e)$ holds exactly if $\rho(g)=1$. So $K_\chi$ is the kernel of $\rho$, a normal subgroup, and intersections of normal subgroups are normal.
+
+  *Step 2.* Let $N$ be a normal subgroup. Let $G$ act on $\mathbb C[G/N]$ by $g\cdot hN=ghN$. The element $g$ acts as the identity exactly if $ghN=hN$ for all $h$. For $h=e$ this gives $g\in N$, and for $g\in N$ it holds since $N$ is normal. So the kernel is $N$. By [[grp.extensions.complete-reducibility]] the space is a direct sum of irreducible invariant subspaces, with characters $\psi_1,\dots,\psi_k$. An element acts as the identity exactly if it does so on each summand. So $N=K_{\psi_1}\cap\dots\cap K_{\psi_k}$. This proves (a).
+
+  *Step 3.* If $\chi$ is irreducible and $K_\chi=G$, then $G$ acts trivially, so every line is invariant, the dimension is $1$, and $\chi$ is the trivial character. Let $G$ be simple and $\chi$ not trivial. Then $K_\chi\ne G$ is normal, so $K_\chi=\{e\}$. Conversely, let $K_\chi=\{e\}$ for all $\chi$ that are not trivial. By (a) every normal subgroup is an intersection of some of the sets $\{e\}$ and $G$, so it is $\{e\}$ or $G$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.normal-subgroups
+requires:
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: The set belonging to a character is a kernel.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: The regular representation of the quotient splits.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\rho$ have the character $\chi$.
+  title: Kernels
+- id: s2
+  output: Let $N$ be a normal subgroup.
+  title: Every normal subgroup
+- id: s3
+  output: If $\chi$ is irreducible and $K_\chi=G$, then $G$ acts trivially, so every line is invariant, the dimension
+    is $1$, and $\chi$ is the trivial character.
+  title: Simple groups
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s2
+  note: The regular representation of the quotient has finite dimension and splits.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/NormalSubgroups.lean
+  declaration: Arche.Lessons.Next.N11Rows.NormalSubgroups.normalSubgroups
+  scope: 'For a finite group, (a) a subset is a normal subgroup exactly if it is an intersection of sets K_χ for
+    a set of irreducible complex characters, where the empty set gives G, and (b) if G has more than one element,
+    G is simple exactly if K_χ = {e} for every irreducible χ that is not the trivial one. The proof follows Steps
+    1 to 3: K_χ is the kernel of ρ, the action on ℂ[G/N] has the kernel N and is split into irreducible subspaces,
+    and an irreducible character with K_χ = G has degree 1. The space ℂ[G/N] is written as the functions on G/N.
+    The two cited results on character values and complete reducibility are imported.'

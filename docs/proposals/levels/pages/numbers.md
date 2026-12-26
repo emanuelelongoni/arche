@@ -1019,7 +1019,7 @@ Ideals, units and the way primes behave.
    - *Missing, proof:* Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones. nt.frobenius.density states it without proof; the cyclotomic case is proved.
 4. **What does the group of an equation know about its factors modulo a prime?** *(bridge)* 5 atoms.
    - *Needs, traced:* [Which primes stay prime?](rings.md#gaussian)
-   - Joins: [What does the group of an equation do to its roots?](fields.md#group-of-equation) · [How do the fields in between match the subgroups?](fields.md#galois) · [Which numbers are whole in a larger field?](#whole-numbers)
+   - Joins: [How does one find the group of an equation without its roots?](fields.md#group-of-equation) · [How do the fields in between match the subgroups?](fields.md#galois) · [Which numbers are whole in a larger field?](#whole-numbers)
    - *For the writer:* A bridge between fields and numbers. Begin with the cubic polynomial whose four kinds of factorisation close the inquiry on whole numbers: three of them are the three cycle types of the symmetric group on three roots, and the fourth occurs for the one ramified prime.
 
 <a id="zeta-fields"></a>

@@ -1,0 +1,28 @@
+id: x.geo.helly.best-line
+kind: problem
+cluster: geo-helly
+status: draft
+title: The line with the smallest greatest error
+gist: How well a line can follow many measured points is decided by three of them.
+body: |-
+  Let $P_1,\dots,P_k$ be points $P_i=(x_i,y_i)$ of the plane with $x_1<x_2<\dots<x_k$ and $k\ge3$. The error of a line $y=ax+b$ is the greatest of the numbers $|y_i-ax_i-b|$.
+
+  (a) Show for $k=3$ that the smallest possible error is half of the vertical distance of $P_2$ from the line $P_1P_3$.
+
+  (b) Show that for $k\ge3$ the smallest possible error is the greatest of the smallest errors of three of the points.
+
+  (c) Find the best line for $(0,0)$, $(1,2)$, $(2,1)$, $(3,3)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: x.geo.convex.transversal
+  capability: apply
+  reason: It says when a line meets many vertical segments.
+exercises:
+- atom: geo.convex.helly
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

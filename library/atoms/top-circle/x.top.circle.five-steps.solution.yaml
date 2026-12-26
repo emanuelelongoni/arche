@@ -1,0 +1,50 @@
+id: x.top.circle.five-steps.solution
+kind: solution
+cluster: top-circle
+status: draft
+title: One inequality at one point
+gist: Whenever the orbit passes a whole number, a fraction is a bound for the rotation number.
+body: |-
+  *Answer*
+
+  (b) Yes. (c) A thousand steps are enough.
+
+  *The argument*
+
+  *Step 1.* Let $q\ge1$ and $p$ be integers and let $x$ be a point. If $F^q(x)\ge x+p$, then $\rho(F)\ge\frac pq$, and if $F^q(x)\le x+p$, then $\rho(F)\le\frac pq$. If $\rho(F)<\frac pq$, then $F^q(x)<x+p$ for all $x$ by [[top.circle-maps.continuity]] (a). This gives the first claim, and the second one follows in the same way.
+
+  *Step 2.* Part (a) holds. We have $F^5(0)=2.02\ge2$, so $\rho(F)\ge\frac25$. We have $F^2(0)=0.77\le1$, so $\rho(F)\le\frac12$.
+
+  *Step 3.* The numbers can belong to a map with the rotation number $\frac12$. After moving by integers the measurements say
+  $$F(0)=0.41,\quad F(0.18)=0.62,\quad F(0.41)=0.77,\quad F(0.62)=1.02,\quad F(0.77)=1.18,\quad F(1)=1.41.$$
+  Prescribe in addition $F(0.01)=0.5$ and $F(0.5)=1.01$, and let $F$ be linear between neighbouring points. The values increase with the points, so $F$ is strictly increasing on $[0,1]$, and it extends to $\mathbb R$ by $F(x+1)=F(x)+1$. As $F^2(0.01)=1.01$, Step 1 with $q=2$ and $p=1$ gives $\rho(F)=\frac12$.
+
+  *Step 4.* After $n$ steps the rotation number is known up to $\frac1n$. Let $p$ be the integer with $p\le F^n(0)<p+1$. By Step 1 $\frac pn\le\rho(F)\le\frac{p+1}n$. Take $n=1000$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.circle.five-steps
+requires:
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: One inequality between an iterate and a translation at one point bounds the rotation number.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $q\ge1$ and $p$ be integers and let $x$ be a point.
+- id: s2
+  output: Part (a) holds.
+- id: s3
+  output: The numbers can belong to a map with the rotation number $\frac12$.
+- id: s4
+  output: After $n$ steps the rotation number is known up to $\frac1n$.
+lean:
+  path: lean/Arche/Lessons/Astra/TopCircle3/Five.lean
+  declaration: Arche.Lessons.Astra.TopCircle3.Five.five_steps
+  scope: Both bounds, an explicit strictly increasing piecewise linear lift attaining one half, the interval of
+    width 1/n and the thousand-step estimate.

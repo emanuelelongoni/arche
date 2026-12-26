@@ -825,3 +825,15 @@ with Fig("meadowwalk", 196) as f:
     f.dot(*O, "c"); f.text(O[0] - 12, O[1] + 4, "_O_")
     for (x, y), n, dx, dy in zip(Q, ("(1, 1)", "(5, 2)", "(4, 5)", "(2, 4)"), (8, 6, 8, -8), (18, 16, -4, -8)):
         f.dot(x, y, "a", 4); f.text(x + dx, y + dy, n, "end" if dx < 0 else "start", 12)
+
+# A recording of four numbers, cut into 3 times one pattern, 2 times another, and a rest.
+with Fig("tworhythms", 236) as f:
+    rows = [((6, 0, -2, -4), "_v_"), ((3, 3, -3, -3), "3_a_"), ((2, -2, 2, -2), "2_b_"), ((1, -1, -1, 1), "rest")]
+    y0 = 40
+    for k, (row, name) in enumerate(rows):
+        f.line(44, y0, 224, y0, "h"); f.text(34, y0 + 4, name, "end")
+        for i, x in enumerate(row):
+            if x:
+                f.path(f"M{66 + 44 * i} {y0}V{y0 - 6 * x}", "x" if k == 3 else "band", "" if k == 3 else ' fill="none" stroke="var(--moss-soft)" stroke-width="7"')
+            f.dot(66 + 44 * i, y0 - 6 * x, "a", 3)
+        y0 += (56, 48, 40, 0)[k]

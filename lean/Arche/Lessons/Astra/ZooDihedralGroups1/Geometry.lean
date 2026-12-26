@@ -38,16 +38,29 @@ lemma outside (k : ZMod n) : sr k ∉ zpowers (ρ n) := by
   rintro ⟨j,h⟩
   simp [ρ] at h
 
-lemma generated (k : ZMod n) : Subgroup.closure {ρ n,sr k} = ⊤ := by
-  let H := Subgroup.closure {ρ n,sr k}
-  have hr : zpowers (ρ n) ≤ H := zpowers_le.mpr (subset_closure (by simp))
-  apply eq_top_iff.mpr
-  rintro (j | j) _
-  · exact hr (rotations j)
-  · simpa using H.mul_mem (subset_closure (show sr k ∈ ({ρ n,sr k} : Set _) by simp))
-      (hr (rotations (j-k)))
-
 variable [NeZero n]
+
+/-- Every image of the relabelling lies in the generated group. The resulting
+injection forces the subgroup to have the full order 2n. -/
+lemma generated (k : ZMod n) (φ : MulAut (DihedralGroup n))
+    (hφ : ∀ j : ℤ, φ (ρ n ^ j) = ρ n ^ j ∧ φ (σ n * ρ n ^ j) = sr k * ρ n ^ j) :
+    Subgroup.closure {ρ n,sr k} = ⊤ := by
+  let H := Subgroup.closure {ρ n,sr k}
+  have hr : ρ n ∈ H := subset_closure (by simp)
+  have hs : sr k ∈ H := subset_closure (by simp)
+  have img (g : DihedralGroup n) : φ g ∈ H := by
+    rcases g with i | i
+    · obtain ⟨j,rfl⟩ := ZMod.intCast_surjective i
+      rw [← r_one_zpow, (hφ j).1]
+      exact H.zpow_mem hr j
+    · obtain ⟨j,rfl⟩ := ZMod.intCast_surjective i
+      rw [show sr (j : ZMod n) = σ n * ρ n ^ j by simp [σ,ρ],(hφ j).2]
+      exact H.mul_mem hs (H.zpow_mem hr j)
+  let f (g : DihedralGroup n) : H := ⟨φ g,img g⟩
+  have inj : Function.Injective f := fun _ _ h => φ.injective (congrArg Subtype.val h)
+  apply Subgroup.eq_of_le_of_card_ge le_top
+  rw [card_top]
+  exact Nat.card_le_card_of_injective f inj
 
 lemma complement :
     (zpowers (ρ n)).index = 2 ∧ (zpowers (ρ n)).Normal ∧
@@ -288,7 +301,7 @@ lemma fix_eq (k x : ZMod n) : x ∈ fixedVerts k ↔ 2*x = -k := by
 
 lemma swaps_eq (k x : ZMod n) : x ∈ swaps k ↔ 2*x = -k-1 := by
   unfold swaps
-  simp only [Set.mem_setOf,labels,v_injective.eq_iff]
+  simp only [Set.mem_ofPred,labels,v_injective.eq_iff]
   constructor
   · intro h
     linear_combination -h.1
@@ -314,6 +327,7 @@ lemma odd_axes (ho : Odd n) (k : ZMod n) :
     · rintro rfl
       linear_combination hx + he
 
+omit [NeZero n] in
 lemma double_even (hn : 3 ≤ n) (he : Even n) (k : ℕ) :
     (∃ x : ZMod n, x ≠ x + (n/2 : ℕ) ∧
       {y : ZMod n | 2*y = -((2*k : ℕ) : ZMod n)} = {x,x + (n/2 : ℕ)}) ∧
@@ -322,18 +336,18 @@ lemma double_even (hn : 3 ≤ n) (he : Even n) (k : ℕ) :
   · refine ⟨-(k : ZMod n),fun h => half_ne_zero hn (by exact add_left_cancel (by simpa using h.symm :
       -(k : ZMod n) + (n/2 : ℕ) = -(k : ZMod n) + 0)),?_⟩
     ext y
-    simp only [Set.mem_setOf,Set.mem_insert_iff,Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred,Set.mem_insert_iff,Set.mem_singleton_iff]
     rw [← mirror_eq_iff hn he,mirror,mirror,reflect_injective.eq_iff]
     push_cast
     rw [mul_neg,eq_comm]
   · ext y
-    simp only [Set.mem_setOf,Set.notMem_empty,iff_false]
+    simp only [Set.mem_ofPred,Set.notMem_empty,iff_false]
     intro h
     exact reflect_odd_fixes_none he k (-y) (by rw [reflect_apply]; linear_combination h)
 
 lemma even_axes (hn : 3 ≤ n) (he : Even n) (k : ZMod n) :
-    (Even k.val → ∃ x, x ≠ x + (n/2 : ℕ) ∧ fixedVerts k = {x,x + (n/2 : ℕ)} ∧ swaps k = ∅) ∧
-    (Odd k.val → ∃ x, x ≠ x + (n/2 : ℕ) ∧ swaps k = {x,x + (n/2 : ℕ)} ∧ fixedVerts k = ∅) := by
+    (Even k.val → ∃ x : ZMod n, x ≠ x + (n/2 : ℕ) ∧ fixedVerts k = {x,x + (n/2 : ℕ)} ∧ swaps k = ∅) ∧
+    (Odd k.val → ∃ x : ZMod n, x ≠ x + (n/2 : ℕ) ∧ swaps k = {x,x + (n/2 : ℕ)} ∧ fixedVerts k = ∅) := by
   have eq₁ : fixedVerts k = {y : ZMod n | 2*y = -(k.val : ZMod n)} := by
     ext y
     simp [fix_eq]
@@ -374,6 +388,46 @@ lemma half_count (he : Even n) (e : ℕ) (h : e ≤ 1) :
     · rintro ⟨i,rfl⟩
       exact ⟨_,rfl,by rw [val];omega⟩
   rw [eq,← Nat.card_coe_set_eq,← Nat.card_congr (Equiv.ofInjective _ inj),Nat.card_fin]
+
+def onAxis (k : ZMod n) (y : Vec) : Prop :=
+  ∃ x : ℝ, y = x • u (theta n k.val / 2)
+
+lemma axis_points (k x : ZMod n) :
+    (x ∈ fixedVerts k → onAxis k (xy (v x))) ∧
+    (x ∈ swaps k → onAxis k ((1/2 : ℝ) • (xy (v x) + xy (v (x+1))))) := by
+  have act (z : ℂ) : mirrorMat (theta n k.val) *ᵥ xy z = xy (plane n (sr k) z) := by
+    rw [← (matrices (n := n) k.val z).2]
+    simp [ρ,σ]
+  obtain ⟨_,_,_,_,_,_,fix⟩ := facts (n := n) k.val
+  constructor
+  · intro hx
+    apply (fix _).mp
+    rw [act,show plane n (sr k) (v x) = v x from hx]
+  · rintro ⟨hx,hy⟩
+    apply (fix _).mp
+    rw [mulVec_smul,mulVec_add,act,act,hx,hy,add_comm]
+
+theorem axis_convention (hn : 3 ≤ n) (k : ZMod n) :
+    (∀ x, plane n (sr k) (v x) = v (-x-k)) ∧
+    (∀ x, (x ∈ fixedVerts k → onAxis k (xy (v x))) ∧
+      (x ∈ swaps k → onAxis k ((1/2 : ℝ) • (xy (v x) + xy (v (x+1)))))) ∧
+    (Odd n → ∃ x, fixedVerts k = {x} ∧ swaps k = {x + (n/2 : ℕ)} ∧
+      x + (n/2 : ℕ) + 1 = x - (n/2 : ℕ)) ∧
+    (Even n →
+      ((Even k.val → ∃ x : ZMod n, x ≠ x + (n/2 : ℕ) ∧ fixedVerts k = {x,x + (n/2 : ℕ)} ∧ swaps k = ∅) ∧
+       (Odd k.val → ∃ x : ZMod n, x ≠ x + (n/2 : ℕ) ∧ swaps k = {x,x + (n/2 : ℕ)} ∧ fixedVerts k = ∅)) ∧
+      ∀ e : ℕ, e ≤ 1 → {g : DihedralGroup n | ∃ j : ZMod n, g = sr j ∧ j.val % 2 = e}.ncard = n/2) ∧
+    sr k = σ n * ρ n ^ k.val ∧ orderOf (sr k) = 2 ∧ sr k * ρ n * sr k = (ρ n)⁻¹ ∧
+    Subgroup.closure {ρ n,sr k} = ⊤ ∧
+    ∃ φ : MulAut (DihedralGroup n), ∀ j : ℤ,
+      φ (ρ n ^ j) = ρ n ^ j ∧ φ (σ n * ρ n ^ j) = sr k * ρ n ^ j := by
+  have ha (j : ℤ) : dihedralAut (1,k) (ρ n ^ j) = ρ n ^ j ∧
+      dihedralAut (1,k) (σ n * ρ n ^ j) = sr k * ρ n ^ j := by
+    simp [ρ,σ,dihedralAut,add_comm]
+  refine ⟨labels k,axis_points k,fun ho => odd_axes ho k,fun he =>
+    ⟨even_axes hn he k,half_count he⟩,by simp [σ,ρ],orderOf_sr k,?_,generated k _ ha,
+    dihedralAut (1,k),ha⟩
+  simp [ρ]
 
 end
 end Arche.Lessons.Astra.ZooDihedralGroups1.Geometry

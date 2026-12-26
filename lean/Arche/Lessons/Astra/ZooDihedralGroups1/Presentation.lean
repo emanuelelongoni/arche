@@ -104,25 +104,61 @@ def conclusions (n : ℕ) (u v : G) : Prop :=
     (Function.Bijective f ↔ orderOf u = n ∧ v ∉ zpowers u)) ∧
   (3 ≤ n → orderOf u = n → v ∉ zpowers u ∧ v ≠ 1)
 
+lemma forms [NeZero n] (gen : Gen u v) (h : Laws n u v) :
+    (∀ g : G, ∃ k : ℕ, k < n ∧ (g = u^k ∨ g = v*u^k)) ∧ Finite G ∧ Nat.card G ≤ 2*n := by
+  let N : Subgroup G := {
+    carrier := {g | ∃ a k : ℤ, g = v^a * u^k}
+    one_mem' := ⟨0,0,by simp⟩
+    mul_mem' := by
+      rintro _ _ ⟨a,k,rfl⟩ ⟨b,l,rfl⟩
+      exact ⟨_,_,multiply h a b k l⟩
+    inv_mem' := by
+      rintro _ ⟨a,k,rfl⟩
+      have e := multiply h 0 (-a) (-k) 0
+      refine ⟨_,_,Eq.trans ?_ e⟩
+      simp [mul_inv_rev] }
+  have full : N = ⊤ := by
+    apply top_unique
+    unfold Gen at gen
+    rw [← gen,closure_le]
+    rintro _ (rfl|rfl)
+    · exact ⟨0,1,by simp⟩
+    · exact ⟨1,0,by simp⟩
+  have rep (g : G) : ∃ k : ℕ, k < n ∧ (g = u^k ∨ g = v*u^k) := by
+    obtain ⟨a,k,rfl⟩ := (show g ∈ N by rw [full]; exact mem_top _)
+    let i := (k:ZMod n)
+    have red : u ^ k = u ^ i.val := by
+      rw [← power_int h.1 k]
+      simpa only [Int.cast_natCast,ZMod.natCast_zmod_val,zpow_natCast] using power_int h.1 (i.val:ℤ)
+    refine ⟨i.val,i.val_lt,?_⟩
+    rw [red]
+    rcases Int.even_or_odd' a with ⟨m,rfl|rfl⟩
+    · left; rw [zpow_mul,zpow_ofNat,h.2.1,one_zpow,one_mul]
+    · right; rw [zpow_add,zpow_mul,zpow_ofNat,h.2.1,one_zpow,one_mul,zpow_one]
+  let read : Bool × Fin n → G := fun z => if z.1 then v*u^z.2.val else u^z.2.val
+  have sur : Function.Surjective read := by
+    intro g
+    obtain ⟨k,hk,rfl|rfl⟩ := rep g
+    · exact ⟨(false,⟨k,hk⟩),rfl⟩
+    · exact ⟨(true,⟨k,hk⟩),rfl⟩
+  refine ⟨rep,Finite.of_surjective read sur,?_⟩
+  simpa [Nat.card_prod] using Nat.card_le_card_of_surjective read sur
+
 lemma finish [NeZero n] (gen : Gen u v) (h : Laws n u v) (f : DihedralGroup n →* G)
     (hf : values u v f) : conclusions n u v := by
-  have sur := onto gen hf.1 hf.2
-  have : Finite G := Finite.of_surjective f sur
-  have bound := Nat.card_le_card_of_surjective f sur
-  rw [DihedralGroup.nat_card] at bound
+  obtain ⟨rep,fin,bound⟩ := forms gen h
+  have sur : Function.Surjective f := by
+    intro g
+    obtain ⟨k,_,rfl|rfl⟩ := rep g
+    · exact ⟨(r 1)^k,by rw [map_pow,hf.1]⟩
+    · exact ⟨sr 0 * (r 1)^k,by rw [map_mul,map_pow,hf.1,hf.2]⟩
   have size := f.ker.index_mul_card
   rw [index_ker,f.range_eq_top_of_surjective sur,card_top,DihedralGroup.nat_card] at size
   have bij : Nat.card G = 2*n ↔ Function.Bijective f := by
     rw [Nat.bijective_iff_surjective_and_card,DihedralGroup.nat_card,and_iff_right sur,eq_comm]
-  refine ⟨?_,multiply h,this,bound,⟨_,size.symm⟩,
+  refine ⟨rep,multiply h,fin,bound,⟨_,size.symm⟩,
     ⟨f,hf,fun g hg => determined hg hf,sur,
       ⟨(QuotientGroup.quotientKerEquivOfSurjective f sur).symm⟩,size,bij,?_⟩,?_⟩
-  · intro g
-    obtain ⟨i|i,rfl⟩ := sur g
-    · refine ⟨i.val,i.val_lt,.inl ?_⟩
-      rw [← hf.1,← map_pow,r_one_pow,ZMod.natCast_zmod_val]
-    · refine ⟨i.val,i.val_lt,.inr ?_⟩
-      rw [← hf.1,← hf.2,← map_pow,← map_mul,r_one_pow,ZMod.natCast_zmod_val,sr_mul_r,zero_add]
   · constructor
     · intro b
       refine ⟨?_,?_⟩
@@ -205,7 +241,7 @@ theorem polygon_map [NeZero n] (gen : Gen u v) (h : Laws n u v) :
     (Nat.card (P n) = 2*n ∧ ∃ e : P n ≃* DihedralGroup n,
       e (A n) = .r 1 ∧ e (B n) = .sr 0) ∧ conclusions n u v := by
   obtain ⟨gp,hp⟩ := presented n
-  obtain ⟨_,_,fin,bound,_⟩ := direct_result gp hp
+  obtain ⟨_,fin,bound⟩ := forms gp hp
   obtain ⟨gd,hd⟩ := polygon n
   obtain ⟨ψ,ha,hb,sur⟩ := vonDyck gd hd
   have le := Nat.card_le_card_of_surjective ψ sur

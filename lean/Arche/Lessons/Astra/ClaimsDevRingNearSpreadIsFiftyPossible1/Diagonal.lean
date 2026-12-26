@@ -23,12 +23,13 @@ private theorem count (K : Type) [Field K] (k : Fin 100)
     simp [h]
   rw [hs, Fin.card_Iio]
 
+set_option maxHeartbeats 800000 in
 theorem certificate :
     (A.map (Int.castRingHom (ZMod 2))).rank = 40 ∧
     (A.map (Int.castRingHom (ZMod 3))).rank = 42 ∧
     (A.map (Int.castRingHom (ZMod 5))).rank = 39 ∧
     (A.map (Int.castRingHom ℝ)).rank = 50 := by
-  refine ⟨count _ 40 ?_, count _ 42 ?_, count _ 39 ?_, count _ 50 ?_⟩
+  refine ⟨count (ZMod 2) 40 ?_, count (ZMod 3) 42 ?_, count (ZMod 5) 39 ?_, count ℝ 50 ?_⟩
   all_goals
     intro i
     unfold entries

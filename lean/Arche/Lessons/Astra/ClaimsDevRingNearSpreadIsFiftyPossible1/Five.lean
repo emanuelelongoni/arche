@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible1.Fiber
 
 namespace Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible1.Five
 
@@ -29,12 +30,25 @@ theorem exampleQuotient :
     · rintro ⟨w, rfl⟩
       refine ⟨-w 0, ?_⟩
       simp [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-      <;> ring
+      ring
     · rintro ⟨k, hk⟩
       norm_num at hk
       refine ⟨![-k, v 0 + 3*k], ?_⟩
       funext i
-      fin_cases i <;> simp [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> linarith
+      fin_cases i <;> simp [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      linarith
   exact ⟨(Submodule.quotEquivOfEq _ _ ker).trans (residue.quotKerEquivOfSurjective onto)⟩
+
+open scoped TensorProduct
+
+theorem certificate :
+    (∀ {R : Type*} [CommRing R] {m n : ℕ} (A : Matrix (Fin m) (Fin n) R)
+      (P : Ideal R) [P.IsPrime],
+      Module.finrank P.ResidueField
+        (P.ResidueField ⊗[R] ((Fin m → R) ⧸ Submodule.span R (Set.range A.col))) =
+        m - (A.map (algebraMap R P.ResidueField)).rank) ∧
+    Nonempty (((Fin 2 → ℤ) ⧸ Submodule.span ℤ
+      (Set.range (!![3,1;1,2] : Matrix (Fin 2) (Fin 2) ℤ).col)) ≃ₗ[ℤ] ZMod 5) :=
+  ⟨fun A P => Fiber.dimension A P, exampleQuotient⟩
 
 end Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible1.Five

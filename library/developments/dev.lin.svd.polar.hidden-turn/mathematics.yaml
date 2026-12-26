@@ -4,14 +4,15 @@
   claim: 'For S = (1 1; 0 1), P = (2 1; 1 3)/sqrt 5 and U = (2 1; -1 2)/sqrt 5: P is symmetric with positive eigenvalues, P^2 = S^T S, U^T U = 1 and S =
     UP.'
   lean:
-    path: lean/Arche/Developments/HiddenTurn/Claim1.lean
-    declaration: Arche.Developments.HiddenTurn.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn1/Shear.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Shear.m1
+    scope: "Explicit real shear matrices. The trace and determinant give strict positivity of both eigenvalues. Entrywise calculations establish symmetry, the two Gram identities and the factorization."
 - id: m2
   place: '"The nearest map without stretching"'
-  claim: Let A be a real n by n matrix with A v_i = s_i u_i. For every Q with Q^T Q = 1 the sum of the squares of the entries of A - Q is at least the sum
-    of (s_i - 1)^2, with equality for Q v_i = u_i (all i). If all s_i > 0, equality holds only for this Q.
+  claim: Let v_1, ..., v_n and u_1, ..., u_n be orthonormal bases of R^n, and let A be the real n by n matrix with A v_i = s_i u_i, where all s_i >= 0. For every
+    Q with Q^T Q = 1 the sum of the squares of the entries of A - Q is at least the sum of (s_i - 1)^2, with equality exactly if Q v_i = u_i for all i
+    with s_i > 0. So Q v_i = u_i (all i) gives equality, and if all s_i > 0, only this Q does.
   lean:
     path: lean/Arche/Developments/HiddenTurn/Claim2.lean
     declaration: Arche.Developments.HiddenTurn.Claim2.certificate
@@ -21,16 +22,16 @@
   place: The problem "Does the order matter?"
   claim: 'For A = UP invertible, P positive, U*U = 1: A = P''U with P'' = U P U* the positive root of A A*, and UP = PU if and only if A A* = A* A.'
   lean:
-    path: lean/Arche/Developments/HiddenTurn/Claim3.lean
-    declaration: Arche.Developments.HiddenTurn.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn1/Order.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Order.m3
+    scope: "For every real or complex square polar factorization, even singular, proves the reversed product with positive factor U P U*, identifies its square and unique positive root, and proves both implications of the normality criterion."
 - id: m4
   place: The problem "A way through the invertible matrices"
   claim: Every real matrix of size 2 with positive determinant is joined to 1 by a path of invertible matrices. No path of invertible matrices joins matrices
     whose determinants have different signs. So there are exactly two path components.
   lean:
-    path: lean/Arche/Developments/HiddenTurn/Claim4.lean
-    declaration: Arche.Developments.HiddenTurn.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn1/Paths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Paths.m4
+    scope: "For real 2 by 2 matrices gives the straight stretch path, joins each determinant sign to its representative, separates opposite signs by continuity, and counts exactly two path components."

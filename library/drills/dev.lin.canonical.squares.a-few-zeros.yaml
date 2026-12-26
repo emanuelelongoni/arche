@@ -26,10 +26,10 @@ piles:
     - 2
     explanation: The chain of length $7$ falls into $4$ and $3$, and the chain of length $4$ into $2$ and $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AFewZeros.lean
-      declaration: Arche.Drills.Items.AFewZeros.halves
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros2/Halves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros2.Halves.halves
+      scope: "Explicit reindexing into four chains of lengths 4, 3, 2, 2 and uniqueness of the lengths for any chain basis."
   - id: dev.lin.canonical.squares.a-few-zeros/which-have-roots
     marks: {purpose: roots-from-chain-lengths, capability: explain, about: [lin.canonical.square-root], needs: [], world: square
         roots of operators, load: 2, belief: A chain of length one always helps.}
@@ -52,10 +52,10 @@ piles:
       of length one may stay alone. In the first list, $2$ is alone. In the second, join $2$ and $1$. In the third, $3$
       and $1$ differ by two. In the fourth, join $2$ and $2$. In the fifth, join $3$ and $2$, and $1$ stays alone.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AFewZeros.lean
-      declaration: Arche.Drills.Items.AFewZeros.which_have_roots
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros2/Join.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros2.Join.which_have_roots
+      scope: "All five options over any field, with chain bases of lengths 3, 4 and 5 plus 1 for the three square roots."
 - name: falls
   title: No odd number twice
   show: 2
@@ -83,10 +83,10 @@ piles:
       second, $2, 2$ for the third, where the rank stays $5$, and none for the last. Only the second has an odd number twice
       in a row. The last $T$ is invertible, and $0$ is even.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AFewZeros.lean
-      declaration: Arche.Drills.Items.AFewZeros.read_the_ranks
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros2/Ranks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros2.Ranks.certificate
+      scope: "Realizes all four rank sequences in dimension nine and checks each root decision from consecutive drops, including invertibility in the final case."
   - id: dev.lin.canonical.squares.a-few-zeros/least-zeros
     marks: {purpose: zeros-that-do-not-help, capability: apply, about: [lin.canonical.square-root], needs: [], world: square
         roots of operators, load: 2}
@@ -99,7 +99,7 @@ piles:
       is. In chains: the chain of length $5$ needs a partner of length $4$, $5$ or $6$, and zeros give only chains of length
       one. For a chain of length two they are enough.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AFewZeros.lean
-      declaration: Arche.Drills.Items.AFewZeros.least_zeros
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalSquaresAFewZeros2/Zeros.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros2.Zeros.least_zeros
+      scope: "The padded shift matrices never have a square root for length five. Includes the 0 to 100 count, exact falls, partner constraint and length-two contrast."

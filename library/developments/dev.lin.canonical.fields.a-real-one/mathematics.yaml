@@ -4,33 +4,33 @@
   claim: Real matrices with AP = PB for an invertible complex P satisfy A(X + rY) = (X + rY)B with X + rY invertible for some real r, where P = X + iY.
     Over the field with two elements this fails for P = diag(1, w, w^2) over the field with four elements.
   lean:
-    path: lean/Arche/Developments/ARealOne/Claim1.lean
-    declaration: Arche.Developments.ARealOne.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne1/RealPencil.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.RealPencil.m1
+    scope: "Real and imaginary parts intertwine, with finitely many bad real parameters. The diagonal example over a four-element extension is invertible, yet all binary linear combinations fail. Its nonzero determinant polynomial vanishes at both binary inputs."
 - id: m2
   place: '"A gift: the transpose"'
   claim: For A = (0 -c; 1 -b) and S = (0 1; 1 -b) over a field, S and SA are symmetric, S is invertible, and SA = A^T S. For the companion matrix of a monic
     f of degree d >= 1 the matrix S with entries l(t^i t^j), where l is the coefficient of t^(d-1) in the remainder modulo f, does the same.
   lean:
-    path: lean/Arche/Developments/ARealOne/Claim2.lean
-    declaration: Arche.Developments.ARealOne.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne1/Companion.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.Companion.m2
+    scope: "For both the displayed pair and the companion of any positive-degree monic polynomial over any field, the specified S is invertible, S and SA are symmetric, and SA = AᵀS. Includes the explicit two-by-two product."
 - id: m3
   place: '"Fewer numbers than a field"'
   claim: 'For A = (0 -5; 1 0) and B = (-1 -3; 2 1): det(v, Av) = x^2 + 5y^2, det(v, Bv) = 2x^2 + 2xy + 3y^2, and the second is never 1 or -1 for integers
     x, y.'
   lean:
-    path: lean/Arche/Developments/ARealOne/Claim3.lean
-    declaration: Arche.Developments.ARealOne.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne1/Turn.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.Turn.m3
+    scope: "Both determinants computed from the actual columns. The sum of squares decomposition rules out both unit values for the second matrix at every integer vector."
 - id: m4
   place: The problem "Only one quarter turn"
   claim: Every integer matrix A of size 2 with A^2 = -I is P J P^(-1) with J = (0 -1; 1 0) and P in GL_2(Z).
   lean:
-    path: lean/Arche/Developments/ARealOne/Claim4.lean
-    declaration: Arche.Developments.ARealOne.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne1/Turn.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.Turn.m4
+    scope: "Every integral two-by-two matrix squaring to minus the identity is P J P⁻¹ for P in GL₂(ℤ). Minimal nonzero absolute determinant and nearest integers give a surjective frame, using the adjugate to clear denominators."

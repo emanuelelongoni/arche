@@ -22,7 +22,7 @@ What else could one try, made from $X$ and $Y$?
 
 ## One of infinitely many
 
-Every matrix $X + rY$ with a real number $r$ satisfies $A(X + rY) = (X + rY)B$. There are infinitely many of them. We need only one that is invertible.
+Every matrix $X + rY$ with a real number $r$ satisfies $A(X + rY) = (X + rY)B$. So there are infinitely many numbers $r$ to try. We need only one for which $X + rY$ is invertible.
 
 :::pause
 Look at $f(z) = \det(X + zY)$. What kind of function is it? What do you know about $f(i)$? Conclude.
@@ -112,7 +112,7 @@ $$S = \begin{pmatrix} 0 & 1 \\ 1 & -b \end{pmatrix}, \qquad SA = \begin{pmatrix}
 
 Both $S$ and $SA$ are symmetric. So $SA = (SA)^{\mathsf T} = A^{\mathsf T}S$, and $S$ is invertible. For larger pieces [something similar works][^larger].
 
-[^larger]: Think of the piece as the polynomials modulo $f$, with $T$ as multiplication by $t$. Let $\lambda(g)$ be the coefficient of $t^{d-1}$ in the remainder of $g$, where $d$ is the degree of $f$. The entries of $S$ are the numbers $\lambda(t^it^j)$. It does not matter which factor is multiplied by $t$, and this is the equation $SA = A^{\mathsf T}S$.
+[^larger]: Think of the piece as the polynomials modulo $f$, with $T$ as multiplication by $t$. Let $\lambda(g)$ be the coefficient of $t^{d-1}$ in the remainder of $g$, where $d$ is the degree of $f$. The entries of $S$ are the numbers $\lambda(t^it^j)$. It does not matter which factor is multiplied by $t$, and this is the equation $SA = A^{\mathsf T}S$. Moreover, the entry is $0$ for $i + j < d - 1$ and $1$ for $i + j = d - 1$. So $S$ with its columns in reverse order is triangular with $1$ on the diagonal, and $S$ is invertible.
 
 :::atom lin.second.transpose | A matrix as a product of two symmetric ones
 (Frobenius) Let $K$ be a field and $A$ an $n \times n$ matrix over $K$ with $n \ge 1$.

@@ -1,0 +1,22 @@
+id: ana.integrate.in-measure
+kind: statement
+cluster: ana-integrate
+status: draft
+title: Convergence in measure
+gist: Three ways to converge are joined by one that only asks how large the set of bad points is.
+body: |-
+  Let $\mu$ be a measure on $X$, and let $f$ and $f_1,f_2,\ldots$ be measurable functions $X\to\mathbb C$. The sequence *converges to $f$ in measure* if $\mu(\{|f_n-f|>\varepsilon\})\to0$ for every $\varepsilon>0$.
+
+  (a) If $\int|f_n-f|^p\,d\mu\to0$ for some $p$ with $1\le p<\infty$, then $f_n\to f$ in measure.
+
+  (b) If $f_n\to f$ in measure, some subsequence converges to $f$ almost everywhere.
+
+  (c) If $\mu(X)<\infty$ and $f_n\to f$ almost everywhere, then $f_n\to f$ in measure.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measurable functions and what almost everywhere means.

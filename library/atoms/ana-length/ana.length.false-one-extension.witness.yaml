@@ -1,0 +1,32 @@
+id: ana.length.false-one-extension.witness
+kind: witness
+cluster: ana-length
+status: draft
+title: Simple sets that all have infinite measure
+gist: If each simple set is empty or infinite, counting once and counting twice cannot be told apart by simple sets.
+body: |-
+  Let $X=\mathbb Q$, and let $\mathcal A_0$ consist of all finite unions of sets $\{x\in\mathbb Q:a\le x<b\}$ with $-\infty\le a<b\le\infty$, and of $\varnothing$. This is an algebra. For $B\subseteq\mathbb Q$ let $\mu(B)$ be the number of elements of $B$, which may be $\infty$, and let $\nu(B)=2\mu(B)$. Both are measures. A set in $\mathcal A_0$ that is not empty has infinitely many elements. So $\mu=\nu$ on $\mathcal A_0$.
+
+  For $q\in\mathbb Q$ the set $\{q\}$ is the intersection of the sets $\{x\in\mathbb Q:q\le x<q+\frac1n\}$. So it is in $\sigma(\mathcal A_0)$. But $\mu(\{q\})=1$ and $\nu(\{q\})=2$.
+
+  *What is true*
+
+  If $X$ is a union of countably many simple sets of finite measure, part (b) of [[ana.length.extension]] holds. Here $X$ is a countable union of sets of finite measure, the sets with one element, but these are not simple.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+refutes: ana.length.false-one-extension
+requires:
+- atom: ana.length.false-one-extension
+  capability: read
+  reason: Test the claim on an algebra whose members are empty or infinite.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis2/Extension.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis2.Extension.witness
+  scope: Algebra of finite unions with extended real endpoints, generation of all subsets of the rationals, counting
+    and double counting, and distinct values on singletons. Includes general uniqueness under a countable finite-measure
+    cover by algebra members.

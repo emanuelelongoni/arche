@@ -1,0 +1,22 @@
+id: ana.integrate.linear
+kind: statement
+cluster: ana-integrate
+status: draft
+title: The integral respects sums, multiples and size
+gist: What is clear for finitely many values holds for all integrable functions.
+body: |-
+  Let $\mu$ be a measure on $X$.
+
+  (a) If $f,g:X\to[0,\infty]$ are measurable and $c\in[0,\infty)$, then $\int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu$ and $\int cf\,d\mu=c\int f\,d\mu$. For a sequence of measurable functions $f_n\ge0$ we have $\int\sum f_n\,d\mu=\sum\int f_n\,d\mu$.
+
+  (b) If $f,g:X\to\mathbb C$ are integrable and $a,b\in\mathbb C$, then $af+bg$ is integrable, and $\int(af+bg)\,d\mu=a\int f\,d\mu+b\int g\,d\mu$.
+
+  (c) If $f$ and $g$ are real and integrable with $f\le g$, then $\int f\,d\mu\le\int g\,d\mu$. For every integrable $f:X\to\mathbb C$ we have $\bigl|\int f\,d\mu\bigr|\le\int|f|\,d\mu$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know how the integral is defined, first for functions that are not negative.

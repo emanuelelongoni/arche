@@ -1,0 +1,69 @@
+id: ana.length.no-length-inside.proof
+kind: proof
+cluster: ana-length
+status: draft
+title: Differences decide
+gist: A measurable set of positive measure has all small differences, and a set of representatives has no rational
+  one.
+body: |-
+  *The idea*
+
+  By Steinhaus a set of positive measure contains two points whose difference is a given small number. If the points come from different classes modulo the rational numbers, this cannot happen for a rational number.
+
+  *The argument*
+
+  Call two real numbers equivalent if their difference is rational. By the axiom of choice there is a set $V$ that contains exactly one number from each class. For $q\in\mathbb Q$ let $A_q=A\cap(V+q)$.
+
+  *Step 1.* $A$ is the union of the countably many sets $A_q$. Each $x\in\mathbb R$ is equivalent to some $v\in V$, so $x\in V+q$ with $q=x-v$.
+
+  *Step 2.* If $A_q$ is measurable, then $\lambda^*(A_q)=0$. Two different points of $A_q$ are $v+q$ and $v'+q$ with different $v,v'\in V$, and $v-v'$ is not rational. Suppose that $\lambda^*(A_q)>0$. By [[ana.length.open-outside]] there is a Borel set $B\subseteq A_q$ with $\lambda^*(A_q\setminus B)=0$, so $\lambda(B)>0$. By [[ana.measure.steinhaus]] every number that is close enough to $0$ is a difference of two points of $B$, also a rational number different from $0$. This is a contradiction.
+
+  *Step 3.* Some $A_q$ is not measurable. Otherwise all have the outer measure $0$, and so has their union $A$. $\blacksquare$
+
+  *Remarks*
+
+  For $A=[0,1)$ this is a second proof that not every set has a length. The first one, in [[set.size.vitali]], counts copies of $V$. This one looks at a single copy.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.length.no-length-inside
+requires:
+- atom: ana.length.no-length-inside
+  capability: read
+  reason: Know what is to be shown.
+- atom: ana.length.open-outside
+  capability: apply
+  reason: Find a Borel set of positive measure inside a measurable set.
+- atom: ana.measure.steinhaus
+  capability: apply
+  reason: Find small rational differences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $A$ is the union of the countably many sets $A_q$.
+  title: Countably many parts
+- id: s2
+  output: If $A_q$ is measurable, then $\lambda^*(A_q)=0$.
+  title: A measurable part is negligible
+- id: s3
+  output: Some $A_q$ is not measurable.
+  title: One part is not measurable
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: A has positive outer measure
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis1/Vitali.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis1.Vitali.inside
+  scope: Every set of positive outer Lebesgue measure contains a non-Carathéodory subset by rational translates,
+    Borel approximation and Steinhaus.

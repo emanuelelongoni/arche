@@ -1,0 +1,47 @@
+id: x.ana.integrate.arctangent.solution
+kind: solution
+cluster: ana-integrate
+status: draft
+title: Differentiate, integrate, integrate back
+gist: The derivative in the parameter removes the denominator.
+body: |-
+  *The answer*
+
+  $F(t)=\arctan t$.
+
+  *The argument*
+
+  *Step 1.* $F'(t)=\int_0^\infty e^{-x}\cos tx\,dx$. As $|\sin tx|\le|t|x$, the integrand of $F$ is at most $|t|e^{-x}$ in absolute value. So it is integrable. Its derivative in $t$ is $e^{-x}\cos tx$, which is at most $e^{-x}$ in absolute value for all $t$. Use [[ana.integrate.parameter]] with $g(x)=e^{-x}$.
+
+  *Step 2.* $F(t)=\arctan t$. The integral of the first step is the real part of $\int_0^\infty e^{-(1-it)x}\,dx=\frac1{1-it}=\frac{1+it}{1+t^2}$. So $F'(t)=\frac1{1+t^2}$. And $F(0)=0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.integrate.arctangent
+requires:
+- atom: x.ana.integrate.arctangent
+  capability: read
+  reason: Know the question.
+- atom: ana.integrate.parameter
+  capability: apply
+  reason: Differentiate under the integral.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $F'(t)=\int_0^\infty e^{-x}\cos tx\,dx$.
+  title: Differentiate under the integral
+- id: s2
+  output: $F(t)=\arctan t$.
+  title: Integrate back
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis3/Arctan.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis3.Arctan.certificate
+  scope: Integrability and equality to arctan t for all real t. Differentiates under the integral with exponential
+    domination, takes the real part of the complex exponential integral and fixes the constant at zero.

@@ -1,0 +1,27 @@
+id: ana.length.dust
+kind: statement
+cluster: ana-length
+status: draft
+title: A dust of length one half
+gist: A set can contain no interval at all and still have a positive length.
+body: |-
+  Let $F_0=[0,1]$. For $n\ge1$ take an open interval of length $4^{-n}$ out of the middle of each interval of $F_{n-1}$, and let $F_n$ be what remains. So $F_n$ consists of $2^n$ disjoint closed intervals of equal length. Let $F=F_0\cap F_1\cap F_2\cap\cdots$, and let $\lambda$ be the Lebesgue measure.
+
+  (a) Each interval of $F_n$ has the length $\frac12(2^{-n}+4^{-n})$.
+
+  (b) $F$ is closed, contains no interval of positive length, and $\lambda(F)=\frac12$.
+
+  (c) If $J$ is one of the intervals of $F_n$, then $\lambda(F\cap J)=\dfrac{\lambda(J)}{1+2^{-n}}$.
+
+  (d) The function that is $1$ on $F$ and $0$ elsewhere is not Riemann integrable on $[0,1]$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Know the Lebesgue measure of an interval and that closed sets are measurable.
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know lower and upper sums.

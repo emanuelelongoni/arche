@@ -1,0 +1,83 @@
+id: ana.integrate.exactly-when.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: Cut off the large values
+gist: The functions cut off at a height converge in the mean, and what is cut off is small for all of them at once.
+body: |-
+  *The idea*
+
+  For functions with a common bound $M$ on a space of finite measure convergence in measure is enough. Condition (2) says that the functions differ little from functions with a common bound, all of them by the same standard.
+
+  *The argument*
+
+  For $M>0$ let $\varphi_M(z)=z$ if $|z|\le M$, and $\varphi_M(z)=\frac{M}{|z|}z$ if $|z|>M$. This sends $z$ to the nearest point of the disc $|w|\le M$. So $|\varphi_M(z)-\varphi_M(w)|\le|z-w|$, and $|z-\varphi_M(z)|\le|z|$, with $0$ on the left if $|z|\le M$.
+
+  *Step 1.* If (2) holds, $f$ is integrable. With $M$ for $\varepsilon=1$ we have $\int|f_n|\,d\mu\le M\mu(X)+1$ for all $n$. By [[ana.integrate.in-measure]] some subsequence converges to $f$ almost everywhere. By [[ana.measure.fatou]] $\int|f|\,d\mu\le M\mu(X)+1$.
+
+  *Step 2.* (2) implies (1). Let $\varepsilon>0$. Choose $M$ as in (2), and so large that also $\int_{\{|f|>M\}}|f|\,d\mu<\varepsilon$. This is possible by [[ana.measure.dominated]]. Then
+  $$\int|f_n-f|\,d\mu\le\int|f_n-\varphi_M(f_n)|\,d\mu+\int|\varphi_M(f_n)-\varphi_M(f)|\,d\mu+\int|\varphi_M(f)-f|\,d\mu.$$
+  The first and the last member are smaller than $\varepsilon$. In the middle the integrand is at most $\varepsilon$ outside the set $\{|f_n-f|>\varepsilon\}$ and at most $2M$ on it. So the middle is at most $\varepsilon\mu(X)+2M\mu(\{|f_n-f|>\varepsilon\})$, and here the second summand tends to $0$ for $n\to\infty$. So the upper limit of $\int|f_n-f|\,d\mu$ is at most $(2+\mu(X))\varepsilon$. This holds for every $\varepsilon>0$, so the integrals tend to $0$.
+
+  *Step 3.* (1) implies (2). Let $\varepsilon>0$, and let $N$ be so large that $\int|f_n-f|\,d\mu<\frac\varepsilon2$ for $n\ge N$. By [[ana.measure.small-sets]] there is $\delta>0$ with $\int_B|f|\,d\mu<\frac\varepsilon2$ if $\mu(B)<\delta$. The integrals $\int|f_n|\,d\mu$ have a common bound $C$, and $\mu(\{|f_n|>M\})\le\frac CM$. So if $M>\frac C\delta$, then for $n\ge N$
+  $$\int_{\{|f_n|>M\}}|f_n|\,d\mu\le\int|f_n-f|\,d\mu+\int_{\{|f_n|>M\}}|f|\,d\mu<\varepsilon.$$
+  For each of the finitely many $n<N$ the integral tends to $0$ for $M\to\infty$ by [[ana.measure.dominated]]. Take $M$ large enough for all. $\blacksquare$
+
+  *Remarks*
+
+  If $|f_n|\le g$ with an integrable $g$, then (2) holds, since $\{|f_n|>M\}\subseteq\{g>M\}$. The converse is false: let $f_1=0$, and for $n\ge2$ let $f_n=n$ on an interval of length $\frac1{n\ln(n+1)}$ and $0$ elsewhere, where these intervals are placed on a circle of length $1$ one after the other. The integrals tend to $0$. But the sum of these lengths is infinite. So the intervals go round for ever, and for $g=\sup f_n$ one gets $g=\infty$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.exactly-when
+requires:
+- atom: ana.integrate.exactly-when
+  capability: read
+  reason: Know the two conditions.
+- atom: ana.integrate.in-measure
+  capability: apply
+  reason: Find a subsequence that converges almost everywhere.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Bound the integral of the limit.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: The large values of one integrable function have a small integral.
+- atom: ana.measure.small-sets
+  capability: apply
+  reason: Bound the integral of the limit over small sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If (2) holds, $f$ is integrable.
+  title: The limit is integrable
+- id: s2
+  output: (2) implies (1).
+  title: Cut off at one height
+  after:
+  - s1
+- id: s3
+  output: (1) implies (2).
+  title: The converse
+hypotheses:
+- hypothesis: The whole space has finite measure
+  used_in:
+  - s1
+  - s2
+- hypothesis: The functions converge in measure
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis1/Vitali.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis1.Vitali.exactly_when
+  scope: Both directions for complex functions on finite measure spaces with the strict norm tail condition. Subsequence
+    Fatou, radial clipping and the bad-set bound. Mathlib handles small sets, the finite prefix and Markov in the
+    converse. Excludes remarks.

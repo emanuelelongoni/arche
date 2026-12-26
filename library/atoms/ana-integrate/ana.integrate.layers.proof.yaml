@@ -1,0 +1,65 @@
+id: ana.integrate.layers.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: True for steps, and kept by increasing limits
+gist: For a function with finitely many values both sides are the same finite sum, and both sides follow increasing
+  sequences.
+body: |-
+  *The idea*
+
+  Cut the region under the graph into horizontal strips. The strip at the height $t$ has the size of the set on which $f$ is larger than $t$.
+
+  *The argument*
+
+  The function $t\mapsto\mu(\{f>t\})$ never rises, so $\{t:\mu(\{f>t\})>c\}$ is an interval for each $c$. So the function is measurable.
+
+  *Step 1.* The formula holds for simple functions. Let $s=\sum_{i=1}^kc_i1_{A_i}$ with disjoint $A_i$. For $t\ge0$ we have $\mu(\{s>t\})=\sum_i\mu(A_i)1_{[0,c_i)}(t)$, because $s(x)>t$ says that $x$ lies in some $A_i$ with $c_i>t$. The integral over $t$ is $\sum c_i\mu(A_i)$.
+
+  *Step 2.* The formula holds for all $f$. Choose simple $s_n\uparrow f$ by [[ana.integrate.measurable]]. For each $t$ the sets $\{s_n>t\}$ increase to $\{f>t\}$, because $f(x)>t$ implies $s_n(x)>t$ for large $n$. So $\mu(\{s_n>t\})$ increases to $\mu(\{f>t\})$ by [[ana.measure.continuity]]. Now [[ana.measure.monotone]] on both sides gives the claim. If $f$ has only whole numbers or $\infty$ as values, then $\{f>t\}=\{f\ge n\}$ for $n-1\le t<n$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing is assumed about the size of $X$. One can also read both sides as the measure of the region under the graph in $X\times[0,\infty)$, cut in two directions. This proof by [[ana.measure.fubini]] needs a $\sigma$-finite measure.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.layers
+requires:
+- atom: ana.integrate.layers
+  capability: read
+  reason: Know the formula.
+- atom: ana.integrate.measurable
+  capability: apply
+  reason: Approximate by simple functions.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Follow the increasing sets above a height.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass to the limit on both sides.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: Integrate a finite sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The formula holds for simple functions.
+  title: Finitely many values
+- id: s2
+  output: The formula holds for all $f$.
+  title: All functions
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis1/Layers.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers.layers
+  scope: Proves tail measurability, the layer integral by disjoint steps and increasing limits, and the sum over
+    integer thresholds for integer or infinite values, without σ-finiteness.

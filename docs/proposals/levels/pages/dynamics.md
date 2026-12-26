@@ -285,7 +285,7 @@ Take a step that is continuously differentiable near the point. If its derivativ
 ### When is a map of the circle a rotation in disguise?
 
 1. **Where does an irrational rotation send a point?** 4 atoms.
-   - *Needs, traced:* [What does a continued fraction give?](numbers.md#continued) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a continued fraction give?](numbers.md#continued) · [What fills the gaps between functions?](analysis.md#limit-integral)
 2. **What is a rotation number?** 3 atoms.
    - *Needs, traced:* [Where does an irrational rotation send a point?](#circle)
 3. **When is there a change of coordinates?** 3 atoms.
@@ -658,7 +658,7 @@ Symbols, entropy, stretching.
 
 1. **How are boxes counted?** 3 atoms.
 2. **What does self-similarity give?** 4 atoms.
-   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [How few sets decide a measure?](analysis.md#measure)
 
 <a id="lattices-flow"></a>
 

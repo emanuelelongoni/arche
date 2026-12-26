@@ -1,0 +1,17 @@
+id: ana.integrate.false-any-measure
+kind: refuted-claim
+cluster: ana-integrate
+status: draft
+title: The order of integration never matters for positive functions
+gist: For functions that are not negative one might exchange two integrals for arbitrary measures.
+body: |-
+  Let $\mu$ and $\nu$ be measures on $X$ and $Y$, and let $f:X\times Y\to[0,\infty)$ be a function in the smallest class that Tonelli's theorem allows: $\{f>t\}\in\sigma(\mathcal E)$ for all $t$, where $\mathcal E$ consists of the sets $A\times B$ with measurable $A$ and $B$. Then
+  $$\int\Big(\int f(x,y)\,d\nu(y)\Big)d\mu(x)=\int\Big(\int f(x,y)\,d\mu(x)\Big)d\nu(y).$$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know the theorem for σ-finite measures.

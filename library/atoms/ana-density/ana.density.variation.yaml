@@ -1,0 +1,22 @@
+id: ana.density.variation
+kind: statement
+cluster: ana-density
+status: draft
+title: Functions that travel a finite way
+gist: A function is a difference of two increasing functions exactly if the total of its ups and downs is finite.
+body: |-
+  For $f:[a,b]\to\mathbb R$ let the *variation* $V(f)\in[0,\infty]$ be the least upper bound of the sums $\sum_{i=1}^m|f(x_i)-f(x_{i-1})|$ over all divisions $a=x_0<x_1<\cdots<x_m=b$.
+
+  (a) $V(f)<\infty$ if and only if $f=g-h$ with increasing functions $g,h:[a,b]\to\mathbb R$.
+
+  (b) If $f$ is continuous and $V(f)<\infty$, then $g$ and $h$ can be chosen continuous.
+
+  (c) If $f$ is continuous and $V(f)<\infty$, then $f'(x)$ exists for almost every $x$, and $\int_a^b|f'(x)|\,dx\le V(f)$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.monotone
+  capability: read
+  reason: Know that increasing functions have a derivative almost everywhere.

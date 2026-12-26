@@ -1,0 +1,23 @@
+id: ana.integrate.measurable
+kind: statement
+cluster: ana-integrate
+status: draft
+title: Measurable functions are closed under almost everything
+gist: The usual operations and limits of sequences do not lead out of the measurable functions, and simple functions reach
+  all of them.
+body: |-
+  Let $X$ be a set with a set $\mathcal A$ of measurable subsets.
+
+  (a) Let $f,g:X\to\mathbb R$ be measurable and $\varphi:\mathbb R\to\mathbb R$ continuous. Then $f+g$, $fg$, $\max(f,g)$ and $\varphi\circ f$ are measurable.
+
+  (b) Let $f_1,f_2,\ldots:X\to[-\infty,\infty]$ be measurable. Then $\sup f_n$, $\inf f_n$, $\limsup f_n$ and $\liminf f_n$ are measurable, and the set of the points at which $f_n(x)$ has a limit in $[-\infty,\infty]$ is measurable.
+
+  (c) Let $f:X\to[0,\infty]$ be measurable. Then there are simple functions $0\le s_1\le s_2\le\cdots$ with $s_n(x)\to f(x)$ for every $x\in X$. If $f$ is bounded, the convergence is uniform.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measurable sets, measurable functions and simple functions.

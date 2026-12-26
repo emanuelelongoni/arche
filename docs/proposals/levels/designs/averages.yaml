@@ -1,0 +1,149 @@
+title: When is a function recovered from its averages?
+question: When is a function recovered from its averages?
+answer: >-
+  Almost everywhere, if the averages are taken over balls that shrink to the point. The reason is one inequality: disjoint balls cannot hold more than there is. So a measure on space has a density exactly where small balls find one, and what they do not find sits on a set of volume zero. A function is the integral of its derivative exactly if it carries sets of length zero without growth. And
+  a map with continuous derivatives multiplies the volume of small sets by its determinant, so that every integral can be calculated in other coordinates.
+belongs: >-
+  A reading belongs if it compares a function or a measure with what small sets see of it. Averages over long times or many trials belong to other inquiries. How an integral is built and when it follows a limit belongs to *When may a limit pass through an integral?*
+readings:
+  - id: what-small-averages-say
+    question: What do small averages say?
+    role: spine
+    answer: >-
+      At almost every point the averages over smaller and smaller balls tend to the value there. For continuous functions this is clear. The largest average around a point is large only on a small set, and this carries the claim from continuous functions to all. So a set fills nearly everything near almost all of its points, and nearly nothing near almost all others.
+    opening: >-
+      Go back to the dust, a set of length $\frac12$ in the stick of length 1 that contains no interval. Stand on one of its grains and look around with a magnifying glass. You always see gaps, however strong the glass is. How much of the picture is dust? The answer does not depend on the grain, except for a few. The stronger the glass, the closer it comes to all.
+    able:
+      - find the limit of averages of a function at a given point, and say when it is not the value
+      - choose disjoint balls among many that still catch a fixed part
+      - bound the size of the set on which some average is large
+      - prove a claim for almost all points from continuous functions and one inequality
+      - use a point of density to show that a set contains a certain pattern
+    needs:
+      measure/what-length-for-complicated-set: The dust, and compact sets that come close to a Borel set.
+      limit-integral/what-fills-gaps-between-functions: Continuous functions come close to every integrable function in the mean.
+    helps:
+      riemann-integral/why-area-slope-inverse-each: The slope of the area under a continuous function is the function.
+      compact/how-local-facts-become-finite: Finitely many balls are enough to cover a compact set.
+    atoms: [ana.length.dust, ana.lebesgue.vitali, ana.lebesgue.maximal, ana.lebesgue.differentiation, ana.measure.steinhaus]
+    shows:
+      proofs: [ana.lebesgue.vitali.proof, ana.lebesgue.maximal.proof, ana.lebesgue.differentiation.proof, ana.measure.steinhaus.proof-by-a-crowded-interval]
+    leads:
+      averages/when-has-one-measure-a-density: Average a measure instead of a function. What do small balls find then?
+      averages/when-function-integral-derivative: On the line averages are slopes. Which functions are recovered from their slopes?
+      ergodic/which-averages-along-orbit-converge: Averages over long times converge at almost all points, by an inequality of the same kind.
+      fourier-converge/what-partial-sum-see: Partial sums of waves are averages too, but their weights take both signs.
+      measure/which-sets-have-no-length: A set of positive length has all small numbers as differences. So a group with a gap at 0 is small.
+    note: >-
+      Calculate for the dust first. After $n$ steps there are $2^n$ equal pieces, each of length $\frac{1+2^{-n}}{2^{n+1}}$, and each contains the share $\frac1{1+2^{-n}}$ of dust. The share tends to 1. This is true for all pieces at once, so for the pieces around a grain. The theorem says that this is typical for all sets, and with balls around the point.
+      The wrong turn: approximate by a continuous $g$, and hope that small averages of $f-g$ are small because the integral of $|f-g|$ is. A narrow high tower breaks it near its foot. So ask how large the set can be on which some average of $|f-g|$ exceeds $t$. Each bad point has a ball with a mass of more than $t$ times its volume. If the balls were disjoint, there would be at most the integral divided by $t$ of them in volume. Choose the largest ball, throw away what meets it, and go on: three times the
+      radius covers what was thrown away. This is the heart, and it needs a picture with circles. Then the theorem in five lines.
+      Say that the inequality with $t$ cannot be replaced by a bound of the integral: for a block of area 1 the largest averages behave like $\frac1x$ far away. Problem: x.ana.density.many-periods.
+
+  - id: when-has-one-measure-a-density
+    question: When has one measure a density for another?
+    role: spine
+    answer: >-
+      Exactly if it gives nothing to the sets to which the other gives nothing. In general a finite measure splits in one way into a part with a density and a part that lives on a null set of the other one. The density is a projection in a space of functions with an integrable square, and in space it is found by small balls. Two coins with different chances have densities for each other as long as the throws are finite in number, and none for endless throws.
+    opening: >-
+      One of two coins is fair, and the other shows heads with the chance $\frac35$. Somebody has thrown one of them ten times and shows you the list with seven heads. Which coin was it? You cannot know, but you can say how much better one coin explains the list: $\frac{0.6^7\cdot0.4^3}{0.5^{10}}\approx1.8$. Now let the list be endless. Then there is no doubt any more. And the number that weighed one coin against the other has disappeared.
+    able:
+      - find the density of one measure for another, or show that there is none
+      - split a measure into a part with a density and a singular part
+      - explain why comparing with the sum of both measures makes the search bounded
+      - give a measure without mass at single points and without a density
+      - split a measure with signs into gains and losses
+    needs:
+      limit-integral/what-fills-gaps-between-functions: Functions with an integrable square form a complete space.
+      averages/what-small-averages-say: The inequality for disjoint balls, and limits of averages.
+    helps:
+      operators/what-measurements-see: A continuous linear measurement in a space with a scalar product is the product with one vector.
+      chance-means/what-can-one-coin-imitate: Endless tosses of one coin, and their digits.
+      averages-settle/why-average-coins-converge: The part of heads tends to the chance, for almost all endless lists.
+    atoms: [ana.measure.radon-nikodym, ana.density.decomposition, ana.density.derivative, ana.density.signed, ana.measure.riesz]
+    shows:
+      proofs: [ana.measure.radon-nikodym.proof, ana.density.decomposition.proof, ana.density.derivative.proof, ana.density.signed.proof]
+      refutes: [ana.density.false-no-point]
+      examples: [ana.density.false-no-point.witness]
+    leads:
+      averages/when-function-integral-derivative: On the line the question for measures becomes one for increasing functions.
+      statistics/when-evidence-count-against-hypothesis: The best test compares the density with a number.
+      chance-means/what-does-variable-forget: An average under partial knowledge is a density for a smaller system of sets.
+      spectral-ana/what-self-adjoint-operator-when: A self-adjoint operator has measures. Do they have densities or not?
+      brownian/what-integral-along: Paths with a push and paths without have a density for each other, for a finite time.
+    note: >-
+      The two coins carry the page. For $n$ throws the density is $2^np^k(1-p)^{n-k}$. Ask what it does for large $n$ if the fair coin was thrown: it tends to 0 for almost all lists, although its average is always 1. So the mass escapes upwards on rarer and rarer lists, as in the earlier page on three theorems. Endless lists: two sets, each certain for one coin and impossible for the other.
+      The question then: is it always one of the two or a mixture? Suppose that there is a density $h$. It may be unbounded, and this makes the search hard. With respect to the sum of both measures the density is $\frac h{1+h}$, between 0 and 1. Now it is found by a projection. Let the reader see that where the number is 1 the other measure is absent. So one proof gives both, the density and the singular part.
+      The wrong turn is to think that a measure without mass at points must have a density. Coins that decide digits 0 or 2 in base three break it. Small balls at the end: the inequality for disjoint balls shows that the singular part leaves no trace at almost all points. The signed case is short, as the search for a set of largest value. Problem: x.ana.density.two-coins.
+
+  - id: when-function-integral-derivative
+    question: When is a function the integral of its derivative?
+    role: spine
+    answer: >-
+      Exactly if it cannot grow on sets of length zero. This is what absolutely continuous says: small total length allows only small total change. Every continuous increasing function has a slope at almost every point, and the same holds for all continuous functions that travel a finite way. But the integral of the slope may be less than the growth, and the rest is grown on a set of length zero.
+    opening: >-
+      There is a staircase that rises from 0 to 1 and has no step. It is continuous, and yet it is level almost everywhere: the level pieces have the total length 1. Somebody who walks along it is on level ground all the time, except for a set of moments of length zero, and arrives one metre higher. The integral of the slope is 0. When does the slope tell the whole story?
+    able:
+      - build the staircase and calculate its values from digits
+      - prove that an increasing function has a slope almost everywhere, with the sun from the right
+      - decide whether a function is absolutely continuous
+      - split the growth of a function into the part that the slope tells and the rest
+      - decide whether a function has finite variation
+    needs:
+      averages/what-small-averages-say: The integral of a function has the function as its slope, almost everywhere.
+      averages/when-has-one-measure-a-density: A measure that gives nothing to null sets has a density.
+    helps:
+      riemann-integral/why-area-slope-inverse-each: The theorem for continuous slopes.
+      derivative-first/what-sign-say: If the slope exists everywhere and is 0, the function is constant.
+      measure/how-large-set-measure-zero: The Cantor set with gaps of a third, on which the staircase grows.
+    atoms: [ana.lebesgue.rising-sun, ana.lebesgue.monotone, ana.lebesgue.absolutely-continuous, ana.density.variation]
+    shows:
+      proofs: [ana.lebesgue.rising-sun.proof, ana.lebesgue.monotone.proof, ana.lebesgue.absolutely-continuous.proof, ana.density.variation.proof]
+      refutes: [ana.lebesgue.false-staircase]
+      examples: [ana.lebesgue.false-staircase.witness]
+    leads:
+      averages/how-does-a-bent-map-move-volume: On the line the slope tells how lengths change. In space it is a determinant.
+      spectral-ana/what-self-adjoint-operator-when: The operator that takes slopes is defined on absolutely continuous functions. What must hold at the ends?
+      distributions/what-weak-derivative-worth: A function on the line with an integrable weak derivative is absolutely continuous.
+      brownian/what-integral-along: A Brownian path travels an infinite way in every moment. So another integral is needed.
+      curves/curvature-determine-curve: A curve has a finite length exactly if its coordinates have finite variation.
+    note: >-
+      Draw the staircase from its first four steps. Values from digits: write $x$ in base three without the digit 1, change 2 into 1, and read in base two. Then the question of the title, with the words of the hiker. If the slope is 0 at every point, the function is constant, by the mean value theorem. Here only one word is changed, almost. So a null set can do all the work.
+      The rising sun: the sun shines horizontally from the right on a range of hills, and the points in the shade form valleys whose left end is not higher than the right one. Two numbers $r<R$ between the lower and the upper slope at a point: go into the shade for one, then for the other, and the length shrinks by the factor $\frac rR$ each time. State the bound and prove one of the two shadows on the page.
+      Then the theorem. From an increasing function make a measure, the growth over a set. Absolutely continuous says that this measure gives nothing to null sets. So it has a density, and small averages show that the density is the slope. Finite variation last: way and way minus position. The example $x^2\sin\frac1{x^2}$ has a slope everywhere and no finite variation.
+
+  - id: how-does-a-bent-map-move-volume
+    question: How does a bent map move volume?
+    role: spine
+    answer: >-
+      Near each point it is almost linear, so it multiplies small volumes by the determinant of its derivative. Cut the domain into small cubes, and the errors vanish together. So an integral over the image is an integral over the domain with this factor. A measure can always be carried along a map. The factor appears only when the image is compared with the volume that is already there.
+    opening: >-
+      Choose a random point in a round field like this. Choose a distance from the centre, evenly between 0 and the radius. Then choose a direction, evenly around the circle. Do this a thousand times and look at the points. They crowd in the middle. Half of them lie in the inner disc with half the radius, and this disc has only a quarter of the area. Each choice was fair. Why is the result not?
+    able:
+      - carry a measure along a map and calculate integrals for the image
+      - change variables in an integral, and check that the map is one to one
+      - find the density of a random point from the density of its coordinates
+      - calculate volumes and integrals in polar coordinates, in any dimension
+      - find a measure that a group of motions leaves alone
+    needs:
+      measure/what-determinant-volume: A linear map multiplies volume by the absolute value of its determinant.
+      best-linear/slope-becomes-map: The derivative in several variables is the linear map that comes closest.
+      limit-integral/what-if-one-cuts-the-values: From sets to simple functions to all functions.
+    helps:
+      best-linear/how-volume-begins-to-change: The first order change of a volume under a flow.
+      limit-integral/may-one-integrate-either-order: Slices, here with radius and direction.
+      averages/when-has-one-measure-a-density: Densities.
+    atoms: [ana.density.push-forward, ana.lebesgue.linear, ana.lebesgue.change-of-variables, ana.lebesgue.polar]
+    shows:
+      proofs: [ana.density.push-forward.proof, ana.lebesgue.change-of-variables.proof, ana.lebesgue.polar.proof]
+    leads:
+      hyperbolic/what-angles-determine: Which area do the motions of the upper half plane leave alone? It is $\frac{dx\,dy}{y^2}$, and then angles determine areas.
+      gaussian-vectors/what-characterises: In polar coordinates the bell curve can be integrated at once.
+      compact-groups/average-over-all: Is there a volume on a group that no multiplication changes?
+      lattices-flow/what-space-lattices: The space of all lattices has a volume, and it is finite.
+      heat/why-everything-come-back-yet: The motion of a mechanical system does not change volume in the space of positions and velocities.
+    note: >-
+      The crowded field carries the page. Rings of the same width get the same number of points, but the outer ones have more area. So the density for the area is $\frac1{2\pi r}$ for radius 1. Turn the question round: how must one choose the distance so that the field is filled evenly? Take the square root of an even choice.
+      Separate the two steps, for this is where readers stumble. Carrying a measure along costs nothing, and the formula with the composition is a tautology for sets. The factor comes from comparing with the volume of the target.
+      The heart is one small cube. If the derivative differs from that at the centre by at most $\varepsilon$ in the right sense, the image of the cube lies in a parallelepiped that is larger by the factor $(1+c\varepsilon)^n$. So the volume of the image is at most the integral of the determinant. Wrong turn: one expects to need the bound from below as well, with pictures of what is inside the image. No: apply the same inequality to the inverse map, and the two together leave no room.
+      Join: a matrix with real entries and determinant 1 moves the upper half plane, and its factor is $|cz+d|^{-4}$, while the height is multiplied by $|cz+d|^{-2}$. So $\frac{dx\,dy}{y^2}$ does not change. Problem: x.ana.density.disc.

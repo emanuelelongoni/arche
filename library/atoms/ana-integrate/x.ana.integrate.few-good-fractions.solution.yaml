@@ -1,0 +1,54 @@
+id: x.ana.integrate.few-good-fractions.solution
+kind: solution
+cluster: ana-integrate
+status: draft
+title: Add up small intervals
+gist: The intervals around the fractions with one denominator are few and short enough to be added over all denominators.
+body: |-
+  *The answer*
+
+  For $x\in[0,1]$ the points close to a fraction with the denominator $q$ form a set of measure at most $\frac4{q^{1+\varepsilon}}$, and these numbers have a finite sum.
+
+  *The argument*
+
+  *Step 1.* Let $A_q$ be the set of all $x\in[0,1]$ with $|x-\frac pq|<q^{-2-\varepsilon}$ for some whole number $p$. Then $|A_q|\le4q^{-1-\varepsilon}$. If $x\in[0,1]$, then $p$ satisfies $-q^{-1-\varepsilon}<p<q+q^{-1-\varepsilon}$, and $q^{-1-\varepsilon}\le1$, so $0\le p\le q$. These are $q+1\le2q$ intervals of length $2q^{-2-\varepsilon}$.
+
+  *Step 2.* Almost every $x$ has only finitely many such pairs. As $\sum q^{-1-\varepsilon}<\infty$, by [[ana.measure.borel-cantelli]] (a) almost every $x\in[0,1]$ lies in only finitely many $A_q$. For each $q$ there are only finitely many $p$. If $x$ is replaced by $x+m$ with a whole number $m$, the pairs $(p,q)$ become $(p+mq,q)$. So the claim holds for almost every $x$ in each interval $[m,m+1]$. $\blacksquare$
+
+  *Remarks*
+
+  With the exponent $2$ in place of $2+\varepsilon$ the claim is false for each irrational $x$, by the theorem of Dirichlet, [[nt.approx.dirichlet]].
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.integrate.few-good-fractions
+requires:
+- atom: x.ana.integrate.few-good-fractions
+  capability: read
+  reason: Know the question.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Almost every point lies in only finitely many of the sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $A_q$ be the set of all $x\in[0,1]$ with $|x-\frac pq|<q^{-2-\varepsilon}$ for some whole number $p$.
+    Then $|A_q|\le4q^{-1-\varepsilon}$.
+  title: One denominator
+- id: s2
+  output: Almost every $x$ has only finitely many such pairs.
+  title: All denominators
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis3/Fractions.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis3.Fractions.certificate
+  scope: Includes interval bound and summability, almost everywhere finiteness of integer numerator and positive
+    denominator pairs on the entire real line, and infinitely many such pairs for every irrational at exponent two.

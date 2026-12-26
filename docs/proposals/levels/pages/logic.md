@@ -540,7 +540,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
 1. **How does one calculate with them?** 3 atoms.
    - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
 2. **How does counting give measure?** 2 atoms.
-   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
+   - *Needs, traced:* [How few sets decide a measure?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
 
 ## What a proof contains
 

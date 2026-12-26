@@ -1,0 +1,69 @@
+id: ana.length.not-borel.proof
+kind: proof
+cluster: ana-length
+status: draft
+title: Blow up a set of measure zero
+gist: A homeomorphism can carry a set of measure zero to a set of positive measure, and Borel sets to Borel sets.
+body: |-
+  *The idea*
+
+  Being a Borel set is kept by homeomorphisms, and being of measure zero is not. So put a set without length where a homeomorphism shrinks it to measure zero.
+
+  *The argument*
+
+  Let $C$ be the Cantor set and $f:[0,1]\to[0,1]$ the staircase of [[ana.lebesgue.false-staircase.witness]]. It is continuous and increasing, $f(0)=0$, $f(1)=1$, and it is constant on each interval of $[0,1]\setminus C$. Let $g(x)=x+f(x)$.
+
+  *Step 1.* $g$ is a homeomorphism from $[0,1]$ to $[0,2]$. It is continuous and strictly increasing with $g(0)=0$ and $g(1)=2$. The inverse of a continuous strictly increasing function on an interval is continuous.
+
+  *Step 2.* We have $\lambda(g(C))=1$. The set $[0,1]\setminus C$ is a union of countably many disjoint open intervals with the total length $1$, because $\lambda(C)=0$. On each of them $f$ is constant, so $g$ moves it without a change of its length. So $\lambda([0,2]\setminus g(C))=1$.
+
+  *Step 3.* There is a set as claimed. By [[ana.length.no-length-inside]] $g(C)$ has a subset $W$ that is not measurable. Let $N=g^{-1}(W)$. As $N\subseteq C$, its outer measure is $0$, so it is measurable. If $N$ were a Borel set, $W$ would be one too: $W$ is the inverse image of $N$ under the continuous map $g^{-1}:[0,2]\to[0,1]$. But then $W$ would be measurable. $\blacksquare$
+
+  *Remarks*
+
+  So the inverse image of a measurable set under a continuous map need not be measurable: $W$ is the inverse image of $N$ under $g^{-1}$. For Borel sets this cannot happen. This is one reason why measurable functions are tested with Borel sets.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.length.not-borel
+requires:
+- atom: ana.length.not-borel
+  capability: read
+  reason: Know what is to be shown.
+- atom: ana.lebesgue.false-staircase.witness
+  capability: apply
+  reason: Use a continuous increasing function that grows only on the Cantor set.
+- atom: ana.length.no-length-inside
+  capability: apply
+  reason: Find a set without length in a set of positive measure.
+- atom: ana.measure.cantor-set
+  capability: apply
+  reason: The Cantor set has measure zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $g$ is a homeomorphism from $[0,1]$ to $[0,2]$.
+  title: A homeomorphism
+- id: s2
+  output: We have $\lambda(g(C))=1$.
+  title: It blows up the Cantor set
+  after:
+  - s1
+- id: s3
+  output: There is a set as claimed.
+  title: Pull back a set without length
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis1/NotBorel.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis1.NotBorel.not_borel
+  scope: Pull back a nonmeasurable subset of the image of the Cantor set under the staircase homeomorphism. The
+    resulting null subset is measurable but not Borel.

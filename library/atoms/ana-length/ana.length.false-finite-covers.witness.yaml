@@ -1,0 +1,41 @@
+id: ana.length.false-finite-covers.witness
+kind: witness
+cluster: ana-length
+status: draft
+title: Fractions and all other numbers
+gist: Finitely many intervals cannot cover a dense set without covering its closure, up to their ends.
+body: |-
+  Let $A$ be the set of the rational numbers in $[0,1]$ and $B$ the set of the others in $[0,1]$. If finitely many intervals cover $A$, their closures cover the closure of $A$, which is $[0,1]$, because a finite union of closed sets is closed. The closures have the same lengths. So $c(A)=1$, and in the same way $c(B)=1$. But $c(A\cup B)=1$.
+
+  It does not help to allow only open and closed sets. Let $F$ be the set of [[ana.length.dust]] and $U=[0,1]\setminus F$. As $F$ contains no interval, $U$ is dense in $[0,1]$, and $c(U)=1$. But $c(F)\ge\lambda(F)=\frac12$. So $c(U)+c(F)\ge\frac32$.
+
+  *What is true*
+
+  With sequences of intervals in place of finitely many one gets $\lambda^*$, and $\lambda^*$ is additive on the measurable sets, by [[ana.lebesgue.existence]] and [[ana.lebesgue.caratheodory]]. For compact sets there is no difference: a cover by a sequence can be made open at an arbitrarily small price, and then finitely many of its members are enough.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+refutes: ana.length.false-finite-covers
+requires:
+- atom: ana.length.false-finite-covers
+  capability: read
+  reason: Test the claim on two dense sets.
+- atom: ana.length.dust
+  capability: read
+  reason: Use a closed set of positive length whose complement is dense.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Compare with covers by sequences.
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know where the outer measure is additive.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis2/FiniteCovers.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis2.FiniteCovers.finiteCovers
+  scope: Finite interval cost on rationals, irrationals and their union. Proves the second gap for every closed
+    half-measure dust with dense complement and both endpoints, constructing one independently of the middle cuts.
+    Includes countable cost, additivity and compact equality.

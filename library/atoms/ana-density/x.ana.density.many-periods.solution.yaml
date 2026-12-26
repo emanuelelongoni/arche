@@ -1,0 +1,54 @@
+id: x.ana.density.many-periods.solution
+kind: solution
+cluster: ana-density
+status: draft
+title: Look at both sets through the same small window
+gist: The part of a window that the set fills does not depend on where the window is.
+body: |-
+  *The answer*
+
+  If neither set has measure $0$, small windows around one point are almost full of $E$ and around another almost empty. But all windows of one size contain the same amount of $E$.
+
+  *The argument*
+
+  *Step 1.* For each $r>0$ the number $s_r(x)=\frac1{2r}\lambda(E\cap(x-r,x+r))$ does not depend on $x$. For $t\in D$ we have $s_r(x+t)=s_r(x)$, because $\lambda$ is translation invariant and $E+t=E$. And $s_r$ is continuous, because $|s_r(x)-s_r(y)|\le\frac{2|x-y|}{2r}$. As $D$ is dense, $s_r$ is constant.
+
+  *Step 2.* One of the two sets has measure $0$. Suppose that both have positive measure. By [[ana.lebesgue.differentiation]] there are $x\in E$ with $s_r(x)\to1$ and $y\notin E$ with $s_r(y)\to0$ for $r\to0$. By the first step $s_r(x)=s_r(y)$. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The set $\mathbb Q$ and its complement are examples with $D=\mathbb Q$. Both cases occur.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.density.many-periods
+requires:
+- atom: x.ana.density.many-periods
+  capability: read
+  reason: Know the question.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Find a point with full and a point with empty windows.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $r>0$ the number $s_r(x)=\frac1{2r}\lambda(E\cap(x-r,x+r))$ does not depend on $x$.
+  title: Windows of one size
+- id: s2
+  output: One of the two sets has measure $0$.
+  title: Two points
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaDensityAnalysis3/Periods.lean
+  declaration: Arche.Lessons.Astra.AnaDensityAnalysis3.Periods.periods
+  scope: For any Borel set invariant under each translation from a dense set, it or its complement is null. Uses
+    the continuous primitive of the indicator for window continuity and closed balls for differentiation. No group
+    hypothesis on the periods.

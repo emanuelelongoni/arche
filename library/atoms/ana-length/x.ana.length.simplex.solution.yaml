@@ -1,0 +1,50 @@
+id: x.ana.length.simplex.solution
+kind: solution
+cluster: ana-length
+status: draft
+title: Sort the coordinates
+gist: The unit cube is cut by the orders of the coordinates into equal parts.
+body: |-
+  *The answer*
+
+  (a) $\lambda(D)=\frac1{n!}$.
+
+  (b) $\frac1{n!}\,|\det M|$, where $M$ is the matrix with the columns $v_1-v_0,\ldots,v_n-v_0$.
+
+  *The argument*
+
+  *Step 1.* We have $\lambda(D)=\frac1{n!}$. For a permutation $\pi$ of $1,\ldots,n$ let $D_\pi$ be the set of all $x\in[0,1]^n$ with $x_{\pi(1)}\le\cdots\le x_{\pi(n)}$. It arises from $D$ by a permutation of the coordinates, whose determinant is $\pm1$. So by [[ana.lebesgue.linear]] all $D_\pi$ have the same volume. Each point of the cube can be sorted, so the $D_\pi$ cover $[0,1]^n$. A point in two of them has two equal coordinates, so it lies in one of the finitely many subspaces $x_i=x_j$ with $i\ne j$. These have the measure $0$ by [[ana.lebesgue.linear]]. So $1=n!\,\lambda(D)$.
+
+  *Step 2.* The set in (b) has the volume $\frac1{n!}|\det M|$. Let $B$ be the matrix that sends the unit vector $e_i$ to $e_i+e_{i+1}+\cdots+e_n$ for $i=1,\ldots,n$. It is triangular with ones on the diagonal, so $\det B=1$. It maps the set $D'$ of all $t$ with $t_i\ge0$ and $t_1+\cdots+t_n\le1$ to $D$, because the coordinates of $Bt$ are $t_1,\ t_1+t_2,\ \ldots,\ t_1+\cdots+t_n$. So $\lambda(D')=\frac1{n!}$. The set in (b) is $v_0+MD'$. If $\det M\ne0$, use the linear map $M$. If $\det M=0$, the set lies in a translate of $M\mathbb R^n$, which has the measure $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.length.simplex
+requires:
+- atom: x.ana.length.simplex
+  capability: read
+  reason: Know the question.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compare volumes under linear maps, and see that proper subspaces have the measure zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda(D)=\frac1{n!}$.
+  title: Sort the cube
+- id: s2
+  output: The set in (b) has the volume $\frac1{n!}|\det M|$.
+  title: Any simplex
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis3/Simplex.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis3.Simplex.simplex
+  scope: Proves both volume formulas for all dimensions and arbitrary vertices, including degenerate simplices,
+    by sorting the cube up to null overlaps and applying the partial-sum and edge matrices without calculating an
+    integral.

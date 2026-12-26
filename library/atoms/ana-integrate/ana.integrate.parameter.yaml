@@ -1,0 +1,21 @@
+id: ana.integrate.parameter
+kind: statement
+cluster: ana-integrate
+status: draft
+title: Integrals that depend on a parameter
+gist: One integrable bound allows limits and derivatives in a parameter to pass under the integral.
+body: |-
+  Let $J\subseteq\mathbb R$ be an open interval, $\mu$ a measure on $X$, and $f:J\times X\to\mathbb C$ such that $x\mapsto f(t,x)$ is measurable for each $t\in J$. Let $g\ge0$ be integrable on $X$, and let $F(t)=\int f(t,x)\,d\mu(x)$.
+
+  (a) Suppose that for almost every $x$ the function $t\mapsto f(t,x)$ is continuous on $J$ and $|f(t,x)|\le g(x)$ for all $t\in J$. Then $F$ is continuous on $J$.
+
+  (b) Suppose that $x\mapsto f(t,x)$ is integrable for each $t\in J$, and that for almost every $x$ the function $t\mapsto f(t,x)$ is differentiable on $J$ with $\bigl|\frac{\partial f}{\partial t}(t,x)\bigr|\le g(x)$ for all $t\in J$. Then $F$ is differentiable on $J$, and
+  $$F'(t)=\int\frac{\partial f}{\partial t}(t,x)\,d\mu(x).$$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.dominated
+  capability: read
+  reason: Know the theorem on a common bound.

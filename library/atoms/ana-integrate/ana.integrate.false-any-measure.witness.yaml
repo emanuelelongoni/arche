@@ -1,0 +1,35 @@
+id: ana.integrate.false-any-measure.witness
+kind: witness
+cluster: ana-integrate
+status: draft
+title: The diagonal, measured by length and by counting
+gist: Every vertical line meets the diagonal in one point, and every horizontal line in a set of length zero.
+body: |-
+  Let $X=Y=[0,1]$ with the Borel sets, let $\mu$ be the Lebesgue measure, and let $\nu(B)$ be the number of elements of $B$. Let $f$ be $1$ on the diagonal $D=\{(x,x)\}$ and $0$ elsewhere. The set $D$ is allowed: for each $n$ divide $[0,1]$ into the $2^n$ intervals $[\frac{i-1}{2^n},\frac i{2^n})$, the last one with its right end, and let $D_n$ be the union of the squares $I\times I$ over these intervals. Then $D=\bigcap D_n$.
+
+  For every $x$ we have $\int f(x,y)\,d\nu(y)=\nu(\{x\})=1$. So the first double integral is $1$. For every $y$ we have $\int f(x,y)\,d\mu(x)=\mu(\{y\})=0$. So the second one is $0$.
+
+  *What is true*
+
+  [[ana.measure.fubini]] assumes that both measures are $\sigma$-finite. The interval $[0,1]$ is not a countable union of finite sets, so $\nu$ is not.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+refutes: ana.integrate.false-any-measure
+requires:
+- atom: ana.integrate.false-any-measure
+  capability: read
+  reason: Test the claim on the diagonal.
+- atom: ana.measure.fubini
+  capability: read
+  reason: See which assumption is missing.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis2/Diagonal.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis2.Diagonal.certificate
+  scope: The diagonal is the intersection of the dyadic square unions. Its finite-valued indicator is measurable
+    in the rectangle-generated sigma algebra. The sections and iterated integrals give one and zero. Counting measure
+    on the unit interval is not sigma-finite.

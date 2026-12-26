@@ -1,0 +1,169 @@
+owner: dev.ana.measure.dominated.moving-block
+piles:
+- name: lost
+  title: Where did it go?
+  show: 2
+  place: after the theorem of Fatou
+  note: '*Stay at one point.* First find the limit at each point, with the point fixed. Only then compare the areas. The
+    two calculations have nothing to do with each other.'
+  items:
+  - id: dev.ana.measure.dominated.moving-block/how-much-is-lost
+    marks: {purpose: mass-that-escapes, capability: apply, about: [ana.measure.fatou], needs: [], world: several, load: 1,
+      belief: 'If the functions tend to a limit at each point, so do the areas.'}
+    form: numbers
+    question: The functions $f_n$ on the line are $0$ outside the interval named. How much larger is the limit of the areas
+      than the area of the limit?
+    rows:
+    - $2n$ on $\left(0, \frac1n\right)$
+    - $1 + n$ on $\left(0, \frac1n\right)$, and $1$ on the rest of $(0, 1)$
+    - $\frac1n$ on $(0, 1)$
+    - $\frac3{n^2}$ on $(n, n + n^2)$
+    answer:
+    - 2
+    - 1
+    - 0
+    - 3
+    explanation: At each point the first functions tend to $0$, and the areas are $2$. The second ones tend to $1$ on $(0,
+      1)$. Their areas are $1 + \frac1n \cdot n = 2$, and the limit has area $1$. The third ones have the areas $\frac1n$,
+      which tend to $0$. The last ones tend to $0$ at every point, and their areas are always $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Loss.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Loss.certificate
+      scope: "All four sequences of rectangles, their pointwise limits and exact areas for n ≥ 1, with limiting area minus area of the limit equal to 2, 1, 0 and 3."
+  - id: dev.ana.measure.dominated.moving-block/which-inequality
+    marks: {purpose: never-more, capability: apply, about: [ana.measure.fatou], needs: [], world: any, load: 2, belief: Area
+        can appear in the limit.}
+    form: choice
+    many: true
+    question: Let $f_n \ge 0$ be measurable and tend to $f$ at every point, and let $\int f_n\,d\mu = 5$ for every $n$.
+      Which values can $\int f\,d\mu$ have?
+    options:
+    - $0$
+    - $3$
+    - $5$
+    - $6$
+    - $\infty$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Compare with the integrals of the $f_n$.
+    - Compare with the integrals of the $f_n$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'By the theorem it is at most $5$. Each value from $0$ to $5$ occurs: let a part of the area $a$ stay where
+      it is, and let a block of area $5 - a$ go away. More than $5$ is impossible.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Fatou.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Fatou.certificate
+      scope: "Fatou bound for all measures, including infinite values as candidates. Fixed and escaping unit-width blocks on the real line realize every permitted area from zero to five."
+- name: roof
+  title: Is there a roof?
+  show: 2
+  place: after the three theorems are together
+  note: '*Look for the lowest roof.* At each point take the least upper bound of the absolute values that the functions have there. If even this
+    function has an infinite area, no roof will do. But then the limit may still be harmless.'
+  items:
+  - id: dev.ana.measure.dominated.moving-block/find-the-roof
+    marks: {purpose: find-a-bound, capability: apply, about: [ana.measure.dominated], needs: [], world: several, load: 3,
+      belief: 'If each function has a finite integral, there is a common bound with a finite integral.'}
+    form: choice
+    many: true
+    question: For which sequences on $(0, \infty)$ is there one function with a finite integral that lies over all $|f_n|$,
+      for $n = 1, 2, 3, \dots$?
+    options:
+    - $e^{-x}\sin(nx)$
+    - $\frac1n$ for $x \le n$, and $0$ for $x > n$
+    - $n\,e^{-nx}$
+    - $\dfrac{\cos(x^n)}{1 + x^2}$
+    notes:
+    - ''
+    - Which $n$ gives the largest value at a given $x$?
+    - What are the areas, and what is the limit at each point?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first functions are at most $e^{-x}$. In the fourth case every absolute value at $x$ is at most $\frac1{1
+      + x^2}$. For the second sequence, at $x \ge 1$ take a whole number $n$ with $x \le n < x + 1$. The value there is
+      $\frac1n$, at least $\frac1{x + 1}$, and this has an infinite area. For the third one $n\,e^{-nx}$ has at $x < 1$,
+      for a whole number $n$ between $\frac1{2x}$ and $\frac2x$, a value of at least $\frac1{2x}e^{-2}$, and this has an
+      infinite area near $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Find.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Find.certificate
+      scope: "Certifies the four choices and the two obstruction estimates. Proves the cosine supremum bound and refutes attainment at x=1/2, so there the least upper bound is not a largest value."
+  - id: dev.ana.measure.dominated.moving-block/roof-or-not
+    marks: {purpose: enough-or-needed, capability: apply, about: [ana.measure.dominated], needs: [], world: several, load: 2,
+      belief: The common bound is necessary for the limit of the integrals.}
+    form: yesno
+    question: The functions $f_n \ge 0$ tend to $0$ at every point of the line, and $\int f_n\,dx$ tends to $0$. Must there
+      be a function with a finite integral over all of them?
+    answer: false
+    explanation: Let $f_n$ be $\frac1n$ for $n \le x < n + 1$ and $0$ elsewhere. The areas are $\frac1n$ and
+      tend to $0$. But the lowest roof is $\frac1n$ on each of these intervals, and its area $1 + \frac12 + \frac13 + \cdots$
+      is infinite. So a roof is enough, but it is not needed.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Roof.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Roof.certificate
+      scope: "Half-open intervals [n,n+1), with nonnegativity, pointwise and integral limits, the greatest height on each interval and failure of domination via harmonic divergence."
+- name: knob
+  title: Turn the knob
+  show: 2
+  place: after the false claim on slopes
+  note: '*A roof for the neighbourhood.* You need a roof only over the slopes for all $t$ close to the place you care about.
+    If it cannot be found for all $t$, choose a smaller interval.'
+  items:
+  - id: dev.ana.measure.dominated.moving-block/knob-values
+    marks: {purpose: slope-under-the-integral, capability: apply, about: [ana.integrate.parameter], needs: [], world: several,
+      load: 1, belief: Each power needs a new integration by parts.}
+    form: numbers
+    question: Use $\int_0^\infty e^{-tx}dx = \frac1t$ and slopes in $t$, or slopes of other integrals you know. What is
+      the value?
+    rows:
+    - $\int_0^\infty x^3e^{-x}dx$
+    - $\frac18\int_0^\infty x^2e^{-x/2}dx$
+    - $\int_0^\infty x^4e^{-x}dx$
+    answer:
+    - 6
+    - 2
+    - 24
+    explanation: The slope of order $n$ gives $\int_0^\infty x^ne^{-tx}dx = \frac{n!}{t^{n + 1}}$. For $n = 3$ and $t =
+      1$ this is $6$. For $n = 2$ and $t = \frac12$ it is $2 \cdot 8 = 16$, and an eighth of it is $2$. For $n = 4$ and
+      $t = 1$ it is $24$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Knob.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Knob.certificate
+      scope: "General moment formula for every natural exponent and positive parameter via the Gamma integral. Includes all three answers and the unscaled value 16."
+  - id: dev.ana.measure.dominated.moving-block/what-is-missing
+    marks: {purpose: slope-under-the-integral, capability: recognise, about: [ana.integrate.false-parameter], needs: [],
+      world: several, load: 2, belief: For smooth functions no condition is needed.}
+    form: choice
+    question: For $f(t, x) = t^3e^{-t^2x}$ with $x \ge 0$ the slope of the integral at $t = 0$ is not the integral of the
+      slope. Which condition of the theorem fails?
+    options:
+    - $f$ is not integrable in $x$ for some $t$.
+    - For some $x$ the slope in $t$ does not exist.
+    - No function with a finite integral lies over the slopes for all $t$ near $0$.
+    - The slope is not integrable in $x$ for some $t$.
+    notes:
+    - What is the integral for $t = 0$?
+    - Write the slope down.
+    - ''
+    - What is its integral for $t = 0$, and for other $t$?
+    answer: 2
+    explanation: All integrals exist, and $f$ is smooth. For fixed $x > 0$ the slope at $t = \frac1{\sqrt x}$ is $\left(\frac3x
+      - \frac2x\right)e^{-1} = \frac1{ex}$. For large $x$ this $t$ is as close to $0$ as one likes. So each roof over the
+      slopes near $t = 0$ is at least $\frac1{ex}$ for all large $x$, and this has an infinite area.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Missing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Missing.certificate
+      scope: "Smoothness, slopes, all parameter integrals, different results at zero and the 1/(ex) obstruction to an integrable common bound."

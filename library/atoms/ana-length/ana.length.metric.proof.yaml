@@ -1,0 +1,74 @@
+id: ana.length.metric.proof
+kind: proof
+cluster: ana-length
+status: draft
+title: Rings around a closed set
+gist: The part of a test set near a closed set is cut into rings, and every second ring keeps its distance.
+body: |-
+  *The idea*
+
+  Let $A$ be closed. The points of the test set outside $A$ may come as close to $A$ as they like, so the assumption cannot be used at once. But the points at a distance of at least $\frac1n$ are no problem. One has to show that what lies between has a small measure.
+
+  *The argument*
+
+  *Step 1.* It is enough to show $\mu^*(T)\ge\mu^*(T\cap A)+\mu^*(T\setminus A)$ for closed $A\ne\varnothing$ and $\mu^*(T)<\infty$. By [[ana.lebesgue.caratheodory]] the measurable sets are closed under complements and countable unions. If they contain the closed sets, they contain the Borel sets. The other inequality holds for every outer measure.
+
+  *Step 2.* Let $T_n$ be the set of all $x\in T$ with $d(x,A)\ge\frac1n$, and $R_k=T_{k+1}\setminus T_k$. Then $\sum_k\mu^*(R_k)<\infty$. For $x\in R_k$ and $y\in R_{k+2}$ we have $d(x,A)\ge\frac1{k+1}$ and $d(y,A)<\frac1{k+2}$. So $d(x,y)\ge\frac1{k+1}-\frac1{k+2}>0$. The same number is a bound if $y$ lies in a later ring. So by the assumption, used again and again, $\mu^*(R_1)+\mu^*(R_3)+\cdots+\mu^*(R_{2m-1})=\mu^*(R_1\cup R_3\cup\cdots\cup R_{2m-1})\le\mu^*(T)$, and the same holds for the rings with even numbers. So the whole sum is at most $2\mu^*(T)$.
+
+  *Step 3.* We have $\mu^*(T_n)\to\mu^*(T\setminus A)$. As $A$ is closed, each point of $T\setminus A$ has a positive distance from $A$. So $T\setminus A=T_n\cup R_n\cup R_{n+1}\cup\cdots$ and $\mu^*(T_n)\le\mu^*(T\setminus A)\le\mu^*(T_n)+\sum_{k\ge n}\mu^*(R_k)$. The last sum tends to $0$ by the second step.
+
+  *Step 4.* The theorem holds. The sets $T\cap A$ and $T_n$ have at least the distance $\frac1n$. So $\mu^*(T)\ge\mu^*((T\cap A)\cup T_n)=\mu^*(T\cap A)+\mu^*(T_n)$. Let $n\to\infty$ and use the third step. The assumption holds for $H^s$ by part (a) of [[ana.fractals.rules]], which also says that $H^s$ is an outer measure. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.length.metric
+requires:
+- atom: ana.length.metric
+  capability: read
+  reason: Know what is assumed about sets with a distance.
+- atom: ana.lebesgue.caratheodory
+  capability: apply
+  reason: Reduce the claim to closed sets.
+- atom: ana.fractals.rules
+  capability: apply
+  reason: The Hausdorff measure adds up over a distance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show $\mu^*(T)\ge\mu^*(T\cap A)+\mu^*(T\setminus A)$ for closed $A\ne\varnothing$ and
+    $\mu^*(T)<\infty$.
+  title: Closed sets are enough
+- id: s2
+  output: Let $T_n$ be the set of all $x\in T$ with $d(x,A)\ge\frac1n$, and $R_k=T_{k+1}\setminus T_k$. Then $\sum_k\mu^*(R_k)<\infty$.
+  title: The rings have a finite total
+  after:
+  - s1
+- id: s3
+  output: We have $\mu^*(T_n)\to\mu^*(T\setminus A)$.
+  title: Near the closed set little is left
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Cut the test set
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The outer measure adds up for two sets with a positive distance
+  used_in:
+  - s2
+  - s4
+- hypothesis: A is closed
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis1/Metric.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis1.Metric.certificate
+  scope: Alternating separated rings and their vanishing tails give Borel measurability and an agreeing measure.
+    Includes Hausdorff measure for every nonnegative exponent.

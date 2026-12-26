@@ -46,7 +46,7 @@ The rule is the one for Mathlib. A certificate follows the route of the atom. A 
    The tool lets one build run at a time and refuses very large ones. A module that does not compile against our Mathlib is left alone.
 3. Import that module by its name. Never import `TauCeti`, which is empty, and avoid `Hex`, which pulls in everything.
 
-Look in Mathlib first: every import from the others costs CI and each fresh cloud machine a compilation.
+Look in Mathlib first: every import from the others costs each fresh cloud machine a compilation.
 
 ## Tactics and theorems of Hex worth knowing
 

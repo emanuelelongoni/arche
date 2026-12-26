@@ -8,15 +8,15 @@ says: |-
   If $e_1, \dots, e_k$ is a basis of $U$ of perpendicular vectors of length $1$, then
   $$Pv = \langle v, e_1 \rangle e_1 + \dots + \langle v, e_k \rangle e_k .$$
   The map $P$ is linear. It is called the *orthogonal projection* onto $U$.
-needs: 'What an *inner product* $\langle x, y \rangle$ is, linear in $x$. On $\mathbb{R}^n$ it is $x_1 y_1 + \dots + x_n y_n$. The *length* is $\|x\| = \sqrt{\langle x, x \rangle}$, and $\|x - y\|$ is the distance. Two vectors are *perpendicular* if their product is $0$. Then the theorem of Pythagoras holds: $\|x + y\|^2 = \|x\|^2 + \|y\|^2$. The set of all vectors perpendicular to $U$ is called $U^\perp$. One of the three proofs uses that a continuous function on a closed and bounded set in finite dimension has a least value. Another uses systems of linear equations.'
+needs: 'What an *inner product* $\langle x, y \rangle$ is, linear in $x$. On $\mathbb{R}^n$ it is $x_1 y_1 + \dots + x_n y_n$. The *length* is $\|x\| = \sqrt{\langle x, x \rangle}$, and $\|x - y\|$ is the distance. Two vectors are *perpendicular* if their product is $0$. Then the theorem of Pythagoras holds: $\|x + y\|^2 = \|x\|^2 + \|y\|^2$. The set of all vectors perpendicular to $U$ is called $U^\perp$. One of the three proofs uses that a continuous function on a closed and bounded set that is not empty, in finite dimension, has a least value. Another uses systems of linear equations.'
 techniques:
   - name: Test, do not compare
-    says: 'To show that $p$ is the nearest point of $U$, do not look at other points. Show that $v - p$ is perpendicular to some vectors that span $U$.'
+    says: 'To show that $p$ is the nearest point of $U$, do not look at other points. First check that $p$ lies in $U$. Then test $v - p$ against vectors that span $U$: it must be perpendicular to each of them.'
   - name: Guess the two parts
     says: 'If you can write $v = p + r$ with $p \in U$ and $r \in U^\perp$, you are done, however you found it. No basis is needed.'
   - atom: lin.rail.next
     name: Make the basis perpendicular first
-    says: 'From any basis of $U$ one gets a perpendicular one, step by step: take away from each vector its projection onto the vectors before it.'
+    says: 'From any basis of $U$ one gets a perpendicular one, step by step: take away from each vector its projection onto the span of the vectors before it. This is the sum of its parts along the perpendicular vectors found so far.'
 neighbours:
   same:
     items:
@@ -28,7 +28,7 @@ neighbours:
     items:
       - atom: lin.nearest.perp
         name: Perpendicular without lengths
-        says: 'For a symmetric bilinear form on a space of finite dimension, over any field, $V = U \oplus U^\perp$ holds exactly if no vector of $U$ except $0$ is perpendicular to all of $U$. *Nearest* has no meaning there.'
+        says: 'For a symmetric bilinear form on a space of finite dimension, over any field, $V = U \oplus U^\perp$ holds exactly if no vector of $U$ except $0$ is perpendicular to all of $U$. In general *nearest* has no meaning there.'
       - name: Convex sets in a complete space
         says: 'If the space is complete, every closed convex set that is not empty has exactly one nearest point, whatever its dimension.'
   weaker:
@@ -40,7 +40,7 @@ neighbours:
     items:
       - name: The mean of some numbers
         how: the same theorem, for the line of $(1, \dots, 1)$ in $\mathbb{R}^n$
-        says: 'Among all lists with $n$ equal entries, the one nearest to $(x_1, \dots, x_n)$ has the mean of the $x_i$ in each place.'
+        says: 'Let $n \ge 1$. Among all lists with $n$ equal entries, the one nearest to $(x_1, \dots, x_n)$ has the mean of the $x_i$ in each place.'
       - atom: lin.nearest.eg-polynomials
         name: The best polynomial of smaller degree
         how: the same theorem, with an integral as the product
@@ -95,7 +95,7 @@ $$\|r - tcu\|^2 = \|r\|^2 - 2t\,|c|^2 + t^2 |c|^2\, \|u\|^2 .$$
 If $t\,\|u\|^2 < 2$, this is less than $\|r\|^2$. So $p$ was not nearest.
 :::
 
-So a question about infinitely many distances becomes a question about a few products. This is what one uses all the time:
+Now let $U$ have finite dimension again. The three proofs below show that then the point $Pv$ exists. To test it, one only needs the products with the vectors of a basis. So a question about infinitely many distances becomes a question about a few products. This is what one uses all the time:
 
 - *To find*: with perpendicular vectors, each part is calculated alone. If the device learns a third pattern, perpendicular to $a$ and $b$, the numbers $3$ and $2$ remain.
 - *To measure*: $\|v\|^2 = \|Pv\|^2 + \|v - Pv\|^2$. Here $56 = 52 + 4$.
@@ -109,7 +109,7 @@ By the claim it is enough to find a point $p$ of $U$ for which $v - p$ is perpen
 
 ### Take a good basis
 
-Let $e_1, \dots, e_k$ be a basis of $U$ of perpendicular vectors of length $1$. [One can always make one](/atom/lin.rail.next) from any other basis. Put $p = \langle v, e_1 \rangle e_1 + \dots + \langle v, e_k \rangle e_k$. In $\langle p, e_j \rangle$ only one term is not $0$, and it is $\langle v, e_j \rangle$. So $\langle v - p, e_j \rangle = 0$ for each $j$. As the $e_j$ span $U$, $v - p$ is perpendicular to all of $U$.
+Let $e_1, \dots, e_k$ be a basis of $U$ of perpendicular vectors of length $1$. [One can always make one](/atom/lin.rail.next) from any other basis. Put $p = \langle v, e_1 \rangle e_1 + \dots + \langle v, e_k \rangle e_k$. In $\langle p, e_j \rangle$ every term except the $j$-th is $0$, and the $j$-th is $\langle v, e_j \rangle$. So $\langle v - p, e_j \rangle = 0$ for each $j$. As the $e_j$ span $U$, $v - p$ is perpendicular to all of $U$.
 
 ### Solve equations
 
@@ -119,7 +119,7 @@ These are $k$ linear equations with $k$ unknowns. Look at the same equations wit
 
 ### Go as near as possible
 
-Look for the nearest point itself. $0$ is a point of $U$ at the distance $\|v\|$. So only the points $u$ of $U$ with $\|v - u\| \le \|v\|$ matter. They form a closed and bounded set in a space of finite dimension. The distance from $v$ is continuous, so it has a least value there, at some point $p$. This $p$ is nearest, and by the claim $v - p$ is perpendicular to $U$.
+Look for the nearest point itself. $0$ is a point of $U$ at the distance $\|v\|$. So only the points $u$ of $U$ with $\|v - u\| \le \|v\|$ matter. They form a closed and bounded set in a space of finite dimension, and $0$ is one of them. The distance from $v$ is continuous, so it has a least value there, at some point $p$. This $p$ is nearest, and by the claim $v - p$ is perpendicular to $U$.
 
 |  | Take a good basis | Solve equations | Go as near as possible |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ The first proof is the second with the best possible equations. If the $b_i$ are
 
 What happens if one changes the setting?
 
-- *Over another field*, with a symmetric bilinear form in place of the inner product, there is no nearest and no length. The second proof still works. Where it says that $\langle w, w \rangle = 0$ gives $w = 0$, one now asks for this directly: it is enough that no vector of $U$ except $0$ is perpendicular to all of $U$.
+- *Over another field*, with a symmetric bilinear form in place of the inner product, there is in general no length, and so no nearest point. The second proof still works, if no vector of $U$ except $0$ is perpendicular to all of $U$. For the vector $w$ in it is perpendicular to all of $U$, so it is $0$. The product of $w$ with itself is not needed: there may well be other vectors with $\langle x, x \rangle = 0$.
 - *If $U$ has infinite dimension*, there may be no nearest point. What is missing is the place where the sum, the equations or the approach should end. In a complete space the third proof can be saved: if $U$ is closed, a sequence of points of $U$ whose distances from $v$ come near the least one has a limit in $U$.
 
 :::pause
@@ -152,7 +152,9 @@ Put $x = v - m$ and $y = m - p$. Then $x + y = v - p$ and $x - y = v - 2m + p = 
 $$\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2 .$$
 This gives $d^2 = \|v - m\|^2 + \|m - p\|^2$, and $m \ne p$. So $\|v - m\| < d$.
 
-This is the reason why points of $U$ that come near the least distance must come near each other. In a complete space such a sequence then has a limit. Only midpoints occur in the argument, so it holds for convex sets too.
+The same sum helps when the two distances differ. Let $d$ now be the greatest number that is not above any distance from $v$ to a point of $U$. As $m$ lies in $U$, $\|v - m\| \ge d$, and so
+$$\begin{aligned} \|p - q\|^2 &= 2\|v - p\|^2 + 2\|v - q\|^2 - 4\|v - m\|^2 \\ &\le 2\|v - p\|^2 + 2\|v - q\|^2 - 4d^2 . \end{aligned}$$
+If both distances come near $d$, the right side comes near $0$. So points of $U$ that come near the least distance come near each other. In a complete space they then have a limit, and if $U$ is closed, the limit lies in $U$. Only the midpoint of two points was used. So the same holds for every closed convex set that is not empty.
 :::
 
 ## Techniques

@@ -68,7 +68,7 @@ def H (c : ZMod 0) : Subgroup D where
   carrier := {u | u = 1 ∨ u = mirror c}
   one_mem' := Or.inl rfl
   mul_mem' := by
-    rintro _ _ (rfl|rfl) (rfl|rfl) <;> simp [mirror,sr_mul_self]
+    rintro _ _ (rfl|rfl) (rfl|rfl) <;> simp [mirror]
   inv_mem' := by rintro _ (rfl|rfl) <;> simp [mirror]
 
 lemma shiftInfinite (j : ZMod 0) (hj : j ≠ 0) : orderOf (r j : D) = 0 := by

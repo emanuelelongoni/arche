@@ -76,10 +76,10 @@ private theorem shape (S : P) :
   cases g with
   | r j =>
     rw [r_mem]
-    simpa [one_def] using (show ∀ j : ZMod 6, cast3 j = 0 ↔ j = 0 ∨ j = 3 by decide) j
+    simpa [one_def,-r_zero] using (show ∀ j : ZMod 6, cast3 j = 0 ↔ j = 0 ∨ j = 3 by decide) j
   | sr j =>
     rw [sr_mem]
-    simpa [one_def] using hm j
+    simpa [one_def,-r_zero] using hm j
 
 private theorem perpendicular (i : ZMod 6) :
     u (theta 6 i.val / 2) ⬝ᵥ u (theta 6 (i+3).val / 2) = 0 := by

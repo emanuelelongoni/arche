@@ -1,0 +1,58 @@
+id: x.geo.table.six-steps.solution
+kind: solution
+cluster: geo-table
+status: draft
+title: The third chord is the middle one
+gist: If six steps close, the chain from the top is at the bottom after three, and its second chord is vertical.
+body: |-
+  *The answer*
+
+  (b) $R=\sqrt{\frac{25+2\sqrt{193}}3}\approx4.1946$.
+
+  *The argument*
+
+  Let $P=(0,R)$, $Q=T(P)=(x,h)$, and let $\varrho$ be the reflection in the axis $x=0$. As in the third step of [[geo.table.centred-circle.proof]], $T^{-1}=\varrho T\varrho$. The turn $X\mapsto-X$ carries $S$ and $D$ to themselves and keeps left and right, so $T(-X)=-T(X)$.
+
+  *Step 1.* $T^6$ is the identity and $T^3$ is not, if and only if $T^3(P)=-P$. We have $T^{-3}(P)=\varrho(T^3(P))$. So $T^6(P)=P$ holds exactly if $T^3(P)$ is $P$ or $-P$. By [[geo.conics.poncelet]] $T^3(P)=P$ holds exactly if $T^3$ is the identity, and $T^6(P)=P$ exactly if $T^6$ is.
+
+  *Step 2.* $T^3(P)=-P$ holds if and only if $x^2=a^2$. The first condition says $T(Q)=T^{-1}(-P)=-T^{-1}(P)=-\varrho(Q)=(x,-h)$. So it says that the second point of $S$ on the other tangent through $Q$ is $(x,-h)$. If this holds, the vertical line through $Q$ is a tangent, so $x^2=a^2$. Conversely let $x^2=a^2$. Then $h\ne0$ because $R>a$, and the vertical line through $Q$ is a tangent of $D$ that does not contain $P$. So it is the other tangent, and its second point on $S$ is $(x,-h)$.
+
+  *Step 3.* Part (a) holds. By the first step of [[geo.table.centred-circle.proof]] $x^2=\frac{4m^2R^2}{(1+m^2)^2}$ with $m^2=\frac{R^2-b^2}{a^2}$. So $x^2=a^2$ says $4R^2(R^2-b^2)a^2=a^2(a^2+R^2-b^2)^2$.
+
+  *Step 4.* Part (b) holds. The equation becomes $3R^4-50R^2-49=0$. Its only positive solution for $R^2$ is $\frac{25+\sqrt{772}}3=\frac{25+2\sqrt{193}}3\approx17.595$, and this is greater than $16$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.table.six-steps
+requires:
+- atom: geo.conics.poncelet
+  capability: apply
+  reason: One point that comes home is enough.
+- atom: geo.table.centred-circle.proof
+  capability: apply
+  reason: It gives the first chord from the top and the symmetry of the map.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T^6$ is the identity and $T^3$ is not, if and only if $T^3(P)=-P$.
+  title: At the bottom after three steps
+- id: s2
+  output: $T^3(P)=-P$ holds if and only if $x^2=a^2$.
+  title: A vertical chord
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The equation
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The table
+  after:
+  - s3

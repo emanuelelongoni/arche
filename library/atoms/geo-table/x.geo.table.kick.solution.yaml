@@ -13,7 +13,9 @@ body: |-
 
   *Step 1.* Part (a) holds. Here $c^2=7$. The line through $(0,3)$ and $(t,0)$ is $3x+ty=3t$. After division by $\sqrt{9+t^2}$ we get $u^2=\frac9{9+t^2}$ and $w^2=\frac{9t^2}{9+t^2}$. So $k=\frac{9(t^2-7)}{9+t^2}$. By [[geo.table.caustic]] all lines of the path have this number, and its sign gives the three cases. For $k>0$ no line of the path separates the foci or contains one of them, so none meets the segment between them. For $k<0$ each line crosses this segment, and it does so inside the table, on the chord between two bounces.
 
-  *Step 2.* Part (b) holds. By [[geo.table.focal-product]] the line touches the ellipse with the half axes $\sqrt{k+7}$ and $\sqrt k$ for $k>0$. So $k=\frac{81}{25}$, that is, $25(t^2-7)=9(9+t^2)$, and $t^2=16$. For $t=4$ the first bounce is at $(4,0)$. The tangent there is vertical, so the ball goes on to $(0,-3)$. In the same way it goes to $(-4,0)$ and back to $(0,3)$. The four sides have the length $5$. For $t=-4$ the ball runs the other way round. This is a case of [[geo.table.box]], where the length is $4\sqrt{16+9}$. $\blacksquare$
+  *Step 2.* Part (b) holds. By [[geo.table.focal-product]] the line touches the ellipse with the half axes $\sqrt{k+7}$ and $\sqrt k$ for $k>0$. So $k=\frac{81}{25}$, that is, $25(t^2-7)=9(9+t^2)$, and $t^2=16$. For $t=4$ the first bounce is at $(4,0)$. The tangent there is vertical, so the ball goes on to $(0,-3)$. In the same way it goes to $(-4,0)$ and back to $(0,3)$. The four sides have the length $5$. For $t=-4$ the ball runs the other way round. This is a case of [[geo.table.box]], where the length is $4\sqrt{16+9}$.
+
+  *Step 3.* Part (c) holds. If the direction makes the angle $\beta$ with the long axis, the line has the unit normal $(-\sin\beta,\cos\beta)$. So $u^2=\sin^2\beta$ and $w^2=x_0^2\sin^2\beta$, and $k=(x_0^2-7)\sin^2\beta$ with $\sin\beta\ne0$. The sign is that of $x_0^2-7$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -40,6 +42,9 @@ steps:
   title: Four bounces
   after:
   - s1
+- id: s3
+  output: Part (c) holds.
+  title: A ball on the long axis
 lean:
   path: lean/Arche/Lessons/Next/N10Table/Kick.lean
   declaration: Arche.Lessons.Next.N10Table.Kick.kick

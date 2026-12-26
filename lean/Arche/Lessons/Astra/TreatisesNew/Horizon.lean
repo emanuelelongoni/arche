@@ -159,7 +159,8 @@ private lemma smooth {p : V ℝ} (hn : p ≠ 0) : circle.polarBilin p ≠ 0 := b
   have u := vanish ![1,0,0]
   have v := vanish ![0,1,0]
   have w := vanish ![0,0,1]
-  simp [polar,circle_eq] at u v w
+  simp only [polar,circle_eq,Pi.add_apply] at u v w
+  simp at u v w
   apply hn
   ext i
   fin_cases i <;> simp <;> linarith
@@ -251,8 +252,7 @@ theorem pascal (u : Fin 6 → Plane) (inj : Function.Injective u) (h : ∀ i, On
     (u 0).rep_ne_zero (smooth (u 0).rep_ne_zero) irreducibleCircle
   have g (i) := onCircle (h i)
   obtain ⟨L,hn,hl⟩ := f (by simp [g]) (by
-    simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false,
-      List.pairwise_nil, and_true, forall_eq_or_imp, forall_eq]
+    simp
     repeat' first | constructor | exact distinct (inj.ne (by decide)))
   refine ⟨L,hn,fun X e => hl _ X.rep_ne_zero ?_⟩
   exact e.imp (fun a => ⟨joined a.1,joined a.2⟩)

@@ -1,3 +1,5 @@
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Data.Sym.Sym2
 import Mathlib.ModelTheory.Order
 import Mathlib.Tactic
 
@@ -201,7 +203,7 @@ structure Row (bounded : Bool) where
 
 abbrev binary (_ : Unit) : ℕ := 2
 variable {B : Bool}
-def line (A : Row B) : World binary :=
+abbrev line (A : Row B) : World binary :=
   ⟨A.α, fun _ t => A.pos (t 0) ≤ A.pos (t 1)⟩
 
 abbrev Mark (k : ℕ) := Bool ⊕ Fin k
@@ -283,7 +285,7 @@ def naturals : Row false where
   pos i := pt 0 (i+1)
   inj := by intro i j h; simp [pt] at h; exact h
   stop := pt 0 0
-  positive := by intro i; simp; omega
+  positive := by intro i; simp
   below := by simp
   enter := by
     rintro z hz _ ⟨x,d,rfl, rfl|rfl|⟨i,rfl⟩⟩ <;>
@@ -297,22 +299,21 @@ def beyond : Row false where
   pos := Sum.elim (fun i => pt 0 (i+1)) (fun z => pt 1 z)
   inj := by rintro (i|i) (j|j) <;> simp [pt]
   stop := pt 0 0
-  positive := by rintro (i|i) <;> simp <;> omega
+  positive := by rintro (i|i) <;> simp
   below := by simp
   enter := by
     rintro z hz _ ⟨x,d,rfl, rfl|rfl|⟨i|i,rfl⟩⟩ <;>
       simp [pt,shift,Prod.Lex.lt_iff] at hz ⊢
-    · exact ⟨.inl (d-1).toNat, by simp; omega⟩
-    · exact ⟨.inl (d-1).toNat, by simp; omega⟩
-    · exact ⟨.inl ((i : ℤ)+d).toNat, by simp; omega⟩
-    · exact ⟨.inr (i+d), rfl⟩
+    · exact ⟨(d-1).toNat, by omega⟩
+    · exact ⟨(d-1).toNat, by omega⟩
+    · exact ⟨((i : ℤ)+d).toNat, by omega⟩
 
-def finiteRow (m : ℕ) : Row true where
+abbrev finiteRow (m : ℕ) : Row true where
   α := Fin m
   pos i := pt 0 (i.val+1)
   inj := by intro i j h; simp [pt] at h; exact Fin.ext h
   stop := pt 0 (m+1)
-  positive := by intro i; simp; omega
+  positive := by intro i; simp
   below := by intro _ i; simp
   enter := by
     rintro z hz ht ⟨x,d,rfl, rfl|rfl|⟨i,rfl⟩⟩ <;>
@@ -335,12 +336,193 @@ theorem longRows {a b : ℕ} (ha : 2^n-1 ≤ a) (hb : 2^n-1 ≤ b) :
   have ha' : (2 : ℤ)^n ≤ a+1 := by exact_mod_cast (show 2^n ≤ a+1 by omega)
   have hb' : (2 : ℤ)^n ≤ b+1 := by exact_mod_cast (show 2^n ≤ b+1 by omega)
   rintro (i|i) (j|j) d h₁ h₂ <;> try exact i.elim0
-  · cases i <;> cases j <;> simp [loc,finiteRow] <;> omega
+  · cases i <;> cases j <;> simp [loc] <;> omega
   · exact j.elim0
 
 theorem noParity (p : Form binary n 0) :
     ¬ ∀ a : ℕ, holds (line (finiteRow a)) p Fin.elim0 ↔ Even a := by
   intro h
-  have e := sound p (longRows (a := 2^n) (b := 2^n+1) (by omega) (by omega))
+  have e := sound p (longRows (n := n) (a := 2^n) (b := 2^n+1) (Nat.sub_le _ _) ((Nat.sub_le _ _).trans (Nat.le_succ _)))
   rw [h,h,Nat.even_add_one] at e
   tauto
+
+lemma winAtomic (h : win M N n x y) : atomic M N x y := by
+  cases n with
+  | zero => exact h
+  | succ n => exact h.1
+
+lemma swapWin (h : win M N n x y) : win N M n y x := by
+  induction n generalizing k with
+  | zero => exact fun t => (winAtomic h t).symm
+  | succ n ih =>
+    rw [win] at h ⊢
+    exact ⟨fun t => (h.1 t).symm,
+      fun b => (h.2.2 b).imp fun _ h' => ih h',
+      fun a => (h.2.1 a).imp fun _ h' => ih h'⟩
+
+def coord {a : ℕ} (u : Fin k → Fin a) : Mark k → ℕ
+  | .inl false => 0
+  | .inl true => a+1
+  | .inr i => (u i).val+1
+
+variable {a b : ℕ} {u₁ : Fin k → Fin a} {v₁ : Fin k → Fin b}
+@[simp] lemma coord_old (z : Fin a) (i : Mark k) :
+    coord (Fin.cons z u₁) (old i) = coord u₁ i := by
+  rcases i with (_|i)
+  · cases ‹Bool› <;> rfl
+  · simp [old,coord]
+
+lemma coord_bound (i : Mark k) : coord u₁ i ≤ a+1 := by
+  rcases i with (_|i)
+  · cases ‹Bool› <;> simp [coord]
+  · simp [coord]
+
+lemma strict (h : win (line (finiteRow a)) (line (finiteRow b)) n u₁ v₁)
+    (i j : Mark k) (lt : coord u₁ i < coord u₁ j) : coord v₁ i < coord v₁ j := by
+  have cmp (i j : Fin k) : (u₁ i).val ≤ (u₁ j).val ↔ (v₁ i).val ≤ (v₁ j).val := by
+    have H := winAtomic h (.inr ⟨(), ![i,j]⟩)
+    simpa [observe,line,finiteRow,Function.comp] using H
+  rcases i with (_|i) <;> rcases j with (_|j)
+  · rename_i r s
+    cases r <;> cases s <;> simp [coord] at lt ⊢
+  · cases ‹Bool› <;> simp [coord] at lt ⊢; omega
+  · cases ‹Bool› <;> simp [coord] at lt ⊢
+  · simp only [coord,Nat.add_lt_add_iff_right] at lt ⊢
+    exact lt_of_not_ge (mt (cmp j i).mpr (not_le.mpr lt))
+
+lemma preserve (h : win (line (finiteRow a)) (line (finiteRow b)) n u₁ v₁)
+    (i j : Mark k) (d : ℕ) (hd : 1 ≤ d) (hd' : d ≤ 2^n)
+    (hl : coord u₁ i + d ≤ coord u₁ j) : coord v₁ i + d ≤ coord v₁ j := by
+  induction n generalizing k d with
+  | zero =>
+    rw [pow_zero] at hd'
+    have hlt := strict h i j (by omega)
+    omega
+  | succ n ih =>
+    by_cases h1 : d = 1
+    · have hlt := strict h i j (by omega)
+      omega
+    rw [pow_succ] at hd'
+    let l := min (d-1) (2^n)
+    have h₁ : 1 ≤ l := by unfold l; exact le_min (by omega) (by exact Nat.one_le_pow _ _ (by decide))
+    have h₂ : l < d := by unfold l; omega
+    have h₃ : d-l ≤ 2^n := by unfold l; omega
+    let z : Fin a := ⟨coord u₁ i + l - 1, by have := coord_bound (u₁ := u₁) j; omega⟩
+    have pos : z.val+1 = coord u₁ i + l := by unfold z; simp; omega
+    obtain ⟨w, hw⟩ := h.2.1 z
+    have e₁ := ih hw (old i) (.inr 0) l h₁ (min_le_right _ _) (by
+      rw [coord_old]; simp [coord,pos])
+    have e₂ := ih hw (.inr 0) (old j) (d-l) (by omega) h₃ (by
+      rw [coord_old]; change z.val + 1 + (d-l) ≤ coord u₁ j; omega)
+    rw [coord_old] at e₁ e₂
+    omega
+
+theorem finiteExact :
+    win (line (finiteRow a)) (line (finiteRow b)) n Fin.elim0 Fin.elim0 ↔
+      a = b ∨ (2^n-1 ≤ a ∧ 2^n-1 ≤ b) := by
+  constructor
+  · intro h
+    have h₁ := preserve h (.inl false) (.inl true) (min (a+1) (2^n))
+      (by exact le_min (by omega) (by exact Nat.one_le_pow _ _ (by decide))) (min_le_right _ _) (by simp [coord])
+    have h₂ := preserve (swapWin h) (.inl false) (.inl true) (min (b+1) (2^n))
+      (by exact le_min (by omega) (by exact Nat.one_le_pow _ _ (by decide))) (min_le_right _ _) (by simp [coord])
+    simp only [coord,zero_add] at h₁ h₂
+    omega
+  · rintro (rfl|⟨ha,hb⟩)
+    · exact gameIff.mpr fun _ => Iff.rfl
+    · exact longRows ha hb
+
+
+open Filter Topology
+open scoped Classical
+noncomputable section
+
+abbrev Edge (N : ℕ) := {e : Sym2 (Fin N) // ¬ e.IsDiag}
+abbrev Graph (N : ℕ) := Edge N → Bool
+variable {L K m : ℕ}
+
+def bit (G : Graph L) (i j : Fin L) : Bool :=
+  if h : i = j then false else G ⟨s(i,j), mt Sym2.mk_isDiag_iff.mp h⟩
+
+lemma bitSwap (G : Graph L) (i j : Fin L) : bit G i j = bit G j i := by
+  by_cases h : i = j
+  · rw [h]
+  · simp only [bit, dif_neg h, dif_neg (Ne.symm h)]
+    congr 1
+    exact Subtype.ext (Sym2.eq_iff.mpr (.inr ⟨rfl,rfl⟩))
+
+abbrev graphWorld (G : Graph L) : World binary :=
+  ⟨Fin L, fun _ t => bit G (t 0) (t 1) = true⟩
+
+abbrev Outside (e : Fin m ↪ Fin L) := {a // a ∉ Set.range e}
+
+def tr (G : Graph L) (e : Fin m ↪ Fin L) (a : Outside e) (j : Fin m) :=
+  bit G a.val (e j)
+
+def rich (n : ℕ) (G : Graph L) :=
+  ∀ m : ℕ, m < n → ∀ e : Fin m ↪ Fin L, ∀ w : Fin m → Bool, ∃ a : Outside e, tr G e a = w
+
+def matched (G : Graph L) (H : Graph K) (x : Fin k → Fin L) (y : Fin k → Fin K) :=
+  (∀ i j, x i = x j ↔ y i = y j) ∧ (∀ i j, bit G (x i) (x j) = bit H (y i) (y j))
+
+variable {G : Graph L} {H : Graph K} {r : Fin k → Fin L} {s : Fin k → Fin K}
+
+lemma addPoint (h : matched G H r s) (a : Fin L) (b : Fin K)
+    (eq : ∀ i, a = r i ↔ b = s i)
+    (adj : ∀ i, bit G a (r i) = bit H b (s i)) :
+    matched G H (Fin.cons a r) (Fin.cons b s) := by
+  constructor
+  · intro i j
+    cases i using Fin.cases <;> cases j using Fin.cases <;> simp only [Fin.cons_zero, Fin.cons_succ]
+    · simp
+    · exact eq _
+    · rw [eq_comm, eq_comm _ b]; exact eq _
+    · exact h.1 _ _
+  · intro i j
+    cases i using Fin.cases <;> cases j using Fin.cases <;> simp only [Fin.cons_zero, Fin.cons_succ]
+    · simp [bit]
+    · exact adj _
+    · rw [bitSwap, bitSwap H]; exact adj _
+    · exact h.2 _ _
+
+lemma graphMove (h : matched G H r s) (hh : rich n H) (hk : k < n) (a : Fin L) :
+    ∃ b, matched G H (Fin.cons a r) (Fin.cons b s) := by
+  by_cases ha : a ∈ Set.range r
+  · obtain ⟨i,rfl⟩ := ha
+    exact ⟨s i, addPoint h _ _ (h.1 i) (h.2 i)⟩
+  let m := Fintype.card (Set.range s)
+  let u : Fin m ≃ Set.range s := (Fintype.equivFin _).symm
+  let e : Fin m ↪ Fin K := u.toEmbedding.trans (Function.Embedding.subtype _)
+  let back := Function.surjInv (Set.rangeFactorization_surjective (f := s))
+  have eb (j : Fin m) : s (back (u j)) = e j :=
+    congrArg Subtype.val (Function.surjInv_eq Set.rangeFactorization_surjective (u j))
+  have hm : m ≤ k := by simpa [m] using Fintype.card_range_le s
+  obtain ⟨b,hb⟩ := hh m (lt_of_le_of_lt hm hk) e (fun j => bit G a (r (back (u j))))
+  have cover (i : Fin k) : ∃ j, e j = s i := by
+    obtain ⟨j,hj⟩ := u.surjective (Set.rangeFactorization s i)
+    exact ⟨j,congrArg Subtype.val hj⟩
+  refine ⟨b.val, addPoint h _ _ (fun i => ?_) (fun i => ?_)⟩
+  · obtain ⟨j,hj⟩ := cover i
+    exact iff_of_false (fun h => ha ⟨i,h.symm⟩) (fun h => b.property ⟨j,hj.trans h.symm⟩)
+  · obtain ⟨j,hj⟩ := cover i
+    have eq := (h.1 _ _).mpr ((eb j).trans hj)
+    have hbj := congrFun hb j
+    simp only [tr,eq,hj] at hbj
+    exact hbj.symm
+
+lemma graphWin (hg : rich n G) (hh : rich n H) (h : matched G H r s) (hn : k+m ≤ n) :
+    win (graphWorld G) (graphWorld H) m r s := by
+  have ha : atomic (graphWorld G) (graphWorld H) r s := by
+    rintro (⟨i,j⟩ | ⟨_,t⟩)
+    · exact h.1 i j
+    · exact iff_of_eq (congrArg (· = true) (h.2 (t 0) (t 1)))
+  induction m generalizing k with
+  | zero => exact ha
+  | succ m ih =>
+    refine ⟨ha,fun a => ?_,fun b => ?_⟩
+    · obtain ⟨b,hb⟩ := graphMove h hh (by omega) a
+      exact ⟨b, ih hb (by omega)⟩
+    · have h' : matched H G s r := ⟨fun i j => (h.1 i j).symm,fun i j => (h.2 i j).symm⟩
+      obtain ⟨a,ha⟩ := graphMove h' hg (by omega) b
+      exact ⟨a,ih ⟨fun i j => (ha.1 i j).symm,fun i j => (ha.2 i j).symm⟩ (by omega)⟩
+

@@ -153,7 +153,7 @@ $$\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2 .$$
 This gives $d^2 = \|v - m\|^2 + \|m - p\|^2$, and $m \ne p$. So $\|v - m\| < d$.
 
 The same sum helps when the two distances differ. Let $d$ now be the greatest number that is not above any distance from $v$ to a point of $U$. As $m$ lies in $U$, $\|v - m\| \ge d$, and so
-$$\begin{aligned} \|p - q\|^2 &= 2\|v - p\|^2 + 2\|v - q\|^2 - 4\|v - m\|^2 \\ &\le 2\|v - p\|^2 + 2\|v - q\|^2 - 4d^2 . \end{aligned}$$
+$$\begin{aligned} & \|p - q\|^2 \\ &\quad = 2\|v - p\|^2 + 2\|v - q\|^2 - 4\|v - m\|^2 \\ &\quad \le 2\|v - p\|^2 + 2\|v - q\|^2 - 4d^2 . \end{aligned}$$
 If both distances come near $d$, the right side comes near $0$. So points of $U$ that come near the least distance come near each other. In a complete space they then have a limit, and if $U$ is closed, the limit lies in $U$. Only the midpoint of two points was used. So the same holds for every closed convex set that is not empty.
 :::
 

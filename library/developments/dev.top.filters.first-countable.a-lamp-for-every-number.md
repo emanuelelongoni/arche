@@ -58,6 +58,8 @@ Such a list is called [a countable local base][^local]. With lamps for $1, 2, 3,
 
 [^local]: *Countable* means that it can be put on a finite or infinite list. A *local base* at $x$ is a family of open sets around $x$ such that every open set around $x$ contains one of them. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ around $x$ form one. [What do countable lists buy?](/read/dev.top.base.construct.countable-lists)
 
+In any space the two words that we need are explained by open sets. A sequence [converges](/atom/top.infinity.tail) to $x$ if every open set around $x$ contains all its terms from some place on. A function $f$ is [continuous at](/atom/top.nearness.at-a-point) $x$ if for every open set $W$ around $f(x)$ some open set around $x$ is sent into $W$.
+
 :::atom top.filters.first-countable | Where sequences suffice
 Let $X$ be a space in which every point has a countable local base.
 

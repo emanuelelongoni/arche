@@ -80,7 +80,8 @@ def holds(claim, claims):
     if followed(claim, claims):
         return False
     if claim["state"] == "done":
-        return claim["kind"] != "review"  # a review counts by its record, so a text that changes comes back
+        # a settled review counts by its record, so a text that changes later comes back
+        return claim["kind"] != "review" or claim.get("turn", OPUS) != CLOSED
     return claim["state"] == "working" and age(claim) < STALE
 
 
@@ -405,15 +406,20 @@ def next_piece(kind, wait):
     refresh()
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
-    todo, records = plan(), astra.records()
+    todo = plan()
     library = Library(todo["skip"])
+
+    def pick():
+        claims = board()  # before the records: a review that is settled in between is found in one of the two
+        return choose(kind, claims, library, todo, astra.records())
+
     for _ in range(6):
-        claim = choose(kind, board(), library, todo, records)
+        claim = pick()
         for _ in range(WAITS if wait else 0):  # an answer may still come
             if claim:
                 break
             time.sleep(300)
-            claim = choose(kind, board(), library, todo, records)
+            claim = pick()
         if not claim:
             open_ones = [c["name"] for c in board() if c.get("turn") == OPUS]
             print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
@@ -527,8 +533,10 @@ def finish(claim, path, settled):
 def post(claim, path, settled):
     text = report(path, f"## {astra.NAME} review")
     marks = [astra.record(u, astra.Tree(claim["shas"][u]), by=astra.NAME, way="codex") for u in claim["units"]]
+    # the record first: whoever sees the claim settled must find it
+    where = f"see #{claim['place']}" if claim["place"] != astra.LEDGER else "the report follows"
+    astra.comment(astra.LEDGER, f"{claim['name']}, round {claim.get('round', 1)}: read, {where}\n", *marks)
     say(claim, CLOSED if settled else OPUS, text)
-    astra.comment(astra.LEDGER, f"{claim['name']}, round {claim.get('round', 1)}: read, {claim['said']}\n", *marks)
 
 
 def show_board():

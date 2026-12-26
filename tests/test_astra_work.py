@@ -212,6 +212,12 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
         return str(tmp_path / name)
     w.main(["next", "review"])
     w.main(["post", "ReadDevA1", "--report", write("a", f"## {astra.NAME} review of dev.a\nLine 1 is false. @someone\n")])
+    (desk / "library/developments/dev.a.md").write_text("A reading on its way.\n")
+    git(desk, "commit", "-qam", "on its way")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    capsys.readouterr()
+    w.main(["next", "review"])  # nobody else gets it before the answer, even if its text changes
+    assert "reading:dev.a" not in capsys.readouterr().out
     with pytest.raises(SystemExit, match="must begin"):
         w.main(["answer", "ReadDevA1", "--report", write("b", "Fixed.")])
     (desk / "library/developments/dev.a.md").write_text("A better reading.\n")

@@ -24,7 +24,7 @@ private theorem linear_of_finite (f : ℝ → ℝ) (ha : ∀ x y, f (x+y) = f x 
       simpa only [sub_self, smul_zero, add_zero] using hw.tendsto
     filter_upwards [ht hS] with y hy
     have hy' : F (a + n • (y - x)) ∈ S := hy
-    have ha' : F a ∈ S := mem_of_mem_nhds hS
+    have ha' : F a ∈ S := (show a ∈ f ⁻¹' S from mem_of_mem_nhds hS)
     have hb := dist_le_diam_of_mem' hD.ne hy' ha'
     rw [Real.dist_eq, map_add, add_sub_cancel_left, map_nsmul, map_sub,
       nsmul_eq_mul, abs_mul, Nat.abs_cast] at hb

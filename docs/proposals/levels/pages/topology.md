@@ -1160,7 +1160,7 @@ Near each point there are solutions, and two of them differ by a section of a sh
 3. **When are two curves linked?** 4 atoms.
    - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure)
 4. **What do combinatorial coverings of a sphere prove?** *(bridge)* 8 atoms.
-   - Joins: [How many colours does a graph need?](combinatorics.md#colouring)
+   - Joins: [How many colours does a graph need, and what is the reason?](combinatorics.md#colouring)
 
 <a id="fixed-hex"></a>
 

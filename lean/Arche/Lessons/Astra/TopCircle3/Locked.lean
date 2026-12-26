@@ -169,3 +169,36 @@ theorem zero_rate (a : ℝ) :
       ext x
       simp [L_apply, F]
     rw [rot, eq, Lift.rho_shift]
+
+/-- The two phases form a genuine two-cycle on the circle. Attraction means
+that the second iterate attracts at each of its two fixed points. -/
+theorem locked_clock :
+    F (1/2) b 0 = 1/2 ∧ F (1/2) b (1/2) = 1 ∧
+    (∀ n : ℕ, (F (1/2) b)^[2*n] 0 = (n:ℝ)) ∧
+    ((1/2 : ℝ) : RZ) ≠ 0 ∧
+    (L h0 h1 (1/2)).circle 0 = ((1/2 : ℝ) : RZ) ∧
+    (L h0 h1 (1/2)).circle ((1/2 : ℝ) : RZ) = 0 ∧
+    rot h0 h1 (1/2) = 1/2 ∧
+    deriv (F (1/2) b) 0 * deriv (F (1/2) b) (1/2) = 1-b^2 ∧
+    (pulls (L h0 h1 (1/2)).circle ↔ 0 < b) ∧
+    (0 < b → ∃ ε > 0, ∀ a ∈ Ioo (1/2-ε) (1/2+ε), rot h0 h1 a = 1/2) ∧
+    (b = 0 → ∀ a : ℝ, (∀ n : ℕ, ∀ x : ℝ, (F a b)^[n] x = x + n*a) ∧
+      rot h0 h1 a = a ∧ (rot h0 h1 a = 1/2 ↔ a = 1/2)) := by
+  refine ⟨at_zero b, at_half b, even_steps, between (by norm_num) (by norm_num),
+    ?_, ?_, half_rot h0 h1 (x := 0) ?_, ?_, ⟨?_,pulls_of_pos h0 h1⟩, interval h0 h1, ?_⟩
+  · exact congrArg (fun x : ℝ => (x : RZ)) (at_zero b)
+  · rw [Lift.circle_coe, L_apply, at_half, AddCircle.coe_period]
+  · rw [at_zero, at_half, zero_add]
+  · rw [(derivatives b).1.deriv, (derivatives b).2.1.deriv]
+    ring
+  · intro h
+    rcases h0.eq_or_lt with he|hl
+    · subst b
+      exact (no_pull h).elim
+    · exact hl
+  · rintro rfl a
+    refine ⟨(zero_rate a).1, (zero_rate a).2, ?_⟩
+    rw [(zero_rate a).2]
+
+end
+end Arche.Lessons.Astra.TopCircle3.Locked

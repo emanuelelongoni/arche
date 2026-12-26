@@ -18,7 +18,11 @@ private def arc (x : ℝ) : ℝ :=
 private lemma increasing : StrictMono arc := by
   intro x y h
   unfold arc
-  gcongr <;> first | exact h | exact h.le | norm_num
+  iterate 7
+    refine add_lt_add_of_lt_of_le ?_ ?_
+    swap
+    · gcongr
+  gcongr
 
 private lemma ends : arc 1 = arc 0 + 1 := by norm_num [arc, min_def, max_def]
 
@@ -47,7 +51,8 @@ private def exampleLift : Lift :=
     (fun x => by rw [Int.fract_add_one]; ring)
 
 private lemma at_arc {x : ℝ} (l : 0 ≤ x) (r : x < 1) : exampleLift x = arc x := by
-  simp [exampleLift, Int.fract_eq_self.mpr ⟨l,r⟩]
+  change x + (arc (Int.fract x) - Int.fract x) = arc x
+  rw [Int.fract_eq_self.mpr ⟨l,r⟩]; ring
 
 def Measures (F : Lift) : Prop :=
   F 0 = 0.41 ∧ F^[2] 0 = 0.77 ∧ F^[3] 0 = 1.18 ∧ F^[4] 0 = 1.62 ∧ F^[5] 0 = 2.02
@@ -86,10 +91,11 @@ private lemma witness : Measures exampleLift ∧ exampleLift.rho = 1/2 := by
   have b : exampleLift 1.62 = 2.02 := by
     rw [show (1.62:ℝ) = 0.62 + 1 by norm_num, Lift.map_add_one, e5]; norm_num
   constructor
-  · norm_num at e0
+  · rw [show (0.00:ℝ) = 0 by norm_num] at e0
     simp [Measures, Function.iterate_succ_apply', e0, e3, e6, a, b]
   · have c := bounds exampleLift 0.01 2 (by decide) 1
-    norm_num [Function.iterate_succ_apply', e1, e4] at c
+    simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, e1, e4] at c
+    norm_num at c
     exact le_antisymm c.2 c.1
 
 theorem five_steps :
@@ -109,10 +115,11 @@ theorem five_steps :
     have u := (bounds F 0 2 (by decide) 1).2 (by rw [h₂]; norm_num)
     exact ⟨by simpa using l, by simpa using u⟩
   · intro F
-    have c := enclosure F 1000 (by decide) _ (Int.floor_le _) (Int.lt_floor_add_one _)
-    push_cast at c
-    rw [abs_le]
-    constructor <;> linarith
+    have general (n : ℕ) (hn : 1 ≤ n) : |F.rho - (⌊F^[n] 0⌋ : ℝ)/n| ≤ 1/n := by
+      have c := enclosure F n hn ⌊F^[n] 0⌋ (Int.floor_le (F^[n] 0)) (Int.lt_floor_add_one (F^[n] 0))
+      rw [abs_le]
+      constructor <;> linarith
+    exact general 1000 (by decide)
 
 end
 end Arche.Lessons.Astra.TopCircle3.Five

@@ -46,9 +46,9 @@ annotations:
   - '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
   packaging:
   - Direct, with two inductions on the exponent in part 2. The move is [[tech.iterate-until-the-chain-stabilises]].
-    The statements about images are those about kernels with ascending and descending, kernel and image
-    exchanged ([[tech.dualise-the-statement]]); what does not survive the exchange is normality, which
-    kernels have for nothing and images must be given.
+    The statements about images are those about kernels with ascending and descending, kernel and image exchanged
+    ([[tech.dualise-the-statement]]); what does not survive the exchange is normality, which kernels have for nothing
+    and images must be given.
 requires:
 - atom: grp.homs.kernel-normal
   capability: apply
@@ -63,3 +63,8 @@ requires:
   capability: apply
   reason: Evaluate a quotient of two representatives to correct a given element into the kernel when the images
     of two powers agree.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesFittingLemma1/Chains.lean
+  declaration: Arche.Lessons.Astra.SeriesFittingLemma1.Chains.certificate
+  scope: All four parts, including both equivalences for every n and stabilization of arbitrary images under Min
+    on all subgroups.

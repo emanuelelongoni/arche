@@ -38,9 +38,13 @@ requires:
     invariant.
 - atom: grp.series.endomorphism-chains-stabilise
   capability: apply
-  reason: Use normality and monotonicity of the two invariant sequences to find a common stable level under
-    the operator chain hypotheses.
+  reason: Use normality and monotonicity of the two invariant sequences to find a common stable level under the
+    operator chain hypotheses.
 - atom: grp.series.fitting-lemma.proof-stabilise-then-split
   capability: apply
-  reason: Reuse the splitting, restriction and uniqueness computations once the common stable level has been
-    established.
+  reason: Reuse the splitting, restriction and uniqueness computations once the common stable level has been established.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesFittingLemma1/Fitting.lean
+  declaration: Arche.Lessons.Astra.SeriesFittingLemma1.Fitting.operators
+  scope: Only invariant normal subgroups enter the chain conditions. Proves admissibility for both stable factors
+    and all the ordinary decomposition conclusions, including uniqueness.

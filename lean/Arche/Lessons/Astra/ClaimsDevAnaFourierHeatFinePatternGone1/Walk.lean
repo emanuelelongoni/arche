@@ -105,8 +105,7 @@ lemma mixes (s : ℝ) (h : rate s (0 : ZMod N) = 1)
       atTop (𝓝 (if k = 0 then (1:ℂ) else 0)) := by
     by_cases hk : k = 0
     · subst k
-      simpa [h,wave,AddChar.map_zero_eq_one] using
-        (tendsto_const_nhds (x := (1:ℂ)) (f := (atTop : Filter ℕ)))
+      simp [h,wave,AddChar.map_zero_eq_one]
     · have lim := tendsto_pow_atTop_nhds_zero_of_abs_lt_one (decay k hk)
       have z := (Complex.continuous_ofReal.continuousAt.tendsto.comp lim).mul_const (wave k j)
       simpa [Function.comp_def,hk] using z
@@ -148,6 +147,13 @@ lemma returns (hn : 3 ≤ N) (he : Even N) (t : ℕ) :
         exact mul_self_nonneg _)
   rw [sum,show 2 / (N : ℝ) = (1/(N:ℝ))*2 by ring]
   exact mul_le_mul_of_nonneg_left bound (by positivity)
+
+omit [NeZero N] in
+lemma recurrence (t : ℕ) (j : ZMod N) :
+    law 0 0 j = (if j = 0 then 1 else 0) ∧ law 1 0 j = (if j = 0 then 1 else 0) ∧
+    law 1 (t+1) j = (law 1 t j + law 1 t (j-1) + law 1 t (j+1)) / 3 ∧
+    law 0 (t+1) j = (law 0 t (j-1) + law 0 t (j+1)) / 2 := by
+  norm_num [law]
 
 theorem certificate (N : ℕ) [NeZero N] (hn : 3 ≤ N) :
     (∀ k j : ZMod N, wave k j = Complex.exp (2*π*Complex.I*k.val*j.val/N)) ∧

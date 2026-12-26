@@ -10,7 +10,6 @@ body: |-
   Let $a$ be any element of order four and $A=\langle a\rangle$. By the index-two case of the same theorem, $A$ is normal and $b^2\in A$ for $b\notin A$. Conjugation by $b$ restricts to an automorphism of $A$, which either fixes $a$ or inverts it ([[grp.homs.aut-of-cyclic]]). If it fixed $a$, then $a$ and $b$ would commute and generate the abelian group $G=A\cup Ab$. Thus $bab^{-1}=a^{-1}$ for every such $b$.
 
   Each element outside $A$ has order two or four, so its square is $e$ or the unique involution $a^2$ in $A$. For any $i$, $(a^ib)^2=a^i(b a^i b^{-1})b^2=b^2$, which makes the square constant on $Ab$. The identification of the two cases now follows from [[grp.classification.dihedral-or-quaternion-from-index-two-relations]]. $\blacksquare$
-
 source:
   path: lessons/groups/classification/03-order-8.md
   first: 225
@@ -56,3 +55,9 @@ requires:
 - atom: grp.classification.dihedral-or-quaternion-from-index-two-relations
   capability: apply
   reason: Identify the group from the inversion relation and the common square of the outside coset.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrder1/Branch.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrder1.Branch.certificate
+  scope: Excludes full order and exponent two, then uses the index-two conjugation and square tests. Gives every
+    order-four generator, normality and index, the common outside square, all outside orders and both isomorphism
+    cases.

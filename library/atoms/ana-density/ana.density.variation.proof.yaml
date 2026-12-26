@@ -1,0 +1,75 @@
+id: ana.density.variation.proof
+kind: proof
+cluster: ana-density
+status: draft
+title: Count the way travelled so far
+gist: The way travelled up to each point is an increasing function, and it grows at least as fast as the function
+  moves.
+body: |-
+  *The idea*
+
+  Think of $f$ as the position of a hiker who goes up and down. The way travelled until $x$ never decreases. The way minus the position does not decrease either, since nobody gets further up than the way that was travelled.
+
+  *The argument*
+
+  Let $V(x)$ be the variation of $f$ on $[a,x]$, and $V(a)=0$.
+
+  *Step 1.* Part (a) holds. If $f=g-h$, each sum is at most $g(b)-g(a)+h(b)-h(a)$. Let $V(f)<\infty$, and let $x<y$. A new point in a division does not make a sum smaller. So one may assume that a division of $[a,y]$ contains $x$. So $V(y)-V(x)$ is the variation of $f$ on $[x,y]$, and it is at least $|f(y)-f(x)|$. So $V$ and $V-f$ increase. Take $g=V$ and $h=V-f$.
+
+  *Step 2.* Part (b) holds: if $f$ is continuous, so is $V$. Let $a\le x<b$ and $\varepsilon>0$. Choose a division $x=x_0<x_1<\cdots<x_m=b$ whose sum is larger than $V(b)-V(x)-\varepsilon$. We may add a point close to $x$, so we may assume $|f(x_1)-f(x)|<\varepsilon$. The rest of the sum is at most $V(b)-V(x_1)$. So $V(b)-V(x)-\varepsilon<\varepsilon+V(b)-V(x_1)$, that is, $V(x_1)<V(x)+2\varepsilon$. As $V$ increases, it is continuous at $x$ from the right. The same argument from the other side shows that it is continuous from the left.
+
+  *Step 3.* Part (c) holds. By [[ana.lebesgue.monotone]] the continuous increasing functions $V$ and $V-f$ have derivatives almost everywhere. So $f$ has one too. From $|f(y)-f(x)|\le V(y)-V(x)$ for $x<y$ we get $|f'|\le V'$, and $\int_a^bV'(x)\,dx\le V(b)-V(a)=V(f)$. $\blacksquare$
+
+  *Remarks*
+
+  A derivative at every point is not enough for a finite variation. Let $f(x)=x^2\sin\frac1{x^2}$ and $f(0)=0$. Then $f'(x)$ exists for all $x$, also for $x=0$. Between the points where $\frac1{x^2}=\pi k+\frac\pi2$ the function moves by more than $\frac1{\pi(k+1)}$, and the sum of these numbers is infinite.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.density.variation
+requires:
+- atom: ana.density.variation
+  capability: read
+  reason: Know the variation.
+- atom: ana.lebesgue.monotone
+  capability: apply
+  reason: Find derivatives almost everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The way travelled
+- id: s2
+  output: 'Part (b) holds: if $f$ is continuous, so is $V$.'
+  title: It is continuous
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Derivatives
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous
+  used_in:
+  - s2
+  - s3
+- hypothesis: The variation is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaDensityAnalysis1/Variation.lean
+  declaration: Arche.Lessons.Astra.AnaDensityAnalysis1.Variation.variation
+  scope: On a closed interval with ordered endpoints, finite variation is equivalent to being a difference of nondecreasing
+    functions. For continuous functions of finite variation proves continuous choices, almost everywhere differentiability
+    in the interior, and integrability and the bound for the absolute derivative. Uses the equivalent eVariationOn
+    supremum. The separate illustrative remark is outside the statement.

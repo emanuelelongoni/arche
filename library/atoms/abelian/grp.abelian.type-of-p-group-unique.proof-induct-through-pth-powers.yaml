@@ -30,17 +30,17 @@ source:
   last: 250
 cited_uses:
 - atom: grp.abelian.power-and-torsion-subgroups
-  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
-    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
 - atom: grp.abelian.size-of-killed-subgroup
-  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
-    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
-    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
-    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
 proves: grp.abelian.type-of-p-group-unique
 scope_review: reconciled
 references:
@@ -51,15 +51,14 @@ references:
 - tech.induct-on-the-order
 annotations:
   uses_note:
-  - '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]],
-    [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]].'
+  - '[[grp.abelian.size-of-killed-subgroup]] (with $n = p$ only), [[grp.foundations.order-of-power]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.homs.first-isomorphism]].'
   packaging:
   - Strong induction on $|P|$, through $P^p$.
 requires:
 - atom: grp.abelian.size-of-killed-subgroup
   capability: apply
-  reason: It counts the p-torsion and decomposes the p-th power subgroup into powers of the original cyclic
-    factors.
+  reason: It counts the p-torsion and decomposes the p-th power subgroup into powers of the original cyclic factors.
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: apply
   reason: The nontrivial kernel makes the power subgroup strictly smaller.
@@ -69,3 +68,8 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The restricted power map divides each killed subgroup size by the size of its kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFiniteStructure1/Unique.lean
+  declaration: Arche.Lessons.Astra.AbelianFiniteStructure1.Unique.powers
+  scope: Same ratio, length and matching of orders and exponents by induction on group order through the power image.
+    The induction retains trivial image factors with exponent zero, which contribute to no positive level.

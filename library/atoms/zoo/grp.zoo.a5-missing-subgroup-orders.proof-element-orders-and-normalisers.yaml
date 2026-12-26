@@ -18,20 +18,20 @@ source:
   last: 408
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-index
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
-    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser-index]].'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]], [[grp.sylow.counting]],
+    [[grp.actions.orbit-stabiliser-index]].'
 - atom: grp.sylow.counting
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
-    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]], [[grp.sylow.counting]],
+    [[grp.actions.orbit-stabiliser]].'
 - atom: grp.sylow.order-pq
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
-    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]], [[grp.sylow.counting]],
+    [[grp.actions.orbit-stabiliser]].'
 - atom: grp.zoo.a5-classes
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
-    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]], [[grp.sylow.counting]],
+    [[grp.actions.orbit-stabiliser]].'
 - atom: grp.zoo.index-two-subgroup-contains-squares
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
-    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]], [[grp.sylow.counting]],
+    [[grp.actions.orbit-stabiliser]].'
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.sylow.counting
@@ -40,16 +40,15 @@ references:
 - grp.zoo.index-two-subgroup-contains-squares
 annotations:
   uses_note:
-  - '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
-    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser-index]].'
+  - '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]], [[grp.sylow.counting]],
+    [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - Contradiction, once for each order.
 proves: grp.zoo.a5-missing-subgroup-orders
 requires:
 - atom: grp.zoo.a5-classes
   capability: apply
-  reason: Count the elements of the required orders and exclude elements of order
-    fifteen.
+  reason: Count the elements of the required orders and exclude elements of order fifteen.
 - atom: grp.sylow.counting
   capability: apply
   reason: Force a subgroup of order twenty to normalise its unique Sylow five-subgroup.
@@ -59,3 +58,8 @@ requires:
 - atom: grp.zoo.index-two-subgroup-contains-squares
   capability: apply
   reason: Force the odd-order elements into a subgroup of order thirty.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooA5AndS51/Missing.lean
+  declaration: Arche.Lessons.Astra.ZooA5AndS51.Missing.elements
+  scope: All three divisors excluded by cyclicity at 15, counting odd squares at index two and the normaliser of
+    order ten from conjugation on the six Sylow subgroups.

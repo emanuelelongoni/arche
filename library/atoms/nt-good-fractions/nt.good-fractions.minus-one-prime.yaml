@@ -1,0 +1,21 @@
+id: nt.good-fractions.minus-one-prime
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: Minus one for primes
+gist: For a prime that is one modulo four Pell's equation can be solved with minus one, so the period of its square
+  root is odd.
+body: (Legendre) Let $p$ be a prime number with $p\equiv1\pmod4$. Then $x^2-py^2=-1$ has a solution in integers.
+  So the least period of the digits of $\sqrt p$ is odd by [[nt.units.pell-fraction]], and by [[nt.good-fractions.mirror]]
+  its middle shows positive integers with $p=P^2+Q^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: nt.good-fractions.mirror
+  reason: An odd period writes the prime as a sum of two squares.
+- relation: uses
+  target: nt.units.pell-fraction
+  reason: Minus one can be reached exactly if the period is odd.

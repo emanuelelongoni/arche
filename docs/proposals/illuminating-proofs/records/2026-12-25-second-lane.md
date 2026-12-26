@@ -17,14 +17,15 @@ What each idea leads to stands on the page of its theorem, under "How far it rea
 
 **The question** was whether the loss of convexity on the way is a real difficulty. **Answer.** No. The old polygon need not move at all. Extend the sides $p_np_1$ and $p_3p_2$ until they meet in $N$. Then $|p_1p_n|=|Np_n|-|Np_1|$, the triangle $Np_1p_2$ and the shorter polygon $N,p_3,\ldots,p_n$ take care of the two distances, and the triangle inequality does the rest.
 
-**Gain.** No cases, and a stronger theorem: only the first polygon has to be convex, and the second chain may lie in a sphere of any dimension.
+**Gain.** No cases, and a stronger theorem than the one that the library had: only the first polygon has to be convex, and the second chain may lie in a sphere of any dimension.
 
 **How it was found.** The record of the second half of the queue has an argument for polygons whose highest point lies above the base. Its two halves turned out to be arm lemmas for smaller polygons.
 
 **Checks.** 140,986 random convex polygons with four to seven corners: the shorter polygon was convex each time, and the lengths added up. 46,667 random polygons with a second chain in $S^3$: no counterexample.
 
-**Literature: not found.**
+**Literature.** The stronger theorem is known, the proof was not found.
 
+- R. Connelly, Rigidity and energy, Inventiones Mathematicae 66 (1982), [author's copy](https://pi.math.cornell.edu/~connelly/pdf/10.1007_BF01404753.pdf) (*read*, section IV). He proves the lemma with an energy function, remarks that the second polygon may leave the plane "or n-space if it likes", and treats equality. This was added on 26 December; the first version of this record did not say that the stronger theorem is known.
 - I. J. Schoenberg and S. K. Zaremba, On Cauchy's lemma concerning convex polygons, Canadian Journal of Mathematics 19 (1967), [doi 10.4153/CJM-1967-096-4](https://doi.org/10.4153/CJM-1967-096-4) (*read*, whole). Schoenberg already extends the last side and another side to two opposite poles and compares the two parts. He takes a side in the middle, needs a lemma with a special condition, and asks at the end whether the proof can be simplified. What we did not find there is the choice of the side next to the end, which makes the two parts a triangle and a smaller case of the lemma. Zaremba's part is the proof that the library had. It also remarks that the second polygon need not be convex.
 - L. Ni, A Schur's theorem via a monotonicity and the expansion module, [arXiv 2301.03732](https://arxiv.org/abs/2301.03732) (*read*, section 3). Another short way to the general form: the corners are moved along their rays to a plane polygon, and Schur's theorem in Euclidean space is applied.
 - I. Kh. Sabitov, Siberian Mathematical Journal 45 (2004), on the history of the lemma (*read* in Russian, sections 2 and 11); I. Pak, Lectures on Discrete and Polyhedral Geometry, section 22 (*read*); J. O'Rourke, [arXiv cs/0006035](https://arxiv.org/abs/cs/0006035) (*read*, plane case); Z. Abel and others, [arXiv 0804.0986](https://arxiv.org/abs/0804.0986) (*read*). None has the step.

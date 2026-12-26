@@ -51,8 +51,8 @@ annotations:
   - '[[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.generators-of-sn]]
     part (iv), [[grp.foundations.generated-subgroup]].'
   packaging:
-  - 'Two cases on $d$. When $d = 1$: transport a known result along a relabelling. When $d > 1$: an invariant
-    structure that every generator preserves.'
+  - 'Two cases on $d$. When $d = 1$: transport a known result along a relabelling. When $d > 1$: an invariant structure
+    that every generator preserves.'
 techniques:
 - atom: tech.conjugate-by-relabelling
   citation: If $\gcd(b-a, n) = 1$, a power of the $n$-cycle sends $a$ to $b$. Renaming the points along this power
@@ -80,3 +80,8 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Conclude that two generators preserving the block system generate a subgroup inside its stabiliser.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Blocks.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Blocks.certificate
+  scope: The gcd criterion by inverse relabelling or a proper residue block subgroup, and arbitrary transposition
+    and full cycle at prime degree.

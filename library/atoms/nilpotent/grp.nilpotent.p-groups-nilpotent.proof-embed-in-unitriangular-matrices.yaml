@@ -60,8 +60,7 @@ requires:
   reason: The left regular action is faithful and supplies the permutation embedding used for linearisation.
 - atom: grp.sylow.sylow-of-gl
   capability: apply
-  reason: The upper unitriangular matrices form a Sylow p-subgroup of the general linear group over the
-    prime field.
+  reason: The upper unitriangular matrices form a Sylow p-subgroup of the general linear group over the prime field.
 - atom: grp.sylow.containment
   capability: apply
   reason: The image of the given p-group lies in a Sylow p-subgroup.
@@ -74,3 +73,8 @@ requires:
 - atom: grp.nilpotent.closure-properties
   capability: apply
   reason: The embedded subgroup is nilpotent of no greater class than the containing unitriangular group.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentPGroupsNilpotent1/Embedding.lean
+  declaration: Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Embedding.certificate
+  scope: An injective homomorphism into U of size p^n over the prime field via regular permutation matrices and
+    Sylow conjugacy, with nilpotence and class at most p^n − 1 by pulling back the lower series.

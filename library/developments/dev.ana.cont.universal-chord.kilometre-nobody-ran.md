@@ -105,7 +105,7 @@ What did the proof use? Twice that a continuous function stays on its side for a
 :::pause
 Can one *find* a point where the value is $c$, for example to three decimal places?
 +++
-Look at the middle $m$ of the interval. If $f(m) \le c$, go on with the right half, and otherwise with the left. In both cases the new interval has a value that is at most $c$ at its left end and a value that is at least $c$ at its right end. Ten steps make the interval $1024$ times shorter, and more steps are more exact. The intervals lie inside each other and shrink to one point, and since $f$ is continuous, [the value there is $c$](/atom/ana.cont.intermediate.proof-by-bisection). This is a proof as well, and one that a machine can follow. If there are several solutions, it need not lead to the $s$ of the first proof.
+Let $f(a) \le c \le f(b)$; otherwise look at $-f$ and $-c$. Look at the middle $m$ of the interval. If $f(m) \le c$, go on with the right half, and otherwise with the left. In both cases the new interval has a value that is at most $c$ at its left end and a value that is at least $c$ at its right end. Ten steps make the interval $1024$ times shorter, and more steps are more exact. The intervals lie inside each other and shrink to one point, and since $f$ is continuous, [the value there is $c$](/atom/ana.cont.intermediate.proof-by-bisection). This is a proof as well, and one that a machine can follow, provided it can decide at each middle whether $f(m) \le c$. If it knows $f(m)$ only up to an error, and this error allows values on both sides of $c$, then it cannot tell from this which half to keep. If there are several solutions, it need not lead to the $s$ of the first proof.
 :::
 
 ::proofs three-ways
@@ -140,15 +140,15 @@ Let $f$ be continuous on $[0, 1]$ with $f(0) = f(1)$. For every whole number $n 
 
 ::drills lengths
 
-We have assumed that she never stops. What if she does? Let her run three kilometres steadily, each in $4$ minutes and $40$ seconds, and rest for one minute at a lamp post in the middle, after one and a half. Again she needs fifteen minutes in all. A window without the lamp post shows $4{:}40$, and one with the lamp post inside shows $5{:}40$. So no kilometre takes five minutes, although the race is three kilometres long. The account is right, and this time the slide fails: $T$ jumps by a minute at the lamp post, and the window [jumps over the five][^rest].
+We have assumed that she never stops. What if she does? Let her run three kilometres steadily, each in $4$ minutes and $40$ seconds, and rest for one minute at a lamp post in the middle, after one and a half. Again she needs fifteen minutes in all. A window without the lamp post shows $4{:}40$, and one with the lamp post inside shows $5{:}40$. The window that ends at the lamp post shows $4{:}40$, for it stops the clock when she arrives there, and the window that begins there shows $5{:}40$. So no kilometre takes five minutes, although the race is three kilometres long. The account is right, and this time the slide fails: $T$ jumps by a minute at the lamp post, and the window [jumps over the five][^rest].
 
-[^rest]: Take $T(x)$ as the time when she arrives at $x$. And yet there are five minutes in which she gets exactly one kilometre further. One of the problems below is about this.
+[^rest]: Take $T(x)$ as the time when she arrives at $x$. And yet there are five minutes in which she gets exactly one kilometre further. One of the problems below is about this, and [a page of its own](/read/dev.ana.cont.injective-monotone.first-arrivals) tells the run by the clock.
 
 ## Choose the function
 
 The theorem itself is seldom the difficult part. The art is to find a function to which one can apply it. Often it is a difference, and one shows that it cannot have the same sign everywhere.
 
-**A point that stays.** Let $f$ be a continuous map from the interval $[a, b]$ to itself. Then some point is not moved. For look at $f(x) - x$, which says how far the point $x$ is moved, and in which direction. The left end cannot be moved to the left, so the difference is not negative there. The right end cannot be moved to the right, so there it is not positive. In between it is $0$ somewhere. (If $a = b$, there is only one point, and it stays.)
+**A point that stays.** Let $f$ be a continuous map from the interval $[a, b]$ to itself. Then some point is not moved. For look at $f(x) - x$, which says how far the point $x$ is moved, and in which direction. The left end cannot be moved to the left, so the difference is not negative there. The right end cannot be moved to the right, so there it is not positive. If it is $0$ at one of the ends, this end stays. If not, it is positive at the left end and negative at the right end, and in between it is $0$ somewhere. (If $a = b$, there is only one point, and it stays.)
 
 :::atom ana.cont.fixed-point | A fixed point
 Let $a \le b$, and let $f$ be a continuous map from $[a, b]$ to $[a, b]$. Then there is an $x$ with $f(x) = x$.
@@ -226,7 +226,7 @@ A runner who never stops has a fastest kilometre. That sounds even simpler than 
 ::problem x.ana.cont.opposite-points
 
 :::write minutes proof | Look at the clock
-On another run she covers $n$ kilometres in $5n$ minutes, for a whole number $n \ge 1$, and this time she may stop as often as she likes, and even turn back. Show that there are five minutes in a row between whose beginning and end she gets exactly one kilometre further. Why does it not matter now that she stops?
+On another run she starts at the marker $0$ and is at the marker $n$ after $5n$ minutes, for a whole number $n \ge 1$. This time she may stop as often as she likes, and even turn back on the way. Show that there are five minutes in a row between whose beginning and end she gets exactly one kilometre further. Why does it not matter now that she stops?
 +++ hint
 Use the place as a function of the time.
 +++
@@ -234,7 +234,7 @@ Let $s(t)$ be the place at the time $t$, for $0 \le t \le 5n$, with $s(0) = 0$ a
 $$h(0) + h(5) + \cdots + h(5(n - 1)) = n ,$$
 because this is $s(5n) - s(0)$. These are $n$ numbers with the sum $n$. Either one of them is $1$, or one is larger than $1$ and one is smaller. The function $h$ is continuous, since she cannot be suddenly somewhere else. So it takes the value $1$.
 
-If she stops, the place stays the same for a while, and this is no jump. The *time as a function of the place* jumps when she stops, and here it is not used.
+If she stops, the place stays the same for a while, and this is no jump. The *time of arrival as a function of the place* can jump when she stops, and here it is not used.
 :::
 
 :::write table proof | A cut through two cakes

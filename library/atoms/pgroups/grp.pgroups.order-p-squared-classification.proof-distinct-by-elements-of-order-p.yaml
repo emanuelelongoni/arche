@@ -24,17 +24,13 @@ source:
   last: 257
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.cyclic-classification
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.pgroups.order-p-squared
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 proves: grp.pgroups.order-p-squared-classification
 scope_review: reconciled
 references:
@@ -65,8 +61,7 @@ requires:
   reason: Commutativity makes the elements killed by p a subgroup.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The subgroup of elements killed by p has order p or p squared and all element orders divide
-    p squared.
+  reason: The subgroup of elements killed by p has order p or p squared and all element orders divide p squared.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: A nontrivial element of order p squared has a p-th power of order p.
@@ -75,5 +70,10 @@ requires:
   reason: An element of full group order identifies the group with the cyclic group of that order.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: An abelian group of order p squared killed by p is a two-dimensional vector space over the field
-    of p elements.
+  reason: An abelian group of order p squared killed by p is a two-dimensional vector space over the field of p
+    elements.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsOrderPSquared1/Models.lean
+  declaration: Arche.Lessons.Astra.PgroupsOrderPSquared1.Models.roots
+  scope: Splits by the size of the subgroup killed by p, then uses a generator or prime-field basis. Distinguishes
+    both models by order p counts and proves the full classification.

@@ -40,9 +40,14 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.solvable.power-of-product-with-central-commutator
-  reason: Step 1 of the proof is that identity, (uv)^n = u^n v^n [v, u]^(n(n-1)/2) when [v, u] commutes
-    with u and v, proved inline by the same induction.
+  reason: Step 1 of the proof is that identity, (uv)^n = u^n v^n [v, u]^(n(n-1)/2) when [v, u] commutes with u and
+    v, proved inline by the same induction.
 requires:
 - atom: grp.zoo.heisenberg-p-data-sheet
   capability: apply
   reason: Central commutators permit collection of the powers and yield the binomial coefficient.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSmallNonabelianSemidirectProducts1/Powers.lean
+  declaration: Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Powers.inductWithACentralCommutator
+  scope: Collect powers using central commutators. Includes all n, odd prime orders and exponent, and the complete
+    p = 2 split and dihedral isomorphism.

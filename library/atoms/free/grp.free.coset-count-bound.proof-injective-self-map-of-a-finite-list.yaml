@@ -31,14 +31,13 @@ annotations:
   uses_note:
   - '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
   packaging:
-  - Direct, with an induction on the length of a word. The finiteness of the list is used once, to pass
-    from generators to their inverses; with a list closed under generators and inverses the argument needs
-    no finiteness.
+  - Direct, with an induction on the length of a word. The finiteness of the list is used once, to pass from generators
+    to their inverses; with a list closed under generators and inverses the argument needs no finiteness.
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Use right multiplication by a generator as an injective map of right cosets with inverse right
-    multiplication by its inverse.
+  reason: Use right multiplication by a generator as an injective map of right cosets with inverse right multiplication
+    by its inverse.
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Make an injective map of the given finite coset set onto itself.
@@ -48,3 +47,8 @@ requires:
 - atom: grp.cosets.index
   capability: apply
   reason: Translate the number of right cosets into an index and a bound on the group size.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentationsOfStandardGroups1/Cosets.lean
+  declaration: Arche.Lessons.Astra.FreePresentationsOfStandardGroups1.Cosets.certificate
+  scope: Right cosets represented by inverse left cosets. A possibly repeated list containing H and closed under
+    generators covers every coset by finite injectivity. Includes the index and finite order bounds.

@@ -1,0 +1,32 @@
+id: x.alg.points.sorting
+kind: problem
+cluster: alg-points
+status: draft
+title: Sort few people
+gist: Find the smallest numbers of people for the two pictures, see that subgroups of a commutative group need only
+  two steps, and compare laws.
+body: |-
+  (a) Show that three people are enough to represent the diamond by equivalence relations, and that the pentagon needs four.
+
+  (b) Let $G$ be a commutative group, and for a subgroup $U$ let $x$ and $y$ be related if $x-y\in U$. How many steps lead from $x$ to $y$ if $x-y\in U+W$? What follows for the lattice of the subgroups?
+
+  (c) Show that an equation between expressions in $\wedge$ and $\vee$ that holds for the subgroups of all groups holds in every lattice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.points.three-steps
+  capability: apply
+  reason: Few steps make a lattice modular.
+- atom: alg.points.in-subgroups
+  capability: apply
+  reason: Lattices as parts of lattices of subgroups.
+exercises:
+- atom: alg.points.three-steps
+  capability: apply
+- atom: alg.points.in-subgroups
+  capability: apply
+cue: hinted
+difficulty:
+- idea

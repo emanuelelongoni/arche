@@ -2,8 +2,10 @@ id: grp.permutations.order-of-k-transitive-group.proof-orbit-stabiliser-on-tuple
 kind: proof
 cluster: permutations
 status: draft
-body: |-
-  There are $n(n-1)\cdots(n-k+1)$ ordered tuples of distinct points. They form one orbit, so their number is the index of the stabiliser of any tuple. Equality with $|G|$ holds exactly when this stabiliser is trivial. In that case the element mapping any one tuple to any other is unique, and conversely uniqueness forces the stabilisers to be trivial.
+body: There are $n(n-1)\cdots(n-k+1)$ ordered tuples of distinct points. They form one orbit, so their number is
+  the index of the stabiliser of any tuple. Equality with $|G|$ holds exactly when this stabiliser is trivial. In
+  that case the element mapping any one tuple to any other is unique, and conversely uniqueness forces the stabilisers
+  to be trivial.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 674
@@ -18,3 +20,8 @@ requires:
   reason: The group order is the tuple stabiliser order times its index.
 proves: grp.permutations.order-of-k-transitive-group
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGrpPermutations1/Tuples.lean
+  declaration: Arche.Lessons.Astra.PermutationsGrpPermutations1.Tuples.certificate
+  scope: Orbit index of embeddings, falling factorial divisibility, equality iff a unique transporter for every
+    pair of tuples

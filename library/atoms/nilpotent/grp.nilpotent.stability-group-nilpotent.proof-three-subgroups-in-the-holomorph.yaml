@@ -76,9 +76,9 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.nilpotent.commutators-of-series-terms
-  reason: Both prove an inclusion [G_i, gamma_j] <= G_{i+j} by induction on j, with one application of
-    the three subgroups lemma per step; here the chain of G and the lower central series of the automorphism
-    group take the places of two copies of the lower central series.
+  reason: Both prove an inclusion [G_i, gamma_j] <= G_{i+j} by induction on j, with one application of the three
+    subgroups lemma per step; here the chain of G and the lower central series of the automorphism group take the
+    places of two copies of the lower central series.
 requires:
 - atom: grp.nilpotent.stability-group-properties
   capability: apply
@@ -88,8 +88,8 @@ requires:
   reason: The semidirect product realizes stabilising automorphisms as a subgroup acting by conjugation.
 - atom: grp.nilpotent.three-subgroups-lemma
   capability: apply
-  reason: Rotating a triple commutator in the semidirect product propagates the depth bound along the
-    lower series of the stability group.
+  reason: Rotating a triple commutator in the semidirect product propagates the depth bound along the lower series
+    of the stability group.
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
   reason: Symmetry of subgroup commutators places the rotated conclusion in the desired order.
@@ -99,3 +99,8 @@ requires:
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: The final trivial lower term gives the class bound.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentStabilityGroups1/Nilpotence.lean
+  declaration: Arche.Lessons.Astra.NilpotentStabilityGroups1.Nilpotence.threeSubgroups
+  scope: Three subgroups in the semidirect product, all normal chains and both special cases. Uses inverted inputs
+    for Mathlib's commutator convention. Includes the complete flag isomorphism and exact class.

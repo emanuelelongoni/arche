@@ -176,14 +176,19 @@ theorem certificate (τ : Perm α) :
         else τ.cycleType.count a.val) ∧
     (∑ a : Lengths τ, a.val * multiplicity τ a) = Fintype.card α ∧
     Nat.card (Z τ) = (∏ i ∈ Finset.Icc 1 (Fintype.card α), i ^ counts τ i * (counts τ i).factorial) ∧
+    (∀ e : α ≃ Point (M := Lengths τ) Subtype.val (multiplicity τ),
+      (∀ x, e (τ x) = tau _ _ (e x)) →
+      (∀ a i (t : ℤ), e.symm ⟨a,i,t⟩ = (τ ^ t) (basePoint e a i)) →
+      GeneralConclusions τ e ∧ Describes τ e) ∧
     ∃ e : α ≃ Point (M := Lengths τ) Subtype.val (multiplicity τ),
       (∀ x, e (τ x) = tau _ _ (e x)) ∧
       (∀ a i (t : ℤ), e.symm ⟨a,i,t⟩ = (τ ^ t) (basePoint e a i)) ∧
       GeneralConclusions τ e ∧ Describes τ e := by
   classical
-  letI : Fintype (Lengths τ) := Fintype.ofFinite _
+  let : Fintype (Lengths τ) := Fintype.ofFinite _
   obtain ⟨info,sum,e,step,read,aligned⟩ := permuteCyclesAndRotateThemGeneral τ
-  refine ⟨info,sum,?_,e,step,read,aligned,written e step read Subtype.val_injective⟩
+  refine ⟨info,sum,?_,fun d hd rd => ⟨transport τ d hd rd Subtype.val_injective,
+    written d hd rd Subtype.val_injective⟩,e,step,read,aligned,written e step read Subtype.val_injective⟩
   obtain ⟨_,_,card,_⟩ := aligned
   refine card.trans (Finset.prod_of_injOn Subtype.val Subtype.val_injective.injOn ?_ ?_ ?_)
   · intro a _

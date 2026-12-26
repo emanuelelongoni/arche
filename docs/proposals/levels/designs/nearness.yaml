@@ -31,13 +31,13 @@ readings:
     leads:
       nearness/what-lengths-say: Some distances come from a length of vectors.
       opens/what-open-sets-keep: Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
-      hasse/what-p-adic-number: Call two whole numbers close if their difference can be divided by $2$ many times. With a prime $p$ in the place of $2$, one gets the distance from which the $p$-adic numbers are made.
+      hasse/what-p-adic-number: Call two whole numbers close if their difference can be divided by $2$ many times. With a prime $p$ in the place of $2$ the integers with this distance have gaps, and filling them gives the $p$-adic integers. The $p$-adic numbers come from the fractions in the same way.
       fibres/equal-cosets: If two whole numbers are close when their difference can be halved often, every ball is a coset, such as $5 + 8\mathbb{Z}$. Each point of the ball is its centre, because each element of a coset can name it.
-      contraction/why-has-contraction-fixed-point: A step that shortens all distances by one factor leads to a solution, if the space is complete.
-      split-ring/idempotent: 'Square $5$ again and again: $5, 25, 625, \dots$ The last digits settle, and lead to a number $e$ with endless digits and $e^2 = e$, neither $0$ nor $1$. Such an element splits a commutative ring into a product.'
+      contraction/why-has-contraction-fixed-point: A map of a complete space into itself that shortens all distances by a common factor less than 1 has exactly one fixed point, if the space is not empty.
+      split-ring/idempotent: 'Square $5$ again and again: $5, 25, 625, \dots$ Now call integers close if their decimal digits agree for long, read from the last one. The last digits settle, and lead to a number $e$ with endless digits to the left, in the ring of compatible remainders modulo $10, 100, 1000, \dots$ There $e^2 = e$, and $e$ is neither $0$ nor $1$. Such an element splits a commutative ring into a product.'
     note: >-
       What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the
-      largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
+      largest power $2^v$ that divides an integer other than $0$, and gives $0$ the size $0$; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a nonempty set of real numbers that is bounded above has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
       from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
 
   - id: what-lengths-say
@@ -48,11 +48,10 @@ readings:
       When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension
       all lengths give the same limits, and in the space of continuous functions they do not.
     opening: >-
-      Ask the map on your telephone what you can reach in fifteen minutes. It colours a star, with arms along the fast roads. In a city on squared paper, where every place is like every other, the corners within ten steps fill a diamond, a hexagon or a square.
-      Why can a star not occur there?
+      Ask the map on your telephone what you can reach in fifteen minutes. It colours a star, with arms along the fast roads. In a city on squared paper a step leads to one of the four next corners. The corners within ten steps fill a diamond. If a step may also go along one of the two diagonals of a square, they fill a hexagon, and with both diagonals a square. Now let every way in the plane be allowed, every place be like every other, and a part of a way cost the same part of its price. Why can a star not occur then?
     able:
       - recognise the distances that come from a norm
-      - draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
+      - draw the unit ball of a norm in the plane, and take a formula that is positive for each vector except $0$ and grows by the factor $|t|$ if the vector is multiplied by $t$, and decide from a drawing of its unit ball whether it is a norm
       - compare two norms by constants, and prove that constants exist in finite dimension
       - find two norms on a space of functions that disagree about limits
     needs:
@@ -106,7 +105,7 @@ readings:
       refutes: [ana.near.false-nested, ana.near.false-same-limits]
     leads:
       nearness/how-gaps-are-filled: If something is missing, one can try to add it.
-      contraction/why-has-contraction-fixed-point: Completeness gives an equation its solution.
+      contraction/why-has-contraction-fixed-point: In a complete space that is not empty a map into itself that shortens all distances by a common factor less than 1 has exactly one fixed point. So an equation of this form has a solution.
       baire/why-can-small-sets-not: A nonempty complete space is not a union of countably many closed sets that contain no ball. The proof puts closed balls inside each other, with radii that go to $0$, and completeness gives them a common point.
     note: >-
       Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the
@@ -117,7 +116,7 @@ readings:
     role: spine
     exists: dev.ana.near.completion.the-horizon
     answer: >-
-      Yes. Every metric space lies densely in a complete one, and any two such spaces correspond in exactly one way that fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space passes through it in one way.
+      Yes. Every metric space lies densely in a complete one, with its distances kept, and between any two such spaces there is exactly one map onto the other that keeps all distances and fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space has exactly one continuous extension to the completion, and this is uniformly continuous.
       Sums and multiples extend too, so a normed space becomes a Banach space.
     opening: >-
       Put the numbers $1,2,3,\ldots$ at the places $1,\frac12,\frac13,\ldots$ and measure distances there. The large numbers crowd together at a place where no number stands. Add one point there, and the space is complete. In what sense is this point forced?
@@ -139,9 +138,9 @@ readings:
       compares: [top.compact.completion.comparison]
       refutes: [ana.near.false-extends]
     leads:
-      hasse/what-p-adic-number: Let two fractions be close if the numerator of their difference, in lowest terms, is divisible by a high power of a prime $p$. The completion of the fractions for this distance is the field of $p$-adic numbers.
+      hasse/what-p-adic-number: Let the difference of two different fractions be $\frac ab$ in lowest terms, and let the prime $p$ divide $a$ exactly $k$ times and $b$ exactly $m$ times. Give them the distance $p^{m-k}$. The completion of the fractions for this distance is the field of $p$-adic numbers.
       free-forget/what-mean-free-on-something: By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
-      limit-integral/what-fills-gaps-between-functions: The continuous functions with the integral as norm are completed there by functions one can describe.
+      limit-integral/what-fills-gaps-between-functions: The continuous functions on $[0,1]$ with the norm $\int_0^1|f(x)|\,dx$ have a completion that one can describe. It consists of the integrable functions, where functions that are equal almost everywhere count as one.
     note: >-
       Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions
       embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an

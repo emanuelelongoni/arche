@@ -8,9 +8,9 @@ gist: A measure assigns a size to sets, and the integral of a function is built 
 body: |-
   Let $X$ be a set and $\mathcal A$ a set of subsets of $X$ that contains $X$ and is closed under complements and countable unions. A *measure* is a map $\mu:\mathcal A\to[0,\infty]$ with $\mu(\varnothing)=0$ and $\mu(A_1\cup A_2\cup\cdots)=\mu(A_1)+\mu(A_2)+\cdots$ for all sequences of pairwise disjoint sets in $\mathcal A$. The members of $\mathcal A$ are called *measurable*. The measure is *finite* if $\mu(X)<\infty$, and *$\sigma$-finite* if $X$ is a countable union of measurable sets of finite measure.
 
-  A function $f:X\to[-\infty,\infty]$ is *measurable* if $\{x:f(x)>t\}$ is measurable for every real $t$. Sums, products, suprema and limits of sequences of measurable functions are measurable, where they are defined, see [[ana.integrate.measurable]].
+  A function $f:X\to[-\infty,\infty]$ is *measurable* if $\{x:f(x)>t\}$ is measurable for every real $t$. A function $f:X\to\mathbb C$ is *measurable* if its real and imaginary parts are measurable. Sums and products of two measurable functions with real values are measurable. So is the supremum of a sequence of measurable functions with values in $[-\infty,\infty]$, and also its limit, if it exists at every point, see [[ana.integrate.measurable]].
 
-  A *simple function* is a measurable function $s=\sum_{i=1}^kc_i1_{A_i}$ with finitely many values $c_i\ge0$ on disjoint sets $A_i$, and $\int s\,d\mu=\sum c_i\mu(A_i)$ with $0\cdot\infty=0$. For a measurable $f\ge0$
+  A *simple function* is a function $s=\sum_{i=1}^kc_i1_{A_i}$ with real numbers $c_i\ge0$ and pairwise disjoint measurable sets $A_i$, and $\int s\,d\mu=\sum c_i\mu(A_i)$ with $0\cdot\infty=0$. For a measurable $f\ge0$
   $$\int f\,d\mu=\sup\Big\{\int s\,d\mu:s\text{ simple},\ s\le f\Big\}\in[0,\infty].$$
   A measurable function $f$ with values in $\mathbb R$ or $\mathbb C$ is *integrable* if $\int|f|\,d\mu<\infty$. Then its integral is defined by splitting $f$ into the positive and negative parts of its real and imaginary parts. A property holds *almost everywhere* if the points where it fails are contained in a set of measure $0$.
 

@@ -17,31 +17,32 @@ lemma next {M : Mat} {A Q R : ℕ → Mat} (h : Iteration M A Q R) (k : ℕ)
   let s := Real.sqrt (a^2+b^2)
   have hs : 0 < s := by unfold s; positivity
   have sqs : s^2 = a^2+b^2 := Real.sq_sqrt (by positivity)
+  have sqc : (s : ℂ)^2 = (a : ℂ)^2 + (b : ℂ)^2 := by exact_mod_cast sqs
   let U := m (a/s) (-b/s) (b/s) (a/s)
   let V := m s (b*(a+d)/s) 0 ((a*d-b^2)/s)
   have hu : Unit' U := by
     unfold Unit'
     ext i j : 1
     fin_cases i <;> fin_cases j <;>
-      simp [U, m, Matrix.mul_apply, Fin.sum_univ_two, ← Complex.ofReal_mul,
-        ← Complex.ofReal_add] <;> field_simp <;> nlinarith
+      simp [U, m, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> simp only [sqc] <;> ring
   have hv : Pos V := by
     constructor
     · intro i j hij
       fin_cases i <;> fin_cases j <;> first | exact False.elim (by revert hij; decide) | simp [V,m]
     · intro i
-      fin_cases i <;> simp [V, m, hs, div_pos hd hs]
+      fin_cases i
+      · exact ⟨hs, rfl⟩
+      · exact ⟨div_pos hd hs, rfl⟩
   have uv : U * V = symm a b d := by
     ext i j : 1
     fin_cases i <;> fin_cases j <;>
-      simp [U, V, symm, m, Matrix.mul_apply, Fin.sum_univ_two, ← Complex.ofReal_mul,
-        ← Complex.ofReal_add] <;> field_simp <;> try rw [sqs] <;> ring
+      simp [U,V,symm,m,Matrix.mul_apply,Fin.sum_univ_two] <;> field_simp <;> simp only [sqc] <;> ring
   obtain ⟨q,r⟩ := unique (h.unit k) hu (h.pos k) hv ((h.split k).symm.trans (hk.trans uv.symm))
   rw [h.next, q, r]
+  have hn : (a : ℂ)^2 + (b : ℂ)^2 ≠ 0 := by exact_mod_cast (show a^2+b^2 ≠ 0 by positivity)
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [U, V, symm, m, Matrix.mul_apply, Fin.sum_univ_two, ← Complex.ofReal_mul,
-      ← Complex.ofReal_add] <;> field_simp <;> try rw [sqs] <;> ring
+    simp [U,V,symm,m,Matrix.mul_apply,Fin.sum_univ_two] <;> field_simp [hn] <;> simp only [sqc] <;> ring
 
 theorem example_steps :
     (∃ A Q R, Iteration (symm 2 1 2) A Q R) ∧

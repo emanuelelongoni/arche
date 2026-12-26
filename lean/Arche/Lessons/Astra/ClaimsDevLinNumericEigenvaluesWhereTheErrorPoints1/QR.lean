@@ -35,7 +35,9 @@ private lemma flag {B T : Mat} (h : T.BlockTriangular id) (u : IsUnit (B * T))
     (j : ℕ) : columns B j = (axes n j).map (B * T).mulVecLin := by
   have eq : (axes n j).map (B * T).mulVecLin = columns (B * T) j := by
     rw [axes, Submodule.map_span, Set.image_image, columns]
-    simp [Matrix.mulVecLin_apply, mulVec_single_one]
+    have hcol : (fun i => (B * T).mulVecLin (Pi.single i 1)) = (B * T).col :=
+      funext (fun i => mulVec_single_one (B * T) i)
+    rw [hcol]
   rw [eq]
   refine le_antisymm ?_ (restrict h j)
   have hu := (isUnit_iff_isUnit_det _).mp u

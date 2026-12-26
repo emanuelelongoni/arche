@@ -39,7 +39,7 @@ For polynomials $g$ and $h$ over a field, $(gh)' = g'h + gh'$. The derivative do
 :::pause
 Why is the product rule true for $g = X^i$ and $h = X^j$? Why is this enough?
 +++
-$(X^{i + j})' = (i + j)X^{i + j - 1}$, and $iX^{i - 1}X^j + X^i \cdot jX^{j - 1}$ is the same. Both sides of the rule add up if $g$ or $h$ is a sum, and constants can be taken out. Every polynomial is a sum of constants times powers of $X$.
+If $i = 0$ or $j = 0$, one of the two is $1$ and has the derivative $0$, and the rule is clear. For $i, j \ge 1$ we have $(X^{i + j})' = (i + j)X^{i + j - 1}$, and $iX^{i - 1}X^j + X^i \cdot jX^{j - 1}$ is the same. Both sides of the rule add up if $g$ or $h$ is a sum, and constants can be taken out. Every polynomial is a sum of constants times powers of $X$.
 :::
 
 :::pause
@@ -82,7 +82,7 @@ Do it for $f = X^3 - X^2$. Which polynomial remains?
 $f' = 3X^2 - 2X = X(3X - 2)$. The common divisor is $X$, and $f/X = X^2 - X = X(X - 1)$. The roots $0$ and $1$ remain, each once.
 :::
 
-For whole numbers this is different. To find out whether a large number is divisible by the square of a prime number, nobody knows a method that is as fast. There is no derivative of a number that would help.
+For whole numbers this is different. The coefficients of a polynomial give its derivative at once, before one knows any factor. One can also define a derivative of a whole number that satisfies the product rule. But the usual definition begins with the prime factors, so it does not help to find them.
 
 :::recall guess
 Compare with your guess.
@@ -147,7 +147,9 @@ The map $a \mapsto a^p$ respects sums, and only $0$ is sent to $0$. So different
 
 [^sum]: [When is the power of a sum the sum of the powers?](/read/dev.ring.cancel.power-additive.a-lost-mark)
 
-This also tells how to repair the method over a finite field. Take $f = X^5 + X^3$ over $\mathbb{F}_2$. Here $f' = X^4 + X^2$, which divides $f$, and $f/D = X$. One factor is found. Divide $D = X^4 + X^2$ by $X$ as often as possible. What remains is $X^2 + 1$. It contains only factors that were missed, so it is a $p$-th power, $(X + 1)^2$. Take the root $X + 1$ and go on with it in the same way. If $f' = 0$ at the beginning, one takes the root at once. So the irreducible factors of $f$ are $X$ and $X + 1$, and $f = X^3(X + 1)^2$.
+This also tells how to repair the method over a finite field, for $f \ne 0$. Keep the quotient $Q = f/D$. It contains every factor that was found, each once. As long as $D$ and $Q$ have a common divisor of positive degree, divide $D$ by a greatest common divisor of the two. Each time every factor from $Q$ that is still in $D$ loses one copy. In the end only factors that were missed remain. No factor has to be known for this.
+
+Take $f = X^5 + X^3$ over $\mathbb{F}_2$. Here $f' = X^4 + X^2$, which divides $f$, and $Q = f/D = X$. One factor is found. The greatest common divisor of $D = X^4 + X^2$ and $Q$ is $X$, and after two divisions $X^2 + 1$ remains. It contains only factors that were missed, so it is a $p$-th power, $(X + 1)^2$. Take the root $X + 1$ and go on with it in the same way, until only a constant remains. If $f' = 0$ at the beginning, one takes the root at once. So the irreducible factors of $f$ are $X$ and $X + 1$, and $f = X^3(X + 1)^2$.
 
 :::pause
 Why is what remains always a $p$-th power?
@@ -195,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The derivative of a polynomial can be defined by a rule, over every field, and the product rule holds.
 - A factor that occurs at least twice in $f$ divides $f$ and $f'$. The greatest common divisor is found without knowing any factor.
 - In characteristic $0$ the quotient $f/D$ contains each irreducible factor of $f \ne 0$ exactly once.
-- In characteristic $p$ factors whose exponent is divisible by $p$ disappear from the quotient. Over a finite field what is missed is a $p$-th power, and one can take the root.
+- In characteristic $p$ factors whose exponent is divisible by $p$ disappear from the quotient. Over a finite field the factors that are missed, each as often as it occurs in $f$, form a $p$-th power up to a constant, and one can take the root.
 :::
 
 ## Problems

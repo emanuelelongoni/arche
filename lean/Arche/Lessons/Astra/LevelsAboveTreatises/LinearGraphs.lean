@@ -25,7 +25,7 @@ lemma factor (c : V → Fin 3) : (graph c).adjMatrix ℂ = A c * B c := by
   have adj : (graph c).Adj i j ↔ (c i = 0 ∧ c j = 1) ∨ (c j = 0 ∧ c i = 1) := by
     rw [graph, SimpleGraph.fromRel_adj]
     grind
-  rw [SimpleGraph.adjMatrix_apply, adj]
+  simp only [SimpleGraph.adjMatrix_apply, adj]
   simp [A,B, Matrix.mul_apply, Fin.sum_univ_succ]
   generalize c i = u
   generalize c j = v
@@ -53,7 +53,8 @@ theorem same :
   have le : Fintype.card (Fin 2) ≤ Fintype.card V := by decide
   rw [factor, factor, charpoly_mul_comm_of_le _ _ le, charpoly_mul_comm_of_le _ _ le, s, q]
   simp [charpoly,charmatrix,det_fin_two]
-  ring
+  rw [← map_pow]
+  norm_num
 
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.LinearGraphs

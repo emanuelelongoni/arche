@@ -151,8 +151,51 @@ theorem existence (conn : Connected G) (ne : s ≠ t) :
     by_cases vs : v = s
     · simp [system,vs,a]
     by_cases vt : v = t
-    · simp [system,vt,b,Pi.single_apply,ne.symm]
-    simp [system,vs,vt,Pi.single_apply,c v vs vt]
+    · simp [system,vt,b,ne.symm]
+    simp [system,vs,vt,c v vs vt]
+
+lemma positive (conn : Connected G) (p : V → ℝ) (hs : p s = 1) (ht : p t = 0) :
+    0 < P G p := by
+  have some : ∃ i, drop G p i ≠ 0 := by
+    by_contra! h
+    have e (i : E) := sub_eq_zero.mp (show p (G.l i) - p (G.r i) = 0 from h i)
+    have u := conn (fun v => p v = 1) (fun i => by rw [e i]) s t hs
+    exact zero_ne_one (ht.symm.trans u)
+  obtain ⟨i,hi⟩ := some
+  exact sum_pos' (fun j _ => mul_nonneg (G.pos j).le (sq_nonneg _))
+    ⟨i,mem_univ _,mul_pos (G.pos i) (sq_pos_of_ne_zero hi)⟩
+
+lemma scale (f : E → ℝ) (C : ℝ) (v : V) :
+    flux G (fun i => f i/C) v = flux G f v / C := by
+  simp only [flux,sum_div,sub_div,ite_div,zero_div]
+
+theorem meets (conn : Connected G) (p : V → ℝ) (hp : Harmonic G s t p) :
+    let C := flux G (current G p) s
+    let f := fun i => current G p i / C
+    0 < C ∧ P G p = C ∧ Flow G s t f 1 ∧ Q G f = 1/C ∧ 1/Q G f = P G p := by
+  let C := flux G (current G p) s
+  have a : P G p = C := by
+    have eq := line G s t (current G p) C ⟨rfl,hp.2.2⟩ p
+    simpa only [P,current,pow_two,← mul_assoc,hp.1,hp.2.1,sub_zero,mul_one] using eq
+  have pos : 0 < C := a ▸ positive G s t conn p hp.1 hp.2.1
+  have b : Q G (fun i => current G p i/C) = 1/C := by
+    calc
+      _ = P G p/C^2 := by
+        unfold Q P
+        rw [sum_div]
+        apply sum_congr rfl
+        intro i _
+        unfold current
+        have := G.pos i
+        field_simp
+      _ = 1/C := by rw [a]; field_simp
+  refine ⟨pos,a,⟨?_,?_⟩,b,?_⟩
+  · rw [scale]
+    exact div_self pos.ne'
+  · intro v vs vt
+    rw [scale,hp.2.2 v vs vt,zero_div]
+  · change 1 / Q G (fun i => current G p i/C) = P G p
+    rw [b,a,one_div,one_div,inv_inv]
 
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.BestNet

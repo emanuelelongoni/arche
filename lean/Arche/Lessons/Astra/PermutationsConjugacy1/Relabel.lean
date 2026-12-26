@@ -19,7 +19,7 @@ theorem chase (s p : Perm X) :
     (s * p * s⁻¹).cycleType = p.cycleType ∧
     (s * p * s⁻¹).partition.parts = p.partition.parts := by
   have ty := conjugacyRelabelPreservesType s p
-  refine ⟨fun l hl => ⟨hl.map s.injective, List.length_map,
+  refine ⟨fun l hl => ⟨hl.map s.injective, List.length_map _,
     conjugacyRelabelWordByFollowingEntries s l hl⟩,
     conjugacyRelabelWholeWord s, ?_, ty, ?_⟩
   · intro cs h hc hd ds

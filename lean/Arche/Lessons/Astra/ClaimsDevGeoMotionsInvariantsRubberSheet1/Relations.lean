@@ -68,7 +68,7 @@ def small : Subgroup (Perm ℕ) where
   inv_mem' := by
     intro f hf
     change {x | f x ≠ x}.Finite at hf
-    exact hf.subset fun x hx he => hx (by change f.symm x = x; rw [← he]; simp [he])
+    exact hf.subset fun x hx he => hx (f.symm_apply_eq.mpr he.symm)
 
 /-- Extend the finite restriction one point at a time. The transposition
 of the current and desired images fixes every previously assigned image. -/
@@ -101,5 +101,47 @@ theorem finite_lists :
   intro k a
   obtain ⟨g,hg,e⟩ := extend f (Finset.univ.image a)
   exact ⟨g,hg,fun i => e _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))⟩
+
+def dual {A B : Type*} (r : A → B → Prop) (M : Set A) : Set B :=
+  {b | ∀ a ∈ M, r a b}
+
+abbrev Relation (Y : Type*) := Σ k : ℕ, Set (Fin k → Y)
+
+def respects (f : Perm X) (R : Relation X) := keeps f R.2
+
+def symmetries [Finite X] (S : Set (Relation X)) : Subgroup (Perm X) where
+  carrier := dual (flip respects) S
+  one_mem' := fun _ _ _ ha => ha
+  mul_mem' := fun hf hg R hR a ha => hf R hR _ (hg R hR a ha)
+  inv_mem' := by
+    intro f hf R hr a ha
+    let F : ↥R.2 → ↥R.2 := fun b => ⟨f ∘ b.val, hf R hr b.val b.property⟩
+    have inj : Function.Injective F := by
+      intro b c e
+      exact Subtype.ext (funext fun i => f.injective (congrFun (congrArg Subtype.val e) i))
+    obtain ⟨b,hb⟩ := Finite.surjective_of_injective F inj ⟨a,ha⟩
+    have e : f ∘ b.val = a := congrArg Subtype.val hb
+    change ⇑f⁻¹ ∘ a ∈ R.2
+    rw [← e, ← Function.comp_assoc, show ⇑f⁻¹ ∘ f = id from funext f.symm_apply_apply]
+    exact b.property
+
+theorem closure :
+    (∀ {A B : Type*} (r : A → B → Prop) (M : Set A),
+      M ⊆ dual (flip r) (dual r M) ∧ dual r (dual (flip r) (dual r M)) = dual r M) ∧
+    ∀ {Y : Type*} [Finite Y] (M : Set (Perm Y)),
+      dual (flip respects) (dual respects M) = M ↔ ∃ G : Subgroup (Perm Y), M = ↑G := by
+  constructor
+  · intro A B r M
+    have sub : M ⊆ dual (flip r) (dual r M) := fun a ha b hb => hb a ha
+    exact ⟨sub, Set.Subset.antisymm (fun _ h a ha => h a (sub ha)) (fun b hb a ha => ha b hb)⟩
+  · intro Y inst M
+    constructor
+    · exact fun h => ⟨symmetries (dual respects M), h.symm⟩
+    rintro ⟨G,rfl⟩
+    letI := Fintype.ofFinite Y
+    let a := (Fintype.equivFin Y).symm
+    exact Set.Subset.antisymm
+      (fun f hf => (recover G a a.surjective f).mp (hf ⟨_,lists G a⟩ (stable G a)))
+      (fun g hg R hr => hr g hg)
 
 end Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations

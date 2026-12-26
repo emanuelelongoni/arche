@@ -68,7 +68,7 @@ $\det e^B = e^{\operatorname{tr}B}$ is positive. So a reflection can never be re
 :::pause
 Try three matrices with positive determinant:
 
-$$\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}, \quad \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}, \quad \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix} .$$
+$$\begin{gathered} \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}, \quad \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}, \\ \begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix} . \end{gathered}$$
 
 Which of them has a real square root? Remember that $R$ commutes with $R^2$.
 +++

@@ -119,11 +119,11 @@ So $V$ has the slope $-(x^2 + y^2)$.
 
 One need not know the solutions to find $P$. The equation $A^{\mathsf T}P + PA = -I$ is a system of linear equations for the entries of $P$. The idea is due to Lyapunov.
 
-::drills ruler
-
 :::note
 *For steps too.* If the powers of $A$ tend to $0$, then $\sum_{k \ge 0}|A^kx|^2$ is such a ruler: each step takes away the first term. There is also a way without sums. Take a basis in which $A$ is triangular, and stretch its vectors by very different factors. Then the entries beside the diagonal become as small as one likes, and one sees that every step shrinks.
 :::
+
+::drills ruler
 
 ## Nearly linear
 

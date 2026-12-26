@@ -19,7 +19,7 @@ where $c > 0$ says how much the oil brakes. Try $y = e^{\lambda t}$. Then $\lamb
 But for $c = 1$ both roots are $-1$. One solution is lost, just there where the door is at its best. Where is it?
 
 [^doors]: ![doors]
-  The angle of the door for $c = \frac15$, $c = 1$ and $c = 3$. In each case it is let go at rest.
+  The angle of the door for $c = \frac15$, $c = 1$ (the strong line) and $c = 3$. In each case it is let go at rest.
 
 :::write guess line | Write your guess
 For $c = 1$ one solution is $e^{-t}$. There must be another one, that is not a multiple of it. What could it look like?
@@ -38,7 +38,7 @@ Calculate $(D - \lambda)(e^{\lambda t}u)$. Which functions does $(D - \lambda)^m
 +++
 By the product rule
 
-$$(D - \lambda)(e^{\lambda t}u) = \lambda e^{\lambda t}u + e^{\lambda t}u' - \lambda e^{\lambda t}u = e^{\lambda t}u' .$$
+$$\begin{aligned} (D - \lambda)(e^{\lambda t}u) &= \lambda e^{\lambda t}u + e^{\lambda t}u' - \lambda e^{\lambda t}u \\ &= e^{\lambda t}u' . \end{aligned}$$
 
 So *$D - \lambda$ does to $e^{\lambda t}u$ what $D$ does to $u$*. If one does this $m$ times, the result is $e^{\lambda t}u^{(m)}$. It is $0$ exactly if $u^{(m)} = 0$, that is, if $u$ is a polynomial of degree less than $m$.
 :::
@@ -196,7 +196,7 @@ The operator $S - 1$ takes differences. What does it do to the degree of a polyn
 
 (b) By the theorem with $\lambda = 1$ and $m = 4$ the $\binom nk$ with $k < 4$ are a basis of the solutions. For $n = 0$: the coefficient of $\binom n0$ is $0$. For $n = 1$: that of $\binom n1$ is $1$. For $n = 2$: $5 = 2 + 1 \cdot 3$, so the next one is $3$. For $n = 3$: $14 = 3 + 3 \cdot 3 + 2$, so the last one is $2$. So
 
-$$a_n = \binom n1 + 3\binom n2 + 2\binom n3 = \frac{n(n + 1)(2n + 1)}6 .$$
+$$\begin{aligned} a_n &= \binom n1 + 3\binom n2 + 2\binom n3 \\ &= \frac{n(n + 1)(2n + 1)}6 . \end{aligned}$$
 
 (c) Let $b_n$ be the sum. Then $(S - 1)b$ is the polynomial $f(n + 1)$ of degree $d$. So $d + 1$ more differences give $0$, and $(S - 1)^{d + 2}b = 0$. So $b_n$ is a combination of the $\binom nk$ with $k \le d + 1$, a polynomial of degree at most $d + 1$. If its degree were smaller, the difference $f(n + 1)$ would have a degree smaller than $d$, or be $0$. *A sum is an equation for the shift, as an integral is one for the derivative.*
 :::

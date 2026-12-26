@@ -92,7 +92,7 @@ Two rooms exchange heat, and each also loses heat to the street: $x' = -2x + y$ 
 +++
 The matrix has the eigenvector $(1, 1)$ with $-1$ and the eigenvector $(1, -1)$ with $-3$. Split the start: $(20, 0) = 10(1, 1) + 10(1, -1)$. So
 
-$$x = 10e^{-t} + 10e^{-3t}, \qquad y = 10e^{-t} - 10e^{-3t} .$$
+$$\begin{aligned} x &= 10e^{-t} + 10e^{-3t}, \\ y &= 10e^{-t} - 10e^{-3t} . \end{aligned}$$
 
 The difference of the two rooms dies out much faster than their mean. After some time both are nearly equally warm, and they cool down together.
 :::

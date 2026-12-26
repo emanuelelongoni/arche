@@ -18,7 +18,7 @@ $$4xy = (x + y)^2 - (x - y)^2 .$$
 
 So one looks up two squares, subtracts, and divides by $4$. Before there were calculating machines, [people used printed tables of this kind][^tables]. A table of all products of two numbers up to $1000$ is a thick book. A table of the squares up to $2000$ is a booklet.
 
-*The squares know all products.* This is not only a trick for merchants. It will take apart every quadratic form.
+*The squares know all products.* This is not only a trick for merchants. It is the key to all quadratic forms, as long as one can divide by $2$.
 
 [^rectangle]: ![rectangle]
   A strip is cut off the rectangle and laid on the other side. What is missing in the large square is the small one.

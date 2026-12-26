@@ -1511,7 +1511,7 @@ if reading("dev.lin.forms.finite.circle-on-a-clock"):
 if reading("dev.ana.ode.exponential.ball-on-the-ice"):
     # The fields of the laws u' = u, u' = Ju and (x, v)' = (v, 0).
     with Fig("laws", 96) as f:
-        k, u = 0.42, 17
+        k, u = 0.42, 13
         for cx, (a, b, c, d) in ((44, (1, 0, 0, 1)), (128, (0, -1, 1, 0)), (212, (0, 1, 0, 0))):
             for x in (-2, -1, 0, 1, 2):
                 for y in (-2, -1, 0, 1, 2):
@@ -1533,7 +1533,7 @@ if reading("dev.ana.ode.constant-coefficients.the-lost-solution"):
         f.line(14, 74, 250, 74, "h")
         for c, cls in ((0.2, "h"), (3, "h"), (1, "l")):
             f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (at(0.1 * i, door(c, 0.1 * i)) for i in range(149))), cls)
-        f.text(94, 112, "_c_ = ⅕"); f.text(150, 32, "_c_ = 3"); f.text(62, 68, "_c_ = 1", size=11)
+        f.text(94, 112, "_c_ = ⅕"); f.text(150, 32, "_c_ = 3")
 
 if reading("dev.ana.ode.stability.worse-before-better"):
     # The solution from (0, 1), the unit circle, and the ellipse x² + 10xy + 51y² = 51.

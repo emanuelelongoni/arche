@@ -139,5 +139,102 @@ theorem any_length :
   exact ⟨initial,fun n => ⟨by simp [Word], apart hs hu n, (sizes hs hu n).2.2, children n⟩,
     isClosed_iInter (closed s), length_dust hs hu⟩
 
+private theorem gap {ι : Type} [Finite ι] (J : ι → Set ℝ) (closed : ∀ i, IsClosed (J i))
+    (disj : Pairwise (fun i j => Disjoint (J i) (J j))) {x y : ℝ} (lt : x < y)
+    (hx : x ∈ ⋃ i, J i) (hy : y ∈ ⋃ i, J i)
+    (small : ∀ i, x ∈ J i → y ∉ J i) : ∃ z ∈ Set.Ioo x y, z ∉ ⋃ i, J i := by
+  by_contra h
+  have cover : Set.Icc x y ⊆ ⋃ i, J i := by
+    rintro z ⟨xz, zy⟩
+    rcases xz.eq_or_lt with rfl | a
+    · exact hx
+    rcases zy.eq_or_lt with rfl | b
+    · exact hy
+    exact of_not_not fun hz => h ⟨z, ⟨a, b⟩, hz⟩
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+  let rest := ⋃ j : {k // k ≠ i}, J j.val
+  have closedRest : IsClosed rest := isClosed_iUnion_of_finite fun j => closed j.val
+  have split : Set.Icc x y ⊆ J i ∪ rest := by
+    intro z hz
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp (cover hz)
+    by_cases e : j = i
+    · exact Or.inl (e ▸ hj)
+    exact Or.inr (Set.mem_iUnion.mpr ⟨⟨j, e⟩, hj⟩)
+  have yr : y ∈ rest := (split (Set.right_mem_Icc.mpr lt.le)).resolve_left (small i hi)
+  obtain ⟨z, _, zi, zr⟩ := isPreconnected_closed_iff.mp isPreconnected_Icc
+    (J i) rest (closed i) closedRest split
+    ⟨x, Set.left_mem_Icc.mpr lt.le, hi⟩ ⟨y, Set.right_mem_Icc.mpr lt.le, yr⟩
+  obtain ⟨j, zj⟩ := Set.mem_iUnion.mp zr
+  exact Set.disjoint_left.mp (disj j.property) zj zi
+
+
+include hs hu in
+lemma unit_partition : cuts s = Icc 0 1 \ dust s := by
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨n,h₁,h₂⟩ := mem_iUnion.mp hx
+    exact ⟨initial (s := s) ▸ decreasing hs hu (Nat.zero_le n) h₁,
+      fun h => h₂ (mem_iInter.mp h _)⟩
+  · rintro ⟨hx,hn⟩
+    by_contra hc
+    apply hn
+    apply mem_iInter.mpr
+    intro n
+    induction n with
+    | zero => rwa [initial]
+    | succ n ih =>
+      by_contra he
+      exact hc (mem_iUnion.mpr ⟨n,ih,he⟩)
+
+private lemma shorter (n : ℕ) (hn : 1 ≤ n) : len (1/2) n < 1 / 2^n := by
+  have cmp : (1 / 4 : ℝ)^n < (1/2 : ℝ)^n :=
+    pow_lt_pow_left₀ (by norm_num) (by norm_num) (by omega)
+  rw [div_pow, div_pow, one_pow] at cmp
+  unfold len
+  rw [div_pow, div_pow, one_pow]
+  linarith
+
+private lemma between {x y : ℝ} (hx : x ∈ dust (1/2)) (hy : y ∈ dust (1/2)) (lt : x < y) :
+    ∃ z ∈ Ioo x y, z ∈ cuts (1/2) := by
+  have a : (0 : ℝ) < 1/2 := by norm_num
+  have b : (1/2 : ℝ) < 1 := by norm_num
+  have t := tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1/2 : ℝ)) (by norm_num) (by norm_num)
+  obtain ⟨n,hN,hn⟩ := ((t.eventually (gt_mem_nhds (sub_pos.mpr lt))).and
+    (eventually_ge_atTop 1)).exists
+  rw [div_pow,one_pow] at hN
+  have small (i : Word n) (hi : x ∈ stick (1/2) n i) (hj : y ∈ stick (1/2) n i) : False := by
+    have := shorter n hn
+    linarith [hi.1,hj.2]
+  obtain ⟨z,hz,nz⟩ := gap _ (fun _ => isClosed_Icc) (apart a b n) lt
+    (mem_iInter.mp hx n) (mem_iInter.mp hy n) small
+  have ux : x ∈ Icc (0 : ℝ) 1 := initial (s := 1/2) ▸ mem_iInter.mp hx 0
+  have uy : y ∈ Icc (0 : ℝ) 1 := initial (s := 1/2) ▸ mem_iInter.mp hy 0
+  rw [unit_partition a b]
+  exact ⟨z,hz,⟨ux.1.trans hz.1.le, hz.2.le.trans uy.2⟩,fun h => nz (mem_iInter.mp h n)⟩
+
+theorem half_stick :
+    (∀ n : ℕ, 1 ≤ n → len (1/2) n < 1 / 2^n) ∧
+    (∀ x ∈ dust (1/2), ∀ y ∈ dust (1/2), x < y → ∃ z ∈ Ioo x y, z ∈ cuts (1/2)) ∧
+    HasSum (fun n : ℕ => (2 : ℝ)^n / 4^(n+1)) (1/2) ∧
+    volume (cuts (1/2)) = ENNReal.ofReal (1/2) := by
+  have a : (0 : ℝ) < 1/2 := by norm_num
+  have b : (1/2 : ℝ) < 1 := by norm_num
+  refine ⟨shorter,fun _ hx _ hy => between hx hy,?_,?_⟩
+  · have h := (hasSum_geometric_of_lt_one (r := (1/2 : ℝ)) (by norm_num) (by norm_num)).mul_left
+      (1/4 : ℝ)
+    convert h using 1
+    · funext n
+      rw [show (1/2 : ℝ) = 2/4 by norm_num,div_pow,pow_succ]
+      ring
+    · norm_num
+  · have sub : dust (1/2) ⊆ Icc (0 : ℝ) 1 := by
+      rw [← initial (s := 1/2)]
+      exact iInter_subset _ 0
+    rw [unit_partition a b,measure_sdiff sub (isClosed_iInter (closed (1/2))).measurableSet.nullMeasurableSet
+      (by rw [length_dust a b]; exact ENNReal.ofReal_ne_top),Real.volume_Icc,length_dust a b,
+      ← ENNReal.ofReal_sub _ a.le]
+    norm_num
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust

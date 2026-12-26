@@ -1,0 +1,15 @@
+import Mathlib
+open Polynomial
+#check monicEquivDegreeLT
+#check degreeLTEquiv
+#check coeff_eraseLead
+#check coeff_zero_eq_eval_zero
+#check Equiv.piFinSucc
+#check Fin.consEquiv
+#check Equiv.subtypeSubtypeEquivSubtypeInter
+#check Equiv.subtypeProdEquivProd
+#check Equiv.prodSubtypeDistrib
+#check Nat.card_congr
+#check Nat.card_prod
+#check Set.ncard
+#check Set.finite_coe_iff

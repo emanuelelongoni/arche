@@ -94,7 +94,7 @@ lemma finiteBound (q : unitInterval) (k n : ℕ) (ω : Ω) :
       · simp [w]
     have a := (measureReal_mono (μ := law fair) sub).trans (measureReal_union_le _ _)
     have b := add_le_add (ih (n+1) (w true)) (ih (n+1) (w false))
-    rw [step, step, ← mul_add, show mass q true + mass q false = 1 by simp [mass], mul_one] at b
+    rw [step, step, ← mul_add, ← mul_add, show mass q true + mass q false = 1 by simp [mass], mul_one] at b
     linarith
 
 theorem ever (q : unitInterval) :
@@ -108,6 +108,7 @@ theorem ever (q : unitInterval) :
   have e : {ω | ∃ n, 10 ≤ R q n ω} = ⋃ k, E k := by
     ext ω
     simp [E,hit,beginning]
+    exact ⟨fun ⟨i,h⟩ => ⟨i,i,le_rfl,h⟩, fun ⟨_,i,_,h⟩ => ⟨i,h⟩⟩
   rw [e, mono.measure_iUnion]
   apply iSup_le
   intro k

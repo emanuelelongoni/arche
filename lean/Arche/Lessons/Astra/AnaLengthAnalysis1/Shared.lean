@@ -17,7 +17,7 @@ def Sandwich (A : Set X) := ∃ B C, MeasurableSet B ∧ MeasurableSet C ∧
 
 lemma openHull {A : Set X} (h : Outside μ A) :
     ∃ C, MeasurableSet C ∧ A ⊆ C ∧ μ (C \ A) = 0 := by
-  choose O sub op cost using fun n : ℕ => h (n : ℝ≥0∞)⁻¹ (by positivity)
+  choose O sub op cost using fun n : ℕ => h (n : ℝ≥0∞)⁻¹ (ENNReal.inv_pos.mpr (by simp))
   refine ⟨⋂ n, O n, MeasurableSet.iInter fun i => (op i).measurableSet, subset_iInter sub, ?_⟩
   by_contra hn
   obtain ⟨n,lt⟩ := ENNReal.exists_inv_nat_lt hn
@@ -26,7 +26,7 @@ lemma openHull {A : Set X} (h : Outside μ A) :
 
 lemma innerHull {A : Set X} (h : Inside μ A) :
     ∃ B, MeasurableSet B ∧ B ⊆ A ∧ μ (A \ B) = 0 := by
-  choose K sub cl cost using fun n : ℕ => h (n : ℝ≥0∞)⁻¹ (by positivity)
+  choose K sub cl cost using fun n : ℕ => h (n : ℝ≥0∞)⁻¹ (ENNReal.inv_pos.mpr (by simp))
   refine ⟨⋃ n, K n, MeasurableSet.iUnion fun i => (cl i).measurableSet, iUnion_subset sub, ?_⟩
   by_contra hn
   obtain ⟨n,lt⟩ := ENNReal.exists_inv_nat_lt hn
@@ -57,7 +57,7 @@ theorem regularity (borelCuts : ∀ s, MeasurableSet s → μ.IsCaratheodory s)
     · simpa only [s, ← inter_iUnion,all, inter_univ] using iUnion_mono sub
     rw [iUnion_sdiff]
     refine lt_of_le_of_lt (measure_iUnion_le _) (lt_of_le_of_lt ?_ small)
-    exact ENNReal.tsum_le_tsum fun i => (measure_mono (sdiff_subset_sdiff_right
+    exact tsum_le_tsum fun i => (measure_mono (sdiff_subset_sdiff_right
       (show s i ⊆ D from inter_subset_left))).trans (cost i).le
   have inside (h : μ.IsCaratheodory A) : Inside μ A := by
     intro ε he

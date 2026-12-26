@@ -27,7 +27,7 @@ theorem commutator (h : ℝ) (f : S) :
     P h (Q f) - Q (P h f) = (-Complex.I * h) • f := by
   ext x : 1
   change P h (Q f) x - Q (P h f) x = -Complex.I * h * f x
-  rw [momentum,position,momentum,show ⇑(Q f) = fun t : ℝ => (t:ℂ)*f t from funext (position f),
+  rw [momentum,position,momentum,show ⇑(Q f) = ⇑Complex.ofRealCLM * ⇑f from funext (position f),
     ((Complex.ofRealCLM.hasDerivAt).mul (f.differentiable x).hasDerivAt).deriv]
   simp
   ring

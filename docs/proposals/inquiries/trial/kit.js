@@ -1,5 +1,5 @@
 // What the four trials share: small Markdown with KaTeX, the reader's own words, the foot of a page.
-import katex from "./katex/katex.mjs";
+import katex from "./katex/katex.js";
 
 const SITE = "https://www.arche.academy";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");

@@ -94,3 +94,81 @@ lemma moving (hn : Odd N) {k : ZMod N} (hk : k ≠ 0) : |rate 0 k| < 1 := by
   rw [show rate 0 k = cos (angle k) by unfold rate; ring]
   rw [← sq_lt_sq₀ (abs_nonneg _) zero_le_one,sq_abs]
   nlinarith [sin_sq_add_cos_sq (angle k),sq_pos_of_ne_zero sn]
+
+def Mixes (s : ℝ) (N : ℕ) [NeZero N] :=
+  ∀ j : ZMod N, Tendsto (fun t => law s t j) atTop (𝓝 (1 / (N : ℝ)))
+
+lemma mixes (s : ℝ) (h : rate s (0 : ZMod N) = 1)
+    (decay : ∀ k : ZMod N, k ≠ 0 → |rate s k| < 1) : Mixes s N := by
+  intro j
+  have term (k : ZMod N) : Tendsto (fun t : ℕ => (rate s k : ℂ)^t * wave k j)
+      atTop (𝓝 (if k = 0 then (1:ℂ) else 0)) := by
+    by_cases hk : k = 0
+    · subst k
+      simpa [h,wave,AddChar.map_zero_eq_one] using
+        (tendsto_const_nhds (x := (1:ℂ)) (f := (atTop : Filter ℕ)))
+    · have lim := tendsto_pow_atTop_nhds_zero_of_abs_lt_one (decay k hk)
+      have z := (Complex.continuous_ofReal.continuousAt.tendsto.comp lim).mul_const (wave k j)
+      simpa [Function.comp_def,hk] using z
+  have sum := (tendsto_finsetSum Finset.univ (fun k _ => term k)).const_mul (1/(N:ℂ))
+  rw [← Filter.tendsto_ofReal_iff]
+  simpa [formula] using sum
+
+lemma slow (hn : 3 ≤ N) (he : Even N) :
+    ∃ k : ZMod N, k ≠ 0 ∧ rate 0 k = -1 := by
+  obtain ⟨m,hm⟩ := he
+  let k := (m : ZMod N)
+  have val : k.val = m := ZMod.val_natCast_of_lt (by omega)
+  have hp : k ≠ 0 := (ZMod.val_eq_zero k).not.mp (by rw [val]; omega)
+  have a : angle k = π := by
+    rw [angle,val,div_eq_iff (Nat.cast_ne_zero.mpr (NeZero.ne _))]
+    have hn' : (N:ℝ) = m + (m:ℝ) := by exact_mod_cast hm
+    rw [hn']
+    ring
+  exact ⟨k,hp,by rw [rate,a,cos_pi]; norm_num⟩
+
+/-- The non-fading wave contributes a second 1/N to the return probability
+at every even time. Every other wave contributes a nonnegative term there. -/
+lemma returns (hn : 3 ≤ N) (he : Even N) (t : ℕ) :
+    2/(N:ℝ) ≤ law 0 (t+t) (0 : ZMod N) := by
+  have sum : law 0 (t+t) (0 : ZMod N) =
+      (1 / (N : ℝ)) * ∑ k : ZMod N, rate 0 k ^ (t+t) := by
+    apply Complex.ofReal_injective
+    rw [formula]
+    simp [wave,AddChar.map_zero_eq_one]
+  obtain ⟨k,hk,h⟩ := slow hn he
+  have bound : 2 ≤ ∑ j : ZMod N, rate 0 j ^ (t+t) := by
+    calc
+      (2:ℝ) = ∑ j ∈ ({k,0} : Finset (ZMod N)), rate 0 j ^ (t+t) := by
+        rw [Finset.sum_pair hk, h, show rate 0 (0 : ZMod N) = 1 by norm_num [rate,angle]]
+        norm_num [← two_mul,pow_mul]
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by
+        intro j _ _
+        rw [pow_add]
+        exact mul_self_nonneg _)
+  rw [sum,show 2 / (N : ℝ) = (1/(N:ℝ))*2 by ring]
+  exact mul_le_mul_of_nonneg_left bound (by positivity)
+
+theorem certificate (N : ℕ) [NeZero N] (hn : 3 ≤ N) :
+    (∀ k j : ZMod N, wave k j = Complex.exp (2*π*Complex.I*k.val*j.val/N)) ∧
+    (∀ t : ℕ, ∀ j : ZMod N, (law 1 t j : ℂ) =
+      1/(N:ℂ) * ∑ k : ZMod N, (((1+2*cos (angle k))/3:ℝ):ℂ)^t * wave k j) ∧
+    Mixes 1 N ∧
+    (∀ t : ℕ, ∀ j : ZMod N, (law 0 t j : ℂ) =
+      1/(N:ℂ) * ∑ k : ZMod N, (cos (angle k):ℂ)^t * wave k j) ∧
+    (Mixes 0 N ↔ Odd N) := by
+  refine ⟨explicit_wave,?_,mixes _ (by norm_num [rate,angle]) (fun _ hk => lazy hk),?_,?_,?_⟩
+  · intro t j
+    simpa [rate,show (1:ℝ)+2 = 3 by norm_num] using formula 1 t j
+  · intro t j
+    simpa [show ∀ k : ZMod N, rate 0 k = cos (angle k) by intro; unfold rate; ring] using
+      formula 0 t j
+  · intro hm
+    by_contra ho
+    have hp : 1 / (N:ℝ) < 2 / N := div_lt_div_of_pos_right (by norm_num) (by positivity)
+    obtain ⟨t,ht⟩ := eventually_atTop.1 ((hm 0).eventually (gt_mem_nhds hp))
+    exact (returns hn (Nat.not_odd_iff_even.mp ho) t).not_gt (ht (t+t) (by omega))
+  · exact fun ho => mixes 0 (by norm_num [rate,angle]) (fun _ hk => moving ho hk)
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone1.Walk

@@ -1,0 +1,51 @@
+id: logic.ordinals.purse.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: The value just above all that can be reached
+gist: The value of a purse is the least ordinal above the values of all purses that one move can lead to.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. If a copper coin is paid, $c$ becomes $c-1$. If a silver coin is paid for $m$ copper coins, then $\omega\cdot(s-1)+c+m<\omega\cdot(s-1)+\omega=\omega\cdot s$. If a gold coin is paid for $m$ silver coins, then $\omega\cdot(s+m)+c<\omega\cdot(s+m+1)<\omega^2$, so $\omega^2\cdot(g-1)+\omega\cdot(s+m)+c<\omega^2\cdot g$. In all cases $\rho$ becomes smaller. An endless sequence of falling ordinals does not exist, since the set of its members would have no smallest element. A play ends only when no coin is left.
+
+  *Step 2.* Part (b) holds. If there is a silver coin, change it into $N$ copper coins and pay them. These are $N+1$ moves. If there is a gold coin, change it into one silver coin first. If there are only copper coins, each move takes one of them away.
+
+  *Step 3.* Part (c) holds. Otherwise let $x$ be a purse with $\sigma(x)<\rho(x)$ for which $\rho(x)$ is as small as possible. For every move from $x$ to $y$ we have $\rho(y)<\rho(x)$, so $\rho(y)\le\sigma(y)<\sigma(x)$. But $\rho(x)$ is the least ordinal above the values $\rho(y)$. If $c>0$, one can reach the value $\omega^2\cdot g+\omega\cdot s+(c-1)$. If $c=0$ and $s>0$, one can reach $\omega^2\cdot g+\omega\cdot(s-1)+m$ for all $m$. If $c=s=0$ and $g>0$, one can reach $\omega^2\cdot(g-1)+\omega\cdot m$ for all $m$. If the purse is empty, $\rho(x)=0$. So $\rho(x)\le\sigma(x)$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.purse
+requires:
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: Sums and products of ordinals, and their order.
+- atom: logic.sets.ordinals
+  capability: apply
+  reason: There is no endless descent among ordinals.
+relations:
+- relation: uses
+  target: x.logic.ordinals.rank
+  reason: The same value for any game that always ends.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Going down
+- id: s2
+  output: Part (b) holds.
+  title: No bound
+- id: s3
+  output: Part (c) holds.
+  title: No smaller value
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Purse.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Purse.purse
+  scope: All three parts, by the three steps of the prose. A purse is a triple of natural numbers and the moves
+    are the three kinds of payment. (a) says that each move makes ρ smaller, that there is no endless play, and
+    that exactly the empty purse allows no move; (b) gives plays of more than N moves, and with c copper coins only,
+    every play has at most c moves and is finished exactly after c moves; (c) holds for every map σ to the ordinals
+    that falls with each move.

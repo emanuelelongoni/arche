@@ -1,0 +1,75 @@
+id: fld.equation.places-modulo-p.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: One polynomial with letters compares two maps
+gist: A product over the group has whole coefficients, so two maps to characteristic p agree on it, and its two
+  factorisations show the symmetry between them.
+body: |-
+  *The idea*
+
+  A complex number has no remainder modulo $p$. But the ring $R$ can be mapped to a field of characteristic $p$. There are $|G|$ ways to do this, and none is preferred.
+
+  *The argument*
+
+  *Step 1.* An element of $R$ that is rational is an integer. Let $r=P(\alpha_1,\ldots,\alpha_n)$ with $P\in\mathbb Z[t_1,\ldots,t_n]$. It is a root of $\prod_{\pi\in S_n}\bigl(T-P(\alpha_{\pi(1)},\ldots,\alpha_{\pi(n)})\bigr)$. By [[fld.equation.values]] this polynomial has integer coefficients, and its leading coefficient is $1$. If $r$ is rational, it is an integer by [[ring.comm.ufd-closed]].
+
+  *Step 2.* There is a ring homomorphism $R\to\Omega$. By the first step $\frac1p\notin R$, so $pR\ne R$. Since $f(\alpha_i)=0$ with the leading coefficient $1$, every element of $R$ is a combination with integer coefficients of the finitely many products $\alpha_1^{k_1}\cdots\alpha_n^{k_n}$ with $0\le k_i<n$. So $R/pR$ is a finite ring in which $1\ne0$. It has a maximal ideal, and the quotient by it is a finite field of characteristic $p$. By [[fld.finite.quoted-embedding]] this field embeds in $\Omega$, since the elements of $\Omega$ that are algebraic over $\mathbb F_p$ form an algebraic closure of $\mathbb F_p$.
+
+  *Step 3.* A homomorphism $\varphi:R\to\Omega$ maps the $\alpha_i$ one to one onto the roots of $f$ modulo $p$. Apply $\varphi$ to the coefficients of $f=\prod_i(x-\alpha_i)$. This gives $\bar f=\prod_i(x-\varphi(\alpha_i))$, where $\bar f$ is $f$ modulo $p$. Since $\bar f$ has no multiple root, the $\varphi(\alpha_i)$ are different.
+
+  *Step 4.* Part (b) holds. Take letters $u_1,\ldots,u_n$ and $T$, and let
+  $$N=\prod_{\sigma\in G}\bigl(T-u_1\sigma(\alpha_1)-\cdots-u_n\sigma(\alpha_n)\bigr) .$$
+  Its coefficients lie in $R$ and are fixed by $G$. So they are rational [[fld.galois.equivalent]], and by the first step they are integers. So $\varphi$ and $\psi$ send $N$ to the same polynomial $\bar N$. Apply $\psi$ to the factor with $\sigma=1$ to see that $\bar N$ vanishes for $T=\sum_iu_i\psi(\alpha_i)$. Now use the factors of $\varphi(N)$. We get
+  $$\prod_{\sigma\in G}\Bigl(\sum_iu_i\bigl(\psi(\alpha_i)-\varphi(\sigma(\alpha_i))\bigr)\Bigr)=0$$
+  in $\Omega[u_1,\ldots,u_n]$. This ring has no zero divisors. So for one $\sigma$ the factor is $0$, which means $\psi(\alpha_i)=\varphi(\sigma(\alpha_i))$ for all $i$. The $\alpha_i$ generate the ring $R$, so $\psi=\varphi\circ\sigma$. If also $\psi=\varphi\circ\tau$, then $\varphi(\sigma(\alpha_i))=\varphi(\tau(\alpha_i))$, and by the third step $\sigma(\alpha_i)=\tau(\alpha_i)$ for all $i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.places-modulo-p
+requires:
+- atom: fld.equation.values
+  capability: apply
+  reason: A product over all permutations of the roots has integer coefficients.
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: A rational number that satisfies a monic equation over the integers is an integer.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: What the whole group fixes is rational.
+- atom: fld.finite.quoted-embedding
+  capability: apply
+  reason: A finite field embeds in an algebraically closed field of its characteristic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An element of $R$ that is rational is an integer.
+  title: Rational elements of the ring
+- id: s2
+  output: There is a ring homomorphism $R\to\Omega$.
+  title: A map exists
+  after:
+  - s1
+- id: s3
+  output: A homomorphism $\varphi:R\to\Omega$ maps the $\alpha_i$ one to one onto the roots of $f$ modulo $p$.
+  title: The roots stay different
+- id: s4
+  output: Part (b) holds.
+  title: Two maps
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Places.lean
+  declaration: Arche.Lessons.Next.N3Equation.Places.places
+  scope: 'All parts for every field L = ℚ(α₁, …, αₙ) in which f = ∏(x - αᵢ) with different αᵢ (`IsRootList`; PrimeShows.isRootList_complex
+    shows that numbered complex roots give this): every σ permutes the roots and σ(R) = R; (a) a homomorphism R
+    → Ω exists, and each one maps the roots one to one onto the roots of f modulo p; (b) exactly one σ with ψ =
+    φ∘σ. "No multiple root" is stated for the roots of f in Ω. The four steps of the prose, with the polynomial
+    over all orders of the roots in step 1 and the polynomial N with letters in step 4. In step 2 the maximal ideal
+    is taken in R above pR, which is the same as one of R/pR.'

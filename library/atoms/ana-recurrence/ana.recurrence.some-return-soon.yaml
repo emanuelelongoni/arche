@@ -1,0 +1,23 @@
+id: ana.recurrence.some-return-soon
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Some point is back soon
+gist: If a step keeps a measure and a region fills one hundredth of the space, then some of its points are back
+  after at most a hundred steps, whatever else the step does.
+body: |-
+  Let $\mu(X)=1$, let $T:X\to X$ preserve $\mu$, and let $A$ be measurable with $\mu(A)=a>0$. Then there is an integer $n$ with $1\le n\le\frac1a$ and
+  $$\mu\bigl(A\cap T^{-n}(A)\bigr)>0.$$
+  So points of a set of positive measure in $A$ are in $A$ again after $n$ steps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It says what it means that a step keeps a measure.
+relations:
+- relation: illuminates
+  target: ana.measure.recurrence
+  reason: The count behind Poincaré's theorem, with a bound for the time.

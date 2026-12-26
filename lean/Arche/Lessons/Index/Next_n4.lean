@@ -84,5 +84,24 @@ import Arche.Lessons.Next.N4Pieces.Places
 import Arche.Lessons.Next.N4Pieces.PrimesDense
 import Arche.Lessons.Next.N4Pieces.Rotations
 import Arche.Lessons.Next.N4Pieces.SmallCommute
+import Arche.Lessons.Next.N4Turns.CircleIntegers
+import Arche.Lessons.Next.N4Turns.Clock
+import Arche.Lessons.Next.N4Turns.Coincidences
+import Arche.Lessons.Next.N4Turns.Equations
+import Arche.Lessons.Next.N4Turns.FalseZeroWinding
+import Arche.Lessons.Next.N4Turns.FlatMap
+import Arche.Lessons.Next.N4Turns.Flies
+import Arche.Lessons.Next.N4Turns.FollowRoots
+import Arche.Lessons.Next.N4Turns.FreeHomotopy
+import Arche.Lessons.Next.N4Turns.HomotopyInvariance
+import Arche.Lessons.Next.N4Turns.MoebiusRim
+import Arche.Lessons.Next.N4Turns.Moore
+import Arche.Lessons.Next.N4Turns.Notes
+import Arche.Lessons.Next.N4Turns.SharedGroups
+import Arche.Lessons.Next.N4Turns.TakeOut
+import Arche.Lessons.Next.N4Turns.TorusCurves
+import Arche.Lessons.Next.N4Turns.TwoNails
+import Arche.Lessons.Next.N4Turns.TwoWitnesses
+import Arche.Lessons.Next.N4Turns.ZeroInside
 
 -- Certificates of lane n4 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n4` writes the imports.

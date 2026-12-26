@@ -1,0 +1,60 @@
+id: x.fld.power.nine.solution
+kind: solution
+cluster: fld-power
+status: draft
+title: The roots are the translations
+gist: An isomorphism has to send the class of Y to a root of the same polynomial, and there are two of them.
+body: |-
+  *The answer*
+
+  (a) $X^2+1$ has no root modulo $3$. The field has $9$ elements. (b) $2+i$ and $2+2i$. (c) There are two. They send the class of $Y$ to $2+i$ or to $2+2i$. (d) $8$ for $y$, and $4$ for $i$.
+
+  *The argument*
+
+  *Step 1.* The numbers $a+bi$ form a field with $9$ elements. The squares modulo $3$ are $0$ and $1$, so $X^2+1$ has no root. It has degree $2$, so it is irreducible, and [[ring.splitting.quotient]] applies.
+
+  *Step 2.* The solutions of $y^2=y+1$ are $2+i$ and $2+2i$. The equation is equivalent to $y^2+2y=1$, since $-1=2$. Add $1$ to get $(y+1)^2=2=-1$. So $y+1=\pm i$, which means $y=2+i$ or $y=2-i=2+2i$.
+
+  *Step 3.* There are exactly two isomorphisms. Neither solution lies in $\mathbb F_3$, so $Y^2-Y-1$ has no root there and $E$ is a field with $9$ elements. A homomorphism fixes the residues. So it is determined by the image of the class of $Y$, and this image is a root of $Y^2-Y-1$. Each of the two roots defines a homomorphism $E\to\mathbb F_3(i)$. It is injective because $E$ is a field, and bijective because both sides have $9$ elements.
+
+  *Step 4.* The element $y$ has order $8$, and $i$ has order $4$. We have $y^4=(y+1)^2=-1$ by the second step. So $y^8=1$, and the order divides $8$ but not $4$. Also $i^2=-1$ and $i^4=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.power.nine
+requires:
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: The remainders modulo an irreducible polynomial form a field.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $a+bi$ form a field with $9$ elements.
+  title: The field
+- id: s2
+  output: The solutions of $y^2=y+1$ are $2+i$ and $2+2i$.
+  title: The two roots
+  after:
+  - s1
+- id: s3
+  output: There are exactly two isomorphisms.
+  title: The isomorphisms
+  after:
+  - s2
+- id: s4
+  output: The element $y$ has order $8$, and $i$ has order $4$.
+  title: The orders
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Nine.lean
+  declaration: Arche.Lessons.Next.N3Finite.Nine.solution
+  scope: All four parts by the four steps of the prose. The numbers a + bi are the quotient of the polynomials modulo
+    3 by X^2 + 1, with exactly one pair (a, b) for each element. In (c) there are two different isomorphisms, with
+    the given images of the class of Y, and every isomorphism is one of them; in (d) the least exponents are 8 and
+    4.

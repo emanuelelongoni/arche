@@ -68,7 +68,7 @@ A reader who has done parts 1 to 9 with their problems has met the main ideas of
 
 Each inquiry has at least one experiment that costs nothing, whose result the reader does not know in advance, and which has an error that one can estimate. Those of part 1: keys on a thread (a power as a slope), nuts on a thread (an exponent by ear), a ball dropped while walking, two balls that fall together. Next ones: a magnet falling in a copper pipe, the beat of two tuning apps on two phones, the colour of the sky in a glass of water with milk, a spectrum on a compact disc, the shadow of a stick at noon in two towns.
 
-The benches on the pages (`::live swings`, `clicks`, `decks`, `boat`) help to plan an experiment and to read its result. They do not replace it: a simulation can only show what one has put into it.
+The benches on the pages (`::live swings`, `clicks`, `decks`, `boat`) help to plan an experiment and to read its result. They do not replace it: a simulation can only show what one has put into it. Virtual labs, where the instrument has hidden faults and the reader plans the measurement, are a third thing: [the laboratory](map/README.md#the-laboratory).
 
 ## Sources and rights
 

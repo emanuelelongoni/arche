@@ -1,7 +1,8 @@
 """Compare physics degrees with the plan in ../../levels, and say which inquiries can be begun.
 
 Run from the root: python3 docs/proposals/physics/map/build.py --write
-topics.txt is counted by the script of docs/proposals/coverage. nature.txt holds one line for each inquiry of the tree.
+topics.txt is counted by the script of docs/proposals/coverage. nature.txt holds one line for each inquiry of the tree,
+labs.txt one line for each virtual lab.
 """
 import importlib.util
 import sys
@@ -25,6 +26,16 @@ def lines():
     return out
 
 
+def labs():
+    """labs.txt as {inquiry: [name, question, faults, plan, data]}."""
+    out = {}
+    for line in (HERE / "labs.txt").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            name, inquiry, *rest = [c.strip() for c in line.split("|")]
+            out[inquiry] = [name, *rest]
+    return out
+
+
 def far(q):
     """How far an inquiry has come."""
     read = [bool(r.get("exists")) for r in q.get("readings") or []]
@@ -33,10 +44,11 @@ def far(q):
     return "part written" if any(read) else "designed" if q.get("designed") else "outline"
 
 
-def check(nature, plan, mine):
+def check(nature, plan, mine, bench):
     faults = [f"{q}: in the tree and not in nature.txt" for q in mine if q not in nature]
     faults += [f"{q}: in nature.txt and not in the tree" for q in nature if q not in mine]
     faults += [f"{q}: waits for {n}, which is no inquiry" for q in nature for n in nature[q][3] if n not in plan]
+    faults += [f"{b[0]}: a lab for {q}, which is not in the tree" for q, b in bench.items() if q not in mine]
     done, left = set(), {q: {n for n in v[3] if n in nature} for q, v in nature.items()}
     while ready := [q for q in left if left[q] <= done]:
         done |= set(ready)
@@ -52,19 +64,26 @@ def waits(q, nature, plan):
     return [n for n in nature[q][3] if far(plan[n]) == "outline"]
 
 
-def text(tree, nature, plan):
+def text(tree, nature, plan, bench):
     out = ["", "# Inquiry by inquiry", "",
            "Year 4 is the Master's year. *Waits for* names the inquiries that are used and are only an outline so far.", ""]
     for s in tree["treatises"]:
         out += [f"## {s['title']}", "", s["about"], "",
-                "| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |",
-                "|---|---:|---|---:|---|---|---|---|"]
+                "| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |",
+                "|---|---:|---|---:|---|---|---|---|---|"]
         for q in s["inquiries"]:
             q = plan[q["id"]]
             year, assumes, do, _ = nature[q["id"]]
             out.append(f"| `{q['id']}` | {year} | {q['question']} | {len(q['readings'])} | {far(q)} | {assumes} | {do} | "
+                       f"{bench[q['id']][0] if q['id'] in bench else '–'} | "
                        f"{', '.join(f'`{n}`' for n in waits(q['id'], nature, plan)) or '–'} |")
         out.append("")
+    out += ["## The virtual labs", "", "The reader is not told the faults. What a lab is, and what it is not, stands in [README.md](README.md#the-laboratory).", "",
+            "| Lab | Inquiry | Year | The question | Hidden faults | The plan that finds them | Real data at the end |", "|---|---|---:|---|---|---|---|"]
+    for q in sorted(bench, key=lambda q: (nature[q][0], bench[q][0])):
+        name, question, faults, way, data = bench[q]
+        out.append(f"| {name} | `{q}` | {nature[q][0]} | {question} | {faults} | {way} | {data} |")
+    out.append("")
     free = [q for q in nature if far(plan[q]) != "written" and not waits(q, nature, plan)]
     out += ["## What can be begun now", "",
             "Everything these inquiries use is written, or at least designed. Made from the plan, so the list grows by itself.", ""]
@@ -88,14 +107,14 @@ if __name__ == "__main__":
     trees, _ = coverage.levels.load(traced=False)
     plan = {q["id"]: q for t in trees for s in t["treatises"] for q in s["inquiries"]}
     tree = next(t for t in trees if t["id"] == TREE)
-    table, nature = coverage.rows(), lines()
+    table, nature, bench = coverage.rows(), lines(), labs()
     faults = coverage.fill(table, plan, coverage.library())
-    faults += check(nature, plan, [q["id"] for s in tree["treatises"] for q in s["inquiries"]])
+    faults += check(nature, plan, [q["id"] for s in tree["treatises"] for q in s["inquiries"]], bench)
     named = {q for r in table for q in r["inquiries"]}
     faults += [f"{q}: no topic of a degree names it" for q in nature if q not in named]
     if faults:
         sys.exit("\n".join(faults))
-    page = coverage.text(table).replace("../levels.", "../../levels, and nature.txt.") + text(tree, nature, plan)
+    page = coverage.text(table).replace("../levels.", "../../levels, and nature.txt.") + text(tree, nature, plan, bench)
     if "--write" in sys.argv:
         (HERE / "table.md").write_text(page, encoding="utf-8")
     print(page[page.index("## Counts"):page.index("# Inquiry by inquiry")] + page[page.index("## What can be begun"):])

@@ -160,8 +160,8 @@ How to read the columns is explained in [README.md](README.md).
 | Mathematical methods | BSc | C-IB Mathematical Methods; O-CP3, CP4; T-Ph 129 | 49 | first-equations, flux, fourier-series | fourier-transform, residues | 2 of 20 | in part |  |
 | History of physics | BSc | O-S14; M-8.225 | 0 | – | old-fails | 0 of 3 | outline without atoms | told inside the readings; no inquiry of its own |
 | Philosophy of physics | MSc | O-MMathPhys Advanced Philosophy of Physics | 0 | – | everyday-world, gas-forget | 0 of 6 | outline without atoms | shared with the map of philosophy |
-| Laboratory work | BSc | C-IA to II; M-8.13, 8.14; O; T-Ph 3 to 7 | 0 | – | how-sure | 0 of 4 | outline without atoms | a page cannot give it |
-| Research project, reading and writing papers | MSc | C-III Research Project; M thesis | 0 | – | – | 0 of 0 | nothing | a page cannot give it |
+| Laboratory work | BSc | C-IA to II; M-8.13, 8.14; O; T-Ph 3 to 7 | 0 | – | how-sure, weak-signal | 0 of 7 | outline without atoms | in part: 21 virtual labs and real data, not the hands |
+| Research project, reading and writing papers | MSc | C-III Research Project; M thesis | 0 | – | – | 0 of 0 | nothing | a project on published data is possible, without a supervisor |
 
 ## Counts
 
@@ -178,151 +178,179 @@ Year 4 is the Master's year. *Waits for* names the inquiries that are used and a
 
 What units, clocks and moving observers settle before a force is named, and what a force then decides.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `before-forces` | 1 | What is settled about a motion before any force is named? | 4 | written | The same laws for all steady observers; which quantities matter | The slope of a power with keys on a thread; two balls dropped on each other | – |
-| `law-of-force` | 1 | What does a law of force decide, and what does it leave to the beginning? | 4 | part written | A push changes the velocity, not the place; the law of the air is measured | Film falling paper cases twice through the same speed | – |
-| `turning` | 1 | What does a turning body keep? | 3 | outline | Bodies are rigid; the forces between their parts act along the lines that join them | Throw a book with a rubber band round it about each of its three axes; watch the ball of a pendulum on a slowly turned chair | – |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `before-forces` | 1 | What is settled about a motion before any force is named? | 4 | written | The same laws for all steady observers; which quantities matter | The slope of a power with keys on a thread; two balls dropped on each other | – | – |
+| `law-of-force` | 1 | What does a law of force decide, and what does it leave to the beginning? | 4 | part written | A push changes the velocity, not the place; the law of the air is measured | Film falling paper cases twice through the same speed | falling-cases | – |
+| `turning` | 1 | What does a turning body keep? | 3 | outline | Bodies are rigid; the forces between their parts act along the lines that join them | Throw a book with a rubber band round it about each of its three axes; watch the ball of a pendulum on a slowly turned chair | book | – |
 
 ## Motion
 
 Paths that make something stationary, and what they keep.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `action` | 2 | Why does a motion make its action stationary? | 2 | outline | Forces that come from a potential, no friction | A slide race of two bent tracks | `best-function` |
-| `conserved` | 1 | What stays constant while everything moves? | 3 | outline | The inverse square; no other bodies | Two keys on a common thread that hand the swing to each other | – |
-| `slow-change` | 3 | What stays when a law changes slowly? | 2 | outline | No friction; the change is slow compared with one swing | Pull up the thread of a swinging key slowly through a ring, and film the width | `action`, `phase-space` |
-| `many-parts` | 3 | What is the mechanics of something with infinitely many parts? | 3 | outline | Matter may be treated as continuous on the scale one looks at | Clothes pegs on a stretched tape as a slow wave machine | `action`, `travelling` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `action` | 2 | Why does a motion make its action stationary? | 2 | outline | Forces that come from a potential, no friction | A slide race of two bent tracks | – | `best-function` |
+| `conserved` | 1 | What stays constant while everything moves? | 3 | outline | The inverse square; no other bodies | Two keys on a common thread that hand the swing to each other | – | – |
+| `slow-change` | 3 | What stays when a law changes slowly? | 2 | outline | No friction; the change is slow compared with one swing | Pull up the thread of a swinging key slowly through a ring, and film the width | – | `action`, `phase-space` |
+| `many-parts` | 3 | What is the mechanics of something with infinitely many parts? | 3 | outline | Matter may be treated as continuous on the scale one looks at | Clothes pegs on a stretched tape as a slow wave machine | – | `action`, `travelling` |
 
 ## Waves and light
 
 How a push travels, and why light behaves like one.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `travelling` | 1 | How does a push travel? | 3 | outline | Small displacements; a tension or stiffness that does not depend on the wave | Send a pulse along a rope that is tied to a thinner one; beats of two tuning apps | – |
-| `rays` | 1 | Which way does light take? | 3 | outline | Wavelength small compared with everything in the way | A coin in a cup of water; the focal length of one's own reading glasses | – |
-| `interference` | 2 | How can light and light make darkness? | 4 | outline | Waves add; the eye and the film record the mean square | The spectrum of a lamp on a compact disc; the width of a hair in the light of a pointer; three pairs of polarising sunglasses | `travelling` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `travelling` | 1 | How does a push travel? | 3 | outline | Small displacements; a tension or stiffness that does not depend on the wave | Send a pulse along a rope that is tied to a thinner one; beats of two tuning apps | – | – |
+| `rays` | 1 | Which way does light take? | 3 | outline | Wavelength small compared with everything in the way | A coin in a cup of water; the focal length of one's own reading glasses | – | – |
+| `interference` | 2 | How can light and light make darkness? | 4 | outline | Waves add; the eye and the film record the mean square | The spectrum of a lamp on a compact disc; the width of a hair in the light of a pointer; three pairs of polarising sunglasses | disc | `travelling` |
 
 ## Charges and fields
 
 From a comb that bends water to the light of a lamp.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `still-charges` | 1 | What fills the space between two charges? | 3 | outline | The inverse square, and that fields add. Both are measured | A comb that bends a thin stream of water; a charged foil in a jam jar | – |
-| `currents` | 1 | What does a moving charge add? | 3 | outline | There are no magnetic charges, as far as anyone has found; the magnetic force on a moving charge is perpendicular to its velocity | A compass beside a wire; a magnet falling through a copper pipe | `still-charges` |
-| `what-maxwell-added` | 2 | What did Maxwell add, and why did he have to? | 3 | outline | The four equations. No derivation gives them | Melted spots on a chocolate bar in a microwave oven whose plate does not turn | `currents`, `travelling` |
-| `matter-answers` | 3 | Why is glass clear and copper not? | 4 | outline | Matter answers a weak field in proportion and with a delay | The angle at which a table top loses its glare behind polarising sunglasses | `what-maxwell-added`, `residues` |
-| `shaken-charge` | 3 | Why does a shaken charge shine? | 3 | outline | Maxwell's equations; no waves come in from outside | The colour of a glass of water with a drop of milk, from the side and straight through | `what-maxwell-added`, `distributions` |
-| `circuits` | 1 | What does a circuit remember? | 4 | outline | Wires short compared with the wavelength; parts that answer in proportion | A phone charger's lamp that fades after it is unplugged, filmed | – |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `still-charges` | 1 | What fills the space between two charges? | 3 | outline | The inverse square, and that fields add. Both are measured | A comb that bends a thin stream of water; a charged foil in a jam jar | – | – |
+| `currents` | 1 | What does a moving charge add? | 3 | outline | There are no magnetic charges, as far as anyone has found; the magnetic force on a moving charge is perpendicular to its velocity | A compass beside a wire; a magnet falling through a copper pipe | bent-beam | `still-charges` |
+| `what-maxwell-added` | 2 | What did Maxwell add, and why did he have to? | 3 | outline | The four equations. No derivation gives them | Melted spots on a chocolate bar in a microwave oven whose plate does not turn | – | `currents`, `travelling` |
+| `matter-answers` | 3 | Why is glass clear and copper not? | 4 | outline | Matter answers a weak field in proportion and with a delay | The angle at which a table top loses its glare behind polarising sunglasses | – | `what-maxwell-added`, `residues` |
+| `shaken-charge` | 3 | Why does a shaken charge shine? | 3 | outline | Maxwell's equations; no waves come in from outside | The colour of a glass of water with a drop of milk, from the side and straight through | – | `what-maxwell-added`, `distributions` |
+| `circuits` | 1 | What does a circuit remember? | 4 | outline | Wires short compared with the wavelength; parts that answer in proportion | A phone charger's lamp that fades after it is unplugged, filmed | closed-box | – |
 
 ## Space and time
 
 One speed for everyone, and then matter that tells clocks how to run.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `relativity` | 1 | What follows if light has the same speed for everyone? | 2 | outline | The same laws for all steady observers, and one speed that all agree on | Published counts of muons at two heights | – |
-| `gauge` | 4 | What is a force, if it is a way of comparing directions? | 1 | outline | Directions at different places can be compared only along a way | Carry an arrow round an orange | `moving-fields`, `bundles` |
-| `rest-energy` | 2 | What does a body at rest still have? | 3 | outline | The same laws for all steady observers, and one speed that all agree on | The invariant mass of particle pairs from open data of CERN | `relativity` |
-| `moving-fields` | 3 | How does a magnet look to someone who runs past it? | 3 | outline | Charge is the same for all observers | Calculate the magnetic pull of two wires from the electric one and the crawl of the electrons | `relativity`, `what-maxwell-added` |
-| `falling-geometry` | 3 | How can matter tell clocks how to run? | 4 | outline | All bodies fall alike, and in free fall the laws of special relativity hold nearby | A leaking bottle that stops leaking while it falls; the daily gain of a satellite's clock, calculated | `riemannian`, `relativity`, `manifolds` |
-| `near-heavy-star` | 3 | What happens close to a very heavy star? | 3 | outline | Einstein's equation; the star is round and does not turn | The turn of Mercury's orbit, calculated from the published elements | `falling-geometry` |
-| `ripples` | 4 | What does a distant collision do to a ruler? | 2 | outline | Weak waves on a flat background | The rising tone in the open data of the detectors | `near-heavy-star`, `heat-wave` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `relativity` | 1 | What follows if light has the same speed for everyone? | 2 | outline | The same laws for all steady observers, and one speed that all agree on | Published counts of muons at two heights | – | – |
+| `gauge` | 4 | What is a force, if it is a way of comparing directions? | 1 | outline | Directions at different places can be compared only along a way | Carry an arrow round an orange | – | `moving-fields`, `bundles` |
+| `rest-energy` | 2 | What does a body at rest still have? | 3 | outline | The same laws for all steady observers, and one speed that all agree on | The invariant mass of particle pairs from open data of CERN | – | `relativity` |
+| `moving-fields` | 3 | How does a magnet look to someone who runs past it? | 3 | outline | Charge is the same for all observers | Calculate the magnetic pull of two wires from the electric one and the crawl of the electrons | – | `relativity`, `what-maxwell-added` |
+| `falling-geometry` | 3 | How can matter tell clocks how to run? | 4 | outline | All bodies fall alike, and in free fall the laws of special relativity hold nearby | A leaking bottle that stops leaking while it falls; the daily gain of a satellite's clock, calculated | – | `riemannian`, `relativity`, `manifolds` |
+| `near-heavy-star` | 3 | What happens close to a very heavy star? | 3 | outline | Einstein's equation; the star is round and does not turn | The turn of Mercury's orbit, calculated from the published elements | – | `falling-geometry` |
+| `ripples` | 4 | What does a distant collision do to a ruler? | 2 | outline | Weak waves on a flat background | The rising tone in the open data of the detectors | chirp | `near-heavy-star`, `heat-wave` |
 
 ## Small things
 
 Hilbert space as a place where things happen.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `measurement` | 2 | What can a measurement find? | 3 | outline | States are lines in a Hilbert space, chances are squares | Three pairs of polarising sunglasses | `old-fails`, `spectral-ana` |
-| `entangled` | 3 | What can two distant particles share? | 3 | outline | The rules of `measurement` for two systems | None at home; the published counts of the experiments | `measurement` |
-| `spin` | 3 | Why must a full turn sometimes be made twice? | 1 | outline | A spin one half has two states | The trick with a belt | `clifford` |
-| `old-fails` | 2 | What could the old physics not explain? | 3 | outline | What is explained here are measurements, and each is given with its source | The colours of an energy-saving lamp on a compact disc; the voltages at which lamps of different colours begin to shine | `interference` |
-| `wave-in-box` | 2 | What can a wave do in a box? | 4 | outline | Schrödinger's equation, for one particle on a line | The sound of a bottle with different amounts of water as the same mathematics | `old-fails` |
-| `states-move` | 2 | How does a state change when nobody looks? | 3 | outline | The change is linear and keeps probabilities | A bicycle wheel with a weight as a model of a spin in a field | `measurement` |
-| `shapes-of-atoms` | 3 | Why do atoms have the shapes they have? | 3 | outline | One electron and a heavy nucleus; no light, no spin at first | Draw the balance of a drum's round and straight knot lines with salt | `wave-in-box`, `states-move`, `compact-groups` |
-| `same-things` | 3 | What if two things cannot be told apart? | 2 | outline | Nature uses the symmetric and the alternating states only. That it is so in space is a theorem of relativistic field theory, here on trust | Two coins that count as one kind of throw | `shapes-of-atoms` |
-| `nearly` | 3 | How does one calculate what cannot be solved? | 5 | outline | A solvable problem lies close by | Compare three calculations of the same pendulum | `wave-in-box`, `perturb`, `spectral-ana` |
-| `throwing` | 3 | What does one learn by throwing things at a thing? | 3 | outline | The target is small and the detector far away | Marbles rolled at a hidden shape under a board | `wave-in-box`, `fourier-transform`, `conserved` |
-| `atom-and-light` | 3 | How does light talk to an atom? | 4 | outline | Two levels, one colour of light | The three colours of a strong red pointer, a green one and a fluorescent pen | `states-move` |
-| `everyday-world` | 4 | Why does the everyday world not look like this? | 3 | outline | What happens in a measurement is disputed. The page shows the positions and gives no ruling | None that is cheap and honest; open data instead | `entangled` |
-| `all-paths` | 4 | What if a particle takes every path? | 3 | outline | A recipe. In real time it is not an integral over a measure | Compare a random walk on a computer with the lowest state of a well | `brownian`, `large-parameter` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `measurement` | 2 | What can a measurement find? | 3 | outline | States are lines in a Hilbert space, chances are squares | Three pairs of polarising sunglasses | – | `old-fails`, `spectral-ana` |
+| `entangled` | 3 | What can two distant particles share? | 3 | outline | The rules of `measurement` for two systems | None at home; the published counts of the experiments | two-switches | `measurement` |
+| `spin` | 3 | Why must a full turn sometimes be made twice? | 1 | outline | A spin one half has two states | The trick with a belt | – | `clifford` |
+| `old-fails` | 2 | What could the old physics not explain? | 3 | outline | What is explained here are measurements, and each is given with its source | The colours of an energy-saving lamp on a compact disc; the voltages at which lamps of different colours begin to shine | first-step | `interference` |
+| `wave-in-box` | 2 | What can a wave do in a box? | 4 | outline | Schrödinger's equation, for one particle on a line | The sound of a bottle with different amounts of water as the same mathematics | – | `old-fails` |
+| `states-move` | 2 | How does a state change when nobody looks? | 3 | outline | The change is linear and keeps probabilities | A bicycle wheel with a weight as a model of a spin in a field | echo | `measurement` |
+| `shapes-of-atoms` | 3 | Why do atoms have the shapes they have? | 3 | outline | One electron and a heavy nucleus; no light, no spin at first | Draw the balance of a drum's round and straight knot lines with salt | lines-of-hydrogen | `wave-in-box`, `states-move`, `compact-groups` |
+| `same-things` | 3 | What if two things cannot be told apart? | 2 | outline | Nature uses the symmetric and the alternating states only. That it is so in space is a theorem of relativistic field theory, here on trust | Two coins that count as one kind of throw | – | `shapes-of-atoms` |
+| `nearly` | 3 | How does one calculate what cannot be solved? | 5 | outline | A solvable problem lies close by | Compare three calculations of the same pendulum | – | `wave-in-box`, `perturb`, `spectral-ana` |
+| `throwing` | 3 | What does one learn by throwing things at a thing? | 3 | outline | The target is small and the detector far away | Marbles rolled at a hidden shape under a board | turned-back | `wave-in-box`, `fourier-transform`, `conserved` |
+| `atom-and-light` | 3 | How does light talk to an atom? | 4 | outline | Two levels, one colour of light | The three colours of a strong red pointer, a green one and a fluorescent pen | – | `states-move` |
+| `everyday-world` | 4 | Why does the everyday world not look like this? | 3 | outline | What happens in a measurement is disputed. The page shows the positions and gives no ruling | None that is cheap and honest; open data instead | – | `entangled` |
+| `all-paths` | 4 | What if a particle takes every path? | 3 | outline | A recipe. In real time it is not an integral over a measure | Compare a random walk on a computer with the lowest state of a well | – | `brownian`, `large-parameter` |
 
 ## Large numbers of things
 
 What can be said when nobody can follow each part.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `heat` | 2 | How does heat arise from motion that can be reversed? | 2 | outline | Motion that can be reversed, and a beginning that is not typical | Shuffle cards that start in order | `counting-states`, `entropy` |
-| `engines` | 1 | What can heat not do? | 5 | outline | Two laws, found by experience, that name no atoms | A rubber band on the lips, stretched and let go; the boiling point in a syringe | – |
-| `counting-states` | 2 | What does one learn from counting alone? | 4 | outline | All states of a closed system with the same energy are equally likely | A game with coins that change hands at random; count who has how much | `engines`, `rare` |
-| `cold-crowds` | 3 | What do identical things do in the cold? | 3 | outline | Particles without forces between them | The colours of a candle, a lamp and the open sky with a cheap spectrometer, never the sun itself | `counting-states`, `same-things` |
-| `jitter` | 3 | What does jitter know about friction? | 3 | outline | The kicks are many, small and quick | Fat droplets in thinned milk under a phone with a lens | `counting-states`, `brownian` |
-| `gas-forget` | 3 | How does a gas forget? | 3 | outline | Before a collision the two molecules know nothing of each other. This is where the direction of time enters | The smell of an orange across a room, timed | `counting-states` |
-| `about-to-change` | 4 | Why do so different things behave alike when they are about to change? | 3 | outline | Forces of short range | A simulation on the page; a glass of oil and alcohol that turns cloudy | `spins`, `rare` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `heat` | 2 | How does heat arise from motion that can be reversed? | 2 | outline | Motion that can be reversed, and a beginning that is not typical | Shuffle cards that start in order | – | `counting-states`, `entropy` |
+| `engines` | 1 | What can heat not do? | 5 | outline | Two laws, found by experience, that name no atoms | A rubber band on the lips, stretched and let go; the boiling point in a syringe | coldest | – |
+| `counting-states` | 2 | What does one learn from counting alone? | 4 | outline | All states of a closed system with the same energy are equally likely | A game with coins that change hands at random; count who has how much | – | `engines`, `rare` |
+| `cold-crowds` | 3 | What do identical things do in the cold? | 3 | outline | Particles without forces between them | The colours of a candle, a lamp and the open sky with a cheap spectrometer, never the sun itself | – | `counting-states`, `same-things` |
+| `jitter` | 3 | What does jitter know about friction? | 3 | outline | The kicks are many, small and quick | Fat droplets in thinned milk under a phone with a lens | grains | `counting-states`, `brownian` |
+| `gas-forget` | 3 | How does a gas forget? | 3 | outline | Before a collision the two molecules know nothing of each other. This is where the direction of time enters | The smell of an orange across a room, timed | – | `counting-states` |
+| `about-to-change` | 4 | Why do so different things behave alike when they are about to change? | 3 | outline | Forces of short range | A simulation on the page; a glass of oil and alcohol that turns cloudy | – | `spins`, `rare` |
 
 ## Water, rubber, copper, glass
 
 Why the things around us behave so differently, although they are made of the same few parts.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `flowing` | 2 | What does water do when it is pushed? | 4 | outline | Water as a continuum that cannot be pressed together | The jet from a hole in a bottle at different heights; a ball in syrup | – |
-| `unsteady` | 3 | When does a smooth flow break? | 4 | outline | The equations of a sticky fluid. Whether they always have smooth solutions is open | The thread of water from a tap; coffee and milk; smoke above a candle | `flowing`, `thin-layers` |
-| `yielding` | 2 | How does a solid give way? | 4 | outline | Small strains; the answer is proportional and the same in all directions | The sag of a ruler over the edge of a table, for four lengths | – |
-| `seeing-crystals` | 2 | How does one see an order that is too small for light? | 3 | outline | Atoms sit in a perfect grid and move little | A pointer through a fine cloth; count and turn the spots | `interference`, `conserved` |
-| `copper-and-glass` | 3 | Why does copper conduct and glass not? | 3 | outline | Each electron moves by itself in a periodic field. It is a surprise that this works | The resistance of a lamp cold and hot, with a cheap meter | `seeing-crystals`, `wave-in-box` |
-| `gates` | 3 | How can a crystal be made to decide? | 3 | outline | Few carriers, in balance except near the junction | A small lamp used as a detector of light | `copper-and-glass`, `jitter` |
-| `little-magnets` | 3 | Why are a few metals magnets and most are not? | 3 | outline | Spins on a grid with forces between neighbours | A magnetised needle before and after it has been in a flame | `same-things`, `spins` |
-| `for-ever` | 4 | How can a current flow for ever? | 3 | outline | Electrons in pairs that share one phase | None at home; published curves instead | `copper-and-glass`, `currents` |
-| `hall-numbers` | 4 | Why is a resistance a whole number? | 3 | outline | Electrons in a plane in a strong field; a gap | None at home; published curves instead | `copper-and-glass`, `bundles` |
-| `among-many` | 4 | What is an electron among many others? | 3 | outline | Methods of approximation, some of them without proof, and the page says which | A small exact calculation on a computer | `same-things`, `all-paths` |
-| `soft` | 3 | Why does rubber pull back? | 2 | outline | Thermal kicks matter more than bonds | A weight on a rubber band under a hair dryer | `jitter`, `engines` |
-| `living` | 4 | How does a cell use its jitter? | 3 | outline | Models of single processes; none of them is a theory of life | Try to swim in syrup with a rubber-band boat | `jitter`, `flowing` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `flowing` | 2 | What does water do when it is pushed? | 4 | outline | Water as a continuum that cannot be pressed together | The jet from a hole in a bottle at different heights; a ball in syrup | – | – |
+| `unsteady` | 3 | When does a smooth flow break? | 4 | outline | The equations of a sticky fluid. Whether they always have smooth solutions is open | The thread of water from a tap; coffee and milk; smoke above a candle | – | `flowing`, `thin-layers` |
+| `yielding` | 2 | How does a solid give way? | 4 | outline | Small strains; the answer is proportional and the same in all directions | The sag of a ruler over the edge of a table, for four lengths | – | – |
+| `seeing-crystals` | 2 | How does one see an order that is too small for light? | 3 | outline | Atoms sit in a perfect grid and move little | A pointer through a fine cloth; count and turn the spots | powder | `interference`, `conserved` |
+| `copper-and-glass` | 3 | Why does copper conduct and glass not? | 3 | outline | Each electron moves by itself in a periodic field. It is a surprise that this works | The resistance of a lamp cold and hot, with a cheap meter | across | `seeing-crystals`, `wave-in-box` |
+| `gates` | 3 | How can a crystal be made to decide? | 3 | outline | Few carriers, in balance except near the junction | A small lamp used as a detector of light | – | `copper-and-glass`, `jitter` |
+| `little-magnets` | 3 | Why are a few metals magnets and most are not? | 3 | outline | Spins on a grid with forces between neighbours | A magnetised needle before and after it has been in a flame | – | `same-things`, `spins` |
+| `for-ever` | 4 | How can a current flow for ever? | 3 | outline | Electrons in pairs that share one phase | None at home; published curves instead | – | `copper-and-glass`, `currents` |
+| `hall-numbers` | 4 | Why is a resistance a whole number? | 3 | outline | Electrons in a plane in a strong field; a gap | None at home; published curves instead | – | `copper-and-glass`, `bundles` |
+| `among-many` | 4 | What is an electron among many others? | 3 | outline | Methods of approximation, some of them without proof, and the page says which | A small exact calculation on a computer | – | `same-things`, `all-paths` |
+| `soft` | 3 | Why does rubber pull back? | 2 | outline | Thermal kicks matter more than bonds | A weight on a rubber band under a hair dryer | – | `jitter`, `engines` |
+| `living` | 4 | How does a cell use its jitter? | 3 | outline | Models of single processes; none of them is a theory of life | Try to swim in syrup with a rubber-band boat | – | `jitter`, `flowing` |
 
 ## Nuclei and particles
 
 What is left when everything has been taken apart.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `nucleus` | 3 | What holds a nucleus together, and what breaks it? | 3 | outline | Fits to measured masses; no derivation from the theory of quarks | A hundred coins as a model of decay; plot the published masses | `shapes-of-atoms`, `jitter` |
-| `families` | 3 | What is the world made of, as far as anyone has found? | 4 | outline | The table of the Standard Model, as measured. What is a pattern and what is a law is said each time | Find the Z in open data of CERN | `rest-energy`, `throwing`, `compact-groups` |
-| `what-is-particle` | 4 | What is a particle? | 4 | outline | Special relativity, quantum mechanics, and effects that do not outrun light | None; the mathematics of a guitar string is the model | `all-paths`, `relativity` |
-| `pictures` | 4 | How can pictures be a calculation? | 3 | outline | The coupling is small, and the series is used although it does not converge | Count the pictures of the integral in one variable | `what-is-particle`, `large-parameter` |
-| `infinite-answers` | 4 | How can an infinite answer be made finite? | 3 | outline | The theory is not claimed to hold at all distances | Halve the grid of a small calculation and see what stays | `pictures`, `about-to-change` |
-| `heavy-carriers` | 4 | Why do some carriers of force have a mass? | 3 | outline | A symmetry that is different at every point, and a field that is not zero in empty space | Count the pieces of the published decays of the Z | `gauge`, `what-is-particle`, `many-parts` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `nucleus` | 3 | What holds a nucleus together, and what breaks it? | 3 | outline | Fits to measured masses; no derivation from the theory of quarks | A hundred coins as a model of decay; plot the published masses | half-gone | `shapes-of-atoms`, `jitter` |
+| `families` | 3 | What is the world made of, as far as anyone has found? | 4 | outline | The table of the Standard Model, as measured. What is a pattern and what is a law is said each time | Find the Z in open data of CERN | one-peak | `rest-energy`, `throwing`, `compact-groups` |
+| `what-is-particle` | 4 | What is a particle? | 4 | outline | Special relativity, quantum mechanics, and effects that do not outrun light | None; the mathematics of a guitar string is the model | – | `all-paths`, `relativity` |
+| `pictures` | 4 | How can pictures be a calculation? | 3 | outline | The coupling is small, and the series is used although it does not converge | Count the pictures of the integral in one variable | – | `what-is-particle`, `large-parameter` |
+| `infinite-answers` | 4 | How can an infinite answer be made finite? | 3 | outline | The theory is not claimed to hold at all distances | Halve the grid of a small calculation and see what stays | – | `pictures`, `about-to-change` |
+| `heavy-carriers` | 4 | Why do some carriers of force have a mass? | 3 | outline | A symmetry that is different at every point, and a field that is not zero in empty space | Count the pieces of the published decays of the Z | – | `gauge`, `what-is-particle`, `many-parts` |
 
 ## Sky and Earth
 
 What can be known of things that nobody can put on a table.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `how-far` | 1 | How does one know how far away a star is? | 3 | outline | The same kinds of stars shine alike here and there | The distance of a tower by one's own two eyes; the published light curves of one kind of star | `how-sure` |
-| `stars` | 3 | How does a star stay up, and how does it end? | 3 | outline | A round ball of gas in balance | The power of the sun with a black tin of water and a thermometer | `cold-crowds`, `nucleus` |
-| `galaxies` | 3 | What do the turning galaxies not tell? | 3 | outline | Newton's law on the scale of a galaxy. Some doubt it, and the page says so | A published rotation curve and a ruler | `stars`, `falling-geometry` |
-| `expanding` | 3 | What does it mean that the universe expands? | 4 | outline | On large scales every place and every direction is alike | Fit the published distances and shifts; the noise of an old radio as a story, checked | `falling-geometry`, `how-far` |
-| `other-worlds` | 2 | How does one find a planet that nobody can see? | 3 | outline | Newton's law for two bodies | A light curve from the open data of a satellite | `conserved`, `how-sure` |
-| `gas-of-charges` | 4 | What does a gas of charges do? | 4 | outline | So many charges in a small ball that the mean counts more than the neighbour | The colours of the northern lights in published pictures | `currents`, `gas-forget` |
-| `warm-earth` | 3 | Why is the Earth not frozen? | 4 | outline | The balance of light and heat, averaged over the globe and the year | Two glasses of air under a lamp show less than is often said. The page explains why and uses published spectra | `cold-crowds` |
-| `wind` | 3 | Why does the wind go round a low and not into it? | 3 | outline | A thin layer on a turning ball | The tea leaves in a stirred cup; a weather map and a ruler | `turning`, `flowing` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `how-far` | 1 | How does one know how far away a star is? | 3 | outline | The same kinds of stars shine alike here and there | The distance of a tower by one's own two eyes; the published light curves of one kind of star | – | `how-sure` |
+| `stars` | 3 | How does a star stay up, and how does it end? | 3 | outline | A round ball of gas in balance | The power of the sun with a black tin of water and a thermometer | – | `cold-crowds`, `nucleus` |
+| `galaxies` | 3 | What do the turning galaxies not tell? | 3 | outline | Newton's law on the scale of a galaxy. Some doubt it, and the page says so | A published rotation curve and a ruler | flat-curve | `stars`, `falling-geometry` |
+| `expanding` | 3 | What does it mean that the universe expands? | 4 | outline | On large scales every place and every direction is alike | Fit the published distances and shifts; the noise of an old radio as a story, checked | – | `falling-geometry`, `how-far` |
+| `other-worlds` | 2 | How does one find a planet that nobody can see? | 3 | outline | Newton's law for two bodies | A light curve from the open data of a satellite | one-dip | `conserved`, `how-sure` |
+| `gas-of-charges` | 4 | What does a gas of charges do? | 4 | outline | So many charges in a small ball that the mean counts more than the neighbour | The colours of the northern lights in published pictures | – | `currents`, `gas-forget` |
+| `warm-earth` | 3 | Why is the Earth not frozen? | 4 | outline | The balance of light and heat, averaged over the globe and the year | Two glasses of air under a lamp show less than is often said. The page explains why and uses published spectra | – | `cold-crowds` |
+| `wind` | 3 | Why does the wind go round a low and not into it? | 3 | outline | A thin layer on a turning ball | The tea leaves in a stirred cup; a weather map and a ruler | – | `turning`, `flowing` |
 
 ## How one knows
 
 Errors, noise, simulations and units: what stands between a measurement and a sentence.
 
-| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Waits for |
-|---|---:|---|---:|---|---|---|---|
-| `how-sure` | 1 | How does one know how wrong a number is? | 4 | outline | The errors are independent, or their dependence is known | Time the same swing twenty times, with a friend who does not see your numbers | – |
-| `weak-signal` | 2 | How is a weak signal found in noise? | 3 | outline | Noise with a known spectrum | Record a tone below the noise with a phone, and add up the turns | `how-sure`, `fourier-transform` |
-| `believing-computers` | 2 | When may one believe a simulation? | 3 | outline | The equations are the right ones, which no simulation tests | Let the page's bench lose energy on purpose | `small-steps`, `chains` |
-| `who-decides-second` | 1 | What is a second, and who decides? | 2 | outline | Some numbers are fixed by agreement since 2019, others are measured | Measure the length of the day with a stick and a phone | `how-sure` |
+| Inquiry | Year | Question | Readings | State | What is assumed about nature | What one can do or look up | Virtual lab | Waits for |
+|---|---:|---|---:|---|---|---|---|---|
+| `how-sure` | 1 | How does one know how wrong a number is? | 4 | outline | The errors are independent, or their dependence is known | Time the same swing twenty times, with a friend who does not see your numbers | late-hand | – |
+| `weak-signal` | 2 | How is a weak signal found in noise? | 3 | outline | Noise with a known spectrum | Record a tone below the noise with a phone, and add up the turns | under-the-noise | `how-sure`, `fourier-transform` |
+| `believing-computers` | 2 | When may one believe a simulation? | 3 | outline | The equations are the right ones, which no simulation tests | Let the page's bench lose energy on purpose | – | `small-steps`, `chains` |
+| `who-decides-second` | 1 | What is a second, and who decides? | 2 | outline | Some numbers are fixed by agreement since 2019, others are measured | Measure the length of the day with a stick and a phone | – | `how-sure` |
+
+## The virtual labs
+
+The reader is not told the faults. What a lab is, and what it is not, stands in [README.md](README.md#the-laboratory).
+
+| Lab | Inquiry | Year | The question | Hidden faults | The plan that finds them | Real data at the end |
+|---|---|---:|---|---|---|---|
+| bent-beam | `currents` | 1 | How heavy is an electron for its charge? | the field of the Earth, coils that are not quite apart as said | the current reversed | a published table |
+| book | `turning` | 1 | How long does a thrown book wait before it turns over? | a hand that never throws quite straight | many nudges, a logarithmic scale | a phone recording |
+| closed-box | `circuits` | 1 | What is inside a box with two wires? | a meter that draws current itself | several frequencies, two ranges of the meter | a recording of our own |
+| coldest | `engines` | 1 | At which temperature would a gas have no pressure left? | a slow leak, gas in the tube that stays cold | readings on the way up and on the way down | a published table |
+| falling-cases | `law-of-force` | 1 | With which power of the speed does the air push back? | a camera that stands too near and looks askew | two heights, a scale in the picture | a film of our own |
+| late-hand | `how-sure` | 1 | How strong is gravity in this room, from a swing? | a hand that is always late, a wide swing | many periods in one reading, several lengths | the reader's own keys on a thread |
+| disc | `interference` | 2 | How far apart are the tracks of a compact disc? | a tilted disc, a ruler that begins elsewhere | both sides, many distances | a photograph of our own |
+| echo | `states-move` | 2 | How long does a spin remember? | a field that is not the same everywhere | a second pulse that turns the spins back | a published curve |
+| first-step | `old-fails` | 2 | How large is one portion of light? | stray light, a current that flows backwards | several colours, dark readings | Millikan's table of 1916 |
+| one-dip | `other-worlds` | 2 | How large is the planet that nobody sees? | a star with spots, a second star in the picture | several passages laid over each other | light curves of Kepler and TESS, NASA |
+| powder | `seeing-crystals` | 2 | Which grid is hidden in a powder? | a zero that is off, two wavelengths at once | many rings, a known powder mixed in | Crystallography Open Database |
+| under-the-noise | `weak-signal` | 2 | Is there a tone in this noise? | a hum of the mains, a clock that drifts | look at a known rhythm, then at a wrong one | a recording of our own |
+| across | `copper-and-glass` | 3 | What carries the current in this strip, and how much of it is there? | contacts that do not face each other, a strip that warms up | field and current both reversed | a published table |
+| flat-curve | `galaxies` | 3 | How much of this galaxy does not shine? | a tilt that is only guessed | both sides, two guesses of the tilt | SPARC, a catalogue of rotation curves |
+| grains | `jitter` | 3 | How large is a molecule, from the dance of a grain? | a stage that drifts, a blurred eye | many grains, the common drift taken away | Perrin's tables |
+| half-gone | `nucleus` | 3 | How long does this substance last? | a counter that is blind after each count, a background | the background first, two distances | a published decay curve |
+| lines-of-hydrogen | `shapes-of-atoms` | 3 | Which numbers order the colours of hydrogen? | a scale that is bent and shifted | a lamp with known lines first | Atomic Spectra Database, NIST |
+| one-peak | `families` | 3 | How heavy is the Z, and how long does it live? | a background, a scale of energy slightly off | a known particle first, the sides of the peak | CERN Open Data |
+| turned-back | `throwing` | 3 | What is inside a gold atom? | a background, a detector that misses fast counts | as long at the rare angles as they need | the counts of Geiger and Marsden, 1913 |
+| two-switches | `entangled` | 3 | Do two distant particles carry their answers with them? | detectors that miss most pairs, dark counts | settings chosen at random, all counts kept | published counts of a Bell experiment |
+| chirp | `ripples` | 4 | Did two black holes meet? | noise that is not even, a sudden click | two detectors, the same data shifted in time | Gravitational Wave Open Science Center |
 
 ## What can be begun now
 

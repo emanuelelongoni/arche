@@ -60,7 +60,7 @@ The owner ruled that each level has a form of its own. In physics the forms can 
 | Level | In mathematics | In physics | First one to make |
 |---|---|---|---|
 | 0, page | A definition or a theorem | **A law**: what it says, how well and where it was tested, where it fails, what takes its place there. **A number**: its value, its error, who measured it, what would change if it were different | The law of the swing; the speed of light, which is no longer measured |
-| 1, reading | One question, one argument | The same, with a prediction the reader makes first, a bench, and the accounts at the end: assumed, follows, measured, on trust | written: `keys-on-a-string` |
+| 1, reading | One question, one argument | The same, with a prediction the reader makes first, a bench or a virtual lab, and the accounts at the end: assumed, follows, measured, on trust | written: `keys-on-a-string` |
 | 2, inquiry | One thing carried through | **One phenomenon, seen at the start and explained at the end.** The reader records it, writes down a guess, and comes back to the same record with each reading. The guess stays visible | `interference`: the stripes of a compact disc |
 | 3, treatise | One argument | **One picture of the world, until it breaks.** Each picture of light stays true as a limit of the next one | *Light*: rays, then waves, then fields, then grains |
 | 4, subject | Its history, then its neighbours | **The map of the theories and their borders**: which numbers must be small for a theory to hold, and what lies across each border | *Mathematics of nature*, with the speed of light, Planck's constant and gravity as its three directions |
@@ -85,7 +85,7 @@ The form of level 2 is being worked out in another thread for all subjects, and 
 |---|---|---:|---|
 | 1 | Finish mechanics: the readings left in `law-of-force`, `first-equations`, `flux`; then `how-sure`, because every experiment needs it | 9 and 4 | nothing |
 | 2 | The two new records, law and number, with three examples each | – | a ruling on the schema |
-| 3 | The strand of light: `rays`, `travelling`, `interference`, `old-fails`. With them the first inquiry in the new form, the treatise *Light* and the arc *The swing* | 13 | `interference` waits for Fourier series |
+| 3 | The strand of light: `rays`, `travelling`, `interference`, `old-fails`. With them the first virtual lab (`disc`), the first inquiry in the new form, the treatise *Light* and the arc *The swing* | 13 | `interference` waits for Fourier series |
 | 4 | The rest of the first year: `turning`, `conserved`, `still-charges`, `currents`, `circuits`, `engines`, `relativity`, `how-far`, `who-decides-second` | 28 | nothing for six of them |
 | 5 | The rest of the second year | 44 | the mathematics marked in the table: spectral theory, large deviations, chains |
 | 6 | The third year | 91 | Fourier transform, compact groups, Brownian motion, manifolds |
@@ -95,23 +95,62 @@ Each step ends with something the owner can judge, and the next one begins with 
 
 For the threads on mathematics, the table lists which outline holds up most of physics. Two of them count double, because they stop whole strands: `fourier-series` with `fourier-transform`, and `spectral-ana`.
 
+## The laboratory
+
+The owner, on 26 December: *"we can create virtual labs. Sure, not the same thing as a real lab, but also not the same thing as a textbook."* The first version of this map treated the laboratory as something a page cannot give. That was too little. An inquiry can have three things, and the page names them apart:
+
+| | The world answers | The reader's hands | The reader's decisions |
+|---|---|---|---|
+| **At home**: keys on a thread, a disc, a glass of milk | yes | yes | yes, but only small things |
+| **Real data**: detectors, telescopes, old tables | yes | no | how to read them |
+| **Virtual lab** | no | no | everything: what to measure, how often, what to distrust |
+
+There is a fourth, for which chemistry found the name: a **calculation**. Where the subject is itself a computation, as in `believing-computers` or `about-to-change`, the screen is the real laboratory and not an imitation.
+
+The virtual lab is what a textbook never offers and a real laboratory seldom has time for: planning badly, finding out, and doing it again.
+
+**What makes it a laboratory and not an animation.** It keeps the five moves of the [design for labs](https://claude.ai/artifact/3oaAem5CYStzuiRKGiS6Tg): commit, work, record, go beyond, meet the world. To these physics adds:
+
+1. **The instrument has faults that nobody mentions**: scatter, a zero that is off, a drift, a limit of what it can tell apart. They are drawn afresh for each reader. Finding them is the lab.
+2. **The reader decides** what to measure and how often, within a budget. A bad plan gives a bad answer and no warning.
+3. **The notebook forgets nothing.** A reading can be struck out with a reason. The result is written down with its error before anything is revealed.
+4. **Then the case is opened**: the faults, the law that was put in, and what was left out.
+5. **It ends with real data.** A virtual lab never tests nature, because it obeys the law it was given. It tests the plan. It can surprise its reader but never its maker, so whatever should surprise both has to come from real data. The page says so every time.
+
+**Tried once, on paper.** [trials/disc_lab.py](trials/disc_lab.py) lets 4,000 calculated readers measure the tracks of a compact disc with an instrument that is slightly tilted and whose ruler begins in the wrong place. How often does the true value lie within twice the error they state?
+
+| Plan | Contains the true value |
+|---|---:|
+| Ten readings of one spot, at one distance | 25 in 100 |
+| One spot, ten distances | 71 in 100 |
+| The spots on both sides, ten distances | 90 in 100 |
+
+Without hidden faults it would be 92. So ten careful readings give a small error and a wrong answer, and a better plan, not a better instrument, repairs it. A lab is built only after such a trial.
+
+[labs.txt](labs.txt) proposes 21 labs, from the first year to the Master's, and [the table](table.md#the-virtual-labs) has them with their hidden faults. They grow with the reader: in the first year the page says that there is a fault, in the second it does not, in the third the reader chooses the instrument.
+
+**The project of the last year** needs no simulation. Detectors and telescopes publish their data, and a question put to these can have an answer that nobody knows yet. That is a real project, though without a supervisor.
+
+The Institute of Physics [accepts](https://www.iop.org/sites/default/files/2022-09/IOP-Degree-Accreditation-Framework-July-2022.pdf) "remote or virtual experiments" in support of practical skills, and would not normally expect them to be all of a student's laboratory work. We take the same view.
+
 ## How it will be checked
 
 - **A consequence** is mathematics: a Lean certificate, or an entry on the list of what still needs one.
 - **A number** comes from a program in the repository that keeps the units, and is compared with a published value.
 - **A sentence about nature** has a source that was opened, or is marked as on trust.
-- **An experiment** is calculated before it is recommended, as now. That is not enough: somebody has to do it once, with a photograph and the numbers, before a page may say what comes out. No agent can. So far none of the experiments has been done by anyone, and the pages say so.
+- **An experiment** is calculated before it is recommended, as now. That is not enough: somebody has to do it once, with a photograph and the numbers, before a page may say what comes out. No agent can. Where nobody has done it, real data take its place. So far none of the experiments has been done by anyone, and the pages say so.
+- **A virtual lab** is tried by a script first, as above: a careful plan must contain the true value about as often as it claims, and the careless one must fail. Its calculation is compared with an exact solution.
 - **An open question** is named as open: what a measurement is, what dark matter is, whether the equations of a sticky fluid always have smooth solutions. Archē gives the positions and does not rule.
 
 ## What is left out
 
 - **For now:** turning black holes and the theorems on singularities, small electronic systems, disorder and glasses, accelerators and detectors, medical physics, inflation, nuclear reactors.
 - **Strings and supersymmetry:** no measurement supports them so far. An inquiry could ask why they are studied nevertheless.
-- **What a page cannot give:** hours in a laboratory with an instrument that does not work, a research project, a supervisor who asks why. A reader of all this would know the ideas of the degree and would not have the degree.
+- **What a page cannot give:** a hand that learns to align a beam, the smell of a burnt resistor, a supervisor who asks why. Virtual labs give the planning and the doubt, not the hands. A reader of all this would know the ideas of the degree and would not have the degree.
 
 ## Where it meets the other maps
 
-- **Chemistry** has many-electron atoms and the periodic table, bonds, molecular spectra, mixtures, rates, colloids. Physics has the principles both use: states, hydrogen, exchange, approximation, the laws of heat, bands. This was agreed with that thread.
+- **Chemistry** uses the same kind of virtual lab, agreed on 26 December. It has many-electron atoms and the periodic table, bonds, molecular spectra, mixtures, rates, colloids. Physics has the principles both use: states, hydrogen, exchange, approximation, the laws of heat, bands. This was agreed with that thread.
 - **Philosophy** shares three questions: what a measurement is (`everyday-world`), where the direction of time comes from (`gas-forget`, `heat`), whether geometry is a fact or an agreement (`falling-geometry`).
 - **Mathematics:** `action` waits for `best-function`, which is still an outline. This course will write it if it is free then.
 

@@ -1,17 +1,4 @@
-import Mathlib
-
-namespace Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve1.Logistic
-
-open scoped RealInnerProductSpace
-open Metric Set
-
-variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-noncomputable def L (z : ι → E) (b : E) : ℝ := -∑ i, Real.log (1 + Real.exp (-⟪z i,b⟫))
-
-def Separates (z : ι → E) (b : E) : Prop :=
-  (∀ i, 0 ≤ ⟪z i,b⟫) ∧ ∃ i, 0 < ⟪z i,b⟫
-end Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve1.Logistic
+import Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve1.Logistic
 
 namespace Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve1.Fifth
 open Real Logistic
@@ -59,8 +46,38 @@ lemma separated (x : ℝ) (y : Bool) :
       nlinarith
   · rintro (⟨rfl,h⟩|⟨rfl,h⟩)
     · refine ⟨!₂[-2,1],fun i => ?_,0,?_⟩
-      · fin_cases i <;> norm_num [sample,PiLp.inner_apply,Fin.sum_univ_two] <;> linarith
+      · fin_cases i <;> norm_num [sample,PiLp.inner_apply,Fin.sum_univ_two]; linarith
       · norm_num [sample,PiLp.inner_apply,Fin.sum_univ_two]
     · refine ⟨!₂[-3,1],fun i => ?_,0,?_⟩
-      · fin_cases i <;> norm_num [sample,PiLp.inner_apply,Fin.sum_univ_two] <;> linarith
+      · fin_cases i <;> norm_num [sample,PiLp.inner_apply,Fin.sum_univ_two]; linarith
       · norm_num [sample,PiLp.inner_apply,Fin.sum_univ_two]
+
+def best (x : ℝ) (y : Bool) : Prop :=
+  ∃ a b, ∀ a' b', chance x y a' b' ≤ chance x y a b
+
+lemma equivalent (x : ℝ) (y : Bool) :
+    best x y ↔ ∃ v, ∀ w, L (sample x y) w ≤ L (sample x y) v := by
+  constructor
+  · rintro ⟨a,b,h⟩
+    refine ⟨!₂[a,b],fun w => ?_⟩
+    rw [← exp_le_exp,actual,actual]
+    exact h _ _
+  · rintro ⟨v,h⟩
+    refine ⟨v 0,v 1,fun a b => ?_⟩
+    have he := exp_le_exp.mpr (h !₂[a,b])
+    rw [actual,actual] at he
+    exact he
+
+lemma last_step (x : ℝ) (y : Bool) :
+    (¬ ∃ v, Separates (sample x y) v) ↔ (y = true ∧ x < 2) ∨ (y = false ∧ 3 < x) := by
+  rw [separated]
+  cases y <;> simp
+
+theorem certificate (x : ℝ) (y : Bool) :
+    best x y ↔ (y = true ∧ x < 2) ∨ (y = false ∧ 3 < x) :=
+  (equivalent x y).trans ((criterion _).trans (last_step x y))
+
+theorem border : ¬ best 3 false := by simp [certificate]
+
+end
+end Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve1.Fifth

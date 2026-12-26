@@ -23,16 +23,16 @@ lemma eqn (b : ℝ) : score b = 2 ↔ poly (exp (b/2)) = 0 := by
   field_simp
   constructor <;> intro h <;> linarith
 
-lemma root : ∃ r : ℝ, 1.57 ≤ r ∧ r ≤ 1.575 ∧ poly r = 0 := by
-  obtain ⟨r,hr,he⟩ := intermediate_value_Icc (show (1.57:ℝ) ≤ 1.575 by norm_num)
+lemma root : ∃ r : ℝ, 1.574 ≤ r ∧ r ≤ 1.575 ∧ poly r = 0 := by
+  obtain ⟨r,hr,he⟩ := intermediate_value_Icc (show (1.574:ℝ) ≤ 1.575 by norm_num)
     (show Continuous poly by unfold poly; fun_prop).continuousOn
-    (show (0:ℝ) ∈ Icc (poly 1.57) (poly 1.575) by norm_num [poly])
+    (show (0:ℝ) ∈ Icc (poly 1.574) (poly 1.575) by norm_num [poly])
   exact ⟨r,hr.1,hr.2,he⟩
 
-lemma only {r y : ℝ} (hr : 1.57 ≤ r) (hy : 0 < y)
+lemma only {r y : ℝ} (hr : 1.574 ≤ r) (hy : 0 < y)
     (er : poly r = 0) (ey : poly y = 0) : y = r := by
   have p : 0 < y^3+y^2*r+y*r^2+r^3-2 := by
-    have h : 1.57^3 ≤ r^3 := pow_le_pow_left₀ (by norm_num) hr _
+    have h : 1.574^3 ≤ r^3 := pow_le_pow_left₀ (by norm_num) hr _
     have h' : 0 < r := by linarith
     linarith [show 0 < y^3+y^2*r+y*r^2 by positivity]
   have e : (y-r)*(y^3+y^2*r+y*r^2+r^3-2) = 0 := by
@@ -40,7 +40,7 @@ lemma only {r y : ℝ} (hr : 1.57 ≤ r) (hy : 0 < y)
     linear_combination ey - er
   exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right p.ne')
 
-lemma bounds : exp (0.90/2) < 1.57 ∧ 1.575 < exp (0.91/2) := by
+lemma bounds : exp (0.90/2) < 1.574 ∧ 1.575 < exp (0.91/2) := by
   have a := (abs_le.mp (Real.exp_bound (x := 0.90/2) (by norm_num) (n := 6) (by decide))).2
   have b := (abs_le.mp (Real.exp_bound (x := 0.91/2) (by norm_num) (n := 6) (by decide))).1
   norm_num [Finset.sum_range_succ,Nat.factorial] at a b
@@ -87,14 +87,38 @@ lemma optimum {r y : ℝ} (hr : 0 < r) (hy : 0 < y) (er : poly r = 0) :
   unfold poly at er
   linear_combination p + y^2*(r-y)*er
 
+lemma chances (b : ℝ) (lo : 1.574 ≤ exp (b/2)) (hi : exp (b/2) ≤ 1.575) :
+    let a := -5*b/2
+    |prob (a+b) - 0.20| < 0.005 ∧ |prob (a+2*b) - 0.39| < 0.005 ∧
+    |prob (a+3*b) - 0.61| < 0.005 ∧ |prob (a+4*b) - 0.80| < 0.005 := by
+  intro a
+  have hc : |prob (a+b) - 0.20| < 0.005 := by
+    rw [prob,show -(a+b) = (3:ℕ)*(b/2) by unfold a;push_cast;ring,exp_natCast_mul,abs_lt]
+    have l := pow_le_pow_left₀ (by norm_num) lo 3
+    have h := pow_le_pow_left₀ (exp_pos _).le hi 3
+    constructor <;> field_simp <;> linarith
+  have hd : |prob (a+2*b) - 0.39| < 0.005 := by
+    rw [prob,show -(a+2*b) = b/2 by unfold a;ring,abs_lt]
+    constructor <;> field_simp <;> linarith
+  refine ⟨hc,hd,?_,?_⟩
+  · rw [show a+3*b = -(a+2*b) by unfold a;ring,← flip,abs_lt]
+    rw [abs_lt] at hd
+    constructor <;> linarith
+  · rw [show a+4*b = -(a+b) by unfold a;ring,← flip,abs_lt]
+    rw [abs_lt] at hc
+    constructor <;> linarith
+
 theorem certificate :
     ∃ b : ℝ, score b = 2 ∧ (∀ t, score t = 2 → t = b) ∧ 0.90 < b ∧ b < 0.91 ∧
-      ∀ a t, likelihood a t ≤ likelihood (-5*b/2) b := by
+      (∀ a t, likelihood a t ≤ likelihood (-5*b/2) b) ∧
+      (let a := -5*b/2
+       |prob (a+b) - 0.20| < 0.005 ∧ |prob (a+2*b) - 0.39| < 0.005 ∧
+       |prob (a+3*b) - 0.61| < 0.005 ∧ |prob (a+4*b) - 0.80| < 0.005) := by
   obtain ⟨r,lo,hi,er⟩ := root
   have hr : 0 < r := by linarith
   let b := 2*log r
   have e : exp (b/2) = r := by rw [show b/2=log r by unfold b;ring,exp_log hr]
-  refine ⟨b,(eqn b).mpr (by rw [e,er]),?_,?_,?_,?_⟩
+  refine ⟨b,(eqn b).mpr (by rw [e,er]),?_,?_,?_,?_,chances b (by rw [e];exact lo) (by rw [e];exact hi)⟩
   · intro t ht
     have eq := only lo (exp_pos _) er ((eqn t).mp ht)
     linarith [Real.exp_injective (eq.trans e.symm)]

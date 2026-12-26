@@ -102,11 +102,11 @@ annotations:
     [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
     [[grp.sylow.conjugacy]].'
   packaging:
-  - 'Two strong inductions on $|G|$, with two sub-cases in part (b). The ideas of the two parts differ:
-    part (a) reduces to the abelian case through an abelian characteristic subgroup of $N$, and never
-    uses Sylow''s theorems; part (b) never uses the abelian case and works with a Sylow subgroup of a
-    minimal normal subgroup of $G/N$ instead. Part (b) uses nothing beyond Sylow''s conjugacy theorem
-    and the fact that a minimal normal subgroup of a solvable group has prime power order.'
+  - 'Two strong inductions on $|G|$, with two sub-cases in part (b). The ideas of the two parts differ: part (a)
+    reduces to the abelian case through an abelian characteristic subgroup of $N$, and never uses Sylow''s theorems;
+    part (b) never uses the abelian case and works with a Sylow subgroup of a minimal normal subgroup of $G/N$ instead.
+    Part (b) uses nothing beyond Sylow''s conjugacy theorem and the fact that a minimal normal subgroup of a solvable
+    group has prime power order.'
 requires:
 - atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
   capability: apply
@@ -144,3 +144,9 @@ requires:
 - atom: grp.homs.third-isomorphism
   capability: apply
   reason: Identify the quotient by the normal Hall subgroup in the second smaller quotient as solvable.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSchurZassenhaus1/Conjugacy.lean
+  declaration: Arche.Lessons.Astra.SolvableSchurZassenhaus1.Conjugacy.certificate
+  scope: Either solvability hypothesis suffices for conjugacy by an element of N. Uses the last derived term and
+    abelian conjugacy, or a minimal normal quotient layer, Sylow conjugacy and induction in a normalizer or quotient.
+    No odd order theorem.

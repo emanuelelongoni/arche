@@ -47,8 +47,8 @@ annotations:
   uses_note:
   - '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
   packaging:
-  - 'Direct, twice: normal forms, and a model in which they have different values. No count is possible,
-    so statement 2 of the recognition theorem is used, not statement 1.'
+  - 'Direct, twice: normal forms, and a model in which they have different values. No count is possible, so statement
+    2 of the recognition theorem is used, not statement 1.'
 requires:
 - atom: grp.free.normal-form-set
   capability: apply
@@ -61,5 +61,9 @@ requires:
   reason: Verify through the two composition rules and their inverses that the maps form a subgroup.
 - atom: grp.free.presentation-recognition
   capability: apply
-  reason: Identify the group by testing distinct normal forms on the explicit translation and reflection
-    model.
+  reason: Identify the group by testing distinct normal forms on the explicit translation and reflection model.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentationsOfStandardGroups1/Infinite.lean
+  declaration: Arche.Lessons.Astra.FreePresentationsOfStandardGroups1.Infinite.certificate
+  scope: Both presentations and orders on the integer isometries, with alternating words distinguished recursively
+    by their values at zero and one and bijective integer and bit forms

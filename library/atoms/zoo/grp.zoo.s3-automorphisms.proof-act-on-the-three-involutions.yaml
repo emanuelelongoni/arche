@@ -20,21 +20,17 @@ source:
   last: 342
 cited_uses:
 - atom: grp.homs.inner-automorphisms
-  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
-    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
-    relabelling rule).'
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]] (trivial
+    centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
 - atom: grp.permutations.conjugacy-is-cycle-type
-  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
-    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
-    relabelling rule).'
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]] (trivial
+    centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
 - atom: grp.zoo.s3-classes-and-centre
-  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
-    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
-    relabelling rule).'
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]] (trivial
+    centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
 - atom: grp.zoo.s3-subgroup-lattice
-  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
-    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
-    relabelling rule).'
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]] (trivial
+    centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
 proves: grp.zoo.s3-automorphisms
 scope_review: reconciled
 references:
@@ -44,9 +40,8 @@ references:
 - grp.zoo.s3-subgroup-lattice
 annotations:
   uses_note:
-  - '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
-    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
-    relabelling rule).'
+  - '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]] (trivial
+    centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
   packaging:
   - 'Direct: an injective homomorphism shown surjective on a subgroup.'
 requires:
@@ -76,8 +71,12 @@ steps:
   - permute
   technique: tech.conjugate-by-relabelling
 - id: inner
-  output: Φ is an isomorphism and every automorphism is inner. Since the centre is trivial, g ↦ c_g is
-    an isomorphism from S₃ to Aut(S₃).
+  output: Φ is an isomorphism and every automorphism is inner. Since the centre is trivial, g ↦ c_g is an isomorphism
+    from S₃ to Aut(S₃).
   after:
   - injective
   - relabel
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSymmetricGroupS31/Automorphisms.lean
+  declaration: Arche.Lessons.Astra.ZooSymmetricGroupS31.Automorphisms.by_involutions
+  scope: Faithful action on involutions, surjectivity by relabelling, conjugation isomorphism and six automorphisms.

@@ -41,11 +41,15 @@ annotations:
 requires:
 - atom: grp.free.von-dyck
   capability: apply
-  reason: Check that the chosen images of the two generators satisfy the three relators for each permutation
-    of the exponents.
+  reason: Check that the chosen images of the two generators satisfy the three relators for each permutation of
+    the exponents.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Verify the composites are identities by testing their effects on the generators.
 - atom: grp.permutations.two-standard-generators-for-sn
   capability: apply
   reason: Use that a cyclic shift and an adjacent exchange generate all permutations of three places.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePresentationsOfStandardGroups1/Triangle.lean
+  declaration: Arche.Lessons.Astra.FreePresentationsOfStandardGroups1.Triangle.certificate
+  scope: Explicit rotation and swap with inverse maps and isomorphism for every permutation

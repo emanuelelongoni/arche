@@ -21,11 +21,11 @@ source:
   last: 318
 cited_uses:
 - atom: grp.abelian.primary-decomposition
-  citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for
-    the primes of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
+  citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for the primes
+    of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for
-    the primes of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
+  citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for the primes
+    of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
 proves: grp.abelian.primary-decomposition-unique
 scope_review: reconciled
 references:
@@ -35,8 +35,8 @@ references:
 - grp.cosets.lagrange
 annotations:
   uses_note:
-  - '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for the primes
-    of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
+  - '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for the primes of a
+    finite group, [[grp.abelian.primary-decomposition]] (part 2).'
   packaging:
   - Direct, elementwise.
 requires:
@@ -51,5 +51,9 @@ requires:
   reason: A finite group has trivial primary component at every prime outside its order.
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: A primary factor of order a power of another prime is trivial if it is killed by the chosen
-    prime power.
+  reason: A primary factor of order a power of another prime is trivial if it is killed by the chosen prime power.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianPrimaryDecomposition1/Unique.lean
+  declaration: Arche.Lessons.Astra.AbelianPrimaryDecomposition1.Unique.powerCertificate
+  scope: Uniqueness for both finite products and arbitrary torsion direct sums by raising the components to a common
+    power. The closing paragraph of the statement, on the case where every primary component is cyclic, is not included.

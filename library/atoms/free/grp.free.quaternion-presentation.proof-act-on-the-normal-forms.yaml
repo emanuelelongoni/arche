@@ -43,19 +43,22 @@ annotations:
 requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: Check that the two maps on the eight symbols are permutations satisfying the standard generators
-    and relations.
+  reason: Check that the two maps on the eight symbols are permutations satisfying the standard generators and relations.
 - atom: grp.free.von-dyck
   capability: apply
   reason: Extend the assignments of a,b to the normal-form permutations.
 - atom: grp.free.presentation-recognition
   capability: apply
-  reason: Use the eight distinct evaluations at the identity form and the upper bound to identify the
-    resulting group.
+  reason: Use the eight distinct evaluations at the identity form and the upper bound to identify the resulting
+    group.
 - atom: grp.free.eg-q8-from-a-template
   capability: apply
-  reason: Use the forced multiplication of the eight forms to identify the group with the chosen quaternion
-    model.
+  reason: Use the forced multiplication of the eight forms to identify the group with the chosen quaternion model.
 - atom: grp.zoo.q8
   capability: apply
   reason: Identify the standard quaternion generators in the comparison.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeVonDyck1/QuaternionAction.lean
+  declaration: Arche.Lessons.Astra.FreeVonDyck1.QuaternionAction.action
+  scope: Permutation action separates all eight forms independently of matrices. Identifies the generated permutation
+    group and then the standard matrix group preserving both generators, as in the referenced statement.

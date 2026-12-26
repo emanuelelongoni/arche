@@ -53,3 +53,10 @@ def test_an_atom_that_names_a_missing_module_keeps_it_so_that_the_build_fails(tm
     root = library(example(tmp_path), **{
         "library/atoms/x/x.d.yaml": "lean:\n  path: lean/Arche/Lessons/D.lean\n  declaration: Arche.d\n"})
     assert check.lean_scope({"library/atoms/x/x.d.yaml"}, root)[0] == ["Arche.Lessons.D"]
+
+
+def test_a_changed_module_may_not_leave_a_gap(tmp_path):
+    root = library(tmp_path, **{"lean/Arche/A.lean": "theorem a : 1 = 2 := by sorry\n",
+                                "lean/Arche/B.lean": "-- no sorry here\ntheorem b : 1 = 1 := rfl\n"})
+    assert check.gaps({"lean/Arche/A.lean", "lean/Arche/B.lean", "lean/Arche/Gone.lean"}, root) == [
+        "lean/Arche/A.lean: sorry"]

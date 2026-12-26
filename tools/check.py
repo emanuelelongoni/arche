@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from affected_tests import changed_paths  # noqa: E402
+from lean_accept import forbidden_words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "emanuelelongoni/arche"
@@ -87,6 +88,14 @@ def lean_scope(changed, root=ROOT):
     return sorted(build), sorted(set().union(*(named[name] for name in build))) if build else [], broken
 
 
+def gaps(changed, root=ROOT):
+    """Lean only warns of `sorry`, so that a build passes with it."""
+    return [f"{path}: {word}" for path in sorted(changed)
+            if path.startswith("lean/Arche") and path.endswith(".lean") and (root / path).exists()
+            for word in forbidden_words((root / path).read_text(encoding="utf-8"))
+            if word in ("sorry", "admit", "native_decide", "axiom")]
+
+
 # ---- running ----
 
 def run(command, cwd=ROOT, **options):
@@ -140,6 +149,7 @@ def lean(report, fork, full):
     full = full or bool(changed & PINS)
     modules, declarations, broken = lean_scope(changed)
     report.add("Lean imports", (not broken, "\n".join(broken), 0))
+    report.add("no gap in a changed Lean proof", (not (found := gaps(changed)), "\n".join(found), 0))
     if not full and not modules:
         print("     no Lean module is concerned")
         return

@@ -1,0 +1,58 @@
+id: x.logic.procedures.missed-program.solution
+kind: solution
+cluster: logic-procedures
+status: draft
+title: Ask the list about a program that depends on the list
+gist: The missed program waits until the list has approved it, and does harm only then.
+body: |-
+  *The answer*
+
+  Let $h(e)$ be a program that waits until the list approves $h(e)$, and gives the value $0$ then.
+
+  *The argument*
+
+  *Step 1.* There is a function $h$ as in (a). By [[logic.diagonal.universal]] there are total computable functions $r$ and $q$ such that for all $x,y,e$
+
+  - $\varphi_{r(x)}(y)=0$ if $\varphi_x(x)$ is defined, and $\varphi_{r(x)}(y)$ is not defined otherwise;
+  - $\varphi_{q(e)}(x)=\varphi_e(r(x))$, defined exactly if $r(x)\in D_e$.
+
+  Let $h(e)=r(q(e))$, and write $m=q(e)$. Let $D_e$ contain only safe numbers. Suppose that $\varphi_m(m)$ is defined. Then $r(m)\in D_e$, so $r(m)$ is safe. But $\varphi_{r(m)}$ is the constant function $0$, so $r(m)$ is not safe, a contradiction. So $\varphi_m(m)$ is not defined. This says two things. First, $r(m)\notin D_e$. Second, $\varphi_{r(m)}$ is defined nowhere, so $r(m)$ is safe. And $h(e)=r(m)$.
+
+  *Step 2.* One gets a sequence as in (b). By [[logic.diagonal.universal]] there is a total computable $u$ such that $D_{u(e,n)}=D_e\cup\{n\}$, since a program can first test whether its input is $n$ and otherwise do what the program $e$ does. Let $e_0=e$, and for $k\ge0$ let $h_{k+1}=h(e_k)$ and $e_{k+1}=u(e_k,h_{k+1})$. By induction $D_{e_k}=D_e\cup\{h_1,\ldots,h_k\}$ contains only safe numbers. So $h_{k+1}$ is safe and lies neither in $D_e$ nor among $h_1,\ldots,h_k$. $\blacksquare$
+
+  *Remarks*
+
+  This proves once more that every listable set of safe numbers misses infinitely many safe numbers [[logic.procedures.scanner]]. The proof there shows that they exist, and this one names some of them.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.procedures.missed-program
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Numbers are built into programs by total computable functions.
+- atom: logic.procedures.together
+  capability: compare
+  reason: The union of a listable set with one more element is listable, and here a number for it is computed.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a function $h$ as in (a).
+  title: A program that waits for its own approval
+- id: s2
+  output: One gets a sequence as in (b).
+  title: One after the other
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/MissedProgram.lean
+  declaration: Arche.Lessons.Next.N13Procedures.MissedProgram.missed_program
+  scope: 'Part (a) with the total computable function h(e)=r(q(e)) of the prose. Part (b) for the whole infinite
+    sequence: the numbers e_k are given by the recursion of the prose, h_{k+1}=h(e_k) is one computable function
+    of (e,k), and all its values are safe, different and outside D_e. Also that the sets D_e are the listable sets,
+    and the remark that a listable set of safe numbers misses infinitely many safe numbers, obtained from this sequence.'

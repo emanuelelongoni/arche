@@ -1,0 +1,56 @@
+id: logic.procedures.seen-in-part.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: One program adds values late, the other stops adding
+gist: If one of the two parts failed, a program could translate the question whether a computation never stops into
+  the question about the property.
+body: |-
+  *The argument*
+
+  Let $K$ be the set of all $x$ for which $\varphi_x(x)$ is defined, and let $T$ be the function of [[logic.diagonal.universal]]. The set $\mathbb N\setminus K$ is not listable by [[logic.diagonal.halting-listable]]. So it is not reducible to $S$, by [[logic.procedures.reduction]].
+
+  *Step 1.* Part (a) holds. Suppose that $e'\notin S$. For given $x$ and $y$ start two computations and let them run side by side. The first is that of $\varphi_e(y)$. The second is that of $\varphi_x(x)$, and when it has stopped, that of $\varphi_{e'}(y)$. The value of the one that ends first is the value of $\varphi_{s(x)}(y)$. If both end, their values are the same. By [[logic.diagonal.universal]] there is a total computable $s$ with this property. If $x\notin K$, only the first computation can end, and $\varphi_{s(x)}=\varphi_e$. So $s(x)\in S$. If $x\in K$, then $\varphi_{s(x)}=\varphi_{e'}$, because $\varphi_{e'}$ has all values of $\varphi_e$. So $s(x)\notin S$. Hence $\mathbb N\setminus K$ is reducible to $S$, a contradiction.
+
+  *Step 2.* Part (b) holds. Suppose that there is no such $e'$ in $S$. Let $\varphi_{q(x)}(y)=\varphi_e(y)$ if $T(x,x,y)=0$, and let it not be defined otherwise, with a total computable $q$. If $x\notin K$, then $\varphi_{q(x)}=\varphi_e$ and $q(x)\in S$. If $x\in K$, then $T(x,x,y)>0$ for all large $y$. So $\varphi_{q(x)}$ is defined at only finitely many places and has there the values of $\varphi_e$. By our assumption $q(x)\notin S$. Again $\mathbb N\setminus K$ is reducible to $S$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  Rice's theorem follows from part (a) [[logic.diagonal.rice]]. If $S$ is decidable, then $S$ and its complement are listable. One of the two contains the numbers of the function that is defined nowhere. Every function has all values of this one, so that set is $\mathbb N$.
+
+  The theorem gives two conditions that a listable set of this kind must satisfy. It does not say that they are sufficient.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.seen-in-part
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: It gives the clock T and builds a number into a program.
+- atom: logic.procedures.reduction
+  capability: apply
+  reason: A set that is reducible to a listable set is listable.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: The complement of K is not listable.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: More values do no harm
+- id: s2
+  output: Part (b) holds.
+  title: Finitely many values are enough
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/SeenInPart.lean
+  declaration: Arche.Lessons.Next.N13Procedures.SeenInPart.seen_in_part
+  scope: 'Parts (a) and (b), by the two translations of the prose from the complement of K: the program that runs
+    two computations side by side, and the program that follows the program e only as long as the clock of x on
+    x stays at 0. That two computations can be run side by side is taken from Mathlib (Partrec.merge). The first
+    remark, Rice''s theorem from part (a), is the further theorem rice_from_part_a of the same file; the remark
+    that the two conditions are not claimed to be sufficient is not formalised.'

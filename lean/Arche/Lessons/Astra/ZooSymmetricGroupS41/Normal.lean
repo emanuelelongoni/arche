@@ -32,14 +32,15 @@ lemma last : Nonempty (G ⧸ A 4 ≃* Multiplicative (ZMod 2)) := by
   have h : Nat.card (G ⧸ A 4) = 2 := by
     have he := (A 4).card_eq_card_quotient_mul_card_subgroup
     rw [card_A4, card_S4] at he
+    change 24 = Nat.card (G ⧸ A 4) * 12 at he
     omega
   exact ⟨mulEquivOfPrimeCardEq h (by simp)⟩
 
 lemma derived : commutator G = A 4 := by
   have sub : commutator G ≤ A 4 := Group.Abelianization.commutator_le_ker sign
-  have he : ⁅(swap 0 1 : G),swap 0 2⁆ = c[0,1,2] := by decide
+  have he : ⁅(swap 0 1 : G),(swap 0 2 : G)⁆ = c[0,1,2] := by decide
   have hm : (c[0,1,2] : G) ∈ commutator G :=
-    he ▸ Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
+    by rw [← he]; exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
   have hn : (c[0,1,2] : G) ∉ V := by decide +kernel
   rcases sumsS (commutator G) inferInstance with h|h|h|h
   · exact (hn ((show commutator G ≤ V by rw [h]; exact bot_le) hm)).elim

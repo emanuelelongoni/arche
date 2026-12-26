@@ -20,7 +20,10 @@ lemma eight (p : Pairing) : Nat.card (P p) = 8 := by
 lemma gen {A : Type*} [Group A] [Finite A] (H : Subgroup A) {n : ℕ}
     (hn : Nat.Prime n) (h : Nat.card H = n) :
     ∃ c : A, orderOf c = n ∧ H = Subgroup.zpowers c := by
-  have : Nontrivial H := (Nat.one_lt_card_iff_nontrivial H).mp (by rw [h];exact hn.one_lt)
+  have : Nontrivial H := by
+    by_contra! hsub
+    have e : Nat.card H = 1 := Nat.card_eq_one_iff_unique.mpr ⟨inferInstance,inferInstance⟩
+    exact hn.ne_one (h.symm.trans e)
   obtain ⟨x,hx⟩ := exists_ne (1 : H)
   have o := Subgroup.orderOf_dvd_natCard H x.property
   rw [h] at o

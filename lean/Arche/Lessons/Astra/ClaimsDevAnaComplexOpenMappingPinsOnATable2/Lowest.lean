@@ -10,18 +10,19 @@ theorem lowest :
     (∀ z : ℂ, exp z ≠ 0) ∧ (∀ z : ℂ, ∃ w : ℂ, ‖exp w‖ < ‖exp z‖) := by
   refine ⟨?_, fun _ h => FundamentalAlgebra.minimum h, differentiable_exp,
     ⟨1, ?_⟩, exp_ne_zero, ?_⟩
-  · rintro f hf ⟨w, hw⟩ a h ha
+  · rintro f hf ⟨w, hw⟩ a h
+    by_contra ha
     have pos := norm_pos_iff.mpr ha
     have hn : ∀ z, f z ≠ 0 := fun z => norm_pos_iff.mp (pos.trans_le (h z))
     apply hw
     apply inv_injective
     apply Liouville.coefficients (hf.inv hn) (M := ‖f a‖⁻¹)
     intro z
-    rw [norm_inv]
+    rw [Pi.inv_apply,norm_inv]
     simpa only [one_div] using one_div_le_one_div_of_le pos (h z)
   · intro e
     have := congrArg norm e
-    simp [norm_exp,Real.exp_inj] at this
+    simp [norm_exp] at this
   · intro z
     refine ⟨z-1, ?_⟩
     simp [norm_exp]

@@ -188,8 +188,12 @@ def test_a_review_is_recorded_and_kinds_take_turns(desk, github, tmp_path, capsy
 
 def test_open_claims_of_a_pull_request_come_first(desk, github, tmp_path, monkeypatch, capsys):
     page = "library/pages/grp.x.mathematics.yaml"
-    git(desk, "checkout", "-q", "-b", "claude/page")
     (desk / page).parent.mkdir()
+    (desk / page).with_name("grp.w.mathematics.yaml").write_text("- id: old\n  lean:\n    status: open\n")
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "an open claim that the pull request only inherits")
+    git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")
+    git(desk, "checkout", "-q", "-b", "claude/page")
     (desk / page).write_text("- id: one\n  lean:\n    status: open\n- id: two\n  lean:\n    status: certified\n")
     git(desk, "add", "-A")
     git(desk, "commit", "-qm", "page")

@@ -25,6 +25,7 @@ theorem inverseModuloTwo :
   refine ⟨?_, ?_, inv, ⟨_, inv⟩, sq, by linear_combination coordinates.1⟩
   · rw [mul_one, ← map_one reduce, ne_eq, modTwo]
     rintro ⟨q, h⟩
+    change θ - (⟨1, 0⟩ : R) = 2 * q at h
     have hi := congrArg QuadraticAlgebra.im h
     norm_num [θ, two_mul] at hi
     omega

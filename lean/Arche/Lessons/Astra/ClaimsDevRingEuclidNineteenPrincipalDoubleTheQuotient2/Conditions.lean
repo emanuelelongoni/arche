@@ -9,7 +9,7 @@ open Polynomial UniqueFactorizationMonoid
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- A size may be extended arbitrarily to zero. Only nonzero sizes are compared. -/
+/-- A size may be extended arbitrarily to zero. Only sizes of nonzero elements are needed. -/
 theorem combination (s : R → ℕ)
     (h : ∀ a b : R, a ≠ 0 → ¬ a ∣ b →
       ∃ x y : R, a * x + b * y ≠ 0 ∧ s (a * x + b * y) < s a) :
@@ -23,7 +23,7 @@ theorem combination (s : R → ℕ)
   obtain ⟨b, hb, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot zero
   have hex : ∃ n, P n := ⟨s b, b, hb, hb0, rfl⟩
   obtain ⟨a, ha, ha0, he⟩ := Nat.find_spec hex
-  refine ⟨a, le_antisymm ?_ (Ideal.span_singleton_le_iff_mem.mpr ha)⟩
+  refine ⟨a, le_antisymm ?_ (by rw [Ideal.span_singleton_le_iff_mem]; exact ha)⟩
   intro c hc
   apply Ideal.mem_span_singleton.mpr
   by_contra hn

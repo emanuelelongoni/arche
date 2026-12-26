@@ -40,7 +40,7 @@ lemma forced (a b n u v : ℤ) (pos : 0 < n) (ha : n ∣ a) (hb : n ∣ b)
   refine ⟨pos, ⟨⟨ha.modEq_zero_int,hb.modEq_zero_int⟩,?_⟩,fun _ _ => Int.modEq_iff_dvd⟩
   intro c hc
   have hn : c n 0 := by
-    simpa only [zsmul_eq_mul,mul_zero,add_zero,e] using c.add (c.zsmul u hc.1) (c.zsmul v hc.2)
+    simpa only [zsmul_eq_mul,Int.cast_id,mul_zero,add_zero,e] using c.add (c.zsmul u hc.1) (c.zsmul v hc.2)
   intro x y h
   obtain ⟨k,rfl⟩ := Int.modEq_iff_add_fac.mp h
   have hk : c 0 (n*k) := by simpa [zsmul_eq_mul,mul_comm] using c.symm (c.zsmul k hn)

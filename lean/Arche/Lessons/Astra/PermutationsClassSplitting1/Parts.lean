@@ -55,7 +55,11 @@ def pad (m : Types n) : Nat.Partition n where
     simp [fill, Nat.add_sub_of_le m.property.1]
 
 def trim (p : Nat.Partition n) : Types n :=
-  ⟨p.parts.filter (fun a => 2 ≤ a), (Multiset.sum_le_sum_of_le (Multiset.filter_le _ _)).trans_eq p.parts_sum,
+  ⟨p.parts.filter (fun a => 2 ≤ a), by
+     obtain ⟨t,ht⟩ := Multiset.le_iff_exists_add.mp (Multiset.filter_le (fun a => 2 ≤ a) p.parts)
+     have h := p.parts_sum
+     rw [ht,Multiset.sum_add] at h
+     omega,
    fun _ h => (Multiset.mem_filter.mp h).2⟩
 
 lemma left (m : Types n) : trim (pad m) = m := by

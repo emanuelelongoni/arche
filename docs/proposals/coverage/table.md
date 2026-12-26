@@ -65,7 +65,7 @@ How to read the columns is explained in [README.md](README.md).
 | Rings, ideals, quotients, fields of fractions | BSc | C-IB Groups, Rings and Modules; O-A3 | 88 | ring-actions, ideal-points, kill, first-rings, split-ring | – | 26 of 26 | written |  |
 | Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 26 of 33 | in part |  |
 | Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | modules-first, pid-modules | – | 0 of 12 | in part |  |
-| Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, noetherian, spectrum | integral, nullstellensatz | 4 of 26 | in part |  |
+| Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, noetherian, spectrum | integral, nullstellensatz | 7 of 26 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
 | Noncommutative rings, semisimple algebras | MSc | O-C2.5; P3 Topics in Non-commutative Algebra | 31 | – | semisimple, radical, weyl, ore, brauer | 0 of 11 | outline |  |
 | Exact sequences, resolutions, Ext and Tor | MSc | O-C2.2 | 35 | sequences, exact | extensions-modules, resolutions | 5 of 16 | in part |  |

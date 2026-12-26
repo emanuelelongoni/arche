@@ -14,10 +14,10 @@ Try this, with pencil and paper:
 
 $$0.1 - \frac{0.001}6 + \frac{0.00001}{120} = 0.09983341666\dots$$
 
-All ten digits are right! What have $6$ and $120$ to do with a circle?
+The first ten digits after the point are the same, if one stops there and does not round! What have $6$ and $120$ to do with a circle?
 
 :::write guess line
-For the angle $1$ the same three terms, $1 - \frac16 + \frac1{120}$, give $0.841666\dots$ Do you think that this is too large or too small? And how many digits are right? Can one know this without knowing the sine?
+For the angle $1$ the same three terms, $1 - \frac16 + \frac1{120}$, give $0.841666\dots$ Do you think that this is too large or too small? And how many digits after the point agree with the true value? Can one know this without knowing the sine?
 :::
 
 ## What one point knows
@@ -107,12 +107,12 @@ The first form is easy to remember: the error looks like the next term, but with
 :::pause
 Which digits of the sine of $1$ are sure? The sum $1 - \frac16 + \frac1{120}$ is the value at $x = 1$ of a Taylor polynomial of the sine with the centre $0$. Of which degree?
 +++
-It is $T_5(1)$. But the sixth derivative of the sine is $0$ at $0$, so it is also $T_6(1)$, and this is better. The seventh derivative is $-\cos$. So the error is $-\frac{\cos\xi}{5040}$ with $0 < \xi < 1$. Here $\cos\xi$ is positive and less than $1$. So the error is negative, and its size is less than $0.0002$. So the sine of $1$ lies between $0.84146$ and $0.84167$. Three digits after the point are sure, and the guess is too large.
+It is $T_5(1)$. But the sixth derivative of the sine is $0$ at $0$, so it is also $T_6(1)$, and this is better. The seventh derivative is $-\cos$. So the error is $-\frac{\cos\xi}{5040}$ with $0 < \xi < 1$. Here $\cos\xi$ is positive and less than $1$. So the error is negative, and its size is less than $0.0002$. So the sine of $1$ lies between $0.84146$ and $0.84167$. So its digits begin with $0.841$: three digits after the point are sure. And the guess is too large.
 :::
 
 This is how one gets a number *with a guarantee*. A calculator needs more: it first [folds a large angle back][^fold] into a small one.
 
-[^fold]: The sine repeats after $2\pi$, and a mirror brings every angle to one between $0$ and $\frac\pi4$, if one also has the cosine. Many programs use polynomials that divide the error more evenly over the interval. Many pocket calculators use another method, with rotations by fixed angles.
+[^fold]: The sine repeats after $2\pi$. Mirrors then reduce the task to the sine or the cosine of an angle between $0$ and $\frac\pi4$, up to a sign that depends on the quadrant. Many programs use polynomials that divide the error more evenly over the interval. Many pocket calculators use another method, with rotations by fixed angles.
 
 :::recall guess
 Too large, by less than $\frac1{5040}$. The true value is $0.841470\dots$

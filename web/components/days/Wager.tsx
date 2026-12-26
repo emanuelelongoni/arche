@@ -32,7 +32,7 @@ export default function Wager({ post }: PostProps) {
     const from = performance.now();
     // Slowly at first, so that single payments can be followed.
     const step = (t: number) => {
-      const s = (t - from) / 1000;
+      const s = Math.max(0, t - from) / 1000;
       const k = Math.min(LAST, Math.floor(1.6 * s + 0.09 * s ** 3.4));
       setN(k);
       if (k < LAST) raf = requestAnimationFrame(step);
@@ -64,7 +64,7 @@ export default function Wager({ post }: PostProps) {
     <Stage
       post={post}
       art={
-        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={done ? "Two lines that settle at different heights. Your friend’s is one and a half times as high as yours." : "Two lines that go up and down with each payment, yours and your friend’s."}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={done ? "Two lines that settle at different heights. The height that your friend’s comes close to is one and a half times that of yours." : "Two lines that go up and down with each payment, yours and your friend’s."}>
           <g stroke="#9FBCCB" strokeWidth="1">
             {Array.from({ length: Math.ceil(H / ROW) }, (_, i) => (
               <path key={i} d={`M0 ${(i + 1) * ROW + 0.5}H${W}`} opacity={0.55} />

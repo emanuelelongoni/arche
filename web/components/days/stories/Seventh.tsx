@@ -5,7 +5,7 @@ export default function SeventhStory() {
     <Story
       of="seventh"
       title="Where the seven comes from"
-      lead="Three straight cuts through a triangle, one from each corner, leave a small one in the middle. Its size has puzzled a Nobel laureate at dinner. Whoever puts weights on the corners can read it off."
+      lead="Go round a triangle, marking each side a third of the way along, and join the marks to the opposite corners. How large is the triangle left in the middle? It has puzzled a Nobel laureate at dinner. Whoever puts weights on the corners can read it off."
       sources={
         <p>
           Feynman’s dinner, and four proofs: <Source href="https://en.wikipedia.org/wiki/One-seventh_area_triangle">the one-seventh area triangle</Source>. Where it was printed first: <Source href="https://en.wikipedia.org/wiki/Routh%27s_theorem">Routh’s theorem</Source>. The king and the engineer: <Source href="https://en.wikipedia.org/wiki/Ceva%27s_theorem">Ceva’s theorem</Source>. The letter: <Source href="https://en.wikipedia.org/wiki/The_Method_of_Mechanical_Theorems">Archimedes’ <i>Method</i></Source> and <Source href="https://en.wikipedia.org/wiki/Archimedes_Palimpsest">its parchment</Source>. Points as mixtures: <Source href="https://en.wikipedia.org/wiki/Barycentric_coordinate_system">Möbius, 1827</Source>. The coloured Euclid: <Source href="https://en.wikipedia.org/wiki/Oliver_Byrne_(mathematician)">Oliver Byrne</Source>.

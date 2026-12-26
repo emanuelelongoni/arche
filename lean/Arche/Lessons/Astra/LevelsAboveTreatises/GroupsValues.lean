@@ -8,7 +8,7 @@ noncomputable section
 theorem divides {R S : Type*} (n : ℕ) (f : (Fin n → R) → S) :
     Nat.card (Set.range (fun g : Perm (Fin n) => fun x : Fin n → R => f (x ∘ g))) ∣
       Nat.factorial n := by
-  letI : MulAction (Perm (Fin n)) ((Fin n → R) → S) :=
+  let : MulAction (Perm (Fin n)) ((Fin n → R) → S) :=
     { smul := fun g F x => F (x ∘ g)
       one_smul := fun _ => rfl
       mul_smul := fun _ _ _ => rfl }
@@ -24,7 +24,7 @@ def value (i : Fin 3) (x : Fin 4 → ℚ) := beta x i
 theorem distinct : Function.Injective value := by
   intro i j h
   exact beta_injective (α := fun k : Fin 4 => (k.val : ℚ))
-    (fun a b e => Fin.ext (by exact_mod_cast e)) (congrFun h _)
+    (fun a b e => Fin.ext (by dsimp at e; exact_mod_cast e)) (congrFun h _)
 
 theorem moves (g : G) (i : Fin 3) :
     (fun x => value i (x ∘ g)) = value (toThree g i) := by
@@ -53,7 +53,7 @@ theorem three :
     Nat.card (Set.range (fun g : G => fun x : Fin 4 → ℚ =>
       x (g 0) * x (g 1) + x (g 2) * x (g 3))) = 3 := by
   change Nat.card (Set.range (fun g : G => fun x => value 0 (x ∘ g))) = 3
-  simp_rw [moves]
+  rw [show (fun g : G => fun x => value 0 (x ∘ g)) = (fun g => value (toThree g 0)) from funext (fun g => moves g 0)]
   have e : Set.range (fun g : G => value (toThree g 0)) = Set.range value := by
     ext y
     constructor
@@ -61,7 +61,7 @@ theorem three :
       exact ⟨_, rfl⟩
     · rintro ⟨i, rfl⟩
       obtain ⟨g, hg⟩ := toThree_onto (swap 0 i)
-      exact ⟨g, by rw [hg, swap_apply_left]⟩
+      exact ⟨g, by dsimp; rw [hg, swap_apply_left]⟩
   rw [e, Nat.card_congr (Equiv.ofInjective value distinct).symm, Nat.card_fin]
 
 end

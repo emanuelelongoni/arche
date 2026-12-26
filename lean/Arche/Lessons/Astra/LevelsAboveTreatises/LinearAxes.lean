@@ -66,5 +66,18 @@ theorem not_diagonal (P : Matrix (Fin 2) (Fin 2) ℝ) (hp : P.det ≠ 0) (d : Fi
     fin_cases j <;> simp_all [mul_comm]
   exact hp (by simp [det_fin_two, bot])
 
+/-- The coefficient comparison also works for repeated roots. -/
+theorem similar (A B P : Table) (hp : P.det ≠ 0) (h : P*A = B*P) :
+    A.trace = B.trace ∧ minors A = minors B ∧ A.det = B.det := by
+  have eq (t : ℝ) :
+      -t^3 + A.trace*t^2 - minors A*t + A.det =
+      -t^3 + B.trace*t^2 - minors B*t + B.det := by
+    rw [← cubic, ← cubic]
+    apply mul_left_cancel₀ hp
+    rw [← det_mul, mul_sub, h, Matrix.mul_smul, mul_one,
+      show B*P - t • P = (B-t • (1:Table))*P by rw [sub_mul, smul_mul_assoc, one_mul],
+      det_mul, mul_comm]
+  exact ⟨by linarith [eq 0, eq 1, eq (-1)], by linarith [eq 0, eq 1, eq (-1)], by linarith [eq 0]⟩
+
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.LinearAxes

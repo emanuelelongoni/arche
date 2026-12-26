@@ -22,7 +22,8 @@ theorem powers (p : Vec) (hp : p 0+p 1+p 2 = 1) (n : ℕ) :
   | zero =>
     simp only [pow_zero, vecMul_one, mul_one]
     ext i
-    fin_cases i <;> simp [fixed,s,t] <;> linarith
+    fin_cases i <;> simp [fixed,s,t]
+    linarith
   | succ n ih =>
     rw [pow_succ, ← vecMul_vecMul, ih]
     simp only [add_vecMul, smul_vecMul, rows.2.1, rows.2.2.1, rows.2.2.2,

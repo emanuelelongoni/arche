@@ -31,7 +31,6 @@ theorem line (f : E → ℝ) (F : ℝ) (h : Flow G s t f F) (p : V → ℝ) :
   let q := fun v => p v - p t
   have eq : drop G p = drop G q := by ext i; simp [drop,q]
   rw [eq,collect,sum_eq_single_of_mem s (mem_univ _),h.1]
-  · rfl
   · intro v _ hv
     by_cases ht : v = t
     · simp [ht,q]
@@ -57,6 +56,103 @@ theorem squeeze (p : V → ℝ) (f : E → ℝ) (hs : p s = 1) (ht : p t = 0)
   have hq : 0 ≤ Q G f := sum_nonneg fun i _ => div_nonneg (sq_nonneg _) (G.pos i).le
   have hp : 0 < Q G f := lt_of_le_of_ne hq (by intro h; rw [← h,zero_mul] at aux; norm_num at aux)
   exact ⟨hp,(div_le_iff₀ hp).mpr (by rw [mul_comm]; exact aux)⟩
+
+/-- Edge-connected means a predicate invariant across each edge is
+constant. In particular this applies to indicators of maximum sets. -/
+def Connected : Prop := ∀ U : V → Prop, (∀ i, U (G.l i) ↔ U (G.r i)) →
+  ∀ x y, U x → U y
+
+def Harmonic (p : V → ℝ) :=
+  p s = 1 ∧ p t = 0 ∧ ∀ v, v ≠ s → v ≠ t → flux G (current G p) v = 0
+
+def system : (V → ℝ) →ₗ[ℝ] (V → ℝ) where
+  toFun p v := if v = s ∨ v = t then p v else flux G (current G p) v
+  map_add' p q := by
+    ext v
+    simp only [Pi.add_apply]
+    split
+    · rfl
+    unfold flux
+    rw [← sum_add_distrib]
+    apply sum_congr rfl
+    intro i _
+    simp only [current,drop,Pi.add_apply]
+    split_ifs <;> ring
+  map_smul' a p := by
+    ext v
+    simp only [RingHom.id_apply,Pi.smul_apply,smul_eq_mul]
+    split
+    · rfl
+    unfold flux
+    rw [mul_sum]
+    apply sum_congr rfl
+    intro i _
+    simp only [current,drop,Pi.smul_apply,smul_eq_mul]
+    split_ifs <;> ring
+
+/-- A positive maximum with grounded terminals propagates along every
+wire, so it reaches a terminal, a contradiction. -/
+lemma maximum (conn : Connected G) (p : V → ℝ) (hp : system G s t p = 0) :
+    ∀ x, p x ≤ 0 := by
+  obtain ⟨m,_,hm⟩ := univ.exists_max_image p ⟨s,mem_univ _⟩
+  have terminal (v : V) (hv : v = s ∨ v = t) : p v = 0 := by
+    simpa only [system,LinearMap.coe_mk,AddHom.coe_mk,ite_eq_left hv,Pi.zero_apply] using congrFun hp v
+  suffices h : p m ≤ 0 from fun x => (hm x (mem_univ _)).trans h
+  by_contra! h
+  have along (v : V) (hv : p v = p m) (i : E) (hi : G.l i = v ∨ G.r i = v) :
+      p (G.l i) = p (G.r i) := by
+    have mid : ¬ (v = s ∨ v = t) := fun he => h.ne ((terminal _ he).symm.trans hv)
+    have hz : flux G (current G p) v = 0 := by
+      simpa only [system,LinearMap.coe_mk,AddHom.coe_mk,ite_eq_right mid,Pi.zero_apply] using congrFun hp v
+    have high (x : V) : p x ≤ p v := (hm x (mem_univ _)).trans_eq hv.symm
+    unfold flux at hz
+    have nonneg : ∀ j ∈ univ, 0 ≤ (if G.l j = v then current G p j else 0) -
+        (if G.r j = v then current G p j else 0) := by
+      intro j _
+      simp only [current,drop]
+      split_ifs with a b b
+      · simp
+      · rw [a,sub_zero]
+        exact mul_nonneg (G.pos j).le (sub_nonneg.mpr (high _))
+      · rw [b,zero_sub]
+        exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos (G.pos j).le
+          (sub_nonpos.mpr (high _)))
+      · simp
+    have eq := (sum_eq_zero_iff_of_nonneg nonneg).mp hz i (mem_univ _)
+    simp only [current,drop] at eq
+    split_ifs at eq with a b b
+    · rw [a,b]
+    · exact sub_eq_zero.mp ((mul_eq_zero.mp (sub_eq_zero.mp eq)).resolve_left (G.pos i).ne')
+    · exact sub_eq_zero.mp ((mul_eq_zero.mp (sub_eq_zero.mp eq).symm).resolve_left (G.pos i).ne')
+    · exact (hi.elim a b).elim
+  have all := conn (fun v => p v = p m)
+    (fun i => ⟨fun a => (along _ a i (.inl rfl)).symm.trans a,
+      fun b => (along _ b i (.inr rfl)).trans b⟩) m s rfl
+  exact h.ne ((terminal _ (.inl rfl)).symm.trans all)
+
+theorem existence (conn : Connected G) (ne : s ≠ t) :
+    ∃! p, Harmonic G s t p := by
+  have inj : Function.Injective (system G s t) := by
+    apply (injective_iff_map_eq_zero _).mpr
+    intro p hp
+    have neg := maximum G s t conn (-p) (by rw [map_neg,hp,neg_zero])
+    ext x
+    exact le_antisymm (maximum G s t conn p hp x) (neg_nonpos.mp (neg x))
+  obtain ⟨p,hp⟩ := LinearMap.surjective_of_injective inj (Pi.single s 1)
+  refine ⟨p,⟨?_,?_,?_⟩,?_⟩
+  · simpa [system] using congrFun hp s
+  · simpa [system,Pi.single_apply,ne.symm] using congrFun hp t
+  · intro v a b
+    simpa [system,Pi.single_apply,a,b] using congrFun hp v
+  · rintro q ⟨a,b,c⟩
+    apply inj
+    rw [hp]
+    ext v
+    by_cases vs : v = s
+    · simp [system,vs,a]
+    by_cases vt : v = t
+    · simp [system,vt,b,Pi.single_apply,ne.symm]
+    simp [system,vs,vt,Pi.single_apply,c v vs vt]
 
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.BestNet

@@ -17,7 +17,6 @@ theorem pointMoves (g : G) (i : Fin 4) : MulAut.conj g • point i = point (g i)
   simp only [point, Subgroup.mem_inf, mem_stabilizer_iff, Perm.smul_def, Perm.mul_apply,
     Perm.inv_eq_iff_eq, Equiv.Perm.mem_alternatingGroup, map_mul, map_inv]
   rw [mul_comm (Perm.sign g)⁻¹, mul_assoc, inv_mul_cancel, mul_one]
-  simp [eq_comm]
 
 theorem blockMoves (g : G) (i : Fin 3) :
     MulAut.conj g • block i = block (toThree g i) := by
@@ -81,6 +80,7 @@ theorem power3 : 3 = 3 ^ (Nat.card G).factorization 3 := by
 
 theorem power8 : 8 = 2 ^ (Nat.card G).factorization 2 := by
   rw [card_four, Arche.Drills.Items.BackInside.powers.2.2.2.2.2.2.1]
+  decide
 
 theorem points : Function.Bijective (fun i => (⟨point i, pointSize i⟩ : ofSize 3)) := by
   refine ⟨fun _ _ h => pointUnique (congrArg Subtype.val h), ?_⟩

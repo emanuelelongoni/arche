@@ -1095,7 +1095,7 @@ An element of the normal subgroup for each pair of cosets. This table of errors 
    - *Needs* [What does a product receive, and what does it send?](#direct): Pairs of elements, and maps into a product.
    - *Helped by* [Why do coprime orders always split?](#cocycle): The order of the quotient, if finite, times any class is zero.
    - *Leads to* [What does a short sequence of modules give?](#higher-cohomology): The elements that the action fixes, the homomorphic sections of a split extension up to conjugation by $A$, and the classes of extensions are the first three of an endless list.
-   - *Leads to* [What does a pair of extensions add up to?](algebra.md#extensions-modules): For modules there is a sum of extensions with the same recipe. That the two agree where both make sense is not proved here, so for now this is a likeness.
+   - *Leads to* [Can one add two ways of sticking modules together?](algebra.md#extensions-modules): For modules there is a sum of extensions with the same recipe. For abelian groups with the trivial action the two sums agree, and this is proved on the bridge between them.
    - *For the writer:* The wrong turn: add the dihedral group and the cyclic group of order $8$ over their cyclic subgroups of order $4$. It breaks where one divides: the actions differ, and the subgroup of the $(a,-a)$ is not normal in the pairs.
 7. **Which groups cover a given group centrally?** 5 atoms.
    - *Answer:* If $A$ is central, squares and commutators of lifts do not depend on much. For an abelian quotient the commutator of two lifts depends only on the elements below, and this gives a bilinear map. For $A$ of order $2$ and the four-group as quotient, the squares of the lifts give a quadratic form, and the form is the class. There are eight classes and four groups.
@@ -2020,7 +2020,7 @@ Because one even permutation, used again under other names, gives all of them. I
 ### Why has the symmetric group on six points one symmetry too many?
 
 1. **When is an automorphism conjugation by a permutation?** 8 atoms.
-   - *Needs, traced:* [What can one note about a permutation if the notes are to be multiplied?](#alternating) · [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does an isomorphism keep?](#homs)
+   - *Needs, traced:* [What can one note about a permutation if the notes are to be multiplied?](#alternating) · [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles)
 2. **How do six points give six other points?** 8 atoms.
    - *Needs, traced:* [What can one note about a permutation if the notes are to be multiplied?](#alternating) · [Where do the other symmetries come from?](#aut) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [Which groups are sharply transitive on triples?](#multiply) · [When is an automorphism conjugation by a permutation?](#outer-six)
 

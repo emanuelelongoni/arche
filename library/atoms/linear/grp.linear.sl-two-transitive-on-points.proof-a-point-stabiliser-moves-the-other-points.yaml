@@ -18,11 +18,11 @@ source:
   last: 262
 cited_uses:
 - atom: grp.linear.point-stabiliser-structure
-  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
-    $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
+  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of $S$), [[grp.permutations.k-transitive-by-stabilisers]]
+    (Step 3 is its case $k = 2$, proved inline).'
 - atom: grp.permutations.k-transitive-by-stabilisers
-  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
-    $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
+  citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of $S$), [[grp.permutations.k-transitive-by-stabilisers]]
+    (Step 3 is its case $k = 2$, proved inline).'
 proves: grp.linear.sl-two-transitive-on-points
 scope_review: reconciled
 references:
@@ -41,8 +41,13 @@ requires:
   reason: Keep each elementary coordinate operation in the special linear group.
 - atom: grp.linear.point-stabiliser-structure
   capability: apply
-  reason: Use the lower-right block and the subgroup of row additions to move the remaining point inside the
-    stabiliser.
+  reason: Use the lower-right block and the subgroup of row additions to move the remaining point inside the stabiliser.
 - atom: grp.linear.two-transitive-action-is-primitive
   capability: apply
   reason: Conclude primitivity for the four groups once two-transitivity is established.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace1/Clear.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace1.Clear.stabiliserRoute
+  scope: All four double transitivity and primitivity claims. Performs pivoting and row elimination by elementary
+    transvections, then repeats on the other coordinates while preserving the first axis, including the last clearing
+    of the first entry.

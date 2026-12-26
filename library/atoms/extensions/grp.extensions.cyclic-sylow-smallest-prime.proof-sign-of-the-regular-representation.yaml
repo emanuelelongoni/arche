@@ -30,23 +30,23 @@ source:
   last: 348
 cited_uses:
 - atom: grp.extensions.normal-p-complement
-  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
-    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
-    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
 - atom: grp.permutations.cayley
-  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
-    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
 - atom: grp.permutations.sign
-  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
-    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
-    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
 - atom: grp.sylow.sylow-of-normal-subgroup
-  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
-    [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
 proves: grp.extensions.normal-two-complement-for-cyclic-sylow
 scope_review: reconciled
 references:
@@ -61,8 +61,7 @@ annotations:
   - '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
   packaging:
-  - Induction on $a$, the exponent of $2$ in $|G|$, for the complement; then a direct argument for $N_G(P)
-    = C_G(P)$.
+  - Induction on $a$, the exponent of $2$ in $|G|$, for the complement; then a direct argument for $N_G(P) = C_G(P)$.
 requires:
 - atom: grp.permutations.cayley
   capability: apply
@@ -81,5 +80,11 @@ requires:
   reason: Check that the smaller group's other Sylow subgroups are also cyclic.
 - atom: grp.extensions.normal-p-complement-structure-and-uniqueness
   capability: apply
-  reason: Identify the quotient by the odd-order normal complement with P and use trivial intersection with
-    P to force every normaliser commutator to vanish.
+  reason: Identify the quotient by the odd-order normal complement with P and use trivial intersection with P to
+    force every normaliser commutator to vanish.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsBurnsideNormalComplement1/Sign.lean
+  declaration: Arche.Lessons.Astra.ExtensionsBurnsideNormalComplement1.Sign.certificate
+  scope: For p equal to two, the regular sign and induction give the odd-order elements as normal complement, including
+    odd group order. The generator squared supplies a cyclic Sylow in the sign kernel by its order. Commutators
+    give the normalizer equality.

@@ -55,8 +55,7 @@ annotations:
 requires:
 - atom: grp.products.coordinate-factor-quotients
   capability: apply
-  reason: Intersect each normal coordinate subgroup with L to obtain normality of its axis subgroup within
-    L.
+  reason: Intersect each normal coordinate subgroup with L to obtain normality of its axis subgroup within L.
 - atom: grp.homs.image-of-normal-subgroup
   capability: apply
   reason: Send each normal axis subgroup of L to a normal subgroup of its corresponding projection.
@@ -69,3 +68,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Read the finite order of L from each quotient order and the size of the common kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsGoursat1/Pairs.lean
+  declaration: Arche.Lessons.Astra.ProductsGoursat1.Pairs.common
+  scope: Both normalities by projecting kernels, the unique matching isomorphism via the common kernel, graph preimage
+    by correspondence, and both sizes by quotient counting.

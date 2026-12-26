@@ -55,9 +55,13 @@ requires:
   reason: The form gives a diagonal with as many nonzero entries as the rational rank.
 - atom: grp.abelian.quotient-from-the-diagonal
   capability: apply
-  reason: The quotient is infinite precisely when a free coordinate survives, and otherwise its size is
-    the product of the diagonal entries.
+  reason: The quotient is infinite precisely when a free coordinate survives, and otherwise its size is the product
+    of the diagonal entries.
 - atom: grp.abelian.smith-normal-form-unique
   capability: apply
-  reason: The product of all the nonzero diagonal entries at full column rank equals the gcd of the maximal
-    minors.
+  reason: The product of all the nonzero diagonal entries at full column rank equals the gcd of the maximal minors.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm1/Diagonal.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm1.Diagonal.index
+  scope: Square determinant index, infinite singular quotient and unimodular basis criterion. Rectangular finiteness
+    iff full rational column rank, then order is the gcd of full minors, computed over all ordered row selections.

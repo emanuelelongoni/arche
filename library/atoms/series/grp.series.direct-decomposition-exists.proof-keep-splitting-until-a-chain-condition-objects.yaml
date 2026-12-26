@@ -30,20 +30,20 @@ source:
   last: 348
 cited_uses:
 - atom: grp.series.chain-conditions
-  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form
-    (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
-    are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
-    in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a). The
+    argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are applied to normal
+    subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in $G$ is needed. A normal subgroup
+    of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
 - atom: grp.series.direct-factors-compose
-  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form
-    (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
-    are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
-    in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a). The
+    argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are applied to normal
+    subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in $G$ is needed. A normal subgroup
+    of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
 - atom: grp.series.false-max-n-passes-to-normal-subgroups
-  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form
-    (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
-    are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
-    in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a). The
+    argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are applied to normal
+    subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in $G$ is needed. A normal subgroup
+    of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
 proves: grp.series.direct-decomposition-exists
 scope_review: reconciled
 references:
@@ -52,10 +52,10 @@ references:
 - grp.series.false-max-n-passes-to-normal-subgroups
 annotations:
   uses_note:
-  - '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a).
-    The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are
-    applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in
-    $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
+  - '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a). The argument
+    never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are applied to normal subgroups
+    of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in $G$ is needed. A normal subgroup of a
+    group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
   packaging:
   - Contradiction, with a sequence built by dependent choices.
 requires:
@@ -65,9 +65,14 @@ requires:
     factors.
 - atom: grp.series.direct-factors-compose
   capability: apply
-  reason: Combine decompositions and maintain that each retained factor and its growing complement multiply
-    directly to G.
+  reason: Combine decompositions and maintain that each retained factor and its growing complement multiply directly
+    to G.
 - atom: grp.series.chain-conditions
   capability: apply
-  reason: Contradict either normal subgroup chain condition with the corresponding strict sequence of retained
-    factors or complements.
+  reason: Contradict either normal subgroup chain condition with the corresponding strict sequence of retained factors
+    or complements.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesIndecomposableGroups1/Chain.lean
+  declaration: Arche.Lessons.Astra.SeriesIndecomposableGroups1.Chain.splittingCertificate
+  scope: Simultaneous strict descending and ascending chains from successive bad splittings, giving a finite nonempty
+    Remak decomposition under either chain condition, also for finite groups and groups with a chief series.

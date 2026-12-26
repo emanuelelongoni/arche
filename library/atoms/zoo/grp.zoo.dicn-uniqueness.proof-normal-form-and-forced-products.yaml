@@ -27,20 +27,20 @@ source:
 cited_uses:
 - atom: grp.cosets.index-two-normal
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
-    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
-    from the two cosets of $\langle a \rangle$, not from the relations.'
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements from the
+    two cosets of $\langle a \rangle$, not from the relations.'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
-    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
-    from the two cosets of $\langle a \rangle$, not from the relations.'
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements from the
+    two cosets of $\langle a \rangle$, not from the relations.'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
-    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
-    from the two cosets of $\langle a \rangle$, not from the relations.'
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements from the
+    two cosets of $\langle a \rangle$, not from the relations.'
 - atom: tech.rewrite-to-a-normal-form
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
-    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
-    from the two cosets of $\langle a \rangle$, not from the relations.'
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements from the
+    two cosets of $\langle a \rangle$, not from the relations.'
 proves: grp.zoo.dicn-uniqueness
 scope_review: reconciled
 references:
@@ -50,12 +50,17 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   uses_note:
-  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
-    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
-    from the two cosets of $\langle a \rangle$, not from the relations.'
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]]. Techniques:
+    [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements from the two cosets of
+    $\langle a \rangle$, not from the relations.'
   packaging:
   - Direct.
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Rewrites generator words and determines their products from the dicyclic relations.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDicyclicGroups1/Unique.lean
+  declaration: Arche.Lessons.Astra.ZooDicyclicGroups1.Unique.certificate
+  scope: All four parts for arbitrary standard pairs, using the two cosets, square in the cyclic half and forced
+    products. The isomorphism matches all integer powers of the generators.

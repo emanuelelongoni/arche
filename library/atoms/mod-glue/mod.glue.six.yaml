@@ -1,0 +1,35 @@
+id: mod.glue.six
+kind: statement
+cluster: mod-glue
+status: draft
+title: The sequence goes on with extensions
+gist: What stops a map from M to C from being lifted to B is an extension of M by A, and with it the sequence of
+  the maps from M goes on for three more terms.
+body: |-
+  Let $0\to A\to B\xrightarrow gC\to0$ and $0\to K\to P\xrightarrow{\pi}M\to0$ be exact sequences of $R$-modules, with $P$ projective and $A\subseteq B$. For $f\in\operatorname{Hom}(M,C)$ let
+  $$Bf=\{(b,x)\in B\oplus M:g(b)=f(x)\},$$
+  an extension of $M$ by $A$.
+
+  (a) The sequence of abelian groups
+  $$0\to\operatorname{Hom}(M,A)\to\operatorname{Hom}(M,B)\to\operatorname{Hom}(M,C)\xrightarrow{\delta}\operatorname{Ext}(M,A)\to\operatorname{Ext}(M,B)\to\operatorname{Ext}(M,C)$$
+  is exact, where $\delta(f)$ is the class of $Bf$ and the last two maps are given by $A\to B$ and by $g$.
+
+  (b) If $K$ is projective, the last map is surjective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: The group Ext and the class of an extension.
+- atom: mod.glue.move
+  capability: read
+  reason: The extension of the pairs over a map.
+relations:
+- relation: illuminates
+  target: mod.exact.hom
+  reason: There the sequence broke off at the place where it goes on here.
+- relation: specialises
+  target: mod.homological.long
+  reason: The first six terms, with one projective module and without a resolution.

@@ -210,8 +210,7 @@ requires:
   reason: Compute the kernel of the nontrivial sign action of the Klein four group.
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
-  reason: Produce an element of order six as the product of the order-three generator and an involution fixing
-    it.
+  reason: Produce an element of order six as the product of the order-three generator and an involution fixing it.
 - atom: grp.classification.dihedral-from-inverting-involution
   capability: apply
   reason: Recognise the dihedral group from two involutions whose product has order six.
@@ -219,3 +218,9 @@ requires:
   capability: apply
   reason: Distinguish the five models by their numbers of order-three subgroups, abelianness and Sylow two-subgroup
     types.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrderCompleteness1/Table.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrderCompleteness1.Table.classification
+  scope: All five mutually exclusive rows, Sylow choice independence and the ten non-isomorphisms. Transports the
+    sign action to the cyclic or Klein model, uses the split coordinate maps for the CRT and dicyclic cases and
+    checks the two flips in each nontrivial Klein action. The invariants are tested on concrete models.

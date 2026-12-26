@@ -3,6 +3,7 @@
 # Atoms still to be written
 
 119 atoms that the proposed readings need and the library does not hold: 103 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim, 1 comparison.
+113 atoms that the proposed readings need and the library does not hold: 98 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -19,7 +20,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-4 atoms.
+3 atoms.
 
 ### Groups in iteration 4
 
@@ -32,12 +33,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used | What is common to extensions of modules and of groups? | The bridge's whole content. |
 | statement | The balance of Tor read from the two spectral sequences of a double complex (mod.spectral.double, which is held) | What does a filtered complex converge to? | First use, and a second proof of a theorem already held. |
 
 ## Later
 
 113 atoms.
+108 atoms.
 
 ### Groups
 
@@ -84,7 +85,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
 | statement | The deformations of the first order of an associative algebra, up to equivalence, are the second Hochschild cohomology group | What must the first step of a deformation satisfy? | The same pattern as extensions of groups, one subject further. |
 | statement | The loop algebra of a simple complex Lie algebra has, up to equivalence and scale, one nontrivial central extension by a line | Why does a term appear that commutes with everything? | The beginning of affine Lie algebras. |
 
@@ -128,9 +128,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |
 | statement | Let $f$ be a real function on an open convex set $U$ of $n$-space, twice differentiable at every point. Then $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h$ | When is a lowest point nearby the lowest of all? | The test in one variable is here; the test in several is used by the pages on descent. |
 | refuted-claim | If a differentiable function on the plane has exactly one critical point, and this is a strict local minimum, then it is the least value on the plane | When is a lowest point nearby the lowest of all? | The function $x^2+y^2(1-x)^3$ refutes it. In one variable the claim is true. |
-| statement | A regular linear boundary problem of second order whose homogeneous problem has only the zero solution is solved, for every continuous right-hand side, by integration against one continuous kernel | What does a push at one place do everywhere? | Green's function is here for a loaded string only. |
-| statement | The eigenfunctions of a regular Sturm–Liouville problem form an orthogonal basis of the weighted space of square integrable functions, and the eigenvalues are simple and tend to infinity | Which tones does an uneven string have? | It carries the spectral theorem for compact operators to all separated equations. |
-| statement | At a regular singular point a linear equation of second order has a solution that is a power times a convergent power series, and the second one may need a logarithm | What do solutions do near a point where the equation breaks down? | Frobenius's method; Bessel's and the hypergeometric equation are its examples. |
 | statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
 | statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
 | statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |

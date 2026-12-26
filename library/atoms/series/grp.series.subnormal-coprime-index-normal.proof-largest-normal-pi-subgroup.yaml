@@ -39,20 +39,22 @@ annotations:
 requires:
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
-  reason: Form the largest normal subgroup supported on the chosen primes as the product of all such normal
-    subgroups.
+  reason: Form the largest normal subgroup supported on the chosen primes as the product of all such normal subgroups.
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: Show the product introduces no new prime divisor because its order divides the product of the factor
-    orders.
+  reason: Show the product introduces no new prime divisor because its order divides the product of the factor orders.
 - atom: grp.homs.characteristic-in-normal
   capability: apply
-  reason: Make the largest supported normal subgroup of the first term normal in the ambient group during the
-    induction.
+  reason: Make the largest supported normal subgroup of the first term normal in the ambient group during the induction.
 - atom: grp.series.subnormal-subgroup
   capability: apply
   reason: Use the tail of a shortest normal chain to decrease the defect in the first smaller ambient group.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Force the order of the largest supported normal subgroup to divide the Hall subgroup order using
-    coprimality with its index.
+  reason: Force the order of the largest supported normal subgroup to divide the Hall subgroup order using coprimality
+    with its index.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesSubnormalSeries1/Core.lean
+  declaration: Arche.Lessons.Astra.SeriesSubnormalSeries1.Core.certificate
+  scope: Both conclusions and Sylow consequence via largest normal pi-subgroups. Uses product closure and finite
+    maximality to obtain the product of all such subgroups.

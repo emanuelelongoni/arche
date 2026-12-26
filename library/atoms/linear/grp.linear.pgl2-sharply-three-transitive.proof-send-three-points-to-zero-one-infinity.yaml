@@ -38,8 +38,14 @@ annotations:
 requires:
 - atom: grp.linear.projective-line-coordinate-action
   capability: apply
-  reason: Use the fractional linear formula to check the normalising map and the triviality of the standard
-    triple stabiliser.
+  reason: Use the fractional linear formula to check the normalising map and the triviality of the standard triple
+    stabiliser.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Count the group from its transitive action with trivial stabiliser on ordered triples.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveLine1/Ratio.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveLine1.Ratio.triples
+  scope: An explicit normalizing matrix including all infinity cases, with the pole sent to infinity. Inverse composition
+    and the trivial stabilizer give sharp three-transitivity. Includes pair and point transitivity and the finite
+    orders of the group and triple set.

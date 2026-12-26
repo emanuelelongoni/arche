@@ -23,7 +23,7 @@ theorem splitting (a : G) (d : ι → ℕ) (positive : ∀ i, 0 < d i)
         b i ^ (j * k i)) ∧
       (∀ x, μ.symm x = 1 → x = 1)) ∧
     Nonempty (Multiplicative (ZMod (orderOf a)) ≃* ∀ i, Multiplicative (ZMod (d i))) := by
-  introI
+  let : CommGroup (zpowers a) := IsCyclic.commGroup
   intro b Q
   have quotient (i : ι) : orderOf a / d i = productOtherOrders d i := by
     rw [ord, ← productOtherOrdersMul d i, Nat.mul_div_cancel _ (positive i)]

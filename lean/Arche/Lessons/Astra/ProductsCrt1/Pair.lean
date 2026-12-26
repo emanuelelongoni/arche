@@ -1,65 +1,7 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Data.ZMod.QuotientRing
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Tactic
+import Arche.Lessons.Products.ChineseRemainder
 
 namespace Arche.Lessons.Astra.ProductsCrt1.Pair
--- Adapted from Arche.Lessons.Products.ChineseRemainder, TwoModuli.
-open AddSubgroup
-def twoModulusReduction (m n : ℕ) : ZMod (m * n) →+ ZMod m × ZMod n :=
-  (ZMod.castHom (dvd_mul_right m n) (ZMod m)).toAddMonoidHom.prod
-    (ZMod.castHom (dvd_mul_left n m) (ZMod n)).toAddMonoidHom
-
-theorem twoModulusReduction_onInt (m n : ℕ) (x : ℤ) :
-    twoModulusReduction m n (x : ZMod (m * n)) = ((x : ZMod m), (x : ZMod n)) :=
-  Prod.ext (map_intCast (ZMod.castHom (dvd_mul_right m n) (ZMod m)) x)
-    (map_intCast (ZMod.castHom (dvd_mul_left n m) (ZMod n)) x)
-
--- crt.proof-order-of-one-one
-theorem crtOrderOfPairOfOnes (m n : ℕ) :
-    addOrderOf ((1 : ZMod m), (1 : ZMod n)) = m.lcm n := by
-  rw [Prod.addOrderOf_mk, ZMod.addOrderOf_one, ZMod.addOrderOf_one]
-
-theorem crtReductionSurjectiveByGenerator {m n : ℕ} [NeZero m] [NeZero n] (co : m.Coprime n) :
-    Function.Surjective (twoModulusReduction m n) := by
-  have pairOrder : addOrderOf ((1 : ZMod m), (1 : ZMod n)) = m * n :=
-    (crtOrderOfPairOfOnes m n).trans co.lcm_eq_mul
-  have groupCard : Nat.card (ZMod m × ZMod n) = m * n := by rw [Nat.card_prod, Nat.card_zmod, Nat.card_zmod]
-  have span : zmultiples ((1 : ZMod m), (1 : ZMod n)) = ⊤ := by
-    apply AddSubgroup.eq_top_of_card_eq
-    rw [Nat.card_zmultiples, pairOrder, groupCard]
-  intro y
-  have mem : y ∈ zmultiples ((1 : ZMod m), (1 : ZMod n)) := span ▸ mem_top _
-  obtain ⟨k, hk⟩ := mem_zmultiples_iff.mp mem
-  refine ⟨(k : ZMod (m * n)), ?_⟩
-  rw [twoModulusReduction_onInt]
-  exact (Prod.ext ((zsmul_one (R := ZMod m) k).symm) ((zsmul_one (R := ZMod n) k).symm)).trans hk
-
-theorem crtCyclicForcesCoprimeByKillingAll {m n : ℕ} [NeZero m] [NeZero n]
-    (cyclic : IsAddCyclic (ZMod m × ZMod n)) : m.Coprime n := by
-  let l := m.lcm n
-  have kills (x : ZMod m × ZMod n) : l • x = 0 := by
-    apply Prod.ext
-    · change l • x.1 = 0
-      rw [← addOrderOf_dvd_iff_nsmul_eq_zero]
-      have h : addOrderOf x.1 ∣ m := by simpa only [Nat.card_zmod] using addOrderOf_dvd_natCard x.1
-      exact h.trans (Nat.dvd_lcm_left _ _)
-    · change l • x.2 = 0
-      rw [← addOrderOf_dvd_iff_nsmul_eq_zero]
-      have h : addOrderOf x.2 ∣ n := by simpa only [Nat.card_zmod] using addOrderOf_dvd_natCard x.2
-      exact h.trans (Nat.dvd_lcm_right _ _)
-  obtain ⟨x, gen⟩ := isAddCyclic_iff_exists_zmultiples_eq_top.mp cyclic
-  have order : addOrderOf x = m * n := by
-    rw [← Nat.card_zmultiples x, gen, AddSubgroup.card_top, Nat.card_prod, Nat.card_zmod, Nat.card_zmod]
-  have divides := addOrderOf_dvd_of_nsmul_eq_zero (kills x)
-  rw [order] at divides
-  have lcmEq : l = m * n := Nat.dvd_antisymm (Nat.lcm_dvd_mul _ _) divides
-  have identity := Nat.gcd_mul_lcm m n
-  rw [show m.lcm n = l from rfl, lcmEq] at identity
-  exact Nat.eq_of_mul_eq_mul_right (Nat.mul_pos (Nat.pos_of_ne_zero (NeZero.ne m))
-    (Nat.pos_of_ne_zero (NeZero.ne n))) (identity.trans (one_mul _).symm)
-
-
+open Arche.Lessons.Products.ChineseRemainder
 
 /-- The final remark, including the case of an empty family. -/
 theorem family {ι : Type*} [Fintype ι] (d : ι → ℕ) [∀ i, NeZero (d i)] :

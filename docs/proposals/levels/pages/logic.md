@@ -670,7 +670,7 @@ Often a whole number, and often that something must happen. If everything that i
    - *Needs* [What does one have to name before one can speak of a part?](algebra.md#structures): What a partial order is.
    - *Needs* [What can a proof by induction use?](#numbers): Every non-empty set of natural numbers has a least member.
    - *Leads to* [Can one more worker make the work last longer?](#order-laws): What if only three things can be done at once?
-   - *Leads to* [How wide is an order?](combinatorics.md#orders-first): Exchange the words chain and antichain. The sentence remains true for finite orders, but the proof given here does not carry over.
+   - *Leads to* [How few chains cover an order?](combinatorics.md#orders-first): Exchange the words chain and antichain. The sentence remains true for finite orders, but the proof given here does not carry over.
    - *For the writer:* The wrong turn is to take the largest group first. For the numbers 2, 3, 4, 5, 14, 30 it gives three groups where two are enough. The proof that teaches most is that heights rise along the order. The picture shows the numbers to 100 on seven floors, with the staircase 1, 2, 4, up to 64. Close with x.set.order.no-slack.
 2. **Can one more worker make the work last longer?** *(tangent)* 1 atoms.
    - *Answer:* Yes, if everybody takes the next job from a fixed list. But no plan in which nobody waits without need lasts twice as long as the best one.

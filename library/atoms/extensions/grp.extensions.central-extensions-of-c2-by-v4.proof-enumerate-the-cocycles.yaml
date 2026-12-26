@@ -44,15 +44,14 @@ references:
 - grp.extensions.two-cocycle
 annotations:
   uses_note:
-  - '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
-    [[grp.extensions.commutator-pairing]].'
+  - '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]], [[grp.extensions.commutator-pairing]].'
   packaging:
   - 'Direct: solve the linear system, then compute a quotient.'
 requires:
 - atom: grp.extensions.two-cocycle
   capability: interpret
-  reason: Use the normalisation and cocycle equations to constrain the nine entries and the coboundary formula
-    to count the quotient.
+  reason: Use the normalisation and cocycle equations to constrain the nine entries and the coboundary formula to
+    count the quotient.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Count coboundaries through the kernel of d and descend the diagonal map modulo those coboundaries.
@@ -69,3 +68,9 @@ requires:
   capability: apply
   reason: Use well-definedness of squares of lifts and the group classification from the square values to complete
     the enumeration.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsCentralExtensions1/Forms.lean
+  declaration: Arche.Lessons.Astra.ExtensionsCentralExtensions1.Forms.byTables
+  scope: The two repeated-argument cocycle identities determine all 16 bilinear tables. Counts 512 normalized tables,
+    two coboundaries and eight classes, proves the diagonal bijection, polar and square formulas, element orders
+    and the full middle group table.

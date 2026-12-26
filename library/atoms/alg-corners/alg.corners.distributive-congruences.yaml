@@ -1,0 +1,24 @@
+id: alg.corners.distributive-congruences
+kind: statement
+cluster: alg-corners
+status: draft
+title: A majority makes congruences distributive
+gist: In an algebra with a majority term the lattice of the congruences is distributive.
+body: |-
+  Let $A$ be an algebra with a term $m$ for which the identities $m(x,x,y)\approx m(x,y,x)\approx m(y,x,x)\approx x$ hold in $A$. Then for all congruences $\alpha,\beta,\gamma$ on $A$
+  $$\alpha\cap(\beta\vee\gamma)=(\alpha\cap\beta)\vee(\alpha\cap\gamma).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.pairs
+  capability: read
+  reason: Majority terms.
+- atom: alg.closure.congruences
+  capability: read
+  reason: The supremum of two congruences by chains.
+relations:
+- relation: contrasts-with
+  target: alg.universal.malcev
+  reason: There a term makes congruences permute.

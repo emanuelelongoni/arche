@@ -1,0 +1,31 @@
+id: ana.ends.chain
+kind: statement
+cluster: ana-ends
+status: draft
+title: The tones of a hanging chain
+gist: At the free lower end the pull is zero and the equation breaks down. That the chain stays near its place replaces
+  the second condition.
+body: |-
+  (Daniel Bernoulli) For $z\in\mathbb C$ let $\displaystyle B(z)=\sum_{n\ge0}\frac{(-z)^n}{(n!)^2}$. For $\lambda\in\mathbb C$ consider the equation
+  $$-(xu')'=\lambda u\qquad(0<x\le1).$$
+
+  (a) The solutions that are bounded near $0$ are the multiples of $B(\lambda x)$. For every other solution $|u(x)|\to\infty$ for $x\to0$.
+
+  (b) There is a bounded solution $u\ne0$ with $u(1)=0$ exactly if $B(\lambda)=0$. The zeros of $B$ form a sequence $0<\mu_1<\mu_2<\cdots$ with $\mu_n\to\infty$. The function $u_n(x)=B(\mu_nx)$ has exactly $n-1$ zeros in $(0,1)$, namely the numbers $\frac{\mu_k}{\mu_n}$ with $k<n$.
+
+  (c) The functions $u_n$ are orthogonal in $L^2([0,1])$, and their multiples of norm $1$ form an orthonormal basis.
+
+  (d) $\displaystyle\sum_n\frac1{\mu_n}=1$.
+
+  *The chain.* A chain of the length $\ell$ hangs from its upper end, and $\ell x$ is the height above the lower end. The pull is the weight of what hangs below. For small sideways swings $u(x)\cos\omega t$ the equation is $-(xu')'=\lambda u$ with $\lambda=\frac{\ell\omega^2}g$. So the $n$-th tone has $\omega^2=\frac{g\mu_n}\ell$. This is the swing of a small weight on a thread of the length $\frac\ell{\mu_n}$. By (d) all these threads together are as long as the chain. The first ones have $0.692$, $0.131$ and $0.053$ of its length.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know tones.
+- atom: ana.ends.power-series
+  capability: read
+  reason: Know solutions near a point where the equation breaks down.

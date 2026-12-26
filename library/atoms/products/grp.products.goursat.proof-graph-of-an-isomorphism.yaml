@@ -71,8 +71,7 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
     and for part 4 [[grp.homs.fibres-of-homomorphism]].'
   packaging:
-  - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative, then an explicit
-    inverse.'
+  - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative, then an explicit inverse.'
 techniques:
 - atom: tech.check-well-definedness
   citation: The map sends the coset $aA_0$ to $bB_0$ for any pair $(a,b)$ in $L$. Two pairs of $L$ whose first entries
@@ -101,3 +100,8 @@ requires:
 - atom: grp.homs.fibres-of-homomorphism
   capability: apply
   reason: Count projections of a finite subgroup by summing fibres of the size of the opposite axis part.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsGoursat1/Pairs.lean
+  declaration: Arche.Lessons.Astra.ProductsGoursat1.Pairs.pairs
+  scope: All four parts by matching pairs, uniqueness even among functions, order by fibres, plus cosets, quotient
+    graph, both product tests and distinct sections with trivial quotient.

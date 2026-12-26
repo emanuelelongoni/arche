@@ -483,7 +483,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
    - *Needs* [What do all algebraically closed fields have in common?](fields.md#transcendence): Two algebraically closed fields with the same characteristic have the same true sentences.
    - *Leads to* [What is a type?](#categorical): With formulas about several elements instead of sentences one gets a space for each number of elements.
    - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): The points 0, 2, 3, 5 and so on are also the prime ideals of the integers, with fewer open sets.
-   - *Leads to* [Which lattices come from Boolean spaces?](algebra.md#lattices): Every Boolean algebra has such a space of points.
+   - *Leads to* [What is a point if there are no smallest pieces?](algebra.md#lattices): Every Boolean algebra has such a space of points.
    - Joins: [What does compactness let one do?](topology.md#compact)
    - *For the writer:* The wrong turn is "every row that respects 'and' and 'not' is a point, so the theorem on products is the whole proof". The row that denies every sentence that begins with a quantifier refutes the first half. One needs more, for instance names for everything that is said to exist. The proof that teaches most is part (a), because it is a translation and nothing more. The picture shows 1, 2, 3 and so on running into the point "infinite", and below it 2, 3, 5, 7 and so on running into 0. Close with x.logic.compact.which-sizes.
 
@@ -493,7 +493,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
 
 1. **How does one go back and forth?** 5 atoms.
 2. **What is a type?** 4 atoms.
-   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [Which lattices come from Boolean spaces?](algebra.md#lattices)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [What is a point if there are no smallest pieces?](algebra.md#lattices)
 3. **Which theories have one countable model?** 2 atoms.
    - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.

@@ -39,8 +39,14 @@ requires:
   reason: Use that a nontrivial internal decomposition gives two nontrivial normal subgroups with trivial intersection.
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
-  reason: Choose a maximal normal subgroup in each finite factor and recognise each resulting simple quotient
-    as giving one in the whole group.
+  reason: Choose a maximal normal subgroup in each finite factor and recognise each resulting simple quotient as
+    giving one in the whole group.
 - atom: grp.products.quotient-of-internal-product
   capability: apply
   reason: Identify the quotient by the lifted normal subgroup as the simple quotient of that factor.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesIndecomposableGroups1/Criteria.lean
+  declaration: Arche.Lessons.Astra.SeriesIndecomposableGroups1.Criteria.certificate
+  scope: All three criteria, minimal normal uniqueness and its finite converse, and the stronger finite obstruction
+    to products of proper normal subgroups. The two maximal subgroups are kernels of the projections followed by
+    simple quotient maps.

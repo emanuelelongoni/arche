@@ -1,0 +1,23 @@
+id: alg.points.sorting
+kind: statement
+cluster: alg-points
+status: draft
+title: Every lattice sorts something
+gist: Every lattice is a lattice of equivalence relations on some set, with "both" as the infimum and "linked by
+  a chain" as the supremum, and four steps are enough for each chain.
+body: |-
+  (Whitman) For every lattice $L$ there are a set $X$ and an injective map $\varphi$ from $L$ to the equivalence relations on $X$ such that for all $a,b\in L$
+  $$\varphi(a\wedge b)=\varphi(a)\cap\varphi(b),\qquad\varphi(a\vee b)=\varphi(a)\circ\varphi(b)\circ\varphi(a)\circ\varphi(b).$$
+  So $\varphi(a\vee b)$ is the smallest equivalence relation that contains $\varphi(a)$ and $\varphi(b)$. Here $x$ and $y$ are related by $\alpha\circ\beta$ if there is $z$ with $x\mathrel\alpha z\mathrel\beta y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.closure.congruences
+  capability: compare
+  reason: There the supremum of congruences is described by chains.
+relations:
+- relation: contrasts-with
+  target: alg.structures.distributive
+  reason: Only distributive lattices are lattices of sets.

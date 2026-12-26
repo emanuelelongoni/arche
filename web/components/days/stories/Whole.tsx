@@ -24,7 +24,7 @@ export default function WholeStory() {
 
       <h3>The gap that has no place</h3>
       <p>Walk round the tower, and the secret is out. It is an ordinary staircase that never closes. Where it should close it is sixteen steps too high, and nearer to you by just as much as is needed to hide it. From one side only, the two ends seem to touch.</p>
-      <p>But now have it broken somewhere else. The gap is in another place, and from the front you see exactly the same picture. You can put the gap here or there. You can’t get rid of it, and it always has the same size. The mistake is real, then, although it has no place. It belongs to the round trip.</p>
+      <p>But now have it broken somewhere else. The gap is in another place, and from the front the steps lie in exactly the same places as before. You can put the gap here or there. You can’t get rid of it, and it always has the same size. The mistake is real, then, although it has no place. It belongs to the round trip.</p>
 
       <h3>A Wednesday that was a Thursday</h3>
       <p>

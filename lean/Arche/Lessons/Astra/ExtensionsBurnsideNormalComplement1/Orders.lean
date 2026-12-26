@@ -32,7 +32,7 @@ lemma sylowSize (h : Nat.card G = p^a*m) (hm : ¬ p ∣ m) (P : Sylow p G) :
     Nat.card P = p^a := by
   have m0 : m ≠ 0 := by intro e; exact hm (e.symm ▸ dvd_zero p)
   rw [P.card_eq_multiplicity,h,Nat.factorization_mul (pow_ne_zero _ hp.out.ne_zero) m0,
-    Finsupp.add_apply,Nat.factorization_eq_zero_of_not_dvd hm,hp.out.factorization_pow,
+    add_apply,Nat.factorization_eq_zero_of_not_dvd hm,hp.out.factorization_pow,
     Finsupp.single_eq_same,add_zero]
 
 lemma split (h : Nat.card G = p^a*m) (hm : ¬ p ∣ m) (hk : Complement p K) (P : Sylow p G) :
@@ -75,6 +75,7 @@ lemma unique (hk : Complement p K) (hl : Complement p L) : K = L := by
   ext x
   exact (membership hk x).trans (membership hl x).symm
 
+omit [Finite G] hp [K.Normal] in
 lemma characteristicOfSet (h : ∀ x : G, x ∈ K ↔ ¬ p ∣ orderOf x) : K.Characteristic := by
   apply characteristic_iff_le_comap.mpr
   intro f x hx

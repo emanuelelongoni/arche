@@ -134,5 +134,32 @@ lemma central (P : Sylow 2 G) (cy : IsCyclic P) (K : Subgroup G) [K.Normal]
   exact (mul_inv_eq_iff_eq_mul.mp (mul_inv_eq_one.mp
     (Subgroup.disjoint_def.mp comp.disjoint ink inp))).symm
 
+theorem certificate [Finite G] (P : Sylow 2 G) (cy : IsCyclic P) :
+    normalizer P = centralizer (P : Set G) ∧
+    ∃ K : Subgroup G, K.Normal ∧ K.IsComplement' P ∧ Odd (Nat.card K) ∧
+      K.index = Nat.card P ∧ (∀ g, g ∈ K ↔ Odd (orderOf g)) ∧ (Odd (Nat.card G) → K = ⊤) := by
+  obtain ⟨a,ha⟩ := P.isPGroup.exists_card_eq
+  have hm : Odd P.index :=
+    Nat.coprime_two_left.mp (Nat.prime_two.coprime_iff_not_dvd.mpr P.not_dvd_index)
+  have size : Nat.card G = 2^a * P.index := by rw [← ha,P.card_mul_index]
+  obtain ⟨x,hx⟩ := IsCyclic.exists_generator (α := ↥P)
+  have ox : orderOf (x : G) = 2^a :=
+    (orderOf_injective P.subtype Subtype.coe_injective x).trans
+      ((orderOf_eq_card_of_forall_mem_zpowers hx).trans ha)
+  obtain ⟨K,hi,hk⟩ := odd_subgroup a P.index hm G size x.val ox
+  have kn := normal_odd K hk
+  have kc : Nat.card K = P.index := by
+    apply Nat.mul_right_cancel (by positivity : 0 < 2^a)
+    rw [← hi,K.card_mul_index,size,hi,mul_comm]
+  have comp : K.IsComplement' P := by
+    apply isComplement'_of_coprime
+    · rw [kc,mul_comm,P.card_mul_index]
+    · rw [kc,ha]
+      exact hm.coprime_two_right.pow_right _
+  refine ⟨central P cy K comp,K,kn,comp,kc.symm ▸ hm,hi.trans ha.symm,hk,?_⟩
+  intro ho
+  exact (eq_top_iff' _).mpr fun g => (hk g).mpr
+    (Nat.Coprime.coprime_dvd_left (orderOf_dvd_natCard g) ho.coprime_two_right).odd_of_right
+
 
 end Arche.Lessons.Astra.ExtensionsBurnsideNormalComplement1.Sign

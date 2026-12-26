@@ -70,6 +70,7 @@ import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Neighbours
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Recording
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Sum
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
+import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers

@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-cauchy
 status: draft
 title: One vertex at a time
-gist: >-
-  Around each vertex the edges form a convex polygon on a small sphere. The arm lemma says that its image is a copy, and neighbouring copies fit together.
+gist: Around each vertex the edges form a convex polygon on a small sphere. The arm lemma says that its image is
+  a copy, and neighbouring copies fit together.
 body: |-
   *The idea*
 
@@ -52,45 +52,48 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: >-
-    Let $v$ be a vertex, let $e_1,\ldots,e_n$ be the edges at $v$ in the order around $v$, and let $p_i$ be the unit vector from $v$ along $e_i$; then in one of the two directions $p_1,\ldots,p_n$ is a convex spherical polygon, its side $|p_ip_{i+1}|$ is the angle at $v$ of the facet with the edges $e_i$ and $e_{i+1}$, and its angle at $p_i$ is $\theta_{e_i}$.
+  output: Let $v$ be a vertex, let $e_1,\ldots,e_n$ be the edges at $v$ in the order around $v$, and let $p_i$ be
+    the unit vector from $v$ along $e_i$; then in one of the two directions $p_1,\ldots,p_n$ is a convex spherical
+    polygon, its side $|p_ip_{i+1}|$ is the angle at $v$ of the facet with the edges $e_i$ and $e_{i+1}$, and its
+    angle at $p_i$ is $\theta_{e_i}$.
   title: The polygon at a vertex
 - id: s2
-  output: >-
-    Let $p'_i$ be the unit vector from $f(v)$ in the direction of the image of $e_i$; then $|p'_ip'_{i+1}|=|p_ip_{i+1}|$ for all $i$ modulo $n$, and the angle at $p'_i$ is $\theta'_{e_i}$.
+  output: Let $p'_i$ be the unit vector from $f(v)$ in the direction of the image of $e_i$; then $|p'_ip'_{i+1}|=|p_ip_{i+1}|$
+    for all $i$ modulo $n$, and the angle at $p'_i$ is $\theta'_{e_i}$.
   title: Its image
   after:
   - s1
 - id: s3
-  output: >-
-    Under the assumption in (b) there is an isometry $g_v:\mathbb R^3\to E$ that agrees with $f$ on all vertices of the facets at $v$.
+  output: Under the assumption in (b) there is an isometry $g_v:\mathbb R^3\to E$ that agrees with $f$ on all vertices
+    of the facets at $v$.
   title: An isometry around each vertex
   after:
   - s1
   - s2
 - id: s4
-  output: >-
-    All $g_v$ are equal, and (b) holds.
+  output: All $g_v$ are equal, and (b) holds.
   title: Neighbours agree
   after:
   - s3
 - id: s5
-  output: >-
-    Part (a) holds.
+  output: Part (a) holds.
   title: No angle becomes smaller
   after:
   - s4
 hypotheses:
-- hypothesis: >-
-    $P$ is convex
+- hypothesis: $P$ is convex
   used_in:
   - s1
-- hypothesis: >-
-    $f$ preserves distances in each facet
+- hypothesis: $f$ preserves distances in each facet
   used_in:
   - s2
   - s3
-- hypothesis: >-
-    The condition on the angles in (b)
+- hypothesis: The condition on the angles in (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoCauchySecondLaneTwo1/Complete.lean
+  declaration: Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete.certificate
+  scope: Constructs an oriented fan at every vertex of every three-dimensional polytope via the vertex figure and
+    supporting planes. Both rigidity conclusions for every choice of fans, using projected directions for angles,
+    with the folded octahedron example.

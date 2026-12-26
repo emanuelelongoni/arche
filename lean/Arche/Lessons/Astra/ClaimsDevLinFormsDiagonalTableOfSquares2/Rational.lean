@@ -22,7 +22,7 @@ theorem which_coefficients :
   refine ⟨?_,?_,?_,?_⟩
   · intro h
     obtain ⟨d,hd⟩ := invariant h
-    have ns : ¬ IsSquare (2:ℚ) := by rw [Rat.isSquare_iff]; decide
+    have ns : ¬ IsSquare (2:ℚ) := by norm_num [Rat.isSquare_iff]
     exact ns ⟨d,by nlinarith⟩
   · refine ⟨1/3,2/3,1/3,-1/3,?_,fun x y => by ring⟩
     apply Function.bijective_iff_has_inverse.mpr
@@ -34,7 +34,7 @@ theorem which_coefficients :
       rintro ⟨x,y⟩ <;> apply Prod.ext <;> dsimp <;> ring
   · intro h
     obtain ⟨d,hd⟩ := invariant h
-    have ns : ¬ IsSquare (3:ℚ) := by rw [Rat.isSquare_iff]; decide
+    have ns : ¬ IsSquare (3:ℚ) := by norm_num [Rat.isSquare_iff]
     exact ns ⟨3*d,by nlinarith⟩
 
 end Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Rational

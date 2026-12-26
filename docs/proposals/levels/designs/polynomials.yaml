@@ -229,7 +229,7 @@ readings:
     question: Do two polynomials share a root, if nobody can find the roots?
     role: spine
     answer: >-
-      Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
+      Division with remainder tells. For two polynomials over a field, not both $0$, it finds the greatest common divisor with leading coefficient $1$, and this does not change in any larger field. For two polynomials of positive degree with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
     opening: >-
       Let $r$ be the real number with $r^3=r+1$, about $1.3247$. Then also $r^5=r^4+1$. The equation $X^3=X+1$ has two more roots, which are not real. They satisfy the second equation too, and nobody has to test it.
     able:
@@ -261,7 +261,7 @@ readings:
     question: Can one see that a factor occurs twice without finding it?
     role: spine
     answer: >-
-      Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear. Divide the common divisor by the factors that were found, as often as possible. What is left is a $p$th power, and one can take the root.
+      Yes. Take a polynomial other than $0$ over a field and compare it with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear. Let $q$ be the quotient. Divide the common divisor by what it has in common with $q$, and do this again with what is left, until nothing but constants is in common. What is left then is a $p$th power, and one can take the root.
     opening: >-
       For $X^5-X^4-3X^3+X^2+3X+1$ repeated division with remainder, begun with the polynomial and its derivative, finds $X^2-X-1$. So the golden ratio is a double root, and nobody has looked for a root. For whole numbers no fast way to find a square factor is known.
     able:

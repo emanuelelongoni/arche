@@ -93,15 +93,16 @@ lemma obstruction (hn : 5 ≤ n) (H : Subgroup (S n)) (h : Keeps H) :
     ¬ Group.IsSolvable H := by
   rintro ⟨k,hk⟩
   let s (i : ℕ) := (Subgroup.derivedSeries H i).map H.subtype
-  have h0 : Keeps (s 0) := by simpa [s,Subgroup.derivedSeries_zero] using h
+  have h0 : Keeps (s 0) := by simpa only [s,Subgroup.derivedSeries_zero,Subgroup.map_top,range_subtype] using h
   have steps (i : ℕ) (_ : i < k) : ⁅s i,s i⁆ ≤ s (i+1) := by
     simp only [s,Subgroup.derivedSeries_succ,Subgroup.map_commutator,le_refl]
-  exact (chain hn s k h0 steps).2 (by rw [s,hk,map_bot])
+  exact (chain hn s k h0 steps).2 (by simp only [s,hk,Subgroup.map_bot])
 
 theorem threeCycles (hn : 5 ≤ n) :
+    (type_of% (survives hn)) ∧
     (∀ H : Subgroup (S n), Keeps H → ¬ Group.IsSolvable H) ∧
     ¬ Group.IsSolvable (S n) ∧ ¬ Group.IsSolvable (A n) := by
-  refine ⟨obstruction hn,?_,obstruction hn _ (fun x hx => hx.mem_alternatingGroup)⟩
+  refine ⟨survives hn,obstruction hn,?_,obstruction hn _ (fun x hx => hx.mem_alternatingGroup)⟩
   rintro ⟨k,hk⟩
   exact (chain hn (Subgroup.derivedSeries (S n)) k (fun x _ => mem_top _)
     (fun i _ => (Subgroup.derivedSeries_succ _ _).symm.le)).2 hk
@@ -111,9 +112,17 @@ theorem simple (hn : 5 ≤ n) :
   have h : IsSimpleGroup (A n) := alternatingGroup.isSimpleGroup (by simpa using hn)
   have noncomm : ¬ IsMulCommutative (A n) := by
     intro ab
-    have := alternatingGroup.isMulCommutative_iff_card_le_three.mp ab
-    rw [Nat.card_fin] at this
-    omega
+    let a : Fin n := ⟨0,by omega⟩
+    let b : Fin n := ⟨1,by omega⟩
+    let c : Fin n := ⟨2,by omega⟩
+    let d : Fin n := ⟨3,by omega⟩
+    let x : A n := ⟨tri a b c,(triple (by simp [a,b]) (by simp [a,c])
+      (by simp [b,c])).mem_alternatingGroup⟩
+    let y : A n := ⟨tri a b d,(triple (by simp [a,b]) (by simp [a,d])
+      (by simp [b,d])).mem_alternatingGroup⟩
+    have e := congrArg (fun z : A n => z.val a) (mul_comm x y)
+    change (tri a b c * tri a b d) a = (tri a b d * tri a b c) a at e
+    simp [tri,mul_apply,swap_apply_def,a,b,c,d] at e
   have bad : ¬ Group.IsSolvable (A n) := by
     intro hs
     have := ((Arche.Lessons.Solvable.SimpleSolvable.simple_solvable_by_series _ h).mp hs).1
@@ -138,7 +147,8 @@ lemma stalls (hn : 5 ≤ n) :
   · rintro ⟨k,hk⟩
     have le := (Subgroup.derivedSeries_antitone (S n)) (Nat.le_succ k)
     rw [hs,hk] at le
-    exact (Subgroup.nontrivial_iff_ne_bot.mp nt) (le_bot_iff.mp le)
+    obtain ⟨x,hx,ne⟩ := witness hn
+    exact ne (mem_bot.mp (le hx.mem_alternatingGroup))
   · rintro ⟨k,hk⟩
     exact top_ne_bot ((ha k).symm.trans hk)
 
@@ -159,15 +169,15 @@ lemma small (hn : n ≤ 4) : Length n (n-1) := by
   · refine next (k := 0) ?_ ?_
     · rw [Subgroup.derivedSeries_one,throughSwaps]
       exact alternatingGroup.eq_bot_of_card_le_two (by simp)
-    · rw [Subgroup.derivedSeries_zero,← Subgroup.card_eq_one,Subgroup.card_top,Nat.card_perm,
+    · rw [Subgroup.derivedSeries_zero,ne_eq,← Subgroup.card_eq_one,Subgroup.card_top,Nat.card_perm,
         Nat.card_fin]
       decide
   · have one : Subgroup.derivedSeries (S 3) 1 = A 3 := throughSwaps 3
     refine next (k := 1) ?_ ?_
     · rw [Subgroup.derivedSeries_succ,one,← map_subtype_commutator,
         (commutator_eq_bot_iff _).mpr (alternatingGroup.isMulCommutative_of_card_le_three
-          (by simp)),map_bot]
-    · rw [one,← Subgroup.card_eq_one,nat_card_alternatingGroup,Nat.card_fin]
+          (by simp)),Subgroup.map_bot]
+    · rw [one,ne_eq,← Subgroup.card_eq_one,nat_card_alternatingGroup,Nat.card_fin]
       decide
   · have four : Nat.card (Fin 4) = 4 := Nat.card_fin 4
     have two : Subgroup.derivedSeries (S 4) 2 =
@@ -177,8 +187,8 @@ lemma small (hn : n ≤ 4) : Length n (n-1) := by
     have := alternatingGroup.kleinFour_isKleinFour four
     refine next (k := 2) ?_ ?_
     · rw [Subgroup.derivedSeries_succ,two,← Subgroup.map_commutator,← map_subtype_commutator,
-        (commutator_eq_bot_iff _).mpr IsKleinFour.isMulCommutative,map_bot,map_bot]
-    · rw [two,← Subgroup.card_eq_one,Subgroup.card_map_of_injective (A 4).subtype_injective,
+        (commutator_eq_bot_iff _).mpr IsKleinFour.isMulCommutative,Subgroup.map_bot,Subgroup.map_bot]
+    · rw [two,ne_eq,← Subgroup.card_eq_one,Subgroup.card_map_of_injective (A 4).subtype_injective,
         alternatingGroup.kleinFour_card_of_card_eq_four four]
       decide
 

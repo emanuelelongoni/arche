@@ -13,7 +13,7 @@ body: |-
 
   *Step 3.* The theorem holds. Let $k$ be the largest integer with $k\le\frac d2$, so $k\ge1$, and write $h_i=h_i(C^\circ)$ and $m_i=\binom{n-d-1+i}i$. By [[geo.polytopes.dehn-sommerville]]
   $$\binom nk=f_{d-k}=\sum_{j=0}^k\binom{d-j}{d-k}h_{d-j}=\sum_{j=0}^k\binom{d-j}{k-j}h_j\le\sum_{j=0}^k\binom{d-j}{k-j}m_j .$$
-  The last sum is $\binom nk$ too. For $\binom{d-j}{k-j}$ is the coefficient of $x^{k-j}$ in $(1-x)^{-(d-k+1)}$, and $m_j$ is that of $x^j$ in $(1-x)^{-(n-d)}$. So the sum is the coefficient of $x^k$ in $(1-x)^{-(n-k+1)}$, which is $\binom nk$. All factors $\binom{d-j}{k-j}$ are positive, so $h_j=m_j$ for all $j\le k$. By the symmetry of the $h_i$ their sum is $M(n,d)$. By [[geo.polytopes.dehn-sommerville]] (a) this is the number of the vertices of $C^\circ$, and by [[geo.walls.polar-faces]] the number of the facets of $C$. $\blacksquare$
+  The last sum is $\binom nk$ too. For $\binom{m+r-1}r$ is the number of ways to choose $r$ things from $m$ kinds, where a kind may be chosen more than once. So $\binom nk$ is this number for $k$ things from $n-k+1$ kinds. Divide the kinds into $d-k+1$ and $n-d$ kinds. If $j$ things come from the second part, there are $\binom{n-d-1+j}j=m_j$ ways for them and $\binom{d-j}{k-j}$ ways for the other $k-j$ things. All factors $\binom{d-j}{k-j}$ are positive, so $h_j=m_j$ for all $j\le k$. By the symmetry of the $h_i$ their sum is $M(n,d)$. By [[geo.polytopes.dehn-sommerville]] (a) this is the number of the vertices of $C^\circ$, and by [[geo.walls.polar-faces]] the number of the facets of $C$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true

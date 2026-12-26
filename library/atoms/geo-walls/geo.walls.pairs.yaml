@@ -1,0 +1,22 @@
+id: geo.walls.pairs
+kind: statement
+cluster: geo-walls
+status: draft
+title: In dimension four one counts pairs of walls
+gist: A simple solid of dimension 4 has as many corners as possible exactly if any two of its walls meet.
+body: |-
+  Let $P$ be a simple polytope of dimension $4$ with $n$ facets, and let $u$ be the number of the pairs of facets that have no common point. Then $P$ has
+  $$\frac{n(n-3)}2-u$$
+  vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.walls.simple
+  capability: read
+  reason: It describes simple polytopes by their facets and edges.
+relations:
+- relation: illuminates
+  target: geo.walls.upper-bound
+  reason: It explains the bound in dimension 4 and says what is missing.

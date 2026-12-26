@@ -7,13 +7,13 @@ gist: The neighbours of a corner cut it off from all others.
 body: |-
   *The answer*
 
-  (a) The $d$ vertices with exactly one coordinate $1$. (b) For example a cyclic polytope of dimension $4$ with $6$ vertices.
+  (a) The $d$ vertices with exactly one coordinate $1$. (b) For example the hull of two triangles in $\mathbb R^4$, one in the plane of the first two coordinates and one in the plane of the last two, both with $0$ inside.
 
   *The argument*
 
   *Step 1.* Two vertices of the cube are joined by an edge exactly if they differ in one coordinate. So the neighbours of $0$ are the $d$ vertices with exactly one coordinate $1$. If they are removed, no edge is left at $0$. For $d\ge2$ the vertex $(1,\dots,1)$ is also left. So there are at least two pieces. By [[geo.polytopes.balinski]] $d-1$ vertices would not be enough.
 
-  *Step 2.* By [[geo.polytopes.cyclic]] (b) there is a polytope of dimension $4$ with $6$ vertices, any two of which are joined by an edge. If some vertices are removed, any two of the others are still joined. $\blacksquare$
+  *Step 2.* Let $p_1=(1,0)$, $p_2=(0,1)$, $p_3=(-1,-1)$, and let $P\subseteq\mathbb R^4$ be the convex hull of the six points $(p_i,0)$ and $(0,p_i)$. As $p_1+p_2+p_3=0$, the point $0$ is an average of them, and they span $\mathbb R^4$. So $P$ has dimension $4$. For each $i$ let $f_i$ be the linear function on $\mathbb R^2$ with the value $1$ at $p_i$ and $-\frac12$ at the two other points. It exists, since these values have the sum $0$. The function $f_i(x_1,x_2)$ is largest on $P$ only at $(p_i,0)$, and in the same way for the second triangle. So all six points are vertices. For $i\ne k$ the function $f_i+f_k$ of $(x_1,x_2)$ has the value $\frac12$ at $(p_i,0)$ and $(p_k,0)$, the value $-1$ at the third point and $0$ on the other triangle. And $f_i(x_1,x_2)+f_k(x_3,x_4)$ has the value $1$ at $(p_i,0)$ and $(0,p_k)$ and $-\frac12$ at the other four points. So for any two of the six points the segment between them is a face, that is, an edge. If some vertices are removed, any two of the others are still joined. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -23,9 +23,9 @@ requires:
 - atom: geo.polytopes.balinski
   capability: apply
   reason: Fewer than d corners are not enough.
-- atom: geo.polytopes.cyclic
-  capability: apply
-  reason: It gives polytopes in which any two corners are joined.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: A face is the set where a linear function is largest.
 parts:
 - id: answer
   title: The answer
@@ -36,8 +36,8 @@ steps:
   output: Two vertices of the cube are joined by an edge exactly if they differ in one coordinate.
   title: Remove the neighbours
 - id: s2
-  output: By [[geo.polytopes.cyclic]] (b) there is a polytope of dimension $4$ with $6$ vertices, any two of which
-    are joined by an edge.
+  output: Let $p_1=(1,0)$, $p_2=(0,1)$, $p_3=(-1,-1)$, and let $P\subseteq\mathbb R^4$ be the convex hull of the
+    six points $(p_i,0)$ and $(0,p_i)$.
   title: No two corners apart
 lean:
   path: lean/Arche/Lessons/Next/N10Walls/CutNet.lean

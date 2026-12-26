@@ -1,0 +1,42 @@
+id: geo.walls.pairs.proof
+kind: proof
+cluster: geo-walls
+status: draft
+title: Each pair of walls that meet has one face
+gist: Euler's formula gives the number of corners from the number of faces of dimension 2, and these belong to pairs
+  of facets.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $f_0=f_2-n$. By [[geo.polytopes.euler]] $f_0-f_1+f_2-n+1=1$. Each vertex lies on exactly four edges by [[geo.walls.simple]], and each edge has two ends. So $2f_1=4f_0$. Put this in.
+
+  *Step 2.* The theorem holds. By [[geo.walls.facets]] (b) each face of dimension $2$ lies in exactly two facets, so it belongs to one pair of facets that have a common point. Conversely let two different facets have a common point. Then their intersection $F$ is a face, and it contains a vertex $v$. By Step 1 of [[geo.walls.simple.proof]] a face through $v$ that is given by two of the four walls at $v$ has the dimension $2$. A face of dimension $2$ that lies in both facets lies in $F$ and has the same dimension, so it is $F$. So the faces of dimension $2$ correspond to the pairs of facets that have a common point, and $f_2=\binom n2-u$. With Step 1 this gives $f_0=\binom n2-u-n=\frac{n(n-3)}2-u$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.walls.pairs
+requires:
+- atom: geo.polytopes.euler
+  capability: apply
+  reason: It relates the numbers of faces.
+- atom: geo.walls.facets
+  capability: apply
+  reason: Each face of dimension 2 lies in exactly two facets.
+- atom: geo.walls.simple
+  capability: apply
+  reason: Four edges and four facets meet at each corner.
+relations:
+- relation: uses
+  target: geo.walls.simple.proof
+  reason: It gives the dimension of a common part of facets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f_0=f_2-n$.
+  title: Count the corners by faces
+- id: s2
+  output: The theorem holds.
+  title: Count the faces by pairs

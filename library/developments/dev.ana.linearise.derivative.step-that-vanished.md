@@ -14,7 +14,7 @@ Now square a table of numbers. Take the matrix $S = \begin{pmatrix}1 & 0\\0 & -1
 
 $$\begin{pmatrix}1 & 0.01\\0.01 & -1\end{pmatrix}^2 = \begin{pmatrix}1.0001 & 0\\0 & 1.0001\end{pmatrix} .$$
 
-Where is the step? For numbers $0.01$ became about $0.02$. Here it has nearly vanished. Another step of the same size, $0.01$ in the first entry of the first row, comes out nearly doubled again.
+Where is the step? For numbers $0.01$ became about $0.02$. Here it has nearly vanished. Another step, with $0.01$ in the first entry of the first row and $0$ elsewhere, comes out nearly doubled again.
 
 :::write guess line
 What is the slope of "squaring" at the place $S$? Is it a number? Is it a matrix? What should it tell us about every small step?
@@ -62,7 +62,7 @@ For the square of a matrix [this is satisfied][^matrixnorm]: $H \mapsto AH + HA$
   In [the language of points and shifts](/read/dev.grp.actions.torsor.points-without-origin) $f$ takes points to points, and $Df(a)$ takes shifts to shifts. The picture shows a net of small squares near $a$. Bent, in green: its image under $f$. Straight, in red: what one gets if each point $a + h$ goes to $f(a) + Df(a)h$.
 
 :::note
-*Where you have used this.* The earth is round, and the map of your city is flat. Near a chosen point of the city, small steps on the earth become steps on the paper by a rule that is almost linear. The shorter the steps, the smaller the error in comparison with them.
+*Where you have used this.* The earth is round, and the map of your city is flat. Near a chosen point of the city, small steps on the earth become steps on the paper by a rule that is almost linear. If the map is smooth, the error divided by the length of the step tends to $0$ as the step shrinks.
 :::
 
 ::drills steps

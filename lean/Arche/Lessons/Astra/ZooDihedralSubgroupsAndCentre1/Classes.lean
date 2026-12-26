@@ -197,7 +197,22 @@ lemma count (hc : ∀ x : DihedralGroup n, conjugatesOf x = orbit x) :
         exact (eq _ _).mpr ⟨i,rfl,fun e => (he e).elim⟩
   rw [← Nat.card_congr (Equiv.ofBijective f ⟨inj,sur⟩),Nat.card_sum,Nat.card_fin,Nat.card_fin]
 
+omit [NeZero n] in
+lemma exponent_test (k : ℤ) : -(k : ZMod n) = k ↔ (n : ℤ) ∣ 2*k := by
+  rw [neg_eq_iff_add_eq_zero,← two_mul,← ZMod.intCast_zmod_eq_zero_iff_dvd,Int.cast_mul,
+    Int.cast_ofNat]
+
+lemma rotations : Set.range (r (n := n)) = (zpowers (r (1 : ZMod n)) : Set (DihedralGroup n)) := by
+  ext x
+  constructor
+  · rintro ⟨i,rfl⟩
+    exact ⟨i.val,by dsimp only; rw [r_one_zpow,Int.cast_natCast,ZMod.natCast_zmod_val]⟩
+  · rintro ⟨k,rfl⟩
+    exact ⟨k,(r_one_zpow k).symm⟩
+
 def Result (m : ℕ) [NeZero m] : Prop :=
+  (∀ k : ℤ, -(k : ZMod m) = k ↔ (m : ℤ) ∣ 2*k) ∧
+  Set.range (r (n := m)) = (zpowers (r (1 : ZMod m)) : Set (DihedralGroup m)) ∧
   (∀ x : DihedralGroup m, conjugatesOf x = orbit x ∧ (conjugatesOf x).ncard = size x ∧
     (centralizer ({x} : Set (DihedralGroup m)) : Set (DihedralGroup m)) = stabil x) ∧
   (Odd m → Nat.card (ConjClasses (DihedralGroup m)) = (m+3)/2 ∧
@@ -209,7 +224,7 @@ def Result (m : ℕ) [NeZero m] : Prop :=
 lemma conclude (hc : ∀ x : DihedralGroup n, conjugatesOf x = orbit x)
     (hz : ∀ x : DihedralGroup n, (centralizer ({x} : Set (DihedralGroup n)) :
       Set (DihedralGroup n)) = stabil x) : Result n := by
-  refine ⟨fun x => ⟨hc x,by rw [hc,orbit_card],hz x⟩,?_,?_,?_⟩
+  refine ⟨exponent_test,rotations,fun x => ⟨hc x,by rw [hc,orbit_card],hz x⟩,?_,?_,?_⟩
   · intro ho
     rw [count hc,ite_eq_right (Nat.not_even_iff_odd.mpr ho)]
     obtain ⟨m,hm⟩ := ho

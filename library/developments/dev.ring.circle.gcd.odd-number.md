@@ -67,7 +67,7 @@ So in $T$ unique factorisation must fail. Indeed the function $\sin t\cos t$ has
 
 ## A function is a list of points
 
-Put $u = e^{it}$. A sum $h = \sum c_ku^k$ with complex $c_k$, where $k$ may be negative, becomes a polynomial in $u$ if one multiplies it by a power of $u$. So it is a constant times a power of $u$ times factors $u - a$ with $a \ne 0$, if it is not $0$. We call these $a$ the [*zeros*][^order] of $h$, and count each as often as its factor occurs. The constants other than $0$ and the powers of $u$ are the units here. So up to units $h$ is a list of points of the plane without $0$.
+Put $u = e^{it}$. A sum $h = \sum c_ku^k$ with complex $c_k$, where $k$ may be negative, becomes a polynomial in $u$ if one multiplies it by a power of $u$. So it is a constant times a power of $u$ times factors $u - a$ with $a \ne 0$, if it is not $0$. We call these $a$ the [*zeros*][^order] of $h$, and count each as often as its factor occurs. The units are here the functions $cu^k$ with a constant $c \ne 0$ and an integer $k$. So up to units $h$ is a list of points of the plane without $0$.
 
 [^order]: For $t$ real, $u = e^{it}$ lies on the unit circle. So the zeros of $h$ as a function of $t$ are only those zeros $a$ that lie on the circle.
 
@@ -113,7 +113,7 @@ Now return to $f = \sin t\cos t$ and $g = \sin t\,(\cos t + \sin t - 1)$. All th
 :::pause
 Which lists of points belong to common divisors of $f$ and $g$? Is there one that contains all the others?
 +++
-The list must be a part of the common list $0, \tfrac\pi2, \pi$, and it must have an even number of points. So it is empty, or it consists of two of the three points. The empty one belongs to the constants, and the three pairs belong to $\sin t$, $\cos t + \sin t - 1$ and $1 + \cos t - \sin t$. None of the three pairs contains the others. So there are three common divisors that cannot be enlarged, and no greatest one.
+The list must be a part of the common list $0, \tfrac\pi2, \pi$, and it must have an even number of points. So it is empty, or it consists of two of the three points. The empty one belongs to the constants, and the three pairs belong to $\sin t$, $\cos t + \sin t - 1$ and $1 + \cos t - \sin t$. None of the three pairs contains the others. So up to constant factors there are three common divisors that cannot be enlarged, and there is no greatest one.
 :::
 
 This is the reason: *three points are common, a common divisor can take only two of them, and it matters which one is left out.*
@@ -129,7 +129,7 @@ Let $f, g \ne 0$ be in $T$, and let $m$ be the number of their common zeros on t
 :::pause
 Prove the third statement. *Hint:* a greatest common divisor would belong to a list that contains the lists of all common divisors. Which point is missing in it?
 +++
-Common divisors belong to the parts of the common list that contain with each $a$ off the circle also $1/\bar a$, and that have an even number of points on the circle. Suppose that one such part $E$ contains all the others. Since $m$ is odd, one point $p$ of the circle occurs in $E$ less often than in the common list. There is a common zero $q \ne p$ on the circle. Take the common list without one copy of $q$. This has an even number of points on the circle, and it contains $p$ as often as the common list. So it is not contained in $E$, a contradiction.
+Common divisors belong to the parts of the common list in which $a$ and $1/\bar a$ occur equally often for each $a$ off the circle, and that have an even number of points on the circle. Suppose that one such part $E$ contains all the others. Since $m$ is odd, one point $p$ of the circle occurs in $E$ less often than in the common list. There is a common zero $q \ne p$ on the circle. Take the common list without one copy of $q$. This has an even number of points on the circle, and it contains $p$ as often as the common list. So it is not contained in $E$, a contradiction.
 :::
 
 In the first case one can take the whole common list. In the second one leaves out one copy of the only point there is. Every other allowed part is contained in what remains.

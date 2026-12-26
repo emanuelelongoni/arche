@@ -1,0 +1,28 @@
+id: logic.ordinals.purse
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: Paying with gold, silver and copper
+gist: A purse from which one pays coin by coin, with change as large as one likes, is empty in the end, and an ordinal
+  says how far away the end is.
+body: |-
+  A purse contains finitely many gold, silver and copper coins. In each move one coin is paid. For a gold coin one gets back any number of silver coins that one wishes, for a silver coin any number of copper coins, and for a copper coin nothing. For a purse with $g$ gold, $s$ silver and $c$ copper coins let
+  $$\rho(g,s,c)=\omega^2\cdot g+\omega\cdot s+c.$$
+
+  (a) Each move makes $\rho$ smaller. So after finitely many moves the purse is empty.
+
+  (b) If there is a gold or a silver coin in the purse, then for each number $N$ one can play for more than $N$ moves. If there is none, the play has exactly $c$ moves.
+
+  (c) Let $\sigma$ be a map from the purses to the ordinals that becomes smaller with each move. Then $\sigma(g,s,c)\ge\rho(g,s,c)$ for all purses.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: Sums and products of ordinals.
+relations:
+- relation: illuminates
+  target: logic.sets.normal-form
+  reason: The purse is written with digits in base omega.

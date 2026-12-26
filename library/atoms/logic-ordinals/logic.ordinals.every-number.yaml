@@ -1,0 +1,21 @@
+id: logic.ordinals.every-number
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: Every countable number of rounds is needed
+gist: For each countable ordinal there is a closed bounded set of numbers that becomes empty in exactly the round
+  after it.
+body: |-
+  Let $\alpha$ be a finite or countable ordinal. There is a closed and bounded set $F$ of real numbers, finite or countable, with
+  $$F_\alpha\ne\varnothing,\qquad F_{\alpha+1}=\varnothing.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.ordinals.erasing
+  capability: read
+  reason: What is left after a number of rounds.
+- atom: logic.ordinals.erasing-ends
+  capability: read
+  reason: More than countably many rounds are never needed.

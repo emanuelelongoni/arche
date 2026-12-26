@@ -1,0 +1,23 @@
+id: geo.helly.smallest-ball
+kind: statement
+cluster: geo-helly
+status: draft
+title: The smallest ball around a compact set
+gist: Exactly one smallest ball contains a compact set, and its centre is an average of points of the set on its
+  boundary.
+body: |-
+  Let $S\subseteq\mathbb R^n$ be compact and not empty.
+
+  (a) Among all closed balls that contain $S$ there is one with the smallest radius, and only one.
+
+  (b) Let $B$ be a closed ball with the centre $c$ and the radius $R\ge0$ that contains $S$, and let $T$ be the set of the points of $S$ at the distance $R$ from $c$. Then $B$ is the smallest ball if and only if $c\in\operatorname{conv}T$.
+
+  (c) There is a subset of $S$ with at most $n+1$ points that has the same smallest ball as $S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: geo.convex.caratheodory
+  reason: It says why n plus one points are enough to hold the ball.

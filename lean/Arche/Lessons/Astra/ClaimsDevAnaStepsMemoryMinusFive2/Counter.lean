@@ -33,7 +33,7 @@ theorem bad : ¬ Converges 1 0 2 0 ∧ ¬ Converges 3 (-2) 0 (-1) := by
     have r := hn n le_rfl
     have np : (n:ℝ) ≠ 0 := by positivity
     have zn : z n n = 2 := by unfold z; field_simp
-    simp [zn,← mul_div_assoc,np] at r
+    norm_num [zn,np] at r
   · intro hc
     let z := fun n k : ℕ => (2:ℝ)^k / 2^n
     have result := hc ℝ 1 0 one_pos le_rfl (fun _ _ => 0) (fun _ => 0)

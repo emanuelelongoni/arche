@@ -32,12 +32,12 @@ theorem twiceOdd {G : Type*} [Group G] {m : ℕ} (hg : Nat.card G = 2*m) (hm : O
     obtain ⟨Q,hQ⟩ := memSome (p := 2) (k := 1) (g := t) (by simpa using ht)
     obtain ⟨g,rfl⟩ := MulAction.exists_smul_eq G P Q
     have ha : g*s*g⁻¹ ∈ g • P := ⟨s,hP,rfl⟩
-    obtain ⟨_,_,only⟩ := (Nat.card_eq_two_iff' (1 : g • P)).mp (card (g • P))
+    obtain ⟨_,_,only⟩ := (Nat.card_eq_two_iff' (1 : ↥(g • P : Sylow 2 G))).mp (card (g • P))
     have hn : s ≠ 1 := by intro e; rw [e,orderOf_one] at hs; contradiction
     have hn' : t ≠ 1 := by intro e; rw [e,orderOf_one] at ht; contradiction
-    refine isConj_iff.mpr ⟨g,congrArg Subtype.val ?_⟩
-    exact (only ⟨_,ha⟩ fun h => hn (conj_eq_one_iff.mp (congrArg Subtype.val h))).trans
+    have e := (only ⟨_,ha⟩ fun h => hn (conj_eq_one_iff.mp (congrArg Subtype.val h))).trans
       (only ⟨_,hQ⟩ fun h => hn' (congrArg Subtype.val h)).symm
+    exact isConj_iff.mpr ⟨g,congrArg Subtype.val e⟩
   · obtain ⟨P⟩ := Sylow.nonempty (p := 2) (G := G)
     have h := P.toSubgroup.index_mul_card
     rw [hg, show Nat.card P.toSubgroup = 2 from card P] at h
@@ -51,9 +51,11 @@ theorem twiceOdd {G : Type*} [Group G] {m : ℕ} (hg : Nat.card G = 2*m) (hm : O
         {1, sr (- -i)} at h
       rwa [neg_neg] at h
     have e := Set.ext_iff.mp he u
+    rw [commute_iff_eq,eq_comm]
     simpa only [SetLike.mem_coe,Subgroup.mem_centralizer_singleton_iff, Set.mem_insert_iff,
-      Set.mem_singleton_iff,Commute,SemiconjBy] using e
+      Set.mem_singleton_iff] using e
 
+attribute [local reducible] ZMod
 abbrev D := DihedralGroup 0
 
 def act : D → ℤ → ℤ
@@ -104,7 +106,7 @@ lemma conjPair (c d : ℤ) (g : D) :
         ⟨mirror c, Or.inr rfl,rfl⟩)
     exact (show _ ∨ _ from e).resolve_left fun a => by
       have b := conj_eq_one_iff.mp a
-      simp [mirror,one_def] at b
+      simp [mirror,← r_zero] at b
   · intro h
     ext u
     constructor

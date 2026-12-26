@@ -52,6 +52,7 @@ theorem certificate :
   · refine (count (ZMod 7) first (Finset.univ.erase 4) ?_).trans (by decide)
     intro i
     by_cases hi : i = 4 <;> simp [first, hi]
+    decide
   · refine (count ℝ first Finset.univ ?_).trans (by simp)
     intro i
     by_cases hi : i = 4 <;> norm_num [first, hi]

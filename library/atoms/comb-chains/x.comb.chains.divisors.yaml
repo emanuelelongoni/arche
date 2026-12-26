@@ -1,0 +1,24 @@
+id: x.comb.chains.divisors
+kind: problem
+cluster: comb-chains
+status: draft
+title: Divisors of which none divides another
+gist: Find the largest number of divisors of a number such that none of them divides another one, for a product
+  of different primes and for a number with two primes.
+body: |-
+  How many divisors of $N$ can one choose at most, if none of them may divide another one,
+
+  (a) for $N=2\cdot3\cdot5\cdot7\cdot11\cdot13=30030$,
+
+  (b) for $N=2^a3^b$ with $a,b\ge0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.sperner
+  capability: apply
+  reason: A product of different primes has divisors that correspond to subsets.
+cue: named
+difficulty:
+- idea

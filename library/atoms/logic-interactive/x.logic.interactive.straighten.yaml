@@ -1,0 +1,26 @@
+id: x.logic.interactive.straighten
+kind: problem
+cluster: logic-interactive
+status: draft
+title: Why one does not simplify the polynomial
+gist: Replace every power of a variable by the variable itself, and look at the value in the middle of the cube.
+body: |-
+  Let $g$ be a polynomial in $X_1,\ldots,X_n$ with rational coefficients, where $n\ge1$. Multiply out and replace every power $X_i^k$ with $k\ge1$ by $X_i$. Let $f$ be the polynomial that arises.
+
+  (a) Show that $f(x)=g(x)$ for all $x\in\{0,1\}^n$.
+
+  (b) Show that $f\bigl(\frac12,\ldots,\frac12\bigr)$ is the mean of the $2^n$ values of $g$ at the points of $\{0,1\}^n$.
+
+  (c) Let $g$ be the polynomial of [[logic.interactive.counting]] for the clauses "$a$ or $b$" and "not $a$, or $c$", now with rational coefficients. Calculate $f$ and the values of $f$ and $g$ at $\bigl(\frac12,\frac12,\frac12\bigr)$.
+
+  (d) Suppose that for each list of clauses the value $f\bigl(\frac12,\ldots,\frac12\bigr)$ could be calculated in polynomial time. What would follow for $\mathbf P$ and $\mathbf{NP}$?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.interactive.counting
+  capability: apply
+cue: hinted
+difficulty:
+- idea

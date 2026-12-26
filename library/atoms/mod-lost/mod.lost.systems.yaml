@@ -1,0 +1,34 @@
+id: mod.lost.systems
+kind: statement
+cluster: mod-lost
+status: draft
+title: Injective means that equations without contradiction can be solved
+gist: A module is injective exactly if every system of linear equations with right sides in it has a solution in
+  it, as soon as no combination of the equations reads 0 = e with e ≠ 0.
+body: |-
+  Let $R$ be a ring with $1$ and $E$ a left $R$-module. A *system* consists of a set $J$ of unknowns, a set $I$ of equations, coefficients $r_{ij}\in R$ for $i\in I$, $j\in J$, of which for each $i$ only finitely many are different from $0$, and right sides $e_i\in E$. Both sets may be infinite. A *solution* is a family $(y_j)_{j\in J}$ in $E$ with
+  $$\sum_{j}r_{ij}y_j=e_i\qquad\text{for all }i\in I .$$
+  The system is *consistent* if $\sum_ic_ie_i=0$ for each family $(c_i)_{i\in I}$ in $R$ with only finitely many entries different from $0$ and with $\sum_ic_ir_{ij}=0$ for all $j$.
+
+  A system with a solution is consistent. The following are equivalent.
+
+  (a) $E$ is injective.
+
+  (b) Every consistent system with right sides in $E$ has a solution in $E$.
+
+  (c) Every consistent system with a single unknown and right sides in $E$ has a solution in $E$. It may have infinitely many equations.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: read
+  reason: The definition of an injective module.
+relations:
+- relation: illuminates
+  target: mod.exact.baer
+  reason: A map from a left ideal is a system with a single unknown.
+- relation: same-idea-as
+  target: mod.grid.divisible
+  reason: There the systems are finite and the ring is a principal ideal domain.

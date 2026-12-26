@@ -1,0 +1,30 @@
+id: x.logic.truth.root-of-two
+kind: problem
+cluster: logic-truth
+status: draft
+title: A world in which the root of two is a fraction
+gist: That no fraction has the square 2 cannot be derived from the rules for calculating, even if every number is
+  even or odd.
+body: |-
+  Let $\varepsilon$ be the sentence "every number is even or odd", that is, for every $x$ there is $y$ with $x=y+y$ or $x=y+y+1$. Let $\rho$ be the sentence "there are no $x$ and $y$ with $y\ne0$ and $x\cdot x=y\cdot y+y\cdot y$". Both are true in $\mathbb N$.
+
+  (a) Show that $\varepsilon$ cannot be derived from the counting rules together with $\rho$.
+
+  (b) Show that $\rho$ cannot be derived from the counting rules together with $\varepsilon$. *Hint:* admit more coefficients.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.eg-even-or-odd
+  capability: apply
+  reason: A world of polynomials in which the counting rules hold.
+- atom: logic.truth.counting-rules
+  capability: apply
+  reason: The rules that have to be checked.
+exercises:
+- atom: logic.truth.counting-rules
+  capability: apply
+cue: hinted
+difficulty:
+- idea

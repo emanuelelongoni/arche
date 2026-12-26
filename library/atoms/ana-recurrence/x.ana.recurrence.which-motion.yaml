@@ -1,0 +1,24 @@
+id: x.ana.recurrence.which-motion
+kind: problem
+cluster: ana-recurrence
+status: draft
+title: Find the motion of a set
+gist: Which measure belongs to a pattern of period five, and which to a set of long but rare blocks?
+body: |-
+  Write a set $S\subseteq\mathbb N$ as the sequence $s=(s_0,s_1,\ldots)$ with $s_i=1$ for $i\in S$ and $s_i=0$ otherwise. For a word $w$ of zeros and ones of length $m$ let $c_N(w)$ be the number of the $i<N$ with $s_is_{i+1}\cdots s_{i+m-1}=w$. If $\frac{c_N(w)}N$ converges for every $w$, the limits are the measures of the sets of all sequences that begin with $w$, for one measure $\mu$ on $\{0,1\}^{\mathbb N}$ that the shift $T$ preserves. Let $A$ be the set of the sequences that begin with $1$.
+
+  (a) Let $S$ consist of the numbers that leave $0$ or $2$ on division by $5$. Find $\mu$. For which $n\ge1$ is $\mu(A\cap T^{-n}(A))=0$? Is the square of $5$ among them?
+
+  (b) Let $S$ consist of the numbers $10^j+i$ with $j\ge1$ and $0\le i<j$. Find $\mu$. Which property of $S$ does $\mu$ not see?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.ergodic.correspondence
+  capability: explain
+- atom: ana.recurrence.eg-first-digit
+  capability: reconstruct
+cue: hinted
+difficulty:
+- coordination

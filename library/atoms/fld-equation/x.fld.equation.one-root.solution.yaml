@@ -1,0 +1,52 @@
+id: x.fld.equation.one-root.solution
+kind: solution
+cluster: fld-equation
+status: draft
+title: Three discriminants
+gist: The discriminants are 49, 81, 229 and a square again, and for the cube root of 2 one needs the square root
+  of minus 3.
+body: |-
+  *The answer*
+
+  (a) $3a^2+4a-14$ and $-3a^2-5a+14$. (b) For the first and the third one. (c) $K=\mathbb Q(\sqrt{-3})$.
+
+  *The argument*
+
+  *Step 1.* The other roots of $x^3-7x+7$ are $3a^2+4a-14$ and $-3a^2-5a+14$. Here $D=4\cdot343-27\cdot49=49$, so we may take $\delta=7$. From $a^3=7a-7$ we get $a^4=7a^2-7a$. So
+  $$(3a^2-7)(6a^2+9a-28)=18a^4+27a^3-126a^2-63a+196=(126a^2-126a)+(189a-189)-126a^2-63a+196=7 .$$
+  So $\frac7{f'(a)}=6a^2+9a-28$. By [[fld.equation.other-roots]] the other roots are $\frac12(-a\pm(6a^2+9a-28))$.
+
+  *Step 2.* The field of one root contains the others for $x^3-3x+1$ and $x^3-21x-7$, and not for $x^3-4x+1$. None of the three has a rational root, since only $\pm1$ and $\pm7$ are possible, so they are irreducible. The discriminants are $108-27=81=9^2$, $256-27=229$ and $4\cdot9261-27\cdot49=35721=189^2$. The number $229$ is not a square.
+
+  *Step 3.* The field in (c) is $\mathbb Q(\sqrt{-3})$. The discriminant of $x^3-2$ is $-108=(6\sqrt{-3})^2$. The three roots are $a$, $\omega a$ and $\omega^2a$ with the real number $a=\sqrt[3]2$ and $\omega=\frac{-1+\sqrt{-3}}2$. If $K$ contains $\omega$, the property holds. Conversely suppose that $K$ has the property. If $x^3-2$ is irreducible over $K$, then $D$ is a square in $K$ by [[fld.equation.other-roots]], and $\sqrt{-3}\in K$. If it is not irreducible, one root lies in $K$, so all roots do, and $\omega$ is a quotient of two of them. So the fields with the property are those that contain $\omega$, and the smallest one is $\mathbb Q(\omega)=\mathbb Q(\sqrt{-3})$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.equation.one-root
+requires:
+- atom: fld.equation.other-roots
+  capability: apply
+  reason: The formula and the condition.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The other roots of $x^3-7x+7$ are $3a^2+4a-14$ and $-3a^2-5a+14$.
+  title: The formula for the first cubic
+- id: s2
+  output: The field of one root contains the others for $x^3-3x+1$ and $x^3-21x-7$, and not for $x^3-4x+1$.
+  title: Three discriminants
+- id: s3
+  output: The field in (c) is $\mathbb Q(\sqrt{-3})$.
+  title: Cube roots of two
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/OneRoot.lean
+  declaration: Arche.Lessons.Next.N3Equation.OneRoot.one_root
+  scope: (a) for three different roots in any field over Q, in one of the two orders; (b) for every complex root
+    of each of the three cubics; (c) the fields between Q and C with the property are exactly those that contain
+    ω, and Q(√-3)=Q(ω) is the smallest. All three steps follow the prose and use the certificate of fld.equation.other-roots.
+    In (c) the cube root a is any complex one, not the real one.

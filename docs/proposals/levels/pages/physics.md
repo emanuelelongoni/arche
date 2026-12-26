@@ -88,7 +88,7 @@ Paths that make something stationary.
    - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction)
 2. **Why do planets move on ellipses?** 4 atoms.
 3. **How do coupled things oscillate?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits)
 
 ## Small things
 
@@ -142,7 +142,7 @@ Statistics and fields.
 1. **Why do velocities not add?** 2 atoms.
    - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **What do four-vectors, circles and spinors share?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
    - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)
 
 <a id="gauge"></a>

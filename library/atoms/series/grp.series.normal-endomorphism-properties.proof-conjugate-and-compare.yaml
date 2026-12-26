@@ -49,24 +49,29 @@ annotations:
   uses_note:
   - '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
   packaging:
-  - 'Direct. Part 3 is [[tech.evaluate-a-product-two-ways]]: the one element $f(g x g^{-1})$ is evaluated
-    by two different rules.'
+  - 'Direct. Part 3 is [[tech.evaluate-a-product-two-ways]]: the one element $f(g x g^{-1})$ is evaluated by two
+    different rules.'
 requires:
 - atom: grp.series.normal-endomorphism
   capability: interpret
-  reason: Move conjugation across the given maps to check normality of compositions and invariance of subgroup
-    images.
+  reason: Move conjugation across the given maps to check normality of compositions and invariance of subgroup images.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: Use that the inverse bijection is a homomorphism when moving conjugation back through it.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Evaluate the image of a conjugate using the homomorphism law before comparing with the normality
-    rule.
+  reason: Evaluate the image of a conjugate using the homomorphism law before comparing with the normality rule.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: Know images of subgroups are subgroups before testing their normality.
 - atom: grp.cosets.centraliser
   capability: interpret
-  reason: Recognise the equality after cancellation as centralising the image and interpret the surjective
-    case as membership in the centre.
+  reason: Recognise the equality after cancellation as centralising the image and interpret the surjective case
+    as membership in the centre.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/NormalEndomorphisms.lean
+  declaration: Arche.Lessons.GroupSeries.NormalEndomorphisms.normal_endomorphisms
+  scope: 'All three parts, for an arbitrary group: composites, powers and inverses, images of normal subgroups and
+    of the powers, and the criterion with the centraliser of the image together with its surjective case. It follows
+    the prose: conjugation is moved past the maps, and f(gxg⁻¹) is computed in two ways. The closing remarks on
+    kernels and on endomorphisms that are not normal belong to other atoms and are not formalised.'

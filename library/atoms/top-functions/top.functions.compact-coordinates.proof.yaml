@@ -1,0 +1,53 @@
+id: top.functions.compact-coordinates.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: A continuous bijection onto the image
+gist: The list of values is continuous and one to one, and from a compact space to a Hausdorff space this is enough.
+body: |-
+  *The idea*
+
+  The list of all values is a map to a cube. Nothing has to be checked but that it is continuous and one to one. Compactness does the rest.
+
+  *The argument*
+
+  *Step 1.* The map $e$ is an embedding. Each coordinate of $e$ is one of the functions $f$, so $e$ is continuous by [[top.built.product-map]] (b). It is injective by the assumption on $F$. The cube $[0,1]^F$ is a Hausdorff space, since two different points differ in some coordinate, and there they can be separated. So $e(X)$ is a Hausdorff space. By [[top.infinity.bijection]] the continuous bijection $X\to e(X)$ is a homeomorphism.
+
+  *Step 2.* The image is closed, and the topology of $X$ is the coarsest one for which all $f\in F$ are continuous. As the image of a compact space $e(X)$ is compact. By [[top.sep.compact]] each point outside has an open neighbourhood that does not meet it. The open sets of $X$ are the inverse images of the open sets of the cube. So they are unions of finite intersections of sets $f^{-1}(W)$ with $f\in F$ and $W$ open in $[0,1]$. These sets are open in every topology for which all $f\in F$ are continuous. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.compact-coordinates
+requires:
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+- atom: top.built.product-map
+  capability: apply
+  reason: A map to the cube is continuous if each coordinate is.
+- atom: top.sep.compact
+  capability: apply
+  reason: Compact subsets of a Hausdorff space are closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $e$ is an embedding.
+  title: The map is an embedding
+- id: s2
+  output: The image is closed, and the topology of $X$ is the coarsest one for which all $f\in F$ are continuous.
+  title: The image is closed and the topology is the coarsest
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/CompactCoordinates.lean
+  declaration: Arche.Lessons.Next.N4Functions.CompactCoordinates.compact_coordinates
+  scope: 'The whole statement: e is an embedding with closed image; every topology for which all f in F are continuous
+    contains the topology of X; X is a Hausdorff space. Same route: e is continuous coordinate by coordinate and
+    injective, the cube is Hausdorff, and the continuous bijection from the compact space X to e(X) is a homeomorphism
+    (the cited lemma, from Mathlib); then the image is closed by separating a point from a compact set, and open
+    sets are unions of finite intersections of sets f^{-1}(W).'

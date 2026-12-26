@@ -1,0 +1,81 @@
+id: fld.between.closed-steps.proof
+kind: proof
+cluster: fld-between
+status: draft
+title: Four numbers in a row
+gist: Neither star makes a number of steps larger, so going over and back squeezes the closure between two equal
+  numbers.
+body: |-
+  *The idea*
+
+  If one step on one side costs at most one step on the other side, then nothing can be lost on the way over and back. The first two steps are the two halves of the theorem of Artin, read without assuming that the group is finite.
+
+  *The argument*
+
+  Both stars reverse inclusions, $M\subseteq M^{**}$, $H\subseteq H^{**}$ and $M^{***}=M^*$, $H^{***}=H^*$, by [[grp.order.galois-closure]].
+
+  *Step 1.* If $[M':M]=n$ is finite, then $[M^*:M'^*]\le n$. Two elements $\sigma,\tau$ of $M^*$ lie in the same coset of $M'^*$ exactly if $\tau^{-1}\sigma$ fixes $M'$, that is, if $\sigma$ and $\tau$ agree on $M'$. So the cosets give different embeddings $M'\to L$ over $M$. By [[fld.embeddings.count]] there are at most $n$ of these.
+
+  *Step 2.* If $[H':H]=n$ is finite, then $[H^*:H'^*]\le n$. Let $\sigma_1H,\dots,\sigma_nH$ be the cosets of $H$ in $H'$. For $u\in H^*$ the element $\sigma_i(u)$ depends only on the coset. Suppose that $u_1,\dots,u_{n+1}\in H^*$ are linearly independent over $H'^*$. The $n$ equations
+  $$\sum_{j=1}^{n+1}\sigma_i(u_j)\,x_j=0\qquad(i=1,\dots,n)$$
+  have a solution in $L$ that is not zero. Choose one with as few entries different from $0$ as possible, and multiply it such that some entry $x_k$ is $1$. Let $\tau\in H'$. The cosets $\tau\sigma_iH$ are again all cosets. So applying $\tau$ permutes the equations, and the elements $\tau(x_j)$ are a solution too. The difference of the two solutions is $0$ at $k$ and wherever $x_j=0$, so it has fewer entries different from $0$, and it is zero. So all $x_j$ are fixed by $H'$ and lie in $H'^*$. The equation for the coset $H$ is $\sum_ju_jx_j=0$, a relation over $H'^*$, a contradiction.
+
+  *Step 3.* The claims on closed fields and groups in (a) and (b) hold. Let $M$ be closed and $[M':M]=n$. By the first step $[M^*:M'^*]\le n$ is finite. So we may apply the second step to $M'^*\subseteq M^*$, and get
+  $$n=[M':M]\le[M'^{**}:M]=[M'^{**}:M^{**}]\le[M^*:M'^*]\le n .$$
+  So all these numbers are equal. The first equality gives $M'=M'^{**}$, and the last one $[M^*:M'^*]=n$. In the same way let $H$ be closed and $[H':H]=n$. Then
+  $$n=[H':H]\le[H'^{**}:H]=[H'^{**}:H^{**}]\le[H^*:H'^*]\le n,$$
+  where the first step is applied to $H'^*\subseteq H^*$, and $H'=H'^{**}$.
+
+  *Step 4.* Part (c) holds. The trivial group is closed, since $1^*=L$ and $L^*=1$. By the third step every finite $H$ is closed and $[L:L^H]=[H:1]$. The field $L^G$ is closed, since $L^G=G^*$ and $G^{***}=G^*$. So by the third step every field of finite degree over it is closed. $\blacksquare$
+
+  *Remarks*
+
+  Part (c) contains the theorem of Artin and both directions of the correspondence for finite Galois extensions. What the stars do for any relation, and what is only true for fields, can now be told apart. The first is that closed things correspond, and the second is the count of the steps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.between.closed-steps
+requires:
+- atom: fld.embeddings.count
+  capability: apply
+  reason: There are at most as many embeddings as the degree.
+- atom: fld.galois.artin.proof-by-equations
+  capability: adapt
+  reason: The shortest solution of a system of equations is fixed by the group.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: Both stars reverse inclusions, and three stars are the same as one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $[M':M]=n$ is finite, then $[M^*:M'^*]\le n$.
+  title: Fields to groups
+- id: s2
+  output: If $[H':H]=n$ is finite, then $[H^*:H'^*]\le n$.
+  title: Groups to fields
+- id: s3
+  output: The claims on closed fields and groups in (a) and (b) hold.
+  title: Closed fields and groups
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Two starting points
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/ClosedSteps.lean
+  declaration: Arche.Lessons.Next.N3Between.ClosedSteps.closed_steps
+  scope: 'Parts (a), (b) and (c) for every field L and every group G, finite or not, with a faithful action on L
+    by field automorphisms (the same thing as a group of automorphisms of L); the subfields need not contain the
+    fixed field of G. The proof follows the four steps: the cosets as different embeddings (at most n of them, cited
+    from Mathlib), the equations indexed by the cosets with a solution that has the fewest nonzero entries, the
+    chain of four numbers in both directions, and the two starting points. The closing remarks are not formalised.'

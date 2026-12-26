@@ -1,0 +1,47 @@
+id: x.comb.degrees.in-a-row.solution
+kind: solution
+cluster: comb-degrees
+status: draft
+title: Invite a guest whom everybody knows
+gist: Add a vertex that is joined to all others, find a round, and send the guest away.
+body: |-
+  *The answer*
+
+  $n-2$ is not enough.
+
+  *The argument*
+
+  *Step 1.* $G$ has a path through all vertices. For $n=1$ this is clear. For $n\ge2$ add a vertex $z$ and join it to all others. The new graph has $n+1\ge3$ vertices. Two vertices that are not neighbours are different from $z$, and their degrees have grown by $1$ each. So their sum is at least $n+1$. By [[comb.graphs.ore]] there is a cycle through all vertices. Remove $z$ from it.
+
+  *Step 2.* For even $n=2m\ge4$ the first graph in [[comb.degrees.eg-two-families]] has degrees with the sum $n-2$ and is not connected. So it has no path through all vertices. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.degrees.in-a-row
+requires:
+- atom: comb.graphs.ore
+  capability: apply
+  reason: It gives a cycle through all vertices of the larger graph.
+- atom: comb.degrees.eg-two-families
+  capability: apply
+  reason: Two families without a common friend miss the condition by one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ has a path through all vertices.
+  title: The additional vertex
+- id: s2
+  output: For even $n=2m\ge4$ the first graph in [[comb.degrees.eg-two-families]] has degrees with the sum $n-2$
+    and is not connected.
+  title: One less is not enough
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Rounds.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Rounds.inARow
+  scope: 'The path is found as in the prose: one more vertex joined to all others, the theorem of Ore (from the
+    proof by reversing in the same file), and its removal from the cycle. For every even n=2m>=4 the first graph
+    of the two families has the sums n-2 and no path through all vertices, so n-2 is not enough.'

@@ -1,0 +1,63 @@
+id: fld.power.returning.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: A question about roots becomes one about a permutation
+gist: The q-th power is a permutation whose n-th repetition does nothing, so repeating it m times and g times fixes
+  the same elements.
+body: |-
+  *The argument*
+
+  Let $\varphi:K\to K$ be the map $x\mapsto x^q$. It is an automorphism with $\varphi^n=\mathrm{id}$ [[fld.frobenius.finite]].
+
+  *Step 1.* The maps $\varphi^m$ and $\varphi^g$ fix the same elements. If $\varphi^g(x)=x$, then $\varphi^m(x)=x$, because $g$ divides $m$. Conversely write $g=um+vn$ with integers $u,v$. Since $\varphi$ is bijective, negative powers make sense, and $\varphi^g=(\varphi^m)^u(\varphi^n)^v=(\varphi^m)^u$. So $\varphi^m(x)=x$ implies $\varphi^g(x)=x$.
+
+  *Step 2.* The equation $x^{q^g}=x$ has exactly $q^g$ solutions in $K$. Since $g$ divides $n$, the number $q^g-1$ divides $q^n-1$. So $X^{q^g-1}-1$ divides $X^{q^n-1}-1$. Multiply both by $X$. Then $X^{q^g}-X$ divides $X^{q^n}-X$. The second polynomial has all $q^n$ elements of $K$ as roots [[fld.finite.quoted-power-identity]], so it is the product of the different factors $X-a$ with $a\in K$. Its divisor $X^{q^g}-X$ is a product of $q^g$ of them.
+
+  *Step 3.* The statement on the set holds. Its elements are those that the automorphism $\varphi^g$ fixes, and they form a subfield. The rest is in the first two steps.
+
+  *Step 4.* The formula for the greatest common divisor holds. The group $K^\times$ is cyclic with $q^n-1$ elements [[grp.abelian.finite-subgroup-of-field-cyclic]]. In such a group $x^k=1$ has exactly $\gcd(k,q^n-1)$ solutions. For $k=q^m-1$ the solutions are the nonzero elements of the set, and there are $q^g-1$ of them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.returning
+requires:
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: The qth power is an automorphism of order n that fixes F.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: The equation for all elements.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The nonzero elements form a cyclic group.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps $\varphi^m$ and $\varphi^g$ fix the same elements.
+  title: From m to g
+- id: s2
+  output: The equation $x^{q^g}=x$ has exactly $q^g$ solutions in $K$.
+  title: A divisor of n
+- id: s3
+  output: The statement on the set holds.
+  title: The set
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The formula for the greatest common divisor holds.
+  title: The greatest common divisor
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Returning.lean
+  declaration: Arche.Lessons.Next.N3Finite.Returning.returning
+  scope: 'The full statement for every field K with q^n elements over an embedded field F with q elements and every
+    m at least 1: the two sets are equal, they are a subfield with q^g elements, and the formula for the greatest
+    common divisor. The four steps of the prose: g = um+vn for the permutation x ↦ x^q, the divisor X^(q^g)-X of
+    X^(q^n)-X, the fixed subfield, and the cyclic group of the nonzero elements. The number of solutions of x^k=1
+    in a finite cyclic group is taken from Mathlib.'

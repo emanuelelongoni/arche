@@ -1,0 +1,81 @@
+id: comb.degrees.erdos-gallai.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: Fill the places one after another
+gist: Keep a graph in which no degree is too large and the first places are full, and repair the next place by a
+  small change, until the inequality says that it is full.
+body: |-
+  *The idea*
+
+  This proof is due to Tripathi, Venugopalan and West. Fill the places from the largest number on. At each moment only one place is under repair, and the vertices after it are not joined to each other.
+
+  *The argument*
+
+  *Step 1.* The degrees of a graph satisfy the conditions. The sum is twice the number of edges. The sum of the first $k$ degrees counts the ends of edges at the first $k$ vertices. At most $k(k-1)$ of them belong to edges between two of these vertices. A vertex $v_i$ with $i>k$ is joined to at most $\min(d_i,k)$ of them.
+
+  Conversely let the conditions hold. Let $v_1,\ldots,v_n$ be the vertices.
+
+  *Step 2.* We consider graphs with these vertices and a number $r\in\{1,\ldots,n\}$ such that $d(v_i)=d_i$ for $i<r$, $d(v_i)\le d_i$ for $i\ge r$, and no two of the vertices $v_{r+1},\ldots,v_n$ are neighbours. For $r=1$ the graph without edges has these properties. If $d(v_r)=d_r$ and $r<n$, the properties also hold for $r+1$ in place of $r$.
+
+  *Step 3.* If $d(v_r)<d_r$, then in each of the following cases a change makes $d(v_r)$ larger and keeps the properties for the same $r$. For $i<r$ we have $d(v_i)=d_i\ge d_r>d(v_r)$. So $v_i$ has a neighbour that is different from $v_r$ and not a neighbour of $v_r$. This is used several times.
+
+  - *Some $v_k$ with $k>r$ and $d(v_k)<d_k$ is not a neighbour of $v_r$.* Add the edge $v_rv_k$.
+  - *Some $v_i$ with $i<r$ is not a neighbour of $v_r$.* Let $u\ne v_r$ be a neighbour of $v_i$ that is not a neighbour of $v_r$. If $d(v_r)\le d_r-2$, replace $uv_i$ by $uv_r$ and $v_iv_r$. If $d(v_r)=d_r-1$, then there is a $k>r$ with $d(v_k)<d_k$, because the sum of all $d_j-d(v_j)$ is even. By the first case we may assume that $v_k$ is a neighbour of $v_r$. So $u\ne v_k$. Replace $v_rv_k$ and $uv_i$ by $uv_r$ and $v_iv_r$.
+  - *All $v_i$ with $i<r$ are neighbours of $v_r$, and $d(v_k)<\min(r,d_k)$ for some $k>r$.* By the first case we may assume that $v_k$ is a neighbour of $v_r$. All neighbours of $v_k$ are among $v_1,\ldots,v_r$, and there are fewer than $r$. So some $v_i$ with $i<r$ is not a neighbour of $v_k$. Let $u\ne v_r$ be a neighbour of $v_i$ that is not a neighbour of $v_r$. Then $u\ne v_k$. Replace $uv_i$ by $uv_r$ and $v_iv_k$.
+  - *All $v_i$ with $i<r$ are neighbours of $v_r$, but some $v_i$ and $v_j$ with $i<j<r$ are not neighbours.* Let $u\ne v_r$ be a neighbour of $v_i$ and $w\ne v_r$ a neighbour of $v_j$ such that neither is a neighbour of $v_r$. Here $u=w$ is allowed. Both come after $v_r$. Replace $uv_i$ and $wv_j$ by $v_iv_j$ and $uv_r$.
+
+  In each case $d(v_r)$ grows by $1$ or $2$ and does not exceed $d_r$. No degree of an earlier vertex changes. A later vertex loses an edge, or it is $v_k$ and gains one that it still needs, or its degree stays the same. No edge between two later vertices arises.
+
+  *Step 4.* If none of the four cases applies, then $d(v_r)=d_r$. The vertices $v_1,\ldots,v_r$ are joined to each other, the later ones are not joined to each other, and $d(v_k)=\min(r,d_k)$ for $k>r$. The last claim holds because $d(v_k)\le d_k$ and $d(v_k)\le r$ are always true. So
+  $$\sum_{i\le r}d(v_i)=r(r-1)+\sum_{k>r}\min(d_k,r)\ge\sum_{i\le r}d_i .$$
+  Since $d(v_i)\le d_i$ for all $i\le r$, equality holds everywhere.
+
+  *Step 5.* There is a graph with the degrees $d_1,\ldots,d_n$. Begin with $r=1$. By the third and the fourth step finitely many changes make the place $r$ full. Then go on with $r+1$. After $r=n$ all places are full. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.erdos-gallai
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The sum of the degrees is twice the number of edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The degrees of a graph satisfy the conditions.
+  title: The conditions are needed
+- id: s2
+  output: We consider graphs with these vertices and a number $r\in\{1,\ldots,n\}$ such that $d(v_i)=d_i$ for $i<r$,
+    $d(v_i)\le d_i$ for $i\ge r$, and no two of the vertices $v_{r+1},\ldots,v_n$ are neighbours.
+  title: The state of the work
+- id: s3
+  output: If $d(v_r)<d_r$, then in each of the following cases a change makes $d(v_r)$ larger and keeps the properties
+    for the same $r$.
+  title: One more edge at the place r
+  after:
+  - s2
+- id: s4
+  output: If none of the four cases applies, then $d(v_r)=d_r$.
+  title: When nothing can be done
+  after:
+  - s3
+- id: s5
+  output: There is a graph with the degrees $d_1,\ldots,d_n$.
+  title: The end
+  after:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Gallai.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Gallai.erdosGallai
+  scope: 'The equivalence for all n >= 1 and all lists of n natural numbers that do not increase. The proof follows
+    the five steps of Tripathi, Venugopalan and West: the double count for the necessity, the state of the work
+    at the place r, the four cases with the same replacements of edges, the equality when no case applies, and the
+    filling of the places one after another. The history of the proof is not part of the formal text.'

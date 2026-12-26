@@ -1,0 +1,70 @@
+id: top.turns.moebius-rim.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: An odd number is not even
+gist: A retraction to the rim would give the degree 1 for the rim, but in the band the rim is twice another loop,
+  so the degree is even.
+body: |-
+  *The idea*
+
+  Move all points of the band straight to the middle. The rim then becomes the middle circle, run through twice. A loop that runs twice around something is an even matter, whatever one maps it to.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The space $M$ is a Hausdorff space, because $[x,y]\mapsto\bigl(e(x),\,y\,e(\tfrac x2)\bigr)$ is well defined, continuous and injective as a map to $\mathbb C^2$. The map $\bigl([x,y],t\bigr)\mapsto[x,(1-t)y]$ is well defined, because $(0,y)\sim(1,-y)$ gives $(0,(1-t)y)\sim(1,-(1-t)y)$. It is continuous, because $[0,1]\times[-1,1]\times[0,1]\to M\times[0,1]$ is a continuous surjective map from a compact space to a Hausdorff space, so it sends closed sets to closed sets. It leaves the points $[x,0]$ where they are. The map $e(x)\mapsto[x,0]$ is a continuous bijection from a compact space to a Hausdorff space, so it is a homeomorphism to $C$. The claim on the group follows from [[top.turns.homotopy-invariance]] and [[top.turns.circle-integers]].
+
+  *Step 2.* Part (b) holds. For $s=\frac12$ both formulas for $\rho$ give one point, since $[1,1]=[0,-1]$, and for $s=1$ we get $[1,-1]=[0,1]=\rho(e(0))$. So $\rho$ is well defined and continuous. It is bijective onto $R$, and so it is a homeomorphism as before. Follow $\rho$ by the deformation of Step 1.
+
+  *Step 3.* Part (c) holds. Suppose that $r:M\to R$ is continuous with $r(p)=p$ for $p\in R$. Let $q=\rho^{-1}\circ r:M\to S^1$. Then $q\circ\rho$ is the identity of $S^1$ and has the degree $1$. By Step 2 it is homotopic to $z\mapsto h(z^2)$, where $h(e(x))=q([x,0])$. If $\widetilde h$ is a lift of $x\mapsto h(e(x))$ on $\mathbb R$, it grows by $\deg h$ on each interval of length $1$. So $z\mapsto h(z^2)$ has the degree $2\deg h$. By [[top.loops.degree-homotopy]] (a) we get $1=2\deg h$, which is false.
+
+  *Step 4.* In the ring the maps $(z,t)\mapsto(1-t)z+t\frac z{|z|}$ and $(z,t)\mapsto(1-t)z+2t\frac z{|z|}$ are deformations to the circles with the radii $1$ and $2$. $\blacksquare$
+
+  *Remarks*
+
+  The group alone does not distinguish the ring from the band, since both have the group $\mathbb Z$. The rim of the ring gives $1$ or $-1$ in this group, the rim of the band gives $2$ or $-2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.moebius-rim
+requires:
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Homotopic maps of the circle have the same degree.
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: A deformation retract has the same group.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: The group of the circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Pull the band together
+- id: s2
+  output: Part (b) holds.
+  title: The rim
+- id: s3
+  output: Part (c) holds.
+  title: No retraction
+  after:
+  - s2
+- id: s4
+  output: In the ring the maps $(z,t)\mapsto(1-t)z+t\frac z{|z|}$ and $(z,t)\mapsto(1-t)z+2t\frac z{|z|}$ are deformations
+    to the circles with the radii $1$ and $2$.
+  title: The ring
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/MoebiusRim.lean
+  declaration: Arche.Lessons.Next.N4Turns.MoebiusRim.moebiusRim
+  scope: Parts (a), (b) and (c) for the quotient of [0,1]×[-1,1] by the gluing, and the sentence that both rims
+    of the ring are deformation retracts. The map to ℂ², the straight deformation, the formulas for ρ and the degrees
+    1 and 2·deg h are those of the prose; the degree 2·deg h is computed as the degree of the loop of h run through
+    twice. The final remark on the groups of the two rims is not formalised.

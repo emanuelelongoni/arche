@@ -1,0 +1,29 @@
+id: x.grp.rows.half-without-products
+kind: problem
+cluster: grp-rows
+status: draft
+title: At most half
+gist: Show that a set without a product of its elements has at most half of the elements of a finite group, and
+  find all groups and sets for which it is exactly half.
+body: |-
+  Call a subset $A$ of a finite group $G$ *product-free* if there are no $a,b,c\in A$ with $ab=c$, where $a=b$ is allowed.
+
+  (a) Show that a product-free set has at most $\frac{|G|}2$ elements.
+
+  (b) Show that a set $A$ with exactly $\frac{|G|}2$ elements is product-free if and only if $G\setminus A$ is a subgroup.
+
+  (c) For which $n\ge3$ has $S_n$, and for which has $A_n$, a product-free set with half of the elements?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.rows.three-sets
+  capability: compare
+  reason: For some groups the bound is much smaller.
+exercises:
+- atom: grp.rows.three-sets
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,56 @@
+id: ring.climb.false-prime-power.witness
+kind: witness
+cluster: ring-climb
+status: draft
+title: A line on a cone
+gist: On the cone xy=z² the square of the ideal of a line contains the product xy, but neither x nor a power of
+  y.
+body: |-
+  *The example*
+
+  Let $K$ be a field, $R=K[x,y,z]/(xy-z^2)$ and $P=(x,z)$, with the classes of the variables written as $x,y,z$.
+
+  *The argument*
+
+  *Step 1.* The ideal $P$ is prime, and no power of $y$ lies in $P$. We have $R/P\cong K[x,y,z]/(xy-z^2,x,z)=K[x,y,z]/(x,z)\cong K[y]$. This is a domain in which no power of $y$ is $0$.
+
+  *Step 2.* The product $xy$ lies in $P^2$, while $x\notin P^2$ and $y^n\notin P^2$ for all $n\ge1$. We have $xy=z^2\in P^2$. As $P^2\subseteq P$, no power of $y$ lies in $P^2$. Suppose that $x\in P^2$. Then in $K[x,y,z]$
+  $$x=ax^2+bxz+cz^2+d(xy-z^2)$$
+  with polynomials $a,b,c,d$. Every term on the right has only monomials of degree at least $2$. This is impossible. $\blacksquare$
+
+  *What is true*
+
+  For a maximal ideal $M$ and $n\ge1$ the power $M^n$ is primary, because every element outside $M$ is a unit modulo $M^n$. In a principal ideal domain the powers $P^n$ with $n\ge1$ of each prime ideal are primary.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.climb.false-prime-power
+requires:
+- atom: ring.chains.finitely-many
+  capability: apply
+  reason: The polynomial ring and its quotient are Noetherian.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: The ideal $P$ is prime, and no power of $y$ lies in $P$.
+  title: The ideal of a line
+- id: s2
+  output: The product $xy$ lies in $P^2$, while $x\notin P^2$ and $y^n\notin P^2$ for all $n\ge1$.
+  title: Its square is not primary
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/LineOnCone.lean
+  declaration: Arche.Lessons.Next.N9Climb.LineOnCone.line_on_cone
+  scope: 'For every field K, the whole example by the two steps of the prose: R/P is isomorphic to K[y], so P is
+    prime and contains no power of y; xy = z^2 lies in P^2, no power of y does, and x does not, by the monomials
+    of degree 1 in x = ax^2+bxz+cz^2+d(xy-z^2). The ring is Noetherian, P^2 is not primary and the claim is refuted.
+    The closing remarks on powers of maximal ideals and on principal ideal domains are proved too, for exponents
+    n >= 1.'

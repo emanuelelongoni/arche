@@ -32,10 +32,10 @@ theorem certificate (gen : closure (Set.range g) = ⊤) (fin : ∀ i, IsOfFinOrd
     have hp := (fin i).orderOf_pos
     rw [← zpow_natCast, show ((r i).val : ℤ) = k i % (orderOf (g i) : ℤ) from
       Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega)), zpow_mod_orderOf]
-  haveI := Finite.of_surjective _ sur
+  have := Finite.of_surjective _ sur
   have boxCard : Nat.card (Box g) = ∏ i, orderOf (g i) := by
     unfold Box
-    simp [Nat.card_pi]
+    simp
   have ontoμ : Function.Surjective (μ g) :=
     MonoidHom.range_eq_top.mp ((image g).trans gen)
   have size : (∏ i, orderOf (g i)) = Nat.card (μ g).ker * Nat.card G := by

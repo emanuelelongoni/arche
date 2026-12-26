@@ -22,7 +22,6 @@ lemma different : quad ≠ 0 := by
 
 lemma matches_zero (b : Bits) : eval (draw b) quad = eval (draw b) 0 := by
   simp [quad,draw]
-  split <;> norm_num
 
 /-- A fair independent bit chooses a true or false claim before the test. -/
 abbrev Ω := Bool × Bits
@@ -80,6 +79,8 @@ lemma rates :
   exact ⟨rfl,rfl,rfl⟩
 
 theorem test :
+    (∀ (S : Type*) [CommRing S] (c : ℚ →+* S) (p q : Poly) (x : Fin 5 → S),
+      (p = q → eval₂ c x p = eval₂ c x q) ∧ (eval₂ c x p ≠ eval₂ c x q → p ≠ q)) ∧
     (∀ (p q : Poly) (x : Fin 5 → ℚ), eval x p ≠ eval x q → p ≠ q) ∧
     (∀ (p q : Poly) (x : Fin 5 → ℚ), p = q → eval x p = eval x q) ∧
     (∀ (p q : Poly) (x : Fin 5 → ℚ), eval x p = eval x q ↔ eval x (p-q) = 0) ∧
@@ -89,7 +90,8 @@ theorem test :
     uniformOn Set.univ {b : Bits | eval (draw b) quad = 0} = 1 ∧
     uniformOn Set.univ {b : Bits | eval (draw b) (X 0 : Poly) = 0} = ENNReal.ofReal (1/2) ∧
     uniformOn Set.univ {b : Bits | eval (fun i => draw b i + 2) quad = 0} = 0 :=
-  ⟨fun _ _ x h e => h (congrArg (eval x) e),fun _ _ x => congrArg (eval x),
+  ⟨fun _ _ c _ _ x => ⟨congrArg (eval₂ c x),fun h e => h (congrArg (eval₂ c x) e)⟩,
+    fun _ _ x h e => h (congrArg (eval x) e),fun _ _ x => congrArg (eval x),
     fun _ _ _ => by rw [map_sub,sub_eq_zero],different,matches_zero,
     posterior.1,posterior.2.1,posterior.2.2,rates⟩
 

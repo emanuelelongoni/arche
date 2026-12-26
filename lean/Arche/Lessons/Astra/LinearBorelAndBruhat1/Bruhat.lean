@@ -80,3 +80,72 @@ private lemma ordered :
     (le_of_not_gt fun h' => hne k j h' h.symm) (le_of_not_gt fun h' => hne j k h' h)
   exact ⟨Equiv.ofBijective p (Finite.injective_iff_bijective.mp hi), x,
     fun j => ⟨hy j, hz j, hx j, hout j⟩⟩
+
+-- Adapt the flag-basis construction of SharedS08Flags.exists_smul_std to prescribed vectors.
+private lemma adapted (w : Fin n → Fin n → F) (hw : ∀ i, w i ∈ W.space i.succ)
+    (hw' : ∀ i, w i ∉ W.space i.castSucc) :
+    ∃ b : Basis (Fin n) F (Fin n → F), (∀ i, b i = w i) ∧
+      ∀ j, W.space j = Submodule.span F (w '' {i : Fin n | i.val < j.val}) := by
+  -- The first `j` of the vectors span `W_j`.
+  have hspan : ∀ j (hj : j ≤ n), Submodule.span F (w '' {i : Fin n | i.val < j}) =
+      W.space ⟨j, Nat.lt_succ_of_le hj⟩ := by
+    intro j
+    induction j with
+    | zero =>
+      intro hj
+      have h1 : finrank F (W.space ⟨0, Nat.succ_pos n⟩) = 0 := W.finrank_space _
+      rw [Submodule.finrank_eq_zero.1 h1]
+      simp
+    | succ j ih =>
+      intro hj
+      have ih := ih (by omega)
+      have hsub : Submodule.span F (w '' {i : Fin n | i.val < j + 1}) ≤
+          W.space ⟨j + 1, Nat.lt_succ_of_le hj⟩ := by
+        rw [Submodule.span_le]
+        rintro _ ⟨i, hi, rfl⟩
+        exact W.mono (Fin.mk_le_mk.2 (Nat.succ_le_of_lt hi)) (hw i)
+      have hlt' : W.space ⟨j, by omega⟩ < Submodule.span F (w '' {i : Fin n | i.val < j + 1}) := by
+        rw [← ih]
+        refine lt_of_le_of_ne (Submodule.span_mono (Set.image_mono fun i hi =>
+          Nat.lt_succ_of_lt hi)) fun h => ?_
+        apply hw' ⟨j, hj⟩
+        change _ ∈ W.space ⟨j, _⟩
+        rw [← ih, h]
+        exact Submodule.subset_span ⟨⟨j, hj⟩, Nat.lt_succ_self j, rfl⟩
+      have h1 := Submodule.finrank_lt_finrank_of_lt hlt'
+      rw [W.finrank_space] at h1
+      exact Submodule.eq_of_le_of_finrank_le hsub (by rw [W.finrank_space]; exact h1)
+  have htop : ⊤ ≤ Submodule.span F (Set.range w) := by
+    have h1 := hspan n le_rfl
+    have h2 : W.space ⟨n, Nat.lt_succ_self n⟩ = ⊤ := by
+      apply Submodule.eq_top_of_finrank_eq
+      rw [W.finrank_space, finrank_fin_fun]
+    rw [h2] at h1
+    rw [← h1]
+    exact Submodule.span_mono (Set.image_subset_range _ _)
+  have hli := linearIndependent_of_top_le_span_of_card_eq_finrank htop (by simp)
+  exact ⟨Basis.mk hli htop, fun i => Basis.mk_apply _ _ _, fun j => (hspan j (by omega)).symm⟩
+
+def sameBasis (w : Equiv.Perm (Fin n)) : Prop :=
+  ∃ b : Basis (Fin n) F (Fin n → F),
+    (∀ i, V.space i = Submodule.span F (b '' {k : Fin n | k.val < i.val})) ∧
+    ∀ j, W.space j = Submodule.span F ((b ∘ w) '' {k : Fin n | k.val < j.val})
+
+lemma common : ∃ w, sameBasis V W w := by
+  obtain ⟨w, x, h⟩ := ordered V W
+  obtain ⟨_, _, hW⟩ := adapted W x (fun j => (h j).1) (fun j => (h j).2.1)
+  obtain ⟨b, hb, hV⟩ := adapted V (x ∘ w.symm)
+    (fun j => by simpa using (h (w.symm j)).2.2.1)
+    (fun j => by simpa using (h (w.symm j)).2.2.2)
+  refine ⟨w, b, fun i => by rw [funext hb]; exact hV i, ?_⟩
+  have he : b ∘ w = x := funext fun j => by simp [hb]
+  rw [he]
+  exact hW
+
+#check LinearMap.ker_domRestrict
+#check LinearMap.range_domRestrict
+#check Submodule.map_comap_eq
+#check Submodule.finrank_map_eq_of_injective
+#check Finset.card_filter_add_card_filter_not
+#check Set.image_eq_range
+#check Basis.mk_apply

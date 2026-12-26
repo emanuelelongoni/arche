@@ -121,4 +121,29 @@ lemma global (hm : 0 < m) (cu : ContDiff ℝ 2 U) (bound : ∃ M, ∀ x, -M ≤ 
   exact ⟨fun t => (y t).1,fun t => (y t).2,⟨fun t => (hy t).fst,fun t => (hy t).snd⟩,
     by simp [y0],by simp [y0]⟩
 
+
+/-- Uniqueness for the original field on the actual open state interval. -/
+lemma unique {I : Set ℝ} (op : IsOpen J) (smooth : ContDiffOn ℝ 2 V J)
+    (dom : Convex ℝ I) (zero : 0 ∈ I) {y u : ℝ → ℝ}
+    (loc : MapsTo x I J) (loc' : MapsTo y I J)
+    (dx : ∀ t ∈ I, HasDerivWithinAt x (v t) I t)
+    (dv : ∀ t ∈ I, HasDerivWithinAt v (-deriv V (x t)/m) I t)
+    (dy : ∀ t ∈ I, HasDerivWithinAt y (u t) I t)
+    (du : ∀ t ∈ I, HasDerivWithinAt u (-deriv V (y t)/m) I t)
+    (init : x 0 = y 0) (vel : v 0 = u 0) :
+    EqOn x y I ∧ EqOn v u I := by
+  let Ω : Set (ℝ × ℝ) := Prod.fst ⁻¹' J
+  have ho : IsOpen Ω := op.preimage continuous_fst
+  have cd : ContDiffOn ℝ 1 (field m V) Ω := by
+    have d : ContDiffOn ℝ 1 (deriv V) J := smooth.deriv_of_isOpen op (by decide)
+    exact contDiff_snd.contDiffOn.prodMk
+      ((d.comp contDiff_fst.contDiffOn (fun _ h => h)).neg.div_const m)
+  have e (t) (ht : t ∈ I) : (x t,v t) = (y t,u t) := by
+    have sub := dom.ordConnected.uIcc_subset zero ht
+    exact FlowMap.unique_path (t := t) (y := fun r => (y r,u r)) (z := fun r => (x r,v r))
+      ho cd (fun s h => ⟨loc' (sub h), ((dy _ (sub h)).prodMk (du _ (sub h))).mono sub⟩)
+      (fun s h => ⟨loc (sub h), ((dx _ (sub h)).prodMk (dv _ (sub h))).mono sub⟩)
+      (by simp [init,vel])
+  exact ⟨fun _ h => congrArg Prod.fst (e _ h),fun _ h => congrArg Prod.snd (e _ h)⟩
+
 end Arche.Lessons.Astra.PhysForce1.Shared

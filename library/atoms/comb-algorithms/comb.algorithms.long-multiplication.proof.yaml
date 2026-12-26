@@ -30,13 +30,13 @@ body: |-
   *Step 4.* For $n=2^k$ the numbers in (b) are enough. For $k=0$ one multiplication is enough. By the second step the number of multiplications is at most multiplied by $3$ in each round. Let $s_k=\frac12(23\cdot3^k-22\cdot2^k-1)$. Then $s_0=0$, and by the third step it is enough that
   $$3s_k+11\cdot2^k+1=\tfrac12\bigl(23\cdot3^{k+1}-66\cdot2^k-3+22\cdot2^k+2\bigr)=s_{k+1}.$$
 
-  *Step 5.* For every $n\ge1$ fewer than $38\,n^{\log_23}$ steps are enough. Choose $k\ge0$ with $n\le2^k<2n$ and fill up with zeros. By (b) all steps together are at most $3^k+\frac{23}2\cdot3^k=\frac{25}2\cdot3^k$. And $3^k=(2^k)^{\log_23}<(2n)^{\log_23}=3\,n^{\log_23}$. So there are fewer than $37.5\cdot n^{\log_23}$ steps. $\blacksquare$
+  *Step 5.* For every $n\ge1$ fewer than $38\,n^{\log_23}$ steps are enough. Choose $k\ge0$ with $n\le2^k<2n$ and fill up with zeros. By (b) all steps together are at most $3^k+\frac{23}2\cdot3^k=\frac{25}2\cdot3^k$. And $3^k=(2^k)^{\log_23}<(2n)^{\log_23}=3\,n^{\log_23}$. So there are fewer than $37.5\cdot n^{\log_23}$ steps. Finally $\log_23<1.59$, because $3^{100}<2^{159}$. $\blacksquare$
 
   *Remarks*
 
   For $1234\cdot5678$ the halves are $12,34$ and $56,78$. Then $P=34\cdot78=2652$, $T=12\cdot56=672$ and $D=22\cdot22=484$. Both differences have the same sign, so $M=2652+672-484=2840$. The result is $6720000+284000+2652=7006652$.
 
-  For $2^k$ digits the bound in (b) for all steps is smaller than the bound in (a) from $32$ digits on, with $2685$ against $3071$. These are two bounds in this way of counting, and they say nothing about the time on a real computer.
+  For $2^k$ digits the bound in (b) for all steps is larger than the bound in (a) for $2$, $4$, $8$ and $16$ digits, and smaller from $32$ digits on, with $2685$ against $3071$. These are two bounds in this way of counting, and they say nothing about the time on a real computer.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -77,3 +77,15 @@ steps:
   title: Numbers of any length
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N13Multiplication/LongMultiplication.lean
+  declaration: Arche.Lessons.Next.N13Multiplication.LongMultiplication.long_multiplication
+  scope: 'Parts (a), (b) and (c) for every base B ≥ 2, together with log₂ 3 < 1.59. Digits are elements of Fin B,
+    numbers are lists of digits, and the methods are programs that look at digits only through a counted product,
+    sum, difference with carry, or comparison of two digits; multiplications are counted apart from the other steps.
+    As in the prose: the school method adds shifted rows (it takes exactly 3n²-1 steps here), the fast method uses
+    P, T and the product D of the differences of halves, no last carry is lost, one round costs at most 11h+1 other
+    steps, and for general n zeros are filled up to 2^k < 2n; the inequality 3^k < 3n^(log₂ 3) is imported from
+    the certificate on Karatsuba''s method. Each method returns all 2n digits of ab. The remarks are checked separately
+    in the same file: the product 1234·5678 found by the method (not its intermediate values), and in compare_bounds
+    that the bound in (b) is smaller than the one in (a) exactly for k = 0 and k ≥ 5.'

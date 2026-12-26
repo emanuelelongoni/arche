@@ -108,6 +108,7 @@ import Arche.Lessons.Next.N10Walls.FalseDirection
 import Arche.Lessons.Next.N10Walls.FalseShort
 import Arche.Lessons.Next.N10Walls.Hexagon
 import Arche.Lessons.Next.N10Walls.Orders
+import Arche.Lessons.Next.N10Walls.Pairs
 import Arche.Lessons.Next.N10Walls.PolarFaces
 import Arche.Lessons.Next.N10Walls.SevenEdges
 import Arche.Lessons.Next.N10Walls.Shadows
@@ -115,6 +116,7 @@ import Arche.Lessons.Next.N10Walls.Simple
 import Arche.Lessons.Next.N10Walls.Sinking
 import Arche.Lessons.Next.N10Walls.SixCornerNet
 import Arche.Lessons.Next.N10Walls.ThreeCounts
+import Arche.Lessons.Next.N10Walls.TwoPolygons
 import Arche.Lessons.Next.N10Walls.UpperBound
 import Arche.Lessons.Next.N10Walls.UpperBoundReached
 import Arche.Lessons.Next.N10Walls.Wedge

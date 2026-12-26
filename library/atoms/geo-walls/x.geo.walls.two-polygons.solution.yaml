@@ -3,8 +3,8 @@ kind: solution
 cluster: geo-walls
 status: draft
 title: Every diagonal costs a corner
-gist: Two walls of the same polygon meet only if the sides are neighbours, and walls of different polygons always
-  meet.
+gist: Two facets from the same polygon meet only if the sides are neighbours, and facets from different polygons
+  always meet.
 body: |-
   *The answer*
 
@@ -53,3 +53,11 @@ steps:
   title: The pairs that do not meet
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/TwoPolygons.lean
+  declaration: Arche.Lessons.Next.N10Walls.TwoPolygons.two_polygons
+  scope: Both parts for all polygons with a and b sides, by the steps of the prose; R^4 is written as the product
+    of two planes. (a) A simple polytope of dimension 4 with a + b facets and ab vertices. (b) The difference a(a-3)/2
+    + b(b-3)/2 from the count of the pairs that do not meet, n(n-3)/2 as the largest number of vertices of a polytope
+    of dimension 4 in R^4 with n = a + b facets, and equality exactly for a = b = 3. The remark that a(a-3)/2 is
+    the number of diagonals is not formalised.

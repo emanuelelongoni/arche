@@ -42,7 +42,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Next/N10Walls/CutNet.lean
   declaration: Arche.Lessons.Next.N10Walls.CutNet.cut_net
-  scope: 'Both parts for every d at least 2, by the steps of the prose: the rule for the edges of the cube, the
-    d neighbours of 0, no path from 0 to (1, ..., 1) after their removal, and by the theorem of Balinski no d -
-    1 vertices are enough. Part (b) is the cyclic polytope of dimension 4 with 6 vertices; its net stays connected
-    whichever vertices are removed, where the empty net counts as connected.'
+  scope: 'Both parts, by the steps of the prose. (a) For every d at least 2: the rule for the edges of the cube,
+    the d vertices with exactly one coordinate 1, no path from 0 to (1, ..., 1) after their removal, and by the
+    theorem of Balinski no d - 1 vertices are enough. (b) The hull of the six points (p_i, 0) and (0, p_i) in R^4
+    is a polytope of dimension 4 with exactly these six vertices, any two are joined by an edge, shown with the
+    functions f_i of the prose, and the net stays connected whichever vertices are removed, where the empty net
+    counts as connected.'

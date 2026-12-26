@@ -95,14 +95,14 @@ lemma block (lt : i < j) {c : F} (hc : c ≠ 0) :
       by_cases hi : b = i
       · subst b
         simp [transvection, lt.ne', hc]
-      simp [transvection, Matrix.single_apply, Ne.symm hi, hab.ne']
+      simp [transvection, Ne.symm hi, hab.ne']
     by_cases hi : a = i
     · subst a
       rw [swap_apply_left]
       rw [transvection_mul_apply_of_ne _ _ _ _ lt.ne']
-      simp [transvection, Matrix.single_apply, show j ≠ b by omega, hab.ne']
+      simp [transvection, show j ≠ b by omega, hab.ne']
     rw [swap_apply_of_ne_of_ne hi hj, transvection_mul_apply_of_ne _ _ _ _ hi]
-    simp [transvection, Matrix.single_apply, Ne.symm hj, hab.ne']
+    simp [transvection, Ne.symm hj, hab.ne']
   · rw [mul_assoc, ← mul_assoc (P F s), swap_sq, one_mul, mul_inv_cancel_left]
 
 
@@ -146,9 +146,55 @@ lemma fill {s v : Perm (Fin n)} {b : G} (hb : b ∈ B F n)
   rintro _ ⟨a,ha,c,hc,rfl⟩
   refine ⟨_,cushion ((B F n).mul_mem ha ((B F n).inv_mem hd)) hb (rep F s),
     _,cushion (B F n).one_mem ((B F n).mul_mem ((B F n).inv_mem hf) hc) (rep F w),?_⟩
-  rw [one_mul, ← mul_assoc, mul_assoc (a*d⁻¹), mul_assoc (a*d⁻¹),
-    ← mul_assoc (P F s), eq]
+  change a * d⁻¹ * P F s * b * (1 * P F w * (f⁻¹ * c)) = _
+  rw [one_mul, ← mul_assoc, mul_assoc (a*d⁻¹) (P F s), mul_assoc (a*d⁻¹), eq]
   group
+
+
+lemma rising (e : j.val = i.val + 1) (up : w⁻¹ i < w⁻¹ j) :
+    cell F (swap i j) * cell F w = cell F (swap i j * w) := by
+  apply Set.Subset.antisymm
+  · exact prod_sub (fun _ ha _ hb _ hg => cushion ha hb hg) (asc e up)
+  exact fill (B F n).one_mem (asc e up _ (B F n).one_mem)
+
+lemma falling (e : j.val = i.val + 1) (down : w⁻¹ j < w⁻¹ i) :
+    cell F (swap i j) * cell F w = cell F (swap i j * w) ∪ cell F w := by
+  apply Set.Subset.antisymm
+  · refine prod_sub ?_ (desc e down)
+    rintro a ha b hb g (hg|hg)
+    · exact Or.inl (cushion ha hb hg)
+    exact Or.inr (cushion ha hb hg)
+  refine Set.union_subset (fill (B F n).one_mem ?_)
+    (fill (upper (show i < j by omega) 1) (downX e down one_ne_zero))
+  rw [mul_one, ← P_mul]
+  exact rep _ _
+
+lemma square (e : j.val = i.val + 1) :
+    cell F (swap i j) * cell F (swap i j) = (B F n : Set G) ∪ cell F (swap i j) := by
+  have one : cell F (1 : Perm (Fin n)) = (B F n : Set G) := by
+    ext g
+    constructor
+    · rintro ⟨a,ha,b,hb,rfl⟩
+      rw [P_one, mul_one]
+      exact (B F n).mul_mem ha hb
+    intro hg
+    exact ⟨g,hg,1,(B F n).one_mem,by simp⟩
+  rw [falling e (by simpa using (show i < j by omega)), Equiv.swap_mul_self, one]
+
+lemma subgroup (e : j.val = i.val + 1) :
+    ∃ H : Subgroup G, (H : Set G) = (B F n : Set G) ∪ cell F (swap i j) := by
+  refine ⟨⟨⟨_,?_⟩,?_,?_⟩,rfl⟩
+  · rintro a b (ha|ha) (hb|hb)
+    · exact Or.inl ((B F n).mul_mem ha hb)
+    · exact Or.inr (by simpa using cushion ha (B F n).one_mem hb)
+    · exact Or.inr (by simpa using cushion (B F n).one_mem hb ha)
+    · exact (square (F := F) e) ▸ (show a*b ∈ cell F (swap i j) * cell F (swap i j)
+        from ⟨a,ha,b,hb,rfl⟩)
+  · exact Or.inl (B F n).one_mem
+  · rintro g (hg|⟨a,ha,b,hb,rfl⟩)
+    · exact Or.inl ((B F n).inv_mem hg)
+    exact Or.inr ⟨_,(B F n).inv_mem hb,_,(B F n).inv_mem ha,
+      by rw [_root_.mul_inv_rev,_root_.mul_inv_rev,← P_inv,swap_inv,mul_assoc]⟩
 
 end
 end Arche.Lessons.Astra.LinearBorelAndBruhat1.BN

@@ -48,6 +48,7 @@ MAX_INPUT = 200_000  # tokens; a larger unit is refused, not cut
 RUN_LIMIT = 20.0  # USD: a run stops before a review that could take it past this
 WAIT = 4.5 * 3600  # seconds; the job on GitHub ends after five hours and a half
 TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
+BOTS = {"github-actions[bot]", "chatgpt-codex-connector[bot]"}  # Codex in the cloud may write under its own name
 RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
@@ -181,11 +182,15 @@ def comments(issue):
         page += 1
 
 
+def ours(comment):
+    return comment["author_association"] in TRUSTED or comment["user"]["login"] in BOTS
+
+
 def records():
     """(what was read, which atoms a pull request asked for), from those who may write here and the workflow."""
     read, wanted = [], set()
     for c in comments(LEDGER):
-        if c["author_association"] in TRUSTED or c["user"]["login"] == "github-actions[bot]":
+        if ours(c):
             for found in RECORD.findall(c["body"]):
                 read.append({**json.loads(found), "url": c["html_url"]})
             for found in WANTED.findall(c["body"]):

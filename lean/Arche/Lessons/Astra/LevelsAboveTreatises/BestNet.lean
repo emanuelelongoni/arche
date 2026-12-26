@@ -199,5 +199,35 @@ theorem meets (conn : Connected G) (p : V → ℝ) (hp : Harmonic G s t p) :
   · change 1 / Q G (fun i => current G p i/C) = P G p
     rw [b,a,one_div,one_div,inv_inv]
 
+omit [Fintype V] in
+lemma localMean (p : V → ℝ) (v : V)
+    (incident : ∃ i, G.l i = v ∨ G.r i = v) :
+    flux G (current G p) v = 0 ↔
+    p v = (∑ i, ((if G.l i = v then G.w i * p (G.r i) else 0) +
+      (if G.r i = v then G.w i * p (G.l i) else 0))) /
+      (∑ i, ((if G.l i = v then G.w i else 0) + (if G.r i = v then G.w i else 0))) := by
+  let w := fun i => (if G.l i = v then G.w i else 0) + (if G.r i = v then G.w i else 0)
+  have pos : 0 < ∑ i, w i := by
+    obtain ⟨i,hi⟩ := incident
+    refine sum_pos' ?_ ⟨i,mem_univ _,?_⟩
+    · intro j _
+      have h := G.pos j
+      unfold w
+      split_ifs <;> linarith
+    · have h := G.pos i
+      unfold w
+      rcases hi with a|a <;> rw [a] <;> split_ifs <;> first | contradiction | linarith
+  rw [eq_div_iff pos.ne',← sub_eq_zero (a := p v * _),mul_sum,←sum_sub_distrib]
+  congr 1
+  unfold flux
+  apply sum_congr rfl
+  intro i _
+  unfold current drop
+  split_ifs with a b b
+  · rw [a,b]; ring
+  · rw [a]; ring
+  · rw [b]; ring
+  · ring
+
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.BestNet

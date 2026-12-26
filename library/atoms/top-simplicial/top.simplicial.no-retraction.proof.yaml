@@ -1,0 +1,32 @@
+id: top.simplicial.no-retraction.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Follow it by the point opposite
+gist: After such a map one could go to the opposite point, and no point would stay in place.
+body: |
+  *The idea*
+
+  A map to the border, followed by $y\mapsto-y$, moves the points of the border as far as possible.
+
+  *The argument*
+
+  *Step 1.* There is no such map $r$. Otherwise $f(x)=-r(x)$ is a continuous map from $B$ to $B$. The ball is nonempty, compact and convex, so by [[top.simplicial.brouwer]] there is $x\in B$ with $x=-r(x)$. Then $x$ lies in $S$, since $r(x)$ does. So $r(x)=x$, and $x=-x$. This gives $x=0$, but $0$ does not lie in $S$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/homology.yaml
+  original: true
+references: []
+proves: top.simplicial.no-retraction
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+requires:
+- atom: top.simplicial.brouwer
+  capability: apply
+  reason: It gives a point that stays in place.
+steps:
+- id: s1
+  title: A map without a fixed point
+  output: There is no such map $r$.

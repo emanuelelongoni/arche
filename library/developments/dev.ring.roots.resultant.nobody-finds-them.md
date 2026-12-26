@@ -27,7 +27,7 @@ Divide $g$ by $f$ with remainder. What does the result say about the three roots
 $X^5 - X^4 - 1 = (X^2 - X + 1)(X^3 - X - 1)$, and the remainder is $0$. So where $f$ is $0$, $g$ is $0$. All three roots of $f$ are roots of $g$.
 :::
 
-This was lucky, because the remainder was $0$. But the method always works. If $g = qf + r$, then a common root of $f$ and $g$ is a root of $r$, and a common root of $f$ and $r$ is a root of $g$. So the pair $(f, g)$ has the same common roots as the pair $(f, r)$, and $r$ has a smaller degree. One goes on until a remainder is $0$, [as with whole numbers][^euclid].
+This was lucky, because the remainder was $0$. But the method always works. Let $f \ne 0$, and divide $g$ by $f$ with remainder: $g = qf + r$, where $r$ is $0$ or has a smaller degree than $f$. Then a common root of $f$ and $g$ is a root of $r$, and a common root of $f$ and $r$ is a root of $g$. So the pair $(f, g)$ has the same common roots as the pair $(f, r)$. One goes on with $f$ and $r$, until a remainder is $0$, [as with whole numbers][^euclid].
 
 [^euclid]: [Which numbers can be reached from two?](/read/dev.nt.division.linear-equation.reached-from-two)
 
@@ -36,10 +36,10 @@ Do $X^4 - 1$ and $X^6 - 1$ have common roots? And $X^2 + 1$ and $X^3 - X - 1$? U
 +++
 $X^6 - 1 = X^2(X^4 - 1) + (X^2 - 1)$, and $X^4 - 1 = (X^2 + 1)(X^2 - 1)$. The last remainder that is not $0$ is $X^2 - 1$. So the common roots are $1$ and $-1$.
 
-$X^3 - X - 1 = X(X^2 + 1) + (-2X - 1)$. Then $X^2 + 1 = \bigl(-\tfrac12X + \tfrac14\bigr)(-2X - 1) + \tfrac54$. The last remainder is a constant other than $0$, and it has no root. So there are no common roots.
+$X^3 - X - 1 = X(X^2 + 1) + (-2X - 1)$. Then $X^2 + 1 = \bigl(-\tfrac12X + \tfrac14\bigr)(-2X - 1) + \tfrac54$. The last remainder that is not $0$ is a constant, and it has no root. So there are no common roots.
 :::
 
-The last remainder that is not $0$ divides both polynomials, and reading the divisions backwards one sees that it is a combination of both. Divide it by its leading coefficient.
+The last remainder that is not $0$ divides both polynomials. If already the first remainder is $0$, take $f$ itself, the last polynomial by which one divided. Reading the divisions backwards, one sees that it is a combination of both. Divide it by its leading coefficient.
 
 :::atom ring.poly.monic-gcd | The greatest common divisor is a combination
 Let $K$ be a field, and let $f$ and $g$ be polynomials with coefficients in $K$, not both $0$. There is exactly one greatest common divisor $d$ of $f$ and $g$ with leading coefficient $1$. There are polynomials $u$ and $v$ with coefficients in $K$ such that $uf + vg = d$.
@@ -49,7 +49,7 @@ So the common roots of $f$ and $g$ are the roots of $d$.
 
 ## A larger field changes nothing
 
-We have calculated with rational numbers, and the roots are complex. In a larger field a polynomial may get new factors: $X^2 + 1$ is irreducible over the rational numbers, and over the complex numbers it is $(X - i)(X + i)$. Can two polynomials get a new *common* factor in this way?
+We have calculated with rational numbers, and the roots are complex. In a larger field a polynomial may get new factors: $X^2 + 1$ is irreducible over the rational numbers, and over the complex numbers it is $(X - i)(X + i)$. A common factor can split there, too. But can two polynomials that had only constants as common divisors get a common factor of positive degree in this way?
 
 :::pause
 Suppose that $f$ and $g$ have the greatest common divisor $1$ over the field $K$. Let $L$ be a larger field. Can they have a common divisor of positive degree over $L$?
@@ -79,7 +79,9 @@ The greatest common divisor $d$ divides $f$. As $f$ is irreducible, $d$ is $1$ o
 Let $f$ be irreducible over a field $K$, and let $g$ have coefficients in $K$. If $f$ and $g$ have a common root in some larger field, then $f$ divides $g$.
 :::
 
-So *an equation with coefficients in $K$ cannot distinguish the roots of an irreducible polynomial.* The real number $r$ and its two complex companions satisfy exactly the same equations with rational coefficients. For such equations there is no "first" root. This is the beginning of the theory of Galois.
+So *a polynomial equation with coefficients in $K$ cannot distinguish the roots of an irreducible polynomial.* The polynomial $X^3 - X - 1$ is irreducible over the rational numbers: otherwise it would have a factor of degree $1$ and so a rational root, but [only $1$ and $-1$ are possible][^ratroot], and neither is a root. So the real number $r$ and its two complex companions satisfy exactly the same polynomial equations with rational coefficients. For such equations there is no "first" root. This is the beginning of the theory of Galois.
+
+[^ratroot]: Let $\tfrac ab$ be a root in lowest terms, with $b \ge 1$. Then $a^3 = ab^2 + b^3$. So $b$ divides $a^3$, and $b = 1$. And $a$ divides $b^3 = 1$.
 
 :::recall guess
 Compare with your guess.
@@ -103,7 +105,7 @@ Modulo $5$ this says only that a combination is $0$.
 
 This equation shows more. If the two polynomials have a common root in a field that contains $\mathbb{F}_p$, the left side is $0$ there. So $5 = 0$ in this field, and $p = 5$. The two polynomials meet at no other prime number.
 
-Repeated division answers the question for one field at a time. We want one number that answers it for all prime numbers. Where does the $5$ come from?
+Repeated division answers the question for one field at a time. We want one number that tells for all prime numbers at once where a common root is possible. Where does the $5$ come from?
 
 Let us search for $u$ and $v$ directly. We look for $u$ of degree at most $2$ and $v$ of degree at most $1$. So $u$ has three unknown coefficients and $v$ has two. The combination $uf + vg$ has degree at most $4$, so it has five coefficients. *Five unknowns and five equations.* The matrix of this system has the coefficients of $X^2f$, $Xf$, $f$, $Xg$ and $g$ as columns:
 
@@ -129,7 +131,7 @@ It is $0$ if and only if $f$ and $g$ have a common factor of positive degree.
 
 If $f$ and $g$ have integer coefficients, the matrix has integer entries, and the resultant is an integer $\rho$. Now take everything modulo $p$. If $p$ does not divide the leading coefficients, [the degrees remain, and the matrix modulo $p$ is the matrix for the polynomials modulo $p$][^lead]. So the resultant modulo $p$ is the remainder of $\rho$.
 
-[^lead]: If $p$ divides a leading coefficient, the degree falls, and the matrix for the smaller degree is another one.
+[^lead]: If $p$ divides a leading coefficient, the degree falls, and the matrix for the smaller degree is another one. Then a prime that divides $\rho$ may still be no meeting prime. For $2X + 1$ and $2X + 3$ the resultant is $4$, and modulo $2$ both are the constant $1$.
 
 :::atom ring.factoring.meeting-primes | At which primes do two polynomials meet?
 Let $f$ and $g$ have integer coefficients and positive degrees, and let $\rho$ be their resultant.
@@ -166,8 +168,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Repeated division finds the common roots as the roots of one polynomial, the greatest common divisor. No root has to be known.
 - The greatest common divisor does not change if one passes to a larger field, because $uf + vg = d$ remains true.
-- If an irreducible polynomial has one root in common with $g$, it divides $g$.
-- For integer coefficients the resultant names all prime numbers at which two polynomials can meet. If a prime divides the resultant and neither of the leading coefficients, they do meet there.
+- Let $f$ be irreducible over $K$, and let $g$ have coefficients in $K$, too. If $f$ and $g$ have one common root in some larger field, $f$ divides $g$.
+- Let two polynomials have integer coefficients. A prime number at which they meet divides the resultant. If a prime divides the resultant and neither of the leading coefficients, they do meet there, in some field that contains $\mathbb{F}_p$. If it divides a leading coefficient, one has to look at the remainders themselves.
 :::
 
 ## Problems

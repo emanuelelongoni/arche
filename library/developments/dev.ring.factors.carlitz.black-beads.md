@@ -39,7 +39,7 @@ The norms say something about the number of factors, since they are multiplied. 
 
 We begin where one can see everything: with the polynomials in $\cos t$ and $\sin t$ with real coefficients, as functions of $t$. [Every function of degree $n \ge 1$ has $2n$ zeros][^zeros], some of them on the circle, and the others in pairs beside it. An irreducible function has degree $1$. It belongs to one pair of zeros: either to a pair beside the circle, which always stays together, or to *any* two points of the circle.
 
-[^zeros]: Each zero is counted as often as it occurs. [What is a prime, and what is only irreducible?](/read/dev.ring.circle.degree.three-ways)
+[^zeros]: Put $u = e^{it}$ and allow all complex $u \ne 0$. Multiplied by $u^n$, the function becomes a polynomial in $u$ of degree $2n$ with a constant term other than $0$. Its roots are what we call zeros here, each counted as often as it occurs. A zero $a$ beside the circle comes with $1/\bar a$, equally often. So $3 + \cos t$ has two zeros, though it is never $0$ for real $t$. [The theorem on zeros](/atom/ring.circle.zeros), and [why irreducible means degree $1$](/atom/ring.circle.primes)
 
 So think of the zeros as beads. A white bead stands for a pair beside the circle. It is a factor by itself. A black bead stands for a point of the circle. It cannot stand alone, and any two black beads together give a factor.
 

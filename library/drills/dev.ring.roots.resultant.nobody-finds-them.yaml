@@ -4,7 +4,7 @@ piles:
   title: Common roots without roots
   show: 4
   place: before "All primes at once"
-  note: '*Divide, and look at the last remainder.* The common roots of two polynomials are the roots of their greatest common
+  note: '*Divide until a remainder is $0$.* The polynomial by which one divided last is a greatest common divisor. The common roots of two polynomials are the roots of their greatest common
     divisor. It can be found with the given coefficients, whatever the field of the roots is.'
   items:
   - id: dev.ring.roots.resultant.nobody-finds-them/common-divisor
@@ -86,7 +86,7 @@ piles:
     answer:
     - 1
     - 2
-    explanation: If $uf + vg = 1$ over $K$, this remains true over $L$. So the greatest common divisor does not change.
+    explanation: Let $d$ be the greatest common divisor over $K$ with leading coefficient $1$, and write $d = uf + vg$. This remains true over $L$, and $d$ still divides $f$ and $g$. So every common divisor over $L$ divides $d$, and $d$ is the greatest common divisor there, too. For $d = 1$ this is the second statement.
       But $X^2 + 1$ is irreducible over the rational numbers and not over the complex numbers. And $X^2 + 1$ and $(X^2 +
       1)X$ have no common root in the rational numbers, but they have one in the complex numbers.
     lean:

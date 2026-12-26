@@ -1,6 +1,6 @@
 import { run } from "./engine.js";
 
-/** One file for each treatise, subject and arc, fetched only when its page is opened. */
+/** One file for each treatise, subject, arc and turn of the atlas, fetched only when its page is opened. */
 const SCENES = {
   loops: () => import("./loops.js"),
   table: () => import("./table.js"),
@@ -18,6 +18,7 @@ const SCENES = {
   halves: () => import("./halves.js"),
   groups: () => import("./groups.js"),
   best: () => import("./best.js"),
+  lists: () => import("./lists.js"),
 };
 
 export const start = async (name, el) => run((await SCENES[name]()).default, el);

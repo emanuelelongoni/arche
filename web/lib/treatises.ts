@@ -1,4 +1,5 @@
-// The treatises, subjects and arcs that have a text of their own: library/treatises, library/subjects and library/arcs.
+// The treatises, subjects, arcs and turns of the atlas that have a text of their own: library/treatises, library/subjects,
+// library/arcs and library/atlas.
 // README.md in the first gives the form of the files.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -37,6 +38,7 @@ export interface Treatise {
 const DIR = path.join(ROOT, "library/treatises");
 const SUBJECTS = path.join(ROOT, "library/subjects");
 const ARCS = path.join(ROOT, "library/arcs");
+const ATLAS = path.join(ROOT, "library/atlas");
 const NAMESPACE = /^Arche\.(Developments\.Treatises|Lessons\.Astra\.\w+)\./;
 const marked = new Marked({ gfm: true });
 export const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
@@ -55,8 +57,10 @@ export const treatiseNames = (): string[] => names(DIR);
 export const subjectNames = (): string[] => names(SUBJECTS);
 /** The names of the arcs that are written; each is the id of its arc in the plan. */
 export const arcNames = (): string[] => names(ARCS);
+/** The names of the turns of the atlas that are written; each is the id of its turn in the plan. */
+export const turnNames = (): string[] => names(ATLAS);
 
-const g = globalThis as typeof globalThis & { __archeTreatises?: Map<string, Treatise>; __archeSubjects?: Map<string, Treatise>; __archeArcs?: Map<string, Treatise> };
+const g = globalThis as typeof globalThis & { __archeTreatises?: Map<string, Treatise>; __archeSubjects?: Map<string, Treatise>; __archeArcs?: Map<string, Treatise>; __archeTurns?: Map<string, Treatise> };
 export function treatises(): Map<string, Treatise> {
   return (g.__archeTreatises ??= new Map(treatiseNames().map((n) => [n, read(DIR, n)])));
 }
@@ -66,17 +70,21 @@ export function subjects(): Map<string, Treatise> {
 export function arcs(): Map<string, Treatise> {
   return (g.__archeArcs ??= new Map(arcNames().map((n) => [n, read(ARCS, n)])));
 }
+export function turns(): Map<string, Treatise> {
+  return (g.__archeTurns ??= new Map(turnNames().map((n) => [n, read(ATLAS, n)])));
+}
 /** The written treatise of a treatise of the plan. */
 export const written = (planned: string): Treatise | undefined => [...treatises().values()].find((t) => t.plan === planned);
 
 function read(dir: string, name: string): Treatise {
   const [, head, text] = /^---\n([^]*?)\n---\n([^]*)$/.exec(readFileSync(path.join(dir, `${name}.md`), "utf8"))!;
-  const meta = parse(head) as { title: string; question: string; subject: string; treatise?: string; tree?: string; arc?: string; needs: string };
+  const meta = parse(head) as { title: string; question: string; subject: string; treatise?: string; tree?: string; arc?: string; turn?: string; needs: string };
   const proofs = path.join(dir, "certificates", `${name}.json`);
   const certificates = existsSync(proofs) ? (JSON.parse(readFileSync(proofs, "utf8")) as Certificate[]) : [];
   const tree = plan().trees.find((t) => (meta.treatise ? t.treatises.some((s) => s.id === meta.treatise) : t.id === meta.tree));
   const arc = plan().arcs.find((a) => a.id === meta.arc);
-  if (!tree && !arc) throw new Error(`${name}: the plan has no ${meta.arc ?? meta.treatise ?? meta.tree}`);
+  const turn = plan().turns.find((u) => u.id === meta.turn);
+  if (!tree && !arc && !turn) throw new Error(`${name}: the plan has no ${meta.turn ?? meta.arc ?? meta.treatise ?? meta.tree}`);
   const inquiries = tree?.treatises.find((s) => s.id === meta.treatise)?.inquiries ?? [];
   let notes = 0;
   let trust = 0;
@@ -137,9 +145,10 @@ function read(dir: string, name: string): Treatise {
       })
       .join("")}</ul>`;
   const list = () => `<ul>${inquiries.map((q) => `<li><a href="/inquiry/${q.id}">${inline(q.question)}</a></li>`).join("")}</ul>`;
-  // The steps of an arc: the inquiries it passes through, and what the idea becomes in each.
+  // The steps of an arc: the inquiries it passes through, and what the idea becomes in each. For a turn of the atlas, the inquiries it asks.
   const steps = () => {
     const question = new Map(plan().trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.map((q) => [q.id, q.question] as const))));
+    if (turn) return `<ul>${[turn.root, ...turn.through].map((id) => `<li><a href="/inquiry/${id}">${inline(question.get(id)!)}</a></li>`).join("")}</ul>`;
     return `<ol class="steps">${arc!.steps.map(([id, what]) => `<li><a href="/inquiry/${id}">${inline(question.get(id)!)}</a> ${inline(what)}</li>`).join("")}</ol>`;
   };
   const first = md(opening);

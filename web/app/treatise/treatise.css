@@ -42,6 +42,27 @@
   src: url(/treatise/newsreader-latin-600-normal.woff2) format("woff2");
 }
 @font-face {
+  font-family: Spectral;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/spectral-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Spectral;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/spectral-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Spectral;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/spectral-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Fraunces;
   font-style: normal;
   font-weight: 400;
@@ -397,6 +418,14 @@
   --k: #A3122E;
   --ff: Newsreader,serif;
 }
+.treatise[data-style=lists] {
+  --b: #1B2FBF;
+  --c: #F4F2FF;
+  --k: #FFC53D;
+  --ff: Spectral,serif;
+  /* Low figures would make 0 and 1 look like letters in the knots. */
+  font-feature-settings: "kern", "liga", "lnum";
+}
 .treatise[data-style=planes] {
   --b: #F5F1E6;
   --c: #1a1a1a;
@@ -431,7 +460,7 @@
   color: var(--c);
   background: none;
 }
-.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"]) .top {
+.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"]) .top {
   --sign: var(--c);
 }
 .treatise .pin {

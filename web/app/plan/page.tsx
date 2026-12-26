@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "../../components/Mark";
 import { inquiry, plan } from "../../lib/inquiries";
 import { inline } from "../../lib/render";
-import { arcs as told, subjects, treatises } from "../../lib/treatises";
+import { arcs as told, subjects, treatises, turns as turned } from "../../lib/treatises";
 
 export const metadata: Metadata = { title: "The whole plan" };
 
@@ -94,6 +94,11 @@ export default function PlanPage() {
           {turns.map((u) => (
             <details key={u.id} id={u.id}>
               <summary dangerouslySetInnerHTML={{ __html: inline(u.question) }} />
+              {turned().has(u.id) && (
+                <Link href={`/atlas/${u.id}`} className="next" prefetch={false}>
+                  Read it: {turned().get(u.id)!.question}
+                </Link>
+              )}
               <ul>
                 {[u.root, ...u.through].map((name) => (
                   <li key={name}>

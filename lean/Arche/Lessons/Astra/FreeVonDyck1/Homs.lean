@@ -4,6 +4,7 @@ import Mathlib
 namespace Arche.Lessons.Astra.FreeVonDyck1.Homs
 
 open Arche.Lessons.GroupProofs.FreePresentations2.Shared
+open scoped commutatorElement
 open Arche.Lessons.GroupProofs.FreePresentations1.Shared (surjective_val mem_generated)
 
 
@@ -32,7 +33,8 @@ lemma generated (f : Pres R →* H) : Function.Surjective f ↔
   constructor
   · intro hf
     apply top_unique
-    intro x _
+    intro x hx
+    clear hx
     obtain ⟨g,rfl⟩ := hf x
     obtain ⟨w,rfl⟩ := bar_surjective R g
     rw [bar, map_val]
@@ -56,13 +58,14 @@ variable {B : Type v} [AddCommGroup B] [Fintype X] [DecidableEq X]
 def exponent (w : Word X) (x : X) : ℤ :=
   (w.count (x,true) : ℤ) - w.count (x,false)
 
+omit [Fintype X] in
 lemma exponent_cons (x : X) (b : Bool) (w : Word X) (z : X) :
     exponent ((x,b)::w) z =
       (if x = z then (if b then (1:ℤ) else -1) else 0) + exponent w z := by
   by_cases e : x = z
   · subst z
-    cases b <;> simp [exponent, List.count_cons] <;> omega
-  · cases b <;> simp [exponent, List.count_cons, e, Ne.symm e]
+    cases b <;> simp [exponent] <;> omega
+  · cases b <;> simp [exponent, e]
 
 theorem evaluate (φ : X → B) (w : Word X) :
     (val (fun x => Multiplicative.ofAdd (φ x)) w).toAdd =
@@ -71,7 +74,7 @@ theorem evaluate (φ : X → B) (w : Word X) :
   | nil => simp [exponent]
   | cons l w ih =>
     obtain ⟨x,b⟩ := l
-    rw [val_cons, Multiplicative.toAdd_mul, ih]
+    rw [val_cons, toAdd_mul, ih]
     simp_rw [exponent_cons, add_smul, Finset.sum_add_distrib]
     cases b <;> simp [ite_smul]
 
@@ -124,7 +127,7 @@ def backward (R : Set (Word X)) : Pres (R ∪ commWords X) →* Group.Abelianiza
   dyck (fun x => Group.Abelianization.of (gen R x)) (by
     rintro r (hr|hr)
     · exact (restrict (R := R) Group.Abelianization.of).property r hr
-    · exact (commWords_iff _).mpr (fun x y => mul_comm _ _) r hr)
+    · exact (commWords_iff (fun x => Group.Abelianization.of (gen R x))).mpr (fun x y => mul_comm _ _) r hr)
 
 /-- Build both maps and check their composites on generators. -/
 theorem quotient (R : Set (Word X)) :
@@ -133,7 +136,7 @@ theorem quotient (R : Set (Word X)) :
     Function.Surjective (projection R) ∧ (projection R).ker = commutator (Pres R) ∧
     ∃ e : Group.Abelianization (Pres R) ≃* Pres (R ∪ commWords X),
       ∀ g, e (Group.Abelianization.of g) = projection R g := by
-  letI := commutes R
+  let _ := commutes R
   let p := Group.Abelianization.lift (projection R)
   let q := backward R
   have left : q.comp p = MonoidHom.id _ := by

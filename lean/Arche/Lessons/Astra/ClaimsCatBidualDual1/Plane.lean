@@ -39,4 +39,50 @@ theorem newBasis {V : Type*} [AddCommGroup V] [Module ℝ V] (b : Module.Basis (
     rw [smul_add,sub_smul,← h]
     simp
 
+/-- Applying the new-coordinate rule also to the arrow must produce the
+same scalar for every pair of arrow and input. -/
+def Keeps (M : ℝ × ℝ → ℝ × ℝ) : Prop :=
+  ∀ a b x y : ℝ, (M (a,b)).1 * (M (x,y)).1 + (M (a,b)).2 * (M (x,y)).2 = a*x+b*y
+
+theorem arrows :
+    Keeps (fun p => (-p.2,p.1)) ∧ Keeps (fun p => (p.1,-p.2)) ∧
+    ¬ Keeps (fun p => (2*p.1,2*p.2)) ∧ ¬ Keeps (fun p => (p.1+p.2,p.2)) ∧
+    (∀ a b x y : ℝ, a*x+b*y = a/2*(2*x)+b/2*(2*y)) ∧
+    (∀ x y : ℝ, x = 1*(x+y)+(-1)*y) := by
+  refine ⟨fun a b x y => ?_,fun a b x y => ?_,fun h => ?_,fun h => ?_,
+    fun a b x y => by ring,fun x y => by ring⟩
+  · dsimp; ring
+  · dsimp; ring
+  · have := h 1 0 1 0
+    norm_num at this
+  · have := h 1 0 0 1
+    norm_num at this
+
+abbrev V := ℝ × ℝ
+def Represents (B : V → V → ℝ) : Prop :=
+  ∀ f : Module.Dual ℝ V, ∃! w : V, ∀ v, f v = B w v
+
+lemma formula (f : Module.Dual ℝ V) (v : V) :
+    f v = f (1,0)*v.1 + f (0,1)*v.2 := by
+  have e : v = v.1 • ((1,0) : V) + v.2 • ((0,1) : V) := by ext <;> simp
+  conv_lhs => rw [e,map_add,map_smul,map_smul]
+  simp [mul_comm]
+
+theorem products :
+    Represents (fun w v => w.1*v.1 + w.2*v.2) ∧
+    Represents (fun w v => w.1*v.1 - w.2*v.2) ∧
+    Represents (fun w v => w.1*v.2 - w.2*v.1) ∧
+    ¬ Represents (fun w v => (w.1+w.2)*(v.1+v.2)) := by
+  refine ⟨fun f => ?_,fun f => ?_,fun f => ?_,fun bad => ?_⟩
+  · refine ⟨(f (1,0),f (0,1)),formula f,fun w h => ?_⟩
+    exact Prod.ext (by simpa using (h (1,0)).symm) (by simpa using (h (0,1)).symm)
+  · refine ⟨(f (1,0),-f (0,1)),fun v => ?_,fun w h => ?_⟩
+    · dsimp; rw [formula f v]; ring
+    · exact Prod.ext (by simpa using (h (1,0)).symm) (by simpa using congrArg Neg.neg (h (0,1)).symm)
+  · refine ⟨(f (0,1),-f (1,0)),fun v => ?_,fun w h => ?_⟩
+    · dsimp; rw [formula f v]; ring
+    · exact Prod.ext (by simpa using (h (0,1)).symm) (by simpa using congrArg Neg.neg (h (1,0)).symm)
+  · have e : ((1,-1) : V) = 0 := (bad 0).unique (by simp) (by simp)
+    norm_num at e
+
 end Arche.Lessons.Astra.ClaimsCatBidualDual1.Plane

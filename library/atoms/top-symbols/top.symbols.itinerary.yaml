@@ -13,6 +13,10 @@ body: |-
   (a) $\Sigma$ is closed in $\{1,\ldots,k\}^{\mathbb N}$ and not empty, and $\sigma(\Sigma)\subseteq\Sigma$.
 
   (b) Suppose that for every $a\in\Sigma$ the diameter of $K_N(a)$ tends to $0$ for $N\to\infty$. Then for each $a\in\Sigma$ there is exactly one such point $x$. Call it $\pi(a)$. The map $\pi:\Sigma\to X$ is continuous and surjective, and $\pi\circ\sigma=T\circ\pi$. So $T$ is a factor of the shift on $\Sigma$.
+
+  *Remarks*
+
+  The condition in (b) depends on the parts. Let $T$ be the doubling of $\mathbb R/\mathbb Z$. For the two closed half circles it fails: the points $0$ and $\frac12$ lie in both parts, and $T$ sends both to $0$, so every $K_N(a)$ contains both. For the four closed quarter circles it holds: as long as two points lie in the same quarter at each moment, their distance doubles in each step, so it is at most $\frac14\cdot2^{1-N}$ if they lie together in $K_N(a)$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -25,6 +29,10 @@ requires:
   capability: read
   reason: Know what a factor is.
 relations:
-- relation: generalises
+- relation: illuminates
   target: top.dynamics.shift
-  reason: There the space is the circle, the motion is doubling and the parts are two half circles.
+  reason: There the names of the points are binary digits. Closed half circles do not satisfy the condition in (b),
+    but closed quarter circles do.
+parts:
+- id: remarks
+  title: Remarks

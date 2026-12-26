@@ -225,6 +225,7 @@ export default {
     const act = {
       swing: () => {
         if (o.swing || o.back) return;
+        o.part = 0;
         // The first time it is the move of which the text speaks.
         if (o.own === FIRST) {
           o.swing = { i: 1, j: 0, m: -1, t: performance.now() };

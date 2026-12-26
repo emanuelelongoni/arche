@@ -404,6 +404,10 @@
   --accent: #f2a93b;
   --on-accent: #1a1107;
 }
+/* The stage lets its night show through; the story and what closes it have to bring their own. */
+:is(.story, .told > p)[data-style="midnight"] {
+  --ground: #120d09;
+}
 [data-style="midnight"] .stage__art {
   left: 38%;
 }
@@ -973,6 +977,79 @@
   .seven {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+.tryit {
+  margin: 34px 0 40px;
+  padding: 26px clamp(18px, 4vw, 34px) 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.tryit figcaption {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.target label b {
+  font-variant-numeric: tabular-nums;
+}
+.target input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: currentColor;
+}
+.story .target__first {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 10px 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+.target__first [data-back] {
+  color: var(--quiet);
+}
+.target dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.target dt {
+  font-size: 15px;
+  color: var(--quiet);
+}
+.target dd {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-variant-numeric: tabular-nums;
+}
+.corner__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.story .corner__pick button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+.corner svg {
+  display: block;
+  width: min(100%, 340px);
+  margin: 14px auto;
+}
+.corner polygon {
+  fill: currentColor;
+  fill-opacity: 0.14;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.story .corner [role="status"] {
+  min-height: 4.4em;
+  margin: 0;
 }
 .cosine {
   margin: 34px 0 40px;

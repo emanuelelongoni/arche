@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { PostId } from "../../lib/days/days";
 
-/** The special reading of a day, under its picture and in its colours: for everybody, with nothing to know beforehand. */
-export function Story({ of, title, lead, sources, children }: { of: PostId; title: string; lead: string; sources: ReactNode; children: ReactNode }) {
+/** The special reading of a day, under its picture and in its colours: for everybody, with nothing to know beforehand. `trust` names what it tells without a proof. */
+export function Story({ of, title, lead, sources, trust, children }: { of: PostId; title: string; lead: string; sources: ReactNode; trust?: string; children: ReactNode }) {
   return (
     <article id="story" className="story" data-style={of} aria-labelledby="story-title">
       <header>
@@ -14,6 +14,7 @@ export function Story({ of, title, lead, sources, children }: { of: PostId; titl
       <footer>
         <h3>Where this comes from</h3>
         {sources}
+        {trust && <p>{trust}</p>}
       </footer>
     </article>
   );

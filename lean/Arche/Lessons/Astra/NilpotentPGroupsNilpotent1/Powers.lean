@@ -83,6 +83,76 @@ lemma entry {g f : U R n} (hg : g ∈ level R n (k+1)) (hf : f ∈ level R n (k+
   simp [ne] at hx
   exact sub_eq_zero.mp (by rw [← sub_sub]; exact hx)
 
-#check Subgroup.mem_upperCentralSeries_succ_iff
-#check lowerCentralSeries_eq_bot_iff_nilpotencyClass_le
-#check nilpotent_iff_lowerCentralSeries
+/-- Multiply the elementary matrices for a finite part of one superdiagonal.
+The cross terms vanish there by the product bound on gaps. -/
+lemma matchDiag (g : U R n) (k : ℕ) (s : Finset (Fin n × Fin n))
+    (good : ∀ p ∈ s, p.2.val = p.1.val + (k+1)) :
+    ∃ f ∈ lowerCentralSeries (⊤ : Subgroup (U R n)) k, ∀ r l : Fin n,
+      l.val = r.val + (k+1) → V f r l = if (r,l) ∈ s then V g r l else 0 := by
+  induction s using Finset.induction_on with
+  | empty =>
+    refine ⟨1,one_mem _,fun r l h => ?_⟩
+    have ne : r ≠ l := by omega
+    simp [ne]
+  | @insert p s hp ih =>
+    obtain ⟨f,hf,e⟩ := ih (fun q h => good q (Finset.mem_insert_of_mem h))
+    obtain ⟨a,b⟩ := p
+    have E : b.val = a.val + (k+1) := good (a,b) (Finset.mem_insert_self ..)
+    have lt : a < b := by omega
+    have hx := Xmem lt (V g a b) k E.ge
+    refine ⟨f * X lt (V g a b),mul_mem hf hx,fun r l h => ?_⟩
+    have ne : r ≠ l := by omega
+    rw [entry (forward R n k hf) (forward R n k hx) _ _ h,e r l h]
+    change _ + (1 + single a b (V g a b) : M R n) r l = _
+    by_cases eq : (r,l) = (a,b)
+    · obtain ⟨rfl,rfl⟩ := Prod.mk.inj eq
+      simp [ne,hp]
+    · have diff : ¬(a = r ∧ b = l) := fun z => eq (Prod.ext z.1.symm z.2.symm)
+      simp [Finset.mem_insert,eq,ne,diff]
+
+lemma backward (R : Type*) [CommRing R] (n k : ℕ) :
+    level R n (k+1) ≤ lowerCentralSeries (⊤ : Subgroup (U R n)) k := by
+  by_cases bound : k ≤ n
+  · refine Nat.decreasingInduction (motive := fun k _ => level R n (k+1) ≤ lowerCentralSeries (⊤ : Subgroup (U R n)) k) ?_ ?_ bound
+    · intro k h ih g hg
+      let s : Finset (Fin n × Fin n) := Finset.univ.filter fun p => p.2.val = p.1.val + (k+1)
+      obtain ⟨f,hf,e⟩ := matchDiag g k s (fun p h => (Finset.mem_filter.mp h).2)
+      have hd : Gap (k+2) (V g - V f) := by
+        intro r l he
+        rw [Matrix.sub_apply,sub_eq_zero]
+        by_cases E : l.val = r.val + (k+1)
+        · simpa [s,E] using (e r l E).symm
+        · have eg := level_mem.mp hg r l (by omega)
+          have ef := level_mem.mp (forward R n k hf) r l (by omega)
+          rw [Matrix.sub_apply,sub_eq_zero] at eg ef
+          exact eg.trans ef.symm
+      have t := lowerCentralSeries_antitone (⊤ : Subgroup (U R n)) (Nat.le_succ k) (ih (diff hd))
+      simpa using mul_mem hf t
+    ·
+      rw [last R (by omega : n ≤ n+1)]
+      exact bot_le
+  ·
+    rw [last R (by omega : n ≤ k+1)]
+    exact bot_le
+
+lemma exactLevel (R : Type*) [CommRing R] (n k : ℕ) :
+    lowerCentralSeries (⊤ : Subgroup (U R n)) k = level R n (k+1) :=
+  le_antisymm (forward R n k) (backward R n k)
+
+theorem powers (R : Type*) [CommRing R] [Nontrivial R] (n : ℕ) (hn : 1 ≤ n) :
+    (∀ k ≥ 1, (level R n k).Normal) ∧ level R n 1 = ⊤ ∧ (∀ k ≥ n, level R n k = ⊥) ∧
+    (∀ i ≥ 1, ∀ j ≥ 1, ⁅level R n i,level R n j⁆ ≤ level R n (i+j)) ∧
+    (∀ k ≥ 1, lowerCentralSeries (⊤ : Subgroup (U R n)) (k-1) = level R n k) ∧
+    Group.IsNilpotent (U R n) ∧ Group.nilpotencyClass (U R n) = n-1 := by
+  refine ⟨fun k _ => normal R n k,first R n,fun _ h => last R h,
+    fun i _ j _ => comm R n i j,fun k h => ?_,?_⟩
+  · rw [exactLevel,Nat.sub_add_cancel h]
+  · have bot : lowerCentralSeries (⊤ : Subgroup (U R n)) (n-1) = ⊥ := by
+      rw [exactLevel,Nat.sub_add_cancel hn,last R le_rfl]
+    have nil : Group.IsNilpotent (U R n) := nilpotent_iff_lowerCentralSeries.mpr ⟨_,bot⟩
+    refine ⟨nil,le_antisymm (lowerCentralSeries_eq_bot_iff_nilpotencyClass_le.mp bot) ?_⟩
+    by_contra! small
+    exact lower R (n := n) (by omega)
+      (lowerCentralSeries_eq_bot_iff_nilpotencyClass_le.mpr (by omega))
+
+end Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Powers

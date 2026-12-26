@@ -5,16 +5,16 @@
     A whole number greater than $1$ is a product of primes in one way. A finite group can be a product too.
 
     1. Say what a "prime" should be: a group with more than one element that is a direct product only in the trivial way. Test all groups with at most twelve elements that you know.
-    2. Show that every finite group is a product of such groups.
+    2. Show that every finite group is a direct product of such groups. What product gives the group with one element?
     3. Is the product unique? First show that the group with four elements in which every square is $e$ is a product of two subgroups in several ways. So what exactly should "in one way" mean?
-    4. For numbers a prime that divides $ab$ divides $a$ or $b$. Say this for groups, with "is isomorphic to a factor of" in place of "divides". Which theorem would follow from it, and how?
+    4. For numbers a prime that divides $ab$ divides $a$ or $b$. Say this for groups, with "is isomorphic to a direct factor of" in place of "divides". Suppose that it is true, and compare two products of "primes". Once you have matched one direct factor, which earlier theorem lets you remove it from both sides? What follows for finite groups?
     5. Leave the finite groups. Find a group $G$ with $G \cong G \times G$ and more than one element. What does this do to your theorems?
   good:
   - "The definition treats the group with one element as numbers treat $1$."
   - "Part 3 separates equal subgroups from isomorphic ones."
   - "It is said which steps use that the group is finite."
   note: |-
-    Two groups to test your definition: the twelve symmetries of a regular hexagon, and the eight symmetries of a square. Is one of them a product? To part 3: that the factors of a finite group are unique up to order and isomorphism is a theorem of Remak, Krull and Schmidt. We quote it and do not prove it here.
+    Two groups to test your definition: the twelve symmetries of a regular hexagon, and the eight symmetries of a square. Is one of them a product? To part 3: take two decompositions of a finite group into direct factors that are not trivial and cannot be decomposed further. Then the factors can be paired off so that partners are isomorphic, repeated ones included. This is the [theorem of Krull, Remak and Schmidt](/atom/grp.series.krull-remak-schmidt).
   why: |-
     *Which theorem of numbers survives?* A definition shows its worth when one carries it to another place. There one sees which of its parts were needed.
 - id: count-the-maps-into-it
@@ -34,4 +34,4 @@
   note: |-
     To test part 2, try $A = C_4 \times C_4$. A homomorphism from it is a pair of elements that commute and whose fourth powers are $e$. Count such pairs in both groups.
   why: |-
-    *Never look inside.* One can know a thing by the maps that arrive at it. For finite things counting them is enough.
+    *Never look inside.* One can know a thing by the maps that arrive at it. For finite groups even the numbers of these maps are enough. For which other things?

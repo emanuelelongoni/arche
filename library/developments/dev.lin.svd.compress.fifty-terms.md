@@ -83,7 +83,7 @@ $T$ has the determinant $1$. In $Tx$ each entry is one number of the list minus 
 
 One can even see the matrix without inverse that lies near $T$: write $-2^{2-n}$ in the lower left corner in place of $0$. Then $x$ is sent to $0$. For $n = 100$ this entry is smaller than $10^{-29}$.
 
-*The determinant is a product of all singular values. It cannot tell many moderate ones from one that is tiny.*
+*The absolute value of the determinant is the product of all singular values. It cannot tell many moderate ones from one that is tiny.*
 
 ::drills singular
 

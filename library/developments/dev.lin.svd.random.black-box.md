@@ -82,7 +82,7 @@ $$A - A\Omega X = B - (B\Omega R)V^{\mathsf T} .$$
 Since $BV = AV - AV = 0$, the rows of $B$ are perpendicular to $v_1, \dots, v_k$. The rows of the second term are combinations of these vectors. By Pythagoras the squares add up. And $V^{\mathsf T}$ has orthonormal rows, so it does not change the length of a row that is multiplied by it.
 :::
 
-If $V$ has the first $k$ axes as columns, the first term is the best possible error for rank $k$. The second bounds the price for not knowing the axes. It can be much larger than the first only if $R$ is large, and $R$ must be large if [the rows of $V^{\mathsf T}\Omega$ are nearly dependent][^wide].
+If $V$ has the first $k$ axes as columns, the first term is the best possible error for rank $k$. The second bounds the price for not knowing the axes. If $\Omega R$ makes no vector more than $c$ times as long, the second term is at most $c^2$ times the first. So this price is high only if $c$ is large. That can happen if $R$ is large, and $R$ must be large if [the rows of $V^{\mathsf T}\Omega$ are nearly dependent][^wide].
 
 [^wide]: The matrix has $k$ rows and $\ell$ columns. If its rows are independent, there is an $R$. If $\ell$ is greater than $k$, there are some columns to spare, and then the rows are rarely close to being dependent.
 

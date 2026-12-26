@@ -25,16 +25,16 @@ piles:
     explanation: 'The ranks $10, 6, 2, 0$ fall by $4, 4, 2$. The degree of $t^2 + 1$ is $2$. So there are $2$ pieces, $2$
       in which the exponent is at least $2$, and $1$ in which it is $3$. Check the dimension: $4 + 6 = 10$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ARealOne.lean
-      declaration: Arche.Drills.Items.ARealOne.real_pieces
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne2/Pieces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Pieces.real_pieces
+      scope: "Applies the rank-count theorem to the actual operator and every cyclic decomposition. Proves the three exact counts and the cumulative counts. A companion lemma gives existence with the three permitted polynomial types."
   - id: dev.lin.canonical.fields.a-real-one/go-down
     marks: {purpose: down-to-a-smaller-field, capability: explain, about: [lin.canonical.same-ranks], needs: [], world: similarity
         over two fields, load: 2, belief: Similar over the complex numbers says little about the rational numbers.}
     form: choice
     many: true
-    question: Let $A$ and $B$ be matrices of the same size with rational entries. In which cases can you conclude that they
+    question: Let $A$ and $B$ be $n$ by $n$ matrices with rational entries, $n \ge 1$. In which cases can you conclude that they
       are similar over $\mathbb{Q}$?
     options:
     - $AP = PB$ for an invertible complex matrix $P$.
@@ -50,10 +50,10 @@ piles:
       have the same rank. For the last, a matrix with $A^3 = 2$ has the irreducible minimal polynomial $t^3 - 2$. So all
       its pieces have this polynomial, and their number is given by the size.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ARealOne.lean
-      declaration: Arche.Drills.Items.ARealOne.go_down
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne2/Descent.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Descent.go_down
+      scope: "All four choices. Descends complex and real similarity, refutes rank alone with 1 and 2, and proves similarity under the cube equation using Bézout and the polynomial rank criterion. The irreducible minimal polynomial assertion is for positive size, while similarity includes size zero."
 - name: integers
   title: Only whole numbers
   show: 2
@@ -77,10 +77,10 @@ piles:
       gives $2x^2 + 3y^2$, with the smallest value $2$. Both matrices have the square $-6I$. So they are similar over $\mathbb{Q}$,
       but not over the integers.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ARealOne.lean
-      declaration: Arche.Drills.Items.ARealOne.smallest_area
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Area.smallest
+      scope: "Computes both determinants and their minima on nonzero integer vectors with witnesses, both squares, rational similarity and the obstruction to integral similarity."
   - id: dev.lin.canonical.fields.a-real-one/two-reflections
     marks: {purpose: two-reflections-over-integers, capability: explain, about: [lin.canonical.false-integers], needs: [],
       world: similarity over two fields, load: 2, belief: 'If the eigenvalues are integers, similarity over the rational
@@ -98,7 +98,7 @@ piles:
       Eigenvectors of $E$ in the integers are multiples of $(1, 1)$ and $(1, -1)$. A matrix $P$ with $EP = PD$ has such
       vectors as columns. So its determinant is a multiple of $2$ and not $\pm 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ARealOne.lean
-      declaration: Arche.Drills.Items.ARealOne.two_reflections
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalFieldsARealOne2/Mirrors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Mirrors.two_reflections
+      scope: "Proves conjugacy over the rationals and reals and its failure over the integers, with the column constraints and even determinant for every integral intertwiner."

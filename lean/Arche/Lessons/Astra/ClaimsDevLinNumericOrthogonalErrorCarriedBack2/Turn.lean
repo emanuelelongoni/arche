@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack2.Turn
@@ -15,6 +16,22 @@ theorem vector (c s r p q : ℝ) (unit : c^2 + s^2 = 1)
   refine ⟨hr, by linarith, by linarith, by linarith, by linarith, ?_⟩
   rw [← u, ← v]
   linear_combination -125 * unit
+
+abbrev Two := Matrix (Fin 2) (Fin 2) ℝ
+
+theorem alternatives :
+    ∃ (G H : Twoˣ) (F : Two), let E := (↑G⁻¹ : Two) * (↑H⁻¹ : Two) * F;
+                              E ≠ F ∧ E ≠ (H : Two) * (G : Two) * F ∧
+                              E ≠ (↑H⁻¹ : Two) * (↑G⁻¹ : Two) * F := by
+  let G : Twoˣ := ⟨!![1,1;0,1], !![1,-1;0,1],
+    by ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_fin_two, Matrix.one_apply],
+    by ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_fin_two, Matrix.one_apply]⟩
+  let H : Twoˣ := ⟨!![1,0;1,1], !![1,0;-1,1],
+    by ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_fin_two, Matrix.one_apply],
+    by ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_fin_two, Matrix.one_apply]⟩
+  refine ⟨G,H,1,?_,?_,?_⟩ <;> intro bad <;>
+    have h := congrArg (fun A : Two => A 0 0) bad <;>
+    norm_num [G,H,Matrix.mul_fin_two] at h
 
 theorem back {R : Type*} [Ring R] (G H : Rˣ) (A B E F : R)
     (calculation : B = (H : R) * ((G : R) * A) + F) :

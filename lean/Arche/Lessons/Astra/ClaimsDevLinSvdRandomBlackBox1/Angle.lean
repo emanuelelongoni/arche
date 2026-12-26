@@ -90,3 +90,38 @@ lemma squared {s : ℝ} (hs : 0 < s) (t : ℝ) :
   field_simp
   unfold den
   linear_combination s^2 * (cos t ^ 2 + s^2 * sin t ^ 2) * sin_sq_add_cos_sq t
+
+lemma extremes {s : ℝ} (hs : 0 < s) (h1 : s < 1) (t : ℝ) :
+    s^2 ≤ error s t ∧ error s t ≤ 1 ∧
+    (error s t = s^2 ↔ sin t = 0) ∧ (error s t = 1 ↔ cos t = 0) := by
+  have hd := den_pos (sq_pos_of_pos hs) t
+  have h : 0 < 1 - s^2 := by nlinarith
+  have top : 1 - den (s^2) t = (1 - s^2) * sin t ^ 2 := by
+    unfold den
+    linear_combination -sin_sq_add_cos_sq t
+  have bot : den (s^2) t - s^2 = (1 - s^2) * cos t ^ 2 := by
+    unfold den
+    linear_combination s^2 * sin_sq_add_cos_sq t
+  rw [squared hs, le_div_iff₀ hd, div_le_iff₀ hd, div_eq_iff hd, div_eq_iff hd, one_mul]
+  have sp := sq_pos_of_pos hs
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · nlinarith [mul_nonneg h.le (sq_nonneg (sin t))]
+  · linarith [mul_nonneg h.le (sq_nonneg (cos t))]
+  · rw [← sub_eq_zero, ← mul_one_sub, top]
+    simp [hs.ne', h.ne']
+  · rw [eq_comm, ← sub_eq_zero, bot]
+    simp [h.ne']
+
+theorem m3 {s : ℝ} (hs : 0 < s) (h1 : s < 1) :
+    (∀ t, y s t ≠ 0 ∧ ∀ v : V, P s t *ᵥ v ∈ Submodule.span ℝ {y s t} ∧
+      (v - P s t *ᵥ v) ⬝ᵥ y s t = 0) ∧
+    (∀ t, error s t = s^2 / (cos t ^ 2 + s^2 * sin t ^ 2)) ∧
+    (∀ t, s^2 ≤ error s t ∧ error s t ≤ 1 ∧
+      (error s t = s^2 ↔ sin t = 0) ∧ (error s t = 1 ↔ cos t = 0)) ∧
+    (∫ t in (0 : ℝ)..2*π, error s t) / (2*π) = s := by
+  refine ⟨project hs, squared hs, extremes hs h1, ?_⟩
+  simp_rw [squared hs]
+  exact mean hs
+
+end
+end Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Angle

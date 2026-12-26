@@ -14,12 +14,14 @@ def pack (a b : E → V) (x : E → ℝ) :=
 
 def cover (a b : E → V) (y : V → ℝ) := 0 ≤ y ∧ ∀ e, 1 ≤ y (a e) + y (b e)
 
+omit [Fintype V] in
 lemma packing (a b : E → V) (x : E → ℝ) : pack a b x ↔ x ∈ X (incidence a b) 1 := by
   apply and_congr_right
   intro _
   change _ ↔ ∀ v, (incidence a b *ᵥ x) v ≤ 1
   simp [incidence,mulVec,dotProduct,add_mul]
 
+omit [Fintype E] in
 lemma covering (a b : E → V) (y : V → ℝ) : cover a b y ↔ y ∈ Y (incidence a b) 1 := by
   apply and_congr_right
   intro _
@@ -39,10 +41,11 @@ theorem meet (a b : E → V) :
   have bounded : BddAbove (((1:E → ℝ) ⬝ᵥ ·) '' X (incidence a b) 1) := by
     refine ⟨∑ _ : V, (1:ℝ),?_⟩
     rintro _ ⟨x,hx,rfl⟩
+    dsimp only
     rw [one_dotProduct]
     exact inequality a b x 1 ((packing _ _ _).mpr hx) h1
   have h := (duality (incidence a b) 1 1).2 ⟨_,(packing _ _ _).mp h0⟩ bounded
-  simp only [packing,covering,Set.setOf_mem_eq]
+  simp only [packing,covering,Set.ofPred_mem_eq]
   simpa only [one_dotProduct] using h
 
 /-- In a triangle each pair of edges meets, and each pair of vertices

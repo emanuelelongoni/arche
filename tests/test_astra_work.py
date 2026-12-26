@@ -57,6 +57,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(astra, "blobs", [])
     astra.blob.cache_clear()
     monkeypatch.setattr(w, "SETTLE", 0)
+    monkeypatch.setattr(w, "packages", lambda: "ready")
     return root
 
 
@@ -66,6 +67,8 @@ def github(monkeypatch):
 
     def gh(path, body=None, method=None):
         parts = path.split("?")[0].split("/")
+        if parts[0] == "pulls" and body:
+            return {"number": 77}
         if parts[0] == "pulls":
             return said.get("pulls", [])
         if parts[:2] == ["issues", "comments"]:
@@ -161,7 +164,7 @@ def test_what_is_left_needs_a_reason_and_is_not_given_out_again(desk, github, tm
     w.main(["finish", "COne1", "--report", str(report)])
     claim = w.board()[0]
     assert ran and claim["state"] == "done" and claim["left"] == ["grp.b.p"]
-    assert "@someone" not in github[w.BOARD][0]["body"]
+    assert claim["turn"] == w.OPUS and claim["place"] == 77 and "Next: Opus 5.6" in github[77][0]["body"]
     older(github, 1000)
     capsys.readouterr()
     w.main(["next", "certify"])
@@ -201,3 +204,31 @@ def test_open_claims_of_a_pull_request_come_first(desk, github, tmp_path, monkey
     report.write_text(f"## {astra.NAME} certificates: ClaimsGrpX1\n")
     with pytest.raises(SystemExit, match="grp.x.mathematics.yaml#one$"):
         w.main(["finish", "ClaimsGrpX1", "--report", str(report)])
+
+
+def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path, capsys):
+    def write(name, text):
+        (tmp_path / name).write_text(text)
+        return str(tmp_path / name)
+    w.main(["next", "review"])
+    w.main(["post", "ReadDevA1", "--report", write("a", f"## {astra.NAME} review of dev.a\nLine 1 is false. @someone\n")])
+    with pytest.raises(SystemExit, match="must begin"):
+        w.main(["answer", "ReadDevA1", "--report", write("b", "Fixed.")])
+    (desk / "library/developments/dev.a.md").write_text("A better reading.\n")
+    git(desk, "commit", "-qam", "better")
+    git(desk, "push", "-q", "origin", "HEAD:claude/fix")
+    w.main(["answer", "ReadDevA1", "--sha", "origin/claude/fix", "--report", write("b", "## Opus 5.6 answer\nFixed.")])
+    with pytest.raises(SystemExit, match="does not wait"):
+        w.main(["answer", "ReadDevA1", "--report", write("b", "## Opus 5.6 answer\nAgain.")])
+    capsys.readouterr()
+    w.main(["next", "review"])
+    said = capsys.readouterr().out
+    assert "ReadDevA1: review" in said and "Round 2" in said and git(desk, "rev-parse", "HEAD") in said
+    w.main(["post", "ReadDevA1", "--settled", "--report", write("c", f"## {astra.NAME} review of dev.a\nRight now.\n")])
+    heads = [c["body"].splitlines()[0] for c in github[astra.LEDGER] if "round" in c["body"].splitlines()[0]]
+    assert [h for h in heads if h.startswith("**")] == [
+        "**ReadDevA1, round 1. Next: Opus 5.6.**", "**ReadDevA1, round 1. Next: GPT-6.3 Astra.**", "**ReadDevA1, round 2. Settled.**"]
+    assert not any("@someone" in c["body"] for c in github[astra.LEDGER])
+    git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")  # the corrected text counts as read
+    w.main(["next", "review"])
+    assert "Nothing is left" in capsys.readouterr().out

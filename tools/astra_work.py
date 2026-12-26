@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Batches for GPT-6.3 Astra in Codex: Lean certificates and reviews, in sessions that work side by side.
 
-    python3 tools/astra_work.py next [certify|review]          take the next piece of work, and say what it is
+    python3 tools/astra_work.py next [certify|review] [--wait]  take the next piece of work, and say what it is
     python3 tools/astra_work.py save NAME [-m MESSAGE]         push the certificates so far, and keep the claim
-    python3 tools/astra_work.py finish NAME --report FILE      check the certificates, push them, hand in the report
+    python3 tools/astra_work.py finish NAME --report FILE      check the certificates, push them, open the pull request
     python3 tools/astra_work.py post NAME --report FILE        hand in a review
+    python3 tools/astra_work.py answer NAME --report FILE      the writer's answer to either (Opus 5.6)
     python3 tools/astra_work.py board                          who has what, and what is still to do
     python3 tools/astra_work.py back NAME                      put a piece back: its result was not accepted, or it was dropped
 
@@ -16,10 +17,15 @@ find, and the pull requests to pass over.
 A claim is a comment on issue BOARD. The earliest comment that names a piece holds it. A claim that was not renewed
 for STALE hours (a session ended, or hit its usage limit) no longer counts, and the next session goes on from its branch.
 What was tried in vain is not given out again. Nothing here merges anything.
+
+A piece that was handed in goes back and forth until it is settled: `turn` in its claim says who is next, OPUS or ASTRA,
+and "closed" ends it. The words are comments on the pull request; each begins with a line that names the next one. When
+it is Astra's turn, `next` gives the piece out again, under the same name, before any new work.
 """
 import argparse
 import datetime
 import json
+import os
 import platform
 import re
 import shutil
@@ -40,6 +46,8 @@ CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
 FOLDER = "lean/Arche/Lessons/Astra"
 NOTES = "docs/agents/astra-batch"
 PROVED = ["proof", "witness", "solution"]  # in this order, first where the statement has no certificate at all; an example of a new pull request comes last
+OPUS, ASTRA, CLOSED = "Opus 5.6", astra.NAME, "closed"
+WAITS = 9  # times five minutes, with `next --wait`
 SETTLE = 4  # seconds until every session sees a new comment
 
 
@@ -53,7 +61,7 @@ def board():
     """All claims, oldest first."""
     out = []
     for c in astra.comments(BOARD):
-        found = CLAIM.search(c["body"]) if c["author_association"] in astra.TRUSTED else None
+        found = CLAIM.search(c["body"]) if astra.ours(c) else None
         if found:
             out.append({**json.loads(found[1]), "comment": c["id"], "url": c["html_url"]})
     return out
@@ -69,9 +77,11 @@ def followed(claim, claims):
 
 def holds(claim, claims):
     """Whether this claim keeps others from its units."""
+    if followed(claim, claims):
+        return False
     if claim["state"] == "done":
         return claim["kind"] != "review"  # a review counts by its record, so a text that changes comes back
-    return claim["state"] == "working" and age(claim) < STALE and not followed(claim, claims)
+    return claim["state"] == "working" and age(claim) < STALE
 
 
 def written(claim, text):
@@ -101,6 +111,13 @@ def take(claim):
 
 
 # ---- what there is to do ----
+
+def refresh():
+    """All branches with their history, also in a checkout that was made with one branch or without history."""
+    if astra.git("rev-parse", "--is-shallow-repository").strip() == "true":
+        astra.git("fetch", "-q", "--unshallow", "origin")
+    astra.git("fetch", "-q", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
+
 
 def plan():
     """The plan on main, whatever this checkout holds."""
@@ -243,7 +260,14 @@ def to_review(library, claims, records):
                 and t.atoms[u[5:]].split("/")[2] == cluster][:REVIEW]
         name = cluster
     return {"name": fresh_name(f"Read{camel(name)}", claims), "kind": "review", "units": some,
-            "shas": {u: todo[u].sha for u in some}}
+            "shas": {u: todo[u].sha for u in some},
+            "place": next((n for n, _, t, _ in library.pulls if t.sha == todo[unit].sha), astra.LEDGER)}
+
+
+def again(claim, **more):
+    """The same piece for another session, or for another round."""
+    return {**{k: v for k, v in claim.items() if k not in ("comment", "url", "state", "at", "left")},
+            "after": claim["comment"], **more}
 
 
 def by_hand(asked, claims):
@@ -256,11 +280,17 @@ def by_hand(asked, claims):
 
 
 def choose(kind, claims, library, todo, records):
-    """The next piece: what a session left behind, what was asked for by hand, then the kind that had fewer lately."""
-    for c in claims:
-        if c["state"] == "working" and c["kind"] == "certify" and kind != "review" \
-                and not holds(c, claims) and not followed(c, claims):
-            return {**{k: c[k] for k in ("name", "kind", "units", "start", "asked") if k in c}, "after": c["comment"]}
+    """The next piece: answers first, then what a session left behind, what was asked for by hand, and new work.
+
+    New work is of the kind that was given out less often lately.
+    """
+    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims)]
+    for c in mine:
+        if c["state"] == "done" and c.get("turn") == ASTRA:
+            return again(c, round=c.get("round", 1) + 1)
+    for c in mine:
+        if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
+            return again(c)
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
     if asked:
         return asked
@@ -307,6 +337,12 @@ def packages():
             shutil.rmtree(lean / ".lake", ignore_errors=True)
             run("cp", "-cR" if platform.system() == "Darwin" else "-a", other / ".lake", lean / ".lake")
             return "copied from another checkout"
+    if platform.system() == "Linux":  # a machine in the cloud
+        print("Lean and Mathlib are being installed; the first time this takes about ten minutes", flush=True)
+        done = subprocess.run(["bash", str(astra.ROOT / "tools/cloud_lean.sh")], cwd=work(), capture_output=True, text=True)
+        if not done.returncode:
+            return "installed"
+        return f"MISSING, tools/cloud_lean.sh failed: {(done.stdout + done.stderr).strip()[-600:]}"
     return "MISSING: run `lake exe cache get` in build/work/lean (it can take twenty minutes)"
 
 
@@ -343,7 +379,9 @@ def save(claim, message):
         sys.exit(f"astra: only files in {folder} belong to this piece; undo {', '.join(other[:9])}")
     if changed:
         run("git", "add", folder)
-        run("git", "commit", "-qm", f"{claim['name']}: {message} ({astra.NAME})")
+        who = [] if subprocess.run(["git", "config", "user.email"], cwd=work(), capture_output=True).stdout.strip() else [
+            "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com"]
+        run("git", *who, "commit", "-qm", f"{claim['name']}: {message} ({astra.NAME})")
     run("git", "push", "-q", "origin", f"HEAD:refs/heads/{branch_of(claim['name'])}")
     claim["at"] = now().isoformat(timespec="seconds")
 
@@ -363,16 +401,22 @@ def notes(claim, library):
     return out
 
 
-def next_piece(kind):
-    astra.git("fetch", "-q", "origin")
+def next_piece(kind, wait):
+    refresh()
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo, records = plan(), astra.records()
     library = Library(todo["skip"])
     for _ in range(6):
         claim = choose(kind, board(), library, todo, records)
+        for _ in range(WAITS if wait else 0):  # an answer may still come
+            if claim:
+                break
+            time.sleep(300)
+            claim = choose(kind, board(), library, todo, records)
         if not claim:
-            print("Nothing is left to take. Stop here.")
+            open_ones = [c["name"] for c in board() if c.get("turn") == OPUS]
+            print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
             return 0
         claim.update(state="working", at=now().isoformat(timespec="seconds"))
         if take(claim):
@@ -382,6 +426,9 @@ def next_piece(kind):
     desk(claim["name"]).parent.mkdir(parents=True, exist_ok=True)
     desk(claim["name"]).write_text(json.dumps(claim))
     print(f"{claim['name']}: {claim['kind']}\n")
+    if claim.get("round", 1) > 1:
+        print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
+              f"Read the whole discussion there: gh api 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
     if claim["kind"] == "review":
         for unit in claim["units"]:
             tree = astra.Tree(claim["shas"][unit])
@@ -427,7 +474,32 @@ def report(path, start):
     return text
 
 
-def finish(claim, path):
+def say(claim, turn, text):
+    """Put a comment where this piece is discussed, begun by the line that says whose turn it is."""
+    claim.update(state="done", turn=turn)
+    place = claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
+    head = f"**{claim['name']}, round {claim.get('round', 1)}. " + (
+        "Settled.**" if turn == CLOSED else f"Next: {turn}.**")
+    claim["said"] = astra.comment(place, f"{head}\n\n{astra.quiet(text)}\n")
+    update(claim, f"{head} {claim['said']}")
+    print(f"handed in: {claim['said']}")
+
+
+def answer(name, path, close, sha):
+    """The writer's side. The same comment on the board changes its turn."""
+    claims = board()
+    claim = next((c for c in claims if c["name"] == name and c["state"] == "done" and not followed(c, claims)), None)
+    if not claim or claim.get("turn", OPUS) != OPUS:
+        sys.exit(f"astra: {name} does not wait for an answer")
+    text = report(path, f"## {OPUS} answer")
+    if sha:  # the text that Astra is to read now, and that counts as read once Astra has
+        tree = astra.Tree(sha)
+        claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
+        claim["units"] = list(claim["shas"])
+    say(claim, CLOSED if close else ASTRA, text)
+
+
+def finish(claim, path, settled):
     text = report(path, f"## {astra.NAME} certificates")
     listed = work() / FOLDER / claim["name"] / "certificates.txt"
     rows = listed.read_text(encoding="utf-8").splitlines() if listed.exists() else []
@@ -442,30 +514,35 @@ def finish(claim, path):
     if have:
         print(run(sys.executable, astra.ROOT / "tools/lean_accept.py", "--tree", work(), listed).strip())
         save(claim, f"{len(have)} certificates")
-    claim.update(state="done", left=left)
-    link = f"https://github.com/{astra.REPO}/compare/{claim['start']}...{branch_of(claim['name'])}"
-    update(claim, f"{text}\n\n{len(have)} certificates, {len(left)} left. " + (f"[The files]({link})" if have else ""))
-    print(f"handed in: {claim['url']}")
+    claim["left"] = left
+    text += f"\n\n{len(have)} certificates, {len(left)} left."
+    if have and "place" not in claim:
+        pull = astra.gh("pulls", {"title": f"{claim['name']}: {len(have)} certificates ({astra.NAME})", "base": claim["start"],
+                                  "head": branch_of(claim["name"]), "body": astra.quiet(text)})
+        claim["place"] = pull["number"]
+        text = f"{len(have)} certificates wait for their check. The report is at the top."
+    say(claim, CLOSED if settled else OPUS, text)
 
 
-def post(claim, path):
+def post(claim, path, settled):
     text = report(path, f"## {astra.NAME} review")
     marks = [astra.record(u, astra.Tree(claim["shas"][u]), by=astra.NAME, way="codex") for u in claim["units"]]
-    link = astra.comment(astra.LEDGER, astra.quiet(text) + "\n", *marks)
-    claim["state"] = "done"
-    update(claim, f"**{claim['name']}**: read, {link}")
-    print(f"handed in: {link}")
+    say(claim, CLOSED if settled else OPUS, text)
+    astra.comment(astra.LEDGER, f"{claim['name']}, round {claim.get('round', 1)}: read, {claim['said']}\n", *marks)
 
 
 def show_board():
-    astra.git("fetch", "-q", "origin")
+    refresh()
     claims, records = board(), astra.records()
     library = Library(plan()["skip"])
     for c in claims:
         state = c["state"]
         if state == "working":
             state = "taken over" if followed(c, claims) else "working" if holds(c, claims) else "left behind"
-        print(f"{state:12}{c['kind']:9}{c['name']:34}{len(c['units'])} units, {len(c.get('left', []))} left  {c['url']}")
+        if state == "done":
+            state = "handed back" if followed(c, claims) else c.get("turn", OPUS)
+        print(f"{state:15}{c['kind']:9}{c['name']:34}round {c.get('round', 1)}, {len(c['units'])} units, "
+              f"{len(c.get('left', []))} left  {c.get('said', c['url'])}")
     busy = {u for c in claims if holds(c, claims) for u in c["units"]}
     counts = defaultdict(int)
     for (place, _, kind), *_ in uncertified(library, busy):
@@ -479,18 +556,26 @@ def show_board():
 def main(argv=None):
     top = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = top.add_subparsers(dest="command", required=True)
-    sub.add_parser("next").add_argument("kind", nargs="?", choices=("certify", "review"))
+    p = sub.add_parser("next")
+    p.add_argument("kind", nargs="?", choices=("certify", "review"))
+    p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
     sub.add_parser("board")
-    for name in ("save", "finish", "post", "back"):
+    for name in ("save", "finish", "post", "answer", "back"):
         p = sub.add_parser(name)
         p.add_argument("name")
         if name == "save":
             p.add_argument("-m", "--message", default="work so far")
-        if name in ("finish", "post"):
+        if name in ("finish", "post", "answer"):
             p.add_argument("--report", required=True)
+        if name in ("finish", "post"):
+            p.add_argument("--settled", action="store_true", help="no point is open on either side")
+        if name == "answer":
+            p.add_argument("--close", action="store_true", help="nothing is left for Astra to check")
+            p.add_argument("--sha", help="the pushed commit with the corrected text")
     args = top.parse_args(argv)
+    os.environ["PATH"] = f"{Path.home() / '.elan/bin'}{os.pathsep}{os.environ['PATH']}"
     if args.command == "next":
-        return next_piece(args.kind)
+        return next_piece(args.kind, args.wait)
     if args.command == "board":
         show_board()
         return 0
@@ -500,6 +585,10 @@ def main(argv=None):
                 claim["state"] = "back"
                 update(claim, f"**{claim['name']}**: put back.")
         return 0
+    if args.command == "answer":
+        refresh()
+        answer(args.name, args.report, args.close, args.sha)
+        return 0
     claim = held(args.name)
     if (claim["kind"] == "review") != (args.command == "post"):
         sys.exit(f"astra: {args.name} is a {claim['kind']} piece; see `--help`")
@@ -507,11 +596,14 @@ def main(argv=None):
         save(claim, args.message)
         update(claim)
     elif args.command == "finish":
-        finish(claim, args.report)
+        finish(claim, args.report, args.settled)
     else:
-        post(claim, args.report)
+        post(claim, args.report, args.settled)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RuntimeError as error:  # GitHub said no
+        sys.exit(f"astra: {error}")

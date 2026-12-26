@@ -44,6 +44,13 @@ import Arche.Lessons.Next.N2Self.Pentagon
 import Arche.Lessons.Next.N2Self.Q8ByRotations
 import Arche.Lessons.Next.N2Self.ThreeQuarters
 import Arche.Lessons.Next.N2Self.Translations
+import Arche.Lessons.Next.N2Solvable.EveryDivisor
+import Arche.Lessons.Next.N2Solvable.FiveObjects
+import Arche.Lessons.Next.N2Solvable.HuppertHiddenFloor
+import Arche.Lessons.Next.N2Solvable.ModuloFrattini
+import Arche.Lessons.Next.N2Solvable.Orders
+import Arche.Lessons.Next.N2Solvable.Reorder
+import Arche.Lessons.Next.N2Solvable.ThreeBooks
 import Arche.Lessons.Next.N2Sums.Coins
 import Arche.Lessons.Next.N2Sums.CountLattices
 import Arche.Lessons.Next.N2Sums.ExponentSplits

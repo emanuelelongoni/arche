@@ -1,4 +1,5 @@
 import Arche.Lessons.LebesgueMeasure.Staircase
+import Arche.Lessons.Astra.AnaLengthAnalysis1.Vitali
 
 namespace Arche.Lessons.Astra.AnaLengthAnalysis1.NotBorel
 open Set MeasureTheory Filter Topology Real
@@ -133,3 +134,56 @@ lemma unchanged : volume (g '' (Icc 0 1 \ cantorSet)) = volume (Icc 0 1 \ cantor
   apply tsum_congr
   intro u
   rw [piece_image, measure_preimage_add_right]
+
+lemma blown_up : volume (g '' cantorSet) = 1 := by
+  have hc := cantorSet_subset_unitInterval
+  have sub : g '' cantorSet ⊆ Icc 0 2 := by
+    rw [← onto]
+    exact image_mono hc
+  have meas := isClosed_cantorSet.measurableSet.image_of_continuousOn_injOn
+    (continuous_g.mono hc) (strict_g.injOn.mono hc)
+  have he : volume.real (g '' (Icc 0 1 \ cantorSet)) = volume.real (Icc 0 1 \ cantorSet) :=
+    congrArg ENNReal.toReal unchanged
+  rw [strict_g.injOn.image_sdiff, inter_eq_self_of_subset_right hc, onto,
+    measureReal_sdiff sub meas, measureReal_sdiff hc isClosed_cantorSet.measurableSet,
+    Real.volume_real_Icc_of_le (by norm_num), Real.volume_real_Icc_of_le zero_le_one,
+    show volume.real cantorSet = 0 by simp [measureReal_def,nullCantor]] at he
+  have e : volume.real (g '' cantorSet) = 1 := by linarith
+  have fin : volume (g '' cantorSet) ≠ ⊤ := (measure_mono sub).trans_lt measure_Icc_lt_top |>.ne
+  rw [← ENNReal.ofReal_toReal fin]
+  change ENNReal.ofReal (volume.real (g '' cantorSet)) = _
+  rw [e, ENNReal.ofReal_one]
+
+/-- Pull a nonmeasurable subset of the image back into the null Cantor set.
+The homeomorphism carries Borel sets to Borel sets. -/
+theorem pullback :
+    ∃ N ⊆ cantorSet, volume N = 0 ∧ volume.toOuterMeasure.IsCaratheodory N ∧
+      ¬ MeasurableSet N ∧ ¬ volume.toOuterMeasure.IsCaratheodory (g '' N) := by
+  obtain ⟨W,hW,hn⟩ := Vitali.inside (show 0 < volume (g '' cantorSet) by rw [blown_up]; simp)
+  let N := cantorSet ∩ g ⁻¹' W
+  have hc : N ⊆ cantorSet := inter_subset_left
+  have sub := hc.trans cantorSet_subset_unitInterval
+  have him : g '' N = W := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact hx.2
+    · intro hy
+      obtain ⟨x,hx,rfl⟩ := hW hy
+      exact ⟨x,⟨hx,hy⟩,rfl⟩
+  have hzero := measure_mono_null hc nullCantor
+  refine ⟨N,hc,hzero,volume.toOuterMeasure.isCaratheodory_of_measure_eq_zero hzero,?_,?_⟩
+  · intro hm
+    apply hn
+    rw [← him]
+    exact le_toOuterMeasure_caratheodory volume _
+      (hm.image_of_continuousOn_injOn (continuous_g.mono sub) (strict_g.injOn.mono sub))
+  · rwa [him]
+
+theorem not_borel : ∃ N ⊆ cantorSet, volume.toOuterMeasure.IsCaratheodory N ∧
+    ¬ MeasurableSet[borel ℝ] N := by
+  obtain ⟨N,hN,_,h,hb,_⟩ := pullback
+  exact ⟨N,hN,h,hb⟩
+
+end
+end Arche.Lessons.Astra.AnaLengthAnalysis1.NotBorel

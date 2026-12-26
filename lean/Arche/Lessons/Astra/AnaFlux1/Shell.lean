@@ -1,3 +1,5 @@
+import Arche.Lessons.Astra.AnaFlux1.Mass
+import Arche.Lessons.Astra.AnaFlux1.Flux
 import Arche.Lessons.Astra.AnaFlux1.Shared
 namespace Arche.Lessons.Astra.AnaFlux1.Shell
 open Shared Real Set Filter Topology InnerProductSpace Arche.Lessons.Forms.Divergence
@@ -42,7 +44,7 @@ lemma regular (hc : ContinuousOn ρ (Ici 0)) (hd : ContinuousOn (coeff ρ) (Ici 
   · refine ContinuousAt.smul (f := fun z : Space => err ρ z / ‖z‖^2) (g := fun z => rankOne ℝ z z) ?_ ?_
     · exact e.continuousAt.div (continuous_norm.pow 2).continuousAt
         (pow_ne_zero _ (norm_ne_zero_iff.mpr h))
-    · fun_prop
+    · exact ((rankOne ℝ (E := Space) (F := Space)).continuous.clm_apply continuous_id).continuousAt
 
 lemma derivative (hd : ContinuousOn (coeff ρ) (Ici 0))
     (hp : ∀ r : ℝ, 0 < r → HasDerivAt (coeff ρ) ((4*π*ρ r - 3*coeff ρ r)/r) r)
@@ -67,14 +69,14 @@ lemma derivative (hd : ContinuousOn (coeff ρ) (Ici 0))
     convert g using 1
     ext v
     simp
-    <;> field_simp
+    field_simp
   have k := ((hp ‖x‖ hn).comp_hasFDerivAt x d).smul (hasFDerivAt_id x)
   convert k using 1
   · rfl
   apply ContinuousLinearMap.ext
   intro v
   simp [jac, correction, err, smul_smul]
-  <;> ring_nf
+  ring_nf
 
 lemma trace (x : Space) :
     (∑ i, ⟪jac ρ x (b 3 i), b 3 i⟫) = 4*π*ρ ‖x‖ := by
@@ -88,4 +90,46 @@ lemma trace (x : Space) :
   · simp [h,coeff]; ring
   rw [div_mul_cancel₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr h)),err]
   ring
+
+def Solves (ρ : ℝ → ℝ) (F : Space → Space) :=
+  ContDiff ℝ 1 F ∧ Radial F ∧ ∀ x, divergence F x = 4*π*ρ ‖x‖
+
+theorem shell (hc : ContinuousOn ρ (Ici 0)) :
+    (∃! F, Solves ρ F) ∧
+    (∀ F, Solves ρ F ↔ F = field ρ) ∧
+    (∀ x, HasFDerivAt (field ρ) (jac ρ x) x) ∧ Continuous (jac ρ) ∧
+    field ρ 0 = 0 ∧
+    (∀ x : Space, x ≠ 0 → field ρ x = (mass ρ ‖x‖ / ‖x‖^2) • (‖x‖⁻¹ • x)) ∧
+    (∀ R : ℝ, (∀ s, 0 ≤ s → s < R → ρ s = 0) → ∀ x : Space, ‖x‖ < R → field ρ x = 0) ∧
+    (∀ R : ℝ, 0 ≤ R → (∀ s, R < s → ρ s = 0) → ∀ x : Space, R ≤ ‖x‖ →
+      field ρ x = (mass ρ R / ‖x‖^2) • (‖x‖⁻¹ • x)) := by
+  have hd := derivative (Mass.cont hc) (fun _ => Mass.diff hc)
+  have hj := regular hc (Mass.cont hc)
+  have eq : fderiv ℝ (field ρ) = jac ρ := funext fun x => (hd x).fderiv
+  have form (x : Space) (hx : x ≠ 0) :
+      field ρ x = (mass ρ ‖x‖ / ‖x‖^2) • (‖x‖⁻¹ • x) := by
+    rw [field,coeff,ite_eq_right (norm_ne_zero_iff.mpr hx),smul_smul]
+    congr 1
+    ring
+  have sol : Solves ρ (field ρ) := by
+    refine ⟨contDiff_one_iff_fderiv.mpr ⟨fun x => (hd x).differentiableAt,eq.symm ▸ hj⟩,
+      ⟨fun r => mass ρ r / r^2,form⟩,fun x => ?_⟩
+    rw [divergence,eq]
+    exact trace x
+  have uniq (F) (h : Solves ρ F) : F = field ρ :=
+    Flux.unique h.1 sol.1 h.2.1 sol.2.1 fun x => (h.2.2 x).trans (sol.2.2 x).symm
+  refine ⟨⟨field ρ,sol,uniq⟩,fun F => ⟨uniq F,fun e => e.symm ▸ sol⟩,hd,hj,
+    by simp [field],form,?_,?_⟩
+  · intro R hz x hx
+    by_cases he : x = 0
+    · simp [he,field]
+    rw [form x he,Mass.zero hz (norm_nonneg _) hx]
+    simp
+  · intro R hr hz x hx
+    by_cases he : x = 0
+    · simp [he,field]
+    rw [form x he,Mass.outside hc hz hr hx]
+
+end
+end Arche.Lessons.Astra.AnaFlux1.Shell
 

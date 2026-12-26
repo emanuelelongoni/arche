@@ -603,7 +603,7 @@ How well can a fraction imitate an irrational number?
 2. **What about $e$ and $\pi$?** 3 atoms.
 3. **Which numbers are not algebraic?** 5 atoms.
 4. **What did Lindemann and Weierstrass prove?** 2 atoms.
-   - *Needs, traced:* [Why is nothing lost in either direction?](fields.md#galois) · [What is an integral element?](rings.md#integral)
+   - *Needs, traced:* [Do the subgroups find every field in between?](fields.md#galois) · [What is an integral element?](rings.md#integral)
 5. **Why is $\zeta(3)$ irrational?** *(bridge)* 4 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [How does analysis return to counting?](#pnt)
 

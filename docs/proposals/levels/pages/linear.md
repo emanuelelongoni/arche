@@ -886,7 +886,7 @@ It makes an ellipsoid of it, which may be flat. There are perpendicular directio
    - *Needs* [How well can a matrix be compressed?](#svd): The best approximation and its error.
    - *Needs* [How is the shadow of a vector computed?](#nearest): The nearest point of a subspace.
    - *Leads to* [What does a large random matrix look like?](probability.md#concentration): The error is large only if the random matrix has a row that is nearly a combination of the others. How rare this is, is a question about random matrices.
-   - *Leads to* [How can one test with chance?](computation.md#coins-help): A product of matrices can be tested with a random vector, which is quicker than any known way to calculate it.
+   - *Leads to* [How can chance show that a number is not prime?](computation.md#coins-help): A product of matrices can be tested with a random vector, which is quicker than any known way to calculate it.
    - *For the writer:* The theorem on the average, ana.sparse.matrix-mean, is quoted, and the page says so. It needs normal distributions, because their law does not change when the coordinates are turned. The wrong turn is to ask with the vectors of the standard basis.
 
 <a id="perturb"></a>

@@ -68,7 +68,7 @@ lemma model [Finite G] (size : Nat.card G = p^2) :
     rw [size] at e
     exact ⟨e⟩
 
-lemma conclude [Finite G] (size : Nat.card G = p^2)
+lemma conclude (byOrder : Bool) [Finite G] (size : Nat.card G = p^2)
     (cases : Nonempty (G ≃* C (p^2)) ∨ Nonempty (G ≃* C p × C p)) :
     result G p := by
   have cmp : p < p^2 := by nlinarith [hp.out.two_le]
@@ -84,15 +84,24 @@ lemma conclude [Finite G] (size : Nat.card G = p^2)
     rw [by_subgroup (⊤ : Subgroup G) (fun x => iff_of_true (mem_top _) (killed h x)),
       Subgroup.card_top,size]
   refine ⟨by simp [C], by simp [C,sq], cases,
-    fun h => diff ((left h.1).symm.trans (right h.2)), model size,
+    ?_, model size,
     ⟨left,fun h => cases.resolve_right fun b => diff (h.symm.trans (right b))⟩,
     ⟨right,fun h => cases.resolve_left fun a => diff ((left a).symm.trans h)⟩,
     fun ha x hx => orderOf_eq_prime (killed (cases.resolve_left ha) x) hx⟩
 
+  intro h
+  cases byOrder with
+  | false => exact diff ((left h.1).symm.trans (right h.2))
+  | true =>
+    obtain ⟨g,hg⟩ := (model size).mp h.1
+    have bound := Nat.le_of_dvd hp.out.pos (orderOf_dvd_of_pow_eq_one (killed h.2 g))
+    rw [hg] at bound
+    exact cmp.not_ge bound
+
 theorem largest (size : Nat.card G = p^2) : result G p := by
   let _ : CommGroup G := IsPGroup.commGroupOfCardEqPrimeSq size
   have : Finite G := Nat.finite_of_card_ne_zero (size ▸ pow_ne_zero _ hp.out.ne_zero)
-  apply conclude size
+  apply conclude true size
   by_cases big : ∃ g : G, orderOf g = p^2
   · exact .inl ((model size).mpr big)
   · right
@@ -139,7 +148,7 @@ theorem roots (size : Nat.card G = p^2) : result G p := by
     exact (orderOf_eq_prime_iff.mp hy).2 mem
   obtain ⟨i,hi,hΩ⟩ := (Nat.dvd_prime_pow hp.out).mp
     (Ω.card_subgroup_dvd_card.trans (dvd_of_eq size))
-  apply conclude size
+  apply conclude false size
   interval_cases i
   · exact False.elim (ne (card_eq_one.mp (by simpa using hΩ)))
   · left

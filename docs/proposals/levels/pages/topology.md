@@ -217,7 +217,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Needs* [How are points glued?](#gluing-spaces): The two cases of maps into the new set.
    - *Needs* [How few open sets does one have to name?](#without-distance): The topology that a family of sets generates.
    - *Helped by* [What do maps to two points say?](#opens): Open sets are maps into the space with two points. With this the two halves of the page can be compared.
-   - *Leads to* [Where has this been met before?](categories.md#adjoint-order): A function carries topologies forward and back, and each of the two operations undoes the other as far as possible. Such a pair is called a Galois connection.
+   - *Leads to* [If I undo as well as possible, and then undo this as well as possible, am I back?](categories.md#adjoint-order): A function carries topologies forward and back. The topology carried back from $\sigma$ lies in $\tau$ exactly if $\sigma$ lies in the one carried forward from $\tau$. Such a pair is an adjunction between ordered sets, and its two sides are not alike.
    - *Leads to* [What does it mean for a family of maps to vary continuously?](#function-spaces): A set of maps gets its topology from the wish that families of maps can be tested.
    - *Leads to* [When is there a smallest closed set around every set?](algebra.md#two-orders): The operation that generates a topology from a family of sets is a closure, as generating a subgroup is. The topologies are the families that it does not change.
    - *Leads to* [Which lattices have a dimension?](algebra.md#lattices): The topologies on a set form a lattice, and so do the subspaces of a vector space. In dimension $n$ every maximal chain of subspaces has $n$ steps. For topologies this fails: on three points some maximal chains have $4$ steps and others $5$.
@@ -866,7 +866,7 @@ A point outside countably many thin closed sets, in every ball of a complete spa
 1. **What is the Cantor space?** 5 atoms.
    - *Needs, traced:* [What does compactness mean for a distance?](#compact)
 2. **What are the interval, the line and the rationals?** 4 atoms.
-   - *Needs, traced:* [How does one go back and forth?](logic.md#categorical) · [What is the Cantor space?](#recognise) · [Has a square more points than its side?](logic.md#sizes)
+   - *Needs, traced:* [What is the Cantor space?](#recognise) · [Has a square more points than its side?](logic.md#sizes) · [Can a few axioms answer every question?](logic.md#truth)
 3. **How strange can a continuum be?** *(tangent)* 5 atoms.
    - *Needs, traced:* [Is a space nothing but its pieces side by side?](#connected)
 
@@ -951,7 +951,7 @@ Algebra from pieces.
 ### What does an alternating sum know about a space?
 
 1. **Why does the count not depend on the cutting?** 4 atoms.
-   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What is a face?](geometry.md#polytopes)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [Everybody reports a total. How does one get the single numbers back?](combinatorics.md#orders-first) · [What is a face?](geometry.md#polytopes)
 2. **When must a map have a fixed point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Why does the count not depend on the cutting?](#euler) · [What do few points decide?](geometry.md#helly) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
 3. **Why does a trace count fixed points?** *(bridge)* 6 atoms.

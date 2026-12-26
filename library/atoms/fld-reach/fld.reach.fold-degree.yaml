@@ -1,0 +1,23 @@
+id: fld.reach.fold-degree
+kind: statement
+cluster: fld-reach
+status: draft
+title: A fold costs at most a cubic equation
+gist: If only finitely many folds satisfy two conditions, the slope of each of them has degree at most 3 over the
+  field of the drawing.
+body: |-
+  Let $F$ be a subfield of $\mathbb R$. Let $P$ and $Q$ be points with coordinates in $F$, and let $g$ and $h$ be lines that are defined over $F$. Suppose that there are only finitely many creases for $P$, $g$, $Q$, $h$.
+
+  Then each crease is a vertical line $x=m$ with $m\in F$, or a line $y=tx+u$, where $t$ has degree at most $3$ over $F$ and $u\in F(t)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.fold
+  capability: read
+  reason: What a crease is.
+relations:
+- relation: contrasts-with
+  target: geo.constructions.origami
+  reason: That statement says that a fold solves cubics, and this one that it does nothing more.

@@ -46,6 +46,8 @@ theorem split_off (e : Basis (Fin 3) K V) (T : End K V)
     LinearMap.ker T = span K {e 1, e 2} ∧
     (IsCompl (cyc T (e 2)) (span K {e 0, e 1}) ∧
       ∀ y ∈ span K {e 0, e 1}, T y ∈ span K {e 0, e 1}) ∧
+    (∀ W : Submodule K V, IsCompl (cyc T (e 1)) W →
+      finrank K W = 2 ∧ e 1 ∉ W ∧ ∃ w ∈ W, e.repr w 0 ≠ 0 ∧ T w = e 1) ∧
     SplitsOff T (e 0) ∧ ¬ SplitsOff T (e 1) ∧ SplitsOff T (e 2) ∧ SplitsOff T (e 0 + e 2) := by
   let : FiniteDimensional K V := Module.Finite.of_basis e
   have nz := e.ne_zero 1
@@ -87,13 +89,25 @@ theorem split_off (e : Basis (Fin 3) K V) (T : End K V)
   have stable (x) (_ : x ∈ span K {e 0, e 1}) : T x ∈ span K {e 0, e 1} := by
     rw [shift]
     exact smul_mem _ _ (subset_span (by simp))
-  refine ⟨hm, va, vac, ker, ⟨hc, stable⟩, complement hm va, ?_, ⟨_,hc,stable⟩, complement hm vac⟩
+  -- Resolve a along the line Kb and W. The W component maps to b itself.
+  have obstruction (W : Submodule K V) (comp : IsCompl (cyc T (e 1)) W) :
+      finrank K W = 2 ∧ e 1 ∉ W ∧ ∃ w ∈ W, e.repr w 0 ≠ 0 ∧ T w = e 1 := by
+    rw [killed b] at comp
+    have d := Submodule.finrank_add_eq_of_isCompl comp
+    rw [finrank_span_singleton nz, finrank_eq_card_basis e, Fintype.card_fin] at d
+    have mem : e 0 ∈ (K ∙ e 1) ⊔ W := by rw [comp.sup_eq_top]; trivial
+    obtain ⟨u, hu, w, hw, eq⟩ := mem_sup.mp mem
+    obtain ⟨k, rfl⟩ := mem_span_singleton.mp hu
+    have tw : T w = e 1 := by simpa [b,a] using congrArg T eq
+    refine ⟨by omega, fun h => nz (disjoint_def.mp comp.disjoint _
+      (mem_span_singleton_self _) h), w, hw, ?_, tw⟩
+    intro h
+    rw [shift, h, zero_smul] at tw
+    exact nz tw.symm
+  refine ⟨hm, va, vac, ker, ⟨hc, stable⟩, obstruction, complement hm va, ?_,
+    ⟨_,hc,stable⟩, complement hm vac⟩
   rintro ⟨W, comp, inv⟩
-  rw [killed b] at comp
-  have mem : e 0 ∈ (K ∙ e 1) ⊔ W := by rw [comp.sup_eq_top]; trivial
-  obtain ⟨u, hu, w, hw, eq⟩ := mem_sup.mp mem
-  obtain ⟨k, rfl⟩ := mem_span_singleton.mp hu
-  have tw : T w = e 1 := by simpa [b,a] using congrArg T eq
-  exact nz (disjoint_def.mp comp.disjoint _ (mem_span_singleton_self _) (tw ▸ inv w hw))
+  obtain ⟨_, out, w, hw, _, tw⟩ := obstruction W comp
+  exact out (tw ▸ inv w hw)
 
 end Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Split

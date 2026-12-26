@@ -29,11 +29,11 @@ lemma inj : Function.Injective label := by
 lemma realize (c : Code) : ∃ A : M, HasList A (label c) := by
   apply exists_of_list
   rcases c with ⟨a,b⟩|a
-  · simp [label]
-    constructor
-    · monicity!
-    · have h : (X^2 + C a * X + C b).natDegree = 2 := by compute_degree!
-      omega
+  · have h : (X^2 + C a * X + C b).natDegree = 2 := by compute_degree!
+    have hm : (X^2 + C a * X + C b).Monic := by monicity!
+    simpa only [label, List.mem_singleton, forall_eq] using
+      (show (X^2 + C a * X + C b).Monic ∧ 0 < (X^2 + C a * X + C b).natDegree from
+        ⟨hm, by rw [h]; decide⟩)
   · simp [label, monic_X_add_C]
   · cases c <;> simp [label]
   · rcases c with ⟨a,b⟩|a

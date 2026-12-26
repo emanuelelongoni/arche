@@ -24,11 +24,16 @@ scope_review: reconciled
 references: []
 annotations:
   uses_note:
-  - Part 1 of the theorem (the description of $T$), the equivalence of the two forms of part 4, that there
-    are infinitely many primes. No quotient group, and no form of choice.
+  - Part 1 of the theorem (the description of $T$), the equivalence of the two forms of part 4, that there are infinitely
+    many primes. No quotient group, and no form of choice.
   packaging:
   - Contradiction.
 requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: A complement to the torsion subgroup would provide the retraction the proof rules out.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics1/Torsion.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics1.Torsion.certificate
+  scope: Torsion iff finite support, no retraction and no complement via the all-ones vector. complement_iff also
+    proves the general equivalence.

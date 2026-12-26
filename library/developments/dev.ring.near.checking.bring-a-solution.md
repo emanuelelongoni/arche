@@ -23,7 +23,7 @@ The group of integers is made from one element, too. Near every prime number $M$
 
 Let $R$ be a commutative ring and $P$ a prime ideal. We know how to look at the ring [near $P$][^near]: every element outside $P$ may be a denominator. In the same way we can look at an $R$-module $M$. Its elements become numerators.
 
-[^near]: This gives the ring $R_P$ of all fractions $\frac as$ with $s$ outside $P$. It has only one maximal ideal. For $R = \mathbb{Z}$ and the multiples of $5$ it consists of the fractions whose denominator in lowest terms is not divisible by $5$. [What is left if one looks only near a prime ideal?](/read/dev.ring.points.near.around-a-prime)
+[^near]: This gives the ring $R_P$ of all fractions $\frac as$ with $s$ outside $P$. It has only one maximal ideal. For $R = \mathbb{Z}$ and the multiples of $5$ the ring $R_P$ consists of the fractions whose denominator in lowest terms is not divisible by $5$. [What is left if one looks only near a prime ideal?](/read/dev.ring.points.near.around-a-prime)
 
 :::atom ring.comm.fractions | Modules of fractions
 Let $M$ be a module over a commutative ring $R$, and let $S$ be a set of elements of $R$ that contains $1$ and all products of its elements. The module $S^{-1}M$ consists of the fractions $\frac xs$ with $x$ in $M$ and $s$ in $S$. Here $\frac xs = \frac yt$ if $u(tx - sy) = 0$ for some $u$ in $S$. Fractions are added as usual and multiplied by fractions $\frac as$ with $a$ in $R$ and $s$ in $S$.
@@ -82,15 +82,15 @@ An element of $M$ is $0$ if and only if it is $0$ near every maximal ideal. Two 
 A linear map $f : M \to N$ is injective if and only if it is so near every maximal ideal. The same is true of "surjective".
 :::
 
-In each case somebody gives us *the things that are to be compared*. An element, two submodules, a map. Near each point a number does the work, and the numbers can be collected.
+In each case somebody gives us *the things that are to be compared*. An element, two submodules, a map. For each maximal ideal $P$ a number outside $P$ does the work, and the numbers can be collected.
 
 :::pause
 Try the same for the false statement. Near every maximal ideal $P$ the modules $M_P$ and $N_P$ are isomorphic. Which $r$ do the work?
 +++
-There is nothing to ask of $r$. Each point brings its own isomorphism, and no element and no map belongs to all points together. For the group of the beginning the isomorphism near $p$ is multiplication by $\frac1p$. For two different prime numbers these are different maps.
+There is nothing to ask of $r$. Each point brings its own isomorphism, and no common map is given that one could test. For the group of the beginning, multiplication by $\frac1p$ is an isomorphism from the integers near $p$ to $M$ near $p$. It sends $1$ to $\frac1p$. A single map from $\mathbb{Z}$ to $M$ would have to send $1$ to $\frac12$ and to $\frac13$.
 :::
 
-If a map $f : M \to N$ is given, and *this* map is an isomorphism near every maximal ideal, then it is one. *Near each point one can check what is there. One cannot check in this way that something is there.*
+If a map $f : M \to N$ is given, and *this* map is an isomorphism near every maximal ideal, then it is one. *What is given can be checked near each point. But if something exists near each point, it need not exist altogether.*
 
 ## Kernels and images
 
@@ -139,9 +139,9 @@ A number $r$ of $R$ does the work if $rx$ is in $R$. These $r$ form an ideal, an
 Let $R$ be a domain. An element of its field of fractions lies in $R$ if and only if it lies in $R_P$ for every maximal ideal $P$ of $R$.
 :::
 
-For the integers this is clear from lowest terms. But it holds in every domain, also where [there are no lowest terms][^closed].
+For the integers this is clear from lowest terms, where one denominator divides all the others. But it holds in every domain, also where [there is no such denominator][^closed].
 
-[^closed]: Among the numbers $a + b\sqrt{-5}$ with integers $a$ and $b$ there is $\frac{1 + \sqrt{-5}}2 = \frac3{1 - \sqrt{-5}}$, and no way of writing this fraction is the simplest. For readers who know integral elements: the theorem also shows that [being integrally closed can be checked near each point](/atom/ring.near.intersection).
+[^closed]: Take the ring of the numbers $a + b\sqrt{-5}$ with integers $a$ and $b$, and the fraction $\frac{1 + \sqrt{-5}}2 = \frac3{1 - \sqrt{-5}}$. The norm $a^2 + 5b^2$ of a denominator that divides both $2$ and $1 - \sqrt{-5}$ divides $4$ and $6$. It is not $2$, so it is $1$. Then the denominator is $1$ or $-1$, but the fraction is not in the ring. For readers who know integral elements: the theorem also shows that [being integrally closed can be checked near each point](/atom/ring.near.intersection).
 
 ## One more thing that fails
 
@@ -189,9 +189,9 @@ So $I$ lies in no maximal ideal, and $I = R$. In particular $1$ is in $I$, and $
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Near a prime ideal $P$ an element of a module disappears if something outside $P$ kills it.
-- To check near each point, collect all numbers that do the work. If they form an ideal, and near each point there is one, then $1$ does the work.
+- To check near each point, collect all numbers that do the work. If they form an ideal, and for each maximal ideal one of them lies outside it, then $1$ does the work.
 - So one can check equalities, inclusions and exactness between things that are given. That something exists, such as an isomorphism or a finite set of generators, need not follow from what one sees near each point.
-- If a factor spoils an equation between fractions, put it into the denominator.
+- If an equation holds only after multiplication by an allowed denominator, put this factor into the denominator.
 :::
 
 ## Problems
@@ -217,7 +217,7 @@ In (b), choose whole numbers $\lambda$ and $\mu$ such that $\lambda x$ and $\mu 
 
 (c) A whole number $r$ does the work if $Az = rb$ has a solution $z$ in whole numbers. These $r$ form an ideal. For each $p$ take a solution $x$ without $p$ in the denominators, and let $r$ be the product of its denominators. Then $p$ does not divide $r$, and $z = rx$ is whole with $Az = rb$. So the ideal lies in no maximal ideal of $\mathbb{Z}$, and it contains $1$. In the words of this page, $b$ lies in the image of $A$ near every prime number, so it lies in the image.
 
-(d) No. If $y = 0$, then $x^2 = 3$, and otherwise $x^2 + 11y^2 \ge 11$. For every prime number one of the two solutions has denominators that it does not divide. But the equation is not linear. If one takes averages of its solutions, one leaves the curve. So the numbers that do the work do not form an ideal.
+(d) No. If $y = 0$, then $x^2 = 3$, and otherwise $x^2 + 11y^2 \ge 11$. For every prime number one of the two solutions has denominators that it does not divide. But the equation is not linear. The point halfway between the two solutions is $\left(\frac{11}{12}, \frac5{12}\right)$, and there $x^2 + 11y^2$ is $\frac{11}4$. And the numbers that do the work do not form an ideal. As in (c), let $r$ do the work if $x^2 + 11y^2 = 3r$ has a solution in whole numbers. Then $4$ and $9$ do, since $1 + 11 = 12$ and $16 + 11 = 27$. But $9 - 2 \cdot 4 = 1$ does not.
 :::
 
 ::problem x.ring.near.true-or-false

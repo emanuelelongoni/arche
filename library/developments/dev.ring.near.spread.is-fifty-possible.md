@@ -112,12 +112,12 @@ It is the same argument, applied to the module $M/N$. And how do we know that th
 :::atom ring.near.spread | What generates at a point generates around it
 Let $M$ be a finitely generated module over a commutative ring $R$, and let $P$ be a prime ideal.
 
-If the images of $x_1, \dots, x_n$ in $M$ span the vector space $M(P)$, then there is an $f$ outside $P$ such that they generate $M_f$. They also generate $M_Q$ for every prime ideal $Q$ that does not contain $f$.
+Let $x_1, \dots, x_n$ be elements of $M$. If their images span the vector space $M(P)$, then there is an $f$ outside $P$ such that they generate $M_f$. They also generate $M_Q$ for every prime ideal $Q$ that does not contain $f$.
 
-In particular the dimension of $M(Q)$ is at most that of $M(P)$ for all these $Q$.
+If the images of $x_1, \dots, x_n$ are a basis of $M(P)$, then the dimension of $M(Q)$ is at most that of $M(P)$ for all these $Q$.
 :::
 
-So the way went in two steps. [From the point $P$ one comes to the fractions near $P$, and from there to a whole neighbourhood][^steps]. Both times finitely many generators were needed, but for different reasons. In the first step the last generator was not needed. In the second we multiplied finitely many denominators.
+So the way went in two steps. [From the point $P$ one comes to the fractions near $P$, and from there to a whole neighbourhood][^steps]. Both times finitely many generators were needed, but for different reasons. In the first step one takes as few generators of a quotient as possible, and if there is one at all, the last of them is not needed. In the second we multiplied finitely many denominators.
 
 [^steps]: ![steps]
   The point, what is near it, and a neighbourhood. The arrows say that generators at one place are generators at the next.
@@ -126,13 +126,13 @@ So the way went in two steps. [From the point $P$ one comes to the fractions nea
 
 ## Two theorems, one picture
 
-Rank can only drop at special points, and the number of generators can only rise there. These are two sides of one thing. Let $A$ be a matrix with $m$ rows, and let $M$ be the quotient of $R^m$ by the submodule that the columns generate. At the point $P$ the columns span a space whose dimension is the rank of $A$ at $P$. So
+Rank can only drop at special points, and the number of generators can only rise there. These are two sides of one thing. Let $A$ be a matrix with $m$ rows, and let $M$ be the quotient of $R^m$ by the submodule that the columns generate. What is $M(P)$? First we pass to fractions. As [exact maps stay exact](/atom/ring.comm.fractions-exact), $M_P$ is the quotient of $R_P^m$ by what the columns generate there. Then we divide by $\mathfrak{m}M_P$ too. Together this divides $R_P^m$ by the columns and by all vectors with entries in $\mathfrak{m}$. If we begin with these vectors, we get the space of columns with $m$ entries over the field of $P$, and there we divide by the span of the columns of $A$. The dimension of this span is the rank of $A$ at $P$. So
 
 $$\dim M(P) = m - \text{rank of } A \text{ at } P .$$
 
 For $(3, 1)$ and $(1, 2)$ the quotient $M$ of $\mathbb{Z}^2$ has [five elements][^five]. At the point $5$ one generator is needed. Everywhere else none is.
 
-[^five]: The number of elements is the absolute value of the determinant. The class of $(0, 1)$ generates $M$: from $(1, 2) = 0$ we get $(1, 0) = -2 \cdot (0, 1)$, and then $(3, 1) = -5 \cdot (0, 1)$. So $M$ is isomorphic to $\mathbb{Z}/5$.
+[^five]: The class of $(0, 1)$ generates $M$: from $(1, 2) = 0$ we get $(1, 0) = -2 \cdot (0, 1)$, and then $(3, 1) = -5 \cdot (0, 1)$. So $M$ has at most five elements. And $(x, y) \mapsto y - 2x$ modulo $5$ sends both columns to $0$ and $(0, 1)$ to $1$, so there are five. $M$ is isomorphic to $\mathbb{Z}/5$.
 
 :::write whole-proof proof | From one point to a neighbourhood, from memory
 Let $R$ be a commutative ring, $P$ a prime ideal and $M$ an $R$-module with finitely many generators $y_1, \dots, y_k$. Suppose that every element of $M$ is killed by some element of $R$ outside $P$.

@@ -56,12 +56,12 @@ Now let $x_1, \dots, x_n$ be elements of $M$ whose shadows span the shadow of $M
 
 Let us begin with the smallest case. Suppose that the shadow of $M$ is $0$. Then it is spanned by no elements at all. Is $M = 0$?
 
-That the shadow is $0$ means that $M = \mathfrak{m}M$. In our ring it says that every $x$ in $M$ is $2y$ for some $y$ in $M$. And $y$ is $2z$ again, and so on. It looks as if $x$ had to be divisible by every power of $2$, and as if this could be so only for $x = 0$.
+That the shadow is $0$ means that $M = \mathfrak{m}M$. Take for $R$ once more the ring of the fractions with odd denominators. There $\mathfrak{m}$ consists of the multiples of $2$, and $M = \mathfrak{m}M$ says that every $x$ in $M$ is $2y$ for some $y$ in $M$. And $y$ is $2z$ again, and so on. It looks as if $x$ had to be divisible by every power of $2$, and as if this could be so only for $x = 0$.
 
 :::pause no
 Does $M = 2M$ force $M = 0$?
 +++
-No. The rational numbers are a module over $R$, and every rational number is twice another one.
+No. The rational numbers are a module over this ring $R$, and every rational number is twice another one.
 :::
 
 The chain $x = 2y$, $y = 2z$ never comes to an end, and [nothing forces it to][^false]. So what do we have to assume?
@@ -84,7 +84,7 @@ So $x_1$ alone generates $M$. Now do it again: $x_1 = a x_1$ with $a$ in $\mathf
 
 What did we use of $\mathfrak{m}$? Only that $1 - a$ has an inverse for each of its elements $a$. This is so for every ideal that [lies in all maximal ideals][^jacobson] of a ring, however many there are.
 
-[^jacobson]: If $a$ is in every maximal ideal, then $1 - a$ is in none. So its multiples are the whole ring, and it has an inverse. The intersection of all maximal ideals is called the [*Jacobson radical*](/atom/ring.jacobson).
+[^jacobson]: If $a$ is in every maximal ideal, then $1 - a$ is in none, for otherwise $1$ would be in it too. But [every ideal other than the whole ring lies in a maximal ideal](/atom/ring.maximal.above). So the multiples of $1 - a$ are the whole ring, and $1 - a$ has an inverse. The intersection of all maximal ideals is called the [*Jacobson radical*](/atom/ring.jacobson).
 
 :::atom ring.comm.nakayama | Nakayama's lemma
 Let $I$ be an ideal of a commutative ring $R$ that lies in every maximal ideal of $R$, and let $M$ be a finitely generated $R$-module.
@@ -121,9 +121,9 @@ A linear map from any $R$-module to $M$ is surjective if and only if it is surje
 So over a local ring generators behave almost as in a vector space. [Take a basis of the shadow, lift it in any way, and you have a smallest set of generators][^lift]. Compare this with the integers. The number $1$ generates $\mathbb{Z}$. But $2$ and $3$ generate it too, since $3 - 2 = 1$, and neither of them can be left out. Over a local ring there is no such thing. If two elements generate a local ring as a module, then one of them has an inverse, and it is enough alone.
 
 [^lift]: ![lift]
-  Below the shadow, with a basis. Above each basis vector there are many elements of $M$. Any choice will do.
+  Below the shadow, with a basis. Here several elements of $M$ lie above each basis vector. In general they form a coset of $\mathfrak{m}M$. Any choice will do.
 
-But generators are not a basis. The class of $1$ in $\mathbb{Z}/8$ generates, and $8 \cdot 1 = 0$. *At one point one can see whether elements generate. One cannot see there whether they are independent.*
+But even a smallest set of generators need not be a basis. The class of $1$ in $\mathbb{Z}/8$ generates over the fractions with odd denominators, and $8 \cdot 1 = 0$. In the ring itself $1$ is a basis, and both have the same shadow, a line with the class of $1$ in it. *At one point one can see whether elements generate. One cannot see there whether they are independent.*
 
 ::drills count
 
@@ -147,7 +147,7 @@ Now take germs of *smooth* functions, those with derivatives of every order. Aga
 
 $$f(x) = x \cdot g(x) , \qquad g(x) = \int_0^1 f'(tx)\,dt .$$
 
-[This calculation][^integral] gives $g(0) = f'(0)$ as well. So modulo $\mathfrak{m}^2$, the multiples of $x^2$, the function $f$ is the same as $f'(0) \cdot x$. The shadow $\mathfrak{m}/\mathfrak{m}^2$ is a line, and *what is seen of a function in this shadow is its derivative*.
+[This calculation][^integral] gives $g(0) = f'(0)$ as well. So modulo $\mathfrak{m}^2$, the multiples of $x^2$, the function $f$ is the same as $f'(0) \cdot x$. And $x$ itself is not $0$ there, since $x^2h(x)$ has the derivative $0$ at $0$ for every smooth $h$, and $x$ has the derivative $1$. So the shadow $\mathfrak{m}/\mathfrak{m}^2$ is a line, and *what is seen of a function in this shadow is its derivative*.
 
 [^integral]: For fixed $x$ the derivative of $t \mapsto f(tx)$ is $x f'(tx)$, and its integral from $0$ to $1$ is $f(x) - f(0)$. That $g$ is smooth again needs a theorem on derivatives of integrals, which we quote.
 

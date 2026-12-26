@@ -81,9 +81,12 @@ theorem written (e : α ≃ Point l c)
     intro σ hs
     have rsub : R ≤ Z τ := by
       unfold R rotationsAt
-      apply Subgroup.closure_le.mpr
+      rw [Subgroup.closure_le]
       rintro _ ⟨x,rfl⟩
-      exact Subgroup.mem_centralizer_singleton_iff.mpr (τ.cycleOf_commute _).symm
+      apply Subgroup.mem_centralizer_singleton_iff.mpr
+      apply Perm.ext
+      intro y
+      simp only [Perm.mul_apply,Perm.cycleOf_apply,Perm.sameCycle_apply_right,apply_ite τ]
     obtain ⟨g,hg⟩ := φ.surjective ⟨σ,rsub hs⟩
     have hg' := congrArg Subtype.val hg
     have hπ := (groups g).1.mpr (by rw [hg']; exact hs)
@@ -106,7 +109,7 @@ theorem written (e : α ≃ Point l c)
     have bij : Bijective rot' := by
       refine ⟨?_,?_⟩
       · intro f g h
-        have h' : φ (pack f 1) = φ (pack g 1) := Subtype.ext (congrArg Subtype.val h)
+        have h' : φ (pack f 1) = φ (pack g 1) := Subtype.ext (congrArg (fun u : R => u.val) h)
         exact (pack_eq.mp (φ.injective h')).1
       · intro u
         obtain ⟨f,h⟩ := rots _ u.property
@@ -114,7 +117,7 @@ theorem written (e : α ≃ Point l c)
     rw [← Nat.card_congr (Equiv.ofBijective rot' bij),Nat.card_pi]
     simp [Nat.card_eq_fintype_card,ZMod.card]
   have wcard : Nat.card W = ∏ a, (c a).factorial := by
-    rw [← Nat.card_congr (MulEquiv.ofInjective (shuffle_inj φ)).toEquiv,Nat.card_pi]
+    rw [← Nat.card_congr (MonoidHom.ofInjective (shuffle_inj φ)).toEquiv,Nat.card_pi]
     simp [Nat.card_eq_fintype_card,Fintype.card_perm]
   have product (f : Spins l c) (p : Shuffles c) :
       spin f * shuffle φ p = (φ (pack f p)).val := by

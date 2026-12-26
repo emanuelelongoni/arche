@@ -1,0 +1,26 @@
+id: prob.walks.diagonal
+kind: statement
+cluster: prob-walks
+status: draft
+title: Several coins that are level at the same moment
+gist: One coin and two coins are level together again and again for ever, and three coins are not.
+body: |-
+  Let $d\ge1$. In each round $d$ fair coins are tossed, all tosses independent. Let $X_n\in\mathbb Z^d$ be the vector whose $i$-th entry is the number of heads minus the number of tails of the $i$-th coin after $n$ rounds. Let $a_n=\binom{2n}n\frac1{4^n}$, and let $F$ be the chance that all $d$ coins are level at the same time at least once after the start.
+
+  (a) $P(X_{2n}=0)=a_n^d$.
+
+  (b) $F=1$ if and only if $d\le2$. For $d\le2$ all coins are almost surely level at the same time infinitely often, and for $d\ge3$ almost surely only finitely often.
+
+  (c) For $d=3$ we have $F<\frac25$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.visits
+  capability: read
+  reason: The chance of a return and the sum of the chances to be home.
+relations:
+- relation: illuminates
+  target: prob.finite.polya
+  reason: For two coins this is the walk in the plane, seen after a turn by 45 degrees.

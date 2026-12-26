@@ -41,6 +41,17 @@ annotations:
   - '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
   packaging:
   - 'Direct: an inequality read off an exact count.'
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: The elements of $G$ fix one coset of $H$ on average, and the identity alone fixes $[G:H]\ge2$. So some
+    element fixes no coset, and that means it lies in no conjugate of $H$.
+  distance: 2
+  span: whole
+- atom: tech.act-on-cosets
+  citation: $G$ acts on the cosets of $H$. An element fixes the coset $aH$ exactly when it lies in $aHa^{-1}$, so
+    the union of the conjugates is the set of elements with a fixed coset.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.left-coset-action-transitive
   capability: apply

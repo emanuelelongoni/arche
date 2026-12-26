@@ -1,0 +1,80 @@
+id: geo.shapes.radii.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Cut a chord in two ways
+gist: The product of the two pieces of a chord depends only on the distance of the point from the centre, and for
+  the incentre the pieces are known by a sine.
+body: |-
+  *The argument*
+
+  *Step 1.* If $P$ is a point of the line through two different points $A,M$ of the circle with the centre $O$ and the radius $R$, then $|AP|\cdot|PM|=\bigl|R^2-|OP|^2\bigr|$. Let $N$ be the midpoint of $AM$, $h=|AN|$ and $x=|NP|$. The line $ON$ is perpendicular to the chord, or $O=N$. So $|ON|^2=R^2-h^2$ and $|OP|^2=R^2-h^2+x^2$. The two pieces are $h+x$ and $|h-x|$, and their product is $|h^2-x^2|$.
+
+  *Step 2.* We have $|AI|\cdot|IM|=R^2-|OI|^2=2Rr$. The incentre is inside the triangle, so it is inside the circle, and the first equation is the first step. By [[geo.shapes.arcs]] $M$ is the midpoint of the arc from $B$ to $C$ without $A$, and $|IM|=|BM|$. Let $\alpha$ be the angle at $A$. In the triangle $ABM$ the angle at $A$ is $\frac\alpha2$, so $|BM|=2R\sin\frac\alpha2$ by [[geo.shapes.chords]]. The foot of the perpendicular from $I$ to $AB$ shows $r=|AI|\sin\frac\alpha2$. So $|AI|\cdot|IM|=2Rr$.
+
+  *Step 3.* We have $|AI_A|\cdot|I_AM|=|OI_A|^2-R^2=2Rr_A$. By [[geo.shapes.arcs]] $M$ is the midpoint of $I$ and $I_A$. Since $I$ lies between $A$ and $M$, the point $I_A$ lies on the ray from $A$ through $M$ beyond $M$, and so outside the circle. The first step gives the first equation. Now $|I_AM|=|IM|=2R\sin\frac\alpha2$, and $I_A$ is on the bisector at $A$, so $r_A=|AI_A|\sin\frac\alpha2$.
+
+  *Step 4.* If a triangle has the radii $R$ and $r$, then $R\ge2r$. By the second step $R^2-2Rr=|OI|^2\ge0$.
+
+  *Step 5.* If $R\ge2r$, there is a triangle with these radii. Put $d=\sqrt{R^2-2Rr}$, so $0\le d<R$. In the circle with the centre $O=(0,0)$ and the radius $R$ let $A=(0,R)$, $M=(0,-R)$ and $J=(0,-d)$. We have $(R-r)^2>d^2$ and $R>r$, so $d+r<R$. So the line at the height $-d-r$ meets the circle in two points $B$ and $C$, which are mirror images of each other and different from $A$. The arc from $B$ to $C$ without $A$ has the midpoint $M$. For a point $(x,y)$ of the circle the square of the distance from $M$ is $x^2+(y+R)^2=2R(R+y)$. So
+  $$|BM|^2=2R(R-d-r)=R^2-2Rd+d^2=(R-d)^2=|JM|^2 .$$
+  The incentre of the triangle $ABC$ is on the segment $AM$ and has the distance $|BM|$ from $M$, by [[geo.shapes.arcs]]. So it is $J$. Its distance from the line $BC$ is $r$. $\blacksquare$
+
+  *Remarks*
+
+  If $d\ne0$, the construction in the fifth step works with $-d$ in place of $d$ too, because $-R<d-r<R$, and it gives a second triangle with the same radii. For $R=8$ and $r=3$ we have $d=4$. The two triangles have the corners $(0,8),(\pm\sqrt{15},-7)$ with sides in the ratio $2:2:1$, and $(0,8),(\pm3\sqrt7,1)$ with sides in the ratio $2:2:3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.radii
+requires:
+- atom: geo.shapes.arcs
+  capability: apply
+  reason: The midpoint of an arc has the same distance from two corners, the incentre and an excentre.
+- atom: geo.shapes.chords
+  capability: apply
+  reason: A side is the diameter times the sine of the opposite angle.
+- atom: geo.triangles.centres
+  capability: apply
+  reason: The incentre is inside the triangle and on the bisectors.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $P$ is a point of the line through two different points $A,M$ of the circle with the centre $O$ and
+    the radius $R$, then $|AP|\cdot|PM|=\bigl|R^2-|OP|^2\bigr|$.
+  title: The pieces of a chord
+- id: s2
+  output: We have $|AI|\cdot|IM|=R^2-|OI|^2=2Rr$.
+  title: The incentre
+  after:
+  - s1
+- id: s3
+  output: We have $|AI_A|\cdot|I_AM|=|OI_A|^2-R^2=2Rr_A$.
+  title: The excentre
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If a triangle has the radii $R$ and $r$, then $R\ge2r$.
+  title: One condition is necessary
+  after:
+  - s2
+- id: s5
+  output: If $R\ge2r$, there is a triangle with these radii.
+  title: It is enough
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Radii.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Radii.radii
+  scope: Both parts, in the complex plane, along the five steps of the prose; that the second point M exists and
+    is unique is proved too. What the prose takes from geo.shapes.arcs and geo.shapes.chords comes from their certificates,
+    moved to any circle in Shared.lean. The formula r = |AI| sin(α/2) is proved with the area of the triangle ABI
+    instead of the foot of the perpendicular. In step 5, M is recognised as the point of the circle with |BM| =
+    |CM| that is not A. Of the remark, the lemma `sufficient` covers d and -d, and `eight_three` the two triangles
+    for R = 8, r = 3 with their sides; that the two triangles for d ≠ 0 are not congruent is not stated in general.

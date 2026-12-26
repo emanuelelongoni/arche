@@ -1,0 +1,32 @@
+id: x.top.most.new-distance
+kind: problem
+cluster: top-most
+status: draft
+title: Which of these sets can be made complete?
+gist: A new distance can push missing points to infinity, for an open set and for the irrational numbers, but not
+  for the points of the plane with a rational coordinate.
+body: |-
+  Decide for each of these sets whether there is a complete metric on it with the same open sets as the usual distance.
+
+  (a) The set of all real numbers except $1,\frac12,\frac13,\dots$
+
+  (b) The set of all points of the plane with at least one irrational coordinate.
+
+  (c) The set of all points of the plane with at least one rational coordinate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.polish
+  capability: read
+  reason: Intersections of countably many open sets have a complete metric with the same topology.
+- atom: top.most.baire
+  capability: read
+  reason: A complete space is not a countable union of nowhere dense sets.
+exercises:
+- atom: top.metrisation.polish
+  capability: apply
+- atom: top.most.countable-complete
+  capability: apply
+cue: hinted

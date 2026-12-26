@@ -1,0 +1,57 @@
+id: prob.walks.at-home.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Two sequences that approach each other
+gist: Neighbouring values have a simple quotient, and everything is read from it.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\binom{2n+2}{n+1}=\frac{(2n+2)(2n+1)}{(n+1)^2}\binom{2n}n$. Divide by $4^{n+1}$.
+
+  *Step 2.* For $n\ge0$ we have $na_n^2<(n+1)a_{n+1}^2$ and $(n+\frac12)a_n^2>(n+\frac32)a_{n+1}^2$. For $n=0$ the first inequality is $0<\frac14$. For $n\ge1$ part (a) gives
+  $$\frac{(n+1)a_{n+1}^2}{na_n^2}=\frac{(2n+1)^2}{4n(n+1)}>1,\qquad\frac{(n+\frac32)a_{n+1}^2}{(n+\frac12)a_n^2}=\frac{(2n+3)(2n+1)}{(2n+2)^2}<1.$$
+  The second formula holds for $n=0$ too.
+
+  *Step 3.* Part (b) holds. By (a)
+  $$a_n=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots(2n)},\qquad\text{so}\qquad\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}=\frac1{(2n+1)a_n^2}.$$
+  By [[ana.series.wallis]] the left side tends to $\frac\pi2$. So $(n+\frac12)a_n^2\to\frac1\pi$. The two sequences differ by $\frac12a_n^2$, and this tends to $0$. So they have the same limit. A strictly increasing sequence stays below its limit, and a strictly decreasing one stays above it.
+
+  *Step 4.* Part (c) holds. For $n=0$ both sides are $0$. If the formula holds for $n$, then $a_0+\cdots+a_n=(2n+1)a_n=2(n+1)a_{n+1}$ by (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.at-home
+requires:
+- atom: ana.series.wallis
+  capability: apply
+  reason: The product of Wallis is one divided by a multiple of the square of the chance.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The quotient
+- id: s2
+  output: For $n\ge0$ we have $na_n^2<(n+1)a_{n+1}^2$ and $(n+\frac12)a_n^2>(n+\frac32)a_{n+1}^2$.
+  title: One grows and one shrinks
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The common limit
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/AtHome.lean
+  declaration: Arche.Lessons.Next.N12Walks.AtHome.at_home
+  scope: 'All three parts with the strict bounds, by the quotients of the prose, with monotony from n = 0 on. The
+    product of Wallis is taken from Mathlib, as the prose cites it. The opening sentence is included: for independent
+    fair tosses on any probability space, a_n is the chance that 2n tosses show as many heads as tails.'

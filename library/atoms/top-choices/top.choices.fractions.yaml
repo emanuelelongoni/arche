@@ -1,0 +1,26 @@
+id: top.choices.fractions
+kind: statement
+cluster: top-choices
+status: draft
+title: Fractions on a spectrum leave nothing behind
+gist: If differences of fractions satisfy the cocycle rule on a cover of the whole spectrum by basic open sets,
+  they are differences of fractions.
+body: |-
+  Let $R$ be a commutative ring and $\mathcal O$ the sheaf on $X=\operatorname{Spec}R$ with $\mathcal O(D(f))=R_f$. Let $X=D(f_1)\cup\cdots\cup D(f_m)$, and let $\mathcal U$ be this cover. Then
+  $$\check H^1(\mathcal U,\mathcal O)=0.$$
+  In other words, if $s_{ij}\in R_{f_if_j}$ are given with $s_{ij}+s_{jk}=s_{ik}$ in $R_{f_if_jf_k}$ for all $i,j,k$, then there are $g_i\in R_{f_i}$ with $s_{ij}=g_j-g_i$ in $R_{f_if_j}$ for all $i,j$.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.spec
+  capability: read
+  reason: It defines the sheaf of fractions on a spectrum and the sets on which one denominator is allowed.
+- atom: top.sheaves.cech
+  capability: read
+  reason: It defines the cohomology of a cover.
+relations:
+- relation: same-idea-as
+  target: top.sheaves.partition
+  reason: There continuous functions with the sum $1$ do what a combination of powers of the denominators does here.

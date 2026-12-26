@@ -1,0 +1,28 @@
+id: nt.spread.avoiding
+kind: statement
+cluster: nt-spread
+status: draft
+title: Which share of the numbers avoids a set of primes
+gist: The share of the numbers without a prime divisor in a given set is a product over the set, and it is zero
+  exactly if the reciprocals of these primes have no finite sum.
+body: |-
+  Let $S$ be a set of primes, finite or infinite. For a real number $x\ge1$ let $A_S(x)$ be the number of integers $n$ with $1\le n\le x$ that no prime of $S$ divides. Let $\delta_S$ be the greatest lower bound of the products $\prod_{p\in T}\bigl(1-\frac1p\bigr)$ over all finite subsets $T$ of $S$. An empty product is $1$.
+
+  (a) The quotient $\frac{A_S(x)}x$ tends to $\delta_S$ for $x\to\infty$.
+
+  (b) We have $\delta_S>0$ if and only if the sums $\sum_{p\in T}\frac1p$ over the finite subsets $T$ of $S$ are bounded.
+
+  For $S=\{2,3,5\}$ the share is $\frac12\cdot\frac23\cdot\frac45=\frac4{15}$. Among any $30$ consecutive integers exactly $8$ avoid these three primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: The statement counts integers by their divisors.
+relations:
+- relation: illuminates
+  target: nt.primes.reciprocals
+  reason: For the set of all primes the sum of the reciprocals passes every bound, so almost every number has a
+    prime divisor in every set that leaves out only finitely many primes.

@@ -1,0 +1,58 @@
+id: geo.shapes.eg-cubic
+kind: example
+cluster: geo-shapes
+status: draft
+title: A cubic equation and its triangle
+gist: One equation is solved by two equilateral triangles, and the ellipse of its three solutions is drawn from
+  the same two numbers.
+body: |-
+  *The equation*
+
+  Consider $z^3-6z-9=0$. We look for $P$ and $Q$ with $3PQ=6$ and $P^3+Q^3=9$. The numbers $P=1$ and $Q=2$ have both properties.
+
+  *The solutions*
+
+  By [[geo.shapes.ellipse]] with $g=0$ the solutions are
+  $$Q+P=3,\qquad\omega Q+\omega^2P=-\tfrac32+\tfrac{\sqrt3}2i,\qquad\omega^2Q+\omega P=-\tfrac32-\tfrac{\sqrt3}2i .$$
+  They are the corners of an isosceles triangle, the sum of an equilateral triangle in the circle of the radius $2$ and one in the unit circle that runs the other way round.
+
+  *The ellipse*
+
+  The half axes are $\frac12(2+1)=\frac32$ and $\frac12(2-1)=\frac12$. So the ellipse is
+  $$\frac{x^2}{9/4}+\frac{y^2}{1/4}=1 .$$
+  It touches the vertical side at its midpoint $-\frac32$. The derivative $3z^2-6$ has the zeros $\pm\sqrt2$, and these are the foci: $\frac94-\frac14=2$.
+
+  *The area*
+
+  By [[geo.shapes.parts]] the area of the triangle is $\frac{3\sqrt3}4(4-1)=\frac{9\sqrt3}4$. Directly: the side has the length $\sqrt3$ and the altitude $\frac92$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.ellipse
+  capability: apply
+  reason: It gives the coefficients and the ellipse from the two parts.
+- atom: geo.shapes.parts
+  capability: apply
+  reason: It gives the area from the two parts.
+relations:
+- relation: illuminates
+  target: geo.shapes.ellipse
+  reason: All quantities are small numbers.
+parts:
+- id: the-equation
+  title: The equation
+- id: the-solutions
+  title: The solutions
+- id: the-ellipse
+  title: The ellipse
+- id: the-area
+  title: The area
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Ellipse.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Ellipse.egCubic
+  scope: 'All claims: the three solutions and the two equilateral triangles, the equation of the ellipse, the point
+    -3/2 as the only point of the ellipse on the vertical side line, the foci ±√2 as zeros of the derivative and
+    by the sum of distances, and the area as the Lebesgue measure of the convex hull and from the side √3 and the
+    altitude 9/2.'

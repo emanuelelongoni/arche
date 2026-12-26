@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
@@ -33,3 +34,14 @@ def test_bundle_check_finds_unknown_ids_and_titles(tmp_path, capsys):
     assert atom_bundle.check(p) == 1
     out = capsys.readouterr().out
     assert "unknown ID no.such.atom" in out and "full stop" in out
+
+
+def test_the_certificate_of_a_claim_is_entered_and_nothing_else_changes():
+    text = ("- id: a\n  lean:\n    status: open\n    scope: To be\n      written.\n  after: x\n"
+            "- id: b\n  lean:\n    status: open\n")
+    new = lean_accept.enter(text, "a", "p.lean", "P.a", 'All of "it": yes.')
+    assert new.endswith("  after: x\n- id: b\n  lean:\n    status: open\n")
+    assert yaml.safe_load(new)[0]["lean"] == {"status": "certified", "path": "p.lean", "declaration": "P.a",
+                                             "scope": 'All of "it": yes.'}
+    with pytest.raises(SystemExit):
+        lean_accept.enter(text, "c", "p", "P", "s")

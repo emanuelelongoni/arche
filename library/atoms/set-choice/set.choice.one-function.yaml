@@ -1,0 +1,21 @@
+id: set.choice.one-function
+kind: statement
+cluster: set-choice
+status: draft
+title: Zorn's lemma for a set with a choice function
+gist: From one choice function on the subsets of a set one gets maximal elements for its orders.
+body: |-
+  Let $X$ be a non-empty set, and let $c$ be a choice function on its non-empty subsets. No other form of choice is used. Let $\le$ be a partial order on $X$ in which every chain has an upper bound. Then $X$ has a maximal element.
+
+  With the axiom of choice there is such a function $c$ for every non-empty set, and this is Zorn's lemma.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: The climb of a rule that always goes upwards.
+- atom: grp.order.zorn
+  capability: compare
+  reason: The same for all sets, with the axiom of choice.

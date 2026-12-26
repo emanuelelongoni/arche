@@ -32,6 +32,12 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.check-on-generators
+  citation: The elements on which the homomorphisms f and g agree form a subgroup. If it contains the set S, it
+    contains everything that S generates.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.subgroup
   capability: apply
@@ -42,3 +48,9 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Use minimality of the generated subgroup to place it inside the agreement subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AgreementAndTwistedDifference.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AgreementAndTwistedDifference.determined_by_agreement_subgroup
+  scope: 'Both parts, for two homomorphisms between arbitrary groups and any subset S: the agreement set passes
+    the subgroup test, and the smallest subgroup containing S lies inside it. The closing remark of the statement
+    on the need for the hypotheses is left out.'

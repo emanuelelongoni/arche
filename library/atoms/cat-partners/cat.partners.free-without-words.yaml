@@ -1,0 +1,24 @@
+id: cat.partners.free-without-words
+kind: statement
+cluster: cat-partners
+status: draft
+title: A free group without a word
+gist: Inside the product of all countable groups with two chosen generators, the two sequences of generators generate
+  a free group.
+body: |-
+  Let $I$ be the set of all triples $i=(M,a,b)$, where $M$ is a group whose elements are natural numbers and $a,b\in M$ generate $M$. For $i=(M,a,b)$ write $M_i=M$, $a_i=a$ and $b_i=b$. In the product
+  $$P=\prod_{i\in I}M_i$$
+  let $x=(a_i)_{i\in I}$ and $y=(b_i)_{i\in I}$, and let $F$ be the subgroup that $x$ and $y$ generate.
+
+  For every group $H$ and all $g,h\in H$ there is exactly one homomorphism $f:F\to H$ with $f(x)=g$ and $f(y)=h$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: grp.free.universal-property
+  reason: There the same property is proved for the group of reduced words.
+- relation: illuminates
+  target: cat.adjunction.freyd
+  reason: The general theorem replaces the set of groups by a set of arrows that suffices.

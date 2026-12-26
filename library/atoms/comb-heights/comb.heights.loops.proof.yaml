@@ -25,6 +25,19 @@ source:
   original: true
 references: []
 proves: comb.heights.loops
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: Heights with the given differences must grow along a walk by the sum of the differences. So the height
+    of $x$ can only be the sum on the way there, and this works because all ways give the same sum.
+  distance: 1
+  span:
+  - s4
+- atom: tech.take-a-minimal-counterexample
+  citation: Suppose some closed walk has a sum other than $0$, and take a shortest one. If it is not a cycle, it
+    splits into two shorter closed walks. Both have the sum $0$, so the whole has too.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: comb.heights.differences
   capability: apply

@@ -22,20 +22,16 @@ source:
 cited_uses:
 - atom: grp.foundations.distinct-powers
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
-    $n$).'
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides $n$).'
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
-    $n$).'
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides $n$).'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
-    $n$).'
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides $n$).'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
-    $n$).'
+    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides $n$).'
 proves: grp.homs.homs-from-finite-cyclic
 scope_review: reconciled
 references:
@@ -45,9 +41,8 @@ references:
 - grp.homs.homomorphism
 annotations:
   uses_note:
-  - '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
-    $n$).'
+  - '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]]
+    (for necessity, that $h^n = e$ means the order of $h$ divides $n$).'
   packaging:
   - Direct; a case split on whether a carry occurs.
 requires:
@@ -56,11 +51,18 @@ requires:
   reason: Give each domain element its unique representative exponent in the finite range.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Check the product rule both when exponents can be added directly and when their sum must be reduced
-    by the order.
+  reason: Check the product rule both when exponents can be added directly and when their sum must be reduced by
+    the order.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Obtain the necessary vanishing power and force all map values from the generator image.
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Convert the vanishing power condition to divisibility of the order of the image.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/SourcesGeneratedByOneElement.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.SourcesGeneratedByOneElement.homs_from_finite_cyclic_by_names
+  scope: 'For a cyclic group of finite order n with generator a: existence exactly when the n-th power of h is trivial,
+    equivalently when the order of h divides n, uniqueness, and the formula for all integer powers. As in the prose,
+    each element has one name with exponent below n, the map is defined on names, and the product rule is checked
+    with and without a carry; the case n = 1 is treated separately.'

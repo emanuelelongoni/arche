@@ -20,6 +20,18 @@ source:
   original: true
 references: []
 proves: fld.embeddings.one-root
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: An embedding that extends $\sigma$ and sends $a$ to $b$ must send $f(a)$ to $f^\sigma(b)$. So it is
+    known everywhere, and this rule does define one if $b$ is a root of $m^\sigma$.
+  distance: 1
+  span: whole
+- atom: tech.factor-through-the-quotient
+  citation: The rule $f(a)\mapsto f^\sigma(b)$ must give one value when $f(a)=g(a)$. Then $f-g$ is a multiple of
+    $m$, and $m^\sigma(b)=0$, so the two values agree.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: fld.extensions.one-element
   capability: apply

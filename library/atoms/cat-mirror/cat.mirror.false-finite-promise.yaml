@@ -1,0 +1,19 @@
+id: cat.mirror.false-finite-promise
+kind: refuted-claim
+cluster: cat-mirror
+status: draft
+title: Does "and", "or" and "not" suffice?
+gist: It is claimed that every map between algebras of subsets that respects intersections, unions and complements
+  of finitely many sets comes from a function.
+body: |-
+  Let $X$ and $Y$ be sets and let $h$ be a map from the subsets of $Y$ to the subsets of $X$ with $h(V\cap W)=h(V)\cap h(W)$, $h(V\cup W)=h(V)\cup h(W)$ and $h(Y\setminus V)=X\setminus h(V)$ for all $V,W\subseteq Y$. Then there is a function $u:X\to Y$ with $h(V)=u^{-1}(V)$ for all $V\subseteq Y$.
+
+  *Why it is tempting.* If $Y$ is finite, it is true. Every subset of $Y$ is then a union of finitely many sets with one element.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.examples.preimages
+  capability: read
+  reason: For unions of any number of sets the claim is true.

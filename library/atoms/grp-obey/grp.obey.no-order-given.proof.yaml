@@ -1,0 +1,56 @@
+id: grp.obey.no-order-given.proof
+kind: proof
+cluster: grp-obey
+status: draft
+title: Conjugate n times
+gist: Conjugating n times with b does nothing and raises a to the power t^n, so the missing relation is a consequence
+  of the others.
+body: |-
+  *The argument*
+
+  *Step 1.* In $G$ we have $bab^{-1}=a^t$, and so $b\,a^k\,b^{-1}=a^{tk}$ for every whole number $k$. Applying this $n$ times gives $b^nab^{-n}=a^{t^n}$. The left side is $a$, because $b^n=e$. So $a^{t^n-1}=e$. Put $m=|t^n-1|$. Then $m\ge1$ and $a^m=e$ in $G$.
+
+  *Step 2.* So $a^m$ is a consequence of the two relators and may be added to them ([[grp.free.consequence-of-relations]]). This gives $G=\langle a,b\mid a^m,\ b^n,\ bab^{-1}a^{-t}\rangle$. By [[grp.free.metacyclic-presentation]] this group has $n\cdot\gcd(m,t^n-1)=nm$ elements, and $a$ has the order $\gcd(m,t^n-1)=m$.
+
+  *Step 3.* Let $t^n=1$. Then $t=1$, or $t=-1$ and $n$ is even. The maps $\alpha(x)=x+1$ and $\beta(x)=tx$ are bijections of $\mathbb Z$ with $\beta^n=\mathrm{id}$, and $\beta\alpha\beta^{-1}(x)=t(t^{-1}x+1)=x+t=\alpha^t(x)$. By [[grp.free.von-dyck]] there is a homomorphism with $a\mapsto\alpha$, and $\alpha$ has infinite order. So $a$ has infinite order. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.obey.no-order-given
+requires:
+- atom: grp.free.metacyclic-presentation
+  capability: apply
+  reason: It gives the group once a relation for a is added.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: A relator that is a consequence may be added without changing the group.
+relations:
+- relation: uses
+  target: grp.free.von-dyck
+  reason: The two maps of the integers give a homomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $G$ we have $bab^{-1}=a^t$, and so $b\,a^k\,b^{-1}=a^{tk}$ for every whole number $k$.
+  title: The missing relation
+- id: s2
+  output: So $a^m$ is a consequence of the two relators and may be added to them ([[grp.free.consequence-of-relations]]).
+  title: The group
+- id: s3
+  output: Let $t^n=1$.
+  title: The case left out
+hypotheses:
+- hypothesis: t^n is different from 1
+  used_in:
+  - s1
+  note: Otherwise the relation obtained by conjugating says nothing.
+lean:
+  path: lean/Arche/Lessons/Next/N2Obey/NoOrderGiven.lean
+  declaration: Arche.Lessons.Next.N2Obey.NoOrderGiven.no_order_given
+  scope: The order of a and of G for n at least 1 and every integer t with t^n not 1, the numbers 6 and 2997, and
+    the infinite order of a with the two maps of Z if t^n = 1. The steps are those of the prose. The cited count
+    of the metacyclic presentation, n·gcd(m, t^n - 1), is proved in the same file with the products a^u b^v and
+    two permutations of Z/d x Z/n.

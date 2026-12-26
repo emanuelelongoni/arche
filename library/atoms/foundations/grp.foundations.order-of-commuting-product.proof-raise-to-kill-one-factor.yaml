@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of parts 1 and 2 of the theorem on a commuting product: raise to the $n$-th power.**
 
-  *Idea.* The same computation as the shared-powers proof above. Without coprimality, "$m$ divides $kn$" no longer gives "$m$ divides $k$", only "$m / d$ divides $k$".
+  *Idea.* The same computation as in [[grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor]]. Without coprimality, "$m$ divides $kn$" no longer gives "$m$ divides $k$", only "$m / d$ divides $k$".
 
   Here $a, b$ commute, $|a| = m$, $|b| = n$, $L = \operatorname{lcm}(m, n)$ and $d = \gcd(m, n)$; there is no hypothesis on $d$. The commuting product law gives $(ab)^j=a^j b^j$ for every integer $j$.
 
@@ -19,16 +19,13 @@ source:
 cited_uses:
 - atom: grp.foundations.commuting-powers
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
-    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n)
-    = mn$.'
+    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$.'
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
-    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n)
-    = mn$.'
+    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$.'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
-    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n)
-    = mn$.'
+    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$.'
 proves: grp.foundations.order-of-commuting-product-bounds
 scope_review: reconciled
 references:
@@ -38,10 +35,15 @@ references:
 annotations:
   uses_note:
   - '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
-    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n)
-    = mn$.'
+    Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$.'
   packaging:
   - Direct. This proof does not reach parts 3 and 4.
+techniques:
+- atom: tech.kill-all-but-one
+  citation: Since $a$ and $b$ commute and $b^n=e$, raising $(ab)^k=e$ to the power $n$ removes $b$ and leaves $a^{kn}=e$.
+    The power $m$ removes $a$ in the same way.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
@@ -49,3 +51,10 @@ requires:
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Read the resulting identity powers as divisibility constraints on k and bound the order by L.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ProductsOfCommutingElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ProductsOfCommutingElements.bounds_by_killing_a_factor
+  scope: 'For commuting a and b of finite orders m and n in any group, ab has finite order, L/d divides that order
+    and the order divides L. The Lean follows the prose: raise to the n-th power, cancel d, use Euclid''s lemma
+    on both sides and multiply the coprime divisors; the exponent k is taken as a natural number, since only k =
+    |ab| is needed.'

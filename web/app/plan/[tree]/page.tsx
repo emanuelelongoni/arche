@@ -5,6 +5,7 @@ import { Header } from "../../../components/Mark";
 import { shelves } from "../../../lib/chapters";
 import { plan } from "../../../lib/inquiries";
 import { inline } from "../../../lib/render";
+import { written } from "../../../lib/treatises";
 
 type Props = { params: Promise<{ tree: string }> };
 
@@ -46,6 +47,13 @@ export default async function TreePage({ params }: Props) {
           <section key={s.id} id={s.id} className="links">
             <h2 dangerouslySetInnerHTML={{ __html: inline(s.title) }} />
             <p className="why" dangerouslySetInnerHTML={{ __html: inline(s.about) }} />
+            {written(s.id) && (
+              <p>
+                <Link href={`/treatise/${written(s.id)!.name}`} className="next" prefetch={false}>
+                  Read the treatise: {written(s.id)!.question}
+                </Link>
+              </p>
+            )}
             <ul className="rows">
               {s.inquiries.map((q) => (
                 <li key={q.id} id={q.id}>

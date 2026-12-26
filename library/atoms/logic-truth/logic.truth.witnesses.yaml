@@ -1,0 +1,23 @@
+id: logic.truth.witnesses
+kind: statement
+cluster: logic-truth
+status: draft
+title: A name for everybody and an answer to every question
+gist: A consistent list can be completed until everything that is said to exist has a name and no question is open.
+body: |-
+  Let $T$ be a consistent set of sentences of a countable language. Add new constants $c_0,c_1,c_2,\ldots$ to the language. In the larger language there is a consistent set $T^*\supseteq T$ of sentences such that
+
+  (a) for every formula $\varphi$ and every variable $x$ such that no other variable is free in $\varphi$, there is a constant $c$ with $T^*\vdash\exists x\,\varphi\to\varphi[c/x]$;
+
+  (b) for every sentence $\varphi$, $\varphi\in T^*$ or $\neg\varphi\in T^*$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.consistent
+  capability: read
+  reason: Consistent sets of sentences.
+- atom: logic.sentences.rules
+  capability: apply
+  reason: Derivations.

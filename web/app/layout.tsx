@@ -9,6 +9,7 @@ import "./globals.css";
 import "./reading.css";
 import "./study.css";
 import "./days.css";
+import Counted from "../components/Counted";
 import { Study } from "../components/study/Study";
 import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Study />
+        <Counted />
       </body>
     </html>
   );

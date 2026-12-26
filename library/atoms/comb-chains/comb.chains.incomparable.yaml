@@ -1,0 +1,28 @@
+id: comb.chains.incomparable
+kind: statement
+cluster: comb-chains
+status: draft
+title: The graph of incomparable elements
+gist: If incomparable elements of a finite order are joined, the number of colours is the largest number of mutual
+  neighbours, so such a graph is never an odd cycle with five or more points.
+body: |-
+  Let $P$ be a finite partially ordered set, and let $G$ be the graph whose vertices are the elements of $P$ and in which two different elements are joined if they are not comparable.
+
+  (a) The least number of colours in a colouring of $G$, in which neighbours have different colours, is the largest number of vertices that are pairwise joined.
+
+  (b) The graph $G$ is not a cycle with an odd number $2m+1\ge5$ of vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.dilworth
+  capability: read
+  reason: Chains and antichains are defined there.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Graphs, colourings and cliques are used in the statement.
+relations:
+- relation: contrasts-with
+  target: comb.walks.false-clique
+  reason: For graphs in general the number of colours can be larger than every clique.

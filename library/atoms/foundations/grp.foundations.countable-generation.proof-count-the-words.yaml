@@ -18,11 +18,11 @@ source:
   last: 359
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique
-    factorisation of positive integers.'
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique factorisation
+    of positive integers.'
 - atom: grp.foundations.word-in-a-set
-  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique
-    factorisation of positive integers.'
+  citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique factorisation
+    of positive integers.'
 proves: grp.foundations.countable-generation
 scope_review: reconciled
 references:
@@ -30,15 +30,21 @@ references:
 - grp.foundations.word-in-a-set
 annotations:
   uses_note:
-  - '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique factorisation
-    of positive integers.'
+  - '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique factorisation of
+    positive integers.'
   packaging:
   - 'Direct: an injection into the positive integers.'
 requires:
 - atom: grp.foundations.word-in-a-set
   capability: apply
-  reason: Encode each signed letter by a positive integer and encode a word by its finite sequence of
-    letter codes.
+  reason: Encode each signed letter by a positive integer and encode a word by its finite sequence of letter codes.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Use the surjection from all finite words onto their values in the generated subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CoprimeFactorsWordsCubes.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CoprimeFactorsWordsCubes.countTheWords
+  scope: A countable subset of any group generates a countable subgroup, and a finitely generated group is countable.
+    Letters are numbered by 2j(x) and 2j(x) - 1, words are coded by products of prime powers, injectivity is proved
+    from the exponents at each prime, and the value map covers the generated subgroup. The remark that the converse
+    fails is left out, since it belongs to another atom.

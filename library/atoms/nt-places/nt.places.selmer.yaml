@@ -1,0 +1,21 @@
+id: nt.places.selmer
+kind: statement
+cluster: nt-places
+status: draft
+title: Selmer's cubic has solutions at every place
+gist: The equation 3x³ + 4y³ + 5z³ = 0 can be solved over the real numbers and over the p-adic numbers for every
+  prime.
+body: |-
+  The equation
+  $$3x^3+4y^3+5z^3=0$$
+  is solvable everywhere locally: for every place $v$ it has a solution $(x,y,z)\ne(0,0,0)$ in $\mathbb Q_v$.
+
+  Selmer proved that it has no rational solution except $(0,0,0)$ (*The Diophantine equation $ax^3+by^3+cz^3=0$*, Acta Mathematica 85 (1951), 203–362). His proof is not given here, and this part is not claimed as proved.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.places.everywhere
+  capability: read
+  reason: It says what it means to be solvable everywhere locally.

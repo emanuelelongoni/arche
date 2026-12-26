@@ -1,0 +1,16 @@
+id: lin.numeric.false-eigenvalues
+kind: refuted-claim
+cluster: lin-numeric
+status: draft
+title: Do eigenvalues move only a little if the matrix does?
+gist: Eigenvalues are zeros of a polynomial whose coefficients depend continuously on the matrix.
+body: If two complex square matrices $A$ and $B$ satisfy $\|A-B\|\le\varepsilon$ with $\varepsilon\le1$, then every
+  eigenvalue of $B$ is at a distance of at most $1000\,\varepsilon$ from an eigenvalue of $A$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.bauer-fike
+  capability: read
+  reason: For matrices with a basis of eigenvectors there is a bound.

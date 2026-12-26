@@ -16,6 +16,7 @@ const chain = (t: string, tree: number, n: number, from: number, first: number[]
     inquiry: `${t}${Math.floor(i / 3)}`,
     role: "spine" as const,
     needs: i ? [from + i - 1] : first,
+    because: (i ? [from + i - 1] : first).map((j) => `reason ${j}`),
     tree,
     opens: n - i - 1,
     minutes: 20,
@@ -32,11 +33,13 @@ const d: NextData = {
   readings,
   further: [],
   inquiries: [],
+  ideas: [],
+  grounds: [],
   owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))),
   devs: {},
   background: [],
 };
-const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: null, far: {}, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
+const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: null, far: {}, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {}, ...more });
 const now = Date.UTC(2026, 11, 25, 12);
 const log = (drill: string, days: number, result: Logged["result"] = "right", by?: "next"): Logged => ({ drill, result, given: null, at: now - days * DAY, ...(by ? { by } : {}) });
 const names = (among: boolean[]) => among.flatMap((x, i) => (x ? [readings[i].id] : [])).join(" ");
@@ -66,6 +69,14 @@ test("an old answer says less, and work on what stands on it keeps a reading ali
   assert.ok(used.due > alone.due);
 });
 
+test("answers count as learned here from the first one on the reading's own page", () => {
+  const l = [log("a0/0", 9, "wrong", "next"), log("a0/0", 8), log("a0/1", 2, "right", "next"), log("a1/0", 2, "right", "next")];
+  const e = evidence(d, l, said(), now);
+  assert.deepEqual(e.map((x) => [x.of, x.answer, x.after ?? false]), [[0, "wrong", false], [0, "right", true], [0, "right", true], [1, "right", false]]);
+  // The miss from before reading does not weigh on what is there now.
+  assert.ok(beliefOf(d, l, said({ far: { a: 0, b: 0 } }), now).held[0] > 0.85);
+});
+
 test("an hour holds more than a quarter of one, and begins with what is about to be lost", () => {
   const l = [0, 1, 2, 3].flatMap((i) => [log(`a${i}/0`, 40, "right", "next"), log(`a${i}/1`, 40, "right", "next")]);
   const s = said({ far: { a: 0.6 } });
@@ -86,16 +97,18 @@ test("before a subject that builds on another there are a few questions, and non
   assert.deepEqual(first(s), { kind: "assess", scope: "before:b", why: "begin" });
 });
 
-test("a check follows the work: after six readings, or after two weeks with any, and never without", () => {
-  const s = said({ ended: now - 20 * DAY });
-  const at = (l: Logged[], x = s) => doubtful(d, beliefOf(d, l, x, now), l, x, now);
+test("a check follows the work: after twelve readings, or after four weeks with any, and never without", () => {
+  const s = said({ ended: now - 40 * DAY });
+  const readings = chain("a", 0, 12, 0, []);
+  const long: NextData = { ...d, readings, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
+  const at = (l: Logged[], x = s) => doubtful(long, beliefOf(long, l, x, now), l, x, now);
   const read = (n: number, days: number) => Array.from({ length: n }, (_, i) => log(`a${i}/0`, days));
-  assert.equal(at(read(6, 1), said({ ended: now - 3 * DAY })), 0);
-  assert.equal(at(read(5, 1), said({ ended: now - 3 * DAY })), null);
+  assert.equal(at(read(12, 1), said({ ended: now - 3 * DAY })), 0);
+  assert.equal(at(read(11, 1), said({ ended: now - 3 * DAY })), null);
   assert.equal(at(read(1, 1)), 0);
   assert.equal(at([]), null);
   // What was read before the last assessment does not count again.
-  assert.equal(at(read(6, 30)), null);
+  assert.equal(at(read(12, 60)), null);
 });
 
 test("coming back asks something new: the same purpose after a mistake, another after a success", () => {

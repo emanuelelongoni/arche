@@ -1,0 +1,59 @@
+id: top.choices.signs.proof
+kind: proof
+cluster: top-choices
+status: draft
+title: The logarithm of the absolute value does no harm
+gist: Split a function without zeros into its sign and its size. The sizes can always be corrected away.
+body: |-
+  *The argument*
+
+  *Step 1.* Every cocycle with values in $\mathcal C^*$ has the class of a cocycle of signs. Let $c_{ij}c_{jk}=c_{ik}$. The sign $\varepsilon_{ij}=\frac{c_{ij}}{|c_{ij}|}$ is continuous with the values $1$ and $-1$, so it is locally constant, and it is a cocycle. The functions $\ln|c_{ij}|$ are a cocycle of continuous real functions. By [[top.sheaves.partition]] there are continuous $g_i$ on $U_i$ with $\ln|c_{ij}|=g_j-g_i$. So $c_{ij}=\varepsilon_{ij}\,\frac{e^{g_j}}{e^{g_i}}$.
+
+  *Step 2.* If a cocycle $\varepsilon$ of signs is $\frac{b_j}{b_i}$ with functions $b_i\in\mathcal C^*(U_i)$, it is also a quotient of signs. The signs $\beta_i=\frac{b_i}{|b_i|}$ are locally constant. As $\varepsilon_{ij}$ has the absolute value $1$, we have $|b_i|=|b_j|$ on the overlap, and $\varepsilon_{ij}=\frac{\beta_j}{\beta_i}$.
+
+  *Step 3.* The line bundles correspond to the classes of signs. This follows from the two steps and [[top.sheaves.line-bundles]] (a), where the trivial bundle has the neutral class. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+proves: top.choices.signs
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: A cocycle $c_{ij}$ misses being a cocycle of signs by the factor $|c_{ij}|$, and this factor is $e^{g_j}/e^{g_i}$.
+    Dividing by it leaves only signs and does not change the class.
+  distance: 2
+  span:
+  - s1
+requires:
+- atom: top.sheaves.partition
+  capability: apply
+  reason: The logarithms of the absolute values are a coboundary.
+- atom: top.sheaves.line-bundles
+  capability: apply
+  reason: Line bundles with frames over the sets of the cover are classes with values in the functions without zeros.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every cocycle with values in $\mathcal C^*$ has the class of a cocycle of signs.
+  title: Surjective
+- id: s2
+  output: If a cocycle $\varepsilon$ of signs is $\frac{b_j}{b_i}$ with functions $b_i\in\mathcal C^*(U_i)$, it
+    is also a quotient of signs.
+  title: Injective
+- id: s3
+  output: The line bundles correspond to the classes of signs.
+  title: Line bundles
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/LocalChoices/Signs.lean
+  declaration: Arche.Lessons.LocalChoices.Signs.signs
+  scope: 'The full statement for a metric space and a finite open cover: the inclusion of the signs induces an isomorphism
+    on Ȟ¹; the isomorphism classes of real line bundles with frames over all U_i correspond to the classes of signs,
+    where a bundle goes to the class of ε if e_j = ε_ij e_i for some frames, such frames exist for each bundle,
+    and the trivial bundle goes to the neutral class; and if the group has one element, each such bundle is trivial.
+    The proof is that of the prose: the sign and ln|c_ij| with top.sheaves.partition (`step1`), the signs of the
+    b_i (`step2`), and top.sheaves.line-bundles (a). The groups {±1} and ℝ∖{0} are written additively.'

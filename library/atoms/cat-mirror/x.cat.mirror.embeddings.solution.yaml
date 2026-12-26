@@ -1,0 +1,51 @@
+id: x.cat.mirror.embeddings.solution
+kind: solution
+cluster: cat-mirror
+status: draft
+title: Remove one point, or take what lies below
+gist: A missed point can be removed from the set below it without being noticed, and every lower set is an inverse
+  image exactly if the map reflects the order.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) the sets $\varnothing,\{1\},\{1,2\},\{1,2,3\}$ go to $\varnothing,\{1,2\},\{1,2\},\{1,2,3\}$. The points with an image in $\{1\}$ are $1$ and $2$, and $2$ is not a value of $u$.
+
+  *Step 2.* The map $u$ is surjective if and only if $u^{-1}$ is injective on lower sets. If $u$ is surjective, then $U=u(u^{-1}(U))$ for every subset $U$ of $Q$. If $q$ is not a value of $u$, then the lower sets $\{r:r\le q\}$ and $\{r:r<q\}$ are different and have the same inverse image.
+
+  *Step 3.* The map $u^{-1}:D(Q)\to D(P)$ is surjective if and only if $u(p)\le u(q)$ implies $p\le q$. Let $u^{-1}$ be surjective and $u(p)\le u(q)$. The lower set $\{r:r\le q\}$ is $u^{-1}(U)$ for some $U\in D(Q)$. Then $u(q)\in U$, so $u(p)\in U$ and $p\le q$. Conversely let $u$ have the property and let $E$ be a lower set of $P$. Let $U$ be the set of all elements of $Q$ below some $u(e)$ with $e\in E$. It is a lower set, and $E\subseteq u^{-1}(U)$. If $u(p)\in U$, then $u(p)\le u(e)$ for some $e\in E$, so $p\le e$ and $p\in E$. Hence $u^{-1}(U)=E$.
+
+  *Step 4.* The injective monotone map $u$ from two points $a,b$ that are not comparable to $\{1<2\}$ with $u(a)=1$ and $u(b)=2$ is an example for (d). Since $u(a)\le u(b)$ and not $a\le b$, the map $u^{-1}$ is not surjective by step 3. The set $\{b\}$ is not reached. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.mirror.embeddings
+requires:
+- atom: cat.mirror.finite-orders
+  capability: apply
+  reason: Inverse images of lower sets are lower sets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the sets $\varnothing,\{1\},\{1,2\},\{1,2,3\}$ go to $\varnothing,\{1,2\},\{1,2\},\{1,2,3\}$.
+  title: The example
+- id: s2
+  output: The map $u$ is surjective if and only if $u^{-1}$ is injective on lower sets.
+  title: Surjective
+- id: s3
+  output: The map $u^{-1}:D(Q)\to D(P)$ is surjective if and only if $u(p)\le u(q)$ implies $p\le q$.
+  title: Reflecting the order
+- id: s4
+  output: The injective monotone map $u$ from two points $a,b$ that are not comparable to $\{1<2\}$ with $u(a)=1$
+    and $u(b)=2$ is an example for (d).
+  title: Injective is not enough
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/Embeddings.lean
+  declaration: Arche.Lessons.Next.N6Mirror.Embeddings.embeddings
+  scope: All four parts, by the steps of the prose, with the same example in (a), where the points 1, 2, 3 are 0,
+    1, 2 in Lean, and the same two incomparable points in (d), with the set {b} that is not reached. Parts (b) and
+    (c) are proved without assuming the orders finite.

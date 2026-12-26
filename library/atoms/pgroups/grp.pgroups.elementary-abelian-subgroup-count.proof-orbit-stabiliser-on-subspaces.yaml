@@ -30,8 +30,7 @@ source:
   last: 340
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
-  citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.linear.order-of-gl]].'
+  citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]].'
 - atom: grp.linear.order-of-gl
   citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
 - atom: grp.pgroups.elementary-abelian-automorphisms
@@ -44,8 +43,7 @@ references:
 - grp.pgroups.elementary-abelian-automorphisms
 annotations:
   uses_note:
-  - '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.linear.order-of-gl]].'
+  - '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]].'
   packaging:
   - 'Direct: orbit and stabiliser.'
 requires:
@@ -57,8 +55,17 @@ requires:
   reason: Invertible maps act transitively on subgroups of each fixed order.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
-  reason: Transitivity makes the subspace count equal to the ratio of the acting group order to a stabiliser
-    order.
+  reason: Transitivity makes the subspace count equal to the ratio of the acting group order to a stabiliser order.
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: The order formula for each invertible diagonal block gives the product used in the ratio.
+lean:
+  path: lean/Arche/Lessons/PGroups/CountingSubspaces.lean
+  declaration: Arche.Lessons.PGroups.CountingSubspaces.orbit_stabiliser_on_subspaces
+  scope: 'The whole theorem for every prime p and every n: each subgroup of C_p^n has order p^k with k at most n,
+    the number of those of order p^k is given by both forms of the Gaussian binomial coefficient (as rational numbers),
+    it is 1 modulo p, and the number of subgroups of order p is (p^n - 1)/(p - 1). As in the prose, the general
+    linear group acts transitively on the subspaces of dimension k, the stabiliser of the span of the first k unit
+    vectors is counted as the invertible block triangular matrices, the powers of p cancel, and the congruence comes
+    from the factors being -1 modulo p. The cases k = 0 and k = n are not treated apart; the order of the general
+    linear group is taken from Mathlib.'

@@ -34,13 +34,22 @@ annotations:
   uses_note:
   - '[[grp.foundations.generalised-associativity]], [[grp.foundations.monoid]].'
   packaging:
-  - 'Laws 1 and 2: direct, from the theorem on bracketings. Law 3: sorting, that is, induction on the
-    number of out-of-order pairs.'
+  - 'Laws 1 and 2: direct, from the theorem on bracketings. Law 3: sorting, that is, induction on the number of
+    out-of-order pairs.'
 requires:
 - atom: grp.foundations.monoid
   capability: apply
   reason: Use the identity to interpret empty powers and settle the zero-exponent cases.
 - atom: grp.foundations.generalised-associativity
   capability: apply
-  reason: Identify the products of repeated factors and bracket each adjacent pair before interchanging
-    commuting factors.
+  reason: Identify the products of repeated factors and bracket each adjacent pair before interchanging commuting
+    factors.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LawsOfMonoidPowers.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LawsOfMonoidPowers.laws_by_counting
+  scope: The recursion, the description of a power as a product of n factors and the three laws in every monoid,
+    the laws for exponents at least 1 in every semigroup, and the additive form. The Lean proves generalised associativity
+    for bracketed products of nonempty sequences and counts factors; law 3 is sorting by induction on the number
+    of out-of-order pairs, as in the prose. The nonempty case is done in a semigroup and then used for monoids,
+    with zero exponents treated apart. The remark that law 3 needs its hypothesis belongs to another atom and is
+    left out.

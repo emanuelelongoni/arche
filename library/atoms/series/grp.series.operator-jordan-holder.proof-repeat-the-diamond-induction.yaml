@@ -71,12 +71,21 @@ requires:
   reason: Read operator equivalence as a factor matching to extend and compose in the induction.
 - atom: grp.series.operator-isomorphism-theorems
   capability: apply
-  reason: Use the operator correspondence to identify the first maximal normal steps and the operator second
-    isomorphism to exchange the two top factors.
+  reason: Use the operator correspondence to identify the first maximal normal steps and the operator second isomorphism
+    to exchange the two top factors.
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
   reason: Know the product and intersection of the first steps are normal before checking operator invariance.
 - atom: grp.series.operator-composition-series-induced-by-normal-subgroup
   capability: apply
-  reason: Obtain a composition series on the common intersection from the given series in the first maximal
-    normal operator subgroup.
+  reason: Obtain a composition series on the common intersection from the given series in the first maximal normal
+    operator subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/OperatorJordanHolder.lean
+  declaration: Arche.Lessons.GroupSeries.OperatorJordanHolder.by_diamonds
+  scope: Any two operator composition series of an arbitrary group with operators are equivalent, by this proof's
+    induction on the length of the first series, without using the butterfly proof (theorem diamond_induction).
+    The diamond, the operator composition series of the intersection, the two auxiliary series and the composition
+    of the three matchings are those of the prose. The induction runs over the admissible subgroups of one fixed
+    group instead of over all groups with operators, which is enough because all groups that the proof forms are
+    such subgroups.

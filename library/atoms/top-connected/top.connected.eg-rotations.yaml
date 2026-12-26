@@ -1,0 +1,52 @@
+id: top.connected.eg-rotations
+kind: example
+cluster: top-connected
+status: draft
+title: The rotations of space have no finite normal subgroup but the smallest
+gist: The group of rotations is in one piece, so an element of a finite normal subgroup would commute with all rotations
+  and keep every axis.
+body: |-
+  Let $SO(3)$ be the group of the real $3\times3$ matrices $A$ with $A^{T}A=I$ and $\det A=1$, with the topology of the nine entries. These are the rotations of space around the origin.
+
+  *It is in one piece*
+
+  By [[grp.linear.euler-rotation-theorem]] each $A\in SO(3)$ is a rotation about some axis through some angle $t$. Let the angle go from $t$ to $0$ and keep the axis. The entries of the matrix are continuous functions of the angle. So this is a path in $SO(3)$ from $A$ to $I$, and $SO(3)$ is path connected, hence connected.
+
+  *A discrete normal subgroup has one element*
+
+  Let $N$ be a normal subgroup of $SO(3)$ that is discrete, for example a finite one. By [[top.connected.group]] (b) each $B\in N$ commutes with all rotations. By Euler's theorem there is a unit vector $u$ with $Bu=u$. For each rotation $A$
+  $$B(Au)=A(Bu)=Au.$$
+  Every unit vector is $Au$ for some rotation $A$. So $B$ fixes every unit vector, and $B=I$. Hence $N=\{I\}$.
+
+  *Without connectedness this is false*
+
+  Let $O(2)$ be the group of the real $2\times2$ matrices $A$ with $A^TA=I$. The rotations by $0$, $120$ and $240$ degrees form a normal subgroup with three elements. A reflection $s$ changes the rotation $r$ by $120$ degrees into $srs^{-1}=r^{-1}$, the rotation by $240$ degrees. So $r$ does not commute with $s$. The determinant is a continuous function on $O(2)$ with the two values $1$ and $-1$, so $O(2)$ is not connected, and no path in $O(2)$ leads from $I$ to $s$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.group
+  capability: apply
+  reason: Discrete normal subgroups of a connected group are central.
+- atom: grp.linear.euler-rotation-theorem
+  capability: apply
+  reason: Every rotation has an axis and an angle.
+relations:
+- relation: illuminates
+  target: top.connected.group
+  reason: A connected group in which part (b) leaves only the trivial subgroup.
+parts:
+- id: it-is-in-one-piece
+  title: It is in one piece
+- id: a-discrete-normal-subgroup-has-one-element
+  title: A discrete normal subgroup has one element
+- id: without-connectedness-this-is-false
+  title: Without connectedness this is false
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/Rotations.lean
+  declaration: Arche.Lessons.Next.N4Pieces.Rotations.rotations_of_space
+  scope: SO(3) is path connected and connected, its discrete normal subgroups and its finite ones are trivial, and
+    all statements on O(2) hold, for every matrix s in O(2) with determinant −1 in the place of the reflection.
+    Euler's theorem is imported from Arche.Lessons.Linear.EulerRotation and the centrality of a discrete normal
+    subgroup from the file Group. That the matrices with determinant −1 are the reflections in lines is not formalised.

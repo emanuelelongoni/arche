@@ -1,0 +1,50 @@
+id: nt.irrational.eg-two-to-one
+kind: example
+cluster: nt-irrational
+status: draft
+title: A very fast sum that is one
+gist: One half, one third, one seventh and so on add up to one, although the sum converges much faster than the
+  series of e.
+body: |-
+  *The numbers*
+
+  Let $s_1=2$ and $s_{n+1}=s_n^2-s_n+1$. The first numbers are $2$, $3$, $7$, $43$, $1807$, $3263443$.
+
+  *The sum*
+
+  By induction $s_{n+1}=s_1s_2\cdots s_n+1$, and
+  $$\frac1{s_1}+\cdots+\frac1{s_n}=1-\frac1{s_1\cdots s_n}.$$
+  For $\frac1{s_{n+1}-1}-\frac1{s_{n+1}}=\frac1{(s_{n+1}-1)s_{n+1}}$ and $s_{n+1}-1=s_1\cdots s_n$. So the sum of all $\frac1{s_n}$ is $1$.
+
+  *How fast*
+
+  After six terms less than $10^{-13}$ is missing. The sum $1+1+\frac12+\frac16+\frac1{24}+\frac1{120}+\frac1{720}$ of seven terms differs from $e$ by more than $2\cdot10^{-4}$. Yet $e$ is irrational and $1$ is not. The reason is the denominator. What is missing after $n$ terms is exactly one unit $\frac1{s_1\cdots s_n}$ of the common denominator, and never less.
+
+  *What else one sees*
+
+  Two different numbers $s_i$ have no common prime factor, because $s_{n+1}$ leaves the remainder $1$ on division by each earlier one. So their prime factors give infinitely many primes. They are not all primes themselves, since $1807=13\cdot139$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: nt.irrational.unit-fractions
+  reason: Here the rule holds exactly from the beginning.
+parts:
+- id: the-numbers
+  title: The numbers
+- id: the-sum
+  title: The sum
+- id: how-fast
+  title: How fast
+- id: what-else-one-sees
+  title: What else one sees
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/TwoToOne.lean
+  declaration: Arche.Lessons.Next.N5Irrational.TwoToOne.twoToOne
+  scope: 'The sequence, indexed from 0: its first six members, s_(n+1) = s_1⋯s_n + 1, the partial sums 1 - 1/(s_1⋯s_n),
+    the sum 1, the gap below 10^(-13) after six terms, the seven terms of the series of e that differ from e by
+    more than 2·10^(-4), the remainder 1 on division by an earlier member, no common prime factor, infinitely many
+    primes among the prime factors, and 1807 = 13·139. Not formalised: the general comparison of the speed with
+    the series of e, and that e is irrational, which the example only recalls.'

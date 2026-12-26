@@ -1,0 +1,26 @@
+id: top.functions.compact-coordinates
+kind: statement
+cluster: top-functions
+status: draft
+title: On a compact space it is enough to tell points apart
+gist: If a family of functions on a compact space tells any two points apart, their values are coordinates that
+  also give the topology.
+body: |-
+  Let $X$ be a compact space and let $F$ be a set of continuous functions $X\to[0,1]$ such that for any two points $x\ne y$ some $f\in F$ has $f(x)\ne f(y)$. Then the map
+  $$e:X\to[0,1]^F,\qquad e(x)=(f(x))_{f\in F},$$
+  is an embedding, and its image is closed. The topology of $X$ is the coarsest one for which all $f\in F$ are continuous. In particular $X$ is a Hausdorff space.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.embedding
+  capability: read
+  reason: The conclusion is that the list of all values is an embedding.
+relations:
+- relation: illuminates
+  target: top.metrisation.completely-regular
+  reason: In general the functions must tell points from closed sets. On a compact space points from points suffice.
+- relation: illuminates
+  target: top.compact.stone-weierstrass
+  reason: There the same assumption gives that sums and products of the functions come close to every function.

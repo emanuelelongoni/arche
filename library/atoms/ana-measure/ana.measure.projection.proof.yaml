@@ -50,6 +50,20 @@ hypotheses:
 - hypothesis: $C$ is convex.
   used_in:
   - s1
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: Points $y_n$ of the convex set $C$ have distances from $x$ that approach the infimum. The parallelogram
+    identity makes them a Cauchy sequence, and its limit is the nearest point.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.choose-an-extremal-object
+  citation: Let $m$ be the point of $M$ nearest to $x$. If $x-m$ were not orthogonal to a unit vector $u$ of $M$,
+    moving $m$ along $u$ would give a point that is nearer.
+  distance: 1
+  span:
+  - s3
 lean:
   path: lean/Arche/Lessons/MeasureTheory/Projection.lean
   declaration: Arche.Lessons.MeasureTheory.Projection.decomposition

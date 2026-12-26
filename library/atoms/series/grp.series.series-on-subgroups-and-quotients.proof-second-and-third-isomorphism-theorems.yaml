@@ -33,17 +33,13 @@ source:
   last: 268
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.cosets.dedekind-law]].'
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.cosets.dedekind-law]].'
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]].'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.cosets.dedekind-law]].'
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]].'
 - atom: grp.homs.third-isomorphism
-  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.cosets.dedekind-law]].'
+  citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]].'
 proves: grp.series.series-on-subgroups-and-quotients
 scope_review: reconciled
 references:
@@ -59,8 +55,8 @@ annotations:
 requires:
 - atom: grp.series.subnormal-subgroup
   capability: interpret
-  reason: Use normality of each term relative to its predecessor and interpret the quotient factors of the
-    two induced chains.
+  reason: Use normality of each term relative to its predecessor and interpret the quotient factors of the two induced
+    chains.
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: Identify each subgroup factor with a subgroup of the original factor and express each quotient factor
@@ -70,16 +66,24 @@ requires:
   reason: Form the intermediate products of each original term with N as subgroups.
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
-  reason: Know that the conjugators preserving the next product form a subgroup, so conjugation by the two
-    factors suffices.
+  reason: Know that the conjugators preserving the next product form a subgroup, so conjugation by the two factors
+    suffices.
 - atom: grp.homs.correspondence
   capability: apply
   reason: View the intermediate product quotients as subgroups and carry normality to the quotient series.
 - atom: grp.cosets.dedekind-law
   capability: apply
-  reason: Replace the intersection of an original term with the next product by the product of the next term
-    with the intersection with N.
+  reason: Replace the intersection of an original term with the next product by the product of the next term with
+    the intersection with N.
 - atom: grp.homs.third-isomorphism
   capability: apply
-  reason: Compare relative quotients by N with quotients of the product terms, and express the kernel quotient
-    as a quotient of the original factor.
+  reason: Compare relative quotients by N with quotients of the product terms, and express the kernel quotient as
+    a quotient of the original factor.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/InducedSeries.lean
+  declaration: Arche.Lessons.GroupSeries.InducedSeries.induced_by_isomorphism_theorems
+  scope: 'All three parts of the theorem, for a subnormal series of an arbitrary group: both induced series with
+    their length and terms, every isomorphism of factors displayed in the statement, and the case of a normal series.
+    It follows the prose: the second isomorphism theorem in each term, the normaliser argument for the products
+    with N, the third isomorphism theorem, Dedekind''s law, and conjugation for part 3. The closing remark that
+    the induced series may have repeated terms is not formalised.'

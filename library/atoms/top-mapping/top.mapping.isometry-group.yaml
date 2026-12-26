@@ -1,0 +1,27 @@
+id: top.mapping.isometry-group
+kind: statement
+cluster: top-mapping
+status: draft
+title: The symmetries of a compact metric space form a compact group
+gist: The maps of a compact metric space to itself that keep all distances form a compact group, so each of them
+  comes back near the identity after a bounded number of repetitions.
+body: |-
+  Let $X$ be a nonempty compact metric space with the distance $d$. Let $\operatorname{Iso}(X)$ be the set of all maps $f:X\to X$ with $d(f(x),f(y))=d(x,y)$ for all $x,y$, with the distance $D(f,g)=\max_{x\in X}d(f(x),g(x))$.
+
+  (a) $\operatorname{Iso}(X)$ is a group under composition, it is a compact space, and $(f,g)\mapsto f\circ g$ and $f\mapsto f^{-1}$ are continuous.
+
+  (b) For every $\varepsilon>0$ there is a number $N$ such that for each $f\in\operatorname{Iso}(X)$ there is $n$ with $1\le n\le N$ and
+  $$d(f^n(x),x)<\varepsilon\qquad\text{for all }x\in X.$$
+  Here $f^n$ is $f$ repeated $n$ times.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.compact-films
+  capability: read
+  reason: The distance $D$ on the set of maps.
+relations:
+- relation: illuminates
+  target: top.haar.mean
+  reason: Every compact metric space gives a compact group in the sense of this statement.

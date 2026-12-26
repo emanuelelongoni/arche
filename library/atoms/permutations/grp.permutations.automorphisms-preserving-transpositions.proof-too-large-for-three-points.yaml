@@ -3,8 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 title: The images do not fit on three points
-gist: >-
-  Pairs of points that meet each other form a star or lie in a triangle, and a triangle has only six permutations.
+gist: Pairs of points that meet each other form a star or lie in a triangle, and a triangle has only six permutations.
 body: |-
   *The idea*
 
@@ -44,36 +43,37 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: >-
-    The theorem holds for $n\le2$, and two different transpositions move a common point exactly if their product has order $3$.
+  output: The theorem holds for $n\le2$, and two different transpositions move a common point exactly if their product
+    has order $3$.
   title: Small degrees, and orders
 - id: s2
-  output: >-
-    For $n\ge3$ there are a point $a$ and different points $b_2,\ldots,b_n\ne a$ with $\varphi((1\,i))=(a\,b_i)$.
+  output: For $n\ge3$ there are a point $a$ and different points $b_2,\ldots,b_n\ne a$ with $\varphi((1\,i))=(a\,b_i)$.
   title: A common point
   after:
   - s1
 - id: s3
-  output: >-
-    The permutation $\sigma$ with $\sigma(1)=a$ and $\sigma(i)=b_i$ for $i\ge2$ satisfies $\varphi(x)=\sigma x\sigma^{-1}$ for all $x\in S_n$.
+  output: The permutation $\sigma$ with $\sigma(1)=a$ and $\sigma(i)=b_i$ for $i\ge2$ satisfies $\varphi(x)=\sigma
+    x\sigma^{-1}$ for all $x\in S_n$.
   title: The permutation
   after:
   - s2
 - id: s4
-  output: >-
-    For $n\ge3$ the permutation $\sigma$ is unique.
+  output: For $n\ge3$ the permutation $\sigma$ is unique.
   title: Uniqueness
 hypotheses:
-- hypothesis: >-
-    The images of transpositions are transpositions
+- hypothesis: The images of transpositions are transpositions
   used_in:
   - s2
-- hypothesis: >-
-    $\varphi$ is an automorphism
+- hypothesis: $\varphi$ is an automorphism
   used_in:
   - s2
   - s3
-- hypothesis: >-
-    $n\ge3$ for uniqueness
+- hypothesis: $n\ge3$ for uniqueness
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsSecondLaneTwo2/Transpositions.lean
+  declaration: Arche.Lessons.Astra.PermutationsSecondLaneTwo2.Transpositions.transpositions
+  scope: In every degree, an automorphism preserving swaps is conjugation by a permutation that relabels every swap.
+    Unique from degree three. Order three detects overlap, and the set dichotomy gives a common point since the
+    generators cannot generate a faithful image of size n! on three points when n ≥ 4.

@@ -1,0 +1,174 @@
+title: What a calculated answer is worth
+question: Can an answer be trusted when every step was rounded?
+answer: >-
+  Yes, if two questions are kept apart. How much does the problem itself enlarge a small change of its data? This is the condition number, and no method can remove it. And of which problem is the calculated answer the exact answer? A good method answers a problem that differs from the given one by hardly more than the rounding. Rotations give such a method, elimination with small pivots does not, and a method that corrects its own guess again and again forgets the errors it made on the way.
+belongs: >-
+  A reading belongs if it asks what can be promised about a solution or an eigenvalue that a machine has calculated in finitely many steps, each of them nearly exact. That elimination and orthogonal bases exist, and what they decide in exact calculation, is asked in *What does elimination decide?* and *What is the nearest point of a subspace?* Motions that are calculated in steps have an inquiry of their own.
+readings:
+  - id: how-errors-enlarged
+    question: Whose fault is a wrong answer?
+    role: spine
+    answer: >-
+      Often nobody's. If two lines are nearly parallel, a tiny shift of one of them moves their common point far away. The factor by which a relative error can grow is the condition number, the quotient of the largest and the smallest stretching. Its inverse is the relative distance to the nearest matrix without an inverse. What one can always see is the residual. It tells how near the problem is that was really solved, and only together with the condition number does it tell how near the answer is.
+    opening: >-
+      The equations $x+0.99y=1.99$ and $0.99x+y=1.99$ have the answer $(1,1)$. Change the right sides by half a percent, to $1.98$ and $2.00$. The answer is now $(0,2)$. Nothing was rounded and nobody made a mistake.
+    able:
+      - bound the relative error of a solution by the condition number and the relative error of the data
+      - calculate the residual of an answer and say what follows from it and what does not
+      - find the nearest matrix without an inverse
+      - turn a bound for the change of the data into a bound for the error of the answer
+    needs:
+      spectral/why-has-symmetric-matrix-orthonormal: The two directions in which the matrix of the opening stretches.
+      operators/which-linear-maps-continuous: The norm of a linear map.
+    helps:
+      elimination/how-many-solutions: Two lines in the plane that meet, coincide or are parallel.
+      nearest/which-solution-best-when-none: The best answer, found from equations whose condition number is the square.
+    atoms: [ana.approx.condition, lin.numeric.nearby, lin.numeric.residual, lin.numeric.distance]
+    shows:
+      proofs: [lin.numeric.nearby.proof, lin.numeric.residual.proof, lin.numeric.distance.proof]
+      examples: [lin.numeric.eg-two-lines]
+      refutes: [lin.numeric.false-residual, lin.numeric.false-determinant]
+    leads:
+      numerics/spoiled-by-the-method: The problem was easy, and the answer is wrong all the same.
+      svd/how-well-can-matrix-compressed: The distance to the matrices without inverse is the last case of the distance to the matrices of smaller rank.
+      contraction/how-many-theorems-one-contraction: That a matrix near an invertible one is invertible is also a theorem on contractions, and it holds in every complete normed space.
+    note: >-
+      The same matrix returns in all readings of the inquiry, so the reader should come to know it. It has the eigenvectors $(1,1)$ and $(1,-1)$ with the eigenvalues $1.99$ and $0.01$, so singular values need not be known: they are defined here as the axes of the image of the circle, with a link. The wrong turn is the belief that an answer which nearly satisfies the equations is nearly right. Kahan's equations break it. Say that the bound with the condition number is attained for some right sides and changes, and that others are harmless. Pictures: two strips instead of two lines, which meet in a long parallelogram, and the circle with its image, a thin ellipse. Problems: change the matrix to one with $0.999$, and compare a rescaled system.
+
+  - id: spoiled-by-the-method
+    question: Can a good problem be spoiled by the way it is solved?
+    role: spine
+    answer: >-
+      Yes. With three digits, elimination gives $x=0$ for a system whose answer is nearly $(1,1)$ and which enlarges errors by a factor less than three. A huge multiplier has wiped out one of the equations. Exact calculation cannot see this, since every order of the equations gives the same answer there. Each rounding can be read as a small change of an entry, and then one sees that the change is small compared with the calculated factors, which may be much larger than the matrix.
+    opening: >-
+      Solve $0.0001x+y=1$ and $x+y=2$ with three digits. Take the equations in this order, and you get $x=0$, $y=1$. Exchange them, and you get $x=1$, $y=1$. In exact arithmetic it is the same system.
+    able:
+      - calculate with a fixed number of digits and follow the relative error of each step
+      - read a rounded calculation as an exact one with changed data
+      - say why a small pivot is dangerous and what exchanging rows gives
+      - recognise a subtraction that loses digits, and write the formula in another way
+    needs:
+      numerics/how-errors-enlarged: Whether the problem or the method is to blame can only be asked when the first is known.
+      elimination/factorisation: Elimination as a factorisation into two triangular matrices.
+    atoms: [lin.numeric.rounding, lin.numeric.many-roundings, lin.numeric.triangular, lin.numeric.elimination]
+    shows:
+      terms: [lin.numeric.floating]
+      proofs: [lin.numeric.rounding.proof, lin.numeric.triangular.proof, lin.numeric.elimination.proof]
+      examples: [lin.numeric.eg-small-pivot]
+      refutes: [lin.numeric.false-pivoting]
+    leads:
+      numerics/where-digits-go: Which steps never make an error larger?
+      line-gaps/what-missing-between-fractions: The line seen by a machine has gaps everywhere, wider ones at larger numbers. There a square root of 2 is missing, and adding three numbers may depend on the order.
+    note: >-
+      Do the calculation with three digits slowly, once in each order. The definition of rounding comes after it. Show the proof for a triangular system with two rows, where all can be seen, and state the general case. The wrong turn is that choosing the largest pivot cures everything. The matrix with $-1$ below the diagonal lets the last column double in each step. Say that this is rare in practice, and that nobody has a theorem that explains fully how rare. The numbers of the experiment with $60$ rows come from the script in `library/evidence/replays`. Pictures: the numbers with few digits on a line, closer together near $0$, and the calculated factors beside the matrix.
+
+  - id: where-digits-go
+    question: Which steps never enlarge an error?
+    role: spine
+    answer: >-
+      Those that keep all lengths. An error made after a rotation can be turned back into the first matrix, and it has the same size there. So a system that is made triangular by rotations gives the exact answer to a system whose data differ by a few roundings for each step. This holds for every matrix, however difficult. If the answer is still wrong, the problem was to blame.
+    opening: >-
+      The matrix with the entries $1$ and $0.99$ is multiplied by its transpose, with three digits. All four entries of the product become $1.98$, and it has no inverse any more. A rotation with three digits leaves two different rows. What does a rotation do better?
+    able:
+      - make a matrix triangular by rotations of two rows at a time
+      - state what is promised for the calculated answer, and combine it with the condition number
+      - explain why the equations of least squares should not be formed
+      - distinguish an error of the answer from a change of the question
+    needs:
+      numerics/spoiled-by-the-method: Roundings are moved into the data.
+      nearest/what-gram-schmidt-s-procedure: Every matrix with independent columns has orthonormal columns times a triangular matrix.
+      spectral/what-orthogonal-map-look-like: Rotations keep lengths.
+    atoms: [lin.numeric.rotation, lin.numeric.qr-solve, ana.approx.condition, lin.numeric.nearby]
+    shows:
+      proofs: [lin.numeric.rotation.proof, lin.numeric.qr-solve.proof, ana.approx.condition.proof]
+      examples: [lin.numeric.eg-two-lines]
+    leads:
+      numerics/without-touching-matrix: Leave the matrix alone altogether.
+      numerics/how-can-eigenvalues-found-at: Repeat this factorisation.
+      compact-groups/average-over-all: The matrices that keep all lengths form a compact group, over which one can take a mean. The page uses only that each of them has the norm one, so this is a likeness and not the reason.
+    note: >-
+      The core is one sentence: exact rotations carry an error back to the beginning without changing its size. Prove it for two steps and let the reader do the general sum. In the statement the number of steps is $\frac{n(n-1)}2$ and each has the factor $1+\eta$. Do the example with three digits and show the answer $(1.29,0.714)$ instead of $(1,1)$, which is very wrong, and its residual, which is small. So this is a good method on a difficult problem. The bound of the reading before says nothing with three digits, because the change times the condition number is more than one. In double precision it promises about twelve digits. Pictures: a small disc of errors, turned by a rotation, and stretched by a shear.
+
+  - id: without-touching-matrix
+    question: Can a poor guess repair itself?
+    role: spine
+    answer: >-
+      Yes, if each round makes every possible error smaller. Solve the first equation for the first unknown, the second for the second, and begin again. If the diagonal outweighs the rest of its row, the largest error shrinks in each round. In general the repetition settles from every start exactly if all eigenvalues of its matrix are less than one in absolute value, though the error may grow at first. Rounding does no lasting harm, because a wrong step is only a new start.
+    opening: >-
+      Two people know one equation each. The first is told a guess for $y$ and corrects $x$. The second takes this $x$ and corrects $y$. Nobody ever sees the whole system, and still they come to its solution.
+    able:
+      - carry out the methods of Jacobi and of Gauss and Seidel and predict how fast they are
+      - prove convergence from the size of the diagonal, and decide it by eigenvalues
+      - give a repetition that converges and makes a vector a hundred times longer first
+      - say how near a repetition with rounding comes to the solution
+    needs:
+      contraction/why-has-contraction-fixed-point: A step that brings any two points closer leads to a fixed point.
+      invariant/when-there-basis-eigenvectors: Powers of a matrix in a basis of eigenvectors.
+    helps:
+      numerics/where-digits-go: The other way to protect the digits.
+    atoms: [lin.numeric.dominant, lin.numeric.iteration, lin.positive.powers-vanish, lin.numeric.self-correction]
+    shows:
+      proofs: [lin.numeric.dominant.proof, lin.numeric.iteration.proof, lin.numeric.self-correction.proof]
+      refutes: [lin.numeric.false-each-step]
+    leads:
+      numerics/how-large-system-solved-by: Each correction goes to the lowest point of a line.
+      chains/what-chain: If the unknowns are averages of their neighbours and the values on the boundary are given, the powers of the matrix hold the chances that a random walk is still inside.
+    note: >-
+      Use $x+0.99y=1.98$ and $0.99x+y=2.00$ again: the method converges, but very slowly, and the reader should see why. Begin with an easier pair of equations. The wrong turn is that small eigenvalues mean that every step helps. That the calculated points of Jacobi's and of the other method lie on two staircases between the lines is the picture. The number of rounds in the text comes from the script. For the bridge to random walks do one small row of points with given ends.
+
+  - id: how-large-system-solved-by
+    question: How does one walk downhill without zigzagging?
+    role: spine
+    answer: >-
+      By choosing each new direction so that it does not spoil what was gained in the old ones. If the matrix is symmetric with positive eigenvalues, the solution is the lowest point of a bowl. The method of Gauss and Seidel goes down along the axes, and steepest descent runs from one side of a valley to the other. Conjugate gradients find after $k$ steps the best point that can be written with $k$ products by the matrix. How good this is becomes a question about polynomials that are $1$ at $0$ and small at the eigenvalues.
+    opening: >-
+      A ball in a long narrow valley, and you may only step in the direction that is steepest where you stand. You cross the valley again and again. For the two nearly parallel lines and an unlucky start it takes hundreds of steps to come a thousand times nearer. Another choice of the second direction needs two steps to arrive.
+    able:
+      - turn a symmetric system into the search for a lowest point
+      - carry out two steps of conjugate gradients by hand
+      - estimate the number of steps from the condition number and its square root
+      - explain why few different eigenvalues mean few steps
+    needs:
+      spectral/why-has-symmetric-matrix-orthonormal: The axes of the bowl.
+      nearest/how-shadow-vector-computed: The best point in a subspace, for another inner product.
+      numerics/without-touching-matrix: The method of Gauss and Seidel.
+    atoms: [lin.numeric.gauss-seidel, ana.optimisation.conjugate, lin.numeric.few-eigenvalues, ana.optimisation.gradient]
+    shows:
+      proofs: [lin.numeric.gauss-seidel.proof, ana.optimisation.conjugate.proof, lin.numeric.few-eigenvalues.proof]
+      refutes: [lin.numeric.false-jacobi]
+    leaves:
+      ana.optimisation.lower-bound: That no method of this kind can do better is about all convex functions, and its worst function is not strongly convex. It is worth a tangent.
+    leads:
+      orthogonal-polys/where-should-one-sample-function: The polynomials of Chebyshev give the bound with the square root, because they are as small as possible on an interval.
+      numerics/how-can-eigenvalues-found-at: The same subspaces hold good approximations of eigenvectors.
+    note: >-
+      The best point in the subspace comes first, and the short formulas for the steps come after it, with the proof that the old directions need not be corrected. Then the error is a polynomial in the matrix, applied to the solution. The wrong turn is that $n$ steps make it an exact method. With rounding it needs more steps, and with luck far fewer than $n$. Problem: [[x.ana.optimisation.zigzag]]. Pictures: the level lines of a long bowl with the zigzag path and the path in two steps, and beside it two polynomials with the value $1$ at $0$.
+
+  - id: how-can-eigenvalues-found-at
+    question: How are all eigenvalues found at once?
+    role: spine
+    answer: >-
+      By repetition, since there is no formula for them. Multiplying a vector by the matrix again and again turns it towards the eigenvector with the largest eigenvalue. Solving a shifted system again and again turns it towards the eigenvector whose eigenvalue is next to the shift, and there a difficult matrix is a help. The factorisation into orthonormal columns and a triangle, repeated, does this for a line, a plane and all larger subspaces of a chain at the same time. For a symmetric matrix the eigenvalues found are hardly wrong, for others they may be.
+    opening: >-
+      Take the matrix that spoiled every answer, and solve $Av=(1,0)$. You get about $(50.25,-49.75)$. The error of this inquiry has pointed all the time to the eigenvector $(1,-1)$.
+    able:
+      - find the largest eigenvalue, or the one next to a guess, by repetition, and say how fast it goes
+      - explain the repeated factorisation as powers of the matrix acting on subspaces
+      - test a calculated pair of eigenvalue and eigenvector
+      - say for which matrices eigenvalues are safe, and give one where they are not
+    needs:
+      invariant/which-triangles-can-reached: A triangular matrix is a chain of subspaces that the operator keeps.
+      nearest/what-gram-schmidt-s-procedure: Orthonormal columns times a triangle.
+      numerics/how-errors-enlarged: The condition number, here of a basis of eigenvectors.
+      numerics/without-touching-matrix: Powers of a matrix tend to zero.
+    atoms: [ana.approx.power-iteration, lin.numeric.inverse-iteration, lin.further.qr, lin.numeric.bauer-fike]
+    shows:
+      proofs: [ana.approx.power-iteration.proof, lin.numeric.inverse-iteration.proof, lin.further.qr.proof, lin.numeric.bauer-fike.proof]
+      examples: [lin.numeric.eg-bad-matrix, lin.further.eg-qr-two-by-two]
+      refutes: [lin.numeric.false-eigenvalues]
+    leads:
+      radicals/what-radical-step-look-like: Every polynomial with leading coefficient one is the characteristic polynomial of some matrix. So by the theorem on radicals no finite rule with the four operations and roots gives the eigenvalues of all matrices with rational entries from five rows on.
+      positive-matrices/why-there-one-dominant-direction: If all entries are positive, there is always one largest eigenvalue, and the repetition finds it.
+      orthogonal-polys/how-orthogonality-make-recursion: The zeros of orthogonal polynomials are the eigenvalues of symmetric matrices, and this is how machines find them.
+    note: >-
+      The wrong turn is to look for the zeros of the characteristic polynomial. For the eigenvalues $1$ to $20$ the rounding of one coefficient moves some zeros a great deal; the rates are calculated in the script. The proof of the repeated factorisation shows only the step $A^k=\hat Q_k\hat R_k$ in full, and the rest for subspaces: the first $j$ columns of $\hat Q_k$ span what $A^k$ makes of the first $j$ axes. Without conditions on the start the order of the eigenvalues can be another one, as [[lin.further.qr]] says. Practice uses shifts and a first step that makes most entries zero, and the page says so in a note. Picture: a line and a plane in space, turning into place.

@@ -1,0 +1,50 @@
+id: x.fld.between.fixed-functions.solution
+kind: solution
+cluster: fld-between
+status: draft
+title: Guess a function and compare degrees
+gist: A guessed function generates the fixed field as soon as the variable satisfies an equation over it whose degree
+  is the order of the group.
+body: |-
+  *The answer*
+
+  (a) $x^2$, $x+\frac1x$ and $x^2+\frac1{x^2}$. (b) Only $0$. (c) For the two elements different from $0$ and $1$.
+
+  *The argument*
+
+  *Step 1.* The field that $\sigma$ fixes is $\mathbb Q(x^2)$, and the field that $\tau$ fixes is $\mathbb Q\left(x+\frac1x\right)$. Both groups have order $2$, so by [[fld.galois.artin]] $L$ has degree $2$ over each fixed field. The functions named are fixed. The variable $x$ is a root of $X^2-x^2$ and of $X^2-\left(x+\frac1x\right)X+1$. So $L$ has degree at most $2$ over the two fields named, and they are the fixed fields.
+
+  *Step 2.* The field that both fix is $\mathbb Q(u)$ with $u=x^2+\frac1{x^2}$. The two substitutions commute, and together they generate the group of the four substitutions $x\mapsto\pm x$, $x\mapsto\pm\frac1x$. All four fix $u$, and $x$ is a root of $X^4-uX^2+1$. So $L$ has degree at most $4$ over $\mathbb Q(u)$ and degree $4$ over the fixed field, and the two are equal. So $T(x)=x-x+\frac1x-\frac1x=0$ and $T(x^2)=2u$.
+
+  *Step 3.* In the field with four elements $T(\omega)=1$ for each $\omega\ne0,1$. The elements are $0,1,\omega,\omega^2$ with $1+\omega+\omega^2=0$, and the automorphism that is not the identity is $a\mapsto a^2$. So $\omega+\omega^2=1$, while $T(0)=0$ and $T(1)=1+1=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.between.fixed-functions
+requires:
+- atom: fld.galois.artin
+  capability: apply
+  reason: The degree over the fixed field is the order of the group.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The field that $\sigma$ fixes is $\mathbb Q(x^2)$, and the field that $\tau$ fixes is $\mathbb Q\left(x+\frac1x\right)$.
+  title: One substitution
+- id: s2
+  output: The field that both fix is $\mathbb Q(u)$ with $u=x^2+\frac1{x^2}$.
+  title: Both substitutions
+- id: s3
+  output: In the field with four elements $T(\omega)=1$ for each $\omega\ne0,1$.
+  title: Four elements
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/FixedFunctions.lean
+  declaration: Arche.Lessons.Next.N3Between.FixedFunctions.fixed_functions
+  scope: 'All three answers: both substitutions exist and are unique, the three fixed fields, the group of order
+    4 with the orbit sums 0 of x and 2u of x^2, and the orbit sums of all elements of every field with four elements.
+    The proof compares degrees through the certified theorem of Artin and the polynomials of the text, and finds
+    the two automorphisms of the field with four elements.'

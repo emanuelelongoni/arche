@@ -1,0 +1,207 @@
+title: The group of an equation
+question: How does one find the group of an equation without its roots?
+answer: >-
+  One asks it questions. Take an equation without multiple roots. An expression in the roots is a question: its value lies in the field of the coefficients exactly if no symmetry changes this value. Permute the roots in the expression in all ways, and one gets several values. They are the roots of a polynomial that one can find from the coefficients, and its factors tell how the group moves them. An expression that the group keeps bounds it from above. If the equation begins with $x^n$ and has whole coefficients, the prime numbers bound the group from below, and cheaply, since each prime that leaves the roots different shows the cycles of a symmetry. Where the two bounds meet, the group is known.
+belongs: >-
+  A reading belongs if it finds out something about the group of a given equation, or about expressions in its roots, from the coefficients. Which groups allow a solution with radicals, which groups occur, and how often a prime shows each symmetry are inquiries of their own.
+readings:
+  - id: which-expressions-survive-when-roots
+    question: What can one know about the roots of an equation without finding them?
+    role: spine
+    answer: >-
+      The value of every polynomial expression that no permutation of the roots changes. If the equation begins with $x^n$, the value is a polynomial in the coefficients, and no division is needed. So if the equation and the expression have whole coefficients, the value is a whole number, whatever the roots are.
+    opening: >-
+      The equation $x^3=x+1$ has one real root and two complex ones, and the real one, $1.3247\ldots$, is no fraction. Add the squares of the three roots, and you get $2$. The cubes give $3$. The fourth powers give $2$ again, the fifth powers $5$, the sixth $5$, the seventh $7$. The eleventh powers give $22$ and the thirteenth $39$. Every sum is a whole number, and for the primes $2,3,5,7,11,13$ the prime divides it. The equation itself explains why the sums are whole. But why do the primes divide them?
+    able:
+      - write a symmetric polynomial in the elementary symmetric ones
+      - find the sums of powers of the roots from the coefficients
+      - find an equation for values that the permutations of the roots carry into each other
+    needs:
+      adjoin/what-all-roots-cost: Every polynomial with leading coefficient $1$ over a commutative ring is a product of factors $x-\alpha_i$ over a larger one.
+      first-rings/wrong-formula: Why $p$ divides the coefficients of the mixed terms in a $p$th power of a sum of two terms. The proof here does it for $n$ terms.
+    atoms: [fld.equation.symmetric, fld.symm.cancel-one-term, fld.equation.values, fld.equation.prime-powers]
+    shows:
+      terms: [fld.symm.elementary]
+      proofs: [fld.equation.symmetric.proof, fld.equation.values.proof, fld.equation.prime-powers.proof]
+    leaves:
+      fld.symm.largest-marked-term: The elementary symmetric polynomials satisfy no relation. It is used for the uniqueness, and a sentence gives the reason.
+      fld.symm.leading-exponent: The leading term of a product of elementary symmetric polynomials. A line of the step.
+      fld.symm.symmetric-leading-is-decreasing: The entries of the leading exponent of a symmetric polynomial never increase from left to right. A line, seen in the picture.
+      fld.transcendental.symmetric: The same for fractions over a field, with degrees and without a calculation. It does not show that no division is needed.
+    leads:
+      group-of-equation/what-cubic-show: Expressions that every permutation keeps have known values. What does it mean if another expression has a known value too?
+      invariants/which-polynomials-survive-every-permutation: The even permutations keep more, for example the product $\Delta$ of all differences. Over a field in which $2\ne0$, every polynomial that they keep is $a+b\Delta$ with symmetric $a$ and $b$.
+      invariant/which-triangles-can-reached: The trace of a matrix is the sum of its eigenvalues. So the trace of $A^p$ and the trace of $A$ leave the same remainder modulo $p$ for each square matrix $A$ with whole entries. This is the statement on powers for the characteristic polynomial.
+    note: >-
+      The reader finds the rule for the sums alone: multiply the equation by $x^n$ and add. Let this stand, for it shows that they are whole. It says nothing about the primes. For these expand $(a+b+c)^p$. The mixed terms are $p$ times something, and one must know that this something is a whole number. Here the theorem is needed.
+      Do the step of the proof first by hand, for $t_1^2+t_2^2+t_3^2$ and for $t_1^3+t_2^3+t_3^3$. Then ask why it ends. The picture shows the exponents of a leading term as a staircase of columns, the highest one on the left. The rows of the staircase tell which $s_k$ to multiply, and later staircases are never higher than the first.
+      The proof that teaches most is the one on the powers. A sentence about unknown complex numbers becomes one about coefficients that $p$ divides.
+      The wrong turn is to turn the opening round: if $n>1$ divides the sum of the $n$th powers, then $n$ is prime. One can try this for a long time without meeting an exception, but $271441=521^2$ is one. The proof goes in one direction only. Close with x.fld.equation.power-sums, where part (c) carries the result to matrices.
+
+  - id: what-cubic-show
+    question: If you know one root of a cubic equation, do you know the others?
+    role: spine
+    answer: >-
+      Let the cubic be irreducible with three different roots, over a field whose characteristic is not $2$. Then the other two roots are polynomials in the first one with coefficients in the field exactly if the discriminant is a square in the field. In this case the group consists of the identity and the two cycles of length three. Otherwise it consists of all six permutations.
+    opening: >-
+      The equations $x^3-7x+7=0$ and $x^3-7x+5=0$ differ in one number. Both have three real roots, and none of the six is a fraction. For the first one there is a formula: if $a$ is a root, then the other two are $3a^2+4a-14$ and $-3a^2-5a+14$. Try it with $a=1.35690$. For the second equation there is no formula of this kind with fractions as coefficients. Which number, made from the coefficients, can tell the two apart?
+    able:
+      - find the group of a cubic without its roots
+      - write two roots of a cubic $x^3+px+q$ as polynomials in the third, or show that this is impossible
+      - find the smallest extension over which each root gives the others
+    needs:
+      group-of-equation/which-expressions-survive-when-roots: Symmetric expressions in the roots have known values.
+      symmetric-extension/what-may-roots-do: The group of a polynomial, and that it carries each root of an irreducible polynomial to every other one.
+      symmetric-extension/when-many-enough: What every symmetry fixes lies in the small field.
+      cycles/what-sign: The sign of a permutation.
+    atoms: [fld.inverse-galois.discriminant, fld.galois.cubic, fld.equation.other-roots, ring.roots.discriminant]
+    shows:
+      proofs: [fld.inverse-galois.discriminant.proof, fld.equation.other-roots.proof]
+      examples: [fld.galois.eg-cubics]
+      refutes: [fld.inverse-galois.false-discriminant]
+    leaves:
+      fld.cube.action: How the group of $x^3-2$ acts on the labels of the roots. The example of an earlier inquiry, and this page asks about all cubics.
+      fld.cube.all: The group of $x^3-2$ consists of all six permutations. A line with the discriminant $-108$.
+      fld.cube.faithful: Only the identity fixes the three roots. Known for all polynomials.
+      fld.cube.home: The field of one real cube root of $2$ has no symmetry except the identity. Known.
+      fld.cube.least: The field of all three roots is the smallest normal one that contains the real root. Known.
+      fld.cube.middle: The subgroup of order three of the group of $x^3-2$, and the field that it fixes. This is the field that the square root of the discriminant generates.
+      fld.cube.series: The chain of subgroups that belongs to this example. It is wanted for radicals.
+      fld.cube.swap: One symmetry of this example exchanges two given roots and fixes the third. It is there because all six permutations are.
+      fld.cube.translations: What the subgroup of order three does to the labels. A line.
+      fld.cube.degrees: The degrees $3$ and $2$ of two fields in this example. Known.
+      fld.cube.recover: The field of the three roots, generated by one root and a cube root of $1$. Known.
+      fld.cube.roots: The three roots of $x^3-2$ are different. Known.
+    leads:
+      group-of-equation/what-one-expression-asks: The product of the differences has two values, and one asks whether it is known. What can one ask with an expression that has more values?
+      radicals/why-must-cubic-equations-with: If an irreducible cubic with rational coefficients has three real roots, one cannot write them with real radicals.
+    note: >-
+      A reader will divide by $x-a$ and solve the quadratic equation that is left. Under the square root stands $28-3a^2$, and the question is whether this is the square of an expression in $a$. This leads to the page. Say what the discriminant is as soon as $\delta$ appears.
+      The first wrong turn is that the formula exists because all three roots are real. The second equation has three real roots as well. The theorem on the discriminant holds over every field of characteristic not $2$: $D\ne0$ is a square there exactly if all symmetries are even. Over the real numbers this means that all three roots are real, since conjugation would exchange two others. Over $\mathbb Q$ it asks whether $49$ and $697$ are squares.
+      The proof that teaches most is that of the discriminant. A permutation of the roots changes at most the sign of $\delta=(a-b)(a-c)(b-c)$. So $\delta^2$ is known, and the question whether $\delta$ is known is put to all symmetries at once. Then find the formula of the opening: the sum of the other two roots is $-a$, and their difference is $\pm\frac7{3a^2-7}$, which is a polynomial in $a$.
+      The picture shows three points on a line with arrows round from $a$ to $b$ to $c$ to $a$, and beside it the second equation, where the field of one root contains no other. At the end refute the sentence that a square discriminant gives the group of all even permutations in every degree. Four roots need another question. Close with x.fld.equation.one-root.
+
+  - id: what-one-expression-asks
+    question: What does an expression in the roots tell about the group?
+    role: spine
+    answer: >-
+      Permuting the roots turns one expression into several, and one can find a polynomial whose roots are their values, with coefficients in the field $K$ of the coefficients of the equation. Let the equation have no multiple roots. If the values are different, the irreducible factors of this polynomial show how the group moves the expressions, and it has a root in $K$ exactly if the group keeps one of them. For every group of permutations there is an expression to ask, one that this group keeps and no other permutation does.
+    opening: >-
+      The four roots of $x^4+8x+12$ are complex. Divide them into two pairs, multiply the two numbers of each pair, and add the two products. There are three ways to do this. The three results are real: $7.518$, $-1.389$ and $-6.128$, which is $8\cos20°$, $8\cos100°$ and $8\cos140°$. There is no angle in the equation. Where does it come from, and what do these three numbers say about the four roots?
+    able:
+      - find an expression that a given group of permutations keeps and no other permutation does
+      - decide with such an expression whether the group of a cubic has three elements
+      - say why the value of an expression can lie in the small field although a symmetry changes the expression
+    needs:
+      group-of-equation/which-expressions-survive-when-roots: Values that the permutations of the roots carry into each other are the roots of a polynomial with known coefficients.
+      group-of-equation/what-cubic-show: The product of the differences as the first example. Its two values differ in the sign.
+      symmetric-extension/when-many-enough: What every symmetry fixes lies in the small field.
+      alternating/how-small-can-index-subgroup: The number of expressions that arise by permuting the letters is an index, and every group of permutations is the group that keeps some expression.
+    atoms: [fld.equation.resolvent]
+    shows:
+      proofs: [fld.equation.resolvent.proof]
+      examples: [fld.equation.eg-three-pairings]
+      refutes: [fld.equation.false-rational-value]
+    leads:
+      group-of-equation/what-cubic-knows-quartic: The three pairings of four roots. How far do they determine the group?
+      group-of-equation/one-number-for-all-roots: What does an expression tell that every permutation except the identity changes?
+      coset-actions/every-transitive-action: The expressions that arise from one correspond to the cosets of the subgroup that keeps it.
+    note: >-
+      Ask first how one can make three things out of four. Join four points in pairs, and there are three ways to do it. Then the opening is no trick: products in the pairs, and their sum. The angle is found with $y=8\cos\theta$ and the formula for $\cos3\theta$. The reader may think that this is the end. It is not, for the three values satisfy a cubic with rational coefficients, and which permutations of the four roots keep each of them is a question about the group.
+      The case of the cubic is the same question: there the two values are $\delta$ and $-\delta$, and to be a square means that $y^2-D$ has a root in the field.
+      The wrong turn is that a value in $K$ shows that the group keeps the expression. For $x^4-2$ the sum of two opposite roots is $0$, and the quarter turn takes these two roots to the others. It goes wrong because two different expressions have the same value.
+      The proof that teaches most is the short one of the general statement: a symmetry moves the value as it moves the expression. Close with x.fld.equation.two-values.
+
+  - id: what-cubic-knows-quartic
+    question: What does a cubic know about an equation of degree four?
+    role: spine
+    answer: >-
+      Nearly the whole group. Let the equation of degree four be irreducible with four different roots. The group permutes the three ways to divide the roots into pairs, and the cubic of the three values shows how. If the image has six or three elements, the group consists of all $24$ or of the $12$ even permutations. If the image has one element, the group has four. If it has two, there remain two possibilities, and one more factorisation decides.
+    opening: >-
+      The equations $x^4+8x+12=0$ and $x^4+8x-12=0$ differ in one sign. The first one has $12$ symmetries and the second one $24$. Nobody has to find a root to see this. Neither polynomial factors over $\mathbb Q$, and if one knows this, it is enough to look at $y^3-48y-64$ and $y^3+48y-64$. What do these two cubics know?
+    able:
+      - find the group of an irreducible quartic over the rational numbers from a cubic, and from one more factorisation if the cubic has exactly one rational root
+      - find the group of $x^4+bx^2+d$ with two tests for squares
+    needs:
+      group-of-equation/what-one-expression-asks: The values of the three pairings are the roots of a cubic, and its factors show how the group moves the pairings.
+      group-of-equation/what-cubic-show: The group of a cubic.
+      galois/why-nothing-lost-either-direction: The degree of a field in between is the index of its subgroup.
+    atoms: [fld.inverse-galois.resolvent]
+    shows:
+      proofs: [fld.inverse-galois.resolvent.proof]
+      examples: [fld.inverse-galois.eg-quartics]
+    leads:
+      group-of-equation/how-can-group-found-without: For degree five the polynomials of the values soon have a high degree. Is there a cheaper way to show that the group is not smaller?
+      constructible/is-power-two-enough: A real root of an irreducible quartic over $\mathbb Q$ can be drawn exactly if the cubic of the three pairings has a rational root.
+      homs/kernels: The map from the $24$ permutations of four points to the $6$ permutations of the three pairings has four elements in its kernel.
+    note: >-
+      The picture is the map from the $24$ permutations of four points to the $6$ permutations of three. Give the pairings three colours. The four permutations that keep every pairing go to the identity. Everything about quartics is read in this picture.
+      For the pairings two values are never equal, since the difference of two of them is a product of two differences of roots. So the wrong turn of the page before cannot happen here.
+      The wrong turn of this page is to expect that the cubic decides alone. $x^4-5x^2+5$ and $x^4-2$ both have a cubic with exactly one rational root. The first group is cyclic with four elements, and the second one consists of the eight symmetries of a square.
+      In the proof the atom uses a theorem of Sylow for the case with two elements. The page can do without it. The image keeps one pairing, and the permutations that keep a given pairing are the eight symmetries of the square with these two pairs as its diagonals. Show three of the five examples. Close with x.fld.equation.biquadratic.
+
+  - id: how-can-group-found-without
+    question: What does an equation modulo $2$ know about its complex roots?
+    role: spine
+    answer: >-
+      One element of the group, up to conjugation. Let the equation have whole coefficients and begin with $x^n$, and let it have no multiple root modulo the prime $p$. Then some symmetry permutes the complex roots exactly as the $p$th power permutes the roots modulo $p$. So the degrees of the factors modulo $p$ are the lengths of its cycles. A few primes are often enough to show that the group consists of all permutations. For a smaller group one needs a bound from above as well.
+    opening: >-
+      The equation $x^5-x-1=0$ has one real root and four complex ones. Now calculate with $0$ and $1$ only, where $1+1=0$. Then $x^5-x-1=(x^2+x+1)(x^3+x^2+1)$. Calculate with the remainders modulo $3$, and it does not factor at all. This is enough to know that each of the $120$ permutations of the five complex roots is a symmetry. How can remainders say anything about complex numbers?
+    able:
+      - show for an integer polynomial that its group contains a permutation with given cycles
+      - prove for an equation of small degree that its group consists of all permutations
+      - say which degrees of factors are impossible for a given equation modulo a prime that leaves the roots different
+    needs:
+      group-of-equation/which-expressions-survive-when-roots: A symmetric expression with whole coefficients has a whole number as its value if the equation has whole coefficients and begins with $x^n$.
+      group-of-equation/what-cubic-show: The discriminant as a bound from above. It is wanted for the last example.
+      group-of-equation/what-cubic-knows-quartic: The groups of $x^4+1$ and of $x^4+8x+12$.
+      finite-fields/what-orbits-frobenius-count: The orbits of the $p$th power on a finite field are the sets of roots of irreducible polynomials.
+      symmetric-extension/when-many-enough: What every symmetry fixes is rational.
+      cycles/what-generates-symmetric-group: For a prime number $p$ of points, a cycle of length $p$ and an exchange of two points generate all permutations.
+      adjoin/what-all-roots-cost: From a ring to a field by a largest set of equations that does not lead to $1=0$.
+    helps:
+      polynomials/what-reduction-modulo-prime-prove: An irreducible polynomial can factor modulo every prime. Here one sees why.
+      finite-fields/why-there-one-field-for: Taking the $p$th power respects sums in characteristic $p$.
+    atoms: [fld.equation.places-modulo-p, fld.equation.prime-shows-element, fld.equation.everywhere-reducible]
+    shows:
+      proofs: [fld.equation.places-modulo-p.proof, fld.equation.prime-shows-element.proof]
+      examples: [fld.equation.eg-all-permutations, fld.equation.eg-between-two-bounds]
+    leads:
+      frobenius/what-galois-group-know-modulo-p: The same element belongs to a prime ideal in the numbers of the field. What else does it know?
+      frobenius/how-often-each-symmetry: Does every symmetry appear for some prime, and how often?
+      radicals/why-fifth-degree-fail: The group of $x^5-x-1$ consists of all $120$ permutations. What does this mean for a formula?
+      radicals/what-roots-do-round-loop: There is another way to make the roots change places. One lets the coefficients go round a loop.
+    note: >-
+      The wrong turn is to reduce the roots modulo $2$. The number $1.1673\ldots$ has no remainder. The repair is the page. One does not reduce numbers. One maps the ring that the roots generate into a field of characteristic $p$. Do it first for $x^2+1$ and the ring of the numbers $a+bi$ with whole $a$ and $b$. Modulo $5$ the number $i$ can go to $2$ or to $3$. These are two maps, neither is preferred, and they differ by conjugation. Modulo $3$ the cube exchanges the two roots. Modulo $2$ both roots go to $1$, and one can no longer tell which is which. So this prime is excluded.
+      Any two of the maps differ by exactly one symmetry, and this is the proof that teaches most. The natural attempt takes one element $a$ and the product of all $T-\sigma(a)$. It gives a $\sigma$ for each $a$, but perhaps another one for the next $a$. The letters $u_i$ take care of all roots at once. After this the theorem is one line: follow a map by the $p$th power, and it is another map. For the target one needs no large field. The ring of the roots modulo a largest proper ideal that contains $p$ is a finite field. This gives the first map at once, and the other steps use only that the target is a field of characteristic $p$ into which there is a map. The proof needs that a rational number of the ring is a whole number. Each number of the ring is the value of a polynomial at the roots. By the first page it is a root of a polynomial with whole coefficients that begins with a power of $T$. So if it is rational, it is whole.
+      The picture shows two discs. On the left lie the five complex roots, on the right the five roots in characteristic $2$, and five threads join them. On the right arrows lead from each root to its square, round two roots and round three. Pull the arrows back along the threads. Other threads give a conjugate. So from two primes one knows the cycles of two symmetries, and not how they lie to each other. That is why the opening is so lucky: any cycle of length $5$ and any exchange generate all permutations.
+      A second wrong turn is to stop when new primes show nothing new. Primes give elements, so they show that the group is at least so large. For $x^5+20x+16$ the discriminant $32000^2$ gives the bound from above, and the primes $3$ and $7$ the one from below. Give the reader the discriminant. The atom ends with a theorem on primitive groups. On the page one can do without it: if five points lie on a circle in the order of a cycle of length $5$, three of them always follow each other in steps of one or in steps of two. So one may number the points so that the other cycle moves $0,1,2$, and turning it gives cycles on $1,2,3$ and on $2,3,4$. These generate the even permutations.
+      The theorem on polynomials that factor modulo every prime is a pause and not a proof: what would an irreducible one of degree $n$ show? That every symmetry appears for infinitely many primes is a theorem of Chebotarev and only reported. Close with x.fld.equation.patterns.
+
+  - id: one-number-for-all-roots
+    question: What is the group of an equation, if one has neither fields nor maps between them?
+    role: tangent
+    answer: >-
+      A table. Let the field of the coefficients be infinite and the $n$ roots different. Choose an expression $c_1x_1+\cdots+c_nx_n$ that takes $n!$ different values when the roots are permuted in all ways. Its value $V$ gives every root as a polynomial in $V$. Now put into these polynomials all roots of the irreducible equation for $V$, one after the other. The same roots appear each time in another order, and these orders are the group.
+    opening: >-
+      Take any complex number $V$ with $V^6=-108$. Then $\frac{V^4}{18}$, $\frac12\bigl(V-\frac{V^4}{18}\bigr)$ and $\frac12\bigl(-V-\frac{V^4}{18}\bigr)$ are the three cube roots of $2$. Check the first one: $V^{12}=11664$, and $18^3=5832$. There are six numbers $V$ to choose from. Put in one after the other. The same three cube roots appear each time, and never twice in the same order. For the roots of $x^3-7x+7$ there are three such polynomials as well, and only three numbers may be put in. What do such lists of orders mean?
+    able:
+      - write down the table of the group of a cubic
+      - choose an expression that generates the field of all roots
+      - say why the size of the group can be found by factoring one polynomial
+    needs:
+      group-of-equation/what-one-expression-asks: The polynomial of the values of an expression, and its factors.
+      group-of-equation/what-cubic-show: The group of a cubic, and one root as a polynomial in another.
+      galois/why-nothing-lost-either-direction: A number that only the identity fixes generates the whole field.
+    helps:
+      separable/when-one-element-enough-generate: In a finite separable extension a generator is an element that the embeddings into a large field send to different places.
+    atoms: [fld.equation.galois-table]
+    shows:
+      proofs: [fld.equation.galois-table.proof]
+      examples: [fld.equation.eg-six-orders]
+    leads:
+      coset-actions/every-transitive-action: No symmetry except the identity keeps $V$. So the roots of the irreducible equation for $V$ correspond to the elements of the group.
+    note: >-
+      Say at once that the description uses no fields and no maps, and that the proof does, because it compares the table with the group that the reader knows. Say too that this is close to the way in which the group first appeared, in the writings of Galois. The number $V$ is the difference of two roots, so to choose $V$ is to choose two roots in order. This explains the six rows. The sum $0$ of the roots gives the second and the third root from the first one and $V$. The first one comes from the product $2$: with $A_2A_3=\frac2{A_1}=A_1^2$ one gets $V^2=-3A_1^2$, so $V^4=9A_1^4=18A_1$. The picture is the table of six rows with three cells each, coloured by the root. Below it stands the table over $\mathbb Q(\sqrt{-3})$, where $y^6+108$ falls into two factors and three rows remain.
+      The first wrong turn is to take any expression. For $x^3-2$ the sum of two roots is the third one with the opposite sign, and only one root is a polynomial in it. The second is to put in all roots of a polynomial for $V$ that is not irreducible. Over $\mathbb Q(\sqrt{-3})$ the six orders still appear, but three of them are not symmetries.
+      The proof that teaches most is that of part (c), two lines long: a symmetry can be applied to the polynomial that gives a root. For degree five the polynomial of all values has degree $120$, and then the primes of the page before are a better tool. Close with x.fld.equation.table, where the polynomial of degree six for $x^3-7x+7$ falls into two cubics.

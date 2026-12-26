@@ -7,7 +7,7 @@ const step = (id: string, from: number[], more: Partial<Further> = {}): Further 
 const reading = (id: string, needs: number[]) => ({ id, slug: id, title: id, href: "", inquiry: "q", written: true, needs, tree: 0, minutes: 20, opens: 0, questions: [] });
 const d = (...steps: Further[]) => ({ subjects: [{ id: "groups", title: "Groups" }], readings: [reading("a", []), reading("b", [0]), reading("c", [])], owner: {}, devs: {}, inquiries: [], background: [], further: steps }) as unknown as NextData;
 const has = (...held: number[]) => ({ held }) as unknown as Belief;
-const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: 0.5, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
+const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: 0.5, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {}, ...more });
 const now = Date.UTC(2026, 11, 24, 12);
 const chosen = (data: NextData, b: Belief, s: Said, at = now) => further(data, b, [], s, at, "deepen")?.id ?? null;
 

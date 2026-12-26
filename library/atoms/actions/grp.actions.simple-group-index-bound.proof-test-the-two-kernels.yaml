@@ -9,6 +9,17 @@ body: The kernel of the coset action is normal in G and contained in the proper 
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
+techniques:
+- atom: tech.act-on-cosets
+  citation: The simple group $G$ acts on the $n$ cosets of a proper subgroup $H$. The kernel is normal and lies
+    in $H$, so it is trivial and $G$ sits inside $S_n$.
+  distance: 1
+  span: whole
+- atom: tech.list-the-possible-kernels
+  citation: A simple group has only two possible kernels. The kernel of the coset action is not $G$, so it is trivial,
+    and the kernel of the sign map is not trivial when $|G|>2$, so it is $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.n-factorial
   reason: The core is the kernel of the coset action and lies in the proper subgroup.

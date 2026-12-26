@@ -1,0 +1,27 @@
+id: x.cat.looks.sequences
+kind: problem
+cluster: cat-looks
+status: draft
+title: One place for all metric spaces
+gist: Find out whether looking from one convergent sequence with its limit is enough to recognise a homeomorphism
+  onto a metric space.
+body: |-
+  Let $N$ be the space of the numbers $1,\frac12,\frac13,\dots$ and $0$, as a part of the line. Let $Y$ be a metric space, $X$ any topological space and $f:X\to Y$ a continuous bijection. Suppose that for every continuous map $g:N\to Y$ the map $f^{-1}\circ g:N\to X$ is continuous.
+
+  (a) Prove that $f$ is a homeomorphism.
+
+  (b) Why does this not contradict part (a) of [[cat.looks.spaces]]?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.spaces
+  capability: compare
+  reason: No set of spaces is enough for all topological spaces.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Continuity is checked with open sets.
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,36 @@
+id: x.prob.averages.after-ten-heads
+kind: problem
+cluster: prob-averages
+status: draft
+title: After ten heads
+gist: A fair coin has shown heads ten times. What happens to the lead and to the share?
+body: |-
+  A fair coin has shown heads in its first $k\ge1$ tosses. It is tossed $n\ge1$ more times, independently. Let $L_n$ be the number of heads minus the number of tails among all $k+n$ tosses, and let $H_n$ be the number of heads among them.
+
+  (a) Calculate $E(L_n)$. Show that $L_n<k$ and $L_n>k$ have the same chance.
+
+  (b) Show that for every $K\ge0$ the chance of $|L_n|\le K$ tends to $0$ for $n\to\infty$.
+
+  (c) Show that for every $\varepsilon>0$ the chance of $\bigl|\frac{H_n}{k+n}-\frac12\bigr|\ge\varepsilon$ tends to $0$ for $n\to\infty$.
+
+  (d) For $k=10$ and $n=1000$, what is the average share of heads among all tosses? How many of the ten heads have been made up for by later tails on average?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.averages.lead
+  capability: apply
+  reason: The later tosses are again a fair game with the same bounds.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: A small second moment leaves little weight far from zero.
+exercises:
+- atom: prob.averages.lead
+  capability: apply
+- atom: prob.averages.false-paid-back
+  capability: explain
+cue: hinted
+difficulty:
+- idea
+- length

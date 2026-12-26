@@ -1,0 +1,54 @@
+id: logic.truth.false-names-suffice.witness
+kind: witness
+cluster: logic-truth
+status: draft
+title: A nameless somebody, and a silence
+gist: One list says that somebody exists and gives no name, and the other says either or and does not say which.
+body: |-
+  *The examples*
+
+  *Step 1.* The claim fails for the language with one constant $c$ and one relation symbol $P$ with one place, and for $T=\{\neg P(c),\ \exists x\,P(x)\}$. The set has a model with two elements, one of them $c$ and the other one with $P$. So it is consistent, and $P(c)$ is not derivable, by [[logic.sentences.soundness]]. The only term without variables is $c$. So in the structure of the claim nobody has $P$, and $\exists x\,P(x)$ is false.
+
+  *Step 2.* The claim fails also for two constants $a,b$ and $T=\{P(a)\lor P(b)\}$. There is a model in which only $a$ has $P$, and one in which only $b$ has $P$. So neither $P(a)$ nor $P(b)$ is derivable, and in the structure of the claim $P(a)\lor P(b)$ is false.
+
+  *Where the argument stops*
+
+  *Step 3.* A list of sentences can promise somebody without a name, and it can promise one of two things without saying which. Equations do neither, and for them such a world of names exists.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.truth.false-names-suffice
+requires:
+- atom: logic.truth.consistent
+  capability: read
+  reason: Derivable sentences and models.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: A model shows that something cannot be derived.
+parts:
+- id: the-examples
+  title: The examples
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for the language with one constant $c$ and one relation symbol $P$ with one place, and
+    for $T=\{\neg P(c),\ \exists x\,P(x)\}$.
+  title: Somebody without a name
+- id: s2
+  output: The claim fails also for two constants $a,b$ and $T=\{P(a)\lor P(b)\}$.
+  title: One of two, but which?
+- id: s3
+  output: A list of sentences can promise somebody without a name, and it can promise one of two things without
+    saying which.
+  title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/Nameless.lean
+  declaration: Arche.Lessons.Next.N8Truth.Nameless.names_do_not_suffice
+  scope: 'Steps 1 and 2 in full, for the calculus of logic.sentences.rules: both sets of sentences are consistent
+    and the named sentences are not derivable, by the two-element models of the prose and soundness; c is the only
+    closed term; and the named sentence of T is false in the structure of names, which is defined as in the claim
+    (closed terms modulo T ⊢ s = t, relations if derivable), so the claim is false. Of Step 3, which is an explanation,
+    the last clause is formalised, that for equations such a world of names exists: for a set of sentences ∀x₁…∀x_m
+    s = t in a language with a constant the structure of names is a model.'

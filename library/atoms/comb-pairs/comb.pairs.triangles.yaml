@@ -1,0 +1,23 @@
+id: comb.pairs.triangles
+kind: statement
+cluster: comb-pairs
+status: draft
+title: Every closed surface of triangles falls into pairs
+gist: If each side of a finite collection of triangles belongs to exactly two of them, the triangles can be put
+  together in pairs with a common side.
+body: |-
+  A *triangle* is a set of three points, and its *sides* are the three pairs of its points. Let $T$ be a finite set of triangles such that every side of a triangle in $T$ is a side of exactly two triangles in $T$. Then $T$ can be divided into pairs such that the two triangles in each pair have a common side.
+
+  For example the $20$ triangles of an icosahedron can be put together to $10$ pairs.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: compare
+  reason: The triangles become the vertices of a graph.
+relations:
+- relation: illuminates
+  target: comb.matchings.petersen
+  reason: A case in which one sees why there are no bridges.

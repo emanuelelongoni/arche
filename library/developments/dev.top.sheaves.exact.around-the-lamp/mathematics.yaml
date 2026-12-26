@@ -1,0 +1,98 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The mistake that moves"'
+  claim: Let the sectors U_0, U_1, U_2 of the plane without 0 consist of the points r e^{i t} with r > 0 and t (in degrees) in (-75,75), (45,195), (165,315).
+    They cover the plane without 0, any two of them meet in a sector of 30 degrees, and no point lies in all three. On each U_k there is a continuous function
+    g_k that gives each point an angle in the interval of U_k. Any two continuous angle functions on U_k differ by a constant whole number of turns. For
+    any continuous angle functions on the three sectors the differences c_01, c_12, c_02 (g_j - g_i on the overlap, in turns) are constant whole numbers
+    with c_01 + c_12 - c_02 = -1, and for the g_k above they are 0, 0, 1. So there is no continuous angle function on the plane without 0.
+  lean:
+    path: lean/Arche/Developments/AroundTheLamp/Claim1.lean
+    declaration: Arche.Developments.AroundTheLamp.Claim1.certificate
+    scope: 'The whole claim, for all points of the plane without 0. Also proved: an angle function stays one if a whole number of turns is added to it,
+      so these are all the possible changes. The square with the lamp is taken as the plane without 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What the friends have in common": numbers, directions and whole turns'
+  claim: 'Let X be a topological space. A continuous function g : X -> R has the direction 0 everywhere in R/360Z exactly if g = 360 n with a locally constant
+    function n : X -> Z. Every continuous h : X -> R/360Z is near each point the class of a continuous real function. n -> 360 n is one-to-one. (This says
+    that the sequence of the three sheaves is exact.)'
+  lean:
+    path: lean/Arche/Developments/AroundTheLamp/Claim2.lean
+    declaration: Arche.Developments.AroundTheLamp.Claim2.certificate
+    scope: 'The whole claim, for every topological space X. Also proved: whole turns, numbers and directions are sheaves on X, and the sequence of the three,
+      with the maps n to 360n and number to direction, is exact on the germs at every point.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The rule for the differences", the note "Two equal indices"'
+  claim: If f_ij are elements of an abelian group with f_ij + f_jk = f_ik for all i, j, k, then f_ii = 0 and f_ji = -f_ij. For any s_i the family s_j -
+    s_i satisfies the rule.
+  lean:
+    path: lean/Arche/Developments/AroundTheLamp/Claim3.lean
+    declaration: Arche.Developments.AroundTheLamp.Claim3.certificate
+    scope: The whole claim, for every abelian group and every set of indices.
+    status: certified
+    axioms:
+    - propext
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The lamp once more"'
+  claim: For the cover by the three sectors and the sheaf of locally constant functions to Z the map c -> c_01 + c_12 - c_02 induces an isomorphism of the
+    first cohomology group of the cover onto Z. (Sections over the sectors and over their pairwise intersections are constant, every triple of integers
+    is a cocycle, and a triple is a correction exactly if c_01 + c_12 = c_02.) For the function h(z) = direction of z the class goes to -1, and for h(z)
+    = direction of z^2 it goes to -2.
+  lean:
+    path: lean/Arche/Developments/AroundTheLamp/Claim4.lean
+    declaration: Arche.Developments.AroundTheLamp.Claim4.certificate
+    scope: The whole claim, for the sheaf of locally constant functions to the integers on the plane without 0 and the first cohomology group defined as
+      cocycles modulo corrections. For every natural number n, so for 1 and 2, the direction of z^n has lifts over the three sectors, and for any lifts
+      the class goes to -n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Two friends are enough"'
+  claim: For the cover of the plane without 0 by the two sectors with the angles (-100,100) and (80,280) the intersection consists of two disjoint sectors,
+    with the angles (80,100) and (260,280). For the angle functions with values in the two intervals the difference g_1 - g_0 is 0 turns on the first and
+    1 turn on the second. A locally constant function to Z on the intersection with the values (a, b) is a difference s_1 - s_0 of locally constant functions
+    on the two sectors exactly if a = b, and (a, b) -> a - b induces an isomorphism of the first cohomology group onto Z.
+  lean:
+    path: lean/Arche/Developments/AroundTheLamp/Claim5.lean
+    declaration: Arche.Developments.AroundTheLamp.Claim5.certificate
+    scope: 'The whole claim, for the sheaf of locally constant functions to the integers on the plane without 0. Also proved: every pair of integers belongs
+      to exactly one cocycle, and the pair (0, 1) of the two friends goes to -1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"A slope around a lake"'
+  claim: 'Let f : R -> R be continuous with f(x+3) = f(x). There is a differentiable g : R -> R with g(x+3) = g(x) and g'' = f if and only if the integral
+    of f from 0 to 3 is 0. With g_k(x) = integral of f from k to x on (k - 1/4, k + 5/4), k = 0, 1, 2, the differences are g_1 - g_0 = -int_0^1 f, g_2 -
+    g_1 = -int_1^2 f, and g_2(x+3) - g_0(x) = int_2^3 f for x near 0; so c_01 + c_12 - c_02 = -int_0^3 f.'
+  lean:
+    path: lean/Arche/Developments/AroundTheLamp/Claim6.lean
+    declaration: Arche.Developments.AroundTheLamp.Claim6.certificate
+    scope: The whole claim, for every continuous f with f(x+3) = f(x). That each g_k has the derivative f is proved too. That the first cohomology group
+      of this cover is the group of the real numbers, which the problem also says, is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

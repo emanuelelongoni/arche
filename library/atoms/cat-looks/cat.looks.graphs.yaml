@@ -1,0 +1,29 @@
+id: cat.looks.graphs
+kind: statement
+cluster: cat-looks
+status: draft
+title: Graphs need two places
+gist: No single graph tells all maps of graphs apart, but one vertex and one edge together do.
+body: |-
+  Consider directed graphs, in which several edges may have the same source and target, with their homomorphisms ([[cat.graphs.category]]). Let $D$ be the graph with one vertex and no edge. Let $A$ be the graph with two vertices and one edge from the first to the second.
+
+  (a) For every graph $X$ the arrows $D\to X$ correspond to the vertices of $X$, and the arrows $A\to X$ to its edges.
+
+  (b) If two homomorphisms $f,g:X\to Y$ are different, then $f\circ s\ne g\circ s$ for some $s:D\to X$ or some $s:A\to X$.
+
+  (c) No single graph is a separator.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.graphs.category
+  capability: read
+  reason: The objects are directed graphs, in which several edges may have the same ends.
+- atom: cat.receipts.separator
+  capability: read
+  reason: The statement says that there is no separator.
+relations:
+- relation: illuminates
+  target: cat.points.sets
+  reason: For sets one place is enough, and for graphs it is not.

@@ -39,8 +39,7 @@ requires:
   reason: Make the power maps homomorphisms using commutativity.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
-  reason: Use the kernel and image of each power map as subgroups and thus as normal subgroups in the abelian
-    group.
+  reason: Use the kernel and image of each power map as subgroups and thus as normal subgroups in the abelian group.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: Obtain an element of prime order from a nonidentity element of finite order.
@@ -50,3 +49,9 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: Establish the converse for cyclic groups of prime order from their subgroup structure.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/SimpleAbelianGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.SimpleAbelianGroups.simple_abelian_by_power_maps
+  scope: An abelian group, finite or infinite, is simple if and only if it is cyclic and its order is a prime. The
+    Lean follows the three steps of the prose with the kernels and images of the n-th power maps for natural n;
+    the converse is the argument by Lagrange's theorem shared with the other proof.

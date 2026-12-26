@@ -1,0 +1,77 @@
+id: nt.mutual.shuffle.proof
+kind: proof
+cluster: nt-mutual
+status: draft
+title: Move the blocks, then move inside the blocks
+gist: Split off one prime factor p, so that the classes form blocks of size p, and the multiplication moves blocks
+  and moves the places inside each block.
+body: |-
+  *The argument*
+
+  Multiplication by $a$ is a permutation of the classes, because $a$ has an inverse modulo $n$. Let $\sigma(a,n)$ be its sign.
+
+  *Step 1.* Let $n=pm$ with a prime $p$ and $m\ge1$. Then multiplication by $a$ modulo $n$ sends the class of $i+mt$ to the class of $i'+m(at+c_i)$, where $i',c_i$ are the integers with $ai=i'+mc_i$ and $0\le i'<m$. Here $0\le i<m$, and only the class of $t$ modulo $p$ matters. Every class modulo $n$ is given by exactly one pair $(i,t)$, and $a(i+mt)=i'+m(at+c_i)$.
+
+  *Step 2.* The permutation $(i,t)\mapsto(i,\,at+c_i)$ has the sign $\bigl(\frac ap\bigr)$. It acts on each of the $m$ blocks separately. On the block of $i$ it is the multiplication $t\mapsto at$ modulo $p$, followed by the translation by $c_i$. The multiplication has the sign $\bigl(\frac ap\bigr)$ [[nt.reciprocity.zolotarev]]. The translation is the identity or a cycle of odd length $p$, so it is even [[grp.permutations.sign-of-a-cycle]]. The product over the blocks is $\bigl(\frac ap\bigr)^m=\bigl(\frac ap\bigr)$, since $m$ is odd.
+
+  *Step 3.* The permutation $(i,t)\mapsto(i',t)$ has the sign $\sigma(a,m)$. For each of the $p$ values of $t$ it is the multiplication by $a$ on the classes modulo $m$. So its sign is $\sigma(a,m)^p=\sigma(a,m)$, since $p$ is odd.
+
+  *Step 4.* We have $\sigma(a,pm)=\bigl(\frac ap\bigr)\,\sigma(a,m)$. By the first step the multiplication modulo $n$ is the permutation of the second step followed by the one of the third step.
+
+  *Step 5.* We have $\sigma(a,n)=\bigl(\frac an\bigr)$ for every odd $n\ge1$ that is coprime to $a$. For $n=1$ both are $1$. If the claim holds for $m$, then by the fourth step it holds for $pm$, because $\bigl(\frac a{pm}\bigr)=\bigl(\frac ap\bigr)\bigl(\frac am\bigr)$ by the definition of the symbol [[nt.reciprocity.jacobi-symbol]]. Every odd $n>1$ is reached from $1$ by multiplying by one odd prime after another. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.mutual.shuffle
+requires:
+- atom: nt.reciprocity.zolotarev
+  capability: apply
+  reason: It gives the sign for a prime modulus.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A cycle of odd length is even.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The sign of a composition is the product of the signs, on any finite set.
+relations:
+- relation: uses
+  target: nt.reciprocity.jacobi-symbol
+  reason: The symbol for a composite modulus is defined as a product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $n=pm$ with a prime $p$ and $m\ge1$.
+  title: Blocks
+- id: s2
+  output: The permutation $(i,t)\mapsto(i,\,at+c_i)$ has the sign $\bigl(\frac ap\bigr)$.
+  title: Inside the blocks
+  after:
+  - s1
+- id: s3
+  output: The permutation $(i,t)\mapsto(i',t)$ has the sign $\sigma(a,m)$.
+  title: The blocks themselves
+  after:
+  - s1
+- id: s4
+  output: We have $\sigma(a,pm)=\bigl(\frac ap\bigr)\,\sigma(a,m)$.
+  title: One more prime factor
+  after:
+  - s2
+  - s3
+- id: s5
+  output: We have $\sigma(a,n)=\bigl(\frac an\bigr)$ for every odd $n\ge1$ that is coprime to $a$.
+  title: All odd moduli
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Shuffle.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Shuffle.shuffleAndExample
+  scope: 'For every odd n and every integer a coprime to n, the map x ↦ ax is a bijection of the classes modulo
+    n, and the sign of this permutation is the Jacobi symbol. The proof has the five steps of the prose: the classes
+    modulo pm as pairs (i, t), the move inside the blocks with the certified lemma of Zolotarev for p, the move
+    of the blocks, and the induction on the prime factors. One detail differs: a translation is even because it
+    is a power of the translation by 1, a cycle of odd length. The example is included: the four cycles of x ↦ 2x
+    modulo 15, their lengths, the sign, the symbol 1, and that 2 is not a square modulo 15.'

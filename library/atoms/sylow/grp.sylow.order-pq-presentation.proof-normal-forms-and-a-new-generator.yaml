@@ -87,6 +87,17 @@ annotations:
   packaging:
   - 'Direct. Each of Steps 3, 4 and 5 has the same shape: a homomorphism defined on generators, then a comparison
     of orders.'
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: The relation $bab^{-1} = a^t$ moves every $b$ to the right of every $a$. So each element has the shape
+    $a^ib^j$ with $i<q$ and $j<p$, and the group has at most $pq$ elements.
+  distance: 1
+  span: whole
+- atom: tech.act-on-normal-forms
+  citation: The generators act on the $pq$ pairs $(i,j)$ that stand for the words $a^ib^j$. The word $a^ib^j$ carries
+    $(0,0)$ to $(i,j)$, so different pairs give different elements.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.free.presentation
   capability: apply

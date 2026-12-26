@@ -1,0 +1,49 @@
+id: x.cat.looks.machines.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: Feed them the identity
+gist: The first and the third rule are matrices, which are read off from the identity matrix, and the other two
+  do not agree with adding or with doubling columns.
+body: |-
+  *The argument*
+
+  *Step 1.* Rule (a) is multiplication by $\begin{pmatrix}0&1&0\\1&0&0\\0&2&1\end{pmatrix}$. It is a sequence of row operations, so [[cat.looks.row-rules]] applies. The identity matrix with its first two rows exchanged has the rows $(0,1,0)$, $(1,0,0)$, $(0,0,1)$. Adding twice the first to the third gives the matrix above.
+
+  *Step 2.* Rule (b) is no matrix. Doubling a column multiplies the result by $4$ and not by $2$, for example for the column with the entries $1,0,0$.
+
+  *Step 3.* Rule (c) is multiplication by $\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$. A column with the entries $x,y,z$ goes to $x,\ x+y,\ x+y+z$, and this is the product with that matrix.
+
+  *Step 4.* Rule (d) is no matrix. The rule sends the column with the entries $1,0,0$ to itself, and it sends the doubled column $2,0,0$ to $1,0,0$ as well. So doubling before the rule gives $1,0,0$, and doubling after it gives $2,0,0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.machines
+requires:
+- atom: cat.looks.row-rules
+  capability: apply
+  reason: A rule that respects columns is multiplication by its value at the identity matrix.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Rule (a) is multiplication by $\begin{pmatrix}0&1&0\\1&0&0\\0&2&1\end{pmatrix}$.
+  title: The first rule
+- id: s2
+  output: Rule (b) is no matrix.
+  title: Squares
+- id: s3
+  output: Rule (c) is multiplication by $\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$.
+  title: Partial sums
+- id: s4
+  output: Rule (d) is no matrix.
+  title: Dividing columns
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/RowRules.lean
+  declaration: Arche.Lessons.Next.N6Looks.RowRules.machines
+  scope: For tables of every width, rules (a) and (c) are multiplication by the given matrix and by no other, and
+    rules (b) and (d) fail for the column 1,0,0 and the operation that doubles it, so they are no matrices. The
+    matrix of (a) is read off from the identity matrix by the theorem on row rules. The values 4 and 2 of the prose
+    are in the lemmas machineB_double and machineD_double.

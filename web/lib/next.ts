@@ -3,7 +3,7 @@ import { developments, older } from "./developments";
 import { askers, background, drillMarks, drillOf, drillsOf } from "./drills";
 import type { DrillView } from "./drill";
 import { plan } from "./inquiries";
-import { placed, steps, type Asked, type Placed } from "./placed";
+import { courses, placed, steps, type Asked, type Placed } from "./placed";
 import { atomBody, inline, md, plainText, plainTitle } from "./render";
 import { hasAtom, incoming, loadAtom, ROOT } from "./repo";
 import { fromMemory } from "./review/exercise";
@@ -58,6 +58,17 @@ export function questionsOf(reading: string): Asks | null {
   };
 }
 
+/** The first sentences of an answer, as many as fit in about three lines. */
+function short(answer: string): string {
+  const all = answer.replace(/\s+/g, " ").trim().split(/(?<=[.?!]) (?=[A-Z$"“])/);
+  let out = all[0];
+  for (const s of all.slice(1)) {
+    if (out.length + s.length > 230) break;
+    out += ` ${s}`;
+  }
+  return out;
+}
+
 const words = (s: string) => s.split(/\s+/).length;
 /** Minutes for a reading, to the next five: its words at the pace of mathematics, and its exercises. */
 function minutesOf(r: Placed): number {
@@ -105,6 +116,8 @@ export function nextData(): NextData {
       inquiry: r.inquiry.id,
       role: r.reading.role,
       needs: r.needs,
+      because: r.needs.map((j) => inline(r.reading.needs[readings[j].id] ?? "")),
+      able: r.reading.able[0] && inline(r.reading.able[0]),
       tree: subjects.findIndex((t) => t.id === r.tree),
       opens: opened[i],
       minutes: minutesOf(r),
@@ -119,8 +132,17 @@ export function nextData(): NextData {
     if (to.includes("/") ? !written.has(to) : !hasAtom(to)) throw new Error(`library/placement/steps: there is no ${to}`);
     return { ...s, id: to, href: to.includes("/") ? `/read/${written.get(to) ?? slug(to)}` : `/atom/${to}`, title: inline(ask), why: inline(why) };
   });
-  const inquiries = [...new Map(readings.map((r) => [r.inquiry.id, r.inquiry.title ?? r.inquiry.question]))].map(([id, title]) => ({ id, title }));
-  return { subjects, readings: list, further, inquiries, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
+  const inquiries = [...new Map(readings.map((r) => [r.inquiry.id, r.inquiry]))].map(([id, q]) => ({ id, title: q.title ?? q.question, question: inline(q.question), answer: inline(short(q.answer ?? "")) }));
+  const { backgrounds, paths } = courses(ROOT, readings);
+  const ideas = paths.map((p) => ({
+    ...p,
+    question: inline(p.question),
+    about: inline(p.about),
+    for: Object.fromEntries(Object.entries(p.for).map(([k, v]) => [k, inline(v)])),
+    stations: p.stations.map((s) => ({ ...s, title: inline(s.title), why: inline(s.why) })),
+  }));
+  const grounds = Object.entries(backgrounds).map(([id, title]) => ({ id, title }));
+  return { subjects, readings: list, further, inquiries, ideas, grounds, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
 }
 
 /** What another page needs to tell what the reader has. */

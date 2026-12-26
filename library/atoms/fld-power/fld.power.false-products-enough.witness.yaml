@@ -1,0 +1,22 @@
+id: fld.power.false-products-enough.witness
+kind: witness
+cluster: fld-power
+status: draft
+title: One plus one is missing
+gist: For the exponent 3 modulo 5 the solutions are 0, 1 and minus 1, and their sums leave the set.
+body: |-
+  Take $K=\mathbb F_5$ and $m=3$. The equation $x^3=x$ says $x(x-1)(x+1)=0$, so the solutions are $0$, $1$ and $-1$. But $1+1=2$ is not one of them, since $2^3=8=3\ne2$.
+
+  What fails is $(x+y)^3=x^3+y^3$. It holds in characteristic $3$, and there the three solutions do form a field.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.power.false-products-enough
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/ProductsEnough.lean
+  declaration: Arche.Lessons.Next.N3Finite.ProductsEnough.witness
+  scope: 'Everything in the prose: the solutions 0, 1, -1 in the field with 5 elements by the factorisation, 2^3
+    = 8 = 3 ≠ 2, that these solutions are not a subfield and so the general claim is false, and that the cube of
+    a sum fails there. For every field of characteristic 3 the cube respects sums and the three different solutions
+    form a subfield.'

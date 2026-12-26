@@ -20,6 +20,8 @@ export interface Evidence {
   hard?: 1 | 2 | 3;
   /** Less than 1 where the answer says less, as on the page that has just explained it, or long ago. */
   weight?: number;
+  /** Given after the reading was read here. It says what came of the reading, and nothing about what was there before. */
+  after?: boolean;
 }
 
 /** How often somebody who has a reading answers rightly, by how hard the question is; first where nobody has judged. */
@@ -27,6 +29,8 @@ const RIGHT = [0.88, 0.93, 0.87, 0.78];
 export const rightly = (held: number, guess: number, hard = 0) => held * RIGHT[hard] + (1 - held) * guess;
 /** How often a reading is held although something it needs is not. The needs of the plan are advice, not logic. */
 const LOOSE = 0.05;
+/** How often a reading that was read here is held after it, if what it needs was there, and if not: guesses. */
+const TAKES = [0.4, 0.8];
 /** Particles, and the steps in which somebody comes far in a subject. */
 const MANY = 1200;
 const STEPS = 11;
@@ -78,6 +82,10 @@ export interface Belief {
  * it reaches about as far in each subject as the reader said (`from`, 0 to 1, or null where they said nothing; one
  * number serves for all). An answer changes the weights of the sets. When few of them carry most of the weight they
  * are drawn anew and shaken, so that they do not become all alike.
+ *
+ * What was held before and what was learned here are kept apart. Somebody who reads one page after the other and
+ * answers well has learned those pages; it does not show that they knew the pages around them already. So the sets are
+ * first of what was there before, and what was read here is added at the end.
  */
 export function believe(nodes: Node[], from: number | (number | null)[], evidence: Evidence[], many = MANY): Belief {
   const N = nodes.length;
@@ -181,7 +189,8 @@ export function believe(nodes: Node[], from: number | (number | null)[], evidenc
     weight.fill(1);
   };
   const byReading: Evidence[][] = nodes.map(() => []);
-  for (const e of evidence) byReading[e.of].push(e);
+  const learned: Evidence[][] = nodes.map(() => []);
+  for (const e of evidence) (e.after ? learned : byReading)[e.of].push(e);
   // With many answers several are taken in at once, so that the page need not wait for more than TURNS shakes.
   const told = byReading.flatMap((es, i) => (es.length ? [i] : []));
   const batch = Math.ceil(told.length / TURNS);
@@ -202,6 +211,15 @@ export function believe(nodes: Node[], from: number | (number | null)[], evidenc
   });
   renew();
   for (let k = Math.max(2, Math.min(8, told.length / 8)); k > 0; k--) shake();
+  const read = learned.flatMap((es, i) => (es.length ? [i] : []));
+  const after = nodes.map((_, i) => [true, false].map((h) => learned[i].reduce((p, e) => p * chance(e, h), 1)));
+  for (let s = 0; s < many; s++)
+    for (const i of read) {
+      // Whoever had it before has it still; otherwise the reading brought it or did not.
+      const p = sets[s * N + i] ? 0.97 : TAKES[stands(s * N, nodes[i].needs) ? 1 : 0];
+      const yes = p * after[i][0];
+      sets[s * N + i] = random() * (yes + (1 - p) * after[i][1]) < yes ? 1 : 0;
+    }
   const held = nodes.map(() => 0);
   const edge = nodes.map(() => 0);
   for (let s = 0; s < many; s++)

@@ -1,0 +1,28 @@
+id: mod.scalars.one-module
+kind: statement
+cluster: mod-scalars
+status: draft
+title: One module can know its ring
+gist: If values of linear maps from a module to the ring add up to one, then the additive maps of the module that
+  commute with all its linear maps are the multiplications by ring elements.
+body: |-
+  Let $R$ be a ring with $1$, not necessarily commutative, and $M$ a left $R$-module. Suppose that there are linear maps $u_1,\dots,u_n:M\to R$ and elements $m_1,\dots,m_n\in M$ with
+  $$u_1(m_1)+\dots+u_n(m_n)=1 .$$
+  Let $t:M\to M$ be an additive map with $t\circ f=f\circ t$ for every linear map $f:M\to M$. Then there is exactly one $r\in R$ with $t(m)=rm$ for all $m\in M$.
+
+  Conversely, for every $r\in R$ the map $m\mapsto rm$ is additive and commutes with every linear map $M\to M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Linear maps between modules over any ring are used.
+relations:
+- relation: generalises
+  target: mod.first.natural
+  reason: There all modules and all linear maps are asked, here one module and its linear maps to itself.
+- relation: illuminates
+  target: ring.morita.progenerator
+  reason: The condition says that the module is a generator, seen from the left.

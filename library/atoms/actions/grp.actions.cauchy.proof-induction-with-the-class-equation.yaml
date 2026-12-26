@@ -52,6 +52,17 @@ annotations:
     [[grp.actions.cauchy-abelian]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+techniques:
+- atom: tech.induct-on-the-order
+  citation: If a non-central element has a centraliser of order divisible by $p$, that centraliser is smaller than
+    $G$ and by induction has an element of order $p$. Otherwise the abelian centre has one.
+  distance: 2
+  span: whole
+- atom: tech.act-by-conjugation-on-elements
+  citation: $G$ is cut into conjugacy classes. If no centraliser of a non-central element has order divisible by
+    $p$, all larger classes have size divisible by $p$, and so $p$ divides $|Z(G)|$.
+  distance: 2
+  span: whole
 relations:
 - relation: uses
   target: grp.actions.class-equation

@@ -1,0 +1,56 @@
+id: x.cat.match.enough.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: Prime powers decide, but a missing link can hide a contradiction
+gist: A remainder is known from the remainders modulo prime powers, but a set of moduli that leaves out a link can
+  carry a contradiction.
+body: |-
+  *The argument*
+
+  *Step 1.* The powers of primes determine the lists. Let $m=q_1\cdots q_r$ be the product of powers of different primes. Then $x_m$ is known from its classes $x_{q_1},\dots,x_{q_r}$, because a number that is divisible by all $q_i$ is divisible by $m$. This proves (a).
+
+  *Step 2.* If every power of a prime divides some element of $M$, then $M$ determines the lists. For a power $q$ of a prime and $n\in M$ with $q\mid n$ the class $x_q$ is the class of $x_n$. Now use step 1.
+
+  *Step 3.* If the power $p^a$ of a prime $p$, $a\ge1$, divides no element of $M$, then there is a list that is $0$ at all elements of $M$ and is not the list of zeros. For $m=p^bn$ with $p\nmid n$ let $x_m$ be the class with $x_m\equiv p^{a-1}$ modulo $p^b$ and $x_m\equiv0$ modulo $n$. It exists by [[grp.products.crt-general-gcd]]. If $m$ divides $m'$, then the two conditions for $m'$ imply those for $m$, so this is a list. For $m\in M$ we have $b\le a-1$, so $x_m=0$. But $x_{p^a}$ is the class of $p^{a-1}$, which is not $0$. This proves (c). For $M$ the powers of $2$ take $p^a=3$, which proves (b).
+
+  *Step 4.* For (d) let $x_6$ be the class of $3$, and let all other $x_m$ be $0$. The elements of $M$ that divide $6$ are $3$ and $6$, and $3$ is $0$ modulo $3$. No other element of $M$ is divisible by $6$, and the powers of primes have the class $0$ throughout. So the condition holds. In a list $x_2$ would be the class of $x_4=0$ and also of $x_6$, which is odd. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.enough
+requires:
+- atom: cat.cofinal.factorials
+  capability: compare
+  reason: There every number divides one of the chosen ones, which is more than is needed to determine a list.
+- atom: grp.products.crt-general-gcd
+  capability: apply
+  reason: A class is known from its classes modulo numbers without common divisor.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The powers of primes determine the lists.
+  title: Prime powers are enough
+- id: s2
+  output: If every power of a prime divides some element of $M$, then $M$ determines the lists.
+  title: The condition is sufficient
+  after:
+  - s1
+- id: s3
+  output: If the power $p^a$ of a prime $p$, $a\ge1$, divides no element of $M$, then there is a list that is $0$
+    at all elements of $M$ and is not the list of zeros.
+  title: The condition is necessary
+- id: s4
+  output: For (d) let $x_6$ be the class of $3$, and let all other $x_m$ be $0$.
+  title: A contradiction that is not noticed
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Enough.lean
+  declaration: Arche.Lessons.Next.N6Match.Enough.enough
+  scope: 'All four parts, with families of classes indexed by the positive integers. Steps 1 to 4 are those of the
+    prose: a number divisible by the prime powers in m is divisible by m, the list with p^(a-1) modulo p^b and 0
+    modulo n from the Chinese remainder theorem, and the class of 3 at 6. The number 1 counts as a power of a prime,
+    as in (d); in (c) the exponent 0 is treated separately. For the cited theorem Mathlib''s version for two coprime
+    moduli is used.'

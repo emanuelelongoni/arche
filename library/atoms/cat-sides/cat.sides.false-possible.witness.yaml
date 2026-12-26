@@ -1,0 +1,37 @@
+id: cat.sides.false-possible.witness
+kind: witness
+cluster: cat-sides
+status: draft
+title: In this position every legal move wins
+gist: A state without outcomes surely leads into every set and possibly into none.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $X=\{x\}$ and $Y=\{y\}$, and let $R$ be empty. Then $\Box\varnothing=\{x\}$ and $\Diamond\varnothing=\varnothing$. In a stalemate at chess there is no legal move. So it is true that every legal move wins, and false that some legal move wins.
+
+  *Step 2.* The claim holds for all $B$ if and only if every state has an outcome. If $x$ has an outcome and all its outcomes lie in $B$, then one does. If $x$ has none, then $x\in\Box\varnothing$, and $\Diamond\varnothing$ is empty. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.sides.false-possible
+requires:
+- atom: cat.sides.surely
+  capability: read
+  reason: The definitions are used for a state without outcomes.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X=\{x\}$ and $Y=\{y\}$, and let $R$ be empty.
+  title: A state without outcomes
+- id: s2
+  output: The claim holds for all $B$ if and only if every state has an outcome.
+  title: When the claim holds
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/Surely.lean
+  declaration: Arche.Lessons.Next.N6Sides.Surely.falsePossible
+  scope: The empty relation between two sets with one element, with □∅ everything and ◇∅ empty, so that the inclusion
+    fails; and for all relations, that the claim holds for every B exactly if every state has an outcome. The stalemate
+    at chess is an illustration and is not formalised.

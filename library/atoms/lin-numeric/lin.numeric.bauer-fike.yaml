@@ -1,0 +1,26 @@
+id: lin.numeric.bauer-fike
+kind: statement
+cluster: lin-numeric
+status: draft
+title: How far can eigenvalues move?
+gist: If a matrix has a basis of eigenvectors, its eigenvalues move at most by the size of the change times the
+  condition number of this basis.
+body: |-
+  Let $A=X\Lambda X^{-1}$ be a complex $n$ by $n$ matrix, $n\ge1$, with an invertible $X$ and a diagonal $\Lambda$, and let $\kappa(X)=\|X\|\,\|X^{-1}\|$ with the operator norm.
+
+  (a) For every matrix $E$ and every eigenvalue $\mu$ of $A+E$ there is an eigenvalue $\lambda$ of $A$ with $|\mu-\lambda|\le\kappa(X)\,\|E\|$.
+
+  (b) Let $y\ne0$ and $\mu\in\mathbb C$ with $\|Ay-\mu y\|\le\varepsilon\|y\|$. Then there is an eigenvalue $\lambda$ of $A$ with $|\mu-\lambda|\le\kappa(X)\,\varepsilon$.
+
+  If $A$ has an orthonormal basis of eigenvectors, for example if $A$ is real symmetric, one can take $\kappa(X)=1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.approx.condition
+  capability: read
+  reason: Know the condition number of a matrix.
+- atom: lin.svd.norm
+  capability: read
+  reason: Know the operator norm.

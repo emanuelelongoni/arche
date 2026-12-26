@@ -1,0 +1,47 @@
+id: logic.truth.one-countable.proof
+kind: proof
+cluster: logic-truth
+status: draft
+title: An open question would give two worlds
+gist: If neither a sentence nor its negation could be derived, there would be two countable models that differ.
+body: |-
+  *The argument*
+
+  *Step 1.* Not both can be derived, since they would give $\bot$ and $T$ is consistent.
+
+  *Step 2.* At least one of them can be derived. Otherwise $T\cup\{\neg\varphi\}$ and $T\cup\{\varphi\}$ are both consistent. By [[logic.truth.model-existence]] each of them has a finite or countable model. These are models of $T$, so they are infinite, and by assumption they are isomorphic. But $\varphi$ is false in the first and true in the second. This contradicts [[logic.sentences.isomorphism]].
+
+  *Step 3.* Any two models have the same true sentences. If $T\vdash\varphi$, then $\varphi$ is true in both, and if $T\vdash\neg\varphi$, it is false in both. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.truth.one-countable
+requires:
+- atom: logic.truth.model-existence
+  capability: apply
+  reason: A consistent list has a finite or countable model.
+- atom: logic.sentences.isomorphism
+  capability: apply
+  reason: Isomorphic structures have the same true sentences.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Not both can be derived, since they would give $\bot$ and $T$ is consistent.
+  title: Not both
+- id: s2
+  output: At least one of them can be derived.
+  title: At least one
+- id: s3
+  output: Any two models have the same true sentences.
+  title: Large models
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/OneCountable.lean
+  declaration: Arche.Lessons.Next.N8Truth.OneCountable.one_countable
+  scope: 'The whole statement, by the three steps of the prose, for the calculus of logic.sentences.rules: not both
+    by consistency; at least one by the certified existence of models for T with ¬φ and for T with φ and the certified
+    theorem on isomorphic structures; and the same true sentences in any two models of any size, by soundness. The
+    two assumptions on T are needed only for models in the universe of the symbols; "countable" in the second one
+    means countably infinite, as T has no finite model.'

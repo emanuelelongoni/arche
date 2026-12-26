@@ -2,27 +2,96 @@ id: tech.compare-sizes-to-force-equality
 kind: technique
 cluster: techniques
 status: draft
+title: Compare sizes to force equality
+gist: One thing lies inside another, and both have the same finite size. Then nothing is left over, and they are equal.
 body: |-
-  *When to use it*
+  *What one sees*
 
-  Two finite sets must be shown equal, or a map between them bijective, and one direction is much easier than the other.
+  Two sets should be equal. That the first lies inside the second is easy. That nothing else lies in the second is hard, because one would have to begin with an unknown element. Or one wants to solve $ax=b$ for each $b$ and has no formula for $x$, but sees at once that different $x$ give different values. In both cases one direction is easy and the sizes are known.
 
-  *The method*
+  *The move*
 
-  Let $X,Y$ be finite with $|X|=|Y|$. An injection $X\to Y$ uses $|X|$ distinct places, leaving none vacant. In particular $X\subseteq Y$ forces equality. A surjection must use at least one point for each value and has none to spare, so it too is bijective.
+  (a) Prove the easy half: $A\subseteq B$, or a map $A\to B$ that takes no value twice, or $a_i\le b_i$ for every $i$. A map that reaches all of $B$ is as good. Then the sizes show that it takes no value twice.
 
-  *An application*
+  (b) Choose a measure that is finite and that grows strictly: if $A$ is a proper part of $B$, then $A$ has the smaller size. The number of elements of a finite set does this, and so does the dimension of a subspace of a space of finite dimension.
 
-  In [[grp.cosets.index-of-intersection.proof-inject-cosets]] equality of the finite indices forces the injection into $G/K$ to be surjective. At infinite index [[grp.cosets.false-equality-criterion-infinite-index]] warns against precisely this inference.
+  (c) Compute both sizes, or show that $A$ is at least as large as $B$. Then nothing in $B$ is missed.
+
+  For maps the statement is [[grp.order.finite-injective-iff-surjective]], and for linear maps it is [[lin.dimension.injective-iff-surjective]]. Nearly all the work is in (c). Often a bound is enough: $A$ has at least $n$ elements and $B$ at most $n$.
+
+  *The same move in different places*
+
+  | | The easy half | The size of both | What one gets for nothing |
+  |---|---|---|---|
+  | [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication|An inverse of $a$ modulo $n$, for coprime $a$ and $n$]] | different $x$ give different $ax$ | $n$ remainders | some $ax$ is $1$ |
+  | [[fld.extensions.finite-domain.proof-by-multiplication|An inverse of $a=1+\sqrt2+\sqrt3$ among the $p+q\sqrt2+r\sqrt3+s\sqrt6$]] | different $x$ give different $ax$ | dimension $4$ over $\mathbb Q$ | some $ax$ is $1$ |
+  | [[geo.projective.plane-over-field.proof|All $w$ perpendicular to two independent $u$ and $v$ in $K^3$]] | the multiples of $u\times v$ are such $w$ | dimension $1$ | there are no others |
+  | [[grp.homs.aut-of-s3.proof-generator-images|All automorphisms of $S_3$]] | the $6$ conjugations are different ones | $6$, since there are at most $3\cdot2$ | there are no others |
+  | [[grp.order.finite-monotone-bijection.proof-count-comparable-pairs|One-to-one matchings of finite ordered sets that keep $\le$]] | if $x\le y$, then $f(x)\le f(y)$ | the number of pairs with $x\le y$ | if $f(x)\le f(y)$, then $x\le y$ |
+  | [[nt.frobenius.factorisation.proof|How often each prime ideal divides $p$]] | $e_i'\le e_i$ for each $i$ | $\sum d_ie_i'=\sum d_ie_i$ | $e_i'=e_i$ for each $i$ |
+
+  In the second row $p,q,r,s$ are rational. In the fifth row it is assumed that both ordered sets have equally many such pairs. In the last row the $d_i$ are positive whole numbers.
+
+  The last column always contains a statement that would be hard to attack directly. In the first two rows an inverse exists, and nobody has said what it is. That is the price: one learns that nothing is missing, but not where to find it. The last row shows that no set is needed. Many small inequalities whose sums agree are all equalities.
+
+  *Where it fails*
+
+  *The size may be infinite.* The map $n\mapsto2n$ takes the natural numbers into themselves and repeats no value. Source and target are the same set, so they are equally large. But $1$ is missed. In (b) a proper part must be smaller, and for infinite sets it need not be. See [[grp.order.false-injective-self-map-is-onto.witness]], and for vectors [[lin.exchange.false-shift.witness]].
+
+  *One may count the wrong thing.* In $\mathbb Z/4$ let $H=K=\{0,2\}$. There are $2\cdot2=4$ pairs, and the group has $4$ elements. But the sums $h+k$ are only $0$ and $2$, because each is reached by two pairs. The pairs were counted, and not the sums. See [[tech.compare-sizes-to-force-equality.false-orders-multiply-so-the-product-is-everything.witness]].
+
+  *The measure may not notice a small loss.* A square without its boundary lies inside the square with its boundary, and both have the same area. They are not equal. Area does not grow strictly, so from equal areas one learns only that the rest has the area $0$.
+
+  *Not the same*
+
+  If the sizes are different, one gets a collision and not an equality: see [[tech.more-things-than-places]]. If one can say how to return, sizes are not needed, and the proof also works for infinite sets: see [[tech.write-down-the-way-back]].
+
+  *Try it*
+
+  - [[grp.products.crt]]: for coprime $m$ and $n$ every pair of remainders comes from some number. What is the size of each side, and which half is easy?
+  - [[ring.cancel.finite-sides]]: in a finite ring, if $ab=1$, then $ba=1$. Which map would you count?
+  - [[lin.further.annihilators]]: a subspace of a space of finite dimension is recovered from the functionals that vanish on it. Which of the two inclusions needs no work?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- fld.extensions.finite-domain.proof-by-multiplication
+- geo.projective.plane-over-field.proof
+- grp.cosets.false-equality-criterion-infinite-index
+- grp.cosets.index-of-intersection.proof-inject-cosets
+- grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
+- grp.homs.aut-of-s3.proof-generator-images
+- grp.order.false-injective-self-map-is-onto.witness
+- grp.order.finite-injective-iff-surjective
+- grp.order.finite-monotone-bijection.proof-count-comparable-pairs
+- grp.products.crt
+- lin.dimension.injective-iff-surjective
+- lin.exchange.false-shift.witness
+- lin.further.annihilators
+- nt.frobenius.factorisation.proof
+- ring.cancel.finite-sides
+- tech.compare-sizes-to-force-equality.false-orders-multiply-so-the-product-is-everything.witness
+- tech.more-things-than-places
+- tech.write-down-the-way-back
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.compare-sizes-to-force-equality
   name: Compare sizes to force equality
-  move: Between finite sets of the same size, prove only an inclusion, or only that a map is injective (or
-    only that it is surjective), and let the count give the rest.
-  cue: Two finite sets must be shown equal, or a map between them bijective, and one direction is much easier
-    than the other.
+  move: One thing lies inside another, and both have the same finite size. Then nothing is left over, and they are equal.
+  cue: One of two things lies inside the other, or goes into it without repeating, and both can be measured. The other
+    direction looks hard.
   instances:
   - grp.foundations.subgroup
   - grp.free.von-dyck
@@ -31,13 +100,13 @@ details:
   - grp.sylow.order-pq
   - grp.cosets.index-of-intersection.proof-inject-cosets
   near:
+  - tech.more-things-than-places
+  - tech.write-down-the-way-back
+  - tech.too-many-for-the-dimension
+  - tech.compute-one-thing-in-two-ways
   - tech.pigeonhole-on-powers
   - tech.squeeze-by-coprime-divisibility
   - tech.rewrite-to-a-normal-form
-requires: []
-references:
-- grp.cosets.false-equality-criterion-infinite-index
-- grp.cosets.index-of-intersection.proof-inject-cosets
 relations:
 - relation: catalogue-instance
   target: grp.foundations.subgroup
@@ -69,16 +138,18 @@ relations:
 - relation: contrasts-with
   target: grp.cosets.false-equality-criterion-infinite-index
   reason: The equal infinite cardinalities do not force surjectivity.
-title: Compare sizes to force equality
-gist: An injection or a surjection between equally large finite sets is bijective.
-grain: tactic
-parts:
-- id: cue
-  title: When to use it
-  reason: When one direction is easy, an equal count may supply the other.
-- id: method
-  title: The method
-  reason: Finiteness explains why every place in the target must be occupied.
-- id: use
-  title: An application
-  reason: The index test and its infinite failure identify the limit of the argument.
+- relation: confusable-with
+  target: tech.more-things-than-places
+  reason: There the sizes are different, and one learns that two things share a place. Here they are equal, and one learns
+    that no place is empty.
+- relation: confusable-with
+  target: tech.write-down-the-way-back
+  reason: There one says how to return, and no size is needed. Here one never finds out how to return.
+- relation: confusable-with
+  target: tech.too-many-for-the-dimension
+  reason: There the dimension bounds how many independent vectors there are. Here the bound is reached, and one uses
+    what follows from that.
+- relation: confusable-with
+  target: tech.compute-one-thing-in-two-ways
+  reason: There two counts of one thing give an equation between numbers. Here an equation between numbers gives an equality
+    of things.

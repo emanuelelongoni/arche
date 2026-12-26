@@ -1,0 +1,53 @@
+id: x.top.connected.primes-dense.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: Start later
+gist: A progression that starts later is again open, so one prime number in each gives infinitely many.
+body: |-
+  *The answer*
+
+  The first statement is Dirichlet's theorem in the language of this space, so by [[nt.analytic.dirichlet]] both are true. The proof in (c) does not use it.
+
+  *The argument*
+
+  *Step 1.* The two statements are equivalent. Let the first hold, and let $\gcd(a,b)=1$. For each $k\ge0$ also $\gcd(a+kb,b)=1$. So $B(a+kb,b)$ is open and contains a prime number, and this is at least $a+kb$. As $k$ is arbitrary, $B(a,b)$ contains arbitrarily large prime numbers. Conversely let the second hold. A nonempty open set contains some $B(a,b)$ with $\gcd(a,b)=1$, and this contains a prime number.
+
+  *Step 2.* The set $M_p$ of the multiples of $p$ in $\mathbb N^+$ is closed. If $a$ is not a multiple of $p$, then $\gcd(a,p)=1$, and $B(a,p)$ is an open set that contains $a$ and no multiple of $p$.
+
+  *Step 3.* There are infinitely many prime numbers. A nonempty open set contains a set $B(a,b)$, and this is infinite. Suppose that $p_1,\dots,p_k$ were all prime numbers. Every integer greater than $1$ is a multiple of a prime number. So the union of the closed sets $M_{p_1},\dots,M_{p_k}$ would be $\mathbb N^+\setminus\{1\}$, and this union is closed. So $\{1\}$ would be open. But it is finite. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.primes-dense
+requires:
+- atom: nt.analytic.dirichlet
+  capability: recognise
+  reason: It is the second statement of part (a).
+- atom: top.connected.golomb
+  capability: apply
+  reason: The progressions with a first term that has no common factor with the step are the basic open sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two statements are equivalent.
+  title: One prime in each open set
+- id: s2
+  output: The set $M_p$ of the multiples of $p$ in $\mathbb N^+$ is closed.
+  title: Multiples are closed
+- id: s3
+  output: There are infinitely many prime numbers.
+  title: Infinitely many prime numbers
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/PrimesDense.lean
+  declaration: Arche.Lessons.Next.N4Pieces.PrimesDense.primes_dense
+  scope: All three parts by the steps of the prose, in the space of the file Golomb, and the answer that both statements
+    in (a) are true, by Dirichlet's theorem from Mathlib. The proof in (c) uses neither Dirichlet's theorem nor
+    the Hausdorff property, whose proof needs infinitely many primes.

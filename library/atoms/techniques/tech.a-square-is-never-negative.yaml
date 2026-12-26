@@ -1,0 +1,110 @@
+id: tech.a-square-is-never-negative
+kind: technique
+cluster: techniques
+status: draft
+title: Find the square in the difference
+gist: Write the difference of both sides as a sum of squares of real numbers. It is never negative, and zero only if
+  every square is.
+body: |-
+  *What one sees*
+
+  One side of an inequality is never larger than the other, and the two sides are equal only in a special case: when two numbers agree, when two directions agree, when all groups have the same size. For example, take two numbers with the sum $8$. The product $3\cdot5=15$ is a little less than $16$, and $2\cdot6=12$ is less again. Only $4\cdot4$ reaches $16$. Or a sum of real numbers is known to be $0$, and one wants to know that every part of it is $0$.
+
+  *The move*
+
+  (a) Take the difference of the two sides.
+
+  (b) Write it as a square of a real number, or as a sum, a mean or an integral of such squares. Positive factors do no harm.
+
+  (c) If a number may still be chosen freely, choose the one that gives the strongest inequality. One proof of [[ana.ineq.cauchy-schwarz]] works in this way.
+
+  (d) Read the result in both directions. The difference is never negative. A finite sum of squares of real numbers is $0$ only if each of the numbers is $0$, and this tells when the two sides are equal.
+
+  The hard step is (b). To find the square, ask first when the two sides are equal. What is $0$ exactly in that case is a good candidate for the thing to be squared. One must check that the numbers are real, or that absolute values are squared.
+
+  *The same move in different places*
+
+  | | What is asked | The square | If it is zero |
+  |---|---|---|---|
+  | [[ana.ineq.amgm-two.proof|A product and the square of the mean]] | is $ab\le\bigl(\frac{a+b}2\bigr)^2$? | $\bigl(\frac{a-b}2\bigr)^2$ | $a=b$ |
+  | [[lin.nearest.projection.proof|The nearest point of a subspace]] | is $Pv$ nearer to $v$ than $u$? | $\lVert Pv-u\rVert^2$ | $u=Pv$ |
+  | [[prob.chance.asking-inside.proof|The size of a group, seen by its members]] | is the new mean of $N$ at least the old one? | $(N-E(N))^2$, averaged | $N$ has one value wherever the weight is positive |
+  | [[geo.integral.isoperimetric.proof|Area and perimeter of a convex set]] | is $4\pi A\le P^2$? | $(\sigma-\lambda\sin\alpha)^2$ for chords of length $\sigma$, integrated | not decided: the proof ends with a limit |
+  | [[lin.rank.row-is-column.proof-by-right-angles|A combination $x$ of the rows with $Ax=0$]] | must $x$ be $0$? | $x\cdot x=\sum x_i^2$ | $x=0$ |
+  | [[comb.algebraic.graham-pollak.proof|A complete graph cut into too few pieces]] | can numbers $x_i$, not all $0$, solve certain equations? | $\sum x_i^2$ | all $x_i=0$, a contradiction |
+
+  In the first four rows the square is, up to a positive factor, what is missing between the two sides. In the last two rows one knows that the sum of squares is $0$, and this one equation gives many: each number is $0$. The last column also shows what a limit can cost. If an inequality is proved for approximations first, the case of equality has to be studied again.
+
+  *Where it fails*
+
+  *The numbers may not be real.* Step (d) is then false. For complex numbers $1^2+i^2=0$, and modulo $5$ also $1^2+2^2=0$. The fifth row breaks down modulo $2$: for the matrix $A$ with the single row $(1,1)$, this row $x$ satisfies $Ax=1+1=0$ and is not $0$. There are even whole spaces of vectors that are perpendicular to themselves and to each other, see [[x.lin.nearest.self-perpendicular]]. Over the complex numbers one repairs the step with $\lvert x_1\rvert^2+\lvert x_2\rvert^2$.
+
+  *The square may be zero too often.* Let $B(v,v)=(v_1-2v_2)^2$ for $v$ in $\mathbb R^2$. This is never negative, but it is $0$ for $v=(2,1)$. Measured in this way, all points of a line can be nearest to a given point. See [[lin.rail.unique.witness]].
+
+  *There may be no square to find.* The polynomial $x^4y^2+x^2y^4+1-3x^2y^2$ has no negative value at real $x$ and $y$. But it is not a sum of squares of real polynomials, so step (b) cannot be carried out with polynomials. See [[ring.roots.false-sum-squares.witness]].
+
+  *Not the same*
+
+  Ask whether you know the difference of the two sides exactly. If you do, look for a square in it. If you only know something larger, see [[tech.compare-with-a-known-one]]. If the two sides depend on one real variable and you know them at one place, see [[tech.let-the-derivative-judge]].
+
+  *Try it*
+
+  - [[ana.quantum.tsirelson]]: a bound with $2\sqrt2$ for a combination of four operators. Two squares are enough. Which two differences would you square?
+  - [[comb.designs.fisher]]: a design has at least as many blocks as points. Fix one block. Which numbers belong to the other blocks, and how far are they from their mean?
+  - [[lin.svd.least-squares]]: an equation $Ax=b$ is solved as well as possible. What happens to the squared error if one moves away from an $x$ that satisfies condition (b)?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.ineq.amgm-two.proof
+- ana.ineq.cauchy-schwarz
+- ana.quantum.tsirelson
+- comb.algebraic.graham-pollak.proof
+- comb.designs.fisher
+- geo.integral.isoperimetric.proof
+- lin.nearest.projection.proof
+- lin.rail.unique.witness
+- lin.rank.row-is-column.proof-by-right-angles
+- lin.svd.least-squares
+- prob.chance.asking-inside.proof
+- ring.roots.false-sum-squares.witness
+- tech.compare-with-a-known-one
+- tech.let-the-derivative-judge
+- x.lin.nearest.self-perpendicular
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.a-square-is-never-negative
+  name: Find the square in the difference
+  cue: Something is never larger than something else, and the two are equal only in one special case.
+  move: Write the difference of both sides as a sum of squares of real numbers. It is never negative, and zero only if
+    every square is.
+  near:
+  - tech.compare-with-a-known-one
+  - tech.let-the-derivative-judge
+  - tech.average-forces-a-good-one
+relations:
+- relation: confusable-with
+  target: tech.compare-with-a-known-one
+  reason: There one puts something larger and simpler in the place of the thing, and what is lost is not looked at. Here
+    the difference of the two sides is written down exactly.
+- relation: confusable-with
+  target: tech.let-the-derivative-judge
+  reason: There the sign of a derivative on a whole interval says which side is larger. Here one formula for the difference
+    shows it at once.
+- relation: confusable-with
+  target: tech.average-forces-a-good-one
+  reason: There an average shows that some value is at least as large as the mean. Here one measures by a mean of squares
+    how far the values are from their mean.

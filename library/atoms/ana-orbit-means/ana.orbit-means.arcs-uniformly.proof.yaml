@@ -1,0 +1,33 @@
+id: ana.orbit-means.arcs-uniformly.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: Between two continuous functions
+gist: The function that is one on the arc lies between two continuous functions with nearly the same integral, and
+  for these the averages converge uniformly.
+body: |-
+  *The argument*
+
+  *Step 1.* The claim holds. There are continuous functions $g_1\le1_J\le g_2$ on $\mathbb R/\mathbb Z$ with $\int g_1\ge|J|-\frac\varepsilon2$ and $\int g_2\le|J|+\frac\varepsilon2$: replace the jumps of $1_J$ by steep straight lines. For $J$ of length $0$ or $1$ this is also possible. By (b) and (c) of [[ana.ergodic.invariant-mean]] there is $n_0$ such that for $n\ge n_0$ and all $x$ the averages $\frac1n\sum_{k<n}g_i(x+k\alpha)$ differ by at most $\frac\varepsilon2$ from $\int g_i$. The share in the claim lies between these two averages. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.arcs-uniformly
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: For an irrational rotation the averages of a continuous function converge uniformly to its integral.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: Squeeze the arc
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/ArcsUniformly.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.ArcsUniformly.arcsUniformly
+  scope: 'The whole statement, for every arc (open, closed or half-open, length 0 and 1 included), with one n_0
+    >= 1 for all starts. It follows the prose: explicit trapezoids g_1 <= 1_J <= g_2 with steep straight lines,
+    then parts (b) and (c) of the theorem on invariant means, then the share between the two averages.'

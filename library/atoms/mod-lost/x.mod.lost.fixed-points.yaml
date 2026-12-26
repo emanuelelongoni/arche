@@ -1,0 +1,29 @@
+id: x.mod.lost.fixed-points
+kind: problem
+cluster: mod-lost
+status: draft
+title: Which solutions come from above?
+gist: Find in three exact sequences which solutions at the end come from solutions in the middle, one of them with
+  the complex numbers that conjugation fixes.
+body: |-
+  (a) In the sequence $0\to\mathbb Z\xrightarrow4\mathbb Z\to\mathbb Z/4\to0$ solve $6x=0$ in each of the three groups. Which solutions in $\mathbb Z/4$ come from solutions in $\mathbb Z$?
+
+  (b) Do the same with $2x=0$ in $0\to\mathbb Z/2\xrightarrow2\mathbb Z/4\to\mathbb Z/2\to0$. Then find a homomorphism $\mathbb Z/2\to\mathbb Z/2$ that cannot be extended along the first map to $\mathbb Z/4$.
+
+  (c) Let $\sigma$ act on each of three abelian groups as an automorphism, and let $0\to A\to B\to C\to0$ be exact, with maps that commute with $\sigma$. For an abelian group $X$ with an automorphism $\sigma$ let $X^\sigma=\{x:\sigma(x)=x\}$. Show that $0\to A^\sigma\to B^\sigma\to C^\sigma$ is exact. Take the sequence $1\to\{1,-1\}\to\mathbb C^*\to\mathbb C^*\to1$ with $z\mapsto z^2$ as the second map and with complex conjugation as $\sigma$. What is lost at the right end?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.lost.solutions
+  capability: apply
+  reason: Maps from a cyclic group are the solutions of one equation.
+exercises:
+- atom: mod.lost.solutions
+  capability: apply
+- atom: mod.exact.hom
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,204 @@
+title: Where the symmetries see nothing
+question: What does a field know that its embeddings do not see?
+answer: >-
+  Every finite extension of characteristic $p$ has two layers. The embeddings see the lower one, which is separable, completely. Above it an embedding goes on in only one way, however large the degree is. What moves there is not a point to another point. It is a point by an infinitely small amount, and this is a derivation. The derivations see only the top step of the hidden layer, and below it one starts again with a smaller field. The dimension of the space of derivations over the large field is also the number of generators that the extension needs, as soon as it is not $0$. In characteristic $0$ there is no hidden layer, and one element always generates a finite extension.
+belongs: >-
+  A reading belongs if it asks how far embeddings describe a finite extension, and what describes the rest. When an irreducible polynomial can have a multiple root at all is known from the inquiry on places for a field. Extensions that are not algebraic, and derivations of them, belong to the inquiry on free parameters.
+readings:
+  - id: how-often-repeated
+    question: How often can a root of an irreducible polynomial be repeated?
+    role: spine
+    answer: >-
+      All its roots are repeated equally often. In characteristic $0$ this is once, and in characteristic $p$ it is a power of $p$, which one reads off from the exponents of the polynomial. So the derivative says whether a root is repeated, and not how often.
+    opening: >-
+      Let $t$ be a variable. The polynomial $X^6-t$ is irreducible over the rational functions in $t$, whether their coefficients are rational numbers or remainders modulo a prime number. How many different roots has it in a large field? With rational coefficients six, and modulo $5$ also six. Modulo $2$ there are three and modulo $3$ there are two. Is there any irreducible polynomial of degree $6$, over any field, with exactly five different roots?
+    able:
+      - find the number of different roots of an irreducible polynomial and their common multiplicity from its exponents
+      - say which numbers of different roots are possible for a given degree and characteristic
+      - decide whether a multiplication becomes diagonal over a larger field
+    needs:
+      places-for-a-field/when-do-roots-coincide: The derivative test, and that an irreducible polynomial with derivative $0$ is a polynomial in $X^p$.
+      symmetric-extension/what-may-roots-do: Each root of an irreducible polynomial can be carried to every other one.
+      polynomials/what-content-polynomial-carry: The lemma of Gauss. With it a polynomial of degree $1$ in $t$ is irreducible if its coefficients have no common factor.
+      seen-from-below/why-sums-stay-algebraic: The matrix of the multiplication by an element. Only the last section uses it.
+      invariant/when-there-basis-eigenvectors: When a matrix is diagonal in some basis. Only the last section uses it.
+    helps:
+      orbit-counting/average: There a quantity that is constant on each orbit is summed. Here the multiplicity of a root is such a quantity.
+    atoms: [fld.layers.equal-multiplicity, ring.multiple.largest, fld.layers.matrix]
+    shows:
+      terms: [ring.multiple.simple]
+      proofs: [fld.layers.equal-multiplicity.proof, ring.multiple.largest.proof, ring.multiple.order.proof, fld.layers.matrix.proof]
+      examples: [fld.layers.eg-powers]
+      refutes: [fld.layers.false-p-fold]
+    leaves:
+      ring.multiple.order: The exact multiplicity, contained in the first statement. Its proof is shown.
+      ring.multiple.descent: One step of taking out the exponent $p$. It is the step that is repeated in the proof on the largest exponent.
+      ring.multiple.characteristic-zero: Known from the page on roots that coincide.
+      ring.multiple.finite: Finite fields are perfect. Known.
+      ring.multiple.irreducible: An irreducible polynomial has a multiple root exactly if its derivative is $0$. Known.
+      ring.multiple.shape: A first form of the theorem, without the largest exponent.
+      ring.multiple.support: The derivative is $0$ exactly if all exponents are divisible by $p$. Known.
+      ring.multiple.test: At a simple root the derivative does not vanish. Known.
+      ring.multiple.zero-example: A reducible polynomial with derivative $0$. A drill.
+      ring.multiple.square-depth: The case $X^2-t$. A drill.
+    leads:
+      separable/two-layers: The number of different roots of one equation counts the embeddings of the field of one root. What happens for a whole extension?
+      annihilate/what-one-equation-tell: The matrix with the rows $(0,t)$ and $(1,0)$ has an irreducible characteristic polynomial, and yet in characteristic $2$ it is diagonal over no larger field. A theorem connects the two subjects here, since the matrix and the element satisfy the same equations.
+    note: >-
+      The wrong turn is that $f'=0$ makes each root repeated $p$ times. It breaks after one step, for $X^9-t$ in characteristic $3$: after $X^3$ has been replaced by a new letter one has to ask again. The proof that teaches most is the one by symmetry, two lines without any calculation. The exponent comes from the shorter proof with formulas. The answer to the opening is that $6$, $3$ and $2$ are all there is for degree $6$. The number of roots divides $6$, and the quotient is a power of a prime number or $1$. Recall the word separable, for a polynomial without multiple roots, before the theorem on the largest exponent. The picture is six dots on a circle that run together in pairs or in triples. Say that it shows a number and not places in a plane. The section on matrices is a second look at the end and may be folded. Close with x.fld.layers.degree-twelve.
+
+  - id: when-one-element-enough-generate
+    question: When is one element enough to generate an extension?
+    role: spine
+    answer: >-
+      For a finite extension, exactly if there are only finitely many fields in between. For a finite separable extension this is always so. If the small field is infinite as well, then the elements that fail lie in finitely many smaller subspaces, so nearly every element generates.
+    opening: >-
+      Choose three digits $b,c,d$ and write down the one number $b\sqrt2+c\sqrt3+d\sqrt6$. From this number alone all three square roots can be recovered, by adding, multiplying and dividing with rational numbers. This works for $972$ of the $1000$ choices. The $28$ that fail are easy to guess, if one starts with $5\sqrt2$. But why does every other choice work?
+    able:
+      - find a generator of a separable extension and prove that it is one by counting its images
+      - show that an extension has no single generator
+      - recover the generators from a combination of them
+    needs:
+      places-for-a-field/how-many-places: The number of embeddings, and that an embedding of $K(a)$ is determined by the image of $a$.
+      adjoin/there-field-where-nothing-missing: A vector space over an infinite field is not a union of finitely many proper subspaces.
+      seen-from-below/one-equation-or-none: The minimal polynomial over a larger base divides the one over the smaller base.
+      cyclic/units-prime: The nonzero elements of a finite field are the powers of one of them. Only the case of finite fields uses it.
+    helps:
+      separable/how-often-repeated: The word separable for polynomials.
+    atoms: [fld.galois.primitive, fld.layers.finitely-many]
+    shows:
+      proofs: [fld.galois.primitive.proof-by-places, fld.galois.primitive.proof-by-exceptions, fld.layers.finitely-many.proof]
+      examples: [fld.layers.eg-digits]
+      refutes: [fld.layers.false-sum, fld.galois.false-primitive]
+    leaves:
+      fld.finite.quoted-primitive: The case of finite fields, contained in the theorem.
+    leads:
+      split-ring/many-ideals: Let $\Omega$ be a field in which all $n$ places of a finite separable extension $L$ lie. The element $\gamma$ generates $L$ over $K$ exactly if its $n$ coordinates in the product $L\otimes_K\Omega\cong\Omega^n$ are different. By the theorem on several coprime factors this means that its powers span the product over $\Omega$.
+      annihilate/when-one-vector-carry-whole: That $\gamma$ generates $L$ means that the powers of the multiplication by $\gamma$ carry the vector $1$ everywhere. It is the same statement in other words.
+      galois/why-nothing-lost-either-direction: There are finitely many fields in between. Can one list them?
+      separable/two-layers: If a finite extension needs more than one generator, it is not separable. What is in it that the embeddings do not see?
+    note: >-
+      The wrong turn is to take the sum of the generators. Two cube roots of $2$ add up to an element of degree $3$, and their difference works. A second one is that a clever combination always works. In $\mathbb F_p(x,y)$ over $\mathbb F_p(x^p,y^p)$ every element has a degree of at most $p$, and the extension has degree $p^2$.
+      Show the proof by places first. It uses only what the reader has and says which elements fail. The proof by exceptions calculates and is needed later, because only one of the two generators has to be separable there. The proof that teaches most is the first half of the theorem on finitely many fields. A field in between is remembered by the coefficients of one factor. The proof of fld.galois.primitive by intermediate fields uses the correspondence, which comes later, so leave it out. The picture is the space of the triples $(b,c,d)$ with its three axes as the bad choices. The answer to the opening is that two images can agree only on such an axis. End with a sentence on characteristic $p$, since the opening has none: only what the embeddings do not see can make one element too few. Close with x.fld.layers.bounded.
+
+  - id: two-layers
+    question: Can one separate the part of an extension that the embeddings do not see?
+    role: spine
+    answer: >-
+      Yes, if it is put on top. The separable elements form a field, the embeddings of this field are as many as its degree, and each goes on to the whole extension in exactly one way. The hidden part need not have elements of its own above the small field. It has them if the extension is normal.
+    opening: >-
+      Calculate modulo $2$. A root $a$ of $X^6-t$ generates a field of degree $6$, and it has only three embeddings into a large field. The culprit is easy to find. It is $a^3$, a new square root of $t$: the other square root would be $-a^3$, and this is the same. Now take two variables $s$ and $t$ and a root $a$ of $X^4+sX^2+t$. The field has degree $4$ and only two embeddings. Again something hides, and again it should be a new square root of an element of the small field. Find it.
+    able:
+      - find the separable layer and the number of embeddings for an extension with one generator
+      - decide in examples whether the hidden part can be put below
+      - find the lower hidden layer of a normal extension from its automorphisms, and the degree of the separable one
+    needs:
+      separable/how-often-repeated: A root to a suitable power $p^k$ is a root of a separable polynomial.
+      places-for-a-field/when-do-roots-coincide: The separable elements form a field.
+      places-for-a-field/how-many-places: A separable extension has as many embeddings as its degree.
+      places-for-a-field/every-or-none: Normal extensions.
+      symmetric-extension/what-may-roots-do: In a normal extension automorphisms carry a root to every other root. This is used only for normal extensions.
+      symmetric-extension/what-remains: A finite group of automorphisms fixes a field whose degree below is the order of the group. This is used only for normal extensions, and it is quoted there.
+    helps:
+      complements/no-copy: A group with a normal subgroup that has no complement is a similar disappointment. The two are only alike.
+    atoms: [fld.layers.two-layers, fld.layers.normal-layers]
+    shows:
+      terms: [fld.choices.pure, fld.embeddings.separable]
+      proofs: [fld.layers.two-layers.proof, fld.layers.normal-layers.proof]
+      refutes: [fld.layers.false-below]
+    leaves:
+      fld.choices.pure-test: The test for characteristic $2$ and one generator. Its first sentence follows from parts (a) and (b) of the theorem. That such an extension is normal is a line, because every minimal polynomial divides some $(X-a)^{q}$.
+      fld.choices.square-law: The square of a difference in characteristic $2$. Known for every $p$.
+      fld.choices.roots: The number of different roots as a degree. Contained in the theorem.
+    leads:
+      symmetric-extension/seen-from-itself: Let $\Omega$ be a normal extension of $K$ that contains $L$. Then $L\otimes_K\Omega$ is a product of $[S:K]$ rings, each with one maximal ideal and of dimension $[L:S]$. The theorem on tensor products, applied to a generator of $S$, gives $[S:K]$ factors $\Omega$. In $L\otimes_S\Omega$ every element has an iterated $p$th power in $\Omega$, so the elements that are not nilpotent are invertible. The first layer is the number of factors, and the second makes the nilpotent elements in each.
+      separable/what-replaces-symmetry-when-there: Above the separable layer no embedding has a choice. Can anything move?
+    note: >-
+      The wrong turn is the symmetry between the layers. As the separable elements form a field, so do the elements that every embedding sends to the same point, and one expects the rest to be separable over it. For $X^6-t$ this is right, in characteristic $2$ and in characteristic $3$. It breaks at the second example of the opening: there is no new square root of an element of the small field at all. Let the reader look for one before saying so. The proof that teaches most is the witness: square the quadratic equation, and use that there is only one minimal polynomial.
+      The atoms call an extension purely inseparable if every element has only one root of its minimal polynomial, and the page describes the same elements by a power $a^{q}$ in the small field. Give the reason in two lines. If $f=g(X^q)$ with $g$ separable has one root, then so has $g$, so $\deg g=1$. For one generator say what $S$ is: with $f=g(X^q)$ it is $K(a^q)$. This is in the remarks of the proof on two layers. Below, the letter $S$ is a field, and on an earlier page it was the set of the embeddings. A footnote is enough.
+      The picture is two towers side by side. On the left $K$, $S$, $L$, with branches from $K$ to $S$ and single lines from there to $L$. On the right $K$, $P$, $L$ with a question mark at $P$, which in the example is $K$. Do $X^6-t$ before the general theorem. The theorem on normal extensions is a last section with a short proof. It implies that the normal closure of the second example has hidden elements above $K$, and a line finds them: the sum of the two roots is a square root of $s$, and their product is one of $t$. The sixth root in characteristic $3$ (x.fld.layers.sixth-root) is a worked example. Close with x.fld.layers.two-sextics.
+
+  - id: what-replaces-symmetry-when-there
+    question: What can move when there is only one embedding?
+    role: spine
+    answer: >-
+      Infinitely small amounts can move. Suppose that all $p$th powers of a field lie in the smaller field, and that the degree is finite. Then no embedding moves any element to another place, in however large a field. But with $\varepsilon^2=0$ the map $a\mapsto a+D(a)\varepsilon$ respects sums and products exactly if $D$ is additive and satisfies the product rule. Such a map is called a derivation. The derivations that are $0$ on the small field form a space over the large field, and under this assumption they together send nothing else to $0$. So every element outside the small field can move. In general, a finite extension of characteristic $p$ is separable exactly if there are none over the small field except $0$.
+    opening: >-
+      Calculate modulo $3$ with a variable $x$, and keep only the cube $x^3$ fixed. Where else could $x$ go? Nowhere: from $y^3=x^3$ follows $(y-x)^3=y^3-x^3=0$, so $y=x$. Now allow one more number $\varepsilon$, not $0$, with $\varepsilon^2=0$. Then $(x+\varepsilon)^3=x^3+3x^2\varepsilon=x^3$. So $x$ can move after all, by an amount whose square is $0$. If $x$ moves to $x+\varepsilon$, where does $\frac1{1+x}$ go?
+    able:
+      - find all derivations of an extension with one generator
+      - find the coordinates of an element by differentiating
+      - decide with derivations whether a finite extension is separable
+    needs:
+      separable/two-layers: Some iterated $p$th power of every element is separable.
+      seen-from-below/one-equation-or-none: The field of one element as a quotient of the polynomials, and the powers of the element as a basis.
+      kill/maps-out: A map from a quotient is a map that vanishes on what was made zero.
+    helps:
+      derivative-first/what-rules: The product rule for functions, from which the word derivation comes.
+    atoms: [fld.layers.first-order, fld.inseparable.derivations, fld.layers.no-derivations]
+    shows:
+      proofs: [fld.layers.first-order.proof, fld.inseparable.derivations.proof, fld.layers.no-derivations.proof]
+      examples: [fld.layers.eg-taylor]
+    leaves:
+      ring.differentials.separable: The same criterion for all finitely generated extensions. Its proof is longer and belongs with differentials.
+    leads:
+      separable/how-many-generators: The dimension of the space of derivations counts something else as well.
+      transcendence/what-derivations-see: For fields with free parameters the same product rule is used. The theorem there treats separable, inseparable and free elements together.
+      schemes/what-scheme-known-by: A map over $K$ from a $K$-algebra to the numbers $a+b\varepsilon$ with $a,b\in K$ and $\varepsilon^2=0$ is a point with coordinates in $K$ together with a tangent vector there. The calculation is the one of this page.
+    note: >-
+      The wrong turn is that the inclusion is the only map over $K$, so there is nothing to work with. The opening proves it. The last step needs a target in which a cube is $0$ only for $0$. Among the numbers $a+b\varepsilon$ this fails. The answer to the opening is $\frac1{1+x}-\frac1{(1+x)^2}\varepsilon$, and the reader meets the derivative there without a limit. Then comes the Taylor formula, which finds the coordinates of a function over the cubes. For $\sqrt[3]2$ in characteristic $0$ it is the other way round: a larger field offers it two other places, and $(\sqrt[3]2+u\varepsilon)^3=2$ forces $u=0$. Say this before the general theorem. Say also what the derivations miss. For $K=\mathbb F_p(t)$ and $a^{p^2}=t$ every derivation of $K(a)$ over $K$ is $0$ at $a^p$, though $a^p$ is hidden from the embeddings too.
+      The proof that teaches most is the third step for derivations, first for one generator. The only condition on $D(x)$ is that the derivative of $X^p-x^p$, taken at $x$, times $D(x)$ is $0$, and this condition is empty. What made separability fail is what lets the derivations live. The picture has arrows between different dots on the left, for the embeddings of a separable extension. On the right there is one dot with a small arrow that has a direction and no end. Close with x.fld.layers.derivations-of-one-root.
+
+  - id: how-many-generators
+    question: How many elements does one need to generate a finite extension?
+    role: tangent
+    answer: >-
+      As many as the space of derivations has dimensions over the large field, and at least one if the extension is not trivial. Separable elements cost nothing in addition. So one $p$th root and a hundred square roots of elements of the small field can be replaced by one element, if $p$ is not $2$, but two independent $p$th roots cannot.
+    opening: >-
+      Calculate modulo $3$, with a variable $t$. Adjoin $i$ with $i^2=-1$ and $b$ with $b^3=t$. The degree is $6$. Now take only the sum $\gamma=b+i$ and cube it: $\gamma^3=t+i^3=t-i$. So $i=t-\gamma^3$, and $b=\gamma-i$. One element was enough. Can two cube roots, of two independent variables, be packed into one element in the same way? And how many elements does one need for the cube roots of three independent variables and ten square roots of elements of the small field?
+    able:
+      - find the least number of generators of a given finite extension
+      - build an extension that needs exactly $m$ generators
+    needs:
+      separable/what-replaces-symmetry-when-there: The space of derivations, and that a separable extension has none except $0$.
+      separable/when-one-element-enough-generate: Two generators can be merged into one if one of them is separable and the small field is infinite.
+      separable/two-layers: The separable layer.
+    atoms: [fld.layers.exchange, fld.layers.generators]
+    shows:
+      proofs: [fld.layers.exchange.proof, fld.layers.generators.proof]
+      examples: [fld.layers.eg-one-cube-root]
+    leads:
+      matroids/what-independence-without-vectors: Call elements independent if none lies in the field generated by the others over a field that contains all $p$th powers. The theorem on exchange is what makes this, on every finite set of elements, an independence in the sense of matroids.
+      transcendence/what-algebraic-independence: Free parameters satisfy an exchange property of the same form, with the word algebraic in the place of generated.
+    note: >-
+      For two cube roots the reader finds a one-line reason: every element has its cube in the small field, so its degree is at most $3$, and the extension has degree $9$. Then the mixed case needs more. One wrong turn is to spend one generator on each layer. In the opening this gives two, and one is enough. Another is to count those of the given generators that are not separable. For $K(b,b+i)$ this gives two, and again one is enough. What counts is independence over the field $KL^p$. The proof that teaches most is that $n$ elements are enough, because it brings the three pages before it together. The picture is a square of nine points for the products $b^jc^k$ of two cube roots, with the separable part as a shadow behind it. A line of three points is what one element can reach. Close with x.fld.layers.exactly-m.
+
+  - id: one-theorem-behind-both
+    question: Which spaces of derivations come from a field in between, and why does the answer resemble that of Galois?
+    role: bridge
+    joins: [galois]
+    answer: >-
+      Let the $p$th powers of $L$ lie in $K$, and let $[L:K]$ be finite. The derivations of $L$ over $K$ form a space over the large field $L$. A subspace over $L$ comes from a field in between exactly if it contains with $D$ and $E$ also $DE-ED$ and the $p$-fold composition $D^p$. A group of automorphisms and such a space of derivations both generate a ring of additive maps of the large field, together with the multiplications. Every such ring of finite dimension $r$ consists of all maps that are linear over one subfield, and the large field has degree $r$ over it.
+    opening: >-
+      Calculate modulo $2$ with two variables $x$ and $y$. A derivation is known if one knows where it sends $x$ and $y$. Let $E$ send $x$ to $1$ and $y$ to $x^2$. Then it sends $y+x^3$ to $x^2+3x^2=0$, and all elements that it sends to $0$ form a field of degree $2$ over the field of the squares. Let $D$ send $x$ to $1$ and $y$ to $x$. It looks just as harmless, but it sends no more elements to $0$ than all derivations together do. Before you search for the reason, find out what $D$ does if you apply it twice.
+    able:
+      - test whether a line of derivations in two variables and characteristic $2$ belongs to a field in between, and find the field
+      - derive Artin's theorem on fixed fields from the theorem on rings of maps
+    needs:
+      separable/what-replaces-symmetry-when-there: Derivations over a field that contains all $p$th powers, and what they leave in place.
+      galois/why-nothing-lost-either-direction: The correspondence for groups, with which this one is compared.
+      galois/what-group-automorphisms-fix: Different automorphisms are linearly independent.
+      rank/why-row-rank-column-rank: The theorem for finite matrices. Here the table has $r$ rows and one column for each element of $L$. If the rows are independent, the columns span $L^r$, because a proper subspace satisfies a linear equation that is not trivial. So $r$ of them form an invertible matrix.
+    helps:
+      two-orders/fits-all-of-these: Two lists that are read in opposite directions.
+    atoms: [fld.layers.rings-of-maps, fld.inseparable.jacobson, fld.galois.artin]
+    shows:
+      proofs: [fld.layers.rings-of-maps.proof, fld.inseparable.jacobson.proof-by-rings, fld.galois.artin.proof-by-rings]
+      examples: [fld.inseparable.eg-two-variables]
+    leads:
+      galois/why-nothing-lost-either-direction: The theorem on rings of maps gives the degree in both correspondences, for groups and for derivations. What remains special in each case is to recognise which rings occur.
+      manifolds/how-vector-field-move-points: The condition on $DE-ED$ also decides when a family of directions in space is tangent to surfaces. The two theorems are only alike, and the condition on $D^p$ has no counterpart there.
+    note: >-
+      Write this page after the inquiry on the correspondence. The wrong turn is that every subspace over $L$ comes from a field, as every subgroup does in the theorem of Galois. It breaks at $D=\partial_x+x\,\partial_y$. We have $D^2=\partial_y$, so what $D$ sends to $0$ both partial derivatives send to $0$, and the line of $D$ and the whole plane leave the same elements in place. In characteristic $2$ the condition on $DE-ED$ follows from the other one, by $(D+E)^2-D^2-E^2=DE+ED$, and on a line it is automatic. For larger $p$ it follows too, for spaces over $L$. One compares the coefficients of $t$ in $(t\,bD+E)^p$ for $b\in L$. No atom holds this yet, so say only that neither the example nor the problem shows the condition at work alone, and that the proof uses it to sort products.
+      Do the theorem on rings of maps in full, the theorem of Artin in six lines, and one line of derivations in full. For a line $LD$ with $D^p\in LD$ the ring is spanned by $1,D,\dots,D^{p-1}$. The general proof, where products have to be sorted, may be folded. The proof that teaches most is the second step of the theorem on rings of maps: with a dual basis, every value of a basis element is a constant. It needs half a page. The proof of Jacobson's theorem here avoids the long calculation with a Taylor formula (fld.inseparable.jacobson.proof), which can be named.
+      The picture has two columns, one for the automorphisms and one for the derivations. In each the maps are joined to the multiplications in a ring, and one arrow leads from the rings to the fields below. Close with x.fld.layers.lines.

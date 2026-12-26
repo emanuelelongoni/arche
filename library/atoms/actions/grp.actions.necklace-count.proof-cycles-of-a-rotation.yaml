@@ -36,6 +36,17 @@ annotations:
   - '[[grp.actions.colouring-count]], [[grp.foundations.order-of-power]], [[grp.foundations.elements-of-order-d-in-cyclic]].'
   packaging:
   - 'Direct: compute each term, then regroup a sum.'
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: The number of necklaces is the average number of colourings fixed by a rotation. The rotation by $j$
+    beads has $\gcd(n,j)$ cycles, so it fixes $k^{\gcd(n,j)}$ colourings.
+  distance: 1
+  span: whole
+- atom: tech.count-elements-by-order
+  citation: The $n$ rotations are sorted by their order $d$. There are $\varphi(d)$ of order $d$, all with $n/d$
+    cycles, so the sum over rotations becomes a sum over divisors.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply

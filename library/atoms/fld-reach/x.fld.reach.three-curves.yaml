@@ -1,0 +1,26 @@
+id: x.fld.reach.three-curves
+kind: problem
+cluster: fld-reach
+status: draft
+title: Which curves cost only one square root?
+gist: The subtraction that works for two circles is tried on other pairs of curves, where it may work or fail.
+body: |-
+  (a) Find the common points of the circles $x^2+y^2=1$ and $(x-1)^2+(y-1)^2=2$. Which square root do they need?
+
+  (b) Let $F$ be a subfield of $\mathbb R$, and let $y=ax^2+bx+c$ and $y=a'x^2+b'x+c'$ be two different parabolas with coefficients in $F$. Show that for each common point there is a $d\in F$ with $d\ge0$ such that both coordinates lie in $F(\sqrt d)$.
+
+  (c) Find the common points of the parabolas $y=x^2$ and $y^2=2x$. Why does the argument of (b) fail?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.one-root
+  capability: apply
+  reason: Two circles meet in points with one square root.
+exercises:
+- atom: fld.reach.one-root
+  capability: apply
+cue: named
+difficulty:
+- notation

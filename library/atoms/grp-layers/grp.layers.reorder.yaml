@@ -1,0 +1,25 @@
+id: grp.layers.reorder
+kind: statement
+cluster: grp-layers
+status: draft
+title: Products in another order
+gist: Two products of the same elements in different orders lie in the same coset of the derived subgroup.
+body: |-
+  Let $G$ be a group with the derived subgroup $G'$, let $g_1,\dots,g_n\in G$ and let $\sigma$ be a permutation of $1,\dots,n$. Then
+  $$g_{\sigma(1)}g_{\sigma(2)}\cdots g_{\sigma(n)}\in g_1g_2\cdots g_n\,G' .$$
+
+  For example, if one multiplies all six elements of $S_3$, each once, in any order, the result is always a transposition. For the eight elements of the quaternion group it is always $1$ or $-1$.
+
+  It is known that for a finite group and all of its elements, each once, the products fill the whole coset (Dénes and Hermann, $1982$). This is not proved here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: read
+  reason: The quotient by the derived subgroup is commutative.
+relations:
+- relation: illuminates
+  target: grp.solvable.derived-subgroup
+  reason: It says what this subgroup measures.

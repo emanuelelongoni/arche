@@ -13,6 +13,10 @@ rmSync(PACK, { recursive: true, force: true });
 const { atoms, bytes } = writePack();
 const plan = JSON.stringify(readPlan(ROOT));
 writeFileSync(path.join(PACK, "plan.json"), plan);
+const { countFacts, WELCOME } = await import("../lib/welcome.ts");
+const facts = countFacts();
+writeFileSync(WELCOME, JSON.stringify(facts));
+console.log(`${facts.certified} of ${facts.proofs} proofs have a certificate; ${facts.readings} readings in ${facts.subjects} subjects`);
 const index = make();
 let size = 0;
 for (const [part, data] of Object.entries(packed(index))) {

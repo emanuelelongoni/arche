@@ -28,6 +28,13 @@ source:
   original: true
 references: []
 proves: nt.elementary-primes.chebyshev
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: The integral of $x^k(1-x)^k$ from $0$ to $1$, multiplied by $L_{2k+1}$, is a positive whole number,
+    so at least $1$. The integral is at most $4^{-k}$, so $L_{2k+1}\ge4^k$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: nt.elementary-primes.mangoldt
   capability: apply

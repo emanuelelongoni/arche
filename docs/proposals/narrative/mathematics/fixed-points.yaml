@@ -1,0 +1,66 @@
+# Mathematics that the page states in its own words and that no atom holds, with certificates by Opus 5.6 subagents.
+- id: m1
+  place: Opening
+  claim: Turning the 243 colourings of a ring of five beads by three colours, exactly 3 colourings are fixed by
+    the turn by one place, and every other orbit has exactly five members.
+  lean:
+    path: lean/Arche/Developments/Levels/FixedPoints.lean
+    declaration: Arche.Developments.Levels.FixedPoints.m1
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m2
+  place: Five beads and four
+  claim: 'Turning the 81 colourings of a ring of four beads by three colours: 3 orbits of one, 3 orbits of two,
+    18 orbits of four. 78 is even and not divisible by 4.'
+  lean:
+    path: lean/Arche/Developments/Levels/FixedPoints.lean
+    declaration: Arche.Developments.Levels.FixedPoints.m2
+    scope: The whole claim. The congruence for groups of prime power order belongs to an atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m3
+  place: Beads from a group
+  claim: In a finite group G there are |G|^4 tuples (a,b,c,d,f) with abcdf = e, and if abcdf = e then bcdfa = e.
+    If 5 divides |G|, the number of a with a^5 = e is a multiple of 5.
+  lean:
+    path: lean/Arche/Developments/Levels/FixedPoints.lean
+    declaration: Arche.Developments.Levels.FixedPoints.m3
+    scope: The whole claim. That there is an element of order five follows from it, and Cauchy's theorem is an atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m4
+  place: Reading from another bead
+  claim: If abcdf = x then bcdfa = a^-1 x a. In a group of order p^n, n at least 1, some element other than e commutes
+    with everything. (The second is an atom; cite it.)
+  lean:
+    path: lean/Arche/Developments/Levels/FixedPoints.lean
+    declaration: Arche.Developments.Levels.FixedPoints.m4
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m5
+  place: Numbers on the beads
+  claim: Threading 0,1,2,3,4 on a ring, up to turning, gives 24 rings. Adding 1 to every number modulo 5 fixes exactly
+    4 of them, those with a constant step.
+  lean:
+    path: lean/Arche/Developments/Levels/FixedPoints.lean
+    declaration: Arche.Developments.Levels.FixedPoints.m5
+    scope: The whole claim, for five beads. For every prime it is Wilson's theorem, an atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound

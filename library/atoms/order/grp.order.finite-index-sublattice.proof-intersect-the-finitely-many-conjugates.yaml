@@ -22,20 +22,20 @@ source:
   last: 268
 cited_uses:
 - atom: grp.cosets.conjugate-subgroup
-  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
-    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]], [[grp.cosets.conjugate-subgroup]],
+    [[grp.cosets.core]].'
 - atom: grp.cosets.core
-  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
-    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]], [[grp.cosets.conjugate-subgroup]],
+    [[grp.cosets.core]].'
 - atom: grp.cosets.index-multiplicative
-  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
-    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]], [[grp.cosets.conjugate-subgroup]],
+    [[grp.cosets.core]].'
 - atom: grp.cosets.normaliser
-  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
-    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]], [[grp.cosets.conjugate-subgroup]],
+    [[grp.cosets.core]].'
 - atom: grp.cosets.poincare
-  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]],
-    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.core]].'
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.poincare]], [[grp.cosets.normaliser]], [[grp.cosets.conjugate-subgroup]],
+    [[grp.cosets.core]].'
 proves: grp.order.finite-index-sublattice-and-core
 scope_review: reconciled
 references:
@@ -69,3 +69,11 @@ requires:
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
   reason: The intersection and the generated join both have finite index, giving a sublattice.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FiniteIndexSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FiniteIndexSubgroups.finite_index_sublattice
+  scope: 'For every group: the subgroups of finite index form an up-set containing G and closed under meet and join,
+    with the divisibility of indices and the product bound for an intersection, and the core of such an H is a normal
+    subgroup inside H of finite index divisible by [G:H]. As in the prose, H has m conjugates with m at most [G:H],
+    and the index of the core is at most [G:H] to the power m. The tower law and Poincare''s bound for two subgroups
+    come from Mathlib.'

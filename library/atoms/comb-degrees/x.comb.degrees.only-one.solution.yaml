@@ -1,0 +1,47 @@
+id: x.comb.degrees.only-one.solution
+kind: solution
+cluster: comb-degrees
+status: draft
+title: Neighbours that contain each other
+gist: An exchange is possible exactly if two vertices have neighbours that the other one lacks, and joining i and
+  j for i + j greater than n gives nested neighbours.
+body: |-
+  *The answer*
+
+  (b) Join different $i$ and $j$ exactly if $i+j>n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. An exchange that replaces $ab$ and $cd$ by $ac$ and $bd$ is possible exactly if $a\ne d$ are vertices different from $b$ and $c$ such that $a$ is a neighbour of $b$ and not of $c$, and $d$ is a neighbour of $c$ and not of $b$. So no exchange is possible if and only if the condition holds for all $x=b$ and $y=c$. If an exchange is possible, it leads to another graph with the same degrees. If none is possible, there is no other one by [[comb.degrees.connected]].
+
+  *Step 2.* Part (b) holds. If $x<y$ and $j\ne y$ is a neighbour of $x$, then $j+y>j+x>n$, so $j$ is a neighbour of $y$. So the condition of (a) holds. The vertex $i$ is joined to the $i$ numbers from $n-i+1$ to $n$, except itself. It belongs to these numbers exactly if $2i>n$. So the degree of $i$ is $i$ for $2i\le n$ and $i-1$ for $2i>n$. These are all numbers from $1$ to $n-1$, and only $\lfloor\frac n2\rfloor$ occurs twice. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.degrees.only-one
+requires:
+- atom: comb.degrees.connected
+  capability: apply
+  reason: If no exchange is possible, there is no other graph with these degrees.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No exchange
+- id: s2
+  output: Part (b) holds.
+  title: Many degrees
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Exchange.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Exchange.onlyOne
+  scope: 'Part (a) for every finite graph, by the criterion for a possible exchange and comb.degrees.connected.
+    Part (b) for all n >= 2 and the graph with i, j joined exactly if they are different and i + j > n: the degree
+    of each vertex, the values 1, ..., n-1, the fact that only the value floor(n/2) occurs twice, and that no other
+    graph has the same degree at each vertex, by part (a). The vertices are numbered from 0 in the formal text.'

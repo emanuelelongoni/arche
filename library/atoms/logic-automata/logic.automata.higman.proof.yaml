@@ -47,6 +47,12 @@ hypotheses:
 - hypothesis: The alphabet is finite.
   used_in:
   - s2
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: In a bad sequence no word arises from a later one by deleting letters. One with words as short as possible,
+    one after another, is chosen. Removing a common first letter gives a smaller bad sequence.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Automata/Higman.lean
   declaration: Arche.Lessons.Automata.Higman.higman

@@ -38,17 +38,13 @@ source:
   last: 352
 cited_uses:
 - atom: grp.cosets.coset-equality
-  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.cosets.set-product-laws
-  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.foundations.subgroup
-  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].'
 proves: grp.cosets.cosets-characterised
 scope_review: reconciled
 references:
@@ -74,3 +70,11 @@ requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Inverts the element gk of a coset.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/OrbitsAndCosetPartitions.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.OrbitsAndCosetPartitions.cosets_characterised
+  scope: 'Both parts for an arbitrary group: when gH is a subgroup, the equivalence of the three conditions for
+    a nonempty subset, and for each s in S the two translated subgroups, their uniqueness, S = s(s⁻¹S) and Ss⁻¹
+    = s(s⁻¹S)s⁻¹. The closing sentences are included: cosets are exactly the nonempty subsets closed under ab⁻¹c,
+    and each left coset is a right coset of some subgroup and conversely. The proof follows the prose, with the
+    one-step subgroup test from Mathlib.'

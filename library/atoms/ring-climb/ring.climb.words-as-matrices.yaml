@@ -1,0 +1,22 @@
+id: ring.climb.words-as-matrices
+kind: statement
+cluster: ring-climb
+status: draft
+title: Words are matrices
+gist: Different products of two integer matrices A and B are different matrices, so a word can be read off from
+  its product.
+body: |-
+  (a) Send the letters $a$ and $b$ to
+  $$A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$$
+  and each word to the product of the matrices of its letters, the empty word to the identity matrix. Then different words in $a$ and $b$ have different matrices.
+
+  (b) Let $C$ be a finite set of letters. There is an injective map from the words over $C$ to the integer matrices with two rows and two columns that sends the word $vw$ to the product of the matrices of $v$ and $w$, and the empty word to the identity matrix.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: grp.free.sanov-subgroup
+  reason: There two matrices of the same form, with 2 in the place of 1, generate a free group, and inverses are
+    allowed.

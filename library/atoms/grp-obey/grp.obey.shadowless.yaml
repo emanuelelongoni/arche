@@ -1,0 +1,29 @@
+id: grp.obey.shadowless
+kind: statement
+cluster: grp-obey
+status: draft
+title: A group without a shadow that is larger than A5
+gist: The group given by (ab)^2 = a^3 = b^5 has no commutative quotient except the trivial one, maps onto A5, and
+  has a central element that this map does not see.
+body: |-
+  Let $G=\langle a,b\mid (ab)^2=a^3=b^5\rangle$.
+
+  (a) Every homomorphism from $G$ to a commutative group sends everything to $e$.
+
+  (b) There is a homomorphism from $G$ onto $A_5$ with $a\mapsto(1\,2\,3)$ and $b\mapsto(1\,3\,5\,2\,4)$, where the right factor of a product acts first.
+
+  (c) The element $z=a^3$ commutes with every element of $G$, and $G/\langle z\rangle\cong A_5$. But $z\ne e$. So $G$ has more than $60$ elements.
+
+  A coset table made by a machine shows that $G$ has $120$ elements. This number is not proved here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: read
+  reason: Homomorphisms to a commutative group are solutions of linear equations.
+relations:
+- relation: illuminates
+  target: tech.abelianise.false-trivial-abelianisation-means-trivial
+  reason: A further group that the exponent sums do not show.

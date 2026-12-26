@@ -2,9 +2,9 @@ id: grp.cosets.normalising-product.proof-move-the-normalised-factor
 kind: proof
 cluster: cosets
 status: draft
-body: For every k in K, kHk⁻¹=H gives kH=Hk. Taking unions gives KH=HK. The product contains the identity,
-  its square lies in H(KH)K=HK, and its inverse set is KH=HK. Thus it is a subgroup. Conjugation by each
-  factor preserves H, so conjugation by every hk preserves H.
+body: For every k in K, kHk⁻¹=H gives kH=Hk. Taking unions gives KH=HK. The product contains the identity, its square
+  lies in H(KH)K=HK, and its inverse set is KH=HK. Thus it is a subgroup. Conjugation by each factor preserves H,
+  so conjugation by every hk preserves H.
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
@@ -20,3 +20,10 @@ requires:
   reason: Regroups the product of HK with itself and inverts it.
 proves: grp.cosets.normalising-product
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/PermutingProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.PermutingProducts.normalising_product
+  scope: If kHk⁻¹ = H for every k in K, then HK = KH, and HK is the carrier of a subgroup that contains H and in
+    which H is normal, for arbitrary subgroups of any group. As in the prose, kH = Hk is proved for each k and the
+    union is taken, the subgroup axioms are checked on the set HK by regrouping and inverting products of sets,
+    and conjugation by hk is seen to fix H.

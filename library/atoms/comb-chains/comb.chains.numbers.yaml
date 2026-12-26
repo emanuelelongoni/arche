@@ -1,0 +1,30 @@
+id: comb.chains.numbers
+kind: statement
+cluster: comb-chains
+status: draft
+title: Summing is dividing by 1 - X
+gist: On the ordered whole numbers the functions that depend only on a difference multiply like power series, so
+  adding up and taking differences are 1/(1-X) and 1-X.
+body: |-
+  Let the whole numbers $0<1<2<\cdots$ have their usual order, and let $R$ be a commutative ring with $1$. For a sequence $a=(a_0,a_1,\ldots)$ in $R$ let $\alpha_a(i,j)=a_{j-i}$ for $i\le j$.
+
+  (a) For sequences $a$ and $b$ and all $i\le j$
+  $$\sum_{i\le k\le j}\alpha_a(i,k)\,\alpha_b(k,j)$$
+  is the coefficient of $X^{j-i}$ in the product of the power series $\sum a_nX^n$ and $\sum b_nX^n$.
+
+  (b) We have $\mu(i,i)=1$, $\mu(i,i+1)=-1$ and $\mu(i,j)=0$ for $j\ge i+2$. So $f(n)=\sum_{k\le n}g(k)$ for all $n$ if and only if $g(0)=f(0)$ and $g(n)=f(n)-f(n-1)$ for all $n\ge1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.mobius
+  capability: read
+  reason: The product of functions of two variables and the function that undoes a sum are taken from there.
+- atom: comb.genfun.ordinary
+  capability: read
+  reason: Sequences are written as power series.
+relations:
+- relation: illuminates
+  target: comb.order.mobius
+  reason: The proof there inverts 1 + n by the geometric series, and here the geometric series is the usual one.

@@ -1,0 +1,31 @@
+id: x.top.choices.roots
+kind: problem
+cluster: top-choices
+status: draft
+title: When does a power have a continuous root?
+gist: The roots of a function on the circle form a torsor. Compute its class.
+body: |-
+  Let $S^1$ be the circle of the complex numbers of absolute value $1$, let $m\ge2$ and $n$ be integers, and let $\mu_m=\{\zeta\in\mathbb C:\zeta^m=1\}$. For open $U\subseteq S^1$ let $T(U)$ be the set of all continuous $r:U\to\mathbb C$ with $r(z)^m=z^n$ for all $z\in U$.
+
+  (a) Show that $T$ is a torsor under the constant sheaf with the group $\mu_m$. The group is written with multiplication here.
+
+  (b) Cover the circle by the three open arcs $U_0$, $U_1$, $U_2$ of all $e^{2\pi ix}$ with $x$ in $(-\frac14,\frac14)$, $(\frac1{12},\frac7{12})$ and $(\frac5{12},\frac{11}{12})$. Choose a root on each arc and find the cocycle.
+
+  (c) For which $m$ and $n$ is there a continuous function $r$ on the whole circle with $r(z)^m=z^n$?
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.choices.torsor
+  capability: read
+  reason: The roots form a torsor.
+- atom: top.choices.classes
+  capability: read
+  reason: The class decides whether there is a root on the whole circle.
+exercises:
+- atom: top.choices.classes
+  capability: apply
+cue: named
+difficulty:
+- length

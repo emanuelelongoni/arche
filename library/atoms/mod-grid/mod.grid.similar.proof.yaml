@@ -1,0 +1,50 @@
+id: mod.grid.similar.proof
+kind: proof
+cluster: mod-grid
+status: draft
+title: The relations of an operator
+gist: The module of an operator has the columns of t minus the matrix as its relations, and equivalent relation
+  matrices give isomorphic modules.
+body: |-
+  *The argument*
+
+  *Step 1.* If $PAP^{-1}=B$, then $P(tI-A)P^{-1}=tI-B$.
+
+  *Step 2.* Let $M_A$ be $R^n$ as an $R[t]$-module on which $t$ acts as $A$. Then $M_A\cong R[t]^n/(tI-A)R[t]^n$. An element of $R[t]^n$ is a sum $\sum_it^iv_i$ with $v_i\in R^n$. Let
+  $$\varphi:R[t]^n\to M_A,\qquad\varphi\Bigl(\sum_it^iv_i\Bigr)=\sum_iA^iv_i .$$
+  This map is linear over $R[t]$, and it is onto. It kills $(tI-A)R[t]^n$, because $\varphi((tI-A)w)=A\varphi(w)-A\varphi(w)=0$ for $w\in R[t]^n$. Here we used that $\varphi(Aw)=A\varphi(w)$, as the powers of $A$ commute with $A$. Conversely let $\sum_iA^iv_i=0$. Then
+  $$\sum_it^iv_i=\sum_i(t^iI-A^i)v_i,$$
+  and $t^iI-A^i=(tI-A)(t^{i-1}I+t^{i-2}A+\dots+A^{i-1})$ for $i\ge1$. So the element lies in $(tI-A)R[t]^n$.
+
+  *Step 3.* If $U(tI-A)V=tI-B$ with invertible $U,V$ over $R[t]$, then $A$ and $B$ are similar. As $V$ is invertible, $VR[t]^n=R[t]^n$. So the bijection $w\mapsto Uw$ carries $(tI-A)R[t]^n=(tI-A)VR[t]^n$ onto $(tI-B)R[t]^n$. By Step 2 there is an isomorphism $M_A\to M_B$ over $R[t]$. It is linear over $R$, so it is given by an invertible matrix $P$ over $R$, and it commutes with $t$, which means $PA=BP$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.grid.similar
+requires:
+- atom: mod.kernel.image
+  capability: apply
+  reason: A linear map with a given kernel gives an isomorphism of the quotient with the image.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $PAP^{-1}=B$, then $P(tI-A)P^{-1}=tI-B$.
+  title: One direction
+- id: s2
+  output: Let $M_A$ be $R^n$ as an $R[t]$-module on which $t$ acts as $A$.
+  title: The relations
+- id: s3
+  output: If $U(tI-A)V=tI-B$ with invertible $U,V$ over $R[t]$, then $A$ and $B$ are similar.
+  title: From two bases to one
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/Similar.lean
+  declaration: Arche.Lessons.Next.N9Grid.Similar.similar
+  scope: 'The whole statement, for every commutative ring and square matrices over any finite index set (the empty
+    one included). The three steps of the prose: conjugation of tI-A; the map φ with φ(Σ t^i v_i) = Σ A^i v_i, whose
+    kernel is (tI-A)R[t]^n by the factorisation of t^i I - A^i; and the isomorphism of the quotients induced by
+    U, read as an invertible matrix P with PA = BP.'

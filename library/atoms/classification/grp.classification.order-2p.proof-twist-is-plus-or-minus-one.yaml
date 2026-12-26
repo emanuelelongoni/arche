@@ -56,6 +56,17 @@ annotations:
     [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
   packaging:
   - Direct, by cases on the twist.
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: Conjugation by $b$ sends $a$ to $a^t$ with $t^2\equiv1$ modulo $p$. For a prime $p$ this equation has
+    only the roots $1$ and $-1$, which give the cyclic and the dihedral group.
+  distance: 2
+  span: whole
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: With $a$ of order $p$ and $b$ of order $2$, the whole group is described by $bab^{-1}=a^t$. Since $b^2=e$,
+    the exponent $t$ is $1$ or $-1$ modulo $p$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.cauchy
   capability: apply

@@ -1,0 +1,112 @@
+id: tech.differ-from-each-on-the-list
+kind: technique
+cluster: techniques
+status: draft
+title: Differ from each on the list
+gist: Given any list, make a new thing that differs from each entry in a place reserved for that entry. So no list is
+  complete.
+body: |-
+  *What one sees*
+
+  It is claimed that a list contains everything of a certain kind: all primes, all sequences, all programs that stop. The list may be finite or infinite, and one knows nothing about its order. Or each thing has a name, and the names are themselves things that one can put in. One cannot look through all possible lists. But whatever the list is, one can answer it.
+
+  *The move*
+
+  (a) Take any list. Do not suppose that it is complete.
+
+  (b) Give each entry a place of its own: a digit, an input, a step of a construction.
+
+  (c) Make a new thing. At the place of each entry, let it be other than this entry is there.
+
+  (d) Check that the new thing is of the kind that the list was to contain.
+
+  (e) It differs from each entry, so it is not on the list.
+
+  The hard steps are (b) and (d). There must be enough places, and the choices at the different places must not disturb one another. When the entries are functions and each has an input as its name, use as the place of an entry its own name. If $r(t,s)$ is the value of entry $t$ at the input $s$, change the values $r(t,t)$. This is the diagonal of the table. The exact statement is [[cat.transpose.diagonal-scheme]].
+
+  *The same move in different places*
+
+  | | The list | The new thing | Where it differs |
+  |---|---|---|---|
+  | [[nt.primes.infinite.proof-product-plus-one|Primes]] | $p_1,\ldots,p_k$ | a prime divisor of $p_1\cdots p_k+1$ | it divides this number, and $p_i$ leaves the remainder $1$ |
+  | [[top.trace.interval-uncountable.proof-diagonal|Sequences of zeros and ones]] | $c^{(1)},c^{(2)},\ldots$ | the sequence of the changed digits $1-c^{(n)}_n$ | from $c^{(n)}$ at digit $n$ |
+  | [[ana.fourier.baire.proof|Closed sets that contain no ball]] | $F_1,F_2,\ldots$ in a nonempty complete metric space | a point in all balls of a shrinking sequence | the $n$-th ball avoids $F_n$ |
+  | [[logic.machines.total-language.proof|Programs that always stop]] | functions $F_0,F_1,\ldots$, all in one computable table | $d(n)=F_n(n)+1$ | from $F_e$ at the input $e$ |
+  | [[cat.size.russell.proof|A set of all sets]] | the members $x$ of a set $A$ | the set of all $x\in A$ with $x\notin x$ | from $x$ in whether $x$ is a member |
+  | [[set.size.konig-sum.proof|A sum smaller than a product]] | families, sorted into sets $X_i$, one for each index $i$ | a family with a value at $i$ that no member of $X_i$ has there | from all of $X_i$ at the index $i$ |
+
+  The last row shows what is needed. An entry need not have a place for itself alone. A whole set of entries can share one place, as long as it is too small to use up all values there. In the rows on primes, sequences, programs and sets, one may also add the new thing to the list. Then the same move gives another one.
+
+  *Where it fails*
+
+  *The new thing may have the wrong kind.* List all rational numbers between $0$ and $1$ as decimals. Write a new decimal whose $n$-th digit is $4$ or $5$ and is not the $n$-th digit of the $n$-th number. It is not on the list. But no contradiction follows. The new number is irrational, and the list is still complete.
+
+  *Two different names may mean the same thing.* In base two $0.1000\ldots$ and $0.0111\ldots$ differ in every digit, and both are $\frac12$. Let the list be $0.1000\ldots$ and then only $0.0000\ldots$ again and again. Changing the diagonal gives $0.0111\ldots$, and this is the first number of the list. The proof in the second row reads the zeros and ones in base ten. There different sequences give different numbers.
+
+  *An entry may have no value at its place.* Some programs do not stop. In a list of all programs the function $d(n)=F_n(n)+1$ does occur, say with the number $e$. Then $F_e(e)$ has no value, and there is nothing to differ from. See [[logic.machines.total-language]], part (c).
+
+  *Not the same*
+
+  Does one only need to know that something is missing, and not what? Then counting may be shorter, as in [[tech.more-things-than-places]]. Is each piece determined by a condition, or does it only have to avoid something? If it is determined, see [[tech.solve-for-one-piece-at-a-time]].
+
+  *Try it*
+
+  In each case say what the places are, and check that the new thing has the right kind.
+
+  - [[nt.primes.mod-four]]: infinitely many primes leave the remainder $3$ modulo $4$. A new prime is easy to get. How does one get a new one of this kind?
+  - [[grp.products.countable-product-of-nontrivial-groups-uncountable|A countably infinite product of nontrivial groups is uncountable]]. What must one know about each single group?
+  - [[logic.diagonal.halting]]: no program can decide whether programs stop. Which program would be missing from the list of all programs?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.fourier.baire.proof
+- cat.size.russell.proof
+- cat.transpose.diagonal-scheme
+- grp.products.countable-product-of-nontrivial-groups-uncountable
+- logic.diagonal.halting
+- logic.machines.total-language
+- logic.machines.total-language.proof
+- nt.primes.infinite.proof-product-plus-one
+- nt.primes.mod-four
+- set.size.konig-sum.proof
+- tech.more-things-than-places
+- tech.solve-for-one-piece-at-a-time
+- top.trace.interval-uncountable.proof-diagonal
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.differ-from-each-on-the-list
+  name: Differ from each on the list
+  cue: Somebody claims to have a list, or a name, for all things of a kind.
+  move: Given any list, make a new thing that differs from each entry in a place reserved for that entry. So no list
+    is complete.
+  near:
+  - tech.more-things-than-places
+  - tech.solve-for-one-piece-at-a-time
+  - tech.put-in-the-case-that-tells-all
+relations:
+- relation: confusable-with
+  target: tech.more-things-than-places
+  reason: There one shows by counting that something must be left over, and does not learn what. Here one makes the thing
+    that is missing.
+- relation: confusable-with
+  target: tech.solve-for-one-piece-at-a-time
+  reason: There each piece is forced by an equation. Here each piece only has to avoid one value, and there is freedom
+    left.
+- relation: confusable-with
+  target: tech.put-in-the-case-that-tells-all
+  reason: There a condition for all inputs is tried at one good input. Here one first makes the object, and then tries
+    it at its own name.

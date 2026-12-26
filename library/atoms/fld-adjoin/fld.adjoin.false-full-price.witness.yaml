@@ -1,0 +1,63 @@
+id: fld.adjoin.false-full-price.witness
+kind: witness
+cluster: fld-adjoin
+status: draft
+title: Square and subtract two
+gist: One root of a certain quintic gives the four others by squaring and subtracting 2, so all five together cost
+  5 and not 120.
+body: |-
+  *The example*
+
+  Let $f=X^5+X^4-4X^3-3X^2+3X+1$ over $\mathbb Q$.
+
+  *The argument*
+
+  *Step 1.* The polynomial $f$ is irreducible over $\mathbb Q$. A factorisation over $\mathbb Q$ gives one over $\mathbb Z$ with monic factors, by the lemma of Gauss, and so one modulo $2$, with the same degrees. Modulo $2$ we have $f=X^5+X^4+X^2+X+1$, which has no root, since $f(0)=f(1)=1$. The only irreducible polynomial of degree $2$ modulo $2$ is $X^2+X+1$. Modulo it $X^3=1$, so $f$ leaves the remainder $X^2+X+X^2+X+1=1$. So $f$ has no factor of degree $1$ or $2$ modulo $2$.
+
+  *Step 2.* If $x$ is a root of $f$ in some extension, then so is $x^2-2$. Multiplying out gives
+  $$f(X^2-2)=-f(X)\,f(-X) .$$
+
+  *Step 3.* If $x$ is a root of $f$ in some extension of $\mathbb Q$, then $\mathbb Q(x)$ contains five different roots of $f$. Let $L\supseteq\mathbb Q(x)$ be a splitting field. It contains five different roots, because $f$ is irreducible and the characteristic is $0$. By the second step $\varphi(y)=y^2-2$ maps the set of roots to itself. No root $y$ satisfies $\varphi(y)=y$, since $y^2-y-2=0$ has only the solutions $2$ and $-1$, and $f$ has no rational root. For a root $y$ there is a map $\sigma$ from $\mathbb Q(y)$ to itself over $\mathbb Q$ with $\sigma(y)=\varphi(y)$, and it is bijective, because the dimension is finite. There are finitely many such maps, so $\sigma^k=1$ for some $k\ge1$, and then $\varphi^k(y)=\sigma^k(y)=y$. Take the least such $k$. It is the same for all roots $y$, since $\varphi^k(y)=y$ is an equation for $y$ with rational coefficients, and all roots of $f$ satisfy the same ones. So $\varphi$ divides the five roots into cycles of one length $k\ne1$. Then $k$ divides $5$, so $k=5$. All roots are $x,\varphi(x),\dots,\varphi^4(x)$, and they lie in $\mathbb Q(x)$.
+
+  So $\mathbb Q(x)$ is a splitting field of $f$. Its degree is $5$ and not $5!=120$. $\blacksquare$
+
+  *Remarks*
+
+  The five roots are the numbers $2\cos\frac{2\pi k}{11}$ with $k=1,\dots,5$, and $\varphi$ doubles the angle. The calculation in the claim breaks at the second root. The polynomial of degree $4$ that remains after the division by $X-x$ is not irreducible over $\mathbb Q(x)$. It has four roots there.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.adjoin.false-full-price
+requires:
+- atom: fld.adjoin.all-roots
+  capability: compare
+  reason: There the same calculation is right, because a ring is allowed instead of a field.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The polynomial $f$ is irreducible over $\mathbb Q$.
+  title: The polynomial is irreducible
+- id: s2
+  output: If $x$ is a root of $f$ in some extension, then so is $x^2-2$.
+  title: From root to root
+- id: s3
+  output: If $x$ is a root of $f$ in some extension of $\mathbb Q$, then $\mathbb Q(x)$ contains five different
+    roots of $f$.
+  title: Five different roots
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/FullPrice.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.FullPrice.witness
+  scope: 'The three steps of the prose, the degree 5 of every splitting field, and the negation of the claim for
+    all irreducible polynomials over all fields. The five roots are counted in an algebraic closure of ℚ(x) instead
+    of a splitting field over ℚ(x). The remarks are included: the numbers 2cos(2πk/11), the doubling of the angle,
+    and the four roots of the remaining polynomial of degree 4.'

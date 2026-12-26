@@ -1,0 +1,171 @@
+owner: dev.top.sheaves.exact.around-the-lamp
+piles:
+- name: friends
+  title: Corrections
+  show: 2
+  place: after the invariant of the three differences
+  note: '*Follow one correction.* When one of the three changes the numbers, two of the three comparisons change. For each
+    of the two ask whether the changed number is subtracted there or not. Then look for what stays.'
+  items:
+  - id: dev.top.sheaves.exact.around-the-lamp/three-corrections
+    marks: {purpose: effect-of-a-change, capability: apply, about: [top.sheaves.cech], needs: [], world: three regions,
+      load: 1, belief: A correction changes only one comparison.}
+    form: numbers
+    question: Three people have measured in three regions, and any two of the regions overlap. $c_{01}$ is the second result
+      minus the first where both have measured, $c_{12}$ the third minus the second, and $c_{02}$ the third minus the first.
+      At first $c_{01} = 0$, $c_{12} = 0$ and $c_{02} = 1$. Now the first adds $2$ to all results, the second subtracts
+      $1$, and the third adds $1$. What are the three differences now?
+    rows:
+    - $c_{01}$
+    - $c_{12}$
+    - $c_{02}$
+    answer:
+    - -3
+    - 2
+    - 0
+    explanation: '$c_{01}$ changes by $-1 - 2 = -3$, $c_{12}$ by $1 - (-1) = 2$, and $c_{02}$ by $1 - 2 = -1$. As always,
+      $c_{01} + c_{12} - c_{02}$ remains the same: $-3 + 2 - 0 = -1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AroundTheLamp.lean
+      declaration: Arche.Drills.Items.AroundTheLamp.three_corrections
+      scope: For all measurements with the differences 0, 0, 1, on any set of places, the differences after the three changes
+        are -3, 2 and 0 and nothing else. For all numbers and all changes it is proved by how much each difference changes,
+        and that the first plus the second minus the third remains the same. Such measurements exist.
+  - id: dev.top.sheaves.exact.around-the-lamp/which-can-be-corrected
+    marks: {purpose: can-it-be-corrected, capability: apply, about: [top.sheaves.cech], needs: [], world: three regions,
+      load: 2, belief: Small differences can always be corrected.}
+    form: choice
+    many: true
+    question: Three people have measured in three regions, and any two of the regions overlap. $c_{01}$ is the second result
+      minus the first where both have measured, $c_{12}$ the third minus the second, and $c_{02}$ the third minus the first.
+      Each may add one whole number to all of their own results. In which cases can they reach that all three differences
+      are $0$?
+    options:
+    - $c_{01} = 1$, $c_{12} = 1$, $c_{02} = 2$
+    - $c_{01} = 2$, $c_{12} = -2$, $c_{02} = 0$
+    - $c_{01} = 1$, $c_{12} = 1$, $c_{02} = 1$
+    - $c_{01} = -1$, $c_{12} = 3$, $c_{02} = 2$
+    - $c_{01} = 0$, $c_{12} = 5$, $c_{02} = -5$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If they add $n_0$, $n_1$ and $n_2$, the differences change by $n_1 - n_0$, $n_2 - n_1$ and $n_2 - n_0$.
+      So $c_{01} + c_{12} - c_{02}$ does not change, and it has to be $0$. If it is $0$, let the first add nothing, the
+      second $-c_{01}$ and the third $-c_{02}$. Then all differences are $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AroundTheLamp.lean
+      declaration: Arche.Drills.Items.AroundTheLamp.which_can_be_corrected
+      scope: For all measurements with the given differences, the three people can reach that all differences are 0 in the
+        first, second and fourth case, and they cannot in the other two. In general they can exactly if the first plus the
+        second minus the third is 0, and then the corrections of the explanation do it. Measurements with any three given
+        whole numbers as differences exist.
+- name: rule
+  title: Three are enough to know the rest
+  show: 1
+  place: after the definition of a cocycle
+  note: '*Go by way of a third.* The rule holds at places that lie in three of the sets. Here one place lies in all four.
+    So from one index to another one can go by way of any other.'
+  items:
+  - id: dev.top.sheaves.exact.around-the-lamp/fill-the-table
+    marks: {purpose: use-the-rule, capability: apply, about: [top.sheaves.cech], needs: [], world: whole numbers, load: 1,
+      belief: The differences can be chosen freely.}
+    form: numbers
+    question: Four open sets $U_0, U_1, U_2, U_3$ have a point in common. For all $i$ and $j$ let $f_{ij}$ be a whole number,
+      and let $f_{ij} + f_{jk} = f_{ik}$ for all $i$, $j$, $k$. Let $f_{01} = 2$, $f_{12} = -5$ and $f_{23} = 4$. Find the
+      other numbers.
+    rows:
+    - $f_{02}$
+    - $f_{13}$
+    - $f_{03}$
+    - $f_{30}$
+    answer:
+    - -3
+    - -1
+    - 1
+    - -1
+    explanation: $f_{02} = f_{01} + f_{12} = -3$, $f_{13} = f_{12} + f_{23} = -1$ and $f_{03} = f_{02} + f_{23} = 1$. For
+      $i = j = k$ the rule gives $f_{ii} = 0$. So $f_{30} + f_{03} = f_{33} = 0$ and $f_{30} = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AroundTheLamp.lean
+      declaration: Arche.Drills.Items.AroundTheLamp.fill_the_table
+      scope: For all whole numbers that satisfy the rule for all indices and have the three given values, the other four
+        values are -3, -1, 1 and -1, and exactly one such table exists. The two steps with equal indices are proved in every
+        abelian group. It is also proved that at a point in all the sets the values of a cocycle of locally constant functions
+        satisfy the rule for all indices.
+- name: proof
+  title: Too good to be true
+  show: 1
+  place: after the proof that the class decides
+  note: '*If this were right,* nothing would ever be lost. So one of the lines must be wrong. Try the lines one after the
+    other on the lamp, where you know all the numbers.'
+  items:
+  - id: dev.top.sheaves.exact.around-the-lamp/always-liftable
+    marks: {purpose: in-which-sheaf, capability: explain, about: [top.sheaves.exact, top.sheaves.cech], needs: [], world: sheaves,
+      load: 2, belief: What is a difference is a correction.}
+    form: fault
+    question: Let $0 \to F \to G \to H \to 0$, with the maps $\iota$ and $\pi$, be an exact sequence of sheaves of abelian
+      groups on $X$, and let $h$ be a section of $H$ over $X$. Suppose that $X$ is covered by finitely many open sets $U_i$
+      on which $h$ has lifts. Somebody wants to show that $h$ always has a lift over $X$. Which is the first line that does
+      not follow?
+    lines:
+    - Choose a section $g_i$ of $G$ over each $U_i$ with $\pi(g_i) = h$ on $U_i$.
+    - For all $i$ and $j$ there is exactly one section $f_{ij}$ of $F$ over $U_i \cap U_j$ with $\iota(f_{ij}) = g_j - g_i$.
+    - On $U_i \cap U_j \cap U_k$ we have $f_{ij} + f_{jk} = f_{ik}$.
+    - So there are sections $s_i$ of $F$ over $U_i$ with $f_{ij} = s_j - s_i$ for all $i$ and $j$.
+    - So the sections $g_i - \iota(s_i)$ agree wherever two of the sets meet, and they come from a section $g$ of $G$ over
+      $X$ with $\pi(g) = h$.
+    answer: 3
+    explanation: 'The $\iota(f_{ij})$ are differences of sections of $G$, namely of the $g_i$. That does not make the $f_{ij}$
+      differences of sections of $F$. If it did, there would be a continuous angle for all places around a lamp. There is
+      none: after one walk around the lamp it would have grown by a full turn.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AroundTheLamp.lean
+      declaration: Arche.Drills.Items.AroundTheLamp.always_liftable
+      scope: 'For every such exact sequence, section and finite cover the first three lines follow, and the last line follows
+        from the fourth. The fourth does not follow: on the plane without 0, with whole turns, continuous real functions
+        and continuous directions, the direction seen from 0 has lifts on two open sets that cover the plane without 0,
+        their differences are never differences of sections of F, and there is no lift over the whole. In general the sections
+        of the fourth line exist exactly if h has a lift over X.'
+- name: directions
+  title: Which directions have a number?
+  show: 1
+  place: after the group for the three sectors
+  note: '*Walk once around.* Follow the direction of the value while $z$ goes once around $0$. How many turns has it made
+    in the end, if a turn back cancels a turn forward?'
+  items:
+  - id: dev.top.sheaves.exact.around-the-lamp/which-have-an-angle
+    marks: {purpose: which-can-be-lifted, capability: apply, about: [top.sheaves.exact], needs: [], world: the plane without
+        0, load: 3, belief: Only a constant direction has a continuous angle.}
+    form: choice
+    many: true
+    question: Each of these functions gives a complex number other than $0$ for every complex number $z \ne 0$. For which
+      of them is there a continuous real function $g$ on the plane without $0$ such that $g(z)$ is an angle of the value
+      at $z$ for every $z \ne 0$?
+    options:
+    - $z^2$
+    - $z\bar z$
+    - $z + 3|z|$
+    - $\bar z$
+    - $e^z$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: $z\bar z$ is a positive number, so $g = 0$ will do. $z + 3|z|$ always has a positive real part, so one
+      can choose the angle between $-90$ and $90$ degrees. The number $e^z$ has the imaginary part of $z$ as an angle, in
+      radians. While $z$ goes once around $0$, the direction of $z^2$ makes two turns, and that of $\bar z$ one turn backwards.
+      So for these two there is no such $g$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AroundTheLamp.lean
+      declaration: Arche.Drills.Items.AroundTheLamp.which_have_an_angle
+      scope: 'All five functions are never 0. A continuous angle, in radians, on the whole plane without 0 exists for the
+        second, the third and the fifth function, and none exists for the first and the fourth. The reasons in the explanation
+        are proved too: the angle 0, the positive real part with an angle between -90 and 90 degrees, the imaginary part,
+        and that once around the unit circle a continuous angle of the first function grows by two turns and one of the
+        fourth falls by one turn.'

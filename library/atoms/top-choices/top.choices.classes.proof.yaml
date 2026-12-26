@@ -1,0 +1,93 @@
+id: top.choices.classes.proof
+kind: proof
+cluster: top-choices
+status: draft
+title: Glue what the choices have in common
+gist: Differences of local solutions satisfy the cocycle rule by themselves, and families of sections with given
+  differences are a torsor.
+body: |-
+  *The idea*
+
+  A global solution is a family of local solutions without differences. So one tries to correct the local solutions, and the only thing that matters is which differences corrections can make. In the other direction, a cocycle is a list of differences, and one can take as solutions simply all families that have these differences.
+
+  *The argument*
+
+  *Step 1.* The differences $f_{ij}=t_j-t_i$ on $U_i\cap U_j$ form a cocycle, and $t_i+b_i$ gives $f_{ij}+b_j-b_i$. The difference exists and is unique by condition 2. On $U_i\cap U_j\cap U_k$ we have $t_k=t_j+f_{jk}=t_i+(f_{ij}+f_{jk})$ and $t_k=t_i+f_{ik}$. So $f_{ij}+f_{jk}=f_{ik}$. In the same way $f_{ii}=0$ and $f_{ji}=-f_{ij}$. Every other choice is $t_i+b_i$ with $b_i\in F(U_i)$, and $t_j+b_j=(t_i+b_i)+(f_{ij}+b_j-b_i)$. This is (a).
+
+  *Step 2.* There is a global section if and only if the class is $0$. If $t\in T(X)$, take $t_i=t|_{U_i}$, and $f=0$. Conversely let $f_{ij}=b_j-b_i$. Then the sections $t_i+(-b_i)$ have the differences $f_{ij}-b_j+b_i=0$. So they agree on the overlaps and are glued to an element of $T(X)$. This is (b).
+
+  *Step 3.* Two torsors as in (c) are isomorphic if and only if they have the same class. An isomorphism carries choices $t_i$ to choices with the same differences. Conversely let $c(T)=c(T')$. By Step 1 we can choose $t_i\in T(U_i)$ and $t_i'\in T'(U_i)$ with the same differences $f_{ij}$. Let $t\in T(U)$. On $U\cap U_i$ we have $t=t_i+a_i$ with exactly one $a_i$. On $U\cap U_i\cap U_j$ this gives $t=t_j+a_j=t_i+(f_{ij}+a_j)$, so $a_i=f_{ij}+a_j$, and $t_i'+a_i=t_i'+f_{ij}+a_j=t_j'+a_j$. So the sections $t_i'+a_i$ are glued to one section $\varphi(t)\in T'(U)$. The map $\varphi$ commutes with restrictions and with the action of $F$. The same construction from $T'$ to $T$ is its inverse.
+
+  *Step 4.* Every cocycle $f$ is the cocycle of a torsor. Let $T(U)$ be the set of all families $(s_i)$ with $s_i\in F(U\cap U_i)$ and $s_i-s_j=f_{ij}$ on $U\cap U_i\cap U_j$ for all $i,j$. This is a sheaf, because $F$ is one and the condition is tested locally. Let $a\in F(U)$ act by adding $a|_{U\cap U_i}$ to each $s_i$. For two families $s$, $s'$ the differences $s_i'-s_i$ agree on the overlaps, so they are glued to exactly one $a\in F(U)$. Over $U_k$ there is the family $t_k=(f_{ik})_i$, since $f_{ik}-f_{jk}=f_{ij}$. So $T$ is a torsor with $T(U_k)\ne\emptyset$. On $U_k\cap U_l$ the family $t_l-t_k$ has the entries $f_{il}-f_{ik}=f_{kl}$. So the cocycle of these choices is $f$. With Step 3 this proves (c).
+
+  *Step 5.* The lifts of $h$ form a torsor with the class $\partial h$. They form a sheaf of sets, because $G$ is a sheaf and the condition $\pi(g)=h$ is tested locally. Two lifts over $U$ differ by an element of the kernel of $G(U)\to H(U)$, which is $\iota(a)$ for exactly one $a\in F(U)$ by [[top.sheaves.exact]]. Lifts exist near every point by [[top.sheaves.stalks]] (c). If $g_i\in T_h(U_i)$, the cocycle in Step 1 is given by $\iota(f_{ij})=g_j-g_i$, and this is the cocycle that defines $\partial h$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+proves: top.choices.classes
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two local sections $t_i$ and $t_j$ of the torsor differ by a section $f_{ij}$ of $F$. These differences
+    alone decide whether the choices can be corrected to one global section.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.agree-on-overlaps-and-glue
+  citation: If $f_{ij}=b_j-b_i$, the corrected sections $t_i-b_i$ agree on all overlaps $U_i\cap U_j$. So they are
+    restrictions of one section over all of $X$.
+  distance: 1
+  span:
+  - s2
+requires:
+- atom: top.choices.torsor
+  capability: apply
+  reason: Differences exist and are unique.
+- atom: top.sheaves.cech
+  capability: apply
+  reason: Cocycles and coboundaries of degree one.
+- atom: top.sheaves.exact
+  capability: apply
+  reason: Kernel and local lifts in an exact sequence, and the class in (d).
+- atom: top.sheaves.stalks
+  capability: apply
+  reason: A surjection on stalks lifts sections locally.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The differences $f_{ij}=t_j-t_i$ on $U_i\cap U_j$ form a cocycle, and $t_i+b_i$ gives $f_{ij}+b_j-b_i$.
+  title: The differences are a cocycle
+- id: s2
+  output: There is a global section if and only if the class is $0$.
+  title: A global section means class zero
+  after:
+  - s1
+- id: s3
+  output: Two torsors as in (c) are isomorphic if and only if they have the same class.
+  title: Equal classes give isomorphic torsors
+  after:
+  - s1
+- id: s4
+  output: Every cocycle $f$ is the cocycle of a torsor.
+  title: Every cocycle occurs
+  after:
+  - s1
+- id: s5
+  output: The lifts of $h$ form a torsor with the class $\partial h$.
+  title: The lifts of a section
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LocalChoices/Classes.lean
+  declaration: Arche.Lessons.LocalChoices.Classes.certify
+  scope: 'All four parts, for a sheaf of abelian groups on any space and a cover by finitely many open sets; torsors,
+    their isomorphisms and c(T) are defined in Torsor.lean as in the text, and Ȟ¹ is the group of the Čech complex
+    of alternating cochains. The five steps are those of the prose: the cocycle of differences and its change by
+    δb, gluing of t_i - b_i, the isomorphism t_i + a_i ↦ t_i'' + a_i, the torsor of all families with s_i - s_j
+    = f_ij, and the torsor of lifts (`liftTorsor`), whose class is that of the cocycle with ι(f_ij) = g_j - g_i.
+    The isomorphism classes in (c) are a quotient by isomorphy.'

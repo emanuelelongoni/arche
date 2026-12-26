@@ -1,0 +1,23 @@
+id: geo.shapes.incentre-line
+kind: statement
+cluster: geo-shapes
+status: draft
+title: When the incentre lies on the Euler line
+gist: The incentre joins the other centres on their line only in triangles with two equal sides.
+body: Let a triangle have the circumcentre $O$, the orthocentre $H$ and the incentre $I$, and let it not be equilateral.
+  Then $I$ lies on the line through $O$ and $H$ if and only if two sides of the triangle are equal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.euler-line
+  capability: read
+  reason: The Euler line contains the circumcentre and the orthocentre.
+- atom: geo.triangles.centres
+  capability: read
+  reason: It says what the incentre is.
+relations:
+- relation: illuminates
+  target: geo.shapes.fixed-weights
+  reason: The incentre is a centre that no fixed weights can give.

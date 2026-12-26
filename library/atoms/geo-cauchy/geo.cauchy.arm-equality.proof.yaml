@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-cauchy
 status: draft
 title: Follow the equality back through the induction
-gist: >-
-  If the triangle inequality at the end is an equality, three points lie on one arc, and this fixes the last corner.
+gist: If the triangle inequality at the end is an equality, three points lie on one arc, and this fixes the last
+  corner.
 body: |-
   *The idea*
 
@@ -51,47 +51,45 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: >-
-    The claim holds for $n=3$.
+  output: The claim holds for $n=3$.
   title: Three corners
 - id: s2
-  output: >-
-    We have $|N'p'_n|=|Np_n|$ and $|N'p'_1|=|Np_1|$, and $|N'p'_1|+|p'_1p'_n|=|N'p'_n|$.
+  output: We have $|N'p'_n|=|Np_n|$ and $|N'p'_1|=|Np_1|$, and $|N'p'_1|+|p'_1p'_n|=|N'p'_n|$.
   title: All inequalities are equalities
 - id: s3
-  output: >-
-    There is a linear map $T$ that preserves lengths, with $TN=N'$ and $Tp_i=p'_i$ for $i\ge3$.
+  output: There is a linear map $T$ that preserves lengths, with $TN=N'$ and $Tp_i=p'_i$ for $i\ge3$.
   title: The shorter polygon is copied
   after:
   - s1
   - s2
 - id: s4
-  output: >-
-    This map also satisfies $Tp_2=p'_2$ and $Tp_1=p'_1$.
+  output: This map also satisfies $Tp_2=p'_2$ and $Tp_1=p'_1$.
   title: The two corners that were cut off
   after:
   - s2
   - s3
 - id: s5
-  output: >-
-    The last sentence of the statement holds.
+  output: The last sentence of the statement holds.
   title: Closed chains
   after:
   - s4
 hypotheses:
-- hypothesis: >-
-    The polygon $p_1,\ldots,p_n$ is convex
+- hypothesis: The polygon $p_1,\ldots,p_n$ is convex
   used_in:
   - s1
   - s2
   - s5
-- hypothesis: >-
-    $\alpha'_i\ge\alpha_i$ for $2\le i\le n-1$
+- hypothesis: $\alpha'_i\ge\alpha_i$ for $2\le i\le n-1$
   used_in:
   - s2
   - s3
-- hypothesis: >-
-    $|p'_1p'_n|=|p_1p_n|$
+- hypothesis: $|p'_1p'_n|=|p_1p_n|$
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoCauchySecondLaneTwo1/Arm.lean
+  declaration: Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm.certificate
+  scope: Both the open equality and closed chain with two adjacent exceptions, in every real inner product space.
+    Extends the arm induction. Equal endpoint products determine the omitted unit vector on the original arc. Closed
+    chains allow any cyclic start.

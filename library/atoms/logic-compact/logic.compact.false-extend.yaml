@@ -1,0 +1,17 @@
+id: logic.compact.false-extend
+kind: refuted-claim
+cluster: logic-compact
+status: draft
+title: Can one order a part first and then go on?
+gist: It is claimed that an order on a subgroup can always be continued to the whole group, if the group can be
+  ordered at all.
+body: Let $G$ be a group with a total order for which $x<y$ always implies $gx<gy$ and $xg<yg$. Then each total
+  order with this property on a subgroup $H$ of $G$ comes from such an order on $G$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.signs
+  capability: compare
+  reason: There the signs are chosen for all elements at once.

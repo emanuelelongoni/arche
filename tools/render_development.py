@@ -92,24 +92,26 @@ class Library:
         else:
             return atom_id
         if depth == 0:
-            t = re.sub(r"\[\[([^\]]+)\]\]", lambda r: self.title(r.group(1), depth + 1), t)
+            t = REF.sub(lambda r: r.group(2) or self.title(r.group(1), depth + 1), t)
         else:
-            t = re.sub(r"\[\[([^\]]+)\]\]", lambda r: r.group(1), t)
+            t = REF.sub(lambda r: r.group(2) or r.group(1), t)
         return t
 
     def refs(self, md):
-        """Replace [[id]] by the target's title, as a link when the target is on the page."""
+        """Replace [[id]] by the target's title and [[id|words]] by the words, as a link when the target is on the page."""
         def sub(m):
             target = m.group(1)
             if target not in self.cat:
                 sys.exit(f"tagged reference to an unknown atom: {target}")
-            t = self.title(target)
+            t = m.group(2) or self.title(target)
             if target in self.on_page:
                 return f'<a class="ref" href="#{html.escape(target)}" title="{html.escape(target)}">{t}</a>'
             return f'<span class="ref" title="{html.escape(target)}">{t}</span>'
-        return re.sub(r"\[\[([^\]]+)\]\]", sub, md)
+        return REF.sub(sub, md)
 
 
+# A reference to an atom, with words of its own after a bar where the sentence wants them.
+REF = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 ITEM = re.compile(r"^\(((?:[a-h])|(?:i{1,3}|iv|v|vi{0,3}|ix|x))\)\s+", re.M)
 RUNIN = re.compile(r"^\*(?!\*)([^*\n]+?)\*(?=\s|$)", re.M)
 

@@ -50,6 +50,18 @@ hypotheses:
 - hypothesis: The two parts of each graph are disjoint.
   used_in:
   - s1
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: With too few pieces, linear equations have a solution $x\ne0$ that makes all products and the sum of
+    the $x_i$ zero. Then $\sum x_i^2=0$, which is impossible for real numbers that are not all $0$.
+  distance: 1
+  span: whole
+- atom: tech.too-many-for-the-dimension
+  citation: With fewer than $n-1$ pieces there are fewer linear equations than the $n$ unknowns $x_i$. A solution
+    other than $0$ makes $\sum x_i^2$ equal to $0$, which is impossible for real numbers.
+  distance: 2
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/CountingAlgebra/GrahamPollak.lean
   declaration: Arche.Lessons.CountingAlgebra.GrahamPollak.bound

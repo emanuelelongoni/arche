@@ -1,0 +1,26 @@
+id: nt.places.approximation
+kind: statement
+cluster: nt-places
+status: draft
+title: Finitely many places are independent
+gist: One rational number can be close to a given real number and to given p-adic numbers for finitely many primes,
+  all at the same time.
+body: |-
+  Let $S$ be a finite set of places, let $x_v\in\mathbb Q_v$ for each $v\in S$, and let $\varepsilon>0$. There is a rational number $x$ with
+  $$|x-x_v|_v<\varepsilon\qquad\text{for all }v\in S.$$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: It defines the p-adic numbers and their absolute values.
+relations:
+- relation: generalises
+  target: grp.products.crt-congruences
+  reason: For integers at finitely many primes that theorem gives even an integer. Here the number is only rational,
+    but the real numbers may be included.
+- relation: contrasts-with
+  target: nt.padic.product-formula
+  reason: The sizes at all places together are not independent, since their product is one.

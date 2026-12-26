@@ -1,0 +1,56 @@
+id: x.mod.scalars.blame.solution
+kind: solution
+cluster: mod-scalars
+status: draft
+title: Half a generator, and a quotient that is innocent
+gist: The first subgroup loses one element for each even n, the second none, and an element of finite order in the
+  quotient does no harm if one of the same kind lies above it.
+body: |-
+  *The answer*
+
+  (a) For the odd $n$. For even $n$ exactly the class of $\frac n2(2,4)$ is lost besides $0$. (b) For all $n$. (c) Yes. Both sides have two elements. (d) No.
+
+  *The argument*
+
+  *Step 1.* In (a) the kernel is $0$ for odd $n$ and has two elements for even $n$. The class of $(x,y)$ in $C=\mathbb Z^2/A$ is killed by $n$ if $n(x,y)=k(2,4)$ for some integer $k$. Then $y=2x$, so $(x,y)=x(1,2)$, and $nx=2k$. If $n$ is odd, $x$ is even and the class is $0$. If $n$ is even, every $x$ is allowed, and the classes are those of $0$ and $(1,2)$. As $\mathbb Z^2[n]=0$, the kernel is isomorphic to $C[n]$. The lost element is $n(1,2)=\frac n2(2,4)$.
+
+  *Step 2.* In (b) nothing is lost. If $n(x,y)=k(2,3)$, then $n$ divides $2k$ and $3k$, so it divides $k$. So $(x,y)$ is a multiple of $(2,3)$ and $C[n]=0$.
+
+  *Step 3.* In (c) the kernel has two elements. Here $2A=0$ and $2B=A$. So $A/2A=A$ goes to $0$ in $B/2B$, and the kernel is $A$, with two elements. On the other side $C$ has two elements and $C[2]=C$. The elements of $B$ that $2$ kills are $0$ and $2$, and both go to $0$ in $C$. So the quotient has two elements as well. The element $1+A$ is to blame, because no element of $1+A$ is killed by $2$.
+
+  *Step 4.* In (d) take $B=\mathbb Z\oplus\mathbb Z/2$ and $A=\mathbb Z\oplus0$. If $a\in A$ and $a=nb$, then $a=na'$, where $a'$ is the first part of $b$. So all the maps are injective. But $B/A\cong\mathbb Z/2$. Its element of order $2$ comes from an element of $B$ that $2$ kills as well. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.scalars.blame
+requires:
+- atom: mod.scalars.lost
+  capability: apply
+  reason: The kernel is described by the quotient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the kernel is $0$ for odd $n$ and has two elements for even $n$.
+  title: The multiples of (2,4)
+- id: s2
+  output: In (b) nothing is lost.
+  title: The multiples of (2,3)
+- id: s3
+  output: In (c) the kernel has two elements.
+  title: Four elements
+- id: s4
+  output: In (d) take $B=\mathbb Z\oplus\mathbb Z/2$ and $A=\mathbb Z\oplus0$.
+  title: A summand
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/Blame.lean
+  declaration: Arche.Lessons.Next.N9Scalars.Blame.blame
+  scope: (a) Injective exactly for odd n, and for n = 2t the kernel consists of 0 and the class of t(2, 4), which
+    is not 0. (b) Injective for all n ≥ 1. (c) Both sides of part (a) of mod.scalars.lost have two elements, 2 kills
+    the class of 1, and no element of 1 + A is killed by 2. (d) For Z ⊕ 0 in Z ⊕ Z/2 all maps are injective, the
+    quotient is Z/2, its non-zero element comes from an element that 2 kills, and so the general claim is false.
+    Parts (a) to (c) use the isomorphism, or part (b), of the certificate of mod.scalars.lost.

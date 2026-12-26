@@ -32,7 +32,8 @@ references:
 - grp.pgroups.class-two-identities
 annotations:
   uses_note:
-  - Part 1 as in the two-generators proof, [[grp.pgroups.class-two-identities]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]].
+  - Part 1 as in the two-generators proof, [[grp.pgroups.class-two-identities]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].
   packaging:
   - Direct, with a case split on whether $g$ commutes with $x$.
 requires:
@@ -51,3 +52,10 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The image of the commutator map has the same order as the index of its centraliser kernel.
+lean:
+  path: lean/Arche/Lessons/PGroups/CentralQuotientPSquared.lean
+  declaration: Arche.Lessons.PGroups.CentralQuotientPSquared.by_centralisers
+  scope: All three parts for every group, finite or not, whose centre has index p^2. The class sizes come from the
+    homomorphism h to [h, g] and its kernel, then all the subgroups T_g are shown to coincide, with the case split
+    of the prose. The isomorphism of the central quotient with C_p x C_p is a lemma shared with the other proof.
+    The examples and the failing converse mentioned after the theorem are not formalised.

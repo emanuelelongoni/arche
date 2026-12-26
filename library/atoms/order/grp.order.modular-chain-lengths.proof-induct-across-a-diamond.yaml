@@ -51,5 +51,12 @@ requires:
   reason: A finite chain is saturated exactly when consecutive elements are covering pairs.
 - atom: grp.order.diamond-isomorphism
   capability: apply
-  reason: Two distinct covers of a common element have a join covering both, providing the common chain
-    for induction.
+  reason: Two distinct covers of a common element have a join covering both, providing the common chain for induction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ModularChainLengths.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ModularChainLengths.same_length_by_diamonds
+  scope: 'For an interval of any modular lattice: maximal chains, finite or not, contain the endpoints, a finite
+    chain between the endpoints is maximal exactly when each step is a cover, and two finite maximal chains have
+    the same number of elements, stated for sets and for increasing sequences. The induction on the length compares
+    both chains with one through the join of the two first covers, as in the prose. The cited fact that covers pass
+    across a diamond comes from Mathlib.'

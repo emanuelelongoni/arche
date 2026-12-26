@@ -1,0 +1,71 @@
+id: cat.mirror.false-all-abelian.witness
+kind: witness
+cluster: cat-mirror
+status: draft
+title: The sequence that is always one
+gist: An infinite sum lies inside the product, and in the mirror image it would have to fill the product, which
+  it does not.
+body: |-
+  *The example*
+
+  Suppose that $D$ is an equivalence from the opposite of the category of abelian groups to this category. There is an abelian group $B$ with $D(B)\cong\mathbb Z/2$. Let $S$ be the sum of countably many copies of $B$, with the inclusions $i_n:B\to S$, and let $P$ be their product, with the projections $p_n:P\to B$, $n\in\mathbb N$.
+
+  *The argument*
+
+  *Step 1.* The arrow $c:S\to P$ with $p_mci_n=1_B$ for $m=n$ and $p_mci_n=0$ for $m\ne n$ is monic. The sum consists of the sequences in $B$ in which all but finitely many entries are $0$, the product of all sequences, and $c$ is the inclusion.
+
+  *Step 2.* The arrow $D(c)$ is, up to isomorphism, the inclusion of the sum of countably many copies of $\mathbb Z/2$ in their product, and it is epic. An equivalence keeps products and sums by [[cat.adjunction.equivalence]] and [[cat.adjunction.limits]], and passing to the opposite category exchanges them. So $D(P)$ is a sum of the groups $D(B)$ with the inclusions $D(p_m)$, and $D(S)$ is their product with the projections $D(i_n)$. The arrow $0:B\to B$ is the one that factors through the group with one element. This group is initial and terminal, so $D$ sends it to a group with one element, and $D(0)=0$. Therefore $D(i_n)D(c)D(p_m)=D(p_mci_n)$ is the identity for $m=n$ and $0$ for $m\neq n$. These equations determine $D(c)$, and the inclusion of the sum in the product satisfies them. Since $c$ is monic, it is epic in the opposite category, so $D(c)$ is epic.
+
+  *Step 3.* The inclusion of the sum $S'$ of countably many copies of $\mathbb Z/2$ in their product $P'$ is not epic. The sequence $(1,1,1,\dots)$ is in $P'$ and not in $S'$, so $P'/S'\ne0$. The quotient map $P'\to P'/S'$ and the homomorphism $0$ agree on $S'$ and are different. This contradicts step 2, so there is no such $D$. $\blacksquare$
+
+  *Remarks*
+
+  For finitely many summands the sum fills the product, and nothing goes wrong. The same argument shows that the vector spaces over a field, of all dimensions, are not equivalent to their opposite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.mirror.false-all-abelian
+requires:
+- atom: cat.natural.equivalence-keeps
+  capability: apply
+  reason: An equivalence keeps monic and epic arrows and initial and terminal objects.
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: An equivalence is a right and a left adjoint, and it is bijective on the arrows between two objects.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: So it keeps products and sums, also infinite ones.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: An injective homomorphism is monic.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The arrow $c:S\to P$ with $p_mci_n=1_B$ for $m=n$ and $p_mci_n=0$ for $m\ne n$ is monic.
+  title: From the sum to the product
+- id: s2
+  output: The arrow $D(c)$ is, up to isomorphism, the inclusion of the sum of countably many copies of $\mathbb
+    Z/2$ in their product, and it is epic.
+  title: The mirror image of this arrow
+  after:
+  - s1
+- id: s3
+  output: The inclusion of the sum $S'$ of countably many copies of $\mathbb Z/2$ in their product $P'$ is not epic.
+  title: It is not epic
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/AllAbelian.lean
+  declaration: Arche.Lessons.Next.N6Mirror.AllAbelian.no_mirror
+  scope: 'The claim is refuted in both directions, for the abelian groups in any fixed universe, by the steps of
+    the prose: the inclusion c of the sum in the product is monic, D(c) is up to isomorphism the same inclusion
+    for D(B), and that inclusion is not epic. These steps are the lemmas incl_mono, mirror_incl and incl_not_epi.
+    Instead of replacing D(B) by Z/2, Lean uses the constant sequence of the element of D(B) that corresponds to
+    1. The remarks on finitely many summands and on vector spaces are not formalised.'

@@ -1,0 +1,29 @@
+id: set.order.busy-plan
+kind: statement
+cluster: set-order
+status: draft
+title: How bad can a plan be in which nobody waits without need?
+gist: With a fixed number of workers such a plan never needs twice as long as the best one.
+body: |-
+  A finite non-empty set $J$ of jobs is partially ordered, where $i<j$ means that $i$ must be finished before $j$ begins. The job $j$ takes $p_j$ hours, a positive whole number. There are $m\ge1$ workers. A *plan* gives each job $j$ a starting time $s_j\in\{0,1,2,\ldots\}$. Then $j$ is worked at during the $p_j$ hours after the time $s_j$, without a break. In no hour more than $m$ jobs are worked at, and $s_i+p_i\le s_j$ whenever $i<j$. The *length* of the plan is the largest of the numbers $s_j+p_j$.
+
+  A plan is *busy* if nobody waits without need: if at the time $t$ some job has not begun and all jobs before it are finished, then $m$ jobs are worked at in the hour after $t$, or this job begins at $t$.
+
+  Let $L$ be the largest sum of the hours of the jobs in a chain, and let $S$ be the sum of all $p_j$.
+
+  (a) Every plan has a length of at least $L$ and at least $\frac Sm$. Every busy plan has a length of at most $\frac Sm+\frac{m-1}mL$.
+
+  (b) So a busy plan is at most $2-\frac1m$ times as long as any other plan.
+
+  (c) If there are at least as many workers as jobs, every busy plan has the length $L$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The order says which job must wait for which.
+- atom: grp.order.height-and-levels
+  capability: compare
+  reason: The case with as many workers as one likes and jobs of one hour.

@@ -1,0 +1,27 @@
+id: grp.layers.every-divisor
+kind: statement
+cluster: grp-layers
+status: draft
+title: Every divisor in every subgroup
+gist: A finite group is supersolvable if and only if each of its subgroups has a subgroup of every order that divides
+  its own order.
+body: |-
+  For a finite group $G$ the following are equivalent.
+
+  (a) $G$ is supersolvable.
+
+  (b) For each subgroup $H$ of $G$ and each divisor $d$ of $|H|$ there is a subgroup of $H$ with $d$ elements.
+
+  It is not enough to ask this for $H=G$. The group $S_4$ has subgroups with $1,2,3,4,6,8,12,24$ elements, but its subgroup $A_4$ has none with $6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.supersolvable-subgroups-of-every-order
+  capability: read
+  reason: One direction for the group itself.
+relations:
+- relation: contrasts-with
+  target: grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+  reason: For the group S_4 alone all divisors occur, but not for its subgroup A_4.

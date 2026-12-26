@@ -1,0 +1,46 @@
+id: x.set.match.two-bodies.solution
+kind: solution
+cluster: set-match
+status: draft
+title: Shrink each figure into the other
+gist: A bounded figure fits, made small enough, into every disc, and a segment has too little room for similar copies
+  of large pieces of a disc.
+body: |-
+  *The answer*
+
+  For (a) one shrinks each figure into the other and applies the theorem on two parts. In (b) all pieces of the segment lie on lines, and finitely many lines do not cover a disc.
+
+  *The argument*
+
+  *Step 1.* In (a) there are such sets and similarities. Let $N$ contain the disc with the centre $q$ and the radius $r>0$. As $M$ is bounded, it lies in a disc with some centre $p$ and some radius $\varrho>0$. The similarity $s(x)=q+\frac r{\varrho}(x-p)$ maps $M$ into $N$. In the same way there is a similarity $t$ with $t(N)\subseteq M$. Similarities are injective. By [[set.match.two-parts]], used for the restrictions of $s$ to $M$ and of $t$ to $N$, there are the required parts.
+
+  *Step 2.* In (b) no such parts exist, whatever their number. Suppose that $M=M_1\cup\cdots\cup M_k$ and $N=N_1\cup\cdots\cup N_k$, where $N_i$ is the image of $M_i$ under a similarity. (If a similarity leads from $N_i$ to $M_i$, take its inverse.) A similarity maps lines to lines. So each $N_i$ lies on a line, and the disc $N$ lies on $k$ lines. Take a direction that belongs to none of these lines, and a chord of the disc in this direction. It meets each of the $k$ lines in at most one point, so it has at most $k$ points. But a chord of positive length has infinitely many. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.match.two-bodies
+requires:
+- atom: set.match.two-parts
+  capability: apply
+  reason: It cuts both figures along the two maps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) there are such sets and similarities.
+  title: The first part
+- id: s2
+  output: In (b) no such parts exist, whatever their number.
+  title: The second part
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/TwoBodies.lean
+  declaration: Arche.Lessons.Next.N8Sizes.TwoBodies.two_bodies
+  scope: Both parts, in the Euclidean plane, for maps that multiply all distances by one positive factor. Part (a)
+    applies the certified theorem on two parts to the restrictions of the two shrinking maps (with the centre p
+    = 0 for the disc around the bounded set); part (b) holds for an open or a closed disc and any finite number
+    of parts, which need not be disjoint, by a chord whose direction belongs to none of the lines. That similarities
+    are affine is taken from Mathlib's theorem on isometries of strictly convex spaces.

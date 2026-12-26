@@ -39,5 +39,10 @@ requires:
     exponent modulo p to the e.
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: Use divisibility of a vanishing exponent by the element order to narrow the candidates to powers
-    of p.
+  reason: Use divisibility of a vanishing exponent by the element order to narrow the candidates to powers of p.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsNearOne.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsNearOne.order_of_one_plus_p
+  scope: The general theorem, with the hypotheses of the lemma, and the two special cases, stated for units of the
+    integers modulo a power of p. As in the prose, the certified lemma on exact powers shows that the order divides
+    a power of p, and excludes every smaller power by contradiction.

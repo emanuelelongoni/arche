@@ -51,3 +51,10 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The last-coordinate map on a subspace outside the hyperplane has a kernel of codimension one.
+lean:
+  path: lean/Arche/Lessons/PGroups/CountingSubspaces.lean
+  declaration: Arche.Lessons.PGroups.CountingSubspaces.split_by_a_hyperplane
+  scope: 'For every prime p and all k with k at most n, the number of subgroups of order p^k of C_p^n is 1 modulo
+    p. The proof follows the prose: for k at least 1 the recursion N(n+1, k+1) = N(n, k+1) + p^(n-k) N(n, k) is
+    proved by splitting along the hyperplane where the last coordinate vanishes and counting the vectors outside
+    it, and an induction on n finishes the proof.'

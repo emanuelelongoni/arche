@@ -42,6 +42,12 @@ annotations:
   - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
   packaging:
   - Direct, by cases on the parity of $\sigma$.
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: A permutation $\sigma$ carries the 3-cycle $x$ to $y$ but may be odd. Then it is multiplied by a transposition
+    of two points that $x$ does not move. This makes it even and still carries $x$ to $y$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply

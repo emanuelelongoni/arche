@@ -25,6 +25,14 @@ source:
   original: true
 references: []
 proves: cat.natural.preserves
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The functor $F$ is applied to the equation $r\circ s=1_A$. It becomes $F(r)\circ F(s)=1_{F(A)}$, so
+    inverses are sent to inverses.
+  distance: 2
+  span:
+  - s1
+  - s2
 requires:
 - atom: cat.forget.functor
   capability: apply

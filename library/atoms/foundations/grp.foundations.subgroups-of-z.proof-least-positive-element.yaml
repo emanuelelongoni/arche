@@ -33,14 +33,30 @@ annotations:
   packaging:
   - Direct, with a least element ([[tech.take-least-exponent-and-divide]]); the step $r = 0$ is by contradiction
     with minimality.
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: Let n be the least positive element of the subgroup H of $\mathbb Z$. Any m in H is divided by n. The
+    remainder lies in H and is smaller than n, so it is 0 and m is a multiple of n.
+  distance: 1
+  span: whole
+- atom: tech.choose-an-extremal-object
+  citation: Among the positive elements of the subgroup H of $\mathbb Z$, the least one, n, is taken. A member of
+    H that n does not divide would leave a smaller positive member as remainder.
+  distance: 1
+  span: whole
 relations:
 - relation: same-idea-as
   target: grp.foundations.order-of-element.proof-divide-by-the-least-exponent
-  reason: The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them
-    divides by the least positive one, exactly as the division proof divides each member of H by its least positive
-    member.
+  reason: The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them divides
+    by the least positive one, exactly as the division proof divides each member of H by its least positive member.
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Check the difference criterion for multiples of n and take differences inside the subgroup being
-    classified.
+  reason: Check the difference criterion for multiples of n and take differences inside the subgroup being classified.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfZAndConsecutivePowers.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfZAndConsecutivePowers.subgroups_by_least_positive
+  scope: 'Both parts for all integers n and all subgroups of the integers, with n read off as 0 or the least positive
+    element, and the closing remark that the rationals have a subgroup that is not the set of multiples of one number.
+    The Lean follows the prose: the one-step test, induction for multiples of a member, and division with remainder
+    by the least positive member.'

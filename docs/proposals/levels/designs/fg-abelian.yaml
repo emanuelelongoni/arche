@@ -1,0 +1,307 @@
+title: What is an abelian group made of, and where does the description stop?
+question: What is an abelian group made of, and where does the description stop?
+answer: >-
+  If finitely many elements generate it, it is a product of cyclic groups, and one table of whole numbers with its rows and columns simplified says which. The orders of the finite factors can be chosen larger than $1$ and so that each divides the next, and then these orders and the number of infinite factors are determined. The description stops in two places. For a subgroup inside such a group, even its own description together with that of the quotient does not say how it lies there. And without a finite list of generators it already fails for the rational numbers.
+belongs: >-
+  A reading belongs if it takes a commutative group with finitely many generators to pieces, compares two such groups, or counts what lies inside them. Groups that need infinitely many generators, homomorphisms into the circle, modules over other rings and products of groups in general have inquiries of their own.
+readings:
+  - id: what-exponent-which-element-has
+    question: Is there one element that knows the orders of all the others?
+    role: spine
+    answer: >-
+      In a finite commutative group, yes. The exponent of a group is the smallest $n\ge1$ with $g^n=e$ for all $g$, and in such a group a single element has this order. So the largest order is a multiple of all others.
+    opening: >-
+      Take a whole number that ends in $1$, $3$, $7$ or $9$ and multiply it by itself until there are $100$ equal factors. The last three digits are $001$. For $3$ the result is $515377520732011331036461129765621272702107522001$. There are $400$ possible endings of such numbers, and in a group with $400$ elements one is only sure that the $400$th power of everything is $1$. Could fewer than $100$ factors do it for all of them? And if not, is there one number that shows this alone?
+    able:
+      - find the exponent of the group of units modulo a given number
+      - find an element that has the exponent as its order
+      - prove that a finite commutative group is cyclic exactly if its exponent is its number of elements
+    needs:
+      order-of-element/commuting: Two commuting elements of orders $m$ and $n$ give an element whose order is the least common multiple, though it need not be their product.
+      order-of-element/divides: The order of an element divides the number of elements.
+    helps:
+      cyclic/units-prime: The units modulo a prime form a cyclic group. Here a second proof falls out.
+    atoms: [grp.abelian.maximal-order-and-exponent, grp.abelian.exponent, grp.abelian.finite-subgroup-of-field-cyclic]
+    shows:
+      terms: [grp.abelian.exponent-of-a-group]
+      proofs: [grp.abelian.exponent.proof-larger-element, grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent]
+      refutes: [grp.abelian.false-exponent-attained-without-commuting]
+    leaves:
+      grp.abelian.element-of-lcm-order: The element for two orders. An earlier page has it, and this page recalls it.
+      grp.abelian.exponent-finite: The case of finite groups of the theorem on the exponent.
+      grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order: A step in another proof of the next page, for groups whose order is a power of a prime.
+      grp.abelian.unique-subgroup-of-order-p-cyclic: A test for cyclic groups of prime power order. It belongs with those groups.
+      grp.abelian.all-abelian-groups-of-order-n-cyclic: For which numbers every commutative group is cyclic. A problem on the page on lists.
+      grp.abelian.order-divides-power-of-exponent: The number of elements and the exponent have the same prime divisors. A line.
+      grp.abelian.cauchy-abelian: An element of order $p$ for each prime divisor $p$. It follows from the line before.
+      grp.abelian.coprime-splitting: A group killed by $mn$, with $m$ and $n$ without common divisor, is the product of its parts for $m$ and for $n$. The next pages have it for all primes at once.
+    leads:
+      fg-abelian/why-every-finite-abelian-group: One element knows the exponent. What is left of the group if its powers are taken away?
+    note: >-
+      The exponent $100$ works, because $a^{100}$ has the remainder $1$ modulo $125$ and $a^2$ has the remainder $1$ modulo $8$ for odd $a$. The number $3$ alone excludes everything smaller, since $3^{20}$ ends in $401$ and $3^{50}$ in $249$, and a smaller exponent for all would divide $20$ or $50$. Is there always such an element? The page recalls how two commuting elements give one whose order is the least common multiple. What is new is that one element serves for all. The wrong turn is that this must be so in every finite group, since one can always collect the orders. In $S_3$ the orders are $1,2,3$ and the exponent is $6$. The proof to teach takes an element of the largest order $m$ and one whose order does not divide $m$. One prime shows this, and at this prime one trades a part of the first element for a part of the second and gets a larger order. The picture shows two rows of columns, one column for each prime, as high as its exponent in the order. The new element takes the higher column at each place. The reader finds the step that uses commuting. Close with x.grp.abelian.exponent.09, the test for cyclic groups by the exponent.
+
+  - id: why-every-finite-abelian-group
+    question: Why is every finite abelian group a product of cyclic groups?
+    role: spine
+    answer: >-
+      An element whose order is the exponent generates a direct factor. The rest is smaller, and its exponent divides the old one. So one takes one cyclic factor after another, and their orders divide one another.
+    opening: >-
+      An odd number has one of eight remainders modulo $16$. The powers of $3$ are $3,9,11,1$. The other four are $-3,-9,-11,-1$. So each odd remainder is $\pm3^i$ in exactly one way. Suppose that you had not thought of $-1$ and had taken $5$, which is not a power of $3$ either. Its order is four, so there are $16$ products $3^i5^j$ for eight remainders. How often does each one appear? Can you change $5$ by a power of $3$ so that every remainder appears once again?
+    able:
+      - write a given group of units as a product of cyclic groups
+      - say why an element of smaller order need not split off
+      - extend a homomorphism from a subgroup by one element, and say when it is impossible
+    needs:
+      fg-abelian/what-exponent-which-element-has: Some element has the exponent as its order.
+      direct/from-inside: How one recognises a direct product from inside.
+      homs/dividing-out-the-kernel: Kernels of homomorphisms.
+    helps:
+      complements/section: A homomorphism onto a subgroup that is the identity there splits it off.
+    atoms: [grp.sums.exponent-splits, grp.abelian.extend-by-one-element]
+    shows:
+      proofs: [grp.sums.exponent-splits.proof]
+      examples: [grp.abelian.eg-units-mod-16]
+      refutes: [grp.abelian.false-greedy-largest-orders, grp.abelian.false-every-cyclic-subgroup-is-a-factor, grp.abelian.false-maximal-cyclic-subgroup-is-a-factor]
+    leaves:
+      grp.abelian.finite-structure: The theorem with factors of prime power order. The next page gets it from this one.
+      grp.abelian.p-group-product-of-cyclics: The case of groups whose order is a power of a prime.
+      grp.abelian.cyclic-of-maximal-order-is-direct-factor: The first part of the theorem in this case, with the proof of this page and two others.
+      grp.abelian.lift-cosets-mod-exponent-element: Another way to the same splitting, by choosing good representatives in the cosets.
+      grp.abelian.order-p-squared: A group with $p^2$ elements is cyclic or $C_p\times C_p$. A line from this theorem.
+      grp.abelian.product-of-all-elements-sharp: The product of all elements of a finite commutative group. A problem.
+    leads:
+      fg-abelian/when-two-lists-cyclic-groups: The factors were chosen. Could another choice give other orders?
+      infinite-abelian/which-abelian-groups-can-always: The proof extended a homomorphism, and needed that an equation $w^d=h$ can be solved. In which groups can one always do this?
+    note: >-
+      The products give all eight remainders, each one twice, since $3^2=5^2=9$. The repair is near. The coset of $5$ is $5,15,13,7$, and $15$ and $7$ have the order two. So one must choose well in the coset. The page on the units modulo a power of two had written the same eight remainders as $\pm5^i$, and this page refers to it in a line. The proof finds the choice without looking for it. It turns the question round and builds a homomorphism of the whole group onto the powers of $u$ that is the identity on them. Then its kernel is the rest. One extends it by one element $x$ after another. If $x^d$ is the first power of $x$ at which the homomorphism is already defined, one needs $w$ with $w^d=f(x^d)$. Among the powers of $u$ this can be solved, because the order of $u$ is a multiple of all orders. This is the only place where the exponent is used, and the reader should find it. The wrong turn is greedy. Take an element of largest order, then one of largest order outside its powers, and so on. It is the attempt with $5$. The two other refuted claims weaken the hypothesis, once to any cyclic subgroup, with the squares in $C_4$, and once to one that lies in no larger cyclic one. The picture has the eight remainders as two rings of four, plus and minus, and beside it the bad choice, where the ring of $5$ crosses the ring of $3$ at $1$ and $9$. Written in the additive way the same proof returns in later inquiries. As a closing problem the reader splits the units modulo $24$ and modulo $40$ and finds all complements in one of the two cases.
+
+  - id: when-two-lists-cyclic-groups
+    question: When are two lists of cyclic groups the same group?
+    role: spine
+    answer: >-
+      If the equation $x^n=e$ has the same number of solutions in both products for every $n$. For cyclic groups with $n_1,\dots,n_s$ elements this number is $\prod_i\gcd(n,n_i)$. Two forms make the answer visible, a list of prime powers, and a list in which each order divides the next.
+    opening: >-
+      Which of these three are the same group, $C_6\times C_{20}\times C_{45}$, $C_{10}\times C_{60}\times C_9$, $C_{15}\times C_{30}\times C_{12}$? Each has $5400$ elements. And here are two with $16$ elements in which no element has an order above $4$, $C_4\times C_4$ and $C_4\times C_2\times C_2$. What can you count in a group to be sure that two of them differ?
+    able:
+      - decide whether two products of cyclic groups are isomorphic
+      - pass from the list of prime powers to the list in which each order divides the next, and back
+      - list all commutative groups with a given number of elements, and count them
+    needs:
+      fg-abelian/why-every-finite-abelian-group: Every finite commutative group is a product of cyclic groups.
+      direct/cyclic: A product of two cyclic groups is cyclic exactly if their orders have no common divisor.
+    helps:
+      small-groups/telling-apart: Numbers that tell finite groups apart, and where they fail.
+    atoms: [grp.abelian.size-of-killed-subgroup, grp.abelian.isomorphism-criterion, grp.abelian.invariant-factors, grp.abelian.primary-decomposition, grp.abelian.number-of-abelian-groups]
+    shows:
+      terms: [grp.abelian.elementary-divisors]
+      proofs: [grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor, grp.abelian.isomorphism-criterion.proof-cycle-of-implications, grp.abelian.primary-decomposition.proof-bezout-idempotents, grp.abelian.number-of-abelian-groups.proof-choose-a-type-for-each-prime]
+      examples: [grp.abelian.eg-three-products-of-order-5400]
+      refutes: [grp.abelian.false-same-order-and-exponent-isomorphic, grp.abelian.false-order-exponent-and-rank-determine]
+    leaves:
+      grp.abelian.invariant-factor-chain: The existence and uniqueness of the second list, stated alone.
+      grp.abelian.invariant-factor-generator-count: The number of factors is the smallest number of generators. A line.
+      grp.abelian.primary-decomposition-unique: The parts for the primes are determined. A line.
+      grp.abelian.primary-decomposition-unique-finite: The same for finite groups.
+      grp.abelian.type-of-p-group-unique: One prime of the theorem.
+      grp.abelian.cyclic-sum-criteria: Three ways to say that a group is a direct sum of cyclic subgroups. A line.
+    leads:
+      fg-abelian/which-subgroups-quotients-finite-abelian: The list of prime powers is known. What can one read from it about the inside of the group?
+      partitions/what-diagram-show: For $p^a$ elements there are as many commutative groups as ways to write $a$ as a sum.
+    note: >-
+      Of the three products the first two agree, and the third is different. There $x^3=e$ has $27$ solutions, in the others $9$. The wrong turn is that the number of elements and the exponent suffice. They do up to $15$ elements, and at $16$ stand the two groups of the opening, with $4$ and $8$ solutions of $x^2=e$. Add the smallest number of generators, and it goes well below $128$, where $C_2\times C_8\times C_8$ and $C_4\times C_4\times C_8$ agree in all three. So one counts all solutions. The proof to teach reads the list back from the counts. The number of factors whose order $p^k$ divides is the logarithm to the base $p$ of the quotient of two counts, and the counts know nothing about the factors. The picture is a diagram of boxes for one prime, with a row of $k$ boxes for each factor $C_{p^k}$. The rows are the factors, and the columns are the counts. Taking $p$th powers removes the first column. On the page on telling groups apart the numbers of elements of each order failed at $16$, for $C_4\times C_4$ and $C_2\times Q_8$. If both groups are commutative, they decide. That is one of the parts of the theorem. A number to remember is that there are exactly $121$ commutative groups with a million elements, since $6$ can be written as a sum in $11$ ways. Close with the problem for which numbers of elements every commutative group is cyclic.
+
+  - id: which-subgroups-quotients-finite-abelian
+    question: Which groups lie inside a finite abelian group, and how?
+    role: spine
+    answer: >-
+      Exactly those for which, for each prime, the list of its powers fits under that of the group, the largest below the largest, the second below the second. The same groups occur as quotients. But the lists do not say how a subgroup lies in the group.
+    opening: >-
+      The group $C_8\times C_8\times C_2$ has $128$ elements. Does a copy of $C_4\times C_4\times C_4$ with its $64$ elements lie in it? And one of $C_8\times C_4\times C_2$, with $64$ elements too? The numbers of elements allow both. Which one is contained? And in $C_8\times C_4\times C_2$ there are several copies of $C_4\times C_2$. Are they all in the same position, or can you find something in which two of them differ?
+    able:
+      - decide whether one finite commutative group is contained in another, and build the copy
+      - find a subgroup with $d$ elements for each divisor $d$ of the number of elements
+      - tell two subgroups apart that have the same type and the same quotient
+    needs:
+      fg-abelian/when-two-lists-cyclic-groups: The counts of the solutions of $x^n=e$ give back the list of prime powers.
+      aut/which-subgroups-every-symmetry-keep: What can be described without pointing at an element is kept by every symmetry.
+    helps:
+      direct/subgroups: A product has subgroups that are no products.
+    atoms: [grp.abelian.subgroup-and-quotient-types, grp.abelian.converse-of-lagrange]
+    shows:
+      proofs: [grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers, grp.abelian.converse-of-lagrange.proof-from-cyclic-factors]
+      examples: [grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2]
+      refutes: [grp.abelian.false-subgroup-is-product-of-intersections, grp.abelian.false-quotient-type-determined, grp.sums.false-types-give-position]
+    leaves:
+      grp.abelian.subgroup-and-quotient-isomorphism-types: Every subgroup is isomorphic to a quotient, and every quotient to a subgroup. A line.
+      grp.abelian.subgroup-and-quotient-type-bounds: The first direction, stated alone.
+      grp.abelian.intermediate-subgroups: Between a subgroup and the whole there is one for each divisor of the index. A line.
+    leads:
+      fg-abelian/what-subgroups-free-abelian-group: So far all groups were finite. A commutative group with finitely many generators is what is left of $\mathbb Z^n$ if one divides by a subgroup. What do these subgroups look like?
+      fg-abelian/how-many-subgroups-have: Which types occur is known. How many subgroups are there of each type?
+      sylow/existence: In a group that is not commutative a subgroup with $d$ elements may be missing, as in $A_4$ for $d=6$. What can be saved?
+    note: >-
+      The first copy does not exist. In the large group $x^4=e$ has $4\cdot4\cdot2=32$ solutions, and in $C_4\times C_4\times C_4$ it has $64$. The second copy exists, factor by factor. The wrong turn is to compare factor by factor from the start, as if a subgroup were the product of its parts in the factors. The diagonal of $C_2\times C_2$ is not. So one compares the sets of the solutions of $x^{p^k}=e$, which need no factors. The proof to teach has three lines. The classes of these solutions for $k$ modulo those for $k-1$ form a group in the subgroup and a group in the whole, and the first lies in the second. So each column of boxes for the subgroup is at most as high as that of the whole. The picture is a diagram of boxes inside another one. Then the first place where the description stops. In $C_4\times C_2$ two subgroups with two elements have different quotients. So one also prescribes the quotient, and one hopes that now some symmetry of the group carries the one subgroup to the other. The new refuted claim shows two subgroups of $C_8\times C_4\times C_2$, of the same type and with the same quotient. In the one all elements of order two are squares, in the other not, and symmetries respect squares. Subspaces of a vector space of finite dimension have no position beyond their dimension, but subgroups have. As a closing problem the reader finds all types of subgroups of $C_9\times C_3\times C_3$ and one subgroup for each.
+
+  - id: what-subgroups-free-abelian-group
+    question: What are the subgroups of $\mathbb Z^n$?
+    role: spine
+    answer: >-
+      They look like $\mathbb Z^m$ with $m\le n$. A subgroup of $\mathbb Z^n$ has a basis with at most $n$ elements. Unlike a subspace it can have as many basis elements as the whole and still be smaller, and then a determinant says by how much.
+    opening: >-
+      Every commutative group with two generators is what is left of the points of the plane with whole coordinates, if one counts some of them as zero. The points that count as zero can be added and subtracted. Suppose that they are one point in two, that is, that they and one shift of them fill all the points. Draw the possible sets. There are three. How many are there if they are one in three, and if they are one in four? For one in $1,2,3,4,5,6$ the numbers are $1,3,4,7,6,12$. Guess the rule.
+    able:
+      - find a basis of a subgroup of $\mathbb Z^n$ that is given by generators
+      - find the index of a subgroup from a determinant
+      - list all subgroups of $\mathbb Z^2$ with a small index
+    needs:
+      cyclic/integers: The subgroups of $\mathbb Z$ are the sets of multiples of one number.
+      determinant/what-map-do-to-volume: The determinant as the factor by which a map changes areas.
+      fibres/equal-cosets: The index, and cosets that fill a group.
+    helps:
+      basis/when-family-give-every-vector: Bases of vector spaces. Some of what holds there fails here.
+    atoms: [grp.abelian.subgroups-of-free-abelian, grp.abelian.bases-and-unimodular-matrices, grp.abelian.square-row-subgroup-index, grp.sums.count-lattices]
+    shows:
+      terms: [grp.abelian.free-abelian-group]
+      proofs: [grp.abelian.subgroups-of-free-abelian.proof-project-and-split, grp.abelian.bases-and-unimodular-matrices.proof-integer-inverse, grp.abelian.index-is-determinant.proof-triangular-box, grp.sums.count-lattices.proof]
+      refutes: [grp.abelian.false-independent-set-extends-to-basis, grp.abelian.false-full-rank-subgroup-is-whole]
+    leaves:
+      grp.abelian.subgroups-of-n-generated: Every subgroup of a commutative group with $n$ generators needs at most $n$. A line.
+      grp.abelian.surjection-onto-free-splits: A homomorphism onto a lattice splits. The step inside the first proof.
+      grp.abelian.kernel-of-a-surjection-to-z: The case of $\mathbb Z$ of the same step, with a basis of the kernel.
+      grp.abelian.rank-well-defined: The number of basis elements is determined. A line, by counting homomorphisms to a group with two elements.
+      grp.abelian.free-abelian-universal-property: A homomorphism out of a lattice is a free choice of images for a basis. A line.
+      grp.abelian.finitely-generated-torsion-free-is-free: Where no element except $0$ has finite order, finitely many generators make a lattice. The next page has it.
+      grp.abelian.index-is-determinant: The same theorem on the index with one more part, for matrices that are not square.
+    leads:
+      fg-abelian/how-matrix-describe-abelian-group: A lattice divided by a subgroup is a commutative group. Is every one of this kind?
+      fg-abelian/what-does-a-random-matrix-give: The subgroups are counted here by their index. Which quotients occur how often?
+      free/how-many-generators-subgroup-need: Subgroups of free groups are free too. But there a subgroup may need more generators than the whole.
+    note: >-
+      The numbers in the opening are the sums of the divisors of the index. For one in four the seven lattices are drawn side by side, each with a box of four points. The wrong turn is to argue as with vectors. There one extends vectors without a relation to a basis, and as many as the dimension fill the space. Here $(2,0)$ lies in no basis of $\mathbb Z^2$, and the multiples of $2$ have a basis of one element, as $\mathbb Z$ does. What breaks is the division by a coefficient. The proof to teach looks at the last coordinate. Its values are the multiples of some $d$. Choose one vector with the value $d$, and everything else is a vector with last coordinate $0$. So the proof that there is a basis, the triangular form of the basis and the count are one idea. A subgroup of index $n$ in the plane is a triple. There are a divisor $e$ of $n$ for the first coordinate, then $d=\frac ne$ for the second, and $e$ places for the vector at the height $d$. So there are as many as the sum of the divisors. For the powers of a prime the counts for all $\mathbb Z^k$ fit into one product, and this returns on the page about random matrices. For $k>2$ the page only states the count and links its proof. The page uses the word lattice for $\mathbb Z^n$ and says so. As a closing problem the reader finds a basis of the subgroup of $\mathbb Z^3$ of all vectors whose sum is divisible by $4$ and whose first entry is even, and its index in two ways.
+
+  - id: how-matrix-describe-abelian-group
+    question: How does a matrix describe an abelian group?
+    role: spine
+    answer: >-
+      Write the relations between the generators as rows of whole numbers. Changing the generators and the relations means operations on columns and rows without any division. They lead to a diagonal in which each entry divides the next. So every commutative group with finitely many generators is $\mathbb Z^s$ times a product of finite cyclic groups. The number $s$ and the entries other than $1$ and $0$ are determined by the group.
+    opening: >-
+      Four friends sit at a table and have coins, and debts are allowed. In a move one of them gives one coin to each of the three others, or takes one from each. Anna has four coins and the others have none. Can Berta get all four? Try it. Now Anna has three coins and the others none. Can Berta get all three? If you do not succeed, find something about the four numbers that no move changes. Have you then found everything that no move changes?
+    able:
+      - find the group that belongs to given generators and relations
+      - bring a matrix of whole numbers to its diagonal form
+      - decide for friends on a small graph whether one position can be reached from another
+    needs:
+      fg-abelian/what-subgroups-free-abelian-group: Subgroups of $\mathbb Z^n$ have a basis, and the determinant gives the index.
+      fg-abelian/when-two-lists-cyclic-groups: The list in which each order divides the next is determined.
+      elimination/same-form: Row operations, where one may divide by any number except $0$. Here one may not.
+      homs/dividing-out-the-kernel: A homomorphism onto a group describes this group as a quotient.
+    helps:
+      rank/what-two-free-bases-leave: Rows and columns are changed at the same time, with division.
+      presentations/what-abelian-quotients-presentation-show: A group given by relations has a table of whole numbers, and this page reads it.
+    atoms: [grp.abelian.smith-normal-form, grp.abelian.quotient-from-the-diagonal, grp.abelian.finitely-generated-structure, grp.abelian.finitely-generated-invariants-unique, grp.sums.coins]
+    shows:
+      terms: [grp.abelian.relation-matrix]
+      proofs: [grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner, grp.abelian.quotient-from-the-diagonal.proof-change-coordinates, grp.abelian.finitely-generated-structure.proof-diagonalise, grp.abelian.finitely-generated-invariants-unique.proof-torsion-and-rank]
+      examples: [grp.abelian.eg-diagonal-four-six]
+      refutes: [grp.abelian.false-diagonal-entries-are-invariants, grp.abelian.false-torsion-free-is-free]
+    leaves:
+      grp.abelian.smith-normal-form-unique: The diagonal depends only on the matrix. It follows from the uniqueness for the group, and there is a second proof with minors.
+      grp.abelian.smith-form-unimodular: The first half of the theorem, stated alone.
+      grp.abelian.smith-form-diagonal-unique: The second half, stated alone.
+      grp.abelian.aligned-bases: A lattice and a sublattice have bases that fit together. A line, and the best way to say what the theorem means.
+      grp.abelian.product-of-cyclics-covers: A group with $n$ generators is an image of $\mathbb Z^n$. The first step of the proof.
+      grp.abelian.generators-and-invariant-factors: The smallest number of generators read from the diagonal. A drill.
+      mod.present.diagonal: The quotient for the diagonal $2,n$. A drill.
+      mod.present.colours: An example of the same kind, with coloured squares. A drill.
+      mod.present.reduce: One matrix brought to its diagonal, step by step. A drill.
+      mod.present.transport: Changing the bases on both sides does not change the quotient, for two generators.
+      grp.factors.linear: An isomorphism of commutative groups respects multiples by whole numbers. A line.
+    leads:
+      fg-abelian/how-many-subgroups-have: Subgroups of a finite commutative group are read from factors of a matrix.
+      infinite-abelian/which-abelian-groups-can-always: The rational numbers have no such list. What takes its place?
+      pid-modules/which-matrices-equivalent-over-integers: The same proof works with polynomials in place of whole numbers, and then it sorts linear maps.
+    note: >-
+      With four coins it works. Anna gives one to each, and then Berta takes one from each. With three it never does. A move changes all four numbers by the same amount modulo $4$, since $-3$ and $1$ have the same remainder. So the differences modulo $4$ stay. For four friends they are everything. If two positions have the same total and the same differences modulo $4$, one repeats one move until all numbers agree modulo $4$, and four coins can be passed on. So there are $16$ classes for each total. What was calculated is $\mathbb Z^4$ divided by the four rows of a matrix. The seats are the generators and the moves are the relations. Its diagonal form is $1,4,4,0$, so the group is $C_4\times C_4\times\mathbb Z$, and the last factor is the total. The page uses rows for relations. Whoever writes the relations as columns works with the transpose. For a square matrix both give isomorphic groups, since from $PAQ=D$ follows $Q^TA^TP^T=D^T=D$. Two later pages need this. The wrong turn is to diagonalise as over a field and to divide by an entry. From the diagonal $2,3$ one gets the identity matrix, and a group with six elements has disappeared. Only operations that can be undone among whole numbers are allowed. A second trap is that a diagonal is not yet the answer. The diagonals $4,6$ and $2,12$ give the same group. The proof to teach takes among all matrices that can be reached one that has an entry other than $0$ of the smallest absolute value. If this entry did not divide everything, a remainder would be smaller. It is the algorithm of Euclid in two directions. The matrix of the friends contains the entry $-1$ and never needs a remainder, so the page shows the step on the diagonal $4,6$. That the numbers are determined is seen in three lines. An isomorphism keeps the elements of finite order, for these the page on two lists decides, and the rest is $\mathbb Z^s$, whose number of classes modulo $2$ is $2^s$. In the margin stands that $16$ is also the number of trees on four points and that for every connected graph the classes for one total are as many as the trees that reach all its points, with the link to grp.sums.coins, whose proof is not on the page. The picture is the table with the friends and beside it the matrix on its way to the diagonal. The end shows in one paragraph where the description stops, at the rational numbers. No element except $0$ has finite order there, any two elements are multiples of one, and still there is no basis. Close with x.grp.sums.missing-edge, where two of the four friends do not know each other and the matrix has to be reduced. A second problem is x.grp.sums.ring, where the friends sit in a ring. There the reader may quote the theorem from the margin.
+
+  - id: how-many-subgroups-have
+    question: Why are there as many small subgroups as large ones?
+    role: bridge
+    answer: >-
+      Because the subgroups of a finite commutative group can be turned upside down. A subgroup is a way to write one matrix as a product of two, up to a change of basis between them, and transposing exchanges the two. So there are as many subgroups of one type with a quotient of another type as with the types exchanged, and the counts multiply as in a commutative ring.
+    opening: >-
+      Count the subgroups with $1,2,4,8,16$ elements. In $C_8\times C_2$ there are $1,3,3,3,1$, in $C_4\times C_4$ there are $1,3,7,3,1$, and in $C_2\times C_2\times C_2\times C_2$ there are $1,15,35,15,1$. Each row is the same from behind. In $S_3$ it is not so. There are three subgroups with two elements and one with three. What could the partner of a subgroup be? Test your idea on $C_4$.
+    able:
+      - turn a statement on subgroups of a finite commutative group into one on quotients
+      - find all counts for the group with the prime powers $p^2$ and $p$
+      - multiply types in the ring of this page
+    needs:
+      fg-abelian/how-matrix-describe-abelian-group: A matrix and its transpose have the same diagonal form.
+      fg-abelian/what-subgroups-free-abelian-group: The subgroups of $\mathbb Z^n$ have a basis.
+      homs/subgroups-of-a-quotient: The subgroups of a quotient correspond to the subgroups between.
+      gl/how-many-invertible-matrices-there: Counting lists of independent vectors over a field with $p$ elements.
+    helps:
+      direct/subgroups: A subgroup of a product need not be a product.
+    atoms: [grp.linear.counting-subspaces, grp.sums.turned-over, grp.hall.algebra]
+    shows:
+      terms: [grp.hall.numbers]
+      proofs: [grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways, grp.sums.turned-over.proof, grp.hall.algebra.proof]
+      refutes: [grp.abelian.false-quotient-is-a-complementary-subgroup, grp.abelian.false-as-many-subgroups-of-order-as-index-nonabelian]
+    leaves:
+      grp.abelian.subgroups-and-quotients-match: The same pairing, made with homomorphisms into the circle. It belongs with these.
+      grp.products.subgroups-of-cp-squared: The subgroups of $C_p\times C_p$. A line, as the first case of the count of subspaces.
+    leads:
+      fg-abelian/why-counts-polynomials: In $C_4\times C_4$ there are seven subgroups with four elements, and in $C_p\times C_p$ there are $p+1$ with $p$. What do such numbers have in common for all primes?
+      duality-ab/how-many-characters-has-finite: Homomorphisms into the circle form a group of the same type, and the partner of a subgroup consists of those that are $1$ on it.
+    note: >-
+      The wrong turn is that the partner of a subgroup is a complement. In $C_4$ the subgroup with two elements has none. Then the new idea. Write the group as $\mathbb Z^k$ divided by the columns of a diagonal matrix $C$. A subgroup belongs to a lattice between the two, with a basis $A$, and then $C=AB$. The quotient is described by $A$ and the subgroup by $B$. Another basis of the lattice changes $A$ into $AU$ and $B$ into $U^{-1}B$, and this changes nothing in the two groups. Now transpose. $C$ stays, the factors change places, and a matrix has the same diagonal form as its transpose. Do it first for $C_4$ and for $C_4\times C_2$ with matrices on the page. The picture is the diagram of the $15$ subgroups of $C_4\times C_4$, in rows of $1,3,7,3,1$, and the same turned over. For $C_2^4$ the subgroups are subspaces, and here one counts lists of independent vectors as on the page on matrices, and divides. The end is a surprise. Multiply two types by adding up all types that contain a subgroup of the first kind with a quotient of the second, each as often as it happens. This product is associative, since both ways of putting brackets count the chains with three steps, and it is commutative by the pairing. So counting subgroups is calculating in a commutative ring. The first products to calculate are $u_{(1)}u_{(1)}=u_{(2)}+(p+1)u_{(1,1)}$ and $u_{(1)}u_{(1,1)}=u_{(2,1)}+(p^2+p+1)u_{(1,1,1)}$. The proof of the atom uses the pairing with homomorphisms into the circle, and the page puts the matrices in its place. As a closing problem the reader finds the table of counts for the group with the prime powers $p^2$ and $p^2$.
+
+  - id: what-does-a-random-matrix-give
+    question: Which abelian group does a random matrix give?
+    role: tangent
+    answer: >-
+      At a prime $p$, a large random matrix of whole numbers gives the group $M$ with a probability that is one over the number of symmetries of $M$, times the same factor for all. The more symmetries a group has, the more rarely one meets it.
+    opening: >-
+      Fill a large square table with whole numbers between $0$ and $2^{20}-1$, each found by throwing a coin twenty times. Read the columns as relations. They give a commutative group. Unless the determinant is zero, which almost never happens, it is finite. Write it as a product of cyclic groups of prime power order and keep only the factors whose order is a power of $2$. Which groups with eight elements will you meet more often, $C_8$ or $C_2\times C_2\times C_2$? And how much more often?
+    able:
+      - calculate how likely a small group is
+      - find the number of symmetries of a small commutative group
+      - explain by orbits why objects are counted with the weight one over the number of their symmetries
+    needs:
+      fg-abelian/what-subgroups-free-abelian-group: The number of subgroups of a given index in $\mathbb Z^k$, and its product for the powers of a prime.
+      fg-abelian/how-matrix-describe-abelian-group: A matrix gives a commutative group.
+      gl/how-many-invertible-matrices-there: How likely a large square filled by tossing a coin can be inverted. This page is the sequel.
+      chance-means/when-equally-likely: Probabilities as numbers of cases, if all cases are equally likely. Here all tables with a fixed range of entries are.
+      aut/what-automorphisms-smallest-groups: The symmetries of small groups, counted.
+    helps:
+      orbit-counting/average: An orbit has as many elements as the group has, divided by those that keep a point.
+    atoms: [grp.sums.surjections, grp.sums.random, grp.sums.sizes-and-symmetries]
+    shows:
+      proofs: [grp.sums.surjections.proof, grp.sums.random.proof, grp.sums.sizes-and-symmetries.proof]
+    leads:
+      local/when-generators-at-one-point: Elements generate a commutative group with $p^n$ elements exactly if they do so after one divides by $p$. In which other situations does one point decide?
+    note: >-
+      The cyclic group is $42$ times as likely, because it has $4$ symmetries and the other one has $168$. Nobody told the coins what a symmetry is. The wrong turn is that all groups with eight elements are equally likely, or that the entries of the diagonal are random. The point to see is that a group is met as often as it can be presented. A presentation is a homomorphism from $\mathbb Z^k$ onto $M$, and two of them have the same kernel exactly if a symmetry of $M$ carries one to the other. So the number of kernels is the number of homomorphisms divided by the number of symmetries. That the columns generate a given kernel has a probability that depends only on the index of the kernel. It contains the factor $|M|^{-k}$, and this cancels the number $|M|^k$ of all homomorphisms. This is the second step. The $42$ and the percentages below are limits for large tables. For ten rows the quotient is $42.25$. The trivial group and $C_2$ appear equally often, each in about $29$ percent of all cases. Then the theorem of Hall. Count the subgroups of $\mathbb Z^k$ with a given index twice, by their triangular bases and by their quotients, and let $k$ grow. Over all groups at one prime the numbers one over the number of symmetries have the same sum as the numbers one over the number of elements, though order by order the two agree only for the trivial group. The picture has bars for the groups with $1,2,4,8$ elements, with the heights $1,1,\frac12,\frac16,\frac14,\frac18,\frac1{168}$. In number theory a similar law seems to hold for certain finite groups that belong to square roots, after Cohen and Lenstra. That is a conjecture, and the page says which parts are open after a check of the present state. Close with a table with two rows and two columns and entries modulo $4$. The formula gives $\frac{96}{256}$ for the trivial group and $\frac{72}{256}$ for $C_2$, and a list of all $256$ tables confirms it. For $C_4$ the list gives $\frac{72}{256}$ and the formula would give half of it. Which hypothesis has failed? The limit of the products with $k$ is used in the second theorem, and the page explains it in words.
+
+  - id: why-counts-polynomials
+    question: Why does one formula count for all primes?
+    role: tangent
+    answer: >-
+      Because each type is a combination of products of the simplest ones, in which every element is killed by $p$, and for these the counting is about subspaces over the field with $p$ elements. Subspaces are counted by polynomials in $p$.
+    opening: >-
+      In $C_{p^3}\times C_{p^2}\times C_p$ count the subgroups that are isomorphic to $C_{p^2}\times C_p$ and have a quotient isomorphic to $C_{p^2}\times C_p$. For $p=2$ there are $9$, for $p=3$ there are $20$, for $p=5$ there are $54$, for $p=7$ there are $104$. Find a formula, and test it on the fourth number. These are four different groups that have nothing to do with each other. Why should there be one formula?
+    able:
+      - count the subgroups killed by $p$ with a given quotient from a diagram of boxes
+      - find one of these polynomials by solving a small triangular system
+    needs:
+      fg-abelian/how-many-subgroups-have: The ring in which types are multiplied.
+      gl/how-many-invertible-matrices-there: Counting over a field with $p$ elements.
+    helps:
+      partitions/what-q-add-binomial-coefficient: The polynomials that count subspaces.
+    atoms: [grp.hall.polynomials, comb.partitions.gaussian]
+    shows:
+      proofs: [grp.hall.polynomials.proof]
+      examples: [grp.sums.eg-minus-one]
+    leads:
+      partitions/what-q-add-binomial-coefficient: The polynomials that count subspaces have many other meanings.
+    note: >-
+      The formula is $2p^2+p-1$. The coefficient $-1$ shows that no fixed list of powers of $p$ adds up to it for all primes. So one cannot expect to sort the subgroups, in the same way for all $p$, into kinds whose numbers are powers of $p$. It is also not clear that there is a formula at all, because for each prime the group is another one. The example calculates the number by hand, and the proof of the theorem does the same in general. First come the simple types $e_r$, the groups with $p^r$ elements in which every element is killed by $p$. The product of the $e_r$ that belong to the columns of the diagram contains its type once and otherwise only types that are smaller in a fixed order. So the matrix between types and such products is triangular with ones on its diagonal, and it can be inverted without fractions. Then only the simple types remain, and there one counts layer by layer. A subspace is built from its part in the smallest layer upwards, and at each layer one chooses a subspace and a linear map. The picture is the diagram with its columns as layers and a subspace cutting through them. The page is for a reader who likes to calculate, and it keeps the inversion for the end. That the leading coefficients of these polynomials count tableaux is a theorem in Macdonald's book on symmetric functions. It is named and not proved, and so is the statement that the ring of types is the ring of symmetric functions. Close with the subgroups of type $(2,1)$ with a quotient of type $(2,1)$ in the group of type $(2,2,1,1)$. For $p=2$ there are $72$.

@@ -60,5 +60,14 @@ requires:
   reason: Surjectivity onto the r-dimensional binary space gives the cardinality of the kernel.
 - atom: grp.pgroups.linear-code-distance-is-weight
   capability: apply
-  reason: The minimum distance is the least weight of a nonzero codeword, so testing weights one, two
-    and three suffices.
+  reason: The minimum distance is the least weight of a nonzero codeword, so testing weights one, two and three
+    suffices.
+lean:
+  path: lean/Arche/Lessons/PGroups/HammingCodes.lean
+  declaration: Arche.Lessons.PGroups.HammingCodes.syndrome_homomorphism
+  scope: 'Parts 1 to 3 for every r at least 2, with the check matrix whose columns are the numbers 1 to 2^r - 1
+    in binary, the most significant digit first. The route is that of the prose: the columns at the powers of 2
+    are the standard basis, the first isomorphism theorem counts the codewords, weights 1 and 2 are excluded by
+    the columns, and three columns add up to zero. The parameters for r = 2, 3, 4, 5, the description of the code
+    for r = 2 and the perfectness of every Hamming code are proved as well; that the code for r = 3 does not correct
+    two errors belongs to another atom and is not included.'

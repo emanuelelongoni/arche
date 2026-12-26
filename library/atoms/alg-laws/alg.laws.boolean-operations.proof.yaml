@@ -26,6 +26,25 @@ source:
   original: true
 references: []
 proves: alg.laws.boolean-operations
+techniques:
+- atom: tech.split-the-one
+  citation: Let $f$ take the value $1$ somewhere. For each $u$ with $f(u)=1$ there is a term that is $1$ at $u$
+    and $0$ at all other points. The maximum of these terms is $f$.
+  distance: 2
+  span:
+  - s2
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The steps are taking minima and maxima. Both keep the property of preserving the order, and the variables
+    have it. So no term in $\wedge$ and $\vee$ gives a map that breaks the order.
+  distance: 1
+  span:
+  - s3
+- atom: tech.follow-the-way-it-is-built
+  citation: Projections preserve the order. If $g$ and $h$ do, then so do $g\wedge h$ and $g\vee h$. So every operation
+    that is composed from these two signs preserves the order.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: alg.laws.clone
   capability: apply

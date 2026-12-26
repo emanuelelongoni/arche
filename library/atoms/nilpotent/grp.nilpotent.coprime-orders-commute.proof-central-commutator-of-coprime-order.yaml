@@ -24,11 +24,11 @@ source:
   last: 324
 cited_uses:
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly
-    when $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
+  citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly when $|g|$
+    divides $j$ ([[grp.foundations.order-of-element]]).'
 - atom: grp.nilpotent.central-quotient-criterion
-  citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly
-    when $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
+  citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly when $|g|$
+    divides $j$ ([[grp.foundations.order-of-element]]).'
 proves: grp.nilpotent.finite-coprime-orders-in-nilpotent-groups
 scope_review: reconciled
 references:
@@ -36,16 +36,21 @@ references:
 - grp.nilpotent.central-quotient-criterion
 annotations:
   uses_note:
-  - '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly when
-    $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
+  - '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly when $|g|$ divides
+    $j$ ([[grp.foundations.order-of-element]]).'
   packaging:
   - Induction on the nilpotency class.
 requires:
 - atom: grp.nilpotent.central-quotient-criterion
   capability: apply
-  reason: Quotienting by the centre decreases the class by one, so induction puts the commutator in the
-    centre.
+  reason: Quotienting by the centre decreases the class by one, so induction puts the commutator in the centre.
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: Orders of the two quotient elements divide the original orders, and the central commutator has
-    order dividing both.
+  reason: Orders of the two quotient elements divide the original orders, and the central commutator has order dividing
+    both.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CoprimeOrdersCommute.lean
+  declaration: Arche.Lessons.Nilpotent.CoprimeOrdersCommute.centralCommutatorOfCoprimeOrder
+  scope: Part 1 of the theorem, for every nilpotent group, finite or infinite, and two elements of finite coprime
+    orders, which is what this proof proves. Induction on the class through G/Z(G), then the two formulas for conjugating
+    by a power of y and for conjugating a power of x, as in the prose.

@@ -30,6 +30,12 @@ hypotheses:
 - hypothesis: The word has at least $n$ letters.
   used_in:
   - s1
+techniques:
+- atom: tech.more-things-than-places
+  citation: While $n$ letters are read, the automaton passes through $n+1$ states, but it has only $n$. So one state
+    comes twice, and the letters read in between can be repeated or left out.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Automata/Pumping.lean
   declaration: Arche.Lessons.Automata.Pumping.cert

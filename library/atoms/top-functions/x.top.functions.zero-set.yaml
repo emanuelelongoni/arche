@@ -1,0 +1,28 @@
+id: x.top.functions.zero-set
+kind: problem
+cluster: top-functions
+status: draft
+title: Which closed sets are the zeros of a function?
+gist: In a normal space they are the closed sets that are intersections of countably many open sets.
+body: |-
+  Let $X$ be a normal space and $A\subseteq X$ a closed set.
+
+  (a) Let $f:X\to\mathbb R$ be continuous, and let $A$ be the set where $f=0$. Show that $A$ is the intersection of countably many open sets.
+
+  (b) Suppose that $A$ is the intersection of countably many open sets. Show that there is a continuous $f:X\to[0,1]$ that is $0$ on $A$ and nowhere else.
+
+  (c) Let $A$ and $B$ be disjoint closed sets, both intersections of countably many open sets. Find a continuous function $X\to[0,1]$ that is $0$ exactly on $A$ and $1$ exactly on $B$.
+
+  (d) Which closed sets of a metric space have the property in (b)?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.normal-tests
+  capability: read
+  reason: The space is normal.
+exercises:
+- atom: top.functions.normal-tests
+  capability: apply
+cue: hinted

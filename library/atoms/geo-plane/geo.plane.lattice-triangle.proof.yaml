@@ -32,6 +32,12 @@ steps:
 - id: s1
   output: Such a triangle would make $\sqrt3$ rational.
   title: Two formulas for the area
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The area of the triangle is computed twice. By the coordinates it is $\frac12|ad-bc|$, a rational number.
+    By the side it is $\frac{\sqrt3}4s^2$ with an integer $s^2$, which is irrational.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/PlaneGeometry/LatticeTriangle.lean
   declaration: Arche.Lessons.PlaneGeometry.LatticeTriangle.impossible

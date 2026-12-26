@@ -26,17 +26,17 @@ source:
   last: 303
 cited_uses:
 - atom: grp.foundations.cancellation
-  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
-    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]],
+    [[grp.foundations.order-of-element]], and that $G$ is abelian.'
 - atom: grp.foundations.generalised-associativity
-  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
-    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]],
+    [[grp.foundations.order-of-element]], and that $G$ is abelian.'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
-    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]],
+    [[grp.foundations.order-of-element]], and that $G$ is abelian.'
 - atom: grp.foundations.translations-are-bijections
-  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
-    [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]],
+    [[grp.foundations.order-of-element]], and that $G$ is abelian.'
 proves: grp.foundations.order-divides-abelian-group-order
 scope_review: reconciled
 references:
@@ -53,8 +53,8 @@ annotations:
 requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
-  reason: Bracket adjacent commuting factors for swapping and regroup the product after bringing all copies
-    of g together.
+  reason: Bracket adjacent commuting factors for swapping and regroup the product after bringing all copies of g
+    together.
 - atom: grp.foundations.translations-are-bijections-finite
   capability: apply
   reason: Permute the finite set of group elements by left multiplication with g.
@@ -64,3 +64,9 @@ requires:
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Convert the resulting identity exponent into divisibility by the order of g.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/OrderDividesAndTwoSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.OrderDividesAndTwoSubgroups.orderDividesAbelianGroupOrder
+  scope: The whole statement for finite abelian groups. As in the prose, left multiplication by g reorders the list
+    of all elements, the factors g are moved to the front, and the product of the list is cancelled. The preliminary
+    fact that a product in an abelian group does not depend on the order of its factors is taken from Mathlib.

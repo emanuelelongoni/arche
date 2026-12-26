@@ -1,0 +1,46 @@
+id: x.cat.sides.string-of-sets.solution
+kind: solution
+cluster: cat-sides
+status: draft
+title: Read the function backwards
+gist: The third map asks what surely happens for the reversed relation, so the string goes on exactly if the reversed
+  relation is a function.
+body: |-
+  *The argument*
+
+  *Step 1.* Both comparisons in (a) hold. The first two sides both say that $r(x)\in B$ for all $x\in A$. The other two sides both say that $r(x)\in B$ implies $x\in A$.
+
+  *Step 2.* The map $H$ is the map $\Box$ of [[cat.sides.surely]] for the relation from $Y$ to $X$ in which $y$ is related to $x$ if $r(x)=y$. For $H(A)$ consists of the $y$ for which every related $x$ lies in $A$.
+
+  *Step 3.* In (b) there is such a map $J$ exactly if $r$ is bijective, and then $J(B)=r^{-1}[B]$. By the theorem, applied to the relation of step 2, there is such a map if and only if for each $y$ there is exactly one $x$ with $r(x)=y$. This says that $r$ is bijective. In this case $H(A)=r[A]$, and by (a) the map $B\mapsto r^{-1}[B]$ has the property. There is only one such map, since $x\in J(B)$ if and only if $H(\{x\})\subseteq B$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.sides.string-of-sets
+requires:
+- atom: cat.sides.surely
+  capability: apply
+  reason: Conditions 1 and 3 of part (b) are equivalent for every relation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both comparisons in (a) hold.
+  title: Two comparisons
+- id: s2
+  output: The map $H$ is the map $\Box$ of [[cat.sides.surely]] for the relation from $Y$ to $X$ in which $y$ is
+    related to $x$ if $r(x)=y$.
+  title: The third map
+- id: s3
+  output: In (b) there is such a map $J$ exactly if $r$ is bijective, and then $J(B)=r^{-1}[B]$.
+  title: The fourth map
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/SurelyString.lean
+  declaration: Arche.Lessons.Next.N6Sides.SurelyString.stringOfSets
+  scope: 'Parts (a) and (b) by the three steps of the prose: both comparisons, H as the map □ of the relation r(x)
+    = y from Y to X, and the certificate of cat.sides.surely for this relation. For bijective r it is proved that
+    H(A) = r[A] and that B ↦ r⁻¹[B] is the one and only map J.'

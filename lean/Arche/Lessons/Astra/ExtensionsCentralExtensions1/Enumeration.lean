@@ -187,8 +187,7 @@ theorem cardKer : Nat.card d.ker = 4 := by
 theorem cardB : Nat.card B = 2 := by
   have eq := AddSubgroup.card_ker_mul_card_range d
   rw [cardKer, range_d, cardC] at eq
-  trace_state
-  omega
+  exact Nat.eq_of_mul_eq_mul_left (by decide : 0 < 4) eq
 
 theorem cardH : Nat.card (H V F) = 8 := by
   have eq := B.card_mul_index

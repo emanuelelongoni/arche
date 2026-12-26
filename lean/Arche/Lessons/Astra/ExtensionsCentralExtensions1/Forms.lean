@@ -154,9 +154,10 @@ theorem canonical :
   change bit u x.1 * bit v x.2 * (bit u y.1 * bit v y.2) =
     inc T (c * (x.2*y.1)) * (inc T _ * inc T _) *
       (bit u (x.1+y.1) * bit v (x.2+y.2))
-  rw [mul_assoc, ← mul_assoc (bit v x.2), exchange, ← mul_assoc (inc T _ * _),
-      mul_assoc (inc T _), ← mul_assoc (bit u x.1), central, mul_assoc,
-      ← mul_assoc (bit u x.1), carry T u a hu, carry T v b hv]
+  rw [mul_assoc, ← mul_assoc (bit v x.2), exchange]
+  simp only [mul_assoc]
+  rw [← mul_assoc (bit u x.1) (inc T _), central, mul_assoc,
+      ← mul_assoc (bit u x.1) (bit u y.1), carry T u a hu, carry T v b hv]
   simp only [mul_assoc]
   rw [← mul_assoc (bit u _), central, mul_assoc]
 

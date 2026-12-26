@@ -32,10 +32,10 @@ piles:
       yes at $2$ lies below the answer no at $3$, and the answer yes at $4$ lies above it, so neither direction separates.
       In the last case both answers occur at $1$ and at $2$, and $a + bx$ would have to be $0$ at both.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NoBestCurve.lean
-      declaration: Arche.Drills.Items.NoBestCurve.which_have_a_best
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesLogisticNoBestCurve2/Data.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve2.Data.which_have_a_best
+      scope: "For the four signed designs proves nonattainment, attainment, nonattainment and attainment for the actual log likelihood via compactness in the space of fitted signed values."
   - id: dev.prob.families.logistic.no-best-curve/direction-of-the-hill
     marks: {purpose: look-along-a-direction, capability: apply, about: [prob.families.logistic], needs: [], world: three
         observations, load: 2, belief: The term with the largest product decides.}
@@ -57,10 +57,10 @@ piles:
     explanation: The third term is $-\ln(1 + e^{t/100}) \le -\frac{t}{100}$. It falls without end, though slowly. The first
       term tends to $0$ from below, and the second one is constant. So the sum tends to $-\infty$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NoBestCurve.lean
-      declaration: Arche.Drills.Items.NoBestCurve.direction_of_the_hill
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesLogisticNoBestCurve2/Hill.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve2.Hill.direction_of_the_hill
+      scope: "Any negative signed margin forces divergence to negative infinity. Includes the three indicated terms and the bound by −t/100."
   - id: dev.prob.families.logistic.no-best-curve/one-best-or-many
     marks: {purpose: when-unique, capability: apply, about: [prob.families.logistic], needs: [], world: hours and minutes,
       load: 2, belief: 'If the logarithm is concave, there is exactly one maximum.'}
@@ -69,8 +69,8 @@ piles:
       $60$ times the second one. The data are not separated. What is true?
     options:
     - There is exactly one best $\beta$.
-    - There are infinitely many best $\beta$, and they all predict the same chances.
-    - There are infinitely many best $\beta$, and they predict different chances.
+    - There are infinitely many best $\beta$, and they all predict the same chances for the observed $x_i$.
+    - There are infinitely many best $\beta$, and they predict different chances for the observed $x_i$.
     - There is no best $\beta$.
     notes:
     - Do the $x_i$ span the space?
@@ -79,13 +79,12 @@ piles:
     - What does the theorem ask for?
     answer: 1
     explanation: As nothing separates, there is a maximum. The three entries satisfy a linear equation, so the $x_i$ do
-      not span $\mathbb{R}^3$. The vector $h = (0, 60, -1)$ is perpendicular to all $x_i$, and one can add any multiple
-      of it to a maximum. The predicted chances do not change.
+      not span $\mathbb{R}^3$. The vector $h = (0, 60, -1)$ is perpendicular to all $x_i$, and one can add any multiple of it to a maximum. Any two maxima give the same products $x_i \cdot \beta$, since otherwise the point in the middle between them would be higher.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NoBestCurve.lean
-      declaration: Arche.Drills.Items.NoBestCurve.one_best_or_many
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesLogisticNoBestCurve2/Hours.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve2.Hours.one_best_or_many
+      scope: "For any nonseparated hours and minutes design, proves infinitely many maximizers, invariance under the stated translations and equality of fitted chances for every pair of maximizers at all observed inputs. No prediction guarantee at unseen hours."
 - name: solve
   title: Observed is expected
   show: 2
@@ -110,10 +109,10 @@ piles:
     explanation: The predicted chances are the observed shares, $\sigma(a) = \frac13$ and $\sigma(a+b) = \frac34$. The odds
       are $\frac12$ and $3$, and $e^b$ is their quotient.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NoBestCurve.lean
-      declaration: Arche.Drills.Items.NoBestCurve.two_groups
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesLogisticNoBestCurve2/Fit.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve2.Fit.two_groups
+      scope: "Constructs a global maximum of the grouped likelihood and proves both fitted shares and all odds identities at every maximum."
   - id: dev.prob.families.logistic.no-best-curve/sum-of-chances
     marks: {purpose: use-the-equation, capability: apply, about: [prob.families.logistic], needs: [], world: five observations,
       load: 1, belief: The predicted chances agree with each single answer.}
@@ -130,7 +129,7 @@ piles:
       and this is $3$. The second one says that the sum of $x_i\sigma(a + bx_i)$ is the sum of the $x_iy_i$, and this is
       $2 + 4 + 5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NoBestCurve.lean
-      declaration: Arche.Drills.Items.NoBestCurve.sum_of_chances
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesLogisticNoBestCurve2/Fit.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesLogisticNoBestCurve2.Fit.sum_of_chances
+      scope: "The intercept and slope derivatives at any maximizer of the specified five-observation likelihood force the two predicted sums 3 and 11."

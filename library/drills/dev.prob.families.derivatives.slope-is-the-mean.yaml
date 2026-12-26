@@ -26,10 +26,10 @@ piles:
       For $A = -\ln(1-e^\eta)$ they are $\frac{e^\eta}{1-e^\eta}$ and $\frac{e^\eta}{(1-e^\eta)^2}$, and here $e^\eta =
       \frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
-      declaration: Arche.Drills.Items.SlopeIsTheMean.mean_and_variance
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2/Moments.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2.Moments.certificate
+      scope: "For arbitrary base measures absorbing w and normalization near the specified parameters, proves all four expectations and variances. The derivatives lemma gives the formulas on the stated domains."
   - id: dev.prob.families.derivatives.slope-is-the-mean/natural-parameter
     marks: {purpose: find-natural-parameter, capability: apply, about: [prob.families.definition], needs: [], world: waiting
         for heads, load: 1, belief: The natural parameter of a coin is always the logarithm of the odds.}
@@ -50,16 +50,16 @@ piles:
     explanation: The chance is $e^{x\ln(1-\theta) + \ln\theta}$. So $\eta = \ln(1-\theta)$ and $A = -\ln\theta = -\ln(1
       - e^\eta)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
-      declaration: Arche.Drills.Items.SlopeIsTheMean.natural_parameter
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2/Tails.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2.Tails.natural
+      scope: "With counting measure, proves the exponential formula for every tail count, the geometric normalizing sum, both forms of A and uniqueness of the coefficient and intercept from counts zero and one."
 - name: equation
   title: Is there a top?
   show: 3
   place: before the write "The likelihood equation for finitely many values"
   note: '*Compare means.* Calculate the average of the summary over the data, and ask whether some law of the family has
-    this number as its mean. If none has, the hill has no top.'
+    this number as its mean. In these families, if none has, the hill has no top.'
   items:
   - id: dev.prob.families.derivatives.slope-is-the-mean/solve-the-equation
     marks: {purpose: solve-likelihood-equation, capability: apply, about: [prob.families.derivatives], needs: [], world: four
@@ -80,10 +80,10 @@ piles:
       the parameter: $\frac{12}{4} = 3$ and $\frac93 = 3$. The density $\lambda e^{-\lambda x}$ has the mean $\frac1\lambda$,
       so $\frac1\lambda = 3$. And $\frac{3}{12} = \frac14$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
-      declaration: Arche.Drills.Items.SlopeIsTheMean.solve_the_equation
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2/Solve.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2.Solve.solve_the_equation
+      scope: "Proves strict global maxima for each actual likelihood product, even allowing zero Poisson rate and coin endpoints, and checks all sample averages. Uses the population mean formulas as given."
   - id: dev.prob.families.derivatives.slope-is-the-mean/where-no-top
     marks: {purpose: does-maximum-exist, capability: apply, about: [prob.families.derivatives, prob.families.definition],
       needs: [], world: four samples, load: 2, belief: A concave function always has a maximum.}
@@ -108,10 +108,10 @@ piles:
       $1$ as one likes and never reach it. For normal laws every average is the mean of some law. For the lamps the average
       is positive, and every positive number is a mean.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
-      declaration: Arche.Drills.Items.SlopeIsTheMean.where_no_top
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2/Top.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2.Top.where_no_top
+      scope: "Shows both excluded endpoint limits, strict bounds and nonexistence of maxima, and the unique maxima for the normal and exponential densities using the telephone and lamp models in the reading."
   - id: dev.prob.families.derivatives.slope-is-the-mean/which-belong
     marks: {purpose: recognise-family, capability: recognise, about: [prob.families.definition, prob.families.eg-common-laws],
       needs: [], world: four families of laws, load: 3, belief: Every density that contains an exponential function belongs.}
@@ -134,9 +134,7 @@ piles:
     - 2
     explanation: The number of heads in five tosses has the chance $\binom5x e^{x\ln\frac{\theta}{1-\theta} + 5\ln(1-\theta)}$.
       The normal laws with the mean $0$ have the summary $x^2$ and $\eta = -\frac{1}{2s}$ for the variance $s$. The tickets
-      from $1$ to $N$ allow different observations for different $N$. In the last case the logarithms of the quotients of
-      two densities are $|x| - |x - \theta|$. In a family with $d$ summaries these functions would lie in a space of dimension
-      at most $d + 1$. But for different $\theta$ they are linearly independent, since each has its own corner.
+      from $1$ to $N$ allow different observations for different $N$. In the last case take the density for $\theta = 0$ and compare the others with it. The logarithms of the quotients are $|x| - |x - \theta|$. In a family with $d$ summaries these functions would lie in a space of dimension at most $d + 1$. But for different $\theta \ne 0$ they are linearly independent, since only the function that belongs to $\theta$ has a corner at $x = \theta$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/SlopeIsTheMean.lean

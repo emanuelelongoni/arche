@@ -1,0 +1,59 @@
+id: x.logic.self.has-a-model.solution
+kind: solution
+cluster: logic-self
+status: draft
+title: Two searches would meet
+gist: If each possible sentence were true in a finite structure, one would search for a proof of the opposite and
+  for a finite structure at the same time.
+body: |-
+  *The answer*
+
+  (c) For example the sentence that $E$ is irreflexive and transitive and that for each $x$ there is $y$ with $E(x,y)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A sentence $\varphi$ is true in all structures exactly if $\neg\varphi$ is not possible. By [[logic.truth.completeness]] a program can list the sentences that are true in all structures. If it could list the possible ones, then for each $\varphi$ one would wait until $\varphi$ comes in the first list or $\neg\varphi$ in the second. Exactly one of the two happens. So one could decide whether $\varphi$ is true in all structures, against [[logic.self.church]].
+
+  *Step 2.* Part (b) holds. For each $n\ge1$ there are finitely many structures with the elements $1,\ldots,n$, up to isomorphism these are all structures with $n$ elements, and one can compute whether a sentence is true in such a structure. So a program goes through all pairs of a sentence and a finite structure.
+
+  *Step 3.* Part (c) holds. If each possible sentence were finitely possible, a program could list the possible sentences by (b), against (a). The sentence in the answer is true for the order $<$ on $\mathbb N$. If it is true in a structure, start with any element $x_1$ and go on to $x_2,x_3,\ldots$ with $E(x_i,x_{i+1})$. By transitivity $E(x_i,x_j)$ for $i<j$, and so $x_i\ne x_j$. So the structure is infinite. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.self.has-a-model
+requires:
+- atom: logic.self.church
+  capability: apply
+  reason: No algorithm decides what is true in all structures.
+- atom: logic.truth.completeness
+  capability: apply
+  reason: What is true in all structures can be derived.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: A set is decidable if it and its complement are listable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Possible sentences
+- id: s2
+  output: Part (b) holds.
+  title: Finite structures
+- id: s3
+  output: Part (c) holds.
+  title: A sentence that needs infinitely many
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/HasAModel.lean
+  declaration: Arche.Lessons.Next.N8Self.HasAModel.has_a_model
+  scope: All three parts, for the language of Church's theorem, by the three steps of the prose. For (a) derivations
+    are coded as lists of instructions, checked by a computable function, and the certified completeness theorem
+    gives the list of the sentences that are true in all structures; then the two searches meet. For (b) (FiniteModels.lean)
+    finite structures are coded by tables, every finite structure is isomorphic to a coded one, and truth in it
+    is computed. For (c) the conclusion from (a) and (b), and the sentence of the answer in the language with one
+    relation symbol, true for < on ℕ and only in infinite structures. Structures have a nonempty set of the lowest
+    universe.

@@ -83,7 +83,7 @@ The first idea is to use no other prime. Up to squares the only positive numbers
 :::pause
 Is one of them suitable?
 +++
-No. At $2$ the prime $2$ has to occur an odd number of times, and $3$ and $7$ have to occur an even number of times. So only $2$ remains. But $2$ is not a square modulo $3$.
+No. At $2$ the prime $2$ has to occur an odd number of times. At $3$ the prime $3$ has to occur an even number of times, and at $7$ so does the prime $7$. So only $2$ remains. But $2$ is not a square modulo $3$.
 :::
 
 ## One new prime

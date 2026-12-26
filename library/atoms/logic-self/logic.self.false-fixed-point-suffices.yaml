@@ -1,0 +1,16 @@
+id: logic.self.false-fixed-point-suffices
+kind: refuted-claim
+cluster: logic-self
+status: draft
+title: Is the changed diagonal a row if the change keeps some entry?
+gist: It is claimed that an entry that does not change is not only necessary but also sufficient.
+body: Let $T\ne\varnothing$ and $K$ be sets, $r:T\times T\to K$ a table, and $j:K\to K$ a map with $j(k)=k$ for
+  some $k\in K$. Then the changed diagonal $t\mapsto j(r(t,t))$ is a row of the table.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: compare
+  reason: The true direction.

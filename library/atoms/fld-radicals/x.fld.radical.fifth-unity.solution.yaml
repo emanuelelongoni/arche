@@ -1,0 +1,59 @@
+id: x.fld.radical.fifth-unity.solution
+kind: solution
+cluster: fld-radicals
+status: draft
+title: Four sums of Lagrange
+gist: The square of the sum is a multiple of the root of 5, its fourth power lies in the small field, and the four
+  sums together give back the root of unity.
+body: |-
+  *The answer*
+
+  (b) $u^4=-15+20i$. (c) $\zeta=\frac14\bigl(-1+\sqrt5+u-\frac5u\bigr)$.
+
+  *The argument*
+
+  *Step 1.* We have $\sigma(u)=-iu$. Put $\zeta^2$ for $\zeta$: $\sigma(u)=\zeta^2+i\zeta^4-\zeta^8-i\zeta^6=\zeta^2+i\zeta^4-\zeta^3-i\zeta$. This is $-i(\zeta+i\zeta^2-\zeta^4-i\zeta^3)$.
+
+  *Step 2.* We have $u^4=-15+20i$. Let $a=\zeta-\zeta^4$ and $b=\zeta^2-\zeta^3$, so $u=a+ib$. Then $a^2=\zeta^2+\zeta^3-2$ and $b^2=\zeta+\zeta^4-2$. Also $ab=\zeta^3-\zeta^4-\zeta+\zeta^2$. Let $g=\zeta+\zeta^4-\zeta^2-\zeta^3$. So $a^2-b^2=-g$ and $ab=-g$, and $u^2=a^2-b^2+2iab=-(1+2i)g$. The sum of $\zeta+\zeta^4$ and $\zeta^2+\zeta^3$ is $-1$, and their product is $\zeta^3+\zeta^4+\zeta+\zeta^2=-1$. So $g^2=1+4=5$. So $u^4=(1+2i)^2\cdot5=(-3+4i)\cdot5$.
+
+  *Step 3.* The number $u$ generates $L$ over $K$. By the first step $\sigma^k(u)=(-i)^ku$, and $u\ne0$. So $u$ has four different images under powers of $\sigma$, and its degree over $K$ is at least $4$. But $L$ has at most the degree $4$ over $K$. So $L=K(u)$.
+
+  *Step 4.* The formula in (c) holds. Let $u'=a-ib$. Then $uu'=a^2+b^2=(\zeta+\zeta^2+\zeta^3+\zeta^4)-4=-5$. So $u'=-\frac5u$. The four numbers $-1=\zeta+\zeta^2+\zeta^3+\zeta^4$, $g$, $u$ and $u'$ have the sum $4\zeta$. Here $g=2\cos72°-2\cos144°>0$, so $g=\sqrt5$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.radical.fifth-unity
+requires:
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: A field in between is determined by the symmetries that fix it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sigma(u)=-iu$.
+  title: An eigenvector
+- id: s2
+  output: We have $u^4=-15+20i$.
+  title: The fourth power
+- id: s3
+  output: The number $u$ generates $L$ over $K$.
+  title: The generator
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The formula in (c) holds.
+  title: Back to the root of unity
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/FifthUnity.lean
+  declaration: Arche.Lessons.Next.N3Radicals.FifthUnity.main
+  scope: 'All three parts by the four steps of the prose, for subfields of the complex numbers. The automorphism
+    with zeta -> zeta^2, which the problem allows to be used, is not assumed: its existence is proved from the degree
+    8 of the field of the 20th roots of 1. The equation in (a) is proved for every such automorphism.'

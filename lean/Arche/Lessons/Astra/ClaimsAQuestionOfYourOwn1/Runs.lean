@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Powers
 import Mathlib
 namespace Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Runs
 open Finset
@@ -79,11 +80,40 @@ theorem count (n : ℕ) (hn : 0 < n) :
   have one : (n,1) ∈ runs n := by simp [runs,total,hn]
   have remove : long n = runs n \ {(n,1)} := by
     ext ⟨m,k⟩
-    simp only [long,runs,Set.mem_setOf_eq,Set.mem_sdiff,Set.mem_singleton_iff,Prod.mk.injEq]
+    simp only [long,runs,Set.mem_ofPred_eq,Set.mem_sdiff,Set.mem_singleton_iff,Prod.mk.injEq]
     by_cases h : k = 1
-    · subst k;simp [total];aesop
+    · subst k;simp [total]
     · omega
   have e := (bij n hn).ncard_eq
   exact ⟨(bij n hn).finite_iff_finite.mpr fin,fin,e,by rw [remove,Set.ncard_sdiff_singleton_of_mem one,e]⟩
+
+theorem which (n : ℕ) (hn : 0 < n) :
+    ((long n).Nonempty ↔ ∃ d : ℕ, d ∣ n ∧ Odd d ∧ 1 < d) ∧
+    ((long n).Nonempty ↔ ¬ ∃ k : ℕ, n = 2^k) := by
+  suffices h : (long n).Nonempty ↔ ∃ d : ℕ, d ∣ n ∧ Odd d ∧ 1 < d from
+    ⟨h,h.trans (Powers.odd_iff n hn)⟩
+  constructor
+  · rintro ⟨⟨m,k⟩,h,hk⟩
+    obtain ⟨odd,e,he,eq⟩ := factors h
+    change 0 < m ∧ 0 < k ∧ total m k = n at h
+    change 2 ≤ k at hk
+    exact ⟨_,⟨e,he⟩,odd,by omega⟩
+  · rintro ⟨d,dvd,odd,big⟩
+    obtain ⟨⟨m,k⟩,h,hk⟩ := make hn (show d ∈ divisors n from ⟨dvd,odd⟩)
+    refine ⟨(m,k),h,?_⟩
+    change 0 < m ∧ 0 < k ∧ total m k = n at h
+    change 2 ≤ k
+    by_contra! hsmall
+    have : k = 1 := by omega
+    simp [key,this] at hk
+    omega
+
+theorem opening :
+    total 4 2 = 9 ∧ total 2 3 = 9 ∧
+    total 7 2 = 15 ∧ total 4 3 = 15 ∧ total 1 5 = 15 ∧
+    total 3 3 = 12 ∧ ¬ (long 8).Nonempty := by
+  refine ⟨by decide,by decide,by decide,by decide,by decide,by decide,?_⟩
+  intro h
+  exact (which 8 (by decide)).2.mp h ⟨3,rfl⟩
 
 end Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Runs

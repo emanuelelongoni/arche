@@ -43,14 +43,14 @@ lemma constant (r : ℝ) : Reachable (fun _ => r) := by
   exact fun t _ => ⟨fun _ => 0,fun x =>
     ⟨hasDerivAt_const _ _,0,hasDerivAt_const _ _,hasDerivAt_const _ _⟩⟩
 
-lemma initial {u : ℝ → ℝ → ℝ} (hu : Sol u) :
-    ∃ f : F, (∀ y, conj (f y) = f y) ∧ (∀ x : ℝ, (u x 0 : ℂ) = f x) := by
-  let f := fun x => (u x 0 : ℂ)
+lemma slice {u : ℝ → ℝ → ℝ} (hu : Sol u) {t : ℝ} (ht : 0 ≤ t) :
+    ∃ f : F, (∀ y, conj (f y) = f y) ∧ (∀ x : ℝ, (u x t : ℂ) = f x) := by
+  let f := fun x => (u x t : ℂ)
   have cf : Continuous f := by
-    have hc : Continuous (fun x => u x 0) := hu.1.comp_continuous
-      (f := fun x => (x,0)) (by fun_prop) (fun x => ⟨trivial,mem_Ici.mpr le_rfl⟩)
+    have hc : Continuous (fun x => u x t) := hu.1.comp_continuous
+      (f := fun x => (x,t)) (by fun_prop) (fun x => ⟨trivial,mem_Ici.mpr ht⟩)
     exact Complex.continuous_ofReal.comp hc
-  have p : Function.Periodic f 1 := fun x => congrArg Complex.ofReal (hu.2.1 0 le_rfl x)
+  have p : Function.Periodic f 1 := fun x => congrArg Complex.ofReal (hu.2.1 t ht x)
   have hh : Continuous (AddCircle.liftIco 1 0 f) :=
     AddCircle.liftIco_zero_continuous (by simpa using (p 0).symm) cf.continuousOn
   rw [AddCircle.liftIco_eq_periodicLift p 0] at hh
@@ -68,13 +68,13 @@ lemma shares {f g : F} (hf : ∀ y, conj (f y) = f y)
   | _ x =>
     change HasSum _ (g (x : T))
     rw [← h x,(heat f hf).2.1 x t ht]
-    simpa only [smul_eq_mul,e,wave,pow_zero,mul_one,mul_comm (AddCircle.fourier _ _)]
+    simpa only [smul_eq_mul,D,e,wave,pow_zero,mul_one,mul_comm (AddCircle.fourier _ _)]
       using (series (coeff f) 0 x ht).hasSum
 
 lemma required {c : ℤ → ℂ} (h : PastShares c) :
     ∃ t > 0, ∃ M : ℝ, 0 ≤ M ∧ ∀ n : ℤ, ‖c n‖ * exp (rate n*t) ≤ M := by
   obtain ⟨g,rfl,u,hu,t,ht,hg⟩ := h
-  obtain ⟨f,hf,h0⟩ := initial hu
+  obtain ⟨f,hf,h0⟩ := slice hu (t := 0) le_rfl
   have he (x : ℝ) : (U f x t : ℂ) = g x := by
     rw [← (heat f hf).2.2.2.2.2 u hu h0 x t ht.le, hg]
   refine ⟨t,ht,‖f‖,norm_nonneg _,fun n => ?_⟩
@@ -96,7 +96,7 @@ lemma no_geometric : ¬PastShares geometric := by
     rw [show n = 0 by omega, Nat.cast_zero] at hn
     linarith
   have he : ‖geometric n‖ = exp (-(n*log 2)) := by
-    simp [geometric,exp_neg,exp_nat_mul,exp_log (by norm_num : (0:ℝ) < 2)]
+    simp [geometric,exp_neg,exp_natCast_mul,exp_log (by norm_num : (0:ℝ) < 2)]
   have h' := hb n
   rw [he,← exp_add,rate,Int.cast_natCast] at h'
   have h1 : (1:ℝ) ≤ n := by exact_mod_cast hp
@@ -112,8 +112,51 @@ lemma synthesis (c : ℤ → ℂ) (hs : Summable fun n => ‖c n‖) (hc : ∀ n
     simpa [e,norm_smul,AddCircle.fourier_norm] using hs
   obtain ⟨f,hf⟩ := h
   have he (x : T) : HasSum (fun n => e n x • c n) (f x) := by
-    simpa only [ContinuousMap.smul_apply,smul_eq_mul,mul_comm] using hasSum_apply hf x
+    simpa only [smul_apply,smul_eq_mul,mul_comm] using hasSum_apply hf x
   refine ⟨f,AddCircle.fourierCoeff_eq_of_hasSum he,fun x => ?_⟩
   rw [← (he x).tsum_eq,Complex.conj_tsum]
   refine Eq.trans ?_ ((Equiv.neg ℤ).tsum_eq (fun n => e n x • c n))
   exact tsum_congr fun n => by simp [e,smul_eq_mul,hc]
+
+lemma gaussian : PastShares (fun n => (exp (-(n:ℝ)^2) : ℂ)) := by
+  let t := 1/(8*π^2)
+  have ht : 0 < t := by unfold t; positivity
+  let c := fun n : ℤ => (exp (-(n:ℝ)^2/2) : ℂ)
+  have eq (n : ℤ) : -rate n*t = -(n:ℝ)^2/2 := by
+    unfold rate t
+    field_simp
+    ring
+  have hs : Summable (fun n => ‖c n‖) := by
+    have h := (series (c := fun _ => (1:ℂ)) (M := 1) (by simp) 0 0 ht).norm
+    simpa [c,wave,eq] using h
+  obtain ⟨f,hf,hr⟩ := synthesis c hs (by intro n; simp only [c, Complex.conj_ofReal, Int.cast_neg, neg_sq])
+  have sol := (heat f hr).2.2.2.1
+  obtain ⟨g,_,hg⟩ := slice sol ht.le
+  refine ⟨g,?_,U f,sol,t,ht,hg⟩
+  rw [shares hr ht hg,hf]
+  funext n
+  rw [eq]
+  unfold c
+  rw [← Complex.ofReal_mul,← exp_add]
+  congr 2
+  ring
+
+lemma geometric_exists : ∃ f : F, a f = geometric ∧ ∀ y, conj (f y) = f y := by
+  apply synthesis
+  · rw [summable_int_iff_summable_nat_and_neg]
+    have h := summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 2⁻¹) (by norm_num)
+    constructor <;> simpa [geometric] using h
+  · intro n
+    simp [geometric, map_ofNat]
+
+theorem certificate :
+    (∀ f : ℝ → ℝ, (∀ x : ℝ, |x| ≤ 1/2 → f x = |x|) → ¬ Reachable f) ∧
+    Reachable (fun x => 3 + cos (2*π*x)) ∧
+    (∀ c : ℝ, Reachable (fun _ => c)) ∧
+    (∃ f : F, a f = geometric ∧ ∀ y, conj (f y) = f y) ∧
+    ¬ PastShares geometric ∧
+    PastShares (fun n => (exp (-(n:ℝ)^2) : ℂ)) :=
+  ⟨fun _ => no_corner, cosine, constant, geometric_exists, no_geometric, gaussian⟩
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Past

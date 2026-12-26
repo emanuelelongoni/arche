@@ -81,7 +81,7 @@ theorem certificate :
     exact neg_lt_neg e
   · intro t _
     simp only [cosine, show 2*π*(1/4) = π/2 by ring, cos_pi_div_two, mul_zero, cos_zero, mul_one]
-    exact ⟨rfl, exp_pos _⟩
+    exact ⟨trivial, exp_pos _⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaFourierHeatFinePatternGone2.Principle

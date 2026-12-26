@@ -39,7 +39,8 @@ private lemma solves : HarmonicContOnCl P (ball 0 1) ∧ ∀ x, P (edge x) = dat
       push_cast
       ring
     rw [P,e]
-    simp [edge, dataAt, Complex.exp_ofReal_mul_I]
+    rw [edge,Complex.exp_ofReal_mul_I,Complex.exp_ofReal_mul_I]
+    simp [dataAt, -Complex.ofReal_mul, -Complex.ofReal_cos, -Complex.ofReal_sin]
 
 private lemma sample {u : ℂ → ℝ} (hu : HarmonicContOnCl u (ball 0 1))
     (h : ∀ x, u (edge x) = dataAt x) :
@@ -69,12 +70,12 @@ theorem bounds_by_the_weight (u : ℂ → ℝ) (hu : HarmonicContOnCl u (ball 0 
     (z : ℂ) (hz : ‖z‖ = 1/2) : 2 ≤ u z ∧ u z ≤ 18 := by
   have inside : z ∈ ball (0:ℂ) 1 := by simp [hz]; norm_num
   have av : circleAverage u 0 1 = 6 :=
-    (HarmonicContOnCl.circleAverage_eq (R := 1) (by simpa using hu)).trans hc
+    (InnerProductSpace.HarmonicContOnCl.circleAverage_eq (R := 1) (by simpa using hu)).trans hc
   have c : ContinuousOn u (sphere 0 |(1:ℝ)|) := by
     rw [abs_one]
     exact hu.continuousOn_ball.mono sphere_subset_closedBall
   have ck := continuousOn_poissonKernel_sphere
-    (show z ∉ sphere (0:ℂ) |(1:ℝ)| by simp [hz]; norm_num)
+    (show z ∉ sphere (0:ℂ) |(1:ℝ)| by simp [hz])
   have ik : CircleIntegrable (poissonKernel 0 z • u) 0 1 := (ck.smul c).circleIntegrable'
   have ci (t : ℝ) : CircleIntegrable (t • u) 0 1 :=
     (continuousOn_const.smul c).circleIntegrable'

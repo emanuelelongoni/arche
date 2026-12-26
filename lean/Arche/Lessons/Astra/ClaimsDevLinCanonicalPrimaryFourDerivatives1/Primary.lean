@@ -28,7 +28,7 @@ contributes no copy of p to the product of characteristic polynomials. -/
 theorem dimension {p g : K[X]} {e : ℕ} (hm : p.Monic) (hi : Irreducible p)
     (co : IsCoprime p g) (zero : aeval T (p ^ e * g) = 0) :
     finrank K (ker ((aeval T p) ^ e)) = p.natDegree * multiplicity p T.charpoly := by
-  have split := splitTwo T (co.pow_left e)
+  have split := splitTwo T (co.pow_left : IsCoprime (p ^ e) g)
   have full : IsCompl (piece T (p ^ e)) (piece T g) :=
     ⟨split.2.1, codisjoint_iff.mpr (split.1.symm.trans (ker_eq_top.mpr zero))⟩
   have factor := charpoly_eq_charpoly_restrict_mul_of_isCompl (f := T) full
@@ -63,7 +63,7 @@ theorem certificate {ι : Type*} [Fintype ι] (p : ι → K[X]) (e : ι → ℕ)
     have co : IsCoprime (p i) (p j) := (hi i).coprime_iff_not_dvd.mpr fun d =>
       ne.symm (hin (eq_of_monic_of_associated (hm i) (hm j)
         (((hi i).dvd_irreducible_iff_associated (hi j)).mp d)))
-    exact co.pow_right (e j)
+    exact co.pow_right
   · rw [mul_prod_erase _ q (mem_univ i), ← hmin, minpoly.aeval]
 
 end Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Primary

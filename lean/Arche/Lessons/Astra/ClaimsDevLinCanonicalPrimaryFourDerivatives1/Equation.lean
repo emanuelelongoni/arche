@@ -37,3 +37,21 @@ lemma example_mem : IVP (fun x => x * exp x) := by
   exact ⟨fun x => (formula _ _ x).differentiableAt, fun x => (formula _ _ x).differentiableAt,
     fun x => by ring, by simp, by simp⟩
 
+lemma determined (y : ℝ → ℝ) (iv : IVP y)
+    (poly : ∃ p : ℝ[X], p ∈ degreeLT ℝ 2 ∧ ∀ x, y x = exp (1*x) * p.eval x) :
+    y = fun x => x * exp x := by
+  obtain ⟨p,hp,h⟩ := poly
+  let c := degreeLTEquiv ℝ 2 ⟨p,hp⟩
+  have e : y = fun t => exp t * (c 0 + c 1*t) := by
+    ext x
+    rw [h, eval_eq_sum_degreeLTEquiv hp, Fin.sum_univ_two]
+    simp [c]
+  obtain ⟨_,_,_,h0,h1⟩ := iv
+  rw [e] at h0 h1 ⊢
+  simp at h0
+  rw [(formula _ _ _).deriv] at h1
+  simp [h0] at h1
+  ext x
+  rw [h0,h1]
+  ring
+

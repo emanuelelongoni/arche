@@ -497,7 +497,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
 3. **Which theories have one countable model?** 2 atoms.
    - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [What happens in infinite sets?](combinatorics.md#ramsey)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey)
 5. **When does one uncountable size decide all the others?** 2 atoms.
    - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [What fits into a list?](#sizes)
 
@@ -696,7 +696,7 @@ They let a table meet its own diagonal, after every entry of the diagonal has be
 
 1. **What does an oracle add?** 4 atoms.
 2. **Are there problems that do not help each other?** 3 atoms.
-   - *Needs, traced:* [What does an oracle add?](#degrees) · [Can a program that sometimes gives no answer be completed?](computation.md#no-procedure) · [What can one find out by waiting?](computation.md#no-procedure) · [What happens in infinite sets?](combinatorics.md#ramsey)
+   - *Needs, traced:* [What does an oracle add?](#degrees) · [Can a program that sometimes gives no answer be completed?](computation.md#no-procedure) · [What can one find out by waiting?](computation.md#no-procedure) · [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey)
 3. **What makes a single sequence random?** 2 atoms.
    - *Needs, traced:* [Are there problems that do not help each other?](#degrees) · [How can one machine do the work of all machines?](computation.md#no-procedure)
 
@@ -1102,7 +1102,7 @@ One names a step by everything that comes before it. Then there is a first step 
    - *Afterwards the reader can* make a colouring of pairs from two orders of one set
    - *Afterwards the reader can* prove that a given colouring has no large part of one colour
    - *Afterwards the reader can* say which size of a set forces an uncountable part of one colour
-   - *Needs* [What happens in infinite sets?](combinatorics.md#ramsey): The theorem for infinite sets and finitely many colours.
+   - *Needs* [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey): The theorem for infinite sets and finitely many colours.
    - *Needs* [Is there a line that is too long for every list, or for any given set?](#ordinals): Well-ordered lines among the real numbers are countable.
    - *Needs* [What comes after infinitely many steps?](#ordinals): Recursion along ω₁.
    - *Needs* [How does one go on after infinitely many steps?](#choice): The real numbers can be well-ordered.

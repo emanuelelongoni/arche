@@ -26,7 +26,7 @@ theorem maximal (a : ℝ) :
   intro I hI hi x hx hd
   let g (t : ℝ) := arctan (x t) - t
   have dg (t) (ht : t ∈ I) : HasDerivWithinAt g 0 I t := by
-    have he := ((hd t ht).arctan).sub (hasDerivWithinAt_id' t I)
+    have he := ((hd t ht).arctan).sub ((hasDerivAt_id' t).hasDerivWithinAt)
     rw [div_mul_cancel₀ _ (by positivity),sub_self] at he
     exact he
   have cont : ContinuousOn g I := fun t ht => (dg t ht).continuousWithinAt

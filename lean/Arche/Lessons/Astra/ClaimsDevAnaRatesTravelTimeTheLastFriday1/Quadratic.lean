@@ -103,9 +103,8 @@ theorem m1 :
     have h := sub_pos.mpr ht.2
     convert! (hasDerivAt_const t (200:ℝ)).div
       ((hasDerivAt_const t (200:ℝ)).sub (hasDerivAt_id' t)) h.ne' using 1
-    unfold curve
-    field_simp
-    <;> ring
+    simp only [curve, Pi.sub_apply, zero_mul, zero_sub, mul_neg, mul_one, neg_neg, div_pow]
+    ring
   · intro I hI h0 x init ode
     have ho (t) (ht : t ∈ I) : HasDerivWithinAt x (1/200 * x t ^ 2) I t := by
       rw [show 1/200 * x t ^ 2 = x t ^ 2 / 200 by ring]

@@ -52,8 +52,7 @@ piles:
     - 0
     - 1
     - 3
-    explanation: The greatest lower bound and the product are named in the theorem. The third set consists of the points
-      where $|f_n(x)| \le \frac1m$ for all $n$ from some place on, for each $m$. These are unions and intersections of sequences.
+    explanation: The greatest lower bound and the product are named in the theorem. In the fourth line, for whole numbers $m$ and $N$ take the points where $|f_n(x)| \le \frac1m$ for all $n \ge N$. For each $m$ take the union of these sets over all $N$, and then what the unions for $m = 1, 2, 3, \dots$ have in common.
       If a set $A$ is not measurable, let $g$ be $1$ on $A$ and $-1$ elsewhere. Then $g^2 = 1$ is measurable, and $g$ is
       not.
     lean:
@@ -73,7 +72,7 @@ piles:
       belief: What tends to a number reaches it at some time.}
     form: fault
     question: A proof of the theorem on growing functions, a little too short. Which is the first line that does not follow?
-      Let $f_n$ grow to $f$, and let $L$ be the limit of $\int f_n\,d\mu$.
+      Let $f_n \ge 0$ be measurable and grow to $f$, and let $L$ be the limit of $\int f_n\,d\mu$.
     lines:
     - Let $s \le f$ be simple, and let $E_n$ be the set of the points where $f_n(x) \ge s(x)$. These sets grow.
     - Every point lies in some $E_n$, because $f_n(x)$ tends to $f(x) \ge s(x)$.
@@ -83,7 +82,7 @@ piles:
     - So $L \ge \int s\,d\mu$.
     answer: 1
     explanation: Let $f_n = 1 - \frac1n$ and $s = f = 1$. Then no $f_n(x)$ ever reaches $s(x)$, and all sets $E_n$ are empty.
-      With $cs$ in place of $s$, for a number $c < 1$, the line is right.
+      With $cs$ in place of $s$, for a number $c$ with $0 < c < 1$, the line is right.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Convergence.lean
@@ -115,7 +114,7 @@ piles:
     marks: {purpose: average-by-layers, capability: apply, about: [ana.integrate.layers], needs: [], world: several, load: 1,
       belief: One must list all cases to find an average.}
     form: numbers
-    question: The coin and the dice are fair, and no throw influences another. How many throws does one need on average until
+    question: The coin and the dice are fair, no throw influences another, and two dice that are thrown together do not influence each other. How many throws does one need on average until
       this happens for the first time? The throw at which it happens is counted.
     rows:
     - a coin shows heads

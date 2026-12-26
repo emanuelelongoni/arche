@@ -33,9 +33,9 @@ The fault is not with the function. Neighbouring points have values that have no
 
 For this one only has to know how long a set is. We can do this for all sets that are measurable, and not only on the line. On any set $X$ let $\mu$ be [a measure][^measure]: for the points of a list it may count, for events it may be the chance.
 
-[^measure]: A measure gives a size between $0$ and $\infty$ to certain subsets, the measurable ones. The size of a union of a sequence of sets without common points is the sum of the sizes. And the measurable sets are closed under complements and under unions of sequences.
+[^measure]: A measure gives a size between $0$ and $\infty$ to certain subsets, the measurable ones. The whole of $X$ is measurable, and the empty set has the size $0$. The size of a union of a sequence of sets without common points is the sum of the sizes. And the measurable sets are closed under complements and under unions of sequences.
 
-A function with finitely many values $c_1, \dots, c_k \ge 0$, each on a measurable set $A_i$, is called *simple*. Its integral is
+Let a function have finitely many different values $c_1, \dots, c_k \ge 0$, none of them infinite, and let the set $A_i$ of the points with the value $c_i$ be measurable for each $i$. Such a function is called *simple*. Its integral is
 
 $$\int s\,d\mu = c_1\mu(A_1) + \cdots + c_k\mu(A_k) ,$$
 
@@ -48,7 +48,7 @@ Most functions have infinitely many values. Let $f \ge 0$. By our experience wit
 :::pause
 Try it with $f(x) = \frac1{\sqrt x}$ for $0 < x \le 1$. What simple functions lie over it?
 +++
-None. A simple function has a largest value, and $\frac1{\sqrt x}$ passes every bound close to $0$. But we would not like to give up this function. The part of the area to the right of $a > 0$ is $2 - 2\sqrt a$. So the whole area should be $2$.
+None. A simple function has a largest value, and $\frac1{\sqrt x}$ passes every bound close to $0$. But we would not like to give up this function. For $0 < a \le 1$ the part of the area to the right of $a$ is $2 - 2\sqrt a$. So the whole area should be $2$.
 :::
 
 So we give up the upper side and use [the lower one alone][^below].
@@ -64,9 +64,9 @@ $$\int f\,d\mu$$
 is the least upper bound of the integrals $\int s\,d\mu$ of all simple functions $s$ with $s \le f$. It may be $\infty$. Such a function $f$ is called *measurable*.
 :::
 
-A function with values of both signs is cut into its part over $0$ and its part under $0$, and one subtracts, if [neither is infinite][^signs].
+A function with values of both signs is called measurable by the same condition, for every number $t$. It is cut into its part over $0$ and its part under $0$, and one subtracts, if [neither is infinite][^signs].
 
-[^signs]: So $f$ is called *integrable* if $\int|f|\,d\mu$ is finite. For complex values one takes the real and the imaginary part.
+[^signs]: So a measurable function $f$ with real or complex values is called *integrable* if $\int|f|\,d\mu$ is finite. For complex values one takes the real and the imaginary part.
 
 Is the condition with $f(x) > t$ a heavy one? In practice, no. One hardly gets out of the measurable functions.
 
@@ -90,7 +90,7 @@ And here are simple functions that [grow up to $f$][^digits]: round $f(x)$ down 
 
 ## A sum that does not come by itself
 
-We have paid a price. Everybody expects that $\int(f + g)\,d\mu = \int f\,d\mu + \int g\,d\mu$. If $s$ lies under $f$ and $s'$ under $g$, then $s + s'$ lies under $f + g$. So the left side is at least the right side. And the converse?
+We have paid a price. Let $f$ and $g$ be measurable and nowhere negative. Everybody expects that $\int(f + g)\,d\mu = \int f\,d\mu + \int g\,d\mu$. If $s$ lies under $f$ and $s'$ under $g$, then $s + s'$ lies under $f + g$. So the left side is at least the right side. And the converse?
 
 :::pause
 On $[0, 1]$ let $f(x) = x$ and $g(x) = 1 - x$. The sum is $1$ everywhere, and this is a simple function itself. Can it be written as $s + s'$, with simple functions $s \le f$ and $s' \le g$?
@@ -110,16 +110,16 @@ $$\int f\,d\mu = \lim_{n \to \infty}\int f_n\,d\mu .$$
 
 It would be nice if some $f_n$ had already grown over $s$. But this need not happen. Let $f_n = 1 - \frac1n$ and $s = 1$. No $f_n$ ever reaches $s$, at any point!
 
-So give in a little. Take a number $c < 1$ and try with $cs$. Now at *every* point $x$ the value $f_n(x)$ gets over $c\,s(x)$ at some time, for its limit is at least $s(x)$. Not at all points at the same time, but let $E_n$ be the set of the points where [it has happened][^over]. These sets grow, and together they are all of $X$.
+So give in a little. Take a number $c$ with $0 < c < 1$ and try with $cs$. Now at *every* point $x$ we have $f_n(x) \ge c\,s(x)$ from some time on. Where $s(x) = 0$ this is clear from the beginning. Where $s(x) > 0$, the limit of $f_n(x)$ is at least $s(x)$, and this is more than $c\,s(x)$. It does not happen at all points at the same time. So let $E_n$ be the set of the points [where $f_n(x) \ge c\,s(x)$][^over]. It is measurable, for on each of the finitely many sets where $s$ has one value we only compare $f_n$ with one number. These sets grow, and together they are all of $X$.
 
 [^over]: ![over]
-  The function $f_n$ and the simple function $cs$. The set $E_n$, where $f_n$ has got over $cs$, is marked on the line. With $n$ it grows to everything.
+  The function $f_n$ and the simple function $cs$. The set $E_n$, where $f_n \ge cs$, is marked on the line. With $n$ it grows to everything.
 
 On $E_n$ the function $f_n$ is at least $cs$. If $s$ has the value $c_i$ on $A_i$, then
 
 $$\begin{aligned}\int f_n\,d\mu \ge {}&c\,c_1\mu(A_1 \cap E_n) + \cdots \\ &+ c\,c_k\mu(A_k \cap E_n) .\end{aligned}$$
 
-The sets $A_i \cap E_n$ grow to $A_i$, so [their sizes grow][^sets] to $\mu(A_i)$. In the limit $L \ge c\int s\,d\mu$. This is true for every $c < 1$. So $L \ge \int s\,d\mu$. $\blacksquare$
+The sets $A_i \cap E_n$ grow to $A_i$, so [their sizes grow][^sets] to $\mu(A_i)$. In the limit $L \ge c\int s\,d\mu$. This is true for every $c$ between $0$ and $1$. So $L \ge \int s\,d\mu$. $\blacksquare$
 
 [^sets]: For a growing sequence of measurable sets the size of the union is the limit of the sizes. It is the same theorem for functions that have only the values $0$ and $1$.
 
@@ -139,7 +139,7 @@ $$\begin{aligned}&\int(f_1 + f_2 + \cdots)\,d\mu \\ &\quad= \int f_1\,d\mu + \in
 For integrable functions $\int(af + bg)\,d\mu = a\int f\,d\mu + b\int g\,d\mu$ with any numbers $a$ and $b$, and $\bigl|\int f\,d\mu\bigr| \le \int|f|\,d\mu$.
 :::
 
-The endless sum comes for nothing, since its partial sums grow. With the old integral one had to ask whether the series [converges everywhere at the same speed][^speed]. Here no such question is asked, as long as nothing is negative.
+The endless sum comes for nothing, since its partial sums grow. For the old integral we had one way to integrate a series member by member: to show that it [converges everywhere at the same speed][^speed]. Here no such question is asked, as long as nothing is negative.
 
 [^speed]: [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
 
@@ -153,9 +153,11 @@ A new word for an old thing is only allowed if both say the same.
 If a bounded function on $[a, b]$ has an integral by lower and upper sums, then it is measurable, and the new integral, for the length on $[a, b]$, is the old one.
 :::
 
-The reason is short. A lower sum is the integral of a simple function under $f$, apart from a constant if $f$ is negative somewhere, and an upper sum of one over $f$. Refine the columns again and again. The lower functions grow, the upper ones fall, and between their limits lies $f$. If the sums come together, the two limits have the same integral. So [they differ only][^null] on a set of length $0$, and $f$ lies between.
+The reason is short. For each $n$ cut $[a, b]$ into columns for which the upper and the lower sum differ by less than $\frac1n$, and keep all earlier cuts. The lower sum is the integral of a function $l_n \le f$ with finitely many values, and the upper sum that of a function $u_n \ge f$. At the cuts themselves let both have the value of $f$.
 
-[^null]: If $h \ge 0$ and $\int h\,d\mu = 0$, then the set where $h > \frac1m$ has the size $0$ for every $m$, for otherwise there would be a simple function under $h$ with a positive integral. The union of these sets has size $0$ too. (Such a set is measurable for the length that comes from covers. So $f$ is measurable in this sense.)
+With $n$ the functions $l_n$ grow to a limit $l$, the $u_n$ fall to a limit $u$, and $l \le f \le u$. If $|f| \le M$, use the theorem on growing functions for $l_n + M$ and for $M - u_n$. It says that $l$ and $u$ have the same integral, the common limit of the sums. So [they differ only][^null] on a set of length $0$, and $f$ lies between.
+
+[^null]: If $h \ge 0$ and $\int h\,d\mu = 0$, then the set where $h > \frac1m$ has the size $0$ for every $m$, for otherwise there would be a simple function under $h$ with a positive integral. The union of these sets has size $0$ too. Here $h = u - l$. For the length that comes from covers every part of a set of length $0$ is measurable. So $f$, which is equal to $l$ outside such a set, is measurable too.
 
 So we may go on calculating with slopes. For $\frac1{\sqrt x}$ take the functions that are $\frac1{\sqrt x}$ from $\frac1n$ to $1$ and $0$ to the left. They grow to the whole function, and their integrals are $2 - \frac2{\sqrt n}$. So the area is $2$, now by a theorem.
 
@@ -190,13 +192,13 @@ For a simple function both sides are the same finite sum: the value $c_i$ on $A_
 
 This is the way in which nearly everything is proved about integrals: first for a set, then for finite sums, then for growing limits.
 
-Let the measure be a chance and let $f$ count something, with the values $0, 1, 2, \dots$ Then each layer between two whole numbers is the same, and the average is
+Let the measure be a chance and let $f$ count something, with the values $0, 1, 2, \dots$ and perhaps $\infty$. Then each layer between two whole numbers is the same, and the average is
 
 $$P(f \ge 1) + P(f \ge 2) + P(f \ge 3) + \cdots .$$
 
-How often must one throw a die on average until the first six comes? At least $n$ throws are needed if the first $n - 1$ show no six, and this has the chance $\left(\frac56\right)^{n - 1}$. So the average is $1 + \frac56 + \left(\frac56\right)^2 + \cdots = 6$. No table of cases is needed. [Averages][^average] are integrals, and one may add them layer by layer.
+How often must one throw a fair die on average until the first six comes, if no throw influences another? At least $n$ throws are needed if the first $n - 1$ show no six, and this has the chance $\left(\frac56\right)^{n - 1}$. (If no six ever comes, the number of throws is $\infty$. The chance of this is not larger than any of these numbers, so it is $0$.) So the average is $1 + \frac56 + \left(\frac56\right)^2 + \cdots = 6$. No table of cases is needed. [Averages][^average] are integrals, and one may add them layer by layer.
 
-[^average]: [The mean of a waiting time](/atom/prob.chance.tail-sum)
+[^average]: The chance is a measure on the set of all endless sequences of throws. [The integral from layers](/atom/ana.integrate.layers)
 
 ::drills layers
 
@@ -206,8 +208,8 @@ How often must one throw a die on average until the first six comes? At least $n
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Do not cut the domain into columns. Ask on how large a set the values lie near a given number.
-- Approximate from below only, by functions with finitely many values.
-- If functions grow, the integral of the limit is the limit of the integrals. The trick is to give away a factor $c < 1$.
+- Approximate a function that is not negative from below only, by functions with finitely many values.
+- If measurable functions that are not negative grow, the integral of the limit is the limit of the integrals. The trick is to give away a factor $c$ with $0 < c < 1$.
 - A claim about integrals: show it for the function that is $1$ on a set, then for finite sums, then let the functions grow.
 - An average of whole numbers is the sum of the chances to be at least $1$, at least $2$, at least $3$, and so on.
 :::
@@ -217,7 +219,7 @@ Let $0 \le f_1 \le f_2 \le \cdots$ be measurable and grow to $f$ at every point.
 +++ hint
 Take a simple $s \le f$. Why is $s$ itself too much to ask for? Where is $f_n \ge cs$?
 +++
-The integrals grow to some $L \le \int f\,d\mu$, for $f_n \le f$. Let $s \le f$ be simple, with the values $c_i$ on the sets $A_i$, and let $0 < c < 1$. Let $E_n$ be the set where $f_n \ge cs$. The sets $E_n$ grow. Each point lies in one of them: if $s(x) = 0$, in the first, and if $s(x) > 0$, then the limit $f(x) \ge s(x)$ is larger than $c\,s(x)$. Now $\int f_n\,d\mu \ge c\sum c_i\mu(A_i \cap E_n)$, and the right side tends to $c\int s\,d\mu$. So $L \ge c\int s\,d\mu$ for all $c < 1$, and $L \ge \int s\,d\mu$. The least upper bound over all $s$ gives $L \ge \int f\,d\mu$.
+The integrals grow to some $L \le \int f\,d\mu$, for $f_n \le f$. Let $s \le f$ be simple, with the values $c_i$ on the sets $A_i$, and let $0 < c < 1$. Let $E_n$ be the set where $f_n \ge cs$. The sets $E_n$ grow. Each point lies in one of them: if $s(x) = 0$, in the first, and if $s(x) > 0$, then the limit $f(x) \ge s(x)$ is larger than $c\,s(x)$. Now $\int f_n\,d\mu \ge c\sum c_i\mu(A_i \cap E_n)$, and the right side tends to $c\int s\,d\mu$. So $L \ge c\int s\,d\mu$ for all these $c$, and $L \ge \int s\,d\mu$. The least upper bound over all $s$ gives $L \ge \int f\,d\mu$.
 :::
 
 ## Problems

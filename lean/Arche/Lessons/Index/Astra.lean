@@ -1,3 +1,4 @@
+-- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Decomposition
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Derivative
 import Arche.Lessons.Astra.AnaDensityAnalysis1.PushForward
@@ -193,5 +194,3 @@ import Arche.Lessons.Astra.TopSymbols2.Blocks
 import Arche.Lessons.Astra.TopSymbols2.MissingPair
 import Arche.Lessons.Astra.TopSymbols2.Neighbours
 import Arche.Lessons.Astra.TopSymbols2.Rabbits
-
--- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

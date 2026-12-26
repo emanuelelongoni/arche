@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The sum is finite. So $a_n\to0$, and almost every point of $A$ returns to $A$. This is the first half of Poincaré's theorem once more, now by an equation. The equation says that the space is a building: over the point $x\in A$ stand $r_A(x)$ floors, and together the floors have the measure of all that ever visits $A$. If $T$ has an inverse that also preserves $\mu$, one can put the point $T^i(x)$ on the $i$-th floor above $x$, and then the building consists of the points themselves.
+  The sum is finite. So $a_n\to0$, and almost every point of $A$ returns to $A$. This is the first half of Poincaré's theorem once more, now by an equation. The equation says that the space is a building: over the point $x\in A$ stand $r_A(x)$ floors, and together the floors have the measure of all that ever visits $A$. If $T$ has an inverse that is measurable and also preserves $\mu$, one can put the point $T^i(x)$ on the $i$-th floor above $x$. Then the building consists of the points themselves, up to a set of measure $0$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -64,3 +64,9 @@ hypotheses:
 - hypothesis: $T$ preserves $\mu$
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/MeanWait.lean
+  declaration: Arche.Lessons.Next.N14Return.MeanWait.mean_wait
+  scope: Both formulas, as integrals in [0,∞], by b_n = a_n + b_{n+1}, the telescoping sum, and the sum of the measures
+    of {r_A > n}. That a_n tends to 0 and almost every point of A returns is the theorem first_half_of_poincare;
+    the picture of the building in the remarks is not formalised.

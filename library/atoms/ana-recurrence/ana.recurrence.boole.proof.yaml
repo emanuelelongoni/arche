@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. For $y\ne0$ the equation $T(y)=c$ says $y^2-cy-1=0$. Its solutions are $y_\pm(c)=\frac12\bigl(c\pm\sqrt{c^2+4}\bigr)$, with $y_-(c)<0<y_+(c)$. Both are continuous and strictly increasing in $c$, since the derivative $\frac12\bigl(1\pm\frac c{\sqrt{c^2+4}}\bigr)$ is positive. So for $a<b$ the set $T^{-1}([a,b])$ consists, up to the point $0$, of the intervals from $y_-(a)$ to $y_-(b)$ and from $y_+(a)$ to $y_+(b)$. As $y_-(c)+y_+(c)=c$, their lengths have the sum $b-a$. For $M>0$ the measures $B\mapsto|T^{-1}(B\cap[-M,M])|$ and $B\mapsto|B\cap[-M,M]|$ are finite and agree on all closed intervals. By [[ana.measure.generator]] they agree on all Borel sets. Let $M\to\infty$.
+  *Step 1.* Part (a) holds. For $y\ne0$ the equation $T(y)=c$ says $y^2-cy-1=0$. Its solutions are $y_\pm(c)=\frac12\bigl(c\pm\sqrt{c^2+4}\bigr)$, with $y_-(c)<0<y_+(c)$. Both are continuous and strictly increasing in $c$, since the derivative $\frac12\bigl(1\pm\frac c{\sqrt{c^2+4}}\bigr)$ is positive. So for $a<b$ the set $T^{-1}([a,b])$ consists, up to the point $0$, of the intervals from $y_-(a)$ to $y_-(b)$ and from $y_+(a)$ to $y_+(b)$. As $y_-(c)+y_+(c)=c$, their lengths have the sum $b-a$. For $M>0$ the measures $B\mapsto|T^{-1}(B\cap[-M,M])|$ and $B\mapsto|B\cap[-M,M]|$ are finite and agree on all closed intervals, on single points, on the empty set and on the whole line, and these sets are closed under intersections. By [[ana.measure.generator]] they agree on all Borel sets. Let $M\to\infty$.
 
   *Step 2.* Part (b) holds. It is enough to show that an orbit that begins with $|x|>1$ comes to $A$. For $|y|>1$ the number $T(y)$ has the sign of $y$, and $|T(y)|=|y|-\frac1{|y|}$. So as long as the orbit is outside $A$, its absolute value falls in each step by at least $\frac1{|x|}$. This can happen only finitely often.
 
@@ -53,3 +53,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Boole.lean
+  declaration: Arche.Lessons.Next.N14Return.Boole.boole
+  scope: 'All four parts, with Lebesgue measure on the Borel sets of the real line. The proof follows the text:
+    the two roots with the sum c and their positive derivatives, the finite measures cut to [-M,M] (M a natural
+    number) that agree on closed intervals, the fall of |x| and of x², and the criterion. In part (c) the lower
+    bound and the integral are stated in [0,∞]; the bound with the extra term x²/2 is the lemma `long`.'

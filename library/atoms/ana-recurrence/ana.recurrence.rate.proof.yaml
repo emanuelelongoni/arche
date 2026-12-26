@@ -27,7 +27,7 @@ body: |-
 
   *Remarks*
 
-  The theorem names no single point for which the bound holds. The original theorem treats metric spaces and measures with which a dimension can be connected. See M. Boshernitzan, *Quantitative recurrence results*, Inventiones mathematicae 113 (1993), 617 to 631.
+  The theorem names no single point for which the bound holds. With $m=10^k$ alone the first three steps speak about digits. If $d=1$ and $T(x)$ is the fractional part of $10x$, two points lie in one cell exactly if their first $k$ digits agree. So for almost every $x$ there is a number $K$ such that for infinitely many $k$ the first $k$ digits stand again after at most $K\,10^k$ places. The original theorem treats metric spaces whose Hausdorff measure of some dimension $\alpha$ is a countable sum of finite measures, with the power $n^{-1/\alpha}$. See M. Boshernitzan, *Quantitative recurrence results*, Inventiones mathematicae 113 (1993), 617 to 631.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -85,3 +85,12 @@ hypotheses:
   used_in:
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Rate.lean
+  declaration: Arche.Lessons.Next.N14Return.Rate.rate
+  scope: 'Both parts, for every d ≥ 1, every measure of total mass 1 on the Borel sets of the cube [0,1]^d (a subtype
+    of EuclideanSpace ℝ (Fin d)) and every measure-preserving map T of the cube, which need not be continuous. The
+    proof follows the five steps: the disjoint preimages of the points that wait longer than N steps, the m^d half-open
+    cells, the decreasing unions with Mathlib''s continuity of measures, the case of unbounded times and the case
+    of one repeated time with a periodic point, and the exceptions outside every G. The condition r_C(x) > N is
+    written as “not in C at the times 1, …, N”. The remarks on Boshernitzan''s original theorem are not formalised.'

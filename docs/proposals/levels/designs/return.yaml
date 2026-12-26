@@ -1,9 +1,7 @@
 title: Coming back
 question: Must a system come back to where it started?
 answer: >-
-  Almost every point must, if the step keeps a measure and the whole has a finite size. Otherwise infinitely many sets of one positive size would lie side by side in it.
-  The same count gives the mean wait. For a region that almost every point visits it is the size of the whole divided by the size of the region. If no size is kept, a continuous step on a nonempty compact metric space
-  still has a point that comes back near itself, and with bounded waits. If the step is a homeomorphism, some point is nearly back at any given number of equally spaced times. Read for sequences of colours or of zeros and ones, this
+  Nearly, yes. If the step keeps a measure, the whole has a finite size and distances are given by a metric with a countable dense set, almost every point comes back as near to its start as one likes. Otherwise infinitely many sets of one positive size would lie side by side. A second count gives the mean wait. For a region of positive size that almost every point visits it is the size of the whole divided by the size of the region. Without speaking of a size at all one can show that a continuous step on a nonempty compact metric space has a point that comes back near itself, and with bounded waits. If the step is a homeomorphism, some point is nearly back at any given number of equally spaced times. Read for sequences of colours or of zeros and ones, this
   becomes theorems about whole numbers.
 belongs: >-
   A reading belongs if it asks whether, how soon, how near or at which times a motion comes back. How often an orbit visits a region in the long run belongs to averages. The return of random walks and of chains
@@ -17,7 +15,7 @@ readings:
       points of a region that never return to it have the measure zero, and almost every other point returns for ever.
     opening: >-
       A machine moves the points of a table top of area $1$. You may not see the rule. You are told only this: whatever region you mark, the points that will be in it after the next step have together its area. Lay a coin of area $\frac1{100}$ on the table.
-      I claim that some point under the coin is under it again after at most $100$ steps. How can I know that?
+      I claim that some point under the coin is under it again after at most $100$ steps. How can I know that? And I claim more: the points under the coin that never come back have together no area at all.
     able:
       - check that a step keeps a measure, by looking at preimages
       - bound the time after which some points of a region must be back
@@ -38,13 +36,13 @@ readings:
     leads:
       return/how-long: The theorem says that a point returns. How long does it take?
       return/infinite-room: On the infinite line the step $x\mapsto x+1$ brings nothing back. Is infinite room always the end of the theorem?
-      conserved/why-symmetry-conserve-something: The motion of a mechanical system keeps the volume of its states, by a theorem of Liouville. If the states of bounded energy form a bounded region, and every motion in it goes on for ever, then almost every one of these states nearly comes back. The theorem of this page carries it.
-      heat/why-everything-come-back-yet: A gas in a box is such a system. Why does nobody ever see it come back?
+      action/what-phase-space: The motion of a mechanical system without friction keeps the volume of its states, by a theorem of Liouville. If the states of bounded energy form a bounded region, and every motion in it goes on for ever, then almost every one of these states nearly comes back. Liouville's theorem and the theorem of this page carry it together.
+      heat/why-everything-come-back-yet: A gas in a closed box, left to itself, is such a system. Why does nobody ever see it come back?
     note: >-
       The wrong turn is to follow the coin forwards. Its images, one thinks, have all the same area, so they must overlap. Doubling breaks this at its first word: it keeps length, but the image of an arc of length $0.01$ has the length $0.02$. Forwards, points may be joined, for
       example $\frac18$ and $\frac58$. The preimages keep their size, and that is all the proof needs. So do the claim of the opening first: the points that are under the coin at the times $0,1,\ldots,100$ form $101$ sets with the total area $1.01$. Then ask what changes if one looks only at the points that never return: now no two of the sets
       meet. Let the reader find that no inverse of the step is needed. Say that the theorem allows exceptions, and show one: under doubling $\frac12$ goes to $0$ and stays there. The picture is a box of area $1$ that is filled by $100$ slices of equal
-      area, and beside it an arc with its preimage, two arcs of half the length. The treatise library/treatises/film.md tells the same proof for one step that can be undone. Link it. Close with x.ana.recurrence.digits-again.
+      area, and beside it an arc with its preimage, two arcs of half the length. Say aloud that two claims are made, that some point returns and that almost every point does, and that the second needs a new idea. The treatise library/treatises/film.md tells the same idea with images instead of preimages, for one step that can be undone. Link it. Close with x.ana.recurrence.digits-again.
 
   - id: how-long
     question: How long must one wait on average until one is back?
@@ -53,8 +51,8 @@ readings:
       Over a region the return times add up to the size of everything that ever visits the region. So if the whole has the size one and almost every point visits a region of positive size, the mean wait of its points is one divided by its size.
       If the whole is cut into $k$ pieces of positive size and almost every point visits every piece, a point needs on average exactly $k$ steps to be back in its own piece.
     opening: >-
-      A die is loaded, and nobody knows how. We know only that each of the six numbers can come. Throw it, remember the number, and go on until this number comes again. How many further throws does this take on average? Now toss a coin ten times, write down the word, and go on until the last ten tosses spell
-      this word. How many further tosses does that take, if the coin may be loaded too?
+      A die is loaded, and nobody knows how. We know only that each of the six numbers can come and that no throw depends on the others. Throw it, remember the number, and go on until this number comes again. How many further throws does this take on average? Now toss a coin ten times, write down the word, and go on until the last ten tosses spell
+      this word. How many further tosses does that take, if the coin may be loaded too, as long as both sides can come?
     able:
       - find a mean time of return without solving equations
       - prove the formula by one equation for each number of steps
@@ -63,9 +61,11 @@ readings:
     needs:
       return/why-almost-every-point-return: What it means to keep a measure, and that almost every point of a region returns.
       limit-integral/what-three-theorems: The integral of a sum of functions that are not negative is the sum of the integrals.
-      independence/when-does-one-say-nothing: Independent throws. A word that has a positive chance comes almost surely in endless throws.
+      measure/what-length-for-complicated-set: The chances of the words fit together to a measure on the endless rows of throws, and a measure is known from its values on the words.
+      independence/when-does-one-say-nothing: Independent throws, and the product of their chances.
+      averages-settle/what-variance-promise: A word that has a positive chance comes almost surely in endless independent throws, by the second lemma of Borel and Cantelli.
     helps:
-      chance-means/whose-average: There too a mean over the gaps differs from a mean over the people who wait in them.
+      chance-means/whose-average: There the mean size of a group differs from the mean over the members of the groups. Here the gaps between the buses are the groups, and the minutes in them are the members.
     atoms: [ana.recurrence.mean-wait, ana.recurrence.own-piece]
     shows:
       proofs: [ana.recurrence.mean-wait.proof, ana.recurrence.own-piece.proof]
@@ -74,23 +74,23 @@ readings:
       prob.chains.kac: The case of a chain with finitely many states, whose proof belongs to chains. One sentence and a link are enough.
     leads:
       return/how-near: The formula speaks of a fixed region. What if the target is the start itself?
-      chains/what-chain: That a chain with stationary chances $\pi_x$ needs on average $\frac1{\pi_x}$ steps to come back to the state $x$ is this theorem, used for the shift on the paths of the chain. A theorem carries it.
-      entropy/what-typical-message: For ten fair tosses the mean wait $1024$ is $2^{10}$. For a loaded coin the mean wait is still $1024$, but most points come back sooner, and a few wait very long. How long a typical one waits is a question about entropy.
+      return/infinite-room: What remains of the mean wait, and of the return itself, if the whole has an infinite size?
+      chains/what-chain: That a chain which can get from every state to every other, with stationary chances $\pi_x$ needs on average $\frac1{\pi_x}$ steps to come back to the state $x$ is this theorem, used for the shift on the paths of the chain. A theorem carries it.
+      entropy/what-typical-message: For ten fair tosses the mean wait $1024$ is $2^{10}$. For a strongly loaded coin the mean wait is still $1024$, but nearly all points come back much sooner, and a few wait very long. How long a typical one waits is a question about entropy.
     note: >-
       The wrong turn is that a word returns as late, on average, as it arrives for the first time. With a fair coin $HH$ is met for the first time after $6$ tosses on average and $HT$ after $4$, but both return after $4$ on average. The place where it breaks is the $H$ that one has in hand after $HH$. Do the
       proof before the words. The one equation $b_n=a_n+b_{n+1}$ is the whole idea: $b_n$ counts those who are outside at $n$ moments in a row, once beginning now and once beginning at the next moment. The picture is a building. Over each point of the region stand as many floors as it has to wait, and the
-      floors have together the size of all that ever visits the region. Say that this is literally true if the step has an inverse, and otherwise true for the numbers. Poincaré's first step falls out as a gift, since the $a_n$ have a finite sum. The mean says little about one case: after ten heads of a fair coin the chance is $\frac12$ that one more toss is enough, and the mean is
+      floors have together the size of all that ever visits the region. Say that this is literally true, up to a set of measure zero, if the step has an inverse that is measurable and keeps the measure too, and otherwise true for the numbers. Make the step from throws to a motion on the page: a point is an endless row of throws, the step forgets the first one, and the region holds all rows that begin with a given word. Poincaré's first step falls out as a gift, since the $a_n$ have a finite sum. The mean says little about one case: after ten heads of a fair coin the chance is $\frac12$ that one more toss is enough, and the mean is
       still $1024$. In the example $H$ and $T$ are the sides of the coin, so call the shift $\sigma$. Close with x.ana.recurrence.second-arrival, whose buses can be drawn. x.prob.chains.knight, the knight that returns to its corner after $168$ moves on average, is a drill. x.ana.ergodic.return-time proves the formula once more with the ergodic theorem, for a space that cannot be divided. Leave it to the inquiry on averages.
 
   - id: how-near
     question: How near does a point come to its own start, and how soon?
     role: spine
     answer: >-
-      Let the step keep a measure of total size one on a cube of dimension $d$. Then for almost every point there is a constant $C$ such that at infinitely many times $n$ the point is back within the distance $C\,n^{-1/d}$. The step need not be
-      continuous. The bound does not hold at all late times, and for $d=1$ the power cannot be improved.
+      Let the step keep a measure of total size one on a cube of dimension $d$. Then for almost every point there is a constant $C$ such that at infinitely many times $n$ the point is back within the distance $C\,n^{-1/d}$. The step need not be continuous. The bound need not hold at all late times: for an irrational rotation of the circle it fails for every point again and again. For $d=1$ the power cannot be improved.
     opening: >-
       The decimals of $\pi$ begin with $1415926535\ldots$ Move along them until the first digit stands there again. It takes $2$ places. For the first two digits, $14$, it takes $102$ places, for $141$ it takes $294$, and for $1415$ it takes $6954$. For a random number the four mean waits are $10$, $100$, $1000$ and $10000$.
-      Can a number put off its return longer and longer, compared with these means, for ever?
+      Some numbers never see their first digit again, for example $0.1222\ldots$ But take a number at random. Can it happen, with a positive chance, that the wait for the first $k$ digits becomes larger than every multiple of $10^k$ as $k$ grows?
     able:
       - prove a rate of return for a map of the interval or of the square that keeps area
       - explain why the dimension appears in the exponent
@@ -98,7 +98,7 @@ readings:
       - show for the golden angle that a rotation comes back no sooner than the theorem promises, up to a factor
     needs:
       return/why-almost-every-point-return: The disjoint preimages of the points that do not return in time.
-      return/how-long: The mean wait for a fixed region, which the opening uses.
+      return/how-long: The mean wait for a fixed region. The opening compares with it.
       measure/what-length-for-complicated-set: The measures of decreasing sets in a space of finite measure tend to the measure of the intersection.
       spread/they-come-near-every-place: The multiples of an irrational number come near every place of the circle.
     helps:
@@ -108,12 +108,12 @@ readings:
       proofs: [ana.recurrence.rate.proof]
       refutes: [ana.recurrence.false-eventually]
     leads:
-      return/infinite-room: Here the whole had the size one. What remains if it is infinite?
+      return/no-size-kept: All this rests on a measure. What remains if nobody knows a size that is kept?
       continued/which-numbers-resist: For a rotation all points come back at the same times, and the theorem becomes Dirichlet's. For the golden angle the distance after $n$ steps is always greater than $\frac1{3n}$. A theorem carries it, since a rotation is a step that keeps length.
-      spread/how-even-can-points: Here a cube with $m^d$ cells is used as $m^d$ boxes. There one asks how evenly points can fill such boxes.
+      spread/how-even-can-points: Here a cube with $m^d$ cells is used as $m^d$ boxes. There one asks how evenly points can lie, tested with boxes of every size.
     note: >-
       The wrong turn is to use the mean wait for the small disc around $x$. It is a mean over the points of this disc, not a statement about its centre, and every $x$ has its own disc, so there are more targets than one can count. Cells repair it: there are finitely many, and each point lies in one. The count is then short. In a cell the points that need more than $N$
-      steps have at most the measure $\frac1{N+1}$, and with $N=Km^d$ and $m^d$ cells less than $\frac1K$ of all points are late. Do the case $d=1$, $K=2$ in full first. Fold the case in which the times stay bounded. For the opening say that for $\pi$ no proof of anything like this is known to the library, and that almost every number has the property. A picture
+      steps have at most the measure $\frac1{N+1}$, and with $N=Km^d$ and $m^d$ cells less than $\frac1K$ of all points are late. Do the case $d=1$, $K=2$ in full first. Fold the case in which the times stay bounded. Two numbers with the same first $k$ digits have a distance of at most $10^{-k}$, so an early return of the digits is a near return. The answer to the opening is no, and the proof gives it directly with $m=10^k$. The remarks of ana.recurrence.rate.proof say so. For $\pi$ the library knows no proof of anything like this. The multiples of an irrational number enter only for the claim that the bound fails at some late times. A picture
       on logarithmic axes: for the step $(x,y)\mapsto(2x+y,x+y)$ of the torus and the start $(\sqrt2-1,\sqrt3-1)$ the nearest returns up to $10\,000$ steps are among others at the times $2$, $22$, $535$, $1250$, $4733$ and $8381$ with the distances $0.149$, $0.075$, $0.027$, $0.0128$, $0.0031$ and $0.0011$, beside a line of the slope $-\frac12$. The theorem does not speak of this one
       point. Say so. The proof of Dirichlet's theorem by boxes, nt.approx.dirichlet.proof-by-pigeonholes, is recalled and not shown. Boshernitzan's theorem is from 1993. Close with x.ana.recurrence.golden.
 
@@ -121,40 +121,37 @@ readings:
     question: Can everything come back although there is infinite room?
     role: tangent
     answer: >-
-      Yes, if there is one region of finite size that almost every point visits. One looks at the motion only while it is in this window. What one sees keeps a finite size again, and so it comes back. But the mean wait can be infinite.
+      Yes, almost everything can. It does if the step keeps the measure and almost every point visits one region of finite size. One looks at the motion only while it is in this window. What one sees keeps the measure again, now a finite one, and so it comes back. But the mean wait over the window can be infinite.
     opening: >-
-      Take a number, subtract its reciprocal, and do it again and again. From $0.5$ you get $-1.5$, and then $-0.8333$. How long does it take until the number is between $-1$ and $1$ again? From $0.5$ it takes $2$ steps, from $0.1$ it takes $51$, from $0.01$ it takes $5002$, and from $0.001$ it takes $500\,003$. Does every number come back? And
-      where does the line find room for a step that throws $0.01$ to $-99.99$ and still keeps lengths?
+      Take a number, subtract its reciprocal, and do it again and again. From $0.5$ you get $-1.5$, and then $-0.8333$. How long does it take until the number is between $-1$ and $1$ again? From $0.5$ it takes $2$ steps, from $0.1$ it takes $51$, from $0.01$ it takes $5002$, and from $0.001$ it takes $500\,003$. Does every number come back, if $0$ may stay where it is? This step stretches every short interval that does not contain $0$, since its derivative is $1+\frac1{x^2}$. And yet I claim that it keeps lengths in the sense of this inquiry. How can both be true?
     able:
       - show that a map of the line keeps length by adding up the preimages of an interval
       - build the motion seen through a window, and prove that it keeps the measure
-      - decide for an infinite space whether almost everything returns
+      - use a window of finite size to prove that almost everything returns in an infinite space
     needs:
       return/why-almost-every-point-return: The theorem for finite size, and the shift of the line that brings nothing back.
       return/how-long: The return time and its mean.
-      derivative-first/what-sign-say: A function with a positive derivative on an interval is strictly increasing.
+      measure/what-length-for-complicated-set: Two finite measures that agree on the intervals agree on all Borel sets.
     helps:
       maps/there-and-back: The preimage of a union is the union of the preimages.
     atoms: [ana.recurrence.boole, ana.recurrence.window, ana.recurrence.criterion]
     shows:
       proofs: [ana.recurrence.boole.proof, ana.recurrence.window.proof, ana.recurrence.criterion.proof]
     leads:
-      contraction/how-newton-s-method-find: If one halves the result in each step, one gets Newton's method for $x^2+1=0$. It looks for a root that is not there. The closing problem shows that almost every start then comes back near itself, again and again, so the method cannot settle.
-      walks/depend-on-dimension: A random walk on the line returns almost surely, and its mean wait is infinite, as here. The two are only alike, and the proof there counts paths.
+      contraction/how-newton-s-method-find: If one halves the result in each step, one gets Newton's method for $x^2+1=0$. It looks for a root that is not there. The second problem, x.ana.recurrence.halve, shows that almost every start then comes back near itself, again and again, so the method cannot settle.
+      walks/depend-on-dimension: The random walk on the line with two equally likely steps returns almost surely, and its mean wait is infinite, as here. The two are only alike, and the proof there counts paths.
     note: >-
       There are two wrong turns, and each has its own cure. The first is that a step which stretches by a large factor near $0$ cannot keep lengths. Images were used again where preimages are meant. The two preimages of $c$ are the roots of $y^2-cy-1=0$, and their sum is $c$. So together they move exactly as fast as $c$. The second is that points get lost where there is infinite room.
       For the shift $x\mapsto x+1$ this is true. The proof needs a finite place for the disjoint sets and not a finite world. In the proof of the window go back step by step: a point that arrives in $E$ was one step earlier inside or outside the window. This gives only an inequality. The same inequality for the complement of $E$ turns both into equations, and this is the point to dwell on.
-      Do Boole's map first, up to the waits, then the window, then the criterion, and then return to Boole's map for the last part. The picture is the graph of $x-\frac1x$ with an interval on the vertical axis and its two preimages, and below it the orbit of $0.1$ as a staircase that comes home. Boole published the formula for integrals behind this map in 1857.
-      Close with x.ana.recurrence.halve.
+      Do Boole's map first, up to the waits, then the window, then the criterion, and then return to Boole's map for the last part. The picture is the graph of $x-\frac1x$ with an interval on the vertical axis and its two preimages, and below it the orbit of $0.1$ as a staircase that comes home. On each side of $0$ both $x$ and $-\frac1x$ increase, so no derivative is needed for the two roots. One finite window is enough and not necessary: under the step that moves nothing everything comes back. Boole published the formula for integrals behind this map in 1857. Close with x.ana.recurrence.two-poles, where three preimages have the sum $c$. x.ana.recurrence.halve is a second problem, for the lead to Newton's method. It needs a substitution with the cotangent.
 
   - id: no-size-kept
-    question: If no size is kept, must any point come back?
+    question: If nobody gives us a size that is kept, must any point come back?
     role: spine
     answer: >-
       At least one must, if the space is compact, metric and not empty and the step is continuous. One can choose it so that for every nearness the waits are bounded. A point comes back in this punctual way exactly if every orbit in the closure of its orbit is dense there.
     opening: >-
-      Double on the circle, and write the points in base two, so that one step erases the first digit. The point $0.1000\ldots$ goes to $0$ and never comes back. The point $0.010101\ldots$ is home at every second step. Now write all words one after another, $0.0100011011000\ldots$ This point comes back as near as you like, but it lets you wait longer and longer. And take
-      $0.0110100110010110\ldots$, where each block is followed by the same block with $0$ and $1$ exchanged. It is never periodic, and yet its first three digits $011$ stand there again after $4$, $6$ or $8$ places, for ever. Must every step have a point that is so punctual?
+      Double on the circle, and write the points in base two, so that one step erases the first digit. The point $0.1000\ldots$ goes to $0$ and never comes back. The point $0.010101\ldots$ is home at every second step. Now write all words one after another, $0.0100011011000\ldots$ This point comes back as near as you like, but now and then it lets you wait, longer and longer. And take $0.01101001100101101001011001101001\ldots$, where each block is followed by the same block with $0$ and $1$ exchanged. It is never periodic, and yet its first three digits $011$ stand there again after $4$, $6$ or $8$ places, for ever. Doubling has the point $0$ at rest, which is as punctual as can be. An irrational rotation has no point at rest and no cycle. Must every continuous step on a compact space have a point that comes back near itself, for every nearness, with bounded waits?
     able:
       - find a minimal set, and prove that every compact system contains one
       - decide from the waits whether the closure of an orbit is minimal
@@ -179,7 +176,7 @@ readings:
     note: >-
       The wrong turn is that one can surely build a step without such a point: walk to the right for ever. On the line it works. So add a point at infinity to make the space compact. The step has to be continuous there too, so it leaves the new point where it is, and this point returns at every step. It breaks at the same place each time. Whatever the orbit approaches is again a system, and one can look for a
       smaller one in it. Prove the existence of a minimal set with a list of open sets, since the space is metric. The parts (b) and (c) are proved in top.dynamics.minimal.proof-by-zorn, in two lines each. Do part (b) on the page, because the list proof uses it. The proof that teaches most is the second half of ana.recurrence.bounded-gaps, where a bound for the waits makes one number $j$ occur infinitely often, and one can pass to the limit.
-      The picture has four lines of time with a mark for each return: none, regular, thinner and thinner, irregular but never far apart. top.dynamics.system calls the space a compact Hausdorff space. Say once that here it is metric. Close with x.ana.recurrence.sums.
+      The picture has four lines of time with a mark for each return: none, regular, frequent but now and then with longer and longer gaps, irregular but never far apart. Doubling does keep a measure. In fact every continuous step on a nonempty compact metric space keeps some measure of total size one, as a later page shows, and so some point comes back near itself. This does not give bounded waits. Say so, and do without a measure here. Call a point punctual if for every nearness its waits are bounded, and say so before the word is used. top.dynamics.system calls the space a compact Hausdorff space. Say once that here it is metric. Close with x.ana.recurrence.sums.
 
   - id: when-must-patterns-repeat
     question: Can a point be nearly back after $n$, after $2n$ and after $3n$ steps?
@@ -188,7 +185,7 @@ readings:
       Some point can, for each number of equal steps and each nearness, if the step is a homeomorphism of a nonempty compact metric space. If the points of the space are colourings of the integers with finitely many colours, this says that every such colouring contains rows of
       equally spaced numbers of one colour, as long as one likes.
     opening: >-
-      Colour the numbers $1$ to $8$ red and blue so that no three equally spaced numbers have one colour. It can be done: red, red, blue, blue, red, red, blue, blue. Now colour $9$ as well. If it is red, look at $1,5,9$. If it is blue, look at $7,8,9$. The other ways to colour $1$ to $8$ fail in the same manner. What has this to do with a point that comes back?
+      Colour the numbers $1$ to $8$ red and blue so that no three equally spaced numbers have one colour. It can be done: red, red, blue, blue, red, red, blue, blue. Now colour $9$ as well. If it is red, look at $1,5,9$. If it is blue, look at $7,8,9$. The other ways to colour $1$ to $8$ fail in the same manner. So nine numbers cannot be coloured. Now regard a colouring of all integers as one point, and let the step move it by one place. Which returns, of this point or of a point on its way, are three equally spaced numbers of one colour?
     able:
       - turn a statement about colourings into a statement about the shift on a space of colourings
       - follow the step of the proof from one return to two
@@ -198,7 +195,7 @@ readings:
       return/no-size-kept: Minimal sets, in which every orbit is dense.
       compact/how-local-facts-become-finite: For an open cover of a compact metric space one distance serves all points.
       compact/what-compactness-mean-for-distance: Of infinitely many points of a compact metric space two are as near to each other as one likes.
-      compact/why-products-compact-spaces-compact: The colourings of the integers form a compact metric space.
+      compact/what-yes-no-questions-reach: The colourings of the integers form a compact metric space.
     helps:
       ramsey/what-happens-infinite-sets: How a statement about all integers gives one about finitely many.
     atoms: [top.dynamics.multiple-recurrence, comb.ramsey.van-der-waerden]
@@ -215,35 +212,67 @@ readings:
       step of the proof, that in a minimal system each open set contains a point that comes back to it at equal steps, deserves a frame of its own. There are exactly six ways to colour $1$ to $8$: up to the exchange of the colours they are RRBBRRBB, RBRBBRBR and RBBRRBBR. The proof by lines in a cube of words, comb.ramsey.van-der-waerden.proof, belongs to combinatorics and is only linked. Close with x.ana.recurrence.no-endless-row.
 
   - id: which-times
-    question: Which times of return cannot be avoided?
+    question: Which times of return can be avoided?
     role: spine
     answer: >-
-      A set of times can be avoided if it misses the multiples of some number, and also in subtler ways: the factorials can be avoided. The squares cannot. For every step that keeps a measure of total size one and every region of positive size, some of its points, with a positive measure, are back after a square number of steps. And the times at which the region meets itself in nearly the square of its size come with bounded gaps.
+      A set of times can be avoided if it contains no multiple of some number, and also in subtler ways: the factorials can be avoided. In the other direction, for every step that keeps a measure of total size one, the times at which a region meets itself
+      in at least nearly the square of its size come with bounded gaps. So a set of times with longer and longer runs cannot be avoided, however rare the runs are.
     opening: >-
-      Choose whole numbers from $0$ on, always the smallest that differs from no earlier one by a square. You get $0,2,5,7,10,12,15,17,20,22$. The rule seems clear: the numbers that leave $0$ or $2$ on division by $5$. The next one should be $25$. But $25-0$ is a square. The list goes on with $34,39,44,52$. Can a cleverer choice keep a fixed share of all numbers for ever and never
-      contain two numbers whose difference is a square?
+      You may build a machine that keeps a measure of total size one, and mark a region of positive size in it. I give you a list of times. You win if no point of your region is in it again at a time of the list. The lists are $1,3,5,7,\ldots$ and $1,2,6,24,120,\ldots$ and $11,101,102,1001,1002,1003,\ldots$
+      Which of them can you beat?
     able:
       - refute a list of times by a cycle or by a rotation
       - prove that good times of return have bounded gaps, by a longest list
-      - follow the proof for the squares, and say what the periodic part and what the rest contributes
+      - test a list first with remainders, and say why this test does not decide everything
     needs:
       return/why-almost-every-point-return: Too many sets of one size must overlap.
-      ergodic/which-averages-along-orbit-converge: Von Neumann's theorem. The averages of the images of a vector under a linear map that keeps lengths tend to its shadow on the fixed vectors.
-      nearest/how-shadow-vector-computed: The orthogonal projection to a closed subspace, and the inequality of Cauchy and Schwarz.
+      limit-integral/what-three-theorems: The integral of a sum of finitely many functions, and that the integral of a square is not negative.
+      spread/they-come-near-every-place: Rotations of the circle.
     helps:
-      remainders/when-one-clock-forbids: Squares modulo $5$. The step $0$ is a square modulo every number, and this is why no pattern of remainders avoids the squares.
-    atoms: [ana.recurrence.overlap, ana.ergodic.van-der-corput, ana.ergodic.squares]
+      return/when-must-patterns-repeat: There one point is nearly back at a time that one may choose. Here a region is back, and the times are given.
+    atoms: [ana.recurrence.overlap, ana.recurrence.long-runs]
     shows:
       terms: [ana.recurrence.times]
-      proofs: [ana.recurrence.overlap.proof, ana.ergodic.van-der-corput.proof, ana.ergodic.squares.proof]
+      proofs: [ana.recurrence.overlap.proof, ana.recurrence.long-runs.proof]
       refutes: [ana.recurrence.false-dense-times, ana.recurrence.false-multiples]
     leads:
-      return/what-furstenberg-s-idea-say: The squares cannot be avoided by a returning region. What does this say about the sets of numbers in the opening?
+      return/why-not-squares: The squares have no long runs, and no remainder forbids them. Can they be avoided?
+    note: >-
+      The page before spoke of points in a compact space. This one returns to a measure, because now a whole region is asked for, and a measure counts it. Say this at the start. The wrong turn is that frequent times cannot be avoided and rare ones can. The odd numbers are half of all, and two halves that change places avoid them. The third list is
+      very rare, and cannot be avoided. After the odd numbers the reader will guess that only cycles avoid a set of times. The factorials break this too: up to whole turns $n!\,\alpha$ is always at least an eighth of the circle away from $0$, for one cleverly chosen $\alpha$. Compute its first values, about $0.77$, $0.54$, $0.63$, $0.52$, and draw them on a circle with the forbidden arc before
+      proving the bound. The estimate of the series may be folded. For the overlap no inequality of Cauchy and Schwarz is needed: if $f$ counts the sets that contain a point, $\int(f-ra)^2\,d\mu\ge0$ says all. Then the longest list, and with it the third list of the opening. Say plainly that the page gives no test that decides every list. Remainders are a test in one direction only.
+      Close with x.ana.recurrence.which-lists.
+
+  - id: why-not-squares
+    question: Why can the squares not be avoided?
+    role: spine
+    answer: >-
+      Split the region, as a function, into two parts. The first is, up to an error as small as one likes, a function that comes back after some number $q$ of steps. The second is perpendicular to all functions that come back. For the first one takes only squares of multiples of $q$, and up to this error nothing moves. For the second the averages over these squares vanish, because the difference of two squares that are $h$ places apart is linear in the time.
+      What remains is at least nearly the square of the size of the region. So for every step that keeps a measure of total size one and every region of positive size, a set of its points with a positive measure is back after a square number of steps.
+    opening: >-
+      Choose whole numbers from $0$ on, always the smallest that differs from no earlier one by a square. You get $0,2,5,7,10,12,15,17,20,22$. The rule seems clear: the numbers that leave $0$ or $2$ on division by $5$. The next one should be $25$. But $25-0$ is a square. The list goes on with $34,39,44,52$. A region that is never back after a square number of steps would do better: the times
+      at which one of its points visits it would have no square difference, up to a few points that do not count, and for some points these times would fill a fixed share of all times again and again. Is there such a region?
+    able:
+      - write the size of an overlap as a product of two functions
+      - follow the proof for the squares, and say what the periodic part and what the rest contributes
+      - carry the proof over to the numbers $n^2-k^2$, and say why it fails for $n^2-2$
+    needs:
+      return/which-times: What it means that a set of times cannot be avoided, and how a cycle avoids one.
+      ergodic/which-averages-along-orbit-converge: Von Neumann's theorem. The averages of the images of a vector under a linear map that keeps lengths tend to its projection to the fixed vectors.
+      spectral/what-remains-when-dimension-infinite: The projection to a closed subspace of a Hilbert space. The space of the functions with an integrable square is one.
+      nearest/what-does-positivity-add: The inequality of Cauchy and Schwarz.
+    helps:
+      remainders/when-one-clock-forbids: Squares modulo $5$. The step $0$ is a square modulo every number, and this is why no pattern of remainders avoids the squares.
+    atoms: [ana.ergodic.van-der-corput, ana.ergodic.squares]
+    shows:
+      proofs: [ana.ergodic.van-der-corput.proof, ana.ergodic.squares.proof]
+    leads:
+      return/what-furstenberg-s-idea-say: In a motion that keeps a measure of total size one, some points of a region of positive size are back in it after a square number of steps. Does this say anything about a set of numbers that is simply given?
       spread/how-evenness-tested: The averages over the squares are handled by differences, since $(n+h)^2-n^2=2hn+h^2$ is linear in $n$. The same step shows that the multiples $n^2\alpha$ are evenly spread for irrational $\alpha$. Van der Corput's lemma carries it, in a space of dimension one.
     note: >-
-      The wrong turn is that frequent times cannot be avoided and rare ones can. The odd numbers are half of all, and two halves that change places avoid them. The squares are almost none, and cannot be avoided. After this the reader will guess that only cycles avoid a set of times. The witness with factorials breaks this too: up to whole turns, $n!\,\alpha$ is always at least an eighth of the circle, for one cleverly chosen $\alpha$. Compute its first values, about $0.77$, $0.54$, $0.63$, $0.52$, before
-      proving the bound. Of ana.ergodic.squares show here only part (a), with the first two steps of the proof. Part (b) belongs to the next page. Tell the proof as a division of labour. On functions that come back after $q$ steps the square $(qn)^2$ does nothing. On what is perpendicular to all of these the averages vanish, because differences of squares are linear and von Neumann's theorem applies. The picture for the
-      opening is a wheel with $5$ places and the steps $0$, $1$ and $4$. One can avoid $1$ and $4$, but never $0$. Do ana.recurrence.overlap first, as it is elementary. Close with x.ana.recurrence.which-lists.
+      The wrong turn is to wait for a long run. The gaps between the squares grow, so the page before says nothing. The other wrong turn is a clever wheel. The picture is a wheel with $5$ places and the steps $0$, $1$ and $4$. One can avoid $1$ and $4$, but never $0$, and $0$ is a square on every wheel. Begin with the dictionary, for real functions: if $(Uf)(x)=f(Tx)$, then $U$ keeps
+      products, since $T$ keeps the measure, and $\langle U^n1_A,1_A\rangle=\mu(A\cap T^{-n}A)$. No atom states this alone, so prove it in two lines. Then tell the proof as a division of labour. On functions that come back after $q$ steps the square $(qn)^2$ does nothing. On what is perpendicular to all of these the averages vanish, because the difference of two squares that are $h$ places apart is linear in the time and von Neumann's
+      theorem applies to each difference. Say why the spaces belong to the factorials: the functions with the period $2$ and those with the period $3$ need not lie in each other, but both lie among those with the period $3!$. So one has an increasing row of spaces, and its union is a space. The projection goes to the closure of this union, and this is where the small error comes from. Of ana.ergodic.squares show here only part (a), with the first two steps of the proof. Part (b) belongs to the next page. The opening is answered here: there is no such region. That a set of numbers with a positive upper density always contains a square difference, whether or not we know a motion for it, is shown only there. Close with x.ana.recurrence.shifted-squares, where the reader runs the proof alone.
 
   - id: what-furstenberg-s-idea-say
     question: How does a set of whole numbers become a motion, and what does one gain?
@@ -253,16 +282,18 @@ readings:
       Write the set as a sequence of zeros and ones and shift it. Along suitable lengths the frequencies of all words settle, and they give a measure that the shift keeps. In it the sequences that begin with one have the upper density of the set. So a common return of this region is a pattern in the set. In the other direction, a theorem on dense sets of numbers, used for the visits of each single point, is
       a theorem on all motions that keep a finite measure.
     opening: >-
-      Which share of the whole numbers begins with the digit $1$? Up to $999$ it is $\frac19$. Up to $1999$ it is more than $\frac12$. Up to $9999$ it is $\frac19$ again, and so it swings for ever. Is there any sense in which one can draw a whole number at random and ask for the chance that it begins with $1$? And if there is, what does one see around the number that was drawn?
+      Which share of the whole numbers begins with the digit $1$? Up to $999$ it is $\frac19$. Up to $1999$ it is more than $\frac12$. Up to $9999$ it is $\frac19$ again, and so it swings for ever. Is there any sense in which one can draw a whole number at random and ask for the chance that it begins with $1$? And if there is, look at the hundred numbers around the one that was drawn. How many of them begin with $1$?
     able:
       - translate a pattern in a set of numbers into an intersection of preimages, and back
-      - find the measure that belongs to a simple set of numbers
+      - find the measures that belong to a simple set of numbers along given lengths
       - prove that two members of a set of positive upper density differ by a square
       - deduce a return at two equal steps from Roth's theorem
     needs:
-      return/which-times: That the squares are unavoidable, and what this means.
+      return/why-not-squares: That the squares cannot be avoided.
+      return/which-times: What it means that a set of times cannot be avoided.
+      measure/what-length-for-complicated-set: Sizes of simple sets that fit together extend to a measure, by the theorem of Carathéodory.
       ergodic/which-averages-along-orbit-converge: Along a suitable sequence of lengths the averages of all continuous functions along an orbit converge, and the limits do not change under the step.
-      compact/why-products-compact-spaces-compact: The sequences of zeros and ones form a compact metric space.
+      compact/what-yes-no-questions-reach: The sequences of zeros and ones form a compact metric space.
       additive/how-one-find-three-row: Roth's theorem.
       limit-integral/what-three-theorems: Fatou's lemma.
     helps:
@@ -276,6 +307,6 @@ readings:
       additive/how-one-find-three-row: Three equally spaced numbers in every dense set, and a return at two equal steps in every motion that keeps a finite measure, are one theorem. The proof there finds the numbers with waves. The correspondence carries it in both directions.
       amenable/which-groups-allow-mean: The integers have averages over long intervals, and this is why a dense set gives a measure that the shift keeps. Which other groups have such averages? The construction is alike there, and this page does not prove it.
     note: >-
-      The wrong turn is to use the shares themselves as a measure on the whole numbers. They need not exist, as in the opening, and even where they exist they do not add up over infinitely many sets, which prob.chance.false-frequency shows. Link it. The cure is to draw not a number but what is seen from it, and to ask only about finitely many places at a time. In the example the result is a surprise: the wild sequence becomes two points at rest, with the weights $\frac59$ and
-      $\frac49$ or, along other lengths, $\frac19$ and $\frac89$. The proof uses two facts from elsewhere, and the page has to say so: ana.ergodic.invariant-mean (a), and Riesz's theorem that such a mean comes from a measure, which is quoted. For zeros and ones the measure of a word is simply its frequency, and one may say this instead. Step 4 of the proof of the correspondence is the one that teaches most. It uses a theorem on numbers for every single point,
-      and gets a theorem on motions. Do it in full for $k=2$. Part (b) of ana.ergodic.squares then takes two lines. Szemerédi's theorem is the case of all lengths. State it and quote it. Close with x.ana.ergodic.differences.
+      The wrong turn is to use the shares themselves as a measure on the whole numbers. They need not exist, as in the opening, and even where they exist they need not add up over infinitely many sets, which prob.chance.false-frequency shows. Link it. The cure is to draw not a number but what is seen from it, and to ask only about finitely many places at a time. In the example the result is a surprise: the wild sequence becomes two points at rest, with the weights $\frac59$ and
+      $\frac49$ or, along other lengths, $\frac19$ and $\frac89$. The proof uses two facts from elsewhere, and the page has to say so: ana.ergodic.invariant-mean (a), and Riesz's theorem that such a mean comes from a measure, which is quoted. For zeros and ones one can do without both. Choose the lengths by a diagonal argument so that the frequency of every word settles. These numbers fit together, and since a set of sequences that is given by a word is compact, the theorem of Carathéodory extends them to a measure. Take this way on the page, and name the other in the margin. Step 4 of the proof of the correspondence is the one that teaches most. It uses a theorem on numbers for every single point,
+      and gets a theorem on motions. Do it in full for $k=2$. Part (b) of ana.ergodic.squares then takes two lines from the correspondence, so do not build the measure again. The atom on the squares counts from $1$ and the correspondence from $0$. Count from $0$ throughout. Szemerédi's theorem is the case of all lengths. State it and quote it. Roth's theorem is quoted too, from additive. Close with x.ana.recurrence.which-motion, whose second set shows what the measure does not see. Part (a) of x.ana.ergodic.differences is a drill. Its part (b) repeats the longest list from the page on times.

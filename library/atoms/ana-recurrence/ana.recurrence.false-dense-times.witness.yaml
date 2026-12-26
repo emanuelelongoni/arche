@@ -3,7 +3,7 @@ kind: witness
 cluster: ana-recurrence
 status: draft
 title: Two halves that change places
-gist: A region that is empty at every odd time avoids half of all times.
+gist: A region that all its points have left at every odd time avoids half of all times.
 body: |-
   Let $R$ be the set of the odd positive integers. For $N\ge1$ at least $\frac N2$ of the numbers $1,\ldots,N$ belong to $R$. Let $X$ consist of two points of the measure $\frac12$ each, let $T$ exchange them, and let $A$ be one of them. Then $T^n(A)\cap A=\varnothing$ for odd $n$, and $\mu(A\cap T^{-n}(A))=0$. So $R$ can be avoided.
 
@@ -22,3 +22,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/FalseDenseTimes.lean
+  declaration: Arche.Lessons.Next.N14Return.FalseDenseTimes.falseDenseTimes
+  scope: 'The count of the odd numbers, the exchange of two points of the measure 1/2, and the falsity of the claim.
+    The remark is included: the squares are unavoidable, from Archē''s certificate of ana.ergodic.squares, and exactly
+    ⌊√N⌋ of the numbers 1, …, N are squares. “Unavoidable” is defined in Times.lean with spaces in the lowest universe,
+    and Unavoidable.everywhere shows that the same then holds in every universe.'

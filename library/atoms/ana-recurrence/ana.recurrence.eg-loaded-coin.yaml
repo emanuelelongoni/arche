@@ -3,12 +3,12 @@ kind: example
 cluster: ana-recurrence
 status: draft
 title: A loaded die, ten tosses, and two words
-gist: The mean number of throws until the first throw comes again is six for every die, and the word HH, which returns
-  as fast as HT, is met later.
+gist: The mean number of throws until the first throw comes again is six for every die on which each number can
+  come, if the throws are independent. With a fair coin the word HH, which returns as fast as HT, is met later.
 body: |-
   *The setting*
 
-  Let $X$ be the set of all sequences $x=(x_0,x_1,x_2,\ldots)$ of results of independent throws, all with the same distribution, and let $\mu$ be the law of the sequence. The shift $\sigma(x)=(x_1,x_2,\ldots)$ preserves $\mu$, because it only forgets the first throw.
+  Let $X$ be the set of all sequences $x=(x_0,x_1,x_2,\ldots)$ of results of independent throws, all with the same distribution, and let $\mu$ be the law of the sequence. The shift $\sigma(x)=(x_1,x_2,\ldots)$ preserves $\mu$, because the throws from the second on have the same law as all throws together.
 
   *The die*
 
@@ -50,3 +50,11 @@ parts:
   title: Ten tosses
 - id: two-words
   title: Two words
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/LoadedCoin.lean
+  declaration: Arche.Lessons.Next.N14Return.LoadedCoin.loaded_coin
+  scope: 'All numbers of the example for the product measure on sequences: the die (6), ten tosses (1024), the chance
+    1/2 after ten heads, the mean return time 4 of HH and HT, and u = 6, v = 4, where the first appearance is counted
+    in tosses, that is two more than the first place. Every word comes by the lemma of Borel and Cantelli for blocks
+    (Throws.lean, for any finite set of results and any word length). u and v are computed in [0,∞], so that they
+    are finite is a result of the equations and not a separate step; the comments on clusters are not formalised.'

@@ -45,3 +45,12 @@ steps:
   title: The power cannot be improved
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Golden.lean
+  declaration: Arche.Lessons.Next.N14Return.Golden.solution
+  scope: All three parts. (a) is stated on Mathlib's circle ℝ/ℤ, whose norm is shown to be the distance to the nearest
+    integer, and uses Archē's certified Dirichlet theorem. (b) contains g²+g=1, the identity (p-ng)(p-ng')=p²+pn-n²
+    and ‖ng‖>1/(3n), with the estimate of the text. (c) says for every f with n f(n) → 0 that the rotation of [0,1]
+    by g preserves length and that no x in [0,1], including x=1, has a C with |T^n(x)-x| ≤ C f(n) for infinitely
+    many n; so part (b) of the rate theorem with f(n) in place of 1/n is false for d=1. The interval [0,1] is taken
+    as a part of ℝ, not of the one-dimensional Euclidean space.

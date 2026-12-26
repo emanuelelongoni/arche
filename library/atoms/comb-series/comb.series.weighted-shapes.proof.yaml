@@ -1,0 +1,41 @@
+id: comb.series.weighted-shapes.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: How many namings has a shape?
+gist: The renamings act on the structures, and a shape with g symmetries has n! / g namings.
+body: |-
+  *The argument*
+
+  *Step 1.* The structures with the same shape as $a$ are $\frac{n!}g$ in number, if $a$ has $g$ symmetries. The group of the $n!$ permutations acts on $F[\{1,\ldots,n\}]$. A shape is an orbit, and the symmetries of $a$ form its stabiliser. Now use [[grp.actions.orbit-stabiliser-finite-count]]. In particular $g$ is the same for all structures in the orbit.
+
+  *Step 2.* The formula holds. Add the numbers of the first step over all shapes and divide by $n!$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.weighted-shapes
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The size of an orbit is the index of a stabiliser.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The structures with the same shape as $a$ are $\frac{n!}g$ in number, if $a$ has $g$ symmetries.
+  title: One shape
+- id: s2
+  output: The formula holds.
+  title: All shapes
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Shapes.lean
+  declaration: Arche.Lessons.Next.N7Series.Shapes.weighted_shapes
+  scope: 'For every species F, every n and every choice of one structure in each shape: the number of symmetries
+    depends only on the shape, and |F[n]|/n! is the sum of 1/symmetries. As in the prose a shape is an orbit of
+    the permutations and the symmetries are the stabiliser; the finite orbit–stabiliser formula is Mathlib''s. The
+    example is included: 16 trees on four vertices (Cayley''s formula from the library), 6 symmetries of the star,
+    2 of the path, and each tree is a star or a path.'

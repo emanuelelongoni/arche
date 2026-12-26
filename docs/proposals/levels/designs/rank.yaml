@@ -28,7 +28,7 @@ readings:
       examples: [lin.exchange.false-shift.witness]
     leads:
       dual/what-subspace-become-among-measurements: For functionals this says that an equation that follows from others is a combination of them.
-      kill/maps-out: In every group and ring a map factors through a quotient if it is trivial on what is divided out. What is special here is that it extends from the image to the whole target.
+      kill/maps-out: 'A ring map factors through $R/I$ exactly if it sends $I$ to zero. For linear maps with $\ker T\subseteq\ker S$ one gets more: $S=QT$ with a linear $Q$ defined on the whole target of $T$, not only on its image, because the image has a complement.'
       first-rings/what-one-sided-inverse-allow: The linear maps of a space to itself form a ring, and the shift is an element with an inverse on one side only.
     note: >-
       The two statements are partners under duality: turn all arrows round, exchange kernel and image, and turn the inclusion round. Say so. For the second statement add that $R$ may be changed by any linear map into $\ker T$. In both proofs a choice is made, of a complement in one and of originals in the other, and this is where the scalars must form a field. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back that composes with it to the identity, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
@@ -59,7 +59,7 @@ readings:
     leaves:
       lin.rank.count: The count for any size and any finite field. Its proof uses the equality of row and column rank, which comes later.
     leads:
-      pid-modules/which-matrices-equivalent-over-integers: Over the integers the ones on the diagonal become numbers that divide each other.
+      pid-modules/which-matrices-equivalent-over-integers: With invertible changes of rows and columns a matrix over a field becomes a diagonal of ones and zeros. Over the integers it becomes a diagonal $a_1,a_2,\ldots$ in which each number divides the next, and these are determined up to sign.
       invariant/what-eigenvalue-depend-on: With one basis for source and target the rank is only the beginning.
     note: >-
       This is a classification, and the page should say what that means: a list of all classes, and a way to find the class of a given map. Elimination allows a free basis only in the target, and then the whole reduced form remains. With both free the rank remains. The proof by operations continues where elimination stops and clears the rows with column operations. The statement for matrices is the statement for maps read in the standard bases, and the page says so. The proof by adapted bases that the comparison names is the proof shown for maps. Its remark on the integers can be left out. The numbers $1$, $9$, $6$ are found by hand: a matrix of rank $1$ is a nonzero column times a nonzero row, and there are $3\cdot3$ of them. Picture: the same map drawn twice, once with each basis vector sent to a combination and once with $r$ parallel arrows and the rest going to zero.
@@ -134,6 +134,6 @@ readings:
     shows:
       proofs: [lin.rank.minors.proof, lin.rank.extension-field.proof]
     leads:
-      seen-from-below/a-space-with-a-product: A larger field seen from a smaller one, with multiplication as a linear map.
+      seen-from-below/a-space-with-a-product: To split a solution into $a+\sqrt2\,b$ with rational $a,b$ is to use $1,\sqrt2$ as a basis of $\mathbb Q(\sqrt2)$ over $\mathbb Q$. There every element of such a larger field also gives a linear map, the multiplication by it.
     note: >-
       This reading comes after the inquiry on determinants. The proof shown for the larger field uses elimination, which never leaves the smaller field. The argument with determinants is a second proof in one line. The set of matrices of rank at most $r$ is given by equations, all determinants of size $r+1$. Say this in one line, because it makes rank a matter of geometry. The reader may be asked for which numbers $t$ the matrix with rows $(1,t)$ and $(t,1)$ has rank $1$. Picture: a matrix with one square part marked in it.

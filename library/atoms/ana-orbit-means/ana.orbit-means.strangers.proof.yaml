@@ -1,0 +1,40 @@
+id: ana.orbit-means.strangers.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: Ask the orbit
+gist: Choose a region to which the two measures give different sizes, and collect the starts that spend the first
+  share of time in it.
+body: |-
+  *The argument*
+
+  *Step 1.* The claim holds. Choose a measurable $A$ with $\mu(A)\ne\nu(A)$. Let $E$ be the set of the points $x$ for which the share of the $i<n$ with $T^i(x)\in A$ tends to $\mu(A)$ for $n\to\infty$. It is measurable. The shares for $x$ and for $T(x)$ differ by at most $\frac1n$, so $T^{-1}(E)=E$. By [[ana.ergodic.birkhoff]] for $\mu$ we have $\mu(E)=1$. By the same theorem for $\nu$ the share tends to $\nu(A)\ne\mu(A)$ for $\nu$-almost every $x$. So $\nu(E)=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.strangers
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: For almost every start the share of time in a region is its measure.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: The set of the starts with one share
+hypotheses:
+- hypothesis: $\mu\ne\nu$
+  used_in:
+  - s1
+- hypothesis: $T$ is ergodic for both measures
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Strangers.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Strangers.strangers
+  scope: 'The whole statement, with the set E of the prose: the points whose share of visits to A tends to μ(A).
+    It is measurable, equal to its preimage because the shares of x and T(x) differ by at most 1/n, and Birkhoff''s
+    theorem (certified in Lessons/Ergodic/Birkhoff) for both measures gives the weights 1 and 0.'

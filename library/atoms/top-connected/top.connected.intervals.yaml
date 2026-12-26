@@ -1,0 +1,28 @@
+id: top.connected.intervals
+kind: statement
+cluster: top-connected
+status: draft
+title: The subsets of the line that are in one piece
+gist: A nonempty set of real numbers is in one piece exactly if it contains with two numbers everything between
+  them.
+body: |-
+  A space is *connected*, or in one piece, if it is not empty and is not the union of two disjoint nonempty open subsets. A subset of a space is connected if it is a connected space with the subspace topology.
+
+  Let $E$ be a nonempty subset of $\mathbb R$. Then $E$ is connected if and only if it has the following property.
+
+  > If $a<c<b$ and $a,b\in E$, then $c\in E$.
+
+  In particular $\mathbb R$ and all nonempty intervals are connected, with or without their ends and bounded or not.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.in-one-piece
+  capability: read
+  reason: The statement decides which subsets of the line are connected.
+relations:
+- relation: illuminates
+  target: ana.cont.intermediate
+  reason: The image of an interval under a continuous function is of this kind, so it contains all values between
+    two of its values.

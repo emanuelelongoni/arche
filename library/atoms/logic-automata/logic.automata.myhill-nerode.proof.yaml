@@ -39,6 +39,13 @@ steps:
   after:
   - s1
   - s2
+techniques:
+- atom: tech.make-it-from-its-descriptions
+  citation: The states of the automaton are not given. A word describes the state it leads to, and two words mean
+    the same state if the same continuations complete them to words of $L$.
+  distance: 2
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Automata/MyhillNerode.lean
   declaration: Arche.Lessons.Automata.MyhillNerode.cert

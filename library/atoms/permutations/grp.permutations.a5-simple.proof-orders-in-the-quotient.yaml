@@ -61,6 +61,12 @@ annotations:
   packaging:
   - Direct, by cases on which of the primes $3$ and $5$ divide the index. The move is [[tech.catch-elements-of-coprime-order]],
     with the counts supplied by [[tech.count-elements-by-order]].
+techniques:
+- atom: tech.count-elements-by-order
+  citation: $A_5$ has 24, 20 and 15 elements of orders 5, 3 and 2. A normal subgroup whose index is not divisible
+    by one of these primes contains all elements of that order. This excludes most sizes.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.permutations.orders-in-a-quotient
   capability: apply
@@ -73,8 +79,15 @@ requires:
   reason: Relate the index and the subgroup order and restrict the possible orders dividing sixty.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Force the sole nonidentity element of a proposed normal subgroup of order two to be fixed by
-    all conjugation.
+  reason: Force the sole nonidentity element of a proposed normal subgroup of order two to be fixed by all conjugation.
 - atom: grp.permutations.sign-of-a-cycle
   capability: apply
   reason: Use the even 3-cycle that moves the image of the specified point to contradict that fixedness.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A5Simple.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A5Simple.byOrders
+  scope: 'Same statement as byClassSizes. The Lean proof follows the atom: an element of prime order p lies in N
+    when p does not divide the index; the counts 24, 20, 15 come from the certified census; the three cases on divisibility
+    of the index by 5 and 3 are those of the atom, with order 4 excluded by the 15 elements of order 2 and order
+    2 excluded because no z other than e is central, by the 3-cycle (b u v) with b = z(a). Mathlib supplies Lagrange
+    and orders in the quotient; the arithmetic is done by omega.'

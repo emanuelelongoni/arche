@@ -1,0 +1,64 @@
+id: x.comb.chains.dials.solution
+kind: solution
+cluster: comb-chains
+status: draft
+title: One factor for each prime divisor
+gist: The chance is the product of 1 - 1/p^k over the primes that divide n, which is 18/25 for the dial, and for
+  S3 it is one half.
+body: |-
+  *The answer*
+
+  (a) $\prod_{p\mid n}\bigl(1-\frac1{p^k}\bigr)$, where $p$ runs through the prime divisors of $n$. (b) $\frac{18}{25}$. (c) $\frac12$.
+
+  *The argument*
+
+  *Step 1.* The number of lists of $k$ elements that generate $\mathbb Z/n$ is $n^k\prod_{p\mid n}\bigl(1-\frac1{p^k}\bigr)$. For each divisor $d$ of $n$ there is exactly one subgroup with $d$ elements, and one of them lies in another exactly if its order divides the other order. So by part (c) of [[nt.functions.divisor-lattice]] the weight of the subgroup with $d$ elements is $\mu\bigl(\frac nd\bigr)$. With $e=\frac nd$ part (a) of [[comb.chains.generating-tuples]] gives $\sum_{e\mid n}\mu(e)\frac{n^k}{e^k}$. Only products $e$ of different primes count, and the sum is the product multiplied out.
+
+  *Step 2.* For the dial the chance is $\bigl(1-\frac14\bigr)\bigl(1-\frac1{25}\bigr)=\frac34\cdot\frac{24}{25}=\frac{18}{25}$. Here $n=10$ and $k=2$. In a finite group every element of the generated subgroup is a sum of copies of the generators, since $-x$ is a positive multiple of $x$.
+
+  *Step 3.* There are $18$ pairs that generate $S_3$, half of the $36$. The proper subgroups of $S_3$ are three of order $2$, one of order $3$ and $\{e\}$. The first four are maximal and have the weight $-1$. So $\{e\}$ has the weight $-(1-4)=3$, and the number is $36-3\cdot4-9+3=18$. $\blacksquare$
+
+  *Remarks*
+
+  If $n$ is divisible by all primes up to a large bound, the chance in (a) for $k=2$ is close to $\prod_p\bigl(1-\frac1{p^2}\bigr)=\frac6{\pi^2}$, where the product runs over all primes. This value is quoted from analysis.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.chains.dials
+requires:
+- atom: comb.chains.generating-tuples
+  capability: apply
+  reason: Lists are sorted by the subgroup that they generate.
+- atom: nt.functions.divisor-lattice
+  capability: apply
+  reason: The Möbius function of the divisors of a number is the classical one.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A cyclic group has exactly one subgroup for each divisor of its order.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number of lists of $k$ elements that generate $\mathbb Z/n$ is $n^k\prod_{p\mid n}\bigl(1-\frac1{p^k}\bigr)$.
+  title: Cyclic groups
+- id: s2
+  output: For the dial the chance is $\bigl(1-\frac14\bigr)\bigl(1-\frac1{25}\bigr)=\frac34\cdot\frac{24}{25}=\frac{18}{25}$.
+  title: The dial
+  after:
+  - s1
+- id: s3
+  output: There are $18$ pairs that generate $S_3$, half of the $36$.
+  title: The group S3
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Generate.lean
+  declaration: Arche.Lessons.Next.N7Chains.Generate.dials
+  scope: Part (a) with the weights from the certified theorem on divisors and the product multiplied out over sets
+    of primes; part (b) for sums of copies with natural multiples, obtained from (a); part (c) from the weights
+    of the six subgroups of S_3, whose list is checked by the kernel. The remark on the limit 6/pi^2, which the
+    prose quotes from analysis, is not formalised.

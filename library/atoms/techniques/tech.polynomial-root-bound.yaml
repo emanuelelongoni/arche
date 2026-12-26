@@ -2,17 +2,96 @@ id: tech.polynomial-root-bound
 kind: technique
 cluster: techniques
 status: draft
-body: In a field, or modulo a prime, a polynomial of degree d has at most d roots; so a set of elements
-  that all satisfy x^d = 1 has at most d elements, and a finite group of such elements is squeezed between
-  that bound and the order of one of its elements.
+title: Count the roots against the degree
+gist: Find one polynomial that many things satisfy. In a field a polynomial other than zero has at most as many roots
+  as its degree.
+body: |-
+  *What one sees*
+
+  There are many things of a kind, and one wants to show that there are only a few, or that they are all there can be. The things are numbers, or can be described by one number each, and all of them satisfy the same equation, such as $x^{12}=1$. Or there are two formulas that agree at many places, and one wants to know that they agree everywhere.
+
+  *The move*
+
+  (a) Find one polynomial in one unknown of which all the things are roots. The coefficients and the roots must lie in a field, or in [[ring.forced.domain|an integral domain]], where a product is $0$ only if a factor is $0$.
+
+  (b) Make sure that the polynomial is not the zero polynomial, and find a bound $d$ for its degree.
+
+  (c) Then [[ring.free.roots|it has at most $d$ roots]].
+
+  (d) Read this in one of two ways. Either there are at most $d$ things. Or one already has more than $d$ roots, so the polynomial is the zero polynomial after all, and each of its coefficients is $0$.
+
+  The hard step is (a). To count, look for an equation of small degree that holds for all things at once. To show that two formulas agree, take their difference. If the things are points or vectors, describe them by one number, for example along a curve.
+
+  *The same move in different places*
+
+  | | The roots | The polynomial | What the degree says |
+  |---|---|---|---|
+  | [[grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent|A finite group inside a field]] | all elements of the group $G$ | $X^E-1$, with $x^E=1$ for all $x$ in $G$ | $\lvert G\rvert\le E$, and the powers of one element of order $E$ fill $G$ |
+  | [[comb.algebraic.reed-solomon.proof|A code that survives errors]] | the places where two words agree | a difference of degree less than $k$ | two words agree in at most $k-1$ places |
+  | [[lin.dimension.union.proof-by-a-polynomial|A vector outside $k$ subspaces]] | times $t$ at which a curve is in the subspace $V_i$ | a linear function along the curve, degree at most $k-1$ | each $V_i$ blocks at most $k-1$ times |
+  | [[comb.count.vandermonde.proof-by-counting|From whole numbers to all numbers]] | all whole numbers $x\ge0$, in a field that contains $\mathbb Q$ | the difference of the two sides, for a fixed whole $y$ | infinitely many roots, so the sides agree for every $x$ |
+  | [[ring.circle.degree.proof|Waves determine their coefficients]] | all points $e^{it}$ of the circle | $\sum c_kX^{k+n}$, if $\sum c_ke^{ikt}=0$ for all $t$ | infinitely many roots, so every $c_k$ is $0$ |
+  | [[geo.conics.poncelet-circles.proof|Polygons that close between two circles]] | points with a given ratio of lengths to a fixed point | degree at most $4$, in $z=\cos u+i\sin u$ | at most four points, so no endless row of new ones |
+
+  The bound is the same everywhere, but it answers different questions. In the first three rows and the last one there cannot be many roots. In the two others there are too many, and the polynomial disappears.
+
+  *Where it fails*
+
+  *A product may be $0$ although no factor is.* Then (c) is false. In the ring of the remainders modulo $4$ the polynomial $2X^2+2X$ has degree $2$ and four roots: its values at $0,1,2,3$ are $0,4,12,24$. See [[ring.free.false-finite.witness]].
+
+  *The numbers may not commute.* Among the quaternions the equation $q^2-2q+5=0$ has infinitely many solutions, for example $1+2i$, $1+2j$ and $1+2k$. If one puts $q$ into $(X-r)(X-s)$ after multiplying out, the result need not be $(q-r)(q-s)$. See [[x.geo.quaternions.roots.solution]].
+
+  *There may be two unknowns.* The polynomial $X-Y$ has infinitely many zeros in the real plane, all points $(t,t)$, and it is not the zero polynomial. In (a) one must first come down to one unknown. See [[ring.poly.false-infinite.witness]].
+
+  *Not the same*
+
+  Does each thing satisfy a condition of its own? Then turn each into a vector, see [[tech.too-many-for-the-dimension]]. Are there finitely many places that one can list? Then see [[tech.more-things-than-places]]. Is the function perhaps not a polynomial? The sine has infinitely many zeros and is not the zero function. For such functions one needs zeros that come as near as one likes to another point of the region, see [[ana.complex.identity]]. If the bound is used for every order in a finite group, it becomes part of [[tech.count-elements-by-order]].
+
+  *Try it*
+
+  - [[nt.reciprocity.euler-criterion]]: modulo an odd prime $p$, the power $a^{(p-1)/2}$ tells whether $a$ is a square. For which $a\ne0$ is it clear that this power is $1$, and is there room for others?
+  - [[logic.lower-bounds.equality]]: two long words are compared by sending a few bits. In part (b), how can a word become something with a value at a random place?
+  - [[ring.free.values]]: if every function from a commutative ring to itself is given by a polynomial, the ring is finite. Which function has too many zeros?
 source:
   path: lessons/groups/foundations/proposals.yaml
+references:
+- ana.complex.identity
+- comb.algebraic.reed-solomon.proof
+- comb.count.vandermonde.proof-by-counting
+- geo.conics.poncelet-circles.proof
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+- lin.dimension.union.proof-by-a-polynomial
+- logic.lower-bounds.equality
+- nt.reciprocity.euler-criterion
+- ring.circle.degree.proof
+- ring.forced.domain
+- ring.free.false-finite.witness
+- ring.free.roots
+- ring.free.values
+- ring.poly.false-infinite.witness
+- tech.count-elements-by-order
+- tech.more-things-than-places
+- tech.too-many-for-the-dimension
+- x.geo.quaternions.roots.solution
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.polynomial-root-bound
-  name: Bound a group by the degree of an equation
-  move: In a field, or modulo a prime, a polynomial of degree d has at most d roots; so a set of elements
-    that all satisfy x^d = 1 has at most d elements, and a finite group of such elements is squeezed between
-    that bound and the order of one of its elements.
+  name: Count the roots against the degree
+  move: Find one polynomial that many things satisfy. In a field a polynomial other than zero has at most as many roots
+    as its degree.
   instances:
   - grp.foundations.primitive-root-mod-p.proof-root-bound-then-count
   - grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order
@@ -21,18 +100,19 @@ details:
   - x.grp.foundations.cyclic-by-counting.14
   - x.grp.sylow.order-pq.17
   near:
+  - tech.too-many-for-the-dimension
   - tech.count-elements-by-order
+  - tech.more-things-than-places
   - tech.compare-sizes-to-force-equality
-  note: The blueprint of grp.foundations names this technique for lesson cyclic-by-counting; it is not
-    in the registry. A solution in lessons/groups/sylow/06-order-pq.md makes the move and records that
-    the registry does not have it. It fails without commutativity (the quaternions) and with zero divisors
-    (the residues mod 8); see x.grp.foundations.cyclic-by-counting.06 and .15.
+  note: The blueprint of grp.foundations names this technique for lesson cyclic-by-counting; it is not in the registry.
+    A solution in lessons/groups/sylow/06-order-pq.md makes the move and records that the registry does not have it.
+    It fails without commutativity (the quaternions) and with zero divisors (the residues mod 8); see x.grp.foundations.cyclic-by-counting.06
+    and .15.
+  cue: Many things satisfy one polynomial equation, or can be made to.
 requires:
-- atom: grp.foundations.order-of-element
+- atom: ring.free.roots
   capability: read
-  reason: Explains why counting solutions of the power equation can bound the size of a finite group of elements
-    satisfying it.
-references: []
+  reason: States that a polynomial other than zero over a domain has at most as many roots as its degree.
 relations:
 - relation: illuminates
   target: ring.poly.too-many
@@ -59,5 +139,14 @@ relations:
   target: tech.compare-sizes-to-force-equality
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
+  target: tech.too-many-for-the-dimension
+  reason: There each thing becomes a vector of its own and the dimension is the bound. Here all things are roots of the
+    same polynomial and its degree is the bound.
+- relation: confusable-with
   target: tech.count-elements-by-order
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: There one sorts the elements of a finite group by their order and adds. The bound for the roots often tells
+    how many elements there can be of each order.
+- relation: confusable-with
+  target: tech.more-things-than-places
+  reason: There the places are listed and counted. Here one never lists the roots, and the degree alone tells how many
+    there can be.

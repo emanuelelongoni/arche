@@ -35,6 +35,13 @@ steps:
   title: The number of all such paths
   after:
   - s1
+techniques:
+- atom: tech.telescope
+  citation: By reflection the number of positive paths to $b$ is $N(b-1)-N(b+1)$, where $N$ counts all paths of
+    $2n-1$ steps. Added over $b=2,4,\ldots,2n$, these differences leave only $N(1)$.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/FiniteChance/NoReturn.lean
   declaration: Arche.Lessons.FiniteChance.NoReturn.probabilities

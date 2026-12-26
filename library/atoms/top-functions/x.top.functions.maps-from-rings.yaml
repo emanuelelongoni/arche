@@ -1,0 +1,30 @@
+id: x.top.functions.maps-from-rings
+kind: problem
+cluster: top-functions
+status: draft
+title: Every homomorphism of rings of functions comes from a map
+gist: Between compact spaces maps in one direction are the same as homomorphisms in the other.
+body: |-
+  Let $X$ and $Y$ be compact Hausdorff spaces. Homomorphisms of rings send $1$ to $1$.
+
+  (a) Let $\varphi:C(Y)\to\mathbb R$ be a homomorphism of rings. Show that $\varphi(c)=c$ for every constant function $c$. Every nonnegative constant is a square.
+
+  (b) Show that there is exactly one point $y\in Y$ with $\varphi(f)=f(y)$ for all $f\in C(Y)$.
+
+  (c) Let $\Phi:C(Y)\to C(X)$ be a homomorphism of rings. Show that there is exactly one continuous map $h:X\to Y$ with $\Phi(f)=f\circ h$ for all $f\in C(Y)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.ring-knows-space
+  capability: read
+  reason: Points are found as maximal ideals.
+exercises:
+- atom: top.functions.ring-knows-space
+  capability: apply
+- atom: top.functions.compact-coordinates
+  capability: apply
+cue: hinted
+difficulty:
+- idea

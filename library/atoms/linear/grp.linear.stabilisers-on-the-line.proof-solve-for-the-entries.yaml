@@ -20,14 +20,11 @@ source:
   last: 254
 cited_uses:
 - atom: grp.actions.stabilisers-conjugate
-  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.linear.pgl2-sharply-three-transitive
-  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.linear.triangular-and-diagonal-groups
-  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
-    [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.stabilisers-conjugate]].'
 proves: grp.linear.stabilisers-on-the-line
 scope_review: reconciled
 references:
@@ -50,3 +47,13 @@ requires:
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Conjugate the calculated stabiliser subgroups to those of arbitrary points and pairs.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Stabilisers.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Stabilisers.solveForTheEntries
+  scope: 'All four statements for any field F. 1: the stabiliser of ∞ is the set of maps z ↦ az + b with a ≠ 0,
+    and the image of the invertible upper triangular matrices; different pairs give different elements; the composition
+    rule; order q(q-1) if F is finite. 2: the stabiliser of ∞ and 0 is the set of maps z ↦ az, the image of the
+    invertible diagonal matrices, and a ↦ (z ↦ az) is an isomorphism from F*. 3: the elements fixing three distinct
+    points form the trivial group. 4: every point stabiliser is a conjugate of the one of ∞, and the elements fixing
+    two distinct points form a conjugate of the group in 2. The proof solves for the matrix entries as the atom
+    does and moves points by the sharp three-transitivity proved in Line.lean.'

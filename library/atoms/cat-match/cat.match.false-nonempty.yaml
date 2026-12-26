@@ -1,0 +1,18 @@
+id: cat.match.false-nonempty
+kind: refuted-claim
+cluster: cat-match
+status: draft
+title: Does a system that fits everywhere have a solution?
+gist: It is claimed that a limit of sets that are not empty is not empty.
+body: |-
+  Let $D$ be a small diagram of sets, and let every set in it be nonempty. Then its limit is nonempty.
+
+  *Why it is tempting.* Each single condition says that one entry is the image of another, and this can always be satisfied. A limit of groups always contains the family of the neutral elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.complete.standard
+  capability: read
+  reason: A limit of sets is the set of matching families.

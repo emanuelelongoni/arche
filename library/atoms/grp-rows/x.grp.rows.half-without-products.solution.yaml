@@ -1,0 +1,50 @@
+id: x.grp.rows.half-without-products.solution
+kind: solution
+cluster: grp-rows
+status: draft
+title: Compare a set with a shifted copy
+gist: For c in the set the products c times the inverse of b avoid the set, which gives the bound, and equality
+  forces a subgroup of index two.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $A$ be product-free. If $A$ is empty, there is nothing to show. Let $c\in A$ and $cA^{-1}=\{cb^{-1}:b\in A\}$. This set has $|A|$ elements. If $a=cb^{-1}$ lies in $A$, then $ab=c$ with $a,b,c\in A$. So $A$ and $cA^{-1}$ have no common element, and $2|A|\le|G|$.
+
+  *Step 2.* Let $H=G\setminus A$ and $|A|=|H|=\frac{|G|}2$. If $H$ is a subgroup, it has index $2$. Then $A=Hg$ for every $g\in A$ by [[grp.cosets.index-two-normal]]. So for $a,b\in A$ we have $b=ha^{-1}$ with $h\in H$, since $a^{-1}\in A$, and $ba=h\in H$. So a product of two elements of $A$ lies in $H$, and $A$ is product-free.
+
+  Conversely, let $A$ be product-free. By Step 1 $cA^{-1}=H$ for every $c\in A$. Let $c,c'\in A$. Then $c'c^{-1}H=c'A^{-1}=H$. Let $K=\{k\in G:kH=H\}$, a subgroup. It contains $c'c^{-1}$ for all $c,c'\in A$. So $A\subseteq Kc$ for a fixed $c\in A$, and $|K|\ge|A|=\frac{|G|}2$. If $K=G$, then $H$ is empty or $G$, which is false. So $|K|=\frac{|G|}2$ and $A=Kc$. Since $e\cdot e=e$, the element $e$ does not lie in $A$. So $Kc\ne K$, and $H=G\setminus Kc=K$ is a subgroup.
+
+  *Step 3.* So the question is for a subgroup of index $2$. In $S_n$ with $n\ge3$ there is $A_n$, so the odd permutations are such a set for every $n$. In $A_n$ there is none, by [[grp.permutations.an-has-no-subgroup-of-index-two]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.rows.half-without-products
+requires:
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: It decides the case of the alternating groups.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The two cosets of a subgroup of index two on either side.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $A$ be product-free.
+  title: The bound
+- id: s2
+  output: Let $H=G\setminus A$ and $|A|=|H|=\frac{|G|}2$.
+  title: Equality
+- id: s3
+  output: So the question is for a subgroup of index $2$.
+  title: Permutations
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/HalfWithoutProducts.lean
+  declaration: Arche.Lessons.Next.N11Rows.HalfWithoutProducts.half_without_products
+  scope: 'Parts (a), (b) and (c) for every finite group: a product-free set has at most |G|/2 elements; a set with
+    exactly |G|/2 elements is product-free if and only if its complement is a subgroup; for every n ≥ 3 the odd
+    permutations are such a set in S_n, and A_n has none. The proof follows Steps 1 to 3 with the set cA^{-1} and
+    the subgroup K = {k : kH = H}. In the first half of (b) the names a and b are exchanged. The cited fact that
+    A_n has no subgroup of index 2 is proved in the file with the 3-cycles as squares.'

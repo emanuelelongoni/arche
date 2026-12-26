@@ -1,0 +1,32 @@
+id: mod.lost.flat-equations
+kind: statement
+cluster: mod-lost
+status: draft
+title: Flat means that no solution is an accident
+gist: A module is flat exactly if every solution in it of finitely many linear equations with the right side 0 is
+  a combination of solutions in the ring.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $M$ an $R$-module. The following are equivalent.
+
+  (a) $M$ is flat.
+
+  (b) Let $m,n\ge1$, let $A$ be an $m\times n$ matrix over $R$ and $y\in M^n$ with $Ay=0$. Then there are $q\ge0$, columns $s_1,\dots,s_q\in R^n$ with $As_l=0$ and elements $z_1,\dots,z_q\in M$ with
+  $$y=s_1z_1+\dots+s_qz_q .$$
+
+  (c) The condition of (b) holds for $m=1$, that is, for single equations $a_1y_1+\dots+a_ny_n=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.flat
+  capability: read
+  reason: Flat modules.
+relations:
+- relation: equivalent-to
+  target: mod.homological.flat
+  reason: Both decide by a single equation. There it stands for a finitely generated ideal, and Tor is used.
+- relation: contrasts-with
+  target: mod.lost.systems
+  reason: There the right sides lie in the module and one asks for a solution. Here the right sides are 0 and one
+    asks where the solutions come from.

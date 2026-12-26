@@ -1,0 +1,34 @@
+id: x.prob.averages.few-coins
+kind: problem
+cluster: prob-averages
+status: draft
+title: Many answers from few coins
+gist: From k tosses one gets many fair answers that are independent in pairs. How does their average behave?
+body: |-
+  A fair coin is tossed $k\ge2$ times, independently. Let $n=2^k-1$. For each nonempty set $I\subseteq\{1,\ldots,k\}$ let $X_I$ be $1$ if the number of heads among the tosses in $I$ is odd, and $0$ if it is even. Let $M$ be the average of these $n$ variables.
+
+  (a) Which values does $M$ take, and with which chances?
+
+  (b) Calculate $E(M)$ and $\operatorname{Var}(M)$ from (a), and compare with $n$ independent tosses.
+
+  (c) What does Chebyshev's inequality say about the chance of $|M-\frac12|\ge\frac12$? What is this chance? What would it be for $n$ independent tosses?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.room
+  capability: read
+  reason: The parities of the numbers of heads are independent in pairs.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Chebyshev's inequality for an average needs only the variance.
+exercises:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+- atom: prob.independence.room
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

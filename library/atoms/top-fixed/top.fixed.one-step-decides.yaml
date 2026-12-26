@@ -1,0 +1,30 @@
+id: top.fixed.one-step-decides
+kind: statement
+cluster: top-fixed
+status: draft
+title: All slow and fast ways down are one
+gist: Take two continuous, strictly increasing maps of closed intervals from zero into themselves that fix zero
+  and move every other point closer to it. They are the same up to a continuous change of names, whatever their
+  derivatives are.
+body: |-
+  Let $a,b>0$, and let $f:[0,a]\to[0,a]$ and $g:[0,b]\to[0,b]$ be continuous and strictly increasing with $f(0)=0$, $g(0)=0$, and $f(x)<x$ for $0<x\le a$, $g(x)<x$ for $0<x\le b$.
+
+  Let $h_0$ be an increasing bijection from $[f(a),a]$ to $[g(b),b]$. There is exactly one increasing bijection $h:[0,a]\to[0,b]$ that agrees with $h_0$ on $[f(a),a]$ and satisfies
+  $$h(f(x))=g(h(x))\qquad\text{for all }x\in[0,a].$$
+  Both $h$ and its inverse are continuous. In particular $f$ and $g$ are topologically conjugate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know what it means that two systems are conjugate.
+relations:
+- relation: contrasts-with
+  target: top.fixed.derivative-kept
+  reason: With a change of names whose derivative at the fixed point is not zero the derivative can be seen.
+- relation: illuminates
+  target: top.hyperbolic-dynamics.hartman
+  reason: There too a map gets a continuous change of names, near a hyperbolic fixed point. Here it is built by
+    hand from one step.

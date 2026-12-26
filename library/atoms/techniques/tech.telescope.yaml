@@ -1,0 +1,115 @@
+id: tech.telescope
+kind: technique
+cluster: techniques
+status: draft
+title: Write each term as a step
+gist: Find quantities such that each term is the change from one to the next. In the sum everything between the first
+  and the last cancels.
+body: |-
+  *What one sees*
+
+  There is a long sum, such as $\frac12+\frac16+\frac1{12}+\frac1{20}$. The terms show little, but the partial sums $\frac12,\frac23,\frac34,\frac45$ are strangely simple. It can happen with a product too: $\frac32\cdot\frac43\cdot\frac54\cdot\frac65$ is $3$. Something must have cancelled on the way.
+
+  *The move*
+
+  (a) Look for quantities $b_0,b_1,\ldots,b_n$ such that the $k$-th term is $b_k-b_{k-1}$.
+
+  (b) Add. Each quantity between the first and the last occurs once with plus and once with minus. What remains is $b_n-b_0$.
+
+  (c) For a product, look for quotients $\frac{b_k}{b_{k-1}}$. No $b_k$ may be $0$. If the order of the factors matters, write the $k$-th factor as $b_{k-1}^{-1}b_k$ and keep the order.
+
+  (d) If the way is closed, so that $b_n=b_0$, nothing remains. The sum is $0$, and the product is $1$.
+
+  (e) If the sum has no end, look at the far end. The numbers $b_n$ need a limit, see [[ana.series.telescoping]].
+
+  Step (a) is the hard one. There are two ways to look. Compute the first partial sums and guess them, because partial sums always have this property. Or ask: which quantity changes by this term? If a term is only smaller than such a step, the same addition still gives a bound.
+
+  *The same move in different places*
+
+  | | What is added or multiplied | Which step it is | What is left |
+  |---|---|---|---|
+  | [[ana.series.telescoping.proof|A sum of fractions]] | the numbers $\frac1{n(n+1)}$ | from $\frac1n$ down to $\frac1{n+1}$ | $1-\frac1{N+1}$ after $N$ terms |
+  | [[mod.sequences.graph.proof|A walk in a network]] | for each step, arrival minus departure | from one vertex to the next | last vertex minus first, and $0$ for a closed walk |
+  | [[comb.choices.shapley.proof|Players who arrive one by one]] | what each arrival adds to the gain | from the gain without the player to the gain with the player | the gain of all together |
+  | [[geo.plane.ceva.proof-by-areas|Three lines through one point]] | for each side of a triangle, the ratio in which it is cut | a quotient of two of three areas $u,v,w$ | $\frac wv\cdot\frac uw\cdot\frac vu=1$ |
+  | [[ana.measure.mean-ergodic.proof|Averages along a motion]] | $x,Ux,\ldots,U^{n-1}x$, where $x=y-Uy$ | from $U^ky$ to $U^{k+1}y$, with a minus sign | $y-U^ny$, never longer than $2\lVert y\rVert$ |
+  | [[grp.nilpotent.hall-witt.proof-three-words-that-telescope|Three commutators in a group]] | three long words in $x,y,z$ | $u^{-1}v$, then $v^{-1}w$, then $w^{-1}u$ | the neutral element |
+
+  The things that cancel can be numbers, points, areas, vectors or words. In the triangle and in the last row the way is closed, and therefore nothing is left. The areas and the words $u,v,w$ do not occur in the question. To find them is the main step.
+
+  *Where it fails*
+
+  *The far end may run away.* The terms $\sqrt{n+1}-\sqrt n$ tend to $0$. But the sum of the first $N$ of them, from $n=1$ on, is $\sqrt{N+1}-1$, and this has no bound.
+
+  *The order may matter.* In the group $S_3$ let $u$ be the neutral element, $v=(1\,2)$ and $w=(2\,3)$. Then $u^{-1}v\cdot v^{-1}w\cdot w^{-1}u$ is the neutral element. If the last two factors are exchanged, one gets $v\cdot w\cdot v\cdot w$, which is a cycle of length three.
+
+  *In an infinite table, everything may cancel in each row and still not in the whole.* Let the $j$-th row have $1$ at the place $j$, $-1$ at the place $j+1$, and $0$ elsewhere. Every row has the sum $0$. But the first column has the sum $1$, and every other column has the sum $0$. So the total by rows is $0$, and the total by columns is $1$. See [[ana.exchange.false-double-sum.witness]].
+
+  *Not the same*
+
+  If the partner of a term can stand far away, look for a rule that matches the terms: [[tech.pair-off-with-an-involution]]. If the steps are lengths, which do not cancel, one gets only an inequality: [[tech.go-through-a-third-point]]. If the rule for the next quantity uses many earlier ones, see [[tech.keep-a-sequence-in-one-function]].
+
+  *Try it*
+
+  - [[ana.series.no-slowest]], part (b): the term is not itself a step between simple quantities. Which step is a little larger than it?
+  - [[geo.infinity.desargues]]: each of the three points belongs to two corners of a triangle. What happens if one goes round the triangle once?
+  - [[nt.primes.fermat-coprime]], part (a): of which two numbers of one kind is $2^{2^n}+1$ the quotient?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.exchange.false-double-sum.witness
+- ana.measure.mean-ergodic.proof
+- ana.series.no-slowest
+- ana.series.telescoping
+- ana.series.telescoping.proof
+- comb.choices.shapley.proof
+- geo.infinity.desargues
+- geo.plane.ceva.proof-by-areas
+- grp.nilpotent.hall-witt.proof-three-words-that-telescope
+- mod.sequences.graph.proof
+- nt.primes.fermat-coprime
+- tech.go-through-a-third-point
+- tech.keep-a-sequence-in-one-function
+- tech.pair-off-with-an-involution
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.telescope
+  name: Write each term as a step
+  cue: There is a long sum or product, and each term could be the change from one thing to the next.
+  move: Find quantities such that each term is the change from one to the next. In the sum everything between the first
+    and the last cancels.
+  near:
+  - tech.pair-off-with-an-involution
+  - tech.go-through-a-third-point
+  - tech.look-at-the-difference
+  - tech.keep-a-sequence-in-one-function
+relations:
+- relation: confusable-with
+  target: tech.pair-off-with-an-involution
+  reason: There a term can cancel against a partner anywhere in the sum, and one needs a rule that finds the partner.
+    Here each term is cut in two, and one half cancels against the neighbour.
+- relation: confusable-with
+  target: tech.go-through-a-third-point
+  reason: There lengths are added along a way, and the sum is only an upper bound. Here the steps have a direction, and
+    the sum is exact.
+- relation: confusable-with
+  target: tech.look-at-the-difference
+  reason: There two solutions of one problem are subtracted once. Here many differences stand in a row.
+- relation: confusable-with
+  target: tech.keep-a-sequence-in-one-function
+  reason: There a rule that uses many earlier terms becomes an equation for a series. Here the rule only gives the step
+    from one term to the next.

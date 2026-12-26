@@ -1,0 +1,241 @@
+title: What are the symmetries of a group itself?
+question: What are the symmetries of a group itself?
+answer: >-
+  They are the ways of renaming its elements that respect all products. A group makes some of them by itself, by conjugation, and these are a copy of the group divided by its centre. All others are conjugations too, but by something outside the group. What can be described without pointing at an element is kept by every symmetry, and subgroups that every symmetry keeps carry normality down two steps. A finite group whose elements cannot be told apart, except the identity, is $C_p^n$. And for a group like $A_5$ the symmetries of the symmetries are nothing new.
+belongs: >-
+  A reading belongs if it asks which renamings of the elements respect the products of one group, where they come from, or what they leave in place. The symmetries of a product of two groups, those of the symmetric groups with the exception for six points, those of the groups of prime power order, and the largest group in which a given group is normal have readings of their own.
+readings:
+  - id: what-conjugations-contribute
+    question: Which symmetries does a group make by itself?
+    role: spine
+    answer: >-
+      Each element $g$ gives the renaming $x\mapsto gxg^{-1}$, and two elements give the same one exactly if they differ by an element of the centre. So the conjugations are a copy of $G/Z(G)$, and they never form a cyclic group except the trivial one. So a group with exactly three symmetries would be commutative. But then inversion is a symmetry of order two, or, if it does nothing, a shear is one, and three is not possible.
+    opening: >-
+      Count in how many ways the elements of a group can be renamed so that the table of products stays correct. Such a renaming is called a symmetry of the group, and the one that changes nothing counts. The group with two elements has one, $C_3$ has two, $C_5$ has four, and $S_3$ has six. Now look for a group with exactly three. You will not find one among the small groups. Is there one among the large ones, or among the infinite ones? To find out, ask first which symmetries a group brings with it, whatever group it is.
+    able:
+      - calculate the group of conjugations from the centre, and say which elements give the same conjugation
+      - decide for a given commutative group whether it has a symmetry other than the identity, which then is no conjugation
+      - prove that certain groups are not the group of symmetries of any group
+    needs:
+      homs/dividing-out-the-kernel: A homomorphism makes a copy of the group divided by its kernel.
+      quotient-group/centralisers-and-normalisers: The centre of a group.
+      cyclic/every-divisor: Subgroups of a cyclic group are cyclic.
+      fibres/equal-cosets: The order of an element divides the number of elements of a finite group.
+      basis/why-there-always-basis: Every vector space has a basis, also an infinite one. Used for groups in which every element is its own inverse.
+    atoms: [grp.homs.conjugation-automorphism, grp.homs.inner-automorphisms, grp.homs.inn-not-cyclic, grp.homs.inversion-automorphism, grp.self.no-three]
+    shows:
+      terms: [grp.homs.automorphism-group]
+      proofs: [grp.homs.conjugation-automorphism.proof-compute, grp.homs.inner-automorphisms.proof-first-isomorphism, grp.homs.inn-not-cyclic.proof-inside-inn, grp.homs.inversion-automorphism.proof-cancel, grp.self.no-three.proof]
+      compares: [grp.homs.pair-s3-and-v4]
+      refutes: [grp.homs.false-every-automorphism-inner]
+    leaves:
+      grp.homs.central-quotient-is-inner-automorphisms: The third part of the theorem on conjugations, stated alone.
+      grp.homs.automorphism-group-closed-under-group-operations: The symmetries form a group. A line, since composites and inverses of isomorphisms are known.
+      grp.pgroups.elementary-abelian: A commutative group with $px=0$ for all its elements is a vector space. Here only for $p=2$, in two lines.
+      grp.nilpotent.central-automorphisms: Symmetries that change each element only by a central one. They belong with the nilpotent groups.
+      grp.nilpotent.central-automorphism-properties: The same symmetries once more.
+      grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order: What conjugation does to a cyclic normal subgroup. It belongs where groups of small order are listed.
+      grp.order.conjugates-by-finite-order-elements: A theorem on a conjugate of a subgroup that is contained in the subgroup. Not needed here.
+    leads:
+      aut/what-automorphisms-smallest-groups: One knows now that the number is never an odd prime. The next question is how to find all symmetries of a given group.
+      aut/where-other-symmetries-come-from: In $V_4$ no symmetry except the identity is a conjugation. Where do the others come from?
+      symmetric-extension/what-may-roots-do: There one asks which permutations of the roots of a polynomial respect all relations between them. The question is alike, and no theorem of this page is used.
+    note: >-
+      The page has one question and looks three times for a symmetry that the group gives for nothing. The first is conjugation. If the symmetries form a cyclic group, then so do the conjugations, and the group is commutative. The second is inversion, which has order two unless it is the identity. The third, if $x+x=0$ for all $x$, is the shear $x\mapsto x+\varphi(x)u$ with $\varphi(u)=0$. Let the reader try the group with four elements first. The wrong turn is that conjugations are all there is. Then a commutative group would have only the identity as a symmetry. But in $V_4$ every permutation of the three elements $a,b,c$ is a symmetry. The comparison of $S_3$ and $V_4$, six symmetries each and for opposite reasons, answers this. The six renamings of $V_4$ open a finished page on symmetries of products, dev.grp.products.aut-of-product-factorwise.more-than-pairs, so here they are recalled in a line. The picture shows the table of $S_3$ before and after a conjugation is applied to all names in it, also to the entries. After the rows and columns are put back in order it is the same table. Beside it stands the table of $V_4$, where conjugation does nothing. For infinite groups a margin note says that the basis needs the axiom of choice. Two problems of the library, x.grp.homs.automorphisms.08 and x.grp.homs.automorphisms.09, contain parts of the proof and come as drills before it.
+
+  - id: what-automorphisms-smallest-groups
+    question: How does one find all symmetries of a group?
+    role: spine
+    answer: >-
+      First bound the number, by asking where the generators may go. Then find out which of the choices that are left occur, best with an object on which one can see it. For the quaternion group the bound is $24$, and the rotations of a cube reach it.
+    opening: >-
+      There are five groups with eight elements. The cyclic one has $4$ symmetries, $C_4\times C_2$ and the group of the square have $8$ each, and $C_2^3$ has $168$, since one may choose there any three elements of which none is in the group generated by the others. The fifth is the quaternion group, with its six elements $\pm i,\pm j,\pm k$ and the rules $ij=k$, $jk=i$, $ki=j$. It has $24$. It takes many products to check that a renaming of these six is a symmetry. Do you know an object with six places that are all alike, on which one can see all $24$?
+    able:
+      - bound the number of symmetries by the possible images of generators
+      - prove with one product that a proposed renaming is no symmetry
+      - find all symmetries of a cyclic group, of $S_3$, of $V_4$ and of the quaternion group
+    needs:
+      aut/what-conjugations-contribute: What a symmetry of a group is, and the conjugations.
+      homs/out-of-cyclic: A homomorphism out of a cyclic group is known from the image of a generator.
+      index/index-two: A subgroup of index two is normal.
+      cycles/what-generates-symmetric-group: The cycles of length three generate the alternating group. Used for the wrong turn.
+      coset-actions/every-transitive-action: The cube and its $24$ rotations.
+    helps:
+      cyclic/units-general: The symmetries of $C_n$ are the units modulo $n$, and that page says when they form a cyclic group.
+      cycles/when-two-permutations-conjugate: A conjugate of a permutation is the same permutation with renamed points.
+    atoms: [grp.homs.aut-of-cyclic, grp.homs.aut-of-s3, grp.homs.aut-of-v4, grp.zoo.q8-automorphisms, grp.zoo.s4-cube]
+    shows:
+      terms: [grp.zoo.q8]
+      proofs: [grp.homs.aut-of-cyclic.proof-generators-to-generators, grp.homs.aut-of-s3.proof-permute-transpositions, grp.homs.aut-of-v4.proof-by-the-table, grp.self.q8-by-rotations, grp.zoo.s4-cube.proof-act-on-the-four-diagonals]
+      refutes: [grp.self.false-orders-suffice]
+    leaves:
+      grp.homs.automorphisms-of-v4-permute-nonidentity: The symmetries of $V_4$ once more.
+      grp.zoo.v4-automorphisms: The same statement in the collection of small groups.
+      grp.zoo.s3-automorphisms: The symmetries of $S_3$ in the collection of small groups.
+      grp.zoo.quaternion-eight-automorphism-group-s4: The last part of the theorem on the quaternion group, stated alone.
+    leads:
+      aut/where-other-symmetries-come-from: Only four of the $24$ symmetries are conjugations by elements of the quaternion group. The others need an explanation.
+      spin/what-quaternions-know-about-rotation: The rotations of space are the conjugations by quaternions of length one. On this page only the identity and the three half turns about the axes through the faces are of this kind, because only eight quaternions are at hand.
+      direct/symmetries: The group $C_4\times C_2$ has eight symmetries, and only two of them keep both factors.
+    note: >-
+      The cube is the main thing. Put $i,j,k$ and their negatives on its faces, opposite signs on opposite faces, and let the reader read $ij=k$ as a rule about three faces that meet in a corner. The product of two elements at perpendicular places is the cross product. A rotation respects it, since it keeps lengths, angles and the right hand, so no single product has to be checked. Then count. For $i$ there are six places and then for $j$ four, so there are no more than $24$ symmetries. The conjugations by $i,j,k$ are the half turns about the three axes through the faces, and what remains are the permutations of the three axes. The cube and its rotations are known from earlier pages and are not introduced again. The wrong turn is that images of the right orders that generate the group will do. In $S_4$ a cycle of length three and one of length four always generate, and there are $8\cdot6=48$ such pairs, but $S_4$ has only $24$ elements and, as a later page on the symmetries of symmetric groups shows, only $24$ symmetries. The product decides. In one case it has order four and in the other two. The four other groups with eight elements come as a drill, with $8$ symmetries for the square ready for the next page. Pictures are the cube with its six names and an arrow around a corner for $i\to j\to k$.
+
+  - id: where-other-symmetries-come-from
+    question: Where do the other symmetries come from?
+    role: spine
+    answer: >-
+      From outside. If a group is normal in a larger group, then the elements of the larger group act on it by conjugation, and every symmetry arises in this way in a suitable larger group. If one counts two symmetries as one when they differ by a conjugation from inside, one gets the group $\operatorname{Out}(G)$.
+    opening: >-
+      A square and one of its diagonals are drawn on paper, and a square of glass lies on the drawing. Turn the glass by $45$ degrees to the right. It no longer covers the drawing, so this turn is none of the eight symmetries of the square. Now reflect the glass in the line on the paper, and then turn it by $45$ degrees to the left. The glass covers the drawing again. So the three moves together are a symmetry of the square, although two of them are not. Which one is it? And what do you get if you put any other of the eight symmetries in the place of the reflection?
+    able:
+      - prove with a class that is moved that a symmetry is no conjugation
+      - write a given symmetry of a group as conjugation by something outside it
+      - find the symmetries of the group of a regular polygon with permutations of its corners
+    needs:
+      aut/what-conjugations-contribute: The conjugations from inside form a normal subgroup.
+      aut/what-automorphisms-smallest-groups: A bound on the number of symmetries from the images of two generators.
+      fixed-points/conjugating-itself: The conjugacy classes of a group, with the two kinds of reflections of the square.
+      quotient-group/cosets-form-a-group: The group of cosets of a normal subgroup.
+      quotient-group/centralisers-and-normalisers: The elements that conjugate a subgroup into itself, and those that commute with all of it.
+      coset-actions/kernel: The elements of a group as permutations of the group itself, by multiplication from the left.
+    helps:
+      cycles/when-two-permutations-conjugate: Two permutations of finitely many points with cycles of the same lengths are conjugate.
+    atoms: [grp.homs.automorphisms-permute-classes, grp.zoo.d4-automorphisms, grp.homs.outer-automorphism-group-properties, grp.self.translations]
+    shows:
+      terms: [grp.homs.outer-automorphism-group]
+      proofs: [grp.homs.automorphisms-permute-classes.proof-push-through-f, grp.zoo.d4-automorphisms.proof-conjugate-inside-the-octagon-group, grp.homs.outer-automorphism-group.proof-quotient-by-normal, grp.self.translations.proof]
+      refutes: [grp.self.false-class-preserving]
+    leaves:
+      grp.homs.n-over-c: What the normaliser of a subgroup does to the subgroup by conjugation is a part of the symmetries of the subgroup, and not always all of them. Known from the page on centralisers and normalisers.
+    leads:
+      aut/which-subgroups-every-symmetry-keep: The turn by $45$ degrees exchanges two subgroups of the square's group. Which subgroups are safe from every such move?
+      cocycle/when-kernel-not-abelian: If one only knows an element of a larger group up to elements of $N$, one knows its action on $N$ up to conjugation from inside. This is an element of $\operatorname{Out}(N)$.
+      wreath/what-largest-group-which-group: Inside the permutations of the set $G$ all symmetries of $G$ stand together with the multiplications. How large is this group?
+      outer-six/when-automorphism-conjugation-by-permutation: For permutations of six points there is a symmetry of the group that is no conjugation. No renaming of the points explains it.
+    note: >-
+      The square lies in a regular octagon, with the axes through its corners in one colour and those through its sides in the other. No symmetry of the square carries a diagonal to an axis through the sides, so the four reflections are not all conjugate inside its group. But the turn by $45$ degrees exchanges the two colours, so no property of the products tells the two kinds apart. All eight symmetries of the group come from the octagon, and four of them from inside. Take $s$ in a diagonal, as the earlier pages do, call the turn by $45$ degrees $t$, and leave out the part of grp.zoo.d4-automorphisms which says that the symmetries form the same group again. Show the effect with arrows between the four axes. The next guess is that a larger figure always explains the rest. The pentagon refutes it. Its group has $20$ symmetries, and the regular decagon gives only the $10$ from inside. No motion sends the turn $r$ to $r^2$. But the permutation $x\mapsto2x$ of the five corners does, and it turns the pentagon into its star. So the outside thing need not be a motion, and one may take permutations of any set. For a general group the set is the group itself. If $\lambda_g$ is the permutation $x\mapsto gx$ and $f$ is a symmetry, then $f\lambda_gf^{-1}=\lambda_{f(g)}$, which the reader finds by applying both sides to $x$. So the outside element is the symmetry itself, seen as a permutation. The larger group consists of all permutations that carry the $\lambda_g$ to one another. The wrong turn comes last. One recognises a symmetry from outside by a class that it moves, so one that moves no class should come from inside. The witness exchanges $1$ with $2$, $3$ with $4$ and so on without end, and acts on permutations that move only finitely many numbers. For each single permutation a finite part of the exchange is enough, and no element of the group is enough for all. For $\operatorname{Out}(G)$ two lines suffice, with $\operatorname{Out}(V_4)$ equal to all symmetries, two elements for the square and six for the quaternion group. The closing problem x.grp.self.pentagon works out the pentagon, so the text shows only the figure of the star.
+
+  - id: which-subgroups-every-symmetry-keep
+    question: Which subgroups can one name without pointing at them?
+    role: spine
+    answer: >-
+      Whatever is described by the products alone is kept by every symmetry, like the centre, or the only subgroup of its order. Such a subgroup is called characteristic. It is normal, and if it lies in a normal subgroup $K$ of $G$ and is characteristic in $K$, it is normal in $G$. For normal in place of characteristic this is false.
+    opening: >-
+      Somebody gives you the table of a group with eight elements, with the letters $a$ to $h$ in place of the names, and tells you only that it is the group of the square. Which letter is the identity you see at once. Can you find the half turn? The two quarter turns, at least together? Can you find out which letters are the reflections in the two diagonals?
+    able:
+      - prove that a subgroup is characteristic, by a description of it that names no element
+      - prove that it is not, by a symmetry that moves it
+      - carry normality down from a group to a subgroup of a subgroup, and say when this is not allowed
+    needs:
+      aut/where-other-symmetries-come-from: The turn by $45$ degrees carries the reflections in the diagonals to the other two.
+      aut/what-conjugations-contribute: A conjugation from inside is one of the symmetries.
+      quotient-group/testing-normality: What it means that a subgroup is normal, and that a normal subgroup of a normal subgroup need not be normal.
+      cyclic/every-divisor: A finite cyclic group has one subgroup for each divisor of its order.
+    atoms: [grp.homs.characteristic-equivalent-forms, grp.homs.centre-characteristic, grp.homs.characteristic-in-normal, grp.homs.normal-hall-characteristic, grp.homs.power-subgroup-fully-invariant]
+    shows:
+      terms: [grp.homs.characteristic-subgroup]
+      proofs: [grp.homs.centre-characteristic.proof-push-the-property, grp.homs.characteristic-in-normal.proof-restrict-a-conjugation, grp.homs.normal-hall-characteristic.proof-order-in-the-quotient, grp.homs.power-subgroup-fully-invariant.proof-generators-to-generators]
+      examples: [grp.homs.eg-six-small-groups]
+      refutes: [grp.homs.false-normal-is-characteristic, grp.homs.false-normal-in-characteristic, grp.homs.false-characteristic-through-normal]
+    leaves:
+      grp.homs.centre-is-characteristic: The first part of the theorem on subgroups without choices, stated alone.
+      grp.homs.characteristic-implies-normal: Conjugations are symmetries, so characteristic subgroups are normal. A line.
+      grp.homs.characteristic-transitive: Characteristic in characteristic is characteristic. A question for the reader after the main proof.
+      grp.solvable.derived-series-fully-invariant: The groups generated by commutators, step after step, are characteristic. This is used with the solvable groups.
+      grp.solvable.abelian-normal-subgroup-from-ambient-derived-series: Another way to a commutative normal subgroup of a solvable group, by intersecting.
+      grp.solvable.abelian-normal-subgroup-inside-normal: A use of the main proof of this page for solvable groups.
+    leads:
+      aut/symmetries-of-symmetries: The conjugations are a normal subgroup of the group of all symmetries. Are they characteristic in it? On this a tower of groups depends.
+      aut/when-no-two-elements-differ: The other extreme. What if a symmetry can carry every element except the identity to every other, so that nothing else can be named?
+      sentences/what-is-seen: In any structure, what a formula defines without naming an element is kept by all symmetries. The centre is an example, and the theorem there contains the first direction of this page for such subgroups.
+      minimal-normal/why-minimal-normal-subgroup-power: A normal subgroup that is not trivial and contains no smaller one of this kind has no characteristic subgroups besides the two obvious ones. For finite groups this already says almost what it looks like.
+    note: >-
+      The half turn is the only element besides the identity that commutes with all, and the quarter turns are the only two elements of order four. For the reflections in the diagonals no description can work, because the turn by $45$ degrees carries them to the other two and leaves the table correct. The page on what a language can say, dev.logic.sentences.symmetry.which-hand, has the general idea and a telephone. The writer links it and does not repeat it. Then go through the ten subgroups. Four can be described, and for all six others there is a symmetry that moves them. The picture shows the ten subgroups folded along the middle by a symmetry of the octagon that exchanges the diagonals with the other two axes, the reflection in the line halfway between two neighbouring axes, and exactly four subgroups lie on the fold. A description may use orders and numbers of elements and words like the only one, but no name. The wrong turn is known from the page on testing normality, that normal in normal is normal, with $\{e,(1\,2)(3\,4)\}$ in $A_4$. So the page begins its second half with the question what one must ask in addition. Conjugation by $(1\,2\,3)$, restricted to the middle group, is a symmetry that comes from outside, as on the page before. So one asks of the inner step that every symmetry keeps the small subgroup. This is the whole proof. The three refuted claims are neighbours of the theorem, and the reader decides them with the group of the square and with $A_4$. The page does not claim that every characteristic subgroup of an infinite group can be described by a formula. There are groups with more characteristic subgroups than descriptions.
+
+  - id: symmetries-of-symmetries
+    question: Do the symmetries of the symmetries go on for ever?
+    role: spine
+    answer: >-
+      They may stop. A group is called complete if its centre is trivial and all its symmetries are conjugations, and there the process ends. If the centre of $G$ is trivial, then the group of symmetries of $G$ is complete exactly if each of its own symmetries keeps the conjugations by elements of $G$. For a simple group that is not commutative this is always so.
+    opening: >-
+      Count the symmetries of a group, then the symmetries of the group of these symmetries, and so on. From $C_7$ one gets $7,6,2,1$. It ends with the trivial group. From the group of the regular pentagon one gets $10,20,20,20$, and from $A_5$ one gets $60,120,120,120$. But from the group of the regular octagon one gets $16,32,64,2048$. What makes the second and the third row stand still, and why does the same reason say nothing about the last one?
+    able:
+      - decide for a small group whether it is complete
+      - prove that the group of symmetries of $A_5$ is complete without knowing which group it is
+      - correct a symmetry of the symmetries by a conjugation until it fixes every conjugation
+    needs:
+      aut/what-conjugations-contribute: A group with trivial centre is isomorphic to the group of its conjugations, and a symmetry conjugates the conjugation by $g$ into the conjugation by the image of $g$.
+      aut/which-subgroups-every-symmetry-keep: What it means that every symmetry keeps a subgroup.
+      aut/where-other-symmetries-come-from: The pentagon with its $20$ symmetries, as permutations of the corners.
+      quotient-group/centralisers-and-normalisers: Two normal subgroups that have only the identity in common commute with each other.
+      fixed-points/conjugating-itself: The group $A_5$ has only the two obvious normal subgroups.
+      index/small-index: What a simple group is.
+    helps:
+      alternating/how-one-three-cycle-bring: All alternating groups from five points on are simple, so the last theorem applies to each of them.
+    atoms: [grp.self.centreless, grp.series.complete-normal-subgroup-is-a-direct-factor]
+    shows:
+      terms: [grp.permutations.complete-group]
+      proofs: [grp.self.centreless.proof, grp.series.complete-normal-subgroup-is-a-direct-factor.proof-every-conjugation-is-inner-on-n]
+      examples: [grp.self.eg-towers]
+      refutes: [grp.homs.false-centreless-means-complete]
+    leads:
+      aut/when-no-two-elements-differ: In these groups conjugation is almost everything. In the next ones it is nothing, and all elements except the identity are alike.
+      outer-six/how-six-points-give-six: The group of symmetries of $A_6$ is complete, by the theorem of this page. The group $S_6$ is not, so there must be more symmetries of $A_6$ than permutations of six points.
+      indecomposables/when-normal-subgroup-split-off: A complete group that is normal in a larger group is a direct factor of it. Which other normal subgroups have this property?
+    note: >-
+      The numbers of the opening come from grp.self.eg-towers and were calculated with a program. Draw a tower of boxes for the pentagon and for $A_5$, each box in the next until the last arrow is an equality. Beside it stands the square, where the numbers are $8,8,8,8$. The wrong turn is that the sequence has stopped if the number no longer changes. For the square each group is isomorphic to the next, by the second part of grp.zoo.d4-automorphisms, which is quoted here, but the map that sends an element to its conjugation sends the half turn to the identity. To stop must mean that this map is an isomorphism, and this is the definition of complete. The rule $fc_gf^{-1}=c_{f(g)}$ from the first page returns and does all the work. The proof to teach is part (b). A symmetry of the symmetries is corrected by a conjugation until it does nothing on the conjugations, and then it does nothing at all. In part (c) two normal subgroups with only the identity in common commute, and nothing commutes with the conjugations. The theorem on direct factors has the same first step, and the reader finds it as an exercise. About the octagon the page says honestly that the calculation was carried no further and that the theorem gives nothing, since the centre is not trivial. That for every finite group with trivial centre a complete group is reached after finitely many steps was proved by Wielandt in 1939, and the page only says so. Finite is needed. The closing problem x.grp.self.dihedral-tower has a sequence that no finite number of steps completes, with steps $1,\frac12,\frac14$ on a line. Why the $20$ of the pentagon repeats is x.grp.products.holomorph.13, once one knows from an earlier page that the $20$ symmetries form the group of the maps $x\mapsto ax+b$ modulo five. Its solution uses the subgroup generated by the commutators, so the page gives it as an outlook.
+
+  - id: when-no-two-elements-differ
+    question: What if no two elements can be told apart?
+    role: spine
+    answer: >-
+      The identity can always be told apart. If a finite group has symmetries that carry any other element to any other, then it is $C_p^n$ for a prime number $p$, or trivial. All these groups have the property. So the number of elements is a power of a prime, and this also holds for every finite field.
+    opening: >-
+      Call two elements of a group alike if some symmetry of the group carries the one to the other. In $V_4$ the three elements $a$, $b$, $c$ are alike. In $C_5$ the elements $1,2,3,4$ are alike as well, because $x\mapsto2x$ is a symmetry and leads from $1$ through all of them. Among the groups with eight elements there is one in which all elements except the identity are alike, and among those with nine as well. Try to find such a group with six elements, or ten, or twelve. Which numbers are possible?
+    able:
+      - divide the elements of a small group into sets of elements that are alike
+      - use in a proof that elements are alike, by choosing a convenient one
+      - prove that a finite field has $p^n$ elements by looking only at its addition
+    needs:
+      aut/which-subgroups-every-symmetry-keep: No symmetry leads out of the centre.
+      fixed-points/cauchy: For each prime that divides the order there is an element of this order.
+      fixed-points/conjugating-itself: The centre of a group with $p^n$ elements is not trivial, for $n\ge1$.
+      basis/why-there-always-basis: A vector other than zero is part of a basis.
+      dimension/what-equal-dimension-buy: Two bases have the same number of elements, and a map from one to the other gives an isomorphism.
+    atoms: [grp.self.all-alike, grp.self.division-sizes]
+    shows:
+      proofs: [grp.self.all-alike.proof, grp.self.division-sizes.proof]
+    leads:
+      aut/when-symmetry-invert-everything: The groups found here are commutative, so inversion is one of their symmetries. How much does this single symmetry say about a group?
+      finite-fields/why-there-one-field-for: The number of elements of a finite field is a power of a prime. For each such number there is exactly one field, up to isomorphism.
+      finite-fields/why-finite-division-ring-commutative: The proof here never used that the multiplication is commutative. It must be, but this is a harder theorem.
+      primitive/which-primitive-groups-affine: In a finite group of permutations a smallest normal subgroup that is commutative is of the form found here.
+    note: >-
+      Begin with beads. For each small group draw one bead for each set of elements that are alike, with its size, so $1+3$ for $V_4$, $1+4$ for $C_5$, $1+7$ for $C_2^3$, $1+1+6$ for the quaternion group and $1+15+20+24$ for $A_5$. For six, ten and twelve elements Cauchy's theorem gives two elements of different orders at once. The question is when there are two beads. The wrong turn is that equal orders suffice. All elements except $e$ have the same order, this order is a prime $p$, and so the group should be $C_p^n$. The matrices with three rows over the field with three elements, with ones on the diagonal and zeros below, are $27$ elements, all except $e$ have order three, and they do not commute. An earlier page, dev.grp.foundations.exponent-two-abelian.which-rules, has them as triples, so they are only quoted. What tells them apart is the centre, which has three elements, and the page on characteristic subgroups has said that no symmetry leaves it. This turns the wrong turn into the proof. That a commutative group with $px=0$ is a vector space over the field with $p$ elements is said in two lines, as for $p=2$ on the first page. The result on finite rings comes last. For $a,b\ne0$ the map $x\mapsto ba^{-1}x$ respects sums and carries $a$ to $b$. The usual proof, that a finite field is a vector space over its smallest subfield, is told in two lines and compared. Finite is needed in the main theorem, since in the additive group of the rational numbers all elements except $0$ are alike. The closing problem is x.grp.self.pairs.
+
+  - id: when-symmetry-invert-everything
+    question: When does a symmetry turn every element into its inverse?
+    role: tangent
+    answer: >-
+      Only if the group is commutative. In a finite group one need not look at all elements. It suffices that more than three quarters are inverted, or that the symmetry undoes itself and fixes nothing except the identity.
+    opening: >-
+      Somebody tells you about a group with $80$ elements and a symmetry of it that turns $61$ of them into their inverses. About the other $19$ you hear nothing. What does the symmetry do with them? And would $60$ have been enough?
+    able:
+      - use that a subgroup with more than half of the elements is the whole group
+      - write an element as $a^{-1}f(a)$, and use this to calculate $f$
+      - say where these arguments fail for infinite groups
+    needs:
+      aut/what-conjugations-contribute: Inversion is a symmetry exactly for commutative groups.
+      fibres/equal-cosets: A proper subgroup has at most half of the elements.
+    atoms: [grp.self.three-quarters, grp.homs.fixed-point-free-automorphism]
+    shows:
+      proofs: [grp.self.three-quarters.proof, grp.homs.fixed-point-free-automorphism.proof-injective-then-count]
+      refutes: [grp.homs.false-fixed-point-free-infinite]
+    leaves:
+      grp.homs.fixed-point-free-automorphism-bijection: The first part of the theorem on symmetries without fixed points, stated alone.
+    leads:
+      orbit-counting/commuting: There two elements are drawn at random, and a similar argument with halves shows that they commute with probability at most $\frac58$ if the group is not commutative.
+      kummer/what-can-said-about-element: For a field and a symmetry $\sigma$ the quotients $\sigma(a)/a$ are the elements of norm one, if the symmetry generates a finite group. The easy half is the same cancelling product, and the other half has another reason.
+      nilpotent/how-many-ways-can-finite: A symmetry of prime order without fixed points forces a finite group to be nilpotent, a theorem of Thompson that is not proved here.
+    note: >-
+      The wrong turn is that the inverted elements form a subgroup, so that more than half would suffice. In $S_3$ the identity inverts $4$ of $6$ elements. The claim breaks at the product, since for inverted $x$ and $y$ the product $xy$ is inverted exactly if $x$ and $y$ commute. This failure is the proof. Draw two bars of more than three quarters, the set $S$ and the set $x^{-1}S$, and the common part is longer than one half. So $x$ commutes with more than half of the group and therefore with all of it. In the group of the square the identity inverts exactly three quarters, so the number is the best possible. With eighty elements take the product of this group with $C_{10}$, the identity on the first factor and inversion on the second, and $6\cdot10=60$ elements are inverted. The second proof has the element $a^{-1}f(a)$, and applying $f$ turns it over. In the integers this map misses the odd numbers, which shows where finite is used. The closing problem is x.grp.self.order-three, where the same product is read once with $f$ and once with $f^2$.

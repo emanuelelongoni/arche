@@ -25,20 +25,16 @@ source:
 cited_uses:
 - atom: grp.foundations.distinct-powers
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest
-    common divisors.'
+    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest common divisors.'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest
-    common divisors.'
+    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest common divisors.'
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest
-    common divisors.'
+    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest common divisors.'
 - atom: grp.foundations.totient
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest
-    common divisors.'
+    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest common divisors.'
 proves: grp.foundations.elements-of-order-d-in-cyclic-count
 scope_review: reconciled
 references:
@@ -48,9 +44,8 @@ references:
 - grp.foundations.totient
 annotations:
   uses_note:
-  - '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest
-    common divisors.'
+  - '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-cyclic]]
+    for the uniqueness clause, and the arithmetic of greatest common divisors.'
   packaging:
   - Direct; an equation in the exponent, solved.
 requires:
@@ -63,3 +58,10 @@ requires:
 - atom: grp.foundations.distinct-powers
   capability: apply
   reason: Use unique representative exponents to convert the count of integers into a count of elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicSubgroupCounts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicSubgroupCounts.elements_by_solving_exponent
+  scope: 'For a cyclic group with a given generator and finite order n: every element order divides n, and for each
+    positive divisor d the elements of order d are exactly the listed powers, which are pairwise distinct and number
+    phi(d). As in the prose, the order formula is turned into gcd(n, k) = n/d and solved for k, and the exponents
+    then give a bijection that counts the elements. Mathlib supplies the formula for the order of a power.'

@@ -1,0 +1,27 @@
+id: nt.spread.only-limit
+kind: statement
+cluster: nt-spread
+status: draft
+title: The only possible limit in the count of primes
+gist: Long before one can prove that a limit exists, a calculation with factorials shows that it can only be one.
+body: |-
+  For $x\ge2$ let $\pi(x)$ be the number of primes $p\le x$, and let $\vartheta(x)=\sum_{p\le x}\ln p$.
+
+  (a) Let $a>1$. Then there is no $x_0$ such that $\vartheta(x)\ge ax$ for all $x\ge x_0$. Let $b<1$. Then there is no $x_0$ such that $\vartheta(x)\le bx$ for all $x\ge x_0$.
+
+  (b) If $\dfrac{\pi(x)\ln x}x$ has a limit in the real numbers for $x\to\infty$, then the limit is $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: The statement speaks of prime numbers.
+relations:
+- relation: contrasts-with
+  target: nt.analytic.prime-number-theorem
+  reason: That theorem says that the limit exists, which is not shown here.
+- relation: illuminates
+  target: nt.functions.chebyshev-order
+  reason: The two bounds there leave room for many limits, and this excludes all but one.

@@ -46,8 +46,15 @@ requires:
   reason: Two conjugations agree precisely when the conjugating elements differ by a central element.
 - atom: grp.homs.automorphism-group
   capability: apply
-  reason: Conjugating an inner automorphism by an automorphism replaces its defining element by that element's
-    image.
+  reason: Conjugating an inner automorphism by an automorphism replaces its defining element by that element's image.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Displacement homomorphisms to the centre factor through the abelianisation.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CentralAutomorphisms.lean
+  declaration: Arche.Lessons.Nilpotent.CentralAutomorphisms.centralAutomorphisms
+  scope: 'Parts 1 and 2 for an arbitrary group, with finiteness assumed only for the last two assertions (the condition
+    on the centre and the bound by the number of homomorphisms from G/G'' to Z(G)), by the steps of the text: a
+    c_g a⁻¹ = c_{a(g)}, the homomorphisms f_a and a_f, the kernel of a_f, and the factorisation through G/G''. The
+    closing remark of the statement on the group that also fixes Z(G) elementwise, which the text takes from another
+    atom and does not prove here, is not formalised.'

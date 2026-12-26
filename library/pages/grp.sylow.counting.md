@@ -64,7 +64,7 @@ neighbours:
         says: 'True if they have $p$ elements. False in general: in $S_4$ three Sylow $2$-subgroups with eight elements share four.'
       - atom: grp.sylow.false-conjugate-count-of-any-p-subgroup
         name: The same for the conjugates of any subgroup with $p^k$ elements
-        says: 'False if it is not a Sylow subgroup. An exchange of two among four things has six conjugates, and six is even.'
+        says: 'False in general: the remainder can be another one if the subgroup is not a Sylow subgroup. In $S_4$ the subgroup that consists of $e$ and one exchange has six conjugates, and six is even.'
       - atom: grp.sylow.false-sylow-count-divides
         name: The number for a subgroup $H$ divides the number for $G$
         says: 'False in general, though it is never larger.'
@@ -110,7 +110,7 @@ For five of the six games it is $5$. They come one after the other. Only the gam
 
 This is the whole idea. With $p$ children, moving up sorts the games into sets of $p$ and some that stay as they are. If one can show that only *one* stays as it is, then the number of games is $1$ modulo $p$.
 
-In the language of groups: the patterns are the permutations of $p$ things that are a single cycle, and a game together with $e$ is a subgroup of $S_p$ with $p$ elements. The number of all permutations is $p!$, and $p$ divides it only once. So the games are the Sylow $p$-subgroups of $S_p$. And the theorem says that what we have seen has little to do with balls. It happens in every finite group.
+In the language of groups: the patterns are the permutations of $p$ things that are a single cycle, and a game together with $e$ is a subgroup of $S_p$ with $p$ elements. The number of all permutations is $p!$, and $p$ divides it only once. So these are Sylow $p$-subgroups of $S_p$. There are no others. For a Sylow $p$-subgroup of $S_p$ has $p$ elements, and each of them except $e$ has order $p$. Its cycles have length $1$ or $p$, so it is a single cycle through all $p$ things, and the rest of the subgroup are its powers. Leave out $e$, and just one game remains. So there are as many Sylow $p$-subgroups as games. And the theorem says that what we have seen has little to do with balls. It happens in every finite group.
 
 | The group | Elements | $n_2$ | $n_3$ | $n_5$ |
 | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ Both use one fact about a finite group $S$ with $p^n$ elements that moves a fini
 
 :::note
 ![onestays]
-*Only one stays.* Each dot is a Sylow $3$-subgroup of the permutations of five things, ten in all. One of them, the dark one, moves all of them by conjugation. The other nine go round in threes.
+*Only one stays.* Each dot is a Sylow $3$-subgroup of the permutations of five things, ten in all. The dark one acts on all ten by conjugation. It fixes itself and moves the other nine in threes.
 :::
 
 Let $s \in S$ send the Sylow $p$-subgroup $R$ to $sRs^{-1}$. The subgroup $S$ itself is fixed. We show that it is the only one.
@@ -180,7 +180,7 @@ $G$ moves its Sylow $p$-subgroups by conjugation. Any two are conjugate, so they
 | Must one know that all Sylow $p$-subgroups are conjugate? | no | yes, for $m = n_p \cdot k$ |
 | What else does one learn? | which one is fixed | $|N(H)|/|H|$ and $|G|/|H|$ leave the same remainder for *every* subgroup $H$ with $p^j$ elements |
 
-The last entry is worth a thought. The second proof used only at the end that $S$ is a Sylow subgroup. If $H$ has fewer elements than a Sylow $p$-subgroup, then $p$ divides $|G|/|H|$, and so also $|N(H)|/|H|$. So $N(H)$ is larger than $H$. This is how one can build a Sylow subgroup from below.
+The last entry is worth a thought. The second proof used only at the end that $S$ is a Sylow subgroup. Let $H$ be a subgroup with $p^j$ elements that is not yet a Sylow $p$-subgroup. Then $p$ divides $|G|/|H|$, and so also $|N(H)|/|H|$. By [Cauchy’s theorem](/atom/grp.actions.cauchy) the quotient $N(H)/H$ has a subgroup with $p$ elements. The elements of $N(H)$ whose cosets lie in it form a subgroup with $p \cdot |H|$ elements. Go on in this way until the full power of $p$ is reached. So one can build a Sylow subgroup from below, and each $H$ with $p^j$ elements lies in one.
 
 :::write from-memory proof | From memory
 Prove without looking back that $n_p$ is $1$ modulo $p$. Mark the place where you use that $S$ and $R$ have the largest possible power of $p$ as their size.

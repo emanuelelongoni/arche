@@ -1,0 +1,29 @@
+id: x.fld.radical.no-root
+kind: problem
+cluster: fld-radicals
+status: draft
+title: What radicals cannot reach
+gist: From one quintic without a formula one gets others of every degree, and one looks at sums and products of
+  its roots.
+body: |-
+  Let $\alpha_1,\ldots,\alpha_5$ be the roots of $x^5-5x+1$. We say that a number can be reached if it lies in a field that arises from $\mathbb Q$ by adjoining radicals.
+
+  (a) Show that for every $n\ge5$ there is a polynomial of degree $n$ over $\mathbb Q$ that is not solvable by radicals.
+
+  (b) Can the product $\alpha_1\alpha_2$ of two different roots be reached? And the product $\alpha_1\alpha_2\alpha_3\alpha_4\alpha_5$?
+
+  (c) Can the product of all differences $\alpha_i-\alpha_j$ with $i<j$ be reached?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.radical.unsolvable-neighbour
+  capability: apply
+  reason: A quintic without a formula.
+exercises:
+- atom: fld.radical.one-root-is-enough
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

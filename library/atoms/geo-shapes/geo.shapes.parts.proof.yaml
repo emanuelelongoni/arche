@@ -1,0 +1,76 @@
+id: geo.shapes.parts.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Three numbers instead of three others
+gist: The products of the corners are summed around the triangle, and the mixed terms cancel because the three cube
+  roots of one have the sum zero.
+body: |-
+  *The argument*
+
+  We use $1+\omega+\omega^2=0$, $\omega^3=1$ and $\bar\omega=\omega^2$.
+
+  *Step 1.* Part (a) holds. In the sum $g+Q+P$ the coefficient of $a$ is $1$, that of $b$ is $\frac{1+\omega^2+\omega}3=0$, and that of $c$ is $0$ too. So $a=g+Q+P$. If $(a,b,c)$ is replaced by $(b,c,a)$, then $g$ stays, and $Q$ and $P$ become $\omega Q$ and $\omega^2P$. This gives the equation for $b$, and the same again gives that for $c$. Conversely, insert the three equations into the definitions of $g,P,Q$: one gets back the numbers used in them. So they are unique. Multiplication by $\omega$ is the counterclockwise turn by $120^\circ$ about $0$. So $Q,\omega Q,\omega^2Q$ run counterclockwise and $P,\omega^2P,\omega P$ clockwise.
+
+  *Step 2.* Part (b) holds. We have $\omega-\omega^2=i\sqrt3$, so
+  $$b-c=i\sqrt3\,(Q-P),\qquad c-a=i\sqrt3\,(\omega Q-\omega^2P),\qquad a-b=i\sqrt3\,(\omega^2Q-\omega P).$$
+  So the three squares are
+  $$3\bigl(|Q|^2+|P|^2-2\operatorname{Re}(\varepsilon\,Q\bar P)\bigr)\qquad\text{with }\varepsilon=1,\ \omega^2,\ \omega .$$
+  In the sum the last terms cancel.
+
+  *Step 3.* Part (c) holds. A shift does not change the area, so let $g=0$. The signed area is $F=\frac12\operatorname{Im}(\bar ab+\bar bc+\bar ca)$. By the first step
+  $$\bar ab=(\bar Q+\bar P)(\omega Q+\omega^2P)=\omega|Q|^2+\omega^2|P|^2+\omega^2\bar QP+\omega\bar PQ .$$
+  To get $\bar bc$ and $\bar ca$, replace $Q$ by $\omega Q$ and $P$ by $\omega^2P$ once and twice. Then $|Q|^2$ and $|P|^2$ stay, $\bar QP$ is multiplied by $\omega$ and $\bar PQ$ by $\omega^2$ each time. So the mixed terms have the sum $0$, and
+  $$F=\tfrac12\operatorname{Im}\bigl(3\omega|Q|^2+3\omega^2|P|^2\bigr)=\frac{3\sqrt3}4\bigl(|Q|^2-|P|^2\bigr).$$
+
+  *Step 4.* Part (d) holds. By (c) $4\sqrt3\,|F|=9\,\bigl||Q|^2-|P|^2\bigr|$, and this is at most $9(|Q|^2+|P|^2)$, with equality exactly if one of the two numbers is $0$. By (a) $P=0$ means that $a,b,c$ are the corners of an equilateral triangle in counterclockwise order or all equal. In the same way $Q=0$ belongs to the clockwise order. $\blacksquare$
+
+  *Remarks*
+
+  *What Napoleon's construction does.* Let $r_a=\frac13\bigl((1-\omega^2)b+(1-\omega)c\bigr)$, and let $r_b$ and $r_c$ arise from it by $a\to b\to c\to a$. By [[geo.plane.napoleon.proof-by-numbers]] these are the centres of the equilateral triangles on the sides. Insert (a): the part $P$ cancels, and $r_a=g-Q$. So the triangle of the centres is the part with $Q$, turned by a half turn. For a triangle in counterclockwise order these are the triangles erected outside. If they are erected inside, $Q$ cancels and $P$ is left. So by (c) the two triangles of Napoleon differ in area by the area of the given triangle.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.parts
+requires:
+- atom: geo.plane.napoleon
+  capability: compare
+  reason: The condition for an equilateral triangle is the vanishing of one part.
+- atom: geo.plane.napoleon.proof-by-numbers
+  capability: compare
+  reason: The theorem of Napoleon in one line, with the same two numbers.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The three numbers
+- id: s2
+  output: Part (b) holds.
+  title: The sum of the squares
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The area
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: The inequality
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Parts.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Parts.parts
+  scope: 'Parts (a) to (d) for any three complex numbers, by the four steps of the prose: the three equations and
+    their uniqueness, the three squares, the shift to g = 0 and the products for the area, and the case of equality.
+    Counterclockwise order means that the signed area F = Im(āb + b̄c + c̄a)/2 is positive; it is proved that |F|
+    is the Lebesgue measure of the convex hull and that F = 0 exactly for three points on one line. The remark on
+    Napoleon''s construction is the separate theorem Parts.napoleon, for the numbers r_a, r_b, r_c given by their
+    formulas; that these are the centres of the triangles on the sides is not proved here.'

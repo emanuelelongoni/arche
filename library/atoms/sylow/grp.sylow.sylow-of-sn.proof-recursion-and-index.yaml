@@ -33,14 +33,11 @@ cited_uses:
   citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser-index]], [[grp.sylow.first-facts]],
     [[grp.sylow.conjugacy]].'
 - atom: grp.sylow.binomial-congruence
-  citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]],
-    [[grp.sylow.conjugacy]].'
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]],
-    [[grp.sylow.conjugacy]].'
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]].'
 - atom: grp.sylow.first-facts
-  citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]],
-    [[grp.sylow.conjugacy]].'
+  citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]].'
 proves: grp.sylow.sylow-of-sn
 scope_review: reconciled
 references:
@@ -50,25 +47,32 @@ references:
 - grp.sylow.first-facts
 annotations:
   uses_note:
-  - '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser-index]], [[grp.sylow.first-facts]],
-    [[grp.sylow.conjugacy]].'
+  - '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser-index]], [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]].'
   packaging:
   - Induction on $k$ for $S_{p^k}$; then an index computed modulo $p$.
 requires:
 - atom: grp.sylow.sylow-of-sn.proof-legendre-and-wreath
   capability: apply
-  reason: Steps 2 and 4 respectively establish the triangular subgroup and its recursive block form, and
-    the valuation formulas use the final arithmetic in Step 1.
+  reason: Steps 2 and 4 respectively establish the triangular subgroup and its recursive block form, and the valuation
+    formulas use the final arithmetic in Step 1.
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
   reason: The action on ordered block lists expresses the index of the block stabiliser as their number.
 - atom: grp.sylow.binomial-full-prime-power-mod-prime
   capability: apply
-  reason: Each binomial factor that chooses a block reduces modulo p to the number of blocks of that size
-    still to place.
+  reason: Each binomial factor that chooses a block reduces modulo p to the number of blocks of that size still
+    to place.
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: Relabelling the block construction gives every other Sylow subgroup.
 - atom: grp.sylow.first-facts
   capability: apply
   reason: The factorial valuation shows that the constructed subgroups have full prime-power order.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SymmetricGroupsByRecursion.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SymmetricGroupsByRecursion.certificate
+  scope: 'All four parts, by the route of the prose: the runs of the factorial give e_k = p e_(k-1) + 1, the blocks
+    give the same recursion for the order of W_k, and the subgroup that keeps every block in place has index prime
+    to p by the binomial congruence. That index is found by dividing n! by the order of the subgroup, which leaves
+    the same product of binomial coefficients, and not by counting ordered lists of blocks through the orbit-stabiliser
+    theorem. What the prose takes over from the proof by Legendre''s formula is shared with that certificate.'

@@ -1,0 +1,16 @@
+id: comb.pairs.false-stuck
+kind: refuted-claim
+cluster: comb-pairs
+status: draft
+title: Stuck means best?
+gist: It is claimed that a matching to which no edge can be added has the largest possible number of edges.
+body: Let $M$ be a matching in a finite graph $G$ such that $M\cup\{e\}$ is not a matching for any edge $e\notin
+  M$ of $G$. Then $M$ is a maximum matching.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Matchings and maximum matchings are defined there.

@@ -23,10 +23,10 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Afterwards the reader can* decide whether a subset is a subalgebra and whether a map is a homomorphism
    - *Afterwards the reader can* prove that a bijective homomorphism can be undone, and show where the same argument breaks for ordered sets
    - *Afterwards the reader can* show that two homomorphisms are equal by comparing them on a few elements
-   - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): The first case in which one asks which subsets are parts.
-   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): How much of the structure of a group must be named.
+   - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): Which subsets are parts depends on the operations that are named. If these are the product, the inverse and the identity of a group, the parts are exactly the subgroups. The empty set is none, because the identity has a name.
+   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): In a finite group a non-empty subset that is closed under products is a subgroup, so it is enough to name the product. In an infinite group it may not be. The positive integers are closed under addition and contain neither $0$ nor negatives.
    - *Leads to* [What must maps do before one can reason with nothing else?](categories.md#through-maps): There the maps are given and nothing is said of elements. Composition is all that is kept.
-   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Relations are named beside the operations, and sentences are built from both.
+   - *Leads to* [Can a world be made out of words?](logic.md#truth): Relations are named beside the operations, and sentences are built from both.
    - *For the writer:* Show only the part "Algebras" of the definition, with $0\in\mathbb Z$ as the example of an operation with no place. Of the order and the lattice show the definition alone: the page needs them for its examples. Terms come in the next inquiry and congruences in the next reading. The page may use from elsewhere: sets, maps, injective, surjective, bijective, image and inverse image, the product of a family of sets (lane w1; the library has them as grp.order.cartesian-product and grp.order.family), and the axioms of a group and a ring. A subalgebra may be empty if no element is named. Say it, since it surprises. Picture: $\mathbb Z$ as a row of points, with the arrows of $+$ and of $-$. The points to the right of $0$ are closed under one kind of arrow and not under the other. The refuted claim is about orders: the tempting argument applies the inverse map to the output of an operation, and a comparison has no output.
 2. **Which equivalence relations let the classes calculate?** **Exists:** `dev.alg.structures.quotient.what-one-may-forget`. 3 atoms.
    - *Answer:* The congruences: related inputs must give related outputs, and it is enough to change one input at a time. In a group, a ring or a module the class of the neutral element is a subset that tells the whole relation, and all classes have its size. In a lattice two different congruences can agree in the class of the least element.
@@ -38,7 +38,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Operations and homomorphisms, since a quotient is a homomorphism that is onto.
    - *Helped by* [When do blocks multiply?](groups.md#quotient-group): The case of one operation, with the normal subgroup as the block of $e$.
    - *Helped by* [What else becomes zero?](rings.md#kill): The case of a ring, where an ideal is the class of $0$.
-   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Equal classes, counted. They are equal because a group moves one onto the other.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): With a group among the operations all classes of a congruence are equally large. The same is true of the left cosets $gH$ of any subgroup $H$, because multiplication by $g$ carries $H$ onto $gH$ and can be undone.
    - *Leads to* [What topology does a construction deserve?](topology.md#gluing-spaces): Points are set equal in a space. Any equivalence relation is allowed there, and it is the open sets that must be chosen.
    - *For the writer:* Show here the part "Congruences" of alg.universal.variety up to the kernel, and nothing of what it says on images and normal subgroups: this is proved here and in the next reading. Begin with the clock, before the theorem. Problems: x.alg.structures.cycle (one step round a circle; the congruences are the divisors) and x.alg.structures.diamond (chains and $M_3$). The page may use from elsewhere: equivalence relations, their classes and the map to the classes (lane w1; grp.order.equivalence-relation, grp.order.equivalence-and-partition). Name the idea of a quotient here: a map is determined, up to renaming its values, by which inputs it does not tell apart. Picture: the chain $0<1<2$ with a loop round $1,2$, and beside it $\mathbb Z/12$ on a circle with the classes modulo $4$ in four colours. In the refuted claim the tempting argument moves a class back to $0$ by an operation that can be undone, and a lattice has none. The lattice is given by its two operations, and grp.order.lattice shows that these are the same as an order.
 3. **Why need the isomorphism theorems be proved only once?** **Exists:** `dev.alg.structures.first.once-for-all`. 3 atoms.
@@ -96,7 +96,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* define a function on terms by recursion, and say why this is allowed
    - *Afterwards the reader can* describe the subalgebra generated by given elements from outside and from inside
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Signatures, algebras, homomorphisms and subalgebras.
-   - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The powers of one element, as the values of the terms in one variable.
+   - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The elements that a set generates are the values of all terms at elements of the set. In a group these are the products of its elements and their inverses.
    - *For the writer:* Show the part "Terms and identities" of the definition, up to the evaluation, and the two readings of $2+3\cdot4$ before the proof. That there is at most one homomorphism with given values at the variables follows from alg.structures.homomorphisms (d). Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights. The first cut in the word is where the staircase first comes one step down. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
 2. **Which statements pass from an algebra to its parts, images and products?** **Exists:** `dev.alg.laws.preserved.none-and-some`. 1 atoms.
    - *Answer:* Every identity does. In a subalgebra it speaks of fewer elements, in an image the values can be lifted, and in a product everything happens in each component. A rule with a hypothesis, such as cancellation, can be lost in an image, because the hypothesis need not lift.
@@ -108,7 +108,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [What does a formula need besides its symbols?](#laws): Terms and their values.
    - *Needs* [When do two quotients of a thing make up the whole?](#structures): Products and their projections.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
-   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences with "there is" and "not" survive less. There other constructions take the place of images.
+   - *Leads to* [Can a world be made out of words?](logic.md#truth): Laws always have a model, for in the algebra with one element every law holds. With "not" one can write sentences that contradict each other. Then one must ask when there is a model, and the answer is: whenever no contradiction can be derived.
    - *For the writer:* Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid. Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
 3. **What is the freest algebra with given laws?** **Exists:** `dev.alg.laws.free-unique.nothing-equal-without-reason`. 3 atoms.
    - *Answer:* The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
@@ -119,7 +119,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* test an identity by looking at one algebra, the free one
    - *Needs* [Which statements pass from an algebra to its parts, images and products?](#laws): Laws hold in subalgebras and products, which puts the free algebra into its class.
    - *Needs* [Why need the isomorphism theorems be proved only once?](#structures): Terms are divided by a congruence.
-   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The same argument, there and back, for things described by maps into them.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): A product is described by the maps into it, as a free algebra is by the maps out of it. So any two products of the same factors agree by exactly one isomorphism that respects the projections, and brackets do not matter.
    - *For the writer:* Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.
 4. **Can one see how many generators a free algebra has?** *(tangent)* **Exists:** `dev.alg.laws.rank.one-equals-two`. 1 atoms.
    - *Answer:* Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
@@ -138,7 +138,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* keep apart that an equation is derivable and that it holds
    - *Needs* [What does a formula need besides its symbols?](#laws): Terms, and substitution as a homomorphism.
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Derivable equality is a congruence, tested in one place at a time.
-   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
+   - *Leads to* [Can a world be made out of words?](logic.md#truth): The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
    - *For the writer:* Problem: x.alg.laws.follows. Its first part is the opening, and the page gives the answer with the two products of rock, scissors and paper. Show the example before the theorem. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
 6. **Which operations can be composed from given ones?** *(tangent)* **Exists:** `dev.alg.laws.boolean-operations.box-of-gates`. 2 atoms.
    - *Answer:* Those that are values of terms. With $n$ places they form the free algebra on $n$ elements of the laws of this one algebra. For zero and one a single operation gives everything, and minimum with maximum gives exactly the maps that respect the order and are not constant.
@@ -197,7 +197,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Afterwards the reader can* recognise a closure operator as going over and back
    - *Afterwards the reader can* find the relation behind a given pair of maps
    - *Needs* [When is there a smallest closed set around every set?](#two-orders): Closure operators.
-   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The same two maps read as a pair of functors between orders.
+   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The two maps of a table turn inclusion round. If one also turns round the order on one of the two sides, both maps respect the order, and they become the simplest example of what category theory calls a pair of adjoint functors.
    - *For the writer:* Picture: a table with rows and columns and marks where row and column fit. A closed pair is a full rectangle that cannot be enlarged, after moving rows and columns together. Say that $\lambda\rho$ means first $\rho$. Work through divisors first, then perpendicular lines, then the bounds of fractions.
 5. **When can a map be undone as well as possible?** *(tangent)* **Exists:** `dev.alg.closure.adjoint-exists.how-many-coffees`. 1 atoms.
    - *Answer:* If every set has a supremum where the map starts, exactly if the map turns suprema into suprema. The best answer to "which $x$ has $f(x)$ at most $y$?" is then the supremum of all that fit, and this one fits as well.
@@ -218,7 +218,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [How does one show that an equation does not follow?](#laws): Derivable identities are those that hold in all models.
    - *Needs* [What is the freest algebra with given laws?](#laws): The free algebra lies in a product of members of the class.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem and what laws say about congruences.
-   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences instead of equations. The two closures are again deduction and a construction of models.
+   - *Leads to* [Can a world be made out of words?](logic.md#truth): With sentences in the place of equations the side of the laws stays as it is: what holds in all models of some sentences is what can be derived from them. The reason is that sentences without a contradiction have a model.
    - *For the writer:* The example answers the opening, in additive notation. Show it first. Say that classes of algebras do not form a set and that only the first formula of a Galois connection is used.
 7. **Is there always a reason why an operation cannot be built?** *(tangent)* **Exists:** `dev.alg.closure.pol-inv.a-reason-for-every-no`. 1 atoms.
    - *Answer:* On a finite set, yes: a relation that all available operations respect and the wanted one does not. Its members are the tables of values of all operations that can be built. On infinite sets relations with finitely many places see too little.
@@ -272,7 +272,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Maps into the middle that die on the right come from the left.
    - *Needs* [When does a module have a basis?](rings.md#ring-actions): A linear map can be prescribed on a basis.
    - *Helped by* [When do two quotients of a thing make up the whole?](#structures): There an algebra is a product of two quotients. Here the second quotient is made from a section.
-   - *Leads to* [Which modules lose nothing?](#exact): The modules over which every sequence splits are the projective ones.
+   - *Leads to* [From which modules can every map be lifted?](#exact): The modules over which every sequence splits are the projective ones.
    - *For the writer:* The example answers the opening and comes first. Name the three forms: a section goes back from the quotient, a retraction goes back to the submodule, and $A\oplus C$ consists of the pairs. Problem: x.mod.sequences.split. The page may use that a linear map can be prescribed on a basis (mod.free.extension). Picture: the plane over a line, and lines through the origin that meet each fibre once. All of them are sections, and the difference of two is a shear.
 4. **How does one follow an element through a diagram?** **Exists:** `dev.mod.sequences.short-five.not-yet-right`. 1 atoms.
    - *Answer:* One arrow at a time. A commuting square lets one go round the other way, exactness says that an element with image zero comes from before, and at the end an element that is not yet right is corrected by one from the left. In this way one proves that a map between two short sequences that is an isomorphism at both ends is one in the middle.
@@ -283,7 +283,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* explain why the middle map must be given and does not follow from the outer ones
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Injective and surjective as exactness.
    - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): The two sequences with equal ends and different middles.
-   - *Leads to* [What does chasing a diagram really prove?](#exact): Longer rows, the five lemma and the snake.
+   - *Leads to* [Where does what is lost go?](#exact): Longer rows, the five lemma and the snake.
    - *For the writer:* Show here the last part of the definition, on commuting diagrams. Begin with multiplication by $-1$ and by $3$ from the example. To chase means to move an element along the arrows. Draw the diagram three times and mark the element at each stop. The correction step in the proof of surjectivity is the heart: "not yet right, but wrong only by something from the left".
 5. **What is left over if a sequence is not exact?** **Exists:** `dev.mod.sequences.graph.nine-junctions`. 1 atoms.
    - *Answer:* If two arrows in a row give zero, the kernel contains the image, and their quotient is the homology. It is zero exactly where the sequence is exact. For a network of points and edges the two homology spaces count the pieces and the independent loops.
@@ -293,7 +293,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* count independent loops by the number of edges, vertices and pieces
    - *Afterwards the reader can* explain why the walk round a square is a sum of walks round two triangles
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Exactness as an equality of image and kernel.
-   - *Needs* [What does equal dimension buy?](linear.md#dimension): The dimensions of kernel and image add up.
+   - *Needs* [What does equal dimension buy?](linear.md#dimension): For a linear map on a space of finite dimension the dimensions of kernel and image add up to the dimension of this space. From this one counts how many currents in a network can be chosen freely.
    - *Leads to* [What does a cone compare?](#complexes): Maps between complexes, and when two complexes have the same homology.
    - *For the writer:* The answer to the opening is $12-9+1=4$, and the example ends with it. Show the triangle before the general statement. The page may use from elsewhere: vector space, basis and dimension, and that the dimensions of kernel and image add up. Picture: a grid of three by three points with its four small squares, each with an arrow going round. The formula for $H_0$ is met again in every homology theory.
 
@@ -305,21 +305,114 @@ What a construction loses, and how to keep account of it.
 
 ### What is lost when an exact sequence passes through a construction?
 
-1. **What do maps and tensor products keep of an exact sequence?** 6 atoms.
-2. **What does chasing a diagram really prove?** 5 atoms.
-3. **Which modules lose nothing?** 5 atoms.
-   - *Needs, traced:* [Which abelian groups can always be divided?](groups.md#infinite-abelian)
-4. **What does one long sequence compute in four subjects?** *(bridge)* 6 atoms.
-   - Joins: [In how many ways can two modules be stuck together?](#extensions-modules) · [How can algebra count holes?](topology.md#homology) · [How does a map come apart into a base and a fibre?](topology.md#fibrations) · [What stops local choices from agreeing everywhere?](topology.md#sheaves)
+Take all linear maps from a module $M$, or all linear maps to $M$, or tensor with $M$. Each of these keeps one end of a short exact sequence and may lose the other. What is lost can be computed. One lifts an element, applies the map and sees by how much the lift fails, and the failures give the next terms of a longer sequence. For some modules $M$ nothing is ever lost. From a projective module every map can be lifted, to an injective one every map can be extended, and in a flat one the solutions of linear equations with the right side $0$ all come from the ring. Which modules these are depends on the ring.
+
+*What belongs here.* A reading belongs if it follows a sequence that is exact through one construction, and says what is lost or why nothing is. What exactness means belongs with exact sequences. How many extensions there are and what continues the lost end in all degrees belong with extensions of modules, and projective modules without a basis over rings that do not fall apart belong with $K_0$.
+
+1. **Which equations have more solutions after dividing out than before?** 2 atoms.
+   - *Answer:* The linear maps from a module $M$ with generators and relations into $A$ are the solutions in $A$ of the equations that the relations write down. If $A$ is a submodule of $B$, its solutions are the solutions in $B$ that lie in $A$. But a solution in the quotient $B/A$ need not come from a solution in $B$. For maps into a fixed module it is the other way round. A map from $B/A$ is a map from $B$ that vanishes on $A$, and a map from $A$ need not extend to $B$.
+   - *Opening:* Solve $4x=0$. Among the whole numbers there is one solution, and among the fractions there is one. Now count fractions modulo $1$, as on a clock where one hour is the whole circle. There are four solutions, $0,\frac14,\frac12$ and $\frac34$. This clock is the quotient $\mathbb Q/\mathbb Z$, and both $\mathbb Q$ and $\mathbb Z$ have only the solution $0$. Where do the three others come from?
+   - *Afterwards the reader can* read the linear maps from a module as the solutions of equations, and count them for cyclic groups
+   - *Afterwards the reader can* say which end of a short exact sequence survives, for maps from $M$ and for maps to $M$
+   - *Afterwards the reader can* find a solution in a quotient that does not come from above, and a map that does not extend
+   - *Needs* [When does a module have a basis?](rings.md#ring-actions): A linear map may be prescribed on generators if it respects the relations.
+   - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Exact sequences.
+   - *Helped by* [When may an argument pass from the quotient to the group?](groups.md#quotient-group): Two lifts of the same element differ by an element of the kernel.
+   - *Leads to* [Where does what is lost go?](#exact): The lift of $\frac14$ fails by $4\cdot\frac14=1$. What does this whole number know?
+   - *Leads to* [What does a section fail by?](groups.md#cocycle): There a representative is chosen in each class of a group. The choice fails to be a homomorphism by elements of the subgroup.
+   - *For the writer:* The wrong turn is to choose a fraction over the solution and to say that it solves the equation above. The word solves is wrong. The number $\frac14$ lies over the solution, and $4\cdot\frac14=1$ is not $0$. One only knows that the result is a whole number. Keep this $1$, since the next page begins with it. The proof that teaches most is Step 1 of mod.exact.hom.proof. A map that becomes zero on the right has its values in the kernel, and the kernel is $A$. Of mod.exact.false-exact show the half on linear maps. The half on tensor products was seen with modules. Then ask whether it is enough that a construction keeps injective and surjective maps. The doubles in mod.lost.false-ends-enough.witness keep both, and a hole appears in the middle. The picture shows the solutions of $4x=0$ three times, as one point on the line of whole numbers, one point on the line of fractions and four points on the circle, with arrows to the next. No arrow ends in the three new points. Close with x.mod.lost.fixed-points. In its last part conjugation takes the place of the equation. The number $-1$ is a square, but not of a number that conjugation fixes.
+2. **Where does what is lost go?** 3 atoms.
+   - *Answer:* Into the cokernel at the other end. Lift the element, apply the vertical map, and go back to the left. The result is known up to what the left vertical map reaches. This gives a map from the last kernel to the first cokernel that nobody had written down, and with it three kernels and three cokernels stand in one exact sequence.
+   - *Opening:* Take the four solutions of $4x=0$ on the clock of the fractions modulo $1$ again, that is $0,\frac14,\frac12,\frac34$. Lift each to a fraction and multiply by $4$. You get $0,1,2,3$. These are the four remainders modulo $4$. If you lift $\frac14$ to $\frac54$ instead, you get $5$, which is the same remainder. So what the lifts miss seems to be a remainder, and each remainder modulo $4$ occurs once. Now divide the whole numbers by $6$ and solve $4x=0$ in $\mathbb Z/6$. Which remainders modulo $4$ do you get this time?
+   - *Afterwards the reader can* compute the connecting map for a given diagram, and say why the choices do not matter
+   - *Afterwards the reader can* find the number of elements of $A/nA$ from a basis modulo torsion and the elements that $n$ kills
+   - *Afterwards the reader can* carry out a chase and name the hypothesis at each step
+   - *Afterwards the reader can* replace a chase through five columns by cutting the rows at the images and using the snake lemma once
+   - *Needs* [Which equations have more solutions after dividing out than before?](#exact): Solutions in a quotient that do not come from above.
+   - *Needs* [How does one follow an element through a diagram?](#sequences): How an element is moved through a diagram.
+   - *Needs* [What is left over if a sequence is not exact?](#sequences): Kernels, images and what lies between them.
+   - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): In a finite exact sequence of finite groups the sizes cancel in turn.
+   - *Needs* [When does the middle fall apart into the two ends?](#sequences): Over a quotient with a basis a sequence splits.
+   - *Needs* [Does a subspace still have a basis?](rings.md#pid-modules): A finitely generated abelian group without torsion has a basis.
+   - *Helped by* [May one choose an element that is not there?](categories.md#factorise): The same lemma in any abelian category, where there are no elements to choose.
+   - *Leads to* [What do a loop in a network, a full turn and a missing logarithm have in common?](#exact): Connecting maps find loops, turns and a missing logarithm, each from its own diagram.
+   - *Leads to* [Why do finitely many points generate all?](numbers.md#elliptic-curves): For a group $E(\mathbb Q)$ with finitely many generators, and four points that $2$ kills, the count says that $E(\mathbb Q)/2E(\mathbb Q)$ has $4\cdot2^r$ elements. In this way one finds bounds for the rank $r$.
+   - *Leads to* [What does the index count?](analysis.md#compact-operators): For operators with finite kernel and cokernel dimensions are subtracted, where here numbers of elements are divided.
+   - *For the writer:* The wrong turn is to say that $c\mapsto a'$ is a map from $\ker\gamma$ to $A'$. The two lifts of $\frac14$ give $1$ and $5$. It breaks at the words choose $b$. The repair is the theorem. Two lifts differ by an element of $A$, so the results differ by its image under $\alpha$, and the class in the cokernel stays. A chase may choose freely as long as it says where the choices die. The proof that teaches most is Step 1 of mod.exact.snake.proof. Show Steps 1, 3 and 4 in full, leave 2 and 5 to the reader with the diagram drawn, and give one line to 6. Then use all six terms in mod.lost.index-count. The count says that $|A/nA|$ and $|A[n]|$ have the fixed quotient $n^r$. In the opening with $\mathbb Z/6$ the connecting map goes to $\mathbb Z/4$ and has the values $0$ and $2$ only. By exactness its values are what the next map kills. This map is the multiplication by $6$ on $\mathbb Z/4$. For the fractions the next group was $0$, so every class was a value. The five lemma comes last, by cutting the rows into short ones. The comparison says which hypothesis serves which half. The picture shows the diagram once, with the kernels above and the cokernels below, and the path of $\frac14$ as one bent line through the fraction $\frac14$, the number $1$ and its class. The path of the lift $\frac54$ in a second colour ends at the same class. Close with x.mod.lost.snake.
+3. **From which modules can every map be lifted?** 2 atoms.
+   - *Answer:* From the modules with a basis, because there a map may be prescribed freely, from their direct summands, and from no others. These are the projective modules. It is the same to say that every short exact sequence that ends in the module splits. Whether an abelian group is projective depends on the ring that acts on it. The group with two elements is not projective over $\mathbb Z$ or $\mathbb Z/4$, and it is over $\mathbb Z/10$.
+   - *Opening:* On the first page a map from a group with four elements could not be lifted. With two elements it is the same. The map $\mathbb Z/4\to\mathbb Z/2$ is surjective, and one would like to choose over $1$ an element whose double is $0$. The elements over $1$ are $1$ and $3$, and neither will do. Now let the residues modulo $10$ act by multiplication, and take the group with the two elements $0$ and $5$. Let $M\to\{0,5\}$ be a surjective map of modules over $\mathbb Z/10$, and let $y$ be an element over $5$ whose double is not $0$. Can you make from $y$ another element over $5$ whose double is $0$? You need one multiplication.
+   - *Afterwards the reader can* lift a map from a module without a basis
+   - *Afterwards the reader can* decide which cyclic modules over $\mathbb Z/n$ are projective
+   - *Afterwards the reader can* pass between lifting, splitting and being a summand of a free module
+   - *Afterwards the reader can* say for which $n$ every sequence of $\mathbb Z/n$-modules splits
+   - *Needs* [Which equations have more solutions after dividing out than before?](#exact): What a sequence keeps for the maps from $M$.
+   - *Needs* [When does the middle fall apart into the two ends?](#sequences): Sequences that split, and when a cyclic group comes apart.
+   - *Needs* [When does a module have a basis?](rings.md#ring-actions): A map may be prescribed on a basis.
+   - *Helped by* [What can a matrix with $E^2=E$ look like?](rings.md#local): The finitely generated projective modules as the images of matrices with $E^2=E$.
+   - *Leads to* [Can what a group keeps always be split off?](groups.md#complete-reducibility): Let $G$ be a finite group whose order is not $0$ in the field $K$. By averaging every subspace that $G$ keeps has a complement that $G$ keeps. So every module over the group algebra $K[G]$ is projective, as every module over $\mathbb Z/n$ is if no square of a prime number divides $n$. The averaging works in every dimension, once a basis of the subspace has been extended.
+   - *Leads to* [Where do equations without a contradiction always have a solution?](#exact): Now turn all arrows round. Into which modules can every map be extended?
+   - *Leads to* [When do all solutions come from the ring?](#exact): Projective modules lose nothing in tensor products either. Which others have this property?
+   - *Leads to* [Which projective modules are not free?](rings.md#k0): Over some rings there are projective modules that are not free although the ring does not fall apart.
+   - *For the writer:* The multiplication is by $5$, since $5\cdot5=5$ and $2\cdot5y=0$. The wrong turn is to lift the value of the generator and to stop there. This is allowed on a basis and not on generators, as the relation $2\cdot1=0$ shows. The proof that teaches most is Step 4 of mod.exact.projective.proof. One lifts the values on a basis of the larger free module and restricts to the summand. The trick of Step 3, the free module on all elements of $P$, is worth a sentence, since it needs no knowledge of $P$. Then ask which groups $\mathbb Z/m$ are projective over $\mathbb Z/n$. The answer is the condition of coprime orders that the reader knows from the splitting of clocks. The second part of the theorem, for $n$ that no square of a prime number divides, can be folded after its first case $n=6$. The claim mod.exact.false-split protects the word splits. It is not enough that the modules fit. The picture shows $\mathbb Z/10$ as a table with two columns and five rows, with one row for each residue modulo $5$. The numbers $0$ and $5$ form the row of $0$. Beside it is $\mathbb Z/4$, where the group with two elements sits at the bottom and has no place beside it. Close with x.mod.lost.idempotent.
+4. **When do all solutions come from the ring?** 3 atoms.
+   - *Answer:* When the module is flat. A module $M$ over a commutative ring $R$ is flat if tensoring with it keeps every injective map injective. This holds exactly if every solution in $M$ of finitely many linear equations with the right side $0$ and coefficients in $R$ is a combination of solutions in $R$, with coefficients in $M$. Over a principal ideal domain flat means that no element other than $0$ is killed by a scalar other than $0$. In general this is not enough.
+   - *Opening:* In whole numbers the solutions of $4x=6y$ are the multiples of $(3,2)$. In real numbers they are the real multiples of $(3,2)$. Modulo $12$ there is one more kind. The pair $(0,6)$ is a solution, since $4\cdot0=0$ and $6\cdot6=36$ is $0$ as well, and no multiple of $(3,2)$ modulo $12$ is equal to it. Now take any equations with integer coefficients and the right side $0$, as many as you like, but finitely many. Is every real solution a sum of real multiples of integer solutions? And what do the real numbers have that the numbers modulo $12$ do not have?
+   - *Afterwards the reader can* find a solution in a module that does not come from the ring, or show that there is none
+   - *Afterwards the reader can* decide whether a sum of tensors is $0$, and write down the reason
+   - *Afterwards the reader can* decide whether a module over a principal ideal domain is flat
+   - *Afterwards the reader can* replace real solutions of equations with integer coefficients by integer ones
+   - *Needs* [What does a tensor product keep, and what does it destroy?](rings.md#modules-first): What a tensor product keeps, and that it may lose injectivity.
+   - *Needs* [Which equations have more solutions after dividing out than before?](#exact): Solutions in a module, in a submodule and in a quotient.
+   - *Needs* [Does a subspace still have a basis?](rings.md#pid-modules): Over a principal ideal domain a finitely generated module without torsion has a basis.
+   - *Needs* [From which modules can every map be lifted?](#exact): A projective module is a direct summand of a free one, and the group with two elements is projective over $\mathbb Z/6$.
+   - *Leads to* [What do Tor and Ext continue?](#extensions-modules): What a tensor product loses can be collected in a module of its own. How is it computed?
+   - *Leads to* [Where do equations without a contradiction always have a solution?](#exact): So far the right sides were $0$. If they are not, when is there a solution at all?
+   - *For the writer:* Say first what the page has to do with tensor products. A solution in $M$ is an element of $M^n$ that a matrix sends to $0$. The page shows that it comes from a tensor in $S\otimes M$, where $S$ is the kernel of the matrix in $R^n$, as soon as nothing is lost. The wrong turn is that in a module without torsion all solutions come from the ring. Over a principal ideal domain this is true. In the ideal $(x,y)$ of $K[x,y]$ the equation $y\cdot a=x\cdot b$ has the solution $(x,y)$. In the ring it comes from $(x,y)\cdot1$, and $1$ is not in the ideal. The proof that teaches most is Step 1 of mod.lost.flat-equations.proof. The solutions in $R$ are the kernel of a matrix, and tensoring this kernel with $M$ gives all solutions in $M$ exactly if nothing is lost. For the way back one must know when a sum of tensors is $0$. The lemma mod.lost.vanish says that there is always a finite reason, and that the reason may use elements of the larger module. This is the point where a submodule and the whole module may disagree. Show it in the example $2\otimes1=0$ in $\mathbb Z\otimes\mathbb Z/2$. The further element is $1$ in the left factor, with the right factor $0$. The coefficients are $1$ and $-2$, since $1\cdot2-2\cdot1=0$ and $-2\cdot1=0$ in $\mathbb Z/2$. In $2\mathbb Z\otimes\mathbb Z/2$ this element is missing. Step 3 of the proof on equations may be folded. Say that flat and projective are not the same. The fractions are flat over $\mathbb Z$ and are not projective. The picture shows the twelve by twelve grid of pairs modulo $12$ with the multiples of $(3,2)$ joined and the solutions of $4x=6y$ marked, among them those outside. Close with x.mod.lost.rational, where a positive real solution gives a positive one in whole numbers.
+5. **Where do equations without a contradiction always have a solution?** 5 atoms.
+   - *Answer:* In an injective module, one that receives an extension of every map from a submodule to the whole module. There even infinitely many equations with infinitely many unknowns have a solution, if no combination of them reads $0=e$ with $e\ne0$. Conversely this property makes a module injective, and it is enough to test systems with a single unknown. Over a principal ideal domain the injective modules are those in which one can divide by every scalar except $0$. The whole numbers are not injective, and the fractions modulo $1$ are.
+   - *Opening:* Look for whole numbers with $y_0=1+2y_1$, $y_1=2y_2$, $y_2=1+2y_3$, $y_3=2y_4$, and so on for ever. The first hundred equations are easy. Put $0$ for the last unknown and compute backwards. In the same way every finite number of them can be solved. Can all of them be solved at once? Compute $y_0$ for one, two, three and more equations, with $0$ for the last unknown. You get $1,1,5,5,21,21$, and it does not settle.
+   - *Afterwards the reader can* test by ideals whether a module is injective
+   - *Afterwards the reader can* decide whether a system with infinitely many unknowns can have a contradiction
+   - *Afterwards the reader can* find a map to $\mathbb Q/\mathbb Z$ that does not vanish at a given element
+   - *Afterwards the reader can* split off a cyclic subgroup of order $n$ from an abelian group that $n$ kills
+   - *Needs* [Which equations have more solutions after dividing out than before?](#exact): Maps as solutions of equations, and maps that do not extend.
+   - *Needs* [When does a module have a basis?](rings.md#ring-actions): A map may be prescribed on generators, also infinitely many, if it respects the relations.
+   - *Needs* [When does the middle fall apart into the two ends?](#sequences): A map onto a submodule that fixes it splits it off.
+   - *Helped by* [In how many forms does choice appear?](logic.md#choice): Zorn's lemma, which is used once and quoted.
+   - *Helped by* [How many constants does a linear system of differential equations leave free?](rings.md#pid-modules): Sequences and smooth functions are divisible over the polynomials.
+   - *Helped by* [What prevents a system from having a solution in whole numbers?](rings.md#pid-modules): Finitely many equations in whole numbers, where all moduli together decide.
+   - *Helped by* [Why is every finite abelian group a product of cyclic groups?](groups.md#fg-abelian): A map from a subgroup extended by one element.
+   - *Helped by* [Into which objects can every arrow be continued from a part to the whole?](categories.md#factorise): The same notion in any abelian category.
+   - *Leads to* [What does a subspace become among the measurements?](linear.md#dual): Over a field every vector outside a subspace is seen by a linear functional that vanishes on the subspace. Here every element outside a subgroup is seen by a map to $\mathbb Q/\mathbb Z$ that vanishes on the subgroup. Both follow from the extension of maps.
+   - *Leads to* [Which abelian groups can always be divided?](groups.md#infinite-abelian): Which abelian groups can be divided?
+   - *For the writer:* This page is the mirror image of the one on lifting. There the maps start in the module, and here they arrive in it. A module is injective exactly if the maps to it lose nothing. The wrong turn is that the endless system can be solved because every finite part can. For whole numbers it breaks, since $4^k$ divides $3y_0+1$ for every $k$. Among the fractions $-\frac13$ and $-\frac23$ in turn are a solution, and any other $y_0$ would do as well, because one may divide by $2$ at each step. Say what a contradiction is. The coefficients of a combination are scalars, so $2y=1$ is without contradiction over $\mathbb Z$. On the page on whole numbers fractions were allowed as coefficients. First read a system as a map. Its rows generate a submodule of a free module, and the right sides are a map on it. The step that teaches most is the second one of mod.exact.baer.proof. To extend a map to one more element $x$ one must respect all multiples $rx$ that are already there, and the scalars $r$ of these multiples form an ideal. Say why infinitely many steps succeed here. Each step keeps the map that it extends, so the union is a map. In the endless system the solutions of the finite parts do not extend one another. Zorn's lemma is only the last stroke. Then one unknown is enough, by a proof of three lines, and mod.lost.divisible-injective is two lines, since an ideal has one generator. A second trap is that injective always means divisible. The ring $\mathbb Z/4$ is injective over itself, and there $1$ is not divisible by $2$. The equation $2y=1$ has a contradiction there, since its double reads $0=2$. Every ring $\mathbb Z/n$ is injective over itself. So the endless system can be solved modulo every number, all equations at once. Of mod.lost.dual-test prove part (a) and fold part (b). That a cyclic subgroup of order $n$ splits off is known for finite groups. New is that the group may be infinite. The word character is not needed. The picture shows a staircase of unknowns, each one computed from the next, with no last step, and beside it one step of Baer with the ideal of the scalars $r$ for which $rx$ is already below. Close with x.mod.lost.extend.
+6. **What do a loop in a network, a full turn and a missing logarithm have in common?** *(bridge)* 3 atoms.
+   - *Answer:* Each is found by the connecting map of one diagram. Something is given on the whole and is replaced by something on each of two pieces. A loop is cut into two parts, and an angle or a logarithm is chosen on each piece. The failure is seen on the common part, as the ends of the cut loop or as the difference of the two choices. It is determined up to a change of the choices, and it is $0$ exactly if they can be made without a failure.
+   - *Opening:* Take two networks in the shape of a star, each with a centre and three wires. Neither has a loop. Join them at the three tips. Now there are loops. How many of them are independent? Two, one fewer than the points where the networks meet. No wire was added. Now take two trees, as large as you like, that share seven points and no wire. How many independent loops are there, and where did they come from?
+   - *Afterwards the reader can* count the loops of a network from two parts and what they have in common
+   - *Afterwards the reader can* compute the number of turns of a direction from two lifts
+   - *Afterwards the reader can* set up the two rows of a snake for a new problem that has two pieces
+   - *Afterwards the reader can* say in which of several similar sequences the snake lemma is the reason, and in which it is not
+   - *Needs* [Where does what is lost go?](#exact): The connecting map and the six terms.
+   - *Needs* [What is left over if a sequence is not exact?](#sequences): Loops and pieces of a network as kernel and cokernel, and independent loops.
+   - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): A long exact sequence is cut into short ones.
+   - *Helped by* [Where is surjectivity lost?](topology.md#sheaves): Choices of a direction in degrees around a lamp, on three pieces that do not agree.
+   - *Leads to* [How are holes computed from two halves?](topology.md#homology): Surfaces and higher holes from two halves.
+   - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): More than two pieces, and the rule that the disagreements must satisfy.
+   - *Leads to* [What does the long sequence compute?](topology.md#fibrations): A path in the base is lifted, and its end may lie elsewhere in the fibre.
+   - *Leads to* [What do Tor and Ext continue?](#extensions-modules): How is the sequence continued if a construction loses one end?
+   - Joins: [How can algebra count holes?](topology.md#homology) · [What stops local choices from agreeing everywhere?](topology.md#sheaves)
+   - *For the writer:* The wrong turn is that a loop in the union is a loop in one part plus a loop in the other. There are none in either star. It breaks when one cuts the loop at the tips. The part in the first star is no longer closed. Its boundary lies in the common part, and this boundary is the value of the connecting map. The proof that teaches most is the one of mod.lost.compass. There is one diagram, every group in it can be seen, and every cokernel can be computed. Do the network first, because there only finite sums occur. Then the needle. A compass is carried once round a circle, and its direction is a continuous function to the circle $\mathbb R/\mathbb Z$. On each half of the way the angle can be followed. At the first common point the two angles agree by choice, and at the second they differ by the number of turns. That a path in the circle lifts to the line is quoted, with a link. The logarithm is left to the last problem, which quotes that a holomorphic function without zeros has one on a slit plane. Readers without complex analysis stop after its first part. The theorem on long sequences comes at the end, as the snake lemma, used in each degree first for the two rows and then for the step between them. For the network there are only two degrees, and one use is enough. Be careful with the word same. For homology the snake lemma is the proof. For sheaves it is the proof if there are two pieces and lifts exist on both. For more pieces one compares the lifts directly. For fibrations the recipe is alike. A path lifts, and its end may be another element of the fibre. The needle is a true case of this, for the line over the circle. The count of loops uses that dimensions in an exact sequence cancel in turn. Prove this in a line by cutting the sequence into short ones, and link mod.exact.euler. The picture shows the same bent line three times below each other, for the loop, for the needle and for the function $z$. Close with x.mod.lost.pieces.
 
 <a id="extensions-modules"></a>
 
 ### In how many ways can two modules be stuck together?
 
 1. **What does a pair of extensions add up to?** 3 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
-2. **What do Tor and Ext continue?** 6 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](#exact)
+   - *Needs, traced:* [Where does what is lost go?](#exact) · [May one choose an element that is not there?](categories.md#factorise) · [Into which objects can every arrow be continued from a part to the whole?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
+2. **What do Tor and Ext continue?** 12 atoms.
+   - *Needs, traced:* [Where does what is lost go?](#exact)
 3. **What is common to extensions of modules and of groups?** *(bridge)* 5 atoms.
    - *Needs, traced:* [Which tables of errors come from a group?](groups.md#cocycle)
    - Joins: [What does a choice of representatives leave behind when it is not a homomorphism?](groups.md#cocycle)
@@ -343,7 +436,7 @@ What a construction loses, and how to keep account of it.
 2. **How is a total complex read by its rows?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does dividing out the kernel leave?](groups.md#homs) · [Which subgroups are kernels?](groups.md#homs) · [How do the cosets form a group?](groups.md#quotient-group)
 3. **What remains of complexes when only their homology counts?** 4 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What may be checked near each point?](rings.md#local)
+   - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [May one choose an element that is not there?](categories.md#factorise) · [Into which objects can every arrow be continued from a part to the whole?](categories.md#factorise) · [What may be checked near each point?](rings.md#local)
 
 <a id="spectral-sequences"></a>
 
@@ -374,7 +467,7 @@ Modules as diagrams of vector spaces.
 ### Is the decomposition into indecomposable pieces unique?
 
 1. **Why are local endomorphism rings enough?** 6 atoms.
-   - *Needs, traced:* [What is needed to do linear algebra without vectors?](categories.md#factorise)
+   - *Needs, traced:* [May one choose an element that is not there?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise)
 
 <a id="morita"></a>
 
@@ -408,7 +501,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 
 1. **What are its representations?** 5 atoms.
 2. **Where does it appear without being invited?** 4 atoms.
-   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="lie-classification"></a>
 
@@ -419,7 +512,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
    - *Needs, traced:* [What does a root system record?](#lie-classification)
 3. **What do the solids have to do with it?** *(bridge)* 3 atoms.
    - *Needs, traced:* [Which numbers can be degrees?](groups.md#characters) · [Which diagrams are possible?](#lie-classification)
-   - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations)
+   - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations)
 4. **How does a Lie algebra become a set of roots, and come back?** 3 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](linear.md#canonical) · [What does a root system record?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What are its representations?](#sl2)
 
@@ -428,7 +521,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 ### What labels the representations of a simple Lie algebra?
 
 1. **What happens for three by three matrices?** 4 atoms.
-   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [Which mirrors can meet?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What does one room between the mirrors know of all the others?](groups.md#reflections) · [Which mirrors can meet if whole numbers must stay whole?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
 
 ## Multiplications with symmetry
 
@@ -439,11 +532,11 @@ Clifford algebras, Hopf algebras and knots.
 ### What algebra does a quadratic form generate?
 
 1. **How does a sign rule make rotations?** 4 atoms.
-   - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
+   - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **Why does the table repeat after eight steps?** 3 atoms.
-   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
+   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What does a group become if one may also add?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.
-   - *Needs, traced:* [Which are there over the real numbers?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford)
+   - *Needs, traced:* [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 4. **What is the square root of the Laplace operator?** *(bridge)* 1 atoms.
 
 <a id="hopf-algebras"></a>
@@ -482,14 +575,14 @@ Algebra that does not say which algebra it is.
 ### When is a lattice a lattice of sets?
 
 1. **Which pictures are forbidden?** 6 atoms.
-   - *Needs, traced:* [What are the parts and quotients of an order?](logic.md#order-laws) · [What does a set of elements generate?](groups.md#subgroups)
+   - *Needs, traced:* [What does a set of elements generate?](groups.md#subgroups)
 2. **Which lattices come from Boolean spaces?** 2 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 3. **Is a proof with "and", "or" and "not" a calculation in an algebra?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to satisfy a law?](#laws) · [Why does everything that is true in every structure have a proof?](logic.md#truth)
    - *Missing, statement:* The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there. The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable.
 4. **Which lattices have a dimension?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Which pictures are forbidden?](#lattices) · [What are the parts and quotients of an order?](logic.md#order-laws)
+   - *Needs, traced:* [Which pictures are forbidden?](#lattices)
 
 ## Algebras that move
 

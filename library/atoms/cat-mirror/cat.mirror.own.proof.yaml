@@ -1,0 +1,62 @@
+id: cat.mirror.own.proof
+kind: proof
+cluster: cat-mirror
+status: draft
+title: Read a table by rows and by columns
+gist: A relation and the pairing of a group with its characters can both be read from either side.
+body: |-
+  *The argument*
+
+  *Step 1.* Turning relations round is an isomorphism from the category of relations to its opposite. Let $R$ be a relation from $A$ to $B$ and $S$ one from $B$ to $C$. The pair $(a,c)$ is in $S\circ R$ if and only if there is a $b$ with $(a,b)\in R$ and $(b,c)\in S$. Read from the other end, this says that $(c,a)$ is in the composite of the relation $S$ turned round and then $R$ turned round. The equality relation stays as it is. Doing it twice changes nothing, so it is an isomorphism. This proves (a).
+
+  *Step 2.* The rule $G\mapsto\widehat G$, $\varphi\mapsto\widehat\varphi$ is an equivalence from the opposite of the category of finite abelian groups to this category. The dual of a finite abelian group is a finite abelian group: its values are roots of unity of an order dividing $|G|$, so there are finitely many characters. We have $\widehat{\varphi\circ\chi}=\widehat\chi\circ\widehat\varphi$, since both send $\psi$ to $\psi\circ\varphi\circ\chi$, and $\widehat{1_G}$ is the identity. So the rule is a functor on the opposite category. Doing it twice sends $\varphi$ to $\widehat{\widehat\varphi}$. By [[ana.finfourier.bidual-natural]] the evaluations $\mathrm{ev}_G:G\to\widehat{\widehat G}$ form a natural transformation from the identity to this functor, and by [[grp.abelian.double-dual]] each of them is an isomorphism. The same family, with the inverse arrows, serves for the round trip in the opposite category. This proves (b).
+
+  *Step 3.* If $D:\mathcal C^{op}\to\mathcal C$ is an equivalence, then $D$ exchanges monic and epic arrows of $\mathcal C$, and $\mathcal C$ has an initial object exactly if it has a terminal one. An arrow $f$ is monic in $\mathcal C$ exactly if it is epic in $\mathcal C^{op}$ by [[cat.duality.notions]], and by [[cat.natural.equivalence-keeps]] this is so exactly if $D(f)$ is epic in $\mathcal C$. For epic arrows the argument is the same. If $A$ is initial in $\mathcal C$, it is terminal in $\mathcal C^{op}$, and so $D(A)$ is terminal in $\mathcal C$. If $A$ is terminal in $\mathcal C$, then $D(A)$ is initial. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.mirror.own
+requires:
+- atom: cat.examples.relations
+  capability: apply
+  reason: The composition of relations is turned round.
+- atom: grp.abelian.double-dual
+  capability: apply
+  reason: Evaluation is an isomorphism from a finite abelian group to its double dual.
+- atom: ana.finfourier.bidual-natural
+  capability: apply
+  reason: Evaluation agrees with homomorphisms.
+- atom: cat.natural.equivalence-keeps
+  capability: apply
+  reason: An equivalence keeps monic, epic, initial and terminal.
+- atom: cat.duality.notions
+  capability: apply
+  reason: These notions change places in the opposite category.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Turning relations round is an isomorphism from the category of relations to its opposite.
+  title: Relations
+- id: s2
+  output: The rule $G\mapsto\widehat G$, $\varphi\mapsto\widehat\varphi$ is an equivalence from the opposite of
+    the category of finite abelian groups to this category.
+  title: Finite abelian groups
+- id: s3
+  output: If $D:\mathcal C^{op}\to\mathcal C$ is an equivalence, then $D$ exchanges monic and epic arrows of $\mathcal
+    C$, and $\mathcal C$ has an initial object exactly if it has a terminal one.
+  title: What follows from an equivalence
+hypotheses:
+- hypothesis: The groups in (b) are finite and abelian.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/Own.lean
+  declaration: Arche.Lessons.Next.N6Mirror.Own.own
+  scope: All parts, by the steps of the prose. The categories are Mathlib's sets with relations and the full subcategory
+    of finite groups in the commutative groups, in any universe; characters have values in the nonzero complex numbers.
+    That evaluation is an isomorphism is taken from Mathlib, as the prose cites it, and its naturality is proved
+    directly; that equivalences keep monic, epic, initial and terminal, and that these change places in the opposite
+    category, is taken from the certificates of the cited atoms.

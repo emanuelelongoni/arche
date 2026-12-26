@@ -93,5 +93,19 @@ import Arche.Lessons.Next.N5Remainders.PrimePowers
 import Arche.Lessons.Next.N5Remainders.Reciprocals
 import Arche.Lessons.Next.N5Remainders.Values
 import Arche.Lessons.Next.N5Remainders.VectorSelections
+import Arche.Lessons.Next.N5SquareSums.FourOdd
+import Arche.Lessons.Next.N5SquareSums.FourSquaresByPairing
+import Arche.Lessons.Next.N5SquareSums.FourSquaresNoEvenCase
+import Arche.Lessons.Next.N5SquareSums.FractionsToIntegers
+import Arche.Lessons.Next.N5SquareSums.GapsAndNeighbours
+import Arche.Lessons.Next.N5SquareSums.GaussianFactors
+import Arche.Lessons.Next.N5SquareSums.Hexagons
+import Arche.Lessons.Next.N5SquareSums.HurwitzCount
+import Arche.Lessons.Next.N5SquareSums.MinusOne
+import Arche.Lessons.Next.N5SquareSums.NoOddRule
+import Arche.Lessons.Next.N5SquareSums.NoSingleGenerator
+import Arche.Lessons.Next.N5SquareSums.PiFromCounting
+import Arche.Lessons.Next.N5SquareSums.PowersOfTwo
+import Arche.Lessons.Next.N5SquareSums.Representations
 
 -- Certificates of lane n5 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n5` writes the imports.

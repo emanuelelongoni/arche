@@ -27,20 +27,20 @@ source:
 cited_uses:
 - atom: grp.actions.equivariant-map
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]],
-    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$",
-    proved inline).'
+    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$", proved
+    inline).'
 - atom: grp.actions.stabilisers-under-equivariant-maps
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]],
-    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$",
-    proved inline).'
+    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$", proved
+    inline).'
 - atom: grp.linear.point-stabiliser-structure
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]],
-    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$",
-    proved inline).'
+    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$", proved
+    inline).'
 - atom: grp.linear.projective-space-action
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]],
-    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$",
-    proved inline).'
+    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$", proved
+    inline).'
 proves: grp.linear.points-and-hyperplanes
 scope_review: reconciled
 references:
@@ -52,19 +52,18 @@ references:
 annotations:
   uses_note:
   - '[[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]],
-    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$",
-    proved inline).'
+    [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$", proved
+    inline).'
   packaging:
-  - Statements 1 and 2 direct; statement 3 by contradiction. One proof is given. Over $\mathbb{F}_q$ there
-    is also a proof using incidence. Let $M$ be the rational matrix with one row per point and one column
-    per hyperplane, with entry $1$ for incidence and $0$ otherwise. The diagonal entries of $MM^T$ are
-    $r=(q^{n-1}-1)/(q-1)$, the number of hyperplanes through a point. The off-diagonal entries are $s=(q^{n-2}-1)/(q-1)$,
-    the number through the line spanned by two distinct points. Both counts follow by counting nonzero
-    linear forms on the corresponding quotient and dividing by $q-1$. Thus $MM^T=(r-s)I+sJ$, where $J$
-    is the all-ones matrix. It is positive definite since $r-s=q^{n-2}>0$ and $s\ge0$. The point and hyperplane
-    counts agree, so $M$ is square and invertible. It intertwines the permutation matrices of the two
-    actions, by preservation of incidence. Those matrices therefore have the same trace, which counts
-    their fixed objects.
+  - Statements 1 and 2 direct; statement 3 by contradiction. One proof is given. Over $\mathbb{F}_q$ there is also
+    a proof using incidence. Let $M$ be the rational matrix with one row per point and one column per hyperplane,
+    with entry $1$ for incidence and $0$ otherwise. The diagonal entries of $MM^T$ are $r=(q^{n-1}-1)/(q-1)$, the
+    number of hyperplanes through a point. The off-diagonal entries are $s=(q^{n-2}-1)/(q-1)$, the number through
+    the line spanned by two distinct points. Both counts follow by counting nonzero linear forms on the corresponding
+    quotient and dividing by $q-1$. Thus $MM^T=(r-s)I+sJ$, where $J$ is the all-ones matrix. It is positive definite
+    since $r-s=q^{n-2}>0$ and $s\ge0$. The point and hyperplane counts agree, so $M$ is square and invertible. It
+    intertwines the permutation matrices of the two actions, by preservation of incidence. Those matrices therefore
+    have the same trace, which counts their fixed objects.
 techniques:
 - atom: tech.dualise-the-statement
   citation: A hyperplane is the kernel of a row, so hyperplanes become points and g becomes its inverse transpose.
@@ -77,13 +76,19 @@ requires:
   reason: Turn fixed hyperplanes into fixed points of the inverse transpose and transport their linear forms.
 - atom: grp.order.basis-exists
   capability: apply
-  reason: Extend a basis of the image to count the dimension of the annihilator and compare the fixed sets
-    on equal-dimensional eigenspaces.
+  reason: Extend a basis of the image to count the dimension of the annihilator and compare the fixed sets on equal-dimensional
+    eigenspaces.
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: Compare eigenspace dimensions of a matrix and its transpose by identifying the dimension of the kernel
     of the dual map.
 - atom: grp.linear.point-stabiliser-structure
   capability: apply
-  reason: Use the subgroup of row additions and the elementary matrices in the bottom block to exclude a fixed
-    hyperplane for the special linear point stabiliser.
+  reason: Use the subgroup of row additions and the elementary matrices in the bottom block to exclude a fixed hyperplane
+    for the special linear point stabiliser.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace1/Hyperplanes.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace1.Hyperplanes.hyperplanes
+  scope: Duality, the fixed-set bijection via projectivized eigenspaces of the matrix and transpose, finite counts,
+    identity of the actions in dimension two and inequivalence for all four groups in higher dimension. Combines
+    the two row-index cases into one shear.

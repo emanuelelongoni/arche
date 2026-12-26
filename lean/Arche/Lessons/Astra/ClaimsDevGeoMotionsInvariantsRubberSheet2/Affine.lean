@@ -1,3 +1,6 @@
+import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Metric
+import Mathlib.Geometry.Euclidean.Angle.Incenter
+import Mathlib.Geometry.Euclidean.Circumcenter
 import Arche.Drills.Items.ThreePoints
 namespace Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Affine
 open Arche.Drills.Items.ThreePoints
@@ -124,6 +127,38 @@ theorem sheet_words :
     rw [← hF, shift, map_add, map_add, map_smul, map_smul, map_smul,
       shift A, shift B, shift C, show c = 1 - a - b by linarith]
     module
+
+
+
+open EuclideanGeometry
+
+/-- Distinguish the metric constructions from the truth of their conclusions. -/
+theorem test_on_one :
+    (∀ Q, Kept Q → (∀ A B C, Tri A B C → EqualSides A B C → Q A B C) →
+      ∀ A B C, Tri A B C → Q A B C) ∧
+    (∀ (g : Aff ℝ E) (A B C S : E), OnMedians A B C S →
+      OnMedians (g.1 A) (g.1 B) (g.1 C) (g.1 S)) ∧
+    Kept MediansMeet ∧ Kept Quarter ∧ Kept MidlinesParallel ∧
+    (∀ A B C, Tri A B C → MediansMeet A B C ∧ Quarter A B C ∧ MidlinesParallel A B C) ∧
+    Metric.Fails ∧
+    ∀ A B C, Tri A B C →
+      (∃ I : E, ∠ B A I = ∠ I A C ∧ ∠ C B I = ∠ I B A ∧ ∠ A C I = ∠ I C B) ∧
+      (∃ O : E, dist O A = dist O B ∧ dist O B = dist O C) := by
+  refine ⟨fun T => carry, fun g _ _ _ _ => onMedians_image g, mediansMeet_kept,
+    quarter_kept, midlinesParallel_kept, fun A B C _ =>
+      ⟨mediansMeet A B C, quarter A B C, midlinesParallel A B C⟩,
+    Metric.fails, ?_⟩
+  intro A B C ht
+  let t : Affine.Triangle ℝ E := ⟨![A,B,C], affineIndependent_iff_not_collinear_set.mpr ht⟩
+  have dist_eq := t.dist_circumcenter_eq_circumradius
+  refine ⟨⟨t.incenter, ?_, ?_, ?_⟩, ⟨t.circumcenter, ?_, ?_⟩⟩
+  · exact t.angle_incenter (i₁ := 0) (i₂ := 1) (i₃ := 2) (by decide) (by decide) (by decide)
+  · exact t.angle_incenter (i₁ := 1) (i₂ := 2) (i₃ := 0) (by decide) (by decide) (by decide)
+  · exact t.angle_incenter (i₁ := 2) (i₂ := 0) (i₃ := 1) (by decide) (by decide) (by decide)
+  · rw [dist_comm _ A, dist_comm _ B]
+    exact (dist_eq 0).trans (dist_eq 1).symm
+  · rw [dist_comm _ B, dist_comm _ C]
+    exact (dist_eq 1).trans (dist_eq 2).symm
 
 end
 

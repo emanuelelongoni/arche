@@ -1,0 +1,54 @@
+id: geo.table.pascal-converse.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Four zeros of a cubic on one line
+gist: A combination of two products of three sides vanishes at four points of the line, so the line is a factor
+  and a conic is left.
+body: |-
+  *The argument*
+
+  Let $m$ be a line that contains $X,Y,Z$.
+
+  *Step 1.* The points $X,Y,Z$ are different. If $X=Y$, this point lies on $p_1p_2$ and $p_2p_3$, so it is $p_2$. But it also lies on $p_4p_5$, and no three of the points lie on one line. If $X=Z$, it lies on $p_1p_2$ and $p_6p_1$, so it is $p_1$, and it lies on $p_4p_5$. If $Y=Z$, it lies on $p_2p_3$ and $p_3p_4$, so it is $p_3$, and it lies on $p_5p_6$.
+
+  *Step 2.* No $p_i$ lies on $m$. If $m$ were equal to $p_1p_2$, then $Y$ would be the common point $p_2$ of $m$ and $p_2p_3$, but $Y$ lies on $p_5p_6$. If $m=p_4p_5$, then $Y$ would be the common point $p_5$ of $m$ and $p_5p_6$, but $Y$ lies on $p_2p_3$. If $m=p_2p_3$, then $X=p_2$, but $X$ lies on $p_4p_5$. If $m=p_5p_6$, then $X=p_5$, but $X$ lies on $p_1p_2$. Now let $p_i\in m$. For $i=1,2$ we have $X\ne p_i$, because $X$ lies on $p_4p_5$. So $m$ contains two points of $p_1p_2$ and is equal to it. For $i=4,5$ in the same way $m=p_4p_5$, for $i=3$ we have $Y\ne p_3$ and $m=p_2p_3$, and for $i=6$ we have $Y\ne p_6$ and $m=p_5p_6$. All these cases are excluded.
+
+  *Step 3.* The polynomial $Q$ exists. The five lines from $p_1$ to the other points are different, and there are $|K|+1$ lines through $p_1$. So $|K|\ge4$, and $m$ has at least five points. Let $r$ be a point of $m$ other than $X,Y,Z$. Let $\ell_{ij}$ be a linear form that is $0$ on the line $p_ip_j$, and let
+  $$f=\ell_{12}\,\ell_{34}\,\ell_{56},\qquad g=\ell_{23}\,\ell_{45}\,\ell_{61}.$$
+  None of the six sides is $m$, so each has only one point in common with $m$, and this is $X$, $Y$ or $Z$. So $g(r)\ne0$. Let $h=f-\lambda g$ with $\lambda=\frac{f(r)}{g(r)}$. As $\ell_{12}$ is not a multiple of a factor of $g$, $f$ is not a multiple of $g$, and $h\ne0$. Now $f$ and $g$ are $0$ at $X$, $Y$ and $Z$, and at all $p_i$. So $h$ is $0$ at the four points $X,Y,Z,r$ of $m$. It has the degree three, so it is $0$ on $m$ as a polynomial, and $h=\ell\,Q$, where $\ell$ is a linear form that is $0$ on $m$. Then $Q\ne0$ has the degree two. At $p_i$ we have $h=0$ and $\ell\ne0$, so $Q(p_i)=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.pascal-converse
+relations:
+- relation: same-idea-as
+  target: geo.projective.pascal.proof
+  reason: There a seventh zero on the conic makes the conic a factor.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The points $X,Y,Z$ are different.
+  title: Three different points
+- id: s2
+  output: No $p_i$ lies on $m$.
+  title: No corner is on the line
+  after:
+  - s1
+- id: s3
+  output: The polynomial $Q$ exists.
+  title: The cubic
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/PascalConverse.lean
+  declaration: Arche.Lessons.Next.N10Table.PascalConverse.pascal_converse
+  scope: 'The full statement over every field, with points of Mathlib''s projective plane and Q as a polynomial
+    in three variables; X, Y, Z are any common points of the opposite sides. The three steps of the prose: X, Y,
+    Z are different, no corner lies on their line m, and f - λg has the four zeros X, Y, Z, r on m and is divisible
+    by its linear form. The fourth point r is found by projecting the five other corners from the first one to m,
+    which replaces the count of |K| + 1 points on a line.'

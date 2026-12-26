@@ -1,0 +1,46 @@
+id: geo.table.by-motion.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Turn, shift, compare signs
+gist: Perpendicular eigenvectors remove the mixed term, and squares are completed.
+body: |-
+  *The argument*
+
+  *Step 1.* We may assume that $f=\lambda x^2+\mu y^2+px+qy+r$ with $(\lambda,\mu)\ne(0,0)$. The part of degree two of $f$ is $\langle AX,X\rangle$ with a symmetric matrix $A\ne0$. By [[lin.spectral.real-spectral]] there is an orthonormal basis of eigenvectors. In the coordinates of this basis there is no term with $xy$, and the change of coordinates keeps distances.
+
+  *Step 2.* The claim holds if $\lambda\mu\ne0$. A shift removes the terms of degree one, and the equation is $\lambda x^2+\mu y^2=t$. If $t=0$, the set is one point for equal signs of $\lambda$ and $\mu$, and two lines through $0$ for different signs. Let $t\ne0$, and write $\frac{x^2}A+\frac{y^2}B=1$ with $A=\frac t\lambda$, $B=\frac t\mu$. If both are positive, this is an ellipse, after an exchange of the coordinates if $A<B$. If one is negative, it is a hyperbola, after an exchange if $A<0$. If both are negative, the set is empty.
+
+  *Step 3.* The claim holds if one of $\lambda,\mu$ is $0$. After an exchange let $\lambda=0$. A shift of $y$ gives $\mu y^2+px+r=0$. If $p\ne0$, a shift of $x$ gives $y^2=-\frac p\mu x$, and with $-x$ in place of $x$, if necessary, this is $y^2=4p'x$ with $p'>0$. If $p=0$, the equation $y^2=-\frac r\mu$ gives two lines, one line or the empty set. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.by-motion
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: A symmetric matrix has an orthonormal basis of eigenvectors.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $f=\lambda x^2+\mu y^2+px+qy+r$ with $(\lambda,\mu)\ne(0,0)$.
+  title: No mixed term
+- id: s2
+  output: The claim holds if $\lambda\mu\ne0$.
+  title: Two squares
+  after:
+  - s1
+- id: s3
+  output: The claim holds if one of $\lambda,\mu$ is $0$.
+  title: One square
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/ByMotion.lean
+  declaration: Arche.Lessons.Next.N10Table.ByMotion.by_motion
+  scope: 'The full statement for a polynomial in two variables with the total degree 2, along the three steps: eigenvectors
+    of the symmetric matrix by Mathlib''s spectral theorem, shifts, exchange of the coordinates, change of a sign,
+    and the comparison of signs.'

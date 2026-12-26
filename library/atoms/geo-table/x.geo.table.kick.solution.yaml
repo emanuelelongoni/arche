@@ -1,0 +1,51 @@
+id: x.geo.table.kick.solution
+kind: solution
+cluster: geo-table
+status: draft
+title: One number for each direction
+gist: Compute the product of the distances of the foci from the first line.
+body: |-
+  *The answer*
+
+  (a) Never for $t^2>7$, always for $t^2<7$, and through a focus for $t^2=7$. (b) For $t=4$ and $t=-4$. The ball runs around the rhombus with the corners $(0,\pm3)$ and $(\pm4,0)$, and the way is $20$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Here $c^2=7$. The line through $(0,3)$ and $(t,0)$ is $3x+ty=3t$. After division by $\sqrt{9+t^2}$ we get $u^2=\frac9{9+t^2}$ and $w^2=\frac{9t^2}{9+t^2}$. So $k=\frac{9(t^2-7)}{9+t^2}$. By [[geo.table.caustic]] all lines of the path have this number, and its sign gives the three cases. For $k>0$ no line of the path separates the foci or contains one of them, so none meets the segment between them. For $k<0$ each line crosses this segment, and it does so inside the table, on the chord between two bounces.
+
+  *Step 2.* Part (b) holds. By [[geo.table.focal-product]] the line touches the ellipse with the half axes $\sqrt{k+7}$ and $\sqrt k$ for $k>0$. So $k=\frac{81}{25}$, that is, $25(t^2-7)=9(9+t^2)$, and $t^2=16$. For $t=4$ the first bounce is at $(4,0)$. The tangent there is vertical, so the ball goes on to $(0,-3)$. In the same way it goes to $(-4,0)$ and back to $(0,3)$. The four sides have the length $5$. For $t=-4$ the ball runs the other way round. This is a case of [[geo.table.box]], where the length is $4\sqrt{16+9}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.table.kick
+requires:
+- atom: geo.table.caustic
+  capability: apply
+  reason: The number k stays the same along the path.
+- atom: geo.table.box
+  capability: apply
+  reason: It describes the paths that touch the inner ellipse.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The number
+- id: s2
+  output: Part (b) holds.
+  title: Four bounces
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/Kick.lean
+  declaration: Arche.Lessons.Next.N10Table.Kick.kick
+  scope: 'Both parts for every path that starts in (0, 3) towards (t, 0) with -4 ≤ t ≤ 4, and that such a path exists.
+    In (a) each of the three cases is an equivalence for the ways between all consecutive bounces: disjoint from
+    the closed segment between the foci exactly for t² > 7, meeting it without containing a focus exactly for t²
+    < 7, containing a focus exactly for t² = 7. In (b) the line is a tangent exactly for t = ±4, the corners are
+    computed bounce by bounce, and the way back to (0, 3) has the length 20. The remark that this is a case of geo.table.box
+    is not used.'

@@ -1,0 +1,24 @@
+id: geo.table.folds
+kind: statement
+cluster: geo-table
+status: draft
+title: Tangents by folding
+gist: Lay one focus on the points of a circle around the other one, and the creases are the tangents of the ellipse.
+body: |-
+  Let $a>b>0$, and let $F_1$, $F_2$ be the foci of the ellipse $S$ with the half axes $a$ and $b$. Let $K$ be the circle with the centre $F_2$ and the radius $2a$. For $G\in K$ let $\ell_G$ be the line of all points that have the same distance from $F_1$ and $G$. If one folds the paper so that $F_1$ comes to lie on $G$, then $\ell_G$ is the crease.
+
+  (a) For every $G\in K$ the line $\ell_G$ is the tangent of $S$ at the point in which it meets the segment from $F_2$ to $G$.
+
+  (b) Every tangent of $S$ is $\ell_G$ for exactly one $G\in K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.reflection
+  capability: read
+  reason: It defines the tangent and gives the mirror image of a focus.
+relations:
+- relation: equivalent-to
+  target: geo.conics.reflection
+  reason: The mirror images of one focus are the points of the circle.

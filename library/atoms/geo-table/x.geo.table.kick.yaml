@@ -1,0 +1,27 @@
+id: x.geo.table.kick
+kind: problem
+cluster: geo-table
+status: draft
+title: Kick a ball on an elliptic table
+gist: From one point of the edge the direction decides whether the ball goes around the foci, between them or through
+  them.
+body: |-
+  On the table with the edge $\frac{x^2}{16}+\frac{y^2}9=1$ a ball lies at the point $(0,3)$ of the edge. It is kicked towards the point $(t,0)$ with $-4\le t\le4$ and runs on for ever, reflected by the edge.
+
+  (a) For which $t$ does the ball never cross the segment between the foci, for which $t$ does it cross it between any two bounces, and for which $t$ does it pass through a focus between any two bounces?
+
+  (b) For which $t$ does the first line touch the ellipse with the half axes $\frac{16}5$ and $\frac95$? Describe the path of the ball for these $t$, and find the length of the way until it is back at $(0,3)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.table.caustic
+  capability: apply
+  reason: The number k stays the same along the path.
+exercises:
+- atom: geo.table.caustic
+  capability: apply
+cue: named
+difficulty:
+- length

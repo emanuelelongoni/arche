@@ -1,0 +1,31 @@
+id: geo.table.which-cones
+kind: statement
+cluster: geo-table
+status: draft
+title: Which conics does one cone contain?
+gist: Every cone contains every ellipse, but a hyperbola only if it is not too open for the cone.
+body: |-
+  Let $C$ be the cone with the axis $\mathbb Rn$ and the half angle $\alpha$, $0<\alpha<\frac\pi2$, and let $E$ be the plane $\langle X,m\rangle=\delta$ with $|m|=|n|=1$, $\delta>0$ and $\kappa=\langle m,n\rangle\ge0$.
+
+  (a) If $\kappa\ne\sin\alpha$, let $a$ and $b$ be the half axes of the ellipse or hyperbola $E\cap C$, and let $c$ be half the distance of its foci. Then
+  $$\frac ca=\frac{\sqrt{1-\kappa^2}}{\cos\alpha},$$
+  and $b^2$ is the product of the radii of the two spheres that touch $C$ and $E$.
+
+  (b) For every ellipse there are $m$ and $\delta$ such that $E\cap C$ is congruent to it. For a hyperbola with the numbers $a$, $b$, $c$ this holds if and only if $\frac ca\le\frac1{\cos\alpha}$.
+
+  (c) The plane $\langle X,m\rangle=0$ through the apex contains no line of the cone if $\kappa>\sin\alpha$, exactly one if $\kappa=\sin\alpha$, and exactly two if $\kappa<\sin\alpha$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.dandelin-ellipse
+  capability: read
+  reason: It fixes the notation and treats the ellipse.
+- atom: geo.conics.dandelin-hyperbola
+  capability: read
+  reason: It treats the hyperbola.
+relations:
+- relation: generalises
+  target: geo.table.eg-cone
+  reason: There one ellipse is found on one cone.

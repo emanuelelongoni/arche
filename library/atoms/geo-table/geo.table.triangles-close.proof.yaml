@@ -1,0 +1,48 @@
+id: geo.table.triangles-close.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Five common tangents
+gist: Both triangles lie around one conic, and it shares five tangents with the inner ellipse.
+body: |-
+  *The argument*
+
+  Let $ABC$ be the given triangle. If $A'$ is one of its corners, say $A$, then the two tangents through it are $AB$ and $AC$, and the line $B'C'$ is $BC$. So let $A'\notin\{A,B,C\}$.
+
+  *Step 1.* The points $A,B,C,A',B',C'$ are different. The two tangents through $A'$ are different and pass through the interior of $S$. So $A'$, $B'$, $C'$ are different. Suppose that $B'$ is a corner of the first triangle, say $A$. The line $A'A$ is a tangent of $D$ through $A$, so it is $AB$ or $AC$. But the second points of $S$ on these lines are $B$ and $C$, and $A'$ is neither. The same holds for $C'$.
+
+  *Step 2.* The line $B'C'$ is a tangent of $D$. Both ellipses are given by invertible symmetric matrices. By [[geo.table.two-triangles]] the six sides are tangents of $\Gamma_N$ for some $N$. The five lines $AB$, $BC$, $CA$, $A'B'$, $A'C'$ are also tangents of $D$, given by a matrix $N_0$. As points of the dual plane these five are zeros of $u^TN^{-1}u$ and of $u^TN_0^{-1}u$. No four of them pass through one point, because through a point pass at most two tangents of an ellipse. By [[geo.projective.five-points]] $N$ and $N_0$ are proportional. So $B'C'$ is a tangent of $D$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.triangles-close
+requires:
+- atom: geo.table.two-triangles
+  capability: apply
+  reason: The six sides touch one conic.
+- atom: geo.projective.five-points
+  capability: apply
+  reason: In the dual plane five tangents determine a conic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The points $A,B,C,A',B',C'$ are different.
+  title: Six different points
+- id: s2
+  output: The line $B'C'$ is a tangent of $D$.
+  title: The same conic
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/TrianglesClose.lean
+  declaration: Arche.Lessons.Next.N10Table.TrianglesClose.triangles_close
+  scope: The full statement for any two ellipses in the coordinate plane, given by positive definite quadratic equations.
+    A line is a tangent if it has exactly one point in common with the ellipse, and this is proved to agree with
+    the tangents of the conic. The two different tangents through A' are given, and B' and C' are defined by the
+    intersections {A', B'} and {A', C'} of these lines with S; that a point of S has exactly two tangents to D is
+    not stated (that it has at most two is proved for the second points on S). The case of a corner and the two
+    steps follow the prose, with the matrix from geo.table.two-triangles.proof and the uniqueness from the certified
+    geo.projective.five-points.

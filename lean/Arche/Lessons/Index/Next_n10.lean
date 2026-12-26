@@ -46,5 +46,21 @@ import Arche.Lessons.Next.N10Shapes.Sides
 import Arche.Lessons.Next.N10Shapes.Sphere
 import Arche.Lessons.Next.N10Shapes.Turns
 import Arche.Lessons.Next.N10Shapes.Well
+import Arche.Lessons.Next.N10Table.Box
+import Arche.Lessons.Next.N10Table.ByMotion
+import Arche.Lessons.Next.N10Table.Caustic
+import Arche.Lessons.Next.N10Table.CentredCircle
+import Arche.Lessons.Next.N10Table.EgCone
+import Arche.Lessons.Next.N10Table.EqualLengths
+import Arche.Lessons.Next.N10Table.FocalProduct
+import Arche.Lessons.Next.N10Table.FocalRay
+import Arche.Lessons.Next.N10Table.Folds
+import Arche.Lessons.Next.N10Table.Kick
+import Arche.Lessons.Next.N10Table.Nails
+import Arche.Lessons.Next.N10Table.PascalConverse
+import Arche.Lessons.Next.N10Table.Rational
+import Arche.Lessons.Next.N10Table.TrianglesClose
+import Arche.Lessons.Next.N10Table.TwoTriangles
+import Arche.Lessons.Next.N10Table.WhichCones
 
 -- Certificates of lane n10 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n10` writes the imports.

@@ -1,0 +1,55 @@
+id: geo.table.equal-lengths.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: The derivative of the length is zero
+gist: When the starting point moves, each corner changes the length by a product with a vector that is perpendicular
+  to its motion.
+body: |-
+  *The argument*
+
+  *Step 1.* The two tangents of $D$ through a point $P\in S$ are mirror images of each other in the tangent $t$ of $S$ at $P$. Let $L$ be one of them. Its mirror image $L'$ has the same number $k$ by [[geo.table.caustic]], so it touches $D$ too by [[geo.table.focal-product]]. So the reflection permutes the two tangents. If it left both in place, each of them would be $t$ or perpendicular to $t$. As they are different, one of them would be $t$. But $t$ has no point inside $S$, so it is not a tangent of $D$. So the reflection exchanges them. In particular the points $P,T(P),T^2(P),\dots$ are the path of a ball.
+
+  *Step 2.* If $P(\theta)$ runs through $S$ in a differentiable way, so does $T(P(\theta))$. An affine map carries $S$ to the unit circle and $D$ to another ellipse inside it, and it carries tangents to tangents. If it changes left and right, $T$ becomes its inverse. For the unit circle [[geo.conics.tangent-map]] (a) says that $\beta\circ\alpha^{-1}$ and its inverse are continuously differentiable.
+
+  *Step 3.* The length does not depend on $P$. Let $P(\theta)=(a\cos\theta,b\sin\theta)$, where $a,b$ are the half axes of $S$, and let $P_i(\theta)=T^i(P(\theta))$, so $P_n=P_0$. Let $u_i$ be the unit vector in the direction from $P_i$ to $P_{i+1}$, with the indices modulo $n$. The length $|P_{i+1}-P_i|$ has the derivative $\langle P_{i+1}'-P_i',u_i\rangle$. Sum over $i$ and collect the terms with $P_i'$. The derivative of the whole length is
+  $$\sum_{i=0}^{n-1}\langle P_i',\,u_{i-1}-u_i\rangle .$$
+  By the first step $u_i$ is the mirror image of $u_{i-1}$ in the tangent of $S$ at $P_i$. So $u_{i-1}-u_i$ is perpendicular to this tangent. But $P_i'$ is a vector along the tangent. So each term is $0$, and the length is constant. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.equal-lengths
+requires:
+- atom: geo.table.caustic
+  capability: apply
+  reason: The two tangents to the inner ellipse are mirror images.
+- atom: geo.conics.tangent-map
+  capability: apply
+  reason: The map is continuously differentiable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two tangents of $D$ through a point $P\in S$ are mirror images of each other in the tangent $t$ of
+    $S$ at $P$.
+  title: The two tangents at a corner
+- id: s2
+  output: If $P(\theta)$ runs through $S$ in a differentiable way, so does $T(P(\theta))$.
+  title: The map is smooth
+- id: s3
+  output: The length does not depend on $P$.
+  title: The derivative
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/EqualLengths.lean
+  declaration: Arche.Lessons.Next.N10Table.EqualLengths.equal_lengths
+  scope: 'The points P, T(P), T²(P), … are the path of a ball, and if Tⁿ is the identity, the length of the closed
+    path does not depend on P. S has the half axes a > b on the coordinate axes and D the half axes a'', b'' with
+    a² - b² = a''² - b''², which is the general case after a choice of coordinates; n is arbitrary, so n ≥ 3 is
+    not used. The three steps of the prose: the reflection exchanges the two tangents, T is differentiable by the
+    certified geo.conics.tangent-map, and the derivative of the length is a sum that vanishes. The sum is collected
+    as a telescoping sum over 0, …, n - 1 instead of indices modulo n.'

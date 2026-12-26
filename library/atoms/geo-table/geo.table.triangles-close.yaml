@@ -1,0 +1,19 @@
+id: geo.table.triangles-close
+kind: statement
+cluster: geo-table
+status: draft
+title: If one triangle fits, all do
+gist: If one triangle has its corners on an ellipse and its sides touch a smaller ellipse, then every point of the
+  outer ellipse is a corner of such a triangle.
+body: Let $S$ and $D$ be ellipses in $\mathbb R^2$ such that $D$ lies in the interior of $S$. Suppose that there
+  is a triangle with its corners on $S$ whose three sides lie on tangents of $D$. Let $A'$ be any point of $S$,
+  and let $B'$ and $C'$ be the second points of $S$ on the two tangents of $D$ through $A'$. Then the line $B'C'$
+  is a tangent of $D$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: specialises
+  target: geo.conics.poncelet
+  reason: It is the case of three steps, with a proof by lines alone.

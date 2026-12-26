@@ -1,0 +1,54 @@
+id: geo.table.which-cones.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Two sums and two products
+gist: The half axes follow from the centres of the two spheres, and the shape depends only on the angle between
+  plane and axis.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\kappa>\sin\alpha$. By [[geo.conics.dandelin-ellipse]] $2a=(s_2-s_1)\cos\alpha$ and $2c=(s_2-s_1)\sqrt{1-\kappa^2}$. This gives $\frac ca$. Moreover $s_2-s_1=\frac{2\delta\sin\alpha}{\kappa^2-\sin^2\alpha}$ and $s_1s_2=\frac{\delta^2}{\kappa^2-\sin^2\alpha}$. So
+  $$b^2=a^2-c^2=\tfrac14(s_2-s_1)^2(\kappa^2-\sin^2\alpha)=\frac{\delta^2\sin^2\alpha}{\kappa^2-\sin^2\alpha}=(s_1\sin\alpha)(s_2\sin\alpha).$$
+  Let $\kappa<\sin\alpha$. By [[geo.conics.dandelin-hyperbola]] the same holds with $s_1-s_2=\frac{2\delta\sin\alpha}{\sin^2\alpha-\kappa^2}$ and $s_1|s_2|=\frac{\delta^2}{\sin^2\alpha-\kappa^2}$, and $b^2=c^2-a^2$ is $\frac14(s_1-s_2)^2(\sin^2\alpha-\kappa^2)=s_1|s_2|\sin^2\alpha$.
+
+  *Step 2.* Part (b) holds. An ellipse or a hyperbola is known up to a motion from $a$ and $c$. Conversely the set of its points determines the kind, $a$ and $c$: an ellipse is bounded and a hyperbola is not connected, unlike a parabola, the points of the curve nearest to its centre of symmetry or farthest from it give the half axis $a$, and the equation then gives $b$. Let $\varepsilon=\frac ca$, so $0\le\varepsilon<1$ for an ellipse and $\varepsilon>1$ for a hyperbola. By (a) we need $\kappa^2=1-\varepsilon^2\cos^2\alpha$. For $0\le\varepsilon<1$ this number lies in $(\sin^2\alpha,1]$, so there is $\kappa$ with $\sin\alpha<\kappa\le1$. For $\varepsilon>1$ it is less than $\sin^2\alpha$, and it is at least $0$ exactly if $\varepsilon\le\frac1{\cos\alpha}$. If $\kappa$ exists, there is a unit vector $m$ with $\langle m,n\rangle=\kappa$. If $\delta$ is multiplied by a positive number, so is $a$. So $\delta$ can be chosen such that $a$ has the right value, and then $c=\varepsilon a$ has it too.
+
+  *Step 3.* Part (c) holds. Every line of the cone contains exactly one unit vector $X=\cos\alpha\,n+\sin\alpha\,w$, where $w$ is a unit vector perpendicular to $n$. Then $\langle X,m\rangle=\kappa\cos\alpha+\sin\alpha\,\langle w,m\rangle$. As $w$ runs through its circle, $\langle w,m\rangle$ runs through the numbers from $-\sqrt{1-\kappa^2}$ to $\sqrt{1-\kappa^2}$. If $\kappa<1$, it takes the values at the ends once and those between them twice. We look for the value $-\kappa\,\frac{\cos\alpha}{\sin\alpha}$. It is between the ends, at an end or outside, if $\kappa^2\cos^2\alpha$ is less than, equal to or greater than $(1-\kappa^2)\sin^2\alpha$, that is, if $\kappa$ is less than, equal to or greater than $\sin\alpha$. For $\kappa=1$ the value would have to be $0=-\frac{\cos\alpha}{\sin\alpha}$, so there is no such line. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.which-cones
+requires:
+- atom: geo.conics.dandelin-ellipse
+  capability: apply
+  reason: It gives the length of the long axis and the distance of the foci.
+- atom: geo.conics.dandelin-hyperbola
+  capability: apply
+  reason: It gives the same numbers for the hyperbola.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The axes
+- id: s2
+  output: Part (b) holds.
+  title: Which shapes occur
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Lines through the apex
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/WhichCones.lean
+  declaration: Arche.Lessons.Next.N10Table.WhichCones.which_cones
+  scope: 'Parts (a), (b) and (c), along the three steps. Congruent means: the image under a map from the plane into
+    space that keeps distances. In (a) the section is congruent to a standard ellipse or hyperbola for some a, b,
+    c with the stated formulas; that a congruence class determines a and b is not proved separately. The touching
+    spheres are those with a centre sn on the axis, s ≠ 0, and the radius |s| sin α, and exactly two of them meet
+    E in one point. For the necessary condition in (b) the equation κ² = 1 - ε² cos² α is not taken from (a) but
+    derived by comparing the two equations at six points of the hyperbola, because the prose uses without proof
+    that the section determines its kind and c/a. In (c) the lines are the one-dimensional subspaces in the cone.'

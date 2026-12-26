@@ -1,0 +1,28 @@
+id: geo.table.focal-product
+kind: statement
+cluster: geo-table
+status: draft
+title: The conic that a line touches
+gist: The product of the distances of two points from a line tells which conic with these foci the line touches.
+body: |-
+  Let $c>0$, $F_1=(c,0)$ and $F_2=(-c,0)$. Let $L$ be the line $ux+vy=w$ with $u^2+v^2=1$, and let
+  $$k(L)=(w-cu)(w+cu)=w^2-c^2u^2 .$$
+  Up to its sign $k(L)$ is the product of the distances of $F_1$ and $F_2$ from $L$. It is negative exactly if $L$ separates the two points. We have $k(L)\ge-c^2$.
+
+  (a) If $k=k(L)>0$, then $L$ is tangent to exactly one ellipse with the foci $F_1,F_2$. It has the half axes $\sqrt{k+c^2}$ and $\sqrt k$.
+
+  (b) If $-c^2<k<0$, then $L$ is tangent to the hyperbola $\frac{x^2}{c^2+k}-\frac{y^2}{-k}=1$, which has the foci $F_1,F_2$, or it is one of its asymptotes.
+
+  (c) $k(L)=0$ holds exactly if $L$ passes through a focus, and $k(L)=-c^2$ exactly if $L$ is the line $x=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: It defines foci.
+relations:
+- relation: generalises
+  target: x.geo.conics.feet
+  reason: There the product is found for the tangents of one ellipse.

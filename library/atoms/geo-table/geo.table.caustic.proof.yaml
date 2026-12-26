@@ -1,0 +1,55 @@
+id: geo.table.caustic.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: The mirror exchanges two factors
+gist: The directions from the point to the two foci are mirror images, so the two factors of the product are only
+  exchanged.
+body: |-
+  *The argument*
+
+  *Step 1.* If $n$ is a unit vector perpendicular to a line $L$ through $P$, then $k(L)=\langle F_1-P,n\rangle\langle F_2-P,n\rangle$. With $n=(u,v)$ the line is $ux+vy=w$ with $w=\langle P,n\rangle$. So $\langle F_1-P,n\rangle=cu-w$ and $\langle F_2-P,n\rangle=-cu-w$, and the product is $w^2-c^2u^2$.
+
+  *Step 2.* We have $k(L')=k(L)$. Let $F_i-P=d_if_i$ with $d_i>0$ and unit vectors $f_1,f_2$. By [[geo.conics.reflection]] the two vectors make the same angle with the tangent at $P$. Both foci lie on the same side of the tangent, since they lie inside $S$. So the reflection $\mu$ of the plane of vectors in the normal of $S$ at $P$ exchanges $f_1$ and $f_2$. The mirror images of $L$ in the tangent and in the normal at $P$ are the same line $L'$, and $\mu(n)$ is perpendicular to it. As $\mu$ keeps inner products and $\mu^{-1}=\mu$,
+  $$k(L')=d_1d_2\langle f_1,\mu(n)\rangle\langle f_2,\mu(n)\rangle=d_1d_2\langle f_2,n\rangle\langle f_1,n\rangle=k(L).$$
+
+  *Step 3.* The claims on the path hold. Each line of the path is the mirror image of the one before in a tangent. So all have the same $k$. Use [[geo.table.focal-product]]. For $k<0$ the line separates the foci, so it meets the segment between them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.caustic
+requires:
+- atom: geo.conics.reflection
+  capability: apply
+  reason: The ways to the two foci make equal angles with the tangent.
+- atom: geo.table.focal-product
+  capability: apply
+  reason: It says what the value means for the path.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n$ is a unit vector perpendicular to a line $L$ through $P$, then $k(L)=\langle F_1-P,n\rangle\langle
+    F_2-P,n\rangle$.
+  title: The product as a product of inner products
+- id: s2
+  output: We have $k(L')=k(L)$.
+  title: The reflection
+  after:
+  - s1
+- id: s3
+  output: The claims on the path hold.
+  title: The path
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/Caustic.lean
+  declaration: Arche.Lessons.Next.N10Table.Caustic.caustic
+  scope: The equation k(L') = k(L) for the ellipse with half axes a > b > 0 and foci (±c, 0), and the three cases
+    for all lines of a path. The mirror image is Mathlib's reflection in the tangent, and a path is an infinite
+    sequence of points of the ellipse in which each line is the mirror image of the one before; SharedB.exists_path
+    shows that every chord starts one. The three steps of the prose; that the mirror exchanges the directions to
+    the foci comes from the certified geo.conics.reflection (b). The mirror image in the normal is written as minus
+    the mirror image in the tangent.

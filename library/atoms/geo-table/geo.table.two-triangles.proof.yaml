@@ -1,0 +1,63 @@
+id: geo.table.two-triangles.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Pascal and its converse, one for points and one for lines
+gist: Pascal's theorem for one order of the six points is the condition for the six sides in another order.
+body: |-
+  *The argument*
+
+  A line with the equation $u_1x_1+u_2x_2+u_3x_3=0$ is the point $u=(u_1:u_2:u_3)$ of the dual plane. Lines through one point are points on one line there.
+
+  *Step 1.* For an invertible symmetric $N$ the tangents of $\Gamma_N$ are exactly the lines $u$ with $u^TN^{-1}u=0$. The tangent at $x$ is $u=Nx$, and $u^TN^{-1}u=x^TNx$. Conversely, if $u^TN^{-1}u=0$, then $x=N^{-1}u$ is on $\Gamma_N$, and $u$ is the tangent there.
+
+  *Step 2.* The six sides are different lines, and no three of them pass through one point. No line contains three points of $\Gamma_M$. On a line the form is a homogeneous polynomial of degree two in two variables. If it had three zeros there, it would be $0$ on the subspace $W$ of dimension two that belongs to the line. Then $x^TMy=0$ for all $x,y\in W$. So $M$ would carry $W$ into the space of the vectors perpendicular to $W$, which has the dimension one, and $M$ would not be invertible. So a side contains only two of the six points. Of three sides two belong to the same triangle and meet in a corner of it. The third side does not contain this corner, if it belongs to the same triangle, and also if it belongs to the other one, which has other corners.
+
+  *Step 3.* Let $U$ be the common point of $BC$ and $C'A'$, $V$ that of $CA$ and $A'B'$, and $W$ that of $AC'$ and $B'B$. Then $U\ne V$, and $W$ lies on the line $UV$. The three points lie on one line by [[geo.projective.pascal]] for the hexagon $B,C,A,C',A',B'$. The form $x^TMx$ is not a product of two linear forms, since such a product has the rank one or two, and its partial derivatives $2Mx$ do not all vanish at a point. If $U=V$, this point would lie on $BC$, $CA$ and $C'A'$, which the second step excludes.
+
+  *Step 4.* The matrix $N$ exists and is unique up to a factor. Take the six sides in the order $AB$, $BC$, $C'A'$, $B'C'$, $A'B'$, $CA$, as points of the dual plane. By the second step no three lie on one line there. The first and the second line meet in $B$, the fourth and the fifth in $B'$, so the first pair of opposite sides of the dual hexagon gives the line $BB'$. The second and the third meet in $U$, the fifth and the sixth in $V$, which gives the line $UV$. The third and the fourth meet in $C'$, the sixth and the first in $A$, which gives $AC'$. By the third step these three lines pass through $W$. So by [[geo.table.pascal-converse]] in the dual plane there is a symmetric matrix $Q\ne0$ with $u^TQu=0$ for the six sides $u$. If $Q$ were not invertible, it would have a kernel, and the form would be a form in two variables, so its zeros would lie on at most two lines of the dual plane or be one point. But then three of the six sides would lie on one line there. So $Q$ is invertible, and by the first step $N=Q^{-1}$ has the property. If $N'$ is another such matrix, $N'^{-1}$ and $Q$ are $0$ at the six points, of which no four lie on one line. By [[geo.projective.five-points]] they are proportional. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.two-triangles
+requires:
+- atom: geo.projective.pascal
+  capability: apply
+  reason: It is used for the six corners.
+- atom: geo.table.pascal-converse
+  capability: apply
+  reason: It is used in the dual plane for the six sides.
+- atom: geo.projective.five-points
+  capability: apply
+  reason: In the dual plane five lines determine the conic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For an invertible symmetric $N$ the tangents of $\Gamma_N$ are exactly the lines $u$ with $u^TN^{-1}u=0$.
+  title: Tangents as points of the dual plane
+- id: s2
+  output: The six sides are different lines, and no three of them pass through one point.
+  title: The six sides
+- id: s3
+  output: Let $U$ be the common point of $BC$ and $C'A'$, $V$ that of $CA$ and $A'B'$, and $W$ that of $AC'$ and
+    $B'B$.
+  title: Pascal for the corners
+- id: s4
+  output: The matrix $N$ exists and is unique up to a factor.
+  title: The conic
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/TwoTriangles.lean
+  declaration: Arche.Lessons.Next.N10Table.TwoTriangles.two_triangles
+  scope: Existence and uniqueness up to a nonzero factor of the invertible symmetric real matrix N, with tangents
+    as sets of points of the projective plane. The four steps of the prose, with Pascal's theorem from the certified
+    geo.projective.pascal.proof-by-cubics, the converse from geo.table.pascal-converse.proof for the sides as points
+    of the dual plane, and the uniqueness from the certified geo.projective.five-points. The line UV is the line
+    that Pascal's theorem gives. That an invertible M gives a form that is not a product of two linear forms, which
+    the prose leaves implicit, is proved.

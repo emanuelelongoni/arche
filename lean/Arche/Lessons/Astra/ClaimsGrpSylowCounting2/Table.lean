@@ -1,0 +1,26 @@
+import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
+import Mathlib.GroupTheory.Sylow
+import Mathlib.Tactic
+namespace Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Table
+open Equiv Equiv.Perm MulAction
+#check Perm.card_of_cycleType_singleton
+#check AlternatingGroup.card_of_cycleType_singleton
+#check IsCycle.orderOf
+#check Multiset.lcm_singleton
+#check Nat.card_perm
+#check nat_card_alternatingGroup
+#check Nat.card_sigma
+#check Nat.card_le_card_of_surjective
+#check Finset.card_le_card_of_injOn
+#check Finset.card_biUnion_le
+#check Sylow.comapOfInjective
+#check Subgroup.map_comap_eq_self
+#check Nat.card_le_card_of_injective
+#check alternatingGroup.subsingleton_two_sylow
+#check Sylow.card_dvd_index
+#check Fintype.card_subtype
+#check AlternatingGroup.card_of_cycleType
+#check Subgroup.index_mul_card
+#check mem_supportFinset
+#check Nat.card_fin
+#check Nat.card_congr

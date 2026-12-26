@@ -90,7 +90,8 @@ theorem least_ratio :
   · rw [show (36:ℤ) = 4 * 3^2 by norm_num]
     apply sharp _ 3
     · intro n hn
-      rw [coeff, if_neg (by omega)]
+      rw [abs_le] at hn
+      simp [coeff, show n ≠ 3 by omega]
     intro f hf n hn
     have hgt : ¬ |n| ≤ 2 := fun h => hn (hf n h)
     rw [abs_le] at hgt

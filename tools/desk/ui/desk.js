@@ -1,0 +1,334 @@
+// The desk itself: today's assignments, the texts to review, the whole project, and what may go online.
+const $ = (id) => document.getElementById(id);
+let S = null; // the state, as desk.mjs gives it
+
+/** An element: h("a.button", {href, onclick}, ...children). Text is always set as text. */
+function h(what, props = {}, ...children) {
+  const [tag, ...classes] = what.split(".");
+  const el = document.createElement(tag);
+  if (classes.length) el.className = classes.join(" ");
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k in el && k !== "list") el[k] = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...children.flat(9).filter((c) => c !== null && c !== undefined && c !== false));
+  return el;
+}
+/** Words with formulas between dollar signs. */
+const rich = (words) => words.split(/(\$[^$]+\$)/).map((part) => {
+  if (!/^\$[^$]+\$$/.test(part)) return part;
+  const span = h("span");
+  katex.render(part.slice(1, -1), span, { throwOnError: false });
+  return span;
+});
+const n = (x) => x.toLocaleString("en-GB");
+const many = (x, one, more = `${one}s`) => `${n(x)} ${x === 1 ? one : more}`;
+const upper = (s) => s[0].toUpperCase() + s.slice(1);
+const web = (url) => (/^(https:\/\/|\/(?!\/))/.test(url) ? url : undefined);
+
+function say(words) {
+  $("said").textContent = words;
+  $("said").dataset.on = "";
+  clearTimeout(say.t);
+  say.t = setTimeout(() => delete $("said").dataset.on, 3200);
+}
+async function send(deed, what = {}) {
+  const res = await fetch(`/_desk/api/${deed}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(what) }).catch(() => null);
+  if (res?.ok) return res.json();
+  say(res ? (await res.json()).says : "The desk is closed. Start it again.");
+  return null;
+}
+/** A button that asks once more before it acts. */
+function twice(label, sure, act, kind = "button") {
+  const b = h(`button.${kind}`, { onclick() {
+    if (b.dataset.sure) return act();
+    b.dataset.sure = "1";
+    b.textContent = sure;
+    b.classList.add("button--sure");
+    setTimeout(() => { delete b.dataset.sure; b.textContent = label; b.classList.remove("button--sure"); }, 4000);
+  } }, label);
+  return b;
+}
+
+const STANDS = {
+  ready: ["To read", (t) => t.ready && t.standing === "open", "Finished, and read by Astra. They wait for you alone."],
+  waiting: ["Before Astra", (t) => !t.ready && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
+  back: ["Sent back", (t) => t.standing === "back", "Your comments are with Claude. A text comes back to you when each has an answer."],
+  approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
+  rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
+};
+const KIND = { reading: "Reading", design: "Inquiry", page: "Full page", treatise: "Treatise", subject: "Subject", arc: "Arc", atlas: "Atlas", story: "Story", guide: "Guide" };
+const those = (stand) => S.texts.filter(STANDS[stand][1]);
+
+
+// ---- today ----
+
+const drafts = {}; // what is typed for an assignment and not saved yet
+let opened; // the assignment that is unfolded
+
+function today() {
+  const tasks = Object.entries(S.tasks).map(([id, t]) => ({ id, ...t, answer: S.answers[id] ?? {} })).sort((a, b) => a.order - b.order);
+  const left = tasks.filter((t) => !t.answer.done), done = tasks.filter((t) => t.answer.done);
+  if (opened === undefined && left.length) opened = left[0].id;
+  const read = those("ready"), first = read[0];
+  const minutes = left.reduce((sum, t) => sum + (t.minutes ?? 0), 0);
+  return [
+    h("h1", {}, new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })),
+    h("p.lead", {}, left.length ? `${many(left.length, "assignment")}, the most useful first. All of them together take about ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}.` : Object.keys(S.tasks).length ? "Everything Claude asked of you is done." : "No assignments yet. When Claude gives you a file with some, drop it anywhere on this page."),
+    h("div.today", {},
+      h("div", {}, h("ul", {}, left.map(task)), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
+      h("aside.aside", {},
+        first && h("section.next", {}, tree(), h("p", {}, `${many(read.length, "text")} to read. Next:`), h("h2", {}, rich(first.title)), h("a.button", { href: first.path }, "Begin")),
+        S.board.dates?.length > 0 && facts("Coming up", S.board.dates.map((d) => [d.day, d.what])))),
+  ];
+}
+const facts = (title, rows) => h("section", {}, h("h3", {}, title), h("dl", {}, rows.map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))));
+
+function task(t) {
+  const open = opened === t.id, draft = drafts[t.id] ??= { words: t.answer.words ?? "", choice: t.answer.choice ?? null };
+  const verb = { read: "Read", decide: "Decide", check: "Check", do: "Do" }[t.kind] ?? "Do";
+  const keep = (done) => send("answer", { id: t.id, words: draft.words.trim(), choice: draft.choice, done });
+  const texts = (t.texts ?? []).map((id) => S.texts.find((x) => x.id === id)).filter(Boolean);
+  const texted = texts.filter((x) => x.standing !== "open").length;
+  return h("li.task", { "data-open": open }, 
+    h("button", { "aria-expanded": String(open), onclick() { opened = open ? null : t.id; draw(); } }, h("span", {}, t.title), h("span.small", {}, [t.answer.done ? "Done" : verb, t.due ? `by ${t.due}` : t.minutes && `${t.minutes} min`].filter(Boolean).join(" · "))),
+    open && h("div.task__in", {},
+      h("p", {}, rich(t.why)),
+      t.steps && h("ol.steps", {}, t.steps.map((s) => h("li", {}, rich(s)))),
+      texts.length > 0 && h("div.reads", {}, h("p.small", {}, `${texted} of ${texts.length} read`), texts.map((x) => h("a", { href: x.path }, h("span", {}, rich(x.title)), h("span.small", {}, stand(x))))),
+      t.links?.length > 0 && h("p.links", {}, t.links.map((l) => h("a", { href: web(l.url), target: l.url.startsWith("/") ? "" : "_blank", rel: "noopener" }, l.name))),
+      t.options && h("fieldset.ways", { "aria-label": "Your choice" }, t.options.map((o) => h("label", {}, h("input", { type: "radio", name: t.id, checked: draft.choice === o.label, onchange() { draft.choice = o.label; } }), h("span", {}, o.label), o.says && h("small", {}, o.says)))),
+      h("textarea", { placeholder: t.ask ?? "Anything to add", "aria-label": t.ask ?? "Anything to add", value: draft.words, oninput(e) { draft.words = e.target.value; } }),
+      h("div.row", {},
+        h("button.button.button--main", { async onclick() { if (await keep(true)) { opened = undefined; delete drafts[t.id]; say(`Done: ${t.title}`); } } }, t.answer.done ? "Save" : "Done"),
+        t.answer.done ? h("button.plain", { onclick: () => keep(false) }, "Open it again") : h("button.plain", { async onclick() { if (await keep(false)) say("Kept for later."); } }, "Keep for later"))));
+}
+
+function stand(t) {
+  const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
+  if (t.standing === "approved") return t.ready ? "Approved" : "Approved, Astra is reading";
+  if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
+  if (t.standing === "rejected") return "Rejected";
+  if (open) return `${many(open, "comment")}, not sent back yet`;
+  if (settled) return "Changed after your comments";
+  return t.ready ? "" : { unread: "Not read by Astra", reading: "Astra is reading it", talk: "Astra and Claude discuss it", changed: "Changed since Astra read it" }[t.review] ?? `${many(t.left, "claim")} without a certificate`;
+}
+
+
+// ---- review ----
+
+let picked = "ready";
+
+function review() {
+  const some = those(picked), groups = Map.groupBy(some, (t) => t.subject);
+  return [
+    h("h1", {}, "Review"),
+    h("p.lead", {}, STANDS[picked][2]),
+    h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; draw(); } }, name, h("i", {}, n(those(key).length))))),
+    some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
+      h("header", {}, h("h2", {}, subject), h("p.small", {}, many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
+      h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, stand(t) || KIND[t.kind])))])))))
+      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+  ];
+}
+
+const paragraph = (p) => h("p.change", {}, p.map(([how, words]) => (how === "=" ? h("span", {}, rich(words)) : h(how === "+" ? "ins" : "del", {}, rich(words)))));
+
+/** Corrections to what is online already. They are short, so they can be judged here, one by one or a subject at once. */
+function fixes(title, texts) {
+  return [...Map.groupBy(texts, (t) => t.group)].map(([subject, own]) => h("section.group", {},
+    h("header", {}, h("h2", {}, subject), h("p.small", {}, `${many(own.length, "correction")} to what is online`),
+      picked === "ready" && own.length > 1 && own.every((t) => !t.comments.some((c) => c.open)) && twice(`Approve all ${own.length}`, "Sure? All of them", async () => { if (await send("verdict", { ids: own.map((t) => t.id), verdict: "approve" })) say(`${many(own.length, "correction")} approved.`); })),
+    h("div", {}, own.map((t) => h("article.fix", {},
+      h("a.text__title", { href: t.path }, rich(t.title)),
+      t.changes.length ? t.changes.slice(0, 6).map(paragraph) : h("p.small", {}, "Only links or marks changed, no words."),
+      t.changes.length > 6 && h("details", {}, h("summary.plain", { style: "margin-top:10px" }, many(t.changes.length - 6, "more change")), t.changes.slice(6).map(paragraph)),
+      h("div.fix__acts", {},
+        t.standing === "open" && !t.comments.some((c) => c.open) && h("button.button", { async onclick() { if (await send("verdict", { ids: [t.id], verdict: "approve" })) say("Approved."); } }, "Approve"),
+        h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
+}
+
+
+// ---- project ----
+
+const STATES = [["online", "Online"], ["ready", "Waits for you"], ["waiting", "Waits for Astra"], ["planned", "Planned"]];
+const LEAF = "M0 -1C.75 -.55 .75 .45 0 1C-.75 .45 -.75 -.55 0 -1Z";
+let subject = "";
+const svg = (tag, props, ...children) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+  el.append(...children);
+  return el;
+};
+const tree = () => svg("svg", { viewBox: "-3 -4.4 7 7", "aria-hidden": "true" }, svg("path", { d: "M-0.5 2.2L-0.5 1A0.5 0.5 0 0 0 -1 0.5A1.5 1.5 0 0 1 -2.5 -1A3 3 0 0 1 3.5 -1A2.5 2.5 0 0 1 1 1.5A0.5 0.5 0 0 1 0.5 1A0.5 0.5 0 0 1 1 0.5A1.5 1.5 0 0 0 2.5 -1A2 2 0 0 0 -1.5 -1A0.5 0.5 0 0 0 -1 -0.5A0.5 0.5 0 0 0 -0.5 -1A1 1 0 0 1 1.5 -1A0.5 0.5 0 0 1 1 -0.5A0.5 0.5 0 0 1 0.5 -1", fill: "none", stroke: "currentColor", "stroke-width": ".5", "stroke-linecap": "round" }));
+
+/** The units of a level as leaves, in a block round the middle. Units of one subject stand side by side. */
+function leaves(level) {
+  const count = level.units.length, wide = 680;
+  const step = count > 900 ? 8.4 : count > 200 ? 13 : count > 60 ? 19 : 28;
+  const across = Math.min(Math.floor(wide / step), Math.ceil(count / ({ 1: 23, 2: 9, 3: 3 }[level.n] ?? 1))), down = Math.ceil(count / across);
+  const order = STATES.map(([s]) => s), high = step * 1.18;
+  const units = level.units.toSorted((a, b) => a.subject.localeCompare(b.subject) || order.indexOf(a.state) - order.indexOf(b.state));
+  const picture = svg("svg", { class: "leaves", viewBox: `${-wide / 2} 0 ${wide} ${down * high}`, role: "img", "aria-label": `${level.name}: ${counted(level.units)}` });
+  units.forEach((u, i) => {
+    const x = (Math.floor(i / down) - (across - 1) / 2) * step, y = (i % down + .5) * high;
+    const leaf = svg("path", { d: LEAF, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((i * 47) % 50) - 25}) scale(${(step * .52).toFixed(2)})`, "vector-effect": "non-scaling-stroke", class: `leaf--${u.state}${subject && u.subject !== subject ? " leaf--dim" : ""}` });
+    const holder = u.path ? svg("a", { href: u.path, tabindex: "-1" }, leaf) : leaf;
+    holder.unit = u;
+    picture.append(holder);
+  });
+  return picture;
+}
+const tally = (units) => Object.fromEntries(STATES.map(([s]) => [s, units.filter((u) => u.state === s).length]));
+const counted = (units) => { const t = tally(units); return STATES.filter(([s]) => t[s]).map(([s, name]) => `${n(t[s])} ${name.toLowerCase()}`).join(", "); };
+const mine = (units) => (subject ? units.filter((u) => u.subject === subject) : units);
+
+function sum(units, what = "online") {
+  const t = tally(units), written = units.length - t.planned;
+  return h("div.sum", {}, h("div", {}, h("b", {}, n(t.online)), ` ${what}`), t.ready > 0 && h("div", {}, `${n(t.ready)} ${t.ready === 1 ? "waits" : "wait"} for you`), t.waiting > 0 && h("div", {}, `${n(t.waiting)} ${t.waiting === 1 ? "waits" : "wait"} for Astra`), t.planned > 0 && h("div", {}, `${n(t.planned)} planned`), !written && !t.planned && "none");
+}
+const share = (a, b, of) => h("div.bar", {}, h("i", { style: `width:${(a / of) * 100}%` }), h("i", { style: `width:${(b / of) * 100}%` }));
+
+function project() {
+  if (!S.atoms) return [h("h1", {}, "The project"), h("p.lead", {}, "The numbers appear when everything has been fetched once.")];
+  const subjects = [...new Set(S.levels.flatMap((l) => l.units.map((u) => u.subject)))].sort((a, b) => (a === "Mathematics") - (b === "Mathematics") || a.localeCompare(b));
+  const { online, written } = S.atoms, pages = S.levels.at(-1), upper7 = S.levels.slice(0, -1);
+  const row = (name, units) => h("tr", {}, h("th", { scope: "row" }, name), [...S.levels].map((l) => { const own = units(l), t = tally(own); return h("td", {}, own.length ? [n(t.online), h("small", {}, ` / ${n(own.length)}`)] : h("s", {}, "·")); }));
+  return [
+    h("h1", {}, "The project"),
+    h("p.lead", {}, "Every unit of the plan is a leaf. From the ground up: the statements, the pages that teach them, and what is built from those."),
+    h("div.key", {}, STATES.map(([s, name]) => h("span", {}, svg("svg", { viewBox: "-1.2 -1.2 2.4 2.4" }, svg("path", { d: LEAF, class: `leaf--${s}`, "vector-effect": "non-scaling-stroke" })), name)),
+      h("select", { "aria-label": "Subject", onchange(e) { subject = e.target.value; draw(); } }, h("option", { value: "" }, "All subjects"), subjects.map((s) => h("option", { value: s, selected: s === subject }, s === "Mathematics" ? "Across subjects" : s)))),
+    h("div.crown", { onpointermove: tip, onpointerleave: tip },
+      upper7.map((l) => h("section.level", {}, h("div", {}, h("h2", {}, h("b", {}, l.n), l.name), h("p", {}, l.says)), leaves(l), sum(mine(l.units)))),
+      h("section.level.level--ground", {},
+        h("div", {}, h("h2", {}, h("b", {}, "0"), "The ground"), h("p", {}, "statements, definitions, proofs and examples, each with its links")),
+        h("div.ground", {},
+          h("div", {}, h("span.small", {}, `Atoms: ${n(online.atoms)} online, ${n(written.atoms - online.atoms)} more written`), share(online.atoms, written.atoms - online.atoms, written.atoms)),
+          h("div", {}, h("span.small", {}, `Proofs of the library certified in Lean: ${n(written.certified)} of ${n(written.proofs)}`), share(written.certified, 0, written.proofs)),
+          h("div", {}, h("span.small", {}, "Atoms with a full page of their own"), leaves({ ...pages, name: "Full pages" }))),
+        h("div", {}, h("div.sum", {}, h("div", {}, h("b", {}, n(online.atoms)), " atoms online")), sum(mine(pages.units), "full pages online")))),
+    h("section.wide", {}, h("h2", {}, "By subject"),
+      h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Online, of all that are planned"), S.levels.map((l) => h("th", { scope: "col" }, l.name)))),
+        h("tbody", {}, subjects.map((s) => row(h("button", { onclick() { subject = s === subject ? "" : s; draw(); scrollTo({ top: 0, behavior: "smooth" }); } }, s === "Mathematics" ? "Across subjects" : s), (l) => l.units.filter((u) => u.subject === s))), row("Together", (l) => l.units)))),
+    h("div.two", {},
+      h("section", {}, h("h2", {}, "Astra"), h("table", {}, h("tbody", {}, [["At work now", S.astra.working], ["Pieces finished in the last day", S.astra.day], ["Findings that Claude must answer", S.astra.ours], ["Proofs without a certificate", S.astra.lacks.proof ?? 0], ["Examples without a certificate", S.astra.lacks.witness ?? 0], ["Solutions without a certificate", S.astra.lacks.solution ?? 0]].map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, n(b))))))),
+      h("section", {}, h("h2", {}, "Open pull requests"), S.pulls.length ? h("table", {}, h("tbody", {}, S.pulls.map((p) => h("tr", {}, h("th", { scope: "row" }, h("a", { href: web(p.url), target: "_blank", rel: "noopener" }, p.title)), h("td.small", {}, p.texts ? `${p.ready} of ${p.texts} ready` : ""))))) : h("p.quiet", {}, "None."),
+        S.board.costs && h("div", { style: "margin-top:48px" }, h("h2", {}, "What it costs"), h("table", {}, h("tbody", {}, S.board.costs.map((c) => h("tr", {}, h("th", { scope: "row" }, c.what), h("td", {}, c.much))))), S.board.note && h("p.small", { style: "margin-top:12px" }, S.board.note)))),
+  ];
+}
+
+let label = null;
+/** Says beside the pointer which unit a leaf stands for. */
+function tip(e) {
+  const unit = e.type === "pointermove" && (e.target.unit ?? e.target.parentNode?.unit);
+  if (!unit) { label?.remove(); label = null; return; }
+  if (label?.unit !== unit) {
+    label?.remove();
+    label = h("div.tip", {}, rich(unit.title), h("small", {}, `${unit.subject === "Mathematics" ? "Across subjects" : unit.subject} · ${STATES.find(([s]) => s === unit.state)[1]}`));
+    label.unit = unit;
+    document.body.append(label);
+  }
+  label.style.left = `${Math.min(e.clientX + 14, innerWidth - label.offsetWidth - 12)}px`;
+  label.style.top = `${e.clientY + 18 + label.offsetHeight > innerHeight ? e.clientY - label.offsetHeight - 12 : e.clientY + 18}px`;
+}
+
+
+// ---- going online ----
+
+function online() {
+  const yes = those("approved"), go = yes.filter((t) => t.ready), held = yes.filter((t) => !t.ready);
+  const rows = (some) => some.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, t.changes ? "Correction" : KIND[t.kind])));
+  const at = S.online && new Date(S.online.at).toLocaleString("en-GB", { weekday: "long", hour: "2-digit", minute: "2-digit" });
+  return [
+    h("h1", {}, "Going online"),
+    h("p.lead", {}, "A text goes online when Astra has settled it and you have approved it as it stands. Claude then puts them up together, since each time costs a build."),
+    h("div.gate", {}, h("div", {}, h("b", {}, n(go.length)), h("p", {}, "may go online now")), h("div", {}, h("b", {}, n(held.length)), h("p", {}, "approved by you, not settled by Astra")), h("div", {}, h("b", {}, n(those("ready").length)), h("p", {}, "settled by Astra, not read by you"))),
+    at && h("p.small", {}, `The site online is as of ${at}.`),
+    go.length > 0 && h("section.group", { style: "margin-top:48px" }, h("header", {}, h("h2", {}, "May go now"), h("button.button.button--main", { onclick: () => copy(`Please put these online:\n${go.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`)`).join("\n")}`) }, "Copy the request")), h("div", {}, rows(go))),
+    held.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Held for Astra")), h("div", {}, rows(held))),
+    !yes.length && h("p.nothing", { style: "margin-top:48px" }, "What you approve appears here."),
+  ];
+}
+async function copy(words) {
+  try { await navigator.clipboard.writeText(words); } catch { say("The browser did not allow copying. Select the words and copy them."); return false; }
+  say("Copied. Paste it into the thread with Claude.");
+  return true;
+}
+
+
+// ---- handing over, and bringing in ----
+
+function hand() {
+  const { words, names } = S.hand, box = $("hand");
+  box.replaceChildren(
+    h("h2", {}, words ? "For Claude" : "Nothing new for Claude"),
+    words ? h("p.quiet", {}, "Copy this and paste it into the thread. The desk then remembers that Claude has it.") : h("p.quiet", {}, "What you decide or write appears here."),
+    words && h("pre", { tabIndex: 0 }, words),
+    h("div.row", { style: "margin-top:18px" }, words && h("button.button.button--main", { async onclick() { if (await copy(words)) { await send("handed", { names }); box.close(); } } }, "Copy"),
+      web(S.board.thread ?? "") && h("a", { href: S.board.thread, target: "_blank", rel: "noopener" }, "Open the thread"),
+      h("label.plain", { style: "cursor:pointer" }, "Bring in a file from Claude", h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange(e) { bring(e.target.files[0]); box.close(); } })),
+      h("button.plain", { onclick: () => box.close(), style: "margin-left:auto" }, "Close")));
+  box.showModal();
+}
+async function bring(file) {
+  if (!file) return;
+  let what;
+  try { what = JSON.parse(await file.text()); } catch { return say("This is not a file from Claude."); }
+  if (await send("bring", what)) { opened = undefined; say("Brought in."); }
+}
+addEventListener("dragover", (e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); document.body.classList.add("dropping"); } });
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("dropping"); });
+addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dropping"); bring(e.dataTransfer.files[0]); });
+
+
+// ---- drawing ----
+
+const VIEWS = { today, review, project, online };
+
+function ago(at) {
+  const minutes = Math.round((Date.now() - new Date(at)) / 6e4);
+  return minutes < 2 ? "just now" : minutes < 90 ? `${minutes} minutes ago` : minutes < 2880 ? `${Math.round(minutes / 60)} hours ago` : `${Math.round(minutes / 1440)} days ago`;
+}
+function draw() {
+  const view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "today";
+  for (const a of document.querySelectorAll(".top nav a")) a.hash === `#${view}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  label?.remove();
+  label = null;
+  // A box in which someone is writing keeps its place and its cursor.
+  const typing = document.activeElement?.tagName === "TEXTAREA" && [document.activeElement.selectionStart, document.activeElement.selectionEnd];
+  $("view").replaceChildren(...VIEWS[view]().flat(9).filter(Boolean));
+  if (typing) { const box = $("view").querySelector("textarea"); box?.focus(); box?.setSelectionRange(...typing); }
+  const waiting = Object.values(S.hand.names).reduce((sum, x) => sum + x.length, 0);
+  $("end").replaceChildren(
+    ...(S.job.step ? [] : [h("button.small", { title: "Fetch what was written since, and build the site again. About three minutes.", onclick: () => send("refresh") }, S.at ? `Fetched ${ago(S.at)}` : "Fetch everything")]),
+    h("button.button", { onclick: hand }, waiting ? `Hand to Claude (${waiting})` : "Hand to Claude"));
+  working(S.job);
+}
+function working(job) {
+  const line = $("job");
+  line.hidden = !job.step && !job.failed;
+  if (job.step) line.replaceChildren(`${job.step} `, h("b", {}, job.detail ?? ""), S?.at ? " You can go on here; the pages come back when it is done." : " The first time takes some minutes.");
+  else if (job.failed) line.replaceChildren(h("details", {}, h("summary", {}, "Fetching what is new did not work. You see the last site that did. Why?"), h("pre", {}, job.failed)));
+}
+async function load() {
+  const res = await fetch("/_desk/api/state").catch(() => null);
+  if (!res?.ok) return;
+  S = await res.json();
+  draw();
+}
+
+addEventListener("hashchange", () => { draw(); scrollTo(0, 0); $("view").focus({ preventScroll: true }); });
+const events = new EventSource("/_desk/api/events");
+events.addEventListener("data", load);
+events.addEventListener("job", (e) => {
+  const job = JSON.parse(e.data), was = S?.job.step;
+  if (!S) return;
+  S.job = job;
+  working(job);
+  if (!!was !== !!job.step) draw();
+});
+events.onerror = () => say("The desk is closed. Start it again to go on.");
+addEventListener("pageshow", (e) => { if (e.persisted) load(); });
+load();

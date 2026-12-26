@@ -1,0 +1,48 @@
+id: x.geo.walls.cut-net.solution
+kind: solution
+cluster: geo-walls
+status: draft
+title: Surround one corner
+gist: The neighbours of a corner cut it off from all others.
+body: |-
+  *The answer*
+
+  (a) The $d$ vertices with exactly one coordinate $1$. (b) For example a cyclic polytope of dimension $4$ with $6$ vertices.
+
+  *The argument*
+
+  *Step 1.* Two vertices of the cube are joined by an edge exactly if they differ in one coordinate. So the neighbours of $0$ are the $d$ vertices with exactly one coordinate $1$. If they are removed, no edge is left at $0$. For $d\ge2$ the vertex $(1,\dots,1)$ is also left. So there are at least two pieces. By [[geo.polytopes.balinski]] $d-1$ vertices would not be enough.
+
+  *Step 2.* By [[geo.polytopes.cyclic]] (b) there is a polytope of dimension $4$ with $6$ vertices, any two of which are joined by an edge. If some vertices are removed, any two of the others are still joined. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.walls.cut-net
+requires:
+- atom: geo.polytopes.balinski
+  capability: apply
+  reason: Fewer than d corners are not enough.
+- atom: geo.polytopes.cyclic
+  capability: apply
+  reason: It gives polytopes in which any two corners are joined.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two vertices of the cube are joined by an edge exactly if they differ in one coordinate.
+  title: Remove the neighbours
+- id: s2
+  output: By [[geo.polytopes.cyclic]] (b) there is a polytope of dimension $4$ with $6$ vertices, any two of which
+    are joined by an edge.
+  title: No two corners apart
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/CutNet.lean
+  declaration: Arche.Lessons.Next.N10Walls.CutNet.cut_net
+  scope: 'Both parts for every d at least 2, by the steps of the prose: the rule for the edges of the cube, the
+    d neighbours of 0, no path from 0 to (1, ..., 1) after their removal, and by the theorem of Balinski no d -
+    1 vertices are enough. Part (b) is the cyclic polytope of dimension 4 with 6 vertices; its net stays connected
+    whichever vertices are removed, where the empty net counts as connected.'

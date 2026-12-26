@@ -1,0 +1,67 @@
+id: geo.walls.three-counts.proof
+kind: proof
+cluster: geo-walls
+status: draft
+title: Pyramids with cut corners
+gist: Each corner has at least three edges and each facet too, and from pyramids one reaches everything by cutting
+  off corners.
+body: |-
+  *The argument*
+
+  *Step 1.* The conditions are necessary. The first one is [[geo.polytopes.euler]]. By [[geo.walls.facets]] (c) each vertex lies on at least $3$ edges, and each edge has two ends. So $3V\le2E$. A facet is a polytope of dimension $2$. It has at least three vertices, each of them on at least two of its edges, and each edge has two ends. So it has at least three edges. By [[geo.walls.facets]] (b) each edge of $P$ lies in exactly two facets. So $3F\le2E$. Put in $E=V+F-2$.
+
+  *Step 2.* Let $P$ be a polytope of dimension $3$ with a vertex $v$ that lies on exactly three edges. Then there is a polytope of dimension $3$ with two more vertices and one more facet, which again has a vertex on exactly three edges. By [[geo.polytopes.faces]] (b) there is an affine function $\ell$ with $\ell(v)=0$ and $\ell\ge1$ at all other vertices. Let $P'=\{x\in P:\ell(x)\ge\frac12\}$ and $S=\{x\in P:\ell(x)=\frac12\}$. By [[geo.polytopes.faces]] (a) each face of $P'$ is $\{x\in G:\ell(x)\ge\frac12\}$ or $\{x\in G:\ell(x)=\frac12\}$ with a face $G$ of $P$.
+
+  A set $\{x\in G:\ell(x)=\frac12\}$ that is not empty meets the inner part of $G$, if $G$ is chosen as small as possible. Then its dimension is $\dim G-1$. It is a single point exactly if $G$ is an edge whose ends have values on both sides of $\frac12$, that is, one of the three edges at $v$. So the vertices of $P'$ are the vertices of $P$ other than $v$ and three new ones. The facets of $P'$ are the set $S$ and the sets $\{x\in G:\ell(x)\ge\frac12\}$ for the facets $G$ of $P$. These have the dimension $2$, because $G$ has a vertex other than $v$, and near this vertex nothing is cut off.
+
+  A new vertex $p$ lies in the inner part of an edge of $P$. It lies in $S$ and in the two facets that contain this edge, and in no other one. Each edge of $P'$ at $p$ lies in two of these three facets, and two facets have at most one edge in common. So there are at most three edges at $p$, and by [[geo.walls.facets]] (c) exactly three.
+
+  *Step 3.* The conditions are enough if $V\ge F$. Let $k=2F-V$, so $k\ge4$. A pyramid over a polygon with $k-1$ sides has $k$ vertices and $k$ facets, and each vertex of the polygon lies on exactly three edges. Cut off a corner $V-F$ times as in Step 2. Then there are $k+2(V-F)=V$ vertices and $k+(V-F)=F$ facets. The number of the edges is right by Euler's formula.
+
+  *Step 4.* The conditions are enough if $F>V$. By Step 3 there is a polytope with $F$ vertices and $V$ facets. Move it such that it contains a small ball around $0$. By [[geo.walls.polar-faces]] its polar set has $V$ vertices and $F$ facets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.walls.three-counts
+requires:
+- atom: geo.polytopes.euler
+  capability: apply
+  reason: It gives the first equation.
+- atom: geo.walls.facets
+  capability: apply
+  reason: It counts the edges at a corner and the facets at an edge.
+- atom: geo.walls.polar-faces
+  capability: apply
+  reason: The polar set exchanges the numbers of vertices and facets.
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: It describes the faces of the solid whose corner is cut off.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The conditions are necessary.
+  title: The conditions are necessary
+- id: s2
+  output: Let $P$ be a polytope of dimension $3$ with a vertex $v$ that lies on exactly three edges.
+  title: Cut off a corner
+- id: s3
+  output: The conditions are enough if $V\ge F$.
+  title: More corners than facets
+  after:
+  - s2
+- id: s4
+  output: The conditions are enough if $F>V$.
+  title: More facets than corners
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/ThreeCounts.lean
+  declaration: Arche.Lessons.Next.N10Walls.ThreeCounts.three_counts
+  scope: The whole equivalence for integers V, E, F and polytopes of dimension 3 in R^3, with no open assumption,
+    along the four steps of the prose. The cut at a corner (Step 2, with the face counts of the cut polytope and
+    its new vertex on exactly three edges) is proved in CutCorner.lean. The prose states the numbers of the pyramid;
+    here its base is a cyclic polygon, its edges are counted at the vertices, and the number of facets follows from
+    Euler's formula.

@@ -9,6 +9,7 @@ import Arche.Lessons.Next.N7Chains.Weights
 import Arche.Lessons.Next.N7Degrees.Chvatal
 import Arche.Lessons.Next.N7Degrees.Exchange
 import Arche.Lessons.Next.N7Degrees.Fifty
+import Arche.Lessons.Next.N7Degrees.FourFriends
 import Arche.Lessons.Next.N7Degrees.Friends
 import Arche.Lessons.Next.N7Degrees.Gallai
 import Arche.Lessons.Next.N7Degrees.Rounds

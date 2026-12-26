@@ -14,30 +14,24 @@ body: |-
 
   *Step 1.* Part (a) holds. The loop $b$ lies in the disc $|w+2|\le2$, which is convex and does not contain $2$. So in $\mathbb C\setminus\{2\}$ it is homotopic to the constant loop by $(1-t)b(s)$, and by [[top.loops.group-laws]] $\gamma$ is homotopic to $a\cdot\overline a$ and then to a constant loop. In $\mathbb C\setminus\{-2\}$ the loop $a$ can be contracted in the disc $|w-2|\le2$, and $b\cdot\overline b$ is left.
 
-  *Step 2.* Let $K$ be compact and let $w:K\to X$ be continuous. There is $\delta>0$ such that for each $p\in K$ the equation $z^3-3z=w(p)$ has three roots with distances of at least $\delta$ from each other. Let $z_1,z_2,z_3$ be the roots for a number $w$, each as often as it occurs. The product of the squares $(z_1-z_2)^2(z_2-z_3)^2(z_3-z_1)^2$ is $-4\cdot(-3)^3-27w^2=27(4-w^2)$. On the compact set $w(K)$ its absolute value is at least some $\mu>0$. The roots are bounded, since $|z|\ge2$ gives $|w|=|z|\,|z^2-3|\ge|z|$. Say $|z_j|\le B$. So $|z_1-z_2|^2\ge\frac\mu{(2B)^4}$, and the same holds for the other two pairs.
+  *Step 2.* For $w=0$ the roots are $0,\sqrt3,-\sqrt3$, and by [[top.turns.follow-roots]] (b) each root can be followed along a loop in $X$ in exactly one way. Along $a$ the root that begins at $\sqrt3$ returns to $\sqrt3$, the one that begins at $0$ ends at $-\sqrt3$, and the one that begins at $-\sqrt3$ ends at $0$. On $a$ the real part of $w$ is $2-2\cos2\pi s\ge0$. If $z=1+iy$, then $z^3-3z$ has the real part $-2-3y^2<0$. So no root crosses the line $\operatorname{Re}z=1$, and the root that begins at $\sqrt3$ returns to a root to the right of this line. This is $\sqrt3$. Half way we have $w=4$. The function $x^3-3x$ has only values up to $2$ for $x\le2$, and it is increasing for $x\ge1$. So there is exactly one real root for $w=4$, and the other two are $c$ and $\overline c$ with $c\notin\mathbb R$. Let $z(s)$ be the root that begins at $0$, and let $c=z(\frac12)$, which is not the root to the right of the line and so not real. Let $y(s)$ be the root that begins at $-\sqrt3$. Then $y(\frac12)=\overline c$, the only one that is left. We have $a(1-s)=\overline{a(s)}$. So $s\mapsto\overline{y(1-s)}$ for $s\ge\frac12$ is a root for $a(s)$ that has the value $c$ at $s=\frac12$. Since roots can be followed in only one way, $z(s)=\overline{y(1-s)}$ for $s\ge\frac12$, and $z(1)=\overline{y(0)}=-\sqrt3$. The root $y$ ends at the place that is left, at $0$.
 
-  *Step 3.* Let $w:[0,1]^2\to X$ be continuous, and let $z_0$ be a root of $z^3-3z=w(0,0)$. There is exactly one continuous $Z:[0,1]^2\to\mathbb C$ with $Z(0,0)=z_0$ and $Z(p)^3-3Z(p)=w(p)$ for all $p$. In the same way roots can be followed along a path, in exactly one way. Take $\delta$ as in Step 2. If $z$ is a root for $w(p)$ and $z_1,z_2,z_3$ are the roots for $w(q)$, then
-  $$(z-z_1)(z-z_2)(z-z_3)=z^3-3z-w(q)=w(p)-w(q).$$
-  So for $|w(p)-w(q)|<(\frac\delta4)^3$ some $z_j$ has a distance less than $\frac\delta4$ from $z$, and the others have a distance greater than $\frac\delta2$. Call $z_j$ the neighbour of $z$ at $q$. By [[top.compact.heine-cantor]] there is $N$ such that $|w(p)-w(q)|<(\frac\delta4)^3$ if the distance of $p$ and $q$ is at most $\frac2N$. For $q\in[0,1]^2$ let $Z_0(q)=z_0$, and for $k=1,\dots,N$ let $Z_k(q)$ be the neighbour of $Z_{k-1}(q)$ at $\frac kNq$. Each $Z_k$ is continuous. For if $q'$ is near $q$, then $Z_{k-1}(q')$ is near $Z_{k-1}(q)$, and the neighbour of $Z_k(q)$ at $\frac kNq'$ is near $Z_k(q)$. So the distance of this root from $Z_{k-1}(q')$ is less than $\frac\delta2$, and it is $Z_k(q')$. Let $Z=Z_N$. If $Z'$ is a second map of this kind, the set of the points $p$ with $Z(p)=Z'(p)$ is closed. It is open too, because different roots have at least the distance $\delta$. It contains $(0,0)$, and the square is connected. So $Z=Z'$. For a path $w$ use $(s,t)\mapsto w(s)$.
+  *Step 3.* Part (b) holds. We have $b(s)=-a(s)$, and if $z$ is a root for $w$, then $-z$ is a root for $-w$. So along $b$ the root $-\sqrt3$ returns, and $0$ and $\sqrt3$ are exchanged. The loops $\overline a$ and $\overline b$ do the same as $a$ and $b$, since each exchange is undone by itself. Along $\gamma$ the root that begins at $\sqrt3$ is at $\sqrt3$ after $a$, at $0$ after $b$, at $-\sqrt3$ after $\overline a$, and it returns to $-\sqrt3$ along $\overline b$. Suppose that $H$ is a homotopy in $X$ with fixed ends from $\gamma$ to the constant loop. Let $Z$ be the map of [[top.turns.follow-roots]] (c) for $w=H$ with $Z(0,0)=\sqrt3$. On the three sides $s=0$, $t=1$ and $s=1$ of the square $H$ is $0$. There $Z$ is continuous and has values in $\{0,\sqrt3,-\sqrt3\}$, so it is constant along these three sides, and $Z(1,0)=\sqrt3$. But $Z(s,0)$ follows the root along $\gamma$, so $Z(1,0)=-\sqrt3$. This is a contradiction. If $[a][b]=[b][a]$, then $\gamma$ would be homotopic to a constant loop.
 
-  *Step 4.* For $w=0$ the roots are $0,\sqrt3,-\sqrt3$. Along $a$ the root that begins at $\sqrt3$ returns to $\sqrt3$, the one that begins at $0$ ends at $-\sqrt3$, and the one that begins at $-\sqrt3$ ends at $0$. On $a$ the real part of $w$ is $2-2\cos2\pi s\ge0$. If $z=1+iy$, then $z^3-3z$ has the real part $-2-3y^2<0$. So no root crosses the line $\operatorname{Re}z=1$, and the root that begins at $\sqrt3$ returns to a root to the right of this line. This is $\sqrt3$. Half way we have $w=4$. The function $x^3-3x$ has only values up to $2$ for $x\le2$, and it is increasing for $x\ge1$. So there is exactly one real root for $w=4$, and the other two are $c$ and $\overline c$ with $c\notin\mathbb R$. Let $z(s)$ be the root that begins at $0$, and let $c=z(\frac12)$, which is not the root to the right of the line and so not real. Let $y(s)$ be the root that begins at $-\sqrt3$. Then $y(\frac12)=\overline c$, the only one that is left. We have $a(1-s)=\overline{a(s)}$. So $s\mapsto\overline{y(1-s)}$ for $s\ge\frac12$ is a root for $a(s)$ that has the value $c$ at $s=\frac12$. Since roots can be followed in only one way, $z(s)=\overline{y(1-s)}$ for $s\ge\frac12$, and $z(1)=\overline{y(0)}=-\sqrt3$. The root $y$ ends at the place that is left, at $0$.
-
-  *Step 5.* Part (b) holds. We have $b(s)=-a(s)$, and if $z$ is a root for $w$, then $-z$ is a root for $-w$. So along $b$ the root $-\sqrt3$ returns, and $0$ and $\sqrt3$ are exchanged. The loops $\overline a$ and $\overline b$ do the same as $a$ and $b$, since each exchange is undone by itself. Along $\gamma$ the root that begins at $\sqrt3$ goes to $\sqrt3$, then to $0$, then to $-\sqrt3$, and it stays there in the last quarter. Suppose that $H$ is a homotopy in $X$ with fixed ends from $\gamma$ to the constant loop. Let $Z$ be the map of Step 3 for $w=H$ with $Z(0,0)=\sqrt3$. On the three sides $s=0$, $t=1$ and $s=1$ of the square $H$ is $0$. There $Z$ is continuous and has values in $\{0,\sqrt3,-\sqrt3\}$, so it is constant along these three sides, and $Z(1,0)=\sqrt3$. But $Z(s,0)$ follows the root along $\gamma$, so $Z(1,0)=-\sqrt3$. This is a contradiction. If $[a][b]=[b][a]$, then $\gamma$ would be homotopic to a constant loop.
-
-  *Step 6.* Part (c) holds. Suppose that $X$ is homeomorphic to a topological group $G$. By [[top.loops.topological-group]] the group $\pi_1(G,1)$ is commutative. The space $X$ is path connected. So by [[top.loops.base-point]] $\pi_1(X,0)$ is isomorphic to it, against Step 5. $\blacksquare$
+  *Step 4.* Part (c) holds. Suppose that $X$ is homeomorphic to a topological group $G$. By [[top.loops.topological-group]] the group $\pi_1(G,1)$ is commutative. The space $X$ is path connected. So by [[top.loops.base-point]] $\pi_1(X,0)$ is isomorphic to it, against Step 3. $\blacksquare$
 
   *Remarks*
 
-  If the picture hangs on the wire $\gamma$ and one of the nails is pulled out, it falls. The two loops $a$ and $b$ do not commute, because the two exchanges of roots do not.
+  A homotopy lets the cord pass through itself, which a real cord does not do. So (b) says more than that a real cord stays. The two loops $a$ and $b$ do not commute, because the two exchanges of roots do not.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
 proves: top.turns.two-nails
 requires:
-- atom: top.compact.heine-cantor
+- atom: top.turns.follow-roots
   capability: apply
-  reason: One size of steps for the whole square.
+  reason: The roots can be followed along paths and over squares in exactly one way.
 - atom: top.loops.group-laws
   capability: apply
   reason: Products of classes of loops.
@@ -59,25 +53,16 @@ steps:
   output: Part (a) holds.
   title: Without one nail
 - id: s2
-  output: Let $K$ be compact and let $w:K\to X$ be continuous.
-  title: Three roots that stay apart
-- id: s3
-  output: Let $w:[0,1]^2\to X$ be continuous, and let $z_0$ be a root of $z^3-3z=w(0,0)$.
-  title: The roots can be followed
-  after:
-  - s2
-- id: s4
-  output: For $w=0$ the roots are $0,\sqrt3,-\sqrt3$.
+  output: For $w=0$ the roots are $0,\sqrt3,-\sqrt3$, and by [[top.turns.follow-roots]] (b) each root can be followed
+    along a loop in $X$ in exactly one way.
   title: What the first loop does to the roots
-  after:
-  - s3
-- id: s5
+- id: s3
   output: Part (b) holds.
   title: The four loops together
   after:
-  - s4
-- id: s6
+  - s2
+- id: s4
   output: Part (c) holds.
   title: What follows for the space
   after:
-  - s5
+  - s3

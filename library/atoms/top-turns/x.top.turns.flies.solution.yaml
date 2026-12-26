@@ -8,7 +8,7 @@ gist: A point of F lies in such a triangle only if q lies in one of finitely man
 body: |-
   *The answer*
 
-  All claims hold. For $n=2$ one plane is already the whole space, so in (b) there may be no $q$.
+  (a), (b) and (c) hold. For $n=2$ one plane is already the whole space, so in (b) there may be no $q$.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Let $f\in F$ lie in the triangle with the corners $q,u,v$, where $u=u_{k-1}$ and $v=u_k$. Then $f=\lambda q+(1-\lambda)y$ with $0\le\lambda\le1$ and a point $y$ of the segment from $u$ to $v$. This segment does not contain $f$, so $\lambda>0$, and $q$ lies on the line through $f$ and $y$. So $q$ lies in the smallest plane, line or point that contains $f$, $u$ and $v$ in the sense of affine geometry. These are finitely many sets of dimension at most $2$. Each of them lies in the set of the zeros of some function $x\mapsto c_0+c_1x_1+\dots+c_nx_n$ that is not $0$, because $n\ge3$. On the curve of all points $(t,t^2,\dots,t^n)$ such a function has at most $n$ zeros. So some point $q$ of the curve lies in none of them.
 
-  *Step 3.* Part (c) holds. By Step 1 it is enough to consider the loop $P$ with the corners $u_0,\dots,u_N$. With $q$ as in Step 2 the map $(z,t)\mapsto(1-t)P(s)+tq$ for $z=e(s)$ is a homotopy in $U$ from the map $S^1\to U$ that belongs to $P$ to a constant map. By [[top.turns.homotopy-invariance]] (a), for this homotopy and the loop $s\mapsto e(s)$, the class of $P$ is sent to the neutral element by an isomorphism. So $P$ is homotopic to a constant loop. Any two points $u,v\in U$ are joined by a path in $U$. Choose $q$ as in Step 2 for the loop with the corners $u,v,u$ and go from $u$ to $q$ and from there to $v$. For $n=2$ and $F=\{0\}$ the loop $s\mapsto e(s)$ cannot be contracted. $\blacksquare$
+  *Step 3.* Part (c) holds. By Step 1 it is enough to consider the loop $P$ with the corners $u_0,\dots,u_N$. With $q$ as in Step 2 the map $(z,t)\mapsto(1-t)P(s)+tq$ for $z=e(s)$ is a homotopy in $U$ from the map $S^1\to U$ that belongs to $P$ to a constant map. By [[top.turns.homotopy-invariance]] (a), for this homotopy and the loop $s\mapsto e(s)$, the class of $P$ is sent to the neutral element by an isomorphism. So $P$ is homotopic to a constant loop. Any two points $u,v\in U$ are joined by a path in $U$. Each line through a point of $F$ and one of the points $u,v$ also lies in the set of the zeros of a function as in Step 2. So some point $q$ of the curve lies on none of these finitely many lines. Go from $u$ to $q$ and from there to $v$ along segments. For $n=2$ and $F=\{0\}$ the loop $s\mapsto e(s)$ cannot be contracted. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true

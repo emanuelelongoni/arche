@@ -1,0 +1,43 @@
+id: top.turns.free-homotopy.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: The way of the base point
+gist: The base point draws a path during the deformation, and conversely a loop can be pulled back along a path.
+body: |-
+  *The idea*
+
+  During the deformation the beginning of the loop moves along a path. The rest is a map from a square, and the border of a square can be run through in two ways.
+
+  *The argument*
+
+  *Step 1.* From (i) we get (ii). Let $H:S^1\times[0,1]\to X$ be a homotopy from $\alpha'$ to $\beta'$, and let $\gamma(t)=H(1,t)$, a path from $a$ to $b$. Let $F(s,t)=H(e(s),t)$ on $[0,1]^2$. In the square the way along the lower side and then up, and the way up and then along the upper side, are homotopic with fixed ends, because the square is convex. Apply $F$. This gives $\alpha\cdot\gamma\simeq\gamma\cdot\beta$, and by [[top.loops.group-laws]] $[\beta]=[\overline\gamma\cdot\alpha\cdot\gamma]$.
+
+  *Step 2.* From (ii) we get (i). For $t\in[0,1]$ let $\gamma_t(s)=\gamma(ts)$, a path from $a$ to $\gamma(t)$. The loops $(\overline{\gamma_t}\cdot\alpha)\cdot\gamma_t$ depend continuously on $t$ and $s$. So the map $S^1\to X$ that belongs to $(\overline\gamma\cdot\alpha)\cdot\gamma$ is homotopic to the one that belongs to $(\overline{\gamma_0}\cdot\alpha)\cdot\gamma_0$, where $\gamma_0$ is constant. A homotopy of loops with fixed ends is also a homotopy of the maps from $S^1$. The first loop is homotopic to $\beta$ with fixed ends, and the second one to $\alpha$ by [[top.loops.group-laws]]. $\blacksquare$
+
+  *Remarks*
+
+  A map from $[0,1]\times[0,1]$ that has equal values at $(0,t)$ and $(1,t)$ gives a continuous map from $S^1\times[0,1]$, because $(s,t)\mapsto(e(s),t)$ sends closed sets to closed sets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.free-homotopy
+requires:
+- atom: top.loops.group-laws
+  capability: apply
+  reason: Classes of paths can be multiplied and cancelled.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: From (i) we get (ii).
+  title: The base point draws a path
+- id: s2
+  output: From (ii) we get (i).
+  title: Go only a part of the way

@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* In (a) the hands meet 11 times. At the time $s$ the hands point in the directions $e(s)$ and $e(12s)$, if directions are counted from the 12 forwards. They agree if $11s$ is an integer. For $0\le s<1$ these are the times $s=\frac k{11}$ with $k=0,\dots,10$.
 
-  *Step 2.* Part (b) holds. At the beginning and at the end the hands point in the same direction. So the directions of the hour hand and the minute hand are $f(e(s))$ and $g(e(s))$ with continuous $f,g:S^1\to S^1$ and $\deg f=1$, $\deg g=12$. By [[top.turns.coincidences]] they agree at 11 points of the circle at least. These belong to different times $s$ with $0\le s<1$.
+  *Step 2.* Part (b) holds. By [[top.loops.path-lifting]] there are continuous functions $h$ and $m$ on $[0,1]$ with $h(0)=m(0)=0$ such that the hour hand has the direction $e(h(s))$ and the minute hand $e(m(s))$. The hands make one round and twelve rounds, so $h(1)=1$ and $m(1)=12$. The function $m-h$ is $0$ at the beginning and $11$ at the end. By [[ana.cont.intermediate]] it takes each of the values $0,1,\dots,10$ at some time $s<1$, and these eleven times are different. Whenever $m(s)-h(s)$ is an integer, the hands point in the same direction.
 
   *Step 3.* In (c) all three hands meet only at $s=0$ and $s=1$. By Step 1 we need $s=\frac k{11}$ with $0\le k\le11$. The second hand has the direction $e(720s)$. It agrees with the hour hand if $719s=\frac{719k}{11}$ is an integer. Since $719=65\cdot11+4$ and $11$ is prime, $11$ divides $k$. $\blacksquare$
 source:
@@ -24,9 +24,12 @@ source:
 references: []
 solves: x.top.turns.clock
 requires:
-- atom: top.turns.coincidences
+- atom: top.loops.path-lifting
   capability: apply
-  reason: Maps with the degrees 12 and 1 agree at 11 points at least.
+  reason: The angle of each hand can be followed.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function takes all values between two of its values.
 parts:
 - id: answer
   title: The answer

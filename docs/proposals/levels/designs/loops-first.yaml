@@ -9,20 +9,20 @@ readings:
     question: How does one measure the angle along a path?
     role: spine
     answer: >-
-      One follows the angle in steps so small that each has a shortest angle, and adds these angles. The result is a continuous function of time, and it is fixed by its first value. After a closed path the angle has grown by a whole number of turns. Two maps of the circle to itself can be deformed into each other exactly if these numbers are equal.
+      One follows the angle in steps so short that the direction has no time to reach the opposite one. Then the shortest angle of each step is the true one, and one adds these angles. The result is a continuous function of time, and it is fixed by its first value. After a closed path the angle has grown by a whole number of turns. Two maps of the circle to itself can be deformed into each other exactly if these numbers are equal.
     opening: >-
-      A boat goes about on the sea and comes home. Four times its bearing was noted in the lighthouse, $10^\circ$, $130^\circ$, $250^\circ$, $10^\circ$. "Once around," says one keeper, "$120^\circ$ each time." "Twice around, the other way," says another, "$-240^\circ$ each time." Both agree with the notes. How many notes does one need to decide? Is there a number of notes that is always enough?
+      A boat goes about on the sea and comes home. Four times its bearing was noted in the lighthouse, $10^\circ$, $130^\circ$, $250^\circ$, $10^\circ$. "Once around," says one keeper, "$120^\circ$ each time." "Twice around, the other way," says another, "$-240^\circ$ each time." Both agree with the notes. Who is right? Would more notes have helped, and is there a number of notes that is enough for every voyage? The boat never comes to the lighthouse itself.
     able:
       - find the number of turns of a given loop, also of a product or a quotient of two loops
-      - say how often one has to look so that the shortest angles give the right result
+      - say how often one has to look at a boat so that the shortest angles give the right result, from its greatest speed and its least distance
       - decide whether two maps of the circle to itself can be deformed into each other
     needs:
       compact/how-local-facts-become-finite: Continuous maps on compact spaces are uniformly continuous.
       continuity/why-no-value-skipped: A continuous function with only whole numbers as values, on an interval, is constant.
-      function-spaces/how-many-kinds-of-maps: Homotopies.
     helps:
+      function-spaces/how-many-kinds-of-maps: Homotopies, and two walkers around a pond who go round equally often. The page defines a homotopy again.
       sheaves/where-surjectivity-lost: There is no continuous angle for all places around a lamp at once.
-    atoms: [top.loops.path-lifting, top.loops.lifting, top.turns.notes, top.loops.degree-homotopy, top.turns.coincidences]
+    atoms: [top.loops.path-lifting, top.turns.notes, top.loops.lifting, top.loops.degree-homotopy, top.turns.coincidences]
     shows:
       terms: [top.loops.degree]
       proofs: [top.loops.path-lifting.proof-by-small-steps, top.loops.lifting.proof, top.turns.notes.proof, top.loops.degree-homotopy.proof, top.turns.coincidences.proof]
@@ -34,13 +34,13 @@ readings:
       circle/what-rotation-number: The same lift, for a map of the circle that is applied again and again.
       coverings/what-can-lifted: The line lies over the circle like a staircase. Over which other spaces can one follow a path like this?
     note: >-
-      The reader may know from the page about the lamp that no continuous function gives each place its angle. So the wrong turn here is another one. It says that from note to note the boat took the shorter way. Count the notes of the opening with this rule, and the first keeper is right. Then let the boat be fast, and the rule is false. The theorem on notes says when it is true. Between two notes the boat must not have been opposite to the last place. If a speed is known that the boat cannot exceed, this gives a number of notes that is always enough. If no speed is known, no number is enough, for a whole round fits between two notes. But for one given voyage some number is always enough, because the path is uniformly continuous. This is the idea of the proof that teaches most, the proof by small steps. Then measure on a square instead of an interval, with the same number of steps for all points at once. So the angle can be followed while a loop is deformed, and the whole number at its end has no way to change. Show Steps 1 and 2 of the proof on the degree here, and leave the disc to the next page and the odd maps to the page after that. The theorem on the hands of a clock is a first use. Say at the start that directions are complex numbers of absolute value $1$, that multiplying them adds their angles, and that angles are counted in turns, so that a whole round is $1$. Picture, a staircase that winds over a circle, the voyage below and its angle above, which ends some floors higher. The problem x.top.turns.clock closes the page, and x.top.loops.fixed-points is a drill.
+      Say at the start that directions are complex numbers of absolute value $1$, that multiplying them adds their angles, and that angles are counted in turns, so that a whole round is $1$. Angles grow counterclockwise here, while bearings and hands of a clock grow clockwise, and one sentence has to say this. The reader may know from the page about the lamp that no continuous function gives each place its angle. So the wrong turn here is another one. It says that from note to note the boat took the shorter way. With this rule the first keeper is right. Then let the boat be fast, and the rule is false. So the question who is right has a meaning only when one has said what the angle along the way is, a continuous function of time that fits the directions. There is at most one with a given first value, because the difference of two of them has only whole numbers as values. That there is one is the proof that teaches most, the proof by small steps. For its last step cite the theorem on uniform continuity from the page about local facts, since the values are points of a circle. Now return to the keepers. The theorem on notes gives a condition under which the shorter way is the true one. It is enough that between two notes the direction was never opposite to the last one noted. If one knows how fast the direction can change, this gives a number of notes that is always enough. A greatest speed of the boat alone does not do it, for close to the lighthouse a slow boat goes round quickly. With a greatest speed $v$ and a least distance $r$, notes at intervals shorter than $\pi r/v$ are enough. For all voyages at once no number is enough, for a whole round fits between two notes. But for each single voyage some number is. Then follow the angle on a square instead of an interval, with the same number of steps for all points at once. So the angle can be followed while a loop is deformed, and the whole number at its end has no way to change. Here a loop may move its beginning during the deformation, and the page says so, since a later page forbids it. Print part (a) of the theorem on the degree with Steps 1 and 2 of its proof, and leave the disc to the next page and the odd maps to the page after that. Step 2 uses that a continuous function on $[0,1]$ with equal ends is a continuous function on the circle, which compactness gives in a line. The second proof of the lift, by a supremum, is a margin note with its comparison. Picture, a staircase that winds over a circle, the voyage below and its angle above, which ends some floors higher. The problem x.top.turns.clock closes the page. Only after its solution print the theorem on coincidences, as what the reader has just proved in a special case. The problem x.top.loops.fixed-points is then a drill.
 
   - id: what-can-turning-number-prove
     question: What can a turning number prove?
     role: spine
     answer: >-
-      That something exists. A map of the circle to itself can be extended to the disc only if it makes no turns. So if a map from a disc to the plane goes round zero on the rim, it is zero somewhere inside. This gives a root of each polynomial that is not constant, and a fixed point of each continuous map of a disc to itself.
+      That something exists. A map of the circle to itself can be extended to a map from the disc to the circle only if it makes no turns. So if a map from a disc to the plane goes round zero on the rim, it is zero somewhere inside. This gives a root of each polynomial that is not constant, and a fixed point of each continuous map of a disc to itself.
     opening: >-
       Let $p(z)=z^5+z+1$, and let $z$ walk once around the circle $|z|=3$. Then $z^5$ walks five times around $0$ at the distance $243$, and $p(z)$ is like a dog on a leash that is never longer than $4$. How often does the dog run around the tree at $0$? Now shrink the walk of $z$ to the single point $0$. In the end nothing moves, and the dog sits at $1$. Five rounds have become none. How can a whole number do that?
     able:
@@ -50,17 +50,17 @@ readings:
     needs:
       loops-first/how-one-measure-angle-along: The number of turns, and that it does not change during a deformation.
     helps:
-      function-spaces/how-many-kinds-of-maps: A map that misses a point of the sphere can be deformed to a constant one.
-      same-everywhere/what-spaces-lose: That a disc cannot be pulled to its rim, proved there with groups.
-    atoms: [top.turns.zero-inside, ana.complex.fundamental-algebra, top.loops.no-retraction, top.loops.brouwer]
+      function-spaces/how-many-kinds-of-maps: Two walkers who are never opposite go round a pond equally often. The leash is the same argument.
+    atoms: [top.loops.degree-homotopy, top.turns.zero-inside, ana.complex.fundamental-algebra, top.loops.no-retraction, top.loops.brouwer]
     shows:
-      proofs: [top.turns.zero-inside.proof, ana.complex.fundamental-algebra.proof-by-winding, top.loops.no-retraction.proof-by-degree, top.loops.brouwer.proof-by-retraction]
+      proofs: [top.loops.degree-homotopy.proof, top.turns.zero-inside.proof, ana.complex.fundamental-algebra.proof-by-winding, top.loops.no-retraction.proof-by-degree, top.loops.brouwer.proof-by-retraction]
     leads:
       positive-matrices/why-there-one-dominant-direction: A matrix with three rows and positive entries moves the points of a triangle, so it has an eigenvector with positive entries. That is a theorem, top.loops.perron.
-      holomorphic/what-circle-know-about-inside: For holomorphic functions the number of turns on the rim counts the zeros inside. That is a theorem, ana.complex.argument. Here it says only that there is one.
+      residues/why-integral-only-whole-numbers: For holomorphic functions the number of turns on the rim counts the zeros inside, each as often as its order. That is a theorem, ana.complex.argument with ana.forms.winding. Here the number says only that there is one.
+      same-everywhere/what-spaces-lose: That a disc cannot be pulled to its rim follows again when loops form a group.
       loops-first/what-certain-about-weather: Two discs fill the equator of the earth, one from each side.
     note: >-
-      The proof that teaches most is the dog. The reader sees that the number of turns can change only at a moment at which the dog is at the tree, that is, at a root. So first say it as a theorem about continuous maps, part (b) for the disc and part (a) for the leash. Polynomials are then only one example, and part (c) shows how little of them is used. For fixed points the wrong turn is to repeat the map and to wait until the points settle. For a rotation about the centre they never do. A second one is to sort the points into those that move to the left and those that move to the right, and to look between them. There one finds a point that moves neither to the left nor to the right, but it may move up. One number at a time is not enough, and two numbers at once are a turn. Give the short proof with the ray from the image through the point. The library has two more proofs, with coloured triangles and with a board game, and a comparison. Mention them in the margin. The theorem gives existence and no place. In the opening one can find the roots, since $z^5+z+1=(z^2+z+1)(z^3-z^2+1)$. Picture, the images of the circles with the radii $3$, $1.2$, $0.9$ and $0.3$ under $p$, with $0$ marked. They turn $5$, $5$, $1$ and $0$ times. Draw them by computer. The problem x.top.turns.equations closes the page.
+      First show Step 3 of the proof on the degree, that a map of the circle that extends to a map from the disc to the circle makes no turns. One shrinks the walk to a point. The proof that teaches most is the dog. Its owner is $z^5$, who holds the leash. The reader sees that the number of turns can change only at a moment at which the dog is at the tree, that is, at a root. So say it as a theorem about continuous maps, part (a) for the leash, which the reader has met with two walkers around a pond, and part (b) for the shrinking, which is new. Polynomials are then only one example, and part (c) shows how little of them is used. For fixed points the wrong turn is to repeat the map and to wait until the points settle. For a rotation about the centre they never do. A second one is to sort the points into those that move to the left and those that move to the right, and to look between them. There one finds a point that moves neither to the left nor to the right, but it may move up. One number at a time is not enough, and two numbers at once are a turn. Give the short proof with the ray from the image through the point. The library has two more proofs, with coloured triangles and with a board game, and a comparison. Mention them in the margin. The theorem gives no formula for the root. But by comparing circles one can enclose it. In the opening one can say more, since $z^5+z+1=(z^2+z+1)(z^3-z^2+1)$. Speak of the number of turns throughout, and say once that it is called the degree of a loop, which is not the degree of a polynomial. Picture, the images of the circles with the radii $3$, $1.2$, $0.9$ and $0.3$ under $p$, with $0$ marked, each at its own scale. They turn $5$, $5$, $1$ and $0$ times. Draw them by computer. The problem x.top.turns.equations closes the page.
 
   - id: what-certain-about-weather
     question: What is certain about the weather on the whole earth?
@@ -68,23 +68,23 @@ readings:
     answer: >-
       If temperature, pressure and wind depend continuously on the place, then at every moment some two opposite places have the same temperature and the same pressure, and at some place there is no wind along the ground. Both follow from the number of turns on the equator, because the equator bounds a hemisphere on either side.
     opening: >-
-      It is $31^\circ$ where you are and $19^\circ$ at the opposite place of the earth. The difference is $12$ for you and $-12$ for somebody there. Walk to the opposite place on any way you like. Somewhere on it the difference is $0$, and this place and its opposite one are equally warm. So for one quantity a single walk is enough. Is there also a pair of opposite places at which temperature and pressure are both the same? And could you draw a map of the whole earth on one sheet, however distorted, without a tear, so that no two places come to lie on each other?
+      It is $31^\circ$ where you are and $19^\circ$ at the opposite place of the earth. Walk to the opposite place on any way you like, on a day without change. Must there be a place on your way that is exactly as warm as its own opposite place? Assume only that the temperature does not jump. Now somebody asks for more, a place at which temperature and pressure are both the same as at the opposite place. One walk will hardly do. Must there be one somewhere on the earth?
     able:
       - turn a question about opposite points into one about a map that sends opposite points to opposite points
       - cut two regions of the plane into halves with one line, and say why such a line exists
       - give three quantities that are never all equal at opposite places
     needs:
-      loops-first/what-can-turning-number-prove: A map that extends to the disc makes no turns.
+      loops-first/what-can-turning-number-prove: A map to the circle that extends to the whole disc, still with values in the circle, makes no turns.
       loops-first/how-one-measure-angle-along: The degree of a product is the sum of the degrees.
       continuity/why-no-value-skipped: A continuous function takes every value between two of its values.
     atoms: [top.loops.degree-homotopy, top.loops.borsuk-ulam, top.turns.flat-map, top.loops.hairy-ball, top.loops.ham-sandwich]
     shows:
       proofs: [top.loops.degree-homotopy.proof, top.loops.borsuk-ulam.proof, top.turns.flat-map.proof, top.loops.hairy-ball.proof, top.loops.ham-sandwich.proof]
     leads:
-      degree/what-combinatorial-coverings-sphere-prove: The same theorem in all dimensions says that a sphere cannot be covered by too few sets without opposite points in one of them. It gives bounds for numbers of colours. That is a theorem, comb.topological.antipodal.
+      degree/what-combinatorial-coverings-sphere-prove: The same theorem in all dimensions says that a sphere cannot be covered by too few sets, each open or closed, without opposite points in one of them. It gives bounds for numbers of colours. That is a theorem, comb.topological.antipodal.
       degree/what-zeros-vector-field-add: Where the wind is zero one can count its turns. What do these numbers add up to?
     note: >-
-      The wrong turn is to use the walk twice. On each circle through the poles there is a pair of opposite places that are equally warm. Turn the circle by a half turn. The difference of the pressures at this pair changes its sign, so it is zero on the way. This breaks at the little word "this". There may be many such pairs on a circle, and in general one cannot choose one of them so that it moves without a jump. So take both differences together, as a point of the plane. If it is never $0$, it has a direction, and opposite places have opposite directions. On the equator such a map makes an odd number of turns, by Step 4 of the proof on the degree. But the equator bounds the northern hemisphere, so it makes none. The proof for the wind teaches most. Seen from the two poles the wind on the equator makes $1+k$ and $1-k$ turns. Each number has to be $0$, and their sum is $2$. For the answer on maps no further work is needed. The latitude and the longitude are two quantities, but the longitude jumps at some line. The coordinates $x,y,z$ of a place are three quantities that are never all equal at opposite places. The cut of two regions is a third use and can stay in a fold. Picture, the equator with a wind field, and the two flat pictures of it that one sees from above the poles. The problem x.top.loops.three-sets closes the page.
+      For one quantity the difference to the opposite place is $12$ at the beginning and $-12$ at the end, so it is $0$ on the way. The wrong turn is to use the walk twice. On each circle through the poles there is a pair of opposite places that are equally warm. Turn the circle by a half turn. The difference of the pressures at this pair changes its sign, so it is zero on the way. This breaks at the little word "this". There may be many such pairs on a circle, and in general one cannot choose one of them so that it moves without a jump. So take both differences together, as a point of the plane. If it is never $0$, it has a direction, and opposite places have opposite directions. On the equator such a map makes an odd number of turns, by Step 4 of the proof on the degree. But the equator bounds the northern hemisphere, so it makes none. The proof for the wind teaches most. Seen from the two poles the wind on the equator makes $1+k$ and $1-k$ turns. Each number has to be $0$, and their sum is $2$. Then ask whether a map of the whole earth can be drawn on one sheet, however distorted, without a tear and without two places on one spot. No further work is needed. The two coordinates on the sheet are two quantities, so two opposite places come to lie on each other. The latitude and the longitude are two quantities, but the longitude jumps at some line. The coordinates $x,y,z$ of a place are three quantities that are never all equal at opposite places. The cut of two regions is a third use and can stay in a fold. Picture, the equator with a wind field, and the two flat pictures of it that one sees from above the poles. The problem x.top.loops.three-sets closes the page.
 
   - id: why-loops-form-group
     question: Why do loops form a group?
@@ -92,20 +92,21 @@ readings:
     answer: >-
       Because a deformation forgets the timetable. Three loops can be joined in two ways that differ only in speed, and a way out followed by the same way back can be pulled in. So the classes of loops at a point form a group. For the circle it is the group of the whole numbers, and the number is the number of turns.
     opening: >-
-      Join two loops by running through the first and then through the second, each at double speed, so that everything again takes the time $1$. Now join three loops $a$, $b$, $c$. In $(ab)c$ one has finished $a$ and $b$ after half of the time, in $a(bc)$ only $a$. So these are two different walks. If one joins a loop to standing still, the result is again a different walk. And going back does not undo that one has gone. So none of the laws of a group holds. Why does everybody say that loops form a group?
+      Join two loops by running through the first and then through the second, each at double speed, so that everything again takes the time $1$. Now join three loops $a$, $b$, $c$. In $(ab)c$ one has finished $a$ and $b$ after half of the time, in $a(bc)$ only $a$. So these are two different walks. If one joins a loop that moves to standing still, the result is again a different walk. And going back does not undo that one has gone. So as a rule none of the laws of a group holds for loops at a point. If loops count as the same when one can be deformed into the other, all of them will hold, and one would like to know what the deformation has to do. It must not be allowed too much. Is there a way to deform every loop into every other one?
     able:
       - prove that two paths with the same ends are homotopic by changing the timetable or by pulling in
       - calculate in the group of the circle
       - move a loop to another base point, and say what depends on the way
+      - say when two loops can be deformed into each other if the beginning may move
     needs:
       loops-first/how-one-measure-angle-along: Lifts of paths and of squares, and the degree.
       gluing-spaces/what-a-part-inherits: Two continuous pieces that fit give a continuous map.
       group-laws/brackets: The laws of a group, and why brackets can be left out.
       homs/isomorphism: Homomorphisms and isomorphisms of groups.
-    atoms: [top.loops.group-laws, top.turns.circle-integers, top.loops.base-point]
+    atoms: [top.loops.group-laws, top.turns.circle-integers, top.loops.base-point, top.turns.free-homotopy]
     shows:
       terms: [top.loops.group]
-      proofs: [top.loops.group-laws.proof, top.turns.circle-integers.proof, top.loops.base-point.proof]
+      proofs: [top.loops.group-laws.proof, top.turns.circle-integers.proof, top.loops.base-point.proof, top.turns.free-homotopy.proof]
     leaves:
       top.gear.winding: The same theorem for the line modulo the integers. The new statement has any base point and the circle of complex numbers.
       top.trace.forward: The page about a line and a plane has it.
@@ -114,26 +115,26 @@ readings:
       loops-first/what-loops-not-notice: The space may be deformed too.
       van-kampen/what-group-union: How does one find the group of a space that is put together from two parts?
     note: >-
-      The wrong turn shows why the ends are held fixed. Pull the string in by $a((1-t)s)$. At the time $t$ this path ends at $a(1-t)$, so for a loop the end has moved, and on the way it is no loop. If one end is free, every path can be pulled to a point, and nothing is remembered. For a way out and back the same pulling keeps both ends in their place, and so the wrong idea is the proof of the third law. The proof that teaches most is Step 2, the average of two timetables. It takes place in the interval $[0,1]$ and not in the space, and therefore it works in every space. Ask what one gains by a clock that runs on, so that walks may last as long as they like. The first two laws then hold at once. The third does not, since no time is given back. This is the closing problem. Say clearly that on the first page a loop could move its base point during a deformation, and here it cannot. For the circle this makes no difference. In general the two notions differ by conjugation, and the last page shows a space in which this matters. Paths between different points can be joined too if they fit, and they form a groupoid. Name it in the margin with cat.maps.groupoid. Picture, a square with three slanted strips for $(ab)c$ and $a(bc)$, and beside it the string that is pulled in. The problem x.top.turns.moore closes the page.
+      The wrong turn shows why the ends are held fixed, and it answers the opening. Pull the string in by $a((1-t)s)$. At the time $t$ this path ends at $a(1-t)$, so for a loop the end has moved, and on the way it is no loop. If one end is free, every path can be pulled to a point, and nothing is remembered. For a way out and back the same pulling keeps both ends in their place, and so the wrong idea is the proof of the third law. The proof that teaches most is Step 2, the average of two timetables. It takes place in the interval $[0,1]$ and not in the space, and therefore it works in every space. Ask what one gains by a clock that runs on, so that walks may last as long as they like. The first two laws then hold at once. The third does not, since no time is given back. This is the closing problem. Say clearly that on the first page a loop could move its base point during a deformation, and here it cannot. For the circle this makes no difference. In general the two notions differ by conjugation. This is the last theorem of the page, and the last page of the inquiry shows a space in which it matters. Show in a line that a continuous map of spaces gives a homomorphism of the groups. Paths between different points can be joined too if they fit, and they form a groupoid. Name it in the margin with cat.maps.groupoid. Picture, a square with three slanted strips for $(ab)c$ and $a(bc)$, and beside it the string that is pulled in. The problem x.top.turns.moore closes the page.
 
   - id: what-loops-not-notice
     question: What does a loop not notice?
-    role: tangent
+    role: spine
     answer: >-
       A deformation of the space. If two spaces can be pulled together to the same part, they have the same group of loops. So a ring and a Möbius band have the same group. But the loops of a part inside the whole can still tell spaces apart. The rim of the twisted band runs twice around its middle, and so the band cannot be pulled back to its rim.
     opening: >-
-      Glue the ends of a strip of paper to a ring, and glue those of a second strip with a half twist. The first ring has two rims. The second one has only one, as you find out if you run a finger along it. Both can be pulled together to the circle in their middle. Suppose that you are so small that you can only walk along loops, and that two loops look the same to you if one can be deformed into the other. Can you find out which of the two strips you live in?
+      Two strips of paper, one glued to a ring, the other one glued with a half twist. You know that the twisted one has only one rim. You are not allowed to look at them, and you may not carry a mark for left and right around. All that you are told is the group of loops, up to deformation, and somebody shows you one loop, the one along a rim, as an element of this group. Which of the two pieces of information tells you which strip it is?
     able:
       - find the group of loops of a space by deforming the space first
       - show that a part of a space is not a retract
-      - decide which curves on a torus are retracts
+      - show for some curves on a torus that they are retracts, and for a small circle that it is not one
     needs:
       loops-first/why-loops-form-group: The group of loops, the change of the base point, and the circle.
       function-spaces/how-many-kinds-of-maps: Homotopies of maps between any two spaces.
       gluing-spaces/how-points-are-glued: The topology of a glued space.
     helps:
       same-everywhere/what-spaces-lose: Retractions, and that an inclusion need not be injective on loops.
-      sheaves/what-local-choices-make: The Möbius band as a ring of paper strips.
+      sheaves/what-local-choices-make: The Möbius band as a ring of paper strips, with the question of an upper side.
     atoms: [top.homotopy.deformation, top.turns.homotopy-invariance, top.turns.moebius-rim]
     shows:
       terms: [top.homotopy.equivalence, top.homotopy.deformation-retract]
@@ -143,7 +144,7 @@ readings:
       homology/why-count-ignores-triangles: The number of holes is not changed by a deformation either. A point and a sphere have the same loops. What tells them apart is a hole of dimension two.
       loops-first/why-sphere-forgets: The plane without a point can be pulled together to a circle. And space without a point?
     note: >-
-      The wrong turn has two steps. Both strips have the group $\mathbb Z$. So the loops do not see the twist. The first sentence is true, and the second does not follow. The question should not only be which loops there are, but also where a given loop lies among them. If somebody marks the rim, it counts as $1$ or $-1$ in the ring and as $2$ or $-2$ in the band. In the band one gets this by running along the rim, for only after two rounds is one back. The proof that teaches most is the one that the rim is no retract, and it needs no groups. If the band could be pulled back to its rim, $1$ would be an even number. For the invariance show the square. The loop before and after are two sides, and the way of the base point is on the other two. Part (b) needs care, because the homotopies may move the base point. This is why a homomorphism that belongs to a path has to be put in, and three groups in a row give the result. Retracts and deformation retracts differ, and the refuted claim with two points is the shortest example. The answer to the opening is that without a mark one cannot find out by the group alone. Say that this is all that is shown, and that a finer look would be needed to see the rim from inside. Picture, a rectangle with two arrows, the band made of it, and its rim as a double line around the middle. The problem x.top.turns.torus-curves closes the page. It needs the group of a product, top.loops.product, and the page shows this in three lines.
+      The wrong turn has two steps. Both strips have the group $\mathbb Z$. So the loops do not see the twist. The first sentence is true, and the second does not follow. The question should not only be which loops there are, but also where a given loop lies among them. If somebody marks the rim, it counts as $1$ or $-1$ in the ring and as $2$ or $-2$ in the band. In the band one gets this by running along the rim, for only after two rounds is one back. The proof that teaches most is the one that the rim is no retract, and it needs no groups. If the band could be pulled back to its rim, $1$ would be an even number. For the invariance show the square. The loop before and after are two sides, and the way of the base point is on the other two. Part (b) needs care, because the homotopies may move the base point. This is why a homomorphism that belongs to a path has to be put in, and three homomorphisms in a row give the result. Retracts and deformation retracts differ, and the refuted claim with two points is the shortest example. The answer to the opening is that the group alone tells nothing, and the place of the rim in the group tells everything. Picture, a rectangle with two arrows, the band made of it, and its rim as a double line around the middle. The problem x.top.turns.torus-curves closes the page. It needs the group of a product, top.loops.product, and the page shows this in three lines.
 
   - id: why-sphere-forgets
     question: Does a loop remember anything on a sphere?
@@ -160,15 +161,15 @@ readings:
       loops-first/why-loops-form-group: Homotopies with fixed ends, and products of paths.
       loops-first/what-loops-not-notice: Spaces that can be deformed into each other have the same loops.
       compact/what-yes-no-questions-reach: A path through all points of a square.
-      gluing-spaces/how-points-are-glued: What becomes of a square if its border is glued to one point.
+      gluing-spaces/how-gluing-matching-work-with: A disc whose rim is glued to one point is a sphere. A square is homeomorphic to a disc.
     helps:
-      connected/why-line-not-plane: The line and the plane, told apart by taking out one point.
+      without-distance/when-spaces-are-the-same: The line and the plane, told apart by taking out one point.
       loops-first/what-certain-about-weather: Another proof that the plane and space are not homeomorphic, from opposite points.
     atoms: [top.loops.sphere, top.loops.plane-and-space, top.turns.take-out]
     shows:
       proofs: [top.loops.sphere.proof, top.loops.plane-and-space.proof, top.turns.take-out.proof]
     leads:
-      continuation/when-two-paths-agree: In a space without loops that are caught a holomorphic function can be continued along all paths without a contradiction. That is a theorem, ana.complex.monodromy.
+      continuation/when-two-paths-agree: If a holomorphic function can be continued along all paths of a region of the plane that catches no loop, then the results never contradict each other. That is a theorem, ana.complex.monodromy.
       dimension-top/why-cube-not-square: Loops do not tell space from the space of dimension four. What does?
       fibrations/what-hopf-map-show: What do spheres remember if one maps spheres to them in the place of loops?
       rotations/why-must-full-turn-sometimes: The rotations of space are a space in which a full turn cannot be pulled to a point, and two full turns can. That is a theorem, top.fibrations.rotation-groups.
@@ -179,9 +180,9 @@ readings:
     question: Does it matter which loop comes first?
     role: spine
     answer: >-
-      If the points of the space can be multiplied continuously, as on a circle or a torus, no. Around two nails, yes. A cord can go round each of two nails zero times in all and still hold a picture. So the numbers of turns do not tell everything about a loop.
+      If the space is a topological group, as a circle or a torus is, no. Around two nails, yes. A cord can go round each of two nails zero times in all and still hold a picture. So the numbers of turns do not tell everything about a loop.
     opening: >-
-      You know the word $aba^{-1}b^{-1}$, once around the first nail, once around the second, and both back again. A cord that runs like this falls if either nail is pulled out, and the word cannot be shortened. Does this prove that the picture hangs as long as both nails are there? The rules for words allow to strike out $aa^{-1}$. A cord can be moved in many more ways, in loops and slings that no word describes. Try to pull it off with a string and two fingers. Every attempt fails. How can one be sure that all will fail?
+      A picture hangs on two nails. Its cord runs once around the first nail, once around the second, back around the first and back around the second, in short $aba^{-1}b^{-1}$. Pull out the second nail, and what is left is $aa^{-1}$, so the picture falls. In the same way it falls without the first one. The cord comes off with both nails in place exactly if $ab$ and $ba$ are the same loop. In all, it goes around each nail zero times. Does it come off? As a word $aba^{-1}b^{-1}$ cannot be shortened. But a cord can be moved in many ways that no word describes. Try it with a string and two fingers. Every attempt fails. How can one be sure that all will fail?
     able:
       - show that two loops commute by filling a square, and that two loops do not commute by letting them act on something
       - follow the roots of a polynomial while its coefficients run through a loop
@@ -189,20 +190,21 @@ readings:
     needs:
       loops-first/why-loops-form-group: The group of loops and the change of the base point.
       loops-first/how-one-measure-angle-along: Following a value in small steps, along a path and over a square.
+      loops-first/what-can-turning-number-prove: Each polynomial that is not constant has a root, so one of degree three has three, if each is counted as often as it occurs.
       group-laws/doing-and-undoing: Shuffles are carried out one after the other, and the order can matter.
       compact/how-local-facts-become-finite: One size of steps for the whole square.
     helps:
       free/which-maps-free-group-allow: Words for the ways to hang a picture, on two nails and on more.
       interchange/what-happens-when-two-compositions: Another proof that loops in a topological group commute, from two products.
-      loops-first/what-can-turning-number-prove: Each polynomial of degree three has three roots, some of them perhaps equal.
-    atoms: [top.loops.topological-group, top.turns.two-nails]
+    atoms: [top.loops.topological-group, top.turns.follow-roots, top.turns.two-nails]
     shows:
-      proofs: [top.loops.topological-group.proof-by-a-square, top.turns.two-nails.proof]
+      terms: [top.groups.definition]
+      proofs: [top.loops.topological-group.proof-by-a-square, top.turns.follow-roots.proof, top.turns.two-nails.proof]
       refutes: [top.turns.false-zero-winding]
     leads:
       radicals/what-roots-do-round-loop: Loops of the coefficients permute the roots, and for the general polynomial all permutations occur. That is a theorem, fld.parameter.loops.
-      van-kampen/what-group-union: The words tell everything, for no relation at all holds between the two loops. Why?
+      van-kampen/what-group-union: The loop $a^2ba^{-2}b^{-1}$ makes no turns in all, and it brings the roots back. Is it caught? The plane without two points can be pulled together to two circles that meet in one point. What is the group of such a union?
       coverings/what-can-lifted: Angles and roots were followed in the same way. What do the two have in common?
       interchange/what-happens-when-two-compositions: The square again, for spheres in the place of loops.
     note: >-
-      The page on words treats this cord as a word, and it says that topology is only named there. Here the debt is paid for two nails. The wrong turn is the number of turns. Around each nail it is $0$, so one would like to pull the cord off as on the circle, by averaging the angle with a constant one. Here there are two angles, one for each nail, and one can average both. But not every pair of angles belongs to a point of the plane. In the torus of all pairs of angles the cord does come off, because there loops commute. This is the last part of the closing problem. So something is needed that notices the order. Let the loops act on something. The three roots of $z^3-3z=w$ are different as long as $w$ is not at a nail, that is, not $2$ or $-2$. Begin at $w=0$ with the roots $0$, $\sqrt3$ and $-\sqrt3$. The first loop exchanges $0$ and $-\sqrt3$, the second one $0$ and $\sqrt3$. The four loops together do not bring the roots back, and if the cord could be pulled off, they would have to come back. The proof has two parts. Step 3, that roots can be followed over a square, is the first page once more, with roots in the place of angles, and it can stay in a fold. Step 4 teaches most, the walk of the roots, with a line that no root can cross and a mirror. Show two squares side by side. In a topological group the square $a(s)b(t)$ fills the space between $ab$ and $ba$. Around two nails nothing fills it. So the plane without two points is no topological group, whatever multiplication one tries. Picture, the cord on two nails, below it the three roots with two arcs that show the exchanges. The walks of the roots have to be drawn by computer. The problem x.top.turns.two-witnesses closes the page.
+      The page on words finds the word $aba^{-1}b^{-1}$ and says that topology is only named there. Here it is shown for this one word that the cord is really caught. A deformation lets the cord pass through itself. For the claim that it does not come off this makes the result stronger, and for the claim that it falls it is a harmless picture. Say so in the margin. The wrong turn is the number of turns. Around each nail it is $0$, so one would like to pull the cord off as on the circle, by averaging the angle with a constant one. Around one nail this works, with the distance averaged as well. Here there are two angles, one for each nail, and one can average both. But not every pair of angles belongs to a point of the plane. Where every pair does belong to a point, on the torus, the cord comes off. Why there? Because the torus is a topological group, and the square of all $a(s)b(t)$ fills the space between $ab$ and $ba$. This is the first theorem. Around two nails nothing seems to fill the square, so look for a witness that notices the order. Which things does the reader know whose order matters? Shuffles. So let the loops shuffle something. The three roots of $z^3-3z=w$ are different as long as $w$ is not at a nail, that is, not $2$ or $-2$. The box on following roots is visible, and its proof can stay in a fold, for it is the first page once more, with roots in the place of angles. Begin at $w=0$ with the roots $0$, $\sqrt3$ and $-\sqrt3$. The first loop exchanges $0$ and $-\sqrt3$, the second one $0$ and $\sqrt3$. The four loops together do not bring the roots back, and if the cord could be pulled off, they would have to come back. Step 2 of the proof on two nails teaches most, the walk of the roots, with a line that no root can cross and a mirror. So the plane without two points is no topological group, whatever group structure one tries. If the beginning may move, $b$ and $aba^{-1}$ are the same loop, and with a fixed beginning they are not. Say honestly what this witness overlooks, two rounds of the same loop, and the longer word in the leads. Picture, the cord on two nails, two squares side by side, one filled and one with a hole, and the walks of the three roots along $a$ with the line and the mirror. The walks have to be drawn by computer. The problem x.top.turns.two-witnesses closes the page.

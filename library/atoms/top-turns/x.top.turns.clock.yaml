@@ -21,7 +21,13 @@ requires:
 - atom: top.loops.degree
   capability: read
   reason: The degree counts rounds.
+relations:
+- relation: specialises
+  target: top.turns.coincidences
+  reason: The two hands are maps of the circle with the degrees 12 and 1.
 exercises:
-- atom: top.turns.coincidences
+- atom: top.loops.path-lifting
+  capability: apply
+- atom: ana.cont.intermediate
   capability: apply
 cue: hinted

@@ -1,0 +1,63 @@
+id: top.turns.follow-roots.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: In small steps to the nearest root
+gist: The roots stay apart by a fixed distance, so after a small step there is exactly one root nearby.
+body: |-
+  *The idea*
+
+  If the roots keep a distance from each other and $w$ changes only a little, each root has exactly one new root near it. Go there, step by step. Angles were followed in the same way.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.complex.fundamental-algebra]] $z^3-3z-w=(z-z_1)(z-z_2)(z-z_3)$. The other two roots besides $z_1$ are the roots of $z^2+z_1z+z_1^2-3$, so $(z_2-z_3)^2=z_1^2-4(z_1^2-3)=3(4-z_1^2)=3(2-z_1)(2+z_1)$. Multiply the three equations of this kind. Putting $2$ and $-2$ for $z$ gives $(2-z_1)(2-z_2)(2-z_3)=2-w$ and $(2+z_1)(2+z_2)(2+z_3)=2+w$. So
+  $$(z_1-z_2)^2(z_2-z_3)^2(z_3-z_1)^2=27(4-w^2).$$
+  This is not $0$ for $w\ne2,-2$. On a nonempty compact space $K$ the absolute value of $27(4-w(p)^2)$ is at least some $\mu>0$. The roots are bounded, since $|z|\ge2$ gives $|w|=|z|\,|z^2-3|\ge|z|$. Say $|z_j|\le B$. Then $|z_1-z_2|^2\ge\frac\mu{(2B)^4}$, and the same holds for the other two pairs.
+
+  *Step 2.* Take $\delta$ as in (a). If $z$ is a root for $w(p)$ and $|w(p)-w(q)|<(\frac\delta4)^3$, then exactly one root for $w(q)$ has a distance less than $\frac\delta2$ from $z$, and this distance is less than $\frac\delta4$. Let $z_1,z_2,z_3$ be the roots for $w(q)$. Then
+  $$(z-z_1)(z-z_2)(z-z_3)=z^3-3z-w(q)=w(p)-w(q).$$
+  So some $z_j$ has a distance less than $\frac\delta4$ from $z$. The others have a distance of at least $\delta$ from $z_j$, so more than $\frac\delta2$ from $z$. Call $z_j$ the neighbour of $z$ at $q$.
+
+  *Step 3.* In (c) there is such a map $Z$. By [[top.compact.heine-cantor]] there is $N$ such that $|w(p)-w(q)|<(\frac\delta4)^3$ if the distance of $p$ and $q$ is at most $\frac2N$. For $q\in[0,1]^2$ let $Z_0(q)=z_0$, and for $k=1,\dots,N$ let $Z_k(q)$ be the neighbour of $Z_{k-1}(q)$ at $\frac kNq$. Each $Z_k$ is continuous. For if $q'$ is near $q$, then $Z_{k-1}(q')$ is near $Z_{k-1}(q)$, and the neighbour of $Z_k(q)$ at $\frac kNq'$ is near $Z_k(q)$. So the distance of this root from $Z_{k-1}(q')$ is less than $\frac\delta2$, and it is $Z_k(q')$. Let $Z=Z_N$. For $q=(0,0)$ all points $\frac kNq$ are $(0,0)$, and the neighbour of $z_0$ there is $z_0$ itself. So $Z(0,0)=z_0$. For (b) use the map $(s,t)\mapsto w(s)$ and take $Z(s,0)$.
+
+  *Step 4.* There is only one such map. Let $Z$ and $Z'$ be two of them, and let $q$ be a point of the interval or the square. Along the segment from the first point to $q$ the distance $|Z-Z'|$ is continuous, it is $0$ or at least $\delta$ at each place, and it begins with $0$. By [[ana.cont.intermediate]] it is always $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.follow-roots
+requires:
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: One size of steps for the whole square.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A distance that is 0 or at least delta cannot change from one to the other.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: A polynomial of degree three is a product of three factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Three roots that stay apart
+- id: s2
+  output: Take $\delta$ as in (a).
+  title: The nearest root
+  after:
+  - s1
+- id: s3
+  output: In (c) there is such a map $Z$.
+  title: Over a square
+  after:
+  - s2
+- id: s4
+  output: There is only one such map.
+  title: Only one way
+  after:
+  - s1

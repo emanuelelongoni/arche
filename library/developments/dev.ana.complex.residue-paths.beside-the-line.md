@@ -145,7 +145,7 @@ The slope of $\sin\pi z$ at $n$ is $\pi\cos\pi n$, so the residue is $\frac{\pi\
 So a sum $\sum f(n)$ over all whole numbers is a sum of residues. Take [a very large circle][^circle]. If it is free, then the sum of *all* residues is $0$. The $f(n)$ and the few residues at the poles of $f$ cancel.
 
 [^circle]: ![circle]
-  The poles of $\frac{\pi\cot\pi z}{1 + z^2}$: the whole numbers, and $\pm i$ (red). The circle passes between two whole numbers.
+  The poles of $\frac{\pi\cot\pi z}{1 + z^2}$: the whole numbers, and $\pm i$ (open points). The circle passes between two whole numbers.
 
 :::write sum proof | One over $n^2 + 1$
 Find $\displaystyle\sum_{n = -\infty}^\infty\frac1{n^2 + 1}$. You may use [the fact](/atom/ana.complex.eg-integer-sum) that there is a number $M$ with $|\cot\pi z| \le M$ on all circles $|z| = N + \frac12$ with a whole number $N \ge 2$.
@@ -194,9 +194,9 @@ Go back on the ray with the angle $\frac{2\pi}n$. For the third part substitute 
 +++
 1. Let $a = e^{\pi i/n}$, the only pole in the sector, and let $I$ be the integral. On the ray $z = a^2x$ we have $z^{m - 1}dz = a^{2m}x^{m - 1}dx$ and $z^n = x^n$. The arc has the length $\frac{2\pi R}n$, and the function has there at most the size $\frac{R^{m - 1}}{R^n - 1}$. As $m < n$, the product tends to $0$. The residue at $a$ is $\frac{a^{m - 1}}{na^{n - 1}} = \frac{a^m}{na^n} = -\frac{a^m}n$. So
 
-  $$(1 - a^{2m})I = -\frac{2\pi i}na^m .$$
+   $$(1 - a^{2m})I = -\frac{2\pi i}na^m .$$
 
-  Divide by $a^m$. As $a^{-m} - a^m = -2i\sin\frac{\pi m}n$, we get $I = \frac{\pi/n}{\sin(\pi m/n)}$.
+   Divide by $a^m$. As $a^{-m} - a^m = -2i\sin\frac{\pi m}n$, we get $I = \frac{\pi/n}{\sin(\pi m/n)}$.
 2. As $\frac{\sin u}u \to 1$ for $u \to 0$, the limit is $1$. For large $n$ the function $\frac1{1 + x^n}$ is almost $1$ for $x < 1$ and almost $0$ for $x > 1$. The graph approaches a square with the side $1$.
 3. With $u = x^n$ we have $dx = \frac1nu^{1/n - 1}du$, so $x^{m - 1}dx = \frac1nu^{m/n - 1}du$. Multiply the first result by $n$. This proves the formula for all fractions between $0$ and $1$. Both sides are continuous in $s$, and near every $s$ there are fractions.
 :::
@@ -213,11 +213,11 @@ Take $f(z) = \cot\pi z\cot\pi hz\cot\pi kz$. It has the period $1$. Go round a r
 +++
 1. Let the vertical sides pass through $-\delta$ and $1 - \delta$ with a small $\delta > 0$, so that no pole lies on them. They cancel. Below we go to the right, and $f$ tends to $i^3 = -i$. Above we go to the left, and $f$ tends to $(-i)^3 = i$. So for a rectangle of growing height the round trip tends to $-i - i = -2i$. As the residues inside do not change, their sum is $\frac{-2i}{2\pi i} = -\frac1\pi$.
 
-  The poles inside are $0$, the $\frac jk$ and the $\frac jh$ with $0 < j < k$ or $0 < j < h$. As $h$ and $k$ have no common divisor, all but $0$ are of order at most $1$. At $\frac jk$ the residue of $\cot\pi kz$ is $\frac1{\pi k}$. So these points contribute $\frac A\pi$ together, and the $\frac jh$ contribute $\frac B\pi$. At $0$
+   The poles inside are $0$, the $\frac jk$ and the $\frac jh$ with $0 < j < k$ or $0 < j < h$. As $h$ and $k$ have no common divisor, all but $0$ are of order at most $1$. At $\frac jk$ the residue of $\cot\pi kz$ is $\frac1{\pi k}$. So these points contribute $\frac A\pi$ together, and the $\frac jh$ contribute $\frac B\pi$. At $0$
 
-  $$\begin{aligned}f(z) = \frac1{\pi^3hkz^3}&\Bigl(1 - \frac{\pi^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2h^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2k^2z^2}3 - \cdots\Bigr) ,\end{aligned}$$
+   $$\begin{aligned}f(z) = \frac1{\pi^3hkz^3}&\Bigl(1 - \frac{\pi^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2h^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2k^2z^2}3 - \cdots\Bigr) ,\end{aligned}$$
 
-  and the coefficient of $\frac1z$ is $-\frac{1 + h^2 + k^2}{3\pi hk}$. Add up and multiply by $\pi$.
+   and the coefficient of $\frac1z$ is $-\frac{1 + h^2 + k^2}{3\pi hk}$. Add up and multiply by $\pi$.
 2. For $h = 1$ the sum $B$ has no terms. So the sum is $k\bigl(-1 + \frac{2 + k^2}{3k}\bigr) = \frac{(k - 1)(k - 2)}3$.
 
 The first sum belongs to counting with remainders modulo $k$, the second to remainders modulo $h$. One would not expect them to have anything to do with each other. They meet in the poles of one function.

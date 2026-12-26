@@ -42,7 +42,7 @@ Suppose that $g$ is continuous. Express $\hat f(n)$ by the shares of $g$. What i
 +++
 The share of $e_n$ in $e_1g$ is $\int g\,e_1e_{-n} = \hat g(n - 1)$. So $\hat f(n) = \hat g(n - 1) - \hat g(n)$, and in the sum almost everything cancels:
 
-$$S_Nf(0) = \sum_{n = -N}^N\bigl(\hat g(n - 1) - \hat g(n)\bigr) = \hat g(-N - 1) - \hat g(N) .$$
+$$\begin{aligned}S_Nf(0) &= \sum_{n = -N}^N\bigl(\hat g(n - 1) - \hat g(n)\bigr)\\&= \hat g(-N - 1) - \hat g(N) .\end{aligned}$$
 
 Two shares are left, and they tend to $0$.
 :::
@@ -115,7 +115,7 @@ Let $n \ne 0$. Substitute $x + h$ for $x$ in the integral for $\hat f(n)$, and c
 +++
 As $e_{-n}(x + h) = -e_{-n}(x)$, we get $\hat f(n) = -\int_0^1f(x + h)e_{-n}(x)\,dx$. (Over one period it does not matter where one begins.) Take the average of the two formulas:
 
-$$\hat f(n) = \frac12\int_0^1\bigl(f(x) - f(x + h)\bigr)e_{-n}(x)\,dx .$$
+$$\hat f(n) = \int_0^1\frac{f(x) - f(x + h)}2\,e_{-n}(x)\,dx .$$
 
 So $|\hat f(n)|$ is at most half of the greatest change of $f$ on a way of the length $\frac1{2|n|}$.
 :::
@@ -227,13 +227,13 @@ $2\cos\alpha\cos\beta = \cos(\alpha + \beta) + \cos(\alpha - \beta)$. Use the po
 +++
 1. The function is even, so $\hat f(n) = \int_{-1/2}^{1/2}\cos(2\pi ax)\cos(2\pi nx)\,dx$. This is
 
-  $$\frac{\sin\pi(a + n)}{2\pi(a + n)} + \frac{\sin\pi(a - n)}{2\pi(a - n)} = \frac{(-1)^n\sin\pi a}{2\pi} \cdot \frac{2a}{a^2 - n^2} .$$
+   $$\begin{aligned}&\frac{\sin\pi(a + n)}{2\pi(a + n)} + \frac{\sin\pi(a - n)}{2\pi(a - n)}\\&\qquad= \frac{(-1)^n\sin\pi a}{2\pi} \cdot \frac{2a}{a^2 - n^2} .\end{aligned}$$
 
 2. As $f(-\frac12) = f(\frac12)$, the function is continuous. At $\frac12$ it has at most a corner, so the sums come back to $\cos\pi a$. Since $e_n(\frac12) = (-1)^n$, all signs disappear:
 
-  $$\cos\pi a = \frac{\sin\pi a}\pi\Bigl(\frac1a + \sum_{n \ge 1}\frac{2a}{a^2 - n^2}\Bigr) .$$
+   $$\cos\pi a = \frac{\sin\pi a}\pi\Bigl(\frac1a + \sum_{n \ge 1}\frac{2a}{a^2 - n^2}\Bigr) .$$
 
-  Divide by $\frac{\sin\pi a}\pi$, which is not $0$.
+   Divide by $\frac{\sin\pi a}\pi$, which is not $0$.
 3. We have $\frac{\pi\cot\pi a - 1/a}{2a} = -\sum\frac1{n^2 - a^2}$. The left side tends to $-\frac{\pi^2}6$. For $|a| \le \frac12$ the terms on the right are at most $\frac4{3n^2}$, so one may go to the limit in each term. The sum is $\frac{\pi^2}6$.
 :::
 
@@ -255,12 +255,12 @@ For the second part put the pieces together to one integral from $0$ to $N$, and
 2. As $e_{-n}(x) = e_{-n}(j + x)$, the pieces fit together to $\hat f(n) = \int_0^Ne^{2\pi i(y^2/N - ny)}\,dy$. Put $y = Nu$. Then $\frac{y^2}N - ny = N\bigl(u - \frac n2\bigr)^2 - \frac{Nn^2}4$, and $e^{-2\pi iNn^2/4} = i^{-Nn^2}$. Finally put $v = u - \frac n2$.
 3. For even $n = 2m$ the factor $i^{-Nn^2}$ is $1$, and the integrals go from $-m$ to $1 - m$. For odd $n = 2m + 1$ the square $n^2$ leaves the remainder $1$ when divided by $4$, so the factor is $i^{-N}$, and the integrals go from $-m - \frac12$ to $-m + \frac12$. In both cases the intervals fill the line. So
 
-  $$G = N(1 + i^{-N})\int_{-\infty}^\infty e^{2\pi iNv^2}\,dv ,$$
+   $$G = N(1 + i^{-N})\int_{-\infty}^\infty e^{2\pi iNv^2}\,dv ,$$
 
-  and with $w = \sqrt N\,v$ the integral is $\frac C{\sqrt N}$.
+   and with $w = \sqrt N\,v$ the integral is $\frac C{\sqrt N}$.
 4. For $N = 1$ we have $G = 1$, so $1 = (1 - i)C$, and $C = \frac{1 + i}2$. Hence
 
-  $$G = \sqrt N \cdot \frac{(1 + i)(1 + i^{-N})}2 .$$
+   $$G = \sqrt N \cdot \frac{(1 + i)(1 + i^{-N})}2 .$$
 
-  This is $(1 + i)\sqrt N$, $\sqrt N$, $0$ or $i\sqrt N$, if $N$ leaves the remainder $0$, $1$, $2$ or $3$ when divided by $4$. The integral $C$ was found from a sum with one term.
+   This is $(1 + i)\sqrt N$, $\sqrt N$, $0$ or $i\sqrt N$, if $N$ leaves the remainder $0$, $1$, $2$ or $3$ when divided by $4$. The integral $C$ was found from a sum with one term.
 :::

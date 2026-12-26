@@ -505,7 +505,7 @@ if reading("dev.ana.fourier.pointwise.far-half-changed"):
                 p.curve(lambda x: math.cos(2 * math.pi * x), s * .25, s * .31, "h", 40, DASH)
             p.curve(half, -.5, .5, "l", 200)
             p.curve(partial(c, top), -.5, .5, "x", 200)
-            p.text(0, 0, "0", 0, 18); p.text(-.5, 0, "−½", 6, 18); p.text(.5, 0, "½", -4, 18)
+        p.text(0, 0, "0", 0, 18); p.text(-.5, 0, "−½", 6, 18); p.text(.5, 0, "½", -4, 18)
 
     with Fig("half", 130) as f:
         p = Graph(f, 14, 66, 228, 46)
@@ -592,29 +592,41 @@ if reading("dev.ana.complex.residue-paths.beside-the-line"):
         p.arrow(3.5 * turn(.9), 3.5 * turn(.95), "l")
 
 if reading("dev.ana.complex.winding.never-a-half"):
-    angle = lambda t: t + .36 * math.sin(6 * math.pi * t + 1.5) + .5
-    far = lambda t: .72 + .3 * math.sin(2 * math.pi * t - .6) + .1 * math.cos(6 * math.pi * t)
-    steps = [k / 6000 for k in range(6001)]
-    crossings = [(t, angle(t) < 1) for t, u in zip(steps, steps[1:]) if (angle(t) < 1) != (angle(u) < 1)]
-    with Fig("ray", 210) as f:
-        p = Plane(f, 118, 104, 88)
-        p.line(0, 1.45, "h")
-        p.curve(lambda t: far(t) * turn(2 * math.pi * angle(t)), 0, 1, "l", 400)
-        for t in (.2, .7):
-            p.arrow(far(t - .004) * turn(2 * math.pi * angle(t - .004)), far(t) * turn(2 * math.pi * angle(t)), "l")
-        for t, up in crossings:
-            p.dot(far(t), "a" if up else "c", 3.8)
+    knots = (-.95 + .1j, -.8 - .6j, -.1 - .95j, .42 - .55j, .5 + .12j, .72 + .42j, .92 - .05j, 1.1 - .42j,
+             1.36 - .05j, 1.15 + .62j, .3 + .95j, -.6 + .72j)
+
+    def wire(t):
+        """A smooth closed curve through the knots, for 0 <= t <= 1."""
+        k, u = divmod(t * len(knots), 1)
+        a, b, c, d = (knots[(int(k) + i) % len(knots)] for i in (-1, 0, 1, 2))
+        return b + u * ((c - a) + u * ((2 * a - 5 * b + 4 * c - d) + u * (3 * b - a - 3 * c + d))) / 2
+
+    steps = [wire(k / 1200) for k in range(1201)]
+    turns = [cmath.phase(steps[0]) / (2 * math.pi)]
+    for z, w in zip(steps, steps[1:]):
+        turns.append(turns[-1] + cmath.phase(w / z) / (2 * math.pi))
+    crossings = [(k, steps[k].imag < 0) for k in range(1200)
+                 if steps[k].real > 0 and (steps[k].imag < 0) != (steps[k + 1].imag < 0)]
+    with Fig("ray", 200) as f:
+        p = Plane(f, 106, 100, 88)
+        p.line(0, 1.62, "h")
+        p.curve(wire, 0, 1, "l", 360)
+        for t in (.12, .46, .84):
+            p.arrow(wire(t - .006), wire(t), "l")
+        for k, up in crossings:
+            p.dot(steps[k], "a" if up else "c", 3.8)
         p.dot(0, "a"); p.text(0, "0", -10, 5)
 
-    with Fig("graph", 190) as f:
-        p = Graph(f, 34, 164, 206, 72)
+    with Fig("graph", 170) as f:
+        low = math.floor(turns[0])
+        p = Graph(f, 34, 146, 206, 62)
         for n in (0, 1, 2):
             p.line(0, n, 1, n); p.text(0, n, str(n), -12)
-        p.curve(angle, 0, 1, "l", 300)
-        for t, up in crossings:
-            p.dot(t, 1, "a" if up else "c", 3.8)
+        p.curve(lambda t: turns[round(1200 * t)] - low, 0, 1, "l", 300)
+        for k, up in crossings:
+            p.dot(k / 1200, 1, "a" if up else "c", 3.8)
         for t in (0, 1):
-            p.dot(t, angle(t), "b")
+            p.dot(t, turns[1200 * t] - low, "b")
 
     with Fig("regions", 190) as f:
         p = Plane(f, 88, 95, 50)

@@ -137,7 +137,7 @@ And if [several poles][^disc] lie inside the circle?
 :::atom ana.complex.residue | The residue theorem for a disc
 Let $f$ be holomorphic on an open set that contains a closed disc, but for finitely many points $a_1, \dots, a_n$ inside the disc, and let $f$ have at most a pole at each of them. Then the integral over the edge of the disc, once round counterclockwise, is
 
-$$\int f(z)\,dz = 2\pi i\,\bigl(\operatorname{Res}_{a_1}f + \cdots + \operatorname{Res}_{a_n}f\bigr) .$$
+$$\int f(z)\,dz = 2\pi i\sum_{j = 1}^n\operatorname{Res}_{a_j}f .$$
 :::
 
 :::write several proof | Take the poles away
@@ -215,12 +215,12 @@ The two halves of the sum are geometric series. Note that $q^2 + 4q + 1 = 0$. Fo
 +++
 1. We have $|q| < 1$. Let $z = e^{it}$. The sum over $k \ge 0$ is $\frac1{1 - qz}$, and the one over $k < 0$ is $\frac{q\bar z}{1 - q\bar z}$. Together they are
 
-  $$\frac{1 - q^2}{(1 - qz)(1 - q\bar z)} = \frac{1 - q^2}{1 + q^2 - 2q\cos t} .$$
+   $$\frac{1 - q^2}{(1 - qz)(1 - q\bar z)} = \frac{1 - q^2}{1 + q^2 - 2q\cos t} .$$
 
-  As $1 + q^2 = -4q$, this is $\frac{1 - q^2}{-2q(2 + \cos t)}$. And $q^2 = 7 - 4\sqrt3$, so $1 - q^2 = 4\sqrt3 - 6 = -2q\sqrt3$. So the sum is $\frac{\sqrt3}{2 + \cos t}$.
+   As $1 + q^2 = -4q$, this is $\frac{1 - q^2}{-2q(2 + \cos t)}$. And $q^2 = 7 - 4\sqrt3$, so $1 - q^2 = 4\sqrt3 - 6 = -2q\sqrt3$. So the sum is $\frac{\sqrt3}{2 + \cos t}$.
 2. The average of $e^{ikt}$ over the points is $1$ if $n$ divides $k$, and $0$ otherwise. So
 
-  $$A_n = \frac1{\sqrt3}\bigl(1 + 2q^n + 2q^{2n} + \cdots\bigr) = \frac1{\sqrt3} \cdot \frac{1 + q^n}{1 - q^n} .$$
+   $$\begin{aligned}A_n &= \frac1{\sqrt3}\bigl(1 + 2q^n + 2q^{2n} + \cdots\bigr)\\&= \frac1{\sqrt3} \cdot \frac{1 + q^n}{1 - q^n} .\end{aligned}$$
 
 3. The error is $\frac{2q^n}{\sqrt3(1 - q^n)}$. For $n = 10$ it is about $2.2$ millionths, and for $n = 11$ about $0.6$ millionths. So $11$ points are enough. The pole at $q$ is what decides: the farther it is from the circle, the fewer points one needs.
 :::
@@ -228,9 +228,9 @@ The two halves of the sum are geometric series. Note that $q^2 + 4q + 1 = 0$. Fo
 :::write coins proof | Coins of value one, two and three
 Let $a_n$ be the number of ways to pay the amount $n$ with coins of the values $1$, $2$ and $3$. The order does not matter, so $a_3 = 3$. As one sees by multiplying out three geometric series,
 
-$$\sum_{n \ge 0}a_nz^n = \frac1{(1 - z)(1 - z^2)(1 - z^3)} \quad\text{for } |z| < 1 .$$
+$$\sum_{n \ge 0}a_nz^n = \frac1{(1 - z)(1 - z^2)(1 - z^3)}$$
 
-Call the right side $F(z)$.
+for $|z| < 1$. Call the right side $F(z)$.
 
 1. Show that $a_n$ is the residue of $\frac{F(z)}{z^{n + 1}}$ at $0$, and also minus the sum of its residues at the other poles.
 2. The other poles are $1$, $-1$, and the two numbers $\omega \ne 1$ with $\omega^3 = 1$. Show that the residue at $1$ is minus a polynomial in $n$ of degree $2$. Find the residues at the other three.
@@ -241,6 +241,6 @@ For the first part take the integral over a very large circle. For the third par
 1. Near $0$ the function is $\frac{a_0}{z^{n + 1}} + \cdots + \frac{a_n}z + \cdots$. On the circle $|z| = R$ with a large $R$ its size is at most $\frac{2}{R^{n + 7}}$, and the length is $2\pi R$. So the integral tends to $0$ for $R \to \infty$. But for all $R > 1$ it is the same number, $2\pi i$ times the sum of all residues. So this sum is $0$.
 2. Near $1$ we have $F(z) = \frac{g(z)}{(z - 1)^3}$ with a holomorphic $g$ with $g(1) = -\frac16$. The residue of $\frac{F(z)}{z^{n + 1}}$ is the coefficient of $(z - 1)^2$ in $g(z)z^{-n - 1}$. The first three coefficients of $z^{-n - 1}$ are $1$, $-(n + 1)$ and $\frac{(n + 1)(n + 2)}2$. So we get a polynomial in $n$, whose term of degree $2$ is $-\frac{n^2}{12}$.
 
-  At $-1$ the factor $1 - z^2$ has the slope $2$, and the others are $2$ and $2$. So the residue is $\frac1{8(-1)^{n + 1}} = -\frac{(-1)^n}8$. At $\omega$ the factor $1 - z^3$ has the slope $-3\omega^2$, and $(1 - \omega)(1 - \omega^2) = 3$. So the residue is $-\frac1{9\omega^{n + 3}} = -\frac{\omega^{-n}}9$. The two together give $-\frac29\cos\frac{2\pi n}3$.
+   At $-1$ the factor $1 - z^2$ has the slope $2$, and the others are $2$ and $2$. So the residue is $\frac1{8(-1)^{n + 1}} = -\frac{(-1)^n}8$. At $\omega$ the factor $1 - z^3$ has the slope $-3\omega^2$, and $(1 - \omega)(1 - \omega^2) = 3$. So the residue is $-\frac1{9\omega^{n + 3}} = -\frac{\omega^{-n}}9$. The two together give $-\frac29\cos\frac{2\pi n}3$.
 3. So $a_n = p(n) + \frac{(-1)^n}8 + \frac29\cos\frac{2\pi n}3$ with $p(n) = \frac{n^2}{12} + bn + c$. From $a_0 = a_1 = 1$ we get $c = \frac{47}{72}$ and $b = \frac12$. (And $a_2 = 2$ agrees.) So $p(n) = \frac{(n + 3)^2}{12} - \frac7{72}$. The distance of $a_n$ from $\frac{(n + 3)^2}{12}$ is at most $\frac7{72} + \frac18 + \frac29 = \frac49$. This is less than $\frac12$, and $a_n$ is a whole number.
 :::

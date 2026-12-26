@@ -73,7 +73,7 @@ If $\gamma$ is closed, apply this to $\alpha = \frac\gamma{|\gamma|}$. Then $\ti
 **One can count crossings.** Draw [a ray][^ray] from $0$ to infinity. Whenever the wire crosses it to the left, count $+1$. Whenever it crosses it to the right, count $-1$.
 
 [^ray]: ![ray]
-  A closed wire and a ray. Seen from $0$, the wire crosses the ray three times to the left (dark points) and twice to the right (red points). The winding number is $3 - 2 = 1$.
+  A closed wire and a ray. Seen from $0$, the wire crosses the ray twice to the left (dark points) and once to the right (open point). The winding number is $2 - 1 = 1$.
 
 :::pause
 Why is this the same number? Look at the [graph of the followed angle][^graph]. (Let the path meet the ray only finitely often, and each time go from one side to the other. Let it begin outside the ray.)
@@ -218,9 +218,9 @@ $\frac1f = \bar f$. The share of $e^{2\pi ikx}$ in $f'$ is $2\pi ik\,c_k$. Use [
 +++
 1. The first claim is Parseval's identity for $f$, because $\int_0^1|f|^2 = 1$. The second function in the identity may be another one:
 
-  $$\int_0^1f'(x)\overline{f(x)}\,dx = \sum_k2\pi ik\,c_k\overline{c_k} .$$
+   $$\int_0^1f'(x)\overline{f(x)}\,dx = \sum_k2\pi ik\,c_k\overline{c_k} .$$
 
-  As $|f| = 1$, we have $\bar f = \frac1f$. So the left side is $\int\frac{f'}f$, and this is $2\pi i$ times the winding number of the path $f$ around $0$. So $n$ is this winding number.
+   As $|f| = 1$, we have $\bar f = \frac1f$. So the left side is $\int\frac{f'}f$, and this is $2\pi i$ times the winding number of the path $f$ around $0$. So $n$ is this winding number.
 2. $|n| \le \sum|k||c_k|^2 < 1$, so $n = 0$. Follow the angle: $f(x) = e(g(x))$ with a continuous real $g$ on $[0, 1]$, and $g(1) - g(0) = n = 0$. So $g$ can be continued with the period $1$.
 3. For example $f(x) = e^{2\pi i\sin2\pi x}$. If only finitely many shares were not $0$, then $f$ would be a finite sum of powers of $z = e^{2\pi ix}$ with exponents between $-m$ and $m$, for some $m$. As a finite sum of waves $f$ makes sense for complex $x$ too, and grows for $x = iy$ and $y \to -\infty$ at most like $e^{2\pi m|y|}$. But by the [identity theorem](/read/dev.ana.complex.identity.halving-each-time) it is $e^{2\pi i\sin2\pi x}$ also there, and $2\pi i\sin(2\pi iy) = -\pi(e^{2\pi y} - e^{-2\pi y})$. For $y \to -\infty$ this exponent grows like $\pi e^{2\pi|y|}$, so $f$ grows faster than every such bound.
 :::
@@ -235,7 +235,7 @@ In the first part follow the angle on a half circle. In the second part move the
 +++
 1. Let $\theta(s)$ be the followed angle of $h(e^{2\pi is})$ in full turns, for $0 \le s \le 1$. For $s \le \frac12$ the points at $s$ and $s + \frac12$ are opposite, so $h$ has opposite directions there. So $\theta(s + \frac12) - \theta(s) - \frac12$ is a whole number $k$. It depends continuously on $s$, so it is the same for all $s$. Then
 
-  $$\begin{aligned}\theta(1) - \theta(0) &= \bigl(\theta(1) - \theta(\tfrac12)\bigr) + \bigl(\theta(\tfrac12) - \theta(0)\bigr)\\&= 2\bigl(k + \tfrac12\bigr) = 2k + 1 .\end{aligned}$$
+   $$\begin{aligned}&\theta(1) - \theta(0)\\&\quad= \bigl(\theta(1) - \theta(\tfrac12)\bigr) + \bigl(\theta(\tfrac12) - \theta(0)\bigr)\\&\quad= 2\bigl(k + \tfrac12\bigr) = 2k + 1 .\end{aligned}$$
 
 2. Let $h(p) = g(p) - g(-p)$. This is continuous, and $h(-p) = -h(p)$. On the equator its winding number is odd, by the first part. Now move the equator through the circles of latitude to the north pole. On the way $h$ is never $0$, so the winding number does not change. At the pole the path stays at one point, and the number is $0$. But $0$ is not odd. So $h(p) = 0$ at some place $p$, and there $g(p) = g(-p)$.
 :::

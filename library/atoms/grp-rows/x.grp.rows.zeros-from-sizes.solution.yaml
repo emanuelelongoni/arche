@@ -1,0 +1,50 @@
+id: x.grp.rows.zeros-from-sizes.solution
+kind: solution
+cluster: grp-rows
+status: draft
+title: A class that acts by numbers lies in the centre
+gist: In a simple group that is not commutative only the identity can act as a number in an irreducible representation
+  of degree above one, so coprime sizes always give a zero.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\rho$ have the character $\chi$. The set $N$ of all $g$ for which $\rho(g)$ is a multiple of the identity is a normal subgroup. If $N=G$, every line is invariant, and an irreducible representation has dimension $1$, which is excluded. So $N=\{e\}$, since $G$ is simple. An element $c\in C$ is not $e$, so $\rho(c)$ is not a multiple of the identity. By [[grp.rows.coprime-zero]] $\chi(c)=0$.
+
+  *Step 2.* We look for pairs without a common prime. The sizes are $21=3\cdot7$, $56=2^3\cdot7$, $42=2\cdot3\cdot7$ and twice $24=2^3\cdot3$. For the degree $3$ this is only $56$, so both rows of degree $3$ are $0$ there. For the degree $7$ these are the two classes with $24$ elements. For the degree $8$ it is the class with $21$ elements. For the degree $6$ there is none. So five entries are $0$.
+
+  *Step 3.* By [[grp.rows.has-zero]] the row of degree $6$ has a zero too, but the sizes do not say where. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.rows.zeros-from-sizes
+requires:
+- atom: grp.rows.coprime-zero
+  capability: apply
+  reason: Zero, or a multiple of the identity.
+- atom: grp.rows.has-zero
+  capability: apply
+  reason: For the row that sizes do not explain.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\rho$ have the character $\chi$.
+  title: Numbers are excluded
+- id: s2
+  output: We look for pairs without a common prime.
+  title: The entries
+- id: s3
+  output: By [[grp.rows.has-zero]] the row of degree $6$ has a zero too, but the sizes do not say where.
+  title: The row of degree six
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/ZerosFromSizes.lean
+  declaration: Arche.Lessons.Next.N11Rows.ZerosFromSizes.zeros_from_sizes
+  scope: '(a) in full, by the normal subgroup of the elements that act by numbers, the invariant lines and grp.rows.coprime-zero.
+    (b) and (c) for every simple group with 168 elements whose classes and irreducible characters are listed with
+    the given sizes and degrees: the entries to which (a) applies are exactly the five of the text and are zero,
+    none is in the row of degree 6, and that row has a zero outside the class {e} by grp.rows.has-zero. That a group
+    with these sizes and degrees exists is taken as known, as in the problem, and is not formalised. The remark
+    that the sizes do not say where the zero of degree 6 is appears only as the absence of a pair without a common
+    prime.'

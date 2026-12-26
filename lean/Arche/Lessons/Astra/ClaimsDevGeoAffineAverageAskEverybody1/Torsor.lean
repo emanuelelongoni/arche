@@ -37,4 +37,14 @@ theorem average [Fintype G] (act : G → A →+ A)
   obtain ⟨c,hc,_⟩ := unique x
   exact ⟨unique, fixed, c, fixed x c hc⟩
 
+theorem fixed_translates (act : G → A →+ A)
+    (compatible : ∀ (g : G) (a : A) (p : X), g • (a +ᵥ p) = act g a +ᵥ (g • p))
+    (c : X) (fixed : ∀ g : G, g • c = c) (a : A) :
+    (∀ g : G, g • (a +ᵥ c) = a +ᵥ c) ↔ ∀ g : G, act g a = a := by
+  apply forall_congr'
+  intro g
+  rw [compatible, fixed]
+  exact ⟨fun h => by simpa using congrArg (fun p => (p -ᵥ c : A)) h,
+    fun h => by rw [h]⟩
+
 end Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Torsor

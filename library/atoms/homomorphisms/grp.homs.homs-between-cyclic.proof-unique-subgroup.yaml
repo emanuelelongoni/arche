@@ -61,3 +61,11 @@ requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Evaluate nested powers to compute the composite endomorphism.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CyclicToCyclic.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CyclicToCyclic.images_form_the_unique_subgroup
+  scope: For finite cyclic groups of orders m and n, evaluation at the generator a is a bijection from the homomorphisms
+    onto the unique subgroup of order gcd(m, n), so there are gcd(m, n) of them; part 2 of the prose, that the n
+    power maps are all the endomorphisms, by a count, is included. The solutions of the power equation are found
+    from orders and the uniqueness of the subgroup of each order, which the prose cites and Mathlib supplies. The
+    rule for composites, stated in the companion atom and proved there, and the comparison of proofs are left out.

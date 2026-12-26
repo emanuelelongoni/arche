@@ -1,0 +1,43 @@
+id: comb.degrees.havel-hakimi.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: Remove the vertex, or put it back
+gist: In one direction one first exchanges edges until the first vertex is joined to the next ones, and in the other
+  one adds a vertex.
+body: |-
+  *The argument*
+
+  *Step 1.* If a graph has the degrees $d_1,\ldots,d_n$ at the vertices $v_1,\ldots,v_n$, then $d_1\le n-1$, and the shorter list belongs to a graph. By [[comb.degrees.exchange]] with $v=v_1$ and the list $v_2,\ldots,v_n$ there is a graph with the same degrees in which $v_1$ is joined exactly to $v_2,\ldots,v_{d_1+1}$. Remove $v_1$.
+
+  *Step 2.* If the shorter list belongs to a graph and $d_1\le n-1$, then the longer list belongs to a graph. Add a vertex and join it to the vertices with the degrees $d_2-1,\ldots,d_{d_1+1}-1$.
+
+  The procedure decides every list. The order of the numbers does not matter for the question, a list with a negative number belongs to no graph, and each round makes the list shorter by one. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.havel-hakimi
+requires:
+- atom: comb.degrees.exchange
+  capability: apply
+  reason: It joins the first vertex to those with the largest degrees.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a graph has the degrees $d_1,\ldots,d_n$ at the vertices $v_1,\ldots,v_n$, then $d_1\le n-1$, and the
+    shorter list belongs to a graph.
+  title: From the long list to the short one
+- id: s2
+  output: If the shorter list belongs to a graph and $d_1\le n-1$, then the longer list belongs to a graph.
+  title: From the short list to the long one
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Exchange.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Exchange.havelHakimi
+  scope: 'The equivalence for all lists of n + 1 integers that do not increase and are not negative, with the shorter
+    list as a list of integers. As in the prose, one direction uses comb.degrees.exchange and removes the first
+    vertex, and the other adds a vertex. The last paragraph of the statement is also proved, although the prose
+    gives no argument for it: the repeated step, with the list put in order each time, decides for every list of
+    integers whether it belongs to a graph.'

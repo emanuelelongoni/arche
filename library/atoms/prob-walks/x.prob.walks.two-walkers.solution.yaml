@@ -1,0 +1,81 @@
+id: x.prob.walks.two-walkers.solution
+kind: solution
+cluster: prob-walks
+status: draft
+title: Three are not too many, and four are
+gist: The differences of the positions form a walk of their own, and the chance to be together is a sum of powers.
+body: |-
+  *The answer*
+
+  (c) For $m=2$ and $m=3$, and for no larger $m$.
+
+  *The argument*
+
+  *Step 1.* Part (a). Let $w_n(x)$ be the chance that one walker is at $x$ after $n$ steps, if the start is $0$. The two walkers are together after $n$ steps with the chance $\sum_xw_n(x)^2$. A step and the opposite step have the same chance, so $w_n(x)=w_n(-x)$. This is the chance to come from $x$ to $0$ in $n$ steps. So $\sum_xw_n(x)w_n(-x)$ is the chance to be at $0$ after $2n$ steps. After an odd number of steps a walker is not at the start. By [[prob.finite.polya]] these chances have an infinite sum. The difference of the two positions is a walk with independent steps of the same law. By [[prob.walks.visits]] it is almost surely at $0$ infinitely often.
+
+  *Step 2.* Part (b). Let $S^1_n,\ldots,S^m_n$ be the positions. The vector $(S^2_n-S^1_n,\ldots,S^m_n-S^1_n)$ is a walk on $\mathbb Z^{m-1}$ with independent steps of the same law, and it is $0$ exactly if all walkers are together. By [[prob.walks.visits]] this happens almost surely infinitely often if the chances $P(S^1_n=\cdots=S^m_n)$ have an infinite sum, and almost surely only finitely often if the sum is finite.
+
+  *Step 3.* For $m=2$ and $m=3$ the sum is infinite. Let $w_n(x)=P(S^1_n=x)$. All $m$ walkers are together with the chance $\sum_xw_n(x)^m$. As in (a) $\sum_xw_n(x)^2=P(S^1_{2n}=0)=a_n$ with $a_n=\binom{2n}n\frac1{4^n}$. By [[prob.walks.at-home]] $a_n\ge\frac1{2\sqrt n}$ for $n\ge1$, since $na_n^2$ increases and is $\frac14$ for $n=1$. So the sum over $n$ is infinite for $m=2$. The inequality of Cauchy and Schwarz [[ana.ineq.cauchy-schwarz]] for the numbers $w_n(x)^{3/2}$ and $w_n(x)^{1/2}$ gives
+  $$a_n^2=\Bigl(\sum_xw_n(x)^2\Bigr)^2\le\sum_xw_n(x)^3\cdot\sum_xw_n(x)=\sum_xw_n(x)^3.$$
+  So for $m=3$ the chance is at least $a_n^2\ge\frac1{4n}$, and the sum over $n$ is infinite too.
+
+  *Step 4.* For $m\ge4$ the sum is finite. By [[prob.averages.lead]](b) $w_n(x)\le\frac1{\sqrt{n+1}}$ for $n\ge1$, and for $n=0$ this is clear. So
+  $$\sum_xw_n(x)^m\le\frac1{n+1}\sum_xw_n(x)^2=\frac{a_n}{n+1}.$$
+  By [[prob.walks.at-home]](b) $a_n\le\frac1{\sqrt{2n+1}}$, because $(n+\frac12)a_n^2$ decreases and is $\frac12$ for $n=0$. So the terms are at most $(n+1)^{-3/2}$, and their sum is finite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.walks.two-walkers
+requires:
+- atom: prob.walks.visits
+  capability: apply
+  reason: The differences form a walk, and it returns surely exactly if the chances to be home have an infinite
+    sum.
+- atom: prob.walks.at-home
+  capability: apply
+  reason: The size of the chance that a fair walk is at its start.
+- atom: prob.finite.polya
+  capability: apply
+  reason: In the square grid the chances to be home have an infinite sum.
+- atom: prob.averages.lead
+  capability: apply
+  reason: No single place carries much weight after n steps.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: It bounds the sum of the cubes from below by the sum of the squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: Two walkers in the grid
+- id: s2
+  output: Part (b).
+  title: The differences
+- id: s3
+  output: For $m=2$ and $m=3$ the sum is infinite.
+  title: Two and three walkers
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $m\ge4$ the sum is finite.
+  title: Four and more walkers
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/TwoWalkers.lean
+  declaration: Arche.Lessons.Next.N12Walks.TwoWalkers.two_walkers
+  scope: 'All three parts, for independent steps on any probability space and any common start; (c) is stated for
+    every m ≥ 2: all m walkers are almost surely together infinitely often if and only if m ≤ 3, and almost surely
+    only finitely often if m ≥ 4. The four steps of the prose are followed, with the differences to the first walker
+    as a walk on a group, and with the certificates of prob.walks.visits, prob.walks.at-home, prob.averages.lead
+    and prob.finite.polya; for the last one it is proved that its path averages are the chances of the walker in
+    the grid. That the sums of a_n (two walkers) and of a_n² (three walkers) are infinite is taken from the file
+    of prob.walks.diagonal, which bounds a_n and a_n² from below by 1/(4n), where the prose has 1/(2√n) for a_n.
+    The inequality of Cauchy and Schwarz is taken from Mathlib for finite sums.'

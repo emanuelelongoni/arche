@@ -37,6 +37,12 @@ annotations:
   - '[[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]], [[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct; a counting argument on a finite set.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: Multiplying by $a$ maps the finite set $H$ into itself, and no two elements get the same value. So every
+    element of $H$ is a value, first $a$ and then $e$, which gives $a^{-1}$ in $H$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.cancellation-left
   capability: apply
@@ -50,3 +56,10 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Use non-emptiness and closure under products and inverses to deduce the subgroup condition.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteOrderTests.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteOrderTests.finite_test_translation_injective
+  scope: 'A nonempty finite subset of a group that is closed under products is the underlying set of a subgroup,
+    by the route of the prose: left multiplication by a is an injective, hence surjective, map of H to itself, and
+    preimages of a and e give e and the inverse of a. The more general form for elements of finite order, which
+    the statement assigns to the other proof, and the remarks on dropping hypotheses are left out.'

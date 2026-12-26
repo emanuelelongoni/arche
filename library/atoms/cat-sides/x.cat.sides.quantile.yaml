@@ -1,0 +1,26 @@
+id: x.cat.sides.quantile
+kind: problem
+cluster: cat-sides
+status: draft
+title: Which value is reached with a given chance?
+gist: Undo a distribution function as well as possible, and use the comparison to make random numbers with a given
+  distribution.
+body: |-
+  Let $F:\mathbb R\to[0,1]$ be monotone and continuous from the right, with limits $0$ at $-\infty$ and $1$ at $\infty$.
+
+  (a) Let $0<u<1$. Show that there is a least real number $q(u)$ with $u\le F(q(u))$, and that $q(u)\le x\iff u\le F(x)$ for all real $x$.
+
+  (b) Let $U$ be a random number with $0<U<1$ and with $P(U\le t)=t$ for $0\le t\le1$. Show that $P(q(U)\le x)=F(x)$ for all real $x$.
+
+  (c) Give a monotone function with the same limits that is not continuous from the right and for which $q(\frac12)$ does not exist.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.posets
+  capability: compare
+  reason: The comparison is an adjunction, restricted to the numbers between 0 and 1.
+cue: named
+difficulty:
+- coordination

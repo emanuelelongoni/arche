@@ -1,0 +1,68 @@
+id: mod.lost.index-count.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Six groups, alternately above and below
+gist: In a finite exact sequence of finite groups the sizes cancel in turn, and this is applied to the six terms
+  of the snake lemma.
+body: |-
+  *The argument*
+
+  *Step 1.* By [[mod.exact.snake]] the sequence
+  $$0\to\ker\alpha\to\ker\beta\to\ker\gamma\to\operatorname{coker}\alpha\to\operatorname{coker}\beta\to\operatorname{coker}\gamma\to0$$
+  is exact. In an exact sequence $X\to Y\to Z$ with finite $X$ and $Z$ the group $Y$ is finite, since its image in $Z$ and the kernel of $Y\to Z$ are finite. The neighbours of a term that belongs to one of the three endomorphisms belong to the other two, or they are $0$. So the two terms of the third endomorphism are finite.
+
+  *Step 2.* By [[mod.sequences.splice]] (c) we have
+  $$|\ker\alpha|\cdot|\ker\gamma|\cdot|\operatorname{coker}\beta|=|\ker\beta|\cdot|\operatorname{coker}\alpha|\cdot|\operatorname{coker}\gamma| .$$
+  This is $q(\beta)=q(\alpha)q(\gamma)$. So part (a) holds.
+
+  *Step 3.* Part (b) holds. The quotient $A/\ker\alpha$ is isomorphic to $\alpha(A)$. So $|\ker\alpha|\cdot|\alpha(A)|=|A|$, and $|\operatorname{coker}\alpha|=|A|/|\alpha(A)|=|\ker\alpha|$.
+
+  *Step 4.* Part (c) holds. By [[mod.pid.torsion-free]] the group $A/T$ has a finite basis, so it is isomorphic to $\mathbb Z^r$. So the sequence $0\to T\to A\to A/T\to0$ splits [[mod.sequences.sections]], and $T$ is isomorphic to a quotient of $A$. It is finitely generated, and each of its elements has a finite order, so $T$ is finite. Let the endomorphisms be the multiplications by $n$. On $T$ we have $q=1$ by (b). On $\mathbb Z^r$ the kernel is $0$ and the cokernel $(\mathbb Z/n)^r$, so $q=n^r$. By (a) $q=n^r$ on $A$, and the kernel on $A$ is $A[n]$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.index-count
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The exact sequence of the six terms.
+- atom: mod.sequences.splice
+  capability: apply
+  reason: Part (c), on the numbers of elements in a long exact sequence.
+- atom: mod.pid.torsion-free
+  capability: apply
+  reason: The quotient by the elements of finite order has a basis.
+- atom: mod.sequences.sections
+  capability: apply
+  reason: Over a quotient with a basis a sequence splits.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[mod.exact.snake]] the sequence $0\to\ker\alpha\to\ker\beta\to\ker\gamma\to\operatorname{coker}\alpha\to\operatorname{coker}\beta\to\operatorname{coker}\gamma\to0$.
+  title: The third is finite
+- id: s2
+  output: By [[mod.sequences.splice]] (c) we have $|\ker\alpha|\cdot|\ker\gamma|\cdot|\operatorname{coker}\beta|=|\ker\beta|\cdot|\operatorname{coker}\alpha|\cdot|\operatorname{coker}\gamma|
+    $.
+  title: The product
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Finite groups
+- id: s4
+  output: Part (c) holds.
+  title: Multiplication by n
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/IndexCount.lean
+  declaration: Arche.Lessons.Next.N9Lost.IndexCount.index_count
+  scope: 'Parts (a), (b) and (c), with q as a rational number, by the four steps of the prose: the certified snake
+    lemma gives the six terms, the certified count of mod.sequences.splice gives the product, and the certified
+    mod.pid.torsion-free gives the basis of A/T. In (a) the groups A, B, C lie in one common universe. In (c) the
+    existence of the finite basis and the finiteness of A/nA and A[n] are part of the statement.'

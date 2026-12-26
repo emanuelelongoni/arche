@@ -1,0 +1,29 @@
+id: x.top.most.breaks
+kind: problem
+cluster: top-most
+status: draft
+title: Breaks at all fractions, but not at all other numbers
+gist: A limit of continuous functions can jump exactly at the rational numbers, but no function is continuous exactly
+  at the rational numbers.
+body: |-
+  Let $r_1,r_2,\dots$ be a list of all rational numbers, each of them once, and let $f(x)$ be the sum of all $2^{-n}$ with $r_n<x$.
+
+  (a) Show that $f$ is continuous exactly at the irrational numbers.
+
+  (b) Find continuous functions $h_1,h_2,\dots:\mathbb R\to\mathbb R$ with $h_k(x)\to f(x)$ for each $x$.
+
+  (c) Let $g:\mathbb R\to\mathbb R$ be any function. Show that the points at which $g$ is continuous are the intersection of countably many open sets. Conclude that $g$ cannot be continuous exactly at the rational numbers.
+
+  (d) Let $u_1,u_2,\dots:\mathbb R\to\mathbb R$ be continuous, and suppose that for each $x$ the numbers $u_n(x)$ converge to a whole number $u(x)$. Show that each interval of positive length contains an interval of positive length on which $u$ is constant.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.pointwise-limit
+  capability: read
+  reason: Limits of continuous functions are continuous at most points.
+exercises:
+- atom: top.most.baire
+  capability: apply
+cue: hinted

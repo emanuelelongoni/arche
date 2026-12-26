@@ -41,5 +41,14 @@ proves: grp.abelian.exponent-finite
 requires:
 - atom: grp.abelian.invariant-factors
   capability: apply
-  reason: Use the divisibility chain in a cyclic decomposition to identify a common
-    exponent attained in the last factor.
+  reason: Use the divisibility chain in a cyclic decomposition to identify a common exponent attained in the last
+    factor.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/ExponentFinite.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.ExponentFinite.from_invariant_factors
+  scope: 'The finite statement grp.abelian.exponent-finite: for a finite CommGroup G a largest element order m exists,
+    every element order divides m, m = Monoid.exponent G, and some element has order exponent G. Route of the atom:
+    existence of invariant factors (proved in InvariantFactors.lean by collecting, from Mathlib''s decomposition
+    into prime power cyclic groups, the largest power of each prime, without the exponent theorem), the trivial
+    group apart, then the last factor kills G and its generator has that order. The internal product of the atom
+    is read through an isomorphism with a product of groups ZMod d_i.'

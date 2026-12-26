@@ -64,10 +64,10 @@ piles:
     on whether $p$ divides the number of elements of the group once or more often.'
   items:
   - id: grp.sylow.counting/six-times-four
-    marks: {purpose: from-subgroups-to-elements, capability: apply, about: [grp.sylow.counting], needs: [], world: '30',
+    marks: {purpose: from-subgroups-to-elements, capability: apply, about: [grp.sylow.counting], needs: [], world: '60',
       load: 2, belief: Six subgroups with five elements have thirty elements.}
     form: choice
-    question: A group with $30$ elements has six Sylow $5$-subgroups. How many elements of order $5$ has it?
+    question: A group with $60$ elements has six Sylow $5$-subgroups. How many elements of order $5$ has it?
     options:
     - $6$
     - $24$
@@ -75,8 +75,7 @@ piles:
     - $30$
     answer: 1
     explanation: Each of the six has $5$ elements, and $4$ of them have order $5$. Two different ones have only $e$ in common.
-      So there are $6 \cdot 4 = 24$. (With so many there is no room for ten subgroups with three elements. In fact, no group
-      with $30$ elements has six Sylow $5$-subgroups.)
+      So there are $6 \cdot 4 = 24$. The even permutations of five things are such a group.
     lean:
       status: open
       path: lean/Arche/Drills/Items/SylowCounting.lean
@@ -122,7 +121,17 @@ piles:
     answer: 2
     explanation: 'Two different subgroups with $9$ elements can have three elements in common, not only $e$. This does happen:
       take the pairs $(x, y)$ of an even permutation $x$ of four things and a remainder $y$ modulo $3$. All four Sylow $3$-subgroups
-      contain the pairs $(e, y)$. The claim itself is true, but it needs another proof.'
+      contain the pairs $(e, y)$. The claim itself is true, but it needs another proof. Let $G$ move its four Sylow $3$-subgroups
+      by conjugation. They form one orbit, so the number of permutations that arise is a multiple of $4$. It divides $36$
+      and $24$, so it is $4$ or $12$. If it were $4$, then $9$ elements would move nothing. They would form a normal Sylow
+      $3$-subgroup, and there would be only one. So it is $12$, the permutations are the even ones of four things, and a
+      normal subgroup $K$ with $3$ elements moves nothing. Conjugation by an element of $G$ either fixes each element of
+      $K$ or exchanges the two that are not $e$. If both happened, those that fix each element would form a subgroup with
+      $18$ elements that contains $K$. It would give $6$ of the $12$ even permutations, and these have no subgroup with
+      $6$ elements. So each element of $K$ commutes with all of $G$. Now take the $12$ elements of $G$ that give $e$ or
+      a double exchange. They form a normal subgroup $L$. A Sylow $2$-subgroup $P$ of $L$ has $4$ elements, and $L = PK$.
+      So $P$ is normal in $L$, and it is the only subgroup of $L$ with $4$ elements. Conjugation by any element of $G$ sends
+      $L$ to $L$, and so $P$ to $P$. So $P$ is normal in $G$.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/SylowCounting.lean

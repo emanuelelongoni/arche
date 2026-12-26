@@ -44,6 +44,12 @@ annotations:
     [[grp.cosets.index]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Conjugation by $g$ is a bijection of $G$ that keeps products. So it carries the subgroup $H$ to a subgroup
+    of the same order and the cosets of $H$ to the cosets of $gHg^{-1}$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
@@ -51,3 +57,11 @@ requires:
 - atom: grp.cosets.conjugate-of-coset
   capability: apply
   reason: Transports every left coset to a left coset of the conjugate subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugateSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugateSubgroups.conjugate_subgroup
+  scope: 'All four parts for any subgroup H of an arbitrary group: the subgroup gHg⁻¹, the isomorphism given by
+    conjugation with equality of cardinals, the bijection of the sets of left cosets with its formula on representatives
+    and on finite lists of distinct cosets, and the equivalence relation on subgroups. The index is compared as
+    the cardinality of the set of left cosets, so infinite indices are included. The proof follows the prose: the
+    image under conjugation, then injectivity and surjectivity on cosets, then the composition rule.'

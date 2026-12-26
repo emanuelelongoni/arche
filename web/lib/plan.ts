@@ -30,6 +30,8 @@ export interface PlanReading {
   // Only when the inquiry is designed.
   answer?: string;
   opening?: string;
+  /** What one can do after it. */
+  able: string[];
 }
 export interface PlanInquiry {
   id: string;
@@ -83,6 +85,7 @@ export function readPlan(root: string): Plan {
     missing: r.missing ?? [],
     answer: r.answer,
     opening: r.opening,
+    able: r.able ?? [],
   });
   const inquiry = (place: Raw): PlanInquiry => {
     const design = designs.get(place.id);

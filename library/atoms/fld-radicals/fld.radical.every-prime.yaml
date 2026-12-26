@@ -1,0 +1,21 @@
+id: fld.radical.every-prime
+kind: statement
+cluster: fld-radicals
+status: draft
+title: No formula in every prime degree from five on
+gist: One family contains for every prime from five on an irreducible equation with exactly three real roots, and
+  three is a number that a solvable equation does not allow.
+body: Let $p\ge5$ be a prime. The polynomial $x^p-px+1$ is irreducible over $\mathbb Q$, has exactly three real
+  roots, and is not solvable by radicals.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: x.fld.inverse-galois.real-roots
+  capability: read
+  reason: Real roots of a solvable equation of prime degree.
+relations:
+- relation: generalises
+  target: fld.radical.unsolvable-neighbour
+  reason: For the prime five it is the same equation, with another proof.

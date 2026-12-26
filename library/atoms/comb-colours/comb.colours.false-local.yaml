@@ -1,0 +1,18 @@
+id: comb.colours.false-local
+kind: refuted-claim
+cluster: comb-colours
+status: draft
+title: Do small parts show how many colours are needed?
+gist: It is claimed that a graph can be coloured with three colours if every part with at most a hundred vertices
+  can be coloured with two.
+body: Let $G$ be a finite graph. Suppose that for every set of at most $100$ vertices the part of $G$ on these vertices
+  can be coloured with two colours such that neighbours have different colours. Then $G$ can be coloured in this
+  way with three colours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.girth
+  capability: compare
+  reason: Its graphs look harmless everywhere from near.

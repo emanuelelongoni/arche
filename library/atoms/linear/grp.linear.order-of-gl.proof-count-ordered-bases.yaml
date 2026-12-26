@@ -31,6 +31,12 @@ annotations:
   - '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
   packaging:
   - Direct; a bijection followed by a count.
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: An invertible matrix is built column by column. The i-th column may be any vector outside the span of
+    the earlier ones, which leaves $q^n-q^{i-1}$ choices, and these are multiplied.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.regular-action-on-bases
   capability: apply
@@ -38,3 +44,13 @@ requires:
 - atom: grp.linear.count-independent-tuples
   capability: apply
   reason: Count full-length independent tuples over the field of q elements.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/OrderByBases.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.OrderByBases.order
+  scope: 'For every finite field F with q = Nat.card F and every n (n = 0 included): the order of GL_n(F) is the
+    product over i < n of q^n - q^i, and equals q^(n(n-1)/2) times the product over 1 <= i <= n of q^i - 1; and
+    if q = p^r with p prime, no q^i - 1 with 1 <= i <= n is divisible by p and the largest power of p dividing the
+    order, written p^factorization, is q^(n(n-1)/2). As in the atom: columns give a bijection with ordered bases
+    (certificate of regular-action-on-bases), these are the independent n-tuples, and their count is imported from
+    the certificate of count-independent-tuples. Mathlib''s card_GL_field is not used. The statement OrderOfGL is
+    in Shared.lean.'

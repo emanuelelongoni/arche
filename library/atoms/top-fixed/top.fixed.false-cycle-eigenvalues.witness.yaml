@@ -1,0 +1,56 @@
+id: top.fixed.false-cycle-eigenvalues.witness
+kind: witness
+cluster: top-fixed
+status: draft
+title: Two steps that die, and die no more when they alternate
+gist: Two matrices whose squares are zero have a product with the eigenvalue four, and a polynomial map has them
+  as derivatives along a cycle.
+body: |-
+  *The example*
+
+  Let
+  $$F(x,y)=\bigl(1-3x^2+2x^3+2(1-x)y,\ 2x^2(x-1)\bigr),\qquad p=(0,0),\quad q=(1,0).$$
+  Then $F(p)=q$ and $F(q)=(1-3+2,0)=p$. The derivatives are
+  $$DF(p)=\begin{pmatrix}0&2\\0&0\end{pmatrix},\qquad DF(q)=\begin{pmatrix}0&0\\2&0\end{pmatrix}.$$
+
+  *Why it refutes the claim*
+
+  The only eigenvalue of both matrices is $0$. By the chain rule
+  $$D(F^2)(p)=DF(q)\,DF(p)=\begin{pmatrix}0&0\\0&4\end{pmatrix}.$$
+  This matrix has the eigenvalue $4$. By [[top.fixed.eigenvalues]] (b) $p$ is not a stable fixed point of $F^2$.
+
+  *Where the argument breaks*
+
+  Small eigenvalues promise that the repetition of *one* matrix dies out. They do not promise that one step shrinks all vectors. Here the first step doubles the vectors in one direction and kills those in the other. The second step doubles exactly those that the first one has produced.
+
+  *What is true*
+
+  What counts is the derivative of a whole round, and it decides unless the largest absolute value of its eigenvalues is $1$. So one has to multiply first and to compute the eigenvalues afterwards. If one and the same norm shrinks under both derivatives by a factor $s<1$, the product shrinks as well, and the cycle is stable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.fixed.false-cycle-eigenvalues
+requires:
+- atom: top.fixed.eigenvalues
+  capability: apply
+  reason: One eigenvalue of absolute value greater than one spoils stability.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The derivative of two steps is the product of the derivatives.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/FalseCycle.lean
+  declaration: Arche.Lessons.Next.N14Fixed.FalseCycle.false_cycle
+  scope: The negation of the claim for all polynomial maps of the plane, derived from the_example, which holds the
+    stated values, both derivatives with the only eigenvalue 0, the derivative of the second iterate by the chain
+    rule with the eigenvalue 4, and the failure of stability by part (b) of the theorem on eigenvalues. The theorem
+    what_is_true certifies the closing remark on one norm that shrinks under both derivatives.

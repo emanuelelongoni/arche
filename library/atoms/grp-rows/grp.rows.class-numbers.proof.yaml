@@ -1,0 +1,73 @@
+id: grp.rows.class-numbers.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: The centre of the group algebra is a product of fields
+gist: A solution of the equations is a homomorphism from the centre of the group algebra to the complex numbers,
+  and the centre is a product of copies of the complex numbers, so the homomorphisms are the projections.
+body: |-
+  *The argument*
+
+  Let $z_C=\sum_{g\in C}g$ in $\mathbb C[G]$. We have $z_Cz_D=\sum_wN(w)w$, where $N(w)$ is the number of pairs in $C\times D$ with the product $w$. For $h\in G$ conjugation with $h$ is a bijection from the pairs for $w$ to the pairs for $hwh^{-1}$, so $N$ is constant on classes, and $z_Cz_D=\sum_En_{CDE}z_E$.
+
+  *Step 1.* The elements $z_C$ are a basis of the centre $Z$ of $\mathbb C[G]$. So a family $(w_C)$ as in the statement is the same as a homomorphism of algebras $w:Z\to\mathbb C$ with $w(e)=1$, by $w(z_C)=w_C$.
+
+  *Step 2.* By [[grp.chars.group-algebra]] $\mathbb C[G]$ is the product of the algebras $\operatorname{End}(V_\chi)$, so $Z$ is the product of the lines $\mathbb C\cdot1_\chi$, where $1_\chi$ is the identity of the block of $\chi$. The elements $1_\chi$ satisfy $1_\chi^2=1_\chi$, $1_\chi1_\psi=0$ for $\chi\ne\psi$, and their sum is $e$. So the numbers $w(1_\chi)$ are $0$ or $1$, no two of them are $1$, and their sum is $1$. Hence exactly one of them is $1$, and $w$ is the projection to the coordinate of this $\chi$. This is the number by which an element of $Z$ acts on $V_\chi$, and for $z_C$ it is $\frac{|C|\chi(C)}{\chi(e)}$ by [[grp.chars.central-character]]. Conversely, each projection is a homomorphism, and different projections are different. This is (a).
+
+  *Step 3.* By [[grp.extensions.character-orthogonality]]
+  $$\sum_C\frac{|w_C|^2}{|C|}=\sum_C\frac{|C|\,|\chi(C)|^2}{\chi(e)^2}=\frac{|G|}{\chi(e)^2},$$
+  which is (b).
+
+  *Step 4.* The class $\{e\}$ is the only class $I$ with $n_{IDE}=1$ for $D=E$ and $n_{IDE}=0$ for $D\ne E$, since $z_I$ is then the neutral element of $Z$. For a class $C$ let $C'$ be the class of the inverses. If $xy=e$ with $x\in C$, then $y=x^{-1}\in C'$. So $n_{CD\{e\}}$ is $|C|$ for $D=C'$ and $0$ otherwise. So the numbers $n_{CDE}$ give $|C|$ and $|G|=\sum_C|C|$. By (a) and (b) they give all $w_C$, all $\chi(e)$ and so all $\chi(C)=\frac{w_C\chi(e)}{|C|}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.class-numbers
+requires:
+- atom: grp.chars.central-character
+  capability: apply
+  reason: The number by which a class acts.
+- atom: grp.chars.group-algebra
+  capability: apply
+  reason: The centre has the class sums as a basis and is a product of copies of the complex numbers.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: A row has norm one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The elements $z_C$ are a basis of the centre $Z$ of $\mathbb C[G]$.
+  title: Homomorphisms
+- id: s2
+  output: By [[grp.chars.group-algebra]] $\mathbb C[G]$ is the product of the algebras $\operatorname{End}(V_\chi)$,
+    so $Z$ is the product of the lines $\mathbb C\cdot1_\chi$, where $1_\chi$ is the identity of the block of $\chi$.
+  title: Projections
+- id: s3
+  output: By [[grp.extensions.character-orthogonality]] $\sum_C\frac{|w_C|^2}{|C|}=\sum_C\frac{|C|\,|\chi(C)|^2}{\chi(e)^2}=\frac{|G|}{\chi(e)^2}$.
+  title: The degree
+- id: s4
+  output: The class $\{e\}$ is the only class $I$ with $n_{IDE}=1$ for $D=E$ and $n_{IDE}=0$ for $D\ne E$, since
+    $z_I$ is then the neutral element of $Z$.
+  title: Only the numbers are used
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: There are finitely many classes and finitely many irreducible characters.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/ClassNumbers.lean
+  declaration: Arche.Lessons.Next.N11Rows.ClassNumbers.classNumbers
+  scope: 'For a finite group: the number of pairs does not depend on the element z; (a) the families with the two
+    properties are exactly the families |C|χ(C)/χ(e) for the irreducible complex characters χ, and different χ give
+    different families; (b) the formula for χ(e)². The last sentence is stated for two finite groups: a bijection
+    of their classes that preserves all n_{CDE} preserves {e}, the sizes of the classes and the order, and there
+    is a bijection of the irreducible characters under which the two tables agree. The proof follows Steps 1 to
+    4: the class sums are a basis of the centre, families are homomorphisms from the centre to ℂ, the centre is
+    a product of lines with the block identities 1_χ, orthogonality gives (b), and the class {e} and the numbers
+    n_{CD{e}} give the sizes. The class of the inverses is used through its numbers only: |C| is read off as the
+    sum of n_{CD{e}} over all D. The isomorphism of ℂ[G] with a product of matrix algebras, the scalar of a class
+    sum and orthogonality are imported.'

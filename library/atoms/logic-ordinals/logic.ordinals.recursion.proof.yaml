@@ -1,0 +1,52 @@
+id: logic.ordinals.recursion.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Join all correct beginnings
+gist: Two functions that follow the rule cannot differ at a first place, and a first place without a value cannot
+  exist.
+body: |-
+  *The argument*
+
+  Call a function $h$ on an initial part $A$ of $W$ *correct* if $h(w)=G(w,h|_{W_{<w}})$ for all $w\in A$.
+
+  *Step 1.* Two correct functions agree wherever both are defined. Otherwise there is a least $w$ at which they differ. Before $w$ they agree, so the rule gives both the same value at $w$, a contradiction. In particular there is at most one $f$.
+
+  *Step 2.* There is a correct function on $W$. Suppose that for some $w$ there is no correct function on $W_{<w}\cup\{w\}$, and take the least such $w$. For each $v<w$ there is a correct function $h_v$ on $W_{<v}\cup\{v\}$. By Step 1 the functions $h_v$ fit together to one function $h$ on $W_{<w}$, and it is correct. Give $w$ the value $G(w,h)$. This is a correct function on $W_{<w}\cup\{w\}$, a contradiction. So there is a correct function $h_w$ for every $w\in W$, and by Step 1 all these functions together form one function on $W$. It is correct. $\blacksquare$
+
+  *Remarks*
+
+  In the proof that each well-ordered set has an ordinal as its length [[logic.sets.ordinals]] the values are sets that are only built on the way, so no set $Y$ is given beforehand. The proof is the same, and an axiom of set theory called replacement makes sure that the values form a set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.recursion
+requires:
+- atom: set.choice.well-order
+  capability: apply
+  reason: Each non-empty subset has a least element.
+relations:
+- relation: same-idea-as
+  target: set.choice.climb.proof
+  reason: There the climb itself is built by a rule that looks at everything collected so far.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Two correct functions agree wherever both are defined.
+  title: No first difference
+- id: s2
+  output: There is a correct function on $W$.
+  title: Longer and longer beginnings
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Recursion.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Recursion.recursion
+  scope: 'The whole statement, for every well-ordered set W, every set Y and every rule G, by the two steps of the
+    prose: correct functions on initial parts agree at the least place where they could differ, and the least w
+    without a correct function on the elements up to w is refuted by joining the earlier ones and adding the value
+    G(w,h). The Fibonacci example of the statement is the separate theorem `fibonacci` in the same file. The remark
+    on ordinals as lengths and the axiom of replacement is not formalised.'

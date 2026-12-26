@@ -23,6 +23,14 @@ source:
   original: true
 references: []
 proves: ana.line.square-root
+techniques:
+- atom: tech.go-to-the-border
+  citation: Let $s$ be the least upper bound of all $x\ge0$ with $x^2\le a$. If $s^2<a$, some number above $s$ would
+    still belong to the set. If $s^2>a$, a number below $s$ would be a bound. So $s^2=a$.
+  distance: 1
+  span:
+  - s1
+  - s3
 requires:
 - atom: ana.line.supremum
   capability: apply

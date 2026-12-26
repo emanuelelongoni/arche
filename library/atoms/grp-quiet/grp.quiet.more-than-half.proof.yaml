@@ -1,0 +1,82 @@
+id: grp.quiet.more-than-half.proof
+kind: proof
+cluster: grp-quiet
+status: draft
+title: No element has three conjugates
+gist: If more than half of the pairs commute, at most two cosets of the centre can have more than two conjugates,
+  and a factorisation into two good elements shows that there is none.
+body: |-
+  *The argument*
+
+  If $G$ is commutative, then $d=1$ and $G'$ is trivial. Let $G$ be not commutative, $Z=Z(G)$ and $n=[G:Z]$. Let $m(x)=[G:C(x)]$ be the number of conjugates of $x$. It depends only on the coset $xZ$ and it is $1$ exactly for $x\in Z$. As $C(x)$ has $|G|/m(x)$ elements,
+  $$nd=\sum_{xZ}\frac1{m(x)} ,$$
+  where the sum is over the $n$ cosets of $Z$.
+
+  *Step 1.* Let $T$ be the set of the cosets with $m\ge3$ and $t$ their number. Then
+  $$\frac n2<nd\le1+\frac{n-1-t}2+\frac t3=\frac{n+1}2-\frac t6 ,$$
+  so $t\le2$.
+
+  *Step 2.* We show $t=0$. Suppose that $uZ$ is a coset in $T$. The group $C(u)$ contains $Z$ and $u\notin Z$, so $n=m(u)[C(u):Z]\ge6$.
+
+  Call a coset $xZ$ *good* if $m(x)=m(x^{-1}u)=2$. The cosets that are not good are $Z$, those in $T$, and those with $x^{-1}uZ=Z$ or $x^{-1}uZ\in T$. If $x^{-1}uZ=Z$, then $xZ=uZ$, which lies in $T$. The cosets with $x^{-1}uZ\in T$ are as many as those in $T$, and $Z$ is one of them, for $x=e$. So at most $2t\le4$ cosets are not good, and there is a good one.
+
+  Let $xZ$ be good. The group $D=C(x)\cap C(x^{-1}u)$ has the index $2$ or $4$ in $G$, and it is contained in $C(u)$. So $m(u)$ divides $4$. As $m(u)\ge3$, we get $m(u)=4$ and $C(u)=D$. Now $u\in C(u)=D$, so $u$ commutes with $x$.
+
+  This holds for every good coset. So $C(u)$ contains at least $n-4$ of the $n$ cosets of $Z$. But it contains exactly $\frac n4$ of them, and $n=4[C(u):Z]\ge8$, so $n-4\ge\frac n2>\frac n4$. This is a contradiction.
+
+  *Step 3.* So $m(x)=2$ for all $x\notin Z$. Then $C(x)$ has index $2$, so it is normal with a commutative quotient and contains $G'$. As this holds for all $x$, $G'\le Z$. Let $[a,b]=a^{-1}b^{-1}ab$. Since commutators are central, $[xy,g]=[x,g][y,g]$ and $[x,gh]=[x,g][x,h]$. For $x\notin Z$ the element $[x,g]=x^{-1}(g^{-1}xg)$ takes exactly two values, $e$ and one more, $t_x$. The value $[x,g^2]=[x,g]^2$ is again one of the two, so $t_x^2=e$.
+
+  We show that $t_x$ is the same for all $x\notin Z$. Suppose first that $C(x)\ne C(y)$ and $t_x\ne t_y$. Both subgroups have index $2$, so there are $h\in C(x)\setminus C(y)$ and $k\in C(y)\setminus C(x)$. Then $[xy,h]=t_y$, $[xy,k]=t_x$ and $[xy,e]=e$ are three different values, so $m(xy)\ge3$, a contradiction. Now let $C(x)=C(y)$. Take $w\notin C(x)$. Then $w\notin Z$ and $x\notin C(w)$, so $C(w)\ne C(x)$, and by the first case $t_x=t_w=t_y$. So all commutators are $e$ or one element $t$ with $t^2=e$, and $G'=\{e,t\}$ has two elements.
+
+  *Step 4.* So $G'=\{e,t\}$, and [[grp.quiet.two-commutators]] gives $[G:Z]=4^s$ with $s\ge1$ and $d=\frac12(1+4^{-s})$. Commutators are central, so the class is $2$. The same theorem gives a group for each $s\ge1$, and there $d>\frac12$. A commutative group has $d=1$.
+
+  *Step 5.* The group $S_3$ has $3$ classes and $6$ elements, so $d=\frac12$. It is not nilpotent, since its centre is trivial. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.quiet.more-than-half
+requires:
+- atom: grp.cosets.commuting-probability
+  capability: apply
+  reason: The number of commuting pairs is the sum of the orders of the centralisers.
+- atom: grp.quiet.two-commutators
+  capability: apply
+  reason: The share, the index of the centre, and groups that reach the values.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $T$ be the set of the cosets with $m\ge3$ and $t$ their number.
+  title: Few cosets with more than two conjugates
+- id: s2
+  output: We show $t=0$.
+  title: There is none
+- id: s3
+  output: So $m(x)=2$ for all $x\notin Z$.
+  title: One commutator
+- id: s4
+  output: So $G'=\{e,t\}$, and [[grp.quiet.two-commutators]] gives $[G:Z]=4^s$ with $s\ge1$ and $d=\frac12(1+4^{-s})$.
+  title: The values
+- id: s5
+  output: The group $S_3$ has $3$ classes and $6$ elements, so $d=\frac12$.
+  title: The example
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  note: So that pairs can be counted.
+- hypothesis: More than half of the pairs commute
+  used_in:
+  - s1
+  note: It allows at most two cosets with three or more conjugates.
+lean:
+  path: lean/Arche/Lessons/Next/N11Quiet/MoreThanHalf.lean
+  declaration: Arche.Lessons.Next.N11Quiet.MoreThanHalf.more_than_half
+  scope: 'The whole statement: |G''| ≤ 2, the two forms of d with [G : Z(G)] = 4^s, class at most 2, that each number
+    occurs (d = 1 by the trivial group), and S₃ with d = ½ and not nilpotent. It follows the five steps of the prose:
+    the sum over the cosets of the centre, the good cosets, all of which lie in C(u) if m(u) = 4, the element t
+    common to all commutators, and the certificate of grp.quiet.two-commutators for the index, the share and the
+    examples. That the class is exactly 2 for a non-commutative G (Step 4) and the references to Rusin and Lescot
+    are not formalised.'

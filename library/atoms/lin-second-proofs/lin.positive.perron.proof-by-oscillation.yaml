@@ -30,6 +30,12 @@ source:
   original: true
 references: []
 proves: lin.positive.perron
+techniques:
+- atom: tech.iterate-until-it-settles
+  citation: The positive matrix $A$ is applied again and again to a positive column. In each round the spread of
+    the ratios shrinks by a fixed factor, so the directions converge to one that $A$ leaves unchanged.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.line.monotone
   capability: apply

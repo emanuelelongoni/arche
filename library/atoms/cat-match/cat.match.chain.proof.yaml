@@ -1,0 +1,63 @@
+id: cat.match.chain.proof
+kind: proof
+cluster: cat-match
+status: draft
+title: Go only where the way does not end
+gist: One steps only on elements that are reached from arbitrarily far, and among finitely many candidates one of
+  them is such an element.
+body: |-
+  *The argument*
+
+  Call $x\in X_n$ *good* if for every $m\ge n$ some element of $X_m$ is sent to $x$ by the maps $X_m\to\dots\to X_n$. If this fails for one $m$, it fails for all larger ones, since the way from farther out passes through $X_m$.
+
+  *Step 1.* If all $X_n$ are finite, then $X_0$ has a good element. Suppose that no element $x$ of $X_0$ is good. Then for each $x$ there is an $m_x$ such that no element of $X_{m_x}$ goes to $x$. Let $m$ be the largest of these finitely many numbers. Then no element of $X_m$ goes to any element of $X_0$. But $X_m$ is not empty.
+
+  *Step 2.* If all $X_n$ are finite and $x\in X_n$ is good, then some good $y\in X_{n+1}$ has $r_n(y)=x$. Suppose that no element $y$ of the finite set $r_n^{-1}(x)$ is good. As in step 1 there is an $m\ge n+1$ such that no element of $X_m$ goes to any of these $y$. But since $x$ is good, some element of $X_m$ goes to $x$, and on its way it passes through an element of $r_n^{-1}(x)$.
+
+  *Step 3.* For finite sets there is a family as in (a). Begin with a good $x_0$ from step 1 and choose by step 2 one good element after the other.
+
+  *Step 4.* If all $r_n$ are surjective, one can begin with any $x\in X_0$ and choose $x_{n+1}$ with $r_n(x_{n+1})=x_n$ step by step. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.match.chain
+requires:
+- atom: cat.complete.standard
+  capability: read
+  reason: The families wanted are the matching families of this diagram.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all $X_n$ are finite, then $X_0$ has a good element.
+  title: There is a good beginning
+- id: s2
+  output: If all $X_n$ are finite and $x\in X_n$ is good, then some good $y\in X_{n+1}$ has $r_n(y)=x$.
+  title: From a good element to a good one
+- id: s3
+  output: For finite sets there is a family as in (a).
+  title: The family
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If all $r_n$ are surjective, one can begin with any $x\in X_0$ and choose $x_{n+1}$ with $r_n(x_{n+1})=x_n$
+    step by step.
+  title: Surjective maps
+hypotheses:
+- hypothesis: The sets $X_n$ are finite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The sets are nonempty.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Chain.lean
+  declaration: Arche.Lessons.Next.N6Match.Chain.chain
+  scope: 'Both parts, for nonempty sets in an arbitrary universe. It follows the prose: good elements, one m that
+    serves for finitely many elements that are not good (steps 1 and 2), and the choice of one good element after
+    the other; (b) is the same choice with every element allowed. Mathlib''s theorem on inverse systems of finite
+    sets is not used.'

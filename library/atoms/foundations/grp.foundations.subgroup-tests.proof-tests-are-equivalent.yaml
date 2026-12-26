@@ -43,12 +43,17 @@ annotations:
 requires:
 - atom: grp.foundations.subgroup-identity
   capability: apply
-  reason: Identify the identity and inverses in a subgroup with the corresponding elements of the ambient
-    group.
+  reason: Identify the identity and inverses in a subgroup with the corresponding elements of the ambient group.
 - atom: grp.foundations.inverse-of-product
   capability: apply
-  reason: Use double inversion to deduce closure under products from closure under a times the inverse
-    of b.
+  reason: Use double inversion to deduce closure under products from closure under a times the inverse of b.
 - atom: grp.foundations.closed-subset-inherits-equations
   capability: apply
   reason: Restrict the ambient associative law to the subset closed under multiplication.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupTestsAndJoins.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupTestsAndJoins.subgroup_tests
+  scope: The equivalence of all four statements and of the version with the inverse on the left, for any subset
+    of any group, where a subgroup is a subset that is a group under the restricted product; Mathlib's notion of
+    subgroup is added as a sixth equivalent statement. The implications are those of the prose. It is also shown
+    that the empty set satisfies the closure conditions and is not a subgroup.

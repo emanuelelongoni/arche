@@ -2,27 +2,103 @@ id: tech.strengthen-the-statement-to-induct
 kind: technique
 cluster: techniques
 status: draft
-body: Prove a stronger statement than the one asked for, chosen so that the induction hypothesis is strong
-  enough to carry the step.
+title: Prove more to make induction work
+gist: If the claim for the smaller case is too weak for the next step, prove a stronger claim, which then has more to
+  give.
+body: |-
+  *What one sees*
+
+  One tries induction and is stuck in the step. The claim for the smaller case is true, but it does not say what is needed. For example, let $s_n=\frac1{1^2}+\frac1{2^2}+\cdots+\frac1{n^2}$. That $s_n<2$ for all $n$ cannot be shown in this way directly. From $s_{n-1}<2$ alone it does not follow that $s_{n-1}+\frac1{n^2}<2$. But $s_n\le2-\frac1n$ passes from $n-1$ to $n$, because $\frac1{n^2}<\frac1{n-1}-\frac1n$ for $n\ge2$.
+
+  *The move*
+
+  (a) Try the step with the claim as it stands, and note exactly what is missing.
+
+  (b) Put what is missing into the claim. Often one adds a number that measures the reserve, asks for the claim for all values of something at once, or adds a property of the thing that is constructed.
+
+  (c) Prove the smallest case and the step for the new claim. It now gives more, but it also asks for more.
+
+  (d) Read off the old claim.
+
+  The step to be found is (b), and the failure in (a) shows the way. In (c) both parts must be checked again. A claim that is too strong may be false, and one that is only a little stronger may be stuck in the same place.
+
+  *The same move in different places*
+
+  | | One wants | What is missing in the step | One proves |
+  |---|---|---|---|
+  | [[grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator|Sums of unit fractions]] | $1$ is a sum of $k$ fractions $\frac1m$ in finitely many ways | without $\frac1m$ the sum is $1-\frac1m$, and no longer $1$ | this for every positive rational number |
+  | [[nt.squares.fermat-four.proof|Fourth powers]] | $x^4+y^4=z^4$ has no positive solution | the smaller solution that one finds has only a square on the right | this for $x^4+y^4=z^2$ |
+  | [[grp.permutations.cycle-decomposition.proof-induction-on-support|Disjoint cycles]] | $\sigma$ is a product of disjoint cycles | the cycles of the rest must avoid the first cycle | also: the points of each cycle are an orbit of $\sigma$ |
+  | [[comb.minors.hadwiger-four.proof|Graphs without a contracted $K_4$]] | a vertex with at most $2$ neighbours | the vertex found in a part may lie on the cut | one outside of any given edge, if there is a third vertex |
+  | [[comb.probabilistic.local-lemma.proof|Avoiding all bad events]] | with positive probability none happens | how likely one is when others have been avoided | a bound that holds whatever has been avoided |
+  | [[logic.lambda.normalisation.proof|Typed computations stop]] | each term with a type stops | why one such term, applied to another, should stop | also: a function sends good arguments to good results |
+
+  There are two kinds of rows. In the first, second, fourth and fifth row the claim is made for more cases. In the third and the last row the thing that is found gets one more property. In every row the third column dictates the fourth.
+
+  *Where it fails*
+
+  *One may ask for too much, or for too little.* In the first example try $s_n\le2-\frac cn$. The step from $n-1$ to $n$ works exactly if $c\ge1-\frac1n$. So for all $n$ together one needs $c\ge1$. The first case $s_1=1\le2-c$ needs $c\le1$. Only $c=1$ is left.
+
+  *The smaller case may be about something else.* In the first row, fix $q=1$ and suppose the claim for $k-1$ fractions with this $q$. It speaks of sums equal to $1$. The step asks about sums equal to $1-\frac1m$. The words "for every $q$" must stand inside the claim that is carried along, and not in front of the whole proof.
+
+  *The property may be needed, and still not be handed on.* The term $\omega=\lambda x.xx$, the function that applies its argument to itself, is finished, so nothing can be computed in it. Applied to itself it gives $\omega\omega$, which computes for ever. So "it stops" is not handed on to applications if there are no types. No claim that contains it can be proved for all terms without types. See [[logic.lambda.false-normal.witness]].
+
+  *Not the same*
+
+  Ask what is changed. If it is the place where one works, see [[tech.enlarge-the-problem]]. If it is the piece that is taken away, see [[tech.split-off-one-piece]]. If a proof is already there and one asks what else it shows, see [[tech.ask-what-the-proof-used]].
+
+  *Try it*
+
+  - [[comb.tally.well-defined]]: if $m$ things have different places among $n$ places, then $m\le n$. In an induction on $n$, what must the claim for $n-1$ say about $m$?
+  - [[set.numbers.least]]: suppose that $n$ has a property as soon as all smaller numbers have it. The claim for $n$ alone does not give the claim for $n+1$. What does?
+  - [[grp.homs.powers-near-one]]: how often does $p$ divide $x^{p^k}-1$? Why does "at least so often", carried from $k$ to $k+1$, not give the exact number?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- comb.minors.hadwiger-four.proof
+- comb.probabilistic.local-lemma.proof
+- comb.tally.well-defined
+- grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator
+- grp.homs.powers-near-one
+- grp.permutations.cycle-decomposition.proof-induction-on-support
+- logic.lambda.false-normal.witness
+- logic.lambda.normalisation.proof
+- nt.squares.fermat-four.proof
+- set.numbers.least
+- tech.ask-what-the-proof-used
+- tech.enlarge-the-problem
+- tech.split-off-one-piece
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.strengthen-the-statement-to-induct
-  name: Strengthen the statement so that the induction goes through
-  move: Prove a stronger statement than the one asked for, chosen so that the induction hypothesis is
-    strong enough to carry the step.
-  cue: An induction whose hypothesis gives an object in a quotient or a subgroup without the extra property
-    (normal, containing a given subgroup, of bounded rank) needed to bring it back.
+  name: Prove more to make induction work
+  move: If the claim for the smaller case is too weak for the next step, prove a stronger claim, which then has more
+    to give.
+  cue: The step of an induction needs a little more than the claim for the smaller case gives.
   instances:
   - grp.pgroups.subgroups-of-every-order
   - grp.sylow.containment
   - grp.abelian.subgroups-of-free-abelian
   - grp.solvable.hall-existence
   near:
-  - tech.induct-on-the-order
+  - tech.split-off-one-piece
+  - tech.enlarge-the-problem
+  - tech.take-a-minimal-counterexample
   - tech.ask-what-the-proof-used
-requires: []
-references: []
+  - tech.induct-on-the-order
 relations:
 - relation: catalogue-instance
   target: grp.abelian.subgroups-of-free-abelian
@@ -37,8 +113,21 @@ relations:
   target: grp.sylow.containment
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.ask-what-the-proof-used
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.induct-on-the-order
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.split-off-one-piece
+  reason: There the smaller case is found. Here it is there already, and the question is what one should claim about
+    it.
+- relation: confusable-with
+  target: tech.enlarge-the-problem
+  reason: There one goes to a larger place, where there is more room. Here the place stays the same, and the sentence
+    to be proved changes.
+- relation: confusable-with
+  target: tech.take-a-minimal-counterexample
+  reason: There one uses all smaller cases of the claim as it stands. If a smallest counterexample leads only to an exception
+    to a stronger claim, one needs both moves.
+- relation: confusable-with
+  target: tech.ask-what-the-proof-used
+  reason: There one reads a finished proof and claims more afterwards. Here one claims more before, because there is
+    no proof without it.

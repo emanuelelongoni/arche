@@ -1,0 +1,113 @@
+id: tech.approach-and-take-the-limit
+kind: technique
+cluster: techniques
+status: draft
+title: Come near and take the limit
+gist: Take things that are almost right, better and better ones, show that some of them approach something, and show
+  that this is right.
+body: |-
+  *What one sees*
+
+  One looks for a point, a number or a function with an exact property. It is easy to get the property almost, with an error as small as one likes. For example, the values of a function come as near to $5$ as one likes and are never greater than $5$. Or an equation can be solved with an error of $\frac1k$, for every $k$. What is missing is one thing without any error.
+
+  *The move*
+
+  (a) For each $n$ choose something that is right up to an error $e_n$, with $e_n\to0$.
+
+  (b) Show that these things, or infinitely many of them, approach something. There are two common ways. In a compact set, for example a closed bounded set in $\mathbb R^n$, some subsequence converges. In a complete space it is enough that they come close to each other.
+
+  (c) Show that the limit still has the property, now without error. For this the property must be compatible with limits: a continuous function, a closed set, an inequality with $\le$.
+
+  Step (b) is usually the hard one. If there is no compactness, ask: are two things that are both almost right close to each other? If so, the sequence is a Cauchy sequence. The theorems behind this step are [[ana.line.bolzano-weierstrass]] and [[ana.line.cauchy]] for numbers, and [[ana.contract.arzela-ascoli]] for functions.
+
+  *The same move in different places*
+
+  | | What comes near | Why there is a limit | Why the limit is right |
+  |---|---|---|---|
+  | [[ana.cont.extreme.proof-by-sequences|A largest value]] | points whose values approach the upper bound | the interval is closed and bounded | the function is continuous |
+  | [[nt.padic.inverse-limit.proof|A number with given remainders]] modulo all $p^n$ | the remainders $r_n$ themselves | later ones agree modulo $p^n$ | it agrees with $r_n$ modulo $p^n$ |
+  | [[lin.positive.neumann.proof|An inverse of]] $I-A$ | the sums $I+A+\cdots+A^k$ | $\lVert A\rVert<1$ makes the added terms small | the error $A^{k+1}$ tends to $0$ |
+  | [[top.compact.extension.proof|A value at a missing point]] | values at known points nearby | the map is uniformly continuous, the target complete | every such sequence gives the same value |
+  | [[ana.measure.projection.proof|A nearest point]] of a closed convex set | points that are almost nearest | two of them are close together | the set is closed |
+  | [[ana.contract.peano.proof|A motion with given speeds]] | motions that react with a delay $\frac1k$ | their speeds have a common bound | the effect of the delay is at most $\frac Mk$ |
+
+  The third column shows two kinds of reason. In the first and the last row compactness gives a subsequence. In the other rows the approximations are close to each other. In the fifth row the reason is the midpoint of two such points. It lies in the set too, so it cannot be much nearer than they are.
+
+  *Where it fails*
+
+  *In step (b) the limit may be missing.* The fractions $1$, $\frac{14}{10}$, $\frac{141}{100},\ldots$, which are $\sqrt2$ cut off after more and more digits, have squares that approach $2$. No fraction has the square $2$ [[nt.approx.root-two]]. Among the fractions there is nothing for them to approach.
+
+  *In step (b) the approximations may stay far from each other.* On sequences $x$ that tend to $0$ let $f(x)=\sum_{n\ge1}2^{-n}x_n$. If all entries lie between $-1$ and $1$, then $f(x)<1$. The sequence with $N$ ones, followed by zeros, gives $1-2^{-N}$. But any two of these sequences differ by $1$ in some entry, so no subsequence converges uniformly. The value $1$ is never reached. See [[ana.operators.false-attained.witness]].
+
+  *In step (c) the property may be lost.* For $0\le x\le1$ each function $x^n$ is continuous. At every point they have a limit: $0$ for $x<1$, and $1$ for $x=1$. This limit is not continuous [[ana.exchange.false-pointwise.witness]].
+
+  *Not the same*
+
+  Ask how each approximation is found. If a fixed step makes it from the one before, see [[tech.iterate-until-it-settles]]. If a best candidate is already known to exist, there is no need to approach it: see [[tech.choose-an-extremal-object]]. If nothing new has to be found, and an inequality is known up to every $\varepsilon>0$, see [[tech.prove-it-with-room]].
+
+  *Try it*
+
+  Before you open the proofs, say what the approximations are, why some of them converge, and why the limit has the property.
+
+  - [[ana.contract.banach]]: a contraction of a nonempty complete space has exactly one fixed point. One of its proofs does not follow the path of one point. It asks how far the map moves each point. Which points come near to what is wanted, and why are they close to each other?
+  - [[ana.near.finite-dimension]], part (a): in finite dimension a norm is at least a fixed multiple of the sum of the coordinates. What would have to exist if this were false?
+  - [[nt.continued-fractions.every-sequence]]: all partial quotients of a continued fraction are prescribed, without end. Which number has them? What do the first few of them tell you about it?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.cont.extreme.proof-by-sequences
+- ana.contract.arzela-ascoli
+- ana.contract.banach
+- ana.contract.peano.proof
+- ana.exchange.false-pointwise.witness
+- ana.line.bolzano-weierstrass
+- ana.line.cauchy
+- ana.measure.projection.proof
+- ana.near.finite-dimension
+- ana.operators.false-attained.witness
+- lin.positive.neumann.proof
+- nt.approx.root-two
+- nt.continued-fractions.every-sequence
+- nt.padic.inverse-limit.proof
+- tech.choose-an-extremal-object
+- tech.iterate-until-it-settles
+- tech.prove-it-with-room
+- top.compact.extension.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.approach-and-take-the-limit
+  name: Come near and take the limit
+  cue: One can come as near to it as one likes, but one has never reached it.
+  move: Take things that are almost right, better and better ones, show that some of them approach something, and show
+    that this is right.
+  near:
+  - tech.iterate-until-it-settles
+  - tech.choose-an-extremal-object
+  - tech.prove-it-with-room
+relations:
+- relation: confusable-with
+  target: tech.iterate-until-it-settles
+  reason: There one fixed step is repeated, and it makes each approximation from the last. Here the approximations may
+    be chosen separately and need not know of each other.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There a best candidate is known to exist and is used at once. Here one often has to prove first that there
+    is a best one.
+- relation: confusable-with
+  target: tech.prove-it-with-room
+  reason: There a fixed statement about given things holds with every small error allowed, and only the error shrinks.
+    Here the thing itself is new and is found as a limit.

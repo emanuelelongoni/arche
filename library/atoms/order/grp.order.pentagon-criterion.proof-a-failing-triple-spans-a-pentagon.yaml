@@ -64,8 +64,8 @@ annotations:
 requires:
 - atom: grp.order.modular-lattice
   capability: apply
-  reason: The modular identity gives cancellation for comparable candidates, and its failure provides
-    the initial strict inequality.
+  reason: The modular identity gives cancellation for comparable candidates, and its failure provides the initial
+    strict inequality.
 - atom: grp.order.lattice
   capability: apply
   reason: Absorption and the meet and join identities verify the five elements and their incidences.
@@ -75,3 +75,11 @@ requires:
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
   reason: The five elements are a sublattice since their computed meet and join remain among the five.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MapsQuotientsAndPentagon.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MapsQuotientsAndPentagon.failing_triple_spans_a_pentagon
+  scope: For an arbitrary lattice this proves the equivalence of the modular law, cancellation for comparable elements
+    and the absence of a pentagon sublattice, and the precise form that a failing triple gives five distinct elements
+    forming a sublattice isomorphic to the pentagon by the stated map. The pentagon is a concrete lattice on five
+    elements whose order is part of the theorem, and the steps are those of the prose. The two closing remarks that
+    refer to counterexamples in other atoms are left out.

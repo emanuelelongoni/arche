@@ -1,0 +1,27 @@
+id: geo.shapes.on-the-sides
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Isosceles triangles on the sides of a triangle
+gist: The tips of three isosceles triangles on the sides of any triangle form a triangle whose angles do not depend
+  on the one in the middle.
+body: |-
+  Let $A,B,C$ be in counterclockwise order the corners of a triangle. Let $\alpha,\beta,\gamma>0$ with $\alpha+\beta+\gamma=\pi$. Let $P$, $Q$, $R$ be the points such that
+
+  - the counterclockwise turn about $P$ by $2\alpha$ carries $C$ to $B$,
+  - the counterclockwise turn about $Q$ by $2\beta$ carries $A$ to $C$,
+  - the counterclockwise turn about $R$ by $2\gamma$ carries $B$ to $A$.
+
+  Then $P,Q,R$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.three-turns
+  capability: apply
+  reason: Turns that cancel tell the angles between their centres.
+relations:
+- relation: generalises
+  target: geo.plane.napoleon
+  reason: The equilateral case has the angle of a third of a full turn at each tip.

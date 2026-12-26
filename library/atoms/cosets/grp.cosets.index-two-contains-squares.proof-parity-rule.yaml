@@ -33,6 +33,12 @@ annotations:
   - '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: One counts how many factors of a product lie outside $H$. If that number is even, the product is in
+    $H$, and it is even for $gg$ and for $aba^{-1}b^{-1}$, since $a$ and $a^{-1}$ lie on the same side.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.index-two-parity
   capability: apply
@@ -40,3 +46,9 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Expresses the identity as an odd power for elements of odd order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/SquaresInIndexTwo.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.SquaresInIndexTwo.squares_by_parity
+  scope: 'The whole statement for a subgroup of index 2 in an arbitrary group: squares, elements of finite odd order,
+    the products a b a⁻¹ b⁻¹, and both consequences. Part 3 counts the factors outside H in a list of four, by the
+    parity rule for lists proved by induction; the rule for two factors comes from Mathlib.'

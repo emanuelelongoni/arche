@@ -1,0 +1,24 @@
+id: x.cat.looks.two-variables
+kind: problem
+cluster: cat-looks
+status: draft
+title: The same for commutative rings
+gist: Find one ring from which the addition and the multiplication of every commutative ring can be seen, and prove
+  it.
+body: |-
+  All rings are commutative with $1$, and homomorphisms send $1$ to $1$. For a commutative ring $R$ the homomorphisms $\mathbb Z[X,Y]\to R$ correspond to the pairs of elements of $R$, by the images of $X$ and $Y$.
+
+  (a) State and prove for $P=\mathbb Z[X,Y]$ and commutative rings what [[cat.looks.two-letters]] says for the free group on two letters and groups. Which homomorphisms $P\to P$ do you need?
+
+  (b) Is it still true if $P$ is replaced by $\mathbb Z[X]$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.two-letters
+  capability: apply
+  reason: The theorem on groups and its proof are carried over to rings.
+cue: hinted
+difficulty:
+- coordination

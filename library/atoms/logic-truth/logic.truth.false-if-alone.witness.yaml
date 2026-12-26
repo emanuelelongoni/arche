@@ -1,0 +1,47 @@
+id: logic.truth.false-if-alone.witness
+kind: witness
+cluster: logic-truth
+status: draft
+title: A third value
+gist: A table with three values respects the two axioms and the rule, and a law about if gets the wrong value.
+body: |-
+  *The example*
+
+  *Step 1.* The claim fails for $((p\to q)\to p)\to p$. This is a tautology: if $p$ is true, it is true, and if $p$ is false, then $p\to q$ is true, so $(p\to q)\to p$ is false. Now use the values $0<1<2$. Let $a\to b$ have the value $2$ if $a\le b$, and the value $b$ otherwise. If a derivation speaks of $\neg A$ on the way, let this have the value $0$. Then the formulas (1) always have the value $2$: the value of $B\to A$ is at least that of $A$. For (2) let $a,b,c$ be the values of $A,B,C$. The value of $X\to Y$ is the largest $z$ such that the smaller one of $z$ and $x$ is at most $y$. So one has to see that $\min(x,y,a)\le c$ if $x$ is the value of $A\to(B\to C)$ and $y$ that of $A\to B$. Indeed $\min(x,y,a)$ is at most $\min(x,a)$ and so at most the value of $B\to C$, and it is at most $\min(y,a)\le b$. So it is at most $c$. The rule leads from the value $2$ to the value $2$, since $2\to c$ has the value $2$ only for $c=2$. So everything that can be derived has always the value $2$. But for $p=1$ and $q=0$ the formula above has the value $1$: $p\to q$ gets $0$, then $(p\to q)\to p$ gets $2$, and $2\to1$ gets $1$.
+
+  *Where the argument stops*
+
+  *Step 2.* That a sentence speaks of nothing but "if" does not mean that it follows from these two axioms about "if". With the axiom $(\neg A\to\neg B)\to(B\to A)$ every tautology can be derived, by [[logic.models.completeness]]. A derivation of this one from the three axioms has to speak of "not" on the way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.truth.false-if-alone
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: The axioms and the rule.
+- atom: logic.models.completeness
+  capability: compare
+  reason: With the third axiom every tautology can be derived.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for $((p\to q)\to p)\to p$.
+  title: The table
+- id: s2
+  output: That a sentence speaks of nothing but "if" does not mean that it follows from these two axioms about "if".
+  title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/IfAlone.lean
+  declaration: Arche.Lessons.Next.N8Truth.IfAlone.if_alone
+  scope: 'Both steps. Derivations are lists of lines; ((p→q)→p)→p is a tautology in which only → occurs; with the
+    table on 0 < 1 < 2, whose entry is shown to be the largest z with min(z,x) ≤ y, everything derived from (1)
+    and (2) has the value 2, and this formula has the value 1 for p = 1, q = 0. In the axioms A, B, C may be any
+    formulas, also with ¬, so the result is slightly stronger than the prose. Step 2 is included: with the third
+    axiom every tautology is derivable (by the certified completeness theorem), and every derivation of this one
+    has a line in which ¬ occurs.'

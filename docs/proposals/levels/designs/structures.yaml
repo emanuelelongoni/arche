@@ -23,8 +23,8 @@ readings:
       - prove that a bijective homomorphism can be undone, and show where the same argument breaks for ordered sets
       - show that two homomorphisms are equal by comparing them on a few elements
     helps:
-      subgroups/test: The first case in which one asks which subsets are parts.
-      group-laws/less: How much of the structure of a group must be named.
+      subgroups/test: Which subsets are parts depends on the operations that are named. If these are the product, the inverse and the identity of a group, the parts are exactly the subgroups. The empty set is none, because the identity has a name.
+      group-laws/less: In a finite group a non-empty subset that is closed under products is a subgroup, so it is enough to name the product. In an infinite group it may not be. The positive integers are closed under addition and contain neither $0$ nor negatives.
     atoms: [alg.structures.homomorphisms, grp.order.lattice]
     shows:
       terms: [alg.universal.variety, grp.order.poset]
@@ -67,7 +67,7 @@ readings:
       examples: [alg.structures.eg-clock, alg.structures.false-one-class.witness]
       refutes: [alg.structures.false-one-class]
     leads:
-      fibres/equal-cosets: Equal classes, counted. They are equal because a group moves one onto the other.
+      fibres/equal-cosets: With a group among the operations all classes of a congruence are equally large. The same is true of the left cosets $gH$ of any subgroup $H$, because multiplication by $g$ carries $H$ onto $gH$ and can be undone.
       gluing-spaces/what-topology-construction-deserve: Points are set equal in a space. Any equivalence relation is allowed there, and it is the open sets that must be chosen.
     note: >-
       Show here the part "Congruences" of alg.universal.variety up to the kernel, and nothing of what it says on images and normal subgroups: this is proved here and in the next reading. Begin with the clock, before the theorem.

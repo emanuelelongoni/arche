@@ -53,14 +53,14 @@ private lemma value (z : Fin 2 → ℝ) :
     future machine z = (z 0 ^ 2 + 10 * z 0 * z 1 + 51 * z 1 ^ 2) / 2 := by
   obtain ⟨_, _, q, _, e⟩ := matrix_P stable
   unfold future energy
-  rw [← q]
+  refine (q z).symm.trans ?_
   have entry (i j : Fin 2) := congrArg (fun M : RM 2 => M i j) e
   have a := entry 0 0
   have b := entry 0 1
   have c := entry 1 0
   have d := entry 1 1
   generalize P machine = B at *
-  simp [machine, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at a b c d
+  simp [machine, Matrix.mul_apply, Fin.sum_univ_two] at a b c d
   simp only [mulVec, dotProduct, Fin.sum_univ_two]
   linear_combination (norm := ring) -(z 0 ^ 2 / 2 + 5 * z 0 * z 1 + 25 * z 1 ^ 2) * a
     - (z 0 * z 1 / 2 + 5 * z 1 ^ 2 / 2) * b - (z 0 * z 1 / 2 + 5 * z 1 ^ 2 / 2) * c

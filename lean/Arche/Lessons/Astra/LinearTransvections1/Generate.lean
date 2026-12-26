@@ -128,6 +128,28 @@ private theorem prod_mem (L : List (TransvectionStruct ι F)) :
       change t.toMatrix * (L.map toSpecialLinearGroup).prod.val = _
       rw [ih.2]; rfl⟩
 
+theorem baseCase (F : Type*) [Field F] : elems (Fin 1) F = ∅ ∧ allT (Fin 1) F = ∅ ∧
+    ∀ g : SL(1,F), g = 1 := by
+  refine ⟨Set.eq_empty_of_forall_notMem ?_, Set.eq_empty_of_forall_notMem ?_, ?_⟩
+  · rintro _ ⟨t,rfl⟩
+    exact t.hij (Subsingleton.elim _ _)
+  · rintro _ ⟨u,f,hu,hf,h,_⟩
+    have nz : u 0 ≠ 0 := fun e => hu (funext fun i => by fin_cases i; exact e)
+    apply hf
+    ext v
+    have eq : (v 0 / u 0) • u = v := by
+      funext i; fin_cases i; exact div_mul_cancel₀ _ nz
+    calc
+      f v = f ((v 0 / u 0) • u) := congrArg f eq.symm
+      _ = 0 := by rw [map_smul,h,smul_zero]
+  · intro g
+    apply Subtype.ext
+    ext i j
+    fin_cases i; fin_cases j
+    have h := g.2
+    rw [det_fin_one] at h
+    exact h
+
 def Generates (n : ℕ) (F : Type*) [Field F] : Prop :=
   Subgroup.closure (elems (Fin (n+1)) F) = ⊤ ∧ Subgroup.closure (allT (Fin (n+1)) F) = ⊤
 
@@ -340,7 +362,50 @@ private theorem row (a : Fin (n+1) → F) (ha : a 0 = 0) :
       rw [mul_smul, act, elem_act]
       by_cases eq : i = j
       · subst i; simp [hj]
-      · simp [eq, Pi.single_eq_of_ne eq.symm, Pi.single_eq_of_ne h]
+      · by_cases hs : i ∈ s <;> simp [eq, hs, Pi.single_eq_of_ne h]
   obtain ⟨g,hg,act⟩ := build (Finset.univ.erase 0) (by simp)
   refine ⟨g,hg,fun i => ?_⟩
   by_cases h : i = 0 <;> simp [act, h, ha]
+
+private theorem conjugate (t : SL(n+2,F)) (ht : t ∈ allT (Fin (n+2)) F) :
+    t ∈ Subgroup.closure (elems (Fin (n+2)) F) := by
+  obtain ⟨u,f,hu,_,hf,act⟩ := ht
+  obtain ⟨k,hk,hku⟩ := normalize u hu
+  let a (i : Fin (n+2)) := f (k⁻¹ • (Pi.single i 1 : Fin (n+2) → F))
+  have ha : a 0 = 0 := by
+    unfold a
+    rw [← hku, inv_smul_smul, hf]
+  obtain ⟨g, hg, hrow⟩ := row a ha
+  have e : k * t * k⁻¹ = g := by
+    apply Subtype.ext
+    apply Matrix.ext_of_mulVec_single
+    intro i
+    change (k*t*k⁻¹) • (Pi.single i 1 : Fin (n+2) → F) = g • _
+    rw [mul_smul, mul_smul, act, smul_add, smul_inv_smul, smul_comm k, hku, hrow]
+  rw [← e] at hg
+  have := mul_mem (inv_mem hk) (mul_mem hg hk)
+  simpa using this
+
+/-- First move the image of the first basis vector back to it, and induct on
+the action on the remaining coordinates. Then conjugate the direction of each
+transvection to the first basis vector by elementary matrices. -/
+theorem byDimension (n : ℕ) (F : Type*) [Field F] : Generates n F := by
+  have all : Subgroup.closure (allT (Fin (n+1)) F) = ⊤ :=
+    top_unique fun g _ => viaTail n g
+  refine ⟨top_unique ?_, all⟩
+  rw [← all]
+  apply (Subgroup.closure_le _).2
+  intro g hg
+  cases n with
+  | zero =>
+    have e : g = 1 := by
+      apply Subtype.ext
+      ext i j
+      fin_cases i; fin_cases j
+      have h := g.2
+      rw [det_fin_one] at h
+      exact h
+    rw [e]; exact one_mem _
+  | succ n => exact conjugate g hg
+
+end Arche.Lessons.Astra.LinearTransvections1.Generate

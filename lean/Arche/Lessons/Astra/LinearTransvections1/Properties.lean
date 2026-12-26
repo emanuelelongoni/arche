@@ -131,6 +131,27 @@ private theorem period {f : Dual K V} {u : V} (h : f u = 0) (hf : f ≠ 0) (hu :
   exact Nat.dvd_antisymm (orderOf_dvd_iff_pow_eq_one.mpr ((iff _).mpr dvd_rfl))
     ((iff _).mp (pow_orderOf_eq_one _))
 
+/-- In the basis with direction vector at i and dual coordinate at j, the only
+change to the identity is a 1 in row i, column j. -/
+private lemma adaptedDet [FiniteDimensional K V] {f : Dual K V} {u : V}
+    (h : f u = 0) (hf : f ≠ 0) (hu : u ≠ 0) : LinearEquiv.det (transvection h) = 1 := by
+  classical
+  obtain ⟨ι,b,i,j,hij,eu,ef⟩ := exists_basis_of_pairing_eq_zero h hf hu
+  let := FiniteDimensional.fintypeBasisIndex b
+  have mat : LinearMap.toMatrix b b (LinearMap.transvection f u) =
+      Matrix.transvection i j 1 := by
+    ext x y
+    rw [LinearMap.toMatrix_apply, LinearMap.transvection.apply, eu, ef, Matrix.transvection]
+    by_cases hy : y = j
+    · subst y
+      simp [Basis.coord_apply, Finsupp.single_apply, Matrix.one_apply, Matrix.single_apply,
+        eq_comm]
+    · simp [Basis.coord_apply, Finsupp.single_apply, Matrix.one_apply,
+        Ne.symm hy]
+  rw [← Units.val_inj, LinearEquiv.coe_det, Units.val_one,
+    LinearEquiv.transvection.coe_toLinearMap, ← LinearMap.det_toMatrix b, mat]
+  exact Matrix.det_transvection_of_ne i j hij 1
+
 /-- The rank-one and hyperplane criteria, uniqueness of the parameters up to scaling,
 determinant, group law and order. Order zero in Lean means infinite order. -/
 theorem properties [FiniteDimensional K V] (g : V ≃ₗ[K] V) :
@@ -150,7 +171,7 @@ theorem properties [FiniteDimensional K V] (g : V ≃ₗ[K] V) :
       orderOf (transvection h) = ringChar K := by
   refine ⟨criteria g,fun _ _ _ h k => add h k,?_⟩
   intro f u h hf hu
-  refine ⟨?_,fun _ _ k => rescale h k hu,LinearEquiv.transvection.det_eq_one h,
+  refine ⟨?_,fun _ _ k => rescale h k hu,adaptedDet h hf hu,
     LinearEquiv.transvection.inv_eq' h (by simp [h]),⟨-f,u,by simp [h],neg_ne_zero.mpr hf,hu,
     LinearEquiv.transvection.inv_eq' h (by simp [h])⟩,fun m => ⟨powers h m,fun hm =>
     ⟨m • f,u,by simp [h],hm,hu,powers h m⟩⟩,period h hf hu⟩

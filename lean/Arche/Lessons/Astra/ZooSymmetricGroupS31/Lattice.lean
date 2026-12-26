@@ -208,7 +208,7 @@ lemma normal_sizes (H : S) (hn : H.Normal) : Nat.card H = 1 ∨ Nat.card H = 3 �
   obtain ⟨C,hc,cmem⟩ := V
   have E : (H : Set G) = ↑(insert 1 (T ∪ C)) := by
     ext g
-    simp only [SetLike.mem_coe,Finset.mem_coe,Finset.mem_insert,Finset.mem_union]
+    simp only [SetLike.mem_coe,Finset.mem_insert,Finset.mem_union]
     have ts : T ⊆ swaps := by simp at ht; rcases ht with rfl|rfl <;> simp
     have cs : C ⊆ cycles := by simp at hc; rcases hc with rfl|rfl <;> simp
     constructor

@@ -1,0 +1,55 @@
+id: alg.corners.small-pieces.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: A vote of the places
+gist: The algebra is a quotient of families in A, the places that decide it form an ultrafilter, and a decisive
+  set of places reads off one value in A.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $X=B$ as a set, and let $F$ be the free algebra of the class $\{A\}$ on $X$. By [[alg.universal.free]] there is a surjective homomorphism $F\to B$, and $F$ is isomorphic to a subalgebra $C$ of a product $A^I$. Let $\theta$ be the kernel of the homomorphism $C\to B$. The identities for $m$ hold in $C$. So the congruences on $C$ form a distributive lattice by [[alg.corners.distributive-congruences]]. If $\theta=\varphi\cap\psi$ for congruences $\varphi$ and $\psi$, then $\theta=\varphi$ or $\theta=\psi$. For otherwise both would contain the congruence that belongs to the least one on $B$ other than equality [[alg.structures.irreducible-pieces]], and so would $\theta$.
+
+  *Step 2.* For $J\subseteq I$ let $\eta_J$ be the congruence on $C$ that relates two families if they agree at all places in $J$. Let $\mathcal D$ be the set of the $J$ with $\eta_J\subseteq\theta$. It contains $I$, since $\eta_I$ is equality. It does not contain $\varnothing$, since $\eta_\varnothing=C\times C$ and $B$ has more than one element. With $J$ it contains all larger sets. If $J\cup K\in\mathcal D$, then $\eta_J\cap\eta_K=\eta_{J\cup K}\subseteq\theta$, so $\theta=\theta\vee(\eta_J\cap\eta_K)=(\theta\vee\eta_J)\cap(\theta\vee\eta_K)$ by the distributive law. By Step 1 one of the two is $\theta$, so $J\in\mathcal D$ or $K\in\mathcal D$. By Zorn's lemma there is a filter $U$ on $I$ with $U\subseteq\mathcal D$ that is contained in no larger one with this property. For each $J\subseteq I$ either $J$ or $I\setminus J$ belongs to $U$. For if not, there would be $V,W\in U$ with $V\cap J\notin\mathcal D$ and $W\setminus J\notin\mathcal D$. For $V'=V\cap W\in U$ neither $V'\cap J$ nor $V'\setminus J$ would belong to $\mathcal D$, although their union $V'$ does.
+
+  *Step 3.* Let $c\in C$. The sets $\{i\in I:c_i=a\}$ with $a\in A$ are finitely many, they are disjoint, and their union is $I$. So exactly one of them belongs to $U$. Let $h(c)$ be its $a$. Then $h:C\to A$ is a homomorphism, since the finitely many sets of places on which the entries have their values $h$ have an intersection in $U$. If $h(c)=h(c')$, then $c$ and $c'$ agree on a set $J\in U\subseteq\mathcal D$, so $(c,c')\in\eta_J\subseteq\theta$. So $C\to B$ factors through the subalgebra $S=h(C)$ of $A$. This is (a).
+
+  *Step 4.* Part (b) holds. The identities for $m$ hold in $B$ as well. By (a) $B$ has at most as many elements as $A$, and also the other way round. So the subalgebra $S$ in (a) has all elements of $A$, and the surjective homomorphism $A\to B$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.small-pieces
+requires:
+- atom: alg.universal.free
+  capability: apply
+  reason: The free algebra lies in a product of copies of A.
+- atom: alg.corners.distributive-congruences
+  capability: apply
+  reason: Congruences are distributive.
+- atom: alg.structures.irreducible-pieces
+  capability: apply
+  reason: The least congruence other than equality.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X=B$ as a set, and let $F$ be the free algebra of the class $\{A\}$ on $X$.
+  title: Families of elements of A
+- id: s2
+  output: For $J\subseteq I$ let $\eta_J$ be the congruence on $C$ that relates two families if they agree at all
+    places in $J$.
+  title: Sets of places that decide
+  after:
+  - s1
+- id: s3
+  output: Let $c\in C$.
+  title: One value for each family
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Two algebras
+  after:
+  - s3

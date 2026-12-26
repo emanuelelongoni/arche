@@ -1,0 +1,29 @@
+id: alg.corners.small-pieces
+kind: statement
+cluster: alg-corners
+status: draft
+title: With a majority the laws know the small pieces
+gist: If a finite algebra has a majority term, then every irreducible algebra with all its laws is an image of one
+  of its subalgebras.
+body: |-
+  Let $A$ be a finite algebra with a term $m$ for which $m(x,x,y)\approx m(x,y,x)\approx m(y,x,x)\approx x$ hold in $A$.
+
+  (a) (Jónsson) Let $B$ be a subdirectly irreducible algebra of the same signature in which all identities of $A$ hold. Then there are a subalgebra $S$ of $A$ and a surjective homomorphism $S\to B$. In particular $B$ has at most as many elements as $A$.
+
+  (b) If $A$ and $B$ are both finite and subdirectly irreducible and satisfy the same identities, then they are isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.pairs
+  capability: read
+  reason: Majority terms.
+- atom: alg.structures.subdirect
+  capability: read
+  reason: Subdirectly irreducible algebras.
+relations:
+- relation: generalises
+  target: alg.structures.distributive
+  reason: For the lattice with two elements only this lattice itself is left. That all distributive lattices satisfy
+    exactly its laws is a further statement.

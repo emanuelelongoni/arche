@@ -1,0 +1,46 @@
+id: x.alg.corners.meetings.solution
+kind: solution
+cluster: alg-corners
+status: draft
+title: A quarter past eleven, a sum that is zero, a triangle
+gist: The middle time suits everybody, the triples with sum zero contain every pair, and the sides of a triangle
+  meet in pairs only.
+body: |-
+  *The answer*
+
+  (a) At $11{:}15$.
+
+  *The argument*
+
+  *Step 1.* Each person is free at two of the three times, and so also at the middle one of the three. This is $11{:}15$.
+
+  *Step 2.* Let the variety contain a group with an element $g\ne e$. Then it also contains the subgroup $A$ that $g$ generates, and $A$ is commutative. Write it additively. Let $R=\{(a,b,c)\in A^3:a+b+c=0\}$. This is a subgroup. The triple $(g,0,0)$ agrees with members of $R$ at each two places, with $(g,0,-g)$ at $1$ and $2$, with $(g,-g,0)$ at $1$ and $3$, and with $(0,0,0)$ at $2$ and $3$. But $(g,0,0)\notin R$. By [[alg.corners.pairs]] there is no majority term.
+
+  *Step 3.* The three sides of a triangle are convex, and each two of them have a corner in common. No point lies on all three sides. If there were such a map $m$, the sides would satisfy the hypothesis of [[alg.corners.common-point]], and they would have a common point. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.corners.meetings
+requires:
+- atom: alg.corners.common-point
+  capability: apply
+  reason: The middle one.
+- atom: alg.corners.pairs
+  capability: apply
+  reason: Condition (b).
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each person is free at two of the three times, and so also at the middle one of the three.
+  title: The middle time
+- id: s2
+  output: Let the variety contain a group with an element $g\ne e$.
+  title: Groups
+- id: s3
+  output: The three sides of a triangle are convex, and each two of them have a corner in common.
+  title: A triangle

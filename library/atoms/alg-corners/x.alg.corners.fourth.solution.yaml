@@ -1,0 +1,46 @@
+id: x.alg.corners.fourth.solution
+kind: solution
+cluster: alg-corners
+status: draft
+title: Five, less or equal, equality
+gist: The missing corner belongs to 5, the common quotient has two elements, and an order that is a subalgebra would
+  have to be symmetric.
+body: |-
+  *The answer*
+
+  (a) The corner $(1,5)$, for example for $n=5$. The set $R$ consists of the pairs whose entries are both even or both odd.
+
+  *The argument*
+
+  *Step 1.* The pairs are $(1,1)$, $(3,1)$ and $(3,5)$, so the fourth corner is $(1,5)$. The term $x-y+z$ gives $1-7+11=5$. For the common quotient take $f:\mathbb Z/4\to\mathbb Z/2$ and $g:\mathbb Z/6\to\mathbb Z/2$. Every pair in $R$ satisfies $f(a)=g(b)$. There are $12$ pairs with $f(a)=g(b)$. The pairs of $0,1,\dots,11$ are different, since $12$ is the least common multiple of $4$ and $6$. So $R$ contains $12$ pairs, and these are all.
+
+  *Step 2.* On the lattice $\{0,1\}$ let $R=\{(0,0),(0,1),(1,1)\}$, that is, $a\le b$. If $a\le b$ and $c\le d$, then $a\wedge c\le b\wedge d$ and $a\vee c\le b\vee d$. So $R$ is a subalgebra that contains all pairs $(a,a)$. It is not symmetric, so it is no congruence. By [[alg.corners.rectangles]] there is no such term.
+
+  *Step 3.* The relation $\le$ is then a subalgebra of $G\times G$ that contains all pairs $(a,a)$. Groups have the term $xy^{-1}z$. By [[alg.corners.rectangles]] $\le$ is a congruence, and so it is symmetric. If $a\le b$, then $b\le a$, and $a=b$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.corners.fourth
+requires:
+- atom: alg.corners.rectangles
+  capability: apply
+  reason: Condition (c).
+- atom: alg.corners.fibre-product
+  capability: apply
+  reason: The form of R.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The pairs are $(1,1)$, $(3,1)$ and $(3,5)$, so the fourth corner is $(1,5)$.
+  title: Remainders
+- id: s2
+  output: On the lattice $\{0,1\}$ let $R=\{(0,0),(0,1),(1,1)\}$, that is, $a\le b$.
+  title: Lattices
+- id: s3
+  output: The relation $\le$ is then a subalgebra of $G\times G$ that contains all pairs $(a,a)$.
+  title: Ordered groups

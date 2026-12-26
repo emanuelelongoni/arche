@@ -1,0 +1,35 @@
+id: alg.corners.pairs.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: Three candidates, each with one fault
+gist: Three members that are right except at one place each are repaired by a vote, and in the other direction the
+  free algebra on two letters must contain the result of the vote.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) implies (b), by induction on $n$. For $n=2$ the hypothesis says that $a\in R$. Let $n\ge3$, and let $k$ be $1$, $2$ or $3$. Leave out the place $k$. The shortened members of $R$ form a subalgebra of a product of $n-1$ algebras, and the hypothesis holds for it and the shortened $a$. By induction $R$ has a member $r^k$ that agrees with $a$ at all places except perhaps $k$. Now consider $m(r^1,r^2,r^3)\in R$. At each place at least two of the three entries are those of $a$. So the vote gives $a$.
+
+  *Step 2.* (b) implies (a). Let $F$ be the free algebra of $\mathcal V$ on the letters $x$ and $y$. Let $R$ be the subalgebra of $F\times F\times F$ that $(x,x,y)$, $(x,y,x)$ and $(y,x,x)$ generate. For any two places one of the three generators has $x$ at both. By (b) $(x,x,x)\in R$. By [[alg.laws.values]] there is a term $m$ that gives $(x,x,x)$ from the three generators. At the three places this says $m(x,x,y)=x$, $m(x,y,x)=x$ and $m(y,x,x)=x$ in $F$. By [[alg.universal.free]] these are identities of $\mathcal V$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.pairs
+requires:
+- atom: alg.universal.free
+  capability: apply
+  reason: The free algebra belongs to the variety, and an equation between its letters is an identity.
+- atom: alg.laws.values
+  capability: apply
+  reason: A generated subalgebra consists of the values of terms.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b), by induction on $n$.
+  title: The vote
+- id: s2
+  output: (b) implies (a).
+  title: The free algebra answers

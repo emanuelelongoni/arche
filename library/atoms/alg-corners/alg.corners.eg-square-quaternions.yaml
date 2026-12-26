@@ -1,0 +1,30 @@
+id: alg.corners.eg-square-quaternions
+kind: example
+cluster: alg-corners
+status: draft
+title: The square and the quaternions
+gist: The dihedral group and the quaternion group with eight elements satisfy the same laws, although they are not
+  isomorphic and neither can be taken apart.
+body: |-
+  Let $D$ be the group of the eight symmetries of a square, and $Q=\{\pm1,\pm i,\pm j,\pm k\}$ the quaternion group. In $D$ five elements have order $2$, and in $Q$ only one.
+
+  *From $Q$ to $D$.* Let $T=\{1,t,t^2,t^3\}$ be a cyclic group of order $4$. In $Q\times T$ the element $(-1,t^2)$ has order $2$ and commutes with everything. Divide by the subgroup that it generates. In the quotient $P$ we have $t^2=-1$, and $t$ commutes with all elements. So $(it)^2=i^2t^2=1$, and $(it)j(it)^{-1}=iji^{-1}=-j=j^{-1}$. The element $j$ has order $4$, and $it$ is not a power of $j$. So $it$ and $j$ generate a group that is isomorphic to $D$. All laws of $Q$ hold in its subgroup $\{\pm1,\pm i\}\cong T$, so they hold in $Q\times T$, in $P$ and in $D$.
+
+  *From $D$ to $Q$.* Let $\rho\in D$ be a quarter turn and $\sigma$ a reflection. In $D\times T$ divide by the subgroup that $(\rho^2,t^2)$ generates. In the quotient $(\sigma t)^2=t^2=\rho^2$ and $(\sigma t)\rho(\sigma t)^{-1}=\rho^{-1}$. So $\sigma t$ and $\rho$ generate a group that is isomorphic to $Q$. As $T$ is isomorphic to the subgroup that $\rho$ generates, all laws of $D$ hold in $Q$.
+
+  *Neither can be taken apart.* In both groups the centre has two elements. A normal subgroup with more than one element contains an element of the centre other than the neutral one, as in every group whose order is a power of a prime number. So the centre is the least normal subgroup with more than one element.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Laws pass to subgroups, quotients and products.
+- atom: alg.structures.irreducible-pieces
+  capability: apply
+  reason: Irreducible means that there is a least congruence other than equality.
+relations:
+- relation: contrasts-with
+  target: alg.corners.small-pieces
+  reason: There a majority term excludes this.

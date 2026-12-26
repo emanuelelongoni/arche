@@ -1,0 +1,36 @@
+id: alg.corners.fibre-product.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: Forget one side, then the other
+gist: The kernels of the two projections permute, and their join is the relation that both sides have in common.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\alpha$ be the kernel of the projection $R\to A$ and $\beta$ the kernel of $R\to B$. By [[alg.universal.malcev]] $\delta=\alpha\circ\beta=\beta\circ\alpha$ is a congruence on $R$ that contains both. Let $C=R/\delta$. The projection $R\to A$ is surjective, so $A\cong R/\alpha$, and by [[alg.structures.third]] $R\to C$ gives a surjective homomorphism $f:A\to C$ that sends $a$ to the class of any pair $(a,b)\in R$. In the same way there is $g:B\to C$. So $f(a)=g(b)$ for $(a,b)\in R$.
+
+  *Step 2.* Let $f(a)=g(b)$. Choose pairs $(a,b')$ and $(a',b)$ in $R$. Their classes in $C$ are $f(a)$ and $g(b)$, so they are related by $\delta$. So there is $s\in R$ with $(a,b')\mathrel\alpha s\mathrel\beta(a',b)$. The first entry of $s$ is $a$ and the second one is $b$. So $(a,b)=s\in R$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.fibre-product
+requires:
+- atom: alg.universal.malcev
+  capability: apply
+  reason: If two congruences permute, their composition is a congruence.
+- atom: alg.structures.third
+  capability: apply
+  reason: A larger congruence passes to the quotient.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\alpha$ be the kernel of the projection $R\to A$ and $\beta$ the kernel of $R\to B$.
+  title: The common quotient
+- id: s2
+  output: Let $f(a)=g(b)$.
+  title: Pairs with the same value
+  after:
+  - s1

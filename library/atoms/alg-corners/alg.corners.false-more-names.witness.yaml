@@ -1,0 +1,24 @@
+id: alg.corners.false-more-names.witness
+kind: witness
+cluster: alg-corners
+status: draft
+title: Two lamps are not one
+gist: In the product of the fields with two and three elements all these identities hold, and there are zero divisors.
+body: |-
+  Let $A=\mathbb F_2\times\mathbb F_3$, where the inverse is taken in each component. All identities that hold in every field hold in both factors, so they hold in $A$. Among them is $x\,x^{-1}\,x\approx x$, which also holds for $x=0$. But $A$ has six elements, and $(1,0)\cdot(0,1)=(0,0)$. So $A$ is not a field.
+
+  *What is true*
+
+  A name helps where the axioms say that something exists. The axiom that every $x\ne0$ has an inverse says more. It says that $x=0$ or $xy=1$ for some $y$, and in a product one component may choose the first and the other one the second.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: alg.corners.false-more-names
+requires:
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Identities pass to products.
+parts:
+- id: what-is-true
+  title: What is true

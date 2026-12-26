@@ -1,0 +1,29 @@
+id: alg.corners.eg-square-roots
+kind: example
+cluster: alg-corners
+status: draft
+title: Groups with square roots
+gist: The groups in which each element has exactly one square root are no variety with the symbols of groups, and
+  they are one if the square root gets a name.
+body: |-
+  Consider the groups in which every element has exactly one square root. The additive group $\mathbb Q$ is one of them, since each number has exactly one half.
+
+  *With the symbols of groups* they are no variety. The subgroup $\mathbb Z$ of $\mathbb Q$ is not one of them, because $1$ has no half in it. The quotient $\mathbb Q/\mathbb Z$ is none either, because the classes of $0$ and of $\frac12$ have the same double.
+
+  *With one more symbol $r$* they are one. Add to the laws of groups the identities
+  $$r(x)\,r(x)\approx x,\qquad r(x\,x)\approx x.$$
+  The first says that $r(x)$ is a square root of $x$. The second gives that it is the only one: if $yy=zz$, then $y=r(yy)=r(zz)=z$. Conversely both hold if $r(x)$ is defined as the only square root of $x$.
+
+  *What has changed.* Now $\mathbb Z$ is no subalgebra of $\mathbb Q$, since it is not closed under $r$. And the relation of having an integer difference is no longer a congruence on $\mathbb Q$, since $0$ and $1$ are related and their halves are not.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Varieties of algebras of a signature.
+relations:
+- relation: illuminates
+  target: alg.universal.birkhoff
+  reason: The answer depends on the signature.

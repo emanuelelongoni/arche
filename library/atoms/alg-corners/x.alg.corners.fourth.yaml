@@ -1,0 +1,32 @@
+id: x.alg.corners.fourth
+kind: problem
+cluster: alg-corners
+status: draft
+title: Find the fourth corner
+gist: Compute a fourth corner among pairs of remainders, describe a subalgebra by a common quotient, and use one
+  relation to show that lattices and orders behave differently.
+body: |-
+  (a) Let $R$ be the set of the pairs ($n$ modulo $4$, $n$ modulo $6$) for all integers $n$. It contains the pairs of $1$, $7$ and $11$. Which corner is missing, and which $n$ gives it? Describe $R$ by a common quotient of $\mathbb Z/4$ and $\mathbb Z/6$.
+
+  (b) Show with a single relation on $\{0,1\}$ that lattices have no term $p$ with $p(x,y,y)\approx x$ and $p(x,x,y)\approx y$.
+
+  (c) Let $G$ be a group with an order $\le$ such that $a\le b$ and $c\le d$ imply $ac\le bd$. Suppose that $a\le b$ also implies $a^{-1}\le b^{-1}$. Show that $a\le b$ only holds for $a=b$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.rectangles
+  capability: apply
+  reason: Relations that contain all pairs (a,a).
+- atom: alg.corners.fibre-product
+  capability: apply
+  reason: A common quotient.
+exercises:
+- atom: alg.corners.rectangles
+  capability: apply
+- atom: alg.corners.fibre-product
+  capability: apply
+cue: hinted
+difficulty:
+- idea

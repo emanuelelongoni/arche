@@ -1,0 +1,48 @@
+id: x.alg.corners.lists.solution
+kind: solution
+cluster: alg-corners
+status: draft
+title: Commutators, six, and two lamps
+gist: The commutators of growing length form a list, a product with six elements leads out of the second class,
+  and only the second language has a monoid without a group.
+body: |-
+  *The answer*
+
+  (a) The laws of groups, repeated again and again, and $c_1\approx e$, $c_2\approx e$, $c_3\approx e$, and so on. (c) Two monoids with two elements. It holds in the one of $L'$ and not in the one of $L$.
+
+  *The argument*
+
+  *Step 1.* If $c_n\approx e$ holds, then $c_{n+1}=[e,x_{n+1}]=e$ holds as well. So a group in which one of them holds satisfies all later ones. A finite group is therefore nilpotent exactly if all but finitely many hold.
+
+  *Step 2.* The groups $\mathbb Z/2$ and $\mathbb Z/3$ belong to the class, and $\mathbb Z/2\times\mathbb Z/3$ has six elements and does not. By [[alg.corners.finite-members]] there is no list.
+
+  *Step 3.* For $L$ two words are related in the sense of [[logic.finite.syntactic]] exactly if their lengths are both even or both odd. The monoid is $\mathbb Z/2$ with the addition. There $(n+1)\cdot1\ne n\cdot1$ for all $n$. For $L'$ two words are related exactly if $a$ occurs in both or in neither. The two classes multiply like $0$ and $1$, where the class with $a$ is $0$. There $x^2=x$ for both elements, and so $x^{n+1}=x^n$ for all $n\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.corners.lists
+requires:
+- atom: alg.corners.finite-members
+  capability: apply
+  reason: Closure under products.
+- atom: logic.finite.syntactic
+  capability: apply
+  reason: The smallest monoid of a language.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c_n\approx e$ holds, then $c_{n+1}=[e,x_{n+1}]=e$ holds as well.
+  title: Commutators
+- id: s2
+  output: The groups $\mathbb Z/2$ and $\mathbb Z/3$ belong to the class, and $\mathbb Z/2\times\mathbb Z/3$ has
+    six elements and does not.
+  title: No list
+- id: s3
+  output: For $L$ two words are related in the sense of [[logic.finite.syntactic]] exactly if their lengths are
+    both even or both odd.
+  title: Two languages

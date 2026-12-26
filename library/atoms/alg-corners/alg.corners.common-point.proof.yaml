@@ -1,0 +1,27 @@
+id: alg.corners.common-point.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: Three points, each missing at most one set
+gist: For three points that lie in all sets but one each, the rule gives a point in all sets.
+body: |-
+  *The argument*
+
+  *Step 1.* We use induction on $n$. For $n=2$ there is nothing to show. Let $n\ge3$. For $k=1,2,3$ the sets other than $C_k$ are $n-1$ sets, and each two of them have a common point. So by induction there is a point $p_k$ in all $C_i$ with $i\ne k$. Each $C_i$ contains at least two of $p_1,p_2,p_3$. So $m(p_1,p_2,p_3)$ belongs to every $C_i$.
+
+  *Step 2.* If two of three numbers lie in an interval, the middle one is one of these two or lies between them. So it belongs to the interval. Now let $C$ be a class of a congruence, and let two of $a,b,c$ belong to $C$, for example $a$ and $b$. Then $m(a,b,c)$ is related to $m(a,a,c)=a$. So it belongs to $C$. The other cases are alike. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.common-point
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We use induction on $n$.
+  title: Induction
+- id: s2
+  output: If two of three numbers lie in an interval, the middle one is one of these two or lies between them.
+  title: Intervals and classes

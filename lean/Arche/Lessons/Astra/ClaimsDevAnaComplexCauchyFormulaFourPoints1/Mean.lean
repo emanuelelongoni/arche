@@ -22,7 +22,7 @@ lemma monomial {n : ℕ} (hn : 0 < n) (k : ℕ) :
   · simp [Nat.mod_eq_zero_of_dvd h,card_Ω hn]
   · have h₀ : 0 < k % n := Nat.pos_of_ne_zero (mt Nat.dvd_of_mod_eq_zero h)
     have h₁ := Nat.mod_lt k hn
-    simpa using sum_zpow hn (m := (k % n : ℕ)) (by omega) (by omega)
+    simpa using sum_zpow hn (m := (k % n : ℕ)) (by rw [abs_of_nonneg (Int.natCast_nonneg _)]; exact_mod_cast h₀) (by rw [abs_of_nonneg (Int.natCast_nonneg _)]; exact_mod_cast h₁)
 
 lemma extract {n : ℕ} (hn : 0 < n) {f : ℂ → ℂ} {a : ℕ → ℂ}
     (h : ∀ w ∈ Ω n, HasSum (fun k => a k * w^k) (f w)) :
@@ -36,10 +36,9 @@ lemma extract {n : ℕ} (hn : 0 < n) {f : ℂ → ℂ} {a : ℕ → ℂ}
   have sub : HasSum (fun j => a (j*n)) (avg n f) := by
     have e := (inj.hasSum_iff (f := fun k => if n ∣ k then a k else 0) (by
       intro k hk
-      exact if_neg fun ⟨j,hj⟩ => hk ⟨j,(Nat.mul_comm _ _).trans hj.symm⟩)).mpr step
+      exact ite_eq_right fun ⟨j,hj⟩ => hk ⟨j,(Nat.mul_comm _ _).trans hj.symm⟩)).mpr step
     simpa [Function.comp_def] using e
   simpa using (hasSum_nat_add_iff' 1).mpr sub
 
-end
 
 end Arche.Lessons.Astra.ClaimsDevAnaComplexCauchyFormulaFourPoints1.Mean

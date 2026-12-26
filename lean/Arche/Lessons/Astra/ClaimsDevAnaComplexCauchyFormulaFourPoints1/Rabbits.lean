@@ -76,19 +76,20 @@ lemma series {z : ℂ} (hz : ‖z‖ < ρ) :
   let R : ℝ≥0 := ⟨r, hp.le⟩
   have hd : DifferentiableOn ℂ f (closedBall 0 (R : ℝ)) := by
     intro w hw
-    have h : ‖w‖ < ρ := lt_of_le_of_lt (by simpa [R] using hw : ‖w‖ ≤ r) hρ
+    have h : ‖w‖ < ρ := lt_of_le_of_lt (by simpa using hw : ‖w‖ ≤ (R : ℝ)) hρ
     have ne : 1 - w - w^2 ≠ 0 := by
       intro e
       have eq : w + w^2 = 1 := by linear_combination -e
       have b := norm_add_le w (w^2)
       rw [eq, norm_one, norm_pow] at b
       nlinarith [root.2, norm_nonneg w]
-    exact (differentiableAt_const (1 : ℂ)).div (by fun_prop) ne |>.differentiableWithinAt
+    have dp : DifferentiableAt ℂ (fun u : ℂ => 1 - u - u^2) w := by fun_prop
+    exact ((differentiableAt_const (1 : ℂ)).div dp ne).differentiableWithinAt
   have h := hd.hasFPowerSeriesOnBall (show 0 < R from hp)
   rw [h.hasFPowerSeriesAt.eq_formalMultilinearSeries (localSeries h0 h1 step)] at h
   have mem : z ∈ eball (0 : ℂ) R := mem_eball_zero_iff.mpr
     (ENNReal.coe_lt_coe.mpr (show ‖z‖₊ < R from hr))
-  simpa [FormalMultilinearSeries.ofScalars_apply_eq] using h.hasSum_sub mem
+  simpa [FormalMultilinearSeries.ofScalars_apply_eq, mul_comm] using h.hasSum_sub mem
 
 include h0 h1 step in
 lemma upper {q : ℝ} (hq : 1/ρ < q) : ∃ C : ℝ, ∀ k : ℕ, F k ≤ C * q^k := by

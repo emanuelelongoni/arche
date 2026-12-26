@@ -70,6 +70,7 @@ theorem isItIrreducible (c : Classes R) (hc : orderOf c = 4) (x : R)
     · intro e; have := congrArg Multiset.card e; simp at this
     · simpa using u
 
+omit [IsDedekindDomain R] in
 private theorem single (s : Multiset R) (hs : ∀ x ∈ s, Irreducible x)
     (hi : Irreducible s.prod) : s.card = 1 := by
   induction s using Multiset.induction_on with
@@ -103,6 +104,7 @@ private theorem avoids {P Q : Ideal R} (p : Prime P) (q : Prime Q)
   have hi := (span_singleton_eq_span_singleton.mp (eb.trans ht.symm)).irreducible hb
   rw [Multiset.card_cons, single t (Multiset.forall_mem_cons.mp hs).2 hi]
 
+omit [IsDedekindDomain R] in
 private theorem pairs {P Q : Ideal R} (s : Multiset R)
     (hs : ∀ x ∈ s, span {x} = P*Q) : span {s.prod} = (P*Q)^s.card := by
   induction s using Multiset.induction_on with
@@ -117,5 +119,54 @@ private theorem realize {d x : R} {s : Multiset R} (hx : Irreducible x)
     ∃ t : Multiset R, t.prod = d ∧ (∀ y ∈ t, Irreducible y) ∧ t.card = s.card + 1 := by
   obtain ⟨u,hu⟩ := span_singleton_eq_span_singleton.mp e
   refine ⟨(x*u) ::ₘ s, ?_, Multiset.forall_mem_cons.mpr
-    ⟨(associated_mul_unit_right x u u.isUnit).irreducible hx, hs⟩, rfl⟩
+    ⟨(associated_mul_unit_right x u u.isUnit).irreducible hx, hs⟩, by simp⟩
   rw [Multiset.prod_cons, ← hu]; ring
+
+/-- Exactly the two lengths, with no intermediate possibility. -/
+theorem lengthsFromOrder (P Q : Ideal R) (p : Prime P) (q : Prime Q)
+    (hp : orderOf (cls P) = 6) (hq : cls Q = (cls P)⁻¹)
+    (d : R) (hd : span {d} = P^6*Q^6) (k : ℕ) :
+    (∃ s : Multiset R, s.prod = d ∧ (∀ x ∈ s, Irreducible x) ∧ s.card = k) ↔
+      k = 2 ∨ k = 6 := by
+  have hn : cls P ≠ 1 := by intro e; rw [e, orderOf_one] at hp; omega
+  have rel : IsRelPrime P Q := by
+    apply p.irreducible.isRelPrime_iff_not_dvd.mpr
+    intro e
+    have ep := associated_iff_eq.mp (p.irreducible.associated_of_dvd q.irreducible e)
+    have h2 : cls P ^ 2 = 1 := by
+      rw [sq]
+      nth_rw 2 [show cls P = (cls P)⁻¹ from (congrArg cls ep).trans hq]
+      exact mul_inv_cancel _
+    exact pow_ne_one_of_lt_orderOf (by decide : 2 ≠ 0) (by omega : 2 < orderOf (cls P)) h2
+  obtain ⟨a,ha,ea⟩ := power p hp (by decide)
+  obtain ⟨b,hb,eb⟩ := power q (m := 6) (by rw [hq, orderOf_inv, hp]) (by decide)
+  obtain ⟨g,hg,eg⟩ := pair p q (by rw [hq, mul_inv_cancel]) hn
+  constructor
+  · rintro ⟨s,rfl,hs,rfl⟩
+    by_cases h : s.card = 2
+    · exact Or.inl h
+    right
+    have all (x : R) (hx : x ∈ s) : span {x} = P*Q := by
+      have u : Q ∣ span {x} := by
+        by_contra hu
+        exact h (avoids p q a b ha hb ea eb s hs hd x hx hu)
+      have v : P ∣ span {x} := by
+        by_contra hv
+        exact h (avoids q p b a hb ha eb ea s hs (hd.trans (mul_comm _ _)) x hx hv)
+      have hgd : g ∣ x := by
+        rw [← span_singleton_dvd_span_singleton_iff_dvd, eg]
+        exact rel.mul_dvd v u
+      exact (span_singleton_eq_span_singleton.mpr
+        (hg.associated_of_dvd (hs x hx) hgd).symm).trans eg
+    have nu : ¬ IsUnit (P*Q) := fun hu => p.not_isUnit (isUnit_of_dvd_unit (dvd_mul_right _ _) hu)
+    apply pow_injective_of_not_isUnit nu (mul_ne_zero p.ne_zero q.ne_zero)
+    change (P*Q)^s.card = (P*Q)^6
+    rw [← pairs s all, hd, mul_pow]
+  · rintro (rfl | rfl)
+    · simpa using realize (d := d) (s := {b}) ha (by simp [hb]) (by
+        rw [Multiset.prod_singleton, ← span_singleton_mul_span_singleton, ea, eb, hd])
+    · simpa using realize (d := d) (s := Multiset.replicate 5 g) hg
+        (fun y hy => Multiset.eq_of_mem_replicate hy ▸ hg) (by
+          rw [Multiset.prod_replicate, ← pow_succ', ← span_singleton_pow, eg, mul_pow, hd])
+
+end Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads2.Orders

@@ -1,0 +1,63 @@
+id: x.geo.walls.two-polygons.solution
+kind: solution
+cluster: geo-walls
+status: draft
+title: Every diagonal costs a corner
+gist: Two facets from the same polygon meet only if the sides are neighbours, and facets from different polygons
+  always meet.
+body: |-
+  *The answer*
+
+  (b) Only for $a=b=3$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A$ be given by $a$ inequalities, one for each side, and $B$ by $b$ inequalities. All these inequalities together describe $P$, which is bounded and has inner points. So $P$ is a polytope of dimension $4$. None of the inequalities is superfluous. For if $x$ violates only one of those for $A$, then $(x,y)$ with $y\in B$ violates only this one, and in the same way for $B$. So by [[geo.walls.facets]] $P$ has $a+b$ facets. A point $(x,y)$ is extreme in $P$ exactly if $x$ is extreme in $A$ and $y$ in $B$. So there are $ab$ vertices. At each of them two inequalities for $A$ and two for $B$ are equalities. So each vertex lies in exactly four facets, and $P$ is simple by [[geo.walls.simple]].
+
+  *Step 2.* Part (b) holds. The facets are the sets of the $(x,y)$ with $x$ on a side of $A$, and those with $y$ on a side of $B$. A facet of the first kind and one of the second kind always have a common point. Two of the first kind have one exactly if the two sides have a common corner. There are $\binom a2$ pairs of sides, and $a$ of them are pairs of neighbours. So $\frac{a(a-3)}2$ pairs do not meet, as many as there are diagonals. In the same way for $B$. By [[geo.walls.pairs]] the number of vertices is smaller than $\frac{n(n-3)}2$ with $n=a+b$ by
+  $$\frac{a(a-3)}2+\frac{b(b-3)}2 .$$
+  By [[geo.walls.upper-bound]] $\frac{n(n-3)}2$ is the largest number that a polytope of dimension $4$ with $n$ facets can have, and by [[geo.walls.upper-bound-reached]] it occurs. So $P$ reaches it exactly if $a=b=3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.walls.two-polygons
+requires:
+- atom: geo.walls.facets
+  capability: apply
+  reason: The walls that are needed belong to the facets.
+- atom: geo.walls.simple
+  capability: apply
+  reason: Four facets at each corner make the solid simple.
+- atom: geo.walls.pairs
+  capability: apply
+  reason: It counts the corners by pairs of facets.
+- atom: geo.walls.upper-bound
+  capability: apply
+  reason: It gives the largest number of vertices.
+relations:
+- relation: uses
+  target: geo.walls.upper-bound-reached
+  reason: The bound is reached for every number of facets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The solid
+- id: s2
+  output: Part (b) holds.
+  title: The pairs that do not meet
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/TwoPolygons.lean
+  declaration: Arche.Lessons.Next.N10Walls.TwoPolygons.two_polygons
+  scope: Both parts for all polygons with a and b sides, by the steps of the prose; R^4 is written as the product
+    of two planes. (a) A simple polytope of dimension 4 with a + b facets and ab vertices. (b) The difference a(a-3)/2
+    + b(b-3)/2 from the count of the pairs that do not meet, n(n-3)/2 as the largest number of vertices of a polytope
+    of dimension 4 in R^4 with n = a + b facets, and equality exactly for a = b = 3. The remark that a(a-3)/2 is
+    the number of diagonals is not formalised.

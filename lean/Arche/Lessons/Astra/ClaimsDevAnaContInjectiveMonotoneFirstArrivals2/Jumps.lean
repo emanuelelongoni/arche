@@ -55,7 +55,7 @@ theorem about_the_jumps :
   · intro finite
     obtain ⟨z, hz, least⟩ := Set.Finite.exists_minimalFor id _ finite ⟨x, hx, jx⟩
     obtain ⟨y, hy, jy⟩ := near z hz.1.1
-    exact hy.2.not_ge (least (b := y) ⟨⟨hy.1, hy.2.trans hz.1.2⟩, jy⟩ hy.2.le)
+    exact hy.2.not_ge (least (j := y) ⟨⟨hy.1, hy.2.trans hz.1.2⟩, jy⟩ hy.2.le)
   · intro f hf a b hab
     obtain ⟨y, hy, cont⟩ := (hf.countable_not_continuousAt.dense_compl ℝ).inter_open_nonempty
       (Ioo a b) isOpen_Ioo (nonempty_Ioo.mpr hab)

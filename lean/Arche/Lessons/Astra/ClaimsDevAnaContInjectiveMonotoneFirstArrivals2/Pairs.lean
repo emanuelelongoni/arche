@@ -51,7 +51,7 @@ theorem line_of_the_moving_pair :
     Function.Injective angle ∧ (∀ x, angle x ∈ Ico 0 360) ∧
     ¬ (∃ t, gap angle t = 0) ∧ ¬ Continuous angle := by
   have hp : Continuous p :=
-    (AddCircle.continuous_mk' (360 : ℝ)).comp (continuous_const.mul continuous_subtype_val)
+    (AddCircle.continuous_mk' (360 : ℝ)).comp (continuous_const.mul continuous_subtypeVal)
   have hq : Continuous q := hp.add continuous_const
   have apart (t : I) : p t ≠ q t := by
     intro he
@@ -59,12 +59,13 @@ theorem line_of_the_moving_pair :
     have bad := congrArg angle hz
     change angle ((180 : ℝ) : Wheel) = angle ((0 : ℝ) : Wheel) at bad
     unfold angle at bad
-    rw [AddCircle.equivIco_coe_eq _ _ (by norm_num),
-        AddCircle.equivIco_coe_eq _ _ (by norm_num)] at bad
+    rw [AddCircle.equivIco_coe_eq (show (180 : ℝ) ∈ Ico 0 (0+360) by norm_num),
+        AddCircle.equivIco_coe_eq (show (0 : ℝ) ∈ Ico 0 (0+360) by norm_num)] at bad
     norm_num at bad
   have h0 : q 0 = p 1 := by simp [q, p]
   have h1 : q 1 = p 0 := by
-    simp only [q, p, unitInterval.coe_one, unitInterval.coe_zero, mul_one, mul_zero]
+    change ((180 * 1 : ℝ) : Wheel) + ((180 : ℝ) : Wheel) = ((180 * 0 : ℝ) : Wheel)
+    rw [mul_one, mul_zero]
     rw [← AddCircle.coe_add, show (180 : ℝ) + 180 = 360 by norm_num, AddCircle.coe_period]
     rfl
   have signs (f : Wheel → ℝ) : gap f 1 = -gap f 0 := by simp [gap, h0, h1]

@@ -58,7 +58,7 @@ theorem what_is_sure_of_the_inverse :
     exact miss (h.out (mem_image_of_mem f (left_mem_Icc.mpr zero_le_one))
       (mem_image_of_mem f (right_mem_Icc.mpr zero_le_one)) bet)
 
-def torn : ℝ → ℝ := fun x => if x < 3/2 then x else x-1
+noncomputable def torn : ℝ → ℝ := fun x => if x < 3/2 then x else x-1
 
 def gap : Set ℝ := Ico 0 1 ∪ Icc 2 3
 
@@ -74,10 +74,10 @@ private lemma torn_cont : ContinuousOn torn gap := by
   rcases hx with hx | hx
   · apply (continuousAt_id (x := x)).congr
     filter_upwards [gt_mem_nhds (show x < 3/2 by linarith [hx.2])] with y hy
-    exact (if_pos hy).symm
-  · apply (continuousAt_id (x := x) |>.sub continuousAt_const (c := (1:ℝ))).congr
+    exact (ite_eq_left hy).symm
+  · apply (show ContinuousAt (fun y : ℝ => y - 1) x by fun_prop).congr
     filter_upwards [lt_mem_nhds (show 3/2 < x by linarith [hx.1])] with y hy
-    exact (if_neg (not_lt.mpr hy.le)).symm
+    exact (ite_eq_right (not_lt.mpr hy.le)).symm
 
 private lemma torn_jump : ¬ Back torn gap := by
   intro h
@@ -89,7 +89,7 @@ private lemma torn_jump : ¬ Back torn gap := by
   have xg : x ∈ gap := Or.inl ⟨le_of_lt (max_lt_iff.mp hx).2,hx'⟩
   have lt : dist (torn x) (torn 2) < d := by
     rw [Real.dist_eq, abs_lt]
-    simp only [torn, if_pos (show x < 3/2 by linarith), if_neg (show ¬(2:ℝ) < 3/2 by norm_num)]
+    simp only [torn, ite_eq_left (show x < 3/2 by linarith), ite_eq_right (show ¬(2:ℝ) < 3/2 by norm_num)]
     constructor <;> linarith [(max_lt_iff.mp hx).1]
   have bad := hδ (mem_image_of_mem torn xg) lt
   rw [torn_inc.injOn.leftInvOn_invFunOn xg, torn_inc.injOn.leftInvOn_invFunOn two,
@@ -104,7 +104,7 @@ theorem where_the_way_back_tears :
     (Good torn gap ∧ ¬ Back torn gap) ∧
     (Good id (Icc 0 1 ∪ Icc 2 3) ∧ Back id (Icc 0 1 ∪ Icc 2 3)) := by
   have cube : StrictMonoOn (fun x : ℝ => x ^ 3) univ :=
-    (Odd.strictMono_pow (by decide : Odd 3)).strictMonoOn
+    (Odd.strictMono_pow (by decide : Odd 3)).strictMonoOn univ
   have frac : StrictMonoOn (fun x : ℝ => x / (1-x)) (Ico 0 1) := by
     intro x hx y hy hxy
     rw [div_lt_div_iff₀ (sub_pos.mpr hx.2) (sub_pos.mpr hy.2)]
@@ -116,6 +116,6 @@ theorem where_the_way_back_tears :
       (fun x hx => (sub_pos.mpr hx.2).ne')
   · apply continuousOn_id.congr
     rintro _ ⟨x,hx,rfl⟩
-    exact injOn_id.leftInvOn_invFunOn hx
+    exact (strictMono_id.strictMonoOn (Icc (0:ℝ) 1 ∪ Icc 2 3)).injOn.leftInvOn_invFunOn hx
 
 end Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Inverse

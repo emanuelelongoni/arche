@@ -1,0 +1,39 @@
+id: comb.disorder.fields.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: The colour of a difference
+gist: Colour each pair of elements by the coset of its difference; a triangle of one colour is a solution up to
+  a common factor.
+body: |-
+  *The argument*
+
+  Let $H$ be the set of all $n$-th powers of nonzero elements. It is a subgroup of the group $F^\times$ of the nonzero elements.
+
+  *Step 1.* The subgroup $H$ has at most $n$ cosets in $F^\times$. The map $x\mapsto x^n$ from $F^\times$ onto $H$ is a homomorphism. Its kernel consists of zeros of the polynomial $X^n-1$, so it has at most $n$ elements. Hence $|F^\times|\le n\,|H|$.
+
+  *Step 2.* There is a solution. Number the elements of $F$ as $a_1,\ldots,a_q$. Give the pair of $a_i$ and $a_j$ with $i<j$ the coset of $H$ that contains $a_j-a_i$ as its colour. These are at most $n$ colours, and $q\ge T_n$. By [[comb.disorder.many-colours]] there are $i<j<k$ such that $a_j-a_i$, $a_k-a_j$ and their sum $a_k-a_i$ lie in the same coset $gH$. So they are $gx^n$, $gy^n$ and $gz^n$ with nonzero $x$, $y$, $z$. Divide $gx^n+gy^n=gz^n$ by $g$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.fields
+requires:
+- atom: comb.disorder.many-colours
+  capability: apply
+  reason: It gives a triangle of one colour.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the number of cosets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subgroup $H$ has at most $n$ cosets in $F^\times$.
+  title: At most n cosets
+- id: s2
+  output: There is a solution.
+  title: A triangle gives a solution
+  after:
+  - s1

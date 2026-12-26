@@ -1,0 +1,33 @@
+id: comb.disorder.shapes.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: The points of the shape are letters
+gist: A word in the points of the shape has a sum, and along a line all places with a star move together.
+body: |-
+  *The argument*
+
+  *Step 1.* There are $a$ and $d$ as claimed. Let $S=\{s_1,\ldots,s_k\}$ with $k$ elements, and take $n$ from [[comb.ramsey.hales-jewett]] for $k$ and the number of colours. Give the word $w_1w_2\cdots w_n$ in $[k]^n$ the colour of the point $s_{w_1}+s_{w_2}+\cdots+s_{w_n}$. There is a line $L$ whose words have the same colour. Let $d\ge1$ be the number of its places with $*$, and let $a$ be the sum of the points that belong to the other places. To the word $L(j)$ belongs the point $a+ds_j$. So all these points have the same colour.
+
+  *Step 2.* The corners of a square are the case $m=2$ and $S=\{(0,0),(1,0),(0,1),(1,1)\}$. The square has sides of length $d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.shapes
+requires:
+- atom: comb.ramsey.hales-jewett
+  capability: apply
+  reason: It gives a line of one colour.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $a$ and $d$ as claimed.
+  title: Words become points
+- id: s2
+  output: The corners of a square are the case $m=2$ and $S=\{(0,0),(1,0),(0,1),(1,1)\}$.
+  title: The square
+  after:
+  - s1

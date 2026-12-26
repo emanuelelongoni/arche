@@ -1,0 +1,48 @@
+id: comb.disorder.large-sets.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Cut a piece from an infinite set
+gist: If there were bad colourings of every length, an infinite one would exist, and a long enough beginning of
+  its infinite set of one colour is a contradiction.
+body: |-
+  *The argument*
+
+  Call a colouring of the subsets with $r$ elements of $\{1,\ldots,N\}$ bad if there is no set $Y$ as described in (a).
+
+  *Step 1.* If there are bad colourings for every $N$, some colouring of all subsets with $r$ elements of $\{1,2,3,\ldots\}$ is bad on $\{1,\ldots,N\}$ for every $N$. A bad colouring stays bad if it is restricted to $\{1,\ldots,N-1\}$. So the bad colourings form an infinite tree, in which the children of a colouring for $N-1$ are its bad continuations to $N$. Each has only finitely many children. By [[comb.ramsey.konig]] there is an infinite path, and it gives the colouring.
+
+  *Step 2.* Part (a) holds. Otherwise take the colouring of the first step. By [[comb.ramsey.hypergraph]] there is an infinite set $H$ whose subsets with $r$ elements all have the same colour. Let $Y$ consist of the smallest elements of $H$, and take as many as the larger one of the numbers $m$ and $\min H$ says. Then $\min Y=\min H$, and $Y$ has at least $m$ and at least $\min Y$ elements. It lies in $\{1,\ldots,N\}$ for some $N$, and so the colouring is not bad there.
+
+  *Step 3.* Part (b) holds. By [[comb.ramsey.six]] the pairs of five points can be coloured without a triangle of one colour, so $N\le5$ is not enough. Now colour the pairs of $\{1,\ldots,6\}$. At a point with $s$ red and $5-s$ blue lines there are $s(5-s)\le6$ pairs of lines with different colours, so there are at most $36$ of these in all. Each triangle with two colours contains exactly two. So at most $18$ of the $20$ triangles have two colours, and at least two have one colour. Only the triangle $4,5,6$ has a smallest element that is larger than $3$. So one of the two has the smallest element $1$, $2$ or $3$, and it is the set $Y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.large-sets
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: apply
+  reason: It gives an infinite set of one colour.
+- atom: comb.ramsey.konig
+  capability: apply
+  reason: It makes one infinite bad colouring from many finite ones.
+- atom: comb.ramsey.six
+  capability: apply
+  reason: It gives a colouring for five points.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there are bad colourings for every $N$, some colouring of all subsets with $r$ elements of $\{1,2,3,\ldots\}$
+    is bad on $\{1,\ldots,N\}$ for every $N$.
+  title: The infinite bad colouring
+- id: s2
+  output: Part (a) holds.
+  title: The contradiction
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The first case

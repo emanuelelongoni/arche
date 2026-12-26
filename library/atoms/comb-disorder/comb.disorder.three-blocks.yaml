@@ -1,0 +1,22 @@
+id: comb.disorder.three-blocks
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Three blocks with equal gaps
+gist: If the numbers from 1 to 325 are cut into blocks of five, two colours give three equally spaced numbers of
+  one colour in one block or in three equally spaced blocks.
+body: Cut the numbers $1,\ldots,325$ into the $65$ blocks $B_i=\{5i-4,\ldots,5i\}$ with $1\le i\le65$. If the numbers
+  are coloured red and blue, there are three equally spaced numbers $x<y<z$ of the same colour such that all three
+  lie in one block, or $x$, $y$ and $z$ lie in blocks $B_i$, $B_j$ and $B_k$ with $i<j<k$ and $j-i=k-j$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.disorder.three-in-row
+  capability: compare
+  reason: There nine numbers are enough, but the argument cannot be repeated for longer rows.
+relations:
+- relation: illuminates
+  target: comb.ramsey.hales-jewett
+  reason: Its proof repeats this step for more colours and longer rows.

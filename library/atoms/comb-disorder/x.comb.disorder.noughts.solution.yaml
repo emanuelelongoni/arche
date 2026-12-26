@@ -1,0 +1,41 @@
+id: x.comb.disorder.noughts.solution
+kind: solution
+cluster: comb-disorder
+status: draft
+title: No draw, and a stolen strategy
+gist: In a high dimension somebody must win, and an additional sign never does harm.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds with the following crosses. In the first and in the last row put crosses everywhere except in the last column. In each row between them put a cross only in the last column. Put noughts everywhere else. Every row contains both signs. Each column except the last has a cross at its top and a nought in the second row. The last column has a nought at its top and a cross in the second row. The diagonal through the upper left corner has a cross there and a nought in the second row, since $2<k$. The other diagonal has a nought in the upper right corner and a cross in the lower left one.
+
+  *Step 2.* For some $n$ no draw is possible. Take $n$ from [[comb.ramsey.hales-jewett]] for $k$ and two colours. On a full board some line has only one sign. So the game ends with a winner, and by [[comb.games.zermelo]] one of the players has a winning strategy.
+
+  *Step 3.* It is the first player. Suppose that the second player has a winning strategy. We show that then the first player wins, which is a contradiction. The first player begins with any cell, forgets this sign and plays as the second player would, by this strategy. If the strategy asks for the cell with the forgotten sign, the first player puts a sign into any empty cell, which is now the forgotten one. So the board always shows the position that the strategy knows and one additional sign of the first player. The strategy does not let the other player fill a line first, and the additional sign only helps the first player. If no empty cell is left for it, the board is full. Then some line has only one sign, and it belongs to the first player. So the first player wins in every case, and the second player has no winning strategy. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.disorder.noughts
+requires:
+- atom: comb.ramsey.hales-jewett
+  capability: apply
+  reason: Some dimension does not allow a draw.
+- atom: comb.games.zermelo
+  capability: apply
+  reason: One of the players has a winning strategy if there is no draw.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds with the following crosses.
+  title: The square
+- id: s2
+  output: For some $n$ no draw is possible.
+  title: No draw
+- id: s3
+  output: It is the first player.
+  title: The strategy
+  after:
+  - s2

@@ -1,0 +1,38 @@
+id: x.comb.disorder.quadrilaterals.solution
+kind: solution
+cluster: comb-disorder
+status: draft
+title: Count pairs of five and four
+gist: Each choice of five points contains a convex quadrilateral, and each quadrilateral lies in n - 4 choices of
+  five.
+body: |-
+  *The answer*
+
+  (b) For instance $(0,0)$, $(6,0)$, $(0,6)$, $(1,2)$, $(2,1)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $K$ be the number of sets of four points in convex position. Count the pairs of a set of five of the points and a set of four in convex position in it. By part (a) of [[comb.ramsey.happy-ending]] each of the $\binom n5$ sets of five occurs at least once. Each set of four lies in $n-4$ sets of five. So $K(n-4)\ge\binom n5=\frac{n-4}5\binom n4$.
+
+  *Step 2.* In (b) the points $(1,2)$ and $(2,1)$ lie in the triangle of the other three. If one of the two is left out, the other one lies in the triangle, and the four points are not in convex position. If $(6,0)$ is left out, $(1,2)$ lies in the triangle with the corners $(0,0)$, $(0,6)$ and $(2,1)$. By reflection $(2,1)$ lies in the triangle that remains when $(0,6)$ is left out. If $(0,0)$ is left out, the points $(6,0)$, $(0,6)$, $(1,2)$ and $(2,1)$ are in convex position. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.disorder.quadrilaterals
+requires:
+- atom: comb.ramsey.happy-ending
+  capability: apply
+  reason: Each choice of five points contains four in convex position.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Count twice
+- id: s2
+  output: In (b) the points $(1,2)$ and $(2,1)$ lie in the triangle of the other three.
+  title: Five points

@@ -1,0 +1,35 @@
+id: comb.disorder.seventeen.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: The field with sixteen elements
+gist: Colour each pair of elements by the coset of its difference; the cubes contain no sum of two cubes, so there
+  is no triangle.
+body: |-
+  *The argument*
+
+  *Step 1.* Seventeen points are enough, by [[comb.disorder.many-colours]] with $T_3=17$.
+
+  *Step 2.* The pairs of sixteen points can be coloured without a triangle of one colour. Let the points be the elements of the field with $16$ elements. Its $15$ nonzero elements form a cyclic group, and the cubes in it form a subgroup $H$ with five elements and three cosets. Give the pair $x,y$ the coset of $x-y$ as its colour. This does not depend on the order, because $y-x=x-y$ in this field. If $x,y,z$ were a triangle of one colour, then $x-y$, $y-z$ and their sum $x-z$ would lie in one coset $gH$. After a division by $g$ two cubes would have a cube as their sum, and none of the three would be $0$. This contradicts [[comb.disorder.eg-cubes]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.seventeen
+requires:
+- atom: comb.disorder.many-colours
+  capability: apply
+  reason: It says that seventeen points are enough.
+- atom: comb.disorder.eg-cubes
+  capability: apply
+  reason: In this field the sum of two nonzero cubes is never a nonzero cube.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Seventeen points are enough, by [[comb.disorder.many-colours]] with $T_3=17$.
+  title: Seventeen are enough
+- id: s2
+  output: The pairs of sixteen points can be coloured without a triangle of one colour.
+  title: Sixteen are not enough

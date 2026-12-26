@@ -1,0 +1,46 @@
+id: comb.disorder.recursion.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: The lines from one point
+gist: One point has enough red lines or enough blue ones, and if all points miss this narrowly, the red degrees
+  have an odd sum.
+body: |-
+  *The argument*
+
+  Let $p=R(s-1,t)$ and $q=R(s,t-1)$. Let the pairs of a finite set be coloured red or blue. Call a set good if it consists of $s$ points with only red pairs or of $t$ points with only blue pairs.
+
+  *Step 1.* If some point $x$ has at least $p$ red lines or at least $q$ blue lines, there is a good set. In the first case look at $p$ points that are joined to $x$ in red. Among them there are $s-1$ points with only red pairs or $t$ points with only blue pairs. The former form a good set together with $x$, and the latter are one. In the second case exchange the colours.
+
+  *Step 2.* We have $R(s,t)\le p+q$. Among $p+q$ points each has $p+q-1$ lines. So it has at least $p$ red or at least $q$ blue ones, and the first step applies.
+
+  *Step 3.* If $p$ and $q$ are even, then $p+q-1$ points are enough. Each point has $p+q-2$ lines. If there is no good set, then by the first step each point has at most $p-1$ red and at most $q-1$ blue lines, and so exactly $p-1$ red ones. The sum of the red degrees is $(p+q-1)(p-1)$, a product of two odd numbers. But by [[comb.count.handshake]] this sum is even. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.recursion
+requires:
+- atom: comb.ramsey.graphs
+  capability: apply
+  reason: The two smaller numbers exist.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The sum of the red degrees is even.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If some point $x$ has at least $p$ red lines or at least $q$ blue lines, there is a good set.
+  title: A point with many lines
+- id: s2
+  output: We have $R(s,t)\le p+q$.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: If $p$ and $q$ are even, then $p+q-1$ points are enough.
+  title: Two even numbers
+  after:
+  - s1

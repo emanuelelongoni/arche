@@ -1,0 +1,39 @@
+id: comb.disorder.three-in-row.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Begin in the middle
+gist: The middle number lies in four rows, and the colours of its neighbours decide everything else.
+body: |-
+  *The argument*
+
+  *Step 1.* For $1,\ldots,8$ the colours red, red, blue, blue, red, red, blue, blue avoid three equally spaced numbers of one colour. The red numbers are $1,2,5,6$ and the blue ones are $3,4,7,8$. The first and the last of three equally spaced numbers are both even or both odd, and the one between them is their mean. Among the red numbers these are only $1,5$ with the mean $3$ and $2,6$ with the mean $4$, and both means are blue. Among the blue numbers these are only $3,7$ with the mean $5$ and $4,8$ with the mean $6$, and both means are red.
+
+  Now suppose that $1,\ldots,9$ are coloured without three equally spaced numbers of one colour. Let $5$ be red.
+
+  *Step 2.* The numbers $4$ and $6$ are not both blue. Otherwise $2$ is red because of $2,4,6$, and $8$ is red because of $4,6,8$. Then $2$, $5$ and $8$ are all red.
+
+  *Step 3.* The numbers $4$ and $6$ are not both red, because of $4,5,6$. So exactly one of them is red. The reflection $x\mapsto10-x$ allows us to assume that $4$ is red and $6$ is blue. Then $3$ is blue because of $3,4,5$. So $9$ is red because of $3,6,9$, and $1$ is blue because of $1,5,9$. So $2$ is red because of $1,2,3$, and $8$ is blue because of $2,5,8$. So $7$ is red because of $6,7,8$. But then $5$, $7$ and $9$ are all red. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.three-in-row
+requires:
+- atom: comb.ramsey.van-der-waerden
+  capability: compare
+  reason: Only the case of nine numbers is treated here.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $1,\ldots,8$ the colours red, red, blue, blue, red, red, blue, blue avoid three equally spaced numbers
+    of one colour.
+  title: Eight numbers
+- id: s2
+  output: The numbers $4$ and $6$ are not both blue.
+  title: Two blue neighbours
+- id: s3
+  output: The numbers $4$ and $6$ are not both red, because of $4,5,6$.
+  title: One red neighbour

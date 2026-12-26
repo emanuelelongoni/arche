@@ -1,0 +1,23 @@
+id: comb.disorder.large-sets
+kind: statement
+cluster: comb-disorder
+status: draft
+title: A group at least as large as its smallest number
+gist: In a sufficiently long piece of the numbers every colouring has a set of one colour with at least as many
+  elements as its smallest element says.
+body: |-
+  (a) Let $r,c\ge1$ and $m\ge r$. There is $N$ such that for every colouring of the subsets with $r$ elements of $\{1,\ldots,N\}$ with $c$ colours there is a set $Y\subseteq\{1,\ldots,N\}$ with $|Y|\ge m$ and $|Y|\ge\min Y$ whose subsets with $r$ elements all have the same colour.
+
+  (b) For $r=2$, $c=2$ and $m=3$ the least such $N$ is $6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: compare
+  reason: There the size of the set is prescribed.
+relations:
+- relation: generalises
+  target: comb.ramsey.hypergraph
+  reason: The set also has to be as large as its smallest element.

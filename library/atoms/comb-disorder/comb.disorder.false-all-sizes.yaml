@@ -1,0 +1,21 @@
+id: comb.disorder.false-all-sizes
+kind: refuted-claim
+cluster: comb-disorder
+status: draft
+title: Do groups of every size give an infinite group?
+gist: It is claimed that infinitely many people contain infinitely many mutual friends if they contain n mutual
+  friends for every n.
+body: Let every pair of different elements of an infinite set $X$ be coloured red or blue. If for every $n\ge1$
+  there are $n$ elements of $X$ with only red pairs among them, then there is an infinite subset with only red pairs.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.infinite
+  capability: compare
+  reason: It gives an infinite set of one colour, but does not say which colour.
+relations:
+- relation: same-idea-as
+  target: comb.ramsey.false-konig
+  reason: The tables are the teeth of the comb there.

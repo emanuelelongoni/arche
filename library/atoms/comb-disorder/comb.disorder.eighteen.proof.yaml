@@ -1,0 +1,52 @@
+id: comb.disorder.eighteen.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Squares modulo seventeen
+gist: Colour a pair red if its difference is a square modulo seventeen; the symmetries leave only three points to
+  be tested.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $R(4,4)\le18$. If the colours are exchanged, $R(4,3)=R(3,4)=9$ by [[comb.disorder.nine]]. So $R(4,4)\le9+9$ by [[comb.disorder.recursion]].
+
+  *Step 2.* A colouring for seventeen points is defined as follows. Let the points be the remainders modulo $17$, and let a pair be red if its difference is in
+  $$Q=\{1,2,4,8,9,13,15,16\},$$
+  the set of the squares that are not $0$. This does not depend on the order of the two points, because $-1=4^2$. The set $Q$ contains the products and the inverses of its elements. The other eight remainders except $0$ are the numbers $3a$ with $a\in Q$.
+
+  *Step 3.* No four points have only red pairs. Suppose that there are four. Subtract one of them from all, so that one point is $0$ and the others are in $Q$. Multiply all by the inverse of one of these, so that the points are $0$, $1$, $a$ and $b$. The differences are still in $Q$. So $a$ and $a-1$ are both in $Q$, and the same holds for $b$. This is true only for $2$, $9$ and $16$. But these three have the differences $7$, $7$ and $14$, and none of these is in $Q$.
+
+  *Step 4.* No four points have only blue pairs. If there were four, multiply them by $3$. Each difference $3a$ with $a\in Q$ becomes $9a$, which is in $Q$. So four points with only red pairs would arise. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.eighteen
+requires:
+- atom: comb.disorder.recursion
+  capability: apply
+  reason: It gives the bound from above.
+- atom: comb.disorder.nine
+  capability: apply
+  reason: It gives R(3, 4) = 9.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $R(4,4)\le18$.
+  title: Eighteen are enough
+- id: s2
+  output: A colouring for seventeen points is defined as follows.
+  title: The colouring
+- id: s3
+  output: No four points have only red pairs.
+  title: No four red points
+  after:
+  - s2
+- id: s4
+  output: No four points have only blue pairs.
+  title: No four blue points
+  after:
+  - s2
+  - s3

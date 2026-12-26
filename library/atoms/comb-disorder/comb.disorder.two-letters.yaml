@@ -1,0 +1,22 @@
+id: comb.disorder.two-letters
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Words with two letters
+gist: For words with two letters and c colours, a line of one colour is forced exactly if the words have at least
+  c letters.
+body: Let $n,c\ge1$. Every colouring of the words of length $n$ in the letters $1$ and $2$ with $c$ colours contains
+  a line whose two words have the same colour, exactly if $n\ge c$. A line consists of two words here, which arise
+  from a word in $1$, $2$ and $*$ with at least one $*$ when every $*$ is replaced by $1$ or by $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hales-jewett
+  capability: read
+  reason: It defines the words and the lines.
+relations:
+- relation: specialises
+  target: comb.ramsey.hales-jewett
+  reason: The alphabet has two letters, and the number is exact.

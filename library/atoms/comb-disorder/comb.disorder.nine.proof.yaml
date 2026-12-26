@@ -1,0 +1,35 @@
+id: comb.disorder.nine.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Two even numbers, and a circle of eight
+gist: The recursion gives nine because four and six are even, and eight points on a circle with three red differences
+  avoid both patterns.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $R(3,4)\le9$. First $R(2,4)=4$. Among four points some pair is red, or all pairs are blue, and three points with only blue pairs show that three are not enough. By [[comb.ramsey.six]] $R(3,3)=6$. Both numbers are even, so $R(3,4)<4+6$ by [[comb.disorder.recursion]].
+
+  *Step 2.* The pairs of eight points can be coloured without three points as described and without four. Let the points be the remainders modulo $8$, and let a pair be red if its difference is $1$, $4$ or $7$. This does not depend on the order of the two points. If three points $x,y,z$ had only red pairs, then $y-x$ and $z-y$ would be in $\{1,4,7\}$, and so would their sum $z-x$. But the sums of two of these numbers are $0$, $2$, $3$, $5$ and $6$ modulo $8$. Now let four points have only blue pairs. No two of them are neighbours on the circle $0,1,\ldots,7$. So they are the four even or the four odd points. These contain two points with the difference $4$, and this pair is red. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.nine
+requires:
+- atom: comb.disorder.recursion
+  capability: apply
+  reason: Both numbers on the right are even.
+- atom: comb.ramsey.six
+  capability: apply
+  reason: It gives R(3, 3) = 6.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $R(3,4)\le9$.
+  title: Nine are enough
+- id: s2
+  output: The pairs of eight points can be coloured without three points as described and without four.
+  title: Eight are not enough

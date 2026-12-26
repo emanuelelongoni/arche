@@ -1,0 +1,27 @@
+id: comb.ramsey.schur.proof-with-a-number
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Distances on a ruler
+gist: If the pairs of the marks on a ruler get the colour of their distance, a triangle of one colour is a sum in
+  one list.
+body: |-
+  *The argument*
+
+  *Step 1.* The number $N=T_c-1$ is enough, where $T_1=3$ and $T_c=c\,(T_{c-1}-1)+2$. For one, two and three colours this is $2$, $5$ and $16$. Let the numbers $1,\ldots,N$ be coloured with $c$ colours. Give the pair of two numbers $i<j$ from $\{0,1,\ldots,N\}$ the colour of the number $j-i$. These are $T_c$ points. By [[comb.disorder.many-colours]] there are $i<j<k$ whose pairs have the same colour. So $x=j-i$, $y=k-j$ and $z=k-i$ have the same colour, and $x+y=z$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.ramsey.schur
+requires:
+- atom: comb.disorder.many-colours
+  capability: apply
+  reason: It gives a triangle of one colour, and a number of points that is enough.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $N=T_c-1$ is enough, where $T_1=3$ and $T_c=c\,(T_{c-1}-1)+2$.
+  title: The marks of a ruler

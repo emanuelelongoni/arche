@@ -1,0 +1,35 @@
+id: comb.disorder.many-colours.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: A colour that occurs or does not
+gist: One point has many lines of one colour, and among their ends this colour occurs or is missing.
+body: |-
+  *The argument*
+
+  Use induction on $c$.
+
+  *Step 1.* For $c=1$ any three points are as claimed, and $T_1=3$.
+
+  *Step 2.* Let $c\ge2$, and suppose that the claim holds for $c-1$ colours. Choose one of the $T_c$ points and call it $x$. It has $c\,(T_{c-1}-1)+1$ lines. So at least $T_{c-1}$ of them have the same colour, say green. If two of their ends are joined by a green line, they form a green triangle together with $x$. Otherwise the pairs of these ends have only the $c-1$ other colours, and by the assumption there is a triangle of one colour among them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.many-colours
+requires:
+- atom: comb.ramsey.six
+  capability: compare
+  reason: The proof by one point is repeated for more colours.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $c=1$ any three points are as claimed, and $T_1=3$.
+  title: One colour
+- id: s2
+  output: Let $c\ge2$, and suppose that the claim holds for $c-1$ colours.
+  title: One colour more
+  after:
+  - s1

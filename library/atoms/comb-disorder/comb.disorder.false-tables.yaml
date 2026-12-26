@@ -1,0 +1,20 @@
+id: comb.disorder.false-tables
+kind: refuted-claim
+cluster: comb-disorder
+status: draft
+title: Are equal tables the best way to avoid order?
+gist: It is claimed that more than (k - 1) squared people always contain k mutual friends or k mutual strangers.
+body: Let $k\ge2$, and let all pairs of more than $(k-1)^2$ points be coloured red or blue. Then there are $k$ points
+  whose pairs all have the same colour.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: compare
+  reason: It gives a number that is enough, and this number is much larger.
+relations:
+- relation: contrasts-with
+  target: comb.ramsey.monotone
+  reason: For sequences this number is right.

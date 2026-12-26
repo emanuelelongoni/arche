@@ -1,0 +1,41 @@
+id: comb.disorder.three-blocks.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Two rows that aim at one number
+gist: Two blocks have the same pattern, and in a third block one number would complete a red row or a blue row.
+body: |-
+  *The argument*
+
+  *Step 1.* Among the first $33$ blocks there are two with the same pattern, $B_i$ and $B_j$ with $i<j$. A block can be coloured in $2^5=32$ ways, so [[comb.ramsey.pigeonhole]] applies. Let $k=2j-i$. Then $k\le2\cdot33-1=65$, so there is a block $B_k$.
+
+  *Step 2.* In $B_i$ there are places $a<b$ with the same colour, say red, such that $c=2b-a$ is also a place of the block. Two of the first three places have the same colour, and $c\le2\cdot3-1=5$. If the place $c$ is red, the places $a$, $b$ and $c$ of the block $B_i$ are three numbers as claimed. So let $c$ be blue in $B_i$. The block $B_j$ has the same pattern.
+
+  *Step 3.* The place $c$ in the block $B_k$ completes one of two rows. If it is red, take the place $a$ in $B_i$, the place $b$ in $B_j$ and the place $c$ in $B_k$. If it is blue, take the place $c$ in all three blocks. In both cases the blocks have equal gaps, and so have the places. So the three numbers are equally spaced, and they have the same colour. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.three-blocks
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Two of the first 33 blocks have the same pattern.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Among the first $33$ blocks there are two with the same pattern, $B_i$ and $B_j$ with $i<j$.
+  title: Two equal blocks
+- id: s2
+  output: In $B_i$ there are places $a<b$ with the same colour, say red, such that $c=2b-a$ is also a place of the
+    block.
+  title: A pair in the block
+  after:
+  - s1
+- id: s3
+  output: The place $c$ in the block $B_k$ completes one of two rows.
+  title: The third block
+  after:
+  - s2

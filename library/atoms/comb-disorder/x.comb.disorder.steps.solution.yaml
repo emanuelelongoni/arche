@@ -1,0 +1,40 @@
+id: x.comb.disorder.steps.solution
+kind: solution
+cluster: comb-disorder
+status: draft
+title: Multiples of the step
+gist: In a very long red row either some multiple of the step is red, or all these multiples use one colour less.
+body: |-
+  *The argument*
+
+  Let $k$ be fixed, and use induction on $c$.
+
+  *Step 1.* For $c=1$ take $N=k$ and $a=d=1$.
+
+  *Step 2.* Let $c\ge2$, and let $M$ be a number that is enough for $c-1$ colours. By [[comb.ramsey.van-der-waerden]] there is $N$ such that every colouring of $\{1,\ldots,N\}$ with $c$ colours has a row $a,a+d,\ldots,a+(k-1)Md$ of one colour, say red. In particular $Md\le(k-1)Md<N$.
+
+  *Step 3.* This $N$ is enough. If one of the numbers $jd$ with $1\le j\le M$ is red, then $jd$ and $a,a+jd,\ldots,a+(k-1)jd$ are red, and this is a row as claimed with the step $jd$. Otherwise the numbers $d,2d,\ldots,Md$ have only $c-1$ colours. Give $j\in\{1,\ldots,M\}$ the colour of $jd$. By the assumption there are $a'$ and $d'$ such that $d',a',a'+d',\ldots,a'+(k-1)d'$ have the same colour and are at most $M$. Multiply all of them by $d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.disorder.steps
+requires:
+- atom: comb.ramsey.van-der-waerden
+  capability: apply
+  reason: It gives a long row of one colour.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $c=1$ take $N=k$ and $a=d=1$.
+  title: One colour
+- id: s2
+  output: Let $c\ge2$, and let $M$ be a number that is enough for $c-1$ colours.
+  title: A long row
+- id: s3
+  output: This $N$ is enough.
+  title: The multiples of the step
+  after:
+  - s2

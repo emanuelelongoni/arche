@@ -1,0 +1,40 @@
+id: x.comb.disorder.hundred.solution
+kind: solution
+cluster: comb-disorder
+status: draft
+title: Fewer bad cases than colourings
+gist: Count for each group of ten the colourings in which it has one colour; the sum is less than the number of
+  all colourings.
+body: |-
+  *The answer*
+
+  (b) Nothing. It neither gives a colouring nor excludes one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. There are $\binom{100}2=4950$ pairs and $2^{4950}$ colourings. Ten points have $45$ pairs. For a given group of ten there are $2\cdot2^{4950-45}$ colourings in which all these pairs have the same colour. So at most
+  $$2\binom{100}{10}\cdot2^{4950-45}<2\cdot2^{44}\cdot2^{4950-45}=2^{4950}$$
+  colourings contain a group of ten with only one colour. Some colouring is left over.
+
+  *Step 2.* For $101$ points the calculation decides nothing. We have $\binom{101}{10}=\frac{101}{91}\binom{100}{10}=19\,212\,541\,264\,840>2^{44}$. So the bound for the number of bad colourings is larger than the number of all colourings. A bad colouring may have been counted several times, so this does not mean that all colourings are bad. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.disorder.hundred
+requires:
+- atom: comb.ramsey.graphs
+  capability: compare
+  reason: Only pairs in two colours are used, as there.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The count
+- id: s2
+  output: For $101$ points the calculation decides nothing.
+  title: One person more

@@ -1,0 +1,36 @@
+id: comb.disorder.false-tables.witness
+kind: witness
+cluster: comb-disorder
+status: draft
+title: Five and seventeen
+gist: Five people avoid three of one kind although two tables of two hold only four, and seventeen avoid four although
+  three tables of three hold only nine.
+body: |-
+  *The example*
+
+  For $k=3$ the claim speaks of five points, but by [[comb.ramsey.six]] the pairs of five points can be coloured without a triangle of one colour. For $k=4$ it speaks of ten points, but by [[comb.disorder.eighteen]] even seventeen points can be coloured without four points of one kind.
+
+  *Where the argument breaks*
+
+  Take $k-1$ tables with $k-1$ friends each, and let people at different tables be strangers. These $(k-1)^2$ people contain no $k$ of one kind. If the points are the terms of a sequence of different numbers, and a pair is red exactly if the later number is larger, this is the best one can do, by [[comb.ramsey.monotone]]. There a red pair $x,y$ followed by a red pair $y,z$ gives a red pair $x,z$. A chain can be continued by looking at its last point only. For friends this is false. A friend of a friend can be a stranger.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.disorder.false-tables
+requires:
+- atom: comb.ramsey.six
+  capability: apply
+  reason: It gives a colouring for five points.
+- atom: comb.disorder.eighteen
+  capability: apply
+  reason: It gives a colouring for seventeen points.
+relations:
+- relation: contrasts-with
+  target: comb.ramsey.monotone
+  reason: Its proof needs that a red pair followed by a red pair gives a red pair.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks

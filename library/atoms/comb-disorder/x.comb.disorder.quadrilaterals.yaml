@@ -1,0 +1,27 @@
+id: x.comb.disorder.quadrilaterals
+kind: problem
+cluster: comb-disorder
+status: draft
+title: How many convex quadrilaterals are there?
+gist: Show that at least a fifth of all choices of four points form a convex quadrilateral.
+body: |-
+  Let $n\ge5$ points in the plane be given, no three on a line.
+
+  (a) Show that at least $\frac15\binom n4$ of the sets of four of these points are in convex position.
+
+  (b) Give five points for which this is exactly one set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.happy-ending
+  capability: apply
+  reason: Among five points there are four in convex position.
+relations:
+- relation: uses
+  target: comb.ramsey.happy-ending
+  reason: Its first part is applied to all choices of five points.
+cue: named
+difficulty:
+- idea

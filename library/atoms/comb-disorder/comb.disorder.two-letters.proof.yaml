@@ -1,0 +1,32 @@
+id: comb.disorder.two-letters.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: A staircase of words
+gist: The words that begin with ones and end with twos are one more than their length, and any two of them form
+  a line.
+body: |-
+  *The argument*
+
+  *Step 1.* If $n\ge c$, there is a line of one colour. For $0\le i\le n$ let $w_i$ be the word that begins with $n-i$ letters $1$ and ends with $i$ letters $2$. These are $n+1>c$ words, so by [[comb.ramsey.pigeonhole]] two of them have the same colour, say $w_i$ and $w_j$ with $i<j$. They agree except at $j-i$ successive places, where $w_i$ has only $1$ and $w_j$ has only $2$. Put a $*$ at these places. So the two words form a line.
+
+  *Step 2.* If $n<c$, some colouring has no line of one colour. Colour each word by the number of its letters $2$. This number lies between $0$ and $n$, so there are $n+1\le c$ colours. The second word of a line has more letters $2$ than the first one. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.two-letters
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Two of the words have the same colour.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n\ge c$, there is a line of one colour.
+  title: Long words
+- id: s2
+  output: If $n<c$, some colouring has no line of one colour.
+  title: Short words

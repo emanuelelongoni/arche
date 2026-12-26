@@ -1,0 +1,27 @@
+id: x.comb.disorder.hundred
+kind: problem
+cluster: comb-disorder
+status: draft
+title: A hundred people without ten of a kind
+gist: Show by counting that a hundred people can avoid ten mutual friends and ten mutual strangers.
+body: |-
+  There are $\binom{100}{10}=17\,310\,309\,456\,440$ ways to choose ten people out of a hundred, and $2^{44}=17\,592\,186\,044\,416$.
+
+  (a) Show that the pairs of $100$ points can be coloured red and blue such that no ten points have only pairs of one colour.
+
+  (b) What does your calculation say for $101$ points?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: compare
+  reason: It shows that sufficiently many people cannot avoid this.
+relations:
+- relation: uses
+  target: comb.ramsey.lower
+  reason: The same idea works for every number, and there the numbers are only estimated.
+cue: named
+difficulty:
+- idea

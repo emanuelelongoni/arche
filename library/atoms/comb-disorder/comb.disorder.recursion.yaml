@@ -1,0 +1,22 @@
+id: comb.disorder.recursion
+kind: statement
+cluster: comb-disorder
+status: draft
+title: One step down on either side
+gist: The number R(s, t) is at most the sum of R(s - 1, t) and R(s, t - 1), and less than the sum if both are even.
+body: |-
+  Let $s,t\ge2$. For the numbers $R(s,t)$ of [[comb.ramsey.graphs]]
+  $$R(s,t)\le R(s-1,t)+R(s,t-1),$$
+  and if both numbers on the right are even, then $R(s,t)<R(s-1,t)+R(s,t-1)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: read
+  reason: It defines the number R(s, t) and says that it exists.
+relations:
+- relation: generalises
+  target: comb.ramsey.six
+  reason: For s = t = 3 the sum is 3 + 3.

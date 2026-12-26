@@ -1,0 +1,29 @@
+id: comb.disorder.false-all-sizes.witness
+kind: witness
+cluster: comb-disorder
+status: draft
+title: Tables with one, two, three and more people
+gist: At each table all are friends, and people at different tables are strangers; every group of friends sits at
+  one table.
+body: |-
+  *The example*
+
+  For each $n\ge1$ let there be a table with $n$ people. Let a pair be red if both sit at the same table, and blue otherwise. The people at the $n$-th table are $n$ elements with only red pairs. But if all pairs of a set are red, all its members sit at one table. So the set is finite.
+
+  *Where the argument breaks*
+
+  The red groups of different sizes do not lie in each other. The larger one is not a continuation of the smaller one. There is an infinite set of the other colour, one person from each table.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.disorder.false-all-sizes
+requires:
+- atom: comb.ramsey.infinite
+  capability: compare
+  reason: The infinite set of one colour is blue here.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks

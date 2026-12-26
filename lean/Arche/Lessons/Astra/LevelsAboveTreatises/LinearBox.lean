@@ -41,7 +41,7 @@ theorem first (x y z : ℝ) :
     x = box (M *ᵥ ![x,y,z]) ![2,3,2] ![1,1,3] / 12 := by
   apply (eq_div_iff (by norm_num : (12:ℝ) ≠ 0)).mpr
   simp only [box, det_transpose]
-  simp [M, det_fin_three, dotProduct, Fin.sum_univ_succ]
+  simp [M, det_fin_three]
   ring
 
 end

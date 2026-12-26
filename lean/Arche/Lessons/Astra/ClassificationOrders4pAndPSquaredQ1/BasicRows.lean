@@ -107,7 +107,9 @@ lemma dihedral (odd : Odd p) : Row p (DihedralGroup (2*p)) false 2 (2*p+1) (p-1)
     | sr i => rw [orderOf_sr] at hx; contradiction
     | r i =>
       have hd := orderOf_dvd_natCard (Multiplicative.ofAdd i)
-      rw [order_cyclic,cardC,Multiplicative.toAdd_ofAdd,← orderOf_r,hx] at hd
+      rw [order_cyclic,cardC] at hd
+      rw [orderOf_r] at hx
+      have : 4 ∣ 2*p := hx ▸ (show (2*p) / (2*p).gcd i.val ∣ 2*p from hd)
       obtain ⟨a,ha⟩ := odd
       omega
 

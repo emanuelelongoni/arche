@@ -1,0 +1,55 @@
+id: nt.irrational.eg-hermite
+kind: example
+cluster: nt-irrational
+status: draft
+title: One denominator for e and its square
+gist: For the exponents one and two Hermite's polynomial gives three integers whose quotients are nearly e and its
+  square, and a prime divides all but one of them.
+body: |-
+  *The polynomial*
+
+  Take $n=2$ and $p=3$ in the proof that $e$ is transcendental. The polynomial is $f(x)=\frac{x^2(x-1)^3(x-2)^3}{2!}$. Let $F=f+f'+f''+\cdots+f^{(8)}$.
+
+  *The three numbers*
+
+  | | $F(0)$ | $F(1)$ | $F(2)$ |
+  |---|---|---|---|
+  | $p=3$ | $6272$ | $17049$ | $46344$ |
+  | $p=5$ | $1214222672$ | $3300599425$ | $8971959440$ |
+
+  For $p=5$ the polynomial is $\frac{x^4(x-1)^5(x-2)^5}{4!}$. We have $\frac{17049}{6272}=2.71827\ldots$ and $\frac{46344}{6272}=7.38903\ldots$. These are close to $e$ and $e^2$, with one denominator for both. For $p=5$ the errors are below $2\cdot10^{-12}$.
+
+  *What the prime does*
+
+  The prime $3$ divides $F(1)$ and $F(2)$ but not $F(0)$, and $5$ does the same in the second row. The reason is the only derivative that is not divisible by $p$. It is $f^{(p-1)}(0)=2^p$.
+
+  *An equation that is nearly true*
+
+  The number $8e^2-28e+17$ is about $0.00056$. Could the exact value be $0$ for some other equation $a_0+a_1e+a_2e^2=0$? Then $a_0F(0)+a_1F(1)+a_2F(2)$ would be small for large $p$. But if $p$ does not divide $2a_0$, it is an integer that $p$ does not divide, and so it is not $0$. For the equation above and $p=3$ it is
+  $$17\cdot6272-28\cdot17049+8\cdot46344=4.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: nt.transc.e.proof
+  reason: The proof is carried out here for the smallest cases.
+parts:
+- id: the-polynomial
+  title: The polynomial
+- id: the-three-numbers
+  title: The three numbers
+- id: what-the-prime-does
+  title: What the prime does
+- id: an-equation-that-is-nearly-true
+  title: An equation that is nearly true
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/Hermite.lean
+  declaration: Arche.Lessons.Next.N5Irrational.Hermite.hermite
+  scope: 'For p = 3 and p = 5, with f and F as rational polynomials and exact derivatives: the six values of the
+    table, f^(p-1)(0) = 2^p, all other derivatives at 0, 1, 2 are integers divisible by p, the divisibility of the
+    values of F, the quotients 2.71827… and 7.38903…, the errors below 2·10^(-12) for p = 5, 8e² - 28e + 17 between
+    0.000555 and 0.000565, and the equation with the value 4. That an integer combination a_0F(0) + a_1F(1) + a_2F(2)
+    is not divisible by p if p does not divide 2a_0 is proved for these two primes. Not formalised: the remark that
+    the combination would be small for large p, which belongs to the proof of the transcendence of e.'

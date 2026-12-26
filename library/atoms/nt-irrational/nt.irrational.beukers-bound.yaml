@@ -1,0 +1,29 @@
+id: nt.irrational.beukers-bound
+kind: statement
+cluster: nt-irrational
+status: draft
+title: A sharper bound for Beukers' integrals
+gist: The integrals that prove the irrationality of the sum of the reciprocal cubes are at most a constant times
+  the fourth power of root two minus one, raised to n.
+body: |-
+  Let $I_n$ be the integrals of [[nt.approx.zeta-three-integrals]]. For all $n\ge0$
+  $$0<I_n\le2\,\zeta(3)\,(\sqrt2-1)^{4n}.$$
+
+  Here $(\sqrt2-1)^4=17-12\sqrt2$ is less than $\frac1{33.9}$. The bound there has $\frac1{27}$ in its place.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: nt.approx.zeta-three-integrals
+  reason: It sharpens the bound of part (b) there.
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/BeukersBound.lean
+  declaration: Arche.Lessons.Next.N5Irrational.BeukersBound.beukers_bound
+  scope: 'For all n ≥ 0 the bound 0 < I_n ≤ 2ζ(3)(√2-1)^(4n), where I_n is the iterated integral of the certificate
+    of nt.approx.zeta-three-integrals and ζ(3) is the series, together with (√2-1)^4 = 17-12√2 < 1/33.9. The proof
+    has the three steps of the prose: the square for the third variable, K ≤ (√2-1)^4 on the open cube through s
+    = √(xy) and the square for the logarithm of two, and integration against 1/(1-(1-xy)w), whose integral over
+    the cube is 2ζ(3). The form of I_n with positive integrand and the value 2ζ(3) are taken from the earlier certificate,
+    as the prose does. The comparison with 1/27 is a remark and is not formalised.'

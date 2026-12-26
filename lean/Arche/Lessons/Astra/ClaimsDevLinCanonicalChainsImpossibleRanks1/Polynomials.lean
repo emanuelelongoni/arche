@@ -140,5 +140,17 @@ theorem operators (p : P) :
     D 0 p = pderiv 0 p ∧ D 1 p = pderiv 0 p + pderiv 1 p := by
   simp [D]
 
+theorem certificate :
+    (∀ t : ℝ, (∀ p ∈ V, D t p ∈ V) ∧
+      finrank ℝ (LinearMap.range ((D t).domRestrict V)) = 3 ∧
+      finrank ℝ (LinearMap.range ((D t ^ 2).domRestrict V)) = 1 ∧
+      (D t ^ 3).domRestrict V = 0) ∧
+    (∀ p, D 0 p = pderiv 0 p ∧ D 1 p = pderiv 0 p + pderiv 1 p) ∧
+    shear (-1) x = x ∧ shear (-1) y = y-x ∧
+    (∀ s p, p ∈ V → shear s p ∈ V ∧ shear (-s) (shear s p) = p) ∧
+    (∀ p ∈ V, pderiv 0 (shear (-1) p) + pderiv 1 (shear (-1) p) =
+      shear (-1) (pderiv 0 p)) :=
+  ⟨ranks, operators, change_variables⟩
+
 end
 end Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks1.Polynomials

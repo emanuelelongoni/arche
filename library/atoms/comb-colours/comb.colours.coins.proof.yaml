@@ -1,0 +1,41 @@
+id: comb.colours.coins.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: Look at the coin on the far left
+gist: The lowest of the leftmost coins has all its neighbours to the right or straight above it, where there is
+  room for only three.
+body: |-
+  *The argument*
+
+  *Step 1.* In every nonempty finite set $U$ of such coins some coin touches at most three others of $U$. Among the centres that lie farthest to the left let $p$ be the lowest. Every other centre of $U$ is to the right of $p$ or straight above it. So the direction from $p$ to a neighbour is an angle $\alpha$ with $-90^\circ<\alpha\le90^\circ$. If $q$ and $r$ are two neighbours of $p$, then $|pq|=|pr|=1$ and $|qr|\ge1$, so the angle at $p$ between them is at least $60^\circ$. Four neighbours would have directions $\alpha_1<\alpha_2<\alpha_3<\alpha_4$ with $\alpha_4-\alpha_1\ge180^\circ$. But the difference is less than $180^\circ$.
+
+  *Step 2.* The colouring exists. Join two coins if they touch. By the first step the number $c$ in [[comb.colours.order]] is at most $3$. If there are no coins, there is nothing to show. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.coins
+requires:
+- atom: comb.colours.order
+  capability: apply
+  reason: It turns the bound for every part into a colouring.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In every nonempty finite set $U$ of such coins some coin touches at most three others of $U$.
+  title: Three neighbours at most
+- id: s2
+  output: The colouring exists.
+  title: The colouring
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Coins.lean
+  declaration: Arche.Lessons.Next.N7Colours.Coins.coins
+  scope: 'For every finite set of points of the Euclidean plane, the empty set included, with distances of at least
+    1. The proof is that of the prose, with angles: the lowest of the centres farthest to the left, directions in
+    the interval from -90 degrees (excluded) to 90 degrees, at least 60 degrees between two neighbours, four directions
+    in increasing order, and then comb.colours.order with c <= 3.'

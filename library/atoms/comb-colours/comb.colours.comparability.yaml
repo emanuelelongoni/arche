@@ -1,0 +1,28 @@
+id: comb.colours.comparability
+kind: statement
+cluster: comb-colours
+status: draft
+title: Colours of an order
+gist: If the comparable elements of a finite order are joined, the graph needs as many colours as its longest chain
+  has elements.
+body: |-
+  Let $P$ be a finite nonempty ordered set. Join two different elements if they are comparable. Let $h$ be the largest number of elements of a chain in $P$.
+
+  (a) The least number of colours such that joined elements have different colours is $h$. This is also the largest number of elements any two of which are joined.
+
+  (b) The same holds for the part of the graph on any nonempty subset of $P$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Colourings of a graph are used.
+relations:
+- relation: same-idea-as
+  target: grp.order.height-and-levels
+  reason: The colours are the levels there.
+- relation: contrasts-with
+  target: comb.graphs.mycielski
+  reason: There the number of colours can be much larger than every set of mutual neighbours.

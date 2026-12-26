@@ -1,0 +1,47 @@
+id: x.comb.colours.root.solution
+kind: solution
+cluster: comb-colours
+status: draft
+title: One colour for all neighbours of a crowded vertex
+gist: As long as some vertex has at least root n neighbours, give them one new colour and take them away.
+body: |-
+  *The argument*
+
+  *Step 1.* With at most $\lfloor\sqrt n\rfloor$ colours one can colour a set of vertices such that in the rest every vertex has less than $\sqrt n$ neighbours. If a vertex $x$ has at least $\sqrt n$ neighbours in the part that has no colour yet, give all these neighbours one new colour. No two of them are joined, because $G$ has no triangle. Each time at least $\sqrt n$ vertices get a colour, so this happens at most $\sqrt n$ times.
+
+  *Step 2.* Part (a) holds. In the rest every vertex has at most $\lceil\sqrt n\rceil-1$ neighbours. By part (a) of [[comb.graphs.colouring]] $\lceil\sqrt n\rceil$ further colours are enough for it.
+
+  *Step 3.* Part (b) holds. For $n\le100$ the number in (a) is at most $20$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.colours.root
+requires:
+- atom: comb.graphs.colouring
+  capability: apply
+  reason: It colours the rest, in which all degrees are small.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With at most $\lfloor\sqrt n\rfloor$ colours one can colour a set of vertices such that in the rest every
+    vertex has less than $\sqrt n$ neighbours.
+  title: The crowded vertices
+- id: s2
+  output: Part (a) holds.
+  title: The rest
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A hundred vertices
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Tickets.lean
+  declaration: Arche.Lessons.Next.N7Colours.Tickets.root
+  scope: Both parts for a finite graph with n >= 1 vertices. The repeated step is an induction on the set of vertices
+    without a colour; each new colour is used for at least the root of n vertices. The rest is coloured by part
+    (a) of the certified theorem on greedy colouring.

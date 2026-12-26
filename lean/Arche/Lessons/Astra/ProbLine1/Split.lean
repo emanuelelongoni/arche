@@ -93,7 +93,7 @@ theorem parts (hZ : HasLaw Z (stdGaussian E) P)
   have repr (i : ι) (z : E) :
       toLp 2 (block i z) = (B i).repr ((V i).orthogonalProjectionOnto z) := by
     ext j
-    simp only [WithLp.ofLp_toLp, block, axis, OrthonormalBasis.repr_apply_apply,
+    simp only [block, axis, OrthonormalBasis.repr_apply_apply,
       Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left]
   let R (i : ι) (x : κ i → ℝ) := (B i).repr.symm (toLp 2 x)
   have recov (i : ι) (z : E) : R i (block i z) = (V i).orthogonalProjectionOnto z := by
@@ -143,3 +143,33 @@ theorem chi (hZ : HasLaw Z (stdGaussian E) P) (W : Submodule ℝ E) :
   have f : HasLaw (fun z : EuclideanSpace ℝ (Fin (finrank ℝ W)) => ‖z‖^2)
       ((stdGaussian _).map fun z => ‖z‖^2) (stdGaussian _) := ⟨by fun_prop,rfl⟩
   simpa only [LinearIsometryEquiv.norm_map, Submodule.starProjection_apply, Submodule.norm_coe] using f.fun_comp m
+
+/-- The projections theorem, starting with the scalar normal hypotheses.
+The coordinate law is stated for arbitrary orthonormal bases, including
+the empty basis. The chi-squared law is the squared norm pushforward. -/
+theorem split {n : ℕ} {X : Ω → EuclideanSpace ℝ (Fin n)}
+    (hi : iIndepFun (fun i ω => X ω i) P)
+    (h : ∀ i, HasLaw (fun ω => X ω i) (gaussianReal 0 1) P)
+    (W : ι → Submodule ℝ (EuclideanSpace ℝ (Fin n)))
+    (ho : OrthogonalFamily ℝ (fun i => W i) (fun i => (W i).subtypeₗᵢ))
+    (hd : (⨆ i, W i) = ⊤) :
+    iIndepFun (fun i ω => (W i).starProjection (X ω)) P ∧
+    (∀ i, ∀ {κ : Type} [Fintype κ] (b : OrthonormalBasis κ ℝ (W i)),
+      let c := fun j ω => ⟪b j, (W i).orthogonalProjectionOnto (X ω)⟫
+      iIndepFun c P ∧ (∀ j, HasLaw (c j) (gaussianReal 0 1) P) ∧
+        ∀ ω, ‖(W i).starProjection (X ω)‖^2 = ∑ j, (c j ω)^2) ∧
+    (∀ i, HasLaw (fun ω => ‖(W i).starProjection (X ω)‖^2)
+      ((stdGaussian (EuclideanSpace ℝ (Fin (finrank ℝ (W i))))).map fun z => ‖z‖^2) P) ∧
+    (∀ ω, ‖X ω‖^2 = ∑ i, ‖(W i).starProjection (X ω)‖^2) ∧
+    n = ∑ i, finrank ℝ (W i) := by
+  have hx := of_coordinates hi h
+  obtain ⟨ind, laws, norm, dim⟩ := parts hx ho hd
+  refine ⟨ind, ?_, fun i => chi hx (W i), fun ω => norm (X ω), by simpa using dim⟩
+  intro i κ _ b c
+  obtain ⟨indc, hc⟩ := coordinates (laws i) b
+  refine ⟨indc, hc, fun ω => ?_⟩
+  simpa only [c, Submodule.starProjection_apply, Submodule.norm_coe, Real.norm_eq_abs, sq_abs]
+    using (b.sum_sq_norm_inner_right ((W i).orthogonalProjectionOnto (X ω))).symm
+
+end
+end Arche.Lessons.Astra.ProbLine1.Split

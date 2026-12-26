@@ -60,7 +60,7 @@ The one side looks for something short, and the other for something high. Nobody
 
 [[#side]]The opponent draws a border. They decide for each knot on which side it lies, with $A$ on the one side and $B$ on the other. *Press the knots to move them across.* All the water has to cross the border. So there is never more than all the pipes that cross it can carry together.
 
-[[#full]]**The greatest flow is the smallest border.** Lester Ford and Delbert Fulkerson published this proof in 1956.
+[[#full]]**The greatest flow is the smallest border.** Lester Ford and Delbert Fulkerson published this theorem in 1956.
 
 *Proof.* Let water flow. Begin at $A$, and go through every pipe that could carry more in the direction in which you go. (If water comes towards you, one can hold some of it back, and that counts as well.) *Can one get to $B$ like this?* Then along this way more can be sent. *If not*, draw the border round all the knots that were reached. Every pipe across it is full, outwards. So as much water flows as the border can carry. It remains to see that one comes to an end. Begin without water, and send each time as much more as the narrowest place on the way allows. The widths are whole numbers, so all flows stay whole, and each step sends at least $1$ more. That can happen only finitely often. $\square$ {flow}
 

@@ -139,6 +139,13 @@ lemma square (a : ℝ) : reflection a * reflection a = 1 := by
 def realLine (a b : ℝ) : P →* R := build _ _ (square a) (square b)
 def coord (a b x : ℝ) := a + 2*(b-a)*x
 
+lemma changeOfCoordinates (a b : ℝ) (hab : a ≠ b) :
+    Function.Bijective (coord a b) ∧ coord a b 0 = a ∧ coord a b (1/2) = b := by
+  have hn := mul_ne_zero (by norm_num : (2:ℝ) ≠ 0) (sub_ne_zero.mpr hab.symm)
+  refine ⟨⟨fun _ _ h => mul_left_cancel₀ hn (add_left_cancel h),fun y => ?_⟩,
+    by unfold coord; ring,by unfold coord; ring⟩
+  exact ⟨(y-a)/(2*(b-a)),by rw [coord,mul_div_cancel₀ _ hn]; ring⟩
+
 lemma coord_s (a b x : ℝ) : realLine a b s (coord a b x) = coord a b (-x) := by
   rw [realLine,build_s]
   change 2*a-coord a b x = _
@@ -270,12 +277,13 @@ def freeEquiv : F ≃* P := {
   right_inv := fun x => DFunLike.congr_fun toPresentation x }
 
 theorem certificate (a b : ℝ) (hab : a ≠ b) :
+    (Function.Bijective (coord a b) ∧ coord a b 0 = a ∧ coord a b (1/2) = b) ∧
     ∃ (i : P ≃* I) (j : P ≃* generated a b) (f : F ≃* P),
       (∀ x, i r x = x+1) ∧ (∀ x, i s x = -x) ∧
       (∀ p (x : ℤ), (j p).val (coord a b x) = coord a b (i p x)) ∧
       (j s).val = reflection a ∧ (j (r*s)).val = reflection b ∧
       f S = s ∧ f T = r*s ∧ f.symm r = T*S := by
-  refine ⟨integerEquiv,realEquiv a b hab,freeEquiv,int_r,int_s,restrict a b,
+  refine ⟨changeOfCoordinates a b hab,integerEquiv,realEquiv a b hab,freeEquiv,int_r,int_s,restrict a b,
     build_s _ _ _ _,?_,fS,fT,bR⟩
   change realLine a b (r*s) = reflection b
   rw [map_mul,realLine,build_r,build_s,mul_assoc,square,mul_one]

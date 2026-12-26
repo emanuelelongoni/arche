@@ -14,7 +14,7 @@ theorem trail {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
   classical
   have miss (n : ℕ) : (f ^ n) y ∉ LinearMap.range (f ^ (n + 1)) := by
     rintro ⟨z, hz⟩
-    rw [pow_succ, Module.End.mul_apply] at hz
+    rw [pow_succ, mul_apply_eq_comp] at hz
     apply hy
     refine ⟨z, ?_⟩
     apply hf.iterate n
@@ -38,19 +38,19 @@ theorem trail {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
       have hle : k ≤ j := Finset.min'_le _ _ (Finset.mem_filter.mpr ⟨hjs, h⟩ : j ∈ t)
       apply U.smul_mem
       refine ⟨(f ^ (j - (k + 1))) y, ?_⟩
-      rw [← Module.End.mul_apply, ← pow_add, Nat.add_sub_of_le (by omega)]
+      rw [← mul_apply_eq_comp, ← pow_add, Nat.add_sub_of_le (by omega)]
     rw [← Finset.add_sum_erase _ _ hks] at e
     apply miss k
     apply (U.smul_mem_iff hk).mp
     rw [eq_neg_of_add_eq_zero_left e]
     exact U.neg_mem tail
-  exact ⟨fun n => ⟨⟨y, rfl⟩, miss n⟩, ind.injective, ind, fun _ => not_finite ℕ ind.finite⟩
+  exact ⟨fun n => ⟨⟨y, rfl⟩, miss n⟩, ind.injective, ind, fun _ => Module.Finite.not_linearIndependent_of_infinite _ ind⟩
 
 theorem counterexample (K : Type*) [Field K] :
     ∃ f : Module.End K K[X], (∀ p, f p = X * p) ∧ Function.Injective f ∧
       (1 : K[X]) ∉ LinearMap.range f ∧ (∀ n : ℕ, (f ^ n) 1 = X ^ n) ∧
       LinearIndependent K (fun n : ℕ => (X : K[X]) ^ n) := by
-  let f : Module.End K K[X] := LinearMap.mul K X
+  let f : Module.End K K[X] := LinearMap.mul K K[X] X
   have hf : Function.Injective f := fun _ _ eq => mul_left_cancel₀ X_ne_zero eq
   have miss : (1 : K[X]) ∉ LinearMap.range f := by
     rintro ⟨p, hp⟩
@@ -60,7 +60,7 @@ theorem counterexample (K : Type*) [Field K] :
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, pow_succ']
+      rw [pow_succ', mul_apply_eq_comp, ih, pow_succ']
       rfl
   refine ⟨f, fun p => rfl, hf, miss, eq, ?_⟩
   simpa only [eq] using (trail f hf 1 miss).2.2.1

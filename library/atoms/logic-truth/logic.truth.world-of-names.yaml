@@ -1,0 +1,24 @@
+id: logic.truth.world-of-names
+kind: statement
+cluster: logic-truth
+status: draft
+title: A world whose inhabitants are names
+gist: If everybody has a name and no question is open, the names form a structure in which exactly the derivable
+  sentences are true.
+body: |-
+  Let $T^*$ be a consistent set of sentences of a language with the properties (a) and (b) of [[logic.truth.witnesses]]. For terms $s,t$ without variables let $s\sim t$ if $T^*\vdash s=t$. Let $M$ be the set of the classes $[t]$. For function symbols $f$ and relation symbols $R$ with $k$ places let
+  $$f^M([t_1],\ldots,[t_k])=[f(t_1,\ldots,t_k)],\qquad([t_1],\ldots,[t_k])\in R^M\ \text{ if }\ T^*\vdash R(t_1,\ldots,t_k).$$
+
+  Then $M$ is a structure, and for every sentence $\varphi$
+  $$M\models\varphi\quad\text{if and only if}\quad T^*\vdash\varphi.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.witnesses
+  capability: read
+  reason: The two conditions on a set of sentences.
+- atom: logic.sentences.truth
+  capability: read
+  reason: When a sentence is true in a structure.

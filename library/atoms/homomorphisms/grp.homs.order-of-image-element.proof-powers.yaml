@@ -35,5 +35,11 @@ requires:
   reason: Characterise finite order by the least positive vanishing exponent and its multiples.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Push vanishing powers to the codomain and, for an injection, use preservation of the identity to
-    pull the equality back.
+  reason: Push vanishing powers to the codomain and, for an injection, use preservation of the identity to pull
+    the equality back.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/OrdersOfImages.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.OrdersOfImages.order_of_image_by_powers
+  scope: Both parts for any groups. The equation for a is pushed forward, and for injective f the two elements satisfy
+    the same equations, so they have the same order. The statement says separately that one has finite order exactly
+    when the other does, so the infinite case is included.

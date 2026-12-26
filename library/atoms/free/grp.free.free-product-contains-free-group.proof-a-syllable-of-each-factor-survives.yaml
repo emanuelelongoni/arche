@@ -63,13 +63,20 @@ annotations:
   uses_note:
   - '[[grp.free.free-product-normal-form]] (statements 1 and 2), [[grp.free.basis-criterion]].'
   packaging:
-  - Induction on the number of factors, with a statement strengthened so that it can be carried along
-    ([[tech.induct-on-word-length]]).
+  - Induction on the number of factors, with a statement strengthened so that it can be carried along ([[tech.induct-on-word-length]]).
 requires:
 - atom: grp.free.free-product-reduced-sequences-form-group
   capability: apply
   reason: Track the merging or survival of syllables at each successive junction in a product.
 - atom: grp.free.basis-criterion
   capability: apply
-  reason: Once every nonempty reduced word in the chosen pair survives, identify the resulting subgroup
-    as free of rank two.
+  reason: Once every nonempty reduced word in the chosen pair survives, identify the resulting subgroup as free
+    of rank two.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeProducts1/ContainsFree.lean
+  declaration: Arche.Lessons.GroupProofs.FreeProducts1.ContainsFree.contains_free_group
+  scope: In the group of reduced sequences of any two groups, the two commutators are different, they are a free
+    basis of the subgroup they generate, and the value of a reduced word of n ≥ 1 letters is a reduced sequence
+    with at least n terms from H; so there is a free subgroup of rank two if G has at least three elements and H
+    at least two. The proof is the induction of the text with the invariant on the last two terms and the number
+    of terms from H, and the four cases. The remarks on the infinite dihedral group and on ping-pong are not formalised.

@@ -1,0 +1,56 @@
+id: logic.compact.false-torsion-free.witness
+kind: witness
+cluster: logic-compact
+status: draft
+title: An element that turns another one round
+gist: If a conjugate of b is its inverse, b can be neither positive nor negative.
+body: |-
+  *The example*
+
+  *Step 1.* On the set of pairs of integers let
+  $$(i,j)(k,l)=(i+k,\ (-1)^kj+l).$$
+  This is a group. Both $((i,j)(k,l))(m,n)$ and $(i,j)((k,l)(m,n))$ are $(i+k+m,\ (-1)^{k+m}j+(-1)^ml+n)$. The neutral element is $(0,0)$, and $(i,j)$ has the inverse $(-i,-(-1)^ij)$.
+
+  *Step 2.* No element except $(0,0)$ has finite order. The $n$-th power of $(i,j)$ has the first entry $ni$. If $i=0$, the $n$-th power is $(0,nj)$.
+
+  *Step 3.* The group cannot be ordered. Let $a=(1,0)$ and $b=(0,1)$. Then $ab=(1,1)$ and $b^{-1}a=(1,1)$, so $aba^{-1}=b^{-1}$. If $b>1$, then $aba^{-1}>1$, so $b^{-1}>1$, and $1=b\cdot b^{-1}>1$, which is impossible. If $b<1$, all signs are turned round, and the same contradiction arises.
+
+  *What is true*
+
+  In a group that can be ordered no element except $1$ has finite order, and moreover no product of conjugates of an element $g\ne1$ is $1$. Here $b\cdot aba^{-1}=1$. If one only asks that $x<y$ implies $gx<gy$, there is an order on this group: compare the first entries, and if they are equal, the second ones.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.compact.false-torsion-free
+requires:
+- atom: logic.models.ordered-groups
+  capability: read
+  reason: Orders on groups.
+relations:
+- relation: illuminates
+  target: logic.compact.signs
+  reason: Neither sign for b passes the test.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: On the set of pairs of integers let $(i,j)(k,l)=(i+k,\ (-1)^kj+l)$.
+  title: A group of pairs
+- id: s2
+  output: No element except $(0,0)$ has finite order.
+  title: No element of finite order
+- id: s3
+  output: The group cannot be ordered.
+  title: No order
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/TorsionFree.lean
+  declaration: Arche.Lessons.Next.N8Compact.TorsionFree.false_torsion_free
+  scope: 'All three steps: the group of pairs with the multiplication of the prose, no element ≠ 1 of finite order,
+    no order compatible with multiplication on both sides, by aba⁻¹ = b⁻¹. The paragraph "What is true" is included:
+    in a group that can be ordered no element ≠ 1 has finite order and no product of one or more conjugates of it
+    is 1, b·aba⁻¹ = 1, and the comparison of first and then second entries is preserved by multiplication on the
+    left.'

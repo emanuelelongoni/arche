@@ -1,0 +1,28 @@
+id: comb.colours.order
+kind: statement
+cluster: comb-colours
+status: draft
+title: What the best order costs
+gist: Some order leaves each vertex at most c earlier neighbours, where c is the largest number such that some part
+  of the graph has everywhere at least c neighbours inside the part.
+body: |-
+  Let $G$ be a finite graph with at least one vertex. For a nonempty set $U$ of vertices let $\delta(U)$ be the least number of neighbours in $U$ that a vertex of $U$ has. Let $c$ be the largest of the numbers $\delta(U)$.
+
+  (a) The vertices can be ordered such that each one has at most $c$ neighbours before it. In every order some vertex has at least $c$ neighbours before it.
+
+  (b) $G$ has a colouring with $c+1$ colours in which neighbours have different colours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Neighbours and degrees are used.
+relations:
+- relation: generalises
+  target: comb.graphs.colouring
+  reason: Every part has a vertex with at most D neighbours in it if all degrees are at most D.
+- relation: illuminates
+  target: comb.chromatic.six
+  reason: There the number of edges shows that every part has a vertex with at most five neighbours in it.

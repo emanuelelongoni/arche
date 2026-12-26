@@ -1,0 +1,61 @@
+id: set.order.eg-who-comes
+kind: example
+cluster: set-order
+status: draft
+title: One person changes and ninety-nine stay at home
+gist: Who comes to the square if each person waits for a certain number of others.
+body: |-
+  *The rule*
+
+  Each person $i$ has a number $t_i$ and comes if at least $t_i$ others are there. For a set $S$ of people let $f(S)$ be the set of all $i$ such that $S$ has at least $t_i$ members other than $i$. If $S\subseteq S'$, then $f(S)\subseteq f(S')$. A state in which nobody wants to come or to leave is a set with $f(S)=S$.
+
+  *A hundred people with the numbers $0,1,\ldots,99$*
+
+  At the beginning nobody is there. The person with $0$ comes, then the one with $1$, and so on. In the end all are there.
+
+  *One number changes*
+
+  Let the person with the number $1$ now have the number $2$. Then the person with $0$ comes, and nobody else. But if all hundred were there, nobody would leave.
+
+  *These are all states at rest*
+
+  Let $f(S)=S$, and let $S$ have $m$ members. A member sees $m-1$ others, and a person outside $S$ sees $m$. So the members are the people with $t_i\le m-1$, and nobody has $t_i=m$. With the numbers $0,1,\ldots,99$ this leaves only $m=100$. With $0,2,2,3,\ldots,99$ it leaves $m=1$ and $m=100$.
+
+  *Infinitely many people*
+
+  Let person $n$, for $n=0,1,2,\ldots$, come if all persons with smaller numbers are there, and let Zoe come if infinitely many others are there. Beginning with nobody, one gets $\{0\}$, $\{0,1\}$, $\{0,1,2\}$ and so on. All these sets together contain every number and not Zoe. This is no state at rest, because now Zoe comes. The least state at rest is the set of all.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.knaster-tarski
+  capability: apply
+  reason: The states at rest are the fixed points of a map that respects inclusion.
+- atom: grp.order.fixed-points-by-iteration
+  capability: apply
+  reason: With finitely many people repeating leads to the least fixed point.
+relations:
+- relation: illuminates
+  target: grp.order.knaster-tarski
+  reason: The least and the greatest fixed point can lie far apart.
+parts:
+- id: the-rule
+  title: The rule
+- id: a-hundred-people-with-the-numbers-0-1-ldots-99
+  title: A hundred people with the numbers $0,1,\ldots,99$
+- id: one-number-changes
+  title: One number changes
+- id: these-are-all-states-at-rest
+  title: These are all states at rest
+- id: infinitely-many-people
+  title: Infinitely many people
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/WhoComes.lean
+  declaration: Arche.Lessons.Next.N8Order.WhoComes.who_comes
+  scope: 'All parts: the rule f is monotone for any set of people; with 0, 1, …, 99 the people come one after another
+    until all are there; with 0, 2, 2, 3, …, 99 only the person with 0 comes, while all hundred would stay; the
+    members of a state at rest with m members are the people with t_i ≤ m−1 and nobody has t_i = m; and from this
+    all states at rest in both cases. "One after another" means repeated application of f to the empty set. For
+    infinitely many people with Zoe the stages, their union without Zoe, that it is not at rest because Zoe comes,
+    and that the set of all is the least state at rest (in fact the only one) are proved.'

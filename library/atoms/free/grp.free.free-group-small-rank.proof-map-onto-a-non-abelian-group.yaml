@@ -60,3 +60,11 @@ requires:
 - atom: grp.permutations.cycle
   capability: apply
   reason: Check that the two assigned permutations do not commute.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeUniversal2/VisibleImage.lean
+  declaration: Arche.Lessons.GroupProofs.FreeUniversal2.VisibleImage.rank_one_and_nonabelian
+  scope: 'For any group F with a map from X that has the universal property of a free group: if x is the only symbol,
+    n ↦ xⁿ is an isomorphism from ℤ to F, and if x and y are different symbols, xy and yx are different in F. The
+    proof follows the text, with the homomorphism to ℤ that sends x to 1 and the homomorphism to S₃ that sends x
+    to (1 2), y to (1 2 3) and the other symbols to the identity; that x generates is taken from the certificate
+    for uniqueness of free groups. The same for the group of reduced words is stated as a corollary.'

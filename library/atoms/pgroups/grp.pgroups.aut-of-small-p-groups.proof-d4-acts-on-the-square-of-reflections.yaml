@@ -34,8 +34,15 @@ requires:
   reason: The dihedral group of order eight has exactly eight automorphisms.
 - atom: grp.zoo.d4
   capability: apply
-  reason: The faithful action on the four reflections has image in the eight symmetries preserving the
-    opposite pairs of the square.
+  reason: The faithful action on the four reflections has image in the eight symmetries preserving the opposite
+    pairs of the square.
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: The inner automorphism group is the quotient by the centre and has order four and exponent two.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutActsOnASquare.lean
+  declaration: Arche.Lessons.PGroups.AutActsOnASquare.d4_acts_on_the_square_of_reflections
+  scope: Aut(D4) is isomorphic to D4, Inn(D4) is normal of index two and isomorphic to V4, and the quotient Out(D4)
+    has order two. The proof uses the faithful action on the square of the four reflections, as in the prose; that
+    there are exactly eight automorphisms, which the prose cites, is proved here by listing the maps that send r
+    to a power r^u with u odd and s to any reflection.

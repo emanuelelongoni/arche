@@ -40,14 +40,11 @@ source:
   last: 228
 cited_uses:
 - atom: grp.solvable.commutator
-  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general), [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.commutator-identities
-  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general), [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general), [[grp.solvable.derived-subgroup]].'
 proves: grp.pgroups.class-two-identities
 scope_review: reconciled
 references:
@@ -58,8 +55,8 @@ annotations:
   uses_note:
   - '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general), [[grp.solvable.derived-subgroup]].'
   packaging:
-  - Direct computation for parts 1 to 3; part 4 by induction on $m \ge 0$, and the negative exponents
-    reduced to the positive ones.
+  - Direct computation for parts 1 to 3; part 4 by induction on $m \ge 0$, and the negative exponents reduced to
+    the positive ones.
 requires:
 - atom: grp.solvable.commutator
   capability: apply
@@ -69,5 +66,11 @@ requires:
   reason: The product formulas can be read with conjugations trivial on central commutators.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Induction adds the correct commutator powers, and inverse powers extend the identities to negative
-    exponents.
+  reason: Induction adds the correct commutator powers, and inverse powers extend the identities to negative exponents.
+lean:
+  path: lean/Arche/Lessons/PGroups/ClassTwoCommutators.lean
+  declaration: Arche.Lessons.PGroups.ClassTwoCommutators.moveCentralCommutators
+  scope: The four numbered identities for all elements of a group whose commutators are central and for every integer
+    m, by the steps of the prose, including the induction for m at least 0 and the reduction of negative m to the
+    inverses. The remarks after the list (weaker hypotheses for parts 3 and 4, and the necessity of central commutators
+    for part 2) are not formalised; this proof does not treat them.

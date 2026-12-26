@@ -1,0 +1,20 @@
+id: lin.numeric.many-roundings
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Many roundings in one factor
+gist: A product of factors near one, some of them in the denominator, is a single factor near one.
+body: |-
+  Let $k\ge0$ be an integer and $0\le u<1$ with $ku<1$. Put
+  $$\gamma_k=\frac{ku}{1-ku}.$$
+  Let $|\delta_i|\le u$ and $\rho_i\in\{1,-1\}$ for $1\le i\le k$. Then
+  $$\prod_{i=1}^k(1+\delta_i)^{\rho_i}=1+\theta\qquad\text{with }|\theta|\le\gamma_k.$$
+  If $j\le k$, then $\gamma_j\le\gamma_k$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: Each rounding gives one factor of this kind.

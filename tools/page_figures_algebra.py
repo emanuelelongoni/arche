@@ -125,3 +125,28 @@ with Fig("there-and-back", 112) as f:
     f.arrow(100, 60, 192, 60, -26); f.arrow(192, 72, 100, 72, -26)
     f.text(146, 30, "_u_"); f.text(146, 106, "_v_")
     f.loop(92, 66); f.text(72, 50, "1_P_", size=12)
+
+# The numbers 0, ..., 14 by their remainders modulo 3 (rows) and modulo 5 (columns).
+with Fig("fifteen", 128) as f:
+    place = {(x % 3, x % 5): x for x in range(15)}
+    assert len(place) == 15 and place[1, 0] == 10 and place[0, 1] == 6
+    for s in range(5):
+        f.text(64 + 40 * s, 16, str(s), size=11)
+    for r in range(3):
+        f.text(20, 44 + 34 * r, str(r), size=11)
+        for s in range(5):
+            f.box(46 + 40 * s, 26 + 34 * r, 36, 28, "wash" if place[r, s] in (6, 10) else "l", 7)
+            f.text(64 + 40 * s, 45 + 34 * r, str(place[r, s]))
+
+# The three complex cube roots of 2, on a circle, with the real line.
+with Fig("three-places", 150) as f:
+    import cmath
+    cube = [2 ** (1 / 3) * cmath.exp(2j * cmath.pi * k / 3) for k in range(3)]
+    assert all(abs(z ** 3 - 2) < 1e-12 for z in cube)
+    x0, y0, u = 118, 76, 42
+    r = u * 2 ** (1 / 3)
+    f.path(f"M{x0 - r:.1f} {y0}A{r:.1f} {r:.1f} 0 1 1 {x0 + r:.1f} {y0}A{r:.1f} {r:.1f} 0 1 1 {x0 - r:.1f} {y0}", "l")
+    f.line(34, y0, 236, y0)
+    for z, kind in zip(cube, "abb"):
+        f.dot(x0 + u * z.real, y0 - u * z.imag, kind)
+    f.text(x0 + r + 8, y0 - 10, "∛2", "start"); f.text(x0 - 36, y0 - r - 2, "_ω_ ∛2", "end"); f.text(x0 - 36, y0 + r + 10, "_ω_² ∛2", "end")

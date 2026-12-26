@@ -1,0 +1,29 @@
+id: x.nt.mutual.deceiver
+kind: problem
+cluster: nt-mutual
+status: draft
+title: A number that passes for a square for a long time
+gist: Construct numbers that are no squares but are squares modulo all primes up to a given bound, and find the
+  first prime that notices.
+body: |-
+  Let $N\ge2$, let $P$ be the product of all primes up to $N$, and let $a=P+1$.
+
+  (a) Prove that $a$ is not a square, but that it is a square modulo every prime up to $N$.
+
+  (b) For $N=7$ and for $N=11$ find the smallest prime modulo which $a$ is not a square.
+
+  (c) Is there an integer $a$ that is not a square and is a square modulo every prime?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: It helps to calculate the symbols.
+exercises:
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+cue: hinted
+difficulty:
+- length

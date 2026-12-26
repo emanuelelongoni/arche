@@ -31,5 +31,11 @@ annotations:
 requires:
 - atom: grp.order.lattice
   capability: apply
-  reason: The lattice identities and the bound tests for meets and joins convert each comparison to simpler
-    inequalities.
+  reason: The lattice identities and the bound tests for meets and joins convert each comparison to simpler inequalities.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/LatticeLaws.lean
+  declaration: Arche.Lessons.GroupProofs.Order.LatticeLaws.lattice_inequalities
+  scope: Monotonicity with its consequence for two inequalities, both distributive inequalities and the modular
+    inequality, in every lattice. Each is proved as in the prose by testing a join on the joined elements and a
+    meet on the elements met, the dual forms being taken in the dual lattice. The remark that the reverse inequalities
+    can fail, which is an exercise, is left out.

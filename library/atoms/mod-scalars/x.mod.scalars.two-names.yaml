@@ -1,0 +1,29 @@
+id: x.mod.scalars.two-names
+kind: problem
+cluster: mod-scalars
+status: draft
+title: One relation over several rings
+gist: Compute what becomes of a group with two generators and one relation when other rings are made to act, and
+  find the fractions of a module among these constructions.
+body: |-
+  Let $M$ be the abelian group with the generators $a,b$ and the one relation $4a=6b$.
+
+  (a) For which prime numbers $p$ has the vector space $\mathbb Z/p\otimes M$ over $\mathbb Z/p$ the dimension $1$, and for which another one? What is the dimension of $\mathbb Q\otimes M$ over $\mathbb Q$?
+
+  (b) Is the map $M\to\mathbb Q\otimes M$, $m\mapsto1\otimes m$, injective?
+
+  (c) Let $R$ be a commutative ring with $1$, $D$ a subset that contains $1$ and with $s$ and $t$ also $st$, and $M$ an $R$-module. Show that $D^{-1}R\otimes_RM\cong D^{-1}M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.change
+  capability: apply
+  reason: Generators and relations are kept.
+exercises:
+- atom: mod.scalars.change
+  capability: apply
+cue: named
+difficulty:
+- length

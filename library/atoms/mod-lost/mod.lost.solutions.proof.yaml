@@ -1,0 +1,46 @@
+id: mod.lost.solutions.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Prescribe the values on the generators
+gist: A map is determined by its values on the generators, and the values are allowed exactly if they satisfy the
+  relations.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[mod.first.presented]] there is a linear map $u:M\to A$ with $u(x_j)=a_j$ for all $j$ if and only if the values satisfy a set of relations that generates all of them, and then there is only one. This says that $(a_1,\dots,a_n)\in S(A)$. The values of $u+u'$ are the sums of the values.
+
+  *Step 2.* Part (b) holds, since $(fu)(x_j)=f(a_j)$.
+
+  *Step 3.* Part (c) holds. If $\sum_jr_{ij}f(a_j)=0$, then $f\bigl(\sum_jr_{ij}a_j\bigr)=0$, so $\sum_jr_{ij}a_j=0$, because $f$ is injective. If $(b_1,\dots,b_n)\in S(B)$ and $g(b_j)=0$ for all $j$, then $b_j=f(a_j)$ for exactly one $a_j$, and by the first part $(a_1,\dots,a_n)\in S(A)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.solutions
+requires:
+- atom: mod.first.presented
+  capability: apply
+  reason: Parts (b) and (c).
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Maps and solutions
+- id: s2
+  output: Part (b) holds, since $(fu)(x_j)=f(a_j)$.
+  title: Going on along a map
+- id: s3
+  output: Part (c) holds.
+  title: From above to below
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Solutions.lean
+  declaration: Arche.Lessons.Next.N9Lost.Solutions.solutions
+  scope: 'Parts (a), (b) and (c) over any ring with 1, for any set of relations that generates all relations, and
+    the example Hom(Z/m, A) of the statement. The three steps follow the prose: the certified mod.first.presented,
+    part (c), gives existence and uniqueness of the map with prescribed values, and (c) is read off from injectivity
+    and exactness. The modules A, B, C lie in one common universe.'

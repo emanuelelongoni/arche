@@ -1,0 +1,53 @@
+id: x.fld.radical.cube-formula.solution
+kind: solution
+cluster: fld-radicals
+status: draft
+title: The product decides which cube roots belong together
+gist: Only pairs with the right product give roots, and the other pairs solve cubics whose coefficient is multiplied
+  by a cube root of 1.
+body: |-
+  *The answer*
+
+  Let $\omega=\frac{-1+\sqrt{-3}}2$. (a) $3$, $\frac{-3+\sqrt{-3}}2$, $\frac{-3-\sqrt{-3}}2$. (b) $4$, $-2+\sqrt3$, $-2-\sqrt3$. (c) Three. The others are the roots of $x^3-6\omega x-9$ and $x^3-6\omega^2x-9$.
+
+  *The argument*
+
+  *Step 1.* The roots in (a) are correct. Here $p=-6$ and $q=-9$. So $UV=2$, and $U^3$ and $V^3$ are the roots of $y^2-9y+8$, which are $8$ and $1$. Take $U=2$ and $V=1$. The roots are $U+V=3$, $\omega^2U+\omega V=\frac{-3-\sqrt{-3}}2$ and $\omega U+\omega^2V=\frac{-3+\sqrt{-3}}2$.
+
+  *Step 2.* The roots in (b) are correct. Here $UV=5$, and $U^3,V^3$ are the roots of $y^2-4y+125$, which are $2\pm11i$. We have $(2+i)^3=8+12i-6-i=2+11i$. So take $U=2+i$ and $V=2-i$, whose product is $5$. Then $U+V=4$. Since $\omega V$ is the complex conjugate of $\omega^2U$, $\omega^2U+\omega V$ is twice the real part of $\omega^2(2+i)=\frac{-1-i\sqrt3}2(2+i)$, which is $-2+\sqrt3$. In the same way $\omega U+\omega^2V=-2-\sqrt3$.
+
+  *Step 3.* Part (c) holds. The nine pairs are $U=2\omega^j$ and $V=\omega^k$. In general $(U+V)^3=3UV(U+V)+U^3+V^3$. So $U+V$ is a root of $x^3-3UVx-9$, where $UV=2\omega^{j+k}$. If $\omega^{j+k}=1$, this is the equation of (a). For the two other values of $\omega^{j+k}$ it is one of the other two equations. A number $x\ne0$ is a root of only one of the three, because two of them differ by a multiple of $x$, and $0$ is a root of none. So exactly the three sums with $\omega^{j+k}=1$ solve the equation in (a). For each of the three products the three sums are all roots of the equation, by (b) of [[fld.radical.cardano]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.radical.cube-formula
+requires:
+- atom: fld.radical.cardano
+  capability: apply
+  reason: The formula and the right pairs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The roots in (a) are correct.
+  title: The first cubic
+- id: s2
+  output: The roots in (b) are correct.
+  title: The second cubic
+- id: s3
+  output: Part (c) holds.
+  title: Nine sums
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/CubeFormula.lean
+  declaration: Arche.Lessons.Next.N3Radicals.CubeFormula.main
+  scope: 'All three parts over the complex numbers, with the certified fld.radical.cardano: the quadratic equations
+    for U^3 and V^3, the cubics of (a) and (b) as products of three linear factors, and (2+i)^3. In (c) the nine
+    pairs have nine different sums, exactly three of them solve (a), and for each cube root c of 1 the sums with
+    UV = 2c are exactly the roots of x^3 - 6cx - 9. That the nine sums are different is proved in addition to the
+    prose.'

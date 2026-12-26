@@ -53,3 +53,13 @@ requires:
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: The selected factor subgroups multiply to a subgroup of order the product of their orders.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/ConverseLagrange.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.ConverseLagrange.by_cyclic_factors
+  scope: 'For a finite CommGroup G and a divisor d of Nat.card G (positive automatically): G has a subgroup of order
+    d. Route of the atom: G is a product of cyclic groups (the existence half of the invariant factor theorem, proved
+    in InvariantFactors.lean from Mathlib''s decomposition into prime power cyclic groups), d is split into e_i
+    dividing n_i by induction on the number of factors with e_1 = gcd(d, n_1), each cyclic factor has a subgroup
+    of order e_i, and their product has order d. The product subgroup is formed in the external product and carried
+    to G by the isomorphism. The explanation of the hypotheses in the second paragraph of the claim and the example
+    C_6 × C_36 are left out.'

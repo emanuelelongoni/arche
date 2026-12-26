@@ -49,9 +49,16 @@ requires:
   reason: Choose a minimal normal subgroup of the ambient group inside the last nontrivial term.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Carry the chain into the smaller quotient, pull back its chief refinement and preserve the absence
-    of intermediate ambient normal subgroups.
+  reason: Carry the chain into the smaller quotient, pull back its chief refinement and preserve the absence of
+    intermediate ambient normal subgroups.
 - atom: grp.series.chief-iff-minimal-normal-factors
   capability: apply
   reason: Verify the pulled-back series is chief by checking its adjacent normal intervals, including the final
     minimal step.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/ChiefSeriesExist.lean
+  declaration: Arche.Lessons.GroupSeries.ChiefSeriesExist.by_minimal_normal_subgroup
+  scope: 'For a finite group: every normal series without repeated terms has a refinement that is a chief series,
+    and a chief series exists. It follows the prose: induction on the order, a minimal normal subgroup N inside
+    the last non-trivial term, a chief refinement of the image of the series in G/N, and its inverse image with
+    the trivial group added below N. The closing comparison of the two proofs is not formalised.'

@@ -1,0 +1,31 @@
+id: x.top.sheets.klein
+kind: problem
+cluster: top-sheets
+status: draft
+title: Wallpaper on a Klein bottle
+gist: The Klein bottle has the plane above it, its group of loops is not commutative, and of its three path connected
+  double coverings one is a torus.
+body: |-
+  Let $K$ be the set of the maps $(x,y)\mapsto(x+m,(-1)^my+n)$ of the plane $\mathbb R^2$ to itself with $m,n\in\mathbb Z$. They form a group. The space of orbits $Q=\mathbb R^2/K$ is the *Klein bottle*.
+
+  (a) Show that $\mathbb R^2\to Q$ is a covering and that the fundamental group of $Q$ is not commutative.
+
+  (b) How many path connected coverings with two sheets does $Q$ have, up to isomorphism? Which of them have a torus as the space above?
+
+  (c) Is there a covering of the torus $(S^1)^2$ by $Q$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.free-quotient
+  capability: read
+  reason: Quotients by groups that move small neighbourhoods off themselves.
+relations:
+- relation: illuminates
+  target: grp.free.eg-z2-and-klein-bottle-group
+  reason: The same group, seen as a group of loops.
+exercises:
+- atom: top.coverings.classification
+  capability: apply
+cue: hinted

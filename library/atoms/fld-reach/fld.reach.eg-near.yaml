@@ -1,0 +1,58 @@
+id: fld.reach.eg-near
+kind: example
+cluster: fld-reach
+status: draft
+title: As close as you like, and never there
+gist: Doubling and square roots come as close as one likes to the cube root of 2, and halving angles comes as close
+  as one likes to 20 degrees.
+body: |-
+  *The cube root*
+
+  Let $a_0=1$ and $a_{n+1}=\sqrt{\sqrt{2a_n}}$. The numbers $a_n$ can all be drawn, since one doubles and takes two square roots. The first values are $1$, $1.18920\ldots$, $1.24185\ldots$, $1.25538\ldots$, $1.25878\ldots$, $1.25963\ldots$
+
+  We have $a_n=2^{e_n}$ with $e_n=\frac13\left(1-\frac1{4^n}\right)$. This holds for $n=0$, and
+  $$e_{n+1}=\frac{1+e_n}4=\frac14+\frac1{12}-\frac1{12\cdot4^n}=\frac13\left(1-\frac1{4^{n+1}}\right) .$$
+  So $a_n$ increases and converges to $\sqrt[3]2=1.25992\ldots$, and it is always smaller.
+
+  *The angle*
+
+  Let $x_0=0°$ and $x_{n+1}=\frac{60°+x_n}4$. These angles can all be drawn, since one adds $60°$ and halves twice. They are $0°$, $15°$, $18.75°$, $19.6875°$, and so on. In the same way as before one sees that
+  $$x_n=20°\left(1-\frac1{4^n}\right) .$$
+  So $x_n$ converges to $20°$, and it is always smaller.
+
+  *What this shows*
+
+  By [[fld.draw.order]] the number $\sqrt[3]2$ cannot be drawn, and by [[geo.constructions.false-trisect.witness]] the angle of $20°$ cannot be drawn either. The two procedures are not the reason. A procedure of this kind can also come close to a number that is easy to draw. For example $e_n$ converges to $\frac13$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.arithmetic
+  capability: apply
+  reason: One may double a number and take square roots.
+- atom: fld.draw.order
+  capability: read
+  reason: The cube root of 2 cannot be drawn.
+- atom: geo.constructions.false-trisect.witness
+  capability: read
+  reason: The angle of 20 degrees cannot be drawn.
+relations:
+- relation: contrasts-with
+  target: fld.draw.order
+  reason: The cube root of 2 cannot be drawn, but it can be approached without limit.
+parts:
+- id: the-cube-root
+  title: The cube root
+- id: the-angle
+  title: The angle
+- id: what-this-shows
+  title: What this shows
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/Near.lean
+  declaration: Arche.Lessons.Next.N3Reach.Near.eg_near
+  scope: 'All claims on both sequences: every a_n and every angle x_n can be drawn, the first values with five digits
+    after the point, the closed forms by induction with e_{n+1} = (1 + e_n)/4, the limits ∛2 and 20°, and that all
+    terms are smaller. Neither limit can be drawn, by the certificates of fld.draw.order and geo.constructions.false-trisect.witness,
+    while e_n converges to 1/3, which can. An angle can be drawn if its cosine can be marked; the halving and adding
+    of angles is taken from the certificate of x.fld.reach.small-angles.solution.'

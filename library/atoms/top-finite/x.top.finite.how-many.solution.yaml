@@ -1,0 +1,58 @@
+id: x.top.finite.how-many.solution
+kind: solution
+cluster: top-finite
+status: draft
+title: One free ultrafilter for each set of the family
+gist: Two sets with a finite intersection cannot belong to the same free ultrafilter.
+body: |-
+  *The answer*
+
+  There are at least as many new points as real numbers. In particular they cannot be listed. No sequence of numbers reaches any of them.
+
+  *The argument*
+
+  *Step 1.* Every infinite set $A\subseteq\mathbb N$ belongs to a free ultrafilter. Consider the family that consists of $A$ and of all sets $\mathbb N\setminus F$ with $F$ finite. Finitely many of these sets have a common point, since the infinite set $A$ is not contained in a finite one. By [[top.compact.ultrafilter]] (a) some ultrafilter contains the family. It contains no finite set $F$, because it contains the complement.
+
+  *Step 2.* There are at least as many free ultrafilters as real numbers. For each set $A$ of the family in (b) choose a free ultrafilter that contains $A$. If the same ultrafilter were chosen for two different sets $A$ and $B$, it would contain $A\cap B$, which is finite. So different sets have different ultrafilters.
+
+  *Step 3.* A free ultrafilter $\mathcal U$ is not the limit of a sequence of numbers. A number $n$ is regarded as the ultrafilter of all sets with the element $n$, which contains the finite set $\{n\}$. So all terms of the sequence are different from $\mathcal U$, and by [[top.finite.standing-still]] it does not converge to $\mathcal U$. A neighbourhood of $\mathcal U$ contains some $\widehat A$ with $A\in\mathcal U$, and $\widehat A$ contains all numbers of $A$. The set $A$ is infinite, because $\mathcal U$ contains no finite set. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.finite.how-many
+requires:
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: A family of which any finitely many members have a common point lies in an ultrafilter.
+- atom: set.size.almost-disjoint
+  capability: apply
+  reason: It supplies as many infinite sets with finite intersections as there are real numbers.
+- atom: top.finite.standing-still
+  capability: apply
+  reason: Only sequences that finally stand still converge.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every infinite set $A\subseteq\mathbb N$ belongs to a free ultrafilter.
+  title: Every infinite set
+- id: s2
+  output: There are at least as many free ultrafilters as real numbers.
+  title: As many as real numbers
+  after:
+  - s1
+- id: s3
+  output: A free ultrafilter $\mathcal U$ is not the limit of a sequence of numbers.
+  title: Sequences of numbers
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/StandStill.lean
+  declaration: Arche.Lessons.Next.N4Finite.StandStill.how_many
+  scope: 'All three parts: every infinite set of natural numbers belongs to a free ultrafilter; the real numbers
+    inject into the set of free ultrafilters, which is therefore uncountable; a free ultrafilter is not the limit
+    of a sequence of numbers, although each of its neighbourhoods contains infinitely many numbers. The steps are
+    those of the prose. The almost disjoint family is taken from the certificate of set.size.almost-disjoint, the
+    ultrafilter that contains a given family from Mathlib, and the last part uses the certificate of top.finite.standing-still.'

@@ -18,6 +18,19 @@ source:
   original: true
 references: []
 proves: ring.spec.polynomial-units
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: The coefficients of an invertible polynomial are read modulo one prime ideal at a time. There the ring
+    is a domain and the polynomial is constant. So the higher coefficients lie in every prime ideal.
+  distance: 3
+  span:
+  - s2
+- atom: tech.look-through-every-map
+  citation: The coefficients are looked at modulo every prime ideal $P$. There a unit is a constant, so $a_1,\dots,a_n$
+    become $0$. Only nilpotent elements become $0$ modulo all prime ideals.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: ring.content.units
   capability: apply

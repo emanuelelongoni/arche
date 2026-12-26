@@ -48,15 +48,14 @@ references:
 - tech.take-a-minimal-normal-subgroup
 annotations:
   uses_note:
-  - '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]],
-    [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.series.chief-series-exists]].'
+  - '[[grp.cosets.core]], [[grp.homs.correspondence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
+    [[grp.series.chief-series-exists]].'
   packaging:
   - Direct; no induction.
 requires:
 - atom: grp.cosets.core
   capability: apply
-  reason: Choose the largest normal subgroup of G contained in M to obtain a core-free maximal subgroup in
-    the quotient.
+  reason: Choose the largest normal subgroup of G contained in M to obtain a core-free maximal subgroup in the quotient.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Preserve maximality and verify the image of M contains no nontrivial normal subgroup.
@@ -78,3 +77,11 @@ requires:
 - atom: grp.series.finite-normal-series-refine-to-chief-series
   capability: apply
   reason: Extend the normal section attached to such a minimal normal subgroup to a chief series of G.
+lean:
+  path: lean/Arche/Lessons/Solvable/MaximalSubgroupsOfSolvable.lean
+  declaration: Arche.Lessons.Solvable.MaximalSubgroupsOfSolvable.index_by_core
+  scope: 'The whole theorem for a finite solvable group: the index is a prime power p^k with k at least 1, every
+    minimal normal subgroup of the quotient by the core K has order equal to the index, and there is a chief factor
+    N/K of G of that order, which is a factor of some chief series of G. The proof follows the text without induction;
+    that a normal series refines to a chief series comes from an earlier certified file. The two closing remarks
+    of the theorem, which are separate atoms, and the comparison of the two proofs are not formalised.'

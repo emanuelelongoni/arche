@@ -52,3 +52,13 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: Recognise the double transpositions as even.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/KleinFour.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.KleinFour.byPairings
+  scope: 'The atom proves grp.permutations.klein-four-kernel-of-pairing-action: there are three partitions of the
+    four points into two pairs, S4 acts on them by images of the blocks, the kernel of the action (the permutations
+    fixing all three) is V = {e, d1, d2, d3}, V is normal in S4 and lies in A4. Points 1..n are 0..n-1 of Fin n.
+    The Lean proof follows the atom: V lies in the kernel by checking the d_i on the pairings, and conversely v^-1
+    s fixes the first point, hence the block of each pairing containing it, hence its partner in each pairing (partner),
+    so it is e; V is normal as a kernel. A pairing is the set of its blocks, with every point in exactly one block
+    of two points.'

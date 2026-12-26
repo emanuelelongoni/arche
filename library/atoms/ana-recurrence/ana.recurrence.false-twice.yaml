@@ -1,0 +1,16 @@
+id: ana.recurrence.false-twice
+kind: refuted-claim
+cluster: ana-recurrence
+status: draft
+title: Is a point that is back after n steps also back after 2n steps?
+gist: It is claimed that a return can simply be repeated, at the price of twice the error.
+body: Let $X$ be a compact metric space, $T:X\to X$ a homeomorphism, $x\in X$, $n\ge1$ and $\varepsilon>0$. If $d(T^n(x),x)<\varepsilon$,
+  then $d(T^{2n}(x),x)<2\varepsilon$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.multiple-recurrence
+  capability: read
+  reason: The true statement on several returns at equal steps, for some point and some time.

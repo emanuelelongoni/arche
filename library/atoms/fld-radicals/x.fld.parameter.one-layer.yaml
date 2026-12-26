@@ -1,0 +1,34 @@
+id: x.fld.parameter.one-layer
+kind: problem
+cluster: fld-radicals
+status: draft
+title: A loop that a root sign does not notice
+gist: Along one loop round two points every root sign of a function without zeros comes back, and all three roots
+  of a cubic have moved.
+body: |-
+  Let $f_t=x^3-3x+t$, and let $B$ be the plane without the points $2$ and $-2$. Let $\alpha$ be the loop from $0$ once round $2$ and back to $0$, and $\beta$ the one round $-2$, as in [[fld.parameter.star]] (b). Let $\gamma$ be the loop that runs through $\alpha$, then $\beta$, then $\alpha$ backwards, then $\beta$ backwards.
+
+  (a) Where do the three roots $0,\sqrt3,-\sqrt3$ of $f_0$ go along $\gamma$?
+
+  (b) Let $g:B\to\mathbb C$ be continuous without zeros, and let $m\ge1$. Take a number $\rho_0$ with $\rho_0^m=g(0)$ and follow it along $\gamma$ without a jump, so that it always is an $m$th root of $g(t)$. Show that it comes back to $\rho_0$.
+
+  (c) In the formula $x=u+\frac1u$ with $u^3=\frac12\bigl(-t+\sqrt{t^2-4}\bigr)$ follow first the square root and then $u$ along $\gamma$. Show that the square root comes back and that $u$ does not, whichever values one chooses at the beginning.
+
+  Hint for (b). What happens to $\rho_0$ along $\alpha$, and what happens to $\omega\rho_0$ if $\omega^m=1$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.star
+  capability: apply
+  reason: Loops round the excluded points, and what they do to the roots.
+- atom: fld.parameter.layers
+  capability: read
+  reason: The formula with two layers.
+exercises:
+- atom: fld.parameter.layers.proof
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

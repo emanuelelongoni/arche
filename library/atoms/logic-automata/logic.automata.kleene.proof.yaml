@@ -22,6 +22,18 @@ source:
   original: true
 references: []
 proves: logic.automata.kleene
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: The smallest set of languages is meant that contains the simplest ones and is closed under union, concatenation
+    and repetition. Seen from inside, it consists of the languages that finite automata recognise.
+  distance: 2
+  span: whole
+- atom: tech.follow-the-way-it-is-built
+  citation: The languages are built from the empty set, the empty word and single letters by unions, products and
+    stars. The simplest ones have small automata, and each operation leads from regular languages to a regular one.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: logic.automata.closure
   capability: apply

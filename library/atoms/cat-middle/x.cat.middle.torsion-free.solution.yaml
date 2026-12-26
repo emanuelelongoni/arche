@@ -1,0 +1,58 @@
+id: x.cat.middle.torsion-free.solution
+kind: solution
+cluster: cat-middle
+status: draft
+title: The middle arrow measures the missing divisors
+gist: If the second image contains a positive multiple of an element, it contains the element.
+body: |-
+  *The argument*
+
+  *Step 1.* For $f:A\to B$ one may take $Q=f(A)$ and $I=B_0$, the set of all $b\in B$ with $nb\in f(A)$ for some $n\ge1$, and the middle arrow is the inclusion of $f(A)$ in $B_0$. By [[cat.abelian.false-additive.witness]] the kernel is $N=\{a:f(a)=0\}$ and the cokernel is $B\to B/B_0$. If $na\in N$ with $n\ge1$, then $nf(a)=0$, so $a\in N$. So the cokernel of $N\to A$ is $A/N$, and this is $f(A)$. The kernel of $B\to B/B_0$ is $B_0$.
+
+  *Step 2.* In (a) the kernel is $\{0\}\times\mathbb Z$, the cokernel is $(x,y)\mapsto y$, and $B_0=\mathbb Z\times\{0\}$. With $Q=\mathbb Z$ and $q(a,b)=a$, and with $I=\mathbb Z$ and $m(x)=(x,0)$, the middle arrow is $a\mapsto2a$.
+
+  *Step 3.* Part (b) holds. The inclusion of $f(A)$ in $B_0$ is an isomorphism if and only if $B_0=f(A)$. The classes of finite order in $B/f(A)$ are those of the elements of $B_0$.
+
+  *Step 4.* Part (c) holds. The middle arrow is injective, so its kernel is $0$. Let $t:B_0\to T$ be a homomorphism in $\mathcal T$ that is $0$ on $f(A)$. If $nb\in f(A)$, then $nt(b)=0$, so $t(b)=0$. So the cokernel is $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.middle.torsion-free
+requires:
+- atom: cat.middle.abelian
+  capability: apply
+  reason: The middle arrow is found from its first part.
+- atom: cat.abelian.false-additive.witness
+  capability: apply
+  reason: Kernels and cokernels in this category are described there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f:A\to B$ one may take $Q=f(A)$ and $I=B_0$, the set of all $b\in B$ with $nb\in f(A)$ for some $n\ge1$,
+    and the middle arrow is the inclusion of $f(A)$ in $B_0$.
+  title: The two images in general
+- id: s2
+  output: In (a) the kernel is $\{0\}\times\mathbb Z$, the cokernel is $(x,y)\mapsto y$, and $B_0=\mathbb Z\times\{0\}$.
+  title: The example
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: When it is an isomorphism
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Nothing killed and nothing left over
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Middle/Torsion.lean
+  declaration: Arche.Lessons.Next.N6Middle.Torsion.torsion_free
+  scope: The general description of the middle arrow as the inclusion of f(A) in B_0, and parts (a), (b) and (c),
+    by the four steps of the prose, in the full subcategory of the abelian groups (in the lowest universe) in which
+    only 0 has finite order. Parts (b) and (c) hold for every choice of the kernels and cokernels; in (a) the kernel,
+    the cokernel, q, m and the unique middle arrow are the maps named in the text.

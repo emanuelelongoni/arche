@@ -1,0 +1,136 @@
+owner: dev.nt.quadratic.formulas.every-second-number
+piles:
+- name: at-three
+  title: Only zero at three?
+  show: 1
+  place: after the count of remainders
+  note: '*Look for something easy first.* A coefficient that is a square gives a solution at once. If there is none, suppose
+    that not all three numbers are divisible by $3$, and look modulo $3$ and modulo $9$.'
+  items:
+  - id: dev.nt.quadratic.formulas.every-second-number/only-zero-at-three
+    marks: {purpose: test-an-equation, capability: apply, about: [nt.quadratic.symbol, nt.padic.squares], needs: [], world: equations
+        of degree two, load: 2, belief: A coefficient divisible by the prime means that there is no solution.}
+    form: choice
+    many: true
+    question: Which of these equations have only the solution $x = y = z = 0$ in the $3$-adic numbers?
+    options:
+    - $z^2 = x^2 + 3y^2$
+    - $z^2 = 5x^2 + 6y^2$
+    - $z^2 = 3x^2 + 3y^2$
+    - $z^2 = 2x^2 + 5y^2$
+    - $z^2 = 2x^2 + 9y^2$
+    answer:
+    - 1
+    - 2
+    explanation: A solution other than zero can be multiplied by a power of $3$, so that all three numbers are $3$-adic
+      integers and not all are divisible by $3$. This is impossible for the second and the third equation. For $z^2 = 5x^2
+      + 6y^2$ we get $z^2 = 2x^2$ modulo $3$. So $3$ divides $x$ and $z$, and then $y$. For $z^2 = 3x^2 + 3y^2$ first $3$
+      divides $z$, and then it divides $x^2 + y^2$, and so $x$ and $y$. The first and the last equation have a solution
+      because $1$ and $9$ are squares. In $z^2 = 2x^2 + 5y^2$ both coefficients are units, and $1 = 2 \cdot 1 + 5 \cdot
+      1$ modulo $3$. The derivative $2z$ of $z^2$ is not divisible by $3$ at $z = 1$, so the lemma of Hensel gives a true
+      solution.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EverySecondNumber.lean
+      declaration: Arche.Drills.Items.EverySecondNumber.only_zero_at_three
+      scope: In the 3-adic numbers the second and the third equation have only the solution zero, and each of the three
+        others has another one, the fourth with x = y = 1. For the second and the third equation it is proved that 3 divides
+        all three numbers in every solution in 3-adic integers, in the steps of the explanation. Whenever a coefficient
+        is a square there is a solution other than zero.
+- name: halves
+  title: Inside or outside?
+  show: 1
+  place: after the proof that the index is two
+  note: '*A rule like that of signs.* Give each number $n$ the sign $(a, n)$. The sign of a product is the product of the
+    signs. Do not forget that $-a$ has a sign too.'
+  items:
+  - id: dev.nt.quadratic.formulas.every-second-number/products-of-two
+    marks: {purpose: use-the-subgroup, capability: apply, about: [nt.quadratic.formulas], needs: [], world: equations of
+        degree two, load: 2, belief: 'If two equations fail, the equation for the product fails too.'}
+    form: choice
+    many: true
+    question: In the field $\mathbb{Q}_p$ let $(a, b)$ be $1$ if $z^2 = ax^2 + by^2$ has a solution other than zero, and
+      $-1$ if not. Let $(a, b) = (a, c) = -1$ and $(a, d) = 1$, for numbers $a, b, c, d$ other than $0$. Which of these
+      symbols are $1$?
+    options:
+    - $(a, bc)$
+    - $(a, bd)$
+    - $(a, \frac bc)$
+    - $(a, bcd)$
+    - $(a, -ab)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'This is the Hilbert symbol, and it respects products: $(a, nm) = (a, n)(a, m)$. So $(a, bc) = (-1)(-1)
+      = 1$ and $(a, bcd) = 1$, but $(a, bd) = -1$. Since $\frac bc$ is $bc$ divided by the square $c^2$, we have $(a, \frac
+      bc) = 1$. And $(a, -a) = 1$, because $x = y = 1$ and $z = 0$ is a solution. So $(a, -ab) = (a, b) = -1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EverySecondNumber.lean
+      declaration: Arche.Drills.Items.EverySecondNumber.products_of_two
+      scope: 'For every prime p and all a, b, c, d other than 0 in the p-adic numbers with the given symbols, the five symbols
+        are 1, -1, 1, 1, -1. The rules used in the explanation are proved too: the symbol respects products, a square factor
+        changes nothing, and (a, -a) = 1. Such numbers b, c, d exist for every a other than 0 that is not a square.'
+- name: values
+  title: Compute the symbol
+  show: 2
+  place: after the example at all places
+  note: '*Take the numbers apart.* Write each number as a product of a few simple ones, up to squares. Then multiply the
+    symbols of all pairs.'
+  items:
+  - id: dev.nt.quadratic.formulas.every-second-number/symbols-at-seven
+    marks: {purpose: compute-at-an-odd-prime, capability: apply, about: [nt.quadratic.formulas], needs: [], world: equations
+        of degree two, load: 2, belief: The symbol of a number with itself is one.}
+    form: numbers
+    question: In $\mathbb{Q}_7$ let $(a, b)$ be $1$ if $z^2 = ax^2 + by^2$ has a solution other than zero, and $-1$ if not.
+      Find these symbols.
+    rows:
+    - $(7, -1)$
+    - $(7, 2)$
+    - $(7, 7)$
+    - $(21, 14)$
+    answer:
+    - -1
+    - 1
+    - -1
+    - 1
+    explanation: The squares modulo $7$ other than $0$ are $1$, $2$ and $4$. For a unit $u$ the symbol $(7, u)$ is $1$ exactly
+      if $u$ is a square modulo $7$. So $(7, -1) = -1$ and $(7, 2) = 1$. Since $(a, -a) = 1$, we have $(7, 7) = (7, -1)(7,
+      -7) = -1$. For the last one $(3, 14) = (3, 7)(3, 2) = -1$, because $3$ is not a square modulo $7$ and $(3, 2) = 1$
+      for two units, and $(7, 14) = (7, 7)(7, 2) = -1$, and the product is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EverySecondNumber.lean
+      declaration: Arche.Drills.Items.EverySecondNumber.symbols_at_seven
+      scope: 'The four symbols in the 7-adic numbers, and each step of the explanation: the squares modulo 7, that for an
+        integer n not divisible by 7 the symbol (7, n) is 1 exactly if n is a square modulo 7, and the products and values
+        for (7, 7), (3, 14), (7, 14) and (21, 14).'
+  - id: dev.nt.quadratic.formulas.every-second-number/symbols-at-two
+    marks: {purpose: compute-at-two, capability: apply, about: [nt.quadratic.formulas], needs: [], world: equations of degree
+        two, load: 2, belief: 'Two odd numbers always have the symbol one, as at an odd prime.'}
+    form: choice
+    many: true
+    question: In $\mathbb{Q}_2$ let $(a, b)$ be $1$ if $z^2 = ax^2 + by^2$ has a solution other than zero, and $-1$ if not.
+      Among the numbers $-1$, $2$ and $5$ only $(-1, -1)$ and $(2, 5)$ are $-1$. An odd number that leaves the remainder
+      $1$ modulo $8$ is a square in $\mathbb{Q}_2$. Which of these symbols are $-1$?
+    options:
+    - $(3, 3)$
+    - $(3, 5)$
+    - $(2, 3)$
+    - $(-1, 3)$
+    - $(5, 7)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Up to squares $3$ is $-5$ and $7$ is $-1$, since $-15$ and $-7$ leave the remainder $1$ modulo $8$. So
+      $(3, 3) = (-1, -1)(-1, 5)^2(5, 5) = -1$ and $(3, 5) = (-1, 5)(5, 5) = 1$. Further $(2, 3) = (2, -1)(2, 5) = -1$ and
+      $(-1, 3) = (-1, -1)(-1, 5) = -1$. And $(5, 7) = (5, -1) = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EverySecondNumber.lean
+      declaration: Arche.Drills.Items.EverySecondNumber.symbols_at_two
+      scope: 'The five symbols in the 2-adic numbers. The facts given in the question are proved, namely the six symbols
+        of the numbers -1, 2 and 5, and that an integer with the remainder 1 modulo 8 is a square. So are the steps of the
+        explanation: 3 is -5 and 7 is -1 up to squares, and the products.'

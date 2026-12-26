@@ -1,0 +1,69 @@
+id: fld.layers.rings-of-maps.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: A dual basis, and every value is a constant
+gist: A basis of the ring can be chosen together with elements at which it takes the values 0 and 1, and then all
+  values of the basis lie in the small field.
+body: |-
+  *The argument*
+
+  The set $M$ is a subfield: it is closed under sums, products and negatives, it contains $1$, and for $m\ne0$ in $M$ we have $m\,T(m^{-1}y)=T(y)$.
+
+  *Step 1.* There are a basis $E_1,\dots,E_r$ of $A$ over $L$ and elements $x_1,\dots,x_r\in L$ with $E_i(x_i)=1$ and $E_i(x_j)=0$ for $i\ne j$. Let $F_1,\dots,F_r$ be any basis. The vectors $(F_1(x),\dots,F_r(x))$ with $x\in L$ span $L^r$. Otherwise there would be $c_1,\dots,c_r\in L$, not all $0$, with $\sum c_iF_i(x)=0$ for all $x$, against the independence of the $F_i$. So there are $x_1,\dots,x_r$ for which the matrix $(F_i(x_j))$ is invertible. Multiplying the column of the $F_i$ by its inverse gives the $E_i$. It follows that every $T\in A$ is
+  $$T=\sum_kT(x_k)E_k, \qquad(1)$$
+  because the coefficient of $E_k$ is found by inserting $x_k$.
+
+  *Step 2.* All values $E_i(y)$ with $y\in L$ lie in $M$. Let $T\in A$ and $w\in L$. The map $T\circ\ell_w\circ E_i$ is in $A$. Its value at $x_k$ is $T(w)$ for $k=i$ and $0$ otherwise. By (1) it is $T(w)E_i$. So $T(w\,E_i(y))=T(w)E_i(y)$ for all $w$ and all $T$, and this says that $E_i(y)\in M$.
+
+  *Step 3.* The elements $x_1,\dots,x_r$ are a basis of $L$ over $M$, so $[L:M]=r$. The identity is in $A$, and (1) for it is $y=\sum_kE_k(y)x_k$. By the second step the $x_k$ span $L$ over $M$. If $\sum_km_kx_k=0$ with $m_k\in M$, then applying $E_i$, which is linear over $M$ by the definition of $M$, gives $m_i=0$.
+
+  *Step 4.* The ring $A$ consists of all maps that are linear over $M$. Each $T\in A$ is linear over $M$. A map that is linear over $M$ is determined by its values at $x_1,\dots,x_r$, so the space of these maps has the dimension $r$ over $L$, and it contains $A$, which has the same dimension. This proves (a).
+
+  *Step 5.* Part (b) holds. Let $M$ be a subfield with $[L:M]=r$ finite, and let $A$ be the ring of all maps that are linear over $M$. Its dimension over $L$ is $r$. The field that belongs to $A$ by (a) contains $M$ and also has the degree $r$ below $L$, so it is $M$. By (a) the other composition is the identity as well. Maps that are linear over a larger field are linear over a smaller one. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.rings-of-maps
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: A linear map is determined by its values on a basis, and these can be prescribed.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a basis $E_1,\dots,E_r$ of $A$ over $L$ and elements $x_1,\dots,x_r\in L$ with $E_i(x_i)=1$
+    and $E_i(x_j)=0$ for $i\ne j$.
+  title: A dual basis
+- id: s2
+  output: All values $E_i(y)$ with $y\in L$ lie in $M$.
+  title: The values lie in the subfield
+  after:
+  - s1
+- id: s3
+  output: The elements $x_1,\dots,x_r$ are a basis of $L$ over $M$, so $[L:M]=r$.
+  title: The degree
+  after:
+  - s2
+- id: s4
+  output: The ring $A$ consists of all maps that are linear over $M$.
+  title: All linear maps
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The correspondence
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/RingsOfMaps.lean
+  declaration: Arche.Lessons.Next.N3Layers.RingsOfMaps.ringsOfMaps
+  scope: 'Parts (a) and (b) for every field L. (a) is the degree dim_L A of L over M and the equality of A with
+    the set of all maps that are linear over M; (b) is an order-reversing bijection between the subfields M with
+    [L:M] finite and the subrings of the ring of additive maps that contain all multiplications and have finite
+    dimension over L. The five steps of the prose are followed: the vectors of values that span L^r, the dual basis
+    by the inverse matrix, the composite T∘ℓ_w∘E_i, the basis x_1, …, x_r over M, and the comparison of dimensions.
+    That a linear map has arbitrary values on a basis is taken from Mathlib.'

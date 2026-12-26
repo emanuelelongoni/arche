@@ -82,8 +82,16 @@ requires:
   reason: Identify the second factor with the quotient by the normal factor.
 - atom: grp.homs.inner-automorphisms
   capability: apply
-  reason: Identify the automorphism group with G because all automorphisms are inner and the centre is
-    trivial.
+  reason: Identify the automorphism group with G because all automorphisms are inner and the centre is trivial.
 - atom: grp.products.centraliser-of-regular-representation
   capability: apply
   reason: Recognise the second factor as the right translations in the permutation representation.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/CompleteSplitsOff.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.CompleteSplitsOff.aCompleteNormalSubgroupSplitsOff
+  scope: 'For any complete group G: Hol(G) is the internal direct product of the copy of G and its centraliser,
+    both are isomorphic to G, Hol(G) is isomorphic to G x G, and in Sym(G) the two factors are the left and the
+    right translations. The proof follows the text: the general fact on a complete normal subgroup of any group
+    is assembled in the same file from three lemmas of an earlier Archē file, and the second factor is identified
+    through the quotient of Hol(G) by the copy of G. The translations come from the certified theorem on the centraliser
+    of the regular representation.'

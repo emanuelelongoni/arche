@@ -35,8 +35,15 @@ annotations:
 requires:
 - atom: grp.products.maps-into-product
   capability: apply
-  reason: Construct the map to the ordinary product and use uniqueness of maps into it to identify one
-    composite with the identity.
+  reason: Construct the map to the ordinary product and use uniqueness of maps into it to identify one composite
+    with the identity.
 - atom: grp.foundations.isomorphic-groups
   capability: apply
   reason: Conclude that the projection-compatible maps are isomorphisms from their being mutual inverses.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/UniversalProperty.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.UniversalProperty.property_determines_product
+  scope: If a group P with homomorphisms q_1 and q_2 has the universal property, then x to (q_1(x), q_2(x)) is an
+    isomorphism onto G x H, and it is the only homomorphism, and the only isomorphism, compatible with the projections.
+    As in the text, maps in both directions are taken from the two properties and both composites are identities
+    by uniqueness. 'For every group K' is read in a universe large enough to contain P, G and H.

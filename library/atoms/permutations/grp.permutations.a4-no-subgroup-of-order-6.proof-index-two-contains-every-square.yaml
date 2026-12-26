@@ -34,6 +34,12 @@ annotations:
   - '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
   packaging:
   - Contradiction.
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: If $H$ had order 6, the quotient $A_4/H$ would have order 2, and there every square is trivial. So $H$
+    would contain all squares, among them the eight 3-cycles, which is too many.
+  distance: 2
+  span: whole
 relations:
 - relation: uses
   target: grp.cosets.index-two-contains-squares
@@ -54,3 +60,12 @@ requires:
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
   reason: Count the eight 3-cycles that cannot all fit into six elements.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A4NoSix.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A4NoSix.bySquares
+  scope: 'All of the claim: |A4| = 12; no subgroup H of A4 has order 6; H has order 6 iff it has index 2, and no
+    H has index 2; and the converse of Lagrange''s theorem fails for finite groups. Points 1..4 are 0..3 of Fin
+    4. The Lean proof follows the atom: H has index 2 and is normal, the quotient has order 2 so every square lies
+    in H, a 3-cycle c is the square of its inverse, there are eight 3-cycles, and with e that makes nine elements
+    in H. Mathlib supplies normality at index 2, the count of 3-cycles in A4 and the quotient group. That (a c b)
+    is the inverse of (a b c) is used in the form c^3 = e instead of following points.'

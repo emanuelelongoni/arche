@@ -42,15 +42,28 @@ annotations:
   - (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
   packaging:
   - 'Direct: a bijection with a known group.'
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The finite subsets of an infinite set $X$ form a group under symmetric difference. A bijection from
+    $X$ to this group carries the group operation over to $X$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.group
   capability: apply
-  reason: The finite subsets form a group under symmetric difference and a bijection transports its group
-    operation.
+  reason: The finite subsets form a group under symmetric difference and a bijection transports its group operation.
 - atom: grp.order.axiom-of-choice
   capability: apply
   reason: A simultaneous choice lists the members of each nonempty finite subset of an infinite set.
 - atom: grp.order.well-ordering-theorem
   capability: apply
-  reason: A well-order supplies a countably infinite sequence of distinct points of the infinite set by
-    repeatedly taking a least unused point.
+  reason: A well-order supplies a countably infinite sequence of distinct points of the infinite set by repeatedly
+    taking a least unused point.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GroupsOnEverySet.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GroupsOnEverySet.every_set_a_group
+  scope: Every non-empty set carries a group structure, with Lean's axiom of choice in the place of the assumption.
+    As in the prose, a finite set is matched with Z/n and an infinite one with the group of its finite subsets under
+    symmetric difference, by the injection through chosen listings and the maps from X^n to X, and the structure
+    is transported. The two facts quoted in the prose, a bijection from X x X to X and the Schroeder-Bernstein theorem,
+    are taken from Mathlib, as is a countably infinite subset.

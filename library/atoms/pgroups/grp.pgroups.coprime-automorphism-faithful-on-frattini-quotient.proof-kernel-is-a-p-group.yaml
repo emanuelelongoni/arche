@@ -35,5 +35,12 @@ requires:
   reason: Automorphisms acting trivially on the quotient form a p-group.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The order of an element of this kernel divides its p-power order and is coprime to p, so it
-    is one.
+  reason: The order of an element of this kernel divides its p-power order and is coprime to p, so it is one.
+lean:
+  path: lean/Arche/Lessons/PGroups/CoprimeAutomorphisms.lean
+  declaration: Arche.Lessons.PGroups.CoprimeAutomorphisms.kernel_is_a_p_group
+  scope: Both forms for every prime p and every finite p-group, together with the embedding of A in the invertible
+    d by d matrices over the field with p elements, where d is the least number of generators. As in the prose,
+    the order of the kernel of rho is a power of p (taken from the certificate of the theorem on the action on G/Phi(G)),
+    so its intersection with a subgroup of order prime to p is trivial. The closing remark that the hypotheses cannot
+    be weakened is not formalised.

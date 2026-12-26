@@ -1,0 +1,105 @@
+owner: dev.ring.near.idempotent.both-ranks
+piles:
+- name: repair
+  title: Let the matrix do it
+  show: 2
+  place: before "A determinant that knows the rank"
+  note: '*Do not solve equations.* To make a vector fixed, apply the matrix to it. To make it go to zero, subtract its image.'
+  items:
+  - id: dev.ring.near.idempotent.both-ranks/repair-the-basis
+    marks: {purpose: repair-with-the-matrix, capability: apply, about: [ring.near.idempotent], needs: [], world: integers,
+      load: 1, belief: The unit vectors are the basis in which E is diagonal.}
+    form: numbers
+    question: The matrix $E = \begin{pmatrix} 4 & 6 \\ -2 & -3 \end{pmatrix}$ over $\mathbb Z$ is equal to its square. Let
+      $u_1 = \binom10$ and $u_2 = \binom01$, and put $w_1 = Eu_1$ and $w_2 = u_2 - Eu_2$.
+    rows:
+    - the first entry of $w_1$
+    - the first entry of $w_2$
+    - the determinant of the matrix with the columns $w_1, w_2$
+    answer:
+    - 4
+    - -6
+    - 4
+    explanation: We have $w_1 = \binom4{-2}$ and $w_2 = \binom01 - \binom6{-3} = \binom{-6}4$. The determinant is $4 \cdot
+      4 - (-6)(-2) = 4$. So where one may divide by $2$, these two vectors are a basis in which $E$ is diagonal with the
+      entries $1$ and $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BothRanks.lean
+      declaration: Arche.Drills.Items.BothRanks.repair_the_basis
+      scope: To be written.
+  - id: dev.ring.near.idempotent.both-ranks/what-the-repair-needs
+    marks: {purpose: repair-with-the-matrix, capability: explain, about: [ring.near.idempotent], needs: [], world: commutative
+        rings, load: 2, belief: The equation spreads from the point to the ring.}
+    form: choice
+    question: Let $E^2 = E$, and let $u$ be a vector over $R$ with $Eu = u$ at the point $P$. One replaces $u$ by $w = Eu$.
+      Why is $Ew = w$ over the whole ring?
+    options:
+    - Because $Eu = u$ holds at $P$, and so also near $P$.
+    - Because $w$ and $u$ are equal at $P$.
+    - Because $E^2 = E$.
+    - Because the determinant is not zero at $P$.
+    notes:
+    - An equation at a point need not hold near it.
+    - This is true, but it is not the reason.
+    - ''
+    - This shows that the new vectors are a basis near $P$.
+    answer: 2
+    explanation: '$Ew = E(Eu) = E^2u = Eu = w$. This uses nothing about $u$ and nothing about $P$. That $Eu = u$ holds at
+      $P$ is needed for something else: it shows that $w$ and $u$ are equal at $P$, so that the new vectors are still a
+      basis there.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BothRanks.lean
+      declaration: Arche.Drills.Items.BothRanks.what_the_repair_needs
+      scope: To be written.
+- name: ranks
+  title: Read off the rank
+  show: 2
+  place: before "The modules behind the matrices"
+  note: '*Only one coefficient survives.* At each point exactly one of the coefficients is 1 and the others are 0. Its place
+    is the rank.'
+  items:
+  - id: dev.ring.near.idempotent.both-ranks/rank-from-the-polynomial
+    marks: {purpose: rank-from-idempotents, capability: apply, about: [ring.near.rank-idempotents], needs: [], world: integers,
+      load: 1, belief: The rank is the degree of the polynomial.}
+    form: numbers
+    question: Over $\mathbb Z/15$ let $\det(1 + (T - 1)E) = 10T + 6T^2$, where $E^2 = E$. What is the rank of $E$?
+    rows:
+    - modulo $3$
+    - modulo $5$
+    answer:
+    - 1
+    - 2
+    explanation: Modulo $3$ the polynomial is $T$, because $10 = 1$ and $6 = 0$. Modulo $5$ it is $T^2$, because $10 = 0$
+      and $6 = 1$. The exponents are the ranks.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BothRanks.lean
+      declaration: Arche.Drills.Items.BothRanks.rank_from_the_polynomial
+      scope: To be written.
+  - id: dev.ring.near.idempotent.both-ranks/only-trivial-idempotents
+    marks: {purpose: rank-from-idempotents, capability: explain, about: [ring.near.rank-idempotents, ring.near.idempotent],
+      needs: [], world: commutative rings, load: 2, belief: 'If the rank is constant, the image has a basis.'}
+    form: choice
+    question: Let $R$ be a commutative ring with $1 \ne 0$ whose only idempotents are $0$ and $1$, and let $E$ be a square
+      matrix over $R$ with $E^2 = E$. What follows?
+    options:
+    - $E$ is $0$ or $1$.
+    - $E$ has the same rank at every prime ideal.
+    - $E$ is diagonal in some basis of $R^n$.
+    - The image of $E$ has a basis.
+    notes:
+    - Think of a diagonal matrix with the entries $1$ and $0$.
+    - ''
+    - Think of the matrix with $\sqrt{-5}$.
+    - Think of the matrix with $\sqrt{-5}$.
+    answer: 1
+    explanation: This is part (c) of the theorem. The matrix with $\sqrt{-5}$ on this page shows that $E$ need not be diagonal
+      in any basis and that its image need not have a basis. Its ring is a domain, so the only idempotents are $0$ and $1$.
+      And a matrix with $E^2 = E$ need not be $0$ or $1$ even over a field.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BothRanks.lean
+      declaration: Arche.Drills.Items.BothRanks.only_trivial_idempotents
+      scope: To be written.

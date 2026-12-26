@@ -567,3 +567,54 @@ with Fig("surface", 292) as f:
             f.dot(X[p], TOP[p], "a", 6)
     f.text(218, Y(0) + 4, "_X_", "start", 12); f.text(218, Y(5) - 9, "_X_ − 5", "start", 12)
     f.text(218, Y(7) + 4, "_X_ − 7", "start", 12); f.text(218, Y(8) - 8, "_X_² + 1", "start", 12)
+
+# ---------------------------------------------------------------- If one generator is enough near every point, is one enough?
+folder("dev.ring.near.twist.one-for-all")
+
+with Fig("pieces", 150) as f:
+    f.box(10, 26, 150, 84, "wash", 40)
+    f.path("M136 26H206a40 42 0 0 1 0 84H136a40 42 0 0 1 0 -84", "l")
+    f.text(56, 73, "2"); f.text(208, 73, "1 + √−5", size=13)
+    f.arrow(110, 68, 152, 68, 0, "l", (0, 0)); f.text(131, 58, "_c_")
+    f.text(62, 134, "divide by 2", size=12); f.text(196, 134, "divide by 3", size=12)
+
+with Fig("strip", 220) as f:
+    cx, cy, r, h = 128, 108, 66, 22
+    f.path(f"M{cx - r} {cy}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0", "h")
+    for k in range(24):
+        t = 2 * math.pi * k / 24
+        x, y = cx + r * math.cos(t), cy - r * math.sin(t)
+        u, v = h * math.cos(t / 2), -h * math.sin(t / 2)
+        f.line(x - u, y - v, x + u, y + v, "l")
+        f.dot(x + u, y + v, "a", 2.8)
+
+# ---------------------------------------------------------------- How many generators does an ideal need?
+folder("dev.ring.near.complete.name-any-element")
+
+with Fig("pins", 176) as f:
+    for x, zero, name in ((44, False, "(2, 1 + √−5)"), (128, True, "(3, 1 + √−5)"), (212, False, "(3, 1 − √−5)")):
+        f.line(x, 18, x, 130, "l")
+        f.line(x - 7, 100, x + 7, 100, "l"); f.text(x + 16, 104, "0", size=12)
+        f.dot(x, 100 if zero else 48, "c" if zero else "a", 5)
+        f.text(x, 158, name, size=11)
+    f.line(8, 136, 248, 136, "h")
+
+# ---------------------------------------------------------------- What can a matrix with E² = E look like?
+folder("dev.ring.near.idempotent.both-ranks")
+
+with Fig("stroke", 170) as f:
+    f.line(14, 132, 236, 58, "l"); f.text(236, 48, "image", "end", 13)
+    f.line(60, 14, 100, 154, "h"); f.text(56, 28, "kernel", "end", 13)
+    # the origin is the common point of the two lines
+    s = 132 + 14 * 74 / 222
+    ox = (s - 14 + 60 * 3.5) / (3.5 + 74 / 222); oy = 14 + (ox - 60) * 3.5
+    f.dot(ox, oy, "a", 3.6)
+    vx, vy = 168, 46
+    # the projection along the kernel: v + m (40, 140) on the image line
+    m = (s - vy - 74 / 222 * vx) / (140 + 74 / 222 * 40)
+    px, py = vx + 40 * m, vy + 140 * m
+    assert abs(py - (s - 74 / 222 * px)) < 1e-6
+    f.arrow(ox, oy, vx, vy, 0, "l", (5, 5)); f.arrow(ox, oy, px, py, 0, "l", (5, 5))
+    f.arrow(vx, vy, px, py, 0, "x", (3, 5))
+    f.dot(vx, vy, "c"); f.dot(px, py)
+    f.text(vx - 4, vy - 10, "_v_"); f.text(px + 8, py + 20, "_Ev_")

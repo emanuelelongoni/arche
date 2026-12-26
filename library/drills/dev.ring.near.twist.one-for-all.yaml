@@ -1,0 +1,112 @@
+owner: dev.ring.near.twist.one-for-all
+piles:
+- name: matrices
+  title: Two equations
+  show: 2
+  place: before "The line at half the angle"
+  note: '*Which element may be a denominator?* On each piece ask what has become a unit, and which of the generators is
+    then a multiple of the other.'
+  items:
+  - id: dev.ring.near.twist.one-for-all/complete-the-matrix
+    marks: {purpose: trace-one-determinant-zero, capability: apply, about: [ring.near.trace-one], needs: [], world: integers,
+      load: 1, belief: A matrix that is equal to its square has only the entries 0 and 1.}
+    form: numbers
+    question: Find the integer $b$ for which $\begin{pmatrix} a & b \\ c & 1 - a \end{pmatrix}$ is equal to its square.
+    rows:
+    - $a = 4$, $c = 2$
+    - $a = -2$, $c = 3$
+    - $a = 5$, $c = 4$
+    - $a = 7$, $c = -6$
+    answer:
+    - -6
+    - -2
+    - -5
+    - 7
+    explanation: The determinant must be $0$, so $bc = a(1 - a)$. This gives $2b = -12$, $3b = -6$, $4b = -20$ and $-6b
+      = -42$. As the trace is $1$, the matrix is then equal to its square.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneForAll.lean
+      declaration: Arche.Drills.Items.OneForAll.complete_the_matrix
+      scope: To be written.
+  - id: dev.ring.near.twist.one-for-all/where-is-it-enough
+    marks: {purpose: generator-on-a-piece, capability: apply, about: [ring.near.trace-one], needs: [], world: quadratic
+        integers, load: 2, belief: 'If one may divide by one of the generators, each of them is enough.'}
+    form: choice
+    question: Let $J$ be the ideal that $3$ and $1 + \sqrt{-5}$ generate in the ring of the numbers $x + y\sqrt{-5}$. Where
+      is $1 + \sqrt{-5}$ alone a generator?
+    options:
+    - where one may divide by $2$
+    - where one may divide by $3$
+    - where one may divide by $5$
+    - everywhere
+    notes:
+    - ''
+    - Then $3$ is a unit. Is $1 + \sqrt{-5}$ one too?
+    - Is $3$ a multiple of $1 + \sqrt{-5}$ if one may divide by $5$?
+    - The number $\frac{3}{1 + \sqrt{-5}} = \frac{1 - \sqrt{-5}}2$ is not in the ring.
+    answer: 0
+    explanation: Where one may divide by $2$, we have $3 = \frac12(1 - \sqrt{-5})(1 + \sqrt{-5})$, so $3$ is a multiple
+      of $1 + \sqrt{-5}$. Where one may divide by $3$, the ideal is everything. But $1 + \sqrt{-5}$ is not a unit there,
+      since it lies in the prime ideal of $2$ and $1 + \sqrt{-5}$, which does not contain $3$. This prime ideal does not
+      contain $5$ either, so dividing by $5$ does not help.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneForAll.lean
+      declaration: Arche.Drills.Items.OneForAll.where_is_it_enough
+      scope: To be written.
+- name: untwist
+  title: No twist
+  show: 2
+  place: before "What to take with you"
+  note: '*Look at the factors.* With unique factorisation the greatest common divisor is a generator, if the two equations
+    hold. Without the two equations it need not be.'
+  items:
+  - id: dev.ring.near.twist.one-for-all/generator-over-the-integers
+    marks: {purpose: generator-from-gcd, capability: apply, about: [ring.near.factorial-untwists], needs: [], world: integers,
+      load: 1, belief: 'As a and d have the sum 1, the ideal is everything.'}
+    form: numbers
+    question: Let $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ be equal to its square, with integers as entries and the
+      trace $1$. The ideal of $a$ and $b$ consists of the multiples of a positive integer $g$. Which one?
+    rows:
+    - $a = 3$, $b = 2$
+    - $a = 4$, $b = 6$
+    - $a = -5$, $b = 10$
+    - $a = 10$, $b = 15$
+    answer:
+    - 1
+    - 2
+    - 5
+    - 5
+    explanation: 'It is the greatest common divisor of $a$ and $b$. The missing entries exist: $c$ is $-3$, $-2$, $-3$ and
+      $-6$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneForAll.lean
+      declaration: Arche.Drills.Items.OneForAll.generator_over_the_integers
+      scope: To be written.
+  - id: dev.ring.near.twist.one-for-all/no-matrix
+    marks: {purpose: generator-from-gcd, capability: explain, about: [ring.near.factorial-untwists], needs: [], world: polynomials,
+      load: 2, belief: With unique factorisation every ideal has one generator.}
+    form: choice
+    question: In the ring of polynomials in $X$ and $Y$ with rational coefficients factorisation is unique. The ideal of
+      $X$ and $Y$ does not have a single generator. What follows?
+    options:
+    - This contradicts the theorem on unique factorisation.
+    - $X$ and $Y$ have a common divisor that is not a unit.
+    - There are no $c$ and $d$ with $X + d = 1$ and $Xd = Yc$.
+    - There is a matrix with the first row $X, Y$ that is equal to its square and has the trace $1$.
+    notes:
+    - The theorem speaks only of ideals that come from the two equations.
+    - Compare the degrees.
+    - ''
+    - Then the theorem would give a single generator.
+    answer: 2
+    explanation: 'If there were such $c$ and $d$, the theorem would give a single generator. So there are none. One sees
+      it directly too: $X + d = 1$ gives $d = 1 - X$, and $Y$ does not divide $X(1 - X)$. The theorem says nothing against
+      ideals that need two generators. It says that they are not of this kind.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneForAll.lean
+      declaration: Arche.Drills.Items.OneForAll.no_matrix
+      scope: To be written.

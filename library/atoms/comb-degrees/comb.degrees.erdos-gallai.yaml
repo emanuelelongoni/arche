@@ -1,0 +1,22 @@
+id: comb.degrees.erdos-gallai
+kind: statement
+cluster: comb-degrees
+status: draft
+title: Which lists are degrees?
+gist: A list with an even sum belongs to a graph exactly if no group of its largest members asks for more than the
+  group itself and the others can offer.
+body: |-
+  (Erdős and Gallai) Let $n\ge1$ and let $d_1\ge d_2\ge\cdots\ge d_n\ge0$ be integers. There is a graph with $n$ vertices and these degrees if and only if the sum $d_1+\cdots+d_n$ is even and for each $k$ with $1\le k\le n$
+  $$d_1+\cdots+d_k\le k(k-1)+\sum_{i=k+1}^n\min(d_i,k).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Graphs and degrees are used in the statement.
+relations:
+- relation: same-idea-as
+  target: comb.degrees.havel-hakimi
+  reason: Both decide whether a list belongs to a graph, this one by inequalities and the other one by a procedure.

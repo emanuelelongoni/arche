@@ -1,0 +1,23 @@
+id: comb.series.backwards
+kind: statement
+cluster: comb-series
+status: draft
+title: The past of a recurrence
+gist: A linear recurrence can be run backwards, and the values before the beginning are given by the same fraction
+  with 1/X in place of X and a minus sign.
+body: |-
+  Let $K$ be a field, let $r\ge1$, and let $Q=1-c_1X-\cdots-c_rX^r$ with $c_i\in K$ and $c_r\ne0$. Let $(a_n)$ be a sequence in $K$, defined for all integers $n$, with $a_n=c_1a_{n-1}+\cdots+c_ra_{n-r}$ for all $n\in\mathbb Z$.
+
+  (a) The sequence is determined by $a_0,\ldots,a_{r-1}$, and these can be chosen freely.
+
+  (b) Let $\sum_{n\ge0}a_nX^n=\frac PQ$ with a polynomial $P$ of degree less than $r$. Then
+  $$\sum_{n\ge1}a_{-n}X^n=-\frac{P(1/X)}{Q(1/X)} .$$
+  The right side is a fraction of polynomials in $X$ whose denominator $X^rQ(1/X)$ has the constant coefficient $-c_r\ne0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.recurrence
+  capability: read
+  reason: Sequences with a linear recurrence belong to fractions.

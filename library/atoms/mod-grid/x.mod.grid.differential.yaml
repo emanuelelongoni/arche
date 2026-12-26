@@ -1,0 +1,34 @@
+id: x.mod.grid.differential
+kind: problem
+cluster: mod-grid
+status: draft
+title: One sign, and one equation too many
+gist: Count the free constants of a differential system after the change of one sign, solve two equations for one
+  function, and decide which modules can be divided.
+body: |-
+  All functions are smooth functions $\mathbb R\to\mathbb C$.
+
+  (a) How many constants are free in the solutions of $x''+x+y''=0$, $x''+y''+y=0$?
+
+  (b) Let $f$ and $g$ be given. When is there a function $x$ with $x''-x=f$ and $x'-x=g$? How many constants are free in it?
+
+  (c) Which of these modules are divisible? The group $\mathbb Q/\mathbb Z$ over $\mathbb Z$, the functions with $x(s+1)=x(s)$ for all $s$ over $\mathbb C[D]$, and a space of finite dimension other than $0$ with an operator $T$, over $K[t]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.constants
+  capability: apply
+  reason: The degree of the greatest common divisor of the largest minors.
+- atom: mod.grid.divisible
+  capability: apply
+  reason: Which right sides are possible, and what divisible means.
+exercises:
+- atom: mod.grid.constants
+  capability: apply
+- atom: mod.grid.divisible
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

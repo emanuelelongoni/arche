@@ -1,0 +1,26 @@
+id: fld.reach.quartic-test
+kind: statement
+cluster: fld-reach
+status: draft
+title: A cubic decides about a quartic
+gist: Whether the irrational real roots of a polynomial of degree 4 can be drawn is seen from one polynomial of
+  degree 3, by looking for a rational root.
+body: |-
+  Let $f=X^4+aX^3+bX^2+cX+d$ have rational coefficients, and let
+  $$g=Y^3-bY^2+(ac-4d)Y-(a^2d-4bd+c^2) .$$
+
+  (a) If $g$ has a rational root, then every real root of $f$ can be constructed with ruler and compass.
+
+  (b) If $g$ has no rational root, then no irrational real root of $f$ can be constructed.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.criterion
+  capability: read
+  reason: Numbers that can be drawn lie in towers of real quadratic steps.
+relations:
+- relation: generalises
+  target: fld.draw.block
+  reason: There the test is carried out for one polynomial.

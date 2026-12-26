@@ -1,0 +1,23 @@
+id: x.comb.pairs.trees
+kind: problem
+cluster: comb-pairs
+status: draft
+title: When can a tree be paired?
+gist: A tree has a perfect matching exactly if the removal of any vertex leaves exactly one odd piece.
+body: Let $T$ be a finite tree with at least one vertex. Show that $T$ has a perfect matching if and only if for
+  every vertex $v$ exactly one component of $T-v$ has an odd number of vertices. Can a tree have two different perfect
+  matchings?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: The removal of an edge divides a tree into two pieces.
+- atom: comb.matchings.matching
+  capability: read
+  reason: Perfect matchings and odd components are used.
+cue: hinted
+difficulty:
+- idea

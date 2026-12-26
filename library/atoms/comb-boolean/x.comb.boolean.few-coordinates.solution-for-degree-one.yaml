@@ -1,0 +1,54 @@
+id: x.comb.boolean.few-coordinates.solution-for-degree-one
+kind: solution
+cluster: comb-boolean
+status: draft
+title: Change one coordinate
+gist: For degree one each coefficient is 0, 1 or -1, because a change of one sign changes the value by twice the
+  coefficient.
+body: |-
+  *The answer*
+
+  This solves part (c) alone. The functions are $x_i$ and $-x_i$ with $1\le i\le n$.
+
+  *The argument*
+
+  These functions have the degree $1$. Conversely, let $f$ be a yes-no function of degree $1$. By [[comb.boolean.expansion]]
+  $$f(x)=c_0+c_1x_1+\cdots+c_nx_n,\qquad c_0^2+c_1^2+\cdots+c_n^2=1.$$
+
+  *Step 1.* For $i\ge1$ the number $c_i$ is $0$, $1$ or $-1$. If one changes the sign of $x_i$ and nothing else, then $f$ changes by $2c_i$ or by $-2c_i$. As $f$ has only the values $1$ and $-1$, the change is $0$, $2$ or $-2$.
+
+  *Step 2.* Exactly one of the numbers $c_0,\ldots,c_n$ is not $0$, and it belongs to some $i\ge1$. The degree is $1$, so $c_i\ne0$ for some $i\ge1$. By the first step $c_i^2=1$. The squares add up to $1$, so all other coefficients are $0$, also $c_0$. So $f(x)=x_i$ or $f(x)=-x_i$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.comb.boolean.few-coordinates
+requires:
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: The function is its expansion, and the squares of the coefficients add up to $1$.
+relations:
+- relation: contrasts-with
+  target: x.comb.boolean.few-coordinates.solution
+  reason: There part (c) follows from part (b), and here it is proved alone, without influences.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $i\ge1$ the number $c_i$ is $0$, $1$ or $-1$.
+  title: Each coefficient is 0, 1 or -1
+- id: s2
+  output: Exactly one of the numbers $c_0,\ldots,c_n$ is not $0$, and it belongs to some $i\ge1$.
+  title: Only one is left
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Boolean/DegreeOne.lean
+  declaration: Arche.Lessons.Next.N13Boolean.DegreeOne.degree_one
+  scope: 'For every n, a function on the cube is a yes-no function of degree 1 if and only if it is x_i or -x_i
+    for some i; this is part (c) of the problem alone. As in the prose: the expansion c_0 + c_1x_1 + … + c_nx_n,
+    the change by 2c_i when the sign of x_i is changed, so that c_i is 0, 1 or -1, and the sum 1 of the squares.
+    The bound for the number of coordinates in part (b) is not used.'

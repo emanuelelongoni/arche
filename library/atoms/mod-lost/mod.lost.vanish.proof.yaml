@@ -1,0 +1,50 @@
+id: mod.lost.vanish.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Go up to a free module
+gist: Over a free module the tensors are families of elements of M, and what becomes zero comes from the relations.
+body: |-
+  *The argument*
+
+  *Step 1.* If the condition holds, then
+  $$\sum_{i\le n}b_i\otimes m_i=\sum_{i\le n+p}b_i\otimes\sum_jc_{ij}z_j=\sum_j\Bigl(\sum_ic_{ij}b_i\Bigr)\otimes z_j=0 .$$
+
+  *Step 2.* Let the sum be $0$. Let $F$ be a free module with a basis that consists of $\varepsilon_1,\dots,\varepsilon_n$ and one more element for each element of $B$. Let $\pi:F\to B$ send $\varepsilon_i$ to $b_i$ and each other basis element to its element of $B$. This is surjective. Let $L$ be its kernel. By [[mod.exact.tensor]] the sequence $L\otimes M\to F\otimes M\to B\otimes M\to0$ is exact. The element $\sum_i\varepsilon_i\otimes m_i$ goes to $0$ in $B\otimes M$. So it is equal to $\sum_{j\le q}l_j\otimes z_j$ in $F\otimes M$ with $l_j\in L$ and $z_j\in M$.
+
+  *Step 3.* Only finitely many basis elements occur in $l_1,\dots,l_q$. Call them, together with $\varepsilon_1,\dots,\varepsilon_n$, $\varepsilon_1,\dots,\varepsilon_{n+p}$, and let $b_i=\pi(\varepsilon_i)$. Write $l_j=\sum_ic_{ij}\varepsilon_i$. As $\pi(l_j)=0$, we have $\sum_ic_{ij}b_i=0$. By [[mod.scalars.right-exact]] each element of $F\otimes M$ can be written as $\sum\varepsilon\otimes m_\varepsilon$, over the basis elements $\varepsilon$, in only one way. We have $\sum_jl_j\otimes z_j=\sum_i\varepsilon_i\otimes\sum_jc_{ij}z_j$. So $\sum_jc_{ij}z_j$ is $m_i$ for $i\le n$ and $0$ for $i>n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.vanish
+requires:
+- atom: mod.exact.tensor
+  capability: apply
+  reason: The kernel after tensoring comes from the relations.
+- atom: mod.scalars.right-exact
+  capability: apply
+  reason: The tensor product of a free module with M is a direct sum of copies of M.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the condition holds, then $\sum_{i\le n}b_i\otimes m_i=\sum_{i\le n+p}b_i\otimes\sum_jc_{ij}z_j=\sum_j\Bigl(\sum_ic_{ij}b_i\Bigr)\otimes
+    z_j=0 $.
+  title: The condition is enough
+- id: s2
+  output: Let the sum be $0$.
+  title: Go up to a free module
+- id: s3
+  output: Only finitely many basis elements occur in $l_1,\dots,l_q$.
+  title: Compare the coefficients
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Vanish.lean
+  declaration: Arche.Lessons.Next.N9Lost.Vanish.vanish
+  scope: 'The whole equivalence, for every commutative ring and all modules B and M, with the further elements of
+    B whose right factor is 0. The proof follows the prose: a free module with one basis element for each index
+    and one for each element of B, exactness of the tensor product (from Mathlib), and comparison of the coefficients.
+    Mathlib''s criterion for vanishing sums of tensors is not used.'

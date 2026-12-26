@@ -1,0 +1,34 @@
+id: comb.chains.false-cannot-add.witness
+kind: witness
+cluster: comb-chains
+status: draft
+title: One element and all the others
+gist: The two sets {1} and {2,3,4} admit no further set, and six sets are possible.
+body: |-
+  *The example*
+
+  Let $n=4$ and $\mathcal F=\{\{1\},\{2,3,4\}\}$. Neither set contains the other one. A subset of $\{1,2,3,4\}$ that contains $1$ contains $\{1\}$, and a subset that does not contain $1$ is contained in $\{2,3,4\}$. So nothing can be added. But the six subsets with two elements are a family of the same kind, and $6=\binom42$ is the largest number by [[comb.order.sperner]].
+
+  *Where the argument breaks*
+
+  That nothing can be added compares $\mathcal F$ only with the families that contain it. The six sets do not contain $\mathcal F$. One has to throw something away to become larger.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.chains.false-cannot-add
+requires:
+- atom: comb.order.sperner
+  capability: apply
+  reason: It gives the number six for four elements.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Sperner.lean
+  declaration: Arche.Lessons.Next.N7Chains.Sperner.falseCannotAdd
+  scope: The claim is refuted by the family of the prose, with the elements 1,2,3,4 written 0,1,2,3 and with the
+    same two cases for a set that is added. The six sets with two elements are such a family, six is the largest
+    number by the certified theorem of Sperner, and the six sets do not contain the example.

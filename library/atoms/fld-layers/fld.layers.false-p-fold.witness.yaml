@@ -1,0 +1,35 @@
+id: fld.layers.false-p-fold.witness
+kind: witness
+cluster: fld-layers
+status: draft
+title: One root nine times
+gist: In characteristic 3 the polynomial x to the ninth minus t has the derivative zero and a single root of multiplicity
+  nine.
+body: |-
+  *The example*
+
+  Let $K=\mathbb F_3(t)$ and $f=X^9-t$. By [[fld.layers.eg-powers]] $f$ is irreducible, and $f=(X-c)^9$ with $c^9=t$. Its derivative is $9X^8=0$.
+
+  *Where the argument breaks*
+
+  From $f'=0$ one gets $f=g(X^3)$, and each root of $g$ gives a root of $f$ that is repeated three times, if it is a simple root of $g$. Here $g=X^3-t$ again has the derivative $0$. One has to ask again after each step. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.layers.false-p-fold
+requires:
+- atom: fld.layers.eg-powers
+  capability: apply
+  reason: The polynomial is irreducible, and its root is calculated there.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/Powers.lean
+  declaration: Arche.Lessons.Next.N3Layers.Powers.false_p_fold
+  scope: 'X^9-t over F_3(t) is irreducible with derivative 0 and equals (X-c)^9, its root has multiplicity 9, and
+    the refuted claim is negated in its splitting field. The place where the argument breaks is included: f = g(X^3),
+    a simple root of g gives multiplicity 3, and here g = X^3-t has derivative 0.'

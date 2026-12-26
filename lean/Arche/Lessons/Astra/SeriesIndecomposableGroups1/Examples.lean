@@ -46,7 +46,7 @@ private theorem symmetric (n : ℕ) (hn : 3 ≤ n) : Indecomposable (Perm (Fin n
     · exact h.ge
     · exact h.symm ▸ NormalS4.chainS.2.1.le
     · exact h.symm ▸ le_top
-  haveI : IsSimpleGroup (alternatingGroup (Fin n)) := by
+  have : IsSimpleGroup (alternatingGroup (Fin n)) := by
     by_cases h3 : n = 3
     · subst n
       apply isSimpleGroup_of_prime_card (p := 3)

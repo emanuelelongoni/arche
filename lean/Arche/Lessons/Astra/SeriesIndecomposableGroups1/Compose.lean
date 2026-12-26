@@ -34,8 +34,8 @@ theorem nested (d : IsDirectProduct H K) (ia : A ≤ H) (ib : B ≤ H)
     (s : A ⊔ B = H) (m : A ⊓ B = ⊥) :
     A.Normal ∧ B.Normal ∧ (↑(B ⊔ K) : Set G) = (B : Set G) * (K : Set G) ∧
     IsDirectProduct A (B ⊔ K) ∧ IsDirectFactor A := by
-  haveI := liftNormal d ia ha
-  haveI := liftNormal d ib hb
+  have := liftNormal d ia ha
+  have := liftNormal d ib hb
   obtain ⟨_,_,full,meet⟩ := d
   have split : IsDirectProduct A (B ⊔ K) :=
     ⟨inferInstance,inferInstance,by rw [← sup_assoc,s,full],noOverlap meet ib ia m⟩
@@ -51,7 +51,7 @@ lemma append (d : IsDirectProduct H K) (l r : List (Subgroup G))
     (hl : Blocks H ⊥ l H) (hr : Blocks K ⊥ r K) : Blocks ⊤ ⊥ (l ++ r) ⊤ := by
   have other : IsDirectProduct K H := ⟨d.2.1,d.1,(sup_comm _ _).trans d.2.2.1,
     (inf_comm _ _).trans d.2.2.2⟩
-  haveI := d.1
+  have := d.1
   have right (P : Subgroup G) (inc : P ≤ K) (h : Blocks K P r K) :
       Blocks ⊤ (P ⊔ H) r ⊤ := by
     clear hr
@@ -76,7 +76,7 @@ lemma append (d : IsDirectProduct H K) (l r : List (Subgroup G))
   | cons A l ih =>
     intro P h
     rw [Blocks] at h
-    haveI := liftNormal d h.1 h.2.1
+    have := liftNormal d h.1 h.2.1
     exact ⟨le_top,inferInstance,h.2.2.1,ih _ h.2.2.2⟩
 
 theorem certificate : (type_of% (@nested)) ∧ (type_of% (@append)) := ⟨@nested,@append⟩

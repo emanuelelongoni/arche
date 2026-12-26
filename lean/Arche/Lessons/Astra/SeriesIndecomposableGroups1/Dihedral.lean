@@ -146,7 +146,7 @@ private lemma special [NeZero n] (hn : 3 ≤ n) (d : split H K) (ev : Even n)
   rw [← e] at le
   exact eq_of_le_of_card_ge le (by omega)
 
-private lemma reduceSide [NeZero n] (ev : Even n) (i : ZMod n) :
+private lemma reduceSide [NeZero n] (i : ZMod n) :
     side n i = side n 0 ∨ side n i = side n 1 := by
   let k := i.val
   have mem : (sr i : D n) ∈ side n ((k%2 : ℕ) : ZMod n) := by
@@ -168,6 +168,7 @@ private lemma reduceSide [NeZero n] (ev : Even n) (i : ZMod n) :
 
 private lemma notrot : (sr 0 : D n) ∉ rot n := by
   rintro ⟨j,h⟩
+  change (r 1 : D n)^j = sr 0 at h
   rw [r_one_zpow] at h
   contradiction
 
@@ -176,7 +177,7 @@ private lemma listSide [NeZero n] (hn : 3 ≤ n) (d : split H K) (h : ¬ H ≤ r
   obtain ⟨i,hi⟩ := outside h
   obtain ⟨ev,hs,_,ck⟩ := properSide hn d hi
   have eq := special hn d ev ck
-  refine ⟨?_, hs ▸ reduceSide ev i, eq⟩
+  refine ⟨?_, hs ▸ reduceSide i, eq⟩
   have dv := even_iff_two_dvd.mp ev
   by_contra no
   have le : K ≤ H := by
@@ -189,6 +190,81 @@ private lemma orient (d : split H K) : (¬ H ≤ rot n) ∨ (¬ K ≤ rot n) := 
   have le := sup_le h.1 h.2
   rw [d.2.2.2.2.1] at le
   exact notrot (le (mem_top _))
+
+private lemma never [NeZero n] (hn : 3 ≤ n) (ev : Even n) (i : ZMod n) :
+    (r 1 : D n) ∉ side n i := by
+  intro mem
+  have all (j : ZMod n) : r j ∈ side n i := by
+    obtain ⟨k,rfl⟩ := ZMod.intCast_surjective j
+    rw [← r_one_zpow]
+    exact zpow_mem mem _
+  have top : side n i = ⊤ := by
+    apply (eq_top_iff' _).mpr
+    rintro (j | j)
+    · exact all j
+    · have h : sr i ∈ side n i := subset_closure (by simp)
+      simpa using mul_mem h (all (j-i))
+  have sz := sideCard i
+  rw [top,card_top,DihedralGroup.nat_card,gcdEven ev] at sz
+  omega
+
+private lemma construct (hn : 3 ≤ n) (mod : n % 4 = 2) (i : ZMod n) :
+    split (side n i) (axis n) := by
+  have : NeZero n := ⟨by omega⟩
+  have ev : Even n := even_iff_two_dvd.mpr (by omega)
+  obtain ⟨e,sz⟩ := axisInfo hn ev
+  have cs : Nat.card (side n i) = n := by rw [sideCard,gcdEven ev]; omega
+  have idx : (side n i).index = 2 := by
+    have hh := (side n i).index_mul_card
+    rw [cs,DihedralGroup.nat_card] at hh
+    exact Nat.eq_of_mul_eq_mul_right (by omega) hh
+  have dis : Disjoint (side n i) (axis n) := by
+    apply disjoint_iff.mpr
+    have dvd := card_dvd_of_le (inf_le_right : side n i ⊓ axis n ≤ axis n)
+    rw [sz] at dvd
+    rcases (Nat.dvd_prime Nat.prime_two).mp dvd with c | c
+    · exact card_eq_one.mp c
+    have le : axis n ≤ side n i := inf_eq_right.mp (eq_of_le_of_card_ge inf_le_right (by omega))
+    have hh : (r 1 : D n) ^ (n/2) ∈ side n i := le (mem_zpowers _)
+    rw [show n/2 = 2*(n/4)+1 by omega, pow_succ, pow_mul] at hh
+    have two : (r 1 : D n)^2 ∈ side n i := subset_closure (by simp)
+    exact (never hn ev i ((mul_mem_cancel_left (pow_mem two (n/4))).mp hh)).elim
+  have c := isComplement'_of_card_mul_and_disjoint (by rw [cs,sz,DihedralGroup.nat_card,mul_comm]) dis
+  exact ⟨by rw [eq_bot_iff_card,cs]; omega, by rw [eq_bot_iff_card,sz]; decide,
+    normal_of_index_eq_two idx, normal_of_le_center e.le, c.sup_eq_top,dis.eq_bot⟩
+
+private lemma transport {X Y : Type*} [Group X] [Group Y] (e : X ≃* Y) (d : decomposes X) :
+    decomposes Y := by
+  obtain ⟨A,B,ha,hb,na,nb,s,t⟩ := d
+  let f := e.toMonoidHom
+  have hi : Function.Injective f := e.injective
+  have hs : Function.Surjective f := e.surjective
+  exact ⟨A.map f,B.map f, mt (A.map_eq_bot_iff_of_injective hi).mp ha,
+    mt (B.map_eq_bot_iff_of_injective hi).mp hb, na.map f hs, nb.map f hs,
+    by rw [← Subgroup.map_sup,s,map_top,f.range_eq_top_of_surjective hs],
+    by rw [← Subgroup.map_inf _ _ _ hi,t,map_bot]⟩
+
+theorem inspect (hn : 3 ≤ n) : decomposes (D n) ↔ n % 4 = 2 := by
+  have : NeZero n := ⟨by omega⟩
+  constructor
+  · rintro ⟨H,K,d⟩
+    rcases orient d with h | h
+    · exact (listSide hn d h).1
+    · exact (listSide hn d.flip h).1
+  · exact fun h => ⟨_,_,construct hn h 0⟩
+
+private lemma remak [Finite G] (c : Nat.card G = 2) : Indecomposable G := by
+  refine ⟨?_, ?_⟩
+  · by_contra! h
+    have : Nat.card G = 1 := Nat.card_eq_one_iff_unique.mpr ⟨h,inferInstance⟩
+    omega
+  · rintro ⟨A,B,d⟩
+    change split A B at d
+    have h := d.comp.card_mul_card
+    have u := card_lt_of_lt (bot_lt_iff_ne_bot.mpr d.1)
+    have v := card_lt_of_lt (bot_lt_iff_ne_bot.mpr d.2.1)
+    rw [card_bot] at u v
+    nlinarith
 
 
 end

@@ -13,7 +13,7 @@ variable {G : Type*} [Group G] {H K : Subgroup G}
 /-- Pull the simple quotient of K back along the projection with kernel H. -/
 lemma maximal [Finite G] (d : IsDirectProduct H K) (hk : K ≠ ⊥) :
     ∃ L : Subgroup G, MaximalNormal L ∧ H ≤ L ∧ ¬ K ≤ L := by
-  haveI := K.nontrivial_iff_ne_bot.mpr hk
+  have := K.nontrivial_iff_ne_bot.mpr hk
   obtain ⟨_,_,s,m⟩ := d
   have full : (H : Set G) * (K : Set G) = Set.univ := by
     rw [← Subgroup.mul_normal,s,Subgroup.coe_top]
@@ -21,7 +21,7 @@ lemma maximal [Finite G] (d : IsDirectProduct H K) (hk : K ≠ ⊥) :
   have e (k : K) : p k = k := by
     simpa [p] using projectionOntoSecondFactorOnProduct H K m full 1 k
   obtain ⟨M,_,hm⟩ := Arche.Lessons.Homomorphisms.SimpleGroups.existsMaximalNormalByLargestOrder (⊥ : Subgroup K) bot_ne_top
-  haveI := hm.1
+  have := hm.1
   let q := (QuotientGroup.mk' M).comp p
   have onto : Function.Surjective q := fun x => by
     obtain ⟨k,rfl⟩ := QuotientGroup.mk'_surjective M x
@@ -61,8 +61,10 @@ theorem certificate (G : Type*) [Group G] [Nontrivial G] :
     (∀ M : Subgroup G, Least M → Indecomposable G ∧ MinimalNormal M ∧
       ∀ L, MinimalNormal L → L = M) ∧
     (Finite G → ((∃ M : Subgroup G, Least M) ↔ ∃! M : Subgroup G, MinimalNormal M)) ∧
-    (Finite G → (∃! M : Subgroup G, MaximalNormal M) → Indecomposable G) := by
-  refine ⟨meets,fun M h => ⟨meets ?_,uniq h⟩,?_,?_⟩
+    (Finite G → (∃! M : Subgroup G, MaximalNormal M) → Indecomposable G) ∧
+    (Finite G → (∃! M : Subgroup G, MaximalNormal M) →
+      ∀ H K : Subgroup G, H.Normal → K.Normal → H ≠ ⊤ → K ≠ ⊤ → H ⊔ K ≠ ⊤) := by
+  refine ⟨meets,fun M h => ⟨meets ?_,uniq h⟩,?_,?_,?_⟩
   · intro H K a b u v e
     exact h.2.1 (bot_unique ((le_inf (h.2.2 H a u) (h.2.2 K b v)).trans e.le))
   · intro fin
@@ -85,5 +87,11 @@ theorem certificate (G : Type*) [Group G] [Nontrivial G] :
       (inf_comm _ _).trans d.2.2.2⟩
     obtain ⟨Y,hy,_,j⟩ := maximal rev a
     exact j (((u X hx).trans (u Y hy).symm) ▸ i)
+  · rintro fin ⟨M,hm,u⟩ H K hn kn h k eq
+    obtain ⟨X,i,hx⟩ := Arche.Lessons.Homomorphisms.SimpleGroups.existsMaximalNormalByLargestOrder H h
+    obtain ⟨Y,j,hy⟩ := Arche.Lessons.Homomorphisms.SimpleGroups.existsMaximalNormalByLargestOrder K k
+    rw [u X hx] at i
+    rw [u Y hy] at j
+    exact hm.2.1 (top_unique (eq.ge.trans (sup_le i j)))
 
 end Arche.Lessons.Astra.SeriesIndecomposableGroups1.Criteria

@@ -49,7 +49,7 @@ lemma coords (h : Projects H K f) (a b : G) (ha : a ∈ H) (hb : b ∈ K) :
 lemma fromProjection (h : Projects H K f) : IsDirectProduct H K := by
   obtain ⟨hn,e,rfl,rfl⟩ := h
   obtain ⟨_,meet,full,n⟩ := split e
-  haveI := n.mp hn
+  have := n.mp hn
   rw [← Subgroup.mul_normal] at full
   exact ⟨this,inferInstance,(sup_comm _ _).trans (SetLike.coe_injective full),
     (inf_comm _ _).trans meet⟩
@@ -87,7 +87,7 @@ theorem certificate (G : Type*) [Group G] :
       · left
         have k : f.ker = ⊥ := Classical.byContradiction fun hk => ind.2 ⟨_,_,h,hk,d⟩
         ext x
-        exact (MonoidHom.ker_eq_bot_iff.mp k) (e x)
+        exact ((MonoidHom.ker_eq_bot_iff f).mp k) (e x)
     · intro test
       refine ⟨nt, ?_⟩
       rintro ⟨H,K,hh,hk,d⟩
@@ -95,7 +95,7 @@ theorem certificate (G : Type*) [Group G] :
       rcases test _ p.1 p.2.1 with h|h
       · apply hk
         rw [← p.2.2.2,h]
-        exact MonoidHom.ker_eq_bot_iff.mpr Function.injective_id
+        exact (MonoidHom.ker_eq_bot_iff _).mpr Function.injective_id
       · apply hh
         rw [← p.2.2.1,h]
         simp

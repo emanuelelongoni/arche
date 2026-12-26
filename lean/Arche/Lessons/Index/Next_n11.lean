@@ -35,5 +35,14 @@ import Arche.Lessons.Next.N11Portraits.Relabelling
 import Arche.Lessons.Next.N11Portraits.ReversedHalf
 import Arche.Lessons.Next.N11Portraits.StarPolygons
 import Arche.Lessons.Next.N11Portraits.TwoShuffles
+import Arche.Lessons.Next.N11Quiet.FourElements
+import Arche.Lessons.Next.N11Quiet.GamesWithoutEnd
+import Arche.Lessons.Next.N11Quiet.Lamps
+import Arche.Lessons.Next.N11Quiet.MoreThanHalf
+import Arche.Lessons.Next.N11Quiet.OneElementTest
+import Arche.Lessons.Next.N11Quiet.OrdersMultiply
+import Arche.Lessons.Next.N11Quiet.OverS3
+import Arche.Lessons.Next.N11Quiet.TwoCommutators
+import Arche.Lessons.Next.N11Quiet.WayToCommutator
 
 -- Certificates of lane n11 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n11` writes the imports.

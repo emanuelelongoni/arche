@@ -619,35 +619,6 @@ ore/when-every-element-fraction:
   choice/how-many-forms-choice-appear: ring.ore.goldie uses grp.order.zorn
   complete-reducibility/what-group-algebra: ring.ore.goldie uses ring.noncomm.wedderburn
   semisimple/what-schur-s-lemma-say: ring.ore.goldie uses ring.noncomm.semisimple
-radicals/what-radical-step-look-like:
-  galois/why-nothing-lost-either-direction: fld.galois.artin-schreier uses fld.galois.correspondence, and 1 more
-  homs/kernels: fld.radical.step-embeds-in-roots-of-unity uses grp.homs.injective-iff-trivial-kernel, and 1 more
-  symmetric-extension/seen-from-itself: fld.galois.artin-schreier uses fld.galois.independence, and 1 more
-radicals/why-fifth-degree-fail:
-  continuity/why-no-value-skipped: fld.galois.quintic uses ana.cont.intermediate
-  derivative-first/what-rules: fld.galois.quintic uses ana.deriv.rolle
-  galois/what-symmetries-has-middle-field: fld.galois.radicals uses fld.galois.normal-subgroups
-  polynomials/slopes: fld.galois.quintic uses ring.reduction.eisenstein
-  primitive/how-small-must-primitive-group: fld.galois.quintic uses grp.permutations.prime-degree-with-a-transposition
-  radicals/what-radical-step-look-like: fld.galois.radicals uses fld.galois.kummer
-  solvable/what-commutators-measure: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five uses grp.solvable.abelian-quotient-criterion
-  solvable/which-groups-built-from-abelian: fld.galois.radicals uses grp.solvable.closure-properties, and 1 more
-  symmetric-extension/when-many-enough: fld.galois.radicals uses fld.galois.equivalent
-radicals/why-must-cubic-equations-with:
-  group-of-equation/what-cubic-show: fld.inverse-galois.casus uses fld.galois.cubic
-  symmetric-extension/when-many-enough: fld.inverse-galois.casus uses fld.galois.equivalent
-radicals/which-equations-prime-degree-can:
-  fixed-points/cauchy: fld.inverse-galois.affine-group uses grp.actions.cauchy
-  galois/why-nothing-lost-either-direction: fld.inverse-galois.prime-degree uses fld.galois.correspondence
-  group-of-equation/what-cubic-show: fld.inverse-galois.prime-degree uses fld.inverse-galois.discriminant
-  orbit-counting/classes-in-a-normal-subgroup: fld.inverse-galois.affine-group uses grp.actions.normal-subgroup-orbits-equal-size
-  radicals/why-fifth-degree-fail: fld.inverse-galois.prime-degree uses fld.galois.radicals
-  solvable/which-groups-built-from-abelian: fld.inverse-galois.affine-group uses grp.solvable.closure-properties
-radicals/what-roots-do-round-loop:
-  coverings/what-can-lifted: fld.parameter.loops uses top.coverings.homotopy-lifting, and 1 more
-  implicit/what-invertible-derivative-give: fld.parameter.loops uses ana.contract.implicit-function
-  polynomials/how-repeated-factors-removed: fld.parameter.loops uses ring.roots.discriminant
-  radicals/why-fifth-degree-fail: fld.parameter.abel-ruffini uses fld.galois.quintic
 kummer/which-extensions-made-nth-roots:
   infinite-galois/what-profinite-group: fld.infinite-galois.artin-schreier uses fld.infinite-galois.duality, and 1 more
   infinite-galois/why-topology-needed: fld.infinite-galois.artin-schreier uses fld.infinite-galois.krull, and 1 more
@@ -937,26 +908,23 @@ nonstandard/how-counting-give-measure:
 cut/can-every-detour-removed:
   compactness/how-ultraproduct-prove-again: logic.proof-theory.herbrand uses logic.models.compactness
 proofs-programs/when-must-computation-end:
-  one-argument/can-program-use-own-number: logic.lambda.system-t uses logic.diagonal.ackermann
+  one-argument/how-fast-can-function-grow: logic.lambda.system-t uses logic.diagonal.ackermann
   proofs-programs/what-term-compute: logic.lambda.normalisation uses logic.lambda.church-rosser, and 1 more
-one-argument/can-program-use-own-number:
-  one-argument/what-program-not-know-about: logic.diagonal.ackermann uses logic.diagonal.universal, and 1 more
-one-argument/what-can-theory-arithmetic-not:
-  one-argument/what-program-not-know-about: logic.diagonal.halting-listable uses logic.diagonal.halting, and 1 more
 degrees/there-problems-not-help-each:
   degrees/what-oracle-add: logic.degrees.incomparable uses logic.degrees.jump, and 1 more
-  one-argument/what-program-not-know-about: logic.degrees.trees uses logic.diagonal.inseparable, and 1 more
+  no-procedure/can-gaps-be-filled: logic.degrees.trees uses logic.diagonal.inseparable
+  no-procedure/what-waiting-confirms: logic.diagonal.simple-set uses logic.diagonal.listable
   ramsey/what-happens-infinite-sets: logic.degrees.trees uses comb.ramsey.konig
 degrees/what-makes-single-sequence-random:
   degrees/there-problems-not-help-each: logic.degrees.randomness uses logic.degrees.trees
-  one-argument/what-program-not-know-about: logic.diagonal.complexity-facts uses logic.diagonal.universal
+  no-procedure/what-universal-machine: logic.diagonal.complexity-facts uses logic.diagonal.universal
 undecidable-math/which-sets-equations-describe:
   continued/when-repeat: logic.diagonal.exponential-diophantine uses nt.approx.pell-all
-  one-argument/what-can-theory-arithmetic-not: logic.diagonal.mrdp uses logic.diagonal.halting-listable
-  one-argument/what-program-not-know-about: logic.diagonal.mrdp uses logic.diagonal.halting, and 1 more
+  no-procedure/what-waiting-confirms: logic.diagonal.mrdp uses logic.diagonal.halting-listable, and 1 more
+  one-argument/what-program-not-know-about: logic.diagonal.mrdp uses logic.diagonal.halting
   primes-first/what-binomial-coefficient-know-about: logic.diagonal.mrdp uses nt.modular.lucas
 undecidable-math/what-words-hide:
-  one-argument/what-can-theory-arithmetic-not: logic.diagonal.rewriting uses logic.diagonal.halting-listable
+  no-procedure/what-waiting-confirms: logic.diagonal.rewriting uses logic.diagonal.halting-listable
   undecidable-math/which-sets-equations-describe: logic.diagonal.rewriting uses logic.diagonal.register-machine
 real-sets/how-borel-sets-made:
   ordinals/how-long-can-lines-get: logic.games.hierarchy uses logic.sets.omega-one
@@ -1011,22 +979,6 @@ van-kampen/what-if-overlap-two-pieces:
   homs/isomorphism: top.loops.prediction uses grp.homs.hom-preserves-structure
   loops-first/how-one-measure-angle-along: top.loops.turn uses top.loops.winding
   van-kampen/what-group-union: top.loops.prediction uses top.loops.chart, and 1 more
-coverings/how-coverings-match-subgroups:
-  coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 4 more
-  loops-first/why-loops-form-group: top.gear.motion uses top.gear.winding, and 1 more
-coverings/where-coverings-come-from:
-  coverings/how-coverings-match-subgroups: top.surfaces.coverings uses top.coverings.classification
-  coverings/what-can-lifted: top.coverings.free-quotient uses top.coverings.homotopy-lifting
-  surfaces/how-surface-cut-open-sewn: top.surfaces.coverings uses top.surfaces.normal-form
-coverings/what-coverings-field-extensions-actions:
-  coset-actions/conjugate-subgroups: grp.actions.coset-actions-isomorphic-iff-conjugate uses grp.actions.stabilisers-conjugate, and 1 more
-  coset-actions/every-transitive-action: grp.actions.coset-actions-isomorphic-iff-conjugate uses grp.actions.coset-action, and 1 more
-  coverings/how-coverings-match-subgroups: top.coverings.classification uses top.coverings.fibre-action, and 2 more
-  coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 2 more
-coverings/what-coverings-for-curved-spaces:
-  coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 2 more
-  coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.criterion, and 2 more
-  riemannian/when-can-every-two-points: geo.riemannian.cartan-hadamard uses geo.riemannian.hopf-rinow, and 1 more
 interchange/what-higher-groups-loops:
   homs/isomorphism: top.interchange.sphere uses grp.foundations.transport-of-structure
   interchange/what-happens-when-two-compositions: top.interchange.higher uses top.interchange.double
@@ -1080,7 +1032,8 @@ fixed-hex/what-can-shared-without-envy:
   homology/what-follows-from-bare-fact: top.simplicial.fair-division uses top.simplicial.sperner, and 1 more
 surfaces/how-one-tell-two-surfaces:
   coverings/how-coverings-match-subgroups: top.surfaces.coverings uses top.coverings.classification
-  coverings/where-coverings-come-from: top.surfaces.classification uses top.coverings.graph-free
+  coverings/what-graph-unfolds-to: top.surfaces.classification uses top.coverings.graph-free
+  coverings/what-loop-does-to-sheets: top.surfaces.coverings uses top.coverings.fibre-action
   euler/why-count-not-depend-on: top.surfaces.few-vertices uses comb.graphs.genus, and 1 more
   surfaces/how-surface-cut-open-sewn: top.surfaces.coverings uses top.surfaces.normal-form
   van-kampen/what-group-union: top.surfaces.classification uses top.surfaces.van-kampen
@@ -1186,7 +1139,8 @@ riemannian/what-neighbouring-geodesics:
   riemannian/what-carrying-direction-round-loop: geo.riemannian.constant uses geo.riemannian.parallel, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.second-variation uses geo.riemannian.exponential
 riemannian/what-curvature-say-about-whole:
-  coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.criterion, and 1 more
+  coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.unique-lift, and 1 more
+  coverings/what-loop-does-to-sheets: geo.riemannian.bonnet-myers uses top.coverings.fibre-action, and 1 more
   riemannian/what-carrying-direction-round-loop: geo.riemannian.bonnet-myers uses geo.riemannian.parallel, and 1 more
   riemannian/what-neighbouring-geodesics: geo.riemannian.bonnet-myers uses geo.riemannian.second-variation, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.bonnet-myers uses geo.riemannian.hopf-rinow, and 4 more
@@ -1295,7 +1249,7 @@ riemann-surfaces/what-one-complex-coordinate-force:
   residues/what-happens-near-hole: geo.riemann-surfaces.algebraic uses ana.complex.removable, and 1 more
 riemann-surfaces/what-counting-branch-points-give:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 1 more
-  coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion, and 1 more
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.monodromy uses top.coverings.fibre-action, and 3 more
   riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-surfaces.canonical uses geo.riemann-surfaces.residues, and 1 more
 riemann-surfaces/what-corrects-count:
   harmonic-forms/complex-splits: geo.riemann-roch.principal-parts uses geo.riemann-roch.dbar
@@ -1322,7 +1276,7 @@ schemes/what-replaces-hausdorff-compact:
   schemes/what-scheme-known-by: geo.schemes.separated uses geo.schemes.fibre-product
   split-ring/many-ideals: geo.schemes.finite uses ring.crt.family
 schemes/what-operatornamespecmathbbz-know-about-primes:
-  coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
@@ -1366,6 +1320,7 @@ curves-on-surface/fans:
   lattice-points/can-set-without-lattice-points: geo.lattice-polytopes.ehrhart uses geo.lattice-polytopes.half-open
 points-and-holes/count-as-trace:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.monodromy uses top.coverings.fibre-action
   elliptic-curves/how-many-points-modulo-prime: nt.elliptic.hasse uses nt.elliptic.frobenius-degrees
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.monodromy uses geo.riemann-surfaces.punctures
 function-limits/why-uniform-convergence-right-notion:
@@ -1960,12 +1915,6 @@ network/when-flow-cheapest:
   inequalities/what-certifies-there-none: geo.convex.duality uses geo.convex.infeasible
 matroids/what-two-notions-independence-share:
   matroids/what-independence-without-vectors: comb.matroids.dual uses comb.matroids.bases, and 4 more
-colouring/can-graph-need-many-colours:
-  averages-settle/what-variance-promise: comb.graphs.girth uses prob.finite.markov-chebyshev
-  colouring/what-greedy-colours-cost: comb.graphs.girth uses comb.graphs.colouring
-  degree/what-combinatorial-coverings-sphere-prove: comb.topological.schrijver uses comb.topological.gale, and 1 more
-colouring/what-chromatic-polynomial-count:
-  graph-means/what-holds-together: comb.graphs.chromatic-polynomial uses comb.graphs.tree
 minors/what-minor:
   graph-means/what-holds-together: comb.minors.ears uses comb.graphs.tree
   planar/which-only-obstacles: comb.minors.hadwiger-four uses comb.minors.three-connected
@@ -2166,33 +2115,10 @@ driven-by-noise/heat-as-average:
   heat-wave/what-boundary-know-about-inside: prob.brownian.dirichlet uses ana.pde.mean-value
   limit-integral/may-one-integrate-either-order: prob.brownian.dirichlet uses ana.measure.fubini
   limit-integral/what-three-theorems: prob.brownian.dirichlet uses ana.measure.dominated
-circle/where-irrational-rotation-send-point:
-  continued/what-continued-fraction-give: nt.approx.kronecker uses nt.approx.dirichlet
-  limit-integral/may-one-integrate-either-order: ana.measure.rotation uses ana.measure.continuous-dense
-circle/what-rotation-number:
-  circle/where-irrational-rotation-send-point: top.circle-maps.continuity uses nt.approx.kronecker, and 1 more
-circle/when-there-change-coordinates:
-  circle/what-rotation-number: top.circle-maps.counterexample uses top.circle-maps.semiconjugacy, and 1 more
-  circle/where-irrational-rotation-send-point: top.circle-maps.distortion uses nt.approx.kronecker
-circle/what-families-circle-maps:
-  circle/what-rotation-number: top.circle-maps.arnold uses top.circle-maps.continuity, and 1 more
-  continuity/why-no-value-skipped: top.circle-maps.arnold uses ana.cont.intermediate
-  function-limits/why-uniform-convergence-right-notion: top.circle-maps.degree uses ana.contract.sup-norm
-  holomorphic/how-rigid-such-function: top.circle-maps.arnold uses ana.complex.identity
 interval/what-period-three-imply:
   continuity/why-no-value-skipped: top.dynamics.period-three uses ana.cont.intermediate
 plane-flow/where-bounded-solution-end-up:
   cohomology/what-can-integrals-differential-forms: ana.plane-flows.inside uses ana.forms.winding, and 1 more
-ergodic/which-digits-typical:
-  approximations/name-for-every-number: ana.ergodic.gauss-map uses nt.approx.convergents
-  averages-settle/why-average-coins-converge: prob.limits.normal-numbers uses ana.measure.strong-law
-  ergodic/which-averages-along-orbit-converge: ana.ergodic.digits uses ana.ergodic.birkhoff
-  measure/what-length-for-complicated-set: ana.ergodic.gauss-map uses ana.measure.regular
-ergodic/what-stronger-than-ergodic:
-  limit-integral/may-one-integrate-either-order: ana.ergodic.torus uses ana.measure.continuous-dense
-  measure/what-length-for-complicated-set: ana.ergodic.mixing uses ana.measure.regular
-symbols/when-two-shifts-same:
-  positive-matrices/why-there-one-dominant-direction: top.symbolic.perron uses lin.positive.perron
 entropy-dyn/how-fast-orbits-separate:
   banach/there-enough-continuous-linear-measurements: ana.ergodic.entropy uses ana.measure.projection
   compact/how-local-facts-become-finite: top.dynamics.entropy uses top.compact.heine-cantor

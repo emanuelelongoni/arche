@@ -1,0 +1,31 @@
+id: x.logic.self.honest-testers
+kind: problem
+cluster: logic-self
+status: draft
+title: Who is honest?
+gist: Dishonest testers can be found out by waiting, and no program confirms all honest ones and only these.
+body: |-
+  Let $H$ be the set of all $i$ for which the tester $\varphi_i$ is honest.
+
+  (a) Show that a program can list the complement of $H$.
+
+  (b) Show that no program can list $H$.
+
+  (c) A friend says: "I am better than every machine. For each honest tester I can name a true answer that it does not give." What does the friend use that a machine cannot find out?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.self.blind-spot
+  capability: read
+  reason: Honest testers.
+- atom: logic.diagonal.rice
+  capability: apply
+  reason: Questions about the function that a program computes.
+exercises:
+- atom: logic.self.blind-spot
+  capability: apply
+cue: hinted
+difficulty:
+- idea

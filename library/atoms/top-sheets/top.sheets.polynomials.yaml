@@ -1,0 +1,29 @@
+id: top.sheets.polynomials
+kind: statement
+cluster: top-sheets
+status: draft
+title: Every polynomial is a covering away from finitely many values
+gist: Over the values that a polynomial of degree n takes at n different points it is a covering with n sheets.
+body: |-
+  Let $f$ be a polynomial with complex coefficients of degree $n\ge1$. Let $S$ be the set of the numbers $f(c)$ for all $c\in\mathbb C$ with $f'(c)=0$. It is finite, and it is empty only for $n=1$.
+
+  (a) Let $B=\mathbb C\setminus S$ and $E=f^{-1}(B)$. Then $f:E\to B$ is a covering with $n$ sheets, and $E$ and $B$ are path connected.
+
+  (b) For $n\ge2$ the map $f:\mathbb C\to\mathbb C$ is not a covering.
+
+  For $f=z^3-3z$ the set $S$ is $\{2,-2\}$. So $z^3-3z$ is a covering of $\mathbb C\setminus\{2,-2\}$ by $\mathbb C\setminus\{1,-1,2,-2\}$ with three sheets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Coverings and the number of sheets.
+relations:
+- relation: generalises
+  target: top.coverings.examples
+  reason: The powers z^n are the case of one critical value.
+- relation: illuminates
+  target: fld.parameter.loops
+  reason: There all coefficients move, here only the last one.

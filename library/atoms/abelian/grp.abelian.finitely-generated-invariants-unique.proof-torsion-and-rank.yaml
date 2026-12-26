@@ -43,11 +43,14 @@ annotations:
 requires:
 - atom: grp.abelian.torsion-subgroup-properties
   capability: apply
-  reason: An isomorphism identifies the torsion subgroups and induces an isomorphism of the torsion-free
-    quotients.
+  reason: An isomorphism identifies the torsion subgroups and induces an isomorphism of the torsion-free quotients.
 - atom: grp.abelian.rank-well-defined
   capability: apply
   reason: The torsion-free quotients have a uniquely determined free abelian rank.
 - atom: grp.abelian.invariant-factors
   capability: apply
   reason: The cyclic divisor chain of each finite torsion subgroup is unique.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm2/Conclusions.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm2.Conclusions.byRank
+  scope: Torsion and quotient ranks recover the chain and rank, sharing both classification criteria

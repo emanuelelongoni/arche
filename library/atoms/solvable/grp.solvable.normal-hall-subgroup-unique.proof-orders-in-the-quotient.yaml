@@ -20,17 +20,13 @@ source:
   last: 232
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.homs.characteristic-subgroup
-  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].'
 proves: grp.solvable.normal-hall-subgroup-unique
 scope_review: reconciled
 references:
@@ -42,8 +38,8 @@ annotations:
   uses_note:
   - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]], [[grp.homs.characteristic-subgroup]].'
   packaging:
-  - 'Direct. Part 2 can also be proved without elements: $|KN/N| = |K|/|K \cap N|$ divides both $|K|$
-    and $m$, so $KN = N$. That is the same squeeze, applied to a subgroup instead of an element.'
+  - 'Direct. Part 2 can also be proved without elements: $|KN/N| = |K|/|K \cap N|$ divides both $|K|$ and $m$, so
+    $KN = N$. That is the same squeeze, applied to a subgroup instead of an element.'
 requires:
 - atom: grp.cosets.quotient-group
   capability: apply
@@ -57,3 +53,8 @@ requires:
 - atom: grp.homs.characteristic-subgroup
   capability: interpret
   reason: Recognise that uniqueness of a subgroup of its order implies invariance under all automorphisms.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSchurZassenhaus1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableSchurZassenhaus1.Orders.certificate
+  scope: For a finite group, detects membership by powers and element orders in the quotient, proves containment
+    and uniqueness for the indicated subgroup orders, then characteristicity via automorphic images.

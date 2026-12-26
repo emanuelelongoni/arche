@@ -39,13 +39,14 @@ annotations:
   uses_note:
   - '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
   packaging:
-  - 'Direct, in two cases. One proof is given: the collinear case is the adapted-pair argument of the basis-rescaling proof of [[grp.linear.pgl2-sharply-three-transitive]] carried out on a line of the larger space, and the
-    non-collinear case is the basis-extension proof above with three vectors; no second idea was found.'
+  - 'Direct, in two cases. One proof is given: the collinear case is the adapted-pair argument of the basis-rescaling
+    proof of [[grp.linear.pgl2-sharply-three-transitive]] carried out on a line of the larger space, and the non-collinear
+    case is the basis-extension proof above with three vectors; no second idea was found.'
 requires:
 - atom: grp.linear.projective-space-incidence-and-counts
   capability: apply
-  reason: Use incidence preservation to distinguish the two orbits and count points on or off the line through
-    two points.
+  reason: Use incidence preservation to distinguish the two orbits and count points on or off the line through two
+    points.
 - atom: grp.order.basis-exists
   capability: apply
   reason: Extend the independent representatives of each triple, after rescaling representatives in the collinear
@@ -56,3 +57,9 @@ requires:
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: Rescale one convenient column to make the transporter act with determinant one.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveSpace1/Orbits.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveSpace1.Orbits.certificate
+  scope: All three numbered statements for n at least three. Extends independent lists and adjusts a spare vector
+    for a collinear triple. Counts ordered pairs and remaining choices on their line, then subtracts from all ordered
+    triples for the complementary count. The dimension-two cross-references are outside this theorem.

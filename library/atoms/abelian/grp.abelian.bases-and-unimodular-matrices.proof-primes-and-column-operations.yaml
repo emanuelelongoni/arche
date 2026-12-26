@@ -22,11 +22,10 @@ source:
   last: 278
 cited_uses:
 - atom: grp.abelian.rank-well-defined
-  citation: '[[grp.abelian.rank-well-defined]]; from linear algebra over the fields $\mathbb{F}_p$ and
-    $\mathbb{Q}$, that $n$ spanning vectors of an $n$-dimensional space are a basis, that a square matrix
-    with independent columns has non-zero determinant and conversely, that a square matrix with linearly
-    dependent rows has determinant $0$, and that the determinant of a triangular matrix is the product
-    of its diagonal; the division algorithm in $\mathbb{Z}$.'
+  citation: '[[grp.abelian.rank-well-defined]]; from linear algebra over the fields $\mathbb{F}_p$ and $\mathbb{Q}$,
+    that $n$ spanning vectors of an $n$-dimensional space are a basis, that a square matrix with independent columns
+    has non-zero determinant and conversely, that a square matrix with linearly dependent rows has determinant $0$,
+    and that the determinant of a triangular matrix is the product of its diagonal; the division algorithm in $\mathbb{Z}$.'
 proves: grp.abelian.bases-and-unimodular-matrices
 scope_review: reconciled
 references:
@@ -35,11 +34,10 @@ references:
 - tech.take-least-exponent-and-divide
 annotations:
   uses_note:
-  - '[[grp.abelian.rank-well-defined]]; from linear algebra over the fields $\mathbb{F}_p$ and $\mathbb{Q}$,
-    that $n$ spanning vectors of an $n$-dimensional space are a basis, that a square matrix with independent
-    columns has non-zero determinant and conversely, that a square matrix with linearly dependent rows
-    has determinant $0$, and that the determinant of a triangular matrix is the product of its diagonal;
-    the division algorithm in $\mathbb{Z}$.'
+  - '[[grp.abelian.rank-well-defined]]; from linear algebra over the fields $\mathbb{F}_p$ and $\mathbb{Q}$, that
+    $n$ spanning vectors of an $n$-dimensional space are a basis, that a square matrix with independent columns
+    has non-zero determinant and conversely, that a square matrix with linearly dependent rows has determinant $0$,
+    and that the determinant of a triangular matrix is the product of its diagonal; the division algorithm in $\mathbb{Z}$.'
   packaging:
   - '"Only if" direct, one prime at a time; "if" by an algorithm, then downward induction on $j$.'
 requires:
@@ -49,3 +47,8 @@ requires:
 - atom: grp.abelian.free-abelian-group
   capability: apply
   reason: The columns of a basis generate every integer vector, so their residues span modulo every prime.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFreeAbelian1/Bases.lean
+  declaration: Arche.Lessons.Astra.AbelianFreeAbelian1.Bases.primes_and_column_operations
+  scope: Same full criterion by reducing modulo primes, Euclidean column operations and back substitution. Rules
+    out all zero pivots together using the triangular determinant. Separate lemma verifies the worked example.

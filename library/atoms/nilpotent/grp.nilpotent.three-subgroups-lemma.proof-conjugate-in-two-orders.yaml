@@ -46,11 +46,16 @@ annotations:
 requires:
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
-  reason: The commutator vanishing conditions say that each indicated pair of subgroups centralises the
-    other in the quotient.
+  reason: The commutator vanishing conditions say that each indicated pair of subgroups centralises the other in
+    the quotient.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Commuting with the specified generators yields commuting with the whole commutator subgroup.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Passing to the quotient by N reduces the containment statements to commutator vanishing.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentCommutatorCalculus1/Conjugate.lean
+  declaration: Arche.Lessons.Astra.NilpotentCommutatorCalculus1.Conjugate.certificate
+  scope: Both orders of conjugation give the trivial-target case. Covers the quotient, normal subgroup product,
+    normalization by the generated subgroup, commutator symmetries, and an S₄ obstruction for arbitrary targets.

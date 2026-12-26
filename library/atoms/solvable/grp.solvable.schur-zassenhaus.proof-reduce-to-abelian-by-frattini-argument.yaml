@@ -24,7 +24,7 @@ body: |-
 
   *Where coprimality is used.* Three times: to see that $N \cap L$, $N/Z$ and $Z$ are again Hall subgroups of $L$, $G/Z$ and $K$, so that the induction hypothesis and the abelian case apply; inside the abelian case at its $m$-th root; and in the lemma on complements by order, to turn "order $m$" into "complement". The Frattini argument itself does not need it.
 
-  *Why only one proof is given.* Every standard proof of existence for non-abelian $N$ goes through an abelian normal subgroup of $G$ inside $N$ and a reduction to the abelian case; the choices are only in how that subgroup is reached. Here it is reached through a Sylow subgroup and its centre, which works for any $N$. When $N$ is solvable one could instead take the last non-trivial term of the derived series of $N$, as in part (a) of the conjugacy proof; that is a variation of the same reduction.
+  *Where the abelian case enters.* $G$ need not have a non-trivial abelian normal subgroup inside $N$: for $G = A_5 \times C_7$ and $N = A_5$ there is none, because $A_5$ is simple and not abelian. So the proof has two steps. A proper Sylow normaliser reduces the problem to a smaller group. When the Sylow subgroup is normal, its centre supplies a non-trivial abelian normal subgroup for the quotient step. When $N$ is solvable and not trivial, one could instead take the last non-trivial term of the derived series of $N$ at once, as in part (a) of the conjugacy proof.
 source:
   path: lessons/groups/solvable/07-schur-zassenhaus.md
   first: 355
@@ -85,10 +85,9 @@ annotations:
     [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
     [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
   packaging:
-  - Strong induction on $|G|$, with two cases. The same argument can be packaged as a minimal counterexample
-    (a least group in which some normal Hall subgroup has no complement must have every Sylow subgroup
-    of $N$ normal in $G$, and then $Z(P)$ gives a contradiction); that is the same idea, not a second
-    proof.
+  - Strong induction on $|G|$, with two cases. The same argument can be packaged as a minimal counterexample (a
+    least group in which some normal Hall subgroup has no complement must have every Sylow subgroup of $N$ normal
+    in $G$, and then $Z(P)$ gives a contradiction); that is the same idea, not a second proof.
 techniques:
 - atom: tech.frattini-argument
   citation: For a Sylow subgroup $P$ of the normal subgroup $N$, one has $G = N\,N_G(P)$. So $N_G(P)$ still has
@@ -130,5 +129,9 @@ requires:
   reason: Split off the centre from the lifted subgroup to obtain a complement of the full required order.
 - atom: grp.products.internal-semidirect-product
   capability: apply
-  reason: Identify the full group as the internal semidirect product with the complement isomorphic to the
-    quotient.
+  reason: Identify the full group as the internal semidirect product with the complement isomorphic to the quotient.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSchurZassenhaus1/Frattini.lean
+  declaration: Arche.Lessons.Astra.SolvableSchurZassenhaus1.Frattini.certificate
+  scope: Strong induction through a proper Sylow normalizer or the quotient by the center of a normal Sylow subgroup.
+    Splits the preimage by the abelian case, with conjugation semidirect product equivalence and the coset isomorphism.

@@ -69,13 +69,14 @@ theorem which_have_one :
     ¬HasPrimitive (fun z => conj z) := by
   have sq : HasPrimitive (fun z => 1/z^2) := by
     refine ⟨fun z => -z⁻¹, fun z hz => ?_⟩
-    simpa only [id_eq, Pi.inv_apply, Pi.neg_apply, neg_div, neg_neg] using
+    simpa only [id_eq, neg_div, neg_neg] using!
       ((hasDerivAt_id z).inv hz).neg
   have simple := unitObstruction (fun z => 1/z) (fun _ _ => rfl)
   refine ⟨sq, simple, ?_, ⟨Complex.sin, fun z _ => Complex.hasDerivAt_sin z⟩, ?_⟩
   · rintro ⟨F, hF⟩
     obtain ⟨G, hG⟩ := sq
     refine simple ⟨F - G, fun z hz => ?_⟩
+    change HasDerivAt (F - G) (1/z) z
     rw [show 1/z = (z+1)/z^2 - 1/z^2 by field_simp; ring]
     exact (hF z hz).sub (hG z hz)
   · apply unitObstruction

@@ -37,7 +37,7 @@ lemma rank (A : M K) : A.rank = finrank K A.toEuclideanLin.range := by
 lemma least (A : M K) (d : SVD A.toEuclideanLin 4 4) (k : Fin 4) :
     IsLeast (errors A k.val) (d.σ k) := by
   obtain ⟨B,_,r,e,best⟩ := lowRank d k.val
-  rw [dif_pos k.isLt] at e
+  rw [dite_eq_left k.isLt] at e
   constructor
   · refine ⟨toEuclideanLin.symm B, ?_, ?_⟩
     · rwa [rank, LinearEquiv.apply_symm_apply]
@@ -55,7 +55,7 @@ lemma example_exists (K : Type*) [RCLike K] :
   let T := b.toBasis.constr K (fun i => (values i : K) • b i)
   refine ⟨toEuclideanLin.symm T, ⟨b,b,values,?_,?_,?_,?_⟩,rfl⟩
   · intro i j h
-    fin_cases i <;> fin_cases j <;> norm_num [values] at h ⊢
+    fin_cases i <;> fin_cases j <;> norm_num [values] at h <;> norm_num [values]
   · intro i; fin_cases i <;> norm_num [values]
   · intro i j h
     obtain rfl := Fin.ext h

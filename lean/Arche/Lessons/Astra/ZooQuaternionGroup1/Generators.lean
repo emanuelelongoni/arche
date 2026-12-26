@@ -59,12 +59,105 @@ theorem multiplication :
   intro i
   constructor
   · fin_cases i <;> norm_num [mats,Matrix.det_fin_two,A,B,C]
-  · symm
-    apply Matrix.inv_eq_left_inv
+  · apply Matrix.inv_eq_left_inv
     fin_cases i <;> norm_num [mats,aa,bb,cc]
 
-#check dyck
-#check Subgroup.zpowers_eq_closure
-#check QuaternionGroup.orderOf_a
-#check Subgroup.card_le_card_of_le
-#check Nat.dvd_prime_pow
+abbrev iA : Q := a 1
+abbrev iB : Q := xa 0
+abbrev iC : Q := xa 3
+
+def minimal (x y : Q) : Prop :=
+  closure {x,y} = ⊤ ∧ ∀ T : Set Q, T ⊂ {x,y} → closure T ≠ ⊤
+
+lemma orders : ∀ i, orderOf (labels i) = if i = 0 then 1 else if i = 1 then 2 else 4 := by
+  intro i
+  fin_cases i <;> simp [labels,orderOf_a,orderOf_xa] <;> rfl
+
+lemma single (g : Q) : closure {g} ≠ ⊤ := by
+  obtain ⟨i,rfl⟩ := labels_bijective.surjective g
+  rw [← zpowers_eq_closure]
+  intro e
+  have card := Nat.card_zpowers (labels i)
+  rw [e,card_top,size,orders] at card
+  split_ifs at card <;> omega
+
+lemma minimal_of {x y : Q} (h : closure {x,y} = ⊤) : minimal x y := by
+  refine ⟨h,?_⟩
+  rintro T ⟨sub,proper⟩ ht
+  have one (g : Q) (le : T ⊆ {g}) := single g (top_unique (ht ▸ closure_mono le))
+  apply proper
+  rintro _ (rfl|rfl)
+  · by_contra hn
+    exact one y (fun z hz => (sub hz).resolve_left (by rintro rfl; contradiction))
+  · by_contra hn
+    exact one x (fun z hz => (sub hz).resolve_right (by rintro rfl; contradiction))
+
+lemma pair (H : Subgroup Q) (ha : iA ∈ H) (hb : iB ∈ H) : H = ⊤ := by
+  have hc : iC ∈ H := by rw [show iC = iA * iB by decide]; exact H.mul_mem ha hb
+  have hm : a 2 ∈ H := by rw [show (a 2 : Q) = iA * iA by decide]; exact H.mul_mem ha ha
+  apply top_unique
+  intro g _
+  obtain ⟨i,rfl⟩ := labels_bijective.surjective g
+  fin_cases i
+  · exact H.one_mem
+  · exact hm
+  · exact ha
+  · exact H.mul_mem hm ha
+  · exact hb
+  · exact H.mul_mem hm hb
+  · exact hc
+  · exact H.mul_mem hm hc
+
+lemma all_pairs : minimal iA iB ∧ minimal iB iC ∧ minimal iA iC := by
+  refine ⟨minimal_of (pair _ (subset_closure (by simp)) (subset_closure (by simp))),
+    minimal_of (pair _ ?_ (subset_closure (by simp))),minimal_of (pair _ (subset_closure (by simp)) ?_)⟩
+  · exact (show iB * iC = iA by decide) ▸
+      (show iB * iC ∈ closure {iB,iC} from mul_mem (subset_closure (by simp)) (subset_closure (by simp)))
+  · exact (show iC * iA = iB by decide) ▸
+      (show iC * iA ∈ closure {iA,iC} from mul_mem (subset_closure (by simp)) (subset_closure (by simp)))
+
+lemma larger (x y : Q) (hx : orderOf x = 4) (hy : y ∉ zpowers x) : closure {x,y} = ⊤ := by
+  let H := closure {x,y}
+  have sub : zpowers x ≤ H := zpowers_le.mpr (subset_closure (by simp))
+  have gt : 4 < Nat.card H := by
+    by_contra! h
+    have e := eq_of_le_of_card_ge sub (by rw [Nat.card_zpowers,hx]; exact h)
+    exact hy (e.symm ▸ (show y ∈ H from subset_closure (by simp)))
+  have d := H.card_subgroup_dvd_card
+  rw [size] at d
+  obtain ⟨k,hk,h⟩ := (Nat.dvd_prime_pow Nat.prime_two (m := 3)).mp d
+  apply H.eq_top_of_card_eq
+  rw [size]
+  rw [h] at gt ⊢
+  interval_cases k <;> norm_num at gt ⊢
+
+lemma presentation :
+    OrderAndForms 2 ∧ ∃ e : Pres (dic 2) ≃* Q, e (gen (dic 2) 0) = iA ∧ e (gen (dic 2) 1) = iB := by
+  have sur := form_surjective (n := 2) (by decide)
+  have : Finite (Pres (dic 2)) := Finite.of_surjective _ sur
+  have bound : Nat.card (Pres (dic 2)) ≤ 8 := by
+    simpa [Nat.card_prod] using Nat.card_le_card_of_surjective _ sur
+  let φ : Fin 2 → Q := ![iA,iB]
+  have ok : ∀ r ∈ dic 2, val φ r = 1 := (relators_dic φ).mpr (by unfold φ; decide)
+  let f := dyck φ ok
+  have fa : f (gen (dic 2) 0) = iA := dyck_gen φ ok 0
+  have fb : f (gen (dic 2) 1) = iB := dyck_gen φ ok 1
+  have onto : Function.Surjective f :=
+    MonoidHom.range_eq_top.mp (pair f.range ⟨_,fa⟩ ⟨_,fb⟩)
+  have eq := bound.antisymm (size ▸ Nat.card_le_card_of_surjective _ onto)
+  have bij := (Nat.bijective_iff_surjective_and_card f).mpr ⟨onto,eq.trans size.symm⟩
+  refine ⟨of_injective (by decide) ?_,MulEquiv.ofBijective f bij,fa,fb⟩
+  apply ((Nat.bijective_iff_surjective_and_card _).mpr ⟨sur,?_⟩).injective
+  simp [eq]
+
+theorem generators :
+    representation iA = A ∧ representation iB = B ∧ representation iC = C ∧
+    (minimal iA iB ∧ minimal iB iC ∧ minimal iA iC) ∧
+    (∀ x y : Q, orderOf x = 4 → orderOf y = 4 → y ∉ zpowers x → closure {x,y} = ⊤) ∧
+    (∀ g : Q, closure {g} ≠ ⊤) ∧
+    (∀ i, orderOf (labels i) = if i = 0 then 1 else if i = 1 then 2 else 4) ∧
+    OrderAndForms 2 ∧ ∃ e : Pres (dic 2) ≃* Q, e (gen (dic 2) 0) = iA ∧ e (gen (dic 2) 1) = iB :=
+  ⟨rfl,rfl,rfl,all_pairs,fun x y hx _ => larger x y hx,single,orders,presentation⟩
+
+end
+end Arche.Lessons.Astra.ZooQuaternionGroup1.Generators

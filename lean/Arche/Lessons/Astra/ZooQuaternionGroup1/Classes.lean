@@ -24,6 +24,7 @@ lemma member (x y : G) : y ∈ orbit x ↔ IsConj x y := by
 def profile (G : Type) [Group G] [Fintype G] [DecidableEq G] :=
   (classes G).val.map Finset.card
 
+omit [DecidableEq G] in
 lemma klein (h : Nat.card G = 8) (hc : Nat.card (center G) = 2)
     (sq : ∀ x : G, x^2 ∈ center G) : IsKleinFour (G ⧸ center G) := by
   have card : Nat.card (G ⧸ center G) = 4 := by
@@ -41,6 +42,7 @@ lemma klein (h : Nat.card G = 8) (hc : Nat.card (center G) = 2)
   exact ⟨card,Nat.dvd_antisymm (Monoid.exponent_dvd_iff_forall_pow_eq_one.mpr two)
     (ord ▸ Monoid.order_dvd_exponent x)⟩
 
+omit [Fintype G] in
 lemma center_pair (w : G) (hw : w ≠ 1) (h : ∀ x : G, (∀ g, g*x=x*g) ↔ x=1 ∨ x=w) :
     (∀ x, x ∈ center G ↔ x=1 ∨ x=w) ∧ Nat.card (center G) = 2 := by
   have eq : (center G : Set G) = ↑({1,w} : Finset G) := by
@@ -70,16 +72,39 @@ theorem quaternion :
     (∀ x y : Q, x*y*x⁻¹*y⁻¹ = 1 ∨ x*y*x⁻¹*y⁻¹ = z) ∧
     A*B*A⁻¹*B⁻¹ = z ∧ _root_.commutator Q = center Q ∧
     IsKleinFour (Q ⧸ center Q) := by
-  obtain ⟨hc,card⟩ := center_pair z (by decide) (by decide)
   have con : ∀ g x : Q, g*x*g⁻¹ = x ∨ g*x*g⁻¹ = x⁻¹ := by decide
   have obtain_neg : B*A*B⁻¹ = z*A ∧ A*B*A⁻¹ = z*B ∧ A*C*A⁻¹ = z*C := by decide
+  have reverse : ∀ x : Q, ∃ y : Q, y*x*y⁻¹ = x⁻¹ := by decide
+  have orbit_eq (x : Q) : orbit x = {x,x⁻¹} := by
+    ext y
+    rw [member,isConj_iff,Finset.mem_insert,Finset.mem_singleton]
+    constructor
+    · rintro ⟨g,rfl⟩; exact con g x
+    · rintro (rfl|rfl)
+      · exact ⟨1,by simp⟩
+      · exact reverse x
+  have table : classes Q = {{1},{z},{A,z*A},{B,z*B},{C,z*C}} := by
+    unfold classes
+    rw [funext orbit_eq]
+    decide
+  have central (x : Q) : (∀ g, g*x=x*g) ↔ x=1 ∨ x=z := by
+    rw [← (show x=x⁻¹ ↔ x=1 ∨ x=z from (by decide : ∀ b : Q, b=b⁻¹ ↔ b=1 ∨ b=z) x)]
+    constructor
+    · intro h
+      obtain ⟨g,hg⟩ := reverse x
+      rwa [h g,mul_inv_cancel_right] at hg
+    · intro h g
+      apply mul_right_cancel (b := g⁻¹)
+      rw [mul_inv_cancel_right]
+      exact (con g x).elim id (fun e => e.trans h.symm)
+  obtain ⟨hc,card⟩ := center_pair z (by decide) central
   have comm (x y : Q) : x*y*x⁻¹*y⁻¹ = 1 ∨ x*y*x⁻¹*y⁻¹ = z := by
     rcases con x y with h|h
     · exact .inl (by rw [h,mul_inv_cancel])
     · rw [h]
       exact (by decide : ∀ b : Q, b⁻¹*b⁻¹ = 1 ∨ b⁻¹*b⁻¹ = z) y
   have neg : A*B*A⁻¹*B⁻¹ = z := by rw [obtain_neg.2.1,mul_inv_cancel_right]
-  refine ⟨by decide,by decide,hc,comm,neg,le_antisymm ?_ ?_,klein
+  refine ⟨table,by decide,hc,comm,neg,le_antisymm ?_ ?_,klein
     (Nat.card_eq_fintype_card.trans (by decide)) card ?_⟩
   · rw [_root_.commutator_def, Subgroup.commutator_le]
     intro x _ y _

@@ -1,0 +1,55 @@
+id: x.logic.ordinals.five-sums.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: Look at the largest power
+gist: Whatever stands in front of a summand with a larger power of omega disappears.
+body: |-
+  *The answer*
+
+  (a) Five.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $\omega^2$ stands at the end, the sum is $\omega^2$, in two of the orders. The others are $\omega^2+\omega+1$, $\omega^2+\omega+2$, $\omega^2+(\omega+1)+(\omega+2)=\omega^2+\omega\cdot2+2$ and $\omega^2+(\omega+2)+(\omega+1)=\omega^2+\omega\cdot2+1$.
+
+  *Step 2.* For (b) one may assume that no summand is $0$, since otherwise only two orders matter. For an ordinal $\xi>0$ let $\delta(\xi)$ be the first exponent of its normal form. If $\delta(\xi)<\delta(\eta)$, then $\xi+\eta=\eta$: we have $\xi<\omega^{\delta(\xi)}\cdot n$ for some $n$, so $\xi\cdot\omega\le\omega^{\delta(\xi)+1}\le\omega^{\delta(\eta)}\le\eta$, and [[x.logic.ordinals.swallow]] (a) applies. Let $\delta$ be the largest of the three first exponents.
+
+  *Step 3.* Only $\alpha$ has the first exponent $\delta$. What stands in front of $\alpha$ disappears. So the sums are $\alpha$, $\alpha+\beta$, $\alpha+\gamma$, $\alpha+\beta+\gamma$ or $\alpha+\gamma+\beta$. These are at most five.
+
+  *Step 4.* Exactly $\alpha$ and $\beta$ have the first exponent $\delta$. The summand $\gamma$ disappears unless it stands at the end. So the sums are $\alpha+\beta$, $\beta+\alpha$, $\alpha+\beta+\gamma$ or $\beta+\alpha+\gamma$.
+
+  *Step 5.* All three have the first exponent $\delta$. Write them as $\omega^\delta\cdot a+\rho$, $\omega^\delta\cdot b+\sigma$, $\omega^\delta\cdot c+\tau$ with integers $a,b,c\ge1$ and $\rho,\sigma,\tau<\omega^\delta$. By Step 2, or because it is $0$, a rest in front of $\omega^\delta$ disappears. So each sum is $\omega^\delta\cdot(a+b+c)$ and the rest of the last summand. These are at most three. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.five-sums
+requires:
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: The first exponent of a normal form.
+- atom: x.logic.ordinals.swallow
+  capability: apply
+  reason: When a summand in front leaves no trace.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Six orders of an example
+- id: s2
+  output: For (b) one may assume that no summand is $0$, since otherwise only two orders matter.
+  title: What disappears
+- id: s3
+  output: Only $\alpha$ has the first exponent $\delta$.
+  title: One summand with the largest power
+- id: s4
+  output: Exactly $\alpha$ and $\beta$ have the first exponent $\delta$.
+  title: Two
+- id: s5
+  output: All three have the first exponent $\delta$.
+  title: Three

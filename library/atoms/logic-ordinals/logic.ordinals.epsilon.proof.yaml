@@ -1,0 +1,47 @@
+id: logic.ordinals.epsilon.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Climb the tower and look at its top
+gist: The powers of the steps are the steps themselves, moved by one.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\omega^{\varepsilon_0}=\varepsilon_0$. The sequence $a_n$ is strictly increasing: $a_0=\omega<\omega^\omega=a_1$, and $a_n<a_{n+1}$ gives $\omega^{a_n}<\omega^{a_{n+1}}$. So $\varepsilon_0$ is a limit ordinal, and each $\beta<\varepsilon_0$ is smaller than some $a_n$. So $\omega^{\varepsilon_0}=\sup_{\beta<\varepsilon_0}\omega^\beta=\sup_n\omega^{a_n}=\sup_na_{n+1}=\varepsilon_0$.
+
+  *Step 2.* It is the least solution, so (a) holds. Let $\omega^\xi=\xi$. As $\omega^0=1$ and $\omega^1=\omega$, we have $\xi>1$, so $\xi=\omega^\xi\ge\omega=a_0$. If $\xi\ge a_n$, then $\xi=\omega^\xi\ge\omega^{a_n}=a_{n+1}$. So $\xi\ge a_n$ for all $n$, and $\xi\ge\varepsilon_0$.
+
+  *Step 3.* Part (b) holds. If $\beta$ is countable, then $\omega^\beta$ is countable. This is shown by induction on $\beta$. For $\beta=0$ it is clear. The ordinal $\omega^{\beta+1}$ is the union of the countably many $\omega^\beta\cdot n$, and each of them consists of $n$ copies of $\omega^\beta$. If $\beta$ is a limit ordinal, $\omega^\beta$ is the union of the countably many $\omega^\gamma$ with $\gamma<\beta$. Use [[set.size.countable-union]]. So all $a_n$ are countable, and so is their union $\varepsilon_0$.
+
+  *Step 4.* Part (c) holds. Let $\beta$ be the first exponent in the normal form of $\alpha$. Then $\omega^\beta\le\alpha$. By induction $\beta\le\omega^\beta$ for all $\beta$. So $\beta\le\alpha$. If $\beta=\alpha$, then $\omega^\alpha\le\alpha\le\omega^\alpha$, so $\omega^\alpha=\alpha$, which is excluded by (a) since $\alpha<\varepsilon_0$. So $\beta<\alpha$, and the other exponents are smaller than $\beta$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.epsilon
+requires:
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: Powers of ordinals, and their order.
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: The first exponent of a normal form.
+- atom: set.size.countable-union
+  capability: apply
+  reason: A union of countably many countable sets is countable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\omega^{\varepsilon_0}=\varepsilon_0$.
+  title: A solution
+- id: s2
+  output: It is the least solution, so (a) holds.
+  title: The least one
+- id: s3
+  output: Part (b) holds.
+  title: Countable
+- id: s4
+  output: Part (c) holds.
+  title: Smaller exponents

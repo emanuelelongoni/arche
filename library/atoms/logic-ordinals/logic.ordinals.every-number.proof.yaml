@@ -1,0 +1,43 @@
+id: logic.ordinals.every-number.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Place a line of ordinals among the numbers
+gist: The line up to omega to the power alpha is placed so that limits go to limits, and then both ways to erase
+  agree.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\gamma=\omega^\alpha$ and let $X$ be the set of all ordinals up to $\gamma$. Since $\alpha$ is finite or countable, so is $\gamma$, as shown in the proof of [[logic.ordinals.epsilon]]. Take the map $f:X\to\mathbb R$ of [[logic.ordinals.lines]] (b), and let $F$ be the set of its values. By part (c) there it is closed and bounded.
+
+  *Step 2.* Let $A\subseteq X$ and $\beta\in A$. Then $f(\beta)$ is isolated in $f(A)$ if and only if $\beta$ is isolated in $A$ in the sense of [[logic.ordinals.last-exponent]]. To the right of $f(\beta)$ there is always a gap: if $\beta<\gamma$, no value lies between $f(\beta)$ and $f(\beta+1)$. If $\beta=0$, there is nothing to the left. If $\delta<\beta$ and no element of $A$ lies strictly between $\delta$ and $\beta$, then all elements of $A$ smaller than $\beta$ are at most $\delta$, and no point of $f(A)$ lies between $f(\delta)$ and $f(\beta)$. So $f(\beta)$ is isolated. Conversely suppose that $\beta\ne0$ and that for every $\delta<\beta$ an element of $A$ lies strictly between. Then $\beta$ is a limit ordinal, and $f(\beta)$ is the least upper bound of the $f(\delta)$ with $\delta<\beta$. So there are points of $f(A)$ as close to $f(\beta)$ as one likes.
+
+  *Step 3.* By induction $F_\xi=f(X_\xi)$ for all $\xi$. By [[logic.ordinals.last-exponent]] for $\alpha\ge1$ the set $X_\alpha$ consists of the $\beta\le\omega^\alpha$ whose last exponent is at least $\alpha$. This is only $\omega^\alpha$ itself. So $F_\alpha$ has exactly one point, and $F_{\alpha+1}$ is empty. For $\alpha=0$ the set $F$ has two points, and $F_1$ is empty. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.every-number
+requires:
+- atom: logic.ordinals.lines
+  capability: apply
+  reason: A countable line among the real numbers in which limits go to limits.
+- atom: logic.ordinals.last-exponent
+  capability: apply
+  reason: How long an ordinal survives.
+- atom: logic.ordinals.epsilon
+  capability: read
+  reason: Powers of omega with countable exponents are countable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\gamma=\omega^\alpha$ and let $X$ be the set of all ordinals up to $\gamma$.
+  title: The set
+- id: s2
+  output: Let $A\subseteq X$ and $\beta\in A$.
+  title: The same points are isolated
+- id: s3
+  output: By induction $F_\xi=f(X_\xi)$ for all $\xi$.
+  title: Count the rounds

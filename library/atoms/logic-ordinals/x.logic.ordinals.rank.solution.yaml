@@ -1,0 +1,56 @@
+id: x.logic.ordinals.rank.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: The first position without a value
+gist: If a position has no value, one of its successors has none, and this would go on for ever.
+body: |-
+  *The answer*
+
+  (c) $\omega$. (d) $\omega\cdot2$.
+
+  *The argument*
+
+  *Step 1.* If a non-empty set $Z$ of positions is given, it contains a position from which no move leads to a member of $Z$. Otherwise one could move inside $Z$ without end. So there is at most one map in (a): let $Z$ be the set of the positions where two such maps differ. For a position in $Z$ without a move into $Z$ both maps have the same values at all positions that can be reached in one move, so the same value there, a contradiction.
+
+  *Step 2.* There is such a map. Call a set $A$ of positions *closed* if no move leads out of it. If each of two closed sets has a map as in (a), these maps agree on their intersection, which is closed too, by Step 1. So the union $U$ of all closed sets with such a map has one. Suppose that $U\ne X$. By Step 1 there is $x\notin U$ from which all moves lead into $U$. Give $x$ the least ordinal that is larger than the values of all these positions. Then $U\cup\{x\}$ is a closed set with such a map, a contradiction.
+
+  *Step 3.* Part (b) holds. Let $Z$ be the set of the $x$ with $\sigma(x)<\rho(x)$. If it were not empty, there would be $x\in Z$ from which no move leads into $Z$. Then $\rho(y)\le\sigma(y)<\sigma(x)$ for all $y$ that can be reached in one move. So $\rho(x)\le\sigma(x)$, a contradiction.
+
+  *Step 4.* Part (c) holds. The number $n$ has the value $n$: from $n$ one can move to $0,1,\ldots,n-1$. From the first position one can move to every $n$. So it has the least value above all $n$, and this is $\omega$.
+
+  *Step 5.* Part (d) holds. Let $s$ be the first position of one game. The position $(m,n)$ has the value $m+n$, by induction on $m+n$: one can reach only positions with a smaller sum, and one with the sum $m+n-1$ if $m+n>0$. The position $(s,n)$ has the value $\omega+n$. By induction, one can move to $(s,j)$ with $j<n$, which have the values $\omega+j$, and to $(m,n)$ for all $m$, which have the values $m+n$. The least ordinal above all of them is $\omega+n$. The same holds for $(n,s)$. From $(s,s)$ one can move to all these, and the least ordinal above all $\omega+n$ is $\omega\cdot2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.rank
+requires:
+- atom: logic.sets.ordinals
+  capability: apply
+  reason: Every set of ordinals has an upper bound.
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: Sums of ordinals.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a non-empty set $Z$ of positions is given, it contains a position from which no move leads to a member
+    of $Z$.
+  title: Only one map
+- id: s2
+  output: There is such a map.
+  title: A map exists
+- id: s3
+  output: Part (b) holds.
+  title: The least one
+- id: s4
+  output: Part (c) holds.
+  title: Naming a number
+- id: s5
+  output: Part (d) holds.
+  title: Two games

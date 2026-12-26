@@ -1,0 +1,217 @@
+title: After all of these
+question: How does one count beyond the finite?
+answer: >-
+  One names a step by everything that comes before it. Then there is a first step after all finite ones, and one after that, and one never runs out of names. The numbers made in this way can be added and written with digits, but one may no longer change the order of a sum. Some lines are too long for every list. On the shortest of these, whatever loses something at every stop must be empty again and again, and much that is true for lists goes wrong.
+belongs: >-
+  A reading belongs if something is counted, built or shown along a well-ordered line that may go on after infinitely many steps. How one well-orders a set with a choice comes before, in *choice*. The size of a set, without any order, belongs to *sizes*. Processes that end although arithmetic cannot prove it come in *strength*, and sets of real numbers that behave well in *real-sets*.
+readings:
+  - id: what-ordinal
+    question: What comes after infinitely many steps?
+    role: spine
+    answer: >-
+      The step that has all finite steps before it. An ordinal is the set of all ordinals before it, so 0 is the empty set and ω is {0, 1, 2, …}. Every well-ordered line can be numbered in exactly one way by the ordinals before some ordinal. And a rule that looks at everything before determines one function along the whole line.
+    opening: >-
+      Take the numbers 0, 1, 1/2, 1/3 and so on. A point is isolated if some interval around it contains no other point of the set. Erase all isolated points at once. Only 0 is left, and in the second round it goes too. With all sums of two such fractions added it takes three rounds. There is a set that still has one point left after round 1, round 2, round 3 and all other finite rounds. The point goes in the next round. Which number has this round?
+    able:
+      - decide whether a set of ordinals is an ordinal, and find the least upper bound of a set of ordinals
+      - define something by recursion, with a rule for the next step and a rule for a limit
+      - give each position of a game that always ends an ordinal that becomes smaller with every move
+    needs:
+      choice/how-one-goes-on: Well-ordered sets, and that two climbs with one rule never part.
+      numbers/least: A proof by a least counterexample.
+    atoms: [logic.sets.ordinals, logic.ordinals.recursion, grp.order.well-founded-induction]
+    shows:
+      terms: [logic.ordinals.erasing]
+      proofs: [logic.sets.ordinals.proof, logic.ordinals.recursion.proof]
+      examples: [logic.ordinals.eg-rounds]
+    leads:
+      ordinals/what-does-adding-mean: One more after infinitely many is different from one more in front.
+      ordinals/how-long-does-erasing-take: Which sets need how many rounds, and does it ever take too long for a list?
+      proof-objects/constructors: Induction and recursion for other things than numbers.
+      forcing/which-universe-is-smallest: The sets of a model are replaced one after another by what lies below them, in the same way as here the members of a line.
+    note: >-
+      The wrong turn is to call the round after all finite ones "round infinity", and to say that infinity plus one is infinity. Before that round the point is there, and after it it is gone. So the two need different names. The proof that teaches most is the last step of logic.sets.ordinals.proof, where each member of a line is replaced by the set of what has been put in place of the members before it. The picture shows the set of the opening in four states, one below the other. At the side the rounds are strokes that crowd together, with one stroke behind them. Say what the next ordinal and a limit are from logic.sets.arithmetic, and leave sums for the next page. In the closing problem x.logic.ordinals.rank write ω + n for the n-th ordinal after ω and ω·2 for the first one after all of these.
+
+  - id: what-does-adding-mean
+    question: Is one more in front the same as one more at the end?
+    role: spine
+    answer: >-
+      No. To add means to put one line behind the other. One person in front of an endless queue changes nothing, and one person behind it is a new last one. Two ordinals other than 0 give the same sum in both orders exactly if both are finite multiples of one ordinal.
+    opening: >-
+      A queue has a first person, a second one, and so on without end. One more person comes. If they are let in at the front, everybody moves by one place, and the queue looks as before. If they go to the end, there is somebody with infinitely many people in front of them. Now two endless queues with one last person each, ω + 1 and ω + 1. Put them one behind the other. Is this twice ω and two last persons?
+    able:
+      - compute sums and finite multiples of short ordinals
+      - find what is left if one ordinal is taken away from the front of another
+      - decide whether two ordinals give the same sum in both orders
+    needs:
+      ordinals/what-ordinal: Every well-ordered line has an ordinal as its length.
+    atoms: [logic.ordinals.commuting]
+    shows:
+      terms: [logic.sets.arithmetic]
+      proofs: [logic.ordinals.commuting.proof]
+      refutes: [logic.sets.false-commutative]
+    leads:
+      ordinals/how-are-they-written: Who disappears in a sum depends on the largest power of ω. This gives digits.
+      free/what-commutes-with-word: Two words commute exactly if both are powers of one word. For words without inverses the proof given here works letter by letter.
+    note: >-
+      The wrong turn is to calculate as usual, (ω + 1)·2 = ω·2 + 2. At the seam the last person of the first queue stands in front of an endless one and disappears, so the result is ω·2 + 1. Give sum and product first as queues and then by the recursion. The proof that teaches most is the one for logic.ordinals.commuting. It takes the shorter one away from the front again and again, as in Euclid's algorithm, and it ends because nobody can go down for ever among ordinals. The picture shows queues as rows of strokes that crowd together, with one more stroke once on the left and once on the right. Close with x.logic.ordinals.swallow.
+
+  - id: how-are-they-written
+    question: How does one write a number that is infinite?
+    role: spine
+    answer: >-
+      With digits, as in base ten, but in base ω. Every ordinal above 0 is in exactly one way a finite sum of powers of ω with falling exponents, each with a positive whole factor. One compares two of them from the front. This goes well until an ordinal comes that is its own exponent, and even that one is countable.
+    opening: >-
+      You have one gold coin and pay one coin in each move. For a gold coin you get back as many silver coins as you like, a million or a billion. For a silver coin you get back as many copper coins as you like, and for a copper coin nothing. Can you go on paying for ever? Can you name a number of moves before you begin that is surely enough?
+    able:
+      - write an ordinal in base ω, and compare two of them
+      - find an ordinal that becomes smaller with each move of a game
+      - explain why a game can always end although no bound for its length can be given at the start
+    needs:
+      ordinals/what-does-adding-mean: Sums, products and powers of ordinals, and who disappears in a sum.
+      ordinals/what-ordinal: There is no endless descent among ordinals.
+      sizes/what-fits-into-list: A union of countably many countable sets is countable.
+    atoms: [logic.sets.normal-form, logic.ordinals.purse, logic.ordinals.epsilon]
+    shows:
+      proofs: [logic.sets.normal-form.proof, logic.ordinals.purse.proof, logic.ordinals.epsilon.proof]
+      refutes: [logic.sets.false-power]
+    leads:
+      strength/which-processes-end-for-reason: There the exponents have exponents of their own, and the processes end for a reason that arithmetic cannot give.
+      ordinals/how-long-can-lines-get: Everything written here is still countable. How does one leave the countable?
+    note: >-
+      The wrong turn is to conclude from "it always ends" that there is a largest number of moves. As long as a gold or a silver coin is there, the next exchange can be larger than every bound named before. The proof that teaches most is the existence of the normal form. Take the largest power that fits, then the largest factor, and the rest is smaller. The picture is a staircase of purses with silver and copper. Each move goes down by one copper coin, or one step to the left and then up as far as one likes. The powers here are not sets of all functions. The refuted claim shows 2^ω = ω. Put x.logic.sets.closed-under-sums in the middle and close with x.logic.ordinals.five-sums, for which one has to look at the largest powers.
+
+  - id: how-long-can-lines-get
+    question: Is there a line that is too long for every list, or for any given set?
+    role: spine
+    answer: >-
+      Yes, for every set. Put the lengths of all lines that can be made from its members into one line. If this line fitted into the set, it would be as long as a proper beginning of itself. For lists it is ω₁, the line of all countable ordinals. Exactly the lines before ω₁ can be placed among the real numbers.
+    opening: >-
+      Put the natural numbers in a new order. First all odd numbers, then all even ones. Or first the odd numbers, then their doubles, then the doubles of these and so on, and 0 at the very end. The same numbers can be put in a line of length ω·2, of length ω² + 1, and in many longer ones. Is there a well-ordered line that you can reach in no such way?
+    able:
+      - put the natural numbers in an order of a given length
+      - tell whether an argument by next steps and limits can leave the countable ordinals
+      - find the next larger size after a given one
+    needs:
+      ordinals/what-ordinal: Ordinals, their order and recursion.
+      choice/what-comes-next: A well-ordered set of real numbers is countable.
+      choice/how-one-goes-on: Every set can be well-ordered. This is used for the next size, and not for the line that is too long.
+      sizes/what-fits-into-list: Which sets are countable.
+    helps:
+      sizes/what-always-larger: A larger set by a diagonal. Here one gets a longer line.
+    atoms: [set.size.hartogs, logic.ordinals.no-shrink, logic.sets.omega-one, logic.ordinals.next, logic.ordinals.lines]
+    shows:
+      proofs: [set.size.hartogs.proof, logic.ordinals.no-shrink.proof, logic.ordinals.next.proof, logic.ordinals.lines.proof]
+    leads:
+      ordinals/what-uncountable-order-allow: What is different on such a line?
+      ordinals/how-long-does-erasing-take: The lines that fit among the real numbers show how long a process on real numbers can take.
+      ordinals/what-axioms-make-continuum-plane: Is ω₁ as large as the set of real numbers?
+      convergence/what-can-sequences-see: Put one point behind ω₁. It is close to the countable ordinals, and no sequence of them comes near it.
+    note: >-
+      The wrong turn is to go on step by step, ω, ω·2, ω², ω^ω, and to hope that the lines get too long at some time. Each step, and each limit of a sequence of steps, leads from countable lengths to a countable one. One has to take all of them at once. Of logic.sets.omega-one use only part (a), whose proof is the first step. The proof that teaches most is the one of Hartogs' theorem. Its three facts on well-ordered sets come from logic.sets.ordinals and logic.ordinals.no-shrink. Say in one line what happens if one takes all ordinals at once. They do not form a set, since that set would be an ordinal and a member of itself. The picture shows several orders of the natural numbers as rows, and each row is one stroke in a last row, which is not among them. Close with x.logic.ordinals.growth, where a line of length ω₁ is found among sequences of numbers.
+
+  - id: how-long-does-erasing-take
+    question: How many rounds does it take until nothing more is erased?
+    role: bridge
+    joins: [real-sets]
+    answer: >-
+      For a closed set of real numbers always finitely or countably many. Every erased point gets an interval with rational ends as a receipt, and there are only countably many receipts. And no countable number is too large. For each countable ordinal α some closed bounded set still has a point after α rounds and is empty after the next one.
+    opening: >-
+      Go back to a set of real numbers and erase all isolated points, round after round, and go on after infinitely many rounds with what every round has left. An interval never loses a point. Other sets are gone after two rounds, or after ω + 1. Could a set lose points for so long that no list can hold the rounds?
+    able:
+      - find what is left of a given set after a given number of rounds
+      - prove with receipts that something can happen only countably often
+      - build a set that needs a given countable number of rounds
+    needs:
+      ordinals/what-ordinal: The rounds of erasing, also after infinitely many.
+      ordinals/how-are-they-written: The last exponent in base ω.
+      ordinals/how-long-can-lines-get: Each countable line can be placed among the real numbers so that limits go to limits.
+      sizes/what-fits-into-list: The pairs of rational numbers fit into a list.
+      line-gaps/how-many-ways-can-one: Finitely many of the open sets that cover a closed bounded interval are enough. The closing problem uses it.
+    atoms: [logic.ordinals.erasing-ends, logic.ordinals.last-exponent, logic.ordinals.every-number]
+    shows:
+      proofs: [logic.ordinals.erasing-ends.proof, logic.ordinals.last-exponent.proof, logic.ordinals.every-number.proof]
+    leads:
+      real-sets/they-have-size-one-hopes: A closed set without isolated points is empty or as large as the whole line. So no closed set has a size between a list and the line.
+      fourier-converge/what-can-go-wrong: Cantor counted these rounds when he asked where a trigonometric series may be left unknown.
+      infinite-abelian/when-group-fail-sum: Instead of erasing one multiplies by p, round after round, and an element can survive infinitely many rounds.
+    leaves:
+      logic.games.perfect: It finds the same decomposition at one stroke, by the points near which the set is uncountable. The rounds do not appear.
+    note: >-
+      The wrong turn is that each round takes infinitely many points and that there are not enough of them. The second round of the set with the points 1/n erases only one. What counts is that every round before the end erases at least one point, and that no two points have the same receipt. This is the proof that teaches most. For the other half erase in a line of ordinals first, where the last exponent says how long somebody stays, and then place the line among the numbers. Say what a closed set of real numbers is. The picture shows the ordinals up to ω² as strokes with the last exponent as their height, and each round takes the lowest storey away. Close with x.logic.ordinals.not-at-a-limit.
+
+  - id: what-uncountable-order-allow
+    question: What is different if a line is too long for every list?
+    role: spine
+    answer: >-
+      Nothing can run away. If at uncountably many stops one passenger gets off each time and at most countably many get on, the train arrives empty at some stop after every stop, and nobody is on it at the end. More generally, if each member of a large set of ordinals names a smaller one, then very many of them name the same.
+    opening: >-
+      A train starts empty. At each stop one passenger gets off, if there is anybody, and then infinitely many people get on. With stops 1, 2, 3 and so on the train can get fuller and fuller, and Anna, who got on at the first stop, may never get off. Now let there be a stop for every countable ordinal, and let countably many people get on each time. Who is on the train after all stops?
+    able:
+      - find a stage at which everything begun earlier has come to its end
+      - prove that a function to smaller ordinals has one value very often
+      - tell which of these arguments fail for a countable line
+    needs:
+      ordinals/how-long-can-lines-get: The line ω₁, and that countably many of its members have an upper bound in it.
+      sizes/what-fits-into-list: A union of countably many countable sets is countable.
+    atoms: [logic.ordinals.train, logic.sets.omega-one, logic.sets.fodor, logic.sets.ulam]
+    shows:
+      proofs: [logic.ordinals.train.proof, logic.sets.omega-one.proof, logic.sets.fodor.proof, logic.sets.ulam.proof]
+      refutes: [logic.ordinals.false-short-train]
+    leads:
+      ordinals/what-becomes-of-ramsey: So much must be equal here. Must there also be large sets of one colour?
+      compact/how-local-facts-become-finite: In the space of all countable ordinals every sequence has a limit point, and yet the open beginnings cover it and no finite number of them does.
+    note: >-
+      The wrong turn is to follow Anna alone and to say that nobody forces her to get off. One has to look for a stop by which all who ever get off, of those who got on before it, have got off. The proof that teaches most climbs to such a stop, ω times, and takes the limit. The same climb proves the parts (b) and (c) of logic.sets.omega-one. Then Fodor's theorem is the train again, with the passenger who got on earliest in mind. The refuted claim comes directly after the train and shows that a countable line has an end one can run to. The picture is a line of stops with arcs from the stop where somebody gets on to the stop where they get off, and one stop under which no arc passes. The theorem of Ulam may be told in a few lines. Close with x.logic.sets.eventually-constant.
+
+  - id: what-becomes-of-ramsey
+    question: Must a very large set contain a large part of one colour?
+    role: tangent
+    answer: >-
+      Not as large as one expects. If the pairs from an infinite set get two colours, some infinite part has all its pairs in one colour. In the set of real numbers there need not be an uncountable part. Only for sets larger than the set of real numbers it is forced, and then even with countably many colours.
+    opening: >-
+      Give two different endless rows of zeros and ones the number of the first place where they differ. No three rows have the same number for all three pairs, because at that place there are only two signs. So there are as many rows as real numbers, the colours fit into a list, and there is not even a triangle of one colour. How large must a set be until this becomes impossible?
+    able:
+      - make a colouring of pairs from two orders of one set
+      - prove that a given colouring has no large part of one colour
+      - say which size of a set forces an uncountable part of one colour
+    needs:
+      ramsey/what-happens-infinite-sets: The theorem for infinite sets and two colours.
+      ordinals/how-long-can-lines-get: Well-ordered lines among the real numbers are countable.
+      ordinals/what-ordinal: Recursion along ω₁.
+      choice/how-one-goes-on: The real numbers can be well-ordered.
+      sizes/are-two-copies-more-than-one: How many countable parts a large set has.
+    atoms: [logic.sets.sierpinski-colouring, logic.sets.erdos-rado, logic.sets.aronszajn]
+    shows:
+      proofs: [logic.sets.sierpinski-colouring.proof, logic.sets.erdos-rado.proof]
+      examples: [logic.ordinals.eg-first-difference]
+    leads:
+      ordinals/what-axioms-make-continuum-plane: Here the size of the real numbers is a limit. Where it lies among the sizes the axioms do not say.
+      order-laws/how-many-rounds: Pairs of one colour are chains and antichains if the colour says whether two things are comparable.
+    note: >-
+      The wrong turn is to continue the proof for lists. Choose a point, keep a large part that has one colour with it, choose the next point there, and so on. After ω steps nothing may be left. The proof that teaches most is Sierpiński's in a few lines, where a pair is red if two orders agree on it. For the theorem of Erdős and Rado somebody outside is watched, and one chooses inside again and again somebody who looks like them. State logic.sets.aronszajn without its proof, as a second example of a statement on lists that fails one size higher. It is a tree with countable levels and no branch through all of them. The picture has the same points in two columns in two orders, with lines between equal points, and pairs whose lines cross are blue.
+
+  - id: what-axioms-make-continuum-plane
+    question: Can the plane be nearly white along every vertical line and nearly black along every horizontal one?
+    role: tangent
+    answer: >-
+      If "nearly" means up to finitely many points, no. If it means up to countably many points, exactly if no size lies between those of the natural and the real numbers. The usual axioms, if they are consistent, neither prove nor refute this. So a question about a picture remains without an answer.
+    opening: >-
+      Take the points with whole coordinates x and y from 0 on, and colour (x, y) black if y ≤ x, and white otherwise. Each vertical line has only finitely many black points, and each horizontal one only finitely many white ones. Now colour the whole plane so that each vertical line has only countably many black points and each horizontal one only countably many white ones. Is that possible?
+    able:
+      - translate a statement on sizes into one on points and lines
+      - prove that the plane has no colouring with finitely many exceptions on each line
+      - say where an argument by areas uses that the sets have an area
+    needs:
+      ordinals/how-long-can-lines-get: The size of ω₁, and that it is the next one after the size of a list.
+      choice/how-one-goes-on: The real numbers can be well-ordered.
+      sizes/what-fits-into-list: A union of countably many countable sets is countable.
+    atoms: [logic.sets.sierpinski-plane, logic.sets.wetzel]
+    shows:
+      proofs: [logic.sets.sierpinski-plane.proof]
+    leads:
+      forcing/how-condition-decide-formula: Why the axioms do not prove that there is no size between.
+      forcing/which-universe-is-smallest: Why they do not refute it.
+      limit-integral/may-one-integrate-either-order: If there is such a colouring, integrating in the two orders gives different results, and the black set has no area.
+    note: >-
+      The wrong turn is an argument by areas. In a square of side 1 the black part would have the area 0 if one looks along the vertical lines, and the area 1 if one looks along the horizontal ones. This proves only that the part has no area. The proof that teaches most is the second step of logic.sets.sierpinski-plane.proof. Uncountably many vertical lines, as few as possible, already have black points at every height. That the axioms decide nothing is quoted, from Gödel in 1938 and Cohen in 1963. The theorem on entire functions is stated for those who know them, as the same question in another place. The picture is the staircase for whole numbers, and next to it the same staircase with both sides ordered like ω₁. Close with x.logic.ordinals.finite-in-the-plane, which needs no hypothesis.

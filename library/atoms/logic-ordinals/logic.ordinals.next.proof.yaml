@@ -1,0 +1,47 @@
+id: logic.ordinals.next.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Everything can be put in line
+gist: A larger set can be well-ordered, and its length cannot lie before the first length that does not fit.
+body: |-
+  *The argument*
+
+  *Step 1.* The ordinal $\eta$ exists. By [[set.size.hartogs]] (a) there is a well-ordered set without an injective map to $X$. By [[logic.sets.ordinals]] (d) it can be replaced by an ordinal, and among the ordinals up to this one there is a least one of this kind.
+
+  *Step 2.* Part (a) holds. By [[grp.order.well-ordering-theorem]] $X$ can be well-ordered. Let $\xi$ be its ordinal. It has an injective map to $X$. If $\eta\le\xi$, then $\eta\subseteq\xi$, and $\eta$ would have one too. So $\xi<\eta$, that is $\xi\subseteq\eta$, and $X$ has an injective map to $\eta$.
+
+  *Step 3.* Part (b) holds. Well-order $Y$, and let $\zeta$ be its ordinal. If $\zeta<\eta$, then by the choice of $\eta$ there is an injective map from $\zeta$ to $X$, so also one from $Y$ to $X$. This is excluded, since $Y$ is larger than $X$. So $\eta\le\zeta$, and $\eta\subseteq\zeta$ has an injective map to $Y$.
+
+  *Step 4.* For $X=\mathbb N$ an ordinal has an injective map to $X$ exactly if it is finite or countable. So $\eta$ is the least ordinal that is neither. All smaller ordinals are finite or countable, and no ordinal $\ge\eta$ is, since it contains $\eta$. So $\eta$ is the set of all finite or countable ordinals. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.next
+requires:
+- atom: set.size.hartogs
+  capability: apply
+  reason: A well-ordered set that does not fit.
+- atom: logic.sets.ordinals
+  capability: apply
+  reason: Each well-ordered set has the length of an ordinal.
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: Every set can be well-ordered.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The ordinal $\eta$ exists.
+  title: The ordinal exists
+- id: s2
+  output: Part (a) holds.
+  title: Larger than X
+- id: s3
+  output: Part (b) holds.
+  title: Nothing between
+- id: s4
+  output: For $X=\mathbb N$ an ordinal has an injective map to $X$ exactly if it is finite or countable.
+  title: The natural numbers

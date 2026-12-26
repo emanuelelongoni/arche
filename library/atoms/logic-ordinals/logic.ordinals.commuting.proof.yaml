@@ -1,0 +1,35 @@
+id: logic.ordinals.commuting.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Take the shorter one away from the front
+gist: If two ordinals commute, so do the smaller one and the difference, and this goes down until nothing is left.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\alpha=\gamma\cdot m$ and $\beta=\gamma\cdot n$, then both sums are $\gamma\cdot(m+n)$.
+
+  *Step 2.* If $\alpha+\beta=\beta+\alpha$, there is such a $\gamma$. We use induction on the larger one of the two. Let $\alpha\le\beta$, and let $\beta=\alpha+\rho$. If $\rho=0$, take $\gamma=\alpha$ and $m=n=1$. Let $\rho>0$. The assumption says $\alpha+\alpha+\rho=\alpha+\rho+\alpha$. One may cancel $\alpha$ on the left, so $\alpha+\rho=\rho+\alpha$. We have $\rho\le\alpha+\rho=\beta$. If $\rho$ were $\beta$, then $\beta=\alpha+\beta=\beta+\alpha$, which is larger than $\beta$ because $\alpha>0$. So $\rho<\beta$. Also $\alpha<\beta$, since $\rho>0$. By induction $\alpha=\gamma\cdot m$ and $\rho=\gamma\cdot n$ with some $\gamma$. So $\beta=\alpha+\rho=\gamma\cdot(m+n)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.commuting
+requires:
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: Cancel on the left, and subtract from the front.
+relations:
+- relation: same-idea-as
+  target: grp.free.commuting-elements
+  reason: Two words that commute are powers of one word, and one takes the shorter one away from the front.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha=\gamma\cdot m$ and $\beta=\gamma\cdot n$, then both sums are $\gamma\cdot(m+n)$.
+  title: Multiples commute
+- id: s2
+  output: If $\alpha+\beta=\beta+\alpha$, there is such a $\gamma$.
+  title: Subtract

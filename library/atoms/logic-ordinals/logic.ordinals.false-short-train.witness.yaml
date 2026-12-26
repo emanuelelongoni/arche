@@ -1,0 +1,42 @@
+id: logic.ordinals.false-short-train.witness
+kind: witness
+cluster: logic-ordinals
+status: draft
+title: Anna stays
+gist: If the stops can be listed, enough people can get on with Anna at the first stop so that somebody else gets
+  off each time.
+body: |-
+  *The example*
+
+  *Step 1.* Let $\alpha$ be a countable limit ordinal, for example $\omega$ or $\omega^2$. Let $s_0,s_1,s_2,\ldots$ be a list of all stops except $0$, each of them once. At the stop $0$ Anna gets on, and with her people $P_0,P_1,P_2,\ldots$ At the stop $s_i$ the person $P_i$ gets off. Nobody else gets on. At each stop except $0$ somebody gets off, and Anna is on the train after all stops.
+
+  *Where the argument stops*
+
+  *Step 2.* In the proof for $\omega_1$ one climbs to a stop $\lambda$ and uses that there is still a stop at $\lambda$. If $\alpha$ is countable, the climb may lead to the end of the line. In the example all friends of Anna get on at the stop $0$, and the stops at which they get off have no upper bound before $\alpha$.
+
+  *What is true*
+
+  The claim holds for $\omega_1$. For a countable limit ordinal the passengers decide: if at each stop everybody gets off, nobody is on the train at the end either.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.ordinals.false-short-train
+requires:
+- atom: logic.ordinals.train
+  capability: compare
+  reason: With uncountably many stops nobody can stay.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Let $\alpha$ be a countable limit ordinal, for example $\omega$ or $\omega^2$.
+  title: Anna and her friends
+- id: s2
+  output: In the proof for $\omega_1$ one climbs to a stop $\lambda$ and uses that there is still a stop at $\lambda$.
+  title: Where the argument stops

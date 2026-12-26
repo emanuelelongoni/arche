@@ -1,0 +1,43 @@
+id: logic.ordinals.eg-rounds
+kind: example
+cluster: logic-ordinals
+status: draft
+title: A set that needs more than all finite rounds
+gist: Sums of at most k unit fractions need k plus one rounds, and small copies of all these sets together need
+  one more round after infinitely many.
+body: |-
+  *The sets*
+
+  For $k\ge0$ let $S_k$ be the set of all sums of at most $k$ fractions of the form $\frac1n$ with $n\ge1$. The sum without any summand is $0$. So $S_0=\{0\}$, $S_1=\{0,1,\frac12,\frac13,\ldots\}$, and $S_2$ contains also the numbers $\frac1m+\frac1n$.
+
+  *One round makes $S_k$ into $S_{k-1}$*
+
+  Let $k\ge1$. If $s\in S_{k-1}$, then $s+\frac1n$ is in $S_k$ for every $n$, and these points tend to $s$. So $s$ is not isolated in $S_k$. Conversely let $s\in S_k$ not be isolated. Then there is a sequence of different points of $S_k$ that tends to $s$. Pass to a part of the sequence in which each point has the same number $j\le k$ of summands and in which the $i$-th summand is the same everywhere or tends to $0$, for each $i\le j$. As the points are different, at least one summand tends to $0$. So $s$ is the sum of the others, and $s\in S_{k-1}$.
+
+  So after $k$ rounds only the point $0$ is left of $S_k$, and after $k+1$ rounds nothing.
+
+  *All of them at once*
+
+  The set $S_k$ lies between $0$ and $k$. For $k\ge1$ let $T_k$ be the set of all numbers $2^{-k}\left(1+\frac s{2k}\right)$ with $s\in S_k$. It is a small copy of $S_k$ between $2^{-k}$ and $\frac32\cdot2^{-k}$. Let $F$ consist of $0$ and of all $T_k$ with $k\ge1$. The copies are separated by gaps, so in each of them the rounds take their course as in $S_k$. After $n$ rounds something is left of all $T_k$ with $k\ge n$, so $0$ is not isolated. After all finite rounds nothing is left of any $T_k$. So
+  $$F_\omega=\{0\},\qquad F_{\omega+1}=\varnothing.$$
+
+  *What it shows*
+
+  After all rounds $1,2,3,\ldots$ the work is not finished. There is one more round, and it needs a name. As before and after this round different sets are left, "infinity plus one" may not be the same as "infinity".
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.ordinals.erasing
+  capability: read
+  reason: The rounds, and what is left after them.
+parts:
+- id: the-sets
+  title: The sets
+- id: one-round-makes-s-k-into-s-k-1
+  title: One round makes $S_k$ into $S_{k-1}$
+- id: all-of-them-at-once
+  title: All of them at once
+- id: what-it-shows
+  title: What it shows

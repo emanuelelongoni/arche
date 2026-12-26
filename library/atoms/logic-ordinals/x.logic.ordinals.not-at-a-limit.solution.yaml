@@ -1,0 +1,43 @@
+id: x.logic.ordinals.not-at-a-limit.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: Nested sets keep a point if they cannot run away
+gist: Shrinking closed bounded sets have a common point, and an infinite bounded set has a point that is not isolated.
+body: |-
+  *The argument*
+
+  *Step 1.* The least $\alpha$ with $F_\alpha=\varnothing$ is not a limit ordinal. Suppose that it is. The complements of the sets $F_\beta$ with $\beta<\alpha$ are open, and together they cover $F$. By [[ana.line.heine-borel]] finitely many of them are enough. The sets $F_\beta$ shrink, so one of these complements contains the others. So $F$ is contained in the complement of some $F_\beta\subseteq F$ with $\beta<\alpha$, and $F_\beta$ is empty, against the choice of $\alpha$. As $F\ne\varnothing$, also $\alpha\ne0$. So $\alpha=\beta+1$.
+
+  *Step 2.* The set $F_\beta$ is finite. All its points are isolated. So for each point there is an open interval that contains no other point of $F_\beta$. These intervals cover the closed bounded set $F_\beta$, and finitely many of them are enough. Each contains one point.
+
+  *Step 3.* For (b) let $S_k$ be the set of all sums of at most $k$ unit fractions, and let $F$ consist of the numbers $2k+\frac sk$ with $k\ge1$ and $s\in S_k$. The part for $k$ is a copy of $S_k$ between $2k$ and $2k+1$. So $F$ is closed, and the parts do not influence each other. By [[logic.ordinals.eg-rounds]] the part for $k$ is empty after $k+1$ rounds and not after $k$. So after $n$ rounds something is left of the parts with $k\ge n$, and after all finite rounds nothing. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.not-at-a-limit
+requires:
+- atom: logic.ordinals.erasing-ends
+  capability: apply
+  reason: All these sets are closed.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Coverings of closed bounded sets by open intervals.
+- atom: logic.ordinals.eg-rounds
+  capability: apply
+  reason: A set that needs k plus one rounds.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least $\alpha$ with $F_\alpha=\varnothing$ is not a limit ordinal.
+  title: Not at a limit
+- id: s2
+  output: The set $F_\beta$ is finite.
+  title: Finitely many points
+- id: s3
+  output: For (b) let $S_k$ be the set of all sums of at most $k$ unit fractions, and let $F$ consist of the numbers
+    $2k+\frac sk$ with $k\ge1$ and $s\in S_k$.
+  title: Far apart

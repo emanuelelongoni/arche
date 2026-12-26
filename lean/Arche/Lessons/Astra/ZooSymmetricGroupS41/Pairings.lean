@@ -24,7 +24,7 @@ lemma conj (g : Perm (Fin 4)) (p : Pairing) : v (φ g p) = g * v p * g⁻¹ := b
     exact Finset.mem_image.mpr ⟨_, (blocks p j).2, by simp⟩
   have eq := ((φ g p).2.2 (g j)).unique ⟨(blocks (φ g p) (g j)).2, by simp⟩ ⟨h,by simp⟩
   have mem : v (φ g p) (g j) ∈ ({g j, g (v p j)} : Finset _) := by rw [← eq]; simp
-  simpa [(blocks (φ g p) (g j)).1] using mem
+  simpa only [Finset.mem_insert, Finset.mem_singleton, false_or, (blocks (φ g p) (g j)).1] using mem
 
 theorem certificate :
     Nat.card Pairing = 3 ∧ (∀ g p, (φ g p).val = p.val.image fun s => s.image g) ∧

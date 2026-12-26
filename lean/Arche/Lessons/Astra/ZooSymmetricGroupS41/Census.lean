@@ -82,4 +82,84 @@ lemma normal_size (H : L) [H.Normal] : Nat.card (O H) = 1 := by
   omega
 
 
+
+lemma orb_gen {x y : G} (h : x.cycleType = y.cycleType) : zpowers y ∈ O (zpowers x) := by
+  obtain ⟨g,rfl⟩ := isConj_iff.mp (isConj_iff_cycleType_eq.mpr h)
+  exact ⟨ConjAct.toConjAct g,MonoidHom.map_zpowers (MulAut.conj g).toMonoidHom x⟩
+
+lemma prime {H : L} {p : ℕ} (hp : p.Prime) (h : Nat.card H = p) :
+    ∃ x : G, x.cycleType.lcm = p ∧ H = zpowers x := by
+  obtain ⟨x,hx⟩ := exists_prime_orderOf_dvd_card' p hp (show p ∣ Nat.card H by rw [h])
+  refine ⟨x.val, by rw [lcm_cycleType,orderOf_coe,hx],?_⟩
+  exact (eq_of_le_of_card_ge (zpowers_le.mpr x.property)
+    (by rw [Nat.card_zpowers,orderOf_coe,hx,h])).symm
+
+lemma order2 {H : L} (h : Nat.card H = 2) : H ∈ O (zpowers t) ∨ H ∈ O (zpowers d1) := by
+  obtain ⟨x,hx,rfl⟩ := prime Nat.prime_two h
+  have tr : ∀ x : G, x.cycleType.lcm = 2 →
+      t.cycleType = x.cycleType ∨ d1.cycleType = x.cycleType := by decide +kernel
+  exact (tr x hx).imp orb_gen orb_gen
+
+lemma order3 {H : L} (h : Nat.card H = 3) : H ∈ O (zpowers a) := by
+  obtain ⟨x,hx,rfl⟩ := prime Nat.prime_three h
+  exact orb_gen ((show ∀ x : G, x.cycleType.lcm = 3 → a.cycleType = x.cycleType
+    by decide +kernel) x hx)
+
+lemma klein (H : L) (n : Nat.card H = 4) (sq : ∀ x : H, x^2 = 1) : IsKleinFour H := by
+  refine ⟨n,Nat.dvd_antisymm (Monoid.exponent_dvd_of_forall_pow_eq_one sq) ?_⟩
+  have : Nontrivial H := Finite.one_lt_card_iff_nontrivial.mp (by omega)
+  obtain ⟨x,hx⟩ := exists_ne (1 : H)
+  have he : orderOf x = 2 := orderOf_eq_prime (sq x) hx
+  exact he ▸ Monoid.order_dvd_exponent x
+
+lemma order4 {H : L} (h : Nat.card H = 4) :
+    H ∈ O (zpowers b) ∨ H = V ∨ H ∈ O (C t) := by
+  by_cases cyc : IsCyclic H
+  · obtain ⟨x,hx⟩ := isCyclic_iff_exists_orderOf_eq_natCard.mp cyc
+    have eq : zpowers x.val = H := eq_of_le_of_card_ge (zpowers_le.mpr x.property)
+      (by rw [Nat.card_zpowers,orderOf_coe,hx])
+    left
+    rw [← eq]
+    apply orb_gen
+    apply (show ∀ y : G, y.cycleType.lcm = 4 → b.cycleType = y.cycleType by decide +kernel)
+    rw [lcm_cycleType,orderOf_coe,hx,h]
+  have sq (x : H) : x^2 = 1 := by
+    have ne : orderOf x ≠ Nat.card H := fun e => cyc
+      (isCyclic_iff_exists_orderOf_eq_natCard.mpr ⟨x,e⟩)
+    have d := orderOf_dvd_natCard x
+    apply orderOf_dvd_iff_pow_eq_one.mp
+    have : orderOf x ∣ 4 := h ▸ d
+    have := Nat.le_of_dvd (by decide : 0 < 4) this
+    interval_cases orderOf x <;> omega
+  by_cases has : ∃ y ∈ H, t.cycleType = y.cycleType
+  · obtain ⟨y,hy,ht⟩ := has
+    obtain ⟨g,rfl⟩ := isConj_iff.mp (isConj_iff_cycleType_eq.mpr ht)
+    refine Or.inr (Or.inr ⟨ConjAct.toConjAct g,?_⟩)
+    let f := (MulAut.conj g).toMonoidHom
+    change (C t).map f = H
+    have : IsKleinFour H := klein H h sq
+    have comm := IsKleinFour.isMulCommutative (G := H)
+    have le : H ≤ (C t).map f := by
+      intro y hy'
+      refine ⟨(MulAut.conj g).symm y, (cmem _ _).mpr ?_, (MulAut.conj g).apply_symm_apply _⟩
+      apply (MulAut.conj g).injective
+      rw [map_mul,map_mul,MulEquiv.apply_symm_apply]
+      exact congrArg Subtype.val (mul_comm (⟨y,hy'⟩ : H) ⟨_,hy⟩)
+    exact (eq_of_le_of_card_ge le (by rw [card_map_of_injective (MulAut.conj g).injective,
+      csize,h])).symm
+  right; left
+  apply eq_of_le_of_card_ge _ (by rw [card_V,h])
+  intro y hy
+  exact (show ∀ y : G, y^2 = 1 → t.cycleType ≠ y.cycleType → y ∈ V by decide +kernel)
+    y (congrArg Subtype.val (sq ⟨y,hy⟩)) (fun e => has ⟨y,hy,e⟩)
+
+lemma order12 {H : L} (h : Nat.card H = 12) : H = A 4 := by
+  have hh := H.index_mul_card
+  rw [h,card_S4] at hh
+  rcases sumsS H (normal_of_index_eq_two (by omega)) with rfl|rfl|e|rfl
+  · rw [card_bot] at h; contradiction
+  · rw [card_V] at h; contradiction
+  · exact e
+  · rw [card_top,card_S4] at h; contradiction
+
 end Arche.Lessons.Astra.ZooSymmetricGroupS41.Census

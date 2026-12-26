@@ -140,7 +140,7 @@ theorem byCentralizers : classes := by
     obtain ⟨g,rfl⟩ := isConj_iff.mp h
     exact cycleType_conj.symm
   · intro h
-    have hu : U = Finset.univ := Finset.eq_univ_of_card
+    have hu : U = Finset.univ := Finset.eq_univ_of_card U
       (by rw [← Nat.card_eq_fintype_card,card_S4]; omega)
     have hx : x.cycleType ∈ T := (Finset.mem_filter.mp
       (show x ∈ U from hu.symm ▸ Finset.mem_univ _)).2

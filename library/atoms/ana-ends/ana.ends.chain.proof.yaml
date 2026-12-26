@@ -1,0 +1,79 @@
+id: ana.ends.chain.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: The inverse does not notice the broken end
+gist: The kernel of the inverse has a logarithm at the lower end, but its square is integrable, and this is all that the
+  spectral theorem needs.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Inserting $\sum a_nx^n$ gives $(n+1)^2a_{n+1}=-\lambda a_n$. So $y(x)=B(\lambda x)$ is a solution with $y(0)=1$. For another solution $u$ the function $x(yu'-y'u)$ is a constant $k$, since its derivative is $y(xu')'-u(xy')'=0$. Near $0$ we have $y\ne0$ and $\bigl(\frac uy\bigr)'=\frac k{xy^2}$. If $k=0$, $u$ is a multiple of $y$. If $k\ne0$, then $\frac1{y(x)^2}=1+O(x)$, so $\frac uy=k\ln x+O(1)$ is unbounded, with an absolute value that tends to $\infty$.
+
+  *Step 2.* For $h\in L^2([0,1])$ let $(Th)(x)=\int_0^1G(x,s)h(s)\,ds$ with $G(x,s)=-\ln\max(x,s)$. Then $T$ is a compact self-adjoint operator, and $Th$ is bounded and continuous on $(0,1]$ with $(Th)(1)=0$. If $h$ is continuous on $(0,1]$, then $-(x(Th)')'=h$. We have $\int_0^1\int_0^1G^2=\int_0^12m\ln^2m\,dm=\frac12$, so [[ana.hilbert.integral-operators]] applies. Moreover
+  $$(Th)(x)=-\ln x\int_0^xh\,ds-\int_x^1\ln s\,h(s)\,ds.$$
+  As $\bigl|\int_0^xh\bigr|\le\sqrt x\,\|h\|$ and $\int_0^1\ln^2s\,ds=2$, this is bounded. For continuous $h$ we get $x(Th)'(x)=-\int_0^xh\,ds$.
+
+  *Step 3.* The eigenvalues of $T$ different from $0$ are the numbers $\frac1\lambda$ with $B(\lambda)=0$, and the eigenvectors for $\frac1\lambda$ are the multiples of $B(\lambda x)$. Let $Th=\mu h$ with $\mu\ne0$ and $h\ne0$. By the second step $h$ may be taken continuous on $(0,1]$ and bounded, with $h(1)=0$ and $-(xh')'=\frac1\mu h$. By the first step $h$ is a multiple of $B(\frac x\mu)$, and $B(\frac1\mu)=0$. Conversely let $B(\lambda)=0$ and $u(x)=B(\lambda x)$. Then $\lambda\ne0$. The difference $d=u-\lambda Tu$ is bounded with $(xd')'=0$ and $d(1)=0$. So $xd'$ is constant, $d$ is a multiple of $\ln x$, and as it is bounded, $d=0$.
+
+  *Step 4.* If $Th=0$, then $h=0$. Let $\varphi$ have a continuous second derivative on $[0,1]$ and be $0$ near $0$ and near $1$. As in the third step $\varphi=T(-(x\varphi')')$. So $\int_0^1h\bar\varphi=\langle Th,-(x\varphi')'\rangle=0$. As in the proof of [[ana.ends.basis]] $h=0$ follows.
+
+  *Step 5.* Parts (b) and (c) hold. By [[ana.hilbert.spectral]] $L^2([0,1])$ has an orthonormal basis of eigenvectors of $T$. By the third step they are normed multiples of the functions $B(\lambda x)$ with $B(\lambda)=0$, one for each zero. As the space has infinite dimension, there are infinitely many zeros, and their reciprocals tend to $0$. The eigenvalues of $T$ are real, so the zeros are real. For $z\le0$ all terms of $B(z)$ are at least $0$ and the first one is $1$, so $B(z)>0$. So the zeros are positive. If $B(\mu_nx)=0$ with $0<x<1$, then $\mu_nx$ is one of the zeros less than $\mu_n$.
+
+  *Step 6.* Part (d) holds. For $h\in L^2([0,1])$ let $(Ah)(x)=\int_x^1\frac{h(t)}{\sqrt t}\,dt$. Its kernel $k(x,t)$ is $\frac1{\sqrt t}$ for $t>x$ and $0$ otherwise, and $\int_0^1\int_0^1k^2=\int_0^1\frac1t\cdot t\,dt=1$. We have $G(x,s)=\int_0^1k(x,t)k(s,t)\,dt$, so $T=AA^*$. For the orthonormal basis $(e_n)$ of the fifth step
+  $$\sum_n\frac1{\mu_n}=\sum_n\langle Te_n,e_n\rangle=\sum_n\|A^*e_n\|^2,$$
+  and by [[ana.fredholm.hilbert-schmidt]] this is $\int_0^1\int_0^1k^2=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.chain
+requires:
+- atom: ana.ends.chain
+  capability: read
+  reason: Know the claim.
+- atom: ana.hilbert.integral-operators
+  capability: apply
+  reason: See that the inverse is compact.
+- atom: ana.hilbert.spectral
+  capability: apply
+  reason: Find a basis of eigenvectors.
+- atom: ana.fredholm.hilbert-schmidt
+  capability: apply
+  reason: Calculate a sum over a basis as an integral.
+- atom: ana.ends.basis
+  capability: read
+  reason: Know the argument for an ordinary problem with two ends.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Bounded and unbounded solutions
+- id: s2
+  output: For $h\in L^2([0,1])$ let $(Th)(x)=\int_0^1G(x,s)h(s)\,ds$ with $G(x,s)=-\ln\max(x,s)$.
+  title: The inverse
+- id: s3
+  output: The eigenvalues of $T$ different from $0$ are the numbers $\frac1\lambda$ with $B(\lambda)=0$, and the eigenvectors
+    for $\frac1\lambda$ are the multiples of $B(\lambda x)$.
+  title: The same shapes
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $Th=0$, then $h=0$.
+  title: Nothing is lost
+  after:
+  - s2
+- id: s5
+  output: Parts (b) and (c) hold.
+  title: Zeros and basis
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (d) holds.
+  title: The sum
+  after:
+  - s5

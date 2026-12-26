@@ -25,17 +25,17 @@ source:
   last: 445
 cited_uses:
 - atom: grp.free.free-product-normal-form
-  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
-    the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
-    $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and the reduced
+    sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group $D_\infty$ and its composition
+    rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
 - atom: grp.free.infinite-dihedral-presentation
-  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
-    the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
-    $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and the reduced
+    sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group $D_\infty$ and its composition
+    rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
 - atom: grp.homs.injective-iff-trivial-kernel
-  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
-    the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
-    $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and the reduced
+    sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group $D_\infty$ and its composition
+    rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
 proves: grp.free.two-involutions-free-product-is-infinite-dihedral
 scope_review: reconciled
 references:
@@ -45,16 +45,16 @@ references:
 - tech.play-ping-pong
 annotations:
   uses_note:
-  - '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and the reduced
-    sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group $D_\infty$
-    and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+  - '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and the reduced sequences
+    as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group $D_\infty$ and its composition
+    rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
   packaging:
   - Direct, with a downward induction along the word ([[tech.play-ping-pong]]).
 relations:
 - relation: specialises
   target: grp.free.ping-pong-for-free-products
-  reason: That proof is statement 2 of the lemma (the form with a point outside both sets) for the two
-    reflections of the line, with A the negative numbers, B the numbers above 1/2 and the point 1/3.
+  reason: That proof is statement 2 of the lemma (the form with a point outside both sets) for the two reflections
+    of the line, with A the negative numbers, B the numbers above 1/2 and the point 1/3.
 requires:
 - atom: grp.free.infinite-dihedral-presentation
   capability: apply
@@ -68,3 +68,8 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Conclude injectivity once every nonempty alternating word moves the chosen rational point.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeFreeProducts1/Dihedral.lean
+  declaration: Arche.Lessons.Astra.FreeFreeProducts1.Dihedral.pingPong
+  scope: The induced map is onto by translations and injective by the rational action on one third and the two disjoint
+    regions

@@ -1,19 +1,13 @@
 name: web
 
-# The site in web/: types, tests of what readers write, the build, and every page.
-# It runs only on a push to main (after a merge) that changes web/ or this file, and on
-# request. Before you merge a change to web/, run these commands locally.
+# The site in web/ on a clean machine, on request only. A session that changes web/ runs the same
+# steps itself with `python3 tools/check.py` before it merges.
 on:
-  push:
-    branches: [main]
-    paths: ["web/**", ".github/workflows/web.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# At most one run waits: the newest, whose site holds every merge before it. While GitHub's
-# queue is long, a run for each merge would only make it longer.
 concurrency:
   group: web-${{ github.ref }}
   cancel-in-progress: false

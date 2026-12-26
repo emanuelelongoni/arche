@@ -46,4 +46,19 @@ theorem every_shift_multiplies :
     ring
   · rw [add_wave,mul_comm]
 
+
+theorem which_shift_multiplies :
+    multiplies (1/2) (fun x => wave 1 x + wave 3 x) ∧
+    multiplies (1/2) (fun x => wave 2 x + 4 * wave (-4) x) ∧
+    ¬ multiplies (1/2) (fun x => wave 1 x + wave 2 x) ∧
+    multiplies (1/2) (fun x => (Real.cos (6*π*x) : ℂ)) := by
+  refine ⟨⟨-1,fun x => ?_⟩,⟨1,fun x => ?_⟩,mixed,⟨-1,fun x => ?_⟩⟩
+  · norm_num [add_wave,half_wave]
+    exact add_comm _ _
+  · norm_num [add_wave,half_wave]
+  · dsimp only
+    rw [show 6*π*(x+1/2) = 6*π*x + π + 2*π by ring,
+      Real.cos_add_two_pi, Real.cos_add_pi]
+    simp
+
 end Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Translations

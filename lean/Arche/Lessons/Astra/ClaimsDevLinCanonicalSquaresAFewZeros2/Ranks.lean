@@ -37,6 +37,7 @@ lemma realize (a b c : ℕ) (h : a ≤ 9) (i : b ≤ a) (j : c ≤ b)
       | succ k ih => rw [pow_succ, ih, show T = _ from rfl, prodMap_mul, one_mul, pow_succ]
     unfold rk
     rw [pow,range_prodMap,(Submodule.prodEquiv _ _).finrank_eq,finrank_prod]
+    rw [show range (1 : End ℂ W) = ⊤ from range_id]
     simp [W]
   refine ⟨dim,T,funext fun k => ?_⟩
   induction k with
@@ -46,7 +47,8 @@ lemma realize (a b c : ℕ) (h : a ≤ 9) (i : b ≤ a) (j : c ≤ b)
     simp only [fall,drops,Nat.add_sub_cancel] at e
     have r := rk_succ_le N k
     have d : ranks a b c (k+1) ≤ ranks a b c k := by
-      unfold ranks
+      clear e ih hn r
+      simp only [ranks]
       split_ifs <;> omega
     rw [plus] at ih ⊢
     omega
@@ -84,11 +86,11 @@ lemma check (T : End ℂ V) (dim : finrank ℂ V = 9) (a b c : ℕ) (h : Fits T 
     by_cases h2 : k = 2
     · subst k; exact hb
     have zero : drops a b c (k+1) = 0 := by
-      unfold drops ranks
-      split_ifs <;> omega
+      have k3 : 3 ≤ k := by omega
+      simp [drops,ranks, show k ≠ 0 by omega, h1,h2, show k+1 ≠ 2 by omega]
     intro eq
     rw [eq, zero]
-    exact even_zero
+    decide
 
 theorem certificate :
     Realized 5 2 0 ∧ Realized 6 3 2 ∧ Realized 7 5 5 ∧ Realized 9 9 9 ∧
@@ -105,6 +107,9 @@ theorem certificate :
     fun h => ⟨(check T dim _ _ _ h).1,?_,(check T dim _ _ _ h).2.mpr (by decide)⟩⟩
   rw [LinearMap.isUnit_iff_range_eq_top]
   apply Submodule.eq_top_of_finrank_eq
-  simpa [rk,dim] using h.1
+  have e := h.1
+  unfold rk at e
+  rw [pow_one] at e
+  exact e.trans dim.symm
 
 end Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros2.Ranks

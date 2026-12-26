@@ -79,7 +79,7 @@ lemma partner {α : Type*} [Fintype α] (m : α → ℕ)
   have d := h 6 (by decide) (by rw [eq 6 (by decide) (by decide), eq 7 (by decide) (by decide)]; rfl)
   rw [eq 4 (by decide) (by decide)] at a
   rw [eq 6 (by decide) (by decide)] at d
-  simp only [Even] at a d
+  norm_num [Even] at a d
   omega
 
 lemma noRoot (k : ℕ) : ¬ ∃ S : M 5 k, J 5 k = S ^ 2 := by
@@ -109,7 +109,9 @@ lemma two (k : ℕ) : (∃ S : M 2 k, J 2 k = S ^ 2) ↔ 0 < k := by
     intro j hj eq
     rw [falls _ _ (by decide) j hj, falls _ _ (by decide) (j+1) (by omega)] at eq
     rw [falls _ _ (by decide) j hj]
-    split_ifs at * <;> simp_all [Even] <;> omega
+    have high : 2 < j := by split_ifs at eq <;> omega
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+    exact ⟨0,rfl⟩
 
 theorem least_zeros :
     {k : ℕ | k ≤ 100 ∧ ∃ S : M 5 k, J 5 k = S ^ 2}.ncard = 0 ∧

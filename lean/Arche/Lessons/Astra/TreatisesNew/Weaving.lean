@@ -35,7 +35,8 @@ theorem step {n : ℕ} (hn : 2 ≤ n) (w : ℕ → Perm (Fin n))
   have q : i.val / (n + 1) = j.val / (n + 1) := by
     apply congrArg Fin.val (a₁ := (⟨_, bound i⟩ : Fin (n !))) (a₂ := ⟨_, bound j⟩)
     apply once.injective
-    ext x
+    apply Equiv.ext
+    intro x
     have h := congrArg (fun r : Perm (Fin (n + 1)) => r ((spot n j).succAbove x)) he
     simpa only [ins_succAbove, Fin.castSucc_inj] using h
   have p := congrArg Fin.val pos

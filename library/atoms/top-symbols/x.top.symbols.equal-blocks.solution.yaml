@@ -1,0 +1,42 @@
+id: x.top.symbols.equal-blocks.solution
+kind: solution
+cluster: top-symbols
+status: draft
+title: Different numbers have different futures
+gist: After a zero and m ones the word of k twos and a zero is allowed only for k equal to m, so the futures are
+  all different.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\mathcal F$ be the set of all words $0\,1^m2^k\,0$ with $m\ne k$. Then $X=X_{\mathcal F}$, and this is a subshift by [[top.symbolic.language]].
+
+  *Step 2.* For $m\ge1$ the word $0\,1^m2^m\,0$ lies in $L(X)$. Let $x$ be the repetition of $0\,1^m2^m$ in both directions. Between two successive zeros of $x$ there is always the word $1^m2^m$. So no member of $\mathcal F$ occurs in $x$, and $x\in X$.
+
+  *Step 3.* Part (b) holds. For $m\ge1$ let $w_m=0\,1^m$, which lies in $L(X)$ by Step 2. For $k\ge1$ the word $2^k0$ lies in $F(w_m)$ if and only if $k=m$: for $k=m$ by Step 2, and for $k\ne m$ the word $0\,1^m2^k\,0$ is forbidden. So the sets $F(w_m)$ are all different. By [[top.symbolic.sofic]] $X$ is not sofic. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.symbols.equal-blocks
+requires:
+- atom: top.symbolic.language
+  capability: apply
+  reason: A set given by forbidden words is a subshift.
+- atom: top.symbolic.sofic
+  capability: apply
+  reason: A sofic subshift has finitely many sets of futures.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: For $m\ge1$ the word $0\,1^m2^m\,0$ lies in $L(X)$.
+- id: s3
+  output: Part (b) holds.
+lean:
+  path: lean/Arche/Lessons/Astra/TopSymbols2/Blocks.lean
+  declaration: Arche.Lessons.Astra.TopSymbols2.Blocks.equal_blocks
+  scope: The two-sided ternary shift forbidding unequal runs between zeros is a subshift and not a factor of a shift
+    of finite type. Balanced blocks are padded by ones rather than repeated periodically.

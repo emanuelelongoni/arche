@@ -55,5 +55,18 @@ import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Threes
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers
+import Arche.Lessons.Astra.TopCircle1.FiniteOrder
+import Arche.Lessons.Astra.TopCircle1.Rotation
+import Arche.Lessons.Astra.TopCircle2.Gate
+import Arche.Lessons.Astra.TopCircle3.Commute
+import Arche.Lessons.Astra.TopCircle3.Five
+import Arche.Lessons.Astra.TopCircle3.Locked
+import Arche.Lessons.Astra.TopCircle3.Names
+import Arche.Lessons.Astra.TopCircle3.Steep
+import Arche.Lessons.Astra.TopSymbols1.Itinerary
+import Arche.Lessons.Astra.TopSymbols2.Blocks
+import Arche.Lessons.Astra.TopSymbols2.MissingPair
+import Arche.Lessons.Astra.TopSymbols2.Neighbours
+import Arche.Lessons.Astra.TopSymbols2.Rabbits
 
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

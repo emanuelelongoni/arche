@@ -447,7 +447,7 @@ def bit (G : Graph L) (i j : Fin L) : Bool :=
 lemma bitSwap (G : Graph L) (i j : Fin L) : bit G i j = bit G j i := by
   by_cases h : i = j
   · rw [h]
-  · simp only [bit, dif_neg h, dif_neg (Ne.symm h)]
+  · simp only [bit, dite_eq_right h, dite_eq_right (Ne.symm h)]
     congr 1
     exact Subtype.ext (Sym2.eq_iff.mpr (.inr ⟨rfl,rfl⟩))
 
@@ -474,9 +474,8 @@ lemma addPoint (h : matched G H r s) (a : Fin L) (b : Fin K)
   constructor
   · intro i j
     cases i using Fin.cases <;> cases j using Fin.cases <;> simp only [Fin.cons_zero, Fin.cons_succ]
-    · simp
     · exact eq _
-    · rw [eq_comm, eq_comm _ b]; exact eq _
+    · exact eq_comm.trans ((eq _).trans eq_comm)
     · exact h.1 _ _
   · intro i j
     cases i using Fin.cases <;> cases j using Fin.cases <;> simp only [Fin.cons_zero, Fin.cons_succ]
@@ -512,17 +511,194 @@ lemma graphMove (h : matched G H r s) (hh : rich n H) (hk : k < n) (a : Fin L) :
 
 lemma graphWin (hg : rich n G) (hh : rich n H) (h : matched G H r s) (hn : k+m ≤ n) :
     win (graphWorld G) (graphWorld H) m r s := by
-  have ha : atomic (graphWorld G) (graphWorld H) r s := by
-    rintro (⟨i,j⟩ | ⟨_,t⟩)
-    · exact h.1 i j
-    · exact iff_of_eq (congrArg (· = true) (h.2 (t 0) (t 1)))
+  have atom {k} {r : Fin k → Fin L} {s : Fin k → Fin K} (h : matched G H r s) :
+      atomic (graphWorld G) (graphWorld H) r s := by
+      rintro (⟨i,j⟩ | ⟨_,t⟩)
+      · exact h.1 i j
+      · exact iff_of_eq (congrArg (· = true) (h.2 (t 0) (t 1)))
   induction m generalizing k with
-  | zero => exact ha
+  | zero => exact atom h
   | succ m ih =>
-    refine ⟨ha,fun a => ?_,fun b => ?_⟩
+    refine ⟨atom h,fun a => ?_,fun b => ?_⟩
     · obtain ⟨b,hb⟩ := graphMove h hh (by omega) a
       exact ⟨b, ih hb (by omega)⟩
     · have h' : matched H G s r := ⟨fun i j => (h.1 i j).symm,fun i j => (h.2 i j).symm⟩
       obtain ⟨a,ha⟩ := graphMove h' hg (by omega) b
       exact ⟨a,ih ⟨fun i j => (ha.1 i j).symm,fun i j => (ha.2 i j).symm⟩ (by omega)⟩
 
+
+def across (e : Fin m ↪ Fin L) : Outside e × Fin m ↪ Edge L where
+  toFun z := ⟨s(z.1.val,e z.2), by
+    rw [Sym2.mk_isDiag_iff]
+    exact fun h => z.1.property ⟨_,h.symm⟩⟩
+  inj' := by
+    rintro ⟨i,j⟩ ⟨k,l⟩ h
+    rcases Sym2.eq_iff.mp (congrArg Subtype.val h) with h|h
+    · exact Prod.ext (Subtype.ext h.1) (e.injective h.2)
+    · exact (i.property ⟨l,h.1.symm⟩).elim
+
+abbrev Miss (e : Fin m ↪ Fin L) (w : Fin m → Bool) :=
+  {G : Graph L // ∀ a : Outside e, tr G e a ≠ w}
+
+abbrev Rest (e : Fin m ↪ Fin L) := {z : Edge L // z ∉ Set.range (across e)}
+
+def code (e : Fin m ↪ Fin L) (w : Fin m → Bool) (g : Miss e w) :
+    (Outside e → {u : Fin m → Bool // u ≠ w}) × (Rest e → Bool) :=
+  (fun a => ⟨tr g.val e a,g.property a⟩, fun z => g.val z.val)
+
+lemma codeInj (e : Fin m ↪ Fin L) (w : Fin m → Bool) : Function.Injective (code e w) := by
+  intro g h eq
+  apply Subtype.ext
+  funext z
+  by_cases hz : z ∈ Set.range (across e)
+  · obtain ⟨⟨a,j⟩,rfl⟩ := hz
+    have H := congrFun (congrArg Subtype.val (congrFun (congrArg Prod.fst eq) a)) j
+    have ne : a.val ≠ e j := fun hh => a.property ⟨j,hh.symm⟩
+    simp only [code,tr,bit,dite_eq_right ne] at H
+    exact H
+  · exact congrFun (congrArg Prod.snd eq) ⟨z,hz⟩
+
+
+open Fintype
+def q (m : ℕ) : ℝ := ((2:ℝ)^m-1) / 2^m
+
+lemma missBound (e : Fin m ↪ Fin L) (w : Fin m → Bool) :
+    (card (Miss e w) : ℝ) ≤ q m ^ (L-m) * card (Graph L) := by
+  have hc := card_le_of_injective _ (codeInj e w)
+  have out : card (Outside e) = L-m := by
+    unfold Outside
+    rw [card_subtype_compl, card_range, card_fin, card_fin]
+  have rest : card (Rest e) + (L-m)*m = card (Edge L) := by
+    unfold Rest
+    rw [card_subtype_compl, card_range, card_prod, out, card_fin]
+    have h := card_le_of_injective _ (across e).injective
+    rw [card_prod, out, card_fin] at h
+    omega
+  have P : card {u : Fin m → Bool // u ≠ w} = 2^m - 1 := by
+    rw [card_subtype_compl (· = w), card_subtype_eq, card_fun, card_bool, card_fin]
+  rw [card_prod,card_fun,card_fun,P,out,card_bool] at hc
+  refine le_trans (Nat.cast_le.mpr hc) ?_
+  unfold Graph q
+  rw [card_fun,card_bool,← rest,pow_add, mul_comm (L-m), pow_mul]
+  have ho : 1 ≤ (2:ℕ)^m := Nat.one_le_pow _ _ (by decide)
+  push_cast [Nat.cast_sub ho]
+  rw [div_pow]
+  field_simp
+  exact le_of_eq (by ring)
+
+
+abbrev Failure (m L : ℕ) :=
+  {G : Graph L // ∃ (e : Fin m ↪ Fin L) (w : Fin m → Bool), ∀ a : Outside e, tr G e a ≠ w}
+abbrev Bad (n L : ℕ) := {G : Graph L // ¬rich n G}
+
+def risk (m L : ℕ) : ℝ := ((L : ℝ)^m * 2^m) * q m ^ (L-m)
+
+lemma failureBound (m L : ℕ) : (card (Failure m L) : ℝ) ≤ risk m L * card (Graph L) := by
+  let I := (Fin m ↪ Fin L) × (Fin m → Bool)
+  let f : (Σ i : I, Miss i.1 i.2) → Failure m L :=
+    fun z => ⟨z.2.val,z.1.1,z.1.2,z.2.property⟩
+  have hf : Function.Surjective f := by
+    rintro ⟨g,e,w,h⟩
+    exact ⟨⟨(e,w),g,h⟩,rfl⟩
+  have hI : card I ≤ L^m * 2^m := by
+    have le := card_le_of_injective (fun e : Fin m ↪ Fin L => (e : Fin m → Fin L))
+      (fun _ _ h => Function.Embedding.ext (congrFun h))
+    rw [card_fun, card_fin, card_fin] at le
+    unfold I
+    rw [card_prod,card_fun,card_fin,card_bool]
+    exact Nat.mul_le_mul_right _ le
+  refine le_trans (Nat.cast_le.mpr (card_le_of_surjective f hf)) ?_
+  rw [card_sigma, Nat.cast_sum]
+  refine le_trans (Finset.sum_le_sum (fun i _ => missBound i.1 i.2)) ?_
+  rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul, risk, mul_assoc]
+  have hi : (card I : ℝ) ≤ L^m * (2 : ℝ)^m := by exact_mod_cast hI
+  have hq : 0 ≤ q m := div_nonneg (sub_nonneg.mpr (one_le_pow₀ (by norm_num))) (by positivity)
+  exact mul_le_mul_of_nonneg_right hi (by positivity)
+
+lemma badBound (n L : ℕ) :
+    (card (Bad n L) : ℝ) ≤ (∑ i : Fin n, risk i L) * card (Graph L) := by
+  let f : (Σ i : Fin n, Failure i L) → Bad n L :=
+    fun z => ⟨z.2.val, by
+      intro h
+      obtain ⟨e,w,he⟩ := z.2.property
+      obtain ⟨a,ha⟩ := h _ z.1.isLt e w
+      exact he a ha⟩
+  have hf : Function.Surjective f := by
+    rintro ⟨g,hg⟩
+    unfold rich at hg
+    push Not at hg
+    obtain ⟨m,hm,e,w,h⟩ := hg
+    exact ⟨⟨⟨m,hm⟩,g,e,w,h⟩,rfl⟩
+  refine le_trans (Nat.cast_le.mpr (card_le_of_surjective f hf)) ?_
+  rw [card_sigma, Nat.cast_sum,Finset.sum_mul]
+  exact Finset.sum_le_sum fun i _ => failureBound i L
+
+lemma riskZero (m : ℕ) : Tendsto (risk m) atTop (𝓝 0) := by
+  have hq : 0 ≤ q m := div_nonneg (sub_nonneg.mpr (one_le_pow₀ (by norm_num))) (by positivity)
+  have hlt : q m < 1 := by unfold q; rw [div_lt_iff₀ (by positivity)]; linarith
+  have hne : q m ^ m ≠ 0 := by
+    cases m with
+    | zero => simp
+    | succ m =>
+      have : 1 < (2 : ℝ) ^ (m+1) := one_lt_pow₀ (by norm_num) (by omega)
+      exact pow_ne_zero _ (div_ne_zero (sub_ne_zero.mpr this.ne') (by positivity))
+  have ht := ((tendsto_pow_const_mul_const_pow_of_lt_one m hq hlt).mul_const
+    ((2:ℝ)^m)).div_const (q m ^ m)
+  rw [zero_mul,zero_div] at ht
+  apply ht.congr'
+  filter_upwards [eventually_ge_atTop m] with l hl
+  unfold risk
+  rw [show q m ^ l = q m ^ (l-m) * q m ^ m by rw [← pow_add,Nat.sub_add_cancel hl] ]
+  field_simp
+
+
+def share (P : ∀ L, Graph L → Prop) (L : ℕ) : ℝ :=
+  (card {G : Graph L // P L G} : ℝ) / card (Graph L)
+
+lemma shareZero {P : ∀ L, Graph L → Prop}
+    (h : ∀ L (g : Graph L), P L g → ¬rich n g) :
+    Tendsto (share P) atTop (𝓝 0) := by
+  have ht : Tendsto (fun L => ∑ i : Fin n, risk i L) atTop (𝓝 0) := by
+    simpa using tendsto_finsetSum (f := fun i : Fin n => risk i) Finset.univ
+      (fun i _ => riskZero i)
+  apply Tendsto.squeeze tendsto_const_nhds ht
+  · intro l
+    unfold share
+    exact div_nonneg (by positivity) (by positivity)
+  · intro l
+    have hc := Fintype.card_le_of_injective
+      (fun z : {G : Graph l // P l G} => (⟨z.val,h l z.val z.property⟩ : Bad n l))
+      (fun _ _ he => Subtype.ext (congrArg (fun z : Bad n l => z.val) he))
+    exact (div_le_iff₀ (by exact_mod_cast (card_pos : 0 < card (Graph l)))).mpr
+      (le_trans (Nat.cast_le.mpr hc) (badBound n l))
+
+def satisfies (p : Form binary n 0) (L : ℕ) (g : Graph L) := holds (graphWorld g) p Fin.elim0
+
+/-- Uniform counting on one Boolean choice for every unordered pair of distinct labels. -/
+theorem zeroOne (p : Form binary n 0) :
+    Tendsto (share (satisfies p)) atTop (𝓝 0) ∨
+    Tendsto (share (satisfies p)) atTop (𝓝 1) := by
+  by_cases h : ∃ (L : ℕ) (g : Graph L), rich n g ∧ satisfies p L g
+  · right
+    obtain ⟨L,g,hg,hp⟩ := h
+    let P := satisfies p
+    have hne : ∀ K (g' : Graph K), ¬P K g' → ¬rich n g' := by
+      intro K g' h' hr
+      have mat : matched g g' (k := 0) Fin.elim0 Fin.elim0 :=
+        ⟨fun i => i.elim0,fun i => i.elim0⟩
+      exact h' ((sound p (graphWin hg hr mat (by omega))).mp hp)
+    have ht := (shareZero (P := fun K g' => ¬P K g') hne).const_sub 1
+    rw [sub_zero] at ht
+    apply ht.congr
+    intro K
+    change 1 - share (fun K g' => ¬P K g') K = share P K
+    unfold share
+    rw [card_subtype_compl, Nat.cast_sub (card_subtype_le _)]
+    have hpos : 0 < (card (Graph K) : ℝ) := by exact_mod_cast card_pos
+    field_simp
+    ring
+  · left
+    exact shareZero (n := n) fun L g hp hg => h ⟨L,g,hg,hp⟩
+
+end
+end Arche.Lessons.Astra.TreatisesNew.Game

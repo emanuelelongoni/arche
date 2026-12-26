@@ -134,12 +134,13 @@ theorem tally (hc : Q.Connected) (hp : ∀ x : I → ℤ, x ≠ 0 → 0 < form Q
     · exact fun x _ => s_s hp i x
     · exact fun x _ => s_s hp i x
   rw [← size,← size,bij,card_erase_add_one one]
+omit [DecidableEq I] in
 lemma good {Q : Quiv I A} (hl : Dynkin.OnList Q) (x : I → ℤ) (hx : x ≠ 0) :
     0 < form Q x := by
   have p := Dynkin.pos_of_onList hl (fun i => (x i:ℝ)) (by
     intro h; apply hx; ext i; simpa using congrFun h i)
-  unfold form at *
-  exact_mod_cast p
+  rw [← Int.cast_pos (R := ℝ)]
+  simpa [form] using p
 
 def bill (Q : Quiv I A) (i j : I) := 2 * unit j i - nb Q i (unit j)
 
@@ -153,7 +154,6 @@ lemma bill_sum (x : I → ℤ) (i : I) :
     apply sum_congr rfl
     intro a _
     simp [add_mul,sum_add_distrib,ite_mul,unit,Pi.single_apply]
-    <;> split_ifs <;> simp_all
 
 def afterMove (Q : Quiv I A) (i : I) (c : I → ℝ) (j : I) := c j - c i * bill Q i j
 
@@ -165,11 +165,13 @@ theorem legal (c : I → ℝ) (i : I) (h : c i < 0) :
   simp only [val,afterMove,sub_mul,sum_sub_distrib,mul_assoc,← mul_sum,e]
   ring
 
+omit [DecidableEq I] in
 lemma done (c : I → ℝ) (h : ∀ i, 0 ≤ c i) : count Q c = 0 := by
   have : IsEmpty {x // Red Q c x} := ⟨fun ⟨x,hx⟩ =>
     hx.2.not_ge (sum_nonneg fun i _ => mul_nonneg (h i) (by exact_mod_cast hx.1.2 i))⟩
-  exact Nat.card_eq_zero_of_isEmpty
+  simp [count]
 
+omit [DecidableEq I] in
 lemma start : count Q (fun _ => -1) = positive Q := by
   have eq : Red Q (fun _ => -1) = Pos Q := by
     funext x
@@ -198,6 +200,24 @@ theorem length (hc : Q.Connected) (hl : Dynkin.OnList Q) {c d n} (p : Play Q c d
   have := tally hc (good hl) (legal d i hi)
   omega
 
+theorem roots (hl : Dynkin.OnList Q) (i : I) (x : I → ℤ) :
+    (form Q x = 1 → (∀ j, 0 ≤ x j) ∨ ∀ j, x j ≤ 0) ∧
+    form Q (s Q i x) = form Q x ∧ s Q i (s Q i x) = x :=
+  ⟨sign (good hl),form_s (good hl) i x,s_s (good hl) i x⟩
+
+theorem finish (hc : Q.Connected) (hl : Dynkin.OnList Q) (c : I → ℝ) :
+    ∃ d, Play Q c d (count Q c) ∧ ∀ i, 0 ≤ d i := by
+  by_cases hn : ∀ i, 0 ≤ c i
+  · rw [done c hn]
+    exact ⟨c,.nil c,hn⟩
+  push Not at hn
+  obtain ⟨i,hi⟩ := hn
+  have t := tally hc (good hl) (legal c i hi)
+  obtain ⟨d,p,b⟩ := finish hc hl (afterMove Q i c)
+  rw [t]
+  exact ⟨d,.cons (legal c i hi) p,b⟩
+termination_by count Q c
+decreasing_by omega
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.Moves
 

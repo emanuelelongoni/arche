@@ -57,7 +57,7 @@ theorem six : ∃ z : Fin 6 → ℂ, (∀ i, dist (z i) 0 = 2) ∧
   refine ⟨z,?_,?_⟩
   · intro i
     suffices h : dist (z i) (point 0 0)^2 = 4 by
-      rw [show point 0 0 = 0 by ext <;> simp [point]] at h
+      rw [show point 0 0 = 0 by apply Complex.ext <;> simp [point]] at h
       nlinarith [dist_nonneg (x := z i) (y := 0)]
     fin_cases i <;> norm_num [z,sq]
   · intro i j h

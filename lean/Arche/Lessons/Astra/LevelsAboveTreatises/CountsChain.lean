@@ -18,6 +18,7 @@ lemma identity (x : Values 0 l) :
   simp only [differences, Fin.cons_zero, Fin.cons_succ, squareSteps, form_star,
     Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     range_zero,sum_empty]
+  change _ = 2 * (_ + (_ + ∑ i ∈ range l, (line x 2 (i+1)^2 - line x 2 i * line x 2 (i+1))))
   ring
 
 lemma lift (y : Point (l+2) true) : ∃ x, differences x = y.val := by
@@ -30,7 +31,7 @@ lemma lift (y : Point (l+2) true) : ∃ x, differences x = y.val := by
   funext i
   cases i using Fin.cases with
   | zero => rw [differences,Fin.cons_zero]; linarith
-  | succ i => rw [differences,Fin.cons_succ,hd]; rfl
+  | succ i => rw [differences,Fin.cons_succ,hd]
 
 theorem arm (l : ℕ) :
     (∀ x : Values 0 l, x ≠ 0 → 0 < form (starG ![0,0,l]) x) ∧
@@ -52,12 +53,13 @@ theorem chain (n : ℕ) :
   cases n with
   | zero =>
     have h (x : Fin 0 → ℤ) : x = 0 := Subsingleton.elim _ _
-    haveI : IsEmpty {x : Fin 0 → ℤ // form (path 0) x = 1} :=
+    have : IsEmpty {x : Fin 0 → ℤ // form (path 0) x = 1} :=
       ⟨fun x => by have hx := x.property; simp [form] at hx⟩
-    simp [h]
+    exact ⟨fun x hx => (hx (h x)).elim, by simp⟩
   | succ l =>
     have g : GIso (starG ![0,0,l]) (path (l+1)) := by
-      simpa using star_path ![0,0,l] rfl
+      have h0 : GIso (starG ![0,0,l]) (path (0+l+1)) := star_path ![0,0,l] rfl
+      rwa [zero_add] at h0
     obtain ⟨e,he⟩ := g.form (R := ℤ)
     have h : Function.Bijective (fun x : Fin (l+1) → ℤ => x ∘ e) :=
       (Equiv.arrowCongr e.symm (Equiv.refl ℤ)).bijective

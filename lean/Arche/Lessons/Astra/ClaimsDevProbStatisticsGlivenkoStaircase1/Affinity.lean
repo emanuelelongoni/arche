@@ -30,11 +30,6 @@ theorem m2 :
     rw [add_sq, Real.sq_sqrt (by norm_num), Real.sq_sqrt (by norm_num),
       mul_assoc, ← Real.sqrt_mul (by norm_num)]
     norm_num
-    have h : √((1/2 : ℝ) * (4/5) * ((1-1/2)*(1-4/5))) = 1/5 := by
-      rw [Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)]
-      norm_num
-    norm_num at h
-    linarith
 
 theorem m5 (s t : ℝ) (hs : s ∈ Set.Icc 0 (π/2)) (ht : t ∈ Set.Icc 0 (π/2)) :
     coin (cos s ^ 2) (cos t ^ 2) = cos (s - t) := by
@@ -45,7 +40,6 @@ theorem m5 (s t : ℝ) (hs : s ∈ Set.Icc 0 (π/2)) (ht : t ∈ Set.Icc 0 (π/2
     · exact Real.sqrt_sq (Real.cos_nonneg_of_mem_Icc (by constructor <;> linarith [hx.1,hx.2]))
     · rw [← Real.sin_sq_add_cos_sq x, add_sub_cancel_right]
       exact Real.sqrt_sq (Real.sin_nonneg_of_mem_Icc (by constructor <;> linarith [hx.1,hx.2]))
-  rw [coin, Real.sqrt_mul (sq_nonneg _), Real.sqrt_mul (by nlinarith [Real.sin_sq_add_cos_sq s,
-    sq_nonneg (sin s)]), (pair s hs).1,(pair s hs).2,(pair t ht).1,(pair t ht).2, cos_sub]
+  rw [coin, Real.sqrt_mul (sq_nonneg _), Real.sqrt_mul (by nlinarith [Real.sin_sq_add_cos_sq s, sq_nonneg (sin s)]), (pair s hs).1,(pair s hs).2,(pair t ht).1,(pair t ht).2, cos_sub]
 
 end Arche.Lessons.Astra.ClaimsDevProbStatisticsGlivenkoStaircase1.Affinity

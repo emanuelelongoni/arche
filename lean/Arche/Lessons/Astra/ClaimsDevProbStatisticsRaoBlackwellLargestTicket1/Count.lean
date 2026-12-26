@@ -8,8 +8,10 @@ An impossible prefix contributes the empty interval. -/
 def low (a b c : ℕ) :=
   (Icc (c+1) 40).filter fun (d : ℕ) => 2*((a+b+c+d : ℚ)/4)-1 < d
 
-@[irreducible] def failures := ∑ i ∈ range 40, ∑ j ∈ range 40, ∑ k ∈ range 40,
+def block (i : ℕ) := ∑ j ∈ range 40, ∑ k ∈ range 40,
     (low (1+i) (2+i+j) (3+i+j+k)).card
+
+def failures := (range 40).sum block
 
 lemma last (i j k : ℕ) :
     (low (1+i) (2+i+j) (3+i+j+k)).card = 36-3*i-2*j-k := by
@@ -50,17 +52,29 @@ lemma eval (f : ℕ → ℕ) (n : ℕ) : ∑ i ∈ range n, f i = total f n := b
 set_option maxHeartbeats 1500000 in
 theorem checkcalc : total (fun i => total (fun j => (36-3*i-2*j)*(36-3*i-2*j+1)) 40) 40 = 31962 := by decide +kernel
 
-set_option maxHeartbeats 1500000 in
-theorem count : failures = 15981 := by
-  have cancel (x : ℕ) (h : 2*x = 31962) : x = 15981 := by omega
-  apply cancel
-  rw [failures]
-  simp_rw [last]
+lemma row (i j : ℕ) :
+    2 * (∑ k ∈ range 40, (low (1+i) (2+i+j) (3+i+j+k)).card) = (36-3*i-2*j)*(36-3*i-2*j+1) := by
+  simp only [last]
+  exact tri 40 _ (by omega)
+
+lemma slab (i : ℕ) :
+    2 * (∑ j ∈ range 40, ∑ k ∈ range 40, (low (1+i) (2+i+j) (3+i+j+k)).card) =
+      total (fun j => (36-3*i-2*j)*(36-3*i-2*j+1)) 40 := by
   rw [mul_sum]
-  have t (i j : ℕ) := tri 40 (36-3*i-2*j) (by omega)
-  simp_rw [show ∀ i, 2 * (∑ j ∈ range 40, ∑ k ∈ range 40, (36-3*i-2*j-k)) = ∑ j ∈ range 40, (36-3*i-2*j)*(36-3*i-2*j+1) from fun i => by rw [mul_sum]; simp_rw [t]]
-  simp_rw [eval]
-  exact checkcalc
+  simp only [row]
+  exact eval _ _
+
+lemma combine (f g : ℕ → ℕ) (h : ∀ i, 2 * f i = g i)
+    (v : total g 40 = 31962) : (∑ i ∈ range 40, f i) = 15981 := by
+  have aux : 2 * (∑ i ∈ range 40, f i) = 31962 := by
+    rw [mul_sum]
+    simp only [h]
+    exact (eval _ _).trans v
+  omega
+
+theorem count : failures = 15981 :=
+  combine block
+    (fun i => total (fun j => (36-3*i-2*j)*(36-3*i-2*j+1)) 40) slab checkcalc
 
 theorem fraction :
     (failures : ℚ) / (Nat.choose 40 4 : ℚ) = 15981/91390 ∧

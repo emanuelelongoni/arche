@@ -1,5 +1,5 @@
 import Mathlib
-import Arche.Lessons.GroupSeries.NormalEndomorphismDichotomy
+import Arche.Lessons.Astra.SeriesFittingLemma1.Fitting
 
 namespace Arche.Lessons.Astra.SeriesFittingLemma1.Linear
 
@@ -139,7 +139,7 @@ def space {H : Subgroup (Multiplicative V)} (h : Admissible (scalars F V) H) : S
   carrier := {x | Multiplicative.ofAdd x ∈ H}
   add_mem' := fun hx hy => H.mul_mem hx hy
   zero_mem' := H.one_mem
-  smul_mem' := fun c x hx => h c _ hx
+  smul_mem' := fun c _ hx => h c _ hx
 
 lemma conditions (F V : Type*) [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional F V] :
     MaxOn (Multiplicative V) (fun H => H.Normal ∧ Admissible (scalars F V) H) ∧
@@ -154,7 +154,7 @@ lemma conditions (F V : Type*) [Field F] [AddCommGroup V] [Module F V] [FiniteDi
     let f : ℕ →o (Submodule F V)ᵒᵈ := ⟨fun i => space (h i).2,fun _ _ e _ hx => m e hx⟩
     obtain ⟨n,hn⟩ := IsArtinian.monotone_stabilizes f
     refine ⟨n,fun i hi => Subgroup.ext fun x => ?_⟩
-    change x.toAdd ∈ (f i : Submodule F V) ↔ x.toAdd ∈ (f n : Submodule F V)
+    change x.toAdd ∈ OrderDual.ofDual (f i) ↔ x.toAdd ∈ OrderDual.ofDual (f n)
     rw [hn i hi]
 
 def hom := T.toAddMonoidHom.toMultiplicative
@@ -182,3 +182,51 @@ lemma rangeEq (n : ℕ) (x : V) :
     exact ⟨y.toAdd,congrArg Multiplicative.toAdd ((iterEq T n y.toAdd).symm.trans hy)⟩
   · rintro ⟨y,rfl⟩
     exact ⟨_,iterEq T n y⟩
+
+theorem vectorSpaceAsAnOperatorGroup : Claim T := by
+  apply package T (kernelBound T)
+  intro n h
+  have normal : NormalEnd (hom T) := by
+    intro g x
+    rw [mul_comm g x,mul_inv_cancel_right,mul_comm g,mul_inv_cancel_right]
+  have linear (w : F) (x : Multiplicative V) :
+      hom T (scalars F V w x) = scalars F V w (hom T x) :=
+    congrArg Multiplicative.ofAdd (map_smul T w x.toAdd)
+  obtain ⟨mx,mn⟩ := conditions F V
+  have st : Fitting.Stable (hom T) n := by
+    intro m hm
+    constructor
+    · refine Subgroup.ext (fun x => ?_)
+      rw [kerEq T m x.toAdd,kerEq T n x.toAdd,(h m hm).2]
+    · refine Subgroup.ext (fun x => ?_)
+      rw [rangeEq T m x.toAdd,rangeEq T n x.toAdd,(h m hm).1]
+  obtain ⟨⟨prod,bij,maps,-⟩,-⟩ :=
+    (Fitting.operators (scalars F V) (hom T) normal linear mx mn).2 n st
+  have dis : Disjoint (range (T^n)) (ker (T^n)) := by
+    apply Submodule.disjoint_def.mpr
+    intro x hx kx
+    have t : Multiplicative.ofAdd x ∈ (iter (hom T) n).range ⊓ (iter (hom T) n).ker :=
+      ⟨(rangeEq T n x).mpr hx,(kerEq T n x).mpr kx⟩
+    exact Subgroup.mem_bot.mp (prod.2.2.2 ▸ t)
+  have full : range (T^n) ⊔ ker (T^n) = ⊤ := by
+    apply eq_top_iff.mpr
+    intro x _
+    have t : Multiplicative.ofAdd x ∈ (iter (hom T) n).range ⊔ (iter (hom T) n).ker := by
+      rw [prod.2.2.1]
+      trivial
+    obtain ⟨a,ha,b,hb,e⟩ := Subgroup.mem_sup.mp t
+    exact Submodule.mem_sup.mpr ⟨a.toAdd,(rangeEq T n _).mp ha,b.toAdd,(kerEq T n _).mp hb,e⟩
+  have m : ∀ x ∈ ker (T^n), T x ∈ ker (T^n) :=
+    fun x hx => (kerEq T n _).mp (maps ((kerEq T n _).mpr hx))
+  have b : Set.BijOn T (range (T^n)) (range (T^n)) := by
+    refine ⟨fun x hx => (rangeEq T n _).mp (bij.1 ((rangeEq T n _).mpr hx)),?_,?_⟩
+    · intro x hx y hy e
+      exact bij.2.1 ((rangeEq T n x).mpr hx) ((rangeEq T n y).mpr hy) e
+    · intro x hx
+      obtain ⟨y,hy,e⟩ := bij.2.2 ((rangeEq T n x).mpr hx)
+      exact ⟨y.toAdd,(rangeEq T n _).mp hy,e⟩
+  exact ⟨⟨dis,codisjoint_iff.mpr full⟩,
+    ⟨LinearEquiv.ofBijective (T.restrict (p := range (T^n)) (fun _ hx => b.1 hx))
+      b.bijective,fun _ => rfl⟩,m,nil T n m⟩
+
+end Arche.Lessons.Astra.SeriesFittingLemma1.Linear

@@ -44,4 +44,24 @@ theorem order_seventy_two (h : Nat.card G = 72) :
     · rintro (rfl | rfl) <;> decide
   exact ⟨sieve, (sieve _).mp (tests (p := 3) (a := 2) (m := 8) h (by decide))⟩
 
+theorem order_forty_five (h : Nat.card G = 45) (p : ℕ) [Fact p.Prime] :
+    Nat.card (Sylow p G) = 1 ∧ ∀ P : Sylow p G, P.Normal := by
+  have : Finite G := Nat.finite_of_card_ne_zero (by omega)
+  suffices one : Nat.card (Sylow p G) = 1 from ⟨one, normalOfOne one⟩
+  by_cases d : p ∣ 45
+  · have cases : p = 3 ∨ p = 5 := by
+      have key : ∀ k ∈ List.range 46, k.Prime → k ∣ 45 → k = 3 ∨ k = 5 := by decide
+      exact key p (List.mem_range.mpr (by have := Nat.le_of_dvd (by decide) d; omega)) Fact.out d
+    rcases cases with rfl | rfl
+    · obtain ⟨dv,r⟩ := tests (p := 3) (a := 2) (m := 5) h (by decide)
+      rcases (show Nat.Prime 5 by decide).eq_one_or_self_of_dvd _ dv with e | e <;> omega
+    · obtain ⟨dv,r⟩ := tests (p := 5) (a := 1) (m := 9) h (by decide)
+      have key : ∀ k ∈ List.range 10, k ∣ 9 → k % 5 = 1 → k = 1 := by decide
+      exact key _ (List.mem_range.mpr (by have := Nat.le_of_dvd (by decide) dv; omega)) dv r
+  · have bot (P : Sylow p G) : P.toSubgroup = ⊥ := by
+      apply Subgroup.card_eq_one.mp
+      simpa using sylowCard (p := p) (n := 0) (m := 45) (by simpa using h) d P
+    exact Nat.card_eq_one_iff_unique.mpr ⟨⟨fun P Q => Sylow.ext ((bot P).trans (bot Q).symm)⟩,
+      Sylow.nonempty⟩
+
 end Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve

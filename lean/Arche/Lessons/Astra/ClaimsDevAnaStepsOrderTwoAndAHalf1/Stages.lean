@@ -3,7 +3,7 @@ import Mathlib
 
 namespace Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf1.Stages
 
-def rk (h y : ℝ) :=
+noncomputable def rk (h y : ℝ) :=
   let a := y
   let b := y + h/2 * a
   let c := y + h/2 * b
@@ -21,7 +21,7 @@ theorem certificate :
   have it (n : ℕ) (h : ℝ) : (rk h)^[n] 1 = (1+h+h^2/2+h^3/6+h^4/24)^n := by
     induction n with
     | zero => simp
-    | succ n ih => rw [Function.iterate_succ_apply', formula, ih, pow_succ']
+    | succ n ih => rw [Function.iterate_succ_apply', formula, ih, pow_succ' _ n]
   rw [it, abs_lt]
   constructor <;> linarith [Real.exp_one_gt_d9, Real.exp_one_lt_d9]
 

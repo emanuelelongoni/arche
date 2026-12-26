@@ -89,7 +89,7 @@ lemma trueStep (hf : ContDiff ℝ 2 f) (h0 : ∀ x, ‖f x‖ ≤ M₀)
   · apply ((B (y s) (v s)).le_opNorm _).trans
     exact mul_le_mul (((B (y s)).le_opNorm _).trans
       (mul_le_mul (h2 _) (h0 _) (norm_nonneg _) hm)) (h0 _) (norm_nonneg _)
-      (mul_nonneg hm ((norm_nonneg _).trans (h0 _)))
+      (mul_nonneg hm ((norm_nonneg _).trans (h0 0)))
   · apply ((A (y s)).le_opNorm _).trans
     exact mul_le_mul (h1 _) (((A (y s)).le_opNorm _).trans
       (mul_le_mul (h1 _) (h0 _) (norm_nonneg _) hl)) (norm_nonneg _) hl
@@ -196,6 +196,8 @@ theorem certificate (hf : ContDiff ℝ 2 f) (h0 : ∀ x, ‖f x‖ ≤ M₀)
   rw [mul_assoc _ (7/24*M₂*M₀^2+1/6*L^2*M₀)]
   exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (sub_le_sub_right
     (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (mesh k hk) hA.le)) 1) hA.le) (by positivity)
+
+theorem both : (type_of% (@localError)) ∧ (type_of% (@certificate)) := ⟨@localError, @certificate⟩
 
 end
 end Arche.Lessons.Astra.AnaStepsComputation1.Midpoint

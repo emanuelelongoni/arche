@@ -22,27 +22,27 @@ lemma shift_pow (x : ℕ → ℂ) (j k : ℕ) : (shift ^ j) x k = x (k+j) := by
   induction j generalizing k with
   | zero => rfl
   | succ j ih =>
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     change (shift ^ j) x (k+1) = _
     rw [ih, show k+1+j = k+(j+1) by omega]
 
 lemma applyRho (m : ℕ) (a x : ℕ → ℂ) (k : ℕ) :
     aeval shift (rho m a) x k = ∑ j ∈ range (m+1), a j * x (k+j) := by
   simp only [rho, map_sum, map_mul, aeval_C, aeval_X_pow, LinearMap.sum_apply,
-    Finset.sum_apply, Module.End.mul_apply, Module.algebraMap_end_apply, Pi.smul_apply,
+    Finset.sum_apply, mul_apply_eq_comp, Module.algebraMap_end_apply, Pi.smul_apply,
     smul_eq_mul, shift_pow]
 
 lemma degreeRho {m : ℕ} {a : ℕ → ℂ} (ha : a m = 1) :
     rho m a ≠ 0 ∧ (rho m a).natDegree ≤ m := by
   have coeff (n : ℕ) : (rho m a).coeff n = if n < m+1 then a n else 0 := by
-    simp [rho, finsetSum_coeff, coeff_C_mul_X_pow]
+    simp [rho]
   constructor
   · intro h
     have := coeff m
     simp [h, ha] at this
   · apply natDegree_le_iff_coeff_eq_zero.mpr
     intro N h
-    rw [coeff, if_neg (by omega)]
+    rw [coeff, ite_eq_right (by omega)]
 
 lemma eigBound {w : ℂ} (hw : ‖w‖ ≤ 1) {y : ℕ → ℂ} (hy : shift y = w • y)
     (k : ℕ) : ‖y k‖ ≤ ‖y 0‖ := by
@@ -69,7 +69,7 @@ lemma interior {q : ℂ[X]} {m : ℕ} (ih : Estimate m q) {w : ℂ} (hw : ‖w�
   intro x hx B hB hi k
   let y := shift x - w • x
   have hy : aeval shift q y = 0 := by
-    rw [mul_comm, map_mul, Module.End.mul_apply, map_sub, aeval_X, aeval_C,
+    rw [mul_comm, map_mul, mul_apply_eq_comp, map_sub, aeval_X, aeval_C,
       LinearMap.sub_apply, Module.algebraMap_end_apply] at hx
     exact hx
   have hiy : ∀ j < m, ‖y j‖ ≤ 2 * B := by
@@ -103,7 +103,7 @@ lemma boundary {q : ℂ[X]} {m : ℕ} (ih : Estimate m q) (hq : q.natDegree ≤ 
   intro x hx B hB hi k
   let y := aeval shift q x
   have hy : shift y = w • y := by
-    rw [map_mul, Module.End.mul_apply, map_sub, aeval_X, aeval_C,
+    rw [map_mul, mul_apply_eq_comp, map_sub, aeval_X, aeval_C,
       LinearMap.sub_apply, Module.algebraMap_end_apply, sub_eq_zero] at hx
     exact hx
   have h0 : ‖y 0‖ ≤ D * B := by
@@ -159,7 +159,8 @@ lemma estimate (m : ℕ) {p : ℂ[X]} (hp : p ≠ 0) (hd : p.natDegree ≤ m)
       exact ⟨K,hK,fun x hx B hB hi => H x hx B hB fun j hj => hi j (by omega)⟩
     obtain ⟨w,hw⟩ := IsAlgClosed.exists_root p (by
       intro hz
-      exact h (natDegree_eq_zero_of_degree_le_zero hz.le))
+      rw [degree_eq_natDegree hp] at hz
+      exact h (by exact_mod_cast hz))
     obtain ⟨q,hq⟩ := dvd_iff_isRoot.mpr hw
     obtain ⟨hw1,hw2⟩ := hr w hw
     subst p
@@ -203,7 +204,7 @@ lemma necessary {p : ℂ[X]} (h : BoundedSolutions p) : Root p := by
     rw [pow_succ, Nat.cast_add, Nat.cast_one]
     ring
   obtain ⟨B,hB⟩ := h y (by
-    rw [mul_comm, map_mul, Module.End.mul_apply, map_sub, aeval_X, aeval_C,
+    rw [mul_comm, map_mul, mul_apply_eq_comp, map_sub, aeval_X, aeval_C,
       LinearMap.sub_apply, Module.algebraMap_end_apply, hy, map_smul,
       Module.End.aeval_apply_of_mem_apply_eq_smul hx, hd, zero_smul, smul_zero])
   obtain ⟨n,hn⟩ := exists_nat_gt B
@@ -245,7 +246,7 @@ lemma cast_rec {m : ℕ} {a x : ℕ → ℝ}
   intro k
   exact_mod_cast h k
 
-theorem real_iff {m : ℕ} (hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1) :
+theorem real_iff {m : ℕ} (_hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1) :
     (∀ x : ℕ → ℝ, (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
       ∃ B : ℝ, ∀ k, ‖x k‖ ≤ B) ↔ Root (rho m (fun i => (a i : ℂ))) := by
   rw [← complex_iff (fun i => (a i : ℂ)) (by simp [ha])]
@@ -263,7 +264,7 @@ theorem real_iff {m : ℕ} (hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1) :
     obtain ⟨B,hB⟩ := h (fun i => (x i : ℂ)) (cast_rec hx)
     exact ⟨B,fun k => by simpa using hB k⟩
 
-theorem real_bound {m : ℕ} (hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1)
+theorem real_bound {m : ℕ} (_hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1)
     (hr : Root (rho m (fun i => (a i : ℂ)))) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ x : ℕ → ℝ,
       (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
@@ -274,6 +275,35 @@ theorem real_bound {m : ℕ} (hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1)
   have H' := H (fun i => (x i : ℂ)) (cast_rec hx) B hB
     (by intro j hj; simpa using hi j hj) k
   simpa using H'
+
+theorem certificate {m : ℕ} (hm : 0 < m) (a : ℕ → ℂ) (ha : a m = 1) :
+    ((∀ x : ℕ → ℂ, (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
+      ∃ B : ℝ, ∀ k, ‖x k‖ ≤ B) ↔ Root (rho m a)) ∧
+    (Root (rho m a) → ∃ K : ℝ, 1 ≤ K ∧ ∀ x : ℕ → ℂ,
+      (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
+      ∀ k, ‖x k‖ ≤ K * (range m).sup' (nonempty_range_iff.mpr hm.ne')
+        (fun j => ‖x j‖)) ∧
+    (∀ b : ℕ → ℝ, (∀ j ≤ m, a j = (b j : ℂ)) →
+      ((∀ x : ℕ → ℝ, (∀ k, ∑ j ∈ range (m+1), b j * x (k+j) = 0) →
+        ∃ B : ℝ, ∀ k, ‖x k‖ ≤ B) ↔ Root (rho m a))) := by
+  refine ⟨complex_iff a ha,?_,?_⟩
+  · intro hr
+    obtain ⟨K,hK,H⟩ := bound a ha hr
+    refine ⟨K,hK,?_⟩
+    intro x hx
+    apply H x hx
+    · exact (norm_nonneg (x 0)).trans
+        (le_sup' (fun j => ‖x j‖) (mem_range.mpr hm))
+    · intro j hj
+      exact le_sup' (fun j => ‖x j‖) (mem_range.mpr hj)
+  · intro b hb
+    have hbm : b m = 1 := by exact_mod_cast (hb m le_rfl).symm.trans ha
+    have he : rho m a = rho m (fun j => (b j : ℂ)) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [hb j (Nat.le_of_lt_succ (mem_range.mp hj))]
+    rw [he]
+    exact real_iff hm b hbm
 
 end
 end Arche.Lessons.Astra.AnaStepsComputation1.Recursion

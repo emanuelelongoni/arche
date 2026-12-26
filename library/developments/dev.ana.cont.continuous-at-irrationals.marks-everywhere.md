@@ -83,12 +83,12 @@ The intervals are closed and each contains the next. So there is a point $c$ [in
 :::pause
 Where does this proof break if we exchange the roles again? The height of the marks is calm at all places without a mark, and at no fraction. Try to catch a calm fraction.
 +++
-Every interval contains a calm point, and around it there is a smaller interval with a small spread. So a nest can be built, and it catches a calm point. But is this point a fraction? Our argument made sure of what $c$ is not by avoiding one number at each step. To repeat it we would have to avoid all numbers that are not fractions in this way. They cannot be listed, so one never gets through.
+Every open interval that is not empty contains a calm point, and around this point there is a closed interval inside it, longer than a point, with a small spread. So a nest can be built, and it catches a calm point. But is this point a fraction? Our argument made sure of what $c$ is not by avoiding one number at each step. To repeat it we would have to avoid all numbers that are not fractions in this way. They cannot be listed, so one never gets through.
 :::
 
 We have used only that the fractions can be listed and lie everywhere. For any such set of points the same is true. It is [the simplest case][^baire] of a principle that finds points in large spaces.
 
-[^baire]: The principle is Baire's theorem: in a complete space, countably many closed sets without inner points do not fill any ball. Here one takes the sets of points with $\omega(x) \ge \frac1n$, and each fraction as a set of its own. The first are closed by the problem *Trouble does not stop suddenly* below, and they have no inner points because every interval contains a calm fraction.
+[^baire]: The principle is Baire's theorem: in a complete space, countably many closed sets without inner points do not fill any ball. Here one takes the sets of points with $\omega(x) \ge \frac1n$, and each fraction as a set of its own. The first are closed by the problem *Trouble does not stop suddenly* below, and they have no inner points because every open interval that is not empty contains a calm fraction.
 
 ::drills calm
 
@@ -176,7 +176,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The oscillation says how bad a function is at a point: how far apart the values remain in smaller and smaller windows. It is $0$ exactly where the function is continuous.
 - A function can be calm exactly at the numbers that are not fractions. The other way round is impossible.
-- To catch a point with infinitely many properties, build a nest and take care of one property at each step. This works if the properties can be listed, and if inside every interval there is a smaller one, longer than a point, on which the next property holds.
+- To catch a point with infinitely many properties, build a nest and take care of one property at each step. This works if the properties can be listed, and if inside every open interval that is not empty there is a closed one, longer than a point, on which the next property holds.
 - If the function obeys a law, the law may carry what happens at one point to all others. A function that respects addition is calm everywhere or wild everywhere.
 :::
 

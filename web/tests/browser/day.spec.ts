@@ -248,3 +248,16 @@ test("a triangle that is too thin shows no pieces, and the page says so; no corn
   await page.mouse.up();
   expect((await page.getByRole("button", { name: "Corner 1" }).boundingBox())!.x).toBeGreaterThanOrEqual(words!.x + words!.width - 1);
 });
+
+test("the story opens also for somebody who presses before the page has woken up", async ({ page }) => {
+  await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: 6 });
+  await page.clock.setFixedTime(new Date("2026-12-27T12:00:00+01:00"));
+  for (const wait of [0, 400, 800, 1000]) {
+    await page.goto("/", { waitUntil: "commit" });
+    await page.waitForTimeout(wait);
+    await page.getByRole("link", { name: "Read the story" }).click();
+    await expect(page.locator("#story-title"), `after ${wait} ms`).toBeVisible();
+    await page.waitForTimeout(500);
+    await expect(page.locator("#story-title"), `still, after ${wait} ms`).toBeVisible();
+  }
+});

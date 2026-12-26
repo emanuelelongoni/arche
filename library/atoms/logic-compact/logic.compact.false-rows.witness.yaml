@@ -11,7 +11,7 @@ body: |-
 
   *Where the argument stops*
 
-  *Step 2.* The set $R$ of all maps from the sentences to $\{\text{yes},\text{no}\}$ is a product of finite spaces, so it is compact by [[top.compact.tychonoff]]. Each of the rules looks at two or three values. So the maps that respect the rules form a closed subset, and it is compact too. The maps that come from structures form a smaller set. It is the space $S$ of [[logic.compact.space-of-theories]]. That it is compact means that it is closed in $R$, and this is what the compactness theorem adds.
+  *Step 2.* The set $R$ of all maps from the sentences to $\{\text{yes},\text{no}\}$ is a product of finite spaces, so it is compact by [[top.compact.tychonoff]]. Each of the rules looks at no more than three values. So the maps that respect the rules form a closed subset, and it is compact too. The maps that come from structures form a smaller set. It is the space $S$ of [[logic.compact.space-of-theories]]. That it is compact means that it is closed in $R$, and this is what the compactness theorem adds.
 
   *What is true*
 
@@ -43,3 +43,14 @@ steps:
   output: The set $R$ of all maps from the sentences to $\{\text{yes},\text{no}\}$ is a product of finite spaces,
     so it is compact by [[top.compact.tychonoff]].
   title: Which compactness is cheap
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/Rows.lean
+  declaration: Arche.Lessons.Next.N8Compact.Rows.false_rows
+  scope: 'Step 1 with formulas in which ∧, ∨, →, ∀ and ∃ are signs of their own: the three kinds of sentences in
+    the language without symbols, the map v, that it respects the rules, and that no nonempty structure in any universe
+    fits it, because of ∃x x = x. Step 2 for every language: the product is compact by Tychonoff, the maps that
+    respect the rules are closed and compact and contain those that come from structures. The comparison with S
+    uses Mathlib''s sentences, where ∧, ∨ and ∃ are abbreviations: S with its topology is embedded in the product,
+    S is compact exactly if its image is closed, and the image is closed. For sentences built from letters each
+    v comes from exactly one assignment, and the compactness theorem for them is derived from the compactness of
+    the product alone.'

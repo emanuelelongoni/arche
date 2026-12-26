@@ -41,3 +41,12 @@ steps:
 - id: s3
   output: There is a choice that satisfies all conditions.
   title: Read off the choice
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/FiniteChoices.lean
+  declaration: Arche.Lessons.Next.N8Compact.FiniteChoices.finite_choices
+  scope: All three steps, for sets V, F_v and families of conditions of any size. The theory of the prose is written
+    down with a constant for each place and a one-place relation symbol for each value; a finite part gets the model
+    on V (or on one element if V is empty), and the compactness theorem of first-order logic, taken from Mathlib,
+    gives the model from which the choice is read off. The values lie in one common set A, and there is a symbol
+    R_a for every a in A, also for those in no F_v. The remark on why each F_v must be finite is the separate theorem
+    finite_needed.

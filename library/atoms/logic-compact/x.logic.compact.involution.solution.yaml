@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The sentence $\psi$ is true in an algebraic closure $K_p$ of $\mathbb F_p$ for every prime $p>2$. Let $f$ be such a map with $f(f(x))=x$ for all $x$. Its coefficients lie in a finite field $k\subseteq K_p$. So $f$ maps the finite set $k^n$ into itself. The number of its elements is a power of $p$, so it is odd. The map $f$ joins each $x$ with $f(x)$ to a pair, and $f(x)$ with $x$. If no point were fixed, $k^n$ would consist of disjoint pairs, and the number would be even.
 
-  *Step 3.* Part (a) holds. By Step 2 $\psi$ is true in $K_p$ for all $p$ except $2$. By [[logic.compact.complex-vote]] (b) it is true in $\mathbb C$.
+  *Step 3.* Part (a) holds. By Step 2 $\psi$ is true in $K_p$ for all $p$ except possibly $2$. By [[logic.compact.complex-vote]] (b) it is true in $\mathbb C$.
 
   *Step 4.* The answer to (b) is no. The map $z\mapsto-z$ takes $\mathbb C\setminus\{0\}$ to itself and has no fixed point there. In Step 2 the set $k^n$ would be replaced by $k\setminus\{0\}$, which has an even number of elements. $\blacksquare$
 
@@ -55,3 +55,14 @@ steps:
 - id: s4
   output: The answer to (b) is no.
   title: The plane without a point
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/Involution.lean
+  declaration: Arche.Lessons.Next.N8Compact.Involution.involution
+  scope: '(a) for every n (n = 0 included), by the steps of the prose: the sentence ψ is written out with letters
+    for the coefficients of the monomials of degree at most d and its meaning is proved, it is true in K_p for p
+    ≠ 2 by the count in kⁿ, and logic.compact.complex-vote (b) carries it to ℂ. The count is done at once for a
+    map that is the identity when it is applied q times, q a prime (number of points congruent to the number of
+    fixed points modulo q, from Mathlib), so the remark is certified too, and (a) is the case q = 2. (b) z ↦ -z,
+    given as a polynomial map in one variable, has no fixed point among the nonzero numbers, and a finite field
+    of odd characteristic has an even number of nonzero elements; that the proof of (a) stops there is a comment
+    on the proof and not a formal statement.'

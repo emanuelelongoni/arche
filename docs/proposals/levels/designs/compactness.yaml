@@ -1,66 +1,39 @@
 title: Finite reasons
 question: What does the finiteness of proofs force on infinite structures?
 answer: >-
-  Demands that never clash in finite number do not clash at all, because a clash would have a proof, and a proof is finite. So there are worlds that nobody had asked for, with numbers beyond all numbers. For the same reason there are things that no list of sentences can say. One can let infinitely many structures vote on what is true, and then the complex numbers turn out to be the result of a vote among fields in which one can count.
+  Demands that never clash in finite number do not clash at all, because a clash would have a proof, and a proof is finite. So there are structures that nobody had asked for, with numbers beyond all numbers. For the same reason there are things that no list of sentences can say. One can let infinitely many structures vote on what is true, and then the complex numbers turn out to be the result of a vote among fields in which one can count.
 belongs: >-
-  A reading belongs if a structure is found, or excluded, because every finite part of a list of sentences has a model. That a consistent list has a model is proved before, in *truth*. What many elements at once can look like, and which theories have one model of a given size, comes in *categorical*. How one calculates with infinitely small numbers belongs to *nonstandard*.
+  A reading belongs if a structure is found, or excluded, because every finite part of a list of sentences has a model, or because a structure can be replaced by a smaller or larger one with the same true sentences. That a consistent list has a model is proved before, in *truth*. What many elements at once can look like, and which theories have one model of a given size, comes in *categorical*. How one calculates with infinitely small numbers belongs to *nonstandard*.
 readings:
   - id: what-compactness-what-build
     question: If finitely many demands can always be met, can all of them be met at once?
     role: spine
     answer: >-
-      Yes, if the demands are sentences and one does not insist on a particular world. A contradiction would be a proof, and a proof uses only finitely many of the demands. So there is a world in which every true sentence about the natural numbers is still true, and in which one number is larger than 1, 2, 3 and all the others.
+      Yes, if the demands are sentences and one does not insist on a particular structure. A contradiction would be a proof, and a proof uses only finitely many of the demands. So there is a structure in which every true sentence about the natural numbers is still true, and in which some number is larger than 1, 2, 3 and so on.
     opening: >-
-      Is there a number greater than 0 that is divisible by 1, 2, 3 and so on up to 10? Yes, for example 2520. Up to 100 there is one too, and up to every bound. Is there one for all? Not among the numbers we know, since n is not divisible by n + 1. But suppose somebody claims to have one, somewhere else. By which true sentence about numbers could you refute them?
+      Is there a number greater than 0 that is divisible by 1, 2, 3 and so on up to 10? Yes, for example 2520. Up to 100 there is one too, and up to every bound. Is there one for all? Not among the numbers we know, since n is not divisible by n + 1. But suppose somebody claims to live in another world of numbers, in which every sentence that is true for ours is true too, and to have one there. By which sentence could you refute them?
     able:
       - write demands on an unknown element as sentences with a new constant
       - prove that a finite part of a list has a model, and conclude for the whole list
       - replace "infinitely many numbers" by "one new number", and back
     needs:
-      truth/why-consistent-theory-have-model: A list of sentences without a contradiction has a finite or countable model.
-      truth/does-every-truth-have-proof: What is true in all models of a list has a derivation from it.
+      truth/why-consistent-theory-have-model: A list of sentences of a countable language without a contradiction has a finite or countable model.
+      truth/does-every-truth-have-proof: What is true in all models of such a list has a derivation from it.
       sentences/what-is-seen: What a formula can say about the elements of a structure.
-      sizes/what-always-larger: There are more sets of numbers than numbers.
+      sizes/which-sets-are-as-large-as-line: There are as many sets of natural numbers as real numbers. The closing problem uses it.
+      sizes/are-two-copies-more-than-one: An infinite set is as large as its square. The closing problem uses it.
     helps:
       numbers/least: Every nonempty set of natural numbers has a least element. The wrong turn uses it.
     atoms: [logic.compact.countable, logic.models.nonstandard, logic.compact.infinitely-many, logic.compact.blocks]
     shows:
       proofs: [logic.compact.countable.proof, logic.models.nonstandard.proof, logic.compact.infinitely-many.proof, logic.compact.blocks.proof]
     leads:
-      compactness/what-finite-pieces-tell-group: Here the world is new. When can one read an answer about the old one out of it?
+      compactness/what-no-list-can-say: Larger relatives appear although nobody wants them. What can then not be said at all?
+      compactness/what-finite-pieces-tell-group: Here the structure is new. When can one read an answer about the old one out of it?
       nonstandard/how-one-calculate-with-them: The same step with the real numbers gives numbers that are larger than 0 and smaller than every fraction 1/n.
       categorical/how-one-go-back-forth: The countable worlds beyond the numbers all look the same if one sees only their order.
     note: >-
-      The wrong turn goes down from the new number, c, c - 1, c - 2 and so on, and says that a set of numbers without a least element is impossible. It is impossible for sets that a formula describes. So no formula describes the old numbers, and this is part (b) of logic.models.nonstandard. The proof that teaches most is the one for "infinitely many", since the reader carries a sentence there and back. The picture is a ray, then a fog, then lines without ends, with an arrow that goes down for ever and never reaches the ray. Close with x.logic.compact.which-primes, which the opening prepares.
-
-  - id: what-finite-pieces-tell-group
-    question: When can the elements of a group be put in order?
-    role: bridge
-    joins: [group-laws]
-    answer: >-
-      When for any finitely many elements one can say which are to be positive without getting 1 as a product of positive ones and their conjugates. So the question is decided by finite pieces. This works because each element has only two possibilities. If an element had infinitely many, all finite pieces could be good and the whole bad.
-    opening: >-
-      The integers are ordered, and adding the same number on both sides changes nothing in "less than". Try to do this with the moves "one step to the right" and "turn the strip over, then one step", where a strip of paper is moved along itself. No move except standing still ever returns to the start, however often it is repeated. Which moves would you call positive?
-    able:
-      - decide whether a question about an infinite thing reduces to its finite pieces
-      - show that a group can be ordered by looking at finitely many elements at a time
-      - find in a group the reason why it has no order
-    needs:
-      compactness/what-compactness-what-build: The compactness theorem, and how one uses new constants.
-      group-laws/doing-and-undoing: What a group is.
-      order-laws/how-many-rankings: Total orders.
-    helps:
-      compact/can-all-wishes-be-granted: The same theorem on finite choices, there as a theorem on a compact space of attempts.
-      choice/how-many-forms-choice-appear: The groups on this page may be of any size.
-    atoms: [logic.compact.finite-choices, logic.compact.signs, logic.models.ordered-groups]
-    shows:
-      proofs: [logic.compact.finite-choices.proof, logic.compact.signs.proof, logic.models.ordered-groups.proof]
-      refutes: [logic.compact.false-torsion-free]
-    leads:
-      compactness/what-no-list-can-say: That something is finite is not decided by its finite pieces. Can one say it at all?
-      matching-c/what-prevents-matching: Infinitely many people find different partners as soon as any finitely many of them do, if each of them has only finitely many candidates.
-    note: >-
-      The wrong turn is to order larger and larger pieces, one after another. Each step may overturn all earlier ones, and one must ask for all signs at once. Say that the theorem is used here for languages of any size, and that its proof follows on the page about votes. The proof that teaches most is the last step for logic.compact.signs, where the wish "no product is 1" turns out to contain all laws of an order. The picture is the plane of pairs of integers, with an arrow b that a move a turns round. Close with x.logic.compact.commuting-powers.
+      The wrong turn goes down from the new number, c, c - 1, c - 2 and so on, and says that a nonempty set of numbers without a least element is impossible. It is impossible for sets that a formula describes. So no formula describes the old numbers, and this is part (b) of logic.models.nonstandard. The proof that teaches most is the one for "infinitely many", since the reader carries a sentence there and back. The picture is a ray, then a fog, then lines without ends, with an arrow that goes down for ever and never reaches the ray. The proofs of the older atom quote the theorem for languages of any size. Here logic.compact.countable is enough, and it gives the countable model in one step. Say once that "model" and "structure in which the list is true" mean the same. Close with x.logic.compact.which-primes, which the opening prepares.
 
   - id: what-no-list-can-say
     question: What can not be said, even with infinitely many sentences?
@@ -68,135 +41,171 @@ readings:
     answer: >-
       That a set is finite, that a graph is connected, that a group is simple. In each case larger and larger examples would have a common relative in which the property is lost. If a property and its opposite can both be said by lists, then one sentence says it.
     opening: >-
-      "There are at least 1000 things" is one sentence, though a long one, with 1000 variables. "There are infinitely many things" is a list of such sentences. Now say "there are finitely many things". You may use infinitely many sentences. Take five minutes.
+      "There are at least 1000 things" is one sentence, though a long one, with 1000 variables. "There are infinitely many things" is a list of such sentences. Now find a list of sentences that is true exactly if there are only finitely many things. The list may be infinite. Take five minutes.
     able:
       - prove that no list of sentences describes a given property
       - decide whether one sentence, a list, or a list for the opposite describes a property
       - find the sentence that two lists for a property and its opposite make possible
     needs:
-      compactness/what-compactness-what-build: New constants, and finite parts of a list.
+      compactness/what-compactness-what-build: The compactness theorem for countable languages, with new constants.
       graph-means/when-can-one-go: Paths in graphs, and what it means that a graph is connected.
-      alternating/how-one-three-cycle-bring: The even permutations of at least five things form a simple group.
+      alternating/how-one-three-cycle-bring: The even permutations of at least five things form a simple group. In these groups one sees how "simple" escapes every list.
     atoms: [logic.compact.one-sentence]
     shows:
       proofs: [logic.compact.one-sentence.proof]
       refutes: [logic.models.false-finite, logic.compact.false-simple-groups]
     leads:
+      compactness/how-ultraproduct-prove-again: Is there a way to a new structure that does not go through proofs?
       compactness/how-large-can-models: Finite sizes can be told apart. What about the infinite ones?
-      compactness/compactness-logic-compactness-spaces: Two lists that fill everything between them give one sentence. There one sees this as a picture.
+      compactness/compactness-logic-compactness-spaces: Two lists, one for a property and one for its opposite, give one sentence. There one sees this as a picture.
       definable/which-properties-finite-graphs-have: What sentences say about large finite graphs.
     note: >-
-      The wrong turn is to deny the list for "infinite". The denial is an "or" with infinitely many parts, and that is neither a sentence nor a list. The proof that teaches most is the one for logic.compact.one-sentence. It turns a contradiction into a sentence. Then show the simple groups, where the number of factors grows and the reader sees what gets lost. The picture is a row of longer and longer paths with marked ends, and below it a graph in two pieces. x.logic.models.connected is the exercise in the middle, and x.logic.compact.four-kinds closes the page.
+      The wrong turn is to deny the list for "infinite". The denial is an "or" with infinitely many parts, and that is neither a sentence nor a list. The proof that teaches most is the one for logic.compact.one-sentence. It turns a contradiction into a sentence. For uncountable languages it uses the theorem of the next page. Then show the simple groups, where the number of factors grows and the reader sees what gets lost. The picture is a row of longer and longer paths with marked ends, and below it a graph in two pieces. x.logic.models.connected is the exercise in the middle, and x.logic.compact.four-kinds closes the page. Say there in one line what the characteristic of a field is.
+
+  - id: how-ultraproduct-prove-again
+    question: Can infinitely many structures vote on what is true?
+    role: spine
+    answer: >-
+      Yes, if the winning sets of voters form an ultrafilter. If the rules for "and" and "not" are to hold for every set of voters, they force this. Then the result of the vote is a structure, and a sentence is true in it exactly if a winning set of voters calls it true. The compactness theorem follows, for languages of any size and without a word about derivations.
+    opening: >-
+      Three fields vote, the integers modulo 5, 7 and 17. Is -1 a square? Yes, no, yes. Is 2 a square? No, yes, yes. Both motions are carried by two votes to one. Now the motion "both are squares". No, no, yes. It is rejected. A sentence is to win if the set of the voters who call it true is a winning set. What is wrong with majorities, and is there a way of voting for which this never happens?
+    able:
+      - derive the rules for winning sets from the rules for "and" and "not"
+      - tell which sentences every vote of the fields with p elements decides in the same way, if no finite set wins
+      - choose a vote that decides another sentence as one wishes
+      - prove the compactness theorem with the finite parts of a list as voters
+    needs:
+      convergence/what-if-a-filter-decides-everything: Ultrafilters, and that there are some that contain given sets.
+      compactness/what-compactness-what-build: The compactness theorem for countable languages.
+      reciprocity/which-numbers-squares: When -1 is a square modulo a prime.
+      primes-first/which-classes-contain-infinitely-many: Infinitely many primes leave a given remainder, if it has no common divisor with the modulus.
+    atoms: [logic.compact.votes, logic.models.los, logic.models.compactness]
+    shows:
+      proofs: [logic.compact.votes.proof, logic.models.los.proof, logic.models.compactness.proof]
+      examples: [logic.compact.eg-primes-vote]
+    leaves:
+      logic.types.ultrapower: If the voters are the natural numbers, no finite set wins and the language is countable, then the result contains solutions for all countable lists of conditions of which any finitely many can be solved. A problem on orders without gaps uses this.
+      logic.models.boolean-ultrafilter: Ultrafilters among the elements of a Boolean algebra. Here only sets of voters occur.
+    leads:
+      compactness/why-injective-polynomial-maps-hit: Which well-known field is the result of such a vote?
+      nonstandard/how-one-calculate-with-them: If the voters are numbered by the natural numbers, all are the field of the real numbers, and no finite set wins, the result contains numbers beyond all real ones.
+      together-c/can-votes-added-up-fairly: Between at least three alternatives let a rule turn the rankings of the voters into one ranking, respect unanimous wishes, and compare two alternatives without looking at the others. Then the groups that get their way satisfy the rules of this page. So with finitely many voters there is a dictator.
+    note: >-
+      The wrong turn after the majority is to demand that all agree. Then the result is a product of rings, in which (1,0,0) times (0,1,0) is 0, and "not" fails. The proof that teaches most is the step "there is" for logic.models.los. Each voter names a witness of its own, and the family of these is one element. The picture is a table with the primes above, the sentences at the side and one more column with the result. Say in one line what the characteristic of a field is. Let the reader find the dictator before the word ultrafilter falls. That every class modulo p is a sum of two squares, and that the nonzero classes form a cyclic group, are quoted in one line each, and so is Dirichlet's theorem on primes. Close with x.logic.compact.roots-of-unity.
+
+  - id: what-finite-pieces-tell-group
+    question: When can a group be ordered so that multiplying respects the order?
+    role: bridge
+    joins: [group-laws]
+    answer: >-
+      When for any finitely many elements other than 1 one can call one of each pair g and 1/g positive, so that no product of positive ones and their conjugates is 1. So the question is decided by finite pieces. This works because each element has only two possibilities. If an element had infinitely many, all finite pieces could be good and the whole bad.
+    opening: >-
+      The integers are ordered, and adding the same number on both sides changes nothing in "less than". Now take two moves of an endless sheet of paper. The move b is one step to the right. The move a exchanges left and right and then goes one step up. Repeat them and combine them as you like. No combined move ever brings everything back, however often it is repeated, unless it does nothing at all. Which moves would you call positive?
+    able:
+      - recognise, by finitely many values and by conditions on finitely many places, that a question reduces to finite pieces
+      - show that a group can be ordered by looking at finitely many elements at a time
+      - find in a group the reason why it has no order
+    needs:
+      compactness/how-ultraproduct-prove-again: The compactness theorem for languages of any size.
+      compactness/what-compactness-what-build: How one uses new constants.
+      group-laws/doing-and-undoing: What a group is.
+      order-laws/how-many-rankings: Total orders.
+    helps:
+      compact/can-all-wishes-be-granted: The same theorem on finite choices, there as a theorem on a compact space of attempts.
+    atoms: [logic.compact.finite-choices, logic.compact.signs, logic.compact.commutative]
+    shows:
+      proofs: [logic.compact.finite-choices.proof, logic.compact.signs.proof, logic.compact.commutative.proof]
+      refutes: [logic.compact.false-torsion-free, logic.compact.false-extend]
+    leaves:
+      logic.models.ordered-groups: A group can be ordered if its finitely generated subgroups can. A good exercise with the test by signs.
+    leads:
+      matching-c/what-prevents-matching: Infinitely many people find different partners as soon as any finitely many of them do, if each of them has only finitely many candidates.
+    note: >-
+      The wrong turn is to order a part first, looking only at products and conjugates inside the part, and then to go on. In commutative groups without elements of finite order this works, and the reader should try it there first. In the triples of logic.compact.false-extend an element outside the part takes a positive element to a negative one. So the test must allow conjugates by all elements of the group, and one asks for all signs at once. Define conjugates and finite order in the margin. The proof that teaches most is the last step for logic.compact.signs, where the wish "no product is 1" turns out to contain all laws of an order. The picture is the sheet, with an arrow b that the move a turns round. Close with x.logic.compact.commuting-powers.
 
   - id: how-large-can-models
     question: Can sentences tell the size of a world?
     role: spine
     answer: >-
-      They can tell each finite size, and none of the infinite ones. Every infinite structure for a countable language has a countable part that agrees with it on all sentences, and larger relatives of every size. So no list describes the real numbers. If all models of one uncountable size are the same and there is no finite model, the list decides every sentence.
+      For a countable language they can tell each finite size, and none of the infinite ones. Every infinite structure for a countable language has a countable part that agrees with it on all sentences, and larger relatives of every size. So no list describes the real numbers. If a list in a countable language has models but no finite one, and all its models of one uncountable size are isomorphic, then it decides every sentence.
     opening: >-
-      There is a list of real numbers such that the numbers in the list satisfy exactly the same sentences about adding, multiplying and comparing as all real numbers do. But the real numbers fit on no list. So is it not true that there are uncountably many of them?
+      There is a list of real numbers such that the numbers in the list satisfy exactly the same sentences about adding, multiplying and comparing as all real numbers do. But the real numbers fit on no list. Which sentence about numbers says so?
     able:
       - build a countable part that agrees with the whole, round after round
       - tell a part that is only isomorphic to the whole from one that agrees with it on its elements
       - prove with one uncountable size that a list of axioms decides every sentence
     needs:
-      compactness/what-compactness-what-build: The compactness theorem.
-      truth/when-axioms-decide-everything: One countable model decides everything.
+      compactness/how-ultraproduct-prove-again: The compactness theorem for languages of any size.
+      truth/when-axioms-decide-everything: If all countable models are isomorphic and there is no finite one, every sentence is decided.
+      compactness/what-no-list-can-say: What a simple group is, and that no list of sentences describes these groups.
       sentences/what-is-seen: Isomorphic structures have the same true sentences.
       sizes/what-fits-into-list: Finite sequences from a list can be listed.
-      sizes/which-sets-are-as-large-as-line: An infinite set is as large as its square.
+      sizes/are-two-copies-more-than-one: An infinite set is as large as its square.
       basis/why-there-always-basis: Every vector space has a basis.
     helps:
-      two-orders/smallest-closed-set: Closing a set under operations, round after round.
+      two-orders/finitely-many-reasons: Closing a set under operations.
     atoms: [logic.models.lowenheim-skolem, logic.compact.simple-subgroups, logic.models.vaught]
     shows:
       proofs: [logic.models.lowenheim-skolem.proof, logic.compact.simple-subgroups.proof, logic.models.vaught.proof]
       refutes: [logic.compact.false-isomorphic-part, logic.models.false-size]
     leads:
       categorical/when-one-large-size-decides: If all models of one uncountable size are the same, is this so for the other uncountable sizes?
-      compactness/how-ultraproduct-prove-again: Is there a way to a new world that does not go through sentences and proofs?
+      compactness/why-injective-polynomial-maps-hit: The complex numbers are known, as a field, by their size and by what sentences say.
     note: >-
-      The answer to the opening is that "uncountable" speaks of maps from the numbers to the real numbers, and the sentences here speak of numbers only. The wrong turn is to close the part once. New elements bring new questions, so countably many rounds are needed. The proof that teaches most is part (a) of logic.models.lowenheim-skolem, where "there is" is treated like an operation. The simple groups follow as a surprise, since the last page showed that no list says "simple". The picture is a thread through the line that gets denser with each round. Close with x.logic.compact.rationals-and-reals.
-
-  - id: how-ultraproduct-prove-again
-    question: Can infinitely many structures vote on what is true?
-    role: spine
-    answer: >-
-      Yes, if the winning sets of voters form an ultrafilter. The rules for "and" and "not" force this. Then the result of the vote is a structure, and a sentence is true in it exactly if a winning set of voters calls it true. The compactness theorem follows, for languages of any size and without a word about proofs.
-    opening: >-
-      Three fields vote, the integers modulo 5, 7 and 17. Is -1 a square? Yes, no, yes. Is 2 a square? No, yes, yes. Both motions are carried by two votes to one. Now the motion "both are squares". No, no, yes. It is rejected. What is wrong with majorities, and is there a way of voting for which this never happens?
-    able:
-      - derive the rules for winning sets from the rules for "and" and "not"
-      - decide sentences in a field that arises from a vote of the fields with p elements
-      - prove the compactness theorem with the finite parts of a list as voters
-    needs:
-      convergence/what-if-a-filter-decides-everything: Ultrafilters, and that there are some that contain given sets.
-      compactness/what-compactness-what-build: The compactness theorem for countable languages.
-      reciprocity/which-numbers-squares: When -1 is a square modulo a prime.
-      primes-first/which-classes-contain-infinitely-many: Infinitely many primes leave a given remainder.
-    atoms: [logic.compact.votes, logic.models.los, logic.models.compactness]
-    shows:
-      proofs: [logic.compact.votes.proof, logic.models.los.proof, logic.models.compactness.proof]
-      examples: [logic.compact.eg-primes-vote]
-    leaves:
-      logic.types.ultrapower: A vote of structures numbered by the natural numbers contains solutions for all countable lists of conditions of which any finitely many can be solved. The page on types needs this.
-      logic.models.boolean-ultrafilter: Ultrafilters among the elements of a Boolean algebra. Here only sets of voters occur.
-    leads:
-      compactness/why-injective-polynomial-maps-hit: Which well-known field is the result of such a vote?
-      nonstandard/how-one-calculate-with-them: If all voters are the field of the real numbers, the result contains numbers beyond all real ones.
-      together-c/can-votes-added-up-fairly: The groups that get their way under a fair rule for elections satisfy the same rules. So with finitely many voters there is a dictator.
-    note: >-
-      The wrong turn after the majority is to demand that all agree. Then the result is a product of rings, in which (1,0,0) times (0,1,0) is 0, and "not" fails. The proof that teaches most is the step "there is" for logic.models.los. Each voter names a witness of its own, and the family of these is one element. The picture is a table with the primes above, the sentences at the side and one more column with the result. Close with x.logic.compact.roots-of-unity.
+      The answer to the opening is that "uncountable" speaks of maps from the numbers to the real numbers, and the sentences here speak of numbers only. The wrong turn is to close the part once. New elements bring new questions, so countably many rounds are needed. The proof that teaches most is part (a) of logic.models.lowenheim-skolem, where "there is" is treated like an operation. The simple groups follow as a surprise, since an earlier page showed that no list says "simple". In the proof of logic.models.vaught leave out the example with graphs. The picture is a thread through the line that gets denser with each round. Close with x.logic.compact.rationals-and-reals.
 
   - id: why-injective-polynomial-maps-hit
     question: How can counting in finite sets prove something about the complex numbers?
     role: bridge
     joins: [transcendence]
     answer: >-
-      The complex numbers are the result of a vote among fields in which every finite set of elements lies in a finite field. What is a sentence and holds in almost all of these holds for the complex numbers too. So polynomial maps from complex space to itself that never take a value twice take every value, because this is true for maps of a finite set to itself.
+      The complex numbers are the result of a vote among fields in which every finite set of elements lies in a finite field. A sentence that holds in almost all of these holds for the complex numbers too. A map of a finite set to itself that never takes a value twice takes every value. So the same is true for polynomial maps from complex space to itself.
     opening: >-
-      On the rational numbers x³ never takes a value twice, and it misses 2. On the real numbers it misses nothing. Now take ten polynomials in ten complex unknowns, and let somebody guarantee that different points go to different points. Can a point be missed? No, never. The proof does not solve a single equation. It counts.
+      On the rational numbers x³ never takes a value twice, and it misses 2. On the real numbers it misses nothing. Now take ten polynomials in ten complex unknowns, and let somebody guarantee that different points go to different points. A point is a list of ten complex numbers. Can a point be missed? Guess first. The proof solves no equation. It counts, although there is nothing finite in sight.
     able:
       - write a claim about all polynomials of bounded degree as one sentence
       - prove it in a field that is a union of finite fields by counting
-      - say why the method does not reach the rational numbers
+      - name a sentence that shows that the rational numbers are not the result of such a vote
     needs:
       compactness/how-ultraproduct-prove-again: A sentence is true in the result exactly if a winning set of voters calls it true.
       transcendence/what-all-algebraically-closed-fields: An algebraically closed field of characteristic 0 with the size of the line is the field of the complex numbers.
       adjoin/there-field-where-nothing-missing: Every field has an algebraic closure.
       finite-fields/which-contains-which: Finitely many algebraic elements over the field with p elements lie in a finite field.
-      sizes/what-always-larger: The set of the sequences of zeros and ones is not countable.
-    atoms: [logic.compact.complex-vote, logic.types.ax, logic.models.closed-fields]
+      sizes/which-sets-are-as-large-as-line: There are as many sequences of zeros and ones, and as many sequences of natural numbers, as real numbers.
+      sizes/how-two-injections-turned-into: Two injective maps, one each way, give a bijection.
+      sizes/what-fits-into-list: The polynomials over a finite field can be listed.
+    atoms: [logic.compact.complex-vote, logic.models.ax]
     shows:
-      proofs: [logic.compact.complex-vote.proof, logic.types.ax.proof-by-transfer]
+      proofs: [logic.compact.complex-vote.proof, logic.models.ax.proof]
       refutes: [logic.models.false-ax-rational]
-      compares: [logic.types.ax.comparison]
     leaves:
-      logic.models.ax: The theorem for the complex numbers alone. The page shows it for all algebraically closed fields.
+      logic.types.ax: The theorem for every algebraically closed field. One uses that the axioms of these fields, with the characteristic, decide every sentence.
+      logic.models.closed-fields: This is the fact that decides. It is proved with the size of transcendence bases, in the inquiry on transcendence.
     leads:
       compactness/compactness-logic-compactness-spaces: In which sense do the primes tend to characteristic 0?
-      nullstellensatz/how-equations-points-mirror-each: Equations without a common solution have a certificate for this. Another proof of the theorem of this page reduces such certificates to finite fields.
+      nullstellensatz/why-maximal-ideals-points: Equations without a common solution have a certificate for this. Another proof of the theorem of this page reduces such certificates to finite fields.
     note: >-
-      The wrong turn is to look for a finite set of complex numbers that the map takes to itself. In characteristic 0 no finite set that contains 1 is closed under addition, so one has to leave the complex numbers. The proof that teaches most has three moves, a finite set, a union, a vote. The picture is a tower of finite fields for each prime, side by side, and the complex plane as the result, without its distances. Say that a direct count of the elements gives the isomorphism and that nobody can write it down by a rule that is known. Close with x.logic.compact.involution, in which only the counting changes.
+      The first wrong turn is to look for a finite set of complex numbers that the map takes to itself. The map z + 1 has none except the empty one. The second is to let the fields with p elements vote. There the claim wins, but "some quadratic polynomial has no root" wins too, so the result is not the field of the complex numbers. This is why each voter is a union of finite fields. Write the claim first for ax + b, then for all n and d. In the last step of logic.models.ax.proof use the vote, part (b) of logic.compact.complex-vote. A map in two unknowns to look at is (x, y + x²). The proof that teaches most has three moves, a finite set, a union, a vote. The picture is a tower of finite fields for each prime, side by side, and the complex plane as the result, without its distances. Say that the isomorphism is found with the axiom of choice and knows nothing of distances. For the rational numbers the method fails, since the claim for one unknown and degree 3 is true in every voter and false for them. Close with x.logic.compact.involution, in which only the counting changes.
 
   - id: compactness-logic-compactness-spaces
     question: Is the compactness of logic the compactness of a space?
     role: bridge
     joins: [compact]
     answer: >-
-      Yes, word for word. The points are the possible worlds, as far as sentences can tell them apart. Lists of sentences are the closed sets, single sentences are the sets that are open and closed, and the theorem says that the space is compact. That a product of finite spaces is compact is not enough for a proof, since a row of answers may respect "and" and "not" and still belong to no world.
+      Yes, word for word. A point is what is true in a structure, so structures with the same true sentences are one point. Lists of sentences are the closed sets, single sentences are the sets that are open and closed, and the theorem says that the space is compact. That a product of finite spaces is compact is not enough by itself, since a row of answers may respect "and" and "not" and still belong to no structure.
     opening: >-
-      Take a language with no signs except "equal". What can its sentences tell apart? Only the sizes 1, 2, 3 and so on, and "infinite". Draw these worlds as points. Where does the last point lie? Every sentence that is true for infinite sets is true for all finite sets that are large enough.
+      Take a language with no signs except "equal". What can its sentences tell apart? Only the sizes 1, 2, 3 and so on, and "infinite". Draw a point for each. Where does the last point lie? Every sentence that is true for infinite sets is true for all finite sets that are large enough.
     able:
       - translate "follows from", "one sentence" and "a list" into inclusions, open sets and closed sets
-      - draw the space of the worlds for a simple language
+      - draw this space for a simple language
       - say which kind of compactness an argument uses
     needs:
       compact/how-local-facts-become-finite: The definition of a compact space.
       compact/why-products-compact-spaces-compact: Products of compact spaces are compact.
-      compactness/what-no-list-can-say: Two lists for a property and its opposite give one sentence.
+      compactness/how-ultraproduct-prove-again: The compactness theorem for languages of any size.
+      compactness/what-no-list-can-say: If a list describes a property and another list describes its opposite, one sentence describes it.
       truth/when-axioms-decide-everything: All infinite sets agree on every sentence that uses only the equality sign.
-      compactness/why-injective-polynomial-maps-hit: What is true for almost all primes is true for the complex numbers.
+      transcendence/what-all-algebraically-closed-fields: Two algebraically closed fields with the same characteristic have the same true sentences.
     atoms: [logic.compact.space-of-theories]
     shows:
       proofs: [logic.compact.space-of-theories.proof]
@@ -211,6 +220,6 @@ readings:
     leads:
       categorical/what-type: With formulas about several elements instead of sentences one gets a space for each number of elements.
       spectrum/what-open-sets-mean: The points 0, 2, 3, 5 and so on are also the prime ideals of the integers, with fewer open sets.
-      structures/once-for-all: Every Boolean algebra has such a space of points.
+      lattices/which-lattices-come-from-boolean: Every Boolean algebra has such a space of points.
     note: >-
-      The wrong turn is "then the theorem on products proves the compactness theorem". The row that denies every sentence that begins with a quantifier refutes it. The proof that teaches most is part (a), because it is a translation and nothing more. The picture shows 1, 2, 3 and so on running into the point "infinite", and below it 2, 3, 5, 7 and so on running into 0. Close with x.logic.compact.which-sizes.
+      The wrong turn is "every row that respects 'and' and 'not' is a point, so the theorem on products is the whole proof". The row that denies every sentence that begins with a quantifier refutes the first half. One needs more, for instance names for everything that is said to exist. The proof that teaches most is part (a), because it is a translation and nothing more. The picture shows 1, 2, 3 and so on running into the point "infinite", and below it 2, 3, 5, 7 and so on running into 0. Close with x.logic.compact.which-sizes.

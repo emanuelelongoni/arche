@@ -30,7 +30,7 @@ requires:
   reason: New constants and finite parts.
 - atom: logic.compact.one-sentence
   capability: read
-  reason: The four kinds are all that can occur.
+  reason: No class is of two kinds.
 parts:
 - id: answer
   title: The answer
@@ -50,3 +50,11 @@ steps:
 - id: s4
   output: The class (d) is of kind (4).
   title: Neither
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/FourKinds.lean
+  declaration: Arche.Lessons.Next.N8Compact.FourKinds.four_kinds
+  scope: 'All four answers, for classes of structures whose underlying set lies in Lean''s lowest universe `Type`,
+    with Mathlib''s first-order languages and theory of fields and TauCeti''s language and axioms of groups. The
+    steps are those of the prose: the sentence for (a); compactness and 𝔽_p for (b); the list γ → τ_n, the cyclic
+    groups of prime order and compactness for (c); ℚ/ℤ, a constant c with ¬(c^n = 1) and compactness for (d). The
+    introductory remark that each class is of exactly one of the four kinds is not formalised.'

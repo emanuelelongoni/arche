@@ -164,6 +164,7 @@ def test_what_is_left_needs_a_reason_and_is_not_given_out_again(desk, github, tm
     w.main(["finish", "COne1", "--report", str(report)])
     claim = w.board()[0]
     assert ran and claim["state"] == "done" and claim["left"] == ["grp.b.p"]
+    assert git(desk, "log", "-1", "--format=%an %ae", "origin/codex/cert-c-one1") == f"{astra.NAME} noreply@openai.com"
     assert claim["turn"] == w.OPUS and claim["place"] == 77 and "Next: Opus 5.6" in github[77][0]["body"]
     older(github, 1000)
     capsys.readouterr()

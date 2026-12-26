@@ -177,7 +177,7 @@ private theorem inv (g : PGL(2, F)) (Q : Quad F) : cr (g • Q) = cr Q := by
 
 private theorem unique (Q R : Quad F) (h : cr Q = cr R) :
     ∃! g : PGL(2, F), g • Q = R := by
-  have hs : (normTo R)⁻¹ * normTo Q • Q = R := by
+  have hs : ((normTo R)⁻¹ * normTo Q) • Q = R := by
     rw [mul_smul, normalized, h, ← normalized R, inv_smul_smul]
   refine ⟨_, hs, ?_⟩
   intro g hg
@@ -207,9 +207,52 @@ noncomputable def classify (F : Type*) [Field F] [DecidableEq F] : Orbits F ≃ 
   right_inv := rep
 
 private theorem card [Finite F] : Nat.card (Orbits F) = Nat.card F - 2 := by
-  letI := Fintype.ofFinite F
+  let := Fintype.ofFinite F
   let e : Param F ≃ {x : F // ¬(x = 0 ∨ x = 1)} := Equiv.subtypeEquivRight (fun _ => not_or.symm)
   rw [Nat.card_congr ((classify F).trans e), Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
     Fintype.card_subtype_compl, Fintype.card_subtype_eq_or_eq_of_ne zero_ne_one]
+
+private theorem four [Finite F] :
+    (Nonempty (Quad F) ∧ ∀ Q R : Quad F, ∃ g : PGL(2, F), g • Q = R) ↔ Nat.card F = 3 := by
+  have count := card (F := F)
+  have one : Nat.card (Orbits F) = 1 ↔ Nat.card F = 3 := by omega
+  rw [← one, Nat.card_eq_one_iff_unique]
+  constructor
+  · rintro ⟨⟨Q⟩, h⟩
+    refine ⟨⟨?_⟩, ⟨Quotient.mk _ Q⟩⟩
+    exact Quotient.ind₂ (fun R S => Quotient.sound (MulAction.orbitRel_apply.mpr (h S R)))
+  · rintro ⟨sub, ⟨o⟩⟩
+    refine ⟨⟨o.out⟩, fun Q R => ?_⟩
+    have eq : Quotient.mk (MulAction.orbitRel PGL(2, F) (Quad F)) R = Quotient.mk _ Q :=
+      sub.elim _ _
+    exact MulAction.orbitRel_apply.mp (Quotient.exact eq)
+
+/-- The cross-ratio lies in the punctured field. The gap formula omits
+both factors containing infinity. Orbits are classified even in size two,
+when the orbit space and the parameter space are both empty. -/
+theorem crossRatio (F : Type*) [Field F] [DecidableEq F] :
+    (∀ Q : Quad F, ∀ g : PGL(2, F), g • head Q = std F →
+      ((cr Q).1 : OnePoint F) = g • Q 3) ∧
+    (∀ Q : Quad F, (cr Q).1 =
+      gap (Q 3) (Q 1) * gap (Q 2) (Q 0) / (gap (Q 3) (Q 0) * gap (Q 2) (Q 1))) ∧
+    (∀ (g : PGL(2, F)) (Q : Quad F), cr (g • Q) = cr Q) ∧
+    (∀ Q R : Quad F, ((∃ g : PGL(2, F), g • Q = R) ↔ cr Q = cr R) ∧
+      (cr Q = cr R → ∃! g : PGL(2, F), g • Q = R)) ∧
+    (∀ x : Param F, cr (canonical x) = x) ∧
+    (∃ E : Orbits F ≃ Param F, ∀ Q, E (Quotient.mk _ Q) = cr Q) ∧
+    (∀ [Finite F], Nat.card (Orbits F) = Nat.card F - 2 ∧
+      ((Nonempty (Quad F) ∧ ∀ Q R : Quad F, ∃ g : PGL(2, F), g • Q = R) ↔ Nat.card F = 3)) := by
+  refine ⟨?_, ?_, inv, ?_, rep, ⟨classify F, fun _ => rfl⟩, ⟨card, four⟩⟩
+  · intro Q g hg
+    rw [cr_value, smul_left_cancel (hg.trans (norm_head Q).symm)]
+  · intro Q
+    apply coe_eq_coe.mp
+    have h : Q 3 ≠ head Q 0 := Q.injective.ne (by decide : (3 : Fin 4) ≠ 0)
+    rw [cr_value, (triples F).2.1 _ _ (norm_head Q), formula, ite_eq_right h]
+    rfl
+  · intro Q R
+    refine ⟨⟨?_, fun h => (unique Q R h).exists⟩, unique Q R⟩
+    rintro ⟨g, rfl⟩
+    exact (inv g Q).symm
 
 end Arche.Lessons.Astra.LinearProjectiveLine1.Ratio

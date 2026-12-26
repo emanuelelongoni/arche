@@ -1,0 +1,29 @@
+id: x.grp.quiet.games-without-end
+kind: problem
+cluster: grp-quiet
+status: draft
+title: Games without end
+gist: Count the pairs in the alternating group on four letters, and in the symmetry group of a polygon with an odd
+  number of corners, whose repeated commutator never becomes the identity.
+body: |-
+  Two elements $x$ and $y$ of a group are chosen. Then $y$ is replaced by $[y,x]=y^{-1}x^{-1}yx$ again and again, always with the same $x$. The game ends if $e$ appears.
+
+  (a) How many of the $144$ games in $A_4$ never end?
+
+  (b) Let $n\ge3$ be odd. How many of the $4n^2$ games in the symmetry group $D_n$ of a regular polygon with $n$ corners never end?
+
+  (c) In both groups find a commutative normal subgroup $A$ such that one can tell from $x$, $y$ and $A$ whether the game ends.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.quiet.one-element-test
+  capability: compare
+  reason: In a finite group that is not nilpotent some game never ends.
+exercises:
+- atom: grp.quiet.one-element-test
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,16 @@
+import Mathlib
+open Polynomial
+#check Polynomial.monic_X_pow_add
+#check Polynomial.monic_X_pow_sub_C
+#check Polynomial.natDegree_X_pow_sub_C
+#check Polynomial.modByMonic_add_div
+#check Polynomial.degree_modByMonic_lt
+#check Polynomial.as_sum_range_C_mul_X_pow'
+#check Polynomial.eq_zero_of_infinite_isRoot
+#check Set.Ioo_infinite
+#check Polynomial.eval₂RingHom
+#check Polynomial.evalRingHom
+#check Polynomial.eval₂RingHom_X
+#check Polynomial.eval₂RingHom_C
+#check Polynomial.dvd_iff_modByMonic_eq_zero
+#check Polynomial.degree_X_pow_sub_C

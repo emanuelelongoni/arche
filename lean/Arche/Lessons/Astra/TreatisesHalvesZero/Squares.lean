@@ -123,7 +123,7 @@ private lemma converse {a b : ℤ} (e : a^2+b^2 = p) : ∃ k : ZMod p, k^2 = -1 
   by_cases hb : (b : ZMod p) = 0
   · have ha : (a : ZMod p) = 0 := by simpa [hb] using he
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at ha hb
-    have h : (p : ℤ)^2 ∣ p := e ▸ dvd_add (pow_dvd_pow_of_dvd ha 2) (pow_dvd_pow_of_dvd hb 2)
+    have h : (p : ℤ)^2 ∣ p := by nth_rw 2 [← e]; exact dvd_add (pow_dvd_pow_of_dvd ha 2) (pow_dvd_pow_of_dvd hb 2)
     have hp := (Fact.out (p := p.Prime)).one_lt
     have h' : p^2 ∣ p := by exact_mod_cast h
     have := Nat.le_of_dvd (by omega) h'
@@ -131,3 +131,26 @@ private lemma converse {a b : ℤ} (e : a^2+b^2 = p) : ∃ k : ZMod p, k^2 = -1 
   · refine ⟨a / (b : ZMod p), ?_⟩
     rw [div_pow, div_eq_iff (pow_ne_zero 2 hb)]
     linear_combination he
+
+theorem zero_squares (ho : Odd p) :
+    ((∃ k : ZMod p, k^2 = -1) ↔ p % 4 = 1) ∧
+    ((∃ a b : ℤ, a^2 + b^2 = p) ↔ p % 4 = 1) ∧
+    ∀ a b : ZMod p,
+      (∃ c d : ZMod p, (c ≠ 0 ∨ d ≠ 0) ∧ a*c - b*d = 0 ∧ a*d + b*c = 0) ↔
+      a^2 + b^2 = 0 := by
+  refine ⟨grouping ho, ?_, ?_⟩
+  · rw [← grouping ho]
+    exact ⟨fun ⟨_,_,e⟩ => converse e, fun ⟨_,hk⟩ => pairs hk⟩
+  intro a b
+  constructor
+  · rintro ⟨c,d,h,e,g⟩
+    rcases h with hc | hd
+    · apply (mul_eq_zero.mp (show (a^2+b^2)*c = 0 by linear_combination a*e+b*g)).resolve_right hc
+    · apply (mul_eq_zero.mp (show (a^2+b^2)*d = 0 by linear_combination a*g-b*e)).resolve_right hd
+  · intro hn
+    by_cases h : a ≠ 0 ∨ b ≠ 0
+    · exact ⟨a,-b, by simpa, by linear_combination hn, by ring⟩
+    push Not at h
+    exact ⟨1,0,by simp [h]⟩
+
+end Arche.Lessons.Astra.TreatisesHalvesZero.Squares

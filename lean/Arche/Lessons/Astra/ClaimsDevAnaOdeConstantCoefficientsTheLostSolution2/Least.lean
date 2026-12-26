@@ -46,7 +46,7 @@ lemma waveval (a b c d r w t : ℝ) : (wave a b c d r w).val t =
 lemma monval (k : ℕ) (t : ℝ) : (mon k).val t = (t:ℂ)^k := rfl
 
 def Minimal (f : ℝ → ℂ) (n : ℕ) : Prop :=
-  ∃ y : smooth, y.val = f ∧ IsMinimal {d | ∃ p : ℂ[X], p ≠ 0 ∧ p.natDegree = d ∧ aeval D p y = 0} n
+  ∃ y : smooth, y.val = f ∧ IsLeast {d | ∃ p : ℂ[X], p ≠ 0 ∧ p.natDegree = d ∧ aeval D p y = 0} n
 
 lemma test {f : ℝ → ℂ} {n : ℕ} (hn : 0 < n) (y : smooth) (e : y.val = f)
     (q : ℂ[X]) (hq : q.natDegree = n) (he : aeval D q y = 0)
@@ -111,15 +111,14 @@ lemma third : Minimal (fun t => ((Real.sin t)^2:ℝ)) 3 := by
     simp only [map_add,map_mul,map_pow,aeval_C,aeval_X,LinearMap.add_apply,mul_apply_eq_comp,
       Algebra.algebraMap_eq_smul_one,LinearMap.smul_apply,one_apply_eq_self]
     norm_num [pow_succ' D,step,waveval,mul_apply_eq_comp]
-    ring
   · intro p hp h
     have h0 := h 0
     have h1 := h 1
     have h2 := h 2
     norm_num [Finset.sum_range_succ,jet,pow_succ' D,step,waveval,mul_apply_eq_comp] at h0 h1 h2
-    have a : p.coeff 0 = 0 := by linear_combination (4*h0+h2)/2
-    have b : p.coeff 1 = 0 := by linear_combination h1/2
-    have c : p.coeff 2 = 0 := by linear_combination h0/2
+    have a : p.coeff 0 = 0 := by linear_combination (8*h0+h2)/2
+    have b : p.coeff 1 = 0 := h1
+    have c : p.coeff 2 = 0 := h0
     rw [p.as_sum_range_C_mul_X_pow' hp]
     norm_num [Finset.sum_range_succ,a,b,c]
 

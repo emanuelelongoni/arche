@@ -30,10 +30,10 @@ piles:
       $2$ may be smaller, as for the diagonal matrix with $2, 2, 2, 2$. That all minors of size $5$ are divisible by $7$
       says that the rank modulo $7$ is less than $5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
-      declaration: Arche.Drills.Items.IsFiftyPossible.what_follows_from_seven
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearSpreadIsFiftyPossible2/Seven.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Seven.certificate
+      scope: "Options 0, 3 and 4 by surviving minors and the finite exceptional set. Both other options refuted by the two stated diagonal matrices."
   - id: dev.ring.near.spread.is-fifty-possible/where-the-rank-drops
     marks: {purpose: where-rank-drops, capability: apply, about: [ring.near.rank], needs: [], world: integer matrices, load: 1,
       belief: 'If one minor is divisible by p, the rank drops modulo p.'}
@@ -52,10 +52,10 @@ piles:
       $2$ over $\mathbb{Q}$, and the only minor of size $2$ that is not $0$ is $1 \cdot 6$. So the rank drops modulo $2$
       and modulo $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
-      declaration: Arche.Drills.Items.IsFiftyPossible.where_the_rank_drops
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearSpreadIsFiftyPossible2/Drops.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Drops.certificate
+      scope: "The three exact sets of primes and counts 1, 0, 2 by minors and rational ranks."
 - name: spread
   title: One denominator for all
   show: 2
@@ -84,10 +84,10 @@ piles:
       is enough, since $4$ is a power of $2$. In the last case $(2, 0)$, $(0, 3)$ and $(1, 1)$ generate without denominators:
       $(1, 0) = 3 \cdot (1, 1) - (0, 3) - (2, 0)$, and then $(0, 1) = (1, 1) - (1, 0)$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
-      declaration: Arche.Drills.Items.IsFiftyPossible.smallest_denominator
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearSpreadIsFiftyPossible2/Least.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Least.smallest_denominator
+      scope: "Least positive bases 5, 6, 2 and 1, with each rational coefficient allowed an independent denominator power."
   - id: dev.ring.near.spread.is-fifty-possible/one-number-kills-all
     marks: {purpose: one-for-all, capability: recognise, about: [ring.near.spread], needs: [], world: abelian groups, load: 2,
       belief: Only for finitely generated groups can one number kill everything.}
@@ -112,7 +112,7 @@ piles:
       killed only by the multiples of $n$. So an integer that kills everything is divisible by every $n \ge 1$, and it is
       $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
-      declaration: Arche.Drills.Items.IsFiftyPossible.one_number_kills_all
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearSpreadIsFiftyPossible2/Kill.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible2.Kill.one_number_kills_all
+      scope: "All five pointwise torsion hypotheses and answers 0, 2, 4, including failure of finite generation for the sequence group."

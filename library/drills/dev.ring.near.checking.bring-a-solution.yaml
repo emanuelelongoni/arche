@@ -28,10 +28,10 @@ piles:
       a denominator and kills everything. In $\mathbb{Z}/6 \times \mathbb{Z}/2$ near $2$ the number $3$ kills the multiples
       of $2$ in the first entry, and $\mathbb{Z}/2 \times \mathbb{Z}/2$ is left.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BringASolution.lean
-      declaration: Arche.Drills.Items.BringASolution.count_near_a_prime
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearCheckingBringASolution2/Finite.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Finite.count_near_a_prime
+      scope: "The localized groups have cardinalities 8, 9, 1, 4 and are additively isomorphic to Z/8, Z/9, Z/1 and Z/2 × Z/2. Denominators 9, 8, 72 and 3 kill the corresponding kernels."
   - id: dev.ring.near.checking.bring-a-solution/one-for-all-near-three
     marks: {purpose: one-generator-near-a-prime, capability: recognise, about: [ring.near.eg-squarefree, ring.comm.fractions],
       needs: [], world: fractions, load: 2, belief: What is enough near one prime number is enough near every other.}
@@ -55,10 +55,10 @@ piles:
       But $1$ and $\frac12$ are $3 \cdot \frac13$ and $\frac32 \cdot \frac13$. From them one does not get $\frac13$ without
       dividing by $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BringASolution.lean
-      declaration: Arche.Drills.Items.BringASolution.one_for_all_near_three
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearCheckingBringASolution2/Fractions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Fractions.one_for_all_near_three
+      scope: "Characterizes membership by the reduced denominator, checks all five candidates and proves exactly 1/3, 1/6 and 5/3 suffice. Neither 1 nor 1/2 can produce 1/3 without a denominator divisible by 3."
 - name: checks
   title: What may be checked near the points?
   show: 3
@@ -89,10 +89,10 @@ piles:
       For the last take the sum of the groups $\mathbb{Z}/p$ over all prime numbers $p$. Near $p$ only $\mathbb{Z}/p$ is
       left, and altogether there are infinitely many elements.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BringASolution.lean
-      declaration: Arche.Drills.Items.BringASolution.which_may_be_checked
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearCheckingBringASolution2/Checks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Checks.whichMayBeChecked
+      scope: "Over every commutative ring, injectivity, image containment and the zero map descend from all maximal localizations. The squarefree denominator module is locally cyclic and not cyclic. The infinite direct sum of Z/p has finite localizations isomorphic to Z/p at p."
   - id: dev.ring.near.checking.bring-a-solution/where-not-surjective
     marks: {purpose: local-or-not, capability: apply, about: [ring.comm.local-zero], needs: [], world: integers, load: 1,
       belief: 'If p divides one of the coefficients, the map is not surjective near p.'}
@@ -113,10 +113,10 @@ piles:
       exactly if one of $84$ and $90$ has an inverse there, that is, if $p$ does not divide both. Only $2$ and $3$ divide
       both. Near $5$ and near $7$ one of the two numbers alone is enough.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BringASolution.lean
-      declaration: Arche.Drills.Items.BringASolution.where_not_surjective
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearCheckingBringASolution2/Finite.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Finite.where_not_surjective
+      scope: "The integer image is exactly the multiples of 6. Over the local ring at every prime p the same formula is surjective iff 84 or 90 is a unit. It fails exactly at 2 and 3."
   - id: dev.ring.near.checking.bring-a-solution/a-map-from-nowhere
     marks: {purpose: local-or-not, capability: explain, about: [ring.near.exact, ring.near.eg-squarefree], needs: [], world: any
         commutative ring, load: 1, belief: Modules that are isomorphic near every point are isomorphic.}
@@ -135,10 +135,10 @@ piles:
       $p$, multiplication by $\frac1p$, and no single map gives all of them. If a map $g$ is given that becomes an isomorphism
       near every maximal ideal, then the last two lines are right.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BringASolution.lean
-      declaration: Arche.Drills.Items.BringASolution.a_map_from_nowhere
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearCheckingBringASolution2/Fractions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Fractions.a_map_from_nowhere
+      scope: "Multiplication by 1/p identifies the localized integers with the squarefree denominator module at p. No single global map is locally bijective everywhere and the modules are not isomorphic. For any commutative ring a given locally bijective map induces an isomorphism."
 - name: whole
   title: Near every point, and altogether
   show: 1
@@ -165,11 +165,11 @@ piles:
     - 3
     explanation: If a sequence $e$ is $1$ exactly at the places where something is allowed, then the multiples of $e$ are
       all sequences that are $0$ at the other places. So the first ideal is generated by the sequence with $1$ at the first
-      ten places and $0$ elsewhere, and the third by the one with $1$ at the even places. The last is generated by the constant
+      ten places and $0$ elsewhere, and the third by the one with $1$ at the even places. The fourth, the whole ring, is generated by the constant
       sequence $1$. In the second and in the fifth case finitely many elements are $0$ at all the places concerned from
       some place on, and so are all sums of their multiples.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/BringASolution.lean
-      declaration: Arche.Drills.Items.BringASolution.ideals_of_sequences
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingNearCheckingBringASolution2/Sequences.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Sequences.ideals_of_sequences
+      scope: "Proves all five answers including the indicator generators and both failures of finite generation. Coordinate n represents place n+1."

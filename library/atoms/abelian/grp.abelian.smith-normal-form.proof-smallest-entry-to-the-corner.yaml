@@ -27,28 +27,32 @@ body: |-
 
   Every entry of $D'$ is an integer combination of entries of $B'$, since operations only exchange rows or columns, change their sign, or add integer multiples of one to another. So $\mu$ divides every entry of $D'$, in particular $d_2$ if $r \ge 2$. With $d_1 = \mu$, the matrix $D$ is in Smith normal form. $\blacksquare$
 
-  *Read as an algorithm.* The least value $\mu$ is found by running Steps 1 to 3 on any matrix with its smallest non-zero entry in the corner: whenever a non-zero remainder appears, in Step 1 directly or after the row addition of Step 3, it becomes the new corner, and the least absolute value of a non-zero entry strictly decreases. Since that value is a positive integer, this happens only finitely often. When it stops, the matrix has the block form of Step 2 with a corner $c > 0$ that divides every entry. Then $c = \mu$. Indeed, if an integer divides every entry of a matrix, it divides every entry after any elementary operation, since each new entry is an integer combination of old ones; operations can be undone, so $c$ divides every entry of every matrix equivalent to $A$. So every non-zero entry of such a matrix has absolute value at least $c$, which gives $\mu \ge c$; and $c$ is itself an entry of a matrix equivalent to $A$, which gives $\mu \le c$. This is the same proof packaged as an induction on the least absolute value of a non-zero entry.
+  *Read as an algorithm.* The least value $\mu$ is found by running Steps 1 to 3 on any matrix with its smallest non-zero entry in the corner: whenever a non-zero remainder appears, in Step 1 directly or after the row addition of Step 3, it becomes the new corner, and it is a smaller positive integer than the old corner. Since the corner is always a positive integer, this happens only finitely often. When it stops, the matrix has the block form of Step 2 with a corner $c > 0$ that divides every entry. Then $c = \mu$. Indeed, if an integer divides every entry of a matrix, it divides every entry after any elementary operation, since each new entry is an integer combination of old ones; operations can be undone, so $c$ divides every entry of every matrix equivalent to $A$. So every non-zero entry of such a matrix has absolute value at least $c$, which gives $\mu \ge c$; and $c$ is itself an entry of a matrix equivalent to $A$, which gives $\mu \le c$. This is the same proof packaged as an induction on the value of the corner entry.
 source:
   path: lessons/groups/abelian/10-smith-normal-form.md
   first: 246
   last: 275
 cited_uses:
 - atom: grp.abelian.relation-matrix
-  citation: '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$,
-    and the fact of linear algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
+  citation: '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$, and the fact
+    of linear algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
 proves: grp.abelian.smith-normal-form
 scope_review: reconciled
 references:
 - grp.abelian.relation-matrix
 annotations:
   uses_note:
-  - '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$, and the
-    fact of linear algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
+  - '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$, and the fact of linear
+    algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
   packaging:
-  - Induction on the number of rows, with an extremal choice (the least non-zero entry over all equivalent
-    matrices) at each step.
+  - Induction on the number of rows, with an extremal choice (the least non-zero entry over all equivalent matrices)
+    at each step.
 requires:
 - atom: grp.abelian.relation-matrix
   capability: apply
-  reason: Elementary integer matrix operations are invertible and a Smith form has a positive diagonal
-    divisor chain.
+  reason: Elementary integer matrix operations are invertible and a Smith form has a positive diagonal divisor chain.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm1/Corner.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm1.Corner.smallestEntryToTheCorner
+  scope: Least reachable nonzero magnitude, Euclidean clearing and block induction give elementary products, a positive
+    divisibility chain and the rational rank for arbitrary rectangular integer matrices.

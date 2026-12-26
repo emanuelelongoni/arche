@@ -1,0 +1,43 @@
+id: x.geo.walls.seven-edges.solution
+kind: solution
+cluster: geo-walls
+status: draft
+title: Six, and everything from eight on
+gist: Take equal numbers of corners and facets, or numbers that differ by one.
+body: |-
+  *The answer*
+
+  Exactly for $n=6$ and for all $n\ge8$.
+
+  *The argument*
+
+  *Step 1.* The numbers $n\le5$ and $n=7$ do not occur. If $V\le2F-4$ and $F\le2V-4$, then $V\le2(2V-4)-4=4V-12$, so $V\ge4$, and in the same way $F\ge4$. So $n=V+F-2\ge6$. For $n=7$ we have $V+F=9$, so one of the numbers is $4$ and the other one $5$. But $5\le2\cdot4-4$ is false.
+
+  *Step 2.* All others occur. If $n=2k$ with $k\ge3$, take $V=F=k+1$. Then $k+1\le2(k+1)-4$. If $n=2k+1$ with $k\ge4$, take $V=k+1$ and $F=k+2$. Then $V\le2F-4$, and $k+2\le2(k+1)-4$ since $k\ge4$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.walls.seven-edges
+requires:
+- atom: geo.walls.three-counts
+  capability: apply
+  reason: It reduces the question to two inequalities.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $n\le5$ and $n=7$ do not occur.
+  title: Small numbers
+- id: s2
+  output: All others occur.
+  title: All others
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/SevenEdges.lean
+  declaration: Arche.Lessons.Next.N10Walls.SevenEdges.seven_edges
+  scope: For every integer n there is a polytope of dimension 3 in R^3 with exactly n edges if and only if n = 6
+    or n is at least 8, by the two steps of the prose. The theorem of Steinitz comes from the certificate of geo.walls.three-counts,
+    so nothing is assumed.

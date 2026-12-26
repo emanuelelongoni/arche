@@ -46,8 +46,8 @@ references:
 - grp.permutations.cycle-decomposition
 annotations:
   uses_note:
-  - '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
-    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+  - '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]), [[grp.permutations.conjugation-relabels]],
+    [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct for (i) and (ii); induction on $k$ for (iii). Each part reaches the set before it.
 techniques:
@@ -66,3 +66,8 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Enlarge the available words by each demonstrated conjugation.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Cycles.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Cycles.certificate
+  scope: All three sets via the certified cycle factorization into swaps, conjugation by swaps through the first
+    letter, then induction along adjacent letters.

@@ -57,12 +57,15 @@ requires:
   reason: Use that two words name the same element precisely when the defined moves connect them.
 - atom: grp.free.word
   capability: apply
-  reason: Evaluate concatenations and formal inverses in the target to show each allowed move preserves
-    value.
+  reason: Evaluate concatenations and formal inverses in the target to show each allowed move preserves value.
 - atom: grp.free.presentation-is-largest-model
   capability: apply
   reason: Use the relators vanishing in the presented group and generation by the images of the symbols.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Identify the image of the resulting homomorphism as the values of all words in the supplied
-    images.
+  reason: Identify the image of the resulting homomorphism as the values of all words in the supplied images.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeVonDyck1/Words.lean
+  declaration: Arche.Lessons.Astra.FreeVonDyck1.Words.certificate
+  scope: Word representatives with invariance under all insertions and deletions. Full equivalence, uniqueness,
+    evaluation and image with surjectivity criterion.

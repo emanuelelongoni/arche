@@ -7,7 +7,7 @@ abbrev V := K × K
 
 def flat : AffineSubspace K V where
   carrier := {p | p.1 + p.2 = 1}
-  smul_vsub_vadd_mem := by
+  smul_vsub_vadd_mem' := by
     intro c p q r hp hq hr
     change p.1 + p.2 = 1 at hp
     change q.1 + q.2 = 1 at hq
@@ -18,7 +18,7 @@ def flat : AffineSubspace K V where
 def g : V ≃ₗ[K] V := LinearEquiv.prodComm K K K
 
 theorem no_average_here :
-    (∀ {ι W X : Type*} [AddCommGroup W] [Module K W] [AffineSpace W X]
+    (∀ {ι W X : Type*} [AddCommGroup W] [Module K W] [AddTorsor W X]
       (s : Finset ι) (p : ι → X) (w : ι → K), s.sum w = 1 → ∀ f : X →ᵃ[K] X,
       f (s.affineCombination K p w) = s.affineCombination K (f ∘ p) w) ∧
     (1+1 : K) = 0 ∧ (1,0) ∈ flat ∧ Function.Involutive g ∧

@@ -125,13 +125,31 @@ theorem rational :
     exact he
   have fx : ∀ g, ∀ w ∈ axis, shear g w = w := by
     intro g w hw
-    simp [sh, (eq _).mp hw]
+    rw [sh, show (g.toAdd : ℚ) * w.2 = 0 by rw [(eq _).mp hw, mul_zero], add_zero]
   have diff (v : ℚ × ℚ) : shear (Multiplicative.ofAdd 1) v - v ∈ axis := by
     simp [eq, sh]
   obtain ⟨stab, ns, lines⟩ := obstruction shear axis fx _ diff
     (fun v h => by simpa [eq, sh] using congrArg Prod.fst h)
     ⟨(0,1), fun h => one_ne_zero ((eq _).mp h)⟩
   exact ⟨inferInstance, fun _ _ => rfl, inj, stab, ns, lines⟩
+
+/-- All four alternatives of complement-for-certain, with the two
+counterexamples and a classification of their stable lines. -/
+theorem complement_for_certain (G : Type*) [Group G] :
+    (((Nat.card G = 2) → ∀ (V : Type*) [AddCommGroup V] [Module ℚ V]
+      (ρ : Representation ℚ G V) (W : Submodule ℚ V), Stable ρ W → Splits ρ W) ∧
+    ((Nat.card G = 3) → ∀ (V : Type*) [AddCommGroup V] [Module (ZMod 2) V]
+      (ρ : Representation (ZMod 2) G V) (W : Submodule (ZMod 2) V), Stable ρ W → Splits ρ W)) ∧
+    (Nat.card C = 2 ∧
+    (∀ v, exchange (Multiplicative.ofAdd 1) v = (v.2, v.1)) ∧
+    Stable exchange diagonal ∧ ¬ Splits exchange diagonal ∧
+    (∀ v, Stable exchange (Submodule.span B {v}) ↔ v.1 = v.2) ∧
+    (∀ v : B × B, v ≠ 0 → v = (1,1) ∨ v = (1,0) ∨ v = (0,1))) ∧
+    (Infinite (Multiplicative ℤ) ∧
+    (∀ n : ℤ, ∀ v, shear (Multiplicative.ofAdd n) v = (v.1 + (n : ℚ) * v.2, v.2)) ∧
+    Function.Injective shear ∧ Stable shear axis ∧ ¬ Splits shear axis ∧
+    (∀ v, Stable shear (Submodule.span ℚ {v}) ↔ v.2 = 0)) :=
+  ⟨positive G, modTwo, rational⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Complement

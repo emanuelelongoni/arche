@@ -40,6 +40,6 @@ theorem mirror_projection :
   refine ⟨rfl,rfl,?_,?_,fun h => by linarith⟩
   · ext <;> simp [mirror,proj] <;> ring
   · rw [Prod.ext_iff]
-    simp [mirror,proj] <;> constructor <;> intro h <;> linarith
+    simp [mirror,proj]; constructor <;> intro h <;> linarith
 
 end Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane

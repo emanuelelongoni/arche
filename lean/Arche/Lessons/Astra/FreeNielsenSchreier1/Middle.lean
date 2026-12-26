@@ -213,4 +213,61 @@ theorem injective : Function.Injective (value (r := r)) := by
   have two := middle h [p,flip h q] (List.isChain_pair.mpr hne)
   simp [flip_value,he] at two
 
+def positive (p : Pairs r) : AllPairs r := ⟨(p.val.1,p.val.2,true),p.property⟩
+
+def encode (h : IsSchreier H r) (p : Pairs r × Bool) :=
+  if p.2 then positive p.1 else flip h (positive p.1)
+
+omit [DecidableEq X] in
+private theorem encode_inv (p : Pairs r × Bool) : encode h (bar p) = flip h (encode h p) := by
+  rcases p with ⟨p,_|_⟩ <;> simp [encode,bar,flip_flip]
+
+omit [DecidableEq X] in
+private theorem encode_inj : Function.Injective (encode h) := by
+  have pos : Function.Injective (positive (r := r)) := by
+    intro p q e
+    exact Subtype.ext (Prod.ext (congrArg (fun z => z.val.1) e) (congrArg (fun z => z.val.2.1) e))
+  have side (p : Pairs r × Bool) : (encode h p).val.2.2 = p.2 := by
+    rcases p with ⟨p,_|_⟩ <;> rfl
+  rintro ⟨p,b⟩ ⟨q,c⟩ e
+  have eq : b = c := (side _).symm.trans ((congrArg (fun z => z.val.2.2) e).trans (side _))
+  subst c
+  refine Prod.ext ?_ rfl
+  apply pos
+  cases b
+  · have ee := congrArg (flip h) e
+    simpa [encode,flip_flip] using ee
+  · exact e
+
+theorem basis :
+    ∃ b : FreeGroupBasis (Pairs r) H, ∀ p, (b p : FreeGroup X) = gen r p.val.1 p.val.2 := by
+  apply criterion h
+  intro l rl ne
+  have chain : (l.map (encode h)).IsChain (fun p q => q ≠ flip h p) := by
+    rw [List.isChain_map]
+    exact List.IsChain.imp (fun a b hab => by
+      rw [← encode_inv]
+      exact fun he => (compatible_iff a b).mp hab (encode_inj h he)) rl
+  have sub := middle h _ chain
+  have eval (p : Pairs r × Bool) :
+      value (encode h p) = cond p.2 (gen r p.1.val.1 p.1.val.2) (gen r p.1.val.1 p.1.val.2)⁻¹ := by
+    rcases p with ⟨p,_|_⟩
+    · exact flip_value h (positive p)
+    · rfl
+  intro he
+  rw [lift_mk] at he
+  rw [List.map_map,List.map_map,show value ∘ encode h = _ from funext eval,he,toWord_one] at sub
+  exact ne (by simpa using sub)
+
+theorem certificate :
+    (∀ c y, gamma r c y ∈ H ∧ (gamma r c y = 1 ↔ r c * mk [y] ∈ Set.range r)) ∧
+    (∀ p : AllPairs r, IsReduced ((r p.val.1).toWord ++ p.val.2 :: invRev (r (dest p)).toWord) ∧
+      (flip h p).val = (dest p,bar p.val.2) ∧ value (flip h p) = (value p)⁻¹ ∧ flip h (flip h p) = p) ∧
+    (∀ l : List (AllPairs r), l.IsChain (fun p q => q ≠ flip h p) →
+      l.map (fun p => p.val.2) <+ ((l.map value).prod).toWord) ∧
+    Function.Injective (value (r := r)) ∧
+    ∃ b : FreeGroupBasis (Pairs r) H, ∀ p, (b p : FreeGroup X) = gen r p.val.1 p.val.2 :=
+  ⟨fun c y => ⟨gamma_mem h c y,gamma_one h c y⟩,
+    fun p => ⟨reduced h p,rfl,flip_value h p,flip_flip h p⟩,middle h,injective h,basis h⟩
+
 end Arche.Lessons.Astra.FreeNielsenSchreier1.Middle

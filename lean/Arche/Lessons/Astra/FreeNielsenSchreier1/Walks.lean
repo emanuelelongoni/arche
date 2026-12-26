@@ -64,7 +64,7 @@ theorem unique (ht : Γ.IsTree) (p q : Γ.Walk u v) (hp : Reduced p) (hq : Reduc
       have hr : Reduced ((cons e p).reverse.append (cons e' q)) := by
         rw [Reduced, edges_append, List.isChain_append]
         refine ⟨((path ht).mpr ((path ht).mp hp).reverse), hq, ?_⟩
-        simp [edges_reverse, h]
+        simp [edges_reverse, h, e.ne.symm]
       have hh := (closed ht _ hr).length_eq_zero
       simp at hh
 
@@ -81,7 +81,8 @@ private theorem inside {D : Set V} (hd : (Γ.induce D).Connected) (hu : u ∈ D)
   let i : Γ.induce D ↪g Γ := SimpleGraph.Embedding.induce D
   refine ⟨p.map i.toHom, (p.isPath_of_length_eq_dist hp).map i.injective, ?_⟩
   intro x hx
-  rw [support_map] at hx
+  change x ∈ (p.map i.toHom).support at hx
+  rw [Walk.support_map] at hx
   obtain ⟨y,_,rfl⟩ := List.mem_map.mp hx
   exact y.property
 
@@ -108,5 +109,17 @@ theorem unique_edge (ht : Γ.IsTree) {D E : Set V} (hd : (Γ.induce D).Connected
   have heq := congrArg Walk.length eq
   simp only [length_append, length_cons, length_nil] at heq
   exact ⟨eq_of_length_eq_zero (p := l) (by omega), (eq_of_length_eq_zero (p := r) (by omega)).symm⟩
+
+theorem certificate (ht : Γ.IsTree) :
+    (∀ {x y : V} (p : Γ.Walk x y), Reduced p → 0 < p.length → y ≠ x) ∧
+    (∀ x y : V, ∃ p : Γ.Walk x y, Reduced p ∧ (∀ q : Γ.Walk x y, Reduced q → q = p) ∧
+      p.length = Γ.dist x y ∧ ∀ q : Γ.Walk x y, p.length ≤ q.length) ∧
+    (∀ {D : Set V}, (Γ.induce D).Connected → ∀ {x y : V}, x ∈ D → y ∈ D →
+      ∀ p : Γ.Walk x y, Reduced p → ∀ a ∈ p.support, a ∈ D) ∧
+    (∀ {D E : Set V}, (Γ.induce D).Connected → (Γ.induce E).Connected → Disjoint D E →
+      ∀ {p q p' q' : V}, p ∈ D → q ∈ E → p' ∈ D → q' ∈ E →
+        Γ.Adj p q → Γ.Adj p' q' → p = p' ∧ q = q') :=
+  ⟨fun p => no_return ht p, geodesic ht, fun hd _ _ hu => convex ht hd hu,
+    fun hd he dis _ _ _ _ hp => unique_edge ht hd he dis hp⟩
 
 end Arche.Lessons.Astra.FreeNielsenSchreier1.Walks

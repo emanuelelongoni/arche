@@ -25,7 +25,7 @@ lemma unions {C : Set (Set V)} (all : ∀ D ∈ C, Good Γ G v₀ D)
     (chain : IsChain (· ⊆ ·) C) (ne : C.Nonempty) : Good Γ G v₀ (⋃₀ C) := by
   obtain ⟨A,hA⟩ := ne
   have base := Set.subset_sUnion_of_mem hA (all A hA).1
-  refine ⟨base, connected_iff_exists_forall_reachable.mpr ⟨⟨v₀,base⟩, ?_⟩, ?_⟩
+  refine ⟨base, (connected_iff_exists_forall_reachable _).mpr ⟨⟨v₀,base⟩, ?_⟩, ?_⟩
   · rintro ⟨x,hx⟩
     obtain ⟨B,hB,hx⟩ := Set.mem_sUnion.mp hx
     exact ((all B hB).2.1 ⟨v₀,(all B hB).1⟩ ⟨x,hx⟩).map
@@ -39,10 +39,10 @@ lemma unions {C : Set (Set V)} (all : ∀ D ∈ C, Good Γ G v₀ D)
 lemma extend (h : Good Γ G v₀ D) (hz : Eligible Γ G D z) : Good Γ G v₀ (insert z D) := by
   obtain ⟨⟨d,hd,adj⟩,out⟩ := hz
   have sub := Set.subset_insert z D
-  refine ⟨sub h.1, connected_iff_exists_forall_reachable.mpr ⟨⟨d,sub hd⟩, ?_⟩, ?_⟩
+  refine ⟨sub h.1, (connected_iff_exists_forall_reachable _).mpr ⟨⟨d,sub hd⟩, ?_⟩, ?_⟩
   · rintro ⟨x,hx⟩
     rcases Set.mem_insert_iff.mp hx with rfl | hx
-    · exact Adj.reachable adj
+    · apply Adj.reachable; exact adj
     · exact (h.2.1 ⟨d,hd⟩ ⟨x,hx⟩).map (Γ.induceHomOfLE sub).toHom
   · intro x hx g hg
     rcases Set.mem_insert_iff.mp hx with rfl | hx <;>
@@ -89,4 +89,37 @@ theorem orbit_subtree (ht : Γ.IsTree) (G : Type*) [Group G] [MulAction G V]
   intro z hz
   have e := hm.eq_of_ge (extend h hz) (Set.subset_insert z D)
   exact hz.2 ⟨z,e.symm ▸ Set.mem_insert z D,1,one_smul _ _⟩
+
+
+open Classical in
+noncomputable def step (Γ : SimpleGraph V) (G : Type*) [Group G] [MulAction G V]
+    (list : ℕ → V) (D : Set V) : Set V :=
+  if h : ∃ i, Eligible Γ G D (list i) then insert (list (Nat.find h)) D else D
+
+noncomputable def stages (Γ : SimpleGraph V) (G : Type*) [Group G] [MulAction G V]
+    (list : ℕ → V) (v₀ : V) (n : ℕ) := (step Γ G list)^[n] {v₀}
+
+theorem countable (ht : Γ.IsTree) (G : Type*) [Group G] [MulAction G V]
+    (act : ∀ (g : G) {u v : V}, Γ.Adj u v → Γ.Adj (g • u) (g • v)) (v₀ : V)
+    (list : ℕ → V) (onto : Function.Surjective list) :
+    let U := ⋃₀ Set.range (stages Γ G list v₀)
+    v₀ ∈ U ∧ (Γ.induce U).Connected ∧ ∀ v : V, ∃! d : V, d ∈ U ∧ v ∈ MulAction.orbit G d := by
+  classical
+  let A := stages Γ G list v₀
+  let U := ⋃₀ Set.range A
+  have next (n : ℕ) : A (n+1) = step Γ G list (A n) := Function.iterate_succ_apply' _ _ _
+  have mono : Monotone A := by
+    refine monotone_nat_of_le_succ fun n => ?_
+    rw [next, step]
+    split
+    · exact Set.subset_insert _ _
+    · exact le_rfl
+  have good (n : ℕ) : Good Γ G v₀ (A n) := by
+    induction n with
+    | zero => exact initial
+    | succ n ih =>
+      rw [next, step]
+      split
+      · exact extend ih (Nat.find_spec _)
+      · exact ih
 

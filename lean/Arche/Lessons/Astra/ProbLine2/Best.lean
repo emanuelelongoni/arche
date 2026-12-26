@@ -19,9 +19,10 @@ lemma poly (a b A B C D F : ℝ) :
     (∫ t in a..b, A*t^4 + B*t^3 + C*t^2 + D*t + F) =
       A*(b^5-a^5)/5 + B*(b^4-a^4)/4 + C*(b^3-a^3)/3 + D*(b^2-a^2)/2 + F*(b-a) := by
   simp (disch := exact Continuous.intervalIntegrable (by fun_prop) _ _)
-    only [intervalIntegral.integral_add,intervalIntegral.integral_const_mul,intervalIntegral.integral_const,integral_pow,integral_id,smul_eq_mul]
+    only [intervalIntegral.integral_add,intervalIntegral.integral_const_mul,intervalIntegral.integral_const,integral_pow,smul_eq_mul]
+  rw [intervalIntegral.integral_const_mul D (fun x => x), integral_id]
   norm_num
-  <;> ring
+  ring
 
 lemma pieces (g : ℝ → ℝ) (hg : Continuous g) {x y : ℝ}
     (hx : -1 ≤ x) (h : x ≤ y) (hy : y ≤ 1) :
@@ -89,7 +90,8 @@ lemma sorted (g : ℝ → ℝ) (F : ℝ → ℝ → ℝ) (hc : Continuous (Funct
     rw [uIcc_of_le (by norm_num : (-1:ℝ) ≤ 1)] at hy
     have e : mid x y = mid (min x y) (max x y) := by
       ext z
-      simp [mid,min_eq_left (min_le_max : min x y ≤ max x y),max_eq_right min_le_max]
+      simp [mid]
+    dsimp only
     rw [e]
     exact hf (le_min hx.1 hy.1) min_le_max (max_le hx.2 hy.2)
   rw [← integral_add_adjacent_intervals (hi (-1) x) (hi x 1)]
@@ -134,6 +136,84 @@ lemma outer (m : ℝ) {x : ℝ} (hx : x ∈ Icc (-1:ℝ) 1) :
     ring
   rw [p,q,r,s]
   constructor <;> ring
+
+
+lemma quad (f : ℝ → ℝ) (A B C : ℝ) (hf : ∀ t, f t = A*t^2 + B*t + C) :
+    (∫ t in (-1:ℝ)..1, f t) = 2*A/3 + 2*C := by
+  convert poly (-1) 1 0 0 A B C using 1
+  · apply integral_congr; intro t _; simp [hf]
+  ring
+
+lemma average (m : ℝ) :
+    E (fun x y z => avg (m+x) (m+y) (m+z)) = m ∧
+    E (fun x y z => (avg (m+x) (m+y) (m+z)-m)^2) = 1/9 := by
+  have a (x y : ℝ) := quad (fun z => avg (m+x) (m+y) (m+z)) 0 (1/3) (m+(x+y)/3)
+    (fun z => by unfold avg; ring)
+  have b (x : ℝ) := quad (fun y => 2*0/3+2*(m+(x+y)/3)) 0 (2/3) (2*m+2*x/3)
+    (fun y => by ring)
+  have c := quad (fun x => 2*0/3+2*(2*m+2*x/3)) 0 (4/3) (4*m) (fun x => by ring)
+  have e (x y : ℝ) := quad (fun z => (avg (m+x) (m+y) (m+z)-m)^2)
+    (1/9) (2*(x+y)/9) ((x+y)^2/9) (fun z => by unfold avg; ring)
+  have f (x : ℝ) := quad (fun y => 2*(1/9)/3+2*((x+y)^2/9)) (2/9) (4*x/9)
+    (2/27+2*x^2/9) (fun y => by ring)
+  have g := quad (fun x => 2*(2/9)/3+2*(2/27+2*x^2/9)) (4/9) 0 (8/27)
+    (fun x => by ring)
+  unfold E
+  simp_rw [a,b,c,e,f,g]
+  constructor <;> ring
+
+lemma shift (m x y z : ℝ) : mid (m+x) (m+y) (m+z) = m + mid x y z := by
+  unfold mid
+  rw [min_add_add_left,min_add_add_left,max_add_add_left,max_add_add_left]
+  ring
+
+lemma midrange (m : ℝ) :
+    E (fun x y z => mid (m+x) (m+y) (m+z)) = m ∧
+    E (fun x y z => (mid (m+x) (m+y) (m+z)-m)^2) = 1/10 := by
+  unfold E
+  simp_rw [shift,add_sub_cancel_left]
+  constructor
+  · rw [div_eq_iff (by norm_num : (8:ℝ) ≠ 0)]
+    trans ∫ x in (-1:ℝ)..1, (4*m+x^3/3+x)
+    · apply integral_congr
+      intro x hx
+      rw [uIcc_of_le (by norm_num : (-1:ℝ) ≤ 1)] at hx
+      exact (outer m hx).1
+    convert poly (-1) 1 0 (1/3) 0 1 (4*m) using 1
+    · apply integral_congr; intro x _; dsimp; ring
+    ring
+  · rw [div_eq_iff (by norm_num : (8:ℝ) ≠ 0)]
+    trans ∫ x in (-1:ℝ)..1, (x^4/3+1/3)
+    · apply integral_congr
+      intro x hx
+      rw [uIcc_of_le (by norm_num : (-1:ℝ) ≤ 1)] at hx
+      exact (outer m hx).2
+    convert poly (-1) 1 (1/3) 0 0 0 (1/3) using 1
+    · apply integral_congr; intro x _; dsimp; ring
+    ring
+
+theorem certificate :
+    (∫ _ in (-1:ℝ)..1, (1:ℝ)/2) = 1 ∧
+    (∫ x in (-1:ℝ)..1, x/2) = 0 ∧
+    (∫ x in (-1:ℝ)..1, x^2/2) = 1/3 ∧
+    (∀ x y z b, loss x y z b = loss x y z (avg x y z) + 3*(b-avg x y z)^2) ∧
+    (∀ m : ℝ, (E (fun x y z => avg (m+x) (m+y) (m+z)) = m ∧
+      E (fun x y z => (avg (m+x) (m+y) (m+z)-m)^2) = 1/9) ∧
+      (E (fun x y z => mid (m+x) (m+y) (m+z)) = m ∧
+      E (fun x y z => (mid (m+x) (m+y) (m+z)-m)^2) = 1/10)) ∧
+    (1:ℝ)/10 < 1/9 ∧
+    ¬∃ a b c : ℝ, ∀ x y z, mid x y z = a*x + b*y + c*z := by
+  refine ⟨?_,?_,?_,?_, fun m => ⟨average m,midrange m⟩,by norm_num,?_⟩
+  · norm_num [intervalIntegral.integral_const]
+  · rw [intervalIntegral.integral_div,integral_id]; norm_num
+  · rw [intervalIntegral.integral_div,integral_pow]; norm_num
+  · intros; unfold loss avg; ring
+  · rintro ⟨a,b,c,h⟩
+    have e := h 1 0 0
+    have f := h 0 1 0
+    have g := h 1 1 0
+    norm_num [mid] at e f g
+    linarith
 
 end
 

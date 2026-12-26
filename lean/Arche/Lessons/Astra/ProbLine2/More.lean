@@ -79,7 +79,7 @@ def law (n : ℕ) : Measure (Ω n) :=
 lemma probability (hn : 0 < n) : IsProbabilityMeasure (law n) := by
   constructor
   simp [law, Measure.count_univ, ENat.card_eq_coe_fintype_card, Ω, I]
-  
+
   apply ENNReal.inv_mul_cancel <;> simp [hn.ne']
   finiteness
 
@@ -142,7 +142,7 @@ lemma expected (hn : 0 < n) (d σ k : ℝ) :
       loss d σ k (j,true) + loss d σ k (j,false) =
         (2*σ^2 + 4*n*((k-1)*d)^2) + (3*k^2*σ^2)*x j^2 := by
     rw [loss_at, loss_at]
-    simp only [Bool.false_eq_true, if_true, if_false]
+    simp only [Bool.false_eq_true, ite_true, ite_false]
     field_simp
     ring_nf
     simp only [rsq]
@@ -154,3 +154,62 @@ lemma expected (hn : 0 < n) (d σ k : ℝ) :
   simp only [I, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_ofNat]
   field_simp
   ring
+
+lemma comparison (hn : 0 < n) (d σ : ℝ) :
+    risk n d σ 1 = 2*σ^2 ∧ risk n d σ 0 = σ^2 + 2*n*d^2 ∧
+    (risk n d σ 1 < risk n d σ 0 ↔ σ^2 < 2*n*d^2) := by
+  rw [expected hn, expected hn]
+  refine ⟨by ring, by ring, ?_⟩
+  constructor <;> intro h <;> linarith
+
+lemma truth (d : ℝ) (hd : d ≠ 0) :
+    model 1 0 < model 1 1 ∧ line 0 d ∈ model 1 1 ∧ line 0 d ∉ model 1 0 ∧
+      P 0 (line 0 d : I 1 → ℝ) = 0 := by
+  have yes : line 0 d ∈ model 1 1 := ⟨0,d,one_mul _,rfl⟩
+  have no : line 0 d ∉ model 1 0 := by
+    rintro ⟨a,b,hb,h⟩
+    have l := congrFun h (0,0)
+    have r := congrFun h (2,0)
+    norm_num [line,x] at l r hb
+    exact hd (by linarith)
+  refine ⟨⟨?_,fun h => no (h yes)⟩,yes,no,?_⟩
+  · rintro y ⟨a,b,_,h⟩
+    exact ⟨a,b,one_mul _,h⟩
+  · ext i
+    rw [P, (sums _ _).1]
+    simp [line]
+
+/-- At each repetition count use the uniform signed-coordinate experiment.
+The two models are the horizontal lines and all lines at -1, 0, 1. -/
+theorem certificate (σ : ℝ) (hσ : 0 < σ) :
+    let d := σ / 2
+    IsProbabilityMeasure (law 1) ∧ EqualErrors 1 σ ∧
+    model 1 0 < model 1 1 ∧ line 0 d ∈ model 1 1 ∧ line 0 d ∉ model 1 0 ∧
+    P 0 (line 0 d : I 1 → ℝ) = 0 ∧ Projects 1 0 ∧ Projects 1 1 ∧
+    risk 1 d σ 1 = 2 * σ^2 ∧ risk 1 d σ 0 = 3/2 * σ^2 ∧
+    risk 1 d σ 0 < risk 1 d σ 1 ∧
+    (∀ n : ℕ, 0 < n → IsProbabilityMeasure (law n) ∧ EqualErrors n σ ∧
+      Projects n 0 ∧ Projects n 1 ∧
+      ∀ b : ℝ, risk n b σ 1 < risk n b σ 0 ↔ σ^2 < 2*n*b^2) ∧
+    (∀ b : ℝ, b ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, risk n b σ 1 < risk n b σ 0) := by
+  intro d
+  obtain ⟨sub,yes,no,hp⟩ := truth d (by unfold d; positivity)
+  obtain ⟨h1,h0,_⟩ := comparison (n := 1) (by decide) d σ
+  have h : risk 1 d σ 0 = 3/2 * σ^2 := by rw [h0]; unfold d; push_cast; ring
+  refine ⟨probability (by decide), errors (by decide) σ, sub, yes, no, hp,
+    projects (by decide) (.inl rfl), projects (by decide) (.inr rfl), h1, h,
+    by rw [h,h1]; linarith [sq_pos_of_pos hσ], ?_, ?_⟩
+  · intro n hn
+    exact ⟨probability hn, errors hn σ, projects hn (.inl rfl), projects hn (.inr rfl),
+      fun b => (comparison hn b σ).2.2⟩
+  · intro b hb
+    obtain ⟨m,hm⟩ := exists_nat_gt (σ^2 / (2*b^2))
+    refine ⟨m+1, Nat.succ_pos _, ?_⟩
+    intro n hn
+    rw [(comparison (Nat.zero_lt_of_lt hn) b σ).2.2]
+    have h' := (div_lt_iff₀ (by positivity : 0 < 2*b^2)).mp
+      (hm.trans (show (m : ℝ) < n by exact_mod_cast hn))
+    linarith
+
+end
+end Arche.Lessons.Astra.ProbLine2.More

@@ -3,15 +3,15 @@ kind: witness
 cluster: nt-equations
 status: draft
 title: Two fourth powers and a square
-gist: The sum of two fourth powers is never a square, but modulo every number there are positive solutions.
+gist: The sum of two nonzero fourth powers is never a square, but modulo every number there are nonzero solutions.
 body: |-
   *The example*
 
-  The equation $x^4+y^4=z^2$ has no solution in positive integers [[nt.squares.fermat-four]].
+  The equation $x^4+y^4=z^2$ has no solution in positive integers [[nt.squares.fermat-four]]. The exponents are even, so it has none in integers different from $0$.
 
   *The check*
 
-  Let $m\ge1$ and take $(x,y,z)=(1,m,1)$. These are positive integers, and $1+m^4\equiv1\pmod m$.
+  Let $m\ge1$ and take $(x,y,z)=(1,m,1)$. None of them is $0$, and $1+m^4\equiv1\pmod m$.
 
   *What is true*
 
@@ -24,7 +24,7 @@ refutes: nt.equations.false-moduli
 requires:
 - atom: nt.squares.fermat-four
   capability: apply
-  reason: The equation has no solution in positive integers.
+  reason: The equation has no solution in integers different from zero.
 relations:
 - relation: uses
   target: comb.ramsey.fermat

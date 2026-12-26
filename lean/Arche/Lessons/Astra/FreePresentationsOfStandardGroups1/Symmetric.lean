@@ -162,7 +162,7 @@ def word : (n : ℕ) → Code n → W n
 
 lemma count (n : ℕ) : Finite (Code n) ∧ Nat.card (Code n) = (n+1).factorial := by
   induction n with
-  | zero => simp [Code]
+  | zero => simp [Code]; infer_instance
   | succ n ih =>
     rw [Code]
     have := ih.1
@@ -197,7 +197,7 @@ lemma cover (n : ℕ) : Function.Surjective (word n) := by
           exact ⟨(hh q).1,(hg r).2⟩ }
     have gen (i : Fin (n+1)) : PresentedGroup.of i ∈ S := by
       intro p
-      have e : s (n+1) i = PresentedGroup.of i := by simp [s]
+      have e : s (n+1) i = PresentedGroup.of i := by rw [s,dite_eq_left i.isLt]
       have inv : (PresentedGroup.of (rels := rels (n+1) false) i)⁻¹ = PresentedGroup.of i :=
         inv_eq_iff_mul_eq_one.mpr (by rw [← sq]; exact (rules _).sq i)
       rw [inv,← e]
@@ -212,11 +212,58 @@ lemma cover (n : ℕ) : Function.Surjective (word n) := by
     rw [fo,one_mul] at e
     exact ⟨p,e.symm⟩
 
-#check Equiv.Perm.disjoint_swap_swap
-#check Equiv.Perm.Disjoint.commute
-#check Equiv.Perm.mul_swap_eq_swap_mul
-#check Equiv.Perm.swap_mul_self
-#check Equiv.Perm.swap_mul_swap_mul_swap
-#check Equiv.Perm.swap_mul_swap_mul_swap'
-#check Equiv.swap_mul_self
+def adjacent (i : Fin n) : Perm (Fin (n+1)) := swap i.castSucc i.succ
+
+lemma model (n : ℕ) : Rules (@adjacent n) := by
+  refine ⟨fun i => by rw [sq]; exact swap_mul_self _ _, ?_, ?_⟩
+  · intro i j h
+    have := Fin.val_castSucc i
+    have := Fin.val_succ i
+    have := Fin.val_castSucc j
+    have := Fin.val_succ j
+    unfold adjacent
+    rw [show i.succ = j.castSucc by omega,swap_mul_swap_mul_swap (by omega) (by omega)]
+    rw [mul_swap_eq_swap_mul (swap i.castSucc j.castSucc),mul_assoc,swap_mul_self,mul_one,swap_apply_right,
+      swap_apply_of_ne_of_ne (by omega) (by omega),swap_comm]
+  · intro i j h
+    have := Fin.val_castSucc i
+    have := Fin.val_succ i
+    have := Fin.val_castSucc j
+    have := Fin.val_succ j
+    exact (Perm.disjoint_swap_swap (by simp; omega)).commute.eq
+
+def toPerm (n : ℕ) : W n →* Perm (Fin (n+1)) :=
+  PresentedGroup.toGroup (f := @adjacent n) (by
+    apply (test _ false).mpr
+    simp only [FreeGroup.lift_apply_of]
+    exact model n)
+
+lemma toPerm_gen (i : Fin n) : toPerm n (PresentedGroup.of i) = adjacent i :=
+  PresentedGroup.toGroup.of _
+
+lemma onto (n : ℕ) : Function.Surjective (toPerm n) := by
+  have sub : Submonoid.closure (Set.range (@adjacent n)) ≤ (toPerm n).range.toSubmonoid := by
+    apply Submonoid.closure_le.mpr
+    rintro _ ⟨i,rfl⟩
+    exact ⟨_,toPerm_gen i⟩
+  unfold adjacent at sub
+  rw [Perm.mclosure_swap_castSucc_succ] at sub
+  exact fun g => sub (Submonoid.mem_top g)
+
+theorem certificate (n : ℕ) :
+    (∃ e : W n ≃* Perm (Fin (n+1)), ∀ i, e (PresentedGroup.of i) = adjacent i) ∧
+    Nat.card (W n) = (n+1).factorial ∧ Function.Bijective (word n) ∧
+    normalClosure (rels n false) = normalClosure (rels n true) ∧
+    (∀ {H : Type*} [Group H] {x y : H}, x^2 = 1 → y^2 = 1 →
+      ((x*y)^3 = 1 ↔ x*y*x = y*x*y) ∧ ((x*y)^2 = 1 ↔ x*y = y*x)) := by
+  have := (count n).1
+  have : Finite (W n) := Finite.of_surjective _ (cover n)
+  have upper := Nat.card_le_card_of_surjective _ (cover n)
+  rw [(count n).2] at upper
+  have bij := (onto n).bijective_of_nat_card_le (by rw [Nat.card_perm,Nat.card_fin]; exact upper)
+  have eq := Nat.card_congr (Equiv.ofBijective _ bij)
+  rw [Nat.card_perm,Nat.card_fin] at eq
+  exact ⟨⟨MulEquiv.ofBijective _ bij,fun i => toPerm_gen i⟩,eq,
+    (cover n).bijective_of_nat_card_le (by rw [(count n).2,eq]),same n,@exchange⟩
+
 end Arche.Lessons.Astra.FreePresentationsOfStandardGroups1.Symmetric

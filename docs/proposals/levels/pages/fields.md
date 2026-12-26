@@ -570,7 +570,7 @@ A finite group of automorphisms of a field fixes a smaller field, and the degree
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Do the subgroups find every field in between?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Do nested commutators always come to an end?](groups.md#solvable)
 5. **What do the roots do when the coefficients go round a loop?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does an invertible derivative give?](analysis.md#implicit) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
+   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
 
 <a id="kummer"></a>
 

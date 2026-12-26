@@ -1,0 +1,68 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: One number for the trouble
+  claim: >-
+    For f : R -> R, x in R and d > 0 let W(x,d) in [0,infinity] be the least upper bound of |f(y) - f(z)| over all y, z with |y-x| < d and |z-x| < d, and let omega(x)
+    be the greatest lower bound of W(x,d) over all d > 0. Then f is continuous at x if and only if omega(x) = 0. (f is not assumed to be bounded.)
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim1.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: One number for the trouble (the ruler)
+  claim: >-
+    Let h(p/q) = 1/q for a fraction in lowest terms with q >= 1, and h(x) = 0 if x is irrational. Then omega(x) = h(x) for every real x.
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim2.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Catching a calm point
+  claim: >-
+    Let S be a countable dense subset of the real line and let f : R -> R be continuous at every point of S. Then f is continuous at some point that is not in S.
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim3.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: A law makes it all or nothing
+  claim: >-
+    Let f : R -> R satisfy f(x+y) = f(x) + f(y) for all x and y, and let omega be its oscillation as above. Then omega(x) = omega(0) for all x, and omega(0) is 0
+    or infinity. If it is 0, then f(x) = x f(1) for all x.
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim4.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The wild shop
+  claim: >-
+    Let f : R -> R satisfy f(x+y) = f(x) + f(y) for all x and y, and let f(a) be different from a f(1) for some a. Then the graph of f is dense in the plane. There
+    is such an f with f(1) = 1 and f(sqrt 2) = 0.
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim5.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Trouble does not stop suddenly
+  claim: >-
+    Let f : R -> R, e > 0, and let x_n converge to x with omega(x_n) >= e for all n. Then omega(x) >= e. For the function h of the ruler the set of points at which
+    it is not continuous is not closed.
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim6.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Interest without jumps
+  claim: >-
+    Let g : R -> R satisfy g(x+y) = g(x) g(y) for all x and y, let g be continuous at one point and not 0 everywhere. Then g(1) > 0 and g(x) = g(1)^x for all x.
+  lean:
+    path: lean/Arche/Developments/MarksEverywhere/Claim7.lean
+    declaration: Arche.Developments.MarksEverywhere.Claim7.certificate
+    scope: To be written.
+    status: open

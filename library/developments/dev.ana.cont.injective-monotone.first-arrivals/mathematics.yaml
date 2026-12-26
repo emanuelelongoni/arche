@@ -1,0 +1,85 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The picture, turned over"
+  claim: >-
+    Let s(t) = t/4.5 for 0 <= t <= 4.5, s(t) = 1 for 4.5 <= t <= 5.5, s(t) = 1 + (t - 5.5)/4.5 for 5.5 <= t <= 10, and let T(x) be the least t in [0,10] with s(t)
+    = x, for 0 <= x <= 2. Then s is continuous, T(x) = 4.5 x for x <= 1 and T(x) = 4.5 x + 1 for x > 1, T(1) - T(0) = 4.5, T(x+1) - T(x) = 5.5 for 0 < x <= 1, s(5)
+    - s(0) = 1, s(T(x)) = x for all x in [0,2], and T(s(t)) = 4.5 for 4.5 <= t <= 5.5.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim1.lean
+    declaration: Arche.Developments.FirstArrivals.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Two barriers
+  claim: >-
+    Let I be an interval of the real line (any order-connected set), and let f : I -> R be strictly increasing, not assumed continuous. Then the inverse function
+    from f(I) to I is continuous on f(I) as a subset of the real line. The same holds for strictly decreasing f.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim2.lean
+    declaration: Arche.Developments.FirstArrivals.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The pause on two pieces
+  claim: >-
+    Let f(x) = x for 0 <= x < 1 and f(x) = x - 1 for 2 <= x <= 3. On the set [0,1) u [2,3] the function f is continuous and strictly increasing, its set of values
+    is [0,2], and its inverse is not continuous at 1.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim3.lean
+    declaration: Arche.Developments.FirstArrivals.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Roots
+  claim: >-
+    For every whole number n >= 1 and every real a >= 0 there is exactly one x >= 0 with x^n = a, and x is a continuous function of a on [0, infinity).
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim4.lean
+    declaration: Arche.Developments.FirstArrivals.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: How many rests?
+  claim: >-
+    Let r_1, r_2, ... be a list of all rational numbers strictly between 0 and 1, each once, and let T(x) = x + sum over all n with r_n < x of 2^(-n), for 0 <= x
+    <= 1. Then T is strictly increasing, T(0) = 0, T(1) = 2, for every n and every y > r_n in [0,1] we have T(y) - T(r_n) > 2^(-n), and T is continuous at each x
+    in [0,1] that is not one of the r_n. For 0 <= t <= 2 let s(t) = sup {x in [0,1] : T(x) <= t}. Then 0 <= s(t') - s(t) <= t' - t for 0 <= t <= t' <= 2, so s is
+    continuous, and s(T(x)) = x. In no interval of times of positive length does s go up without being constant on some subinterval of positive length; the lengths
+    of the level pieces of s at the places r_n add up to 1.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim5.lean
+    declaration: Arche.Developments.FirstArrivals.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: How many rests? (what a function that goes up looks like at a point)
+  claim: >-
+    Let f be a function on the real line with f(x) <= f(y) for all x <= y. At a point x let l be the least upper bound of the values to the left of x and r the greatest
+    lower bound of the values to the right. Then l <= f(x) <= r, and f is continuous at x if and only if l = r.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim6.lean
+    declaration: Arche.Developments.FirstArrivals.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: No value skipped
+  claim: >-
+    Let f be strictly increasing on an interval I, and suppose that for all x < y in I every number strictly between f(x) and f(y) is a value of f at a point between
+    x and y. Then f is continuous on I.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim7.lean
+    declaration: Arche.Developments.FirstArrivals.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Skipping nothing, repeating nothing
+  claim: >-
+    Let a < b and let f : [a,b] -> R take no value twice and take, for all x < y in [a,b], every number between f(x) and f(y) at a point between x and y. Then f is
+    strictly monotone and continuous. The function on [0,1] that is x except that the values at 1/3 and 2/3 are exchanged takes every number of [0,1] exactly once
+    and is not continuous.
+  lean:
+    path: lean/Arche/Developments/FirstArrivals/Claim8.lean
+    declaration: Arche.Developments.FirstArrivals.Claim8.certificate
+    scope: To be written.
+    status: open

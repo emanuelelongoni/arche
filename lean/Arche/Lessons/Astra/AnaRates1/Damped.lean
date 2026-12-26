@@ -28,8 +28,11 @@ private lemma roots {c p : ℝ} (hc : 0 < c) (hp : 0 < p) :
 private def E (a : ℂ) (t : ℝ) := Complex.exp (a*t)
 
 private lemma dE (a : ℂ) (t : ℝ) : HasDerivAt (E a) (a * E a t) t := by
-  convert ((hasDerivAt_id' t).ofReal_comp.const_mul a).cexp using 1
-  all_goals simp [E, mul_comm, Function.comp_def]
+  have h : HasDerivAt (fun z : ℂ => Complex.exp (a*z)) (a * E a t) (t:ℂ) := by
+    convert ((hasDerivAt_id' (t:ℂ)).const_mul a).cexp using 1
+    unfold E
+    ring
+  exact h.comp_ofReal
 
 private lemma decay {a : ℂ} (ha : a.re < 0) : Tendsto (E a) atTop (𝓝 0) := by
   apply Complex.tendsto_exp_nhds_zero_iff.mpr

@@ -32,7 +32,8 @@ lemma realize (c : Code) : ∃ A : M, HasList A (label c) := by
   · simp [label]
     constructor
     · monicity!
-    · compute_degree!
+    · have h : (X^2 + C a * X + C b).natDegree = 2 := by compute_degree!
+      omega
   · simp [label, monic_X_add_C]
   · cases c <;> simp [label]
   · rcases c with ⟨a,b⟩|a
@@ -59,7 +60,7 @@ lemma classify (A : M) : ∃! c, HasList A (label c) := by
   have code : ∃ c, label c = as ++ [m] := by
     rcases before (by decide : 2 ≤ 3) mon pos ha deg with ⟨d,rfl⟩ | ⟨d,rfl⟩ | ⟨_,bad,_⟩
     · refine ⟨.inl (m.coeff 1,m.coeff 0), ?_⟩
-      have h2 : m.coeff 2 = 1 := by rw [← d]; exact mon
+      have h2 : m.coeff 2 = 1 := by simpa only [d] using (show m.coeff m.natDegree = 1 from mon)
       have e := m.as_sum_range_C_mul_X_pow
       rw [d] at e
       simp [Finset.sum_range_succ,h2] at e
@@ -87,7 +88,7 @@ theorem certificate :
     exact ⟨fun ⟨_,h',u⟩ => (units h').mp u, fun e => ⟨A,h,(units h).mpr e⟩⟩
   rw [all,inv,Set.ncard_univ,Nat.card_eq_fintype_card]
   refine ⟨?_,classify,fun _ _ h _ => ⟨fun e => list_of_similar e.symm h,similar_of_list h⟩, ?_, ?_⟩
-  · simp [Matrix, Fintype.card_fun, F, ZMod.card]
+  · simp [Matrix, F, ZMod.card]
   · decide
   · rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card]
     decide

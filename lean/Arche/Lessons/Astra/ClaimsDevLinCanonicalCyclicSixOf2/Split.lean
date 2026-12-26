@@ -60,7 +60,10 @@ theorem split_off (e : Basis (Fin 3) K V) (T : End K V)
     rintro ⟨q, rfl⟩
     simp [sq]
   have coord (x : V) : x = e.repr x 0 • e 0 + e.repr x 1 • e 1 + e.repr x 2 • e 2 := by
-    simpa only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty, add_zero, add_assoc] using (e.sum_repr x).symm
+    have h := (e.sum_repr x).symm
+    simp only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty, add_zero] at h
+    rw [add_assoc]
+    exact h
   have shift (x : V) : T x = e.repr x 0 • e 1 := by
     conv_lhs => rw [coord x]
     simp [a,b,c]

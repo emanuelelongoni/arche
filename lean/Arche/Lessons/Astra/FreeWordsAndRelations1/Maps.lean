@@ -29,18 +29,20 @@ theorem zshift (i : ℤ) (z : ZMod m × ZMod n) :
   | negSucc i =>
     rw [zpow_negSucc]
     apply (α m n ^ (i+1)).injective
-    rw [Equiv.Perm.apply_inv_self,shift]
+    rw [← Equiv.Perm.mul_apply,mul_inv_cancel,shift]
     simp
 
 variable [NeZero n] (h : (t : ZMod m)^n = 1)
 
-def β : Equiv.Perm (ZMod m × ZMod n) where
+def β (h : (t : ZMod m)^n = 1) : Equiv.Perm (ZMod m × ZMod n) where
   toFun z := (t * z.1,z.2 + 1)
   invFun z := ((t : ZMod m)^(n-1) * z.1,z.2 - 1)
   left_inv z := by
+    dsimp only
     rw [← mul_assoc,← pow_succ,Nat.sub_add_cancel (NeZero.pos n),h]
     simp
   right_inv z := by
+    dsimp only
     rw [← mul_assoc,← pow_succ',Nat.sub_add_cancel (NeZero.pos n),h]
     simp
 

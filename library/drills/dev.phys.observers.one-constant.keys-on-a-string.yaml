@@ -1,0 +1,112 @@
+owner: dev.phys.observers.one-constant.keys-on-a-string
+piles:
+- name: swings
+  title: Other threads, other places
+  show: 1
+  place: after the law for the swing
+  note: '*No calculation of a constant.* All these times come from one that is given. Ask only by which factor the length
+    and $g$ have changed, and what the square root makes of it.'
+  items:
+  - id: dev.phys.observers.one-constant.keys-on-a-string/other-threads
+    marks: {purpose: scale-with-a-power, capability: apply, about: [phys.observers.one-constant], needs: [], world: pendulum,
+      load: 2, belief: 'The time grows in proportion to the length, or with the mass.'}
+    form: numbers
+    question: The time $T$ of a small full swing is determined by the length $l$ of the thread, the mass $m$ and the rate
+      $g$ at which things fall, by a law that is right in all units. For a certain bunch of keys on $100$ centimetres of
+      thread it is $2$ seconds. How many seconds is it in these cases?
+    rows:
+    - $25$ centimetres of thread
+    - $225$ centimetres of thread
+    - the same $100$ centimetres, with four times the mass
+    - the same thread and keys at a place where $g$ is a quarter as large
+    answer:
+    - 1
+    - 3
+    - 2
+    - 4
+    explanation: The law must be $T = C\sqrt{l/g}$ with one constant $C$. A quarter of the length gives half the time, and
+      $\frac94$ of the length gives $\frac32$ of it. The mass has no influence, because no other quantity here knows of
+      its unit. A quarter of $g$ gives twice the time.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KeysOnAString.lean
+      declaration: Arche.Drills.Items.KeysOnAString.other_threads
+      scope: 'For every law independent of units that gives a time from a length, a mass and g, and for every mass and g:
+        if the time is 2 for the length 100, the four other times are 1, 3, 2 and 4. Every such law is C √(l/g) with a constant
+        C > 0, the mass has no influence, the factors of the explanation hold for all lengths, and such a law exists. That
+        a real swing follows a law of this kind is an assumption of the question and is not proved.'
+- name: names
+  title: Which could be laws?
+  show: 1
+  place: after the theorem on pure numbers
+  note: '*Two ways to test a formula.* Change the unit of length alone and see what happens to both sides. Then do the same
+    with the unit of time. A number with a hidden unit gives itself away.'
+  items:
+  - id: dev.phys.observers.one-constant.keys-on-a-string/which-can-be-laws
+    marks: {purpose: test-a-formula-by-units, capability: apply, about: [phys.observers.units, phys.observers.pi], needs: [],
+      world: fall, load: 2, belief: A formula that has been confirmed in one system of units is right in all.}
+    form: choice
+    many: true
+    question: A stone falls from the height $h$ and arrives with the speed $v$. The rate $g$ at which it gets faster is
+      a speed for each time, and $d$ is the thickness of the stone. Which of these formulas, if it is right for the fall
+      in metres and seconds, is right for the same fall in all other units of length and time?
+    options:
+    - $v = \sqrt{2gh}$
+    - $v = \sqrt{gh}\,\bigl(1 + \tfrac hd\bigr)$
+    - $v = gh$
+    - $v = 4.4\sqrt h$
+    - $v = \sqrt{gh + h}$
+    answer:
+    - 0
+    - 1
+    explanation: If the metre is replaced by a unit that is $\lambda$ times smaller and the second by one that is $\mu$
+      times smaller, the number of $v$ is multiplied by $\lambda\mu^{-1}$, that of $g$ by $\lambda\mu^{-2}$, and those of
+      $h$ and $d$ by $\lambda$. The first two right sides are then multiplied by $\lambda\mu^{-1}$, like $v$. In the second
+      one $\frac hd$ is a pure number and does not change. $gh$ is multiplied by $\lambda^2\mu^{-2}$. The number $4.4$ hides
+      the root of $2g$ in metres and seconds. In the last formula a speed is squared under the root and a length is added
+      to it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KeysOnAString.lean
+      declaration: Arche.Drills.Items.KeysOnAString.which_can_be_laws
+      scope: 'The first two formulas, whenever they hold for a fall in one system of units of length and time, hold for
+        the same fall in every other. For the other three the opposite is proved in a strong form: for every fall for which
+        one of them is right there are units in which it is wrong. The factors named in the explanation are proved, and
+        that the root of 2g is 4.4 up to 0.03 for g = 9.8.'
+- name: lists
+  title: How many pure numbers?
+  show: 1
+  place: after the test at the extremes
+  note: '*Count, do not search.* Write down the row of exponents of each quantity. Subtract the number of independent rows
+    from the number of quantities. Only then try to find the pure numbers themselves.'
+  items:
+  - id: dev.phys.observers.one-constant.keys-on-a-string/count-pure-numbers
+    marks: {purpose: count-pure-numbers, capability: apply, about: [phys.observers.pi], needs: [], world: lists of quantities,
+      load: 3, belief: 'Every quantity more is a pure number more, or there is always at least one.'}
+    form: numbers
+    question: From the quantities of each list one forms products of powers, also with negative and fractional exponents.
+      How many independent ones among them are pure numbers, that is, do not change when the units of length, time and mass
+      change? A density is a mass for each volume, and $g$ is a length for each time squared.
+    rows:
+    - a time $T$, a length $l$ and $g$
+    - a time $T$, two lengths $l$ and $d$, a mass $m$ and $g$
+    - a time $T$, a length $l$ and a mass $m$
+    - a speed $v$, a length $r$, $g$ and two densities
+    answer:
+    - 1
+    - 2
+    - 0
+    - 2
+    explanation: The number is that of the quantities minus that of the independent rows of exponents. In the first list
+      only length and time occur, and the rows of $T$ and $l$ are independent. So there are $2$ independent rows, and $3
+      - 2 = 1$. An example is $T\sqrt{g/l}$. In the second list the rows of $T$, $l$ and $m$ are independent, and it is
+      $5 - 3 = 2$, for instance the same number and $\frac dl$. In the third list the three rows are independent. In the
+      last list the rows of $v$, $r$ and a density are independent, and it is $5 - 3 = 2$, for instance $\frac v{\sqrt{gr}}$
+      and the ratio of the two densities.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KeysOnAString.lean
+      declaration: Arche.Drills.Items.KeysOnAString.count_pure_numbers
+      scope: For each list the exponents of all products of powers (real exponents) that no change of the three units alters
+        form a space, and its dimension is 1, 2, 0 and 2. The numbers of independent rows are 2, 3, 3 and 3. The examples
+        of the explanation are pure numbers and, where there are two, independent.

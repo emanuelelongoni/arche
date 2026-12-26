@@ -22,14 +22,14 @@ source:
   last: 403
 cited_uses:
 - atom: grp.homs.n-over-c
-  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
-    (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither
+    of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
 - atom: grp.permutations.cayley
-  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
-    (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither
+    of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
 - atom: grp.products.centraliser-of-regular-representation
-  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
-    (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+  citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither
+    of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
 proves: grp.products.normaliser-of-left-translations
 scope_review: reconciled
 references:
@@ -38,8 +38,8 @@ references:
 - grp.products.semidirect-decomposition
 annotations:
   uses_note:
-  - '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither
-    of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
+  - '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither of
+    whose proofs uses the present theorem), [[grp.permutations.cayley]].'
   packaging:
   - Direct.
 requires:
@@ -58,3 +58,14 @@ requires:
 - atom: grp.products.semidirect-decomposition
   capability: apply
   reason: Use normality and trivial intersection to turn the product decomposition into a semidirect one.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect3/NormaliserOfTranslations.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect3.NormaliserOfTranslations.normaliser_of_left_translations
+  scope: 'For any group G, with L the left translations and A the automorphisms inside Sym(G): the normaliser of
+    L is the set LA, L is normal in it, L and A meet trivially, the semidirect product of G and Aut(G) is isomorphic
+    to it through (g, a) to the permutation x to g a(x), and its elements that fix e are exactly the automorphisms.
+    The route is that of the text: conjugation gives a homomorphism from the normaliser to Aut(G) whose kernel is
+    the group of right translations, a normalising permutation differs from the automorphism it induces by an element
+    of the centraliser of L, and so by a right translation, which is a left translation times an inner automorphism.
+    The conjugation homomorphism with its kernel, the centraliser of L and the conjugation formulas are imported
+    from the file on the holomorph.'

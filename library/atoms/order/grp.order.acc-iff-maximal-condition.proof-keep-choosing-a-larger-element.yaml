@@ -39,17 +39,24 @@ annotations:
   uses_note:
   - '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
   packaging:
-  - 'Both directions by contraposition; the second by a construction that never stops. That construction
-    is [[tech.iterate-until-the-chain-stabilises]] run in contrapositive form: keep choosing a strictly
-    larger element, and the ACC, which would stop the sequence, is what fails. The dual by [[tech.dualise-the-statement]].'
+  - 'Both directions by contraposition; the second by a construction that never stops. That construction is [[tech.iterate-until-the-chain-stabilises]]
+    run in contrapositive form: keep choosing a strictly larger element, and the ACC, which would stop the sequence,
+    is what fails. The dual by [[tech.dualise-the-statement]].'
 requires:
 - atom: grp.order.chain-conditions
   capability: apply
-  reason: The axioms being compared are the absence of an infinite strict chain and existence of a maximal
-    element in every nonempty subset.
+  reason: The axioms being compared are the absence of an infinite strict chain and existence of a maximal element
+    in every nonempty subset.
 - atom: grp.order.extremal-elements
   capability: apply
   reason: A nonmaximal element has a strictly larger element in the subset.
 - atom: grp.order.poset
   capability: apply
   reason: Reversing the order turns the two ascending conditions into their descending counterparts.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ChainsAndFixedPoints.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ChainsAndFixedPoints.chain_conditions
+  scope: 'Both equivalences for every poset: no infinite strictly ascending sequence if and only if every nonempty
+    subset has a maximal element, and dually. As in the prose, larger elements are chosen one after another, the
+    terms of an ascending sequence have no maximal element, and the second half is the first for the dual poset.
+    The remarks on which form of choice is used are not formalised; Lean''s choice is the full axiom.'

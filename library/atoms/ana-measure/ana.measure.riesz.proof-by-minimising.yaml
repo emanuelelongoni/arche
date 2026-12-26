@@ -42,6 +42,12 @@ hypotheses:
 - hypothesis: $f$ is continuous.
   used_in:
   - s1
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: At a lowest point $u$ of $\frac12\|x\|^2-\operatorname{Re}f(x)$ no small step in any direction leads
+    lower. So the linear part of the change is $0$, and this says $f(x)=\langle x,u\rangle$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/MeasureTheory/Riesz.lean
   declaration: Arche.Lessons.MeasureTheory.Riesz.byMinimising

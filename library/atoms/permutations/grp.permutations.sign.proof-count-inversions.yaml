@@ -45,6 +45,12 @@ annotations:
   packaging:
   - 'Direct: as in the cycle-counting proof, a quantity with two values that every factor flips, with a reduction
     from all transpositions to adjacent ones.'
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: Every transposition flips the parity of the number of inversions, since it is an odd number of swaps
+    of neighbours. So this parity records whether the number of factors is odd.
+  distance: 1
+  span: whole
 relations:
 - relation: uses
   target: grp.permutations.adjacent-length-is-inversions

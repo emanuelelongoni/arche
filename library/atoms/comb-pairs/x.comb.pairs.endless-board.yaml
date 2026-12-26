@@ -1,0 +1,22 @@
+id: x.comb.pairs.endless-board
+kind: problem
+cluster: comb-pairs
+status: draft
+title: A board without end
+gist: Cover an infinite board without one square by dominoes, and see that infinitely many lines at each point do
+  not suffice for a matching.
+body: |-
+  (a) A chessboard has the squares $(i,j)$ for all integers $i,j$, and one square is removed. Can the rest be covered by dominoes without overlap? There is now one square of one colour less than before. Why does this not matter?
+
+  (b) Let every element of $A$ and of $B$ belong to infinitely many pairs in $E\subseteq A\times B$. Is there always a bijection $f:A\to B$ with $(a,f(a))\in E$ for all $a\in A$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.pairs.regular-infinite
+  capability: compare
+  reason: Part (b) asks whether the number of lines must be finite.
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,56 @@
+id: logic.compact.false-rows.witness
+kind: witness
+cluster: logic-compact
+status: draft
+title: Nobody exists
+gist: One can say no to every sentence that begins with a quantifier, and "and" and "not" do not notice.
+body: |-
+  *The example*
+
+  *Step 1.* Take the language without any symbols. Its atomic formulas are $\bot$ and equations between variables. So a sentence is $\bot$, or it begins with a quantifier, or it is a combination of shorter sentences by $\wedge$, $\vee$ or $\to$. Let $v$ say no to $\bot$ and to all sentences that begin with a quantifier, and compute the other values by the rules. Then $v$ says no to $\exists x\;x=x$. But this sentence is true in every structure, because structures are not empty.
+
+  *Where the argument stops*
+
+  *Step 2.* The set $R$ of all maps from the sentences to $\{\text{yes},\text{no}\}$ is a product of finite spaces, so it is compact by [[top.compact.tychonoff]]. Each of the rules looks at no more than three values. So the maps that respect the rules form a closed subset, and it is compact too. The maps that come from structures form a smaller set. It is the space $S$ of [[logic.compact.space-of-theories]]. That it is compact means that it is closed in $R$, and this is what the compactness theorem adds.
+
+  *What is true*
+
+  If the sentences are built only from letters $p_1,p_2,\ldots$ by "and", "or", "if" and "not", then every such $v$ comes from an assignment of values to the letters. In this case the compactness of the product is the whole proof.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.compact.false-rows
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: Truth in a structure.
+- atom: top.compact.tychonoff
+  capability: compare
+  reason: A product of finite spaces is compact.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Take the language without any symbols.
+  title: A row that belongs to no structure
+- id: s2
+  output: The set $R$ of all maps from the sentences to $\{\text{yes},\text{no}\}$ is a product of finite spaces,
+    so it is compact by [[top.compact.tychonoff]].
+  title: Which compactness is cheap
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/Rows.lean
+  declaration: Arche.Lessons.Next.N8Compact.Rows.false_rows
+  scope: 'Step 1 with formulas in which ∧, ∨, →, ∀ and ∃ are signs of their own: the three kinds of sentences in
+    the language without symbols, the map v, that it respects the rules, and that no nonempty structure in any universe
+    fits it, because of ∃x x = x. Step 2 for every language: the product is compact by Tychonoff, the maps that
+    respect the rules are closed and compact and contain those that come from structures. The comparison with S
+    uses Mathlib''s sentences, where ∧, ∨ and ∃ are abbreviations: S with its topology is embedded in the product,
+    S is compact exactly if its image is closed, and the image is closed. For sentences built from letters each
+    v comes from exactly one assignment, and the compactness theorem for them is derived from the compactness of
+    the product alone.'

@@ -40,11 +40,18 @@ requires:
   reason: Identify both the permutation representation and the translation–automorphism product.
 - atom: grp.products.left-and-right-translations
   capability: apply
-  reason: Use that all automorphisms are inner for surjectivity and centrelessness to eliminate the diagonal
-    kernel.
+  reason: Use that all automorphisms are inner for surjectivity and centrelessness to eliminate the diagonal kernel.
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: Carry the coordinate-factor decomposition across the established isomorphism.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: Compose with the inverse holomorph representation to get the second explicit isomorphism.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/CompleteTranslations.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.CompleteTranslations.leftTimesRight
+  scope: 'Both parts for any complete group G, with no finiteness: the normaliser of L in Sym(G) is the internal
+    direct product of L and R, and both maps out of G x G are isomorphisms given by the stated formulas. The proof
+    follows the text, using the certified normaliser theorem and, from an earlier Archē file, the kernel of the
+    map (g, h) to left times right translation. The remarks that neither hypothesis can be dropped and on counting
+    in the finite case are not formalised.'

@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-129 atoms that the proposed readings need and the library does not hold: 111 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+115 atoms that the proposed readings need and the library does not hold: 101 statement, 6 definition, 1 example, 5 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -16,17 +16,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero | When is elimination a factorisation? | The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence. |
 | statement | For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique | When is elimination a factorisation? | It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique. |
-
-## Iteration 3: The first arc from end to end, with pieces and averages
-
-2 atoms.
-
-### Groups in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
-| statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 
 ## Iteration 4: The first treatises
 
@@ -48,14 +37,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-121 atoms.
+109 atoms.
 
 ### Groups
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement, with what each instance adds | How is the same argument used for modules and for groups? | The bridge reading would otherwise invent the comparison in prose. |
-| proof | Huppert: a finite group whose maximal subgroups all have prime index is supersolvable | What does it mean that every chief factor is cyclic? | `grp.solvable.huppert-converse` proves two steps and leaves the last case. |
 | statement | Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of finite length) | When does a group fail to be a sum? | Says how far the description does reach; without it the inquiry has no end. |
 | statement | Frobenius's criterion for a normal $p$-complement | When does a normal complement at a prime exist? | The library has Burnside's; the reading compares them. |
 | statement | Alperin's fusion theorem: conjugation of subsets of a Sylow subgroup is a chain of conjugations in normalisers of its subgroups | Where is the conjugacy of $p$-elements decided? | The atlas asks whether the pattern can be studied without the group. This is the first theorem of that study. |
@@ -69,9 +56,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | The Schreier–Sims run for the group of the $2\times2\times2$ cube | What does a base with stabilisers say about the order? | One worked case the reader can follow by hand. |
 | definition | A building as a set of chambers with a distance in a Coxeter group | Which axioms does this pattern satisfy? | The question of the atlas "of which geometry is it the shadow" cannot be stated without it. |
 | statement | A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on a thick building gives a BN-pair | Which axioms does this pattern satisfy? | The answer. |
-| statement | The seventeen plane crystallographic groups up to isomorphism (with the point groups and the lattice types; classification proved for one point group in full) | How many patterns can fill the plane? | The library stops at the possible rotations. |
-| statement | Bieberbach's first theorem: a crystallographic group contains a lattice of translations of finite index | How many patterns can fill the plane? | Turns a pattern into an extension; joins this inquiry to cocycles. |
-| statement | A Coxeter group acts faithfully on its Tits cone, so every Coxeter group is linear | What does the element that turns everything over do? | The library proves the relations for finite groups; the infinite ones need this. |
 | statement | Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$ is onto | Does some congruence see every subgroup of finite index? | Needed for every statement about finite quotients of integer matrices. |
 | statement | The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite index that is not a congruence subgroup) | Does some congruence see every subgroup of finite index? | The surprise on which the inquiry turns; holds from free quotients already in the library. |
 | proof | $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$ | When are two simple groups the same? | `grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved. |
@@ -182,7 +166,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | Period doubling in a one-parameter family of interval maps (the bifurcation theorem) | What does period three imply? | The library has the start and the end of the passage. |
 | statement | The kneading sequence decides the order of the quadratic family (statement, first cases) | What does period three imply? | Links intervals to symbols. |
-| statement | Furstenberg's correspondence principle | What does Furstenberg's idea say about numbers? | The bridge between dense sets of integers and measure-preserving systems. |
 | statement | The variational principle: topological entropy is the supremum of the measure entropies | How fast do orbits separate? | Both entropies are held and never compared. |
 | statement | The Mandelbrot set is connected (Douady and Hubbard) | What does the map of all the parameters look like? | The family has the dichotomy and the definition; this is the theorem of the picture. |
 | statement | Mahler's compactness criterion | What is the space of lattices? | The first theorem on the space of lattices. |
@@ -194,16 +177,11 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | The question of the title. |
 | statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
 | statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
-| statement | The group of an elliptic curve in key exchange, and why the generic square-root methods are the best generic ones (Shoup) | How hard is it to undo a power? | The library has the methods and the curve; the bound that gives trust is missing. |
-| definition | An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring | What does an interactive proof add? | No atom on the inquiry. |
-| statement | The sum-check protocol | What does an interactive proof add? | The one algebraic idea behind the strong theorems. |
+| statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says that the square root cannot be improved by a method that knows nothing special about the group. That nothing special helps for the curves that are used is a hope and not a theorem. |
+| statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. For the other direction the best chance of a prover has to be calculated in polynomial space, by a recursion over all conversations. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
-| statement | Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of a nearby system | Where do the digits go? | Backward stability separates the fault of the method from the difficulty of the problem. |
-| statement | A splitting iteration converges from every start exactly if the spectral radius of its matrix is below one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices | Can one solve a system without changing the matrix? | The stationary methods, of which conjugate gradients are the improvement. |
-| statement | The unshifted QR algorithm converges to triangular form for an invertible matrix whose eigenvalues have different absolute values and whose inverse matrix of eigenvectors has nonzero leading minors | How does a machine find all eigenvalues at once? | The method that every program uses, explained as the power method on all subspaces at once. |
 | statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
 | statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |
 | statement | No explicit Runge–Kutta method is stable in the whole left half-plane | Why must some steps be tiny although nothing happens? | Stiff equations force implicit methods. |
@@ -217,6 +195,5 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | The Legendre transform carries the Lagrangian equations to Hamilton's | What is phase space? | Both sides are held and the passage is not. |
-| statement | The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | Forms, spinors and Möbius maps are held; the example that joins them is absent. |
-| statement | Addition of velocities, time dilation and the reversed triangle inequality | What follows if light has the same speed for everyone? | The physical content. |
+| statement | The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent. |
 | definition | A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F = J$ | What does parallel transport measure? | The question of the inquiry. |

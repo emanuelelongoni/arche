@@ -23,17 +23,17 @@ source:
   last: 245
 cited_uses:
 - atom: grp.cosets.centre
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
-    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]], and [[grp.homs.automorphism-group]]
+    for the group in which $c$ takes its values.'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
-    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]], and [[grp.homs.automorphism-group]]
+    for the group in which $c$ takes its values.'
 - atom: grp.homs.automorphism-group
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
-    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]], and [[grp.homs.automorphism-group]]
+    for the group in which $c$ takes its values.'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
-    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]], and [[grp.homs.automorphism-group]]
+    for the group in which $c$ takes its values.'
 proves: grp.homs.conjugation-automorphism
 scope_review: reconciled
 references:
@@ -48,6 +48,12 @@ annotations:
     for the group in which $c$ takes its values.'
   packaging:
   - Direct computation.
+techniques:
+- atom: tech.write-down-the-way-back
+  citation: Conjugation by $g$ is undone by conjugation by $g^{-1}$, in either order, because $c_gc_h=c_{gh}$. So
+    $c_g$ is a bijection, and as it respects products it is an automorphism.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
@@ -58,3 +64,9 @@ requires:
 - atom: grp.cosets.centre
   capability: interpret
   reason: Recognise that an element with identity conjugation commutes with every element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CharacteristicAndConjugation.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CharacteristicAndConjugation.conjugation_automorphism
+  scope: 'All three parts for an arbitrary group: each conjugation is an automorphism with inverse the conjugation
+    by g⁻¹, the composition rule and the homomorphism into the automorphism group, and the kernel, which is the
+    centre. As in the prose, the composition rule is computed first and gives the inverse.'

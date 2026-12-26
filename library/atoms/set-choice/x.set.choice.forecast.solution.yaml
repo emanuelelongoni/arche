@@ -1,0 +1,56 @@
+id: x.set.choice.forecast.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: Turn the line round, and look at the next change of mind
+gist: The believed history changes only at a well-ordered set of moments, and between two changes it is right.
+body: |-
+  *The answer*
+
+  (a) Take the order in which larger numbers come first. (b) There is a person $k$ such that all $n<k$ are right. (c) The forecaster names the whole history that is believed at the moment.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $T=\{0,1,2,\ldots\}$ with the reverse order, so that $m$ is before $n$ if $m>n$. Then each person sees the past. By [[set.choice.prediction]] there is a method for which the set $E$ of errors is well-ordered by the reverse order. So every non-empty subset of $E$ has a largest number. So $E$ is finite.
+
+  *Step 2.* In (b) there is a method for which the errors form a set of integers with a least element, or no errors occur. A set of integers that is well-ordered has a least element if it is not empty. So all persons far to the left are right. Infinitely many errors to the right cannot be excluded, by [[set.choice.prediction-sharp]] with $E=\{0,1,2,\ldots\}$, if there are at least two colours.
+
+  *Step 3.* Part (c) holds. Let the forecaster believe at the moment $t$ the history $h_t$ of the proof of [[set.choice.prediction]], the first one that agrees with the true history $h$ before $t$. Call $t$ bad if for every $\varepsilon>0$ there is some $s$ with $t\le s<t+\varepsilon$ and $h_t(s)\ne h(s)$. Let $t$ be bad and $t<u$. The history $h_u$ agrees with $h$ before $u$, so $h_u$ also agrees with $h$ before $t$, and $h_t$ is $h_u$ or comes before it. They are different, because $h_t$ differs from $h$ at some moment $s$ with $t\le s<u$. So $h_t$ comes strictly before $h_u$. As in the proof of the theorem, the set of bad moments is well-ordered by the usual order. So it is countable by [[set.choice.well-ordered-reals]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.choice.forecast
+requires:
+- atom: set.choice.prediction
+  capability: read
+  reason: The history that the forecaster believes, from its proof.
+- atom: set.choice.well-ordered-reals
+  capability: apply
+  reason: It counts the exceptions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Persons as moments
+- id: s2
+  output: In (b) there is a method for which the errors form a set of integers with a least element, or no errors
+    occur.
+  title: All integers
+- id: s3
+  output: Part (c) holds.
+  title: A look ahead
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Forecast.lean
+  declaration: Arche.Lessons.Next.N8Choice.Forecast.forecast
+  scope: All three parts. (a) A method for the persons 0, 1, 2, … with finitely many errors, from the theorem for
+    the reverse order; (b) for the integers a method whose errors have a least element or do not occur, so that
+    all persons far to the left are right, and, if there are two colours, for every method a history with errors
+    at all of 0, 1, 2, …; (c) a rule that names a whole history from the past alone, such that for each true history
+    all moments t with at most countably many exceptions have an ε > 0 for which the named colours are right on
+    [t, t+ε). The three steps are those of the prose; for an empty set of colours, which the prose does not mention,
+    the statements hold trivially.

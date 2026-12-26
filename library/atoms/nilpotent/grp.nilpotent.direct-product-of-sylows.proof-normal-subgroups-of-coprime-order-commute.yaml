@@ -61,9 +61,17 @@ requires:
   reason: Each partial product of normal Sylow subgroups is a normal subgroup.
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: The order of each partial product is the product of its factor orders because the next factor
-    has coprime order.
+  reason: The order of each partial product is the product of its factor orders because the next factor has coprime
+    order.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: The commuting factors generate the group with trivial intersection at each stage, giving an
-    internal direct product.
+  reason: The commuting factors generate the group with trivial intersection at each stage, giving an internal direct
+    product.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/DirectProductOfSylows.lean
+  declaration: Arche.Lessons.Nilpotent.DirectProductOfSylows.normal_sylows_multiply_directly
+  scope: 'All three parts for a finite group whose distinct prime divisors are listed as p_1, ..., p_k with a normal
+    Sylow subgroup for each, the trivial group (k = 0) included. The map in part 2 is the ordered product, and in
+    part 3 the products of subgroups are sets of ordered products. The proof follows the prose: commutators in a
+    trivial intersection, partial products that are normal with the product order, injectivity from the last nontrivial
+    factor, and a count.'

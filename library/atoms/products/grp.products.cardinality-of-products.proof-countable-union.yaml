@@ -32,5 +32,14 @@ annotations:
 requires:
 - atom: grp.products.direct-sum
   capability: apply
-  reason: Cover all families by subsets supported on finite initial segments, each parametrised by those
-    finite coordinates.
+  reason: Cover all families by subsets supported on finite initial segments, each parametrised by those finite
+    coordinates.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect2/CountableUnion.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect2.CountableUnion.directSum_countable
+  scope: 'For a countably infinite family of countable groups, the subgroup of finitely supported families in the
+    direct product is countable. The proof is that of the text: the direct sum is the union of the sets of families
+    supported on the first n places, each is in bijection with a finite product, listings of the finite powers of
+    the natural numbers are built by recursion from a listing of pairs, and the listings are composed into one.
+    The recursion starts from the empty tuple instead of n = 1 and uses the pairing function of Mathlib instead
+    of the diagonal one.'

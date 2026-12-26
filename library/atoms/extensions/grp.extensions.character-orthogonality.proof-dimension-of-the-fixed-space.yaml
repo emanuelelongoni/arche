@@ -22,29 +22,29 @@ source:
   last: 506
 cited_uses:
 - atom: grp.extensions.fixed-space-dimension
-  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
 - atom: grp.extensions.hom-representation
-  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
 - atom: grp.extensions.kernel-and-image-invariant
-  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
 - atom: grp.extensions.schur-lemma
-  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
 - atom: tech.commute-with-an-irreducible-action
-  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
 proves: grp.extensions.character-orthogonality
 scope_review: reconciled
 references:
@@ -56,9 +56,9 @@ references:
 - tech.interpret-the-fixed-points
 annotations:
   uses_note:
-  - '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
-    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
-    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  - '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]), [[grp.extensions.schur-lemma]]
+    (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2). Techniques: [[tech.interpret-the-fixed-points]],
+    [[tech.commute-with-an-irreducible-action]].'
   packaging:
   - Direct, in two cases.
 requires:
@@ -74,3 +74,11 @@ requires:
 - atom: grp.extensions.schur-endomorphisms-are-scalars
   capability: apply
   reason: Show every intertwiner in the isomorphic case is a scalar multiple of a fixed isomorphism.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters1/OrthogonalityHom.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters1.OrthogonalityHom.orthogonality_by_dimension
+  scope: The theorem is certified in full for finite-dimensional irreducible complex representations of a finite
+    group, with the inner product also written as a sum over conjugacy classes weighted by their sizes. As in the
+    text, the inner product is first shown to be the dimension of the space of homomorphisms for any two representations,
+    and Schur's lemma then gives dimension 0, or dimension 1 with every homomorphism a multiple of a fixed isomorphism.
+    Schur's lemma is taken from Mathlib.

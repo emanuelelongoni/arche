@@ -23,6 +23,18 @@ source:
   original: true
 references: []
 proves: lin.operator.primary
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: The polynomial $f$ is a product of powers $p_i^{e_i}$ of different primes. The space splits into the
+    kernels of the $p_i(T)^{e_i}$, and the minimal polynomial is found on each kernel by itself.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: The power $p_k^{e_k}$ is coprime to the product of the others, so its kernel is a direct summand. What
+    is left belongs to a product of $k-1$ prime powers.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: lin.operator.coprime-kernels
   capability: apply

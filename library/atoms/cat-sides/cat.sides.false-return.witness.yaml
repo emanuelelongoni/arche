@@ -1,0 +1,33 @@
+id: cat.sides.false-return.witness
+kind: witness
+cluster: cat-sides
+status: draft
+title: Double, and halve with rounding down
+gist: Halving undoes doubling as well as possible from below, but doubling does not undo halving in this way.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $f(x)=2x$, and let $g(y)$ be the greatest integer that is at most $\frac y2$. Then $2x\le y$ if and only if $x\le\frac y2$, and since $x$ is an integer, if and only if $x\le g(y)$.
+
+  *Step 2.* For $x=0$ and $y=1$ we have $g(1)=0\le0$, but $1\le f(0)=0$ is false. The greatest $y$ with $g(y)\le0$ is $1$, and $f(0)=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.sides.false-return
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f(x)=2x$, and let $g(y)$ be the greatest integer that is at most $\frac y2$.
+  title: The hypothesis holds
+- id: s2
+  output: For $x=0$ and $y=1$ we have $g(1)=0\le0$, but $1\le f(0)=0$ is false.
+  title: The conclusion fails
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/DoubleAdjoint.lean
+  declaration: Arche.Lessons.Next.N6Sides.DoubleAdjoint.false_return
+  scope: The negation of the claim, and the pair f(x) = 2x and g(y) = ⌊y/2⌋ with both maps monotone, the first equivalence,
+    the failure at x = 0 and y = 1, and 1 as the greatest y with g(y) ≤ 0, as in the prose. The comparison with
+    a table of what fits what in the claim's explanation is not formalised.

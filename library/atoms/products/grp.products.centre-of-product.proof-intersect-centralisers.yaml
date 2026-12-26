@@ -37,11 +37,16 @@ annotations:
 requires:
 - atom: grp.products.direct-product
   capability: apply
-  reason: Check that a pair commutes with another exactly when each coordinate commutes with the corresponding
-    coordinate.
+  reason: Check that a pair commutes with another exactly when each coordinate commutes with the corresponding coordinate.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Identify the centraliser of a pair as the product of those two coordinate centralisers.
 - atom: grp.cosets.centre
   capability: apply
   reason: Intersect all the centralisers to obtain the centre.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect2/CentreByCentralisers.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect2.CentreByCentralisers.center_prod_eq
+  scope: 'For any groups G and H the centre of G x H is the product of the centres. The proof is that of the text:
+    the centre is the intersection of the centralisers of all elements, the centraliser of a pair is the product
+    of the two centralisers, and the intersection is taken in each coordinate independently.'

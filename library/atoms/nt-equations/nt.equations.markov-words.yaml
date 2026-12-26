@@ -1,0 +1,29 @@
+id: nt.equations.markov-words
+kind: statement
+cluster: nt-equations
+status: draft
+title: Every Markov triple has one address
+gist: The ordered solutions of Markov's equation correspond to the words in three letters without two equal neighbours.
+body: |-
+  Let $M$ be the set of all ordered triples of positive integers with $x^2+y^2+z^2=3xyz$. Let $a$, $b$ and $c$ be the maps from $M$ to $M$ that exchange the first, the second or the third number for the other root,
+  $$(x,y,z)\mapsto(3yz-x,y,z),\qquad(x,3xz-y,z),\qquad(x,y,3xy-z).$$
+
+  (a) For each $s\in M$ there is exactly one word in the letters $a,b,c$ without two equal neighbours that leads from $(1,1,1)$ to $s$, if one applies its letters one after the other from left to right.
+
+  (b) There are exactly $3\cdot2^{n-1}$ triples in $M$ whose word has the length $n\ge1$.
+
+  (c) The group of permutations of $M$ that $a,b,c$ generate is the free product of the three groups $\{1,a\}$, $\{1,b\}$, $\{1,c\}$ of order two. For any two elements of $M$ exactly one element of this group takes the first to the second.
+
+  For example the word $abc$ leads to $(2,1,1)$, then to $(2,5,1)$ and then to $(2,5,29)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.diophantine.markov
+  capability: read
+  reason: The three exchanges are the steps to neighbours there.
+relations:
+- relation: uses
+  target: grp.free.free-product-normal-form
+  reason: The words without equal neighbours are the reduced words of a free product.

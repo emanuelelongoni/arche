@@ -1,0 +1,25 @@
+id: cat.mirror.closed-classes
+kind: statement
+cluster: cat-mirror
+status: draft
+title: When a subject may use duality
+gist: In a class of categories that contains the opposite of each of its members, every theorem has a mirror image,
+  and for this it is enough to prove the mirror images of the axioms.
+body: |-
+  Let $\mathcal K$ be a class of categories such that $\mathcal C^{op}$ is in $\mathcal K$ whenever $\mathcal C$ is.
+
+  (a) A sentence $\varphi$ about objects and arrows is true in all categories of $\mathcal K$ if and only if $\varphi^{op}$ is.
+
+  (b) Let $\Gamma$ be a set of sentences and $\mathcal K$ the class of all categories in which every sentence of $\Gamma$ is true. This class contains with each category its opposite if and only if for every $\gamma\in\Gamma$ the sentence $\gamma^{op}$ is true in all categories of $\mathcal K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.duality.opposite-reading
+  capability: read
+  reason: The dual of a sentence speaks about the opposite category.
+relations:
+- relation: illuminates
+  target: cat.duality.principle
+  reason: That principle is the case of all categories, and here a condition for smaller classes is given.

@@ -52,3 +52,10 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: If two order-q subgroups were distinct their product set would have q squared elements.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/OrderPQ.lean
+  declaration: Arche.Lessons.Catalogue.Actions.OrderPQ.bySmallestPrimeIndex
+  scope: For primes p < q, a group of order pq has exactly one subgroup of order q, and it is normal. As in the
+    prose, normality comes from the index p being the smallest prime dividing the order, and uniqueness from the
+    q^2 products of elements of two different subgroups. Cauchy's theorem and the theorem on subgroups of smallest
+    prime index are taken from Mathlib. The example of the symmetric group of degree 3 is not included.

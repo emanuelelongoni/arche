@@ -74,8 +74,8 @@ requires:
   reason: Full-order existence follows from the index of a maximal p-subgroup.
 - atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
   capability: apply
-  reason: The index argument identifies the maximal p-subgroups with the full-order p-subgroups without
-    assuming existence.
+  reason: The index argument identifies the maximal p-subgroups with the full-order p-subgroups without assuming
+    existence.
 - atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
   capability: apply
   reason: The fixed-point argument gives conjugacy from maximality without assuming full-order existence.
@@ -87,5 +87,13 @@ requires:
   reason: Orbit-stabiliser and fixed-point congruence give the Sylow count and its divisibility.
 - atom: grp.sylow.normal-iff-unique.proof-conjugacy
   capability: apply
-  reason: Conjugacy gives that a normal Sylow subgroup is the only one, and the first facts give the converse
-    and the contents of that subgroup.
+  reason: Conjugacy gives that a normal Sylow subgroup is the only one, and the first facts give the converse and
+    the contents of that subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SylowTheoremsCollected.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SylowTheoremsCollected.certificate
+  scope: All four parts for a finite group of order p^n m with p not dividing m, with Sylow subgroups defined as
+    maximal p-subgroups; n = 0 is allowed. As in the prose, the full order comes from factoring the index, conjugacy
+    and containment from fixed points among the conjugates, and the count from orbit and stabiliser, without using
+    the theorem that a subgroup of order p^n exists. The table of what each part rests on is commentary and is not
+    formalised.

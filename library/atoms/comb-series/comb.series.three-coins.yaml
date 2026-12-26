@@ -1,0 +1,23 @@
+id: comb.series.three-coins
+kind: statement
+cluster: comb-series
+status: draft
+title: Paying with one, two and three
+gist: The number of ways to pay n with coins of one, two and three is the integer nearest to (n + 3) squared over
+  twelve.
+body: |-
+  For an integer $n\ge0$ let $N(n)$ be the number of $(x,y,z)$ with integers $x,y,z\ge0$ and $x+2y+3z=n$. Then
+  $$N(n)=\frac{(n+3)^2}{12}+e(n),$$
+  where $e(n)$ is $\frac14$, $-\frac13$, $-\frac1{12}$, $0$, $-\frac1{12}$, $-\frac13$ if $n$ leaves the remainder $0$, $1$, $2$, $3$, $4$, $5$ after division by $6$. So $N(n)$ is the integer nearest to $\frac{(n+3)^2}{12}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.recurrence
+  capability: read
+  reason: The terms of a rational function are powers with polynomials as coefficients.
+relations:
+- relation: specialises
+  target: comb.partitions.many-coins
+  reason: Here the error is known exactly and not only the growth.

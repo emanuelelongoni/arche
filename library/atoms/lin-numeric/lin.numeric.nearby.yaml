@@ -1,0 +1,23 @@
+id: lin.numeric.nearby
+kind: statement
+cluster: lin-numeric
+status: draft
+title: The answer to a nearby problem
+gist: If the calculated answer solves a slightly changed system, its error is at most about twice the change times
+  the condition number.
+body: |-
+  Let $A$ be an invertible $n$ by $n$ matrix over $\mathbb R$ or $\mathbb C$ with $n\ge1$, and $\kappa=\|A\|\,\|A^{-1}\|$ its condition number, with the operator norm. Let $Ax=b\ne0$. Suppose that $y$ solves
+  $$(A+E)y=b+e\qquad\text{with }\|E\|\le\varepsilon\|A\|,\ \|e\|\le\varepsilon\|b\|$$
+  for a number $\varepsilon\ge0$ with $\varepsilon\kappa<1$. Then $A+E$ is invertible, and
+  $$\frac{\|y-x\|}{\|x\|}\le\frac{2\varepsilon\kappa}{1-\varepsilon\kappa}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.approx.condition
+  capability: read
+  reason: The condition number measures how much a system can enlarge a relative error.
+- atom: lin.svd.norm
+  capability: read
+  reason: Know the operator norm.

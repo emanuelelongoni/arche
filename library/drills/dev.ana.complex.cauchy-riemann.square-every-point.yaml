@@ -1,0 +1,258 @@
+owner: dev.ana.complex.cauchy-riemann.square-every-point
+piles:
+- name: parts
+  title: One arrow with, one against
+  show: 3
+  place: after the proof that there are two parts
+  note: '*Try $1$ and $i$.* What becomes of these two arrows decides everything about a linear map of the plane. Compare
+    the second result with the first one, turned by a quarter.'
+  items:
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/shear
+    marks: {purpose: split-a-linear-map, capability: apply, about: [ana.plane.two-parts], needs: [], world: the plane, load: 2,
+      belief: Only a map with a reflection in it has a part with $\bar h$.}
+    form: numbers
+    question: The map $A(x + iy) = (x + 2y) + iy$ of the plane pushes each point sideways. It can be written as $A(h) =
+      ah + b\bar h$ with $a = p + iq$ and $b = r + is$, where $p, q, r, s$ are real. Find these four numbers.
+    rows:
+    - $p$
+    - $q$
+    - $r$
+    - $s$
+    answer:
+    - 1
+    - -1
+    - 0
+    - 1
+    explanation: $A(1) = 1$ and $A(i) = 2 + i$. We need $a + b = 1$ and $i(a - b) = 2 + i$, so $a - b = 1 - 2i$. Hence $a
+      = 1 - i$ and $b = i$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.shear
+      scope: For all real p, q, r, s the map (x + 2y) + iy is ah + b times the conjugate of h, with a = p + iq and b = r
+        + is, exactly if the four numbers are 1, -1, 0, 1. The values at 1 and i, the two conditions of the explanation
+        and their only solution are proved as well.
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/half-axes
+    marks: {purpose: read-off-the-ellipse, capability: apply, about: [ana.plane.two-parts], needs: [], world: the plane,
+      load: 1, belief: The numbers $a$ and $b$ are the half axes.}
+    form: numbers
+    question: The map $A(h) = 3ih + 4\bar h$ takes the circle $|h| = 1$ to an ellipse. How far from $0$ is a point of the
+      ellipse at most, and how far at least?
+    rows:
+    - at most
+    - at least
+    answer:
+    - 7
+    - 1
+    explanation: The arrows $3ih$ and $4\bar h$ have the lengths $3$ and $4$. While $h$ runs round the circle, they turn
+      in opposite senses. So at some moment they point in the same direction, and the sum has the length $7$. At another
+      moment they point in opposite directions, and the length is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.half_axes
+      scope: The greatest value of |A(h)| on the circle |h| = 1 is 7 and the least is 1, and the image is an ellipse with
+        these half axes. The two arrows have the lengths 3 and 4, turn in opposite senses, and points of the circle are
+        given at which they have the same and opposite directions.
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/only-one-factor
+    marks: {purpose: recognise-a-multiplication, capability: recognise, about: [ana.plane.two-parts], needs: [], world: the
+        plane, load: 2, belief: A map made of reflections cannot be a multiplication.}
+    form: choice
+    many: true
+    question: Which of these maps of the plane are $h \mapsto ch$ with one complex number $c$?
+    options:
+    - first the reflection in the real axis, then the one in the imaginary axis
+    - first the reflection in the real axis, then the one in the line $y = x$
+    - the reflection in the line $y = x$
+    - $x + iy \mapsto x$
+    - the map that sends all points to $0$
+    notes:
+    - ''
+    - ''
+    - What becomes of $1$, and what of $i$?
+    - What becomes of $1$, and what of $i$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: A reflection in a line through $0$ has the form $b\bar h$ with $|b| = 1$. Two of them after each other
+      give $b\,\overline{d\bar h} = b\bar d\,h$, a turn. The reflection in the real axis followed by that in the imaginary
+      axis gives $-h$, and the reflection in the real axis followed by that in the line $y = x$ gives $ih$. The map that
+      sends everything to $0$ is $0 \cdot h$. A single reflection is not of this form, and $x + iy \mapsto x$ is $\frac12h
+      + \frac12\bar h$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.only_one_factor
+      scope: 'Options 0, 1 and 4 are multiplications by one complex number, and options 2 and 3 are not; the reflections
+        are Mathlib''s orthogonal reflections in the lines. For the explanation: every reflection in a line through 0 is
+        b times the conjugate of h with |b| = 1 and is no multiplication, two of them after each other give a turn, and
+        the factors are -1, i and 0.'
+- name: equations
+  title: Upwards and to the right
+  show: 3
+  place: after the example with four times the angle
+  note: '*One comparison.* Take the partial derivative in the direction of $y$ and the one in the direction of $x$, turned
+    by a quarter. Where do they agree?'
+  items:
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/on-a-line
+    marks: {purpose: find-complex-derivatives, capability: apply, about: [ana.complex.cauchy-riemann], needs: [], world: the
+        plane, load: 2, belief: A function with a complex derivative at one point has one at all points near it.}
+    form: choice
+    question: Where does $f(x + iy) = x^2 + iy^2$ have a complex derivative?
+    options:
+    - nowhere
+    - only at $0$
+    - exactly at the points with $x = y$
+    - everywhere
+    notes:
+    - Look at $0$.
+    - Is $0$ the only point where a step upwards does what the step to the right does, turned by a quarter?
+    - ''
+    - Look at the point $1$.
+    answer: 2
+    explanation: The partial derivatives are $2x$ and $2iy$. They are continuous, so $f$ is differentiable as a map of the
+      plane. A complex derivative exists where $2iy = i \cdot 2x$, so exactly for $x = y$. On no disc is this true everywhere,
+      so $f$ is not holomorphic on any open set that is not empty.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.on_a_line
+      scope: The set of the points with a complex derivative is exactly the line x = y, so it is not empty, not only the
+        point 0 and not the plane. The partial derivatives 2x and 2iy, their continuity, the derivative in the plane, and
+        that the function is holomorphic on no open set that is not empty are proved as well.
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/which-holomorphic
+    marks: {purpose: recognise-holomorphic-functions, capability: recognise, about: [ana.complex.cauchy-riemann], needs: [],
+      world: the plane, load: 3, belief: A bar anywhere in the formula destroys the complex derivative.}
+    form: choice
+    many: true
+    question: Let $g$ be holomorphic on the whole plane and not constant. Which of these functions are holomorphic on the
+      whole plane, for every such $g$?
+    options:
+    - $(x^2 - y^2 - 3y) + i(2xy + 3x)$ at the point $x + iy$
+    - $\overline{g(z)}$
+    - $\overline{g(\bar z)}$
+    - $g(g(z))$
+    - $z\,g(\bar z)$
+    notes:
+    - ''
+    - Take $g(z) = z$.
+    - ''
+    - ''
+    - Take $g(z) = z$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The first is $z^2 + 3iz$. The function $\overline{g(\bar z)}$ reflects twice: a small step $h$ becomes
+      $\bar h$, then nearly $g''(\bar z)\bar h$, and then nearly $\overline{g''(\bar z)}\,h$. A composite of holomorphic
+      functions is holomorphic. In $\overline{g(z)}$ there is a single reflection, and a step $h$ becomes nearly $\overline{g''(z)}\,\bar
+      h$. For $g(z) = z$ this is $\bar z$, which has no complex derivative at any point. And $z\,g(\bar z)$ is $z\bar z$
+      for $g(z) = z$, which has one at $0$ only.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.which_holomorphic
+      scope: Options 0, 2 and 3 are holomorphic on the plane for every g that is holomorphic there and not constant; options
+        1 and 4 fail for g(z) = z. The formula z^2 + 3iz, the derivative of the function reflected twice, the step of the
+        function reflected once, and the points where the conjugate of z and z times it have a derivative are proved. That
+        every g fails in options 1 and 4 is not claimed.
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/real-values
+    marks: {purpose: use-the-two-equations, capability: explain, about: [ana.complex.cauchy-riemann], needs: [], world: the
+        plane, load: 2, belief: The real part and the imaginary part of a holomorphic function can be chosen independently.}
+    form: choice
+    question: A function $f$ is holomorphic on an open disc, and all its values are real. What follows for every such $f$?
+    options:
+    - $f(z) = 0$ for all $z$ in the disc
+    - $f$ is constant
+    - $f'(z)$ is real and not $0$ for some $z$ in the disc
+    - there is no such $f$
+    notes:
+    - Take a constant function.
+    - ''
+    - What does a step upwards do, if the step to the right changes $f$ by a real number?
+    - Take a constant function.
+    answer: 1
+    explanation: 'All steps from a point change $f$ by real numbers, so $\partial_xf$ and $\partial_yf$ are real. As $\partial_yf
+      = i\,\partial_xf$, both are $0$. This holds at every point of the disc, so $f$ is constant. It need not be $0$: every
+      real constant is such a function.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.real_values
+      scope: 'For every open disc: a holomorphic function with real values on it is constant, it need not be 0, its derivative
+        is 0 everywhere, and such functions exist, for example every real constant. The argument of the explanation with
+        the two partial derivatives is proved at each point.'
+- name: angles
+  title: Angles and series
+  show: 3
+  place: after the section on sums of powers
+  note: '*Look at the derivative first.* Is it $0$ at the point? If not, small figures are turned and stretched, and nothing
+    else. If it is, look at the point itself.'
+  items:
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/cube-angles
+    marks: {purpose: follow-angles, capability: apply, about: [ana.complex.cauchy-riemann], needs: [], world: the plane,
+      load: 1, belief: $z^3$ multiplies all angles by three.}
+    form: numbers
+    question: Two straight rays make an angle of $40$ degrees. They begin at the point $p$. What angle, in degrees, do their
+      images under $z \mapsto z^3$ make at $p^3$, where they begin, first for $p = 0$ and then for $p = 1$?
+    rows:
+    - $p = 0$
+    - $p = 1$
+    answer:
+    - 120
+    - 40
+    explanation: The point $re^{i\theta}$ goes to $r^3e^{3i\theta}$. So at $0$ the turn from one ray to the other is multiplied
+      by $3$. At $1$ the derivative is $3$, which is not $0$, and the angle between two paths is kept.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.cube_angles
+      scope: 'For any two rays from p with the angle of 40 degrees: from p = 0 the images are again rays, with the angle
+        of 120 degrees; from p = 1 the images begin with velocities that are not 0 and make 40 degrees. At 0 the angle from
+        one ray to another is multiplied by 3 if it is counted with its sense and up to full turns. The angle at 1 is that
+        of the velocities at the beginning of the images.'
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/velocity-of-the-image
+    marks: {purpose: follow-a-velocity, capability: apply, about: [ana.complex.cauchy-riemann], needs: [], world: the plane,
+      load: 1, belief: The velocity of the image is the square of the velocity.}
+    form: numbers
+    question: A path passes through the point $i$ with the velocity $1 + i$. With which velocity $p + iq$ does the path
+      of the squares $z^2$ pass through $-1$? Find the real numbers $p$ and $q$.
+    rows:
+    - $p$
+    - $q$
+    answer:
+    - -2
+    - 2
+    explanation: At $i$ the derivative of $z^2$ is $2i$. So the velocity is multiplied by $2i$, and $2i(1 + i) = -2 + 2i$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.velocity_of_the_image
+      scope: For every path that passes through i with the velocity 1 + i, the path of the squares is then at -1, and its
+        velocity is p + iq with real p and q exactly if p = -2 and q = 2. The derivative 2i and the product are proved,
+        and that the square of the velocity is another number.
+  - id: dev.ana.complex.cauchy-riemann.square-every-point/sum-of-slopes
+    marks: {purpose: differentiate-a-power-series, capability: apply, about: [ana.complex.power-series], needs: [], world: power
+        series, load: 2, belief: To differentiate a series at a point one must first find a formula for its sum.}
+    form: numbers
+    question: Let $f(z) = z + \frac{z^2}2 + \frac{z^3}3 + \cdots$ for $|z| < 1$. Find $f'(0)$, $f'(\frac12)$ and the second
+      derivative $f''(\frac12)$.
+    rows:
+    - $f'(0)$
+    - $f'(\frac12)$
+    - $f''(\frac12)$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: Term by term $f'(z) = 1 + z + z^2 + \cdots = \frac1{1 - z}$. So $f'(0) = 1$ and $f'(\frac12) = 2$. Then
+      $f''(z) = \frac1{(1 - z)^2}$, and at $\frac12$ this is $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareEveryPoint.lean
+      declaration: Arche.Drills.Items.SquareEveryPoint.sum_of_slopes
+      scope: For every function that is the sum of the series in the disc |z| < 1 the three values are 1, 2 and 4. The series
+        converges there, the first derivative is the sum of the powers of z and equals 1/(1 - z), and the second is 1/(1
+        - z)^2.

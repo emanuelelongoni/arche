@@ -21,6 +21,19 @@ source:
   original: true
 references: []
 proves: comb.count.vandermonde
+techniques:
+- atom: tech.count-by-fibres
+  citation: The $k$-element subsets of $M\cup N$ are sorted by the number $i$ of their elements in $M$. For each
+    $i$ there are $\binom mi\binom n{k-i}$ of them.
+  distance: 1
+  span:
+  - s1
+- atom: tech.polynomial-root-bound
+  citation: Both sides are polynomials in $x$ and $y$ that agree for all whole numbers. For a fixed whole $y$ the
+    difference has infinitely many zeros in $x$, so it is $0$.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: comb.count.pascal
   capability: apply

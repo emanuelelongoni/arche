@@ -1,0 +1,25 @@
+id: cat.looks.two-letters
+kind: statement
+cluster: cat-looks
+status: draft
+title: A group is known from the free group on two letters
+gist: Pairs of elements, with the ways to make new pairs out of them, decide the multiplication of a group.
+body: |-
+  Let $F$ be the free group on two letters $a,b$. For a group $G$ let $\operatorname{Hom}(F,G)$ be the set of all homomorphisms $F\to G$. Let $G$ and $H$ be groups and let
+  $$\tau:\operatorname{Hom}(F,G)\to\operatorname{Hom}(F,H)$$
+  be a map with $\tau(g\circ\varphi)=\tau(g)\circ\varphi$ for all $g:F\to G$ and all homomorphisms $\varphi:F\to F$.
+
+  Then there is exactly one homomorphism $j:G\to H$ with $\tau(g)=j\circ g$ for all $g$. The map $\tau$ is bijective if and only if $j$ is an isomorphism.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: read
+  reason: The homomorphisms from this free group are the pairs of elements.
+relations:
+- relation: illuminates
+  target: cat.maps.known-by-maps
+  reason: There an object is known from the arrows out of all objects into it, and here one source with its arrows
+    to itself is enough.

@@ -1,0 +1,24 @@
+id: set.choice.fair-rule
+kind: statement
+cluster: set-choice
+status: draft
+title: When do the votes of all pairs name one element?
+gist: A rule that does not use names can turn choices from all pairs into one element only for one, two or four
+  elements.
+body: |-
+  A *vote* on a finite set $S$ chooses one element from every subset of $S$ with two elements. A bijection $g:S\to S'$ carries a vote on $S$ to a vote on $S'$: if $x$ is chosen from $\{x,y\}$, then $g(x)$ is chosen from $\{g(x),g(y)\}$.
+
+  A *fair rule* for $n$ elements gives for every vote on a set with $n$ elements one element of this set, the winner, and if a bijection carries one vote to another, it carries the winner to the winner.
+
+  For $n\ge1$ there is a fair rule for $n$ elements if and only if $n$ is $1$, $2$ or $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.pairs-to-four
+  capability: compare
+  reason: Its proof contains such a rule for four elements.
+- atom: grp.actions.action
+  capability: apply
+  reason: The symmetries of a system of choices act on the set.

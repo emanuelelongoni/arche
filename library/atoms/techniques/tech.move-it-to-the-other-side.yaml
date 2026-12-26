@@ -1,0 +1,111 @@
+id: tech.move-it-to-the-other-side
+kind: technique
+cluster: techniques
+status: draft
+title: Move it to the partner
+gist: Two things are paired, and an operation acts on one of them. Let a matching operation act on the other one instead.
+body: |-
+  *What one sees*
+
+  Two things stand together and give one value: an inner product, an integral of a product, a sum of products, the maps from one object to another. An operation acts on one of the two, and there it is in the way. In $\int_0^1x^2f'(x)\,dx$ one may know $f$ well and $f'$ hardly at all. In $\sum\frac{(-1)^n}n$ the absolute values have an infinite sum, but the sums of the signs alone stay bounded.
+
+  *The move*
+
+  (a) Say what the pair is, and which operation acts on which partner.
+
+  (b) Find the matching operation for the other partner. For an operator on a real or complex inner product space of finite dimension it is the adjoint, [[lin.spectral.adjoint]]. For a derivative under an integral it is again the derivative, with the opposite sign, [[ana.integral.parts]]. For sums it is a difference of neighbours.
+
+  (c) Write down what is left over, such as values at the two ends. Show that it is $0$, or keep it.
+
+  (d) Use what you know about the partner that now carries the operation, and what you know about the one that is free of it.
+
+  The hard step is to see that there is a pair at all. A single function is a product with $1$, and $1$ is the derivative of $x$. One must check that the matching operation exists, and that nothing is lost at the ends.
+
+  *The same move in different places*
+
+  | | Where it acts first | Where it acts then | What is gained |
+  |---|---|---|---|
+  | [[lin.spectral.isometry.proof|An operator that keeps all $\langle v,w\rangle$]] | $T$ on $v$, in $\langle Tv,Tw\rangle$ | $T^*$ on $Tw$, in $\langle v,T^*Tw\rangle$ | a condition without vectors: $T^*T=1$ |
+  | [[ana.approx.legendre.proof|A polynomial $f$ against $P_n$, integrated]] | $n$ derivatives in $P_n$ | $n$ derivatives on $f$ | $0$ if $f$ has a degree below $n$ |
+  | [[ana.series.dirichlet-test.proof|A series $\sum a_nb_n$ with falling $b_n$]] | $a_n=A_n-A_{n-1}$ is a difference | the differences $b_n-b_{n+1}$ | these are not negative and have a finite sum |
+  | [[grp.order.maps-induced-on-subgroups.proof-image-below-iff-below-preimage|An inclusion $f(A)\le B$ of subgroups]] | image, on $A$ | preimage, on $B$ | both maps keep inclusions |
+  | [[lin.bilinear.curry.proof|Linear maps from $U\otimes V$ to $W$]] | $V$ stands beside $U$, before the arrow | $V$ stands inside $\operatorname{Hom}(V,W)$, after the arrow | maps out of $U$ alone |
+  | [[grp.chars.frobenius.proof-by-adjunction|Maps from $V$ to an induced representation of $G$]] | $W$ is induced from $H$ to $G$ | $V$ is restricted from $G$ to $H$ | only the smaller group $H$ has to be respected |
+
+  In the first three rows the pair gives a number, in the fourth a true or false sentence, in the last two a set of maps. The operation changes too: a derivative remains a derivative, an image becomes a preimage, a difference changes its direction. What stays the same is the value of the pair, up to terms at the ends. So one may move back and forth, and use on each side what is easy there.
+
+  *Where it fails*
+
+  *There may be no matching operation.* Let $V$ be the space of all real sequences with only finitely many terms different from $0$, with $\langle x,y\rangle=\sum x_iy_i$. Let $Tx=(\sum x_i)\,e_0$, where $e_0=(1,0,0,\ldots)$. A partner $T^*$ would have to send $e_0$ to $(1,1,1,\ldots)$, and this is not in $V$. Step (b) fails. See [[lin.spectral.false-adjoint.witness]].
+
+  *Something may be left at the ends.* For $f(x)=g(x)=x$ on $[0,1]$ one finds $\int_0^1f'g=\frac12$, but $-\int_0^1fg'=-\frac12$. The difference is $f(1)g(1)-f(0)g(0)=1$. Whoever forgets step (c) proves that $\frac12=-\frac12$.
+
+  *The partner may serve in one direction only.* Let $f$ map a group $G$ of order $2$ to the group $1$. Then $f(A)\le B$ always says the same as $A\le f^{-1}(B)$. But from $B\le f(A)$ one cannot conclude $f^{-1}(B)\le A$: for $A=\{e\}$ and $B=1$ the first is true, and $f^{-1}(B)$ is all of $G$. The place in the pair matters.
+
+  *Not the same*
+
+  Ask whether the value stays the same. If it does, and only the operation changes its place, this is the move. If the whole question is replaced by its mirror image, see [[tech.dualise-the-statement]]. If two summations change places and no factor hands anything over, see [[tech.exchange-the-order]].
+
+  *Try it*
+
+  - [[prob.chains.reversible]]: the entries $p_{xy}$ need not be symmetric. For which inner product can the matrix $P$ be moved unchanged from one partner to the other?
+  - [[ana.hilbert.uncertainty]]: the left side is $\int\lvert f\rvert^2$, and no operation is to be seen in it. Where can one find a derivative?
+  - [[ana.series.abel]]: about the $a_n$ one knows only that their partial sums converge. What should stand in their place, and what happens to the powers of $x$?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.approx.legendre.proof
+- ana.hilbert.uncertainty
+- ana.integral.parts
+- ana.series.abel
+- ana.series.dirichlet-test.proof
+- grp.chars.frobenius.proof-by-adjunction
+- grp.order.maps-induced-on-subgroups.proof-image-below-iff-below-preimage
+- lin.bilinear.curry.proof
+- lin.spectral.adjoint
+- lin.spectral.false-adjoint.witness
+- lin.spectral.isometry.proof
+- prob.chains.reversible
+- tech.dualise-the-statement
+- tech.exchange-the-order
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.move-it-to-the-other-side
+  name: Move it to the partner
+  cue: Two things are paired, and an operation sits on the one where it is in the way.
+  move: Two things are paired, and an operation acts on one of them. Let a matching operation act on the other one instead.
+  near:
+  - tech.dualise-the-statement
+  - tech.exchange-the-order
+  - tech.telescope
+  - tech.replace-a-thing-by-what-it-does
+relations:
+- relation: confusable-with
+  target: tech.dualise-the-statement
+  reason: There a whole statement is turned round and gives another statement. Here one expression keeps its value, and
+    only the place of the operation changes.
+- relation: confusable-with
+  target: tech.exchange-the-order
+  reason: There two sums or integrals change places. Here one factor of a product gives an operation to the other factor.
+- relation: confusable-with
+  target: tech.telescope
+  reason: There a sum of differences collapses by itself. Here the differences are multiplied by other factors, so that
+    they have to be handed over first.
+- relation: confusable-with
+  target: tech.replace-a-thing-by-what-it-does
+  reason: There an object is known through all maps into it or out of it. Here such maps are rewritten, so that the difficult
+    construction no longer stands in them.

@@ -54,6 +54,14 @@ steps:
   title: Common divisors
   after:
   - s3
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: In a solution other than $(1,1,1)$ the largest number is replaced by the other root of its equation.
+    The largest number falls each time. So one must arrive at $(1,1,1)$.
+  distance: 1
+  span:
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Diophantine/Markov.lean
   declaration: Arche.Lessons.Diophantine.Markov.markov

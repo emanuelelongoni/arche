@@ -22,24 +22,24 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
 | Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
-| Reviewer | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
+| Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 
 This table decides which model holds a role. The skills mostly name the role; where one names a model, it follows this table. Older tickets and documents say "Fable" for the writer and "Sol" for the verifier or reviewer: read them as the roles above.
 
 **Sign with the model that ran, name and version**: "Opus 5.6", "GPT-6.3 Astra", "Fable 5.2", never "Opus", "Astra" or "Fable" alone. This holds for commits, claims, reviews and PR text, and for a subagent's work ("read by an Opus 5.6 subagent"). If you do not know which model you are, or which one a run used, say so. Leave signatures already written as they are.
 
-Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the mathematics, and Opus 5.6 subagents write the Sage replays and the Lean certificates. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
+Since 25 December 2026 the owner leaves missing Lean certificates, of old and new proofs, and the extensive reviews to GPT-6.3 Astra's batches, so that sessions here can give their time to ideas, designs and explanation. Where a piece of work cannot wait, Opus 5.6 subagents still write its Sage replay and its Lean certificate. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
-**Astra reviews in batches only (the owner, 24 December 2026).** Do not ask for a review on a pull request, neither with `/astra` nor with `@codex review`, and that holds for code too. This ends when the owner says that the API credits work. Until then:
+**Astra works in batches only (the owner, 24 and 25 December 2026).** It certifies proofs and reviews texts. Do not ask for a review on a pull request, neither with `/astra` nor with `@codex review`, and that holds for code too. This ends when the owner says that the API credits work. Until then:
 
-- Readings, pages and drills enter the queue for Astra by themselves when they are merged, and again when their text changes. Atoms do not: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
-- Do not hold a merge for the review. Write in the PR that no independent review has happened yet.
-- The owner starts the batches in Codex. The reviews arrive on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242). Check each finding on your text before you act on it, and answer there or in the PR that corrects it.
+- What is merged into `claude/inquiry-uniform-fibres` or `main` enters the work for Astra by itself: proofs without a certificate, and readings, treatises, pages, inquiries, designs and drills, again whenever their text changes. New atoms are reviewed only if someone asks: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
+- Nothing unverified goes online (the owner, 25 December 2026). Say in the PR what has no certificate and that no independent review has happened yet. A pull request that waits for Astra stays open and is not a draft; Astra then takes it first.
+- The owner starts the batches in Codex. Certificates arrive on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686), reviews on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242). Check each finding on your text before you act on it, and answer there or in the PR that corrects it.
 
-How batches work, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
+How batches work, how a certificate is accepted, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
 
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 

@@ -2,14 +2,14 @@
 """Reviews of our mathematics by GPT-6.3 Astra: what it has not read yet, and how to have it read.
 
     python3 tools/astra.py queue [--ref REF]                 what Astra has not read in its present wording
-    python3 tools/astra.py batch [--size N] [--ref REF]      the next N units, for a session in Codex
     python3 tools/astra.py want --pr N                       put the atoms a pull request changes into the queue
-    python3 tools/astra.py post UNIT --sha SHA --file FILE   post a review written in Codex, and record it
     python3 tools/astra.py mark UNIT ... --sha SHA --note T  record units that were read before this tool existed
     python3 tools/astra.py api --pr N | UNIT ...             have units read through the API (needs OPENAI_API_KEY)
     python3 tools/astra.py api ... --dry-run                 only show what would be sent, and the most it can cost
 
-A unit is one reading, one page of an atom, one file of drills, one family of drills, or one atom, with
+Batches in Codex take their work from here through tools/astra_work.py.
+
+A unit is one reading, one treatise, one inquiry or its design, one page of an atom, one file of drills, one family of drills, or one atom, with
 everything that belongs to it. `<kind>:<id>` names it: `reading:dev.grp.cosets.product-formula.size`,
 `page:grp.cosets.coset`, `drills:practise`, `family:squeeze`, `atom:grp.cosets.coset`.
 
@@ -51,10 +51,12 @@ TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
-KINDS = {"reading": "library/developments", "page": "library/pages", "drills": "library/drills",
+KINDS = {"reading": "library/developments", "treatise": "library/treatises", "inquiry": "library/inquiries",
+         "design": "docs/proposals/levels/designs", "page": "library/pages", "drills": "library/drills",
          "family": "library/drills/families"}
-ORDER = ["reading", "page", "drills", "family", "atom"]
-UNIT = re.compile(r"(reading|page|drills|family|atom):([A-Za-z0-9_][\w.-]*)")
+ORDER = ["reading", "treatise", "page", "inquiry", "design", "drills", "family", "atom"]
+ENDS = {"reading": "md", "treatise": "md", "page": "md"}  # the others are YAML
+UNIT = re.compile(r"(reading|treatise|inquiry|design|page|drills|family|atom):([A-Za-z0-9_][\w.-]*)")
 
 
 # ---- the text, from git ----
@@ -65,14 +67,21 @@ class Tree:
     def __init__(self, ref):
         self.sha = git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
         self.files = {}
-        for line in git("ls-tree", "-r", "-z", self.sha, "--", "library", "lean/Arche").split("\0"):
+        for line in git("ls-tree", "-r", "-z", self.sha, "--", "library", "lean/Arche",
+                        KINDS["design"]).split("\0"):
             if line:
                 meta, path = line.split("\t", 1)
                 mode, _, blob = meta.split()
                 if mode in ("100644", "100755"):  # no symbolic links
                     self.files[path] = blob
-        self.atoms = {Path(p).stem: p for p in self.files
+        self.atoms = {p[p.rindex("/") + 1:-5]: p for p in self.files
                       if p.startswith("library/atoms/") and p.endswith(".yaml")}
+
+        self.beside = {}  # reading: its own files, in the folder of its name
+        for p in self.files:
+            if p.startswith(f"{KINDS['reading']}/"):
+                name, below, _ = p.removeprefix(f"{KINDS['reading']}/").partition("/")
+                self.beside.setdefault(name if below else name.removesuffix(".md"), []).append(p)
 
     def read(self, path):
         return blob(self.files[path])
@@ -84,14 +93,7 @@ class Tree:
             stem, dot, end = name.rpartition(".")
             if stem == "README":
                 continue
-            if folder == KINDS["reading"] and end == "md":
-                out.append(f"reading:{stem}")
-            elif folder == KINDS["page"] and end == "md":
-                out.append(f"page:{stem}")
-            elif folder == KINDS["drills"] and end == "yaml":
-                out.append(f"drills:{stem}")
-            elif folder == KINDS["family"] and end == "yaml":
-                out.append(f"family:{stem}")
+            out += [f"{kind}:{stem}" for kind, place in KINDS.items() if folder == place and end == ENDS.get(kind, "yaml")]
         return sorted(out)
 
     def parts(self, unit):
@@ -101,7 +103,9 @@ class Tree:
             return [self.atoms[name]] if name in self.atoms else self.missing(unit)
         base = f"{KINDS[kind]}/{name}"
         if kind == "reading":
-            own = [p for p in self.files if p == f"{base}.md" or p.startswith(f"{base}/")]
+            own = self.beside.get(name, [])
+        elif kind == "treatise":
+            own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
         elif kind == "page":
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:
@@ -156,14 +160,14 @@ def git(*args, fails=False):
 
 # ---- records, on GitHub ----
 
-def gh(path, body=None):
-    args = ["gh", "api", f"repos/{REPO}/{path}"]
+def gh(path, body=None, method=None):
+    args = ["gh", "api", f"repos/{REPO}/{path}"] + (["-X", method] if method else [])
     if body is not None:
         args += ["--input", "-"]
     run = subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True)
     if run.returncode:
         raise RuntimeError(f"GitHub refused {path.split('?')[0]}: {run.stderr.strip()[:300]}")
-    return json.loads(run.stdout)
+    return json.loads(run.stdout or "null")
 
 
 def comments(issue):
@@ -438,19 +442,14 @@ def api(args):
 def main(argv=None):
     top = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = top.add_subparsers(dest="command", required=True)
-    for name in ("queue", "batch", "want", "post", "mark", "api"):
+    for name in ("queue", "want", "mark", "api"):
         p = sub.add_parser(name)
         p.add_argument("--ref", default="origin/main")
-        if name == "batch":
-            p.add_argument("--size", type=int, default=6)
         if name == "want":
             p.add_argument("--pr", type=int, required=True)
-        if name in ("post", "mark"):
+        if name == "mark":
             p.add_argument("units", nargs="+")
             p.add_argument("--sha", required=True)
-        if name == "post":
-            p.add_argument("--file", required=True)
-        if name == "mark":
             p.add_argument("--note", required=True)
         if name == "api":
             p.add_argument("units", nargs="*")
@@ -462,7 +461,7 @@ def main(argv=None):
     args = top.parse_args(argv)
     for unit in getattr(args, "units", []):
         if not UNIT.fullmatch(unit):
-            top.error(f"{unit} is not a unit; write reading:<id>, page:<id>, drills:<id>, family:<id> or atom:<id>")
+            top.error(f"{unit} is not a unit; write <kind>:<id>, with one of {', '.join(ORDER)}")
 
     if args.command == "api":
         if not args.pr and not args.units:
@@ -471,36 +470,17 @@ def main(argv=None):
     if args.command == "want":
         print(f"{want(pull_units(args.pr)[1], args.pr)} atoms asked for; the queue holds them once they are merged")
         return 0
-    if args.command in ("post", "mark"):
+    if args.command == "mark":
         tree = Tree(args.sha)
-        if args.command == "mark":
-            lines = [record(u, tree, way="earlier", review=args.note) for u in args.units]
-            print(comment(LEDGER, f"Read before this record was kept, at `{tree.sha[:9]}`. {quiet(args.note)}:\n\n"
-                          + "\n".join(f"- `{u}`" for u in args.units) + "\n", *lines))
-            return 0
-        if len(args.units) != 1:
-            top.error("post one unit at a time")
-        text = Path(args.file).read_text().strip()
-        if not text.startswith(f"## {NAME} review of `"):
-            sys.exit(f"astra: the review must begin with '## {NAME} review of `<sha>`: `<unit>`'")
-        print(comment(LEDGER, quiet(text) + "\n", record(args.units[0], tree, by=NAME, way="codex")))
+        lines = [record(u, tree, way="earlier", review=args.note) for u in args.units]
+        print(comment(LEDGER, f"Read before this record was kept, at `{tree.sha[:9]}`. {quiet(args.note)}:\n\n"
+                      + "\n".join(f"- `{u}`" for u in args.units) + "\n", *lines))
         return 0
 
     todo = queue(*present(args.ref, AHEAD if args.ref == "origin/main" else None), *records())
-    if args.command == "queue":
-        for unit, _, last in todo:
-            print(f"{unit}" + (f"  (changed since it was read at {last['sha'][:9]})" if last else "  (never read)"))
-        print(f"{len(todo)} units wait for {NAME}")
-        return 0
-    print(f"{min(args.size, len(todo))} of {len(todo)} waiting units")
-    for unit, tree, last in todo[:args.size]:
-        print(f"\n{unit}\n  commit {tree.sha}")
-        if last:
-            print(f"  read before at {last['sha']}; see {last['url']}")
-        for path in tree.parts(unit):
-            print(f"  {path}")
-        rest = tree.context(unit)
-        print(f"  rests on {len(rest)} files:\n    " + "\n    ".join(rest))
+    for unit, _, last in todo:
+        print(f"{unit}" + (f"  (changed since it was read at {last['sha'][:9]})" if last else "  (never read)"))
+    print(f"{len(todo)} units wait for {NAME}")
     return 0
 
 

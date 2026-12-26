@@ -29,6 +29,12 @@ annotations:
   - '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
   packaging:
   - 'Direct: a chain of equalities $L = HK \cap L = H(K \cap L) = H(K \cap H) = H$.'
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: $L$ contains $H$ and lies in $HK$, so $L=H(K\cap L)$. Since $K\cap L=K\cap H$ is inside $H$, the right
+    side is just $H$, and $L=H$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.dedekind-intermediate
   capability: apply
@@ -36,3 +42,10 @@ requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
   reason: Multiplication by elements inside H leaves H unchanged.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/DedekindByCosets.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.DedekindByCosets.cancellation_by_the_law
+  scope: 'Cancellation in an arbitrary group for H contained in L, both for a subgroup K and for any subset K containing
+    the identity. It follows the prose: L lies in LK = HK, the corollary on intermediate subgroups gives L = H(K
+    ∩ L) = H(K ∩ H), and H absorbs K ∩ H. The remark that all three hypotheses are needed points to another atom
+    and is left out.'

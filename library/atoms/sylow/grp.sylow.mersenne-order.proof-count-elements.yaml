@@ -39,8 +39,7 @@ references:
 - grp.sylow.normal-iff-unique
 annotations:
   uses_note:
-  - '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
-    [[grp.sylow.normal-iff-unique]].'
+  - '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]], [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Direct.
 requires:
@@ -49,11 +48,18 @@ requires:
   reason: The divisors of 2 to the k satisfying the congruence modulo q leave the two stated possibilities.
 - atom: grp.sylow.elements-of-order-p
   capability: apply
-  reason: In the larger case the subgroups of order q account for exactly the necessary number of elements
-    outside the 2-elements.
+  reason: In the larger case the subgroups of order q account for exactly the necessary number of elements outside
+    the 2-elements.
 - atom: grp.sylow.no-room-for-a-second-sylow
   capability: apply
   reason: The remaining elements make up a unique Sylow 2-subgroup.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: A unique Sylow subgroup is normal, for either prime.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ForcedOrders.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ForcedOrders.mersenne_order
+  scope: For k at least 2 and q = 2^k - 1 prime, in a group of order 2^k q the number of Sylow q-subgroups is 1
+    or 2^k, in the second case there is one Sylow 2-subgroup, and one of the two kinds is normal. The proof follows
+    the prose, with the count of the elements of order q taken from an earlier certificate. The remark that k is
+    prime is included but comes from Mathlib; the listed first cases are not treated separately.

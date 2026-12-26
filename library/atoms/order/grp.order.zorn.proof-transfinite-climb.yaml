@@ -27,6 +27,12 @@ annotations:
   - (O1), (O2), (O3) as quoted; the axiom of choice, in the form (b) of [[grp.order.choice-formulations]].
   packaging:
   - 'Contradiction: a climb that never stops, stopped by Hartogs'' lemma.'
+techniques:
+- atom: tech.more-things-than-places
+  citation: Without a maximal element one could always climb one step higher in $P$, along more ordinals than can
+    be injected into $P$. But all the steps of the climb are different elements of $P$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.order.choice-formulations
   capability: apply
@@ -34,3 +40,12 @@ requires:
 - atom: grp.order.chains-and-antichains
   capability: apply
   reason: The previously chosen increasing terms form a chain, so a strict upper bound is available.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/OrdinalClimbs.lean
+  declaration: Arche.Lessons.GroupProofs.Order.OrdinalClimbs.zorn_by_climbing
+  scope: 'Zorn''s lemma with chains nonempty, together with the remarks of the statement on the empty chain, the
+    empty poset and the integers. The climb of the outline is carried out in full: a chosen strict upper bound at
+    each stage gives a strictly increasing map on the ordinals. Of the quoted facts, the well-ordering of the ordinals
+    and Hartogs'' lemma, for the initial ordinal of the successor cardinal of P, come from Mathlib, and the recursion
+    is derived from Mathlib''s recursion on well-founded relations; it runs over all ordinals and is used below
+    h(P).'

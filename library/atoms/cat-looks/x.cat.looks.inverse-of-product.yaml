@@ -1,0 +1,28 @@
+id: x.cat.looks.inverse-of-product
+kind: problem
+cluster: cat-looks
+status: draft
+title: Undo a product without elements
+gist: Prove an equation between arrows of an internal group by calculating with its generalised elements.
+body: |-
+  Let $(M,m,e,i)$ be an internal group in a category with binary products and a terminal object. Let $p,q:M\times M\to M$ be the first and the second projection.
+
+  (a) Prove that $i\circ m=m\circ\langle i\circ q,i\circ p\rangle$, by calculating with the elements $p$ and $q$ of $M$.
+
+  (b) Prove that $i\circ i=1_M$ in the same way.
+
+  (c) Suppose that $i\circ m=m\circ\langle i\circ p,i\circ q\rangle$. Show that $m\circ\langle q,p\rangle=m$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.inverse
+  capability: apply
+  reason: The arrows from every object form a group.
+- atom: cat.pairing.components
+  capability: apply
+  reason: Pairs of arrows are composed component by component.
+cue: hinted
+difficulty:
+- coordination

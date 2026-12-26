@@ -40,8 +40,7 @@ references:
 - grp.free.finitely-generated-group
 annotations:
   uses_note:
-  - '[[grp.foundations.generated-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
-    [[grp.free.finitely-generated-group]].'
+  - '[[grp.foundations.generated-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.free.finitely-generated-group]].'
   packaging:
   - Direct.
 requires:
@@ -54,3 +53,12 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Expresses all cosets by words in the images of generators.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/QuotientsByCentreAndCyclic.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.QuotientsByCentreAndCyclic.quotient_inherits
+  scope: 'The four numbered parts for every normal subgroup of every group: generators (cyclic, at most k generators,
+    finitely generated), the commutator criterion and the abelian case, orders with periodicity and identities g^m
+    = e, and finiteness with divisibility of the orders. Words are pushed to the quotient letter by letter, and
+    the cosets of ab and ba are compared, as in the prose; Mathlib supplies the count of G as the order of G/N times
+    the order of N. The remarks after part 4 on implications that do not reverse, which the proof atom does not
+    treat, are left out.'

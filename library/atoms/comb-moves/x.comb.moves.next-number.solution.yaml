@@ -1,0 +1,63 @@
+id: x.comb.moves.next-number.solution
+kind: solution
+cluster: comb-moves
+status: draft
+title: Any number you like
+gist: The left edge of the powers of two consists of ones, five of them give 31 as the next value, and a term that
+  vanishes at the first five places gives every other value.
+body: |-
+  *The answer*
+
+  (a) $n^2=\binom n1+2\binom n2$, and the sum is $\binom{n+1}2+2\binom{n+1}3=\frac{n(n+1)(2n+1)}6$. (b) $P(x)=\binom x0+\binom x1+\binom x2+\binom x3+\binom x4$, and $P(5)=31$. (c) Yes, for every $c$.
+
+  *The argument*
+
+  *Step 1.* We have $n^2=\binom n1+2\binom n2$ and $1^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6$ for all $n\ge0$. The differences of $0,1,4,9,\ldots$ are $(n+1)^2-n^2=2n+1$. Their differences are $2$, and all further ones are $0$. So the left edge is $0,1,2,0,0,\ldots$, and part (a) of [[comb.moves.differences]] gives the first formula. By part (c), with $n+1$ in place of $n$, the sum $0^2+1^2+\cdots+n^2$ is
+  $$\binom{n+1}2+2\binom{n+1}3=\frac{(n+1)n}2+\frac{(n+1)n(n-1)}3=\frac{n(n+1)(2n+1)}6 .$$
+
+  *Step 2.* The polynomial $P(x)=\sum_{k=0}^4\binom xk$ is the only one of degree at most $4$ with the given values, and $P(5)=31$. For a whole number $n\le4$ the sum is the sum of a whole row of Pascal's triangle, $2^n$. For $n=5$ only $\binom55=1$ is missing. The difference of two such polynomials has degree at most $4$ and five zeros, so it is $0$.
+
+  *Step 3.* For every $c$ the polynomial $P(x)+(c-31)\binom x5$ has the values $1,2,4,8,16,c$. The binomial coefficient $\binom x5=\frac{x(x-1)(x-2)(x-3)(x-4)}{120}$ is $0$ at $0,1,2,3,4$ and $1$ at $5$. $\blacksquare$
+
+  *Remarks*
+
+  So the first terms alone say nothing about the next one. One has to know something about the rule, for instance that it is a polynomial of degree at most $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.moves.next-number
+requires:
+- atom: comb.moves.differences
+  capability: apply
+  reason: Values and the left edge of the table determine each other.
+- atom: comb.count.pascal
+  capability: apply
+  reason: Sums of binomial coefficients with a fixed lower index are known.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $n^2=\binom n1+2\binom n2$ and $1^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6$ for all $n\ge0$.
+  title: Squares
+- id: s2
+  output: The polynomial $P(x)=\sum_{k=0}^4\binom xk$ is the only one of degree at most $4$ with the given values,
+    and $P(5)=31$.
+  title: Five powers of two
+- id: s3
+  output: For every $c$ the polynomial $P(x)+(c-31)\binom x5$ has the values $1,2,4,8,16,c$.
+  title: A free choice
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Differences.lean
+  declaration: Arche.Lessons.Next.N7Moves.Differences.nextNumber
+  scope: 'All three parts: the left edge 0, 1, 2, 0, 0, …, both formulas for the squares and their sum, the polynomial
+    P of degree at most 4 with its values and P(5) = 31, and for every real c the polynomial P + (c - 31) binom(x,
+    5) with the values 1, 2, 4, 8, 16, c. P is shown to be the only such polynomial, since two polynomials of degree
+    at most 4 that agree at five places are equal.'

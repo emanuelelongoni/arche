@@ -39,6 +39,12 @@ annotations:
   - '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct; the property is transported along a lattice automorphism ([[tech.transport-structure-along-an-isomorphism]]).
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: An automorphism of $G$ moves the subgroups and respects inclusion, so it carries joins to joins and
+    meets to meets. If it fixes each subgroup of a family, it fixes their join and their meet.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.order.subgroup-lattice
   capability: apply
@@ -55,3 +61,11 @@ requires:
 - atom: grp.homs.characteristic-subgroup
   capability: apply
   reason: Characteristicity is exactly being fixed by all automorphisms.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/NormalSubgroupLattice.lean
+  declaration: Arche.Lessons.GroupProofs.Order.NormalSubgroupLattice.fixed_subgroups
+  scope: For any set of automorphisms of any group the fixed subgroups form a complete sublattice; if the set is
+    closed under inverses they are the subgroups carried into themselves; normal and characteristic subgroups are
+    the cases of inner and of all automorphisms. As in the prose, each automorphism acts as an automorphism of the
+    lattice of subgroups, and Mathlib supplies that such a map preserves suprema and infima. The example of the
+    integers in the rational numbers under doubling is included.

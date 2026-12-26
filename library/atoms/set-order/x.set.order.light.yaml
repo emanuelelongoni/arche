@@ -1,0 +1,29 @@
+id: x.set.order.light
+kind: problem
+cluster: set-order
+status: draft
+title: Before and after
+gist: On a line two rankings say which event can be the cause of which, and in the plane no finite number does.
+body: |-
+  An event is given by its time $t$ and its place $x$. Nothing is faster than light, and light runs through one unit of length in one unit of time. So an event $(t,x)$ can act on the event $(t',x')$ if and only if the distance of $x$ and $x'$ is at most $t'-t$. Write $(t,x)\le(t',x')$ in this case.
+
+  (a) Let the places be the points of a line, so that $x$ is a real number. Show that the order of all events has dimension $2$.
+
+  (b) Let the places be the points of a plane. Show that no finite number of rankings determines the order of all events.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.scales
+  capability: apply
+  reason: Two scales give two rankings.
+- atom: set.order.crossed
+  capability: apply
+  reason: Crossed pairs need many rankings.
+exercises:
+- atom: set.order.crossed
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,253 @@
+title: Setting things equal
+question: How is something made by setting things equal?
+answer: >-
+  One asks for the best map out under which the things agree. What this gives depends on the category. More may become equal than was asked, and something new
+  may arise that was not there before. Two things are glued along a third by putting them side by side and setting equal. In the same way every diagram is
+  glued, in each category that has the sums and the quotients.
+belongs: >-
+  A reading belongs if something is described by the maps out of it that respect certain equations. Things described by the maps into them belong to matching.
+  How single spaces and rings are glued has inquiries of its own.
+readings:
+  - id: what-cost-force-agreement
+    question: What does it cost to force an agreement?
+    role: spine
+    answer: >-
+      One looks for a map $q$ out of $Y$ with $q\circ f=q\circ g$, through which every other such map passes in exactly one way. It is called the coequaliser of
+      $f$ and $g$. The price is everything that follows from the request in the given category, and nothing else. Two things stay different as soon as one
+      allowed map keeps them apart.
+    opening: >-
+      Take the numbers $0,1,2,\dots$ with their addition, and let $2=5$. Then also $3=6$ and $4=7$, since one may add. How many different numbers are left? On a
+      clock with three hours it would be three. But there are five. The numbers $0$ and $1$ keep to themselves, and the others go round in a circle of three.
+      You have met this in school. Divide $1$ by $148$. After $k$ steps the remainder is that of $10^k$, and $10^2$ and $10^5$ have the same. The remainders are
+      $1,10,100,112,84,100,112,84,\dots$, two before the circle and three on it, and $\frac1{148}=0.00\,675\,675\dots$
+    able:
+      - find a coequaliser of sets, groups or monoids that is given by a few equations, in simple cases
+      - prove by one map that two elements remain different
+      - say why the same request has different answers in different categories
+    needs:
+      best-solution/category-of-solutions: A best solution, here among the maps that agree on given pairs.
+      maps/forget: Equivalence relations and their classes.
+      quotient-group/blocks-that-multiply: Normal subgroups and quotient groups.
+    helps:
+      presentations/what-largest-group-obeys-given: Each relation in a presentation is such a request.
+    atoms: [cat.forks.coequaliser, cat.forks.descent, cat.coequalisers.groups, cat.cocomplete.monoids, cat.glue.two-is-five]
+    shows:
+      terms: [cat.coequalisers.coequaliser, cat.forks.cofork]
+      proofs: [cat.coequalisers.groups.proof, cat.glue.two-is-five.proof]
+      examples: [cat.forks.discount.witness]
+      refutes: [cat.forks.discount]
+    leaves:
+      cat.forks.labels: The step from the given pairs to all pairs that follow, a line in the proof for sets.
+      cat.forks.respects: The same step for any relation.
+      cat.forks.folders: One small example of classes.
+      cat.forks.kernel-pair: Every equivalence relation is given by such a pair of maps. It returns in *Why must one also say that $x=x$?*
+      cat.coequalisers.groups-quotient: Coequalisers of groups are quotients, contained in the theorem that constructs them.
+      cat.coequalisers.spaces: For spaces see *How are points glued?*
+      cat.quotients.class-law: Maps out of the set of classes, known from *What does a map forget?*
+      cat.quotients.class-test: When two classes are equal, known.
+      top.limits.kernel-pair.underlying: Belongs with quotients of spaces.
+    leads:
+      gluing-cats/can-something-new-arise: Here numbers disappeared. It can also go the other way.
+      presentations/what-largest-group-obeys-given: A group given by generators and relations is a free group in which certain words are set equal. It is a coequaliser of two homomorphisms between free groups.
+      division/what-powers-do: The powers of $10$ modulo $148$ come back to $100$ and never to $1$. When a power returns to $1$ is the question for numbers without a common divisor.
+    note: >-
+      The page begins with the numbers and not with a definition, because the five is a surprise that everybody can check. The wrong turn: $2=5$, so $0=3$. It
+      breaks at the word subtract. Send $0$ to *none* and each other number to *some*, where some and some is some. This map respects addition, makes $2$ and
+      $5$ equal, and keeps $0$ and $3$ apart. A second one, shorter: make everything equal. This is an agreement, but no finer map passes through it,
+      [[cat.forks.discount]]. The proof that teaches most is step 1 of the proof of [[cat.coequalisers.groups]]. A homomorphism agrees on $f$ and $g$ exactly if
+      its kernel contains the smallest normal subgroup with all $f(x)g(x)^{-1}$. For sets put beside it that "has the same value" is itself an equivalence
+      relation. Of [[cat.cocomplete.monoids]] take parts 1 and 2. A congruence is explained here, on the five classes, and not by normal subgroups, because the
+      classes have different sizes. For groups say that congruences are the cosets of normal subgroups. The price is counted in things that become equal. The
+      picture for the whole inquiry is a string of beads $0,1,2,\dots$, bent so that bead $5$ lies on bead $2$. Draw it once for each part of
+      [[cat.glue.two-is-five]]. Among sets only two beads touch. Among partial orders the beads from $2$ to $5$ are pressed together. Among monoids the rest of
+      the string is wound round the circle. Among groups the string has no beginning, and all of it lies on the circle. The page ends with
+      x.cat.glue.how-many-left.
+
+  - id: can-something-new-arise
+    question: Can something new arise when things are set equal?
+    role: spine
+    answer: >-
+      Yes. If the two ends of an arrow become one object, the arrow can follow itself, and one arrow gives infinitely many. Still nothing is there without need.
+      All that is new in the examples is composed of old arrows. A functor out of the result is always known from its values on the old arrows.
+    opening: >-
+      A category has two objects $A$ and $B$ and three arrows, the two identities and one arrow $a$ from $A$ to $B$. Now let $A=B$. How many arrows are there?
+      Two, one thinks, since the two identities become one and nobody has added anything. But now $a$ ends where it begins. So $a$ can follow $a$, and there are
+      $a\circ a$, $a\circ a\circ a$ and so on without end.
+    able:
+      - find the category that arises when objects of a small category are made equal, in simple cases
+      - distinguish epic from surjective for a map out of which something new was made
+      - say how the free group on two letters comes from gluing
+    needs:
+      gluing-cats/what-cost-force-agreement: Coequalisers.
+      same-everywhere/what-functor: Functors, the arrows between small categories.
+      through-maps/group-category: Groups and monoids as categories with one object.
+      free/which-maps-free-group-allow: Homomorphisms out of a free group are free choices of values, for the last case.
+    atoms: [cat.coequalisers.epic, cat.glue.loop]
+    shows:
+      proofs: [cat.glue.loop.proof]
+      examples: [cat.glue.false-onto.witness]
+      refutes: [cat.glue.false-onto]
+    leaves:
+      cat.coequalisers.unique: The uniqueness of a best solution.
+      cat.coequalisers.quotients-compared: Epic arrows and quotients compared in general. Its part on the positive integers and the positive fractions is worth a line.
+    leads:
+      gluing-cats/why-say-x-is-x: When is a quotient a set of classes after all?
+      presentations/what-largest-group-obeys-given: Separate arrows, each with an inverse, whose ends are all made one point give the free group on them, by part (c) of [[cat.glue.loop]]. Relations are set equal afterwards.
+      van-kampen/what-if-overlap-two-pieces: The circle is an interval whose ends are made equal, and its loops up to deformation are counted by the integers, as in part (b) of [[cat.glue.loop]]. Here the two are only alike. That the likeness has a reason is a theorem on spaces, which needs a proof of its own.
+    note: >-
+      The wrong turn: a quotient consists of classes of old things, so it is never larger. For sets, groups, monoids and spaces this is right. It breaks because
+      the values of a functor need not be closed under composition. Two arrows that did not meet before can meet afterwards. In the old category $a\circ a$ does
+      not exist, so nothing goes to it. Small categories are themselves objects here, with functors as arrows, and the page says this in a paragraph. To make
+      $A$ and $B$ equal is a coequaliser of the two functors from a category with one arrow that choose $A$ and $B$. That the powers of $a$ are different is
+      seen from the functor that sends $a$ to $1$. Every coequaliser is epic, [[cat.coequalisers.epic]], with its proof of two lines, and here the reader sees
+      that epic does not mean surjective. That all arrows of a coequaliser are composed of values is true in general. For it, factor the coequaliser through the
+      category that its values generate and use that it is epic. This is not in an atom and can be left out. The proof that teaches most is part (a) of
+      [[cat.glue.loop]]. A functor that closes the arrow is one arrow from an object to itself, and its powers are determined. Part (b) follows with the same
+      words, and the lead to the circle uses it. Part (c) is told in words and needs no new idea. Take $J$ not empty, since otherwise there is no object to make
+      equal. In part (d) the same request in the world of preorders gives a single point, because there is no room for a second arrow. The picture: an arrow
+      whose head is bent to its tail. The powers of $a$ are the string of beads $0,1,2,\dots$ itself, so the numbers with which the inquiry began are made by
+      gluing. The page ends with x.cat.glue.small-category. Give a hint for its part (c), that words may only alternate.
+
+  - id: why-say-x-is-x
+    question: Why must one also say that $x=x$?
+    role: spine
+    answer: >-
+      Because an equation is used inside products, next to elements that stay as they are. If a list of pairs contains $(x,x)$ for every $x$ and is closed under
+      products and inverses, then for groups it is already an equivalence relation that respects products. The quotient of the set is then the quotient group.
+      Each request can be completed in this way, and the homomorphisms that satisfy it stay the same.
+    opening: >-
+      In the group $S_3$ let the exchange $t=(1\,2)$ be the same as $e$. As a set, five elements are left. As a group only one is left. Both counts are right.
+      What does the second use that the first does not? No second equation about $t$ has been given. The equations that make the difference say $g=g$, and
+      nobody would write them down.
+    able:
+      - complete a list of equations in a group by the trivial ones, form all products and inverses, and read off the quotient
+      - say why groups need no chains once the list contains the trivial equations and is closed under products and inverses, and why monoids may need them
+      - recognise a congruence as such a list of pairs
+    needs:
+      gluing-cats/what-cost-force-agreement: Coequalisers of sets and of groups.
+      quotient-group/blocks-that-multiply: Which equivalence relations respect products.
+      quotient-group/cosets-form-a-group: The classes form a group.
+    helps:
+      quotient-group/testing-normality: Why conjugates appear as soon as something is set equal to $e$.
+    atoms: [cat.glue.reflexive, grp.products.diagonal-subgroup]
+    shows:
+      proofs: [cat.glue.reflexive.proof]
+      examples: [cat.coequalisers.groups-and-sets]
+    leads:
+      gluing-cats/what-glued-along-what: So far one thing was glued to itself. Now two.
+      direct/subgroups: The normal subgroups of $G$ belong to the subgroups of $G\times G$ that contain all $(g,g)$. So a group with more than one element is simple exactly if the subgroup of all $(g,g)$ is maximal. This is the theorem [[grp.products.diagonal-subgroup]].
+    note: >-
+      The question is meant seriously, and the opening must show this before the reader smiles. The answer to the opening: multiply $g=g$, $t=e$ and
+      $g^{-1}=g^{-1}$, and you get $gtg^{-1}=e$. So the other two exchanges are $e$ as well, and all rotations are products of two exchanges. The first count
+      uses $g=g$ only to leave $g$ where it is. It never multiplies by it. The wrong turn: take the pairs, close them to an equivalence relation, and multiply
+      classes. It comes directly after the opening. It breaks at the first product. The elements $e$ and $t$ are in one class. For $s=(1\,3)$ the products $se$
+      and $st$ should be in one class too, but each of them is alone in its class, [[cat.coequalisers.groups-and-sets]]. The proof that teaches most is part (a)
+      of [[cat.glue.reflexive]]. Two products of three factors give the way back and the chain. The atom speaks of two homomorphisms with a common section. The
+      proof uses only that the pairs form a subgroup with all $(y,y)$ in it, so state it like this and mention the section as the usual source. How a list is
+      completed: take the subgroup of $Y\times Y$ generated by the given pairs and all $(y,y)$. For a homomorphism $k$ the pairs with $k(a)=k(b)$ form a
+      subgroup that contains all $(y,y)$, so $k$ respects the old list exactly if it respects the new one. The classes are then the cosets of the smallest
+      normal subgroup of the first page. Part (c) of the atom does the same with a sum and stands in a margin note. Of part (b) show the example of the beads
+      and state the rest. The picture: the board $S_3\times S_3$ with $36$ squares and its diagonal filled. Add the one square $(t,e)$ and generate, and the
+      board is full. Add $(c,e)$ with a rotation $c$ instead, and $18$ squares are filled, two blocks of nine if the elements are ordered by sign. The string of
+      beads returns in x.cat.glue.congruence, which ends the page. Part 1 of [[grp.products.diagonal-subgroup]] is what the picture shows in general. Its other
+      parts are not needed. That every equivalence relation on a set is given by its own pairs is [[cat.forks.kernel-pair]]. That for a congruence these pairs
+      are such a list is part (d) of the last problem. Before it pose the rotation $c$ in $S_3$ as a short drill.
+
+  - id: what-glued-along-what
+    question: What is left of two things when they are glued along a third?
+    role: spine
+    answer: >-
+      The third thing $Z$ has a map to each of the two. Put $X$ and $Y$ side by side and set the two images of each point of $Z$ equal. The result is the
+      pushout, and a map out of it is a pair of maps that agree on $Z$. Whether $X$ and $Y$ survive in it depends on the category and on the two maps.
+    opening: >-
+      Glue a group with two elements to a group with three along the integers, by making a generator of one equal to a generator of the other. Nothing is left,
+      since $g^2=e$ and $g^3=e$ give $g=e$. Now glue a cyclic group with four elements to one with six along a group with two elements, by making their elements
+      of order two equal. Nobody says that elements of the two groups commute. This time both survive whole, and the result is infinite. It is the group of all
+      $2\times2$ matrices with integer entries and determinant $1$.
+    able:
+      - describe the maps out of a glued set, group or ring as pairs that agree
+      - find the pushout of small sets and of cyclic groups
+      - decide whether a part survives, for sets if one map is injective, for groups if both are, and in examples otherwise
+    needs:
+      gluing-cats/what-cost-force-agreement: Coequalisers, the second step of gluing.
+      uniqueness/what-product-look-like-twelve: Sums as products with the arrows turned round.
+      free/which-maps-free-group-allow: Words, and homomorphisms given by free choices.
+    helps:
+      gluing-spaces/how-gluing-matching-work-with: The same for spaces, with pictures.
+    atoms: [cat.pushouts.from-coproduct, cat.pushouts.sets, cat.pushouts.groups, cat.glue.survives, grp.trees.amalgam-normal-form]
+    shows:
+      terms: [cat.pushouts.pushout]
+      proofs: [cat.pushouts.from-coproduct.proof, cat.glue.survives.proof]
+      examples: [cat.glue.false-survive.witness, grp.trees.eg-sl2z]
+      refutes: [cat.glue.false-survive]
+    leaves:
+      cat.pushouts.corner-colimit: With the arrows in the other direction nothing new arises, an exercise.
+      cat.pushouts.union: The union of two sets is glued along their common part, a line in the text.
+      top.limits.pushout.factor: Belongs to *How do gluing and matching work with spaces?*
+      top.limits.pushout.finest: Belongs with spaces.
+      top.limits.pushout.test: Belongs with spaces.
+    leads:
+      gluing-cats/how-all-colimits-built: Three things and more, and rows without end.
+      trees/what-product-over-common-subgroup: The group glued from two groups along a common subgroup acts on a tree. The normal forms that are only quoted here are proved there, and they show that a certain graph is a tree.
+      van-kampen/what-group-union: Under the hypotheses stated there the loops of a union form such a glued group. This is a theorem.
+      tensors/what-changes-over-ring: The ring glued from two commutative rings along a third is their tensor product. Whether a part survives is then a question about tensor products. This is a theorem that no atom states yet.
+    note: >-
+      The sum of two groups is their free product, introduced here by its property, a homomorphism out of it is a pair of homomorphisms, and as words in which
+      elements of the two groups alternate. The wrong turn before the main one: glue inside the product of the two groups, which would give $12$ elements. There
+      the two groups commute, which nobody asked for. The main wrong turn: the first case failed because the maps from $\mathbb Z$ to the two groups are not
+      injective. So if $Z$ lies in both, both survive. It is true for sets, by [[cat.glue.survives]], where one injective map is enough to save the other side.
+      It is true for groups, which is a theorem with normal forms, [[grp.trees.amalgam-normal-form]], quoted with its idea. It breaks for commutative rings.
+      Where $2$ has an inverse, $y=\frac12\cdot2y=0$, [[cat.glue.false-survive]]. The proof that teaches most is step 2 of the proof of
+      [[cat.pushouts.from-coproduct]]. Pairs that agree on $Z$ are the same as maps out of the sum that agree on two arrows, so nothing new has to be found.
+      That the matrices are glued from four and six elements is quoted from [[grp.trees.eg-sl2z]]. The picture: two strings of beads that share some beads.
+      Under it three verdicts, for sets, groups and rings. The page ends with x.cat.glue.two-groups. The older problem x.cat.pushouts.sets gives practice before
+      it.
+
+  - id: how-all-colimits-built
+    question: How is a whole diagram glued into one thing?
+    role: spine
+    answer: >-
+      Put all things of the diagram side by side, and set each $x$ equal to its image along each arrow. A second sum, with one part for each arrow, turns all
+      these requests into one. So two sums and one coequaliser do it, in every category that has them. The recipe is the mirror image of the recipe for limits.
+      What it gives must be found anew in each category.
+    opening: >-
+      Take endlessly many copies of the integers and nothing else. Set each number $n$ of the first copy equal to $2n$ in the second, each $n$ of the second
+      equal to $3n$ in the third, then to $4n$ in the fourth, and so on. What have you got? All fractions. The number $n$ in the copy with number $k$ is $\frac
+      n{k!}$. The number $1$ of the second copy was there from the beginning. By the gluing it has become one half of the first $1$.
+    able:
+      - write the colimit of a diagram of sets as the islands of a graph
+      - find the colimit of a row of copies of the integers
+      - give a category that has all finite limits and not all finite colimits
+    needs:
+      gluing-cats/what-cost-force-agreement: Coequalisers.
+      gluing-cats/what-glued-along-what: Sums followed by a coequaliser.
+      matching/how-all-limits-built-from: The recipe for limits, which is turned round here.
+      forgetting/what-turning-all-arrows-round: What the turning proves, and what it does not.
+    atoms: [cat.cocomplete.few-colimits, cat.cocomplete.disjoint-unions, cat.cocomplete.standard, cat.limits.dual, cat.glue.rationals]
+    shows:
+      terms: [cat.limits.colimit]
+      proofs: [cat.cocomplete.few-colimits.proof-by-duality, cat.glue.rationals.proof]
+      examples: [cat.cocomplete.from-limits.witness]
+      refutes: [cat.cocomplete.from-limits]
+    leaves:
+      cat.cocomplete.abelian: A row in the table of categories. Sums and images are enough there.
+      cat.cocomplete.free-ring: The free ring on a set belongs to *What does it mean to be free on something?*
+      cat.cocomplete.rings: A row in the table of categories.
+      cat.limits.familiar-dual: Sums and coequalisers as colimits, a drill.
+      cat.limits.copy: Copies of a limit are limits, for a line on uniqueness.
+    leads:
+      free-forget/what-right-adjoint-preserve: Which functors keep all that is made in this way? Those that have a right adjoint do.
+      kill/units: A ring map out of the fractions is known from the integers. Here the fractions are made from integers, and only their addition is used.
+      infinite-abelian/which-abelian-groups-can-always: A homomorphism from the fractions to $T$ is a sequence in $T$ in which every member is divided further and further. If every element of $T$ can be divided by every positive integer, each element begins such a sequence.
+    note: >-
+      Directly after the opening come the easiest case, the example with a loop in [[cat.cocomplete.standard]], drawn as four points with two islands, and the
+      recipe carried out once on the row of the opening, for sets. To add elements of two copies one moves both to a later copy, and this is why sets and groups
+      give the same here and not for $S_3$. Claim it only for this row. The wrong turn comes last: limits have been built, everything is mirrored, so whoever
+      has all finite limits has all finite colimits. It breaks at the word whoever. The mirror image of a theorem on a category speaks of the opposite category.
+      The integers $n\le0$ in their order have a greatest element and all minima of two, but no least element, [[cat.cocomplete.from-limits]]. So the empty
+      diagram has no colimit, and the sum of nothing counts too. The proof that teaches most: tell [[cat.cocomplete.few-colimits]] first directly, in three
+      lines. A map out of the sum that agrees on the two arrows is a family of maps that fits every arrow of the diagram. Then show the proof by duality as the
+      reason why nothing had to be done. Of [[cat.cocomplete.disjoint-unions]] use part 1. The table in [[cat.cocomplete.standard]] is shown with the rows for
+      sets and abelian groups filled. In a sum of infinitely many abelian groups only finitely many entries are not zero, a sentence. The picture: a row of
+      strings of beads, each bead of the first string lying on every second bead of the next, then on every third. The page ends with x.cat.glue.other-factors,
+      whose last part turns a colimit into a limit of maps out.

@@ -78,11 +78,21 @@ references:
 - grp.sylow.normal-iff-unique
 annotations:
   uses_note:
-  - '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
-    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
-    [[grp.actions.orbit-stabiliser-index]].'
+  - '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]], [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - 'Direct: a count, then two inclusions, then an index.'
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: An invertible matrix is built column by column. Column $i+1$ may be any vector outside the span of the
+    first $i$, so there are $q^n - q^i$ choices, and the numbers are multiplied.
+  distance: 1
+  span: whole
+- atom: tech.stabilise-a-flag
+  citation: Products of $j$ matrices $u - I$ with $u \in U$ reach exactly the vectors of $V_{n-j}$. So a matrix
+    that normalises $U$ keeps every space of the standard flag and is upper triangular.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.linear.order-of-gl
   capability: apply
@@ -108,3 +118,11 @@ requires:
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
   reason: The same index counts complete flags, whose conjugation map is equivariant.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/GeneralLinearByOrder.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.GeneralLinearByOrder.sylow_of_gl
+  scope: All three parts for every finite field F of characteristic p, with q the number of its elements, and every
+    n. A flag is written with its two ends 0 and F^n added. The order of GL_n is Mathlib's count of the bases, and
+    the normaliser is found from the subspaces reached by products of strictly upper triangular matrices, as in
+    the prose. The number of the flags is read off the bijection with the Sylow subgroups instead of a second use
+    of orbits and stabilisers.

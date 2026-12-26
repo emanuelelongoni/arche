@@ -1,0 +1,23 @@
+id: ana.recurrence.own-piece
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: The number of pieces is the mean wait
+gist: If a step keeps a measure of total size one, the space is cut into k pieces of positive size and almost every
+  point visits every piece, then a point needs on average exactly k steps to be back in its own piece.
+body: |-
+  Let $\mu(X)=1$, and let $T:X\to X$ preserve $\mu$. Let $X$ be the disjoint union of the measurable sets $A_1,\ldots,A_k$ with positive measures. For $x\in A_i$ let $R(x)=r_{A_i}(x)$ be the number of steps after which $x$ is in its own piece again. Then
+  $$\int_XR\,d\mu\le k,$$
+  and equality holds if and only if almost every point visits every piece.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.mean-wait
+  capability: read
+  reason: The mean wait for one region.
+relations:
+- relation: uses
+  target: ana.recurrence.mean-wait
+  reason: The formula is added over all pieces.

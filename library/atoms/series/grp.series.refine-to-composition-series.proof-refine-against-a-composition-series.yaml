@@ -62,8 +62,8 @@ requires:
   reason: Get equivalent refinements of the given series and the comparison composition series.
 - atom: grp.series.composition-iff-unrefinable
   capability: apply
-  reason: Use that the refinement of a composition series can only repeat its terms, leaving precisely its
-    old nontrivial factors.
+  reason: Use that the refinement of a composition series can only repeat its terms, leaving precisely its old nontrivial
+    factors.
 - atom: grp.series.refinement
   capability: apply
   reason: Keep the terms of the originally repetition-free series while removing repeated terms of its refinement.
@@ -73,3 +73,13 @@ requires:
 - atom: grp.series.splicing-series
   capability: apply
   reason: Turn the part of a composition series above a normal subgroup into a composition series for the quotient.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineToComposition.lean
+  declaration: Arche.Lessons.GroupSeries.RefineToComposition.refine_against_composition_series
+  scope: 'Both numbered parts of the theorem, for an arbitrary group with a composition series C: every subnormal
+    series without repeated terms is at most as long as C and has a refinement that is a composition series, and
+    every subnormal subgroup and every quotient by a normal subgroup has a composition series. As in the prose,
+    Schreier''s theorem gives equivalent refinements and the refinement of C has no new terms because C is unrefinable;
+    the formal proof deletes the repeated terms on both sides, which gives back C itself, where the prose counts
+    the simple and the trivial factors. The two remarks after the numbered parts, that the hypotheses are needed,
+    are not formalised.'

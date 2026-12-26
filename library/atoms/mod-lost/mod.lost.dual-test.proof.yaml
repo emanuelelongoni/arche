@@ -1,0 +1,49 @@
+id: mod.lost.dual-test.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Extend from the image
+gist: A map that vanishes on the image of f lives on the image of g, and there it can be extended.
+body: |-
+  *The argument*
+
+  By [[mod.lost.divisible-injective]] homomorphisms to $\mathbb Q/\mathbb Z$ can be extended from subgroups.
+
+  *Step 1.* Part (a) holds. If $a$ has the finite order $k>1$, send $a$ to the class of $\frac1k$. If the order is infinite, send $a$ to the class of $\frac12$. This is a homomorphism on $\langle a\rangle$. Extend it to $A$.
+
+  *Step 2.* Let the first sequence be exact at $B$. Then $gf=0$, so $f^*g^*=0$. Let $\psi\in B^*$ with $\psi f=0$. Then $\psi$ vanishes on $f(A)=\ker g$. So $\psi=\psi'g$ with a homomorphism $\psi':g(B)\to\mathbb Q/\mathbb Z$ [[mod.kernel.image]]. Extend it to $\chi\in C^*$. Then $\psi=\chi g=g^*(\chi)$.
+
+  *Step 3.* Let the second sequence be exact at $B^*$. If $gf(a)\ne0$ for some $a$, then by (a) some $\chi\in C^*$ has $\chi(gf(a))\ne0$, against $f^*g^*=0$. So $f(A)\subseteq\ker g$. If $b\in\ker g$ is not in $f(A)$, then by (a), applied to $B/f(A)$, there is $\psi\in B^*$ with $\psi f=0$ and $\psi(b)\ne0$. By assumption $\psi=\chi g$ with $\chi\in C^*$, so $\psi(b)=\chi(g(b))=0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.dual-test
+requires:
+- atom: mod.lost.divisible-injective
+  capability: apply
+  reason: The group Q/Z is divisible, so it is injective.
+- atom: mod.kernel.image
+  capability: apply
+  reason: A map that vanishes on a kernel factors through the image.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A single element
+- id: s2
+  output: Let the first sequence be exact at $B$.
+  title: From below to above
+- id: s3
+  output: Let the second sequence be exact at $B^*$.
+  title: From above to below
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/DualTest.lean
+  declaration: Arche.Lessons.Next.N9Lost.DualTest.dual_test
+  scope: Parts (a) and (b) for all abelian groups, by the three steps of the prose, with the values 1/k and 1/2
+    in Step 1 and the quotient B/f(A) in Step 3. Q/Z is Mathlib's AddCircle over the rational numbers with the period
+    1.

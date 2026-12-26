@@ -1,0 +1,41 @@
+id: nt.spread.false-infinite.witness
+kind: witness
+cluster: nt-spread
+status: draft
+title: The squares
+gist: There are infinitely many squares, and the sum of their reciprocals stays at two or less.
+body: |-
+  *The example*
+
+  Let $M$ be the set of the squares $1,4,9,16,\ldots$. It is infinite. By [[nt.functions.reciprocal-squares]] every finite sum of reciprocals of different squares is at most $2$.
+
+  *Where the claim goes wrong*
+
+  The number of summands grows, but the summands become small. What decides is how fast they do so.
+
+  *What is true*
+
+  For the primes the sums of the reciprocals do pass every bound [[nt.primes.reciprocals]]. This says more than that there are infinitely many primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.spread.false-infinite
+requires:
+- atom: nt.functions.reciprocal-squares
+  capability: apply
+  reason: It bounds the sum of the reciprocal squares by two.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-claim-goes-wrong
+  title: Where the claim goes wrong
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Shares.lean
+  declaration: Arche.Lessons.Next.N5Primes.Shares.false_infinite
+  scope: The set of the positive squares is infinite and every finite sum of reciprocals of its elements is at most
+    2 (from the certificate of nt.functions.reciprocal-squares), so the general claim is refuted. For the primes
+    the finite sums are unbounded, and any set with unbounded sums is infinite. The comment on how fast the summands
+    become small is not formalised.

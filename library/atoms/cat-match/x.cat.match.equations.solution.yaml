@@ -1,0 +1,54 @@
+id: x.cat.match.equations.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: A number line with two ones
+gist: The two inclusions that are epic are no equalisers, and the other three are, one of them through a monoid
+  in which the number one occurs twice.
+body: |-
+  *The argument*
+
+  *Step 1.* The inclusions in (a) and (b) are equalisers. In (a) take the sign $S_3\to\{1,-1\}$ and the trivial homomorphism. In (b) take the homomorphisms $\lambda,\mu:S_3\to S_4$, where $\lambda$ permutes $1,2,3$ and fixes $4$, and $\mu(y)=(3\,4)\lambda(y)(3\,4)$. They are the homomorphisms of [[cat.match.subgroup]] and agree exactly at $e$ and $(1\,2)$. By [[cat.equaliser-examples.monoids]] the inclusions are equalisers.
+
+  *Step 2.* The inclusions in (c) and (e) are epic and not isomorphisms, so by [[cat.equalisers.epic]] they are not equalisers. For (c) this is [[cat.group.nat-int]]. For (e) let $g,h:\mathbb Q\to R$ be homomorphisms of rings that agree on the integers. For $n\ge1$ both $g(\frac1n)$ and $h(\frac1n)$ are inverse to $g(n)=h(n)$ in $R$, and an inverse is unique. So $g(\frac mn)=h(\frac mn)$ for all fractions. The inclusions are not surjective, so they are no isomorphisms.
+
+  *Step 3.* The inclusion in (d) is an equaliser. Let $N=\{0,1,1',2,3,\dots\}$, in which each element has its number as size, and $1$ and $1'$ have the size $1$. Let $0$ be neutral, and let the sum of two elements other than $0$ be the number that is the sum of their sizes. This sum is at least $2$, so it is one element of $N$. The operation is associative: if one of three elements is $0$, it can be left out, and otherwise both sides are the sum of the three sizes. Let $f$ send each number to the element with the same name, and let $g$ do the same, except that $g(1)=1'$. Both are homomorphisms, since a sum of two numbers other than $0$ is never $1$. They agree at all numbers except $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.equations
+requires:
+- atom: cat.match.subgroup
+  capability: apply
+  reason: Two homomorphisms agree exactly on a given subgroup.
+- atom: cat.equalisers.epic
+  capability: apply
+  reason: It excludes the epic inclusions.
+- atom: cat.group.nat-int
+  capability: apply
+  reason: The natural numbers are epic in the integers.
+- atom: cat.equaliser-examples.monoids
+  capability: apply
+  reason: The set of agreement is an equaliser.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inclusions in (a) and (b) are equalisers.
+  title: Two subgroups
+- id: s2
+  output: The inclusions in (c) and (e) are epic and not isomorphisms, so by [[cat.equalisers.epic]] they are not
+    equalisers.
+  title: Two epic inclusions
+- id: s3
+  output: The inclusion in (d) is an equaliser.
+  title: Two ones
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Equations.lean
+  declaration: Arche.Lessons.Next.N6Match.Equations.equations
+  scope: 'All five parts by the steps of the prose: (a), (b) and (d) are equalisers of the named pairs, with the
+    number line with two ones built as a monoid, and (c) and (e) are equalisers of no pair, because they are epic
+    and no isomorphisms. The categories are all groups, all monoids and all commutative rings whose elements form
+    a type of the lowest universe; additive monoids are written multiplicatively.'

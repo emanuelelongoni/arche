@@ -44,8 +44,8 @@ references:
 - grp.sylow.order-pq
 annotations:
   uses_note:
-  - '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
-    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+  - '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Direct.
 requires:
@@ -57,8 +57,7 @@ requires:
   reason: Left multiplication gives the regular permutation representation on thirty elements.
 - atom: grp.permutations.sign
   capability: apply
-  reason: The element of order two acts by fifteen transpositions, so the sign homomorphism has nontrivial
-    image.
+  reason: The element of order two acts by fifteen transpositions, so the sign homomorphism has nontrivial image.
 - atom: grp.sylow.order-pq
   capability: apply
   reason: The kernel has order fifteen and is cyclic.
@@ -71,3 +70,10 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The two odd Sylow subgroups in the kernel have product of order fifteen.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderThirty.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderThirty.byParity
+  scope: The whole theorem for every group of order 30, with H given as the set of products of the two Sylow subgroups.
+    H is the kernel of the sign of left multiplication, which is odd at an element of order 2 because it has no
+    fixed point, and every subgroup of odd order lies in H, as in the prose; the remark on the values of the number
+    of Sylow 2-subgroups is not part of it.

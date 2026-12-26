@@ -1,0 +1,50 @@
+id: x.cat.match.zigzag.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: Four boxes, one for each arrow
+gist: The lists that fit are the lists of remainders of one number, and an entry that is tied to nothing doubles
+  their number.
+body: |-
+  *The argument*
+
+  *Step 1.* There are $4\cdot2\cdot6\cdot3\cdot9=1296$ lists. For the four arrows from left to right the targets are $\mathbb Z/2,\mathbb Z/2,\mathbb Z/3,\mathbb Z/3$. The map $v$ reads the entry at the end of each arrow, and $w$ calculates it from the entry at the beginning:
+  $$v(a,b,c,d,e)=(b,b,d,d),\qquad w(a,b,c,d,e)=(a\bmod2,\ c\bmod2,\ c\bmod3,\ e\bmod3).$$
+
+  *Step 2.* The lists with $v=w$ form a group that is isomorphic to $\mathbb Z/36$. The entries $b$ and $d$ are determined by $c$. For each of the $6$ values of $c$ there are $2$ values of $a$ with $a\equiv c$ modulo $2$ and $3$ values of $e$ with $e\equiv c$ modulo $3$. So there are $36$ lists. The homomorphism from $\mathbb Z$ to the limit that sends $n$ to its five remainders has the kernel $36\mathbb Z$, because a number is divisible by $4$ and by $9$ exactly if it is divisible by $36$, and then the other three remainders are $0$ too. So its image has $36$ elements and is the whole limit.
+
+  *Step 3.* In (c) there are $72$ lists. The entries $a$, $c$, $d$, $e$ can be chosen in $36$ ways as before, and now $b$ is tied to nothing and has two values. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.zigzag
+requires:
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: One product has a factor for each object, the other a factor for each arrow.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $4\cdot2\cdot6\cdot3\cdot9=1296$ lists.
+  title: The two maps
+- id: s2
+  output: The lists with $v=w$ form a group that is isomorphic to $\mathbb Z/36$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: In (c) there are $72$ lists.
+  title: An entry that is free
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Zigzag.lean
+  declaration: Arche.Lessons.Next.N6Match.Zigzag.zigzag
+  scope: 'All parts: 1296 lists, the maps v and w with their formulas, the limit as the subgroup of the lists with
+    v = w, its 36 elements counted over the entry c, the kernel 36ℤ of the five remainders, their surjectivity and
+    the isomorphism with ℤ/36, and the 72 lists of (c). For the single values of c the 2 and 3 choices are checked
+    by calculation. The limit is this group of matching families; its universal property, which the prose cites,
+    is not proved again.'

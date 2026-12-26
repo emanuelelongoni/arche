@@ -1,0 +1,43 @@
+id: top.finite.eg-runaway
+kind: example
+cluster: top-finite
+status: draft
+title: A solution that runs away
+gist: The equation ax = 1 can be solved for every number a near zero but not for zero, and it is the unbounded unknown
+  that makes this possible.
+body: |-
+  Let $C=\{(a,x)\in\mathbb R^2:ax=1\}$. It is closed in the plane, because $(a,x)\mapsto ax$ is continuous and the set $\{1\}$ is closed. The projection $(a,x)\mapsto a$ sends $C$ to the set of all $a$ for which the equation $ax=1$ has a solution. This is $\mathbb R\setminus\{0\}$, and it is not closed. For $a=\frac1{10},\frac1{100},\frac1{1000},\dots$ the solutions are $10,100,1000,\dots$ They grow beyond all bounds, and at the limit $a=0$ there is none.
+
+  *A bounded unknown*
+
+  Now allow only solutions with $-10\le x\le10$. If $ax=1$ with such an $x$, then $1=|a||x|\le10|a|$, so $|a|\ge\frac1{10}$. Conversely, if $|a|\ge\frac1{10}$, then $x=\frac1a$ is allowed. So the equation can be solved exactly for the numbers $a$ with $|a|\ge\frac1{10}$. This set is closed.
+
+  The restriction has removed solutions. It has made the set of good parameters smaller, and closed. For $a\ne0$ close to $0$ the equation is now unsolvable already, and the limit $a=0$ is no surprise.
+
+  *An unknown between open ends*
+
+  If one allows only $-10<x<10$, then the good parameters are those with $|a|>\frac1{10}$, and this set is not closed. For $a\to\frac1{10}$ from the right the solutions tend to $10$, which is missing. So it is not enough that the unknown is bounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.tube.projection
+  capability: recognise
+  reason: With an unknown from a compact interval the projection of a closed set is closed, and here one sees it.
+relations:
+- relation: illuminates
+  target: top.tube.unrestricted
+  reason: The projection of a closed subset of the plane that is not closed, with all details.
+parts:
+- id: a-bounded-unknown
+  title: A bounded unknown
+- id: an-unknown-between-open-ends
+  title: An unknown between open ends
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Tube.lean
+  declaration: Arche.Lessons.Next.N4Finite.Tube.runaway
+  scope: 'All three sections: ax = 1 is closed in the plane and its projection is the set of a different from 0,
+    which is not closed; for a = 1/10, 1/100, ... the only solutions are 10, 100, ..., which are unbounded, and
+    a = 0 has none; for x in [-10,10] the parameters are |a| >= 1/10, a closed and strictly smaller set; for x in
+    (-10,10) they are |a| > 1/10, not closed, and the solutions tend to 10 as a tends to 1/10 from the right.'

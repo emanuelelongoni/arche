@@ -12,24 +12,24 @@ source:
   last: 301
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series
-    of $G/N$), [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$),
+    [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
     and for the last two claims [[grp.series.operator-jordan-holder]].'
 - atom: grp.cosets.normal-intersection-and-product
-  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series
-    of $G/N$), [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$),
+    [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
     and for the last two claims [[grp.series.operator-jordan-holder]].'
 - atom: grp.series.equivalence-ignores-trivial-factors
-  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series
-    of $G/N$), [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$),
+    [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
     and for the last two claims [[grp.series.operator-jordan-holder]].'
 - atom: grp.series.operator-isomorphism-theorems
-  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series
-    of $G/N$), [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$),
+    [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
     and for the last two claims [[grp.series.operator-jordan-holder]].'
 - atom: grp.series.operator-jordan-holder
-  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series
-    of $G/N$), [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
+  citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$),
+    [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
     and for the last two claims [[grp.series.operator-jordan-holder]].'
 proves: grp.series.operator-normal-subgroup-and-quotient
 scope_review: reconciled
@@ -44,17 +44,25 @@ references:
 - x.grp.series.composition-series.13
 annotations:
   uses_note:
-  - '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$),
-    [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]],
-    and for the last two claims [[grp.series.operator-jordan-holder]].'
+  - '[[grp.series.operator-isomorphism-theorems]] (parts 1, 3, 4, 5, 6; part 5 for the series of $G/N$), [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.dedekind-law]], [[grp.series.equivalence-ignores-trivial-factors]], and for the last two claims
+    [[grp.series.operator-jordan-holder]].'
   packaging:
   - Direct, one index at a time.
 requires:
 - atom: grp.series.operator-composition-series-induced-by-normal-subgroup
   capability: apply
-  reason: Use the induced series and matched indexed factors for a fixed composition series of the original
-    group.
+  reason: Use the induced series and matched indexed factors for a fixed composition series of the original group.
 - atom: grp.series.operator-jordan-holder.proof-repeat-the-butterfly-argument
   capability: apply
-  reason: Use uniqueness up to operator isomorphism to make the factor multiplicities and lengths independent
-    of choices.
+  reason: Use uniqueness up to operator isomorphism to make the factor multiplicities and lengths independent of
+    choices.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/OperatorNormalSubgroup.lean
+  declaration: Arche.Lessons.GroupSeries.OperatorNormalSubgroup.cut_by_normal_subgroup
+  scope: 'The whole theorem, for an arbitrary group with operators that has an operator composition series: such
+    series exist for N and G/N, and for every choice of the three series the factors of the first correspond one
+    to one, up to operator isomorphism, to those of the other two together, so that the lengths add. It follows
+    the prose: the proposition on the induced series that the prose cites is proved in the file (theorem induced),
+    and the independence of the choice comes from the Jordan–Hölder theorem in its butterfly proof. Existence does
+    not use that theorem, as the statement says.'

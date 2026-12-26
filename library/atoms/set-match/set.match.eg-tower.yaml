@@ -1,0 +1,59 @@
+id: set.match.eg-tower
+kind: example
+cluster: set-match
+status: draft
+title: A set with more sequences than elements
+gist: The sequences of real numbers are no more than the real numbers, and for the union of a tower of power sets
+  this is false.
+body: |-
+  *The question*
+
+  For $X=\mathbb R$ the set $X^{\mathbb N}$ of all sequences in $X$ has the size of $X$, by [[set.size.continuum]]. For $X=\mathbb N$ it is larger. Is it only the small set $\mathbb N$ that behaves in this way?
+
+  *The tower*
+
+  Let $X_0=\mathbb N$ and let $X_{n+1}$ be the set of all subsets of $X_n$. Let $X$ be the disjoint union of $X_0,X_1,X_2,\ldots$ This set is larger than $\mathbb R$, since it contains a copy of $X_2$. We claim
+  $$|X|<|X^{\mathbb N}| .$$
+
+  *The reason*
+
+  By [[set.match.missing-set]] we have $|X_n|<|X_{n+1}|$ for each $n$. By [[set.size.konig-sum]], used for the parts $X_n$ and the partners $X_{n+1}$, the disjoint union $X$ is smaller than the product $X_1\times X_2\times X_3\times\cdots$ An element of this product is a sequence of elements of $X$. So the product has at most the size of $X^{\mathbb N}$.
+
+  *What was used*
+
+  The set $X$ is a union of countably many sets that are smaller than $X$. A set with this property always has more sequences than elements, by the same proof with $X$ itself as the partner of every part. The set $\mathbb N$ has this property too, as a union of sets with one element. The set $\mathbb R$ has as many sequences as elements, so it is not such a union. It is not claimed that every set with more sequences than elements has this property.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.konig-sum
+  capability: apply
+  reason: It compares the union with a product.
+- atom: set.match.missing-set
+  capability: apply
+  reason: Each floor of the tower is smaller than the next one.
+- atom: set.size.continuum
+  capability: apply
+  reason: The sequences of real numbers have the size of the line.
+relations:
+- relation: illuminates
+  target: set.size.konig-sum
+  reason: The parts are the floors, and the partners are the next floors.
+parts:
+- id: the-question
+  title: The question
+- id: the-tower
+  title: The tower
+- id: the-reason
+  title: The reason
+- id: what-was-used
+  title: What was used
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/Tower.lean
+  declaration: Arche.Lessons.Next.N8Sizes.Tower.tower
+  scope: The tower, the disjoint union of the whole numbers and the repeated sets of subsets, is larger than the
+    line and has more sequences than elements, by König's inequality (imported from Archē) with the next floor as
+    partner and by the injective map from the product to the sequences. Every set that is a union of countably many
+    smaller sets has more sequences than elements; the tower is such a union and the line is not. The two opening
+    facts, on the sequences of real numbers and of whole numbers, are taken from Mathlib's cardinal arithmetic.

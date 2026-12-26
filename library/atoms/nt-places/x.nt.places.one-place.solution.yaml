@@ -1,0 +1,57 @@
+id: x.nt.places.one-place.solution
+kind: solution
+cluster: nt-places
+status: draft
+title: Two and three, and two alone
+gist: Remainders modulo 4 and 3 decide the first equation, remainders modulo 8 the second.
+body: |-
+  *The answer*
+
+  (a) It fails at $2$ and at $3$. (b) Only at $2$. (c) No.
+
+  *The argument*
+
+  *Step 1.* The equation $x^2+y^2=3z^2$ fails exactly at $2$ and $3$. In $\mathbb Q_3$ we may assume that $x,y,z\in\mathbb Z_3$ are not all divisible by $3$. Modulo $3$ the squares are $0$ and $1$. So $x^2+y^2\equiv0$ gives $3\mid x$ and $3\mid y$, then $9\mid3z^2$ and $3\mid z$, a contradiction. In $\mathbb Q_2$ we may assume that not all are even. Modulo $4$ the equation says $x^2+y^2+z^2\equiv0$, with squares $0$ and $1$, so all are even, a contradiction. In $\mathbb R$ there are solutions. For $p\ge5$ the $\frac{p+1}2$ remainders $x^2$ and the $\frac{p+1}2$ remainders $3-y^2$ have a common one, so $x^2+y^2\equiv3$ has a solution modulo $p$. One of $x$, $y$ is not divisible by $p$, and [[nt.padic.hensel]] for this variable gives a solution with $z=1$.
+
+  *Step 2.* The equation $x^2+y^2+z^2=7w^2$ fails at $2$. Suppose that $x,y,z,w\in\mathbb Z_2$ is a solution and not all are even. Modulo $8$ it says $x^2+y^2+z^2+w^2\equiv0$, where the squares are $0$, $1$ and $4$, and the odd numbers are those with the square $1$. The number of odd ones among the four is a multiple of $4$, so all four are odd. Then the sum is $4$, a contradiction.
+
+  *Step 3.* It is solvable at all other places. In $\mathbb R$ this is clear. Let $p$ be odd. As in Step 1 there are $x,y$ with $x^2+y^2\equiv-1\pmod p$, and one of them is not divisible by $p$. By [[nt.padic.hensel]] there is a solution with $z=1$ and $w=0$.
+
+  *Step 4.* There is no such equation. The places at which $z^2=ax^2+by^2$ fails are those with $(a,b)_v=-1$. Their number is even, by [[nt.quadratic.product]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+solves: x.nt.places.one-place
+requires:
+- atom: nt.padic.hensel
+  capability: apply
+  reason: A solution modulo an odd prime with a unit in a square term becomes a solution.
+- atom: nt.quadratic.product
+  capability: apply
+  reason: The number of places at which a conic fails is even.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation $x^2+y^2=3z^2$ fails exactly at $2$ and $3$.
+  title: The first equation
+- id: s2
+  output: The equation $x^2+y^2+z^2=7w^2$ fails at $2$.
+  title: The second equation at 2
+- id: s3
+  output: It is solvable at all other places.
+  title: The second equation elsewhere
+- id: s4
+  output: There is no such equation.
+  title: The third question
+lean:
+  path: lean/Arche/Lessons/Places/OnePlace.lean
+  declaration: Arche.Lessons.Places.OnePlace.solution
+  scope: 'All three parts, for every place: x² + y² = 3z² fails exactly at 2 and 3, x² + y² + z² = 7w² exactly at
+    2, and no equation z² = ax² + by² with rational a, b ≠ 0 fails exactly at 3. The remainders modulo 3, 4 and
+    8, the common remainder of x² and c - y² with Hensel''s lemma for one variable, and the product formula are
+    used as in the prose.'

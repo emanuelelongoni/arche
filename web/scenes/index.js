@@ -1,0 +1,12 @@
+import { run } from "./engine.js";
+
+/** One file for each treatise, fetched only when its page is opened. */
+const SCENES = {
+  loops: () => import("./loops.js"),
+  table: () => import("./table.js"),
+  waves: () => import("./waves.js"),
+  primes: () => import("./primes.js"),
+  film: () => import("./film.js"),
+};
+
+export const start = async (name, el) => run((await SCENES[name]()).default, el);

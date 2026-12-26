@@ -1,0 +1,24 @@
+id: comb.colours.puzzle
+kind: statement
+cluster: comb-colours
+status: draft
+title: How many ways to complete a colouring
+gist: If some vertices already have colours, the number of ways to complete the colouring is again a polynomial
+  in the number of colours.
+body: Let $G$ be a finite graph with $n$ vertices. Let $t$ of them already have colours, with $d$ different colours
+  in all, such that neighbours among them have different colours. For $q\ge d$ let $p(q)$ be the number of ways
+  to colour the other $n-t$ vertices as well, such that all neighbours have different colours, if there are $q$
+  colours in all, among them the $d$ given ones. Then $p(q)$ is a polynomial in $q$ with integer coefficients. Its
+  degree is $n-t$, and its leading coefficient is $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.chromatic-polynomial
+  capability: compare
+  reason: Without given colours this is the known polynomial.
+relations:
+- relation: generalises
+  target: comb.graphs.chromatic-polynomial
+  reason: There no vertex has a colour at the beginning.

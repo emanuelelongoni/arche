@@ -50,10 +50,16 @@ references:
 - grp.sylow.first-facts
 annotations:
   uses_note:
-  - '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
-    [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  - '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, through a lemma about actions.
+techniques:
+- atom: tech.frattini-argument
+  citation: $N$ alone already moves $P$ to every Sylow $p$-subgroup of $N$, and $G$ permutes these too. Each $g
+    \in G$ can be corrected by an element of $N$ until it fixes $P$, so $G = N\,N_G(P)$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.first-facts
   capability: apply
@@ -67,3 +73,10 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The transitive factorisation gives the equality of the indices.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/FrattiniArgument.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.FrattiniArgument.by_a_transitive_subgroup
+  scope: The same three parts, with (a) obtained from the lemma that a subgroup transitive on a set permuted by
+    G, times the stabiliser of a point, is all of G; the lemma is proved separately for any group and any set. Parts
+    (b) and (c) use the same steps as the other proof, as in the prose. The further applications mentioned in the
+    comparison of the two proofs are not formalised.

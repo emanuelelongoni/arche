@@ -1,0 +1,40 @@
+id: logic.procedures.false-single.witness
+kind: witness
+cluster: logic-procedures
+status: draft
+title: One of two very short programs is right
+gist: For a single question the answer is yes or no, and both words can be printed.
+body: |-
+  Let $e$ be given. The program that prints $1$ says that $\varphi_e(e)$ is defined, and the program that prints $0$ says that it is not. One of the two is right.
+
+  *Finitely many questions*
+
+  Let $N\in\mathbb N$ and $K$ the set of all $e$ for which $\varphi_e(e)$ is defined. The set $K\cap\{0,\ldots,N\}$ is finite, so it is decidable. So there is a total computable function that is right for all $e\le N$.
+
+  *What is true*
+
+  No program is right for all $e$ [[logic.diagonal.halting]]. The order of the words matters. For every $N$ there is a program that is right up to $N$, but there is no program that is right up to $N$ for every $N$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.procedures.false-single
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Constant functions are computable, and finite sets are decidable.
+relations:
+- relation: uses
+  target: logic.diagonal.halting
+  reason: No program is right for all numbers at once.
+parts:
+- id: finitely-many-questions
+  title: Finitely many questions
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/SingleQuestion.lean
+  declaration: Arche.Lessons.Next.N13Procedures.SingleQuestion.false_single
+  scope: 'The claim is refuted: for every e one of two fixed constant programs gives the right answer, 1 for defined
+    and 0 for not defined. For every N the set K up to N is decidable and a total computable function is right for
+    all e up to N; no program is right for all e, and none is right up to N for every N.'

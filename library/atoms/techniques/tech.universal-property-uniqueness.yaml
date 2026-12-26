@@ -2,19 +2,95 @@ id: tech.universal-property-uniqueness
 kind: technique
 cluster: techniques
 status: draft
-body: To show that a group is the free product, free group, product or quotient one expects, check that
-  it has the universal property; two groups with the same universal property are isomorphic by exactly
-  one isomorphism compatible with the canonical maps, because the two induced maps compose to maps that
-  the identity also satisfies.
+title: Go there and back by the property
+gist: Two things with the same property get maps to each other. There and back does what the identity does, so it is
+  the identity.
+body: |-
+  *What one sees*
+
+  Two things were made in different ways and should be the same. But one can say of both, in the same words, how all others are related to them. A small sign comes from positive whole numbers. Suppose that the common divisors of $a$ and $b$ are exactly the divisors of $d$, and also exactly the divisors of $d'$. Since $d$ divides $d$, it is a common divisor, so it divides $d'$. In the same way $d'$ divides $d$. Hence $d=d'$, however they were found.
+
+  *The move*
+
+  (a) Say what both promise. The form is: for each problem of a certain kind there is *exactly one* map out of the thing, or into it, that solves the problem. Say also which data belong to the thing, for example a chosen element or two projections.
+
+  (b) Check that both things $P$ and $Q$ keep the promise.
+
+  (c) The data of $Q$ are a problem for $P$. The promise of $P$ gives a map between $P$ and $Q$ that respects the data. Exchange the roles to get a map in the other direction.
+
+  (d) Go there and back. This is a map from $P$ to $P$ that respects the data. The identity is another one. There is exactly one, so they are equal. The same holds for $Q$.
+
+  So the two maps undo each other. The hard step is (b), because it depends on how the things were made. Steps (c) and (d) are the same each time, and [[cat.universal.unique]] proves them in general.
+
+  *The same move in different places*
+
+  | | The two things | What both promise | What there and back leaves fixed |
+  |---|---|---|---|
+  | [[set.numbers.unique.proof|The natural numbers]] | two systems in which one can count | a first value and a step define exactly one map out | the start, and the passage to the next one |
+  | [[top.compact.completion-unique.proof|Completions of a space $X$]] | two complete spaces with $X$ as a dense part | a distance-preserving map of $X$ to a complete space extends in exactly one continuous way | every point of $X$ |
+  | [[ring.points.adjoin-inverse.proof|An inverse for $s$]] | fractions $\frac a{s^n}$, and polynomials with the rule $sX=1$ | a ring map that makes $s$ invertible extends in exactly one way | the old elements, and the inverse of $s$ |
+  | [[cat.families.regroup.proof|Three factors]] | $(X_1\times X_2)\times X_3$ and $X_1\times(X_2\times X_3)$ | three maps to the $X_i$ are exactly one map in | the three projections |
+  | [[top.built.initial.proof|A topology for given maps $f_i$]] | two topologies on one set | a map $h$ into the set is continuous exactly if all $f_i\circ h$ are | every point, since both maps are the identity |
+
+  In the first three rows the promise is about maps out, in the last two about maps in. In the last row both maps are the identity of the set, and the promise gives their continuity.
+
+  *Where it fails*
+
+  *"At least one" is not enough.* The free product of two groups promises that each pair of homomorphisms out of them comes from exactly one homomorphism out of it. If both groups have one element, so has their free product. The integers also give at least one each time, but often more, and they are not a copy of it. Step (d) fails. See [[grp.free.false-existence-without-uniqueness-defines-the-free-product.witness]].
+
+  *The data belong to the thing.* For each group $B$ and each $b$ in $B$ there is exactly one homomorphism from the integers to $B$ that sends $1$ to $b$. Still, $n\mapsto-n$ is an isomorphism of the integers with themselves, and not the identity. It does not keep the chosen element $1$. See [[cat.universal.false-rigid.witness]].
+
+  *There may be nothing that keeps the promise.* Is there a homomorphism from the integers to a finite group $X$ through which all their homomorphisms to finite groups pass? If $1$ goes to an element of order $n$ in $X$, the reduction modulo $n+1$ does not pass through $X$. So there is none. The move shows only that there is at most one. See [[cat.universal.false-finite.witness]].
+
+  *Not the same*
+
+  Are both maps known by formulas? Then check directly that they undo each other: see [[tech.write-down-the-way-back]], and for groups given by generators [[tech.mutually-inverse-homs]]. Is it open whether a thing with the property exists? Try [[tech.make-it-from-its-descriptions]], and [[tech.let-the-conditions-force-it]] for the maps.
+
+  *Try it*
+
+  - [[cat.terminal.product-with-terminal]]: there is exactly one arrow from each object to $1$. Which object, without any construction, already keeps the promise of a product of $1$ and $X$?
+  - [[grp.free.free-product-unique]], part 2: let $Q$ be the subgroup that the images generate. What does the promise of $P$ say about maps from $P$ to $Q$?
+  - [[lin.bilinear.only-one]]: two spaces both turn every bilinear map on $U\times V$ into one linear map. Which bilinear maps does one feed to them?
 source:
   path: lessons/groups/free/proposals.yaml
+references:
+- cat.families.regroup.proof
+- cat.terminal.product-with-terminal
+- cat.universal.false-finite.witness
+- cat.universal.false-rigid.witness
+- cat.universal.unique
+- grp.free.false-existence-without-uniqueness-defines-the-free-product.witness
+- grp.free.free-product-unique
+- lin.bilinear.only-one
+- lin.bilinear.only-one.proof
+- ring.points.adjoin-inverse.proof
+- set.numbers.unique.proof
+- tech.let-the-conditions-force-it
+- tech.make-it-from-its-descriptions
+- tech.mutually-inverse-homs
+- tech.write-down-the-way-back
+- top.built.final
+- top.built.initial.proof
+- top.compact.completion-unique.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.universal-property-uniqueness
-  name: Identify a group by its universal property
-  move: To show that a group is the free product, free group, product or quotient one expects, check that
-    it has the universal property; two groups with the same universal property are isomorphic by exactly
-    one isomorphism compatible with the canonical maps, because the two induced maps compose to maps that
-    the identity also satisfies.
+  name: Go there and back by the property
+  move: Two things with the same property get maps to each other. There and back does what the identity does, so it is
+    the identity.
   instances:
   - grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity
   - grp.free.free-product-presentation.proof-check-the-universal-property-of-the-union
@@ -22,13 +98,13 @@ details:
   - x.grp.free.free-products.04
   - x.grp.free.free-products.12
   near:
+  - tech.write-down-the-way-back
   - tech.mutually-inverse-homs
+  - tech.replace-a-thing-by-what-it-does
+  - tech.let-the-conditions-force-it
   - tech.extend-from-a-free-basis
-requires:
-- atom: grp.homs.isomorphism-equivalence
-  capability: read
-  reason: Explains why the unique compatible maps are an isomorphism once each composite is the identity.
-references: []
+  cue: Two things were made in different ways, but one sentence about the maps out of them, or into them, is true of
+    both.
 relations:
 - relation: catalogue-instance
   target: grp.free.free-group-unique.proof-two-extensions-compose-to-the-identity
@@ -49,5 +125,17 @@ relations:
   target: tech.extend-from-a-free-basis
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
+  target: tech.write-down-the-way-back
+  reason: There somebody writes down both maps and checks on elements that they undo each other. Here the property gives
+    both maps, and it also shows that they undo each other.
+- relation: confusable-with
   target: tech.mutually-inverse-homs
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: That is the version for groups with generators. The two maps are written down on generators, and one checks
+    that both round trips fix the generators.
+- relation: confusable-with
+  target: tech.replace-a-thing-by-what-it-does
+  reason: There all maps into or out of a thing are used in place of the thing, to calculate or to compare. Here one
+    property of these maps is used to compare two things.
+- relation: confusable-with
+  target: tech.let-the-conditions-force-it
+  reason: That is one way to prove that a thing has such a property. The present move begins when two things have it.

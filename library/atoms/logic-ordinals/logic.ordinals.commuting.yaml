@@ -1,0 +1,23 @@
+id: logic.ordinals.commuting
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: When does it not matter who stands in front?
+gist: Two ordinals other than zero give the same sum in both orders exactly if both are finite multiples of one
+  ordinal.
+body: |-
+  Let $\alpha,\beta>0$ be ordinals. Then $\alpha+\beta=\beta+\alpha$ if and only if there are an ordinal $\gamma$ and integers $m,n\ge1$ with
+  $$\alpha=\gamma\cdot m,\qquad\beta=\gamma\cdot n.$$
+
+  *Examples.* The ordinals $\omega+1$ and $\omega\cdot2+1=(\omega+1)\cdot2$ commute. The ordinals $\omega$ and $\omega+1$ do not, since $\omega+\omega+1\ne\omega+1+\omega=\omega\cdot2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.arithmetic
+  capability: read
+  reason: Sums and products of ordinals.
+- atom: logic.sets.false-commutative
+  capability: compare
+  reason: In general the order of the summands matters.

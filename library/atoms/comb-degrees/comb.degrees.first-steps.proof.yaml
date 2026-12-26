@@ -1,0 +1,49 @@
+id: comb.degrees.first-steps.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: Follow the choices
+gist: Without a circle every way that follows the choices ends in the root, and so the chosen edges form a tree.
+body: |-
+  *The argument*
+
+  Let $n$ be the number of vertices.
+
+  *Step 1.* If $f$ has no circle, the edges $xf(x)$ with $x\ne r$ form a spanning tree, and $f(x)$ is the first vertex after $x$ on the path from $x$ to $r$. Begin at $x$ and follow $f$. No vertex comes twice, because there is no circle. So the way ends, and it can only end in $r$. So the edges connect every vertex with $r$. They are $n-1$ different edges: if $xf(x)=yf(y)$ for $x\ne y$, then $f(x)=y$ and $f(y)=x$, which is a circle. By [[comb.graphs.tree]] this is a tree. The way that follows $f$ from $x$ to $r$ is the path in it.
+
+  *Step 2.* In a spanning tree let $f(x)$ be the first vertex after $x$ on the path from $x$ to $r$. This choice has no circle, and its edges are those of the tree. The path from $f(x)$ to $r$ is the rest of the path from $x$ to $r$, so it is shorter by $1$. So there is no circle. By the first step the edges $xf(x)$ form a spanning tree. All of them belong to the given tree, and both have $n-1$ edges.
+
+  *Step 3.* Parts (a) and (b) hold. The two steps are inverse to each other. There are $\prod_{x\ne r}d(x)$ choices in all. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.first-steps
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A connected graph with n - 1 edges is a tree.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ has no circle, the edges $xf(x)$ with $x\ne r$ form a spanning tree, and $f(x)$ is the first vertex
+    after $x$ on the path from $x$ to $r$.
+  title: From a choice to a tree
+- id: s2
+  output: In a spanning tree let $f(x)$ be the first vertex after $x$ on the path from $x$ to $r$.
+  title: From a tree to a choice
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The bound
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Steps.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Steps.firstSteps
+  scope: 'Both parts for every finite graph and every vertex r. The bijection between choices without a circle and
+    spanning trees is given with its two properties: the edges of the tree of f are the xf(x), and f(x) is the first
+    vertex after x on the path from x to r. The three steps of the prose are followed. A circle is a family of m
+    >= 2 different vertices indexed by the integers modulo m.'

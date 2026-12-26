@@ -59,6 +59,12 @@ annotations:
   - 'Direct: two faithful actions and two comparisons of orders.'
 proves: grp.sylow.simple-of-order-60
 scope_review: reconciled
+techniques:
+- atom: tech.act-on-cosets
+  citation: $G$ is placed in $A_6$ as a subgroup $K$ of index 6. Then $A_6$ acts on the six cosets of $K$, and $K$
+    becomes the stabiliser of one point, which is a copy of $A_5$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.counting
   capability: apply
@@ -78,3 +84,11 @@ requires:
 - atom: grp.actions.coset-action
   capability: apply
   reason: The action of A_6 on the six cosets of the image of G identifies the latter with a point stabiliser.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SimpleOfOrderSixty.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SimpleOfOrderSixty.sixSylowFiveSubgroups
+  scope: 'Every simple group of order 60 is isomorphic to the group of even permutations of five points. The route
+    is that of the prose: the action on the six Sylow 5-subgroups gives a subgroup K of index 6 in A_6, the action
+    of A_6 on the cosets of K is an isomorphism of A_6 with itself, and it carries K onto the stabiliser of a point.
+    That A_6 is simple is taken from Mathlib, and that both actions are by even permutations from the certified
+    theorem on simple groups in A_n.'

@@ -1,0 +1,71 @@
+id: fld.reach.fold-degree.proof
+kind: proof
+cluster: fld-reach
+status: draft
+title: Remove one of the two parameters
+gist: Both conditions are linear in the height of the crease, so eliminating it leaves one equation of degree at
+  most 3 for the slope.
+body: |-
+  *The argument*
+
+  Let $P=(x_0,y_0)$ and $Q=(x_1,y_1)$. Let $g$ have the equation $\alpha x+\beta y+\gamma=0$ and $h$ the equation $\alpha'x+\beta'y+\gamma'=0$, with coefficients in $F$. Put
+  $$A=\alpha x_0+\beta y_0+\gamma,\quad B=\alpha'x_1+\beta'y_1+\gamma',\quad\lambda=\beta-\alpha t,\quad\lambda'=\beta'-\alpha't .$$
+
+  *Step 1.* The line $y=tx+u$ is a crease if and only if
+  $$(1+t^2)A+2w\lambda=0\quad\text{and}\quad(1+t^2)B+2w'\lambda'=0,$$
+  where $w=tx_0-y_0+u$ and $w'=tx_1-y_1+u$. The mirror image of $P$ is $\left(x_0-\frac{2tw}{1+t^2},\,y_0+\frac{2w}{1+t^2}\right)$. Insert it into the equation of $g$ and multiply by $1+t^2$. For $Q$ and $h$ the calculation is the same.
+
+  *Step 2.* The slope $t$ of a crease is a root of
+  $$R(T)=(1+T^2)\bigl(A\lambda'(T)-B\lambda(T)\bigr)+2\lambda(T)\lambda'(T)\bigl((x_0-x_1)T-(y_0-y_1)\bigr) .$$
+  Multiply the first equation by $\lambda'$ and the second one by $\lambda$, and subtract. Since $w-w'=(x_0-x_1)t-(y_0-y_1)$, the result is $R(t)=0$. The polynomial $R$ has coefficients in $F$ and degree at most $3$, because $\lambda(T)$ and $\lambda'(T)$ have degree at most $1$.
+
+  *Step 3.* The polynomial $R$ is not $0$. Suppose that it is. As $g$ and $h$ are lines, $\lambda(T)$ and $\lambda'(T)$ are not the zero polynomial. So $\lambda(t)\ne0$ and $\lambda'(t)\ne0$ for all real $t$ except at most two. For each such $t$ choose $u$ so that the first equation holds. From $R(t)=0$ we get
+  $$(1+t^2)B\lambda=(1+t^2)A\lambda'+2\lambda\lambda'(w-w')=-2w\lambda\lambda'+2\lambda\lambda'(w-w')=-2w'\lambda\lambda' .$$
+  Divide by $\lambda$. So the second equation holds too, and $y=tx+u$ is a crease. This gives infinitely many creases, against the hypothesis. So $t$ has degree at most $3$ over $F$.
+
+  *Step 4.* For a crease $y=tx+u$ we have $u\in F(t)$. If $\lambda(t)\ne0$, the first equation gives $w$ and so $u$. If $\lambda'(t)\ne0$, the second one does. If both were $0$, then $A=B=0$, and the line $y=tx+u'$ would be a crease for every real $u'$, against the hypothesis.
+
+  *Step 5.* A vertical crease $x=m$ has $m\in F$. The image of $P$ is $(2m-x_0,y_0)$, so the conditions are $\alpha(2m-x_0)+\beta y_0+\gamma=0$ and $\alpha'(2m-x_1)+\beta'y_1+\gamma'=0$. If $\alpha\ne0$ or $\alpha'\ne0$, one of them gives $m\in F$. If $\alpha=\alpha'=0$, the conditions do not contain $m$, and all vertical lines would be creases. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.reach.fold-degree
+requires:
+- atom: geo.constructions.origami.proof
+  capability: adapt
+  reason: The formula for the mirror image and the two conditions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The line $y=tx+u$ is a crease if and only if $(1+t^2)A+2w\lambda=0\quad\text{and}\quad(1+t^2)B+2w'\lambda'=0$.
+  title: The two conditions
+- id: s2
+  output: The slope $t$ of a crease is a root of $R(T)=(1+T^2)\bigl(A\lambda'(T)-B\lambda(T)\bigr)+2\lambda(T)\lambda'(T)\bigl((x_0-x_1)T-(y_0-y_1)\bigr)
+    $.
+  title: An equation for the slope
+  after:
+  - s1
+- id: s3
+  output: The polynomial $R$ is not $0$.
+  title: The equation is not trivial
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For a crease $y=tx+u$ we have $u\in F(t)$.
+  title: The height
+  after:
+  - s1
+- id: s5
+  output: A vertical crease $x=m$ has $m\in F$.
+  title: Vertical creases
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/FoldDegree.lean
+  declaration: Arche.Lessons.Next.N3Reach.FoldDegree.fold_degree
+  scope: 'The full statement for every field F inside the real numbers, for lines of the Euclidean plane and the
+    mirror images at them: each crease is x=m with m in F, or y=tx+u with [F(t):F] at most 3 and u in F(t). The
+    five steps of the prose, with the same polynomial R(T); infinitely many creases are exhibited where the prose
+    does so.'

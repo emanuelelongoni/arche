@@ -1,0 +1,18 @@
+id: mod.scalars.false-faithful
+kind: refuted-claim
+cluster: mod-scalars
+status: draft
+title: Is it enough that only zero kills the module?
+gist: It is claimed that a module which no scalar but zero kills has no further scalars that commute with all its
+  linear maps.
+body: Let $R$ be a commutative ring with $1$ and $M$ an $R$-module such that $rM=0$ only for $r=0$. Let $t:M\to
+  M$ be an additive map that commutes with every linear map $M\to M$. Then there is an $r\in R$ with $t(m)=rm$ for
+  all $m\in M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Linear maps from a module to itself are used.

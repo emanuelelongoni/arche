@@ -39,9 +39,16 @@ annotations:
 requires:
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Maximal subgroups of the quotient correspond to maximal subgroups of the original group that
-    contain the normal kernel.
+  reason: Maximal subgroups of the quotient correspond to maximal subgroups of the original group that contain the
+    normal kernel.
 - atom: grp.nilpotent.frattini-subgroup-definition
   capability: apply
-  reason: The intersection of the maximal subgroups determines each Frattini subgroup and gives equality
-    if the quotient keeps all maximal subgroups.
+  reason: The intersection of the maximal subgroups determines each Frattini subgroup and gives equality if the
+    quotient keeps all maximal subgroups.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniSubgroup.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniSubgroup.correspondenceOfMaximalSubgroups
+  scope: All three parts, for an arbitrary group G and a normal subgroup N, by the prose's correspondence between
+    the maximal subgroups of G/N and the maximal subgroups of G that contain N. The case without maximal subgroups
+    needs no separate treatment. The closing remark of the statement, that the inclusion in part 1 can be strict,
+    is the subject of another atom and is not formalised here.

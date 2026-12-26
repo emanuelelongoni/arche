@@ -1,0 +1,24 @@
+id: x.ana.plane.quasi-periods
+kind: problem
+cluster: ana-plane
+status: draft
+title: Two steps on squared paper
+gist: A function on the plane changes by a fixed amount at each step to the right and by another at each step upwards.
+body: |-
+  For which pairs $(\alpha,\beta)$ of complex numbers is there a holomorphic function $f:\mathbb C\to\mathbb C$ with
+  $$f(z+1)=f(z)+\alpha\qquad\text{and}\qquad f(z+i)=f(z)+\beta$$
+  for all $z$? Find all such functions.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.liouville
+  capability: state
+  reason: Bounded functions on the plane are constant.
+exercises:
+- atom: ana.complex.liouville
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

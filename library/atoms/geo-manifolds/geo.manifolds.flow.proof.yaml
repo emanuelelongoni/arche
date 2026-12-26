@@ -28,6 +28,20 @@ source:
   original: true
 references: []
 proves: geo.manifolds.flow
+techniques:
+- atom: tech.agree-on-overlaps-and-glue
+  citation: Each integral curve with the start $p$ lives on an open interval around $0$. Any two agree on the intersection
+    of their intervals, so all together are one curve on the union.
+  distance: 1
+  span:
+  - s1
+- atom: tech.finitely-many-choices-suffice
+  citation: Each point $q$ of the compact set $K$ has a time $\varepsilon_q$ for which the curves near $q$ go on.
+    Finitely many neighbourhoods cover $K$, and the smallest $\varepsilon_q$ carries the curve beyond its supposed
+    end.
+  distance: 1
+  span:
+  - s4
 requires:
 - atom: ana.contract.picard
   capability: apply

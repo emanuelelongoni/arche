@@ -2,16 +2,93 @@ id: tech.argue-one-prime-at-a-time
 kind: technique
 cluster: techniques
 status: draft
-body: Split a finite abelian group, or a finite nilpotent group, into its p-primary parts, prove the statement
-  for each part, and reassemble.
+title: Argue one prime at a time
+gist: Cut the question into one question for each prime, answer each by itself, and put the answers together.
+body: |-
+  *What one sees*
+
+  A question depends on a whole number $n$, and it is hard because $n$ is a product. For a power of one prime it would be easier. How many remainders modulo $15$ have the square $1$? Modulo $3$ there are two, and modulo $5$ there are two. Modulo $15$ there are four: $1$, $4$, $11$ and $14$. Each of them is one choice modulo $3$ together with one choice modulo $5$.
+
+  *The move*
+
+  (a) Write $n$ as a product of powers of different primes. All factors that belong to the same prime stay together.
+
+  (b) Show that the question splits: the claim for $n$ follows as soon as it holds for each of these prime powers.
+
+  (c) Answer it for one prime power. There one has better tools. For example, every remainder modulo a prime, except $0$, has an inverse.
+
+  (d) Put the answers together. Multiply the numbers, join the parts, or collect the conditions.
+
+  The step to be found is (b). For remainders it is [[grp.products.crt-congruences]], and for finite abelian groups it is [[grp.abelian.primary-decomposition]]. The primes need not be numbers. Irreducible polynomials and prime ideals can play the same part.
+
+  *The same move in different places*
+
+  | | Why it splits | At one prime | Put together |
+  |---|---|---|---|
+  | [[nt.computation.rsa.proof|A message comes back]] | modulo $pq$ means modulo $p$ and modulo $q$ | Fermat's theorem, or both sides are $0$ | $p$ and $q$ divide the difference, so $pq$ does |
+  | [[nt.division.exponents.proof|The greatest common divisor]] | divisibility is tested by the exponent of each prime | the smaller of two exponents | the product of these powers |
+  | [[comb.designs.product-squares.proof|Two orthogonal Latin squares]] | squares of two orders can be multiplied | for a prime power $q\ge3$ a field gives them | multiply the pairs of squares |
+  | [[grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time|A subgroup of each possible order]] | a finite abelian group is the product of its prime parts | induction on the exponent of $p$ | multiply one subgroup from each part |
+  | [[lin.operator.primary.proof|A space cut by an operator]] | powers of different irreducible polynomials are coprime | the kernel of $p_i(T)^{e_i}$ | the space is the direct sum of the kernels |
+  | [[ring.comm.dedekind.proof|Ideals as products of prime ideals]] | ideals that agree at every maximal ideal are equal | with fractions $\frac as$, $s\notin P$, each nonzero ideal is a power of $P$ | the product of the powers $P^{v_P}$ |
+
+  The middle column has a different argument in each row. The two columns beside it hardly change. So one can learn (b) and (d) once, and spend the time on (c).
+
+  *Where it fails*
+
+  *The primes may disturb one another.* The group $A_4$ has the order $12$. It has a subgroup of order $2$ and one of order $3$, but none of order $6$. An element of order $2$ and one of order $3$ do not commute there, and the group is not the product of its prime parts. So (b) is false. See [[grp.zoo.false-subgroup-of-every-divisor-order.witness]].
+
+  *A prime may occur twice.* Modulo $2$ we have $a^4\equiv a$ for every integer $a$. Modulo $4$ this is false, since $2^4=16\equiv0$ and $2\not\equiv0$. In step (a) the part is the power $4$ and not the prime $2$.
+
+  *A yes at every prime may be a no in the end.* The polynomial $(X^2+1)(X^2-2)(X^2+2)$ has a root modulo every prime, and it has no rational root. Modulo $5$ the first factor has a root, modulo $7$ only the second, and modulo $3$ only the third. Again (b) is false. See [[nt.reciprocity.false-root-modulo-every-prime.witness]].
+
+  *Not the same*
+
+  Ask where the parts come from. If one writes $1$ as a sum and multiplies, it is [[tech.split-the-one]]. If one removes a piece and starts again with the rest, it is [[tech.split-off-one-piece]]. If one takes the remainders modulo many primes only to tell two things apart, it is [[tech.look-through-every-map]].
+
+  *Try it*
+
+  - [[grp.foundations.totient-multiplicative]]: how many numbers up to $n$ have no common divisor with $n$? Which count is easy for $n=p^k$, and why may one multiply?
+  - [[nt.modular.korselt]]: when is $a^n\equiv a$ modulo $n$ for every $a$? Why does the answer forbid squares of primes?
+  - [[ring.spec.polynomial-units]]: here prime ideals take the place of primes. What is left of an invertible polynomial modulo one of them?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- comb.designs.product-squares.proof
+- grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
+- grp.abelian.primary-decomposition
+- grp.foundations.totient-multiplicative
+- grp.products.crt-congruences
+- grp.zoo.false-subgroup-of-every-divisor-order.witness
+- lin.operator.primary.proof
+- nt.computation.rsa.proof
+- nt.division.exponents.proof
+- nt.modular.korselt
+- nt.reciprocity.false-root-modulo-every-prime.witness
+- ring.comm.dedekind.proof
+- ring.spec.polynomial-units
+- tech.look-through-every-map
+- tech.split-off-one-piece
+- tech.split-the-one
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.argue-one-prime-at-a-time
   name: Argue one prime at a time
-  move: Split a finite abelian group, or a finite nilpotent group, into its p-primary parts, prove the
-    statement for each part, and reassemble.
-  cue: A statement about a finite abelian or nilpotent group whose order has several prime factors.
+  move: Cut the question into one question for each prime, answer each by itself, and put the answers together.
+  cue: A number in the question is a product, and what happens at one prime does not disturb what happens at another.
   instances:
   - grp.abelian.primary-decomposition
   - grp.abelian.finite-structure
@@ -19,14 +96,11 @@ details:
   - grp.abelian.dual-group
   - grp.nilpotent.finite-characterisation
   near:
+  - tech.split-the-one
+  - tech.split-off-one-piece
+  - tech.look-through-every-map
   - tech.bezout-on-exponents
   - tech.recognise-a-product-from-inside
-requires:
-- atom: grp.products.internal-product-of-many
-  capability: read
-  reason: Explains how a result established separately in each primary factor can be reassembled through the direct
-    product.
-references: []
 relations:
 - relation: catalogue-instance
   target: grp.abelian.converse-of-lagrange
@@ -49,3 +123,15 @@ relations:
 - relation: confusable-with
   target: tech.recognise-a-product-from-inside
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.split-the-one
+  reason: There an equation with the sum 1 produces the parts. Here the primes name the parts, and the work is to answer
+    the question for one prime power. The equation often proves that the question splits.
+- relation: confusable-with
+  target: tech.split-off-one-piece
+  reason: There one piece is taken away and the smaller rest is treated in the same way. Here all primes stand side by
+    side, and none has to wait for another.
+- relation: confusable-with
+  target: tech.look-through-every-map
+  reason: There two things are compared through a whole family of maps. The remainders modulo all primes can be such
+    a family, but nothing has to be cut into prime powers.

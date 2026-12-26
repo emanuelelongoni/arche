@@ -1,0 +1,22 @@
+id: fld.adjoin.one-root-each
+kind: statement
+cluster: fld-adjoin
+status: draft
+title: One root of each polynomial is enough
+gist: An algebraic extension that contains at least one root of every nonconstant polynomial over the small field
+  already contains all roots of all polynomials over itself.
+body: Let $E/K$ be an algebraic extension of fields such that every nonconstant polynomial with coefficients in
+  $K$ has at least one root in $E$. Then every nonconstant polynomial with coefficients in $E$ is a product of factors
+  of degree $1$ over $E$. So $E$ is an algebraic closure of $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.closure
+  capability: read
+  reason: An algebraic closure is an algebraic extension in which every nonconstant polynomial has a root.
+relations:
+- relation: generalises
+  target: ring.splitting.all-polynomials
+  reason: There all roots of each polynomial over the small field are supplied, and here one root of each.

@@ -1,0 +1,45 @@
+id: cat.partners.false-brackets.witness
+kind: witness
+cluster: cat-partners
+status: draft
+title: One plus two is not two plus two
+gist: For vector spaces the sum is also the product, and the dimensions of the two sides differ.
+body: |-
+  *The argument*
+
+  *Step 1.* In the category of vector spaces over a field $k$ the direct sum $U\oplus W$ is both a sum and a product of $U$ and $W$. Let $A=A'=B=k$. Then $(A+A')\times B=k\oplus k\oplus k$ has dimension $3$, and $(A\times B)+(A'\times B)=(k\oplus k)\oplus(k\oplus k)$ has dimension $4$. So there is no isomorphism between them.
+
+  *Step 2.* In the category of groups products are direct products and sums are free products. For $A=A'=B=\mathbb Z$ one compares $(\mathbb Z*\mathbb Z)\times\mathbb Z$ with $(\mathbb Z\times\mathbb Z)*(\mathbb Z\times\mathbb Z)$. There are $2^3$ homomorphisms from the first group to the group with two elements and $2^4$ from the second, since such a homomorphism is known from its values on the generators, and these can be chosen freely, because the group with two elements is abelian. So the groups are not isomorphic.
+
+  *Step 3.* By [[cat.partners.distributive]] there is some $K$, in both categories, such that $K^B$ does not exist. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.partners.false-brackets
+requires:
+- atom: cat.partners.distributive
+  capability: compare
+  reason: The hypothesis on exponentials fails here.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the category of vector spaces over a field $k$ the direct sum $U\oplus W$ is both a sum and a product
+    of $U$ and $W$.
+  title: Vector spaces
+- id: s2
+  output: In the category of groups products are direct products and sums are free products.
+  title: Groups
+- id: s3
+  output: By [[cat.partners.distributive]] there is some $K$, in both categories, such that $K^B$ does not exist.
+  title: What is missing
+lean:
+  path: lean/Arche/Lessons/Next/N6Partners/BracketsFail.lean
+  declaration: Arche.Lessons.Next.N6Partners.BracketsFail.falseBrackets
+  scope: 'All three steps by the route of the prose: direct sums of vector spaces over any field and the dimensions
+    3 and 4, direct and free products of groups and the 2³ and 2⁴ homomorphisms to the group with two elements,
+    and in both categories an object K without K^B, from cat.partners.distributive. The claim is refuted in each
+    of the two categories. The groups with the numbers of homomorphisms are in the lowest universe, and ℤ is written
+    multiplicatively.'

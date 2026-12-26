@@ -1,0 +1,28 @@
+id: x.nt.spread.thin
+kind: problem
+cluster: nt-spread
+status: draft
+title: Thin sets of primes
+gist: Decide for three sets of primes whether a positive share of the numbers avoids them.
+body: |-
+  For a set $S$ of primes consider the integers $n\ge1$ that no prime of $S$ divides. Do they make up a positive share of all positive integers?
+
+  (a) $S$ is infinite, and there is a number $C$ such that for every $x\ge1$ at most $C\sqrt x$ primes of $S$ are at most $x$.
+
+  (b) $S$ consists of all primes $p$ for which $p+2$ is a prime too. You may use [[nt.additive.brun]].
+
+  (c) $S$ consists of all primes except finitely many. Answer this without using that the reciprocals of all primes have no bounded sum. What follows from your answer for the reciprocals of the primes?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.spread.avoiding
+  capability: apply
+  reason: The share is positive exactly if the reciprocals have a bounded sum.
+exercises:
+- atom: nt.spread.avoiding
+  capability: apply
+cue: hinted
+difficulty:
+- idea

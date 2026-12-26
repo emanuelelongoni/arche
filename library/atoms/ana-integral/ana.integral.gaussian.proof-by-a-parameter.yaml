@@ -24,6 +24,19 @@ source:
   original: true
 references: []
 proves: ana.integral.gaussian
+techniques:
+- atom: tech.deform-and-watch
+  citation: The square of $\int_0^xe^{-t^2}dt$ and a second integral $B(x)$ have a constant sum. At $x=0$ the sum
+    is known to be $\frac\pi4$, and for $x\to\infty$ only the square is left.
+  distance: 2
+  span: whole
+- atom: tech.let-the-derivative-judge
+  citation: The square of $\int_0^xe^{-t^2}dt$ and a second integral have derivatives that cancel. So their sum
+    is constant, and at $x=0$ it is $\frac\pi4$.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: ana.integral.fundamental-one
   capability: apply

@@ -25,6 +25,13 @@ source:
   original: true
 references: []
 proves: geo.between.polygon
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The signs of neighbouring corners are multiplied for all sides of the closed path. By crossings the
+    product is $(-1)^m$. By corners it is 1, since each sign occurs twice.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: geo.between.crossing
   capability: apply

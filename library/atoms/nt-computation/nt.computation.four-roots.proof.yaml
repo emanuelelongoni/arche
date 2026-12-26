@@ -1,0 +1,58 @@
+id: nt.computation.four-roots.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: The rule does not know which root was squared
+gist: The four roots of a square are equally likely to be the one that was chosen, and two of them give a prime.
+body: |-
+  *The idea*
+
+  The rule sees only the square. So it cannot know which of the four roots was chosen, and in half of the cases it returns one that does not belong to it.
+
+  *The argument*
+
+  *Step 1.* There are exactly four residues $x$ with $x^2\equiv y^2\pmod N$. By the Chinese remainder theorem this means $x^2\equiv y^2$ modulo $p$ and modulo $q$. Modulo $p$ the product $(x-y)(x+y)$ is $0$ exactly if $x\equiv y$ or $x\equiv-y$, because $p$ is prime. These are two different residues, since $p$ is odd and $y$ is not divisible by $p$. The same holds modulo $q$. The two choices of a sign modulo $p$ and modulo $q$ can be combined freely, and each combination belongs to exactly one residue modulo $N$. All four are units, since modulo $p$ and modulo $q$ they are $y$ or $-y$.
+
+  *Step 2.* If $x$ is one of the four and neither $y$ nor $-y$, then $\gcd(x-y,N)$ is $p$ or $q$. The signs are different modulo $p$ and modulo $q$. If $x\equiv y$ modulo $p$ and $x\equiv-y$ modulo $q$, then $p$ divides $x-y$. And $q$ does not, since $x-y\equiv-2y$ modulo $q$ is not $0$. So the greatest common divisor is $p$. In the other case it is $q$ in the same way. For $x=y$ it is $N$. For $x=-y$ it is $\gcd(2y,N)=1$.
+
+  *Step 3.* In one trial the probability is exactly $\frac12$. Divide the units into classes, where $x$ and $x'$ are in one class if $x^2\equiv x'^2$. By the first step each class has four elements. The value $y=w(x^2)$ is the same for all four, and it is one of them. By the second step the greatest common divisor is $p$ or $q$ for exactly two of the four elements $x$. So it is $p$ or $q$ for exactly half of all units. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: nt.computation.four-roots
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: A residue modulo $pq$ is given by its residues modulo $p$ and modulo $q$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly four residues $x$ with $x^2\equiv y^2\pmod N$.
+  title: The four roots
+- id: s2
+  output: If $x$ is one of the four and neither $y$ nor $-y$, then $\gcd(x-y,N)$ is $p$ or $q$.
+  title: The two that betray a prime
+  after:
+  - s1
+- id: s3
+  output: In one trial the probability is exactly $\frac12$.
+  title: One trial
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Roots/FourRoots.lean
+  declaration: Arche.Lessons.Next.N13Roots.FourRoots.four_roots
+  scope: 'All of nt.computation.four-roots for different odd primes p and q, with residues as elements of ZMod (pq)
+    and gcds taken with the representative in 0, …, pq-1: (a) exactly four roots, y and -y among them and different,
+    and gcd p or q for the other two; (b) for every rule w that gives a square root of each square of a unit, twice
+    the number of units x with gcd p or q is the number of units, and the quotient is 1/2; the k-tuples of units
+    in which every trial fails are the fraction 2^(-k) of all k-tuples; and for N = 91 the roots of 1 and the two
+    gcds. As in the prose: the Chinese remainder theorem, a free choice of sign modulo each prime, the gcd for each
+    of the four roots (N, 1, p or q), and the count class by class. Probability is counting with the uniform distribution.
+    The sentence on the cost of taking square roots compared with factoring, and the attribution to Rabin, are not
+    formalised.'

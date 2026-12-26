@@ -14,17 +14,13 @@ source:
   last: 293
 cited_uses:
 - atom: grp.actions.cauchy
-  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.sylow.normal-iff-unique]].'
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.sylow.normal-iff-unique]].'
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.sylow.normal-iff-unique]].'
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.normal-iff-unique
-  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.sylow.normal-iff-unique]].'
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].'
 proves: grp.sylow.normal-sylow-index
 scope_review: reconciled
 references:
@@ -43,8 +39,13 @@ requires:
   reason: If p divides the quotient order, its elements include a nontrivial coset of order p.
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: Taking a suitable power of a lift removes the prime-to-p part of its order without killing the
-    coset.
+  reason: Taking a suitable power of a lift removes the prime-to-p part of its order without killing the coset.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: The normal Sylow subgroup contains every p-element, contradicting the nontrivial coset.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormalSylowFullOrder.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormalSylowFullOrder.by_a_p_element
+  scope: 'The same statement, by the second route: an element aN of order p in G/N comes from a p-element a, which
+    lies in the normal Sylow subgroup N. That a normal Sylow subgroup is the only one is taken from Mathlib, as
+    the prose cites it.'

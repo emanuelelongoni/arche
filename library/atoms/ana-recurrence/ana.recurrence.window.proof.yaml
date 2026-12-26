@@ -1,0 +1,69 @@
+id: ana.recurrence.window.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Two inequalities that add up to an equation
+gist: Going back step by step gives only that preimages are not larger, and a set and its complement cannot both
+  lose.
+body: |-
+  *The idea*
+
+  Let $E\subseteq A$. A point that arrives in $E$ was one step earlier inside or outside $A$. If it was inside, we have found it. If it was outside, go back one step more.
+
+  *The argument*
+
+  Let $E\subseteq A$ be measurable. For $n\ge1$ let $E_n$ be the set of the $x\in A$ with $r_A(x)=n$ and $T^n(x)\in E$. Let $D_0=E$, and for $n\ge1$ let $D_n$ be the set of the $x$ with $T^i(x)\notin A$ for $0\le i<n$ and $T^n(x)\in E$. The set of the $x\in A$ with $r_A(x)<\infty$ and $S(x)\in E$ is the disjoint union $E_1\cup E_2\cup\cdots$
+
+  *Step 1.* We have $\mu(E_1)+\mu(E_2)+\cdots\le\mu(E)$. For $n\ge0$ the set $T^{-1}(D_n)$ consists of the $x$ with $T^i(x)\notin A$ for $1\le i\le n$ and $T^{n+1}(x)\in E$. Its points in $A$ form $E_{n+1}$, and the others form $D_{n+1}$. In particular all these sets are measurable. So $\mu(D_n)=\mu(E_{n+1})+\mu(D_{n+1})$. Add these equations up to $n$. The result is $\mu(E)=\mu(E_1)+\cdots+\mu(E_n)+\mu(D_n)$.
+
+  *Step 2.* Part (a) holds. As $r_A$ is finite almost everywhere, the first step says $\mu(S^{-1}(E))\le\mu(E)$. The same holds for $A\setminus E$. The two left sides add up to $\mu(A)$, and so do the two right sides. As $\mu(A)$ is finite, both inequalities are equations.
+
+  *Step 3.* Part (b) holds. The set of the $x\in A$ with $r_A(x)=\infty$ has the measure $0$. As $S$ preserves $\mu$ on $A$, for almost every $x$ none of the points $x,S(x),S^2(x),\ldots$ lies in it. Then these are the points of infinitely many visits of $x$ to $A$, at strictly increasing times. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.window
+requires:
+- atom: ana.recurrence.words
+  capability: apply
+  reason: The preimage of a set under T has the measure of the set, and what holds almost everywhere holds along
+    almost every orbit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mu(E_1)+\mu(E_2)+\cdots\le\mu(E)$.
+  title: Preimages are not larger
+- id: s2
+  output: Part (a) holds.
+  title: They are not smaller either
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Infinitely many returns
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mu(A)<\infty$
+  used_in:
+  - s2
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1
+- hypothesis: $r_A$ is finite almost everywhere on $A$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Window.lean
+  declaration: Arche.Lessons.Next.N14Return.Window.window
+  scope: 'Both parts, for an arbitrary measure space, a measure-preserving T and a measurable A of finite measure
+    whose return time is finite almost everywhere on A. Part (a) says that the first return map, as a map of the
+    subtype A (the identity where the return time is infinite), is measurable and preserves the measure of A. The
+    proof follows the text: the sets E_n and D_n, the equation μ(D_n) = μ(E_{n+1}) + μ(D_{n+1}), its sum, and the
+    two inequalities for E and A \ E. Mathlib''s theory of conservative maps is not used.'

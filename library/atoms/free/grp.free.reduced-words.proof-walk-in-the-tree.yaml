@@ -39,17 +39,23 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.free.reduced-words.proof-van-der-waerden-action
-  reason: The walk proof lets each letter move a reduced word by appending at the right or cancelling
-    the last letter, which is the action proof with the letters acting on the other side; the tree only
-    draws it.
+  reason: The walk proof lets each letter move a reduced word by appending at the right or cancelling the last letter,
+    which is the action proof with the letters acting on the other side; the tree only draws it.
 requires:
 - atom: grp.free.tree-of-reduced-words
   capability: read
-  reason: Use the graph with edges extending a reduced word by one letter and the labels read in each
-    direction.
+  reason: Use the graph with edges extending a reduced word by one letter and the labels read in each direction.
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Identify each removed inverse pair with a traversal and its immediate reverse.
 - atom: grp.free.reduction-order
   capability: apply
   reason: Use a terminating removal sequence to obtain at least one reduced form.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/WalkInTree.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.WalkInTree.unique_by_walk
+  scope: 'The full theorem for words over any set: exactly one reduced word lies below each word, any two removal
+    sequences to reduced words end at the same word, and the reduced form of w is w iff w is reduced. The proof
+    follows the text: a letter moves a reduced word along an edge, a step and its inverse cancel, and the end of
+    the walk is unchanged by deletions and equals the word when the word is reduced. The walk is also given as a
+    walk in the graph of reduced words with one step for each letter; that the graph is a tree is not used.'

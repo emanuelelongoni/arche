@@ -1,0 +1,52 @@
+id: cat.mirror.closed-classes.proof
+kind: proof
+cluster: cat-mirror
+status: draft
+title: Read the sentence in the opposite category
+gist: A sentence is true in a category exactly if its dual is true in the opposite one, and the opposite of the
+  opposite is the category itself.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\varphi$ is true in all categories of $\mathcal K$, then so is $\varphi^{op}$, and conversely. Let $\mathcal C$ be in $\mathcal K$. Then $\mathcal C^{op}$ is in $\mathcal K$, so $\varphi$ is true in $\mathcal C^{op}$. By [[cat.duality.opposite-reading]] this says that $\varphi^{op}$ is true in $\mathcal C$. For the converse apply this to $\varphi^{op}$, whose dual is $\varphi$. This proves (a).
+
+  *Step 2.* The class $\mathcal K$ of all categories in which $\Gamma$ holds contains with each category its opposite exactly if all $\gamma^{op}$ with $\gamma\in\Gamma$ are true in $\mathcal K$. If it does, then (a) applies to each $\gamma$. Conversely let all $\gamma^{op}$ be true in $\mathcal K$, and let $\mathcal C$ be in $\mathcal K$. For $\gamma\in\Gamma$ the sentence $\gamma^{op}$ is true in $\mathcal C$, so $\gamma$ is true in $\mathcal C^{op}$ by [[cat.duality.opposite-reading]]. Hence $\mathcal C^{op}$ is in $\mathcal K$. This proves (b). $\blacksquare$
+
+  *Remarks*
+
+  With no axioms at all, $\mathcal K$ is the class of all categories, and (a) is the duality principle.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.mirror.closed-classes
+requires:
+- atom: cat.duality.opposite-reading
+  capability: apply
+  reason: It is used once for each category of the class and for each axiom.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\varphi$ is true in all categories of $\mathcal K$, then so is $\varphi^{op}$, and conversely.
+  title: Theorems of the class
+- id: s2
+  output: The class $\mathcal K$ of all categories in which $\Gamma$ holds contains with each category its opposite
+    exactly if all $\gamma^{op}$ with $\gamma\in\Gamma$ are true in $\mathcal K$.
+  title: The axioms
+hypotheses:
+- hypothesis: $\mathcal K$ contains with each category its opposite.
+  used_in:
+  - s1
+- hypothesis: In part (b) the class is given by its axioms.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/ClosedClasses.lean
+  declaration: Arche.Lessons.Next.N6Mirror.ClosedClasses.closedClasses
+  scope: Parts (a) and (b) for any class of categories in fixed universes and any set of sentences, by the two steps
+    of the prose from the certified theorem cat.duality.opposite-reading. The remark that no axioms at all give
+    the duality principle is included.

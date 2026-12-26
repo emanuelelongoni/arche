@@ -1,0 +1,31 @@
+id: geo.shapes.centre
+kind: definition
+cluster: geo-shapes
+status: draft
+title: A centre of triangles
+gist: A centre is a rule for all triangles at once, and moving or enlarging the triangle must move or enlarge the
+  chosen point with it.
+body: |-
+  A *similarity* of the plane is a map $f$ of the plane to itself for which there is a number $k>0$ with $|f(p)-f(q)|=k\,|p-q|$ for all points $p,q$. So it is a map that keeps distances, followed by an enlargement by the factor $k$. It is affine and bijective.
+
+  A triangle is given here by the set $T=\{A,B,C\}$ of its three corners, which are not on one line. No corner has a name.
+
+  A *centre* is a rule $Z$ that gives to each triangle $T$ a point $Z(T)$ of the plane, such that
+  $$Z(f(T))=f(Z(T))\qquad\text{for all triangles }T\text{ and all similarities }f.$$
+
+  An *affine centre* is a rule $Z$ for which this holds for all bijective affine maps $f$. Similarities are affine, so each affine centre is a centre.
+
+  The centroid, the circumcentre, the orthocentre and the incentre are centres, because they are described by distances, right angles and averages, and a similarity respects all of these. The excentre opposite $A$ is not a centre, because one has to say which corner is $A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.isometry
+  capability: read
+  reason: Maps that keep distances are one kind of similarity.
+relations:
+- relation: illuminates
+  target: geo.triangles.centres
+  reason: The points named there are found by rules of this kind, except the excentres, which depend on the choice
+    of a corner.

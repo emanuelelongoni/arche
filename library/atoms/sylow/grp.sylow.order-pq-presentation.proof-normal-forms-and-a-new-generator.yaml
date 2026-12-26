@@ -85,8 +85,19 @@ annotations:
   - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.sylow.roots-of-one-mod-q]], [[grp.sylow.order-pq-relation]],
     [[grp.sylow.order-pq-structure]], [[grp.foundations.commuting-coprime-orders]].'
   packaging:
-  - 'Direct. Each of Steps 3, 4 and 5 has the same shape: a homomorphism defined on generators, then a
-    comparison of orders.'
+  - 'Direct. Each of Steps 3, 4 and 5 has the same shape: a homomorphism defined on generators, then a comparison
+    of orders.'
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: The relation $bab^{-1} = a^t$ moves every $b$ to the right of every $a$. So each element has the shape
+    $a^ib^j$ with $i<q$ and $j<p$, and the group has at most $pq$ elements.
+  distance: 1
+  span: whole
+- atom: tech.act-on-normal-forms
+  citation: The generators act on the $pq$ pairs $(i,j)$ that stand for the words $a^ib^j$. The word $a^ib^j$ carries
+    $(0,0)$ to $(i,j)$, so different pairs give different elements.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.free.presentation
   capability: apply
@@ -106,3 +117,11 @@ requires:
 - atom: grp.sylow.roots-of-one-mod-q
   capability: apply
   reason: Residues of order p are powers of one another, enabling the generator change.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQPresentation.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQPresentation.by_normal_forms
+  scope: 'All four parts for the group given by the three relators, and that the relators for t and t + q have the
+    same normal closure, by the five steps of the prose: rewriting to the normal form, the action on pairs of residues,
+    the new generator b^k, and the map of the presented group onto a given one with a comparison of orders. The
+    remarks after the theorem on where the hypotheses are used and on composite exponents or moduli are not part
+    of it.'

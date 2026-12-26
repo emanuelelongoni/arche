@@ -1,0 +1,32 @@
+id: x.cat.looks.kernels
+kind: problem
+cluster: cat-looks
+status: draft
+title: Rules whose answers are subspaces
+gist: Find all rules that turn tables with n rows into subspaces and agree with all operations on columns, and decide
+  whether they are tables in disguise.
+body: |-
+  Let $K$ be a field and $n\ge0$. For each $k\ge0$ let $\kappa_k$ assign to every $n\times k$ matrix $A$ over $K$ a subspace $\kappa_k(A)$ of $K^k$, such that
+  $$\kappa_l(AQ)=\{q\in K^l:Qq\in\kappa_k(A)\}$$
+  for all $k,l\ge0$, all $n\times k$ matrices $A$ and all $k\times l$ matrices $Q$.
+
+  (a) Show that $\kappa_k(A)=\ker A$ is such a rule.
+
+  (b) Find all such rules. How many are there for $n=2$ and the field with two elements?
+
+  (c) Let $K$ have two elements. Is there an $m\ge0$ and for each $k\ge0$ a bijection $\beta_k$ from the $m\times k$ matrices to the subspaces of $K^k$ with $\beta_l(BQ)=\{q:Qq\in\beta_k(B)\}$ for all $k,l$, all $m\times k$ matrices $B$ and all $k\times l$ matrices $Q$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.lemma
+  capability: apply
+  reason: The lemma is used for a presheaf that does not consist of arrows into an object.
+- atom: cat.looks.row-rules
+  capability: compare
+  reason: There the answers were tables.
+cue: hinted
+difficulty:
+- idea
+- coordination

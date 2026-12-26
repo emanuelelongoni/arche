@@ -1,0 +1,27 @@
+id: grp.letters.eg-aba
+kind: example
+cluster: grp-letters
+status: draft
+title: A game in which the order matters
+gist: If one may strike out the block aba wherever it stands, the word ababa can end as ba or as ab, so the result
+  depends on the order of the moves.
+body: |-
+  Take words in the two letters $a$ and $b$, and allow one move. If the block $aba$ stands somewhere in the word, it may be struck out. A word is finished when it contains no such block.
+
+  In $ababa$ the block stands at the beginning and at the end. Striking out the first one leaves $ba$, and striking out the last one leaves $ab$. Both words are finished, and they are different. So the end depends on the order of the moves.
+
+  *What goes wrong.* The two blocks share the letter in the middle. Whoever strikes out one of them destroys the other. In the game with a letter and its inverse, too, two pairs can share a letter, as in $aa^{-1}a$. But there both moves leave the same word $a$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.free.reduced-words
+  reason: Striking out a letter next to its inverse always ends in the same word.
+lean:
+  path: lean/Arche/Lessons/Next/N2Letters/OrderMatters.lean
+  declaration: Arche.Lessons.Next.N2Letters.OrderMatters.order_matters
+  scope: The block aba stands in ababa exactly at the beginning and at the end, the two moves leave ba and ab, both
+    finished and different, and the two blocks share exactly the middle letter. For a letter x and its inverse,
+    both pairs stand in x x^-1 x and every move leaves x; this is Mathlib's one-step reduction of words.

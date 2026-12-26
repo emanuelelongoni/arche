@@ -1,0 +1,80 @@
+id: cat.looks.inverse.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: The inverse of the identity
+gist: The object looks at itself, and the inverse of that look is the arrow wanted.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $(x\ast y)\circ w=(x\circ w)\ast(y\circ w)$ for $x,y:S\to M$ and $w:T\to S$. Both sides are $m$ after the arrow with the two components $x\circ w$ and $y\circ w$, by [[cat.pairing.components]]. This is (a).
+
+  *Step 2.* If the arrows from each object form a group with the neutral element $u_S:S\to M$, then $u_S\circ w=u_T$ and $x^{-1}\circ w=(x\circ w)^{-1}$ for every $w:T\to S$. By (a) the map $x\mapsto x\circ w$ is a homomorphism of groups. Such a map keeps neutral elements and inverses.
+
+  *Step 3.* The arrows $e=u_1$ and $i=(1_M)^{-1}$, the inverse of $1_M$ among the arrows $M\to M$, have the properties in (b), and no other arrows have them. By step 2, applied to the only arrow $S\to1$, the composite $S\to1\xrightarrow eM$ is $u_S$. For $x:S\to M$ step 2 gives $i\circ x=(1_M)^{-1}\circ x=(1_M\circ x)^{-1}=x^{-1}$. Conversely the case $S=1$ determines $e$, and the case $x=1_M$ determines $i$.
+
+  *Step 4.* The arrows $m,e,i$ satisfy the five equations of an internal group. For the three projections $a,b,c$ of $(M\times M)\times M$ to $M$ the associative law gives $(a\ast b)\ast c=a\ast(b\ast c)$. These two arrows are the two sides of the equation for associativity. The equations for the unit are $1_M\ast u_M=1_M$ and $u_M\ast1_M=1_M$, and those for the inverse are $1_M\ast i=u_M$ and $i\ast1_M=u_M$. All of them hold in the group of the arrows $M\to M$. This proves (b).
+
+  *Step 5.* If $(M,m,e,i)$ is an internal group, then the arrows $S\to M$ form a group. Let $x,y,z:S\to M$. Composing the equation for associativity with the arrow $\langle\langle x,y\rangle,z\rangle$ gives $(x\ast y)\ast z=x\ast(y\ast z)$. Composing the other equations with $x$ shows by (a) that $S\to1\xrightarrow eM$ is neutral and that $i\circ x$ is inverse to $x$. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.inverse
+requires:
+- atom: cat.points.generalised
+  capability: apply
+  reason: An arrow from a product is tested on its projections, which are generalised elements.
+- atom: cat.internal.group
+  capability: apply
+  reason: The five equations are compared with laws for arrows.
+- atom: cat.pairing.components
+  capability: apply
+  reason: A pair of arrows is composed with an arrow component by component.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(x\ast y)\circ w=(x\circ w)\ast(y\circ w)$ for $x,y:S\to M$ and $w:T\to S$.
+  title: A change of place respects products
+- id: s2
+  output: If the arrows from each object form a group with the neutral element $u_S:S\to M$, then $u_S\circ w=u_T$
+    and $x^{-1}\circ w=(x\circ w)^{-1}$ for every $w:T\to S$.
+  title: Neutral elements and inverses are carried along
+  after:
+  - s1
+- id: s3
+  output: The arrows $e=u_1$ and $i=(1_M)^{-1}$, the inverse of $1_M$ among the arrows $M\to M$, have the properties
+    in (b), and no other arrows have them.
+  title: The two arrows
+  after:
+  - s2
+- id: s4
+  output: The arrows $m,e,i$ satisfy the five equations of an internal group.
+  title: The five equations
+  after:
+  - s3
+- id: s5
+  output: If $(M,m,e,i)$ is an internal group, then the arrows $S\to M$ form a group.
+  title: The converse
+  after:
+  - s1
+hypotheses:
+- hypothesis: The arrows from every object form a group.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $\mathcal C$ has binary products and a terminal object.
+  used_in:
+  - s1
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/Inverse.lean
+  declaration: Arche.Lessons.Next.N6Looks.Inverse.inverses_make_an_arrow
+  scope: All of (a), (b) and (c), for a category with chosen binary products and a chosen terminal object, by the
+    five steps of the prose. The internal group is the conjunction of the five equations certified for cat.internal.group;
+    the two unique arrows are stated separately, and (c) also says which arrows are the neutral element and the
+    inverses.

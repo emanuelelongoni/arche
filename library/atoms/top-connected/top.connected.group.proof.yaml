@@ -1,0 +1,62 @@
+id: top.connected.group.proof
+kind: proof
+cluster: top-connected
+status: draft
+title: What moves continuously among separate points stands still
+gist: Cosets of an open subgroup are open, and conjugation moves an element of the normal subgroup continuously
+  without a place to go.
+body: |-
+  *The idea*
+
+  A group looks the same around each of its points, since multiplication by an element is a homeomorphism. So a subgroup that contains a little room around $1$ contains as much room around each of its elements. And a conjugate $gng^{-1}$ moves continuously with $g$.
+
+  *The argument*
+
+  For $g\in G$ the map $x\mapsto gx$ is continuous, and so is its inverse $x\mapsto g^{-1}x$. So it is a homeomorphism from $G$ to itself.
+
+  *Step 1.* An open subgroup $H$ of a connected group $G$ is equal to $G$. Each coset $gH$ is open. The complement of $H$ is the union of the cosets different from $H$, so it is open too. As $G$ is connected and $H$ is not empty, the complement is empty.
+
+  *Step 2.* Part (a) holds. Let $V$ be a neighbourhood of $1$ and $H$ the set of all products of finitely many elements of $V$ and inverses of such elements. This is a subgroup. For $h\in H$ the set $hV$ is a neighbourhood of $h$ and lies in $H$. So $H$ is open, and by Step 1 $H=G$.
+
+  *Step 3.* Part (b) holds. Let $n\in N$. The map $c:G\to N$, $c(g)=gng^{-1}$, has its values in $N$, because $N$ is normal, and it is continuous. By [[top.trace.image]] its image is a connected subset of the discrete space $N$, so it has only one element. Since $c(1)=n$, we have $gng^{-1}=n$ for all $g$.
+
+  *Step 4.* Part (c) holds. Let $C$ be the component of $1$. By [[top.connected.components]] it is closed. For $a\in C$ the set $a^{-1}C$ is the image of a connected set under a homeomorphism, and it contains $a^{-1}a=1$. So $a^{-1}C\subseteq C$. This says that $a^{-1}b\in C$ for all $a,b\in C$. As $1\in C$, the set $C$ is a subgroup. For $g\in G$ the set $gCg^{-1}$ is connected and contains $1$. So $gCg^{-1}\subseteq C$, and $C$ is normal. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.connected.group
+requires:
+- atom: top.connected.components
+  capability: apply
+  reason: The component is the largest connected set that contains 1, and it is closed.
+- atom: top.trace.image
+  capability: apply
+  reason: Continuous images of connected sets are connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An open subgroup $H$ of a connected group $G$ is equal to $G$.
+  title: Open subgroups are closed
+- id: s2
+  output: Part (a) holds.
+  title: A neighbourhood generates
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A discrete normal subgroup is central
+- id: s4
+  output: Part (c) holds.
+  title: The component of the neutral element
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/Group.lean
+  declaration: Arche.Lessons.Next.N4Pieces.Group.group
+  scope: 'All three parts, for a topological group that need not be Hausdorff, step by step as in the prose: open
+    cosets, the subgroup of the finite products of elements of V and inverses, the map g ↦ gng⁻¹ into the discrete
+    space N, and the images a⁻¹C and gCg⁻¹ of the component. That components are closed and that continuous images
+    of connected sets are connected is taken from Mathlib, as the prose cites it.'

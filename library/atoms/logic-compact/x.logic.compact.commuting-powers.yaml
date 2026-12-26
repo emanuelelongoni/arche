@@ -1,0 +1,31 @@
+id: x.logic.compact.commuting-powers
+kind: problem
+cluster: logic-compact
+status: draft
+title: If powers commute
+gist: In a group that can be ordered two elements commute as soon as some of their powers do.
+body: |-
+  Let $G$ be a group with a total order for which $x<y$ always implies $gx<gy$ and $xg<yg$. Let $x,y\in G$ and $m,n\ge1$.
+
+  (a) Show that $x^m=y^m$ implies $x=y$.
+
+  (b) Show that $x^my^n=y^nx^m$ implies $xy=yx$.
+
+  (c) Find in the group of pairs of [[logic.compact.false-torsion-free]] two different elements with the same square.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.ordered-groups
+  capability: read
+  reason: Orders on groups.
+- atom: logic.compact.false-torsion-free
+  capability: read
+  reason: The group of pairs.
+exercises:
+- atom: logic.models.ordered-groups
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

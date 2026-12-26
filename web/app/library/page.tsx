@@ -28,7 +28,12 @@ export default function LibraryPage() {
         </nav>
         {subjects().map((s) => (
           <section key={s.key} id={s.key} className="subject">
-            <h2 className="t-h2">{s.title}</h2>
+            <h2 className="t-h2">{s.key === "techniques" ? <Link href="/techniques">{s.title}</Link> : s.title}</h2>
+            {s.key === "techniques" && (
+              <p>
+                <Link href="/techniques">By what one wants to do</Link>, and <Link href="/techniques/practice">practice in seeing them</Link>
+              </p>
+            )}
             <ul>
               {s.families.map((f) => (
                 <li key={f.name}>

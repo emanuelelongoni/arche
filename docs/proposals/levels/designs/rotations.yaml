@@ -1,0 +1,244 @@
+title: Centres
+question: Which groups can turn a sphere or a pattern into itself?
+answer: >-
+  Few, because turns are held together by the points that they fix. Take one point from each orbit of such points, and add up $1-\frac1m$ for the orders $m$ of
+  their stabilisers. For a finite group of $N$ rotations of the sphere the sum is $2-\frac2N$, and for a pattern in the plane without mirrors and glides, but with turns, it is exactly $2$. The first equation leaves two
+  families and three single lists of orders, and each list belongs to one group up to a rotation of space. The second leaves four lists. Maps that reverse the orientation at most double such a group. The sum is found on the sphere and again in the
+  plane, and the pages between supply the lattice.
+belongs: >-
+  A reading belongs if it asks what turns can live together, on a sphere, on a lattice or in a pattern. Single maps that keep distances, finite figures in the plane and the regular solids belong to the
+  inquiry on distances. Single groups of solids belong to the larger specimens. Extensions of a lattice for their own sake belong to cocycles.
+readings:
+  - id: which-finite-groups-turn-sphere
+    question: Which finite groups turn a sphere?
+    role: spine
+    answer: >-
+      The rotations about one axis, those of a prism, and those of the tetrahedron, the cube and the icosahedron. Each rotation other than the identity fixes two opposite points. If one counts the pairs of a
+      rotation and a fixed point in two ways, an equation in whole numbers is left, and it has only these solutions.
+    opening: >-
+      Hold a cube inside a sphere. Mark each point of the sphere that some rotation of the cube, other than the identity, leaves in its place. There are six over the middles of faces, eight over the corners and twelve over the middles of edges, in all $26$. The cube has $24$ rotations, two fewer. Is that an accident?
+      Try a brick, and a pyramid over a square.
+    able:
+      - find the orbits of the fixed points of a finite group of rotations, and the stabilisers
+      - derive the equation by a count, and solve it
+      - say which part of the classification the equation gives and which part it does not
+    needs:
+      fibres/orbit-map: The size of an orbit is the index of the stabiliser.
+      orbit-counting/average: Counting pairs of a group element and a point that it fixes.
+      spectral/what-orthogonal-map-look-like: Each rotation of space other than the identity has one axis.
+    helps:
+      plane-motions/which-regular-solids-there-why: The solids whose rotations appear, and a first look at this count.
+    atoms: [grp.linear.poles-of-a-finite-rotation-group, grp.linear.pole-counting-equation, grp.linear.finite-subgroups-of-so3, grp.linear.rotation-groups-of-the-solids]
+    shows:
+      proofs: [grp.linear.pole-counting-equation.proof-count-pairs-of-rotation-and-pole]
+      examples: [grp.linear.eg-poles-of-the-finite-rotation-groups]
+    leaves:
+      grp.reflections.rotations: The same list of orders, without the equation.
+      grp.reflections.platonic: Shown on the page about regular solids.
+      grp.linear.euler-rotation-theorem: Shown on the page about orthogonal maps.
+      grp.linear.rotation-about-a-fixed-unit-vector: A step in the theorem on poles.
+      grp.linear.symmetry-groups-of-the-solids: The mirrors of the solids. It belongs to the larger specimens.
+      grp.linear.regular-action-on-bases: The bases are a torsor. It opens the inquiry on invertible matrices.
+      grp.classification.order-complete-on-cyclic: Not needed. The order does not tell the group here.
+    leads:
+      rotations/why-must-full-turn-sometimes: How does one calculate with rotations of space at all?
+      hyperbolic/which-triangles-tile-which-surface: The triples $(2,2,m)$, $(2,3,3)$, $(2,3,4)$, $(2,3,5)$ are also those for which a triangle with the angles $\frac\pi p,\frac\pi q,\frac\pi r$ exists on the sphere. The theorem on such triangles gives the same list, because the condition on the angles says that their sum is more than $\pi$.
+      larger-specimens/what-cube-show: What the $24$ rotations of the cube permute.
+    note: >-
+      The whole page is one count done twice. Let the reader do it for the cube first, where $23$ rotations with two points each make $46=6\cdot3+8\cdot2+12\cdot1$.
+      The wrong turn is that the order tells the group. Three groups of rotations have $24$ elements, one about an axis, one of a prism over a regular polygon with twelve corners, and the one of the cube.
+      The equation gives numbers and not the group. That these decide the group up to a rotation of space is quoted from the theorem on finite subgroups, and the page says so.
+      The written reading on the regular solids already counts for the cube, so go quickly there and spend the time on solving the equation. Show only the row of the cube from the table of poles, since the closing problem asks for another row. A pyramid over a square has two points and four rotations,
+      so the guess "two more" needs the number of orbits. Picture: the sphere with the $26$ points in three colours. Close with x.grp.centres.fourteen-poles.
+
+  - id: why-must-full-turn-sometimes
+    question: Why does a rotation of space have two quaternions?
+    role: spine
+    answer: >-
+      Conjugation with $\cos t+\sin t\,u$ turns space about the axis $u$ by $2t$. So $q$ and $-q$ give the same rotation, and products of quaternions give products of rotations. One cannot choose one of the two signs for each rotation so that products still fit.
+    opening: >-
+      Turn a book by a half about the upright axis, and then by a half about the axis that points towards you. The result is a half turn about the third axis, and in the other order it is the same half turn. The quaternions $i$, $j$, $k$ behave almost like these three half turns. But $ij=k$ and $ji=-k$. Where does the sign come from?
+    able:
+      - find the axis and the angle of a product of two rotations with quaternions
+      - find the quaternions of a given rotation
+      - prove that the unit quaternions are not a direct product of the rotations and a group of order two
+    needs:
+      homs/dividing-out-the-kernel: The rotations are the quotient of the unit quaternions by $1$ and $-1$.
+      small-specimens/what-quaternion-group-show: The rules for $i$, $j$, $k$.
+      spectral/what-orthogonal-map-look-like: Each rotation of space has an axis.
+    helps:
+      complements/no-copy: How one shows that a normal subgroup has no complement.
+    atoms: [geo.quaternions.algebra, geo.quaternions.rotation, grp.linear.su2-covers-so3, grp.linear.finite-subgroups-of-su2]
+    shows:
+      proofs: [grp.linear.su2-covers-so3.proof-compute-the-rotation-of-a-unit-quaternion]
+      examples: [grp.linear.eg-quaternions-of-half-quarter-and-third-turns]
+      refutes: [grp.linear.false-su2-is-so3-times-c2]
+    leaves:
+      grp.linear.quaternion-subgroup-of-sl2: The quaternion group over other fields. It belongs to the inquiry on small groups of matrices over finite fields.
+      grp.linear.binary-tetrahedral-group-is-sl2-f3: The $24$ quaternions above the tetrahedron. It belongs to the larger specimens.
+      grp.linear.odd-orthogonal-groups-split: Another sign. The orthogonal maps are the direct product of the rotations and $\{1,-1\}$ exactly in odd dimension. A contrast to the refuted claim.
+    leads:
+      spin/what-quaternions-know-about-rotation: In physics a particle can feel the difference between the two signs.
+      loops-first/why-loops-form-group: After one full turn the quaternion has gone from $1$ to $-1$, and after two it is back. That no continuous choice of a sign exists is a theorem on paths of rotations.
+      rotations/which-rotations-can-lattice-have: From a sphere to a lattice.
+    note: >-
+      The page explains one fact, that the angle is doubled, and the sign in the opening follows from it. A half turn belongs to a quarter of the circle, and two quarters make $-1$. Here $u$ is a quaternion $xi+yj+zk$ of length $1$, read as a point of the sphere.
+      Recall in the margin how two such quaternions are multiplied, that lengths multiply, and what the inverse is. Show the proof that conjugation with
+      $\cos t+\sin t\,u$ turns by $2t$ with $u=i$ first. The wrong turn is that $-1$ is only an extra sign, so that the group would be the rotations times a group of two elements. It breaks because the
+      quaternions contain a single element of order two, while there are many half turns. The written reading on orthogonal maps already finds the axis of two quarter turns with matrices. Do the same product once with quaternions, in one line.
+      Say that the list of finite groups of quaternions follows from the page before, and give only its shape, twice as many elements for each group, and the cyclic groups of odd order besides.
+      Picture: a circle of quaternions wound twice round a circle of rotations. Close with x.grp.centres.two-diagonals.
+
+  - id: which-rotations-can-lattice-have
+    question: Which rotations can a lattice have?
+    role: spine
+    answer: >-
+      In the plane and in space only those of order $1$, $2$, $3$, $4$ and $6$. In a basis of the lattice the rotation is a matrix of integers, so its trace is an integer. The trace of a rotation
+      of the plane by $t$ is $2\cos t$, and that is an integer for few angles. In dimension four a map of order five becomes possible. It turns two planes at once, by different angles.
+    opening: >-
+      Try to draw a pattern of points with two properties. It falls on itself whenever one of its points is pushed, without turning, to another. And a fifth of a full turn about one of the points carries it to itself. Take a shortest arrow from this point to another, and turn it four times by a fifth. Add two of the five arrows that are not neighbours. How long is the sum?
+    able:
+      - write a symmetry of a lattice as a matrix of integers
+      - prove in two ways that a lattice in the plane has no fivefold symmetry
+      - say which step of each proof stops working in dimension four
+    needs:
+      basis/matrix-two-bases: The matrix of a map in a basis, and what a change of basis does to it.
+      plane-motions/which-figures-have-which-groups: Rotations of the plane and shifts.
+      spectral/what-orthogonal-map-look-like: A rotation of space has an axis, so its trace is $1+2\cos t$.
+    helps:
+      gl/how-many-invertible-matrices-there: The number of invertible matrices over a finite field is used in the closing problem.
+    atoms: [grp.reflections.crystal, grp.linear.crystallographic-restriction, grp.linear.finite-subgroups-of-integer-matrices]
+    shows:
+      proofs: [grp.reflections.crystal.proof-by-a-shortest-vector, grp.reflections.crystal.proof-by-the-trace]
+      examples: [grp.linear.eg-symmetries-of-the-square-and-hexagonal-lattices]
+      compares: [grp.reflections.crystal.comparison]
+    leaves:
+      grp.linear.finite-subgroups-of-gl2-z: The full list for integer matrices of size two. No step needs it.
+    leads:
+      rotations/must-pattern-repeat: Here the shifts were given. Must a pattern have any?
+      lattice-points/what-good-basis-lattice: A shortest vector and a next one make a basis from which one can read the lattice.
+      integer-matrices/does-congruence-see-every-subgroup: A finite group of integer matrices is still seen without loss modulo $3$. The theorem says it for every odd prime.
+    note: >-
+      Two proofs and what each of them sees, that is the page. The shortest arrow can be drawn, and it needs that a lattice has no arbitrarily short arrows. The trace needs only integer
+      entries, and so it also speaks about higher dimensions. In the opening the reader finds a shorter arrow from two of the five, and then a shorter one again. The wrong turn is "five is
+      impossible for every lattice". It breaks at the size of the trace. In dimension two it is at most $2$ in absolute value and equals $2\cos t$, but in dimension four it is $2\cos s+2\cos t$, and the sum can be an integer although neither term is one. The proof with arrows fails there too. The five arrows no longer lie in one plane, so the sum of two need not be shorter.
+      Do not show the example in dimension four, since the closing problem asks for it. The theorem modulo $3$ is stated for the problem. Picture: five arrows from one point, and the shorter sum of two of them. Close with x.grp.centres.order-five.
+
+  - id: must-pattern-repeat
+    question: Must a pattern with two centres repeat?
+    role: spine
+    answer: >-
+      Two turns about different centres always make a shift. Undo the second, undo the first, do the second, do the first. The turning cancels and the moving does not. If one of the turns is not a half turn, it carries this shift to
+      a second one in another direction. Suppose in addition that for each distance only finitely many motions of the group move a given point by at most this distance. Then the pattern repeats in two directions like a wallpaper.
+    opening: >-
+      Mark two points on a table and lay a sheet of paper over them. Turn the sheet back by a third about the second mark, and back by a third about the first. Then turn it forward by a third about the second, and forward by a third about the first. The marks never move. The sheet is straight again. Is it where it was?
+    able:
+      - calculate the shift that two turns about different centres produce
+      - decide whether a group of motions is a crystallographic group, from the definition
+      - say what two half turns make, and why they do not fill the plane
+    needs:
+      rotations/which-rotations-can-lattice-have: The orders that a lattice allows.
+      plane-motions/which-figures-have-which-groups: The kinds of motions of the plane, and that shifts form a normal subgroup.
+      homs/kernels: The linear part is a homomorphism, and the shifts are its kernel.
+    helps:
+      solvable/what-commutators-measure: Commutators in general.
+    atoms: [grp.centres.two-centres, grp.crystal.bieberbach]
+    shows:
+      terms: [grp.crystal.group]
+      proofs: [grp.centres.two-centres.proof]
+    leaves:
+      grp.linear.euclidean-group-decomposition: Shown among the motions of the plane.
+      grp.linear.isometry-determined-by-three-points: Shown there too.
+      grp.linear.origin-fixing-isometries-have-orthonormal-columns: The same.
+      grp.linear.o2-rotations-and-reflections: The same.
+      grp.linear.rotation-reflection-rules: The products of turns and mirrors about one point. A tool.
+      grp.linear.translations-normal-in-euclidean-group: Shown among the motions of the plane.
+      grp.products.euclidean-group: The same in every dimension.
+      geo.plane.isometry: The same.
+      grp.zoo.euclidean-plane-classification: The same.
+      grp.products.semidirect-relabel-factors: A tool for semidirect products.
+      grp.linear.general-linear-group-group-laws: Known.
+    leads:
+      rotations/where-are-the-centres: Such a pattern has many centres. How many kinds?
+      lattice-points/what-good-basis-lattice: The shifts of a pattern form a lattice, by the theorem of Bieberbach, which holds in every dimension.
+      solvable/what-commutators-measure: Rotations about one point commute, so every commutator of motions that keep the orientation is a shift. So two steps lead from such a group to the identity. A group is solvable if finitely many steps do.
+    note: >-
+      One calculation carries the page, $v=(1-A)(1-B)(p-q)$. Here the motion on the right is done first, so $ghg^{-1}h^{-1}$ means the order of the opening. The shift vanishes only if the centres agree. The written reading on figures in the plane computes one such case for a brooch, so recall it in a line. It stops at one shift. Here the turn makes a second one, and the pattern fills the plane. The wrong turn is
+      "few motions near each point, therefore it repeats". A single glide repeated for ever, or a screw in space with an angle that never closes, has no shifts in enough directions, or none at all. The screw stands in the theorem of Bieberbach as its warning.
+      State that theorem for all dimensions and prove only the theorem of this page. In the plane two independent shifts and discreteness give a lattice directly, by a shortest shift and a next one. Two half turns give shifts in one direction only, as on a ribbon. Say where the proof uses
+      that one turn is no half turn. Picture: four copies of a flag on the sheet, one after each of the four moves. Close with x.grp.centres.two-quarters.
+
+  - id: where-are-the-centres
+    question: How many kinds of centres can a pattern have?
+    role: spine
+    answer: >-
+      Two centres are of one kind if a motion of the pattern carries one to the other. A pattern without mirrors and glides that has centres has three or four kinds. If $m_1,\dots,m_k$ are the orders of one centre of each kind, then the numbers $1-\frac1{m_i}$ add up to $2$. So the orders are $2,2,2,2$ or
+      $3,3,3$ or $4,4,2$ or $6,3,2$. This finds the orders $2$, $3$, $4$ and $6$ a second time.
+    opening: >-
+      Take endless squared paper, and move it only by shifts and turns. Mark all points about which it can be turned into itself. The crossings allow quarter turns, and so do the middles of the squares, but no motion carries a crossing to a middle. The middles of the sides allow only half turns. These are three kinds. For a kind of order $m$ write down $1-\frac1m$. The sum is $\frac34+\frac34+\frac12=2$. Try the same with a honeycomb.
+    able:
+      - find all kinds of centres of a given pattern and their orders
+      - count the fixed points of a turn up to the shifts with a determinant
+      - prove the equation, and explain why the sphere has $2-\frac2N$ where the plane has $2$
+    needs:
+      rotations/which-finite-groups-turn-sphere: The same count on the sphere.
+      rotations/must-pattern-repeat: The shifts of a pattern form a lattice, and what is left after them is a finite group.
+      determinant/what-map-do-to-volume: A determinant measures how a map changes areas.
+    helps:
+      orbit-counting/average: The count of pairs again.
+      fibres/equal-cosets: The index of a subgroup.
+    atoms: [grp.centres.count]
+    shows:
+      proofs: [grp.centres.count.proof]
+    leaves:
+      grp.abelian.index-is-determinant: The quoted step, that the index of the image of an integer matrix is its determinant up to sign.
+    leads:
+      rotations/how-many-patterns-fill-plane: What do mirrors and glides add?
+      hyperbolic/which-triangles-tile-which-surface: For three kinds of centres the equation says that a triangle with the angles $\frac\pi{m_1},\frac\pi{m_2},\frac\pi{m_3}$ has the sum of its angles equal to $\pi$. More than $\pi$ belongs to the sphere and less to the hyperbolic plane. The theorem on such triangles carries this over.
+      orbit-counting/colourings: There too one counts what each motion leaves in its place, and gets the number of orbits.
+    note: >-
+      The page repeats the count on the sphere and asks what changes. On the sphere each turn has two fixed points. In the plane each turn has one, but
+      up to shifts there are more of its kind. A half turn has $4$, a third $3$, a quarter $2$ and a sixth $1$, and the general number is $\det(1-A)$. The wrong turn is to count one centre for each turn, as the
+      first line of the proof seems to say. It breaks because the turns with one linear part are infinitely many, and their centres fall into several classes. Do squared paper in full. There $2+4+2=8=2\cdot4$. Then prove that the numbers always add up to $2n$, where $n$ is the number of different linear parts, because the rotations of a finite group have the sum $0$. On the sphere the pairs are $2(N-1)$ and here $2n$, and this is the whole difference between $2-\frac2N$ and $2$. The step that a determinant is an index is shown with a picture of a slanted cell and quoted for the general case. Do not do the pattern with thirds of a turn on the page, since the closing problem asks for it.
+      Picture: one cell of the squared paper with its centres in three colours. Close with x.grp.centres.two-thirds.
+
+  - id: how-many-patterns-fill-plane
+    question: How many patterns can fill the plane?
+    role: spine
+    answer: >-
+      Seventeen, if patterns with isomorphic groups count as one. The library proves a part of this. Without mirrors and glides there are five groups. Every other one contains one of the five as a half. And if nothing is left beside the shifts but one reflection, there are three. The remaining nine are quoted.
+    opening: >-
+      Footprints in the snow go left, right, left, right. Beside this row lie many others, each a copy of the first pushed straight sideways. Each step carries the left foot to the right one by a reflection followed by a shift along the row. Still there is no line in which the picture is its own mirror image. How can a pattern use a reflection and have no mirror? And how many ways are there to combine shifts, turns, mirrors and glides?
+    able:
+      - find the shifts, the turns, the mirrors and the glides of a pattern
+      - tell the three groups with one reflection apart by their glides and mirrors
+      - say what is proved here of the number seventeen and what is quoted
+    needs:
+      rotations/where-are-the-centres: The patterns that do not turn the plane over.
+      complements/section: When a quotient of a group sits inside the group.
+      complements/twist: The five groups are semidirect products of the shifts with a cyclic group.
+      rotations/must-pattern-repeat: Crystallographic groups, their shifts and their linear parts.
+      plane-motions/which-figures-have-which-groups: Glides.
+    atoms: [grp.crystal.rotations-and-one-reflection, grp.centres.turning-half, grp.crystal.seventeen]
+    shows:
+      proofs: [grp.centres.turning-half.proof, grp.crystal.rotations-and-one-reflection.proof]
+      refutes: [grp.centres.false-point-group-inside]
+    leaves:
+      grp.zoo.circle-exponential-isomorphism: The circle as numbers modulo one. It belongs to cyclic groups.
+      grp.zoo.circle-finite-subgroups: The finite groups of rotations about one point. It belongs to cyclic groups.
+      grp.zoo.complex-nth-roots-form-cyclic-group: The same.
+      grp.zoo.roots-of-unity-cyclic: The same.
+      grp.zoo.conic-chord-group: A group law on a conic. It belongs to curves with a group law.
+      grp.zoo.circle-chord-group: The same for the circle.
+      grp.linear.finite-subgroups-of-o2: Shown among the motions of the plane.
+      grp.linear.rotation-and-reflection-composition-identities: The products of turns and mirrors about one point.
+      grp.linear.right-angle-by-distance: A step on the way from distances to linear maps.
+    leads:
+      cocycle/cyclic-quotient: Which groups have the shifts as a normal subgroup and a reflection as the quotient? The theorem on cyclic quotients answers with the shifts that the reflection fixes, divided by those of the form $a+\sigma a$. This group has two elements if the shifts have a basis along and across the mirror, which gives pm and pg. It has one element if the reflection exchanges two basis shifts, which gives cm.
+      cocycle/what-section-fail-by: The footprints show that a quotient need not sit inside the group.
+
+    note: >-
+      The page must keep apart what is proved and what is quoted. Say it at the start and at the end. The table of the seventeen groups is quoted from the literature. Eight of them are proved in the library. This page proves the three with one reflection, and of the five without reflections it shows how a shortest shift and its image make a basis. The wrong turn is that every pattern group contains its
+      point group, as it is true for turns. The footprints refute it. The square of each element that turns the plane over is a shift along the row by twice an odd number of steps, so never the identity. Introduce the words point group and linear part again in a line. Of the long proof show only the part on one reflection. The
+      reflection acts on the shifts in one of two ways, and in the first it can be lifted with order two or not. Picture: three small patterns with only their mirrors drawn. The glides are left to the closing problem. Close
+      with x.grp.centres.hidden-glides.

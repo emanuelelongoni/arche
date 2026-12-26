@@ -38,6 +38,12 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.prime-order-cyclic]], and for Part 3 [[grp.sylow.sylow-theorems]].'
   packaging:
   - 'Direct: a finite set partitioned into blocks of equal size.'
+techniques:
+- atom: tech.count-by-fibres
+  citation: Each element of order $p$ is sent to the subgroup it generates. Over each subgroup of order $p$ lie
+    exactly $p-1$ elements, so the count is $p-1$ times the number of subgroups.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -48,3 +54,9 @@ requires:
 - atom: grp.sylow.maximal-has-full-order
   capability: apply
   reason: When p divides the group order exactly once, the Sylow subgroups have order p.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ElementsOfPrimeOrder.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ElementsOfPrimeOrder.certificate
+  scope: All three parts for a finite group and a prime, and that elements of different prime orders are different.
+    It follows the prose, sorting the elements of order p by the subgroups they generate. The remark that the count
+    fails when p^2 divides the order, which the statement refers to elsewhere, is not included.

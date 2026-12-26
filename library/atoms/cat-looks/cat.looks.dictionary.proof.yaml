@@ -1,0 +1,62 @@
+id: cat.looks.dictionary.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: Take the object itself as the place
+gist: Injective and the product are the definitions read aloud, and for surjective one looks from the target of
+  the arrow itself.
+body: |-
+  *The argument*
+
+  *Step 1.* All $f_S$ are injective if and only if $f$ is monic. Both say: if $f\circ s=f\circ t$ for two arrows $s,t:S\to X$, then $s=t$. This is (a).
+
+  *Step 2.* All $f_S$ are surjective if and only if $f$ has a section. If they are, take $S=Y$. The arrow $1_Y$ is $f\circ r$ for some $r:Y\to X$. Conversely, if $f\circ r=1_Y$ and $t:S\to Y$, then $t=f\circ(r\circ t)$. This is (b).
+
+  *Step 3.* All $f_S$ are bijective if and only if $f$ is an isomorphism. If they are, then $f$ is monic and $f\circ r=1_Y$ for some $r$, by steps 1 and 2. Then $f\circ(r\circ f)=f=f\circ1_X$, and so $r\circ f=1_X$. Conversely, if $f$ is an isomorphism, then $t\mapsto f^{-1}\circ t$ undoes $f_S$. This is (c).
+
+  *Step 4.* The condition in (d) is the definition of a product. It says that for every object $S$ and every pair of arrows $a:S\to X$, $b:S\to Y$ there is exactly one $s:S\to Z$ with $p\circ s=a$ and $q\circ s=b$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.dictionary
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: The definition is compared with injectivity.
+- atom: cat.cancel.section
+  capability: apply
+  reason: The section is found as an arrow that is sent to an identity.
+- atom: cat.products.binary
+  capability: apply
+  reason: The definition is compared with bijectivity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All $f_S$ are injective if and only if $f$ is monic.
+  title: Monic
+- id: s2
+  output: All $f_S$ are surjective if and only if $f$ has a section.
+  title: Sections
+- id: s3
+  output: All $f_S$ are bijective if and only if $f$ is an isomorphism.
+  title: Isomorphisms
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The condition in (d) is the definition of a product.
+  title: Products
+hypotheses:
+- hypothesis: All objects $S$ are allowed.
+  used_in:
+  - s1
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/Dictionary.lean
+  declaration: Arche.Lessons.Next.N6Looks.Dictionary.dictionary
+  scope: All of (a) to (d) in any category, by the four steps of the prose; a product is an object with two arrows
+    for which each pair of arrows has exactly one pairing.

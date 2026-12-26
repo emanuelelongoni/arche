@@ -57,6 +57,12 @@ annotations:
     whose case $n = 2$ is this theorem.'
   packaging:
   - A case split on $\lvert Z(G) \rvert$, with the middle case refuted by contradiction.
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: If the centre of a group of order $p^2$ had order $p$, the quotient by it would have order $p$ and be
+    cyclic. But then the group is abelian, and its centre is the whole group.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply

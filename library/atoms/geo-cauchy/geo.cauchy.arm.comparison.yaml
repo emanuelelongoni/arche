@@ -1,0 +1,59 @@
+id: geo.cauchy.arm.comparison
+kind: comparison
+cluster: geo-cauchy
+status: draft
+title: Open one joint, or cut off one side
+gist: One proof moves the old polygon and must watch its convexity; the other leaves it in place and makes it larger.
+body: |-
+  *What each proof does*
+
+  [[geo.cauchy.arm.proof]] deforms the old polygon. It opens the last joint and compares the result with the new polygon. On the way the convexity may be lost, and the proof has to know how this happens. This gives three cases: an angle that agrees already, a polygon that stays convex, and a polygon that becomes flat at one corner.
+
+  [[geo.cauchy.arm.proof-extend-two-sides]] moves nothing. It adds a point $N$, in which two sides of the old polygon meet when they are extended. The larger polygon $N,p_3,\ldots,p_n$ has fewer corners, and it is convex because $N$ lies on two extended sides. There are no cases, and the comparison is made once, by the triangle inequality.
+
+  Both proofs use induction on the number of corners, the law of cosines for one triangle and the triangle inequality. What differs is the polygon to which the induction is applied. In the first proof it depends on both polygons, in the second only on the old one. So the second proof never asks whether the new polygon is convex, and it gives more [[geo.cauchy.arm-any-chain]].
+
+  *How far it reaches*
+
+  The new chain may leave the sphere of dimension $2$ and bend in a sphere of any dimension. In this form the lemma speaks about curves in space: if a chain of great arcs is convex, the ends of every other chain with the same sides that turns less at each joint are at least as far apart. The counterpart for smooth curves in Euclidean space is Schur's theorem. There the first curve is plane and convex, and the curvature takes the place of the turns.
+
+  A plane convex polygon, made small, can be copied to the sphere with the same sides, except the last one, and the same angles between them. The second chain is copied in the same way to a small part of a sphere of higher dimension. As the copies become smaller, their distances, measured in the unit of the polygon, approach those of the plane. So the lemma on the sphere also gives the inequality in the plane, for a second chain in a Euclidean space of any dimension. The library proves the plane case for a second chain in the plane by a projection [[geo.rigidity.arm]], and there one also sees that equality is impossible if the second chain turns to the same side at each joint and one turn is smaller. A limit does not show this.
+
+  The lemma is the step in Cauchy's theorem that turns angles into lengths. It is applied to the small polygons around the vertices of a polyhedron [[geo.cauchy.rigidity]].
+
+  *Where it stops*
+
+  The proof needs the point $N$. On the sphere two different great circles always meet, in two opposite points, and one of them lies on the right side. In the plane the two extended sides may be parallel, as in a square, or meet on the other side. So there the same proof would need cases again.
+
+  The old polygon must be convex. Otherwise $p_1$ need not lie between $N$ and $p_n$, and then the old distance need not be the difference.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+compares:
+- geo.cauchy.arm.proof
+- geo.cauchy.arm.proof-extend-two-sides
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: geo.cauchy.arm.proof
+  capability: read
+  reason: The proof that opens one joint.
+- atom: geo.cauchy.arm.proof-extend-two-sides
+  capability: read
+  reason: The proof that extends two sides.
+- atom: geo.cauchy.arm-any-chain
+  capability: read
+  reason: The stronger lemma that the second proof gives.
+relations:
+- relation: illuminates
+  target: geo.rigidity.arm
+  reason: The case of the plane, where a projection replaces the point in which two sides meet.
+- relation: illuminates
+  target: geo.cauchy.rigidity
+  reason: The arm lemma is its step from angles to lengths.

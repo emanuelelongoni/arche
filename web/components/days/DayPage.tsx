@@ -2,12 +2,14 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { dateAt, FAMILIES, FIRST, inWords, plus, short, shownOn, type PostId } from "../../lib/days/days";
 import { DOORS, useDoor, type Door } from "../../lib/study/door";
+import { trail } from "../../lib/study/trail";
 import { Days } from "./Days";
 import { Mine, WhereYouWere } from "./Mine";
 import type { PostProps } from "./Stage";
+import { useBegun, Yours } from "./Yours";
 
 /** Only the post that is shown is fetched. */
 const SHOWS: Record<PostId, ComponentType<PostProps>> = {
@@ -37,8 +39,13 @@ const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${
 
 /**
  * What stands at the front, or the page of an earlier day. `date` is what the server took for the reader's date; the browser knows better.
+ * `hello` and `welcome` are for visitors. Somebody who studies here has their own day in its place.
  */
-export function DayPage({ date, home = false }: { date: string; home?: boolean }) {
+export function DayPage({ date, home = false, hello, welcome }: { date: string; home?: boolean; hello?: ReactNode; welcome?: ReactNode }) {
+  const begun = useBegun();
+  // Whoever has read one page has something to go back to, and may choose what the front page opens with.
+  const [been, setBeen] = useState(false);
+  useEffect(() => setBeen(trail().length > 0), []);
   const [today, setToday] = useState(date);
   const [turned, setTurned] = useState<string | null>(null);
   const [door, choose] = useDoor();
@@ -99,6 +106,7 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
       {home && (
         <div className="front__mine">
           {(door === null || mine) && <Mine />}
+          {mine && <Yours were={false} />}
           {mine && door === "work" && (
             <Link href={`/day/${at}`} className="today">
               <img src={`/days/${shown.post.id}.jpg`} alt="" width={480} height={320} />
@@ -174,7 +182,15 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
               </button>
             </p>
           )}
-          {home && <WhereYouWere />}
+          {home &&
+            (begun ? (
+              <Yours />
+            ) : (
+              <>
+                <WhereYouWere />
+                {hello}
+              </>
+            ))}
           {Tells && told && (
             <div className="told" ref={goTo} tabIndex={-1}>
               <Tells />
@@ -185,7 +201,7 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
               </p>
             </div>
           )}
-          <section className="ways">
+          <section className="day-ways">
             <h2>From here into the library</h2>
             <ul>
               {shown.post.ways.map((w, n) => (
@@ -202,21 +218,27 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
           </section>
         </div>
       )}
+      {home && !begun && welcome}
       <section className="library">
         <Link href="/map" prefetch={false} aria-label="Open the map of the library">
           <img src="/map/small" alt="" loading="lazy" width={1040} height={600} />
         </Link>
         <div>
           <h2>The whole library</h2>
-          <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts.</p>
+          <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts written by AI.</p>
           <p>
             <Link href="/map" prefetch={false}>
               Open the map
             </Link>
+            {begun && (
+              <Link href="/about" prefetch={false}>
+                What Archē is
+              </Link>
+            )}
           </p>
         </div>
       </section>
-      {home && door && (
+      {home && door && (begun || been) && (
         <form className="door">
           <fieldset>
             <legend>When I open Archē, show me</legend>

@@ -47,8 +47,7 @@ annotations:
 requires:
 - atom: grp.free.cyclic-reduction-properties
   capability: apply
-  reason: Conjugate one nonidentity element to its cyclic reduction and conjugate the other along with
-    it.
+  reason: Conjugate one nonidentity element to its cyclic reduction and conjugate the other along with it.
 - atom: grp.free.conjugators-between-cyclically-reduced-words
   capability: apply
   reason: Read the commuting conjugator as a power followed by a prefix giving the same cyclic word.
@@ -58,3 +57,10 @@ requires:
 - atom: grp.free.reduced-words-form-a-group
   capability: apply
   reason: Identify the string powers with the corresponding group powers.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeCentralisers1/CommutingByWords.lean
+  declaration: Arche.Lessons.GroupProofs.FreeCentralisers1.CommutingByWords.commuting_elements
+  scope: 'The full equivalence for a free group on any set. The proof follows the text: conjugate u to its cyclic
+    reduction c, read v'' = cᵏ p with c = pq = qp from the certified description of the conjugators, and write p
+    and q as powers of one word. The lemma that two words which commute as words are powers of one word comes from
+    the library TauCeti.'

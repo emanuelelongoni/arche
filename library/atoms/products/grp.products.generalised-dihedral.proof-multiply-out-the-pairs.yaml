@@ -55,8 +55,8 @@ annotations:
   - '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
     [[grp.products.semidirect-centre]].'
   packaging:
-  - 'Direct. One proof is given: each part is a computation, and no second idea was found that is more
-    than the same computation rearranged.'
+  - 'Direct. One proof is given: each part is a computation, and no second idea was found that is more than the
+    same computation rearranged.'
 requires:
 - atom: grp.products.semidirect-product
   capability: apply
@@ -75,5 +75,12 @@ requires:
   reason: Derive the central elements from the three conditions for a central pair.
 - atom: grp.actions.conjugacy-class-properties
   capability: apply
-  reason: Identify the conjugacy class by exhibiting its elements as conjugates and exhausting the conjugating
-    pairs.
+  reason: Identify the conjugacy class by exhibiting its elements as conjugates and exhausting the conjugating pairs.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/GeneralisedDihedral.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.GeneralisedDihedral.multiplyOutThePairs
+  scope: 'All four parts for any abelian group A, finite or infinite; the size of a class and the number of classes
+    outside A are stated as bijections with the subgroup of squares and with its cosets. The proof follows the text:
+    products of pairs for parts 1 and 4, and the general criteria for an abelian semidirect product and for a central
+    element, taken from an earlier Archē file, for parts 2 and 3. The last paragraph of the statement, on the dihedral
+    groups and on non-abelian groups, is proved in the same file as the separate theorem closingRemarks.'

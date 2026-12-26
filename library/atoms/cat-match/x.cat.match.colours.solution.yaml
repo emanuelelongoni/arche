@@ -1,0 +1,52 @@
+id: x.cat.match.colours.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: Equal fibres where there are any
+gist: For homomorphisms all fibres that are not empty have the same size, so the sum has equal terms, one for each
+  common value.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) there are $2\cdot4+3\cdot1=11$ ways. The number $25/2$ is not even an integer. It would be exactly right if in one of the bags both colours were equally frequent.
+
+  *Step 2.* For groups $|P|=|G||H|/|f(G)g(H)|$. Let $A=f(G)$ and $B=g(H)$. The fibre of $f$ over a point of $A$ is a coset of $\ker f$ and has $|G|/|A|$ elements, and over the other points it is empty. The same holds for $g$. So by [[cat.match.fibres]] (c)
+  $$|P|=|A\cap B|\cdot\frac{|G|}{|A|}\cdot\frac{|H|}{|B|},$$
+  and $|AB|=|A||B|/|A\cap B|$ by [[grp.cosets.product-formula]].
+
+  *Step 3.* If $f$ or $g$ is surjective, then $AB=K$, and (b) gives $|P|=|G||H|/|K|$. If neither is, this can fail. Let $G$ and $H$ be trivial and let $K$ have two elements. Then $|P|=1$ and not $\frac12$. It can also hold: in $K=\mathbb Z/2\times\mathbb Z/2$ let $f$ and $g$ be the inclusions of the two factors. Then $|P|=1=2\cdot2/4$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.colours
+requires:
+- atom: cat.match.fibres
+  capability: apply
+  reason: Part (c) gives the sum.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size of a product of two subgroups is used.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) there are $2\cdot4+3\cdot1=11$ ways.
+  title: The bags
+- id: s2
+  output: For groups $|P|=|G||H|/|f(G)g(H)|$.
+  title: Groups
+- id: s3
+  output: If $f$ or $g$ is surjective, then $AB=K$, and (b) gives $|P|=|G||H|/|K|$.
+  title: When one map is onto
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Colours.lean
+  declaration: Arche.Lessons.Next.N6Match.Colours.colours
+  scope: 'All parts: the 11 pairs for any two bags with these numbers of colours, that 25/2 is not an integer, and
+    that half of all pairs match if one bag has equally many of both colours; the formula of (b) as an equation
+    of rational numbers; the surjective case of (c) and the two examples where neither map is surjective. The steps
+    are those of the prose: fibres as cosets of the kernel, the sum over the fibres (proved here), and the cited
+    product formula, imported from Arche.Lessons.Cosets.ProductFormulaOrbit.'

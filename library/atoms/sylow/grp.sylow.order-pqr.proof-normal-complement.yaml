@@ -16,23 +16,23 @@ source:
   last: 337
 cited_uses:
 - atom: grp.extensions.burnside-normal-complement
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
 - atom: grp.homs.aut-of-cyclic
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
 - atom: grp.homs.n-over-c
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
 - atom: grp.sylow.counting
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
 - atom: grp.sylow.normal-sylow-of-normal-subgroup
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
 proves: grp.sylow.order-pqr
 scope_review: reconciled
 references:
@@ -44,8 +44,8 @@ references:
 - grp.sylow.normal-sylow-of-normal-subgroup
 annotations:
   uses_note:
-  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
-    [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
+    [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
   packaging:
   - Direct, resting on a theorem from a later cluster.
 requires:
@@ -70,3 +70,11 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The product of the subgroups of orders q and r fills K.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQR.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQR.byComplement
+  scope: The same theorem on groups of order pqr. As in the prose, a Sylow p-subgroup is central in its normaliser
+    and Burnside's theorem gives a normal complement K of order qr, whose subgroup of order r is normal in the whole
+    group and which contains every Sylow q-subgroup by conjugacy. The centrality for the smallest prime and Burnside's
+    theorem are taken from Mathlib. The remarks of the statement that refer to counterexamples and to an exercise
+    are not part of the theorem.

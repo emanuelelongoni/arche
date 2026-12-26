@@ -1,0 +1,51 @@
+id: nt.mutual.perfect-shuffle.proof
+kind: proof
+cluster: nt-mutual
+status: draft
+title: Which pairs of cards cross
+gist: A card of the first half and a card of the second half change their order exactly if the first one lies deeper
+  in its half.
+body: |-
+  *The argument*
+
+  *Step 1.* The shuffle fixes the place $n$, and for $x<n$ it sends $x$ to the remainder of $2x$ modulo $n$. A place $x<m$ goes to $2x\le2m-2<n$. A place $m+x$ goes to $2x+1$, and $2(m+x)=2x+1+n$. For $x=m-1$ this is the last place $2m-1=n$, which goes to $2m-1$. For $x<m-1$ the number $2x+1$ is smaller than $n$.
+
+  *Step 2.* Exactly $\frac{m(m-1)}2$ pairs of cards change their order. Two cards of the same half keep their order. Take the cards at the places $x$ and $m+y$ with $0\le x,y<m$. The first goes to $2x$ and the second to $2y+1$. The order changes exactly if $2x>2y+1$, that is, if $x>y$. There are $\frac{m(m-1)}2$ such pairs, and $\frac{n^2-1}8=\frac{(2m-2)\,2m}8$ is the same number.
+
+  *Step 3.* We have $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$. The sign of the shuffle is $-1$ to the number of inversions [[grp.permutations.sign-formulas]]. The last place is fixed, so by the first step it is the sign of the multiplication by $2$ on the classes modulo $n$. This is $\bigl(\frac2n\bigr)$ [[nt.mutual.shuffle]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.mutual.perfect-shuffle
+requires:
+- atom: nt.mutual.shuffle
+  capability: apply
+  reason: The sign of the multiplication by two is the Jacobi symbol.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign is minus one to the number of inversions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The shuffle fixes the place $n$, and for $x<n$ it sends $x$ to the remainder of $2x$ modulo $n$.
+  title: The places are doubled
+- id: s2
+  output: Exactly $\frac{m(m-1)}2$ pairs of cards change their order.
+  title: The crossings
+- id: s3
+  output: We have $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$.
+  title: The symbol
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/PerfectShuffle.lean
+  declaration: Arche.Lessons.Next.N5Mutual.PerfectShuffle.perfectShuffleAndExample
+  scope: 'The shuffle of 2m cards is defined by its rule. Proved: for m ≥ 1 both formulas of the rule; the last
+    card stays and a place x < n goes to the place below n congruent to 2x; exactly m(m-1)/2 = (n²-1)/8 pairs of
+    places change their order; and (2/n) = (-1)^((n²-1)/8) for every odd n ≥ 1. The proof has the three steps of
+    the prose; that a sign is -1 to the number of inversions is derived from Mathlib''s product formula. The example
+    is included: 351 pairs for 54 cards, and 2 is not a square modulo the prime 53.'

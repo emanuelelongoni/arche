@@ -1,0 +1,53 @@
+id: x.comb.colours.free-lines.solution
+kind: solution
+cluster: comb-colours
+status: draft
+title: Only round a cycle can one go round
+gist: A directed cycle is a cycle of the graph, and each cycle of the graph can be directed in two ways that go
+  round.
+body: |-
+  *The answer*
+
+  (a) Exactly for the graphs without a cycle.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds, and so the claim is false for each graph with a cycle. The $k$ edges of the cycle can be directed such that one goes round it, in the one sense or in the other. These two ways are different. The other $m-k$ edges can be directed at will. This gives $2\cdot2^{m-k}$ orientations with a directed cycle.
+
+  *Step 2.* If the graph has no cycle, all $2^m$ orientations are free of directed cycles. Suppose that some orientation has a closed directed way, and take one with the least number of edges. No vertex occurs twice on it, because otherwise a part of it would be shorter. It has at least three edges, since an edge has only one direction and does not join a vertex to itself. So it is a cycle of the graph. $\blacksquare$
+
+  *Remarks*
+
+  The mistake is that the last edges are not always free. As soon as a directed path leads from $u$ to $v$, the edge $uv$ must go from $u$ to $v$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.colours.free-lines
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: A cycle has at least three edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (b) holds, and so the claim is false for each graph with a cycle.
+  title: Cycles do harm
+- id: s2
+  output: If the graph has no cycle, all $2^m$ orientations are free of directed cycles.
+  title: Nothing else does harm
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Free.lean
+  declaration: Arche.Lessons.Next.N7Colours.Free.freeLines
+  scope: 'For every finite graph with m edges: there are 2^m orientations; (a) the number of acyclic ones is 2^m
+    if and only if the graph has no cycle; (b) for each cycle with k edges at least 2^(m-k+1) orientations have
+    a directed cycle. The proof follows the prose: the cycle is directed in one of two senses and the other m-k
+    edges at will, and a closed directed way with the least number of edges is a cycle of the graph. The equivalence
+    of closed directed ways and directed cycles is stated as an extra part. The remark on the forced direction of
+    the edge uv after a directed path from u to v is not formalised.'

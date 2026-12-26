@@ -1,0 +1,24 @@
+id: comb.series.free-trees
+kind: statement
+cluster: comb-series
+status: draft
+title: How many shapes of trees are there?
+gist: The shapes of trees with a marked vertex are found from a product, and those without a mark by subtracting
+  the shapes with a marked edge.
+body: |-
+  Two trees have the same shape if a bijection of their vertices carries edges to edges, and marked vertices to marked vertices if there are any. For $n\ge1$ let $t_n$ be the number of shapes of trees with $n$ vertices of which one is marked, and $b_n$ the number of shapes of trees with $n$ vertices. Let $T=\sum t_nX^n$ and $B=\sum b_nX^n$. Then
+  $$T=X\prod_{m\ge1}\frac1{(1-X^m)^{t_m}},\qquad B=T-\frac12\bigl(T^2-T(X^2)\bigr).$$
+
+  The numbers $t_1,\ldots,t_{10}$ are $1,1,2,4,9,20,48,115,286,719$, and $b_1,\ldots,b_{10}$ are $1,1,1,2,3,6,11,23,47,106$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.series.multisets
+  capability: read
+  reason: Collections of shapes have a product as series.
+relations:
+- relation: same-idea-as
+  target: comb.species.dissymmetry
+  reason: The same formula, found there from an isomorphism of species.

@@ -36,17 +36,13 @@ source:
   last: 257
 cited_uses:
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.outer-automorphism-group]].'
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].'
 - atom: grp.extensions.extension
-  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.outer-automorphism-group]].'
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].'
 - atom: grp.homs.inner-automorphisms
-  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.outer-automorphism-group]].'
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].'
 - atom: grp.homs.outer-automorphism-group
-  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.outer-automorphism-group]].'
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].'
 proves: grp.extensions.outer-action
 scope_review: reconciled
 references:
@@ -68,8 +64,15 @@ requires:
   reason: Keep the image of the inclusion invariant under conjugation by every middle-group element.
 - atom: grp.homs.inner-automorphisms
   capability: apply
-  reason: Recognise that changing the lift acts by an inner automorphism on the kernel and check that all such
-    automorphisms form a normal subgroup.
+  reason: Recognise that changing the lift acts by an inner automorphism on the kernel and check that all such automorphisms
+    form a normal subgroup.
 - atom: grp.homs.outer-automorphism-group
   capability: interpret
   reason: Read the orbit-independent class of the automorphism in the quotient by inner automorphisms.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCohomology2/OuterAction.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCohomology2.OuterAction.outer_action
+  scope: 'All five parts for any extension of any group N by any group Q, with Out(N) defined as the quotient of
+    Aut(N) by the image of the conjugations. The proof follows the text: conjugation is pulled back along the injective
+    map from N, two lifts of one element of Q differ by an element of N, and the outer action and, for abelian N,
+    the action are defined by choosing a lift. Part 5 is proved for every morphism of extensions of N by Q.'

@@ -1,0 +1,23 @@
+id: x.nt.mutual.neighbours
+kind: problem
+cluster: nt-mutual
+status: draft
+title: Neighbours that are both squares
+gist: Count the pairs of consecutive classes that are both nonzero squares modulo a prime.
+body: Let $p$ be an odd prime. For how many classes $a$ modulo $p$ are $a$ and $a+1$ both nonzero squares? The answer
+  depends only on $p$ and on whether $-1$ is a square modulo $p$. It is useful to find first the sum of the symbols
+  $\bigl(\frac{a(a+1)}p\bigr)$ over all classes $a$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: The symbol respects products and adds up to zero.
+exercises:
+- atom: nt.reciprocity.half
+  capability: apply
+cue: hinted
+difficulty:
+- idea

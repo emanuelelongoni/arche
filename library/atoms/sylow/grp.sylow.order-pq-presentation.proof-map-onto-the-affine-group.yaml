@@ -18,7 +18,7 @@ body: |-
 
   **The two proofs compared.** They share part 1, the normal form, and they get the lower bound on the order in the same way: by exhibiting a concrete group in which the relations hold and the normal forms can be told apart. That is one idea with two models. The model of the normal-form proof is the set of normal forms itself, with $pq$ points; it works for every admissible $t$, including $t \equiv 1$, and its verification is three lines of arithmetic. The model of the affine-map proof has only $q$ points and is a group one can picture, but it needs $t \not\equiv 1$, and the case $t \equiv 1$ needs a second model.
 
-  The proofs differ in the other two parts. For sameness, the normal-form proof changes the generator $b$ to $b^k$ and has to find $k$; the affine-map proof needs no $k$, because the target $\mathrm{Aff}_p(q)$ is the same for every $t$. The exponent $k$ has not disappeared: it sits in the statement that $\beta_t$ generates all the maps $x \mapsto cx$ with $c \in R$, which is the lemma on the roots of one. For completeness, the normal-form proof maps a presented group onto $G$ and compares orders, which needs only the upper bound; the affine-map proof never mentions a presentation and makes $G$ act on cosets.
+  The proofs differ in the other two parts. For sameness, the normal-form proof changes the generator $b$ to $b^k$ and has to find $k$; the affine-map proof needs no $k$, because the target $\mathrm{Aff}_p(q)$ is the same for every $t$. The exponent $k$ has not disappeared: it sits in the statement that $\beta_t$ generates all the maps $x \mapsto cx$ with $c \in R$, which is the lemma on the roots of one. For completeness, the normal-form proof maps a presented group onto $G$ and compares orders, which needs only the upper bound; the affine-map proof identifies $G$ with $\mathrm{Aff}_p(q)$ by its action on cosets, a step that uses no presentation, and then composes with the isomorphism from the presented group.
 
   What generalises: Steps 1 to 3 of the normal-form proof, as far as they compute the order, use nowhere that $p$ and $q$ are prime (only the cyclicity of $G_1$ needs $p \ne q$), and they give the order of the group with relations $a^m = b^n = e$, $b a b^{-1} = a^t$ for positive $m,n$ and $t$ satisfying $t^n\equiv1\pmod m$ (Exercise 14, [[grp.free.metacyclic-by-generators]]). Steps 4 and 5 do use the primes. The action on cosets in the affine-map proof is the general way to turn a group with a subgroup of small index into a permutation group ([[grp.actions.n-factorial]]).
 source:
@@ -27,17 +27,17 @@ source:
   last: 404
 cited_uses:
 - atom: grp.free.von-dyck
-  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
-    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]]; [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
 - atom: grp.sylow.affine-group-of-order-pq
-  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
-    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]]; [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
 - atom: grp.sylow.nonabelian-order-pq-is-affine
-  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
-    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]]; [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
 - atom: grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator
-  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
-    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]]; [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
 proves: grp.sylow.order-pq-presentation
 scope_review: reconciled
 references:
@@ -54,6 +54,12 @@ annotations:
     [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
   packaging:
   - Direct.
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: The presented group $G_t$ is mapped onto the group of maps $x \mapsto t^jx+i$ on $\mathbb Z/q$. There
+    the $pq$ words $a^ib^j$ give different maps, so they are different in $G_t$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator
   capability: apply
@@ -67,3 +73,11 @@ requires:
 - atom: grp.sylow.nonabelian-order-pq-is-affine
   capability: apply
   reason: Every nonabelian group of this order has the same affine model in coset coordinates.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQAffine.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQAffine.by_affine_group
+  scope: 'The same statement by the second route: part 1 as in the normal-form proof, then isomorphisms of G_t with the group
+    of affine maps for t of order p, the product of the two cyclic groups as the model for t congruent to 1, and
+    for a non-abelian group of order pq its action on the cosets of a subgroup of order p. The two cited results
+    on the affine group are proved in the file as far as they are needed. The remarks after the theorem and the
+    comparison of the two proofs are not part of it.'

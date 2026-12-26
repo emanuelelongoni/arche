@@ -1,0 +1,46 @@
+id: comb.pairs.false-repair.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: Four repairs that lead back
+gist: For three applicants and three places four steps of this kind end where they began.
+body: |-
+  *The example*
+
+  Let the applicants be $1,2,3$ and the places $x,y,z$. The preferences are, from the best to the worst,
+
+  - $1$: $x,y,z$; $2$: $x,y,z$; $3$: $y,x,z$;
+  - $x$: $3,1,2$; $y$: $1,3,2$; $z$: $1,2,3$.
+
+  Begin with $1x,2y,3z$, which means that $1$ has $x$, and so on.
+
+  - $3$ and $x$ prefer each other. This gives $1z,2y,3x$.
+  - $3$ and $y$ prefer each other. This gives $1z,2x,3y$.
+  - $1$ and $y$ prefer each other. This gives $1y,2x,3z$.
+  - $1$ and $x$ prefer each other. This gives $1x,2y,3z$, the beginning.
+
+  So the steps can go round for ever.
+
+  *Where the argument breaks*
+
+  Each step pleases the two who join. But the two whom they leave are matched with each other without being asked, and both may lose. So there is nothing that only gets better. In the procedure of the proof of [[comb.order.stable]] a place that has been asked only changes to better applicants, and an applicant only goes on to worse places. So nothing can come back.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-repair
+requires:
+- atom: comb.order.stable
+  capability: compare
+  reason: In the procedure given there the places only get better applicants.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Offers.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Offers.falseRepair
+  scope: The four repairs with the preferences of the prose, the return to the beginning, and the endless course
+    that refutes the claim for all n. It is also shown that in the third repair both of those who are left lose.
+    The remark that nothing comes back in the procedure of comb.order.stable is not formalised.

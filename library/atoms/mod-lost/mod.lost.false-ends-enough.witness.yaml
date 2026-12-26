@@ -1,0 +1,52 @@
+id: mod.lost.false-ends-enough.witness
+kind: witness
+cluster: mod-lost
+status: draft
+title: The doubles
+gist: The construction that takes from each group the subgroup of all doubles keeps both kinds of maps and makes
+  a hole in the middle.
+body: |-
+  *The example*
+
+  Let $T(A)=2A=\{2a:a\in A\}$, and let $T(f)$ be the restriction of $f$.
+
+  *The argument*
+
+  *Step 1.* A homomorphism carries $2a$ to $2f(a)$, so $T(f)$ is defined, and the rules for $T$ hold. The restriction of an injective map is injective. If $f$ is surjective, then each $2b$ is $2f(a)=f(2a)$, so $T(f)$ is surjective.
+
+  *Step 2.* The sequence $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$ becomes $0\to2\mathbb Z\xrightarrow{2}2\mathbb Z\to0\to0$. The kernel of the map to $0$ is $2\mathbb Z$, and the image of the map before it is $4\mathbb Z$. So the sequence is not exact in the middle. $\blacksquare$
+
+  *What is true*
+
+  If a construction carries short exact sequences to short exact sequences, then it carries every exact sequence to an exact one, since longer sequences are made of short ones [[mod.sequences.splice]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: mod.lost.false-ends-enough
+requires:
+- atom: mod.sequences.splice
+  capability: compare
+  reason: Longer sequences are made of short ones.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: A homomorphism carries $2a$ to $2f(a)$, so $T(f)$ is defined, and the rules for $T$ hold.
+  title: The hypotheses hold
+- id: s2
+  output: The sequence $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$ becomes $0\to2\mathbb Z\xrightarrow{2}2\mathbb
+    Z\to0\to0$.
+  title: The middle
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Doubles.lean
+  declaration: Arche.Lessons.Next.N9Lost.Doubles.false_ends_enough
+  scope: The refuted claim is written out for additive constructions on the abelian groups of the lowest universe
+    and disproved by the subgroup of doubles, with the kernel 2Z and the image 4Z of the prose. The closing paragraph
+    on what is true is proved by cutting into short sequences, for an exact sequence A -> B -> C; a longer sequence
+    is exact if it is so at each place.

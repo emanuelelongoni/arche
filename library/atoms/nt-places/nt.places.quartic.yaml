@@ -1,0 +1,26 @@
+id: nt.places.quartic
+kind: statement
+cluster: nt-places
+status: draft
+title: Two equations of degree two that fail together
+gist: The equation 2y² = x⁴ - 17z⁴ has a solution other than zero over the real numbers and over every field of
+  p-adic numbers, but not over the rational numbers.
+body: |-
+  (a) For every place $v$ there are $x,y,z\in\mathbb Q_v$, not all $0$, with
+  $$2y^2=x^4-17z^4.$$
+
+  (b) There are no such rational numbers.
+
+  (c) The system of the two equations
+  $$2y^2=u^2-17w^2,\qquad uw=x^2$$
+  is solvable everywhere locally and has no rational solution $(x,y,u,w)\ne(0,0,0,0)$. Each of the two equations by itself has one.
+
+  C.-E. Lind (1940) and H. Reichardt (1942) found this equation.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.places.everywhere
+  capability: read
+  reason: It says what it means to be solvable at a place.

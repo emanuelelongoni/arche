@@ -49,6 +49,14 @@ hypotheses:
 - hypothesis: $p_1\ne1$.
   used_in:
   - s3
+techniques:
+- atom: tech.iterate-until-it-settles
+  citation: The probability of being extinct one generation later is $f(q_t)$. Starting with $0$ the numbers increase
+    and stay at most $1$, and their limit satisfies $q=f(q)$.
+  distance: 1
+  span:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/FiniteChance/GaltonWatson.lean
   declaration: Arche.Lessons.FiniteChance.GaltonWatson.threshold

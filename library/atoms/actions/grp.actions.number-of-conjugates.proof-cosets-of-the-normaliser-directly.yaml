@@ -41,8 +41,15 @@ requires:
   reason: Use the composition law for conjugation and the normaliser as the stabiliser of H.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Translate two elements conjugating H to the same subgroup into equality of the corresponding
-    normaliser cosets.
+  reason: Translate two elements conjugating H to the same subgroup into equality of the corresponding normaliser
+    cosets.
 - atom: grp.cosets.index
   capability: apply
   reason: Identify the cardinality of the coset set with the index.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/NormaliserCosets.lean
+  declaration: Arche.Lessons.Catalogue.Actions.NormaliserCosets.conjugatesCount
+  scope: For any subgroup H of any group, finite or not, sending the coset of a to the conjugate of H by a is a
+    well-defined bijection from the left cosets of the normaliser to the conjugates of H. The proof is the chain
+    of equivalences of the prose. The equality of the number of conjugates with the index is stated as an equality
+    of natural numbers, where an infinite number counts as 0; the bijection covers the infinite case.

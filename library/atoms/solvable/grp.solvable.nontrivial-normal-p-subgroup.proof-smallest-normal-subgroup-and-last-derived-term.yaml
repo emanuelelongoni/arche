@@ -18,14 +18,11 @@ source:
   last: 248
 cited_uses:
 - atom: grp.solvable.abelian-minimal-normal-prime-exponent
-  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
-    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
 - atom: grp.solvable.derived-series-functorial
-  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
-    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
 - atom: grp.solvable.minimal-normal-elementary-abelian
-  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
-    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
 proves: grp.solvable.nontrivial-normal-p-subgroup
 scope_review: reconciled
 references:
@@ -55,5 +52,13 @@ requires:
   reason: Form its nontrivial p-torsion subgroup as the kernel of the power map.
 - atom: grp.homs.characteristic-transitive
   capability: apply
-  reason: Pass characteristicity from the p-torsion subgroup within the characteristic derived term to the
-    whole group.
+  reason: Pass characteristicity from the p-torsion subgroup within the characteristic derived term to the whole
+    group.
+lean:
+  path: lean/Arche/Lessons/Solvable/NormalPSubgroupsOfSolvable.lean
+  declaration: Arche.Lessons.Solvable.NormalPSubgroupsOfSolvable.smallest_normal_and_last_derived_term
+  scope: All three parts for a non-trivial finite solvable group, with the derived length defined as the least n
+    for which the n-th derived subgroup is trivial. As in the text, a non-trivial normal subgroup of least order
+    is minimal normal, the last non-trivial derived term is abelian and characteristic, and its elements with x^p
+    = e form the subgroup of part 3. The remark on normal Sylow subgroups is a separate atom and is not part of
+    this certificate.

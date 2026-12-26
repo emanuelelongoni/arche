@@ -70,7 +70,7 @@ def check(path, atoms, root=ROOT):
 
     said = [*strings(front), body]
     for t in said:
-        for a in re.findall(r"\[\[([\w.\-]+)\]\]|\]\(/atom/([\w.\-]+)\)", t):
+        for a in re.findall(r"\[\[([\w.\-]+)(?:\|[^\]]+)?\]\]|\]\(/atom/([\w.\-]+)\)", t):
             if (a[0] or a[1]) not in atoms:
                 bad.append(f"no atom {a[0] or a[1]}")
         for f in re.findall(r"!\[([\w-]+)\]", t):

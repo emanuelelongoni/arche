@@ -1,0 +1,115 @@
+id: grp.layers.every-divisor.proof
+kind: proof
+cluster: grp-layers
+status: draft
+title: The indices of the maximal subgroups are primes
+gist: By induction the proper subgroups are supersolvable, so the Sylow subgroup for the largest prime is normal,
+  and a subgroup of index p shows that every maximal subgroup that does not contain this Sylow subgroup has index
+  p.
+body: |-
+  *The argument*
+
+  *Step 1.* If $G$ is supersolvable, each subgroup $H$ is supersolvable ([[grp.solvable.supersolvable-closure]]) and so has a subgroup of every order that divides $|H|$ ([[grp.solvable.supersolvable-subgroups-of-every-order]]). So (a) implies (b).
+
+  *Step 2.* Now let (b) hold. We show (a) by induction on $|G|$. Condition (b) passes to subgroups, so all proper subgroups of $G$ are supersolvable. If $|G|$ is $1$ or a power of a prime, $G$ is supersolvable ([[grp.solvable.p-groups-supersolvable]]). Otherwise let $q$ be the smallest and $p$ the largest prime divisor of $|G|$. By (b) there is a subgroup $H$ with the index $q$. It is normal by [[grp.actions.smallest-prime-index]], and it is supersolvable. So the Sylow $p$-subgroup $P$ of $H$ is normal in $H$ ([[grp.solvable.supersolvable-sylow-tower]]) and is its only one. So $P$ is normal in $G$, and as $q\ne p$, it is a Sylow subgroup of $G$. Also $G$ is solvable, since $H$ and $G/H$ are. Let $M$ be a maximal subgroup of $G$. We show that $[G:M]$ is a prime. Then $G$ is supersolvable by [[grp.solvable.huppert-converse]].
+
+  *Step 3.* Let $P\le M$. By [[grp.solvable.hall-existence]] $P$ has a complement in $G$. It is a proper subgroup, so it is supersolvable, and it is isomorphic to $G/P$. The group $M/P$ is maximal in $G/P$, so its index $[G:M]$ is a prime ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]).
+
+  *Step 4.* Let $P\not\le M$. Then $G=PM$. Put $D=P\cap M$, so that $[G:M]=[P:D]=p^k$ with $k\ge1$. The group $D$ is normal in $M$, and it is normalised by an element of $P$ outside $D$ ([[grp.pgroups.normalisers-grow]]). This element is not in $M$. As $M$ is maximal, $D$ is normal in $G$.
+
+  No normal subgroup of $G$ lies strictly between $D$ and $P$. For let $L$ be normal in $G$ with $D<L\le P$. Then $L\not\le M$, because $P\cap M=D$. So $LM=G$ and $L\cap M=D$, hence $[L:D]=[G:M]=[P:D]$ and $L=P$.
+
+  The Frattini subgroup of $P/D$ is not all of $P/D$, it is normal in $G/D$, and its quotient is commutative ([[grp.pgroups.frattini-of-p-group]]). So it is trivial, and $P/D$ is commutative. By [[grp.solvable.hall-existence]] there is a subgroup $Q$ with $G=PQ$ and $P\cap Q=1$. If a subgroup between $D$ and $P$ is normalised by $Q$, it is normal in $PQ=G$, because $P/D$ is commutative. So it is $D$ or $P$.
+
+  *Step 5.* By (b) there is a subgroup $K$ of $G$ with the index $p$. Its order is not divisible by $|P|$, so $P\not\le K$. The number $|PK|/|K|=[P:P\cap K]$ is a power of $p$, larger than $1$ and at most $p$. So $PK=G$, and $E=P\cap K$ has the index $p$ in $P$. Then $E$ is normal in $P$ and normalised by $K$, so it is normal in $G$.
+
+  If $E\le D$, then $E=D$, since $D\ne P$ and $[P:E]$ is a prime. So $[P:D]=p$.
+
+  Let $E\not\le D$. Then $DE$ is normal in $G$ and larger than $D$, so $DE=P$ by Step 4. The subgroup $EQ$ has the index $[P:E]=p$ in $G$, so it is supersolvable. Its subgroups $E$ and $D\cap E$ are normal in it. No normal subgroup $L$ of $EQ$ lies strictly between $D\cap E$ and $E$. For otherwise $DL$ is normalised by $Q$ and lies between $D$ and $P$. But $DL\cap E=(D\cap E)L=L$, so $DL$ is neither $D$ nor $P$, against Step 4. So $E/(D\cap E)$ is a minimal normal subgroup of $EQ/(D\cap E)$, and it has prime order by [[grp.solvable.supersolvable-chief-factors]]. Hence $[P:D]=[E:D\cap E]=p$.
+
+  In all cases $[G:M]$ is a prime. $\blacksquare$
+
+  *Remarks*
+
+  *The group $S_4$.* Here the condition fails for $H=A_4$. The maximal subgroups of $S_4$ have the indices $2$, $3$ and $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.layers.every-divisor
+requires:
+- atom: grp.solvable.supersolvable-subgroups-of-every-order
+  capability: apply
+  reason: A supersolvable group has subgroups of every order.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Subgroups of supersolvable groups are supersolvable.
+- atom: grp.solvable.supersolvable-sylow-tower
+  capability: apply
+  reason: In a supersolvable group the Sylow subgroup for the largest prime is normal.
+- atom: grp.solvable.supersolvable-maximal-subgroups-prime-index
+  capability: apply
+  reason: Maximal subgroups of a supersolvable group have prime index.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Normal layers of a supersolvable group have prime order.
+- atom: grp.solvable.huppert-converse
+  capability: apply
+  reason: Prime indices of all maximal subgroups are enough.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: A subgroup whose index is the smallest prime divisor is normal.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: Complements of Sylow subgroups in solvable groups.
+- atom: grp.solvable.p-groups-supersolvable
+  capability: apply
+  reason: Groups of prime power order are supersolvable.
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: In a p-group a proper subgroup is smaller than its normaliser.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: A p-group other than 1 has a proper normal subgroup with a commutative quotient.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $G$ is supersolvable, each subgroup $H$ is supersolvable ([[grp.solvable.supersolvable-closure]]) and
+    so has a subgroup of every order that divides $|H|$ ([[grp.solvable.supersolvable-subgroups-of-every-order]]).
+  title: One direction
+- id: s2
+  output: Now let (b) hold.
+  title: A normal Sylow subgroup
+- id: s3
+  output: Let $P\le M$.
+  title: Maximal subgroups that contain P
+- id: s4
+  output: Let $P\not\le M$.
+  title: Maximal subgroups that do not contain P
+- id: s5
+  output: By (b) there is a subgroup $K$ of $G$ with the index $p$.
+  title: A subgroup of index p
+hypotheses:
+- hypothesis: The condition holds for all subgroups
+  used_in:
+  - s2
+  - s5
+  note: So that the induction applies to the proper subgroups, and for the group itself it gives subgroups of index
+    q and p.
+lean:
+  path: lean/Arche/Lessons/Next/N2Solvable/EveryDivisor.lean
+  declaration: Arche.Lessons.Next.N2Solvable.EveryDivisor.everyDivisor
+  scope: 'For every finite group, supersolvable (a finite normal series with cyclic factors) is equivalent to condition
+    (b); also S_4 has order 24 and subgroups of exactly the orders 1, 2, 3, 4, 6, 8, 12, 24 that divide it, A_4
+    has order 12 and no subgroup with 6 elements, and S_4 is not supersolvable. The proof follows Steps 1 to 5 (Steps
+    3 to 5 in EveryDivisorSteps.lean): P/D is commutative because its Frattini subgroup is trivial, a subgroup K
+    of index p gives E = P ∩ K, normal in G, and for E not in D the layer E/(D ∩ E) of the supersolvable group EQ
+    has prime order. Hall, normalisers grow, smallest prime index and Huppert''s theorem are imported, and the cited
+    theorems on supersolvable groups are proved in EveryDivisorSupersolvable.lean. Small differences: the normal
+    Sylow subgroup for the largest prime comes from the prime indices of the maximal subgroups instead of the Sylow
+    tower, and Q is chosen before the case distinction, so that one complement of P serves Steps 3 to 5. The remark
+    that the maximal subgroups of S_4 have the indices 2, 3 and 4 is not formalised.'

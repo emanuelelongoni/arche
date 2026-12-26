@@ -40,6 +40,20 @@ steps:
   title: Isomorphisms
   after:
   - s2
+techniques:
+- atom: tech.agree-on-overlaps-and-glue
+  citation: Near each point $t$ is the image of a section $s_i$ of $F$. On overlaps the $s_i$ have the same image
+    and $\varphi$ is injective, so they agree and are glued to one $s$ with $\varphi(s)=t$.
+  distance: 1
+  span:
+  - s3
+- atom: tech.look-through-every-map
+  citation: The maps send a section to its germ at $x$, one map for each point. Sections with equal germs everywhere
+    are equal, so injectivity can be checked at the single points.
+  distance: 2
+  span:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Sheaves/Stalks.lean
   declaration: Arche.Lessons.Sheaves.Stalks.certify

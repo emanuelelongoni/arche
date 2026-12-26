@@ -14,9 +14,11 @@ source:
   last: 249
 cited_uses:
 - atom: grp.foundations.isomorphism-preserves-order
-  citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from the equation-carrying proof), [[grp.foundations.powers-form-a-subgroup]].
+  citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from the equation-carrying proof),
+    [[grp.foundations.powers-form-a-subgroup]].
 - atom: grp.foundations.powers-form-a-subgroup
-  citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from the equation-carrying proof), [[grp.foundations.powers-form-a-subgroup]].
+  citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from the equation-carrying proof),
+    [[grp.foundations.powers-form-a-subgroup]].
 proves: grp.foundations.isomorphism-preserves-element-orders
 scope_review: reconciled
 references:
@@ -31,12 +33,18 @@ annotations:
 requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Map each integer power of x to the same power of f(x), so the restriction to cyclic subgroups
-    is onto.
+  reason: Map each integer power of x to the same power of f(x), so the restriction to cyclic subgroups is onto.
 - atom: grp.foundations.powers-form-a-subgroup
   capability: apply
   reason: Read the order of each element from the size of its cyclic subgroup.
 - atom: grp.foundations.isomorphic-groups
   capability: apply
-  reason: Use injectivity on the cyclic subgroups and use surjectivity to match all the elements of a
-    given order.
+  reason: Use injectivity on the cyclic subgroups and use surjectivity to match all the elements of a given order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/IsomorphismsAndJoins.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.IsomorphismsAndJoins.elementOrdersByCountingPowers
+  scope: 'The whole statement, for a bijective product-preserving map between arbitrary groups: x and f(x) have
+    the same finite order or are both of infinite order, and f restricts to a bijection on the elements of each
+    finite order and on those of infinite order. As in the prose, f maps the powers of x bijectively onto the powers
+    of f(x) and the two cyclic subgroups are counted; that a homomorphism respects integer powers and that the order
+    is the number of powers are taken from Mathlib, as the prose cites them.'

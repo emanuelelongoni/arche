@@ -49,8 +49,8 @@ annotations:
 relations:
 - relation: uses
   target: grp.series.krull-remak-schmidt
-  reason: The two lists of indecomposable factors of A x G and of B x H agree up to isomorphism and order
-    by that theorem, and removing the factors of G leaves those of A and B.
+  reason: The two lists of indecomposable factors of A x G and of B x H agree up to isomorphism and order by that
+    theorem, and removing the factors of G leaves those of A and B.
 requires:
 - atom: grp.series.indecomposable-group
   capability: read
@@ -60,12 +60,18 @@ requires:
   reason: Choose finite indecomposable decompositions of all the named finite groups.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: Combine the decompositions of two groups into a single indecomposable-factor decomposition of
-    their product.
+  reason: Combine the decompositions of two groups into a single indecomposable-factor decomposition of their product.
 - atom: grp.series.krull-remak-schmidt
   capability: apply
-  reason: Compare multiplicities of isomorphism types in two decompositions and cancel the matching factor
-    data.
+  reason: Compare multiplicities of isomorphism types in two decompositions and cancel the matching factor data.
 - atom: grp.products.product-commutative-associative
   capability: apply
   reason: Regroup and relabel the remaining matching factors to recover an isomorphism of the two groups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect1/CancellationFactors.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect1.CancellationFactors.cancellation_by_factors
+  scope: 'Cancellation and roots for finite groups, with the internal forms among finite groups. The proof follows
+    the text: decompose each group into indecomposable factors, compare the multisets of isomorphism types, subtract
+    or divide the multiplicities, and reassemble. The Krull-Remak-Schmidt theorem for finite groups, which the text
+    cites, is proved in the same folder by Fitting''s lemma and exchange of one factor at a time. Decompositions
+    are written as external products of lists of indecomposable groups, not as internal ones.'

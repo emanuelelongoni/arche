@@ -37,11 +37,18 @@ annotations:
 requires:
 - atom: grp.free.cyclic-reduction-properties
   capability: apply
-  reason: Raise the cyclic reduction to a power without cancellation and recover the same conjugating
-    part.
+  reason: Raise the cyclic reduction to a power without cancellation and recover the same conjugating part.
 - atom: grp.free.word-monoid
   capability: apply
   reason: Take formal inverses and count the lengths of concatenation.
 - atom: grp.free.reduced-words-form-a-group
   capability: apply
   reason: Identify the group inverse with the formal inverse.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeCentralisers1/Torsion.lean
+  declaration: Arche.Lessons.GroupProofs.FreeCentralisers1.Torsion.powers
+  scope: 'The full statement: the unique decomposition g = u c u⁻¹ as words, and for n ≠ 0 the word of gⁿ, its cyclic
+    reduction cⁿ, its length and gⁿ ≠ e; then no element other than e of a group with a free basis has finite order.
+    The proof follows the text: conjugate powers of c, look at the junctions, and pass to the formal inverse for
+    negative n. That powers of a cyclically reduced word are cyclically reduced, and that the junctions of u cⁿ
+    u⁻¹ make no inverse pair, are lemmas of Mathlib.'

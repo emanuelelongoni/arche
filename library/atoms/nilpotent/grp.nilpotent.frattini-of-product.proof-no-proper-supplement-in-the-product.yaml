@@ -36,9 +36,15 @@ annotations:
 requires:
 - atom: grp.nilpotent.frattini-supplement
   capability: apply
-  reason: The coordinate subgroup cannot have a proper supplement because such a supplement would restrict
-    to a proper supplement in the factor.
+  reason: The coordinate subgroup cannot have a proper supplement because such a supplement would restrict to a
+    proper supplement in the factor.
 - atom: grp.products.direct-product
   capability: apply
-  reason: Comparing coordinates in a supplement equation reduces it to the supplement equation for one
-    factor.
+  reason: Comparing coordinates in a supplement equation reduces it to the supplement equation for one factor.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniOfProduct.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniOfProduct.noProperSupplementInTheProduct
+  scope: 'The whole claim: for finite groups G and H, Phi(G) x Phi(H) lies in Phi(G x H). As in the prose, a supplement
+    L of Phi(G) x 1 is read off in coordinates, its part inside G x 1 supplements Phi(G) and so is G, hence L is
+    everything, and part 2 of the supplement theorem gives the inclusion; the second factor follows by exchanging
+    the coordinates.'

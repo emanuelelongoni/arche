@@ -2,33 +2,106 @@ id: tech.take-a-minimal-counterexample
 kind: technique
 cluster: techniques
 status: draft
-body: Suppose the statement fails, choose a group of least order for which it fails, and use that every
-  proper subgroup and every proper quotient satisfies the statement to restrict its structure until a
-  contradiction appears.
+title: Take a smallest counterexample
+gist: If the claim were false, there would be a smallest case in which it fails. Make a still smaller one from it, or
+  use that all smaller cases are in order.
+body: |-
+  *What one sees*
+
+  Something is claimed for all things of a kind, or it is claimed that some thing does not exist. No direct way is in sight. But one can see what one could do with an exception: cut it into two pieces, or change it into another one. A round trip that passes some place twice, for example, consists of two shorter round trips.
+
+  *The move*
+
+  (a) Suppose that the claim is false. Give each exception a size. The sizes should be natural numbers, or be ordered in some other way in which every nonempty set has a minimal element.
+
+  (b) Take an exception of the smallest size. By this choice the claim is true for everything smaller.
+
+  (c) Make something smaller from it, to which the claim applies: a piece, a quotient, a transformed copy.
+
+  (d) Finish in one of two ways. Either the smaller thing is an exception too, against the choice. Or the claim holds for it, and one can carry this back to the chosen one.
+
+  The hard step is (c). Ask how the thing can be cut or changed, and then what becomes smaller. This tells you the size. Check two things about the new object: it is really smaller, and it satisfies all hypotheses of the claim.
+
+  *The same move in different places*
+
+  | | An exception would be | Its size | Why there would be a smaller one |
+  |---|---|---|---|
+  | [[set.size.calkin-wilf.proof|A tree that contains no fraction twice]] | a fraction $\frac ab$ at two places | $a+b$ | the fraction above it is at two places too |
+  | [[comb.heights.loops.proof|Round trips in a graph whose cycles have the sum $0$]] | a closed walk whose sum is not $0$ | its length | it splits, and one part has a sum other than $0$ |
+  | [[ring.factors.quadratic-descent.proof|Factorisation in $\mathbb Z[\sqrt{-5}]$]] | an element that is no product of irreducible ones | its norm | it is a product, and one factor is bad too |
+  | [[nt.squares.fermat-four.proof|No solution of $x^4+y^4=z^2$]] | a solution in positive integers | $z$ | the formula for right triangles gives a new solution |
+  | [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple|Groups with fewer than 60 elements]] | such a group that is not solvable | its order | a proper nontrivial normal subgroup or its quotient would be bad |
+  | [[logic.automata.higman.proof|Endless lists of words]] | a list in which no word arises from a later one by deleting letters | the lengths, compared one after another | first letters are removed from some words |
+
+  In the third row, "element" means one that is neither $0$ nor invertible. In the rows two, three and five the thing falls into two parts, and if both parts were good, the whole would be good. In the first and the fourth row it is not cut but changed. The group row does not finish the proof. One must know in addition that a group with fewer than $60$ elements and no such normal subgroup is commutative. In the last row the sizes are endless lists of numbers, among which there need not be a smallest one. Here there is one, because every fault in a list shows in a finite beginning of it.
+
+  *Where it fails*
+
+  *The smaller cases may not help.* Is a finite group solvable if all its proper subgroups are? No: the group $A_5$ of the $60$ even permutations of five things is not solvable, and all its proper subgroups are. To carry solvability back in (d) one needs a proper nontrivial normal subgroup and its quotient, and $A_5$ has none. See [[grp.solvable.false-solvable-proper-subgroups-imply-solvable.witness]].
+
+  *The new thing may be an exception to another claim.* For $x^4+y^4=z^4$ the same calculation gives $X^4+Y^4=Z^2$, where $Z$ need not be a square. Nothing contradicts the choice. So one proves the stronger claim with $z^2$.
+
+  *There may be no smallest size.* Take all functions that are sums of multiples of $\cos\frac{nt}{2^k}$ and $\sin\frac{nt}{2^k}$ with whole $n,k\ge0$. In this ring $\sin t=2\sin\frac t2\cos\frac t2$, and so on. No element is irreducible, and so $\sin t$ is not a product of irreducible ones. The frequencies $1,\frac12,\frac14,\ldots$ of the factors have no least one. See [[ring.circle.half-angles]].
+
+  *Not the same*
+
+  Can you say directly how the claim for one thing follows from the claim for smaller ones? Then write an induction, which is the same reasoning told upwards. Is the smallest thing wanted for itself, and does it exist? Then see [[tech.choose-an-extremal-object]].
+
+  *Try it*
+
+  - [[nt.elliptic.congruent]], part (b): the area of a right triangle with whole sides is never a square. Which length should be smallest?
+  - [[comb.graphs.ore]]: if the claim were false for some graph with $n$ vertices, would you look at one with few edges or with many?
+  - [[grp.pgroups.p-group-iff-prime-power-order]]: which subgroups are smaller, and which equation about the whole group can use them all?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- comb.graphs.ore
+- comb.heights.loops.proof
+- grp.pgroups.p-group-iff-prime-power-order
+- grp.solvable.false-solvable-proper-subgroups-imply-solvable.witness
+- grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple
+- logic.automata.higman.proof
+- nt.elliptic.congruent
+- nt.squares.fermat-four.proof
+- ring.circle.half-angles
+- ring.factors.quadratic-descent.proof
+- set.size.calkin-wilf.proof
+- tech.choose-an-extremal-object
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.take-a-minimal-counterexample
-  name: Take a minimal counterexample
-  move: Suppose the statement fails, choose a group of least order for which it fails, and use that every
-    proper subgroup and every proper quotient satisfies the statement to restrict its structure until
-    a contradiction appears.
-  cue: A statement inherited by subgroups and quotients, where no direct induction step is visible but
-    minimality has strong structural consequences.
+  name: Take a smallest counterexample
+  move: If the claim were false, there would be a smallest case in which it fails. Make a still smaller one from it,
+    or use that all smaller cases are in order.
+  cue: From a counterexample one could make a smaller one.
   instances:
   - grp.solvable.hall-existence
   - grp.solvable.schur-zassenhaus
   - grp.solvable.burnside-paqb
   - grp.sylow.existence
   near:
-  - tech.induct-on-the-order
   - tech.choose-an-extremal-object
+  - tech.strengthen-the-statement-to-induct
+  - tech.iterate-until-the-chain-stabilises
+  - tech.induct-on-the-order
   - tech.take-a-minimal-normal-subgroup
 requires:
-- atom: grp.cosets.lagrange
+- atom: set.numbers.least
   capability: read
-  reason: Explains why proper subgroups and quotients lie strictly below the chosen counterexample in order.
-references: []
+  reason: Says that every nonempty set of natural numbers has a least element.
 relations:
 - relation: catalogue-instance
   target: grp.solvable.burnside-paqb
@@ -43,11 +116,21 @@ relations:
   target: grp.sylow.existence
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.choose-an-extremal-object
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.induct-on-the-order
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.take-a-minimal-normal-subgroup
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There one chooses among things that exist, and the chosen one is used. Here one chooses among the exceptions,
+    in order to show that there are none.
+- relation: confusable-with
+  target: tech.strengthen-the-statement-to-induct
+  reason: There the claim is changed until the step from smaller cases works. This is needed here too if the smaller
+    thing is an exception only to a stronger claim.
+- relation: confusable-with
+  target: tech.iterate-until-the-chain-stabilises
+  reason: There one goes down step by step from any starting point. Here one starts at the bottom, and a single step
+    down is a contradiction.
+- relation: confusable-with
+  target: tech.induct-on-the-order
+  reason: This is the same reasoning for finite groups, told upwards. It is better if one can say directly how the claim
+    for a group follows from smaller ones.

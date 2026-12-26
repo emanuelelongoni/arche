@@ -31,11 +31,31 @@ annotations:
   - '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct; existence and uniqueness separately.
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The conditions $p_i \circ \varphi = \alpha_i$ name every coordinate of $\varphi(k)$. So $\varphi(k)$
+    can only be the family $(\alpha_i(k))_i$, and this family does define a homomorphism.
+  distance: 1
+  span: whole
+- atom: tech.look-through-every-map
+  citation: One projection $p_i$ sees only one coordinate, but all projections together see the whole element of
+    the product. Two maps into the product with the same coordinates are therefore equal.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.family-product-group-laws
   capability: apply
   reason: Build a homomorphism by checking each coordinate of its proposed operation law.
 - atom: grp.products.support
   capability: apply
-  reason: Identify the support of the image of each input with the indices where its prescribed homomorphism
-    takes a nonidentity value.
+  reason: Identify the support of the image of each input with the indices where its prescribed homomorphism takes
+    a nonidentity value.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/FamilyUniversalProperty.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.FamilyUniversalProperty.family_universal_property
+  scope: 'For any family of groups over any index set: the homomorphism with given coordinate maps exists, has the
+    stated formula and is unique, composing with the projections is a bijection, and the image lies in the direct
+    sum exactly when each element has finitely many non-trivial coordinates. These follow the text of the proof.
+    The further claims of the theorem are included: the property determines the product up to exactly one compatible
+    isomorphism, and the direct sum lacks it when infinitely many factors are non-trivial. ''For every group K''
+    is read in a universe large enough to contain the groups involved.'

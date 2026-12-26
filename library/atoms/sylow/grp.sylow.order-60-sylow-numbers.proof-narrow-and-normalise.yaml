@@ -16,14 +16,14 @@ source:
   last: 291
 cited_uses:
 - atom: grp.sylow.counting
-  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
-    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
 - atom: grp.sylow.order-12
-  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
-    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
 - atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
-  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
-    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
 proves: grp.sylow.order-60-sylow-numbers
 scope_review: reconciled
 references:
@@ -33,19 +33,25 @@ references:
 - grp.sylow.simple-of-order-60.proof-index-five-subgroup
 annotations:
   uses_note:
-  - '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
-    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  - '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the theorem
+    it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
   packaging:
   - Contradiction for $n_2 = 15$; the rest direct.
 requires:
 - atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
   capability: apply
-  reason: Steps 0–2 give the small-index exclusion, the preliminary counts, and the order-twelve normaliser
-    in the remaining case.
+  reason: Steps 0–2 give the small-index exclusion, the preliminary counts, and the order-twelve normaliser in the
+    remaining case.
 - atom: grp.sylow.order-12
   capability: apply
   reason: Two Sylow 2-subgroups in that order-twelve normaliser force its Sylow 3-subgroup to be normal.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The order of each Sylow normaliser is the group order divided by the Sylow count, yielding the
-    contradiction and remaining sizes.
+  reason: The order of each Sylow normaliser is the group order divided by the Sylow count, yielding the contradiction
+    and remaining sizes.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderSixtySylowNumbers.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderSixtySylowNumbers.byNormalisingAnIntersection
+  scope: All three parts for every simple group of order 60, by the normaliser of order 12 of the intersection of
+    two Sylow 2-subgroups, as in the prose. The element count that makes two of them overlap also counts the elements
+    of order 3, which the cited proof does not need; the remark that simplicity is needed is not formalised.

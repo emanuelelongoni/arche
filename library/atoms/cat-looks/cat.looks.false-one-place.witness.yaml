@@ -1,0 +1,54 @@
+id: cat.looks.false-one-place.witness
+kind: witness
+cluster: cat-looks
+status: draft
+title: A line on which one can only add
+gist: With half-open intervals as neighbourhoods addition on the real line is continuous and the change of sign
+  is not.
+body: |-
+  *The example*
+
+  Let $M$ be the set $\mathbb R$, in which a set $U$ is open if for each $x\in U$ there is an $\varepsilon>0$ with $[x,x+\varepsilon)\subseteq U$. Unions and finite intersections of such sets are of the same kind. Let $m(x,y)=x+y$.
+
+  *The argument*
+
+  *Step 1.* The map $m$ is continuous. Let $U$ be open and $x+y\in U$, so $[x+y,x+y+\varepsilon)\subseteq U$ for some $\varepsilon>0$. The set $[x,x+\frac\varepsilon2)\times[y,y+\frac\varepsilon2)$ is open in $M\times M$, contains $(x,y)$ and is sent into $U$.
+
+  *Step 2.* The map $x\mapsto-x$ is not continuous. The set $[0,1)$ is open, and its inverse image is $(-1,0]$. This set contains $0$, but no interval $[0,\varepsilon)$ with $\varepsilon>0$. So it is not open. $\blacksquare$
+
+  *Remarks*
+
+  Every point of $M$ has an inverse. The identity of $M$, taken as an arrow from $M$ to $M$, has none, because it would be the change of sign. So the points form a group, and the arrows from $M$ to $M$ form only a monoid.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.looks.false-one-place
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Continuity is checked with inverse images of open sets.
+relations:
+- relation: illuminates
+  target: cat.looks.inverse
+  reason: The identity of this line is an arrow into it that has no inverse among the continuous maps.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $m$ is continuous.
+  title: Addition is continuous
+- id: s2
+  output: The map $x\mapsto-x$ is not continuous.
+  title: The change of sign is not continuous
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/OnePlace.lean
+  declaration: Arche.Lessons.Next.N6Looks.OnePlace.witness
+  scope: The real line with the open sets of the atom, both steps, and the negation of the refuted claim. Addition
+    is written as a multiplication, so that the line is a group in Lean. The remark is included as the statement
+    that the identity has no inverse among the continuous maps of the line to itself.

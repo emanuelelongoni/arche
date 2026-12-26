@@ -36,28 +36,28 @@ source:
   last: 481
 cited_uses:
 - atom: grp.extensions.character
-  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
-    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
 - atom: grp.extensions.character-values
-  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
-    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
 - atom: grp.extensions.schur-lemma
-  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
-    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
 - atom: tech.average-over-the-group
-  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
-    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
 - atom: tech.commute-with-an-irreducible-action
-  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
-    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
 - atom: tech.take-the-trace
-  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
-    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
 proves: grp.extensions.character-orthogonality
 scope_review: reconciled
@@ -94,3 +94,11 @@ requires:
 - atom: grp.extensions.character-basic-properties
   capability: apply
   reason: Extend the equal-representation conclusion to all isomorphic representations.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters1/OrthogonalityAverage.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters1.OrthogonalityAverage.orthogonality_by_averaging
+  scope: 'The theorem is certified in full for finite-dimensional irreducible complex representations of a finite
+    group, with the inner product also written as a sum over conjugacy classes weighted by their sizes. The proof
+    follows the five steps of the text: the average of a linear map, Schur''s lemma and traces, the relations between
+    matrix entries, the sum of the diagonal entries, and the reduction to one space. Schur''s lemma is taken from
+    Mathlib.'

@@ -158,7 +158,7 @@ function textsOf(a: Head): Entry["texts"] {
   return [[2.4, a.gist ?? ""], [1, `${parts} ${body.slice(0, 900)}`], [0.4, body.slice(900)]];
 }
 
-const subjectTitles: Record<string, string> = { grp: "Group theory", ring: "Ring theory", mod: "Modules", fld: "Fields", lin: "Linear algebra", nt: "Number theory", comb: "Combinatorics", ana: "Analysis", prob: "Probability", geo: "Geometry", top: "Topology", alg: "Universal algebra", cat: "Categories", logic: "Logic" };
+const subjectTitles: Record<string, string> = { grp: "Group theory", ring: "Ring theory", mod: "Modules", fld: "Fields", lin: "Linear algebra", nt: "Number theory", comb: "Combinatorics", ana: "Analysis", prob: "Probability", geo: "Geometry", top: "Topology", phys: "Physics", alg: "Universal algebra", cat: "Categories", logic: "Logic" };
 const subjectOf = (dev: string) => subjectTitles[dev.split(".")[1]] ?? "";
 
 /** What a word in the name counts, against one in the text. */

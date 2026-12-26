@@ -1,0 +1,66 @@
+id: x.top.finite.what-becomes.solution
+kind: solution
+cluster: top-finite
+status: draft
+title: An interval, two circles, and a sequence with its limit
+gist: In the first three cases one finds a compact space from which one point is removed, and in the last the compact
+  sets are too thin.
+body: |-
+  *The answer*
+
+  (a) The closed interval $[0,1]$.
+
+  (b) Two circles with one common point.
+
+  (c) The set $\{0\}\cup\{1,\frac12,\frac13,\dots\}$ as a subspace of $\mathbb R$.
+
+  (d) No point of $\mathbb Q$ has a compact neighbourhood.
+
+  *The argument*
+
+  In (a), (b) and (c) we use part (d) of [[top.finite.new-point]]. It is enough to find a compact Hausdorff space $Y$ with a point $p$ such that $Y\setminus\{p\}$ is homeomorphic to $X$.
+
+  *Step 1.* For $X=[0,1)$ one can take $Y=[0,1]$ and $p=1$. The interval $[0,1]$ is compact, and $Y\setminus\{1\}=X$.
+
+  *Step 2.* For two lines one can take the union $Y$ of the circles with radius $1$ around $(1,0)$ and $(-1,0)$, with $p=(0,0)$. The circles have only the point $p$ in common, since the first one lies in the half plane where the first coordinate is at least $0$, the second one where it is at most $0$, and $p$ is the only point of either with first coordinate $0$. The set $Y$ is closed and bounded in the plane, so it is compact. A circle without one point is homeomorphic to a line, by the projection from this point to a line. In $Y\setminus\{p\}$ each of the two punctured circles is open, because it is the part with a positive or with a negative first coordinate. So $Y\setminus\{p\}$ is homeomorphic to two separate lines.
+
+  *Step 3.* For $X=\{1,2,3,\dots\}$ one can take $Y=\{0\}\cup\{\frac1n:n\ge1\}$ and $p=0$. The set $Y$ is bounded and closed in $\mathbb R$. In $Y\setminus\{0\}$ each point $\frac1n$ is open, because its neighbours in $Y$ have a positive distance from it. So $n\mapsto\frac1n$ is a homeomorphism from $X$ to $Y\setminus\{0\}$.
+
+  *Step 4.* In $\mathbb Q^*$ every open set around $\infty$ meets every open set around $0$. Let $K\subseteq\mathbb Q$ be compact, and let $U$ be open in $\mathbb Q$ with $0\in U$. It contains all rational numbers between $-r$ and $r$ for some $r>0$. If $U$ did not meet $\mathbb Q^*\setminus K$, then $K$ would contain all these numbers. As a compact subset of $\mathbb R$ the set $K$ is closed in $\mathbb R$, so it would contain the whole interval from $-r$ to $r$, and with it irrational numbers. This is impossible, since $K\subseteq\mathbb Q$. So $\infty$ and $0$ have no disjoint open sets around them. The same argument at any other point shows that no point of $\mathbb Q$ has a compact neighbourhood, and local compactness is the missing hypothesis. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.finite.what-becomes
+requires:
+- atom: top.finite.new-point
+  capability: apply
+  reason: A compact Hausdorff space without one point determines the space with the new point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $X=[0,1)$ one can take $Y=[0,1]$ and $p=1$.
+  title: The half-open interval
+- id: s2
+  output: For two lines one can take the union $Y$ of the circles with radius $1$ around $(1,0)$ and $(-1,0)$, with
+    $p=(0,0)$.
+  title: Two lines
+- id: s3
+  output: For $X=\{1,2,3,\dots\}$ one can take $Y=\{0\}\cup\{\frac1n:n\ge1\}$ and $p=0$.
+  title: The natural numbers
+- id: s4
+  output: In $\mathbb Q^*$ every open set around $\infty$ meets every open set around $0$.
+  title: The rational numbers
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Becomes.lean
+  declaration: Arche.Lessons.Next.N4Finite.Becomes.what_becomes
+  scope: All four parts for the space X* of the certificate of top.finite.new-point. For (a), (b) and (c) there
+    are homeomorphisms from X* to [0,1], to the union of the two circles, which meet only at the origin, and to
+    {0} with the fractions 1/n; the image of the new point and of every old point is given, and they come from part
+    (d) of the theorem as in the prose. For the two lines the inverse of the projection from (0,0) to a vertical
+    line is written as a formula. For (d) every open set around the new point meets every open set around 0, no
+    rational number has a compact neighbourhood, and Q* is not a Hausdorff space.

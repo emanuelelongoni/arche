@@ -5,6 +5,8 @@ status: draft
 body: |-
   **Proof of the theorem on the factors.**
 
+  *Conventions.* Here $[a,b]=a^{-1}b^{-1}ab$, $a^g=g^{-1}ag$, and $[x_1,\dots,x_i]=[[x_1,\dots,x_{i-1}],x_i]$ with $[x_1]=x_1$. The rules used are (C2) $[ab,c]=[a,c]^b\,[b,c]$ and (C3) $[a,bc]=[a,c]\,[a,b]^c$; also $a^b=a\,[a,b]$.
+
   *Idea.* Modulo $\gamma_{i+2}$ the correction terms in rules (C2) and (C3) disappear, so $[a, g]$ is multiplicative in $a \in \gamma_i$ and in $g \in G$. A multiplicative map is known once it is known on generators.
 
   Fix $i \ge 1$ and write $\bar{c} = c\,\gamma_{i+2}$ for $c \in \gamma_{i+1}$. The group $\gamma_{i+1}/\gamma_{i+2}$ is abelian, and for $c \in \gamma_{i+1}$ and $g \in G$ we have $c^g = c\,[c, g]$ with $[c, g] \in \gamma_{i+2}$, so $\overline{c^g} = \bar{c}$.
@@ -49,19 +51,25 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutators-of-series-terms]],
     [[grp.foundations.generated-subgroup]].'
   packaging:
-  - 'Direct for part 1; induction on $i$ for part 2. Techniques: [[tech.expand-a-commutator-of-products]],
-    [[tech.check-on-generators]]. No second proof is given; the writer knows none that does not pass through
-    the same multiplicativity.'
+  - 'Direct for part 1; induction on $i$ for part 2. Techniques: [[tech.expand-a-commutator-of-products]], [[tech.check-on-generators]].
+    No second proof is given; the writer knows none that does not pass through the same multiplicativity.'
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: The lower factors are central in the appropriate quotient, and their commutators give the next
-    lower factor.
+  reason: The lower factors are central in the appropriate quotient, and their commutators give the next lower factor.
 - atom: grp.nilpotent.commutators-of-series-terms
   capability: apply
   reason: The stronger commutator estimate makes changing representatives leave the induced bilinear commutator
     unchanged.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Multilinearity and generation of the preceding factors reduce the spanning set to iterated brackets
-    of the original generators.
+  reason: Multilinearity and generation of the preceding factors reduce the spanning set to iterated brackets of
+    the original generators.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesFactors.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesFactors.bilinear_modulo_the_next_term
+  scope: 'Both parts for every group and every i ≥ 1, with nothing assumed finite: the factor is central and abelian;
+    the map β_i exists on pairs of cosets with the stated values, is a homomorphism in each variable, and its image
+    generates; and for any generating set X the cosets of the left-normed commutators of length i in elements of
+    X generate γ_i/γ_{i+1}. The steps are those of the prose, with [γ_i, γ_2] ≤ γ_{i+2} taken from the certified
+    theorem on commutators of series terms. The remark that the image of β_i need not be a subgroup is not formalised.'

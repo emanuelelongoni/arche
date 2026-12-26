@@ -1,0 +1,103 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Now look at -2i"
+  claim: >-
+    The squares of the points 1 + iy (y real) and the squares of the points x + i (x real) have exactly the two points 2i and -2i in common. The first set reaches
+    -2i only from 1 - i, the second only from -1 + i. At both common points the two parametrised curves y -> (1 + iy)^2 and x -> (x + i)^2 have velocities at a right
+    angle, both different from 0; at -2i these velocities are 2 + 2i and -2 + 2i.
+  lean:
+    path: lean/Arche/Developments/SquareEveryPoint/Claim1.lean
+    declaration: Arche.Developments.SquareEveryPoint.Claim1.certificate
+    scope: 'All parts: the two sets of squares have exactly the points 2i and -2i in common, each is reached from one point of each line only, and at both the two
+      velocities are not 0 and make the angle pi/2. At -2i they are 2 + 2i and -2 + 2i, and the second is i times the first.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Has f(z) = z-bar a complex derivative?" and "If a formula is written with z and z-bar"'
+  claim: >-
+    The function z-bar has a complex derivative at no point. The functions z^2 z-bar and |z|^2 have a complex derivative at 0, equal to 0, and at no other point.
+  lean:
+    path: lean/Arche/Developments/SquareEveryPoint/Claim2.lean
+    declaration: Arche.Developments.SquareEveryPoint.Claim2.certificate
+    scope: All parts, for every point of the plane, with the page's difference quotients 1 and -1 for the conjugate of z. For the other two functions the steps in
+      the plane are proved, with the second numbers z^2 and z, and the conclusion is drawn from them.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: Section "Angles"
+  claim: >-
+    Let f have a complex derivative f'(z), and let two paths through z have the velocities p and q at z, both not 0. Then the images have at f(z) the velocities f'(z)p
+    and f'(z)q. If f'(z) is not 0, then these are not 0, and (f'(z)q)/(f'(z)p) = q/p, so the angle from the first to the second, with its sense, is the same. The
+    function z^2 takes the ray of direction e^{i theta} from 0 to the ray of direction e^{2 i theta}; it maps the real axis onto the half line of real numbers >=
+    0 and the imaginary axis onto that of the real numbers <= 0.
+  lean:
+    path: lean/Arche/Developments/SquareEveryPoint/Claim3.lean
+    declaration: Arche.Developments.SquareEveryPoint.Claim3.certificate
+    scope: All parts, for any two paths that are at z at any times, with velocities as derivatives of the paths. The angle with its sense is Mathlib's oriented angle,
+      up to full turns. The rays contain the point 0, and the images are equal to the rays and half lines named, not only contained in them.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Look at a net" and "So e^z is holomorphic"'
+  claim: >-
+    The function e^z, the sum of the series z^k/k!, equals e^x(cos y + i sin y) for z = x + iy, is holomorphic on the plane, is its own derivative and is never 0.
+    It maps each vertical line onto a circle with centre 0, and each horizontal line onto a ray from 0 without the point 0.
+  lean:
+    path: lean/Arche/Developments/SquareEveryPoint/Claim4.lean
+    declaration: Arche.Developments.SquareEveryPoint.Claim4.certificate
+    scope: All parts, for every function that is at each point the sum of the series; the series converges everywhere. The images of the vertical and the horizontal
+      lines are equal to the whole circle of radius e^x and the whole open ray of direction e^(iy).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Only right angles"
+  claim: >-
+    Let A be linear over the real numbers from the complex plane to itself. If the real part of A(p) times the conjugate of A(q) is 0 for all p, q such that the real
+    part of p times the conjugate of q is 0, then A(h) = ah for all h or A(h) = b h-bar for all h, for some complex number a or b. Conversely, for a not 0 the map
+    ah keeps the ratio q/p of any two nonzero arrows, and for b not 0 the map b h-bar turns it into its conjugate.
+  lean:
+    path: lean/Arche/Developments/SquareEveryPoint/Claim5.lean
+    declaration: Arche.Developments.SquareEveryPoint.Claim5.certificate
+    scope: All parts, by the page's calculation with the directions 1 and 1 + i. The assumption that A is not 0 is not needed. That the images of the two arrows are
+      not 0 is proved as well.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "Water in a corner"
+  claim: >-
+    Let f = u + iv be holomorphic on an open set. At each point the gradient of v is the gradient of u after a quarter turn to the left, (u_x, u_y) -> (-u_y, u_x),
+    and both gradients have the length |f'|. If u and v have continuous second partial derivatives, then u_xx + u_yy = 0. For f(z) = z^2 the function u = x^2 - y^2
+    has the gradient (2x, -2y), the function v = 2xy is constant along every differentiable path that has at each time the velocity (2x, -2y), and at the points (0,
+    y) and (x, 0) this velocity is (0, -2y) and (2x, 0).
+  lean:
+    path: lean/Arche/Developments/SquareEveryPoint/Claim6.lean
+    declaration: Arche.Developments.SquareEveryPoint.Claim6.certificate
+    scope: All parts, for every open set and every holomorphic function on it. That the mixed second derivatives of v agree is enough for u_xx + u_yy = 0, by the
+      page's argument; it is also proved that u and v always have continuous second derivatives, so the assumption always holds. The path may be given on any interval
+      of time. What water does is left to the reader.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

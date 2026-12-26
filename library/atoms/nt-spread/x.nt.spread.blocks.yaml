@@ -1,0 +1,26 @@
+id: x.nt.spread.blocks
+kind: problem
+cluster: nt-spread
+status: draft
+title: Many primes in every long block
+gist: Two bounds of the right order are enough to find primes in each block and to add up their reciprocals.
+body: |-
+  For $x\ge2$ let $\pi(x)$ be the number of primes $p\le x$. Use only that $\frac16\cdot\frac x{\ln x}\le\pi(x)\le5\cdot\frac x{\ln x}$ for all $x\ge2$.
+
+  (a) Prove that for every real $x\ge72$ there are at least $\frac x{\ln x}$ primes $p$ with $x<p\le72x$.
+
+  (b) Conclude that the sums of the reciprocals of finitely many primes are not bounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.chebyshev-order
+  capability: apply
+  reason: It gives the two bounds for the number of primes.
+exercises:
+- atom: nt.functions.chebyshev-order
+  capability: apply
+cue: named
+difficulty:
+- idea

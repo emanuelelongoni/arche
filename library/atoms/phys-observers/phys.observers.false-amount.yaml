@@ -1,0 +1,21 @@
+id: phys.observers.false-amount
+kind: refuted-claim
+cluster: phys-observers
+status: draft
+title: Is the amount of motion kept?
+gist: 'One might count motion without its direction: mass times speed, added up.'
+body: |-
+  Let two bodies with the masses $m_1,m_2>0$ collide on a line without loss of kinetic energy, so that their velocities $v_1,v_2$ become $2c-v_1$ and $2c-v_2$ with $c=\frac{m_1v_1+m_2v_2}{m_1+m_2}$. Then
+  $$m_1|v'_1|+m_2|v'_2|=m_1|v_1|+m_2|v_2|.$$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.elastic
+  capability: read
+  reason: Know how the velocities change.
+relations:
+- relation: contrasts-with
+  target: phys.observers.elastic
+  reason: There the momenta are added with their signs.

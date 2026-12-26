@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: lin.exterior.adjugate
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: For $i\ne k$ the sum $\sum_ja_{ij}\operatorname{adj}(A)_{jk}$ is an entry of the product. It is also
+    the expansion of the determinant of a matrix with two equal rows, so it is 0.
+  distance: 3
+  span:
+  - s2
 requires:
 - atom: lin.exterior.block-triangular
   capability: apply

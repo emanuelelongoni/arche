@@ -1,0 +1,60 @@
+id: cat.partners.networks.proof
+kind: proof
+cluster: cat-partners
+status: draft
+title: No condition to meet, and one limit that is lost
+gist: Out of strangers and into friends every function is an arrow, and one equaliser and one sum show where the
+  row ends.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $D\dashv V\dashv K$. A function $S\to V(X)$ is always an arrow $D(S)\to X$, since in $D(S)$ only $x\sim x$ holds, and this gives $f(x)\sim f(x)$. A function $V(X)\to S$ is always an arrow $X\to K(S)$, since in $K(S)$ any two people know each other. So in both cases the two sets of arrows consist of the same functions. Composition is that of functions, so these bijections are natural.
+
+  *Step 2.* We have $C\dashv D$. A function $f:V(X)\to S$ is an arrow $X\to D(S)$ if and only if $x\sim y$ implies $f(x)=f(y)$. Then $f$ is constant along each chain, so it is constant on each circle. Conversely, a function that is constant on circles satisfies the condition. So the arrows $X\to D(S)$ correspond to the functions $C(X)\to S$, by composing with the map that sends a person to their circle. This is natural in $S$ and in $X$.
+
+  *Step 3.* $C$ has no left adjoint. Otherwise it would keep equalisers, by [[cat.adjunction.limits]]. Let $P$ have three people $a,b,c$ with $a\sim b$ and $b\sim c$ but not $a\sim c$. Let $T=K(\{a,b,c\})$. Let $p:P\to T$ be the identity on people, and let $q:P\to T$ send $a$ and $b$ to $a$, and $c$ to $c$. The equaliser of $p$ and $q$ is the part of $P$ with the people $a$ and $c$, and these are strangers. So $C$ of the equaliser has two elements. But $C(P)$ and $C(T)$ have one element each, so the equaliser of $C(p)$ and $C(q)$ has one.
+
+  *Step 4.* $K$ has no right adjoint. Otherwise it would keep sums, by the same theorem. The sum of two networks is their union side by side, where nobody knows anybody from the other part. So $K(\{1\})+K(\{2\})$ consists of two strangers. But in $K(\{1,2\})$ the two know each other. $\blacksquare$
+
+  *Remarks*
+
+  For directed graphs, in which an edge from a point to itself is not required, the functors are different, and so is the row.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.partners.networks
+requires:
+- atom: cat.adjoint.hom
+  capability: read
+  reason: Naturality has to be checked in the sense defined there.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: A functor that loses a limit or a colimit lacks an adjoint.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $D\dashv V\dashv K$.
+  title: Strangers and friends
+- id: s2
+  output: We have $C\dashv D$.
+  title: Circles
+- id: s3
+  output: $C$ has no left adjoint.
+  title: Nothing before the circles
+- id: s4
+  output: $K$ has no right adjoint.
+  title: Nothing after the friends
+lean:
+  path: lean/Arche/Lessons/Next/N6Partners/Networks.lean
+  declaration: Arche.Lessons.Next.N6Partners.Networks.networks
+  scope: 'Parts (a) and (b), for sets and networks of any one universe, with Mathlib''s categories, functors and
+    adjunctions. The category of networks and the functors C, D, V, K are defined in the file, circles as classes
+    of the relation "a finite chain of acquaintances joins them". The four steps of the prose: the same functions
+    on both sides, functions constant on circles, the equaliser {a,c} in the network a∼b∼c that C does not keep,
+    and the sum of two single people that K does not keep. The theorem on kept limits and colimits, which the prose
+    cites, is taken from Mathlib. The remark on directed graphs is not formalised.'

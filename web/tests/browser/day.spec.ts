@@ -122,14 +122,14 @@ test("the first day tells its story, and what can be tried in it works", async (
   await page.getByRole("button", { name: "Break it somewhere else" }).click();
   await page.getByRole("button", { name: "Close it" }).click();
   await expect(page.getByRole("button", { name: "Close it" })).toHaveCount(0);
-  await expect(page.locator(".ways li")).toHaveCount(3);
-  await expect(page.locator(".ways a").first()).toHaveAttribute("href", /^\/read\//);
+  await expect(page.locator(".day-ways li")).toHaveCount(3);
+  await expect(page.locator(".day-ways a").first()).toHaveAttribute("href", /^\/read\//);
 });
 
 test("the story opens on a press, at its own address too, and closes again", async ({ page }) => {
   await at(page, "2026-12-26T10:00:00");
   await page.goto("/");
-  await expect(page.locator(".ways")).toBeVisible();
+  await expect(page.locator(".day-ways")).toBeVisible();
   await expect(page.locator(".story")).toHaveCount(0);
   await page.getByRole("link", { name: "Read the story" }).click();
   await expect(page.locator(".story h2")).toBeInViewport();

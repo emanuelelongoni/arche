@@ -42,3 +42,12 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Restricts the cardinality of a finite normal subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/QuotientOrdersAndClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.QuotientOrdersAndClasses.normal_union_of_classes
+  scope: A normal subgroup is the disjoint union of the classes of its elements, one of which is the class of the
+    identity; if N is finite its order is the sum of the finitely many finite class sizes, with the summand 1 of
+    the identity split off, and if G is finite this order divides the order of G. The proof follows the prose, with
+    Mathlib's Lagrange theorem and its additivity of finite sums over disjoint sets. Also included are the converse
+    for a subgroup that is a union of classes, and a two-element union of classes in the cyclic group of order 4
+    that contains the identity and is not a subgroup.

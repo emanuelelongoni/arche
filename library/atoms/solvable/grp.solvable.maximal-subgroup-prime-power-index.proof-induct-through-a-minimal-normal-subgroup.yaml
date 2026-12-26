@@ -41,9 +41,9 @@ annotations:
   - '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]],
     [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].'
   packaging:
-  - Strong induction on the order of $G$. Written as a minimal counterexample (a solvable group of least
-    order with a maximal subgroup of non-prime-power index; its minimal normal subgroups cannot lie in
-    $M$, by minimality, so one of them is complemented), it is the same idea.
+  - Strong induction on the order of $G$. Written as a minimal counterexample (a solvable group of least order with
+    a maximal subgroup of non-prime-power index; its minimal normal subgroups cannot lie in $M$, by minimality,
+    so one of them is complemented), it is the same idea.
 requires:
 - atom: grp.series.minimal-normal-subgroup-exists
   capability: apply
@@ -63,3 +63,10 @@ requires:
 - atom: grp.solvable.maximal-subgroup-complements-minimal-normal
   capability: apply
   reason: Compute the index as the order of the minimal normal subgroup when M misses it.
+lean:
+  path: lean/Arche/Lessons/Solvable/MaximalSubgroupsOfSolvable.lean
+  declaration: Arche.Lessons.Solvable.MaximalSubgroupsOfSolvable.index_by_induction
+  scope: The index of a maximal subgroup of a finite solvable group is p^k with p prime and k at least 1, which
+    is the atom that this proof proves. It is the strong induction on the order of the text, with the case of a
+    minimal normal subgroup inside M (passage to the quotient, by the correspondence theorem) and the case where
+    M is its complement.

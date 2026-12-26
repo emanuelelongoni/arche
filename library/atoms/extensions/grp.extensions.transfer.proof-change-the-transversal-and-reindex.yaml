@@ -55,11 +55,19 @@ annotations:
 requires:
 - atom: grp.cosets.coset
   capability: apply
-  reason: Identify the unique representative of each left coset and express replacement representatives by
-    multiplying inside H.
+  reason: Identify the unique representative of each left coset and express replacement representatives by multiplying
+    inside H.
 - atom: grp.actions.coset-action
   capability: apply
   reason: Use the permutation representation for the left cosets to reindex the product in each calculation.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Reorder factors and cancel conjugating terms in the abelian quotient of H.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsTransfer2/ChangeTransversal.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsTransfer2.ChangeTransversal.transfer_theorem
+  scope: 'For any group G and a left transversal of H indexed by a finite set, which then has as many members as
+    the index of H: the index g(i) exists and is unique, i ↦ g(i) is a permutation and (gg'')(i) = g(g''(i)); the
+    coset in H/H'' of the product of the factors is the same for every order of the factors and every other finite
+    transversal; and V is a homomorphism from G to H/H''. The proof follows the text: renumbering, then the new
+    factor k_{g(i)}⁻¹hᵢkᵢ and cancellation by reindexing, then the factor h_{g''(i)}h''ᵢ of gg''.'

@@ -33,11 +33,11 @@ source:
   last: 306
 cited_uses:
 - atom: grp.free.confluence-lemma
-  citation: '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative
-    laws of each $G_i$.'
+  citation: '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative laws of
+    each $G_i$.'
 - atom: grp.free.rewriting-system
-  citation: '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative
-    laws of each $G_i$.'
+  citation: '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative laws of
+    each $G_i$.'
 proves: grp.free.free-product-reduced-sequences-form-group
 scope_review: reconciled
 references:
@@ -46,17 +46,16 @@ references:
 - tech.diamond-lemma
 annotations:
   uses_note:
-  - '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative laws of
-    each $G_i$.'
+  - '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative laws of each $G_i$.'
   packaging:
-  - Local confluence by cases on how two sites meet, then the confluence lemma (itself a well-founded
-    induction); associativity as a chain of equalities ([[tech.diamond-lemma]]).
+  - Local confluence by cases on how two sites meet, then the confluence lemma (itself a well-founded induction);
+    associativity as a chain of equalities ([[tech.diamond-lemma]]).
 relations:
 - relation: same-idea-as
   target: grp.free.reduced-words.proof-diamond-lemma
-  reason: Both check that two one-step rewrites can be rejoined and conclude by termination; here the
-    overlap of two merges is rejoined by the associative law of a factor, where for free groups the overlapping
-    deletions gave equal words.
+  reason: Both check that two one-step rewrites can be rejoined and conclude by termination; here the overlap of
+    two merges is rejoined by the associative law of a factor, where for free groups the overlapping deletions gave
+    equal words.
 requires:
 - atom: grp.free.free-product
   capability: apply
@@ -70,3 +69,12 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Use the associative law inside a common factor to join overlapping merges.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeProducts1/Diamond.lean
+  declaration: Arche.Lessons.GroupProofs.FreeProducts1.Diamond.sequences_form_group
+  scope: 'For any family of groups, every sequence of tagged letters has exactly one reduced form under deletion
+    and merging, and the reduced sequences form a group with product ρ(uv), empty identity, formal inverses, injective
+    homomorphisms from the factors whose images generate, every reduced sequence the product of its terms, and concatenation
+    as product when no two letters of one factor meet at the junction. The proof is that of the text: termination
+    by length, local confluence by the position of the two sites, the certified confluence lemma, and associativity
+    from ρ(ρ(p)q) = ρ(pq) = ρ(pρ(q)).'

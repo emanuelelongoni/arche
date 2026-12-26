@@ -43,21 +43,29 @@ annotations:
   uses_note:
   - '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
   packaging:
-  - 'Statement 2: an extremal choice (the nearest point of the axis), then direct. Statement 3: direct,
-    with a contradiction to exclude reflections.'
+  - 'Statement 2: an extremal choice (the nearest point of the axis), then direct. Statement 3: direct, with a contradiction
+    to exclude reflections.'
 requires:
 - atom: grp.free.cyclic-reduction-properties
   capability: apply
-  reason: Use that repeating or rotating a cyclically reduced word gives reduced strings of the stated
-    lengths.
+  reason: Use that repeating or rotating a cyclically reduced word gives reduced strings of the stated lengths.
 - atom: grp.free.paths-in-the-tree
   capability: apply
-  reason: Read consecutive axis letters as geodesics and compute the displacement of an arbitrary vertex
-    by the length of a conjugate.
+  reason: Read consecutive axis letters as geodesics and compute the displacement of an arbitrary vertex by the
+    length of a conjugate.
 - atom: grp.free.reduced-product-length
   capability: apply
-  reason: Check that neither junction in the conjugated word can cancel using the first step away from
-    the nearest point of the axis.
+  reason: Check that neither junction in the conjugated word can cancel using the first step away from the nearest
+    point of the axis.
 - atom: grp.foundations.subgroups-of-cyclic-are-cyclic
   capability: apply
   reason: Identify the image of the axis translations inside the integers as cyclic.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/Axis.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.Axis.axis_lemma
+  scope: 'All three statements for the free group on a set with decidable equality (classically no restriction).
+    The tree is the graph on the elements of the free group in which r is joined to ry for every letter y, and dist
+    is its graph distance, for which the file proves that dist(r, s) is the length of r⁻¹s. The proof follows the
+    text: the word read on the axis is reduced (checked directly on neighbouring letters instead of through a power
+    of c), nothing cancels when r is seen from the nearest point of the axis, and a stabilising element acts on
+    the indices as a shift because a reflection is impossible.'

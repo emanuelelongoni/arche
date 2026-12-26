@@ -1,0 +1,172 @@
+title: One complex derivative
+question: Why does one complex derivative on an open set give all the others?
+answer: >-
+  Because a complex derivative forbids every distortion, and this makes walks round a loop cost nothing. A map of the plane that is differentiable for complex steps follows, near each point, a turn with a stretch, or $0$, and never a squeeze to an ellipse. So its integral round a very small triangle is small even in comparison with the area, and following the worst of smaller and smaller triangles one finds that every triangle gives $0$. Then the value at the centre of a circle is the average of the values on the circle, every
+  other value inside is a weighted average, and the weights depend on the point through $\frac1{w-z}$ only. This can be differentiated as often as one likes, so the function can be, too. Such functions are rigid. On a connected open set little of one of them decides the whole, and its absolute value has no peaks unless it is constant.
+belongs: >-
+  A reading belongs if its theorems hold for every function with a complex derivative at each point of an open set of the plane and need nothing but discs and triangles. What a loop round a hole picks up is asked in *What does an integral round a loop pick up?* Continuation along paths, functions with given zeros, and maps of whole regions have inquiries of their own.
+readings:
+  - id: what-complex-differentiability-say-about
+    question: What does complex differentiability say about directions?
+    role: spine
+    exists: dev.ana.complex.cauchy-riemann.square-every-point
+    answer: >-
+      That they are all treated alike. Near a point a map of the plane with a derivative follows $h\mapsto ah+b\bar h$ with two complex numbers $a$ and $b$. The first part turns and stretches, the second reflects as well. Together they press a circle into an ellipse. A complex derivative exists when there is no second part, and then small circles stay nearly round and angles are kept wherever the derivative is not $0$. Sums of powers have it.
+    opening: >-
+      Square every point of the plane. The line of all $1+iy$ becomes a parabola, and so does the line of all $x+i$. The two lines cross at a right angle in $1+i$. So do the two parabolas in $2i$. But they cross a second time, in $-2i$, again at a right angle, and there the two lines were far apart. Is this luck?
+    able:
+      - write any real linear map of the plane as $ah+b\bar h$ and read off whether it is complex linear
+      - decide where a formula in $x$ and $y$, or in $z$ and $\bar z$, has a complex derivative
+      - explain why the two equations between partial derivatives are not enough at a single point
+      - say which angles a holomorphic function keeps, and what happens where its derivative is $0$
+      - differentiate a power series inside its disc
+    needs:
+      best-linear/slope-becomes-map: A derivative is the linear map that a map follows near a point.
+      best-linear/enough-to-check-axes: Partial derivatives, and why they may exist without a derivative.
+      series/what-power-series-at-border: A power series converges inside a disc.
+      operators/maps-as-points: Multiplication by $i$ is a quarter turn, and $e^{it}$ is a turn by $t$.
+    helps:
+      invariant/what-eigenvalue-depend-on: The quarter turn and the number $i$.
+    atoms: [ana.plane.two-parts, ana.complex.cauchy-riemann, ana.complex.power-series]
+    shows:
+      terms: [ana.complex.holomorphic]
+      proofs: [ana.plane.two-parts.proof, ana.complex.cauchy-riemann.proof, ana.complex.power-series.proof]
+      refutes: [ana.plane.false-axes]
+    leads:
+      holomorphic/when-does-a-round-trip-cost-nothing: The part with $\bar h$ comes back as the area that a loop encloses.
+      conformal/why-can-every-simply-connected: Which regions can be carried onto each other without squeezing small circles?
+      spectral/what-orthogonal-map-look-like: A real matrix that commutes with the quarter turn is a turn with a stretch, or $0$.
+      several-complex/why-holes-filled-automatically: The same condition in two complex variables.
+    note: >-
+      The opening is explained by $(-z)^2=z^2$: the point $-1+i$ on the second line and the point $1-i$ on the first have the same square, and the image of the second line near $-1+i$ is that of the line of all $x-i$ near $1-i$, which does cross the first. Give both, the calculation and the reason. The number $a$ is $\frac12(A(1)-iA(i))$ and $b=\frac12(A(1)+iA(i))$. Half axes of the ellipse are $|a|+|b|$ and $\bigl||a|-|b|\bigr|$.
+      The wrong turn is to check the two axes only: [[ana.plane.false-axes]]. Say that a complex derivative at one point is worth little ($|z|^2$ has one at $0$ only), so the condition is asked on an open set. The estimate for power series is that of the atom; the reader has differentiated real series term by term, but there the proof went through real intervals, so say why it must be done again. Problem: which holomorphic functions have the form $u(x)+iv(y)$?
+      Pictures: the two families of parabolas; a small circle and its ellipse as the sum of two arrows that turn against each other.
+
+  - id: when-does-a-round-trip-cost-nothing
+    question: When does a round trip cost nothing?
+    role: spine
+    answer: >-
+      Along a path one can add up the values of a function, each multiplied by the step. If the function is the derivative of another one, only the two ends count, and a round trip gives $0$. Conversely, if a function on a disc is continuous and every triangle gives $0$, it is a derivative there. If a function has a complex derivative at every point of an open set, all triangles that lie in the set with their inside give $0$: cut one into four again and again and follow the worst part. It shrinks to a point, and near a point the
+      function is almost $c+az$, which costs nothing.
+    opening: >-
+      Walk round the triangle with the corners $0$, $4$ and $3i$. At each step multiply the step by the place where you are, and add everything up. The result is $0$. Now multiply each step by the mirror image $\bar z$ of the place instead. The result is $12i$. The triangle has the area $6$. With another triangle, somewhere else, one again finds $2i$ times the area, if one walks round it counterclockwise.
+    able:
+      - compute an integral along a path from the definition or from an antiderivative
+      - bound such an integral by the length of the path
+      - explain what the integral of $\bar z$ measures, and why its value does not depend on where the triangle lies
+      - prove that a holomorphic function has the integral $0$ round each triangle, without assuming that the derivative is continuous
+      - say why every closed path in a disc costs nothing if every triangle does
+      - compute what $\frac1z$ gives round a circle, and say why it has antiderivatives on small discs and none on the plane without $0$
+    needs:
+      holomorphic/what-complex-differentiability-say-about: Near a point such a function is $c+ah$ up to a small error.
+      riemann-integral/why-area-slope-inverse-each: The integral, and how it is found from an antiderivative.
+      line-gaps/how-many-ways-can-one: Closed sets that shrink to nothing have a common point.
+    helps:
+      best-linear/what-same-derivative-means: Two antiderivatives on a disc differ by a constant.
+    atoms: [ana.plane.loop-area, ana.complex.goursat, ana.complex.primitive]
+    shows:
+      terms: [ana.complex.holomorphic]
+      proofs: [ana.plane.loop-area.proof, ana.complex.goursat.proof, ana.complex.primitive.proof]
+    leads:
+      holomorphic/what-circle-know-about-inside: On a circle round a point one can now compute what $\frac{f(w)}{w-z}$ gives.
+      residues/why-integral-only-whole-numbers: Round trips past a hole cost whole multiples of one number.
+      cohomology/what-can-integrals-differential-forms: Whether every loop costs nothing depends on the holes of the region.
+    note: >-
+      The wrong turn: cut the triangle into very many small ones and say that each has a very small error. How small the parts must be depends on the point, and no reason is given that one size serves for all. Following one worst part needs the derivative at one point only. The idea returns: a quantity that is additive for triangles and at every point small compared with the area is $0$. Show the theorem without the exceptional point $p$ first; the next page needs the
+      exceptional point and may take it from the atom, so end this page with it as a drill or a pause: a triangle with $p$ in it is cut into many, and only the few at $p$ can have a value. Problem: all continuous functions on a disc whose integral round every triangle, run through counterclockwise, is its area. Pictures: four triangles with arrows that cancel; the nest of triangles.
+
+  - id: what-circle-know-about-inside
+    question: What does a circle know about its inside?
+    role: spine
+    answer: >-
+      Everything. The value at the centre is the average of the values on the circle. For another point inside, the values are weighted by $\frac{w}{w-z}$, and this is Cauchy's formula. The point $z$ stands only in the weight, and the weight is a geometric series in $z$. So the function is the sum of a power series in every disc that fits into its open set. It has derivatives of all orders, although only one was asked for. And a uniform limit of such functions is one again.
+    opening: >-
+      Take $z^3-2z+5$ at the four points $1,i,-1,-i$. The values are $4$, $5-3i$, $6$, $5+3i$. Their average is $5$, and $5$ is the value at the centre. Try it with other polynomials of degree at most $3$, or for degree $10$ with eleven points that divide the circle evenly. It never fails. So a few points on a circle know what happens in the middle, if there are more of them than the degree.
+    able:
+      - compute the value at a point inside from the values on the circle
+      - derive the power series and bound its coefficients
+      - say in which disc a series must converge without looking at its coefficients
+      - tell which functions on a circle are not the border of a holomorphic function
+      - show that a uniform limit of holomorphic functions is holomorphic, and explain why this fails on the line
+    needs:
+      holomorphic/when-does-a-round-trip-cost-nothing: Triangles and closed paths in a disc cost nothing.
+      exchange/which-limit-first: Integrals pass to a uniform limit.
+    helps:
+      derivative-first/how-well-polynomial-follow-function: On the line a function can have all derivatives and still not be the sum of its series.
+      cyclic/every-divisor: The points that divide the circle evenly are a cyclic group.
+    atoms: [ana.plane.roots-of-unity, ana.complex.cauchy-formula, ana.complex.analytic, ana.complex.morera]
+    shows:
+      proofs: [ana.plane.roots-of-unity.proof, ana.complex.cauchy-formula.proof, ana.complex.analytic.proof, ana.complex.morera.proof]
+      refutes: [ana.plane.false-boundary, ana.complex.false-real-limit]
+    leads:
+      holomorphic/how-rigid-such-function: A function that is a power series near each point cannot be changed in one place only.
+      fourier-series/how-much-of-each-wave: On the unit circle the terms $z^n$ are the pure waves, and the coefficients of the power series are their shares.
+      residues/what-happens-near-hole: What if the function is not defined at one point inside?
+      generating/what-recursion-as-function: How fast a counting sequence grows can often be read off from the nearest point at which its function breaks down.
+    note: >-
+      Begin with polynomials: for degree less than $n$ the values at the $n$-th roots of unity give all values, with the weight $\frac{1-z^n}{1-z/\omega}$. As $n$ grows the weight tends to $\frac{w}{w-z}$ and the average to an integral. This finds the formula. The proof for all holomorphic functions is that of the atom. The wrong turn: so any values on the circle give a function inside. The formula always gives a holomorphic function, but its values near the border
+      need not be the given ones: for $\bar w$ it gives $0$. The proof of the formula uses the triangle theorem with one exceptional point. Say that the radius of convergence is now visible: $\frac1{1+x^2}$ has a series only up to $1$, and the line does not show why. Pictures: the weights on the circle for the centre and for a point near the border.
+
+  - id: how-rigid-such-function
+    question: How much of such a function decides all of it?
+    role: spine
+    answer: >-
+      Very little. If a holomorphic function on a connected open set is known at infinitely many points that crowd at a point of the set, it is known everywhere. For near each point it is either $0$ or $(z-a)^m$ times something that is not $0$ there, so its zeros stand apart. And a holomorphic function on the whole plane that stays bounded is constant. On the line none of this is true.
+    opening: >-
+      Is there a function near $0$ that takes the value $2^{-n}$ at $\frac1n$ for every $n$? On the line it is easy to give a very smooth one: $2^{-1/x}$ for $x>0$, and $0$ for the other $x$. It has derivatives of all orders. Among the functions with a complex derivative near $0$ there is none.
+    able:
+      - find the order of a zero and take out the factor
+      - use the identity theorem to carry a formula from the line to the plane
+      - check whether points crowd inside the set or only at its edge
+      - prove that bounded functions on the whole plane are constant, in two ways
+      - show that a condition on a function leaves only a short list
+    needs:
+      holomorphic/what-circle-know-about-inside: Near each point the function is a power series, and circles bound its coefficients.
+      without-distance/what-surrounds-a-point: Open sets.
+    helps:
+      operators/what-if-subspace-counts-as-zero: A statement that holds up to a subspace.
+      best-linear/what-same-derivative-means: What a connected open set is, and how agreement spreads in it.
+    atoms: [ana.complex.local-form, ana.complex.identity, ana.complex.liouville]
+    shows:
+      proofs: [ana.complex.local-form.proof, ana.complex.identity.proof, ana.complex.liouville.proof-by-coefficients, ana.complex.liouville.proof-by-averages]
+      refutes: [ana.plane.false-zeros, ana.complex.false-real-liouville]
+      compares: [ana.complex.liouville.comparison]
+    leads:
+      holomorphic/where-can-it-be-largest: The zeros are where the landscape of $|f|$ touches the ground.
+      continuation/when-two-paths-agree: If one disc decides everything, how far can one go from it?
+      elliptic-functions/what-double-periodicity-force: A function that repeats in two directions and is holomorphic everywhere is constant.
+      unique-factorisation/what-prime-what-only-irreducible: The holomorphic functions that vanish at $a$ are the multiples of $z-a$, as with polynomials.
+    note: >-
+      The function $2^{-1/x}$: all derivatives at $0$ are $0$, which the reader knows for $e^{-1/x}$ or $e^{-1/x^2}$. If $f(\frac1n)=2^{-n}$ near $0$, then $f(0)=0$, the order $m$ is finite, and $|f(\frac1n)|\ge cn^{-m}$ for large $n$. The wrong turn: infinitely many zeros are enough. $\sin\frac\pi z$ vanishes at all $\frac1n$, and they crowd at $0$, where the function is not defined. In Liouville's theorem the proof with two large discs is the one to draw; with circles instead of
+      discs it fails, because two different circles have at most two points in common. Problem: for which $\alpha,\beta$ is there a holomorphic function on the plane with $f(z+1)=f(z)+\alpha$ and $f(z+i)=f(z)+\beta$?
+
+  - id: where-can-it-be-largest
+    question: Where can such a function be largest?
+    role: spine
+    answer: >-
+      Nowhere inside a connected open set, unless it is constant there. Think of $|f|$ as the height of a landscape. The value at a point is the average over each small circle, so no point is a peak. More is true: with each value the function also takes all values close to it. And the same thought for $\frac1f$ says that the only hollows are zeros. For a polynomial this gives a root, since far away the landscape rises on all sides. For a function from the disc to itself that keeps the centre it says that no point moves outwards, and
+      so the symmetries of the disc are known.
+    opening: >-
+      Put one or more pins on the edge of a round table of radius $1$, as you like, several in one hole if you wish. For a point of the table multiply its distances to all pins. In the centre the product is $1$. Can you place the pins so that the product is at most $1$ on the whole edge? You cannot. For every arrangement there is a point on the edge where it is at least $2$.
+    able:
+      - use averages over a circle, or over the corners of a regular polygon, to find a point with a large value and to exclude a largest one inside
+      - prove that every polynomial that is not constant has a root, and say what the landscape has to do with it
+      - explain why $|f|$ can have a least value and where it must be
+      - apply Schwarz's lemma, after moving points to the centre
+      - describe all symmetries of the disc
+    needs:
+      holomorphic/what-circle-know-about-inside: The value in the centre is the average over the circle.
+      holomorphic/how-rigid-such-function: Zeros stand apart, and one can divide by $z$ at a zero in $0$.
+      line-gaps/how-many-ways-can-one: On a closed disc a continuous function has a largest value.
+    atoms: [ana.complex.open-mapping, ana.complex.fundamental-algebra, ana.complex.schwarz, ana.complex.disc-automorphisms]
+    shows:
+      proofs: [ana.complex.open-mapping.proof, ana.complex.fundamental-algebra.proof-by-descent, ana.complex.schwarz.proof, ana.complex.disc-automorphisms.proof]
+      compares: [ana.complex.fundamental-algebra.comparison]
+    leads:
+      conformal/why-can-every-simply-connected: The disc is the shape onto which other regions are carried, and its symmetries say in how many ways.
+      invariant/what-eigenvalue-depend-on: Over the complex numbers every operator on a space of finite dimension that is not $0$ has an eigenvalue, because its characteristic polynomial has a root.
+      coset-actions/every-transitive-action: The symmetries of the disc carry every point to every other, and those that keep the centre are the rotations. So the points of the disc are the cosets of the rotations.
+      zeros/how-many-zeros-can-bounded: How many zeros may a function on the disc have if it stays below $1$?
+    note: >-
+      The pins: [[x.ana.plane.far-value]], by averaging over the solutions of $z^n=p(0)$. Give it at the end; the maximum principle first gives a value above $1$, unless the polynomial is constant. The wrong turn: the average excludes a hollow as well. It excludes a least value of $|f|$ only where $f\ne0$, because one must divide; and this turns into the proof of the fundamental theorem. Show the way down as a picture. That the page needs a least value on a large disc is compactness. Keep the
+      other proofs of the theorem to one margin note with a link to the comparison. Problem: a holomorphic map of the disc into itself with two fixed points is the identity. Pictures: the landscape of a polynomial of degree $3$ by contour lines, with three different roots, pits at the roots and passes at those zeros of the derivative that are not roots; a point and where Schwarz's lemma lets it go.

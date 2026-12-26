@@ -1,0 +1,48 @@
+id: set.match.false-embed-both-ways.witness
+kind: witness
+cluster: set-match
+status: draft
+title: An interval with ends and one without
+gist: One has a least element and the other has none, and in infinite sums of cyclic groups an element of order
+  two is or is not a double.
+body: |-
+  *The example*
+
+  *Step 1.* Claim (a) fails for the intervals $P=(0,1)$ and $Q=[0,1]$ with the usual order. The inclusion $P\to Q$ preserves the order. So does the map $Q\to P$, $x\mapsto\frac{1+x}3$, whose values lie between $\frac13$ and $\frac23$. But $Q$ has a least element and $P$ has none, and a bijection that preserves the order of totally ordered sets carries a least element to a least element.
+
+  *Step 2.* Claim (b) fails for the direct sum $X$ of infinitely many copies $M_0,M_1,\ldots$ of $\mathbb Z/4$ and $Y=\mathbb Z/2\oplus X$. The inclusion $X\to Y$ is injective. A homomorphism $Y\to X$ sends $1\in\mathbb Z/2$ to $2\in M_0$ and each $M_n$ identically to $M_{n+1}$. In $X$ every element $x$ with $2x=0$ is a double, and in $Y$ the element $(1,0)$ satisfies $2(1,0)=0$ and is not a double.
+
+  *Where the proof stops*
+
+  By [[set.match.two-parts]] there is a bijection $h$ that agrees with the first map on one part and with the inverse of the second on the other. Both pieces respect the structure. But an order relation or a sum can join an element of one part to an element of the other, and there nothing is known about $h$. The theorem survives for properties that can be checked piece by piece.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: set.match.false-embed-both-ways
+requires:
+- atom: x.cat.abelian.mutual.solution
+  capability: read
+  reason: Part (b) of it gives the two groups with the proof that they are not isomorphic.
+- atom: set.match.two-parts
+  capability: compare
+  reason: The bijection it gives is made of two parts, and here one sees what it need not respect.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-proof-stops
+  title: Where the proof stops
+steps:
+- id: s1
+  output: Claim (a) fails for the intervals $P=(0,1)$ and $Q=[0,1]$ with the usual order.
+  title: Two orders
+- id: s2
+  output: Claim (b) fails for the direct sum $X$ of infinitely many copies $M_0,M_1,\ldots$ of $\mathbb Z/4$ and
+    $Y=\mathbb Z/2\oplus X$.
+  title: Two groups
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/EmbedBothWays.lean
+  declaration: Arche.Lessons.Next.N8Sizes.EmbedBothWays.embed_both_ways
+  scope: 'Both claims are refuted, with the maps of the prose: (0,1) and [0,1] by the least element, and the direct
+    sum X of copies of Z/4 (finitely supported sequences) and Z/2 ⊕ X by the element (1,0), which is killed by 2
+    and is not a double. The section "Where the proof stops" is not formalised.'

@@ -26,6 +26,12 @@ steps:
 - id: s1
   output: The number $\langle\gamma',X_u\rangle=r\cos\alpha$ is constant.
   title: Conservation
+techniques:
+- atom: tech.let-the-derivative-judge
+  citation: Along a geodesic $r\cos\alpha$ is the product of $\gamma'$ with the direction of the circles. Its derivative
+    is $0$, because $\gamma''$ is a multiple of the normal. So the number is constant.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Surfaces/Clairaut.lean
   declaration: Arche.Lessons.Surfaces.Clairaut.clairaut

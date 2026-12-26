@@ -80,8 +80,8 @@ requires:
   reason: Use that all relators vanish and that the named images generate the presented group.
 - atom: grp.free.free-equivalence-by-reduced-form
   capability: apply
-  reason: Identify reduction of a concatenation with multiplication of the reduced factors and connect
-    equal reduced forms by free moves.
+  reason: Identify reduction of a concatenation with multiplication of the reduced factors and connect equal reduced
+    forms by free moves.
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Show that products of conjugates and inverse conjugates form a subgroup.
@@ -90,5 +90,12 @@ requires:
   reason: Verify this subgroup is normal and use conjugation closure of any subgroup containing the relators.
 - atom: grp.free.normal-form-set
   capability: apply
-  reason: Translate ordinary equality of relation sides to the equivalent system of relator insertions
-    and deletions.
+  reason: Translate ordinary equality of relation sides to the equivalent system of relator insertions and deletions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations1/ConjugateProducts.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations1.ConjugateProducts.consequences
+  scope: 'The equivalence of the three conditions and the consequences (a), (b) and (c), for any set of symbols
+    and any set of relators or relations. The proof follows the text: the products of conjugates form the smallest
+    normal subgroup containing the relators, and moves build such a product from the empty word block by block;
+    that reduction is compatible with products and inverses is taken from Mathlib''s free group. In (c) the groups
+    specified by the relations, and the groups they are compared with, range over the universe of the set of symbols.'

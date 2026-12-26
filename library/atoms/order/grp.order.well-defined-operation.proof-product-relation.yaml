@@ -37,9 +37,14 @@ requires:
   reason: Equal class pairs identify the kernel of the componentwise projection.
 - atom: grp.order.well-defined-map
   capability: apply
-  reason: The binary operation factors through the product relation exactly when it is constant on its
-    classes.
+  reason: The binary operation factors through the product relation exactly when it is constant on its classes.
 - atom: grp.order.one-sided-inverses
   capability: apply
-  reason: The bijection from product-relation classes to pairs of classes transports the unique induced
-    map.
+  reason: The bijection from product-relation classes to pairs of classes transports the unique induced map.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MapsOnClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MapsOnClasses.operation_on_classes
+  scope: For any binary operation on a set and any equivalence relation, an operation on the classes with [x][y]
+    = [xy] exists exactly when the relation is compatible with the operation, and it is unique. As in the prose,
+    the theorem on maps on classes is applied to the product relation on X x X, once to obtain the bijection from
+    its classes to the pairs of classes and once to the map sending (x, y) to [xy].

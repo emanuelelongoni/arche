@@ -22,6 +22,20 @@ source:
   original: true
 references: []
 proves: alg.laws.term-operations
+techniques:
+- atom: tech.put-in-the-case-that-tells-all
+  citation: 'A term can be evaluated at any elements of the algebra of all maps $A^n\to A$. Put in the $n$ projections:
+    the value is the whole operation that the term defines on $A$.'
+  distance: 2
+  span:
+  - s3
+  - s4
+- atom: tech.follow-the-way-it-is-built
+  citation: A term is a variable, a constant, or a symbol applied to shorter terms. These give a projection, a constant
+    operation, or a composite of operations already in the clone, so every term operation is in it.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: alg.laws.values
   capability: apply

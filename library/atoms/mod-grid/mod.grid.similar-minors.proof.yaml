@@ -1,0 +1,53 @@
+id: mod.grid.similar-minors.proof
+kind: proof
+cluster: mod-grid
+status: draft
+title: Greatest common divisors do not notice the change
+gist: Transposing changes no minor, and a larger field does not change a greatest common divisor.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[mod.grid.similar]] $A$ and $B$ are similar if and only if $tI-A$ and $tI-B$ are equivalent over $K[t]$. This is a principal ideal domain, and [[mod.grid.equivalent]] applies.
+
+  *Step 2.* Part (b) holds. The square submatrices of $tI-A^{\mathsf T}$ are the transposes of those of $tI-A$, and a matrix and its transpose have the same determinant. So $\Delta_k(A^{\mathsf T})=\Delta_k(A)$ for all $k$.
+
+  *Step 3.* Part (c) holds. Let $L\supseteq K$ be the larger field. Let $d_k(A)$ be the greatest common divisor of the $k\times k$ minors of $tI-A$ in $K[t]$, with leading coefficient $1$ or equal to $0$. It generates $\Delta_k(A)$. By [[ring.poly.field-independent]], applied one minor after the other, $d_k(A)$ is also the greatest common divisor in $L[t]$. If $A$ and $B$ are similar over $L$, then by (a) over $L$ we get $d_k(A)=d_k(B)$ for all $k$. By (a) over $K$ the matrices are similar over $K$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.grid.similar-minors
+requires:
+- atom: mod.grid.similar
+  capability: apply
+  reason: Similar means that the two matrices with t are equivalent.
+- atom: mod.grid.equivalent
+  capability: apply
+  reason: Over the polynomials minors decide equivalence.
+- atom: ring.poly.field-independent
+  capability: apply
+  reason: A larger field gives the same greatest common divisor.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Minors decide
+- id: s2
+  output: Part (b) holds.
+  title: The transpose
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: A larger field
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/SimilarMinors.lean
+  declaration: Arche.Lessons.Next.N9Grid.SimilarMinors.similar_minors
+  scope: All three parts; n = 0 is allowed. As in the prose (a) combines the certified mod.grid.similar and mod.grid.equivalent,
+    (b) transposes the submatrices, and (c) applies the certified ring.poly.field-independent one minor after the
+    other to the monic (or zero) greatest common divisors. Submatrices are chosen by arbitrary functions, so repeated
+    and reordered rows and columns occur; they add only zeros and signs to the generators of the ideals.

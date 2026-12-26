@@ -1,0 +1,275 @@
+title: Why is every subgroup of a free group free?
+question: Why is every subgroup of a free group free?
+answer: >-
+  Because in a free group something is always left that nothing can cancel. A word in letters and their inverses is a walk in a tree, and cancelling only removes steps out and straight back. The elements of a subgroup $H$ are what one reads on the walks from the point $H$ back to $H$ in the graph of its cosets. A tree in this graph costs nothing, and each arrow outside the tree gives one generator with a letter in the middle that no neighbour can reach. So these generators obey no relation. From this follows how many generators a subgroup needs, and that two elements with any relation that is not trivial are powers of one element.
+belongs: >-
+  A reading belongs if it asks what can be done with words in letters and their inverses when no relation is given, or how one sees that some elements of a group satisfy none. Groups with given relations, free actions on trees, the folding of graphs and products with a common subgroup have inquiries of their own.
+readings:
+  - id: what-word-cannot-shortened
+    question: Does it matter in which order one cancels?
+    role: spine
+    answer: >-
+      No. Read the word as a walk in a tree, where a letter beside its inverse is a step out and straight back. Then cancelling does not change where the walk ends, and a word without such pairs is the straight way to its end. So each word has exactly one reduced form, and the reduced words form a group.
+    opening: >-
+      Two games with words. In the first there are the letters $a$ and $b$, and one may strike out the block $aba$ wherever it stands. In the second there are also the inverse letters $a^{-1}$ and $b^{-1}$, and one may strike out a letter together with its inverse when the two stand side by side, in either order. What is left closes up. Play the first game with $ababa$, twice and in different ways. Does the end depend on the order of the moves? Then play the second with a long word of your own. Can it happen there that one player strikes out everything and another gets stuck?
+    able:
+      - reduce a word in one pass from left to right
+      - multiply and invert reduced words
+      - prove that two words stand for different elements of the free group
+    needs:
+      coset-actions/translations: A group as a group of permutations of its own elements, also when it is infinite.
+    helps:
+      laws/nothing-equal-without-reason: The freest algebra with given laws, where words are equal only if the laws force it.
+    atoms: [grp.free.reduction-order, grp.free.tree-of-reduced-words, grp.free.reduced-words, grp.free.reduced-words-form-a-group]
+    shows:
+      terms: [grp.free.word]
+      proofs: [grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour, grp.free.reduced-words.proof-walk-in-the-tree, grp.free.reduced-words-form-a-group.proof-transport-from-permutations]
+      examples: [grp.letters.eg-aba]
+    leaves:
+      grp.free.reduced-word-product-associative: The first part of the theorem that the reduced words form a group.
+      grp.free.word-monoid: Words with the operation of writing one after the other. A line.
+      grp.free.confluence-lemma: The general form of the argument by two deletions. A margin note with the name.
+      grp.free.free-equivalence-by-reduced-form: Two words can be changed into each other by inserting and deleting inverse pairs exactly if they have the same reduced form. A line.
+      grp.free.conjugate-generators-free-basis: An example of many elements without a relation. It belongs with the infinite ranks.
+      grp.free.free-group-from-free-equivalence-classes: The same group, made of classes of words in place of reduced words.
+      grp.free.reduced-product-length: How many letters are lost in a product. A drill.
+    leads:
+      free/which-maps-free-group-allow: Now there is a group in which nothing holds except what holds in every group. What is it good for?
+      trees/which-groups-act-freely-on: The tree of this page is moved by its own group so that no element except $e$ keeps a point or an edge. Which other groups can do this to a tree?
+    note: >-
+      The wrong turn is to define the product by cancelling where the two words meet, and to check $(uv)w=u(vw)$ by looking at the two places. This works as long as something of $v$ is left. It breaks for $u=ab$, $v=b^{-1}$, $w=a^{-1}$, where $v$ is used up and $a$ meets $a^{-1}$, two letters that were never neighbours. The page needs another view. The proof to teach watches the end of the walk instead of the word. The tree has four roads at each point, and the reader walks $abb^{-1}a^{-1}b$ with a finger, with its dead end. Then the group costs nothing more. The walk adds letters at the right end. For the group each letter is put at the left end, so that composing permutations, the last one first, gives the product of the words. That an inverse pair does nothing is checked in the same way. Each letter is a permutation of the reduced words, so every word is one, whatever is cancelled in it, and composing permutations of any set is associative. The page says in this sentence why permutations come in. The proof by comparing two deletions is a margin note, and it says why the first game fails while this one succeeds. In both games two moves can share a letter. In $aa^{-1}a$ both moves leave the same word. A number makes the second game vivid. Of the $256$ words with four letters exactly $28$ can be struck out completely, and of the $65536$ words with eight letters exactly $2092$. The drills reduce words and find the reduced form of a product.
+
+  - id: which-maps-free-group-allow
+    question: What may one choose freely?
+    role: spine
+    answer: >-
+      The images of the letters, with no condition. A homomorphism from the free group on $X$ to a group $G$ is the same as a map from $X$ to $G$. So every group that is generated by $n$ elements is an image of the free group on $n$ letters. Elements of a group are a free basis of what they generate if the map that sends the letters to them sends no reduced word except the empty one to the identity.
+    opening: >-
+      A picture hangs on two nails, and it must fall if either nail is pulled out, no matter which. How does the cord have to run? Write $a$ and $b$ for one turn of the cord round the first and round the second nail, and $a^{-1}$ and $b^{-1}$ for turns in the other direction. To pull out the first nail means to strike out all $a$ and $a^{-1}$. Find a word that is not empty after cancelling, but becomes empty if either letter is struck out. Can it also be done with three nails, or with a hundred? And what else could one do with the letters besides striking them out?
+    able:
+      - count the homomorphisms from a free group to a finite group
+      - decide whether a choice of images extends to a homomorphism, for a free group and for $\mathbb Z^2$
+      - write a given group as an image of a free group
+    needs:
+      free/what-word-cannot-shortened: The reduced words form a group, and different reduced words are different elements.
+      homs/dividing-out-the-kernel: The image of a homomorphism is the group divided by the kernel.
+    helps:
+      laws/count-the-generators: Homomorphisms counted for $\mathbb Z$ and $\mathbb Z^2$.
+      basis/what-may-map-on-basis: A linear map may do anything with the vectors of a basis. The same sentence with vector spaces.
+    atoms: [grp.free.universal-property, grp.free.basis-criterion, grp.free.homs-from-a-free-group, grp.free.every-group-a-quotient, grp.letters.nails]
+    shows:
+      proofs: [grp.free.universal-property.proof-evaluate-words, grp.free.basis-criterion.proof-kernel-of-evaluation, grp.free.homs-from-a-free-group.proof-universal-property-as-a-bijection, grp.free.every-group-a-quotient.proof-free-on-a-generating-set, grp.letters.nails.proof]
+      refutes: [grp.free.false-z-squared-is-free]
+    leaves:
+      grp.free.free-group-unique: Two groups with this property for the same letters are isomorphic. A line, as for every best solution.
+      grp.free.free-group-exists-without-normal-forms: Other constructions, without reduced words. A margin note.
+      grp.free.maps-between-free-groups: What a map of the letters does to the free groups. A drill.
+    leads:
+      free/what-subgroups-look-like-as: The words of even length form a group too. Can one choose some of them that generate all the others and obey no relation?
+      free/how-one-tell-rank-free: One can count homomorphisms. This already says how many letters a free group has.
+      presentations/what-largest-group-obeys-given: If the images have to obey given relations, the free group is too large. What takes its place?
+      k0/which-projective-modules-not-free: A free group maps back along every surjective homomorphism onto it. For modules the same property defines the projective ones, and there it does not imply free.
+    note: >-
+      The word $aba^{-1}b^{-1}$ solves the case of two nails, and the reader should find it with a cord and two fingers. The wrong turn is that all that matters are the sums of the exponents. With two nails a word that is reduced and not empty has the property exactly if both sums are $0$. So one tries the same with three. It breaks at $aba^{-1}b^{-1}$ itself, seen as a word in $a,b,c$. All three sums are $0$, but pulling out the third nail changes nothing. After one of two nails is gone, only one letter is left, and there the sum decides. After one of three is gone, two letters are left. The way out is to hang the solution for two nails on a third one, $w\,c\,w^{-1}c^{-1}$. That pulling out a nail respects products is the moment at which the homomorphism appears, and then the theorem. The word $aba^{-1}b^{-1}$ lies in two kernels at once. To strike out a letter is to send it to the identity, and any other choice of images is allowed too, which is the title. The proof to teach is that the value of a word does not change when a pair is struck out. This is the reason why these pairs and nothing else are struck out. The words that go to the identity form the kernel, and if it holds only the empty word, the chosen elements are called a free basis of the group they generate. Most later pages use this. The contrast is $\mathbb Z^2$, where only commuting pairs extend. A problem on the page laws/count-the-generators has the numbers for $S_3$, and here one takes the $64$ pairs of $D_4$, of which $40$ commute. That a free group maps back is proved in a line, by choosing a preimage for each letter. Topology is only named. The turns of the cord are the loops in a plane without $n$ points. Pictures are two nails with the cord beside the word, and the same with one nail gone. Close with x.grp.letters.shorter-cord, where $16$ letters are enough for four nails.
+
+  - id: what-subgroups-look-like-as
+    question: Which generators of a subgroup obey no relation?
+    role: spine
+    answer: >-
+      Draw the cosets of the subgroup $H$ as points, and from each point an arrow for each letter. The elements of $H$ are the words read on the walks that begin and end at the point $H$. Choose a tree of arrows that reaches every point. Each arrow outside the tree gives an element of $H$, and these elements generate $H$ without any relation. So every subgroup of a free group is free.
+    opening: >-
+      Take all words of even length in $a$, $b$ and their inverses. Every such word is a product of words with two letters, and up to inverses there are six of these, $a^2$, $b^2$, $ab$, $ba$, $ab^{-1}$ and $a^{-1}b$. But six are too many. Find three from which one can make the others. Can some product of your three and their inverses still be the identity, other than by striking out neighbours? Or do they behave like three new letters? And how would you find such a list for a subgroup that has no pattern at all?
+    able:
+      - draw the graph of the cosets of a subgroup that is given by a homomorphism to a small group
+      - find generators without a relation from a tree in this graph
+      - decide with the graph whether a word lies in the subgroup, and write it in the generators
+    needs:
+      free/what-word-cannot-shortened: A reduced word that is not empty is not the identity.
+      free/which-maps-free-group-allow: Subgroups given as kernels of homomorphisms, and what a free basis is.
+      fibres/equal-cosets: The cosets of a subgroup.
+      coset-actions/every-transitive-action: If a group moves points and every point can be reached, the points are the cosets of the subgroup that keeps one of them.
+    helps:
+      graph-means/what-holds-together: A connected graph contains a tree that reaches every point. There for finite graphs without loops and double edges.
+    atoms: [grp.free.spanning-tree, grp.free.basis-from-spanning-tree, grp.free.nielsen-schreier]
+    shows:
+      terms: [grp.free.coset-graph]
+      proofs: [grp.free.spanning-tree.proof-one-edge-towards-the-base-for-each-vertex, grp.free.basis-from-spanning-tree.proof-edges-outside-the-tree-survive]
+      examples: [grp.free.eg-even-length-subgroup, grp.free.eg-index-three-not-normal]
+      refutes: [grp.free.false-unshortenable-set-is-a-basis, grp.free.false-any-transversal-gives-a-basis]
+    leaves:
+      grp.free.schreier-basis: The same theorem in the language of words in place of graphs. A margin note.
+      grp.free.schreier-generators-form-a-basis: The same once more, with all generators written out.
+      grp.free.schreier-lemma: In every group the arrows of the coset graph give generators of the subgroup, with relations possible. Said in a line. The page on the number of generators gets the same by going up to the free group.
+      grp.free.schreier-transversal: The words that lead along the tree. A line.
+      grp.free.schreier-transversal-as-orbit-subtree: The same words as a part of the tree of reduced words.
+      grp.free.shortest-schreier-transversal: One can choose the tree so that all ways in it are shortest ways. A line.
+      grp.free.basis-from-spanning-tree-in-complete-graphs: The theorem for graphs that have an arrow for each letter at each point. This is the case of the page.
+    leads:
+      free/how-one-tell-rank-free: Three words were enough for the words of even length. Could two other words do it as well, or is the number determined?
+      free/how-many-generators-subgroup-need: The three generators of the opening are more than the two letters. How many can it be?
+      coverings/where-coverings-come-from: The graph of the cosets is a covering of a graph with one point and one loop for each letter. The same theorem follows from the theory of coverings.
+      trees/which-groups-act-freely-on: Free groups are exactly the groups that act on a tree so that no element except $e$ keeps a point or an edge, and this property passes to subgroups at once.
+      folding/how-graph-folded-until-tells: If the subgroup is given by generators and not by a rule, one first has to find the graph.
+    note: >-
+      The wrong turn is to shorten the generators as long as a product of two of them is shorter than one of them, and then to stop. The list $a^2$, $ab$, $ba^{-1}$, $b^2$ cannot be shortened any more in this way. Except for an element times its inverse, no product of two of them or their inverses is shorter than two letters. Still $ba^{-1}\cdot ab\cdot b^{-2}=e$. It breaks at the factor $ab$ in the middle, which is eaten from both sides, half by each neighbour. What one needs is a letter in each generator that no neighbour can reach. Now draw the two cosets of the even words as two points with four arrows. One arrow is the tree. The three others give $ba^{-1}$, $a^2$ and $ab$, with the letter of the arrow in the middle. The proof to teach is for this graph first and then for all. Between two arrows outside the tree one goes inside it, so the walk never turns back, and a walk that never turns back reads a reduced word. This last step needs its reason. From each point exactly one step reads a given letter, so a letter followed by its inverse would go back along the same arrow. The second figure has three points and belongs to a subgroup that is not normal. That a figure with points and arrows is the graph of the cosets needs three lines. The words that lead from the first point back to it form $H$, and $Hg$ goes to the end of the walk $g$. Here words are walked from left to right, so the points are the cosets $Hg$, while earlier pages compose permutations from right to left. In the two figures both ways give the same subgroup, because each letter only exchanges points. A drill with a turn of three points has to say how it is read. If there are infinitely many cosets, the proof makes a choice for each point. With finitely many letters one can avoid it, by taking for each coset the first of its shortest words in the order of the dictionary. The atoms on graphs speak of graphs that need not be complete, and the page states the theorem only for the graph of the cosets, without the number of generators, which comes later. The two examples are used without their remarks on the rank. For $H=F$ there is one point with loops, and the letters come back. For $H=\{e\}$ the graph is the tree of the first page, and no arrow is left outside. The theorem in the title is a line at the end, and its proofs by coverings and by a free action on a tree are named with links. For subgroups with finitely many generators there is also Nielsen's method. It goes on changing the list, also by moves that keep the total length, and the library only quotes its two main steps. The proof by rewriting is this one in the language of words. That any choice of representatives would do in place of a tree is the second refuted claim, and it takes two lines. For $H=\langle a^2\rangle$ in the free group on $a$, take $a^3$ in place of $a$ for the second coset. The generators become $a^{-2}$ and $a^4$, and they satisfy a relation. Close with x.grp.free.nielsen-schreier.08, where $a^2$, $ab$, $b^2$ turn out to be free generators of the even words that come from no tree. A drill is x.grp.free.nielsen-schreier.05, done with walks on three points.
+
+  - id: how-one-tell-rank-free
+    question: When can $n$ words replace the $n$ letters?
+    role: spine
+    answer: >-
+      As soon as they generate the free group on $n$ letters. Then they satisfy no relation, and one need not look for one. Fewer than $n$ words never generate it. More than $n$ words may generate it, but then they always satisfy a relation.
+    opening: >-
+      In the free group on $a$ and $b$ take the two words $x=abbab$ and $y=bab$. Write $a$ and $b$ as products of $x$, $y$ and their inverses. So the two words generate everything. But could they still satisfy some long relation that nobody has seen yet? Before you answer, look at a small group. In $S_3$ there are $36$ pairs $(g,h)$. Replace each of them by the pair $(ghhgh,hgh)$. Is a pair lost? Does one appear twice? And what has this to do with the question about relations?
+    able:
+      - recognise that $n$ words can replace the $n$ letters, by writing the letters in the new words
+      - find for a given reduced word that is not empty a finite group in which it is not the identity
+      - prove that the free group on three letters is not generated by two elements
+    needs:
+      free/which-maps-free-group-allow: Homomorphisms out of a free group are free choices of images, and one can count them. Also what a free basis is.
+    helps:
+      basis/when-family-give-every-vector: Vectors that generate and vectors without a relation.
+      laws/count-the-generators: The number of letters seen from the homomorphisms to a group with two elements.
+      free/what-subgroups-look-like-as: Lists of words that satisfy no relation, found from a graph.
+    atoms: [grp.free.rank, grp.free.free-group-needs-rank-generators, grp.free.residually-finite, grp.free.hopfian]
+    shows:
+      proofs: [grp.free.rank.proof-count-homs-to-c2, grp.free.free-group-needs-rank-generators.proof-map-onto-an-elementary-abelian-2-group, grp.letters.row-of-points, grp.letters.count-homomorphisms]
+      refutes: [grp.free.false-generating-set-of-free-group-is-a-basis]
+    leaves:
+      grp.free.isomorphic-free-groups-have-equal-rank: One half of the theorem on the rank.
+      grp.free.least-number-of-generators-of-finite-rank-free-group: Part of the theorem on the number of generators.
+      grp.free.nielsen-moves-preserve-generation-and-basis: Steps that change a list of words without losing anything. A margin note, since every list that replaces the letters can be reached with them.
+      grp.free.q-not-finitely-generated: The rational numbers need infinitely many generators. It belongs with the infinite commutative groups.
+      grp.free.fg-chain-criterion: When a group needs only finitely many generators, said with chains of subgroups. It belongs with chains.
+      grp.free.cardinality-of-free-group: How many elements a free group has. A line.
+      grp.free.kernel-of-free-product-to-direct-product: An example of a free group inside a free product. It belongs there.
+    leads:
+      free/how-many-generators-subgroup-need: The number of free generators is determined. What is it for a subgroup?
+      free/what-commutes-with-word: Two words that satisfy a relation do not generate a free group on two letters. What do they generate?
+      folding/how-subgroup-finite-index-counted: Each homomorphism to the permutations of $k$ points gives subgroups of index at most $k$. So one can count such subgroups.
+      trees/what-if-group-glued-itself: There one meets a group with two generators and one relation that has a surjective endomorphism which is not injective.
+    note: >-
+      With $x=abbab$ and $y=bab$ one gets $b=yyx^{-1}$ and $ab=xy^{-1}$, so the two words generate the group. This explains why no pair of a finite group is lost. The wrong turn is to argue as for vector spaces, to leave out what is superfluous until nothing can be left out, and to call the rest a basis. It breaks already in $\mathbb Z$, where $2$ and $3$ generate, neither can be left out, and $3\cdot2=2\cdot3$ is a relation. In a vector space one solves a relation for one vector, and here one cannot divide by the exponents. The way that works is to count. If $\varphi$ sends the letters to the new words, then composing with $\varphi$ is an injective map on the set of homomorphisms to a finite group, so it is surjective. The finite groups lend this to an infinite group. So a word that is a relation would be the identity in every finite group. The second new proof shows that no reduced word except the empty one is like this. One moves a point along a row, one step for each letter, and the prescriptions never contradict each other, because no letter stands beside its inverse. The picture has the row of five points for $aba^{-1}b^{-1}$. Permutations are composed here, so the last letter acts first, and the page says so. That the number of letters can be seen from the $2^n$ homomorphisms to a group of two elements is on the page laws/count-the-generators and is proved again here in two lines. The page ends with a warning that infinitely many letters behave differently. Leaving out the first letter and moving all others one place down is surjective and not injective. As a closing problem the reader decides for some lists of words whether they can replace the letters, and exhibits a finite group for the word $a^2b^2a^{-2}b^{-2}$. The group $S_3$ does not do it, because its squares commute, and $A_4$ does.
+
+  - id: how-many-generators-subgroup-need
+    question: How many generators does a part of a free group need?
+    role: spine
+    answer: >-
+      A subgroup of index $k$ in a free group on $n$ letters is free on $k(n-1)+1$ elements, so for $n\ge2$ the number grows with the index. For other groups the same number is only an upper bound. A subgroup of infinite index may need infinitely many generators.
+    opening: >-
+      Take the pairs of whole numbers whose entries are both divisible by $10$. Two of them generate all others, $(10,0)$ and $(0,10)$. Now take the words in $a$ and $b$ in which the exponents of $a$ have a sum divisible by $10$, and those of $b$ too. How many words does one need to generate all these? Make a guess. And how many if both sums have to be $0$?
+    able:
+      - calculate the number of generators from the index, and for a free group on at least two letters the index from the number, if the index is known to be finite
+      - bound the number of generators of a subgroup of finite index in any group with finitely many generators
+      - give a subgroup of the free group on two letters that needs infinitely many generators
+    needs:
+      free/what-subgroups-look-like-as: One generator for each arrow outside a tree.
+      free/which-maps-free-group-allow: Every group with $d$ generators is an image of the free group on $d$ letters.
+      free/how-one-tell-rank-free: The number of elements in a basis of a free group is determined, and fewer never generate it.
+    atoms: [grp.free.schreier-index-formula, grp.free.kernel-to-z2-infinite-rank, grp.letters.index-bounds]
+    shows:
+      proofs: [grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph, grp.free.kernel-to-z2-infinite-rank.proof-schreier-basis-of-the-grid-transversal, grp.letters.index-bounds.proof]
+      examples: [grp.free.eg-ranks-and-indices]
+      refutes: [grp.free.false-index-formula-for-free-abelian-groups, grp.free.false-finitely-generated-subgroups-have-finite-index]
+    leads:
+      free/what-commutes-with-word: Among the subgroups of the free group on two letters are some that need three or a hundred generators. What do those look like that are generated by two elements?
+      coverings/how-coverings-match-subgroups: Points minus arrows of a finite graph is multiplied by $k$ if the graph is covered $k$ times. For closed surfaces the same holds for the Euler characteristic.
+      folding/how-large-intersection: How many generators does the intersection of two subgroups need, if each of them needs finitely many? In a free group finitely many are enough again.
+    note: >-
+      For the first question of the opening the answer is $101$, for the second no finite number is enough. The wrong turn is that a part cannot need more than the whole, as for the dimension of a subspace. There the reason is the exchange of vectors. One solves a combination for one of its vectors and divides by its coefficient. Among whole numbers one cannot always divide, and still two pairs are enough in $\mathbb Z^2$. There all the elements $a^ib^{10}a^{-i}$ are the same, and in the free group they are all different. This is where the many generators come from. The proof counts arrows. For $k$ points there are $kn$ arrows, and $k-1$ of them lie in the tree. For a hundred points this is $200-99=101$. The picture is squared paper as the graph of the cosets, first with ten by ten points closed up to a ring in both directions, and then without end, with a tree like a comb, one line of $a$-arrows and all lines of $b$-arrows. For other groups the count still gives generators, but some may be superfluous. For the pairs with an even first entry the count gives $a^2$, $b$ and $aba^{-1}$, and in $\mathbb Z^2$ the last two coincide. So the formula becomes a bound, and this is proved by going up to the free group and coming down again. A small group may lie in a larger one that has fewer generators, but a subgroup with finite index in a free group on two letters has at least two generators, and with three letters the number is always odd. The reader finds which numbers occur. As a closing problem the reader finds for a given number $m\ge2$ a subgroup of the free group on two letters that needs exactly $m$ generators.
+
+  - id: what-commutes-with-word
+    question: Which equations can two words satisfy?
+    role: spine
+    answer: >-
+      None that is not trivial, unless the two words are powers of one element. In that case they commute. Also, the elements that commute with a given $g\ne e$ are the powers of a single element. They form a free group in which $g$ commutes with everything, and from two letters on there is no such $g$.
+    opening: >-
+      The words $u=abababab$ and $v=ababab$ satisfy $u^3=v^4$, since both sides are $ab$ written twelve times. Look for two other words with $u^3=v^4$, such that $u$ and $v$ are not both powers of one word, where negative powers count too. Or choose another equation between two words, such as $uuvu^{-1}vvv=e$, but not one that holds for all words, and look for a solution that is not of this simple kind. Does a clever choice of the equation help?
+    able:
+      - solve equations such as $x^n=w$ and $xw=wx$ in a free group
+      - prove that a given group is not a subgroup of a free group, from a relation that is not trivial between two elements that are not powers of one element
+      - use the theorem on subgroups in place of a calculation with words
+    needs:
+      free/what-subgroups-look-like-as: Every subgroup of a free group is free.
+      free/how-one-tell-rank-free: Two elements that generate a free group on two letters satisfy no relation, and fewer than $n$ elements do not generate the free group on $n$ letters.
+      quotient-group/centralisers-and-normalisers: The elements that commute with a given one form a subgroup, and the centre.
+    atoms: [grp.letters.one-relation, grp.free.free-group-small-rank, grp.free.centralisers-cyclic, grp.free.abelian-subgroups-cyclic]
+    shows:
+      proofs: [grp.letters.one-relation.proof, grp.free.free-group-small-rank.proof-reduced-words-differ, grp.letters.central-element]
+      refutes: [grp.free.false-roots-unique-in-torsion-free-groups]
+    leaves:
+      grp.free.roots-in-free-groups: Every element except $e$ is in exactly one way a power, with a positive exponent, of an element that is not itself a proper power. A line, and the page does not need it.
+      grp.free.commuting-elements: Commuting elements are powers of one element. A special case of the theorem of this page, with proofs that work with words.
+      grp.free.abelian-subgroups-of-free-groups-cyclic: Commutative subgroups are cyclic. A line, since a free group with two letters in its basis is not commutative.
+      grp.free.free-group-rank-one-and-nonabelianness: Part of the theorem on free groups with few letters.
+      grp.free.free-groups-torsion-free: No element except $e$ has finite order. It follows from the theorem on subgroups, since the group generated by $u\ne e$ is free and not trivial, so it is infinite.
+      grp.free.free-group-elements-have-no-nontrivial-finite-order: The same once more.
+      grp.free.free-group-directly-indecomposable: A free group is not a product of two groups that are both not trivial. A problem.
+      grp.free.free-group-no-nontrivial-direct-product: The same problem.
+      grp.free.abelian-normal-subgroups-trivial: From two letters on, a commutative normal subgroup is trivial. A problem.
+    leads:
+      free/when-two-words-conjugate: Two words may also be the same up to conjugation. How does one see this?
+      free/when-two-free-generators-appear: Outside free groups two elements may fail to commute and still satisfy a relation. How does one prove that they satisfy none?
+      negative/what-single-elements: In a larger class of groups an element of infinite order commutes with not much more than its own powers.
+    note: >-
+      The wrong turn is to compare $uv$ and $vu$ letter by letter. If nothing cancels, this works, and the shorter word is a beginning of the longer one. It breaks when something cancels, as for $u=ba^2b^{-1}$ and $v=ba^3b^{-1}$. A smaller trap is the guess that one of two commuting elements is a power of the other, and $a^2$ and $a^3$ show that this is false. The proof to teach looks at no word at all. The group generated by $u$ and $v$ is free and needs at most two generators. If it needed two, then $u$ and $v$ could replace the letters and would satisfy no relation. So it needs at most one. Most of what the pages before have shown meets in five lines, and the reader should have the chance to find them. The second proof is of the same kind. The elements that commute with $g$ form a free group in which $g$ commutes with everything, and from two letters on only $e$ does this. The page states the theorem as in the answer above, without the root and without the second section of the atom. That two elements do not generate a free group on more than two letters, also on infinitely many, takes a line. Map it onto the one on three letters. The picture is the group as a bunch of lines, the largest cyclic subgroups, which meet only in $e$. Two elements lie on one line or satisfy nothing. The contrast is a group without elements of finite order in which $u^2=v^2$ holds with $u\ne v$. For three elements the theorem is false, as $a$, $b$ and $ab$ show. As a closing problem the reader shows that a free group is not a product of two groups that are both not trivial. That $\mathbb Z^2$ is not contained in a free group is a drill.
+
+  - id: when-two-words-conjugate
+    question: When are two words the same up to conjugation?
+    role: tangent
+    answer: >-
+      Write each word round a ring and cancel round the ring. The two words are conjugate exactly if the same ring is left, wherever one begins to read it.
+    opening: >-
+      Is $a^2b^2$ conjugate to $b^{-1}ab^2ab$? The first has four letters and the second six. And is $abab$ conjugate to $a^2b^2$? They have the same letters equally often. Look for a way to decide such questions without trying one conjugation after the other.
+    able:
+      - decide whether two words are conjugate, and find an element that conjugates one into the other
+      - list the conjugacy classes whose shortest words have a given small length
+      - count words up to rotation
+    needs:
+      free/what-word-cannot-shortened: Every word has exactly one reduced form.
+      free/which-maps-free-group-allow: The sum of the exponents of a letter is a homomorphism.
+    helps:
+      fixed-points/beads: Rings of beads, and what turning them says about prime numbers.
+    atoms: [grp.free.cyclic-reduction-properties, grp.free.conjugacy-in-free-groups]
+    shows:
+      terms: [grp.free.cyclically-reduced-word]
+      proofs: [grp.free.cyclically-reduced-word.proof-strip-matching-ends, grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator]
+      refutes: [grp.free.false-cyclically-reduced-conjugates-are-equal]
+    leaves:
+      grp.free.conjugators-between-cyclically-reduced-words: All elements that conjugate one ring into the other. The first part of the theorem, for the reader who wants it.
+      grp.free.rotations-of-a-word: Words that agree with a rotation by at least one place and fewer than all are repetitions of a shorter word. Used in the closing problem only for prime length.
+    leads:
+      negative/how-word-problem-solved-at: In larger classes of groups one can still decide by shortening whether a word is the identity.
+      loops-first/why-loops-form-group: Conjugate elements of the group of loops are loops that can be moved into each other if the beginning may move as well.
+    note: >-
+      The answer to the first question is yes, by $ab$, while conjugating by $b$ alone gives $ab^2a$, the same ring read from another place, and to the second no. The wrong turn comes in two steps. First one tests with the sums of exponents. They agree for $abab$ and $a^2b^2$. Then one strips a first and a last letter that are inverse to each other from each word, as long as there are such and compares what is left as words. This breaks for $ab$ and $ba$, where nothing can be stripped and the words differ by a turn. So one has to write the word round a ring. The proof to teach peels the conjugating element off letter by letter. The picture shows rings of beads in four colours in which no bead lies beside its inverse. Close with x.grp.letters.rings, which counts such rings. For three letters there are $28$ words and $12$ rings, and for an odd prime number $p$ of letters the count shows that $p$ divides $3^p-3$. An earlier page has the same argument with beads that may lie anywhere.
+
+  - id: when-two-free-generators-appear
+    question: How does one see that two matrices satisfy no relation?
+    role: spine
+    answer: >-
+      Watch a point. If $a^n$ throws all of a set $B$ into a set $A$ for every whole number $n\ne0$, and $b^n$ throws all of $A$ into $B$ for every $n\ne0$, and the two sets are not empty and have no common point, then no reduced word in $a$ and $b$ except the empty one is the identity. So the matrices $\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\2&1\end{pmatrix}$ generate a free group.
+    opening: >-
+      Somebody has multiplied the matrices $a=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $b=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ and their inverses, in any order and each as often as it was wanted, and shows you only the result, $\begin{pmatrix}-19&12\\-8&5\end{pmatrix}$. Can you find a word in $a$, $b$ and their inverses with this result? Could another word give it too, if a letter never stands beside its inverse?
+    able:
+      - read the word from the matrix
+      - prove that two elements satisfy no relation by finding two sets
+      - find a relation between the two matrices with $1$ in place of $2$
+    needs:
+      free/what-word-cannot-shortened: Reduced words as elements of the free group.
+      free/which-maps-free-group-allow: A choice of two elements gives a homomorphism from the free group on two letters.
+      coset-actions/pieces: A group that acts on a set.
+    atoms: [grp.free.ping-pong, grp.free.sanov-subgroup]
+    shows:
+      proofs: [grp.free.ping-pong.proof-follow-a-point-through-the-word, grp.free.sanov-subgroup.proof-two-regions-of-the-plane]
+      refutes: [grp.free.false-unipotent-pair-is-free, grp.free.false-ping-pong-checked-on-generators-only]
+    leaves:
+      grp.free.ping-pong-on-generators: A form of the theorem with a set for each letter and one for each inverse. Then single letters suffice. A margin note.
+      grp.free.free-product-contains-free-group: A free group in a product of two groups without relations between them. It belongs to that product.
+      grp.free.free-subgroup-of-so3: Two rotations of space without a relation. The proof calculates with remainders modulo $3$ and is not of the kind of this page.
+      grp.amenable.rotations: Two other rotations of space without a relation. They belong with the cutting of a ball.
+    leads:
+      amenable/how-can-ball-cut-into: Two rotations of a sphere without a relation are what cuts a ball into two balls.
+      trees/why-modular-group-free-product: With $1$ in place of $2$ the matrices generate all whole-numbered matrices of determinant $1$. What relations do they satisfy?
+      burnside/why-groups-matrices-no-counterexamples: These matrices satisfy no relation. At the other end are groups in which each element has finite order. If such a group is finitely generated and consists of matrices over a field of characteristic $0$, it is finite.
+    note: >-
+      Multiplying from the left by $a^{\pm1}$ changes the first row, and by $b^{\pm1}$ the second. This hint comes after the reader has tried. In the first column $-19$ is larger in size than $-8$. So the last step on the left was a power of $a$. Undo it and get $(-3,-8)$, then $b$ and get $(-3,-2)$, then $a$ and get $(1,-2)$, then $b^{-1}$ and get $(1,0)$. What is left is a matrix with this first column, so a power of $a$, and the second column says which. Here it is $(0,1)$, so the word was $abab^{-1}$. This is the algorithm of Euclid with even multiples. The wrong turn is that two elements which do not commute and have infinite order satisfy no relation, as is true inside a free group. With $1$ in place of $2$ it breaks, since $(ab^{-1}a)^4=e$. In the proof the inequality $|x+2ny|\ge2|n||y|-|x|>|y|$ for $|x|<|y|$ is the place where $2$ is needed, and with $1$ it fails for $n=\pm1$. Then the general theorem. First take words that begin and end with a power of $a$. Such a word throws $B$ into $A$, and there is a point in $B$, so it is not the identity. Every other word is conjugated into this form. The page also says that it is not enough to check the letters and their inverses, since all powers are needed. The picture has the plane with the two double cones $|x|>|y|$ and $|x|<|y|$, and the four steps of the opening as jumps between them. Close with x.grp.free.ping-pong.15, which describes the group by remainders modulo $4$, so that the reader can tell at a glance whether a matrix is a word in $a$ and $b$.

@@ -2,6 +2,11 @@ id: physics
 title: Mathematics of nature
 shape: 'A shore: the places where the other trees meet something that was not made by mathematicians.'
 treatises:
+  - id: ground
+    title: Measuring motion
+    about: What units, clocks and moving observers settle before a force is named.
+    inquiries:
+      - id: before-forces
   - id: motion
     title: Motion
     about: Paths that make something stationary.
@@ -146,13 +151,15 @@ treatises:
         question: What follows if light has the same speed for everyone?
         missing:
           - kind: statement
-            what: The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double
-              cover by $\mathrm{SL}_2(\mathbb{C})$
-            why: Forms, spinors and Möbius maps are held; the example that joins them is absent.
-          - kind: statement
-            what: Addition of velocities, time dilation and the reversed triangle inequality
-            why: The physical content.
+            what: The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$
+            why: The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent.
         readings:
+          - id: why-velocities-not-add
+            question: Why do velocities not add?
+            role: spine
+            atoms:
+              - geo.spacetime.lorentz
+              - geo.spacetime.velocities
           - id: what-four-vectors-circles-spinors
             question: What do four-vectors, circles and spinors share?
             role: bridge

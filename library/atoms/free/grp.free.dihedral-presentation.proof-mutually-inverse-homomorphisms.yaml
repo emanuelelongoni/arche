@@ -44,3 +44,10 @@ requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Identify each composite with the identity because it fixes the named generators.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations2/DihedralInverse.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations2.DihedralInverse.presentations_equivalent
+  scope: For every natural number n (the text has n ≥ 1) there is an isomorphism from ⟨u, v; u², v², (uv)ⁿ⟩ to ⟨r,
+    s; rⁿ, s², srsr⟩ with u ↦ s, v ↦ sr, whose inverse has r ↦ uv, s ↦ u. As in the text, von Dyck's theorem gives
+    a homomorphism each way and the two composites fix the generators. The closing remark of the text, which combines
+    this with the isomorphism to D_n, is not part of this theorem; its conclusion is in DihedralNormalForms.dihedral_presentations.

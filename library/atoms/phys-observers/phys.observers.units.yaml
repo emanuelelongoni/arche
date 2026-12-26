@@ -1,0 +1,22 @@
+id: phys.observers.units
+kind: definition
+cluster: phys-observers
+status: draft
+title: Quantities and changes of units
+gist: The number of a quantity depends on the units, and its dimension says how the number changes with them.
+body: |-
+  Let $b\ge0$ be the number of base units, such as the metre, the second and the kilogram. A *change of units* is a list $\lambda=(\lambda_1,\dots,\lambda_b)$ of positive real numbers. It replaces the $j$-th base unit by one that is $\lambda_j$ times smaller. Changes of units are multiplied entry by entry, and they form a group.
+
+  A positive quantity has the *dimension* $a=(a_1,\dots,a_b)\in\mathbb R^b$ if a change of units $\lambda$ turns its number $x>0$ into $\lambda^a x$, where
+  $$\lambda^a=\lambda_1^{a_1}\cdots\lambda_b^{a_b}.$$
+  It is a *pure number* if $a=0$. For example, with the metre and the second as base units, a length has the dimension $(1,0)$, a time $(0,1)$, a speed $(1,-1)$ and an acceleration $(1,-2)$.
+
+  Let $n$ quantities with the dimensions $a_1,\dots,a_n$ be given. A set $R$ of lists $(x_1,\dots,x_n)$ of positive numbers is a *relation independent of units* if, for every change of units $\lambda$, the list $(x_1,\dots,x_n)$ lies in $R$ exactly if $(\lambda^{a_1}x_1,\dots,\lambda^{a_n}x_n)$ does.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: A change of units moves the lists of numbers, and two changes in succession act like their product.

@@ -24,6 +24,13 @@ export function familyTitle(cluster: string): string {
   return words[0].toUpperCase() + words.slice(1);
 }
 
+/** The subject of an atom, told from its id, for a server without the library beside it. */
+export function subjectOf(id: string): { key: string; title: string } {
+  const head = id.split(".")[0];
+  const key = under[head] ?? head;
+  return names.subjects.find((s) => s.key === key) ?? { key, title: familyTitle(key) };
+}
+
 let all: Subject[] | undefined;
 /** Read when the pages are made; a server without the library beside it does not call this. */
 export function subjects(): Subject[] {

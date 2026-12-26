@@ -31,6 +31,12 @@ annotations:
   - '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
   packaging:
   - A lower bound by an invariant that moves by one at each step, matched by a construction.
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Multiplying by a transposition changes the number of cycles by exactly one. The identity has $n$ cycles,
+    so at least $n-c(\sigma)$ transpositions are needed to reach $\sigma$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle-as-transpositions
   capability: apply

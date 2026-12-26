@@ -79,9 +79,9 @@ annotations:
     [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
     [[grp.homs.correspondence]].'
   packaging:
-  - 'Strong induction on $|G|$, with $\pi$ fixed, and a case split on whether the prime of a minimal normal
-    subgroup lies in $\pi$. The only cases that need more than the induction hypothesis are 2b and 2d,
-    and they are the same situation: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group.'
+  - 'Strong induction on $|G|$, with $\pi$ fixed, and a case split on whether the prime of a minimal normal subgroup
+    lies in $\pi$. The only cases that need more than the induction hypothesis are 2b and 2d, and they are the same
+    situation: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group.'
 requires:
 - atom: grp.solvable.p-complement
   capability: apply
@@ -104,3 +104,12 @@ requires:
 - atom: grp.solvable.schur-zassenhaus-abelian-case
   capability: apply
   reason: Obtain and conjugate complements in the abelian normal Hall subgroup case.
+lean:
+  path: lean/Arche/Lessons/Solvable/HallInduction.lean
+  declaration: Arche.Lessons.Solvable.HallInduction.hall_by_schurZassenhaus
+  scope: Existence and conjugacy of Hall subgroups, for every finite solvable group and every set of primes. The
+    proof is the strong induction of the text through a minimal normal subgroup M, with its cases 1, 2a to 2d; in
+    the hard case the Hall subgroups are complements of M, and the abelian case of the Schur-Zassenhaus theorem,
+    proved in an earlier file of the library with Mathlib's transversals, supplies and conjugates them. Hall subgroups
+    are defined by the primes that divide order and index, and the order criterion is used in the form that two
+    Hall subgroups for the same primes have equal order.

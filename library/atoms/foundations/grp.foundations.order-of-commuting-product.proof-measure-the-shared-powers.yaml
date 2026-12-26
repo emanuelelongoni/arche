@@ -61,13 +61,19 @@ annotations:
     [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-divides-group-order]];
     the fact that a common multiple is a multiple of the least common multiple.'
   packaging:
-  - Direct. The technique is [[tech.compute-order-as-lcm]], in the general form in which the two cyclic
-    subgroups may overlap.
+  - Direct. The technique is [[tech.compute-order-as-lcm]], in the general form in which the two cyclic subgroups
+    may overlap.
+techniques:
+- atom: tech.separate-the-subgroup-factors
+  citation: If $(ab)^k=e$, then $a^k=b^{-k}$. The left side is a power of $a$ and the right side a power of $b$,
+    so this element lies in the intersection, whose order bounds it.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Separate commuting factor powers and turn an identity power of a shared element into identity
-    powers of both factors.
+  reason: Separate commuting factor powers and turn an identity power of a shared element into identity powers of
+    both factors.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Translate those identity powers into divisibility by each factor order.
@@ -83,3 +89,13 @@ requires:
 - atom: grp.foundations.order-divides-group-order
   capability: apply
   reason: Raise a shared power to the order of the common subgroup to get the identity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ProductsOfCommutingElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ProductsOfCommutingElements.order_by_shared_powers
+  scope: 'All four parts for two commuting elements of finite order in any group, with C the subgroup whose elements
+    are the common powers, and the identity L/c = (L/d)(d/c) and the case d = 1 from the statement. The Lean follows
+    the prose: a shared power has c-th power e, so both orders divide kc and L/c divides k; that c divides m and
+    n is taken from Mathlib''s theorem that the order of a subgroup divides the order of the group, where the prose
+    cites subgroups of cyclic groups. The numerical example in Z/12 is left out, and so are the closing remarks
+    that point to other atoms: that the converse of part 4 is false, that the order can differ from L, and the exercise
+    on the primes dividing L/|ab|.'

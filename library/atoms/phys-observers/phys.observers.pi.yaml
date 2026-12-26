@@ -1,0 +1,34 @@
+id: phys.observers.pi
+kind: statement
+cluster: phys-observers
+status: draft
+title: How many pure numbers a relation is about
+gist: A relation between n quantities that does not depend on units is a relation between n − r pure numbers, where r
+  is the rank of the dimensions.
+body: |-
+  (Buckingham's theorem) Let $n$ quantities have the dimensions $a_1,\dots,a_n\in\mathbb R^b$. Let $r$ be the dimension of the span of $a_1,\dots,a_n$. Then the space $K$ of all $c\in\mathbb R^n$ with $c_1a_1+\cdots+c_na_n=0$ has the dimension $n-r$. Choose a basis $c^1,\dots,c^{n-r}$ of $K$, and for a list $x=(x_1,\dots,x_n)$ of positive numbers put
+  $$\Pi_k(x)=x_1^{c^k_1}\cdots x_n^{c^k_n}\qquad(k=1,\dots,n-r).$$
+
+  (a) Each $\Pi_k$ is a pure number: it has the same value in all units. Two lists $x$ and $y$ become each other by a change of units if and only if $\Pi_k(x)=\Pi_k(y)$ for all $k$.
+
+  (b) For every list $(p_1,\dots,p_{n-r})$ of positive numbers there is an $x$ with $\Pi_k(x)=p_k$ for all $k$.
+
+  (c) So a relation $R$ between the $n$ quantities is independent of units if and only if there is a set $S$ of lists of $n-r$ positive numbers such that
+  $$x\in R\iff(\Pi_1(x),\dots,\Pi_{n-r}(x))\in S,$$
+  and then there is only one such $S$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.units
+  capability: apply
+  reason: The relation may not notice a change of units.
+- atom: lin.rank.row-is-column
+  capability: read
+  reason: The rank of the list of dimensions counts independent rows and independent columns alike.
+relations:
+- relation: generalises
+  target: phys.observers.one-constant
+  reason: There all dimensions of the given quantities are independent, so at most one pure number is left, and a law
+    gives it one value.

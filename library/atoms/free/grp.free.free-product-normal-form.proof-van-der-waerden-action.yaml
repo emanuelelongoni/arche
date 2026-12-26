@@ -69,18 +69,18 @@ references:
 - grp.permutations.symmetric-group
 annotations:
   uses_note:
-  - '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
-    the group axioms of each $G_i$.'
+  - '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]]; the group
+    axioms of each $G_i$.'
   packaging:
-  - 'Direct: an invariant of steps (the permutation $\sigma_w$) that can be read off a reduced sequence;
-    the step $\sigma_r([\,]) = r$ is an induction on length. The group structure is carried over from
-    a group of permutations ([[tech.act-on-normal-forms]]).'
+  - 'Direct: an invariant of steps (the permutation $\sigma_w$) that can be read off a reduced sequence; the step
+    $\sigma_r([\,]) = r$ is an induction on length. The group structure is carried over from a group of permutations
+    ([[tech.act-on-normal-forms]]).'
 relations:
 - relation: same-idea-as
   target: grp.free.reduced-words.proof-van-der-waerden-action
-  reason: Both let the pieces of a word act on the set of normal forms and recover a normal form r as
-    the image of the empty one under the permutation that r spells; here a whole factor acts at once,
-    by multiplying into the first term.
+  reason: Both let the pieces of a word act on the set of normal forms and recover a normal form r as the image
+    of the empty one under the permutation that r spells; here a whole factor acts at once, by multiplying into
+    the first term.
 proves: grp.free.free-product-reduced-sequences-form-group
 scope_review: reconciled
 requires:
@@ -93,3 +93,10 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Show the permutations represented by sequences form a subgroup of the symmetric group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeProducts1/VanDerWaerden.lean
+  declaration: Arche.Lessons.GroupProofs.FreeProducts1.VanDerWaerden.sequences_form_group_by_action
+  scope: The same statement as for the proof by the diamond lemma, for any family of groups, proved independently
+    of it. As in the text, the bijection (g, r) ↦ ⟨g; r⟩ gives an action of each factor on the reduced sequences,
+    steps do not change the permutation of a sequence, a reduced sequence is the image of the empty one under its
+    permutation, and the group structure is carried over from the subgroup of these permutations.

@@ -46,13 +46,18 @@ annotations:
   - '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.generators-of-cyclic]], [[grp.foundations.order-divides-group-order]]
     (part 3 only), [[grp.foundations.laws-of-exponents]].'
   packaging:
-  - Direct. The step that turns an inclusion between two sets into an equality by comparing their sizes
-    is [[tech.compare-sizes-to-force-equality]]; the count of generators is [[tech.count-elements-by-order]].
+  - Direct. The step that turns an inclusion between two sets into an equality by comparing their sizes is [[tech.compare-sizes-to-force-equality]];
+    the count of generators is [[tech.count-elements-by-order]].
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: The $d$ powers of $a$ all solve $x^d=e$, and there are at most $d$ solutions. So the powers of $a$ are
+    all the solutions.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
-  reason: Count the powers of an element of order d and identify all order-d elements in that subgroup
-    as its generators.
+  reason: Count the powers of an element of order d and identify all order-d elements in that subgroup as its generators.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Raise each power of the chosen element to d and obtain the identity.
@@ -65,3 +70,10 @@ requires:
 - atom: grp.foundations.order-divides-group-order
   capability: apply
   reason: Show that every element of any subgroup of size d satisfies the identity power equation.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ChainsAndFewSolutions.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ChainsAndFewSolutions.few_solutions
+  scope: All three parts for an arbitrary group, finite or infinite, with cardinalities that distinguish infinite
+    sets, so the hypothesis really bounds the number of solutions. The proof compares sizes of sets as in the prose;
+    the count phi(d) of elements of order d in a cyclic group of order d, which the prose cites, comes from Mathlib.
+    The examples and remarks after part 3 are separate atoms and are left out.

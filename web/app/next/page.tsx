@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "../../components/Mark";
 import { Next } from "../../components/study/Next";
 
@@ -11,6 +12,9 @@ export default function NextPage() {
       <main className="page page--desk">
         <h1 className="t-h1">What next?</h1>
         <Next />
+        <p className="quiet">
+          Between two readings: <Link href="/techniques/practice">look at a theorem and say what you would try</Link>.
+        </p>
       </main>
     </>
   );

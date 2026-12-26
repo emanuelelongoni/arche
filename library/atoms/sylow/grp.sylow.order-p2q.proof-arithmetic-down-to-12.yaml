@@ -41,15 +41,23 @@ requires:
   reason: The index argument covers the case p greater than q.
 - atom: grp.sylow.counting
   capability: apply
-  reason: For p less than q, any nontrivial q-count is p squared and forces q to divide p squared minus
-    one.
+  reason: For p less than q, any nontrivial q-count is p squared and forces q to divide p squared minus one.
 - atom: grp.sylow.order-12
   capability: apply
   reason: The resulting group of order twelve with four Sylow 3-subgroups is isomorphic to A_4.
 - atom: grp.zoo.a4-subgroup-lattice
   capability: apply
-  reason: The subgroup lattice exhibits the normal subgroup of order four and the four distinct subgroups
-    of order three.
+  reason: The subgroup lattice exhibits the normal subgroup of order four and the four distinct subgroups of order
+    three.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Normality of the order-four subgroup makes it the unique Sylow 2-subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPSquaredQ.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPSquaredQ.by_arithmetic
+  scope: The full statement, by the route of the prose, with the additions that n_q = p^2 for p < q happens only
+    for p = 2, q = 3 and G isomorphic to A_4, that A_4 has four Sylow 3-subgroups and one Sylow 2-subgroup, and
+    that the Sylow 2-subgroups of the dihedral group of order 20 are not normal. The cited isomorphism of a group
+    of order 12 with four Sylow 3-subgroups onto A_4 is proved here by the action on those subgroups; that the double
+    transpositions with the identity form a normal subgroup of order 4 is taken from Mathlib, and the eight elements
+    of order 3 in A_4 are counted by computation.

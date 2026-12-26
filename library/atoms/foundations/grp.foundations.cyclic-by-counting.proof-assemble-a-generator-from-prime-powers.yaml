@@ -77,9 +77,9 @@ annotations:
     (part 1), [[grp.foundations.order-of-conjugate]], [[grp.foundations.order-of-power]], [[grp.foundations.pairwise-coprime-orders-product]],
     [[grp.foundations.order-of-cyclic-group]]. It does not use the totient identity.'
   packaging:
-  - 'Direct and constructive: given one element outside $R_{n/p}(G)$ for each prime $p$, it writes down
-    a generator. The techniques are [[tech.argue-one-prime-at-a-time]] (on the order of the group, as
-    [[grp.foundations.primary-factorisation-of-element]] does on one element) and, in step 3, [[tech.squeeze-by-coprime-divisibility]].'
+  - 'Direct and constructive: given one element outside $R_{n/p}(G)$ for each prime $p$, it writes down a generator.
+    The techniques are [[tech.argue-one-prime-at-a-time]] (on the order of the group, as [[grp.foundations.primary-factorisation-of-element]]
+    does on one element) and, in step 3, [[tech.squeeze-by-coprime-divisibility]].'
 requires:
 - atom: grp.foundations.order-divides-group-order
   capability: apply
@@ -98,11 +98,19 @@ requires:
   reason: Show that conjugates of elements in that solution set remain solutions.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
-  reason: Show that a commutator lying in two distinct primary cyclic subgroups has order dividing both
-    coprime prime powers.
+  reason: Show that a commutator lying in two distinct primary cyclic subgroups has order dividing both coprime
+    prime powers.
 - atom: grp.foundations.pairwise-coprime-orders-product
   capability: apply
   reason: Multiply the orders of the pairwise commuting prime-power generators.
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Conclude that an element with order n generates the whole group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicByRootCounts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicByRootCounts.assembleGenerator
+  scope: 'A finite group in which x^(n/p) = e has at most n/p solutions and x^q = e at most q solutions, for every
+    prime p dividing n with q the full power of p in n, is cyclic. The four steps of the prose are followed: elements
+    of order q, stability of their powers under conjugation, commutation through the commutator, and the order of
+    the product by induction over the primes. Mathlib supplies the test for prime power order and the order of a
+    product of two commuting elements of coprime orders.'

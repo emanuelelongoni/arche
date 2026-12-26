@@ -23,6 +23,14 @@ source:
   original: true
 references: []
 proves: nt.computation.rsa
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: A congruence modulo $pq$ is one modulo $p$ and one modulo $q$. For each prime alone, either both sides
+    are $0$ or Fermat's theorem applies. As $p$ and $q$ are coprime, their product divides the difference.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: nt.computation.rsa
   capability: read

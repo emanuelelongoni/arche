@@ -1,0 +1,50 @@
+id: x.mod.lost.fixed-points.solution
+kind: solution
+cluster: mod-lost
+status: draft
+title: Only zero, only zero, and the squares
+gist: In both sequences of numbers only the solution 0 comes from above, and for conjugation the negative numbers
+  are not reached.
+body: |-
+  *The answer*
+
+  (a) Only $0$. (b) Only $0$, and the identity cannot be extended. (c) The negative real numbers are lost.
+
+  *The argument*
+
+  *Step 1.* In $\mathbb Z$ only $0$ solves $6x=0$. In $\mathbb Z/4$ the equation says $2x=0$, with the solutions $0$ and $2$. Only $0$ comes from $\mathbb Z$.
+
+  *Step 2.* In $\mathbb Z/2$ both elements solve $2x=0$. In $\mathbb Z/4$ the solutions are $0$ and $2$, and both go to $0$ in the quotient $\mathbb Z/2$. So $1$ is not reached. The first map sends $1$ to $2$. If $v:\mathbb Z/4\to\mathbb Z/2$ extends the identity, then $1=v(2)=2v(1)=0$, a contradiction.
+
+  *Step 3.* Let $f:A\to B$ and $g:B\to C$ be the maps. They carry fixed elements to fixed elements. The restriction of $f$ is injective. If $b\in B^\sigma$ and $g(b)=0$, then $b=f(a)$, and $f(\sigma(a))=\sigma(b)=b=f(a)$, so $\sigma(a)=a$. For conjugation the fixed elements are $\{1,-1\}$, $\mathbb R^*$ and $\mathbb R^*$. The squares of the real numbers other than $0$ are the positive ones. The number $-1$ is the square of $i$, but $i$ is not fixed. Its conjugate is $-i$, and $\frac{-i}{i}=-1$ is an element of $A$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.lost.fixed-points
+requires:
+- atom: mod.lost.solutions
+  capability: apply
+  reason: Solutions and maps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $\mathbb Z$ only $0$ solves $6x=0$.
+  title: Six times x
+- id: s2
+  output: In $\mathbb Z/2$ both elements solve $2x=0$.
+  title: Two times x
+- id: s3
+  output: Let $f:A\to B$ and $g:B\to C$ be the maps.
+  title: What conjugation fixes
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/FixedPoints.lean
+  declaration: Arche.Lessons.Next.N9Lost.FixedPoints.solution
+  scope: 'All three parts, by the steps of the prose, with exactness of the sequences used. In (c) the general claim
+    is proved for additive groups. For the conjugation the multiplicative sequence is treated directly: its exactness,
+    the fixed elements, the squares of the fixed elements, the negative real numbers as what is lost, and the computation
+    with i.'

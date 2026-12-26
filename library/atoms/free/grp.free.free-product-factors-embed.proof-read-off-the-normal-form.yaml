@@ -43,9 +43,15 @@ requires:
   reason: Use evaluation of the factor maps to define the retraction and obtain its uniqueness.
 - atom: grp.free.free-product-reduced-sequences-form-group
   capability: apply
-  reason: Identify the factors with the distinct length-one sequences and multiply the written terms in
-    order.
+  reason: Identify the factors with the distinct length-one sequences and multiply the written terms in order.
 - atom: grp.cosets.normal-closure
   capability: apply
-  reason: Move terms from the second factor to the right by conjugation so that they lie in its normal
-    closure.
+  reason: Move terms from the second factor to the right by conjugation so that they lie in its normal closure.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeProducts1/ReadOff.lean
+  declaration: Arche.Lessons.GroupProofs.FreeProducts1.ReadOff.retraction_to_one_factor
+  scope: 'For any free product of two groups: the unique retraction onto the first factor that is trivial on the
+    second, both embeddings, the trivial intersection and the kernel as normal closure of the second factor; on
+    reduced sequences the retraction is the ordered product of the terms from the first group. As in the text, everything
+    is read off in the group of reduced sequences, the kernel by moving terms to the front with an induction on
+    the length, and then carried to any free product by the isomorphism.'

@@ -1,0 +1,21 @@
+id: phys.observers.false-only-odd
+kind: refuted-claim
+cluster: phys-observers
+status: draft
+title: Are the odd numbers the only growing progression?
+gist: The test with joined intervals excludes many progressions; it is tempting to think that it leaves only one that
+  grows.
+body: Let $d_1<d_2<d_3<\cdots$ be positive numbers with $d_1=1$, let $S(n)=d_1+\cdots+d_n$, and suppose that $\frac{S(nk)}{S(k)}=\frac{S(n)}{S(1)}$
+  for all $n,k\ge1$. Then $d_n=2n-1$ for all $n$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.odd-numbers
+  capability: read
+  reason: Know the test and what it excludes.
+relations:
+- relation: contrasts-with
+  target: phys.observers.odd-numbers
+  reason: There the progression is supposed to be arithmetic.

@@ -41,15 +41,18 @@ lemma normal (A : Table) (ha : Positive A) :
   have h1 : Step A B := by
     refine ⟨1,(A 1 1)⁻¹, by positivity, Or.inl ?_⟩
     intro i j
-    fin_cases i <;> fin_cases j <;> simp [B,hs.ne',div_eq_mul_inv,mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [B,hs.ne',div_eq_mul_inv]
+    ring
   have h2 : Step B C := by
     refine ⟨0,A 1 1 / A 1 0, by positivity, Or.inr ?_⟩
     intro i j
-    fin_cases i <;> fin_cases j <;> simp [B,C,mul_comm] <;> field_simp
+    fin_cases i <;> fin_cases j <;> simp [B,C,mul_comm]
+    field_simp
   have h3 : Step C !![ratio A,1;1,1] := by
     refine ⟨0,(A 0 1)⁻¹, by positivity, Or.inl ?_⟩
     intro i j
-    fin_cases i <;> fin_cases j <;> simp [C,ratio,hq.ne'] <;> field_simp
+    fin_cases i <;> fin_cases j <;> simp [C,ratio,hq.ne']
+    field_simp
   exact ((ReflTransGen.single h1).tail h2).tail h3
 
 theorem certificate (A B : Table) (ha : Positive A) (hb : Positive B) :

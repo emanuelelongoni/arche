@@ -30,10 +30,7 @@ theorem unequalWidth :
   have ratio (x : ℝ) : gaussianPDFReal 0 4 x / gaussianPDFReal 0 1 x = exp (3*x^2/8) / 2 := by
     unfold gaussianPDFReal
     norm_num
-    have root : √(2 * π * 4) = √(2 * π) * 2 := by
-      rw [sqrt_mul (by positivity)]
-      norm_num
-    rw [root, show 3*x^2/8 = -x^2/8 - -x^2/2 by ring, exp_sub]
+    rw [show 3*x^2/8 = -x^2/8 - -x^2/2 by ring, exp_sub]
     field_simp
   have post (x : ℝ) : wider x = exp (3*x^2/8) / (exp (3*x^2/8) + 2) := by
     have positive := gaussianPDFReal_pos 0 1 x one_ne_zero
@@ -41,7 +38,6 @@ theorem unequalWidth :
     unfold wider
     rw [eq]
     field_simp
-    ring
   refine ⟨fun x => ?_, post, ?_⟩
   · rw [ratio, log_div (exp_pos _).ne' (by norm_num), log_exp]
   · norm_num [post]

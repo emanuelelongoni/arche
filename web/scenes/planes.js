@@ -242,8 +242,9 @@ export default {
       },
       home: () => {
         if (o.back) return;
+        const from = o.trail.length + (o.swing ? o.part : 0);
         if (o.swing) Object.assign(o, { trail: [...o.trail, o.swing], swing: null });
-        o.back = { yaw: o.yaw, pitch: o.pitch, t: performance.now() };
+        o.back = { from, yaw: o.yaw, pitch: o.pitch, t: performance.now() };
       },
       lampnew: () => {
         o.lit = Math.random() < 0.6 ? pressed(Math.floor(Math.random() * 2 ** 25)) : Math.floor(Math.random() * 2 ** 25);
@@ -719,13 +720,14 @@ export default {
       const u = still ? 1 : clamp((ms - this.swing.t) / 1500);
       this.gone = clamp(5 * u);
       trail = [...trail, this.swing];
-      x += clamp((u - 0.2) / 0.8);
+      this.part = clamp((u - 0.2) / 0.8);
+      x += this.part;
       if (u === 1) Object.assign(this, { trail, own: played(trail, trail.length), swing: null });
     }
     // On the way back the moves are undone one after another, the last one first. So the common point never moves.
     if (this.back) {
       const u = still ? 1 : clamp((ms - this.back.t) / Math.min(2600, 500 + 400 * x));
-      x *= 1 - u;
+      x = this.back.from * (1 - u);
       this.yaw = mix(this.back.yaw, 0.62, ease(u));
       this.pitch = mix(this.back.pitch, 0.42, ease(u));
       if (u === 1) Object.assign(this, { trail: [], own: FIRST, back: null });
@@ -746,7 +748,7 @@ export default {
       // Look along the tent, so that one sees through it.
       let [words, clear] = read(p < 1 ? 0 : len);
       if (p < 0.8 && trail.length) [words, clear] = [this.own.map((q) => says(q)), this.back || k > 0 ? 0 : this.swing ? 1 - this.gone : 1];
-      if (hinge > 0) words = [`E₁ ${t < 0 ? "−" : "+"} ${Math.abs(t).toFixed(2)} E₂ = 0`, ...words.slice(1)];
+      if (hinge > 0) words = ["E₁ + tE₂ = 0", ...words.slice(1)];
       if (tent > 0) [words, clear] = [tent < 0.5 ? words : TENT.map((q) => says(q)), clamp(4 * Math.abs(tent - 0.5) - 1)];
       // The tent is first seen from the side, and then along its lines.
       const side = this.p >= 2 && this.p < 3 ? 1 - ease(clamp((past(this, "tent") + 40) / 260)) : p < 2 ? 1 : 0;

@@ -16,15 +16,15 @@ body: |-
 
   *Step 1.* The set $D$ of all $e$ for which $T$ proves $\rho(e)$ is decidable. List the theorems of $T$ and wait until $\rho(e)$ or $\neg\rho(e)$ comes. One of them comes, and not both, because $T$ is free of contradiction.
 
-  *Step 2.* If $\varphi_e(e)=0$, then $e\in D$. There is $n$ with $C(e,e,n)=1$, and $C(e,e,s)$ is never $2$. $\mathrm{PA}$ proves $C(\overline e,\overline e,\overline n)=\overline1$ and $C(\overline e,\overline e,\overline s)\ne\overline2$ for each of the finitely many $s<n$. It also proves that a number smaller than $\overline n$ is one of $\overline0,\ldots,\overline{n-1}$. So it proves $\rho(e)$.
+  *Step 2.* If $\varphi_e(e)=0$, then $e\in D$. There is $n$ with $C(e,e,n)=1$, and $C(e,e,s)$ is never $2$. $\mathrm{PA}$ proves $C(\overline e,\overline e,\overline n)=\overline1$ and $C(\overline e,\overline e,\overline s)\ne\overline2$ for each of the finitely many $s<n$. By [[logic.self.small-numbers]] (a) it also proves that a number smaller than $\overline n$ is one of $\overline0,\ldots,\overline{n-1}$. So it proves $\rho(e)$.
 
-  *Step 3.* If $\varphi_e(e)=1$, then $e\notin D$. There is $n$ with $C(e,e,n)=2$, and $C(e,e,t)$ is never $1$. $\mathrm{PA}$ proves $C(\overline e,\overline e,\overline n)=\overline2$ and $C(\overline e,\overline e,\overline t)\ne\overline1$ for each $t\le n$. So it proves that a $t$ as in $\rho(e)$ is not one of $\overline0,\ldots,\overline n$. But a larger $t$ is excluded by $s=\overline n$. So $\mathrm{PA}$ proves $\neg\rho(e)$, and $T$ does not prove $\rho(e)$.
+  *Step 3.* If $\varphi_e(e)=1$, then $e\notin D$. There is $n$ with $C(e,e,n)=2$, and $C(e,e,t)$ is never $1$. $\mathrm{PA}$ proves $C(\overline e,\overline e,\overline n)=\overline2$ and $C(\overline e,\overline e,\overline t)\ne\overline1$ for each $t\le n$. So it proves that a $t$ as in $\rho(e)$ is not one of $\overline0,\ldots,\overline n$. By [[logic.self.small-numbers]] it proves that every other $t$ satisfies $\overline n<t$. Such a $t$ is excluded by $s=\overline n$. So $\mathrm{PA}$ proves $\neg\rho(e)$, and $T$ does not prove $\rho(e)$.
 
   *Step 4.* The decidable set $D$ contains all $e$ with $\varphi_e(e)=0$ and no $e$ with $\varphi_e(e)=1$. By [[logic.diagonal.inseparable]] there is no such set. $\blacksquare$
 
   *Remarks*
 
-  The proof does not name the sentence that is left open. For the sentences $\nu(e)$ of [[logic.self.case-by-case]] the second step would fail: a theory without contradiction can prove the false sentence that a program stops.
+  The proof does not name the sentence that is left open. The sentences $\nu(e)$ of [[logic.self.case-by-case]] do not serve here. If the program $e$ never stops, a theory without contradiction can still prove the false sentence $\neg\nu(e)$. About $\rho(e)$ one asks only if the program answers $0$ or $1$, and there such a theory cannot be wrong.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -37,6 +37,9 @@ requires:
 - atom: logic.diagonal.fixed-point
   capability: apply
   reason: True equations between terms without variables can be proved.
+- atom: logic.self.small-numbers
+  capability: apply
+  reason: What arithmetic proves about the numbers below and above a given one.
 parts:
 - id: idea
   title: The idea

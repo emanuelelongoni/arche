@@ -16,6 +16,8 @@ body: |-
 
   (b) $T$ does not prove $\nu(v)$.
 
+  (c) If all sentences that $T$ proves are true, then $T$ does not prove $\neg\nu(v)$ either.
+
   *More axioms do not help.* If all axioms of $T$ are true and a program can recognise them, one can add $\nu(v)$. The new theory has the same properties, and so it has a $v'$ of its own.
 source:
   path: docs/commissions/next-designs/README.md
@@ -30,8 +32,9 @@ requires:
   reason: The clock of a program.
 - atom: logic.diagonal.incompleteness
   capability: compare
-  reason: The same without a particular language.
+  reason: A form without a particular language, for theories that prove only true sentences.
 relations:
-- relation: specialises
+- relation: same-idea-as
   target: logic.diagonal.incompleteness
-  reason: Here the sentences are written down, and truth of the theorems is not assumed.
+  reason: There all theorems are assumed to be true. Here the sentences are written down, and it is enough that
+    the theory is free of contradiction.

@@ -1,0 +1,42 @@
+id: logic.self.small-numbers.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: Take one away on both sides
+gist: Three rules for the order are proved by induction inside arithmetic, and then one goes from n to n+1 outside.
+body: |-
+  *The argument*
+
+  *Step 1.* $\mathrm{PA}$ proves $\neg\,x<0$, and $0<Sy$, and $Sx<Sy\leftrightarrow x<y$. It proves $Sx\mathbin{\dot-}Sy=x\mathbin{\dot-}y$ by induction on $y$. For $y=0$ the left side is $p(Sx)=x$. If it holds for $y$, then $Sx\mathbin{\dot-}SSy=p(Sx\mathbin{\dot-}Sy)=p(x\mathbin{\dot-}y)=x\mathbin{\dot-}Sy$. It proves $0\mathbin{\dot-}y=0$ by induction on $y$, since $p(0)=0$. Now $x<0$ is $Sx=0$, which is false. $0<Sy$ is $S0\mathbin{\dot-}Sy=0$, and the left side is $0\mathbin{\dot-}y$. And $Sx<Sy$ is $SSx\mathbin{\dot-}Sy=0$, where the left side is $Sx\mathbin{\dot-}y$.
+
+  *Step 2.* Part (a) holds, by induction on $n$. For $n=0$ it is the first rule. Let it hold for $n$, and argue in $\mathrm{PA}$. Let $x<S\overline n$. By induction every number is $0$ or a successor. If $x=0$, we are done. If $x=Sy$, then $y<\overline n$ by the third rule. So $y$ is one of $\overline0,\ldots,\overline{n-1}$, and $x$ is one of $\overline1,\ldots,\overline n$.
+
+  *Step 3.* Part (b) holds, by induction on $n$. For $n=0$ every $x$ is $0$ or a successor, and then $0<x$ by the second rule. Let it hold for $n$. If $x=0$, then $x<S\overline n$ by the second rule. If $x=Sy$, then $y<\overline n$ or $y=\overline n$ or $\overline n<y$, and the third rule gives the claim for $x$ and $S\overline n$. $\blacksquare$
+
+  *Remarks*
+
+  The induction on $n$ takes place outside of $\mathrm{PA}$. For each $n$ one gets another proof. The atoms that use these facts read $<$ in the same way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.small-numbers
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: apply
+  reason: The axioms, with induction.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\mathrm{PA}$ proves $\neg\,x<0$, and $0<Sy$, and $Sx<Sy\leftrightarrow x<y$.
+  title: Three rules
+- id: s2
+  output: Part (a) holds, by induction on $n$.
+  title: Below n
+- id: s3
+  output: Part (b) holds, by induction on $n$.
+  title: Below, equal or above

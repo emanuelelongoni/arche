@@ -9,7 +9,7 @@ body: |-
 
   *Step 1.* Take the sentence $\nu(v)$ of [[logic.self.case-by-case]] for $T=\mathrm{PA}$. It is true in $\mathbb N$, and $\mathrm{PA}$ does not prove it. So no contradiction follows from $\mathrm{PA}$ together with $\neg\nu(v)$. By [[logic.truth.model-existence]] there is a structure $M$ in which all axioms of $\mathrm{PA}$ and $\neg\nu(v)$ are true.
 
-  *Step 2.* In $M$ there is an element $t$ with $C(\overline v,\overline v,t)\ne0$. For each $n\in\mathbb N$ $\mathrm{PA}$ proves $C(\overline v,\overline v,\overline n)=0$, so $t$ is not the value of a numeral in $M$. In this world the program $v$ stops, but at a time after all our times.
+  *Step 2.* In $M$ there is an element $t$ with $C(\overline v,\overline v,t)\ne0$. For each $n\in\mathbb N$ $\mathrm{PA}$ proves $C(\overline v,\overline v,\overline n)=0$, so $t$ is not the value of a numeral in $M$. By [[logic.self.small-numbers]] $\overline n<t$ is true in $M$ for each $n\in\mathbb N$. In this world the program $v$ stops, but at a time after all our times.
 
   *What is true*
 
@@ -26,6 +26,9 @@ requires:
 - atom: logic.truth.model-existence
   capability: apply
   reason: A set of sentences without a contradiction has a model.
+- atom: logic.self.small-numbers
+  capability: apply
+  reason: A number is below a given numeral, equal to it or above it.
 parts:
 - id: the-example
   title: The example

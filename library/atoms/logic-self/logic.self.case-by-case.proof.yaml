@@ -11,11 +11,13 @@ body: |-
 
   *Step 2.* Part (b) holds. Suppose that $T$ proves $\nu(v)$. Then $\varphi_v(v)=0$. So there is $n$ with $C(v,v,n)=1$, and by [[logic.diagonal.fixed-point]] (a) $\mathrm{PA}$ proves $C(\overline v,\overline v,\overline n)=S0$. From $\nu(v)$ follows $C(\overline v,\overline v,\overline n)=0$. So $T$ proves $0=S0$, which was excluded.
 
-  *Step 3.* Part (a) holds. By (b) $\varphi_v(v)$ is not defined. So $C(v,v,n)=0$ for all $n$, and $\nu(v)$ is true. Each of these equations is a true equation between terms without variables, and by [[logic.diagonal.fixed-point]] (a) $\mathrm{PA}$ proves it. $\blacksquare$
+  *Step 3.* Part (a) holds. By (b) $\varphi_v(v)$ is not defined. So $C(v,v,n)=0$ for all $n$, and $\nu(v)$ is true. Each of these equations is a true equation between terms without variables, and by [[logic.diagonal.fixed-point]] (a) $\mathrm{PA}$ proves it.
+
+  *Step 4.* Part (c) holds. By (a) the sentence $\neg\nu(v)$ is false. $\blacksquare$
 
   *Remarks*
 
-  That $T$ proves only true sentences is not used. It is enough that $T$ is free of contradiction. This does not exclude that $T$ proves the false sentence $\neg\nu(v)$. So the proof does not show that $T$ leaves the question open. For this one needs another sentence, see [[logic.self.undecided]].
+  That $T$ proves only true sentences is not used. It is enough that $T$ is free of contradiction. For (a) and (b) this suffices, but it does not exclude that $T$ proves the false sentence $\neg\nu(v)$. Without the assumption in (c) one needs another sentence, see [[logic.self.undecided]].
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -47,3 +49,6 @@ steps:
 - id: s3
   output: Part (a) holds.
   title: Every case
+- id: s4
+  output: Part (c) holds.
+  title: True theorems

@@ -1,0 +1,213 @@
+title: The mirror image
+question: What is seen when all arrows are turned round?
+answer: >-
+  Every theorem about all categories a second time, for nothing. The mirror image of a fact about one category may be false there, unless the category is like
+  its own mirror image, as finite abelian groups are and all abelian groups together are not. The mirror image itself is a real thing. Sets turned round are the
+  algebras of all questions that can be put to a set, and finite orders turned round are lattices of lower sets.
+belongs: >-
+  A reading belongs if it turns arrows round and asks what is proved by this, or what the turned arrows are. Pairs of functors that answer each other belong to
+  adjoint functors, and the characters of a group and the dual of a vector space have their own inquiries.
+readings:
+  - id: what-turning-all-arrows-round
+    question: What does turning all the arrows round prove?
+    role: spine
+    answer: >-
+      If a sentence about objects and arrows is true in every category, so is its mirror image. The opposite of a category is a category, and the sentence is
+      true there. If the sentence is only known in one category, its mirror image may be false in that category.
+    opening: >-
+      $2\cdot(3+4)=2\cdot3+2\cdot4$. Exchange plus and times: $2+3\cdot4=14$, but $(2+3)\cdot(2+4)=30$. Nobody is surprised. But for sets the sum $A+B$, both
+      put side by side, and the product are mirror images of each other, arrow for arrow. The law $A\times(B+C)\cong(A\times B)+(A\times C)$ is true. So why is
+      its mirror image $A+(B\times C)\cong(A+B)\times(A+C)$ false, when that of $A\times B\cong B\times A$ is true?
+    able:
+      - write the mirror image of a statement about arrows, and leave "for all", "there is" and "if" in their places
+      - get the rules for epic arrows from those for monic ones without a new proof
+      - say for a given fact whether its mirror image is free, or must be proved or refuted
+    needs:
+      through-maps/what-can-cancelled: Opposite categories, and monic and epic as mirror images.
+      uniqueness/product-by-its-arrows: Products, whose mirror images are sums.
+    helps:
+      same-everywhere/when-categories-same: Sets are not equivalent to their mirror image, by another sentence.
+    atoms: [cat.duality.principle, cat.duality.notions, cat.square.opposite-laws, cat.duality.opposite-reading]
+    shows:
+      terms: [cat.square.opposite, cat.duality.co-notions]
+      proofs: [cat.duality.principle.proof-read-in-the-opposite]
+      examples: [cat.mirror.false-one-category.witness]
+      refutes: [cat.mirror.false-one-category]
+    leaves:
+      cat.square.twice: Turning round twice changes nothing, a line in the text.
+      cat.duality.axioms: Shown in the reading on smaller subjects.
+      cat.duality.derivations: Shown in the reading on smaller subjects.
+    leads:
+      forgetting/which-subjects-have-a-mirror: All categories, or nothing? There is something between.
+      gluing-cats/what-cost-force-agreement: What is proved about limits in all categories is free for gluing. What gluing gives for groups or for spaces is not.
+    note: >-
+      Say at the start what *mirror image* means here: the sentence with all arrows turned round, true or false. Later it is also used for a category turned
+      round. The wrong turn is the opening: "sum and product are mirror images, so each law for sets has a mirror law". It breaks at one word. The principle
+      uses the sentence in the opposite category, and we knew it in the category of sets only. The law $A\times B\cong B\times A$, and likewise $(A\times
+      B)\times C\cong A\times(B\times C)$, hold in every category that has the products. The care of the proof is all in "every". The formal language of
+      [[cat.duality.language]] is linked and not taught. A sentence speaks about objects, arrows, sources, targets, identities and composites, and nothing else.
+      In Yoneda's lemma only the category is turned round, and the sets of arrows remain sets. The picture: a diagram on a sheet of glass, seen from the front
+      and from behind. A second sheet carries the word "sets", and from behind it is no longer the category of sets. Problem: x.cat.duality.epic-rules, posed in
+      words: write both facts with "for all", "if" and arrows, turn them round, and say which arrow is epic. So do not show that proof on the page.
+
+  - id: what-mirror-of-sets
+    question: What is an arrow in the mirror image of sets?
+    role: spine
+    answer: >-
+      A function from $X$ to $Y$ turns every question about $Y$ into a question about $X$ and respects "and", "or" and "not", for any number of questions at
+      once. Every translation of this kind comes from exactly one function. So sets turned round are the algebras of all questions about a set, up to
+      isomorphism.
+    opening: >-
+      $X$ is two people and $Y$ is three towns. Somebody translates each yes-or-no question about towns into one about people, eight questions into four, and
+      promises only that "and" goes to "and", "or" to "or" and "not" to "not". There are $4^8=65536$ ways to send eight questions to four. How many keep the
+      promise? Guess before you read on. Nine.
+    able:
+      - find the function behind a translation of questions
+      - say why inverse images respect intersections and complements and images need not
+      - translate a fact about functions into one about complete atomic Boolean algebras
+      - explain what goes wrong if the promise is kept only for finitely many questions at a time
+    needs:
+      forgetting/what-turning-all-arrows-round: The opposite category of sets.
+      same-everywhere/when-categories-same: Equivalences of categories, for the last statement.
+    helps:
+      convergence/what-if-a-filter-decides-everything: Ultrafilters, for the claim that the promise for two questions at a time is enough.
+      arrows-first/how-many-places-for-spaces: The maps into two spaces with two points recognised every homeomorphism.
+    atoms: [cat.examples.rings-and-boolean-algebras, cat.examples.preimages, cat.examples.atoms, cat.examples.opposite-of-sets]
+    shows:
+      proofs: [cat.examples.preimages.proof]
+      examples: [cat.mirror.false-finite-promise.witness]
+      refutes: [cat.mirror.false-finite-promise]
+    leads:
+      forgetting/points-and-cuts: The same with an order on the points.
+      ideal-points/when-are-ideals-points: A maximal ideal in the ring of all functions from a set to a field is again a consistent way to answer questions, and for a finite set it comes from a point. In general there are more.
+    note: >-
+      The algebras need a word that is new: a Boolean algebra is explained by the subsets of a set with "and", "or" and "not". The nine are the ways to give
+      each of the two people one town. The translator has a town for each person in mind, whether this is said or not. The proof that teaches most: the
+      questions "is it this town?" cut the set of people into pieces, and a cutting into pieces with names is a function. The wrong turn: keep the promise only
+      for two questions at a time. It breaks where $Y$ is put together from its points. All the questions "is it $n$?" may be answered by no, although "is it a
+      number?" is answered by yes. Existence of the ultrafilter uses a form of the axiom of choice, and the page says so. The other two statements are quoted
+      with their ideas: an element is the join of the atoms below it. The picture: a table with the people as rows, the subsets of towns as columns and a mark
+      where the town of the person is in the subset. Read by columns it is the translation, and read by rows it says of each person which questions get the
+      answer yes.
+
+  - id: which-subjects-have-a-mirror
+    question: May one turn proofs round inside a smaller subject?
+    role: spine
+    answer: >-
+      Yes, if the subject contains with each of its categories the opposite one. It is enough to prove the mirror images of the axioms, once. After that a proof
+      is turned round line by line, and only a line that quotes an axiom needs care.
+    opening: >-
+      Recall $14$ and $30$: the mirror image of the distributive law failed. Now put the greatest common divisor for times and the least common multiple for
+      plus. Then $\gcd(a,\operatorname{lcm}(b,c))=\operatorname{lcm}(\gcd(a,b),\gcd(a,c))$ is true, and now its mirror image is true as well, for all numbers.
+      For $2$, $3$, $4$ both sides of the mirror law are $2$. So here the law and its mirror image are both true. What do divisors have that sets lack?
+    able:
+      - decide for a short list of axioms whether duality may be used
+      - prove the mirror image of an axiom by hand, for the distributive law
+      - find in a proof the line that cannot be turned round
+    needs:
+      forgetting/what-turning-all-arrows-round: The principle for all categories.
+      two-orders/best-bounds: Greatest lower and least upper bounds, and lattices.
+    atoms: [cat.mirror.closed-classes, cat.duality.axioms, cat.duality.derivations, grp.order.distributive-lattice]
+    shows:
+      proofs: [cat.mirror.closed-classes.proof, cat.duality.derivations.proof-dualise-every-line, grp.order.distributive-lattice.proof-expand-and-absorb]
+    leads:
+      factorise/what-needed-linear-algebra-without: The axioms of an abelian category are their own mirror images. So half of the diagram lemmas are free. Modules over one ring are not enough for this argument.
+      quotient-group/blocks-that-multiply: The opposite of a group is a group, so a theorem on left cosets in all groups holds for right cosets. Inside one group the map $g\mapsto g^{-1}$ does more, since it matches $gH$ with $Hg^{-1}$. Both are theorems, the second in [[grp.cosets.left-right-bijection]].
+      adjoint-order/what-any-relation-between-two: In an ordered set upper and lower bounds are mirror images. This is the principle for orders, since an order upside down is an order.
+    note: >-
+      Say first how arrows come in: an order is a category, with one arrow from $a$ to $b$ if $a$ divides $b$, and there the greatest common divisor is the
+      product and the least common multiple the sum. Of the statement on distributive lattices show part 1 with its proof. It is a calculation in a few lines,
+      and it is the whole price for duality in this subject. Of the axioms of a category say that associativity read backwards is associativity and that the two
+      laws for identities change places. The wrong turn is to add an axiom and go on turning. Take "every arrow into an initial object is an isomorphism", true
+      for sets. It follows that whatever has an arrow to an initial object is initial. The mirror image is false for sets. The turned proof breaks at the line
+      that quotes the axiom. The picture: a proof as a column of lines on glass, all of them legible from behind except one, in red. Problems:
+      x.cat.mirror.closed-or-not and x.cat.mirror.broken-line.
+
+  - id: points-and-cuts
+    question: What is an arrow in the mirror image of finite orders?
+    role: spine
+    answer: >-
+      It is a map between lattices of lower sets. A monotone map between finite partially ordered sets is the same as a map backwards between lower sets that
+      keeps unions, intersections, nothing and everything. For points in a row the lower sets are the cuts, and there is one more cut than there are points.
+    opening: >-
+      Walk to a point two steps to the right and three steps up, on squared paper. Write down the height of each step to the right: two numbers from $0$ to $3$
+      that do not fall. Or write down the position of each step up: three numbers from $0$ to $2$ that do not fall. There are ten walks, so ten lists of either
+      kind. The first list is a monotone map from two points to four, the second one from three points to three. How does a map from two points to four become a
+      map that starts among the four?
+    able:
+      - read a monotone map backwards, as a map of cuts or of lower sets
+      - find the point that a map of lower sets assigns to a given point
+      - say which maps of lower sets belong to surjective maps, and which to an order inside another
+      - find a finite partially ordered set again from its lattice of lower sets
+    needs:
+      forgetting/what-mirror-of-sets: The same theorem without an order, for finite sets.
+      through-maps/what-maps-must-do: Orders and monotone maps as a category.
+      forgetting/which-subjects-have-a-mirror: Lattices, with greatest common divisors and least common multiples.
+    atoms: [cat.mirror.finite-orders, comb.order.birkhoff]
+    shows:
+      terms: [cat.examples.monotone-maps]
+      proofs: [cat.mirror.finite-orders.proof]
+    leads:
+      lattices/which-pictures-forbidden: Every nonempty finite distributive lattice is the lattice of lower sets of its irreducible elements. So these lattices, with the maps that also keep the least and the greatest element, are the finite orders turned round.
+      partitions/what-diagram-show: A partition has a diagram, and reflecting it in the diagonal gives another. For diagrams inside a rectangle this is the correspondence of the opening, if one writes for each step up how many steps to the right are still to come, instead of how many are done.
+      adjoint-order/what-any-relation-between-two: Which is the last point $p$ with $u(p)\le q$? For points in a row the map backwards sends the cut up to $q$ to the cut of all $p$ with $u(p)\le q$. If this is not empty, its last point is the answer. Between the cuts there is always such a pair of maps that answer each other.
+    note: >-
+      One order, read as a category, is turned upside down. Here the category of all finite orders is turned round, and the wrong turn is to confuse the two:
+      "to turn orders round, turn each upside down". It breaks at the first map. A monotone map from $P$ to $Q$ is also monotone from $P$ upside down to $Q$
+      upside down, in the same direction. Turning the objects is not turning the arrows. The proof that teaches most is the second step: the smallest lower set
+      that $p$ accepts is everything below one point. Without any comparisons the theorem is the one for finite sets, but the proof is another one: single
+      points are not lower sets, and the sets below two points may overlap. Say also that "not" is gone, since the complement of a lower set need not be a lower
+      set. Do the ten walks before the general count: the heights $1,3$ give for the five lower sets the numbers $0,0,1,1,2$, and the three in the middle are
+      the positions of the steps up. Finiteness is used for the intersection of all accepted sets and for the union of the sets below points. Antisymmetry is
+      needed for uniqueness. Birkhoff's theorem is quoted. The divisors of $12$ are an example, with the irreducible elements $2$, $3$ and $4$. The picture: the
+      walk as a staircase, and the table of "$u(p)\in U$" for the same map, in which the staircase is the border of the marked part. Problem:
+      x.cat.mirror.embeddings.
+
+  - id: own-mirror-image
+    question: What is its own mirror image?
+    role: spine
+    answer: >-
+      Relations are, because a relation can be read from either end. Finite abelian groups are, by their characters. In such a category every fact that can be
+      said with arrows, without asking whether two objects are equal, has a true mirror image, and not only every general theorem. All abelian groups together
+      are not, since an infinite sum of nonzero groups does not fill the product.
+    opening: >-
+      The group $C_4\times C_2$ has eight elements. It has three subgroups with two elements, and three with four. The quaternion group also has eight elements,
+      but one subgroup with two and three with four. For every finite abelian group the number of subgroups with $d$ elements is the number of subgroups of
+      index $d$. What do small subgroups know of large ones?
+    able:
+      - use the equivalence for finite abelian groups to turn a statement about quotients into one about subgroups
+      - show that a category is not equivalent to its opposite, by one sentence about arrows
+      - explain why no cleverer dual can work for all abelian groups at once
+      - give a monoid that differs from its mirror image, and say why a group cannot
+    needs:
+      forgetting/what-turning-all-arrows-round: What duality proves for all categories, and what it leaves open for one.
+      same-everywhere/when-categories-same: Equivalences, and what they keep.
+      duality-ab/why-double-dual-give-group: A finite abelian group is naturally its own double dual.
+      duality-ab/how-many-characters-has-finite: A finite abelian group is isomorphic to its group of characters, though not naturally.
+      uniqueness/product-by-its-arrows: Products and sums, here also of infinitely many groups.
+    helps:
+      dual/why-only-second-dual-come: The same for vector spaces of finite dimension.
+      arrows-first/how-many-places-for-spaces: Two test spaces, for a second proof that spaces are not their own mirror image.
+    atoms: [cat.mirror.own, grp.abelian.subgroups-and-quotients-match, cat.mirror.spaces]
+    shows:
+      terms: [cat.bidual.equivalence]
+      proofs: [cat.mirror.own.proof]
+      examples: [cat.mirror.false-all-abelian.witness]
+      refutes: [cat.mirror.false-all-abelian]
+    leads:
+      dual/which-basis-measures-basis: Vector spaces of finite dimension are equivalent to their mirror image by the dual, and a matrix becomes its transpose. This follows from [[cat.bidual.variance]] and [[cat.bidual.natural]]. That row rank equals column rank is a theorem, [[lin.rank.row-is-column]], and one of its proofs uses the dual.
+    note: >-
+      Begin with what the reader has: tables are like their mirror image, by exchanging rows and columns. Relations get one paragraph: the empty set is initial
+      and terminal there. For finite abelian groups say that monic means injective and epic means surjective, and leave the proof to the problem. The count of
+      subgroups answers the opening. It follows in one line from the matching of each subgroup with the characters that are trivial on it, known from the double
+      dual, and from the isomorphism of a group with its characters. The equivalence says more: it turns homomorphisms round, not only groups. The problem on
+      two generators practises this. Its results also follow from the theorem on subgroups and quotients, and the page says so. The wrong turn: "then all
+      abelian groups are their own mirror image, and one only has to find a better dual". It breaks at infinite families. The arrow from the sum to the product
+      is always injective, so in the mirror image it would always be surjective, and the sequence $1,1,1,\dots$ is not reached. The sentence that worked for
+      sets, on arrows to an initial object, says nothing here, since the trivial group is initial and terminal. Say what an infinite sum and an infinite product
+      are, by their arrows. That an equivalence keeps them is new here and takes three lines: a full and faithful functor that reaches every object up to
+      isomorphism carries the test over and back. The point of this proof is that it excludes every equivalence at once. Spaces are a pause: the old sentence
+      settles them in two lines. Of the theorem on subgroups and quotients quote only the count. That each character of a subgroup extends to the group is the
+      mirror image of "an inclusion is injective". This is a new proof only if the double dual was treated through cyclic factors, since the other proof of it
+      uses the extension. The picture: the subgroups of $C_4\times C_2$ in four rows of $1,3,3,1$ on glass, turned upside down onto themselves, and beside them
+      those of the quaternion group, $1,1,3,1$, which do not fit. Problems: x.cat.mirror.two-generators to close, and x.cat.mirror.monoid.

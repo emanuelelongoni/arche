@@ -42,9 +42,16 @@ annotations:
 requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: Rotation by a cyclic group of order p makes the number of fixed tuples congruent to the total
-    tuple count.
+  reason: Rotation by a cyclic group of order p makes the number of fixed tuples congruent to the total tuple count.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Each order-p subgroup contributes p minus one nonidentity elements, and two distinct such subgroups
-    have trivial intersection.
+  reason: Each order-p subgroup contributes p minus one nonidentity elements, and two distinct such subgroups have
+    trivial intersection.
+lean:
+  path: lean/Arche/Lessons/PGroups/ElementsOfOrderP.lean
+  declaration: Arche.Lessons.PGroups.ElementsOfOrderP.cyclic_shift
+  scope: 'All three congruences for every finite group and every prime p dividing its order, and the remark that
+    1 is the only solution when p does not divide the order. The proof follows the prose: the rotation of the p-tuples
+    with product 1, whose number is the (p-1)-th power of the group order, has the constant tuples as fixed points;
+    then the (p-1)t elements of order p are sorted by the subgroup they generate. The fixed-point congruence is
+    used in Mathlib''s form for a map whose p-th iterate is the identity.'

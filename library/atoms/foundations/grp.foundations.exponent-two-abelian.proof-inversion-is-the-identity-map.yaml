@@ -29,6 +29,12 @@ annotations:
   - '[[grp.foundations.inverse-of-product]].'
   packaging:
   - A chain of equalities.
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The inverse of $ab$ is $ab$ itself, since every element is its own inverse. By the rule for products
+    it is also $b^{-1}a^{-1}=ba$. So $ab=ba$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.involution
   capability: apply
@@ -36,3 +42,9 @@ requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Reverse the two factors when inverting their product.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PowersDivisionSquares.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PowersDivisionSquares.exponent_two_by_inversion
+  scope: 'For any group, finite or infinite: the two forms of the hypothesis are equivalent, and either makes the
+    group commutative. As in the prose, every element is its own inverse, and the rule for the inverse of a product
+    gives the chain of equalities from ab to ba.'

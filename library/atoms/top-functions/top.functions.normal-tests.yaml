@@ -1,0 +1,34 @@
+id: top.functions.normal-tests
+kind: statement
+cluster: top-functions
+status: draft
+title: Four ways to say that there is room between closed sets
+gist: Disjoint closed sets have disjoint open neighbourhoods exactly if continuous functions tell them apart, and
+  exactly if functions extend from closed subsets.
+body: |-
+  For a topological space $X$ the following are equivalent. A space with these properties is called *normal*.
+
+  (a) Any two disjoint closed sets $A$ and $B$ have disjoint open neighbourhoods: there are disjoint open sets $U\supseteq A$ and $V\supseteq B$.
+
+  (b) If $A$ is closed, $U$ is open and $A\subseteq U$, then there is an open set $V$ with $A\subseteq V$ and $\overline V\subseteq U$.
+
+  (c) For any two disjoint closed sets $A$ and $B$ there is a continuous function $f:X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$.
+
+  (d) Every continuous function $A\to\mathbb R$ on a closed subset $A$ of $X$ is the restriction of a continuous function $X\to\mathbb R$.
+
+  The sets $A$ and $B$ may be empty. In (c) nothing is said about the points outside $A\cup B$. The function may be $0$ or $1$ there too.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: All four conditions speak about closed sets.
+relations:
+- relation: illuminates
+  target: top.dyadic.separator
+  reason: The step from (b) to (c) is this statement. Here it stands among its equivalents.
+- relation: illuminates
+  target: top.compact.tietze
+  reason: 'The converse is added: only normal spaces have the property.'

@@ -39,15 +39,22 @@ annotations:
   uses_note:
   - '[[grp.free.reduction-order]], [[grp.free.elementary-reduction]].'
   packaging:
-  - 'Strong induction on the length of $w$, with three cases for the relative position of the first two
-    deletions. It is the confluence lemma ([[grp.free.confluence-lemma]]) for the removal system, with
-    the general argument specialised: the length plays the part of termination, and the three cases are
-    the local confluence.'
+  - 'Strong induction on the length of $w$, with three cases for the relative position of the first two deletions.
+    It is the confluence lemma ([[grp.free.confluence-lemma]]) for the removal system, with the general argument
+    specialised: the length plays the part of termination, and the three cases are the local confluence.'
 requires:
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Compare the two initial inverse pairs, separating disjoint pairs from overlapping ones.
 - atom: grp.free.reduction-order
   capability: apply
-  reason: Use existence of a common reduced descendant after the first steps join and the strict drop
-    of length for induction.
+  reason: Use existence of a common reduced descendant after the first steps join and the strict drop of length
+    for induction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/Diamond.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.Diamond.unique_by_diamond
+  scope: 'The full theorem for words over any set: exactly one reduced word lies below each word, any two removal
+    sequences to reduced words end at the same word, and the reduced form of w is w iff w is reduced. The proof
+    is that of the text: strong induction on the length, with the two first deletions either giving the same word
+    or being rejoined by one further deletion each. The case analysis on the places of the two pairs is proved here
+    and not taken from Mathlib.'

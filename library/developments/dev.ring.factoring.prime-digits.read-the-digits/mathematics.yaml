@@ -1,0 +1,103 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The digits of a prime number"
+  claim: If r is a prime number with at least two digits a_n, ..., a_0 in base 10, then a_n X^n + ... + a_0 is irreducible in Z[X]. In particular 2X^3 +
+    2X + 7 is irreducible, since 2027 is prime.
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim1.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim1.certificate
+    scope: 'Proved as claimed, for any digits a_i, and also for the list of decimal digits of any prime number r of at least 10. Also proved: 2027 is prime
+      and has these digits, and irreducible has the meaning that the reading gives.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"More than 2n prime values"'
+  claim: If f has integer coefficients and degree n at least 1 and |f(m)| is prime for more than 2n integers m, then f is irreducible in Z[X]. (X-1)(X-5)
+    has the values 5, -3, -3, 5 at 0, 2, 4, 6.
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim2.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim2.certificate
+    scope: 'Proved as claimed. Also proved: (X - 1)(X - 5) has degree 2 and is not irreducible, and infinitely many prime values are enough too.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Many prime values", the example'
+  claim: X^2 + X + 17 has the prime values 17, 19, 23, 29, 37 at 0, 1, 2, 3, 4 and is irreducible in Z[X].
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim3.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim3.certificate
+    scope: Proved as claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Why the digits of a prime are enough"'
+  claim: Let f = a_n X^n + ... + a_0 with whole a_i from 0 to 9, a_n not 0 and n at least 1. Every complex zero of f with positive real part has absolute
+    value less than 4, and every complex zero has a distance greater than 1 from 10.
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim4.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim4.certificate
+    scope: 'Proved as claimed. Also proved: every complex zero has even a distance greater than 6 from 10, and r(r - 1) < 9 for the absolute value r of
+      a zero with positive real part and r > 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Few values, finitely many candidates"'
+  claim: If g divides f in Z[X] and g has degree at most d, then g(i) divides f(i) for every integer i, and g is determined by its values at 0, ..., d (or
+    at any d+1 different integers). If f(0), ..., f(d) are not 0, only finitely many g are possible.
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim5.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim5.certificate
+    scope: 'Proved as claimed, for the places 0, ..., d and for any d + 1 different integers. Also proved: only finitely many polynomials of degree at most
+      d have values that divide those of f at these places, and X - i divides f if f(i) = 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"A search that always ends", the example'
+  claim: X^4 - X^2 + 1 has the value 1 at -1, 0 and 1. The polynomials g of degree at most 2 with integer coefficients, g(0) = 1 and values 1 or -1 at -1
+    and 1 are 1, -X^2-X+1, -X^2+X+1 and -2X^2+1. The last three do not divide X^4 - X^2 + 1, and X^4 - X^2 + 1 is irreducible in Z[X].
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim6.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim6.certificate
+    scope: 'Proved as claimed. Also proved: every divisor of X^4 - X^2 + 1 of degree at most 2 is one of the four polynomials or the negative of one, and
+      the remainders of the text are 2 - 2X and 2X + 2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Another number in the place of ten"
+  claim: Let f = a_n X^n + ... + a_0 have integer coefficients, n at least 1, a_n not 0, and let H be the maximum of |a_k|/|a_n| for k < n. Every complex
+    zero has absolute value less than H + 1. If m is an integer, m at least H + 2, and |f(m)| is prime, then f is irreducible in Z[X]. The value of X^4
+    - X^2 + 1 at 3 is the prime 73.
+  lean:
+    path: lean/Arche/Developments/ReadTheDigits/Claim7.lean
+    declaration: Arche.Developments.ReadTheDigits.Claim7.certificate
+    scope: 'Proved as claimed. Also proved: the maximum H exists, it is 1 for X^4 - X^2 + 1, and this polynomial is irreducible.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -33,6 +33,12 @@ annotations:
   - '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
   packaging:
   - Direct; part 3 repeats the computation of part 2 on the other side.
+techniques:
+- atom: tech.determine-an-equivariant-map-at-one-point
+  citation: 'A map $f$ on $G$ that commutes with all left translations is known from its value at $e$: $f(g) = g
+    f(e)$. So it is multiplication on the right by one element.'
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.regular-representation
   capability: apply
@@ -42,5 +48,10 @@ requires:
   reason: Translate centraliser membership into the two commuting equations for arbitrary points.
 - atom: grp.foundations.group
   capability: apply
-  reason: Commute left with right translation by associativity and invert a product for the inversion
-    conjugacy.
+  reason: Commute left with right translation by associativity and invert a product for the inversion conjugacy.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Regular.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Regular.commutingMapIsATranslation
+  scope: 'For every group G, with λ(g)(x) = gx and ρ(g)(x) = xg⁻¹ as homomorphisms into Sym(G): λ(g) and ρ(h) commute,
+    the centraliser of λ(G) is ρ(G), the centraliser of ρ(G) is λ(G), ιλ(g)ι⁻¹ = ρ(g) for the inversion ι, and conjugation
+    by ι maps λ(G) onto ρ(G). The proof determines a commuting map by its value at the identity, as in the atom.'

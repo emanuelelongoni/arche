@@ -23,8 +23,8 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Afterwards the reader can* decide whether a subset is a subalgebra and whether a map is a homomorphism
    - *Afterwards the reader can* prove that a bijective homomorphism can be undone, and show where the same argument breaks for ordered sets
    - *Afterwards the reader can* show that two homomorphisms are equal by comparing them on a few elements
-   - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): The first case in which one asks which subsets are parts.
-   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): How much of the structure of a group must be named.
+   - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): Which subsets are parts depends on the operations that are named. If these are the product, the inverse and the identity of a group, the parts are exactly the subgroups. The empty set is none, because the identity has a name.
+   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): In a finite group a non-empty subset that is closed under products is a subgroup, so it is enough to name the product. In an infinite group it may not be. The positive integers are closed under addition and contain neither $0$ nor negatives.
    - *Leads to* [What must maps do before one can reason with nothing else?](categories.md#through-maps): There the maps are given and nothing is said of elements. Composition is all that is kept.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Relations are named beside the operations, and sentences are built from both.
    - *For the writer:* Show only the part "Algebras" of the definition, with $0\in\mathbb Z$ as the example of an operation with no place. Of the order and the lattice show the definition alone: the page needs them for its examples. Terms come in the next inquiry and congruences in the next reading. The page may use from elsewhere: sets, maps, injective, surjective, bijective, image and inverse image, the product of a family of sets (lane w1; the library has them as grp.order.cartesian-product and grp.order.family), and the axioms of a group and a ring. A subalgebra may be empty if no element is named. Say it, since it surprises. Picture: $\mathbb Z$ as a row of points, with the arrows of $+$ and of $-$. The points to the right of $0$ are closed under one kind of arrow and not under the other. The refuted claim is about orders: the tempting argument applies the inverse map to the output of an operation, and a comparison has no output.
@@ -38,7 +38,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Operations and homomorphisms, since a quotient is a homomorphism that is onto.
    - *Helped by* [When do blocks multiply?](groups.md#quotient-group): The case of one operation, with the normal subgroup as the block of $e$.
    - *Helped by* [What else becomes zero?](rings.md#kill): The case of a ring, where an ideal is the class of $0$.
-   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Equal classes, counted. They are equal because a group moves one onto the other.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): With a group among the operations all classes of a congruence are equally large. The same is true of the left cosets $gH$ of any subgroup $H$, because multiplication by $g$ carries $H$ onto $gH$ and can be undone.
    - *Leads to* [What topology does a construction deserve?](topology.md#gluing-spaces): Points are set equal in a space. Any equivalence relation is allowed there, and it is the open sets that must be chosen.
    - *For the writer:* Show here the part "Congruences" of alg.universal.variety up to the kernel, and nothing of what it says on images and normal subgroups: this is proved here and in the next reading. Begin with the clock, before the theorem. Problems: x.alg.structures.cycle (one step round a circle; the congruences are the divisors) and x.alg.structures.diamond (chains and $M_3$). The page may use from elsewhere: equivalence relations, their classes and the map to the classes (lane w1; grp.order.equivalence-relation, grp.order.equivalence-and-partition). Name the idea of a quotient here: a map is determined, up to renaming its values, by which inputs it does not tell apart. Picture: the chain $0<1<2$ with a loop round $1,2$, and beside it $\mathbb Z/12$ on a circle with the classes modulo $4$ in four colours. In the refuted claim the tempting argument moves a class back to $0$ by an operation that can be undone, and a lattice has none. The lattice is given by its two operations, and grp.order.lattice shows that these are the same as an order.
 3. **Why need the isomorphism theorems be proved only once?** **Exists:** `dev.alg.structures.first.once-for-all`. 3 atoms.
@@ -96,7 +96,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* define a function on terms by recursion, and say why this is allowed
    - *Afterwards the reader can* describe the subalgebra generated by given elements from outside and from inside
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Signatures, algebras, homomorphisms and subalgebras.
-   - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The powers of one element, as the values of the terms in one variable.
+   - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The elements that a set generates are the values of all terms at elements of the set. In a group these are the products of its elements and their inverses.
    - *For the writer:* Show the part "Terms and identities" of the definition, up to the evaluation, and the two readings of $2+3\cdot4$ before the proof. That there is at most one homomorphism with given values at the variables follows from alg.structures.homomorphisms (d). Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights. The first cut in the word is where the staircase first comes one step down. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
 2. **Which statements pass from an algebra to its parts, images and products?** **Exists:** `dev.alg.laws.preserved.none-and-some`. 1 atoms.
    - *Answer:* Every identity does. In a subalgebra it speaks of fewer elements, in an image the values can be lifted, and in a product everything happens in each component. A rule with a hypothesis, such as cancellation, can be lost in an image, because the hypothesis need not lift.
@@ -108,7 +108,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [What does a formula need besides its symbols?](#laws): Terms and their values.
    - *Needs* [When do two quotients of a thing make up the whole?](#structures): Products and their projections.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
-   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences with "there is" and "not" survive less. There other constructions take the place of images.
+   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Laws always have a model, for in the algebra with one element every law holds. With "not" one can write sentences that contradict each other. Then one must ask when there is a model, and the answer is: whenever no contradiction can be derived.
    - *For the writer:* Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid. Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
 3. **What is the freest algebra with given laws?** **Exists:** `dev.alg.laws.free-unique.nothing-equal-without-reason`. 3 atoms.
    - *Answer:* The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
@@ -119,7 +119,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* test an identity by looking at one algebra, the free one
    - *Needs* [Which statements pass from an algebra to its parts, images and products?](#laws): Laws hold in subalgebras and products, which puts the free algebra into its class.
    - *Needs* [Why need the isomorphism theorems be proved only once?](#structures): Terms are divided by a congruence.
-   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The same argument, there and back, for things described by maps into them.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): A product is described by the maps into it, as a free algebra is by the maps out of it. So any two products of the same factors agree by exactly one isomorphism that respects the projections, and brackets do not matter.
    - *For the writer:* Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.
 4. **Can one see how many generators a free algebra has?** *(tangent)* **Exists:** `dev.alg.laws.rank.one-equals-two`. 1 atoms.
    - *Answer:* Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
@@ -197,7 +197,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Afterwards the reader can* recognise a closure operator as going over and back
    - *Afterwards the reader can* find the relation behind a given pair of maps
    - *Needs* [When is there a smallest closed set around every set?](#two-orders): Closure operators.
-   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The same two maps read as a pair of functors between orders.
+   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The two maps of a table turn inclusion round. If one also turns round the order on one of the two sides, both maps respect the order, and they become the simplest example of what category theory calls a pair of adjoint functors.
    - *For the writer:* Picture: a table with rows and columns and marks where row and column fit. A closed pair is a full rectangle that cannot be enlarged, after moving rows and columns together. Say that $\lambda\rho$ means first $\rho$. Work through divisors first, then perpendicular lines, then the bounds of fractions.
 5. **When can a map be undone as well as possible?** *(tangent)* **Exists:** `dev.alg.closure.adjoint-exists.how-many-coffees`. 1 atoms.
    - *Answer:* If every set has a supremum where the map starts, exactly if the map turns suprema into suprema. The best answer to "which $x$ has $f(x)$ at most $y$?" is then the supremum of all that fit, and this one fits as well.
@@ -218,7 +218,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [How does one show that an equation does not follow?](#laws): Derivable identities are those that hold in all models.
    - *Needs* [What is the freest algebra with given laws?](#laws): The free algebra lies in a product of members of the class.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem and what laws say about congruences.
-   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences instead of equations. The two closures are again deduction and a construction of models.
+   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): With sentences in the place of equations the side of the laws stays as it is: what holds in all models of some sentences is what can be derived from them. The reason is that sentences without a contradiction have a model.
    - *For the writer:* The example answers the opening, in additive notation. Show it first. Say that classes of algebras do not form a set and that only the first formula of a Galois connection is used.
 7. **Is there always a reason why an operation cannot be built?** *(tangent)* **Exists:** `dev.alg.closure.pol-inv.a-reason-for-every-no`. 1 atoms.
    - *Answer:* On a finite set, yes: a relation that all available operations respect and the wanted one does not. Its members are the tables of values of all operations that can be built. On infinite sets relations with finitely many places see too little.
@@ -293,7 +293,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* count independent loops by the number of edges, vertices and pieces
    - *Afterwards the reader can* explain why the walk round a square is a sum of walks round two triangles
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Exactness as an equality of image and kernel.
-   - *Needs* [What does equal dimension buy?](linear.md#dimension): The dimensions of kernel and image add up.
+   - *Needs* [What does equal dimension buy?](linear.md#dimension): For a linear map on a space of finite dimension the dimensions of kernel and image add up to the dimension of this space. From this one counts how many currents in a network can be chosen freely.
    - *Leads to* [What does a cone compare?](#complexes): Maps between complexes, and when two complexes have the same homology.
    - *For the writer:* The answer to the opening is $12-9+1=4$, and the example ends with it. Show the triangle before the general statement. The page may use from elsewhere: vector space, basis and dimension, and that the dimensions of kernel and image add up. Picture: a grid of three by three points with its four small squares, each with an arrow going round. The formula for $H_0$ is met again in every homology theory.
 
@@ -318,7 +318,7 @@ What a construction loses, and how to keep account of it.
 
 1. **What does a pair of extensions add up to?** 3 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
-2. **What do Tor and Ext continue?** 6 atoms.
+2. **What do Tor and Ext continue?** 12 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact)
 3. **What is common to extensions of modules and of groups?** *(bridge)* 5 atoms.
    - *Needs, traced:* [Which tables of errors come from a group?](groups.md#cocycle)
@@ -408,7 +408,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 
 1. **What are its representations?** 5 atoms.
 2. **Where does it appear without being invited?** 4 atoms.
-   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="lie-classification"></a>
 
@@ -419,7 +419,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
    - *Needs, traced:* [What does a root system record?](#lie-classification)
 3. **What do the solids have to do with it?** *(bridge)* 3 atoms.
    - *Needs, traced:* [Which numbers can be degrees?](groups.md#characters) · [Which diagrams are possible?](#lie-classification)
-   - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations)
+   - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations)
 4. **How does a Lie algebra become a set of roots, and come back?** 3 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](linear.md#canonical) · [What does a root system record?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What are its representations?](#sl2)
 
@@ -428,7 +428,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 ### What labels the representations of a simple Lie algebra?
 
 1. **What happens for three by three matrices?** 4 atoms.
-   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [Which mirrors can meet?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What does one room between the mirrors know of all the others?](groups.md#reflections) · [Which mirrors can meet if whole numbers must stay whole?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
 
 ## Multiplications with symmetry
 
@@ -439,11 +439,11 @@ Clifford algebras, Hopf algebras and knots.
 ### What algebra does a quadratic form generate?
 
 1. **How does a sign rule make rotations?** 4 atoms.
-   - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
+   - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **Why does the table repeat after eight steps?** 3 atoms.
-   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
+   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What does a group become if one may also add?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.
-   - *Needs, traced:* [Which are there over the real numbers?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford)
+   - *Needs, traced:* [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 4. **What is the square root of the Laplace operator?** *(bridge)* 1 atoms.
 
 <a id="hopf-algebras"></a>
@@ -482,14 +482,14 @@ Algebra that does not say which algebra it is.
 ### When is a lattice a lattice of sets?
 
 1. **Which pictures are forbidden?** 6 atoms.
-   - *Needs, traced:* [What are the parts and quotients of an order?](logic.md#order-laws) · [What does a set of elements generate?](groups.md#subgroups)
+   - *Needs, traced:* [What does a set of elements generate?](groups.md#subgroups)
 2. **Which lattices come from Boolean spaces?** 2 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 3. **Is a proof with "and", "or" and "not" a calculation in an algebra?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to satisfy a law?](#laws) · [Why does everything that is true in every structure have a proof?](logic.md#truth)
    - *Missing, statement:* The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there. The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable.
 4. **Which lattices have a dimension?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Which pictures are forbidden?](#lattices) · [What are the parts and quotients of an order?](logic.md#order-laws)
+   - *Needs, traced:* [Which pictures are forbidden?](#lattices)
 
 ## Algebras that move
 

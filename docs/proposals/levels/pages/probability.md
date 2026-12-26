@@ -381,7 +381,7 @@ Order from large numbers.
 2. **What is special about the Gaussian case?** 6 atoms.
    - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
 3. **What does a large random matrix look like?** 3 atoms.
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How are single changes bounded?](#concentration) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How are single changes bounded?](#concentration) · [Can polynomials imitate every function?](analysis.md#function-limits) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 
 <a id="thresholds"></a>
 

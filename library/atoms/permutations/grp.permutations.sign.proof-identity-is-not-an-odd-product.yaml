@@ -45,11 +45,17 @@ references:
 - grp.permutations.parity-reduces-to-the-identity
 annotations:
   uses_note:
-  - '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]];
-    otherwise only the rule for multiplying permutations.'
+  - '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]]; otherwise
+    only the rule for multiplying permutations.'
   packaging:
-  - Strong induction on the odd number of factors; inside the step, a contradiction reached by a descent
-    on the position of $a$.
+  - Strong induction on the odd number of factors; inside the step, a contradiction reached by a descent on the
+    position of $a$.
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: Suppose the identity is a product of an odd number of transpositions. Rewriting neighbours either cancels
+    two of them, which gives a shorter odd product, or ends in a product that moves a point.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.permutations.cycle
   capability: apply
@@ -60,3 +66,14 @@ requires:
 - atom: grp.permutations.parity-reduces-to-the-identity
   capability: apply
   reason: Deduce independence of parity and the sign homomorphism from the identity claim.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignIdentity.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignIdentity.parityByRewriting
+  scope: 'Statement: Parity (Fin n) for every n: no odd-length list of transpositions (Mathlib''s IsSwap) has product
+    1; two lists with one product have lengths congruent mod 2; no permutation is both even and odd; there is exactly
+    one homomorphism to the units of the integers that is -1 on transpositions, it equals sgn (defined in Shared
+    by factorisations, not Mathlib''s sign), and sgn is onto if Fin n has two points. Mathlib''s sign is not used.
+    Proof as in the atom: strong induction on the odd number of factors; a is a point of the first factor, the word
+    is cut at the last factor that contains a, and the four cases for its left neighbour (cancel, commute, and two
+    identities of 3-cycles) either shorten the word by two or move the position of a one place to the left; at the
+    first place the product moves a. This is part 1, and the certificate ParityReduces gives the rest.'

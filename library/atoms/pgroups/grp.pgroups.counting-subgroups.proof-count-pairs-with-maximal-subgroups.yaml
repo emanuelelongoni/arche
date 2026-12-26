@@ -54,5 +54,13 @@ requires:
   reason: Each maximal subgroup has order smaller than the original group, allowing induction there.
 - atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
   capability: apply
-  reason: The number of maximal subgroups containing a subgroup of the selected order is congruent to
-    one modulo p.
+  reason: The number of maximal subgroups containing a subgroup of the selected order is congruent to one modulo
+    p.
+lean:
+  path: lean/Arche/Lessons/PGroups/SubgroupCounts.lean
+  declaration: Arche.Lessons.PGroups.SubgroupCounts.pairs_with_maximal_subgroups
+  scope: The congruence for every k from 0 to n in a group of order p^n, and its consequence that there is a subgroup
+    of every order dividing the order of G. The induction and the double count of pairs (H, M) are those of the
+    prose; the number of maximal subgroups is taken from the lemma with H trivial, which the prose allows, and that
+    lemma is proved through homomorphisms to a cyclic group of order p. The remarks of the statement on S_3 and
+    on what each proof uses, and the closing remark on D_4, are not formalised.

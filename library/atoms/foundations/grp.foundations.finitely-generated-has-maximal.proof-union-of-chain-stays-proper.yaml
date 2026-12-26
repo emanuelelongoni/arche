@@ -36,14 +36,26 @@ annotations:
   - '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct, through Zorn's lemma; the properness of $U$ by contradiction.
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: The candidates are the proper subgroups that contain $H$. The union of a chain is still proper, since
+    finitely many generators would all lie in one member. So a maximal one exists.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.order.zorn
   capability: apply
-  reason: Pass from upper bounds for every chain of proper subgroups containing H to a maximal member
-    of that poset.
+  reason: Pass from upper bounds for every chain of proper subgroups containing H to a maximal member of that poset.
 - atom: grp.foundations.union-of-chain
   capability: apply
   reason: Use the union of a nonempty chain as a subgroup and proposed upper bound.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: A single chain member containing all the finitely many generators would contain the entire group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FinitelyGenerated.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FinitelyGenerated.has_maximal_union_of_chain
+  scope: The same three claims, for finitely generated groups, nontrivial finitely generated groups and finite groups,
+    by Zorn's lemma for the proper subgroups containing H. As in the prose, the empty chain is treated separately,
+    and the union of a nonempty chain is proper because by induction one member contains all the finitely many generators.
+    Zorn's lemma and the fact that the union of a chain is a subgroup are cited from Mathlib.

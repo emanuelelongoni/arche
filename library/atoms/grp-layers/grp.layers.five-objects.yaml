@@ -1,0 +1,29 @@
+id: grp.layers.five-objects
+kind: statement
+cluster: grp-layers
+status: draft
+title: Five objects can compute an and
+gist: A fixed list of rearrangements of five objects, each chosen by one switch, moves the objects exactly if all
+  switches are on, and no commutative group can do this for two switches.
+body: |-
+  A *program* over a group $G$ for the switches $x_1,\dots,x_n$ is a finite list of triples $(i_j,g_j,h_j)$ with $1\le i_j\le n$ and $g_j,h_j\in G$. Its length is the number of triples. For given positions of the switches its value is the product, in the order of the list, of the elements $g_j$ if the switch $x_{i_j}$ is on and $h_j$ if it is off. Products of permutations are read from the right, so the last triple of the list acts first. Who walks from switch to switch and rearranges the objects on the way takes the triples from the last one to the first.
+
+  (a) Let $k\ge0$ and $n=2^k$, and let $\sigma$ be a cycle of three letters in $A_5$. There is a program over $A_5$ of the length $4^k=n^2$ whose value is $\sigma$ if all switches are on and $e$ otherwise.
+
+  (b) For every $n\ge1$ there is such a program of a length less than $4n^2$.
+
+  (c) Let $G$ be a commutative group and $n=2$. If a program over $G$ has the value $e$ whenever at least one switch is off, then it has the value $e$ also if both are on.
+
+  A program *computes* a yes-or-no question about the switches if there is a $\tau\ne e$ such that its value is $\tau$ whenever the answer is yes and $e$ whenever it is no. It is known that the programs over $S_5$ whose length is bounded by a polynomial in $n$ compute exactly those questions that circuits of logarithmic depth with two inputs at each gate compute, if one circuit may be chosen for each $n$ (Barrington, $1989$). This is not proved here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.an-perfect
+  capability: compare
+  reason: Every cycle of three letters among five is a commutator of two such cycles.
+relations:
+- relation: illuminates
+  target: grp.solvable.sn-not-solvable
+  reason: Commutators of commutators never end with five letters, and this is what the programs use.

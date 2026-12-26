@@ -1,0 +1,52 @@
+id: nt.mutual.eg-pentagon
+kind: example
+cluster: nt-mutual
+status: draft
+title: The square roots of five and seven in regular polygons
+gist: With the right signs the corners of a regular pentagon add up to the square root of five, and those of a regular
+  heptagon to that of minus seven.
+body: |-
+  *The pentagon*
+
+  Let $\zeta=e^{2\pi i/5}$. The nonzero squares modulo $5$ are $1$ and $4$. So
+  $$g=\zeta-\zeta^2-\zeta^3+\zeta^4=2\cos72^\circ-2\cos144^\circ.$$
+  By [[nt.reciprocity.gauss-sum-square]] $g^2=5$. The first cosine is positive and the second is negative, so $g>0$ and
+  $$2\cos72^\circ-2\cos144^\circ=\sqrt5.$$
+
+  *The heptagon*
+
+  Let $\zeta=e^{2\pi i/7}$. The nonzero squares modulo $7$ are $1,2,4$. So $g=\zeta+\zeta^2-\zeta^3+\zeta^4-\zeta^5-\zeta^6$. Here $t$ and $-t$ have opposite signs, because $-1$ is not a square modulo $7$. In each pair the real parts cancel, and
+  $$g=2i\Bigl(\sin\frac{2\pi}7+\sin\frac{4\pi}7-\sin\frac{6\pi}7\Bigr).$$
+  Now $g^2=-7$. Since $\sin\frac{6\pi}7=\sin\frac\pi7<\sin\frac{2\pi}7$, the bracket is positive, and
+  $$2\sin\frac{2\pi}7+2\sin\frac{4\pi}7-2\sin\frac{6\pi}7=\sqrt7.$$
+
+  *What one sees*
+
+  The square is $5$ for the first prime and $-7$ for the second. The sign is $\bigl(\frac{-1}p\bigr)$. It decides whether the reflection in the real axis keeps the signs at the corners or exchanges them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+  reason: It gives the square of the sum with signs.
+relations:
+- relation: illuminates
+  target: nt.reciprocity.gauss-sum-square
+  reason: The sum is written with cosines for the prime five and with sines for seven.
+parts:
+- id: the-pentagon
+  title: The pentagon
+- id: the-heptagon
+  title: The heptagon
+- id: what-one-sees
+  title: What one sees
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Polygons.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Polygons.polygons
+  scope: 'For p = 5 and p = 7 with ζ = e^(2πi/p): the lists of the nonzero squares, the Gauss sum as a sum of powers
+    of ζ and as an expression in cosines or sines, its square 5 or -7 from the certified theorem on Gauss sums,
+    the signs of the cosines and of the bracket, and the two formulas for √5 and √7, with the angles in radians.
+    The last paragraph is given as three facts: the squares are (-1/p)p for these two primes, complex conjugation
+    takes the corner k to the corner p - k, and (-t/p) = (-1/p)(t/p) for every prime p.'

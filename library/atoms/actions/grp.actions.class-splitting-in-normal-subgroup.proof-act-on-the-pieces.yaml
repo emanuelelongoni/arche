@@ -59,13 +59,19 @@ references:
 - tech.restrict-the-action-to-a-subgroup
 annotations:
   uses_note:
-  - '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
-    [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].'
+  - '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]],
+    [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].'
   packaging:
-  - Direct. Item 1 lets only $N$ act by conjugation on the class $\mathrm{cl}_G(x)$, an orbit of $G$ acting
-    on its elements, and finds that its orbits there are classes of $N$ ([[tech.act-by-conjugation-on-elements]],
-    [[tech.restrict-the-action-to-a-subgroup]]). The third equivalence of item 3 corrects $g$ by an element
-    of $N$ so that it fixes $x$, which is the move of [[tech.frattini-argument]].
+  - Direct. Item 1 lets only $N$ act by conjugation on the class $\mathrm{cl}_G(x)$, an orbit of $G$ acting on its
+    elements, and finds that its orbits there are classes of $N$ ([[tech.act-by-conjugation-on-elements]], [[tech.restrict-the-action-to-a-subgroup]]).
+    The third equivalence of item 3 corrects $g$ by an element of $N$ so that it fixes $x$, which is the move of
+    [[tech.frattini-argument]].
+techniques:
+- atom: tech.let-the-group-act
+  citation: $G$ permutes by conjugation the $N$-classes inside the $G$-class of $x$. There is one orbit and the
+    stabiliser of the $N$-class of $x$ is $NC_G(x)$, so there are $[G:NC_G(x)]$ pieces of equal size.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
@@ -91,3 +97,11 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Make that index divide the original index of N in the finite-index case.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/ClassSplitting.lean
+  declaration: Arche.Lessons.Catalogue.Actions.ClassSplitting.certificate
+  scope: 'All four parts, for any group G, finite or infinite in the first three, and a normal subgroup N containing
+    x: G acts transitively by conjugation on the classes of N inside the class of x, these have equal size, the
+    stabiliser of the class of x under N is the subgroup formed by the products of N and the centraliser, and its
+    index counts them. It follows the prose; for infinite sets equal size means a bijection, and the count is given
+    both as a bijection with the cosets and as a number.'

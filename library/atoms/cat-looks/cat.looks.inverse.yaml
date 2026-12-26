@@ -1,0 +1,30 @@
+id: cat.looks.inverse
+kind: statement
+cluster: cat-looks
+status: draft
+title: Inverses at every place make an arrow
+gist: If a multiplication turns the arrows from every object into a group, then the neutral element and the inverse
+  are arrows as well.
+body: |-
+  Let $\mathcal C$ be a category with binary products and a terminal object $1$. Let $M$ be an object and $m:M\times M\to M$ an arrow. For an object $S$ and arrows $x,y:S\to M$ write $x\ast y=m\circ\langle x,y\rangle:S\to M$.
+
+  (a) For every arrow $w:T\to S$ we have $(x\ast y)\circ w=(x\circ w)\ast(y\circ w)$.
+
+  (b) Suppose that for every object $S$ the arrows $S\to M$ form a group under $\ast$. Then there are exactly one arrow $e:1\to M$ and exactly one arrow $i:M\to M$ such that for every $S$ the neutral element is $S\to1\xrightarrow{e}M$ and the inverse of $x:S\to M$ is $i\circ x$. With these arrows $(M,m,e,i)$ is an internal group.
+
+  (c) Conversely, if $(M,m,e,i)$ is an internal group, then for every $S$ the arrows $S\to M$ form a group under $\ast$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.points.generalised
+  capability: read
+  reason: The arrows into the object are multiplied like elements.
+- atom: cat.internal.group
+  capability: read
+  reason: The conclusion is that the object is a group inside the category.
+relations:
+- relation: illuminates
+  target: cat.internal.group
+  reason: The five equations are the same as ordinary group laws for the arrows from every object.

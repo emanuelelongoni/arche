@@ -1,0 +1,84 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Throw away every second picture" and "Which progressions pass the test?"'
+  claim: Joined in pairs, 1, 2, 3, 4 gives 3, 7 and 1, 2, 4, 8 gives 3, 12, and 7/3 is not 2, 12/3 is not 2. If a > 0 and (2a + 5x)/(2a + x) = (a + x)/a
+    with 2a + x not 0, then x = 0 or x = 2a, and both satisfy the equation. The whole ways 1, 8, 27, 64 have the differences 1, 7, 19, 37, joined in pairs
+    8 and 56 = 7 * 8. For each real p > 0 the function S(n) = n^p satisfies S(nk)/S(k) = S(n)/S(1) for all n, k >= 1 and its differences S(n) - S(n-1) are
+    positive.
+  lean:
+    path: lean/Arche/Developments/FilmWithoutAClock/Claim1.lean
+    declaration: Arche.Developments.FilmWithoutAClock.Claim1.certificate
+    scope: 'All parts: the sums in pairs, the equation for x with exactly the solutions 0 and 2a, the cubes and their differences, and for every real p
+      > 0 the property of n^p and the positive differences.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Is that really all?": the two bounds'
+  claim: 3^12 = 531441 lies between 2^19 and 2^20. Let f be a function from the positive integers to the positive reals with f(nk) = f(n) f(k) that never
+    falls, and let f(2) = 2^p. Then for every m >= 1 the number (f(3)/3^p)^m lies between 2^(-p) and 2^p. A positive real number all of whose powers lie
+    between two positive bounds is 1. So f(n) = n^p for all n >= 1.
+  lean:
+    path: lean/Arche/Developments/FilmWithoutAClock/Claim2.lean
+    declaration: Arche.Developments.FilmWithoutAClock.Claim2.certificate
+    scope: 'All parts, for every positive function on the positive integers that turns products into products and never falls: the bounds for the twelfth
+      powers, the bounds for all powers of f(3)/3^p, and f(n) = n^p. Separately, a positive number whose powers all lie between two positive bounds is 1.
+      The Lean proof gets the bounds for f(3)/3^p from the general result, not in the order of the reading.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Listen to the exponent"'
+  claim: If s(t) = a t^p with a, p > 0, the time in which the way h is covered is (h/a)^(1/p). For the heights b k² with k = 1, 2, 3, 4 these times are
+    proportional to k^(2/p). The gaps between successive times (from k to k+1, k >= 1) are equal if p = 2, strictly increase with k if p < 2, and strictly
+    decrease if p > 2. With s = (g/2) t² and g = 9.8 the time for 0.1 m lies between 0.142 and 0.143 seconds, and the time for 0.105 m is less than 0.004
+    seconds longer.
+  lean:
+    path: lean/Arche/Developments/FilmWithoutAClock/Claim3.lean
+    declaration: Arche.Developments.FilmWithoutAClock.Claim3.certificate
+    scope: The time for each way h > 0 is (h/a)^(1/p) and nothing else. For the heights b k² with all k ≥ 1 the times are proportional to k^(2/p), and the
+      gaps are equal for p = 2, strictly growing for p < 2 and strictly falling for p > 2. The numbers for g = 9.8 are proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A film that is lawful at half speed"'
+  claim: Let s(t) = t² (1 + (1/5) sin(2π log2 t)) for t > 0. Then s(2t) = 4 s(t) for all t > 0, s is strictly increasing on (0, ∞), and there are no a,
+    p with s(t) = a t^p for all t > 0. The ratio s(3t)/s(t) is not the same for all t. If a function s from the positive to the positive reals never falls
+    and for n = 2 and for n = 3 the ratio s(nt)/s(t) does not depend on t, then s(t) = s(1) t^p for some p >= 0.
+  lean:
+    path: lean/Arche/Developments/FilmWithoutAClock/Claim4.lean
+    declaration: Arche.Developments.FilmWithoutAClock.Claim4.certificate
+    scope: 'All parts: s(2t) = 4 s(t), s grows strictly, s is no constant times a power, and s(3t)/s(t) is not constant. Every positive function of t >
+      0 that never falls and has constant ratios for n = 2 and n = 3 is s(1) t^p with p ≥ 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"If the stone may climb back"'
+  claim: For every choice of positive real numbers c_q for the primes q there is exactly one function S from the positive integers to the positive reals
+    with S(1) = 1, S(nk) = S(n) S(k) for all n, k and S(q) = c_q for all primes q. With c_2 = 4 and c_q = 1 for the other primes the first eight values
+    are 1, 4, 1, 16, 1, 4, 1, 64, and S is not of the form n^p.
+  lean:
+    path: lean/Arche/Developments/FilmWithoutAClock/Claim5.lean
+    declaration: Arche.Developments.FilmWithoutAClock.Claim5.certificate
+    scope: For every choice of positive values at the primes there is exactly one list with the stated properties. For the value 4 at 2 and 1 at the other
+      primes the first eight values are proved, and that the list is not n^p for any real p.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

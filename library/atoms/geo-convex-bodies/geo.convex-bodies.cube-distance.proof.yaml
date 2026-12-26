@@ -28,6 +28,14 @@ source:
   original: true
 references: []
 proves: geo.convex-bodies.cube-distance
+techniques:
+- atom: tech.kill-all-but-one
+  citation: The square $|\sum\varepsilon_ia_i|^2$ has many mixed terms. In the mean over all signs each term with
+    $i\ne j$ vanishes, because $\varepsilon_i\varepsilon_j$ is as often $1$ as $-1$. Only the squares $|a_i|^2$
+    are left.
+  distance: 1
+  span:
+  - s1
 relations:
 - relation: illuminates
   target: geo.convex-bodies.john-bound

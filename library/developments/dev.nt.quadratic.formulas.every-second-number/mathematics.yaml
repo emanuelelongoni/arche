@@ -1,0 +1,147 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: the opening and "Three times three"
+  claim: The congruence z^2 = 2x^2 + 3y^2 has a solution (x,y,z), not all three divisible by p, modulo p for every prime p. If z^2 = 2x^2 + 3y^2 modulo
+    9, then 3 divides x, y and z. So the equation has only the solution zero in Q_3 and in Q.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim1.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim1.certificate
+    scope: 'The whole claim: a solution modulo every prime, the divisibility by 3 for all integers that solve the equation modulo 9, and only the solution
+      zero in Q_3 and in Q.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Three times three": the count'
+  claim: Let p be an odd prime and a, b integers not divisible by p. Then there are integers y, z with z^2 = a + b y^2 modulo p. If a and b are units of
+    the p-adic integers, z^2 = a x^2 + b y^2 has a solution other than zero in Q_p.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim2.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim2.certificate
+    scope: 'The whole claim: the congruence for all integers a and b that p does not divide, and the solution in Q_p for all units a and b of the p-adic
+      integers. The first part uses Mathlib''s lemma on two polynomials of degree two, which contains the count of remainders; the count itself is not stated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A sign for each pair"'
+  claim: For a, b other than 0 in Q_v (v a prime or infinity) let (a,b)_v be 1 if z^2 = a x^2 + b y^2 has a solution other than (0,0,0) in Q_v and -1 otherwise.
+    The symbol is symmetric, does not change if a or b is multiplied by a nonzero square, is 1 if a or b is a square, and (a,-a)_v = 1. In the real numbers
+    it is -1 exactly if a < 0 and b < 0.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim3.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim3.certificate
+    scope: The whole claim, for every prime and for infinity. The symbol is the one of the certificate of the atom nt.quadratic.symbol, and the theorem
+      also states its definition.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: the two tables
+  claim: The symbols (a,b)_3 for a, b in {1, -1, 3, -3} and (a,b)_2 for a, b in {1, 5, -1, -5, 2, 10, -2, -10} are those of the figure. In each table the
+    row of a = 1 has no value -1, and every other row has -1 in exactly half of the places. (The value at (a,b) is given by the formulas of the atom nt.quadratic.formulas.)
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim4.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim4.certificate
+    scope: 'The whole claim: all 16 symbols at 3 and all 64 symbols at 2, in the order of the figure, and the number of values -1 in each row. The values
+      are computed with the certified formulas of the atom nt.quadratic.formulas. That these formulas give the values is used, not stated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"The numbers that can be reached"'
+  claim: Let K = Q_v and let a other than 0 not be a square in K. The set N_a of all z^2 - a x^2 with (z,x) not (0,0) is a subgroup of the multiplicative
+    group of K, (a,b)_v = 1 if and only if b lies in N_a, and N_a has index two.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim5.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim5.certificate
+    scope: 'The whole claim, for every prime and for infinity: the set of all z^2 - a x^2 with z and x not both 0 is the set of elements of a subgroup of
+      the group of all numbers other than 0, its index is exactly two, and the symbol is 1 exactly for the numbers in it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"The numbers that can be reached": odd primes'
+  claim: Let p be an odd prime and e a unit of the p-adic integers that is not a square. Then N_e consists exactly of the numbers other than 0 whose exponent
+    of p is even.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim6.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim6.certificate
+    scope: The whole claim, for every odd prime p and every unit e of the p-adic integers that is not a square. The exponent of p is the valuation of Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"The numbers that can be reached": two'
+  claim: In Q_2 the numbers 2 and 5 are sums of two squares and -1 is not; the equation x^2 + y^2 + z^2 = 0 has only the solution zero in Q_2.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim7.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim7.certificate
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"Only a few values": the example'
+  claim: The equation z^2 = 2x^2 + 3y^2 has a solution other than zero in the real numbers and in Q_p for every prime p other than 2 and 3, and it has none
+    in Q_2 and none in Q_3.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim8.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim8.certificate
+    scope: 'The whole claim: a solution other than zero in the real numbers and in Q_p for every prime p other than 2 and 3, and none in Q_2 and in Q_3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '"Every unit is reached"'
+  claim: Let p be an odd prime and a, b, c integers not divisible by p. Then a x^2 + b y^2 = c has a solution in p-adic integers.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim9.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim9.certificate
+    scope: The whole claim, for all integers a, b and c that the odd prime p does not divide. The file also proves it for units of the p-adic integers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '"Sums of two squares"'
+  claim: Let p be an odd prime. If p = 1 mod 4, every element of Q_p is a sum of two squares in Q_p. If p = 3 mod 4, a number b other than 0 in Q_p is a
+    sum of two squares in Q_p if and only if its exponent of p is even. So if a positive integer is a sum of two squares of rational numbers, every prime
+    p = 3 mod 4 divides it an even number of times. 33 is not such a sum.
+  lean:
+    path: lean/Arche/Developments/EverySecondNumber/Claim10.lean
+    declaration: Arche.Developments.EverySecondNumber.Claim10.certificate
+    scope: The whole claim. The exponent of p is the valuation of Mathlib, and for a positive integer it is the number of times that p divides it. For the
+      primes that are 1 modulo 4 the number 0 is included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

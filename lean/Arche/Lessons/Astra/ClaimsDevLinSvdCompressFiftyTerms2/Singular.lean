@@ -36,7 +36,7 @@ lemma images (i : Fin 3) :
     (A K).toEuclideanLin (v K i) = (lengths i : K) • u K i := by
   ext j
   fin_cases i <;> fin_cases j <;>
-    simp [A, v, u, lengths, toEuclideanLin, toLpLin_apply] <;> simp [RCLike.real_smul_eq_coe_mul]
+    simp [A, v, u, lengths, toEuclideanLin, toLpLin_apply] <;> simp [RCLike.real_smul_eq_coe_mul, RCLike.ofReal_ofNat]
 
 def axes : SVD (A K).toEuclideanLin 3 3 where
   v := OrthonormalBasis.mk (input K)

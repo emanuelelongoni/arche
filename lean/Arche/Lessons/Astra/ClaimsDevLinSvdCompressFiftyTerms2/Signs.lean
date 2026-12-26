@@ -89,7 +89,7 @@ def diag : Mat 101 := Matrix.diagonal (fun i => if i = 0 then 1 else 1 / 2)
 theorem determinant : IsUnit diag ∧ ‖diag‖ = 1 ∧ diag.det = (2 : ℝ) ^ (-100 : ℤ) ∧ ¬ Near diag := by
   have det : diag.det = (2 : ℝ) ^ (-100 : ℤ) := by
     rw [diag, Matrix.det_diagonal, Fin.prod_univ_succ]
-    simp [one_div, inv_pow, zpow_neg]
+    simp [one_div]
   have u : IsUnit diag := by
     rw [isUnit_iff_isUnit_det, det, isUnit_iff_ne_zero]
     positivity
@@ -101,8 +101,9 @@ theorem determinant : IsUnit diag ∧ ‖diag‖ = 1 ∧ diag.det = (2 : ℝ) ^ 
       split <;> norm_num
     · exact le_trans (by norm_num) (norm_le_pi_norm _ (0 : Fin 101))
   · apply far diag (Matrix.diagonal (fun i => if i = 0 then 1 else 2)) u
-    · rw [diag, diagonal_mul_diagonal, ← Matrix.diagonal_one]
-      congr 1
+    · rw [diag, diagonal_mul_diagonal]
+      refine Eq.trans ?_ Matrix.diagonal_one
+      apply congrArg Matrix.diagonal
       funext i
       split <;> norm_num
     · rw [l2_opNorm_diagonal]

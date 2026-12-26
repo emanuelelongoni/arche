@@ -30,6 +30,7 @@ theorem action (g : G) (i : Fin 4) : motion g *ᵥ vertex i = vertex (g i) := by
   funext k
   unfold motion vertex
   rw [← RingHom.map_mulVec, tetrahedron.2.2.1]
+  rfl
 
 def count (a : ℤ) := (Finset.univ.filter (fun g : G => (M g).trace = a)).card
 

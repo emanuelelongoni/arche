@@ -14,7 +14,7 @@ body: |-
 
   *Step 3.* For $k\ge0$ the number $\alpha_k$ that belongs to $\sqrt d$ is $\frac{P_k+\sqrt d}{Q_k}$ with integers $P_k,Q_k$, and $Q_k$ divides $d-P_k^2$. For $k=0$ take $0$ and $1$. If it holds for $k$, put $P_{k+1}=a_kQ_k-P_k$. Then $\alpha_{k+1}=\frac{Q_k}{\sqrt d-P_{k+1}}=\frac{P_{k+1}+\sqrt d}{Q_{k+1}}$ with $Q_{k+1}=\frac{d-P_{k+1}^2}{Q_k}$. This is an integer, because $P_{k+1}\equiv-P_k\pmod{Q_k}$, and $Q_{k+1}$ divides $d-P_{k+1}^2$.
 
-  *Step 4.* Part (c) holds. By (b) the digits $a_1,a_2,\ldots$ can be continued to a sequence with the period $l$ over all integers, and then $a_j=a_{-j}$. The digits of $\alpha_m$ are $a_m,a_{m+1},\ldots,a_{m+l-1}$ and so on. Read backwards the $i$-th digit is $a_{m+l-1-i}$, for $i\ge0$. It is equal to $a_{m+i}$, since the two places have the sum $2m+l-1=2l$. So by (a) $\alpha_m=-\frac1{\bar\alpha_m}$. With $P=P_m$ and $Q=Q_m$ this says $\frac{P^2-d}{Q^2}=-1$. As $\alpha_m>1$ and $-1<\bar\alpha_m<0$, the difference $\frac{2\sqrt d}Q$ and the sum $\frac{2P}Q$ of the two are positive. $\blacksquare$
+  *Step 4.* Part (c) holds. Let $b_j$, for all integers $j$, be the sequence with the period $l$ and $b_j=a_j$ for $j\ge1$. So $b_0=2a_0$, and by (b) $b_j=b_{-j}$. The digits of $\alpha_m$ are $b_m,b_{m+1},\ldots,b_{m+l-1}$ and so on. Read backwards the $i$-th digit is $b_{m+l-1-i}$, for $i\ge0$. It is equal to $b_{m+i}$, since the two places have the sum $2m+l-1=2l$. So by (a) $\alpha_m=-\frac1{\bar\alpha_m}$. With $P=P_m$ and $Q=Q_m$ this says $\frac{P^2-d}{Q^2}=-1$. As $\alpha_m>1$ and $-1<\bar\alpha_m<0$, the difference $\frac{2\sqrt d}Q$ and the sum $\frac{2P}Q$ of the two are positive. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true

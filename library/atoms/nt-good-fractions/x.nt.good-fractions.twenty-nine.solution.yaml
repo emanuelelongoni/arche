@@ -1,0 +1,42 @@
+id: x.nt.good-fractions.twenty-nine.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: A period of length five
+gist: The period of the square root of twenty-nine is odd, so its first end gives minus one and its second end gives
+  plus one.
+body: |-
+  *The answer*
+
+  The least solution with $1$ is $9801^2-29\cdot1820^2=1$. The solutions with $-1$ are given by $x+y\sqrt{29}=(70+13\sqrt{29})^j$ with odd $j\ge1$.
+
+  *The argument*
+
+  *Step 1.* We have $\sqrt{29}=[5;2,1,1,2,10,2,1,1,2,10,\ldots]$, with the least period $5$. The numbers that remain are
+  $$\alpha_1=\frac{5+\sqrt{29}}4,\quad\alpha_2=\frac{3+\sqrt{29}}5,\quad\alpha_3=\frac{2+\sqrt{29}}5,\quad\alpha_4=\frac{3+\sqrt{29}}4,\quad\alpha_5=5+\sqrt{29},$$
+  and $\alpha_6=\alpha_1$.
+
+  *Step 2.* The solutions are those in the answer. The convergents are $5,\frac{11}2,\frac{16}3,\frac{27}5,\frac{70}{13}$, and $70^2-29\cdot13^2=4900-4901=-1$. By [[nt.good-fractions.product-of-rests]] all solutions with $\pm1$ are the powers of $70+13\sqrt{29}$ with an exponent $j\ge1$. The sign is $(-1)^j$, because $x^2-29y^2$ is the product of $x+y\sqrt{29}$ and $x-y\sqrt{29}$. The least one with $+1$ is the square, $9801+1820\sqrt{29}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.twenty-nine
+requires:
+- atom: nt.good-fractions.product-of-rests
+  capability: apply
+  reason: It gives all solutions as powers of the first.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sqrt{29}=[5;2,1,1,2,10,2,1,1,2,10,\ldots]$, with the least period $5$.
+  title: The period
+- id: s2
+  output: The solutions are those in the answer.
+  title: The solutions
+  after:
+  - s1

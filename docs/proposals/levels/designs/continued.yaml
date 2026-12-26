@@ -1,17 +1,44 @@
 title: Continued fractions
 question: How well can a fraction imitate an irrational number?
 answer: >-
-  Better than the size of its denominator lets one expect, and the digits of the continued fraction say how much better. Every irrational number has infinitely many fractions with an error below $\frac1{\sqrt5\,q^2}$, and the golden number allows nothing better. A step in the list of digits is an integer matrix with determinant $-1$. So numbers with the same digits from some place on are carried into each other by such matrices, and a list that repeats is a number that some matrix leaves in its place. These are the irrational roots of quadratic equations. The list of $e$ does not repeat, and it has a rule, because integrals can do what remainders do in Euclid's algorithm.
+  Better than the size of its denominator lets one expect, and the digits of the continued fraction say how much better. Every irrational number has infinitely many fractions with an error below $\frac1{\sqrt5\,q^2}$, and the golden number allows nothing better. A step in the list of digits is an integer matrix with determinant $-1$. So numbers with the same digits from some place on are carried into each other by products of such matrices, whose determinant is $\pm1$. If the list repeats from some place on, such a matrix other than $\pm1$ leaves the number in its place. These numbers are the irrational roots of quadratic equations with integer coefficients. The list of $e$ does not repeat, and it has a rule, because integrals can do what remainders do in Euclid's algorithm.
 belongs: >-
   A reading belongs if it asks how close fractions with bounded denominators come to given numbers, or what a pattern in the digits of a continued fraction says about the number. The digits themselves and the first bound for the error are told in the inquiry on approximations. Proofs that a number is irrational, better bounds for algebraic numbers, the multiples of a number on a circle and the digits of typical numbers have inquiries of their own.
 readings:
+  - id: when-may-one-trust
+    question: Must a very good fraction show up in the continued fraction?
+    role: spine
+    answer: >-
+      Yes, if its error is below $\frac1{2q^2}$. One can say exactly when. Write $\frac pq$, in lowest terms, as a continued fraction. There are two ways, and their numbers of digits differ by one. Take the one whose parity fits the side of $\alpha$ on which $\frac pq$ lies. Let $q'$ be the denominator that comes when the last digit is left out, and $0$ if there is only one digit. Then $\frac pq$ is a convergent of the irrational number $\alpha$ exactly if the error is below $\frac1{q(q+q')}$.
+    opening: >-
+      Somebody divides two positive integers and shows you only the result on a display, $0.1353383459$. Its digits as a continued fraction are $0,7,2,1,1,2,1$ and then $1599743$. If one stops before the large digit, one gets $\frac{18}{133}$, and this has the same ten decimals. But may one be sure that the two integers were a multiple of $18$ and $133$? Could another fraction, with a denominator of four digits, say, hide behind the same decimals, one that the continued fraction does not show?
+    able:
+      - decide for a given fraction and a given irrational number whether the fraction is a convergent, without calculating the digits of the number
+      - read off digits from an equation $\alpha=\frac{p\omega+p'}{q\omega+q'}$, and say which conditions it must satisfy
+      - find the fraction behind a rounded decimal, and say up to which denominator it is the only one
+    needs:
+      approximations/what-euclid-writes-down: Both continued fractions of a rational number, and the product of matrices that belongs to a list of digits.
+      approximations/name-for-every-number: Convergents, their two sides and the determinant of two neighbours.
+    atoms: [nt.good-fractions.recognise, nt.good-fractions.exact-criterion, nt.units.half-square, nt.good-fractions.vahlen, nt.good-fractions.ford]
+    shows:
+      proofs: [nt.good-fractions.recognise.proof, nt.good-fractions.exact-criterion.proof, nt.good-fractions.vahlen.proof, nt.good-fractions.ford.proof]
+    leaves:
+      nt.continued-fractions.best: Being the best fraction up to some denominator is another way to be good. The inquiry on approximations says what it means, and the page can link it.
+    leads:
+      continued/which-numbers-resist: Among two neighbours one has an error below $\frac1{2q^2}$. Is there a better constant than $2$?
+      continued/when-end-alike: The equation of this page has integers and a determinant $\pm1$. What if the integers are arbitrary, with this determinant?
+      continued/what-end-of-period-solves: If $x^2-dy^2=\pm1$, then $\frac xy$ is so close to $\sqrt d$ that it must be a convergent.
+    note: >-
+      Two wrong turns, one in each direction. The first says that an error below $\frac1{q^2}$ is enough, since all convergents have it. But $\frac43$ has $9\,\bigl|\sqrt2-\frac43\bigr|=0.728$ and is no convergent of $\sqrt2$. The second says that all convergents have an error below $\frac1{2q^2}$. But $\frac{333}{106}$ has $q^2\bigl|\pi-\frac pq\bigr|=0.935$. What is true is that of two neighbours one has it. The heart of the page is the lemma nt.good-fractions.recognise. Whoever finds such an equation with $\omega>1$, with the determinant $\pm1$ and with $0\le q'\le q$ has found the digits. The last condition is easily forgotten. For $\omega=1+\frac1{\sqrt2}$ one has $\sqrt2=\frac{4\omega-1}{3\omega-1}$ with determinant $-1$, and $\frac43$ is no convergent. The special condition for $q=1$ belongs in a margin note, with the example of its remark. This page also says once what the next pages use about matrices of size two. To apply one after the other is to apply the product, determinants multiply, and a matrix of integers with determinant $\pm1$ has an inverse with integers, which one writes down. Then the exact criterion is a calculation. Solve for $\omega$ and ask when it is larger than $1$. The bound of Legendre follows, so the older proof of nt.units.half-square, by comparing denominators, is not needed. Mention it.
+      The picture is Ford's circles between $0$ and $1$ with the vertical line at $\sqrt2-1$. It enters the circles over $\frac01,\frac12,\frac25,\frac5{12}$ and passes beside those over $\frac11$ and $\frac13$. Draw the picture first, and prove what one sees on it afterwards. In the opening uniqueness needs no digits. Two fractions with denominators up to $70000$ that the display allows differ by at most $10^{-10}$, and this is too little for two different ones. What the theorem adds is that the digits find the fraction. Take an irrational number so near to the decimal that its digits begin in the same way, up to $1599743$. A fraction with $q<70000$ that the display allows has an error below $\frac1{2q^2}$ there, so it is one of the convergents. Close with this, as problem x.nt.good-fractions.display.
+
   - id: what-can-be-promised
     question: Can one denominator serve several numbers at once?
     role: spine
     answer: >-
-      Yes, if it may be large enough. For $m$ real numbers and every integer $N\ge1$ there is one $q\le N^m$ for which all $m$ multiples $q\alpha_i$ are closer than $\frac1N$ to integers. For a single number a little more is true, and it follows that every irrational number has infinitely many fractions $\frac pq$ with an error below $\frac1{q^2}$. A rational number has only finitely many.
+      Yes, if it may be large enough. For $m$ real numbers and every integer $N\ge1$ there is one $q\le N^m$ for which all $m$ multiples $q\alpha_i$ are closer than $\frac1N$ to integers. For a single number this gives infinitely many fractions $\frac pq$ in lowest terms with an error below $\frac1{q^2}$, if the number is irrational. A rational number has only finitely many.
     opening: >-
-      Divide the octave into $12$ equal steps. A pure fifth is then $12\log_2\frac32=7.0196$ steps, almost a key of the piano. But a pure major third is $12\log_2\frac54=3.863$ steps, and this misses a key by $0.137$ of a step. With $28$ steps the third is good, $9.014$, and the fifth is bad, $16.379$. Is there a number of steps that serves both? The continued fraction of the first number does not see the second one.
+      Two tones an octave apart have frequencies in the ratio $2$. A piano divides the octave into $12$ equal steps, each with the same ratio. A tone with $\frac32$ of the frequency, a fifth, is then $12\log_2\frac32=7.0196$ steps higher, and this is almost a key. The ratio $\frac54$, a major third, is $12\log_2\frac54=3.863$ steps, and this misses a key by $0.137$ of a step. With $28$ steps the third is good, $9.014$, and the fifth is bad, $16.379$. Say that a division is good for a ratio if it misses by less than a tenth of a step. A table shows that some division is good for both. But is there always one, for any two ratios, for any ten, and for a hundredth of a step? And how far must one search? The continued fraction of the first number does not see the second one.
     able:
       - find a bound for a common denominator of several numbers with a given error
       - explain why the exponent of $q$ in the bound falls from $2$ to $1+\frac1m$ if $m$ numbers share a denominator
@@ -26,39 +53,10 @@ readings:
     leads:
       continued/when-may-one-trust: Pigeonholes promise good fractions and do not say where they are. For one number, are all of them among the convergents?
       spread/they-come-near-every-place: The multiples of an irrational number come back near an integer. Repeating this small step, one comes near every place between two integers.
-      return/how-near: Many numbers at once are a point on a circle in many directions, and the theorem says how soon it comes back near its start. There one asks this for every motion that keeps a measure.
+      return/how-near: Many numbers at once are a point on a circle in many directions, and the theorem says how soon it comes back near its start. There one asks this for every motion of a cube that keeps the measure, and gets an answer for almost every point.
     note: >-
-      The wrong turn is to combine good denominators. $12$ is good for the fifth, $28$ is good for the third, and $84$ is a multiple of both. But with $84$ steps the fifth is $49.137$. From $12$ to $84$ the error, measured in steps, has grown by the factor $7$. So a common denominator has to be found for both together. Then the unit square with the points of the fractional parts of $q\log_2\frac32$ and $q\log_2\frac54$, cut into small squares, shows the idea. This is the picture, for $q\le53$, with the point for $53$ close to a corner. There the numbers of steps are $31.003$ and $17.062$. Do one number first, by pigeonholes, and say that the first bound $\frac1{N+1}$ comes from one more trick, the two ends of the segment. Then the cube. The proof that teaches most is this one. It finds something without saying where. The theorem allows $q\le49$ for an error below $\frac17$, and $12$ is enough.
+      The wrong turn is to combine good denominators. $12$ is good for the fifth, $28$ is good for the third, and $84$ is a multiple of both. But with $84$ steps the fifth is $49.137$. From $12$ to $84$ the error, measured in steps, has grown by the factor $7$. Be honest about the ear. $\frac{49}{84}=\frac7{12}$ and $\frac{27}{84}=\frac9{28}$ are the old good fractions, so nothing sounds worse. But seven times as many steps have bought nothing for the fifth, and the measure of this page is the step. So a common denominator has to be found for both together. Then the unit square with the points of the fractional parts of $q\log_2\frac32$ and $q\log_2\frac54$, cut into small squares, shows the idea. This is the picture, for $q\le53$, with the point for $53$ close to a corner. There the numbers of steps are $31.003$ and $17.062$. Do one number first, by pigeonholes. The slightly better bound $\frac1{N+1}$ comes from one more trick, the two ends of the segment, and is not needed later. Then the cube. The proof that teaches most is this one. It finds something without saying where. For a tenth of a step the theorem allows $q\le100$, and $53$ is enough.
       The proof by mediants gets one sentence. The second wrong turn belongs to the criterion. One expects that fractions are the numbers that are easiest to approximate. But every other fraction stays at least $\frac1{bq}$ away from $\frac ab$. Drill: for $\frac25$ the list of the third skill is $\frac01,\frac11,\frac12,\frac13,\frac25$. Problem: x.nt.good-fractions.three-cosines. A computer finds that $7433$ is the first integer that works there, far below the bound.
-
-  - id: when-may-one-trust
-    question: Must a very good fraction show up in the continued fraction?
-    role: spine
-    answer: >-
-      Yes, if its error is below $\frac1{2q^2}$. One can say exactly when. Write $\frac pq$ as a continued fraction. There are two ways, and their numbers of digits differ by one. Take the one whose parity fits the side of $\alpha$ on which $\frac pq$ lies, and let $q'$ be the denominator that comes when the last digit is left out. Then $\frac pq$ is a convergent of the irrational number $\alpha$ exactly if the error is below $\frac1{q(q+q')}$.
-    opening: >-
-      Somebody divides two positive integers and shows you only the result on a display, $0.1353383459$. Its digits as a continued fraction are $0,7,2,1,1,2,1$ and then $1599743$. If one stops before the large digit, one gets $\frac{18}{133}$. This looks convincing. But may one be sure? Could another fraction with a small denominator hide behind the same ten decimals, one that the digits do not show?
-    able:
-      - decide for a given fraction and a given irrational number whether the fraction is a convergent, without calculating the digits of the number
-      - read off digits from an equation $\alpha=\frac{p\omega+p'}{q\omega+q'}$
-      - find the fraction behind a rounded decimal, and say up to which denominator it is the only one
-    needs:
-      approximations/what-euclid-writes-down: Both continued fractions of a rational number, and the product of matrices that belongs to a list of digits.
-      approximations/name-for-every-number: Convergents, their two sides and the determinant of two neighbours.
-    helps:
-      continued/what-can-be-promised: Errors are measured against $\frac1{q^2}$ there.
-    atoms: [nt.good-fractions.recognise, nt.good-fractions.exact-criterion, nt.units.half-square, nt.good-fractions.vahlen, nt.good-fractions.ford]
-    shows:
-      proofs: [nt.good-fractions.recognise.proof, nt.good-fractions.exact-criterion.proof, nt.good-fractions.vahlen.proof, nt.good-fractions.ford.proof]
-    leaves:
-      nt.continued-fractions.best: Being the best fraction up to some denominator is another way to be good. The inquiry on approximations says what it means, and the page can link it.
-    leads:
-      continued/which-numbers-resist: Among two neighbours one has an error below $\frac1{2q^2}$. Is there a better constant than $2$?
-      continued/when-end-alike: The equation of this page has integers and a determinant $\pm1$. What if the integers are arbitrary, with this determinant?
-      continued/what-end-of-period-solves: If $x^2-dy^2=\pm1$, then $\frac xy$ is so close to $\sqrt d$ that it must be a convergent.
-    note: >-
-      Two wrong turns, one in each direction. The first says that an error below $\frac1{q^2}$ is enough, since all convergents have it. But $\frac43$ has $9\,\bigl|\sqrt2-\frac43\bigr|=0.728$ and is no convergent of $\sqrt2$. The second says that all convergents have an error below $\frac1{2q^2}$. But $\frac{333}{106}$ has $q^2\bigl|\pi-\frac pq\bigr|=0.935$. What is true is that of two neighbours one has it. The heart of the page is the lemma nt.good-fractions.recognise. Whoever finds an equation of this shape with $\omega>1$ has found the digits. Its condition for $q=1$ belongs in a margin note, with the example of its remark. Then the exact criterion is a calculation. Solve for $\omega$ and ask when it is larger than $1$. The bound of Legendre follows, so the older proof of nt.units.half-square, by comparing denominators, is not needed. Mention it.
-      The picture is Ford's circles between $0$ and $1$ with the vertical line at $\sqrt2-1$. It enters the circles over $\frac01,\frac12,\frac25,\frac5{12}$ and passes beside those over $\frac11$ and $\frac13$. Draw the picture first, and prove what one sees on it afterwards. For the opening take any irrational number that the display allows. If a fraction with $q<70000$ is allowed too, its error is at most $10^{-10}$, which is less than $\frac1{2q^2}$. So it is a convergent of that number, and this is why the digits cannot miss it. That there is only one takes another line. Close with this, as problem x.nt.good-fractions.display.
 
   - id: which-numbers-resist
     question: Which numbers are hardest to approximate by fractions?
@@ -66,7 +64,7 @@ readings:
     answer: >-
       The golden number $\varphi$ is one of them. Every irrational number has infinitely many fractions with an error below $\frac1{\sqrt5\,q^2}$, at least one among any three successive convergents. For $\varphi$ no constant larger than $\sqrt5$ will do. As soon as infinitely many digits are not $1$, one can take $\sqrt8$, and for $\sqrt2$ this is the best constant.
     opening: >-
-      Take the error of a fraction times the square of its denominator. For $\pi$ and $\frac{355}{113}$ this is $0.0034$. For the golden number $\varphi=\frac{1+\sqrt5}2$ and its convergents $\frac53,\frac85,\frac{13}8,\frac{21}{13}$ it is $0.4377$, $0.4508$, $0.4458$, $0.4477$. These numbers do not fall. They swing around some number. Which one, and does any other irrational number behave still worse?
+      Take the error of a fraction times the square of its denominator. For $\pi$ and $\frac{355}{113}$ this is $0.0034$. For the golden number $\varphi=\frac{1+\sqrt5}2$ and its convergents $\frac53,\frac85,\frac{13}8,\frac{21}{13}$ it is $0.4377$, $0.4508$, $0.4458$, $0.4477$. These numbers do not fall. They swing around some number. Which one? And is there an irrational number for which they stay, from some fraction on, above a still larger number?
     able:
       - prove for a given irrational root of a quadratic equation with integer coefficients that no fraction comes closer than some $\frac c{q^2}$
       - find the best constant for a number whose digits are all equal
@@ -83,8 +81,8 @@ readings:
       continued/how-many-resist: The golden number and $\sqrt2$ keep all fractions at a distance of some $\frac c{q^2}$. How many numbers do?
       diophantine/which-chains-solutions-grow-from: The next constants belong to the numbers in the solutions of $x^2+y^2+z^2=3xyz$. This is a theorem of Markov, and the page only quotes it. There one sees why the solutions form a tree.
     note: >-
-      Let the reader find $\frac1{\sqrt5}=0.4472\ldots$ from the values in the opening. Part (b) of Hurwitz's theorem comes first, because it is easy and explains them. The integer $p^2-pq-q^2$ is not $0$, so its absolute value is at least $1$, and it is a product of the error and a number near $q\sqrt5$. Then part (a). The proof that teaches most is its first two steps. Two failures in a row push the quotient of the denominators above $0.618$. Three failures push two such quotients there and leave no room for the digit between them.
-      The wrong turn comes with $\sqrt8$. Hurwitz found one good fraction among any three neighbours, so one expects the same here. It breaks at $[1;1,1,1,2,2,2,\ldots]=1.6306\ldots$ For the convergents $1,2,\frac32$ the values are $0.63$, $0.36$ and $0.52$, all above $\frac1{\sqrt8}=0.353\ldots$ The first digits do not know that a $2$ will come. So "infinitely often" survives, and "among any three" does not. The picture is three rows of dots, the values for the convergents of $\pi$, $\sqrt2$ and $\varphi$, with lines at $\frac12$, $\frac1{\sqrt5}$ and $\frac1{\sqrt8}$. The remark on Markov's list of constants is quoted, not proved. Say so. The golden number is not alone, since every number whose digits end in ones is just as bad. The next page explains this. Problem: x.nt.continued-fractions.constant-digits.
+      Let the reader find $\frac1{\sqrt5}=0.4472\ldots$ from the values in the opening. Part (b) of Hurwitz's theorem comes first, because it is easy and explains them. The integer $p^2-pq-q^2$ is not $0$, so its absolute value is at least $1$, and it is the product of $q^2$ times the error and a number near $\sqrt5$. Then part (a). The proof that teaches most is its first two steps. Two failures in a row push the quotient of the denominators above $0.618$. Three failures push two such quotients there and leave no room for the digit between them.
+      The wrong turn comes with $\sqrt8$. Hurwitz found one good fraction among any three neighbours, so one expects the same here. It breaks at $[1;1,1,1,2,2,2,\ldots]=1.6306\ldots$ For the convergents $1,2,\frac32$ the values are $0.631$, $0.369$ and $0.522$, all above $\frac1{\sqrt8}=0.353\ldots$ The first digits do not know that a $2$ will come. So "infinitely often" survives, and "among any three" does not. The picture is three rows of dots, the values for the convergents of $\pi$, $\sqrt2$ and $\varphi$, with lines at $\frac12$, $\frac1{\sqrt5}$ and $\frac1{\sqrt8}$. The remark on Markov's list of constants is quoted, not proved. Say so. The golden number is not alone, since every number whose digits end in ones is just as bad. The next page explains this. Problem: x.nt.continued-fractions.constant-digits.
 
   - id: when-end-alike
     question: When do two numbers have the same digits from some place on?
@@ -92,16 +90,17 @@ readings:
     answer: >-
       Two irrational numbers $\alpha$ and $\beta$ do exactly if $\beta=\frac{a\alpha+b}{c\alpha+d}$ with integers $a,b,c,d$ and $ad-bc=\pm1$. The places need not have the same number in both lists. Such numbers also resist fractions equally well.
     opening: >-
-      Let $\varphi=[1;1,1,1,\ldots]$ be the golden number. The number $\frac{3\varphi+7}{2\varphi+5}$ has the digits $1,2,3,1,1,1,1,\ldots$ And $\frac{3\sqrt2+1}{2\sqrt2+1}$ has the digits $1,2,1,2,2,2,2,\ldots$, while $\sqrt2=[1;2,2,2,\ldots]$. After a short disturbance the old digits come back. But $2\sqrt2$, which looks much simpler, has $2,1,4,1,4,1,4,\ldots$ for ever. What do the first two do gently that doubling does roughly?
+      Let $\varphi=[1;1,1,1,\ldots]$ be the golden number. The number $\frac{3\varphi+7}{2\varphi+5}$ has the digits $1,2,3,1,1,1,1,\ldots$ And $\frac{3\sqrt2+1}{2\sqrt2+1}$ has the digits $1,2,1,2,2,2,2,\ldots$, while $\sqrt2=[1;2,2,2,\ldots]$. After a short disturbance the old digits come back. But $2\sqrt2$, which looks much simpler, has $2,1,4,1,4,1,4,\ldots$ for ever. And doubling $\frac{\sqrt2}2=[0;1,2,2,2,\ldots]$ gives $\sqrt2$ and does no harm. Which operations with whole numbers keep the end?
     able:
       - find a matrix with determinant $\pm1$ that carries one number to another if their digits agree from some place on
-      - show that two given numbers do not end alike
+      - show that two given numbers do not end alike, by their lists, by their constants or by the determinant
       - explain where the proof uses the determinant
     needs:
       continued/when-may-one-trust: Whoever finds an equation $\alpha=\frac{p\omega+p'}{q\omega+q'}$ with the right inequalities has found digits.
-      continued/what-can-be-promised: Every irrational number has infinitely many fractions with an error below $\frac1{q^2}$.
+      approximations/name-for-every-number: A number written with its convergents and the rest, the bound for their errors, and that equal lists belong to equal numbers.
       approximations/what-euclid-writes-down: The matrix of a list of digits.
     helps:
+      continued/what-can-be-promised: Every irrational number has infinitely many fractions with an error below $\frac1{q^2}$. This is also seen from its convergents.
       continued/which-numbers-resist: The constants for $\varphi$ and for $\sqrt2$. The page shows that they belong to all numbers with the same end.
     atoms: [nt.good-fractions.same-end, nt.good-fractions.same-constant]
     shows:
@@ -111,22 +110,110 @@ readings:
       continued/when-repeat: What if a number has the same end as itself, but moved by some places?
       trees/why-modular-group-free-product: The matrices of determinant $1$, up to sign, are built from one of order two and one of order three, without any further relation. There too a matrix is a word that can be read in one way. The two theorems speak of almost the same group, and neither proves the other.
     note: >-
-      The wrong turn is to say that one only adds and multiplies by whole numbers, so the end changes little. Doubling has the determinant $2$. The proof breaks there at the determinant of the new pair of fractions. If $\frac pq$ and $\frac{p'}{q'}$ are neighbours, $pq'-p'q$ is $\pm1$, and after doubling it is $\pm2$. That the ends of $\sqrt2$ and $2\sqrt2$ really differ is seen from the two lists. In general a determinant $\pm2$ does not forbid equal ends, because another matrix may do it. So say "the proof breaks", and not more.
-      The proof that teaches most is the way from the matrix to the digits. The new denominators are $(c\alpha+d)q_k$ up to a bounded error. Far out the matrix is drowned by $q_k$, the new denominators are in the right order, and the lemma of an earlier page reads off the digits. The picture is two strips of digits, one above the other, that lock after a few places, and the matrix between them. The theorem on the constant has a proof without digits. The matrix moves the fractions near $\alpha$ to fractions near $\beta$. Do it second. The letter $c$ means an entry of the matrix here and a constant on the page before, so rename one of them. Drill: find a matrix that carries $\varphi$ to $[0;2,1,1,1,\ldots]$. Problem: x.nt.good-fractions.golden-multiples.
+      The wrong turn is to say that one only adds and multiplies by whole numbers, so the end changes little. Doubling has the determinant $2$. The proof breaks there at the determinant of the new pair of fractions. If $\frac pq$ and $\frac{p'}{q'}$ are neighbours, $pq'-p'q$ is $\pm1$, and after doubling it is $\pm2$. That the ends of $\sqrt2$ and $2\sqrt2$ really differ is seen from the two lists. In general a determinant $\pm2$ does not forbid equal ends, because another matrix may do it. $\sqrt2$ is twice $\frac{\sqrt2}2$ and also one over it. So say "the proof breaks", and not more.
+      The proof that teaches most is the way from the matrix to the digits. The new denominators are $(c\alpha+d)q_k$ up to a bounded error. Far out the matrix is drowned by $q_k$, the new denominators are in the right order, and the lemma of an earlier page reads off the digits. The picture is two strips of digits, one above the other, that lock after a few places, and the matrix between them. In the opening everything settles at once. So show also $\frac{5\varphi-8}{-3\varphi+5}$, where the new denominators are $2,-1,1,0,1,1,2,3,5,\ldots$ and take some steps to come into order, because $5-3\varphi=0.146$ is small. The theorem on the constant has a proof without digits. The matrix moves the fractions near $\alpha$ to fractions near $\beta$. Do it second, and use it. $\varphi$ has the constant $\sqrt5$ and $\sqrt2$ has $\sqrt8$, so they do not end alike. The converse is false, since $[0;1,2,3,4,\ldots]$ and $[0;2,4,6,8,\ldots]$ both have the constant $\infty$. The letter $c$ means an entry of the matrix here and a constant on an earlier page, so call the constant $\kappa$ on both. Drill: find a matrix that carries $\varphi$ to $[0;2,1,1,1,\ldots]$. There are many, and the key must say how to test one. Problem: x.nt.good-fractions.golden-multiples.
+
+  - id: when-repeat
+    question: When do the digits repeat?
+    role: spine
+    answer: >-
+      From some place on exactly for the irrational roots of quadratic equations with integer coefficients. The numbers that remain after each step satisfy quadratic equations with one and the same discriminant and with bounded coefficients. There are only finitely many of these, so one of the numbers returns. A period is an integer matrix with determinant $\pm1$ that leaves the number in its place, and up to sign all such matrices are powers of one.
+    opening: >-
+      $\sqrt7=[2;1,1,1,4,1,1,1,4,\ldots]$ and $\sqrt[3]2=[1;3,1,5,1,1,4,1,1,8,1,14,1,10,\ldots]$. The first list repeats. A calculation shows it, because the number that remains after one step, $\frac{2+\sqrt7}3$, remains again after five. In the other no one has found a rule. Is $\sqrt7$ a lucky case? For which numbers can one know, before any calculation, that the list will repeat?
+    able:
+      - find all digits of a number $\frac{P+\sqrt d}Q$ by calculating with integers only
+      - find the number that belongs to a list with a period
+      - find a matrix of integers with determinant $\pm1$ that leaves such a number in its place, and with it all others
+    needs:
+      continued/when-may-one-trust: Digits are read off from a matrix.
+      approximations/name-for-every-number: A number written with its convergents and the number that remains.
+    helps:
+      continued/when-end-alike: A number with a period has the same end as itself, moved.
+      subgroups/test: The matrices that leave a number in its place form a group.
+    atoms: [nt.units.periodic, nt.good-fractions.symmetries]
+    shows:
+      proofs: [nt.units.periodic.proof, nt.good-fractions.symmetries.proof]
+    leads:
+      continued/what-end-of-period-solves: The matrices with determinant $\pm1$ that leave $\sqrt d$ in its place solve an equation in integers.
+      continued/what-continued-fraction-e: A list can have a rule without repeating. Is there a number whose list one can write down in this way?
+      hyperbolic/what-motions: A matrix with determinant $1$ whose trace is larger than $2$ moves the half plane along one line. Its two ends are the two numbers that the matrix leaves in their place.
+      thue/why-there-finitely-many-solutions: Why this proof does not work for $\sqrt[3]2$ is one question. How close fractions can come to it is another, and there one learns a bound.
+    note: >-
+      The wrong turn is to remember that decimals which repeat belong to fractions, and to expect something as simple. Repetition gives $\beta=\frac{p\beta+p'}{q\beta+q'}$, and with $q>0$ this is an equation of degree two. The proof that teaches most is Lagrange's. The coefficients are integers and bounded, so there are finitely many equations, so a number returns. Show also that every rest of $\sqrt d$ is $\frac{P+\sqrt d}Q$ with integers $P,Q$, as in the third step of nt.good-fractions.mirror.proof. The next pages use it. Do it for $\sqrt7$ with a table of all equations first. Then try it for $\sqrt[3]2$ and see where it breaks. The equations of the remaining numbers have degree three. An error below $\frac1{q^2}$ bounds only $\frac1q|p^3-2q^3|$, and the integers $p^3-2q^3$ themselves are free to grow. For $\frac{29}{23}$ one gets $55$ and for $\frac{286}{227}$ one gets $-510$. This says that the proof fails. That the digits of $\sqrt[3]2$ do not repeat follows from the other direction, since it is no root of a quadratic equation.
+      The picture is a graph for $\sqrt7$, a tail that runs into a circle with four stations, each with its number and its equation. Part (b) of nt.units.periodic, on lists that repeat from the beginning, is used on the next two pages, so give it its full proof. Then the matrices. If the group is new for the reader, the statement can be read without the word: all such matrices are $\pm\eta^k$. Problem: x.nt.good-fractions.short-periods.
+
+  - id: what-end-of-period-solves
+    question: Why can the smallest solution of $x^2-dy^2=1$ be so large?
+    role: spine
+    answer: >-
+      Because it stands at the end of the first period of $\sqrt d$, or of the second if the length of the period is odd. The convergents just before the ends of the periods are the only solutions of $x^2-dy^2=\pm1$ in positive integers. The first one, written as $x+y\sqrt d$, is the product of the numbers that remain at the steps of one period, and all others are its powers. Each factor is less than $2\sqrt d$. So a solution that is huge beside $d$ needs a long period. The value $-1$ occurs exactly if the length of the least period is odd.
+    opening: >-
+      $31^2-60\cdot4^2=1$ and $63^2-62\cdot8^2=1$. For $61$ the smallest solution of $x^2-61y^2=1$ in positive integers has $x=1766319049$ and $y=226153980$. Fermat asked for this solution in 1657. A solution makes $\frac xy$ a very good fraction for $\sqrt d$, so it must stand in the continued fraction. What do the digits of $\sqrt{61}$ have that those of its two neighbours have not?
+    able:
+      - find the smallest solution of $x^2-dy^2=1$ from the digits of $\sqrt d$, and from it all others
+      - decide by the digits whether $x^2-dy^2=-1$ has a solution
+      - explain why remainders cannot always decide this
+    needs:
+      continued/when-repeat: The digits of $\sqrt d$ repeat, and which lists repeat from the beginning. The numbers that remain are $\frac{P+\sqrt d}Q$ with integers.
+      continued/when-may-one-trust: A fraction with an error below $\frac1{2q^2}$ is a convergent.
+      division/what-remainders-keep: Two congruences with coprime moduli can be solved together, and a number coprime to the modulus has an inverse.
+    helps:
+      remainders/when-every-clock-agrees: Other equations that have solutions modulo every number and none in integers.
+      continued/what-can-be-promised: Pigeonholes also prove that there is a solution, without finding it.
+    atoms: [nt.units.pell-fraction, nt.good-fractions.product-of-rests, nt.approx.pell-all]
+    shows:
+      proofs: [nt.units.pell-fraction.proof, nt.good-fractions.product-of-rests.proof, nt.approx.pell-all.proof]
+      refutes: [nt.good-fractions.false-minus-one]
+      examples: [nt.good-fractions.false-minus-one.witness]
+    leaves:
+      nt.approx.pell: That there is a solution with $+1$ follows here from the period. The proof by pigeonholes is another way, and the page names it.
+      nt.units.real-quadratic: Units with halves, such as $\frac{39+5\sqrt{61}}2$, belong to the integers of a field and to the inquiry on ideals.
+    leads:
+      continued/what-period-backwards: Whether the length of the period is odd decides about $-1$. What else does the middle of an odd period know?
+      ideals/how-many-units: The solutions are units among the numbers $x+y\sqrt d$. For other fields Dirichlet's theorem says how many units are needed to get all.
+      undecidable-math/which-sets-equations-describe: The solutions grow like powers. So polynomial equations can speak of powers, and this is a step on the way to equations about which no procedure decides. It is logic.diagonal.exponential-diophantine.
+    note: >-
+      The table that carries the page has the digits in one row and the values $p_k^2-dq_k^2$ below. For $61$ they are $-12,3,-4,9,-5,5,-9,4,-3,12,-1$, and for $62$ they are $-13,2,-13,1$. The reader sees that $\pm1$ appears only at the end, and that the values are, up to sign, the denominators of the numbers that remain. Then the sizes. The period of $62$ has $4$ factors with the product $125.99\ldots$, that of $60$ has $4$ with the product $61.98\ldots$, and that of $61$ has $11$ with the product $59436.00\ldots$ As $11$ is odd, this gives $-1$ first, $29718^2-61\cdot3805^2=-1$. The square of $29718+3805\sqrt{61}$ is the solution. A long period is not the only way to a large solution, since large digits help too. And why the period of $61$ is long is another question, which the page leaves open. The proof that teaches most is the one for the product. It is three lines long and answers the question. The proof that nothing fits between two neighbouring powers, because one may divide, is shown second, for $+1$ alone. The matrices with the rows $x,dy$ and $y,x$ leave $\sqrt d$ in its place, and this is a third way to see it, for a margin note.
+      The wrong turn is to think that $-1$ is a matter of remainders. Remainders do explain the opening. $x^2-60y^2=-1$ is impossible modulo $4$ and $x^2-62y^2=-1$ is impossible modulo $8$. For $61$ no modulus objects, and there is a solution. Now try $34$. The table for $\sqrt{34}$ has the values $-9,2,-9,1$, and $-1$ does not appear. But $5^2-34=-9$ and $3^2-34=-25$. Divide by $9$ and by $25$. The fractions $\frac53,\frac13$ and $\frac35,\frac15$ solve the equation with $-1$. For each prime power one of the two pairs can be read as remainders, so there is a solution modulo every number. The picture shows the hyperbolas $x^2-2y^2=1$ and $x^2-2y^2=-1$ with the points $(1,1),(3,2),(7,5),(17,12)$. The step is multiplication by $1+\sqrt2$, and it changes from one curve to the other. Fermat put $61$ to his countryman Frénicle. Brouncker found a general method in answer to a challenge to the English. Bhāskara had solved the case $61$ in India centuries earlier. Look up sources. Problem: x.nt.good-fractions.twenty-nine. The problem x.nt.units.sixty-one of the library has the numbers of the opening, and its solution uses units with halves.
+
+  - id: what-period-backwards
+    question: What does one see if one reads a period backwards?
+    role: tangent
+    answer: >-
+      If the digits of $\alpha$ repeat from the beginning and $\bar\alpha$ is the other root of its equation, then the period read backwards belongs to $-\frac1{\bar\alpha}$. The digits of $\sqrt d$ repeat only after the first one. The period that follows ends in twice this first digit, and what stands before the last digit is the same backwards. If the length of the period is odd, a number in its middle writes $d$ as a sum of two squares. For a prime that is $1$ modulo $4$ the length is always odd.
+    opening: >-
+      $\sqrt{1009}=[31;1,3,3,1,62,1,3,3,1,62,\ldots]$. The digits $1,3,3,1$ before $62$ are the same backwards. Calculate them one by one. In the middle, before the second $3$, the number $\frac{28+\sqrt{1009}}{15}$ remains. And $28^2+15^2=1009$. Is this an accident?
+    able:
+      - write a prime that is $1$ modulo $4$ as a sum of two squares from the digits of its square root
+      - find the list of $-\frac1{\bar\alpha}$ from the list of $\alpha$
+      - say what goes wrong if the length of the period is even
+    needs:
+      continued/when-repeat: Lists that repeat from the beginning, and the matrix of a period.
+      continued/what-end-of-period-solves: The value $-1$ occurs exactly if the length of the period is odd, and there is always a solution with $+1$.
+      division/why-one-factorisation: Exponents of primes. From them it follows in two lines that coprime factors of a square are squares, and the page gives these lines.
+    atoms: [nt.good-fractions.mirror, nt.good-fractions.minus-one-prime]
+    shows:
+      proofs: [nt.good-fractions.mirror.proof, nt.good-fractions.minus-one-prime.proof]
+      examples: [nt.good-fractions.eg-backwards]
+    leads:
+      sums-squares/when-prime-sum-two-squares: This is one more proof that every prime which is $1$ modulo $4$ is a sum of two squares, and it is a method of calculation. There one meets shorter proofs.
+    note: >-
+      The wrong turn is to hope that every $d$ gives two squares. $\sqrt7$ has the period $1,1,1,4$ of even length. The axis of symmetry passes through a digit and not between two digits, and no number in the period is its own mirror image. The other direction fails too. $34=5^2+3^2$ has the period $1,4,1,10$ of even length. The proof that teaches most is part (c), a few lines from the symmetry to $\frac{P^2-d}{Q^2}=-1$. For the mirror one needs only that the matrices of the digits are symmetric, so that transposing a product reverses it. The word transpose may be new. It is enough to exchange the two entries outside the diagonal and to check the rule on one product.
+      For primes the proof with the smallest solution looks like magic. Do it with $13$, where $649^2-13\cdot180^2=1$ and $\frac{649-1}2=18^2$, $\frac{649+1}2=13\cdot5^2$. The picture is the period of $1009$ on a circle with its axis. Close with $61$ by hand. After six steps the number $\frac{6+\sqrt{61}}5$ remains, and $61=6^2+5^2$.
 
   - id: how-many-resist
     question: How rare are numbers that keep all fractions at a distance?
     role: spine
     answer: >-
-      A number $\alpha$ keeps every fraction $\frac pq$ at a distance of at least $\frac c{q^2}$, for some $c>0$, exactly if its digits are bounded. There are uncountably many such numbers. But together they have length zero, because at each place the digits above $M$ take at least the share $\frac1{M+1}$ of what is left.
+      An irrational number $\alpha$ keeps every fraction $\frac pq$ at a distance of at least $\frac c{q^2}$, for some $c>0$, exactly if its digits are bounded. There are uncountably many such numbers. But together they have length zero, because at each place the digits above $M$ take at least the share $\frac1{M+1}$ of what is left.
     opening: >-
-      Put a finger on the line between $0$ and $1$. The chance that the first digit after $0$ in the continued fraction of this number is at most $4$ is $8$ in $10$. The chance that the first eight digits are all at most $4$ is about $8$ in $100$. Yet the numbers one meets first, $\sqrt2$ and the golden number, never have a digit above $2$. Are they exceptions, or was the finger unlucky?
+      Put a finger on the line between $0$ and $1$. The chance that the first digit after $0$ in the continued fraction of this number is at most $4$ is $8$ in $10$. The chance that the first eight digits are all at most $4$ is about $8$ in $100$. Eight independent tries would give $17$ in $100$. Yet the numbers one meets first, $\sqrt2$ and the golden number, never have a digit above $2$. How exceptional are they? Large digits mean good fractions, so this asks how many numbers keep all fractions at a distance.
     able:
       - decide from the digits whether a number keeps all fractions at a distance of some $\frac c{q^2}$
       - bound the length of a set of numbers that is described by a rule for the digits
       - explain how a set can be uncountable and still have length zero
     needs:
-      approximations/name-for-every-number: The error of a convergent, that no other fraction does better below the next denominator, and that every list of positive digits belongs to a number.
+      approximations/name-for-every-number: The error of a convergent, that for no denominator $q$ below the next one $|q\alpha-p|$ is smaller than for the convergent, and that every list of positive digits belongs to a number.
       sizes/what-always-larger: The lists of ones and twos cannot be counted.
       continued/when-may-one-trust: Every remainder larger than $1$ gives a number with the given first digits.
     helps:
@@ -140,8 +227,8 @@ readings:
       continued/two-that-resist: The set has length zero. Can it still be large in another sense?
       ergodic/which-digits-typical: Almost every number has unbounded digits. There one learns how often each digit occurs in almost every number.
       lattices-flow/what-space-lattices: A number keeps its distance exactly if the lattice that belongs to it stays in a compact set while one direction is stretched and the other one is shrunk. This is Dani's theorem, geo.lattice.dani.
-      thue/why-there-finitely-many-solutions: Irrational roots of quadratic equations keep their distance. For roots of irreducible equations of higher degree one proves weaker bounds, and Thue's theorem is one of them.
-      baire/what-does-most-mean: A set of length zero can still contain most points in another sense of the word. This one does not, but there one sees such a set.
+      thue/why-there-finitely-many-solutions: Irrational roots of quadratic equations with integer coefficients keep their distance. For roots of irreducible equations of higher degree one proves weaker bounds, and Thue's theorem is one of them.
+      baire/what-does-most-mean: A set of length zero can still contain most points in another sense of the word. There one sees such a set.
     note: >-
       The wrong turn is to say that each place allows four digits, for ever, that this is as rich as binary digits, and that so the set must have a length. It breaks at the word share. At each place at least $\frac15$ of every interval is lost, and $\bigl(\frac45\bigr)^n$ tends to $0$. For eight places the bound is $0.17$, and the true value is $0.08$. The proof that teaches most is this one, with the formula for the distance from the last convergent. Say what length zero means before it is used. The set lies in intervals whose total length is as small as one likes, and countably many such sets together are again one.
       The proof in nt.continued-fractions.bounded takes part (b) from a theorem on typical digits, which is much deeper. Take it from nt.good-fractions.shares instead, and give only the steps for (a) and (c). The picture is the interval from $0$ to $1$ with the numbers whose first, second or third digit is above $4$ removed, magnified once. The refuted claim is short. A list written by hand can do what almost no number does, and its average swings between $\frac43$ and $\frac53$. For $\sqrt[3]2=[1;3,1,5,1,1,4,1,1,8,\ldots]$ nobody knows whether the digits are bounded, and for no real algebraic number of degree at least three is this known. Among its first $36$ digits is $534$. Look up the state of this question on the day of writing. Problem: x.nt.good-fractions.missing-digit.
@@ -152,11 +239,11 @@ readings:
     answer: >-
       Yes. Every real number is the sum of an integer and two irrational numbers between $0$ and $1$ whose digits are all at most $4$. These numbers form a set of length zero, but their sums fill an interval that is longer than $1$. The proof cuts two intervals again and again and always cuts the one whose next gap is longer.
     opening: >-
-      The digits of $\pi$ are $3,7,15,1,292,\ldots$ But $\pi=2+x+y$ with $x=[0;1,1,3,1,1,2,1,\ldots]$ and $y=[0;1,1,2,1,1,1,1,\ldots]$, and one can go on for ever so that neither $x$ nor $y$ needs a digit above $4$. A finger on the line never meets such an $x$. Is $\pi$ a lucky case?
+      The digits of $\pi$ are $3,7,15,1,292,\ldots$ But $\pi=2+x+y$ with $x=[0;1,1,3,1,1,2,1,\ldots]$ and $y=[0;1,1,2,1,1,1,1,\ldots]$, and one can go on for ever so that neither $x$ nor $y$ needs a digit above $4$. The chance that a finger on the line meets such an $x$ is zero. Is $\pi$ a lucky case?
     able:
       - write a given number, to any accuracy, as an integer plus two numbers with small digits
       - carry the proof over to Cantor's set
-      - explain why the length of a set says nothing about the length of its sums
+      - give a set of length zero whose sums fill an interval, and one whose sums have length zero
     needs:
       continued/how-many-resist: The numbers with given first digits fill an interval, with a formula for its length, and those with bounded digits have length zero.
     atoms: [nt.good-fractions.hall]
@@ -167,104 +254,17 @@ readings:
       baire/what-does-most-mean: What else can a set of length zero contain?
     note: >-
       The wrong turn is to say that zero and zero is zero. But the sums belong to pairs, and the pairs are a set in the plane. The sum looks at it along a diagonal. The picture is this set of pairs, two stages of it, with a line $x+y=z$ that always meets one of the small rectangles. The proof that teaches most is the idea of the second step. If a gap is cut out of one interval and is not longer than the other interval, then no sum is lost. Do Cantor's set first, where the gap is exactly as long as the pieces beside it, or leave it as the problem. Then show that the gaps here are shorter than the pieces, with the table of the fourth step. Prove one row of it and give the others.
-      The step that is easily lost is the rule for the order. After a cut the next gap of the smaller piece must not be longer than the other interval, and this is why the longer gap is always cut first. Marshall Hall proved the theorem in 1947. Look up the date and the title. Problem: x.nt.good-fractions.cantor-sums.
-
-  - id: when-repeat
-    question: When do the digits repeat?
-    role: spine
-    answer: >-
-      From some place on exactly for the irrational roots of quadratic equations with integer coefficients. The numbers that remain after each step satisfy quadratic equations with one and the same discriminant and with bounded coefficients. There are only finitely many of these, so one of the numbers returns. A period is an integer matrix with determinant $\pm1$ that leaves the number in its place, and up to sign all such matrices are powers of one.
-    opening: >-
-      $\sqrt7=[2;1,1,1,4,1,1,1,4,\ldots]$ and $\sqrt[3]2=[1;3,1,5,1,1,4,1,1,8,1,14,1,10,\ldots]$. One list repeats, as far as one looks. In the other no one has found a rule. Both numbers are roots, one of a square and one of a cube. How can so small a difference matter, and how can one be sure that the first list goes on like this for ever?
-    able:
-      - find all digits of a number $\frac{P+\sqrt d}Q$ by calculating with integers only
-      - find the number that belongs to a list with a period
-      - find a matrix that leaves such a number in its place, and with it all others
-    needs:
-      continued/when-may-one-trust: Digits are read off from a matrix.
-      approximations/name-for-every-number: A number written with its convergents and the number that remains.
-    helps:
-      continued/when-end-alike: A number with a period has the same end as itself, moved.
-      subgroups/test: The matrices that leave a number in its place form a group.
-    atoms: [nt.units.periodic, nt.good-fractions.symmetries]
-    shows:
-      proofs: [nt.units.periodic.proof, nt.good-fractions.symmetries.proof]
-    leads:
-      continued/what-end-of-period-solves: The matrices that leave $\sqrt d$ in its place solve an equation in integers.
-      continued/what-continued-fraction-e: A list can have a rule without repeating. Is there a number whose list one can write down in this way?
-      hyperbolic/what-motions: A matrix with determinant $1$ whose trace is larger than $2$ moves the half plane along one line. Its two ends are the two numbers that the matrix leaves in their place.
-      thue/why-there-finitely-many-solutions: Why this proof does not work for $\sqrt[3]2$ is one question. How close fractions can come to it is another, and there one learns a bound.
-    note: >-
-      The wrong turn is to remember that decimals which repeat belong to fractions, and to expect something as simple. Repetition gives $\beta=\frac{p\beta+p'}{q\beta+q'}$, and with $q>0$ this is an equation of degree two. The proof that teaches most is Lagrange's. The coefficients are integers and bounded, so there are finitely many equations, so a number returns. Do it for $\sqrt7$ with a table of all equations first. Then try it for $\sqrt[3]2$ and see where it breaks. The equations of the remaining numbers have degree three. An error below $\frac1{q^2}$ bounds only $\frac1q|p^3-2q^3|$, and the integers $p^3-2q^3$ themselves are free to grow. For $\frac{29}{23}$ one gets $55$ and for $\frac{286}{227}$ one gets $-510$. This says that the proof fails. That the digits of $\sqrt[3]2$ do not repeat follows from the other direction, since it is no root of a quadratic equation.
-      The picture is a graph for $\sqrt7$, a tail that runs into a circle with four stations, each with its number and its equation. Part (b) of nt.units.periodic, on lists that repeat from the beginning, is used on the next two pages, so give it its full proof. Then the matrices. If the group is new for the reader, the statement can be read without the word: all such matrices are $\pm\eta^k$. Problem: x.nt.good-fractions.short-periods.
-
-  - id: what-end-of-period-solves
-    question: Why can the smallest solution of $x^2-dy^2=1$ be so large?
-    role: spine
-    answer: >-
-      Because it stands at the end of the first period of $\sqrt d$, or of the second if the length of the period is odd. The convergents just before the ends of the periods are the only solutions of $x^2-dy^2=\pm1$ in positive integers, and all come from the first by taking powers. The denominators grow at every step, so a long period makes the first solution large. The value $-1$ occurs exactly if the length of the least period is odd.
-    opening: >-
-      $31^2-60\cdot4^2=1$ and $63^2-62\cdot8^2=1$. For $61$ the smallest solution of $x^2-61y^2=1$ in positive integers has $x=1766319049$ and $y=226153980$. What does $61$ have that its two neighbours have not? Fermat asked for this solution in 1657.
-    able:
-      - find the smallest solution of $x^2-dy^2=1$ from the digits of $\sqrt d$, and from it all others
-      - decide by the digits whether $x^2-dy^2=-1$ has a solution
-      - explain why remainders cannot always decide this
-    needs:
-      continued/when-repeat: The digits of $\sqrt d$ repeat, and which lists repeat from the beginning.
-      continued/when-may-one-trust: A fraction with an error below $\frac1{2q^2}$ is a convergent.
-      division/what-remainders-keep: Two congruences with coprime moduli can be solved together.
-    helps:
-      remainders/when-every-clock-agrees: Other equations that have solutions modulo every number and none in integers.
-      continued/what-can-be-promised: Pigeonholes also prove that there is a solution, without finding it.
-    atoms: [nt.units.pell-fraction, nt.approx.pell, nt.approx.pell-all]
-    shows:
-      proofs: [nt.units.pell-fraction.proof, nt.approx.pell-all.proof]
-      refutes: [nt.good-fractions.false-minus-one]
-      examples: [nt.good-fractions.false-minus-one.witness]
-    leaves:
-      nt.units.real-quadratic: Units with halves, such as $\frac{39+5\sqrt{61}}2$, belong to the integers of a field and to the inquiry on ideals.
-    leads:
-      continued/what-period-backwards: Whether the length of the period is odd decides about $-1$. What else does the middle of an odd period know?
-      ideals/how-many-units: The solutions are units among the numbers $x+y\sqrt d$. For other fields Dirichlet's theorem says how many units are needed to get all.
-      undecidable-math/which-sets-equations-describe: The solutions grow like powers. So polynomial equations can speak of powers, and this is a step on the way to equations about which no procedure decides. It is logic.diagonal.exponential-diophantine.
-    note: >-
-      The periods of $\sqrt{60}$, $\sqrt{61}$ and $\sqrt{62}$ have the lengths $4$, $11$ and $4$. Let the reader calculate them. The answer to the opening has two parts. The period of $61$ is long, and its length is odd, so its end gives $-1$ first, $29718^2-61\cdot3805^2=-1$. The square of $29718+3805\sqrt{61}$ is the solution. Do not say that a long period is the only reason, since large digits make the denominators grow too. The proof that teaches most is the one that all solutions are powers. Between two neighbouring powers nothing fits, because one may divide. The other way to see this is by the matrices of the page before. The matrix with the rows $x,dy$ and $y,x$ leaves $\sqrt d$ in its place, and every matrix with determinant $\pm1$ that does so has this form.
-      The wrong turn is to think that $-1$ is a matter of remainders. $x^2-34y^2=-1$ has a solution modulo every number, because $\bigl(\frac53\bigr)^2-34\bigl(\frac13\bigr)^2=-1$ and $\bigl(\frac35\bigr)^2-34\bigl(\frac15\bigr)^2=-1$. For each modulus one of the two fractions can be read modulo each of its prime powers. But the period of $\sqrt{34}$ is $1,4,1,10$, of even length. That there is always a solution with $+1$ follows from the period. The proof of nt.approx.pell by pigeonholes is another way, and the page names it. The picture is the hyperbola $x^2-2y^2=1$ with the first solutions, and an arrow from each to the next. In Europe Brouncker answered Fermat. Bhāskara had solved the case $61$ in India centuries earlier. Problem: x.nt.units.sixty-one. Solve it with the end of the first period. The solution in the library uses units with halves, and is a second way.
-
-  - id: what-period-backwards
-    question: What does one see if one reads a period backwards?
-    role: tangent
-    answer: >-
-      If the digits of $\alpha$ repeat from the beginning and $\bar\alpha$ is the other root of its equation, then the period read backwards belongs to $-\frac1{\bar\alpha}$. For $\sqrt d$ it gives the same list again, apart from the last digit, which is twice the first one of $\sqrt d$. If the length of the period is odd, a number in its middle writes $d$ as a sum of two squares. For a prime that is $1$ modulo $4$ the length is always odd.
-    opening: >-
-      $\sqrt{1009}=[31;1,3,3,1,62,1,3,3,1,62,\ldots]$. Calculate the digits one by one. After three steps the number $\frac{28+\sqrt{1009}}{15}$ remains. And $28^2+15^2=1009$. Is this an accident?
-    able:
-      - write a prime that is $1$ modulo $4$ as a sum of two squares from the digits of its square root
-      - find the list of $-\frac1{\bar\alpha}$ from the list of $\alpha$
-      - say what goes wrong if the length of the period is even
-    needs:
-      continued/when-repeat: Lists that repeat from the beginning, and the matrix of a period.
-      continued/what-end-of-period-solves: The value $-1$ occurs exactly if the length of the period is odd, and there is always a solution with $+1$.
-      division/why-one-factorisation: Coprime factors of a square are squares, by exponents of primes.
-    atoms: [nt.good-fractions.mirror, nt.good-fractions.minus-one-prime]
-    shows:
-      proofs: [nt.good-fractions.mirror.proof, nt.good-fractions.minus-one-prime.proof]
-      examples: [nt.good-fractions.eg-backwards]
-    leads:
-      sums-squares/when-prime-sum-two-squares: This is one more proof that every prime which is $1$ modulo $4$ is a sum of two squares, and it is a method of calculation. There one meets shorter proofs.
-    note: >-
-      The wrong turn is to hope that every $d$ gives two squares. $\sqrt7$ has the period $1,1,1,4$ of even length. The axis of symmetry passes through a digit and not between two digits, and no number in the period is its own mirror image. The other direction fails too. $34=5^2+3^2$ has the period $1,4,1,10$ of even length. The proof that teaches most is part (c), a few lines from the symmetry to $\frac{P^2-d}{Q^2}=-1$. For the mirror one needs only that the matrices of the digits are symmetric, so that transposing a product reverses it. The word transpose may be new. It is enough to exchange the two entries outside the diagonal and to check the rule on one product.
-      For primes the proof with the smallest solution looks like magic. Do it with $13$, where $649^2-13\cdot180^2=1$ and $\frac{649-1}2=18^2$, $\frac{649+1}2=13\cdot5^2$. The picture is the period of $1009$ on a circle with its axis. Close with $61$ by hand. After six steps the number $\frac{5+\sqrt{61}}6$ remains, and $61=5^2+6^2$.
+      The step that is easily lost is the rule for the order. After a cut in the first interval it is shorter, and the gap that waits in the second one must still not be longer than it. The new piece is at least as long as the gap that was just cut out. So it is enough that this gap was the longer one of the two. Marshall Hall proved the theorem in 1947, in "On the sum and product of continued fractions". It has been proved since that $4$ cannot be replaced by $3$. Quote this with its source. Problem: x.nt.good-fractions.cantor-sums.
 
   - id: what-continued-fraction-e
     question: Why do the digits of $e$ have a pattern?
     role: spine
     answer: >-
-      Because $\frac{e+1}{e-1}$ has the simpler list $2,6,10,14,\ldots$ A sequence of positive integrals behaves like the remainders in Euclid's algorithm and gives this list. A matrix with determinant $-2$ turns it into the list of $e$. On its way through the list it replaces each digit $4m+2$ by the three digits $1,2m,1$.
+      Because $\frac{e+1}{e-1}$ has the simpler list $2,6,10,14,\ldots$ A sequence of positive integrals behaves like the remainders in Euclid's algorithm and gives this list. A matrix with determinant $-2$ turns it into the list of $e$. On its way through the list it replaces each digit $4m+2$ by the three digits $1,2m,1$. For the first digit these are $1,0,1$, and together they are one digit $2$.
     opening: >-
-      $e=[2;1,2,1,1,4,1,1,6,1,1,8,\ldots]$. The decimals of $e$ show no such rule, and in $\pi=[3;7,15,1,292,1,1,1,2,\ldots]$ nobody has found one. Now calculate the digits of $\frac{e+1}{e-1}=2.16395\ldots$ They are $2,6,10,14,18,22,\ldots$ And those of $\frac{e^2+1}{e^2-1}$ are $1,3,5,7,9,11,\ldots$ Where does this come from?
+      $e=[2;1,2,1,1,4,1,1,6,1,1,8,\ldots]$. The decimals of $e$ show no such rule, and in $\pi=[3;7,15,1,292,1,1,1,2,\ldots]$ nobody has found one. Now calculate the digits of $\frac{e+1}{e-1}=2.16395\ldots$ They are $2,6,10,14,18,22,\ldots$ And those of $\frac{e^2+1}{e^2-1}$ are $1,3,5,7,9,11,\ldots$ In Euclid's algorithm such digits come from remainders. What are the remainders here? They will be integrals.
     able:
-      - recognise Euclid's algorithm in a sequence of positive numbers with $K_{n-1}=a_nK_n+K_{n+1}$
+      - recognise Euclid's algorithm in a sequence of positive numbers with $K_{n-1}=a_nK_n+K_{n+1}$ and integers $a_n\ge1$
       - find the digits of $\frac{e^{2/s}+1}{e^{2/s}-1}$ for every integer $s\ge1$
       - prove that neither $e$ nor $e^2$ is a root of a quadratic equation with integer coefficients
       - move a matrix through a list of digits and say when the result is again a list of digits
@@ -272,9 +272,9 @@ readings:
       approximations/what-euclid-writes-down: Euclid's algorithm gives the digits, a fraction has finitely many, and a list is a product of matrices.
       continued/when-repeat: The digits of an irrational root of a quadratic equation repeat from some place on.
       riemann-integral/why-area-slope-inverse-each: An integral is calculated from an antiderivative. From this and the rule for products the page gets integration by parts.
-      series/what-e: The number $e$ and the function $e^x$.
+      series/what-e: The number $e$ and the function $e^x$. That the derivative of $e^{cx}$ is $c\,e^{cx}$ is recalled on the page.
     helps:
-      continued/when-end-alike: The matrix here has the determinant $-2$, so the theorem there does not apply, and the two lists end differently.
+      continued/when-end-alike: The matrix here has the determinant $-2$, so the theorem there promises no equal ends. They do differ, since one list has a $1$ again and again and the other never.
       irrational/what-about-e-pi: Integrals that prove irrationality.
     atoms: [nt.good-fractions.coth, nt.continued-fractions.e]
     shows:
@@ -283,5 +283,5 @@ readings:
       irrational/why-is-e-no-root: The digits show that $e$ is no root of a quadratic equation. For equations of higher degree one needs other integrals.
       ergodic/which-digits-typical: The list of $e$ is not typical at all. What does a typical list look like?
     note: >-
-      The wrong turn is to look at the series. There are even numbers in the digits and factorials in the series, so one expects its partial sums to be convergents. But $1+1+\frac12+\frac16+\frac1{24}+\frac1{120}=\frac{163}{60}$ misses $e$ by $0.0016$, and $\frac{87}{32}$, with a smaller denominator, misses it by $0.0005$. The series does not look for good fractions. The proof that teaches most is the one for $\frac{e+1}{e-1}$. Whoever sees a chain $K_{n-1}=a_nK_n+K_{n+1}$ of positive numbers sees Euclid's algorithm. No limit is needed, because the integral parts can be read off one after the other.
-      The integrals fall from the sky, and the page has to say so. Show the first step by hand, from $K_{-1}$ and $K_0$ to $K_1$. Then the general step is a second derivative. It also has to say why anyone looks at $\frac{e+1}{e-1}$. One tries simple matrices on $e$ until a simpler list appears. In the second proof the letter $C$ slides from the left to the right through the product. This is the picture, with $2,6,10,14$ above and $1,0,1\mid1,2,1\mid1,4,1\mid1,6,1$ below. The first three digits $1,0,1$ are one digit $2$. The proof is right because the last entry is always larger than $1$. The other proof in the library, nt.continued-fractions.e.proof, uses three families of integrals. Name it as the second way. Unbounded digits also show that $e$ does not keep fractions at a distance of any $\frac c{q^2}$. Problem: x.nt.good-fractions.root-of-e. For $\sqrt e$ the answer is $1,1,1,1,5,1,1,9,\ldots$
+      The wrong turn is to look at the series. There are even numbers in the digits and factorials in the series, so one expects its partial sums to be convergents. But $1+1+\frac12+\frac16+\frac1{24}+\frac1{120}=\frac{163}{60}$ misses $e$ by $0.0016$, and $\frac{87}{32}$, with a smaller denominator, misses it by $0.0005$. The series does not look for good fractions. The proof that teaches most is the one for $\frac{e+1}{e-1}$. Whoever sees a chain $K_{n-1}=a_nK_n+K_{n+1}$ of positive numbers, with integers $a_n\ge1$, sees Euclid's algorithm. No limit is needed, because the integral parts can be read off one after the other.
+      The integrals fall from the sky, and the page has to say so. Show the first step by hand, from $K_{-1}$ and $K_0$ to $K_1$. Then the general step is a second derivative. It also has to say why anyone looks at $\frac{e+1}{e-1}$. One tries simple matrices on $e$ until a simpler list appears. In the second proof the letter $C$ slides from the left to the right through the product. This is the picture, with $2,6,10,14$ above and $1,0,1\mid1,2,1\mid1,4,1\mid1,6,1$ below. The first three digits $1,0,1$ are one digit $2$. The proof is right because, once $1,0,1$ has become $2$, all digits after the first are at least $1$ and the last entry is larger than $1$. The other proof in the library, nt.continued-fractions.e.proof, uses three families of integrals. Name it as the second way. Unbounded digits also show that $e$ does not keep fractions at a distance of any $\frac c{q^2}$. Problem: x.nt.good-fractions.root-of-e. For $\sqrt e$ the answer is $1,1,1,1,5,1,1,9,\ldots$

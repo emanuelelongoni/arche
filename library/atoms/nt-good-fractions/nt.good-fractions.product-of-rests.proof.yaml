@@ -1,0 +1,52 @@
+id: nt.good-fractions.product-of-rests.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Each step multiplies by the next rest
+gist: The number that connects two steps of the continued fraction is multiplied by the next remaining number, and
+  at the end of a period it is the solution.
+body: |-
+  *The argument*
+
+  *Step 1.* For every $k\ge0$ we have $q_k\alpha_{k+1}+q_{k-1}=\alpha_1\alpha_2\cdots\alpha_{k+1}$. For $k=0$ both sides are $\alpha_1$, since $q_0=1$ and $q_{-1}=0$. For $k\ge1$ we have $\alpha_k=a_k+\frac1{\alpha_{k+1}}$ and $q_k=a_kq_{k-1}+q_{k-2}$. So
+  $$\alpha_{k+1}\,(q_{k-1}\alpha_k+q_{k-2})=q_{k-1}(a_k\alpha_{k+1}+1)+q_{k-2}\alpha_{k+1}=q_k\alpha_{k+1}+q_{k-1}.$$
+
+  *Step 2.* Part (a) holds. Let $k=jl$. By the third step of [[nt.units.pell-fraction.proof]] $\alpha_k=\sqrt d+a$ with an integer $a$. By the first step $q_{k-1}\sqrt d+(q_{k-1}a+q_{k-2})=\alpha_1\cdots\alpha_k$. The number $\sqrt d\,(q_{k-1}\alpha_k+q_{k-2})=p_{k-1}\alpha_k+p_{k-2}$ gives, if one compares the multiples of $\sqrt d$ as there, $p_{k-1}=q_{k-1}a+q_{k-2}$. As $\alpha_{i+l}=\alpha_i$ for $i\ge1$, the product is $\eta^j$. The rest is [[nt.units.pell-fraction]].
+
+  *Step 3.* Part (b) holds. For $i\ge1$ the number $\alpha_i=\frac{P+\sqrt d}Q$ is reduced, and $P,Q$ are integers by the third step of [[nt.good-fractions.mirror.proof]]. So $\bar\alpha_i<0$ and $\alpha_i<\alpha_i-\bar\alpha_i=\frac{2\sqrt d}Q$. This is positive, so $Q\ge1$, and $\alpha_i<2\sqrt d$. Multiply for $i=1,\ldots,l$. $\blacksquare$
+
+  *Remarks*
+
+  For $d=60$ and $d=62$ the period has the length $4$, and $\eta$ is $31+4\sqrt{60}=61.98\ldots$ and $63+8\sqrt{62}=125.99\ldots$ For $d=61$ the length is $11$, and $\eta=29718+3805\sqrt{61}=59436.00\ldots$ Since $11$ is odd, this belongs to $-1$, and the least solution with $+1$ belongs to $\eta^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.product-of-rests
+requires:
+- atom: nt.units.pell-fraction
+  capability: apply
+  reason: It gives the solutions at the ends of the periods.
+- atom: nt.units.pell-fraction.proof
+  capability: apply
+  reason: It shows that the remaining numbers are reduced, and it finds the one at the end of a period.
+- atom: nt.good-fractions.mirror.proof
+  capability: apply
+  reason: Its third step shows that the numbers have integers in the denominator.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $k\ge0$ we have $q_k\alpha_{k+1}+q_{k-1}=\alpha_1\alpha_2\cdots\alpha_{k+1}$.
+  title: The product
+- id: s2
+  output: Part (a) holds.
+  title: The end of a period
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The size

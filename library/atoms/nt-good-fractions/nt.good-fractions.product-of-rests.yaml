@@ -1,0 +1,25 @@
+id: nt.good-fractions.product-of-rests
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: The first solution is a product
+gist: The first solution of Pell's equation with plus or minus one is the product of the numbers that remain at
+  the steps of one period of the square root.
+body: |-
+  Let $d\ge2$ be an integer that is not a square, let $\sqrt d$ have the convergents $\frac{p_k}{q_k}$ and the numbers $\alpha_k$ of [[nt.approx.continued-fraction]], and let $l$ be the least period of its digits $a_1,a_2,\ldots$ Let $\eta=\alpha_1\alpha_2\cdots\alpha_l$.
+
+  (a) For every $j\ge1$ we have $p_{jl-1}+q_{jl-1}\sqrt d=\eta^j$. So the solutions of $x^2-dy^2=\pm1$ in integers $x,y\ge1$ are those with $x+y\sqrt d=\eta^j$ and $j\ge1$.
+
+  (b) We have $\eta<(2\sqrt d)^l$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.units.pell-fraction
+  capability: read
+  reason: It says where the solutions stand in the continued fraction.
+relations:
+- relation: contrasts-with
+  target: nt.approx.pell-all
+  reason: That theorem treats plus one alone and does not use digits.

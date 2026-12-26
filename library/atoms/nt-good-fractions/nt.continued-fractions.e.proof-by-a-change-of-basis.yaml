@@ -24,7 +24,7 @@ body: |-
 
   *Remarks*
 
-  The matrix $C$ has the determinant $-2$. So [[nt.good-fractions.same-end]] does not apply, and the digits of $e$ and of $w$ have different ends.
+  The matrix $C$ has the determinant $-2$, so [[nt.good-fractions.same-end]] does not give equal ends from it. The ends are in fact different, because $1$ occurs again and again among the digits of $e$ and never among those of $w$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -34,6 +34,10 @@ requires:
 - atom: nt.good-fractions.coth
   capability: apply
   reason: It gives the digits of the simpler number.
+relations:
+- relation: contrasts-with
+  target: nt.good-fractions.same-end
+  reason: The matrix here has determinant minus two, so the ends need not agree.
 parts:
 - id: idea
   title: The idea

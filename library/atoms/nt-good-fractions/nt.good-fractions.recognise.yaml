@@ -3,8 +3,8 @@ kind: statement
 cluster: nt-good-fractions
 status: draft
 title: An equation that shows the digits
-gist: If a number is written with an integer matrix of determinant one or minus one and a remainder larger than
-  one, then the first column of the matrix is a convergent.
+gist: If a number is written with an integer matrix of determinant one or minus one, whose lower row is ordered,
+  and a remainder larger than one, then the first column is a convergent.
 body: |-
   Let $p,p',q,q'$ be integers with $q\ge1$, $0\le q'\le q$ and $pq'-p'q=\pm1$. Let $\omega>1$ be a real number and
   $$\alpha=\frac{p\,\omega+p'}{q\,\omega+q'}.$$
@@ -18,6 +18,9 @@ source:
   original: true
 references: []
 requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: It names the digits and the remaining numbers of an irrational number.
 - atom: nt.digits.matrix
   capability: apply
   reason: It writes a continued fraction as a product of matrices.

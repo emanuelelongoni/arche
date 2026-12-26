@@ -3,12 +3,12 @@ kind: example
 cluster: nt-good-fractions
 status: draft
 title: How many steps make an octave
-gist: Fifty-three equal steps in an octave serve the fifth and the major third at the same time, and twelve serve
-  only the fifth.
+gist: With fifty-three equal steps in an octave the fifth and the major third both miss a step by less than a tenth,
+  and with twelve only the fifth does.
 body: |-
   *The numbers*
 
-  In music an octave doubles the frequency, a pure fifth multiplies it by $\frac32$ and a pure major third by $\frac54$. If the octave is cut into $q$ equal steps, the fifth is $q\log_2\frac32$ steps and the third is $q\log_2\frac54$ steps. One wants both to be near integers.
+  In music an octave doubles the frequency, a pure fifth multiplies it by $\frac32$ and a pure major third by $\frac54$. If the octave is cut into $q$ equal steps, the fifth is $q\log_2\frac32$ steps and the third is $q\log_2\frac54$ steps. One wants both to be near integers. Here the errors are measured in steps, and a division is called good if the error is below a tenth.
 
   | $q$ | fifth | major third |
   |---|---|---|
@@ -19,11 +19,11 @@ body: |-
 
   *What one sees*
 
-  The number $12$ is good for the fifth, and $28$ is good for the third. The number $84$ is a multiple of both. But from $12$ to $84$ the error of the fifth grows by the factor $7$. So good denominators for single numbers cannot be combined by multiplying them. The number $53$ serves both.
+  The number $12$ is good for the fifth, and $28$ is good for the third. The number $84$ is a multiple of both. But from $12$ to $84$ the error of the fifth grows by the factor $7$. The fractions $\frac{49}{84}=\frac7{12}$ and $\frac{27}{84}=\frac9{28}$ are the old ones, but the steps have become smaller. So a multiple of good denominators need not be good. The number $53$ is good for both.
 
   *What the theorem promises*
 
-  For $m=2$ and $N=7$ there is a $q\le49$ for which both errors are less than $\frac17$ of a step. In fact $q=12$ does this. The error of the third is $0.1369$ there. For $N=16$ the theorem allows $q\le256$, and $q=53$ is enough.
+  For $m=2$ and $N=7$ there is a $q\le49$ for which both errors are less than $\frac17$ of a step. This is a weak demand, and $q=12$ satisfies it. The error of the third is $0.1369$ there. For $N=16$ the theorem allows $q\le256$, and $q=53$ is enough.
 source:
   path: docs/commissions/next-designs/README.md
   original: true

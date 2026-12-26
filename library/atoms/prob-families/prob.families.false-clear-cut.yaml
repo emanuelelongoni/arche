@@ -1,0 +1,18 @@
+id: prob.families.false-clear-cut
+kind: refuted-claim
+cluster: prob-families
+status: draft
+title: Are clear data easy data?
+gist: If one number separates the two kinds of answers perfectly, the best curve should be easy to find.
+body: Let $x_1,\ldots,x_n$ be real numbers and $y_1,\ldots,y_n\in\{0,1\}$, with both answers present. Suppose that
+  every $x_i$ with $y_i=0$ is smaller than every $x_j$ with $y_j=1$. Then there are $a,b\in\mathbb R$ for which the
+  product of the chances of the observed answers, where the answer $1$ at $x$ has the chance $\frac1{1+e^{-(a+bx)}}$,
+  is greatest.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.families.logistic
+  capability: read
+  reason: The claim is about the existence of a maximum.

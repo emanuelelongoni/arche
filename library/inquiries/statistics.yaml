@@ -1,0 +1,50 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: count-the-fish
+  title: How many fish are in the lake?
+  question: |-
+    Somebody catches $20$ fish, marks them and puts them back. A week later they catch $30$ fish, and $4$ of them are marked. The numbers are invented. How many fish are in the lake?
+
+    1. Write down a model: which chance has the result, if there are $N$ fish? Which assumptions have you made about the fish and about the week?
+    2. Give an estimate and say why you chose it. How good is it for different true $N$? Calculate this or simulate it.
+    3. Give a list of all $N$ that a test of your choice does not reject. State the test before you calculate.
+    4. A fisherman says that there are between $50$ and $1000$ fish and that he knows no more. Give a chance for "at most $200$". What have you added to his sentence?
+    5. Compare the answers of the last three parts. Which one would you give to somebody who has to decide how many fish may be caught, and in which words?
+  good:
+    - "The assumptions are named before the calculation, and at least one of them is doubted with a reason."
+    - "The quality of the estimate is judged for several true numbers, and not only for one."
+    - "The words for the list in the third part and for the chance in the fourth part are different, and both are correct."
+  note: |-
+    A check: the simple proportion $\frac{4}{30} = \frac{20}{N}$ gives $N = 150$. The chance of the result is greatest for $N = 149$ and $N = 150$, and there it is the same.
+  why: |-
+    *One question, three kinds of answer.* An estimate, a list and a chance are judged in three different ways.
+- id: only-the-sum
+  title: What may be thrown away?
+  question: |-
+    A summary is sufficient if the rest of the data could be produced again without knowing the parameter.
+
+    1. Collect models in which one or two numbers are sufficient, however many observations there are. Try coins, dice with unknown chances, boxes of tickets, waiting times, normal errors.
+    2. Find a model in which nothing smaller than the list of all observations, without their order, seems to be enough. Can you prove it?
+    3. A sufficient summary sorts the possible data into classes. Which classes belong to the best summary, the one that throws away as much as possible? Try to describe it by comparing the likelihoods of two data sets, and test your description on your examples.
+    4. Suppose that a group acts on the set of the possible data and leaves every law of the model unchanged. What has this to do with the question? Look at the order of the observations first.
+  good:
+    - "The third part contains a definition that works in all examples of the first part, or an example in which it fails."
+    - "The difference between a summary that is sufficient for the model and one that is useful if the model is wrong is mentioned."
+    - "The fourth part names the group and its orbits in at least one example."
+  why: |-
+    *To know what does not matter is half of the work.* In many subjects one divides by what does not matter, and here too.
+- id: promise-kept
+  title: Does the promise hold?
+  question: |-
+    Many instruments promise ninety-five per cent, but under assumptions. Take one of them, for example the interval for the chance of a coin that is built with the normal law and the estimated information.
+
+    1. For $n = 10$ and for several true chances, some of them small, calculate exactly how often the interval contains the truth. Draw the result as a function of the chance.
+    2. Do the same for $n = 100$. What becomes better, and what does not?
+    3. Change the method so that it keeps its promise for all chances. What does this cost?
+    4. Formulate in general what "for large $n$" promises, and what it does not.
+  good:
+    - "The chances are calculated and not only simulated, or the error of the simulation is given."
+    - "The order of the words 'for all chances' and 'for large $n$' is discussed."
+  note: |-
+    A check: for $n = 10$ and the chance $0.01$ the ten tosses show no heads at all with the chance $0.904$, rounded, and then this interval is the single point $0$.
+  why: |-
+    *A limit theorem has no expiry date and no date of beginning.* One has to look when it begins to work.

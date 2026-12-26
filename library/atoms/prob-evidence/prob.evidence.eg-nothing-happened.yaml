@@ -1,0 +1,40 @@
+id: prob.evidence.eg-nothing-happened
+kind: example
+cluster: prob-evidence
+status: draft
+title: It never happened in a hundred trials
+gist: Even if an event has not been seen in many trials, its chance need not be zero, and one can say how large it
+  may still be.
+body: |-
+  In $n$ independent trials, each with the same unknown chance $\theta\in[0,1]$ of a failure, there was no failure. What can be said about $\theta$?
+
+  *A confidence set*
+
+  Let $K$ be the number of failures. For each $\theta$ the number $p_\theta(k)=P_\theta(K\le k)$ is a p-value for the hypothesis $\{\theta\}$, by [[prob.evidence.p-value]] for the function $-K$. By [[prob.evidence.duality]] the set $C(k)=\{\theta:p_\theta(k)>\alpha\}$ is a confidence set of the level $1-\alpha$. For $k=0$ the condition is $(1-\theta)^n>\alpha$, so
+  $$C(0)=\bigl[0,\,1-\alpha^{1/n}\bigr).$$
+
+  *A rule for the head*
+
+  Since $1-e^{-y}\le y$, the upper end is at most $\frac1n\ln\frac1\alpha$. For $\alpha=0.05$ we have $\ln20<3$. So after $n$ trials without a failure all chances that remain in the set are less than $\frac3n$. For $n=100$ the upper end is $0.0295\ldots$
+
+  *What it does not say*
+
+  A chance of $0.02$ is not refuted by a hundred good trials. For $\theta=0.02$ such a row has the chance $0.98^{100}=0.13\ldots$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.evidence.p-value
+  capability: apply
+  reason: Make a p-value from the number of failures.
+- atom: prob.evidence.duality
+  capability: apply
+  reason: Collect the parameters that are not rejected.
+parts:
+- id: a-confidence-set
+  title: A confidence set
+- id: a-rule-for-the-head
+  title: A rule for the head
+- id: what-it-does-not-say
+  title: What it does not say

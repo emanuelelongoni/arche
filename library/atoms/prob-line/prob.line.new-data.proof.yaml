@@ -1,0 +1,63 @@
+id: prob.line.new-data.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: The same noise with two signs
+gist: In the old data the fitted noise is subtracted from the noise, and in the new data it is added to it.
+body: |-
+  *The idea*
+
+  The fit takes over the part $P\varepsilon$ of the noise. For the old data this makes the distance shorter, since $\varepsilon-P\varepsilon$ is shorter than $\varepsilon$. For new data it is just one more error, in a direction that has nothing to do with the new noise.
+
+  *The argument*
+
+  As in [[prob.line.residual.proof]] $E|Q\varepsilon|^2=d\sigma^2$ for the orthogonal projection $Q$ onto a subspace of the dimension $d$.
+
+  *Step 1.* Part (a) holds.  We have $Y-PY=(\mu-P\mu)+(\varepsilon-P\varepsilon)$. The first term is fixed, and the second has the mean $0$. So the expectation of the squared length is $|\mu-P\mu|^2+(n-r)\sigma^2$.
+
+  *Step 2.* Part (b) holds.  We have $Y'-PY=(\mu-P\mu)+\varepsilon'-P\varepsilon$. The last two terms have the mean $0$. The expectation of their product $\varepsilon'^{\mathsf T}P\varepsilon$ is $0$, because each $\varepsilon'_i$ is uncorrelated with each $\varepsilon_j$. So the expectation is $|\mu-P\mu|^2+n\sigma^2+r\sigma^2$.
+
+  *Step 3.* Part (c) holds.  By (b) for both spaces
+  $$E|Y'-P_0Y|^2-E|Y'-PY|^2=|\mu-P_0\mu|^2-|\mu-P\mu|^2-(r-r_0)\sigma^2.$$
+  Since $P\mu-P_0\mu$ lies in $W$ and $\mu-P\mu$ is perpendicular to $W$, Pythagoras gives $|\mu-P_0\mu|^2=|\mu-P\mu|^2+|P\mu-P_0\mu|^2$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.new-data
+requires:
+- atom: prob.line.residual.proof
+  capability: apply
+  reason: The mean of the squared length of projected noise is a trace.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Calculate with projections.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Old data
+- id: s2
+  output: Part (b) holds.
+  title: New data
+- id: s3
+  output: Part (c) holds.
+  title: Two models compared
+  after:
+  - s2
+hypotheses:
+- hypothesis: The errors have mean zero and the same variance
+  used_in:
+  - s1
+  - s2
+- hypothesis: The errors are uncorrelated
+  used_in:
+  - s1
+  - s2
+- hypothesis: The small space lies in the large one
+  used_in:
+  - s3

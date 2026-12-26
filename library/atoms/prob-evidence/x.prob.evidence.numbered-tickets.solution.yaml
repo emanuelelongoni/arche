@@ -1,0 +1,63 @@
+id: x.prob.evidence.numbered-tickets.solution
+kind: solution
+cluster: prob-evidence
+status: draft
+title: The largest number and one average gap
+gist: Averaging over the lists with the same largest number gives this number, corrected by the mean gap.
+body: |-
+  *The answer*
+
+  (c) $\frac{n+1}nM-1$. (d) The first estimator says $17$, although a ticket with the number $30$ was drawn. The improved one says $36.5$.
+
+  *The argument*
+
+  *Step 1.* The number $M$ is sufficient.  A list of $n$ different numbers from $1$ to $N$ has the chance $\frac{(N-n)!}{N!}$, and any other list has the chance $0$. So the chance of a list $x$ of different positive integers is $g(N,M(x))$, with $g(N,m)=\frac{(N-n)!}{N!}$ for $m\le N$ and $0$ for $m>N$. This is the product formula of [[prob.statistics.sufficient]] with $h=1$.
+
+  *Step 2.* Both estimators in (b) are unbiased.  Each $X_i$ is uniformly distributed on $1,\ldots,N$, so $E(X_i)=\frac{N+1}2$. Expectations may be added, also for variables that are not independent.
+
+  *Step 3.* The improved estimator is $\frac{n+1}nM-1$.  Given $M=m$, all lists of different numbers whose largest entry is $m$ are equally likely. So $X_1=m$ with the chance $\frac1n$, and otherwise $X_1$ is uniform on $1,\ldots,m-1$ with the mean $\frac m2$. The mean of $X_1$ given $M=m$ is
+  $$\frac1n\cdot m+\frac{n-1}n\cdot\frac m2=\frac{(n+1)m}{2n}.$$
+  Take twice this number and subtract $1$. By [[prob.statistics.rao-blackwell]] the result is unbiased, and its mean square error is not larger than that of $2X_1-1$, for every $N$.
+
+  *Step 4.* For $1,2,3,30$ the two values are $17$ and $36.5$.  The average is $9$, and $2\cdot9-1=17$. Further $\frac54\cdot30-1=36.5$. The improved estimator is never less than $M$, because $M\ge n$. $\blacksquare$
+
+  *Remarks*
+
+  Starting from $2\bar X-1$ gives the same result, since given $M=m$ all $X_i$ have the same mean.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.evidence.numbered-tickets
+requires:
+- atom: prob.statistics.rao-blackwell
+  capability: apply
+  reason: The average over the fibres of a sufficient map is unbiased and at least as good.
+- atom: prob.statistics.sufficient
+  capability: apply
+  reason: The product formula shows that the largest number is sufficient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $M$ is sufficient.
+  title: The largest number is enough
+- id: s2
+  output: Both estimators in (b) are unbiased.
+  title: Two unbiased estimators
+- id: s3
+  output: The improved estimator is $\frac{n+1}nM-1$.
+  title: Average over the lists with the same largest number
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $1,2,3,30$ the two values are $17$ and $36.5$.
+  title: An example
+  after:
+  - s3

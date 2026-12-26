@@ -1,0 +1,26 @@
+id: prob.line.split
+kind: statement
+cluster: prob-line
+status: draft
+title: Perpendicular parts of a normal vector
+gist: The parts of a standard normal vector in perpendicular subspaces know nothing of each other, and each is again
+  standard normal in its own space.
+body: |-
+  Let $n\ge1$, and let $Z=(Z_1,\ldots,Z_n)$ have independent standard normal coordinates. Let $\mathbb R^n$ be the sum of subspaces $V_1,\ldots,V_k$ that are perpendicular to each other, let $d_j$ be the dimension of $V_j$, and let $P_j$ be the orthogonal projection onto $V_j$. Then:
+
+  (a) The vectors $P_1Z,\ldots,P_kZ$ are independent.
+
+  (b) For every orthonormal basis of $V_j$ the coordinates of $P_jZ$ in this basis are independent and standard normal. So $|P_jZ|^2$ has the chi-squared law with $d_j$ degrees of freedom.
+
+  By Pythagoras $|Z|^2=|P_1Z|^2+\cdots+|P_kZ|^2$. The number of degrees of freedom is split in the same way: $n=d_1+\cdots+d_k$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.laws
+  capability: read
+  reason: Know the chi-squared law.
+- atom: lin.nearest.projection
+  capability: read
+  reason: Know orthogonal projections.

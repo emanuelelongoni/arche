@@ -1,0 +1,70 @@
+id: prob.line.nested.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: Three perpendicular subspaces
+gist: The space splits into the small model, what the large model adds, and the rest.
+body: |-
+  *The idea*
+
+  Let $V$ be the space of all $w\in W$ that are perpendicular to $W_0$. Then $\mathbb R^n$ is the sum of the three perpendicular subspaces $W_0$, $V$ and $W^\perp$, of the dimensions $r_0$, $r-r_0$ and $n-r$. The projection onto $V$ is $P-P_0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  The vector $PY-P_0Y$ lies in $W$, and $Y-PY$ is perpendicular to $W$. Their sum is $Y-P_0Y$. Use Pythagoras.
+
+  *Step 2.* Part (b) holds.  Let $Q$ be the orthogonal projection onto a subspace of the dimension $d$. As in the first step of [[prob.line.residual.proof]] $E|Q\varepsilon|^2=d\sigma^2$. Since $E(Q\varepsilon)=0$, we get $E|Q\mu+Q\varepsilon|^2=|Q\mu|^2+d\sigma^2$. For $Q=P-P_0$ we have $Q\mu=\mu-P_0\mu$ and $d=r-r_0$. For the projection onto $W^\perp$ we have $Q\mu=0$ and $d=n-r$.
+
+  *Step 3.* Part (c) holds.  The numerator is a function of the projection of $\varepsilon$ onto $V$, and the denominator is a function of its projection onto $W^\perp$. By [[prob.line.split]] these are independent. If $\mu\in W_0$, then $PY-P_0Y$ is the projection of $\varepsilon$ itself. So the two squared lengths, divided by $\sigma^2$, have chi-squared laws with $r-r_0$ and $n-r$ degrees of freedom, and $\sigma$ cancels in the quotient.
+
+  *Step 4.* Part (d) holds.  Here $V$ is the line spanned by $a_0$, since $a_0$ lies in $W$ and is perpendicular to $W_0$, and $W_0$ is the kernel of a linear map from $W$ onto $\mathbb R$. The projection of $Y$ onto this line is $\frac{a_0^{\mathsf T}Y}{|a_0|^2}a_0$, and its squared length is $\frac{(a_0^{\mathsf T}Y)^2}{|a_0|^2}$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.nested
+requires:
+- atom: prob.line.split
+  capability: apply
+  reason: Split a normal vector along three perpendicular subspaces.
+- atom: prob.line.residual.proof
+  capability: apply
+  reason: The mean of the squared length of projected noise is a trace.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Calculate with projections.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A right angle
+- id: s2
+  output: Part (b) holds.
+  title: What to expect of each side
+- id: s3
+  output: Part (c) holds.
+  title: The law under the smaller model
+- id: s4
+  output: Part (d) holds.
+  title: One more dimension
+hypotheses:
+- hypothesis: The small space lies in the large one
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The errors are equal and uncorrelated, in part (b)
+  used_in:
+  - s2
+- hypothesis: The errors are normal, in part (c)
+  used_in:
+  - s3
+- hypothesis: The means lie in the large space
+  used_in:
+  - s2
+  - s3

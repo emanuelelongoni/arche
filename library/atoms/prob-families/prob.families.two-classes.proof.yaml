@@ -1,0 +1,51 @@
+id: prob.families.two-classes.proof
+kind: proof
+cluster: prob-families
+status: draft
+title: Divide the two chances
+gist: In the quotient of the two chances everything cancels that does not distinguish the classes.
+body: |-
+  *The idea*
+
+  A chance $q$ with $0<q<1$ is known from its *odds* $\frac q{1-q}$, and $q=\sigma(t)$ means $\ln\frac q{1-q}=t$. For odds the rule of Bayes is a product, and for their logarithm it is a sum.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  The posterior weights of the classes $1$ and $0$ after the observation $x$ are proportional to $\pi p_{\eta_1}(x)$ and $(1-\pi)p_{\eta_0}(x)$. Both are positive. So the odds of the class $1$ are
+  $$\frac\pi{1-\pi}\cdot\frac{e^{\eta_1\cdot T(x)-A(\eta_1)}}{e^{\eta_0\cdot T(x)-A(\eta_0)}},$$
+  and their logarithm is $a+b\cdot T(x)$.
+
+  *Step 2.* Part (b) holds.  In the study the shares of the classes are proportional to $\pi s_1$ and $(1-\pi)s_0$. Within a class the entry does not depend on $X$, so the law of $X$ given the class is still $P_{\eta_c}$. The first step applies with the new odds $\frac{\pi s_1}{(1-\pi)s_0}$ in place of $\frac\pi{1-\pi}$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.families.two-classes
+requires:
+- atom: prob.statistics.bayes
+  capability: apply
+  reason: The posterior weights are proportional to the prior weights times the densities.
+- atom: prob.families.definition
+  capability: apply
+  reason: Divide two densities of one family.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The odds are a product
+- id: s2
+  output: Part (b) holds.
+  title: Another share of the classes
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both laws belong to one exponential family
+  used_in:
+  - s1
+- hypothesis: Within a class the entry into the study does not depend on the observation
+  used_in:
+  - s2

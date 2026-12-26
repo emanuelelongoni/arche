@@ -1,0 +1,33 @@
+id: x.prob.families.four-numbers
+kind: problem
+cluster: prob-families
+status: draft
+title: Logistic regression with four numbers
+gist: Solve the likelihood equation for a table with two rows and two columns.
+body: |-
+  There are two groups. In the group $0$ there are $n_0\ge1$ persons, and $k_0$ of them have the answer $1$. In the group $1$ there are $n_1\ge1$ persons, and $k_1$ of them have the answer $1$. For a person in the group $g$ let the answer $1$ have the chance $\sigma(a+bg)$ with $\sigma(t)=\frac1{1+e^{-t}}$.
+
+  (a) Find the maximum of the likelihood if $0<k_0<n_0$ and $0<k_1<n_1$.
+
+  (b) What happens if one of the four numbers $k_0$, $n_0-k_0$, $k_1$, $n_1-k_1$ is $0$?
+
+  (c) A study wants to know whether an exposure ($g=1$) goes with a rare illness (the answer $1$). It takes all ill persons it can find, and as many healthy ones. Of $100$ ill persons $60$ were exposed, and of $100$ healthy ones $30$. The numbers are invented. Which of $a$ and $b$ can be estimated, and what is the estimate? What is assumed?
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.families.logistic
+  capability: apply
+  reason: Solve the likelihood equation.
+- atom: prob.families.two-classes
+  capability: apply
+  reason: See what the way of sampling changes.
+exercises:
+- atom: prob.families.logistic
+  capability: apply
+- atom: prob.families.two-classes
+  capability: explain
+cue: named
+difficulty:
+- coordination

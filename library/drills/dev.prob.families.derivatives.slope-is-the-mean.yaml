@@ -1,0 +1,144 @@
+owner: dev.prob.families.derivatives.slope-is-the-mean
+piles:
+- name: form
+  title: Read it off from one function
+  show: 2
+  place: before "A hill without a top"
+  note: '*Exponent first.* Write the density as the exponential of a sum. The factor of the summary is the natural parameter,
+    and what contains only the parameter is $-A$.'
+  items:
+  - id: dev.prob.families.derivatives.slope-is-the-mean/mean-and-variance
+    marks: {purpose: moments-from-a, capability: apply, about: [prob.families.derivatives], needs: [], world: two families,
+      load: 2, belief: The function $A$ only makes the sum equal to one.}
+    form: numbers
+    question: The densities have the form $w(x)e^{\eta x - A(\eta)}$. Find the numbers by differentiating $A$.
+    rows:
+    - $A(\eta) = 3\ln(1 + e^\eta)$, the mean for $\eta = 0$
+    - the same, the variance for $\eta = 0$
+    - $A(\eta) = -\ln(1 - e^\eta)$ for $\eta < 0$, the mean for $\eta = -\ln 2$
+    - the same, the variance for $\eta = -\ln 2$
+    answer:
+    - 3/2
+    - 3/4
+    - '1'
+    - '2'
+    explanation: For $A = 3\ln(1+e^\eta)$ the derivatives are $\frac{3e^\eta}{1+e^\eta}$ and $\frac{3e^\eta}{(1+e^\eta)^2}$.
+      For $A = -\ln(1-e^\eta)$ they are $\frac{e^\eta}{1-e^\eta}$ and $\frac{e^\eta}{(1-e^\eta)^2}$, and here $e^\eta =
+      \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
+      declaration: Arche.Drills.Items.SlopeIsTheMean.mean_and_variance
+      scope: To be written.
+  - id: dev.prob.families.derivatives.slope-is-the-mean/natural-parameter
+    marks: {purpose: find-natural-parameter, capability: apply, about: [prob.families.definition], needs: [], world: waiting
+        for heads, load: 1, belief: The natural parameter of a coin is always the logarithm of the odds.}
+    form: choice
+    question: One tosses a coin until heads comes for the first time. The number $x$ of tails before it has the chance $(1-\theta)^x\theta$,
+      with $0 < \theta < 1$. What is the natural parameter for the summary $x$?
+    options:
+    - $\ln\theta$
+    - $\ln(1 - \theta)$
+    - $\ln\frac{\theta}{1-\theta}$
+    - $1 - \theta$
+    notes:
+    - Which factor stands beside $x$ in the exponent?
+    - ''
+    - This belongs to a single toss. Write the chance above as an exponential.
+    - Take the logarithm of $(1-\theta)^x$.
+    answer: 1
+    explanation: The chance is $e^{x\ln(1-\theta) + \ln\theta}$. So $\eta = \ln(1-\theta)$ and $A = -\ln\theta = -\ln(1
+      - e^\eta)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
+      declaration: Arche.Drills.Items.SlopeIsTheMean.natural_parameter
+      scope: To be written.
+- name: equation
+  title: Is there a top?
+  show: 3
+  place: before the write "The likelihood equation for finitely many values"
+  note: '*Compare means.* Calculate the average of the summary over the data, and ask whether some law of the family has
+    this number as its mean. If none has, the hill has no top.'
+  items:
+  - id: dev.prob.families.derivatives.slope-is-the-mean/solve-the-equation
+    marks: {purpose: solve-likelihood-equation, capability: apply, about: [prob.families.derivatives], needs: [], world: four
+        small samples, load: 1, belief: The parameter is always the average of the data.}
+    form: numbers
+    question: The observations are independent. Find the parameter that makes the product of the chances or densities greatest.
+    rows:
+    - $\lambda$, for the chances $e^{-\lambda}\frac{\lambda^x}{x!}$ and the data $2, 0, 4, 6$
+    - $m$, for the normal laws with the mean $m$ and the variance $1$, and the data $1, 2, 6$
+    - $\lambda$, for the densities $\lambda e^{-\lambda x}$ on $x > 0$, and the data $2, 4$
+    - $\theta$, for a coin with the chance $\theta$ of heads that showed heads $3$ times in $12$ tosses
+    answer:
+    - '3'
+    - '3'
+    - 1/3
+    - 1/4
+    explanation: 'Each time the mean of the law is the average of the data. For the calls and the normal law the mean is
+      the parameter: $\frac{12}{4} = 3$ and $\frac93 = 3$. The density $\lambda e^{-\lambda x}$ has the mean $\frac1\lambda$,
+      so $\frac1\lambda = 3$. And $\frac{3}{12} = \frac14$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
+      declaration: Arche.Drills.Items.SlopeIsTheMean.solve_the_equation
+      scope: To be written.
+  - id: dev.prob.families.derivatives.slope-is-the-mean/where-no-top
+    marks: {purpose: does-maximum-exist, capability: apply, about: [prob.families.derivatives, prob.families.definition],
+      needs: [], world: four samples, load: 2, belief: A concave function always has a maximum.}
+    form: choice
+    many: true
+    question: In which cases does the product of the chances or densities have *no* greatest value among the parameters
+      that are allowed?
+    options:
+    - A coin with $0 < \theta < 1$ shows only heads in ten tosses.
+    - A telephone with $\lambda > 0$ does not ring in four hours.
+    - Normal laws with an unknown mean and the variance $1$, one observation $0$.
+    - Lamps with the mean $m > 0$, one burning time $x = 5$.
+    notes:
+    - ''
+    - ''
+    - Which law of the family has the mean $0$?
+    - Which law of the family has the mean $5$?
+    answer:
+    - 0
+    - 1
+    explanation: For ten heads the product is $\theta^{10}$, and for no calls it is $e^{-4\lambda}$. Both come as near to
+      $1$ as one likes and never reach it. For normal laws every average is the mean of some law. For the lamps the average
+      is positive, and every positive number is a mean.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
+      declaration: Arche.Drills.Items.SlopeIsTheMean.where_no_top
+      scope: To be written.
+  - id: dev.prob.families.derivatives.slope-is-the-mean/which-belong
+    marks: {purpose: recognise-family, capability: recognise, about: [prob.families.definition, prob.families.eg-common-laws],
+      needs: [], world: four families of laws, load: 3, belief: Every density that contains an exponential function belongs.}
+    form: choice
+    many: true
+    question: Which are exponential families, with finitely many summaries? The parameter runs through all values that are
+      given.
+    options:
+    - the number of heads in five independent tosses, $0 < \theta < 1$
+    - one ticket from a box with the numbers $1$ to $N$, $N \ge 1$
+    - the normal laws with the mean $0$ and the variance $s > 0$
+    - the densities $\frac12e^{-|x - \theta|}$ for real $\theta$
+    notes:
+    - ''
+    - Which numbers can be observed for $N = 3$, and which for $N = 4$?
+    - ''
+    - Can you separate $x$ and $\theta$ in $|x - \theta|$?
+    answer:
+    - 0
+    - 2
+    explanation: The number of heads in five tosses has the chance $\binom5x e^{x\ln\frac{\theta}{1-\theta} + 5\ln(1-\theta)}$.
+      The normal laws with the mean $0$ have the summary $x^2$ and $\eta = -\frac{1}{2s}$ for the variance $s$. The tickets
+      from $1$ to $N$ allow different observations for different $N$. In the last case the logarithms of the quotients of
+      two densities are $|x| - |x - \theta|$. In a family with $d$ summaries these functions would lie in a space of dimension
+      at most $d + 1$. But for different $\theta$ they are linearly independent, since each has its own corner.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlopeIsTheMean.lean
+      declaration: Arche.Drills.Items.SlopeIsTheMean.which_belong
+      scope: To be written.

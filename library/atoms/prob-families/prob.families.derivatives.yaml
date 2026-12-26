@@ -1,0 +1,27 @@
+id: prob.families.derivatives
+kind: statement
+cluster: prob-families
+status: draft
+title: One function knows all means and variances
+gist: The logarithm of the normalising integral is convex, its first derivatives are the means, its second derivatives
+  the covariances, and the best parameter is the one whose means agree with the observed ones.
+body: |-
+  Take an exponential family with $H$, $A$ and $T=(T_1,\ldots,T_d)$ as in [[prob.families.definition]]. Let $H^\circ$ be the interior of $H$.
+
+  (a) The set $H$ is convex, and $A:H\to\mathbb R$ is a convex function.
+
+  (b) On $H^\circ$ the function $A$ has derivatives of all orders. All $T_i$ have finite moments of every order under $P_\eta$ for $\eta\in H^\circ$, and
+  $$\frac{\partial A}{\partial\eta_i}(\eta)=E_\eta(T_i),\qquad\frac{\partial^2A}{\partial\eta_i\partial\eta_j}(\eta)=E_\eta(T_iT_j)-E_\eta(T_i)E_\eta(T_j).$$
+
+  (c) Let $x_1,\ldots,x_n$ be observations, and let $\bar T$ be the average of the vectors $T(x_1),\ldots,T(x_n)$. The function $L(\eta)=\ln p_\eta(x_1)+\cdots+\ln p_\eta(x_n)$ on $H$ is concave. A point $\eta\in H^\circ$ is a maximum of $L$ on $H$ if and only if
+  $$E_\eta(T)=\bar T.$$
+
+  So the equation of maximum likelihood says that the expected value of $T$ is the observed one. The theorem does not say that there is a solution.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.families.definition
+  capability: read
+  reason: Know the family and its normalising function.

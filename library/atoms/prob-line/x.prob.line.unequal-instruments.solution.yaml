@@ -1,0 +1,52 @@
+id: x.prob.line.unequal-instruments.solution
+kind: solution
+cluster: prob-line
+status: draft
+title: Divide each equation by its uncertainty
+gist: After each result has been divided by its standard deviation, all errors are equal and the known theorem applies.
+body: |-
+  *The answer*
+
+  (a) The good one alone, with the variance $1$, is better than the average, with the variance $\frac54$. Better than both is $\frac45Y_1+\frac15Y_2$ with the variance $\frac45$. (b) The weighted mean $\frac{\sum Y_i/v_i}{\sum1/v_i}$, with the variance $\frac1{\sum1/v_i}$.
+
+  *The argument*
+
+  *Step 1.* Part (c) holds.  Let $D$ be the diagonal matrix with the entries $\frac1{\sqrt{v_i}}$. Then $DY=DX\beta+D\varepsilon$, and the entries of $D\varepsilon$ are uncorrelated with the mean $0$ and the variance $1$. The columns of $DX$ are linearly independent, because $D$ is invertible. A linear function of $Y$ is the same as a linear function of $DY$. So by [[prob.line.gauss-markov]] the best estimators come from the least squares estimate $b$ for $DY$, and it makes $|DY-DXb|^2=\sum\frac1{v_i}(Y_i-(Xb)_i)^2$ least.
+
+  *Step 2.* Part (b) holds.  Here $X$ is the column of ones. The sum $\sum\frac1{v_i}(Y_i-b)^2$ is least where its derivative is $0$, that is, for $b\sum\frac1{v_i}=\sum\frac{Y_i}{v_i}$. With $w=\sum\frac1{v_i}$ the variance is $\frac1{w^2}\sum\frac{v_i}{v_i^2}=\frac1w$.
+
+  *Step 3.* Part (a) holds.  The average has the variance $\frac{1+4}4=\frac54$. By the second step the best weights are $\frac{1}{5/4}=\frac45$ and $\frac{1/4}{5/4}=\frac15$, and the variance is $\frac45$. So the bad instrument helps, if one listens to it a little. $\blacksquare$
+
+  *Remarks*
+
+  In (c) nothing was changed but the way to measure lengths in $\mathbb R^n$. With the inner product $\sum\frac1{v_i}x_iy_i$ the estimate is again a foot of a perpendicular.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.line.unequal-instruments
+requires:
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: The theorem for equal errors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (c) holds.
+  title: Make the errors equal
+- id: s2
+  output: Part (b) holds.
+  title: One unknown number
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Two instruments
+  after:
+  - s2

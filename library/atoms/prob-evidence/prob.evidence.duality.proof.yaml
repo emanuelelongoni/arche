@@ -1,0 +1,44 @@
+id: prob.evidence.duality.proof
+kind: proof
+cluster: prob-evidence
+status: draft
+title: One table, read in two directions
+gist: The pairs of a parameter and an observation that go together form one set, and it has rows and columns.
+body: |-
+  *The idea*
+
+  Draw $\Theta$ upwards and $\mathcal X$ to the right, and mark all points $(x,\theta)$ with $x\in A_\theta$. The row of $\theta$ is $A_\theta$. The column of $x$ is $C(x)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  By definition $\theta\in C(x)$ if and only if $x\in A_\theta$. So $\{x:\theta\in C(x)\}=A_\theta$ is measurable, and $P_\theta(\theta\in C(X))=P_\theta(X\in A_\theta)\ge1-\alpha$. Conversely, let $C$ be a confidence set of the level $1-\alpha$. The family must be $A_\theta=\{x:\theta\in C(x)\}$, and this family has the required property by the definition of the level.
+
+  *Step 2.* Part (b) holds.  Let $A_\theta=\{x:p_\theta(x)>\alpha\}$. Since $p_\theta$ is a p-value, $P_\theta(X\in A_\theta)=1-P_\theta(p_\theta(X)\le\alpha)\ge1-\alpha$. Use (a). $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.evidence.duality
+requires:
+- atom: prob.evidence.confidence
+  capability: apply
+  reason: Compare the two definitions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Rows and columns
+- id: s2
+  output: Part (b) holds.
+  title: From p-values
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each set of observations has at least the chance one minus alpha for its own parameter
+  used_in:
+  - s1
+  - s2

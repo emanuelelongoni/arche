@@ -1,0 +1,62 @@
+id: prob.families.logistic.proof
+kind: proof
+cluster: prob-families
+status: draft
+title: Look along every direction
+gist: In each direction the function either falls to minus infinity, stays the same or grows for ever, and only the
+  last case is dangerous.
+body: |-
+  *The idea*
+
+  Let $z_i=x_i$ if $y_i=1$, and $z_i=-x_i$ if $y_i=0$. Then
+  $$-L(\beta)=\sum_{i=1}^n\ln\bigl(1+e^{-z_i\cdot\beta}\bigr),$$
+  since $y\,t-\ln(1+e^t)$ is $-\ln(1+e^{-t})$ for $y=1$ and $-\ln(1+e^t)$ for $y=0$. Each term is large if $z_i\cdot\beta$ is very negative, and close to $0$ if $z_i\cdot\beta$ is large. The data are separated if there is $\beta$ with $z_i\cdot\beta\ge0$ for all $i$ and $z_i\cdot\beta>0$ for at least one $i$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and for $\beta,h\in\mathbb R^p$ the second derivative of $t\mapsto L(\beta+th)$ at $t=0$ is $-\sum_i\sigma(x_i\cdot\beta)\bigl(1-\sigma(x_i\cdot\beta)\bigr)(x_i\cdot h)^2$.  The derivative of $\ln(1+e^t)$ is $\sigma(t)$, and the derivative of $\sigma$ is $\sigma(1-\sigma)>0$. This gives the second derivative. It is at most $0$, so $L$ is concave, and its maxima are the points where the gradient $\sum_i(y_i-\sigma(x_i\cdot\beta))x_i$ is $0$.
+
+  *Step 2.* If the data are separated, $L$ has no maximum.  Let $\beta$ separate them. For every $\gamma$ the function $t\mapsto-L(\gamma+t\beta)=\sum_i\ln(1+e^{-z_i\cdot\gamma-tz_i\cdot\beta})$ is strictly decreasing, because no term increases and at least one term strictly decreases. So $\gamma$ is not a maximum of $L$.
+
+  *Step 3.* If the data are not separated, $L$ has a maximum.  The function $L$ does not change if an element of $K$ is added to $\beta$. So it is enough to find a maximum on the space $K^\perp$ of all vectors perpendicular to $K$. If $K^\perp=0$, this is clear. Otherwise let $\beta\in K^\perp$ with $|\beta|=1$. Then not all $z_i\cdot\beta$ are $0$. Since $\beta$ does not separate the data, $z_i\cdot\beta<0$ for some $i$. So the continuous function $\max_i(-z_i\cdot\beta)$ is positive on the unit sphere of $K^\perp$. The sphere is compact, so the function has a least value $c>0$ there. For $t\ge0$ it follows that
+  $$-L(t\beta)\ge\ln(1+e^{tc})\ge tc.$$
+  Let $\varrho=\frac{-L(0)+1}c$. Outside the ball of radius $\varrho$ in $K^\perp$ we have $-L>-L(0)$. So the greatest value of $L$ on this compact ball is its greatest value on $K^\perp$.
+
+  *Step 4.* Part (c) holds.  If $\beta$ and $\beta+h$ are maxima, then $L$ is constant on the segment between them, because it is concave. So the second derivative in the direction $h$ is $0$, and by the first step $x_i\cdot h=0$ for all $i$. Conversely the elements of $K$ do not change $L$. The vectors $x_i$ span $\mathbb R^p$ if and only if $K=0$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.families.logistic
+requires:
+- atom: ana.optimisation.convex
+  capability: read
+  reason: Know convex functions of several variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and for $\beta,h\in\mathbb R^p$ the second derivative of $t\mapsto L(\beta+th)$ at $t=0$
+    is $-\sum_i\sigma(x_i\cdot\beta)\bigl(1-\sigma(x_i\cdot\beta)\bigr)(x_i\cdot h)^2$.
+  title: Concave
+- id: s2
+  output: If the data are separated, $L$ has no maximum.
+  title: Separated data
+- id: s3
+  output: If the data are not separated, $L$ has a maximum.
+  title: Data that are not separated
+- id: s4
+  output: Part (c) holds.
+  title: All maxima
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are finitely many data
+  used_in:
+  - s3
+- hypothesis: The data are not separated, for the existence of a maximum
+  used_in:
+  - s3

@@ -1,0 +1,32 @@
+id: prob.evidence.false-ninety-five.witness
+kind: witness
+cluster: prob-evidence
+status: draft
+title: Two coins that jump to either side
+gist: A confidence set of the level three quarters is sometimes certainly right and sometimes right only half of the
+  time, and one can see which case it is.
+body: |-
+  Let $\theta\in\mathbb R$ be unknown, and let $X_1$ and $X_2$ be independent, each equal to $\theta+1$ or $\theta-1$ with the chance $\frac12$. Let
+  $$C(X_1,X_2)=\begin{cases}\bigl\{\frac{X_1+X_2}2\bigr\}&\text{if }X_1\ne X_2,\\\{X_1-1\}&\text{if }X_1=X_2.\end{cases}$$
+  If the two results differ, the parameter lies in the middle between them, and $C$ contains it. If they agree, $C$ contains it exactly if both are $\theta+1$. So
+  $$P_\theta(\theta\in C)=\frac12+\frac14=\frac34\qquad\text{for all }\theta,$$
+  and $C$ is a confidence set of the level $\frac34$. Let $D$ be the event $X_1=X_2$, which has the chance $\frac12$. Given $D$, the set $C$ contains $\theta$ with the chance $\frac12$. Given that the results differ, it contains $\theta$ with the chance $1$. Nobody who has seen the data would say $\frac34$.
+
+  *What is true*
+
+  The level is a promise about the method: whatever $\theta$ is, the method succeeds with at least this chance *before* the data are seen. After the observation $x$ the number $\theta$ either lies in $C(x)$ or it does not, and the model contains no chance for this. A chance for $\theta$ given the data needs a law for $\theta$ from the start, as in [[prob.statistics.bayes]].
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.evidence.false-ninety-five
+requires:
+- atom: prob.evidence.confidence
+  capability: read
+  reason: Know what the level promises.
+- atom: prob.statistics.bayes
+  capability: read
+  reason: How a chance for the parameter can be had.
+parts:
+- id: what-is-true
+  title: What is true

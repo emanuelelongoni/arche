@@ -1,0 +1,170 @@
+owner: dev.prob.statistics.bayes.weighed-boxes
+piles:
+- name: weigh
+  title: Old weight times chance
+  show: 3
+  place: before "Does the beginning matter in the end?"
+  note: '*Three lines.* Write the old weights, below them the chances of what was observed, and below these the products.
+    Divide by the sum only at the end. Common factors may be left out at once.'
+  items:
+  - id: dev.prob.statistics.bayes.weighed-boxes/three-coins
+    marks: {purpose: find-posterior, capability: apply, about: [prob.statistics.bayes], needs: [], world: three coins, load: 1,
+      belief: After two heads the coin that always shows heads is certain.}
+    form: numbers
+    question: One of three coins is picked at random, each with the chance $\frac13$. They show heads with the chances $0$,
+      $\frac12$ and $1$. The coin is tossed twice, independently, and shows heads twice. What are the new weights of the
+      three coins?
+    rows:
+    - the coin with the chance $0$
+    - the coin with the chance $\frac12$
+    - the coin with the chance $1$
+    answer:
+    - '0'
+    - 1/5
+    - 4/5
+    explanation: The chances of two heads are $0$, $\frac14$ and $1$. The old weights are equal and cancel. The sum is $\frac54$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WeighedBoxes.lean
+      declaration: Arche.Drills.Items.WeighedBoxes.three_coins
+      scope: To be written.
+  - id: dev.prob.statistics.bayes.weighed-boxes/beta-mean
+    marks: {purpose: posterior-mean-of-a-coin, capability: apply, about: [prob.statistics.bayes], needs: [], world: some
+        tosses, load: 2, belief: The mean after the data is the share of heads.}
+    form: numbers
+    question: The chance $\theta$ of heads has a prior with even weights on $(0, 1)$. Find the mean of $\theta$ after these
+      independent tosses.
+    rows:
+    - three tosses, all heads
+    - these three, and then five more with four heads
+    - one toss, heads
+    answer:
+    - 4/5
+    - 4/5
+    - 2/3
+    explanation: 'The mean is $\frac{k+1}{n+2}$: $\frac{4}{5}$ for three heads in three tosses. For the second row one goes
+      on from there: seven heads in eight tosses give $\frac{8}{10}$. For the last row $\frac{2}{3}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WeighedBoxes.lean
+      declaration: Arche.Drills.Items.WeighedBoxes.beta_mean
+      scope: To be written.
+  - id: dev.prob.statistics.bayes.weighed-boxes/what-the-posterior-needs
+    marks: {purpose: same-likelihood, capability: explain, about: [prob.statistics.bayes, x.prob.evidence.two-plans], needs: [],
+      world: pairs of reports, load: 2, belief: The posterior depends only on the share of heads.}
+    form: choice
+    many: true
+    question: Somebody knows the prior and wants to calculate the posterior for the chance $\theta$ of heads, with $0 <
+      \theta < 1$, after independent tosses. In which cases do two reports lead to the same posterior, whatever the prior
+      is?
+    options:
+    - 'Heads, tails, heads. And: tails, heads, heads.'
+    - 'Five tosses were planned, and the results are heads, heads, tails, heads, tails. And: one tossed until the second
+      tail, with the same five results in the same order.'
+    - 'Two heads in four tosses. And: four heads in eight tosses.'
+    - 'Of two tosses at least one was heads. And: of two tosses the first was heads.'
+    notes:
+    - ''
+    - ''
+    - Which report makes the hill narrower?
+    - Which three of the four results of two tosses belong to the first report?
+    answer:
+    - 0
+    - 1
+    explanation: The posterior depends only on $\theta^k(1-\theta)^{n-k}$, up to a factor without $\theta$. The order and
+      the plan give no such factor. For $2$ heads in $4$ tosses the function is $\theta^2(1-\theta)^2$, and for $4$ in $8$
+      it is the square of this. That at least one toss was heads has the chance $1 - (1-\theta)^2$, and that the first was
+      heads has the chance $\theta$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WeighedBoxes.lean
+      declaration: Arche.Drills.Items.WeighedBoxes.what_the_posterior_needs
+      scope: To be written.
+- name: belief
+  title: Beginnings and orders
+  show: 3
+  place: before the write "The true law wins"
+  note: '*Use the quotient of two weights.* When data arrive, it is multiplied by the quotient of the two chances. The common
+    sum by which one divides plays no role.'
+  items:
+  - id: dev.prob.statistics.bayes.weighed-boxes/odds
+    marks: {purpose: update-odds, capability: apply, about: [prob.statistics.bayes, prob.statistics.bayes-consistent], needs: [],
+      world: two laws, load: 2, belief: The weight of a law is multiplied by the quotient of the chances.}
+    form: numbers
+    question: Two laws $A$ and $B$ are possible. An observation has the chance $\frac35$ by $A$ and $\frac15$ by $B$. At
+      the beginning $A$ has the weight $\frac{1}{10}$ and $B$ the weight $\frac{9}{10}$. The same result is observed again
+      and again, independently. What is the weight of $A$?
+    rows:
+    - after one observation
+    - after two observations
+    - after three observations
+    answer:
+    - 1/4
+    - 1/2
+    - 3/4
+    explanation: The quotient of the weights of $A$ and $B$ is $\frac19$ at the beginning, and each observation multiplies
+      it by $3$. After one it is $\frac13$, after two $1$, and after three $3$. The weights of $A$ are $\frac14$, $\frac12$
+      and $\frac34$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WeighedBoxes.lean
+      declaration: Arche.Drills.Items.WeighedBoxes.odds
+      scope: To be written.
+  - id: dev.prob.statistics.bayes.weighed-boxes/will-they-agree
+    marks: {purpose: when-beliefs-agree, capability: explain, about: [prob.statistics.bayes-consistent], needs: [], world: three
+        chances, load: 2, belief: With enough data every prior leads to the truth.}
+    form: choice
+    many: true
+    question: A coin shows heads with the chance $\frac14$, $\frac12$ or $\frac34$, and it is tossed independently without
+      end. In truth the chance is $\frac34$. For which priors does the weight of $\frac34$ tend to $1$, with the chance
+      $1$?
+    options:
+    - the weights $\frac13, \frac13, \frac13$ for $\frac14, \frac12, \frac34$
+    - the weights $\frac{99}{200}, \frac{99}{200}, \frac{1}{100}$
+    - the weights $\frac12, \frac12, 0$
+    - the weights $0, 1, 0$
+    notes:
+    - ''
+    - ''
+    - What is $0$ times a large number?
+    - Can this person be surprised?
+    answer:
+    - 0
+    - 1
+    explanation: By the theorem it is enough that the true law has a positive weight, and that the other laws are different
+      from it. If its weight is $0$, all products for it are $0$, and it stays $0$. In the last case the weight of $\frac12$
+      is $1$ for ever, and that of $\frac34$ is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WeighedBoxes.lean
+      declaration: Arche.Drills.Items.WeighedBoxes.will_they_agree
+      scope: To be written.
+  - id: dev.prob.statistics.bayes.weighed-boxes/which-are-exchangeable
+    marks: {purpose: recognise-exchangeable, capability: recognise, about: [prob.statistics.de-finetti], needs: [], world: four
+        sequences, load: 3, belief: Exchangeable means independent.}
+    form: choice
+    many: true
+    question: Which infinite sequences of zeros and ones are exchangeable?
+    options:
+    - One tosses a fair coin once and writes $1, 0, 1, 0, \dots$ or $0, 1, 0, 1, \dots$
+    - One tosses a fair coin once and writes $1, 1, 1, \dots$ or $0, 0, 0, \dots$
+    - The first result is $1$, and all others are independent tosses of a fair coin.
+    - One chooses one of two different coins at random and tosses it independently for ever.
+    notes:
+    - Compare $1, 0, 1$ with $1, 1, 0$.
+    - ''
+    - How likely is it that the list begins with $0, 1$?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'For the first sequence $1, 0$ has the chance $\frac12$ like $0, 1$, but $1, 0, 1$ has the chance $\frac12$
+      and $1, 1, 0$ has the chance $0$. In the second one all lists with two or more different values have the chance $0$,
+      and the two constant ones have the chance $\frac12$ each: $\nu$ gives the weight $\frac12$ to $p = 0$ and to $p =
+      1$. In the third one the first result is certain and the others are not. The last is a mixture of two coins, and the
+      formula of the theorem holds with two weights.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WeighedBoxes.lean
+      declaration: Arche.Drills.Items.WeighedBoxes.which_are_exchangeable
+      scope: To be written.

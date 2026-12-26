@@ -1,0 +1,72 @@
+id: prob.families.derivatives.proof
+kind: proof
+cluster: prob-families
+status: draft
+title: Differentiate the total mass
+gist: The integral of the density is one for every parameter, and its derivatives contain all moments.
+body: |-
+  *The idea*
+
+  Let $Z(\eta)=\int e^{\eta\cdot T}d\mu=e^{A(\eta)}$. Each derivative for $\eta_i$ brings down a factor $T_i$. So the derivatives of $Z$, divided by $Z$, are moments, and passing to $\ln Z$ turns second moments into covariances.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  Let $\eta,\eta'\in H$ and $0<s<1$. By the inequality of Hölder [[ana.ineq.holder]] with the exponents $\frac1s$ and $\frac1{1-s}$
+  $$Z(s\eta+(1-s)\eta')=\int\bigl(e^{\eta\cdot T}\bigr)^s\bigl(e^{\eta'\cdot T}\bigr)^{1-s}d\mu\le Z(\eta)^sZ(\eta')^{1-s}<\infty.$$
+  So $s\eta+(1-s)\eta'\in H$. Take logarithms.
+
+  *Step 2.* On $H^\circ$ the function $Z$ may be differentiated under the integral as often as one likes.  Let $\eta^0\in H^\circ$. Choose $\delta>0$ such that $\eta^0+2\delta\epsilon\in H$ for all $\epsilon\in\{1,-1\}^d$. Let $|\eta_i-\eta^0_i|\le\delta$ for all $i$, and put $|T|_1=\sum|T_i|$. A product of $k$ of the functions $T_i$ has at most the absolute value $|T|_1^k\le\frac{k!}{\delta^k}e^{\delta|T|_1}$. So
+  $$\bigl|T_{i_1}\cdots T_{i_k}\bigr|e^{\eta\cdot T}\le\frac{k!}{\delta^k}e^{\eta^0\cdot T+2\delta|T|_1}\le\frac{k!}{\delta^k}\sum_{\epsilon\in\{1,-1\}^d}e^{(\eta^0+2\delta\epsilon)\cdot T}.$$
+  The right side is integrable and does not depend on $\eta$. By the mean value theorem it bounds the difference quotients too, and [[ana.measure.dominated]] allows us to differentiate under the integral, one time after the other.
+
+  *Step 3.* Part (b) holds.  By the second step $\frac{\partial Z}{\partial\eta_i}=\int T_ie^{\eta\cdot T}d\mu=Z\,E_\eta(T_i)$ and $\frac{\partial^2Z}{\partial\eta_i\partial\eta_j}=Z\,E_\eta(T_iT_j)$, and all moments are finite. Since $A=\ln Z$ and $Z>0$,
+  $$\frac{\partial A}{\partial\eta_i}=\frac1Z\frac{\partial Z}{\partial\eta_i},\qquad\frac{\partial^2A}{\partial\eta_i\partial\eta_j}=\frac1Z\frac{\partial^2Z}{\partial\eta_i\partial\eta_j}-\frac1{Z^2}\frac{\partial Z}{\partial\eta_i}\frac{\partial Z}{\partial\eta_j}.$$
+
+  *Step 4.* Part (c) holds.  We have $L(\eta)=n(\eta\cdot\bar T-A(\eta))$. This is a linear function minus a convex one, so it is concave. At $\eta\in H^\circ$ its gradient is $n(\bar T-E_\eta(T))$ by (b). At a maximum in the interior the gradient is $0$. Conversely let the gradient be $0$ at $\eta$, and let $\eta'\in H$. The function $s\mapsto L(\eta+s(\eta'-\eta))$ on $[0,1]$ is concave and has the derivative $0$ at $s=0$. So it does not increase, and $L(\eta')\le L(\eta)$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.families.derivatives
+requires:
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Show that the normalising integral is convex after taking logarithms.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the integral sign.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Convexity
+- id: s2
+  output: On $H^\circ$ the function $Z$ may be differentiated under the integral as often as one likes.
+  title: One bound for all derivatives
+- id: s3
+  output: Part (b) holds.
+  title: Moments
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Maxima of a concave function
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The parameter lies in the interior
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: The densities have the form of an exponential family
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

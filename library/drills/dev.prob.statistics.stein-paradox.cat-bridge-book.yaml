@@ -1,0 +1,112 @@
+owner: dev.prob.statistics.stein-paradox.cat-bridge-book
+piles:
+- name: shorten
+  title: Lengths and derivatives
+  show: 2
+  place: before "What the cat has to do with the bridge"
+  note: '*First the square.* A mean squared error is a variance plus a squared bias, in each coordinate. For a mean that
+    contains the unknown number, look for a derivative.'
+  items:
+  - id: dev.prob.statistics.stein-paradox.cat-bridge-book/error-of-a-factor
+    marks: {purpose: error-of-shortening, capability: apply, about: [prob.statistics.model, prob.statistics.stein-paradox],
+      needs: [], world: four coordinates, load: 1, belief: 'Shortening always makes the error larger, since it brings in
+        a bias.'}
+    form: numbers
+    question: The vector $X = \theta + \varepsilon$ has $d = 4$ coordinates, and $\|\theta\|^2 = 4$. The errors are independent
+      and standard normal. Find the mean of the total squared error.
+    rows:
+    - one reports $X$
+    - one reports $\frac12X$
+    - one reports $0$ and does not look at $X$
+    answer:
+    - '4'
+    - '2'
+    - '4'
+    explanation: For the factor $c$ it is $c^2 \cdot 4 + (1-c)^2 \cdot 4$. For $c = 1$ and for $c = 0$ this is $4$, and
+      for $c = \frac12$ it is $1 + 1 = 2$. The best factor is $\frac{\|\theta\|^2}{\|\theta\|^2 + d} = \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CatBridgeBook.lean
+      declaration: Arche.Drills.Items.CatBridgeBook.error_of_a_factor
+      scope: To be written.
+  - id: dev.prob.statistics.stein-paradox.cat-bridge-book/exchange-for-a-derivative
+    marks: {purpose: use-stein-lemma, capability: apply, about: [prob.statistics.stein-lemma], needs: [], world: powers
+        of a normal variable, load: 2, belief: The mean of a product is the product of the means.}
+    form: numbers
+    question: Let $Z$ be normal with the mean $1$ and the variance $1$. Find the mean by integration by parts.
+    rows:
+    - $(Z - 1)Z^2$
+    - $(Z - 1)Z^3$
+    - $(Z - 1)^2$
+    answer:
+    - '2'
+    - '6'
+    - '1'
+    explanation: 'The factor $Z - 1$ is exchanged for a derivative. For $Z^2$ the derivative is $2Z$, with the mean $2$.
+      For $Z^3$ it is $3Z^2$, and $Z^2$ has the mean $1 + 1 = 2$. In the last case take $g(z) = z - 1$, with the derivative
+      $1$: this is the variance.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CatBridgeBook.lean
+      declaration: Arche.Drills.Items.CatBridgeBook.exchange_for_a_derivative
+      scope: To be written.
+- name: together
+  title: What is better, and for whom?
+  show: 2
+  place: before the write "How much should one shorten?"
+  note: '*For every $\theta$, on average, in total.* These are three different things in one sentence. Ask of each statement
+    which of the three it changes.'
+  items:
+  - id: dev.prob.statistics.stein-paradox.cat-bridge-book/what-the-paradox-says
+    marks: {purpose: read-stein-paradox, capability: explain, about: [prob.statistics.stein-paradox], needs: [], world: three
+        numbers, load: 2, belief: The new rule is better for each single number.}
+    form: choice
+    many: true
+    question: Let $d = 3$, and let $\delta$ be the rule of the theorem. The errors are independent and standard normal.
+      Which statements are true?
+    options:
+    - For each $i$ and each $\theta$, the coordinate $\delta_i(X)$ has a smaller mean squared error than $X_i$.
+    - For each $\theta$ the mean of $\|\delta(X) - \theta\|^2$ is less than $3$.
+    - For each $X$ and each $\theta$, $\delta(X)$ is nearer to $\theta$ than $X$.
+    - The theorem also holds if one shortens the distance to $(5, 5, 5)$ in place of the distance to $0$.
+    - The theorem needs that the three true numbers have something to do with each other.
+    notes:
+    - Who pays for the gain?
+    - ''
+    - What if the measurement happens to be exact?
+    - ''
+    - Where does the proof use a relation between them?
+    answer:
+    - 1
+    - 3
+    explanation: 'The theorem is about the mean of the total squared error, and it holds for every $\theta$. For one coordinate
+      the mean can become larger, as for $\theta = (3, 0, 0)$. In a single case too $\delta(X)$ can be farther away: if
+      $X = \theta$ happens to be exact, every change does harm. And the rule may be used with $X - p$ for any $p$ that was
+      fixed before.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CatBridgeBook.lean
+      declaration: Arche.Drills.Items.CatBridgeBook.what_the_paradox_says
+      scope: To be written.
+  - id: dev.prob.statistics.stein-paradox.cat-bridge-book/gain-at-zero
+    marks: {purpose: choose-the-amount, capability: apply, about: [prob.statistics.stein-paradox], needs: [], world: ten
+        numbers, load: 2, belief: 'The more one shortens, the better.'}
+    form: numbers
+    question: For $\theta = 0$ and $d \ge 3$ the mean of $\frac{1}{\|X\|^2}$ is $\frac{1}{d-2}$. The errors are independent
+      and standard normal. Find the mean of the total squared error of $\left(1 - \frac{a}{\|X\|^2}\right)X$ for $\theta
+      = 0$.
+    rows:
+    - $d = 10$ and $a = 8$
+    - $d = 10$ and $a = 4$
+    - $d = 10$ and $a = 16$
+    answer:
+    - '2'
+    - '4'
+    - '10'
+    explanation: It is $d - \left(2a(d-2) - a^2\right)\frac{1}{d-2}$. With $d = 10$ and $a = 8$ this is $10 - 8 = 2$. With
+      $a = 4$ it is $10 - \frac{64 - 16}{8} = 4$, and with $a = 16$ it is $10 - 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CatBridgeBook.lean
+      declaration: Arche.Drills.Items.CatBridgeBook.gain_at_zero
+      scope: To be written.

@@ -1,0 +1,81 @@
+id: prob.evidence.likelihood-limit.proof
+kind: proof
+cluster: prob-evidence
+status: draft
+title: One step of Newton’s method
+gist: Near the truth the derivative of the log likelihood is almost a straight line, whose slope is sure and whose
+  height is random.
+body: |-
+  *The idea*
+
+  Expand $U_n$ at $\theta_0$. Its value there is a sum of independent variables with the mean $0$, and it is of the size $\sqrt n$. Its slope there is close to $-nI$. So the zero lies near $\theta_0+\frac{U_n(\theta_0)}{nI}$, and the central limit theorem describes this number.
+
+  *The argument*
+
+  We may assume $[\theta_0-\delta,\theta_0+\delta]\subseteq\Theta$. Almost surely all $X_i$ lie in $N$. Put
+  $$A_n=\frac1nU_n(\theta_0),\qquad B_n=-\frac1n\sum_{i=1}^n\ell''(\theta_0,X_i),\qquad K_n=\frac1n\sum_{i=1}^nK(X_i).$$
+
+  *Step 1.* For $|\theta-\theta_0|\le\delta$ we have $\frac1nU_n(\theta)=A_n-(\theta-\theta_0)B_n+\frac12(\theta-\theta_0)^2D_n(\theta)$ with $|D_n(\theta)|\le K_n$, and almost surely $A_n\to0$, $B_n\to I$ and $K_n\to E(K(X_1))$.  The first claim is Taylor's formula for each $\ell'(\cdot,X_i)$ with the bound (4) for the remainder. The second one is [[prob.martingales.strong-law]], with the means from (3).
+
+  *Step 2.* Part (a) holds.  Let $k=E(K(X_1))$. It is enough to treat small $\eta$, so let $\eta<\delta$ and $\eta k\le\frac I2$. By the first step $\frac1nU_n(\theta_0+\eta)\le A_n-\eta B_n+\frac12\eta^2K_n$. The right side tends almost surely to $-\eta I+\frac12\eta^2k\le-\frac34\eta I<0$. In the same way a lower bound for $\frac1nU_n(\theta_0-\eta)$ tends to a positive number. So with a chance that tends to $1$ the continuous function $U_n$ is positive at $\theta_0-\eta$ and negative at $\theta_0+\eta$. Then it has a zero in between.
+
+  *Step 3.* Part (b) holds.  Let $G_n$ be the event that $U_n(\hat\theta_n)=0$ and $|\hat\theta_n-\theta_0|\le\delta$. Its chance tends to $1$, and on it the first step gives
+  $$A_n=(\hat\theta_n-\theta_0)\,C_n,\qquad C_n=B_n-\tfrac12(\hat\theta_n-\theta_0)D_n(\hat\theta_n).$$
+  Outside $G_n$ put $C_n=I$. For every $\eta>0$ the chance of $|C_n-I|<\eta$ tends to $1$, because $B_n\to I$, $K_n\to k$ and $|\hat\theta_n-\theta_0|$ is small with a chance that tends to $1$. Let $W_n=\sqrt n\,A_n$. On $G_n$, if $C_n\ne0$,
+  $$\sqrt n\,(\hat\theta_n-\theta_0)=\frac{W_n}{C_n}=\frac{W_n}I+W_n\Bigl(\frac1{C_n}-\frac1I\Bigr).$$
+  By [[prob.limits.clt]] $\frac{W_n}{\sqrt I}$ converges in distribution to a standard normal variable. So $\frac{W_n}I$ converges to a normal variable $Z$ with the variance $\frac1I$. The second term is small: for every $\kappa>0$ there is $m$ with $P(|W_n|>m)<\kappa$ for all large $n$, and the other factor is as small as we like with a chance that tends to $1$.
+
+  If $V_n$ converges in distribution to $Z$, and $P(|V_n'-V_n|>\eta)\to0$ for every $\eta>0$, then $V_n'$ also converges to $Z$, since
+  $$P(V_n\le t-\eta)-P(|V_n'-V_n|>\eta)\le P(V_n'\le t)\le P(V_n\le t+\eta)+P(|V_n'-V_n|>\eta),$$
+  and the distribution function of $Z$ is continuous. Apply this to $V_n=\frac{W_n}I$ and $V_n'=\sqrt n\,(\hat\theta_n-\theta_0)$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.evidence.likelihood-limit
+requires:
+- atom: prob.martingales.strong-law
+  capability: apply
+  reason: The averages of the derivatives converge.
+- atom: prob.limits.clt
+  capability: apply
+  reason: The sum of the scores is asymptotically normal.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Convergence in distribution is seen from the distribution functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $|\theta-\theta_0|\le\delta$ we have $\frac1nU_n(\theta)=A_n-(\theta-\theta_0)B_n+\frac12(\theta-\theta_0)^2D_n(\theta)$
+    with $|D_n(\theta)|\le K_n$, and almost surely $A_n\to0$, $B_n\to I$ and $K_n\to E(K(X_1))$.
+  title: Taylor’s formula
+- id: s2
+  output: Part (a) holds.
+  title: A change of sign
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Divide by the slope
+  after:
+  - s1
+hypotheses:
+- hypothesis: The set where the density is positive does not depend on the parameter
+  used_in:
+  - s1
+- hypothesis: The logarithm of the density has three derivatives, the third with an integrable bound
+  used_in:
+  - s1
+- hypothesis: The score has mean zero and the mean of the second derivative is minus the information
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The information is positive and finite
+  used_in:
+  - s2
+  - s3

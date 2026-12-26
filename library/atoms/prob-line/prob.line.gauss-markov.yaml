@@ -1,0 +1,25 @@
+id: prob.line.gauss-markov
+kind: statement
+cluster: prob-line
+status: draft
+title: The shortest weights
+gist: Among all weights that estimate a quantity without bias, least squares uses the shortest list of weights, and
+  so the one with the least variance.
+body: |-
+  Let $Y=X\beta+\varepsilon$ be a linear model with equal and uncorrelated errors, as in [[prob.line.model]], and let $W$, $P$ and $\sigma$ be as there. Let $\lambda^{\mathsf T}\beta$ be estimable, and let $b$ be a least squares estimate. A *linear estimator* is a function $a^{\mathsf T}Y$ with a fixed $a\in\mathbb R^n$.
+
+  (a) $a^{\mathsf T}Y$ has the expectation $\lambda^{\mathsf T}\beta$ for every $\beta$ if and only if $X^{\mathsf T}a=\lambda$.
+
+  (b) Among the vectors $a$ with $X^{\mathsf T}a=\lambda$ there is exactly one in $W$. Call it $a_0$. For every $a$ with $X^{\mathsf T}a=\lambda$ we have $Pa=a_0$, and $\lambda^{\mathsf T}b=a_0^{\mathsf T}Y$.
+
+  (c) (Gauss and Markov) If $X^{\mathsf T}a=\lambda$, then
+  $$\operatorname{Var}(a^{\mathsf T}Y)=\sigma^2|a_0|^2+\sigma^2|a-a_0|^2.$$
+  So among all linear unbiased estimators of $\lambda^{\mathsf T}\beta$ the number $\lambda^{\mathsf T}b$ has the least variance, for every $\beta$. If $\sigma>0$, it is the only one with this variance.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.model
+  capability: read
+  reason: Know the model, estimable numbers and the least squares estimate.

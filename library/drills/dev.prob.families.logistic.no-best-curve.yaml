@@ -1,0 +1,136 @@
+owner: dev.prob.families.logistic.no-best-curve
+piles:
+- name: separated
+  title: Is there a best curve?
+  show: 3
+  place: before "Two groups"
+  note: '*Look for a border.* The curve wants to become a step. It has no best form if a step explains all answers, where
+    the answers at the border itself may be of both kinds.'
+  items:
+  - id: dev.prob.families.logistic.no-best-curve/which-have-a-best
+    marks: {purpose: recognise-separated, capability: apply, about: [prob.families.logistic], needs: [], world: four data
+        sets, load: 2, belief: There is no best curve only if the two kinds of answers are strictly apart.}
+    form: choice
+    many: true
+    question: For which data is there a best curve $\sigma(a + bx)$? The first list gives the $x$ with the answer no, the
+      second one those with the answer yes.
+    options:
+    - 'no: $1, 2, 3$; yes: $4, 5$'
+    - 'no: $1, 3$; yes: $2, 4$'
+    - 'no: $1, 2$; yes: $2, 3$'
+    - 'no: $1, 2$; yes: $1, 2$'
+    notes:
+    - Try a very steep curve.
+    - ''
+    - What does a step at $2$ do?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'In the first case every border between $3$ and $4$ separates. In the third case the border $2$ does: no
+      answer yes lies below it, and no answer no lies above it, and $1$ does not lie on it. In the second case the answer
+      yes at $2$ lies below the answer no at $3$, and the answer yes at $4$ lies above it, so neither direction separates.
+      In the last case both answers occur at $1$ and at $2$, and $a + bx$ would have to be $0$ at both.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoBestCurve.lean
+      declaration: Arche.Drills.Items.NoBestCurve.which_have_a_best
+      scope: To be written.
+  - id: dev.prob.families.logistic.no-best-curve/direction-of-the-hill
+    marks: {purpose: look-along-a-direction, capability: apply, about: [prob.families.logistic], needs: [], world: three
+        observations, load: 2, belief: The term with the largest product decides.}
+    form: choice
+    question: Let $z_1, \dots, z_n$ be the vectors of the page, and let $L(\beta) = -\sum\ln(1 + e^{-z_i \cdot \beta})$.
+      For a vector $\beta$ we have $z_1 \cdot \beta = 5$, $z_2 \cdot \beta = 0$ and $z_3 \cdot \beta = -\frac{1}{100}$.
+      What does $L(t\beta)$ do for $t \to \infty$?
+    options:
+    - It grows and tends to $0$.
+    - It tends to a negative number.
+    - It tends to $-\infty$.
+    - It tends to $+\infty$.
+    notes:
+    - Which term cannot come near $0$?
+    - Is there a term that does not stay bounded?
+    - ''
+    - Can a sum of negative terms become positive?
+    answer: 2
+    explanation: The third term is $-\ln(1 + e^{t/100}) \le -\frac{t}{100}$. It falls without end, though slowly. The first
+      term tends to $0$ from below, and the second one is constant. So the sum tends to $-\infty$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoBestCurve.lean
+      declaration: Arche.Drills.Items.NoBestCurve.direction_of_the_hill
+      scope: To be written.
+  - id: dev.prob.families.logistic.no-best-curve/one-best-or-many
+    marks: {purpose: when-unique, capability: apply, about: [prob.families.logistic], needs: [], world: hours and minutes,
+      load: 2, belief: 'If the logarithm is concave, there is exactly one maximum.'}
+    form: choice
+    question: Each $x_i$ has the entries $1$, the hours of learning, and the minutes of learning, so the third entry is
+      $60$ times the second one. The data are not separated. What is true?
+    options:
+    - There is exactly one best $\beta$.
+    - There are infinitely many best $\beta$, and they all predict the same chances.
+    - There are infinitely many best $\beta$, and they predict different chances.
+    - There is no best $\beta$.
+    notes:
+    - Do the $x_i$ span the space?
+    - ''
+    - Along which vectors can one move without changing $x_i \cdot \beta$?
+    - What does the theorem ask for?
+    answer: 1
+    explanation: As nothing separates, there is a maximum. The three entries satisfy a linear equation, so the $x_i$ do
+      not span $\mathbb{R}^3$. The vector $h = (0, 60, -1)$ is perpendicular to all $x_i$, and one can add any multiple
+      of it to a maximum. The predicted chances do not change.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoBestCurve.lean
+      declaration: Arche.Drills.Items.NoBestCurve.one_best_or_many
+      scope: To be written.
+- name: solve
+  title: Observed is expected
+  show: 2
+  place: before the write "A theorem on inequalities"
+  note: '*Compare sums.* At the best $\beta$ the predicted chances add up to the observed number of answers yes, in total
+    and for each group that has its own entry in the vectors.'
+  items:
+  - id: dev.prob.families.logistic.no-best-curve/two-groups
+    marks: {purpose: fit-two-groups, capability: apply, about: [prob.families.logistic, x.prob.families.four-numbers], needs: [],
+      world: two groups, load: 2, belief: The slope is the difference of the two shares.}
+    form: numbers
+    question: In the group $x = 0$ of $30$ persons $10$ answer yes, and in the group $x = 1$ of $40$ persons $30$. Fit $\sigma(a
+      + bx)$.
+    rows:
+    - $e^a$
+    - $e^b$
+    - the predicted chance in the group $x = 1$
+    answer:
+    - 1/2
+    - '6'
+    - 3/4
+    explanation: The predicted chances are the observed shares, $\sigma(a) = \frac13$ and $\sigma(a+b) = \frac34$. The odds
+      are $\frac12$ and $3$, and $e^b$ is their quotient.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoBestCurve.lean
+      declaration: Arche.Drills.Items.NoBestCurve.two_groups
+      scope: To be written.
+  - id: dev.prob.families.logistic.no-best-curve/sum-of-chances
+    marks: {purpose: use-the-equation, capability: apply, about: [prob.families.logistic], needs: [], world: five observations,
+      load: 1, belief: The predicted chances agree with each single answer.}
+    form: numbers
+    question: A curve $\sigma(a + bx)$ is the best one for five observations with $x = 1, 2, 3, 4, 5$. The answers yes were
+      given at $2$, $4$ and $5$.
+    rows:
+    - the sum of the five predicted chances
+    - the sum of the five predicted chances, each multiplied by its $x$
+    answer:
+    - '3'
+    - '11'
+    explanation: The equation has two entries. The first one says that the predicted chances have the sum of the $y_i$,
+      and this is $3$. The second one says that the sum of $x_i\sigma(a + bx_i)$ is the sum of the $x_iy_i$, and this is
+      $2 + 4 + 5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoBestCurve.lean
+      declaration: Arche.Drills.Items.NoBestCurve.sum_of_chances
+      scope: To be written.

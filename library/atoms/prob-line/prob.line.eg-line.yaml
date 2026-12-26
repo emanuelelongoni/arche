@@ -1,0 +1,45 @@
+id: prob.line.eg-line
+kind: example
+cluster: prob-line
+status: draft
+title: Where a line is surest
+gist: The height of a fitted line is known best above the centre of the measured places, and the uncertainty grows
+  with the distance from it.
+body: |-
+  At the places $x_1,\ldots,x_n$, which are not all equal, one measures heights
+  $$Y_i=c+dx_i+\varepsilon_i$$
+  with equal and uncorrelated errors. Let $\bar x$ be the mean of the $x_i$, let $x_i'=x_i-\bar x$ and $S=\sum x_i'^2$. The columns $(1,\ldots,1)$ and $(x_1',\ldots,x_n')$ are perpendicular, and together they span $W$.
+
+  *The slope*
+
+  The least squares estimate of $d$ is $\hat d=\frac1S\sum x_i'Y_i$. Its weights $\frac{x_i'}S$ form a vector of $W$ with the squared length $\frac1S$. So
+  $$\operatorname{Var}(\hat d)=\frac{\sigma^2}S.$$
+  Places that lie far apart give a sure slope. If $n$ is even and all places must lie in an interval of length $\ell$, then $S\le\frac{n\ell^2}4$, with equality if half of them are put at each end. But then one cannot see whether the true curve is a line at all.
+
+  *The height above a place*
+
+  The height of the fitted line above $x$ is $\bar Y+(x-\bar x)\hat d$, with the weights $\frac1n+\frac{(x-\bar x)x_i'}S$. The two parts are perpendicular vectors, and the squared length of the sum is
+  $$h(x)=\frac1n+\frac{(x-\bar x)^2}S.$$
+  So the fitted height has the variance $\sigma^2h(x)$. It is least at $x=\bar x$. A new measurement at $x$, whose error is uncorrelated with the others and has the same variance, differs from the fitted height by a number with the mean $0$ and the variance $\sigma^2\bigl(1+h(x)\bigr)$. With more and more measurements $h(x)$ can be made small, but the $1$ remains.
+
+  *Why the bound for the places holds*
+
+  If all $x_i$ lie in an interval of length $\ell$ with the centre $m$, then $S\le\sum(x_i-m)^2\le n\frac{\ell^2}4$, because $\bar x$ is the number for which the sum of the squares is least.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: The weights of least squares lie in the space spanned by the columns.
+- atom: prob.line.model
+  capability: apply
+  reason: Read variances as squared lengths.
+parts:
+- id: the-slope
+  title: The slope
+- id: the-height-above-a-place
+  title: The height above a place
+- id: why-the-bound-for-the-places-holds
+  title: Why the bound for the places holds

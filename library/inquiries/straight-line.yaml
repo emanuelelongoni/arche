@@ -1,0 +1,50 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: where-to-measure
+  title: Where should one measure?
+  question: |-
+    You may choose the places $x_1, \dots, x_n$ between $-1$ and $1$ before you measure, and two places may be equal. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated.
+
+    1. You believe in a straight line and want to know its slope. Compare several choices of six places. Which one is best, and can you prove it for every even $n$? What about odd $n$?
+    2. Now you believe in a parabola $c + dx + ex^2$ and want to know $e$. Try eight measurements at three places. How often should one measure at each of them? What does the list of weights for $e$ look like in the best case that you find?
+    3. Your best choice in the first part has a great weakness, if the straight line should be a wrong model. Which one? What would you give up to be protected, and how much does it cost?
+    4. Look for a principle that covers both cases. It may help to turn the question round: a list of weights with the right products is given, and one asks which places make it short.
+  good:
+    - "The best choice for a line is proved to be the best among all choices, and not only compared with some others."
+    - "It is said for which question a choice of places is good. No choice is simply the best."
+    - "The third part has numbers in it."
+  note: |-
+    Two checks. For the slope from six measurements the variance $\frac{\sigma^2}{6}$ can be reached. For $e$ from eight measurements the variance $\frac{\sigma^2}{2}$ can be reached. Eight places at equal distances from $-1$ to $1$ give a variance of about $0.89\sigma^2$.
+  why: |-
+    *The noise is not chosen, but the angle is.* The best estimate from bad places can be worse than a simple estimate from good ones.
+- id: shuffled
+  title: Which symmetries make a test?
+  question: |-
+    Three plants had more light, and three had less. Afterwards one has six heights. Suppose that the light does nothing. More exactly, suppose that the six heights are independent and have the same law, whatever it is.
+
+    1. Make a test for the difference of the two averages by shuffling the six heights. How rare can its rarest result be, if all heights are different? How many plants does one need for a result that is rarer than $\frac{1}{100}$?
+    2. The test for a line with normal errors uses rotations, and this one uses permutations. Write down what the two have in common. What must be true of the law of the errors, and what must be true of the set of the symmetries that one uses?
+    3. Six heights have few orders, but thirty have too many. So somebody uses only some of the permutations. Take the identity and one other permutation $g$, and count how often $T(gY) \ge T(Y)$ and $T(Y) \ge T(Y)$ hold. For which $g$ does the argument work? Look for a $g$ and a function $T$ for which it fails, and then for a condition on the set that is enough.
+    4. Now each plant has a twin, and of each pair one had more light. Which symmetries would you use here, and why not all permutations?
+  good:
+    - "The proof uses the symmetry of the law and a count, and it does not use what the function $T$ is."
+    - "There is a small example in which a badly chosen set of permutations gives a wrong chance."
+    - "The last part says which assumption has become weaker with the twins."
+  note: |-
+    A check for the first part: there are $20$ ways to choose which three of the six heights belong to the plants with more light.
+  why: |-
+    *A test is a question about an orbit.* If the law does not change under a group of symmetries, all points of an orbit have the same right to be the result.
+- id: your-own-line
+  title: A line of your own
+  question: |-
+    Measure something yourself at eight or more places: the time of ten swings of a pendulum for several lengths of the string, the length of a rubber band for several weights, the height of a stack of sheets for several numbers of sheets.
+
+    1. Before you measure, write down which model you believe, what you want to know, and at which places you will measure. For the pendulum: is it the time or its square that should lie on a line?
+    2. Calculate the line, the noise and an interval for the number that you wanted. Do it once by hand or with a few lines of a program, and not only with a finished function.
+    3. Draw the residuals against the places. Is there anything in them that looks like more than noise? Which of the assumptions do you doubt most, and what would happen to your interval if it is false?
+    4. Measure once more on another day at the same places. Compare the error on the new results with the error on the old ones. What did you expect?
+  good:
+    - "The plan was written before the measurement, and changes of the plan are mentioned."
+    - "Each assumption is named, with a reason to believe or to doubt it. That the errors are independent is the one that is most often forgotten."
+    - "The result is said in words that do not promise more than the method does."
+  why: |-
+    *The theorem begins after the model.* Whether the model is any good is decided at the table with the pendulum.

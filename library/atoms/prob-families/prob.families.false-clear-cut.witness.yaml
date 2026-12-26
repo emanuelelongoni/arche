@@ -1,0 +1,24 @@
+id: prob.families.false-clear-cut.witness
+kind: witness
+cluster: prob-families
+status: draft
+title: A curve that wants to be a step
+gist: For separated data every curve can be improved by making it steeper.
+body: |-
+  Take $x=1,2,3,4$ with the answers $0,0,1,1$. For $b>0$ and $a=-2.5\,b$ the four answers have the chances $\frac1{1+e^{-1.5b}}$, $\frac1{1+e^{-0.5b}}$, $\frac1{1+e^{-0.5b}}$, $\frac1{1+e^{-1.5b}}$. For $b\to\infty$ all four tend to $1$. So the product comes as close to $1$ as we like, but it is less than $1$ for all $a$ and $b$. There is no greatest value.
+
+  *What is true*
+
+  By [[prob.families.logistic]] there is a greatest value if and only if the data are not separated. Here it is enough to add one answer $1$ at $x=1$ and one answer $0$ at $x=4$. A program that looks for the maximum of separated data stops at some large $b$ that says more about the program than about the data.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.families.false-clear-cut
+requires:
+- atom: prob.families.logistic
+  capability: read
+  reason: The exact condition.
+parts:
+- id: what-is-true
+  title: What is true

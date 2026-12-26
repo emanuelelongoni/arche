@@ -1,0 +1,35 @@
+id: x.prob.line.two-groups
+kind: problem
+cluster: prob-line
+status: draft
+title: Two groups and one quotient
+gist: Compare two groups of measurements in two ways that turn out to be one.
+body: |-
+  In the first group one has measured $3,5,7$, and in the second one $8,10,12$. The numbers are invented. Suppose that all six are independent and normally distributed with the same unknown variance $\sigma^2$, with the mean $m_1$ in the first group and $m_2$ in the second one.
+
+  (a) Write this as a linear model. Find $PY$, the residual sum of squares, and $s^2$.
+
+  (b) Find the interval that contains $m_2-m_1$ with the chance $0.95$. For the $t$ law with $4$ degrees of freedom $c=2.776$ belongs to this chance.
+
+  (c) Let $W_0$ belong to the assumption $m_1=m_2$. Calculate $F$ and compare it with (b). For the $F$ law with $1$ and $4$ degrees of freedom values above $7.71$ have the chance $0.05$.
+
+  (d) Now let there be $q$ groups with $n_1,\ldots,n_q$ measurements, $n$ in all, where $n>q\ge2$. Which numbers does one compare if one asks whether all means are equal?
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.residual
+  capability: apply
+  reason: Find the interval for a difference.
+- atom: prob.line.nested
+  capability: apply
+  reason: Compare the model with one mean and the model with two.
+exercises:
+- atom: prob.line.residual
+  capability: apply
+- atom: prob.line.nested
+  capability: apply
+cue: named
+difficulty:
+- coordination

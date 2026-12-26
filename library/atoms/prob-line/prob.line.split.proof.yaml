@@ -1,0 +1,59 @@
+id: prob.line.split.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: Turn the axes
+gist: The density depends only on the length, so a standard normal vector has independent coordinates in every orthonormal
+  basis.
+body: |-
+  *The idea*
+
+  The density of $Z$ is $(2\pi)^{-n/2}e^{-|x|^2/2}$. It sees only the length of $x$, so it does not know which axes were used. Choose axes that suit the subspaces.
+
+  *The argument*
+
+  *Step 1.* In every orthonormal basis $u_1,\ldots,u_n$ of $\mathbb R^n$ the coordinates $u_1^{\mathsf T}Z,\ldots,u_n^{\mathsf T}Z$ are independent and standard normal.  Let $U$ be the matrix with the rows $u_i^{\mathsf T}$. It is orthogonal, so it preserves lengths and volumes. For a Borel set $B$
+  $$P(UZ\in B)=\int_{U^{-1}B}(2\pi)^{-n/2}e^{-|x|^2/2}dx=\int_B(2\pi)^{-n/2}e^{-|y|^2/2}dy.$$
+  So $UZ$ has the same density as $Z$. It is a product of the densities of the single coordinates.
+
+  *Step 2.* Parts (a) and (b) hold.  Given an orthonormal basis of one of the subspaces, choose one of each of the others. Since the subspaces are perpendicular to each other and span $\mathbb R^n$, all these vectors together form an orthonormal basis of $\mathbb R^n$. The coordinates of $P_jZ$ are those that belong to the basis vectors in $V_j$. Different $j$ use different coordinates, and all of them are independent by the first step. The squared length of $P_jZ$ is the sum of the squares of its $d_j$ coordinates. $\blacksquare$
+
+  *Remarks*
+
+  The step to independent coordinates needs that the density is a function of the length and a product at the same time. By [[prob.gaussian.maxwell]] only the normal laws with the mean $0$ allow this.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.split
+requires:
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Find the coordinates of a projection in an orthonormal basis.
+- atom: prob.gaussian.maxwell
+  capability: read
+  reason: Which laws are independent in all directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In every orthonormal basis $u_1,\ldots,u_n$ of $\mathbb R^n$ the coordinates $u_1^{\mathsf T}Z,\ldots,u_n^{\mathsf
+    T}Z$ are independent and standard normal.
+  title: No axes are special
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: Axes that suit the subspaces
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coordinates of Z are independent and standard normal
+  used_in:
+  - s1
+- hypothesis: The subspaces are perpendicular to each other and span the whole space
+  used_in:
+  - s2

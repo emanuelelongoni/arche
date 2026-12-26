@@ -1,0 +1,45 @@
+id: prob.line.laws
+kind: definition
+cluster: prob-line
+status: draft
+title: Three laws that contain no unknown
+gist: Quotients of squared lengths of standard normal vectors have laws that can be tabulated once and for all.
+body: |-
+  Call a real random variable *standard normal* if it has the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Let $j,k\ge1$ be integers.
+
+  *The chi-squared law*
+
+  If $Z_1,\ldots,Z_k$ are independent and standard normal, the law of $Z_1^2+\cdots+Z_k^2$ is called the *chi-squared law with $k$ degrees of freedom*. It is the law of the squared length of a standard normal vector in $\mathbb R^k$. Its mean is $k$, and the value $0$ has the chance $0$. For $k=0$ we mean the constant $0$.
+
+  *The law of Student*
+
+  Let $Z$ be standard normal, and let $Q$ be independent of $Z$ and have the chi-squared law with $k$ degrees of freedom. The law of
+  $$T=\frac Z{\sqrt{Q/k}}$$
+  is called the *$t$ law with $k$ degrees of freedom*. William Gosset published it in 1908 under the name Student.
+
+  *The law of Fisher*
+
+  Let $Q$ and $Q'$ be independent with chi-squared laws with $j$ and $k$ degrees of freedom. The law of
+  $$F=\frac{Q/j}{Q'/k}$$
+  is called the *$F$ law with $j$ and $k$ degrees of freedom*. If $T$ has the $t$ law with $k$ degrees of freedom, then $T^2$ has the $F$ law with $1$ and $k$ degrees of freedom.
+
+  *Why quotients*
+
+  If all the normal variables are multiplied by the same number $\sigma>0$, then $T$ and $F$ do not change. This is why they can be used when $\sigma$ is not known.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know the law of a random variable and independence.
+parts:
+- id: the-chi-squared-law
+  title: The chi-squared law
+- id: the-law-of-student
+  title: The law of Student
+- id: the-law-of-fisher
+  title: The law of Fisher
+- id: why-quotients
+  title: Why quotients

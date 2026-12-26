@@ -1,0 +1,250 @@
+---
+id: dev.prob.line.nested.five-points
+title: Which terms of the model are needed?
+status: draft
+commission: the reading "which-terms-needed" of the inquiry "straight-line" in docs/proposals/levels (issue 1645)
+checks: dev.prob.line.nested.five-points/checks/
+mathematics: dev.prob.line.nested.five-points/mathematics.yaml
+assumes: []
+---
+
+At the places $-2, -1, 0, 1, 2$ somebody has measured the heights $1, 3, 2, 5, 4$. (The numbers are invented.) The best horizontal line misses the points by a sum of squares of $10$. The best sloping line, $y = 3 + 0.8x$, misses them by $3.6$. And there is a curve
+
+$$y = c_0 + c_1x + c_2x^2 + c_3x^3 + c_4x^4$$
+
+that [meets all five points][^curve]. It makes no error at all. So it should be the best.
+
+[^curve]: ![curve]
+  The curve of degree four goes through all points. Between them it goes its own way, and to the right it falls steeply.
+
+Ask it for the height above $3$. The sloping line says $5.4$. The curve says $-24$.
+
+:::write guess line | Which one?
+Which of the three would you use to predict the height above $3$, and why? What does the horizontal line have in its favour?
+:::
+
+## Every term helps
+
+Take the models one after the other: constants, lines, polynomials of degree at most $2$, $3$ and $4$. The possible true heights form subspaces of $\mathbb{R}^5$ that lie inside each other, with the dimensions $1, 2, 3, 4, 5$. The fitted heights are the shadow of the point $Y = (1, 3, 2, 5, 4)$ in the subspace. A larger subspace has points that are nearer, or at least not farther away. So [the sum of the squared errors never grows][^sizes]:
+
+| degree at most | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|
+| sum of squares | $10$ | $3.60$ | $3.31$ | $3.21$ | $0$ |
+
+[^sizes]: Two of these numbers are rounded. The gains are $6.4$, $\frac27$, $\frac{1}{10}$ and $\frac{45}{14}$.
+
+This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column happens to be useless in exactly one way: its part outside the old subspace is perpendicular to the errors, or it has no such part. So a gain alone proves nothing. The question is how large a gain is *without any reason*.
+
+:::pause
+Let $W_0 \subset W$ be subspaces of the dimensions $r_0 < r$, and suppose that the true heights $\mu$ already lie in $W_0$. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How much does the larger space gain on average?
++++
+Let $P_0$ and $P$ be the projections. The gain is $\|Y - P_0Y\|^2 - \|Y - PY\|^2$. By [Pythagoras][^triangle] this is $\|PY - P_0Y\|^2$. The vector $PY - P_0Y$ is the shadow of $Y$ in the part of $W$ that is perpendicular to $W_0$, and this part has the dimension $r - r_0$. As $\mu$ lies in $W_0$, only the noise has a shadow there. So [the mean is][^count] $(r - r_0)\sigma^2$.
+:::
+
+[^triangle]: ![triangle]
+  $PY - P_0Y$ lies in $W$, and $Y - PY$ is perpendicular to $W$. So there is a right angle at $PY$.
+
+[^count]: The shadow of the noise in a space of the dimension $d$ has $d$ coordinates, each with the variance $\sigma^2$. See [How does one measure the noise with the same data?](/read/dev.prob.line.residual.three-angles)
+
+*A useless term gains one $\sigma^2$ on average.*
+
+## Compare two sides of a triangle
+
+We do not know $\sigma^2$. But the other short side of the triangle tells us. The residual $Y - PY$ lies in a space of the dimension $n - r$, and its squared length is $(n - r)\sigma^2$ on average. So we compare the gain for each new dimension with the rest for each remaining dimension:
+
+$$F = \frac{\|PY - P_0Y\|^2/(r - r_0)}{\|Y - PY\|^2/(n - r)} .$$
+
+If the new terms are useless, both parts are $\sigma^2$ on average, and $F$ should not be much larger than $1$. For the slope of our points it is
+
+$$F = \frac{6.4/1}{3.6/3} = 5.33 .$$
+
+Is this large? If the errors are independent and normal, the two sides are independent, and $\sigma$ cancels. So the law of $F$ contains no unknown if the new terms are useless. For one and three dimensions, values above $10.13$ have the chance $0.05$. So a value such as $5.33$ is not rare enough to exclude that the slope is an accident.
+
+:::pause
+In the table of the $t$ law with $3$ degrees of freedom stands the number $3.18$ for the chance $0.95$. What has it to do with $10.13$?
++++
+$3.18^2 = 10.11$, and with more digits $3.182^2 = 10.13$. For one new dimension $F$ is the square of the quotient $T$ of the estimate and its measured standard deviation: here $T = \frac{0.8}{\sqrt{0.12}} = 2.31$, and $2.31^2 = 5.33$. *So for one new term this is no new test. It asks whether the interval for the slope contains $0$.*
+:::
+
+:::atom prob.line.nested | Pythagoras decides between two models
+Let $W_0 \subset W \subset \mathbb{R}^n$ be subspaces of the dimensions $r_0 < r < n$ with the orthogonal projections $P_0$ and $P$, and let $Y = \mu + \varepsilon$ with $\mu \in W$.
+
+(a) $\|Y - P_0Y\|^2 = \|Y - PY\|^2 + \|PY - P_0Y\|^2$.
+
+(b) If the errors have the mean $0$ and the same variance $\sigma^2$ and are uncorrelated, the numerator of $F$ has the mean $\sigma^2 + \frac{\|\mu - P_0\mu\|^2}{r - r_0}$, and the denominator has the mean $\sigma^2$.
+
+(c) If the errors are independent and normal and $\mu \in W_0$, the law of $F$ depends only on $r - r_0$ and $n - r$. It is called the *$F$ law* with $r - r_0$ and $n - r$ degrees of freedom.
+:::
+
+By (b) a term that is really there makes the numerator larger. How much larger depends on the size of the term and on the noise.
+
+And the curve through all five points? It leaves no residual. So there is nothing left by which one could measure the noise, and nothing by which one could judge it. *A model that can explain everything has not been tested by anything.*
+
+::drills sides
+
+## Old data and new data
+
+A test answers whether a term is there. Often one has another question: with which model do I predict best?
+
+Suppose that you measure once more at the same places. The true heights are still $\mu$, and the new errors are uncorrelated with the old ones and have the same variance. How far will the new heights $Y'$ be from the fitted ones?
+
+For the old data the fit has taken over the part $P\varepsilon$ of the noise, and this made the distance *shorter*:
+
+$$Y - PY = \varepsilon - P\varepsilon + (\mu - P\mu) .$$
+
+For the new data the same $P\varepsilon$ is simply an error, and it comes [on top of the new noise][^twosigns]:
+
+$$Y' - PY = \varepsilon' - P\varepsilon + (\mu - P\mu) .$$
+
+[^twosigns]: ![twosigns]
+  On the left the old noise minus its own shadow. On the right the new noise, which knows nothing of the old one. There the shadow of the old noise makes things worse.
+
+:::pause
+Find the mean of the squared length in both cases, if $W$ has the dimension $r$.
++++
+In the first case it is $\|\mu - P\mu\|^2 + (n - r)\sigma^2$. In the second case the products of new and old errors have the mean $0$. So one adds $n\sigma^2$ for the new noise and $r\sigma^2$ for the shadow of the old one: $\|\mu - P\mu\|^2 + (n + r)\sigma^2$.
+:::
+
+The same noise is subtracted once and added once. So the old data make a model look better than it is, by $2r\sigma^2$ on average. Each dimension adds $2\sigma^2$ to this deception.
+
+Suppose that the truth is a sloping line with the slope $d$. Then $\|\mu - P_0\mu\|^2 = 10d^2$ for the horizontal lines, and all larger models contain the truth. For the five places the means are:
+
+| degree at most | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|
+| old data | $4\sigma^2 + 10d^2$ | $3\sigma^2$ | $2\sigma^2$ | $\sigma^2$ | $0$ |
+| new data | $6\sigma^2 + 10d^2$ | $7\sigma^2$ | $8\sigma^2$ | $9\sigma^2$ | $10\sigma^2$ |
+
+In the first row the largest model wins. In the second row it is the worst of all that contain the truth. The three terms too many cost $3\sigma^2$, although their true coefficients are $0$ and the estimates are right on average.
+
+:::atom prob.line.new-data | Fitting is not predicting
+Let $Y = \mu + \varepsilon$ and $Y' = \mu + \varepsilon'$ in $\mathbb{R}^n$, where all $2n$ errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. Let $P$ be the orthogonal projection onto a subspace of the dimension $r$. The vector $\mu$ need not lie in it.
+
+(a) $\|Y - PY\|^2$ has the mean $\|\mu - P\mu\|^2 + (n - r)\sigma^2$.
+
+(b) $\|Y' - PY\|^2$ has the mean $\|\mu - P\mu\|^2 + (n + r)\sigma^2$.
+:::
+
+If one knows $\sigma^2$ or has a good estimate of it, one can repair the first row: $\|Y - PY\|^2 + 2r\sigma^2$ has the right mean. Among several models one can then look for the one where this number is small.
+
+## A true term that one should leave out
+
+:::pause no
+The truth is a line with a slope $d \ne 0$. Is it always better, for predictions at these five places, to use a sloping line than a horizontal one?
++++
+Look at the first two columns for new data. The horizontal line has the mean $6\sigma^2 + 10d^2$ and the sloping one $7\sigma^2$. So if $10d^2 < \sigma^2$, the horizontal line predicts better on average, although it is certainly wrong.
+:::
+
+This is not a trick. If the true slope is small compared with the noise, its estimate is mostly noise. The horizontal line replaces the unknown slope by $0$, and $0$ is then closer to the truth than the estimate is on average. A model that is a little wrong can be better than a true one that must be fitted to noise.
+
+In general the smaller space $W_0$ predicts better on average exactly if
+
+$$\|P\mu - P_0\mu\|^2 < (r - r_0)\sigma^2 .$$
+
+*Each dimension costs one $\sigma^2$, and it is worth this price if it brings the truth nearer by more than that.* With ten times as many measurements at the same places the left side is ten times as large, and the right side is the same. So with more data one can afford more terms.
+
+::drills predict
+
+## Without a normal law
+
+The number $10.13$ rests on normal errors. For our question there is another way, which needs less. Suppose that the places have nothing to do with the heights. More exactly, suppose that the five errors are independent and have the same law, whatever it is, and that the true line is horizontal. Then [all orders of the five heights are equally likely][^orders]. So write all $120$ orders of $1, 2, 3, 4, 5$ on the places, and calculate the slope for each.
+
+[^orders]: If one is told the five different heights, but not where they were measured, each of the $5!$ ways to distribute them has the same chance. For heights without repetitions this is $\frac{1}{120}$.
+
+The slope is $\frac{1}{10}(-2y_1 - y_2 + y_4 + 2y_5)$. It is at least $0.8$ for [eight of the $120$ orders][^eight], and at most $-0.8$ for eight others. So a slope as large as ours, in one direction or the other, comes up by accident with the chance $\frac{16}{120} \approx 0.13$. Again this is not rare.
+
+[^eight]: They have the slopes $1$ (once), $0.9$ (four times) and $0.8$ (three times).
+
+Here the triangle has disappeared, and only a count of permutations is left. *One needs a law without unknowns under the assumption that is tested. Rotations give one, and so do permutations.*
+
+:::write whole-proof proof | A better instrument for the new results
+Old results $Y = \mu + \varepsilon$ are fitted by $PY$, where $P$ is the orthogonal projection onto a subspace of $\mathbb{R}^n$ with the dimension $r$. New results $Z = \mu + \delta$ at the same places come from another instrument. All $2n$ errors have the mean $0$, and any two are uncorrelated. The old ones have the variance $\sigma^2$, and the new ones have the variance $\tau^2$. Prove without looking back:
+
+(a) $\|P\varepsilon\|^2$ has the mean $r\sigma^2$.
+
+(b) Find the mean of $\|Z - PY\|^2$.
+
+(c) What remains if the new instrument has no error at all? What does this number measure?
++++ hint
+(a) Use an orthonormal basis of the subspace. (b) Write $Z - PY$ as a sum of three vectors. Which products have the mean $0$?
++++
+(a) Let $u_1, \dots, u_r$ be an orthonormal basis of the subspace. Then $\|P\varepsilon\|^2 = \sum (u_i^{\mathsf T}\varepsilon)^2$. Each $u_i^{\mathsf T}\varepsilon$ has the mean $0$ and the variance $\sigma^2\|u_i\|^2 = \sigma^2$.
+
+(b) $Z - PY = (\mu - P\mu) + \delta - P\varepsilon$. The first vector is fixed, and the others have the mean $0$, so its products with them have the mean $0$. The product of $\delta$ and $P\varepsilon$ is a sum of multiples of $\delta_i\varepsilon_j$, and these have the mean $0$. So the means of the squared lengths add up to $\|\mu - P\mu\|^2 + n\tau^2 + r\sigma^2$.
+
+(c) $\|\mu - P\mu\|^2 + r\sigma^2$. It measures how far the fitted heights are from the true ones: the first part is what the model cannot reach, and the second is what the old noise has spoiled.
+:::
+
+:::recall guess
+This was your choice among the three curves:
+:::
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- Every new term brings the fit closer to the data. A useless one gains $\sigma^2$ on average.
+- Two models inside each other make a right-angled triangle. Compare its short sides, each divided by its number of dimensions.
+- The error on the old data is too friendly by $2r\sigma^2$ on average.
+- "Is the term there?" and "Does it help to predict?" are two questions. A small true term can do harm.
+:::
+
+## Problems
+
+:::write three-groups proof | Three groups
+Three groups have the results $2, 4, 6$ and $4, 6, 8$ and $5, 8, 11$. The numbers are invented. Suppose that all nine results are independent and normal with the same variance.
+
+(a) Test whether the three means are equal. For the $F$ law with $2$ and $6$ degrees of freedom values above $5.14$ have the chance $0.05$.
+
+(b) Say in words what the numerator and the denominator measure.
+
+(c) Somebody looks at the averages first, takes only the two groups that differ most, and tests whether *their* means are equal, with the table for two groups. What is wrong with that?
++++ hint
+Which vectors in $\mathbb{R}^9$ belong to equal means, and which to any three means?
++++
+(a) The averages are $4, 6, 8$, and the average of all is $6$. $PY - P_0Y$ has the entries $-2, 0, 2$, each three times, with the squared length $24$. The residual has the squared length $8 + 8 + 18 = 34$. The dimensions are $3 - 1 = 2$ and $9 - 3 = 6$. So $F = \frac{24/2}{34/6} = \frac{36}{17} \approx 2.1$. This is less than $5.14$, so the means may be equal.
+
+(b) The numerator measures how much the averages of the groups differ, and the denominator how much the results within a group differ. If the means are equal, both have the mean $\sigma^2$. The method is called analysis of variance, but the question is about means.
+
+(c) The table for two groups holds for two groups that were chosen before the results were known. The largest and the smallest of three averages differ more than two given ones, even if all means are equal. So the chance to find a difference by accident is larger than the table says.
+:::
+
+:::write shuffled-heights proof | Shuffle the heights
+At the places $-1, 0, 1$ one has measured $1, 2, 3$, in this order. Suppose that the true line is horizontal, and that the errors are independent and have the same law.
+
+(a) How likely is it that the six orders of these three heights give a slope as large as this one?
+
+(b) Can a test of this kind with three different heights ever have a result that is rarer than $0.05$? How many different heights does one need at least?
+
+(c) An order of $n$ different heights is turned round, so that the last height becomes the first. What happens to the slope if the places are $1, 2, \dots, n$? What is the mean of the slope over all orders?
++++ hint
+Count orders. For (c) compare each order with its reversed one.
++++
+(a) Only the order $1, 2, 3$ itself gives the slope $1$, since the slope is half the difference between the last and the first height. So the chance is $\frac16$.
+
+(b) No. With three heights there are six orders, and each has the chance $\frac16$. With $n$ different heights the rarest result has at least the chance $\frac{1}{n!}$, and $\frac{1}{4!} = \frac{1}{24}$ is the first number below $0.05$. So one needs at least four. At the places $1, 2, 3, 4$ only one order gives the largest slope, and then the chance is $\frac1{24}$, if only one direction counts.
+
+(c) The slope changes its sign, because turning the order round is the same as reflecting the places at their centre. The orders come in pairs with opposite slopes. So the mean over all orders is $0$.
+:::
+
+:::write perpendicular-steps proof | One step after the other
+Take the places $-2, -1, 0, 1, 2$ and the vectors $q_0 = (1, 1, 1, 1, 1)$, $q_1 = (-2, -1, 0, 1, 2)$ and $q_2 = (2, -1, -2, -1, 2)$.
+
+(a) Show that they are perpendicular to each other, and that together they span the space of all polynomials of degree at most $2$ at these places.
+
+(b) Let $Y = (1, 3, 2, 5, 4)$. Find the gain of the term of degree $2$ from the product of $Y$ and $q_2$ alone.
+
+(c) Why does the estimate of the slope not change when the term $q_2$ is added? Would it change if one added the column of the squares $x_i^2$ in its place, and called the coefficient of $x$ the slope?
+
+(d) Now take the places $0, 1, 2, 3, 4$. Is the same true for the columns $1$, $x$, $x^2$?
++++ hint
+The shadow in a space with a basis of perpendicular vectors is the sum of the shadows on the single lines.
++++
+(a) The products are $q_0 \cdot q_1 = 0$, $q_0 \cdot q_2 = 0$ and $q_1 \cdot q_2 = -4 + 1 + 0 - 1 + 4 = 0$. The entries of $q_2$ are $x^2 - 2$. So $q_0, q_1, q_2$ span the same space as the columns of $1$, $x$, $x^2$.
+
+(b) The shadow on the line of $q_2$ is $\frac{Y \cdot q_2}{q_2 \cdot q_2}q_2$, with the squared length $\frac{(Y \cdot q_2)^2}{q_2 \cdot q_2}$. Here $Y \cdot q_2 = 2 - 3 - 4 - 5 + 8 = -2$ and $q_2 \cdot q_2 = 14$. So the gain is $\frac{4}{14} = \frac27$.
+
+(c) The shadow is a sum of separate shadows, and the coefficient of $q_1$ is $\frac{Y \cdot q_1}{q_1 \cdot q_1}$, whatever other perpendicular vectors are used. With $x^2 = q_2 + 2q_0$ in place of $q_2$ only the constant term changes. So the coefficient of $x$ is still $0.8$.
+
+(d) No. The product of the columns $x$ and $x^2$ is now $0 + 1 + 8 + 27 + 64 = 100$, and also after subtracting the average from both columns it is not $0$. If the term $x^2$ is added, the coefficient of $x$ means something else, namely the slope at the place $0$, and in general it changes. *Ask what a coefficient means only together with the other terms.*
+:::

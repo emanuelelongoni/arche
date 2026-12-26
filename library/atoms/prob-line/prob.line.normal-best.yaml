@@ -1,0 +1,18 @@
+id: prob.line.normal-best
+kind: statement
+cluster: prob-line
+status: draft
+title: For normal errors nothing unbiased is better
+gist: If the errors are normal, least squares beats also the unbiased estimators that are not linear.
+body: |-
+  Let $Y=X\beta+\varepsilon$ be a linear model with normal errors, as in [[prob.line.model]], and let $\sigma>0$ be fixed. Let $\lambda^{\mathsf T}\beta$ be estimable, and let $b$ be a least squares estimate. Let $S:\mathbb R^n\to\mathbb R$ be measurable with
+  $$E_\beta(S(Y)^2)<\infty\qquad\text{and}\qquad E_\beta(S(Y))=\lambda^{\mathsf T}\beta\qquad\text{for all }\beta\in\mathbb R^p.$$
+  Then $\operatorname{Var}_\beta(S(Y))\ge\operatorname{Var}_\beta(\lambda^{\mathsf T}b)$ for all $\beta$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.model
+  capability: read
+  reason: Know the model with normal errors.

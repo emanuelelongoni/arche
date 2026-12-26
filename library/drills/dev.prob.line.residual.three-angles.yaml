@@ -1,0 +1,173 @@
+owner: dev.prob.line.residual.three-angles
+piles:
+- name: freedom
+  title: Count what is left
+  show: 2
+  place: before "The two parts know nothing of each other"
+  note: '*Results minus dimensions.* First ask which vectors of true values the model allows, and how many numbers one may
+    choose freely among them. This is the dimension that the estimate uses up.'
+  items:
+  - id: dev.prob.line.residual.three-angles/degrees-of-freedom
+    marks: {purpose: count-degrees-of-freedom, capability: apply, about: [prob.line.residual], needs: [], world: four models,
+      load: 1, belief: 'One divides by the number of results, or always by this number minus one.'}
+    form: numbers
+    question: For each model, by which number must one divide the sum of the squares of the residual, so that the quotient
+      has the mean $\sigma^2$? The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated.
+    rows:
+    - eight results for one number
+    - ten points and a straight line; not all places are equal
+    - three groups with four results each, each group with its own mean
+    - six points at different places and a parabola $y = c + dx + ex^2$
+    answer:
+    - '7'
+    - '8'
+    - '9'
+    - '3'
+    explanation: Divide by the number of results minus the dimension of the space of the possible true values. The dimensions
+      are $1$, $2$, $3$ and $3$. For the parabola the three columns with the entries $1$, $x_i$ and $x_i^2$ are linearly
+      independent, since a polynomial of degree at most $2$ with six zeros is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeAngles.lean
+      declaration: Arche.Drills.Items.ThreeAngles.degrees_of_freedom
+      scope: To be written.
+  - id: dev.prob.line.residual.three-angles/estimate-the-noise
+    marks: {purpose: estimate-noise, capability: apply, about: [prob.line.residual], needs: [], world: small data, load: 2,
+      belief: Without a repeated measurement nothing can be said about the noise.}
+    form: numbers
+    question: Estimate $\sigma^2$ from the residual, so that the estimate has the mean $\sigma^2$. The errors have the mean
+      $0$ and the same variance $\sigma^2$, and any two are uncorrelated. The numbers are invented.
+    rows:
+    - 'one number was measured three times: $2, 4, 9$'
+    - 'the four angles of a quadrilateral, whose true sum is $360$ degrees, were measured once each: $88, 93, 91, 92$ degrees'
+    answer:
+    - '13'
+    - '4'
+    explanation: In the first case the average is $5$, and the squares $9 + 1 + 16 = 26$ are divided by $2$. In the second
+      case the sum of the results is $364$. The excess $4$ is the sum of the four errors and has the variance $4\sigma^2$.
+      So the estimate is $\frac{16}{4} = 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeAngles.lean
+      declaration: Arche.Drills.Items.ThreeAngles.estimate_the_noise
+      scope: To be written.
+- name: two-parts
+  title: What does one part say about the other?
+  show: 2
+  place: before "A quotient without an unknown"
+  note: '*First the angle, then the law.* Two sums of the same errors are uncorrelated if their lists of weights are perpendicular.
+    Whether they are independent is a second question, and the answer depends on the law of the errors.'
+  items:
+  - id: dev.prob.line.residual.three-angles/independent-parts
+    marks: {purpose: independent-parts, capability: recognise, about: [prob.line.split], needs: [], world: three results,
+      load: 2, belief: Quantities that are calculated from the same results cannot be independent.}
+    form: choice
+    many: true
+    question: Let $Y_1, Y_2, Y_3$ be independent and normal with the same mean and the same variance $\sigma^2 > 0$, and
+      let $A$ be their average. Which pairs are independent?
+    options:
+    - $A$ and $Y_1 - Y_2$
+    - $A$ and $Y_1$
+    - $A$ and the difference between the largest and the smallest of the three
+    - $Y_1 - Y_2$ and $Y_2 - Y_3$
+    notes:
+    - ''
+    - What is the product of $(1, 0, 0)$ and $\left(\frac13, \frac13, \frac13\right)$?
+    - ''
+    - What is the product of $(1, -1, 0)$ and $(0, 1, -1)$?
+    answer:
+    - 0
+    - 2
+    explanation: The list $\left(\frac13, \frac13, \frac13\right)$ of $A$ is perpendicular to all lists with the sum $0$.
+      So $A$ is independent of all differences together, and the largest result minus the smallest one is made from the
+      differences. $Y_1$ and $A$ have the covariance $\frac13\sigma^2$, and $Y_1 - Y_2$ and $Y_2 - Y_3$ have the covariance
+      $-\sigma^2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeAngles.lean
+      declaration: Arche.Drills.Items.ThreeAngles.independent_parts
+      scope: To be written.
+  - id: dev.prob.line.residual.three-angles/three-coins
+    marks: {purpose: uncorrelated-is-less, capability: explain, about: [prob.line.false-independent], needs: [], world: two
+        coins, load: 1, belief: Uncorrelated quantities say nothing about each other.}
+    form: numbers
+    question: A number is measured twice. The two errors are independent, and each is $1$ or $-1$ with the chance $\frac12$.
+      How likely is it that the two results agree?
+    rows:
+    - if nothing else is known
+    - if the average is wrong by $1$
+    - if the average is right
+    answer:
+    - 1/2
+    - '1'
+    - '0'
+    explanation: The errors are $(1, 1)$, $(1, -1)$, $(-1, 1)$, $(-1, -1)$, all with the same chance. The average is right
+      exactly for the two in the middle, and there the results differ. So the average and the difference of the results
+      are uncorrelated, but one tells whether the other is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeAngles.lean
+      declaration: Arche.Drills.Items.ThreeAngles.three_coins
+      scope: To be written.
+- name: intervals
+  title: Use the table
+  show: 2
+  place: before "Why the numbers in the table are larger"
+  note: '*Three numbers.* An interval needs the number from the table, the measured size $s$ of the noise, and the length
+    of the weights. The number from the table depends on the degrees of freedom only.'
+  items:
+  - id: dev.prob.line.residual.three-angles/half-the-length
+    marks: {purpose: interval-with-t, capability: apply, about: [prob.line.residual], needs: [], world: four results, load: 2,
+      belief: One uses the number for the normal law also if the noise was estimated.}
+    form: choice
+    question: Four independent normal results with the same mean $m$ and the same unknown variance have the average $10$
+      and $s^2 = 9$, where $s^2$ is the sum of the squared residuals, divided by $3$. For the $t$ law with $3$ degrees of
+      freedom $3.18$ belongs to the chance $0.95$, and for $4$ degrees of freedom $2.78$. For the standard normal law $1.96$
+      belongs to it. Which interval for $m$ comes from a method that is right with the chance $0.95$, up to rounding?
+    options:
+    - $10 \pm 4.77$
+    - $10 \pm 4.17$
+    - $10 \pm 2.94$
+    - $10 \pm 9.54$
+    notes:
+    - ''
+    - How many degrees of freedom are there?
+    - Is $\sigma$ known?
+    - What is the length of the list of weights of an average?
+    answer: 0
+    explanation: The average has the weights $\frac14$ four times, with the length $\frac12$. There are $4 - 1 = 3$ degrees
+      of freedom. So the interval is $10 \pm 3.18 \cdot 3 \cdot \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeAngles.lean
+      declaration: Arche.Drills.Items.ThreeAngles.half_the_length
+      scope: To be written.
+  - id: dev.prob.line.residual.three-angles/what-the-interval-says
+    marks: {purpose: read-an-interval, capability: explain, about: [prob.evidence.confidence, prob.line.residual], needs: [],
+      world: six results, load: 2, belief: After the calculation the true number lies in the interval with the chance $0.95$.}
+    form: choice
+    many: true
+    question: From six independent normal results with the same mean $m$ and the same unknown variance the interval from
+      $4$ to $10$ for $m$ was calculated, by the $t$ law with $5$ degrees of freedom and the chance $0.95$. Which statements
+      follow?
+    options:
+    - By this model, $m$ lies between $4$ and $10$ with the chance $0.95$.
+    - Whatever $m$ is, new results treated in the same way give an interval that contains $m$ with the chance $0.95$.
+    - About $95$ of $100$ further single results will lie between $4$ and $10$.
+    - $m$ is not $11$.
+    notes:
+    - Which quantity is random in the model?
+    - ''
+    - Compare the scatter of a single result with that of an average.
+    - The method may be wrong this time.
+    answer:
+    - 1
+    explanation: The chance $0.95$ belongs to the method. If one repeats all six measurements, the interval will be another
+      one, and it contains $m$ with this chance. The model gives no chance to the statement that $m$ lies between the two
+      numbers $4$ and $10$. The single results scatter more than their average, and nothing says how many lie between $4$
+      and $10$. And $m$ may lie outside.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeAngles.lean
+      declaration: Arche.Drills.Items.ThreeAngles.what_the_interval_says
+      scope: To be written.

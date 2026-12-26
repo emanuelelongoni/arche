@@ -1,0 +1,67 @@
+id: prob.line.residual.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: The unknown means disappear
+gist: The projection onto the complement removes the means, and what remains of the noise is counted by a trace.
+body: |-
+  *The idea*
+
+  Let $M=I-P$, the projection onto the space of all vectors perpendicular to $W$. Since $X\beta$ lies in $W$, we have $Y-PY=M\varepsilon$. So the residual is pure noise, and it is perpendicular to the part that is used for the estimate.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  As $M$ is symmetric with $M^2=M$, we have $|M\varepsilon|^2=\varepsilon^{\mathsf T}M\varepsilon=\sum_{i,j}M_{ij}\varepsilon_i\varepsilon_j$. The expectation is $\sigma^2\sum_iM_{ii}$. The trace does not depend on the basis, and in a basis of eigenvectors $M$ has $n-r$ times the entry $1$ and $r$ times the entry $0$ on the diagonal. So $E|M\varepsilon|^2=(n-r)\sigma^2$.
+
+  *Step 2.* Part (b) holds.  The vector $\frac1\sigma\varepsilon$ is standard normal. By [[prob.line.split]] for $W$ and its complement, $\frac1\sigma P\varepsilon$ and $\frac1\sigma M\varepsilon$ are independent, and the squared length of the second has the chi-squared law with $n-r$ degrees of freedom. But $PY=X\beta+P\varepsilon$ is a function of $P\varepsilon$, and $s^2$ is a function of $M\varepsilon$.
+
+  *Step 3.* Part (c) holds.  By [[prob.line.gauss-markov]] $\lambda^{\mathsf T}b=a_0^{\mathsf T}Y$, and so $\lambda^{\mathsf T}b-\lambda^{\mathsf T}\beta=a_0^{\mathsf T}\varepsilon=a_0^{\mathsf T}P\varepsilon$. Since $\lambda\ne0$, also $a_0\ne0$, and
+  $$Z=\frac{a_0^{\mathsf T}\varepsilon}{\sigma|a_0|}$$
+  is the coordinate of $\frac1\sigma\varepsilon$ in the direction of a unit vector of $W$. So it is standard normal, and by the second step it is independent of $s$. Therefore
+  $$T=\frac{Z}{s/\sigma}=\frac Z{\sqrt{Q/(n-r)}},\qquad Q=\frac{(n-r)s^2}{\sigma^2},$$
+  and this is the definition of the $t$ law. The unknown $\sigma$ has cancelled. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.residual
+requires:
+- atom: prob.line.split
+  capability: apply
+  reason: The parts of a normal vector in perpendicular subspaces are independent.
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: Write the estimate with weights in the space of the model.
+- atom: prob.line.laws
+  capability: apply
+  reason: Recognise the t law.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Counting the noise
+- id: s2
+  output: Part (b) holds.
+  title: Two perpendicular parts
+- id: s3
+  output: Part (c) holds.
+  title: The unknown scale cancels
+  after:
+  - s2
+hypotheses:
+- hypothesis: The errors are equal and uncorrelated, in part (a)
+  used_in:
+  - s1
+- hypothesis: The errors are normal, in parts (b) and (c)
+  used_in:
+  - s2
+  - s3
+- hypothesis: There are more observations than dimensions in the model
+  used_in:
+  - s1
+  - s2
+  - s3

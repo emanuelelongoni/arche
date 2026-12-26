@@ -1,0 +1,39 @@
+id: prob.families.eg-common-laws
+kind: example
+cluster: prob-families
+status: draft
+title: Four laws in one form
+gist: The laws of coins, of rare events, of measurements and of waiting times differ only in the measure and in the
+  normalising function.
+body: |-
+  Each line is an exponential family with $d=1$. The parameter in the first column is the usual one.
+
+  | Law | $T(x)$ | $\eta$ | $A(\eta)$ | $H$ |
+  |---|---|---|---|---|
+  | One toss, heads with the chance $\theta\in(0,1)$ | $1$ for heads, $0$ for tails | $\ln\frac\theta{1-\theta}$ | $\ln(1+e^\eta)$ | $\mathbb R$ |
+  | Poisson with the mean $\lambda>0$ | $x$ | $\ln\lambda$ | $e^\eta$ | $\mathbb R$ |
+  | Normal with the mean $m$ and the variance $1$ | $x$ | $m$ | $\frac{\eta^2}2$ | $\mathbb R$ |
+  | Waiting time with the density $\lambda e^{-\lambda x}$ for $x>0$ | $x$ | $-\lambda$ | $-\ln(-\eta)$ | $(-\infty,0)$ |
+
+  The measure $\mu$ counts the two results for the coin. It gives the weight $\frac1{x!}$ to each integer $x\ge0$ for the Poisson laws. For the normal laws it has the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$, and for the waiting times it is the length on $(0,\infty)$. For example $\int e^{\eta x}d\mu=\sum\frac{e^{\eta x}}{x!}=e^{e^\eta}$ in the second line, so $A(\eta)=e^\eta$.
+
+  *Two parameters*
+
+  All normal laws together form a family with $d=2$ and $T(x)=(x,x^2)$. With the length as $\mu$ the exponent $-\frac{(x-m)^2}{2s^2}$ gives $\eta=\bigl(\frac m{s^2},-\frac1{2s^2}\bigr)$. So for normal observations one needs to keep only the sum and the sum of the squares.
+
+  *One that does not belong*
+
+  The uniform laws on $[0,\theta]$ with $\theta>0$ are not part of one exponential family. In a family all densities are positive at the same points, and here the interval changes with $\theta$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.families.definition
+  capability: read
+  reason: Compare each law with the general form.
+parts:
+- id: two-parameters
+  title: Two parameters
+- id: one-that-does-not-belong
+  title: One that does not belong

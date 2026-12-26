@@ -1,0 +1,169 @@
+owner: dev.prob.evidence.duality.behind-a-curtain
+piles:
+- name: lists
+  title: Rows and columns
+  show: 3
+  place: before "It never happened"
+  note: '*Fix the parameter, then the data.* To check a level, stay in one row and add chances. To find a list, stay in
+    one column and collect parameters.'
+  items:
+  - id: dev.prob.evidence.duality.behind-a-curtain/read-the-column
+    marks: {purpose: invert-a-test, capability: apply, about: [prob.evidence.duality], needs: [], world: one or two tickets,
+      load: 2, belief: The list ends where the observed value becomes the most likely one.}
+    form: numbers
+    question: From a box with the tickets $1, \dots, N$ some are drawn without putting any back, and the largest is $5$.
+      As above, reject $N$ if a largest number of at most $5$ has a chance of $0.05$ or less. What is the largest $N$ that
+      is not rejected?
+    rows:
+    - one ticket was drawn
+    - two tickets were drawn
+    answer:
+    - '99'
+    - '20'
+    explanation: 'For one ticket the chance is $\frac5N$ for $N \ge 5$, and it is larger than $\frac{1}{20}$ exactly for
+      $N < 100$. For two tickets it is $\binom52 : \binom N2 = \frac{20}{N(N-1)}$, and this is larger than $\frac{1}{20}$
+      exactly if $N(N-1) < 400$. We have $20 \cdot 19 = 380$ and $21 \cdot 20 = 420$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BehindACurtain.lean
+      declaration: Arche.Drills.Items.BehindACurtain.read_the_column
+      scope: To be written.
+  - id: dev.prob.evidence.duality.behind-a-curtain/level-of-a-rule
+    marks: {purpose: find-the-level, capability: apply, about: [prob.evidence.confidence], needs: [], world: three parameters,
+      load: 2, belief: The level is an average over the parameters.}
+    form: numbers
+    question: A number $\theta$ is one of $1, 2, 3$. The observation $X$ is $\theta$ with the chance $\frac12$, and each
+      of the other two numbers with the chance $\frac14$. For each rule find the smallest chance, over all $\theta$, that
+      the list contains $\theta$.
+    rows:
+    - The list is $\{X\}$.
+    - The list contains the two numbers that are not $X - 1$, where one counts $0$ as $3$.
+    - The list contains the two numbers that are not $X$.
+    answer:
+    - 1/2
+    - 3/4
+    - 1/2
+    explanation: 'The first list contains $\theta$ exactly if $X = \theta$. The second one leaves out one number that is
+      not $X$. So it contains $\theta$ if $X = \theta$, and also for one of the two other values of $X$: the chance is $\frac12
+      + \frac14$. The third list contains $\theta$ exactly if $X \ne \theta$, with the chance $\frac12$. In each case the
+      chance is the same for all $\theta$. The third list is longer than the first one and no surer.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BehindACurtain.lean
+      declaration: Arche.Drills.Items.BehindACurtain.level_of_a_rule
+      scope: To be written.
+  - id: dev.prob.evidence.duality.behind-a-curtain/after-the-data
+    marks: {purpose: level-and-condition, capability: explain, about: [prob.evidence.false-ninety-five], needs: [], world: two
+        coins, load: 2, belief: The level also holds for everybody who has seen the data.}
+    form: choice
+    many: true
+    question: In the game with the two coins behind the curtain you always answer as in the opening. Which statements are
+      true for every number $\theta$?
+    options:
+    - The answer is right with the chance $\frac34$.
+    - Given that the two results differ, the answer is right with the chance $1$.
+    - Given that the two results agree, the answer is right with the chance $\frac34$.
+    - Given that the two results agree, the answer is right with the chance $\frac12$.
+    notes:
+    - ''
+    - ''
+    - Which two of the four cases remain?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The answer is right in three of the four cases. If the results differ, it is right for certain. If they
+      agree, it is right exactly if both coins show heads, which has the chance $\frac14 : \frac12 = \frac12$. The average
+      over the two cases, each with the chance $\frac12$, is $\frac12 \cdot 1 + \frac12 \cdot \frac12 = \frac34$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BehindACurtain.lean
+      declaration: Arche.Drills.Items.BehindACurtain.after_the_data
+      scope: To be written.
+- name: intervals
+  title: What follows, and what does not?
+  show: 3
+  place: before the write "From p-values to a list"
+  note: '*Method or result?* Ask of each sentence whether it speaks of the method, before the data, or of the one interval
+    that has been calculated. Only the first kind follows from a level.'
+  items:
+  - id: dev.prob.evidence.duality.behind-a-curtain/newspaper
+    marks: {purpose: read-an-interval, capability: explain, about: [prob.evidence.confidence, prob.evidence.false-ninety-five],
+      needs: [], world: a newspaper, load: 2, belief: After the calculation the interval contains the truth with the chance
+        $0.95$.}
+    form: choice
+    many: true
+    question: An institute has calculated the interval from $41$ to $45$ per cent for the share of the voters who are in
+      favour, by a method of the level $0.95$ whose assumptions hold. Which sentences follow?
+    options:
+    - The true share lies between $41$ and $45$ per cent with the chance $0.95$, by the model of the institute.
+    - Of the persons asked, $95$ per cent gave an answer between $41$ and $45$.
+    - Whatever the true share is, the method gives an interval that contains it with at least the chance $0.95$.
+    - If the poll is repeated, the new estimate lies between $41$ and $45$ per cent with the chance $0.95$.
+    - A true share of $40$ per cent is impossible.
+    notes:
+    - Is the true share random in this model?
+    - What is the interval about?
+    - ''
+    - Is a new estimate the same thing as the true share?
+    - How often may the method be wrong?
+    answer:
+    - 2
+    explanation: 'The level is a promise of the method for every true share. The first sentence gives a chance to one fixed
+      share. The second speaks of the persons and not of the share. The fourth confuses the true share with a new interval:
+      another interval may lie elsewhere. And $40$ per cent is rejected at this level, but it is not impossible.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BehindACurtain.lean
+      declaration: Arche.Drills.Items.BehindACurtain.newspaper
+      scope: To be written.
+  - id: dev.prob.evidence.duality.behind-a-curtain/nothing-happened
+    marks: {purpose: rule-of-three, capability: apply, about: [prob.evidence.eg-nothing-happened], needs: [], world: sixty
+        trials, load: 1, belief: 'If nothing has happened, the chance of a failure is $0$.'}
+    form: choice
+    many: true
+    question: In $60$ independent trials with the same chance $\theta$ of a failure there was no failure. Which $\theta$
+      are rejected if one rejects all $\theta$ for which such a row has a chance of $0.05$ or less?
+    options:
+    - $\frac{1}{100}$
+    - $\frac{1}{30}$
+    - $\frac{1}{20}$
+    - $\frac{1}{10}$
+    notes:
+    - Is a row of $60$ good trials rare for this chance?
+    - Compare with $\frac{3}{60}$.
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: The row has the chance $(1-\theta)^{60}$. For $\theta = \frac{1}{100}$ this is about $0.55$ and for $\theta
+      = \frac{1}{30}$ about $0.13$. For $\theta = \frac{1}{20}$ it is at most $e^{-3} < 0.05$, and for $\theta = \frac{1}{10}$
+      it is still smaller.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BehindACurtain.lean
+      declaration: Arche.Drills.Items.BehindACurtain.nothing_happened
+      scope: To be written.
+  - id: dev.prob.evidence.duality.behind-a-curtain/median-between
+    marks: {purpose: interval-for-the-median, capability: apply, about: [prob.evidence.confidence], needs: [], world: some
+        observations, load: 1, belief: Without a normal law nothing can be said.}
+    form: numbers
+    question: Observations are independent with the same continuous law and the median $m$. How likely is it that $m$ lies
+      between the smallest and the largest of them?
+    rows:
+    - two observations
+    - four observations
+    - five observations
+    answer:
+    - 1/2
+    - 7/8
+    - 15/16
+    explanation: It fails only if all observations lie on the same side of $m$. For $n$ observations this has the chance
+      $2 \cdot \frac{1}{2^n}$, so the answers are $1 - \frac{2}{4}$, $1 - \frac{2}{16}$ and $1 - \frac{2}{32}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BehindACurtain.lean
+      declaration: Arche.Drills.Items.BehindACurtain.median_between
+      scope: To be written.

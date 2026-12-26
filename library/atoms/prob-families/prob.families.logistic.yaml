@@ -1,0 +1,27 @@
+id: prob.families.logistic
+kind: statement
+cluster: prob-families
+status: draft
+title: When logistic regression has an answer
+gist: The likelihood has a greatest value exactly if no plane puts the two kinds of answers on its two sides.
+body: |-
+  Let $x_1,\ldots,x_n\in\mathbb R^p$ and $y_1,\ldots,y_n\in\{0,1\}$ with $n\ge1$. In *logistic regression* one supposes that the answers $y_i$ come from independent tosses, where the answer $1$ has the chance $\sigma(x_i\cdot\beta)$ with $\sigma(t)=\frac1{1+e^{-t}}$ and an unknown $\beta\in\mathbb R^p$. The logarithm of the chance of the observed answers is
+  $$L(\beta)=\sum_{i=1}^n\Bigl(y_i\,x_i\cdot\beta-\ln\bigl(1+e^{x_i\cdot\beta}\bigr)\Bigr).$$
+  Let $K=\{h\in\mathbb R^p:x_i\cdot h=0\text{ for all }i\}$.
+
+  (a) $L$ is concave. It has a maximum at $\beta$ if and only if $\sum_iy_ix_i=\sum_i\sigma(x_i\cdot\beta)x_i$.
+
+  (b) $L$ has a maximum if and only if there is no $\beta$ with
+  $$x_i\cdot\beta\ge0\text{ whenever }y_i=1,\qquad x_i\cdot\beta\le0\text{ whenever }y_i=0,\qquad x_i\cdot\beta\ne0\text{ for at least one }i.$$
+
+  (c) If $\beta$ is a maximum of $L$, then the maxima are exactly the points $\beta+h$ with $h\in K$. So a maximum is unique if and only if $x_1,\ldots,x_n$ span $\mathbb R^p$.
+
+  If a vector $\beta$ as in (b) exists, one says that the data are *separated*. As a rule the first entry of each $x_i$ is $1$. Then $\beta$ describes a plane in the space of the other entries, and the answers $1$ and $0$ lie on its two sides, or on the plane itself.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.convex
+  capability: read
+  reason: Know convex functions of several variables.

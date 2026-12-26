@@ -1,0 +1,194 @@
+owner: dev.prob.statistics.glivenko.staircase
+piles:
+- name: curve
+  title: Near everywhere
+  show: 2
+  place: before "A duel of two explanations"
+  note: '*Look just before a step too.* The largest distance between a staircase and a continuous climbing curve is found
+    at a step, either on it or directly before it.'
+  items:
+  - id: dev.prob.statistics.glivenko.staircase/largest-distance
+    marks: {purpose: distance-of-staircase, capability: apply, about: [prob.statistics.glivenko], needs: [], world: few
+        observations, load: 1, belief: 'The distance has to be checked only at the observations, after the step.'}
+    form: numbers
+    question: The observations are spread evenly from $0$ to $1$, so $F(t) = t$ there. Find $\sup_t|F_n(t) - F(t)|$ for
+      these data.
+    rows:
+    - $\frac12$
+    - $\frac14, \frac34$
+    - $\frac14, \frac12$
+    answer:
+    - 1/2
+    - 1/4
+    - 1/2
+    explanation: With one observation the staircase jumps from $0$ to $1$ at $\frac12$. For the two observations $\frac14,
+      \frac34$ it has the height $\frac12$ between them, and the distance is $\frac14$ at $\frac14$ and nearly $\frac14$
+      just before $\frac34$. For $\frac14, \frac12$ it has the height $1$ from $\frac12$ on, and there the distance is $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.largest_distance
+      scope: To be written.
+  - id: dev.prob.statistics.glivenko.staircase/which-families
+    marks: {purpose: uniform-family, capability: explain, about: [prob.statistics.glivenko, prob.statistics.false-all-sets],
+      needs: [], world: four families, load: 2, belief: 'If each single set comes right in the end, then all of them do
+        at once.'}
+    form: choice
+    many: true
+    question: The observations are independent and spread evenly from $0$ to $1$. For which families of sets does the share
+      of the observations tend to the chance for all sets of the family at once, with the chance $1$?
+    options:
+    - all intervals $[a, b]$ with $0 \le a < b \le 1$
+    - all finite subsets of $[0, 1]$
+    - ten fixed sets, each with a chance
+    - all open subsets of $[0, 1]$
+    notes:
+    - ''
+    - Which finite set do the data offer?
+    - ''
+    - How small can an open set around the observations be?
+    answer:
+    - 0
+    - 2
+    explanation: For the intervals the share is a difference of two values of the staircase. A finite family needs only
+      the law of large numbers for each set. Among the finite sets is the set of the observations, with the share $1$ and
+      the chance $0$. And the open sets contain unions of very short intervals around all observations.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.which_families
+      scope: To be written.
+- name: duel
+  title: The angle between two laws
+  show: 2
+  place: before "A whole family of laws"
+  note: '*Multiply, take the root, add.* For densities on an interval the sum becomes an integral. The number $\rho$ is
+    $1$ only for equal laws and $0$ only for laws that have no possible result in common.'
+  items:
+  - id: dev.prob.statistics.glivenko.staircase/affinity-of-two-laws
+    marks: {purpose: calculate-affinity, capability: apply, about: [prob.statistics.affinity], needs: [], world: coins and
+        intervals, load: 2, belief: Two laws with the same possible results have an affinity of $1$.}
+    form: numbers
+    question: Calculate $\rho$ for each pair of laws.
+    rows:
+    - two coins with the chances $\frac15$ and $\frac45$ for heads
+    - numbers spread evenly on $[0, 1]$, and on $[0, 4]$
+    - numbers spread evenly on $[0, 1]$, and on $[2, 3]$
+    answer:
+    - 4/5
+    - 1/2
+    - '0'
+    explanation: For the coins $\rho = \sqrt{\frac15 \cdot \frac45} + \sqrt{\frac45 \cdot \frac15} = \frac45$. The densities
+      are $1$ on $[0, 1]$ and $\frac14$ on $[0, 4]$, so the product has the root $\frac12$ on $[0, 1]$ and $0$ elsewhere.
+      In the last case the product is $0$ everywhere.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.affinity_of_two_laws
+      scope: To be written.
+  - id: dev.prob.statistics.glivenko.staircase/wrong-winner
+    marks: {purpose: bound-wrong-choice, capability: apply, about: [prob.statistics.maximum], needs: [], world: three laws,
+      load: 2, belief: One takes the largest affinity and forgets the other duels.}
+    form: choice
+    question: Among three different laws with the parameters $1, 2, 3$ the first one is true. For the first and the second
+      $\rho = \frac12$, and for the first and the third $\rho = \frac14$. From $n = 3$ independent observations one takes
+      the law that explains them best. Which is the smallest of these numbers that the theorem on the best explanation gives
+      as a bound for the chance of a wrong choice?
+    options:
+    - $\frac18$
+    - $\frac{9}{64}$
+    - $\frac{27}{64}$
+    - $\frac34$
+    notes:
+    - Can the third law win too?
+    - ''
+    - What happens to each $\rho$ with three observations?
+    - How many observations are there?
+    answer: 1
+    explanation: 'Add the bounds for the two duels: $\left(\frac12\right)^3 + \left(\frac14\right)^3 = \frac18 + \frac{1}{64}
+      = \frac{9}{64}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.wrong_winner
+      scope: To be written.
+- name: smooth
+  title: One divided by a square root
+  show: 3
+  place: before the write "Intervals in place of rays"
+  note: '*Four times the data, half the error.* This holds for averages and for the best explanation in a smooth family.
+    Where an edge moves with the parameter, other laws hold.'
+  items:
+  - id: dev.prob.statistics.glivenko.staircase/approximate-interval
+    marks: {purpose: interval-from-information, capability: apply, about: [prob.evidence.likelihood-limit, prob.statistics.cramer-rao],
+      needs: [], world: 400 tosses, load: 2, belief: One divides by the number of observations and forgets the root.}
+    form: choice
+    question: A coin showed $80$ heads in $400$ independent tosses. Which interval for the chance $\theta$ of heads is $\hat\theta
+      \pm \frac{1.96}{\sqrt{nI(\hat\theta)}}$, rounded to three places?
+    options:
+    - $0.2 \pm 0.039$
+    - $0.2 \pm 0.020$
+    - $0.2 \pm 0.784$
+    - $0.2 \pm 0.001$
+    notes:
+    - ''
+    - Which factor belongs to $0.95$?
+    - How often was the coin tossed?
+    - Did you take the square root?
+    answer: 0
+    explanation: Here $\hat\theta = 0.2$ and $\frac{1}{nI(\hat\theta)} = \frac{0.2 \cdot 0.8}{400} = 0.0004$. The root is
+      $0.02$, and $1.96 \cdot 0.02 = 0.0392$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.approximate_interval
+      scope: To be written.
+  - id: dev.prob.statistics.glivenko.staircase/new-samples
+    marks: {purpose: count-resamples, capability: apply, about: [prob.statistics.bootstrap], needs: [], world: three observations,
+      load: 2, belief: Most new samples are the old sample in another order.}
+    form: numbers
+    question: From three different observations one chooses three times at random, with repetitions.
+    rows:
+    - How many lists are possible, if the order counts?
+    - How likely is it that each observation is chosen exactly once?
+    - How many samples are possible, if the order does not count?
+    answer:
+    - '27'
+    - 2/9
+    - '10'
+    explanation: 'There are $3^3 = 27$ lists, and $3! = 6$ of them contain each observation once: $\frac{6}{27} = \frac29$.
+      Without the order one counts how often each of the three was chosen, and there are $\binom53 = 10$ ways to write $3$
+      as a sum of three such numbers.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.new_samples
+      scope: To be written.
+  - id: dev.prob.statistics.glivenko.staircase/what-does-it-promise
+    marks: {purpose: read-the-limit, capability: explain, about: [prob.evidence.likelihood-limit], needs: [], world: the
+        limit theorem, load: 2, belief: For large samples the observations themselves become normal.}
+    form: choice
+    many: true
+    question: The conditions of the theorem on the error of the best explanation hold, and $\hat\theta_n$ is as in the theorem.
+      Which statements follow?
+    options:
+    - The equation $U_n(\theta) = 0$ has only one solution.
+    - For every real $c$ the chance of $\hat\theta_n \le \theta_0 + \frac{c}{\sqrt{nI}}$ tends to the chance that a standard
+      normal number is at most $c$.
+    - For $n \ge 30$ the normal law is accurate enough.
+    - For large $n$ the observations are nearly normal.
+    notes:
+    - Which solution is meant in the theorem?
+    - ''
+    - Where does the theorem name a number?
+    - What is it that becomes normal?
+    answer:
+    - 1
+    explanation: The theorem gives the limit of the law of $\sqrt n(\hat\theta_n - \theta_0)$. It takes for granted that
+      $\hat\theta_n$ is close to $\theta_0$, and it says nothing about other solutions. It gives no $n$ from which on the
+      normal law may be used. And an approximation of the law of the error says nothing about the law of a single observation.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Staircase.lean
+      declaration: Arche.Drills.Items.Staircase.what_does_it_promise
+      scope: To be written.

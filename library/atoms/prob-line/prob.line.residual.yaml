@@ -1,0 +1,31 @@
+id: prob.line.residual
+kind: statement
+cluster: prob-line
+status: draft
+title: What is left over measures the noise
+gist: The part of the data outside the space of the model contains only noise, and for normal errors it knows nothing
+  of the fitted part.
+body: |-
+  Let $Y=X\beta+\varepsilon$ be a linear model with $n$ observations as in [[prob.line.model]], and let $r<n$ be the dimension of the space $W$ spanned by the columns of $X$. Let
+  $$s^2=\frac{|Y-PY|^2}{n-r}.$$
+
+  (a) If the errors are equal and uncorrelated, then $E(s^2)=\sigma^2$.
+
+  (b) If the errors are normal, then $PY$ and $s^2$ are independent, and $\frac{(n-r)s^2}{\sigma^2}$ has the chi-squared law with $n-r$ degrees of freedom.
+
+  (c) Let the errors be normal, let $\lambda^{\mathsf T}\beta$ be estimable with $\lambda\ne0$, let $a_0\in W$ with $X^{\mathsf T}a_0=\lambda$, and let $b$ be a least squares estimate. Then
+  $$T=\frac{\lambda^{\mathsf T}b-\lambda^{\mathsf T}\beta}{s\,|a_0|}$$
+  has the $t$ law with $n-r$ degrees of freedom, for every $\beta$ and every $\sigma>0$.
+
+  So if $0<\alpha<1$ and $c$ is the number for which a variable with this $t$ law lies in $[-c,c]$ with the chance $1-\alpha$, the interval from $\lambda^{\mathsf T}b-c\,s|a_0|$ to $\lambda^{\mathsf T}b+c\,s|a_0|$ contains the true number $\lambda^{\mathsf T}\beta$ with the chance $1-\alpha$. It can be computed from the data.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.model
+  capability: read
+  reason: Know the model and its residual.
+- atom: prob.line.laws
+  capability: read
+  reason: Know the chi-squared law and the t law.

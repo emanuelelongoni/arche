@@ -1,0 +1,49 @@
+id: x.prob.families.four-numbers.solution
+kind: solution
+cluster: prob-families
+status: draft
+title: The odds in each group
+gist: The fitted chances are the shares in the two groups, and the slope is the logarithm of a quotient of odds.
+body: |-
+  *The answer*
+
+  (a) $a=\ln\frac{k_0}{n_0-k_0}$ and $b=\ln\frac{k_1(n_0-k_0)}{(n_1-k_1)k_0}$. (b) There is no maximum. (c) Only $b$, and the estimate is $\ln3.5=1.25\ldots$
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  The vectors are $x_i=(1,g_i)$. By (a) of [[prob.families.logistic]] the equations are $k_0+k_1=n_0\sigma(a)+n_1\sigma(a+b)$ and $k_1=n_1\sigma(a+b)$. So $\sigma(a)=\frac{k_0}{n_0}$ and $\sigma(a+b)=\frac{k_1}{n_1}$. Since $\sigma(t)=q$ means $t=\ln\frac q{1-q}$, there is exactly one solution.
+
+  *Step 2.* If one of the four numbers is $0$, the data are separated.  Say $k_0=0$. Take $\beta=(-1,1)$. For a person in the group $0$, whose answer is $0$, the product $x_i\cdot\beta$ is $-1$. For persons in the group $1$ it is $0$. So $\beta$ separates the data. The vectors $(1,-1)$, $(0,1)$ and $(0,-1)$ do the same in the cases $n_0-k_0=0$, $n_1-k_1=0$ and $k_1=0$.
+
+  *Step 3.* In (c) the slope can be estimated, and the estimate is $\ln3.5$.  The illness is the class, and the exposure is the observation. Here $n_1=90$ with $k_1=60$, and $n_0=110$ with $k_0=40$. So the estimate is $b=\ln\frac{60\cdot70}{30\cdot40}=\ln3.5$. The possible laws of $g\in\{0,1\}$ with positive chances form an exponential family with $T=g$. So by [[prob.families.two-classes]] the way of sampling changes only $a$. The number $a$ depends on how many healthy persons were taken, and this was a choice.
+
+  It is assumed that within the ill, and within the healthy, the chance of being chosen does not depend on the exposure. If exposed patients are found more easily, $b$ is wrong too. The study shows that two things go together, and not that one is the cause of the other. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.families.four-numbers
+requires:
+- atom: prob.families.logistic
+  capability: apply
+  reason: The likelihood equation, and the condition for a maximum.
+- atom: prob.families.two-classes
+  capability: apply
+  reason: Sampling by class changes only the constant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two equations
+- id: s2
+  output: If one of the four numbers is $0$, the data are separated.
+  title: An empty cell
+- id: s3
+  output: In (c) the slope can be estimated, and the estimate is $\ln3.5$.
+  title: Sampling by the answer
+  after:
+  - s1

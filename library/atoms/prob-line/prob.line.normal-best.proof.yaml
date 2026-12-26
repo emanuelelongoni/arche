@@ -1,0 +1,74 @@
+id: prob.line.normal-best.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: Walk in the hardest direction
+gist: Move the parameter along one well chosen line, and the bound of Cramér and Rao for this line is already the
+  variance of least squares.
+body: |-
+  *The idea*
+
+  An estimator that is unbiased for all $\beta$ is unbiased along each line of parameters. The bound of Cramér and Rao holds on each line. Choose the line on which $\lambda^{\mathsf T}\beta$ is hardest to see: the means move in the direction of the weights $a_0$ of least squares.
+
+  *The argument*
+
+  Let $a_0\in W$ be the vector with $X^{\mathsf T}a_0=\lambda$ from [[prob.line.gauss-markov]]. Then $\operatorname{Var}_\beta(\lambda^{\mathsf T}b)=\sigma^2|a_0|^2$. If $a_0=0$, nothing is to be shown. Let $a_0\ne0$. Fix $\beta$, and let $v\in\mathbb R^p$ with $Xv=a_0$. Put
+  $$u=\frac{a_0}{|a_0|^2},\qquad\beta_t=\beta+\frac{t}{|a_0|^2}v,\qquad\mu_t=X\beta_t=\mu_0+tu\qquad(t\in\mathbb R).$$
+
+  *Step 1.* Along this line $E_{\beta_t}(S)=\lambda^{\mathsf T}\beta+t$.  Since $S$ is unbiased, this is $\lambda^{\mathsf T}\beta+\frac t{|a_0|^2}\lambda^{\mathsf T}v$, and $\lambda^{\mathsf T}v=a_0^{\mathsf T}Xv=|a_0|^2$.
+
+  *Step 2.* The laws of $Y$ for the parameters $\beta_t$ satisfy the conditions of [[prob.statistics.cramer-rao]], and their information at every $t$ is $\frac{|u|^2}{\sigma^2}$.  The densities are $p_t(y)=(2\pi\sigma^2)^{-n/2}e^{-|y-\mu_t|^2/(2\sigma^2)}$. They are positive everywhere, and the derivative for $t$ is $p_t'(y)=\frac{u^{\mathsf T}(y-\mu_t)}{\sigma^2}p_t(y)$. So the score is $\frac{u^{\mathsf T}(Y-\mu_t)}{\sigma^2}$, and the mean of its square is $\frac{|u|^2}{\sigma^2}$.
+
+  It remains to bound $p_t'$ near a number $t_0$ by a function $H$. Let $|t-t_0|\le1$ and $z=u^{\mathsf T}(y-\mu_{t_0})$. Expanding the square gives
+  $$p_t(y)=p_{t_0}(y)\exp\Bigl(\frac{(t-t_0)z}{\sigma^2}-\frac{(t-t_0)^2|u|^2}{2\sigma^2}\Bigr)\le p_{t_0}(y)e^{|z|/\sigma^2}.$$
+  With $C=1+\frac{|u|^2}{\sigma^2}$ we have $\frac{|u^{\mathsf T}(y-\mu_t)|}{\sigma^2}\le\frac{|z|+|u|^2}{\sigma^2}\le Ce^{|z|/\sigma^2}$. So
+  $$|p_t'(y)|\le Cp_{t_0}(y)e^{2|z|/\sigma^2}\le Cp_{t_0}(y)\bigl(e^{2z/\sigma^2}+e^{-2z/\sigma^2}\bigr)=Ce^{2|u|^2/\sigma^2}\bigl(p_{t_0+2}(y)+p_{t_0-2}(y)\bigr).$$
+  Take the right side as $H(y)$. The integral of $(1+|S|)H$ is finite, because $S$ has a finite second moment for all parameters.
+
+  *Step 3.* The theorem holds.  By the first step the derivative of the mean of $S$ along the line is $1$. So the bound of Cramér and Rao at $t=0$ gives
+  $$\operatorname{Var}_\beta(S)\ge\frac{\sigma^2}{|u|^2}=\sigma^2|a_0|^2.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.normal-best
+requires:
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: The weights of least squares and their variance.
+- atom: prob.statistics.cramer-rao
+  capability: apply
+  reason: Bound the variance from below along one line of parameters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Along this line $E_{\beta_t}(S)=\lambda^{\mathsf T}\beta+t$.
+  title: One line of parameters
+- id: s2
+  output: The laws of $Y$ for the parameters $\beta_t$ satisfy the conditions of [[prob.statistics.cramer-rao]], and
+    their information at every $t$ is $\frac{|u|^2}{\sigma^2}$.
+  title: The information on this line
+- id: s3
+  output: The theorem holds.
+  title: The bound
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The errors are normal
+  used_in:
+  - s2
+- hypothesis: S is unbiased for every parameter
+  used_in:
+  - s1
+- hypothesis: S has a finite second moment for every parameter
+  used_in:
+  - s2
+- hypothesis: The number is estimable
+  used_in:
+  - s1

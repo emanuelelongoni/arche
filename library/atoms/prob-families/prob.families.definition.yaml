@@ -1,0 +1,38 @@
+id: prob.families.definition
+kind: definition
+cluster: prob-families
+status: draft
+title: Exponential families
+gist: In an exponential family the data and the parameter meet in one place only, in a product in the exponent.
+body: |-
+  Let $\mu$ be a $\sigma$-finite measure on $\mathcal X$ with $\mu(\mathcal X)>0$, and let $T:\mathcal X\to\mathbb R^d$ be measurable. Write $\eta\cdot t$ for the usual product of two vectors of $\mathbb R^d$. Let
+  $$H=\Bigl\{\eta\in\mathbb R^d:\int e^{\eta\cdot T}d\mu<\infty\Bigr\},\qquad A(\eta)=\ln\int e^{\eta\cdot T}d\mu\quad(\eta\in H),$$
+  and suppose that $H$ is not empty. The laws $P_\eta$ with the densities
+  $$p_\eta(x)=e^{\eta\cdot T(x)-A(\eta)}\qquad(\eta\in H)$$
+  for $\mu$ form the *exponential family* of $\mu$ and $T$. The vector $\eta$ is called the *natural parameter*, and $A$ makes the total mass one.
+
+  *Many observations*
+
+  If $X_1,\ldots,X_n$ are independent with the law $P_\eta$, their joint density is
+  $$p_\eta(x_1)\cdots p_\eta(x_n)=e^{n(\eta\cdot\bar T-A(\eta))},\qquad\bar T=\frac{T(x_1)+\cdots+T(x_n)}n.$$
+  So the observations and the parameter meet only in $\eta\cdot\bar T$. The $d$ numbers of $\bar T$ are all that one needs to keep of the data, however many there are. If $\mathcal X$ is countable, $\bar T$ is sufficient in the sense of [[prob.statistics.sufficient]].
+
+  *Sub-families*
+
+  One often uses other parameters, or not all $\eta\in H$. Then the laws form a part of an exponential family, and $\eta$ is a function of the parameter in use.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know models with densities.
+- atom: prob.statistics.sufficient
+  capability: read
+  reason: Know what a sufficient summary is.
+parts:
+- id: many-observations
+  title: Many observations
+- id: sub-families
+  title: Sub-families

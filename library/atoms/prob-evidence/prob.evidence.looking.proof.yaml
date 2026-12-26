@@ -1,0 +1,75 @@
+id: prob.evidence.looking.proof
+kind: proof
+cluster: prob-evidence
+status: draft
+title: A tail event, and a change of the law
+gist: The first part is a chance that stays positive for ever, and the second one counts the same event with the other
+  law.
+body: |-
+  *The idea*
+
+  In (a) the event has a positive chance at each late time, and its occurrence for infinitely many $n$ does not depend on the first results. In (b) look at the first time at which $R_n$ is at least $\frac1\alpha$. On this event the data are at least $\frac1\alpha$ times as likely under $P_1$. But under $P_1$ too its chance is at most $1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  Let $B_n$ be the event $S_n\ge(c+1)\sqrt n$. By [[prob.limits.clt]] $P(B_n)\to q$, where $q>0$ is the chance that a standard normal variable is at least $c+1$. The union of $B_n,B_{n+1},\ldots$ has at least the chance $P(B_n)$. So by [[ana.measure.continuity]] the event that $B_n$ happens for infinitely many $n$ has at least the chance $q$. On this event $\limsup\frac{S_n}{\sqrt n}\ge c+1$. For each $m$ the value of this limit superior does not change if $X_1,\ldots,X_m$ are replaced by $0$, since $\frac{S_m}{\sqrt n}\to0$. So $\limsup\frac{S_n}{\sqrt n}\ge c+1$ is a tail event, and its chance is positive. By [[prob.limits.zero-one]] it is $1$. If the limit superior is at least $c+1$, then $S_n\ge c\sqrt n$ for infinitely many $n$.
+
+  *Step 2.* Almost surely $p_0(X_i)>0$ for all $i$.  For each $i$ the chance of $p_0(X_i)=0$ is $\int_{\{p_0=0\}}p_0\,d\mu=0$, and there are countably many $i$.
+
+  *Step 3.* Part (b) holds.  Let $E_n\subseteq\mathcal X^n$ be the set of all $(x_1,\ldots,x_n)$ for which all $p_0(x_i)$ are positive, the quotient $\prod_{i\le n}\frac{p_1(x_i)}{p_0(x_i)}$ is at least $\frac1\alpha$, and the corresponding quotients of the first $1,2,\ldots,n-1$ entries are less than $\frac1\alpha$. On $E_n$ we have $p_0(x_1)\cdots p_0(x_n)\le\alpha\,p_1(x_1)\cdots p_1(x_n)$. Integrating over $E_n$ gives
+  $$P\bigl((X_1,\ldots,X_n)\in E_n\bigr)\le\alpha\,Q\bigl((X'_1,\ldots,X'_n)\in E_n\bigr),$$
+  where $X'_1,X'_2,\ldots$ are independent with the law $P_1$ for a probability $Q$. For different $n$ these events exclude each other, both on the left and on the right, because $E_n$ asks for the first time. So the sum over all $n$ on the right is at most $\alpha$. By the second step the sum on the left is the chance in (b). $\blacksquare$
+
+  *Remarks*
+
+  In a fair game the fortune of a player behaves like $R_n$: its mean under $P_0$ does not grow. So (b) says how rarely a player who starts with $1$ and has no debts reaches the fortune $\frac1\alpha$ in a fair game.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.evidence.looking
+requires:
+- atom: prob.limits.clt
+  capability: apply
+  reason: The chance of a large sum tends to a positive number.
+- atom: prob.limits.zero-one
+  capability: apply
+  reason: A tail event with a positive chance is certain.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Take the limit of decreasing events.
+- atom: prob.statistics.model
+  capability: read
+  reason: The density of several independent observations is a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Every threshold is passed
+- id: s2
+  output: Almost surely $p_0(X_i)>0$ for all $i$.
+  title: The quotient makes sense
+- id: s3
+  output: Part (b) holds.
+  title: The first time, counted with the other law
+  after:
+  - s2
+hypotheses:
+- hypothesis: The observations are independent and have the same law
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The variance is finite, in part (a)
+  used_in:
+  - s1
+- hypothesis: The laws have densities, in part (b)
+  used_in:
+  - s2
+  - s3

@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-115 atoms that the proposed readings need and the library does not hold: 101 statement, 6 definition, 1 example, 5 proof, 1 construction, 1 comparison.
+110 atoms that the proposed readings need and the library does not hold: 96 statement, 6 definition, 1 example, 5 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -37,7 +37,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-109 atoms.
+104 atoms.
 
 ### Groups
 
@@ -150,11 +150,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | Donsker's theorem: rescaled random walks converge to Brownian motion | Why do all walks have the same limit? | The question of the inquiry is this theorem. |
-| statement | The theorem of Gauss and Markov: among the linear unbiased estimators, least squares has the least variance if the errors are uncorrelated with mean zero and equal variance | Why squares? | It says what the method of least squares is best at. |
-| statement | For independent normal errors, the fitted values and the residual sum of squares are independent, and the latter divided by the variance has a chi-squared law | How does one measure the noise with the same data? | The theorem behind Student's t and Fisher's F. |
-| statement | Under the smaller of two nested normal linear models the quotient of mean squares has an F law | Which terms of the model are needed? | Analysis of variance as the theorem of Pythagoras. |
-| statement | In a regular exponential family the derivatives of the logarithm of the normalising sum are the mean and the variance of the statistic, and the equation of maximum likelihood says that the observed mean equals the expected one | What have the common laws in common? | Exponential families unite the binomial, Poisson and normal laws. |
-| statement | The logarithm of the likelihood of logistic regression is concave, and it has a maximum exactly if no linear predictor puts all the answers weakly on the right side and one of them strictly | How can a line predict a chance? | It says when the most used model of all has an answer. |
 | statement | In a one-period market with finitely many states there is no arbitrage exactly if there is a law with positive weights under which discounted prices are fair | What does it force that nobody wins for nothing? | The separation of convex sets, read as a statement about prices. |
 | statement | The price of a European call in the model of Black and Scholes, as the expectation under the fair law and as the solution of a heat equation | Why does the growth of the share not matter? | It needs the change of measure and shows what it is for. |
 | statement | A stochastic differential equation with Lipschitz coefficients of at most linear growth has one strong solution, up to events of probability zero | Does the noise fix the path? | The contraction theorem on a space of processes. |

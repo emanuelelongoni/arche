@@ -1,7 +1,7 @@
 "use client";
 
 import { Overpass } from "next/font/google";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { fold, middle, type V } from "../../lib/days/solid";
 import { Stage, type PostProps } from "./Stage";
 
@@ -88,7 +88,10 @@ export default function Solid({ post }: PostProps) {
     watch.observe(canvas.current!);
     return () => watch.disconnect();
   }, []);
-  const held = useRef<[number, number] | null>(null);
+  const held = useRef<{ x: number; y: number; pointer: number } | null>(null);
+  const drop = (e: PointerEvent) => {
+    if (held.current?.pointer === e.pointerId) held.current = null;
+  };
   const spin = (dx: number, dy: number) => setView((v) => ({ ...v, yaw: v.yaw + dx, pitch: v.pitch + dy }));
   const closed = view.part === 1;
   return (
@@ -101,14 +104,18 @@ export default function Solid({ post }: PostProps) {
           tabIndex={0}
           role="img"
           aria-label={closed ? "A solid of twelve pentagons, closed. Turn it by dragging, or with the arrow keys." : `Twelve pentagons of cardboard, joined at their edges and ${view.part ? "partly folded" : "lying flat"}. Turn them by dragging, or with the arrow keys.`}
-          onPointerDown={(e) => ((held.current = [e.clientX, e.clientY]), e.currentTarget.setPointerCapture(e.pointerId))}
-          onPointerMove={(e) => {
-            if (!held.current) return;
-            spin((held.current[0] - e.clientX) * 0.008, (held.current[1] - e.clientY) * -0.008);
-            held.current = [e.clientX, e.clientY];
+          onPointerDown={(e) => {
+            if (held.current) return;
+            held.current = { x: e.clientX, y: e.clientY, pointer: e.pointerId };
+            e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          onPointerUp={() => (held.current = null)}
-          onPointerCancel={() => (held.current = null)}
+          onPointerMove={(e) => {
+            if (held.current?.pointer !== e.pointerId) return;
+            spin((held.current.x - e.clientX) * 0.008, (held.current.y - e.clientY) * -0.008);
+            held.current = { x: e.clientX, y: e.clientY, pointer: e.pointerId };
+          }}
+          onPointerUp={drop}
+          onPointerCancel={drop}
           onKeyDown={(e) => {
             const by = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.12], ArrowDown: [0, 0.12] }[e.key];
             if (by) e.preventDefault(), spin(by[0], by[1]);

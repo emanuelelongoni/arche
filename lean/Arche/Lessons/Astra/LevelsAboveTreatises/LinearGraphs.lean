@@ -53,7 +53,7 @@ theorem same :
   have le : Fintype.card (Fin 2) ≤ Fintype.card V := by decide
   rw [factor, factor, charpoly_mul_comm_of_le _ _ le, charpoly_mul_comm_of_le _ _ le, s, q]
   simp [charpoly,charmatrix,det_fin_two]
-  rw [← map_pow]
+  rw [← map_mul]
   norm_num
 
 end

@@ -27,7 +27,10 @@ piles:
       the real numbers. For $x = 0$ there remains $y^2 + z^2 = 1$, and $y^2 + z^2 - 1$ is irreducible. $x^2$ is a product.
       And $1 - z^2 = (1 - z)(1 + z)$ is one, too.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/SpherePrimes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.SpherePrimes.prime_by_quotient
+      scope: "Proves the three primes and two nonprimes on the real sphere, the three quotient isomorphisms, both irreducibility claims and the factorisation of 1 − z²."
   - id: dev.ring.circle.sphere.one-minus-height/which-ring-remains
     marks: {purpose: test-prime, capability: apply, about: [ring.circle.sphere], needs: [], world: the circle, load: 1}
     form: choice
@@ -42,7 +45,10 @@ piles:
     explanation: 'There remains $y^2 = 1$, so $(y - 1)(y + 1) = 0$, and neither factor is $0$. So $x$ is not prime. It is
       a product of two nonunits, up to a unit: they belong to the points $(0, 1)$ and $(0, -1)$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/Quotient.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Quotient.which_ring_remains
+      scope: "Identifies the quotient by x with ℂ[Y]/(Y²−1), proves that y±1 are nonzero zero divisors and x is nonprime, and factors x up to a unit with the stated zeros."
   - id: dev.ring.circle.sphere.one-minus-height/use-the-theorem
     marks: {purpose: use-a-denominator, capability: explain, about: [ring.factors.nagata], needs: [], world: integral domains,
       load: 2, belief: It is enough that f is irreducible.}
@@ -62,7 +68,10 @@ piles:
       or applies the theorem to each. So if $R$ is not such a ring, $f$ is no product of primes. An irreducible $f$ is not
       enough: on the real circle $1 - \sin t$ is irreducible and repairs the ring.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/Nagata.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Nagata.use_the_theorem
+      scope: "Proves the prime and product-of-primes implications, and refutes both other options by verifying all hypotheses for the irreducible 1 − sin t on the real circle."
 - name: table
   title: Four rings
   show: 3
@@ -84,7 +93,10 @@ piles:
     explanation: With $u = v = 1$ we have $1 - z = \tfrac2{1 + u^2 + v^2} = \tfrac23$. So $z = \tfrac13$ and $x = y = \tfrac23$.
       Indeed $\tfrac49 + \tfrac49 + \tfrac19 = 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/Projection.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Projection.project
+      scope: "For every real triple, lying on the sphere away from the pole and projecting to (1,1) is equivalent to being (2/3,2/3,1/3). This proves uniqueness and excludes all other choices."
   - id: dev.ring.circle.sphere.one-minus-height/units-of-four-rings
     marks: {purpose: compare-the-rings, capability: recognise, about: [ring.circle.sphere], needs: [], world: circle and
         sphere, load: 2}
@@ -103,7 +115,10 @@ piles:
       the units are only the constants. A unit has no zero, but $x + y$ is $0$ at a point of the circle, and at points of
       the sphere.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/Units.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Units.units_of_four_rings
+      scope: "Proves all four answers by an explicit inverse and evaluation at zeros. The identities lemma verifies both products and the classification of complex sphere units."
   - id: dev.ring.circle.sphere.one-minus-height/more-coefficients
     marks: {purpose: compare-the-rings, capability: explain, about: [ring.circle.sphere], needs: [], world: circle and sphere,
       load: 1, belief: More coefficients can only help.}
@@ -122,4 +137,7 @@ piles:
       of coefficients can help and can do harm. Polynomials in letters without an equation have unique factorisation over
       every field.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/Coefficients.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Coefficients.more_coefficients
+      scope: "Proves the gain on the circle, the loss on the sphere (also refuting preservation), and unique factorisation of unrestricted three-variable polynomials over every field."

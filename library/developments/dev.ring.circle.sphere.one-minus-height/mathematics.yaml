@@ -4,33 +4,51 @@
   claim: Let K be R or C and S = K[x,y,z]/(x^2+y^2+z^2-1). With the least degree of a representing polynomial, degrees of nonzero elements add. So the units
     are the nonzero constants and every element of degree 1 is irreducible.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight1/Degree.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight1.Degree.degree
+    scope: "Least degree, its additivity on nonzero elements, the units and irreducibility of every degree-one element over any characteristic-zero field, including both requested fields."
 - id: m2
   place: '"Is one minus the height prime?"'
   claim: 1 - z is prime in R[x,y,z]/(x^2+y^2+z^2-1) and not in C[x,y,z]/(x^2+y^2+z^2-1). 1 - y is not prime in K[x,y]/(x^2+y^2-1) for K = R and K = C.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight1/Prime.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight1.Prime.m2
+    scope: "All four primality decisions in the specified quotients. The circle obstruction evaluates x at the dual number ε and y at 1."
 - id: m3
   place: '"A prime denominator repairs nothing"'
   claim: Let R be an atomic integral domain and p a prime element. An irreducible a not divisible by p stays irreducible in R[1/p], and a divides b in R
     if it does in R[1/p]. If R[1/p] has unique factorisation, R has.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight1/Descent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight1.Descent.descent
+    scope: "Single-prime localization in any atomic domain. Irreducibles away from the prime stay irreducible, divisibility descends even for arbitrary elements away from it, and unique factorization descends."
 - id: m4
   place: '"The sphere without its highest point"'
   claim: With u = x/(1-z), v = y/(1-z) the ring R[x,y,z]/(x^2+y^2+z^2-1) with 1/(1-z) is the ring of the F(u,v)/(1+u^2+v^2)^k, F a real polynomial. If A
     has unique factorisation and f is not 0, A[1/f] has.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight1/Chart.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight1.Chart.chart
+    scope: "The localization isomorphism with its action on polynomials and both generators, the fraction representation of every element after clearing the denominator, and preservation of unique factorization on inverting any nonzero element."
 - id: m5
   place: '"Exchanged roles"'
   claim: In C[x,y]/(x^2+y^2-1) let s = x + iy. s is a unit, x = (s-i)(s+i)/(2s), 1 - y = i(s-i)^2/(2s), 1 + y = -i(s+i)^2/(2s), and the ring is C[s,1/s].
     In the complex sphere (x+iy)(x-iy) = (1-z)(1+z) are two essentially different factorisations into irreducible factors.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight1/Exchanged.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight1.Exchanged.m5
+    scope: "The complex circle unit, inverse of twice s, all three identities and Laurent isomorphism with its values on constants and generators. The complex sphere equality with four pairwise nonassociate irreducibles."
 - id: m6
   place: The problem "Lines on a cooling tower"
   claim: In R[x,y,z]/(x^2+y^2-z^2-1) the element 1 - y is not prime, and (x-z)(x+z) = (1-y)(1+y) are two essentially different factorisations into irreducible
     factors. The lines (cos f + t sin f, sin f - t cos f, +-t) lie on the surface.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight1/Tower.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight1.Tower.tower
+    scope: "In the real cooling tower quotient, nonprimality, the product equality, irreducibility and pairwise nonassociation by nondivisibility. Verifies both signs of the line parametrization for every angle and parameter."

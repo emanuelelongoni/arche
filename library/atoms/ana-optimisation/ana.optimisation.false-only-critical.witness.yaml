@@ -1,0 +1,47 @@
+id: ana.optimisation.false-only-critical.witness
+kind: witness
+cluster: ana-optimisation
+status: draft
+title: A hollow with a way out
+gist: A polynomial of degree five has one hollow and no other level place, and beyond a line it falls without end.
+body: |-
+  Let $f(x,y)=x^2+y^2(1-x)^3$.
+
+  *One level place*
+
+  The partial derivatives are
+  $$\frac{\partial f}{\partial y}=2y(1-x)^3\qquad\text{and}\qquad\frac{\partial f}{\partial x}=2x-3y^2(1-x)^2.$$
+  Let both be $0$. If $x=1$, the second one is $2$, which is impossible. So $y=0$ by the first one, and then $x=0$ by the second. The only point with $Df=0$ is $(0,0)$.
+
+  *A strict local minimum*
+
+  We have $f(0,0)=0$. If $x<1$, both terms of $f(x,y)$ are at least $0$, and both are $0$ only for $x=0$ and $y=0$. So $f(x,y)>0$ for all points with $x<1$ other than $(0,0)$.
+
+  *Lower places*
+
+  $f(5,1)=25-64=-39$.
+
+  *What is true*
+
+  In one variable the claim holds. Let $f:\mathbb R\to\mathbb R$ be differentiable, let $f'$ be $0$ only at $a$, and let $a$ be a strict local minimum. By [[ana.deriv.darboux]] $f'$ has a constant sign on each side of $a$. Since $a$ is a strict local minimum, it is negative on the left of $a$ and positive on the right, so $f(x)>f(a)$ for all $x\ne a$. In several variables the claim holds for convex functions [[ana.optimisation.bounds]].
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+refutes: ana.optimisation.false-only-critical
+requires:
+- atom: ana.optimisation.false-only-critical
+  capability: read
+  reason: Find a landscape with one level place that is not its lowest place.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: Find the points where both partial derivatives vanish.
+parts:
+- id: one-level-place
+  title: One level place
+- id: a-strict-local-minimum
+  title: A strict local minimum
+- id: lower-places
+  title: Lower places
+- id: what-is-true
+  title: What is true

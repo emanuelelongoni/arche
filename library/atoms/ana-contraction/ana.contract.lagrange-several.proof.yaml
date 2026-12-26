@@ -1,0 +1,61 @@
+id: ana.contract.lagrange-several.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Prescribe all the values at once
+gist: If the derivatives were independent, one could raise the function a little and keep every condition.
+body: |-
+  *The idea*
+
+  Put the function and the conditions together into one map to $\mathbb R^{m+1}$. If all $m+1$ derivatives at $a$ were linearly independent, this map would take all values near $(f(a),0,\ldots,0)$. Then there would be points that satisfy the conditions and have a larger value of $f$, and others with a smaller one.
+
+  *The argument*
+
+  Write $G=(f,g_1,\ldots,g_m):U\to\mathbb R^{m+1}$. Its derivative at $a$ is $x\mapsto\bigl(Df(a)x,Dg_1(a)x,\ldots,Dg_m(a)x\bigr)$.
+
+  *Step 1.* If $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $DG(a):\mathbb R^n\to\mathbb R^{m+1}$ is surjective. Otherwise its image is a proper subspace of $\mathbb R^{m+1}$. Such a subspace lies in the kernel of a nonzero linear map $(z_0,\ldots,z_m)\mapsto c_0z_0+\cdots+c_mz_m$. So $c_0Df(a)+c_1Dg_1(a)+\cdots+c_mDg_m(a)=0$, and the maps are linearly dependent.
+
+  *Step 2.* The maps $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly dependent. Suppose that they are independent. By the first step there are $v_0,\ldots,v_m\in\mathbb R^n$ that $DG(a)$ sends to the standard basis of $\mathbb R^{m+1}$. For $s=(s_0,\ldots,s_m)$ near $0$ let $\Phi(s)=G(a+s_0v_0+\cdots+s_mv_m)$. This is a continuously differentiable map from an open set around $0$ in $\mathbb R^{m+1}$ to $\mathbb R^{m+1}$, and by the chain rule $D\Phi(0)$ is the identity. By [[ana.contract.inverse-function]] $\Phi$ takes all values in some open set around $\Phi(0)=(f(a),0,\ldots,0)$. In particular it takes the values $(f(a)+\varepsilon,0,\ldots,0)$ and $(f(a)-\varepsilon,0,\ldots,0)$ for some $\varepsilon>0$. So $f(a)$ is neither the largest nor the least value of $f$ under the conditions, against the assumption.
+
+  *Step 3.* There are unique $\lambda_1,\ldots,\lambda_m$ as claimed. By the second step there are numbers $c_0,\ldots,c_m$, not all $0$, with $c_0Df(a)+\sum_ic_iDg_i(a)=0$. If $c_0$ were $0$, the $Dg_i(a)$ would be linearly dependent. So $c_0\ne0$, and $\lambda_i=-\frac{c_i}{c_0}$ has the required property. A linear combination of linearly independent maps has only one set of coefficients. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/implicit.yaml
+  original: true
+references: []
+proves: ana.contract.lagrange-several
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Reach all values near the given one.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: Use the chain rule along an affine map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Independent derivatives reach everything
+  output: If $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $DG(a):\mathbb R^n\to\mathbb R^{m+1}$ is surjective.
+- id: s2
+  title: Otherwise one could do better
+  output: The maps $Df(a),Dg_1(a),\ldots,Dg_m(a)$ are linearly dependent.
+  after:
+  - s1
+- id: s3
+  title: Solve for the derivative of the function
+  output: There are unique $\lambda_1,\ldots,\lambda_m$ as claimed.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f,g_1,\ldots,g_m$ are continuously differentiable.
+  used_in:
+  - s2
+- hypothesis: $f(a)$ is the largest or the least value under the conditions.
+  used_in:
+  - s2
+- hypothesis: $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent.
+  used_in:
+  - s3

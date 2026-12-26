@@ -1,0 +1,27 @@
+id: x.cat.sides.strings
+kind: problem
+cluster: cat-sides
+status: draft
+title: How long does the string of adjoints go on?
+gist: Continue strings of adjoints in both directions, for doubling, for the integers among the real numbers, and
+  for finite rows.
+body: |-
+  A *lower adjoint* of $g$ is a map $f$ of which $g$ is the upper adjoint. So $f(x)\le y\iff x\le g(y)$, now for monotone maps between any two ordered sets.
+
+  (a) Find the lower adjoint of $x\mapsto2x$ on the integers, and the lower adjoint of this map.
+
+  (b) The inclusion of the integers in the real numbers has an upper and a lower adjoint. Find them. Show that the first has no upper adjoint and the second no lower one.
+
+  (c) Let $f:\{0,1\}\to\{0,1,2\}$ be $f(0)=0$, $f(1)=1$, with the usual orders. Find its upper adjoint, the upper adjoint of this one, and so on, as long as there is one. Does $f$ have a lower adjoint?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.double-adjoint
+  capability: compare
+  reason: For the integers the string can be endless.
+cue: hinted
+difficulty:
+- idea
+- coordination

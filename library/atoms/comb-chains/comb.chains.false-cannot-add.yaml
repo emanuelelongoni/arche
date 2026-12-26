@@ -1,0 +1,18 @@
+id: comb.chains.false-cannot-add
+kind: refuted-claim
+cluster: comb-chains
+status: draft
+title: Is a family largest if nothing can be added?
+gist: It is claimed that a family of sets of which none contains another has the largest possible size as soon as
+  no further set fits in.
+body: Let $n\ge1$, and let $\mathcal F$ be a family of subsets of $\{1,\ldots,n\}$ such that no member contains
+  another one. Suppose that this is no longer so if any other subset is added. Then $|\mathcal F|=\binom n{\lfloor
+  n/2\rfloor}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.sperner
+  capability: compare
+  reason: It gives the largest possible size.

@@ -1007,7 +1007,7 @@ Think of a function that repeats after every full round of a circle. Among such 
 2. **What happens at a jump?** 2 atoms.
    - *Needs, traced:* [What does the partial sum see?](#fourier-converge) · [May one integrate in either order?](#limit-integral)
 3. **What can go wrong?** 4 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What are the three theorems?](#limit-integral)
+   - *Needs, traced:* [What do small averages say?](#averages) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral)
 4. **What if most frequencies are missing?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What do the shares know about smoothness?](#fourier-series)
 5. **Does the series converge at almost every point?** 4 atoms.
@@ -1101,7 +1101,7 @@ Linear algebra with limits.
 1. **Why is a spectrum never empty?** 4 atoms.
    - *Needs, traced:* [What can go wrong?](#fourier-converge) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
 2. **What is a function of an operator?** 3 atoms.
-   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [Can polynomials imitate every function?](#function-limits) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Can a function hide from all waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
@@ -1113,7 +1113,7 @@ Linear algebra with limits.
 ### When does an algebra of operators come from a space?
 
 1. **When does an algebra come from functions?** 6 atoms.
-   - *Needs, traced:* [Why is a spectrum never empty?](#spectral-ana)
+   - *Needs, traced:* [Can polynomials imitate every function?](#function-limits) · [Why is a spectrum never empty?](#spectral-ana)
 2. **What does positivity do?** 5 atoms.
    - *Needs, traced:* [When does an algebra come from functions?](#operator-algebras) · [What is a function of an operator?](#spectral-ana)
 3. **What does one isometry generate?** 3 atoms.
@@ -1151,7 +1151,7 @@ The delta: differential equations and best functions.
 4. **When does a weak solution exist?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [When does repeating a step lead to a solution?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
 5. **Why are some solutions smoother than anyone asked?** 4 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
+   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [Why is uniform convergence the right notion?](#function-limits) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
 
 <a id="evolution"></a>
 

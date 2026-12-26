@@ -10,6 +10,11 @@ Written by Opus 5.6, 25 December 2026. Seven treatises, `library/treatises/<name
 4. **Do the certificates say what the sentences say?** For all seven, the JSON against the sentence before each mark.
 5. **`library/subjects/groups.md` (the subject Groups, new, PR 1661).** It tells a history and proves nothing, so nothing in it has a certificate. Nobody but its writer has read it. Look first at the quotations and years against their sources, at "What comes back" (from the table one finds the four subgroups of size 3, and the group moves them as the four things), at the sums of the matrices (3 once, 1 six times, 0 eight times, -1 nine times), and at the seven sentences under "Around it". The scene `web/scenes/groups.js` computes every picture from the group itself.
 6. **`squares.md` (numbers, new, PR 1661).** Read by nobody but its writer; no Lean yet. The statement on primes and the symmetric name was checked by computer for every prime p < 3000 that leaves 1 on division by 4. Look first at the proof under "Thirteen" (parity of the number of digits, p' = n), at the second measure f under "No other way" (Dehn's theorem), and at "Shapes that come back" (signs, and that the inverse of the factor is whole).
+7. **`lens.md` (the derivative, new, PR 1661).** Read by nobody but its writer; no Lean yet. Look first at the lemma on chords that contain the point (it carries Takagi's curve, the halving proof and the area), at the second lens (f' only has to exist near a, and to have a slope at a), at the bell, and at the sentences on the plane at z = 0 and at the fold.
+8. **`game.md` (logic, new, PR 1661).** Read by nobody but its writer; no Lean yet. The rule for rows was tried by computer against every play (rows up to 11 points, 3 rounds; winning play up to 20 points, 4 rounds). Look first at the two proofs that join the game to the sentences (depth, endless worlds, finitely many statements), at the rule on gaps with endless gaps (0, 1, 2, ... with a line Z behind; the world of type N followed by the negatives), and at the step from wishes to the zero-one law.
+9. **`roots.md` (fields, new, PR 1661).** Read by nobody but its writer; no Lean yet. Arnold's proof. Look first at the two paragraphs of care under "Five points" (detours around zeros of radicands; why one branch goes on being a solution), at the definition of depth against the lemma, at the exact depths 1, 2, 3 for the degrees 2, 3, 4 (upper bound by the formulas, lower bound by the dances), and at the cases u = 0 and w = 0.
+10. **`horizon.md` (geometry, new, PR 1661).** Read by nobody but its writer; no Lean yet. Look first at the flat case of Desargues (which cases of position the proof passes over), at Pascal (the choice of the seventh point, division by K, the claim that l1 and l4 do not meet on the circle), at the reason why the curve with 0, 1, 2 points at infinity is an ellipse, parabola, hyperbola, and at the sentence that duality needs no new proof.
+11. **`grids.md` (rings, new, PR 1661).** Read by nobody but its writer; no Lean yet. Look first at the proof under "Two shapes" (that the two half points cover the hole, and the exclusion of s/2), at the passage from two shapes to unique factorisation of ideals under "The shapes multiply", at the congruences modulo 20, and at the bound 163/4 under "Forty primes".
 
 ## 2. Certificates wanted
 
@@ -37,6 +42,34 @@ Each of these stands on a page as "On trust", or is a reason in a proof that no 
 | squares | Dehn: a rectangle cut into finitely many squares has a rational ratio | A Q-linear map with f(1)=1, f(alpha)=-1; the grid of all cut lines |
 | squares | A shape that comes back gives e with e^2-(a+d)e+(ad-bc)=0, ad-bc = 1 or -1, and e^k+e'^k is an integer | Short |
 | squares | Lagrange: the name of a quadratic irrational repeats from some place on | On trust on the page |
+| lens | Slope m at a: chords over intervals that contain a and shrink to it have slopes tending to m | `HasDerivAt`; straddle lemma |
+| lens | Takagi's curve is continuous and has a derivative nowhere | Look in Mathlib first; the proof on the page is by dyadic chords |
+| lens | On [u,v] some slope is at least, and some at most, the slope of the chord | Mean value theorem |
+| lens | The area under a continuous f has the slope f; a function with slope 0 is constant; the area is G(v)-G(u) | In Mathlib |
+| lens | (x+2/x)/2 - sqrt 2 = (x - sqrt 2)^2/(2x) | `field_simp` |
+| lens | Second lens: f(a+h) = f(a)+f'(a)h+(c/2)h^2+o(h^2) if f' exists near a and has the slope c at a | Taylor-Young |
+| lens | f(a+x/sqrt n)^n tends to exp(-c x^2/2) | From the row before, with log |
+| lens | n! is asymptotic to sqrt(2 pi n)(n/e)^n | Stirling, in Mathlib |
+| lens | M^k exp(-M^2/x^2) tends to 0, evenly for abs(x) at most a constant | `expNegInvGlue` nearby |
+| game | If the page holds n rounds between two structures (finite relational language), they agree on sentences of quantifier depth at most n; and the converse | Ehrenfeucht and Fraisse; look in Mathlib's `ModelTheory` and in Foundation |
+| game | Two finite linear orders with a and b points are alike for n rounds exactly if a = b or both are at least 2^n - 1; no sentence says "even" | Rule on gaps, walls at both ends |
+| game | R and Q satisfy the same sentences about the order | Mathlib has the theory of dense orders without ends and its completeness |
+| game | N and N followed by Z satisfy the same sentences about the order | The same rule, endless gaps |
+| game | Zero-one law for graphs: the share of labelled graphs on N points tends to 0 or 1 | Bound (2N)^m (1-2^-m)^(N-m), then the game |
+| roots | In S5 every 3-cycle is a commutator of two 3-cycles; the derived series of S4 is A4, V4, 1 | `decide`; Mathlib has `Equiv.Perm.not_solvable` |
+| roots | No formula of any depth solves all equations of degree 5 | Hard as stated (monodromy); perhaps by the generic polynomial: its Galois group is S5, and Mathlib has `solvableByRad` |
+| roots | Cardano's formula with u, v; the cubic for x1x2+x3x4; w1^2 = s1^2-4s2+4t; w1w2w3 = s1^3-4s1s2+8s3 | `ring` |
+| roots | No root of x^5-x-1 is solvable by radicals over Q | Mathlib's archive has x^5-4x+2; on trust on the page |
+| horizon | Four points in general position in the projective plane go to four such points by exactly one matrix, up to a factor | Mathlib: projective frames, if there; otherwise by a basis |
+| horizon | The ratio AC·BD/(BC·AD) of four rays is kept by an invertible matrix | Determinants of pairs |
+| horizon | Desargues in the projective plane over a field | Vectors: a-a' = b-b' = c-c' after scaling |
+| horizon | Pascal for six different points of x^2+y^2=z^2 | Search Mathlib and TauCeti first; by determinants, or as on the page |
+| horizon | Three points lie on a line exactly if the three dual lines have a common point | Same determinant |
+| grids | Z[i]: division with remainder, every ideal principal, p = 1 mod 4 is a sum of two squares | In Mathlib (`GaussianInt`) |
+| grids | Every ideal other than 0 of Z[sqrt -5] is (alpha) or (alpha/2)(2, 1+s) | The page's proof is short: a shortest element, then distances. Class number 2 |
+| grids | (2,1+s)^2 = (2), (3,1+s)(3,1-s) = (3), (2,1+s)(3,1+s) = (1+s), (2,1+s)(3,1-s) = (1-s) | `Ideal.span` calculations |
+| grids | p = x^2+5y^2 gives p = 1, 9 mod 20 and 2p = x^2+5y^2 gives p = 3, 7 mod 20 (p prime, not 2, 5); p divides some n^2+5 exactly for 1, 3, 7, 9 | Quadratic reciprocity in Mathlib |
+| grids | x^2+x+41 is prime for x = 0, ..., 39; the ring of sqrt -163 has class number 1 | First by `decide`; the second perhaps in TauCeti; the list of nine stays on trust |
 
 ## 3. After that
 

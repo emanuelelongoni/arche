@@ -55,7 +55,7 @@ lemma witness (L M : Likelihood)
     rw [prior, integral_smul_measure, integral_add_measure
       (integrable_dirac (by simp)) (integrable_dirac (by simp)), integral_dirac, integral_dirac]
     norm_num
-    <;> ring
+    ring
   have one (f : Likelihood) : post prior f {a} = f a / (f a + f b) := by
     have ne : b ≠ a := by intro e; have := congrArg Subtype.val e; norm_num [a,b] at this
     rw [post, eval, eval]

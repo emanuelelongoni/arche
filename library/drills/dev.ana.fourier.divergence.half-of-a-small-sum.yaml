@@ -39,9 +39,10 @@ piles:
     answer: false
     explanation: The function $f_N$ enters the sum only with the factor $\frac1{N^2}$, and $\frac{\ln N}{N^2}$ tends to
       $0$. So its large partial sum contributes next to nothing. One must take only a few of the $f_N$, with $N$ growing
-      so fast that the factors do not spoil it. And one can choose each $f_M$ as a finite sum of waves with frequencies
-      up to $3M$, say. Then for $N > 3M$ its part at $0$ is only $\frac{f_M(0)}{M^2}$, and all partial sums of the whole
-      series at $0$ stay bounded.
+      so fast that the factors do not spoil it. In fact one can choose each $f_M$ as a finite sum of waves with frequencies
+      up to $10M^3$. Then for $N > 10M^3$ its part at $0$ is only $\frac{f_M(0)}{M^2}$. The other parts are at most $\frac{3
+      + \ln N}{M^2}$, and since here $M$ is at least about $\sqrt[3]{N/10}$, their sum tends to $0$. So all partial sums
+      of the whole series at $0$ stay bounded.
     lean:
       status: open
       path: lean/Arche/Drills/Items/HalfOfASmallSum.lean

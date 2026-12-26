@@ -150,14 +150,15 @@ theorem hexagon_cosets (S T : P) (hne : S ≠ T) :
   have card : Nat.card (Cosets S) = 3 := by
     obtain ⟨d,h⟩ := model S
     change S.toSubgroup.index = 3
-    rw [h,Subgroup.index_eq_card_div,card_X _ (q := 2) rfl,DihedralGroup.nat_card]
+    rw [h,Subgroup.index_eq_card_div,card_X (by decide : 3 ∣ 6) (q := 2) rfl d,G,DihedralGroup.nat_card]
   have notle : ¬ T.toSubgroup ≤ S.toSubgroup :=
     fun le => hne (Sylow.ext (T.maximal_isPGroup.eq_of_ge S.isPGroup le))
   obtain ⟨t,ht,hts⟩ := Set.not_subset.mp notle
   let b := t • a
   have ab : a ≠ b := by
     change (↑(1 : G) : Cosets S) ≠ ↑(t * 1)
-    simpa [QuotientGroup.eq] using hts
+    simp only [ne_eq,QuotientGroup.eq,inv_one,one_mul,mul_one]
+    exact hts
   obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G S T
   let c : Cosets S := ↑g
   have fixed (u : G) (hu : u ∈ T) : u • c = c := by

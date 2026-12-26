@@ -115,4 +115,101 @@ theorem triples (F : Type*) [Field F] [DecidableEq F] :
 
   · intro inst
     exact ⟨card_pgl.trans card_triple.symm, card_triple⟩
+
+abbrev Quad (F : Type*) := Fin 4 ↪ OnePoint F
+abbrev Param (F : Type*) [Field F] := {x : F // x ≠ 0 ∧ x ≠ 1}
+abbrev Orbits (F : Type*) [Field F] [DecidableEq F] :=
+  Quotient (MulAction.orbitRel PGL(2, F) (Quad F))
+
+def head (Q : Quad F) : Triple F :=
+  (⟨Fin.castSucc, Fin.castSucc_injective _⟩ : Fin 3 ↪ Fin 4).trans Q
+
+def canonical (x : Param F) : Quad F :=
+  ⟨![∞, ((0 : F) : OnePoint F), ((1 : F) : OnePoint F), (x.1 : OnePoint F)], by
+    have a := x.2.1
+    have b := x.2.2
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [Ne.symm]⟩
+
+noncomputable def normTo (Q : Quad F) : PGL(2, F) := (explicit (head Q)).choose
+
+private theorem norm_head (Q : Quad F) : normTo Q • head Q = std F :=
+  (explicit (head Q)).choose_spec.1
+
+private theorem maps (Q : Quad F) :
+    ∃ x : Param F, normTo Q • Q = canonical x := by
+  let R := normTo Q • Q
+  have h0 : R 0 = ∞ := DFunLike.congr_fun (norm_head Q) 0
+  have h1 : R 1 = ((0 : F) : OnePoint F) := DFunLike.congr_fun (norm_head Q) 1
+  have h2 : R 2 = ((1 : F) : OnePoint F) := DFunLike.congr_fun (norm_head Q) 2
+  obtain ⟨x, hx⟩ := ne_infty_iff_exists.mp (show R 3 ≠ ∞ by
+    rw [← h0]; exact R.injective.ne (by decide))
+  have x0 : x ≠ 0 := fun e => R.injective.ne (by decide : (3 : Fin 4) ≠ 1)
+    (hx.symm.trans ((congrArg (fun t : F => (t : OnePoint F)) e).trans h1.symm))
+  have x1 : x ≠ 1 := fun e => R.injective.ne (by decide : (3 : Fin 4) ≠ 2)
+    (hx.symm.trans ((congrArg (fun t : F => (t : OnePoint F)) e).trans h2.symm))
+  refine ⟨⟨x, x0, x1⟩, ?_⟩
+  ext i
+  fin_cases i
+  · exact h0
+  · exact h1
+  · exact h2
+  · exact hx.symm
+
+noncomputable def cr (Q : Quad F) : Param F := (maps Q).choose
+
+private theorem normalized (Q : Quad F) : normTo Q • Q = canonical (cr Q) :=
+  (maps Q).choose_spec
+
+private theorem cr_value (Q : Quad F) : ((cr Q).1 : OnePoint F) = normTo Q • Q 3 :=
+  (DFunLike.congr_fun (normalized Q) 3).symm
+
+private theorem inv (g : PGL(2, F)) (Q : Quad F) : cr (g • Q) = cr Q := by
+  have key : normTo (g • Q) * g = normTo Q := by
+    apply smul_left_cancel (T := head Q)
+    rw [mul_smul, norm_head Q]
+    exact norm_head (g • Q)
+  apply Subtype.ext
+  apply coe_eq_coe.mp
+  rw [cr_value, cr_value]
+  change normTo (g • Q) • g • Q 3 = _
+  rw [← mul_smul, key]
+
+private theorem unique (Q R : Quad F) (h : cr Q = cr R) :
+    ∃! g : PGL(2, F), g • Q = R := by
+  have hs : (normTo R)⁻¹ * normTo Q • Q = R := by
+    rw [mul_smul, normalized, h, ← normalized R, inv_smul_smul]
+  refine ⟨_, hs, ?_⟩
+  intro g hg
+  exact smul_left_cancel (T := head Q) (congrArg head (hg.trans hs.symm))
+
+private theorem rep (x : Param F) : cr (canonical x) = x := by
+  have h : normTo (canonical x) = 1 := by
+    apply smul_left_cancel (T := head (canonical x))
+    rw [norm_head, one_smul]
+    ext i
+    fin_cases i <;> rfl
+  apply Subtype.ext
+  apply coe_eq_coe.mp
+  rw [cr_value, h, one_smul]
+  rfl
+
+noncomputable def classify (F : Type*) [Field F] [DecidableEq F] : Orbits F ≃ Param F where
+  toFun := Quotient.lift cr (by
+    intro Q R h
+    obtain ⟨g, hg⟩ := (MulAction.orbitRel_apply.mp h)
+    rw [← hg, inv])
+  invFun := fun x => Quotient.mk _ (canonical x)
+  left_inv := by
+    refine Quotient.ind ?_
+    intro Q
+    exact Quotient.sound (MulAction.orbitRel_apply.mpr ⟨_, normalized Q⟩)
+  right_inv := rep
+
+private theorem card [Finite F] : Nat.card (Orbits F) = Nat.card F - 2 := by
+  letI := Fintype.ofFinite F
+  let e : Param F ≃ {x : F // ¬(x = 0 ∨ x = 1)} := Equiv.subtypeEquivRight (fun _ => not_or.symm)
+  rw [Nat.card_congr ((classify F).trans e), Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
+    Fintype.card_subtype_compl, Fintype.card_subtype_eq_or_eq_of_ne zero_ne_one]
+
 end Arche.Lessons.Astra.LinearProjectiveLine1.Ratio

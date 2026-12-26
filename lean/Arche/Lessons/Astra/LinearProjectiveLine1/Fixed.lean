@@ -159,9 +159,10 @@ def Root (A : GL (Fin 2) F) (t : F) :=
 def E (A : GL (Fin 2) F) (t : F) (x : OnePoint F) :=
   ∃ (v : Fin 2 → F) (hv : v ≠ 0), point v hv = x ∧ A.val *ᵥ v = t • v
 
+omit [DecidableEq F] in
 private lemma has (A : GL (Fin 2) F) (t : F) :
-    Root A t ↔ Module.End.HasEigenvalue A.val.toLin' t := by
-  rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, charpoly_toLin', charpoly_fin_two]
+    Root A t ↔ Module.End.HasEigenvalue A.val.mulVecLin t := by
+  rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, charpoly_mulVecLin, charpoly_fin_two]
   simp [Polynomial.IsRoot, Root, trace, Fin.sum_univ_two, det_fin_two]
 
 private lemma E.root {A : GL (Fin 2) F} {x : OnePoint F} {t : F} (h : E A t x) :
@@ -200,7 +201,9 @@ private lemma sameValue {A : GL (Fin 2) F} {x : OnePoint F} {t u : F}
   obtain ⟨w,hw,hwv,hg⟩ := g
   have eq := (equivProjectivization F).symm.injective hwv
   obtain ⟨a,ha⟩ := (Projectivization.mk_eq_mk_iff' F w v hw hv).mp eq
+
   apply smul_left_injective F hw
+  change t • w = u • w
   rw [← hg, ← ha, mulVec_smul, he, smul_comm]
 
 private lemma samePoint {A : GL (Fin 2) F} (hn : mk A ≠ 1) {x y : OnePoint F} {t : F}
@@ -214,7 +217,7 @@ private lemma samePoint {A : GL (Fin 2) F} (hn : mk A ≠ 1) {x y : OnePoint F} 
     exact fun e => hne (congrArg (equivProjectivization F).symm e)
   have top : Submodule.span F (Set.range ![v,w]) = ⊤ :=
     li.span_eq_top_of_card_eq_finrank (by simp)
-  have full : (⊤ : Submodule F (Fin 2 → F)) ≤ Module.End.eigenspace A.val.toLin' t := by
+  have full : (⊤ : Submodule F (Fin 2 → F)) ≤ Module.End.eigenspace A.val.mulVecLin t := by
     rw [← top]
     apply Submodule.span_le.mpr
     rintro _ ⟨i,rfl⟩
@@ -230,6 +233,71 @@ private lemma samePoint {A : GL (Fin 2) F} (hn : mk A ≠ 1) {x y : OnePoint F} 
     | coe z => simpa [point] using claim ![z,1] (by simp)
   exact hn (eq_one_of_fix (each ∞) (each (0:F)) (each (1:F)))
 
-#check linearIndependent_fin2
-#check Module.Basis.linearIndependent
-#check LinearIndependent.pair_iff
+
+def Diagonalizable (B : GL (Fin 2) F) := ∃ b : Module.Basis (Fin 2) F (Fin 2 → F),
+  ∀ i, ∃ t : F, B.val *ᵥ b i = t • b i
+
+private theorem noBasis {A : GL (Fin 2) F} (h : OneOnly (Fix A))
+    (B : GL (Fin 2) F) (hb : mk B = mk A) : ¬ Diagonalizable B := by
+  rintro ⟨b,hb'⟩
+  have fixed (i : Fin 2) : Fix A (point (b i) (b.ne_zero i)) := by
+    rw [Fix, ← hb]
+    obtain ⟨t,ht⟩ := hb' i
+    exact E.fixed (A := B) (t := t) ⟨b i,b.ne_zero i,rfl,ht⟩
+  have he := (equivProjectivization F).symm.injective (ExistsUnique.unique h (fixed 0) (fixed 1))
+  obtain ⟨a,ha⟩ := (Projectivization.mk_eq_mk_iff' F _ _ _ _).mp he
+  exact (linearIndependent_fin2.mp b.linearIndependent).2 a ha
+
+/-- If t is a root then the characteristic polynomial splits, even in
+characteristic two. The repeated-root case is t = trace - t. -/
+theorem eigenlines (A : GL (Fin 2) F) :
+    (∀ (v : Fin 2 → F) (h : v ≠ 0), Fix A (point v h) ↔
+      ∃ t : F, t ≠ 0 ∧ A.val *ᵥ v = t • v) ∧
+    (∀ t, Root A t ↔ A.val.charpoly.IsRoot t) ∧
+    (mk A ≠ 1 → AtMostTwo (Fix A) ∧
+      ((∃ t u, Root A t ∧ Root A u ∧ t ≠ u) → Two (Fix A)) ∧
+      ((∃ t, Root A t ∧ t = A 0 0 + A 1 1 - t) →
+        OneOnly (Fix A) ∧ ∀ B : GL (Fin 2) F, mk B = mk A → ¬ Diagonalizable B) ∧
+      ((∀ t, ¬ Root A t) → ∀ z, ¬ Fix A z)) := by
+  refine ⟨eigen A, fun t => ?_, fun hn => ?_⟩
+  · rw [has, Module.End.hasEigenvalue_iff_isRoot_charpoly, charpoly_mulVecLin]
+  have split {t : F} (ht : Root A t) (u : F) :
+      Root A u ↔ u = t ∨ u = A 0 0 + A 1 1 - t := by
+    unfold Root at *
+    rw [show u^2 - (A 0 0 + A 1 1)*u + (A 0 0*A 1 1 - A 0 1*A 1 0) =
+      (u-t)*(u-(A 0 0+A 1 1-t)) by linear_combination ht, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+  have two (t u : F) (ht : Root A t) (hu : Root A u) (hne : t ≠ u) : Two (Fix A) := by
+    obtain ⟨x,hx⟩ := ofRoot ht
+    obtain ⟨y,hy⟩ := ofRoot hu
+    have hu' := ((split ht u).mp hu).resolve_left hne.symm
+    refine ⟨x,y,fun h => hne (sameValue (h ▸ hx) hy),fun z => ⟨fun hz => ?_,?_⟩⟩
+    · obtain ⟨r,hr⟩ := ofFixed A z hz
+      rcases (split ht r).mp hr.root with h|h
+      · exact Or.inl (samePoint hn (h ▸ hr) hx)
+      · exact Or.inr (samePoint hn ((h.trans hu'.symm) ▸ hr) hy)
+    · rintro (rfl|rfl)
+      · exact hx.fixed
+      · exact hy.fixed
+  have one (t : F) (ht : Root A t) (he : t = A 0 0 + A 1 1 - t) : OneOnly (Fix A) := by
+    obtain ⟨x,hx⟩ := ofRoot ht
+    refine ⟨x,hx.fixed,fun y hy => ?_⟩
+    obtain ⟨u,hu⟩ := ofFixed A y hy
+    have hut : u = t := ((split ht u).mp hu.root).elim id (fun e => e.trans he.symm)
+    exact samePoint hn (hut ▸ hu) hx
+  have none (h : ∀ t, ¬ Root A t) (z : OnePoint F) (hz : Fix A z) : False := by
+    obtain ⟨t,ht⟩ := ofFixed A z hz
+    exact h t ht.root
+  refine ⟨?_,?_,?_,none⟩
+  · apply atMost
+    by_cases h : ∃ t, Root A t
+    · obtain ⟨t,ht⟩ := h
+      by_cases he : t = A 0 0 + A 1 1 - t
+      · exact Or.inr (Or.inl (one t ht he))
+      · exact Or.inl (two t _ ht ((split ht _).mpr (.inr rfl)) he)
+    · exact Or.inr (Or.inr (none (not_exists.mp h)))
+  · rintro ⟨t,u,ht,hu,hne⟩
+    exact two t u ht hu hne
+  · rintro ⟨t,ht,he⟩
+    exact ⟨one t ht he, noBasis (one t ht he)⟩
+
+end Arche.Lessons.Astra.LinearProjectiveLine1.Fixed

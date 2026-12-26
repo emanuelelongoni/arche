@@ -10,10 +10,12 @@ import Arche.Lessons.Next.N5Equations.Triangles
 import Arche.Lessons.Next.N5Equations.TwentySix
 import Arche.Lessons.Next.N5Equations.TwoFamilies
 import Arche.Lessons.Next.N5Irrational.BeukersBound
+import Arche.Lessons.Next.N5Irrational.Cosine
 import Arche.Lessons.Next.N5Irrational.Exponential
 import Arche.Lessons.Next.N5Irrational.Hermite
 import Arche.Lessons.Next.N5Irrational.LcmUpper
 import Arche.Lessons.Next.N5Irrational.LogTwo
+import Arche.Lessons.Next.N5Irrational.NoPrime
 import Arche.Lessons.Next.N5Irrational.Numerators
 import Arche.Lessons.Next.N5Irrational.PiSquared
 import Arche.Lessons.Next.N5Irrational.RationalRoot

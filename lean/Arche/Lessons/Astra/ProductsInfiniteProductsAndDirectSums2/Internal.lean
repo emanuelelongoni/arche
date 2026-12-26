@@ -208,6 +208,57 @@ theorem collectByIndex (h : InternalSum H) : Result H := by
     (commute_of_independent h.1 h.2.2 ne x.property y.property).eq
   exact result c (fun x => collect c (by rw [h.2.1]; exact mem_top x)) (collectedInjective h c)
 
+
+lemma converse (c : ImagesCommute (φ H)) (uniq : ∀ g : G, ∃! f : S H, Reduced H g f) :
+    InternalSum H := by
+  have gen : (⨆ i, H i) = ⊤ := by
+    apply top_unique
+    intro g _
+    obtain ⟨f,⟨l,_,rfl⟩,_⟩ := uniq g
+    apply Subgroup.list_prod_mem
+    intro x hx
+    obtain ⟨i,_,rfl⟩ := List.mem_map.mp hx
+    exact (le_iSup H i) (f.val i).property
+  refine ⟨fun j => ?_,gen,fun j => ?_⟩
+  · apply normalizer_eq_top_iff.mp
+    apply top_unique
+    rw [← gen]
+    apply iSup_le
+    intro i
+    by_cases h : i = j
+    · subst i
+      exact le_normalizer
+    · intro x hx
+      apply centralizer_le_normalizer
+      exact mem_centralizer_iff.mpr fun y hy => (c i j h ⟨x,hx⟩ ⟨y,hy⟩).symm
+  · apply bot_unique
+    rintro x ⟨hx,hy⟩
+    have alt : ∃ f : S H, μ c f = x ∧ f.val j = 1 := by
+      have hh : x ∈ ⨆ i : {i // i ≠ j}, H i.val := by rw [iSup_subtype]; exact hy
+      refine Subgroup.iSup_induction (fun i : {i // i ≠ j} => H i.val)
+        (C := fun g => ∃ f : S H, μ c f = g ∧ f.val j = 1) hh ?_ ⟨1,map_one _,rfl⟩ ?_
+      · intro i y hy
+        exact ⟨sumIncl i.val ⟨y,hy⟩,inclEval c _ _,Pi.mulSingle_eq_of_ne i.property.symm _⟩
+      · rintro u v ⟨f,rfl,hf⟩ ⟨g,rfl,hg⟩
+        refine ⟨f*g,map_mul _ _ _,?_⟩
+        change f.val j * g.val j = 1
+        rw [hf,hg,one_mul]
+    obtain ⟨f,he,hf⟩ := alt
+    let y : H j := ⟨x,hx⟩
+    have eq : f = sumIncl j y := (uniq x).unique ((matchReduced c _ _).mpr he)
+      ((matchReduced c _ _).mpr (inclEval c j y))
+    rw [eq] at hf
+    change (Pi.mulSingle j y : ∀ i, H i) j = 1 at hf
+    rw [Pi.mulSingle_eq_same] at hf
+    exact mem_bot.mpr (congrArg Subtype.val hf)
+
+theorem reduceToFinite (H : I → Subgroup G) :
+    (InternalSum H → Result H) ∧
+    (ImagesCommute (φ H) → (∀ g : G, ∃! f : S H, Reduced H g f) → InternalSum H) := by
+  refine ⟨fun h => ?_,converse⟩
+  have c := finiteCommute H h
+  exact result c (finiteSurjective h c) (finiteInjective h c)
+
 end
 
 end Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums2.Internal

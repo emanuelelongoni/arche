@@ -100,7 +100,7 @@ lemma quotient : IsKleinFour (D ⧸ H 1) := by
     exact (QuotientGroup.eq_one_iff _).mpr ((by decide : ∀ g : D, g^2 ∈ members 1) g)
 
 lemma bottom : H 0 = ⊥ := card_eq_one.mp (size 0)
-lemma top : H 9 = ⊤ := eq_top_of_card_eq _ ((size 9).trans DihedralGroup.nat_card.symm)
+lemma top : H 9 = ⊤ := eq_top_of_card_eq _ ((size 9).trans (DihedralGroup.nat_card (n := 4)).symm)
 
 lemma byOrder (A : Subgroup D) : ∃ i, H i = A := by
   have d := A.card_subgroup_dvd_card
@@ -123,7 +123,7 @@ lemma byOrder (A : Subgroup D) : ∃ i, H i = A := by
   rcases cases with h|h|h|h
   · exact ⟨0,bottom.trans (card_eq_one.mp h).symm⟩
   · obtain ⟨x,hx,ne⟩ := nontr (by omega)
-    have sq : (⟨x,hx⟩ : A)^2 = 1 := by rw [← h]; exact pow_card_eq_one' _
+    have sq : (⟨x,hx⟩ : A)^2 = 1 := by rw [← h]; exact pow_card_eq_one'
     obtain ⟨i,l,c⟩ := two x hx ne (congrArg Subtype.val sq)
     exact ⟨i,eq_of_le_of_card_ge l (by omega)⟩
   · by_cases q : R ∈ A
@@ -154,7 +154,7 @@ lemma byOrder (A : Subgroup D) : ∃ i, H i = A := by
     · exact hx
     · exact hy
     · exact A.mul_mem hx hy
-  · exact ⟨9,top.trans (A.eq_top_of_card_eq (h.trans DihedralGroup.nat_card.symm)).symm⟩
+  · exact ⟨9,top.trans (A.eq_top_of_card_eq (h.trans (DihedralGroup.nat_card (n := 4)).symm)).symm⟩
 
 def normals : Finset I := {0,1,6,7,8,9}
 
@@ -174,3 +174,82 @@ lemma normalByOrder (i : I) : (H i).Normal ↔ i ∈ normals := by
       have e := (H i).card_mul_index
       rw [size,h,show Nat.card D = 8 from DihedralGroup.nat_card] at e
       omega
+
+lemma rotations (A : Subgroup D) : ∃ i : I, (i = 0 ∨ i = 1 ∨ i = 6) ∧ A ⊓ H 6 = H i := by
+  by_cases h : R ∈ A
+  · exact ⟨6,Or.inr (Or.inr rfl),inf_eq_right.mpr (by rw [C]; exact zpowers_le.mpr h)⟩
+  have q (x : D) (hx : x ∈ A) (hr : x ∈ H 6) : x = 1 ∨ x = Z := by
+    rcases (by decide : ∀ x ∈ members 6, (x = 1 ∨ x = Z) ∨ x = R ∨ x⁻¹ = R) x hr with e|e|e
+    · exact e
+    · exact (h (e ▸ hx)).elim
+    · exact (h (e ▸ A.inv_mem hx)).elim
+  by_cases z : Z ∈ A
+  · refine ⟨1,by simp,le_antisymm (fun x hx => ?_) (fun x hx => ?_)⟩
+    · rcases q x hx.1 hx.2 with rfl|rfl <;> change _ ∈ members 1 <;> decide
+    · refine ⟨?_,(le 1 6).mpr (by decide) hx⟩
+      rcases (by decide : ∀ x ∈ members 1, x = 1 ∨ x = Z) x hx with rfl|rfl
+      · exact A.one_mem
+      · exact z
+  · refine ⟨0,by simp,?_⟩
+    rw [bottom,eq_bot_iff]
+    exact fun x hx => mem_bot.mpr ((q x hx.1 hx.2).resolve_right (fun e => z (e ▸ hx.1)))
+
+lemma byRotations (A : Subgroup D) : ∃ i, H i = A := by
+  obtain ⟨i,hi,e⟩ := rotations A
+  by_cases h : A ≤ H 6
+  · exact ⟨i,e.symm.trans (inf_eq_left.mpr h)⟩
+  obtain ⟨x,hx,hx'⟩ := Set.not_subset.mp h
+  have rule : ∀ i : I, (i = 0 ∨ i = 1 ∨ i = 6) → ∀ x : D, x ∉ members 6 →
+      ∃ j : I, ∀ y : D, y ∈ members j ↔ y ∈ members i ∨ y*x⁻¹ ∈ members i := by decide
+  obtain ⟨j,hj⟩ := rule i hi x hx'
+  refine ⟨j,Subgroup.ext (fun y => ?_)⟩
+  change y ∈ members j ↔ _
+  rw [hj]
+  change y ∈ H i ∨ y*x⁻¹ ∈ H i ↔ _
+  rw [← e]
+  constructor
+  · rintro (h|h)
+    · exact h.1
+    · simpa using A.mul_mem h.1 hx
+  · intro hy
+    rcases (by decide : ∀ x : D, x ∉ members 6 → ∀ y : D,
+      y ∈ members 6 ∨ y*x⁻¹ ∈ members 6) x hx' y with a|a
+    · exact Or.inl ⟨hy,a⟩
+    · exact Or.inr ⟨A.mul_mem hy (A.inv_mem hx),a⟩
+
+lemma rotationNormal (i : I) :
+    ((H i).Normal ↔ i ∈ normals) ∧
+    ((H i).Normal ↔ H i ≤ H 6 ∨ Z ∈ H i) := by
+  have test : (H i).Normal ↔ H i ≤ H 6 ∨ Z ∈ H i := by
+    constructor
+    · intro h
+      exact (by decide : ∀ i : I, (∀ x ∈ members i, R*x*R⁻¹ ∈ members i) →
+        members i ⊆ members 6 ∨ Z ∈ members i) i (fun x hx => h.conj_mem x hx R)
+    · intro h
+      exact ⟨(by decide : ∀ i : I, members i ⊆ members 6 ∨ Z ∈ members i →
+        ∀ x ∈ members i, ∀ g : D, g*x*g⁻¹ ∈ members i) i h⟩
+  exact ⟨test.trans ((by decide : ∀ i : I, members i ⊆ members 6 ∨ Z ∈ members i ↔ i ∈ normals) i),test⟩
+
+def Claim : Prop :=
+  Function.Bijective H ∧ Nat.card (Subgroup D) = 10 ∧
+  H 0 = ⊥ ∧ H 9 = ⊤ ∧ (∀ i, Nat.card (H i) = sizes i) ∧
+  (∀ i : I, 1 ≤ i → i ≤ 5 → ∀ x ∈ members i, x ≠ 1 → H i = zpowers x) ∧
+  H 6 = zpowers R ∧ IsKleinFour (H 7) ∧ IsKleinFour (H 8) ∧
+  (∀ i, (H i).Normal ↔ i ∈ normals) ∧ normals.card = 6 ∧
+  (∀ i j, H i ⋖ H j ↔ (i,j) ∈ edges) ∧ edges.card = 15 ∧
+  (∀ i, H 1 ≤ H i ↔ i ∈ ({1,6,7,8,9} : Finset I)) ∧
+  IsKleinFour (D ⧸ H 1) ∧ Nonempty (Subgroup (D ⧸ H 1) ≃o Set.Ici (H 1))
+
+lemma finish (sur : Function.Surjective H) (norm : ∀ i, (H i).Normal ↔ i ∈ normals) :
+    Claim := by
+  refine ⟨⟨inj,sur⟩,?_,bottom,top,size,pairs,C,K 7 (by simp),K 8 (by simp),norm,
+    by decide,covers sur,by decide,?_,quotient,⟨QuotientGroup.comapMk'OrderIso _⟩⟩
+  · rw [← Nat.card_congr (Equiv.ofBijective H ⟨inj,sur⟩),Nat.card_fin]
+  · simp only [le]; decide
+
+theorem listByOrder : Claim := finish byOrder normalByOrder
+
+theorem specialiseTheDihedralList : Claim :=
+  finish byRotations (fun i => (rotationNormal i).1)
+
+end Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Lattice

@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Recognition
 
 namespace Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Realisations
 
@@ -98,8 +98,8 @@ def corners : DihedralGroup 4 →* Sym where
     | r i => Equiv.addLeft i
     | sr i => { toFun := fun x => 1 - (i+x)
                 invFun := fun x => 1 - (i+x)
-                left_inv := by intro x; abel
-                right_inv := by intro x; abel }
+                left_inv := by intro x; ring
+                right_inv := by intro x; ring }
   map_one' := by ext x; exact zero_add x
   map_mul' := by
     rintro (i|i) (j|j) <;> ext x <;>
@@ -123,16 +123,18 @@ private theorem image_eq : corners.range = P := by
     cases i with
     | r i => exact hr i
     | sr i => simpa [← map_mul] using P.mul_mem hs (hr i)
-  · apply Subgroup.closure_le.mpr
+  · apply (Subgroup.closure_le _).mpr
     rintro x (rfl|hx)
     · exact ⟨_,rfl⟩
     · rw [Set.mem_singleton_iff] at hx
       exact ⟨_,hx.symm⟩
 
 private def syl (K : Subgroup Sym) (h : Nat.card K = 8) : Sylow 2 Sym :=
-  Sylow.ofCard K (by
-    rw [h,Nat.card_eq_fintype_card,Fintype.card_perm,ZMod.card]
-    decide)
+  (IsPGroup.of_card (p := 2) (n := 3) h).toSylow (by
+    have e := K.card_mul_index
+    rw [h,Nat.card_eq_fintype_card,Fintype.card_perm,ZMod.card] at e
+    change 8*K.index = 24 at e
+    omega)
 
 theorem permutations : (∀ x : ZMod 4, corners (r 1) x = 1+x ∧ corners (sr 0) x = 1-x) ∧
     corners.range = P ∧ Function.Injective corners ∧
@@ -145,3 +147,80 @@ theorem permutations : (∀ x : ZMod 4, corners (r 1) x = 1+x ∧ corners (sr 0)
   have hp : Nat.card P = 8 := (Nat.card_congr e.toEquiv).symm.trans nat_card
   exact ⟨by decide, image_eq, faithful, ⟨e⟩, ⟨syl P hp, rfl⟩,
     fun K hk => ⟨Sylow.equiv (syl P hp) (syl K hk)⟩⟩
+
+private theorem four {G : Type} [Group G] (a : G) (h : a^2 ≠ 1) (h4 : a^4 = 1) :
+    orderOf a = 4 := orderOf_eq_prime_pow (p := 2) (n := 1) h h4
+
+private theorem outside {G : Type} [Group G] {a b : G} (h : a*b ≠ b*a) :
+    b ∉ Subgroup.zpowers a := by
+  rintro ⟨k,rfl⟩
+  exact h ((Commute.refl a).zpow_right k).eq
+
+def R : M := ⟨true,true,false⟩
+def S : M := ⟨false,true,false⟩
+
+theorem matrices : Function.Injective signed ∧ (∀ a b, signed (a*b) = signed a * signed b) ∧
+    ∃ e : DihedralGroup 4 ≃* M, e (r 1) = R ∧ e (sr 0) = S ∧
+      signed R = !![0,-1;1,0] ∧ signed S = !![-1,0;0,1] := by
+  let f : M →* ℝ := {
+    toFun := fun x => (signed x).det
+    map_one' := by
+      change (signed ⟨false,false,false⟩).det = 1
+      norm_num [signed,sign,det_fin_two]
+    map_mul' := fun x y => by rw [signed_mul,det_mul] }
+  have hr : f R = 1 := by change (signed R).det = 1; norm_num [R,signed,sign,det_fin_two]
+  have hs : f S = -1 := by change (signed S).det = -1; norm_num [S,signed,sign,det_fin_two]
+  have ho : S ∉ Subgroup.zpowers R := by
+    rintro ⟨k,hk⟩
+    have hh := congrArg f hk
+    rw [hs] at hh
+    have hy : R^k ∈ Subgroup.zpowers R := ⟨k,rfl⟩
+    rw [mem_zpowers_iff_mem_range_orderOf,Finset.mem_image] at hy
+    obtain ⟨i,_,hi⟩ := hy
+    change f (R ^ k) = -1 at hh
+    rw [← hi,map_pow,hr,one_pow] at hh
+    norm_num at hh
+  obtain ⟨e,he,hf⟩ := Recognition.recognise (by rw [Nat.card_eq_fintype_card]; decide)
+    (four R (by decide) (by decide)) ho (by decide) (by decide)
+  exact ⟨signed_inj,signed_mul,e,he,hf,rfl,rfl⟩
+
+theorem triangles : Function.Injective U ∧ (∀ a b, U (a*b) = U a * U b) ∧
+    ∃ e : DihedralGroup 4 ≃* T, e (r 1) = ⟨1,1,0⟩ ∧ e (sr 0) = ⟨1,0,0⟩ :=
+  ⟨U_inj,U_mul,Recognition.recognise (by rw [Nat.card_eq_fintype_card]; decide)
+    (four _ (by decide) (by decide)) (outside (by decide)) (by decide) (by decide)⟩
+
+theorem semidirect : (∀ x y : Pair, x*y =
+    ⟨x.k + (-1 : ZMod 4)^x.j.val * y.k,x.j+y.j⟩) ∧
+    ∃ e : DihedralGroup 4 ≃* Pair, e (r 1) = ⟨1,0⟩ ∧ e (sr 0) = ⟨0,1⟩ :=
+  ⟨by decide +kernel, Recognition.recognise (by rw [Nat.card_eq_fintype_card]; decide)
+    (four _ (by decide) (by decide)) (outside (by decide)) (by decide) (by decide)⟩
+
+
+def vertex (i : ZMod 4) : Fin 2 → ℝ :=
+  if i = 0 then ![1,1] else if i = 1 then ![-1,1] else if i = 2 then ![-1,-1] else ![1,-1]
+
+theorem onVertices (i : ZMod 4) :
+    signed R *ᵥ vertex i = vertex (corners (r 1) i) ∧
+    signed S *ᵥ vertex i = vertex (corners (sr 0) i) := by
+  rw [(permutations.1 i).1,(permutations.1 i).2]
+  have h : ∀ i : ZMod 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
+  rcases h i with rfl|rfl|rfl|rfl <;> constructor <;> funext j <;> fin_cases j <;>
+    simp +decide [vertex,R,S,signed,sign,mulVec,dotProduct,Fin.sum_univ_two] <;> norm_num
+
+theorem certificate :
+    (Function.Injective signed ∧ (∀ a b, signed (a*b) = signed a * signed b) ∧
+      ∃ e : DihedralGroup 4 ≃* M, e (r 1) = R ∧ e (sr 0) = S ∧
+        signed R = !![0,-1;1,0] ∧ signed S = !![-1,0;0,1]) ∧
+    ((∀ i, signed R *ᵥ vertex i = vertex (corners (r 1) i) ∧
+      signed S *ᵥ vertex i = vertex (corners (sr 0) i)) ∧
+      (∀ x : ZMod 4, corners (r 1) x = 1+x ∧ corners (sr 0) x = 1-x) ∧
+      corners.range = P ∧ Function.Injective corners ∧
+      Nonempty (DihedralGroup 4 ≃* P) ∧ (∃ L : Sylow 2 Sym, L.toSubgroup = P) ∧
+      ∀ K : Subgroup Sym, Nat.card K = 8 → Nonempty (P ≃* K)) ∧
+    (Function.Injective U ∧ (∀ a b, U (a*b) = U a * U b) ∧
+      ∃ e : DihedralGroup 4 ≃* T, e (r 1) = ⟨1,1,0⟩ ∧ e (sr 0) = ⟨1,0,0⟩) ∧
+    ((∀ x y : Pair, x*y = ⟨x.k + (-1 : ZMod 4)^x.j.val * y.k,x.j+y.j⟩) ∧
+      ∃ e : DihedralGroup 4 ≃* Pair, e (r 1) = ⟨1,0⟩ ∧ e (sr 0) = ⟨0,1⟩) :=
+  ⟨matrices,⟨onVertices,permutations⟩,triangles,semidirect⟩
+
+end Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Realisations

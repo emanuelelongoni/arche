@@ -93,3 +93,62 @@ theorem structure_iso : ∃ e : D ≃* MulAut D, ∀ i j : ℤ, e (R^i*S^j) = α
   change e R = α at h
   change e S = β at k
   rw [map_mul,map_zpow,map_zpow,h,k]
+
+theorem inner_list (f : MulAut D) :
+    f ∈ innerAutomorphisms D ↔ f = 1 ∨ f = α^2 ∨ f = β ∨ f = α^2*β := by
+  constructor
+  · rintro ⟨g,rfl⟩
+    rcases (by decide : ∀ g : D, (∀ x : D, g*x*g⁻¹ = x) ∨
+      (∀ x : D, g*x*g⁻¹ = (α^2) x) ∨ (∀ x : D, g*x*g⁻¹ = β x) ∨
+      (∀ x : D, g*x*g⁻¹ = (α^2*β) x)) g with h|h|h|h
+    · exact .inl (MulEquiv.ext h)
+    · exact .inr (.inl (MulEquiv.ext h))
+    · exact .inr (.inr (.inl (MulEquiv.ext h)))
+    · exact .inr (.inr (.inr (MulEquiv.ext h)))
+  · rintro (rfl|rfl|rfl|rfl)
+    · exact one_mem _
+    · exact ⟨R, determined _ _ (by decide) (by decide)⟩
+    · exact ⟨S,rfl⟩
+    · exact ⟨R*S, determined _ _ (by decide) (by decide)⟩
+
+theorem klein : IsKleinFour (innerAutomorphisms D) := by
+  have : Nontrivial (innerAutomorphisms D) :=
+    ⟨⟨⟨β,S,rfl⟩,1,fun h => (by decide : β R ≠ R)
+      (congrArg (fun f : innerAutomorphisms D => f.val R) h)⟩⟩
+  refine ⟨automorphismsD4GroupOrders.2.1,
+    (Monoid.exponent_eq_prime_iff Nat.prime_two).mpr ?_⟩
+  intro f hf
+  apply orderOf_eq_prime _ hf
+  apply Subtype.ext
+  change f.val^2 = 1
+  rcases (inner_list f.val).mp f.property with h|h|h|h
+  · exact False.elim (hf (Subtype.ext h))
+  · rw [h, ← pow_mul]
+    exact orderOf_dvd_iff_pow_eq_one.mp (by rw [alpha_order])
+  · rw [h, beta_square]
+  · rw [h]
+    exact determined _ _ (by decide) (by decide)
+
+theorem certificate :
+    (∀ f : MulAut D, f R ∈ generators ∧ f S ∈ reflections) ∧
+    (∀ a ∈ generators, ∀ b ∈ reflections, ∃! f : MulAut D, f R = a ∧ f S = b) ∧
+    Nat.card (MulAut D) = 8 ∧
+    α R = R ∧ α S = R*S ∧ β R = R^3 ∧ β S = S ∧
+    orderOf α = 4 ∧ orderOf β = 2 ∧ β*α*β⁻¹ = α⁻¹ ∧
+    (∃ e : D ≃* MulAut D, ∀ i j : ℤ, e (R^i*S^j) = α^i*β^j) ∧
+    (∀ f : MulAut D, f ∈ innerAutomorphisms D ↔ f = 1 ∨ f = α^2 ∨ f = β ∨ f = α^2*β) ∧
+    MulAut.conj R = α^2 ∧ MulAut.conj S = β ∧ MulAut.conj (R*S) = α^2*β ∧
+    IsKleinFour (innerAutomorphisms D) ∧ Nonempty ((D ⧸ center D) ≃* innerAutomorphisms D) ∧
+    α ∉ innerAutomorphisms D ∧
+    classes S = {S,R^2*S} ∧ classes (R*S) = {R*S,R^3*S} ∧
+    (classes S).image α = classes (R*S) ∧ (classes (R*S)).image α = classes S ∧
+    K₁.image α = K₂ ∧ K₂.image α = K₁ ∧
+    Nat.card (MulAut D ⧸ innerAutomorphisms D) = 2 := by
+  exact ⟨candidates, fun _ ha _ hb => realise ha hb, count,
+    by decide, by decide, by decide, by decide, alpha_order, beta_order, invert,
+    structure_iso, inner_list, determined _ _ (by decide) (by decide),
+    determined _ _ (by decide) (by decide), determined _ _ (by decide) (by decide),
+    klein, ⟨innerIsoByFirstIso D⟩, automorphismsD4ShiftIsOuter.2.2.1,
+    by decide, by decide, by decide, by decide, by decide, by decide, automorphismsD4GroupOrders.2.2⟩
+
+end Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Automorphisms

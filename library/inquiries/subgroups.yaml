@@ -14,7 +14,7 @@
   - "In part 4 it is said for each pattern whether it was found, excluded, or left open."
   - "Two groups with the same pattern are found, and it is said what the pattern does not see."
   note: |-
-    Checks for part 2: besides $1$ and $2$ exactly the numbers $p + 1$ with a prime $p$ occur. So $5$ does not.
+    To test part 2, take $C_p \times C_p$ for small primes $p$ and count the subgroups with $p$ elements. Which $k$ do you get? Then ask which numbers of elements are possible if two different primes occur.
   why: |-
     *A drawing is a question.* Of any finite pattern one can ask whether it belongs to a group. For some a short reason decides, and for others one has to search.
 - id: random-generators
@@ -32,6 +32,6 @@
   - "Computed chances are given as fractions, and measured ones with the number of trials."
   - "The guess in part 5 has a reason, and not only a graph."
   note: |-
-    Checks: for $S_3$ the chance is $\frac12$, for $S_4$ it is $\frac38$, and for $S_5$ it is $\frac{19}{40}$. Two random permutations of $n$ points are not both even with the chance $\frac34$, for $n \ge 2$. John Dixon proved in 1969 that they generate $A_n$ or $S_n$ with a chance that tends to $1$. This is quoted.
+    To test the program, let it do $C_4$, $C_6$ and $S_3$ first, where you have computed the chance yourself. To test its answers for $S_4$ and $S_5$: two permutations that generate the group are not both even. What does this say about the chance? John Dixon proved in 1969 that two random permutations of $n$ points generate $A_n$ or $S_n$ with a chance that tends to $1$. This is quoted.
   why: |-
     *Chance as a tool.* It is hard to name two elements that generate a large group. It is easy to take two at random and to be right most of the time.

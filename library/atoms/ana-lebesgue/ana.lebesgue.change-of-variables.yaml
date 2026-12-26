@@ -3,7 +3,7 @@ kind: statement
 cluster: ana-lebesgue
 status: draft
 title: Change of variables
-gist: Under a smooth change of coordinates small volumes are multiplied by the absolute value of the determinant of the derivative.
+gist: For cubes that shrink around a point the ratio of image volume to volume tends to the absolute value of the determinant of the derivative there, and integrals change by this factor.
 body: |-
   Let $U,V\subseteq\mathbb R^n$ be open, and let $\varphi:U\to V$ be bijective such that $\varphi$ and $\varphi^{-1}$ have continuous partial derivatives. Let $D\varphi(x)$ be the matrix of the partial derivatives at $x$. For every Borel function $g:V\to[0,\infty]$
   $$\int_Vg(y)\,dy=\int_Ug(\varphi(x))\,|\det D\varphi(x)|\,dx.$$
@@ -19,4 +19,4 @@ requires:
 relations:
 - relation: generalises
   target: ana.lebesgue.linear
-  reason: For a linear map the derivative is constant.
+  reason: For an invertible linear map the derivative is constant, and the indicator of the image of a Borel set gives the volume formula in this case.

@@ -15,7 +15,8 @@ theorem remainders :
     exact and_congr_right fun h => by rw [h,mul_zero,zero_add]
   · have h : (X^4-1 : ℚ[X]) ∣ (X^6-1) - (X^2-1) := ⟨X^2,by ring⟩
     rw [gcd_eq_of_dvd_sub_right h]
-    exact (gcd_eq_right_iff _ _ (monic_X_pow_sub_one (by decide : 2 ≠ 0)).normalize_eq_self).mpr
+    have mon : (X^2-1 : ℚ[X]).Monic := monic_X_pow_sub_one (by decide)
+    exact (gcd_eq_right_iff (X^4-1 : ℚ[X]) (X^2-1) mon.normalize_eq_self).mpr
       ⟨X^2+1,by ring⟩
   · have h : (X^2+1 : ℚ[X]) ∣ (X^3-X-1) - (-2*X-1) := ⟨X,by ring⟩
     have d : (-2*X-1 : ℚ[X]) ∣ (X^2+1) - C (5/4) := by

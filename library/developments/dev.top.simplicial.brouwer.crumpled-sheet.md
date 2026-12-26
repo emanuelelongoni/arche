@@ -40,7 +40,7 @@ If $f$ brings any two points closer by a fixed factor, repeating works, and [it 
 ## Label the points by what does not grow
 
 Let us take a triangle for the sheet. Each point of a triangle is a mixture of the three corners. So it has three coordinates
-$$x = (x_0, x_1, x_2), \quad x_i \ge 0, \quad x_0 + x_1 + x_2 = 1.$$
+$$\begin{gathered} x = (x_0, x_1, x_2), \quad x_i \ge 0, \\ x_0 + x_1 + x_2 = 1. \end{gathered}$$
 The corner number $0$ is $(1, 0, 0)$. On the side opposite to this corner $x_0 = 0$.
 
 Suppose that $x$ is moved to $f(x)$. Both have coordinates with the sum $1$. So they [cannot all grow][^one].

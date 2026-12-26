@@ -36,7 +36,7 @@ So let us not repair the nets. *The question was which net to take. The answer w
 Let $X$ be a topological space. A net on $X$ would be a choice of triangles. We do not choose. We take *all* triangles, of any shape. They may be crooked, they may cross themselves, and they may even be squeezed to a line or to a point.
 
 To say this exactly, take one standard triangle, and more generally the standard simplex
-$$\Delta^n = \lbrace (t_0, \dots, t_n) : t_i \ge 0, \ t_0 + \dots + t_n = 1 \rbrace.$$
+$$\Delta^n = \lbrace (t_0, \dots, t_n) : t_i \ge 0, \ \textstyle\sum t_i = 1 \rbrace.$$
 A triangle in $X$ is not a set but a map: a parcel of rubber with numbered corners, [laid into $X$][^sing].
 
 [^sing]: ![sing]
@@ -81,7 +81,7 @@ The next step is to use this for other spaces, by *shrinking* them.
 ## Move a triangle and look at its way
 
 A *homotopy* from $f$ to $g$, both continuous maps from $X$ to $Y$, is a continuous map
-$$F : X \times [0, 1] \to Y, \quad F(x, 0) = f(x), \ F(x, 1) = g(x).$$
+$$\begin{gathered} F : X \times [0, 1] \to Y, \\ F(x, 0) = f(x), \quad F(x, 1) = g(x). \end{gathered}$$
 It is a film that begins with $f$ and ends with $g$. We claim that $f$ and $g$ do the same to the classes of cycles.
 
 Let us see it for an edge $\sigma$, so for a road in $X$. In the course of the film it moves from $f \sigma$ to $g \sigma$, and it sweeps over a [square][^square]. Let $v_0, v_1$ be the lower corners of the square, for the time $0$, and $w_0, w_1$ the upper ones. Cut the square into two triangles.
@@ -93,15 +93,15 @@ Let us see it for an edge $\sigma$, so for a road in $X$. In the course of the f
 Calculate the border of $p = [v_0, w_0, w_1] - [v_0, v_1, w_1]$.
 +++
 The first triangle has the border $[w_0, w_1] - [v_0, w_1] + [v_0, w_0]$. The second has the border $[v_1, w_1] - [v_0, w_1] + [v_0, v_1]$. In the difference the diagonal $[v_0, w_1]$ cancels:
-$$\partial p = [w_0, w_1] - [v_0, v_1] - \bigl( [v_1, w_1] - [v_0, w_0] \bigr).$$
+$$\begin{aligned} \partial p = {} & [w_0, w_1] - [v_0, v_1] \\ & - \bigl( [v_1, w_1] - [v_0, w_0] \bigr). \end{aligned}$$
 This is top minus bottom minus the two sides.
 :::
 
 Now add this up over a round trip. The sides of the squares are the ways of the corners. At each corner one road arrives and another leaves, so the sides cancel. *What remains is top minus bottom.* So the round trip at the end of the film minus the one at the beginning is a border. It is the border of the surface that the trip has swept over.
 
 In higher dimensions a triangle sweeps over a [prism][^prism], and in general a simplex with the corners $v_0, \dots, v_n$ sweeps over a body with the lower corners $v_i$ and the upper corners $w_i$. Cut it into the $n + 1$ simplices
-$$[v_0, \dots, v_i, w_i, \dots, w_n], \quad \text{with the sign } (-1)^i.$$
-In each of them one goes along below, climbs up at the corner $i$, and goes on above.
+$$[v_0, \dots, v_i, w_i, \dots, w_n],$$
+the one with the number $i$ with the sign $(-1)^i$. In each of them one goes along below, climbs up at the corner $i$, and goes on above.
 
 [^prism]: ![prism]
   The prism over a triangle is cut into three tetrahedra. One climbs at the corner 0, at the corner 1 or at the corner 2.
@@ -200,10 +200,11 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++ hint
 Cut the square $\Delta^1 \times [0, 1]$ into two triangles.
 +++
-1. Let the square $\Delta^1 \times [0, 1]$ have the lower corners $v_0, v_1$ and the upper corners $w_0, w_1$, and let $p = [v_0, w_0, w_1] - [v_0, v_1, w_1]$. Then $\partial p = [w_0, w_1] - [v_0, v_1] - [v_1, w_1] + [v_0, w_0]$. For a singular edge $\sigma$ let $P \sigma$ be the image of $p$ under the map $(t, s) \mapsto F(\sigma(t), s)$. For a point $x$ let $Px$ be the path $s \mapsto F(x, s)$. If $\sigma$ goes from $x$ to $y$, we get
+*The first part.* Let the square $\Delta^1 \times [0, 1]$ have the lower corners $v_0, v_1$ and the upper corners $w_0, w_1$, and let $p = [v_0, w_0, w_1] - [v_0, v_1, w_1]$. Then $\partial p = [w_0, w_1] - [v_0, v_1] - [v_1, w_1] + [v_0, w_0]$. For a singular edge $\sigma$ let $P \sigma$ be the image of $p$ under the map $(t, s) \mapsto F(\sigma(t), s)$. For a point $x$ let $Px$ be the path $s \mapsto F(x, s)$. If $\sigma$ goes from $x$ to $y$, we get
 $$\partial P \sigma = g \sigma - f \sigma - (Py - Px).$$
 Extend $P$ to sums. Then $\partial P z = g_\# z - f_\# z - P(\partial z)$, and $\partial z = 0$.
-2. Let $f : X \to Y$ and $g : Y \to X$ be continuous, with homotopies from $g f$ and from $f g$ to the identity. By the first part $(g f)_*$ and the identity agree on $H_1(X)$, so $g_* f_* = \mathrm{id}$. In the same way $f_* g_* = \mathrm{id}$ on $H_1(Y)$. So $f_*$ is an isomorphism.
+
+*The second part.* Let $f : X \to Y$ and $g : Y \to X$ be continuous, with homotopies from $g f$ and from $f g$ to the identity. By the first part $(g f)_*$ and the identity agree on $H_1(X)$, so $g_* f_* = \mathrm{id}$. In the same way $f_* g_* = \mathrm{id}$ on $H_1(Y)$. So $f_*$ is an isomorphism.
 :::
 
 ## Problems
@@ -217,11 +218,13 @@ Two points $x$ and $y$ move in $\mathbb{R}^n$, $n \ge 2$, and they must never be
 +++ hint
 Look at the direction from $x$ to $y$.
 +++
-1. Let $f : M \to S^{n-1}$ be $f(x, y) = (y - x) / \lvert y - x \rvert$, and let $g : S^{n-1} \to M$ be $g(u) = (0, u)$. Then $f g = \mathrm{id}$. For $g f$ use
-$$F(x, y, s) = \Bigl( (1 - s) x, \ (1 - s) y + s \frac{y - x}{\lvert y - x \rvert} \Bigr).$$
+*The first question.* Let $f : M \to S^{n-1}$ be $f(x, y) = (y - x) / \lvert y - x \rvert$, and let $g : S^{n-1} \to M$ be $g(u) = (0, u)$. Then $f g = \mathrm{id}$. For $g f$ use
+$$\begin{aligned} F(x, y, s) &= (x', y'), \\ x' &= (1 - s) x, \\ y' &= (1 - s) y + s \tfrac{y - x}{\lvert y - x \rvert}. \end{aligned}$$
 The second point minus the first is $\bigl( 1 - s + \frac{s}{\lvert y - x \rvert} \bigr) (y - x)$, and the factor is positive. So the two points are always different. For $s = 0$ we have the identity, and for $s = 1$ we have $g f$.
-2. For $n = 2$ it is $H_1(S^1) \cong \mathbb{Z}$. For $n = 3$ it is $H_1(S^2) = 0$.
-3. No. The map $f$ sends this path to a path that goes once around the circle. Divide it into three arcs. Up to borders it is then the round trip along the shell of a triangle, and its class generates $H_1(S^1) \cong \mathbb{Z}$. So it is not a border, and neither is the path in $M$.
+
+*The second question.* For $n = 2$ it is $H_1(S^1) \cong \mathbb{Z}$. For $n = 3$ it is $H_1(S^2) = 0$.
+
+*The third question.* No. The map $f$ sends this path to a path that goes once around the circle. Divide it into three arcs. Up to borders it is then the round trip along the shell of a triangle, and its class generates $H_1(S^1) \cong \mathbb{Z}$. So it is not a border, and neither is the path in $M$.
 :::
 
 :::write matrices proof | The invertible matrices of size two

@@ -1,0 +1,118 @@
+owner: dev.top.simplicial.brouwer.crumpled-sheet
+piles:
+- name: labels
+  title: Read the labels
+  show: 3
+  place: before "In the limit nothing moves"
+  note: '*Count with signs.* A piece may be spread over the whole simplex in the right sense or in the wrong one. Only the
+    difference is fixed by what happens at the border.'
+  items:
+  - id: dev.top.simplicial.brouwer.crumpled-sheet/labels-on-a-segment
+    marks: {purpose: count-with-signs, capability: apply, about: [top.simplicial.sperner], needs: [], world: segment, load: 1}
+    form: numbers
+    question: A segment is cut into five parts, and the six points have, from left to right, the labels $0, 0, 1, 0, 1,
+      1$. How many parts have two different labels? How many go from $0$ to $1$, minus those that go from $1$ to $0$?
+    rows:
+    - with two labels
+    - difference
+    answer:
+    - 3
+    - 1
+    explanation: 'The labels change three times: up, down, up. So the difference is $2 - 1 = 1$. As the ends have the labels
+      $0$ and $1$, it is always $1$.'
+    lean:
+      status: open
+  - id: dev.top.simplicial.brouwer.crumpled-sheet/five-rooms
+    marks: {purpose: count-with-signs, capability: apply, about: [top.simplicial.sperner], needs: [], world: triangle, load: 2}
+    form: numbers
+    question: A triangle with the corners $0, 1, 2$ is cut from the centres, several times. Each corner of the net has the
+      number of a corner of the smallest face that contains it. Exactly $5$ small triangles have all three labels. In how
+      many do $0, 1, 2$ follow each other in the same sense as in the large triangle, and in how many in the other sense?
+    rows:
+    - same sense
+    - other sense
+    answer:
+    - 3
+    - 2
+    explanation: Counted with signs the number is $1$. So $s + t = 5$ and $s - t = 1$.
+    lean:
+      status: open
+  - id: dev.top.simplicial.brouwer.crumpled-sheet/label-on-a-side
+    marks: {purpose: which-labels-are-allowed, capability: recognise, about: [top.simplicial.sperner], needs: [], world: triangle,
+      load: 1}
+    form: choice
+    many: true
+    question: A point of a triangle has the coordinates $x_0, x_1, x_2$, not negative and with the sum $1$. It is given
+      the label of a corner of the smallest face that contains it. Which labels are allowed for a point that lies on the
+      side with $x_1 = 0$ and is not a corner? Mark all.
+    options:
+    - $0$
+    - $1$
+    - $2$
+    answer:
+    - 0
+    - 2
+    explanation: The side with $x_1 = 0$ joins the corners $0$ and $2$. Only these two are corners of this face.
+    lean:
+      status: open
+- name: limit
+  title: What the theorem needs
+  show: 3
+  place: before "Nobody can pull a drum onto its rim"
+  note: '*Compact, convex, continuous.* Try to move every point in each of the spaces. If you find such a map, ask which
+    hypothesis is missing.'
+  items:
+  - id: dev.top.simplicial.brouwer.crumpled-sheet/which-spaces
+    marks: {purpose: when-must-a-point-stay, capability: recognise, about: [top.simplicial.brouwer], needs: [], world: plane,
+      load: 2, belief: A convex set is enough.}
+    form: choice
+    many: true
+    question: In which of these spaces has *every* continuous map from the space to itself a fixed point? Mark all.
+    options:
+    - the disc $\lvert x \rvert \le 1$ in the plane
+    - the disc $\lvert x \rvert < 1$ in the plane
+    - the ring $1 \le \lvert x \rvert \le 2$ in the plane
+    - the line $\mathbb{R}$
+    - the segment $0 \le x \le 1$
+    answer:
+    - 0
+    - 4
+    explanation: The disc with its border and the segment with its ends are non-empty, compact and convex. The ring can
+      be turned, and the line can be shifted. The disc without its border is homeomorphic to the plane, and the plane can
+      be shifted.
+    lean:
+      status: open
+  - id: dev.top.simplicial.brouwer.crumpled-sheet/allowed-labels
+    marks: {purpose: find-a-label, capability: apply, about: [top.simplicial.brouwer], needs: [], world: triangle, load: 1,
+      belief: The coordinate must get smaller.}
+    form: choice
+    many: true
+    question: A point $x$ of a triangle has the coordinates $(\frac 12, \frac 13, \frac 16)$ and is moved to $(\frac 13,
+      \frac 12, \frac 16)$. A label of $x$ is a number $i$ with $x_i > 0$ whose coordinate does not grow. Which labels are
+      possible? Mark all.
+    options:
+    - $0$
+    - $1$
+    - $2$
+    answer:
+    - 0
+    - 2
+    explanation: The coordinate $x_0$ gets smaller, $x_1$ grows, and $x_2$ stays the same. "Does not grow" allows equality.
+    lean:
+      status: open
+  - id: dev.top.simplicial.brouwer.crumpled-sheet/turn-and-wait
+    marks: {purpose: repeating-need-not-help, capability: explain, about: [top.simplicial.brouwer], needs: [], world: disc,
+      load: 1, belief: Repeating a map always leads to a fixed point.}
+    form: choice
+    question: Let $f$ be the turn of the disc $\lvert x \rvert \le 1$ in the plane by a quarter about its centre. Start
+      at a point $x$ other than the centre and form $x, f(x), f(f(x)), \dots$ Which statement is true?
+    options:
+    - $f$ has no fixed point.
+    - The sequence converges to the centre.
+    - $f$ has exactly one fixed point, and the sequence does not converge.
+    - The sequence converges to a fixed point on the border.
+    answer: 2
+    explanation: The centre is the only fixed point. The sequence goes through four points of a circle again and again.
+      The fixed point theorem says that there is a fixed point, and not that repeating leads to it.
+    lean:
+      status: open

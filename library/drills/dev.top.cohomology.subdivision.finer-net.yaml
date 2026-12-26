@@ -1,0 +1,113 @@
+owner: dev.top.cohomology.subdivision.finer-net
+piles:
+- name: cut-push
+  title: Cut and push
+  show: 3
+  place: before "First push, then cut"
+  note: '*Follow the small pieces.* Some are flattened by the push. Look at what is left, with its sign, and compare it
+    with the piece that you began with.'
+  items:
+  - id: dev.top.cohomology.subdivision.finer-net/cut-one-triangle
+    marks: {purpose: count-the-pieces, capability: apply, about: [top.cohomology.subdivision], needs: [], world: finite
+        complex, load: 1}
+    form: numbers
+    question: One triangle, with its sides and corners, is cut into six by its three middle lines. How many corners, edges
+      and triangles has the result?
+    rows:
+    - corners
+    - edges
+    - triangles
+    answer:
+    - 7
+    - 12
+    - 6
+    explanation: The corners are the three old ones, three centres of sides and one centre of the triangle. Each side is
+      halved, which gives $6$ edges, and $6$ more go to the centre.
+    lean:
+      status: open
+  - id: dev.top.cohomology.subdivision.finer-net/push-the-other-way
+    marks: {purpose: push-back-after-cutting, capability: apply, about: [top.cohomology.subdivision], needs: [], world: an
+        edge, load: 1, belief: The result depends on the choice.}
+    form: choice
+    question: The edge $[a, b]$ is cut at its centre $m$ into $[a, m] + [m, b]$. Now $m$ is pushed to $a$, while $a$ and
+      $b$ stay. An edge with two equal ends counts as $0$. What is the result?
+    options:
+    - $[a, b]$
+    - $-[a, b]$
+    - $2 [a, b]$
+    - $0$
+    answer: 0
+    explanation: $[a, m]$ becomes $[a, a] = 0$, and $[m, b]$ becomes $[a, b]$. It does not matter to which end one pushes.
+    lean:
+      status: open
+  - id: dev.top.cohomology.subdivision.finer-net/swap-the-ends
+    marks: {purpose: border-decides, capability: apply, about: [top.cohomology.subdivision], needs: [], world: an edge,
+      load: 1}
+    form: numbers
+    question: A map $f$ on the chains of an edge commutes with $\partial$. It exchanges the corners $a$ and $b$, and $f([a,
+      b]) = k [a, b]$. What is $k$?
+    rows:
+    - $k$
+    answer:
+    - -1
+    explanation: $\partial f([a, b]) = f([b] - [a]) = [a] - [b] = -\partial [a, b]$. So $k = -1$. What happens at the border
+      decides what happens to the edge.
+    lean:
+      status: open
+- name: filling
+  title: What is needed to fill?
+  show: 3
+  place: before "What to take with you"
+  note: '*One step at a time.* In each step there is something closed, and it has to be filled inside a small piece. Ask
+    where the piece is, and why it can be filled there.'
+  items:
+  - id: dev.top.cohomology.subdivision.finer-net/on-a-cycle
+    marks: {purpose: use-the-homotopy, capability: apply, about: [top.cohomology.carriers], needs: [], world: finite complex,
+      load: 1}
+    form: choice
+    question: Let $\varphi$ and $\psi$ be maps of chains that commute with $\partial$, and let $\partial h + h \partial
+      = \varphi - \psi$. For a cycle $z$, which chain has the border $\varphi(z) - \psi(z)$?
+    options:
+    - $h(\partial z)$
+    - $z$
+    - $h(z)$
+    - $\varphi(z) + \psi(z)$
+    answer: 2
+    explanation: As $\partial z = 0$, the second term vanishes, and $\varphi(z) - \psi(z) = \partial h(z)$.
+    lean:
+      status: open
+  - id: dev.top.cohomology.subdivision.finer-net/what-the-piece-needs
+    marks: {purpose: why-it-can-be-filled, capability: explain, about: [top.cohomology.carriers], needs: [], world: finite
+        complex, load: 1, belief: It is enough that one can walk from each corner to each other.}
+    form: choice
+    question: Two maps of chains are compared by filling, one dimension after the other. For a simplex of dimension $n \ge
+      1$ a cycle $c$ of dimension $n$ in a subcomplex $L$ has to be written as a border in $L$. Which property of $L$ is
+      enough, for all cycles and all $n \ge 1$?
+    options:
+    - $L$ is in one piece.
+    - $L$ is finite.
+    - $L$ has as many corners as edges.
+    - $L$ is a cone.
+    answer: 3
+    explanation: In a cone with the apex $p$ each cycle $c$ of dimension at least $1$ is the border of $p \cdot c$. A ring
+      is in one piece, is finite and has as many edges as corners, and its round trip is not a border.
+    lean:
+      status: open
+  - id: dev.top.cohomology.subdivision.finer-net/reflect-a-ring
+    marks: {purpose: why-it-can-be-filled, capability: explain, about: [top.cohomology.carriers], needs: [], world: circle,
+      load: 2}
+    form: choice
+    question: A ring has the corners $a, b, c$ and the edges $ab, bc, ca$. Let $\psi$ exchange $a$ and $b$ and keep $c$.
+      It reverses the round trip, so on $H_1$ it is not the identity. Why does the argument by filling small pieces not
+      show that $\psi$ and the identity agree on $H_1$?
+    options:
+    - $\psi$ does not commute with $\partial$.
+    - For some edge the piece would have to contain the whole ring.
+    - $\psi$ moves two corners.
+    - A ring has no simplices of dimension $2$, and so there are no maps $h$.
+    answer: 1
+    explanation: The piece for the corner $b$ is a cone that contains $a$ and $b$. So it contains the edge $ab$ or the way
+      over $c$. In the first case the piece for the edge $bc$ contains also $bc$ and its image $ac$. In the second case
+      the piece for the edge $ab$ contains also $ab$. In both cases this is the whole ring, and that is not a cone.
+    lean:
+      status: open

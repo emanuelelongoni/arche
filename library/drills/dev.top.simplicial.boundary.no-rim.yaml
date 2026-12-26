@@ -1,0 +1,125 @@
+owner: dev.top.simplicial.boundary.no-rim
+piles:
+- name: signs
+  title: Which sign?
+  show: 3
+  place: before "And the other way round?"
+  note: '*Leave out one corner after the other.* The place of the corner decides the sign, and not its name. Before you
+    trust a sum, look at what happens at each corner.'
+  items:
+  - id: dev.top.simplicial.boundary.no-rim/signs-of-a-tetrahedron
+    marks: {purpose: signs-of-faces, capability: apply, about: [top.simplicial.complex], needs: [], world: finite complex,
+      load: 1}
+    form: numbers
+    question: Write $\partial [a, b, c, d]$ as a sum of triangles. Which coefficient, $1$ or $-1$, has the given triangle?
+    rows:
+    - $[b, c, d]$
+    - $[a, c, d]$
+    - $[a, b, d]$
+    - $[a, b, c]$
+    answer:
+    - 1
+    - -1
+    - 1
+    - -1
+    explanation: Leaving out the corner at the place $i$, counted from $0$, gives the sign $(-1)^i$. The triangle $[b, c,
+      d]$ lacks $a$, at the place $0$, and so on.
+    lean:
+      status: open
+  - id: dev.top.simplicial.boundary.no-rim/closed-sum
+    marks: {purpose: is-it-a-cycle, capability: recognise, about: [top.simplicial.complex], needs: [], world: finite complex,
+      load: 1, belief: 'The sum of the three sides is closed, whatever their directions.'}
+    form: choice
+    question: Here $\partial [x, y] = [y] - [x]$. Which sum of edges has the border $0$?
+    options:
+    - $[a, b] + [b, c] + [a, c]$
+    - $[a, b] - [b, c] + [a, c]$
+    - $[a, b] + [b, c] - [a, c]$
+    - $[a, b] - [b, c] - [a, c]$
+    notes:
+    - Its border is $2 [c] - 2 [a]$.
+    - Its border is $2 [b] - 2 [a]$.
+    - ''
+    - Its border is $2 [b] - 2 [c]$.
+    answer: 2
+    explanation: $\partial ([a, b] + [b, c] - [a, c]) = [b] - [a] + [c] - [b] - [c] + [a] = 0$. It is the walk from $a$
+      to $b$ to $c$, and then the edge $[a, c]$ backwards.
+    lean:
+      status: open
+  - id: dev.top.simplicial.boundary.no-rim/all-plus
+    marks: {purpose: why-signs, capability: explain, about: [top.simplicial.boundary], needs: [], world: finite complex,
+      load: 1, belief: The signs are only a convention.}
+    form: choice
+    question: Somebody defines the border of an edge as the sum of its two ends, and the border of a triangle as the sum
+      of its three sides, all with a plus sign. With which coefficients is the border of the border of a triangle $0$?
+    options:
+    - with whole numbers
+    - with whole numbers modulo $2$
+    - with whole numbers modulo $3$
+    - with rational numbers
+    answer: 1
+    explanation: Each corner is an end of two sides. So the result is $2 [a] + 2 [b] + 2 [c]$. Modulo $2$ this is $0$. With
+      whole or rational numbers, and modulo $3$, it is not.
+    lean:
+      status: open
+- name: holes
+  title: Is something missing?
+  show: 3
+  place: before "What to take with you"
+  note: '*A closed chain is not enough.* Ask what is there to fill it. If you find one corner that is joined to everything,
+    you can stop looking.'
+  items:
+  - id: dev.top.simplicial.boundary.no-rim/rim-of-a-square
+    marks: {purpose: count-holes, capability: apply, about: [mod.sequences.complex], needs: [], world: finite complex, load: 2}
+    form: numbers
+    question: A complex has the corners $1, 2, 3, 4$ and the edges $12$, $23$, $34$, $41$. Its group $H_1$ is isomorphic
+      to $\mathbb{Z}^r$. What is $r$, for this complex and after the given simplices have been added?
+    rows:
+    - nothing added
+    - the edge $13$
+    - the edge $13$ and the triangle $123$
+    - the edge $13$ and the triangles $123$ and $134$
+    answer:
+    - 1
+    - 2
+    - 1
+    - 0
+    explanation: With four edges there is one independent cycle. The diagonal adds a second one. Each of the two triangles
+      makes one cycle a border, and these two borders are independent.
+    lean:
+      status: open
+  - id: dev.top.simplicial.boundary.no-rim/at-most-four-of-six
+    marks: {purpose: where-is-the-hole, capability: apply, about: [top.simplicial.cone], needs: [], world: finite complex,
+      load: 2, belief: The number of the elements is the dimension.}
+    form: numbers
+    question: Let $K$ consist of all non-empty subsets of $\lbrace 1, \dots, 6 \rbrace$ with at most four elements. For
+      exactly one $n \ge 1$ the group $H_n(K)$ is not $0$. Which $n$?
+    rows:
+    - $n$
+    answer:
+    - 3
+    explanation: If all subsets were allowed, one would have a cone. A set of four elements has dimension $3$. So up to
+      dimension $3$ the cycles are those of the cone, and in the dimensions $1$ and $2$ the borders are too. In dimension
+      $3$ there are cycles, such as the border of a simplex with five corners, but nothing of dimension $4$ to fill them.
+    lean:
+      status: open
+  - id: dev.top.simplicial.boundary.no-rim/borders-in-the-shell
+    marks: {purpose: border-or-only-cycle, capability: recognise, about: [top.simplicial.cone], needs: [], world: finite
+        complex, load: 2, belief: Every cycle is a border.}
+    form: choice
+    many: true
+    question: The shell of a tetrahedron with the corners $a, b, c, d$ consists of its corners, edges and four triangles,
+      without the tetrahedron itself. Which chains are borders of chains in the shell? Mark all.
+    options:
+    - $[a, b] + [b, c] + [c, a]$
+    - $[b, c, d] - [a, c, d] + [a, b, d] - [a, b, c]$
+    - $[a] - [b]$
+    - $[a] + [b]$
+    answer:
+    - 0
+    - 2
+    explanation: The walk around $abc$ is the border of a triangle that is there. $[a] - [b]$ is the border of the edge
+      $[b, a]$. The sum of the four triangles is a cycle, but there is nothing of dimension $3$ in the shell. For $[a] +
+      [b]$ the sum of the coefficients is $2$, and for a border it is always $0$.
+    lean:
+      status: open

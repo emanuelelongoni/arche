@@ -1,0 +1,115 @@
+owner: dev.top.singular.simplicial.no-corners
+piles:
+- name: prism
+  title: Top minus bottom
+  show: 3
+  place: before "Back to the triangles"
+  note: '*Count the pieces of the prism.* Each piece is given by the corner at which one climbs. Then remember what a cycle
+    does to the walls.'
+  items:
+  - id: dev.top.singular.simplicial.no-corners/pieces-of-a-prism
+    marks: {purpose: cut-the-prism, capability: apply, about: [top.singular.homotopy], needs: [], world: prism, load: 1}
+    form: numbers
+    question: The prism over a simplex with the corners $v_0, \dots, v_n$, and the same corners $w_0, \dots, w_n$ above,
+      is cut into the simplices $[v_0, \dots, v_i, w_i, \dots, w_n]$. How many are there?
+    rows:
+    - over an edge
+    - over a triangle
+    - over a simplex of dimension $4$
+    answer:
+    - 2
+    - 3
+    - 5
+    explanation: There is one for each $i$ from $0$ to $n$, so $n + 1$.
+    lean:
+      status: open
+  - id: dev.top.singular.simplicial.no-corners/simplices-in-a-point
+    marks: {purpose: border-in-a-point, capability: apply, about: [top.singular.homology], needs: [], world: one point,
+      load: 1}
+    form: numbers
+    question: In a space with one point there is one singular simplex $c_n$ in each dimension, and all its faces are $c_{n-1}$.
+      So $\partial c_n = k \, c_{n-1}$. What is $k$?
+    rows:
+    - $n = 2$
+    - $n = 3$
+    - $n = 4$
+    answer:
+    - 1
+    - 0
+    - 1
+    explanation: $\partial c_n$ is the sum of $n + 1$ terms with alternating signs, beginning with a plus. So $k = 1$ for
+      even $n$ and $k = 0$ for odd $n$.
+    lean:
+      status: open
+  - id: dev.top.singular.simplicial.no-corners/what-a-film-says
+    marks: {purpose: what-a-deformation-keeps, capability: explain, about: [top.singular.homotopy], needs: [], world: any
+        space, load: 1, belief: Homotopic maps agree on cycles.}
+    form: choice
+    question: There is a homotopy from $f$ to $g$, both continuous maps from $X$ to $Y$. Let $z$ be a singular cycle in
+      $X$. What follows for the images $f_\# z$ and $g_\# z$, in general?
+    options:
+    - They are equal.
+    - Their difference is a border.
+    - Both are borders.
+    - Their sum is a border.
+    answer: 1
+    explanation: The chain that $z$ sweeps over during the homotopy has the border $g_\# z - f_\# z$, since the walls cancel
+      for a cycle. The images themselves may be different chains, and they need not be borders.
+    lean:
+      status: open
+- name: harvest
+  title: Deform and count
+  show: 3
+  place: before "What it does not see"
+  note: '*Make the space small.* Move all points along straight lines until a circle, a sphere or a few circles are left.
+    The dimension of the hole need not be the dimension of the space.'
+  items:
+  - id: dev.top.singular.simplicial.no-corners/take-something-out
+    marks: {purpose: deform-and-count, capability: apply, about: [top.singular.simplicial], needs: [], world: Euclidean
+        space, load: 2, belief: Taking out a point always gives a round trip that does not bound.}
+    form: numbers
+    question: For the given space $H_1 \cong \mathbb{Z}^r$. What is $r$?
+    rows:
+    - $\mathbb{R}^2$ without one point
+    - $\mathbb{R}^2$ without three points
+    - $\mathbb{R}^3$ without a line
+    - $\mathbb{R}^3$ without one point
+    answer:
+    - 1
+    - 3
+    - 1
+    - 0
+    explanation: The plane without a point can be deformed to a circle, and the plane without three points to three circles
+      joined at a point. $\mathbb{R}^3$ without a line can be moved along the line and away from it to a circle around the
+      line. $\mathbb{R}^3$ without a point can be deformed to a sphere, and there $H_1 = 0$.
+    lean:
+      status: open
+  - id: dev.top.singular.simplicial.no-corners/which-dimension
+    marks: {purpose: hole-and-dimension, capability: apply, about: [top.singular.simplicial], needs: [], world: Euclidean
+        space, load: 1, belief: The hole has the dimension of the space.}
+    form: numbers
+    question: For which $n$ is $H_4(\mathbb{R}^n \setminus \lbrace 0 \rbrace)$ isomorphic to $\mathbb{Z}$?
+    rows:
+    - $n$
+    answer:
+    - 5
+    explanation: $\mathbb{R}^n$ without the origin can be deformed to the sphere $S^{n-1}$, whose only group $\mathbb{Z}$
+      in a dimension above $0$ is $H_{n-1}$, for $n \ge 2$. So $n - 1 = 4$. For $n \le 1$ the space is empty or can be deformed
+      to two points, and $H_4 = 0$.
+    lean:
+      status: open
+  - id: dev.top.singular.simplicial.no-corners/band-and-ring
+    marks: {purpose: what-a-deformation-keeps, capability: explain, about: [top.singular.simplicial], needs: [], world: surfaces,
+      load: 1, belief: Homotopy equivalent spaces are homeomorphic.}
+    form: choice
+    question: A flat ring and a Möbius band can both be deformed to the circle in their middle. What follows from this alone?
+    options:
+    - They have isomorphic homology groups.
+    - They are homeomorphic.
+    - They have borders with the same number of pieces.
+    - In both every round trip is a border.
+    answer: 0
+    explanation: 'Both are homotopy equivalent to a circle, so they have the homology of a circle. This does not make them
+      homeomorphic. (In fact they are not: the border of the ring has two pieces, and the border of the band has one.)'
+    lean:
+      status: open

@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# Without certificate so far: the inequality and the numbers 4, 6, 7 in the note of `fewest`, and the square in the note of `cloud`.
+# Quoted and not proved: six colours are enough on a Klein bottle (P. Franklin, A six color problem, J. Math. Phys. 13, 1934).
+- id: cloud
+  title: Which holes in a cloud of points are real?
+  question: |-
+    Somebody gives you a list of points in the plane, for example the places of the trees in a park, or two quantities that were measured many times. Points alone have no holes. But seen from a distance the cloud may look like a ring.
+
+    1. Choose a number $d$. Join two points by an edge if their distance is at most $d$, and take a triangle if all three edges are there. Do this by hand for the four corners of a square with side $1$, and for six points spaced evenly on a circle of radius $1$. How do $H_0$ and $H_1$ change as $d$ grows from $0$?
+    2. Write a program that takes a list of points and a number $d$ and computes the ranks of $H_0$ and $H_1$ of this complex. Test it on the examples of the first part.
+    3. Make a cloud of about fifty points near a circle, with some random errors, and another one spread at random over a disc. For how long, as $d$ grows, does each round trip that is not a border live? How would you tell a hole that means something from one that is an accident?
+    4. Now take data that you care about. Which question about the data does a hole answer? Which one does it not answer? What would convince you that you have fooled yourself?
+  good:
+    - "The program is tested on cases whose answer is known by hand."
+    - "It is said what changes if another unit of length is chosen for one of the two quantities."
+    - "The rule that separates a hole from an accident was fixed before the data were looked at, or it is said that it was not."
+    - "A cloud without a hole was tried too, and the reader is told how often the rule was wrong there."
+  note: |-
+    For the square with side $1$ nothing is joined for $d < 1$. For $1 \le d < \sqrt 2$ there are four edges and no triangle, so there is one hole. From $d = \sqrt 2$ on all triangles are there, and $H_1 = 0$. At this moment the four triangles form a shell, if one does not add the tetrahedron.
+  why: |-
+    *Shape as a statistic.* An average needs a sum, and a hole needs only distances. But a computer finds holes in every cloud. Whether one of them means something is a question of probability, and of honesty.
+- id: fewest
+  title: The smallest nets
+  question: |-
+    The tyre has a net with $7$ corners, the shell of a tetrahedron is a sphere with $4$, and the projective plane has a net with $6$. Can one do with fewer? In all nets here two triangles meet at each edge.
+
+    1. Let a net on a surface have $v$ corners, $e$ edges and $f$ triangles. Find an equation between $e$ and $f$, and an upper bound for $e$ in terms of $v$. The number $\chi = v - e + f$ can be computed from the homology. Explain how.
+    2. Deduce a lower bound for $v$ from $\chi$. Is it reached by the sphere, by the projective plane and by the tyre?
+    3. A Klein bottle has $\chi = 0$, like the tyre. Try to find a net with seven corners. Then try eight. Look for a systematic way to search, by hand or with a program, and say what your search proves and what it does not.
+    4. Ask the same for a tyre with two holes, or for a solid figure of your choice, or change what "small" means. Which of your questions seem hard, and why?
+  good:
+    - "It is shown that the triangles really form the surface: around each corner they close up to one ring."
+    - "It is said which of the nets are the same up to a new numbering of the corners."
+    - "A search that found nothing is described so that somebody else can repeat it."
+  note: |-
+    Count the pairs of a triangle and one of its edges in two ways. Together with $e \le \frac 12 v (v - 1)$ one gets $v (v - 1) \ge 6 (v - \chi)$. For $\chi = 2, 1, 0$, and with at least four corners, this gives $v \ge 4$, $v \ge 6$ and $v \ge 7$. In 1934 Philip Franklin showed that six colours are enough to colour the corners of any net on a Klein bottle so that joined corners differ. This is quoted here and not proved. What does it say about a net with seven corners?
+  why: |-
+    *A bound from a number that does not see the net.* The homology belongs to the surface. So it can forbid nets that nobody has drawn yet.
+- id: prices
+  title: A point where nobody wants to move
+  question: |-
+    Three goods are exchanged on a market, for example bread, wine and wood. Only the proportions of the prices matter, so let the prices $p = (p_0, p_1, p_2)$ be non-negative with the sum $1$. They are a point of a triangle. At the prices $p$ people want to buy more of some goods than there is, and less of others. Let $z_i(p)$ be the wish for the good $i$ minus what there is. Suppose that $z$ is continuous, and that $p_0 z_0 + p_1 z_1 + p_2 z_2 = 0$ always holds, because nobody can spend more than they earn, and nobody spends less.
+
+    1. Raise the price of each good that is wanted too much, and divide by the sum: this is a map of the triangle to itself. Write it down. Show that at a fixed point no good is wanted more than there is.
+    2. Invent people with simple wishes and compute $z$. Find the prices by repeating the map, starting at several points. Does it come to rest?
+    3. Now find them in another way. Cut the triangle finely, label the corners, and look for a small triangle with all three labels. Do this by walking from room to room through doors, and not by looking at every room. Compare the two ways.
+    4. The proof says that such prices exist. Does it say that a real market finds them? Does it say that they are fair? Write a page for somebody who claims one of the two because of the theorem.
+  good:
+    - "It is said where the equation for the sum is used, and what goes wrong without it."
+    - "At least one example is given in which repeating the map does not come to rest, or it is said how such an example was looked for."
+    - "In the last part each assumption of the theorem is held against the world."
+  note: |-
+    For the first part one may take $p_i + \max(0, z_i(p))$ and divide by the sum of these three numbers. At a fixed point there is a $c \ge 0$ with $\max(0, z_i(p)) = c \, p_i$ for each $i$. Multiply by $z_i(p)$ and add.
+  why: |-
+    *Existence is not a road.* In economics this theorem carries much weight. A mathematician can say exactly how much it carries.

@@ -61,7 +61,7 @@ $$\partial (p \cdot c) = c - p \cdot \partial c.$$
 The signs are not an invention. *The law itself chooses them.* Start with the edge, $\partial [a, b] = [b] - [a]$, and put a point $p$ in front:
 $$\partial [p, a, b] = [a, b] - [p, b] + [p, a].$$
 Once more, with a point $q$ in front:
-$$\partial [q, p, a, b] = [p, a, b] - [q, a, b] + [q, p, b] - [q, p, a].$$
+$$\begin{aligned} \partial [q, p, a, b] = {} & [p, a, b] - [q, a, b] \\ & + [q, p, b] - [q, p, a]. \end{aligned}$$
 One sees the pattern. Leave out one corner after the other, and let the signs alternate.
 
 ## Corners are enough
@@ -74,7 +74,7 @@ A *simplex* of dimension $n$ is a set of $n + 1$ corners: a corner, an edge, a t
 Write $[v_0, \dots, v_n]$ for a simplex with an order of its corners. If one exchanges two corners, the symbol changes its sign. The sums of such symbols with whole numbers in front, for all simplices of $K$ of dimension $n$, are the *$n$-chains* of $K$. They form an abelian group $C_n(K)$.
 
 The *border* of a simplex is
-$$\partial [v_0, \dots, v_n] = \sum_{i = 0}^{n} (-1)^i \, [v_0, \dots, \widehat{v_i}, \dots, v_n],$$
+$$\begin{aligned} & \partial [v_0, \dots, v_n] \\ & \quad = \sum_{i = 0}^{n} (-1)^i \, [v_0, \dots, \widehat{v_i}, \dots, v_n], \end{aligned}$$
 where the hat says that $v_i$ is left out. The border of a corner is $0$.
 :::
 
@@ -195,6 +195,10 @@ For the second part add the tetrahedra to $K$. What do you get if you use one co
 1. They are not independent. Let $s = [0, 1, 2, 3, 4]$. Then $\partial s$ is a sum of the five tetrahedra with signs, and $\partial \partial s = 0$ says that the five shells, with these signs, have the sum $0$. (The simplices $s$ and the tetrahedra do not belong to $K$, but their borders of dimension $2$ do.)
 2. Let $z$ be a cycle of dimension $2$ in $K$. Let $\Delta$ be the complex of all non-empty subsets of the five corners. It is a cone with the apex $0$. So $z = \partial (0 \cdot z)$, and $0 \cdot z$ is a combination of the four tetrahedra that contain $0$. Hence $z$ is a combination of the four shells of these tetrahedra. These four are independent: the triangle that is left if one takes $0$ out of a tetrahedron belongs to no other of the four.
 3. $H_2(K) \cong \mathbb{Z}^4$, since $K$ has no simplices of dimension $3$. And $H_0(K) \cong \mathbb{Z}$. For $H_1$ the cycles and the borders are the same as in $\Delta$, so $H_1(K) = 0$.
+:::
+
+:::note
+*A small change in dimension zero.* The next problem speaks of *reduced* homology. It is the same as homology, but in dimension $0$ one takes only the combinations of corners whose coefficients have the sum $0$, modulo the borders. So a complex in one piece has the reduced group $0$ there.
 :::
 
 ::problem x.top.simplicial.skeleton

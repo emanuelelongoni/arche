@@ -117,7 +117,7 @@ $$\lbrace c, i, i + 1 \rbrace \quad \text{and} \quad \lbrace i, i + 1, i + 3 \rb
 That makes ten triangles, and each edge lies in two of them.
 
 [^six]: ![six]
-  A disc of five triangles around $c$, and a band of five triangles. The left and the right side of the band are the same edge, from $1$ to $4$, but one of them is turned over.
+  A disc of five triangles around $c$, and a band of five triangles. The left and the right side of the band are the same edge, between $1$ and $3$, but one of them is turned over.
 
 The five triangles at $c$ are a disc $D$, a cone, and [a cone has no holes][^noholes]. The other five form a band $M$. It closes up after a half turn, so it is a Möbius band. Both meet in the ring $p$ with the corners $0, 1, 2, 3, 4$.
 

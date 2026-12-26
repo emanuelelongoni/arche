@@ -66,15 +66,9 @@ lemma ends {V P R : Mat} (hv : V = 1 ∨ V = U ∨ V = U^2) (t : Tail P R)
     (h : bar V * (bar P * bar R) = 1) : V = 1 ∧ P = 1 ∧ R = 1 := by
   have e : bar P = bar (V⁻¹ * R⁻¹) := by
     rw [map_mul,map_inv,map_inv]
-    rw [← mul_inv_eq_one] at h
-    group at h
-    exact mul_right_cancel (b := bar R) (by rw [mul_assoc,inv_mul_cancel,mul_one,
-      ← eq_inv_iff_mul_eq_one_left.mpr h])
-  have k : bar (P / (V⁻¹ * R⁻¹)) = 1 := by rw [map_div,e,div_self]
-  have alt : P = V⁻¹ * R⁻¹ ∨ P = -(V⁻¹ * R⁻¹) := by
-    rcases (ker _).mp k with a|a
-    · exact .inl (div_eq_one.mp a)
-    · exact .inr (by simpa using (div_eq_iff_eq_mul.mp a))
+    have e1 : bar P * bar R = (bar V)⁻¹ := eq_inv_of_mul_eq_one_right h
+    exact eq_mul_inv_of_mul_eq e1
+  have alt := (bar_eq _ _).mp e.symm
   obtain ⟨hp,hr⟩ := t
   rcases alt with rfl|rfl <;> rcases hv with rfl|rfl|rfl <;> rcases hr with rfl|rfl <;>
     revert hp <;> decide +kernel

@@ -66,17 +66,17 @@ lemma image (i : Bool) : f (of (unitGen i)) = gen i := by
   rw [lift_of]
   cases i <;> exact pow_one _
 
-lemma generated : closure ({S,U} : Set Mat) = ⊤ := by
-  rw [← top_le_iff,← Matrix.SpecialLinearGroup.SL2Z_generators,closure_le]
+lemma generated : Subgroup.closure ({S,U} : Set Mat) = ⊤ := by
+  rw [← top_le_iff,← SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
   rintro _ (rfl|rfl)
   · exact subset_closure (by simp)
   · rw [← eqT]
     exact mul_mem (inv_mem (subset_closure (by simp))) (subset_closure (by simp))
 
-lemma projGen : closure ({bar S,bar U} : Set Proj) = ⊤ := by
-  let K := closure ({bar S,bar U} : Set Proj)
+lemma projGen : Subgroup.closure ({bar S,bar U} : Set Proj) = ⊤ := by
+  let K := Subgroup.closure ({bar S,bar U} : Set Proj)
   have incl : ⊤ ≤ K.comap bar := by
-    rw [← generated,closure_le]
+    rw [← generated,Subgroup.closure_le]
     rintro _ (rfl|rfl) <;> exact subset_closure (by simp)
   apply top_unique
   intro x _
@@ -84,7 +84,7 @@ lemma projGen : closure ({bar S,bar U} : Set Proj) = ⊤ := by
   exact incl (mem_top M)
 
 lemma onto : Function.Surjective f := by
-  rw [← MonoidHom.range_eq_top,← top_le_iff,← projGen,closure_le]
+  rw [← MonoidHom.range_eq_top,← top_le_iff,← projGen,Subgroup.closure_le]
   rintro _ (rfl|rfl)
   · exact ⟨_,image false⟩
   · exact ⟨_,image true⟩
@@ -92,15 +92,15 @@ lemma onto : Function.Surjective f := by
 def Claim : Prop :=
   (S^2 = (-1 : Mat) ∧ U^3 = -1 ∧ orderOf S = 4 ∧ orderOf U = 6 ∧
     orderOf (bar S) = 2 ∧ orderOf (bar U) = 3) ∧
-  (closure ({S,T} : Set Mat) = ⊤ ∧ closure ({S,U} : Set Mat) = ⊤ ∧
-    S⁻¹ * U = T ∧ S⁻¹ * U^2 = L ∧ closure ({bar S,bar U} : Set Proj) = ⊤) ∧
+  (Subgroup.closure ({S,T} : Set Mat) = ⊤ ∧ Subgroup.closure ({S,U} : Set Mat) = ⊤ ∧
+    S⁻¹ * U = T ∧ S⁻¹ * U^2 = L ∧ Subgroup.closure ({bar S,bar U} : Set Proj) = ⊤) ∧
   (Function.Bijective f ∧ (∀ i, f (of (unitGen i)) = gen i) ∧
     ∀ x : Proj, ∃! w : Word Cy, f w.prod = x) ∧
   (S^2 = U^3 ∧ S^2 ≠ (1 : Mat) ∧ S^2 ∈ zpowers S ⊓ zpowers U)
 
 theorem conclude (inj : Function.Injective f) : Claim := by
   refine ⟨⟨sqS,cubeU,fourth,sixth,ordS,ordU⟩,
-    ⟨Matrix.SpecialLinearGroup.SL2Z_generators,generated,eqT,eqL,projGen⟩,
+    ⟨SpecialLinearGroup.SL2Z_generators,generated,eqT,eqL,projGen⟩,
     ⟨⟨inj,onto⟩,image,?_⟩,sqS.trans cubeU.symm,by decide,
     pow_mem (mem_zpowers _) _,by rw [sqS,← cubeU]; exact pow_mem (mem_zpowers _) _⟩
   intro x

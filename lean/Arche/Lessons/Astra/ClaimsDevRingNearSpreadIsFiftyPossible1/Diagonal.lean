@@ -10,29 +10,35 @@ def entries (i : Fin 100) : ℤ :=
 
 def A : Matrix (Fin 100) (Fin 100) ℤ := diagonal entries
 
-private theorem count (K : Type) [Field K] (k : Fin 100)
-    (h : ∀ i, (entries i : K) ≠ 0 ↔ i < k) :
-    (A.map (Int.castRingHom K)).rank = k.val := by
+noncomputable def rankOver (K : Type) [Field K] := (A.map (Int.castRingHom K)).rank
+
+private theorem count (K : Type) [Field K] (k : ℕ) (hk : k < 100)
+    (h : ∀ i, (entries i : K) ≠ 0 ↔ i.val < k) :
+    rankOver K = k := by
   classical
+  unfold rankOver
   have eq : A.map (Int.castRingHom K) = diagonal (fun i => (entries i : K)) := by
     ext i j
     by_cases he : i = j <;> simp [A, he]
   rw [eq, rank_diagonal, Fintype.card_subtype]
-  have hs : Finset.univ.filter (fun i => (entries i : K) ≠ 0) = Finset.Iio k := by
+  have hs : Finset.univ.filter (fun i => (entries i : K) ≠ 0) = Finset.Iio (⟨k, hk⟩ : Fin 100) := by
     ext i
-    simp [h]
+    simp [h, Fin.lt_def]
   rw [hs, Fin.card_Iio]
 
-set_option maxHeartbeats 800000 in
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
+set_option maxHeartbeats 350000 in
 theorem certificate :
-    (A.map (Int.castRingHom (ZMod 2))).rank = 40 ∧
-    (A.map (Int.castRingHom (ZMod 3))).rank = 42 ∧
-    (A.map (Int.castRingHom (ZMod 5))).rank = 39 ∧
-    (A.map (Int.castRingHom ℝ)).rank = 50 := by
-  refine ⟨count (ZMod 2) 40 ?_, count (ZMod 3) 42 ?_, count (ZMod 5) 39 ?_, count ℝ 50 ?_⟩
+    rankOver (ZMod 2) = 40 ∧
+    rankOver (ZMod 3) = 42 ∧
+    rankOver (ZMod 5) = 39 ∧
+    rankOver ℝ = 50 := by
+  refine ⟨count (ZMod 2) 40 (by decide) ?_, count (ZMod 3) 42 (by decide) ?_,
+    count (ZMod 5) 39 (by decide) ?_, count ℝ 50 (by decide) ?_⟩
   all_goals
     intro i
     unfold entries
-    split_ifs <;> norm_num [Fin.lt_def] <;> try omega
+    split_ifs <;> norm_num <;> first | omega | (apply iff_of_true <;> first | decide | omega) | (apply iff_of_false <;> first | decide | omega)
 
 end Arche.Lessons.Astra.ClaimsDevRingNearSpreadIsFiftyPossible1.Diagonal

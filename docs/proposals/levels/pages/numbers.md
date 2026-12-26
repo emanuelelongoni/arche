@@ -455,7 +455,7 @@ Whether a positive integer $a$ is a square modulo an odd prime $p$ that does not
 ### What do sums of roots of unity count?
 
 1. **What are Gauss and Jacobi sums?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which contains which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which finite field lies in which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 2. **How many points has a curve modulo $p$?** 5 atoms.
    - *Needs, traced:* [What are Gauss and Jacobi sums?](#gauss-sums)
 
@@ -885,7 +885,7 @@ Cubic curves and functions with many symmetries.
 3. **Why do finitely many points generate all?** 5 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [How does a matrix describe an abelian group?](groups.md#fg-abelian)
 4. **How many points are there modulo a prime?** 2 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Is there a field with $8$ elements, and is there only one?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
 
 <a id="modular-forms"></a>
 

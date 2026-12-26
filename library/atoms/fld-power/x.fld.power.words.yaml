@@ -1,0 +1,32 @@
+id: x.fld.power.words
+kind: problem
+cluster: fld-power
+status: draft
+title: Reading a field with 64 elements from its words
+gist: The words of the exponents tell which elements lie in smaller fields and which degree a minimal polynomial
+  has.
+body: |-
+  Let $K$ be a field with $64$ elements, and let $a$ be a generator of $K^\times$. Write the exponents with six binary digits, as in [[fld.power.digits]].
+
+  (a) Which words belong to the elements of the subfield with $4$ elements, and which to those of the subfield with $8$ elements?
+
+  (b) Find the degrees of the minimal polynomials of $a^9$, $a^{11}$, $a^{21}$ and $a^{27}$ over the field with $2$ elements.
+
+  (c) Which powers of $a$ have the same minimal polynomial as $a^{11}$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.digits
+  capability: apply
+  reason: The words of the elements.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: The degree of the minimal polynomial is the size of the orbit.
+exercises:
+- atom: fld.power.digits
+  capability: apply
+cue: named
+difficulty:
+- notation

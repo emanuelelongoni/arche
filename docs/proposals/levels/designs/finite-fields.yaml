@@ -1,0 +1,207 @@
+title: Finite fields
+question: Which finite fields are there, and how do they sit inside one another?
+answer: >-
+  For every power $q=p^n$ of a prime with $n\ge1$ there is a field with $q$ elements, and up to isomorphism only one. All its elements satisfy the single equation $x^q=x$, and this equation makes the field. Inside a field with $q^n$ elements the map $x\mapsto x^q$ is a symmetry that returns after $n$ steps, and much is read off its orbits: the fields between the one with $q$ elements and the whole one, the irreducible polynomials, and a likeness with necklaces that is no accident. If one gives up $ab=ba$, no new finite system in which one can divide appears.
+belongs: >-
+  A reading belongs if it asks what finite fields there are, what lies in them, or what counting alone decides about them. Unions of infinitely many of them, extensions made with one radical, numbers of points on curves, and fast ways to factor polynomials are inquiries of their own.
+readings:
+  - id: why-there-one-field-for
+    question: Is there a field with $8$ elements, and is there only one?
+    role: spine
+    answer: >-
+      There is one for each power $q=p^n$ of a prime with $n\ge1$, and any two with the same number of elements are isomorphic. The elements of a field with $q$ elements are exactly the roots of $X^q-X$. In characteristic $p$ and for $q=p^n$ these roots form a field by themselves.
+    opening: >-
+      Over the rational numbers $a+b\sqrt2$ and $a+b\sqrt3$ give two different fields. Now calculate modulo $5$. The squares are $0,1,4$, so neither $2$ nor $3$ has a square root. Adjoin a square root of $2$, and in a second attempt one of $3$. Each time one gets $25$ elements. But $(2\sqrt2)^2=8=3$. The square root of $3$ was there already, and the two fields are one. With squares one can still see why. Now take $8$ elements. Modulo $2$ neither $X^3+X+1$ nor $X^3+X^2+1$ has a root. If one adjoins a root of the first, does the second one get a root too? And which polynomial does one take for $2^{100}$ elements?
+    able:
+      - say for which whole numbers $m$ there is a field with $m$ elements
+      - calculate in fields with $8$, $9$ and $25$ elements
+      - find all isomorphisms between two descriptions of a finite field
+    needs:
+      seen-from-below/a-space-with-a-product: A field is a vector space over each smaller field. So a finite field has $p^n$ elements.
+      first-rings/wrong-formula: In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+      places-for-a-field/what-do-we-choose: Two splitting fields of the same polynomial are isomorphic.
+      kill/adjoin-root: The remainders modulo an irreducible polynomial form a field.
+    helps:
+      polynomials/how-repeated-factors-removed: The derivative shows whether a root is repeated.
+    atoms: [ring.multiple.field-size, fld.finite.quoted-power-identity, fld.power.one-field]
+    shows:
+      proofs: [fld.finite.quoted-power-identity.proof, fld.power.one-field.proof]
+      examples: [fld.power.eg-twenty-five]
+      refutes: [fld.power.false-products-enough]
+    leaves:
+      fld.finite.quoted-cardinality: The number of elements of an extension. Counted by coordinates in a line.
+      fld.finite.quoted-characteristic: The multiples of $1$ form the smallest subfield.
+      fld.finite.quoted-root-count: As many different roots as the degree, if none is repeated.
+      lin.swap.basis: The field with $4$ elements, as a space over its smallest subfield.
+    leads:
+      finite-fields/which-contains-which: There is one field with $4$ elements and one with $8$. Does the first one lie in the second?
+      finite-fields/what-orbits-frobenius-count: The field with $2^{100}$ elements exists. So there must be an irreducible polynomial of degree $100$ modulo $2$. How many are there?
+      designs/when-may-design-exist: For each power $q$ of a prime the coordinates from the field with $q$ elements give a projective plane with $q^2+q+1$ points.
+    note: >-
+      The wrong turn is to take an irreducible polynomial of degree $n$ and adjoin a root. This works if there is one. For $n=2$ and odd $p$ one takes a number that is no square. For $p=2$ and $n=100$ the reader has none. And it leaves open whether two polynomials give the same field. So do not ask for an equation of one generator. Ask which equation all elements satisfy. Let the reader find it for $5$ elements by a table first. A smaller wrong turn is that $\mathbb Z/8$ is a field with $8$ elements, where $2\cdot4=0$.
+      The proof that teaches most is that the roots of $X^{p^n}-X$ form a field. A set of roots is almost never closed under addition. Test $x^3=x$ modulo $5$, where $1+1$ is missing. The picture is the $25$ points $a+b\sqrt2$ with the five residues on one axis and the two roots of $3$ marked. Close with x.fld.power.nine.
+
+  - id: which-contains-which
+    question: Which finite field lies in which?
+    role: spine
+    answer: >-
+      A field with $q^d$ elements lies in one with $q^n$ elements exactly if $d$ divides $n$, and then it does so in only one place. It consists of the elements that return after $d$ steps of the map $x\mapsto x^q$. The powers of this map are all the symmetries over the field with $q$ elements, and there are $n$ of them.
+    opening: >-
+      Take a field with $64$ elements. How many of them satisfy $x^{16}=x$? The degree would allow $16$. There are $4$. How many satisfy $x^{32}=x$? Only $0$ and $1$. But $x^8=x$ has all $8$ solutions that its degree allows. The $4$ solutions are closed under sums and products, and so are the $8$. So they are fields. What do $16$ and $64$ have to do with $4$?
+    able:
+      - draw all subfields of a finite field
+      - count the solutions of $x^{q^m}=x$ in a field with $q^n$ elements
+      - find the smallest subfield that contains two given ones
+    needs:
+      finite-fields/why-there-one-field-for: The elements of a field with $q$ elements are the roots of $X^q-X$.
+      cyclic/every-divisor: A cyclic group with $n$ elements has one subgroup for each divisor of $n$. The powers of the map $x\mapsto x^q$ form such a group.
+    helps:
+      galois/why-nothing-lost-either-direction: Subgroups and fields in between correspond. Here the group of the symmetries is cyclic, and one sees the correspondence on the elements.
+    atoms: [fld.frobenius.finite, fld.power.returning, fld.finite.divisors]
+    shows:
+      proofs: [fld.frobenius.finite.proof, fld.power.returning.proof, fld.finite.divisors.proof-without-closure]
+      refutes: [fld.power.false-four-in-eight]
+    leaves:
+      fld.finite.prime-base: The number of elements of a subfield. Known from the page before.
+      fld.finite.fixed-field: The same fields inside an algebraic closure.
+      fld.finite.inclusion: The same divisibility inside an algebraic closure.
+      fld.finite.lists: The subfields of the fields with $1024$ and with $729$ elements. A drill.
+      fld.finite.relative: The subfields of a field with $4096$ elements. A drill.
+      fld.finite.quoted-embedding: A finite field embeds in a chosen algebraic closure of its smallest subfield.
+      fld.finite.quoted-tower: The degree of a field in between divides the whole degree.
+      fld.frobenius.fixed: What all powers of the map fix together.
+    leads:
+      finite-fields/what-orbits-frobenius-count: Elements in no smaller field return only after $n$ steps. What do the orbits of the others look like?
+      infinite-galois/why-topology-needed: Put larger and larger finite fields into one another without end. Which symmetries has the union?
+    note: >-
+      The wrong turn is "$4<8$, and both are powers of $2$, so the small field lies in the large one". The addition does not object, since there are subgroups with $4$ elements. The multiplication does, since $3$ does not divide $7$. Let the reader first believe it and then count. Introduce the map $x\mapsto x^q$ as a movement whose steps one can count, since the next pages live on it. The small field has one place in the large one, but there are several ways to put it there. The reader can answer the opening with the orders of nonzero elements, since $\gcd(15,63)=3$. Let this stand, and ask why $\gcd(2^a-1,2^b-1)$ always has the same form.
+      The proof that teaches most is that of fld.power.returning. A question about roots becomes one about the powers of a permutation, and there the greatest common divisor is at home. Say afterwards that this is the Galois correspondence for a cyclic group, and that it reverses the order: many steps, small group, large field. The picture shows the divisors of $12$ and beside them the subfields of the field with $4096$ elements. A second picture shows $64$ points with the regions of $2$, $4$ and $8$ elements. Those of $4$ and $8$ overlap in $2$, and $54$ points lie outside both. Close with x.fld.power.which-return.
+
+  - id: what-orbits-frobenius-count
+    question: How many polynomials do not factor?
+    role: spine
+    answer: >-
+      Over a field with $q$ elements about one in $n$ of the monic polynomials of degree $n$ is irreducible if $q^n$ is large, and there is an exact formula. For the monic irreducible polynomials whose degree divides $n$ correspond to the orbits of $x\mapsto x^q$ on the field with $q^n$ elements. Count the elements by orbits, and the polynomials are counted.
+    opening: >-
+      Modulo $2$ one has $X^8-X=X(X+1)(X^3+X+1)(X^3+X^2+1)$. These are all the irreducible polynomials of degree $1$ and $3$, each once. In the same way $X^{64}-X$ is the product of all irreducible polynomials of degree $1$, $2$, $3$ and $6$. Those of degree at most $3$ use up $2+2+6=10$ of the $64$. So there are $54/6=9$ of degree $6$, and we have not written down one of them. Why does every irreducible polynomial of these degrees occur, and none of them twice?
+    able:
+      - find the minimal polynomial of an element by multiplying over its orbit
+      - count irreducible polynomials of a given degree
+      - say into which factors an irreducible polynomial falls over a larger finite field
+    needs:
+      finite-fields/which-contains-which: How many elements return after $m$ steps of the map $x\mapsto x^q$.
+    helps:
+      polynomials/count-without-finding: The irreducible factors of $X^n-1$ were counted there by the orbits of multiplication by $p$.
+      arithmetic-functions/what-mobius-undo: How the numbers for all divisors of $n$ give the one for $n$.
+    atoms: [fld.power.orbit-polynomial, nt.functions.irreducible-count, fld.power.larger-base]
+    shows:
+      proofs: [fld.power.orbit-polynomial.proof, nt.functions.irreducible-count.proof-orbits-of-roots, fld.power.larger-base.proof]
+    leaves:
+      fld.frobenius.algebraic: The $q$th power on an algebraic extension that need not be finite.
+      fld.finite.splits-in-multiple: The field in which an irreducible polynomial splits. A special case of the last statement here.
+    leads:
+      finite-fields/why-as-many-as-necklaces: Modulo $2$ there are $14$ irreducible polynomials of degree $1$, $2$, $3$ or $6$. There are also $14$ necklaces with six black or white beads.
+      symmetric-extension/seen-from-itself: What does a finite field look like if one extends its scalars by another one?
+      frobenius/what-galois-group-know-modulo-p: The factors of an integer polynomial modulo a prime, and the group of the equation.
+    note: >-
+      The wrong turn is that each element of a field with $q^n$ elements has $n$ conjugates, so there are $q^n/n$ polynomials. But $64/6$ is not a whole number. The elements of smaller fields that contain the field with $q$ elements have shorter orbits. In the first proof of the count the page works in one finite field instead of an algebraic closure, as fld.power.orbit-polynomial allows. The atom has two more proofs of the count. The one from unique factorisation alone deserves a paragraph. Do $n=6$ and $n=12$ by hand before the formula with the function of Möbius. x.nt.functions.irreducible-in-every-degree shows that there is an irreducible polynomial of every degree, without giving one. With the proof from unique factorisation, which uses no field with $q^n$ elements, this repairs the wrong turn of the first page. Say once that polynomials are monic here. Modulo $2$ all are.
+      The proof that teaches most is the one on the orbit polynomial. Its coefficients do not move, so they lie in the small field. The likeness with prime numbers deserves one sentence and no more: near a large number $N$ about one in $\ln N$ is prime. It is only a likeness, since the count here is exact and takes a line. The picture shows the $64$ elements as cycles: two of length $1$, one of length $2$, two of length $3$, nine of length $6$. Below it the same cycles for the fourth power, where the cycles of length $6$ and $2$ are cut in two and those of length $3$ stay whole. Close with x.fld.power.degree-six.
+
+  - id: why-as-many-as-necklaces
+    question: Why are there as many irreducible polynomials as necklaces?
+    role: spine
+    answer: >-
+      Because the $q$th power is a rotation of beads. Write each nonzero element as a power of one element, and the exponent with $n$ digits in base $q$. Then the $q$th power moves the digits one place round. In a suitable basis it also moves the coordinates one place round. The first picture shows products and the second one sums.
+    opening: >-
+      Six beads, black or white, are strung on a ring, and two rings count as the same if a rotation takes one to the other. Turning a ring over is not allowed. There are $14$ of them. Modulo $2$ there are $2$ irreducible polynomials of degree $1$, one of degree $2$, two of degree $3$ and nine of degree $6$. These are $14$ too. With three colours there are $130$ rings. Modulo $3$ there are $130$ irreducible polynomials of these degrees with the leading coefficient $1$. Which polynomial belongs to which ring?
+    able:
+      - list the orbits of a finite field by writing necklaces
+      - find a basis that the $q$th power permutes
+      - say what each of the two pictures shows and what it hides
+    needs:
+      finite-fields/what-orbits-frobenius-count: Irreducible polynomials are orbits of the $q$th power.
+      cyclic/units-prime: The nonzero elements of a finite field are the powers of one of them.
+      orbit-counting/colourings: How many necklaces there are.
+      annihilate/when-one-vector-carry-whole: Some vector satisfies no smaller equation than the whole operator.
+    atoms: [fld.power.digits, fld.power.necklaces, fld.power.normal-basis]
+    shows:
+      proofs: [fld.power.digits.proof, fld.power.necklaces.proof, fld.power.normal-basis.proof]
+      examples: [fld.power.eg-eight]
+    leaves:
+      fld.infinite-galois.normal-basis: Such a basis for every finite Galois extension with a cyclic group. Here a count of roots takes the place of the independence of automorphisms.
+    leads:
+      finite-fields/how-long-can-short-rule-run: The words of beads were rotated by the $q$th power. What sequence appears if one multiplies by the generator again and again and looks at one digit?
+      kummer/which-extensions-made-nth-roots: The symmetry permuted a basis here. When is there a basis that it only stretches?
+    note: >-
+      A good reader will first count on both sides what returns after $m$ steps. There are $q^m$ colourings and $q^m$ elements for each divisor $m$ of $n$, and this determines all numbers of orbits. So the two counts agree, and one still does not know which polynomial belongs to which ring. Say this, and only then look for a map that turns the $q$th power into the rotation.
+      The page has two such maps, and each of them answers the question. The one with digits needs a generator. The one with coordinates does without it. In the first one the colours are the numbers $0,\dots,q-1$, in the second one the elements of the small field. Write both words as $c_{n-1}\dots c_0$, so that both rotate the same way. In both pictures the words with a shorter period are the elements of smaller fields.
+      The wrong turn is to take the coordinates for $1,a,a^2$ and look at squaring. In the field with $8$ elements and $a^3=a+1$ it takes $a^2$ to $a^2+a$, which is no rotation. That basis was made for multiplying by $a$. A smaller trap is that $111$ stands for $a^7=1$ and not for $0$.
+      The proof that teaches most is the one on the digits: multiply by $q$, and carry the first digit to the end. It can be shown first with $1/7=0.142857\ldots$, where multiplying by $10$ rotates the period. That is the same calculation with $10$ in the place of $q$, though there is no field with $10$ elements. The bijection depends on the element that one has chosen, so say that it is not a natural one. The picture shows two rings of three beads with the same element of the field with $8$ elements on each, and the arrow of squaring. The formula with Euler's function needs only a line and a link. To find a suitable basis one tries elements: $a$ fails, because $a+a^2+a^4=0$, and $a^3$ works. Close with x.fld.power.words for the digits and x.fld.power.normal-eight for the coordinates.
+
+  - id: how-long-can-short-rule-run
+    question: How long can a rule with a short memory go on before it repeats?
+    role: tangent
+    answer: >-
+      Take a linear rule over a field with $q$ elements that computes each term from the $n$ terms before it and really uses the oldest one. Its sequences repeat after at most $q^n-1$ steps, and for a suitable rule this number is reached. It is not enough that the polynomial of the rule is irreducible. If it is, the sequences are the powers of one element of the field with $q^n$ elements, seen through a linear map.
+    opening: >-
+      A pack of $31$ cards may be cut as often as you like. Five people take one card each from the top. "Those with a red card please stand up." Then I name all five cards. The performer has a rule that looks back only five cards: a card is red exactly if one of the cards three and five places before it is red and the other one is not. After the last card one goes on with the first. Not all cards are black. Why do the five answers never agree at two different places of the pack? And why does this rule allow $31$ cards and not $32$?
+    able:
+      - find the period of a linear rule over a finite field
+      - make a sequence in which every window of $n$ digits but one occurs exactly once
+      - find from the zeros of a sequence numbers whose differences give every remainder modulo $7$ or $13$ except $0$ exactly once
+    needs:
+      finite-fields/why-there-one-field-for: There is a field with $q^n$ elements.
+      cyclic/units-prime: The nonzero elements of a finite field are the powers of one of them.
+      kill/adjoin-root: The remainders modulo an irreducible polynomial of degree $n$ form a field, and $1,a,\dots,a^{n-1}$ is a basis of it.
+    helps:
+      series-memory/what-recurrence-knows: Linear rules with a short memory over other numbers.
+    atoms: [fld.power.longest-sequence]
+    shows:
+      proofs: [fld.power.longest-sequence.proof]
+      examples: [fld.power.eg-cards]
+    leads:
+      designs/when-may-design-exist: Modulo $13$ the numbers $0,1,3,9$ give every remainder except $0$ exactly once as a difference. Such sets belong to planes with finitely many points.
+      dimension-subgroups/how-code-correct-error: Rules of this kind also produce words that differ in many places.
+    note: >-
+      The wrong turn is that an irreducible polynomial is enough for the longest period. The polynomial $X^4+X^3+X^2+X+1$ is irreducible modulo $2$, and its rule repeats after $5$ steps and not after $15$, because its root satisfies $x^5=1$. With $X^4+X+1$ one gets $15$. For five places every irreducible polynomial modulo $2$ gives the longest period, since $31$ is a prime.
+      Let the reader write out the rule for three places first, with the period $7$. The proof that teaches most is that of the period. If a sequence repeats too early, a linear map vanishes on all multiples of one nonzero element, and in a field these are all elements. The reader can see without a field that the five answers never agree twice: otherwise the pack would look the same after a rotation, and $31$ is a prime. The field shows why such a pack exists, and what happens if $2^n-1$ is no prime.
+      Let each window name its first card: the first colour is red or black, the second one tells which of the two suits, and the last three tell one of eight values. This gives $32$ cards without the one that belongs to five times black. The names of the next four cards follow from the rule. A ring of $32$ colours in which all $32$ windows are different does exist: put one more black card into the run of four. Only the rule forbids it. The picture is the ring of $31$ beads with one window of five. Close with x.fld.power.memory.
+
+  - id: why-finite-division-ring-commutative
+    question: Can there be finite quaternions?
+    role: bridge
+    answer: >-
+      No. If in a finite ring with $1\ne0$ every element except $0$ has an inverse, then $ab=ba$ for all elements. Let the centre have $q$ elements, and sort the nonzero elements into conjugacy classes. There are $q-1$ classes with one element. If there were other classes, their sizes and the number of all nonzero elements would have a common factor larger than $q-1$. It would divide $q-1$, and this is impossible.
+    opening: >-
+      Take the quaternions with $i,j,k$, but with coefficients modulo $3$. There are $81$ of them, and $ij=-ji$. Can one divide? The product $(1+i+j)(1-i-j)$ is $1+1+1=0$, so $1+i+j$ has no inverse. Modulo $7$ try $1+2i+3j$ with $1-2i-3j$. The product is $1+4+9=14$, which is $0$ again. Perhaps a larger prime helps? Or some other finite system with a sum and a product, in which $ab$ may differ from $ba$ and every element except $0$ has an inverse?
+    able:
+      - find for each odd prime a quaternion other than $0$ that has no inverse
+      - exclude small dimensions with the class equation alone
+      - prove that a finite group of nonzero elements of a division ring is cyclic if $p\cdot1=0$ for a prime $p$, and give one that is not cyclic in the quaternions
+    needs:
+      finite-fields/why-there-one-field-for: A finite field has $p^n$ elements, and spaces over it have a power of this number.
+      fixed-points/conjugating-itself: The class equation of a finite group.
+      cyclic/units-prime: A finite group of nonzero elements of a field is cyclic, because a polynomial has at most as many roots as its degree. In the quaternions this fails.
+    helps:
+      galois/what-all-eighth-roots-unity: The roots of unity as corners of a regular polygon.
+    atoms: [ring.witt.centre-field, ring.witt.centraliser-division, ring.witt.product, ring.witt.integral, ring.witt.quotient, ring.witt.small-divisor, ring.witt.wedderburn]
+    shows:
+      terms: [ring.witt.cyclotomic]
+      proofs: [ring.witt.product.proof, ring.witt.integral.proof, ring.witt.wedderburn.proof]
+      examples: [fld.power.eg-no-finite-quaternions]
+      refutes: [grp.foundations.false-finite-subgroup-of-division-ring]
+    leaves:
+      ring.witt.prime: The cyclotomic polynomial for a prime.
+      ring.witt.equation: The last step of the proof as a statement on numbers.
+      ring.witt.read-exponents: If $q^d-1$ divides $q^n-1$, then $d$ divides $n$.
+      ring.witt.centre-subring: The centre is a ring.
+      ring.witt.centraliser-subring: What commutes with one element is a ring.
+      ring.witt.centre-intersection: The centre is what commutes with everything.
+      ring.witt.square: The case of $p^2$ elements, by a shorter count.
+      ring.witt.sixty-four: The case of $64$ elements.
+    leads:
+      brauer/what-central-simple-algebra: Over some infinite fields, such as the rational numbers, there are many division rings of finite dimension that do not commute. How are they sorted?
+      affine/numbers-from-parallels: In a finite plane with parallels the theorem of Desargues implies the theorem of Pappus.
+    note: >-
+      The wrong turn is that the nonzero elements form a finite group, and that such a group is cyclic. The proof of this counts roots, and in the quaternions $X^2+1$ has the roots $\pm i$, $\pm j$, $\pm k$ and more. The page on the units modulo a prime shows the line that breaks: one may not put $j$ into $(X-i)(X+i)$, because $j$ does not commute with $i$. Recall it in two lines and keep the space for the count.
+      First explain why the elements that commute with one element form a space over the centre, so that their number is $q^d$ (x.ring.witt.centralisers, x.ring.witt.classes). Then do the dimensions $2$ and $4$ on the page and leave $3$ and $6$ to the reader (x.fld.power.small-dimensions). Each time a common factor appears, $q+1$, $q^2+q+1$, $q^2+1$ and $q^2-q+1$, and only then comes the question of what these numbers have in common. The proof that teaches most is that of Witt. Build the polynomials $\Phi_n$ here, in a few lines, since no earlier page has them. The picture is the unit circle with the six solutions of $z^6=1$, the two of order $6$ marked, and the point $q=2$ outside: the distance to each of the six except $1$ is greater than $q-1$. The shorter proof with conjugate subfields needs more theory and can come back with simple algebras. That finiteness matters is seen in Hamilton's quaternions. Close with x.fld.power.cyclic-again.

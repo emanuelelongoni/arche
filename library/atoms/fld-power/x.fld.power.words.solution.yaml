@@ -1,0 +1,48 @@
+id: x.fld.power.words.solution
+kind: solution
+cluster: fld-power
+status: draft
+title: Words with a shorter period
+gist: An element lies in the field with 2 to the d elements if its word returns after d places.
+body: |-
+  *The answer*
+
+  (a) $000000,010101,101010,111111$ for $4$ elements. For $8$ elements a block of three digits is written twice: $000000$, $001001$, $010010$, $011011$, $100100$, $101101$, $110110$, $111111$. (b) $3$, $6$, $2$, $3$. (c) $a^{11},a^{22},a^{44},a^{25},a^{50},a^{37}$.
+
+  *The argument*
+
+  *Step 1.* The words of the two subfields are those in (a). For $d=2$ and $d=3$ the subfield with $2^d$ elements consists of the $x$ with $x^{2^d}=x$, as shown in [[fld.finite.divisors.proof-without-closure]]. By [[fld.power.digits]] squaring $d$ times rotates the word by $d$ places. So $x$ lies in the subfield exactly if its word does not change under this rotation. For $d=2$ the word is a block of two digits written three times, and for $d=3$ a block of three digits written twice.
+
+  *Step 2.* The degrees are $3,6,2,3$. By [[fld.power.orbit-polynomial]] the degree is the least $d\ge1$ with $x^{2^d}=x$, so it is the number of different rotations of the word. The words are $001001$, $001011$, $010101$ and $011011$. They have $3$, $6$, $2$ and $3$ different rotations.
+
+  *Step 3.* The powers in (c) are the orbit of $a^{11}$ under squaring [[fld.power.orbit-polynomial]]. Rotate $001011$ to get $010110$, $101100$, $011001$, $110010$ and $100101$. These are the numbers $22,44,25,50,37$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.power.words
+requires:
+- atom: fld.power.digits
+  capability: apply
+  reason: Squaring rotates the word.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: Minimal polynomials and orbits.
+- atom: fld.finite.divisors.proof-without-closure
+  capability: apply
+  reason: A subfield is the set of solutions of one equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The words of the two subfields are those in (a).
+  title: The two subfields
+- id: s2
+  output: The degrees are $3,6,2,3$.
+  title: Four degrees
+- id: s3
+  output: The powers in (c) are the orbit of $a^{11}$ under squaring [[fld.power.orbit-polynomial]].
+  title: The same minimal polynomial

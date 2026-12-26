@@ -1,0 +1,29 @@
+id: fld.power.necklaces
+kind: statement
+cluster: fld-power
+status: draft
+title: As many irreducible polynomials as necklaces
+gist: The irreducible polynomials whose degree divides n correspond to the necklaces with n beads in q colours.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $n\ge1$. A necklace is a colouring of $n$ beads on a ring in $q$ colours, where two colourings count as the same if a rotation takes one to the other.
+
+  There are as many monic irreducible polynomials in $F[X]$ whose degree divides $n$ as there are necklaces with $n$ beads in $q$ colours. For each divisor $d$ of $n$, those of degree $d$ correspond to the necklaces that have exactly $d$ different rotations.
+
+  So with the numbers $N_d$ of [[nt.functions.irreducible-count]] and the function $\varphi$ of Euler
+  $$\sum_{d\mid n}N_d=\frac1n\sum_{d\mid n}\varphi(d)\,q^{n/d}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.necklace-count
+  capability: read
+  reason: Necklaces are colourings up to rotation.
+- atom: fld.power.digits
+  capability: read
+  reason: The words of an element.
+relations:
+- relation: generalises
+  target: nt.functions.irreducible-count
+  reason: There the polynomials of one degree are counted, and here all with a degree that divides n are matched
+    with necklaces.

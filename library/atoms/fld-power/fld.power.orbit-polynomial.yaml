@@ -1,0 +1,24 @@
+id: fld.power.orbit-polynomial
+kind: statement
+cluster: fld-power
+status: draft
+title: The minimal polynomial is read off the orbit
+gist: The conjugates of an element of a finite field are its repeated q-th powers, and the irreducible polynomials
+  whose degree divides n correspond to the orbits.
+body: |-
+  Let $K$ be a field with $q^n$ elements that has a subfield $F$ with $q$ elements. For $x\in K$ let $d\ge1$ be the least number with $x^{q^d}=x$.
+
+  (a) The number $d$ divides $n$, and the elements $x,x^q,x^{q^2},\ldots,x^{q^{d-1}}$ are different.
+
+  (b) The minimal polynomial of $x$ over $F$ is
+  $$P_x=(X-x)(X-x^q)\cdots\bigl(X-x^{q^{d-1}}\bigr).$$
+
+  (c) The sets of roots in $K$ of the monic irreducible polynomials in $F[X]$ whose degree divides $n$ are exactly the orbits of $x\mapsto x^q$ on $K$. Different polynomials have different orbits, and the degree is the size of the orbit.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.frobenius.finite
+  capability: read
+  reason: The map that takes the qth power.

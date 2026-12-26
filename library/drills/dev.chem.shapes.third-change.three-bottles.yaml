@@ -1,0 +1,104 @@
+owner: dev.chem.shapes.third-change.three-bottles
+piles:
+- name: kinds
+  title: The third place
+  show: 1
+  place: after the numbers two, three and one
+  note: '*Fold the ring.* Look for the ways to turn the ring or turn it over that leave the pair as it is. Then see where
+    they take the other places. The number of free places alone tells you nothing about the number of products.'
+  items:
+  - id: dev.chem.shapes.third-change.three-bottles/same-as-three
+    marks:
+      purpose: sort-the-places-left
+      capability: apply
+      about:
+      - chem.shapes.third-change
+      needs: []
+      world: molecules
+      load: 2
+      belief: The place on the other side of the ring is the equal one.
+    form: choice
+    question: Six equal places stand round a ring and are numbered from $1$ to $6$ in order. Two bromines are at $1$ and $2$.
+      A third one goes to one of the four other places. Which place gives the same molecule as the place $3$?
+    options:
+    - place $4$
+    - place $5$
+    - place $6$
+    - none of them
+    answer: 2
+    explanation: 'The fold that exchanges $1$ with $2$ exchanges $3$ with $6$ and $4$ with $5$. So $3$ and $6$ give the same
+      molecule. The products at $3$ and at $4$ are different: at $3$ three bromines follow one another, at $4$ they do not.'
+    lean:
+      status: open
+      scope: In the ring of six places, among the triples {1,2,k}, exactly k = 6 gives the class of {1,2,3} under the twelve
+        symmetries.
+  - id: dev.chem.shapes.third-change.three-bottles/ring-of-eight
+    marks:
+      purpose: sort-the-places-left
+      capability: apply
+      about:
+      - chem.shapes.third-change
+      needs: []
+      world: molecules
+      load: 3
+      belief: Körner's numbers are the same for every ring.
+    form: numbers
+    question: Imagine a molecule with a ring of eight equal places. Two of them carry the same group, and a third place gets
+      a different one. How many products are possible, if the two equal groups are
+    rows:
+    - neighbours
+    - with one place between
+    - with two places between
+    - opposite
+    answer:
+    - 3
+    - 4
+    - 3
+    - 2
+    explanation: For the first three pairs there is one fold that exchanges the two groups. If they are neighbours or have
+      two places between, this fold leaves no free place where it is, and the six free places form three pairs. If there is
+      one place between, the fold leaves two places where they are, this one and the opposite one, and the other four form
+      two pairs. That makes four. For opposite places there are two folds and a half turn. The two places in the middle between
+      them are one kind, the four others the second kind.
+    lean:
+      status: open
+      scope: All four numbers, as numbers of orbits of the stabiliser of the pair in the dihedral group of order 16 on the
+        six remaining places.
+- name: findings
+  title: Is it settled?
+  show: 1
+  place: after what was found and what is missing
+  note: '*Read each number as "at least".* Ask for each finding whether two names could still be exchanged without contradiction.
+    If they could, more work is needed, however careful the work has been up to now.'
+  items:
+  - id: dev.chem.shapes.third-change.three-bottles/which-settle
+    marks:
+      purpose: conclude-from-what-was-found
+      capability: apply
+      about:
+      - chem.shapes.found
+      needs: []
+      world: molecules
+      load: 2
+      belief: The numbers found are the numbers possible.
+    form: choice
+    many: true
+    question: Three bottles hold the three dibromobenzenes, one each. From the bottles $A$, $B$ and $C$ the following numbers
+      of different tribromobenzenes were found, and some may have been overlooked. Nobody has compared the products of one
+      bottle with those of another. Which findings tell for certain what is in all three bottles?
+    options:
+    - '$A$: $2$, $B$: $2$, $C$: $1$'
+    - '$A$: $3$, $B$: $2$, $C$: $1$'
+    - '$A$: $3$, $B$: $1$, $C$: $1$'
+    - '$A$: $2$, $B$: $1$, $C$: $1$'
+    - '$A$: $1$, $B$: $3$, $C$: $2$'
+    answer:
+    - 1
+    - 4
+    explanation: It takes three products from one bottle and two from another. Three products come only from the pair with
+      one place between. Then two products mean the neighbours, and the last bottle is left. With $2,2,1$ the first two names
+      can be exchanged, and with $3,1,1$ the last two. With $2,1,1$ even the bottle with two products has not been named.
+    lean:
+      status: open
+      scope: 'For each of the five triples: the number of assignments of the three pairs with at least the given number of
+        products is one exactly for the options 1 and 4.'

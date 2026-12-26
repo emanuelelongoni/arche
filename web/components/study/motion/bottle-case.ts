@@ -5,7 +5,7 @@ export type Pair = "neighbours" | "between" | "opposite";
 export const PAIRS: Pair[] = ["neighbours", "between", "opposite"];
 /** The products with a third equal change, by the steps round the ring, and how many places lead to each. */
 export const WAYS: Record<Pair, number[]> = { neighbours: [2, 2, 0], between: [1, 2, 1], opposite: [0, 4, 0] };
-export const STEPS = ["1, 1, 4", "1, 2, 3", "2, 2, 2"];
+export const STEPS = ["1-1-4", "1-2-3", "2-2-2"];
 export const PORTIONS = 14;
 export const TESTS = [
   { name: "roughly", cost: 1, least: 0.1 },

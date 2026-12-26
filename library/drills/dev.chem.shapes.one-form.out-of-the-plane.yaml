@@ -1,0 +1,73 @@
+owner: dev.chem.shapes.one-form.out-of-the-plane
+piles:
+- name: four
+  title: A shape in between
+  show: 1
+  place: after the square and the tetrahedron
+  note: '*Sort by distances.* Two pairs with different distances can never be taken to each other. With four different labels
+    only the identity leaves everything unchanged, so there you may divide by the number of turns.'
+  items:
+  - id: dev.chem.shapes.one-form.out-of-the-plane/rectangle
+    marks:
+      purpose: count-forms-of-four
+      capability: apply
+      about:
+      - chem.shapes.one-form
+      - chem.shapes.forms
+      needs: []
+      world: molecules
+      load: 3
+      belief: A rectangle behaves like a square.
+    form: numbers
+    question: Four places are the corners of a rectangle that is not a square. It may be moved in space in any way, also turned
+      over. Forms that differ only by a turn are the same.
+    rows:
+    - forms with two equal labels, the other two places staying as they were
+    - forms with four different labels
+    - how many of the forms with four different labels are handed
+    answer:
+    - 3
+    - 6
+    - 0
+    explanation: Two corners can be at the ends of a short side, of a long side or of a diagonal. These are three distances,
+      and within each kind one pair can be taken to the other. So there are three forms. The rectangle has four turns, the
+      identity and three half turns. They move the $24$ ways to put four different labels freely, so there are $24/4 = 6$
+      forms. All of this lies in a plane, so nothing is handed.
+    lean:
+      status: open
+      scope: All three numbers, for the rotations of space that keep the four corners.
+- name: strength
+  title: What follows?
+  show: 1
+  place: after the two arguments
+  note: '*Say only what was found.* A separated pair is a strong finding, and it is tempting to read more out of it than it
+    holds. Go through the shapes you know and see which of them would also allow a pair.'
+  items:
+  - id: dev.chem.shapes.one-form.out-of-the-plane/bromochlorofluoromethane
+    marks:
+      purpose: what-a-pair-proves
+      capability: apply
+      about:
+      - chem.shapes.mirror
+      - chem.shapes.one-form
+      needs: []
+      world: molecules
+      load: 2
+      belief: A left and a right form prove the regular tetrahedron.
+    form: choice
+    question: A molecule has one atom of carbon with four different neighbours, each of them a single atom. It has been separated
+      into a left and a right form. What follows from this alone about its five atoms?
+    options:
+    - The four neighbours are the corners of a regular tetrahedron.
+    - The five atoms do not lie in one plane.
+    - There are exactly two such molecules.
+    - Nothing, because the two forms could have different links between the atoms.
+    answer: 1
+    explanation: 'If the five atoms lay in one plane, the reflection in this plane would move none of them, and the molecule
+      would not be handed. So they do not lie in a plane. The regular tetrahedron does not follow: with the carbon above the
+      middle of a square of neighbours the molecule would be handed as well. That no further pair exists does not follow either,
+      because only what was found is known.'
+    lean:
+      status: open
+      scope: A form of five places in a plane is not handed. The pyramid over a square with four different labels at the corners
+        of the base and another at the tip is handed. The remaining judgement is about what the finding leaves open.

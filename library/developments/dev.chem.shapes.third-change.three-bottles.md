@@ -92,6 +92,8 @@ Three products were found from the bottle $A$, two from $B$ and one from $C$. Wh
 Only the pair with one place between gives three products, so $A$ is this pair. Of the two pairs that are left only the neighbours give two, so $B$ holds them. And the third pair must be in $C$, because each pair is in one bottle. Nothing was concluded from what is missing.
 :::
 
+::drills findings
+
 ## On the bench
 
 Here are three bottles, filled at random for you. Names of substances you will not find on them. You have fourteen portions to spend. For each test you choose a bottle and how finely you separate what comes out. You then get a list of the products that were found, with their melting points. Your thermometer is not perfect, and products that come in small amounts are hard to clean. An impure substance [melts too low][^mixed].

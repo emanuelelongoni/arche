@@ -19,6 +19,7 @@ export interface BottlesState {
 }
 export const BOTTLES: BottlesState = { seed: null };
 
+const amount = (share: number) => (share > 0.9999 ? "all" : share < 0.001 ? "less than 0.1 in 100" : `${(share * 100).toFixed(1)} in 100`);
 const degrees = (t: number) => `${t.toFixed(1)}°`;
 
 /** Three bottles with the three pairs, a budget, a notebook that forgets nothing, and a case that opens at the end. */
@@ -81,8 +82,8 @@ export function Bottles({ state }: { state?: Partial<BottlesState>; onChange?: (
         ? "You said “not yet”. But what you found was already enough."
         : "“Not yet” was the right answer. What you found does not settle it."
       : ways === 1
-        ? "The names you gave are right, and what you found leaves no other way."
-        : `The names you gave are right. But what you found also fits ${ways - 1 === 1 ? "another way" : `${ways - 1} other ways`} to name the bottles.`;
+        ? "The names you gave are right, and the lines that you did not strike out leave no other way."
+        : `The names you gave are right. But the lines that you did not strike out also fit ${ways - 1 === 1 ? "another way" : `${ways - 1} other ways`} to name the bottles.`;
 
   return (
     <div className="motion bottles" data-study="">
@@ -215,7 +216,6 @@ export function Bottles({ state }: { state?: Partial<BottlesState>; onChange?: (
                 <th scope="col">bottle</th>
                 <th scope="col">you said</th>
                 <th scope="col">it holds</th>
-                <th scope="col">what comes out of it</th>
               </tr>
             </thead>
             <tbody>
@@ -224,22 +224,24 @@ export function Bottles({ state }: { state?: Partial<BottlesState>; onChange?: (
                   <th scope="row">{n}</th>
                   <td>{answer[b] === "open" ? "not yet" : SAY[answer[b] as Pair]}</td>
                   <td>{SAY[inside.holds[b]]}</td>
-                  <td>
-                    {inside.shares[b].map(
-                      (share, p) =>
-                        share > 0 && (
-                          <span key={p} className="bottles__out">
-                            {share < 0.001 ? "less than 0.1" : (share * 100).toFixed(1)} in 100 with the steps {STEPS[p]}
-                            {ever[b].has(p) ? "" : ", not found"}
-                          </span>
-                        ),
-                    )}
-                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="motion__say">{verdict}</p>
+          <p className="motion__say">What came out, with the steps round the ring between the bromines:</p>
+          <ul className="bottles__book">
+            {NAMES.map((n, b) => (
+              <li key={n}>
+                {n}:{" "}
+                {inside.shares[b]
+                  .map((share, p) => ({ share, p }))
+                  .filter(({ share }) => share > 0)
+                  .map(({ share, p }) => `${amount(share)} with ${STEPS[p]}${ever[b].has(p) ? "" : " (not found)"}`)
+                  .join("; ")}
+              </li>
+            ))}
+          </ul>
           <p className="motion__say">
             Pure, the products melt at {inside.melts.map((m, p) => `${degrees(m)} (${STEPS[p]})`).join(", ")}. Your thermometer always showed {degrees(Math.abs(inside.zero))} too{" "}
             {inside.zero < 0 ? "little" : "much"}. This does no harm as long as you only compare. The amounts and the temperatures are invented, the numbers of products are not.

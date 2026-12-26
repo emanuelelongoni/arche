@@ -107,9 +107,9 @@ What would the distances between the six places be?
 If any two places could be taken to any other two, all fifteen distances would be equal. But in space there are at most four points with equal distances from each other. So whatever the shape is, there are at least two forms with two equal changes. The chemist should have concluded that at least one more substance is waiting to be made.
 :::
 
-So a second form had been missing for half a century, although mathematics can say that it had to be possible. Why should not a third be missing now? Werner knew this weak point, and he went on to look for something that the octahedron [promises][^promise] and the others do not.
+So a second form had been missing for half a century, although mathematics can say that it had to be possible. Why should not a third be missing now? Werner himself did not take the proof for finished. He went on to look for something that the octahedron promises and the others do not. Until then the argument rested on [many cases][^promise] in which nothing was found.
 
-[^promise]: The argument from the missing third form gets its weight from the many cases. By 1911 Werner lists twelve kinds of cobalt salts with two forms, and others of chromium and platinum. In none of them had a third been found.
+[^promise]: By 1911 Werner lists twelve kinds of cobalt salts with two forms, and others of chromium and platinum. In none of them had a third been found.
 
 ## Which is which?
 

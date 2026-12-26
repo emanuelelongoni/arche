@@ -1,6 +1,6 @@
 # A whole degree in chemistry, and how Archē could hold it
 
-**Status: 26 December 2026. Written by Opus 5.6 on the owner's request of 26 December for a map of an honours Bachelor's and a Master's degree in chemistry, and for a course of action across the levels. The choice of inquiries, their order and the method are Opus 5.6's. It checked the map against the syllabuses itself; nobody else has reviewed it, and the owner has not ruled on it. The virtual labs were added later the same evening, on the owner's word that a world-class platform can build them. No atom and no reading of chemistry exists yet.**
+**Status: 26 December 2026. Written by Opus 5.6 on the owner's request of 26 December for a map of an honours Bachelor's and a Master's degree in chemistry, and for a course of action across the levels. The choice of inquiries, their order and the method are Opus 5.6's. It checked the map against the syllabuses itself; nobody else has reviewed it, and the owner has not ruled on it. The virtual labs were added later the same evening, on the owner's word that a world-class platform can build them. That night the owner chose `count-isomers` as the first inquiry, and Opus 5.6 wrote it: 25 atoms, five readings and one lab. None of it is certified or independently reviewed.**
 
 ## The answer
 
@@ -10,7 +10,7 @@ Three things follow from the map.
 
 1. **Archē can hold the lectures of a chemistry degree, and more of its laboratory than a textbook can.** 22 labs are planned, inside the inquiries. They reach 12 of the 17 practical skills that the Royal Society of Chemistry calls essential, six of them for the most part. The other five need hands or other people.
 2. **The levels can stay as they are.** What must change is what counts as support for a sentence, because most of chemistry is not proved and never will be.
-3. **The first inquiry should be `count-isomers`**: how the shape of a molecule was known before anybody could see one. It rests on orbit counting, which Archē already teaches, and it shows in five pages what counting can decide and what it cannot.
+3. **The first inquiry is `count-isomers`**: how the shape of a molecule was known before anybody could see one. It rests on orbit counting, which Archē already teaches, and it shows in five pages what counting can decide and what it cannot.
 
 ## What was compared
 
@@ -84,11 +84,13 @@ Agreed with the thread that writes physics on 26 December 2026, on the ground of
 5. It ends with real data, wherever we have the right to show them.
 6. Before a lab is built, a program plays many readers. A careful plan must hold the true value about as often as it claims, and the obvious careless plan must fail.
 
-### The first lab, tried without its bench
+### The first lab
 
 *The three bottles* belongs to `count-isomers`. Each of three bottles holds one of the three molecules with two places of six changed. The reader changes a third place in each, separates the products and has to say which bottle is which. A product that makes up a small share can be overlooked.
 
 [A program](trials/bottles.py) played it 20,000 times for each of nine settings. A hasty reader takes a single bottle that gave two products for the pair of neighbours. That is wrong in 0 to 41 of 100 cases, depending on how uneven the shares are and how small a share can be seen. A careful reader compares the products of all three bottles and uses only what was found. This reader is never wrong, but in up to 71 of 100 cases must answer "not yet" and separate more finely. So the lab teaches what the inquiry later needs against Werner: **what was found counts, and what is missing may only have been missed.** The shares are invented, and the program supposes that the reader never takes an impurity for a product.
+
+The bench now stands in the first reading ([its model](../../../web/components/study/motion/bottle-case.ts), [its test](../../../web/tests/unit/bottles.test.ts)). It has a budget of 14 portions, three ways to separate, a thermometer whose zero is off, and a test by melting two samples mixed. With one careful separation for each bottle, a reader who takes the numbers as final names at least one bottle wrongly in 38 of 100 cases. One who uses only what was found is never wrong, and in 35 of 100 cases the answer is "not yet".
 
 ### What a screen does not reach
 
@@ -131,7 +133,7 @@ Two were considered. *A course in the order of a university* would be quick to c
 
 | Step | What | Readings | Waits for |
 |---|---|---:|---|
-| 1 | `count-isomers`, complete, with its lab | 5 | the owner's yes |
+| 1 | `count-isomers`, complete, with its lab: written on 26 December 2026 | 5 | certificates, review, and the owner's judgement |
 | 2 | The other inquiries that need no physics: `proportions`, `drawings`, `handed`, `turning`, `weighing`, `rate-laws`, `steps`, `all-molecules` | 32 | the owner's judgement of step 1 |
 | 3 | The core of a first year: `escaping`, `how-far`, `sour`, `cells`, `periodic`, `clamped`, `bond`, `hueckel`, `arrows`, `carbonyl`, `leaving`, `rich-carbon` | 47 | `engines`, `shapes-of-atoms`, `spin`, `same-things`, `nearly`, `wave-in-box` in physics |
 | 4 | The rest of the Bachelor's degree, treatise by treatise | 225 | light and crowds in physics |
@@ -147,15 +149,22 @@ By counting. If six places round a centre were the corners of a hexagon, a molec
 
 | Reading | Its question | What it finds |
 |---|---|---|
-| 1 | How many ways are there to change two places of six? | Three for benzene. A third equal change then gives one, two or three products, which tells the three apart. This is the method of Körner. The lab stands here |
+| 1 | How many ways are there to change two places of six? | Three for benzene. A third change then gives two, three or one products from them, which tells the three apart. This is the method of Körner. The lab stands here |
 | 2 | Which shapes pass the same test? | A triangular prism passes it as well as the hexagon, and it passes every test of this kind |
 | 3 | Why must carbon reach out of the plane? | Two equal pairs round a square give two substances, round a tetrahedron one. Four different neighbours give a left and a right |
-| 4 | What did Werner conclude for six neighbours of a metal? | Two forms and not three. But a missing third may only be a third that nobody has made |
+| 4 | What did Werner conclude for six neighbours of a metal? | Two forms and not three. If there are exactly two, the shape must be a regular octahedron. But a missing third may only be a third that nobody has made |
 | 5 | What settled it? | Three equal clamps give a left and a right form on the octahedron. On the hexagon and the prism they do not, if a clamp cannot reach across the longest distance |
 
 The second reading is the reason to begin here. **The symmetries of the hexagon and of the prism, with mirror images counted once, are the same group acting in the same way on six places.** So no count of substances can ever tell them apart, however many are made. We checked this with [a program](trials/six_places.py) that renames the six places. Only telling left from right separates them: a prism with two equal changes would have four forms, two of them mirror images. The reader meets a limit of a method, exactly stated, and the experiment that goes past it.
 
-Before writing, these must be read in the original or marked as *reported*: Körner in the *Gazzetta Chimica Italiana* 4 (1874), 305–446; Werner in the *Zeitschrift für anorganische Chemie* 3 (1893), 267–330; Werner and King in the *Berichte* 44 (1911), 1887–1898; Werner in the *Berichte* 47 (1914), 3087–3094. So far we have only seen them cited, the first in the Deutsche Biographie and the last two in [an essay of 2011](https://doi.org/10.1002/anie.201104477). Who proposed the prism, and who first answered it, is also still to be read. Körner's paper is in Italian and could suit a library visit, if no open copy is found.
+**What the originals changed.** Read on 26 December 2026: Körner 1874 (in the reprint of 1910), Ladenburg 1876, van 't Hoff in the edition of 1891, Werner 1893, his book of 1911, and his papers in the *Berichte* of 1911 and 1912. The links stand in the readings.
+
+- Körner's words *ortho*, *meta* and *para* name other pairs than today, so older accounts are easily misread. He knew that the hexagon was only a projection, and says so in a footnote.
+- From one bottle nitric acid gave him two products, not three. He reached the third by a detour and joined it to its bottle by going backwards.
+- Werner's first separation of 1911 has two clamps and two single groups. It excludes a flat shape, but a prism could be handed in the same way. Only the three clamps of the paper received in December 1911 exclude the prism, and not a stretched octahedron. This is our calculation ([trials/shapes.py](trials/shapes.py)).
+- The theorem that exactly two forms force a regular octahedron goes beyond what Werner claims. We have not searched the literature for it.
+
+Only cited, and marked *reported* on the page: Lonsdale 1928 and 1929, Katz and Acton 1973, Saito and others 1955, Eisenberg and Ibers 1965.
 
 ## Common ground with physics
 
@@ -198,11 +207,11 @@ Reading the finished map against each synopsis added six inquiries: how a new ph
 
 ## For the owner
 
-1. Shall `count-isomers` be designed and written as the first inquiry?
+1. Is `count-isomers`, as written, the kind of chemistry you want? The rest of the plan waits for this.
 2. Are the three new kinds of support right: *balanced*, *only one*, *inferred*?
 3. Do the rules for safety go far enough?
 4. Is this the right form for a virtual lab?
 
 ## Files
 
-`inquiries.txt` is the source, `courses.txt` the courses, `left-out.txt` the exceptions, `labs.txt` the labs, `practice.txt` what a practical course asks. After a change run `python3 docs/proposals/chemistry/build.py --write`. It finds a course that nobody carries, a circle in the order, a Bachelor's inquiry that needs a Master's one, a name that does not exist, and a practical skill that a screen could reach and no lab practises. The inquiries are not in `../levels` yet, so they do not show in the garden; they go there once the owner has agreed.
+`inquiries.txt` is the source, `courses.txt` the courses, `left-out.txt` the exceptions, `labs.txt` the labs, `practice.txt` what a practical course asks. After a change run `python3 docs/proposals/chemistry/build.py --write`. It finds a course that nobody carries, a circle in the order, a Bachelor's inquiry that needs a Master's one, a name that does not exist, and a practical skill that a screen could reach and no lab practises. Only `count-isomers` is in `../levels`. The others go there once the owner has agreed.

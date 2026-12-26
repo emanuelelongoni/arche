@@ -1,4 +1,5 @@
 import Mathlib.Probability.Independence.Basic
+import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic
 
 /-!
@@ -113,20 +114,20 @@ lemma behind_lt (z : Row) {t : ℤ × ℤ} (h : t.1 ≠ t.2) :
     min t.1 t.2 < min (move z t).1 (move z t).2 := by
   have b1 := die_bounds z t.1
   have b2 := die_bounds z t.2
-  rw [move, if_neg h]
+  rw [move, ite_eq_right h]
   split_ifs <;> simp only [next] <;> omega
 
 /-- Step 1: from a distance `g` between `1` and `5` the walkers come together exactly if the die
 under the one who is behind shows `g`. -/
 lemma meet_iff (z : Row) {t : ℤ × ℤ} (h : t.1 ≠ t.2) :
     (move z t).1 = (move z t).2 ↔ die z (min t.1 t.2) = |t.1 - t.2| := by
-  rw [move, if_neg h]
+  rw [move, ite_eq_right h]
   split_ifs with c
   · rw [min_eq_left c.le, abs_of_neg (by omega)]; simp only [next]; omega
   · rw [min_eq_right (by omega), abs_of_pos (by omega)]; simp only [next]; omega
 
 lemma apart_before (z : Row) {t : ℤ × ℤ} (h : (move z t).1 ≠ (move z t).2) : t.1 ≠ t.2 := by
-  intro e; rw [move, if_pos e] at h; exact h e
+  intro e; rw [move, ite_eq_left e] at h; exact h e
 
 lemma behind_le (z : Row) (s : ℤ × ℤ) (j : ℕ) :
     min s.1 s.2 ≤ min (pair z s j).1 (pair z s j).2 := by
@@ -137,14 +138,13 @@ lemma behind_le (z : Row) (s : ℤ × ℤ) (j : ℕ) :
 lemma sum_le (z : Row) (s : ℤ × ℤ) (j : ℕ) :
     (pair z s j).1 + (pair z s j).2 ≤ s.1 + s.2 + 6 * j := by
   induction j with
-  | zero => simp [pair]
+  | zero => show s.1 + s.2 ≤ _; push_cast; omega
   | succ j ih =>
     rw [pair_succ, move]
     generalize pair z s j = t at ih ⊢
     have b1 := die_bounds z t.1
     have b2 := die_bounds z t.2
-    push_cast
-    split_ifs <;> simp only [next] <;> omega
+    split_ifs <;> (try simp only [next]) <;> push_cast <;> omega
 
 /-! ### Events that are settled by the dice before a place -/
 
@@ -171,7 +171,7 @@ lemma unread {a : ℤ} {s t : ℤ × ℤ} (ha : a ≤ min s.1 s.2) (ht : t.1 ≠
     rw [ih d x y (fun i h1 h2 => h i h1 (h2.trans lt)) rfl, ← e]
     generalize pair x s j = u at d lt le ⊢
     have hx := h _ le lt
-    rw [move, move, if_neg d, if_neg d]
+    rw [move, move, ite_eq_right d, ite_eq_right d]
     split_ifs with c
     · rw [min_eq_left c.le] at hx; simp only [next, die, hx]
     · rw [min_eq_right (by omega)] at hx; simp only [next, die, hx]
@@ -192,6 +192,7 @@ lemma FairOn.mono {B : Set ℤ} (h : FairOn μ A D) (BA : B ⊆ A) : FairOn μ B
 /-- The row of dice in the outcome `ω`. -/
 def row (D : ℤ → Ω → Fin 6) (ω : Ω) : Row := fun n => D n ω
 
+omit [MeasurableSpace Ω] in
 /-- An event settled by finitely many dice, as an event about their joint result. -/
 lemma settled_eq {a m : ℤ} {E : Set Row} (hE : Settled a m E) (T : Finset A)
     (hT : ∀ n : A, a ≤ n → n < m → n ∈ T) (aA : ∀ n, a ≤ n → n ∈ A) :
@@ -207,12 +208,13 @@ lemma settled_eq {a m : ℤ} {E : Set Row} (hE : Settled a m E) (T : Finset A)
 /-- The places `a ≤ n < m`, as places of the row. -/
 def before (a m : ℤ) (aA : ∀ n, a ≤ n → n ∈ A) : Finset A :=
   (Finset.Ico a m).attach.map
-    ⟨fun n => ⟨n, aA n (Finset.mem_Ico.1 n.2).1⟩, fun x y h => Subtype.ext (by simpa using h)⟩
+    ⟨fun n : Finset.Ico a m => (⟨n.1, aA n.1 (Finset.mem_Ico.1 n.2).1⟩ : A),
+      fun _ _ h => Subtype.ext (congrArg (fun q : A => (q : ℤ)) h)⟩
 
 lemma mem_before {a m : ℤ} (aA : ∀ n, a ≤ n → n ∈ A) (n : A) :
     n ∈ before a m aA ↔ a ≤ n ∧ (n : ℤ) < m := by
   simp only [before, Finset.mem_map, Finset.mem_attach, true_and, Subtype.exists,
-    Function.Embedding.coeFn_mk, Finset.mem_Ico]
+    Finset.mem_Ico]
   exact ⟨by rintro ⟨x, h, rfl⟩; exact h, fun h => ⟨n, h, rfl⟩⟩
 
 lemma settled_meas {a m : ℤ} {E : Set Row} (h : FairOn μ (Set.Ici a) D) (hE : Settled a m E) :
@@ -363,7 +365,7 @@ theorem no_common {a : ℤ} (h : FairOn μ (Set.Ici a) D) (j : ℕ) :
       ∀ i, a ≤ i → i ≤ a + 5 → m ∈ visits (row D ω) i} ≤ 5 * (5 / 6) ^ j := by
   have := h.indep.isProbabilityMeasure
   calc _ ≤ μ.real (⋃ i ∈ Finset.Icc (a + 1) (a + 5), Apart D (a, i) j) := by
-        refine measureReal_mono fun ω hω => ?_
+        refine measureReal_mono (fun ω hω => ?_) (measure_ne_top _ _)
         by_contra q
         simp only [Set.mem_iUnion, not_exists, Apart, Set.mem_ofPred_eq, not_not] at q
         refine hω (largest fun i hi => ?_)
@@ -423,19 +425,13 @@ theorem dice_row (h : FairOn μ {n | 1 ≤ n} D) :
   · refine lt_of_lt_of_le ?_ (co _)
     have b : μ.real {ω | ¬ ∃ m, 1 ≤ m ∧ m ≤ 1 + 3 * ((31 : ℕ) : ℤ) + 4 ∧
         ∀ i, 1 ≤ i → i ≤ 1 + 5 → m ∈ visits (row D ω) i} ≤ _ := no_common h' 31
-    have mono := measureReal_mono (μ := μ) (s := {ω | ∃ m ∈ Set.Icc (1 : ℤ) 98,
-      (∀ i ∈ Set.Icc (1 : ℤ) 6, m ∈ visits (row D ω) i) ∧
-      ∀ i ∈ Set.Icc (1 : ℤ) 6, ∀ i' ∈ Set.Icc (1 : ℤ) 6, ∀ q ≥ m,
-        q ∈ visits (row D ω) i ↔ q ∈ visits (row D ω) i'}ᶜ) (t := {ω | ¬ ∃ m, 1 ≤ m ∧
-        m ≤ 1 + 3 * ((31 : ℕ) : ℤ) + 4 ∧ ∀ i, 1 ≤ i → i ≤ 1 + 5 → m ∈ visits (row D ω) i})
-      (fun ω hω hm => by
-        obtain ⟨m, m1, m2, hm⟩ := hm
-        push_cast at m2
-        refine hω ⟨m, ⟨m1, by omega⟩, fun i hi => hm i hi.1 (by linarith [hi.2]), ?_⟩
-        intro i hi i' hi' q hq
-        rw [mem_iff (hm i hi.1 (by linarith [hi.2])) hq,
-          mem_iff (hm i' hi'.1 (by linarith [hi'.2])) hq])
-    linarith [small.1]
+    refine lt_of_lt_of_le (b := 1 - 5 * (5 / 6 : ℝ) ^ 31) (by linarith [small.1])
+      (sub_le_sub_left (le_trans (measureReal_mono fun ω hω => ?_) b) 1)
+    rintro ⟨m, m1, m2, hm⟩
+    push_cast at m2
+    refine hω ⟨m, ⟨m1, by omega⟩, fun i hi => hm i hi.1 (by linarith [hi.2]), ?_⟩
+    intro i hi i' hi' q hq
+    rw [mem_iff (hm i hi.1 (by linarith [hi.2])) hq,
+      mem_iff (hm i' hi'.1 (by linarith [hi'.2])) hq]
 
 end Arche.Lessons.Next.N12Chains.DiceRow
-#print axioms Arche.Lessons.Next.N12Chains.DiceRow.dice_row

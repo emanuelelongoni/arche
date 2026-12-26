@@ -25,10 +25,10 @@ piles:
       = e^{\pi in}$ shifts the transform by $\frac12$. So the third sum is $\sum5e^{-25\pi(k - 1/2)^2}$, and its largest
       terms are $5e^{-25\pi/4}$, less than $10^{-7}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlmostTen.lean
-      declaration: Arche.Drills.Items.AlmostTen.nearest_whole_number
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformPoissonAlmostTen2/Bells.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Bells.nearest_whole_number
+      scope: "All three series converge and round to 7, 3 and 0. For the alternating series the exact transformed sum and the maximum transformed term below 10⁻⁷ are included."
   - id: dev.ana.transform.poisson.almost-ten/exactly-the-area
     marks: {purpose: read-the-error, capability: explain, about: [ana.transform.poisson], needs: [], world: the line, load: 3,
       belief: A sum of rectangles is never exactly the area.}
@@ -54,13 +54,14 @@ piles:
     - 3
     explanation: The integral is $\hat f(0)$. The sum is $\sum\hat f(k)$. So they are equal exactly if the values $\hat
       f(k)$ with $k \ne 0$ add up to $0$. This is so in the first two cases. In the fourth both sides are $0$. In the third
-      case the integral is $0$, but the values at $k = \pm1$, $\pm2$ and so on are free. The bell $e^{-\pi x^2}$ is even,
-      and its sum is larger than $1$.
+      case the integral is $0$, but the other values need not cancel. Let $\hat f$ be a smooth bump that is $0$ outside
+      $(\frac12, \frac32)$ and has the value $1$ at $1$. Then the sum is $1$. The bell $e^{-\pi x^2}$ is even, its integral
+      is $1$, and its sum is larger than $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlmostTen.lean
-      declaration: Arche.Drills.Items.AlmostTen.exactly_the_area
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformPoissonAlmostTen2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Area.exactly_the_area
+      scope: "Poisson cancellation criterion and all five decisions, including both zeros for a difference, a frequency-gap witness with sample sum 1 and area 0, and the even Gaussian."
 - name: samples
   title: Only at the whole numbers
   show: 2
@@ -95,10 +96,10 @@ piles:
       1 - 0.3$, $1.3 = 1 + 0.3$ and $2.7 = 3 - 0.3$. The sine is $0$ at $0$, where the cosine is $1$. The frequency $0.6$
       is not of this form: at $x = 1$ its cosine is $-0.81$, and that of $0.3$ is $-0.31$, rounded.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlmostTen.lean
-      declaration: Arche.Drills.Items.AlmostTen.same_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformPoissonAlmostTen2/Aliases.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Aliases.same_values
+      scope: "All five sample comparisons. The file also proves the full integer-translate or reflected-translate classification and the rounded cosine bounds."
   - id: dev.ana.transform.poisson.almost-ten/rebuild
     marks: {purpose: rebuild-from-values, capability: apply, about: [ana.transform.sampling], needs: [], world: the line,
       load: 3, belief: Between the whole numbers $f$ is the mean of the neighbouring values.}
@@ -117,7 +118,7 @@ piles:
       on the interval. This is $0$ at $\pm\frac12$, as it must be. And $f(\frac12) = 2s(\frac12) + s(-\frac12) + s(\frac32)
       = \frac4\pi + \frac2\pi - \frac2{3\pi} = \frac{16}{3\pi}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlmostTen.lean
-      declaration: Arche.Drills.Items.AlmostTen.rebuild
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformPoissonAlmostTen2/Reconstruction.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Reconstruction.rebuild
+      scope: "For every continuous spectrum supported in the stated interval, the samples imply g(0)=4, g(1/4)=2 and f(1/2)=16/(3π) with unique numerator 16."

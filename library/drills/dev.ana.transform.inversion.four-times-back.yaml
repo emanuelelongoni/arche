@@ -23,10 +23,10 @@ piles:
     explanation: The transform of $f(2x)$ is $\frac12\hat f(\frac\xi2)$, at $\xi = 2$ this is $\frac12\hat f(1)$. The shift
       by $5$ gives the factor $e^{-10\pi i} = 1$ at $\xi = 1$. And the transform of $e^{2\pi ix}f(x)$ is $\hat f(\xi - 1)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourTimesBack.lean
-      declaration: Arche.Drills.Items.FourTimesBack.read_the_table
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformInversionFourTimesBack2/Rules.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack2.Rules.read_the_table
+      scope: "All three transform values by scaling, shifting and modulation, with a witness to the input hypotheses."
   - id: dev.ana.transform.inversion.four-times-back/what-the-transform-keeps
     marks: {purpose: use-the-table, capability: recognise, about: [ana.transform.rules], needs: [], world: the line, load: 2,
       belief: A positive function has a positive transform.}
@@ -51,13 +51,13 @@ piles:
     - 2
     explanation: 'A shift gives a factor of absolute value $1$. If $f$ is real and even, the parts with $\sin$ cancel, and
       $\hat f(\xi) = \int f(x)\cos(2\pi\xi x)\,dx$. The transform of $f''$ is $2\pi i\xi\hat f(\xi)$, which is $0$ at $0$:
-      the integral of a derivative over the line is $0$. For the fourth statement shift the bell. For the last one, $f(2x)$
-      has the value $\frac12\hat f(0)$ at $0$.'
+      the integral of a derivative over the line is $0$. For the fourth statement shift the bell. For the last one, the transform of
+      $f(2x)$ has the value $\frac12\hat f(0)$ at $0$, which is $\frac12$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourTimesBack.lean
-      declaration: Arche.Drills.Items.FourTimesBack.what_the_transform_keeps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformInversionFourTimesBack2/Rules.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack2.Rules.what_the_transform_keeps
+      scope: "All five options, including a positive Gaussian translate with negative transform value and the scaled transform at zero."
 - name: twice
   title: There and there again
   show: 1
@@ -83,10 +83,10 @@ piles:
     explanation: $T^2f$ is the mirror image $f(-x)$, and $T^4f = f$. So $T^6f = T^2f$, and at $-1$ this is $f(1)$. The integral
       of $\hat f$ is the way back at $x = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourTimesBack.lean
-      declaration: Arche.Drills.Items.FourTimesBack.many_times
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformInversionFourTimesBack2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack2.Powers.many_times
+      scope: "Second, fourth and sixth transform values and integral of the first transform via Schwartz inversion."
 - name: quarter
   title: What the operation does to all of them
   show: 3
@@ -121,10 +121,10 @@ piles:
       the last map has $c = 0$. A shift commutes with differentiating, but turns $xf(x)$ into $(x - 1)f(x - 1)$. Mirroring
       changes the sign of the derivative and of $x$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourTimesBack.lean
-      declaration: Arche.Drills.Items.FourTimesBack.which_commute
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformInversionFourTimesBack2/Powers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack2.Powers.which_commute
+      scope: "Both commutation requirements tested for all five choices. Excludes shift and reflection using coordinate multiplication on a Gaussian, without classifying arbitrary operators."
   - id: dev.ana.transform.inversion.four-times-back/coordinates
     marks: {purpose: use-eigenvectors, capability: apply, about: [ana.transform.hermite], needs: [], world: the line, load: 2,
       belief: Applying the transform twice changes no Hermite function.}
@@ -141,10 +141,10 @@ piles:
     explanation: $T$ multiplies $h_0$, $h_1$, $h_2$ by $1$, $-i$, $-1$. Twice this gives $1$, $-1$, $1$. In accord with
       this $h_0$ and $h_2$ are even, and $h_1$ is odd.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourTimesBack.lean
-      declaration: Arche.Drills.Items.FourTimesBack.coordinates
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformInversionFourTimesBack2/Coordinates.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack2.Coordinates.coordinates
+      scope: "Unique complex coordinates after two transforms of the given Hermite combination, using the actual ladder functions."
   - id: dev.ana.transform.inversion.four-times-back/what-is-kept
     marks: {purpose: tell-lengths-apart, capability: recognise, about: [ana.transform.plancherel], needs: [], world: the
         line, load: 3, belief: The transform keeps every kind of size.}
@@ -172,7 +172,7 @@ piles:
       and its transform $\frac12e^{-\pi\xi^2/4}$ has the integral $1$. For the last one, $T(f + Tf) = Tf + T^2f$, and this
       is $f + Tf$ only if $f$ is even.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourTimesBack.lean
-      declaration: Arche.Drills.Items.FourTimesBack.what_is_kept
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaTransformInversionFourTimesBack2/Sizes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack2.Sizes.what_is_kept
+      scope: "All five options, including the exact squeezed Gaussian transform and integrals, and the evenness criterion with a non-even counterexample."

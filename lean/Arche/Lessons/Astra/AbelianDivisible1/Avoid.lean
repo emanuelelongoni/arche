@@ -17,8 +17,8 @@ private theorem multiple {D M : AddSubgroup G} (hm : Maximal (fun M => Disjoint 
     (g : G) (hg : g ∉ M) : ∃ k : ℤ, k • g ∈ D ⊔ M ∧ k • g ∉ M := by
   by_contra! no
   apply hg
-  apply hm.2 (b := M ⊔ zmultiples g) _ le_sup_left
-  · exact le_sup_right (mem_zmultiples g)
+  refine hm.2 (show Disjoint (M ⊔ zmultiples g) D from ?_) le_sup_left
+    ((le_sup_right : zmultiples g ≤ M ⊔ zmultiples g) (mem_zmultiples g))
   apply AddSubgroup.disjoint_def.mpr
   intro x hx hd
   obtain ⟨m,hmm,z,hz,rfl⟩ := mem_sup.mp hx
@@ -33,7 +33,7 @@ private theorem primeStep {D M : AddSubgroup G} (hm : Maximal (fun M => Disjoint
   let S := D ⊔ M
   let q := QuotientAddGroup.mk' S
   let n := addOrderOf (q g)
-  obtain ⟨k,hk,hne⟩ := multiple hm g (fun h => hg (le_sup_right h))
+  obtain ⟨k,hk,hne⟩ := multiple hm g (fun h => hg ((le_sup_right : M ≤ D ⊔ M) h))
   have kn : k ≠ 0 := by rintro rfl; simp at hne
   have dvd : (n : ℤ) ∣ k := by
     apply addOrderOf_dvd_iff_zsmul_eq_zero.mpr
@@ -66,17 +66,17 @@ private theorem fills (D : AddSubgroup G) (hd : Divisible D)
   have ez : p • (z : G) = d := congrArg Subtype.val hz
   let y := x - (z : G)
   have hy : y ∉ D ⊔ M := fun he => hx (by
-    simpa [y] using (D ⊔ M).add_mem he (le_sup_left z.property))
+    simpa [y] using (D ⊔ M).add_mem he ((le_sup_left : D ≤ D ⊔ M) z.property))
   have py : (p : ℤ) • y ∈ M := by
     rw [natCast_zsmul, show y = x - z.val from rfl, smul_sub,ez,← eq,add_sub_cancel_left]
     exact hmM
-  obtain ⟨k,hk,hne⟩ := multiple hm y (fun he => hy (le_sup_right he))
+  obtain ⟨k,hk,hne⟩ := multiple hm y (fun he => hy ((le_sup_right : M ≤ D ⊔ M) he))
   have nd : ¬ (p : ℤ) ∣ k := by
     rintro ⟨b,rfl⟩
     exact hne (by rw [mul_comm,mul_smul]; exact M.zsmul_mem py b)
   obtain ⟨a,b,hab⟩ := (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr nd
   apply hy
-  have sum := (D ⊔ M).add_mem ((D ⊔ M).zsmul_mem (le_sup_right py) a)
+  have sum := (D ⊔ M).add_mem ((D ⊔ M).zsmul_mem ((le_sup_right : M ≤ D ⊔ M) py) a)
     ((D ⊔ M).zsmul_mem hk b)
   rwa [← mul_smul,← mul_smul,← add_smul,hab,one_smul] at sum
 

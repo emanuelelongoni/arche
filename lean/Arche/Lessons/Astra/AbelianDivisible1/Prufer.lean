@@ -180,10 +180,74 @@ lemma divP : Divisible (P p) := by
   congr 1
   have ne : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
   field_simp
+  ring
 
-#check Nat.card_congr
-#check AddSubgroup.eq_of_le_of_card_ge
-#check AddSubgroup.card_addSubgroup_dvd_card
-#check AddSubgroup.card_addSubgroup_le_card
-#check AddSubgroup.card_le_card_of_le
-#check Equiv.subtypeEquiv
+
+lemma strict : StrictMono (L p hp) := by
+  apply Monotone.strictMono_of_injective
+  · intro i j h x hx
+    rw [layer,← addOrderOf_dvd_iff_nsmul_eq_zero] at hx ⊢
+    exact hx.trans (pow_dvd_pow p h)
+  · intro i j h
+    have e := congrArg (fun H : AddSubgroup (P p) => Nat.card H) h
+    rw [card,card] at e
+    exact Nat.pow_right_injective hp.two_le e
+
+lemma cover (x : P p) : ∃ k, x ∈ L p hp k := by
+  obtain ⟨k,h⟩ := x.property
+  exact ⟨k,(layer p hp _ _).mpr (Subtype.ext h)⟩
+
+lemma finiteL (k : ℕ) : Finite (L p hp k) :=
+  Nat.finite_of_card_ne_zero (by rw [card]; exact pow_ne_zero _ hp.ne_zero)
+
+lemma zeroL : L p hp 0 = ⊥ := by ext x; simp [layer]
+
+lemma proper (H : AddSubgroup (P p)) (hh : H ≠ ⊤) : ∃ k, H = L p hp k := by
+  classical
+  have omitted : ∃ k, ¬ L p hp k ≤ H := by
+    by_contra! h
+    apply hh
+    refine eq_top_iff.mpr (fun x _ => ?_)
+    obtain ⟨k,hk⟩ := cover p hp x
+    exact h k hk
+  obtain ⟨k,hk⟩ : ∃ k, Nat.find omitted = k+1 := Nat.exists_eq_succ_of_ne_zero fun e => by
+    apply Nat.find_spec omitted
+    rw [e,zeroL]
+    exact bot_le
+  refine ⟨k, le_antisymm ?_ (not_not.mp (Nat.find_min omitted (by omega)))⟩
+  intro x hx
+  obtain ⟨j,hj⟩ := primary p hp x
+  have mem := (layer p hp j x).mpr (addOrderOf_dvd_iff_nsmul_eq_zero.mp hj.dvd)
+  have := finiteL p hp j
+  have eg : zmultiples x = L p hp j := eq_of_le_of_card_ge (zmultiples_le.mpr mem)
+    (by rw [Nat.card_zmultiples,hj,card])
+  have e : j ≤ k := by
+    by_contra! h
+    apply Nat.find_spec omitted
+    refine ((strict p hp).monotone (show Nat.find omitted ≤ j by omega)).trans ?_
+    rwa [← eg,zmultiples_le]
+  exact (strict p hp).monotone e mem
+
+lemma count (x : P p) (n : ℕ) (hn : 0 < n) :
+    Nat.card {y : P p // n • y = x} = p^(n.factorization p) := by
+  obtain ⟨z,hz⟩ := divP p hp n hn x
+  change n • z = x at hz
+  rw [← card p hp (n.factorization p)]
+  apply Nat.card_congr
+  refine Equiv.subtypeEquiv (Equiv.subRight z) (fun y => ?_)
+  change n • y = x ↔ y-z ∈ L p hp _
+  obtain ⟨k,e⟩ := primary p hp (y-z)
+  rw [layer,← addOrderOf_dvd_iff_nsmul_eq_zero,e,pow_dvd_pow_iff_le_right hp.one_lt,
+    ← hp.pow_dvd_iff_le_factorization hn.ne',← e,addOrderOf_dvd_iff_nsmul_eq_zero,smul_sub,hz,
+    sub_eq_zero]
+
+lemma quotient (k : ℕ) : Nonempty ((P p ⧸ L p hp k) ≃+ P p) := by
+  let f := nsmulAddMonoidHom (α := P p) (p^k)
+  have e : L p hp k = f.ker := AddSubgroup.ext (layer p hp k)
+  rw [e]
+  exact ⟨QuotientAddGroup.quotientKerEquivOfSurjective f (divP p hp _ (pow_pos hp.pos _))⟩
+
+#check AddSubgroup.subtypeEquivOfEq
+#check AddSubgroup.topEquiv
+#check AddSubgroup.card_eq_one
+#check Infinite.of_injective

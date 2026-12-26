@@ -15,7 +15,8 @@ theorem certificate (hN : 1 < Nat.card G) :
   · refine ⟨Or.inl he, Or.inl ?_⟩
     have facts := (polesOfRotationGroup G).2.1
     have axis (g) (hg : g ∈ G) (hne : g ≠ 1) : fixed g = poles G := by
-      apply Set.eq_of_subset_of_ncard_le (fun _ hx => ⟨g,hg,hne,hx⟩) _ facts.2.1
+      refine Set.eq_of_subset_of_ncard_le ?_ ?_ facts.2.1
+      · exact fun _ hx => ⟨g,hg,hne,hx⟩
       obtain ⟨p,hp,e⟩ := facts.1 g hg hne
       rw [e,Set.ncard_pair hp,Set.ncard]
       exact ht.le

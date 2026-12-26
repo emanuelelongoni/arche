@@ -17,7 +17,6 @@ theorem certificate :
     unfold count
     push_cast
     field_simp
-    <;> ring
   · intro a b c p q r h ha hb hc
     rw [(girard zero_lt_one h).2.2.2.2.2.2,ha,hb,hc]
     ring

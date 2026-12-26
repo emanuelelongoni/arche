@@ -59,7 +59,7 @@ theorem balance {V : Type*} [Fintype V] [Nonempty V] (m : V → V → ℕ)
   · obtain ⟨g,e,he,_⟩ := extended hs hz hc hd h
     exact ⟨g,e,he⟩
 
-attribute [local instance 2000] Fintype.ofFinite
+attribute [local instance 10] Fintype.ofFinite
 theorem matrices (G : Subgroup SU2) [Finite G] (c : G) (hc : c.1.1 = -1) :
     (∀ i : Irr ℂ G, 2 * deg i = ∑ j, mult G i j * deg j) ∧
     (∀ i, mult G i i = 0) ∧ (∀ i j, mult G i j = mult G j i) ∧

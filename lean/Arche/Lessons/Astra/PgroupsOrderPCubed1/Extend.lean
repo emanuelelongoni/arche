@@ -47,16 +47,16 @@ private lemma shear {M : Type*} [CommGroup M] [Finite M] (sz : Nat.card M = p ^ 
     by_contra! h
     have : Nat.card M = 1 := Nat.card_eq_one_iff_unique.mpr ⟨h, inferInstance⟩
     exact (one_lt_pow₀ hp.out.one_lt (by decide : (2 : ℕ) ≠ 0)).ne (this.symm.trans sz)
-  let f : Module.End (ZMod p) (Additive M) :=
-    (MonoidHom.toAdditive A.toMonoidHom).toZModLinearMap p
-  have fp (x : Additive M) : f^[p] x = x := by
-    have eval (n : ℕ) : f^[n] x = Additive.ofMul ((A ^ n) x.toMul) := by
+  have fp (x : M) : A^[p] x = x := by
+    have eval (n : ℕ) : A^[n] x = (A ^ n) x := by
       induction n with
       | zero => rfl
       | succ n ih => rw [pow_succ', Function.iterate_succ_apply', ih]; rfl
     rw [eval, ap]
     rfl
-  have hz := plane (V := Additive M) sz f fp (Additive.ofMul v)
+  have hz := plane (V := Additive M) (p := p) sz
+    ((MonoidHom.toAdditive A.toMonoidHom).toZModLinearMap p) (fun x => fp x.toMul)
+    (Additive.ofMul v)
   change A (A v / v) = A v / v at hz
   simpa [div_eq_mul_inv] using hz
 

@@ -1,0 +1,22 @@
+id: alg.corners.fibre-product
+kind: statement
+cluster: alg-corners
+status: draft
+title: Blocks along a common quotient
+gist: If three corners force the fourth, a subalgebra of a product of two algebras consists of the pairs with the
+  same value in a common quotient.
+body: |-
+  Let $\mathcal V$ be a variety with the properties of [[alg.corners.rectangles]]. Let $A,B$ belong to $\mathcal V$, and let $R$ be a subalgebra of $A\times B$ such that each $a\in A$ and each $b\in B$ occurs in a pair of $R$. Then there are an algebra $C$ and surjective homomorphisms $f:A\to C$ and $g:B\to C$ with
+  $$R=\{(a,b)\in A\times B:f(a)=g(b)\}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.rectangles
+  capability: read
+  reason: The condition on three corners.
+relations:
+- relation: generalises
+  target: grp.products.goursat
+  reason: The case of groups, there with all data counted.

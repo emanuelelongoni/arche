@@ -1,0 +1,147 @@
+title: What equations know
+question: What does a class of algebras lose and gain when it is described by equations?
+answer: >-
+  Birkhoff's theorem says which classes of algebras can be described by equations. They are those that contain with their members all parts, all images and all products. So a class that breaks one of these cannot be described, and for products no additional name for an operation can help. A class that can be described has free algebras, and the question whether an equation holds in all its members becomes a question about one free algebra. In this way one short expression says that three corners force the fourth, and another one says that it is enough to look at two places at a time. Classes of finite algebras may need endless lists of equations that hold from some point on.
+belongs: >-
+  A reading belongs if it draws a consequence for a whole class from the fact that equations describe it, or shows that they cannot. What an equation is, how one derives another and the proof of Birkhoff's theorem belong with laws and with the two orders. The isomorphism theorems for all algebras belong with structures, and which lattices are distributive belongs with lattices.
+readings:
+  - id: which-names-help
+    question: Can one always find equations if one may name more operations?
+    role: spine
+    answer: >-
+      Sometimes. An equation cannot say that something exists, but it can speak of what has a name. If every element has exactly one square root, a symbol for it and two equations describe the class. But no name helps against sizes. A class described by equations contains with two algebras also their product, so its finite sizes can be multiplied. The sizes of the finite fields cannot.
+    opening: >-
+      There is a field with $2$ elements and one with $3$, and there is none with $6$. People have tried to describe the fields by equations. The trouble seems to be that $0$ has no inverse, so put $0^{-1}=0$ and write $x\cdot x^{-1}\cdot x=x$. This holds in every field. Will one more clever operation and a few more equations do it? Why is there no field with $6$ elements, and what does this have to do with the question?
+    able:
+      - lead out of a class by a part, an image or a product
+      - turn the sentence that there is exactly one solution into a symbol and equations
+      - show by sizes that no choice of symbols will do
+    needs:
+      laws/what-a-law-survives: Laws hold in parts, images and products.
+      two-orders/laws-and-models: Birkhoff's theorem, by which nothing else is needed.
+    helps:
+      structures/named-operations: What counts as a part depends on the named operations.
+    atoms: [alg.universal.birkhoff, alg.corners.sizes]
+    shows:
+      proofs: [alg.corners.sizes.proof]
+      examples: [alg.corners.eg-square-roots, alg.corners.false-more-names.witness]
+      refutes: [alg.corners.false-more-names]
+    leads:
+      varieties/must-there-be-one-formula: So far equations described a class. What can one expression do for all of its members?
+      varieties/what-finite-things-obey: The groups whose order is a power of $2$ are closed under parts, images and the product of two, but not under infinite products. What takes the place of equations there?
+      best-solution/no-best: Every group has a largest quotient in a class of groups that contains all parts and products of its members. Images are not needed for this.
+    note: >-
+      That the fields are no class described by equations is known from the reading on what a law survives. New is that no further name helps. The wrong turn is the one of the opening. All these equations hold in $\mathbb F_2\times\mathbb F_3$ as well, where $(1,0)\cdot(0,1)=0$. A name helps where the axioms say that something exists. The axiom on inverses says that $x=0$ or $x$ has an inverse, and in a product each component may choose for itself. Recall Birkhoff's theorem in words and do not prove it again. The step that teaches most is that the second equation, $r(xx)=x$, already gives that the root is the only one. Then look once more at $\mathbb Z$ inside $\mathbb Q$. With the name for the half it is no longer a part, and $\mathbb Q/\mathbb Z$ is no longer an image. Two lines on why $6$ is no size of a field are on the page. The picture shows the set $\mathbb Q$ twice with a different box of tools. With the first box $\mathbb Z$ is closed, and with the second it is not. Close with x.alg.corners.names.
+
+  - id: what-finite-things-obey
+    question: Which laws describe the finite things of a kind?
+    role: bridge
+    joins: [finite-memory]
+    answer: >-
+      Often the laws that hold for all of them do not describe them, but an endless list does, of which each satisfies all laws from some point on. Take a class of finite algebras with finitely many operations that is not empty and that contains all parts and images of its members and the products of any two. Then there is a sequence of equations such that a finite algebra belongs to the class exactly if it satisfies all but finitely many of them. For monoids such classes say something about languages, since every language that an automaton can read has a smallest finite monoid.
+    opening: >-
+      Which laws in one letter hold in all groups whose order is a power of $2$? Only $x^0=e$, because $x^k=e$ fails for $k\ge1$ in a cyclic group with $2^n>k$ elements. So laws in one letter cannot tell these groups from the group with three elements. Now read the list $x^2=e$, $x^4=e$, $x^8=e$, and so on. What does a group with $2^n$ elements do with this list? And what does the group with three elements do? In the same way one can describe what some machines with a finite memory can recognise.
+    able:
+      - write an endless list for a class of finite groups or monoids
+      - show that a class of finite algebras has no list by leading out of it with a product of two
+      - find the smallest monoid of a simple language and test it with a list
+    needs:
+      two-orders/laws-and-models: Birkhoff's theorem.
+      laws/nothing-equal-without-reason: Free algebras, and that they lie in a product.
+      laws/compose-from-few: The free algebra of a finite algebra on finitely many letters is finite.
+      finite-memory/what-word-does: The monoid of a language.
+    atoms: [alg.corners.finite-members, logic.finite.syntactic]
+    shows:
+      proofs: [alg.corners.finite-members.proof]
+      examples: [alg.corners.eg-lists]
+    leads:
+      finite-memory/what-pattern-says: Patterns with "or", "followed by" and repetition describe all regular languages. If one allows "not" and forbids repetition, one gets by a theorem of Schützenberger exactly the regular languages whose monoid satisfies $x^{n+1}=x^n$ from some $n$ on. That page does not treat this.
+      nilpotent/how-many-ways-can-finite: The finite nilpotent groups. Their list consists of the laws of groups, repeated again and again, and of the laws that longer and longer commutators are $e$.
+    note: >-
+      A group with $2^n$ elements breaks at most finitely many of the laws in the list. The group with three elements breaks every one. The wrong turn is to repeat Birkhoff's proof. There every algebra is an image of a free one, and the free one lies in a product. Here this product has infinitely many factors, and the class has only finite members. The repair is the proof that teaches most. Take only $n$ letters and only the first $n$ members, and write down the table of the free algebra that arises, which is finite. Then a finite algebra that satisfies this list and has at most $n$ elements is an image of it. Say why the group laws are repeated in the lists. If each stood there only once, its failure would not count. The theorem of Schützenberger is quoted with its year, 1965, and not proved. What is worked out is the example of the words of even length, whose monoid is a group with two elements and breaks every one of these laws. The picture shows a staircase of classes, each with its own finite list, and one algebra that stands on all steps from some step on. Close with x.alg.corners.lists.
+
+  - id: must-there-be-one-formula
+    question: If three corners always force the fourth, must one formula compute it?
+    role: spine
+    answer: >-
+      Yes, if the class is described by equations. Suppose that for every algebra $R$ of pairs in it three corners $(a,c)$, $(b,c)$ and $(b,d)$ in $R$ force the fourth one, $(a,d)$. Then there is one expression $p$ with $p(x,y,y)=x$ and $p(x,x,y)=y$ for all members. One finds it by asking the free algebra on two letters. For groups it is $xy^{-1}z$. It is the same to say that any two congruences can be exchanged. Then an algebra of pairs consists of blocks along a common quotient, if every element of both sides occurs in it.
+    opening: >-
+      Take the pairs $(m,n)$ of whole numbers with $m\le n$. If you add two of them, you get another one. The pairs $(0,0)$, $(0,1)$ and $(1,1)$ are three corners of a rectangle, and the fourth, $(1,0)$, is missing. Now take a set of pairs that is closed under subtraction too. Then the fourth corner is never missing, because $(a,c)-(b,c)+(b,d)=(a,d)$. So one formula fills all these corners. Think of any other kind of algebra that is described by equations. If in it three corners always force the fourth, must there be a formula that does it?
+    able:
+      - compute the fourth corner with a given expression, also in a Latin square
+      - show with a single relation that a class has no such expression
+      - describe an algebra of pairs in which every element of both sides occurs by a common quotient
+      - find a term by asking the free algebra whether it must contain an element
+    needs:
+      structures/two-quotients: The fourth corner in a group, and the chain in which it stays empty.
+      structures/classes-that-calculate: Congruences.
+      laws/nothing-equal-without-reason: The free algebra on two letters. An equation between its letters holds everywhere in the class.
+      laws/words-with-values: What a set of elements generates consists of the values of terms.
+    helps:
+      direct/subgroups: Subgroups of a product of two groups.
+    atoms: [alg.corners.rectangles, alg.corners.fibre-product, alg.universal.malcev]
+    shows:
+      proofs: [alg.corners.rectangles.proof, alg.corners.fibre-product.proof]
+      examples: [alg.corners.eg-latin]
+    leads:
+      jordan-holder/how-same-argument-used-for: For groups and modules congruences can be exchanged. There two complete dismantlings, if there are any, give the same pieces.
+      lattices/which-lattices-have-dimension: If any two congruences on an algebra can be exchanged, their lattice is modular.
+      varieties/when-two-at-a-time-enough: What does the opposite rule say, where the two equal entries win and not the third one?
+    note: >-
+      Say how this continues the page with the table of two congruences. There the corners were elements, and here they are the places that are taken. The main example are Latin squares with three operations, the product and the two divisions. They have no neutral element, and brackets may matter. The wrong turn is $(x/y)z$, which imitates $xy^{-1}z$. It satisfies the first equation and not the second, as the square $-x-y$ modulo $3$ shows. The other bracket, $x(y\backslash z)$, satisfies only the second. Repair it by putting $x/(y\backslash y)$ in the place of $x$. Do not speak of rectangles inside the table of a Latin square. There the three entries do not determine the fourth. The proof that teaches most is Step 3 of alg.corners.rectangles.proof. Put the three pairs $(x,x)$, $(x,y)$ and $(y,y)$ of letters into the relation and ask whether $(y,x)$ must be in it. If yes, then because a term says so, and this term is the formula. Keep the order of the three pairs, since the next page does the same with three places. Then ask where it was used that the class is described by equations. The finite Latin squares with the product alone also force the fourth corner, and they have no formula, but they are no such class. In a finite one a set of pairs that is closed under the product is closed under the divisions. In $\mathbb Z/n$ with the addition a formula would be $\alpha x+\beta y+\gamma z$ with $\alpha,\beta,\gamma\ge0$, the same for all $n$. Then $p(x,y,y)=x$ gives $\beta+\gamma=0$, so $p(x,x,y)$ does not depend on $y$. Show Step 1 first, read it backwards, and let the reader do Step 2 with a drawing. The equivalence with exchanged congruences is an older theorem. Show Steps 2 and 3 of alg.universal.malcev.proof, since the common quotient needs that $\alpha\circ\beta$ is a congruence, and leave out Step 1. For alg.corners.fibre-product let the reader see first that two rows with a common column are equal. The proof says the same with congruences. The picture shows the pairs of remainders of $0,\dots,11$ modulo $4$ and modulo $6$, not sorted. For part (a) of the last problem the reader may move rows and columns in it until two full blocks appear. Beside it stands the chain $0<1<2$ in a square of four places. Close with x.alg.corners.fourth.
+
+  - id: when-two-at-a-time-enough
+    question: When is it enough to check two at a time?
+    role: spine
+    answer: >-
+      When there is a rule for a vote. If an expression $m$ returns the majority, that is $x$ whenever at least two of its three entries are $x$, then every algebra of finite rows, with entries from algebras of the class, is known from its pairs of places. In a class described by equations the converse holds too. Lattices have such an expression, and groups do not. The same vote gives finitely many intervals a common point if each two of them meet.
+    opening: >-
+      Three people are each free for one unbroken stretch of the day. Any two of them can meet. Then all three can meet at once. Now let Ada come on Monday and Tuesday, Ben on Tuesday and Wednesday, and Cleo on Monday and Wednesday. Any two of them can meet, and all three never. Is it the unbroken stretch that makes the difference? Here is a case without days. Of two lamps it is said that the first is off, that the second is off, and that exactly one is on. Again each two of the three can be true, and not all three. What do stretches have that these conditions do not have?
+    able:
+      - find a common solution from three partial ones by a vote
+      - show by one relation that a class has no expression for the majority
+      - tell whether a set of rows of zeros and ones is given by conditions on two places
+    needs:
+      varieties/must-there-be-one-formula: How the free algebra answers with a term.
+      two-orders/best-bounds: The supremum of two elements, used for two congruences.
+      structures/named-operations: Lattices as algebras with two operations.
+      structures/classes-that-calculate: Congruences.
+    helps:
+      two-orders/operations-and-relations: Which conditions are respected by an operation.
+    atoms: [alg.corners.pairs, alg.corners.common-point, alg.corners.distributive-congruences]
+    shows:
+      proofs: [alg.corners.pairs.proof, alg.corners.common-point.proof, alg.corners.distributive-congruences.proof]
+      examples: [alg.corners.eg-two-values]
+    leads:
+      helly/what-few-points-decide: On a line pairs are enough for finitely many intervals, by the vote of this page. In the plane the three sides of a triangle meet in pairs only, and one must ask for three at a time. This has another proof.
+      hard/how-near-are-easy-and-hard: If each place has only two values, conditions on two places are easy to solve together, and conditions on three places can be as hard as anything in NP.
+      varieties/can-different-things-obey-same-laws: With a majority the congruences form a distributive lattice. What does this say about algebras that cannot be taken apart?
+    note: >-
+      The wrong turn is that unbroken stretches are the reason. It is better to ask for a rule. Let $a$ be a time that suits the first two people, $b$ one for the last two and $c$ one for the first and the last. The middle one of $a,b,c$ suits everybody, since each person has two of the three. For the lamps no rule can do this. Each condition is closed under the vote of three of its own members, but here two members and any third state would have to give a member. The vote of $00$, $10$ and $01$ is $00$, which breaks the last condition. The proof that teaches most is Step 1 of alg.corners.pairs.proof, three candidates with one fault each. Set Step 2 beside the step with the free algebra of the last page. Write each time the entries at one place as a row. There the rows were $xxy$ and $xyy$ and the answer was $y$ and $x$. Here they are $xxy$, $xyx$ and $yxx$, and the answer is $x$ three times. Prove the statement on congruences last. Three lines with a chain are enough. In a margin say that solving congruences in whole numbers also works in pairs, although no expression in the ring $\mathbb Z$ gives a majority. The picture shows a cube with the four corners that satisfy $x+y+z=0$ modulo $2$. On three faces its shadow is the full square. Close with x.alg.corners.meetings.
+
+  - id: can-different-things-obey-same-laws
+    question: Can two different finite things obey exactly the same laws?
+    role: tangent
+    answer: >-
+      Yes. The group of the symmetries of a square and the quaternion group satisfy the same equations, and neither can be taken apart. If there is an expression for the majority, this cannot happen. Then two finite algebras that cannot be taken apart and have the same laws are isomorphic. More precisely, every such algebra with the laws of $A$ is an image of a part of $A$.
+    opening: >-
+      The symmetries of a square and the quaternions $\pm1,\pm i,\pm j,\pm k$ both form a group with eight elements. In the first one five elements have order $2$, and in the second only one. Find an equation, in as many letters as you like, that holds in one of the groups and not in the other.
+    able:
+      - show that two groups have the same laws by building each from the other
+      - find the irreducible algebras that satisfy the laws of a small lattice
+      - conclude from a theorem that a law exists without writing it down
+    needs:
+      varieties/when-two-at-a-time-enough: An expression for the majority makes the congruences distributive.
+      structures/smallest-pieces: Algebras that cannot be taken apart have a least congruence other than equality.
+      laws/nothing-equal-without-reason: The free algebra lies in a product.
+    helps:
+      convergence/what-if-a-filter-decides-everything: Filters that decide about every set.
+    atoms: [alg.corners.small-pieces]
+    shows:
+      proofs: [alg.corners.small-pieces.proof]
+      examples: [alg.corners.eg-square-quaternions]
+    leads:
+      characters/what-table-knows: The two groups with eight elements also have the same table of characters. This is only alike. The page here does not give it.
+      lattices/which-pictures-forbidden: The pentagon and the diamond have different laws, in both directions. Which lattices contain neither of them?
+    note: >-
+      There is no such equation. Say so soon after the opening. Say also that groups have no expression for the majority, so the theorem does not speak of them. The wrong turn is that the four additional elements of order $2$ must show in some law. A law is a sentence about all values, and it cannot say how many of them solve an equation. Give the quaternions an element $t$ that commutes with everything and has the square $-1$. Then $it$ has order $2$, and with $j$ it generates the symmetries of the square. The same trick leads back. The proof that teaches most is the one of alg.corners.small-pieces. An algebra with the laws of $A$ is a quotient of an algebra of families in $A$. Ask which sets of places decide, that is, for which sets families that agree there become equal in the quotient. The distributive law, together with the fact that the quotient cannot be taken apart, says that of two sets whose union decides one decides already. Two decisive sets may still have no place in common, as in the diagonal of $A\times A$. So choose by Zorn's lemma a largest filter of decisive sets. Of a set and its complement it contains exactly one. Now the places can vote, and as $A$ is finite, the vote reads off one value. Introduce the filter in this way, without any theory. Then x.alg.corners.same-laws shows what the theorem gives for free. There are laws that tell the pentagon and the diamond apart, and nobody had to find them. The picture shows families as columns over the places, with a decisive set of places on which a column has a single value.

@@ -1,0 +1,35 @@
+id: alg.corners.rectangles
+kind: statement
+cluster: alg-corners
+status: draft
+title: Three corners force the fourth
+gist: A class described by equations has a term with p(x,y,y) = x and p(x,x,y) = y exactly if in each subalgebra
+  of a product of two members three corners of a rectangle force the fourth.
+body: |-
+  For a variety $\mathcal V$ the following are equivalent.
+
+  (a) There is a term $p(x,y,z)$ such that $p(x,y,y)\approx x$ and $p(x,x,y)\approx y$ hold in $\mathcal V$.
+
+  (b) For all $A,B$ in $\mathcal V$ and every subalgebra $R$ of $A\times B$: if $(a,c)$, $(b,c)$ and $(b,d)$ belong to $R$, then $(a,d)$ belongs to $R$.
+
+  (c) For every $A$ in $\mathcal V$ every subalgebra of $A\times A$ that contains all pairs $(a,a)$ is a congruence on $A$.
+
+  (d) For every $A$ in $\mathcal V$ and all congruences $\alpha,\beta$ on $A$ we have $\alpha\circ\beta=\beta\circ\alpha$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.malcev
+  capability: read
+  reason: Congruences that permute, and the term p.
+- atom: alg.universal.free
+  capability: read
+  reason: The free algebra on two letters.
+relations:
+- relation: illuminates
+  target: alg.universal.malcev
+  reason: Two more forms of the same condition.
+- relation: contrasts-with
+  target: alg.corners.pairs
+  reason: There a term with the opposite rule says that pairs are enough.

@@ -1,0 +1,27 @@
+id: geo.walls.simple
+kind: statement
+cluster: geo-walls
+status: draft
+title: Three ways to say that a polytope is simple
+gist: It is the same to count d facets or d edges at each corner, and then each set of edges at a corner spans a
+  face.
+body: |-
+  Let $P\subseteq\mathbb R^d$ be a polytope of dimension $d\ge1$. The following are equivalent.
+
+  (a) Each vertex lies in exactly $d$ facets.
+
+  (b) Each vertex lies on exactly $d$ edges.
+
+  (c) $P$ is simple as defined in [[geo.polytopes.dehn-sommerville]]. That is, (b) holds, and each choice of $k$ edges at a vertex belongs to exactly one face of dimension $k$ that contains the vertex and has exactly these edges at it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.dehn-sommerville
+  capability: read
+  reason: It defines simple polytopes.
+relations:
+- relation: uses
+  target: geo.walls.facets
+  reason: At each corner there are at least d facets and at least d edges.

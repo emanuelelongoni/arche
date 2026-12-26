@@ -47,18 +47,23 @@ annotations:
   uses_note:
   - '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]].'
   packaging:
-  - Direct. The same argument, with "$P$ is abelian" replaced by "$x$ and $y$ commute with every element
-    of $P$", is Exercise 15 of [[lesson.grp.sylow.conjugacy-and-counting]]; its part (c) shows the abelian
-    hypothesis cannot simply be dropped.
+  - Direct. The same argument, with "$P$ is abelian" replaced by "$x$ and $y$ commute with every element of $P$",
+    is Exercise 15 of [[lesson.grp.sylow.conjugacy-and-counting]]; its part (c) shows the abelian hypothesis cannot
+    simply be dropped.
 requires:
 - atom: grp.cosets.centraliser-is-subgroup
   capability: apply
   reason: Work in the centraliser of y once both Sylow subgroups have been shown to commute with y.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Show the two subgroups have full p-power order inside the centraliser because they already have it
-    in G.
+  reason: Show the two subgroups have full p-power order inside the centraliser because they already have it in
+    G.
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: Conjugate the two Sylow subgroups inside the centraliser and use that conjugating element to correct
-    the original transporter.
+  reason: Conjugate the two Sylow subgroups inside the centraliser and use that conjugating element to correct the
+    original transporter.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsBurnsideNormalComplement1/Fusion.lean
+  declaration: Arche.Lessons.Astra.ExtensionsBurnsideNormalComplement1.Fusion.certificate
+  scope: For every abelian Sylow subgroup, conjugate its two copies inside the centralizer of y and correct the
+    original transporter by that centralizing element.

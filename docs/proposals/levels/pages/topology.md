@@ -1206,11 +1206,11 @@ Algebra from pieces.
 
 1. **Why has a boundary no boundary?** 6 atoms.
 2. **How are holes computed from two halves?** 4 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology)
 3. **What follows from the bare fact that a sphere cannot be shrunk to a point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How often does a map cover a sphere?](#degree)
 4. **Why does the count not depend on the triangles?** 4 atoms.
-   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
 
 <a id="euler"></a>
 
@@ -1411,7 +1411,7 @@ Three subjects of a master's course that begin with homology.
 ### Which holes in a cloud of points are real?
 
 1. **What does it mean that a hole lasts?** 2 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
+   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
    - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
    - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
 

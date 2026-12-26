@@ -1,0 +1,33 @@
+id: mod.glue.among-groups
+kind: statement
+cluster: mod-glue
+status: draft
+title: What groups have more than modules
+gist: For a central extension of an abelian group by an abelian group the commutators of lifts measure how far the
+  middle group is from being commutative, and for sums of cyclic groups all alternating maps occur.
+body: |-
+  Let $Q$ and $A$ be abelian groups, written additively. Let $Q$ act trivially on $A$, and let $\operatorname{Alt}(Q,A)$ be the group of the bilinear maps $\beta:Q\times Q\to A$ with $\beta(x,x)=0$ for all $x$. An extension of $Q$ by $A$ as $\mathbb Z$-modules is also an extension of groups.
+
+  (a) This gives an injective homomorphism $\operatorname{Ext}(Q,A)\to H^2(Q,A)$. Its image is the kernel of the map $H^2(Q,A)\to\operatorname{Alt}(Q,A)$ that sends the class of a normalised cocycle $f$ to $(x,y)\mapsto f(x,y)-f(y,x)$.
+
+  (b) If $Q$ is a direct sum of cyclic groups, the map $H^2(Q,A)\to\operatorname{Alt}(Q,A)$ is surjective.
+
+  (c) If $Q$ and $A$ are finite, then $|H^2(Q,A)|=|\operatorname{Ext}(Q,A)|\cdot|\operatorname{Alt}(Q,A)|$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.baer-sum
+  capability: read
+  reason: The sum of extensions of modules.
+- atom: grp.cohomology.baer-sum
+  capability: read
+  reason: The sum of extensions of groups.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: The alternating map of a central extension.
+relations:
+- relation: illuminates
+  target: grp.cohomology.baer-sum.comparison
+  reason: Where both constructions make sense they agree.

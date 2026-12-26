@@ -16,46 +16,6 @@ treatises:
     inquiries:
       - id: exact
       - id: extensions-modules
-        question: In how many ways can two modules be stuck together?
-        readings:
-          - id: what-pair-extensions-add-up
-            question: What does a pair of extensions add up to?
-            role: spine
-            atoms:
-              - mod.homological.baer-sum
-              - mod.exact.extensions
-              - cat.abelian.yoneda-ext
-          - id: what-tor-ext-continue
-            question: What do Tor and Ext continue?
-            role: spine
-            atoms:
-              - mod.homological.balance
-              - mod.homological.coefficients
-              - mod.homological.flat
-              - mod.homological.lifting
-              - mod.homological.long
-              - mod.exact.long
-              - mod.tor.calibrate
-              - mod.tor.cyclic
-              - mod.tor.recover
-              - mod.tor.row
-              - mod.tor.spacing
-              - mod.tor.trace
-          - id: what-common-extensions-modules-groups
-            question: What is common to extensions of modules and of groups?
-            role: bridge
-            joins:
-              - cocycle
-            atoms:
-              - mod.homological.baer-sum
-              - grp.extensions.split-iff-class-zero
-              - grp.extensions.finite-derived-finitely-generated
-              - grp.extensions.equivalence-is-isomorphism
-              - grp.cohomology.baer-sum
-            missing:
-              - kind: comparison
-                what: 'The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used'
-                why: The bridge's whole content.
       - id: resolutions
         question: How long must a resolution be?
         readings:
@@ -388,28 +348,6 @@ treatises:
     about: Algebra that does not say which algebra it is.
     inquiries:
       - id: varieties
-        question: Which classes of structures can be defined by equations?
-        readings:
-          - id: why-isomorphism-theorems-hold-everywhere
-            question: Why do the isomorphism theorems hold everywhere?
-            role: spine
-            atoms:
-              - grp.order.congruence-on-group
-              - grp.order.map-between-quotients
-              - grp.order.quotient-operation-from-binary-compatibility
-              - grp.order.well-defined-map
-              - cat.forks.image-scheme
-              - cat.forks.scheme-group
-              - grp.homs.first-isomorphism
-              - alg.universal.variety
-              - alg.universal.free
-              - alg.universal.birkhoff
-              - alg.universal.malcev
-            nearby:
-              - cat.forks.scheme-law
-              - grp.order.classes-equal-or-disjoint
-              - grp.order.equivalence-from-subset
-              - grp.order.well-defined-operation
       - id: lattices
         question: When is a lattice a lattice of sets?
         readings:

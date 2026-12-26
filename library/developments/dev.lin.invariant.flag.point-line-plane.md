@@ -164,7 +164,7 @@ There are $16$ matrices of size two over the field with the elements $0$ and $1$
 
 (b) Their determinant is $1$, so they permute the three nonzero vectors. They have no eigenvector, so they fix none of them. A permutation of three things that fixes none leads them around in a circle. One matrix does it in one direction, and the other in the opposite one.
 
-(c) One needs a root $\omega$ of $t^2 + t + 1$. It is neither $0$ nor $1$, so $0, 1, \omega, \omega + 1$ are four different elements, and no smaller field is enough. There is such a field with four elements: calculate with polynomials in $t$ over $\mathbb{F}_2$ modulo $t^2 + t + 1$, which has no root and so is irreducible. Each residue has exactly one representative of degree less than $2$, and $\omega$ is the class of $t$. In this field with the elements $0, 1, \omega, \omega + 1$ the polynomial is $(t - \omega)(t - \omega - 1)$. The two roots are different, so there is even a basis of eigenvectors.
+(c) One needs a root $\omega$ of $t^2 + t + 1$. It is neither $0$ nor $1$, so $0, 1, \omega, \omega + 1$ are four different elements, and no smaller field is enough. There is such a field with four elements: calculate with polynomials in $t$ with the coefficients $0$ and $1$, modulo $t^2 + t + 1$, which has no root and so is irreducible. Each residue has exactly one representative of degree less than $2$, and $\omega$ is the class of $t$. In this field with the elements $0, 1, \omega, \omega + 1$ the polynomial is $(t - \omega)(t - \omega - 1)$. The two roots are different, so there is even a basis of eigenvectors.
 :::
 
 :::write prime-sums proof | The primes in the list

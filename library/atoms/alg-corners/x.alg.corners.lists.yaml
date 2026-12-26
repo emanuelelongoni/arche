@@ -1,0 +1,32 @@
+id: x.alg.corners.lists
+kind: problem
+cluster: alg-corners
+status: draft
+title: Write the list, or show that there is none
+gist: Find a list for the finite nilpotent groups, show that one class has none, and test two languages by their
+  monoids.
+body: |-
+  (a) Let $[x,y]=xyx^{-1}y^{-1}$, and let $c_1=x_1$ and $c_{n+1}=[c_n,x_{n+1}]$. A group is nilpotent if $c_n\approx e$ holds in it for some $n$. Write a list of identities for the finite nilpotent groups.
+
+  (b) Show that the finite groups whose order is a power of $2$ or a power of $3$ have no such list.
+
+  (c) Let $L$ be the set of the words over the letter $a$ with an even number of letters, and $L'$ the set of the words over $a$ and $b$ in which $a$ occurs. Find the smallest monoids of the two languages, and decide in which of them $x^{n+1}\approx x^n$ holds from some $n$ on.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.finite-members
+  capability: apply
+  reason: Which classes have a list.
+- atom: alg.corners.eg-lists
+  capability: apply
+  reason: The list for monoids.
+exercises:
+- atom: alg.corners.finite-members
+  capability: apply
+- atom: alg.corners.eg-lists
+  capability: apply
+cue: named
+difficulty:
+- coordination

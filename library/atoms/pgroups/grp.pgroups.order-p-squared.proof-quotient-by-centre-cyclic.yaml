@@ -19,28 +19,28 @@ source:
 cited_uses:
 - atom: grp.cosets.centre
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
 - atom: grp.cosets.quotient-by-centre-cyclic
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
 - atom: grp.pgroups.centre-index-at-least-p-squared
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
 proves: grp.pgroups.order-p-squared
 scope_review: reconciled
 references:
@@ -53,8 +53,8 @@ references:
 annotations:
   uses_note:
   - '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
-    whose case $n = 2$ is this theorem.'
+    [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]], whose
+    case $n = 2$ is this theorem.'
   packaging:
   - A case split on $\lvert Z(G) \rvert$, with the middle case refuted by contradiction.
 techniques:
@@ -73,3 +73,7 @@ requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
   reason: A cyclic quotient by the centre implies the group is abelian, contradicting a proper centre.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsOrderPSquared1/Abelian.lean
+  declaration: Arche.Lessons.Astra.PgroupsOrderPSquared1.Abelian.quotient
+  scope: Eliminates centre order p via a cyclic quotient and hence commutativity, leaving the full centre.

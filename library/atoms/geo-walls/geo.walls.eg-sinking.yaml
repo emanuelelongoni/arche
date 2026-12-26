@@ -1,0 +1,59 @@
+id: geo.walls.eg-sinking
+kind: example
+cluster: geo-walls
+status: draft
+title: The cut cube sinks into water
+gist: At the corners of the cut cube 0, 1, 1, 2, 1, 1, 2, 2, 2, 3 edges arrive, so the numbers are 1, 4, 4, 1.
+body: |-
+  Let $K$ be the cut cube with $0\le x,y,z\le2$ and $x+y+z\le5$. Each corner lies in exactly three facets, so $K$ is simple by [[geo.walls.simple]]. Take the heights $x+3y+9z$. They have different values at the ten corners.
+
+  *The count*
+
+  | corner | height | edges from below |
+  |---|---|---|
+  | $(0,0,0)$ | $0$ | $0$ |
+  | $(2,0,0)$ | $2$ | $1$ |
+  | $(0,2,0)$ | $6$ | $1$ |
+  | $(2,2,0)$ | $8$ | $2$ |
+  | $(2,2,1)$ | $17$ | $1$ |
+  | $(0,0,2)$ | $18$ | $1$ |
+  | $(2,0,2)$ | $20$ | $2$ |
+  | $(2,1,2)$ | $23$ | $2$ |
+  | $(0,2,2)$ | $24$ | $2$ |
+  | $(1,2,2)$ | $25$ | $3$ |
+
+  So $h=(1,4,4,1)$.
+
+  *The faces*
+
+  There are $\sum_ih_i=10$ corners. Each edge is counted at its upper end, so there are $4\cdot1+4\cdot2+1\cdot3=15$ edges. Each facet is counted at its highest corner, where two of the arriving edges belong to it, so there are $4\cdot1+1\cdot3=7$ facets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.dehn-sommerville
+  capability: read
+  reason: It defines the numbers of arriving edges.
+- atom: geo.walls.eg-cut-cube
+  capability: read
+  reason: It lists the corners and edges of the solid.
+relations:
+- relation: illuminates
+  target: geo.polytopes.dehn-sommerville
+  reason: One sees the symmetry and how the numbers of faces come back.
+- relation: uses
+  target: geo.walls.simple
+  reason: Three facets at each corner make the solid simple.
+parts:
+- id: the-count
+  title: The count
+- id: the-faces
+  title: The faces
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/Sinking.lean
+  declaration: Arche.Lessons.Next.N10Walls.Sinking.sinking
+  scope: Each corner lies in three facets, so K is simple by the certified theorem geo.walls.simple; the whole table
+    of heights and arriving edges; h = (1, 4, 4, 1); and the numbers 10, 15, 7, each as the sum over the highest
+    corners, by part (a) of geo.polytopes.dehn-sommerville. The arriving edges are counted by a finite check of
+    the list of edges.

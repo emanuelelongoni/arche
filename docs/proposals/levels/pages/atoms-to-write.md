@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-118 atoms that the proposed readings need and the library does not hold: 102 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim, 1 comparison.
+117 atoms that the proposed readings need and the library does not hold: 102 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -19,7 +19,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-4 atoms.
+3 atoms.
 
 ### Groups in iteration 4
 
@@ -32,7 +32,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used | What is common to extensions of modules and of groups? | The bridge's whole content. |
 | statement | The balance of Tor read from the two spectral sequences of a double complex (mod.spectral.double, which is held) | What does a filtered complex converge to? | First use, and a second proof of a theorem already held. |
 
 ## Later

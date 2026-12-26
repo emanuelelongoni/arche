@@ -1,0 +1,21 @@
+id: geo.incidence.turns-are-lines
+kind: statement
+cluster: geo-incidence
+status: draft
+title: Turns of the plane that carry one point to another form a line in space
+gist: Equal distances between points of the plane become lines in space that meet or are parallel.
+body: |-
+  A turn of the plane $\mathbb C$ about the point $c$ by the angle $\theta$ to the left, with $0<\theta<360^\circ$, is described by the point $\left(c,\cot\frac\theta2\right)$ of $\mathbb C\times\mathbb R$. In this way the turns other than the identity correspond to the points of $\mathbb C\times\mathbb R$.
+
+  (a) For $p,q\in\mathbb C$ the turns that carry $p$ to $q$ correspond to the points of the line
+  $$\ell_{p,q}=\left\{\left(\tfrac{p+q}2+\tfrac{i(q-p)}2\,t,\;t\right):t\in\mathbb R\right\}.$$
+
+  (b) Let $(p,q)\ne(r,s)$. The lines $\ell_{p,q}$ and $\ell_{r,s}$ are different. They have a common point or are parallel if and only if $|p-r|=|q-s|$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: comb.incidence.joints
+  reason: It shows why lines in space say something about distances in the plane.

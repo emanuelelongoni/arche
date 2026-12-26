@@ -1,3 +1,14 @@
+import Arche.Lessons.Next.N5Equations.FalseModuli
+import Arche.Lessons.Next.N5Equations.MarkovThree
+import Arche.Lessons.Next.N5Equations.MarkovWords
+import Arche.Lessons.Next.N5Equations.MordellFamily
+import Arche.Lessons.Next.N5Equations.NearCubes
+import Arche.Lessons.Next.N5Equations.QuarticSqueeze
+import Arche.Lessons.Next.N5Equations.SevenSequence
+import Arche.Lessons.Next.N5Equations.SquarePlusEleven
+import Arche.Lessons.Next.N5Equations.Triangles
+import Arche.Lessons.Next.N5Equations.TwentySix
+import Arche.Lessons.Next.N5Equations.TwoFamilies
 import Arche.Lessons.Next.N5Mutual.ByDifference
 import Arche.Lessons.Next.N5Mutual.Counts
 import Arche.Lessons.Next.N5Mutual.Deceiver

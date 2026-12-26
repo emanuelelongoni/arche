@@ -72,7 +72,7 @@ theorem written (e : α ≃ Point l c)
     (read : ∀ a i (t : ℤ), e.symm ⟨a,i,t⟩ = (τ ^ t) (basePoint e a i))
     (distinct : Injective l) : Describes τ e := by
   classical
-  obtain ⟨φ,action,card,groups⟩ := transport τ e step read distinct
+  obtain ⟨φ,action,_,groups⟩ := transport τ e step read distinct
   let R := rotationsAt τ e
   let W := (shuffle φ).range
   let spin (f : Spins l c) : Perm α := (φ (pack f 1)).val
@@ -138,6 +138,19 @@ theorem written (e : α ≃ Point l c)
     rw [product,product] at he
     obtain ⟨rfl,rfl⟩ := pack_eq.mp (φ.injective (Subtype.ext he))
     rfl
+  -- Count by the two independent choices.
+  let combine : R × W → Z τ := fun z =>
+    ⟨z.1.val * z.2.val, (Z τ).mul_mem (rsub z.1.property) (wsub z.2.property)⟩
+  have bij : Bijective combine := by
+    constructor
+    · intro a b hab
+      exact (unique _ (combine b).property).unique (congrArg Subtype.val hab) rfl
+    · intro y
+      obtain ⟨pair,hpair,_⟩ := unique _ y.property
+      exact ⟨pair,Subtype.ext hpair⟩
+  have card : Nat.card (Z τ) = ∏ a, l a ^ c a * (c a).factorial := by
+    rw [← Nat.card_congr (Equiv.ofBijective combine bij), Nat.card_prod, rcard, wcard,
+      Finset.prod_mul_distrib]
   refine ⟨W,?_,rsub,wsub,?_,rcard,wcard,card,unique,le_antisymm (sup_le rsub wsub) ?_⟩
   · intro σ
     constructor
@@ -189,7 +202,7 @@ theorem certificate (τ : Perm α) :
   obtain ⟨info,sum,e,step,read,aligned⟩ := permuteCyclesAndRotateThemGeneral τ
   refine ⟨info,sum,?_,fun d hd rd => ⟨transport τ d hd rd Subtype.val_injective,
     written d hd rd Subtype.val_injective⟩,e,step,read,aligned,written e step read Subtype.val_injective⟩
-  obtain ⟨_,_,card,_⟩ := aligned
+  obtain ⟨_,_,_,_,_,_,_,card,_⟩ := written e step read Subtype.val_injective
   refine card.trans (Finset.prod_of_injOn Subtype.val Subtype.val_injective.injOn ?_ ?_ ?_)
   · intro a _
     have h := Finset.single_le_sum (f := fun b : Lengths τ => b.val * multiplicity τ b)

@@ -211,7 +211,7 @@ lemma props (x : S) : properties x := by
   rcases h with h|h|h|h|h|h|h <;> rw [h] <;> decide +kernel
 
 open Classical in
-def orders (k : ℕ) := Finset.univ.filter (fun x : S => orderOf x = k)
+noncomputable def orders (k : ℕ) := Finset.univ.filter (fun x : S => orderOf x = k)
 
 def distribution : Prop := (orders 1).card = 1 ∧
   (orders 2).card = 25 ∧

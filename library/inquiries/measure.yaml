@@ -1,0 +1,65 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: size-without-sequences
+  title: What if only finitely many pieces count?
+  question: |-
+    A measure adds up the sizes of a whole sequence of disjoint sets. What would be different if one asked this only for finitely many?
+
+    1. Let $m$ give a number from $[0, \infty]$ to each subset of the whole numbers, with $m(\varnothing) = 0$ and $m(A \cup B) = m(A) + m(B)$ for disjoint sets. Find such an $m$ that gives $0$ to every single number and $\infty$ to the set of all of them. Is it a measure?
+    2. For a set $A$ of positive whole numbers let $d(A)$ be the limit of the part of $1, \dots, n$ that belongs to $A$, if it exists. Calculate it for the multiples of $3$, for the squares and for the numbers whose first decimal digit is $1$. For which sets does it exist? Is $d$ additive where it exists, and may one add up sequences?
+    3. Go through the theorems of the inquiry. Which of them remain true for finitely additive sizes, and at which place of the others is a sequence needed?
+    4. Is there a way to choose a whole number by lot so that all have the same chance? Compare two answers: with a measure, and with a finitely additive size.
+    5. Would you give up sequences in order to give a length to every bounded set of the line? What would you lose first?
+  good:
+    - "The example in the first part is checked for infinite sets too."
+    - "The set in the second part for which there is no limit comes with a proof."
+    - "For each theorem in the third part either a proof is adapted or an example is given."
+    - "The fourth part says exactly what is meant by the same chance."
+    - "The last part names a definite theorem and not only a feeling."
+  note: |-
+    For the numbers with first digit $1$ compare the part up to $199\ldots9$ with the part up to $99\ldots9$.
+
+    On the line and in the plane there are finitely additive sizes for all bounded sets that agree with length and area and are not changed by motions. In space there are none. This is a theorem of Banach, and one of Hausdorff, Banach and Tarski. You may quote them.
+  why: |-
+    *The price of a hypothesis.* It is easy to ask for more in a definition. One sees what it is worth only if one tries to live without it.
+- id: measure-a-coast
+  title: Counting boxes
+  question: |-
+    Take a set in the plane and put squared paper over it. Let $N(\varepsilon)$ be the number of squares with side $\varepsilon$ that the set meets.
+
+    1. What does $\varepsilon^2N(\varepsilon)$ tend to for a disc, for a segment, for the points with fractions as coordinates in the unit square? Compare with the area.
+    2. For a closed and bounded set show that the limit is the area. Where do you need that the set is closed?
+    3. For a segment $\varepsilon N(\varepsilon)$ stays between two positive numbers. For which power of $\varepsilon$ does this happen for a disc? Take the set that remains if one cuts out the middle third of $[0, 1]$, then the middle third of each rest, and so on, and use boxes on the line. Which power belongs to it?
+    4. Take the printed outline of a coast or a leaf, count for five values of $\varepsilon$, and draw $\ln N(\varepsilon)$ against $\ln\frac1\varepsilon$. What do you see? How well do your numbers determine the slope?
+    5. Is this slope a kind of size like a measure? Look at the union of two sets, at a sequence of sets, and at the set of the fractions in $[0, 1]$.
+  good:
+    - "In the second part two inequalities are proved, one by covering and one by the shrinking of closed neighbourhoods."
+    - "The exponent in the third part is calculated, with a bound from both sides."
+    - "The table of the counts is given, with a remark on the errors."
+    - "The set of fractions is used to show what goes wrong with sequences."
+    - "It is said what a better definition would have to do."
+  note: |-
+    The squares that meet the set lie within the distance $\varepsilon\sqrt2$ of it. What is the common part of all these neighbourhoods, if the set is closed?
+
+    For the third part use $\varepsilon = 3^{-n}$ first.
+  why: |-
+    *Between length and area.* A set of area $0$ can still be large or small. To count boxes is the simplest way to see a difference, and its faults lead to the measures of Hausdorff.
+- id: fair-division
+  title: Cutting a cake
+  question: |-
+    Several persons share a cake. Each has a taste of their own: one likes the icing, another one the cherries. We model the cake as $[0, 1]$ and the taste of the person $i$ as a measure $\mu_i$ on the Borel sets with $\mu_i([0, 1]) = 1$.
+
+    1. Suppose that no single point has a positive value for anybody. Show that for each person and each number $t$ between $0$ and $1$ there is a cut $x$ with $\mu_i([0, x]) = t$. Which theorem on measures gives the continuity?
+    2. Two persons: one cuts, the other one chooses. Prove that each of them gets at least one half in their own eyes.
+    3. Three persons: a knife moves slowly from left to right, and whoever says stop first gets the piece on the left. Make a precise rule and prove that each person gets at least one third in their own eyes. Can somebody still envy another one?
+    4. Suppose that two persons have different tastes, $\mu_1 \ne \mu_2$. Show that one can cut the cake into two Borel sets such that each person gets more than one half in their own eyes. How do you find a set on which they disagree? How few sets are enough to look at?
+    5. What does this model leave out? Name one assumption about tastes that is wrong in real life, and say which proof fails without it.
+  good:
+    - "The first part uses growing and shrinking sequences of intervals."
+    - "The rule in the third part says what happens if two persons speak at the same time."
+    - "The envy in the third part is shown with numbers, or excluded with a proof."
+    - "In the fourth part both persons are treated, and the case of a small disagreement too."
+    - "The last part names the place in a proof where the assumption is used."
+  note: |-
+    For the fourth part begin with a set $A$ with $\mu_1(A) > \mu_2(A)$. If $\mu_1(A) > \frac12 > \mu_2(A)$, you are finished. If not, add something to $A$ or take something away. A cut in the complement of $A$ that has the same part for both would help. A theorem of Lyapunov says that such cuts exist. You may quote it, or look for a way with many small pieces.
+  why: |-
+    *A measure is a taste.* Nothing in the definition speaks of length. So the theorems work for everything that is distributed, and a question about justice becomes a question about functions that grow.

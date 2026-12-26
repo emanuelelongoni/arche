@@ -1,0 +1,134 @@
+owner: dev.ana.lebesgue.absolutely-continuous.climb-without-slope
+piles:
+- name: shade
+  title: Light and shade
+  show: 2
+  place: after the pause on steep points
+  note: '*Look to the right.* From a point follow a horizontal line towards the sun. If it runs into the hills, the point
+    lies in the shade. A valley ends where nothing higher is left to come.'
+  items:
+  - id: dev.ana.lebesgue.absolutely-continuous.climb-without-slope/find-the-shade
+    marks: {purpose: rising-sun, capability: apply, about: [ana.lebesgue.rising-sun], needs: [], world: a polygon, load: 1,
+      belief: The shade begins at the bottom of the valley.}
+    form: numbers
+    question: The graph of $g$ on $[0, 8]$ joins the points $(0, 3)$, $(2, 1)$, $(4, 2)$, $(6, 0)$, $(8, 1)$ by straight
+      lines. The points of $(0, 8)$ to the right of which something higher stands form two intervals. Give their ends.
+    rows:
+    - left end of the first interval
+    - right end of the first interval
+    - left end of the second interval
+    - right end of the second interval
+    answer:
+    - 1
+    - 4
+    - 5
+    - 8
+    explanation: From $0$ to $2$ the height falls from $3$ to $1$. The hill at $4$ has the height $2$, so the shade begins
+      where the height is $2$, at $x = 1$. It ends at the top at $4$. After that the highest point to come is the end with
+      the height $1$, so the shade begins at $x = 5$ and reaches to $8$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ClimbWithoutSlope.lean
+      declaration: Arche.Drills.Items.ClimbWithoutSlope.find_the_shade
+      scope: To be written.
+  - id: dev.ana.lebesgue.absolutely-continuous.climb-without-slope/how-long-steep
+    marks: {purpose: steep-is-rare, capability: apply, about: [ana.lebesgue.monotone], needs: [], world: the unit interval,
+      load: 2, belief: Steep points cannot be bounded without knowing the function.}
+    form: numbers
+    question: A continuous function on $[0, 1]$ never goes down and climbs from $0$ to $3$. Its derivative exists almost
+      everywhere. Give the best general bound for the length of the set of points with $f'(x) \ge C$, in hundredths.
+    rows:
+    - $C = 6$
+    - $C = 100$
+    answer:
+    - 50
+    - 3
+    explanation: The set of points with a slope of more than $C$ has at most the length $\frac3C$, and this holds for a
+      slope of at least $C$ too, by taking slightly smaller numbers. For $C = 6$ this is $\frac12$, for $C = 100$ it is
+      $\frac3{100}$. A function that climbs with the slope $C$ over an interval of exactly this length and is constant elsewhere
+      reaches the bound.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ClimbWithoutSlope.lean
+      declaration: Arche.Drills.Items.ClimbWithoutSlope.how_long_steep
+      scope: To be written.
+- name: recover
+  title: Does the slope tell everything?
+  show: 3
+  place: after the pause on absolutely continuous functions
+  note: '*Cover the bad points.* Put short disjoint intervals over the places where the slope is missing or false. If the
+    function can climb a fixed height over them, however short they are together, something is lost.'
+  items:
+  - id: dev.ana.lebesgue.absolutely-continuous.climb-without-slope/heights-of-the-staircase
+    marks: {purpose: staircase, capability: apply, about: [ana.lebesgue.monotone], needs: [], world: digits, load: 2, belief: The
+        staircase climbs in proportion to the way.}
+    form: numbers
+    question: Let $f$ be the staircase of this page. Calculate $12 \cdot f(x)$ for these $x$.
+    rows:
+    - $x = \frac12$
+    - $x = \frac19$
+    - $x = \frac89$
+    - $x = \frac14$
+    answer:
+    - 6
+    - 3
+    - 9
+    - 4
+    explanation: $\frac12$ lies over the first gap, where the height is $\frac12$. $\frac19$ is an end of the gap with the
+      height $\frac14$, and $\frac89$ is an end of the gap with the height $\frac34$. In base three $\frac14$ has the digits
+      $0, 2, 0, 2, \dots$, for $\frac29 + \frac2{81} + \cdots = \frac14$. So its height has the digits $0, 1, 0, 1, \dots$
+      in base two, and this is $\frac14 + \frac1{16} + \cdots = \frac13$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ClimbWithoutSlope.lean
+      declaration: Arche.Drills.Items.ClimbWithoutSlope.heights_of_the_staircase
+      scope: To be written.
+  - id: dev.ana.lebesgue.absolutely-continuous.climb-without-slope/which-are-integrals
+    marks: {purpose: recover-from-slope, capability: apply, about: [ana.lebesgue.absolutely-continuous], needs: [], world: the
+        unit interval, load: 2, belief: An unbounded slope spoils the formula.}
+    form: choice
+    many: true
+    question: Which of these functions on $[0, 1]$ satisfy $f(x) = f(0) + \int_0^xf'(t)\,dt$ for every $x$, where $f'$ exists
+      almost everywhere and is integrable?
+    options:
+    - $f(x) = \sqrt x$
+    - the staircase
+    - $f(x) = \left|x - \frac12\right|$
+    - $f(x) = 0$ for $x < \frac12$ and $f(x) = 1$ for $x \ge \frac12$
+    notes:
+    - ''
+    - What is the integral of its slope?
+    - ''
+    - Is an integral continuous in its upper end?
+    answer:
+    - 0
+    - 2
+    explanation: The slope $\frac1{2\sqrt x}$ of the root is unbounded but integrable, and its integral from $0$ to $x$
+      is $\sqrt x$. The corner does no harm, since it is one point. The staircase has the slope $0$ almost everywhere. A
+      jump cannot be an integral, since integrals are continuous.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ClimbWithoutSlope.lean
+      declaration: Arche.Drills.Items.ClimbWithoutSlope.which_are_integrals
+      scope: To be written.
+  - id: dev.ana.lebesgue.absolutely-continuous.climb-without-slope/way-of-the-hiker
+    marks: {purpose: variation, capability: apply, about: [ana.density.variation], needs: [], world: a hike, load: 1, belief: The
+        variation is the difference between the end and the start.}
+    form: numbers
+    question: A hiker starts at the height $0$, climbs to $3$, goes down to $1$, climbs to $4$ and goes down to $2$ (in
+      hundreds of metres), without any other turn. Let $f$ be the height as a function of time.
+    rows:
+    - the variation of $f$
+    - the total climb
+    - the total descent
+    answer:
+    - 10
+    - 6
+    - 4
+    explanation: The way is $3 + 2 + 3 + 2 = 10$. The parts that go up have together $3 + 3 = 6$ and those that go down
+      $2 + 2 = 4$. The final height is $6 - 4 = 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ClimbWithoutSlope.lean
+      declaration: Arche.Drills.Items.ClimbWithoutSlope.way_of_the_hiker
+      scope: To be written.

@@ -1,0 +1,144 @@
+owner: dev.ana.lebesgue.change-of-variables.crowded-field
+piles:
+- name: carry
+  title: Thin or dense?
+  show: 2
+  place: after the paragraph on the two factors
+  note: '*Follow the grains.* Take a short piece, look where it lands and how long it has become. The same grains now lie
+    on the longer or shorter piece.'
+  items:
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/image-density
+    marks: {purpose: density-of-image, capability: apply, about: [ana.density.push-forward], needs: [], world: the unit
+        interval, load: 1, belief: The density is multiplied by the slope.}
+    form: numbers
+    question: $X$ is uniform on $[0, 1]$. Find the density of $4X + 1$ at the point $2$, and the densities of $X^2$ at the
+      points $\frac1{16}$ and $\frac14$, in quarters.
+    rows:
+    - $4X + 1$ at $2$
+    - $X^2$ at $\frac1{16}$
+    - $X^2$ at $\frac14$
+    answer:
+    - 1
+    - 8
+    - 4
+    explanation: The map $4x + 1$ stretches by $4$, so the density is $\frac14$ on $(1, 5)$. For $X^2$ the point $y = x^2$
+      has the slope $2x = 2\sqrt y$, so the density is $\frac1{2\sqrt y}$. At $\frac1{16}$ this is $2$, that is $8$ quarters,
+      and at $\frac14$ it is $1$, that is $4$ quarters.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrowdedField.lean
+      declaration: Arche.Drills.Items.CrowdedField.image_density
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/image-of-any-map
+    marks: {purpose: density-of-image, capability: apply, about: [ana.density.push-forward], needs: [], world: the line,
+      load: 2, belief: A continuous map gives an image with a density.}
+    form: yesno
+    question: 'Let $\mu$ be the length on $[0, 1]$ and let $\varphi : [0, 1] \to \mathbb R$ be continuous. Has the image
+      $\varphi_*\mu$ always a density for the length?'
+    answer: false
+    explanation: 'Let $\varphi(x) = 0$ for all $x$. Then the image gives $1$ to the point $0$. The image exists for every
+      such map, but a density needs more: the map must not press a set of positive length into a set of length $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrowdedField.lean
+      declaration: Arche.Drills.Items.CrowdedField.image_of_any_map
+      scope: To be written.
+- name: factor
+  title: By which factor?
+  show: 2
+  place: after the remark on substitution
+  note: '*Only the linear part counts.* Write down the partial derivatives at the point and take the determinant. The sign
+    tells whether the map turns the plane over, and for volumes it is dropped.'
+  items:
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/factor-at-a-point
+    marks: {purpose: local-factor, capability: apply, about: [ana.lebesgue.change-of-variables], needs: [], world: the plane,
+      load: 1, belief: The sign of the determinant is part of the factor.}
+    form: numbers
+    question: By which factor does the map change the area of very small squares around the given point?
+    rows:
+    - $(x, y) \mapsto (3x + 2y, x + 3y)$ at $(0, 0)$
+    - $(x, y) \mapsto (x^2 - y^2, 2xy)$ at $(1, 1)$
+    - $(x, y) \mapsto (y, 5x + \sin y)$ at $(2, 1)$
+    answer:
+    - 7
+    - 8
+    - 5
+    explanation: The matrices are $\begin{pmatrix}3 & 2\\ 1 & 3\end{pmatrix}$ with the determinant $7$, then $\begin{pmatrix}2x
+      & -2y\\ 2y & 2x\end{pmatrix}$ with the determinant $4(x^2 + y^2)$, which is $8$ at $(1, 1)$, and $\begin{pmatrix}0
+      & 1\\ 5 & \cos y\end{pmatrix}$ with the determinant $-5$ and the absolute value $5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrowdedField.lean
+      declaration: Arche.Drills.Items.CrowdedField.factor_at_a_point
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/not-injective
+    marks: {purpose: local-factor, capability: apply, about: [ana.lebesgue.change-of-variables], needs: [], world: the plane,
+      load: 3, belief: 'If the determinant is never zero, the formula holds.'}
+    form: yesno
+    question: Let $\varphi(x, y) = (x^2 - y^2, 2xy)$, and let $U$ be the disc $0 < x^2 + y^2 < 1$ without its centre. Is
+      the area of $\varphi(U)$ equal to $\int_U4(x^2 + y^2)\,dx\,dy$?
+    answer: false
+    explanation: In complex numbers $\varphi$ is $z \mapsto z^2$. The image is the same disc without its centre, with the
+      area $\pi$. The integral is $\int_0^{2\pi}\int_0^14r^2 \cdot r\,dr\,d\theta = 2\pi$. The map covers the disc twice,
+      since $z$ and $-z$ land at the same point. The theorem needs a bijective map.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrowdedField.lean
+      declaration: Arche.Drills.Items.CrowdedField.not_injective
+      scope: To be written.
+- name: polar
+  title: Rings and shells
+  show: 2
+  place: after the volume of balls
+  note: '*Cut into thin shells.* The size of a shell grows with a power of the radius. A function that depends only on the
+    distance is constant on each shell.'
+  items:
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/which-powers
+    marks: {purpose: polar-integrals, capability: apply, about: [ana.lebesgue.polar], needs: [], world: space, load: 2,
+      belief: The limit is the same as on the line.}
+    form: choice
+    many: true
+    question: For which numbers $a$ is the function $|x|^{-a}$ integrable over the unit ball of $\mathbb R^3$?
+    options:
+    - $a = 1$
+    - $a = 2$
+    - $a = 3$
+    - $a = 4$
+    notes:
+    - ''
+    - ''
+    - Which power of $r$ remains?
+    - ''
+    answer:
+    - 0
+    - 1
+    explanation: In polar coordinates the integral is $\sigma(S)\int_0^1r^{2 - a}\,dr$. It is finite exactly if $2 - a >
+      -1$, that is $a < 3$. So near a point of space the function $\frac1{|x|^2}$ is harmless, though on the line it is
+      not integrable near $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrowdedField.lean
+      declaration: Arche.Drills.Items.CrowdedField.which_powers
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/grains-in-a-ball
+    marks: {purpose: polar-integrals, capability: apply, about: [ana.lebesgue.polar], needs: [], world: plane and space,
+      load: 1, belief: Half of the radius means half of the ball.}
+    form: numbers
+    question: A point is chosen in a ball of radius $1$, with chances in proportion to the volume. Let $R$ be its distance
+      from the centre. Find the chance of $R \le \frac12$ in eighths, in the plane and in space, and the density of $R$
+      at $\frac12$ in space, in quarters.
+    rows:
+    - chance in the plane, in eighths
+    - chance in space, in eighths
+    - density in space at $\frac12$, in quarters
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: The volume of the ball of radius $r$ is $r^n$ times the volume of the unit ball. So the chances are $\frac14
+      = \frac28$ and $\frac18$. In space $R$ has the density $3r^2$, and at $\frac12$ this is $\frac34$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrowdedField.lean
+      declaration: Arche.Drills.Items.CrowdedField.grains_in_a_ball
+      scope: To be written.

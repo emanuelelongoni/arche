@@ -9,6 +9,7 @@ readings:
   - id: what-small-averages-say
     question: What do small averages say?
     role: spine
+    exists: dev.ana.lebesgue.differentiation.grain-under-the-glass
     answer: >-
       Let a measurable function be integrable on every ball. Then at almost every point the averages over smaller and smaller balls around it tend to the value there. For continuous functions this is clear. To pass from continuous functions to all, take a large ball in $\mathbb R^n$, a continuous function close to the given one in the mean on it, and let $h$ be their difference on the ball and 0 elsewhere. For every $t>0$ the points around which some ball has an average of $|h|$ larger than $t$ form a set of volume at most $\frac{3^n}t\int|h|$. So a Borel set fills nearly everything near almost all of its points, and nearly nothing near almost all others.
     opening: >-
@@ -43,6 +44,7 @@ readings:
   - id: when-has-one-measure-a-density
     question: When has one measure a density for another?
     role: spine
+    exists: dev.ana.measure.radon-nikodym.which-coin
     answer: >-
       Let both measures be finite, on the same measurable sets. The first has a density for the second exactly if it gives nothing to every set to which the second gives nothing. In general the first splits in one way into a part with a density for the second and a part that lives on a null set of the second. For the sum of both measures the density is the vector that represents integration for the first measure, in the space of real functions with an integrable square. The density for the second is calculated from it. For volume in space small balls find it. Two coins with different chances, neither of them 0 or 1, have densities for each other for finitely many independent throws, and none for endless throws.
     opening: >-
@@ -79,6 +81,7 @@ readings:
   - id: when-function-integral-derivative
     question: When is a function the integral of its derivative?
     role: spine
+    exists: dev.ana.lebesgue.absolutely-continuous.climb-without-slope
     answer: >-
       Exactly if it is absolutely continuous. The integral is then added to the value at the left end. Absolutely continuous means: for every $\varepsilon>0$ the absolute changes over finitely many disjoint intervals have a sum less than $\varepsilon$, as soon as the total length of the intervals is small enough. For a continuous increasing function it says that no set of length zero carries any of the growth. Every continuous increasing function has a slope at almost every point, and the same holds for all continuous functions that travel a finite way. But for an increasing function the integral of the slope may be less than the growth, and the rest is grown on a set of length zero.
     opening: >-
@@ -115,6 +118,7 @@ readings:
   - id: how-does-a-bent-map-move-volume
     question: How does a bent map move volume?
     role: spine
+    exists: dev.ana.lebesgue.change-of-variables.crowded-field
     answer: >-
       Let it be one to one between open sets, and let it and its inverse have continuous derivatives. Near each point it is almost linear. So for cubes that shrink around the point the ratio of the volume of the image to the volume of the cube tends to the absolute value of the determinant of the derivative there. Cut the domain into small cubes, and the errors vanish together. So for every Borel function that is not negative, and for every integrable function, the integral over the image is an integral over the domain with this factor. A measure can be carried along every measurable map: ask for the measure of the preimage. A factor appears only when the image is compared with the volume that is already there. If one carries along the volume of the domain itself, its density at a point $y$ of the image is the absolute value of the determinant for the inverse map at $y$. If one first gives the volume of the domain the factor of the map as a density, the image is the plain volume.
     opening: >-

@@ -1,0 +1,65 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, 'For a list with k heads'
+  claim: For ten independent throws, the chance of a list with k heads for a coin with heads 3/5 is (6/5)^k (4/5)^(10-k)
+    times its chance for a fair coin.
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim1.lean
+    declaration: Arche.Developments.WhichCoin.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''A factor at each point'', the pause on digits in base three'
+  claim: The distribution of the sum of 2 b_i / 3^i, with independent fair b_i in {0, 1}, gives 0 to every point and gives
+    1 to a Borel set of length 0.
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim2.lean
+    declaration: Arche.Developments.WhichCoin.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''A vector that represents a measure'', the last pause'
+  claim: 'Let mu, nu be finite measures and u : X -> [0,1] measurable with nu(A) = the integral of u over A for mu + nu,
+    for all measurable A. Let N be the set where u = 1. Then mu(N) = 0, and nu(A) is the integral of u/(1-u) over A for
+    mu, for every measurable A disjoint from N.'
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim3.lean
+    declaration: Arche.Developments.WhichCoin.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The answer to the guess
+  claim: For a fair coin the ratio L_n = (6/5)^k (4/5)^(n-k), where k is the number of heads among the first n independent
+    throws, tends to 0 almost surely, and its mean is 1 for every n.
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim4.lean
+    declaration: Arche.Developments.WhichCoin.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''From memory'''
+  claim: If h >= 0 is a density of the finite measure nu for the finite measure mu, then h/(1+h) is a density of nu for
+    mu + nu.
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim5.lean
+    declaration: Arche.Developments.WhichCoin.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Two loaded coins'''
+  claim: For 0 < p, q < 1 with p different from q the distributions of endless lists of independent throws with the chances
+    p and q of heads are singular to each other.
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim6.lean
+    declaration: Arche.Developments.WhichCoin.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''Fewer questions'''
+  claim: Let h >= 0 be integrable on [0,1] and G a sigma-algebra of Borel subsets of [0,1]. Then there is a G-measurable
+    k with the integral of k over A equal to the integral of h over A for all A in G.
+  lean:
+    path: lean/Arche/Developments/WhichCoin/Claim7.lean
+    declaration: Arche.Developments.WhichCoin.Claim7.certificate
+    scope: To be written.
+    status: open

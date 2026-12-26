@@ -1,0 +1,146 @@
+owner: dev.ana.lebesgue.differentiation.grain-under-the-glass
+piles:
+- name: balls
+  title: The largest first
+  show: 2
+  place: after the pause on the largest averages
+  note: '*Count nothing twice.* If the chosen intervals have no common points, their contents add up to at most the whole.
+    The price for it is the factor three, or a power of it in higher dimension.'
+  items:
+  - id: dev.ana.lebesgue.differentiation.grain-under-the-glass/choose-disjoint
+    marks: {purpose: disjoint-balls, capability: apply, about: [ana.lebesgue.vitali], needs: [], world: intervals, load: 1,
+      belief: 'One should begin with the shortest ones, so that many are chosen.'}
+    form: numbers
+    question: 'Five open intervals: $(0, 10)$, $(8, 12)$, $(9, 11)$, $(11, 17)$, $(16, 20)$. Take the longest, throw away
+      all that meet it, take the longest of those that remain, and go on.'
+    rows:
+    - How many intervals are chosen?
+    - What is the total length of the chosen ones?
+    - What is the length of the union of all five?
+    answer:
+    - 2
+    - 16
+    - 20
+    explanation: First $(0, 10)$ is chosen, and $(8, 12)$ and $(9, 11)$ are thrown away. Then $(11, 17)$ is chosen, and
+      $(16, 20)$ is thrown away. The chosen ones have the length $10 + 6 = 16$. All five together cover every point between
+      $0$ and $20$. This is less than $3 \cdot 16$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GrainUnderTheGlass.lean
+      declaration: Arche.Drills.Items.GrainUnderTheGlass.choose_disjoint
+      scope: To be written.
+  - id: dev.ana.lebesgue.differentiation.grain-under-the-glass/how-large-the-bad-set
+    marks: {purpose: large-averages, capability: apply, about: [ana.lebesgue.maximal], needs: [], world: space, load: 1,
+      belief: 'If the integral is small, all averages are small.'}
+    form: numbers
+    question: A function $h$ has $\int|h| = \frac1{100}$. The theorem on large averages bounds the size of the set of points
+      around which some ball has an average of $|h|$ larger than $\frac12$. Give the bound in hundredths.
+    rows:
+    - on the line
+    - in the plane
+    - in space
+    answer:
+    - 6
+    - 18
+    - 54
+    explanation: The bound is $\frac{3^n}t\int|h| = 3^n \cdot 2 \cdot \frac1{100}$. For $n = 1, 2, 3$ this is $\frac6{100}$,
+      $\frac{18}{100}$ and $\frac{54}{100}$. The averages can be as large as you like, but only on a set of this size.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GrainUnderTheGlass.lean
+      declaration: Arche.Drills.Items.GrainUnderTheGlass.how_large_the_bad_set
+      scope: To be written.
+- name: limits
+  title: What do the averages find?
+  show: 2
+  place: after the paragraph on slopes
+  note: '*Value or average?* The averages ask the neighbourhood and never the point itself. Draw the function near the point,
+    and ask how much of a small ball belongs to each value.'
+  items:
+  - id: dev.ana.lebesgue.differentiation.grain-under-the-glass/limits-of-averages
+    marks: {purpose: averages-at-a-point, capability: apply, about: [ana.lebesgue.differentiation], needs: [], world: line
+        and plane, load: 1, belief: The averages tend to the value at every point.}
+    form: numbers
+    question: Find the limit of the averages of $f$ over the interval, or in the plane over the disc, around the origin,
+      when the radius tends to $0$.
+    rows:
+    - $f(x) = 0$ for $x < 0$ and $f(x) = 4$ for $x \ge 0$
+    - $f(0) = 10$ and $f(x) = 3$ for all $x \ne 0$
+    - $f(x, y) = 8$ for $x \ge 0$ and $y \ge 0$, and $f(x, y) = 0$ elsewhere
+    answer:
+    - 2
+    - 3
+    - 2
+    explanation: On the line half of each interval has the value $0$ and half the value $4$. In the second case a single
+      point does not count for an integral. In the plane a quarter of each disc has the value $8$. In all three cases the
+      value at the origin is another number. This is possible, since the theorem speaks of almost every point.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GrainUnderTheGlass.lean
+      declaration: Arche.Drills.Items.GrainUnderTheGlass.limits_of_averages
+      scope: To be written.
+  - id: dev.ana.lebesgue.differentiation.grain-under-the-glass/from-close-by
+    marks: {purpose: averages-at-a-point, capability: apply, about: [ana.lebesgue.differentiation], needs: [], world: the
+        line, load: 2, belief: A set that is almost full near its points contains an interval.}
+    form: choice
+    many: true
+    question: Let $A$ be a Borel set of real numbers with a positive length. What can one be sure of?
+    options:
+    - At almost every $x$ in $A$ the part of $(x - r, x + r)$ that belongs to $A$ tends to $1$ for $r \to 0$.
+    - At every $x$ in $A$ the part of $(x - r, x + r)$ that belongs to $A$ tends to $1$ for $r \to 0$.
+    - There is an interval of positive length of which $A$ fills more than $99$ hundredths.
+    - $A$ contains an interval of positive length.
+    notes:
+    - ''
+    - Look at the end of an interval.
+    - ''
+    - Think of a dust.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first statement is the theorem, and the third follows from it, since a set of positive length has
+      a point at which it holds. The second one is false for the point $0$ of $A = [0, 1]$: of the intervals around it only
+      half belongs to $A$. The last one is false for the dust of length $\frac12$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GrainUnderTheGlass.lean
+      declaration: Arche.Drills.Items.GrainUnderTheGlass.from_close_by
+      scope: To be written.
+- name: patterns
+  title: Can one mix perfectly?
+  show: 2
+  place: after the pause on the mixed set
+  note: '*Come closer.* A set may look evenly spread from far away. The theorem says what one sees when the window becomes
+    small. Think of a dust in every gap of a dust.'
+  items:
+  - id: dev.ana.lebesgue.differentiation.grain-under-the-glass/mixed-everywhere
+    marks: {purpose: mixed-sets, capability: apply, about: [ana.lebesgue.differentiation], needs: [], world: the unit interval,
+      load: 3, belief: 'Since a set is full or empty from close by, it must be full or empty in some interval.'}
+    form: yesno
+    question: Is there a Borel set $A$ in $[0, 1]$ such that every interval of positive length in $[0, 1]$ contains a part
+      of $A$ of positive length and a part of the complement of $A$ of positive length?
+    answer: true
+    explanation: Write the intervals with fractions as ends in a list. In the first one choose two disjoint closed dusts
+      of positive length that contain no interval of positive length. In the second one choose two more, disjoint from the
+      first two. There is room, for finitely many such dusts leave some interval free inside every interval. Go on, and
+      let $A$ be the union of the first dust of each pair. What is impossible is only that the part is the same for all
+      intervals.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GrainUnderTheGlass.lean
+      declaration: Arche.Drills.Items.GrainUnderTheGlass.mixed_everywhere
+      scope: To be written.
+  - id: dev.ana.lebesgue.differentiation.grain-under-the-glass/one-tenth
+    marks: {purpose: mixed-sets, capability: apply, about: [ana.lebesgue.differentiation], needs: [], world: the unit interval,
+      load: 2, belief: Only the exact value one half is impossible.}
+    form: yesno
+    question: Is there a Borel set $A$ in $[0, 1]$ such that in every interval of positive length in $[0, 1]$ the part that
+      belongs to $A$ is at least $\frac1{10}$ and at most $\frac9{10}$?
+    answer: false
+    explanation: At almost every point of $[0, 1]$ the part of $A$ in small intervals around the point tends to $1$ or to
+      $0$. So near such a point it leaves the numbers from $\frac1{10}$ to $\frac9{10}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GrainUnderTheGlass.lean
+      declaration: Arche.Drills.Items.GrainUnderTheGlass.one_tenth
+      scope: To be written.

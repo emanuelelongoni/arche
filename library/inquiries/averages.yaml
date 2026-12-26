@@ -1,0 +1,67 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: other-windows
+  title: Other windows
+  question: |-
+    Small balls around a point find the value of an integrable function, at almost every point. What if one looks through other windows?
+
+    1. In the plane take squares with the centre $x$, then squares that only contain $x$, then rectangles whose longer side is at most ten times the shorter one. For which of them can you prove the theorem without a new proof, by comparing with balls?
+    2. Go through the proof for balls and mark each place at which the form of the window is used. What must a family of windows have so that the proof works?
+    3. Now allow all rectangles with sides parallel to the axes, long and thin ones too. Where does the proof break? Draw a collection of such rectangles from which one cannot choose disjoint ones as before.
+    4. Take a bounded function. Prove the theorem for these rectangles nevertheless, by using the theorem on the line twice, or find out how far this idea goes.
+    5. Replace the average over a ball by an average with weights, $\int f(y)\,w_r(x - y)\,dy$. Which weights $w_r$ would you allow? Blurring a picture and making it sharp again is an example.
+  good:
+    - "The first part contains one general comparison with an explicit factor."
+    - "The property used in the choice of disjoint windows is stated as a condition."
+    - "The drawing in the third part comes with a calculation that shows how much is lost."
+    - "It is said which step of the fourth part is proved and which is only hoped for."
+    - "The weights in the last part are described by conditions, and one example is tested on a jump."
+  note: |-
+    If a window $W$ around $x$ lies in a ball $B$ around $x$, and $\lambda(B) \le c\,\lambda(W)$, then the average of $|f(y) - f(x)|$ over $W$ is at most $c$ times the one over $B$.
+
+    For the third part take rectangles of equal area that all have the same corner at the origin.
+  why: |-
+    *Which part of the ball did we need?* A proof often shows more than the theorem says. One finds out by changing the hypothesis until the proof breaks.
+- id: weighing-evidence
+  title: How long must one throw?
+  question: |-
+    Two coins show heads with the chances $\frac12$ and $\frac35$. For endless lists one can tell them apart almost surely. But nobody throws for ever.
+
+    1. Think of a rule: after $n$ independent throws you name one of the coins. Which two errors can happen? Calculate or estimate both for the rule "loaded, if more than $55$ in $100$ throws are heads".
+    2. For a set $A$ of lists of length $n$, let $P(A)$ and $Q(A)$ be the chances for the two coins. Which set $A$ makes $Q(A) - P(A)$ as large as possible? Express the answer with the density $L_n$ of $Q$ for $P$.
+    3. Show that this largest difference is $\frac12\int|L_n - 1|\,dP$. What does it say about the best rule? What happens to it for $n \to \infty$?
+    4. Now there are many coins, and the $k$-th one is thrown only once. It is either fair or has the chance $\frac12 + a_k$ of heads, for all $k$ the same case. Try $a_k = \frac1{10}$, $a_k = \frac1{10k}$ and $a_k = \frac1{10\sqrt k}$. In which cases can you still decide in the end? Calculate $\int\sqrt{L_n}\,dP$ and see whether it tends to $0$.
+    5. Where do you meet such a comparison outside of games? Write down what is $P$, what is $Q$ and what a list is, and which of our assumptions is doubtful there.
+  good:
+    - "Both errors are named and kept apart."
+    - "The best set is found with a proof that no other set does better."
+    - "The statement about the largest difference is proved in both directions."
+    - "The three cases of the fourth part are treated with the same tool, and it is said what is proved."
+    - "The example in the last part names a hypothesis that may fail."
+  note: |-
+    The best set contains exactly the lists for which $L_n > 1$. Lists with $L_n = 1$ may go to either side. Compare the split into gains and losses.
+
+    For the fourth part $\int\sqrt{L_n}\,dP$ is a product of $n$ factors. For small $a$ the factor is about $1 - \frac{a^2}2$.
+  why: |-
+    *A density weighs evidence.* The function that turned out to be a vector in a complete space is the same one with which one judges a medicine, a signal or a suspicion.
+- id: maps-of-the-earth
+  title: A map of the earth that respects areas
+  question: |-
+    A sheet of paper cannot show the earth without errors. But one can choose what is to be right.
+
+    1. Describe the sphere of radius $1$ by the longitude $\theta$ and the latitude $\beta$. How large is the area of a small piece between $\theta$ and $\theta + d\theta$, $\beta$ and $\beta + d\beta$? Get it from the theorem on polar coordinates in space or from a drawing, and say what you use.
+    2. Find a map onto a rectangle that respects all areas, with meridians as vertical lines and circles of latitude as horizontal lines. What does it look like near the poles?
+    3. Find a map that respects angles instead, again with vertical meridians and horizontal circles. By which factor does it enlarge areas at the latitude $\beta$?
+    4. Can a map between open pieces of the sphere and the plane respect angles and areas at the same time? What would its derivative have to look like at each point? What follows for lengths?
+    5. Someone wants to choose a point of the earth by lot, each region in proportion to its area. Write down a recipe with two even numbers from $[0, 1]$. What goes wrong if one chooses the latitude evenly?
+  good:
+    - "The area of the small piece is derived, and tested on the whole sphere."
+    - "The map in the second part is given by a formula, and a determinant shows that it respects areas."
+    - "The factor in the third part is calculated for a country that you know."
+    - "The fourth part reduces the question to matrices."
+    - "The recipe comes with a proof that uses images of measures."
+  note: |-
+    At the latitude $\beta$ a circle has the radius $\cos\beta$. The derivative of $\sin\beta$ is $\cos\beta$.
+
+    For the fourth part: a matrix that respects angles is a multiple of a rotation or a reflection. What is its determinant? That lengths on a piece of the sphere cannot be right is a theorem of Gauss. You may quote it.
+  why: |-
+    *What is to be right?* A map that is false everywhere can be right in one respect. The determinant measures one kind of error, the angles another one.

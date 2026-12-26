@@ -9,6 +9,7 @@ readings:
   - id: which-primes-stay-prime
     question: Which primes stay prime?
     role: spine
+    exists: dev.ring.gauss.worlds.three-tables
     answer: >-
       Those that leave the remainder $3$ modulo $4$. Admit $i$ and calculate modulo $p$. If no ordinary number has the square $-1$, one can divide by everything except $0$, and $p$ is prime. If there is such a number $a$, then $p$ divides the product of $a+i$ and $a-i$ and neither factor, so $p$ is not prime. To get a factor of $p$ from this one needs more. Here it is one generator for the ideal of $p$ and $a+i$, and division with remainder finds it.
     opening: >-
@@ -53,6 +54,7 @@ readings:
   - id: what-does-the-p-th-power-know
     question: What does the $p$-th power do to a Gaussian integer?
     role: spine
+    exists: dev.ring.gauss.power.mirror-by-seven
     answer: >-
       Modulo an odd prime number $p$ it does nothing if $p$ is $1$ modulo $4$, and it reflects $x+yi$ to $x-yi$ if $p$ is $3$ modulo $4$. So a reflection of the plane is, modulo $7$, a power. And one power of $1+i$, calculated in two ways, tells for which $p$ the number $2$ is a square.
     opening: >-
@@ -78,6 +80,7 @@ readings:
   - id: when-i-is-an-ordinary-number
     question: What is left if a Gaussian integer is set to zero?
     role: spine
+    exists: dev.ring.gauss.residues.crosses-on-a-board
     answer: >-
       As many classes as the norm says, so $a^2+b^2$ classes if $a+bi$ is not $0$. If $a$ and $b$ have no common factor greater than $1$, then $i$ becomes an ordinary number and one gets the remainders modulo $a^2+b^2$. If they have one, $i$ stays a number of its own. The classes can be seen as a tiling of the grid.
     opening: >-
@@ -102,6 +105,7 @@ readings:
   - id: which-quadratic-rings-allow-division
     question: Which rings with a square root of a negative number allow division?
     role: tangent
+    exists: dev.ring.quadratic.discs.fill-the-holes
     answer: >-
       Take the numbers $x+y\sqrt{-n}$, and for $n$ that is $3$ modulo $4$ also the finer grid with the middles of the rectangles. Exactly five of these rings allow division, with $n=1,2$ for the first kind and $n=3,7,11$ for the second. In these the open discs of radius $1$ around the grid points cover the plane. In all others not only the usual size fails, but every size with the values $0,1,2,\dots$
     opening: >-
@@ -131,6 +135,7 @@ readings:
   - id: which-primes-have-the-form
     question: Which prime numbers have the form $x^2+2y^2$?
     role: tangent
+    exists: dev.ring.quadratic.forms.root-to-factor
     answer: >-
       Those for which $-2$ is a square modulo $p$. Apart from $2$ these are the prime numbers that leave the remainder $1$ or $3$ modulo $8$. The reason is the one for $x^2+y^2$. A root modulo $p$ gives an ideal, division gives this ideal one generator, and the generator has the norm $p$. So there are five such theorems, one for each ring with division. Without one generator the argument stops, and for $x^2+5y^2$ the answer is indeed another.
     opening: >-
@@ -190,6 +195,7 @@ readings:
   - id: can-one-walk-to-infinity
     question: Can one walk to infinity on the Gaussian primes with steps of bounded length?
     role: tangent
+    exists: dev.ring.gauss.holes.walk-to-infinity
     answer: >-
       Starting at $1+i$, not with steps up to $\sqrt2$, up to $2$ or up to $\sqrt8$. A computer finds the whole island on which one stands. For steps of any bounded length and any starting point the question was open for more than sixty years. A proof dated September 2026 says that one cannot, and its theorem has been checked in the proof assistant Lean. This page proves much less. There are discs of every size without Gaussian primes, and it shows why this alone does not stop a walker.
     opening: >-

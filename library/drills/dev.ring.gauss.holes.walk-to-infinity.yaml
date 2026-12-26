@@ -1,0 +1,109 @@
+owner: dev.ring.gauss.holes.walk-to-infinity
+piles:
+- name: stones
+  title: Is it a stone?
+  show: 2
+  place: before "Large lakes"
+  note: '*Is the point on an axis?* Off the axes ask whether the norm is a prime number. On an axis ask for a prime number
+    and for its remainder modulo 4.'
+  items:
+  - id: dev.ring.gauss.holes.walk-to-infinity/which-are-gaussian-primes
+    marks: {purpose: gaussian-prime-test, capability: recognise, about: [ring.gauss.off-axis, ring.gauss.axes], needs: [],
+      world: gaussian integers, load: 1, belief: Every prime number is a Gaussian prime.}
+    form: choice
+    many: true
+    question: Which of these Gaussian integers are Gaussian primes?
+    options:
+    - $5 + 2i$
+    - $7$
+    - $13$
+    - $7 + 4i$
+    - $11i$
+    - $8 + 3i$
+    answer:
+    - 0
+    - 1
+    - 4
+    - 5
+    explanation: 'Off the axes the norm decides: $5^2 + 2^2 = 29$ and $8^2 + 3^2 = 73$ are prime numbers, and $7^2 + 4^2
+      = 65$ is not. On the axes one needs a prime number with the remainder $3$ modulo $4$, up to a unit. This holds for
+      $7$ and $11i$ and not for $13 = (3 + 2i)(3 - 2i)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WalkToInfinity.lean
+      declaration: Arche.Drills.Items.WalkToInfinity.which_are_gaussian_primes
+      scope: To be written.
+  - id: dev.ring.gauss.holes.walk-to-infinity/primes-of-a-norm
+    marks: {purpose: gaussian-prime-test, capability: apply, about: [ring.gauss.off-axis, ring.gauss.axes], needs: [], world: gaussian
+        integers, load: 2, belief: 'If the norm is composite, the number is not a prime.'}
+    form: numbers
+    question: How many Gaussian primes $x + yi$ have the norm $x^2 + y^2 = n$?
+    rows:
+    - $n = 2$
+    - $n = 5$
+    - $n = 9$
+    - $n = 25$
+    answer:
+    - 4
+    - 8
+    - 4
+    - 0
+    explanation: For $n = 2$ these are $\pm1 \pm i$. For $n = 5$ they are $\pm2 \pm i$ and $\pm1 \pm 2i$. For $n = 9$ only
+      $\pm3$ and $\pm3i$ have this norm, and they are primes. For $n = 25$ there are the points $\pm5$, $\pm5i$, $\pm3 \pm
+      4i$ and $\pm4 \pm 3i$. On the axes $5$ has the remainder $1$ modulo $4$, and off the axes $25$ is not a prime number.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WalkToInfinity.lean
+      declaration: Arche.Drills.Items.WalkToInfinity.primes_of_a_norm
+      scope: To be written.
+- name: lakes
+  title: Dry places in the argument
+  show: 2
+  place: before "Does this stop the walker?"
+  note: '*Divisible is not yet composite.* A prime is divisible by itself. So the argument needs a second condition, and
+    it is worth asking where it enters.'
+  items:
+  - id: dev.ring.gauss.holes.walk-to-infinity/far-enough-out
+    marks: {purpose: larger-than-its-divisor, capability: explain, about: [ring.gauss.holes], needs: [], world: gaussian
+        integers, load: 2, belief: A number with a prime divisor is not a prime.}
+    form: choice
+    question: Let $w$ be a Gaussian integer such that $1 + i$ divides $w$, $2 + i$ divides $w + 1$ and $3$ divides $w +
+      i$. Which of these conditions on $w$ is enough to conclude that none of $w$, $w + 1$, $w + i$ is a Gaussian prime?
+    options:
+    - $w \ne 0$
+    - $|w| > 4$
+    - $|w| > 3$
+    - No further condition is needed.
+    notes:
+    - Try $w = -3 - i$.
+    - null
+    - Try $w = -3 - i$. Its absolute value is $\sqrt{10}$.
+    - Try $w = -3 - i$.
+    answer: 1
+    explanation: If $|w| > 4$, then $|w|$, $|w + 1|$ and $|w + i|$ are all greater than $3$, by the triangle inequality.
+      So each of the three numbers is larger than its divisor $1 + i$, $2 + i$ or $3$, and the other factor is not a unit.
+      The number $w = -3 - i$ satisfies the three divisibilities and is not $0$, and also $|w| > 3$. But $w + 1 = -2 - i$
+      is a Gaussian prime.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WalkToInfinity.lean
+      declaration: Arche.Drills.Items.WalkToInfinity.far_enough_out
+      scope: To be written.
+  - id: dev.ring.gauss.holes.walk-to-infinity/gap-on-the-line
+    marks: {purpose: gap-by-divisors, capability: apply, about: [nt.primes.gaps], needs: [], world: integers, load: 2, belief: One
+        needs a factorial.}
+    form: numbers
+    question: The numbers $n + 2, n + 3, \dots, n + 10$ are nine consecutive integers. What is the smallest integer $n \ge
+      1$ such that $n$ is divisible by each of $2, 3, 4, \dots, 10$? (Then none of the nine numbers is prime.)
+    rows:
+    - $n$
+    answer:
+    - 2520
+    explanation: 'It is the least common multiple $2^3 \cdot 3^2 \cdot 5 \cdot 7 = 2520$. The number $n + j$ is divisible
+      by $j$ and greater than $j$. The factorial $10! = 3628800$ does it too. But neither of them gives the first such gap:
+      already the numbers from $114$ to $126$ are all composite.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WalkToInfinity.lean
+      declaration: Arche.Drills.Items.WalkToInfinity.gap_on_the_line
+      scope: To be written.

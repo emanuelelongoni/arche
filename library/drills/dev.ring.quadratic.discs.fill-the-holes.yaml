@@ -1,0 +1,141 @@
+owner: dev.ring.quadratic.discs.fill-the-holes
+piles:
+- name: holes
+  title: Grids and their holes
+  show: 3
+  place: before "Perhaps one measures wrongly"
+  note: '*Draw one rectangle or one triangle.* Its farthest point decides everything. Before you add new points, square
+    one of them and see whether you stay inside.'
+  items:
+  - id: dev.ring.quadratic.discs.fill-the-holes/may-the-middles-be-added
+    marks: {purpose: finer-grid, capability: apply, about: [ring.quadratic.halves], needs: [], world: imaginary quadratic
+        rings, load: 1, belief: The middles can always be added.}
+    form: choice
+    many: true
+    question: For which $n$ do the numbers $a + b\,\frac{1 + \sqrt{-n}}2$ with whole $a$ and $b$ form a ring?
+    options:
+    - $5$
+    - $7$
+    - $9$
+    - $15$
+    - $17$
+    - $19$
+    answer:
+    - 1
+    - 3
+    - 5
+    explanation: 'Let $w = \frac{1 + \sqrt{-n}}2$. Then $w^2 = w - \frac{n+1}4$. So one stays inside exactly if $4$ divides
+      $n + 1$. This holds for $7$, $15$ and $19$. For $n = 9$ it does not matter that $\sqrt{-9} = 3i$: here $w^2 = w -
+      \frac52$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FillTheHoles.lean
+      declaration: Arche.Drills.Items.FillTheHoles.may_the_middles_be_added
+      scope: To be written.
+  - id: dev.ring.quadratic.discs.fill-the-holes/divide-by-rounding
+    marks: {purpose: divide-in-a-grid, capability: apply, about: [ring.quadratic.division], needs: [], world: imaginary
+        quadratic rings, load: 2, belief: The remainder must be positive.}
+    form: numbers
+    question: Divide $7 + 5\sqrt{-2}$ by $3 + \sqrt{-2}$ among the numbers $x + y\sqrt{-2}$. Take the quotient $q_1 + q_2\sqrt{-2}$
+      that is nearest to the exact quotient, and the remainder $r_1 + r_2\sqrt{-2}$.
+    rows:
+    - $q_1$
+    - $q_2$
+    - $r_1$
+    - $r_2$
+    answer:
+    - 3
+    - 1
+    - 0
+    - -1
+    explanation: The exact quotient is $\frac{(7 + 5\sqrt{-2})(3 - \sqrt{-2})}{11} = \frac{31 + 8\sqrt{-2}}{11}$. The nearest
+      grid point is $3 + \sqrt{-2}$. Its product with the divisor is $(3 + \sqrt{-2})^2 = 7 + 6\sqrt{-2}$. So the remainder
+      is $-\sqrt{-2}$. Its norm is $2$, and the norm of the divisor is $11$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FillTheHoles.lean
+      declaration: Arche.Drills.Items.FillTheHoles.divide_by_rounding
+      scope: To be written.
+  - id: dev.ring.quadratic.discs.fill-the-holes/which-grids-have-holes
+    marks: {purpose: which-divide, capability: recognise, about: [ring.quadratic.discs, ring.quadratic.division], needs: [],
+      world: imaginary quadratic rings, load: 2, belief: The finer grid never has holes.}
+    form: choice
+    many: true
+    question: Around each number of the ring draw the open disc of radius $1$. For which rings do the discs cover the whole
+      plane? Here $x$ and $y$ are any integers.
+    options:
+    - $x + y\sqrt{-3}$
+    - $x + y\sqrt{-2}$
+    - $x + y\,\frac{1 + \sqrt{-7}}2$
+    - $x + y\sqrt{-7}$
+    - $x + y\,\frac{1 + \sqrt{-11}}2$
+    - $x + y\,\frac{1 + \sqrt{-15}}2$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: In a rectangular grid the farthest point has the distance $\frac{\sqrt{1+n}}2$. This is less than $1$ for
+      $n = 2$, but it is $1$ for $n = 3$ and $\sqrt2$ for $n = 7$. In the finer grid the farthest point has the distance
+      $\frac{n+1}{4\sqrt n}$. For $n = 7$ this is $0.755\ldots$, for $n = 11$ it is $0.904\ldots$, and for $n = 15$ it is
+      $1.032\ldots$
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FillTheHoles.lean
+      declaration: Arche.Drills.Items.FillTheHoles.which_grids_have_holes
+      scope: To be written.
+- name: sizes
+  title: Numbers of small norm
+  show: 2
+  place: before the proof from memory
+  note: '*What must every size have?* An element that leaves only zero and units as remainders. To exclude it, count the
+    elements of small norm.'
+  items:
+  - id: dev.ring.quadratic.discs.fill-the-holes/small-norms
+    marks: {purpose: small-norm, capability: apply, about: [ring.quadratic.no-size], needs: [], world: imaginary quadratic
+        rings, load: 2, belief: Every ring has many elements of small norm.}
+    form: numbers
+    question: How many elements of the ring have a norm $|z|^2$ of at most $3$? Count $0$ too. Here $x$ and $y$ are any
+      integers.
+    rows:
+    - $x + y\sqrt{-2}$
+    - $x + y\sqrt{-6}$
+    - $x + y\,\frac{1 + \sqrt{-7}}2$
+    - $x + y\,\frac{1 + \sqrt{-15}}2$
+    answer:
+    - 9
+    - 3
+    - 7
+    - 3
+    explanation: For $\sqrt{-2}$ the norm is $x^2 + 2y^2$. It is at most $3$ for $0$, $\pm1$, $\pm\sqrt{-2}$ and $\pm1 \pm
+      \sqrt{-2}$. For $\sqrt{-6}$ only $0$ and $\pm1$ are left. Let $w = \frac{1 + \sqrt{-7}}2$, with the norm $x^2 + xy
+      + 2y^2$. One gets $0$, $\pm1$, $\pm w$ and $\pm(1 - w)$. In the last ring a number off the real axis has at least
+      the norm $\frac{15}4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FillTheHoles.lean
+      declaration: Arche.Drills.Items.FillTheHoles.small_norms
+      scope: To be written.
+  - id: dev.ring.quadratic.discs.fill-the-holes/what-is-proved
+    marks: {purpose: one-size-or-all, capability: explain, about: [ring.quadratic.division, ring.quadratic.no-size], needs: [],
+      world: imaginary quadratic rings, load: 2, belief: 'If the usual size fails, there is no division.'}
+    form: choice
+    question: In the ring of the numbers $x + y\sqrt{-n}$ with whole $x, y$ and $n \ge 3$ the exact quotient of $1 + \sqrt{-n}$
+      by $2$ has a distance of at least $1$ from every element of the ring. What follows from this alone?
+    options:
+    - There is no size at all with which one can always divide in this ring.
+    - With the absolute value as size one cannot always divide in this ring.
+    - Not every ideal of this ring has one generator.
+    notes:
+    - It is true, but another size need not have anything to do with distances.
+    - null
+    - It is true for these rings, but division is not necessary for having one generator.
+    answer: 1
+    explanation: The remainder $1 + \sqrt{-n} - 2q$ has for every $q$ at least the absolute value of $2$. So the absolute
+      value is no good size, and nothing is said about other sizes. That none of them works needs another argument. And
+      a ring without division may still have one generator for every ideal. For $\sqrt{-n}$ with $n \ge 3$ this does not
+      happen, but it does not follow from the distance alone.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FillTheHoles.lean
+      declaration: Arche.Drills.Items.FillTheHoles.what_is_proved
+      scope: To be written.

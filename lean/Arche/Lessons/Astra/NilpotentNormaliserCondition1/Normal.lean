@@ -145,4 +145,20 @@ lemma solv : Group.IsSolvable S ∧ ¬ NormalizerCondition S := by
     (by rw [ha,hb];decide)).eq
   exact (by unfold b a;decide : a*b ≠ b*a) eq
 
+universe u
+
+def Claim : Prop :=
+  (∀ (T : Type u) [Group T] [IsNilpotent T], NormalizerCondition T) ∧
+  (∀ (T : Type u) [Group T] [Finite T], NormalizerCondition T → IsNilpotent T) ∧
+  (Group.IsSolvable S ∧ ¬ NormalizerCondition S) ∧
+  (Infinite K ∧ NormalizerCondition K ∧ ¬ IsNilpotent K)
+
+lemma assemble (proof : ∀ (T : Type u) [Group T] [IsNilpotent T], NormalizerCondition T) :
+    Claim.{u} :=
+  ⟨proof,fun _ _ _ => converse,solv,⟨fun _ => unbounded (converse loc)⟩,loc,unbounded⟩
+
+theorem firstUpper : Claim.{u} := assemble.{u} fun _ _ _ => upper
+theorem throughCenter : Claim.{u} := assemble.{u} fun _ _ _ => quotient
+theorem lastLower : Claim.{u} := assemble.{u} fun _ _ _ => lower
+
 end Arche.Lessons.Astra.NilpotentNormaliserCondition1.Normal

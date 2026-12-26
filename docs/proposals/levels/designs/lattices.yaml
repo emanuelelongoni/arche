@@ -1,7 +1,7 @@
 title: Sets without points
 question: When is a lattice a lattice of sets?
 answer: >-
-  Exactly if $\wedge$ and $\vee$ distribute over each other, and two small pictures are all that can prevent it. In the finite case the sets are the lower sets of a finite order, which is found again in the lattice. In an infinite Boolean algebra there may be no smallest pieces. There a point is a consistent way to answer all questions, and the points form a compact space. If the algebra consists of sentences, the points are the ways to make them true or false. The laws can also be read from counting. The formula for the size of a union of two sets has a counterpart in modular lattices, and the one for three sets only in distributive ones. A lattice that is no lattice of sets is still a lattice of equivalence relations.
+  Exactly if $\wedge$ and $\vee$ distribute over each other, and two small pictures are all that can prevent it. The laws can also be read from counting. The formula for the size of a union of two sets has a counterpart in modular lattices with finite chains, and the one for three sets only in distributive ones. A lattice that is no lattice of sets is still a lattice of equivalence relations. If it is a lattice of sets, one can ask which sets they are. In the finite case the sets are the lower sets of a finite order, which is found again in the lattice. In an infinite Boolean algebra there may be no smallest pieces. There a point is a consistent way to answer all questions, and the points form a compact space. If the algebra consists of sentences, the points are the ways to make them true or false.
 belongs: >-
   A reading belongs if it says what the elements of an abstract lattice can be, sets, sentences, subspaces or equivalence relations, or how one sees from the lattice that they cannot be such things. Suprema and infima in an order belong with the two orders, distributive lattices as products of small pieces with structures, and the lattice of the subgroups of one group with subgroups.
 readings:
@@ -9,9 +9,9 @@ readings:
     question: Which pictures are forbidden?
     role: spine
     answer: >-
-      Two, the pentagon and the diamond. A lattice is distributive exactly if neither of them sits in it with its own meets and joins. It is the same to say that $x\wedge z$ and $x\vee z$ together determine $x$, when $z$ is known. If only the pentagon is missing, the lattice is modular, as the lattice of the normal subgroups of a group is.
+      Two, the pentagon and the diamond. A lattice is distributive exactly if none of them occurs in it with the meets and joins of the whole lattice. It is the same to say that $x\wedge z$ and $x\vee z$ together determine $x$, when $z$ is known. If only the pentagon is missing, the lattice is modular, as the lattice of the normal subgroups of a group is.
     opening: >-
-      I think of a positive whole number. Its greatest common divisor with $12$ is $4$, and its least common multiple with $12$ is $24$. Then you know the number. Now I think of a line through $0$ in the plane. It has only $0$ in common with the horizontal axis, and the two together span the plane. You know hardly anything about it. What do numbers have that lines do not have?
+      I think of a positive whole number. Its greatest common divisor with $12$ is $4$, and its least common multiple with $12$ is $24$. Then you know the number. Now I think of a line through $0$ in the plane. It has only $0$ in common with the horizontal axis, and the two together span the plane. You know hardly anything about it. What do numbers have that lines do not have? It is not only that numbers can be multiplied. With sets the same works. If you know a set $Z$, and also $X\cap Z$ and $X\cup Z$, you know $X$.
     able:
       - decide from a diagram whether a small lattice is modular or distributive
       - find the five elements of a forbidden picture from three elements that break a law
@@ -20,7 +20,7 @@ readings:
       structures/named-operations: Lattices as algebras with two operations, and what a part of one is.
       subgroups/lattice: Diagrams of the subgroups of a group.
     helps:
-      structures/smallest-pieces: Distributive lattices are lattices of sets.
+      structures/smallest-pieces: Every distributive lattice is a lattice of sets. How one sees that a lattice is distributive is left open there.
     atoms: [grp.order.pentagon-criterion, grp.order.m3-n5-criterion, grp.order.modular-lattice, grp.order.lattice-inequalities]
     shows:
       proofs: [grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon, grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond, grp.order.modular-lattice.proof-dedekind-law-for-products]
@@ -28,17 +28,74 @@ readings:
       refutes: [grp.order.false-pentagon-as-subposet]
     leads:
       lattices/which-finite-lattices: A lattice without the two pictures is a lattice of sets. If it is finite, which sets are they?
-      lattices/which-lattices-have-dimension: What is a lattice good for that has diamonds and no pentagon?
+      lattices/which-lattices-have-dimension: What is a lattice good for that may have diamonds, but no pentagon?
     note: >-
-      The number in the opening is $8$. The wrong turn is to look for the pentagon in the drawing. Among the divisors of $12$ the numbers $1<2<4<12$ and $3$ are ordered like it, and yet these divisors form a distributive lattice. It breaks at the join, since the least common multiple of $2$ and $3$ is $6$ and not $12$. So a forbidden picture must bring its own meets and joins. The proof that teaches most is the one of the pentagon criterion, since three elements that break the modular law produce the picture themselves. Show it completely. For the diamond show how $d$ and $u$ are found and that two of the three middle elements meet in $d$, and turn the lattice upside down for the joins. Then say where the modular law was used. Show of grp.order.modular-lattice only that normal subgroups satisfy the law. The picture shows the pentagon and the diamond, each with two elements in colour that $z$ cannot tell apart, and beside them the six divisors of $12$ with the false pentagon. In a margin say that planar graphs also have two forbidden pictures. This is only alike, and no proof leads from one theorem to the other. Close with x.alg.points.pictures.
+      The number in the opening is $8$. The wrong turn is to look for the pentagon in the drawing. Among the divisors of $12$ the numbers $1<2<4<12$ and $3$ are ordered like it, and yet the six divisors of $12$ together form a distributive lattice. It breaks at the join, since the least common multiple of $2$ and $3$ is $6$ and not $12$. So the meets and joins of the picture must be those of the whole lattice. The proof that teaches most is the one of the pentagon criterion, since three elements that break the modular law produce the picture themselves. Show it completely. For the diamond show how $d$ and $u$ are found and that two of the three middle elements meet in $d$, and turn the lattice upside down for the joins. Then say where the modular law was used. In the pentagon $c,a,b$ break the distributive law, and there $d=a$ and $u=c$. So one gets no diamond, and one has to test the modular law first. Show of grp.order.modular-lattice only that normal subgroups satisfy the law. The picture shows the pentagon and the diamond, each with two elements in colour that $z$ cannot tell apart, and beside them the six divisors of $12$ with the false pentagon. Tell the reader how the inquiry goes on. Two pages ask what a lattice is good for that is no lattice of sets, and three ask which sets one gets if it is one. In a margin say that planar graphs also have two forbidden pictures. This is only alike, and no proof leads from one theorem to the other. Close with x.alg.points.pictures.
+
+  - id: which-lattices-have-dimension
+    question: When can one count what a lattice is made of?
+    role: spine
+    answer: >-
+      In a modular lattice all finite maximal chains between two elements have the same length. If every element is reached from the least one by such a chain, the length $d$ satisfies $d(x)+d(y)=d(x\wedge y)+d(x\vee y)$. Conversely, if a map to the real numbers satisfies this equation and grows strictly, the lattice is modular. The formula for three elements that one knows from sets holds for such a map exactly if the lattice is distributive.
+    opening: >-
+      For two subspaces $\dim(U+V)=\dim U+\dim V-\dim(U\cap V)$, just as for the numbers of elements of two finite sets. For three sets one adds the three numbers, takes away those of the three intersections in pairs and adds the one of the common intersection. For three lines in a plane this gives $3$ instead of $2$, as you know. Now forget the vectors and keep only which subspace lies in which. Can one still see the dimension, and why the first formula holds and the second does not? And what if you do the same with the subgroups of a group?
+    able:
+      - compare two maximal chains by moving steps across a square
+      - show with a pentagon that a lattice has no strict measure
+      - decide by one formula whether a lattice with a dimension is distributive
+    needs:
+      lattices/which-pictures-forbidden: The pentagon, modular and distributive lattices.
+      dimension/how-two-subspaces-meet: The dimension of a sum, and the failure for three subspaces.
+    helps:
+      jordan-holder/two-complete-dismantlings-give-same: Two complete dismantlings of a group.
+    atoms: [grp.order.diamond-isomorphism, grp.order.modular-chain-lengths, grp.order.modular-finite-maximal-chains-same-length, grp.order.modular-lattice-rank-identity, alg.points.count]
+    shows:
+      proofs: [grp.order.diamond-isomorphism.proof-modular-law-twice, grp.order.modular-chain-lengths.proof-induct-across-a-diamond, grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond, alg.points.count.proof]
+      examples: [grp.order.eg-chains-in-a4, grp.order.false-equal-chain-lengths-imply-modular.witness]
+      refutes: [grp.order.false-equal-chain-lengths-imply-modular]
+    leads:
+      jordan-holder/how-same-argument-used-for: The normal subgroups of a group form a modular lattice. For a finite group two maximal chains of them have the same length, and there one also compares the pieces.
+      lattices/if-not-sets: Subspaces are not only a lattice, they also sort the vectors. Can every lattice sort something?
+    note: >-
+      The wrong turn is to think that a lattice has a dimension as soon as all its maximal chains have the same length. For the subgroups of the group of the square all of them have three steps, and still the lattice contains a pentagon. There the length does not satisfy the formula for two. The proof that teaches most is Step 2 of alg.points.count.proof. Use the formula for two three times, and what is left over is the measure between the two sides of the distributive law. So the formula for three does not fail for some hidden reason. It fails by exactly the amount by which the law fails. For the three lines this is $1$. Before this show that two maximal chains have the same length, by moving steps across a square. The formula for two then follows by measuring both sides of a square. Quote the bound for all chains, statement 2 of grp.order.modular-chain-lengths. The picture shows a square of the lattice with a step that moves from one side to the opposite one, and below it the diamond of the plane with its three lines. Close with x.alg.points.count.
+
+  - id: if-not-sets
+    question: What are the elements of a lattice if they are not sets?
+    role: spine
+    answer: >-
+      Ways to sort. Every lattice is a lattice of equivalence relations on some set. The meet of two is to be related by both, and the join is to be linked by a chain in which the two take turns. Four steps are enough in each chain, if the set is well chosen. If three are always enough, whichever of the two relations begins, the lattice is modular. It follows that every lattice is a part of the lattice of the subgroups of some group.
+    opening: >-
+      There are three ways to divide four people into two pairs. No two people are together in two of these ways, and any two of the ways link all four by a chain. Put a way of sorting below another one if people who are together in the first are together in the second. Then these three, with "each alone" and "all together", form the diamond, which is no lattice of sets. Can you find the pentagon too, by sorting four people in other ways? The meet must always be "together in both", and the join "linked by a chain". And is there a lattice that cannot be found in this way, even with infinitely many people?
+    able:
+      - represent a small lattice by equivalence relations
+      - count the steps that a chain needs and draw a conclusion about the lattice
+      - add new points to a set in order to repair one failure without causing another
+    needs:
+      lattices/which-pictures-forbidden: The pentagon, the diamond and the modular law.
+      structures/classes-that-calculate: Equivalence relations and their classes.
+      structures/two-quotients: One relation after another, and when two can be exchanged.
+      cycles/what-generates-symmetric-group: Exchanges along a path generate all permutations of its points.
+    helps:
+      laws/what-a-law-survives: Laws hold in parts. The closing problem uses this for one equation.
+      subgroups/lattice: The lattice of the subgroups of a group.
+    atoms: [alg.points.sorting, alg.points.three-steps, alg.points.in-subgroups]
+    shows:
+      proofs: [alg.points.sorting.proof, alg.points.three-steps.proof, alg.points.in-subgroups.proof]
+      examples: [alg.points.eg-four-people]
+    leads:
+      lattices/which-finite-lattices: Back to the lattices that are lattices of sets. If such a lattice is finite, which sets are they?
+      varieties/must-there-be-one-formula: If any two congruences can be exchanged, two steps are enough, and the lattice of the congruences is modular.
+      subgroups/lattice: Here a lattice is a part of the lattice of all subgroups. The question which lattices are the lattice of all subgroups of a group is another one, and not every finite lattice is.
+    note: >-
+      Show in three lines that the relation "linked by a chain" is the smallest equivalence relation that contains both. The pentagon with four people is in alg.points.eg-four-people. In it three steps are always enough if one may choose who begins, and it is not modular. So the words "whichever begins" are needed. The wrong turn is to take the elements of the lattice as people and to hope that they are enough. For different elements $x$ and $y$ let $x\vee y$ say how far they are apart. This gives equivalence relations, and meets are right, but if $a$ and $b$ are not comparable, no chain leads from $0$ to $a\vee b$. So put in the people who are missing. The proof that teaches most is this step. Hang a path with the labels $a$, $b$, $a$, $b$ between $x$ and $y$. An old distance would change if one label were not below the join of all others in this loop. But $a$ and $b$ occur twice, and the old distance is at most $a\vee b$. With two new people and the labels $a$, $b$, $a$ this fails. In the pentagon take $0$ and $c$. The label $b$ would have to shrink to $b\wedge c=0$, and then $c\le a$. This is the theorem on three steps, seen from the other side. The distances to all the others are chosen as large as the triangle inequality allows. New gaps arise, and one repeats this for ever and takes the union. Show the drawing with $x$, $z_1$, $z_2$, $z_3$, $y$ and the labels $a$, $b$, $a$, $b$ first, and check the triangle inequality in the case of $z_1$ and $z_3$ together. Give the other cases to the reader, and also the task to write down all distances for the pair $0$, $c$ in the pentagon. The converse of alg.points.three-steps, that every modular lattice can be represented so that three steps are always enough, is a theorem of Jónsson from 1953 and is quoted. Say that the set built in this way is always infinite, also for a finite lattice. That a finite set is enough for a finite lattice is a much harder theorem of Pudlák and Tůma from 1980, which is quoted. Whether every finite lattice is the lattice of all congruences of a finite algebra is open as far as we know in December 2026. Close with x.alg.points.sorting.
 
   - id: which-finite-lattices
     question: Which sets are they if the lattice is finite?
     role: spine
     answer: >-
-      The lower sets of a finite order, that is, the sets that contain with each element all that is below it. The order is found again in the lattice. It consists of the elements other than the least one that are not the join of two smaller ones. So a finite distributive lattice is known by a much smaller order, whose number of elements is the number of steps from the bottom to the top.
+      The lower sets of a finite order, that is, the sets that contain with each element all that is below it. The order is found again in the lattice. It consists of the elements other than the least one that are not the join of two smaller ones. So a finite distributive lattice is known by a smaller order, often a much smaller one, whose number of elements is the number of steps from the bottom to the top.
     opening: >-
-      Take three switches, and gates for "and" and "or". Two circuits count as equal if they always give the same answer. One can build $18$ different ones. With four switches there are $166$. For nine switches the number was found only in 2023, and it has $42$ digits. Why is this so hard to count? Is there something small that knows the whole lattice of the circuits?
+      Take three switches, and gates for "and" and "or", which give a signal if both inputs have one, or if at least one has. There is no gate for "not", and every circuit uses at least one switch. Two circuits count as equal if they always give the same answer. One can build $18$ different ones. With four switches there are $166$. For nine switches the number was found only in 2023, and it has $42$ digits. Such numbers grow too fast for a list. Is there something small from which one can build the whole lattice of the circuits?
     able:
       - read the irreducible elements off a diagram
       - draw the lattice that belongs to an order with few points
@@ -47,8 +104,7 @@ readings:
       lattices/which-pictures-forbidden: The two pictures, and distributive lattices.
       structures/smallest-pieces: Distributive lattices are lattices of sets.
       laws/compose-from-few: What can be built from "and" and "or".
-    helps:
-      forgetting/points-and-cuts: Homomorphisms as monotone maps in the other direction. The last part of the closing problem uses this.
+      forgetting/points-and-cuts: Homomorphisms as monotone maps in the other direction.
     atoms: [comb.order.birkhoff, alg.points.counts]
     shows:
       proofs: [comb.order.birkhoff.proof, alg.points.counts.proof]
@@ -58,7 +114,7 @@ readings:
       lattices/which-lattices-come-from-boolean: Irreducible elements are the points of a finite lattice. What are the points if there are no smallest pieces?
       without-distance/what-is-a-finite-space: On a finite set the topologies are the same as the preorders. If different points can be told apart by an open set, the preorder is an order, and the open sets are its upper sets.
     note: >-
-      The circuits for nine switches are one number, not a theorem. Say who found it, two groups independently, and that the known number includes the two constant circuits. The wrong turn comes from the subsets of a finite set. There the points are the smallest elements above the least one. For the divisors of $72$ these are $2$ and $3$, and they do not tell $2$, $4$ and $8$ apart. One needs $2$, $4$, $8$, $3$ and $9$, which form two chains. The proof that teaches most is the step in which an irreducible element below $x\vee y$ is below $x$ or below $y$. It is what one knows of a prime number that divides a product. The diamond shows where the distributive law is used in it. Then answer the opening. For three switches the small thing is an order with six elements. For $n$ switches it has $2^n-2$, and to count its lower sets is the hard part. The picture shows the order with five points for $72$ beside the grid of its twelve divisors, with one lower set coloured in both. Close with x.alg.points.finite.
+      The circuits for nine switches are one number, not a theorem. Say who found it, two groups independently, and that the known number includes the two constant circuits. The wrong turn comes from the subsets of a finite set. There the points are the smallest elements above the least one. For the divisors of $72$ these are $2$ and $3$, and they do not tell $2$, $4$ and $8$ apart. One needs $2$, $4$, $8$, $3$ and $9$, which form two chains. The proof that teaches most is the step in which an irreducible element below $x\vee y$ is below $x$ or below $y$. It is what one knows of a prime number that divides a product. The diamond shows where the distributive law is used in it. Then answer the opening. For three switches the small thing is an order with six elements. For $n$ switches it has $2^n-2$, and to count its lower sets is still the hard part. Say this openly. The picture shows the order with five points for $72$ beside the grid of its twelve divisors, with one lower set coloured in both. Close with x.alg.points.finite.
 
   - id: which-lattices-come-from-boolean
     question: What is a point if there are no smallest pieces?
@@ -66,14 +122,14 @@ readings:
     answer: >-
       A consistent way to answer for each element $a$ the question whether the point lies in $a$. In a Boolean algebra there are enough such points to tell any two elements apart. They form a compact space, and the algebra is found again as the family of the sets that are open and closed. Homomorphisms become continuous maps in the other direction.
     opening: >-
-      Take all finite unions of intervals $[a,b)$ with rational ends in $[0,1)$. Unions, intersections and complements stay in the family. Now forget the numbers and keep only the algebra. No piece is smallest, since each interval can be halved. Can you find the points again? You will find every irrational number once, and every rational number strictly between $0$ and $1$ twice.
+      Take all finite unions of intervals $[a,b)$ with rational numbers $0\le a<b\le1$. Unions, intersections and complements in $[0,1)$ stay in the family. Now forget the numbers. Keep only the names of the members of the family, and which one is the union, the intersection or the complement of which. No piece is smallest, since each interval can be halved. Can you find the points again? And how often will you find $\frac12$?
     able:
-      - find all points of a given Boolean algebra
+      - find all points of some Boolean algebras, such as the one of the finite sets of numbers and their complements
       - show that a Boolean algebra is not the algebra of all subsets of a set
       - pass from a homomorphism of algebras to a map of spaces and back
     needs:
       lattices/which-finite-lattices: The points of a finite distributive lattice.
-      convergence/what-if-a-filter-decides-everything: Filters that decide about every set.
+      convergence/what-if-a-filter-decides-everything: Filters that decide about every set. Here they decide only about the members of a family.
       compact/what-yes-no-questions-reach: The space of all sequences of zeros and ones.
     helps:
       compact/can-all-wishes-be-granted: Compact spaces, and closed sets of which finitely many always have a common point.
@@ -86,7 +142,7 @@ readings:
       lattices/are-proofs-calculations: Sentences also form a Boolean algebra. What are its points?
       spectrum/when-does-it-fall-in-two: A Boolean algebra is a ring in which every element is its own square. Its prime ideals are the complements of the ultrafilters, so the space of this page is the space of the primes of this ring.
     note: >-
-      The first wrong turn is to look for smallest pieces. For finite algebras this is right, and here there are none. The second one is to take a point for each number to which intervals shrink. At $\frac12$ the intervals $[\frac12,\frac12+\varepsilon)$ and $[\frac12-\varepsilon,\frac12)$ both shrink to $\frac12$, and the algebra can tell them apart. So there are two points, "$\frac12$" and "just before $\frac12$". The proof that teaches most is the step in which a largest filter decides every question. If it does not contain $a$, it contains some $f$ with $a\wedge f=0$, and then $f\le a'$. Zorn's lemma gives the largest filter. In the proof of alg.points.stone-round let the reader find the common point from compactness. Show of alg.points.boolean-ring the two tables and the part on prime ideals, and leave the way back to the reader. That the space of the opening is the Cantor space uses a theorem that is quoted here, top.characterisations.cantor. The picture shows the Cantor set, where the two ends of each gap are the two points of one rational number. Close with x.alg.points.boolean.
+      Begin with a bridge. In a finite distributive lattice take with an irreducible element all elements above it. This family answers for each element whether the point lies in it, and it can still be formed when there are no irreducible elements. One finds every irrational number once, every rational number strictly between $0$ and $1$ twice, and each end once, $0$ and "just before $1$". The first wrong turn is to look for smallest pieces. For finite algebras this is right, and here there are none. The second one is to take a point for each number to which intervals shrink. At $\frac12$ the intervals $[\frac12,\frac12+\varepsilon)$ and $[\frac12-\varepsilon,\frac12)$ both shrink to $\frac12$, and the algebra can tell them apart. So there are two points, "$\frac12$" and "just before $\frac12$". The proof that teaches most is the step in which a largest filter decides every question. If it does not contain $a$, it contains some $f$ with $a\wedge f=0$, and then $f\le a'$. Zorn's lemma gives the largest filter. In the proof of alg.points.stone-round let the reader find the common point from compactness. Show of alg.points.boolean-ring the two tables and the part on prime ideals, and leave the way back to the reader. That the space of the opening is the Cantor space uses a theorem that is quoted here, top.characterisations.cantor. The picture shows the Cantor set, where the two ends of each gap are the two points of one rational number. Close with x.alg.points.boolean.
 
   - id: are-proofs-calculations
     question: Is a proof with "and", "or" and "not" a calculation in an algebra?
@@ -95,10 +151,10 @@ readings:
     answer: >-
       Yes. Call two sentences equal if each can be proved from the other. Then the sentences form the freest Boolean algebra on the letters, and a sentence can be proved exactly if it equals $1$. The points of this algebra are the ways to make the letters true or false. That what is always true can be proved says that there are enough points.
     opening: >-
-      Two people talk only about whether it rains and whether it is windy, and they use "and", "or", "not" and "if". They can talk for ever. But if one counts two sentences as equal when each can be proved from the other, there are only $16$ things to say. One of them says that if it rains it is windy, or if it is windy it rains. You may think of a day when neither seems right. Which of the sixteen is it?
+      Two people talk only about whether it rains and whether it is windy, and they use "and", "or", "not" and "if". They can talk for ever. But if one counts two sentences as equal when each can be proved from the other, there are only $16$ things to say. One of them says that if it rains it is windy, or if it is windy it rains. In daily speech this sounds wrong. Here "if A, then B" is false only if A is true and B is false. Which of the sixteen is it? And what if there are infinitely many letters, and infinitely many sentences that are assumed?
     able:
       - decide by a calculation whether a sentence can be proved
-      - turn the failure of a proof into a way to make a sentence false
+      - explain why a sentence that cannot be proved from given ones is false for some valuation
       - count the sentences with a given number of letters up to provable equivalence
     needs:
       lattices/which-lattices-come-from-boolean: Every filter lies in an ultrafilter, and ultrafilters are points.
@@ -115,58 +171,4 @@ readings:
       truth/why-consistent-theory-have-model: With "every" and "some" one needs in addition a name for each thing that is said to exist. The plan is alike, but it is another theorem.
       compactness/compactness-logic-compactness-spaces: There the points are what is true in a structure, and compactness of the space is again the theorem on finite reasons.
     note: >-
-      The sentence of the opening is always true, so it is the $1$ of the algebra. The wrong turn is to think that each sentence is now $0$ or $1$. Neither "it rains" nor "it does not rain" can be proved, so the letter $p$ is neither of the two. The algebra with two elements appears only when one chooses a point. So "cannot be proved" and "can be refuted" are different things already here. The proof that teaches most is the one of alg.points.theories. What follows from the premises and the denied sentence is a filter, and a point in it is the valuation that one looks for. Do not use the completeness theorem to show that the classes form a Boolean algebra, or the page runs in a circle. Everything must come from the rules after the deduction theorem. Show Steps 1, 2 and 4 of alg.points.sentences.proof and give Step 3 to the reader with a hint. The finite case of the theorem is known from the page on the rules of proof, where it was proved with tables. The picture shows the sixteen sentences as a cube of four dimensions, with $1$ at the top and the four complete reports on the weather just above $0$. Close with x.alg.points.sentences.
-
-  - id: which-lattices-have-dimension
-    question: When can one count what a lattice is made of?
-    role: spine
-    answer: >-
-      In a modular lattice all finite maximal chains between two elements have the same length. If every element is reached from the least one by such a chain, the length $d$ satisfies $d(x)+d(y)=d(x\wedge y)+d(x\vee y)$. Conversely, if a map to the real numbers satisfies this equation and grows strictly, the lattice is modular. The formula for three elements that one knows from sets holds for such a map exactly if the lattice is distributive.
-    opening: >-
-      For two subspaces $\dim(U+V)=\dim U+\dim V-\dim(U\cap V)$, just as for the numbers of elements of two finite sets. For three sets one also knows a formula. Try it with three different lines through $0$ in a plane. It gives $3$, and the lines span only $2$ dimensions. Why does the likeness last for two and end at three?
-    able:
-      - compare two maximal chains by moving steps across a square
-      - show with a pentagon that a lattice has no strict measure
-      - decide by one formula whether a lattice with a dimension is distributive
-    needs:
-      lattices/which-pictures-forbidden: The pentagon, modular and distributive lattices.
-      dimension/how-two-subspaces-meet: The dimension of a sum, and the failure for three subspaces.
-    helps:
-      jordan-holder/two-complete-dismantlings-give-same: Two complete dismantlings of a group.
-    atoms: [grp.order.diamond-isomorphism, grp.order.modular-chain-lengths, grp.order.modular-lattice-rank-identity, alg.points.count]
-    shows:
-      proofs: [grp.order.diamond-isomorphism.proof-modular-law-twice, grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond, alg.points.count.proof]
-      examples: [grp.order.eg-chains-in-a4, grp.order.false-equal-chain-lengths-imply-modular.witness]
-      refutes: [grp.order.false-equal-chain-lengths-imply-modular]
-    leads:
-      jordan-holder/how-same-argument-used-for: The normal subgroups of a group form a modular lattice. For a finite group two maximal chains of them have the same length, and there one also compares the pieces.
-      lattices/if-not-sets: Subspaces are not only a lattice, they also sort the vectors. Can every lattice sort something?
-    note: >-
-      The wrong turn is to think that a lattice has a dimension as soon as all its maximal chains have the same length. For the subgroups of the group of the square all of them have three steps, and still the lattice contains a pentagon. There the length does not satisfy the formula for two. The proof that teaches most is Step 2 of alg.points.count.proof. Use the formula for two twice, and what is left over is the measure between the two sides of the distributive law. So the formula for three does not fail for some hidden reason. It fails by exactly the amount by which the law fails. For the three lines this is $1$. For the length of chains show the proof that measures both sides of the diamond, and say in one sentence that there are others. The picture shows a square of the lattice with a step that moves from one side to the opposite one, and below it the diamond of the plane with its three lines. Close with x.alg.points.count.
-
-  - id: if-not-sets
-    question: What are the elements of a lattice if they are not sets?
-    role: spine
-    answer: >-
-      Ways to sort. Every lattice is a lattice of equivalence relations on some set. The meet of two is to be related by both, and the join is to be linked by a chain in which the two take turns. Four steps are enough in each chain, if the set is well chosen. If three are always enough, the lattice is modular. It follows that every lattice is a part of the lattice of the subgroups of some group.
-    opening: >-
-      There are three ways to divide four people into two pairs. No two people are together in two of these ways, and any two of the ways link all four by a chain. So these three, together with "each alone" and "all together", form the diamond, which is no lattice of sets. Can you find the pentagon too, by sorting four people in other ways? And is there a lattice that cannot be found in this way, however many people one takes?
-    able:
-      - represent a small lattice by equivalence relations
-      - count the steps that a chain needs and draw a conclusion about the lattice
-      - add new points to a set in order to repair one failure without causing another
-    needs:
-      lattices/which-pictures-forbidden: The pentagon, the diamond and the modular law.
-      structures/classes-that-calculate: Equivalence relations and their classes.
-    helps:
-      structures/two-quotients: When two equivalence relations can be exchanged.
-      cycles/what-generates-symmetric-group: Exchanges along a path generate all permutations of its points.
-    atoms: [alg.points.sorting, alg.points.three-steps, alg.points.in-subgroups]
-    shows:
-      proofs: [alg.points.sorting.proof, alg.points.three-steps.proof, alg.points.in-subgroups.proof]
-      examples: [alg.points.eg-four-people]
-    leads:
-      varieties/must-there-be-one-formula: If any two congruences can be exchanged, two steps are enough, and the lattice of the congruences is modular.
-      subgroups/lattice: Here a lattice is a part of the lattice of all subgroups. The question which lattices are the lattice of all subgroups of a group is another one, and not every finite lattice is.
-    note: >-
-      The pentagon with four people is in alg.points.eg-four-people. The wrong turn is to take the elements of the lattice as people and to hope that they are enough. For the elements $x$ and $y$ let $x\vee y$ say how far they are apart. This gives equivalence relations, and meets are right, but for many joins the chains are missing. So put in the people who are missing. The proof that teaches most is this step. Each new chain needs three new people, their distances to all the others are forced to be as large as possible, and nothing old changes. New gaps arise, and one repeats this for ever and takes the union. Show the drawing with $x$, $z_1$, $z_2$, $z_3$, $y$ and the labels $a$, $b$, $a$, $b$ first, and check the triangle inequality in the case of $z_1$ and $z_3$ together. Give the other cases to the reader. Say that the set built in this way is always infinite, also for a finite lattice. That a finite set is enough for a finite lattice is a much harder theorem of Pudlák and Tůma from 1980, which is quoted. Whether every finite lattice is the lattice of all congruences of a finite algebra is open as far as we know in December 2026. Close with x.alg.points.sorting.
+      The sentence of the opening is always true, so it is the $1$ of the algebra. The wrong turn is to think that each sentence is now $0$ or $1$. Neither "it rains" nor "it does not rain" can be proved, so the letter $p$ is neither of the two. The algebra with two elements appears only when one chooses a point. So "cannot be proved" and "can be refuted" are different things already here. The proof that teaches most is the one of alg.points.theories. What follows from the premises and the denied sentence is a filter, and an ultrafilter that contains it is the valuation that one looks for. For infinitely many letters it comes from Zorn's lemma and not from a recipe. Do not use the completeness theorem to show that the classes form a Boolean algebra, or the page puts in what it wants to get out. Everything comes from the rules after the deduction theorem. Show Steps 1, 2, 4 and 5 of alg.points.sentences.proof and give Step 3 to the reader with the hint to derive the same sentence from $B$ and from $\neg B$. Only Step 4 shows that $0\ne1$ and that $p$ is neither, so settle the wrong turn after it. The number $16$ needs that sentences with equal tables are provably equivalent. The finite case of the theorem is known from the page on the rules of proof, where it was proved with tables. New are infinitely many premises, and that valuations are points. The picture shows the sixteen sentences as a cube of four dimensions, with $1$ at the top and the four complete reports on the weather just above $0$. Close with x.alg.points.sentences.

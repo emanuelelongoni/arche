@@ -72,7 +72,7 @@ lemma chain (hn : 5 ≤ n) (s : ℕ → Subgroup (S n)) (k : ℕ) (h : Keeps (s 
   have keep : Keeps (s k) := by
     induction k with
     | zero => exact h
-    | succ k ih => exact step hn (ih fun i hi => steps i (by omega)) (steps k le_rfl)
+    | succ k ih => exact step hn (ih fun i hi => steps i (by omega)) (steps k (Nat.lt_succ_self k))
   refine ⟨keep,fun e => ?_⟩
   obtain ⟨x,hx,ne⟩ := witness hn
   exact ne (mem_bot.mp (e ▸ keep x hx))
@@ -92,10 +92,10 @@ lemma survives (hn : 5 ≤ n) (s : ℕ → Subgroup (S n)) (k : ℕ) (h : Keeps 
 lemma obstruction (hn : 5 ≤ n) (H : Subgroup (S n)) (h : Keeps H) :
     ¬ Group.IsSolvable H := by
   rintro ⟨k,hk⟩
-  let s (i : ℕ) := (derivedSeries H i).map H.subtype
-  have h0 : Keeps (s 0) := by simpa [s,derivedSeries_zero] using h
+  let s (i : ℕ) := (Subgroup.derivedSeries H i).map H.subtype
+  have h0 : Keeps (s 0) := by simpa [s,Subgroup.derivedSeries_zero] using h
   have steps (i : ℕ) (_ : i < k) : ⁅s i,s i⁆ ≤ s (i+1) := by
-    simp only [s,derivedSeries_succ,Subgroup.map_commutator,le_refl]
+    simp only [s,Subgroup.derivedSeries_succ,Subgroup.map_commutator,le_refl]
   exact (chain hn s k h0 steps).2 (by rw [s,hk,map_bot])
 
 theorem threeCycles (hn : 5 ≤ n) :
@@ -103,8 +103,8 @@ theorem threeCycles (hn : 5 ≤ n) :
     ¬ Group.IsSolvable (S n) ∧ ¬ Group.IsSolvable (A n) := by
   refine ⟨obstruction hn,?_,obstruction hn _ (fun x hx => hx.mem_alternatingGroup)⟩
   rintro ⟨k,hk⟩
-  exact (chain hn (derivedSeries (S n)) k (fun x _ => mem_top _)
-    (fun i _ => (derivedSeries_succ _ _).symm.le)).2 hk
+  exact (chain hn (Subgroup.derivedSeries (S n)) k (fun x _ => mem_top _)
+    (fun i _ => (Subgroup.derivedSeries_succ _ _).symm.le)).2 hk
 
 theorem simple (hn : 5 ≤ n) :
     ¬ Group.IsSolvable (S n) ∧ ¬ Group.IsSolvable (A n) := by
@@ -120,9 +120,74 @@ theorem simple (hn : 5 ≤ n) :
     exact noncomm IsCyclic.isMulCommutative
   exact ⟨fun hS => bad inferInstance,bad⟩
 
-#check derivedSeries_antitone
-#check alternatingGroup.eq_bot_of_card_le_two
-#check Subgroup.card_top
-#check Subgroup.map_bot
-#check Subgroup.card_map_of_injective
+lemma stalls (hn : 5 ≤ n) :
+    (∀ i, Subgroup.derivedSeries (S n) (i+1) = A n) ∧
+    (∀ i, Subgroup.derivedSeries (A n) i = ⊤) ∧
+    ¬ Group.IsSolvable (S n) ∧ ¬ Group.IsSolvable (A n) := by
+  have large : 5 ≤ Nat.card (Fin n) := by simpa using hn
+  have hs (i : ℕ) : Subgroup.derivedSeries (S n) (i+1) = A n := by
+    induction i with
+    | zero => exact alternatingGroup.commutator_perm_eq large
+    | succ i ih =>
+      rw [Subgroup.derivedSeries_succ,ih]
+      exact commutator_alternatingGroup_eq_self large
+  have ha := Arche.Lessons.Solvable.SimpleSolvable.derivedSeries_eq_top
+    (commutator_alternatingGroup_eq_top large)
+  have nt : Nontrivial (A n) := alternatingGroup.nontrivial_of_three_le_card (by omega)
+  refine ⟨hs,ha,?_,?_⟩
+  · rintro ⟨k,hk⟩
+    have le := (Subgroup.derivedSeries_antitone (S n)) (Nat.le_succ k)
+    rw [hs,hk] at le
+    exact (Subgroup.nontrivial_iff_ne_bot.mp nt) (le_bot_iff.mp le)
+  · rintro ⟨k,hk⟩
+    exact top_ne_bot ((ha k).symm.trans hk)
+
+def Length (n d : ℕ) :=
+  IsLeast {k | Subgroup.derivedSeries (S n) k = ⊥} d
+
+lemma next {k : ℕ} (h : Subgroup.derivedSeries (S n) (k+1) = ⊥)
+    (ne : Subgroup.derivedSeries (S n) k ≠ ⊥) : Length n (k+1) := by
+  refine ⟨h,fun j hj => ?_⟩
+  by_contra! hle
+  exact ne (le_bot_iff.mp (((Subgroup.derivedSeries_antitone (S n))
+    (show j ≤ k by omega)).trans_eq hj))
+
+lemma small (hn : n ≤ 4) : Length n (n-1) := by
+  interval_cases n
+  · exact ⟨Subsingleton.elim _ _,fun _ _ => Nat.zero_le _⟩
+  · exact ⟨Subsingleton.elim _ _,fun _ _ => Nat.zero_le _⟩
+  · refine next (k := 0) ?_ ?_
+    · rw [Subgroup.derivedSeries_one,throughSwaps]
+      exact alternatingGroup.eq_bot_of_card_le_two (by simp)
+    · rw [Subgroup.derivedSeries_zero,← Subgroup.card_eq_one,Subgroup.card_top,Nat.card_perm,
+        Nat.card_fin]
+      decide
+  · have one : Subgroup.derivedSeries (S 3) 1 = A 3 := throughSwaps 3
+    refine next (k := 1) ?_ ?_
+    · rw [Subgroup.derivedSeries_succ,one,← map_subtype_commutator,
+        (commutator_eq_bot_iff _).mpr (alternatingGroup.isMulCommutative_of_card_le_three
+          (by simp)),map_bot]
+    · rw [one,← Subgroup.card_eq_one,nat_card_alternatingGroup,Nat.card_fin]
+      decide
+  · have four : Nat.card (Fin 4) = 4 := Nat.card_fin 4
+    have two : Subgroup.derivedSeries (S 4) 2 =
+        (alternatingGroup.kleinFour (Fin 4)).map (A 4).subtype := by
+      rw [show (2 : ℕ) = 1+1 from rfl,Subgroup.derivedSeries_succ,Subgroup.derivedSeries_one,
+        throughSwaps,← map_subtype_commutator,alternatingGroup.kleinFour_eq_commutator four]
+    have := alternatingGroup.kleinFour_isKleinFour four
+    refine next (k := 2) ?_ ?_
+    · rw [Subgroup.derivedSeries_succ,two,← Subgroup.map_commutator,← map_subtype_commutator,
+        (commutator_eq_bot_iff _).mpr IsKleinFour.isMulCommutative,map_bot,map_bot]
+    · rw [two,← Subgroup.card_eq_one,Subgroup.card_map_of_injective (A 4).subtype_injective,
+        alternatingGroup.kleinFour_card_of_card_eq_four four]
+      decide
+
+theorem derived :
+    (∀ n, 5 ≤ n → ¬ Group.IsSolvable (S n) ∧ ¬ Group.IsSolvable (A n)) ∧
+    ∀ n, n ≤ 4 → Length n (n-1) ∧ Group.IsSolvable (S n) ∧
+      ∀ H : Subgroup (S n), Group.IsSolvable H := by
+  refine ⟨fun _ h => (stalls h).2.2,fun n h => ?_⟩
+  have hs : Group.IsSolvable (S n) := ⟨n-1,(small h).1⟩
+  exact ⟨small h,hs,fun H => inferInstance⟩
+
 end Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Symmetric

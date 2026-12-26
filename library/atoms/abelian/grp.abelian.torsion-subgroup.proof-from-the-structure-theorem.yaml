@@ -27,8 +27,12 @@ annotations:
 requires:
 - atom: grp.abelian.finitely-generated-structure
   capability: apply
-  reason: The diagonalisation proof gives a cyclic and free decomposition without assuming that finitely
-    generated torsion-free groups are free.
+  reason: The diagonalisation proof gives a cyclic and free decomposition without assuming that finitely generated
+    torsion-free groups are free.
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: A nontrivial finite cyclic factor would give an element of finite order in the original group.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm2/Torsion.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm2.Torsion.structureProof
+  scope: Exclude each nontrivial cyclic factor by its generator of finite order in the relation-matrix decomposition

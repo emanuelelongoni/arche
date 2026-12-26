@@ -20,6 +20,14 @@ source:
   original: true
 references: []
 proves: alg.closure.from-relation
+techniques:
+- atom: tech.check-on-generators
+  citation: Every set is the union of its one-element subsets, and $f$ turns unions into intersections. So the relation,
+    which records only the sets $f(\{x\})$, already determines $f$.
+  distance: 2
+  span:
+  - s1
+  - s2
 requires:
 - atom: grp.order.galois-closure
   capability: apply

@@ -40,3 +40,10 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Conclude equality from an inclusion of finite sets of equal size.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PowersAndPrimaryParts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PowersAndPrimaryParts.powers_of_a_power_by_counting
+  scope: For g of finite order n and any integer k, the powers of g^k and of g^d form the same subgroup, with n/d
+    elements, where d is the greatest common divisor of n and k. As in the prose, one inclusion is shown, both sides
+    are counted, and equality follows from the equal finite sizes; Bézout's identity is not used in the argument.
+    The order of a power and the size of a cyclic subgroup come from Mathlib.

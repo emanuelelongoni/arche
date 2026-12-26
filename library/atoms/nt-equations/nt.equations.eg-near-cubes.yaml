@@ -1,0 +1,44 @@
+id: nt.equations.eg-near-cubes
+kind: example
+cluster: nt-equations
+status: draft
+title: Cubes that miss by one
+gist: An identity gives infinitely many pairs of cubes whose sum differs from a cube by one.
+body: |-
+  *Three misses*
+
+  We have $6^3+8^3=728=9^3-1$ and $9^3+10^3=1729=12^3+1$, and also $135^3+138^3=172^3-1$.
+
+  *An identity*
+
+  For every integer $t$
+  $$(9t^4)^3+(3t-9t^4)^3+(1-9t^3)^3=1.$$
+  With $u=9t^4$ and $w=3t$ the first two terms give $w^3-3w^2u+3wu^2=27t^3-243t^6+729t^9$, and the third is $1-27t^3+243t^6-729t^9$.
+
+  *What it gives*
+
+  For $t=1$ the numbers are $9$, $-6$, $-8$, which is the first miss. For $t=-1$ they are $9$, $-12$, $10$, which is the second. For $t\ge1$ write the identity as
+  $$(9t^4-3t)^3+(9t^3-1)^3=(9t^4)^3-1.$$
+  So there are infinitely many cubes $z^3$ of positive integers for which $z^3-1$ is a sum of two cubes of positive integers. The third miss does not come from this identity, since none of $172$, $138$ and $135$ is of the form $9t^4$. The difference $0$ never occurs, by [[nt.diophantine.three]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: nt.diophantine.three
+  reason: The equation without the one has no solutions other than those with a zero.
+parts:
+- id: three-misses
+  title: Three misses
+- id: an-identity
+  title: An identity
+- id: what-it-gives
+  title: What it gives
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/NearCubes.lean
+  declaration: Arche.Lessons.Next.N5Equations.NearCubes.nearCubes
+  scope: The three misses, the identity for every integer t by the expansion of the prose, its values for t = 1
+    and t = -1, the form with positive numbers for t ≥ 1, and the infinity of the set of cubes z³ of positive integers
+    for which z³ - 1 is a sum of two positive cubes. None of 172, 138, 135 is of the form 9t⁴. That the difference
+    0 never occurs for positive integers is taken from the certified theorem on the exponent three.

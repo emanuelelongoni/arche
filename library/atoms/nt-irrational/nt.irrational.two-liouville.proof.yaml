@@ -1,0 +1,68 @@
+id: nt.irrational.two-liouville.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Deal out the decimals in long blocks
+gist: The decimals of a number are dealt out in blocks that grow like factorials, so each of the two parts has very
+  long rows of zeros.
+body: |-
+  *The argument*
+
+  *Step 1.* A Liouville number $x$ is irrational. Suppose that $x=\frac ab$ with $b\ge1$. If $x\ne\frac pq$, then $|x-\frac pq|\ge\frac1{bq}$. So $\frac1{bq}<\frac1{q^n}$ gives $2^{n-1}\le q^{n-1}<b$. This is false for large $n$.
+
+  *Step 2.* A Liouville number $x$ is transcendental. Suppose that it is algebraic. By the first step its degree is $d\ge2$. By [[nt.approx.liouville]] there is $c>0$ with $|x-\frac pq|\ge\frac c{q^d}$ for all $p$ and $q\ge1$. For $n\ge d$ and $p,q$ as in the definition $\frac c{q^d}<\frac1{q^n}$, so $2^{n-d}\le q^{n-d}<\frac1c$. This is false for large $n$. So (a) holds.
+
+  *Step 3.* If $x$ is a Liouville number and $r\ne0$ and $s$ are rational, then $rx+s$ is one. Write $r=\frac ut$ and $s=\frac wt$ with integers and $t\ge1$, and let $m\ge1$. Choose $n>m$ with $2^{n-m}\ge|r|t^m$, and $p,q$ for $x$ and $n$ as in the definition. The fraction $\frac{up+wq}{tq}=r\frac pq+s$ has the denominator $tq\ge2$, and
+  $$0<\Bigl|rx+s-\frac{up+wq}{tq}\Bigr|=|r|\Bigl|x-\frac pq\Bigr|<\frac{|r|}{q^n}\le\frac1{(tq)^m},$$
+  because $|r|t^m\le2^{n-m}\le q^{n-m}$. So (b) holds.
+
+  *Step 4.* Let $y=\sum_{k\ge1}d_k10^{-k}$ with digits $0\le d_k\le9$. Then $y=u+v$, where each of $u$ and $v$ is rational or a Liouville number. The places $k$ with $n!\le k<(n+1)!$ form the block $n$. Let $u$ be the sum over all blocks with odd $n$ and $v$ the sum over those with even $n$. Let $n\ge2$ be even. Then $u$ has the digit $0$ in the block $n$. Cut $u$ before the place $n!$. This gives a fraction $\frac pq$ with $q=10^{n!-1}\ge2$ and
+  $$0\le u-\frac pq\le10^{-((n+1)!-1)}<\frac1{q^n},$$
+  because $(n+1)!-1-n(n!-1)=n!+n-1>0$. If the difference is $0$ for some even $n$, then $u$ is rational. Otherwise $u$ is a Liouville number, since $\frac1{q^n}\le\frac1{q^m}$ for $n\ge m$. For $v$ use the odd $n\ge3$ in the same way.
+
+  *Step 5.* Every real number $x$ is the sum of two Liouville numbers. Let $x=c+u+v$ with the integer $c\le x<c+1$ and $u,v$ as in the fourth step for $y=x-c$. If both are Liouville numbers, then $x=(c+u)+v$ is such a sum by (b). If both are rational, then $x$ is rational, and $x=L+(x-L)$ is such a sum, with the number $L$ of [[nt.irrational.liouville-numbers]]. If just one is a Liouville number, then $x$ is one by (b), and $x=\frac x2+\frac x2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.two-liouville
+requires:
+- atom: nt.approx.liouville
+  capability: apply
+  reason: It bounds the distance of an algebraic number from fractions.
+- atom: nt.irrational.liouville-numbers
+  capability: apply
+  reason: The number L there is a Liouville number.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A Liouville number $x$ is irrational.
+  title: Liouville numbers are irrational
+- id: s2
+  output: A Liouville number $x$ is transcendental.
+  title: Liouville numbers are transcendental
+  after:
+  - s1
+- id: s3
+  output: If $x$ is a Liouville number and $r\ne0$ and $s$ are rational, then $rx+s$ is one.
+  title: Rational changes
+- id: s4
+  output: Let $y=\sum_{k\ge1}d_k10^{-k}$ with digits $0\le d_k\le9$.
+  title: Two parts with long rows of zeros
+- id: s5
+  output: Every real number $x$ is the sum of two Liouville numbers.
+  title: The sum
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/TwoLiouville.lean
+  declaration: Arche.Lessons.Next.N5Irrational.TwoLiouville.twoLiouville
+  scope: 'Parts (a), (b) and (c) for the definition of the atom, which is shown to agree with Mathlib''s (isLiouville_iff).
+    The five steps of the prose: irrational by the distance 1/(bq); transcendental by the certified inequality of
+    Liouville; rx + s with a common denominator; the decimals dealt out by blocks n! ≤ k < (n+1)! with odd and even
+    n, each part rational or a Liouville number; and the cases of the sum. Taken from Mathlib: the decimal expansion
+    of a number in [0,1), and that the sum of 10^(-k!) from k = 0 is a Liouville number, from which the number L
+    is reached by (b).'

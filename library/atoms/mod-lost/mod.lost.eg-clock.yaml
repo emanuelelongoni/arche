@@ -1,0 +1,36 @@
+id: mod.lost.eg-clock
+kind: example
+cluster: mod-lost
+status: draft
+title: Four times x is zero
+gist: The equation 4x = 0 has one solution among the whole numbers, one among the fractions and four among the fractions
+  modulo 1, and three of the four come from no fraction that solves it.
+body: |-
+  The sequence $0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0$ is exact. The equation $4x=0$ has the solution $0$ alone in $\mathbb Z$ and in $\mathbb Q$. In $\mathbb Q/\mathbb Z$ it has the four solutions $0,\frac14,\frac12,\frac34$. By [[mod.lost.solutions]] this says that
+  $$\operatorname{Hom}(\mathbb Z/4,\mathbb Z)=0,\qquad\operatorname{Hom}(\mathbb Z/4,\mathbb Q)=0,\qquad\operatorname{Hom}(\mathbb Z/4,\mathbb Q/\mathbb Z)\cong\mathbb Z/4 .$$
+
+  *What a lift misses.* The fraction $\frac14$ lies over the solution $\frac14$, but $4\cdot\frac14=1$. It is no solution, and the error is a whole number. Another fraction over the same solution is $\frac14+k$ with a whole number $k$, and its error is $1+4k$. So the error is determined modulo $4$. For $0,\frac14,\frac12,\frac34$ it is $0,1,2,3$ modulo $4$.
+
+  *Maps in the other direction.* If one fixes the target and not the source, something is lost as well. The map $2\mathbb Z\to\mathbb Z$ with $2\mapsto1$ cannot be extended to a map $v:\mathbb Z\to\mathbb Z$, since $2v(1)=1$ has no solution in whole numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.lost.solutions
+  capability: apply
+  reason: Maps from the group with four elements are the solutions of 4x = 0.
+relations:
+- relation: illuminates
+  target: mod.exact.hom
+  reason: Three solutions at the right end are not reached.
+- relation: illuminates
+  target: mod.exact.false-exact
+  reason: The last map there need not be surjective.
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Clock.lean
+  declaration: Arche.Lessons.Next.N9Lost.Clock.clock
+  scope: 'Exactness of the sequence, the solutions of 4x = 0 in the three groups, the three groups of homomorphisms
+    from Z/4 through mod.lost.solutions, and the map from 2Z to Z that does not extend. The errors of the lifts
+    are determined for every class j/4: they are exactly the whole numbers that are j modulo 4. It is also proved
+    that only the solution 0 comes from a fraction that solves the equation.'

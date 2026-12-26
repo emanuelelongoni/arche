@@ -1,0 +1,132 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: the opening
+  claim: The square roots of 17 modulo 16 are 1, 7, 9, 15, modulo 32 they are 7, 9, 23, 25, modulo 64 they are 9, 23, 41, 55, and modulo 128 they are 23,
+    41, 87, 105.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim1.lean
+    declaration: Arche.Developments.WhatWillLast.Claim1.certificate
+    scope: 'The whole claim: for each of the four moduli, a remainder has the square 17 exactly if it is in the list. Also proved: modulo 32 the squares
+      of 1, 15, 17 and 31 are all 1, and not 17.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Shoots that die"'
+  claim: Let n >= 3 and let r be an integer with r^2 = 17 mod 2^n. Then r is odd, r + 2^(n-1) is a root modulo 2^n too, and exactly one of r and r + 2^(n-1)
+    is a root modulo 2^(n+1). There is a 2-adic integer whose square is 17, and its last three binary digits can be chosen to be 001.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim2.lean
+    declaration: Arche.Developments.WhatWillLast.Claim2.certificate
+    scope: 'The whole claim, for all n >= 3 and all integers r. That the last three binary digits of the 2-adic integer are 001 is expressed as: its remainder
+      modulo 8 is 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Small is not enough"'
+  claim: No 3-adic number has the square 3, although 0 is a root modulo 3. No 2-adic number has the square 5, although 1^2 = 5 modulo 4.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim3.lean
+    declaration: Arche.Developments.WhatWillLast.Claim3.certificate
+    scope: The whole claim, for all 3-adic and all 2-adic numbers, not only the integers among them.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Newton does not run away": the table'
+  claim: For f = x^2 - 17 Newton's step a - f(a)/f'(a) leads from 1 to 9, to 49/9 and to 1889/441. The exponents of 2 in f(a) are 4, 6, 10, 18, and 34 for
+    the next one; the exponent of 2 in 2a is 1 each time. In general, for a rational number a with |a|_2 = 1 for which 2 divides a^2 - 17 exactly m times
+    with m >= 3, the next a' has |a'|_2 = 1 and 2 divides a'^2 - 17 exactly 2m - 2 times.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim4.lean
+    declaration: Arche.Developments.WhatWillLast.Claim4.certificate
+    scope: The whole claim, for rational numbers. The numbers of the table are computed with Newton's step for the polynomial x^2 - 17 and its derivative,
+      and the exponent after the table is that of the next Newton step.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What did the dead shoots know?"'
+  claim: There is exactly one 2-adic integer b with b^2 = 17 and |b - 1|_2 < 1/2; it satisfies |b - 1|_2 = 1/8 and b = 9 mod 16. More generally, for n >=
+    3 and every integer r with r^2 = 17 mod 2^n there is a 2-adic integer b with b^2 = 17 and b = r mod 2^(n-1).
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim5.lean
+    declaration: Arche.Developments.WhatWillLast.Claim5.certificate
+    scope: The whole claim. The general part is proved for all n >= 3 and all integers r with r^2 = 17 modulo 2^n; how many such 2-adic integers b there
+      are is not stated there.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Which numbers are squares?": negative squares'
+  claim: -7 is a square in Q_2, and for every odd prime p the number 1 - p is a square in Q_p. So Q_p has no order that makes it an ordered field, for every
+    prime p.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim6.lean
+    declaration: Arche.Developments.WhatWillLast.Claim6.certificate
+    scope: 'The whole claim: -7 is a square in Q_2, 1 - p is a square in Q_p for every odd prime p, and for every prime p no linear order makes Q_p an ordered
+      field.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Solutions other than zero": the pause'
+  claim: If x, y, z are integers with x^2 + y^2 = 3z^2 mod 9, then 3 divides all three. The equation x^2 + y^2 = 3z^2 has only the solution x = y = z =
+    0 in Q_3, and so also in Q.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim7.lean
+    declaration: Arche.Developments.WhatWillLast.Claim7.certificate
+    scope: 'The whole claim: the divisibility by 3 for all integers that solve the equation modulo 9, and only the solution zero in Q_3 and in Q.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"From all powers to a solution"'
+  claim: Let f be a polynomial with integer coefficients in k unknowns and p a prime. If for every n >= 1 there are integers y_1, ..., y_k, not all divisible
+    by p, with p^n | f(y), then there are p-adic integers x_1, ..., x_k, not all divisible by p, with f(x) = 0.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim8.lean
+    declaration: Arche.Developments.WhatWillLast.Claim8.certificate
+    scope: The whole claim, for every prime p, every number k of unknowns and every polynomial with integer coefficients, whose terms may have different
+      degrees. The proof takes a convergent subsequence instead of choosing digit after digit.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '"Cubes at three"'
+  claim: A unit u of the 3-adic integers is the third power of a 3-adic integer if and only if u = 1 or u = -1 modulo 9.
+  lean:
+    path: lean/Arche/Developments/WhatWillLast/Claim9.lean
+    declaration: Arche.Developments.WhatWillLast.Claim9.certificate
+    scope: The whole claim, for every unit of the 3-adic integers. The remainder modulo 9 is taken in the ring of remainders modulo 3^2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

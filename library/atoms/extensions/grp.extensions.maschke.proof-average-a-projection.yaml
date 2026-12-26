@@ -106,6 +106,12 @@ annotations:
     V$ is the identity of $W$).'
   packaging:
   - 'Direct and constructive: $U$ is given by a formula in terms of $\pi_0$.'
+techniques:
+- atom: tech.average-over-the-group
+  citation: Any projection onto the invariant subspace $W$ is replaced by the mean of its conjugates $g\pi_0g^{-1}$.
+    A group element only reorders them. Each one is the identity on $W$, so the mean is too.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.order.basis-exists
   capability: apply
@@ -113,3 +119,9 @@ requires:
 - atom: grp.extensions.kernel-and-image-invariant
   capability: apply
   reason: The kernel of the averaged equivariant projection is invariant.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/MaschkeProjection.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.MaschkeProjection.maschke
+  scope: 'Maschke''s theorem over any field in which the order of the finite group is not zero, for a space of any
+    dimension. The proof is that of the text: a projection from a basis of W extended to V, the average of its conjugates,
+    the substitution k = hg, and the kernel of the average as invariant complement.'

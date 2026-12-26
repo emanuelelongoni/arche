@@ -1,0 +1,26 @@
+id: comb.degrees.trees
+kind: statement
+cluster: comb-degrees
+status: draft
+title: How many trees have given degrees?
+gist: With given degrees the trees on named points are counted by the orders of a word in which each name occurs
+  one time less than its degree.
+body: |-
+  Let $n\ge2$ and let $d_1,\ldots,d_n$ be integers. If $d_i\ge1$ for all $i$ and $d_1+\cdots+d_n=2n-2$, then there are exactly
+  $$\frac{(n-2)!}{(d_1-1)!\,(d_2-1)!\cdots(d_n-1)!}$$
+  trees with the vertices $1,\ldots,n$ in which each vertex $i$ has the degree $d_i$. Otherwise there is none.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Trees and degrees are used in the statement.
+- atom: comb.tally.multinomial
+  capability: read
+  reason: The answer is the number of words with given letters.
+relations:
+- relation: generalises
+  target: comb.graphs.cayley
+  reason: The sum over all lists of degrees is the number of all trees.

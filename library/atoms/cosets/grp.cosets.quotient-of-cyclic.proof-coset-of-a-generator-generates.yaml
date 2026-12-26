@@ -68,9 +68,9 @@ references:
 - grp.foundations.subgroups-of-cyclic
 annotations:
   uses_note:
-  - '[[grp.cosets.abelian-all-normal]], [[grp.cosets.quotient-inherits]], [[grp.cosets.order-in-quotient]],
-    [[grp.foundations.cyclic-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]],
-    [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.isomorphic-groups]].'
+  - '[[grp.cosets.abelian-all-normal]], [[grp.cosets.quotient-inherits]], [[grp.cosets.order-in-quotient]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.foundations.eg-residues-under-addition]],
+    [[grp.foundations.isomorphic-groups]].'
   packaging:
   - Direct.
 requires:
@@ -95,3 +95,12 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Two powers of g are equal exactly when the exponents agree modulo the order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/QuotientsByCentreAndCyclic.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.QuotientsByCentreAndCyclic.quotient_of_cyclic
+  scope: 'All three parts: the integers modulo n with order, generator, list of elements, cosets equal to residue
+    classes, the addition rule and the bijection from 0,...,n-1 that turns addition with remainder into addition
+    of cosets; the case n = 0; the unique subgroup of each order d in a finite cyclic group, with its quotient;
+    and the quotients of an infinite cyclic group. As in the prose, the order of the coset of the generator is the
+    least positive exponent that lands in the subgroup, and part 1 comes from the additive form of part 3. Uniqueness
+    of the subgroup of order d, cited in the prose, is proved here by comparing exponents.'

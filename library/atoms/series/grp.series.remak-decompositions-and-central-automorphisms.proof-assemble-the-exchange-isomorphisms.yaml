@@ -78,3 +78,15 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Count the single orbit of the finite central automorphism group via the stabiliser of a decomposition.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RemakCentralAutomorphisms.lean
+  declaration: Arche.Lessons.GroupSeries.RemakCentralAutomorphisms.remak_decompositions
+  scope: 'All three parts, for a non-trivial group with Max-n and Min-n: the sum of the composites of projections
+    is a central automorphism with the stated formula and carries each H_i to K_i; every automorphism carries Remak
+    decompositions to Remak decompositions, and the central automorphisms act transitively on the set of decompositions,
+    taken as sets of subgroups; for finite G the number of decompositions is the stated quotient. The route is that
+    of the prose, and the exchange property, which supplies the numbering, is not assumed but proved in the imported
+    file RemakDecompositionTools. A decomposition is a finite family of normal indecomposable subgroups that is
+    independent and generates G; that the images under an automorphism form one is read off from these conditions,
+    not from the one-sided criterion of the prose. That the first sentence of part 2 holds in every group is the
+    separate lemma isRemak_map.'

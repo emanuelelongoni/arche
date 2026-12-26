@@ -1,0 +1,88 @@
+id: ana.orbit-means.tower.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: The square of an average does not see the top floor
+gist: All members of an average of waves turn the top circle in the same way, so the square of the average lives
+  one floor below, where the mean is already known.
+body: |-
+  *The idea*
+
+  Go up one floor at a time. An invariant mean gives a wave $f$ the same value as the averages of $f$ along the orbits. The square of such an average is a function on the floor below.
+
+  *The argument*
+
+  Write $e(t)=e^{2\pi it}$. An invariant mean $I$ is extended to continuous functions with complex values by $I(u+iv)=I(u)+iI(v)$.
+
+  *Step 1.* We have $|I(g)|^2\le I(|g|^2)$ for every continuous $g:X_k\to\mathbb C$. With $w=I(g)$ we get $0\le I(|g-w|^2)=I(|g|^2)-\overline wI(g)-w\overline{I(g)}+|w|^2=I(|g|^2)-|w|^2$.
+
+  *Step 2.* Let $k\ge2$, and suppose that (a) holds for $k-1$. Let $f(x)=e(m_1x_1+\cdots+m_kx_k)$ with integers $m_i$ and $m_k\ne0$. Then $I(f)=0$ for every invariant mean $I$. By induction on $j$ the last coordinate of $T^j(x)$ is $x_k+jq_kx_{k-1}$ plus a function of $x_1,\ldots,x_{k-2}$, and the coordinate before it is $x_{k-1}$ plus such a function. So
+  $$f(T^j(x))=e(m_kx_k)\,e\bigl((m_{k-1}+jq_km_k)x_{k-1}\bigr)\,h_j(x_1,\ldots,x_{k-2}),\qquad|h_j|=1.$$
+  For $k=2$ the $h_j$ are constants. Let $A_nf$ be the average over $0\le j<n$. The factor $e(m_kx_k)$ is the same in all members, so $|A_nf|^2$ is a function $u$ of the first $k-1$ coordinates only. On functions of these coordinates $I$ is an invariant mean of the map of $X_{k-1}$, so $I(u)$ is the integral of $u$. The numbers $m_{k-1}+jq_km_k$ are different for different $j$, because $q_km_k\ne0$. So already the integral over $x_{k-1}$ of the product of one member and the conjugate of another is $0$, and the integral of $u$ is $\frac1{n^2}\cdot n=\frac1n$. By the first step $|I(f)|^2=|I(A_nf)|^2\le I(|A_nf|^2)=\frac1n$ for all $n$. So $I(f)=0$.
+
+  *Step 3.* Part (a) holds. For $k=1$ it is part (c) of [[ana.ergodic.invariant-mean]]. Let $k\ge2$, and suppose that it holds for $k-1$. By [[ana.ergodic.invariant-mean]] (a) there is an invariant mean. Let $I$ be one. For a wave $f$ with $m_k=0$ the number $I(f)$ is the integral of $f$, because on functions of the first $k-1$ coordinates $I$ is an invariant mean of the map of $X_{k-1}$. For $m_k\ne0$ both are $0$, by the second step. So $I$ and the integral agree on finite sums of waves. These are dense by [[top.compact.stone-weierstrass]] (b), and both sides change by at most $\varepsilon$ if the function changes by at most $\varepsilon$.
+
+  *Step 4.* Part (b) holds. Let all $q_i=1$, all $\beta_i=0$ and $\alpha=k!\,c$. By induction on $j$ and Pascal's rule the last coordinate of $T^j(x)$ is
+  $$x_k+\tbinom j1x_{k-1}+\cdots+\tbinom j{k-1}x_1+\tbinom jk\alpha .$$
+  Each polynomial $c\,j^k+c_{k-1}j^{k-1}+\cdots+c_0$ has this form with real numbers $x_i$, because $\binom j0,\ldots,\binom jk$ form a basis of the polynomials of degree at most $k$, and $\binom jk$ has the leading coefficient $\frac1{k!}$. Let $g_1\le1_J\le g_2$ be continuous with integrals that differ by at most $\frac\varepsilon2$ from $|J|$. By (a) and [[ana.ergodic.invariant-mean]] (b) the averages of the functions $x\mapsto g_i(x_k)$ converge uniformly in $x$ to $\int g_i$. The share in question lies between the two averages. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses neither the pointwise ergodic theorem nor the theorem of Riesz on measures. So it can replace the first three steps and the first half of the fourth in [[nt.equidistribution.polynomials.proof-by-a-skew-map]]. The reduction by residue classes there is still needed if only a lower coefficient is irrational.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.tower
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: The rotation has one invariant mean, and then all averages converge uniformly.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Every continuous function on the torus is a uniform limit of finite sums of waves.
+relations:
+- relation: illuminates
+  target: nt.equidistribution.polynomials.proof-by-a-skew-map
+  reason: The same motion, here without the pointwise ergodic theorem.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $|I(g)|^2\le I(|g|^2)$ for every continuous $g:X_k\to\mathbb C$.
+  title: An inequality for means
+- id: s2
+  output: Let $k\ge2$, and suppose that (a) holds for $k-1$.
+  title: Waves on the top floor
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Only one mean
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Polynomials
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\alpha$ is irrational
+  used_in:
+  - s3
+- hypothesis: No $q_i$ is $0$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Tower.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Tower.towerTheorem
+  scope: Parts (a) and (b) for all k = n+1 >= 1, by the four steps of the prose; the only invariant mean is written
+    as the integral over the cube (0,1]^k. The coordinate formula for T^j is proved as a lemma, while the wave formula
+    is used in the form of its behaviour under turns of the last two coordinates, and the integral of a wave is
+    shown to be 0 by such a turn. The binomial form of a polynomial is taken from Newton's forward differences.
+    The closing remark about another proof is not formalised.

@@ -1,0 +1,21 @@
+id: nt.irrational.unit-fractions
+kind: statement
+cluster: nt-irrational
+status: draft
+title: When the denominators grow fast
+gist: If the denominators of unit fractions grow at least as fast as a certain rule, then the sum is rational only
+  if from some place on they follow the rule exactly.
+body: |-
+  Let $a_1,a_2,\ldots$ be integers with $a_n\ge2$ and
+  $$a_{n+1}\ge a_n^2-a_n+1$$
+  for all $n$. Then the sum $\sum_{n\ge1}\frac1{a_n}$ is finite. It is rational if and only if there is an $m$ with $a_{n+1}=a_n^2-a_n+1$ for all $n\ge m$.
+
+  For example $\sum_{n\ge0}\frac1{2^{2^n}}$ is irrational. With $a=2^{2^n}$ the next denominator is $a^2$, and $a^2>a^2-a+1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.approx.e
+  reason: For the series of e the terms are too large for this theorem, and another argument decides.

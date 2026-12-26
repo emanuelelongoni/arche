@@ -17,9 +17,8 @@ source:
   last: 237
 cited_uses:
 - atom: grp.sylow.order-60-several-sylow-5
-  citation: '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders
-    $12$, $15$ and $30$ and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the
-    argument is not circular.'
+  citation: '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders $12$, $15$
+    and $30$ and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the argument is not circular.'
 proves: grp.permutations.a5-simple
 scope_review: reconciled
 references:
@@ -28,9 +27,8 @@ references:
 - grp.sylow.order-60-several-sylow-5
 annotations:
   uses_note:
-  - '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders $12$, $15$
-    and $30$ and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the argument is
-    not circular.'
+  - '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders $12$, $15$ and $30$
+    and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the argument is not circular.'
   packaging:
   - Direct.
 requires:
@@ -40,3 +38,11 @@ requires:
 - atom: grp.sylow.order-60-several-sylow-5
   capability: apply
   reason: Two distinct subgroups of order five force simplicity for a group of order sixty.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/AlternatingFiveBySylow.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.AlternatingFiveBySylow.certificate
+  scope: The alternating group of degree 5 has order 60, has six Sylow 5-subgroups, is simple, and its normal subgroups
+    are exactly the trivial one and the whole group. As in the prose, the two 5-cycles generate different subgroups,
+    and the theorem that a group of order 60 with more than one Sylow 5-subgroup is simple is applied; that theorem
+    is proved in the same file by the possible orders of a normal subgroup. That the second cycle is not a power
+    of the first is checked by computing the powers.

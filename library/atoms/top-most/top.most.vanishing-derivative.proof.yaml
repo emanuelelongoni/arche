@@ -1,0 +1,78 @@
+id: top.most.vanishing-derivative.proof
+kind: proof
+cluster: top-most
+status: draft
+title: Baire's theorem for the bad points alone
+gist: The points near which the function is no polynomial form a closed set without isolated points, and Baire's
+  theorem for this set leads to a contradiction.
+body: |-
+  *The idea*
+
+  On some interval one derivative vanishes, and there $f$ is a polynomial. This holds inside every interval, but the pieces might be different polynomials, with a dust of bad points between them. The dust is a complete space too. So use the theorem again, for the dust.
+
+  *The argument*
+
+  *Step 1.* Let $O$ be the set of all points that have an open interval around them on which $f$ agrees with a polynomial, and let $F=\mathbb R\setminus O$. Then $O$ is open, $F$ is closed, on each interval contained in $O$ the function $f$ is one polynomial, and $F$ has no isolated point. The first two claims are clear. Two polynomials that agree on an interval are equal. So along an interval in $O$ the polynomial cannot change. Suppose that $c$ is an isolated point of $F$. Then $f$ is a polynomial $p$ on some interval $(c-\delta,c)$ and a polynomial $q$ on $(c,c+\delta)$. Let $n$ be greater than both degrees. Then $f^{(n)}=0$ on both intervals, and also at $c$, because $f^{(n)}$ is continuous. So $f$ is a polynomial on $(c-\delta,c+\delta)$, and $c\in O$, a contradiction.
+
+  *Step 2.* If $F$ is not empty, there are $n\ge0$ and an open interval $I$ such that $I\cap F\ne\varnothing$ and $f^{(n)}=0$ on $I\cap F$. As a closed subset of $\mathbb R$ the set $F$ is a complete metric space. The sets $\{x\in F:f^{(n)}(x)=0\}$ for $n\ge0$ cover $F$, and they are closed, because the derivatives are continuous. By [[top.most.baire]] (b), for the space $F$, one of them contains a nonempty open subset of $F$.
+
+  *Step 3.* For these $n$ and $I$ we have $f^{(m)}=0$ on $I\cap F$ for all $m\ge n$. Suppose that this holds for $m$, and let $x\in I\cap F$. By Step 1 there are points $x_k\in I\cap F$ with $x_k\ne x$ and $x_k\to x$. Then
+  $$f^{(m+1)}(x)=\lim_k\frac{f^{(m)}(x_k)-f^{(m)}(x)}{x_k-x}=0.$$
+
+  *Step 4.* We have $f^{(n)}=0$ on all of $I$. Let $y\in I\setminus F$, and let $J$ be the largest open interval with $y\in J\subseteq I\setminus F$. Since $I\cap F$ is not empty, one end $c$ of $J$ lies in $I$, and it belongs to $F$. By Step 1 $f$ is a polynomial on $J$. Let $d$ be its degree. Suppose that $f^{(n)}$ is not $0$ on all of $J$. Then $d\ge n$, and $f^{(d)}$ is a constant $\ne0$ on $J$. By continuity $f^{(d)}(c)\ne0$. This contradicts Step 3.
+
+  *Step 5.* The set $F$ is empty, and $f$ is a polynomial. If $F$ were not empty, Step 4 would give an interval $I$ that meets $F$ and on which $f^{(n)}=0$. There $f$ is a polynomial, so $I\subseteq O$, a contradiction. So $O=\mathbb R$, and by Step 1 $f$ is one polynomial. $\blacksquare$
+
+  *Remarks*
+
+  The number $n$ may depend on $x$ in any way. If one $n$ serves for all $x$, the claim is easy.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.vanishing-derivative
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: It is used for a closed subset of the line, which is a complete space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $O$ be the set of all points that have an open interval around them on which $f$ agrees with a polynomial,
+    and let $F=\mathbb R\setminus O$.
+  title: The bad points form a closed set without isolated points
+- id: s2
+  output: If $F$ is not empty, there are $n\ge0$ and an open interval $I$ such that $I\cap F\ne\varnothing$ and
+    $f^{(n)}=0$ on $I\cap F$.
+  title: One derivative vanishes on a piece of the bad set
+  after:
+  - s1
+- id: s3
+  output: For these $n$ and $I$ we have $f^{(m)}=0$ on $I\cap F$ for all $m\ge n$.
+  title: All higher derivatives vanish there too
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $f^{(n)}=0$ on all of $I$.
+  title: The same derivative vanishes between the bad points
+  after:
+  - s3
+- id: s5
+  output: The set $F$ is empty, and $f$ is a polynomial.
+  title: There are no bad points
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/VanishingDerivative.lean
+  declaration: Arche.Lessons.Next.N4Most.VanishingDerivative.vanishing_derivative
+  scope: The full statement, by the five steps of the prose, with Baire's theorem of Baire.lean used for the space
+    F. The fact that f is a polynomial on an interval where one derivative vanishes is proved by induction on the
+    order. In Step 4 the part of the interval J between y and its end c in F is used in place of the whole of J.
+    The remark is not formalised.

@@ -52,6 +52,17 @@ annotations:
     [[grp.permutations.cycle-decomposition]].'
   packaging:
   - Two inclusions; induction along a path; for part 2 a witness; for part 3 a count of components.
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Draw an edge for each given transposition. Each of them maps every connected component of the graph
+    onto itself, so all products do, and no product carries a point to another component.
+  distance: 1
+  span: whole
+- atom: tech.reach-a-known-generating-set
+  citation: Conjugating the transpositions along a path in the graph gives the transposition of its two ends. So
+    all transpositions inside a component are reached, and these generate what is wanted.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply

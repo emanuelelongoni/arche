@@ -30,5 +30,12 @@ requires:
   reason: Read the invariant summands, their restrictions and the dimensions of their direct sum.
 - atom: grp.extensions.maschke
   capability: apply
-  reason: Split off a proper invariant subspace with an invariant complement so that induction can be applied
-    on both dimensions.
+  reason: Split off a proper invariant subspace with an invariant complement so that induction can be applied on
+    both dimensions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters1/CompleteReducibility.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters1.CompleteReducibility.complete_reducibility
+  scope: 'The theorem is certified in full, for a finite group and any field in which the order of the group is
+    not zero. The proof is the strong induction on the dimension of the text, carried out for the invariant subspaces
+    of one fixed representation: the complement inside a subspace is the intersection of that subspace with an invariant
+    complement in the whole space. Maschke''s theorem is taken from Mathlib.'

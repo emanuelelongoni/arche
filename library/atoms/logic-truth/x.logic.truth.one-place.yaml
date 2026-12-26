@@ -1,0 +1,32 @@
+id: x.logic.truth.one-place
+kind: problem
+cluster: logic-truth
+status: draft
+title: Sentences about properties alone
+gist: If a sentence speaks only of k properties of single things, a counterexample with at most 2^k elements exists,
+  or none at all.
+body: |-
+  The language has the relation symbols $P_1,\ldots,P_k$, each with one place, and nothing else. The equality sign is not used.
+
+  (a) Show that a sentence that is false in some structure is false in a structure with at most $2^k$ elements.
+
+  (b) Give a procedure that finds out for each such sentence whether it is true in every structure.
+
+  (c) Show that $2^k$ in (a) cannot be replaced by a smaller number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.false-finite-counterexample
+  capability: compare
+  reason: With one relation between two things finite counterexamples are not enough.
+- atom: logic.sentences.isomorphism
+  capability: reconstruct
+  reason: The proof that goes through the ways in which a formula is built.
+exercises:
+- atom: logic.sentences.isomorphism
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

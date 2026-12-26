@@ -1,0 +1,27 @@
+id: nt.remainders.norm-form
+kind: statement
+cluster: nt-remainders
+status: draft
+title: A form of degree n in n variables without a zero
+gist: The determinant of multiplication in an extension of degree n is a form of degree n in n variables whose only
+  zero is the origin.
+body: |-
+  Let $L/K$ be an extension of fields of finite degree $n$, and let $e_1,\ldots,e_n$ be a basis of $L$ over $K$. For $x=(x_1,\ldots,x_n)\in K^n$ let $\nu(x)$ be the determinant of the map $L\to L$, $y\mapsto(x_1e_1+\cdots+x_ne_n)\,y$, which is linear over $K$.
+
+  (a) The function $\nu$ is given by a polynomial over $K$ in $n$ variables in which every monomial has degree $n$.
+
+  (b) We have $\nu(x)=0$ only for $x=0$.
+
+  (c) So for every finite field $K$ and every $n\ge1$ there is a homogeneous polynomial of degree $n$ in $n$ variables over $K$ whose only zero in $K^n$ is $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.extensions.multiplication
+  capability: read
+  reason: The matrix of multiplication by an element is used.
+relations:
+- relation: contrasts-with
+  target: nt.modular.chevalley-warning
+  reason: With one variable more there is always a zero other than the origin.

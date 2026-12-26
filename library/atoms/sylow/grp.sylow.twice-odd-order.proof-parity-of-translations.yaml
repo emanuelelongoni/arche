@@ -54,6 +54,17 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: $G$ permutes its own $2k$ elements by left multiplication. The sign of these permutations is a homomorphism
+    to $\{1,-1\}$, and its kernel is the subgroup of index 2.
+  distance: 1
+  span: whole
+- atom: tech.pair-off-with-an-involution
+  citation: An element $t$ of order 2 pairs each $x$ with $tx$, and no $x$ is its own partner. So multiplication
+    by $t$ is a product of $k$ swaps, and it is an odd permutation because $k$ is odd.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.cauchy
   capability: apply
@@ -70,3 +81,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The kernel and every subgroup of index two have odd order, bounding their element orders.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderTwiceOdd.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderTwiceOdd.by_parity
+  scope: A group of order 2k, k odd, has exactly one subgroup of index 2; it is normal, its elements are those of
+    odd order, and for k > 1 the group is not simple. It follows the prose with the sign of the left translations;
+    that a permutation of order two without fixed points on 2k points has sign (-1)^k is taken from Mathlib's formula
+    for the sign of an involution. The remark that k must be odd is not included.

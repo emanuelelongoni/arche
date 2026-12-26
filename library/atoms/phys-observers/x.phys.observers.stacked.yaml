@@ -1,0 +1,22 @@
+id: x.phys.observers.stacked
+kind: problem
+cluster: phys-observers
+status: draft
+title: A small ball on a big one
+gist: Two balls are dropped together, and the upper one can fly up much higher than it fell.
+body: |-
+  A small ball with the mass $m$ lies on a big one with the mass $M\ge m$. Both fall together, and arrive at the ground with the speed $v>0$. Take the balls as very small compared with the height of the fall. First the big ball meets the ground and turns back with the speed $v$. Immediately afterwards it meets the small one, which is still falling with the speed $v$. No kinetic energy is lost in either collision.
+
+  (a) With what velocity does the small ball leave, and with what velocity the big one?
+
+  (b) A ball that leaves the ground with the speed $w$ rises to a height proportional to $w^2$. If both fell from the height $h$, how high does the small ball rise? What is the smallest number that is greater than this height divided by $h$ for all masses?
+
+  (c) For which ratio of the masses does the big ball stay at the ground?
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.elastic
+  capability: apply
+  reason: Reflect both velocities in the common one.

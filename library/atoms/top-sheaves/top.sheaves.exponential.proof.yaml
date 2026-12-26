@@ -21,6 +21,20 @@ source:
   original: true
 references: []
 proves: top.sheaves.exponential
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The map $n$ sends $h$ to the integral of $h'/h$ over the unit circle, divided by $2\pi i$. It gives
+    0 on every $e^f$ and 1 on $z$, so $z$ is not an exponential.
+  distance: 1
+  span:
+  - s2
+  - s3
+- atom: tech.let-the-derivative-judge
+  citation: Along the circle $h(\gamma(t))$ is compared with $e^{\ell(t)}$, where $\ell$ is the integral of the
+    logarithmic derivative. Their quotient has derivative 0, so $e^{\ell(2\pi)}=1$ and $n(h)$ is an integer.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: ana.conformal.star
   capability: apply

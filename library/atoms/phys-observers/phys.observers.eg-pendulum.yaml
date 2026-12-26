@@ -1,0 +1,37 @@
+id: phys.observers.eg-pendulum
+kind: example
+cluster: phys-observers
+status: draft
+title: What a pendulum may depend on
+gist: If only length, mass, gravity and the angle matter, units show that the mass has no influence and that at the same
+  angle four times the length takes twice the time.
+body: |-
+  *The question*
+
+  A small heavy body hangs on a thread and swings to and fro. Let $T$ be the time of a full swing. Assume that $T$ is determined by the length $l$ of the thread, the mass $m$ of the body, the acceleration $g$ of free fall and the largest angle $\alpha$ of the thread with the vertical, by a law independent of units.
+
+  *The dimensions*
+
+  With the metre, the second and the kilogram as base units the dimensions are
+  $$l:(1,0,0),\quad m:(0,0,1),\quad g:(1,-2,0),\quad T:(0,1,0),$$
+  and the angle is a pure number.
+
+  *The answer*
+
+  Fix $\alpha$. The dimensions of $l$, $m$, $g$ are linearly independent, and $(0,1,0)=\frac12(1,0,0)-\frac12(1,-2,0)$. By [[phys.observers.one-constant]] there is a number $C(\alpha)>0$ with
+  $$T=C(\alpha)\sqrt{\frac lg}.$$
+  So the mass has no influence, and with the same angle a thread four times as long needs twice the time. How the time depends on the angle, units cannot say.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.one-constant
+  capability: apply
+  reason: Three independent dimensions leave one constant for each angle.
+lean:
+  path: lean/Arche/Lessons/Physics/Units.lean
+  declaration: Arche.Lessons.Physics.Units.pendulum_law
+  scope: The law is taken, as in the prose, for each fixed angle in an arbitrary set of angles. Certified are the formula
+    with C(α), that the mass has no influence, that four times the length takes twice the time, and that every positive
+    function C(α) gives a law independent of units. That a real pendulum obeys such a law is the assumption of the example.

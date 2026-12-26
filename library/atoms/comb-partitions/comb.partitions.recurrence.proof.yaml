@@ -43,6 +43,12 @@ hypotheses:
 - hypothesis: The characteristic is $0$, in part (b).
   used_in:
   - s2
+techniques:
+- atom: tech.keep-a-sequence-in-one-function
+  citation: The sequence $a_n$ becomes the series $A=\sum a_nX^n$. The recurrence says that $QA$ is a polynomial,
+    so $A$ is a fraction, and partial fractions give a formula for $a_n$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Partitions/Recurrence.lean
   declaration: Arche.Lessons.Partitions.Recurrence.certificate

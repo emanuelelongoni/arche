@@ -1,0 +1,29 @@
+id: x.top.most.disjoint
+kind: problem
+cluster: top-most
+status: draft
+title: An interval does not fall into a list of closed pieces
+gist: The interval from zero to one is not the union of infinitely many disjoint nonempty closed sets that can be
+  put on a list.
+body: |-
+  Suppose that $[0,1]$ is the union of closed sets $F_1,F_2,F_3,\dots$, finitely or infinitely many but at least two, none of them empty and no two of them with a common point. Let $E$ be the set of all points of $[0,1]$ that are not inner points of any $F_n$. Here $x$ is an inner point of $F_n$ if some set $\{y\in[0,1]:|y-x|<\delta\}$ with $\delta>0$ lies in $F_n$.
+
+  (a) Show that $E$ is closed and not empty.
+
+  (b) Use Baire's theorem for $E$, and find a contradiction.
+
+  (c) Is $[0,1]$ a union of disjoint nonempty closed sets at all, if they need not be on a list?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.baire
+  capability: read
+  reason: The conclusion speaks only about open and closed sets.
+exercises:
+- atom: top.most.baire
+  capability: apply
+cue: hinted
+difficulty:
+- idea

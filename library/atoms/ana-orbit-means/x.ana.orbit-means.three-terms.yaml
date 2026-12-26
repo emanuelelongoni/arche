@@ -1,0 +1,25 @@
+id: x.ana.orbit-means.three-terms
+kind: problem
+cluster: ana-orbit-means
+status: draft
+title: A rule with three parents
+gist: If each cell is the sum of the three cells above it, how many far places can depend on each other?
+body: |-
+  Let $c(i,0)$ for $i\in\mathbb Z$ be independent fair coins with the values $0$ and $1$, and for $j\ge0$ let
+  $$c(i,j+1)=c(i-1,j)+c(i,j)+c(i+1,j)\quad\text{modulo }2.$$
+
+  (a) Which polynomial belongs to the cell $(i,j)$?
+
+  (b) Show that any two different cells are independent.
+
+  (c) Find for each $n$ four cells with distances of at least $2^n$ from each other, one of which is always the sum of the three others. With which chance are all four equal to $0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.orbit-means.triangle-of-coins.proof
+  capability: reconstruct
+cue: hinted
+difficulty:
+- coordination

@@ -1,0 +1,25 @@
+id: comb.degrees.havel-hakimi
+kind: statement
+cluster: comb-degrees
+status: draft
+title: Cross out the largest number
+gist: An ordered list belongs to a graph exactly if it still does so after the first vertex has been joined to the
+  next ones and removed.
+body: |-
+  Let $n\ge1$ and let $d_1\ge d_2\ge\cdots\ge d_n\ge0$ be integers. There is a graph with $n$ vertices and these degrees if and only if $d_1\le n-1$ and the $n-1$ numbers
+  $$d_2-1,\ \ldots,\ d_{d_1+1}-1,\ d_{d_1+2},\ \ldots,\ d_n$$
+  are the degrees of a graph with $n-1$ vertices.
+
+  So one can decide for every list whether it belongs to a graph. One repeats the step, with the new list put in order again, until a number is too large or negative, or until no number is left.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Graphs and degrees are used in the statement.
+relations:
+- relation: uses
+  target: comb.degrees.exchange
+  reason: The exchanges show that the first vertex may be joined to the next ones on the list.

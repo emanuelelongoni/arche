@@ -1,0 +1,27 @@
+id: geo.shapes.well
+kind: statement
+cluster: geo-shapes
+status: draft
+title: The shortest roads and one of the two parts
+gist: The sum of the distances from any point to three points has a lower bound that is found by adding turned copies
+  of the arrows, and it is reached if no angle is too large.
+body: |-
+  Let $\omega=e^{2\pi i/3}$, let $a,b,c$ be complex numbers, and let $Q=\frac13(a+\omega^2b+\omega c)$.
+
+  (a) For every point $p$ we have $|p-a|+|p-b|+|p-c|\ge3|Q|$.
+
+  (b) Let $a,b,c$ be in counterclockwise order the corners of a triangle whose angles are all smaller than $120^\circ$. Then equality holds at exactly one point $p$. With the sides $|b-c|$, $|c-a|$, $|a-b|$ and the area $F$ the smallest sum $S$ satisfies
+  $$S^2=9|Q|^2=\frac{|b-c|^2+|c-a|^2+|a-b|^2}2+2\sqrt3\,F .$$
+
+  (c) Let $a,b,c$ be in counterclockwise order the corners of a triangle whose angle at $a$ is at least $120^\circ$. Then the smallest sum is $|a-b|+|a-c|$, taken at $p=a$. It is equal to $3|Q|$ if the angle is $120^\circ$, and larger if the angle is larger.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.fermat
+  capability: apply
+  reason: It says where the smallest sum is taken.
+- atom: geo.shapes.parts
+  capability: apply
+  reason: The bound is three times the size of one equilateral part.

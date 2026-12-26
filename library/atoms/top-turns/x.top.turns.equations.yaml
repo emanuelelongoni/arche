@@ -1,0 +1,26 @@
+id: x.top.turns.equations
+kind: problem
+cluster: top-turns
+status: draft
+title: Equations that have a solution for a reason of rounds
+gist: The equation z^n plus the conjugate of z to the power m plus c has a solution for every c if n and m are different.
+body: |-
+  (a) Show that there is a complex number $z$ with $|z|<2$ and $z^3+\overline z^2+2\cos|z|=0$.
+
+  (b) Let $n,m\ge0$ be integers with $n\ne m$, and let $c\in\mathbb C$. Show that there is $z\in\mathbb C$ with $z^n+\overline z^m+c=0$.
+
+  (c) Show that for $n=m$ this is false.
+
+  (d) The map $F(z)=|z|^2-\frac14$ has zeros in the unit disc. How often does it turn around $0$ on the rim?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.turns.zero-inside
+  capability: read
+  reason: A map that turns on the rim has a zero.
+exercises:
+- atom: top.turns.zero-inside
+  capability: apply
+cue: hinted

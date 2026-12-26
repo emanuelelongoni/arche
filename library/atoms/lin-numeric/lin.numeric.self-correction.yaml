@@ -1,0 +1,19 @@
+id: lin.numeric.self-correction
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Repetition forgets its own errors
+gist: An error made in one round is made smaller in all later ones, so rounding errors do not pile up.
+body: |-
+  Let $V$ be a real or complex vector space with a norm, let $G:V\to V$ be linear and $0\le q<1$ with $\|Gx\|\le q\|x\|$ for all $x$. Let $x=Gx+c$. Let $y_0\in V$, and let each round be made with an error:
+  $$y_{k+1}=Gy_k+c+e_k\qquad\text{with }\|e_k\|\le\eta.$$
+  Then for all $k\ge0$
+  $$\|y_k-x\|\le q^k\|y_0-x\|+\frac{\eta}{1-q}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: The exact sequence converges to the only fixed point.

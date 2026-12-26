@@ -1,0 +1,26 @@
+id: grp.sums.surjections
+kind: statement
+cluster: grp-sums
+status: draft
+title: How often a finite abelian p-group is a quotient of the lattice
+gist: The homomorphisms from Z^k onto a finite abelian p-group M are counted by a product, and the subgroups with
+  quotient M are this number divided by the number of automorphisms of M.
+body: |-
+  Let $p$ be a prime number, $M$ a finite abelian group whose order is a power of $p$, and $r$ the dimension of $M/pM$ over $\mathbb F_p$. Let $k\ge0$.
+
+  (a) The elements $x_1,\dots,x_k$ generate $M$ exactly if their classes generate $M/pM$.
+
+  (b) The number of homomorphisms from $\mathbb Z^k$ onto $M$ is
+  $$|M|^k\prod_{i=0}^{r-1}\big(1-p^{\,i-k}\big).$$
+
+  (c) The number of subgroups $N$ of $\mathbb Z^k$ with $\mathbb Z^k/N\cong M$ is the number in (b) divided by $|\operatorname{Aut}M|$.
+
+  For $k<r$ one factor of the product is $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.sums.count-lattices
+  capability: compare
+  reason: There all subgroups of an index are counted, and here those with one quotient.

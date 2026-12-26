@@ -1,0 +1,45 @@
+id: top.turns.flat-map.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: Put a small sphere into the open set
+gist: Each nonempty open subset of space contains a small sphere, and on it two opposite points get the same image.
+body: |-
+  *The idea*
+
+  The theorem on opposite points says more than its weather. It forbids every flat picture of the sphere without a tear and without a double point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For each continuous $f:S^2\to\mathbb R^2$ there is $x\in S^2$ with $f(x)=f(-x)$ by [[top.loops.borsuk-ulam]], and $x\ne-x$.
+
+  *Step 2.* Part (b) holds. Let $u\in U$, and let $\varepsilon>0$ be such that all points at a distance at most $\varepsilon$ from $u$ lie in $U$. The map $x\mapsto u+\varepsilon(x_1,x_2,x_3,0,\dots,0)$ from $S^2$ to $U$ is continuous and injective. Follow it by a continuous injective map $U\to\mathbb R^2$. This contradicts Step 1. A homeomorphism is continuous and injective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.flat-map
+requires:
+- atom: top.loops.borsuk-ulam
+  capability: apply
+  reason: Two opposite points have the same image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sphere
+- id: s2
+  output: Part (b) holds.
+  title: Open sets of space
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/FlatMap.lean
+  declaration: Arche.Lessons.Next.N4Turns.FlatMap.flatMap
+  scope: Parts (a) and (b), and that ℝⁿ and ℝ² are not homeomorphic for n ≥ 3. The theorem on opposite points is
+    imported from the certificate of top.loops.borsuk-ulam and moved from the sphere in ℂ × ℝ to the sphere in ℝ³;
+    (b) uses the small sphere u + ε(x₁,x₂,x₃,0,…,0) of the prose.

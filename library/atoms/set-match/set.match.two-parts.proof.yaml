@@ -1,0 +1,56 @@
+id: set.match.two-parts.proof
+kind: proof
+cluster: set-match
+status: draft
+title: Repair the clashes, one after the other
+gist: Use the second map backwards wherever possible, and wherever two elements clash, change to the first map.
+body: |-
+  *The idea*
+
+  First try to use $g$ backwards wherever this is possible, and $f$ only for the elements that are not values of $g$. Every $y$ is then hit, by $g(y)$. But if $x$ is not a value of $g$, then $f(x)$ is hit twice, by $x$ and by $g(f(x))$. So $g(f(x))$ has to use $f$ as well. This causes the next clash, and so on. Collect all elements that are forced to use $f$ in this way.
+
+  *The argument*
+
+  *Step 1.* Let $A_0=X\setminus g(Y)$ and $A_{n+1}=g(f(A_n))$ for $n\ge0$, and let $X_1=A_0\cup A_1\cup A_2\cup\cdots$ and $Y_1=f(X_1)$. Then every element of $X_1$ is in $A_0$ or in $g(Y_1)$, and $g(Y_1)\subseteq X_1$. An element of $A_{n+1}$ is a value of $g$ at a point of $f(A_n)\subseteq Y_1$. And $g(Y_1)$ is the union of the sets $g(f(A_n))=A_{n+1}$.
+
+  *Step 2.* Let $X_2=X\setminus X_1$ and $Y_2=Y\setminus Y_1$. Then $g(Y_2)=X_2$. Let $y\in Y_2$. The element $g(y)$ is not in $A_0$. It is not in $g(Y_1)$ either, because $g$ is injective and $y\notin Y_1$. So $g(y)\notin X_1$ by Step 1. Conversely let $x\in X_2$. Then $x\notin A_0$, so $x=g(y)$ for some $y\in Y$. If $y$ were in $Y_1$, then $x\in g(Y_1)\subseteq X_1$, which is false. So $y\in Y_2$.
+
+  *Step 3.* The map $h$ is a bijection. It maps $X_1$ bijectively to $Y_1$, because $f$ is injective and $f(X_1)=Y_1$. It maps $X_2$ bijectively to $Y_2$, because $g$ is a bijection from $Y_2$ to $X_2$. $\blacksquare$
+
+  *Remarks*
+
+  No choice is made. For $X=Y=\mathbb N$ and $f(n)=g(n)=n+1$ one gets $A_0=\{0\}$, $A_1=\{2\}$, $A_2=\{4\}$ and so on. So the even numbers use $f$ and the odd ones use $g$ backwards, and $h$ exchanges $0$ with $1$, $2$ with $3$, and so on.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.match.two-parts
+requires:
+- atom: set.maps.there-and-back
+  capability: apply
+  reason: Images under maps respect unions of sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $A_0=X\setminus g(Y)$ and $A_{n+1}=g(f(A_n))$ for $n\ge0$, and let $X_1=A_0\cup A_1\cup A_2\cup\cdots$
+    and $Y_1=f(X_1)$.
+  title: The first parts
+- id: s2
+  output: Let $X_2=X\setminus X_1$ and $Y_2=Y\setminus Y_1$.
+  title: The second parts
+- id: s3
+  output: The map $h$ is a bijection.
+  title: The bijection
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/TwoParts.lean
+  declaration: Arche.Lessons.Next.N8Sizes.TwoParts.two_parts
+  scope: The theorem for two arbitrary sets, with the sets A_n, X_1 and Y_1 = f(X_1) and the three steps of the
+    prose; the map h exists, and every map that is f on X_1 and g backwards on X_2 is a bijection. Mathlib's Schroeder-Bernstein
+    theorem is not used. Of the remarks, A_n = {2n} for f(n) = g(n) = n+1 is the separate theorem remark_succ; the
+    description of h in that example, and that no choice is made, are not formalised.

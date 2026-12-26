@@ -1,0 +1,63 @@
+id: ana.waves.smooth-converse.proof
+kind: proof
+cluster: ana-waves
+status: draft
+title: Differentiate term by term
+gist: A series may be differentiated term by term if the series of the slopes converges uniformly.
+body: |-
+  *The idea*
+
+  The waves are easy to differentiate. What is needed is that the series of the derivatives converges uniformly, and this is what the assumption gives.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $j\le k$ and $n\ne0$ we have $|n|^j\le|n|^k$. So all the series $\sum(2\pi in)^j\hat f(n)e_n$ with $j\le k$ converge uniformly, by comparison with $\sum|n|^k|\hat f(n)|$. For $j=0$ the sum is $f$ by [[ana.fourier.smooth]] (a). If the series for some $j<k$ has the sum $f^{(j)}$, then by [[ana.exchange.derivative]] the sum of the series for $j+1$, which consists of the slopes of its terms, is the slope of $f^{(j)}$. The sums are continuous, because the convergence is uniform.
+
+  *Step 2.* Part (b) holds. If $f$ has derivatives of all orders, use [[ana.fourier.smooth]] (b). Conversely, let $k\ge0$. The numbers $n^{k+2}\hat f(n)$ tend to $0$, so $|n|^{k+2}|\hat f(n)|\le C$ for all $n$ with some $C$. Hence $|n|^k|\hat f(n)|\le\frac C{n^2}$ for $n\ne0$, and the sum in (a) is finite. So $f$ has $k$ continuous derivatives, for every $k$. $\blacksquare$
+
+  *Remarks*
+
+  Between (a) and part (b) of [[ana.fourier.smooth]] there is a loss. From $k$ derivatives one gets that $n^k\hat f(n)$ tends to $0$, and the way back in (a) assumes a finite sum, which is sufficient and not necessary.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.waves.smooth-converse
+requires:
+- atom: ana.waves.smooth-converse
+  capability: read
+  reason: Prove both parts.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: The coefficients of derivatives, and the sum of the series.
+- atom: ana.exchange.derivative
+  capability: apply
+  reason: Differentiate a series term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Uniform convergence of all series
+  output: Part (a) holds.
+- id: s2
+  title: Pay two powers
+  output: Part (b) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous with period $1$
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/SmoothConverse.lean
+  declaration: Arche.Lessons.Next.CxWaves.SmoothConverse.smoothConverse
+  scope: 'Both parts, for every continuous f : ℝ → ℂ with period 1, by the steps of the prose. In (a) f is k times
+    continuously differentiable and the series for each derivative of order j ≤ k converges to it uniformly, along
+    all finite sets of integers; (b) is the full equivalence. The certified theorem that f is the sum of its series,
+    and Mathlib''s theorem on differentiating a series term by term, are used.'

@@ -20,14 +20,14 @@ source:
   last: 195
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
-    (in (b)).'
+  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in
+    (b)).'
 - atom: grp.homs.automorphism-group
-  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
-    (in (b)).'
+  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in
+    (b)).'
 - atom: grp.sylow.sylow-subgroup
-  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
-    (in (b)).'
+  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in
+    (b)).'
 proves: grp.sylow.first-facts
 scope_review: reconciled
 references:
@@ -36,21 +36,26 @@ references:
 - grp.sylow.sylow-subgroup
 annotations:
   uses_note:
-  - '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in
-    (b)).'
+  - '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in (b)).'
   packaging:
-  - 'Direct in each part. Part (a) can be packaged instead as a climb: if $T$ is not maximal, a larger
-    $p$-subgroup $T_1$ contains it; if $T_1$ is not maximal, a larger $T_2$; the orders strictly increase
-    and are bounded by $|G|$, so the climb stops at a maximal one. That is the same idea, the finiteness
-    of $G$, in another form.'
+  - 'Direct in each part. Part (a) can be packaged instead as a climb: if $T$ is not maximal, a larger $p$-subgroup
+    $T_1$ contains it; if $T_1$ is not maximal, a larger $T_2$; the orders strictly increase and are bounded by
+    $|G|$, so the climb stops at a maximal one. That is the same idea, the finiteness of $G$, in another form.'
 requires:
 - atom: grp.sylow.sylow-subgroup
   capability: apply
   reason: A Sylow p-subgroup is maximal among the p-subgroups, so comparisons are made by inclusion.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: A subgroup of full p-power order cannot lie in a larger p-subgroup because any subgroup order
-    divides the group order.
+  reason: A subgroup of full p-power order cannot lie in a larger p-subgroup because any subgroup order divides
+    the group order.
 - atom: grp.homs.automorphism-group
   capability: apply
   reason: An automorphism and its inverse preserve p-power subgroup orders and inclusions.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/MaximalPSubgroups.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.MaximalPSubgroups.first_facts
+  scope: 'All four facts for a finite group of order p^n m with p not dividing m, where a Sylow p-subgroup is by
+    definition a p-subgroup contained in no larger one. The proof is that of the prose: a member of largest order
+    in the family above T, transport along an automorphism and its inverse, comparison of orders, and maximality
+    seen inside H; the conjugation action is given as an action on the set of Sylow p-subgroups.'

@@ -6,6 +6,8 @@ namespace Arche.Lessons.Astra.SeriesIndecomposableGroups1.Criteria
 
 open Arche.Lessons.GroupSeries.Defs Arche.Lessons.Products.InternalDirectProduct
 open Arche.Lessons.Homomorphisms.FirstIsomorphism
+open Arche.Lessons.Homomorphisms.SimpleGroups (existsMaximalNormalByLargestOrder
+  maximalNormalIffSimpleQuotient simpleByNormalsOfIso)
 open scoped Pointwise
 
 variable {G : Type*} [Group G] {H K : Subgroup G}
@@ -20,14 +22,14 @@ lemma maximal [Finite G] (d : IsDirectProduct H K) (hk : K ≠ ⊥) :
   let p := projectionOntoSecondFactor H K m full
   have e (k : K) : p k = k := by
     simpa [p] using projectionOntoSecondFactorOnProduct H K m full 1 k
-  obtain ⟨M,_,hm⟩ := Arche.Lessons.Homomorphisms.SimpleGroups.existsMaximalNormalByLargestOrder (⊥ : Subgroup K) bot_ne_top
+  obtain ⟨M,_,hm⟩ := existsMaximalNormalByLargestOrder (⊥ : Subgroup K) bot_ne_top
   have := hm.1
   let q := (QuotientGroup.mk' M).comp p
   have onto : Function.Surjective q := fun x => by
     obtain ⟨k,rfl⟩ := QuotientGroup.mk'_surjective M x
     exact ⟨k,by rw [show q k = QuotientGroup.mk' M (p k) from rfl, e]⟩
-  refine ⟨q.ker,(Arche.Lessons.Homomorphisms.SimpleGroups.maximalNormalIffSimpleQuotient _).mpr
-    (Arche.Lessons.Homomorphisms.SimpleGroups.simpleByNormalsOfIso (firstIsoOntoTarget q onto) ((Arche.Lessons.Homomorphisms.SimpleGroups.maximalNormalIffSimpleQuotient M).mp hm)),?_,?_⟩
+  refine ⟨q.ker,(maximalNormalIffSimpleQuotient _).mpr
+    (simpleByNormalsOfIso (firstIsoOntoTarget q onto) ((maximalNormalIffSimpleQuotient M).mp hm)),?_,?_⟩
   · intro x hx
     have h : p x = 1 := MonoidHom.mem_ker.mp (by
       change x ∈ (projectionOntoSecondFactor H K m full).ker
@@ -88,8 +90,8 @@ theorem certificate (G : Type*) [Group G] [Nontrivial G] :
     obtain ⟨Y,hy,_,j⟩ := maximal rev a
     exact j (((u X hx).trans (u Y hy).symm) ▸ i)
   · rintro fin ⟨M,hm,u⟩ H K hn kn h k eq
-    obtain ⟨X,i,hx⟩ := Arche.Lessons.Homomorphisms.SimpleGroups.existsMaximalNormalByLargestOrder H h
-    obtain ⟨Y,j,hy⟩ := Arche.Lessons.Homomorphisms.SimpleGroups.existsMaximalNormalByLargestOrder K k
+    obtain ⟨X,i,hx⟩ := existsMaximalNormalByLargestOrder H h
+    obtain ⟨Y,j,hy⟩ := existsMaximalNormalByLargestOrder K k
     rw [u X hx] at i
     rw [u Y hy] at j
     exact hm.2.1 (top_unique (eq.ge.trans (sup_le i j)))

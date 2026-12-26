@@ -315,16 +315,16 @@ private lemma invariantProd (e : (G × F) ≃* D n) :
     Nat.card (center G) * Nat.card (center F) = Nat.card (center (D n)) ∧
     (_root_.commutator G).index * (_root_.commutator F).index = (_root_.commutator (D n)).index := by
   constructor
-  · rw [← map_center_eq e, card_map_of_injective (f := e.toMonoidHom) e.injective,
-      center_prod, Nat.card_congr (prodEquiv (center G) (center F)).toEquiv, Nat.card_prod]
+  · rw [← map_center_eq e, card_map_of_injective (f := (e : (G × F) →* D n)) e.injective,
+      Subgroup.center_prod, Nat.card_congr (prodEquiv (center G) (center F)).toEquiv, Nat.card_prod]
   · have eq : _root_.commutator (G × F) = (_root_.commutator G).prod (_root_.commutator F) := by
       exact (by rw [← commutator_prod_prod, top_prod_top]; rfl :
         _root_.commutator (G × F) = (⁅⊤,⊤⁆ : Subgroup G).prod (⁅⊤,⊤⁆ : Subgroup F))
-    rw [← map_commutator_of_surjective (f := e.toMonoidHom) e.surjective,
+    rw [← map_commutator_of_surjective (f := (e : (G × F) →* D n)) e.surjective,
       index_map_equiv,eq,index_prod]
 
 private lemma derivedTwo : (r 1 : D n)^2 ∈ _root_.commutator (D n) := by
-  have eq : (r 1 : D n)^2 = ⁅r 1, sr 0⁆ := by
+  have eq : (r 1 : D n)^2 = ⁅(r 1 : D n), sr 0⁆ := by
     simp [commutatorElement_def]
     ring_nf
   rw [eq]
@@ -366,6 +366,69 @@ private lemma abBound [NeZero n] :
     rw [c,mul_assoc,Nat.mul_div_cancel' (Nat.gcd_dvd_left n 2)]
   rw [← idx]
   exact Nat.le_of_dvd (Nat.pos_of_ne_zero index_ne_zero) (index_dvd_of_le le)
+
+private lemma invStep [NeZero n] (hn : 3 ≤ n) (ev : Even n) (d : split H K)
+    (ck : Nat.card (center K) = 1) (ah : (_root_.commutator H).index = 2) : n % 4 = 2 := by
+  have nc : ¬ K ≤ rot n := by
+    intro le
+    have ab : IsMulCommutative K := by
+      refine ⟨⟨fun a b => Subtype.ext ?_⟩⟩
+      obtain ⟨i,hi⟩ := mem_zpowers_iff.mp (le a.property)
+      obtain ⟨j,hj⟩ := mem_zpowers_iff.mp (le b.property)
+      change a.val * b.val = b.val * a.val
+      rw [← hi,← hj,← zpow_add,← zpow_add,add_comm]
+    rw [center_eq_top_iff.mpr ab,card_top] at ck
+    exact d.2.1 (card_eq_one.mp ck)
+  obtain ⟨i,hi⟩ := outside nc
+  have nk := d.2.2.2.1
+  let q := QuotientGroup.mk' K
+  have onto : Function.Surjective (q.comp (rot n).subtype) := by
+    intro z
+    obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective K z
+    cases g with
+    | r j => exact ⟨⟨r j,rotate j⟩,rfl⟩
+    | sr j =>
+      have k : q (sr i) = 1 := (QuotientGroup.eq_one_iff _).mpr hi
+      refine ⟨⟨r (j-i),rotate _⟩, ?_⟩
+      change q (r (j-i)) = q (sr j)
+      rw [← sr_mul_sr, map_mul, k, one_mul]
+  have : IsCyclic (rot n) := by unfold rot; infer_instance
+  have : IsCyclic (D n ⧸ K) := isCyclic_of_surjective _ onto
+  have : IsCyclic H := isCyclic_of_surjective d.comp.QuotientMulEquiv d.comp.QuotientMulEquiv.surjective
+  have ab := IsCyclic.isMulCommutative (α := H)
+  rw [(commutator_eq_bot_iff H).mpr ab,index_bot] at ah
+  have he := special hn d.flip ev ah
+  have le : _root_.commutator (D n) ≤ K := Normal.quotient_commutative_iff_commutator_le.mp
+    (IsCyclic.isMulCommutative (α := D n ⧸ K))
+  have dv := even_iff_two_dvd.mp ev
+  by_contra no
+  have sub : H ≤ K := by
+    rw [he,axis,zpowers_le,show n/2=2*(n/4) by omega,pow_mul]
+    exact pow_mem (le derivedTwo) _
+  exact d.1 ((inf_eq_left.mpr sub).symm.trans d.2.2.2.2.2)
+
+theorem invariants (hn : 3 ≤ n) : decomposes (D n) ↔ n % 4 = 2 := by
+  have : NeZero n := ⟨by omega⟩
+  refine ⟨?_, fun mod => ⟨_,_,construct hn mod 0⟩⟩
+  rintro ⟨H,K,d⟩
+  obtain ⟨z,ab⟩ := invariantProd d.equiv.some
+  have t := abBound (n := n)
+  rw [← ab] at t
+  have h := abLower d.1
+  have k := abLower d.2.1
+  have ev : Even n := by
+    by_contra no
+    rw [gcdOdd (Nat.not_even_iff_odd.mp no)] at t
+    nlinarith
+  rw [gcdEven ev] at t
+  have hh : (_root_.commutator H).index = 2 := by nlinarith
+  have kk : (_root_.commutator K).index = 2 := by nlinarith
+  obtain ⟨c,sz⟩ := axisInfo hn ev
+  rw [← c,sz] at z
+  rcases (Nat.dvd_prime Nat.prime_two).mp (show Nat.card (center H) ∣ 2 from ⟨Nat.card (center K),z.symm⟩) with a | a
+  · exact invStep hn ev d.flip a kk
+  · rw [a] at z
+    exact invStep hn ev d (by omega) hh
 
 
 end

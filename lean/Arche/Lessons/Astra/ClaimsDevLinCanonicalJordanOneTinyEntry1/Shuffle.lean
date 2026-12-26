@@ -39,12 +39,13 @@ lemma similar (σ τ : Perm α) (h : IsConj (P σ) (P τ)) :
   obtain ⟨u, hu⟩ := h
   have eq : (P σ).charpoly = (P τ).charpoly := by
     calc
-      _ = (↑u * P σ * ↑(u⁻¹)).charpoly := by
+      _ = (u.val * P σ * (u⁻¹).val).charpoly := by
         rw [charpoly_mul_comm, ← mul_assoc, u.inv_mul, one_mul]
       _ = _ := by rw [hu.eq, mul_assoc, u.mul_inv, mul_one]
   apply (Perm.charpoly_lmapDomain_eq_iff (R := ℂ) σ τ).mp
   simpa only [P, Perm.charpoly_lmapDomain, charpoly_permMatrixHom] using eq
 
+set_option maxHeartbeats 600000 in
 theorem m5 (σ : Perm α) :
     (P σ).charpoly = (σ.fullCycleType.map fun m => X ^ m - 1).prod ∧
     (∀ d : ℕ, 0 < d →
@@ -59,7 +60,7 @@ theorem m5 (σ : Perm α) :
       (fun _ h => Perm.pos_of_mem_fullCycleType h)).2
   · intro τ
     refine ⟨fun h => Perm.isConj_of_cycleType_eq ?_, fun h =>
-      (permMatrixHom (R := ℂ)).map_isConj h⟩
+      (permMatrixHom (n := α) (R := ℂ)).map_isConj h⟩
     rw [← Perm.filter_fullCycleType_eq_cycleType, ← Perm.filter_fullCycleType_eq_cycleType,
       similar σ τ h]
 

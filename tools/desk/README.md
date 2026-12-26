@@ -12,7 +12,7 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 
 - **Gathers.** `prepare.mjs` merges the base branch, main and every open pull request that is not a draft into one throwaway checkout (`.desk/site`) and builds the site there. "Fetched …" at the top does it again. `collect.py` counts: every text that waits, what changed in those that are online, and every unit of the plan on its level, 0 to 6.
 - **Serves the real site**, with all links, drills and scenes, and lays a bar over each page (`ui/bar.js`). Stories of the next nine days come from a second server whose clock is ahead (`later.cjs`).
-- **Keeps** what the editor writes in `.desk/data`, one JSON file for each thing. Git ignores the folder. **The repository is public, so none of it belongs in a commit.**
+- **Keeps** what the editor writes in `.desk/data`, one JSON file for each thing. The folder stands beside the main checkout, also when the desk is started from a worktree, and git ignores it. **The repository is public, so none of it belongs in a commit.**
 
 ## Rules (`store.mjs`)
 

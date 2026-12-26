@@ -3,20 +3,26 @@
 // It builds the site from everything that is written, serves it on this computer alone, and lays a bar over each page to
 // approve it or comment on it. Nothing here runs on Vercel, and nothing that is written at the desk leaves this computer
 // by itself.
-import { execFile, spawn } from "node:child_process";
-import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch } from "node:fs";
+import { execFile, execFileSync, spawn } from "node:child_process";
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch } from "node:fs";
 import http from "node:http";
-import { dirname, extname, join, normalize, sep } from "node:path";
+import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, count, gather, ready } from "./prepare.mjs";
 import { Refused, Store, comments, decide, handing, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
 const own = Number(process.env.DESK_PORT ?? 4600);
-const FOLDER = process.env.DESK_FOLDER ?? join(REPO, ".desk");
+// Beside the main checkout, whichever worktree the desk is started from, so that what was written outlives a worktree.
+const GIT = resolve(REPO, execFileSync("git", ["-C", REPO, "rev-parse", "--git-common-dir"], { encoding: "utf8" }).trim());
+const FOLDER = process.env.DESK_FOLDER ?? join(dirname(GIT), ".desk");
 const SITE = process.env.DESK_SITE ?? join(FOLDER, "site"), WEB = join(SITE, "web"), LIST = join(FOLDER, "texts.json");
 const NOW = own + 1, LATER = own + 2; // the site as it is today, and as it will be in nine days
 mkdirSync(FOLDER, { recursive: true });
+// What the editor writes is private: no branch may commit it, also one whose .gitignore does not know the desk.
+const hidden = join(GIT, "info", "exclude");
+mkdirSync(dirname(hidden), { recursive: true });
+if (!existsSync(hidden) || !/^\/?\.desk\/$/m.test(readFileSync(hidden, "utf8"))) appendFileSync(hidden, "\n.desk/\n");
 const store = new Store(join(FOLDER, "data"));
 
 

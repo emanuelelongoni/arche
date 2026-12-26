@@ -23,7 +23,7 @@ lemma compare (z : ℂ) (hz : z ≠ 2) :
   have h := norm_nonneg (2+z)
   constructor <;> constructor <;> intro H <;> nlinarith
 
-theorem certificate :
+theorem factors :
     (∀ (h : ℝ) (l z x : ℂ), 0 < h → h*l ≠ 2 →
       (x = z + h/2*(l*z+l*x) ↔ x = R (h*l)*z)) ∧
     (∀ z : ℂ, z ≠ 2 → (‖R z‖ < 1 ↔ z.re < 0) ∧ (‖R z‖ = 1 ↔ z.re = 0)) ∧
@@ -60,5 +60,38 @@ theorem certificate :
     constructor <;> intro H <;> linear_combination H
   · simpa [Function.comp_def,one_div] using
       tendsto_inv₀_cobounded.comp (tendsto_const_sub_cobounded (1:ℂ))
+
+theorem certificate :
+    (∀ (h : ℝ) (l z x : ℂ), 0 < h → h*l ≠ 2 →
+      (x = z + h/2*(l*z+l*x) ↔ x = R (h*l)*z)) ∧
+    (∀ z : ℂ, z ≠ 2 → (‖R z‖ < 1 ↔ z.re < 0) ∧ (‖R z‖ = 1 ↔ z.re = 0)) ∧
+    (∀ (h : ℝ) (l : ℂ), 0 < h → h*l ≠ 2 → ∀ u : ℕ → ℂ,
+      (∀ k, u (k+1) = u k + h/2*(l*u k + l*u (k+1))) →
+      (∀ k, u k = R (h*l)^k * u 0) ∧
+      (Tendsto u atTop (𝓝 0) ↔
+       Tendsto (fun t : ℝ => Complex.exp (l*t)*u 0) atTop (𝓝 0))) ∧
+    Tendsto R (cobounded ℂ) (𝓝 (-1)) ∧
+    (∀ z u x : ℂ, z ≠ 1 → (x = u+z*x ↔ x = 1/(1-z)*u)) ∧
+    Tendsto (fun z : ℂ => 1/(1-z)) (cobounded ℂ) (𝓝 0) := by
+  obtain ⟨step,a,b,c⟩ := factors
+  refine ⟨step,a,?_,c⟩
+  intro h l hh hn u hu
+  have eq (k : ℕ) : u k = R (h*l)^k * u 0 := by
+    induction k with
+    | zero => simp
+    | succ k ih => rw [(step h l _ _ hh hn).mp (hu k),ih,pow_succ',mul_assoc]
+  refine ⟨eq,?_⟩
+  have scale {α : Type} (L : Filter α) (f : α → ℂ) (v : ℂ) (hv : v ≠ 0) :
+      Tendsto (fun t => f t*v) L (𝓝 0) ↔ Tendsto f L (𝓝 0) := by
+    constructor
+    · intro H
+      simpa [hv] using H.div_const v
+    · intro H
+      simpa using H.mul_const v
+  rw [show u = fun k => R (h*l)^k*u 0 from funext eq]
+  simp only [pow_zero,one_mul]
+  by_cases hz : u 0 = 0
+  · simp [hz]
+  rw [scale atTop (fun k : ℕ => R (h*l)^k) _ hz, scale atTop (fun t : ℝ => Complex.exp (l*t)) _ hz,b h l hh hn]
 
 end Arche.Lessons.Astra.AnaStepsComputation2.Trap

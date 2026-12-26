@@ -39,7 +39,7 @@ theorem zero_circle (f g : ℝ[X][X]) :
     have hi := Set.Ioo_infinite (show (-1 : ℝ) < 1 by norm_num)
     have h₀ := eq_zero_of_infinite_isRoot (r.coeff 0) (hi.mono fun x hx => (both x hx).1)
     have h₁ := eq_zero_of_infinite_isRoot (r.coeff 1) (hi.mono fun x hx => (both x hx).2)
-    rw [hr, h₀, h₁, map_zero, zero_mul, zero_add] at div
+    rw [hr, h₀, h₁, map_zero, zero_mul, zero_add, zero_add] at div
     exact ⟨_,div.symm⟩
   · rintro ⟨k,hk⟩ x y h
     rw [← sub_eq_zero, ← evalEval_sub, hk, evalEval_mul, van x y h, zero_mul]

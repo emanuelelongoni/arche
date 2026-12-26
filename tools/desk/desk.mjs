@@ -4,11 +4,11 @@
 // approve it or comment on it. Nothing here runs on Vercel, and nothing that is written at the desk leaves this computer
 // by itself.
 import { execFile, execFileSync, spawn } from "node:child_process";
-import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch } from "node:fs";
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build, count, gather, ready } from "./prepare.mjs";
+import { blamed, build, count, gather, made, open as pullRequests, ready } from "./prepare.mjs";
 import { Refused, Store, comments, decide, handing, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
@@ -16,8 +16,15 @@ const own = Number(process.env.DESK_PORT ?? 4600);
 // Beside the main checkout, whichever worktree the desk is started from, so that what was written outlives a worktree.
 const GIT = resolve(REPO, execFileSync("git", ["-C", REPO, "rev-parse", "--git-common-dir"], { encoding: "utf8" }).trim());
 const FOLDER = process.env.DESK_FOLDER ?? join(dirname(GIT), ".desk");
-const SITE = process.env.DESK_SITE ?? join(FOLDER, "site"), WEB = join(SITE, "web"), LIST = join(FOLDER, "texts.json");
-const NOW = own + 1, LATER = own + 2; // the site as it is today, and as it will be in nine days
+const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), BY_HAND = join(FOLDER, "by-hand");
+// Two copies of the site: one is read while the other is built. Each has two ports, for today and for nine days ahead.
+const COPIES = [join(FOLDER, "site"), join(FOLDER, "site-2")];
+const NOW = 0, LATER = 1;
+const port = (copy, when) => own + 1 + 2 * copy + when;
+/** Which copy is read, and what it was made from: {copy, sign, made, at, out}. */
+let live = existsSync(LIVE) ? JSON.parse(readFileSync(LIVE, "utf8")) : { copy: 0, sign: null, made: null, at: null, out: [] };
+const web = (copy = live.copy) => join(COPIES[copy], "web");
+const built = (copy = live.copy) => existsSync(join(web(copy), ".next", "BUILD_ID"));
 mkdirSync(FOLDER, { recursive: true });
 // What the editor writes is private: no branch may commit it, also one whose .gitignore does not know the desk.
 const hidden = join(GIT, "info", "exclude");
@@ -39,12 +46,12 @@ function page(path) {
   const kept = store.read(), here = trim(path);
   const text = list.texts.find((t) => t.path === here) ?? null;
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
-  if (!text) return { text: null, comments: loose, next: first(kept) };
-  const line = list.texts.filter((t) => t.ready === text.ready), at = line.indexOf(text);
+  if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
+  const line = list.texts.filter((t) => t.ready === text.ready && !t.draft === !text.draft), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {
-    text: { ...text, standing: standing(text, kept) }, comments: comments(text.id, kept),
+    made: live.made, text: { ...text, standing: standing(text, kept) }, comments: comments(text.id, kept),
     next: short([...line.slice(at + 1), ...line.slice(0, at)].find(open)), before: short(line.slice(0, at).findLast(open)),
     left: line.filter((t) => t === text || open(t)).length,
   };
@@ -54,26 +61,27 @@ const first = (kept) => { const t = list.texts.find((x) => x.ready && standing(x
 
 // ---- the site ----
 
-const job = { step: null, detail: null, since: null, failed: null };
-const servers = new Map(); // port: {child, up}
+const job = { step: null, detail: null, failed: null };
+const servers = new Map(); // port: {child, up, ready}
 const listeners = new Set();
 const tell = (what) => { for (const res of listeners) res.write(`event: ${what}\ndata: ${JSON.stringify(what === "job" ? shown() : {})}\n\n`); };
-const shown = () => ({ ...job, up: !!servers.get(NOW)?.up, built: existsSync(join(WEB, ".next", "BUILD_ID")) });
+const shown = () => ({ ...job, up: !!servers.get(port(live.copy, NOW))?.up, at: live.at, out: live.out, auto: !existsSync(BY_HAND) });
 
-const answers = (port) => new Promise((done) => http.get({ host: "127.0.0.1", port, path: "/robots.txt" }, (r) => { r.resume(); done(true); }).on("error", () => done(false)));
+const answers = (at) => new Promise((done) => http.get({ host: "127.0.0.1", port: at, path: "/robots.txt" }, (r) => { r.resume(); done(true); }).on("error", () => done(false)));
 
-/** Starts the site on a port, once, and waits until it answers. */
-async function start(port) {
-  if (servers.has(port)) return servers.get(port).ready;
+/** Starts a copy of the site, once, and waits until it answers. */
+async function start(copy, when) {
+  const at = port(copy, when);
+  if (servers.has(at)) return servers.get(at).ready;
   const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NODE_ENV: "production" };
-  if (port === LATER) env.NODE_OPTIONS = `--require ${JSON.stringify(join(TOOLS, "later.cjs"))}`;
-  const child = spawn(process.execPath, [join(WEB, "node_modules/next/dist/bin/next"), "start", "-H", "127.0.0.1", "-p", String(port)], { cwd: WEB, env, stdio: ["ignore", "ignore", "inherit"] });
+  if (when === LATER) env.NODE_OPTIONS = `--require ${JSON.stringify(join(TOOLS, "later.cjs"))}`;
+  const child = spawn(process.execPath, [join(web(copy), "node_modules/next/dist/bin/next"), "start", "-H", "127.0.0.1", "-p", String(at)], { cwd: web(copy), env, stdio: ["ignore", "ignore", "inherit"] });
   const server = { child, up: false };
-  servers.set(port, server);
-  child.on("exit", () => { if (servers.get(port) === server) { servers.delete(port); tell("job"); } });
+  servers.set(at, server);
+  child.on("exit", () => { if (servers.get(at) === server) { servers.delete(at); tell("job"); } });
   server.ready = (async () => {
-    for (let i = 0; i < 240 && servers.get(port) === server; i++) {
-      if (await answers(port)) { server.up = true; tell("job"); return true; }
+    for (let i = 0; i < 240 && servers.get(at) === server; i++) {
+      if (await answers(at)) { server.up = true; tell("job"); return true; }
       await new Promise((r) => setTimeout(r, 250));
     }
     return false;
@@ -81,14 +89,17 @@ async function start(port) {
   return server.ready;
 }
 
-const stop = () => Promise.all([...servers].map(([port, { child }]) => new Promise((done) => {
-  servers.delete(port);
+/** Stops the servers of a copy, or all of them. */
+const stop = (copy) => Promise.all([...servers].filter(([at]) => copy === undefined || at === port(copy, NOW) || at === port(copy, LATER)).map(([at, { child }]) => new Promise((done) => {
+  servers.delete(at);
   child.once("exit", done);
   child.kill();
   setTimeout(() => { child.kill("SIGKILL"); done(); }, 4000).unref();
 })));
 
-/** Fetches what is new and builds it. Reading pauses while the site is built; if that fails, the last site comes back. */
+let counted = 0, tried = null; // when the last fetch or count began, and what the last fetch was made from
+
+/** Fetches what is new and builds it in the copy that nobody reads. Only when that one answers does it take the other's place. */
 async function refresh() {
   if (job.step) return;
   const say = (step, detail = null) => {
@@ -96,43 +107,87 @@ async function refresh() {
     Object.assign(job, { step, detail });
     tell("job");
   };
-  Object.assign(job, { since: new Date().toISOString(), failed: null });
-  const last = join(WEB, ".next"), aside = join(FOLDER, "last-build");
+  counted = Date.now();
+  job.failed = null;
+  const copy = built() ? 1 - live.copy : live.copy, site = COPIES[copy];
   try {
-    say("Starting");
+    say("Looking for what is new");
     await ready();
-    await gather(REPO, SITE, say);
-    await stop();
-    rmSync(aside, { recursive: true, force: true });
-    if (existsSync(last)) renameSync(last, aside);
-    // Counting works beside the building, and says nothing of its own.
-    await Promise.all([build(SITE, say), count(TOOLS, SITE, `${LIST}.new`, () => {}).then(() => renameSync(`${LIST}.new`, LIST))]);
-    rmSync(aside, { recursive: true, force: true });
+    let { pulls, sign } = await pullRequests(REPO);
+    // What did not build last time and was not touched since will not build now.
+    let out = live.out.filter((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha));
+    pulls = pulls.filter((p) => !out.some((o) => o.n === p.n));
+    tried = sign;
+    await stop(copy);
+    for (let round = 1; ; round++) {
+      await gather(REPO, site, pulls, say);
+      const now = await made(site);
+      if (now === live.made && built()) {
+        await count(TOOLS, site, `${LIST}.new`, say);
+        live = { ...live, sign, out, at: new Date().toISOString() };
+        break;
+      }
+      // Counting works beside the building, and says nothing of its own. A site that did not get finished must not look so.
+      rmSync(join(web(copy), ".next", "BUILD_ID"), { force: true });
+      const [counting, building] = await Promise.allSettled([count(TOOLS, site, `${LIST}.new`, () => {}), build(site, say)]);
+      const failed = [building, counting].find((r) => r.status === "rejected")?.reason;
+      if (!failed) {
+        say("Opening the new site");
+        if (!(await start(copy, NOW))) throw new Error("The new site was built, but did not start.");
+        live = { copy, sign, made: now, out, at: new Date().toISOString() };
+        break;
+      }
+      // Work that is half done may not build. It waits outside, so that it does not hold up the rest.
+      const guilty = await blamed(REPO, pulls, failed.message);
+      if (!guilty.length || round === 3) throw failed;
+      console.error(`Left out, because the site does not build with it: ${guilty.map((p) => p.n).join(", ")}\n${failed.message}`);
+      out = [...out, ...guilty.map(({ n, sha, title }) => ({ n, sha, title }))];
+      pulls = pulls.filter((p) => !guilty.includes(p));
+    }
+    renameSync(`${LIST}.new`, LIST);
+    writeFileSync(LIVE, JSON.stringify(live));
     load();
+    tell("data");
+    if (live.copy === copy && built(1 - copy)) await stop(1 - copy);
   } catch (e) {
     console.error(e);
     job.failed = e.message;
-    if (existsSync(aside)) {
-      rmSync(last, { recursive: true, force: true });
-      renameSync(aside, last);
-    }
+    if (built()) start(live.copy, NOW);
   }
   Object.assign(job, { step: null, detail: null });
   tell("job");
-  tell("data");
-  if (existsSync(join(last, "BUILD_ID"))) await start(NOW);
+}
+
+const PAUSE = 10 * 60e3; // a build keeps the computer busy for minutes, and the threads push all the time
+
+/** Once a minute, while the desk or a page is open: is there something new? Astra's verdicts change without a push, so they are counted again now and then. */
+async function look() {
+  if (!listeners.size || job.step || existsSync(BY_HAND) || Date.now() - counted < PAUSE) return;
+  try {
+    const { sign } = await pullRequests(REPO);
+    if (job.step) return;
+    if (sign !== live.sign && sign !== tried) return await refresh();
+    counted = Date.now();
+    await count(TOOLS, COPIES[live.copy], `${LIST}.new`, () => {});
+    if (job.step) return;
+    renameSync(`${LIST}.new`, LIST);
+    load();
+    tell("data");
+  } catch (e) {
+    console.error(`Could not look for what is new: ${e.message}`); // no network, most likely; the next minute tries again
+  }
 }
 
 
 // ---- answering ----
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".wasm": "application/wasm", ".png": "image/png", ".map": "application/json" };
 const give = (res, status, type, body) => res.writeHead(status, { "content-type": type, "cache-control": "no-store" }).end(body);
 const json = (res, value, status = 200) => give(res, status, "application/json", JSON.stringify(value));
 
 /** The desk's own files, and those it borrows from the site: formulas and the typeface. */
 function open(res, path) {
-  const from = [["katex/", join(WEB, "node_modules/katex/dist")], ["type/", join(REPO, "web/public/treatise")], ["design/", join(REPO, "design")], ["", join(TOOLS, "ui")]];
+  const from = [["katex/", join(web(), "node_modules/katex/dist")], ["type/", join(REPO, "web/public/treatise")], ["design/", join(REPO, "design")], ["", join(TOOLS, "ui")]];
   const [start, folder] = from.find(([s]) => path.startsWith(s));
   const file = normalize(join(folder, path.slice(start.length) || "desk.html"));
   if (!file.startsWith(folder + sep) || !existsSync(file) || !statSync(file).isFile()) return give(res, 404, "text/plain", "Not here.");
@@ -153,13 +208,18 @@ const stamp = () => new Date().toISOString();
 /** Everything that changes something. Each takes what was sent and returns what is answered. */
 const deeds = {
   refresh: () => void refresh(),
-  verdict: ({ ids, verdict }) => ids.map(text).forEach((t) => decide(store, t, verdict)),
+  auto({ on }) { on ? rmSync(BY_HAND, { force: true }) : writeFileSync(BY_HAND, ""); tell("job"); if (on) look(); },
+  /** `texts` holds the id and the mark of each text as it was read. The desk may have fetched a newer one meanwhile. */
+  verdict({ texts, verdict }) {
+    const now = texts.map(({ id, mark }) => ({ ...text(id), read: mark }));
+    if (now.some((t) => t.read !== t.mark)) throw new Refused("This text has changed while you read it. Load the page again.");
+    now.forEach((t) => decide(store, t, verdict));
+  },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
-  comment({ name, words, text: id = null, path, title, spot }) {
+  comment({ name, words, text: id = null, mark = null, path, title, spot }) {
     if (typeof words !== "string" || !words.trim()) throw new Refused("There is nothing in this comment.");
     const before = store.all("notes")[name];
-    const t = id && text(id);
-    store.put("notes", name, before ? { ...before, words: words.trim(), handed: null } : { words: words.trim(), text: id, path, title, mark: t?.mark ?? null, spot, at: stamp() });
+    store.put("notes", name, before ? { ...before, words: words.trim(), handed: null } : { words: words.trim(), text: id, path, title, mark, spot, at: stamp() });
     // An approval with a remark is not an approval.
     if (id && store.all("verdicts")[id]?.verdict === "approve") store.drop("verdicts", id);
   },
@@ -195,6 +255,7 @@ async function api(req, res, url) {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });
       res.write(`event: job\ndata: ${JSON.stringify(shown())}\n\n`);
       listeners.add(res);
+      look();
       return req.on("close", () => listeners.delete(res));
     }
     return json(res, { says: "There is no such thing." }, 404);
@@ -211,31 +272,39 @@ async function api(req, res, url) {
   }
 }
 
-const BAR = '<script src="/_desk/bar.js" defer></script>';
+const bar = () => `<script src="/_desk/bar.js" data-made="${live.made ?? ""}" defer></script>`;
 // A story asks the browser for the day too, so on its page the browser's clock goes nine days ahead as well.
 const AHEAD = `<script>window.__later=true;${readFileSync(join(TOOLS, "later.cjs"), "utf8").replace(/^\/\/.*\n/gm, "")}</script>`;
 
+/** A page that was opened before the last fetch asks for files that only the other copy has. Their names never mean two things. */
+function kept(res, path) {
+  for (const copy of [live.copy, 1 - live.copy]) {
+    const folder = join(web(copy), ".next", "static"), file = normalize(join(folder, path));
+    if (!file.startsWith(folder + sep) || !existsSync(file) || !statSync(file).isFile()) continue;
+    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "public, max-age=31536000, immutable" });
+    return createReadStream(file).pipe(res);
+  }
+  give(res, 404, "text/plain", "Not here.");
+}
+
 /** Hands a request on to the site, and lays the bar over each page that comes back. */
 async function pass(req, res, url) {
-  const later = url.pathname.startsWith("/day/"), port = later ? LATER : NOW;
-  if (!servers.get(port)?.up) {
-    const possible = existsSync(join(WEB, ".next", "BUILD_ID")) && !job.step;
-    if (possible) await start(port);
-    if (!servers.get(port)?.up) {
-      if (!req.headers.accept?.includes("text/html")) return give(res, 503, "text/plain", "The site is being built.");
-      return give(res, 503, TYPES[".html"], readFileSync(join(TOOLS, "ui", "wait.html")));
-    }
+  if (url.pathname.startsWith("/_next/static/")) return kept(res, decodeURIComponent(url.pathname.slice(14)));
+  const later = url.pathname.startsWith("/day/"), at = port(live.copy, later ? LATER : NOW);
+  if (!servers.get(at)?.up && !(built() && (await start(live.copy, later ? LATER : NOW)))) {
+    if (!req.headers.accept?.includes("text/html")) return give(res, 503, "text/plain", "The site is being built.");
+    return give(res, 503, TYPES[".html"], readFileSync(join(TOOLS, "ui", "wait.html")));
   }
   const headers = { ...req.headers };
   if (headers.accept?.includes("text/html")) for (const h of ["accept-encoding", "if-none-match", "if-modified-since"]) delete headers[h];
-  const sent = http.request({ host: "127.0.0.1", port, path: req.url, method: req.method, headers }, (back) => {
+  const sent = http.request({ host: "127.0.0.1", port: at, path: req.url, method: req.method, headers }, (back) => {
     if (!back.headers["content-type"]?.startsWith("text/html") || back.headers["content-encoding"]) {
       res.writeHead(back.statusCode, back.headers);
       return back.pipe(res);
     }
     const pieces = [];
     back.on("data", (p) => pieces.push(p)).on("end", () => {
-      const html = Buffer.concat(pieces).toString().replace(/<head[^>]*>/, (head) => head + (later ? AHEAD : "") + BAR);
+      const html = Buffer.concat(pieces).toString().replace(/<head[^>]*>/, (head) => head + (later ? AHEAD : "") + bar());
       const { "content-length": _, etag, "transfer-encoding": __, ...rest } = back.headers;
       res.writeHead(back.statusCode, { ...rest, "cache-control": "no-store" }).end(html);
     });
@@ -277,8 +346,9 @@ desk.listen(own, "127.0.0.1", () => {
   // Claude may write assignments and replies straight into the folder.
   let soon;
   for (const kind of ["tasks", "replies", "board"]) watch(join(store.folder, kind), () => { clearTimeout(soon); soon = setTimeout(() => tell("data"), 150); });
-  if (!list.at || !shown().built) refresh();
-  else start(NOW);
+  if (!list.at || !built()) refresh();
+  else start(live.copy, NOW);
+  setInterval(look, 60e3);
 });
 const close = async () => { await stop(); process.exit(); };
 process.on("SIGINT", close).on("SIGTERM", close).on("SIGHUP", close);

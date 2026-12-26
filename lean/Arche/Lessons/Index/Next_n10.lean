@@ -17,6 +17,17 @@ import Arche.Lessons.Next.N10Circles.SixBalls
 import Arche.Lessons.Next.N10Circles.Turns
 import Arche.Lessons.Next.N10Circles.TwoHalves
 import Arche.Lessons.Next.N10Circles.WholeRings
+import Arche.Lessons.Next.N10Incidence.Crossing
+import Arche.Lessons.Next.N10Incidence.DistinctDistances
+import Arche.Lessons.Next.N10Incidence.GridDistances
+import Arche.Lessons.Next.N10Incidence.LatticeTriangles
+import Arche.Lessons.Next.N10Incidence.NinePoints
+import Arche.Lessons.Next.N10Incidence.PlanesJoints
+import Arche.Lessons.Next.N10Incidence.RichLines
+import Arche.Lessons.Next.N10Incidence.SumsProducts
+import Arche.Lessons.Next.N10Incidence.Triangles
+import Arche.Lessons.Next.N10Incidence.TurnsLines
+import Arche.Lessons.Next.N10Incidence.UnitDistances
 import Arche.Lessons.Next.N10Shapes.Centres
 import Arche.Lessons.Next.N10Shapes.CirclePoints
 import Arche.Lessons.Next.N10Shapes.Circles

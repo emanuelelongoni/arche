@@ -45,7 +45,7 @@ theorem criterion (S : Submodule ℝ (ι → ℝ)) :
         (Continuous.log (by fun_prop) (fun v => by positivity)).neg
     let B := sphere (0 : ι → ℝ) 1 ∩ (S : Set (ι → ℝ))
     by_cases ne : B.Nonempty
-    · have cp : IsCompact B := (isCompact_sphere _ _).inter_right S.closed_of_finiteDimensional
+    · have cp : IsCompact B := (isCompact_sphere _ _).inter_right S.isClosed_of_finiteDimensional
       have pc : Continuous (penalty (ι := ι)) := by unfold penalty; fun_prop
       obtain ⟨y,⟨hy,ys⟩,maxy⟩ := cp.exists_isMaxOn ne pc.continuousOn
       have neg : penalty y < 0 := by
@@ -60,7 +60,7 @@ theorem criterion (S : Submodule ℝ (ι → ℝ)) :
       let r := score (0 : ι → ℝ) / penalty y
       have r0 : 0 ≤ r := div_nonneg_of_nonpos
         ((upper _).trans (sum_nonpos fun i _ => min_le_right _ _)) neg.le
-      have cb := (isCompact_closedBall (0 : ι → ℝ) r).inter_right S.closed_of_finiteDimensional
+      have cb := (isCompact_closedBall (0 : ι → ℝ) r).inter_right S.isClosed_of_finiteDimensional
       have z : (0 : ι → ℝ) ∈ closedBall (0 : ι → ℝ) r ∩ (S : Set (ι → ℝ)) :=
         ⟨mem_closedBall_self r0, S.zero_mem⟩
       obtain ⟨x,hx,best⟩ := cb.exists_isMaxOn ⟨0,z⟩ cont.continuousOn
@@ -70,7 +70,7 @@ theorem criterion (S : Submodule ℝ (ι → ℝ)) :
       have nv := lt_of_le_of_lt r0 (lt_of_not_ge small)
       have normed : ‖v‖⁻¹ • v ∈ B := by
         refine ⟨?_, S.smul_mem _ hv⟩
-        simp [mem_sphere, norm_smul, Real.norm_of_nonneg nv.le, nv.ne']
+        simp [norm_smul, nv.ne']
       have h := maxy normed
       change penalty (‖v‖⁻¹ • v) ≤ penalty y at h
       rw [scale v (by positivity), inv_mul_le_iff₀ nv] at h
@@ -79,7 +79,7 @@ theorem criterion (S : Submodule ℝ (ι → ℝ)) :
     · refine ⟨0,S.zero_mem,fun v hv => ?_⟩
       by_cases h : v = 0
       · exact le_of_eq (congrArg score h)
-      exact (ne ⟨‖v‖⁻¹ • v, by simp [mem_sphere, norm_smul, h], S.smul_mem _ hv⟩).elim
+      exact (ne ⟨‖v‖⁻¹ • v, by simp [norm_smul, h], S.smul_mem _ hv⟩).elim
 
 end
 

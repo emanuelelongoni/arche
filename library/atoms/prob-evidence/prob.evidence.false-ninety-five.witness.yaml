@@ -3,8 +3,8 @@ kind: witness
 cluster: prob-evidence
 status: draft
 title: Two coins that jump to either side
-gist: A confidence set of the level three quarters is sometimes certainly right and sometimes right only half of the
-  time, and one can see which case it is.
+gist: A confidence set of the level three quarters is sometimes certainly right and sometimes right only half of
+  the time, and one can see which case it is.
 body: |-
   Let $\theta\in\mathbb R$ be unknown, and let $X_1$ and $X_2$ be independent, each equal to $\theta+1$ or $\theta-1$ with the chance $\frac12$. Let
   $$C(X_1,X_2)=\begin{cases}\bigl\{\frac{X_1+X_2}2\bigr\}&\text{if }X_1\ne X_2,\\\{X_1-1\}&\text{if }X_1=X_2.\end{cases}$$
@@ -30,3 +30,8 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/ProbEvidence2/Coins.lean
+  declaration: Arche.Lessons.Astra.ProbEvidence2.Coins.witness
+  scope: Independent fair jumps at every real parameter, success cases and all conditional and unconditional probabilities,
+    refuting conditional coverage.

@@ -29,9 +29,9 @@
     scope: "Proves the residual sum of squares is at least 18/5, and equality holds exactly at intercept 3 and slope 4/5."
 - id: m4
   place: '"A quotient without an unknown", the table'
-  claim: For the t law with k degrees of freedom the number c with P(|T| <= c) = 0.95 is, rounded to two places, 12.71,
-    4.30, 3.18, 2.78, 2.23, 2.04 for k = 1, 2, 3, 4, 10, 30, and 1.96 for the standard normal law. (Computed numerically
-    by the writer from the density.)
+  claim: For the t law with k degrees of freedom, as in prob.line.laws, P(|T| <= c) lies between 0.949 and 0.951 for (k, c) =
+    (1, 12.71), (2, 4.30), (3, 3.18), (4, 2.78), (10, 2.23), (30, 2.04). The same holds for a standard normal variable and c = 1.96.
+    (The density is in prob.line.student.)
   lean:
     path: lean/Arche/Developments/ThreeAngles/Claim4.lean
     declaration: Arche.Developments.ThreeAngles.Claim4.certificate

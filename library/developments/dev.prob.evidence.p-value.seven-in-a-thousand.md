@@ -116,7 +116,7 @@ You test whether a coin is fair. After $100$ tosses the p-value is $0.08$. You t
 The coin is fair. How likely is it that this researcher will publish some day, if nothing limits the number of tosses?
 :::
 
-It is certain, up to the chance $0$. Suppose that one adds up independent errors with the mean $0$ and the variance $1$. For a single large $n$ the sum $S_n$ is beyond $\pm1.96\sqrt n$ with the chance $0.05$. But [the sum gets new chances again and again][^walk], and with the chance $1$ it is beyond these borders infinitely often. For normal errors that are looked at after each step, it has crossed them at least once with the chance $0.19$ after $10$ steps, and with about $0.37$ after $100$ steps.
+It is certain, up to the chance $0$. Suppose that one adds up independent errors with the mean $0$ and the variance $1$. For a single large $n$ the sum $S_n$ is beyond $\pm1.96\sqrt n$ with the chance $0.05$. But [the sum gets new chances again and again][^walk], and with the chance $1$ it is beyond these borders infinitely often. For standard normal errors that are looked at after each step, one can calculate the chance that it has crossed them at least once. A computer gives about $0.19$ for $10$ steps, and about $0.37$ for $100$ steps.
 
 [^walk]: ![walk]
   A sum of random errors, and the borders $\pm1.96\sqrt n$. The sum wanders on the scale $\sqrt n$, just like the borders. So it meets them sooner or later.

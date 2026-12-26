@@ -4,7 +4,7 @@ title: Why does each element stand once in every row of a group table?
 status: draft
 commission: table in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
-  For a reader who knows what a group is: why equations have exactly one solution, what this says about the table of a
+  For a reader who knows what a group is: why each equation ax = b or ya = b has exactly one solution, what this says about the table of a
   group, how small groups are found from it, and what the table does not show at once.
 assumes:
   - {atom: grp.foundations.group, capability: apply}
@@ -216,7 +216,7 @@ With four symbols there were so few tables that one could not notice this: the l
 
 ## What to take with you
 
-- To solve an equation in a group, multiply by an inverse, and always on the same side of both products.
+- To solve $ax = b$ or $ya = b$ in a group, multiply both sides by the inverse of $a$, on the side on which $a$ stands.
 - To understand a product $ax$ for all $x$ at once, look at the map $x \mapsto ax$. Ask whether it can be undone.
 - To show that two groups are not isomorphic, find something that does not depend on the names, such as the number of elements with the square $e$.
 - If a rule holds in all small cases, ask whether there is a reason for it, or whether there were only few cases.

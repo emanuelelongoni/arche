@@ -117,3 +117,71 @@ lemma dihedral (p : Pairing) : Nonempty (P p ≃* DihedralGroup 4) := by
   have e : p = g • p1 := by change p = φ g p1;rw [hg,swap_apply_left]
   exact ⟨(MulAction.stabilizerEquivStabilizer e).symm.trans
     ((MulEquiv.subgroupCongr square.2.symm).trans (MonoidHom.ofInjective square.1).symm)⟩
+
+def cycleAt : Fin 4 → G := ![c[1,2,3],c[0,2,3],c[0,1,3],c[0,1,2]]
+
+def C (x : Fin 4) := Subgroup.zpowers (cycleAt x)
+
+lemma fixes (c : G) (x : Fin 4) (hx : c x = x) :
+    Subgroup.zpowers c ≤ MulAction.stabilizer G x :=
+  Subgroup.zpowers_le.mpr hx
+
+lemma C_inj : Function.Injective C := by
+  intro x y he
+  have fix : ∀ i j, cycleAt i j = j ↔ i = j := by decide +kernel
+  have h : cycleAt x ∈ C y := he ▸ Subgroup.mem_zpowers _
+  exact (fix x y).mp (fixes _ y ((fix y y).mpr rfl) h)
+
+lemma range_three : Set.range C = {H : Subgroup G | Nat.card H = 3} := by
+  ext H
+  change H ∈ Set.range C ↔ Nat.card H = 3
+  rw [order_three]
+  constructor
+  · rintro ⟨x,rfl⟩
+    exact ⟨cycleAt x,(show ∀ x, (cycleAt x).cycleType = {3} by decide +kernel) x,rfl⟩
+  · rintro ⟨c,t,rfl⟩
+    have choices : ∀ g : G, g.cycleType = {3} → ∃ x, g = cycleAt x ∨ g = (cycleAt x)⁻¹ := by
+      decide +kernel
+    obtain ⟨x,rfl|rfl⟩ := choices c t
+    · exact ⟨x,rfl⟩
+    exact ⟨x,Subgroup.zpowers_inv.symm⟩
+
+open scoped Pointwise
+
+def eightList : Finset G :=
+  {1, d1, d2, d3, swap 0 1, swap 2 3, rot, c[0,3,1,2]}
+
+lemma explicit :
+    (P p1 : Set G) = (V : Set G) ∪ (swap 0 1 : G) • (V : Set G) ∧
+    (P p1 : Set G) = ↑eightList := by
+  constructor
+  · ext g
+    rw [SetLike.mem_coe,MulAction.mem_stabilizer_iff,Set.mem_union,Set.mem_smul_set_iff_inv_smul_mem]
+    simp only [SetLike.mem_coe,mem_V]
+    revert g
+    decide +kernel
+  · ext g
+    rw [SetLike.mem_coe,MulAction.mem_stabilizer_iff,Finset.mem_coe]
+    revert g
+    decide +kernel
+
+theorem certificate :
+    {H : Subgroup G | Nat.card H = 8}.ncard = 3 ∧
+    (∀ H : Subgroup G, Nat.card H = 8 ↔ ∃ p, H = P p) ∧
+    (∀ p, P p = Subgroup.centralizer {v p} ∧ V ≤ P p ∧ Nonempty (P p ≃* DihedralGroup 4)) ∧
+    (∀ p q, p ≠ q → P p ⊓ P q = V) ∧
+    ((P p1 : Set G) = (V : Set G) ∪ (swap 0 1 : G) • (V : Set G) ∧
+      (P p1 : Set G) = ↑eightList) ∧
+    (Function.Injective symmetries ∧ symmetries.range = P p1) ∧
+    {H : Subgroup G | Nat.card H = 3}.ncard = 4 ∧
+    (∀ H : Subgroup G, Nat.card H = 3 ↔ ∃ c : G, c.cycleType = {3} ∧ H = Subgroup.zpowers c) ∧
+    (∀ c : G, ∀ x : Fin 4, c x = x → Subgroup.zpowers c ≤ MulAction.stabilizer G x) := by
+  refine ⟨?_,order_eight,fun p => ⟨central p,(image_two _ (eight p)).1,dihedral p⟩,
+    fun _ _ h => meet h,explicit,square,?_,order_three,fixes⟩
+  · have range : {H : Subgroup G | Nat.card H = 8} = Set.range P := by
+      ext H
+      simp only [Set.mem_ofPred_eq,order_eight,Set.mem_range,eq_comm]
+    rw [range,Set.ncard_range_of_injective P_inj,Nat.card_eq_fintype_card,card_pairing]
+  · rw [← range_three,Set.ncard_range_of_injective C_inj,Nat.card_fin]
+
+end Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow

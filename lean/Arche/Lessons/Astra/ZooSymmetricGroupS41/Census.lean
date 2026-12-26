@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
 import Arche.Lessons.CertFour.PermSmall.NormalS4
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 
@@ -199,7 +200,7 @@ lemma generators : C t = closure ({t, swap 2 3} : Set G) := by
     have hs : swap 2 3 ∈ closure ({t, swap 2 3} : Set G) := subset_closure (by simp)
     rcases e x ((cmem _ _).mp hx) with rfl|rfl|rfl|rfl
     exacts [one_mem _,ht,hs,mul_mem ht hs]
-  apply closure_le.mpr
+  rw [Subgroup.closure_le]
   rintro x (rfl|hx)
   · exact (cmem _ _).mpr rfl
   rw [Set.mem_singleton_iff] at hx
@@ -211,5 +212,162 @@ noncomputable def rep : Fin 11 → L :=
     Six.stab 3, stabilizer G p1, A 4, ⊤]
 def orders : Fin 11 → ℕ := ![1,2,2,3,4,4,4,6,8,12,24]
 def sizes : Fin 11 → ℕ := ![1,6,3,4,3,1,3,4,3,1,1]
+
+
+lemma table (i : Fin 11) : Nat.card (rep i) = orders i ∧ Nat.card (O (rep i)) = sizes i := by
+  obtain ⟨l,m,n,o⟩ := lengths
+  obtain ⟨q,r,s,u⟩ := cyclic_counts
+  fin_cases i
+  · exact ⟨card_bot,normal_size ⊥⟩
+  · exact ⟨(Nat.card_zpowers t).trans l,q⟩
+  · exact ⟨(Nat.card_zpowers d1).trans m,r⟩
+  · exact ⟨(Nat.card_zpowers a).trans n,s⟩
+  · exact ⟨(Nat.card_zpowers b).trans o,u⟩
+  · exact ⟨card_V,normal_size V⟩
+  · exact ⟨csize,ccount⟩
+  · refine ⟨Six.size 3,?_⟩
+    change Nat.card (O (Six.stab 3)) = 4
+    rw [six_range,Nat.card_coe_set_eq,Set.ncard_range_of_injective Six.stab_inj,Nat.card_fin]
+  · refine ⟨Sylow.eight p1,?_⟩
+    change Nat.card (O (stabilizer G p1)) = 3
+    rw [eight_range,Nat.card_coe_set_eq,Set.ncard_range_of_injective Sylow.P_inj,
+      Nat.card_eq_fintype_card,card_pairing]
+  · exact ⟨card_A4,normal_size (A 4)⟩
+  · exact ⟨(card_top (G := G)).trans card_S4,normal_size ⊤⟩
+
+lemma cover (H : L) : ∃ i, H ∈ O (rep i) := by
+  have dv := H.card_subgroup_dvd_card
+  rw [card_S4] at dv
+  have h : Nat.card H = 1 ∨ Nat.card H = 2 ∨ Nat.card H = 3 ∨ Nat.card H = 4 ∨
+      Nat.card H = 6 ∨ Nat.card H = 8 ∨ Nat.card H = 12 ∨ Nat.card H = 24 := by
+    have := Nat.le_of_dvd (by decide : 0 < 24) dv
+    interval_cases Nat.card H <;> omega
+  rcases h with h|h|h|h|h|h|h|h
+  · rw [card_eq_one.mp h]; exact ⟨0,mem_orbit_self _⟩
+  · rcases order2 h with q|q
+    · exact ⟨1,q⟩
+    exact ⟨2,q⟩
+  · exact ⟨3,order3 h⟩
+  · rcases order4 h with q|rfl|q
+    · exact ⟨4,q⟩
+    · exact ⟨5,mem_orbit_self _⟩
+    exact ⟨6,q⟩
+  · exact ⟨7, six_range.symm ▸ (show H ∈ Set.range Six.stab from
+      by obtain ⟨x,rfl⟩ := (Six.order_iff H).mp h; exact ⟨x,rfl⟩)⟩
+  · refine ⟨8,?_⟩
+    change H ∈ O (stabilizer G p1)
+    rw [eight_range]
+    obtain ⟨p,rfl⟩ := (Sylow.order_eight H).mp h
+    exact ⟨p,rfl⟩
+  · rw [order12 h]; exact ⟨9,mem_orbit_self _⟩
+  rw [eq_top_of_card_eq H (h.trans card_S4.symm)]
+  exact ⟨10,mem_orbit_self _⟩
+
+lemma unlike : O (zpowers b) ≠ O (C t) := by
+  intro h
+  obtain ⟨g,e⟩ := orbit_eq_iff.mp h
+  change g • C t = zpowers b at e
+  have m : b ∈ g • C t := by rw [e]; exact mem_zpowers b
+  obtain ⟨x,hx,he⟩ := m
+  have k := klein_types.2
+  have sq : x^2 = 1 := (pow_two x).trans (congrArg Subtype.val (IsKleinFour.mul_self (⟨x,hx⟩ : C t)))
+  have f : b^2 = 1 := by
+    rw [← he]
+    change (MulAut.conj (ConjAct.ofConjAct g) x)^2 = _
+    rw [← map_pow,sq,map_one]
+  exact (by decide : b^2 ≠ 1) f
+
+lemma disj {H : L} {i j : Fin 11} (hi : H ∈ O (rep i)) (hj : H ∈ O (rep j)) : i = j := by
+  have h := (orbit_eq_iff.mpr hi).symm.trans (orbit_eq_iff.mpr hj)
+  have a : orders i = orders j := by
+    rw [← (table i).1, ← (table j).1, ← orbit_card hi, ← orbit_card hj]
+  change O (rep i) = O (rep j) at h
+  have b : sizes i = sizes j := by rw [← (table i).2, ← (table j).2,h]
+  have check : ∀ i j, orders i = orders j → sizes i = sizes j →
+      i = j ∨ i = 4 ∧ j = 6 ∨ i = 6 ∧ j = 4 := by decide +kernel
+  rcases check i j a b with eq|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+  · exact eq
+  · exact (unlike h).elim
+  exact (unlike h.symm).elim
+
+
+lemma count_if (p : ℕ → Prop) [DecidablePred p] :
+    Nat.card {H : L // p (Nat.card H)} =
+      ∑ i : Fin 11, if p (orders i) then sizes i else 0 := by
+  classical
+  let R (i : Fin 11) := (O (rep i)).toFinset
+  let I := Finset.univ.filter (fun i => p (orders i))
+  have mem (H : L) (i : Fin 11) : H ∈ R i ↔ H ∈ O (rep i) := Set.mem_toFinset
+  have eq : {H : L | p (Nat.card H)} = (↑(I.biUnion R) : Set L) := by
+    ext H
+    rw [Set.mem_ofPred,Finset.mem_coe, Finset.mem_biUnion]
+    constructor
+    · intro h
+      obtain ⟨i,hi⟩ := cover H
+      rw [orbit_card hi,(table i).1] at h
+      exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,(mem H i).mpr hi⟩
+    rintro ⟨i,hi,h⟩
+    rw [orbit_card ((mem H i).mp h),(table i).1]
+    exact (Finset.mem_filter.mp hi).2
+  have pair : (I : Set (Fin 11)).PairwiseDisjoint R := by
+    intro i _ j _ ne
+    exact Finset.disjoint_left.mpr fun {H} hi hj =>
+      ne (disj ((mem H i).mp hi) ((mem H j).mp hj))
+  change Nat.card ↥{H : L | p (Nat.card H)} = _
+  rw [eq,Nat.card_coe_set_eq,Set.ncard_coe_finset,Finset.card_biUnion pair,← Finset.sum_filter]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← (table i).2, Nat.card_eq_fintype_card]
+  exact Set.toFinset_card _
+
+lemma overall : Nat.card L = 30 := by
+  have h := count_if (fun _ => True)
+  simp only [ite_true, Nat.card_subtype_true] at h
+  exact h.trans (by decide)
+
+noncomputable def number (k : ℕ) := Nat.card {H : L // Nat.card H = k}
+
+lemma totals : [1,2,3,4,6,8,12,24].map number = [1,9,4,7,4,3,1,1] := by
+  have h (k : ℕ) : number k = ∑ i, if orders i = k then sizes i else 0 :=
+    count_if (· = k)
+  simp only [List.map_cons,List.map_nil,h]
+  decide
+
+lemma normals (i : Fin 11) : (rep i).Normal ↔ sizes i = 1 := by
+  rw [← (table i).2]
+  constructor
+  · intro hn; exact normal_size _
+  intro hn
+  apply Normal.of_conjugate_fixed
+  intro g
+  have : Subsingleton ↥(O (rep i)) := (Nat.card_eq_one_iff_unique.mp hn).1
+  exact congrArg Subtype.val (Subsingleton.elim
+    (⟨_,⟨ConjAct.toConjAct g,rfl⟩⟩ : O (rep i)) ⟨_,mem_orbit_self _⟩)
+
+
+lemma divisors (d : ℕ) (hd : d ∣ 24) : ∃ H : L, Nat.card H = d := by
+  have le := Nat.le_of_dvd (by decide : 0 < 24) hd
+  have e : ∃ i, orders i = d := by
+    interval_cases d <;> first | omega | decide
+  obtain ⟨i,rfl⟩ := e
+  exact ⟨rep i,(table i).1⟩
+
+/-- Rows in the order of the table. The library's p1 pairs 0 with 1 and 2 with 3,
+so it is the splitting called Π₃ in the text. -/
+theorem certificate :
+    Nat.card L = 30 ∧ [1,2,3,4,6,8,12,24].map number = [1,9,4,7,4,3,1,1] ∧
+    (∀ H : L, ∃! i : Fin 11, H ∈ O (rep i)) ∧
+    (∀ i, Nat.card (rep i) = orders i ∧ Nat.card (O (rep i)) = sizes i ∧
+      ((rep i).Normal ↔ sizes i = 1)) ∧
+    rep 6 = closure ({t, swap 2 3} : Set G) ∧
+    IsCyclic (rep 1) ∧ IsCyclic (rep 2) ∧ IsCyclic (rep 3) ∧ IsCyclic (rep 4) ∧
+    IsKleinFour (rep 5) ∧ IsKleinFour (rep 6) ∧
+    Nonempty (rep 7 ≃* Perm (Fin 3)) ∧ Nonempty (rep 8 ≃* DihedralGroup 4) ∧
+    (∀ d : ℕ, d ∣ 24 → ∃ H : L, Nat.card H = d) := by
+  refine ⟨overall,totals,?_,fun i => ⟨(table i).1,(table i).2,normals i⟩,
+    generators,isCyclic_zpowers t,isCyclic_zpowers d1,isCyclic_zpowers a,isCyclic_zpowers b,
+    klein_types.1,klein_types.2,⟨Six.iso 3⟩,Sylow.dihedral p1,divisors⟩
+  intro H
+  obtain ⟨i,hi⟩ := cover H
+  exact ⟨i,hi,fun _ hj => disj hj hi⟩
 
 end Arche.Lessons.Astra.ZooSymmetricGroupS41.Census

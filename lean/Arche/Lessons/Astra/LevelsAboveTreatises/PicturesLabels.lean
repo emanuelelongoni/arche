@@ -54,7 +54,7 @@ def draw (K : Type*) [Field K] : Label → Plane K
 theorem drawInj (K : Type*) [Field K] : Function.Injective (fun i => line (draw K i)) := by
   rintro (_|a) (_|b) h
   · rfl
-  · simp [draw, line, (firstThree K).1] at h
+  · symm at h; simp [draw, line, (firstThree K).1] at h
   · simp [draw, line, (firstThree K).1] at h
   · exact congrArg some ((firstThree K).2 h)
 
@@ -72,7 +72,7 @@ theorem rename (p : Labels n) (g : P) :
 theorem relabel (p q : Labels n) (h : Same (draw K ∘ p) (draw K ∘ q)) :
     ∃ g : P, g • p = q := by
   classical
-  have hn (i : Fin n) : p i = none ↔ q i = none := by simpa using nonzero h i
+  have hn (i : Fin n) : p i = none ↔ q i = none := by simpa only [Function.comp_apply, zero] using nonzero h i
   have he (i j : Fin n) : p i = p j ↔ q i = q j := by
     exact (drawInj K).eq_iff.symm.trans ((matching h i j).trans (drawInj K).eq_iff)
   let S := {a : Fin 3 // ∃ i, p i = some a}

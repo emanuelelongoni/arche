@@ -22,6 +22,9 @@ source:
 references: []
 solves: x.geo.table.kick
 requires:
+- atom: geo.table.focal-product
+  capability: apply
+  reason: It turns the number into the half axes of the ellipse.
 - atom: geo.table.caustic
   capability: apply
   reason: The number k stays the same along the path.
@@ -48,9 +51,12 @@ steps:
 lean:
   path: lean/Arche/Lessons/Next/N10Table/Kick.lean
   declaration: Arche.Lessons.Next.N10Table.Kick.kick
-  scope: 'Both parts for every path that starts in (0, 3) towards (t, 0) with -4 ≤ t ≤ 4, and that such a path exists.
-    In (a) each of the three cases is an equivalence for the ways between all consecutive bounces: disjoint from
-    the closed segment between the foci exactly for t² > 7, meeting it without containing a focus exactly for t²
-    < 7, containing a focus exactly for t² = 7. In (b) the line is a tangent exactly for t = ±4, the corners are
-    computed bounce by bounce, and the way back to (0, 3) has the length 20. The remark that this is a case of geo.table.box
+  scope: 'All three parts, along the three steps. (a) and (b) hold for every path that starts in (0, 3) towards
+    (t, 0) with -4 ≤ t ≤ 4, and such a path exists. In (a) each of the three cases is an equivalence for the ways
+    between all consecutive bounces: disjoint from the closed segment between the foci exactly for t² > 7, meeting
+    it without containing a focus exactly for t² < 7, containing a focus exactly for t² = 7. In (b) the line is
+    a tangent exactly for t = ±4, the corners are computed bounce by bounce, and the way back to (0, 3) has the
+    length 20. In (c) the ball starts in (x₀, 0), 0 ≤ x₀ < 4, in the direction (cos β, sin β) with sin β ≠ 0; the
+    path exists, and the same three cases hold between all consecutive bounces exactly for x₀² > 7, x₀² < 7 and
+    x₀² = 7. For x₀² > 7 the way to the first bounce avoids the segment too. The remark that (b) is a case of geo.table.box
     is not used.'

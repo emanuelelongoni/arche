@@ -1,0 +1,32 @@
+id: mod.lost.two-networks
+kind: statement
+cluster: mod-lost
+status: draft
+title: The loops of two networks together
+gist: If a network is the union of two parts, its loops and pieces are computed from those of the parts and of what
+  they have in common, by one exact sequence.
+body: |-
+  Let $X$ be a finite graph as in [[mod.sequences.graph]], with the vertices $V$ and the edges $E$, and let $k$ be a field. A *part* of $X$ consists of a set of vertices and a set of edges that contains with each edge its two ends among the vertices. Let $P$ and $Q$ be parts such that every vertex and every edge of $X$ lies in $P$ or in $Q$, and let $P\cap Q$ consist of what lies in both.
+
+  (a) There is an exact sequence
+  $$0\to H_1(P\cap Q)\to H_1(P)\oplus H_1(Q)\to H_1(X)\xrightarrow{\delta}H_0(P\cap Q)\to H_0(P)\oplus H_0(Q)\to H_0(X)\to0 .$$
+  Let $x\in H_1(X)$ be a sum $p+q$, where $p$ uses only edges of $P$ and $q$ only edges of $Q$. Then $dp$ uses only vertices of $P\cap Q$, and $\delta(x)$ is its class.
+
+  (b) Let $h$ and $c$ denote the dimensions of $H_1$ and $H_0$. Then
+  $$h(X)=h(P)+h(Q)-h(P\cap Q)+c(P\cap Q)-c(P)-c(Q)+c(X).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.sequences.graph
+  capability: read
+  reason: The two homology spaces of a graph.
+- atom: mod.exact.snake
+  capability: read
+  reason: The connecting map.
+relations:
+- relation: same-idea-as
+  target: top.simplicial.mayer-vietoris
+  reason: Points and edges only, proved by a single use of the snake lemma. Here several edges may join the same
+    two points.

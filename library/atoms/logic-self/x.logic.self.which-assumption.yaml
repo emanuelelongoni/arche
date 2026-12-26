@@ -1,0 +1,36 @@
+id: x.logic.self.which-assumption
+kind: problem
+cluster: logic-self
+status: draft
+title: Four theories that decide everything, or seem to
+gist: Each of four theories escapes the theorem that some question stays open, or does not escape it, and one has
+  to say why.
+body: |-
+  For each of the following sets $T$ of sentences in the language of $\mathrm{PA}$ say whether $T$ proves $A$ or $\neg A$ for each sentence $A$. If it does, say which assumption of [[logic.self.undecided]] fails.
+
+  (a) All sentences that are true in $\mathbb N$.
+
+  (b) The axioms of $\mathrm{PA}$ and $0=S0$.
+
+  (c) The only axiom $\forall x\,\forall y\;x=y$.
+
+  (d) The axioms of $\mathrm{PA}$ and the sentence $\neg\nu(v)$, where $v$ belongs to $\mathrm{PA}$ as in [[logic.self.case-by-case]].
+
+  (e) Conclude that no program can list all true sentences about the natural numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.self.undecided
+  capability: apply
+  reason: The theorem and its assumptions.
+- atom: logic.self.case-by-case
+  capability: read
+  reason: A true sentence without a proof.
+exercises:
+- atom: logic.self.undecided
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,24 @@
+id: prob.walks.first-return
+kind: statement
+cluster: prob-walks
+status: draft
+title: The first return is certain and takes for ever on average
+gist: A fair walk on the line comes home with certainty, and the mean time until it does so is infinite.
+body: |-
+  A walk on $\mathbb Z$ starts at $0$, and each step is $1$ or $-1$ with the chance $\frac12$, independently. Let $a_n=\binom{2n}n\frac1{4^n}$, and for $n\ge1$ let $f_{2n}$ be the chance that the walk is at $0$ after $2n$ steps for the first time since the start.
+
+  (a) $f_{2n}=a_{n-1}-a_n=\frac{a_n}{2n-1}$ for $n\ge1$.
+
+  (b) The chance of a return within $2n$ steps is $1-a_n$, and it tends to $1$. So $f_2+f_4+f_6+\cdots=1$.
+
+  (c) Let $N\ge1$, and stop the walk at its first return, but after $2N$ steps at the latest. The mean number of steps is
+  $$2(a_0+a_1+\cdots+a_{N-1})=4N\,a_N\ge2\sqrt N.$$
+  So the mean time until the first return is infinite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.at-home
+  capability: read
+  reason: The chance to be level after an even number of steps.

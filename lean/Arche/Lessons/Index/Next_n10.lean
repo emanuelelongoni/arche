@@ -76,6 +76,7 @@ import Arche.Lessons.Next.N10Table.Kick
 import Arche.Lessons.Next.N10Table.Nails
 import Arche.Lessons.Next.N10Table.PascalConverse
 import Arche.Lessons.Next.N10Table.Rational
+import Arche.Lessons.Next.N10Table.SixSteps
 import Arche.Lessons.Next.N10Table.TrianglesClose
 import Arche.Lessons.Next.N10Table.TwoTriangles
 import Arche.Lessons.Next.N10Table.WhichCones

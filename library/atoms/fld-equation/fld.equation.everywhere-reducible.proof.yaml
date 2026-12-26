@@ -1,0 +1,50 @@
+id: fld.equation.everywhere-reducible.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: An irreducible factor of full degree would be a cycle of full length
+gist: If the polynomial stayed irreducible modulo p, the p-th power would move all roots in one cycle, and so would
+  a symmetry.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f$ modulo $p$ is irreducible, the group of $f$ contains a cycle of length $n$. Since $f$ is irreducible over $\mathbb Q$, its complex roots are different. By [[fld.power.orbit-polynomial]] the roots of an irreducible polynomial of degree $n$ over $\mathbb F_p$ form an orbit with $n$ elements. So $f$ modulo $p$ has no multiple root. By [[fld.equation.prime-shows-element]] some $\sigma\in G$ is one cycle of length $n$.
+
+  *Step 2.* The quartics are as stated. A cycle of length $4$ has order $4$ and is an odd permutation. A group with $4$ elements that contains it is cyclic. A subgroup of $S_4$ with $12$ elements is $A_4$, because it has index $2$ and so contains all squares, among them all cycles of length $3$, and these generate $A_4$. So it contains no odd permutation. The two examples are irreducible, with the group of four elements that is not cyclic and the group $A_4$ [[fld.inverse-galois.eg-quartics]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.everywhere-reducible
+requires:
+- atom: fld.equation.prime-shows-element
+  capability: apply
+  reason: Degrees modulo p are lengths of cycles.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: An irreducible polynomial over a finite field has different roots.
+- atom: fld.inverse-galois.eg-quartics
+  capability: read
+  reason: The groups of the two examples.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ modulo $p$ is irreducible, the group of $f$ contains a cycle of length $n$.
+  title: One cycle
+- id: s2
+  output: The quartics are as stated.
+  title: Quartics
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/EverywhereReducible.lean
+  declaration: Arche.Lessons.Next.N3Equation.EverywhereReducible.everywhere_reducible
+  scope: 'All parts: the different complex roots of an irreducible f; if no σ moves all n ≥ 2 roots in one cycle,
+    f modulo p is a product of two polynomials that are not constant, for every prime p; the irreducible quartics
+    whose group has 12 elements, or 4 elements and is not cyclic; and x⁴ + 1 and x⁴ + 8x + 12. The two steps of
+    the prose, with the subgroup of index 2 that contains all squares. The groups of the two examples, which the
+    prose cites from fld.inverse-galois.eg-quartics, are proved in SharedD.lean: 4 elements and not cyclic, and
+    12 elements (cubic resolvent modulo 5, discriminant 576²). There the irreducibility of the two quartics is proved
+    by comparing integer coefficients, not by the argument of the cited example.'

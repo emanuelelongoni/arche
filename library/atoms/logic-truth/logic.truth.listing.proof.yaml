@@ -14,7 +14,7 @@ body: |-
 
   *Remarks*
 
-  The search in Step 2 ends, but the proof gives no bound for its length. Without the assumption in (b) the search for a proof of $s$ may go on for ever, and one never knows whether it is worth waiting.
+  The search in Step 2 ends, but the proof gives no bound for its length. Without the assumption in (b) the search for a proof of $s$ may go on for ever, and while it runs it does not tell whether it is worth waiting.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -22,8 +22,8 @@ references: []
 proves: logic.truth.listing
 requires:
 - atom: logic.diagonal.listable
-  capability: apply
-  reason: A set can be decided if it and its complement can be listed.
+  capability: compare
+  reason: There a set is decided by listing it and its complement at the same time.
 parts:
 - id: argument
   title: The argument
@@ -36,3 +36,13 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Deciding
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/Listing.lean
+  declaration: Arche.Lessons.Next.N8Truth.Listing.listing
+  scope: Both parts, by the two searches of the prose. Programs are Mathlib's computable and partial computable
+    functions on words over an alphabet with a coding of its letters by numbers; finiteness of the alphabet is not
+    used, and the program for the denial need only stop on sentences. (a) is a program that at each step writes
+    a word or nothing, and writes exactly the provable sentences; (b) decides for every word whether it is a sentence
+    with a proof. That the search ends exactly if one of the two words has a proof is the separate lemma search_ends.
+    The paragraph "What it is for" of the statement, on derivations in a first-order language, and the remark that
+    there is no bound for the length of the search are not formalised.

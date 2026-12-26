@@ -1,17 +1,17 @@
 title: True everywhere
 question: Why does everything that is true in every structure have a proof?
 answer: >-
-  Because a list of sentences that does not contradict itself has a model, and the model can be made of names. So if a sentence has no proof, its denial is true somewhere. Truth here means truth in every model of the axioms, not truth for the numbers and not truth in all finite cases. If the axioms have only one countable model and no finite one, each question about them has an answer. A machine can find every proof, but as long as it finds none one does not know whether to go on waiting.
+  Because a list of sentences that does not contradict itself has a model, and the model can be made of names. So if a sentence has no proof, its denial is true somewhere. Truth here means truth in every model of the axioms, not truth for the numbers and not truth in all finite cases. If the axioms have only one countable model and no finite one, each question about them has an answer. If a machine can recognise the axioms, it can find every proof, but as long as it finds none one does not know in general whether to go on waiting.
 belongs: >-
   A reading belongs if it asks whether a proof or a counterexample exists. What a proof is comes before, in *Sentences*. What one can build because proofs are finite is the subject of *compactness*. Which questions no machine can decide comes with the one diagonal argument.
 readings:
   - id: what-rules-proof
-    question: How few rules of proof are enough?
+    question: Which few rules of proof are enough?
     role: spine
     answer: >-
-      For sentences made with "if" and "not", three axioms and one rule. The table of a sentence that is true in all its rows can be turned into a derivation, row by row. None of the three axioms can be left out, and the two that speak of "if" alone do not even give every law about "if".
+      For sentences made with "if" and "not", three axioms and one rule. The table of a sentence that is true in all its rows can be turned into a derivation, row by row. None of these three axioms can be left out, though other choices are possible. The two that speak of "if" alone do not give every law about "if".
     opening: >-
-      Look at "if (if (if p, then q), then p), then p". The table has four rows, and the sentence is true in all of them. Now prove it. You may assume "if (if p, then q), then p", and you want p.
+      Look at "if (if (if p, then q), then p), then p". The table has four rows, and the sentence is true in all of them. Now prove it. You may assume "if (if p, then q), then p", and you want p. The only rules are that you may assume something, and that from "if A, then B" and A you get B.
     able:
       - derive "if p, then p" from the axioms
       - turn a table without a false row into a derivation
@@ -20,7 +20,7 @@ readings:
       sentences/true-or-false: Tables for "if" and "not".
       sentences/rules: What a derivation is, and that derivable sentences are true.
     helps:
-      proof-objects/evidence: There the same sentence gets no proof as long as one may use only the rules for "if".
+      proof-objects/evidence: There "p or not p" gets no proof without the rule of contradiction, and again three values show it.
     atoms: [logic.models.deduction, logic.models.completeness]
     shows:
       terms: [logic.models.propositional]
@@ -28,7 +28,7 @@ readings:
       refutes: [logic.truth.false-if-alone]
     leads:
       truth/why-consistent-theory-have-model: With "every" and "some" there is no table with finitely many rows. What takes its place?
-      proofs-programs/what-term-compute: The first two axioms are the types of two programs, and the rule is applying a program to an input.
+      proofs-programs/when-must-computation-end: The first two axioms are the types of two programs, and the rule is applying a program to an input.
     note: >-
       The wrong turn is that a law about "if" must follow from the axioms about "if". The three values refute it. The proof that teaches most melts two rows into one. Do it with the sentence of the opening, four rows, then two, then one. The picture is this tournament of rows. Say once that these axioms are derivable by the rules of *Sentences*, so that those rules are enough for "if" and "not" too. Close with x.logic.truth.three-axioms.
 
@@ -36,17 +36,17 @@ readings:
     question: Can a world be made out of words?
     role: spine
     answer: >-
-      Yes, if the words do not contradict each other. Give a name to everything that is said to exist, answer every open question without causing a contradiction, and take the names as inhabitants. Then a sentence is true in this world exactly if it can be derived from the completed list.
+      Yes, if the words do not contradict each other. Give a name to everything that is said to exist, answer every open question without causing a contradiction, and take the names as inhabitants, where names that the list calls equal count as one. Then a sentence is true in this world exactly if it can be derived from the completed list.
     opening: >-
-      Three things are known about a land. Nobody is taller than themselves. Whoever is taller than somebody taller than me is taller than me. And for everybody there is somebody taller. Nobody has told us a name. Who lives there?
+      Three things are known about a land. Nobody is taller than themselves. If A is taller than B and B is taller than C, then A is taller than C. And for everybody there is somebody taller. You may know such a land. But suppose that you had only the three sentences. Whom could you find in it?
     able:
       - say which of two obstacles prevents the given names from being a world
       - build by hand a world for a short list of sentences
-      - explain why the completed list, and so the world, is not unique
+      - explain why the completed list is not unique, and give a list for which the worlds differ too
     needs:
       sentences/language: Structures, and when a sentence is true in one.
       sentences/rules: The rules for "every", "some" and "equal", and that derivable sentences are true.
-      sizes/what-fits-into-list: The sentences of a countable language can be put in a list.
+      sizes/what-fits-into-list: Finite sequences of signs from a list can be put in a list, and so can the sentences of a countable language.
     helps:
       laws/nothing-equal-without-reason: A world of expressions for equations, where neither obstacle occurs.
     atoms: [logic.truth.witnesses, logic.truth.world-of-names, logic.truth.model-existence]
@@ -56,10 +56,10 @@ readings:
       refutes: [logic.truth.false-names-suffice]
     leads:
       truth/does-every-truth-have-proof: What does this say about sentences that have no proof?
-      presentations/what-largest-group-obeys-given: There a group is made of words up to the equations that can be derived. Equations promise nobody without a name and leave no question open, and so the group is determined.
-      choice/how-many-forms-choice-appear: If the symbols of a language cannot be listed, Zorn's lemma answers the questions.
+      presentations/what-largest-group-obeys-given: There a group is made of words up to the equations that can be derived. Equations promise nobody without a name and never one of two things without saying which. So the words with only the derivable equations are already a model.
+      choice/how-many-forms-choice-appear: If the symbols of a language cannot be listed, one needs more names, and Zorn's lemma gives the answers.
     note: >-
-      The wrong turn is to take the names at hand and to let hold what can be derived. It fails twice, for the nameless somebody and for "a or b", and each failure is one half of the repair. The proof that teaches most is the induction for the world of names. At each step ask which half is used. The picture shows the land of the opening being built. After the first name comes a taller one, then one taller than that, and beside them stands a second name about which the list says nothing. Close with x.logic.truth.rules-only.
+      The reader will say that the natural numbers live there. Answer that this is a world brought along, and that a recipe is wanted for lists for which nobody has one in mind. Structures are not empty here. The wrong turn is to take the names at hand and to let hold what can be derived. Call somebody c. Somebody is taller than c, and nobody with a name is. Then add "of two different people one is taller" and a second name d. Of c taller, d taller, and c equal to d the list demands one and gives none. Each failure is one half of the repair. Say why a name comes with an "if". It names somebody only if there is such a one. The proof that teaches most is the induction for the world of names. At each step ask which half is used. The picture shows the land of the opening being built. After the first name comes a taller one, then one taller than that, and beside them stands a second name. The three sentences do not say how it compares with the first. Close with x.logic.truth.rules-only.
 
   - id: does-every-truth-have-proof
     question: If something cannot be proved, must it be false somewhere?
@@ -67,11 +67,11 @@ readings:
     answer: >-
       Yes. What is true in every model of the axioms can be derived from them, and what cannot be derived is false in some model. But it need not be false in the model that one had in mind, nor in a finite one.
     opening: >-
-      Every number is even or odd. Try to prove it from the rules for calculating alone, that is, from the laws for adding, multiplying and comparing, and from the rule that nothing lies between 0 and 1.
+      Every number is even or odd. Try to prove it from the rules for calculating alone, that is, from the laws for adding, multiplying and comparing whole numbers from 0 on, and from the rule that nothing lies between 0 and 1. Induction is not among them.
     able:
       - show that a sentence is not derivable by finding a world where it is false
       - tell "true for the numbers", "true in all finite models" and "true in all models" apart
-      - explain why the search for a counterexample is never hopeless in principle
+      - explain why every sentence without a derivation has a counterexample
     needs:
       truth/why-consistent-theory-have-model: A list of sentences without a contradiction has a model.
       sentences/rules: Derivable sentences are true in every structure.
@@ -83,8 +83,8 @@ readings:
       refutes: [logic.truth.false-finite-truth]
     leads:
       laws/what-follows: For equations one single algebra refutes all equations that do not follow, and the derivations need only replacing equals by equals.
-      one-argument/what-can-theory-arithmetic-not: More axioms can be added, and still some true sentence about numbers has no derivation. Its denial is then true in some other world.
-      compactness/why-injective-polynomial-maps-hit: A theorem about the complex numbers is proved there with finite fields. By completeness it also has derivations from the axioms of algebraically closed fields.
+      one-argument/what-can-theory-arithmetic-not: One can add more true axioms. As long as a machine can recognise them, some true sentence about numbers still has no derivation. Its denial is then true in some other world.
+      compactness/why-injective-polynomial-maps-hit: A theorem about the complex numbers is proved there with finite fields. For each number of variables and each degree it is one sentence, and this sentence is true in every algebraically closed field. So by completeness it can be derived from their axioms.
     note: >-
       The wrong turn is "it is true, and everything true has a proof". It stops at the word true. The rules have other models beside the numbers, and what the rules lack is induction. The proof that teaches most has four lines and turns "it has no proof" into "its denial causes no contradiction". The picture has two columns, sentences with a derivation and sentences with a counterexample. Soundness says that no sentence stands in both, and completeness that each stands in one. Close with x.logic.truth.root-of-two.
 
@@ -94,7 +94,7 @@ readings:
     answer: >-
       Sometimes. If the axioms have no finite model and all their countable models are isomorphic, every sentence or its negation can be derived. This is so for dense orders without ends. So the rational and the real numbers agree on every sentence about their order.
     opening: >-
-      Find a sentence that is true for the real numbers and false for the rational ones. You may use "less than", "equal", "and", "or", "not", "if", and "every number" and "some number". Nothing else.
+      Is there a sentence that is true for the real numbers and false for the rational ones? You may use "less than", "equal", "and", "or", "not", "if", and "every number" and "some number". Nothing else.
     able:
       - prove that a list of axioms decides every sentence
       - carry a sentence about order from the rational numbers to the real ones
@@ -104,6 +104,7 @@ readings:
       truth/why-consistent-theory-have-model: A list without a contradiction has a finite or countable model.
       sentences/what-is-seen: Isomorphic structures have the same true sentences.
       sizes/what-fits-into-list: The rational numbers can be listed.
+      sizes/what-always-larger: The real numbers cannot be listed.
     helps:
       line-gaps/how-many-ways-can-one: What it means that the line has no gaps.
     atoms: [logic.truth.one-countable, logic.models.dense-orders]
@@ -114,7 +115,7 @@ readings:
     leads:
       truth/can-machine-find-out: If each question has an answer, can it be found by searching?
       categorical/how-one-go-back-forth: Cantor's theorem is proved there in the way that works for many other structures.
-      compactness/how-large-can-models: If no countable model is the only one, a single large size can do the same work.
+      compactness/how-large-can-models: Infinite models can be made larger, and uncountable ones smaller, without changing what is true in them. So for axioms without finite models one uncountable size with only one model can do the same work.
     note: >-
       The wrong turn is the sentence "every non-empty set with an upper bound has a least one". It stops at "every set", since the sentences here speak of elements only. The proof that teaches most says that an open question would give two worlds, and they are the same world. The picture shows two roads from the axioms, one to a world with the sentence and one to a world without it, and an isomorphism between their ends. Close with x.logic.truth.dense-ends.
 
@@ -123,7 +124,7 @@ readings:
     role: bridge
     joins: [little-machine]
     answer: >-
-      It can find each proof by listing all of them. If there is none, the search may go on for ever, and looking through all finite structures for a counterexample does not help. For axioms that decide everything, and for sentences about properties of single things, a search always ends.
+      If it can recognise the axioms, it finds each proof by listing all of them. If there is none, the search may go on for ever, and a search through all finite structures need not help, since there may be only infinite counterexamples. If such axioms decide everything, a search always ends. It also ends for sentences without the equality sign that speak only of properties of single things.
     opening: >-
       Two machines work on one sentence. The first writes down all proofs, one after another, and stops if it finds one of the sentence. The second goes through all finite structures and stops if the sentence is false in one of them. Can it happen that neither ever stops?
     able:
@@ -133,12 +134,15 @@ readings:
     needs:
       truth/does-every-truth-have-proof: A sentence without a derivation is false in some model.
       truth/when-axioms-decide-everything: Axioms that decide every sentence.
-    atoms: [logic.truth.listing, logic.diagonal.listable]
+      truth/why-consistent-theory-have-model: The land in which everybody has somebody taller.
+      sentences/what-is-seen: Isomorphic structures have the same true sentences. The closing problem uses the proof.
+      little-machine/what-can-be-built: What a program can compute.
+    atoms: [logic.truth.listing]
     shows:
       proofs: [logic.truth.listing.proof]
       refutes: [logic.truth.false-finite-counterexample]
     leads:
-      one-argument/what-program-not-know-about: Is there a better program than these two machines, one that always answers? The page on what programs cannot know prepares the answer.
-      proofs-programs/what-proof-checker-checks: Checking a proof is easy for a machine, and finding one is another matter.
+      one-argument/what-program-not-know-about: That these two machines fail does not show that every machine fails. There one meets a question that no program always answers, namely whether a program stops.
+      proofs-programs/what-proof-checker-checks: A machine can check a proof line by line. Finding one is another matter.
     note: >-
-      The wrong turn is "either there is a proof or there is a counterexample, so one of the machines will stop". The first half is the completeness theorem. The second machine sees finite structures only, and the land of the second page has no finite likeness. The proof that teaches most is the double search, which ends though nobody knows when. The picture shows the sentences as a field. Two regions grow from its sides as the machines run, and a strip between them is never reached. Close with x.logic.truth.one-place.
+      Say how a machine goes through all finite structures. For finitely many symbols there are only finitely many structures on the set {1, …, n}, and every structure with n elements is isomorphic to one of them. Say also in one line each what it means that a program lists a set and that it decides one. Programs work on words here, which can be numbered. The wrong turn is "either there is a proof or there is a counterexample, so one of the machines will stop". The first half is the completeness theorem. The second machine sees finite structures only, and the land of the second page has no finite likeness. The proof that teaches most is the double search, which ends though nobody knows when. The picture shows the sentences as a field. Two regions grow from its sides as the machines run, and a strip between them is never reached. Say that this page does not show that no machine can do better. Close with x.logic.truth.one-place.

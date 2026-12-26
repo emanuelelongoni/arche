@@ -13,7 +13,7 @@ body: |-
 
   *Remarks*
 
-  Gödel proved this in 1929. The theorem speaks of all models of $T$. If $T$ is a list of axioms for the natural numbers, there are other models beside the natural numbers, and a sentence that is true for the numbers may be false in one of them. So the theorem does not contradict Gödel's later theorem that such lists leave true sentences about numbers without a proof.
+  Gödel proved this in 1929. The theorem speaks of all models of $T$. A list of axioms for the natural numbers has other models too, and a sentence that is true for the numbers may be false in one of them. So the theorem does not contradict Gödel's later theorem. It says that a list of true axioms for the numbers that a machine can recognise always leaves some true sentence about numbers without a proof.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -38,3 +38,10 @@ steps:
 - id: s2
   output: If $T\vdash\varphi$ fails, then $\varphi$ is false in some model of $T$.
   title: Sentences without a derivation
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/Completeness.lean
+  declaration: Arche.Lessons.Next.N8Truth.Completeness.completeness
+  scope: 'The equivalence and the sentence after it, by the two steps of the prose: soundness, and a model of T
+    together with ¬φ. "Every model" ranges over the models with at least one element in the universe of the symbols,
+    and soundness is also stated for models of any size. The remarks on Gödel and on the natural numbers are not
+    formalised.'

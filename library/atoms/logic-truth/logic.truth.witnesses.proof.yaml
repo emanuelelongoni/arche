@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Let $S$ be a set of sentences and $c$ a constant that does not occur in $S$. If $S\vdash\psi$, and if the variable $y$ does not occur in the derivation, then $S\vdash\psi'$, where $\psi'$ arises from $\psi$ by replacing $c$ by $y$. Replace $c$ by $y$ in the whole derivation. The assumptions from $S$ do not change. Each rule remains correct, since $y$ occurs nowhere else. In particular $T$ is also consistent in the larger language. For a derivation of $\bot$ contains only finitely many new constants, and they can be replaced one after another.
 
-  *Step 2.* Let $S$ be a consistent set of sentences, let at most $x$ be free in $\varphi$, and let the constant $c$ occur neither in $S$ nor in $\varphi$. Then $S\cup\{\exists x\,\varphi\to\varphi[c/x]\}$ is consistent. Otherwise $S\vdash\neg(\exists x\,\varphi\to\varphi[c/x])$. Then $S\vdash\exists x\,\varphi$ and $S\vdash\neg\varphi[c/x]$. By Step 1 $S\vdash\neg\varphi[y/x]$ for a variable $y$ that does not occur in $\varphi$. As $y$ is free in no sentence of $S$, we get $S\vdash\forall y\,\neg\varphi[y/x]$. Inserting $x$ for $y$ gives $S\vdash\neg\varphi$. So $S$ together with $\varphi$ gives $\bot$. By the second rule for *some* $S\vdash\bot$, a contradiction.
+  *Step 2.* Let $S$ be a consistent set of sentences, let at most $x$ be free in $\varphi$, and let the constant $c$ occur neither in $S$ nor in $\varphi$. Then $S\cup\{\exists x\,\varphi\to\varphi[c/x]\}$ is consistent. Otherwise $S\vdash\neg(\exists x\,\varphi\to\varphi[c/x])$. Then $S\vdash\exists x\,\varphi$ and $S\vdash\neg\varphi[c/x]$. By Step 1 $S\vdash\neg\varphi[y/x]$ for a variable $y$ that occurs neither in the derivation nor in $\varphi$. As $y$ is free in no sentence of $S$, we get $S\vdash\theta$ for the sentence $\theta=\forall y\,\neg\varphi[y/x]$. From the assumptions $\theta$ and $\varphi$ one gets $\neg\varphi$ by inserting $x$ for $y$, and so $\bot$. By the second rule for *some* $\bot$ can be derived from $\theta$ and $\exists x\,\varphi$. Both are derivable from $S$, so $S\vdash\bot$, a contradiction.
 
   *Step 3.* There is a consistent set $T'\supseteq T$ with (a). The pairs of a variable $x$ and a formula $\varphi$ of the larger language in which at most $x$ is free can be put in a list. Begin with $T$, and go through the list. For the pair $(x,\varphi)$ add the sentence $\exists x\,\varphi\to\varphi[c/x]$, where $c$ is the first new constant that occurs neither in $\varphi$ nor in a sentence added before. There is one, since these are finitely many formulas. By Step 2 the set remains consistent each time. The union $T'$ of all these sets is consistent, since a derivation of $\bot$ uses only finitely many sentences, and these lie together in one of the sets.
 
@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The set $T^*$ depends on the lists. Another list may answer the open questions in another way. If the language is not countable, the lists can be replaced by Zorn's lemma.
+  The set $T^*$ depends on the lists. Another list may answer the open questions in another way. If the language is not countable, one adds as many new constants as there are formulas and goes through the formulas along a well-ordering. For the answers one can use Zorn's lemma.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -53,3 +53,12 @@ steps:
 - id: s4
   output: There is a consistent set $T^*\supseteq T'$ with (b).
   title: All answers
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/Witnesses.lean
+  declaration: Arche.Lessons.Next.N8Truth.Witnesses.witnesses
+  scope: The whole statement, for the calculus with named variables, by the four steps of the prose. Step 1 is Renaming.derives_drop
+    (one constant c is replaced by y, for all y outside a finite set of letters built along the derivation) and
+    Enlarged.consistent_lift; there all new constants are replaced by one variable at the same time, and not one
+    after another. Step 2 is consistent_naming, Step 3 exists_names with the first new constant not used so far,
+    Step 4 exists_answers. That the formulas of a countable language can be listed is proved. The two remarks (dependence
+    on the lists, Zorn's lemma for languages that are not countable) are not formalised.

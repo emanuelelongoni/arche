@@ -13,7 +13,7 @@ body: |-
 
   *Where the argument stops*
 
-  *Step 3.* A list of sentences can promise something without naming it, and it can leave a question open. For equations neither happens, and there such a world of names exists.
+  *Step 3.* A list of sentences can promise somebody without a name, and it can promise one of two things without saying which. Equations do neither, and for them such a world of names exists.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -40,5 +40,15 @@ steps:
   output: The claim fails also for two constants $a,b$ and $T=\{P(a)\lor P(b)\}$.
   title: One of two, but which?
 - id: s3
-  output: A list of sentences can promise something without naming it, and it can leave a question open.
+  output: A list of sentences can promise somebody without a name, and it can promise one of two things without
+    saying which.
   title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/Nameless.lean
+  declaration: Arche.Lessons.Next.N8Truth.Nameless.names_do_not_suffice
+  scope: 'Steps 1 and 2 in full, for the calculus of logic.sentences.rules: both sets of sentences are consistent
+    and the named sentences are not derivable, by the two-element models of the prose and soundness; c is the only
+    closed term; and the named sentence of T is false in the structure of names, which is defined as in the claim
+    (closed terms modulo T ⊢ s = t, relations if derivable), so the claim is false. Of Step 3, which is an explanation,
+    the last clause is formalised, that for equations such a world of names exists: for a set of sentences ∀x₁…∀x_m
+    s = t in a language with a constant the structure of names is a model.'

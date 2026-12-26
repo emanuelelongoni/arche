@@ -39,3 +39,12 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: No smaller number
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/OnePlace.lean
+  declaration: Arche.Lessons.Next.N8Truth.OnePlace.one_place
+  scope: All three parts, by the four steps of the prose, with P_1, …, P_k numbered from 0. The procedure of (b)
+    is an explicit function to true or false that Lean compiles to a program; it computes the truth value in each
+    non-empty set of subsets, of which there are 2^(2^k) - 1, and it is proved to answer correctly. That it is a
+    program is not itself a statement of the theorem (no computability predicate on coded formulas is proved). (c)
+    gives the sentence of the prose, false in a structure with 2^k elements and true in all with fewer, and concludes
+    that no smaller number works.

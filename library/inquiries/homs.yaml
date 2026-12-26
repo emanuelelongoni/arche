@@ -1,0 +1,39 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: almost-a-homomorphism
+  title: Almost a homomorphism
+  question: |-
+    The homomorphisms from $\mathbb Z$ to $\mathbb Z$ are dull: $n \mapsto an$, with a whole number $a$. Now allow a small error. Let $f \colon \mathbb Z \to \mathbb Z$ be a map for which all the numbers
+    $$f(m + n) - f(m) - f(n)$$
+    lie between two fixed bounds. Call it a *slope*.
+
+    1. Show that $n \mapsto \lfloor \alpha n \rfloor$ is a slope for each real number $\alpha$. How large is the error? Find a slope that is not of this form.
+    2. Let $f$ be a slope. Show that $f(n)/n$ comes near to one number when $n$ grows. Begin by comparing $f(mn)$ with $m f(n)$.
+    3. Call two slopes *the same* if their difference stays between two bounds. When do two slopes belong to the same number? Add two slopes, and put one after the other. What happens to the numbers?
+    4. So one could *define* the real numbers as classes of slopes, with whole numbers alone. How would you define when one of them is greater than another? Show that each one except zero has an inverse.
+    5. What do you get if you replace the first $\mathbb Z$ by $\mathbb Z^2$? And if you allow a small error for homomorphisms into a finite group?
+  good:
+  - "The estimates have explicit bounds that depend only on the bounds of the error."
+  - "For sums and for one after the other it is shown that the class does not depend on the slope that one takes."
+  - "Part 4 uses no real numbers in the definition."
+  note: |-
+    A check for part 1: for $\lfloor \alpha n \rfloor$ the error is always $0$ or $1$. This way to the real numbers is due to Stephen Schanuel. We quote that it gives the usual ones.
+  why: |-
+    *What is left if one forgives a little?* Exact homomorphisms of $\mathbb Z$ know only whole numbers. Almost exact ones know them all.
+- id: what-replaces-the-kernel
+  title: What replaces the kernel?
+  question: |-
+    A homomorphism of groups is known, up to names in the image, by its kernel. Which part of this is true for other things?
+
+    1. For a map $f$ between sets let $x \sim y$ mean $f(x) = f(y)$. Say the theorem "what remains is the image" for sets. What takes the place of the kernel?
+    2. Do the same for homomorphisms of *monoids*, where nothing need have an inverse. Show with $n \mapsto \min(n, 1)$ on the natural numbers with addition that the elements that go to the identity do not tell enough. Choose the target well.
+    3. An equivalence relation on a monoid that respects the product is called a *congruence*. Find all congruences on the natural numbers with addition. Compare with the integers.
+    4. For which structures is a congruence known by the class of one single element? Try groups, rings, vector spaces, and sets with an order in which any two elements have a greatest lower bound. Look for the property that makes it work.
+    5. State one theorem that has the theorems for sets, groups, rings and monoids as special cases, and prove it once.
+  good:
+  - "The definition of a congruence is used in the proof that the classes can be multiplied."
+  - "The list in part 3 is complete, and there is a proof."
+  - "The theorem in part 5 says what kind of structure it is about."
+  note: |-
+    A check for part 3: apart from equality, each congruence on the natural numbers is given by two numbers, the place where the repeating begins and the length of the period.
+  why: |-
+    *A kernel is a luxury.* In a group one class knows all the others, since one can shift it. Where one cannot, one has to carry the whole relation along.

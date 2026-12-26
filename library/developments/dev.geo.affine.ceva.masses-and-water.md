@@ -52,7 +52,9 @@ $$\frac cb \cdot \frac ac \cdot \frac ba = 1 .$$
 
 If the product of the three given ratios is not $1$, there are no masses. If it is $1$, there are: choose $b = 1$, let the first ratio give $c$, let the second give $a$, and the third is then right by itself.
 
-You may have met this question on a market. If one goose costs three hens, and one hen costs four loaves, how many loaves should a goose cost? If it is not twelve, somebody can walk in a circle, trade, and come home richer. Three rates come from prices exactly when their product, once round the circle, is $1$. Masses are prices for points.
+You may have met this question on a market. If one goose costs three hens, and one hen costs four loaves, how many loaves should a goose cost? If it is not twelve, somebody can walk in a circle, trade, and come home richer. Three rates come from prices exactly when their product, [once round the circle][^elsewhere], is $1$. Masses are prices for points.
+
+[^elsewhere]: With more goods, and only some pairs traded, there are many circles. Must one test them all? The same question arises for signs on stairs that tell differences of height. [When do differences come from heights?](/read/dev.comb.heights.loops.which-sign-is-wrong)
 
 And if there are masses, do the lines meet? Put $B$ and $C$ together, then add $A$: the balance point of all three is on $AD$. Put $C$ and $A$ together first, and it is on $BE$. Put $A$ and $B$ together first, and it is on $CF$. So the three lines meet, because a sum does not depend on the order in which one adds.
 

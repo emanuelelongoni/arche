@@ -81,7 +81,9 @@ It gives $y = axa^{-1}$. If $ax \neq xa$, this is different from $x$. There are 
 If $xx = x$ in a group, then $x = e$.
 :::
 
-For $xx = xe$, and $x$ can be cancelled.
+For $xx = xe$, and [$x$ can be cancelled][^elsewhere].
+
+[^elsewhere]: Where one cannot cancel, this breaks. Multiply last digits: $6 \cdot 6 = 36$ ends in $6$ again, and $6$ is not $1$. But among the *even* digits it does what $1$ does. [Every such element is the one of some part](/read/dev.ring.cancel.corner.six-is-one).
 
 ## Multiplying moves the elements about
 

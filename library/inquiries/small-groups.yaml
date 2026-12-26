@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: identity-card
+  title: An identity card for groups
+  question: |-
+    You are given two finite groups as tables, with the elements in any order. You want to know fast whether they are different.
+
+    1. Collect numbers that isomorphic groups share: how many elements of each order, how many pairs commute, how many squares there are, and others of your own. Which of them can be computed from others?
+    2. Make an *identity card* from some of them, so that no two groups with at most $15$ elements have the same one. How short can it be?
+    3. Try your card on groups with $16$ elements. Take $C_4 \times C_4$ and $C_2 \times Q_8$ first. Then make as many such groups as you can. Improve the card where it fails.
+    4. How long does it take to compute your card for a group with $n$ elements? Compare with the time that one needs to try all bijections. Two elements generate many groups. How does this help, if one wants to find an isomorphism?
+    5. Can a finite list of numbers, computed in the same way for all groups, tell *all* finite groups apart? Say first what "computed in the same way" should mean, so that the question is not empty.
+  good:
+  - "For each number it is proved that isomorphic groups share it."
+  - "The card is tested on all groups that it claims to tell apart, and there is a table."
+  - "Part 5 notices that some answers are cheap, and says why."
+  note: |-
+    A check: up to isomorphism there are $1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1$ groups with $1$ to $15$ elements. For $16$ the number is $14$, which is quoted here.
+  why: |-
+    *Different, or the same?* One number is enough to show that two groups are different. To show that they are the same one needs a map. An identity card helps with the first and must not pretend to do the second.
+- id: groups-on-a-given-set
+  title: How many groups are there on this set?
+  question: |-
+    Take a set with $n$ elements that have names. In how many ways can it be made into a group? Two operations count as different if they differ anywhere.
+
+    1. Count for $n = 1, 2, 3$ by hand. Which element may be the identity?
+    2. Let $G$ be a group with $n$ elements. Carry its table to the set in all $n!$ ways. When do two of them give the same operation? Find how many operations on the set are isomorphic to $G$.
+    3. Compute the number of all group operations for $n = 4$ and $n = 6$. What does it look like for a prime $n$?
+    4. So $\frac{\text{operations}}{n!}$ is a sum over the groups with $n$ elements. What are the weights? Which groups are rare in this count, and which frequent?
+    5. Take $n = 8$. Which of the five groups is the most frequent on a set with eight named elements? Guess first. You need the number of automorphisms of each.
+  good:
+  - "The formula in part 2 is proved by an action, and it is said which group acts on what."
+  - "The counts for $n = 3$ by hand and by the formula agree."
+  - "The guess in part 5 is written down before the computation, and the result is explained."
+  note: |-
+    Checks: for $n = 3$ there are $3$ operations, for $n = 4$ there are $16$, and for $n = 6$ there are $480$.
+  why: |-
+    *Few symmetries, many copies.* A thing with many symmetries looks the same after many renamings, so it occurs seldom among the things with names.

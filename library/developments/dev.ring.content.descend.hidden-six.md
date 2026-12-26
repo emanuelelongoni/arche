@@ -131,7 +131,9 @@ Show that $2X + 1 + w$ is primitive. *Hint:* is there an element $x$ other than 
 If $x$ divides $2$, then $N(x)$ divides $N(2) = 4$. The value $2$ does not occur. If $N(x) = 1$, then $x = \pm1$, and if $N(x) = 4$, then $x = \pm2$. But $2$ does not divide $1 + w$, since $\tfrac12 + \tfrac12w$ is not one of our numbers. So only $\pm1$ divide both $2$ and $1 + w$.
 :::
 
-In the same way $2X + 1 - w$ is primitive. But their product is divisible by $2$. Gauss's lemma fails here. And $2X^2 + 2X + 3$ is a product of two factors of degree $1$ if one admits fractions, for example $\tfrac12(2X + 1 + w)$ and $2X + 1 - w$. Without fractions [it cannot be split][^no].
+In the same way $2X + 1 - w$ is primitive. But their product is divisible by $2$. [Gauss's lemma fails here][^elsewhere]. And $2X^2 + 2X + 3$ is a product of two factors of degree $1$ if one admits fractions, for example $\tfrac12(2X + 1 + w)$ and $2X + 1 - w$. Without fractions [it cannot be split][^no].
+
+[^elsewhere]: The numbers $2$ and $1 + w$ lack a common divisor. [An ideal can stand in for it](/read/dev.nt.whole.splitting.no-number-to-divide). The coefficients of the two factors generate $(2, 1 + w)$ and $(2, 1 - w)$. The product of these ideals is $(2)$, and the coefficients of the product generate just this.
 
 [^no]: A constant that divides $2$ and $3$ divides $1$. In a product $(aX + b)(cX + d)$ we would have $ac = 2$. Only $\pm1$ and $\pm2$ divide $2$, as we shall see. So $a$ or $c$ is $\pm1$, and $-\tfrac ba$ or $-\tfrac dc$ would be a root among our numbers. But the roots are $\tfrac12(-1 \pm w)$.
 

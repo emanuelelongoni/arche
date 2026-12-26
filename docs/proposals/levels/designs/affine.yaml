@@ -163,6 +163,8 @@ readings:
       terms: [geo.affine.ratio]
       proofs: [geo.plane.ceva.proof]
 
+    leads:
+      graph-means/when-differences-come-from-heights: Three ratios come from masses exactly if their product round the triangle is $1$. In any network, steps come from heights exactly if every round trip adds up to $0$. That page also finds how many round trips one has to test.
   - id: numbers-from-parallels
     question: Where do the numbers of a plane come from?
     role: spine
@@ -184,6 +186,8 @@ readings:
       terms: [geo.coordinates.dilatation, geo.coordinates.desargues]
       proofs: [geo.coordinates.translations.proof, geo.coordinates.theorem.proof]
 
+    leads:
+      direct/from-inside: Two shifts in different directions commute because each keeps the lines of the other. That page has the same argument for any group. If two normal subgroups have only the identity in common, every element of one commutes with every element of the other.
   - id: maps-that-keep-lines
     question: Must a map that keeps straight lines be linear?
     role: spine
@@ -215,7 +219,39 @@ readings:
     leads:
       projective/how-much-must-one-know: The same question for maps that may send a point to infinity.
       transcendence/what-all-algebraically-closed-fields: The real numbers have only one automorphism, and so every bijection of the real plane that sends lines to lines is affine. The complex numbers have very many. Each of them, applied to both coordinates, gives a bijection of $\mathbb{C}^2$ that sends lines to lines.
+      complements/point-stabiliser: Over the field with two elements all $24$ rearrangements of the four points of the plane are affine. So $S_4$ is made of the four shifts and the six maps fixing one point. For five or more points $S_n$ does not split like this.
     note: >-
       Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an
       automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the
       atom does, and let the reader do the case of dependent vectors. A second exercise: which bijections of a line keep its only line? This shows why the dimension must be at least 2.
+  - id: what-average-proves
+    exists: dev.geo.affine.average.ask-everybody
+    question: What does an average prove?
+    role: bridge
+    joins: [complements, plane-motions, nearest]
+    answer: >-
+      That a question with a symmetry has a symmetric answer, if averages of answers are answers. Let a finite group with $N$ elements act on a non-empty flat by affine maps, and let it be possible to divide by $N$. Then the average of the points to which the group carries one point is left alone by the whole group. The points may be places, answers of an equation, projections or cosets. So one proof gives the centre of a figure, invariant complements and the conjugacy of complements. One flat, the ways to share a loaf among the elements of the group, decides for all others.
+    opening: >-
+      Three people share a loaf, $x+y+z=1$. The question treats them alike, and one of its answers does so too. If they have found a coin that cannot be cut, there are many answers and no such answer.
+    able:
+      - look at all answers of a question at once and let its symmetries act on them
+      - replace something that has no averages by something that has them, a subspace by a projection
+      - say where the proof divides, and find a flat without a fixed point if one cannot divide
+      - state the theorem for points with a commutative group of shifts, without a field
+    needs:
+      affine/averages-need-no-origin: Averages of points, and the maps that respect them.
+    helps:
+      plane-motions/which-figures-have-which-groups: The centre of a figure with finitely many symmetries is found by the same average.
+      complements/how-many: Complements of a normal subgroup, and an example where they are not conjugate.
+      homs/isomorphism: Homomorphisms of groups.
+      basis/why-there-always-basis: A basis of a subspace can be completed to a basis of the space.
+    atoms: [grp.extensions.maschke, grp.extensions.schur-zassenhaus-abelian-kernel]
+    shows:
+      examples: [grp.extensions.eg-averaging-a-projection]
+    leads:
+      complete-reducibility/what-averaging-prove-over-what: Over what else may one average? There compact groups and some infinite ones take the place of finite groups.
+      nearest/how-shadow-vector-computed: A finite group of real matrices leaves some inner product alone. For this inner product the vectors perpendicular to an invariant subspace form an invariant complement.
+      sequences/a-way-back: A projection that keeps $W$ is a way back for the inclusion of $W$. The average makes a way back that agrees with the group.
+      free-forget/what-mean-free-on-something: The maps from this flat to a flat $X$ that respect averages and the group correspond to the points of $X$. So it is free on one point.
+    note: >-
+      The general theorem, for a torsor under a commutative group on which multiplication by $N$ is a bijection, and the flat that decides for all are proved in the page and need certificates. The conjugacy of complements is a use of the general theorem: the other complement acts on the cosets of the first. Do not claim that dividing by $N$ is necessary in each single case. The proof with an inner product needs positive weights and is a problem.

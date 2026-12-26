@@ -126,7 +126,9 @@ Let $f$ be differentiable at $a$, and let $g$ be differentiable at $f(a)$. Then 
 $$D(g \circ f)(a) = Dg(f(a)) \circ Df(a) .$$
 :::
 
-The derivative of a chain is the chain of the derivatives, each taken at the point that one has reached. It could not be simpler.
+[The derivative of a chain is the chain of the derivatives][^elsewhere], each taken at the point that one has reached. It could not be simpler.
+
+[^elsewhere]: A construction that treats maps in this way is called a *functor*. Let $g$ undo $f$, both differentiable. Then $Dg(f(a))$ undoes $Df(a)$, with nothing to calculate. [What must a construction do to maps?](/read/dev.cat.natural.preserves.through-and-back)
 
 ## Products keep their order
 

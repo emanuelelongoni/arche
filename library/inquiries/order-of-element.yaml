@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: three-orders
+  title: Any three orders
+  question: |-
+    Let $a$ and $b$ be elements of a group with the orders $l$ and $m$, and let $ab$ have the order $n$.
+
+    1. Suppose that $a$ and $b$ commute. What must be true of $l$, $m$ and $n$? Find all $n$ that are possible for $l = 4$ and $m = 6$.
+    2. Now let them not commute. Let a program take permutations of up to seven points at random, and collect which triples $(l, m, n)$ occur. Is any triple of numbers greater than $1$ missing for a reason?
+    3. Take $l = m = 2$. Which $n$ are possible, and what do $a$ and $b$ generate? Find an example in the plane for each $n$, and one where the order of $ab$ is infinite.
+    4. Draw a triangle on a sphere, in the plane, or in the hyperbolic plane if you know it, and let $a$ and $b$ be turns about two of its corners by twice the angles there. What is $ab$? For which $(l, m, n)$ is there a triangle in the plane?
+    5. Which groups do $a$ and $b$ generate, if you ask only for $a^l = b^m = (ab)^n = e$? For $(2, 3, 3)$, $(2, 3, 4)$ and $(2, 3, 5)$ look at solids. What happens for $(2, 3, 6)$?
+  good:
+  - "Part 1 has a condition that is necessary, and it is said whether it is enough."
+  - "The table from part 2 says how many pairs were tried."
+  - "In part 4 it is shown with a drawing why $ab$ is a turn, and about which point."
+  note: |-
+    Checks: for $l = 4$ and $m = 6$ the order $n = 12$ is the only possible one. The triple $(2, 3, 7)$ occurs for permutations of seven points.
+  why: |-
+    *Commuting is a strong word.* If two elements commute, their orders say much about the order of the product. If they do not, they say nothing at all.
+- id: every-cube-is-one
+  title: If every cube is the identity
+  question: |-
+    If $x^2 = e$ for all $x$ in a group, the group is commutative. What does $x^3 = e$ for all $x$ force?
+
+    1. Find a group in which it holds and that is not commutative. Look among the upper triangular matrices with three rows and ones on the diagonal, over a field with three elements.
+    2. Show that in every such group $x$ commutes with each $yxy^{-1}$. Begin with $(xy)^3 = e$ and $(xy^{-1})^3 = e$.
+    3. Suppose that two elements generate the group. What do their commutators commute with? Show that the group has at most $27$ elements.
+    4. Make a table for the laws $x^2 = e$ and $x^3 = e$: how large can a group be that $d$ elements generate? For which $d$ can you prove a bound?
+    5. What would you ask about $x^4 = e$, and about $x^5 = e$? Try to find out what is known, and write down for each statement whether you have proved it, read a proof of it, or only read that it is true.
+  good:
+  - "The example in part 1 is checked for all its elements at once, by a formula."
+  - "The bound in part 3 comes from a normal form for the elements."
+  - "The three kinds of knowledge in part 5 are kept apart."
+  note: |-
+    Two facts, quoted: a group with two generators in which $x^4 = e$ always holds has at most $2^{12}$ elements. For two generators and $x^5 = e$ it is an open question whether the group must be finite. This is a part of a question that William Burnside asked in 1902.
+  why: |-
+    *One law, and what follows.* The law fits into five signs. How much it forces cannot be seen from its length.

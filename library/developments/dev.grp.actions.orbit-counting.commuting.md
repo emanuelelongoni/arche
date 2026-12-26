@@ -12,6 +12,7 @@ assumes:
   - {atom: grp.cosets.class-size-is-index, capability: apply}
   - {atom: grp.cosets.central-quotient-not-prime, capability: state}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
+mathematics: dev.grp.actions.orbit-counting.commuting/mathematics.yaml
 ---
 
 Choose two symmetries of a square at random, each of the eight with the same chance, and the second without regard to the first. How likely is it that they commute?
@@ -97,7 +98,9 @@ The proof can be read from [a square][^bound]: at most a quarter of the rows are
 [^bound]: ![bound]
   The largest part of the table that can have marks if the group is not abelian. The picture shows only how many marks there can be. In a real table the half rows are filled in different places.
 
-So a finite group that is not abelian cannot be nearly abelian in this sense. Between $\frac58$ and $1$ there is nothing.
+So a finite group that is not abelian cannot be nearly abelian in this sense. Between $\frac58$ and $1$ [there is nothing][^elsewhere].
+
+[^elsewhere]: If the centre has index $4$, name each class modulo the centre by two bits. Two elements commute exactly if $x_1y_2 - x_2y_1$ is even. This is [a perpendicularity in which every vector is perpendicular to itself](/read/dev.lin.nearest.form.perpendicular-to-itself).
 
 :::recall guess
 Did you expect a gap? There are two reasons for it. By Lagrange's theorem a centraliser that is not the whole group has at most half of the elements. And $G/Z(G)$ is not cyclic, so the centre has at most a quarter.

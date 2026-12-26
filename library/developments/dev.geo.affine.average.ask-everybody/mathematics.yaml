@@ -1,0 +1,112 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: The equation x + y + z = 1 has exactly one rational solution with x = y = z, namely (1/3,1/3,1/3), and no integral one. The equation x^2 = 1 has
+    the real solutions 1 and -1, and x -> -x exchanges them.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim1.lean
+    declaration: Arche.Developments.AskEverybody.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"An answer that nobody moves"'
+  claim: Let F be a field, X a non-empty affine space over F, and G a finite group acting on X by affine maps, with |G| not 0 in F. For every x in X the
+    affine combination of the points g x, g in G, each with the weight 1/|G|, is fixed by all of G.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim2.lean
+    declaration: Arche.Developments.AskEverybody.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"The right points"'
+  claim: 'Let G be a group acting linearly on a vector space V over F, and W an invariant subspace. The set X of the linear maps p : V -> W with p(w) =
+    w for all w in W is a non-empty affine subspace of Hom(V,W). G acts on it by affine maps through (g*p)(v) = g p(g^-1 v). If p is fixed, ker p is invariant
+    and V is the direct sum of W and ker p.'
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim3.lean
+    declaration: Arche.Developments.AskEverybody.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The renamed coordinates
+  claim: Let F be a field in which 6 is not 0, let S_3 permute the coordinates of F^3, and let W be the plane of vectors with sum 0. The average of the
+    maps g p g^-1 for p(x,y,z) = (x, y, -x-y) is v -> v - s(v)(1/3,1/3,1/3), where s(v) is the sum of the coordinates, and its kernel is the line of all
+    (t,t,t).
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim4.lean
+    declaration: Arche.Developments.AskEverybody.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"The theorem on averages"'
+  claim: 'Let A be a commutative group, X a torsor under A, and G a finite group with N elements acting on X such that for each g there is an endomorphism
+    g. of A with g(x + a) = g(x) + g.a for all x and a. If multiplication by N is a bijection of A, then G has a fixed point in X: for every x there is
+    exactly one c with sum over g of (g(x) - c) = 0, and it is fixed.'
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim5.lean
+    declaration: Arche.Developments.AskEverybody.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The remark on numbers without a common divisor
+  claim: If a commutative group A has M elements and N is prime to M, multiplication by N is a bijection of A.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim6.lean
+    declaration: Arche.Developments.AskEverybody.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"Two complements"'
+  claim: Let A be a commutative normal subgroup of a group G, K a complement of A with N elements, and let a -> a^N be a bijection of A. Then every complement
+    of A is a K a^-1 for some a in A.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim7.lean
+    declaration: Arche.Developments.AskEverybody.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: '"One question decides for all"'
+  claim: 'Let G be a finite group with N elements and F a field. Let E be the affine space of the functions c : G -> F with sum 1, with (h c)(g) = c(h^-1
+    g). E has a fixed point if and only if N is not 0 in F. If G acts by affine maps on an affine space X over F and x is a point of X, then c -> sum over
+    g of c(g) g(x) is an equivariant affine map from E to X. So G has a fixed point in every non-empty affine space over F on which it acts by affine maps
+    if and only if N is not 0 in F.'
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim8.lean
+    declaration: Arche.Developments.AskEverybody.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: The infinite groups
+  claim: The translation x -> x + 1 of the real line has no fixed point. For n >= 1 let c_n be 1/n on the integers 1..n and 0 elsewhere. The sum over all
+    integers k of |c_n(k) - c_n(k-1)| is 2/n.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim9.lean
+    declaration: Arche.Developments.AskEverybody.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem "Without calculating"
+  claim: Let f be a rational polynomial with f(x+1) + f(x-1) = x^2. Then (f(x) + f(-x))/2 is an even polynomial with the same property. If f(x+1) + f(x-1)
+    = x^3, then (f(x) - f(-x))/2 is an odd polynomial with the same property.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim10.lean
+    declaration: Arche.Developments.AskEverybody.Claim10.certificate
+    scope: To be written.
+    status: open
+- id: m11
+  place: Problem "How many symmetric answers?"
+  claim: In the situation of the theorem on averages, if c is a fixed point, then c + a is a fixed point if and only if g.a = a for all g in G.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim11.lean
+    declaration: Arche.Developments.AskEverybody.Claim11.certificate
+    scope: To be written.
+    status: open
+- id: m12
+  place: Problem "Positive weights are enough"
+  claim: For every finite group G of invertible linear maps of R^n there is an inner product B with B(gv, gw) = B(v, w) for all g in G. The set of all inner
+    products of R^n, n >= 1, is not closed under affine combinations.
+  lean:
+    path: lean/Arche/Developments/AskEverybody/Claim12.lean
+    declaration: Arche.Developments.AskEverybody.Claim12.certificate
+    scope: To be written.
+    status: open

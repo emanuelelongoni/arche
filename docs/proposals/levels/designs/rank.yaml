@@ -61,6 +61,7 @@ readings:
     leads:
       pid-modules/which-matrices-equivalent-over-integers: With invertible changes of rows and columns a matrix over a field becomes a diagonal of ones and zeros. Over the integers it becomes a diagonal $a_1,a_2,\ldots$ in which each number divides the next, and these are determined up to sign.
       invariant/what-eigenvalue-depend-on: With one basis for source and target the rank is only the beginning.
+      cycles/when-two-permutations-conjugate: Two free bases leave only the rank, one basis for both sides leaves much more. For permutations the contrast is sharper. With separate names before and after, every permutation looks like the one that moves nothing. With the same names, the cycle lengths remain.
     note: >-
       This is a classification, and the page should say what that means: a list of all classes, and a way to find the class of a given map. Elimination allows a free basis only in the target, and then the whole reduced form remains. With both free the rank remains. The proof by operations continues where elimination stops and clears the rows with column operations. The statement for matrices is the statement for maps read in the standard bases, and the page says so. The proof by adapted bases that the comparison names is the proof shown for maps. Its remark on the integers can be left out. The numbers $1$, $9$, $6$ are found by hand: a matrix of rank $1$ is a nonzero column times a nonzero row, and there are $3\cdot3$ of them. Picture: the same map drawn twice, once with each basis vector sent to a combination and once with $r$ parallel arrows and the rest going to zero.
 
@@ -86,6 +87,7 @@ readings:
       compares: [lin.rank.row-is-column.comparison]
     leads:
       svd/how-well-can-matrix-compressed: A table of measured numbers rarely has small rank, but it may be close to one that has.
+      series-memory/what-recurrence-knows: The table with the entries $(i+j)^2$ is made from one sequence, the squares. For the endless table with the entries $a_{i+j}$, the rank is the order of the shortest linear recurrence of the sequence. Here both are $3$.
     note: >-
       The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs real numbers and a length. The page can shorten the comparison to the first three. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns can be stored in $r(m+n)$ numbers, which saves space if $r$ is small. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall
       thin rectangle times a low wide one.
@@ -113,6 +115,7 @@ readings:
       refutes: [lin.rank.false-ab-ba]
     leads:
       annihilate/what-powers-nilpotent-matrix-show: The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
+      nearness/what-lengths-say: The distance $\operatorname{rank}(A - B)$ does not change if both matrices are shifted. Still it comes from no length of vectors, because $2A$ has the same rank as $A$. There you see which two demands a distance must meet.
     note: >-
       The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same sum of diagonal entries. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.
 

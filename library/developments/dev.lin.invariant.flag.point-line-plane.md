@@ -30,7 +30,9 @@ The three solutions are different from each other: one is real, and the other tw
 In that basis $A^{10}$ is diagonal with the entries $\lambda_1^{10}, \lambda_2^{10}, \lambda_3^{10}$. So the trace is $\lambda_1^{10} + \lambda_2^{10} + \lambda_3^{10}$. The trace does not depend on the basis. In the old basis $A^{10}$ consists of whole numbers. So the sum is a whole number.
 :::
 
-This explains the surprise. But the proof needed a basis of eigenvectors, and [there is not always one](/read/dev.lin.invariant.diagonal.twice-is-nothing). Do we really need zeros on both sides of the diagonal?
+This [explains the surprise][^elsewhere]. But the proof needed a basis of eigenvectors, and [there is not always one](/read/dev.lin.invariant.diagonal.twice-is-nothing). Do we really need zeros on both sides of the diagonal?
+
+[^elsewhere]: One can also count these numbers. Draw an arrow for each $1$ in $A$. The trace of $A^{10}$ is the number of closed walks with ten steps, each counted once for every starting point. For a prime number of steps one can [turn such walks like a ring of beads](/read/dev.grp.actions.lucas-congruence.rings-of-beads).
 
 For the trace of a power, less than a diagonal is enough. A matrix is *upper triangular* if all entries below the diagonal are $0$. If one multiplies two such matrices, the result is upper triangular again, and [on the diagonal the entries are simply multiplied][^product]. So we can ask for less: a triangle in place of a diagonal.
 

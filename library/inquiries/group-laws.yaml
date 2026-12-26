@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: one-law-less
+  title: One law less
+  question: |-
+    Three laws make a group: brackets may be moved, there is an identity, each element has an inverse. What does each of them do alone?
+
+    1. On a set with two elements there are $16$ operations. Which laws does each obey? Make a table. Then let a program do it for three elements.
+    2. For each of the laws find an operation that violates this one and obeys the others, as far as that makes sense. When does it make no sense?
+    3. A table in which each element stands once in every row and every column is a *Latin square*. How many are there on three elements, and how many of them are groups? Find a Latin square with an identity that is no group. How many elements does it need?
+    4. Which pairs of properties together force a group, if the set is finite and not empty? Try: brackets may be moved, there is an identity, one may cancel on the left, one may cancel on the right, each equation $ax = b$ has a solution.
+    5. Choose one of the weaker kinds that you met. What of the theory of groups remains true there? Test the order of an element and the theorem of Lagrange.
+  good:
+  - "The table of the $16$ operations is used and not only printed: it answers a question."
+  - "For each claim \"this forces a group\" there is a proof, and for each \"this does not\" an example."
+  - "Two operations that differ only by names are treated as one where this helps, and it is said where."
+  note: |-
+    Checks for three elements: among the $19683$ operations there are $113$ for which brackets may be moved, and $12$ Latin squares. Three of the operations are groups. On two elements there are $8$ operations for which brackets may be moved.
+  why: |-
+    *Laws have a price.* One sees what a law is worth when one tries to live without it.
+- id: journeys
+  title: Steps that cannot always follow
+  question: |-
+    In a group every two elements can be multiplied. A journey from Rome to Paris cannot be followed by a journey from Oslo to Rome. But it can be undone, and longer journeys need no brackets.
+
+    1. Write down laws for such *journeys*. Each has a starting place and a goal, and two of them can be put together if the goal of the first is the start of the second. What takes the place of the identity? Is there one, or are there many?
+    2. Show that the round trips from one place to itself form a group. If a journey leads from one place to another, compare the groups of the two places. Does your comparison depend on the journey?
+    3. Suppose that one can get from each place to each other one. There are $n$ places, and the round trips at one of them form a group with $g$ elements. How many journeys are there? How much must one know, to know all?
+    4. Find such journeys in mathematics that you know. Try the positions of the fifteen puzzle, bijections between different sets, and a group that acts on a set, where a journey from $x$ to $y$ is an element that carries $x$ to $y$.
+    5. Which theorems on groups can you save? Say Cayley's theorem and Lagrange's theorem for journeys, or say why it cannot be done.
+  good:
+  - "The laws say for which journeys they hold."
+  - "The comparison in part 2 is an isomorphism, and it is said what changes if one takes another journey."
+  - "One of the examples in part 4 is worked out with all its journeys."
+  note: |-
+    A check for part 3: there are $n^2g$ journeys. If there is exactly one journey from each place to each, there are $n^2$, and each group of round trips is trivial.
+  why: |-
+    *Undoing does not need one single place.* Many things can be undone without fitting into one group. The laws are nearly the same, and what is lost shows what an identity is good for.

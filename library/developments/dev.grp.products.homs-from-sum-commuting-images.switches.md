@@ -11,6 +11,7 @@ assumes:
   - {atom: grp.products.homs-out-of-product, capability: apply}
   - {atom: grp.homs.kernel-normal, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
+mathematics: dev.grp.products.homs-from-sum-commuting-images.switches/mathematics.yaml
 ---
 
 There is a row of switches, numbered $1, 2, 3, \ldots$ without end. At the beginning all of them are off. You may flip as many as you like, one after the other, but at some time you must stop. [Which states][^row] of the row can you reach?
@@ -118,7 +119,9 @@ The same works for all groups $G_i$ of which infinitely many have more than one 
 
 ::drills unseen
 
-So the two halves of what we knew for two factors part ways. The product keeps what we knew of maps into it, and the direct sum what we knew of maps out of it. For finitely many factors both groups are the same, and this is why one does not see there that two different things are at work.
+So the two halves of what we knew for two factors part ways. The product keeps what we knew of maps into it, and the direct sum what we knew of [maps out of it][^elsewhere]. For finitely many factors both groups are the same, and this is why one does not see there that two different things are at work.
+
+[^elsewhere]: Nearness heals the break. Call two sequences near if they agree in many of the first places. Then each sequence is [a limit of elements of the direct sum](/read/dev.top.built.product-map.all-coordinates). So a *continuous* homomorphism into a group with unique limits is known from the factors.
 
 :::recall guess
 Did you give each group the right task? What decided it?

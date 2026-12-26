@@ -101,3 +101,34 @@ readings:
     note: >-
       The proof with pairs is the count of kernel and image for the map $(u,w)\mapsto u+w$, and it shows why the intersection appears. Introduce the space $U\times W$ of pairs with its operations. The comparison of three proofs speaks of groups and is linked, not shown. With $U\cap W=\{0\}$ and $U+W=V$ the formula gives the dimension of a complement. For the second half of the claim on three subspaces compare the three lines in the plane with the three axes in space: the intersections agree, and the sums have dimensions 2 and 3. The refuted claim is tempting because the formula for two looks like the count of a union. It breaks where one would replace $W\cap(U+V)$ by $(W\cap U)+(W\cap V)$, the law that was refuted in the inquiry on adding and scaling.
       Say that the chain of subspaces describes dimension without naming a vector, where the scalars enter only in saying what a subspace is, and that other subjects define dimension by chains because they have no bases. The proof of the statement on chains may be left to the reader. Problem: x.lin.dimension.planes. Picture: two planes in space with their line, and beside them the diagram of the four subspaces $U\cap W$, $U$, $W$, $U+W$ with the dimensions as heights.
+
+  - id: when-one-to-one-means-onto
+    exists: dev.lin.dimension.chains.the-trail
+    question: When does one-to-one already mean onto?
+    role: bridge
+    joins: [maps, first-rings, compact]
+    answer: >-
+      When there is no room for an endless trail. Apply a one-to-one map $f$ again and again to a point $y$ that it misses. The points $y, f(y), f^2(y), \dots$ are all different. They are linearly independent if $f$ is linear, and at least some $\delta>0$ apart if $f$ keeps the distances of a compact space. So finite sets, spaces of finite dimension and compact spaces have one proof. More generally the images shrink for ever, and it is enough that some condition forbids this. For maps that are onto the kernels grow, and the condition is the opposite one.
+    opening: >-
+      Tell me the sum and the difference of two numbers, and I know the numbers. Is every pair the sum and the difference of two numbers? With fractions yes, with whole numbers no. There are infinitely many pairs of either kind, so counting does not explain it.
+    able:
+      - follow a missed point and say in which sense the points of its trail are different
+      - find the family of subsets in which the images of a one-to-one map cannot shrink for ever
+      - say which chain condition goes with one-to-one and which with onto, with an example against the exchange
+      - state one theorem behind several proofs, with no more hypotheses than they used
+    needs:
+      dimension/what-equal-dimension-buy: The theorem on linear maps, which gets a second proof here.
+    helps:
+      maps/undo: One-to-one and onto for maps of sets.
+      nearness/what-distances-say: Distances, for the maps of a compact space.
+      subgroups/generate: Subgroups, for the images and kernels of homomorphisms.
+    atoms: [grp.series.endomorphisms-under-chain-conditions, ring.artinian.field]
+    shows:
+      examples: [grp.series.false-endomorphism-theorem-with-the-conditions-exchanged.witness]
+      refutes: [grp.series.false-endomorphism-theorem-with-the-conditions-exchanged]
+    leads:
+      first-rings/what-one-sided-inverse-allow: If $f$ followed by $g$ changes nothing, $f$ is one-to-one. Where one-to-one means onto, $g$ followed by $f$ changes nothing either.
+      quotient-group/one-way: A conjugation can carry a subgroup into itself without filling it. A missed element then has an endless trail, so this happens only in infinite subgroups.
+      compactness/why-injective-polynomial-maps-hit: For polynomial maps of complex space to itself one-to-one means onto too, and the proof goes through finite fields.
+    note: >-
+      The two trails, forwards and backwards, are short proofs of our own and are certified with the page, as is the statement on compact spaces, which the library has as an exercise (x.top.compact.isometry). The point is that one proof serves with three meanings of "different". Say that the third needs one distance for the whole trail, and that continuity alone is not enough. The two chain conditions must not be exchanged: doubling on the whole numbers and on the fractions with powers of 2 below the line, modulo 1, shows it.

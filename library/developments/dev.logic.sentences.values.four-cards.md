@@ -178,7 +178,9 @@ Take the table of "one of the two, but not both" and go through the second proof
 If $q$ is true, $\neg p$ is left. If $q$ is false, $p$ is left. So the formula is $(q \land \neg p) \lor (\neg q \land p)$. These are the two lines of the first proof, in another order.
 :::
 
-In general the second proof asks one question after another. Each course of answers ends in one line of the table, and the answers on the way are just what the first proof writes down for this line. The first proof lists the ends, and the second keeps the tree. The list is easier to understand. The tree can often be cut short, because where nothing is left to ask, one may stop. That is why nobody had to turn the K.
+In general the second proof asks one question after another. Each course of answers ends in one line of the table, and the answers on the way are just what the first proof writes down for this line. The first proof lists the ends, and [the second keeps the tree][^elsewhere]. The list is easier to understand. The tree can often be cut short, because where nothing is left to ask, one may stop. That is why nobody had to turn the K.
+
+[^elsewhere]: Calculate modulo $2$, where $1 + 1 = 0$. Then "and" is a product, "not" is $1 - p$, and the second proof gives $pA_1 + (1 - p)A_0$. So every table is a polynomial. [In any finite field](/read/dev.ring.free.values.do-values-decide) every function is one, for the same reason.
 
 ::drills tables
 

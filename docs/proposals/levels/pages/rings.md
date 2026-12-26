@@ -185,6 +185,7 @@ The prime ideals. An element of a commutative ring has a value at a prime ideal 
    - *Helped by* [Can a space be found again in its ring of functions?](#ideal-points): Functions that do not vanish at a point.
    - *Leads to* [What may be checked near each point?](#local): The method carried to modules and exact sequences.
    - *Leads to* [Which rings have this property?](#dedekind): Rings in which each prime ideal other than $\{0\}$ looks like the prime $5$ among the integers.
+   - *Leads to* [What if a filter decides about every set?](topology.md#convergence): Near $0$ the functions $\max(0,x)$ and $\max(0,-x)$ are both not zero, but their product is. This happens because no interval decides between left and right. There "near" is made so sharp that every set is decided, and then one of the two factors is zero.
    - *For the writer:* Name the passage from local to global, now for all prime ideals at once. In ring.comm.local-zero read the case $M=R$ of part (a) first. Step 1 of the proof is all it needs, and the other steps can be left to a fold. The picture is a magnifying glass over one point of the line of primes. The other primes leave the field of view, and the point of the ideal $\{0\}$ stays, because it is contained in $(5)$.
 
 ## Making, splitting, factoring
@@ -365,6 +366,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Afterwards the reader can* tell a map that can be cancelled from one that is onto
    - *Needs* [What else becomes zero?](#kill): An ideal that contains a unit is everything.
    - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): A field that is mapped to a ring other than zero therefore stands unchanged inside it, and if the ring is commutative, it becomes a vector space over the field with a product that respects the scalars.
+   - *Leads to* [Can one see without elements that a map is injective?](categories.md#through-maps): The map from $\mathbb{Z}$ to $\mathbb{Q}$ can be cancelled although it is not onto. That page finds the same with multiplication alone, for the positive fractions. Then it asks when a map that can be cancelled on both sides can also be undone.
 
 <a id="split-ring"></a>
 
@@ -406,6 +408,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): One step of the splitting.
    - *Helped by* [What do many coprime ideals give?](#split-ring): The pieces found from the maximal ideals.
    - *Leads to* [Which group is the direct product of its Sylow subgroups?](groups.md#sylow): A finite abelian group is the product of its Sylow subgroups. For the remainders on division by $n \ge 2$ these are also the local pieces of the ring.
+   - *Leads to* [When can one get from every point to every other?](combinatorics.md#graph-means): On a graph take the functions to a finite field that no line changes. They form a finite ring whose idempotents have only the values $0$ and $1$. The graph is connected exactly if there are two of them, and $c$ pieces give $2^c$.
 5. **How many theorems is the theorem on remainders?** *(bridge)* **Exists:** `dev.ring.interpolation.crt.three-theorems`. 3 atoms.
    - *Answer:* At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the polynomials in one operator $T$ on a space of finite dimension, take a polynomial $c\,p_1^{e_1} \cdots p_r^{e_r}$ that kills $T$, with $c \ne 0$ and different monic irreducible $p_i$. The space splits into the kernels of $p_i(T)^{e_i}$. If the factors are linear, these are the generalised eigenspaces.
    - *Opening:* Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and $3$ at another. The two solutions are the same line of algebra.
@@ -438,6 +441,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
    - *Needs* [What can one element generate?](#ring-actions): Ideals, and the ideal of all multiples of one element.
    - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): The integers have one factorisation. There the units are only $1$ and $-1$, so one hardly notices them.
    - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): Once units are out of the way, can two factorisations still be different?
+   - *Leads to* [How can every number be given a name in whole numbers?](numbers.md#approximations): The positive units above $1$ are the powers of $1+\sqrt2$, namely $1+\sqrt2$, $3+2\sqrt2$, $7+5\sqrt2$, $17+12\sqrt2$ and so on. The fractions $\frac11, \frac32, \frac75, \frac{17}{12}$ made from their coefficients are exactly the convergents of $\sqrt2$.
    - *For the writer:* The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any commutative ring. The proof cancels a nonzero element, and the reader should look for a ring in which this fails. Two functions on an interval that vanish on its middle third do it, with a multiplier that changes sign there. Draw them. For the opening, show with $|a^2-2b^2|$ that $3\pm\sqrt2$ cannot be split.
 2. **What is a prime, and what is only irreducible?** **Exists:** `dev.ring.circle.degree.three-ways`. 3 atoms.
    - *Answer:* Both words are used for elements that are neither $0$ nor units. An irreducible element cannot be split. A prime cannot divide a product without dividing a factor. In a domain every prime is irreducible, but $\sin t$ cannot be split and is not prime. One sees it from $\sin2t$, which has three factorisations with six different factors.
@@ -597,6 +601,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Helped by* [When does a greatest common divisor exist?](#unique-factorisation): The content is a greatest common divisor.
    - *Leads to* [Why does unique factorisation survive one more variable?](#polynomials): With Gauss's lemma one can see all primes among the polynomials.
    - *Leads to* [What is an integral element?](#integral): Which numbers are roots of integer polynomials with leading coefficient $1$?
+   - *Leads to* [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers): Gauss's lemma fails with $w = i\sqrt5$, because $2$ and $1+w$ have no common divisor but units, although they behave as if they had one. There the ideal $(2, 1+w)$ takes its place. With ideals in place of numbers the contents multiply again.
    - *For the writer:* The wrong turn is "clear the denominators and divide them out again". One gets $Nf=gh$, and a prime factor of $N$ might divide the product and neither factor. Among the numbers $a+b\sqrt{-5}$ this happens, with the numbers that break unique factorisation there. The proof looks at the coefficients modulo $p$. They form a ring without zero divisors, so a product is $0$ only if a factor is. Define the words content and primitive on this page.
 3. **Why does unique factorisation survive one more variable?** **Exists:** `dev.ring.content.inheritance.two-kinds`. 5 atoms.
    - *Answer:* Because there are only two kinds of primes. A prime element of $R$ stays prime in $R[X]$ by Gauss's lemma. A primitive polynomial of positive degree that does not factor over the field of fractions is prime, because over a field there is division with remainder. So the field does the work, and Gauss's lemma brings the result back.

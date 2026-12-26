@@ -86,7 +86,7 @@ def rank (G : Type v) [Group G] : Cardinal.{v} :=
 
 lemma rankBasis {B : Set G} (h : Basis B) : rank G = #B := by
   have ex : ∃ B : Set G, Basis B := ⟨B,h⟩
-  rw [rank,dif_pos ex]
+  rw [rank,dite_eq_left ex]
   exact basisCard ex.choose_spec h
 
 lemma freeRank (X : Type u) : rank (FreeGroup X) = #X := by

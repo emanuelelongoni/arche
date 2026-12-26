@@ -75,7 +75,8 @@ def parity (X : Type*) : FreeGroup X →* Multiplicative (X →₀ ZMod 2) :=
 lemma kills (X : Type*) : sq (FreeGroup X) ≤ (parity X).ker := by
   rw [sq,closure_le]
   rintro _ ⟨g,rfl⟩
-  rw [MonoidHom.mem_ker,map_pow,pow_two]
+  change parity X (g^2) = 1
+  rw [map_pow,pow_two]
   change (parity X g).toAdd + (parity X g).toAdd = 0
   rw [← two_smul (ZMod 2),show (2 : ZMod 2) = 0 by decide,zero_smul]
 

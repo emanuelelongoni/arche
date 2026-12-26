@@ -92,6 +92,78 @@ lemma numerators {d : ℕ} (h : d ∈ D S) :
     exact ⟨h.choose_spec.1,by simpa [Int.natAbs_mul] using hq.mul_left (coprime S h),
       by simpa using all_num S h q⟩
 
+lemma sets (x : ℚ) :
+    (x ∈ S.val ↔ ∃ d ∈ D S, ∃ q : ℤ, q.natAbs.Coprime d ∧ x = (q : ℚ)*z S/d) ∧
+    (x ∈ S.val ↔ ∃ d ∈ D S, ∃ q : ℤ, x = (q : ℚ)*z S/d) := by
+  have f (hx : x ∈ S.val) : ∃ d ∈ D S, ∃ q : ℤ, q.natAbs.Coprime d ∧ x = (q : ℚ)*z S/d := by
+    have h : x.num ∈ N S x.den := ⟨x.den_pos,x.reduced,by rwa [x.num_div_den]⟩
+    have hd : x.den ∈ D S := ⟨_,h⟩
+    rw [numerators S hd] at h
+    obtain ⟨q,hq,eq⟩ := h
+    exact ⟨_,hd,q,hq,by rw [← Int.cast_natCast,← Int.cast_mul,← eq,x.num_div_den]⟩
+  exact ⟨⟨f,by rintro ⟨_,hd,q,_,rfl⟩; exact all_num S hd q⟩,
+    ⟨fun hx => by obtain ⟨_,hd,q,_,he⟩ := f hx; exact ⟨_,hd,q,he⟩,
+      by rintro ⟨_,hd,q,rfl⟩; exact all_num S hd q⟩⟩
+
+lemma den_pos {d : ℕ} (h : d ∈ D S) : 0 < d := h.choose_spec.1
+
+lemma by_z {d : ℕ} (hd : d > 0) (hc : Nat.Coprime (z S) d) (hm : (z S : ℚ)/d ∈ S.val) :
+    d ∈ D S := ⟨z S,hd,by simpa using hc,by simpa using hm⟩
+
+lemma oneD : 1 ∈ D S := by
+  apply by_z S (by decide) (by simp)
+  simpa using member S
+
+lemma divisor {b d : ℕ} (h : b ∈ D S) (hd : d ∣ b) : d ∈ D S := by
+  have hb := den_pos S h
+  have hp := Nat.pos_of_dvd_of_pos hd hb
+  apply by_z S hp ((coprime S h).of_dvd_right hd)
+  obtain ⟨k,rfl⟩ := hd
+  have hk : 0 < k := Nat.pos_of_mul_pos_left hb
+  have he := S.val.nsmul_mem (small S h) k
+  rw [nsmul_eq_mul,Nat.cast_mul,mul_comm (d : ℚ),div_mul_eq_div_div_swap] at he
+  field_simp at he
+  exact he
+
+lemma lcm {b c : ℕ} (hb : b ∈ D S) (hc : c ∈ D S) : b.lcm c ∈ D S := by
+  have pb := den_pos S hb
+  have pc := den_pos S hc
+  have pl := Nat.lcm_pos pb pc
+  apply by_z S pl (((coprime S hb).mul_right (coprime S hc)).of_dvd_right (Nat.lcm_dvd_mul b c))
+  let u := Int.gcdA b c
+  let v := Int.gcdB b c
+  have bez := Int.gcd_eq_gcd_ab (b : ℤ) (c : ℤ)
+  rw [Int.gcd_eq_natAbs,Int.natAbs_natCast,Int.natAbs_natCast] at bez
+  have e : (b.gcd c : ℚ) = b * (u : ℚ) + c * (v : ℚ) := by exact_mod_cast bez
+  have prod : (b.gcd c : ℚ) * b.lcm c = b * (c : ℚ) := by exact_mod_cast Nat.gcd_mul_lcm b c
+  have eq : (z S : ℚ)/b.lcm c = u • ((z S : ℚ)/c) + v • ((z S : ℚ)/b) := by
+    rw [e] at prod
+    rw [zsmul_eq_mul,zsmul_eq_mul]
+    field_simp
+    linear_combination -(z S : ℚ) * prod
+  rw [eq]
+  exact S.val.add_mem (S.val.zsmul_mem (small S hc) _) (S.val.zsmul_mem (small S hb) _)
+
+lemma product {b c : ℕ} (hb : b ∈ D S) (hc : c ∈ D S) (hp : Nat.Coprime b c) : b*c ∈ D S :=
+  hp.lcm_eq_mul ▸ lcm S hb hc
+
+lemma powers {b : ℕ} (hb : 0 < b) :
+    b ∈ D S ↔ ∀ p : ℕ, Nat.Prime p → p ∣ b → p^(b.factorization p) ∈ D S := by
+  constructor
+  · exact fun p0 p hp _ => divisor S p0 ((hp.pow_dvd_iff_le_factorization hb.ne').mpr le_rfl)
+  · intro all
+    have aux (d : ℕ) : d ∣ b → d ∈ D S := by
+      induction d using Nat.recOnPosPrimePosCoprime with
+      | zero => simp [hb.ne']
+      | one => exact fun _ => oneD S
+      | prime_pow p k hp hk =>
+        intro hd
+        have hpb := (dvd_pow_self p hk.ne').trans hd
+        exact divisor S (all p hp hpb) (pow_dvd_pow _ ((hp.pow_dvd_iff_le_factorization hb.ne').mp hd))
+      | coprime x y _ _ hxy hx hy =>
+        intro hd
+        exact product S (hx (dvd_of_mul_right_dvd hd)) (hy (dvd_of_mul_left_dvd hd)) hxy
+    exact aux b dvd_rfl
 end
 
 end Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.Invariants

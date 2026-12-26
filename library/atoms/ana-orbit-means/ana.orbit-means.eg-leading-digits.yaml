@@ -1,0 +1,48 @@
+id: ana.orbit-means.eg-leading-digits
+kind: example
+cluster: ana-orbit-means
+status: draft
+title: Seven comes late, but as often as it should
+gist: None of the first forty-six powers of two begins with seven, and still the share of each leading digit settles,
+  at the same speed for every sequence of positive numbers in which each is twice the one before.
+body: |-
+  *From digits to arcs*
+
+  Let $c>0$ and let $d$ be one of the digits $1,\ldots,9$. The number $c\cdot2^k$ has the first digit $d$ exactly if $d\cdot10^m\le c\cdot2^k<(d+1)\cdot10^m$ for some integer $m$. So the point $\log_{10}c+k\log_{10}2$ of $\mathbb R/\mathbb Z$ lies in the arc $J_d$ from $\log_{10}d$ to $\log_{10}(d+1)$. The first digit of a number less than $1$ is the first one that is not $0$. The number $\log_{10}2$ is irrational. So by [[ana.orbit-means.arcs-uniformly]] the share of the $k<n$ for which $c\cdot2^k$ begins with $d$ tends to $\log_{10}\bigl(1+\frac1d\bigr)$, and for a given accuracy one number of steps serves all $c>0$.
+
+  *Seven and eight*
+
+  Among the $46$ numbers $2^0,2^1,\ldots,2^{45}$ five begin with $8$ and none with $7$. The next one is $2^{46}=70\,368\,744\,177\,664$. In the long run $7$ has the share $0.0579\ldots$ and $8$ the share $0.0511\ldots$ Among the first $1000$ powers $56$ begin with $7$ and $52$ with $8$.
+
+  *Why almost every start is not enough*
+
+  The pointwise ergodic theorem would give the shares for almost every $c$. It says nothing about $c=1$. Here there is no exception, because the rotation has only one invariant mean.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.orbit-means.arcs-uniformly
+  capability: apply
+  reason: The share of time in an arc converges uniformly over all starts.
+- atom: x.ana.fourier.first-digit.solution
+  capability: read
+  reason: It translates the first digit into an arc, and shows that the logarithm of two is irrational.
+relations:
+- relation: illuminates
+  target: ana.orbit-means.arcs-uniformly
+  reason: The start is given, and almost every start would not be enough.
+parts:
+- id: from-digits-to-arcs
+  title: From digits to arcs
+- id: seven-and-eight
+  title: Seven and eight
+- id: why-almost-every-start-is-not-enough
+  title: Why almost every start is not enough
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/LeadingDigits.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.LeadingDigits.leadingDigits
+  scope: The first digit is defined as the first nonzero decimal digit, and the passage to the arc J_d, the irrationality
+    of log_10 2, the limit shares uniformly in c > 0, the counts 5 and 0 among the first 46 powers and 56 and 52
+    among the first 1000, 2^46 and the values 0.0579... and 0.0511... are proved. The counts are exact integer computations
+    in the kernel. The closing paragraph, which compares this with the pointwise ergodic theorem, is not formalised.

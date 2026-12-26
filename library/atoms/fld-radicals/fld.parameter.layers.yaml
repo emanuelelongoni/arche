@@ -1,0 +1,29 @@
+id: fld.parameter.layers
+kind: statement
+cluster: fld-radicals
+status: draft
+title: How many layers of root signs a formula needs
+gist: Even if all continuous functions with one value are allowed, a formula for the roots of one family needs one,
+  two and three layers of root signs in the degrees two, three and four, and from degree five on no number of layers
+  is enough.
+body: |-
+  Let $n\ge2$, $f_t=x^n-nx+t$, and let $B$ be the set of all $t\in\mathbb C$ for which $f_t$ has $n$ different roots.
+
+  A *formula with $N$ layers* on $B$ consists of the following. Let $Y_0=B$. For $i=1,\ldots,N$ there are finitely many continuous functions $g_{i1},\ldots,g_{ik_i}:Y_{i-1}\to\mathbb C$ and integers $m_{i1},\ldots,m_{ik_i}\ge1$, and $Y_i$ is the set of all $(y,\rho_1,\ldots,\rho_{k_i})$ with $y\in Y_{i-1}$, $\rho_j\in\mathbb C$ and $\rho_j^{m_{ij}}=g_{ij}(y)$. At the end there is a continuous function $h:Y_N\to\mathbb C$. The formula *gives a root* if $f_t(h(y))=0$ for all $t\in B$ and all points $y\in Y_N$ over $t$, that is, for every choice of the values of the root signs.
+
+  (a) If a formula with $N$ layers gives a root, then $n\le4$ and $N\ge n-1$.
+
+  (b) For $n=2$ there is such a formula with one layer, and for $n=3$ one with two layers:
+  $$x=u+\frac1u,\qquad u^3=\tfrac12\bigl(-t+\sqrt{t^2-4}\bigr) .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.star
+  capability: read
+  reason: The family, and loops that give every permutation.
+relations:
+- relation: illuminates
+  target: fld.parameter.no-formula
+  reason: There all coefficients are free, and here the last one alone.

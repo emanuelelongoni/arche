@@ -1,0 +1,44 @@
+id: x.top.symbols.short-lists.solution
+kind: solution
+cluster: top-symbols
+status: draft
+title: Once up, never down
+gist: Where a one is never followed by a zero, a sequence changes at most once.
+body: |-
+  *Answer*
+
+  (a) The two constant sequences and the sequences with zeros up to some place and ones after it. There are $n+1$ words of length $n$, and the entropy is $0$. (b) Two. (c) For example $\{00,11,010\}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $x_i=1$, then $x_{i+1}=1$, and so $x_j=1$ for all $j\ge i$. So the set of the places with a one is empty, or all of $\mathbb Z$, or of the form $\{j:j\ge i\}$. The words of length $n$ in such sequences are $0^k1^{n-k}$ with $0\le k\le n$. By [[top.symbolic.language]] the entropy is $\lim\frac{\ln(n+1)}n=0$.
+
+  *Step 2.* Part (b) holds. A sequence with exactly one change is not equal to any $\sigma^n(x)$ with $n\ge1$, because the change then stands at another place. The constant sequences are fixed.
+
+  *Step 3.* Part (c) holds. If $00$ and $11$ do not occur in $x$, the letters alternate. Then $010$ occurs in $x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.symbols.short-lists
+requires:
+- atom: top.symbolic.language
+  capability: apply
+  reason: The entropy is the growth rate of the numbers of words.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: Part (b) holds.
+- id: s3
+  output: Part (c) holds.
+lean:
+  path: lean/Arche/Lessons/Astra/TopSymbols2/Blocks.lean
+  declaration: Arche.Lessons.Astra.TopSymbols2.Blocks.short_lists
+  scope: Forbidding 10 gives precisely the constants and single jumps, n+1 words, zero entropy and two fixed sequences
+    for every positive shift power. Forbidding 00, 11 and 010 excludes all sequences.

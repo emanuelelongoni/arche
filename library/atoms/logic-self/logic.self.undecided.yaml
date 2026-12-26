@@ -1,0 +1,21 @@
+id: logic.self.undecided
+kind: statement
+cluster: logic-self
+status: draft
+title: A question that the theory leaves open
+gist: No theory of arithmetic without contradiction whose theorems a program can list proves or refutes every sentence.
+body: |-
+  Let $T$ be a set of sentences in the language of $\mathrm{PA}$ that contains the axioms of $\mathrm{PA}$. Suppose that a program can list the sentences that $T$ proves, and that $T$ does not prove $0=S0$. Then there is a sentence $A$ such that $T$ proves neither $A$ nor $\neg A$.
+
+  This is a theorem of Rosser. It is not assumed that $T$ proves only true sentences.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.self.case-by-case
+  capability: read
+  reason: Such theories, and the clock as a function symbol.
+- atom: logic.diagonal.inseparable
+  capability: read
+  reason: Two sets that no program can separate.

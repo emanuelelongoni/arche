@@ -1,0 +1,27 @@
+id: x.top.symbols.equal-blocks
+kind: problem
+cluster: top-symbols
+status: draft
+title: A rule that needs an endless memory
+gist: To compare the lengths of two blocks one has to remember a number of any size, and no finite graph can do
+  this.
+body: |-
+  Let $X$ be the set of all $x\in\{0,1,2\}^{\mathbb Z}$ with this property: whenever a word $0\,1^m2^k\,0$ with $m,k\ge0$ and $m+k\ge1$ occurs in $x$, we have $m=k$.
+
+  (a) Show that $X$ is a subshift.
+
+  (b) Show that $X$ is not a factor of a shift of finite type.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.sofic
+  capability: apply
+  reason: Count the futures of words.
+exercises:
+- atom: top.symbolic.sofic
+  capability: apply
+cue: named
+difficulty:
+- idea

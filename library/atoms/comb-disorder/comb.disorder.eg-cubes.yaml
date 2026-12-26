@@ -14,7 +14,9 @@ body: |-
 
   For $q=2$ and $q=4$ the only nonzero cube is $1$, and $1+1=0$. For $q=7$ the nonzero cubes are $\pm1$, and the sums of two of them are $0$ and $\pm2$. For $q=13$ they are $\pm1$ and $\pm5$, and the sums of two of them are $0$, $\pm2$, $\pm3$, $\pm4$ and $\pm6$.
 
-  For $q=16$ the nonzero cubes are the five elements $u$ with $u^5=1$. Suppose that $u+v=w$ for three of them. Let $\zeta=\frac vu$. Then $1+\zeta=\frac wu$, and $\zeta\ne1$, since $w\ne0$. So $\zeta$ generates the group of the five cubes, and $1+\zeta=\zeta^j$ with $0\le j\le4$. The field with $16$ elements is the smallest one of characteristic $2$ that contains an element of order $5$. So $1,\zeta,\zeta^2,\zeta^3$ are linearly independent over the field with two elements, and $\zeta^4=1+\zeta+\zeta^2+\zeta^3$. For $j=0,1,2,3$ the equation contradicts the independence, and for $j=4$ it gives $\zeta^2+\zeta^3=0$, which contradicts it too.
+  For $q=16$ the nonzero cubes are the five elements $u$ with $u^5=1$. Suppose that $u+v=w$ for three of them, and let $\zeta=\frac vu$. Then $1+\zeta=\frac wu$, so $\zeta^5=1$ and $(1+\zeta)^5=1$. We have $\zeta\ne1$, since $w\ne0$. In this field $1+1=0$, so $(1+\zeta)^4=1+\zeta^4$, and
+  $$1=(1+\zeta)^5=(1+\zeta^4)(1+\zeta)=1+\zeta+\zeta^4+\zeta^5=\zeta+\zeta^4.$$
+  Multiply by $\zeta$. This gives $\zeta=\zeta^2+1$, so $1+\zeta+\zeta^2=0$, and hence $\zeta^3=1$. Together with $\zeta^5=1$ it follows that $\zeta=1$, a contradiction.
 
   *What it shows*
 

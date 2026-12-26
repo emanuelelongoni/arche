@@ -31,6 +31,7 @@ lemma cos_wave (k : ℤ) (x : ℝ) :
     show 2 * (π : ℂ) * Complex.I * (k : ℂ) * x / ↑(1:ℝ) =
       ↑(2*π*k*x) * Complex.I by push_cast; ring, Complex.exp_ofReal_mul_I_re]
   push_cast
+  rfl
 
 lemma eval (c d b : ℂ) (k l : ℤ) (x : ℝ) :
     waves c d b k l x =
@@ -77,7 +78,7 @@ lemma cut (c d b : ℂ) : S (waves c d b 3 6) 5 0 = c + 2*d := by
     split_ifs <;> first | omega | ring
   rw [h]
   simp [waves, e]
-  <;> ring
+  ring
 
 lemma double (x : ℝ) : (Real.cos (2*π*6*x) : ℂ) =
     2 * (Real.cos (2*π*3*x) : ℂ)^2 - 1 := by
@@ -89,7 +90,7 @@ def low := waves 3 (-2) (1/2) 3 6
 def high := waves (-1/4) (-1/2) (1/8) 3 6
 
 lemma low_value (x : ℝ) :
-    low x = ↑(2*(1-Real.cos (2*π*3*x))^2) := by
+    low x = ↑(2*(1-Real.cos (2*π*3*x))^2 : ℝ) := by
   rw [low, eval]
   norm_num only [Int.cast_ofNat]
   rw [double]
@@ -97,7 +98,7 @@ lemma low_value (x : ℝ) :
   ring
 
 lemma high_value (x : ℝ) :
-    high x = ↑((1-Real.cos (2*π*3*x))^2 / 2 - 1) := by
+    high x = ↑((1-Real.cos (2*π*3*x))^2 / 2 - 1 : ℝ) := by
   rw [high, eval]
   norm_num only [Int.cast_ofNat]
   rw [double]
@@ -108,6 +109,7 @@ lemma keep (c : ℂ) :
     S (ContinuousMap.const T c) 5 = ContinuousMap.const T c ∧
     sigma (ContinuousMap.const T c) 5 = ContinuousMap.const T c := by
   have coeff (n : ℤ) : a (ContinuousMap.const T c) n = if n = 0 then c else 0 := by
+    change AddCircle.fourierCoeff (fun _ : T => c) n = _
     simpa [Pi.single_apply] using congrFun (AddCircle.fourierCoeff_const (T := 1) c) n
   constructor <;> apply Unique.averages <;> funext n <;>
     by_cases hn : n = 0 <;> norm_num [sigma, S, coord_poly, coeff, hn, band, w]
@@ -129,11 +131,14 @@ lemma bounds (f : F) (lo hi : ℝ) (h : ∀ x, (f x).im = 0 ∧ lo ≤ (f x).re 
   have hc := contW 5
   have hint := integ (show Continuous (fun t : T => (W 5 t : ℂ) * f (x-t)) by fun_prop)
   rw [← RCLike.im_to_complex, ← RCLike.re_to_complex, ← integral_im hint, ← integral_re hint]
-  simp only [RCLike.im_to_complex, RCLike.re_to_complex, Complex.ofReal_mul_re,
-    Complex.ofReal_mul_im, (h _).1, mul_zero, integral_zero, true_and]
+  have him (t : T) := (h t).1
+  simp only [RCLike.im_to_complex, RCLike.re_to_complex, Complex.mul_re, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, him, zero_mul, mul_zero, add_zero, sub_zero,
+    integral_zero, true_and]
   have total (c : ℝ) : (∫ t, W 5 t * c ∂μ) = c := by
     rw [integral_mul_const, mass (by decide), one_mul]
-  exact ⟨(total lo).symm.le.trans (integral_mono (integ (by fun_prop)) (integ (by fun_prop))
+  have int := integ (show Continuous (fun t : T => W 5 t * (f (x-t)).re) by fun_prop)
+  exact ⟨(total lo).symm.le.trans (integral_mono ((integ hc).mul_const lo) int
     fun t => mul_le_mul_of_nonneg_left (h _).2.1 (hw t)),
-    (integral_mono (integ (by fun_prop)) (integ (by fun_prop))
+    (integral_mono int ((integ hc).mul_const hi)
     fun t => mul_le_mul_of_nonneg_left (h _).2.2 (hw t)).trans (total hi).le⟩

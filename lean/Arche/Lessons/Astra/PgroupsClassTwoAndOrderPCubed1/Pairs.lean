@@ -10,7 +10,7 @@ theorem certificate {G : Type*} [Group G] {p : ℕ} (hp : p.Prime)
     Nat.card (ConjClasses G) = p ^ 2 + p - 1 := by
   classical
   have : Finite G := Nat.finite_of_card_ne_zero (by rw [ord]; exact pow_ne_zero _ hp.ne_zero)
-  letI := Fintype.ofFinite G
+  let _ := Fintype.ofFinite G
   obtain ⟨z, sizes⟩ := (oneElementInOneOut G).2.2 p hp ord na
   -- Burnside for conjugation counts pairs of commuting elements.
   let f (x : G) := Nat.card (centralizer ({x} : Set G))
@@ -26,10 +26,10 @@ theorem certificate {G : Type*} [Group G] {p : ℕ} (hp : p.Prime)
   let T := Finset.univ.filter fun x : G => x ∈ center G
   let U := Finset.univ.filter fun x : G => x ∉ center G
   have t : T.card = p := by
-    rw [← z, Nat.card_eq_fintype_card, Fintype.card_subtype]; rfl
+    rw [← z, Nat.card_eq_fintype_card, Fintype.card_subtype]
   have u : T.card + U.card = p ^ 3 := by
     rw [← ord, Nat.card_eq_fintype_card]
-    exact Finset.card_filter_add_card_filter_not _ _
+    exact Finset.card_filter_add_card_filter_not (fun x : G => x ∈ center G)
   have s : ∑ x ∈ T, f x = T.card * p ^ 3 := by
     rw [← smul_eq_mul]
     refine Finset.sum_eq_card_nsmul fun x hx => ?_

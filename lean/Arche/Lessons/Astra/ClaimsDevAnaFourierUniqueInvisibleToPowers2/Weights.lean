@@ -56,7 +56,7 @@ lemma average (f : F) :
 def sample := waves 3 4 2 1 3
 
 theorem averaged_shares :
-    (∀ x : ℝ, sample x = ↑(3 + 8*Real.cos (2*π*x) + 4*Real.cos (6*π*x))) ∧
+    (∀ x : ℝ, sample x = ↑(3 + 8*Real.cos (2*π*x) + 4*Real.cos (6*π*x) : ℝ)) ∧
     sigma sample 4 = (1/4 : ℂ) • (S sample 0 + S sample 1 + S sample 2 + S sample 3) ∧
     a sample 0 = 3 ∧ a sample 1 = 4 ∧ a sample (-1) = 4 ∧
     a sample 3 = 2 ∧ a sample (-3) = 2 ∧
@@ -142,3 +142,64 @@ lemma bounds (f : F) (lo hi : ℝ) (h : ∀ x, (f x).im = 0 ∧ lo ≤ (f x).re 
     fun t => mul_le_mul_of_nonneg_left (h _).2.1 (hw t)),
     (integral_mono int ((integ hc).mul_const hi)
     fun t => mul_le_mul_of_nonneg_left (h _).2.2 (hw t)).trans (total hi).le⟩
+
+def dirichlet := poly (band 5) (fun _ => 1)
+
+lemma signed : dirichlet ((1/2 : ℝ) : T) = -1 := by
+  have he (n : ℤ) : e n ((1/2 : ℝ) : T) = (-1 : ℂ)^n := by
+    rw [e, AddCircle.fourier_coe_apply, ← Complex.exp_pi_mul_I, ← Complex.exp_intCast_mul]
+    push_cast
+    congr 1
+    ring
+  have list : band 5 = {-5,-4,-3,-2,-1,0,1,2,3,4,5} := by decide
+  simp only [dirichlet, poly, list, sum_apply, smul_apply, smul_eq_mul, he]
+  norm_num [Finset.sum_insert]
+
+lemma convolution (f : F) (x : T) :
+    (∫ t, dirichlet t * f (x-t) ∂μ) = S f 5 x := by
+  rw [← integral_sub_left_eq_self _ μ x]
+  simp only [dirichlet, S, poly, sum_apply, smul_apply,
+    smul_eq_mul, sub_sub_cancel, Finset.sum_mul]
+  rw [integral_finsetSum _ (fun i _ => integ (by fun_prop))]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [charSub, a, AddCircle.fourierCoeff, smul_eq_mul]
+  rw [← integral_mul_const]
+  apply integral_congr_ae
+  filter_upwards with y
+  unfold e
+  ring
+
+theorem both_weights :
+    (∀ c : ℂ, S (ContinuousMap.const T c) 5 = ContinuousMap.const T c ∧
+      sigma (ContinuousMap.const T c) 5 = ContinuousMap.const T c) ∧
+    (∀ f : F, (∫ t, S f 5 t ∂μ) = (∫ t, f t ∂μ) ∧
+      (∫ t, sigma f 5 t ∂μ) = (∫ t, f t ∂μ)) ∧
+    (∀ x, (low x).im = 0 ∧ 0 ≤ (low x).re) ∧ S low 5 0 = -1 ∧
+    (∀ x, (high x).im = 0 ∧ ‖high x‖ ≤ 1) ∧ ‖S high 5 0‖ > 1 ∧
+    (∀ (f : F) (lo hi : ℝ), (∀ x, (f x).im = 0 ∧ lo ≤ (f x).re ∧ (f x).re ≤ hi) →
+      ∀ x, (sigma f 5 x).im = 0 ∧ lo ≤ (sigma f 5 x).re ∧ (sigma f 5 x).re ≤ hi) ∧
+    (∫ t, dirichlet t ∂μ) = 1 ∧ dirichlet ((1/2 : ℝ) : T) = -1 ∧
+    (∫ t, W 5 t ∂μ) = 1 ∧ (∀ t, 0 ≤ W 5 t) := by
+  refine ⟨keep, means, ?_, ?_, ?_, ?_, bounds, ?_, signed, mass (by decide), ?_⟩
+  · intro x
+    obtain ⟨r, rfl, _, _⟩ := reprT x
+    rw [low_value, Complex.ofReal_im, Complex.ofReal_re]
+    exact ⟨rfl, by positivity⟩
+  · rw [low, cut]
+    norm_num
+  · intro x
+    obtain ⟨r, rfl, _, _⟩ := reprT x
+    rw [high_value, Complex.ofReal_im, Complex.norm_real, Real.norm_eq_abs]
+    refine ⟨rfl, abs_le.mpr ⟨?_, ?_⟩⟩
+    · nlinarith [sq_nonneg (1-Real.cos (2*π*3*r))]
+    · nlinarith [Real.cos_le_one (2*π*3*r), Real.neg_one_le_cos (2*π*3*r)]
+  · rw [high, cut, show (-1/4 : ℂ) + 2 * (-1/2) = -(5/4) by ring]
+    norm_num [norm_div]
+  · rw [← avg, dirichlet, coord_poly]
+    norm_num [band]
+  · intro t
+    unfold W
+    positivity
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Weights

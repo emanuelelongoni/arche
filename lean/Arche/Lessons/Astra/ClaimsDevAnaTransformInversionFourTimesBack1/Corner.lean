@@ -63,14 +63,17 @@ private lemma transform (w : ℝ) : 𝓕 corner w = profile w := by
     unfold a b
     ring_nf
     simp [Complex.I_sq]
-    <;> ring
+    ring
 
 private lemma ic : Integrable corner := by
+  unfold corner
   simpa only [neg_mul] using (mass (2 * π) (by positivity)).1
 
 private lemma ip : Integrable profile := by
-  simpa only [profile, one_div, mul_inv] using
+  have h : Integrable (fun w : ℝ => ((π⁻¹ * (1 + w^2)⁻¹ : ℝ) : ℂ)) :=
     (integrable_inv_one_add_sq.const_mul π⁻¹).ofReal
+  unfold profile
+  simpa only [one_div, mul_inv] using h
 
 private lemma inverse (x : ℝ) : 𝓕 profile x = corner x := by
   have h := ic.fourierInv_fourier_eq (by rw [show 𝓕 corner = profile from funext transform]; exact ip)
@@ -82,9 +85,9 @@ private lemma cosine (x : ℝ) :
     (∫ w : ℝ, cos (2 * π * w * x) / (1 + w^2)) = π * exp (-2 * π * |x|) := by
   let g (w : ℝ) := Complex.exp (↑(-2 * π * w * x) * I) * profile w
   have hi : Integrable g := by
-    refine ip.mono' (by unfold g profile; fun_prop) ?_
+    refine ip.norm.mono' (by unfold g profile; fun_prop) ?_
     filter_upwards with w
-    simp [g, norm_mul, Complex.norm_exp]
+    simp [g, Complex.norm_exp]
   have hg : (∫ w, g w) = corner x := by
     rw [← inverse, fourier_real_eq_integral_exp_smul]
     rfl
@@ -95,7 +98,7 @@ private lemma cosine (x : ℝ) :
   change _ = π * (g w).re
   unfold g profile
   rw [Complex.mul_re, Complex.ofReal_im, Complex.ofReal_re, Complex.exp_ofReal_mul_I_re,
-    neg_mul, neg_mul, neg_mul, cos_neg]
+    neg_mul, neg_mul, neg_mul, cos_neg, mul_zero, sub_zero]
   field_simp [Real.pi_ne_zero]
 
 private lemma square : (∫ w : ℝ, 1 / (1 + w^2)^2) = π / 2 := by
@@ -130,6 +133,7 @@ private lemma square : (∫ w : ℝ, 1 / (1 + w^2)^2) = π / 2 := by
       push_cast
       have np : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
       field_simp
+      norm_num
 
 theorem certificate :
     (∀ w : ℝ, 𝓕 (fun x : ℝ => (exp (-2 * π * |x|) : ℂ)) w =

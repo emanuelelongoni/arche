@@ -82,10 +82,9 @@ private lemma factor {a : ℝ} (f : 𝓢(ℝ, ℂ)) (ha : f a = 0) :
     obtain ⟨D,hD⟩ := ih
     refine ⟨C + ((n : ℝ)+1)*D, fun x => ?_⟩
     have eq := congrFun (leibniz hg e n) x
-    dsimp only at eq
-    rw [← eq_sub_of_add_eq eq.symm]
+    rw [eq_sub_of_add_eq eq.symm]
     refine le_trans (mul_le_mul_of_nonneg_left (norm_sub_le _ _) (by positivity)) ?_
-    rw [mul_add, norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity : 0 < (n : ℝ)+1),
+    rw [mul_add, norm_smul,Real.norm_eq_abs ((n:ℝ)+1),abs_of_pos (by positivity : 0 < (n : ℝ)+1),
       mul_left_comm _ ((n:ℝ)+1)]
     exact add_le_add (hC x) (mul_le_mul_of_nonneg_left (hD x) (by positivity))
 
@@ -95,8 +94,7 @@ private lemma cutoff (a : ℝ) :
   have hc : HasCompactSupport (fun x => (u x : ℂ)) :=
     u.hasCompactSupport.comp_left Complex.ofReal_zero
   have hs : ContDiff ℝ ∞ (fun x => (u x : ℂ)) := by
-    have := u.contDiff (n := ∞)
-    fun_prop
+    exact Complex.ofRealCLM.contDiff.comp (u.contDiff (n := ⊤))
   refine ⟨hc.toSchwartzMap hs,?_⟩
   filter_upwards [u.eventuallyEq_one] with x hx
   change (u x : ℂ) = 1
@@ -105,4 +103,37 @@ private lemma cutoff (a : ℝ) :
 def coordinate (f : 𝓢(ℝ, ℂ)) := smulLeftCLM ℂ (fun x : ℝ => x) f
 lemma coordinate_apply (f : 𝓢(ℝ, ℂ)) (x : ℝ) : coordinate f x = x • f x :=
   smulLeftCLM_apply_apply (by fun_prop) f x
+
+theorem certificate (S : 𝓢(ℝ, ℂ) →ₗ[ℂ] 𝓢(ℝ, ℂ))
+    (hD : ∀ f, S (derivCLM ℂ ℂ f) = derivCLM ℂ ℂ (S f))
+    (hX : ∀ f, S (coordinate f) = coordinate (S f)) :
+    ∃ c : ℂ, ∀ f, S f = c • f := by
+  have vanish (a : ℝ) (f : 𝓢(ℝ, ℂ)) (h : f a = 0) : S f a = 0 := by
+    obtain ⟨g,e⟩ := factor f h
+    have eq : f = coordinate g - (a:ℂ) • g := by
+      ext x
+      simp only [e,coordinate_apply,sub_apply,smul_apply,sub_smul,Complex.real_smul,smul_eq_mul]
+    rw [eq,map_sub,map_smul,hX]
+    simp [coordinate_apply,Complex.real_smul]
+  choose b hb using cutoff
+  let c (x : ℝ) := S (b x) x
+  have point (f : 𝓢(ℝ, ℂ)) (x : ℝ) : S f x = f x * c x := by
+    have e : b x x = 1 := (hb x).eq_of_nhds
+    have h := vanish x (f - f x • b x) (by simp [e])
+    simpa [map_sub,map_smul,sub_eq_zero,c] using h
+  have dc (x : ℝ) : HasDerivAt c 0 x := by
+    have he : c =ᶠ[𝓝 x] S (b x) := by
+      filter_upwards [hb x] with y hy
+      rw [point,show b x y = 1 from hy,one_mul]
+    have dz : deriv (b x) x = 0 := ((hasDerivAt_const x (1:ℂ)).congr_of_eventuallyEq (hb x)).deriv
+    have d := (S (b x)).hasDerivAt x
+    rw [← derivCLM_apply ℂ,← hD,point,derivCLM_apply,dz,zero_mul] at d
+    exact d.congr_of_eventuallyEq he
+  refine ⟨c 0, fun f => ?_⟩
+  ext x
+  have e := is_const_of_deriv_eq_zero (fun t => (dc t).differentiableAt)
+    (fun t => (dc t).deriv) x 0
+  simp [point,e,mul_comm]
+
+end Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack1.Commute
 

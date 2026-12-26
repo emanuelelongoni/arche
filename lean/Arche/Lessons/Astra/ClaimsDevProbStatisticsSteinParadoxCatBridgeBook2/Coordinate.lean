@@ -30,7 +30,7 @@ theorem worse (hu : U 3 < 0.18) (hh : 3 * H 3 = 1 - U 3) :
   have sub (x : V) : (delta 1 x 0 - 3)^2 =
       ((x 0 - 3)^2 - 2 * ((x 0 - 3) * h x 0)) + (h x 0)^2 := by
     have he : delta 1 x 0 - 3 = (x 0 - 3) - h x 0 := by
-      simpa [axis] using delta_sub (θ := axis 3) (σ := 1) x 0
+      simpa [axis,show (3:ℝ) - 2 = 1 by norm_num] using delta_sub (θ := axis 3) (σ := 1) x 0
     rw [he]; ring
   have mid : Integrable (fun x => (x 0 - 3)^2 - 2 * ((x 0 - 3) * h x 0)) (μ 3) :=
     md.sub (mc.1.const_mul _)

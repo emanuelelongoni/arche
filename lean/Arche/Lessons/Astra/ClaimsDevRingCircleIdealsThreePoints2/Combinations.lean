@@ -81,7 +81,7 @@ private theorem outside :
   · obtain ⟨t,rfl⟩ := exists_angle ha
     have he := (mem_zeros hn (Complex.exp_ne_zero (t * Complex.I))).mp (by simp [hz])
     change val t (2 - cos 1 : Trig) = 0 at he
-    rw [← one_add_one_eq_two] at he
+    rw [← one_add_one_eq_two, Subalgebra.coe_sub, Subalgebra.coe_add, Subalgebra.coe_one, map_sub, map_add, map_one] at he
     norm_num at he
     have h : (2 : ℝ) - Real.cos t = 0 := by exact_mod_cast he
     linarith [Real.cos_le_one t]
@@ -105,7 +105,8 @@ theorem whole_ring :
   have he : ev a ha (2 - cos 1 : Trig) = 0 := (mem_zeros hn ha).mp (by simp [hz])
   refine ⟨criterion, hh, Degree.circle, ⟨a,ha,ho,hr,hne,hz,?_⟩, by ring, ?_, ?_, ?_, ?_⟩
   · rw [zeros_mul hn Lengths.sin_ne_zero, hz]
-    exact inf_eq_left.mpr (Multiset.le_add_right _ _)
+    ext x
+    rw [Multiset.count_inter, Multiset.count_add, min_eq_left (Nat.le_add_right _ _)]
   · exact (criterion _ _).not.mpr (not_not.mpr ⟨_,Complex.exp_ne_zero _,hh⟩)
   · intro z
     refine ⟨z * cos 1,z * sin 1,?_⟩

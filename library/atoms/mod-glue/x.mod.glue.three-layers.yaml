@@ -1,0 +1,32 @@
+id: x.mod.glue.three-layers
+kind: problem
+cluster: mod-glue
+status: draft
+title: Build a tower
+gist: Find the towers over the integers for given layers, decide which chains of a nilpotent operator can be built,
+  and compute the second extension group over Z/4.
+body: |-
+  (a) Over $\mathbb Z$ let $X$ be $\mathbb Z$ with the submodule $A=2\mathbb Z$, so $B=\mathbb Z/2$, and let $Y=\mathbb Z/4$ be the extension of $C=\mathbb Z/2$ by $B$. Find a tower.
+
+  (b) Let $K$ be a field. Over $K[t]/(t^2)$ let $A=B=C=K$, on which $t$ acts as $0$, and let $X=Y=K[t]/(t^2)$. Is there a tower? Is there one over $K[t]$?
+
+  (c) Compute $\operatorname{Ext}^n(\mathbb Z/2,\mathbb Z/2)$ over the ring $\mathbb Z/4$ for all $n\ge0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.towers
+  capability: apply
+  reason: Towers and the obstruction.
+- atom: mod.homological.resolution
+  capability: apply
+  reason: The groups of higher degree.
+exercises:
+- atom: mod.glue.towers
+  capability: apply
+- atom: mod.homological.resolution
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

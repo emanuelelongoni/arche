@@ -1,0 +1,32 @@
+id: mod.glue.six-left
+kind: statement
+cluster: mod-glue
+status: draft
+title: The sequence goes on to the left
+gist: The sequence of the tensor products with M is continued to the left by the parts that are lost, and a module
+  is flat exactly if these parts are 0.
+body: |-
+  Let $R$ be a commutative ring, $0\to A\to B\to C\to0$ an exact sequence of $R$-modules, and $M$ an $R$-module.
+
+  (a) There is an exact sequence
+  $$\operatorname{Tor}_1(M,A)\to\operatorname{Tor}_1(M,B)\to\operatorname{Tor}_1(M,C)\to M\otimes A\to M\otimes B\to M\otimes C\to0 .$$
+
+  (b) $M$ is flat if and only if $\operatorname{Tor}_1(M,C)=0$ for every module $C$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.common
+  capability: read
+  reason: Tor in degree 1 as a kernel.
+relations:
+- relation: specialises
+  target: mod.homological.long
+  reason: The last six terms, with one projective module.
+- relation: generalises
+  target: mod.scalars.lost
+  reason: For M = R/r with r no zero divisor the lost elements of A are found from the elements of C that r kills.
+- relation: illuminates
+  target: mod.homological.flat
+  reason: The equivalence of flat and of Tor equal to 0, without a resolution.

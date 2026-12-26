@@ -1,0 +1,46 @@
+id: x.mod.glue.corner.solution
+kind: solution
+cluster: mod-glue
+status: draft
+title: One number, two numbers, no common eigenvalue
+gist: The first corner can be cleared exactly for t = 0, the second for a+d = 0 and c = 0, and all corners can be
+  cleared exactly if the two blocks have no common eigenvalue.
+body: |-
+  *The answer*
+
+  (a) For $t=0$. (b) For $c=0$ and $a+d=0$, and there are two dimensions. (c) If $A$ and $B$ have no common eigenvalue.
+
+  *The argument*
+
+  *Step 1.* With $Y=\begin{pmatrix}y_1\\y_2\end{pmatrix}$ we get $NY=\begin{pmatrix}y_2\\0\end{pmatrix}$. So the corner can be cleared if and only if $t=0$. The row $Z=(0,1)$ satisfies $ZN=0=BZ$, and $\operatorname{tr}(ZX)=t$.
+
+  *Step 2.* The matrices $Z$ with $ZN=NZ$ are the $p+qN$ with $p,q\in K$. We have $\operatorname{tr}(X)=a+d$ and $\operatorname{tr}(NX)=c$. So by [[mod.glue.corner]] (c) the corner can be cleared if and only if $a+d=0$ and $c=0$. By (b) the classes form a space of dimension $2$.
+
+  *Step 3.* We have $u'=Ax+Xy-YBy=Au+(AY+X-YB)y=Au$. By [[x.lin.bilinear.equation]] (b) the equation $AY-YB=-X$ can be solved for every $X$ if $A$ and $B$ have no common eigenvalue. If they have one, then by the same part it does not have exactly one solution for every right side. The map $Y\mapsto AY-YB$ goes from a space of finite dimension to itself, so it is then not surjective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.glue.corner
+requires:
+- atom: mod.glue.corner
+  capability: apply
+  reason: Parts (b) and (c).
+- atom: x.lin.bilinear.equation
+  capability: apply
+  reason: The case without a common eigenvalue.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $Y=\begin{pmatrix}y_1\\y_2\end{pmatrix}$ we get $NY=\begin{pmatrix}y_2\\0\end{pmatrix}$.
+  title: A column
+- id: s2
+  output: The matrices $Z$ with $ZN=NZ$ are the $p+qN$ with $p,q\in K$.
+  title: A square
+- id: s3
+  output: We have $u'=Ax+Xy-YBy=Au+(AY+X-YB)y=Au$.
+  title: Differential equations

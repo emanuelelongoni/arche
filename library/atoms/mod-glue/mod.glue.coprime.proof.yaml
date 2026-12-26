@@ -1,0 +1,26 @@
+id: mod.glue.coprime.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: One is a sum of two killers
+gist: Both summands of 1 kill the class of the extension.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $1=i+j$ with $i\in I$ and $j\in J$. By [[mod.glue.move]] $i$ times the class of an extension $E$ is the class of $iE$, formed with the map $i=0$ on $A$. This map can be extended to $E$ by $0$, so $iE$ splits. In the same way $j$ times the class of $E$ is the class of $Ej$, formed with the map $j=0$ on $C$. This map can be lifted by $0$, so $Ej$ splits. So the class of $E$ is $i$ times itself plus $j$ times itself, which is $0$. In the example take $I=(m)$ and $J=(n)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.coprime
+requires:
+- atom: mod.glue.move
+  capability: apply
+  reason: A scalar on A and the same scalar on C act alike on the class.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $1=i+j$ with $i\in I$ and $j\in J$.
+  title: Both kill the class

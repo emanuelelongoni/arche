@@ -1,0 +1,39 @@
+id: mod.glue.as-many.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: As many relations as generators
+gist: The relations of a torsion module have a basis with as many members as there are generators, so the two middle
+  terms of an exact sequence have the same size.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\pi:R^n\to C$ be surjective with the kernel $K$. By [[mod.pid.submodule-free]] $K$ has a basis with $l\le n$ elements. It contains $cR^n$, because $c$ kills $C$. So $K$ contains the $n$ independent elements $ce_1,\dots,ce_n$. A module with a basis of $l$ elements does not contain more than $l$ independent elements, since one can calculate in the space of dimension $l$ over the field of fractions. So $l=n$.
+
+  *Step 2.* By [[mod.exact.hom]] and the definition of $\operatorname{Ext}$ the sequence
+  $$0\to\operatorname{Hom}(C,A)\to\operatorname{Hom}(R^n,A)\to\operatorname{Hom}(K,A)\to\operatorname{Ext}(C,A)\to0$$
+  is exact, where the map in the middle is the restriction. By Step 1 the two terms in the middle are both isomorphic to $A^n$. So the restriction is an additive map between two groups with the same finite number of elements, or between two spaces with the same finite dimension. Its kernel and its cokernel then have the same number of elements or the same dimension. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.as-many
+requires:
+- atom: mod.pid.submodule-free
+  capability: apply
+  reason: The module of the relations has a basis.
+- atom: mod.exact.hom
+  capability: apply
+  reason: The left part of the sequence is exact.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\pi:R^n\to C$ be surjective with the kernel $K$.
+  title: The relations have as many basis elements
+- id: s2
+  output: By [[mod.exact.hom]] and the definition of $\operatorname{Ext}$ the sequence $0\to\operatorname{Hom}(C,A)\to\operatorname{Hom}(R^n,A)\to\operatorname{Hom}(K,A)\to\operatorname{Ext}(C,A)\to0$.
+  title: Four terms
+  after:
+  - s1

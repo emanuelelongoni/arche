@@ -1,0 +1,48 @@
+id: x.mod.glue.rules.solution
+kind: solution
+cluster: mod-glue
+status: draft
+title: Two and two, multiples of four, four
+gist: In both cases one class splits and one is cyclic of order 8, an element of order 4 arises exactly for multiples
+  of 4, and there are four classes.
+body: |-
+  *The answer*
+
+  (a) Two classes each time, with the middle groups $\mathbb Z/2\oplus\mathbb Z/4$ and $\mathbb Z/8$. (b) For the multiples of $4$. (c) Four.
+
+  *The argument*
+
+  *Step 1.* For $\mathbb Z/4$ on $\mathbb Z/2$ the rules are $4x=0$ and $4x=1$, and $4\cdot\mathbb Z/2=0$, so there are two classes. The first one splits. In the second one $x$ has the order $8$, and the group has $8$ elements. For $\mathbb Z/2$ on $\mathbb Z/4$ the rules are $2x=a$ with $a$ modulo $2$. The rule $2x=0$ gives the split extension, and with $2x=1$ the element $x$ has the order $8$.
+
+  *Step 2.* The group is $\mathbb Z\oplus\mathbb Z/g$, where $g$ is the greatest common divisor of $a$ and $12$. It has an element of order $4$ if and only if $4$ divides $g$, that is, if $4$ divides $a$.
+
+  *Step 3.* By [[mod.glue.as-many]] one may count the homomorphisms from $\mathbb Z/4\oplus\mathbb Z/6$ to $\mathbb Z/2$. The two generators can be sent to $0$ or $1$ each, since $4$ and $6$ are even. So there are four. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.glue.rules
+requires:
+- atom: mod.glue.one-rule
+  capability: apply
+  reason: Rules, classes and the middle group over the integers.
+- atom: mod.glue.as-many
+  capability: apply
+  reason: Classes are counted by maps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\mathbb Z/4$ on $\mathbb Z/2$ the rules are $4x=0$ and $4x=1$, and $4\cdot\mathbb Z/2=0$, so there
+    are two classes.
+  title: Eight elements
+- id: s2
+  output: The group is $\mathbb Z\oplus\mathbb Z/g$, where $g$ is the greatest common divisor of $a$ and $12$.
+  title: Order four
+- id: s3
+  output: By [[mod.glue.as-many]] one may count the homomorphisms from $\mathbb Z/4\oplus\mathbb Z/6$ to $\mathbb
+    Z/2$.
+  title: Count maps

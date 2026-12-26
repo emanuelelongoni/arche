@@ -1,0 +1,31 @@
+id: mod.glue.corner
+kind: statement
+cluster: mod-glue
+status: draft
+title: The corner of a block matrix
+gist: The block matrices with fixed diagonal blocks are the extensions of one operator by another, and what remains
+  of the corner after all shears is seen by traces.
+body: |-
+  Let $K$ be a field, $A$ an $m\times m$ and $B$ an $n\times n$ matrix over $K$ with $m,n\ge1$. Regard $K^m$ and $K^n$ as $K[t]$-modules on which $t$ acts by $A$ and by $B$. For an $m\times n$ matrix $X$ let $E_X$ be $K^{m+n}$, on which $t$ acts by
+  $$M_X=\begin{pmatrix}A&X\\0&B\end{pmatrix}.$$
+
+  (a) $E_X$ is an extension of $K^n$ by $K^m$, and every extension of $K^n$ by $K^m$ is equivalent to some $E_X$. The extensions $E_X$ and $E_{X'}$ are equivalent if and only if $X-X'=AY-YB$ for some $m\times n$ matrix $Y$. The sum of the two extensions is equivalent to $E_{X+X'}$.
+
+  (b) The space of all $X$ modulo the matrices $AY-YB$ has the same dimension as the space of all $Y$ with $AY=YB$.
+
+  (c) $X$ has the form $AY-YB$ if and only if $\operatorname{tr}(ZX)=0$ for all $n\times m$ matrices $Z$ with $ZA=BZ$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: Extensions and equivalence.
+- atom: lin.invariant.blocks
+  capability: read
+  reason: An invariant subspace gives a block matrix.
+relations:
+- relation: specialises
+  target: mod.exact.extensions
+  reason: Modules over the polynomials in one variable, with a basis over the field.

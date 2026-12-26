@@ -1,0 +1,30 @@
+id: mod.glue.as-many
+kind: statement
+cluster: mod-glue
+status: draft
+title: As many extensions as maps
+gist: Over a principal ideal domain a finitely generated torsion module C has as many classes of extensions by a
+  finite module A as there are linear maps from C to A.
+body: |-
+  Let $R$ be a principal ideal domain and $C$ a finitely generated $R$-module such that $cC=0$ for some $c\ne0$ in $R$. Let $A$ be an $R$-module.
+
+  (a) If $A$ has finitely many elements, then $\operatorname{Ext}(C,A)$ and $\operatorname{Hom}(C,A)$ have the same finite number of elements.
+
+  (b) If $R$ contains a field $k$ and $A$ has finite dimension over $k$, then $\operatorname{Ext}(C,A)$ and $\operatorname{Hom}(C,A)$ have the same finite dimension over $k$.
+
+  The condition on $A$ is needed. For $C=\mathbb Z/6$ and $A=\mathbb Z$ there are six classes and only the map $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: The group Ext(C,A).
+- atom: mod.pid.submodule-free
+  capability: read
+  reason: Submodules of free modules have bases.
+relations:
+- relation: illuminates
+  target: mod.exact.eg-extensions
+  reason: For cyclic groups both numbers are the greatest common divisor of the orders.

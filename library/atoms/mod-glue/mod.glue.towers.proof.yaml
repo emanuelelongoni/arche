@@ -1,0 +1,49 @@
+id: mod.glue.towers.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: Extend by X and divide by A
+gist: The towers are the extensions of C by X, and dividing by A is the change of the bottom along X → B.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $E$ be an extension of $C$ by $X$. The map $E\to qE$, $e\mapsto[(0,e)]$, is surjective, because $[(b,e)]=[(0,x+e)]$ for $q(x)=b$. Its kernel consists of the $e\in X$ with $q(e)=0$, that is, of $A$. So $E/A\cong qE$, and this isomorphism commutes with the maps from $B$ and to $C$. So $E$ is a tower if and only if $qE$ is equivalent to $Y$. By [[mod.glue.move]] $E\mapsto qE$ is on classes the map $\operatorname{Ext}^1(C,X)\to\operatorname{Ext}^1(C,B)$ that $q$ induces.
+
+  *Step 2.* Part (a) holds. By Step 1 a tower exists if and only if the class of $Y$ lies in the image of $\operatorname{Ext}^1(C,X)\to\operatorname{Ext}^1(C,B)$. By [[mod.homological.long]] this image is the kernel of $\delta$.
+
+  *Step 3.* Part (b) holds. If $K$ is projective, the map in Step 1 is surjective by [[mod.glue.six]]. Over a principal ideal domain take $P=R^n$. Then $K$ has a basis by [[mod.pid.submodule-free]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.towers
+requires:
+- atom: mod.glue.move
+  capability: apply
+  reason: The change of the bottom of an extension.
+- atom: mod.homological.long
+  capability: apply
+  reason: Exactness at the extensions of C by B.
+- atom: mod.glue.six
+  capability: apply
+  reason: If the relations are projective, the last map is surjective.
+- atom: mod.pid.submodule-free
+  capability: apply
+  reason: Over a principal ideal domain the relations have a basis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $E$ be an extension of $C$ by $X$.
+  title: Dividing by A
+- id: s2
+  output: Part (a) holds.
+  title: The obstruction
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Projective relations
+  after:
+  - s1

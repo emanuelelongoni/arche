@@ -1,0 +1,61 @@
+id: mod.glue.among-groups.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: Cut an alternating map in half
+gist: The two recipes for the sum give the same set of pairs, and an alternating map is the difference of a bilinear
+  map and its mirror image if the summands are put in an order.
+body: |-
+  *The argument*
+
+  *Step 1.* Two extensions with commutative middle groups are equivalent as groups if and only if they are equivalent as $\mathbb Z$-modules, since homomorphisms of abelian groups are linear over $\mathbb Z$. So the map in (a) is well defined and injective. In both recipes the sum consists of the pairs over the same element of $Q$ modulo all $(a,-a)$. So the map is a homomorphism, by [[mod.homological.baer-sum]] and [[grp.cohomology.baer-sum]].
+
+  *Step 2.* As $Q$ acts trivially, all extensions that belong to $H^2(Q,A)$ are central. By [[grp.extensions.commutator-pairing]] the map to $\operatorname{Alt}(Q,A)$ is a homomorphism, and it is $0$ at a class if and only if the middle group is commutative. This is the image in (a).
+
+  *Step 3.* Part (b) holds. Let $Q=\bigoplus_{i\in I}Q_i$ with cyclic groups $Q_i$, and choose a total order on $I$. For $x\in Q$ let $x_i$ be the component in $Q_i$. Let $\beta\in\operatorname{Alt}(Q,A)$, and let
+  $$f(x,y)=\sum_{i>j}\beta(x_i,y_j).$$
+  The sum is finite, and $f$ is bilinear. For a trivial action a bilinear map is a normalised cocycle. From $\beta(x+y,x+y)=0$ we get $\beta(y,x)=-\beta(x,y)$. So
+  $$f(x,y)-f(y,x)=\sum_{i>j}\beta(x_i,y_j)+\sum_{i>j}\beta(x_j,y_i)=\sum_{i\ne j}\beta(x_i,y_j)=\beta(x,y)-\sum_i\beta(x_i,y_i).$$
+  In the cyclic group $Q_i$ both $x_i$ and $y_i$ are multiples of one element $g$, and $\beta(rg,sg)=rs\,\beta(g,g)=0$. So the difference is $\beta(x,y)$.
+
+  *Step 4.* Part (c) holds. A finite abelian group is a direct sum of cyclic groups [[mod.pid.structure]], and all groups in question are finite. So $H^2(Q,A)$ modulo the image of $\operatorname{Ext}(Q,A)$ is isomorphic to $\operatorname{Alt}(Q,A)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.among-groups
+requires:
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: The middle group is commutative exactly if the alternating map is 0.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Classes of extensions are classes of cocycles.
+- atom: grp.cohomology.baer-sum
+  capability: apply
+  reason: The bijection with cocycles carries the sum of extensions to the sum.
+- atom: mod.pid.structure
+  capability: apply
+  reason: A finite abelian group is a direct sum of cyclic groups.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two extensions with commutative middle groups are equivalent as groups if and only if they are equivalent
+    as $\mathbb Z$-modules, since homomorphisms of abelian groups are linear over $\mathbb Z$.
+  title: The same sum
+- id: s2
+  output: As $Q$ acts trivially, all extensions that belong to $H^2(Q,A)$ are central.
+  title: The image
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Half of an alternating map
+- id: s4
+  output: Part (c) holds.
+  title: Count
+  after:
+  - s2
+  - s3

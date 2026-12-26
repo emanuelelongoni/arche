@@ -1,0 +1,56 @@
+id: x.mod.glue.sum.solution
+kind: solution
+cluster: mod-glue
+status: draft
+title: Five, three times, always, by a sign
+gist: The sum obeys 6z = 5 and is isomorphic to Z, three copies split, multiplication by n is 0 on C, and the sign
+  on A gives the negative class.
+body: |-
+  *The answer*
+
+  (a) $6z=5$, and only $0$. (b) At three copies.
+
+  *The argument*
+
+  *Step 1.* The elements $x$ and $y$ lie over the same element $1$ of $\mathbb Z/6$. So $z=[(x,y)]$ belongs to the sum, and $6z=[(2,3)]=[(5,0)]$, since $[(0,3)]=[(3,0)]$. The sum is the extension of the rule $6z=5$. Its middle group is $\mathbb Z$ by [[mod.glue.one-rule]], so only $0$ has a finite order. The element $3x-1$ of order $2$ lies over $3$ and has no partner over $3$ in the second extension with which the double becomes $0$.
+
+  *Step 2.* In the same way the $k$-fold sum belongs to the rule $6z=2k$. By [[mod.glue.one-rule]] it splits if and only if $6$ divides $2k$, and this holds first for $k=3$.
+
+  *Step 3.* Multiplication by $n$ is $0$ on $C$, because the order of each element divides $n$. By [[mod.glue.move]] $n$ times the class of $E$ is the class of $En$, formed with the map $0$ on $C$. This map can be lifted to $E$, so the extension splits.
+
+  *Step 4.* Let $w:P\to E$ be a lift that gives $u:K\to A$. With the new inclusion the same lift sends $x\in K$ to the element $u(x)$ of $E$, which is now the image of $-u(x)$. So the class is given by $-u$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.glue.sum
+requires:
+- atom: mod.homological.baer-sum
+  capability: apply
+  reason: Pairs over the same element.
+- atom: mod.glue.one-rule
+  capability: apply
+  reason: The group of a rule, and which rules are the same way.
+- atom: mod.glue.move
+  capability: apply
+  reason: Part (d), on scalars.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The elements $x$ and $y$ lie over the same element $1$ of $\mathbb Z/6$.
+  title: The sum
+- id: s2
+  output: In the same way the $k$-fold sum belongs to the rule $6z=2k$.
+  title: Repeat
+  after:
+  - s1
+- id: s3
+  output: Multiplication by $n$ is $0$ on $C$, because the order of each element divides $n$.
+  title: The number of elements
+- id: s4
+  output: Let $w:P\to E$ be a lift that gives $u:K\to A$.
+  title: The sign

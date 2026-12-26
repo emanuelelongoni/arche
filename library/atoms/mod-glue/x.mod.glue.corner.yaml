@@ -1,0 +1,34 @@
+id: x.mod.glue.corner
+kind: problem
+cluster: mod-glue
+status: draft
+title: Clear the corner
+gist: Decide by a trace which corners can be cleared for one small block, and separate two coupled differential
+  equations by a shear.
+body: |-
+  Let $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ over a field $K$.
+
+  (a) For $A=N$, $B=(0)$ and $X=\begin{pmatrix}s\\t\end{pmatrix}$, for which $s,t$ is there $Y$ with $AY-YB=X$? Find a matrix $Z$ that shows it for the others.
+
+  (b) Do the same for $A=B=N$ and $X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. How many dimensions has the space of the classes?
+
+  (c) Let $A,B,X$ be complex matrices, and let $x$ and $y$ be columns of differentiable functions with $x'=Ax+Xy$ and $y'=By$. Suppose that $AY-YB=-X$. Show that $u=x-Yy$ satisfies $u'=Au$. For which $A$ and $B$ is there such a $Y$ for every $X$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.corner
+  capability: apply
+  reason: Shears, traces and the count.
+- atom: mod.glue.fits
+  capability: apply
+  reason: Similar matrices are related by a shear.
+exercises:
+- atom: mod.glue.corner
+  capability: apply
+- atom: mod.glue.fits
+  capability: apply
+cue: named
+difficulty:
+- coordination

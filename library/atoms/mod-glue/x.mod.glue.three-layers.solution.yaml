@@ -1,0 +1,47 @@
+id: x.mod.glue.three-layers.solution
+kind: solution
+cluster: mod-glue
+status: draft
+title: The integers again, no, yes, and always two elements
+gist: The integers with a finer division are a tower, a chain of length three needs t² ≠ 0, and over Z/4 all groups
+  have two elements.
+body: |-
+  *The answer*
+
+  (a) $E=\mathbb Z$ with $X=2\mathbb Z$ and $A=4\mathbb Z$. (b) No, and yes. (c) Two elements for every $n$.
+
+  *The argument*
+
+  *Step 1.* The group $2\mathbb Z$ with the subgroup $4\mathbb Z$ is isomorphic to $\mathbb Z$ with $2\mathbb Z$. We have $E/X\cong\mathbb Z/2$ and $E/A=\mathbb Z/4$ with the subgroup $X/A=\{0,2\}$.
+
+  *Step 2.* Let $E$ be a tower and $e\in E$ an element over $1\in C$. In $E/A\cong Y$ the element $te$ is not $0$, and it lies in $X/A=B$. So $te\in X$ is not in $A$. In $X=K[t]/(t^2)$ the elements outside of $A=(t)$ are not killed by $t$. So $t^2e\ne0$. Over $K[t]/(t^2)$ this is impossible. Over $K[t]$ the module $K[t]/(t^3)$ is a tower, with $X=(t)$ and $A=(t^2)$.
+
+  *Step 3.* By [[mod.homological.false-finite.witness]] a resolution is $\cdots\xrightarrow2\mathbb Z/4\xrightarrow2\mathbb Z/4\to\mathbb Z/2\to0$. The linear maps from $\mathbb Z/4$ to $\mathbb Z/2$ form a group with two elements, and composing them with the multiplication by $2$ gives $0$. So all maps in the complex are $0$, and each homology group has two elements. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.glue.three-layers
+requires:
+- atom: mod.glue.towers
+  capability: apply
+  reason: What a tower is.
+- atom: mod.homological.false-finite.witness
+  capability: apply
+  reason: The resolution of Z/2 over Z/4.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $2\mathbb Z$ with the subgroup $4\mathbb Z$ is isomorphic to $\mathbb Z$ with $2\mathbb Z$.
+  title: Integers
+- id: s2
+  output: Let $E$ be a tower and $e\in E$ an element over $1\in C$.
+  title: A nilpotent operator
+- id: s3
+  output: By [[mod.homological.false-finite.witness]] a resolution is $\cdots\xrightarrow2\mathbb Z/4\xrightarrow2\mathbb
+    Z/4\to\mathbb Z/2\to0$.
+  title: All degrees

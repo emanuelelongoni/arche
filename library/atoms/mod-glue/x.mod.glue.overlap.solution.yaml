@@ -1,0 +1,51 @@
+id: x.mod.glue.overlap.solution
+kind: solution
+cluster: mod-glue
+status: draft
+title: Five hours on each clock
+gist: Both clocks lose five hours that come from the multiples of 30 below 150, the coordinate axes lose nothing,
+  and ideals that give the whole ring kill what would be lost.
+body: |-
+  *The answer*
+
+  (a) $0,3,6,9,12$ and $0,2,4,6,8$, and behind them the multiples $0,30,60,90,120$. (b) $0$ for the first pair, and a space of dimension $2$ over $K$ for the second one.
+
+  *The argument*
+
+  *Step 1.* The number $15$ divides $10h$ if and only if $3$ divides $h$, and then $10h$ is one of $0,30,60,90,120$. The number $10$ divides $15h$ if and only if $2$ divides $h$, and then $15h$ is one of the same numbers.
+
+  *Step 2.* A polynomial that $x$ and $y$ divide is divisible by $xy$. So $(x)\cap(y)=(xy)$, and by [[mod.glue.common]] the first module is $0$. For $I=J=(x,y)$ it is $I/I^2$. The classes of $x$ and $y$ form a basis over $K$, so the dimension is $2$.
+
+  *Step 3.* Both $I$ and $J$ kill $(I\cap J)/IJ$, because $I(I\cap J)\subseteq IJ$ and $J(I\cap J)\subseteq IJ$. So $I+J=R$ kills it, and it is $0$.
+
+  *Step 4.* By [[mod.glue.six-left]] and the symmetry in [[mod.glue.common]] we have $\operatorname{Tor}_1(M,C)\cong\operatorname{Tor}_1(C,M)=0$. So by exactness the map is injective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.glue.overlap
+requires:
+- atom: mod.glue.common
+  capability: apply
+  reason: The intersection modulo the product.
+- atom: mod.glue.six-left
+  capability: apply
+  reason: Exactness, and flat modules.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $15$ divides $10h$ if and only if $3$ divides $h$, and then $10h$ is one of $0,30,60,90,120$.
+  title: Two clocks
+- id: s2
+  output: A polynomial that $x$ and $y$ divide is divisible by $xy$.
+  title: Polynomials
+- id: s3
+  output: Both $I$ and $J$ kill $(I\cap J)/IJ$, because $I(I\cap J)\subseteq IJ$ and $J(I\cap J)\subseteq IJ$.
+  title: Coprime ideals
+- id: s4
+  output: By [[mod.glue.six-left]] and the symmetry in [[mod.glue.common]] we have $\operatorname{Tor}_1(M,C)\cong\operatorname{Tor}_1(C,M)=0$.
+  title: A flat quotient

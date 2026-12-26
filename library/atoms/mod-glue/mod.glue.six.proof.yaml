@@ -1,0 +1,50 @@
+id: mod.glue.six.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: The snake between two rows of maps
+gist: The maps from the projective module and those from the relations form two rows, and the restriction from one
+  to the other has the maps from M as kernels and the extensions as cokernels.
+body: |-
+  *The argument*
+
+  *Step 1.* The rows
+  $$0\to\operatorname{Hom}(P,A)\to\operatorname{Hom}(P,B)\to\operatorname{Hom}(P,C)\to0,\qquad0\to\operatorname{Hom}(K,A)\to\operatorname{Hom}(K,B)\to\operatorname{Hom}(K,C)$$
+  are exact by [[mod.exact.hom]] and because $P$ is projective. The restriction to $K$ maps the first row to the second. Its kernels are the maps from $P$ that vanish on $K$, that is, the maps from $M$. Its cokernels are by definition the groups $\operatorname{Ext}(M,\cdot)$. By [[mod.exact.snake]] the sequence in (a) is exact with the connecting map $\delta$ of this diagram.
+
+  *Step 2.* The value $\delta(f)$ is the class of $Bf$. By the rule for $\delta$ lift $f\pi:P\to C$ to $w:P\to B$. Then $w$ sends $K$ into $A$, and $\delta(f)$ is the class of $w|_K$. The map $x\mapsto(w(x),\pi(x))$ is a lift of $\pi$ to $Bf$, and on $K$ it is $x\mapsto(w(x),0)$. So the class of $Bf$ is given by $w|_K$ as well.
+
+  *Step 3.* Part (b) holds. If $K$ is projective, every map $K\to C$ can be lifted to $B$. So the map of the cokernels is surjective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.six
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The exact sequence of kernels and cokernels.
+- atom: mod.exact.projective
+  capability: apply
+  reason: Maps from a projective module can be lifted.
+- atom: mod.exact.hom
+  capability: apply
+  reason: The left part of each row, and the maps that vanish on K.
+- atom: mod.glue.move
+  capability: apply
+  reason: The class of the extension of the pairs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rows $0\to\operatorname{Hom}(P,A)\to\operatorname{Hom}(P,B)\to\operatorname{Hom}(P,C)\to0,\qquad0\to\operatorname{Hom}(K,A)\to\operatorname{Hom}(K,B)\to\operatorname{Hom}(K,C)$.
+  title: Two rows
+- id: s2
+  output: The value $\delta(f)$ is the class of $Bf$.
+  title: The connecting map
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The last map

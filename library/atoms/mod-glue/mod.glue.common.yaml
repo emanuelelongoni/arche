@@ -1,0 +1,40 @@
+id: mod.glue.common
+kind: statement
+cluster: mod-glue
+status: draft
+title: What is lost is what two sides have in common
+gist: The part that is lost when the relations of M are tensored with N consists of the common elements of two submodules,
+  up to products, so M and N lose the same.
+body: |-
+  Let $R$ be a commutative ring, and let $0\to K\to P\to M\to0$ and $0\to L\to Q\to N\to0$ be exact sequences of $R$-modules with projective modules $P$ and $Q$. The maps $K\otimes Q\to P\otimes Q$ and $P\otimes L\to P\otimes Q$ are injective. We regard their sources as submodules of $P\otimes Q$.
+
+  (a) $\operatorname{Tor}_1(M,N)$ is isomorphic to the kernel of $K\otimes N\to P\otimes N$.
+
+  (b) This kernel is isomorphic to
+  $$\bigl((K\otimes Q)\cap(P\otimes L)\bigr)\big/\{\text{image of }K\otimes L\}.$$
+  So it is also isomorphic to the kernel of $M\otimes L\to M\otimes Q$, and $\operatorname{Tor}_1(M,N)\cong\operatorname{Tor}_1(N,M)$.
+
+  (c) For ideals $I$ and $J$ of $R$ we have $\operatorname{Tor}_1(R/I,R/J)\cong(I\cap J)/IJ$.
+
+  For example $\operatorname{Tor}_1(\mathbb Z/m,\mathbb Z/n)$ consists for $m,n\ge1$ of the common multiples of $m$ and $n$ modulo $mn$. If $g$ is the greatest common divisor of $m$ and $n$, these are the multiples of $\frac{mn}g$, so there are $g$ classes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.tensor
+  capability: read
+  reason: What a tensor product keeps.
+- atom: mod.exact.flat
+  capability: read
+  reason: Projective modules are flat.
+- atom: mod.homological.resolution
+  capability: compare
+  reason: There Tor is defined by a resolution. Part (a) says that it is the kernel considered here.
+relations:
+- relation: illuminates
+  target: mod.homological.balance
+  reason: The symmetry in degree 1, seen on a set of common elements.
+- relation: illuminates
+  target: mod.tor.cyclic
+  reason: The common multiples of m and n that are no multiples of mn.

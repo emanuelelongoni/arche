@@ -1,0 +1,51 @@
+id: mod.glue.corner.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: Shears and traces
+gist: An equivalence is a shear, and the matrices that shears can reach are orthogonal under the trace to those
+  that intertwine the two blocks in the other direction.
+body: |-
+  *The argument*
+
+  *Step 1.* In $E_X$ the first $m$ coordinates give a submodule on which $t$ acts by $A$, and on the quotient $t$ acts by $B$. Conversely let $E$ be an extension. Take the standard basis of $K^m\subseteq E$ and elements of $E$ over the standard basis of $K^n$. Together they form a basis of $E$, and in it $t$ acts by some $M_X$ [[lin.invariant.blocks]].
+
+  *Step 2.* A $K$-linear map $E_X\to E_{X'}$ that is the identity on $K^m$ and on the quotient has the matrix $S=\begin{pmatrix}1&Y\\0&1\end{pmatrix}$. It commutes with $t$ if and only if $SM_X=M_{X'}S$. The upper right corners are $X+YB$ and $AY+X'$, and the other blocks agree. So the condition is $X-X'=AY-YB$.
+
+  *Step 3.* The pairs of $E_X\oplus E_{X'}$ over the same $c\in K^n$ are the $(a,c,a',c)$. Dividing out the $(a,0,-a,0)$ means to keep $(a+a',c)$. There $t$ sends $(a,c,a',c)$ to $(Aa+Xc,Bc,Aa'+X'c,Bc)$, so it sends $(a+a',c)$ to $(A(a+a')+(X+X')c,Bc)$. This is $E_{X+X'}$. So part (a) holds.
+
+  *Step 4.* Part (b) holds. The map $\Phi:Y\mapsto AY-YB$ goes from the space of the $m\times n$ matrices to itself. So its cokernel has the same dimension as its kernel.
+
+  *Step 5.* Part (c) holds. For all $Y$ and $Z$ we have $\operatorname{tr}(Z(AY-YB))=\operatorname{tr}((ZA-BZ)Y)$, because $\operatorname{tr}(ZYB)=\operatorname{tr}(BZY)$. The pairing $(Z,X)\mapsto\operatorname{tr}(ZX)$ is not degenerate, since the matrices with one entry $1$ pick out single entries. So $\operatorname{tr}(Z\Phi(Y))=0$ for all $Y$ if and only if $ZA=BZ$. A subspace of a space of finite dimension consists of all vectors that are orthogonal to its orthogonal space. For the image of $\Phi$ this is the claim. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.corner
+requires:
+- atom: lin.invariant.blocks
+  capability: apply
+  reason: A basis of a subspace that is completed gives the block form.
+- atom: mod.homological.baer-sum
+  capability: apply
+  reason: The sum by pairs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $E_X$ the first $m$ coordinates give a submodule on which $t$ acts by $A$, and on the quotient $t$
+    acts by $B$.
+  title: Block matrices are extensions
+- id: s2
+  output: A $K$-linear map $E_X\to E_{X'}$ that is the identity on $K^m$ and on the quotient has the matrix $S=\begin{pmatrix}1&Y\\0&1\end{pmatrix}$.
+  title: Equivalence is a shear
+- id: s3
+  output: The pairs of $E_X\oplus E_{X'}$ over the same $c\in K^n$ are the $(a,c,a',c)$.
+  title: The sum
+- id: s4
+  output: Part (b) holds.
+  title: Count
+- id: s5
+  output: Part (c) holds.
+  title: Traces

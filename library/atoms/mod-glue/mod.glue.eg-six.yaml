@@ -1,0 +1,29 @@
+id: mod.glue.eg-six
+kind: example
+cluster: mod-glue
+status: draft
+title: A number whose sixfold is two
+gist: Adding to the whole numbers an x with 6x = 2 does not give a third, but a group with an element of order 2,
+  and the six rules give six ways and four groups.
+body: |-
+  Add to $\mathbb Z$ an element $x$ with the only rule $6x=2$. Let $t=3x-1$. Then $2t=6x-2=0$. But $t\ne0$, since the rule only makes multiples of $6x-2$ equal to $0$. So $x$ is not one third. The group is $\mathbb Zx\oplus\{0,t\}$, and $1=3x-t$. Indeed $\{x,3x-1\}$ is a basis of $\mathbb Zx\oplus\mathbb Z1$, and the rule says that twice the second member is $0$.
+
+  *All rules.* The rule $6x=8$ gives the same way as $6x=2$, because $x+1$ satisfies it if $x$ satisfies $6x=2$. By [[mod.glue.one-rule]] there are six ways, and the middle groups are
+
+  | rule | $6x=0$ | $6x=1$ | $6x=2$ | $6x=3$ | $6x=4$ | $6x=5$ |
+  |---|---|---|---|---|---|---|
+  | group | $\mathbb Z\oplus\mathbb Z/6$ | $\mathbb Z$ | $\mathbb Z\oplus\mathbb Z/2$ | $\mathbb Z\oplus\mathbb Z/3$ | $\mathbb Z\oplus\mathbb Z/2$ | $\mathbb Z$ |
+
+  *Same group, other way.* The rules $6x=1$ and $6y=5$ both give a group isomorphic to $\mathbb Z$. An equivalence would fix the old whole numbers and send $x$ to $y+k$ with an old number $k$. But $6(y+k)=5+6k$ is never $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.one-rule
+  capability: apply
+  reason: The case of the integers and m = 6.
+relations:
+- relation: illuminates
+  target: mod.glue.one-rule
+  reason: All six classes for m = 6.

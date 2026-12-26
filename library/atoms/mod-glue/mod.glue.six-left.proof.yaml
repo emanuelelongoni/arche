@@ -1,0 +1,45 @@
+id: mod.glue.six-left.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: The snake once more
+gist: The relations of M and the projective module give two rows, whose vertical maps have the lost parts as kernels
+  and the tensor products with M as cokernels.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $0\to K\to P\to M\to0$ be exact with a projective module $P$. The rows
+  $$K\otimes A\to K\otimes B\to K\otimes C\to0,\qquad0\to P\otimes A\to P\otimes B\to P\otimes C\to0$$
+  are exact, because $P$ is flat. The vertical maps come from $K\to P$. By [[mod.glue.common]] their kernels are the modules $\operatorname{Tor}_1(M,\cdot)$, and by [[mod.exact.tensor]] their cokernels are the $M\otimes\cdot$. The claim is [[mod.exact.snake]].
+
+  *Step 2.* Part (b) holds. If $\operatorname{Tor}_1(M,C)=0$ for all $C$, then by (a) $M\otimes A\to M\otimes B$ is injective for every injective map $A\to B$, with $C$ as the cokernel. Conversely let $M$ be flat, and let $0\to L\to Q\to C\to0$ be exact with a projective module $Q$. By [[mod.glue.common]] $\operatorname{Tor}_1(M,C)$ is the kernel of $M\otimes L\to M\otimes Q$, and this map is injective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.six-left
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: Kernels and cokernels in one sequence.
+- atom: mod.glue.common
+  capability: apply
+  reason: Tor is the kernel, and it is symmetric.
+- atom: mod.exact.tensor
+  capability: apply
+  reason: The rows are exact on the right.
+- atom: mod.exact.flat
+  capability: apply
+  reason: The projective module is flat.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two rows
+- id: s2
+  output: Part (b) holds.
+  title: Flat modules
+  after:
+  - s1

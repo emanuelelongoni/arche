@@ -1,0 +1,30 @@
+id: mod.glue.eg-eight
+kind: example
+cluster: mod-glue
+status: draft
+title: Eight extensions with eight elements
+gist: Of the eight central extensions of the four-group by a group of two elements four are commutative, and the
+  sum of the quaternion group with a dihedral one is commutative.
+body: |-
+  Let $Q=\mathbb Z/2\oplus\mathbb Z/2$ and $A=\mathbb Z/2$, with the trivial action. By [[grp.extensions.central-extensions-of-c2-by-v4]] the eight classes correspond to the quadratic forms $\alpha x_1+\beta x_2+\gamma x_1x_2$ with $\alpha,\beta,\gamma\in\mathbb Z/2$, and a cocycle $b$ goes to $x\mapsto b(x,x)$. So sums of classes go to sums of forms.
+
+  *The count.* The four classes with $\gamma=0$ have commutative middle groups, once $(\mathbb Z/2)^3$ and three times $\mathbb Z/4\oplus\mathbb Z/2$. They form $\operatorname{Ext}(Q,A)$. There are two alternating maps $Q\times Q\to A$, the map $0$ and $(x,y)\mapsto x_1y_2+x_2y_1$. So $8=4\cdot2$.
+
+  *Sums.* The form of the quaternion group is $x_1+x_2+x_1x_2$. Adding the form $x_1x_2$ of a dihedral group gives $x_1+x_2$, the form of $\mathbb Z/4\oplus\mathbb Z/2$. With the two other dihedral forms $x_1+x_1x_2$ and $x_2+x_1x_2$ one gets $x_2$ and $x_1$, which are forms of the same group. The quaternion group added to itself gives $0$, which is $(\mathbb Z/2)^3$.
+
+  *Why commutative.* The commutators of lifts are added as well. In both groups the lifts of the two generators do not commute, and their commutator is $1\in\mathbb Z/2$. In the sum it is $1+1=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.among-groups
+  capability: apply
+  reason: Classes, commutative classes and alternating maps.
+- atom: grp.extensions.central-extensions-of-c2-by-v4
+  capability: read
+  reason: The table of the eight classes.
+relations:
+- relation: illuminates
+  target: mod.glue.among-groups
+  reason: The count 8 = 4 · 2.

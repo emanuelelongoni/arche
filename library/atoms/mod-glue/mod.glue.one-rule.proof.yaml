@@ -1,0 +1,32 @@
+id: mod.glue.one-rule.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: The rule as a vector in the plane
+gist: The first two parts are the classification of extensions for one relation, and for the integers the vector
+  of the rule is a multiple of a member of a basis of the plane.
+body: |-
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) hold. Take the sequence $0\to m\mathbb Z\to\mathbb Z\to\mathbb Z/m\to0$ with the projective module $\mathbb Z$. A homomorphism $u:m\mathbb Z\to A$ is given by $u(m)=a$. The extension that belongs to $u$ in the proof of [[mod.exact.extensions]] is $(A\oplus\mathbb Z)/\{(u(k),-k)\}$, and this is $E_a$. Two maps $u$ and $u'$ with $u(m)=a$ and $u'(m)=b$ give equivalent extensions if and only if $u-u'$ is the restriction of a map $v:\mathbb Z\to A$, that is, if $a-b=m\,v(1)$ for some $v(1)\in A$.
+
+  *Step 2.* Part (c) holds. Let $a=ga'$ and $m=gm'$. Then $a'$ and $m'$ have no common divisor larger than $1$, so there are whole numbers $r,s$ with $ra'+sm'=1$. The vectors $w=(a',-m')$ and $w'=(s,r)$ have the determinant $a'r+m's=1$. So they form a basis of $\mathbb Z^2$. The vector of the rule is $(a,-m)=gw$. So $E_a\cong(\mathbb Zw\oplus\mathbb Zw')/\mathbb Zgw\cong\mathbb Z/g\oplus\mathbb Z$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.one-rule
+requires:
+- atom: mod.exact.extensions
+  capability: apply
+  reason: Classes of extensions are maps from the relations up to those that extend.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (b) hold.
+  title: Rules and classes
+- id: s2
+  output: Part (c) holds.
+  title: The middle group

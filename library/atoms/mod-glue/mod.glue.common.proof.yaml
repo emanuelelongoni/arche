@@ -1,0 +1,45 @@
+id: mod.glue.common.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: Two submodules of one module
+gist: Both tensor products are quotients of submodules of P ⊗ Q, and the kernel of the map between them is their
+  intersection modulo what is divided out.
+body: |-
+  *The argument*
+
+  As $P$ and $Q$ are flat, the maps $K\otimes Q\to P\otimes Q$ and $P\otimes L\to P\otimes Q$ are injective.
+
+  *Step 1.* Part (a) holds. Let $\cdots\to P_2\to P_1\to K\to0$ be exact with projective modules $P_i$. With $P_0=P$ this gives a projective resolution of $M$. By [[mod.exact.tensor]] the cokernel of $P_2\otimes N\to P_1\otimes N$ is $K\otimes N$. So the homology of $P_2\otimes N\to P_1\otimes N\to P\otimes N$ at the middle is the kernel of $K\otimes N\to P\otimes N$.
+
+  *Step 2.* Part (b) holds. By [[mod.exact.tensor]] we have $K\otimes N\cong(K\otimes Q)/\{\text{image of }K\otimes L\}$ and $P\otimes N\cong(P\otimes Q)/(P\otimes L)$. The class of $x\in K\otimes Q$ goes to $0$ if and only if $x\in P\otimes L$. This is the claim. The expression does not change if the two sequences are exchanged. The kernel of $M\otimes L\to M\otimes Q$ is the one that belongs to the exchanged sequences.
+
+  *Step 3.* Part (c) holds. Take $P=Q=R$, $K=I$ and $L=J$. In $R\otimes R=R$ the submodules are $I$ and $J$, and the image of $I\otimes J$ is $IJ$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.common
+requires:
+- atom: mod.exact.tensor
+  capability: apply
+  reason: Tensoring a quotient.
+- atom: mod.exact.flat
+  capability: apply
+  reason: Tensoring with a projective module keeps injective maps.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One projective module is enough
+- id: s2
+  output: Part (b) holds.
+  title: The common part
+- id: s3
+  output: Part (c) holds.
+  title: Ideals
+  after:
+  - s1
+  - s2

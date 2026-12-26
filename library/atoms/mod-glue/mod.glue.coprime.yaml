@@ -1,0 +1,25 @@
+id: mod.glue.coprime
+kind: statement
+cluster: mod-glue
+status: draft
+title: Coprime parts never stick
+gist: If one ideal kills A, another one kills C and the two ideals together give the whole ring, then every extension
+  of C by A splits.
+body: Let $R$ be a commutative ring with ideals $I$ and $J$ such that $I+J=R$. Let $A$ and $C$ be $R$-modules with
+  $IA=0$ and $JC=0$. Then every extension of $C$ by $A$ splits. For example every extension of an abelian group
+  with $n$ elements by one with $m$ elements splits, if $m$ and $n$ have no common divisor larger than $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: Extensions and split extensions.
+relations:
+- relation: generalises
+  target: mod.sequences.coprime
+  reason: There the two modules are cyclic groups.
+- relation: same-idea-as
+  target: grp.abelian.coprime-splitting
+  reason: There 1 = um + vn splits each element of a group, and here 1 = i + j shows that a class is 0.

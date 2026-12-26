@@ -1,0 +1,50 @@
+id: mod.glue.move.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: Carry the lift along
+gist: One lift of the projective module to E gives lifts to both new extensions, and a retraction or a section is
+  read as an extended or lifted map.
+body: |-
+  *The argument*
+
+  Let $w:P\to E$ be a lift of $\pi$ with $w|_K=u$.
+
+  *Step 1.* Part (a) holds. If $(a',0)=(h(a),-a)$, then $a=0$ and $a'=0$. So $A'\to hE$ is injective. The map to $C$ is well defined and surjective. If $p(e)=0$, then $e=a\in A$, and $[(a',a)]=[(a'+h(a),0)]$. So the sequence is exact. The map $x\mapsto[(0,w(x))]$ is a lift of $\pi$, and it sends $x\in K$ to $[(0,u(x))]=[(h(u(x)),0)]$.
+
+  *Step 2.* Part (b) holds. The map to $C'$ is surjective, since $p$ is, and its kernel consists of the $(e,0)$ with $p(e)=0$. The map $x'\mapsto(w\tilde k(x'),\pi'(x'))$ has its values in $Ek$, because $pw\tilde k=\pi\tilde k=k\pi'$. It is a lift of $\pi'$. If $x'\in K'$, then $\tilde k(x')\in K$, and the value is $(u\tilde k(x'),0)$.
+
+  *Step 3.* Part (c) holds. If $\rho:hE\to A'$ is a retraction, then $e\mapsto\rho[(0,e)]$ extends $h$, because $[(0,a)]=[(h(a),0)]$. Conversely, if $g:E\to A'$ extends $h$, then $[(a',e)]\mapsto a'+g(e)$ is a well-defined retraction. A section $C'\to Ek$ has the form $c'\mapsto(g(c'),c')$ with $pg=k$, and every lift $g$ of $k$ gives such a section.
+
+  *Step 4.* Part (d) holds. For $h=r$ the class is given by $ru$. For $k=r$ take $P'=P$ and $\tilde k=r$. Then $u\circ r=ru$, because $u$ is linear. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.move
+requires:
+- atom: mod.exact.extensions
+  capability: apply
+  reason: The class is the restriction of a lift to K.
+- atom: mod.exact.split
+  capability: apply
+  reason: Sections and retractions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A new bottom
+- id: s2
+  output: Part (b) holds.
+  title: A new top
+- id: s3
+  output: Part (c) holds.
+  title: When do they split?
+- id: s4
+  output: Part (d) holds.
+  title: Scalars
+  after:
+  - s1
+  - s2

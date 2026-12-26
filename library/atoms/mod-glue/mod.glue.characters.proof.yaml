@@ -1,0 +1,45 @@
+id: mod.glue.characters.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: The fractions lose nothing and have nothing
+gist: From a group of elements of finite order there is no map to Q except 0, and every map from the relations to
+  Q extends, so the connecting map is an isomorphism.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Use [[mod.glue.six]] for $0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0$ and $M=C$. A homomorphism $C\to\mathbb Q$ is $0$, since only $0$ has a finite order in $\mathbb Q$. Let $0\to K\to P\to C\to0$ be exact with $P$ projective. Every homomorphism $K\to\mathbb Q$ can be extended to $P$, because $\mathbb Q$ is injective [[mod.lost.divisible-injective]]. So $\operatorname{Ext}(C,\mathbb Q)=0$. So $\delta$ is an isomorphism, and $\delta(\chi)$ is the class of $E_\chi$.
+
+  *Step 2.* Part (b) holds. If $(q,c)$ has a finite order, then $q=0$, so $\chi(c)=0$. Conversely $(0,c)$ has the order of $c$.
+
+  *Step 3.* Part (c) holds. The projection $(q,c)\mapsto q$ has the kernel $\{(0,c):c\in\ker\chi\}$. Its image $G$ is a subgroup of $\mathbb Q$ that contains $\mathbb Z$. As $C$ is finite, $E_\chi$ is finitely generated, and so is $G$. By [[mod.pid.structure]] $G$ has a basis, since only $0$ has a finite order in it. Any two elements of $\mathbb Q$ are dependent over $\mathbb Z$, so the basis has one element, and $G\cong\mathbb Z$. Over a group with a basis a surjection has a section, so $E_\chi\cong G\oplus\ker\chi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.characters
+requires:
+- atom: mod.glue.six
+  capability: apply
+  reason: The exact sequence for the integers, the fractions and their quotient.
+- atom: mod.lost.divisible-injective
+  capability: apply
+  reason: The fractions are injective.
+- atom: mod.pid.structure
+  capability: apply
+  reason: A finitely generated subgroup of the fractions has a basis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The connecting map
+- id: s2
+  output: Part (b) holds.
+  title: Finite order
+- id: s3
+  output: Part (c) holds.
+  title: The middle group
+  after:
+  - s2

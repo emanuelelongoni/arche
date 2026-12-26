@@ -1,0 +1,31 @@
+id: mod.glue.one-rule
+kind: statement
+cluster: mod-glue
+status: draft
+title: One new element and one rule
+gist: The ways to put Z/m on top of a group A are the rules m·x = a for a new element x, and two rules are the same
+  way exactly if their right sides differ by an m-fold.
+body: |-
+  Let $A$ be an abelian group, $m\ge1$ and $a\in A$. Let $E_a$ be the abelian group that arises from $A$ by a new element $x$ with the only rule $mx=a$, that is,
+  $$E_a=(A\oplus\mathbb Zx)\big/\mathbb Z(a,-mx).$$
+
+  (a) With the inclusion of $A$ and the map that sends $A$ to $0$ and $x$ to $1$, the group $E_a$ is an extension of $\mathbb Z/m$ by $A$.
+
+  (b) Every extension of $\mathbb Z/m$ by $A$ is equivalent to some $E_a$. The extensions $E_a$ and $E_b$ are equivalent if and only if $a-b\in mA$.
+
+  (c) Let $A=\mathbb Z$, and let $g$ be the greatest common divisor of $a$ and $m$, with $g=m$ for $a=0$. Then $E_a\cong\mathbb Z\oplus\mathbb Z/g$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: Extensions and their classes.
+relations:
+- relation: illuminates
+  target: mod.exact.eg-extensions
+  reason: The formula there, with the middle group for the case of the integers.
+- relation: illuminates
+  target: mod.exact.extensions
+  reason: One generator and one relation.

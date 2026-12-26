@@ -1,0 +1,30 @@
+id: mod.glue.eg-tower
+kind: example
+cluster: mod-glue
+status: draft
+title: Three layers of two elements
+gist: Over the integers three layers of two elements can be built to a clock with eight hours, and over Z/4 they
+  cannot, although each two neighbours fit.
+body: |-
+  Let $A=B=C=\mathbb Z/2$ and $X=Y=\mathbb Z/4$, both with the inclusion $1\mapsto2$ and the reduction modulo $2$.
+
+  *Over the integers* the group $E=\mathbb Z/8$ is a tower. Its subgroup $\{0,2,4,6\}$ is isomorphic to $X$, with $A=\{0,4\}$, and $E/A\cong\mathbb Z/4$.
+
+  *Over the ring $\mathbb Z/4$* there is no tower. Let $E$ be one, and let $e\in E$ lie over $1\in C$. In $E/A\cong Y$ the class of $e$ has a double other than $0$, so $2e\in X$ goes to $1\in B$. In $X=\mathbb Z/4$ the elements over $1$ are $1$ and $3$, and their double is $2\ne0$. So $4e\ne0$. But $4$ kills every module over $\mathbb Z/4$.
+
+  The module $\mathbb Z/2\oplus\mathbb Z/2\oplus\mathbb Z/2$ has three such layers and obeys the rule, but its neighbours are stuck together in another way. By [[mod.glue.towers]] the obstruction in $\operatorname{Ext}^2(\mathbb Z/2,\mathbb Z/2)$ over $\mathbb Z/4$ is not $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.towers
+  capability: apply
+  reason: A tower exists if an obstruction is 0.
+relations:
+- relation: illuminates
+  target: mod.glue.towers
+  reason: The same three layers over two rings.
+- relation: illuminates
+  target: mod.homological.false-finite
+  reason: Over Z/4 the second group is not 0.

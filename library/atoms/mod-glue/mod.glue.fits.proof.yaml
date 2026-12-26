@@ -1,0 +1,41 @@
+id: mod.glue.fits.proof
+kind: proof
+cluster: mod-glue
+status: draft
+title: Count until the lift must be there
+gist: The maps from C to the middle module are as many as if the sequence split, so every map from C to C must be
+  lifted, and the identity is one of them.
+body: |-
+  *The argument*
+
+  *Step 1.* By [[mod.exact.hom]] the sequence $0\to\operatorname{Hom}(C,A)\to\operatorname{Hom}(C,E)\xrightarrow{g}\operatorname{Hom}(C,C)$ is exact. As $E\cong A\oplus C$, the group $\operatorname{Hom}(C,E)$ is isomorphic to $\operatorname{Hom}(C,A)\oplus\operatorname{Hom}(C,C)$. In case (a) the image of $g$ has $|\operatorname{Hom}(C,E)|/|\operatorname{Hom}(C,A)|=|\operatorname{Hom}(C,C)|$ elements. In case (b) the same holds for dimensions. So $g$ is surjective, and the identity of $C$ can be lifted to $E$. This is a section.
+
+  *Step 2.* Let the two block matrices be similar. With the notation of [[mod.glue.corner]] the $K[t]$-modules $E_X$ and $K^m\oplus K^n$ are isomorphic. The spaces of linear maps between modules of finite dimension have finite dimension. So by Step 1 the extension $E_X$ splits. So it is equivalent to $E_0$, and $X=AY-YB$ for some $Y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.glue.fits
+requires:
+- atom: mod.exact.hom
+  capability: apply
+  reason: The first three terms are exact.
+- atom: mod.exact.split
+  capability: apply
+  reason: A lift of the identity is a section.
+- atom: mod.glue.corner
+  capability: apply
+  reason: Block matrices are extensions, and an equivalence is a shear.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[mod.exact.hom]] the sequence $0\to\operatorname{Hom}(C,A)\to\operatorname{Hom}(C,E)\xrightarrow{g}\operatorname{Hom}(C,C)$
+    is exact.
+  title: Count
+- id: s2
+  output: Let the two block matrices be similar.
+  title: Matrices
+  after:
+  - s1

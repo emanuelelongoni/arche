@@ -1,0 +1,50 @@
+id: x.mod.glue.staircase.solution
+kind: solution
+cluster: mod-glue
+status: draft
+title: The rule 6x = a, and four isomorphisms of order two
+gist: The kernel has as many elements as the greatest common divisor of a and 6, in the sequence isomorphisms and
+  zero maps alternate, and one of the two lifts exists.
+body: |-
+  *The answer*
+
+  (a) The kernel has $6,1,2,3$ elements, and the rule is $6x=a$. (b) The maps are in turn an isomorphism, $0$, an isomorphism, $0$ and an isomorphism. (c) No, and yes.
+
+  *The argument*
+
+  *Step 1.* We have $\chi(k)=0$ if and only if $6$ divides $ak$. This gives the kernels $\mathbb Z/6$, $0$, $\{0,3\}$ and $\{0,2,4\}$. So by [[mod.glue.characters]] the middle groups are $\mathbb Z\oplus\mathbb Z/6$, $\mathbb Z$, $\mathbb Z\oplus\mathbb Z/2$ and $\mathbb Z\oplus\mathbb Z/3$. The element $x=(\frac a6,1)$ lies over $1$, and $6x=(a,0)$.
+
+  *Step 2.* All six groups have two elements, by [[mod.exact.eg-extensions]] and because $\mathbb Z/4$ has two elements that $2$ kills. The first map is injective, so it is an isomorphism. By exactness the second map is $0$, so $\delta$ is injective and an isomorphism, the fourth map is $0$, and the last one is injective and an isomorphism.
+
+  *Step 3.* A lift of $f$ sends $1$ to an element over $1$ that $4$ kills. The elements of $\mathbb Z/8$ over $1$ are odd, and $4$ times an odd number is not divisible by $8$. In $\mathbb Z/4$ the element $1$ will do. The extensions are $\{(b,x)\in\mathbb Z/8\oplus\mathbb Z/4:b\equiv x\text{ modulo }2\}$ of $\mathbb Z/4$ by $2\mathbb Z/8$, which does not split, and $\{(b,x)\in\mathbb Z/4\oplus\mathbb Z/4:b\equiv x\text{ modulo }2\}$ of $\mathbb Z/4$ by $2\mathbb Z/4$, which splits. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.glue.staircase
+requires:
+- atom: mod.glue.characters
+  capability: apply
+  reason: The middle group.
+- atom: mod.glue.six
+  capability: apply
+  reason: Exactness.
+- atom: mod.exact.eg-extensions
+  capability: apply
+  reason: Extensions of a cyclic group.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\chi(k)=0$ if and only if $6$ divides $ak$.
+  title: Six rules
+- id: s2
+  output: All six groups have two elements, by [[mod.exact.eg-extensions]] and because $\mathbb Z/4$ has two elements
+    that $2$ kills.
+  title: Six terms
+- id: s3
+  output: A lift of $f$ sends $1$ to an element over $1$ that $4$ kills.
+  title: Two lifts

@@ -9,7 +9,7 @@
 
 Batches in Codex take their work from here through tools/astra_work.py.
 
-A unit is one reading, one treatise, one page of a subject, one inquiry or its design, one page of an atom, one file of drills, one family of drills, or one atom, with
+A unit is one reading, one treatise, one page of a subject, one arc, one atlas, one inquiry or its design, one page of an atom, one file of drills, one family of drills, or one atom, with
 everything that belongs to it. `<kind>:<id>` names it: `reading:dev.grp.cosets.product-formula.size`,
 `page:grp.cosets.coset`, `drills:practise`, `family:squeeze`, `atom:grp.cosets.coset`.
 
@@ -53,12 +53,12 @@ RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "treatise": "library/treatises", "subject": "library/subjects",
-         "inquiry": "library/inquiries",
+         "arc": "library/arcs", "atlas": "library/atlas", "inquiry": "library/inquiries",
          "design": "docs/proposals/levels/designs", "page": "library/pages", "drills": "library/drills",
          "family": "library/drills/families"}
-ORDER = ["reading", "treatise", "subject", "page", "inquiry", "design", "drills", "family", "atom"]
-ENDS = {"reading": "md", "treatise": "md", "subject": "md", "page": "md"}  # the others are YAML
-UNIT = re.compile(r"(reading|treatise|subject|inquiry|design|page|drills|family|atom):([A-Za-z0-9_][\w.-]*)")
+ORDER = ["reading", "treatise", "subject", "arc", "atlas", "page", "inquiry", "design", "drills", "family", "atom"]
+ENDS = {"reading": "md", "treatise": "md", "subject": "md", "arc": "md", "atlas": "md", "page": "md"}  # the others are YAML
+UNIT = re.compile(r"(reading|treatise|subject|arc|atlas|inquiry|design|page|drills|family|atom):([A-Za-z0-9_][\w.-]*)")
 
 
 # ---- the text, from git ----

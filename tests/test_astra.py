@@ -164,8 +164,10 @@ def test_a_link_in_the_tree_is_not_followed(repo):
     assert "reading:dev.z" not in astra.Tree("HEAD").units()
 
 
-def test_a_subject_is_one_page_of_prose(repo):
-    head = commit(repo, {"library/subjects/groups.md": "Groups.\n", "library/subjects/README.md": "No unit.\n"})
+def test_a_subject_an_arc_and_an_atlas_are_one_page_of_prose(repo):
+    head = commit(repo, {"library/subjects/groups.md": "Groups.\n", "library/arcs/best.md": "Best.\n", "library/atlas/lists.md": "Lists.\n", "library/subjects/README.md": "No unit.\n"})
     tree = astra.Tree(head)
     assert [u for u in tree.units() if u.startswith("subject:")] == ["subject:groups"]
     assert tree.parts("subject:groups") == ["library/subjects/groups.md"]
+    assert {"arc:best", "atlas:lists"} <= set(tree.units())
+    assert tree.parts("atlas:lists") == ["library/atlas/lists.md"]

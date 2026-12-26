@@ -19,7 +19,7 @@ theorem nearest :
       funext x
       apply propext
       by_cases hx : x = 0
-      · subst x; norm_num [length,form]
+      · subst x; norm_num [length,form]; exact ne_of_lt (by positivity)
       have h := bound x hx
       rw [length, Real.sqrt_inj (by linarith) (by norm_num)]
       rw [← Int.cast_inj (α := ℝ) (m := form (starG arms) x) (n := 1)]

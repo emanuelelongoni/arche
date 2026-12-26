@@ -180,9 +180,9 @@ When is $\cos(m!\,\pi t)$ equal to $1$ or $-1$?
 +++
 Let $f$ be any function. An open set around $f$ contains, for some finitely many places $t_1, \dots, t_k$, all functions that have the same values there as $f$. There is a continuous function with these values, for example a polynomial. So every open set around $f$ contains a continuous function.
 
-The number $\cos(m!\,\pi t)$ is $1$ or $-1$ if $m!\,t$ is a whole number, and otherwise its absolute value is smaller than $1$. So for $n \to \infty$ the powers converge to $g_m(t)$, where $g_m(t) = 1$ if $m!\,t$ is a whole number, and $g_m(t) = 0$ if not.
+The number $\cos(m!\,\pi t)$ is $1$ or $-1$ if $m!\,t$ is an integer, and otherwise its absolute value is smaller than $1$. So for $n \to \infty$ the powers converge to $g_m(t)$, where $g_m(t) = 1$ if $m!\,t$ is an integer, and $g_m(t) = 0$ if not.
 
-If $t = \frac pq$ with whole numbers $p$ and $q > 0$, then $m!\,t$ is a whole number for all $m \ge q$, since $q$ divides $m!$. So $g_m(t) = 1$ from there on. If $t$ is not rational, then $m!\,t$ is never a whole number, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
+If $t = \frac pq$ with an integer $p$ and a positive integer $q$, then $m!\,t$ is an integer for all $m \ge q$, since $q$ divides $m!$. So $g_m(t) = 1$ from there on. If $t$ is not rational, then $m!\,t$ is never an integer, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
 
 So $g$ is reached from the continuous functions in two steps. It is a theorem, which we do not prove here, that no single sequence of continuous functions converges to $g$. With sequences it can make a difference whether one goes once or twice. With the closure it makes none: the closure of a closure is the closure.
 :::

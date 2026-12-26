@@ -1,0 +1,143 @@
+owner: dev.ana.fractals.projections.dust-in-the-light
+piles:
+- name: boxes
+  title: What does counting see?
+  show: 2
+  place: after the paragraph on counting pieces
+  note: '*Close the set first.* Finitely many pieces that cover a set also cover, once they are closed, all points to which
+    it comes arbitrarily near. So counting never sees the difference.'
+  items:
+  - id: dev.ana.fractals.projections.dust-in-the-light/box-dimensions
+    marks: {purpose: counting-pieces, capability: apply, about: [ana.fractals.box], needs: [], world: line and plane, load: 1,
+      belief: A countable set has the box dimension zero.}
+    form: numbers
+    question: Give the box dimension of each set. In the last case multiply it as the row says.
+    rows:
+    - ten points
+    - the fractions in $[0, 1]$
+    - the points of the unit square whose two coordinates are fractions
+    - the Cantor set, multiplied by $\frac{\ln3}{\ln2}$
+    answer:
+    - 0
+    - 1
+    - 2
+    - 1
+    explanation: Ten points need ten small pieces, for every small $\delta$. The fractions need as many as the whole segment,
+      and the points with fractions as coordinates as many as the whole square. The Cantor set needs at most $2^n$ pieces
+      of the length $\frac1{3^n}$ and at least half as many, so its box dimension is $\frac{\ln2}{\ln3}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DustInTheLight.lean
+      declaration: Arche.Drills.Items.DustInTheLight.box_dimensions
+      scope: To be written.
+  - id: dev.ana.fractals.projections.dust-in-the-light/compare-dimensions
+    marks: {purpose: counting-pieces, capability: apply, about: [ana.fractals.box], needs: [], world: the line, load: 1,
+      belief: The Hausdorff dimension can be larger.}
+    form: yesno
+    question: Let $E$ be a bounded set of numbers, not empty, whose box dimension exists and is $\frac13$. Can its Hausdorff
+      dimension be $\frac12$?
+    answer: false
+    explanation: The Hausdorff dimension is at most the box dimension. If about $\delta^{-1/3}$ pieces of the diameter $\delta$
+      are enough, they cost about $\delta^{s - 1/3}$, and this tends to $0$ for each $s > \frac13$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DustInTheLight.lean
+      declaration: Arche.Drills.Items.DustInTheLight.compare_dimensions
+      scope: To be written.
+- name: energy
+  title: Which energies are finite?
+  show: 2
+  place: after the two pauses on energy
+  note: '*Cut into rings.* Around one point compare the mass of a ring with the price of its distance. The sum over the
+    rings converges if the mass falls faster than the price grows.'
+  items:
+  - id: dev.ana.fractals.projections.dust-in-the-light/finite-energies
+    marks: {purpose: energy-of-a-mass, capability: apply, about: [ana.fractals.projections], needs: [], world: the line,
+      load: 1, belief: 'The energy is finite up to the exponent two, since there are two integrals.'}
+    form: choice
+    many: true
+    question: Let $\mu$ be the length on $[0, 1]$. For which $t$ is the energy $\iint\frac{dx\,dy}{|x - y|^t}$ over $0 <
+      x < 1$, $0 < y < 1$ finite?
+    options:
+    - $t = \frac12$
+    - $t = \frac9{10}$
+    - $t = 1$
+    - $t = \frac32$
+    notes:
+    - ''
+    - ''
+    - What is the integral of $\frac1r$ near $0$?
+    - ''
+    answer:
+    - 0
+    - 1
+    explanation: For a fixed $x$ the inner integral behaves near $y = x$ like $\int_0r^{-t}\,dr$. This is finite exactly
+      for $t < 1$, and then the bound does not depend on $x$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DustInTheLight.lean
+      declaration: Arche.Drills.Items.DustInTheLight.finite_energies
+      scope: To be written.
+  - id: dev.ana.fractals.projections.dust-in-the-light/point-mass
+    marks: {purpose: energy-of-a-mass, capability: apply, about: [ana.fractals.projections], needs: [], world: the plane,
+      load: 2, belief: A single pair never counts.}
+    form: yesno
+    question: Let $\mu$ be a finite measure in the plane that gives a positive mass to one single point. Can $I_t(\mu)$
+      be finite for some $t > 0$?
+    answer: false
+    explanation: The pair of this point with itself has a positive mass for $\mu \times \mu$, and there $\frac1{|x - y|^t}$
+      is infinite. So a finite energy excludes single points with mass.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DustInTheLight.lean
+      declaration: Arche.Drills.Items.DustInTheLight.point_mass
+      scope: To be written.
+- name: directions
+  title: Almost every direction
+  show: 2
+  place: after the theorem on shadows
+  note: '*Which directions may be bad?* The theorem allows a set of angles of length zero. Look for a direction in which
+    many points of the set hide behind each other.'
+  items:
+  - id: dev.ana.fractals.projections.dust-in-the-light/what-is-sure
+    marks: {purpose: shadows, capability: apply, about: [ana.fractals.projections, ana.fractals.rules], needs: [], world: the
+        plane, load: 2, belief: The theorem speaks of every direction.}
+    form: choice
+    many: true
+    question: Let $E$ be a closed and bounded set in the plane with $\dim E = \frac12$. What is sure?
+    options:
+    - In almost every direction the shadow has the dimension $\frac12$.
+    - In no direction the shadow has a dimension larger than $\frac12$.
+    - In every direction the shadow has the dimension $\frac12$.
+    - In every direction the shadow has the length $0$.
+    notes:
+    - ''
+    - ''
+    - Can all points hide behind one?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The first statement is the theorem, and the second holds because shadows do not increase distances. If
+      a set of numbers has a dimension less than $1$, its length is $0$. The third one can fail: if $E$ lies on a vertical
+      line, its shadow from above is one point.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DustInTheLight.lean
+      declaration: Arche.Drills.Items.DustInTheLight.what_is_sure
+      scope: To be written.
+  - id: dev.ana.fractals.projections.dust-in-the-light/large-in-one-direction
+    marks: {purpose: shadows, capability: apply, about: [ana.fractals.projections], needs: [], world: the plane, load: 1,
+      belief: A large set has only large shadows.}
+    form: yesno
+    question: Let $E$ be a closed and bounded set in the plane with $\dim E > 1$. Has its shadow the dimension $1$ in every
+      direction?
+    answer: false
+    explanation: For the product $C \times C$ of two Cantor sets the dimension is $\frac{\ln4}{\ln3} > 1$, but the shadow
+      from above is $C$ and has the dimension $\frac{\ln2}{\ln3} < 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DustInTheLight.lean
+      declaration: Arche.Drills.Items.DustInTheLight.large_in_one_direction
+      scope: To be written.

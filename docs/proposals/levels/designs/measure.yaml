@@ -149,6 +149,7 @@ readings:
   - id: how-large-set-measure-zero
     question: How large is a set of measure zero?
     role: tangent
+    exists: dev.ana.fractals.measure.two-copies
     answer: >-
       Give a small piece not its diameter as price, but a power of it, with an exponent $s\ge0$, and use finer and finer covers. For $s=0$ each piece that is not empty costs 1, also a single point, and the empty set always costs 0. For each set there is one place, its dimension: for a smaller $s$ the total price is infinite, and for a larger $s$ it is zero. At the place itself it can be zero, positive or infinite. For a set made of smaller copies of itself one can guess the place from an equation. To prove that the dimension is not smaller, find a mass on the set of which no small piece carries too much, since such a mass speaks about all covers at once.
     opening: >-
@@ -180,6 +181,7 @@ readings:
   - id: how-is-dimension-seen-from-below
     question: Can one see how large a dust is from its shadows?
     role: tangent
+    exists: dev.ana.fractals.projections.dust-in-the-light
     answer: >-
       In almost every direction one can, as long as the dimension is at most one. If a compact set has a positive measure of dimension $s$, then it carries a mass that is spread out as $s$ asks. Such a mass has a finite energy for each exponent $t$ with $0<t<s$. If also $t<1$, the average over all directions of the energies of its shadows is finite, so in almost every direction the energy is, and the shadow has at least the dimension $t$. Now let a compact plane set have the dimension $d>0$. For each positive $t$ smaller than $d$ and 1 there is an $s$ with $t<s<d$, and for this $s$ the measure is infinite, so there is a mass. Take a sequence of such $t$ that tends to the smaller one of $d$ and 1. A shadow never has a larger dimension than the set. So in almost every direction the shadow of a compact plane set has the dimension of the set, or one if this is smaller. Single directions can be exceptions.
     opening: >-

@@ -140,8 +140,11 @@ class Library:
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
         self.base = astra.Tree(ahead) if ahead else self.main
         self.pulls = []  # (number, branch, tree, changed units)
+        self.changed = {}  # branch: the paths that its pull request changes
         for pull in waiting(skip):
             tree = astra.Tree(f"origin/{pull['head']['ref']}")
+            self.changed[pull["head"]["ref"]] = set(astra.git(
+                "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
                                astra.changed_units(tree, f"origin/{pull['base']['ref']}")))
 
@@ -155,9 +158,9 @@ def target_of(text):
     return field("proves", text) or field("refutes", text) or field("solves", text)
 
 
-def open_files(tree):
+def open_files(tree, among=None):
     """Files of drills, pages and readings that hold a claim whose certificate is still open."""
-    return [p for p in tree.files if p.endswith(".yaml") and (
+    return [p for p in tree.files if (among is None or p in among) and p.endswith(".yaml") and (
         p.startswith(("library/drills/", "library/pages/")) or p.endswith("/mathematics.yaml"))
         and re.search(r"^ *status: open$", tree.read(p), re.M)]
 
@@ -182,7 +185,7 @@ def uncertified(library, busy):
             if not name.startswith(need + "."):
                 users[need] += 1
     for place, tree, branch, names, kinds in places:
-        for path in open_files(tree):
+        for path in open_files(tree, library.changed.get(branch)):
             if f"file:{path}" not in seen:
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))

@@ -161,7 +161,7 @@ def target_of(text):
 def open_files(tree, among=None):
     """Files of drills, pages and readings that hold a claim whose certificate is still open."""
     return [p for p in tree.files if (among is None or p in among) and p.endswith(".yaml") and (
-        p.startswith(("library/drills/", "library/pages/")) or p.endswith("/mathematics.yaml"))
+        p.startswith(("library/drills/", "library/pages/", "library/guides/")) or p.endswith("/mathematics.yaml"))
         and re.search(r"^ *status: open$", tree.read(p), re.M)]
 
 

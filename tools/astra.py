@@ -56,11 +56,11 @@ WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "treatise": "library/treatises", "subject": "library/subjects",
          "arc": "library/arcs", "atlas": "library/atlas", "inquiry": "library/inquiries",
-         "design": "docs/proposals/levels/designs", "page": "library/pages", "drills": "library/drills",
+         "design": "docs/proposals/levels/designs", "page": "library/pages", "guide": "library/guides", "drills": "library/drills",
          "family": "library/drills/families", "story": "web/components/days/stories"}
-ORDER = ["reading", "treatise", "subject", "arc", "atlas", "page", "inquiry", "design", "drills", "family", "story", "atom"]
-ENDS = {"reading": "md", "treatise": "md", "subject": "md", "arc": "md", "atlas": "md", "page": "md", "story": "tsx"}  # the others are YAML
-UNIT = re.compile(r"(reading|treatise|subject|arc|atlas|inquiry|design|page|drills|family|story|atom):([A-Za-z0-9_][\w.-]*)")
+ORDER = ["reading", "treatise", "subject", "arc", "atlas", "page", "guide", "inquiry", "design", "drills", "family", "story", "atom"]
+ENDS = {"reading": "md", "treatise": "md", "subject": "md", "arc": "md", "atlas": "md", "page": "md", "guide": "md", "story": "tsx"}  # the others are YAML
+UNIT = re.compile(r"(reading|treatise|subject|arc|atlas|inquiry|design|page|guide|drills|family|story|atom):([A-Za-z0-9_][\w.-]*)")
 
 
 # ---- the text, from git ----
@@ -110,7 +110,7 @@ class Tree:
             own = self.beside.get(name, [])
         elif kind == "treatise":
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
-        elif kind == "page":
+        elif kind in ("page", "guide"):
             own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
         else:
             own = [p for p in (f"{base}.{ENDS.get(kind, 'yaml')}",) if p in self.files]

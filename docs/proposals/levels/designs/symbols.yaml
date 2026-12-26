@@ -1,7 +1,7 @@
 title: Motion as a sequence of symbols
 question: How can a motion be written as a sequence of symbols?
 answer: >-
-  Cut the space into finitely many parts, give each part a letter, and write down in which part the point is at each moment. One step of the motion then moves the whole sequence by one place. If the parts are closed and cover a compact space, the sequences that arise form a closed set that the shift maps into itself, a subshift. It is given by the words that do not
+  Cut the space into finitely many parts, give each part a letter, and write down in which part the point is at each moment. One step of the motion then moves the whole sequence by one place. If the motion is a continuous map of a nonempty compact metric space, the parts are closed, and a point in several parts may take each of their letters, the sequences that arise form a closed set that the shift maps into itself, a subshift. It is given by the words that do not
   occur. One can count its words, ask how few of them are possible without a period, and decide in some cases whether two such systems are the same up to names. How much of the motion the letters keep depends on the parts.
 belongs: >-
   A reading belongs if its motion is the shift on sequences over a finite alphabet. Machines that read finite words belong to automata, entropy of other motions has an inquiry of its own, and the symbols for stretching and folding belong to hyperbolic dynamics.
@@ -10,7 +10,7 @@ readings:
     question: Which sequences can a motion write, and how many are there?
     role: spine
     answer: >-
-      If finitely many closed parts cover a compact space, the sequences of parts that the points visit form a closed set, and the shift maps it into itself. If the letters determine the point, the motion is a factor of the shift on this set. Such a set is known once one knows its finite words. The number of words of length $n$ has a rate of growth, $\lim\frac1n\ln|L_n|$, if there are any sequences at all. This is the entropy.
+      Take a continuous map of a nonempty compact metric space, and cover the space by finitely many closed parts. The sequences of parts that the points visit, with every choice where parts overlap, form a closed set, and the shift maps it into itself. If each sequence belongs to one point only, the motion is a factor of the shift on this set. Such a set is known once one knows its finite words. The number of words of length $n$ has a rate of growth, $\lim\frac1n\ln|L_n|$, if there are any sequences at all. This is the entropy.
     opening: >-
       Write down all words of zeros and ones in which no two ones stand side by side. There are $2$ with one letter, $3$ with two letters and $5$ with three. How many have ten letters? By what factor does the number grow, roughly, with each further letter, and what would the factor be without the rule?
     able:
@@ -18,7 +18,7 @@ readings:
       - pass from a set of forbidden words to a set of sequences and back
       - prove that the number of words has a rate of growth
       - compute the entropy of the sequences without two neighbouring ones
-      - bound the number of periodic sequences by the number of words, and say why the entropy cannot be read off from them
+      - bound the number of sequences that are back after $n$ steps by the number of words of length $n$, and show that infinitely many periodic sequences are possible with the entropy zero
     needs:
       first-orbits/one-orbit-everywhere: Doubling a point of the circle, written with zeros and ones.
       first-orbits/same-motion: Factors and conjugacies.
@@ -34,21 +34,21 @@ readings:
       entropy-dyn/how-fast-orbits-separate: The same rate of growth can be defined for a motion that is not written in letters.
     note: >-
       The wrong turn is that a list of what is forbidden is the same as a list of what occurs. A word can fail to occur although no forbidden word is in it, because it cannot be continued. Begin with the opening and the Fibonacci numbers, there are $144$ words with ten letters. Then let the letters come from a motion: which half of the circle is a point in, when its angle is doubled again and
-      again? The sequences $0111\ldots$ and $1000\ldots$ show that points on a boundary have two names. Here is a trap: top.symbols.itinerary does not apply to the two closed half circles, since $0$ and $\frac12$ stay together in both of them for ever. It applies to four closed quarter circles. For halves use the binary digits of top.dynamics.shift. top.dynamics.golden speaks of sequences with a beginning and the other atoms of doubly infinite ones. Say so in the margin. The words are the same. The limit in the definition of the entropy comes from $|L_{m+n}|\le|L_m||L_n|$ and Fekete's lemma, which should be
+      again? The two binary expansions of $\frac12$ are $0111\ldots$ and $1000\ldots$ Here is a trap: take the images of $[0,\frac12]$ and $[\frac12,1]$ as closed parts, with every choice where they overlap. Then every sequence of two letters is a name of $0$ and of $\frac12$, since both points lie in both parts and go to $0$. So the condition in part (b) of top.symbols.itinerary fails. It holds for four closed quarter circles. For halves use the binary digits of top.dynamics.shift. That (b) asks for shrinking diameters and the answer above for a single point is the same thing: compact sets that decrease to one point come into every ball around it. The atoms on itineraries, on binary digits and on the golden ratio speak of sequences with a beginning, and top.symbolic.language speaks of doubly infinite ones. Say so in the margin. With a beginning, one counts the first $n$ letters, which gives the same words, as the shift may be applied first. The limit in the definition of the entropy comes from $|L_{m+n}|\le|L_m||L_n|$ and Fekete's lemma, which should be
       shown with its short proof. Close with x.top.symbols.short-lists.
 
   - id: code-with-a-window
     question: When can one sequence be translated into another letter by letter?
     role: spine
     answer: >-
-      The continuous maps between subshifts that respect the shift are exactly the codes with a window: each new letter is found by looking at a fixed finite stretch around its place. If such a code is a bijection, the way back has a window too.
+      The continuous maps between subshifts that respect the shift are exactly the codes with a window: each new letter is found from a finite stretch around its place, of the same length and by the same rule at every place. If such a code is a bijection, the way back has a window too.
     opening: >-
       Replace every letter of a doubly infinite sequence of zeros and ones by the sum of itself and its right neighbour, where $1+1$ is $0$. So $\ldots0110\ldots$ gives $\ldots101\ldots$ Can a machine undo this, if it may look at a thousand letters to each side of a place before it writes the letter for this place?
     able:
       - prove that a continuous map that commutes with the shift has a window
       - say why a bijective code has an inverse with a window, although its size is not visible at first
       - turn sequences with finitely many forbidden words into walks in a graph
-      - show that a given code has no inverse, not even on one side
+      - show that a code can reach every sequence and still have no right inverse that is a code
     needs:
       symbols/what-subshift: Subshifts, their words and their distance.
       compact/what-compactness-mean-for-distance: Continuous functions on compact spaces are uniformly continuous, and a continuous bijection between compact metric spaces has a continuous inverse.
@@ -62,16 +62,15 @@ readings:
       finite-memory/what-must-be-remembered: A window looks a fixed distance to both sides and then forgets. A machine that reads from left to right may keep something in mind.
     note: >-
       The wrong turn is that continuity says little about sequences. It says that a letter of the answer depends on finitely many letters of the question. Compactness makes their number the same for all sequences, and the shift makes it the same for all places. Show these two uses apart. The theorem is due to Curtis, Hedlund and Lyndon.
-      For the graphs do the sequences without two neighbouring ones: the vertices are $0$ and $1$, the edges are the words $00$, $01$ and $10$. The code of the opening is one of the oldest examples of a cellular automaton. Close with x.top.symbols.sum-of-neighbours.
+      For the graphs do the sequences without two neighbouring ones: the vertices are $0$ and $1$, the edges are the words $00$, $01$ and $10$. The code of the opening is one of the oldest examples of a cellular automaton. Close with x.top.symbols.sum-of-neighbours. The constant sequence of ones shows that no code leads back, and as each sequence has two sources, no map at all recovers the source. A continuous choice of a source exists, by asking for $x_0=0$.
 
   - id: labels-on-a-graph
     question: Which sequences can be written by walking through a finite graph?
     role: spine
     answer: >-
-      Those for which only finitely many different futures are possible after a word. They are exactly the images of the shifts of finite type under codes, and there are more of them than shifts of finite type.
+      For each word $w$ that occurs take the set of all words that can follow it. The sequences come from a finite graph exactly if there are only finitely many different sets of this kind. These subshifts are exactly the images of the shifts of finite type under codes, and some of them are not of finite type themselves.
     opening: >-
-      In a doubly infinite sequence of zeros and ones the number of zeros between any two successive ones shall be even. One inspector sees a window of a thousand letters, moves it along the sequence and remembers nothing. Another one reads letter after letter from a one onwards and may remember a single bit. Which of them finds every
-      violation of the rule?
+      In a doubly infinite sequence of zeros and ones the number of zeros between any two successive ones shall be even. One inspector sees a window of a thousand letters, moves it along the sequence and remembers nothing. Another one begins at a one, reads letter after letter to the right and may remember a single bit. Which of them finds every violation of the rule to the right of this one?
     able:
       - build a graph from the futures of words
       - show that the sequences with even blocks of zeros are not given by finitely many forbidden words
@@ -93,12 +92,12 @@ readings:
     question: How few words can a sequence have if it never becomes periodic?
     role: spine
     answer: >-
-      At least $n+1$ of length $n$, for every $n$. This is possible for all $n$ at once: write down when the integer part of $n\alpha+\beta$ jumps, for an irrational $\alpha$. In other words, watch a rotation of the circle through a window.
+      At least $n+1$ of length $n$, for every $n$. This is possible for all $n$ at once: write down when the integer part of $n\alpha+\beta$ jumps, for an irrational $\alpha$ with $0<\alpha<1$ and a real $\beta$. In other words, watch a rotation of the circle through a window.
     opening: >-
       Somebody has an endless sequence of zeros and ones. In the whole sequence they find only five different words of length five. They have looked at all places. What do you know about the sequence? And what if they had found six?
     able:
       - prove that a sequence with at most $n$ words of some length $n$ is periodic from some place on
-      - write a sequence with exactly $n+1$ words of each length $n$ from an irrational number
+      - write a sequence with exactly $n+1$ words of each length $n$ from an irrational number between $0$ and $1$
       - find from the number which pairs of letters are missing and how far apart the ones stand
     needs:
       symbols/what-subshift: Words of a sequence and their number.
@@ -112,7 +111,7 @@ readings:
       symbols/order-without-period: Other rules give sequences that never repeat and still have every word again and again.
     note: >-
       The wrong turn is that few words mean a period only if there are very few. The bound is sharp, and it holds at every single length. The heart is that the number of words cannot stand still once without standing still for ever: then each word knows its next letter. For six words of length five nothing follows, since both kinds of sequence exist. For the sequences from rotations draw the circle with the points
-      $1-\{i\alpha\}$, $1\le i\le n$. Together with $0$ they cut it into $n+1$ arcs, one for each word. The three gaps of circle/where-irrational-rotation-send-point are the lengths of these arcs and so tell how often the words occur. That every sequence with $n+1$ words of length $n$ comes from a rotation is true for sequences with a beginning if one allows both kinds of rounding. It is quoted and not proved. Close with x.top.symbols.missing-pair, whose
+      $1-\{i\alpha\}$, $1\le i\le n$. Together with $0$ they cut it into $n+1$ arcs, one for each word. By circle/where-irrational-rotation-send-point these arcs have at most three different lengths. The numbers $k\alpha+\beta$ are evenly spread modulo one (nt.approx.equidistribution), so the length of an arc is the frequency of its word. That the orbit is dense would not be enough for this. A sequence of zeros and ones with a beginning that has exactly $n+1$ words of length $n$ for every $n$ always comes from a rotation, if one allows the smallest integer above in place of the integer part. It is quoted and not proved. Close with x.top.symbols.missing-pair, whose
       last part shows a doubly infinite sequence with $n+1$ words that comes from no rotation.
 
   - id: order-without-period
@@ -123,7 +122,7 @@ readings:
     opening: >-
       Begin with $0$. Write after it the same word with $0$ and $1$ exchanged, and do this again with what you have: $0$, $01$, $0110$, $01101001$, and so on. In the endless sequence that arises, look for a word that stands three times in a row. How far do you have to go?
     able:
-      - find the fixed sequence of a substitution and the frequencies of its letters
+      - find a sequence that a power of a substitution fixes, and the frequencies of its letters if the letters mix
       - prove that the sequence of the opening contains no word three times in a row
       - show that a sequence is not periodic because a frequency is irrational
       - construct a sequence by filling gaps and compute a frequency in it
@@ -135,16 +134,16 @@ readings:
       proofs: [top.symbolic.substitution.proof, top.symbolic.thue-morse.proof]
     leads:
       first-orbits/one-orbit-everywhere: Every orbit in the closed set that belongs to such a sequence is dense in it. For doubling some orbits are dense and others are cycles.
-      ergodic/which-averages-along-orbit-converge: Here the frequencies exist for every orbit and uniformly. In general one has to leave out some orbits.
+      ergodic/which-averages-along-orbit-converge: For the substitutions of this page whose letters mix the frequencies exist for every orbit and uniformly, and for regular Toeplitz sequences too. Other Toeplitz sequences have no frequencies. In general one has to leave out some orbits.
     note: >-
-      The wrong turn is that a sequence without a period must be irregular. Do the sequence of Thue and Morse first, in both descriptions, by exchange and by the number of ones in the binary representation. Then show the substitution behind it, $0\mapsto01$, $1\mapsto10$. The matrix that counts letters turns a question on an endless sequence into one on the powers of a small matrix. Of Toeplitz sequences show the one with
+      The wrong turn is that a sequence without a period must be irregular. Do the sequence of Thue and Morse first, in both descriptions, by exchange and by the number of ones in the binary representation. Then show the substitution behind it, $0\mapsto01$, $1\mapsto10$. The matrix that counts letters turns a question on an endless sequence into one on the powers of a small matrix. A substitution need not fix a sequence itself: $0\mapsto10$, $1\mapsto01$ exchanges the first letters, and only its square fixes one. The substitution of Thue and Morse fixes two, one for each first letter. Of Toeplitz sequences show the one with
       $0\mapsto01$, $1\mapsto00$ and its construction by gaps, and quote the general statement. The theorem on substitutions does not promise that there is no period, and part (c) of x.top.symbols.rabbits warns of this. Close with this problem.
 
   - id: when-two-shifts-same
     question: How can one tell whether two graphs have the same endless walks?
     role: spine
     answer: >-
-      Count the closed walks and the growth of the number of all walks. If the counts differ, the shifts are different. If the matrices are connected by a chain of steps from $RS$ to $SR$, with matrices of whole numbers that are not negative, the shifts are the same. For matrices without zero rows and columns the converse of this is Williams' theorem. No general method is known that decides whether such a chain exists.
+      Count the closed walks of each length, and find the rate at which the number of all walks grows. If the numbers of closed walks differ for some length, or if the rates differ, the shifts are different. The numbers of all walks may differ for the same shift. If the matrices are connected by a chain of steps from $RS$ to $SR$, with matrices of whole numbers that are not negative, the shifts are the same. For matrices without zero rows and columns the converse of this is Williams' theorem. No general method is known that decides whether such a chain exists.
     opening: >-
       The first graph has a single point and two loops. The second one has two points, and from each point one arrow goes to each of the two, itself included. A walk in the first graph is a sequence of two letters. What is a walk in the second one? Can you translate the walks of one graph into those of the other, so that nothing is lost and each step can be translated by looking at a few neighbouring steps?
     able:
@@ -163,5 +162,4 @@ readings:
     leads:
       hyperbolic-dyn/why-chaos-survive-small-changes: For some smooth maps a well chosen division into parts turns the motion into walks in a graph.
     note: >-
-      The wrong turn is that two shifts are the same if they have the same entropy. The third matrix of x.top.symbolic.three-matrices has the entropy of the other two and one fixed sequence fewer. The heart of the construction is one walk that is read in two ways, as $\ldots(r_0s_0)(r_1s_1)\ldots$ and as $\ldots(s_0r_1)(s_1r_2)\ldots$ For the graphs of the opening take $R=\begin{pmatrix}1&1\end{pmatrix}$ and $S=\begin{pmatrix}1\\1\end{pmatrix}$. Traces and entropy only separate.
-      They do not prove equality, and this must be said. The answer says that no general method is known. This was so in December 2026, so check again before you write, and quote Williams and the example of Kim and Roush as the atom does. Close with x.top.symbolic.three-matrices.
+      The wrong turn is that two shifts are the same if they have the same entropy. The third matrix of x.top.symbolic.three-matrices has the entropy of the other two and one fixed sequence fewer. The heart of the construction is one walk that is read in two ways, as $\ldots(r_0s_0)(r_1s_1)\ldots$ and as $\ldots(s_0r_1)(s_1r_2)\ldots$ For the graphs of the opening take $R=\begin{pmatrix}1&1\end{pmatrix}$ and $S=\begin{pmatrix}1\\1\end{pmatrix}$. These two graphs have $2^n$ and $2^{n+1}$ walks of length $n$, and only the rate is the same. Show that the rate is kept: a code with a window of $r$ letters to each side gives $|L_n(Y)|\le|L_{n+2r}(X)|$. For counting words by walks each point needs an arrow that comes in and one that goes out. The empty shift has no entropy, so leave it aside. Traces and entropy only separate. They do not prove equality, and this must be said. An example are the matrices $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$: all traces are $2$ and the entropy is $0$, but the first shift has two members and the second one has infinitely many. The answer says that no general method is known. This was so in December 2026, so check again before you write, and quote Williams and the example of Kim and Roush as the atom does. Close with x.top.symbolic.three-matrices.

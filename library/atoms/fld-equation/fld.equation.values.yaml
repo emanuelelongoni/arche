@@ -1,0 +1,24 @@
+id: fld.equation.values
+kind: statement
+cluster: fld-equation
+status: draft
+title: Values that one knows without the roots
+gist: If the leading coefficient is 1, a symmetric expression in the roots has its value in the ring of the coefficients,
+  and the values of expressions that the permutations carry into each other are the roots of a polynomial over this
+  ring.
+body: |-
+  Let $R$ be a subring of a commutative ring $S$. Let $f\in R[x]$ have the leading coefficient $1$, and suppose that $f=(x-\alpha_1)\cdots(x-\alpha_n)$ with $\alpha_i\in S$.
+
+  (a) If $P\in R[t_1,\ldots,t_n]$ is symmetric, then $P(\alpha_1,\ldots,\alpha_n)\in R$.
+
+  (b) Let $P_1,\ldots,P_k\in R[t_1,\ldots,t_n]$ be a list of polynomials such that every permutation of the variables only changes the order of the list. Then
+  $$\prod_{j=1}^k\bigl(y-P_j(\alpha_1,\ldots,\alpha_n)\bigr)$$
+  has all its coefficients in $R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.symmetric
+  capability: read
+  reason: Symmetric polynomials are polynomials in the elementary ones.

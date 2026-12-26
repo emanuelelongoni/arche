@@ -1,0 +1,28 @@
+id: fld.equation.false-rational-value.witness
+kind: witness
+cluster: fld-equation
+status: draft
+title: Two diagonals with the same sum
+gist: Two opposite fourth roots of 2 have the sum 0, and a quarter turn takes them to the other two.
+body: |-
+  Take $K=\mathbb Q$ and $f=x^4-2$ with the roots $\alpha_1=c$, $\alpha_2=ic$, $\alpha_3=-c$, $\alpha_4=-ic$, where $c=\sqrt[4]2$. Let $P=x_1+x_3$. Its value is $c-c=0$, and this lies in $\mathbb Q$.
+
+  The splitting field is $\mathbb Q(c,i)$. The polynomial $f$ is irreducible, so there is a $\sigma\in G$ with $\sigma(c)=ic$. Then $\sigma(\alpha_3)=-ic$, and $\sigma P=x_2+x_4\ne P$.
+
+  The conclusion fails because two different expressions, $x_1+x_3$ and $x_2+x_4$, have the same value $0$. With products instead of sums the values are $\alpha_1\alpha_3=-\sqrt2$ and $\alpha_2\alpha_4=\sqrt2$, and neither is rational.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.equation.false-rational-value
+requires:
+- atom: fld.equation.resolvent
+  capability: read
+  reason: The conclusion needs different values.
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/FalseRationalValue.lean
+  declaration: Arche.Lessons.Next.N3Equation.FalseRationalValue.main
+  scope: 'All claims of the witness in the subfield Q(c,i) of the complex numbers, c the real fourth root of 2:
+    it is the splitting field of the irreducible x^4-2, the four roots are different, both sums are 0, some symmetry
+    sends c to ic and x_1+x_3 to x_2+x_4, and the products are -√2 and √2, which are not rational. The negation
+    of the refuted claim, for all fields, is part of the theorem.'

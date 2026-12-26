@@ -1,0 +1,20 @@
+id: ana.density.push-forward
+kind: statement
+cluster: ana-density
+status: draft
+title: Carry a measure along a map
+gist: A map carries a measure from one set to another, and integrals follow it.
+body: |-
+  Let $\mu$ be a measure on $X$, let $Y$ be a set with a set of measurable subsets, and let $\varphi:X\to Y$ be a map such that $\varphi^{-1}(B)$ is measurable for every measurable $B\subseteq Y$. For measurable $B\subseteq Y$ let
+  $$\varphi_*\mu(B)=\mu(\varphi^{-1}(B)).$$
+  Then $\varphi_*\mu$ is a measure on $Y$, the *image* of $\mu$. For every measurable $g:Y\to[0,\infty]$
+  $$\int_Yg\,d(\varphi_*\mu)=\int_Xg\circ\varphi\,d\mu.$$
+  A measurable function $g:Y\to\mathbb C$ is integrable for $\varphi_*\mu$ exactly if $g\circ\varphi$ is integrable for $\mu$, and then the same formula holds.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and integrals.

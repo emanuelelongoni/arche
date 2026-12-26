@@ -40,8 +40,12 @@ requires:
   reason: The centre of each quotient is a normal subgroup, whose preimage provides the next term.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Taking inverse images of central subgroups gives normal subgroups of G containing the quotient
-    kernel.
+  reason: Taking inverse images of central subgroups gives normal subgroups of G containing the quotient kernel.
 - atom: grp.nilpotent.central-modulo-n
   capability: apply
   reason: The quotient centre is precisely the set satisfying the commutator membership criterion.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentCentralSeries1/Upper.lean
+  declaration: Arche.Lessons.Astra.NilpotentCentralSeries1.Upper.certificate
+  scope: All terms including zero. Proves preimage and quotient-centre identities, normality and nesting, the element
+    criterion in the stated convention, the commutator bound, quotient shifts and persistence after stalling.

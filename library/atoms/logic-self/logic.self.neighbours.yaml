@@ -1,0 +1,24 @@
+id: logic.self.neighbours
+kind: statement
+cluster: logic-self
+status: draft
+title: Two neighbours that do the same
+gist: In the list of all programs infinitely many programs compute the same function as their next neighbour.
+body: |-
+  (a) For every total computable $f:\mathbb N\to\mathbb N$ there are infinitely many $e$ with $\varphi_{f(e)}=\varphi_e$.
+
+  (b) There are infinitely many $e$ with $\varphi_{e+1}=\varphi_e$.
+
+  This holds for every list $\varphi_0,\varphi_1,\ldots$ with the properties in [[logic.diagonal.universal]], whoever has written it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: read
+  reason: For every computable change of programs there is a program whose function is not changed.
+relations:
+- relation: uses
+  target: logic.diagonal.recursion-theorem
+  reason: The change adds one to the number.

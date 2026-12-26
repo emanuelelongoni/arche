@@ -20,11 +20,9 @@ source:
   last: 408
 cited_uses:
 - atom: grp.linear.borel-subgroup
-  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B
-    = UT$).'
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B = UT$).'
 - atom: grp.linear.unitriangular-normal-in-triangular
-  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B
-    = UT$).'
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B = UT$).'
 proves: grp.linear.bruhat-gl2
 scope_review: reconciled
 references:
@@ -42,11 +40,15 @@ requires:
   reason: Use nonvanishing of the determinant to see the last diagonal entry of the computed factor is nonzero.
 - atom: grp.linear.triangular-group-splits-over-diagonal
   capability: apply
-  reason: Replace the triangular factor on the left of the double coset by a unitriangular one and a diagonal
-    one.
+  reason: Replace the triangular factor on the left of the double coset by a unitriangular one and a diagonal one.
 - atom: grp.linear.permutation-matrices-and-inversions
   capability: apply
   reason: Move the diagonal factor across the coordinate swap.
 - atom: grp.linear.borel-subgroup
   capability: apply
   reason: Count the triangular and unitriangular factors separately over a finite field.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearBorelAndBruhat1/Two.lean
+  declaration: Arche.Lessons.Astra.LinearBorelAndBruhat1.Two.solve
+  scope: Both cells, the nonzero lower-left test, unique unitriangular and upper factors, explicit entries and finite
+    orders by solving the equations.

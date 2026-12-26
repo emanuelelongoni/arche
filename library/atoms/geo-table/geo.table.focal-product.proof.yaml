@@ -1,0 +1,50 @@
+id: geo.table.focal-product.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Where would the point of contact be?
+gist: A line determines its point of contact with a conic, and this point lies on the conic for exactly one value.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $A>0$ and $B\ne0$, and let $w\ne0$; then $L$ is a tangent of the curve $\frac{x^2}A+\frac{y^2}B=1$ if and only if $Au^2+Bv^2=w^2$. The tangent at the point $(x_0,y_0)$ of the curve is the line $\frac{x_0x}A+\frac{y_0y}B=1$. It is equal to $L$ exactly if $x_0=\frac{Au}w$ and $y_0=\frac{Bv}w$. This point lies on the curve exactly if $Au^2+Bv^2=w^2$.
+
+  *Step 2.* Part (a) holds. The ellipses with these foci are the curves in the first step with $B>0$ and $A=B+c^2$. If $w=0$, then $k(L)=-c^2u^2\le0$. So $w\ne0$. As $u^2+v^2=1$, we have $Au^2+Bv^2=B+c^2u^2$. By the first step $L$ is a tangent exactly if $B=w^2-c^2u^2=k$.
+
+  *Step 3.* Part (b) holds. The hyperbola is the curve in the first step with $B=k$ and $A=k+c^2>0$, and $A+(-B)=c^2$. If $w\ne0$, then $Au^2+Bv^2=k+c^2u^2=w^2$, and $L$ is a tangent. If $w=0$, then $k=-c^2u^2$ and $c^2+k=c^2v^2$, so $v\ne0$, and $L$ consists of the points with $u^2x^2=v^2y^2$ and the right sign. The asymptotes are given by $\frac{x^2}{c^2v^2}=\frac{y^2}{c^2u^2}$, so $L$ is one of them.
+
+  *Step 4.* The other claims hold. The numbers $cu-w$ and $-cu-w$ are the distances of $F_1$ and $F_2$ from $L$ with their signs, and their product is $k(L)$. So $k(L)=0$ exactly if a focus is on $L$, and $k(L)<0$ exactly if the foci are on different sides. As $u^2\le1$, $k(L)\ge-c^2u^2\ge-c^2$, with equality exactly for $w=0$ and $v=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.focal-product
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $A>0$ and $B\ne0$, and let $w\ne0$; then $L$ is a tangent of the curve $\frac{x^2}A+\frac{y^2}B=1$
+    if and only if $Au^2+Bv^2=w^2$.
+  title: Tangents
+- id: s2
+  output: Part (a) holds.
+  title: The ellipse
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The hyperbola
+  after:
+  - s1
+- id: s4
+  output: The other claims hold.
+  title: The special values
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/FocalProduct.lean
+  declaration: Arche.Lessons.Next.N10Table.FocalProduct.focal_product
+  scope: 'All of the statement, along the four steps of the prose: k as the product of the signed distances and
+    its bound, and (a), (b), (c), in the Euclidean plane. A tangent is a line x₀x/A + y₀y/B = 1 at a point of the
+    curve, as in the prose; for ellipses tangent_iff_touches also shows that these are the lines with exactly one
+    point in the closed region. That an ellipse or a hyperbola has the foci (±c, 0) is said by its description with
+    distances, taken from the certified geo.conics.focal.'

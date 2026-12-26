@@ -30,17 +30,14 @@ source:
   last: 262
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
-    (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
-    matrix.'
+  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part 3),
+    [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal matrix.'
 - atom: grp.linear.elementary-matrix-relations
-  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
-    (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
-    matrix.'
+  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part 3),
+    [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal matrix.'
 - atom: grp.linear.transvection-properties
-  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
-    (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
-    matrix.'
+  citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part 3),
+    [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal matrix.'
 proves: grp.linear.transvections-generate
 scope_review: reconciled
 references:
@@ -49,9 +46,8 @@ references:
 - grp.linear.transvection-properties
 annotations:
   uses_note:
-  - '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part
-    3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
-    matrix.'
+  - '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]] (part 3), [[grp.foundations.generated-subgroup]];
+    the determinant of a triangular and of a block diagonal matrix.'
   packaging:
   - Induction on $n$; inside each step a direct construction.
 techniques:
@@ -68,8 +64,8 @@ techniques:
 requires:
 - atom: grp.linear.transvection
   capability: interpret
-  reason: Read an elementary matrix as a single coordinate addition, expressed as a row or column addition
-    by multiplying on the appropriate side.
+  reason: Read an elementary matrix as a single coordinate addition, expressed as a row or column addition by multiplying
+    on the appropriate side.
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: Keep the determinant fixed and read the determinant of the smaller block during the induction.
@@ -82,3 +78,9 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: interpret
   reason: Interpret the product decompositions as the two generation claims.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearTransvections1/Generate.lean
+  declaration: Arche.Lessons.Astra.LinearTransvections1.Generate.byRows
+  scope: All positive dimensions. Makes a unit pivot by additions and clears its row and column, recursing through
+    a block reindexing. Gives explicit left and right products with the determinant in the last position, and generation
+    of SL by elementary and by all nonidentity transvections.

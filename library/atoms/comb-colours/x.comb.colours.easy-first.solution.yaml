@@ -1,0 +1,61 @@
+id: x.comb.colours.easy-first.solution
+kind: solution
+cluster: comb-colours
+status: draft
+title: Every child before its parent
+gist: A child never has a larger degree than its parent, so all children can be coloured first, and the root of
+  each copy sees all smaller colours.
+body: |-
+  *The answer*
+
+  (a) $T_k$ is a tree with $2^{k-1}$ vertices. (c) Two colours for $k\ge2$, and one for $k=1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The number of vertices of $T_k$ is $1+(1+2+\cdots+2^{k-2})=2^{k-1}$, by induction on $k$. If the copies are trees, $T_k$ is connected, and it has one edge less than vertices, since the root brings one vertex, and each copy brings one edge to the root in place of the one that it lacks. By [[comb.graphs.tree]] it is a tree.
+
+  *Step 2.* The vertices can be ordered such that the degrees never decrease and each vertex comes after all its children. Here the *children* of the root of a copy of $T_i$ are the roots of the smaller copies in it. Let $x$ be the root of a copy of $T_i$, and let its child $y$ be the root of a copy of $T_j$, so $j<i$. The degree of $y$ is $(j-1)+1=j$. The degree of $x$ is at least $i-1$, and so it is at least $j$. Order the vertices by their degree, and among vertices with the same degree put those first that are farther from the root of $T_k$.
+
+  *Step 3.* In this order the root of each copy of $T_i$ gets the colour $i$. Use induction on $i$. When it is coloured, its children have the colours $1,2,\ldots,i-1$, and its parent, if there is one, has no colour yet. So the smallest free number is $i$. For the root of $T_k$ this is $k$.
+
+  *Step 4.* Part (c) holds. Colour each vertex by whether its distance to the root is even or odd. For $k\ge2$ there is an edge, so one colour is not enough. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.colours.easy-first
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A connected graph with one edge less than vertices is a tree.
+- atom: comb.colours.order
+  capability: compare
+  reason: The opposite order needs two colours.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The size
+- id: s2
+  output: The vertices can be ordered such that the degrees never decrease and each vertex comes after all its children.
+  title: The order
+- id: s3
+  output: In this order the root of each copy of $T_i$ gets the colour $i$.
+  title: The colours
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Two colours
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Order.lean
+  declaration: Arche.Lessons.Next.N7Colours.Order.easyFirst
+  scope: 'All three parts, for T_k with k = n + 1 and every n >= 0. The tree is defined by the recursion of the
+    problem, and the greedy method is the one certified for x.comb.walks.bad-order. As in the prose: the number
+    of vertices and of edges by induction and then comb.graphs.tree, the order by degree and then by decreasing
+    depth, the colour i for the root of every copy of T_i by induction on i, and the parity of the distance to the
+    root. The copies are numbered from 0 in the formal text.'

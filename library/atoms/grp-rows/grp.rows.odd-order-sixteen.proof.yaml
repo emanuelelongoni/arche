@@ -1,0 +1,69 @@
+id: grp.rows.odd-order-sixteen.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: Rows come in pairs
+gist: In odd order only the trivial character is real, so all other rows come in pairs of equal odd degree, and
+  odd squares leave the remainder one on division by eight.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\chi$ be an irreducible character with only real values that is not the trivial one. By [[grp.extensions.character-orthogonality]] its inner product with the trivial character is $0$, so $\sum_g\chi(g)=0$. As $|G|$ is odd, no $g\ne e$ satisfies $g=g^{-1}$. So the elements other than $e$ fall into pairs $\{g,g^{-1}\}$, and $\chi(g^{-1})=\overline{\chi(g)}=\chi(g)$ by [[grp.extensions.character-values]]. So $0=\chi(e)+2s$, where $s$ is the sum of one value for each pair. As a sum of roots of unity $s$ is an algebraic integer, and $s=-\frac{\chi(e)}2$ is rational. By [[grp.chars.integers]] $s$ is an integer, so $\chi(e)$ is even. But $\chi(e)$ divides the odd number $|G|$ by [[grp.chars.degree-divides]]. This is a contradiction.
+
+  *Step 2.* If $\chi$ is an irreducible character, so is $\overline\chi$: it belongs to the conjugate matrices, and it has the same norm. So the irreducible characters other than the trivial one fall into pairs $\{\chi,\overline\chi\}$ with $\chi\ne\overline\chi$. Let there be $m$ pairs with the degrees $d_1,\dots,d_m$. Then $k=1+2m$ and $|G|=1+2\sum_id_i^2$ by [[grp.chars.group-algebra]]. The $d_i$ are odd. For an odd number $d=2c+1$ we have $d^2-1=4c(c+1)$, which is divisible by $8$. So
+  $$|G|-k=2\sum_i(d_i^2-1)$$
+  is divisible by $16$.
+
+  *Step 3.* Let $G$ have $21$ elements and not be commutative. Then $k<21$ and $k$ leaves the remainder $5$ on division by $16$. So $k=5$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.odd-order-sixteen
+requires:
+- atom: grp.chars.integers
+  capability: apply
+  reason: A rational algebraic integer is an integer.
+- atom: grp.chars.degree-divides
+  capability: apply
+  reason: The degrees divide the order.
+- atom: grp.chars.group-algebra
+  capability: apply
+  reason: The squares of the degrees add up to the order, and there are as many of them as classes.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: The average of a character that is not trivial is zero.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: Values are sums of roots of unity, and the value at the inverse is the complex conjugate.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\chi$ be an irreducible character with only real values that is not the trivial one.
+  title: Only one real row
+- id: s2
+  output: 'If $\chi$ is an irreducible character, so is $\overline\chi$: it belongs to the conjugate matrices, and
+    it has the same norm.'
+  title: Squares modulo sixteen
+- id: s3
+  output: Let $G$ have $21$ elements and not be commutative.
+  title: Twenty-one elements
+hypotheses:
+- hypothesis: The order is odd
+  used_in:
+  - s1
+  - s2
+  note: No element except e is its own inverse, and all degrees are odd.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/OddOrder.lean
+  declaration: Arche.Lessons.Next.N11Rows.OddOrder.odd_order_sixteen
+  scope: 'For every finite group G of odd order 16 divides |G| - k as integers, where k is the number of conjugacy
+    classes, and every group with 21 elements that is not commutative has fewer than 21 and exactly 5 classes; the
+    certificate adds that such a group exists. The steps are those of the prose: a real irreducible character that
+    is not trivial has the sum 0, the elements other than e are paired with their inverses, half the degree would
+    be an integer, against the odd degree; then the other characters are paired with their conjugates, k = 1 + 2m
+    and |G| = 1 + 2(sum of the squares of the degrees), and d^2 - 1 is divisible by 8 for odd d. That the conjugate
+    of an irreducible character is irreducible, which the prose uses without saying so, is taken from the certified
+    lemma on the dual representation; orthogonality is Mathlib''s.'

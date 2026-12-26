@@ -1,0 +1,65 @@
+id: x.fld.equation.table.solution
+kind: solution
+cluster: fld-equation
+status: draft
+title: Two cubics instead of one sextic
+gist: The polynomial of the six differences falls into two cubics, so only three differences may be put in.
+body: |-
+  *The answer*
+
+  (b) Three rows: $a,b,c$ and $b,c,a$ and $c,a,b$. (c) The field of $a+b=-c$ contains all roots here, and not for $x^3-2$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $d_1=a-b$, $d_2=b-c$, $d_3=c-a$. Their sum is $0$. From $a+b+c=0$ and $ab+ac+bc=-7$ we get $a^2+b^2+c^2=14$. So $d_1^2+d_2^2+d_3^2=2\cdot14+2\cdot7=42$, and $d_1d_2+d_1d_3+d_2d_3=\frac{0-42}2=-21$. The product $e=d_1d_2d_3$ satisfies $e^2=D=4\cdot343-27\cdot49=49$ [[ring.roots.discriminant]]. So $d_1,d_2,d_3$ are the roots of $y^3-21y-e$, and $-d_1,-d_2,-d_3$ are those of $y^3-21y+e$. The product of the two is $(y^3-21y)^2-49$. A root of one of them is not a root of the other, because $e\ne0$. Each has the discriminant $4\cdot21^3-27\cdot49=35721\ne0$, so its three roots are different.
+
+  *Step 2.* The table is as in the answer. The number $V=d_1$ is $c_1a+c_2b+c_3c$ with the coefficients $1,-1,0$, and its six values are different by the first step. It is a root of $y^3-21y-e$ with $e=\pm7$. This has no rational root, since only $\pm1$ and $\pm7$ are possible, so it is the minimal polynomial. By [[fld.equation.galois-table]] the group has three elements, and the rows are the arrangements that belong to the group. A group of three elements in $S_3$ consists of the identity and the two cycles of length $3$ [[fld.galois.cubic]].
+
+  *Step 3.* The sum $a+b$ does its work for $x^3-7x+7$ and not for $x^3-2$. We have $a+b=-c$, so the sums are $-a,-b,-c$. The cubic is irreducible and $D=49$ is a square, so $a$ and $b$ lie in $\mathbb Q(c)$ by [[fld.equation.other-roots]]. So there are $A_i\in\mathbb Q[y]$ with $A_1(-c)=a$, $A_2(-c)=b$ and $A_3(-c)=c$. The minimal polynomial of $-c$ has the three roots $\sigma(-c)$ with $\sigma$ in the group, and $A_i(\sigma(-c))=\sigma(A_i(-c))$. So the three rows are the three arrangements of (b). For $x^3-2$ the sum of two roots is the third one with the opposite sign too, but $D=-108$ is not a square. So the field of the sum does not contain the other two roots, and they are not polynomials in the sum. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.equation.table
+requires:
+- atom: fld.equation.galois-table
+  capability: apply
+  reason: The minimal polynomial has as many roots as there are symmetries.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: The square of the product of the differences.
+- atom: fld.galois.cubic
+  capability: apply
+  reason: The group of a cubic with a square discriminant.
+- atom: fld.equation.other-roots
+  capability: apply
+  reason: One root gives the others exactly if the discriminant is a square.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The polynomial of the differences
+- id: s2
+  output: The table is as in the answer.
+  title: The table
+  after:
+  - s1
+- id: s3
+  output: The sum $a+b$ does its work for $x^3-7x+7$ and not for $x^3-2$.
+  title: A sum of two roots
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Table.lean
+  declaration: Arche.Lessons.Next.N3Equation.Table.table_three_rows
+  scope: 'All three parts, for the roots a, b, c in any field over Q. The table is stated both with the automorphisms
+    of Q(a-b) and as the lists A_i(V'') over the roots V'' of the minimal polynomial. Steps 1 to 3 follow the prose;
+    the facts taken from fld.equation.galois-table are proved in SharedB.lean for this use, and that Q(a-b) contains
+    the roots is shown by c=21/(V^2-7). Part (c): the sums have only the values -a, -b, -c, but Q(a+b) contains
+    the roots by the certified fld.equation.other-roots, and the polynomials in a+b give the same three rows; for
+    the roots x, y, z of x^3-2 in any field over Q the sum x+y is -z, and neither x nor y lies in Q(x+y) or is a
+    polynomial in x+y, because -108 is not a square.'

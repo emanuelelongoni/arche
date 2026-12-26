@@ -130,5 +130,15 @@ theorem hausdorff (d : ℕ) (s : ℝ) (_hs : 0 ≤ s)
     rwa [← BorelSpace.measurable_eq]
   exact m.isCaratheodory_iff.mp (borel_cut hm _ hb) T
 
+theorem certificate (μ : OuterMeasure X)
+    (add : ∀ E G : Set X, (∃ η : ℝ, 0 < η ∧ ∀ x ∈ E, ∀ y ∈ G, η ≤ dist x y) →
+      μ (E ∪ G) = μ E + μ G) :
+    (∀ A : Set X, MeasurableSet[borel X] A → ∀ T, μ T = μ (T ∩ A) + μ (T \ A)) ∧
+    (∃ ν : @Measure X (borel X), ∀ A : Set X, MeasurableSet[borel X] A → ν A = μ A) ∧
+    ∀ (d : ℕ) (s : ℝ), 0 ≤ s → ∀ A : Set (EuclideanSpace ℝ (Fin d)), MeasurableSet A →
+      ∀ T, μH[s] T = μH[s] (T ∩ A) + μH[s] (T \ A) := by
+  obtain ⟨cut,measure⟩ := metric μ add
+  exact ⟨cut, measure, hausdorff⟩
+
 end
 end Arche.Lessons.Astra.AnaLengthAnalysis1.Metric

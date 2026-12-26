@@ -1,0 +1,59 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What is the value of the inner integral, for x != y?"'
+  claim: >-
+    For real s != 0 and R > 0 the integral of e^(2 pi i xi s) over -R <= xi <= R is sin(2 pi R s)/(pi s), and it has no limit for R -> infinity.
+  lean:
+    path: lean/Arche/Developments/FourTimesBack/Claim1.lean
+    declaration: Arche.Developments.FourTimesBack.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Exercise "The damped integral" and the pause after the theorem
+  claim: >-
+    Let f be continuous and bounded, with |f| and |hat f| integrable over the line. For eps > 0 the integral of hat f(xi) e^(2 pi i xi x) e^(-pi eps^2 xi^2) equals
+    the integral of f(x + eps t) e^(-pi t^2) dt, and f(x) is the integral of hat f(xi) e^(2 pi i xi x) for every x.
+  lean:
+    path: lean/Arche/Developments/FourTimesBack/Claim2.lean
+    declaration: Arche.Developments.FourTimesBack.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Exercise "What commutes with both"
+  claim: >-
+    Let S be a linear map from the Schwartz functions to themselves with S(f') = (Sf)' and S(x f) = x S(f) for all f. Then there is a complex number c with S f =
+    c f for all f.
+  lean:
+    path: lean/Arche/Developments/FourTimesBack/Claim3.lean
+    declaration: Arche.Developments.FourTimesBack.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Which numbers can lambda be?"'
+  claim: >-
+    If f != 0 is a Schwartz function and its Fourier transform is lambda f, then lambda^4 = 1; each of 1, -1, i, -i occurs.
+  lean:
+    path: lean/Arche/Developments/FourTimesBack/Claim4.lean
+    declaration: Arche.Developments.FourTimesBack.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "An integral as a length"
+  claim: >-
+    The transform of e^(-2 pi |x|) is 1/(pi (1 + xi^2)). The integral of cos(2 pi xi x)/(1 + xi^2) over all real xi is pi e^(-2 pi |x|), and that of 1/(1 + xi^2)^2
+    is pi/2.
+  lean:
+    path: lean/Arche/Developments/FourTimesBack/Claim5.lean
+    declaration: Arche.Developments.FourTimesBack.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "The same on a clock, with matrices"
+  claim: >-
+    Let N >= 1 and w = e^(2 pi i/N). An N x N complex matrix that commutes with the diagonal matrix with the entries w^j (j = 0, ..., N - 1) and with the cyclic shift
+    of the coordinates is a multiple of the unit matrix. With hat f(k) = sum over j of f(j) w^(-jk) one has N f(j) = sum over k of hat f(k) w^(jk).
+  lean:
+    path: lean/Arche/Developments/FourTimesBack/Claim6.lean
+    declaration: Arche.Developments.FourTimesBack.Claim6.certificate
+    scope: To be written.
+    status: open

@@ -1,0 +1,172 @@
+owner: dev.ana.complex.identity.halving-each-time
+piles:
+- name: orders
+  title: How often can one divide?
+  show: 2
+  place: after the sentence that zeros stand apart
+  note: '*Write the first terms.* The order of a zero is the power in the first term that does not vanish. Often one sees
+    it without a single derivative.'
+  items:
+  - id: dev.ana.complex.identity.halving-each-time/orders-at-zero
+    marks: {purpose: find-the-order-of-a-zero, capability: apply, about: [ana.complex.local-form], needs: [], world: power
+        series, load: 2, belief: 'The order is one, because the value is zero only once.'}
+    form: numbers
+    question: What is the order of the zero at $0$?
+    rows:
+    - $z - \sin z$
+    - $1 - \cos z$
+    - $z^2(e^z - 1)$
+    answer:
+    - 3
+    - 2
+    - 3
+    explanation: $z - \sin z = \frac{z^3}6 - \cdots$, and $1 - \cos z = \frac{z^2}2 - \cdots$. Further $e^z - 1 = z + \cdots$,
+      so the last function begins with $z^3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalvingEachTime.lean
+      declaration: Arche.Drills.Items.HalvingEachTime.orders_at_zero
+      scope: To be written.
+  - id: dev.ana.complex.identity.halving-each-time/order-arithmetic
+    marks: {purpose: calculate-with-orders, capability: apply, about: [ana.complex.local-form], needs: [], world: power
+        series, load: 2, belief: The order of a sum is the sum of the orders.}
+    form: numbers
+    question: Two holomorphic functions near a point $a$ have zeros at $a$, $f$ of order $2$ and $g$ of order $3$. What
+      is the order of the zero at $a$ of the following functions? (The quotient gets the value $0$ at $a$, and is then holomorphic
+      there.)
+    rows:
+    - $fg$
+    - $f + g$
+    - $\frac gf$
+    answer:
+    - 5
+    - 2
+    - 1
+    explanation: Let $f = (z - a)^2f_1$ and $g = (z - a)^3g_1$ with $f_1(a) \ne 0 \ne g_1(a)$. Then $fg = (z - a)^5f_1g_1$,
+      and $f + g = (z - a)^2(f_1 + (z - a)g_1)$, and the bracket is $f_1(a) \ne 0$ at $a$. And $\frac gf = (z - a)\frac{g_1}{f_1}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalvingEachTime.lean
+      declaration: Arche.Drills.Items.HalvingEachTime.order_arithmetic
+      scope: To be written.
+- name: identity
+  title: Enough, or not enough?
+  show: 2
+  place: after the section on zeros that crowd
+  note: '*Find the point where they crowd.* Does it lie in the set on which the function is holomorphic? If so, compare
+    with a function that you know. If not, nothing follows from it alone.'
+  items:
+  - id: dev.ana.complex.identity.halving-each-time/which-force-zero
+    marks: {purpose: decide-by-crowding, capability: recognise, about: [ana.complex.identity], needs: [], world: the disc,
+      load: 2, belief: Infinitely many zeros always force a holomorphic function to vanish.}
+    form: choice
+    many: true
+    question: A function $f$ is holomorphic on the disc $|z| < 1$. Which of these conditions alone forces $f$ to be $0$
+      on the whole disc?
+    options:
+    - $f(\frac1n) = 0$ for all whole numbers $n \ge 2$
+    - $f(1 - \frac1n) = 0$ for all whole numbers $n \ge 2$
+    - $f(x) = 0$ for all real $x$ with $0 < x < \frac1{10}$
+    - $f(\frac12) = 0$, and all derivatives of $f$ at $\frac12$ are $0$
+    - $f$ is $0$ at a thousand different points
+    notes:
+    - ''
+    - Try $\sin\frac\pi{1 - z}$.
+    - ''
+    - ''
+    - Try a polynomial.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'In the first case the zeros crowd at $0$, inside the disc. In the third case they crowd at each point
+      of the segment. If all derivatives at $\frac12$ and the value are $0$, the series around $\frac12$ is $0$, so $f$
+      is $0$ near $\frac12$, and this spreads. In the second case the zeros crowd at $1$, which does not belong to the disc:
+      $\sin\frac\pi{1 - z}$ has these zeros. And a polynomial can have any thousand points as its zeros.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalvingEachTime.lean
+      declaration: Arche.Drills.Items.HalvingEachTime.which_force_zero
+      scope: To be written.
+  - id: dev.ana.complex.identity.halving-each-time/which-values-at-one-over-n
+    marks: {purpose: find-the-only-candidate, capability: explain, about: [ana.complex.identity], needs: [], world: near
+        $0$, load: 3, belief: 'If the values converge, there is a holomorphic function with these values.'}
+    form: choice
+    many: true
+    question: For which of these rules is there a function $f$, holomorphic on some disc around $0$, with $f(\frac1n) =
+      w_n$ for all whole numbers $n$ from some number on?
+    options:
+    - $w_n = \frac1{n^2}$
+    - $w_n = \frac{(-1)^n}n$
+    - $w_n = \frac n{n + 1}$
+    - $w_n = \frac1{\sqrt n}$
+    notes:
+    - ''
+    - What must $f$ be, if one looks at even $n$ only?
+    - ''
+    - What would $f(z)^2$ be? Compare the orders at $0$.
+    answer:
+    - 0
+    - 2
+    explanation: $z^2$ has the first property, and $\frac1{1 + z}$ the third, since $\frac1{1 + 1/n} = \frac n{n + 1}$.
+      In the second case $f$ would agree with $z$ at the points $\frac1n$ with even $n$, so it would be $z$. It would also
+      be $-z$, because of the odd $n$. In the last case $f(\frac1n)^2 = \frac1n$, so $f(z)^2 = z$ near $0$. The left side
+      has a zero of even order at $0$, the right side one of order $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalvingEachTime.lean
+      declaration: Arche.Drills.Items.HalvingEachTime.which_values_at_one_over_n
+      scope: To be written.
+- name: bounded
+  title: On the whole plane
+  show: 2
+  place: after the pause on functions that keep away from 0
+  note: '*Make something bounded.* Liouville''s theorem speaks of bounded functions. Often one gets one by dividing, or
+    by putting the function into another one.'
+  items:
+  - id: dev.ana.complex.identity.halving-each-time/which-are-constant
+    marks: {purpose: use-liouvilles-theorem, capability: recognise, about: [ana.complex.liouville], needs: [], world: the
+        plane, load: 3, belief: A holomorphic function that is bounded on the real line is constant.}
+    form: choice
+    many: true
+    question: A function $f$ is holomorphic on the whole plane. Which of these conditions alone forces it to be constant?
+    options:
+    - $|f(z)| \le 1000$ for all complex $z$
+    - $|f(x)| \le 1$ for all real $x$
+    - $f(z + 1) = f(z)$ for all complex $z$
+    - $|f(z)| \ge 1$ for all complex $z$
+    - The real part of $f(z)$ is at most $3$ for all complex $z$.
+    notes:
+    - ''
+    - Try a function that you know from the line.
+    - Try $e^{2\pi iz}$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first is Liouville's theorem. If $|f| \ge 1$ everywhere, then $\frac1f$ is holomorphic and bounded,
+      so it is constant. If the real part of $f$ is at most $3$, then $|e^f| \le e^3$. So $e^f$ is constant. Its derivative
+      $f'e^f$ is $0$, and $e^f$ is never $0$, so $f' = 0$. But $\sin z$ is bounded on the real line, and $e^{2\pi iz}$ has
+      the period $1$, and neither is constant.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalvingEachTime.lean
+      declaration: Arche.Drills.Items.HalvingEachTime.which_are_constant
+      scope: To be written.
+  - id: dev.ana.complex.identity.halving-each-time/slow-growth
+    marks: {purpose: bound-the-degree, capability: apply, about: [ana.complex.liouville], needs: [], world: the plane, load: 3,
+      belief: Three values never determine a function.}
+    form: numbers
+    question: A function $f$ is holomorphic on the whole plane, and $|f(z)| \le 10 + |z|^{5/2}$ for all $z$. Moreover $f(0)
+      = 1$, $f(1) = 2$ and $f(-1) = 4$. Find $f(2)$.
+    answer: 7
+    explanation: For the coefficients of the power series around $0$ we have $|a_k| \le \frac{10 + r^{5/2}}{r^k}$ for every
+      $r > 0$. For $k \ge 3$ this tends to $0$ if $r$ grows. So $f(z) = 1 + bz + cz^2$. From $b + c = 1$ and $-b + c = 3$
+      we get $c = 2$ and $b = -1$. So $f(2) = 1 - 2 + 8 = 7$. (This polynomial satisfies the bound.)
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalvingEachTime.lean
+      declaration: Arche.Drills.Items.HalvingEachTime.slow_growth
+      scope: To be written.

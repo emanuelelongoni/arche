@@ -1,0 +1,153 @@
+owner: dev.ana.fourier.isoperimetric.always-improve
+piles:
+- name: improve
+  title: Is there a best one?
+  show: 1
+  place: after the plan to compare directly
+  note: '*Two things are needed.* That everything else can be improved says what the best one would be. That there is a
+    best one is a separate claim, and it needs its own reason.'
+  items:
+  - id: dev.ana.fourier.isoperimetric.always-improve/best-exists
+    marks: {purpose: see-what-is-missing, capability: explain, about: [ana.fourier.isoperimetric], needs: [], world: candidates,
+      load: 3, belief: 'If everything else can be improved, and the values are bounded, the remaining one is best.'}
+    form: choice
+    many: true
+    question: In a set of candidates each has a real number as its value. Let $P$ be one of them, and suppose that for every
+      other candidate there is one with a larger value. Which additional facts alone guarantee that $P$ has the largest
+      value?
+    options:
+    - There are only finitely many candidates.
+    - All values are at most $1$.
+    - All values are at most $1000$, and each candidate other than $P$ can be improved by at least $1$.
+    - $P$ itself cannot be improved by any small change.
+    notes:
+    - ''
+    - Try the values $1 - \frac1n$.
+    - ''
+    - A small change is not every change.
+    answer:
+    - 0
+    - 2
+    explanation: In a finite set there is always a largest value, and by the assumption it can only be that of $P$. In the
+      third case start with any candidate other than $P$, and improve by at least $1$ again and again. Since the values
+      stay below a bound, this must end, and it can only end at $P$, which has then a larger value than the start. In the
+      other cases take $P$ with the value $0$, and further candidates with the values $1 - \frac1n$ for $n \ge 2$. Each
+      of these can be improved, all values are at most $1$, and $P$ has the least value.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysImprove.lean
+      declaration: Arche.Drills.Items.AlwaysImprove.best_exists
+      scope: To be written.
+- name: slowest
+  title: The least ratio
+  show: 2
+  place: after the remark on equality
+  note: '*Which frequencies occur?* The mean square of the slope is a sum over the frequencies, with the square of each
+    frequency as a factor. The slowest one that is allowed decides.'
+  items:
+  - id: dev.ana.fourier.isoperimetric.always-improve/least-ratio
+    marks: {purpose: find-the-slowest-wave, capability: apply, about: [ana.fourier.wirtinger], needs: [], world: a circle,
+      load: 2, belief: 'The constant is the same for every function with mean zero, whatever else is known.'}
+    form: numbers
+    question: Let $f$ have period $1$ and a continuous derivative, and not be $0$. What is the largest whole number $k$
+      with $\int_0^1|f'|^2 \ge k\pi^2\int_0^1|f|^2$ for all such $f$ with the following property?
+    rows:
+    - $\hat f(0) = 0$
+    - $\hat f(n) = 0$ for $|n| \le 2$
+    - $\hat f(0) = 0$ and $f(x + \frac12) = f(x)$
+    answer:
+    - 4
+    - 36
+    - 16
+    explanation: If only frequencies with $|n| \ge m$ occur, the factor is $4\pi^2m^2$, and $e_m$ gives equality. In the
+      three cases $m = 1$, $m = 3$ and $m = 2$. In the last one $f(x + \frac12) = f(x)$ leaves only even frequencies, and
+      $0$ is excluded.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysImprove.lean
+      declaration: Arche.Drills.Items.AlwaysImprove.least_ratio
+      scope: To be written.
+  - id: dev.ana.fourier.isoperimetric.always-improve/equality-in-wirtinger
+    marks: {purpose: recognise-equality, capability: recognise, about: [ana.fourier.wirtinger], needs: [], world: a circle,
+      load: 2, belief: Equality holds for every single wave.}
+    form: choice
+    many: true
+    question: For which of these functions is $\int_0^1|f'|^2 = 4\pi^2\int_0^1|f|^2$?
+    options:
+    - $\cos2\pi x$
+    - $\cos4\pi x$
+    - $3\sin2\pi x - \cos2\pi x$
+    - $e_1 + e_2$
+    - $ie_{-1}$
+    notes:
+    - ''
+    - How large is $n^2$ here?
+    - ''
+    - One of the two waves is too fast.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Each of the functions has the average $0$. Equality holds exactly if only the frequencies $1$ and $-1$
+      occur. The second function has the frequencies $2$ and $-2$, the fourth has $1$ and $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysImprove.lean
+      declaration: Arche.Drills.Items.AlwaysImprove.equality_in_wirtinger
+      scope: To be written.
+- name: motions
+  title: Add up the circles
+  show: 2
+  place: after the paragraph on nearly circular curves
+  note: '*One motion at a time.* Each circular motion adds its own part to the area and to the integral of the squared speed.
+    Watch the sign of the frequency.'
+  items:
+  - id: dev.ana.fourier.isoperimetric.always-improve/ellipse-by-motions
+    marks: {purpose: calculate-with-motions, capability: apply, about: [ana.fourier.isoperimetric], needs: [], world: the
+        plane, load: 2, belief: 'The areas of all motions add up, whatever their direction.'}
+    form: numbers
+    question: A point moves by $z(x) = 3e^{2\pi ix} + e^{-2\pi ix}$ for $0 \le x \le 1$. Find the numbers $a$ and $b$.
+    rows:
+    - area $= a\pi$
+    - $\int_0^1|z'(x)|^2\,dx = b\pi^2$
+    answer:
+    - 8
+    - 40
+    explanation: $A = \pi\sum n|c_n|^2 = \pi(9 - 1) = 8\pi$. (It is an ellipse with the half axes $4$ and $2$.) And $\int|z'|^2
+      = 4\pi^2\sum n^2|c_n|^2 = 4\pi^2(9 + 1) = 40\pi^2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysImprove.lean
+      declaration: Arche.Drills.Items.AlwaysImprove.ellipse_by_motions
+      scope: To be written.
+  - id: dev.ana.fourier.isoperimetric.always-improve/which-reach-equality
+    marks: {purpose: recognise-equality, capability: recognise, about: [ana.fourier.isoperimetric], needs: [], world: the
+        plane, load: 2, belief: Every way of running round a circle gives equality.}
+    form: choice
+    many: true
+    question: A point runs with constant speed once through a closed path $z$ of length $L$, with a continuous derivative.
+      Let $A = \frac12\int_0^1\operatorname{Im}(\bar zz')\,dx$. For which paths is $L^2 = 4\pi A$?
+    options:
+    - a circle around $5 + i$, once counterclockwise
+    - a circle, once clockwise
+    - a circle, twice counterclockwise in the time $1$
+    - a point that stands still
+    - an ellipse that is not a circle, once counterclockwise
+    notes:
+    - ''
+    - What is the sign of $A$?
+    - Which frequency is this?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Equality holds exactly for $z = c_0 + c_1e_1$. For $c_1 \ne 0$ this is a circle, once counterclockwise,
+      with any centre. For $c_1 = 0$ the point stands still, and both sides are $0$. Clockwise the area counts negatively.
+      Twice around has the frequency $2$, and $2^2 > 2$. For an ellipse that is not a circle more than one motion is needed.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysImprove.lean
+      declaration: Arche.Drills.Items.AlwaysImprove.which_reach_equality
+      scope: To be written.

@@ -1,0 +1,186 @@
+owner: dev.ana.fourier.unique.invisible-to-powers
+piles:
+- name: averages
+  title: Two weights
+  show: 2
+  place: after the remark on the weight with a sign
+  note: '*Is it a true average?* If a weight is never negative and has the total one, the result lies between the least
+    and the greatest value. If it changes its sign, only the total can be trusted.'
+  items:
+  - id: dev.ana.fourier.unique.invisible-to-powers/averaged-shares
+    marks: {purpose: calculate-an-average-of-sums, capability: apply, about: [ana.fourier.fejer], needs: [], world: cosines,
+      load: 2, belief: Averaging the partial sums leaves the coefficients as they are.}
+    form: numbers
+    question: Let $f(x) = 3 + 8\cos2\pi x + 4\cos6\pi x$. What are the shares of $\sigma_4f = \frac14(S_0f + S_1f + S_2f
+      + S_3f)$?
+    rows:
+    - of $e_0$
+    - of $e_1$
+    - of $e_3$
+    answer:
+    - 3
+    - 3
+    - 0.5
+    explanation: $f$ has the shares $3$ at $0$, $4$ at $\pm1$ and $2$ at $\pm3$. The wave $e_n$ occurs in $4 - |n|$ of the
+      four sums. So the factors are $1$, $\frac34$ and $\frac14$, which gives $3$, $3$ and $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.averaged_shares
+      scope: To be written.
+  - id: dev.ana.fourier.unique.invisible-to-powers/both-weights
+    marks: {purpose: compare-the-weights, capability: explain, about: [ana.fourier.fejer], needs: [], world: weights, load: 3,
+      belief: A partial sum stays between the least and the greatest value of the function.}
+    form: choice
+    many: true
+    question: Which statements hold for $S_5f$ as well as for $\sigma_5f$, for every continuous real $f$ with period $1$?
+    options:
+    - If $f$ is the constant $7$, the result is the constant $7$.
+    - If $f \ge 0$ everywhere, the result is $\ge 0$ everywhere.
+    - If $|f| \le 1$ everywhere, the result has absolute values of at most $1$.
+    - The result has the same average over a round as $f$.
+    notes:
+    - ''
+    - Is one of the weights negative somewhere?
+    - For this one needs the integral of the absolute value of the weight.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Both weights have the total $1$, so constants are not changed, and both have the same average as $f$, since
+      the factor of $e_0$ is $1$. The weight of $\sigma_5$ is never negative, so $\sigma_5f$ stays between the bounds of
+      $f$. The weight $D_5$ of $S_5$ has negative parts. If $f \ge 0$ is large only where $D_5(-t)$ is negative, then $S_5f(0)
+      < 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.both_weights
+      scope: To be written.
+- name: unique
+  title: What is known then?
+  show: 2
+  place: after the sentence on pointing at a single place
+  note: '*Can you find every share?* If the data give all the shares, they give the function. If a share is missing, change
+    just this one.'
+  items:
+  - id: dev.ana.fourier.unique.invisible-to-powers/what-determines-f
+    marks: {purpose: decide-what-is-known, capability: apply, about: [ana.fourier.unique], needs: [], world: a circle, load: 2,
+      belief: The sizes of the coefficients determine a function.}
+    form: choice
+    many: true
+    question: A continuous function $f$ has *real* values and period $1$. Which of these data alone determine it?
+    options:
+    - $\hat f(n)$ for all $n \ge 0$
+    - $\hat f(n)$ for all $n$ except $n = 5$ and $n = -5$
+    - $|\hat f(n)|$ for all $n$
+    - the shares of $x \mapsto f(x + \frac13)$
+    notes:
+    - ''
+    - Add a suitable cosine.
+    - What does a shift do to the shares?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: As $f$ is real, $\hat f(-n) = \overline{\hat f(n)}$, so the first data give all shares. In the last case
+      divide the share by $e_n(\frac13)$. If the share at $5$ is missing, one can add $\cos10\pi x$. And $f(x)$ and $f(x
+      + \frac14)$ have shares of the same sizes, but they are different for $f(x) = \cos2\pi x$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.what_determines_f
+      scope: To be written.
+  - id: dev.ana.fourier.unique.invisible-to-powers/no-odd-shares
+    marks: {purpose: turn-shares-into-a-symmetry, capability: apply, about: [ana.fourier.unique], needs: [], world: a circle,
+      load: 2, belief: 'If the odd frequencies are missing, the function is even.'}
+    form: choice
+    question: A continuous function $f$ with period $1$ has $\hat f(n) = 0$ for all odd $n$. What follows for every such
+      $f$?
+    options:
+    - $f(-x) = f(x)$ for all $x$
+    - $f(x + \frac12) = f(x)$ for all $x$
+    - $f(x + \frac14) = f(x)$ for all $x$
+    - No equation of this kind follows, because one does not know if $S_Nf$ tends to $f$.
+    notes:
+    - Try $\sin4\pi x$.
+    - ''
+    - Try $\sin4\pi x$.
+    - Compare the shares of the two sides.
+    answer: 1
+    explanation: The function $x \mapsto f(x + \frac12)$ has the shares $(-1)^n\hat f(n)$. For even $n$ this is $\hat f(n)$,
+      and for odd $n$ both are $0$. So it has the same shares as $f$, and they determine the function. The function $\sin4\pi
+      x$ shows that the first and the third claim are false.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.no_odd_shares
+      scope: To be written.
+- name: parseval
+  title: Lengths from shares
+  show: 2
+  place: after the example of the roof
+  note: '*Read the identity in both directions.* Sometimes the integral is easy and gives the value of a sum. Sometimes
+    the sum is easy and gives the integral.'
+  items:
+  - id: dev.ana.fourier.unique.invisible-to-powers/geometric-shares
+    marks: {purpose: compute-a-mean-square, capability: apply, about: [ana.fourier.parseval], needs: [], world: the mean
+        square, load: 2, belief: The mean square is the square of the sum of the coefficients.}
+    form: numbers
+    question: A continuous function $f$ with period $1$ has the shares $\hat f(n) = 2^{-|n|}$ for all whole numbers $n$.
+      Find
+    rows:
+    - $\|f\|^2$
+    - $\|f - S_1f\|^2$
+    answer:
+    - 5/3
+    - 1/6
+    explanation: 'The squares are $4^{-|n|}$. So $\|f\|^2 = 1 + 2(\frac14 + \frac1{16} + \cdots) = 1 + \frac23$. From $f
+      - S_1f$ only the frequencies with $|n| \ge 2$ remain: $2(\frac1{16} + \frac1{64} + \cdots) = 2 \cdot \frac1{12} =
+      \frac16$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.geometric_shares
+      scope: To be written.
+  - id: dev.ana.fourier.unique.invisible-to-powers/product-of-two
+    marks: {purpose: compute-a-product, capability: apply, about: [ana.fourier.parseval], needs: [], world: the mean square,
+      load: 2, belief: The average of a product is the product of the averages.}
+    form: numbers
+    question: Let $f$ and $g$ be continuous with period $1$, with $\hat f(n) = 2^{-|n|}$ for all $n$ and $g(x) = 1 + 4\cos2\pi
+      x$. Find $\int_0^1f(x)g(x)\,dx$.
+    answer: 3
+    explanation: $g$ is real, so the integral is $\sum\hat f(n)\overline{\hat g(n)}$. The shares of $g$ are $1$ at $0$ and
+      $2$ at $\pm1$. This gives $1 \cdot 1 + \frac12 \cdot 2 + \frac12 \cdot 2 = 3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.product_of_two
+      scope: To be written.
+- name: signs
+  title: How often must it cross?
+  show: 1
+  place: after the remark on the proof of the theorem
+  note: '*Find the slowest wave.* Look for the smallest frequency that occurs in the function at all. The theorem counts
+    from there, and on a circle the number of changes is even.'
+  items:
+  - id: dev.ana.fourier.unique.invisible-to-powers/least-changes
+    marks: {purpose: count-changes-of-sign, capability: apply, about: [ana.waves.sign-changes], needs: [], world: a circle,
+      load: 2, belief: 'A function with mean zero changes its sign at least once in a round, and once is possible.'}
+    form: numbers
+    question: Each time $f$ is real and continuous with period $1$ and not $0$. How many changes of the sign must it have
+      at least in a full round? Give the largest number that is right for all functions of the kind.
+    rows:
+    - $\hat f(0) = 0$
+    - $\hat f(n) = 0$ for $|n| \le 2$
+    - $f(x) = a\cos10\pi x + b\cos14\pi x$
+    answer:
+    - 2
+    - 6
+    - 10
+    explanation: In the three cases the shares are $0$ for $|n| \le N$ with $N = 0$, $N = 2$ and $N = 4$. So there are at
+      least $2N + 2$ changes. The functions $\cos2\pi x$, $\cos6\pi x$ and $\cos10\pi x$ have no more.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/InvisibleToPowers.lean
+      declaration: Arche.Drills.Items.InvisibleToPowers.least_changes
+      scope: To be written.

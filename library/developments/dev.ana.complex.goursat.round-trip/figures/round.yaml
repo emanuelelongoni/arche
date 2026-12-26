@@ -1,0 +1,47 @@
+# From one derivative at each point to all closed paths in a disc. Every strut is a true dependence.
+alt: >-
+  At the top stands the statement that every closed path in a disc costs nothing. It rests on the antiderivative on the disc. Below stand two rooms: every triangle costs nothing, which carries the antiderivative, and only the ends count if there is an antiderivative, which carries the statement at the top. In the ground are three rooms. The complex derivative at each point and the common point of a nest of triangles carry the statement on triangles. The fundamental theorem carries the statement on the two ends. That the ends alone count also carries the statement on triangles, because a function c plus a z costs nothing.
+caption: 'The room "only the ends count" is used twice: for the function $c + az$ on the smallest triangle, and at the very end. Below the line stands what we had before.'
+height: {wide: 620, narrow: 690}
+ground: {wide: 480, narrow: 530}
+rooms:
+  loops:
+    text: 'Closed paths in<br>a disc cost nothing'
+    wide: [55, 70, 34, 92]
+    narrow: [55, 72, 50, 104]
+    tone: goal
+  primitive:
+    text: 'An antiderivative<br>on the disc'
+    wide: [32, 215, 30, 92]
+    narrow: [30, 235, 44, 104]
+  triangle:
+    text: 'A triangle<br>costs nothing'
+    wide: [32, 365, 28, 92]
+    narrow: [30, 400, 42, 104]
+  ends:
+    text: 'Only the<br>ends count'
+    wide: [78, 290, 24, 92]
+    narrow: [79, 320, 34, 104]
+  point:
+    text: 'A complex<br>derivative at<br>each point'
+    wide: [14, 562, 24, 104]
+    narrow: [16, 620, 29, 124]
+    tone: ground
+  nest:
+    text: 'A nest has a<br>common<br>point'
+    wide: [45, 562, 24, 104]
+    narrow: [50, 620, 29, 124]
+    tone: ground
+  slope:
+    text: 'Area and<br>slope'
+    wide: [80, 562, 22, 104]
+    narrow: [83, 620, 27, 124]
+    tone: ground
+struts:
+  - [point, triangle, 12, 0]
+  - [nest, triangle, 12, 0]
+  - [ends, triangle, 12, 0]
+  - [slope, ends, 12, 0]
+  - [triangle, primitive, 13, 0]
+  - [primitive, loops, 13, 0]
+  - [ends, loops, 12, 0]

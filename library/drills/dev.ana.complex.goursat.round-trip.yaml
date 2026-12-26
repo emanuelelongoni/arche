@@ -1,0 +1,192 @@
+owner: dev.ana.complex.goursat.round-trip
+piles:
+- name: steps
+  title: What does the way cost?
+  show: 3
+  place: after the guess that every round trip costs nothing
+  note: '*First look for an antiderivative.* If there is one, compare the two ends. What remains can often be cut into triangles,
+    or calculated along straight pieces.'
+  items:
+  - id: dev.ana.complex.goursat.round-trip/round-a-square
+    marks: {purpose: integrate-round-a-figure, capability: apply, about: [ana.plane.loop-area], needs: [], world: the plane,
+      load: 2, belief: Every closed path gives the integral zero.}
+    form: numbers
+    question: A path runs once round the square with the corners $0$, $2$, $2 + 2i$, $2i$, in this order and back to $0$.
+      For each function $f$ below the integral of $f(z)\,dz$ along this path is a multiple $ki$ of $i$. Find the real number
+      $k$.
+    rows:
+    - $f(z) = 3z + 1$
+    - $f(z) = \bar z$
+    - $f(z)$ is the real part of $z$
+    answer:
+    - 0
+    - 8
+    - 4
+    explanation: 'The function $3z + 1$ has the antiderivative $\frac32z^2 + z$, so the closed path gives $0$. For $\bar
+      z$ cut the square into two triangles: the result is $2i$ times the area, which is $4$. The real part is $\frac12(z
+      + \bar z)$, and $z$ gives $0$. So it gives half of $8i$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.round_a_square
+      scope: To be written.
+  - id: dev.ana.complex.goursat.round-trip/only-the-ends
+    marks: {purpose: use-an-antiderivative, capability: apply, about: [ana.complex.holomorphic], needs: [], world: the plane,
+      load: 1, belief: One needs to know the path to compute the integral.}
+    form: numbers
+    question: A path leads from $0$ to $1 + i$, on any way. The integral of $3z^2\,dz$ along it is $p + iq$ with real $p$
+      and $q$. Find $p$ and $q$.
+    rows:
+    - $p$
+    - $q$
+    answer:
+    - -2
+    - 2
+    explanation: $z^3$ is an antiderivative. So the integral is $(1 + i)^3 - 0^3 = (1 + i) \cdot 2i = -2 + 2i$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.only_the_ends
+      scope: To be written.
+  - id: dev.ana.complex.goursat.round-trip/does-the-way-matter
+    marks: {purpose: recognise-independence-of-the-way, capability: recognise, about: [ana.complex.holomorphic], needs: [],
+      world: the plane, load: 2, belief: For a continuous function only the ends of the path count.}
+    form: choice
+    many: true
+    question: For which of these functions is the integral from $0$ to $1 + i$ the same along every path in the plane?
+    options:
+    - $z^3$
+    - $\bar z$
+    - $e^z$
+    - the real part of $z$
+    - $|z|^2$
+    notes:
+    - ''
+    - Go straight, and then go over $1$.
+    - ''
+    - Go straight, and then go over $1$.
+    - Go straight, and then go over $1$.
+    answer:
+    - 0
+    - 2
+    explanation: If there is an antiderivative on the whole plane, only the ends count. $\frac{z^4}4$ and $e^z$ are antiderivatives.
+      For the other three compare the straight way with the way over $1$. For $\bar z$ the straight way gives $1$ and the
+      way over $1$ gives $\frac12 + i(1 - \frac i2) = 1 + i$. The two ways together form a triangle of area $\frac12$. For
+      the real part of $z$, half of $z + \bar z$, one also gets two different values. And $|z|^2$ gives $\frac23(1 + i)$
+      on the straight way and $\frac13 + i(1 + \frac13) = \frac13 + \frac43i$ over $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.does_the_way_matter
+      scope: To be written.
+- name: triangles
+  title: Four parts and one of them
+  show: 2
+  place: after the pause on one point without a derivative
+  note: '*Count two things.* How many triangles are there after some steps, and how large can the contribution of one of
+    them be? The number of the triangles grows fourfold. Their circumference is only halved.'
+  items:
+  - id: dev.ana.complex.goursat.round-trip/three-times-the-worst
+    marks: {purpose: follow-the-worst-part, capability: apply, about: [ana.complex.goursat], needs: [], world: triangles,
+      load: 1, belief: The integral round a part shrinks like its circumference.}
+    form: numbers
+    question: A triangle has the circumference $8$, and the integral of a continuous function round it is $64$. One cuts
+      it into four through the midpoints of the sides, chooses a part whose integral has the greatest absolute value, and
+      does the same with this part, three times in all. What is the circumference of the last triangle? And how large is
+      the absolute value of its integral at least?
+    rows:
+    - circumference
+    - integral, at least
+    answer:
+    - 1
+    - 1
+    explanation: 'With each step the circumference is halved: $8, 4, 2, 1$. Of four numbers with the sum $s$ one has at
+      least the absolute value $\frac{|s|}4$. So the integrals are at least $16$, then $4$, then $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.three_times_the_worst
+      scope: To be written.
+  - id: dev.ana.complex.goursat.round-trip/one-bad-corner
+    marks: {purpose: spare-one-point, capability: apply, about: [ana.complex.goursat], needs: [], world: triangles, load: 2,
+      belief: At one bad point the integral can keep a fixed amount.}
+    form: numbers
+    question: A function is continuous on a triangle with its inside, and its absolute value there is at most $5$. The circumference
+      of the triangle is $16$. Round every smaller triangle inside it that does not contain a certain corner $p$ of the
+      large one, the integral is $0$. Cut $n$ times into four through the midpoints of the sides, and use the bound "largest
+      value times length" for the small triangles that contain $p$. Which bound for the integral round the large triangle
+      does one get for $n = 2$, and which for $n = 4$?
+    rows:
+    - $n = 2$
+    - $n = 4$
+    answer:
+    - 20
+    - 5
+    explanation: The corner $p$ lies in one of the small triangles only. After $n$ steps its circumference is $16 \cdot
+      2^{-n}$. So the integral round the large triangle is at most $5 \cdot 16 \cdot 2^{-n}$. This is $20$ for $n = 2$ and
+      $5$ for $n = 4$. As $n$ grows, it tends to $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.one_bad_corner
+      scope: To be written.
+- name: holes
+  title: Round the hole
+  show: 2
+  place: after the section on a hole
+  note: '*Two questions.* Is the function holomorphic on a whole disc that contains the path? Or has it an antiderivative
+    on the set where it lives? One yes is enough.'
+  items:
+  - id: dev.ana.complex.goursat.round-trip/round-zero
+    marks: {purpose: integrate-one-over-z, capability: apply, about: [ana.complex.primitive], needs: [], world: the plane
+        without $0$, load: 2, belief: A larger circle gives a larger integral.}
+    form: numbers
+    question: The integral of $\frac1z\,dz$ along each of these paths is $k\pi i$ with a whole number $k$. Find $k$. The
+      circles are run through counterclockwise, if nothing else is said.
+    rows:
+    - the circle $|z| = 5$, once
+    - the circle $|z| = 5$, once clockwise
+    - the circle $|z| = 5$, twice
+    - the circle $|z - 3| = 1$, once
+    answer:
+    - 2
+    - -2
+    - 4
+    - 0
+    explanation: On a circle around $0$ the function gives $2\pi i$, whatever the radius is. In the other sense the sign
+      changes, and going round twice doubles the result. The circle around $3$ lies in a disc with the radius $2$ and the
+      same centre, and this disc does not contain $0$. There $\frac1z$ has an antiderivative, so the closed path gives $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.round_zero
+      scope: To be written.
+  - id: dev.ana.complex.goursat.round-trip/which-have-one
+    marks: {purpose: recognise-an-antiderivative, capability: recognise, about: [ana.complex.primitive], needs: [], world: the
+        plane without $0$, load: 2, belief: Every holomorphic function has an antiderivative on the set where it is defined.}
+    form: choice
+    many: true
+    question: Which of these functions are, on the whole plane without $0$, the complex derivative of some function?
+    options:
+    - $\frac1{z^2}$
+    - $\frac1z$
+    - $\frac{z + 1}{z^2}$
+    - $\cos z$
+    - $\bar z$
+    notes:
+    - ''
+    - Go once round $0$.
+    - Write it as a sum of two fractions.
+    - ''
+    - Go once round the circle $|z| = 1$.
+    answer:
+    - 0
+    - 3
+    explanation: $\frac1{z^2}$ is the derivative of $-\frac1z$, and $\cos z$ that of $\sin z$. If a function is a derivative
+      there and is continuous, then every closed path gives $0$. But $\frac1z$ gives $2\pi i$ round $|z| = 1$. So does $\frac{z
+      + 1}{z^2} = \frac1z + \frac1{z^2}$, and so does $\bar z$, since $\bar z = \frac1z$ on this circle.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RoundTrip.lean
+      declaration: Arche.Drills.Items.RoundTrip.which_have_one
+      scope: To be written.

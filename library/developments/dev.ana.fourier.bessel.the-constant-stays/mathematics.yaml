@@ -1,0 +1,42 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    In the mean square over [-1, 1] the best constant for x^4 is 1/5, the best function a + b x^2 is 6/7 x^2 - 3/35, and the best function a + b cos(pi x) has a =
+    1/5.
+  lean:
+    path: lean/Arche/Developments/ConstantStays/Claim1.lean
+    declaration: Arche.Developments.ConstantStays.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"If f has real values"'
+  claim: >-
+    For a real continuous function f with period 1 the coefficient at -n is the conjugate of the one at n. If the coefficient at n > 0 is r e^(i phi) with r >= 0,
+    the terms with n and -n add up to 2r cos(2 pi n x + phi).
+  lean:
+    path: lean/Arche/Developments/ConstantStays/Claim2.lean
+    declaration: Arche.Developments.ConstantStays.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"So a shift multiplies the share"'
+  claim: >-
+    For f continuous with period 1 and real a, the n-th coefficient of x -> f(x + a) is e^(2 pi i n a) times that of f. A shift by 1/2 multiplies f by a constant
+    c, with f not 0, only for c = 1 and c = -1.
+  lean:
+    path: lean/Arche/Developments/ConstantStays/Claim3.lean
+    declaration: Arche.Developments.ConstantStays.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "Averages over polygons"
+  claim: >-
+    For N >= 1 let (A_N f)(x) be the average of f(x + j/N) for 0 <= j < N. Then A_N e_n is e_n if N divides n, and 0 otherwise. For f continuous with period 1 the
+    n-th coefficient of A_N f is that of f if N divides n, and 0 otherwise. For every function f with period 1, continuous or not, A_M A_N f = A_L f with the least
+    common multiple L of M and N.
+  lean:
+    path: lean/Arche/Developments/ConstantStays/Claim4.lean
+    declaration: Arche.Developments.ConstantStays.Claim4.certificate
+    scope: To be written.
+    status: open

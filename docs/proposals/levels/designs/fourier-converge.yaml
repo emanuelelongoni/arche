@@ -1,0 +1,155 @@
+title: Back from the waves
+question: When does a Fourier series give the function back?
+answer: >-
+  At a point where the function is only a little better than continuous, the partial sums come back to it. A slope is enough, and it is enough at this one point. Only the values near the point matter for this, although every share depends on the whole function. At a jump the sums tend to the middle, and beside it they rise too high by about nine hundredths of the jump, for ever. But continuity alone is not enough: there is a continuous function whose partial sums at one point are not bounded. The reason is always the same weight. Its integral over each interval stays small, and the integral of its absolute value does not.
+belongs: >-
+  A reading belongs if it asks what the partial sums themselves do. What the shares know, and what their averages give, belongs to *Of which pure waves is a function made?* The first four readings speak of continuous functions and of functions that are continuous but for finitely many jumps, and need no measure. The last one asks about almost every point, and there the integral of Lebesgue is needed.
+readings:
+  - id: what-partial-sum-see
+    question: What does the partial sum see?
+    role: spine
+    answer: >-
+      Of the whole function only the piece near the point, in the end. If two functions agree near $x$, the difference of their partial sums at $x$ tends to $0$. And if a function has a slope at $x$, its partial sums tend to its value there. The proof is short: divide the function by $e_1-1$. Then the partial sum becomes a difference of two shares, and shares tend to $0$. In general it is enough that $f$ comes to its value fast enough for $\frac{|f(x+t)-f(x)|}{t}$ to have a finite integral.
+    opening: >-
+      Take a function on a circle and change it on the far half of the circle, as wildly as you like, only keep it continuous. Every single share may change, since each is an integral over the whole circle. The partial sums at the point $x$ on our side are made from these shares. And yet: the old sums and the new ones come closer and closer to each other at $x$. How does the sum know what is near?
+    able:
+      - prove convergence at a point where there is a slope, without any kernel
+      - decide from the behaviour near a point whether the series comes back there
+      - replace a function by a simpler one that agrees with it near the point
+      - find the value of a series by choosing a function and a point
+      - use that fast waves average out
+    needs:
+      fourier-series/why-coefficients-determine-function: The partial sum is an average with a weight that has negative parts.
+      fourier-series/what-smoothness-coefficients: With a continuous derivative everywhere the partial sums come back uniformly.
+      derivative-first/what-rules: A slope at one point, and how one calculates with slopes.
+    helps:
+      riemann-integral/what-can-calculated: Integration by parts and substitution.
+    atoms: [ana.fourier.pointwise, ana.waves.localisation, ana.fourier.riemann-lebesgue, ana.fourier-pointwise.kernel, ana.fourier-pointwise.dini]
+    shows:
+      proofs: [ana.fourier.pointwise.proof, ana.waves.localisation.proof, ana.fourier.riemann-lebesgue.proof-by-a-shift, ana.fourier-pointwise.dini.proof]
+      compares: [ana.fourier.riemann-lebesgue.comparison]
+    leads:
+      fourier-converge/what-happens-at-a-jump: Where the function jumps there is no value to come back to.
+      large-parameter/what-cancels: A fast wave leaves something only where the function has an edge.
+      continuation/what-functions-with-given-zeros: The series of $\cos2\pi ax$ at the point $\frac12$ is the cotangent as a sum over all its poles.
+    note: >-
+      The central step for $x=0$ and $f(0)=0$: let $g=\frac f{e_1-1}$, which is continuous if it gets the value $\frac{f'(0)}{2\pi i}$ at $0$. Then $\hat f(n)=\hat g(n-1)-\hat g(n)$, and $S_Nf(0)=\hat g(-N-1)-\hat g(N)$. The wrong turn: so continuity is surely enough, for $f(x+t)-f(x)$ is small near $x$. But the weight near $x$ is as large as $N$, and the quotient need not be integrable. State the condition of Dini for continuous functions, with an integral that may be improper at one point; the atom has the general form.
+      Problem: for $a$ that is not a whole number take $\cos2\pi ax$ on $|x|\le\frac12$, continued with period $1$. Its shares are $\frac{(-1)^n\sin\pi a}{\pi}\cdot\frac a{a^2-n^2}$, and at $x=\frac12$ one gets $\pi\cot\pi a=\frac1a+\sum_{n\ge1}\frac{2a}{a^2-n^2}$. A second problem crosses to groups of rotations: the weight $D_N$ at $t$ is the trace of the rotation by the angle $2\pi t$ in the irreducible representation of dimension $2N+1$ (only mention it, if that page exists). Pictures: two functions that agree on one half, with their partial sums; the weight $D_N$ times a function with a slope.
+
+  - id: what-happens-at-a-jump
+    question: What happens at a jump?
+    role: spine
+    answer: >-
+      At the jump itself the partial sums tend to the mean of the two limits, whatever value the function has there. Beside the jump they rise too high, and this does not stop. For the saw that jumps from $-\frac12$ to $\frac12$ the highest value tends to $0.5895\dots$, and the place where it is taken moves towards the jump. The number is $\frac1\pi\int_0^\pi\frac{\sin u}u\,du$, the first arch of one curve. Every jump shows the same excess, in proportion to its height.
+    opening: >-
+      Build a saw from waves. It should climb to $\frac12$ and never higher. With $5$ waves the sum reaches $0.504$. With more waves it should become better. With $10$ waves it reaches $0.543$, with $50$ waves $0.580$. It is getting worse! Does the sum tend to the saw or not?
+    able:
+      - say what the partial sums tend to at a jump
+      - explain how a sum can tend to a function at every point while its largest error does not become small
+      - compute the excess for any jump by subtracting a saw
+      - see why the averages of the partial sums do not rise too high
+      - use the test for functions that rise and fall a limited amount
+    needs:
+      fourier-converge/what-partial-sum-see: Convergence depends on the function near the point.
+      exchange/which-limit-first: Convergence at each point and uniform convergence.
+      fourier-series/what-smoothness-coefficients: A jump leaves shares of the size $\frac1n$.
+    helps:
+      series/may-terms-moved: Sums with changing signs and falling terms.
+    atoms: [ana.fourier-pointwise.gibbs, ana.fourier-pointwise.jordan]
+    shows:
+      proofs: [ana.fourier-pointwise.gibbs.proof, ana.fourier-pointwise.jordan.proof]
+    leads:
+      fourier-converge/what-can-go-wrong: The weight has a large absolute value. At a jump this costs nine hundredths. Can it cost more?
+      wavelets/what-wavelet: Waves run over the whole circle, so a jump disturbs all of them. Shorter building blocks feel it only nearby.
+      riemann-integral/how-sum-compared-with-integral: The value at the top of the first arch is a sum of rectangles for the area under $\frac{\sin u}u$.
+    note: >-
+      The saw is $w(x)=\frac12-x$ on $0<x<1$. Begin with the numbers, let the reader zoom in: at $x=\frac s{2N+1}$ the picture stands still as $N$ grows. The wrong turn: the sum tends to $w$ at every point, so its maximum tends to $\frac12$. It breaks at the word *point*: the place of the maximum is another one for each $N$. The exact value at $\frac1{2N+1}$ is a Riemann sum up to a term that tends to $0$. For the proof that nothing is higher than the first arch use the alternating pieces of the weight. The test of Jordan is stated for functions that are a difference of
+      two increasing ones; its proof cuts an increasing function into steps, and that is the only idea of it worth showing. Problem: the general jump (x.ana.fourier-pointwise.jump). Second problem: why does a loudspeaker or a compressed picture show ringing at an edge? Take care to claim only what is computed. Pictures: the saw with $5$, $10$ and $50$ waves; the same three curves with $x$ measured in units of $\frac1{2N+1}$.
+
+  - id: what-can-go-wrong
+    question: What can go wrong?
+    role: spine
+    answer: >-
+      For a continuous function the partial sums at one point can grow beyond all bounds. One can write such a function down, from pieces that hide a harmonic sum. And one can see without a formula that it must exist: the maps $f\mapsto S_Nf(0)$ have norms that grow like $\log N$, and in a complete space such maps cannot all stay bounded at every vector. One thing does not go wrong. If a series of waves converges to $0$ at every point, all its coefficients are $0$, even if it was never the series of a function.
+    opening: >-
+      Take $\frac{e_{-1}}1+\frac{e_{-2}}2+\dots+\frac{e_{-n}}n$ and subtract $\frac{e_1}1+\frac{e_2}2+\dots+\frac{e_n}n$. The size of the result is never larger than $2\pi$, at any place and for any $n$. Now take away the second half. At $x=0$ there remains $1+\frac12+\dots+\frac1n$, which passes every bound. A small function can have large pieces. And a partial sum is a piece.
+    able:
+      - build a continuous function whose Fourier series is not bounded at a point
+      - explain why the integral of the absolute value of the weight decides
+      - use the principle that maps bounded at each vector are bounded together
+      - tell a proof of existence from a construction, and say what each gives
+      - distinguish a Fourier series from a series of waves that converges
+    needs:
+      fourier-converge/what-partial-sum-see: The weight $D_N$ and its bounded integrals.
+      fourier-converge/what-happens-at-a-jump: The bound for the sums of $\frac{\sin2\pi kx}k$.
+      series/which-tests-decide: The harmonic sum passes every bound.
+      nearness/what-is-complete: A sequence whose steps are small enough has a limit, if the space is complete.
+    helps:
+      operators/maps-as-points: The norm of a linear map.
+    atoms: [ana.fourier.divergence, ana.fourier.uniform-boundedness, ana.fourier-pointwise.uniqueness]
+    shows:
+      proofs: [ana.fourier.divergence.proof-by-fejer-polynomials, ana.fourier.divergence.proof, ana.fourier.uniform-boundedness.proof-by-a-gliding-hump, ana.fourier-pointwise.uniqueness.proof]
+      compares: [ana.fourier.divergence.comparison]
+    leads:
+      fourier-converge/what-if-most-frequencies-missing: The bad function uses blocks of neighbouring frequencies. What if there are no neighbours?
+      baire/what-exists-because-most-things: In a sense that can be made exact, most continuous functions behave as badly.
+      banach/what-completeness-force-on-family: The same principle, for all complete spaces.
+      sizes/what-always-larger: Cantor came to his sets from the question on how many points one may leave open in his theorem on series of waves.
+    note: >-
+      Multiply the sum of the opening by $e_{2n}$. Then its two halves have the frequencies from $n$ to $2n-1$ and from $2n+1$ to $3n$, and the partial sum $S_{2n}$ keeps exactly the first. Add these pieces for $n_j=2^{j^3}$ with the weights $\frac1{j^2}$. The wrong turn: one bad point is an accident of this formula. The second proof shows why it is not. The theorem of Cantor uses Riemann's idea of integrating twice, and [[ana.fourier-pointwise.second-differences]]; one step of its proof uses the integral of Lebesgue (the terms tend to $0$ at each point, so the coefficients do), and the page
+      says so. If the page grows too long, give only the statement of Cantor and the idea. The historical sentence on Cantor needs a source. Pictures: the size of the piece and of its half; the partial sums at $0$.
+
+  - id: what-if-most-frequencies-missing
+    question: What if most frequencies are missing?
+    role: tangent
+    answer: >-
+      Then nothing can go wrong, and nothing can be hidden. If each frequency is at least $q>1$ times the one before, a continuous function made of such waves has shares with a finite sum, at most a multiple of its largest value. So the series converges uniformly. The waves behave almost as if they were independent of each other: for given directions of the shares there is one positive function that feels all of them at once.
+    opening: >-
+      Use only the frequencies $1,3,9,27,\dots$ and give them the shares $1,\frac12,\frac13,\frac14,\dots$ The squares of these numbers have a finite sum. Is there a continuous function with these shares? If one may add other frequencies as one likes, there is one. With these frequencies alone there is none.
+    able:
+      - recognise a set of frequencies with large gaps
+      - write a Riesz product and read off its shares
+      - use a positive weight with total $1$ to bound a sum of absolute values
+      - explain why repeated partial sums turn convergence of averages into convergence
+    needs:
+      fourier-series/why-coefficients-determine-function: A positive weight with total $1$ gives an average, and the averages of the partial sums stay below the largest value.
+      fourier-converge/what-can-go-wrong: What can happen if the frequencies lie close together.
+    helps:
+      series/how-far-can-divergent-series: Averages of partial sums.
+    atoms: [ana.fourier-pointwise.lacunary, ana.fourier-pointwise.riesz-products, ana.tauberian.gaps]
+    shows:
+      proofs: [ana.fourier-pointwise.riesz-products.proof, ana.fourier-pointwise.lacunary.proof, ana.tauberian.gaps.proof]
+    leads:
+      averages-settle/why-average-coins-converge: Waves with large gaps resemble coins that are thrown one after another. This is a likeness, and here only the theorem on the page is proved.
+      sparse/when-sparse-solution-only-one: Few frequencies, and a function that detects them all.
+    note: >-
+      The product is $\prod\bigl(1+\operatorname{Re}(u_ke_{\lambda_k})\bigr)$ with $|u_k|\le1$. Multiply out for three factors and frequencies $1,3,9$: all numbers from $-13$ to $13$ occur exactly once, which is the weighing with weights on both pans. Prove the theorem for quotients of at least $3$ and all frequencies in the list, and say how the general case is cut into classes. The wrong turn: large gaps make the function smooth. They do not: $\sum2^{-k}e_{2^k}$ is continuous and has a slope nowhere (quoted, if no page has it). That a continuous function with other frequencies and the given shares exists
+      is a theorem that is not in the library; quote it with its source or leave the sentence out. Pictures: a Riesz product with three factors, its shares as bars.
+
+  - id: does-it-converge-almost-everywhere
+    question: Does the series converge at almost every point?
+    role: spine
+    answer: >-
+      For the averages of the partial sums yes, for every integrable function: they come back at almost every point. For the partial sums themselves it is a deep theorem, found only in 1966, if the square of the function is integrable. For functions that are only integrable it is false. All questions of this kind have one key: a bound for the size of the set where the largest partial sum is large.
+    opening: >-
+      A continuous function can have a Fourier series that runs away at a point. It can do so at very many points. In 1913 Lusin asked whether it can do so on a set that has a positive length. For more than fifty years many expected the answer to be yes. It is no.
+    able:
+      - say exactly what "almost every point" allows and what it does not
+      - prove convergence almost everywhere from a bound for the largest partial sum
+      - tell convergence in the mean from convergence at points
+      - say which part of the answer is proved here and which is quoted
+    needs:
+      fourier-converge/what-can-go-wrong: A continuous function whose series is not bounded at a point.
+      averages/what-small-averages-say: At almost every point a function is the limit of its averages over small intervals.
+      limit-integral/how-close-almost-everywhere-everywhere: Convergence almost everywhere, and in the mean.
+    atoms: [ana.fourier-pointwise.fejer-lebesgue, ana.fourier-mean.maximal, ana.fourier-mean.carleson, ana.hardy.conjugate]
+    shows:
+      proofs: [ana.fourier-pointwise.fejer-lebesgue.proof, ana.fourier-mean.maximal.proof]
+      refutes: [ana.fourier-mean.false-integrable]
+    leads:
+      ergodic/which-averages-along-orbit-converge: Averages along an orbit converge at almost every point, by a bound for the largest average.
+      multipliers/what-simplest-singular-integral: To cut off the frequencies at $N$ is, up to shifts of the frequencies, one and the same operation for all $N$.
+      averages-settle/which-events-far-future-certain: Statements that hold with probability one are proved by bounds for the largest deviation.
+    note: >-
+      Carleson's theorem is quoted, as the atom says. The dates and the question of Lusin need a source on the page. The proof to show is the one from the maximal bound: the set where the oscillation is larger than $t$ is the same for $f$ and for $f-u$ with a finite sum of waves $u$, and $\|f-u\|$ is as small as one likes. This is the pattern *bound, easy case, approximation* of the page on heat, now for points. The wrong turn: convergence in the mean gives convergence at almost every point. It gives this only for a subsequence; the usual example of intervals that run round the circle and shrink slowly shows it. Pictures: these running intervals; the
+      function $S^*f$ above $|f|$.

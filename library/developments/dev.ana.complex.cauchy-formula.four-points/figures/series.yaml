@@ -1,0 +1,38 @@
+# From triangles to the power series. Every strut is a true dependence.
+alt: >-
+  At the top stands the power series. Below it stands Cauchy's formula, which carries it. The geometric series in the ground carries both. The formula rests also on the statement that closed paths in a disc cost nothing even with one bad point. The exchange of integral and uniform limit carries the formula and the series.
+caption: 'The geometric series for $\frac1{w - z}$ and the exchange of limit and integral are used twice: once to find that $\frac1{w - z}$ gives $2\pi i$, and once more to expand the whole formula. Below the line stands what we had before.'
+height: {wide: 470, narrow: 530}
+ground: {wide: 330, narrow: 370}
+rooms:
+  power:
+    text: 'A power series<br>in the whole disc'
+    wide: [50, 70, 32, 92]
+    narrow: [50, 72, 50, 104]
+    tone: goal
+  formula:
+    text: "Cauchy's<br>formula"
+    wide: [26, 215, 26, 92]
+    narrow: [25, 238, 38, 104]
+  paths:
+    text: 'Closed paths, with<br>one bad point,<br>cost nothing'
+    wide: [17, 412, 30, 104]
+    narrow: [17, 462, 31, 124]
+    tone: ground
+  geometric:
+    text: 'The geometric<br>series'
+    wide: [50, 412, 25, 104]
+    narrow: [50, 462, 29, 124]
+    tone: ground
+  exchange:
+    text: 'Integral and<br>uniform limit'
+    wide: [82, 412, 25, 104]
+    narrow: [83, 462, 29, 124]
+    tone: ground
+struts:
+  - [paths, formula, 12, 0]
+  - [geometric, formula, 12, 0]
+  - [exchange, formula, 12, 0]
+  - [formula, power, 13, 0]
+  - [geometric, power, 12, 0]
+  - [exchange, power, 12, 0]

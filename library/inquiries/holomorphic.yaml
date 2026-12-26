@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: portrait
+  title: Paint a function
+  question: |-
+    The graph of a function from the plane to the plane does not fit into space. But one can paint it: choose a colour for each direction, and give the point $z$ the colour of the direction of $f(z)$. Where $f(z) = 0$ leave a white dot.
+
+    1. Paint $z$, $z^2$, $\bar z$ and $\frac1z$ by hand, roughly. How often do the colours occur, and in which order, if one goes round $0$?
+    2. Write a small program that paints any function, and paint a polynomial of degree $5$, $e^z$ and $\sin z$. How can one find the zeros in the picture, and their orders? Explain it with the form $(z - a)^mg(z)$.
+    3. Can one read the function from the picture? Let $f$ and $g$ be holomorphic on a disc, not $0$, and let them have the same picture. What can you say about $\frac fg$?
+    4. Which pictures cannot belong to a holomorphic function? Collect rules, as many as you can prove, for example about the order of the colours, about places with only one colour, and about what is seen on a large circle and inside it.
+  good:
+    - "The choice of the colours is stated, and the pictures are labelled with their functions."
+    - "The rule for the order of a zero is proved, and not only seen."
+    - "In the third part it is said which numbers have the direction of $1$, and what a holomorphic function does that takes only such values."
+    - "Each rule in the fourth part has either a proof or an example that breaks it."
+  note: |-
+    A holomorphic function whose values are all real is constant on a disc. You may look up *phase portrait* afterwards.
+  why: |-
+    *A picture that can be read exactly.* Zeros, orders and the sense of the turn are all visible, because so little of a holomorphic function decides the rest.
+- id: squared-averages
+  title: Averages on squared paper
+  question: |-
+    Take a finite piece of squared paper. Write numbers on the crossings at its edge. Inside, each number shall be the average of its four neighbours. (Such a table is a model for the temperatures of a plate, and for holomorphic functions, whose values are averages, too.)
+
+    1. Fill such a table by hand for a small piece. How did you find the numbers?
+    2. Show that the largest number stands at the edge. State exactly what you need about the shape of the piece. Conclude that the edge determines the inside.
+    3. Show that for every choice at the edge there is a table. (Count the equations and the unknowns.)
+    4. A walker stands at a crossing inside and goes each time to one of the four neighbours, each with the same chance, until the edge is reached. What has the average of the number that they find there to do with the table? Test it with a program or with coins before you prove it.
+    5. Now let the squared paper be infinite in all directions, and let the numbers be bounded. Which tables are possible? Compare with the proof of Liouville's theorem by two large discs. What can you carry over, and where do you get stuck?
+  good:
+    - "The proof in the second part follows the largest number from neighbour to neighbour and says why this ends."
+    - "The third part uses the second one."
+    - "In the fourth part it is said what is assumed about the walk, for example that it reaches the edge, and whether this is proved."
+    - "The fifth part separates what is proved from what is conjectured."
+  why: |-
+    *The same idea without any derivative.* Where a value is an average, there is no peak. This holds for temperatures, for random walks and for holomorphic functions.
+- id: short-lists
+  title: Only a short list
+  question: |-
+    Many conditions on a holomorphic function leave only a few functions. Study such conditions.
+
+    1. Which holomorphic functions $f$ on the whole plane satisfy $f(2z) = 2f(z)$ for all $z$? Which satisfy $f(2z) = f(z)$? And $f(2z) = f(z)^2$?
+    2. Which of these lists become longer if one asks only for a function on the plane without $0$? And if one asks for a continuous function on the plane?
+    3. Find at least three conditions of your own that leave a short list, and one that looks as if it did and does not. A condition may speak of values, of symmetry, of growth, or of the function put into itself.
+    4. Which of the tools did you use each time: the first coefficient that is not $0$, crowding points, bounded functions, averages? Is there a condition for which two tools give two different proofs?
+  good:
+    - "Each list is complete: it is shown that its functions satisfy the condition, and that no others do."
+    - "The constant functions are not forgotten."
+    - "For the condition that does not leave a short list there are infinitely many examples, written down."
+    - "The answer to the last part names the place in each proof where the tool is used."
+  note: |-
+    Compare the coefficients of the power series around $0$ on both sides. In the third equation begin with the value at $0$.
+  why: |-
+    *Ask first which are on the list.* If two things on a list of one entry satisfy the same condition, they are equal. Many formulas are proved in this way.

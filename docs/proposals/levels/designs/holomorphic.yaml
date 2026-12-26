@@ -45,6 +45,7 @@ readings:
   - id: when-does-a-round-trip-cost-nothing
     question: When does a round trip cost nothing?
     role: spine
+    exists: dev.ana.complex.goursat.round-trip
     answer: >-
       Along a path one can add up the values of a function, each multiplied by the step. If the function is the derivative of another one, only the two ends count, and a round trip gives $0$. Conversely, if a function on a disc is continuous and every triangle gives $0$, it is a derivative there. If a function has a complex derivative at every point of an open set, all triangles that lie in the set with their inside give $0$: cut one into four again and again and follow the worst part. It shrinks to a point, and near a point the
       function is almost $c+az$, which costs nothing.
@@ -78,6 +79,7 @@ readings:
   - id: what-circle-know-about-inside
     question: What does a circle know about its inside?
     role: spine
+    exists: dev.ana.complex.cauchy-formula.four-points
     answer: >-
       Everything. The value at the centre is the average of the values on the circle. For another point inside, the values are weighted by $\frac{w}{w-z}$, and this is Cauchy's formula. The point $z$ stands only in the weight, and the weight is a geometric series in $z$. So the function is the sum of a power series in every disc that fits into its open set. It has derivatives of all orders, although only one was asked for. And a uniform limit of such functions is one again.
     opening: >-
@@ -110,6 +112,7 @@ readings:
   - id: how-rigid-such-function
     question: How much of such a function decides all of it?
     role: spine
+    exists: dev.ana.complex.identity.halving-each-time
     answer: >-
       Very little. If a holomorphic function on a connected open set is known at infinitely many points that crowd at a point of the set, it is known everywhere. For near each point it is either $0$ or $(z-a)^m$ times something that is not $0$ there, so its zeros stand apart. And a holomorphic function on the whole plane that stays bounded is constant. On the line none of this is true.
     opening: >-
@@ -143,6 +146,7 @@ readings:
   - id: where-can-it-be-largest
     question: Where can such a function be largest?
     role: spine
+    exists: dev.ana.complex.open-mapping.pins-on-a-table
     answer: >-
       Nowhere inside a connected open set, unless it is constant there. Think of $|f|$ as the height of a landscape. The value at a point is the average over each small circle, so no point is a peak. More is true: with each value the function also takes all values close to it. And the same thought for $\frac1f$ says that the only hollows are zeros. For a polynomial this gives a root, since far away the landscape rises on all sides. For a function from the disc to itself that keeps the centre it says that no point moves outwards, and
       so the symmetries of the disc are known.

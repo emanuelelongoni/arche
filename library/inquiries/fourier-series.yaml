@@ -1,0 +1,53 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: sound-of-a-voice
+  title: What makes a sound
+  question: |-
+    Sing or play a long, steady note and record it. (Or take a recording of an instrument.) A steady note is nearly periodic, so it is a function on a circle.
+
+    1. Cut out one period. How do you find its length? Compute the shares $\hat f(n)$ for $n$ up to $20$, as sums over the recorded values, and draw their sizes.
+    2. Do this for two different vowels, or two instruments, at the same pitch. What is the same, and what differs?
+    3. Build the sound again from the sizes only, with directions that you choose by chance. The curve looks quite different. Does it *sound* different? Try it, also with other people, who do not know which is which.
+    4. How fast do the shares fall? What does this say about corners in the curve? A plucked string begins with a corner. Compute its shares, for a string of length $1$ that is lifted at the point $a$, and say which of them are missing, depending on $a$.
+  good:
+    - "The recording, the length of the period and the way of computing are described so that somebody else can repeat them."
+    - "It is said how large the errors are, for example by taking the next period, too."
+    - "In the third part the test is fair: the listeners do not know the answer, and their answers are counted."
+    - "The shares of the plucked string are derived, and not only computed for one $a$."
+  note: |-
+    Continue the string to a function with period $2$, as an odd function. Then only sines occur.
+  why: |-
+    *Physics, music and one integral.* The same numbers that measure an approximation can be heard.
+- id: waves-on-clocks
+  title: Waves on a clock
+  question: |-
+    Take a function on the $N$ hours of a clock, a list $f(0), f(1), \dots, f(N - 1)$ of complex numbers, instead of a function on the circle.
+
+    1. Which waves are there? Show that they are exactly the functions, up to factors, that every shift only multiplies by a number.
+    2. Which of the theorems on the circle have a counterpart? Which of them become easier, and which disappear? Write the counterpart of the best approximation, of the return from the shares to the function, and of the sum of squares.
+    3. Sample a function on the circle at the $N$ points $\frac jN$. How do the shares of the list come from the shares of the function? When can one get the function back from the list?
+    4. Let $f$ be a list that is $0$ except at $a$ hours, and let its shares be $0$ except at $b$ frequencies. Try small $N$. How small can $ab$ be? State a guess, and prove as much of it as you can.
+  good:
+    - "The first part does not assume that the waves are known: it derives them."
+    - "In the third part there is an example of two different functions with the same list."
+    - "The guess in the fourth part comes with a list of cases that were tried, and with examples where the bound is reached."
+  note: |-
+    For the third part, which waves on the circle have the same values at the $N$ points? For the fourth part look at lists that are $1$ on the multiples of a divisor of $N$.
+  why: |-
+    *The same idea without any limit.* What remains of the theory when nothing can diverge shows what the limits were needed for.
+- id: other-measurements
+  title: Which measurements see everything?
+  question: |-
+    Infinitely many measurements may all miss a function, and others miss none. Study families of measurements of the form $f \mapsto \int f(x)g_n(x)\,dx$ for continuous functions $f$ on the interval from $0$ to $1$.
+
+    1. Take $g_n(x) = x^n$ for $n = 0, 1, 2, \dots$ Show that they see every continuous $f$. (Every continuous function on this interval is a uniform limit of polynomials.)
+    2. Leave out finitely many of the powers. Do the others still see everything? Leave out all odd powers. And if one takes only the powers $1, 10, 100, 1000, \dots$?
+    3. Do the same with the waves $e^{2\pi inx}$. What happens if one is left out? How do you explain the difference?
+    4. Find a general principle for one of the questions, or a family that surprises you.
+  good:
+    - "Each answer is a proof, or an example of a function that is missed, or is clearly marked as a guess."
+    - "In the second part the case of finitely many powers is settled completely."
+    - "The explanation in the third part uses the word *perpendicular*, or shows why one can do without it."
+  note: |-
+    If $f$ is missed by $x^k, x^{k + 1}, \dots$, look at $x^kf(x)$. For the even powers substitute $s = x^2$. The question on $1, 10, 100, \dots$ is hard. The theorem that answers it bears the names of Müntz and Szász.
+  why: |-
+    *A question that one learns to ask.* Before concluding from "all measurements are zero", one must know what the measurements can see.

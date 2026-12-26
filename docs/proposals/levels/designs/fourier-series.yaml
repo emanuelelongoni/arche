@@ -9,6 +9,7 @@ readings:
   - id: how-much-of-each-wave
     question: How much of each wave is in a function?
     role: spine
+    exists: dev.ana.fourier.bessel.the-constant-stays
     answer: >-
       As much as its shadow in the direction of the wave. The waves $e_n(x)=e^{2\pi inx}$ are perpendicular to each other and have length $1$, if one measures with the integral over a round. So the best approximation by the waves with frequencies up to $N$ takes from each wave the share $\hat f(n)$, the average of $f(x)e^{-2\pi inx}$. If one allows more waves later, the shares found before stay as they are. The squares of the sizes of all shares have a sum of at most the mean square of $f$. And why these waves? They are the only continuous functions with this period, up to factors, that every shift merely multiplies by a number.
     opening: >-
@@ -43,6 +44,7 @@ readings:
   - id: why-coefficients-determine-function
     question: Can a function hide from all waves?
     role: spine
+    exists: dev.ana.fourier.unique.invisible-to-powers
     answer: >-
       Not if it is continuous. If all its shares are $0$, it is $0$. The reason is a rule that gives the function back: take the average of the first $N$ partial sums. This is at each point a mean of the values of $f$, with weights that are never negative and crowd at the point as $N$ grows. So the averages come uniformly close to $f$. It follows that two continuous functions with the same shares are equal, that the squares of the sizes of the shares add up to the whole mean square, and that the partial sums come close to $f$ in the
       mean.
@@ -79,6 +81,7 @@ readings:
   - id: what-smoothness-coefficients
     question: What do the shares know about smoothness?
     role: spine
+    exists: dev.ana.fourier.smooth.same-waves-moved
     answer: >-
       Almost everything. A derivative multiplies the share of the wave $n$ by $2\pi in$. So if $f$ has $k$ continuous derivatives, $n^k\hat f(n)$ tends to $0$, and if the sum of all $|n|^k|\hat f(n)|$ is finite, $f$ has $k$ continuous derivatives. Between the two there is a gap of about one whole power of $n$, and there are functions that live in it. (Squares narrow the gap to a little more than half a power.) A function is smooth of all orders exactly if its shares fall faster than every power.
     opening: >-
@@ -110,6 +113,7 @@ readings:
   - id: why-is-the-circle-best
     question: Why does a circle enclose the largest area?
     role: spine
+    exists: dev.ana.fourier.isoperimetric.always-improve
     answer: >-
       Because $n^2\ge n$ for every whole number. A closed curve is a periodic function with values in the plane, so it is a sum of circular motions, one for each frequency $n$, with radius $|c_n|$. The square of its length is $4\pi^2\sum n^2|c_n|^2$ if it is run through with constant speed, and the area is $\pi\sum n|c_n|^2$. So $L^2-4\pi A$ is a sum of terms that are not negative. It is $0$ only if the frequencies $0$ and $1$ are alone, and that is a circle or a single point.
     opening: >-
@@ -138,6 +142,7 @@ readings:
   - id: what-can-built-from-waves
     question: What happens if each wave fades at its own rate?
     role: spine
+    exists: dev.ana.fourier.heat.fine-pattern-gone
     answer: >-
       Warm a ring here and there and leave it alone. Then the wave of frequency $n$ fades like $e^{-4\pi^2n^2t}$. So each wave can be followed by itself, and the temperature at a later time is the sum. Because fast waves fade so quickly, the ring is smooth at once, however rough it was. That the sum comes back to the beginning for $t\to0$ cannot be read off from the waves; it follows because the highest temperature never rises. In the same way the values on the edge of a disc spread inwards, with the
       factor $r^{|n|}$ for each wave.

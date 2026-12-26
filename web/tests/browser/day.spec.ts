@@ -261,3 +261,27 @@ test("the story opens also for somebody who presses before the page has woken up
     await expect(page.locator("#story-title"), `still, after ${wait} ms`).toBeVisible();
   }
 });
+
+test("a choice is kept in the account though its page is left before anything could be stored", async ({ browser }) => {
+  const page = await (await browser.newContext()).newPage();
+  await page.goto("/account");
+  await page.getByLabel("Your email address").fill("hurry@example.org");
+  await page.getByRole("button", { name: "Send me a code" }).click();
+  await page.getByLabel(/The code we sent/).fill("123456");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText("You are signed in as")).toBeVisible();
+  // On the front page the browser's own store never opens.
+  await page.addInitScript(() => {
+    if (location.pathname === "/") indexedDB.open = () => ({}) as IDBOpenDBRequest;
+  });
+  await page.goto("/");
+  await page.getByLabel("My own work first").check();
+  await page.goto("/desk");
+  await expect(page.locator(".standing")).toHaveAttribute("data-state", "same");
+  const kept = await page.evaluate(async () => {
+    const name = (await indexedDB.databases()).map((d) => d.name!).find((n) => n.startsWith("arche-study."))!;
+    const db = await new Promise<IDBDatabase>((yes) => (((r) => (r.onsuccess = () => yes(r.result)))(indexedDB.open(name))));
+    return new Promise((yes) => ((r) => (r.onsuccess = () => yes(r.result?.kind)))(db.transaction("papers").objectStore("papers").get("set:door")));
+  });
+  expect(kept).toBe("work");
+});

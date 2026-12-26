@@ -159,8 +159,9 @@ def lean(report, fork, full):
     with tempfile.TemporaryDirectory() as folder:
         file = Path(folder) / "declarations.lean"
         file.write_text(declarations, encoding="utf-8")
-        report.add("Lean declarations that the library names",
-                   run(["lake", "env", "lean", str(file)], ROOT / "lean", env=environment))
+        good, output, seconds = run(["lake", "env", "lean", str(file)], ROOT / "lean", env=environment)
+        errors = [line.split("declarations.lean:")[-1] for line in output.splitlines() if "error" in line]
+        report.add("Lean declarations that the library names", (good, "\n".join(errors) or output, seconds))
 
 
 def web(report, fork, full):

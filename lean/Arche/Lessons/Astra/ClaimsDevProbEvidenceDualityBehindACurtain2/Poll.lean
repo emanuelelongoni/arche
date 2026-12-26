@@ -50,7 +50,7 @@ theorem newspaper :
     ¬ covers true 40 ∧ mass 40 (fun _ => 41 ≤ (40 : ℚ) ∧ (40 : ℚ) ≤ 45) ≠ 0.95 ∧
     (∀ answer : ℚ, answer = 0 ∨ answer = 100 → answer ∉ Icc (41 : ℚ) 45) ∧
     mass 40 (fun b => 41 ≤ estimate b ∧ estimate b ≤ 45) ≠ 0.95 := by
-  refine ⟨fun _ _ _ _ h p hp => (h p hp).2, ?_, rfl, by norm_num [mass], by norm_num [covers], by norm_num [mass],
+  refine ⟨fun _ _ h p hp => (h p hp).2, ?_, rfl, by norm_num [mass], by norm_num [covers], by norm_num [mass],
     ?_, by norm_num [mass, estimate]⟩
   · intro p hp
     obtain ⟨l,u⟩ := hp

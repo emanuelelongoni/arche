@@ -40,7 +40,7 @@ theorem minimum (G : Type*) [Group G] [Finite G] [IsSimpleGroup G]
     (h : ¬(Nat.card G).Prime) : 60 ≤ Nat.card G := by
   apply Arche.Drills.Items.WhatANumberForbids.at_least_sixty
   intro hc
-  letI : IsMulCommutative G := ⟨⟨hc⟩⟩
+  let : IsMulCommutative G := ⟨⟨hc⟩⟩
   exact h (Group.is_simple_iff_prime_card.mp inferInstance)
 
 end Arche.Lessons.Astra.LevelsAboveTreatises.GroupsApart

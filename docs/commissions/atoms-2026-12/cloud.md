@@ -18,8 +18,12 @@ At claude.ai/code, create an environment for this repository.
 - **Setup script**:
 
 ```sh
-curl -sSfL https://raw.githubusercontent.com/emanuelelongoni/arche/claude/inquiry-uniform-fibres/tools/cloud_lean.sh | bash -s -- claude/inquiry-uniform-fibres || true
+if [ -f arche/tools/cloud_lean.sh ]; then
+  (cd arche && bash tools/cloud_lean.sh) || true
+fi
 ```
+
+It runs in the checkout that the session is given, so it needs no public download: a script that fetches from raw.githubusercontent.com fails once the repository is private, and new sessions then start without Lean.
 
 The base branch was `claude/iteration-1-map` until its pull request 798 was merged on 23 December 2026. An environment whose script still names that branch must be changed, and a pull request that was opened against it gets the new base `claude/inquiry-uniform-fibres`.
 

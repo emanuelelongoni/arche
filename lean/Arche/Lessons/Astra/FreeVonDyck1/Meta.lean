@@ -101,7 +101,7 @@ lemma action_exists [NeZero d] [NeZero n] (hn : 0 < n) (h : (d:ℤ) ∣ t^n-1) :
     rw [sub_sub_cancel] at f
     exact_mod_cast Int.eq_one_of_dvd_one (by positivity) f
   have period (x : C d) : x^(t^n) = x := by
-    have p : x^d = 1 := by rw [← ccard d]; exact pow_card_eq_one'
+    have p : x^d = 1 := by simpa only [ccard] using (pow_card_eq_one' (x := x))
     have r := orderOf_dvd_iff_zpow_eq_one.mp
       ((Int.natCast_dvd_natCast.mpr (orderOf_dvd_iff_pow_eq_one.mpr p)).trans h)
     rwa [zpow_sub,zpow_one,mul_inv_eq_one] at r
@@ -109,8 +109,10 @@ lemma action_exists [NeZero d] [NeZero n] (hn : 0 < n) (h : (d:ℤ) ∣ t^n-1) :
     toFun := fun x => x^t
     invFun := fun x => x^(t^(n-1))
     left_inv := fun x => by
+      dsimp only
       rw [←zpow_mul,←pow_succ',Nat.sub_add_cancel hn,period]
     right_inv := fun x => by
+      dsimp only
       rw [←zpow_mul,←pow_succ,Nat.sub_add_cancel hn,period]
     map_mul' := fun x y => mul_zpow x y t }
   have iter (k : ℕ) (x : C d) : (f^k) x = x^(t^k) := by
@@ -165,6 +167,68 @@ lemma model [NeZero d] [NeZero n] (hd : d ∣ m) (α : C n →* MulAut (C d))
   obtain ⟨j,hj⟩ := Subgroup.mem_zpowers_iff.mp (generated n x.right)
   refine ⟨gen (R m n t) 0 ^ i * gen (R m n t) 1 ^ j,?_⟩
   rw [map_mul,map_zpow,map_zpow,a,b,←map_zpow,←map_zpow,hi,hj,inl_left_mul_inr_right]
+
+structure Result (m n : ℕ) (t : ℤ) : Prop where
+  card : Nat.card (Pres (R m n t)) = n*D m n t
+  order_a : orderOf (gen (R m n t) 0) = D m n t
+  order_b : orderOf (gen (R m n t) 1) = n
+  forms : ∀ g, ∃! p, form m n t p = g
+  coprime : Int.gcd t (D m n t) = 1
+  product : ∃ α : C n →* MulAut (C (D m n t)), (∀ x, α (c n) x = x^t) ∧
+    ∃ e : Pres (R m n t) ≃* (C (D m n t) ⋊[α] C n),
+      e (gen (R m n t) 0) = inl (c (D m n t)) ∧ e (gen (R m n t) 1) = inr (c n)
+  full : Nat.card (Pres (R m n t)) = m*n ↔ t^n ≡ 1 [ZMOD (m:ℤ)]
+  smaller : ¬ t^n ≡ 1 [ZMOD (m:ℤ)] → orderOf (gen (R m n t) 0) < m
+  trivialFactor : D m n t = 1 → gen (R m n t) 0 = 1 ∧ Nonempty (Pres (R m n t) ≃* C n)
+
+/-- A full-size semidirect quotient makes the upper bound sharp. -/
+theorem certificate (m n : ℕ) (t : ℤ) (hm : 0 < m) (hn : 0 < n) :
+    Result m n t := by
+  let d := D m n t
+  have hd : 0 < d := Nat.pos_of_dvd_of_pos (divides _ _ _) hm
+  have : NeZero n := ⟨hn.ne'⟩
+  have : NeZero d := ⟨hd.ne'⟩
+  have dv : (d:ℤ) ∣ t^n-1 := Int.gcd_dvd_right _ _
+  obtain ⟨cp,α,act⟩ := action_exists hn dv
+  obtain ⟨F,surF,hA,hB⟩ := model (divides m n t) α act
+  obtain ⟨sur,le⟩ := upper hm hn t
+  have := Finite.of_surjective _ sur
+  have cm : Nat.card (C d ⋊[α] C n) = d*n := by rw [SemidirectProduct.card,ccard,ccard]
+  have cg : Nat.card (Pres (R m n t)) = d*n := le.antisymm
+    (cm.symm.trans_le (Nat.card_le_card_of_surjective F surF))
+  let e := MulEquiv.ofBijective F
+    ((Nat.bijective_iff_surjective_and_card _).mpr ⟨surF,cg.trans cm.symm⟩)
+  have a : orderOf (gen (R m n t) 0) = d := by
+    rw [←e.orderOf_eq,show e (gen (R m n t) 0) = inl (c d) from hA,
+      orderOf_injective _ inl_injective,ord]
+  have b : orderOf (gen (R m n t) 1) = n := by
+    rw [←e.orderOf_eq,show e (gen (R m n t) 1) = inr (c n) from hB,
+      orderOf_injective _ inr_injective,ord]
+  have inj := ((Nat.bijective_iff_surjective_and_card (form m n t)).mpr
+    ⟨sur,by rw [cg]; simp [d]⟩).1
+  have eq : d = m ↔ t^n ≡ 1 [ZMOD (m:ℤ)] := by
+    rw [Int.modEq_comm,Int.modEq_iff_dvd]
+    constructor
+    · intro h
+      rwa [← h]
+    · intro h
+      exact_mod_cast Int.gcd_eq_left (by positivity) h
+  refine ⟨cg.trans (Nat.mul_comm _ _),a,b,?_,cp,⟨α,act,e,hA,hB⟩,?_,?_,?_⟩
+  · intro g
+    obtain ⟨p,hp⟩ := sur g
+    exact ⟨p,hp,fun q hq => inj (hq.trans hp.symm)⟩
+  · rw [cg,←eq]
+    exact ⟨Nat.mul_right_cancel hn,fun h => congrArg (· * n) h⟩
+  · intro h
+    rw [a]
+    exact lt_of_le_of_ne (Nat.le_of_dvd hm (divides m n t)) (mt eq.mp h)
+  · intro h
+    have cd : Nat.card (Pres (R m n t)) = n := by rw [cg,show d = 1 from h,one_mul]
+    let f := (rightHom (φ := α)).comp e.toMonoidHom
+    have sf : Function.Surjective f := rightHom_surjective.comp e.surjective
+    exact ⟨orderOf_eq_one_iff.mp (a.trans h),
+      ⟨MulEquiv.ofBijective f ((Nat.bijective_iff_surjective_and_card _).mpr
+        ⟨sf,cd.trans (ccard n).symm⟩)⟩⟩
 
 end
 end Arche.Lessons.Astra.FreeVonDyck1.Meta

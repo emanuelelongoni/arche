@@ -546,7 +546,7 @@ integral/which-primes-lie-over-given:
   integral/what-integral-element: ring.dimension.going-down uses ring.comm.integral-closure
   local/how-far-does-a-point-see: ring.dimension.going-down uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.going-up uses ring.comm.fraction-ideals
-  pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
@@ -626,7 +626,7 @@ dedekind/how-primes-split-larger-ring:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
-  pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
@@ -647,7 +647,7 @@ k0/when-vector-bundle-module:
 k0/what-measures-failure-to-be-free:
   dedekind/which-rings-have-this-property: ring.projective.dedekind uses ring.valuations.dedekind
   k0/which-projective-modules-not-free: ring.projective.dedekind uses mod.exact.projective, and 1 more
-  pid-modules/what-modules-over-principal-ideal: ring.projective.polynomial-rings uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.projective.polynomial-rings uses mod.pid.torsion-free
 groebner/when-set-generators-good-enough:
   groebner/what-division-by-several-polynomials: ring.groebner.algorithm uses ring.groebner.basis, and 2 more
 groebner/how-unknowns-eliminated:
@@ -667,11 +667,6 @@ invariants/what-invariants-solids-matrices:
   larger-specimens/what-icosahedron-show: ring.invariants.klein uses grp.zoo.a5-icosahedron
 real-roots/what-signs-coefficients-show:
   adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
-pid-modules/which-matrices-equivalent-over-integers:
-  infinite-abelian/which-abelian-groups-can-always: mod.pid.solve-integers uses grp.abelian.homomorphisms-into-divisible-extend
-  pid-modules/what-modules-over-principal-ideal: mod.pid.smith uses mod.pid.submodule-free
-pid-modules/one-theorem-two-uses-abelian:
-  pid-modules/which-matrices-equivalent-over-integers: mod.pid.rational-form uses mod.pid.smith, and 1 more
 semisimple/what-schur-s-lemma-say:
   choice/how-many-forms-choice-appear: ring.noncomm.semisimple uses grp.order.zorn
 semisimple/when-group-algebra-fall-apart:
@@ -1451,7 +1446,7 @@ schemes/what-operatornamespecmathbbz-know-about-primes:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
-  pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.riemann-hurwitz uses geo.riemann-surfaces.canonical
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product
   surfaces/how-one-tell-two-surfaces: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.classification
@@ -2019,7 +2014,7 @@ padic-analysis/where-zeros:
   approximations/digits-to-the-left: nt.padic-analysis.not-complete uses nt.padic.inverse-limit
   baire/what-exists-because-most-things: nt.padic-analysis.not-complete uses ana.fourier.baire
   integral/which-primes-lie-over-given: nt.padic-analysis.extension uses ring.valuations.extension
-  pid-modules/what-modules-over-principal-ideal: nt.padic-analysis.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: nt.padic-analysis.extension uses mod.pid.torsion-free
   split-ring/many-ideals: nt.padic-analysis.extension uses ring.crt.family-product
 padic-analysis/what-bernoulli-numbers-know:
   approximations/digits-to-the-left: nt.padic-analysis.gamma uses nt.padic.inverse-limit, and 1 more
@@ -2027,7 +2022,6 @@ padic-analysis/what-bernoulli-numbers-know:
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/wrong-formula: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
-  pid-modules/what-modules-over-principal-ideal: nt.local-fields.extension uses mod.pid.torsion-free, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/how-often-repeated: nt.local-fields.different uses ring.multiple.finite, and 1 more

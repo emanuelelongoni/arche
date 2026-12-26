@@ -1,0 +1,206 @@
+title: Linear algebra without division
+question: What does linear algebra become when division is not allowed?
+answer: >-
+  Much of it survives over principal ideal domains, such as the integers and the polynomials in one variable over a field, if each division is replaced by something. Elimination ends in a diagonal whose entries divide one another. A system without a solution has a combination of its equations, with fractions as coefficients, that asks for a number that is not there. Submodules of $R^n$ have bases, and these domains are exactly the commutative rings with $1\ne0$ where this is so. A submodule lies in $R^n$ like a box in a grid, and this describes all finitely generated modules. Applied to polynomials, the same theorems decide whether two matrices are similar and count the free constants of a linear system of differential equations with constant coefficients.
+belongs: >-
+  A reading belongs if it takes a sentence of linear algebra whose proof divides and asks what replaces it over a principal ideal domain. What a commutative group is made of and how its subgroups are counted belongs with finitely generated abelian groups. Normal forms of one operator belong with canonical forms, and rings whose ideals are only locally principal with Dedekind domains.
+readings:
+  - id: which-matrices-equivalent-over-integers
+    question: How far does elimination get if it may not divide?
+    role: spine
+    answer: >-
+      Over a principal ideal domain it gets to a diagonal in which every entry divides the next. The product of the first $k$ entries is the greatest common divisor of all $k\times k$ minors, up to a unit. So two matrices can be turned into each other by invertible changes of rows and columns exactly if these divisors agree for every $k$.
+    opening: >-
+      Take the row $(6,10,15)$. You may add an integer multiple of one entry to another one. No entry divides another one, and any two of them have a common divisor larger than $1$. Can a $1$ appear? Subtract $6$ from the last entry, then $10$. The row becomes $(6,10,-1)$. The entry $-1$ clears the others, and $(0,0,-1)$ is left. So one need not find an entry that divides the others. One can make it. How simple can one make a matrix with several rows in this way?
+    able:
+      - bring a small matrix over the integers or over polynomials to its diagonal form
+      - find the diagonal form from minors, without any operation
+      - decide whether a row can be completed to an invertible matrix, and do it
+    needs:
+      elimination/same-form: Row operations, where one may divide by any number except $0$.
+      unique-factorisation/why-principal-ideal-domains-factorial: In a principal ideal domain factorisation into primes is unique. The ideal of two elements has one generator $d$, so $d$ divides both and is a combination of them.
+      determinant/what-map-do-to-volume: Determinants, and that a product of matrices has the product of the determinants.
+    helps:
+      rank/what-two-free-bases-leave: Over a field the diagonal can be made of ones and zeros, and their number is the rank.
+      fg-abelian/how-matrix-describe-abelian-group: The integer case, with division with remainder in place of a combination.
+    atoms: [mod.pid.smith, mod.pid.smith-unique, mod.grid.equivalent]
+    shows:
+      proofs: [mod.pid.smith.proof-by-prime-factors, mod.pid.smith-unique.proof, mod.grid.equivalent.proof]
+    leads:
+      pid-modules/when-whole-numbers-solve-system: The diagonal form solves the system. What does it say if there is no solution?
+      pid-modules/are-integer-matrices-similar: What happens to the minors over a ring in which some ideals need two generators?
+    note: >-
+      The first wrong turn is to stop when the matrix is diagonal. The diagonals $2,3$ and $1,6$ belong to equivalent matrices. Add the second row of the first one to the first row, and the entries $2$ and $3$ stand in one row and make a $1$. The second wrong turn is that the determinant decides. The diagonals $2,2$ and $1,4$ have the same determinant, but modulo $2$ only the first matrix is $0$. The proof that teaches most is mod.pid.smith.proof-by-prime-factors. It takes a corner entry with the fewest prime factors, and a matrix of size two with determinant $1$ stands in the place of division. Where there is a division with remainder, as for the integers and for polynomials over a field, row and column operations are enough. The proof for all principal ideal domains uses these matrices of size two, and the page says that there are such domains without a division with remainder. The picture is the list of prime factors of the corner entry, which gets shorter each time the corner is replaced by a greatest common divisor, until the entry divides everything. Close with x.mod.pid.extend-to-basis, which returns to the row $(6,10,15)$.
+
+  - id: when-whole-numbers-solve-system
+    question: What prevents a system from having a solution in whole numbers?
+    role: spine
+    answer: >-
+      A combination of the equations, with fractions as coefficients, whose left side has integer coefficients and whose right side is no integer. If there is no such combination, there is a solution. It follows that a system can be solved in integers if it can be solved modulo every number. If it has a rational solution, a single modulus is enough.
+    opening: >-
+      Look for integers with $x+2y+3z=1$ and $3x+2y+z=1$. There are many solutions in fractions, for example $\frac14,0,\frac14$. There is a solution modulo $2$, namely $1,0,0$, and there is one modulo every other prime number, because $\frac14$ makes sense there. But there is none in integers. The sum of the equations is $4(x+y+z)=2$, so $x+y+z$ would be $\frac12$. A quarter of the sum has integers on the left and none on the right. If a hundred equations have no solution in integers, must some combination of them always show it in this way?
+    able:
+      - decide a linear system in integers, and give either a solution or a certificate that there is none
+      - find one modulus that decides
+      - count the solutions of a homogeneous system modulo $N$
+    needs:
+      pid-modules/which-matrices-equivalent-over-integers: The diagonal form and the matrices that lead to it.
+      elimination/no-solution: Over a field an unsolvable system has a combination of its equations that reads $0=1$.
+    atoms: [mod.grid.certificate, mod.pid.solve-integers]
+    shows:
+      proofs: [mod.grid.certificate.proof]
+      examples: [mod.grid.eg-half]
+      refutes: [mod.pid.false-primes]
+      compares: [mod.pid.solve-integers.comparison]
+    leads:
+      inequalities/what-certifies-there-none: For systems of inequalities over the real numbers there is again a combination that shows that nothing satisfies all of them. In it no coefficient may be negative.
+      hasse/where-principle-fail: For linear equations in integers all moduli together decide. For equations of higher degree one asks for rational solutions and looks at the real numbers and at all primes. When is that not enough?
+      pid-modules/how-many-free-constants: The right side could not be divided. What if the unknowns can be?
+    note: >-
+      The wrong turn is that nothing can be in the way if there is a solution in fractions and one modulo every prime. The single equation $4x=2$ refutes it, and the opening hides it in a system. The proof that teaches most is the one of mod.grid.certificate. The certificate is a row of the matrix that did the elimination, divided by the entry that could not be divided out. Over a field only the rows that give $0$ on the left count, and over the integers they need not be mentioned, because a fraction of such a row does the same. From the certificate the theorem on all moduli follows in two lines. If the coefficients of the row have the common denominator $N$, there is no solution modulo $N$. The library has two other proofs of it, by the diagonal form and by characters, and a line compares them. The picture shows the points of the plane that the matrix of the opening reaches. They lie on the parallel lines on which $\frac{p+q}4$ is an integer, and $(1,1)$ lies halfway between two of them. Close with x.mod.grid.count-modulo, whose last part shows that no proper divisor of the modulus is enough for every right side.
+
+  - id: which-rings-keep-bases
+    question: Does a subspace still have a basis?
+    role: spine
+    answer: >-
+      Over a principal ideal domain every submodule of $R^n$ has a basis, with at most $n$ elements. Over every other commutative ring with $1\ne0$ some ideal has none. So this piece of linear algebra is a statement on divisibility.
+    opening: >-
+      Take all sums of multiples of $4$ and $6$ among the integers. Neither of the two generators can be left out, and they depend on each other, since $3\cdot4=2\cdot6$. In a vector space one would now leave one of them out. Here a third number replaces both, $2$. Now take all polynomials in $x$ and $y$ without a constant term. They are generated by $x$ and $y$, and these depend on each other too, since $y\cdot x=x\cdot y$. Can one polynomial replace both this time?
+    able:
+      - find a basis of the integer solutions of a homogeneous equation
+      - decide whether every ideal of a given ring has a basis
+      - prove that a finitely generated module over a principal ideal domain without torsion has a basis, and find the step that fails for the rational numbers
+    needs:
+      ring-actions/what-ring-has-a-basis: Bases of modules, and that independent elements need not belong to a basis.
+      unique-factorisation/why-principal-ideal-domains-factorial: Principal ideal domains.
+    helps:
+      basis/why-there-always-basis: The theorem for vector spaces, whose proof leaves out vectors.
+    atoms: [mod.pid.submodule-free, mod.grid.bases, mod.pid.torsion-free]
+    shows:
+      proofs: [mod.pid.submodule-free.proof, mod.grid.bases.proof, mod.pid.torsion-free.proof]
+      examples: [mod.pid.false-domain.witness]
+      refutes: [mod.pid.false-domain]
+    leads:
+      dedekind/what-modules-over-such-ring: Over a Dedekind domain a finitely generated module without torsion, other than $0$, is $R^{r-1}\oplus I$ with an ideal $I\ne0$, and the class of the ideal $I$ records what is lost.
+      free/what-subgroups-look-like-as: Subgroups of free groups have a basis too, but it may be larger than that of the whole group.
+    note: >-
+      The wrong turn is to throw away superfluous generators until the rest is independent. With $4$ and $6$ no generator is superfluous and they are not independent. The repair is not to choose among the generators. Look at the last coordinates of all elements of the submodule. They form an ideal, and an element whose last coordinate generates this ideal is taken into the basis, if the ideal is not $0$. The proof that teaches most is mod.pid.submodule-free.proof. It uses that an ideal has one generator exactly once for each coordinate. Then mod.grid.bases says that this is no accident. Two elements $e$ and $f$ of an ideal always satisfy $f\cdot e=e\cdot f$, so a basis has at most one of them. Answer the opening with it. Torsion is explained here, by the elements that some $a\ne0$ kills. Of the remark on what is true in mod.pid.false-domain.witness say only that it exists. The picture is a lattice in the plane with the points on the horizontal axis and one point in the lowest row above it. Close with x.mod.grid.bases.
+
+  - id: what-modules-over-principal-ideal
+    question: How does a submodule lie in a free module?
+    role: spine
+    answer: >-
+      Like a box in a grid. If $N$ is a submodule of a free module $F$ with $n$ basis elements over a principal ideal domain, there are a basis $y_1,\dots,y_n$ of $F$ and $a_1\mid a_2\mid\dots\mid a_r$, all different from $0$, such that $a_1y_1,\dots,a_ry_r$ is a basis of $N$. So $F/N$ is a direct sum of $R^{n-r}$ and the modules $R/(a_i)$. Every finitely generated module is of this form, and the list of the $a_i$ that are not units is determined up to units.
+    opening: >-
+      A piece stands at $(0,0)$ and may go by $(3,1)$ and by $(1,2)$, forward and back, as often as one likes. It reaches a tilted pattern, one point in five. Now describe all points by $y_1=(1,2)$ and $y_2=(0,1)$. Then the pattern consists of the points $ky_1+5ly_2$ with integers $k$ and $l$, because $3\cdot(1,2)-(3,1)=(0,5)$. In the new axes the pattern is a box, repeated. Only the old axes were badly chosen. Are there such axes for every pattern of this kind?
+    able:
+      - find bases that fit a submodule of $\mathbb Z^2$ or of $K[t]^2$, and read off the quotient
+      - find the list of the $a_i$ of a module from the dimensions of $p^jM/p^{j+1}M$ over $R/(p)$
+      - say what is determined by the module, the list and not the parts
+    needs:
+      pid-modules/which-rings-keep-bases: The kernel of a linear function on a free module has a basis.
+      pid-modules/which-matrices-equivalent-over-integers: The same theorem for matrices, and the uniqueness by minors.
+      noetherian/what-finite-generation-give: In a Noetherian ring every nonempty set of ideals has a member that lies in no larger one of the set.
+    helps:
+      fg-abelian/why-every-finite-abelian-group: The theorem for finite commutative groups, by an element of the largest order.
+    atoms: [mod.pid.smith, mod.pid.structure]
+    shows:
+      proofs: [mod.pid.smith.proof-by-functionals, mod.pid.structure.proof-by-smith]
+      examples: [mod.grid.eg-two-moves]
+      compares: [mod.pid.smith.comparison]
+    leads:
+      pid-modules/one-theorem-two-uses-abelian: The theorem holds for the polynomials as well. What does it say there?
+      exact/which-modules-lose-nothing: Over a field every subspace has a complement. Which submodules have one?
+    note: >-
+      The first wrong turn is to take a basis of $N$ and to complete it, as for a subspace. The two moves of the opening are independent, and yet nothing can be added to them. The second one is to read the first direction off the coordinates. In the submodule that is generated by $(2,0)$ and $(0,3)$ the coordinates have the values $2\mathbb Z$ and $3\mathbb Z$, and the best function is neither of them. The function $q-p$ has the value $1$ on this submodule. The proof that teaches most is mod.pid.smith.proof-by-functionals. Among all linear functions on $F$ choose one whose values on $N$ form an ideal that is as large as possible. It splits off the first axis from both modules at once, and it says what $a_1$ is, where the matrix proof only finds it. Compare the two proofs in a few lines. Then the structure of modules is one step, since a finitely generated module is a quotient of some $R^n$ and the relations form a submodule. For the uniqueness count dimensions of $p^jM/p^{j+1}M$. The second proof of the structure theorem by large orders is told for abelian groups, and a line names it. The picture shows the pattern of the opening twice, with the usual axes and with $y_1$ and $y_2$. Close with x.mod.grid.boxes, where a leaper on an infinite board reaches everything or half of it.
+
+  - id: how-many-free-constants
+    question: How many constants does a linear system of differential equations leave free?
+    role: bridge
+    joins: [exponential, annihilate, exact]
+    answer: >-
+      Take linear equations with constant coefficients and write differentiation as a letter $D$. Then the system has a matrix of polynomials in $D$. If there are as many equations as unknown functions and the determinant is not $0$, as many constants are free as the determinant has degree. This comes from single equations, since one equation of degree $d$ in one unknown leaves $d$ constants free. A right side is possible unless a combination of the equations and their derivatives says that something other than $0$ is $0$. For this one needs that the unknown functions can be divided by every polynomial in $D$ except $0$, although the polynomials cannot.
+    opening: >-
+      Look for two smooth functions with $x''+x+y''=0$ and $x''+y''-y=0$. One equation of second order, such as $x''=-x$, leaves two constants free, for example the place and the speed at the time $0$. Here are two such equations. Are four constants free? None. Subtract the equations and get $x+y=0$. Then $x''+y''=0$, and the first equation says $x=0$. Where did the four constants go?
+    able:
+      - count the free constants of a linear system with constant coefficients, of differential equations or of recurrences, and say when it is the sum of the orders
+      - find the condition on the right sides of a system with more equations than unknowns
+      - decide in examples whether a module is divisible
+    needs:
+      pid-modules/which-matrices-equivalent-over-integers: The diagonal form over the polynomials, and the divisor of the largest minors.
+      annihilate/what-if-polynomials-scalars: An operator makes a space into a module over the polynomials, also if the space has infinite dimension. Here the operators are the derivative and the shift.
+      annihilate/when-one-vector-carry-whole: A recurrence is an equation for the shift.
+      exponential/how-linear-law-change-solved: The derivative of $e^{\lambda s}$.
+    helps:
+      pid-modules/when-whole-numbers-solve-system: There the unknowns were scalars and could not be divided.
+      elimination/no-solution: Over a field the only obstacle is $0=1$.
+    atoms: [mod.grid.divisible, mod.grid.constants, mod.grid.sequences-functions, mod.grid.highest-terms]
+    shows:
+      proofs: [mod.grid.divisible.proof, mod.grid.constants.proof, mod.grid.sequences-functions.proof, mod.grid.highest-terms.proof]
+      examples: [mod.grid.eg-no-constant]
+    leads:
+      exact/which-modules-lose-nothing: Over a principal ideal domain the divisible modules are those into which every linear map from a submodule can be extended to the whole module.
+    note: >-
+      The wrong turn is to add the orders. For $x''=y$ and $y''=x$ this gives four, and it is right. In the opening it is wrong. What counts is the matrix up to equivalence over the polynomials, and in the opening three row operations and a change of sign give the identity matrix. Say also when adding is right. In mod.grid.highest-terms the highest coefficients form a matrix of numbers, and the orders add up exactly if its determinant is not $0$. In the opening it is $0$, so the highest terms cancel and fewer than four constants are free. That none is left is seen from the whole determinant, which is $-1$. In x.mod.grid.differential one sign is changed, and two constants stay. The proof that teaches most is mod.grid.constants.proof. All analysis is in the single equations with one unknown, and the rest is the diagonal form. Begin with sequences and the shift, where the recurrence shows over every field that a polynomial $p\ne0$ of degree $d$ can be divided out and that $d$ constants are free. Then do functions with complex values, where one integrates once for each linear factor. That every polynomial splits over the complex numbers is quoted. The words mean here that $D$ is a scalar and a function is a vector. Say it in this way, since the reader is used to the opposite, in which the numbers divide. Also say that fractions with $D$ in the denominator make no sense for functions, because $D$ kills the constants. The picture has two boxes, scalars that cannot be divided and unknowns that can, and the arrow $D-\lambda$, which reaches everything and forgets one constant. For real functions the counts are the same if the coefficients are real, since the real and the imaginary part of a solution are solutions. Close with x.mod.grid.differential and x.mod.grid.recurrences. In the second one a determinant has another degree over the field with two elements.
+
+  - id: one-theorem-two-uses-abelian
+    question: When do two matrices describe the same operator?
+    role: bridge
+    joins: [canonical, annihilate, fg-abelian]
+    answer: >-
+      Over a field $K$, two matrices $A$ and $B$ are similar exactly if $tI-A$ and $tI-B$ can be turned into each other by independent invertible changes of rows and columns over $K[t]$. So one compares the greatest common divisors of their minors for each size. The theorem that lists the finite abelian groups lists operators in the same way.
+    opening: >-
+      The matrix $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and its transpose $A^{\mathsf T}$ describe the same map in two bases. With the diagonal matrix $S$ with the entries $3$ and $2$ one gets $SA=A^{\mathsf T}S$. The matrix $S$ is invertible, so the two are similar. Is this an accident of size two? If it holds for larger matrices too, where should the matrix $S$ come from, if nothing is known about $A$?
+    able:
+      - decide whether two matrices are similar, without eigenvalues and without a larger field
+      - translate a statement on finite abelian groups into one on operators, and back
+      - explain why a matrix is similar to its transpose
+    needs:
+      pid-modules/which-matrices-equivalent-over-integers: Minors decide equivalence.
+      pid-modules/what-modules-over-principal-ideal: The list of a finitely generated module.
+      annihilate/what-if-polynomials-scalars: A space with an operator is a module over the polynomials.
+    helps:
+      canonical/which-numbers-name-operator: Similarity by ranks, if the eigenvalues are known, and two matrices with the same characteristic and minimal polynomial that are not similar.
+    atoms: [mod.grid.similar, mod.grid.similar-minors, mod.pid.structure]
+    shows:
+      proofs: [mod.grid.similar.proof, mod.grid.similar-minors.proof]
+      refutes: [lin.second.false-similar]
+    leaves:
+      mod.pid.rational-form: The normal form that belongs to the list. It is shown with canonical forms. Here similarity is decided without it.
+      mod.operator.structure: An operator on a module is the same as an action of the variable $t$. Known from the inquiry on polynomials as scalars.
+      grp.abelian.finitely-generated-structure: The other column of the table, known from abelian groups.
+      lin.operator.primary: The split into parts for the different prime factors, known from canonical forms.
+    leads:
+      canonical/there-normal-form-over-every: The list of the $a_i$ becomes a list of blocks.
+      pid-modules/are-integer-matrices-similar: The step from similar matrices to $tI-A$ works over every commutative ring. The comparison of minors uses that $K[t]$ is a principal ideal domain. What about integer matrices?
+    note: >-
+      The wrong turn is to compare characteristic polynomials, and then the minimal polynomials as well. This is enough up to size three. The last diagonal entry is the minimal polynomial $\mu$ and the product is the characteristic one $\chi$, so the entries before the last have the product $\chi/\mu$. In size three $\mu$ and $\chi/\mu$ leave only one list. In size four $\mu$ and $\chi/\mu$ can both have degree two, and then $\chi/\mu$ can be one entry or a product of two. Take the matrices with the blocks $N,N$ and $N,0,0$, where $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. For both the minors of size $4$ and $3$ have the divisors $t^4$ and $t^2$. For size $2$ the divisor is $1$ for one matrix and $t$ for the other. The proof that teaches most is mod.grid.similar.proof. A question with one basis becomes a question with two independent ones, at the price of a variable. The columns of $tI-A$ are the relations that say that $t$ acts as $A$. Then a matrix and its transpose have the same minors, up to transposing, and the opening is answered in a line. The matrix $S$ is hidden in the proof. If $U(tI-A)V=tI-B$ with $U=\sum_it^iU_i$, then $P=\sum_iB^iU_i$ satisfies $PA=BP$. For the opening one need not find the diagonal matrix again, since $P$ depends on the choice of $U$ and $V$. The structure theorem is not used in the proof. It only stands behind the table. Show the table with the two columns, integers and polynomials, finite group and space of finite dimension, exponent and minimal polynomial, number of elements and characteristic polynomial. One theorem carries both columns. Close with x.mod.grid.similar-minors.
+
+  - id: are-integer-matrices-similar
+    question: Are integer matrices similar over the integers if they are over the fractions?
+    role: tangent
+    joins: [binary-forms, dedekind]
+    answer: >-
+      Not always. The area that a vector spans with its image is a quadratic form, and an integer change of basis keeps its set of values, up to one common sign. The integer matrices of size two with the square $-5$ fall into exactly two classes in this way. Minors over $\mathbb Z[t]$ do not see the difference. And an integer matrix need not be similar over $\mathbb Z$ to its transpose.
+    opening: >-
+      Find an integer matrix whose square is $-5$ times the identity matrix. Two such matrices are $\begin{pmatrix}0&-5\\1&0\end{pmatrix}$ and $\begin{pmatrix}-1&-3\\2&1\end{pmatrix}$. Over the fractions the two are similar, and over the integers they are not. An area shows it, as in the inquiry on canonical forms. Now take any other integer matrix with this square. Must it be similar over the integers to one of the two, or are there more and more classes?
+    able:
+      - find something that integer changes of basis keep and fractions do not
+      - find all classes of integer matrices of size two with a given negative square
+      - point to the step for principal ideal domains that fails over $\mathbb Z[t]$
+    needs:
+      pid-modules/one-theorem-two-uses-abelian: Similar matrices and equivalence over the polynomials.
+      pid-modules/which-matrices-equivalent-over-integers: Minors decide equivalence over a principal ideal domain.
+    helps:
+      canonical/can-larger-field-make-similar: That the two matrices of the opening are not similar over the integers.
+      whole-numbers/when-factors-are-ideals: Ideals that need two generators.
+    atoms: [mod.grid.minus-five]
+    shows:
+      proofs: [mod.grid.minus-five.proof]
+      examples: [mod.grid.false-minors.witness, mod.grid.false-transpose.witness]
+      refutes: [mod.grid.false-minors, mod.grid.false-transpose]
+    leads:
+      binary-forms/how-forms-ideals-correspond: The points of the plane with such a matrix are a module over $\mathbb Z[\sqrt{-5}]$. By a theorem of Latimer and MacDuffee, which is only quoted, the classes of matrices correspond to the classes of ideals.
+      dedekind/what-modules-over-such-ring: The matrices of size four with the blocks $A,A$ and $B,B$ are similar over the integers, although $A$ and $B$ are not.
+    note: >-
+      The wrong turn is to compare minors as for matrices over a field. The entries of $tI-A$ and those of $tI-B$ generate all of $\mathbb Z[t]$, and the determinants agree. If minors decided over $\mathbb Z[t]$, the matrices would be similar over the integers, since mod.grid.similar holds over every commutative ring. So they do not decide, and the reader looks for the step that breaks. The ideal of the entries $2$ and $t+1$ has no single generator, so the step that replaces these two entries by one is not available. The proof that teaches most is mod.grid.minus-five.proof. To tell two things apart one looks for something that every allowed change keeps. The vector whose parallelogram with its image is smallest gives a basis in which the matrix can be read. This is the reduction of Gauss for quadratic forms. Do the witness on transposes only as far as its three short vectors. The picture shows the points of the plane for $A$ and for $B$, each with a vector, its image and the smallest parallelogram, with area $1$ and area $2$. Close with x.mod.grid.small-squares.

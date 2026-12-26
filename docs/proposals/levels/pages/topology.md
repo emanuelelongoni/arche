@@ -864,7 +864,7 @@ Algebra from pieces.
 ### What is gained by measuring cycles instead of counting them?
 
 1. **What can be multiplied?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](#coverings) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [Which matrices are equivalent over the integers?](rings.md#pid-modules)
+   - *Needs, traced:* [What can be lifted?](#coverings) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
 2. **Why does a closed manifold look the same from both ends of its dimensions?** 3 atoms.
    - *Needs, traced:* [What can be multiplied?](#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why does the count not depend on the triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [Why are there only even dimensions?](linear.md#symplectic)
 3. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
@@ -1047,7 +1047,7 @@ Three subjects of a master's course that begin with homology.
 ### Which holes in a cloud of points are real?
 
 1. **What does it mean that a hole lasts?** 2 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [Which matrices are equivalent over the integers?](rings.md#pid-modules)
+   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
    - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
    - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
 

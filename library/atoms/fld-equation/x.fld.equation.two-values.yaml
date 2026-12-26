@@ -1,0 +1,29 @@
+id: x.fld.equation.two-values
+kind: problem
+cluster: fld-equation
+status: draft
+title: Which way round do the roots go?
+gist: An expression that only the cycles of three roots keep has two values, and one quadratic equation for them
+  decides about the group of a cubic.
+body: |-
+  Let $P_1=x_1^2x_2+x_2^2x_3+x_3^2x_1$ and $P_2=x_2^2x_1+x_1^2x_3+x_3^2x_2$.
+
+  (a) Which permutations of the three variables keep $P_1$?
+
+  (b) Let $\alpha_1,\alpha_2,\alpha_3$ be the roots of $x^3+px+q$ in a field that contains the field $K$ of the coefficients. Find the polynomial whose roots are the values of $P_1$ and $P_2$ at the roots.
+
+  (c) Use (b) to find the groups of $x^3-7x+7$ and $x^3-7x+5$ over $\mathbb Q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.resolvent
+  capability: apply
+  reason: What an expression tells about the group.
+exercises:
+- atom: fld.equation.resolvent
+  capability: apply
+cue: hinted
+difficulty:
+- length

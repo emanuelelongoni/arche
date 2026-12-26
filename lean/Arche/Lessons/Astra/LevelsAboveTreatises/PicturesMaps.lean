@@ -25,12 +25,12 @@ theorem squares (f h : Incoming K n) :
       _ = h i ((a i : K) • t) := by rw [← ha, ← map_smul, ← map_smul]; simp [mul_comm]
   · rintro ⟨g,u,hu⟩
     refine ⟨g, fun i => ?_⟩
-    have hn : (u i) 1 ≠ 0 := (u i).map_ne_zero one_ne_zero
+    have hn : (u i) 1 ≠ 0 := by rw [ne_eq, (u i).map_eq_zero_iff]; exact one_ne_zero
     change line (g (f i 1)) = line (h i 1)
     rw [hu, ← scaled hn (h i 1), ← map_smul]
     simp
 
-def maps (K : Type*) [Field K] (n : ℕ) := Setoid.comap columns (relation K n)
+abbrev maps (K : Type*) [Field K] (n : ℕ) := Setoid.comap columns (relation K n)
 
 def forget (K : Type*) [Field K] (n : ℕ) : Quotient (maps K n) → Classes K n :=
   Quotient.map columns (fun _ _ h => h)

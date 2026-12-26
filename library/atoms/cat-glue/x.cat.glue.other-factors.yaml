@@ -1,0 +1,28 @@
+id: x.cat.glue.other-factors
+kind: problem
+cluster: cat-glue
+status: draft
+title: The same row with other factors
+gist: Decide when an endless row of copies of the integers with multiplications in between gives the integers again.
+body: |-
+  Let $k_1,k_2,k_3,\dots$ be integers, let $D_n=\mathbb Z$, and let $D_n\to D_{n+1}$ be $x\mapsto k_nx$. Let $L$ be a colimit in the category of abelian groups.
+
+  (a) Find $L$ if all $k_n$ are $2$.
+
+  (b) Find $L$ if infinitely many $k_n$ are $0$.
+
+  (c) Let no $k_n$ be $0$. Show that $L$ is isomorphic to $\mathbb Z$ if and only if all but finitely many $k_n$ are $1$ or $-1$.
+
+  (d) Let $T$ be an abelian group. Show that the homomorphisms from $\mathbb Q$ to $T$ are the same as the sequences $(t_1,t_2,\dots)$ in $T$ with $t_n=(n+1)\,t_{n+1}$ for all $n\ge1$. How many homomorphisms from $\mathbb Q$ to $\mathbb Z$ are there?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.glue.rationals
+  capability: compare
+  reason: There the factors are 2, 3, 4 and so on.
+cue: hinted
+difficulty:
+- idea
+- coordination

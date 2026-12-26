@@ -49,13 +49,19 @@ annotations:
   uses_note:
   - '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
   packaging:
-  - 'Direct, with Zorn''s lemma, and a contradiction at the end. The condition "initial segment" is what
-    keeps the union well-ordered: without it the argument breaks at the fourth point ([[grp.order.false-union-of-well-orders]]).'
+  - 'Direct, with Zorn''s lemma, and a contradiction at the end. The condition "initial segment" is what keeps the
+    union well-ordered: without it the argument breaks at the fourth point ([[grp.order.false-union-of-well-orders]]).'
 requires:
 - atom: grp.order.zorn
   capability: apply
-  reason: The end-extension partial order is nonempty and every chain of initial segments has an upper
-    bound.
+  reason: The end-extension partial order is nonempty and every chain of initial segments has an upper bound.
 - atom: grp.order.chain-conditions
   capability: apply
   reason: A well-ordering provides a least element of the intersection with any relevant initial segment.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ZornsLemma.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ZornsLemma.well_ordering_by_zorn
+  scope: 'Every set, the empty one included, has a total order in which each nonempty subset has a least element.
+    All steps of the prose are carried out: the partial order on well-ordered subsets by initial segments, the union
+    of a chain, and the missing point put on top of a maximal pair. Neither Mathlib''s well-ordering theorem nor
+    its Zorn lemma is used.'

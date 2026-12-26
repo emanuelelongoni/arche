@@ -1,0 +1,61 @@
+id: grp.obey.shadowless.proof
+kind: proof
+cluster: grp-obey
+status: draft
+title: Three equations, five points and two matrices
+gist: The exponent sums leave only zero, two permutations of five points obey the relations, and two complex matrices
+  send the common value to minus the identity.
+body: |-
+  *The argument*
+
+  *Step 1.* In a commutative group, written additively, the relations read $2a+2b=3a=5b$. The first equation gives $a=2b$. Then $6b=5b$, so $b=0$ and $a=0$.
+
+  *Step 2.* The product $(1\,2\,3)(1\,3\,5\,2\,4)$, right factor first, is $(2\,4)(3\,5)$. So the three words $(ab)^2$, $a^3$, $b^5$ all go to $e$, and the relations hold. The images have the orders $3$ and $5$, so they generate $A_5$ ([[grp.zoo.eg-a5-generated-by-orders-three-and-five]]).
+
+  *Step 3.* The element $z=a^3=b^5$ is a power of $a$ and a power of $b$, so it commutes with both generators. The quotient $G/\langle z\rangle$ is $\langle a,b\mid a^3,\ b^5,\ (ab)^2\rangle$, which is isomorphic to $\langle a,b\mid a^2,\ b^3,\ (ab)^5\rangle$ by [[grp.free.triangle-presentation-symmetry]] and so to $A_5$ by [[grp.free.polyhedral-presentations]]. It remains to see $z\ne e$. Take the matrices $A$ and $B$ of [[grp.obey.three-orders.proof]] for $l=3$, $m=5$, $n=2$. The eigenvalues of $A$ are $e^{\pm i\pi/3}$, those of $B$ are $e^{\pm i\pi/5}$, and those of $AB$ are $\pm i$, and each of the three matrices is similar to a diagonal one. So $A^3=B^5=(AB)^2=-1$. The relations of $G$ hold for these matrices, and $z\mapsto-1\ne1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.obey.shadowless
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Relations become linear equations in a commutative group.
+- atom: grp.zoo.eg-a5-generated-by-orders-three-and-five
+  capability: apply
+  reason: Elements of the orders 3 and 5 generate A5.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: The group with the orders 2, 3, 5 is A5.
+relations:
+- relation: uses
+  target: grp.obey.three-orders.proof
+  reason: The matrices are those of its Step 1.
+- relation: uses
+  target: grp.free.triangle-presentation-symmetry
+  reason: The order of the three exponents does not matter.
+- relation: uses
+  target: grp.free.von-dyck
+  reason: Checking the relations gives the homomorphisms.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a commutative group, written additively, the relations read $2a+2b=3a=5b$.
+  title: Commutative groups
+- id: s2
+  output: The product $(1\,2\,3)(1\,3\,5\,2\,4)$, right factor first, is $(2\,4)(3\,5)$.
+  title: Five points
+- id: s3
+  output: The element $z=a^3=b^5$ is a power of $a$ and a power of $b$, so it commutes with both generators.
+  title: The common value
+lean:
+  path: lean/Arche/Lessons/Next/N2Obey/Shadowless.lean
+  declaration: Arche.Lessons.Next.N2Obey.Shadowless.shadowless
+  scope: All three parts, on the points 0 to 4 instead of 1 to 5; "more than 60 elements" means infinite or finite
+    with more than 60. The steps are those of the prose, with the matrices of grp.obey.three-orders.proof for l
+    = 3, m = 5, n = 2. The cited generation of A5 is proved for this pair with the order 2 of the product and the
+    simplicity of A5, and the cited isomorphism with A5 by the count of 60 elements. The remark that G has 120 elements
+    is not formalised.

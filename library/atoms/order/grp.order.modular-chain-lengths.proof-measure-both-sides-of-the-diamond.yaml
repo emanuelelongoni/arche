@@ -36,11 +36,19 @@ annotations:
 requires:
 - atom: grp.order.modular-chain-length-bound
   capability: apply
-  reason: A finite maximal chain from zero bounds all chain lengths in the corresponding lower interval,
-    allowing a maximum length on each subinterval.
+  reason: A finite maximal chain from zero bounds all chain lengths in the corresponding lower interval, allowing
+    a maximum length on each subinterval.
 - atom: grp.order.diamond-isomorphism
   capability: apply
   reason: The two opposing intervals in the modular diamond are order isomorphic.
 - atom: grp.order.isomorphism-invariants
   capability: apply
   reason: Order isomorphism preserves chain lengths and covers, making the two rank differences equal.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ModularChainLengths.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ModularChainLengths.rank_identity
+  scope: 'For a modular lattice with least element and any function d such that each interval from 0 to x has a
+    finite maximal chain of length d(x): every maximal chain of that interval is finite of length d(x), d is strictly
+    increasing, and the rank identity holds. As in the prose, intervals have finite maximal chains by the bound
+    on chains, lengths add, and the maps of the diamond isomorphism, checked in the file, carry covers to covers.
+    The two earlier theorems on chain lengths are used from the same file.'

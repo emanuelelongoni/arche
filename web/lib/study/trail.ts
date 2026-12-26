@@ -4,8 +4,20 @@ import { drawer, reader, WHO } from "./reader.ts";
 export const TRAIL = "arche-trail";
 /** Where door.ts keeps what the front page opens with. */
 export const DOOR = "arche-door";
+/**
+ * Whether somebody studies here: they are signed in, they said something about themselves or answered something, or they read
+ * three pages. Whoever has not is a visitor, and the front page tells them what this place is. It stands in the page as text
+ * too (FIRST_LOOK), so it uses nothing from outside.
+ */
+export function begun(kept: Pick<Storage, "getItem">, drawer: string): boolean {
+  const size = (name: string) => {
+    const x = JSON.parse(kept.getItem(name + drawer) ?? "null");
+    return Array.isArray(x) ? x.length : Array.isArray(x?.log) ? x.log.length : x ? 1 : 0;
+  };
+  return !!drawer || size("arche-next") > 0 || size("arche-drills") > 0 || size("arche-trail") > 2;
+}
 /** Runs before the front page is drawn, so that nobody sees a page they did not ask for. */
-export const FIRST_LOOK = `try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(WHO)})||"null"),d=localStorage.getItem(${JSON.stringify(DOOR)}+(r&&r.id?"."+r.id:""));document.documentElement.dataset.door=d||"day"}catch(e){}`;
+export const FIRST_LOOK = `try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(WHO)})||"null"),d=localStorage.getItem(${JSON.stringify(DOOR)}+(r&&r.id?"."+r.id:""));document.documentElement.dataset.door=d||"day";if((${begun.toString()})(localStorage,r&&r.id?"."+r.id:""))document.documentElement.dataset.begun=""}catch(e){}`;
 export interface Step {
   href: string;
   title: string;

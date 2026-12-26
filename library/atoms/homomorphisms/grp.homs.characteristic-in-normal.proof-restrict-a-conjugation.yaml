@@ -36,9 +36,16 @@ requires:
   reason: Use each ambient conjugation as an automorphism whose restriction preserves the product.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Use invariance of the middle subgroup under ambient conjugation to make the restriction bijective,
-    then test normality of the smaller subgroup.
+  reason: Use invariance of the middle subgroup under ambient conjugation to make the restriction bijective, then
+    test normality of the smaller subgroup.
 - atom: grp.homs.characteristic-equivalent-forms
   capability: apply
   reason: Use invariance of the smaller subgroup under all automorphisms of the middle subgroup to fix it under
     the restriction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CharacteristicAndConjugation.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CharacteristicAndConjugation.characteristic_in_normal
+  scope: For H ≤ K ≤ G in an arbitrary group, with H characteristic in the group K and K normal in G, H is normal
+    in G. As in the prose, conjugation by g carries K onto itself and restricts to an automorphism of K, which carries
+    H onto itself. The remarks that the conclusion cannot be strengthened nor the hypothesis weakened, which the
+    statement refers to other atoms, are left out.

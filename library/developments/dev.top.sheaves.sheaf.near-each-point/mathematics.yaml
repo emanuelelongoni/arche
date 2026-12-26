@@ -1,0 +1,112 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What one sees from near by": the two statements mean the same, and "This new property is always local"'
+  claim: 'Let X be a space, Y a set, and let P be a property of functions U -> Y for open U in X that passes to restrictions to smaller open sets. (1) and
+    (2) are equivalent: (1) if each point of U has an open neighbourhood V in U such that f|V has P, then f has P; (2) if U is the union of open U_i, f
+    is a function on U and all f|U_i have P, then f has P (equivalently, functions f_i on U_i with P that agree on the intersections are the restrictions
+    of exactly one function on U, and it has P). The property ''f has P near each point'' passes to smaller open sets and satisfies (1), for every such
+    P. Among continuous real functions, every one is bounded near each point.'
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim1.lean
+    declaration: Arche.Developments.NearEachPoint.Claim1.certificate
+    scope: The whole claim, for every space X, every set Y and every property that passes to smaller open sets, with (2) in both forms and for families
+      with any index set. That continuous real functions are bounded near each point is proved on open sets of any space.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A property that looks harmless": such functions have the form near each point'
+  claim: 'Let U be an open subset of the complex plane and f : U -> C continuous without zeros. Then each point a of U has an open neighbourhood V in U
+    with a continuous g : V -> C and f = e^g on V. Conversely e^g has no zeros. The function z on the plane without 0 is not e^g for any continuous g. For
+    w with |w - c| < |c| the real part of w/c is positive.'
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim2.lean
+    declaration: Arche.Developments.NearEachPoint.Claim2.certificate
+    scope: 'The whole claim, for every open set of the complex plane. Also proved: in the disc around c that ends at 0, the angle between w and c is less
+      than a quarter of a turn.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Rules that are not made of functions" and the pauses on Q'
+  claim: For open U in the real line let Q(U) be the group of continuous real functions on U modulo the subgroup of bounded ones. Restriction is well defined,
+    and Q is a presheaf. For every section s of Q over U each point of U has an open neighbourhood on which s restricts to 0, so all stalks of Q are 0.
+    The class of the function x in Q(R) is not 0. So Q is not a sheaf, and Q^+ has only the section 0 over each open set.
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim3.lean
+    declaration: Arche.Developments.NearEachPoint.Claim3.certificate
+    scope: The whole claim. Q(U) is the quotient group itself, and it is proved that two functions have the same class exactly if their difference is bounded,
+      and that a class is restricted by restricting a representative.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"every sheaf consists of functions after all"'
+  claim: Let F be a sheaf of abelian groups on a space X and U open. The map s -> (s_a) from F(U) to the families of germs is injective, and its image consists
+    of the families that near each point come from one section, that is, F(U) -> F^+(U) is bijective.
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim4.lean
+    declaration: Arche.Developments.NearEachPoint.Claim4.certificate
+    scope: The whole claim, for every sheaf of abelian groups on every space and every open set U.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Repair four rules"'
+  claim: 'On open sets U of the complex plane without 0: a continuous function that has the form e^g near each point is the same as a continuous function
+    without zeros; a continuous real function that is bounded near each point is any continuous real function; a function that near each point is constant
+    is a locally constant function, and on two disjoint nonempty open sets (say two discs) there is one that is not constant.'
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim5.lean
+    declaration: Arche.Developments.NearEachPoint.Claim5.certificate
+    scope: The whole claim, for all open sets of the complex plane, so also for those without 0. The three properties are asked for near each point, as
+      the claim says; that the sheaf of families of germs of each of the three rules is this sheaf of functions is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Is a polynomial seen from near by?"'
+  claim: 'If f : R -> R agrees near each point with a polynomial function, then f is a polynomial function. On the union of two disjoint nonempty open intervals
+    there is a function that is polynomial near each point and is not given by one polynomial, for example 0 on (0,1) and x on (2,3).'
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim6.lean
+    declaration: Arche.Developments.NearEachPoint.Claim6.certificate
+    scope: The whole claim. The second part is proved for any two disjoint nonempty open sets of the line, so for intervals, with the function 0 on the
+      one and x on the other, and also for (0,1) and (2,3).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"The sheaves on two points"'
+  claim: 'Let S = {0,1} with the open sets {}, {1}, S. A presheaf F of abelian groups on S is a sheaf if and only if F({}) has one element. So sheaves on
+    S correspond to homomorphisms r : A -> B with A = F(S), B = F({1}) (every r occurs). The stalk at 0 is F(S) and the stalk at 1 is F({1}), by the maps
+    to germs. For a morphism of sheaves on S that is surjective on all stalks, F(S) -> G(S) is surjective.'
+  lean:
+    path: lean/Arche/Developments/NearEachPoint/Claim7.lean
+    declaration: Arche.Developments.NearEachPoint.Claim7.certificate
+    scope: 'The whole claim. The correspondence is proved in this form: every homomorphism is the restriction of a sheaf, and the maps of sheaves are exactly
+      the pairs of homomorphisms that respect the restrictions. Also proved: a map is surjective on both stalks exactly if it is onto over S and over {1}.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

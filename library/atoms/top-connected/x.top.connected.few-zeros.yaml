@@ -1,0 +1,24 @@
+id: x.top.connected.few-zeros
+kind: problem
+cluster: top-connected
+status: draft
+title: A function of two variables with few zeros
+gist: A continuous function on the plane with only countably many zeros does not change its sign.
+body: |-
+  (a) Let $f:\mathbb R^2\to\mathbb R$ be continuous with only countably many zeros. Show that $f\ge0$ everywhere or $f\le0$ everywhere.
+
+  (b) Let $f$ be a polynomial in two variables with real coefficients, and let $f(x_0,y_0)=0$. Suppose that $f$ has only countably many zeros. Show that both partial derivatives of $f$ are $0$ at $(x_0,y_0)$.
+
+  (c) The polynomial $x^3-2$ has one real zero and changes its sign. Find out how many real zeros the polynomial $x^3-2y^3$ in two variables has, without solving an equation.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.countable-holes
+  capability: read
+  reason: The zeros are the holes.
+exercises:
+- atom: top.connected.countable-holes
+  capability: apply
+cue: hinted

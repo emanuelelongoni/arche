@@ -1,0 +1,62 @@
+id: logic.procedures.eg-six-properties
+kind: example
+cluster: logic-procedures
+status: draft
+title: Six properties, and only one can be confirmed
+gist: Harm can be confirmed by waiting, but not safety, equality with zero, difference from zero, stopping always,
+  or failing to stop somewhere.
+body: |-
+  Let $o$ be a number of the function that is defined nowhere, and $c$ a number of the constant function $0$. All values of $\varphi_o$ are values of $\varphi_c$, since there are none. Each of the following six sets of numbers depends only on the function that is computed.
+
+  *The one that can be confirmed*
+
+  (1) The set of all $e$ such that $\varphi_e(x)=0$ for some $x$ is listable [[logic.procedures.scanner]].
+
+  *More values spoil it*
+
+  By part (a) of [[logic.procedures.seen-in-part]] a listable set of this kind that contains $o$ contains all numbers. So the following sets are not listable, because each contains $o$ and not $c$.
+
+  (2) The set of all $e$ such that $\varphi_e$ has nowhere the value $0$.
+
+  (3) The set of all $e$ such that $\varphi_e$ is not the constant function $0$.
+
+  (4) The set of all $e$ such that $\varphi_e$ is not total.
+
+  *Finitely many values are never enough*
+
+  By part (b) a nonempty listable set of this kind contains the number of a function that is defined at only finitely many places. So the following sets are not listable. Both contain $c$, and a function that is defined at only finitely many places is not total.
+
+  (5) The set of all $e$ such that $\varphi_e$ is the constant function $0$.
+
+  (6) The set of all $e$ such that $\varphi_e$ is total.
+
+  So for the pair (1) and (2) waiting confirms one of the two answers. For (3) and (5), and for (4) and (6), it confirms neither.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.procedures.seen-in-part
+  capability: apply
+  reason: Its two parts exclude five of the six properties.
+- atom: logic.procedures.scanner
+  capability: apply
+  reason: The set of the harmful programs is listable.
+relations:
+- relation: illuminates
+  target: logic.procedures.seen-in-part
+  reason: Each of the two parts is used to show that a property cannot be confirmed.
+parts:
+- id: the-one-that-can-be-confirmed
+  title: The one that can be confirmed
+- id: more-values-spoil-it
+  title: More values spoil it
+- id: finitely-many-values-are-never-enough
+  title: Finitely many values are never enough
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/SixProperties.lean
+  declaration: Arche.Lessons.Next.N13Procedures.SixProperties.six_properties
+  scope: 'Set (1) is listable, by the certificate of logic.procedures.scanner.proof, and the sets (2) to (6) are
+    not: (2), (3), (4) by part (a) of logic.procedures.seen-in-part with the numbers o and c of the prose, (5) and
+    (6) by part (b). The closing comparison of the pairs of complementary sets is read off from the six claims and
+    is not stated separately.'

@@ -1,0 +1,44 @@
+id: x.grp.quiet.dearer.solution
+kind: solution
+cluster: grp-quiet
+status: draft
+title: Squares and rectangles that are almost squares
+gist: The length grows, by two, exactly at the numbers k squared and k times k plus one.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\ell(m)=2\lceil2\sqrt m\,\rceil$. So $\ell(m+1)>\ell(m)$ holds if and only if there is a whole number $s\ge0$ with $2\sqrt m\le s<2\sqrt{m+1}$, that is, $4m\le s^2<4m+4$.
+
+  *Step 2.* A square leaves the remainder $0$ or $1$ when divided by $4$. So $s^2=4m$ or $s^2=4m+1$. In the first case $s=2k$ and $m=k^2$, in the second $s=2k+1$ and $m=k^2+k=k(k+1)$. Conversely these $m$ have such an $s$. So the answer is: exactly for $m=k^2$ and $m=k(k+1)$ with $k\ge1$. These are the areas of the squares and of the rectangles whose sides differ by one.
+
+  *Step 3.* The numbers $4m$ and $4m+1$ are not both squares for $m\ge1$, since two different squares of positive numbers differ by at least $3$. So exactly one whole number $s$ lies in the interval of Step 1, $\lceil2\sqrt m\,\rceil$ grows by one, and $\ell$ grows by $2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.quiet.dearer
+requires:
+- atom: grp.quiet.area
+  capability: apply
+  reason: The length is twice the rounded up value of twice the root.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\ell(m)=2\lceil2\sqrt m\,\rceil$.
+  title: A whole number in between
+- id: s2
+  output: A square leaves the remainder $0$ or $1$ when divided by $4$.
+  title: Squares modulo four
+- id: s3
+  output: The numbers $4m$ and $4m+1$ are not both squares for $m\ge1$, since two different squares of positive
+    numbers differ by at least $3$.
+  title: By how much
+lean:
+  path: lean/Arche/Lessons/Next/N11Quiet/WayToCommutator.lean
+  declaration: Arche.Lessons.Next.N11Quiet.WayToCommutator.dearer
+  scope: 'Both answers for every m ≥ 1: ℓ(m+1) > ℓ(m) exactly for m = k² or m = k(k+1) with k ≥ 1, and then ℓ(m+1)
+    = ℓ(m) + 2, where ℓ(m) is defined as the least word length and its formula is taken from the theorem for grp.quiet.area.
+    The proof uses the whole numbers s with 4m ≤ s² < 4m + 4, the remainders of squares modulo 4 and the distance
+    of two squares, as in the prose. The remark on areas of squares and rectangles is not formalised.'

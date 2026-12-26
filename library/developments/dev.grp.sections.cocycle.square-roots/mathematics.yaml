@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"It works for all numbers that lie less than 90 degrees away from 1", "exactly when the two angles add up to more than 180, or to -180 or less"'
+  claim: For theta in (-pi, pi] let s(e^{i theta}) = e^{i theta/2}. If theta and phi lie in (-pi/2, pi/2), then s(xy) = s(x)s(y) for x = e^{i theta}, y
+    = e^{i phi}. In general, for theta, phi in (-pi, pi], s(x)s(y) = s(xy) if -pi < theta + phi <= pi, and s(x)s(y) = -s(xy) otherwise, and then the two
+    are different.
+  lean:
+    path: lean/Arche/Developments/SquareRoots/Claim1.lean
+    declaration: Arche.Developments.SquareRoots.Claim1.certificate
+    scope: 'The whole claim, with angles in radians, for the one function that halves the angle in (-π, π]. Also proved: this function exists, and it chooses
+      a square root of each number.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Measure the angles from 0 up to 360"'
+  claim: For theta in [0, 2 pi) let r(e^{i theta}) = e^{i theta/2}. Then r(-1)r(-1) = -1, while r(1) = 1, and for x with the angle 350 degrees r(x)r(x)
+    = -r(x^2).
+  lean:
+    path: lean/Arche/Developments/SquareRoots/Claim2.lean
+    declaration: Arche.Developments.SquareRoots.Claim2.certificate
+    scope: 'The whole claim, for the one function that halves the angle in [0, 2π), which is shown to exist. Also proved: the root of -1 is i, and the angles
+      175, 340 and 170 of the page''s example.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"In fact no choice will do"'
+  claim: No function s from the complex numbers of absolute value 1 to themselves with s(x)^2 = x for all x satisfies s(xy) = s(x)s(y) for all x, y. More
+    precisely s(-1)s(-1) = -1 for every such s.
+  lean:
+    path: lean/Arche/Developments/SquareRoots/Claim3.lean
+    declaration: Arche.Developments.SquareRoots.Claim3.certificate
+    scope: 'The whole claim, for every function that chooses a square root of each number. Also proved: the root of -1 is i or -i, and the choice already
+      fails for one of the products 1 · 1 and (-1)(-1).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A table that has to fit", the maps z -> az + b modulo 7'
+  claim: The maps z -> az + b of Z/7 with a in {1, 2, 4} form a group under composition; the shifts form a normal subgroup A isomorphic to Z/7; the action
+    of a on A by conjugation is multiplication by a. If all values of the table f of s(1) = z, s(2) = 2z + 1, s(4) = 4z are kept except f(2,2), which is
+    replaced by k, then the equation at (2,2,2) holds only for k = 3.
+  lean:
+    path: lean/Arche/Developments/SquareRoots/Claim4.lean
+    declaration: Arche.Developments.SquareRoots.Claim4.certificate
+    scope: 'The whole claim. Also proved: the quotient is {1, 2, 4} with multiplication, all nine values of the table, that the table satisfies the equation
+      for all triples, and that with k in the place of f(2, 2) the equation at (2, 2, 2) holds exactly for k = 3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"The ten that one carries"'
+  claim: For the section of Z/100 -> Z/10 that chooses the numbers 0 to 9 the error of x and y is 10 if x + y >= 10 and 0 otherwise.
+  lean:
+    path: lean/Arche/Developments/SquareRoots/Claim5.lean
+    declaration: Arche.Developments.SquareRoots.Claim5.certificate
+    scope: 'The whole claim, for the one section that chooses the numbers 0 to 9, which is shown to exist. Also proved: the example 7 + 8, and that in a
+      sum of three the errors have the same sum in both bracketings.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Without a jump"'
+  claim: There is no continuous function r from the complex numbers of absolute value 1 to themselves with r(x)^2 = x for all x.
+  lean:
+    path: lean/Arche/Developments/SquareRoots/Claim6.lean
+    declaration: Arche.Developments.SquareRoots.Claim6.certificate
+    scope: The whole claim, for the circle with the topology of the plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

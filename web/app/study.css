@@ -1987,6 +1987,149 @@ ul.finder {
   margin-top: 40px;
   font-size: 16px;
 }
+/* A path: stations on one line, from what lies behind to where one wants to be. */
+.page .path {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.path > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 26px 38px;
+}
+.path > li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  bottom: -10px;
+  border-left: 2px solid var(--rule-strong);
+}
+.path > li[data-state="behind"]::before {
+  border-color: var(--moss);
+}
+.path > li:last-child::before {
+  display: none;
+}
+.path > li::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  background: var(--air);
+  border: 1.5px solid var(--sage);
+  border-radius: 1px 50%;
+}
+.path > li[data-state="behind"]::after {
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.path > li[data-state="now"]::after {
+  left: 0;
+  top: 7px;
+  width: 15px;
+  height: 15px;
+  background: var(--mastery-learning);
+  border-color: var(--canopy);
+}
+.page .path h3 {
+  margin: 0;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.path > li[data-state="now"] h3 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.path > li[data-state="behind"] h3 {
+  color: var(--ink-3);
+}
+.page .path p {
+  max-width: var(--measure);
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+.path details {
+  margin-top: 6px;
+  font-size: 17px;
+}
+.path summary {
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.path[data-short] > li {
+  padding-bottom: 10px;
+}
+.page .path[data-short] h3 {
+  font-size: 19px;
+}
+.page .path[data-short] > li[data-state="now"] h3 {
+  font-size: 23px;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.ways button {
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16.5px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink-2);
+  background: none;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.ways button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--canopy);
+  box-shadow: inset 0 0 0 1px var(--canopy);
+}
+.ways b {
+  display: block;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+}
+.aims__words input {
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.aims .next__title {
+  padding: 0;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.aims .next__title:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .grown {
   margin: 0;
 }
@@ -2050,4 +2193,142 @@ ul.finder {
   font-size: 21px;
   font-weight: 500;
   font-style: italic;
+}
+
+/* ── Techniques ───────────────────────────────────────────────────────────────────────────── */
+.page .route__how {
+  display: block;
+  margin: 2px 0 6px;
+}
+.page #at-work h3 {
+  margin: 26px 0 6px;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+}
+.moves small + small {
+  margin-top: 5px;
+}
+.page--techniques {
+  max-width: 1040px;
+}
+.page--techniques .page__head {
+  margin-bottom: 28px;
+  max-width: 44rem;
+}
+.situation {
+  margin-top: 64px;
+  scroll-margin-top: 80px;
+}
+.situation > p {
+  max-width: 40rem;
+  color: var(--ink-3);
+}
+/* What one sees stands first, since that is what a reader has; the name comes second. */
+.page .cues {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.cues > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 44px;
+  margin: 0;
+  padding: 14px 0;
+  border-top: var(--hairline) solid var(--rule-strong);
+  line-height: 1.4;
+}
+.page .cues > li > p {
+  margin: 0;
+}
+.cues a {
+  font-style: italic;
+  text-decoration: none;
+}
+.cues a:hover {
+  text-decoration: underline;
+}
+.cues small {
+  display: block;
+  font-size: 15.5px;
+  color: var(--ink-3);
+}
+.recognise__all {
+  max-width: 40rem;
+  min-height: 60vh;
+  scroll-margin-top: 80px;
+}
+.page .recognise__ask,
+.page .recognise__said {
+  margin: 26px 0 0;
+  font-style: italic;
+}
+.recognise__said:focus {
+  outline: none;
+}
+.page .recognise__opts {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.recognise__opts li {
+  margin: 0;
+}
+.recognise__opts button,
+.recognise__next button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 9px 14px;
+  text-align: left;
+  line-height: 1.4;
+  background: var(--air);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.recognise__opts button {
+  width: 100%;
+}
+:is(.recognise__opts, .recognise__next) button:hover {
+  border-color: var(--canopy);
+}
+.recognise[data-over] .recognise__opts li {
+  padding: 12px 14px;
+  border-left: 2px solid transparent;
+  color: var(--ink-3);
+}
+.recognise[data-over] .recognise__opts li[data-used="true"] {
+  border-left-color: var(--canopy);
+  color: var(--ink);
+}
+.recognise[data-over] .recognise__opts li[data-used="true"] {
+  order: -1;
+}
+.recognise[data-over] .recognise__opts li[data-mine] {
+  background: var(--canopy-tint);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.recognise__opts li > a {
+  display: block;
+  margin-top: 4px;
+  font-style: italic;
+}
+.page .recognise__opts li > p {
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+.page .recognise__next {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 24px 0 0;
+}
+@media (max-width: 720px) {
+  .cues > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

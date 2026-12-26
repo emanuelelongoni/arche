@@ -1,0 +1,44 @@
+id: nt.irrational.test.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Multiples of one over the denominator
+gist: For a fraction all these numbers are multiples of one unit, and for an irrational number Dirichlet's theorem
+  gives small ones.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\alpha=\frac ab$ with $b\ge1$ and $q\alpha-p\ne0$, then $|q\alpha-p|\ge\frac1b$. For $q\alpha-p=\frac{qa-pb}b$, and the numerator is an integer different from $0$. So for $\varepsilon=\frac1b$ there are no such $p$ and $q$.
+
+  *Step 2.* If $\alpha$ is irrational and $\varepsilon>0$, then there are $p$ and $q$ with $0<|q\alpha-p|<\varepsilon$. Take an integer $N\ge1$ with $\frac1{N+1}<\varepsilon$. By [[nt.approx.dirichlet]] there are integers $p$ and $q\ge1$ with $|q\alpha-p|\le\frac1{N+1}$. The difference is not $0$, since otherwise $\alpha=\frac pq$. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough that fractions come close to $\alpha$. The fractions $\frac3{10},\frac{33}{100},\frac{333}{1000},\ldots$ come as close to $\frac13$ as one likes. But $10^n\cdot\frac13-33\ldots3$ is $\frac13$ for every $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.test
+requires:
+- atom: nt.approx.dirichlet
+  capability: apply
+  reason: It gives a multiple that is close to an integer.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\alpha=\frac ab$ with $b\ge1$ and $q\alpha-p\ne0$, then $|q\alpha-p|\ge\frac1b$.
+  title: For a fraction there is a smallest distance
+- id: s2
+  output: If $\alpha$ is irrational and $\varepsilon>0$, then there are $p$ and $q$ with $0<|q\alpha-p|<\varepsilon$.
+  title: For an irrational number there is none
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/Test.lean
+  declaration: Arche.Lessons.Next.N5Irrational.Test.test
+  scope: 'The criterion with integers p and q, for every ε > 0, and the least distance 1/b for a fraction a/b with
+    b ≥ 1. The two steps of the prose: q·a - p·b is an integer, and Dirichlet''s theorem, taken from its certificate
+    by pigeonholes. The remark on 1/3 and 33…3/10^n is proved separately as Test.remark.'

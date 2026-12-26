@@ -42,6 +42,12 @@ hypotheses:
 - hypothesis: $f$ is continuous.
   used_in:
   - s1
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: At each point the error is below $\varepsilon$ from some index on. The open sets $U_n$ where this holds
+    at index $n$ grow and cover $X$, and finitely many suffice, so one $N$ serves all points.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/CompactSpaces/Dini.lean
   declaration: Arche.Lessons.CompactSpaces.Dini.uniformError

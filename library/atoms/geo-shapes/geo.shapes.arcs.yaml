@@ -1,0 +1,32 @@
+id: geo.shapes.arcs
+kind: statement
+cluster: geo-shapes
+status: draft
+title: The incentre as an orthocentre
+gist: The midpoints of three arcs form a triangle whose altitudes are the bisectors of the given one, so that the
+  incentre is a sum.
+body: |-
+  Let $a,b,c$ be three different complex numbers of the absolute value $1$, with the incentre $j$ of their triangle and the excentre $j_a$ opposite $a$. Let $m_a$ be the midpoint of the arc of the unit circle from $b$ to $c$ that does not contain $a$, and let $m_b$ and $m_c$ be defined in the same way.
+
+  (a) The line through $a$ and $m_a$ is the bisector of the angle at $a$, and it is perpendicular to the line through $m_b$ and $m_c$. So the incentre is the orthocentre of the triangle $m_am_bm_c$, and
+  $$j=m_a+m_b+m_c .$$
+
+  (b) The points $b$, $c$, $j$ and $j_a$ have the same distance from $m_a$, and $m_a$ is the midpoint of $j$ and $j_a$.
+
+  (c) There are numbers $u,v,w$ with $u^2=a$, $v^2=b$, $w^2=c$ and $m_a=-vw$, $m_b=-wu$, $m_c=-uv$. With them
+  $$j=-(uv+vw+wu),\qquad j_a=uv+wu-vw .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: It names the incentre and the excentres and says which lines they lie on.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: An orthocentre is a sum of three points of the circle.
+relations:
+- relation: illuminates
+  target: geo.triangles.square-roots
+  reason: The products of square roots there are the midpoints of arcs, up to the sign.

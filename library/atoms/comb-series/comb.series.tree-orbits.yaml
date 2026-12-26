@@ -1,0 +1,25 @@
+id: comb.series.tree-orbits
+kind: statement
+cluster: comb-series
+status: draft
+title: Kinds of points minus kinds of edges
+gist: In every tree the number of kinds of vertices minus the number of kinds of edges is one, or zero if some symmetry
+  turns an edge round.
+body: |-
+  Let $T$ be a finite tree with at least one vertex. A *symmetry* of $T$ is a permutation of its vertices that carries edges to edges. Two vertices are of the same *kind* if a symmetry carries one to the other, and in the same way for edges. Let $p$ be the number of kinds of vertices and $q$ the number of kinds of edges. Let $t=1$ if some symmetry exchanges the two ends of an edge, and $t=0$ otherwise. Then
+  $$p-q+t=1 .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Trees are defined there.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: Kinds are orbits under the symmetries.
+relations:
+- relation: illuminates
+  target: comb.species.dissymmetry
+  reason: The same idea for a single tree without names.

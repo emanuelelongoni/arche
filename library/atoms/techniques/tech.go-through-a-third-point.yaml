@@ -1,0 +1,119 @@
+id: tech.go-through-a-third-point
+kind: technique
+cluster: techniques
+status: draft
+title: Go through a third point
+gist: Compare two things by way of a third that is close to both. The distances along the way add up.
+body: |-
+  *What one sees*
+
+  Two things ought to be close to each other: two values of a function, two late terms of a sequence, the results of two calculations. But no fact speaks about these two. The facts that one has compare each of them with something else. If two numbers are both within $\frac1{10}$ of a third one, they are within $\frac2{10}$ of each other, even if nobody knows the third.
+
+  *The move*
+
+  (a) List the distances that are known to be small.
+
+  (b) Find a way from the first thing to the second that uses only such distances. One stop in between may be enough, and often two are needed.
+
+  (c) Add the legs: $d(x,z)\le d(x,y)+d(y,z)$.
+
+  (d) Share out the error. If $\varepsilon$ is allowed and there are three legs, make each shorter than $\frac\varepsilon3$.
+
+  The hard step is (b). Good stops are a late term of a sequence, a point of a dense set, a common centre, or the value of a simpler function. Check that both legs meet in the *same* point. Check also that the stop is chosen before anything that depends on it.
+
+  The move can be read backwards. If two things are far apart, no third thing is very close to both.
+
+  *The same move in different places*
+
+  | | The two things | The stop between them | What the legs give |
+  |---|---|---|---|
+  | [[ana.line.cauchy.proof|Terms that move closer to each other]] | a late term $x_n$, and the limit $s$ of a subsequence | a late term of the subsequence | $\frac\varepsilon2+\frac\varepsilon2$, so $x_n\to s$ |
+  | [[grp.pgroups.unique-near-codeword.proof|Repairing a message]] | two codewords, at least $\delta$ apart | the word that was received | not both legs are shorter than $\frac\delta2$ |
+  | [[ana.exchange.continuous.proof|A uniform limit of continuous maps]] | $f(x)$ and $f(a)$ | $f_n(x)$ and $f_n(a)$, with one late $n$ | three legs, each shorter than $\varepsilon$ |
+  | [[prob.mixing.time.proof|A random process with two starts]] | the distributions after $t$ steps | the equilibrium $\pi$ | at most twice the largest distance from $\pi$ |
+  | [[nt.padic.ultrametric.proof|Balls for a $p$-adic distance]] | a point $x$ and a point $b$ of a ball | the centre $a$ | the longer leg alone is a bound, so $b$ is a centre too |
+  | [[comb.incidence.ruzsa.proof|Counting differences]] | $b\in B$ and $c\in C$, finite sets in an abelian group | every $a\in A$ | $\lvert A\rvert\cdot\lvert B-C\rvert\le\lvert A-B\rvert\cdot\lvert A-C\rvert$ |
+
+  In the first row two short legs make a short distance. In the second a long distance forbids two short legs. In the fifth the larger leg takes the place of the sum, so further stops cost nothing. In the last row nothing is small. There $b-c=(a-c)-(a-b)$, and because every $a$ can be the stop, all these ways are counted.
+
+  *Where it fails*
+
+  *The legs cannot be made short at the same time.* On $[0,1]$ let $f_n(x)=x^n$. The limit $f$ is $0$ for $x<1$, and $f(1)=1$. Try to go from $f(x)$ to $f(1)$ over $f_n(x)$ and $f_n(1)$. For each $n$ there is an $x<1$ with $x^n=\frac12$, and there the first leg has length $\frac12$. No $n$ serves for all $x$ near $1$. See [[ana.exchange.false-pointwise.witness]].
+
+  *There may be too many legs.* Let $H_n=1+\frac12+\cdots+\frac1n$. Neighbours $H_n$ and $H_{n+1}$ come as close as one likes. But the way from $H_n$ to $H_{2n}$ has $n$ legs, and together they make at least $\frac12$. In fact the $H_n$ have no bound, see [[ana.series.harmonic]].
+
+  *Being near may not add up.* Call two whole numbers near if they differ by at most $1$. Then $0$ is near $1$, and $1$ is near $2$, but $0$ is not near $2$. If only one degree of nearness is known, two legs prove nothing. See [[top.nearness.false-three-axioms.witness]].
+
+  *Not the same*
+
+  Ask whether the steps have a sign. If they do, what lies between may cancel, and one gets an exact result: [[tech.telescope]]. If a sum is divided and not a way, see [[tech.split-into-few-and-small]]. If it is enough to have something larger, it need not be near: [[tech.compare-with-a-known-one]].
+
+  *Try it*
+
+  - [[ana.integral.fubini]]: which quantity is close to both integrals and does not know in which order one integrates?
+  - [[ana.tauberian.tauber]]: the $N$-th partial sum is to be close to $s$. At which $x$, depending on $N$, should one look at the power series?
+  - [[top.orbits.dense-cycles]]: near each start the proof finds two candidates for an orbit that goes away, and it does not say which of them does. Why is this enough?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.exchange.continuous.proof
+- ana.exchange.false-pointwise.witness
+- ana.integral.fubini
+- ana.line.cauchy.proof
+- ana.series.harmonic
+- ana.tauberian.tauber
+- comb.incidence.ruzsa.proof
+- grp.pgroups.unique-near-codeword.proof
+- nt.padic.ultrametric.proof
+- prob.mixing.time.proof
+- tech.compare-with-a-known-one
+- tech.split-into-few-and-small
+- tech.telescope
+- top.nearness.false-three-axioms.witness
+- top.orbits.dense-cycles
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.go-through-a-third-point
+  name: Go through a third point
+  cue: Two things are to be close, and nothing compares them directly.
+  move: Compare two things by way of a third that is close to both. The distances along the way add up.
+  near:
+  - tech.telescope
+  - tech.split-into-few-and-small
+  - tech.compare-with-a-known-one
+  - tech.prove-it-with-room
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: It defines a distance and states the triangle inequality.
+relations:
+- relation: confusable-with
+  target: tech.telescope
+  reason: There the steps have a direction, and what lies between cancels exactly. Here only lengths are known, and one
+    gets an upper bound.
+- relation: confusable-with
+  target: tech.split-into-few-and-small
+  reason: There the terms of a sum are divided into two groups. Here one distance is divided into legs that follow one
+    another.
+- relation: confusable-with
+  target: tech.compare-with-a-known-one
+  reason: There the simple thing lies on one side, above or below. Here the third thing has to be near, and it does not
+    matter on which side.
+- relation: confusable-with
+  target: tech.prove-it-with-room
+  reason: There a claim is proved with a small amount to spare, and then the amount goes to zero. This often comes after
+    the move here.

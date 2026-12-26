@@ -1,0 +1,27 @@
+id: prob.walks.last-zero
+kind: statement
+cluster: prob-walks
+status: draft
+title: The last moment at which the game is level
+gist: In a long fair game the last tie is most probably near the beginning or near the end, and least probably in
+  the middle.
+body: |-
+  A walk on $\mathbb Z$ starts at $0$ and makes $2n$ steps, each $1$ or $-1$ with the chance $\frac12$, independently. Let $a_k=\binom{2k}k\frac1{4^k}$, and for $0\le k\le n$ let $p_k$ be the chance that $2k$ is the last time at which the walk is at $0$.
+
+  (a) $p_k=a_k\,a_{n-k}$.
+
+  (b) $p_k=p_{n-k}$, and $p_{k+1}<p_k$ for $0\le k<\frac{n-1}2$. So the two ends are the most probable values, and the values in the middle are the least probable ones.
+
+  (c) $\displaystyle\sum_{k=0}^n\binom{2k}k\binom{2n-2k}{n-k}=4^n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.no-return
+  capability: read
+  reason: The chance of not coming back within an even number of steps.
+relations:
+- relation: contrasts-with
+  target: comb.moves.time-behind
+  reason: If the game has to end level, all possible times behind are equally likely.

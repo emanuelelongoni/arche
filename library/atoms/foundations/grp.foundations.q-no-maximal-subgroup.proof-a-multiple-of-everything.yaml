@@ -26,5 +26,10 @@ proves: grp.foundations.q-no-maximal-subgroup
 requires:
 - atom: grp.foundations.maximal-subgroup
   capability: apply
-  reason: Adjoining the missing element generates all rationals and makes its cyclic
-    quotient simple.
+  reason: Adjoining the missing element generates all rationals and makes its cyclic quotient simple.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/RationalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.RationalSubgroups.no_maximal_by_multiples
+  scope: No proper subgroup of the additive rationals is maximal, that is, without a subgroup strictly between it
+    and the whole group. As in the prose, the first two steps are shared with the other proof, and then d times
+    every rational lies in M, so that M is everything.

@@ -1,0 +1,26 @@
+id: cat.looks.row-rules
+kind: statement
+cluster: cat-looks
+status: draft
+title: A rule on tables that respects columns is one matrix
+gist: If a rule for matrices of all widths agrees with every operation on columns, it is multiplication from the
+  left by its value at the identity matrix.
+body: |-
+  Let $K$ be a field and $m,n\ge0$. For each $k\ge0$ let $\rho_k$ be a map from the $n\times k$ matrices over $K$ to the $m\times k$ matrices, such that
+  $$\rho_l(AQ)=\rho_k(A)\,Q\qquad\text{for all }k,l\ge0,\text{ all }n\times k\text{ matrices }A\text{ and all }k\times l\text{ matrices }Q .$$
+
+  (a) There is exactly one $m\times n$ matrix $M$ with $\rho_k(A)=MA$ for all $k$ and all $A$, namely $M=\rho_n(I_n)$. In particular every $\rho_k$ is linear.
+
+  (b) Let $m=n$. If a sequence of elementary row operations turns the $n\times n$ matrix $A$ into $I_n$, then the same sequence turns $I_n$ into $A^{-1}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.matrix-laws
+  capability: read
+  reason: Matrices are multiplied from the left and from the right.
+relations:
+- relation: illuminates
+  target: cat.yoneda.core
+  reason: The rule is known from its value at the identity, for the same reason.

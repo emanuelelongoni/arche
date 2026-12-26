@@ -1,0 +1,35 @@
+id: top.connected.components
+kind: statement
+cluster: top-connected
+status: draft
+title: The pieces of a space
+gist: The largest connected subsets are closed and divide the space, and if every point has a path connected neighbourhood
+  they are open and any two points of one are joined by a path.
+body: |-
+  Let $X$ be a topological space.
+
+  (a) For $x\in X$ let $C(x)$ be the union of all connected subsets that contain $x$. Then $C(x)$ is connected and closed, and every connected subset that contains $x$ lies in it. The sets $C(x)$ divide $X$: two of them are equal or disjoint. They are the *components* of $X$.
+
+  (b) For $x\in X$ let $P(x)$ be the set of all points to which a path in $X$ leads from $x$. The sets $P(x)$ divide $X$ as well, and $P(x)\subseteq C(x)$. They are the *path components* of $X$.
+
+  (c) Suppose that every point of $X$ has a path connected neighbourhood. Then $P(x)=C(x)$ for all $x$, each component is open, and $X$ is the disjoint union of its components: a subset of $X$ is open exactly if its intersection with each component is open in this component.
+
+  (d) The components of an open subset of $\mathbb R^n$ are open in $\mathbb R^n$, and any two points of one component are joined by a path in it. Every open subset of $\mathbb R$ is the union of countably many disjoint nonempty open intervals, bounded or not. For the empty set there are none.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: The second part speaks about the points that paths reach.
+- atom: top.built.sum
+  capability: read
+  reason: The third part says when a space is the disjoint union of its pieces.
+relations:
+- relation: illuminates
+  target: top.windows.journeys
+  reason: Part (c) contains this, under a weaker assumption on the neighbourhoods.
+- relation: illuminates
+  target: top.windows.components
+  reason: The same pieces, described there for open subspaces.

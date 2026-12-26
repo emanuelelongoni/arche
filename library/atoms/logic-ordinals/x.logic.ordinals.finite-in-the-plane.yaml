@@ -1,0 +1,32 @@
+id: x.logic.ordinals.finite-in-the-plane
+kind: problem
+cluster: logic-ordinals
+status: draft
+title: Nearly white columns and nearly black rows
+gist: A square table can be coloured so that each column has finitely many black places and each row finitely many
+  white ones exactly if its sides can be listed.
+body: |-
+  Let $X$ be a non-empty set. We colour each point $(x,y)$ with $x,y\in X$ black or white. In each column, that is for each fixed $x$, only finitely many points are to be black. In each row, that is for each fixed $y$, only finitely many points are to be white.
+
+  (a) Show that this is possible for $X=\mathbb N$ and for $X=\mathbb Q$.
+
+  (b) Show that it is impossible for $X=\mathbb R$.
+
+  (c) For which sets $X$ is it possible?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.sierpinski-plane
+  capability: compare
+  reason: The same question with "countably many" in place of "finitely many".
+- atom: set.size.countable-union
+  capability: apply
+  reason: Countable unions of countable sets.
+exercises:
+- atom: set.size.countable-union
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

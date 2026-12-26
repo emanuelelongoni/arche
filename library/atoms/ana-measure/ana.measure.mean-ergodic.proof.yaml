@@ -26,6 +26,13 @@ source:
   original: true
 references: []
 proves: ana.measure.mean-ergodic
+techniques:
+- atom: tech.telescope
+  citation: For $x=y-Uy$ the vectors $U^kx$ are the differences $U^ky-U^{k+1}y$. In the sum all middle vectors cancel,
+    and $y-U^ny$ is left. Its length is at most $2\|y\|$, so the averages tend to $0$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ana.measure.projection
   capability: apply

@@ -51,8 +51,8 @@ annotations:
   - '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.exponent]], [[grp.abelian.finite-structure]]
     (last sentence only).'
   packaging:
-  - Strong induction on $\lvert A \rvert$. The move is the one that splits off a cyclic subgroup of largest
-    order from a finite abelian $p$-group, made here for a pair.
+  - Strong induction on $\lvert A \rvert$. The move is the one that splits off a cyclic subgroup of largest order
+    from a finite abelian $p$-group, made here for a pair.
 requires:
 - atom: grp.nilpotent.class-two-commutator-pairing
   capability: apply
@@ -62,5 +62,14 @@ requires:
   reason: The exponent of the finite abelian central quotient is attained by an element of largest order.
 - atom: grp.abelian.finite-structure
   capability: apply
-  reason: The cyclic prime-power factors of a double product occur with even multiplicities, which are
-    intrinsic by uniqueness.
+  reason: The cyclic prime-power factors of a double product occur with even multiplicities, which are intrinsic
+    by uniqueness.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CentreIndexSquare.lean
+  declaration: Arche.Lessons.Nilpotent.CentreIndexSquare.split_off_hyperbolic_pairs
+  scope: 'The statement that this proof proves, grp.nilpotent.class-two-square-central-quotient: G/Z(G) is isomorphic
+    to B × B with B abelian, the index is the square of the order of B, and in every decomposition of G/Z(G) into
+    cyclic groups of prime power order each order occurs an even number of times. The isomorphism follows the five
+    steps and the induction of the text; the last assertion does not quote the uniqueness of the decomposition but
+    counts the solutions of x^n = 1 for prime powers n, and the existence of such a decomposition (the structure
+    theorem) is not restated.'

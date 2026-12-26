@@ -36,6 +36,12 @@ steps:
   title: The contradiction
   after:
   - s1
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: The integral $I_n$ of $\frac{x^n(1-x)^n}{n!}e^x$ from $0$ to $1$ is $a_ne+b_n$ with integers. If $e=\frac
+    pq$, then $qI_n$ is a positive integer, but it is less than $1$ for large $n$.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Transcendence/EIntegral.lean
   declaration: Arche.Lessons.Transcendence.EIntegral.irrationalE

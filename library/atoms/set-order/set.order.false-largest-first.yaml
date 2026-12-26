@@ -1,0 +1,18 @@
+id: set.order.false-largest-first
+kind: refuted-claim
+cluster: set-order
+status: draft
+title: Is it best to take the largest group first?
+gist: It is claimed that one gets the fewest groups of mutually incomparable things if one always takes away a largest
+  one.
+body: Divide a finite partially ordered set into antichains as follows. Take away an antichain with as many elements
+  as possible. From the rest take away again an antichain with as many elements as possible, and so on. This gives
+  the least possible number of antichains.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.height-and-levels
+  capability: compare
+  reason: The division into levels has the least number of groups.

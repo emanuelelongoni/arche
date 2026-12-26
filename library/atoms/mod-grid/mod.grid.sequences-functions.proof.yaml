@@ -1,0 +1,53 @@
+id: mod.grid.sequences-functions.proof
+kind: proof
+cluster: mod-grid
+status: draft
+title: The highest term, and one factor at a time
+gist: For sequences the highest term is computed from the lower ones, and for functions one integrates once for
+  each linear factor.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p=c_0+c_1t+\dots+c_dt^d$ with $c_d\ne0$, and let $f\in F$. The equation $p(S)y=f$ says
+  $$c_dy_{j+d}=f_j-c_0y_j-\dots-c_{d-1}y_{j+d-1}\qquad\text{for all }j\ge0.$$
+  So $y_0,\dots,y_{d-1}$ can be chosen freely, and then all other terms are determined. So there is a solution. For $f=0$ the map that sends a solution to its first $d$ terms is an isomorphism with $K^d$.
+
+  *Step 2.* In (b) let $\lambda\in\mathbb C$. The map $D-\lambda$ is onto, and its kernel has dimension $1$. For $f\in F$ the function
+  $$y(s)=e^{\lambda s}\int_0^se^{-\lambda r}f(r)\,dr$$
+  satisfies $y'-\lambda y=f$, and it can be differentiated as often as one likes. If $y'=\lambda y$, then $(e^{-\lambda s}y)'=0$, so $y$ is a multiple of $e^{\lambda s}$.
+
+  *Step 3.* Part (b) holds. By [[ana.complex.fundamental-algebra]] we have $p=c(t-\lambda_1)\cdots(t-\lambda_d)$ with $c\ne0$. A product of maps that are onto is onto. If $T$ and $T'$ are onto and have kernels of finite dimension, then $T'$ maps the kernel of $TT'$ onto the kernel of $T$, with the kernel of $T'$ as its kernel. So the dimensions of the kernels add up. With Step 2 the kernel of $p(D)$ has the dimension $d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.grid.sequences-functions
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: compare
+  reason: The same factors, with explicit solutions.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Every polynomial over the complex numbers splits into linear factors.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sequences
+- id: s2
+  output: In (b) let $\lambda\in\mathbb C$.
+  title: One linear factor
+- id: s3
+  output: Part (b) holds.
+  title: All factors
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/SequencesFunctions.lean
+  declaration: Arche.Lessons.Next.N9Grid.SequencesFunctions.sequences_functions
+  scope: Both parts, for the K[t]-modules in which t acts as the shift on all sequences in any field and as the
+    derivative on all smooth functions from the reals to the complex numbers. As in the prose, the highest term
+    is computed from the lower ones and the first d terms give the isomorphism with K^d; for functions the integral
+    formula and the kernel of D - c, then the dimensions of kernels added over the linear factors of p.

@@ -1,0 +1,18 @@
+id: lin.numeric.inverse-iteration
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Finding the eigenvalue next to a guess
+gist: Solving the shifted system again and again leads to the eigenvector whose eigenvalue is nearest to the shift.
+body: |-
+  Let $A$ be a complex $n$ by $n$ matrix, $n\ge1$, and let $\mu\in\mathbb C$ be not an eigenvalue. Let $\lambda$ be a simple zero of the characteristic polynomial of $A$ with $|\lambda-\mu|<|\lambda'-\mu|$ for all other eigenvalues $\lambda'$, and let $v$ be an eigenvector for $\lambda$. From $x_0$ let $x_{k+1}$ be the solution of
+  $$(A-\mu I)\,x_{k+1}=x_k.$$
+  If $x_0$ is not in the image of $A-\lambda I$, then there is $c\ne0$ with $(\lambda-\mu)^kx_k\to cv$. So the lines through $x_k$ converge to the line through $v$. The part of the error in the direction of another eigenvector, with the eigenvalue $\lambda'$, is multiplied by $\frac{\lambda-\mu}{\lambda'-\mu}$ in each step, relative to the part in the direction of $v$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.approx.power-iteration
+  capability: read
+  reason: The method is this one, for another matrix.

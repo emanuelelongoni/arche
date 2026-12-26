@@ -59,6 +59,20 @@ references:
 - A.p539-542.lemma-3-5.proof
 - A.p539-542.lemma-3-5.linear
 - A.p539-542.equal-rings
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: The tensor product is a free group $F$ modulo the balancing rules. A balanced map gives a homomorphism
+    on $F$ that is $0$ on these rules, so it gives one on the quotient.
+  distance: 1
+  span:
+  - descend
+- atom: tech.check-on-generators
+  citation: The elements $m\otimes n$ generate the tensor product. So two homomorphisms on it, such as $x\mapsto\overline\varphi(xs)$
+    and $x\mapsto\overline\varphi(x)s$, are equal once they agree on these elements.
+  distance: 1
+  span:
+  - action
+  - extend
 requires:
 - atom: mod.tensor.product
   capability: apply

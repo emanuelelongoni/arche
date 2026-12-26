@@ -1,0 +1,40 @@
+id: comb.degrees.eg-two-families
+kind: example
+cluster: comb-degrees
+status: draft
+title: Two families with one common friend
+gist: Two groups of points that are complete and share one point show that the condition of Ore cannot be weakened
+  by one.
+body: |-
+  *One friend less*
+
+  Let $m\ge2$. Take two sets with $m$ vertices each that have no common element, and join any two vertices in the same set. This graph has $n=2m$ vertices, and all degrees are $m-1=\frac n2-1$. It is not connected, so it has no cycle through all vertices. For $m=10$ these are twenty guests who know nine others each.
+
+  *One less for a pair*
+
+  Let $m\ge2$. Take two sets with $m$ vertices each that have exactly one common element $z$, and join any two vertices in the same set. This graph has $n=2m-1$ vertices. Two vertices that are not neighbours lie in different sets and are not $z$. Their degrees are $m-1$ each, with the sum $n-1$. A cycle through all vertices would remain connected after $z$ is removed. But without $z$ the graph falls into two parts. So $n$ cannot be replaced by $n-1$ in [[comb.graphs.ore]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.ore
+  capability: compare
+  reason: The example misses its condition by one.
+relations:
+- relation: illuminates
+  target: comb.graphs.ore
+  reason: The number n in the condition is the smallest possible.
+parts:
+- id: one-friend-less
+  title: One friend less
+- id: one-less-for-a-pair
+  title: One less for a pair
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Rounds.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Rounds.twoFamilies
+  scope: 'Both graphs for any two sets with m>=2 elements as described, and the existence of such sets for every
+    m: the number of vertices, the degrees, the sum n-1, no connection (in the second graph after z is removed),
+    and no cycle through all vertices. The twenty guests are included, and for each m>=2 the theorem of Ore fails
+    for n=2m-1 with n-1 in place of n. That there are exactly two parts is not stated, only that the graph is not
+    connected.'

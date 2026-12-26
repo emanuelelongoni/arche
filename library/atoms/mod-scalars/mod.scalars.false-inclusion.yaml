@@ -1,0 +1,16 @@
+id: mod.scalars.false-inclusion
+kind: refuted-claim
+cluster: mod-scalars
+status: draft
+title: Does a submodule stay one in a tensor product?
+gist: It is claimed that a submodule of B, tensored with a module, lies in the tensor product of B with this module.
+body: Let $R$ be a commutative ring with $1$, $A$ a submodule of an $R$-module $B$, and $M$ an $R$-module. Then
+  the map $M\otimes A\to M\otimes B$ with $m\otimes a\mapsto m\otimes a$ is injective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.tensor.product
+  capability: read
+  reason: The tensor products of the submodule and of the module are compared.

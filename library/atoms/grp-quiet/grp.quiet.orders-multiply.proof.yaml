@@ -1,0 +1,62 @@
+id: grp.quiet.orders-multiply.proof
+kind: proof
+cluster: grp-quiet
+status: draft
+title: Count the products of Sylow elements
+gist: If orders multiply, each element is in exactly one way a product of elements of chosen Sylow subgroups, so
+  each of these contains all elements of its prime power orders and is normal.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $G$ be nilpotent, and let $o(x)$ and $o(y)$ have no common prime factor. By [[grp.nilpotent.finite-characterisation]] $x$ and $y$ commute. So $(xy)^m=e$ gives $x^m=y^{-m}$. The order of this element divides $o(x)$ and $o(y)$, so it is $e$, and $m$ is divisible by $o(x)$ and by $o(y)$, hence by the product. So $o(xy)=o(x)o(y)$.
+
+  *Step 2.* Now let orders multiply. Let $p_1,\dots,p_k$ be the different primes that divide $|G|$, and choose a Sylow subgroup $P_i$ for each $p_i$. Let $x_i\in P_i$. Then $o(x_ix_{i+1}\cdots x_k)=o(x_i)o(x_{i+1})\cdots o(x_k)$ for each $i$. This follows from the right to the left, since the order of $x_{i+1}\cdots x_k$ is a product of powers of $p_{i+1},\dots,p_k$ and has no common prime factor with $o(x_i)$.
+
+  *Step 3.* The map $(x_1,\dots,x_k)\mapsto x_1x_2\cdots x_k$ from $P_1\times\dots\times P_k$ to $G$ is injective. For let $x_1\cdots x_k=y_1\cdots y_k$. Then
+  $$(y_1^{-1}x_1)\,x_2\cdots x_k=y_2\cdots y_k .$$
+  By Step 2 the left side has the order $o(y_1^{-1}x_1)\,o(x_2)\cdots o(x_k)$, and the order of the right side is not divisible by $p_1$. So $y_1^{-1}x_1=e$. We cancel $x_1=y_1$ and go on with the next factor. Both sets have $|G|$ elements, so the map is bijective.
+
+  *Step 4.* Let $g\in G$ have an order that is a power of $p_i$. By Step 3 $g=x_1\cdots x_k$ with $x_j\in P_j$, and by Step 2 the order of $g$ is $o(x_1)\cdots o(x_k)$. So $x_j=e$ for $j\ne i$, and $g\in P_i$. So $P_i$ contains all elements whose order is a power of $p_i$, and with them all its conjugates. So every $P_i$ is normal, and $G$ is nilpotent by [[grp.nilpotent.finite-characterisation]]. For the trivial group there is nothing to prove.
+
+  *Step 5.* In the example $xy=(c,(1\,2\,3)(1\,2))$. The second entry is a transposition, so $o(xy)=6$. As $(1\,2\,3)$ and $(1\,2)$ do not commute, neither do $x$ and $y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.quiet.orders-multiply
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: In a finite nilpotent group elements of coprime orders commute, and a finite group with normal Sylow subgroups
+    is nilpotent.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: For each prime there is a Sylow subgroup.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $G$ be nilpotent, and let $o(x)$ and $o(y)$ have no common prime factor.
+  title: One direction
+- id: s2
+  output: Now let orders multiply.
+  title: Orders of long products
+- id: s3
+  output: The map $(x_1,\dots,x_k)\mapsto x_1x_2\cdots x_k$ from $P_1\times\dots\times P_k$ to $G$ is injective.
+  title: The products are different
+- id: s4
+  output: Let $g\in G$ have an order that is a power of $p_i$.
+  title: The Sylow subgroups are normal
+- id: s5
+  output: In the example $xy=(c,(1\,2\,3)(1\,2))$.
+  title: The example
+lean:
+  path: lean/Arche/Lessons/Next/N11Quiet/OrdersMultiply.lean
+  declaration: Arche.Lessons.Next.N11Quiet.OrdersMultiply.ordersMultiply
+  scope: 'A finite group is nilpotent if and only if o(xy) = o(x)o(y) for all x, y whose orders have no common prime
+    factor; and the pair in C_3 × S_3 has the orders 3, 2 and 6 and does not commute. The proof follows Steps 1
+    to 5: the orders of x_i ⋯ x_k from the right to the left, the injective map from the product of the Sylow subgroups,
+    the count of its |G| tuples, and the Sylow subgroup that contains all elements of p_i-power order. The cited
+    characterisation of finite nilpotent groups is imported from SevenCharacterisations.lean. C_3 is written as
+    the integers modulo 3. The attribution to Baumslag and Wiegold is not a mathematical claim and is not covered.'

@@ -1,0 +1,28 @@
+id: comb.series.pointings
+kind: statement
+cluster: comb-series
+status: draft
+title: Pointing at somebody, and trees with a head and a tail
+gist: There are as many maps of a set to itself as trees on it with a marked head and tail, but no rule that respects
+  names turns the one into the other.
+body: |-
+  For a finite set $U\ne\varnothing$ let $M[U]$ be the set of all maps $U\to U$, and let $W[U]$ be the set of all trees with the set $U$ of vertices in which a *head* and a *tail* are marked, which may be equal. On the empty set let both have no structure. A bijection $\sigma:U\to V$ carries a map $f$ to $\sigma f\sigma^{-1}$, and a tree with its marks to its image. Let $A$ be the species of trees with one marked vertex. Let $S$ and $L$ be the species of permutations and of linear orders, both taken on nonempty sets only.
+
+  (a) $M\cong S\circ A$ and $W\cong L\circ A$. So $|W[U]|=|M[U]|=n^n$ for a set $U$ with $n\ge1$ elements.
+
+  (b) Let $|U|\ge2$. There is no map $\Phi:M[U]\to W[U]$ with $\Phi(\sigma f\sigma^{-1})=\sigma\Phi(f)$ for all $f\in M[U]$ and all permutations $\sigma$ of $U$. In particular $M\not\cong W$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.species.operations
+  capability: read
+  reason: Structures on a partition into blocks are built from two species.
+relations:
+- relation: illuminates
+  target: comb.graphs.cayley.proof-by-functions
+  reason: The bijection used there depends on the order of the names, and this cannot be avoided.
+- relation: illuminates
+  target: comb.species.false-equal-counts
+  reason: Another pair of species with equal numbers.

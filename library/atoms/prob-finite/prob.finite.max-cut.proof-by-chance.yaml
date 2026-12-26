@@ -17,6 +17,17 @@ source:
   original: true
 references: []
 proves: prob.finite.max-cut
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: Each edge is separated by half of all divisions of the vertices. So a division separates $\frac m2$
+    edges on average, and some division separates at least so many.
+  distance: 1
+  span: whole
+- atom: tech.count-with-zero-and-one
+  citation: Each edge counts 1 if a coin toss separates its ends and 0 if not, and its mean is $\frac12$. The expected
+    number of separated edges is the sum of these means, $\frac m2$.
+  distance: 2
+  span: whole
 requires:
 - atom: prob.finite.expectation
   capability: apply

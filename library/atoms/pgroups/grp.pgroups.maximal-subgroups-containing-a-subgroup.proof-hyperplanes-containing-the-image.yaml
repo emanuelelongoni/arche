@@ -63,9 +63,8 @@ references:
 - grp.pgroups.maximal-subgroups
 annotations:
   uses_note:
-  - '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
-    [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]], [[grp.homs.correspondence]],
+    [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: two correspondences, then a count of hyperplanes.'
 requires:
@@ -80,5 +79,13 @@ requires:
   reason: Hyperplanes containing the image of H correspond to hyperplanes of the quotient by that image.
 - atom: grp.pgroups.elementary-abelian-subgroup-count
   capability: apply
-  reason: The count of hyperplanes in the quotient gives the required number of maximal subgroups containing
-    H.
+  reason: The count of hyperplanes in the quotient gives the required number of maximal subgroups containing H.
+lean:
+  path: lean/Arche/Lessons/PGroups/MaximalSubgroupCount.lean
+  declaration: Arche.Lessons.PGroups.MaximalSubgroupCount.hyperplanes_containing_the_image
+  scope: 'The whole lemma for every finite p-group G and every proper subgroup H: the product of H and Phi(G) is
+    a subgroup, its image in G/Phi(G) has order p^w with w < d, the maximal subgroups that contain H are the preimages
+    of the subgroups of index p that contain that image, and their number has the two stated forms and is 1 modulo
+    p; for H = 1 it is also shown that w = 0. The three steps are those of the prose, with the correspondence theorem
+    used for G/Phi(G) and again for the quotient V/W; the number of subgroups of index p of an elementary abelian
+    group comes from an earlier lemma of Archē on counting subspaces.'

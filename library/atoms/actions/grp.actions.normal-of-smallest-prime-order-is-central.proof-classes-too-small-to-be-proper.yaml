@@ -28,6 +28,17 @@ annotations:
   - '[[grp.actions.normal-subgroup-is-union-of-classes]].'
   packaging:
   - Contradiction, on the assumption that some class in $N$ has more than one element.
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: The normal subgroup $N$ of order $p$ is a union of classes, and a class with more than one element has
+    at least $p$. Since $e$ is already in $N$, there is no room for such a class.
+  distance: 2
+  span: whole
+- atom: tech.use-the-smallest-prime-divisor
+  citation: As $p$ is the smallest prime dividing $|G|$, every class with more than one element has at least $p$
+    elements. A normal subgroup of order $p$ that contains $e$ cannot hold one.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.normal-subgroup-is-union-of-classes
   capability: apply

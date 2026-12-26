@@ -31,6 +31,13 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Two squares of different colours
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Each domino that is laid covers one white and one black square, so the number of free white squares
+    minus free black squares stays the same. It begins with $2$ or $-2$ and would have to end with $0$.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Games/Dominoes.lean
   declaration: Arche.Lessons.Games.Dominoes.dominoes

@@ -20,31 +20,35 @@ source:
   last: 273
 cited_uses:
 - atom: grp.homs.homomorphism
-  citation: '[[grp.homs.homomorphism]] for the word isomorphism, `grp.foundations.cancellation`. The general
-    statement that an isomorphism keeps orders is `grp.foundations.isomorphism-preserves-orders` in lesson
-    8.'
+  citation: '[[grp.homs.homomorphism]] for the word isomorphism, `grp.foundations.cancellation`. The general statement
+    that an isomorphism keeps orders is `grp.foundations.isomorphism-preserves-orders` in lesson 8.'
 proves: grp.foundations.conjugation-preserves-order
 scope_review: reconciled
 references:
 - grp.homs.homomorphism
 annotations:
   uses_note:
-  - '[[grp.homs.homomorphism]] for the word isomorphism, `grp.foundations.cancellation`. The general statement
-    that an isomorphism keeps orders is `grp.foundations.isomorphism-preserves-orders` in lesson 8.'
+  - '[[grp.homs.homomorphism]] for the word isomorphism, `grp.foundations.cancellation`. The general statement that
+    an isomorphism keeps orders is `grp.foundations.isomorphism-preserves-orders` in lesson 8.'
   packaging:
   - Direct; a general lemma, then a special case.
 requires:
 - atom: grp.foundations.group
   capability: apply
-  reason: Use associativity and inverses to prove that conjugation preserves products and has a two-sided
-    inverse map.
+  reason: Use associativity and inverses to prove that conjugation preserves products and has a two-sided inverse
+    map.
 - atom: grp.foundations.cancellation-left
   capability: apply
-  reason: Cancel the idempotent image of the identity to prove that the isomorphism sends the identity
-    to the identity.
+  reason: Cancel the idempotent image of the identity to prove that the isomorphism sends the identity to the identity.
 - atom: grp.foundations.integer-powers
   capability: apply
   reason: Use the positive recursion to carry powers across a product-preserving map.
 - atom: grp.foundations.order-of-element
   capability: recognise
   reason: Use the common set of positive exponents to infer equal order or infinite order for both elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/OrdersOfPowersAndConjugates.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.OrdersOfPowersAndConjugates.conjugation_preserves_order
+  scope: In any group the conjugate and g both have finite order, and the orders are equal, or both have infinite
+    order. As in the prose, a general lemma shows that a bijection between groups that respects products keeps orders,
+    and it is applied to conjugation by x with its explicit inverse.

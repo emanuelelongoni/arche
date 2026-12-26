@@ -1,0 +1,28 @@
+id: x.set.match.row-game
+kind: problem
+cluster: set-match
+status: draft
+title: A game with rows of signs
+gist: One player writes rows of zeros and ones, and the other must end up with a row that is not among them.
+body: |-
+  Let $k\ge1$ and $m\ge1$. Anna fills a table with $k$ rows of $m$ signs each, every sign being $0$ or $1$. Ben writes one row of $m$ signs. They play in turns. In the round $i$ Anna writes the $i$-th row of her table, if $i\le k$, and then Ben writes the $i$-th sign of his row, if $i\le m$. Anna wins if at the end Ben's row is one of the rows of her table. Otherwise Ben wins.
+
+  (a) Who can force a win, depending on $k$ and $m$?
+
+  (b) How does the answer to (a) change if Anna shows her whole table before Ben begins to write?
+
+  (c) Now let there be a round for each of $i=1,2,3,\ldots$, and let all rows be infinite. Anna writes one row in each round. Who can force a win?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.match.missing-set
+  capability: compare
+  reason: The strategy is the diagonal argument in a finite table.
+exercises:
+- atom: set.match.missing-set
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

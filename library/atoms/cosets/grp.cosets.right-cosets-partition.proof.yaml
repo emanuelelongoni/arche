@@ -1,7 +1,7 @@
 id: grp.cosets.right-cosets-partition.proof
 kind: proof
-body: Every element belongs to its own coset since e belongs to H. If the cosets of a and b share an element
-  t, the coset equality criterion identifies both with the coset of t. Thus distinct cosets are disjoint.
+body: Every element belongs to its own coset since e belongs to H. If the cosets of a and b share an element t,
+  the coset equality criterion identifies both with the coset of t. Thus distinct cosets are disjoint.
 cluster: cosets
 status: draft
 source:
@@ -14,3 +14,10 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: A representative in the intersection identifies the two cosets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/SubsetProductsAndIndexTwo.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.SubsetProductsAndIndexTwo.right_cosets_partition
+  scope: 'For every subgroup of every group, the set of right cosets Hg is a partition in the sense of Mathlib:
+    no block is empty and each element lies in exactly one block; any two right cosets are equal or disjoint. As
+    in the prose, each element lies in its own coset because e is in H, and two cosets with a common element t are
+    both the coset of t. Mathlib supplies the coset equality criterion.'

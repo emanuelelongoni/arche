@@ -42,6 +42,17 @@ annotations:
   - '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
   packaging:
   - Direct; a case split on the parity of $n$.
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: 'A reflection pairs off the beads that it moves, so with $f$ fixed beads it has $(n+f)/2$ cycles. The
+    parity of $n$ then says which values $f$ can take: $1$, or $0$ and $2$.'
+  distance: 2
+  span: whole
+- atom: tech.count-orbits-by-averaging
+  citation: The number of bracelets is the average, over the $2n$ rotations and reflections, of the number of colourings
+    each one fixes. The rotations give the necklace count, and the reflections are added by parity.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.colouring-count
   capability: apply

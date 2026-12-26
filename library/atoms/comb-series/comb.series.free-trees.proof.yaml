@@ -1,0 +1,61 @@
+id: comb.series.free-trees.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Add up one over all trees
+gist: For each shape write 1 as kinds of vertices minus kinds of edges plus reversible edges, and count the three
+  sums.
+body: |-
+  *The argument*
+
+  *Step 1.* The equation for $T$ holds. Remove the marked vertex, and mark its former neighbours. What is left is a collection of trees with one marked vertex each, and its shape determines the shape of the whole. Now use [[comb.series.multisets]]. The equation gives $t_{n+1}$ from $t_1,\ldots,t_n$.
+
+  *Step 2.* We have $b_n=t_n-q_n+r_n$, where $q_n$ is the number of shapes of trees with $n$ vertices and a marked edge, and $r_n$ is the number of shapes of trees with $n$ vertices in which some symmetry exchanges the ends of an edge. Add the equation $1=p-q+t$ of [[comb.series.tree-orbits]] over all shapes of trees with $n$ vertices. The kinds of vertices of a tree are the shapes that arise by marking a vertex in it, and in the same way for edges.
+
+  *Step 3.* The series of the $q_n$ is $\frac12\bigl(T^2+T(X^2)\bigr)$. Remove the marked edge, and mark its ends. This leaves two trees with a marked vertex, without order. The ordered pairs of shapes have the series $T^2$, and the pairs of two equal shapes have the series $T(X^2)$. The pairs without order are half of the sum.
+
+  *Step 4.* The series of the $r_n$ is $T(X^2)$, and the equation for $B$ follows. If a symmetry exchanges the ends of an edge $e$, then without $e$ the tree falls into two trees with a marked vertex that have the same shape. Conversely two equal trees with a marked vertex, joined at these vertices, give such a tree. The shape of the half is determined by the tree, because $e$ is. For this let $\sigma$ exchange the ends of $e$ and $\sigma'$ those of $e'\ne e$. The tree without $e$ consists of two halves of $\frac n2$ vertices, and one of them contains $e'$. Without $e'$ the part that contains $e$ also contains the whole other half and at least one more vertex, so it has more than $\frac n2$ vertices. But it should have $\frac n2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.free-trees
+requires:
+- atom: comb.series.multisets
+  capability: apply
+  reason: The branches at the marked vertex form a collection.
+- atom: comb.series.tree-orbits
+  capability: apply
+  reason: It writes the number 1 as a sum of three terms.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation for $T$ holds.
+  title: Trees with a marked vertex
+- id: s2
+  output: We have $b_n=t_n-q_n+r_n$, where $q_n$ is the number of shapes of trees with $n$ vertices and a marked
+    edge, and $r_n$ is the number of shapes of trees with $n$ vertices in which some symmetry exchanges the ends
+    of an edge.
+  title: Three sums
+- id: s3
+  output: The series of the $q_n$ is $\frac12\bigl(T^2+T(X^2)\bigr)$.
+  title: Marked edges
+  after:
+  - s2
+- id: s4
+  output: The series of the $r_n$ is $T(X^2)$, and the equation for $B$ follows.
+  title: Reversible edges
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/FreeTrees.lean
+  declaration: Arche.Lessons.Next.N7Series.FreeTrees.free_trees
+  scope: 'The equation for T, the equation for B, and the numbers t_1, ..., t_10 and b_1, ..., b_10, where t_n and
+    b_n count the isomorphism classes of (marked) trees on {1, ..., n}. The infinite product is stated by coefficients:
+    the coefficient of X^n is that of every finite partial product that contains the factors m = 1, ..., n. The
+    four steps are those of the prose: a tree with a marked vertex is a collection of such trees, b_n = t_n - q_n
+    + r_n by the sum of comb.series.tree-orbits over all shapes, marked edges are pairs without order, and at most
+    one edge can have its ends exchanged, by the count of the halves (TreeShapes.lean, TwinEdges.lean). The numbers
+    are computed from the two equations.'

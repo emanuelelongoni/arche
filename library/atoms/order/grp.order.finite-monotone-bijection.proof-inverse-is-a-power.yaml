@@ -14,17 +14,17 @@ source:
   last: 321
 cited_uses:
 - atom: grp.foundations.finite-group-is-torsion
-  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
-    [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]], [[grp.order.order-preserving-map]],
+    [[grp.order.order-isomorphism]].'
 - atom: grp.permutations.symmetric-group
-  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
-    [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]], [[grp.order.order-preserving-map]],
+    [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-isomorphism
-  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
-    [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]], [[grp.order.order-preserving-map]],
+    [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-preserving-map
-  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
-    [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]], [[grp.order.order-preserving-map]],
+    [[grp.order.order-isomorphism]].'
 proves: grp.order.finite-monotone-bijection
 scope_review: reconciled
 references:
@@ -37,7 +37,8 @@ annotations:
   - '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]], [[grp.order.order-preserving-map]],
     [[grp.order.order-isomorphism]].'
   packaging:
-  - Direct. The source also derives a positive power equal to the identity directly by applying the pigeonhole principle to powers of the permutation.
+  - Direct. The source also derives a positive power equal to the identity directly by applying the pigeonhole principle
+    to powers of the permutation.
 requires:
 - atom: grp.foundations.finite-group-is-torsion
   capability: apply
@@ -51,3 +52,9 @@ requires:
 - atom: grp.order.order-isomorphism
   capability: apply
   reason: Criterion (c) turns monotonicity of the self-map and its inverse into an automorphism.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FinitePosets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FinitePosets.monotone_self_bijection
+  scope: Every monotone bijection of a finite poset to itself is the map of an order automorphism. As in the prose,
+    the inverse is the power with exponent k - 1, where k is the order of the permutation. The remarks on infinite
+    posets and on two different posets point to other atoms and are left out.

@@ -53,8 +53,7 @@ annotations:
 requires:
 - atom: grp.foundations.order-of-power-finite
   capability: apply
-  reason: Compute the orders of the generators and show that a common element has order dividing both
-    m and n.
+  reason: Compute the orders of the generators and show that a common element has order dividing both m and n.
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Compute the sizes of the two cyclic subgroups and of the group they multiply into.
@@ -63,13 +62,19 @@ requires:
   reason: Conclude that an injective multiplication map between sets of size mn is onto.
 - atom: grp.foundations.commuting-coprime-product-order
   capability: apply
-  reason: Identify the order of the product with the product of its factor orders to show the factors
-    have the required orders.
+  reason: Identify the order of the product with the product of its factor orders to show the factors have the required
+    orders.
 - atom: grp.foundations.commuting-powers
   capability: apply
   reason: Show that factors of any competing decomposition commute with powers of g and split the corresponding
     powers of mixed factors.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
-  reason: Show that the common element obtained from competing decompositions has order dividing m and
-    n.
+  reason: Show that the common element obtained from competing decompositions has order dividing m and n.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CoprimeFactorsWordsCubes.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CoprimeFactorsWordsCubes.countTheProducts
+  scope: Existence and uniqueness of the commuting pair and membership of both factors in the powers of g, for any
+    group. The multiplication map from the product of the two cyclic subgroups is shown injective and hence onto
+    by comparing sizes, the orders are squeezed, and uniqueness goes through the element killed by both m and n,
+    as in the prose. The orders of powers and of a product with coprime orders are cited from Mathlib.

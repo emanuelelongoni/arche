@@ -1,0 +1,16 @@
+id: ring.climb.false-prime-power
+kind: refuted-claim
+cluster: ring-climb
+status: draft
+title: Is a power of a prime ideal primary?
+gist: It is claimed that the powers of a prime ideal behave like the powers of a prime number.
+body: Let $P$ be a prime ideal of a commutative Noetherian ring. Then $P^2$ is primary.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.primary.decomposition
+  capability: read
+  reason: An ideal Q other than R is primary if, for all a and b, ab in Q and a not in Q imply that a power of b
+    lies in Q.

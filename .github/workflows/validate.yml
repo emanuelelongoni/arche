@@ -78,8 +78,15 @@ jobs:
         run: python3 tools/validate_atoms.py --lean-checks > "$RUNNER_TEMP/atom-declarations.lean"
         working-directory: .
       - name: Install elan
+        # The download fails now and then. Without the test after the loop this step would pass all the same,
+        # and the next one would not find `lake`.
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          for i in 1 2 3 4 5; do
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none || true
+            test -x "$HOME/.elan/bin/lake" && break
+            sleep $((10 * i))
+          done
+          test -x "$HOME/.elan/bin/lake"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       # What is built is kept between runs in two caches: our own files, and the parts of TauCeti,
       # Hex and Foundation that they import. Mathlib is fetched from its own cache instead. GitHub

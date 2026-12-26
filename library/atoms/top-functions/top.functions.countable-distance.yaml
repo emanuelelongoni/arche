@@ -1,0 +1,29 @@
+id: top.functions.countable-distance
+kind: statement
+cluster: top-functions
+status: draft
+title: Countably many functions add up to a distance
+gist: The topology of a compact Hausdorff space comes from a distance exactly if countably many functions tell its
+  points apart.
+body: |-
+  Let $X$ be a compact Hausdorff space. The following are equivalent.
+
+  (a) The topology of $X$ comes from a distance.
+
+  (b) There are continuous functions $f_1,f_2,\dots:X\to[0,1]$ such that for any two points $x\ne y$ some $f_n$ has $f_n(x)\ne f_n(y)$.
+
+  If (b) holds, then
+  $$d(x,y)=\sum_{n\ge1}\frac{|f_n(x)-f_n(y)|}{2^n}$$
+  is a distance that gives the topology of $X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.bijection
+  capability: read
+  reason: Compactness makes the topology of the distance the given one.
+relations:
+- relation: specialises
+  target: top.compact.metrisation
+  reason: For compact spaces, with functions in place of a countable base.

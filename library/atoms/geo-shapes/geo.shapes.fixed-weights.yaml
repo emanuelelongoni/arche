@@ -1,0 +1,32 @@
+id: geo.shapes.fixed-weights
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Fixed weights lead to the Euler line
+gist: If the corners get weights that are the same numbers for all triangles, measured from the circumcentre, then
+  no centre arises outside the Euler line.
+body: |-
+  Let $A,B,C$ be the corners of a triangle with the circumcentre $O$ and the orthocentre $H$.
+
+  (a) Let $\alpha,\beta,\gamma$ be real numbers. If the point
+  $$O+\alpha(A-O)+\beta(B-O)+\gamma(C-O)$$
+  stays the same however the three corners are named, then $\alpha=\beta=\gamma$.
+
+  (b) For each real number $t$ the rule $Z_t=O+t(A-O)+t(B-O)+t(C-O)$ is a centre. For $t=0,\frac13,\frac12,1$ it gives the circumcentre, the centroid, the centre of the nine-point circle and the orthocentre.
+
+  (c) If the triangle is not equilateral, then $O\ne H$, and $t\mapsto Z_t$ is a bijection from the real numbers to the line through $O$ and $H$. If it is equilateral, all $Z_t$ are the same point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: It gives the centroid, the orthocentre and the centre of the nine-point circle as sums.
+- atom: geo.shapes.centre
+  capability: read
+  reason: A rule must not depend on the names of the corners.
+relations:
+- relation: generalises
+  target: geo.plane.euler-line
+  reason: The points known there are the values at four numbers of one family.

@@ -1,0 +1,24 @@
+id: lin.numeric.rotation
+kind: statement
+cluster: lin-numeric
+status: draft
+title: One rotation with rounding
+gist: A rotation that is calculated and applied with rounding differs from an exact one by a few units of rounding,
+  relative to the length of the vector.
+body: |-
+  Let $(a,b)\in\mathbb R^2$ be not $0$, and let $5u<1$. Let $r=\sqrt{a^2+b^2}$ and
+  $$G=\begin{pmatrix}c&s\\-s&c\end{pmatrix},\qquad c=\frac ar,\ s=\frac br.$$
+  This is the rotation with $G\binom ab=\binom r0$. Calculate, with the accuracy $u$, $\hat r=\sqrt{a\cdot a+b\cdot b}$, $\hat c=a/\hat r$, $\hat s=b/\hat r$, and for a vector $v=(x,y)$
+  $$\hat w=\bigl(\hat c\,x+\hat s\,y,\ \hat c\,y-\hat s\,x\bigr).$$
+  Then $\|\hat w-Gv\|\le\eta\,\|v\|$ with $\eta=\sqrt2\,\gamma_5=\sqrt2\,\frac{5u}{1-5u}$. The same holds for $v=(a,b)$ if the second entry of $\hat w$ is replaced by $0$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: Every operation is made with the accuracy u.
+- atom: lin.numeric.many-roundings
+  capability: read
+  reason: The bound is one of the numbers introduced there.

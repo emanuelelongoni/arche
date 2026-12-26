@@ -1,0 +1,51 @@
+id: x.mod.scalars.halving.solution
+kind: solution
+cluster: mod-scalars
+status: draft
+title: Two rules without an integer, and one that is not a rule
+gist: Halving has the residue (n+1)/2, taking the odd part has residues that are zero or one at each prime power,
+  and the third recipe disagrees with a projection.
+body: |-
+  *The answer*
+
+  (a) $r_n\equiv\frac{n+1}2$, and no integer $N$ does the same. (b) $r_{12}\equiv4$, and no integer does the same. (c) No.
+
+  *The argument*
+
+  *Step 1.* Halving is a rule on the finite abelian groups of odd order, with $r_n\equiv\frac{n+1}2$, and it does not come from an integer. If $A$ has the odd order $n$, then $na=0$, so $h=\frac{n+1}2a$ satisfies $2h=(n+1)a=a$. If $2h=2h'$, then $h-h'=(n+1)(h-h')=\frac{n+1}2\cdot2(h-h')=0$. So there is exactly one half. If $f$ is a homomorphism and $2h=a$, then $2f(h)=f(a)$, so $f(h)$ is the half of $f(a)$. In $\mathbb Z/n$ the half of $1$ is $\frac{n+1}2$. If an integer $N$ gave all halves, then $2N\equiv1\pmod n$ for every odd $n\ge1$. So $2N-1$ would have infinitely many divisors and would be $0$, but $2N-1$ is odd.
+
+  *Step 2.* Taking the odd part is a rule with $r_{12}\equiv4$, and it does not come from an integer. A homomorphism $f$ sends an element whose order is a power of $2$ to one of this kind, and an element of odd order to one of odd order. So $f(a)=f(b)+f(c)$ is the decomposition of $f(a)$, and its odd part is $f(c)$. In $\mathbb Z/12$ we have $1=9+4$, where $9$ has the order $4$ and $4$ has the order $3$. If an integer $N$ did the same, then $N\equiv0$ modulo every power of $2$, so $N=0$. But $r_3\equiv1$.
+
+  *Step 3.* The third recipe is not a rule. Take the projection $f:\mathbb Z/6\to\mathbb Z/3$ and $a=1$. The order of $a$ is $6$, so $s(a)=0$ and $f(s(a))=0$. But $f(a)=1$ has the odd order $3$, so $s(f(a))=1\neq0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.scalars.halving
+requires:
+- atom: mod.scalars.some-modules
+  capability: apply
+  reason: A rule is determined by its residues.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Halving is a rule on the finite abelian groups of odd order, with $r_n\equiv\frac{n+1}2$, and it does
+    not come from an integer.
+  title: Halving
+- id: s2
+  output: Taking the odd part is a rule with $r_{12}\equiv4$, and it does not come from an integer.
+  title: The odd part
+- id: s3
+  output: The third recipe is not a rule.
+  title: The third recipe
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/Halving.lean
+  declaration: Arche.Lessons.Next.N9Scalars.Halving.halving
+  scope: All three parts, by the steps of the prose. The residue r_n is the value at 1 in Z/n, and the value r_n
+    a for na = 0 is proved from it by naturality. That each element of a finite abelian group is in exactly one
+    way a sum of an element of 2-power order and one of odd order, which the problem takes as known, is proved too.
+    In (a), for the integer N, one odd n larger than the absolute value of 2N-1 replaces the infinitely many divisors.

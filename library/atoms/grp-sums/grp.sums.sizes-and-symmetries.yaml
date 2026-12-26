@@ -1,0 +1,27 @@
+id: grp.sums.sizes-and-symmetries
+kind: statement
+cluster: grp-sums
+status: draft
+title: Counting groups by their size and by their symmetries
+gist: Over all finite abelian p-groups the sum of 1/|Aut M| equals the sum of 1/|M|, although the two sums differ
+  order by order.
+body: |-
+  Let $p$ be a prime number. In the sums $M$ runs over the finite abelian groups whose order is a power of $p$, one from each class of isomorphic groups.
+
+  (a) For each $n\ge0$
+  $$\sum_{|M|=p^n}\frac1{|\operatorname{Aut}M|}=\prod_{i=1}^n\frac{p^{\,i-1}}{p^i-1}.$$
+
+  (b) (P. Hall, 1938)
+  $$\sum_M\frac1{|\operatorname{Aut}M|}=\prod_{i\ge1}\frac1{1-p^{-i}}=\sum_M\frac1{|M|}.$$
+
+  For $p=2$ both sums in (b) are $3.4627\dots$. For the orders $1,2,4,8$ the first has the terms $1,1,\frac23,\frac8{21}$ and the second $1,\frac12,\frac24,\frac38$.
+
+  So the limits of the probabilities in [[grp.sums.random]] have the sum $1$ over all $M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.sums.random
+  capability: compare
+  reason: There the numbers 1/|Aut M| are probabilities up to a common factor.

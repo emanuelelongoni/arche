@@ -1,0 +1,31 @@
+id: x.top.functions.many-points
+kind: problem
+cluster: top-functions
+status: draft
+title: Enough functions, in one piece, so not countable
+gist: A connected space with enough functions has at least as many points as the interval.
+body: |-
+  Let $X$ be a completely regular space.
+
+  (a) Suppose that $X$ is connected and has at least two points. Show that some continuous function $X\to[0,1]$ takes every value in $[0,1]$. So $X$ is not countable.
+
+  (b) The positive integers have a connected Hausdorff topology, [[top.connected.golomb]]. What does (a) say about it?
+
+  (c) Let $K\subseteq X$ be compact and $A\subseteq X$ closed with $K\cap A=\varnothing$. Show that there is a continuous $f:X\to[0,1]$ with $f=1$ on $K$ and $f=0$ on $A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.completely-regular
+  capability: read
+  reason: The space is completely regular.
+- atom: top.connected.golomb
+  capability: read
+  reason: Part (b) is about this topology.
+exercises:
+- atom: top.metrisation.completely-regular
+  capability: apply
+- atom: top.trace.image
+  capability: apply
+cue: hinted

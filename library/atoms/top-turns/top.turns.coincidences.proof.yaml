@@ -1,0 +1,54 @@
+id: top.turns.coincidences.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: Count the whole numbers that the difference of the angles passes
+gist: The lift of f/g goes from some x to x+d, so it takes d different whole numbers as values.
+body: |-
+  *The idea*
+
+  The hands meet when the difference of their angles is a whole number. This difference changes by $\deg f-\deg g$ in one round.
+
+  *The argument*
+
+  *Step 1.* There are at least $|d|$ points with $f(z)=g(z)$, where $d=\deg f-\deg g$. We may exchange $f$ and $g$, so let $d>0$. The loop $s\mapsto\frac{f(e(s))}{g(e(s))}$ has the degree $d$ by [[top.loops.degree]]. Let $h$ be a lift, so $h(1)=h(0)+d$. There are exactly $d$ integers $k$ with $h(0)\le k<h(0)+d$. By [[ana.cont.intermediate]] for each of them there is $s_k\in[0,1]$ with $h(s_k)=k$, and $s_k\ne1$, because $h(1)=h(0)+d>k$. Different $k$ have different $s_k\in[0,1)$, so the points $z_k=e(s_k)$ are different. We have $\frac{f(z_k)}{g(z_k)}=e(k)=1$.
+
+  *Step 2.* For $z\in S^1$ the equation $z^m=z^n$ means $z^{m-n}=1$, and for $m\ne n$ it has exactly $|m-n|$ solutions, the powers of $e(\frac1{|m-n|})$. $\blacksquare$
+
+  *Remarks*
+
+  If the degrees are equal, there may be no such point, as for $f(z)=z$ and $g(z)=-z$. The number of points can also be infinite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.coincidences
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function takes all values between two of its values.
+- atom: top.loops.degree
+  capability: apply
+  reason: Degrees of quotients are differences of degrees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are at least $|d|$ points with $f(z)=g(z)$, where $d=\deg f-\deg g$.
+  title: Meeting is a whole number
+- id: s2
+  output: For $z\in S^1$ the equation $z^m=z^n$ means $z^{m-n}=1$, and for $m\ne n$ it has exactly $|m-n|$ solutions,
+    the powers of $e(\frac1{|m-n|})$.
+  title: Powers
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/Coincidences.lean
+  declaration: Arche.Lessons.Next.N4Turns.Coincidences.coincidences
+  scope: 'Both assertions: the set of the points with f(z) = g(z) has at least |deg f − deg g| members (it may be
+    infinite), and for z^m and z^n with integers m ≠ n it has exactly |m − n|. A lift of f/g passes d integers before
+    the end, and the roots of unity are listed as powers of e(1/|m−n|), as in the prose. The two remarks after the
+    proof are not formalised.'

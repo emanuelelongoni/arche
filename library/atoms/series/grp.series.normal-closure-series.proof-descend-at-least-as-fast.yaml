@@ -36,12 +36,21 @@ annotations:
 requires:
 - atom: grp.cosets.normal-closure
   capability: apply
-  reason: Use minimality of each normal closure inside its current term to compare with the intersection of
-    the next arbitrary term.
+  reason: Use minimality of each normal closure inside its current term to compare with the intersection of the
+    next arbitrary term.
 - atom: grp.series.subnormal-subgroup
   capability: apply
   reason: Read off a witnessing chain and the least possible defect once the closure series reaches H.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Check that the intersection with the next term of a witnessing chain is normal in the corresponding
-    closure term.
+  reason: Check that the intersection with the next term of a witnessing chain is normal in the corresponding closure
+    term.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/NormalClosureSeries.lean
+  declaration: Arche.Lessons.GroupSeries.NormalClosureSeries.closure_series
+  scope: 'The whole theorem, for a subgroup of an arbitrary group: the normal closure of H in K as the least normal
+    subgroup of K containing H, statements 1 to 4 with the defect defined as the least length of a chain, and the
+    closing dichotomy for a subgroup that is not subnormal (the series stalls above H or descends strictly for ever).
+    It follows the prose term by term, with the comparison in statement 3 by intersecting the next term of the chain
+    with the closure term. Subnormality is that of Mathlib, proved in the file to agree with chains. The example
+    S_3 and the existence of an infinite strictly descending series are not formalised.'

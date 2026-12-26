@@ -1,0 +1,66 @@
+id: top.choices.false-any-cover.witness
+kind: witness
+cluster: top-choices
+status: draft
+title: The circle covered by one set and by two
+gist: One set sees nothing. Two arcs see the hole, but only because their overlap has two parts.
+body: |-
+  *The answer*
+
+  Let $X$ be the circle. For the cover by the single set $X$ the group is $0$. For a cover by two open arcs whose intersection consists of two disjoint open arcs it is $\mathbb Z$. An open interval covered by two open intervals that overlap has the same pattern as these two arcs, but the group is $0$. So both parts of the claim are false.
+
+  *The argument*
+
+  *Step 1.* For one set the group is $0$. A cochain of degree $1$ has only the entry $f_{11}$, which is $0$ by the definition of a cochain.
+
+  *Step 2.* For the two arcs $U_1$, $U_2$ the group is $\mathbb Z$. A cochain is given by $f_{12}\in\mathbb Z_X(U_1\cap U_2)$. The intersection has two connected parts, so $f_{12}$ is a pair $(a,b)$ of integers. There are no three different indices, so every cochain is a cocycle. The arcs are connected, so $g_1$ and $g_2$ are constants, and the coboundaries are the pairs $(g_2-g_1,\,g_2-g_1)$. So $(a,b)\mapsto a-b$ induces an isomorphism from the group to $\mathbb Z$.
+
+  *Step 3.* For two overlapping intervals the group is $0$. The intersection is an interval. So $f_{12}$ is one integer $a$, and it is the coboundary of $g_1=0$, $g_2=a$.
+
+  *What is true*
+
+  The group for a finer cover contains that of the coarser one, by [[top.choices.refine]]. If all sets of the cover and all their intersections are connected or empty, the pattern alone decides, by [[top.sheaves.nerve]].
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+refutes: top.choices.false-any-cover
+requires:
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The three groups are computed from the definition.
+relations:
+- relation: contrasts-with
+  target: top.choices.refine
+  reason: A finer cover sees at least as much, so the groups are not unrelated.
+- relation: contrasts-with
+  target: top.sheaves.nerve
+  reason: There the intersections are connected, and the pattern is enough.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: For one set the group is $0$.
+  title: One set
+- id: s2
+  output: For the two arcs $U_1$, $U_2$ the group is $\mathbb Z$.
+  title: Two arcs
+- id: s3
+  output: For two overlapping intervals the group is $0$.
+  title: Two arcs of an interval
+lean:
+  path: lean/Arche/Lessons/LocalChoices/AnyCover.lean
+  declaration: Arche.Lessons.LocalChoices.AnyCover.witness
+  scope: 'Both parts of the claim are stated (`SpaceClaim`, `PatternClaim`) and refuted. One set gives the group
+    0. Any two connected open sets whose intersection consists of two disjoint connected open parts give ℤ by (a,
+    b) ↦ a - b (`two_parts`), applied to the circle without 1 and the circle without -1, which meet in the open
+    upper and lower half. The interval (a, d) covered by (a, c) and (b, d) with a < b < c < d has the same pattern
+    and the group 0. Beyond the text, the pattern does not decide for the circle alone either: the circle together
+    with one of the arcs has the same pattern and the group 0. Of the closing remarks, `pattern_decides` proves
+    that the pattern alone decides if all intersections are empty or connected, by the certificate of top.sheaves.nerve;
+    the remark on finer covers is top.choices.refine and is not formalised here.'

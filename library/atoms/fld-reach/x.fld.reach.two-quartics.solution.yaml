@@ -1,0 +1,55 @@
+id: x.fld.reach.two-quartics.solution
+kind: solution
+cluster: fld-reach
+status: draft
+title: A rational root and none
+gist: The first cubic has the root 2 and gives the square roots, the second one has no rational root, and half of
+  the roots in (b) are not real.
+body: |-
+  *The answer*
+
+  (a) Only those of the first equation, $\frac{\sqrt2\pm\sqrt{4\sqrt2-2}}2$. (b) $N=\mathbb Q(z,i)$ has degree $8$, and $\mathbb Q(z)$ is not Galois over $\mathbb Q$.
+
+  *The argument*
+
+  *Step 1.* The solutions of the first equation can be constructed, and those of the second one cannot. For $x^4-4x\mp1$ we have $a=b=0$, $c=-4$ and $d=\mp1$, so the cubic of [[fld.reach.quartic-test]] is $Y^3\pm4Y-16$. For the first equation it is $Y^3+4Y-16$ with the root $2$. For the second equation it is $Y^3-4Y-16$. A rational root would be an integer that divides $16$. For $Y\le2$ we have $Y^3-4Y-16<0$, because $Y^3-4Y=Y(Y-2)(Y+2)\le3.1$ for $Y\le2$, and at $4$, $8$ and $16$ the value is positive. So there is none. The real solutions of the second equation are irrational, since $1$ and $-1$ are no solutions.
+
+  *Step 2.* The real solutions of the first equation are the two numbers in the answer. With $\theta=2$ the constant terms $q$ and $s$ of the two quadratic factors are the roots of $T^2-2T-1$, so they are $1\mp\sqrt2$. The coefficients $p$ and $r$ satisfy $p+r=0$ and $pr=-2$. One finds
+  $$x^4-4x-1=\left(x^2-\sqrt2\,x+1-\sqrt2\right)\left(x^2+\sqrt2\,x+1+\sqrt2\right) .$$
+  The second factor has the negative discriminant $-2-4\sqrt2$, and the first one has the discriminant $4\sqrt2-2>0$.
+
+  *Step 3.* In (b) the field is $N=\mathbb Q(z,i)$, and it has degree $8$. From $(z^2-1)^2=2$ we see that $z$ is a root of $X^4-2X^2-1$. The four roots are $\pm z$ and $\pm z'$ with $z'^2=1-\sqrt2$. As $z^2z'^2=-1$, we may take $z'=\frac iz$. The field $\mathbb Q(z)$ contains $\sqrt2=z^2-1$. It has degree $2$ over $\mathbb Q(\sqrt2)$: if $1+\sqrt2$ were a square of $u+v\sqrt2$ with rational $u,v$, then $1-\sqrt2$ would be the square of $u-v\sqrt2$, but it is negative. So $\mathbb Q(z)$ has degree $4$, and $X^4-2X^2-1$ is the minimal polynomial. The field of all roots is $\mathbb Q(z,\frac iz)=\mathbb Q(z,i)$. As $\mathbb Q(z)$ is real, $i$ has degree $2$ over it. So $N$ has degree $8$. The field $\mathbb Q(z)$ does not contain the root $z'$, so it is not Galois over $\mathbb Q$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.reach.two-quartics
+requires:
+- atom: fld.reach.quartic-test
+  capability: apply
+  reason: A cubic decides about a quartic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The solutions of the first equation can be constructed, and those of the second one cannot.
+  title: The two cubics
+- id: s2
+  output: The real solutions of the first equation are the two numbers in the answer.
+  title: The square roots
+  after:
+  - s1
+- id: s3
+  output: In (b) the field is $N=\mathbb Q(z,i)$, and it has degree $8$.
+  title: A tower that is not symmetric
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/TwoQuartics.lean
+  declaration: Arche.Lessons.Next.N3Reach.TwoQuartics.two_quartics
+  scope: (a) The real solutions of the first equation are exactly the two given numbers and are constructible; the
+    second equation has exactly two real solutions (asserted by the problem) and neither is constructible. (b) The
+    minimal polynomial, N=Q(z,i), the degrees 8 and 4, and that Q(z) is not Galois over Q. The steps follow the
+    prose; for the sign of Y^3-4Y-16 at integers Y≤2 an integer estimate replaces the maximum 3.1, and the factorisation
+    is checked rather than derived from θ=2.

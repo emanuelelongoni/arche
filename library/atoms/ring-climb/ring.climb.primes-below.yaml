@@ -1,0 +1,33 @@
+id: ring.climb.primes-below
+kind: statement
+cluster: ring-climb
+status: draft
+title: Finitely many prime ideals lie at the bottom
+gist: Every ideal of a commutative Noetherian ring contains a product of finitely many prime ideals over it, so
+  its zeros fall into finitely many pieces.
+body: |-
+  Let $R$ be a commutative Noetherian ring and $I$ an ideal.
+
+  (a) There are $n\ge0$ and prime ideals $P_1,\dots,P_n$, not necessarily different, with $I\subseteq P_i$ for all $i$ and $P_1P_2\cdots P_n\subseteq I$. For $n=0$ the product is $R$.
+
+  (b) Every prime ideal that contains $I$ contains one of the $P_i$. So only finitely many prime ideals are minimal among those that contain $I$, and each of them is one of the $P_i$.
+
+  (c) $\{a\in R:a^k\in I\text{ for some }k\ge1\}=P_1\cap\dots\cap P_n$. For $n=0$ the intersection is $R$.
+
+  (d) Let $R=K[x_1,\dots,x_m]$ with a field $K$. For an ideal $J$ let $V(J)$ be the set of its common zeros in $K^m$. Then $V(I)=V(P_1)\cup\dots\cup V(P_n)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Noetherian rings.
+- atom: ring.spec.prime
+  capability: read
+  reason: Prime ideals over an ideal.
+relations:
+- relation: illuminates
+  target: ring.spec.minimal
+  reason: In every commutative ring other than 0 there are minimal prime ideals, and here there are only finitely
+    many over each ideal.

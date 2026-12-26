@@ -56,6 +56,12 @@ annotations:
     [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an arbitrary element of $G$ is written as a product.'
+techniques:
+- atom: tech.frattini-argument
+  citation: An element $g$ moves $P$ to another Sylow subgroup of $N$, and some $x \in N$ moves $P$ to the same
+    place. So $x^{-1}g$ normalises $P$, and $g$ is a product of $x$ and this element.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.first-facts
   capability: apply

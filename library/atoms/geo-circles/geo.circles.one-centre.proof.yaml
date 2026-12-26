@@ -1,0 +1,56 @@
+id: geo.circles.one-centre.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: A sum and a product
+gist: To be mirror images in both circles means that the product and the sum of two real numbers are known.
+body: |-
+  *The argument*
+
+  *Step 1.* If $z$ and $z'$ are mirror images in $K$ and in $L$, then both are real numbers different from $0$ and $\delta$. The mirror image of $\infty$ is $0$ in $K$ and $\delta$ in $L$. As $\delta\ne0$, neither point is $\infty$, and so neither is $0$ or $\delta$. Mirror images in $K$ lie on one ray from $0$, and mirror images in $L$ on one ray from $\delta$. If $z\ne z'$, the line through them contains $0$ and $\delta$, so it is the real line. If $z=z'$, then $z$ is on both circles, but these have no common point.
+
+  *Step 2.* Two real numbers $x,y$ are mirror images in both circles exactly if $xy=R^2$ and $x+y=\frac{R^2+\delta^2-r^2}\delta$. They are mirror images exactly if $xy=R^2$ and $(x-\delta)(y-\delta)=r^2$. Multiply out the second equation and insert the first.
+
+  *Step 3.* There are exactly two such numbers, $0<z<R<z'$, and $\delta<z<\delta+r$. The discriminant of the quadratic equation in (a) is
+  $$\frac{(R^2+\delta^2-r^2)^2-4R^2\delta^2}{\delta^2}=\frac{\bigl((R-\delta)^2-r^2\bigr)\bigl((R+\delta)^2-r^2\bigr)}{\delta^2}.$$
+  It is positive because $R-\delta>r$. The product and the sum of the two solutions are positive, so both are positive. Their product is $R^2$ and they are different, so $z<R<z'$. From $z'-\delta>R-\delta>r$ and $(z-\delta)(z'-\delta)=r^2$ we get $0<z-\delta<r$.
+
+  *Step 4.* Part (b) holds. The point $z'$ is on neither circle, so $I(K)$ and $I(L)$ do not contain $\infty$ and are circles. By [[geo.circles.mirror-pairs]] $I(z)$ and $I(z')=\infty$ are mirror images in both. So $I(z)$ is the centre of both. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.one-centre
+requires:
+- atom: geo.circles.mirror-pairs
+  capability: apply
+  reason: Pairs of mirror images go to pairs of mirror images, and the centre belongs to infinity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $z$ and $z'$ are mirror images in $K$ and in $L$, then both are real numbers different from $0$ and
+    $\delta$.
+  title: The pair is real
+- id: s2
+  output: Two real numbers $x,y$ are mirror images in both circles exactly if $xy=R^2$ and $x+y=\frac{R^2+\delta^2-r^2}\delta$.
+  title: The equation
+  after:
+  - s1
+- id: s3
+  output: There are exactly two such numbers, $0<z<R<z'$, and $\delta<z<\delta+r$.
+  title: Where the two points lie
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: One centre
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/OneCentre.lean
+  declaration: Arche.Lessons.Next.N10Circles.OneCentre.one_centre
+  scope: Both parts, along the four steps of the prose, with the position of the two solutions (0 < z < R < z' and
+    δ < z < δ + r). The pair is unique among all points of the extended plane, up to the order of the two points.
+    Part (b) holds for every radius of the inversion and uses the certified geo.circles.mirror-pairs.

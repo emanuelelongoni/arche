@@ -1,0 +1,259 @@
+title: How far is a group from commuting?
+question: How far is a group from commuting, and how is the distance measured?
+answer: >-
+  Take commutators with everything, again and again. In a nilpotent group nothing is left after a fixed number of rounds, and this number, the class, measures the distance. It is at most $1$ exactly for the commutative groups. For finite groups the same groups appear under other names. They are those in which the primes do not disturb each other, those whose commutators are never needed for generating, and those in which a test with two elements always ends. The share of the pairs that commute measures the distance in another way, and near the top it moves only in jumps.
+belongs: >-
+  A reading belongs if it measures how far commutators reach, or compares a finite group with its nilpotent part. Properties of the groups with a power of a prime as their order, the layers as a Lie ring and the counting of conjugacy classes have inquiries of their own.
+readings:
+  - id: what-two-central-series-count
+    question: How many commutators can one nest before nothing is left?
+    role: spine
+    answer: >-
+      In a nilpotent group a fixed number, the class. One can count it from above, by taking commutators with the whole group again and again, or from below, by dividing by the centre again and again. The subgroups on the two ways may differ, but the number of steps is the same.
+    opening: >-
+      Eight lamps stand in a circle, and one of them is on. At each tick every lamp compares itself with its right neighbour. After the tick it is on exactly if the two were different. What happens in the end? Now take six lamps, and then seven.
+    able:
+      - find both series for the symmetry group of a regular polygon
+      - prove that a group is not nilpotent by finding where a series stops moving
+      - find the class of a small group by dividing by the centre
+    needs:
+      solvable/what-commutators-measure: Commutators, and the commutative quotient by the subgroup that they generate.
+      fixed-points/conjugating-itself: A group whose order is a power of a prime has a centre that is not trivial, unless the group is trivial.
+      complements/twist: One group acts on another, and this gives a new group.
+    helps:
+      annihilate/what-powers-nilpotent-matrix-show: A map of which some power is $0$.
+    atoms: [grp.nilpotent.central-series, grp.nilpotent.p-groups-nilpotent, grp.nilpotent.central-quotient-criterion, grp.nilpotent.closure-properties, grp.nilpotent.dihedral-nilpotent, grp.quiet.lamps]
+    shows:
+      terms: [grp.nilpotent.lower-central-series, grp.nilpotent.upper-central-series, grp.nilpotent.nilpotent-group]
+      proofs: [grp.nilpotent.central-series.proof-squeeze-any-central-series, grp.quiet.lamps.proof]
+      examples: [grp.nilpotent.eg-where-the-series-stall]
+      refutes: [grp.nilpotent.false-upper-equals-lower, grp.nilpotent.false-extension-closed]
+    leaves:
+      grp.nilpotent.nilpotent-implies-solvable: Every nilpotent group is solvable. A line.
+      grp.nilpotent.unitriangular-nilpotent: Triangular matrices with ones on the diagonal. The next page uses them.
+    leads:
+      nilpotent/how-many-ways-can-finite: For groups of prime power order the rounds always end. What does this say about all finite groups?
+      nilpotent/what-commutators-commutators-obey: Here one entry of each commutator is any element of the group. What if both entries are commutators?
+    note: >-
+      The tick is the commutator with the turn of the circle, and this carries the page. It is said right after the lamps have gone dark. For $1,2,4,8,16$ lamps everything goes dark, and with one lamp on at the start it takes exactly that many ticks. For all other numbers one lit lamp never goes dark. The wrong turn is that each round loses something, so in a finite group it has to end. With three lamps the pattern with one light becomes one with two lights, and the three patterns with two lights follow each other for ever. In the same way $S_3$ stops at $A_3$. On the lamps the commutator with the turn, or with its inverse, is the linear map $T-1$, and modulo $2$ its eighth power is $T^8-1=0$. The pages before write $aba^{-1}b^{-1}$ for the commutator, the atoms here $a^{-1}b^{-1}ab$. No subgroup changes with it, and the page says so once. The picture has the circle of eight in nine rows, the last one dark. Close with $\texttt{x.grp.nilpotent.central-series.12}$.
+
+  - id: what-commutators-commutators-obey
+    question: How fast do nested commutators sink?
+    role: spine
+    answer: >-
+      Depths add. If $a$ lies in the $i$th and $b$ in the $j$th term of the lower central series, their commutator lies in the term $i+j$. So $k$ rounds in which commutators are paired with each other lead down to the term $2^k$. A group of class $c\ge1$ needs at most $\lfloor\log_2c\rfloor+1$ such rounds.
+    opening: >-
+      Take four matrices with four rows, with ones on the diagonal and zeros below it. Above the diagonal put any numbers. Begin with matrices that have a single entry there, and choose some that do not commute. Form a commutator from the first two and one from the last two, and then the commutator of these two. What comes out? Try to find a choice with another result. Then nest differently. Start with one matrix, and in each round take the commutator of the last result with one more matrix. After how many rounds does the same happen for every choice? What do you expect for eight matrices with eight rows, first in pairs and then one by one?
+    able:
+      - bound the derived length of a nilpotent group by its class
+      - use two trivial triple commutators to show that a third one is trivial
+      - find the depth of a triangular matrix and of a commutator of two
+    needs:
+      nilpotent/what-two-central-series-count: The lower central series and the class.
+      solvable/which-groups-built-from-abelian: The derived series, which pairs commutators with each other.
+    atoms: [grp.nilpotent.commutator-subgroup-basics, grp.nilpotent.hall-witt, grp.nilpotent.three-subgroups-lemma, grp.nilpotent.commutators-of-series-terms, grp.nilpotent.derived-length-bound, grp.nilpotent.unitriangular-nilpotent, grp.nilpotent.commutator-of-normal-products]
+    shows:
+      proofs: [grp.nilpotent.hall-witt.proof-three-words-that-telescope, grp.nilpotent.three-subgroups-lemma.proof-hall-witt-modulo-n, grp.nilpotent.commutators-of-series-terms.proof-induct-with-three-subgroups, grp.nilpotent.derived-length-bound.proof-square-the-index]
+      refutes: [grp.nilpotent.false-commutator-of-subgroups-associative, grp.nilpotent.false-series-commutator-equality]
+    leaves:
+      grp.nilpotent.lower-against-upper: The companion for one term of the lower and one of the upper series, where the indices subtract. A problem with the same proof.
+      grp.nilpotent.grun-lemma: If a group is its own derived subgroup, the quotient by its centre has a trivial centre. A problem on the use of the lemma.
+    leads:
+      dimension-subgroups/what-bracket-commutators-leave: On the layers of the lower central series the identity with three words becomes the identity of Jacobi.
+      nilpotent/what-fixes-every-layer-chain: The lemma on three subgroups also works if one of them is a group of symmetries.
+    note: >-
+      With four rows two rounds in pairs always end in the identity, and one by one it takes three. With eight rows it is three rounds against seven, because the class of the group is $7$. Both times the depth has to reach the number of rows. In pairs it doubles in each round, and one by one it grows by one. This contrast carries the page. The wrong turn is to move brackets as in a product. For subgroups $[[H,K],L]$ and $[H,[K,L]]$ differ already in $S_3$. What is true is a law with three terms in a circle, and its proof writes three words whose neighbours cancel. The picture is a matrix in which the first diagonal that is not zero sinks by addition. Close with $\texttt{x.grp.nilpotent.commutator-calculus.17}$, which shows that the bound is reached for every $c$.
+
+  - id: how-many-ways-can-finite
+    question: What do the orders of elements say about a finite group?
+    role: spine
+    answer: >-
+      If the order of $xy$ is always the product of the orders of $x$ and $y$ when these have no common prime, then the finite group is nilpotent, and it is the direct product of its Sylow subgroups. This is also the same as each of the following. Every proper subgroup is smaller than its normaliser. Every maximal subgroup is normal. Any two elements whose orders have no common prime commute.
+    opening: >-
+      In $C_3\times D_4$ an element of order $3$ times one of order $4$ always has the order $12$. In $S_3$ an element of order $3$ times one of order $2$ has the order $2$. About a third finite group you know only one thing: whenever the orders of $x$ and $y$ have no common prime, the order of $xy$ is their product. Nobody has said that anything commutes. What can you prove?
+    able:
+      - decide from the Sylow subgroups, or from orders of elements, whether a finite group is nilpotent
+      - go from any subgroup of a finite nilpotent group to the whole group through normalisers
+      - give a normal subgroup for each divisor of the order of a finite nilpotent group
+    needs:
+      nilpotent/what-two-central-series-count: Nilpotent groups, among them all groups of prime power order.
+      sylow/all-normal: A finite group all of whose Sylow subgroups are normal is their direct product.
+      sylow/existence: For each prime there is a subgroup with the full power as its order.
+      sylow/normaliser: A subgroup that contains the normaliser of a Sylow subgroup is its own normaliser.
+    atoms: [grp.nilpotent.finite-characterisation, grp.nilpotent.normaliser-condition, grp.quiet.orders-multiply, grp.nilpotent.converse-of-lagrange]
+    shows:
+      proofs: [grp.quiet.orders-multiply.proof, grp.nilpotent.normaliser-condition.proof-first-upper-term-outside-h]
+      refutes: [grp.nilpotent.false-converse-of-lagrange-implies-nilpotent, grp.nilpotent.false-normaliser-condition-implies-nilpotent]
+    leaves:
+      grp.nilpotent.direct-product-of-sylows: The direct product of the Sylow subgroups. It is the subject of the page on normal Sylow subgroups.
+      grp.nilpotent.coprime-orders-commute-finite: One of the descriptions, stated alone.
+    leads:
+      nilpotent/what-may-left-out-every: All maximal subgroups of such a group are normal. What do all of them have in common?
+      nilpotent/what-group-almost-nilpotent-look: What does a finite group look like that just misses these conditions?
+    note: >-
+      One count carries the page. Choose a Sylow subgroup for each prime and multiply one element from each. If orders multiply, all these products are different, so every element of the group is one of them, and then each Sylow subgroup contains all elements of its kind. The wrong turn is to look at one pair and to conclude that it commutes. In $C_3\times S_3$ there is a pair of orders $3$ and $2$ whose product has the order $6$ and which does not commute. The list of equivalent conditions is closed with short steps. The first page gives that a product of finitely many nilpotent groups is nilpotent. The page on Sylow normalisers gives that a Sylow subgroup is normal as soon as normalisers grow or maximal subgroups are normal. The picture is a box with one edge for each prime, and it is filled exactly once. Close with $\texttt{x.grp.nilpotent.finite-characterisation.16}$, a search among small groups which prepares the page on groups that are almost nilpotent. Its last part is proved, and its conjecture is left open here.
+
+  - id: what-may-left-out-every
+    question: What may be left out of every generating set?
+    role: spine
+    answer: >-
+      Exactly the elements that lie in all maximal subgroups. They form the Frattini subgroup $\Phi(G)$. A set of elements generates a finite group as soon as it does so modulo $\Phi(G)$. And a finite group is nilpotent exactly if all its commutators may be left out.
+    opening: >-
+      Choose two elements of $D_4$ at random, with repetition allowed. The chance that they generate the group is $\frac38$. Check this. Now do the same in the symmetry group of a regular polygon with $512$ corners, which has $1024$ elements. How does the chance change? Guess before you compute.
+    able:
+      - find the Frattini subgroup of a small group from its maximal subgroups
+      - count generating pairs in a quotient instead of in the group
+      - decide whether a finite group is nilpotent from its maximal subgroups
+    needs:
+      nilpotent/how-many-ways-can-finite: A finite group is nilpotent exactly if its maximal subgroups are normal.
+      sylow/normaliser: A group is the product of a normal subgroup and the normaliser of a Sylow subgroup of it.
+    helps:
+      solvable/what-maximal-subgroups-know: There a layer lay in the intersection of all maximal subgroups, and no index could show its size.
+    atoms: [grp.nilpotent.frattini-subgroup, grp.nilpotent.generators-modulo-frattini, grp.nilpotent.frattini-nilpotent, grp.nilpotent.wielandt-derived-in-frattini, grp.nilpotent.nilpotent-modulo-frattini]
+    shows:
+      terms: [grp.nilpotent.frattini-subgroup-definition]
+      proofs: [grp.nilpotent.frattini-subgroup.proof-maximal-subgroup-avoiding-x, grp.nilpotent.generators-modulo-frattini.proof-supplement-the-frattini-subgroup, grp.nilpotent.frattini-nilpotent.proof-frattini-argument-on-a-sylow-subgroup, grp.nilpotent.wielandt-derived-in-frattini.proof-maximal-subgroups-contain-the-derived-subgroup]
+      examples: [grp.nilpotent.eg-frattini-of-dihedral-groups, grp.nilpotent.eg-frattini-of-z-q-and-pruefer]
+      refutes: [grp.nilpotent.false-minimal-generating-sets-same-size, grp.nilpotent.false-frattini-monotone]
+    leaves:
+      grp.nilpotent.frattini-supplement: In a finite group no proper subgroup gives the whole group together with the Frattini subgroup. A step in the proof.
+    leads:
+      p-groups/what-maximal-subgroups-p-group: For a group of prime power order the quotient by the Frattini subgroup is a vector space, and generators become a matter of dimension.
+      local/when-generators-at-one-point: For finitely generated modules over a ring with only one maximal ideal there is a part that may always be left out too. For finite commutative groups of prime power order the two theorems are the same.
+      nilpotent/what-normal-nilpotent-subgroups-generate: In a finite group the part that may be left out is always nilpotent and normal. Is there a largest subgroup of this kind?
+    note: >-
+      The chance is $\frac38$ in both groups, because both have the quotient $C_2\times C_2$ modulo the Frattini subgroup, and there six of the sixteen ordered pairs generate. This carries the page. The wrong turn is to think of bases, where a list from which nothing can be dropped always has the same length. In $\mathbb Z/30$ such lists have one, two or three elements. For infinite groups the first proof needs Zorn's lemma, and in $\mathbb Q$ every single element may be left out, though not all of them together. The picture shows $D_4$ as four cosets above $C_2\times C_2$, and the pairs that generate above are those over pairs that generate below. Close with $\texttt{x.grp.nilpotent.frattini-subgroup.13}$.
+
+  - id: what-normal-nilpotent-subgroups-generate
+    question: How large can a finite solvable group be over its largest nilpotent normal subgroup?
+    role: spine
+    answer: >-
+      Two nilpotent normal subgroups of classes $c$ and $d$ generate one of class at most $c+d$. So a finite group has a largest one, the Fitting subgroup $F$. If the group is solvable, everything that commutes with $F$ lies in $F$, and the number of elements of $G$ divides $|Z(F)|\cdot|\operatorname{Aut}(F)|$.
+    opening: >-
+      A finite solvable group has a normal subgroup $V$ with four elements, and every nilpotent normal subgroup lies in $V$. Can the group have a million elements? Can it have a hundred? Look first for such groups that you know.
+    able:
+      - find the Fitting subgroup of a small group
+      - bound a finite solvable group by its Fitting subgroup
+      - say why the bound fails if the group is not solvable
+    needs:
+      nilpotent/what-commutators-commutators-obey: The commutator of a product of normal subgroups, and the depth of nested commutators.
+      solvable/which-groups-built-from-abelian: The last non-trivial term of the derived series is commutative.
+      nilpotent/how-many-ways-can-finite: In a finite nilpotent group elements whose orders have no common prime commute.
+      sylow/normaliser: A group is the product of a normal subgroup and the normaliser of a Sylow subgroup of it.
+      aut/what-automorphisms-smallest-groups: The automorphisms of the two groups with four elements.
+    atoms: [grp.nilpotent.fitting-theorem, grp.nilpotent.fitting-subgroup, grp.nilpotent.fitting-self-centralising, grp.nilpotent.quotient-by-fitting-embeds, grp.nilpotent.fitting-centralises-chief-factors]
+    shows:
+      terms: [grp.nilpotent.fitting-subgroup-definition]
+      proofs: [grp.nilpotent.fitting-theorem.proof-expand-the-lower-series-of-the-product, grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c, grp.nilpotent.quotient-by-fitting-embeds.proof-conjugation-action-on-f]
+      examples: [grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6]
+      refutes: [grp.nilpotent.false-fitting-self-centralising-in-general, grp.nilpotent.false-generated-by-nilpotent-subgroups]
+    leaves:
+      grp.nilpotent.fitting-of-frattini-free: If the Frattini subgroup of a finite group is trivial, the Fitting subgroup is commutative. If the group is also solvable, it is the product of minimal normal subgroups. A page of its own if somebody wants one.
+      grp.nilpotent.p-core-self-centralising: A variant with one prime. It belongs with the study of single primes.
+    leads:
+      minimal-normal/what-chief-series-see: The Fitting subgroup is what acts trivially on every layer of a normal chain that cannot be refined.
+      solvable/what-maximal-subgroups-know: The theorem on prime indices has an older proof that uses this subgroup.
+    note: >-
+      The action on $F$ by conjugation carries the page. The question what an element does to $V$, and what can be said about one that does nothing, comes after the reader has tried. The group of the opening has at most $24$ elements, and the closing problem $\texttt{x.grp.quiet.four-elements}$ finds that only $C_4$, $C_2\times C_2$, $A_4$ and $S_4$ are possible. The wrong turn is to forget the word solvable. In $A_5$ the largest nilpotent normal subgroup is trivial, everything commutes with it, and it says nothing about the group. A second one is to forget the word normal, since $S_3$ is generated by two nilpotent subgroups. The picture shows $S_4$ over $V$, with $S_3$ moving the three other elements. The older proof of Huppert's theorem, $\texttt{grp.solvable.huppert-converse.proof-act-on-the-minimal-normal-subgroup}$, can be read after this page, and one closing paragraph says how. It also needs that a finite group is nilpotent if its quotient by the Frattini subgroup is. In it the quotient by $F$ turns out to be commutative, because $F$ is all that acts trivially on lines.
+
+  - id: what-group-almost-nilpotent-look
+    question: Do two elements suffice to see that a finite group is not nilpotent?
+    role: spine
+    answer: >-
+      Yes, if they are chosen well. A finite group is nilpotent exactly if for any two elements the sequence $y,[y,x],[[y,x],x],\dots$ reaches $e$. One can read this off from the groups that are not nilpotent while all their proper subgroups are. Such a group consists of a normal subgroup for one prime and a cyclic group for a second prime that moves it.
+    opening: >-
+      Choose two elements $x$ and $y$ of a finite group. Then a machine runs. In each round it replaces $y$ by the commutator $[y,x]=y^{-1}x^{-1}yx$, always with the same $x$, and it stops when $y$ becomes $e$. Try it in $S_3$, for each choice. For which choices does it never stop? In a nilpotent group it always stops, because there nested commutators end whatever the entries are. Now suppose that in some finite group the machine stops for every choice. Must nested commutators end too if a new element may be chosen in each round?
+    able:
+      - find two elements for which the machine never stops, in a finite group that is not nilpotent
+      - find the subgroups of a small group that are not nilpotent while all their proper subgroups are
+      - prove a property of finite groups by looking at a smallest counterexample whose shape is known
+    needs:
+      nilpotent/how-many-ways-can-finite: The descriptions of finite nilpotent groups by normalisers and Sylow subgroups.
+      solvable/what-chief-factors-maximal-subgroups: Finite solvable groups. If such a group is not trivial, it has a normal subgroup whose index is a prime.
+    atoms: [grp.nilpotent.proper-subgroups-nilpotent-implies-solvable, grp.nilpotent.schmidt-minimal-non-nilpotent, grp.quiet.one-element-test, grp.nilpotent.two-generator-criterion]
+    shows:
+      proofs: [grp.nilpotent.schmidt-minimal-non-nilpotent.proof-proper-products-with-a-normal-sylow-subgroup-commute, grp.quiet.one-element-test.proof]
+      refutes: [grp.nilpotent.false-proper-subgroups-nilpotent, grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent, grp.nilpotent.false-infinite-p-groups-nilpotent]
+    leads:
+      lie-solvable/what-nilpotent-operators-share: Engel's theorem says the same about Lie algebras of finite dimension. The two statements are alike, but neither proof gives the other.
+      nilpotent/what-can-computed-by-hand: In a group of class two the machine stops after two rounds at the latest. What else can one compute there?
+    note: >-
+      In $S_3$ the machine stops exactly if $x$ is $e$ or a cycle of three letters, or if $y$ is $e$ or $x$. If $x$ is a transposition and $y$ a cycle of three letters, then $[y,x]=y^{-2}=y$, and nothing ever moves. If $y$ is another transposition, the first round gives such a cycle. The lamps of the first page are a machine of this kind, with the turn of the circle, or its inverse, as $x$. The proof of the test is short once the shape of the smallest groups that are not nilpotent is known, and this shape is the second result of the page. That such a group is solvable is stated, and only the idea of its proof is told. The wrong turn is that a group is nilpotent if all its proper subgroups are, and $S_3$ and $A_4$ refute it. That it suffices to look at all subgroups with two generators follows from the test in a line. For infinite groups the test fails. There is a group in which every element has a power of $2$ as its order and every two elements generate a finite group. There the machine always stops, and the group is not nilpotent. The picture shows the machine on $S_3$ as arrows, one drawing for each kind of $x$. Close with $\texttt{x.grp.quiet.games-without-end}$.
+
+  - id: what-can-computed-by-hand
+    question: How many steps does it take to reach a power of a commutator?
+    role: spine
+    answer: >-
+      In a group of class two $[x^m,y^n]=[x,y]^{mn}$, so commutators measure an area. In the Heisenberg group over the integers the $m$th power of the central element $[x,y]$, for $m\ge1$, is reached with $2\lceil2\sqrt m\,\rceil$ factors $x^{\pm1},y^{\pm1}$, and not with fewer.
+    opening: >-
+      Take whole numbers as entries and matrices with three rows, ones on the diagonal and zeros below. Let $x$ have one more $1$ in the first row and second column, and $y$ one more in the second row and third column. You may multiply by $x$, $y$ and their inverses. You want the matrix whose only other entry is $10\,000$, in the upper right corner. With $xyx^{-1}y^{-1}$ you get a $1$ there. How many factors do you need for $10\,000$?
+    able:
+      - compute powers and commutators in a group of class two
+      - find a shortest product for a given entry in the corner and prove that it is shortest
+      - read commutators as a form on the quotient by the centre, which is a commutative group
+    needs:
+      nilpotent/what-two-central-series-count: Groups of class two, in which all commutators commute with everything.
+    helps:
+      fourier-series/why-is-the-circle-best: The shortest closed curve around a given area.
+    atoms: [grp.nilpotent.class-two-identities, grp.nilpotent.class-two-commutator-pairing, grp.linear.heisenberg-over-the-integers, grp.quiet.area]
+    shows:
+      proofs: [grp.nilpotent.class-two-identities.proof-count-the-inversions, grp.quiet.area.proof]
+      refutes: [grp.geometric.false-subgroup, grp.nilpotent.false-power-of-product-in-class-two]
+    leaves:
+      grp.nilpotent.dedekind-groups: If all subgroups of a group are normal, its class is at most two. A line.
+    leads:
+      nilpotent/what-more-than-half-forces: Commutators in class two are a form on the quotient by the centre. What does the form say about the number of pairs that commute?
+      shape/how-fast-can-group-grow: How many elements can one reach with a given number of factors?
+    note: >-
+      The walk carries the page. The factors $x$ and $y$ are steps in a grid, and the corner entry is the area that the walk goes round, counted with a sign. So $400$ factors are enough, and no fewer. The first wrong turn is to pay four factors for each unit, which costs $40\,000$. The second one is the hope that a walk which goes round twice encloses more, and the proof excludes it without any drawing. For most areas no rectangle fits, and a rectangle with a step in its border does it. The subgroup of the powers of $z$ is a straight line in itself, but from outside its points lie much closer together. The circle is the best curve in the plane, and on the grid nearly square rectangles take its place. The two theorems are only alike. Close with $\texttt{x.grp.quiet.dearer}$. The atom on the group writes its elements as $x^ay^bz^c$. This matrix has the corner entry $c+ab$, and the page says so in one line. The opening uses $xyx^{-1}y^{-1}$ and the atoms on class two $x^{-1}y^{-1}xy$, and in class two these are the same element. That commutators are a form on the quotient by the centre comes last, in a few lines, because the next page uses it.
+
+  - id: what-more-than-half-forces
+    question: How close to commuting can a finite group come without commuting?
+    role: spine
+    answer: >-
+      At most $\frac58$ of all pairs commute, and near the top the share moves only in jumps. If more than half of all pairs commute, there is at most one commutator besides $e$, and the share is $1$ or $\frac12(1+4^{-s})$ with $s\ge1$. Each of these numbers occurs. Exactly one half is reached by groups that are not nilpotent, such as $S_3$.
+    opening: >-
+      Choose two elements of a finite group at random, with repetition allowed. In $D_4$ they commute with the chance $\frac58$, in $S_3$ with the chance $\frac12$. Now take all triples $(a,b,c)$ in which $a$ and $b$ are pairs of bits and $c$ is one bit, with the product $(a,b,c)(a',b',c')=(a+a',\,b+b',\,c+c'+a_1b_1'+a_2b_2')$, modulo $2$. In this group with $32$ elements the chance is $\frac{17}{32}$. Look for a finite group with a chance between $\frac{17}{32}$ and $\frac58$. Try direct products, larger dihedral groups and triangular matrices, and write down what you get, also if it is far away.
+    able:
+      - find the share of commuting pairs from the classes of conjugate elements
+      - prove from a count that all commutators commute with everything
+      - find all possible shares above one half
+    needs:
+      nilpotent/what-can-computed-by-hand: If all commutators are central, the commutator of a product is the product of the commutators.
+      orbit-counting/commuting: The number of commuting pairs is the number of elements times the number of classes.
+    atoms: [grp.quiet.two-commutators, grp.quiet.more-than-half]
+    shows:
+      proofs: [grp.quiet.more-than-half.proof, grp.quiet.two-commutators.proof]
+    leaves:
+      grp.pgroups.extraspecial-class-count: The classes of the smallest groups that reach these values. They belong with the groups of prime power order.
+      grp.nilpotent.class-two-square-central-quotient: In class two with a cyclic derived subgroup the index of the centre is a square. The page proves only the case of two commutators.
+    leads:
+      p-groups/what-commutator-make-group-with: The smallest groups that reach the values have a centre with two elements. How do they look for other primes?
+    note: >-
+      There is no group between $\frac{17}{32}$ and $\frac58$. The search of the opening is meant to come back empty, and the page asks why. The next values are $\frac{65}{128}$ and $\frac{257}{512}$. The counting is the page. An element outside the centre commutes with at most half of all elements, so the average leaves almost no room for elements that commute with only a third. The wrong turn is to think that such elements are rare but possible. A trick excludes them. One writes such an element as a product of two elements that each commute with half of the group, and nearly every element can be a factor. Then the element commutes with only a quarter of the group, and also with each of these factors, which are at least half of the group. After this every centraliser has index one or two, and there is only one commutator besides $e$. The index of the centre is found by splitting off two elements that do not commute. Direct products of two groups that do not commute multiply the shares, and $\frac58\cdot\frac58$ is below one half. A search by computer through all groups with at most $100$ elements finds only $1$, $\frac58$ and $\frac{17}{32}$ above one half. It stands before the proof, as the reason for a guess. The result is known, and the page names its sources. The picture has the tables of three groups with the commuting pairs in black, and beside them the line from $\frac12$ to $1$ with its points, which crowd towards $\frac12$. Close with $\texttt{x.grp.quiet.over-s3}$.
+
+  - id: what-fixes-every-layer-chain
+    question: What fixes every layer of a chain?
+    role: tangent
+    answer: >-
+      Take a chain of normal subgroups that leads from $G$ down to $\{e\}$ in $n\ge1$ steps, and all automorphisms that move each element of a term only within its coset of the next term. They form a nilpotent group of class at most $n-1$. So nilpotent groups arise as groups of symmetries.
+    opening: >-
+      A machine changes a string of eight bits. To each bit it adds, modulo $2$, some of the old bits before it, and which ones is fixed by the wiring. Let the machine run again and again on its own result. Choose a wiring, as wild as you like, and find a number of runs after which every string is back. Then take two machines with different wirings and run them in turn.
+    able:
+      - recognise a group of such symmetries and bound its class
+      - find the order of such a machine
+      - say when such a symmetry has to be the identity
+    needs:
+      nilpotent/what-commutators-commutators-obey: The lemma on three subgroups.
+      complements/twist: A group together with a group of its symmetries.
+      solvable/what-maximal-subgroups-know: If the orders have no common prime, such a symmetry is the identity.
+    atoms: [grp.nilpotent.stability-group-of-two-steps, grp.nilpotent.stability-group-nilpotent]
+    shows:
+      proofs: [grp.nilpotent.stability-group-nilpotent.proof-three-subgroups-in-the-holomorph]
+      examples: [grp.nilpotent.eg-stability-group-of-a-flag]
+      refutes: [grp.nilpotent.false-stability-group-abelian, grp.nilpotent.false-series-preserving-is-nilpotent]
+    leads:
+      sylow/flags: For a full chain of subspaces over a field with $p$ elements these symmetries form a Sylow subgroup.
+      complements/how-many: For a chain with two steps each symmetry is recorded by its displacement. This satisfies the equation that there counts complements.
+    note: >-
+      The machine is $1+N$ with $N^8=0$, and modulo $2$ its eighth power is $1+N^8=1$. So after eight runs the string is back whatever the wiring, and after fewer for some wirings. The wrong turn is that a symmetry is the identity if it does nothing on every layer. This is true if its order has no common prime with the order of the group. The machines show that it is false in general. The proof uses the lemma on three subgroups a second time, now inside the group that the symmetries form together with the group. The picture is the triangular matrix with its sinking diagonals, which now moves strings. Close with $\texttt{x.grp.nilpotent.stability-groups.14}$.

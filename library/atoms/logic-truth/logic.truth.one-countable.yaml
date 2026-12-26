@@ -1,0 +1,21 @@
+id: logic.truth.one-countable
+kind: statement
+cluster: logic-truth
+status: draft
+title: One countable world, one answer to every question
+gist: If a list of axioms has only infinite models and only one countable model up to names, it decides every sentence.
+body: |-
+  Let $T$ be a consistent set of sentences of a countable language. Suppose that $T$ has no finite model, and that any two countable models of $T$ are isomorphic. Then for every sentence $\varphi$ exactly one of $T\vdash\varphi$ and $T\vdash\neg\varphi$ holds.
+
+  So any two models of $T$, however large, have the same true sentences.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.consistent
+  capability: read
+  reason: Derivable from a set of sentences.
+- atom: logic.sentences.isomorphism
+  capability: read
+  reason: Isomorphic structures.

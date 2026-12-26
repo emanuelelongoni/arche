@@ -1,0 +1,38 @@
+id: logic.self.false-fixed-point-suffices.witness
+kind: witness
+cluster: logic-self
+status: draft
+title: A table of zeros
+gist: In a table with only one kind of entry a change of this entry cannot give a row.
+body: |-
+  *The example*
+
+  *Step 1.* Let $T=\{1,2\}$ and $K=\{0,1,2\}$, let all entries be $0$, and let $j$ exchange $0$ and $1$ and keep $2$. The changed diagonal is $1,1$, and all rows are $0,0$.
+
+  *What is true*
+
+  If the changed diagonal is a row, then the entry at the crossing is kept by $j$. So an entry that is kept is necessary, and it must stand at the right place in the table.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.self.false-fixed-point-suffices
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: compare
+  reason: What a row of a table is.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Let $T=\{1,2\}$ and $K=\{0,1,2\}$, let all entries be $0$, and let $j$ exchange $0$ and $1$ and keep $2$.
+  title: The table
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/Zeros.lean
+  declaration: Arche.Lessons.Next.N8Self.Zeros.table_of_zeros
+  scope: 'The table of zeros, the change that exchanges 0 and 1 and keeps 2, its changed diagonal 1, 1, and the
+    negation of the claim. T has two elements, written 0 and 1. From "What is true": if the changed diagonal is
+    a row, the entry at the crossing is kept.'

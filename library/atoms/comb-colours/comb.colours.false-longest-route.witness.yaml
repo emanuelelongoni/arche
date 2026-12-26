@@ -1,0 +1,35 @@
+id: comb.colours.false-longest-route.witness
+kind: witness
+cluster: comb-colours
+status: draft
+title: Round a triangle
+gist: If three edges run round a triangle, every vertex is the end of a path through all three.
+body: |-
+  *The example*
+
+  Take the triangle with the directed edges $1\to2$, $2\to3$, $3\to1$. The paths $2\to3\to1$, $3\to1\to2$ and $1\to2\to3$ end at $1$, $2$ and $3$. So every vertex gets the number $3$.
+
+  *Where the argument breaks*
+
+  For an edge $u\to v$ one would like to continue a longest path to $u$ by the vertex $v$. But the path may already have passed $v$. For some edge this happens exactly if the graph has a round trip. In the proof of [[comb.chromatic.gallai-roy]] one therefore keeps a largest set of directed edges without a round trip. An edge that was left out would close a round trip, and so its ends have different numbers too.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.colours.false-longest-route
+requires:
+- atom: comb.chromatic.gallai-roy
+  capability: compare
+  reason: A largest set of edges without a round trip repairs the argument.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Streets.lean
+  declaration: Arche.Lessons.Next.N7Colours.Streets.false_longest_route
+  scope: The directed triangle (vertices 0, 1, 2 with 0 for the vertex 3), the three paths, the number 3 at every
+    vertex, and the negation of the claim. Also that a longest path to the start of some edge has already passed
+    its end exactly if the directed graph has a round trip. The closing remark on the proof of Gallai and Roy is
+    not formalised here; it is a step in the certificate of that theorem.

@@ -1,0 +1,33 @@
+id: mod.lost.solutions
+kind: statement
+cluster: mod-lost
+status: draft
+title: Linear maps are solutions of equations
+gist: The linear maps from a module with given generators and relations into A are the solutions in A of the equations
+  that the relations write down.
+body: |-
+  Let $R$ be a ring with $1$, and let $M$ be a left $R$-module with generators $x_1,\dots,x_n$. Let the rows $(r_{i1},\dots,r_{in})$ with $i\in I$ generate the module of the relations between them. For a left $R$-module $A$ let
+  $$S(A)=\{(a_1,\dots,a_n)\in A^n:\ r_{i1}a_1+\dots+r_{in}a_n=0\text{ for all }i\in I\}.$$
+
+  (a) The map $\operatorname{Hom}(M,A)\to S(A)$, $u\mapsto(u(x_1),\dots,u(x_n))$, is bijective, and it carries sums to sums.
+
+  (b) Let $f:A\to B$ be linear. If $u$ belongs to $(a_1,\dots,a_n)$, then $fu$ belongs to $(f(a_1),\dots,f(a_n))$. So $f$ carries solutions in $A$ to solutions in $B$.
+
+  (c) Let $0\to A\xrightarrow fB\xrightarrow gC$ be exact. An element of $A^n$ is a solution if $f$ carries it to a solution. A solution in $B$ that $g$ carries to $0$ comes from exactly one solution in $A$.
+
+  For example $\operatorname{Hom}(\mathbb Z/m,A)$ corresponds to the elements $a\in A$ with $ma=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.first.presented
+  capability: apply
+  reason: A map may be prescribed on generators if it respects the relations.
+- atom: mod.exact.sequence
+  capability: read
+  reason: Exact sequences.
+relations:
+- relation: illuminates
+  target: mod.exact.hom
+  reason: Part (c) says in terms of equations what is kept there for maps out of M.

@@ -1,0 +1,30 @@
+id: x.nt.spread.waves
+kind: problem
+cluster: nt-spread
+status: draft
+title: A count that never settles down
+gist: A smooth function keeps the weighted average of the primes and still swings around the value one forever.
+body: |-
+  For real $x\ge1$ let $F(x)=x\bigl(1+\frac1{10}\sin\ln x\bigr)$. Prove the following.
+
+  (a) The function $F$ is strictly increasing.
+
+  (b) For every $x\ge1$ we have $\displaystyle\Bigl|\int_1^x\frac{F(t)}{t^2}\,dt-\ln x\Bigr|\le\frac15$.
+
+  (c) The quotient $\frac{F(x)}x$ has no limit for $x\to\infty$.
+
+  (d) In the proof of [[nt.spread.only-limit]] the function $\vartheta$ enters through the sum of $\frac{\vartheta(m)}{m(m+1)}$. What does $F$ show about this proof?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.spread.only-limit
+  capability: explain
+  reason: The problem shows why the argument there cannot prove that a limit exists.
+exercises:
+- atom: nt.spread.only-limit
+  capability: explain
+cue: named
+difficulty:
+- idea

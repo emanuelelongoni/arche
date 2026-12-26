@@ -1,0 +1,32 @@
+id: geo.circles.fourth-circle
+kind: statement
+cluster: geo-circles
+status: draft
+title: Three touching circles leave two places
+gist: Exactly two circles touch three circles that touch each other in three different points, and their two curvatures
+  add up to twice the sum of the other three.
+body: |-
+  Let $K_1,K_2,K_3$ be generalised circles such that each two of them touch, in three different points.
+
+  (a) There are oriented circles $v_1,v_2,v_3$ with $K_{v_i}=K_i$ and $\langle v_i,v_j\rangle=-1$ for $i\ne j$. They are determined up to one common sign.
+
+  (b) There is an oriented circle $d$ with $\langle d,v_i\rangle=0$ for $i=1,2,3$. It is determined up to its sign, and $K_d$ is the generalised circle through the three points of contact.
+
+  (c) Exactly two generalised circles other than $K_1,K_2,K_3$ touch all three. They belong to the vectors
+  $$u_+=v_1+v_2+v_3+2d,\qquad u_-=v_1+v_2+v_3-2d .$$
+  The inversion in $K_d$ exchanges them and carries each $K_i$ to itself.
+
+  (d) Let $k_i$ be the curvature of $v_i$ and $k_\pm$ that of $u_\pm$. Then
+  $$k_++k_-=2(k_1+k_2+k_3),\qquad\{k_+,k_-\}=\Bigl\{k_1+k_2+k_3\pm2\sqrt{k_1k_2+k_2k_3+k_3k_1}\Bigr\}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.oriented
+  capability: read
+  reason: Circles with a side are vectors, and the curvature is the first entry.
+relations:
+- relation: illuminates
+  target: geo.inversion.descartes
+  reason: The exchange of one circle there is the step from one of the two places to the other.

@@ -43,5 +43,13 @@ requires:
   reason: Preservation of convexity by intersections makes the hull the least closed superset.
 - atom: grp.order.algebraic-closure-operator
   capability: apply
-  reason: Closure under rules with two premises gives an algebraic closure, also visible from the finite
-    combinations.
+  reason: Closure under rules with two premises gives an algebraic closure, also visible from the finite combinations.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ConvexPlaneSets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ConvexPlaneSets.convex_sets
+  scope: 'All three statements for the plane, with the hull as the intersection of all convex supersets, the convex
+    sets as the closed sets of the rules with at most two premises, and the hull as an algebraic closure operator
+    (it is the union of the hulls of the finite subsets). Statements 1 and 3 are proved for every real vector space,
+    so for every R^n, and statement 2 also for two different coordinate axes of R^n, which needs n at least 2. The
+    proof is that of the prose: two lists of points are joined for convexity, and induction on the number of points
+    splits off the last one; algebraicity is by the direct argument from finite combinations.'

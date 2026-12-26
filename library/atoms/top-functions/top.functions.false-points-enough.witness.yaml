@@ -1,0 +1,62 @@
+id: top.functions.false-points-enough.witness
+kind: witness
+cluster: top-functions
+status: draft
+title: A line on which the fractions one over n do not tend to zero
+gist: More open sets are added around zero, and the continuous functions remain the same.
+body: |-
+  *The space*
+
+  Let $K=\{1,\frac12,\frac13,\dots\}$. On $\mathbb R$ call a set open if it is a union of open intervals $(a,b)$ and of sets $(a,b)\setminus K$. Intersections of two such sets are of the same kind, so this is a topology. It contains all usual open sets. So each function that is continuous in the usual sense is continuous here, and functions such as $x\mapsto\min(1,|x-p|)$ tell any two points apart.
+
+  *Zero and the sequence*
+
+  The set $\mathbb R\setminus K$ is open: it is the union of the sets $(-n,n)\setminus K$. It contains $0$ and no $\frac1n$. So the sequence $\frac1n$ does not converge to $0$ in $X$.
+
+  *No function sees this*
+
+  Let $f:X\to\mathbb R$ be continuous. Then $f(\frac1n)\to f(0)$. Let $\delta>0$. An open set that contains $0$ contains some $(-\varepsilon,\varepsilon)\setminus K$. So there is $\varepsilon>0$ with $|f(y)-f(0)|<\delta$ for all $y\in(-\varepsilon,\varepsilon)\setminus K$. Let $\frac1n<\varepsilon$. An open set that contains $\frac1n\in K$ contains a whole interval around $\frac1n$. So $|f(y)-f(\frac1n)|<\delta$ for all $y$ in such an interval. As $K$ is countable, this interval contains points $y\in(-\varepsilon,\varepsilon)\setminus K$. For such a $y$ both inequalities hold, and $|f(\frac1n)-f(0)|<2\delta$.
+
+  *The functions are the old ones*
+
+  Every continuous $f:X\to\mathbb R$ is continuous in the usual sense. At $0$ this has just been shown: for $|y|<\varepsilon$ we have $|f(y)-f(0)|<2\delta$, whether $y$ is in $K$ or not. Let $p\ne0$. Some interval around $p$ contains no point of $K$ except perhaps $p$ itself. So each open set of $X$ that contains $p$ contains an interval around $p$, and $f$ is continuous at $p$ in the usual sense. The functions know the usual line, and nothing of the new open sets.
+
+  *No cube contains it*
+
+  Suppose that $e:X\to[0,1]^I$ is an embedding. Each coordinate of $e$ is a continuous function on $X$. So $e(\frac1n)$ converges to $e(0)$ in each coordinate, hence in the cube by [[top.built.product-map]] (e). As $e$ is an embedding, $\frac1n$ would converge to $0$ in $X$. This is false.
+
+  *What fails*
+
+  The closed set $K$ and the point $0$ cannot be told apart. A continuous function that is $0$ on $K$ is $0$ at $0$ too. The space is a Hausdorff space that is not completely regular.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.functions.false-points-enough
+requires:
+- atom: top.built.product-map
+  capability: apply
+  reason: A sequence in a cube converges if each coordinate does.
+parts:
+- id: the-space
+  title: The space
+- id: zero-and-the-sequence
+  title: Zero and the sequence
+- id: no-function-sees-this
+  title: No function sees this
+- id: the-functions-are-the-old-ones
+  title: The functions are the old ones
+- id: no-cube-contains-it
+  title: No cube contains it
+- id: what-fails
+  title: What fails
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/FalsePoints.lean
+  declaration: Arche.Lessons.Next.N4Functions.FalsePoints.false_points_enough
+  scope: 'The refutation in full, with the topology defined as the unions of intervals (a,b) and of sets (a,b) minus
+    K: functions min(1,|x-p|) tell points apart, 1/n does not converge to 0, f(1/n) tends to f(0) for every continuous
+    real f by the two estimates of the prose, so no map to a cube is an embedding. A real function is continuous
+    for the new topology if and only if it is continuous in the usual sense: at 0 by the same two estimates, at
+    p other than 0 by an interval around p that contains no point of K except perhaps p. The last paragraph is included:
+    K is closed, a continuous function that is 0 on K is 0 at 0, and the space is Hausdorff and not completely regular.
+    That an interval contains points outside K is proved, as in the prose, by countability of K.'

@@ -1,0 +1,21 @@
+id: fld.radical.unsolvable-neighbour
+kind: statement
+cluster: fld-radicals
+status: draft
+title: An equation of degree five with all 120 symmetries
+gist: The group of one simple quintic consists of all permutations of its roots, so none of its roots can be written
+  with radicals.
+body: The group of $x^5-5x+1$ over $\mathbb Q$ consists of all $120$ permutations of the five complex roots. No
+  root of this polynomial lies in a field that one reaches from $\mathbb Q$ by adjoining radicals.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.radicals
+  capability: read
+  reason: Which equations are solvable by radicals.
+relations:
+- relation: illuminates
+  target: fld.galois.quintic
+  reason: The same argument for another equation.

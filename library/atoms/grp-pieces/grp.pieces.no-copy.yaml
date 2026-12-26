@@ -1,0 +1,32 @@
+id: grp.pieces.no-copy
+kind: statement
+cluster: grp-pieces
+status: draft
+title: A group with last pieces is no copy of a part of itself
+gist: A group with a composition series is not isomorphic to a quotient by a non-trivial normal subgroup, nor to
+  a proper subnormal subgroup.
+body: |-
+  (a) Let $G$ have a composition series and let $N\ne1$ be a normal subgroup. Then $G/N$ is not isomorphic to $G$.
+
+  (b) Let $G$ have a composition series and let $H\ne G$ be a subnormal subgroup. Then $H$ is not isomorphic to $G$.
+
+  (c) In (b) the word subnormal is needed. The group of the even permutations of $\{1,2,3,\dots\}$ that move only finitely many points is simple, and it is isomorphic to its subgroup of the permutations that fix the point $1$.
+
+  (d) There is no converse. The group $\mathbb Q$ has no composition series, but it is isomorphic neither to a quotient $\mathbb Q/N$ with $N\ne0$ nor to a subgroup $H\ne\mathbb Q$.
+
+  For example, $\mathbb Z$ has no composition series by (b), because $2\mathbb Z\cong\mathbb Z$. The group of all complex numbers $z$ with $z^{2^n}=1$ for some $n$ has none by (a), because squaring maps it onto itself with the kernel $\{1,-1\}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Routes that cannot be refined.
+relations:
+- relation: illuminates
+  target: grp.series.composition-series-iff-chain-conditions
+  reason: A copy of the whole in a part gives a chain that never ends.
+- relation: illuminates
+  target: grp.series.false-every-group-has-a-composition-series
+  reason: The integers fail this test.

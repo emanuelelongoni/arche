@@ -1,0 +1,54 @@
+id: x.geo.circles.fractions.solution
+kind: solution
+cluster: geo-circles
+status: draft
+title: One square and one unit
+gist: The square of the distance of two centres exceeds the square of the sum of the radii by a whole number minus
+  one, divided by a square.
+body: |-
+  *The answer*
+
+  (b) The circle of $\frac{p+r}{q+s}$.
+
+  *The argument*
+
+  *Step 1.* Let $\delta$ be the distance of the centres of the two circles and $\sigma$ the sum of their radii. Then
+  $$\delta^2-\sigma^2=\left(\frac pq-\frac rs\right)^2+\left(\frac1{2q^2}-\frac1{2s^2}\right)^2-\left(\frac1{2q^2}+\frac1{2s^2}\right)^2=\frac{(ps-qr)^2-1}{q^2s^2}.$$
+  The integer $ps-qr$ is not $0$, because the fractions are different. So $\delta\ge\sigma$, and the open discs have no common point. The circles touch exactly for $\delta=\sigma$, that is, for $(ps-qr)^2=1$. They cannot touch in another way, because neither disc contains the other.
+
+  *Step 2.* If $ps-qr=\pm1$, the circle of $\frac{p+r}{q+s}$ touches both. We have $(p+r)q-(q+s)p=rq-sp=\mp1$, and $(p+r)s-(q+s)r=ps-qr=\pm1$. So the fraction is in lowest terms, and by the first step its circle touches both others. It touches the real line at $\frac{p+r}{q+s}$, which is between $\frac pq$ and $\frac rs$. By [[geo.circles.fourth-circle]] only two circles or lines touch the real line and both given circles, and the other one touches the real line outside this interval, or is not of this kind. So there is only one answer.
+
+  This is seen as follows. For $q\ne s$ the other circle is that of $\frac{p-r}{q-s}$, by the first step, because $(p-r)q-(q-s)p=ps-qr$ and $(p-r)s-(q-s)r=ps-qr$. It does not stand between them: for a fraction $\frac mn$ between $\frac pq$ and $\frac rs$ the numbers $mq-np$ and $ms-nr$ have opposite signs, and for $m=p-r$, $n=q-s$ they are equal. For $q=s$ we have $q=1$, and the other one is the line at the height $1$. $\blacksquare$
+
+  *Remarks*
+
+  The curvatures of the two circles, of the real line and of the new circle are $2q^2$, $2s^2$, $0$ and $2(q+s)^2$. This is the formula of [[geo.circles.fourth-circle]], since $2q^2+2s^2+2\sqrt{4q^2s^2}=2(q+s)^2$. The other place belongs to $2(q-s)^2$. For $q=s=1$ it is the line at the height $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.circles.fractions
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\delta$ be the distance of the centres of the two circles and $\sigma$ the sum of their radii.
+  title: The distance of two centres
+- id: s2
+  output: If $ps-qr=\pm1$, the circle of $\frac{p+r}{q+s}$ touches both.
+  title: The circle between them
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/Fractions.lean
+  declaration: Arche.Lessons.Next.N10Circles.Fractions.fractions
+  scope: 'Parts (a) and (b), for integers p, q with q > 0 and no common factor; in (b) the circle over (p+r)/(q+s)
+    is the only one of this kind that touches both circles and the real line strictly between the two points. The
+    other place, which the prose only describes, is worked out: the circle over (p-r)/(q-s), or the line of height
+    1. Of the remarks the formula for the curvature 2(q+s)^2 is stated in the theorem; the curvature 2(q-s)^2 of
+    the other place is not.'

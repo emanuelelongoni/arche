@@ -25,8 +25,27 @@ annotations:
   - Left cancellation, finiteness, and the laws of exponents in a monoid.
   packaging:
   - Direct; the pigeonhole principle on the list of powers.
+techniques:
+- atom: tech.more-things-than-places
+  citation: The $N+1$ powers $a,a^2,\dots,a^{N+1}$ lie in a monoid with $N$ elements, so two of them are equal.
+    Cancelling the shorter one gives a power of $a$ equal to $e$.
+  distance: 1
+  span: whole
+- atom: tech.pigeonhole-on-powers
+  citation: In a finite monoid two powers $a^i=a^j$ with $j<i$ coincide. Cancelling $a^j$ gives $a^{i-j}=e$, and
+    the power just before is the inverse of $a$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.powers-in-a-monoid
   capability: apply
-  reason: Split the longer power at the shorter one and multiply a by the preceding power to obtain both
-    inverse equations.
+  reason: Split the longer power at the shorter one and multiply a by the preceding power to obtain both inverse
+    equations.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteCancellation.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteCancellation.monoid_powers_repeat
+  scope: 'The same theorem, for both laws, for left cancellation alone and for right cancellation alone, by the
+    pigeonhole principle on the powers a, ..., a^(N+1): cancelling the shorter of two equal powers gives a^k = e
+    with k at least 1, and a^(k-1) is the inverse. Right cancellation is treated in the opposite monoid. The remarks
+    of the statement on dropping finiteness or the identity, which belong to other atoms, and the historical remark
+    are left out.'

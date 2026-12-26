@@ -1,0 +1,110 @@
+id: tech.iterate-until-it-settles
+kind: technique
+cluster: techniques
+status: draft
+title: Repeat a step until it settles
+gist: Write the thing wanted as something that a step leaves unchanged. Start anywhere, repeat the step, and show that
+  the results converge.
+body: |-
+  *What one sees*
+
+  The unknown stands on both sides of an equation, as in $x=\cos x$. It is not clear how to solve for it. But the right side can be calculated for every guess, and the result is again a possible guess. On a calculator, set to radians, type any number and press the cosine key again and again. The display comes to rest near $0.739$. That number is the solution, because the key no longer changes it.
+
+  *The move*
+
+  (a) Write the condition as $x=T(x)$. The solutions are then the things that the step $T$ leaves unchanged.
+
+  (b) Say where the guesses live, and check that $T$ leads from this place into itself.
+
+  (c) Choose a distance, or an order, in which the results of repeated steps settle. If all distances shrink by a fixed factor $q<1$ and the space is complete and not empty, this is [[ana.contract.banach]]. It is enough that some power of $T$ shrinks distances in this way [[ana.contract.power]].
+
+  (d) Show that the limit is left unchanged. If $T$ is continuous, this follows from $x_{n+1}=T(x_n)$.
+
+  The hard steps are (a) and (c). The same equation can be written as $x=T(x)$ in many ways, and some of them do not settle. Look for a form in which an error in $x$ enters the right side only weakly: multiplied by something small, or integrated.
+
+  *The same move in different places*
+
+  | | The step | Why it settles | What the end satisfies |
+  |---|---|---|---|
+  | [[prob.finite.galton-watson.proof|The chance that a family dies out]] | from $q$ to $f(q)$, starting with $0$ | the numbers increase and stay at most $1$ | $q=f(q)$ |
+  | [[nt.local-fields.hensel.proof|A root near an approximate root]] | from $a$ to $a-\frac{f(a)}{f'(a)}$ | $f(a)$ is divisible by higher and higher powers | $f(b)=0$ |
+  | [[lin.positive.perron.proof-by-oscillation|A direction kept by a positive matrix]] | apply $A$, then divide by $\rho$ | the entries' growth factors draw together by a fixed factor | $Av=\rho v$ |
+  | [[ana.contract.picard.proof|A motion with given speeds]] | integrate the speeds along the guess | after $k$ rounds the bound contains $\frac1{k!}$ | it is the integral of its own speeds |
+  | [[top.hyperbolic-dynamics.shadowing.proof|A true orbit beside a false one]] | correct all points at the same time | differences shrink by the factor $\lambda+\varepsilon$ | each point is the image of the one before |
+
+  In the first row nothing shrinks by a fixed factor. An increasing sequence with an upper bound is enough there. In the other rows an error is made smaller in each round, or after several rounds.
+
+  *Where it fails*
+
+  *In step (c) the results may go round in a circle.* Let the step exchange the two entries of $(1,0)$. The results are $(1,0)$, $(0,1)$, $(1,0)$ and so on. There is something that the step leaves unchanged, namely $(\frac12,\frac12)$, but repetition does not lead to it from here. See [[lin.positive.false-convergence.witness]].
+
+  *In step (c) small steps are not enough.* Let $T(x)=\sqrt{1+x^2}$ on the real line. Any two different points come closer to each other. Starting with $0$ one gets $1,\sqrt2,\sqrt3,\ldots$. The steps tend to $0$, but the sequence grows beyond every bound. No number is left unchanged, because $T(x)>x$ for all $x$. What is missing is one factor $q<1$ for all points. See [[ana.contract.false-weak.witness]].
+
+  *In step (d) the limit may still move.* On $[0,1]$ let $T(x)=\frac x2$ for $x>0$ and $T(0)=1$. Starting with $1$ one gets $1,\frac12,\frac14,\ldots$ with the limit $0$. But $T(0)=1$. The step is not continuous at $0$.
+
+  *Not the same*
+
+  Ask whether the process stops. If a number or a chain must become constant after finitely many rounds, see [[tech.iterate-until-the-chain-stabilises]]. If finished parts are kept and a new part is added in every round, see [[tech.solve-for-one-piece-at-a-time]]. If the approximations do not come from one another, see [[tech.approach-and-take-the-limit]].
+
+  *Try it*
+
+  In each case write the unknown as something that a step leaves unchanged, and say what makes the step harmless in the long run.
+
+  - [[ana.contract.volterra]]: an integral equation in which the kernel may be large. The step may stretch distances at first. What happens after many rounds?
+  - [[ana.contract.perturbation]]: an operator close to an invertible one is invertible. Which part of the equation should stay on the left?
+  - [[ana.contract.inverse-function]]: near a point with invertible derivative one can solve $f(x)=y$. How would you correct a wrong guess for $x$?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.contract.banach
+- ana.contract.false-weak.witness
+- ana.contract.inverse-function
+- ana.contract.perturbation
+- ana.contract.picard.proof
+- ana.contract.power
+- ana.contract.volterra
+- lin.positive.false-convergence.witness
+- lin.positive.perron.proof-by-oscillation
+- nt.local-fields.hensel.proof
+- prob.finite.galton-watson.proof
+- tech.approach-and-take-the-limit
+- tech.iterate-until-the-chain-stabilises
+- tech.solve-for-one-piece-at-a-time
+- top.hyperbolic-dynamics.shadowing.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.iterate-until-it-settles
+  name: Repeat a step until it settles
+  cue: The thing wanted is left unchanged by some step that one can carry out anywhere.
+  move: Write the thing wanted as something that a step leaves unchanged. Start anywhere, repeat the step, and show that
+    the results converge.
+  near:
+  - tech.approach-and-take-the-limit
+  - tech.iterate-until-the-chain-stabilises
+  - tech.solve-for-one-piece-at-a-time
+relations:
+- relation: confusable-with
+  target: tech.approach-and-take-the-limit
+  reason: There the approximations may be chosen one by one, each in its own way. Here a single step makes each one from
+    the one before.
+- relation: confusable-with
+  target: tech.iterate-until-the-chain-stabilises
+  reason: There the process stops after finitely many rounds, because something cannot grow or fall for ever. Here it
+    may never stop, and only its limit is at rest.
+- relation: confusable-with
+  target: tech.solve-for-one-piece-at-a-time
+  reason: There a piece that has been found is never touched again. Here every round changes the whole guess a little.

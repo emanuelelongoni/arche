@@ -18,17 +18,17 @@ source:
   last: 444
 cited_uses:
 - atom: grp.nilpotent.commutator-subgroup-basics
-  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
-    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.nilpotent-group]],
+    [[grp.solvable.derived-series]].'
 - atom: grp.nilpotent.commutators-of-series-terms
-  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
-    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.nilpotent-group]],
+    [[grp.solvable.derived-series]].'
 - atom: grp.nilpotent.nilpotent-group
-  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
-    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.nilpotent-group]],
+    [[grp.solvable.derived-series]].'
 - atom: grp.solvable.derived-series
-  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
-    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.nilpotent-group]],
+    [[grp.solvable.derived-series]].'
 proves: grp.nilpotent.derived-length-bound
 scope_review: reconciled
 references:
@@ -43,8 +43,8 @@ annotations:
     [[grp.solvable.derived-series]].'
   packaging:
   - 'Induction on $k$, then arithmetic. No second proof is given: the weaker inclusion $G^{(k)} \le \gamma_{k+1}$
-    of [[grp.nilpotent.nilpotent-implies-solvable]] needs nothing from this lesson, and the present one
-    is exactly as strong as the theorem it quotes.'
+    of [[grp.nilpotent.nilpotent-implies-solvable]] needs nothing from this lesson, and the present one is exactly
+    as strong as the theorem it quotes.'
 requires:
 - atom: grp.solvable.derived-series
   capability: apply
@@ -58,3 +58,11 @@ requires:
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: The lower series terminates at the index given by the nilpotency class.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/DerivedLengthBound.lean
+  declaration: Arche.Lessons.Nilpotent.DerivedLengthBound.square_the_index
+  scope: For every group, the inclusion of the k-th derived subgroup in the term of index 2^k of the lower central
+    series (numbered from 1), by the induction of the prose; then the bound on the derived length of a nilpotent
+    group of class c at least 1, its values for c up to 15, the inclusion of G'' in the fourth term, and the commutativity
+    of G' in class at most 3. That the bound is attained for every c, and that it is not always attained, are statements
+    the text refers elsewhere for, and are not formalised.

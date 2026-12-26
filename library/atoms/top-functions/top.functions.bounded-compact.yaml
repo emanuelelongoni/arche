@@ -1,0 +1,25 @@
+id: top.functions.bounded-compact
+kind: statement
+cluster: top-functions
+status: draft
+title: A metric space is compact exactly if its functions are bounded
+gist: In a metric space that is not compact one can prescribe any values along some sequence, so some continuous
+  function is unbounded.
+body: |-
+  Let $X$ be a metric space.
+
+  (a) If $X$ is not compact, there is a sequence of different points $x_1,x_2,\dots$ of $X$ such that for all real numbers $c_1,c_2,\dots$ there is a continuous function $f:X\to\mathbb R$ with $f(x_n)=c_n$ for every $n$.
+
+  (b) $X$ is compact if and only if every continuous function $X\to\mathbb R$ is bounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Compactness is used with sequences here.
+relations:
+- relation: illuminates
+  target: top.compact.three-forms
+  reason: Another form of compactness for metric spaces, by functions.

@@ -17,7 +17,7 @@ How to read the columns is explained in [README.md](README.md).
 | Gödel's incompleteness theorems | MSc | O-C1.2 | 25 | – | one-argument | 0 of 3 | outline |  |
 | Axiomatic set theory, constructible sets, forcing | MSc | O-C1.4; P3 The Continuum Hypothesis | 31 | – | forcing, real-sets | 0 of 7 | outline | large cardinals, determinacy as a theorem of set theory |
 | Computable functions, degrees of unsolvability | BSc | C-II Automata; M-18.515 | 32 | – | no-procedure, degrees, one-argument | 0 of 8 | outline |  |
-| Automata and formal languages | BSc | C-II Automata; M-18.404 | 14 | – | finite-memory | 0 of 3 | outline |  |
+| Automata and formal languages | BSc | C-II Automata; M-18.404 | 14 | finite-memory | – | 0 of 12 | in part |  |
 | Complexity: P, NP, randomness, proofs | BSc | M-18.404, 18.405 | 49 | – | hard, lower, coins-help, convince | 0 of 12 | outline | the PCP theorem |
 | Type theory and proofs as programs | MSc | P3 Homotopy Type Theory | 30 | proof-objects | proofs-programs | 6 of 9 | in part | higher inductive types |
 
@@ -29,7 +29,7 @@ How to read the columns is explained in [README.md](README.md).
 | Linear systems, elimination, rank | BSc | C-IA Vectors and Matrices; O-M1 | 20 | elimination, rank | – | 9 of 9 | written |  |
 | Determinant and trace | BSc | C-IB Linear Algebra | 10 | determinant | – | 6 of 6 | written |  |
 | Eigenvalues, minimal polynomial, Cayley–Hamilton | BSc | C-IB Linear Algebra; O-A0 | 30 | invariant, annihilate | – | 10 of 10 | written |  |
-| Jordan and rational canonical form | BSc | C-IB Linear Algebra; O-A0 | 18 | – | canonical | 0 of 4 | outline |  |
+| Jordan and rational canonical form | BSc | C-IB Linear Algebra; O-A0 | 18 | canonical | – | 0 of 6 | in part |  |
 | Inner products, Gram–Schmidt, spectral theorem | BSc | C-IB Linear Algebra; O-A0 | 25 | nearest, spectral | – | 11 of 11 | written |  |
 | Singular values, least squares, low rank | BSc | O-A7; M-18.065 | 9 | – | svd | 0 of 2 | outline |  |
 | Bilinear, quadratic and hermitian forms | BSc | C-IB Linear Algebra | 24 | – | quadratic, witt, symplectic | 0 of 6 | outline |  |
@@ -41,13 +41,13 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Groups, subgroups, cosets, quotients, homomorphisms | BSc | C-IA Groups; O-M1 | 561 | group-laws, subgroups, cyclic, fibres, index, quotient-group, homs | – | 41 of 41 | written |  |
+| Groups, subgroups, cosets, quotients, homomorphisms | BSc | C-IA Groups; O-M1 | 563 | group-laws, subgroups, cyclic, fibres, index, quotient-group, homs | – | 41 of 41 | written |  |
 | Group actions, orbits, conjugacy | BSc | C-IA Groups; O-M1 | 149 | coset-actions, orbit-counting, fixed-points | – | 15 of 15 | written |  |
-| Permutations, sign, simplicity of A_n | BSc | C-IB Groups, Rings and Modules | 132 | cycles | alternating | 5 of 10 | in part |  |
+| Permutations, sign, simplicity of A_n | BSc | C-IB Groups, Rings and Modules | 133 | cycles, alternating | – | 5 of 10 | in part |  |
 | Sylow theorems, small groups | BSc | C-IB Groups, Rings and Modules; O-ASO Group Theory | 312 | sylow, small-groups | – | 13 of 13 | written |  |
 | Finitely generated abelian groups | BSc | C-IB Groups, Rings and Modules | 111 | – | fg-abelian | 0 of 7 | outline |  |
 | Composition series, soluble and nilpotent groups | BSc | O-ASO Group Theory; O-C2.4 | 316 | – | jordan-holder, solvable, nilpotent | 0 of 22 | outline |  |
-| Free groups, presentations, amalgams, trees | MSc | O-B3.5; O-C2.4; O-C3.2 | 198 | – | free, presentations, trees | 0 of 18 | outline |  |
+| Free groups, presentations, amalgams, trees | MSc | O-B3.5; O-C2.4; O-C3.2 | 198 | free | presentations, trees | 0 of 20 | in part |  |
 | Geometric group theory: growth, hyperbolic, amenable | MSc | O-C3.2 | 46 | – | shape, negative, amenable | 0 of 12 | outline |  |
 | Representations and characters of finite groups | BSc | C-II Representation Theory; O-B2.1 | 22 | – | complete-reducibility, characters, induction | 0 of 12 | outline |  |
 | Representations of symmetric groups | MSc | P3 Representation Theory of the Symmetric Group | 17 | – | symmetric-reps, tableaux | 0 of 6 | outline |  |
@@ -63,9 +63,9 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Rings, ideals, quotients, fields of fractions | BSc | C-IB Groups, Rings and Modules; O-A3 | 88 | ring-actions, ideal-points, kill, first-rings, split-ring | – | 26 of 26 | written |  |
-| Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 5 of 33 | in part |  |
+| Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 13 of 33 | in part |  |
 | Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | – | modules-first, pid-modules | 0 of 5 | outline |  |
-| Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, spectrum | noetherian, integral, nullstellensatz | 0 of 24 | in part |  |
+| Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, spectrum | noetherian, integral, nullstellensatz | 4 of 24 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
 | Noncommutative rings, semisimple algebras | MSc | O-C2.5; P3 Topics in Non-commutative Algebra | 31 | – | semisimple, radical, weyl, ore, brauer | 0 of 11 | outline |  |
 | Exact sequences, resolutions, Ext and Tor | MSc | O-C2.2 | 35 | sequences | exact, extensions-modules, resolutions | 5 of 14 | in part |  |
@@ -98,7 +98,7 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Real numbers, sequences, series | BSc | C-IA Analysis I; O-M2 | 45 | line-gaps, series, nearness | – | 11 of 11 | written |  |
-| Continuity on an interval | BSc | C-IA Analysis I; O-M2 | 12 | – | continuity | 0 of 3 | outline |  |
+| Continuity on an interval | BSc | C-IA Analysis I; O-M2 | 12 | continuity | – | 2 of 4 | in part |  |
 | Derivative in one variable, Taylor's theorem | BSc | C-IA Analysis I; O-M2 | 14 | derivative-first | – | 3 of 3 | written |  |
 | Riemann integral | BSc | C-IA Analysis I; O-M2 | 15 | riemann-integral | – | 3 of 3 | written |  |
 | Uniform convergence, Weierstrass approximation | BSc | C-IB Analysis II; C-II Topics in Analysis | 24 | exchange | function-limits | 3 of 5 | in part |  |
@@ -112,9 +112,9 @@ How to read the columns is explained in [README.md](README.md).
 | Boundary value problems, Sturm–Liouville, Green's functions | BSc | C-IB Methods; O-A6 | 2 | – | two-ends | 0 of 3 | outline | the general theory: Green's function, expansion in eigenfunctions, Frobenius's method, special functions |
 | Measure and Lebesgue integral | BSc | C-II Probability and Measure; O-A4; M-18.125 | 43 | – | measure, limit-integral, averages | 0 of 9 | outline |  |
 | Lp spaces, maximal function | MSc | O-B4.5; C-II Analysis of Functions | 26 | – | averages, limit-integral, multipliers | 0 of 9 | outline |  |
-| Complex analysis: Cauchy, residues | BSc | C-IB Complex Analysis; O-A2.2 | 42 | – | holomorphic, residues, continuation, conformal, zeros | 0 of 21 | outline |  |
+| Complex analysis: Cauchy, residues | BSc | C-IB Complex Analysis; O-A2.2 | 42 | holomorphic | residues, continuation, conformal, zeros | 1 of 23 | in part |  |
 | Laplace transform, inversion by contours | BSc | C-IB Complex Methods; O-ASO Integral Transforms; M-18.03 | 0 | – | to-algebra | 0 of 2 | outline without atoms | everything, though Watson's lemma is here |
-| Fourier series and transform | BSc | C-IB Methods; O-M5; O-C4.7; M-18.103 | 27 | – | fourier-series, fourier-converge, fourier-transform, uncertainty | 0 of 12 | outline |  |
+| Fourier series and transform | BSc | C-IB Methods; O-M5; O-C4.7; M-18.103 | 27 | fourier-series | fourier-converge, fourier-transform, uncertainty | 0 of 15 | in part |  |
 | Harmonic analysis: singular integrals, multipliers | MSc | M-18.155; O-C4.7 | 19 | – | multipliers, oscillation | 0 of 7 | outline |  |
 | Banach and Hilbert spaces, the great theorems | BSc | C-II Linear Analysis; O-B4.1; O-B4.2 | 30 | operators | banach, compact-operators | 4 of 11 | in part |  |
 | Weak topologies, reflexivity, geometry of Banach spaces | MSc | O-C4.1; P3 Functional Analysis | 11 | – | banach | 0 of 4 | outline | uniform convexity, Schauder bases |
@@ -139,7 +139,7 @@ How to read the columns is explained in [README.md](README.md).
 | Calculus of variations | BSc | C-IB Variational Principles; O-ASO Calculus of Variations | 10 | – | best-function, action | 0 of 5 | outline |  |
 | Optimal control, dynamic programming | MSc | O-C8.7 | 14 | – | control | 0 of 3 | outline | Bellman's equation, Hamilton–Jacobi–Bellman, random control |
 | Optimal transport and gradient flows | MSc | O-C4.9 | 0 | – | cheapest-heap | 0 of 3 | outline without atoms | everything |
-| Dynamical systems: phase plane, stability, bifurcation, chaos | BSc | C-II Dynamical Systems; O-B5.6; M-18.385 | 56 | – | fixed, plane-flow, interval, circle, symbols, hyperbolic-dyn | 0 of 14 | outline | centre manifolds and normal forms |
+| Dynamical systems: phase plane, stability, bifurcation, chaos | BSc | C-II Dynamical Systems; O-B5.6; M-18.385 | 56 | fixed | plane-flow, interval, circle, symbols, hyperbolic-dyn | 0 of 22 | in part | centre manifolds and normal forms |
 | Ergodic theory | MSc | M-18.118 | 11 | – | return, ergodic, entropy-dyn | 0 of 7 | outline |  |
 | Integrable systems, solitons | MSc | C-II Integrable Systems | 0 | – | solitons | 0 of 2 | outline without atoms | everything: Lax pairs, the Korteweg–de Vries equation, inverse scattering |
 
@@ -148,9 +148,9 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Interpolation, quadrature, orthogonal polynomials | BSc | C-IB Numerical Analysis; O-A7; M-18.330 | 17 | – | orthogonal-polys | 0 of 3 | outline | the error of quadrature rules (Peano's kernel) |
-| Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | – | numerics, large-systems | 0 of 6 | outline | backward stability, QR by reflections, pivoting |
-| Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | – | large-systems, optimise | 0 of 5 | outline | Jacobi and Gauss–Seidel, GMRES, preconditioning |
-| Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | – | large-systems | 0 of 3 | outline | the QR algorithm |
+| Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | numerics | – | 0 of 6 | in part | backward stability, QR by reflections, pivoting |
+| Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | numerics | optimise | 0 of 8 | in part | Jacobi and Gauss–Seidel, GMRES, preconditioning |
+| Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | numerics | – | 0 of 6 | in part | the QR algorithm |
 | Numerical solution of ordinary differential equations | BSc | C-IB Numerical Analysis; O-A7 | 1 | – | small-steps | 0 of 3 | outline | Runge–Kutta and multistep methods, Dahlquist's theorem, stiff equations |
 | Finite differences and spectral methods | BSc | C-II Numerical Analysis; O-B6.1; M-18.303 | 1 | – | grid | 0 of 3 | outline | everything: consistency, stability and convergence, the condition of Courant, Friedrichs and Lewy |
 | Finite elements | MSc | O-C6.4 | 1 | – | finite-pieces | 0 of 2 | outline | everything built on Lax–Milgram: Céa's lemma, error estimates |
@@ -162,7 +162,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Discrete probability, expectation, generating functions | BSc | C-IA Probability; O-M3 | 23 | – | independence | 0 of 3 | outline |  |
+| Discrete probability, expectation, generating functions | BSc | C-IA Probability; O-M3 | 23 | independence | – | 0 of 6 | in part |  |
 | Continuous random variables, joint laws, central limit theorem | BSc | C-IA Probability; O-A8 | 27 | – | bell, gaussian-vectors, rare | 0 of 9 | outline | the first words: density, transformed variables, conditional density |
 | Markov chains | BSc | C-IB Markov Chains; O-A8 | 22 | – | walks, chains | 0 of 6 | outline |  |
 | Poisson process, queues, renewal | BSc | C-II Applied Probability; O-SB3.1 | 10 | – | jumps | 0 of 2 | outline | networks of queues, spatial Poisson processes |
@@ -186,7 +186,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Topological spaces, compactness, connectedness | BSc | C-IB Topological Spaces; O-A5 | 73 | opens, without-distance, gluing-spaces, convergence | compact, connected | 22 of 31 | in part |  |
+| Topological spaces, compactness, connectedness | BSc | C-IB Topological Spaces; O-A5 | 73 | opens, without-distance, gluing-spaces, compact, convergence | connected | 22 of 34 | in part |  |
 | Separation, metrisation, compactification | MSc | O-C1.3 | 28 | – | functions-enough, function-spaces, recognise | 0 of 9 | outline |  |
 | Fundamental group and covering spaces | BSc | C-II Algebraic Topology; O-B3.5 | 48 | – | loops-first, van-kampen, coverings | 0 of 10 | outline |  |
 | Classification of surfaces | BSc | C-IB Topological Spaces; O-B3.2 | 8 | – | surfaces, euler | 0 of 5 | outline |  |
@@ -203,7 +203,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions | triangle, rotations | 11 of 21 | in part |  |
+| Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, rotations | triangle | 11 of 21 | in part |  |
 | Projective geometry, conics | BSc | O-A13 | 31 | projective | conics | 6 of 10 | in part |  |
 | Spherical and hyperbolic geometry | BSc | C-IB Geometry; O-B3.2 | 23 | – | hyperbolic, circles | 0 of 7 | outline |  |
 | Curves and surfaces in space | BSc | C-II Differential Geometry; O-B3.2; M-18.950 | 20 | – | curves, inside-surface | 0 of 7 | outline | minimal surfaces beyond soap films of revolution |
@@ -244,7 +244,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Mechanics: Lagrange, Hamilton | BSc | C-II Classical Dynamics; O-B7.1 | 22 | – | action, conserved | 0 of 5 | outline | with the physics thread |
 | Quantum mechanics | BSc | C-IB Quantum Mechanics; O-A11; O-B7.3 | 12 | – | measurement, entangled, spin | 0 of 7 | outline | with the physics thread |
-| Electromagnetism, relativity | BSc | C-IB Electromagnetism; C-II General Relativity; O-B7.2; O-C7.5 | 3 | – | relativity, gauge | 0 of 2 | outline | with the physics thread |
+| Electromagnetism, relativity | BSc | C-IB Electromagnetism; C-II General Relativity; O-B7.2; O-C7.5 | 3 | – | relativity, gauge | 0 of 3 | outline | with the physics thread |
 | Statistical physics | BSc | C-II Statistical Physics | 17 | – | heat, spins | 0 of 6 | outline | with the physics thread |
 | Fluids, waves, elasticity | BSc | C-IB Fluid Dynamics; C-II Fluid Dynamics; O-A10; O-C5.2 | 0 | – | – | 0 of 0 | nothing | everything: Euler and Navier–Stokes equations, vortices, water waves, stress |
 | Mathematical biology | BSc | C-II Mathematical Biology; O-ASO Mathematical Modelling in Biology; O-B5.5 | 1 | – | plane-flow | 0 of 2 | outline | epidemics, reaction and diffusion, Turing's instability, birth and death |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 16 | 14 | 62 | 3 | 1 | 1 |
-| MSc | 79 | 0 | 5 | 62 | 8 | 0 | 4 |
+| BSc | 97 | 16 | 24 | 52 | 3 | 1 | 1 |
+| MSc | 79 | 0 | 6 | 61 | 8 | 0 | 4 |

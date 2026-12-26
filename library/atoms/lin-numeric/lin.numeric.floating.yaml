@@ -1,0 +1,34 @@
+id: lin.numeric.floating
+kind: definition
+cluster: lin-numeric
+status: draft
+title: Floating-point numbers and rounded calculation
+gist: A machine keeps a fixed number of digits and a power of the base, and each operation is exact up to a small
+  factor.
+body: |-
+  Let $\beta\ge2$ and $t\ge1$ be integers. The *floating-point numbers* with $t$ digits to the base $\beta$ are $0$ and all numbers
+  $$\pm m\,\beta^e\qquad\text{with integers }e\text{ and }\beta^{t-1}\le m<\beta^t.$$
+  Their set is called $F$. The number $u=\frac12\beta^{1-t}$ is the *unit roundoff*.
+
+  To *round* a real number $x$ is to replace it by a number in $F$ that is nearest to $x$. If there are two nearest ones, a fixed rule chooses one of them.
+
+  We say that a calculation is made *with the accuracy $u$*, for a number $0\le u<1$, if every addition, subtraction, multiplication, division and square root in it gives, instead of the exact result $z$ for the numbers that are put into it, a number
+  $$z(1+\delta)\qquad\text{with }|\delta|\le u.$$
+  The number $\delta$ may be different for each operation. A change of sign and a comparison are exact.
+
+  *Examples*
+
+  With three decimal digits $\beta=10$, $t=3$ and $u=0.005$. The usual double precision has $\beta=2$ and $t=53$, so $u=2^{-53}\approx1.1\cdot10^{-16}$.
+
+  *What is left out*
+
+  Here every integer $e$ is allowed. In a real machine the exponent is bounded, so a result can be too large, or lose digits because it is too close to $0$. The accuracy $u$ is then promised only as long as this does not happen.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+parts:
+- id: examples
+  title: Examples
+- id: what-is-left-out
+  title: What is left out

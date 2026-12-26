@@ -1,0 +1,19 @@
+id: cat.match.false-pullbacks-only
+kind: refuted-claim
+cluster: cat-match
+status: draft
+title: Do pullbacks alone give all finite limits?
+gist: It is claimed that a category in which every pair of arrows with a common target has a pullback has all finite
+  limits.
+body: |-
+  Let $\mathcal C$ be a category that has at least one object and a pullback for every pair of arrows with a common target. Then every finite diagram in $\mathcal C$ has a limit.
+
+  *Why it is tempting.* A product is the pullback over an object into which there is exactly one arrow from each object, and one is inclined to take such an object for granted.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.complete.finite-limits
+  capability: read
+  reason: There a terminal object is demanded besides pullbacks.

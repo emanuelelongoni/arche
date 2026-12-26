@@ -1,0 +1,22 @@
+id: nt.places.primitive
+kind: statement
+cluster: nt-places
+status: draft
+title: A zero that is not zero, tested with remainders
+gist: A homogeneous equation has a nonzero p-adic solution exactly if modulo every power of p there is a solution
+  with some coordinate not divisible by p.
+body: Let $p$ be a prime and $f$ a homogeneous polynomial in $k\ge1$ variables with integer coefficients. There
+  is an $x\in\mathbb Q_p^k$ with $x\ne0$ and $f(x)=0$ if and only if for every $n\ge1$ there is a $y\in\mathbb Z^k$
+  with $f(y)\equiv0\pmod{p^n}$ such that not all coordinates of $y$ are divisible by $p$.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: It defines the p-adic numbers and integers.
+relations:
+- relation: same-idea-as
+  target: nt.padic.equations-modulo-powers
+  reason: There all solutions count, so that for a homogeneous equation the solution zero always answers the question.

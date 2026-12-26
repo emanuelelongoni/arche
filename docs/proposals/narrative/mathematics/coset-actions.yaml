@@ -1,0 +1,83 @@
+# Mathematics that the page states in its own words and that no atom holds, with certificates by Opus 5.6 subagents.
+- id: m1
+  place: The ball
+  claim: S_3 acts on the places 0, 1, 2. For each place y exactly two elements carry 0 to y. Those that fix 0 form
+    a subgroup H, and those that carry 0 to y are a left coset of H.
+  lean:
+    path: lean/Arche/Developments/Levels/CosetActions.lean
+    declaration: Arche.Developments.Levels.CosetActions.m1
+    scope: The whole claim. The general statement on transitive actions belongs to an atom of the reading beside
+      it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m2
+  place: Another place to begin
+  claim: The stabilisers of the three places are three different conjugate subgroups. In S_3 there are exactly four
+    conjugacy classes of subgroups, of index 6, 3, 2 and 1.
+  lean:
+    path: lean/Arche/Developments/Levels/CosetActions.lean
+    declaration: Arche.Developments.Levels.CosetActions.m2
+    scope: The whole claim. That conjugate subgroups give isomorphic actions belongs to an atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m3
+  place: What a watcher forgets
+  claim: Exactly three elements of S_3 are even. Only the identity fixes all three places, and indeed only the identity
+    fixes both 0 and 1.
+  lean:
+    path: lean/Arche/Developments/Levels/CosetActions.lean
+    declaration: Arche.Developments.Levels.CosetActions.m3
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m4
+  place: Who can tell whom
+  claim: No function f from the places to the two signs satisfies f(g 0) = sign(g) for all g in S_3. From the full
+    arrangement (g itself) both g 0 and sign(g) are functions.
+  lean:
+    path: lean/Arche/Developments/Levels/CosetActions.lean
+    declaration: Arche.Developments.Levels.CosetActions.m4
+    scope: The whole claim, also for the colours as one sees them on the places. The general test belongs to an
+      atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m5
+  place: Moving and painting
+  claim: Exactly six maps from S_3 to itself (arbitrary maps, not assumed bijective) commute with all left multiplications,
+    and they are the right multiplications. The only map from the places to themselves that commutes with all of
+    S_3 is the identity.
+  lean:
+    path: lean/Arche/Developments/Levels/CosetActions.lean
+    declaration: Arche.Developments.Levels.CosetActions.m5
+    scope: The whole claim. The maps are not assumed to be bijective.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m6
+  place: Two balls
+  claim: S_3 acts on pairs of places. The nine pairs form exactly two orbits, the three pairs (a, a) and the six
+    pairs (a, b) with a different from b. On the six the action is regular, and the three are equivariantly the
+    places.
+  lean:
+    path: lean/Arche/Developments/Levels/CosetActions.lean
+    declaration: Arche.Developments.Levels.CosetActions.m6
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound

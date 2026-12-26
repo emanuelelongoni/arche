@@ -44,6 +44,13 @@ hypotheses:
   used_in:
   - s1
   - s2
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: Multiplying $1+nx$ by $1+x$ gives $1+(n+1)x$ and in addition $nx^2$. The extra term is never negative,
+    so it may be dropped.
+  distance: 2
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Inequalities/Means.lean
   declaration: Arche.Lessons.Inequalities.Means.bernoulli

@@ -38,8 +38,8 @@ references:
 - grp.order.kernel-of-a-map
 annotations:
   uses_note:
-  - '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]]
-    (the sets $D(x)$ are the principal down-sets of the preorder).'
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]] (the
+    sets $D(x)$ are the principal down-sets of the preorder).'
   packaging:
   - 'Direct: an explicit map into a poset that is already known.'
 requires:
@@ -52,3 +52,9 @@ requires:
 - atom: grp.order.canonical-factorisation
   capability: apply
   reason: Factoring by this kernel identifies the quotient classes with the family of principal down-sets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MapsQuotientsAndPentagon.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MapsQuotientsAndPentagon.principal_down_sets
+  scope: The same theorem as in the other proof, proved by the second route. Each element is sent to the set of
+    elements below it, the equivalence is the kernel of this map, and the order on classes is inclusion of these
+    sets carried back along the injective map induced on the classes.

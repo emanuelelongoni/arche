@@ -1,0 +1,269 @@
+# Ideas that run through several subjects, as paths. The form is in the README here.
+# `for` says what the path has to do with what a reader knows from elsewhere; the names are in `backgrounds`.
+backgrounds:
+  computing: Programming
+  physics: Physics or engineering
+  philosophy: Philosophy
+  drawing: Drawing or design
+
+paths:
+- id: gaps
+  title: Filling the gaps
+  question: Something is missing. How can it be made from what is there?
+  about: There is no fraction whose square is 2, and no number that solves $x + 5 = 2$ among those one counts with. Each time the missing thing is made out of descriptions of it. In the end the same step serves for the real numbers, for spaces of functions and for numbers whose digits go on to the left.
+  for:
+    computing: You know fractions stored as pairs of integers and numbers known only to some digits. Here it is proved that calculating with such descriptions is safe.
+    philosophy: It is one precise answer to the question in what sense a number that nobody can write down exists.
+  stations:
+  - title: Numbers made of pairs
+    read: [numbers/pairs-as-numbers]
+    why: The first time a missing number is made by declaring descriptions of it equal.
+  - title: What the fractions lack
+    read: [line-gaps/what-missing-between-fractions]
+    why: Here one sees exactly what is missing on the line, although the gap has no width.
+  - title: The real numbers
+    read: [numbers/filling-the-gaps, line-gaps/how-many-ways-can-one]
+    why: Sequences that approach nothing are declared to be numbers, and no new gaps appear.
+  - title: Any space with distances
+    read: [nearness/what-is-complete, nearness/how-gaps-are-filled]
+    why: The step never used that the points were numbers, so it completes every space with a distance.
+  - title: Digits to the left
+    read: [approximations/digits-to-the-left]
+    why: With another idea of being close, remainders instead of distances, the same step gives quite different numbers.
+
+- id: again
+  title: One step, again and again
+  question: What happens if one repeats a step for ever?
+  about: A repeated step may come back to where it was, or settle down, or do neither. Coming back is the arithmetic of remainders. Settling down is a way to solve equations, up to laws of motion.
+  for:
+    computing: Loops are your daily work. These readings prove for some of them that they end, how fast they come close, and what they have found.
+    physics: The last station proves that, under one condition, a law of motion with a given start has exactly one future, at least for a while. Without the condition there may be many.
+  stations:
+  - title: Steps back and forth
+    read: [division/reached-from-two]
+    why: Euclid's algorithm is the oldest repeated step that surely ends, and what it finds decides which places can be reached.
+  - title: Coming back
+    read: [order-of-element/come-back, division/what-powers-do]
+    why: A step that can be undone, in a finite world, must return, and one can say after how long.
+  - title: Never coming to an end
+    read: [approximations/name-for-every-number]
+    why: Euclid's step, applied to a number that is no fraction, goes on for ever and comes ever closer.
+  - title: Settling down
+    read: [contraction/why-has-contraction-fixed-point]
+    why: In a complete space one condition makes a repeated step settle, wherever it starts, in the only place that it leaves alone.
+  - title: Solving an equation by steps
+    read: [contraction/how-newton-s-method-find]
+    why: A good step doubles the number of correct digits each time, if one starts near enough.
+  - title: Finding a future
+    read: [contraction/when-law-change-fix-future]
+    why: Now the point that settles is a whole motion, and the step improves a guess about it.
+
+- id: best
+  title: One task, one best answer
+  question: What do closures, quotients, polynomials and tensors have in common?
+  about: Closures, quotients, polynomials and tensors are each the best solution of a task, in the sense that every other solution comes from it in exactly one way. One meets the pattern in one subject after the other, and then it is said once for all.
+  for:
+    computing: It is the idea behind an interface that says how a thing is used and leaves open how it is built.
+    philosophy: Here things are known by their relations to all others of their kind, and one can prove how much that is.
+  stations:
+  - title: The smallest closed set
+    read: [two-orders/smallest-closed-set]
+    why: The simplest case, in which better only means smaller.
+  - title: The free choice
+    read: [kill/polynomial-ring]
+    why: A polynomial ring is made so that its letter can be sent anywhere, and that says all about it.
+  - title: A product, known by its arrows
+    read: [uniqueness/product-by-its-arrows]
+    why: The first description that never speaks of elements, and still leaves nothing open.
+  - title: Tensors
+    read: [tensors/what-tensor]
+    why: A space made for one purpose; once it serves it, one may forget how it was built.
+  - title: The best approximation
+    read: [best-solution/best-approximation]
+    why: Here the pattern of all the stations before gets its name and one definition.
+  - title: One proof for all of them
+    read: [best-solution/category-of-solutions]
+    why: Every proof that the best solution is unique becomes the same short proof.
+
+- id: equal-shares
+  title: Counting without counting
+  question: How can one know how many there are without counting them?
+  about: One can know how many things there are by showing that they fall into equal shares. The same argument counts the elements of a group, the solutions of a system of equations and pairs of remainders. When the shares are not equal, it can be mended, and then it counts necklaces and coloured cubes.
+  for:
+    computing: Many of these counts say how much work a search saves when it treats equal cases once.
+    drawing: The fourth station counts patterns that differ by more than a turn.
+  stations:
+  - title: What counting is
+    read: [counting-means/when-same-number]
+    why: To count is to match, and a map lets one count by its fibres.
+  - title: Equal shares
+    read: [fibres/equal-cosets, fibres/orbit-map]
+    why: A group cuts itself into equal shares, and so does the map that says where it carries a point.
+  - title: As many solutions as for zero
+    read: [elimination/how-many-solutions]
+    why: The solutions of a linear system are such a share, so their number is known before one is found.
+  - title: When the shares differ
+    read: [orbit-counting/average, orbit-counting/colourings]
+    why: Points with symmetries of their own are counted with weights, and then even necklaces can be counted.
+  - title: Pairs of remainders
+    read: [split-ring/which-remainders-occur]
+    why: Which pairs occur, and how often, follows from the same argument in a ring.
+
+- id: measured
+  title: Known by its measurements
+  question: Can one know a thing from what one can measure of it?
+  about: One may not look at a vector, a point or a space itself, but only at the values that measurements give. Surprisingly often that is enough, and sometimes the measurements bring to light points that nobody had put there.
+  for:
+    physics: States and what is observed of them stand in this relation. Here is the mathematics of it, without the physics.
+    philosophy: Is a thing more than all that can be observed of it? In each of these cases the question has a proved answer.
+  stations:
+  - title: Coordinates as measurements
+    read: [dual/which-basis-measures-basis]
+    why: Coordinates turn out to be measurements, and in finite dimension finitely many of them tell a vector from all others.
+  - title: What vanishes together
+    read: [dual/what-subspace-become-among-measurements]
+    why: A subspace is known by the measurements that are zero on it.
+  - title: Open sets by yes and no
+    read: [opens/what-maps-two-points-say]
+    why: The crudest instrument, with two values, already shows a whole topology.
+  - title: Enough measurements for every vector
+    read: [operators/what-measurements-see]
+    why: In spaces of infinite dimension it is no longer clear that there are enough, and this theorem gives them.
+  - title: Points found among functions
+    read: [ideal-points/when-are-ideals-points]
+    why: In two cases a space is found again from its functions alone, and for infinite sets more comes out than was put in.
+  - title: All maps at once
+    read: [through-maps/known-by-maps]
+    why: Every map into a thing is a view of it, and all views together determine it.
+
+- id: symmetry
+  title: From shuffling to solids
+  question: Which symmetries can there be?
+  about: One begins with steps that can be undone and ends with proofs that there are exactly five regular solids, and that a flat figure with finitely many symmetries can only have a cyclic or a dihedral group, as pinwheels and regular polygons do.
+  for:
+    physics: These are the finite groups of rotations and reflections in the plane, and those of the regular solids in space, with proofs.
+    drawing: You will know why ornaments around a centre come in two families, and why no sixth regular solid was ever found.
+  stations:
+  - title: Steps that can be undone
+    read: [group-laws/doing-and-undoing]
+    why: What adding, shuffling and turning have in common is all that one needs of symmetry.
+  - title: Where a point can go
+    read: [coset-actions/every-transitive-action]
+    why: How a group moves points is known from what keeps one point still.
+  - title: Mirrors
+    read: [plane-motions/which-maps-keep-distances]
+    why: Everything that keeps distances in the plane is made of at most three mirrors.
+  - title: Figures in the plane
+    read: [plane-motions/which-figures-have-which-groups]
+    why: Now the possible symmetry groups of a flat figure can be listed.
+  - title: The five solids
+    read: [plane-motions/which-regular-solids-there-why]
+    why: The same questions in space have five answers, and a count shows that there is no sixth.
+  - title: Coloured cubes
+    read: [orbit-counting/colourings]
+    why: Knowing the symmetries, one can count what looks different.
+
+- id: prime-factors
+  title: What a prime can become
+  question: Is factoring into primes always unique, and what if it is not?
+  about: For whole numbers factoring into primes is unique, and this needs a proof. As soon as one admits $i$ or $\sqrt{-5}$, primes fall apart, and factoring can fail. What saves it is no longer a number.
+  for:
+    computing: Remainders and factoring are what much of cryptography is built on. Here they are seen from the inside.
+  stations:
+  - title: Why there is one factorisation
+    read: [division/why-one-factorisation]
+    why: One sees which property of primes does the work, and that it is no part of their definition.
+  - title: What remainders keep
+    read: [division/what-remainders-keep]
+    why: Whether a prime stays prime will be decided by a calculation with remainders.
+  - title: Numbers with a new root
+    read: [kill/adjoin-root]
+    why: This is how $i$ and $\sqrt{-5}$ are admitted.
+  - title: Whole numbers there
+    read: [whole-numbers/which-numbers-are-whole, whole-numbers/what-norm-and-trace-tell]
+    why: Before one can factor, one must know which numbers count as whole, and ordinary integers keep watch over them.
+  - title: Primes that split
+    read: [whole-numbers/what-becomes-of-a-prime]
+    why: The first new world, in which a question on sums of two squares becomes one on factors.
+  - title: Factors that are no numbers
+    read: [whole-numbers/when-factors-are-ideals]
+    why: Where no number can be the factor, an ideal can, and factoring is unique again.
+
+- id: proofs
+  title: What a proof is
+  question: What is a proof, and can one calculate with it?
+  about: First a proof is a chain of lines that rules allow. Then it becomes a thing with parts, which can be taken, passed on and compared. At the end one asks in how many ways two things can be equal.
+  for:
+    computing: Read types for statements and programs for proofs, and the second half will look familiar. Proof assistants are built on it.
+    philosophy: Truth, provability and evidence are kept apart here, and one sees where they agree and where they part.
+  stations:
+  - title: Truth in a table
+    read: [sentences/true-or-false]
+    why: What the small words mean when only true and false matter.
+  - title: Rules
+    read: [sentences/rules]
+    why: A proof is now a definite thing, and one structure can show that there is none.
+  - title: What does not follow
+    read: [laws/what-follows]
+    why: For equations, every failure to prove is explained by an example.
+  - title: Proofs with parts
+    read: [proof-objects/evidence, proof-objects/dependent]
+    why: A proof becomes something one can take apart and use, and one classical rule gets lost.
+  - title: Ways to be equal
+    read: [proof-objects/identity]
+    why: If proofs are things, one can ask whether two proofs of one equation are the same.
+  - title: Equal because equivalent
+    read: [proof-objects/univalence]
+    why: One axiom turns "as good as equal" into "equal", and says what that costs.
+
+- id: endless
+  title: Handling the endless
+  question: Which rules for finite things fail when there is no end?
+  about: Without an end the order of adding begins to matter, two limits may not be exchanged, and sequences no longer see everything. Each failure shows what the finite rule had used without saying so, and then there is a rule that holds again.
+  for:
+    physics: Exchanging limits, sums and slopes is done every day in calculations. Here one learns when it is allowed.
+    philosophy: Each station takes something that goes wrong with the infinite, and finds the condition under which it does not.
+  stations:
+  - title: Choosing without end
+    read: [maps/choose]
+    why: Even to choose one thing from each of infinitely many sets needs a rule or an axiom.
+  - title: Adding without end
+    read: [series/may-terms-moved]
+    why: The order of the terms can decide about the sum, and one can say when it does not.
+  - title: Two limits
+    read: [exchange/which-limit-first]
+    why: Which of two limits comes first can matter, and one condition says when it does not.
+  - title: What sequences miss
+    read: [convergence/what-can-sequences-see]
+    why: In some large spaces a point can lie close to a set although no sequence from the set reaches it.
+  - title: Convergence without steps
+    read: [convergence/how-does-one-converge-without-counting]
+    why: If stages are only compared and not counted, the old proofs work again.
+  - title: Deciding everything
+    read: [convergence/what-if-a-filter-decides-everything]
+    why: One last object decides about every set, and compactness becomes a single sentence.
+
+- id: no-origin
+  title: Before anyone chooses
+  question: What is left when nobody has chosen a zero?
+  about: A point in space, a moment, a root of an equation. Such things have differences but no sum, and to calculate with them one usually chooses a zero. Here one learns what can be said before the choice, and finds the same shape in geometry, in groups and in the theory of equations.
+  for:
+    physics: Moments, positions and potentials are known up to a shift. This is the exact form of that remark.
+    computing: Pointers and dates are like this. They can be subtracted, and adding two of them means nothing.
+    drawing: Points at infinity, which every perspective drawing uses, become ordinary points here.
+  stations:
+  - title: Points and shifts
+    read: [affine/averages-need-no-origin]
+    why: One may subtract points and average them, and nothing else, as long as no zero is chosen.
+  - title: A group that forgot its identity
+    read: [fibres/origin]
+    why: The same situation for any group, and the word for it.
+  - title: Numbers out of parallels
+    read: [affine/numbers-from-parallels]
+    why: Not even the numbers have to be chosen, since a plane brings its own.
+  - title: Points at infinity
+    read: [projective/what-point-at-infinity]
+    why: A direction becomes a point like any other, and parallel lines are no longer an exception.
+  - title: Roots of an equation
+    read: [symmetric-extension/when-many-enough]
+    why: The ways to place a symmetric field in a larger one have differences and no first, just like points.

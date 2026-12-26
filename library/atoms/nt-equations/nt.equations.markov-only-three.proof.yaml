@@ -1,0 +1,65 @@
+id: nt.equations.markov-only-three.proof
+kind: proof
+cluster: nt-equations
+status: draft
+title: The smallest solution is very small
+gist: In a solution with the least sum the largest number cannot be exchanged for a smaller one, and this bounds
+  the smallest number.
+body: |-
+  *The argument*
+
+  *Step 1.* If there is a solution, then there is one with $x\le y\le z$ and $kx\le3$. Among all solutions take one with the least sum, and order it so that $x\le y\le z$. The other root of $t^2-kxyt+x^2+y^2$ is $z'=kxy-z=\frac{x^2+y^2}z$. It is a positive integer, and $(x,y,z')$ is a solution. So $z'\ge z$ by the choice, and $y\le z\le z'$. Therefore
+  $$0\le(y-z)(y-z')=2y^2+x^2-kxy^2.$$
+  So $kxy^2\le2y^2+x^2\le3y^2$, and $kx\le3$.
+
+  *Step 2.* No solution satisfies $kx\le2$. For it we would have $x^2+y^2+z^2=kx\cdot yz\le2yz$, so $x^2+(y-z)^2\le0$. But $x>0$.
+
+  *Step 3.* We have $k=1$ or $k=3$. By the first two steps there is a solution with $kx=3$. So $k$ divides $3$.
+
+  *Step 4.* The solutions for $k=1$ are three times those for $k=3$. If $x^2+y^2+z^2=3xyz$, then $(3x)^2+(3y)^2+(3z)^2=27xyz=(3x)(3y)(3z)$. Conversely let $x^2+y^2+z^2=xyz$. A square is $0$ or $1$ modulo $3$. If $3$ divides none of the numbers, then the left side is $3\equiv0$, and the right side is not. So $3$ divides one of them. Then the squares of the two others add up to $0$ modulo $3$, so $3$ divides both. Write the numbers as $3x',3y',3z'$ and divide by $9$. This gives $x'^2+y'^2+z'^2=3x'y'z'$. $\blacksquare$
+
+  *Remarks*
+
+  The least solutions are $(1,1,1)$ for $k=3$ and $(3,3,3)$ for $k=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.equations.markov-only-three
+requires:
+- atom: nt.diophantine.markov
+  capability: compare
+  reason: The exchange of a root is the same.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If there is a solution, then there is one with $x\le y\le z$ and $kx\le3$.
+  title: In a least solution the smallest number is at most three divided by k
+- id: s2
+  output: No solution satisfies $kx\le2$.
+  title: The bound two is impossible
+- id: s3
+  output: We have $k=1$ or $k=3$.
+  title: The factor is one or three
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The solutions for $k=1$ are three times those for $k=3$.
+  title: The factor one gives multiples of three
+hypotheses:
+- hypothesis: the numbers are positive
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/MarkovThree.lean
+  declaration: Arche.Lessons.Next.N5Equations.MarkovThree.onlyThree
+  scope: 'The whole statement, by the four steps of the prose: a solution with the least sum has kx ≤ 3 for its
+    smallest number x, kx ≤ 2 is impossible, so k divides 3, and the solutions for k = 1 are exactly three times
+    those for k = 3. The remark on the least solutions (1,1,1) and (3,3,3) is included, in the form that every number
+    of a solution is at least 1 or at least 3.'

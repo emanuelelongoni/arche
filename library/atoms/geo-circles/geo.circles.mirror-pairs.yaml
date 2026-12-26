@@ -1,0 +1,29 @@
+id: geo.circles.mirror-pairs
+kind: statement
+cluster: geo-circles
+status: draft
+title: Inversion carries mirrors to mirrors
+gist: If two points are mirror images in a circle, then so are their images under any inversion, and the centre
+  of a circle is the mirror image of infinity.
+body: |-
+  For a generalised circle $K$ let $s_K$ be the inversion in $K$. Two points $z,z'$ of $\hat{\mathbb C}$ are *mirror images* in $K$ if $s_K(z)=z'$.
+
+  (a) If $f$ is a product of inversions, then $f\circ s_K\circ f^{-1}=s_{f(K)}$. So if $z$ and $z'$ are mirror images in $K$, then $f(z)$ and $f(z')$ are mirror images in $f(K)$.
+
+  (b) A generalised circle $K$ has $\infty$ and $a\in\mathbb C$ as mirror images if and only if it is a circle with the centre $a$.
+
+  (c) Let $z\ne z'$ be complex numbers. The generalised circles in which $z$ and $z'$ are mirror images are exactly the sets
+  $$\{x\in\mathbb C:|x-z|=t\,|x-z'|\}\qquad(t>0),$$
+  where $\infty$ has to be added for $t=1$. For $t=1$ this is a line, and for $t\ne1$ a circle.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: Inversion in a circle or a line is the mirror that is meant.
+relations:
+- relation: illuminates
+  target: geo.inversion.false-centre
+  reason: The centre does not go to the centre, but the pair of the centre and infinity goes to a pair.

@@ -1,0 +1,31 @@
+id: top.choices.heights
+kind: statement
+cluster: top-choices
+status: draft
+title: Heights on a graph are a sheaf question
+gist: Cover a graph by the stars of its vertices. Differences along the edges are the cocycles, and those that come
+  from heights are the coboundaries.
+body: |-
+  Let $\Gamma$ be a finite graph with the vertex set $V\ne\emptyset$, without loops and multiple edges. Let $|\Gamma|$ be the space that arises if each edge is a copy of $[0,1]$, glued to its two vertices at the ends. For $v\in V$ let $U_v$ be the *star* of $v$: the point $v$ together with all edges at $v$, without their other ends. Let $\mathcal U=(U_v)_{v\in V}$, and let $A$ be an abelian group with the constant sheaf $A_{|\Gamma|}$.
+
+  (a) The cocycles in $C^1(\mathcal U,A_{|\Gamma|})$ are the differences $d$ on $\Gamma$ with values in $A$: the section $f_{vw}$ is the constant $d(v,w)$ if $v$ and $w$ are neighbours, and otherwise it is $0$. The coboundaries are the differences that come from heights.
+
+  (b) If $\Gamma$ is connected and has $n$ vertices and $e$ edges, then $\check H^1(\mathcal U,A_{|\Gamma|})\cong A^{e-n+1}$.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: Differences on a graph and heights are defined there.
+- atom: top.sheaves.cech
+  capability: read
+  reason: It defines cocycles and coboundaries for a cover.
+- atom: top.sheaves.eg-functions
+  capability: read
+  reason: The constant sheaf consists of the locally constant functions.
+relations:
+- relation: same-idea-as
+  target: comb.heights.loops
+  reason: The closed walks there test whether the class here is zero.

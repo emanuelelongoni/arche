@@ -1,0 +1,32 @@
+id: top.turns.moebius-rim
+kind: statement
+cluster: top-turns
+status: draft
+title: The rim of a twisted band runs twice around
+gist: A Möbius band can be pulled together to its middle circle, but it cannot be pulled back to its rim, because
+  the rim runs twice around the middle.
+body: |-
+  Glue the rectangle $[0,1]\times[-1,1]$ by $(0,y)\sim(1,-y)$ for all $y$. The space $M$ is the *Möbius band*. Its *middle circle* $C$ consists of the points $[x,0]$, and its *rim* $R$ of the points $[x,1]$ and $[x,-1]$.
+
+  (a) $C$ is a deformation retract of $M$, and $e(x)\mapsto[x,0]$ is a homeomorphism $S^1\to C$. So $\pi_1(M,b)\cong\mathbb Z$ for each $b\in M$.
+
+  (b) The map $\rho:S^1\to R$ with $\rho(e(s))=[2s,1]$ for $0\le s\le\frac12$ and $\rho(e(s))=[2s-1,-1]$ for $\frac12\le s\le1$ is a homeomorphism. In $M$ it is homotopic to the map $e(s)\mapsto[2s,0]$ for $s\le\frac12$, $e(s)\mapsto[2s-1,0]$ for $s\ge\frac12$, which runs twice around $C$.
+
+  (c) $R$ is not a retract of $M$.
+
+  In the ring $\{z\in\mathbb C:1\le|z|\le2\}$ each of the two rims is a deformation retract.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.homotopy.deformation-retract
+  capability: read
+  reason: Retracts and deformation retracts.
+- atom: top.built.quotient
+  capability: read
+  reason: The band is glued from a rectangle.
+relations:
+- relation: illuminates
+  target: top.homotopy.false-retract
+  reason: Here a deformation exists for the middle circle and not even a retraction for the rim.

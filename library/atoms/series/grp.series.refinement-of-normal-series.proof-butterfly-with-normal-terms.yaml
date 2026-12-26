@@ -34,12 +34,21 @@ annotations:
 requires:
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
-  reason: Use closure of normal subgroups under intersections and products to obtain ambient normality of all
-    grid terms.
+  reason: Use closure of normal subgroups under intersections and products to obtain ambient normality of all grid
+    terms.
 - atom: grp.series.butterfly-grid
   capability: apply
   reason: Read perspectivity of both cell factors to the same body factor and obtain projectivity of the pair.
 - atom: grp.series.schreier-refinement.proof-butterfly-grid
   capability: apply
-  reason: Use the matching of transposed cells and the simultaneous deletion of repeated terms in the grid
-    route.
+  reason: Use the matching of transposed cells and the simultaneous deletion of repeated terms in the grid route.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineNormalSeries.lean
+  declaration: Arche.Lessons.GroupSeries.RefineNormalSeries.by_normal_grid
+  scope: 'The whole theorem, for two normal series of length at least 1 of an arbitrary group: every term of both
+    refinement grids is normal in G and is the stated product, the two grid series are normal refinements, a bijection
+    of the positions matches factors that are isomorphic and projective (perspectivity and projectivity are defined
+    as in the text), and series without repeated terms have such refinements that are normal and without repeated
+    terms. As in the prose, normality comes from conjugating products and intersections, and the perspectivity of
+    each cell to the common quotient X/Y, which the text cites from the grid theorem, is proved with elements for
+    normal terms.'

@@ -1,0 +1,24 @@
+id: top.most.no-share
+kind: statement
+cluster: top-most
+status: draft
+title: For most sequences of tosses the share of heads never settles
+gist: For most sequences of zeros and ones the share of ones among the first terms comes near zero and near one
+  again and again.
+body: |-
+  Let $X$ be the set of all sequences $x=(x_1,x_2,\dots)$ of zeros and ones, with the distance $d(x,y)=2^{-n}$ if $n$ is the first place with $x_n\ne y_n$, and $d(x,x)=0$. This space is complete and not empty. Let $s_n(x)=\frac{x_1+\dots+x_n}n$.
+
+  For most $x\in X$ the following holds: for all $\varepsilon>0$ and $N\ge1$ there are $m,n\ge N$ with $s_m(x)<\varepsilon$ and $s_n(x)>1-\varepsilon$. In particular the sequence $s_1(x),s_2(x),\dots$ does not converge.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.meagre
+  capability: read
+  reason: The word most in the statement.
+relations:
+- relation: illuminates
+  target: ana.measure.strong-law
+  reason: With probability one the share of ones tends to one half. So the typical sequences of the two theorems
+    are different ones.

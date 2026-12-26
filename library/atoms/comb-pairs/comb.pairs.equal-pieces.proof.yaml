@@ -1,0 +1,42 @@
+id: comb.pairs.equal-pieces.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: Each element is a line between two pieces
+gist: Join the piece of the first kind that contains x to the piece of the second kind that contains x, and use
+  that every piece has m lines.
+body: |-
+  *The argument*
+
+  *Step 1.* Every $x\in X$ lies in exactly one $P_i$ and in exactly one $Q_j$, and we regard $x$ as an edge between them. Several elements can be edges between the same two pieces. Each piece is an end of exactly $m$ edges, since it has $m$ elements.
+
+  *Step 2.* The set $X$ can be divided as claimed. By part (a) of [[comb.order.regular]] the edges can be divided into $m$ bijections between the pieces of the first kind and those of the second kind. The edges in one bijection are $n$ elements of $X$, and each piece of either kind contains exactly one of them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.equal-pieces
+requires:
+- atom: comb.order.regular
+  capability: apply
+  reason: It divides the lines into m bijections.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $x\in X$ lies in exactly one $P_i$ and in exactly one $Q_j$, and we regard $x$ as an edge between
+    them.
+  title: Lines
+- id: s2
+  output: The set $X$ can be divided as claimed.
+  title: Bijections
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Hall.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Hall.equalPieces
+  scope: The statement for finite sets P_i and Q_j that divide X; the hypotheses n,m>=1 and |X|=nm are listed but
+    not needed. Each element is an edge between its two pieces, the numbers of parallel edges are divided into m
+    bijections by the certified part (a) of the theorem on regular bipartite graphs, and the actual elements are
+    then assigned to these bijections.

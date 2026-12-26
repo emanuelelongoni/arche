@@ -1,0 +1,46 @@
+id: x.comb.pairs.endless-board.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: Shift a half line
+gist: The damaged row falls into two half lines that can be covered, and a countable set cannot be matched with
+  an uncountable one.
+body: |-
+  *The answer*
+
+  (a) Yes. (b) No.
+
+  *The argument*
+
+  *Step 1.* The board without $(0,0)$ can be covered. In each row $i\ne0$ take the dominoes on $(i,2m)$ and $(i,2m+1)$ for all integers $m$. In the row $0$ take the dominoes on $(0,2m-1)$ and $(0,2m)$ for $m\ge1$, and on $(0,-2m)$ and $(0,-2m+1)$ for $m\ge1$. If another square is missing, shift everything. For the colours it does not matter that one square is missing, because an infinite set can be matched with a proper part of itself.
+
+  *Step 2.* In (b) let $A$ be the set of all integers, let $B$ be the set of all sets of integers, and let $E=A\times B$. Each element belongs to infinitely many pairs. A bijection from $A$ to $B$ does not exist by [[set.match.missing-set]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.endless-board
+requires:
+- atom: set.match.missing-set
+  capability: apply
+  reason: There is no bijection between the integers and the sets of integers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The board without $(0,0)$ can be covered.
+  title: The board
+- id: s2
+  output: In (b) let $A$ be the set of all integers, let $B$ be the set of all sets of integers, and let $E=A\times
+    B$.
+  title: Infinitely many lines
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Infinite.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Infinite.endlessBoard
+  scope: (a) The dominoes of the prose, shifted to any missing square, cover the rest of the board without overlap.
+    The squares left of the colour of the missing one can be matched with all squares of this colour and with all
+    of the other colour; for this it is used that infinite sets of squares are countable. (b) The integers and the
+    sets of integers with all pairs, where the certificate of set.match.missing-set excludes a bijection.

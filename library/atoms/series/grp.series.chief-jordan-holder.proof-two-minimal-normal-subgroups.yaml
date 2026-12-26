@@ -31,29 +31,23 @@ source:
   last: 392
 cited_uses:
 - atom: grp.homs.correspondence
-  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
 - atom: grp.homs.third-isomorphism
-  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
 - atom: grp.series.chief-iff-minimal-normal-factors
-  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
 - atom: grp.series.chief-series-exists
-  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
 - atom: grp.series.minimal-normal-subgroups-commute
-  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
 - atom: x.grp.series.minimal-normal-subgroups.04
-  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
 references:
 - grp.homs.correspondence
 - grp.homs.third-isomorphism
@@ -67,9 +61,8 @@ references:
 - x.grp.series.minimal-normal-subgroups.04
 annotations:
   uses_note:
-  - '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[x.grp.series.minimal-normal-subgroups.04]], [[grp.series.chief-series-exists]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]].'
+  - '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.minimal-normal-subgroups-commute]], [[x.grp.series.minimal-normal-subgroups.04]],
+    [[grp.series.chief-series-exists]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]].'
   packaging:
   - Strong induction on the order of $G$ ([[tech.induct-on-the-order]], [[tech.take-a-minimal-normal-subgroup]]);
     the comparison through $MN$ is [[tech.slide-across-the-diamond]].
@@ -80,8 +73,8 @@ requires:
   reason: Recognise the bottom terms as minimal normal subgroups and check each reconstructed series is chief.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Pass to chief series in the quotient by a common bottom term and pull back the common prefix from
-    the quotient by the product.
+  reason: Pass to chief series in the quotient by a common bottom term and pull back the common prefix from the
+    quotient by the product.
 - atom: grp.homs.third-isomorphism
   capability: apply
   reason: Identify each quotient factor with the original factor in a way that carries conjugation by the quotient
@@ -96,3 +89,11 @@ requires:
 - atom: grp.series.chief-series-exists
   capability: apply
   reason: Choose a chief series of the finite quotient by the product of the two bottom terms.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/ChiefJordanHolder.lean
+  declaration: Arche.Lessons.GroupSeries.ChiefJordanHolder.by_two_minimal_normal_subgroups
+  scope: 'For a finite group: any two chief series have the same length, and their factors are matched by a bijection
+    and by isomorphisms that commute with conjugation, which is the equality of the multisets of chief factors.
+    It follows the prose: induction on the order, the comparison in G/M when the last non-trivial terms agree, and
+    otherwise the two further chief series through MN, whose last two factors are exchanged. The fact that MN/N
+    is a chief factor G-isomorphic to M is proved directly. The comparison of the three proofs is not formalised.'

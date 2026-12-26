@@ -1,0 +1,33 @@
+id: fld.between.middle-symmetries
+kind: statement
+cluster: fld-between
+status: draft
+title: The symmetries and the copies of a field in between
+gist: The automorphisms of a field in between are the normaliser of its group modulo the group, and the different
+  copies of the field are counted by the conjugates of the group.
+body: |-
+  Let $L/K$ be a finite Galois extension with the group $G$, let $H$ be a subgroup, let $M=L^H$, and let $N=\{\sigma\in G:\sigma H\sigma^{-1}=H\}$ be the normaliser of $H$ in $G$.
+
+  (a) The map $\sigma H\mapsto\sigma|_M$ is a bijection from the set of cosets $G/H$ to the set of embeddings $M\to L$ over $K$.
+
+  (b) Let $H'$ be another subgroup. The fields $L^H$ and $L^{H'}$ are isomorphic over $K$ if and only if $H$ and $H'$ are conjugate in $G$.
+
+  (c) For $\sigma\in G$ we have $\sigma(M)=M$ if and only if $\sigma\in N$. Restricting automorphisms to $M$ gives an isomorphism $N/H\cong\operatorname{Aut}(M/K)$.
+
+  (d) The number of different fields $\sigma(M)$ with $\sigma\in G$ is $[G:N]$. So
+  $$[M:K]=|\operatorname{Aut}(M/K)|\cdot(\text{number of the fields }\sigma(M)) .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.normal-subgroups
+  capability: read
+  reason: An automorphism carries the field of a subgroup to the field of a conjugate subgroup.
+relations:
+- relation: generalises
+  target: fld.galois.normal-subgroups
+  reason: For a normal subgroup the normaliser is the whole group, and there is one copy.
+- relation: illuminates
+  target: grp.actions.automorphisms-of-a-coset-space
+  reason: The embeddings of the field are the cosets of its group, so its automorphisms are those of a set of cosets.

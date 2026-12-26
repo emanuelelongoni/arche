@@ -1,0 +1,57 @@
+id: mod.grid.false-minors.witness
+kind: witness
+cluster: mod-grid
+status: draft
+title: Two matrices with the square −5
+gist: For the two integer matrices with the square −5 that are not similar, the matrices with t have the same minors
+  up to combinations and are not equivalent.
+body: |-
+  *The example*
+
+  Let $R=\mathbb Z[t]$. With $A$ and $B$ from [[mod.grid.minus-five]] take
+  $$tI-A=\begin{pmatrix}t&5\\-1&t\end{pmatrix},\qquad tI-B=\begin{pmatrix}t+1&3\\-2&t-1\end{pmatrix}.$$
+
+  *The argument*
+
+  *Step 1.* The entries of $tI-A$ generate all of $\mathbb Z[t]$, since $-1$ is one of them. Those of $tI-B$ do too, since $3-2=1$. Both determinants are $t^2+5$.
+
+  *Step 2.* If the two matrices were equivalent over $\mathbb Z[t]$, then by [[mod.grid.similar]] with $\mathbb Z$ as the ring $A$ and $B$ would be similar over $\mathbb Z$. By [[mod.grid.minus-five]] they are not. $\blacksquare$
+
+  *What breaks*
+
+  The proof for principal ideal domains replaces two entries by a generator of their ideal. In $\mathbb Z[t]$ the ideal $(2,t+1)$ has no single generator.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: mod.grid.false-minors
+requires:
+- atom: mod.grid.minus-five
+  capability: apply
+  reason: Two integer matrices that are not similar over the integers.
+- atom: mod.grid.similar
+  capability: apply
+  reason: Over every commutative ring similar means equivalent with t.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: what-breaks
+  title: What breaks
+steps:
+- id: s1
+  output: The entries of $tI-A$ generate all of $\mathbb Z[t]$, since $-1$ is one of them.
+  title: The same ideals
+- id: s2
+  output: If the two matrices were equivalent over $\mathbb Z[t]$, then by [[mod.grid.similar]] with $\mathbb Z$
+    as the ring $A$ and $B$ would be similar over $\mathbb Z$.
+  title: Not equivalent
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/FalseMinors.lean
+  declaration: Arche.Lessons.Next.N9Grid.FalseMinors.false_minors
+  scope: Over Z[t] the matrices tI-A and tI-B have the same ideals of 1x1 and 2x2 minors and are not equivalent,
+    by mod.grid.similar and Step 3 of mod.grid.minus-five; so the claim for all commutative rings without zero divisors
+    is false. Rows and columns of a minor may repeat, which adds only determinants 0 and signs. That (2, t+1) has
+    no single generator is proved as well; the remark on what the proof for principal ideal domains does is not
+    formalised.

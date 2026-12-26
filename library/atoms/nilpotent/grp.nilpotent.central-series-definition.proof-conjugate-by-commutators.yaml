@@ -29,5 +29,14 @@ annotations:
 requires:
 - atom: grp.nilpotent.central-modulo-n
   capability: apply
-  reason: For normal adjacent terms, the expression of centrality in the quotient is equivalent to containment
-    of commutators.
+  reason: For normal adjacent terms, the expression of centrality in the quotient is equivalent to containment of
+    commutators.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CentralSeriesFactors.lean
+  declaration: Arche.Lessons.Nilpotent.CentralSeriesFactors.conjugate_by_commutators
+  scope: 'The whole statement for an arbitrary group: the terms of a central series are normal, for a chain of normal
+    subgroups the condition on commutators agrees with centrality of the factor (at each index separately), a central
+    series is the same as a chain of normal subgroups from 1 to G with central factors, and the factors are abelian.
+    The proof follows the text: x^g = x[x, g] gives normality, and the equivalence is quoted from the certificate
+    of grp.nilpotent.central-modulo-n; the factor is taken as the image of the larger term in the quotient of G
+    by the smaller one.'

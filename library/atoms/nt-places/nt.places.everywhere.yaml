@@ -1,0 +1,24 @@
+id: nt.places.everywhere
+kind: definition
+cluster: nt-places
+status: draft
+title: Solvable at every place
+gist: One asks for solutions over the real numbers and over the p-adic numbers for every prime, and then whether
+  there is a rational one.
+body: |-
+  Let $\mathbb Q_\infty=\mathbb R$. A *place* is a prime number or the symbol $\infty$, and to each place $v$ belongs the field $\mathbb Q_v$, which contains $\mathbb Q$.
+
+  Let a finite system of polynomial equations in finitely many unknowns with rational coefficients be given. If all equations are homogeneous, only solutions different from $(0,\ldots,0)$ count. The system is *solvable at the place $v$* if it has a solution in $\mathbb Q_v$. It *fails at $v$* if it is not solvable there. It is *solvable everywhere locally* if it is solvable at every place.
+
+  A rational solution is a solution in every $\mathbb Q_v$. So a system that fails at some place has no rational solution. A family of systems satisfies the *local-global principle*, also called the *Hasse principle*, if conversely every system of the family that is solvable everywhere locally has a rational solution.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: The p-adic numbers are one of the fields in which solutions are sought.
+- atom: nt.quadratic.symbol
+  capability: read
+  reason: It says what a place is.

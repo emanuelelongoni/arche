@@ -24,6 +24,19 @@ source:
   original: true
 references: []
 proves: fld.extensions.finite-domain
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: The ring has dimension $n$ over $K$, so the $n+1$ powers $1,a,\ldots,a^n$ are dependent. This gives
+    a polynomial that is not 0 and vanishes at $a$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.choose-an-extremal-object
+  citation: Among the polynomials that vanish at $a$ one of least degree is taken. If its constant term were 0,
+    one could cancel $a$ and get a polynomial of smaller degree.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: grp.series.finite-bases-have-the-same-cardinality
   capability: apply

@@ -1,0 +1,57 @@
+id: comb.series.many-branches.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Bring the equation to Lagrange's form
+gist: The equation says that f is X divided by 1 minus a power of f, and then the formula of Lagrange gives the
+  coefficients.
+body: |-
+  *The argument*
+
+  *Step 1.* For a series $f$ with constant coefficient $0$ the equation $f=X+f^r$ is equivalent to $f=X\varphi(f)$ with $\varphi=\frac1{1-X^{r-1}}$. The equation says $f(1-f^{r-1})=X$, and $1-f^{r-1}$ has the constant coefficient $1$, so it has an inverse. By [[comb.partitions.lagrange]] there is exactly one solution.
+
+  *Step 2.* The coefficients are as claimed. For $n\ge1$ the coefficient of $X^n$ in $f$ is $\frac1n$ times the coefficient of $X^{n-1}$ in $\varphi^n=(1-X^{r-1})^{-n}$. It is $0$ unless $n-1=(r-1)m$ with an integer $m\ge0$. In this case the coefficient of $X^{(r-1)m}$ in $\varphi^n$ is the number of ways to write $m$ as an ordered sum of $n$ integers that are at least $0$. By [[comb.count.stars-and-bars]] this is $\binom{n+m-1}m$, and $n+m-1=rm$.
+
+  *Step 3.* The coefficients count $r$-trees. Let $b_n$ be the number of $r$-trees with $n$ ends. It is finite, because the branches of an $r$-tree have fewer ends than the tree itself, as $r\ge2$ and every branch has at least one end. A single end contributes $X$ to the series of the $b_n$. A list of $r$ trees contributes the $r$-th power, since the ends are added. So this series satisfies the same equation, and by the first step it is $f$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.many-branches
+requires:
+- atom: comb.partitions.lagrange
+  capability: apply
+  reason: It gives the coefficients of the solution.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: A series with constant coefficient one has an inverse.
+- atom: comb.count.stars-and-bars
+  capability: apply
+  reason: It gives the coefficients of a power of a geometric series.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a series $f$ with constant coefficient $0$ the equation $f=X+f^r$ is equivalent to $f=X\varphi(f)$
+    with $\varphi=\frac1{1-X^{r-1}}$.
+  title: The form of the equation
+- id: s2
+  output: The coefficients are as claimed.
+  title: The coefficients
+  after:
+  - s1
+- id: s3
+  output: The coefficients count $r$-trees.
+  title: The trees
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Branches.lean
+  declaration: Arche.Lessons.Next.N7Series.Branches.many_branches
+  scope: 'For every r ≥ 2: exactly one rational series with constant coefficient 0 satisfies f = X + f^r, its coefficients
+    are the stated ones (0 at the other exponents), there are finitely many r-trees with n ends, and their number
+    is the coefficient of X^n. The three steps are those of the prose: Lagrange''s form with φ = 1/(1 - X^(r-1)),
+    the coefficients of φ^n as ordered sums counted by stars and bars, and the series of the r-trees, an inductive
+    type, as a solution of the equation. Lagrange inversion and stars and bars are the certified theorems of the
+    library. The example r = 5 is checked for the exponents 0 to 20.'

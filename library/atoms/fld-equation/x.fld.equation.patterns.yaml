@@ -1,0 +1,27 @@
+id: x.fld.equation.patterns
+kind: problem
+cluster: fld-equation
+status: draft
+title: Which patterns can occur?
+gist: The groups of three polynomials decide which degrees their factors modulo primes may have, and primes decide
+  one of the groups.
+body: |-
+  (a) Show that $x^3-7x+7$ has modulo each prime $p\ne7$ either no root or three roots, but never exactly one.
+
+  (b) Let $p$ be a prime for which $x^4+8x+12$ modulo $p$ has no multiple root. Which degrees can its irreducible factors have?
+
+  (c) Find the group of $x^4+x+1$ over $\mathbb Q$ from its factors modulo $2$ and modulo $3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.prime-shows-element
+  capability: apply
+  reason: Degrees modulo p are lengths of cycles.
+exercises:
+- atom: fld.equation.prime-shows-element
+  capability: select
+cue: unnamed
+difficulty:
+- idea

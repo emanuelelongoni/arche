@@ -1,0 +1,14 @@
+id: ring.climb.powers-of-two-letters
+kind: statement
+cluster: ring-climb
+status: draft
+title: Two words test infinitely many
+gist: Two codes that agree on ab and on aabb agree on all words of n letters a followed by n letters b.
+body: |-
+  A *code* on the letters $a,b$ replaces each letter by a word over some alphabet, possibly the empty word, and a word by the words of its letters, one after the other. Let $g$ and $h$ be two codes with $g(ab)=h(ab)$ and $g(aabb)=h(aabb)$. Then $g(a^nb^n)=h(a^nb^n)$ for all $n\ge0$.
+
+  The word $ab$ alone is not enough. For $g(a)=0$, $g(b)=10$ and $h(a)=01$, $h(b)=0$ we have $g(ab)=010=h(ab)$, but $g(aabb)=001010$ and $h(aabb)=010100$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []

@@ -1,0 +1,30 @@
+id: x.logic.ordinals.not-at-a-limit
+kind: problem
+cluster: logic-ordinals
+status: draft
+title: Empty after all finite rounds, but not before?
+gist: A closed bounded set never becomes empty at a limit, and without a bound it can.
+body: |-
+  (a) Let $F$ be a non-empty closed and bounded set of real numbers with $F_\alpha=\varnothing$ for some $\alpha$. Show that the least such $\alpha$ is of the form $\beta+1$ and that $F_\beta$ is finite.
+
+  (b) Find a closed set $F$ with $F_\omega=\varnothing$ and $F_n\ne\varnothing$ for all $n\in\mathbb N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.ordinals.erasing
+  capability: read
+  reason: What is left after a number of rounds.
+- atom: logic.ordinals.erasing-ends
+  capability: read
+  reason: All these sets are closed.
+- atom: logic.ordinals.eg-rounds
+  capability: read
+  reason: The sets of sums of unit fractions.
+exercises:
+- atom: logic.ordinals.erasing
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

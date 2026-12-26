@@ -1,0 +1,112 @@
+id: tech.exchange-the-order
+kind: technique
+cluster: techniques
+status: draft
+title: Exchange the order
+gist: Two summations, integrals or limits stand one inside the other. Carry out the other one first, after checking that
+  this is allowed.
+body: |-
+  *What one sees*
+
+  A quantity is made in two steps, one inside the other: a sum of sums, an integral of a sum, a limit of integrals. As it stands, the inner step gives something ugly. For example, let $\tau(n)$ be the number of divisors of $n$, and add $\tau(1)+\cdots+\tau(100)$. The terms jump up and down. But the divisor $7$ occurs exactly $14$ times, once for each multiple of $7$ up to $100$.
+
+  *The move*
+
+  (a) Write the quantity as two steps, one inside the other. If there is only one, make a second: write a number as an integral, or a count as a sum over the things counted.
+
+  (b) Say for which pairs of the two variables there is a term. When the order changes, the limits of the inner step change too. In the sum over all $1\le k\le n\le N$ the inner $k$ runs from $1$ to $n$ if $n$ is fixed, and the inner $n$ runs from $k$ to $N$ if $k$ is fixed.
+
+  (c) Hold the variable fixed that was the inner one, and carry out the other step.
+
+  (d) Check that the exchange is allowed. For finite sums it always is. For infinite sums and for integrals of measurable functions over intervals or regions of space it is enough that no term is negative, or that the absolute values have a finite total: see [[ana.exchange.double-sum]] and [[ana.measure.fubini]]. For two limits of numbers $f_n(x)$, for $n\to\infty$ and for $x\to a$, it is enough that the first is uniform in $x$ and that the second exists for each fixed $n$: see [[ana.exchange.limits]].
+
+  The hard step is (a). Look for a way of writing the terms in which one variable occurs so plainly that one can sum over it.
+
+  *The same move in different places*
+
+  | | One step inside the other | After the exchange, the inner step is | Allowed because |
+  |---|---|---|---|
+  | [[ring.divisors.matrices.proof|$(AB)C=A(BC)$ for matrices]] | a sum over $l$ of sums over $k$ | for fixed $k$, an entry of $BC$ | the sums are finite |
+  | [[comb.algorithms.quicksort.proof|The mean work of a sorting method]] | a mean over all lists of sums over pairs | for one pair, the chance that it is compared | the sums are finite |
+  | [[ana.series.basel.proof-by-the-area-of-a-triangle|The sum of the reciprocal squares]] | a sum over $n$ of integrals over a square | for a fixed point, a geometric series | all terms are positive |
+  | [[geo.curves.crofton.proof|The length of a curve from its crossings with lines]] | an integral over directions of integrals over time | for a fixed time, twice the speed | the function is never negative |
+  | [[ana.exchange.parameter.proof|The derivative of an integral]] | a limit for $h\to0$ of integrals over $x$ | for fixed $x$, a derivative | the difference quotients converge uniformly in $x$ |
+
+  In every row the exchange turns the inner step into something that one can name. The last column shows what has to be checked. For finite sums it is nothing, for terms that are never negative it is only the sign, and for a limit there is something to prove.
+
+  *Where it fails*
+
+  *Positive and negative terms may both have an infinite total.* Take a table with infinitely many rows and columns. Row $j$ has a $1$ in place $j$, a $-1$ in place $j+1$ and $0$ elsewhere. Every row has the sum $0$. The first column has the sum $1$ and all others $0$. So one order gives $0$ and the other $1$. The absolute values add up to $\infty$, so (d) is false. See [[ana.exchange.false-double-sum.witness]].
+
+  *Two limits may compete.* For $a_{mn}=\frac m{m+n}$ the limit for $n\to\infty$ is $0$ for each $m$, and the limit for $m\to\infty$ is $1$ for each $n$. The larger $m$ is, the longer one has to wait in $n$, and the other way round. Neither limit is uniform. See [[ana.exchange.false-iterated.witness]].
+
+  *A limit may not pass through an integral.* Let the graph of $f_n$ on $[0,1]$ be a narrow triangle over $[0,\frac2n]$ with the height $n$, and $0$ after it, for $n\ge2$. For each $x$ the values $f_n(x)$ tend to $0$. But each area is $1$. See [[ana.integral.false-pointwise.witness]].
+
+  *Not the same*
+
+  Are both orders calculated and compared? Then see [[tech.compute-one-thing-in-two-ways]]. Do you know that the exchange is allowed, or do you only hope so? In the second case the result is a guess: see [[tech.guess-where-it-is-forbidden]].
+
+  *Try it*
+
+  Before you open the proofs, name the two steps, and say why they may be exchanged.
+
+  - [[ana.gamma.beta]]: write $\Gamma(x)\Gamma(y)$ as one integral over two variables. Which combination of the two would you like to hold fixed?
+  - [[ana.series.e-limit]]: expand the power for a fixed $n$. Each term has a limit. Why is this not yet enough?
+  - [[grp.chars.frobenius]]: insert the formula for the induced character. The function $\psi$ sees only $gxg^{-1}$. What should be held fixed, and what should run?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.exchange.double-sum
+- ana.exchange.false-double-sum.witness
+- ana.exchange.false-iterated.witness
+- ana.exchange.limits
+- ana.exchange.parameter.proof
+- ana.gamma.beta
+- ana.integral.false-pointwise.witness
+- ana.measure.fubini
+- ana.series.basel.proof-by-the-area-of-a-triangle
+- ana.series.e-limit
+- comb.algorithms.quicksort.proof
+- geo.curves.crofton.proof
+- grp.chars.frobenius
+- ring.divisors.matrices.proof
+- tech.compute-one-thing-in-two-ways
+- tech.guess-where-it-is-forbidden
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.exchange-the-order
+  name: Exchange the order
+  cue: There is a sum of sums, an integral of a sum or a limit of integrals, and the inner one is hard.
+  move: Two summations, integrals or limits stand one inside the other. Carry out the other one first, after checking
+    that this is allowed.
+  near:
+  - tech.compute-one-thing-in-two-ways
+  - tech.guess-where-it-is-forbidden
+  - tech.split-into-few-and-small
+relations:
+- relation: confusable-with
+  target: tech.compute-one-thing-in-two-ways
+  reason: There both readings are worked out and compared. Here the first order stays unsolved, and only the second is
+    worked out.
+- relation: confusable-with
+  target: tech.guess-where-it-is-forbidden
+  reason: There one exchanges without asking, to find out what the answer should be, and proves it afterwards by other
+    means. Here the exchange is itself a step of the proof.
+- relation: confusable-with
+  target: tech.split-into-few-and-small
+  reason: There an infinite sum is cut into finitely many terms and a small rest. This is often how one proves that a
+    limit may go inside a sum.

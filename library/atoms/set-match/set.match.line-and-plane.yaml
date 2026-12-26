@@ -1,0 +1,20 @@
+id: set.match.line-and-plane
+kind: statement
+cluster: set-match
+status: draft
+title: Sums cannot tell the plane from the line
+gist: There is a bijection between the real line and the plane that respects addition.
+body: The groups $(\mathbb R,+)$ and $(\mathbb R^2,+)$ are isomorphic. The proof uses the axiom of choice. No isomorphism
+  $\mathbb R\to\mathbb R^2$ between them is continuous.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.basis-exists
+  capability: read
+  reason: The bijection matches bases over the rational numbers.
+relations:
+- relation: illuminates
+  target: ana.cont.changing-places
+  reason: A bijection of this kind cannot be continuous.

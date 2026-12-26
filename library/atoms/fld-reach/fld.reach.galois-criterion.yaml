@@ -1,0 +1,29 @@
+id: fld.reach.galois-criterion
+kind: statement
+cluster: fld-reach
+status: draft
+title: All roots together decide
+gist: A real algebraic number can be drawn exactly if the field that it generates together with all its conjugates
+  has a power of 2 as its degree.
+body: |-
+  Let $z$ be a real algebraic number, and let $N\subseteq\mathbb C$ be the field that all complex roots of its minimal polynomial over $\mathbb Q$ generate. The following are equivalent.
+
+  (a) The number $z$ can be constructed with ruler and compass.
+
+  (b) The degree $[N:\mathbb Q]$ is a power of $2$.
+
+  (c) There are fields $\mathbb Q=M_0\subset M_1\subset\cdots\subset M_r=\mathbb Q(z)$ in which each step has degree $2$.
+
+  In particular, if $z$ can be constructed, then so can every real root of its minimal polynomial.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.criterion
+  capability: read
+  reason: Numbers that can be drawn lie in towers of real quadratic steps.
+relations:
+- relation: generalises
+  target: fld.draw.required
+  reason: The degree of one number gives only a necessary condition, and the degree of all roots together decides.

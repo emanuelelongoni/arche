@@ -115,6 +115,17 @@ annotations:
     [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
   packaging:
   - Direct, by cases on $P$ and on the canonical form.
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The involution acts on $\mathbb F_3^2$ as a matrix $M$ with $M^2=I$. In a basis of fixed and negated
+    vectors $M$ is diagonal with entries $\pm1$, so only three cases are left.
+  distance: 1
+  span: whole
+- atom: tech.classify-actions-up-to-equivalence
+  citation: $G$ is $P$ of order $9$ with an involution acting on it. Actions conjugate in $\mathrm{Aut}(P)$ give
+    isomorphic groups, so one lists the automorphisms with square $1$ up to conjugacy.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.counting
   capability: apply

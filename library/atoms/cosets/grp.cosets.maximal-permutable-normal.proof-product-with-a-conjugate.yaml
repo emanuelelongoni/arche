@@ -53,6 +53,12 @@ annotations:
     [[grp.cosets.normal-subgroup]].'
   packaging:
   - Case split on the two subgroups allowed by maximality; the second case is refuted by contradiction.
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: 'If $MM''=G$ for $M''=gMg^{-1}$, then $g=xm$ with $x\in M''$, $m\in M$. Without the factor $m$ the element
+    lies in $M''$ and still gives the same conjugate: $M''=xMx^{-1}$. So $M''=M$.'
+  distance: 3
+  span: whole
 requires:
 - atom: grp.cosets.product-is-subgroup
   capability: apply
@@ -69,3 +75,11 @@ requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
   reason: Part 7 composes conjugation by x and by m.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/PermutingProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.PermutingProducts.maximal_permuting_normal
+  scope: 'A proper subgroup with no subgroup strictly between it and G that permutes with each of its conjugates
+    is normal, with the case of a permutable subgroup as a second part and no finiteness assumed. The proof is that
+    of the prose: the product with a conjugate is the join, hence M or G, and it is not G because writing g as a
+    product identifies the conjugate with M. The remark that no proper subgroup H has G equal to the product of
+    H and a conjugate is a separate lemma; the linked examples are left out.'

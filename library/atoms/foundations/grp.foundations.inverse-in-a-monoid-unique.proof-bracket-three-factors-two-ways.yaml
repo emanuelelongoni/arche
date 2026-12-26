@@ -44,6 +44,17 @@ annotations:
   - '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: A left inverse $b$ and a right inverse $c$ of $a$ stand in one product $bac$. Taking $ba=e$ first gives
+    $c$, and taking $ac=e$ first gives $b$, so $b=c$.
+  distance: 1
+  span: whole
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The product $bac$ is $c$ when read from the left, since $ba=e$, and $b$ when read from the right, since
+    $ac=e$. So the two inverses are equal.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.invertible-element
   capability: apply
@@ -51,3 +62,10 @@ requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
   reason: Expose the inverse pair in each product of ab and its proposed inverse.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/InverseLaws.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.InverseLaws.monoid_inverses
+  scope: 'Both statements in any monoid, with being an inverse as a relation: an element is invertible with inverse
+    y when y is an inverse and every inverse equals y. The product bac is bracketed in two ways, and the candidates
+    e, a and the reversed product are then checked as in the prose. The closing remark, on left multiplications
+    and on the failure without associativity, is left out.'

@@ -1,0 +1,30 @@
+id: x.fld.layers.lines
+kind: problem
+cluster: fld-layers
+status: draft
+title: Lines of derivations that belong to a field
+gist: In two variables and characteristic 2 one tests which lines of derivations come from a field in between, and
+  finds the fields.
+body: |-
+  Let $L=\mathbb F_2(x,y)$ and $K=\mathbb F_2(x^2,y^2)$, with the derivations $\partial_x$ and $\partial_y$ of $L$ over $K$. For $c\in L$ let $D_c=\partial_x+c\,\partial_y$.
+
+  (a) Which of the lines $LD_c$ for $c=x^2$, $c=x$, $c=y$ and $c=\frac yx$ belong to a field between $K$ and $L$?
+
+  (b) Find the field for each of those that do.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.inseparable.eg-two-variables
+  capability: apply
+  reason: The condition on a line is worked out there.
+- atom: fld.inseparable.jacobson
+  capability: apply
+  reason: Fields in between correspond to spaces of derivations that are closed under two operations.
+exercises:
+- atom: fld.inseparable.jacobson
+  capability: apply
+cue: named
+difficulty:
+- notation

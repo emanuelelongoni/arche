@@ -1,0 +1,18 @@
+id: ring.climb.test-words
+kind: statement
+cluster: ring-climb
+status: draft
+title: Finitely many words test every pair of codes
+gist: In every set of words there are finitely many such that two codes that agree on these agree on the whole set.
+body: |-
+  Let $\Sigma$ be a finite alphabet and $S$ any set of words over $\Sigma$. A *code* $g$ replaces each letter of $\Sigma$ by a word over some alphabet, possibly the empty word, and a word $w=\sigma_1\cdots\sigma_k$ by $g(w)=g(\sigma_1)\cdots g(\sigma_k)$. It is not required that $w$ can be read back from $g(w)$.
+
+  There is a finite subset $T\subseteq S$ such that any two codes $g$ and $h$ on $\Sigma$, with words over the same alphabet of any size as values, satisfy the following. If $g(w)=h(w)$ for all $w\in T$, then $g(w)=h(w)$ for all $w\in S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ring.climb.powers-of-two-letters
+  reason: There the finite set is named, and here it is only known to exist.

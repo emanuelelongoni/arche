@@ -1,0 +1,26 @@
+id: x.nt.spread.distinct
+kind: problem
+cluster: nt-spread
+status: draft
+title: Sums of different primes
+gist: Find all positive integers that are not sums of different primes.
+body: |-
+  A single prime counts as a sum of different primes with one summand.
+
+  (a) Which of the numbers $1,2,\ldots,12$ are not sums of different primes?
+
+  (b) Which positive integers are not sums of different primes?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: A bound for the next prime is what the induction needs.
+exercises:
+- atom: nt.primes.bertrand
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

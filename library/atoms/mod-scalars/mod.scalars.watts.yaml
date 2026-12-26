@@ -1,0 +1,39 @@
+id: mod.scalars.watts
+kind: statement
+cluster: mod-scalars
+status: draft
+title: Constructions that keep cokernels and sums are tensor products
+gist: A construction on modules that keeps sums of maps, cokernels and direct sums is the tensor product with its
+  value at the ring.
+body: |-
+  Let $R$ be a ring with $1$. Suppose that $F$ assigns to each left $R$-module $M$ an abelian group $F(M)$ and to each linear map $f:M\to N$ a homomorphism $F(f):F(M)\to F(N)$, such that
+
+  - $F(1_M)=1_{F(M)}$, $F(gf)=F(g)F(f)$ and $F(f+f')=F(f)+F(f')$,
+  - if $A\to B\to C\to0$ is exact, then $F(A)\to F(B)\to F(C)\to0$ is exact,
+  - for every family $(M_i)$ the maps $F(M_i)\to F(\bigoplus_iM_i)$ made from the inclusions give an isomorphism $\bigoplus_iF(M_i)\to F(\bigoplus_iM_i)$.
+
+  For $r\in R$ let $\rho_r:R\to R$ be the linear map $x\mapsto xr$, and for $m\in M$ let $\varphi_m:R\to M$ be the linear map $x\mapsto xm$.
+
+  (a) The group $P=F(R)$ is a right $R$-module with $pr=F(\rho_r)(p)$.
+
+  (b) For every left $R$-module $M$ there is exactly one additive map
+  $$\tau_M:P\otimes_RM\to F(M)\qquad\text{with}\qquad\tau_M(p\otimes m)=F(\varphi_m)(p),$$
+  and it is an isomorphism. For linear $f:M\to N$ we have $F(f)\circ\tau_M=\tau_N\circ(1\otimes f)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.right-exact
+  capability: read
+  reason: Tensor products have the properties that are assumed here.
+- atom: mod.exact.sequence
+  capability: read
+  reason: Exact sequences express that cokernels are kept.
+relations:
+- relation: illuminates
+  target: ring.morita.theorem
+  reason: An equivalence between categories of modules has these properties, so it is a tensor product.
+- relation: same-idea-as
+  target: mod.first.natural
+  reason: There one value at the ring determines a family of maps, here it determines a construction.

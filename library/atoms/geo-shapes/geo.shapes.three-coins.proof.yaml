@@ -1,0 +1,64 @@
+id: geo.shapes.three-coins.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: A rhombus for each pair of circles
+gist: The centres and the common points of two equal circles form a rhombus, and so every point of the figure is
+  a sum of the three centres.
+body: |-
+  *The argument*
+
+  *Step 1.* The circles of the radius $R$ around $x$ and $y$ have exactly the common points $0$ and $x+y$. Both points have the distance $R$ from $x$ and from $y$. If they are different, there is no third common point, because two different circles have at most two. If $x+y=0$, the centres are $x$ and $-x$ with the distance $2R$, so the circles touch at their midpoint $0$.
+
+  *Step 2.* The points $x+y$, $y+z$, $z+x$ are three different points of the circle of the radius $R$ around $s=x+y+z$. Their differences are differences of two of the points $x,y,z$, and $s-(x+y)=z$ has the length $R$. In the same way for the others.
+
+  *Step 3.* The point $0$ is the orthocentre of the triangle with the corners $x+y$, $y+z$, $z+x$. Three different points of a circle are not on one line, so there is a triangle. The arrow from the corner $x+y$ to $0$ is $-(x+y)$, and the opposite side has the direction $(y+z)-(z+x)=y-x$. We have
+  $$\langle x+y,y-x\rangle=|y|^2-|x|^2=0 .$$
+  So $0$ is on the altitude from $x+y$, and for the same reason on the two others.
+
+  *Step 4.* If $A,B,C$ is a triangle without a right angle and $H$ its orthocentre, then each of the four points is the orthocentre of the other three. Without a right angle $H$ is not a corner. The points $H,B,C$ are not on one line: otherwise the line $BC$ would contain $H$. The altitude from $B$ would then contain the two different points $B$ and $H$ of the line $BC$, so it would be this line, and $CA$ would be perpendicular to $BC$. In the triangle $HBC$ the line through $B$ perpendicular to $HC$ is the line $AB$, because $HC$ is the altitude from $C$ in the first triangle. The line through $C$ perpendicular to $HB$ is $AC$. These two altitudes meet in $A$. The other cases differ only in the letters.
+
+  *Step 5.* The four triangles have the same circumradius and the same nine-point circle. Let the circumcentre of $A,B,C$ be the origin, $R$ the circumradius, and $a,b,c$ the corners. By [[geo.plane.euler-line]] $H$ is the point $h=a+b+c$. The point $b+c$ has the distance $R$ from $b$, from $c$ and from $h$. So it is the circumcentre of $HBC$, and the circumradius is $R$. By [[geo.plane.euler-line]] the centre of the nine-point circle is the midpoint between the circumcentre and the orthocentre, and its radius is half the circumradius. For $ABC$ this gives $\frac h2$, and for $HBC$ it gives $\frac{(b+c)+a}2=\frac h2$. The radius is $\frac R2$ in both cases. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.three-coins
+requires:
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: It gives the orthocentre as a sum and the centre and radius of the nine-point circle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The circles of the radius $R$ around $x$ and $y$ have exactly the common points $0$ and $x+y$.
+  title: Two circles
+- id: s2
+  output: The points $x+y$, $y+z$, $z+x$ are three different points of the circle of the radius $R$ around $s=x+y+z$.
+  title: The fourth circle
+  after:
+  - s1
+- id: s3
+  output: The point $0$ is the orthocentre of the triangle with the corners $x+y$, $y+z$, $z+x$.
+  title: The orthocentre
+  after:
+  - s2
+- id: s4
+  output: If $A,B,C$ is a triangle without a right angle and $H$ its orthocentre, then each of the four points is
+    the orthocentre of the other three.
+  title: Each point is the orthocentre of the others
+- id: s5
+  output: The four triangles have the same circumradius and the same nine-point circle.
+  title: One nine-point circle
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Coins.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Coins.three_coins
+  scope: 'Both parts, in the complex plane, along the five steps of the prose. An orthocentre is a point on the
+    three altitudes, and a nine-point circle is a circle through the midpoints of the sides, the feet of the altitudes
+    and the midpoints between orthocentre and corners. The Euler line and the nine-point circle are taken from the
+    certified geo.plane.euler-line, moved to any circumcentre. That the circles touch for x + y = 0 is stated as:
+    0 is the only common point, and the distance of the centres is 2R.'

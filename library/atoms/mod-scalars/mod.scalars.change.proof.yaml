@@ -1,0 +1,68 @@
+id: mod.scalars.change.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: Maps out of the new module are known
+gist: The tensor product is built for maps of two arguments, and each of the three claims is proved by writing down
+  a map in both directions.
+body: |-
+  *The argument*
+
+  A balanced map $\beta:S\times M\to A$ into an abelian group gives exactly one additive map $S\otimes_RM\to A$ with $s\otimes m\mapsto\beta(s,m)$, because $\beta$ respects the relations that define the tensor product.
+
+  *Step 1.* $S\otimes_RM$ is a left $S$-module with $s(s'\otimes m)=(ss')\otimes m$. For fixed $s$ the map $(s',m)\mapsto(ss')\otimes m$ is additive in both arguments, and it is balanced, since $(s\,s'f(r))\otimes m=(ss')\otimes rm$. So it gives an additive map $\lambda_s$ of $S\otimes_RM$ to itself. The laws $\lambda_{s+s'}=\lambda_s+\lambda_{s'}$, $\lambda_{ss'}=\lambda_s\lambda_{s'}$ and $\lambda_1=1$ hold at the pure tensors, and these generate.
+
+  *Step 2.* Every $R$-linear $g:M\to N$ extends to exactly one $S$-linear $G$ with $G(1\otimes m)=g(m)$. There is at most one, since $s\otimes m=s(1\otimes m)$ and so $G(s\otimes m)=s\,g(m)$. Conversely $(s,m)\mapsto s\,g(m)$ is additive in both arguments, and it is balanced, since $(s f(r))g(m)=s\,(r\,g(m))=s\,g(rm)$. So it gives an additive map $G$. It is $S$-linear, since $G(s(s'\otimes m))=ss'g(m)=s\,G(s'\otimes m)$.
+
+  *Step 3.* The elements $1\otimes x_i$ generate $S\otimes_RM$, and the families $(f(c_i))$ with $(c_i)\in K_0$ generate their relations. Let $N$ be the quotient of the free $S$-module $S^{(I)}$ by the submodule that these families generate, and let $y_i\in N$ be the classes of the basis elements. In $N$ we have $\sum_ic_iy_i=\sum_if(c_i)y_i=0$ for $(c_i)\in K_0$. By [[mod.first.presented]] there is an $R$-linear map $g:M\to N$ with $g(x_i)=y_i$. Step 2 gives an $S$-linear map $G:S\otimes_RM\to N$ with $1\otimes x_i\mapsto y_i$. In the other direction
+  $$\sum_if(c_i)(1\otimes x_i)=\sum_if(c_i)\otimes x_i=1\otimes\sum_ic_ix_i=0\qquad\text{for }(c_i)\in K_0 ,$$
+  so there is an $S$-linear map $H:N\to S\otimes_RM$ with $y_i\mapsto1\otimes x_i$. The $y_i$ generate $N$. The $1\otimes x_i$ generate $S\otimes_RM$, because $s\otimes\sum_ir_ix_i=\sum_isf(r_i)(1\otimes x_i)$. As $G$ and $H$ are inverse to each other on these generators, they are inverse isomorphisms.
+
+  *Step 4.* For $S=R/I$ the map $(r+I)\otimes m\mapsto rm+IM$ is an isomorphism onto $M/IM$. By [[mod.first.quotient-ring]] $M/IM$ is an $S$-module. The map is the $G$ of Step 2 for the projection $g:M\to M/IM$. In the other direction $m\mapsto1\otimes m$ is additive, and it sends $am$ with $a\in I$ to $1\otimes am=(a+I)\otimes m=0$. So it gives an additive map $M/IM\to S\otimes_RM$ with $m+IM\mapsto1\otimes m$. The two maps are inverse to each other, since $(r+I)\otimes m=1\otimes rm$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.change
+requires:
+- atom: mod.tensor.product
+  capability: apply
+  reason: Additive maps out of the tensor product are balanced maps, and the pure tensors generate it.
+- atom: mod.first.presented
+  capability: apply
+  reason: A map may be prescribed on generators if it respects relations that generate all the others.
+- atom: mod.first.quotient-ring
+  capability: apply
+  reason: The quotient M/IM is a module over R/I.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $S\otimes_RM$ is a left $S$-module with $s(s'\otimes m)=(ss')\otimes m$.
+  title: The new action
+- id: s2
+  output: Every $R$-linear $g:M\to N$ extends to exactly one $S$-linear $G$ with $G(1\otimes m)=g(m)$.
+  title: The universal property
+  after:
+  - s1
+- id: s3
+  output: The elements $1\otimes x_i$ generate $S\otimes_RM$, and the families $(f(c_i))$ with $(c_i)\in K_0$ generate
+    their relations.
+  title: Generators and relations
+  after:
+  - s2
+- id: s4
+  output: For $S=R/I$ the map $(r+I)\otimes m\mapsto rm+IM$ is an isomorphism onto $M/IM$.
+  title: A quotient ring
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/Change.lean
+  declaration: Arche.Lessons.Next.N9Scalars.Change.change
+  scope: Parts (a), (b) and (c) for a homomorphism of rings with 1 that need not commute. The tensor product is
+    the quotient of the free abelian group by the three families of relations, as in mod.tensor.product; a right
+    R-module is a module over the opposite ring, and an R-linear map from M to an S-module is an additive g with
+    g(rm) = f(r)g(m). The S-module structure is the instance extendedModule, whose laws are checked at the pure
+    tensors. Parts (b) and (c) are proved by the two inverse maps of Steps 3 and 4, with the certificates of mod.first.presented
+    and mod.first.quotient-ring.

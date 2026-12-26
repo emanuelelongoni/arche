@@ -1,0 +1,24 @@
+id: mod.grid.constants
+kind: statement
+cluster: mod-grid
+status: draft
+title: The degree of the determinant counts the constants
+gist: If one equation of degree d leaves d constants free, then a square system whose determinant is not 0 leaves
+  as many free as its determinant has degree.
+body: |-
+  Let $K$ be a field and $F$ a $K[t]$-module such that for every $p\ne0$ in $K[t]$ the space $\{y\in F:py=0\}$ has the dimension $\deg p$ over $K$. Let $A$ be an $m\times n$ matrix over $K[t]$ with $m,n\ge1$.
+
+  (a) Let $m\ge n$, and let some $n\times n$ minor of $A$ be different from $0$. Let $g$ be the greatest common divisor of these minors. Then the solutions $y\in F^n$ of $Ay=0$ form a space of dimension $\deg g$. For $m=n$ this is $\deg\det A$.
+
+  (b) If $m<n$ or all $n\times n$ minors of $A$ are $0$, the space of the solutions has infinite dimension.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.divisible
+  capability: compare
+  reason: Which right sides are possible. Here the right side is 0, and nothing need be divided.
+- atom: mod.grid.equivalent
+  capability: read
+  reason: The ideals of the minors.

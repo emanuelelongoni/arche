@@ -1,0 +1,74 @@
+id: x.logic.truth.rules-only.solution
+kind: solution
+cluster: logic-truth
+status: draft
+title: Insert names and use the rule
+gist: Each rule is applied to names inside the derivation, and every model gives each name a value.
+body: |-
+  *The answer*
+
+  (c) A copy of $\mathbb N$ with the usual order, where $c$ is $0$ and $f$ adds $1$.
+
+  *The argument*
+
+  *Step 1.* The structure $M$ is well defined, and in it a closed term $t$ has the class of $t$ as its value. By the rules for equality $T\vdash s=t$ is an equivalence relation. If $T\vdash s_i=t_i$ for all $i$, then replacing one entry after another gives $T\vdash f(s_1,\ldots,s_l)=f(t_1,\ldots,t_l)$, and $R(s_1,\ldots,s_l)$ is derivable if and only if $R(t_1,\ldots,t_l)$ is. So an equation or relation between closed terms is true in $M$ if and only if it is derivable from $T$.
+
+  *Step 2.* Part (a) holds. Take a rule in $T$ and an assignment that gives $x_i$ the class of the closed term $t_i$. Insert $t_i$ for $x_i$, and let $A_1',\ldots,A_k',B'$ arise in this way. By [[logic.sentences.substitution]] $A_j$ is true for the assignment if and only if $A_j'$ is true in $M$. If all of them are true, they are derivable by Step 1. The rule for *every* gives $T\vdash A_1'\land\cdots\land A_k'\to B'$, so $T\vdash B'$. By Step 1 $B'$ is true in $M$.
+
+  *Step 3.* Part (b) holds. Let $h$ give the class of $t$ the value $t^N$. If $T\vdash s=t$, then $s^N=t^N$ by [[logic.sentences.soundness]]. So $h$ is well defined. It respects constants and function symbols. If $R(t_1,\ldots,t_l)$ is derivable, it is true in $N$, again by soundness. A map that respects constants and function symbols has no other choice, by induction on the way in which $t$ is built.
+
+  *Step 4.* Part (c) holds. The closed terms are $c,f(c),f(f(c)),\ldots$ Write $f^n(c)$ for the term with $n$ signs $f$. If $m<n$, then $f^m(c)<f^n(c)$ is derivable. The structure $\mathbb N$ with the usual order, with $0$ for $c$ and with $n\mapsto n+1$ for $f$, is a model of $T$. The map $h$ of part (b) sends $f^n(c)$ to $n$. So the elements $f^n(c)$ of $M$ are all different, and $f^m(c)<f^n(c)$ is derivable only if $m<n$. $\blacksquare$
+
+  *Remarks*
+
+  So nobody in $M$ is above themselves, although $T$ does not say so. The laws of groups are simple rules too. With constants for generators and equations for relations one gets a group that has exactly one homomorphism to each group for each choice of elements that satisfy the relations.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.truth.rules-only
+requires:
+- atom: logic.sentences.rules
+  capability: apply
+  reason: The rules for every, for if and for equality.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: What is derivable is true in every model.
+- atom: logic.sentences.substitution
+  capability: apply
+  reason: Inserting a term is changing an assignment.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The structure $M$ is well defined, and in it a closed term $t$ has the class of $t$ as its value.
+  title: The structure of names
+- id: s2
+  output: Part (a) holds.
+  title: It is a model
+- id: s3
+  output: Part (b) holds.
+  title: One map to each model
+- id: s4
+  output: Part (c) holds.
+  title: The names c, f(c), f(f(c)) and so on
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/RulesOnly.lean
+  declaration: Arche.Lessons.Next.N8Truth.RulesOnly.rules_only
+  scope: 'All parts, for every language with a constant and every set T of simple rules, with derivability in the
+    calculus of logic.sentences.rules. Step 1: the structure of names is well defined, by replacing one entry after
+    another, and closed terms have their classes as values. (a) by inserting closed terms with the substitution
+    theorem; they are inserted one variable after another, not all at once, and the variables of a rule need not
+    be different. (b) existence, uniqueness and the relations, by soundness and induction on terms. (c) for the
+    language with c, f and < and the two rules of the problem: the closed terms are the terms fⁿ(c), and the map
+    of (b) to ℕ with 0, n ↦ n+1 and the usual order sends fⁿ(c) to n, is a bijection and carries < to < in both
+    directions; that fᵐ(c) < fⁿ(c) is derivable for m < n is obtained from (a) and Step 1, not by writing out a
+    derivation. Both remarks are included: the two rules do not imply that nobody is above themselves, by a structure
+    with one element; and for any generators and relations there is a group in which exactly the equations derivable
+    from the axioms of groups and the relations hold, with exactly one homomorphism to each group with elements
+    that satisfy the relations.'

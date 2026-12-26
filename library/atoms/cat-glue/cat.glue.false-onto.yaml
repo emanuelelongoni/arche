@@ -1,0 +1,21 @@
+id: cat.glue.false-onto
+kind: refuted-claim
+cluster: cat-glue
+status: draft
+title: Is a quotient never larger than what it was made from?
+gist: It is claimed that a coequaliser of functors between small categories reaches every arrow.
+body: |-
+  Let $q:\mathcal Y\to\mathcal Q$ be a coequaliser of two functors in the category of small categories. Then every arrow of $\mathcal Q$ is the value of $q$ at some arrow of $\mathcal Y$.
+
+  *Why it is tempting.* A coequaliser of sets, groups, monoids or spaces consists of classes of old elements. A coequaliser is always epic, and this sounds like surjective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.coequalisers.groups
+  capability: read
+  reason: For groups the claim is true.
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The claim is about coequalisers.

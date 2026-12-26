@@ -1,0 +1,38 @@
+id: cat.looks.dictionary
+kind: statement
+cluster: cat-looks
+status: draft
+title: What becomes of familiar words when elements are arrows
+gist: Injective, bijective and pair keep their meaning when all generalised elements are used, and surjective turns
+  into having a section.
+body: |-
+  Let $f:X\to Y$ be an arrow of a category. For every object $S$ it gives the map $f_S:s\mapsto f\circ s$ from the arrows $S\to X$ to the arrows $S\to Y$.
+
+  (a) $f_S$ is injective for every $S$ if and only if $f$ is monic.
+
+  (b) $f_S$ is surjective for every $S$ if and only if $f$ has a section, that is, an arrow $r:Y\to X$ with $f\circ r=1_Y$.
+
+  (c) $f_S$ is bijective for every $S$ if and only if $f$ is an isomorphism.
+
+  (d) An object $Z$ with arrows $p:Z\to X$ and $q:Z\to Y$ is a product of $X$ and $Y$ if and only if for every $S$ the map $s\mapsto(p\circ s,q\circ s)$ from the arrows $S\to Z$ to the pairs of arrows $S\to X$, $S\to Y$ is bijective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.points.generalised
+  capability: read
+  reason: An arrow into an object is treated as an element of it.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Injective on all generalised elements is compared with this notion.
+- atom: cat.cancel.section
+  capability: read
+  reason: Surjective on all generalised elements is compared with this notion.
+- atom: cat.products.binary
+  capability: read
+  reason: Pairs of generalised elements describe a product.
+relations:
+- relation: illuminates
+  target: cat.points.sets
+  reason: For sets the points alone give the same dictionary.

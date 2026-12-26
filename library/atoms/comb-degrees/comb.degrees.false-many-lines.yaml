@@ -1,0 +1,16 @@
+id: comb.degrees.false-many-lines
+kind: refuted-claim
+cluster: comb-degrees
+status: draft
+title: Do many lines force a round trip?
+gist: It is claimed that a graph in which nine tenths of all pairs are joined has a cycle through all points.
+body: Let $G$ be a graph with $n\ge3$ vertices in which at least nine tenths of all pairs of vertices are edges.
+  Then $G$ has a cycle through all vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.ore
+  capability: compare
+  reason: It asks for many neighbours at each vertex and not for many edges in all.

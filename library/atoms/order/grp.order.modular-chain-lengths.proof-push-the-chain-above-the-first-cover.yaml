@@ -45,5 +45,13 @@ requires:
   reason: Cancellation in a modular lattice ensures at most one collapse when taking these joins.
 - atom: grp.order.modular-finite-maximal-chains-same-length
   capability: apply
-  reason: The preliminary saturation argument identifies a finite maximal chain with a chain of covers
-    from endpoint to endpoint.
+  reason: The preliminary saturation argument identifies a finite maximal chain with a chain of covers from endpoint
+    to endpoint.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ModularChainLengths.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ModularChainLengths.bound_by_pushing
+  scope: If an interval of a modular lattice has a maximal chain of length n, every chain in it is finite with at
+    most n + 1 elements, and every maximal chain is finite of length n. The Lean joins a chain with the first cover,
+    shows by cancellation that the number of elements drops by at most one, applies induction, and exchanges the
+    two chains, as in the prose. The chain is handled as a finite set instead of an indexed sequence, so that at
+    most one step collapses is shown as injectivity after removing one element.

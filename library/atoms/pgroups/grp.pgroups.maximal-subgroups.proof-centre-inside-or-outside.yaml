@@ -20,20 +20,20 @@ source:
   last: 293
 cited_uses:
 - atom: grp.cosets.centre
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
-    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.homs.correspondence]],
+    [[grp.homs.second-isomorphism]].'
 - atom: grp.cosets.subgroup-times-normal
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
-    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.homs.correspondence]],
+    [[grp.homs.second-isomorphism]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
-    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.homs.correspondence]],
+    [[grp.homs.second-isomorphism]].'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
-    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.homs.correspondence]],
+    [[grp.homs.second-isomorphism]].'
 - atom: grp.pgroups.centre-nontrivial
-  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
-    [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.homs.correspondence]],
+    [[grp.homs.second-isomorphism]].'
 proves: grp.pgroups.maximal-subgroups
 scope_review: reconciled
 references:
@@ -63,8 +63,15 @@ requires:
   reason: Maximality and normality lift between the group and the quotient by the centre.
 - atom: grp.foundations.order-of-power
   capability: apply
-  reason: When the quotient by the maximal subgroup has no proper nontrivial subgroup, a subgroup of order
-    p must be the whole quotient.
+  reason: When the quotient by the maximal subgroup has no proper nontrivial subgroup, a subgroup of order p must
+    be the whole quotient.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: A subgroup of index p cannot have any proper intermediate subgroup.
+lean:
+  path: lean/Arche/Lessons/PGroups/MaximalSubgroupsHaveIndexP.lean
+  declaration: Arche.Lessons.PGroups.MaximalSubgroupsHaveIndexP.centre_inside_or_outside
+  scope: 'The same three parts by strong induction on the order of G, as in the prose: if the centre Z is not inside
+    M then MZ = G and M is normal, and otherwise the induction hypothesis is applied to M/Z in G/Z; that the centre
+    is non-trivial is taken from Mathlib. The remark in brackets that G/M is isomorphic to a quotient of Z, and
+    the closing remarks of the statement on groups that are not p-groups, are not formalised.'

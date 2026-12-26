@@ -1,0 +1,27 @@
+id: top.choices.continuous-section
+kind: statement
+cluster: top-choices
+status: draft
+title: A continuous choice of representatives respects products
+gist: If the kernel is discrete and the quotient is connected, a continuous section that begins at the identity
+  is a homomorphism.
+body: |-
+  Let $G$ and $Q$ be topological groups and $p:G\to Q$ a continuous homomorphism. Let the subspace $N=\ker p$ of $G$ be discrete, and let $Q$ be connected, that is, $Q$ is not the union of two disjoint nonempty open sets. Let $s:Q\to G$ be continuous with $p(s(x))=x$ for all $x\in Q$ and $s(1)=1$. Then $s$ is a homomorphism.
+
+  So if no homomorphism $\sigma:Q\to G$ satisfies $p\circ\sigma=\mathrm{id}$, there is no continuous section either: from a continuous section $r$ one gets the continuous section $s(x)=r(1)^{-1}r(x)$ with $s(1)=1$.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: It defines topological groups.
+- atom: grp.extensions.section
+  capability: read
+  reason: A section chooses one element over each element of the quotient.
+relations:
+- relation: same-idea-as
+  target: grp.repairs.false-near
+  reason: There square roots on the circle show that being right near the identity is not enough. Here a choice
+    without a jump would be right everywhere.

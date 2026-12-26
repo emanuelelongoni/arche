@@ -2,18 +2,94 @@ id: tech.take-a-maximal-object-by-zorn
 kind: technique
 cluster: techniques
 status: draft
-body: In an infinite group, obtain a maximal object (a maximal subgroup avoiding an element, a maximal
-  independent set, a maximal partial homomorphism) by checking that unions of chains stay in the family
-  and applying Zorn's lemma.
+title: Take one that cannot be extended
+gist: Order the partial solutions, check that a chain of them has an upper bound, take a maximal one, and show that an
+  unfinished one could still be extended.
+body: |-
+  *What one sees*
+
+  Something large is to be made: a basis of a huge vector space, or a map that is defined everywhere. A part of it is there, and each part can be made a little larger. One more vector can be added, one more element can get a value. But after any number of such steps, even after infinitely many, something may be missing. No counting shows that one will ever be ready.
+
+  *The move*
+
+  (a) Say what a partial solution is, and when one of them extends another. There must be at least one partial solution, and all of them together must form a set.
+
+  (b) Take any nonempty chain, that is, a set of partial solutions in which of any two one extends the other. Show that some partial solution extends them all. Mostly it is their union.
+
+  (c) Zorn's lemma [[grp.order.zorn]] gives a maximal partial solution: no other one extends it.
+
+  (d) Suppose that it is not finished. Extend it a little. This is impossible, so it is finished.
+
+  The work is in (d). To find the partial solutions, begin with (d) too: ask what one needs to know about a part in order to add one element. Then check that this condition survives in (b). It does if each single case of it concerns only finitely many elements, as for "with any two points also the points between them". Finitely many elements of the union already lie together in one member of the chain. The lemma does not say how the maximal object looks. There may be many, and none of them need contain the others.
+
+  *The same move in different places*
+
+  | | The partial solutions | Why a chain has a bound | If one is not finished |
+  |---|---|---|---|
+  | [[lin.coords.between.proof|A basis between two sets]] | independent sets between $J$ and $A$ | a relation uses finitely many vectors | a vector of $A$ outside the span is added |
+  | [[geo.between.partition.proof|Dividing a space into two convex parts]] | convex sets around $A$ that avoid $B$ | two points lie in one member | some point outside can be added |
+  | [[fld.infinite-galois.layers.proof|Extending a symmetry of a field]] | homomorphisms from smaller fields into $L$ | two elements lie in one member | one more element goes to a root |
+  | [[top.compact.ultrafilter.proof|Deciding which sets are large]] | proper filters that contain $\mathcal F$ | two sets lie in one member | an undecided set can be added |
+  | [[set.size.square.proof|An infinite set and its square]] | bijections $Y\to Y\times Y$ with infinite $Y\subseteq X$ | two elements lie in one member | a second copy of $Y$ is added |
+  | [[ana.duality.krein-milman.proof|A corner of a convex set]] | closed faces, ordered downwards | nonempty compact sets in a chain share a point | a linear function cuts off a smaller face |
+
+  The third column is almost the same everywhere, and it is short. The ideas are in the last one. The last two rows show that the lemma is more flexible than it looks. In the fifth the maximal $Y$ need not be all of $X$, only as large as $X$. In the sixth the sets become smaller, and an intersection takes the place of the union.
+
+  *Where it fails*
+
+  *The union may be the forbidden whole.* The proper subgroups of the group $\mathbb Q$ of the fractions contain the chain $\langle1\rangle\subset\langle\frac12\rangle\subset\langle\frac16\rangle\subset\langle\frac1{24}\rangle\subset\cdots$ with the denominators $n!$. Its union is $\mathbb Q$, because $\frac ab$ is a multiple of $\frac1{b!}$. So (b) is false, and in fact there is no maximal proper subgroup. See [[tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup.witness]].
+
+  *Sequences are not enough.* An increasing sequence of countable sets of real numbers has a countable union. Still no countable set of real numbers is maximal, because one more number can always be added. In (b) all chains must be tested, also those that are no sequences. See [[grp.order.false-zorn-with-sequences.witness]].
+
+  *Leaving out is not like adding.* Each set $\{n,n+1,n+2,\ldots\}$ spans $\mathbb Q$ as a vector space over $\mathbb Q$. These sets form a chain, and their intersection is empty. So one cannot get a basis in this way from above. See [[lin.bases.false-descending.witness]].
+
+  *Not the same*
+
+  Are there finitely many candidates, or is there a bounded whole number that measures them? Then the largest value gives the best one, without Zorn's lemma: see [[tech.choose-an-extremal-object]]. Must every chain of extensions stop after finitely many steps? Then see [[tech.iterate-until-the-chain-stabilises]].
+
+  *Try it*
+
+  - [[ring.maximal.above]]: every proper ideal lies in a maximal ideal. Which single element shows that the union of a chain is still proper?
+  - [[fld.galois.closure]], part (a): what goes wrong if one orders all algebraic extensions of $K$ at once?
+  - [[alg.structures.irreducible-pieces]], part (b): two elements are to stay different. What should be as large as possible?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- alg.structures.irreducible-pieces
+- ana.duality.krein-milman.proof
+- fld.galois.closure
+- fld.infinite-galois.layers.proof
+- geo.between.partition.proof
+- grp.order.false-zorn-with-sequences.witness
+- grp.order.zorn
+- lin.bases.false-descending.witness
+- lin.coords.between.proof
+- ring.maximal.above
+- set.size.square.proof
+- tech.choose-an-extremal-object
+- tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup.witness
+- tech.iterate-until-the-chain-stabilises
+- top.compact.ultrafilter.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.take-a-maximal-object-by-zorn
-  name: Take a maximal object by Zorn's lemma
-  move: In an infinite group, obtain a maximal object (a maximal subgroup avoiding an element, a maximal
-    independent set, a maximal partial homomorphism) by checking that unions of chains stay in the family
-    and applying Zorn's lemma.
-  cue: An extremal choice is wanted and neither finiteness nor a chain condition is available.
+  name: Take one that cannot be extended
+  move: Order the partial solutions, check that a chain of them has an upper bound, take a maximal one, and show that
+    an unfinished one could still be extended.
+  cue: A partial solution can always be extended a little, and there is no last step in sight.
   instances:
   - grp.abelian.divisible-group
   - grp.abelian.divisible-structure
@@ -23,12 +99,12 @@ details:
   near:
   - tech.choose-an-extremal-object
   - tech.iterate-until-the-chain-stabilises
+  - tech.reduce-to-finitely-many
   - tech.extend-a-homomorphism-one-element-at-a-time
 requires:
 - atom: grp.order.zorn
   capability: read
-  reason: Gives the chain upper-bound condition needed to find a maximal object.
-references: []
+  reason: Gives a maximal element as soon as every chain has an upper bound.
 relations:
 - relation: catalogue-instance
   target: grp.abelian.divisible-group
@@ -46,11 +122,17 @@ relations:
   target: grp.order.zorn
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.choose-an-extremal-object
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.extend-a-homomorphism-one-element-at-a-time
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There a number measures the candidates, or there are finitely many, so that a best one exists for an easy reason.
+    Here there is only inclusion.
+- relation: confusable-with
   target: tech.iterate-until-the-chain-stabilises
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: There one shows that the extending must end after finitely many steps. Here it need not end, and Zorn's lemma
+    takes the place of the steps.
+- relation: confusable-with
+  target: tech.reduce-to-finitely-many
+  reason: There the claim is proved for finite parts and carried to the whole. Here finite parts are used only to see
+    that a union is still a partial solution.

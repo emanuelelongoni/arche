@@ -39,6 +39,17 @@ annotations:
   - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Strong induction on $|L|$, then a comparison of sizes.
+techniques:
+- atom: tech.count-by-fibres
+  citation: The homomorphisms $L \to T$ are sorted by their kernel. Those with kernel $N$ are as many as the injective
+    homomorphisms $L/N \to T$, so the total is a sum of injective counts.
+  distance: 2
+  span: whole
+- atom: tech.induct-on-the-order
+  citation: The quotients $L/N$ with $N$ non-trivial are smaller than $L$, so $G$ and $H$ already receive equally
+    many injections from them. Subtracting these leaves equal counts for $L$ itself.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.homs.kernel-normal
   capability: apply

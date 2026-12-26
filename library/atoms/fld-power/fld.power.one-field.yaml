@@ -1,0 +1,26 @@
+id: fld.power.one-field
+kind: statement
+cluster: fld-power
+status: draft
+title: One field for each prime power
+gist: The roots of one equation form a field with q to the n elements, and every field of that size consists of
+  the roots of this equation.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $n\ge1$.
+
+  (a) Let $L$ be a splitting field of $X^{q^n}-X$ over $F$. Then $L$ has exactly $q^n$ elements, and they are the roots of this polynomial.
+
+  (b) Let $p$ be a prime. Every field with $p^n$ elements is a splitting field of $X^{p^n}-X$ over its smallest subfield, which has $p$ elements.
+
+  (c) For each prime $p$ and each $n\ge1$ there is a field with $p^n$ elements, and any two of them are isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Splitting fields.
+- atom: ring.multiple.field-size
+  capability: read
+  reason: The size of a finite field is a power of its characteristic.

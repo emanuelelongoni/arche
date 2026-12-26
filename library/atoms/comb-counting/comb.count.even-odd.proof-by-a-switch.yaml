@@ -30,6 +30,12 @@ hypotheses:
 - hypothesis: The set is not empty.
   used_in:
   - s1
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Fix one element $a$. Each subset has as partner the subset that differs from it only in $a$. One of
+    the two is even and the other odd, so there are as many of each kind.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Counting/Signs.lean
   declaration: Arche.Lessons.Counting.Signs.switch

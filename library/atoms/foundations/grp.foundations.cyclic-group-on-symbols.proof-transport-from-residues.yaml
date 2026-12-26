@@ -20,14 +20,14 @@ source:
   last: 333
 cited_uses:
 - atom: grp.foundations.eg-residues-under-addition
-  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
-    [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
+  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]], [[grp.foundations.isomorphism-preserves-order]]
+    (part 1, whose proof does not use this theorem).'
 - atom: grp.foundations.isomorphism-preserves-order
-  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
-    [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
+  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]], [[grp.foundations.isomorphism-preserves-order]]
+    (part 1, whose proof does not use this theorem).'
 - atom: grp.foundations.transport-of-structure
-  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
-    [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
+  citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]], [[grp.foundations.isomorphism-preserves-order]]
+    (part 1, whose proof does not use this theorem).'
 proves: grp.foundations.cyclic-group-on-symbols
 scope_review: reconciled
 references:
@@ -50,3 +50,10 @@ requires:
 - atom: grp.foundations.isomorphism-preserves-order
   capability: apply
   reason: Send integer multiples of the additive generator to the corresponding powers of its image.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicModels.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicModels.transportFromResidues
+  scope: The same theorem as for the other proof. The group structure of the residues modulo n, or of the integers,
+    is transported along the renaming with Mathlib's transfer of structure, the transported operation is shown to
+    be the stated rule, and identity, inverses and powers of a^1 are images under the resulting isomorphism. The
+    facts on generation and size at the end of part 2 are shared with the other proof, as the prose says.

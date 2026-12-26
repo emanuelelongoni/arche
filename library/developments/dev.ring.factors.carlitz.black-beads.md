@@ -65,11 +65,11 @@ So $\sin 3t$, with its six zeros, has $15$ factorisations, and each has three fa
 
 ## More than one colour
 
-Now we want beads for numbers. In many rings an element is not a product of prime elements in only one way, but [every ideal other than $\{0\}$ is a product of prime ideals][^dedekind], in only one way. An integral domain with this property is called a *Dedekind domain*. The numbers $a + b\sqrt{-14}$ and $a + b\sqrt{-5}$ and the functions of the last section are of this kind. We use this and do not prove it here.
+Now we want beads for numbers. In many rings some elements, neither $0$ nor units, are not products of prime elements, and they may have several factorisations into irreducible ones. But often [every ideal other than $\{0\}$ is a product of prime ideals][^dedekind], in only one way. An integral domain with this property is called a *Dedekind domain*. The numbers $a + b\sqrt{-14}$ and $a + b\sqrt{-5}$ and the functions of the last section are of this kind. We use this and do not prove it here.
 
 [^dedekind]: The product may also have no factor, which gives the whole ring. In such a ring $IJ = IK$ with $I \ne \{0\}$ implies $J = K$. [What stands in the place of a missing divisor?](/read/dev.ring.circle.ideals.three-points)
 
-So the beads are prime ideals other than $\{0\}$, and an element $\alpha$ is the string of the prime ideals whose product is $(\alpha)$.
+So the beads are prime ideals other than $\{0\}$, and an element $\alpha \ne 0$ is the string of the prime ideals whose product is $(\alpha)$. *From now on all ideals are other than $\{0\}$, and all elements that we factor are other than $0$.*
 
 Which strings belong to elements? The product of the ideals must have a single generator. For this we give the ideals *colours*. Two ideals have the same colour if they differ only by numbers: $\alpha I = \beta J$ with some $\alpha, \beta \ne 0$ in the ring. The colours are called [*classes*][^group].
 
@@ -85,7 +85,7 @@ $\alpha = \beta\gamma$ says that the string of $\alpha$ is divided into the stri
 So $\alpha$ is irreducible exactly if the product of the colours of the whole string is white, and no part of the string has a white product, except the empty part and the whole.
 :::
 
-So the question on factors has become one on a group: *in how many shortest white strings can a string be divided?* The numbers have disappeared.
+So the question on factors has become one on a group: *into how many minimal white strings can a string be divided?* Minimal means that the string is not empty and that no proper nonempty part of it is white. The numbers have disappeared.
 
 :::pause
 Suppose that there are at most two colours, white and perhaps black. Which strings belong to irreducible elements? What follows for the number of factors?
@@ -110,7 +110,7 @@ First let some colour $c$ have an order $n \ge 3$: the powers $c, c^2, \dots, c^
 :::pause
 Which strings of beads $P$ and $Q$ belong to irreducible elements? Take $n$ beads $P$ and $n$ beads $Q$, and [divide them in two ways][^strings].
 +++
-$P^n$, $Q^n$ and $PQ$ are white, and no proper part of them is. So $P^n = (\alpha)$, $Q^n = (\beta)$ and $PQ = (\gamma)$ with irreducible elements $\alpha$, $\beta$ and $\gamma$.
+$P^n$, $Q^n$ and $PQ$ are white, and no proper nonempty part of them is. So $P^n = (\alpha)$, $Q^n = (\beta)$ and $PQ = (\gamma)$ with irreducible elements $\alpha$, $\beta$ and $\gamma$.
 
 $P^nQ^n$ belongs to $\alpha\beta$ and also to $\gamma^n$. So $\alpha\beta$ is a unit times $\gamma^n$. There are two factors and $n$ factors, and $n \ge 3$.
 :::
@@ -119,6 +119,8 @@ $P^nQ^n$ belongs to $\alpha\beta$ and also to $\gamma^n$. So $\alpha\beta$ is a 
   The same eight beads, divided into four pairs and into two groups of four. This is the case of the number $81$ from the beginning.
 
 This explains the opening. The numbers $a + b\sqrt{-14}$ have four classes, the powers of one colour $c$ of order $4$. The ideal $(3)$ is $PQ$ with two prime ideals of the colours $c$ and $c^{-1}$. And $(5 + 2w)$ is $P^4$ or $Q^4$.
+
+Next let some colour $c$ have infinite order: no power $c^n$ with $n \ge 1$ is white. Take prime ideals $P$, $Q$, $S$, $U$ of the colours $c$, $c^{-1}$, $c^2$, $c^{-2}$. Then $P^2U$ and $Q^2S$ are white, and so are $PQ$ and $SU$. No proper nonempty part of any of these four strings is white. So all four belong to irreducible elements. And $P^2U \cdot Q^2S$ consists of the same beads as $PQ \cdot PQ \cdot SU$. There are two factors and three factors.
 
 One case is left.
 
@@ -150,7 +152,7 @@ Let $R$ be a Dedekind domain in which every class contains a prime ideal other t
 +++ hint
 When does a product of prime ideals belong to an irreducible element?
 +++
-Let $(\alpha)$ be the product of the prime ideals $P_1, \dots, P_k$. If $\alpha = \beta\gamma$, then $(\alpha) = (\beta)(\gamma)$, and as ideals factor in only one way, the $P_i$ are divided between $(\beta)$ and $(\gamma)$. Conversely, if some of the $P_i$ have a product $(\beta)$, then $\alpha = \beta\gamma$ for some $\gamma$, and $(\gamma)$ is the product of the others. So $\alpha$ is irreducible exactly if $k \ge 1$ and no proper nonempty part of the $P_i$ has a product with a single generator.
+Let $\alpha \ne 0$, and let $(\alpha)$ be the product of the prime ideals $P_1, \dots, P_k$. If $\alpha = \beta\gamma$, then $(\alpha) = (\beta)(\gamma)$, and as ideals factor in only one way, the $P_i$ are divided between $(\beta)$ and $(\gamma)$. Conversely, if some of the $P_i$ have a product $(\beta)$, then $\alpha = \beta\gamma$ for some $\gamma$, and $(\gamma)$ is the product of the others. So $\alpha$ is irreducible exactly if $k \ge 1$ and no proper nonempty part of the $P_i$ has a product with a single generator.
 
 (a) A prime ideal with a single generator belongs to an irreducible element. The product of two others has a single generator, because the group has at most two elements. So an irreducible element consists of one prime ideal of the first kind or of two of the second kind. If $(\alpha)$ has $r$ factors of the first kind and $s$ of the second, every factorisation of $\alpha$ has $r + \tfrac s2$ factors.
 
@@ -162,7 +164,7 @@ Let $(\alpha)$ be the product of the prime ideals $P_1, \dots, P_k$. If $\alpha 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If ideals factor in only one way, an element is a string of prime ideals with the total colour white.
+- If ideals other than $\{0\}$ factor in only one way, an element other than $0$ is a string of prime ideals with the total colour white.
 - It is irreducible if it is not a unit and no proper nonempty part of the string is white.
 - With at most two classes the number of irreducible factors is always the same, although the factors can differ.
 - With more than two classes, each of which contains a prime ideal other than $\{0\}$, the number can differ, too.

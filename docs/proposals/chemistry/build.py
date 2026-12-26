@@ -1,4 +1,4 @@
-"""Make map.md from inquiries.txt and courses.txt, and find what does not fit.
+"""Make map.md from the .txt files beside it, and find what does not fit.
 
 Run from the root: python3 docs/proposals/chemistry/build.py [--write]
 """
@@ -18,6 +18,38 @@ SUPPORT = {"F": "follows", "C": "calculated", "B": "balanced", "O": "only one", 
 
 def lines(name):
     return [x for x in (HERE / name).read_text().splitlines() if x and not x.startswith("#")]
+
+
+LAB_KINDS = {"V": "virtual lab", "D": "real data", "C": "calculation"}
+READINGS_DO = {"S-9"}  # practised by reading, not at a bench
+LAB_FIELDS = "id title inquiry kind decides truth trouble practises".split()
+
+
+def laboratory():
+    """The labs, and what a practical course asks of a chemist."""
+    labs = [dict(zip(LAB_FIELDS, [c.strip() for c in l.split("|")], strict=True)) for l in lines("labs.txt")]
+    for lab in labs:
+        lab["kind"], lab["practises"] = lab["kind"].split(), lab["practises"].split()
+    practice = {c: rest for c, *rest in ([x.strip() for x in l.split("|")] for l in lines("practice.txt"))}
+    return labs, practice
+
+
+def lab_faults(labs, practice, ids):
+    out = [f"lab {i} is used twice" for i, n in Counter(lab["id"] for lab in labs).items() if n > 1]
+    practised = {c for lab in labs for c in lab["practises"]}
+    for lab in labs:
+        if lab["inquiry"] not in ids:
+            out.append(f"lab {lab['id']}: no inquiry {lab['inquiry']}")
+        out += [f"lab {lab['id']}: no kind {k}" for k in lab["kind"] if k not in LAB_KINDS]
+        out += [f"lab {lab['id']}: no practice {c}" for c in lab["practises"] if c not in practice]
+    for c, (what, reach, _) in practice.items():
+        if reach not in ("most", "part", "none"):
+            out.append(f"{c}: reach {reach}")
+        elif reach == "none" and c in practised:
+            out.append(f"{c} is out of reach, and a lab claims it")
+        elif reach != "none" and c not in practised and c not in READINGS_DO:
+            out.append(f"no lab practises {c}, {what}")
+    return out
 
 
 # Inquiries of the physics map and its mathematics that are not on this branch yet (PR 1718).
@@ -91,10 +123,25 @@ def without_physics(inquiries):
     return free
 
 
-def page(treatises, inquiries, courses, left, rounds):
+def lab_page(labs, practice):
+    out = ["", "## The labs", "", f"{len(labs)} labs, each inside a reading of its inquiry. What the kinds mean is in the README.", "",
+           "| Lab | In | Kind | The reader decides | What is exact or real, what is invented | The trouble that is not announced |",
+           "|---|---|---|---|---|---|"]
+    out += [f"| **{l['title']}** `{l['id']}` | `{l['inquiry']}` | {', '.join(LAB_KINDS[k] for k in l['kind'])} | {l['decides']} | "
+            f"{l['truth']} | {l['trouble']} |" for l in labs]
+    out += ["", "## What a practical course asks, and how far a screen reaches", "",
+            "S are the essential practical skills of the Royal Society of Chemistry, M the laboratory modules of MIT.", "",
+            "| Code | What is learned | A screen reaches | Why | Labs |", "|---|---|---|---|---|"]
+    for c, (what, reach, why) in practice.items():
+        by = ", ".join(f"`{l['id']}`" for l in labs if c in l["practises"])
+        out.append(f"| {c} | {what} | {reach} | {why} | {by or '–'} |")
+    return out
+
+
+def page(treatises, inquiries, courses, left, rounds, labs, practice):
     total = lambda s: (sum(q["stage"] == s for q in inquiries), sum(q["readings"] for q in inquiries if q["stage"] == s))
     (b, br), (m, mr) = total("B"), total("M")
-    out = ["<!-- Made by build.py from inquiries.txt, courses.txt and left-out.txt. Do not edit. -->", "",
+    out = ["<!-- Made by build.py from the .txt files beside it. Do not edit. -->", "",
            "# Chemistry, inquiry by inquiry", "",
            f"{len(treatises)} treatises, {len(inquiries)} inquiries, about {br + mr} readings: {b} inquiries with {br} "
            f"readings for a Bachelor's degree, {m} with {mr} for a Master's. How to read it is in [README.md](README.md).", ""]
@@ -123,6 +170,7 @@ def page(treatises, inquiries, courses, left, rounds):
     for c, (title, _) in courses.items():
         by = ", ".join(f"`{q['id']}`" for q in inquiries if c in q["courses"])
         out.append(f"| {c} | {title} | {by or 'Left out. ' + left[c]} |")
+    out += lab_page(labs, practice)
     return "\n".join(out) + "\n"
 
 
@@ -130,8 +178,9 @@ if __name__ == "__main__":
     treatises, inquiries, courses, left = read()
     trees, _ = levels.load(traced=False)
     plan = {q["id"] for t in trees for s in t["treatises"] for q in s["inquiries"]}
-    found = faults(inquiries, courses, left, plan)
-    text = page(treatises, inquiries, courses, left, order(inquiries))
+    labs, practice = laboratory()
+    found = faults(inquiries, courses, left, plan) + lab_faults(labs, practice, {q["id"] for q in inquiries})
+    text = page(treatises, inquiries, courses, left, order(inquiries), labs, practice)
     target = HERE / "map.md"
     if "--write" in sys.argv:
         target.write_text(text)

@@ -1,6 +1,6 @@
 # A whole degree in chemistry, and how Archē could hold it
 
-**Status: 26 December 2026. Written by Opus 5.6 on the owner's request of 26 December for a map of an honours Bachelor's and a Master's degree in chemistry, and for a course of action across the levels. The choice of inquiries, their order and the method are Opus 5.6's. It checked the map against the syllabuses itself; nobody else has reviewed it, and the owner has not ruled on it. No atom and no reading of chemistry exists yet.**
+**Status: 26 December 2026. Written by Opus 5.6 on the owner's request of 26 December for a map of an honours Bachelor's and a Master's degree in chemistry, and for a course of action across the levels. The choice of inquiries, their order and the method are Opus 5.6's. It checked the map against the syllabuses itself; nobody else has reviewed it, and the owner has not ruled on it. The virtual labs were added later the same evening, on the owner's word that a world-class platform can build them. No atom and no reading of chemistry exists yet.**
 
 ## The answer
 
@@ -8,7 +8,7 @@ The degree comes to **12 treatises, 100 inquiries and about 417 readings**: 72 i
 
 Three things follow from the map.
 
-1. **Archē can hold the lectures of a chemistry degree. It cannot hold the laboratory**, which is a large part of any such degree. The pages must say so.
+1. **Archē can hold the lectures of a chemistry degree, and more of its laboratory than a textbook can.** 22 labs are planned, inside the inquiries. They reach 12 of the 17 practical skills that the Royal Society of Chemistry calls essential, six of them for the most part. The other five need hands or other people.
 2. **The levels can stay as they are.** What must change is what counts as support for a sentence, because most of chemistry is not proved and never will be.
 3. **The first inquiry should be `count-isomers`**: how the shape of a molecule was known before anybody could see one. It rests on orbit counting, which Archē already teaches, and it shows in five pages what counting can decide and what it cannot.
 
@@ -20,6 +20,7 @@ Three things follow from the map.
 | MIT, [subject listing 5](https://catalog.mit.edu/subjects/5/) | The descriptions of the undergraduate and graduate subjects; seminars, thesis work and policy subjects left out | Second opinion, codes M |
 | Imperial, [MSci Chemistry](https://www.imperial.ac.uk/study/courses/undergraduate/chemistry-msci/) | The one-sentence description of each module | Analysis, nanomaterials, membranes, sustainability, codes I |
 | QAA, [Subject Benchmark Statement for Chemistry, 2022](https://www.qaa.ac.uk/quality-code/subject-benchmark-statements/chemistry) | Section 3: what every British graduate must be able to do | Check that nothing expected is missing, codes Q |
+| Royal Society of Chemistry, [Accreditation of degree programmes, 2026](https://www.rsc.org/getContentAsset/6f31fbff-f4a7-4af6-ae6c-194590ae438b/f4c91d86-ac3e-4675-bdf3-f8325ded9710/accreditation-of-degree-programmes.pdf?language=en) | Requirement 6 and appendix 1, on practical skills | What a laboratory must teach, codes S |
 | ETH Zurich, [course catalogue](https://www.vvz.ethz.ch/) | Some titles, and the content of Analytical Chemistry I | A look only, not counted |
 
 **Oxford is missing.** Its department says that the course is under review and publishes no syllabus that we could open. Older handbooks circulate elsewhere and were not used.
@@ -59,11 +60,41 @@ They follow questions. The usual division into inorganic, organic and physical c
 | The chemistry of a planet | Here nothing can be repeated, so every argument is an account of what went in and out |
 | Chemistry in a machine | A simulation has its own errors, and they can be found |
 
-## What a page cannot give
+## The laboratory
 
-- **Hands.** Every university compared gives the laboratory a place of its own, and the benchmark statement asks for safe work, purification and measurement. A bench on the screen can teach how to plan an experiment and read its result. It does not teach the experiment. Archē should never say that it replaces a degree.
-- **Smell, colour, surprise.** Photographs and films made by others help, where their licence allows it.
-- **Judgement about danger.** The rules below are strict for that reason.
+A virtual lab is not a real laboratory, and it is not a textbook either. A textbook shows an experiment that worked. In a virtual lab the reader plans one, and it can fail. [map.md](map.md) lists the 22 labs, each inside a reading of its inquiry, so the count of readings does not change. The work of building them comes on top of it.
+
+### Four things, named apart
+
+| Name on the page | What answers the reader | What it can teach |
+|---|---|---|
+| **At home** | Nature | Little, but at first hand |
+| **Real data** | Nature, through an instrument that somebody else used | To read what really came out. Only here can something surprise the people who wrote the page too |
+| **Calculation** | The calculation | The craft itself. Whoever computes an orbital or simulates a liquid works at a screen in a real laboratory too, and Cambridge gives such exercises places in its practical course |
+| **Virtual lab** | A law that we put in, behind an instrument with faults | To plan, measure, doubt and decide. It never tests nature |
+
+### The form of a virtual lab
+
+Agreed with the thread that writes physics on 26 December 2026, on the ground of the earlier design for labs.
+
+1. The instrument has faults that are not announced: scatter, a zero that is off, drift. They are drawn anew for each reader.
+2. The reader chooses what to measure, where and how often, within a budget. A bad plan gives a bad answer and no error message.
+3. The notebook keeps every measurement. A line can be struck out with a reason, never deleted. The result and its uncertainty are written down before anything is revealed.
+4. Then the case is opened: the faults, the law that was put in, and what was left out.
+5. It ends with real data, wherever we have the right to show them.
+6. Before a lab is built, a program plays many readers. A careful plan must hold the true value about as often as it claims, and the obvious careless plan must fail.
+
+### The first lab, tried without its bench
+
+*The three bottles* belongs to `count-isomers`. Each of three bottles holds one of the three molecules with two places of six changed. The reader changes a third place in each, separates the products and has to say which bottle is which. A product that makes up a small share can be overlooked.
+
+[A program](trials/bottles.py) played it 20,000 times for each of nine settings. A hasty reader takes a single bottle that gave two products for the pair of neighbours. That is wrong in 0 to 41 of 100 cases, depending on how uneven the shares are and how small a share can be seen. A careful reader compares the products of all three bottles and uses only what was found. This reader is never wrong, but in up to 71 of 100 cases must answer "not yet" and separate more finely. So the lab teaches what the inquiry later needs against Werner: **what was found counts, and what is missing may only have been missed.** The shares are invented, and the program supposes that the reader never takes an impurity for a product.
+
+### What a screen does not reach
+
+- **Hands.** Putting glassware together, handling substances, running a reaction and stopping it, and working beside other people. The Royal Society of Chemistry asks for at least 300 hours in the laboratory for an accredited degree. Archē should not count its labs towards them, and should never say that it replaces a degree.
+- **Synthesis**, for a second reason: the rules below allow no procedures. The labs on making use invented substances with letters for names.
+- **What studies say.** [A review of 56 comparisons](https://consensus.app/papers/details/w:9207e8cd-43ef-4887-8640-bd91a631b0cd/?utm_source=claude_desktop) (Brinson, 2015) found results equal or better without a real laboratory in 89 % of them, but nearly all tested knowledge, and only 9 % used a practical exam. [A small study of 2026](https://consensus.app/papers/details/w:3e673f4a-95ea-4869-a8d3-06d585808133/?utm_source=claude_desktop) in physiology found that skill of the hand carried over less well than analysis. We read only the abstracts.
 
 ### Rules for safety
 
@@ -72,12 +103,14 @@ They follow questions. The usual division into inorganic, organic and physical c
 3. Synthesis is taught as logic. A page gives no quantities, temperatures or procedures, except those of a harmless home experiment.
 4. No page plans a route to an explosive, a chemical weapon, a poison or a controlled drug, not even as an exercise. `dose`, `ozone` and `medicines` explain how things act, not how to obtain them.
 
+5. A virtual lab for making or purifying names its substances with letters. It does not accept a target that the reader types in.
+
 ## The course of action, level by level
 
 | Level | In chemistry | What to do |
 |---|---|---|
 | 0, atom | Definitions, laws with their conditions, and theorems, as now, under the prefix `chem`. Four further records: a **measured value** (number, error, conditions, source), a **reaction** (what goes in and comes out, the arrows, the evidence), a **method** (what an instrument sees and what escapes it) and a **model** (what it assumes, where it fails) | Write the first records as plain files beside the first inquiry. Fix a form for them only after two inquiries have used it |
-| 1, reading | One question, with a bench where there is something to turn, count or fit | Five readings of `count-isomers` first |
+| 1, reading | One question, with a lab where a decision is to be learned, not beside every theorem | Five readings of `count-isomers` first, with *The three bottles* |
 | 2, inquiry | One question carried through | Wait for the new form of inquiries that the thread "Rework inquiries to be world-class" is testing, and use it from the start |
 | 3, treatise | One argument, as in the table above | *Shapes nobody could see* first, when its five inquiries are written |
 | 4, subject | Its history, told on one object | Benzene is a candidate: formula, ring, equal bonds, orbitals, picture. Each date is to be read in its source |
@@ -98,7 +131,7 @@ Two were considered. *A course in the order of a university* would be quick to c
 
 | Step | What | Readings | Waits for |
 |---|---|---:|---|
-| 1 | `count-isomers`, complete, with its bench | 5 | the owner's yes |
+| 1 | `count-isomers`, complete, with its lab | 5 | the owner's yes |
 | 2 | The other inquiries that need no physics: `proportions`, `drawings`, `handed`, `turning`, `weighing`, `rate-laws`, `steps`, `all-molecules` | 32 | the owner's judgement of step 1 |
 | 3 | The core of a first year: `escaping`, `how-far`, `sour`, `cells`, `periodic`, `clamped`, `bond`, `hueckel`, `arrows`, `carbonyl`, `leaving`, `rich-carbon` | 47 | `engines`, `shapes-of-atoms`, `spin`, `same-things`, `nearly`, `wave-in-box` in physics |
 | 4 | The rest of the Bachelor's degree, treatise by treatise | 225 | light and crowds in physics |
@@ -114,7 +147,7 @@ By counting. If six places round a centre were the corners of a hexagon, a molec
 
 | Reading | Its question | What it finds |
 |---|---|---|
-| 1 | How many ways are there to change two places of six? | Three for benzene. A third equal change then gives one, two or three products, which tells the three apart. This is the method of Körner |
+| 1 | How many ways are there to change two places of six? | Three for benzene. A third equal change then gives one, two or three products, which tells the three apart. This is the method of Körner. The lab stands here |
 | 2 | Which shapes pass the same test? | A triangular prism passes it as well as the hexagon, and it passes every test of this kind |
 | 3 | Why must carbon reach out of the plane? | Two equal pairs round a square give two substances, round a tetrahedron one. Four different neighbours give a left and a right |
 | 4 | What did Werner conclude for six neighbours of a metal? | Two forms and not three. But a missing third may only be a third that nobody has made |
@@ -147,6 +180,8 @@ The names of the physics inquiries in [physics-inquiries.txt](physics-inquiries.
 - **Measured values**: [NIST](https://www.nist.gov/open/license) claims copyright in its Standard Reference Data as a compilation. We would quote single values with their source and copy no table. This is our reading, not legal advice.
 - **Spectra**: nmrshiftdb2 calls its licence open, without a name on its front page. Look it up before use.
 
+- **Virtual labs of others**: [ChemCollective](https://chemcollective.org/) is under CC BY-NC-ND 3.0, so it can be linked but neither changed nor built in. PhET's present simulations are not for commercial use either. Our labs have to be our own.
+
 ## What the review changed
 
 Reading the finished map against each synopsis added six inquiries: how a new phase begins (`first-seed`), what lies between a crystal and a liquid (`between`), molecular machines (`little-machines`), how living things build molecules (`grown`), poisons and safe limits (`dose`), and magnetic resonance with pulses (`pulses`), which five courses had shared with a single inquiry. It is the writer's own review. It does not count as an independent one.
@@ -157,6 +192,8 @@ Reading the finished map against each synopsis added six inquiries: how a new ph
 - Synthesis and biology are thin. Cambridge gives them more lectures than this map gives them readings, on purpose: they hold many facts and few arguments that a page can carry alone.
 - Some topics inside the courses have no clear home yet: how a spectrometer or a laser is built, nuclear fuel and its waste, the making of ceramics and other solids, electronic devices beyond the band gap, and the engineering side of synthetic biology. A design should say whether it takes them in.
 - The order in `needs` was set by hand, and it is what a reader needs at first. A design will correct it.
+- How far a screen reaches in each skill is Opus 5.6's judgement, in [practice.txt](practice.txt). Which experiments Cambridge's students do is not in its guides, so the comparison of labs rests on MIT and the Royal Society of Chemistry.
+- 22 labs are much work, each with its own model, test and look. Nobody should build the second before the owner has worked at the first.
 - Chemistry has no expert among its readers here yet. *Inferred* sentences most need one, and neither Lean nor a second model replaces that.
 
 ## For the owner
@@ -164,7 +201,8 @@ Reading the finished map against each synopsis added six inquiries: how a new ph
 1. Shall `count-isomers` be designed and written as the first inquiry?
 2. Are the three new kinds of support right: *balanced*, *only one*, *inferred*?
 3. Do the rules for safety go far enough?
+4. Is this the right form for a virtual lab?
 
 ## Files
 
-`inquiries.txt` is the source, `courses.txt` the courses, `left-out.txt` the exceptions. After a change run `python3 docs/proposals/chemistry/build.py --write`. It finds a course that nobody carries, a circle in the order, a Bachelor's inquiry that needs a Master's one, and a name that does not exist. The inquiries are not in `../levels` yet, so they do not show in the garden; they go there once the owner has agreed.
+`inquiries.txt` is the source, `courses.txt` the courses, `left-out.txt` the exceptions, `labs.txt` the labs, `practice.txt` what a practical course asks. After a change run `python3 docs/proposals/chemistry/build.py --write`. It finds a course that nobody carries, a circle in the order, a Bachelor's inquiry that needs a Master's one, a name that does not exist, and a practical skill that a screen could reach and no lab practises. The inquiries are not in `../levels` yet, so they do not show in the garden; they go there once the owner has agreed.

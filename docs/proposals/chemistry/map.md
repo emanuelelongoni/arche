@@ -1,4 +1,4 @@
-<!-- Made by build.py from inquiries.txt, courses.txt and left-out.txt. Do not edit. -->
+<!-- Made by build.py from the .txt files beside it. Do not edit. -->
 
 # Chemistry, inquiry by inquiry
 
@@ -306,7 +306,7 @@ These inquiries, and everything in chemistry that they need, ask for no inquiry 
 | M-5.612 | Electronic structure of molecules | `clamped`, `bond`, `hueckel`, `glow` |
 | M-5.613 | Exploring quantum chemistry using Python | `one-by-one` |
 | M-5.62 | Physical chemistry | `from-lines`, `not-ideal`, `pass`, `beams`, `meeting`, `bonds-to-bands` |
-| M-5.3x | Laboratory subjects 5.301 to 5.383 | Left out. Laboratory subjects. A page cannot give a hand its skill; see "What a page cannot give" in the README. |
+| M-5.3x | Laboratory subjects 5.301 to 5.383 | Left out. Laboratory subjects. They are taken module by module in practice.txt and labs.txt, with what a screen cannot reach. |
 | M-5.05 | Principles of inorganic chemistry III | `main-block`, `too-few`, `metal-with-carbon` |
 | M-5.061 | Principles of organometallic chemistry | `metals-join`, `eighteen` |
 | M-5.062 | Principles of bioinorganic chemistry | `hop`, `metals-alive` |
@@ -364,3 +364,72 @@ These inquiries, and everything in chemistry that they need, ask for no inquiry 
 | Q-11 | Computational techniques | `one-by-one`, `all-at-once`, `by-chance`, `all-molecules` |
 | Q-12 | A range of substances and their uses | `less-waste`, `main-block` |
 | Q-13 | Chemistry and the modern world | `less-waste`, `dose`, `ozone`, `stored` |
+
+## The labs
+
+22 labs, each inside a reading of its inquiry. What the kinds mean is in the README.
+
+| Lab | In | Kind | The reader decides | What is exact or real, what is invented | The trouble that is not announced |
+|---|---|---|---|---|---|
+| **The three bottles** `three-bottles` | `count-isomers` | virtual lab | which bottle to test again, and when the evidence is enough | the counting is exact; the shares of the products are invented | a product in a small share is overlooked, so a missing one proves nothing |
+| **The burette** `burette` | `sour` | virtual lab | how much to weigh, which indicator, how often to repeat | the equilibria are calculated exactly; the scatter is invented | a scale that is off, and an indicator that turns too late |
+| **A colour that changes with time** `fading-colour` | `rate-laws` | virtual lab | which wavelength, which times, which temperatures | the law and its constants come from a published measurement; noise and drift are invented | a second step that shows only at long times |
+| **Two bands on a column** `two-bands` | `weighing` | virtual lab | the liquid, the length and the speed | the spreading is calculated; the two substances are invented | two substances that travel together in the obvious liquid |
+| **The sample that spoils the line** `unclean-sample` | `trust-a-number` | virtual lab, real data | standards, blanks, and whether to add a known amount to the sample itself | the statistics are exact; the sample is invented; a published comparison between laboratories closes it | something in the sample weakens the signal, so a perfect line gives a wrong answer |
+| **How much heat was that?** `heat` | `how-far` | virtual lab | the amounts, and how to correct for the heat that leaks away | the balance of heat is exact; the leak is invented | the leak goes on while one waits |
+| **The unknown substance** `unknown` | `read-a-spectrum` | real data | which spectrum to buy next with a small purse | real spectra; a program lists every molecule that is left | a line that belongs to the solvent |
+| **A bench of pulses** `spin-bench` | `pulses` | virtual lab, calculation | the lengths of the pulses and the waits | the motion of the spins is calculated exactly | a field that is not even, so the signal dies for two reasons |
+| **From spots to atoms** `lost-phases` | `half-the-truth` | real data, calculation | which starting model, and when to stop improving | real intensities of a published crystal; the calculation is the one crystallographers do | a wrong model that also fits rather well |
+| **Clean, but how much is left?** `purify` | `mixed` | virtual lab | the order of the separations | the shares between two liquids are calculated; the substances are invented and have letters for names | every step that cleans also loses |
+| **The current that rises and falls** `sweep` | `at-the-electrode` | virtual lab | the range and the speed of the sweep | the diffusion is calculated; the resistance is invented | a resistance in the liquid that looks like slow chemistry |
+| **The colour of a small crystal** `dots` | `small-crystals` | calculation, real data | the sizes to calculate, and where the simple model may be trusted | the wave in a sphere is solved; published colours are laid beside it | the simple model is wrong most where the crystals are smallest |
+| **Counting the last photons** `afterglow` | `glow` | virtual lab, real data | how long to count and which decay to fit | the chance of each photon is exact; the lifetimes are published | the lamp itself takes time to go out |
+| **What slows the enzyme?** `slowed-enzyme` | `enzymes` | virtual lab | the concentrations, on a plate with few places | the equations of the usual models; constants are published, scatter is invented | the obvious plate cannot tell two kinds of inhibition apart |
+| **How fast is the medicine let go?** `let-go` | `medicines` | virtual lab | the times of sampling and the model | the release is calculated; the chain and its load are invented | taking samples changes what is left |
+| **Which cut shows the change?** `cut-and-read` | `double-thread` | virtual lab, real data | the place to cut, and the control | published sequences; how far the pieces run is calculated from a fitted rule | two pieces of nearly one length look like one |
+| **Chemistry in a tube** `flow` | `rate-laws` | virtual lab | the length of the tube and the speed of the flow | flow, spreading and rate are calculated; the reaction is invented | beyond a certain speed mixing sets the pace, not the reaction |
+| **A hundred steps in a row** `long-chain` | `only-there` | virtual lab, calculation | where to spend effort: on each step, or on cleaning at the end | the chances multiply exactly; the losses are invented | the wrong chains are almost like the right one |
+| **One calculation, begun and doubted** `first-orbital` | `one-by-one` | calculation | the set of functions, and how large is large enough | a real calculation, as in a research group | the energy settles while another property does not |
+| **A box of liquid** `box-of-liquid` | `all-at-once` | calculation | the step in time, the length of the run | a real simulation | a run that looks calm and has not yet arrived |
+| **How much sticks to a surface?** `layer` | `skin` | virtual lab | the pressures, and which law to fit | the laws are exact; the surface is invented | two laws fit equally well in the range first chosen |
+| **Before you begin** `before-you-begin` | `dose` | virtual lab | which plan is refused, and what must change | the limits and warnings are published ones | the danger is in the waste and not in the experiment |
+
+## What a practical course asks, and how far a screen reaches
+
+S are the essential practical skills of the Royal Society of Chemistry, M the laboratory modules of MIT.
+
+| Code | What is learned | A screen reaches | Why | Labs |
+|---|---|---|---|---|
+| S-1 | Rules of safety, storage, spillages, protective equipment | part | Knowing the rule can be trained; keeping it under pressure cannot | `before-you-begin` |
+| S-2 | Write the risk assessment | most | It is written before anyone enters the room | `before-you-begin` |
+| S-3 | Plan an experiment that tests a hypothesis in reasonable time | most | The plan is the reader's, and a bad one fails | `three-bottles`, `fading-colour`, `slowed-enzyme`, `cut-and-read`, `box-of-liquid` |
+| S-4 | Observe, keep a record, report | most | The notebook keeps what was struck out | `three-bottles`, `cut-and-read` |
+| S-5 | Behave properly and ethically in the laboratory | none | It is learned among people | – |
+| S-6 | Use balances, pipettes, burettes and pH meters | part | Reading a scale and choosing the tool, without the hand | `burette`, `unclean-sample`, `heat` |
+| S-7 | Put glassware together and clean it | none | Hands | – |
+| S-8 | Handle solids, liquids, gases and solutions | none | Hands | – |
+| S-9 | Use the words of chemistry | most | The readings do this | – |
+| S-10 | Calculate quantities and concentrations | most | The bench does what was calculated, right or wrong | `burette`, `unclean-sample`, `purify`, `slowed-enzyme` |
+| S-11 | Set up reactions, heated, cooled or under a gas | none | Hands, and our rule against procedures | – |
+| S-12 | Stop a reaction and work it up safely | none | Hands, and our rule against procedures | – |
+| S-13 | Evaporate, measure melting points and pH, find an equivalence point | part | Where to measure and what the curve means | `burette`, `purify` |
+| S-14 | Separate and purify | part | The choice of method and its price, without the hand | `two-bands`, `purify`, `long-chain` |
+| S-15 | Design and carry out a measurement of an amount, a rate or an energy | part | The design and the evaluation, without the building | `fading-colour`, `unclean-sample`, `heat`, `sweep`, `slowed-enzyme`, `let-go`, `flow`, `layer` |
+| S-16 | Prepare samples and interpret spectra | part | The interpretation, on real spectra | `unknown`, `spin-bench`, `lost-phases`, `afterglow` |
+| S-17 | Numbers, uncertainty, statistics, databases | most | The same work as in a real laboratory | `burette`, `fading-colour`, `unclean-sample`, `heat`, `lost-phases`, `dots`, `afterglow`, `slowed-enzyme`, `long-chain`, `first-orbital`, `box-of-liquid`, `layer` |
+| M-5.301 | Laboratory techniques | none | Hands first | – |
+| M-5.302 | Introduction to experimental chemistry | none | It lives from being there | – |
+| M-5.310 | Laboratory chemistry: pH, chromatography, spectrophotometry, kinetics, simple synthesis | part | All but the synthesis | `burette`, `fading-colour`, `two-bands` |
+| M-5.351 | Fundamentals of spectroscopy | part | How the instrument works, and real spectra | `unknown`, `spin-bench`, `afterglow` |
+| M-5.352 | Coordination compounds and kinetics | part | The kinetics, not the synthesis | `fading-colour` |
+| M-5.353 | Macromolecular prodrugs | part | How fast the drug is let go, not the synthesis | `let-go` |
+| M-5.361 | Recombinant DNA technology | part | Reading a gel and planning the cuts | `cut-and-read` |
+| M-5.362 | Cancer drug efficacy | part | The measurement of inhibition and what it leaves open | `slowed-enzyme` |
+| M-5.363 | Organic structure determination | part | The structure from its spectra | `unknown` |
+| M-5.371 | Continuous flow: vegetable oil to biodiesel | part | Flow, mixing and conversion | `flow` |
+| M-5.372 | Chemistry of renewable energy | part | Currents at an electrode | `sweep` |
+| M-5.373 | Synthesis of boron heterocycles | none | Work without air is a matter of hands | – |
+| M-5.381 | Quantum dots | part | Colour from size, and blinking | `dots` |
+| M-5.382 | Photosynthesis in time and frequency | part | Decays and the transfer of energy | `afterglow` |
+| M-5.383 | Fast-flow peptide and protein synthesis | part | What a small loss at every step does to a long chain | `long-chain` |
+| M-5.39 | Research and communication | none | A project of one's own in a research group | – |

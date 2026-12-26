@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-118 atoms that the proposed readings need and the library does not hold: 103 statement, 7 definition, 1 example, 5 proof, 1 construction, 1 comparison.
+117 atoms that the proposed readings need and the library does not hold: 102 statement, 7 definition, 1 example, 5 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -37,7 +37,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-112 atoms.
+111 atoms.
 
 ### Groups
 
@@ -178,7 +178,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | The question of the title. |
 | statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
 | statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
 | statement | The group of an elliptic curve in key exchange, and why the generic square-root methods are the best generic ones (Shoup) | How hard is it to undo a power? | The library has the methods and the curve; the bound that gives trust is missing. |

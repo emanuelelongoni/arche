@@ -1,0 +1,30 @@
+id: comb.boolean.tribes
+kind: statement
+cluster: comb-boolean
+status: draft
+title: Groups in which all must agree
+gist: If groups of suitable size decide and one unanimous group is enough for a yes, then no voter among n has more
+  influence than 2 log₂(n)/n.
+body: |-
+  Let $w\ge1$, $m=2^w$ and $n=wm$. Divide the $n$ coordinates into $m$ groups of $w$ coordinates each. For $x\in\{-1,1\}^n$ let $f(x)=1$ if there is a group in which all coordinates of $x$ are $1$, and $f(x)=-1$ otherwise. Let $x$ be uniformly chosen.
+
+  (a) $P(f(x)=-1)=\bigl(1-\frac1m\bigr)^m$, and this number is at least $\frac14$ and at most $\frac1e$.
+
+  (b) For each coordinate $i$
+  $$\operatorname{Inf}_i(f)=\frac2m\Bigl(1-\frac1m\Bigr)^{m-1}\le\frac{2\log_2n}n.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influences
+  capability: read
+  reason: The statement is about the influence of each single coordinate.
+relations:
+- relation: illuminates
+  target: comb.boolean.kkl
+  reason: The influences in this example are at most a constant times the lower bound of the theorem.
+- relation: contrasts-with
+  target: comb.boolean.false-majority
+  reason: With the majority each of $n$ voters keeps an influence of the order $n^{-1/2}$, and here it is only of
+    the order $\frac{\ln n}n$.

@@ -1,3 +1,6 @@
+import Arche.Lessons.Next.N13Boolean.DegreeOne
+import Arche.Lessons.Next.N13Boolean.MajorityOfThree
+import Arche.Lessons.Next.N13Boolean.Tribes
 import Arche.Lessons.Next.N13Machines.AddOne
 import Arche.Lessons.Next.N13Machines.Clock
 import Arche.Lessons.Next.N13Machines.Counter

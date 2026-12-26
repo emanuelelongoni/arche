@@ -65,7 +65,10 @@ private theorem basis (J : Ideal W) (M : ℤ) (hm : 0 < M) (h : (⟨M,0⟩ : W) 
     · exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))
     · exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp [y]))
   · rw [Ideal.span_le]
-    simp [h, hv]
+    intro z hz
+    rcases (show z = (⟨M,0⟩ : W) ∨ z = (⟨d*b,d⟩ : W) from hz) with rfl | rfl
+    · exact h
+    · exact hv
 
 theorem reduce (J : Ideal W) (M : ℤ) (hm : 0 < M) (h : (⟨M,0⟩ : W) ∈ J)
     (lb : ∀ x ∈ J, x ≠ 0 → M^2 ≤ x.norm) :
@@ -85,6 +88,7 @@ theorem reduce (J : Ideal W) (M : ℤ) (hm : 0 < M) (h : (⟨M,0⟩ : W) ∈ J)
     have hi := Int.emod_lt_of_pos (t+a/2) apos
     rw [Int.emod_def] at lo hi
     unfold b k
+    rw [abs_le]
     omega
   have hv : (⟨d*b,d⟩ : W) ∈ J := by
     have e : (⟨d*b,d⟩ : W) = x - (⟨k,0⟩ : W) * ⟨M,0⟩ := by

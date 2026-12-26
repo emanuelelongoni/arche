@@ -22,7 +22,8 @@ private theorem evaluation (p : ℕ) (c : ℤ)
       simpa [sub_eq_add_neg] using hz
     obtain ⟨k, hk⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hz'
     refine Ideal.mem_span_pair.mpr ⟨k, z.im, ?_⟩
-    ext <;> simp <;> nlinarith
+    ext <;> simp
+    nlinarith
 
 theorem P_prime : P.IsPrime := by
   rw [P, ← Nat.cast_ofNat (R := W) (n := 3), evaluation 3 1 (by decide)]
@@ -52,3 +53,58 @@ private theorem pair_ne {a b : W} (ha : a ≠ 0) : Ideal.span {a,b} ≠ 0 := by
 theorem P_ne : P ≠ 0 := pair_ne (by decide)
 theorem Q_ne : Q ≠ 0 := pair_ne (by decide)
 theorem T_ne : T ≠ 0 := pair_ne (by decide)
+
+private theorem combine {a b c d z : W} (u v r s : W)
+    (h : z = u*a + v*b + r*c + s*d) : z ∈ Ideal.span {a,b,c,d} := by
+  rw [h]
+  exact Ideal.add_mem _ (Ideal.add_mem _ (Ideal.add_mem _
+    (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
+    (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))))
+    (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))))
+    (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
+
+private theorem principal {a b c d z : W} (e f g i u v r s : W)
+    (h₁ : a*c = z*e) (h₂ : a*d = z*f) (h₃ : b*c = z*g) (h₄ : b*d = z*i)
+    (h : z = u*(a*c) + v*(a*d) + r*(b*c) + s*(b*d)) :
+    Ideal.span {a,b} * Ideal.span {c,d} = Ideal.span {z} := by
+  rw [Ideal.span_pair_mul_span_pair]
+  apply le_antisymm
+  · rw [Ideal.span_le]
+    simp only [Set.insert_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe,
+      Ideal.mem_span_singleton]
+    exact ⟨⟨e,h₁⟩, ⟨f,h₂⟩, ⟨g,h₃⟩, ⟨i,h₄⟩⟩
+  · exact Ideal.span_singleton_le_iff_mem.mpr (combine u v r s h)
+
+theorem product : P * Q = Ideal.span {(3 : W)} := by
+  unfold P Q
+  apply principal 3 ⟨-1,1⟩ ⟨1,1⟩ (-5) 2 0 0 1 <;> decide
+
+theorem two : T ^ 2 = Ideal.span {(2 : W)} := by
+  rw [pow_two,T]
+  apply principal 2 ⟨0,1⟩ ⟨0,1⟩ (-7) 4 0 0 1 <;> decide
+
+theorem square : P ^ 2 = Ideal.span {(9 : W), (⟨-2,1⟩ : W)} := by
+  rw [pow_two, P, Ideal.span_pair_mul_span_pair, le_antisymm_iff, Ideal.span_le, Ideal.span_le]
+  simp only [Set.insert_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe]
+  refine ⟨⟨Ideal.mem_span_pair.mpr ⟨1,0,by decide⟩, Ideal.mem_span_pair.mpr ⟨1,3,by decide⟩,
+    Ideal.mem_span_pair.mpr ⟨1,3,by decide⟩, Ideal.mem_span_pair.mpr ⟨-1,2,by decide⟩⟩,
+    combine 1 0 0 0 (by decide), combine (-2) 1 0 (-1) (by decide)⟩
+
+theorem fourth : P ^ 4 = Ideal.span {(⟨5,2⟩ : W)} := by
+  rw [show 4 = 2*2 by rfl, pow_mul, square, pow_two]
+  apply principal ⟨5,-2⟩ ⟨2,1⟩ ⟨2,1⟩ (-2) 1 2 0 4 <;> decide
+
+theorem link : T * P ^ 2 = Ideal.span {(⟨2,-1⟩ : W)} := by
+  rw [T, square]
+  apply principal ⟨2,1⟩ (-2) ⟨-7,1⟩ ⟨0,-1⟩ (-1) (-5) 1 0 <;> decide
+
+theorem square_nonprincipal : ¬ ∃ x : W, P ^ 2 = Ideal.span {x} := by
+  rintro ⟨x,hx⟩
+  have he : Ideal.span {(⟨5,2⟩ : W)} = Ideal.span {x ^ 2} := by
+    rw [← fourth, show 4 = 2*2 by rfl, pow_mul, hx, Ideal.span_singleton_pow]
+  have hi := (Ideal.span_singleton_eq_span_singleton.mp he).irreducible
+    (irreducible_81 (by decide) (three_not_dvd 2))
+  have hu := (hi.isUnit_or_isUnit (pow_two x)).elim id id
+  exact hi.not_isUnit (hu.pow 2)
+
+end Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads1.Split

@@ -291,9 +291,8 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* explain why the middle map must be given and does not follow from the outer ones
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Injective and surjective as exactness.
    - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): The two sequences with equal ends and different middles.
-   - *Leads to* [What does chasing a diagram really prove?](#exact): Longer rows, the five lemma and the snake.
-   - *Leads to* [What does a kept subspace look like in the matrix?](linear.md#invariant): A linear map that keeps a subspace $U$ acts on $U$ and on the quotient $V/U$. It is the middle map, and these two are the outer ones. So, without determinants, a matrix with a block of zeros is invertible if both diagonal blocks are.
    - *Leads to* [Where does what is lost go?](#exact): Longer rows, the five lemma and the snake.
+   - *Leads to* [What does a kept subspace look like in the matrix?](linear.md#invariant): A linear map that keeps a subspace $U$ acts on $U$ and on the quotient $V/U$. It is the middle map, and these two are the outer ones. So, without determinants, a matrix with a block of zeros is invertible if both diagonal blocks are.
    - *For the writer:* Show here the last part of the definition, on commuting diagrams. Begin with multiplication by $-1$ and by $3$ from the example. To chase means to move an element along the arrows. Draw the diagram three times and mark the element at each stop. The correction step in the proof of surjectivity is the heart: "not yet right, but wrong only by something from the left".
 5. **What is left over if a sequence is not exact?** **Exists:** `dev.mod.sequences.graph.nine-junctions`. 1 atoms.
    - *Answer:* If two arrows in a row give zero, the kernel contains the image, and their quotient is the homology. It is zero exactly where the sequence is exact. For a network of points and edges the two homology spaces count the pieces and the independent loops.

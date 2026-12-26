@@ -9,7 +9,7 @@ assumes: []
 
 Take squares and twice squares, and add. With whole numbers $x$ and $y$ the form $x^2 + 2y^2$ takes the values
 
-$$2 = 0 + 2, \quad 3 = 1 + 2, \quad 11 = 9 + 2, \quad 17 = 9 + 8, \quad 19 = 1 + 18, \quad 41 = 9 + 32, \quad 43 = 25 + 18 .$$
+$$\begin{aligned} 2 &= 0 + 2, & 3 &= 1 + 2, & 11 &= 9 + 2, \\ 17 &= 9 + 8, & 19 &= 1 + 18, \\ 41 &= 9 + 32, & 43 &= 25 + 18 . \end{aligned}$$
 
 The prime numbers $5, 7, 13, 23, 29, 31, 37$ are missing. You can try, but you will not find them.
 
@@ -86,7 +86,9 @@ And $1009 = 126 \cdot 8 + 1$. So it must have this form.
 :::pause
 Find $x$ and $y$ for $1009$. Here $55^2 + 2 = 3027 = 3 \cdot 1009$. Carry out Euclid's algorithm with $1009$ and $55 + \sqrt{-2}$. Take each time the grid point nearest to the quotient.
 +++
-$$\begin{aligned} 1009 &= 18 \cdot (55 + \sqrt{-2}) + (19 - 18\sqrt{-2}) \\ 55 + \sqrt{-2} &= (1 + \sqrt{-2})(19 - 18\sqrt{-2}) \end{aligned}$$
+Write $s$ for $\sqrt{-2}$.
+
+$$\begin{aligned} 1009 &= 18 \cdot (55 + s) + (19 - 18s) \\ 55 + s &= (1 + s)(19 - 18s) \end{aligned}$$
 
 After two divisions nothing remains. So $\pi = 19 - 18\sqrt{-2}$, and $1009 = 19^2 + 2 \cdot 18^2$. (We also know $1009 = 28^2 + 15^2$.)
 :::

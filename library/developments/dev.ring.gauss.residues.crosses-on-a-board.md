@@ -119,7 +119,7 @@ Let $r \ge 0$ be an integer and $z = (r + 1) + ri$. Every Gaussian integer can b
 
 The number $|u| + |v|$ is the larger one of $|u + v|$ and $|v - u|$. Let $q = m + ni$. Then $qz$ has the coordinates $u = (r + 1)m - rn$ and $v = rm + (r + 1)n$, so
 
-$$u + v = (2r + 1)m + n, \qquad v - u = (2r + 1)n - m .$$
+$$\begin{aligned} u + v &= (2r + 1)m + n, \\ v - u &= (2r + 1)n - m . \end{aligned}$$
 
 - If $|m| > |n|$, then $|u + v| \ge (2r + 1)|m| - |n| \ge 2r|m| + 1 \ge 2r + 1$.
 - If $|n| > |m|$, then the same holds for $|v - u|$.

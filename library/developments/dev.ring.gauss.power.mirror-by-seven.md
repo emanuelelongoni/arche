@@ -76,7 +76,7 @@ For $p \equiv 1 \pmod 4$ it is even easier. If $z$ has an inverse modulo $p$, on
 
 Among the Gaussian integers there is one with a square that is nearly an ordinary number: $(1 + i)^2 = 2i$. Take its seventh power. One way to calculate it is
 
-$$(1 + i)^7 = (1 + i)\,(2i)^3 = 2^3 \cdot (-i)(1 + i) = 2^3 \cdot (1 - i) .$$
+$$\begin{aligned} (1 + i)^7 &= (1 + i)\,(2i)^3 = 2^3 \cdot (-i)(1 + i) \\ &= 2^3 \cdot (1 - i) . \end{aligned}$$
 
 The other way is the theorem: modulo $7$ it is the mirror image, $1 - i$. So $2^3 \cdot (1 - i) = 1 - i$ modulo $7$. Hence $2^3 = 1$ modulo $7$. This is of course true, $8 = 7 + 1$. But notice what has happened. *We have found the power of $2$ without calculating it.*
 

@@ -418,14 +418,15 @@ with Fig("triangle", 196) as f:
     f.dot(*M, "c")
     f.text(64, 185, "0"); f.text(194, 185, "1"); f.text(146, 22, "_w_")
 
-with Fig("five", 330) as f:
+with Fig("five", 344) as f:
     for i, (n, fine) in enumerate(((1, False), (2, False), (3, True), (7, True), (11, True), (15, True))):
-        cx, cy = 66 + 124 * (i % 2), 50 + 108 * (i // 2)
+        cx, cy = 66 + 124 * (i % 2), 50 + 114 * (i // 2)
         s = math.sqrt(n)
-        grid(f, n, fine, cx, cy, 19, 1.6, 1.0 if n == 1 else s * (1 if n < 7 else .5) + .01, 2)
+        high = 1.0 if n == 1 else s * (1 if n < 7 else .5)
+        grid(f, n, fine, cx, cy, 15, 1.6, high + .01, 1.8)
         if n == 15:
-            f.dot(cx + 9.5, cy - 19 * 14 / (4 * s), "c", 2.6)
-        f.text(cx, cy + 56 if n != 1 else cy + 56, f"{n}", size=12)
+            f.dot(cx + 7.5, cy - 15 * 14 / (4 * s), "c", 2.4)
+        f.text(cx, cy + 15 * (high + 1) + 15, f"√−{n}", size=12)
 
 # ---------------------------------------------------------------- Can one walk to infinity on the Gaussian primes?
 folder("dev.ring.gauss.holes.walk-to-infinity")

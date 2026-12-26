@@ -86,10 +86,10 @@ How large is $\rho$? The corners are $0$ and $1$ on the base and $w$ at the heig
 +++
 $v^2 + \frac14 = \rho^2$ and $\rho = h - v$. So $\frac14 = h^2 - 2hv$, and
 
-$$v = \frac{h^2 - \frac14}{2h} = \frac{n - 1}{4\sqrt n}, \qquad \rho = h - v = \frac{n + 1}{4\sqrt n} .$$
+$$\begin{aligned} v &= \frac{h^2 - \frac14}{2h} = \frac{n - 1}{4\sqrt n}, \\ \rho &= h - v = \frac{n + 1}{4\sqrt n} . \end{aligned}$$
 :::
 
-The middle of the circle is not nearer to any other grid point either: in its own row the nearest points are $0$ and $1$, in the next row it is $w$, and all other rows are farther away. And it is $\frac12 + v\sqrt{-1} = \frac{2n + (n - 1)\sqrt{-n}}{4n}$, a quotient of two numbers of the ring. So one can always divide exactly if $\rho < 1$, that is, $(n + 1)^2 < 16n$. For $n = 3, 7, 11$ this says $16 < 48$, $64 < 112$ and $144 < 176$. For $n = 15$ it would be $256 < 240$, and beyond that it is worse, because $(n + 1)^2 - 16n = n(n - 14) + 1$.
+The middle of the circle is not nearer to any other grid point either: in its own row the nearest points are $0$ and $1$, in the next row it is $w$, and all other rows are farther away. And it is $\frac12 + vi = \frac{2n + (n - 1)\sqrt{-n}}{4n}$, a quotient of two numbers of the ring. So one can always divide exactly if $\rho < 1$, that is, $(n + 1)^2 < 16n$. For $n = 3, 7, 11$ this says $16 < 48$, $64 < 112$ and $144 < 176$. For $n = 15$ it would be $256 < 240$, and beyond that it is worse, because $(n + 1)^2 - 16n = n(n - 14) + 1$.
 
 :::atom ring.quadratic.discs | The finer grids
 Let $n \equiv 3 \pmod 4$ be a positive integer and $w = \frac{1 + \sqrt{-n}}2$. Every complex number has a distance of at most $\frac{n + 1}{4\sqrt n}$ from some number $a + bw$ with whole $a$, $b$, and there is a quotient of two such numbers for which this distance is attained.

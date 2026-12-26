@@ -171,3 +171,40 @@ test("on the third day seven lamps say which of them was switched", async ({ pag
     await expect(figure.locator(".is-odd")).toHaveCount(0);
   }
 });
+
+test("every day has its story, with its sources, and it fits on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [date, title] of [
+    ["2026-12-26", ""],
+    ["2026-12-27", ""],
+    ["2026-12-28", "Where the seven comes from"],
+    ["2026-12-29", "The debt that is never paid"],
+    ["2026-12-30", "“I see it, but I don’t believe it”"],
+    ["2026-12-31", "Two full turns"],
+    ["2027-01-01", "Half on"],
+    ["2027-01-02", "The thirtieth of February"],
+  ]) {
+    await page.clock.setFixedTime(new Date(`${date}T12:00:00+01:00`));
+    await page.goto("/");
+    await page.getByRole("link", { name: "Read the story" }).click();
+    await expect(page.locator("#story-title")).toContainText(title);
+    await expect(page.getByRole("heading", { name: "Where this comes from" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), date).toBeLessThanOrEqual(0);
+  }
+});
+
+test("the sum of the wager can be steered, and cards round a corner say which solid they make", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-29T12:00:00+01:00"));
+  await page.goto("/");
+  await page.getByRole("link", { name: "Read the story" }).click();
+  await page.locator(".target input").fill("-1");
+  await expect(page.locator(".target dd").last()).toHaveText(/^−(1\.00|0\.99)/);
+  await page.clock.setFixedTime(new Date("2026-12-31T12:00:00+01:00"));
+  await page.goto("/");
+  await page.getByRole("link", { name: "Read the story" }).click();
+  const corner = page.locator(".corner");
+  await corner.getByRole("button", { name: "pentagons" }).click();
+  await expect(corner.getByRole("status")).toContainText("20 corners, 12 faces: the dodecahedron");
+  await corner.getByRole("button", { name: "hexagons" }).click();
+  await expect(corner.getByRole("status")).toContainText("No gap");
+});

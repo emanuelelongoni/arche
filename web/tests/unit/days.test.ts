@@ -10,6 +10,8 @@ import { fold } from "../../lib/days/solid.ts";
 import { BREAKS, cell, flight, project, RISE, ROUND, STEPS, TRUE_VIEW } from "../../lib/days/stairs.ts";
 import { quarrels } from "../../lib/days/clocks.ts";
 import { culprit, odd, withChecks } from "../../lib/days/seven.ts";
+import { cornerOf, NAMES, type Sides } from "../../lib/days/corner.ts";
+import { towards } from "../../lib/days/target.ts";
 import { card, OUT } from "../../lib/days/cards.ts";
 
 const LIBRARY = path.join(import.meta.dirname, "..", "..", "..", "library", "developments");
@@ -99,4 +101,25 @@ test("the three circles name whichever of the seven lamps was switched, for each
     // Two at once, and an innocent lamp is accused, as the story says.
     for (let i = 0; i < 7; i++) for (let j = 0; j < i; j++) assert.ok(![i, j, null].includes(culprit(sent.map((on, k) => (k === i || k === j ? 1 - on : on)))));
   }
+});
+
+test("the same payments lead to any amount, and each comes once", () => {
+  for (const target of [-2, -0.5, 0, 0.7, 2, 4]) {
+    const { payments, total } = towards(target, 10000);
+    assert.equal(new Set(payments).size, 10000);
+    assert.ok(payments.every((p) => p % 2 !== 0 === p > 0));
+    assert.ok(Math.abs(total - target) < 0.01, `${target}: ${total}`);
+  }
+});
+test("cards of one kind close to five solids and no more, with corners less edges plus faces two", () => {
+  const found: string[] = [];
+  for (const sides of [3, 4, 5, 6] as Sides[])
+    for (const many of [3, 4, 5, 6]) {
+      const c = cornerOf(sides, many);
+      if (c.gap <= 0) continue;
+      found.push(`${c.name} ${c.corners}`);
+      assert.equal(c.corners! - (c.corners! * many) / 2 + c.faces!, 2);
+    }
+  assert.equal(found.length, Object.keys(NAMES).length);
+  assert.deepEqual(found.sort(), ["the cube 8", "the dodecahedron 20", "the icosahedron 12", "the octahedron 6", "the tetrahedron 4"]);
 });

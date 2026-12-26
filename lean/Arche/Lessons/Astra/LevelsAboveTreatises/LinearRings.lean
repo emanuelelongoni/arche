@@ -33,7 +33,9 @@ theorem attainable : Set.range totals = Set.range param := by
     rw [← h]
     refine ⟨(0,(v.val:ℤ)-u.val,3*(u.val:ℤ)-2*v.val),?_⟩
     simp [totals,param]
-    <;> ring
+    constructor
+    · ring
+    constructor <;> ring
 
 theorem count : Nat.card (Set.range totals) = 144 ∧ Nat.card (R × R × R) = 12^3 := by
   have inj : Function.Injective param := by

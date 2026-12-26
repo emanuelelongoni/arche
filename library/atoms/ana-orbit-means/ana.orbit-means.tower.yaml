@@ -1,0 +1,27 @@
+id: ana.orbit-means.tower
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: A tower of circles over a rotation
+gist: Put circles above an irrational rotation, and let each be turned by a nonzero whole multiple of the point
+  below it. The tower still has only one invariant mean. So polynomials of degree at least one with an irrational
+  leading coefficient are evenly spread, uniformly in the lower coefficients.
+body: |-
+  Let $k\ge1$, let $\alpha$ be irrational, let $q_2,\ldots,q_k$ be integers different from $0$ and $\beta_2,\ldots,\beta_k$ real numbers. Let $X_k=(\mathbb R/\mathbb Z)^k$ and
+  $$T(x_1,x_2,\ldots,x_k)=(x_1+\alpha,\ x_2+q_2x_1+\beta_2,\ \ldots,\ x_k+q_kx_{k-1}+\beta_k).$$
+
+  (a) The map $T$ is uniquely ergodic, and the only invariant mean is the integral of $f$ over all coordinates from $0$ to $1$.
+
+  (b) Let $c$ be irrational, let $J$ be an arc of $\mathbb R/\mathbb Z$ and $\varepsilon>0$. There is $n_0$ such that for all $n\ge n_0$ and all real numbers $c_0,\ldots,c_{k-1}$ the share of the $j$ with $0\le j<n$ for which $c\,j^k+c_{k-1}j^{k-1}+\cdots+c_0$ lies in $J$ modulo $1$ differs from $|J|$ by at most $\varepsilon$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: read
+  reason: It defines invariant means and uniquely ergodic systems.
+relations:
+- relation: illuminates
+  target: nt.equidistribution.polynomials
+  reason: The values of a polynomial are the last coordinates of an orbit, for a leading coefficient that is irrational.

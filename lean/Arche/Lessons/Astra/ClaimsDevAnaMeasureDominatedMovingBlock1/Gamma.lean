@@ -8,7 +8,8 @@ def moment (n : ℕ) (t x : ℝ) := x^n * exp (-t*x)
 
 lemma finite_moment (n : ℕ) {t : ℝ} (ht : 0 < t) :
     IntegrableOn (moment n t) (Ioi 0) := by
-  simpa [moment] using integrableOn_rpow_mul_exp_neg_mul_rpow
+  unfold moment
+  simpa using integrableOn_rpow_mul_exp_neg_mul_rpow
     (show (-1:ℝ) < n by linarith [Nat.cast_nonneg (α := ℝ) n]) one_pos ht
 
 lemma bound (n : ℕ) {x t s : ℝ} (hx : 0 < x) (h : s ≤ t) :
@@ -33,6 +34,7 @@ lemma slope (n : ℕ) {t : ℝ} (ht : 0 < t) :
   · filter_upwards with x s _
     unfold moment
     convert! (((hasDerivAt_id' s).neg.mul_const x).exp.const_mul (x^n)) using 1
+    simp only [Pi.neg_apply]
     ring
 
 lemma all_moments (n : ℕ) {t : ℝ} (ht : 0 < t) :
@@ -49,7 +51,8 @@ lemma all_moments (n : ℕ) {t : ℝ} (ht : 0 < t) :
     rw [Nat.factorial_succ]
     push_cast
     rw [← neg_inj, h]
-    simp only [Nat.add_sub_cancel,zero_mul,zero_sub]
+    push_cast
+    simp only [zero_mul,zero_sub]
     field_simp
     ring
 
@@ -87,6 +90,6 @@ theorem m5 (n : ℕ) :
   refine ⟨fun _ hx => lub n hx,fun h => not_integrableOn_Ioi_rpow n ?_⟩
   refine h.congr_fun (fun x hx => ?_) measurableSet_Ioi
   rw [rpow_natCast]
-  exact (lub n hx).csSup_eq ⟨_, 1, one_pos, rfl⟩
+  exact (lub n hx).sSup_eq
 
 end Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Gamma

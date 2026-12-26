@@ -71,3 +71,55 @@ theorem ellipse_by_motions :
     areaPair (by decide), dp, powerPair (by decide)]
   simp [freq, Complex.mul_im, Complex.mul_re, abs_of_pos Real.pi_pos]
   constructor <;> ring
+
+def Equality (f : ℝ → ℂ) : Prop :=
+  energy (deriv f) = 4 * π^2 * energy f
+
+private lemma first (a b : ℂ) : Equality (pair 1 (-1) a b) := by
+  rw [Equality, dp, powerPair (by decide), powerPair (by decide)]
+  simp [freq, abs_of_pos Real.pi_pos]
+  ring
+
+private lemma cosine (n : ℤ) :
+    (fun x : ℝ => (Real.cos (2*π*n*x) : ℂ)) = pair n (-n) (1/2) (1/2) := by
+  funext x
+  simp only [pair, wave_trig, Int.cast_neg, mul_neg, neg_mul, Real.cos_neg, Real.sin_neg,
+    Complex.ofReal_neg]
+  ring
+
+theorem equality_in_wirtinger :
+    Equality (fun x => (Real.cos (2*π*x) : ℂ)) ∧
+    ¬ Equality (fun x => (Real.cos (4*π*x) : ℂ)) ∧
+    Equality (fun x => (↑(3 * Real.sin (2*π*x) - Real.cos (2*π*x)) : ℂ)) ∧
+    ¬ Equality (fun x => wave 1 x + wave 2 x) ∧
+    Equality (fun x => I * wave (-1) x) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have h := cosine 1
+    simp only [Int.cast_one, mul_one] at h
+    rw [h]
+    exact first _ _
+  · have h := cosine 2
+    norm_num only [Int.cast_ofNat] at h
+    rw [show 4*π = 2*π*2 by ring, h, Equality, dp, powerPair (by decide), powerPair (by decide)]
+    norm_num [freq, abs_of_pos Real.pi_pos]
+    nlinarith [Real.pi_pos]
+  · have e : (fun x : ℝ => (↑(3 * Real.sin (2*π*x) - Real.cos (2*π*x)) : ℂ)) =
+        pair 1 (-1) ((-1 - 3*I)/2) ((-1 + 3*I)/2) := by
+      funext x
+      simp only [pair, wave_trig, Int.cast_neg, Int.cast_one, mul_one, mul_neg, neg_mul,
+        Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]
+      push_cast
+      ring_nf
+      rw [Complex.I_sq]
+      ring
+    rw [e]
+    exact first _ _
+  · rw [show (fun x => wave 1 x + wave 2 x) = pair 1 2 1 1 by funext x; simp [pair],
+      Equality, dp, powerPair (by decide), powerPair (by decide)]
+    norm_num [freq, abs_of_pos Real.pi_pos]
+    nlinarith [Real.pi_pos]
+  · rw [show (fun x => I * wave (-1) x) = pair 1 (-1) 0 I by funext x; simp [pair]]
+    exact first _ _
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Motions

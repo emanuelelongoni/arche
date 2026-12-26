@@ -138,6 +138,7 @@ private lemma split (a : ℝ) :
   have ht := Summable.of_norm_bounded majorant (bound a)
   have h : HasSum (fun n : ℕ => term a n) (1/a^2 + ∑' n, tail a n) := by
     apply (hasSum_nat_add_iff' 1).mp
+    unfold tail at ht
     simpa [term,tail] using ht.hasSum
   have h' : HasSum (fun n : ℕ => term a (-n)) (1/a^2 + ∑' n, tail a n) := by
     simpa [term] using h
@@ -161,9 +162,9 @@ private lemma expansion :
         norm_num
     · filter_upwards [self_mem_nhdsWithin] with x hx
       exact ne_of_gt (by have : 0 < x := hx; positivity)
-    · simpa using ((continuous_id.mul continuous_cosh).sub continuous_sinh).continuousWithinAt
+    · simpa using! ((continuous_id.mul continuous_cosh).sub continuous_sinh).continuousWithinAt
         (x := (0:ℝ)) (s := Ioi 0) |>.tendsto
-    · simpa using (continuous_id.pow 3).continuousWithinAt
+    · simpa using! (continuous_id.pow 3).continuousWithinAt
         (x := (0:ℝ)) (s := Ioi 0) |>.tendsto
     · refine (hs.div_const 3).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with u hu
@@ -173,11 +174,11 @@ private lemma expansion :
   rw [div_one] at hd
   refine hd.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with u hu
+  simp only [Pi.div_apply]
   have hu' : 0 < u := hu
   have hsu : 0 < sinh u := sinh_pos_iff.mpr hu'
   unfold coth
   field_simp
-  <;> ring
 
 theorem certificate :
     (∀ a : ℝ, 0 < a →
@@ -191,9 +192,8 @@ theorem certificate :
   · rw [← formula ha]
     exact (split a).summable.hasSum
   have hp : Tendsto (fun a : ℝ => π*a) (𝓝[>] 0) (𝓝[>] 0) := by
-    apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_mem
-    · simpa using (continuous_const.mul continuous_id).continuousWithinAt
-        (x := (0:ℝ)) (s := Ioi 0) (c := π) |>.tendsto
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · simpa using! (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi (0 : ℝ)) (tendsto_id (x := 𝓝 (0:ℝ)))).const_mul π
     filter_upwards [self_mem_nhdsWithin] with a ha
     exact mul_pos pi_pos ha
   have hl : Tendsto (fun a : ℝ => (∑' n, term a n) - 1/a^2) (𝓝[>] 0) (𝓝 (π^2/3)) := by
@@ -204,14 +204,13 @@ theorem certificate :
     rw [Function.comp_apply, formula (show 0 < a from ha)]
     have : 0 < a := ha
     field_simp
-    <;> ring
   refine ⟨hl, ?_⟩
   have lim : Tendsto (fun a => ∑' n, tail a n) (𝓝[>] (0:ℝ))
       (𝓝 (∑' n : ℕ, 1 / ((n:ℝ)+1)^2)) := by
     refine tendsto_tsum_of_dominated_convergence majorant (fun n => ?_) (Eventually.of_forall bound)
     have h : Continuous (fun a => tail a n) := by
       unfold tail
-      fun_prop (disch := positivity)
+      fun_prop (disch := intro; positivity)
     simpa [tail] using (h.continuousWithinAt (x := 0) (s := Ioi 0)).tendsto
   have eq := tendsto_nhds_unique hl ((lim.const_mul 2).congr fun a => by
     rw [(split a).tsum_eq]

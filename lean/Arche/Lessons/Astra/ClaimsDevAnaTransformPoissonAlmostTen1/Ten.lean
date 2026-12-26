@@ -5,11 +5,16 @@ namespace Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen1.Ten
 
 open Real HurwitzKernelBounds Arche.Lessons.GammaFunction.Theta
 
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
 private lemma small :
     exp (-π * 100) / (1 - exp (-π * 100)) < (1:ℝ) / 10^135 / 20 := by
   have large : 20 * (10:ℝ)^135 + 1 < exp (π * 100) := by
     calc
-      _ < (2.718:ℝ)^314 := by norm_num
+      _ < (21990:ℝ)^31 * 54 := by norm_num
+      _ ≤ (2.718:ℝ)^314 := by
+        rw [show 314 = 10*31+4 by decide, pow_add, pow_mul]
+        gcongr <;> norm_num
       _ ≤ exp 1 ^ 314 := by gcongr; linarith [exp_one_gt_d9]
       _ ≤ _ := by
         rw [← exp_natCast_mul, exp_le_exp]

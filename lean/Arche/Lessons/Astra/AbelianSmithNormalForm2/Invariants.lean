@@ -15,7 +15,7 @@ variable {G H : Type*} [AddCommGroup G] [AddCommGroup H]
 private lemma canonical (e : G ≃+ H) :
     Module.finrank ℤ (G ⧸ torsion ℤ G) = Module.finrank ℤ (H ⧸ torsion ℤ H) ∧
     Nonempty (torsion ℤ G ≃+ torsion ℤ H) := by
-  let f := e.toIntLinearEquiv
+  let f : G ≃ₗ[ℤ] H := e.toIntLinearEquiv
   have eq : Submodule.map (f : G →ₗ[ℤ] H) (torsion ℤ G) = torsion ℤ H := by
     apply Submodule.toAddSubgroup_injective
     change ((torsion ℤ G).toAddSubgroup.map e.toAddMonoidHom) = (torsion ℤ H).toAddSubgroup

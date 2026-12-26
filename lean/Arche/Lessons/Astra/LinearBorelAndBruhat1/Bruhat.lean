@@ -232,3 +232,108 @@ lemma cell_iff (g : GL (Fin n) F) : g ∈ cell F w ↔ sameBasis (std F n) (g �
 theorem partition (g : GL (Fin n) F) : ∃! w : Equiv.Perm (Fin n), g ∈ cell F w := by
   simp_rw [cell_iff]
   exact flags _ _
+
+theorem number (F : Type*) [Field F] (n : ℕ) :
+    Nat.card (Set.range (cell F (n := n))) = n.factorial := by
+  have hinj : Function.Injective (cell F (n := n)) := by
+    intro w v h
+    have hm : P F w ∈ cell F w := ⟨1, (B F n).one_mem, 1, (B F n).one_mem, by simp⟩
+    exact (partition (P F w)).unique hm (h ▸ hm)
+  rw [← Nat.card_congr (Equiv.ofInjective _ hinj), Nat.card_eq_fintype_card,
+    Fintype.card_perm, Fintype.card_fin]
+
+theorem orbits (V W : Flag F n) :
+    ∃! w : Equiv.Perm (Fin n), (V,W) ∈ MulAction.orbit (GL (Fin n) F)
+      (std F n, P F w • std F n) := by
+  have he (v : Equiv.Perm (Fin n)) :
+      (V,W) ∈ MulAction.orbit (GL (Fin n) F) (std F n, P F v • std F n) ↔ sameBasis V W v := by
+    simp only [MulAction.mem_orbit_iff, orbit, mul_smul, Prod.smul_mk, Prod.mk.injEq]
+  simp_rw [he]
+  exact flags V W
+
+variable {g : GL (Fin n) F}
+
+theorem intersection (hg : g ∈ cell F w) (i j : Fin (n+1)) :
+    finrank F ((std F n).space i ⊓ (g • std F n).space j : Submodule F (Fin n → F)) =
+      count (fun k => (w k).val < i.val) j := dimension ((cell_iff g).mp hg) i j
+
+def corner (g : GL (Fin n) F) (i : Fin n) (j : Fin (n+1)) :=
+  (g.val.submatrix (fun k : {k : Fin n // i ≤ k} => k.1)
+    (fun k : {k : Fin n // k.val < j.val} => k.1)).rank
+
+lemma nullity (g : GL (Fin n) F) (i : Fin n) (j : Fin (n+1)) :
+    corner g i j + finrank F ((std F n).space i.castSucc ⊓ (g • std F n).space j :
+      Submodule F (Fin n → F)) = j.val := by
+  let U := (g • std F n).space j
+  let p := LinearMap.funLeft F F (fun k : {k : Fin n // i ≤ k} => k.1)
+  have hk : p.ker = (std F n).space i.castSucc := by
+    ext x
+    change p x = 0 ↔ x ∈ stdSpace F n i.val
+    rw [mem_stdSpace]
+    exact ⟨fun h k hk => congrFun h ⟨k, hk⟩, fun h => funext fun k => h k.1 k.2⟩
+  have hr : finrank F (U.map p) = corner g i j := by
+    unfold U corner
+    rw [cols, Submodule.map_span, ← Set.image_comp, Set.image_eq_range,
+      ← Matrix.finrank_span_range_col]
+    rfl
+  have ht := (p.domRestrict U).finrank_range_add_finrank_ker
+  have he := (Submodule.equivMapOfInjective U.subtype U.subtype_injective
+    (p.domRestrict U).ker).finrank_eq
+  rw [LinearMap.range_domRestrict, hr, he, LinearMap.ker_domRestrict,
+    Submodule.map_comap_eq, Submodule.range_subtype, hk, inf_comm] at ht
+  exact ht.trans ((g • std F n).finrank_space j)
+
+theorem ranks (hg : g ∈ cell F w) (i : Fin n) (j : Fin (n+1)) :
+    corner g i j = count (fun k => i ≤ w k) j := by
+  have ht := nullity g i j
+  rw [intersection hg] at ht
+  let s := Finset.univ.filter fun k : Fin n => k.val < j.val
+  have hs : s.card = j.val := by
+    have := intersection hg (Fin.last n) j
+    rw [topSpace, top_inf_eq, (g • std F n).finrank_space] at this
+    simpa [s, count] using this.symm
+  have he := Finset.card_filter_add_card_filter_not (s := s) (fun k => i ≤ w k)
+  rw [hs] at he
+  simp only [s, Finset.filter_filter, not_le, Fin.lt_def] at he
+  simp only [count, Fin.val_castSucc] at ht ⊢
+  omega
+
+theorem recover (hg : g ∈ cell F w) (j : Fin n) :
+    IsGreatest {i | corner g i j.castSucc < corner g i j.succ} (w j) := by
+  have he (i : Fin n) : corner g i j.castSucc < corner g i j.succ ↔ i ≤ w j := by
+    rw [ranks hg, ranks hg, jump]
+  exact ⟨(he _).mpr le_rfl, fun i h => (he i).mp h⟩
+
+theorem same_cell (g h : GL (Fin n) F) :
+    (∃ w, g ∈ cell F w ∧ h ∈ cell F w) ↔ ∀ i j, corner g i j = corner h i j := by
+  constructor
+  · rintro ⟨_, hg, hh⟩ i j
+    rw [ranks hg, ranks hh]
+  · intro he
+    obtain ⟨v, hv, _⟩ := partition g
+    obtain ⟨w, hw, _⟩ := partition h
+    have ve : v = w := by
+      apply Equiv.ext; intro j
+      have h₁ := recover hv j
+      simp_rw [he] at h₁
+      exact h₁.unique (recover hw j)
+    exact ⟨w, ve ▸ hv, hw⟩
+
+
+theorem certificate (F : Type*) [Field F] (n : ℕ) :
+    (∀ g : GL (Fin n) F, ∃! w, g ∈ cell F w) ∧
+    Nat.card (Set.range (cell F (n := n))) = n.factorial ∧
+    (∀ (g : GL (Fin n) F) w, g ∈ cell F w →
+      (∀ i j, corner g i j = count (fun k => i ≤ w k) j) ∧
+      (∀ j, IsGreatest {i | corner g i j.castSucc < corner g i j.succ} (w j)) ∧
+      ∀ i j, finrank F ((std F n).space i ⊓ (g • std F n).space j : Submodule F (Fin n → F)) =
+        count (fun k => (w k).val < i.val) j) ∧
+    (∀ g h : GL (Fin n) F, (∃ w, g ∈ cell F w ∧ h ∈ cell F w) ↔
+      ∀ i j, corner g i j = corner h i j) ∧
+    (∀ V W : Flag F n, ∃! w, sameBasis V W w) ∧
+    ∀ V W : Flag F n, ∃! w : Equiv.Perm (Fin n), (V,W) ∈ MulAction.orbit (GL (Fin n) F)
+      (std F n, P F w • std F n) :=
+  ⟨partition, number F n, fun _ _ h => ⟨ranks h, recover h, intersection h⟩,
+    same_cell, flags, orbits⟩
+
+end Arche.Lessons.Astra.LinearBorelAndBruhat1.Bruhat

@@ -133,3 +133,47 @@ lemma duration (hg : 0 < g) (xc : ContinuousOn x (Icc 0 T))
   rw [hx,add_lt_add_iff_left,zero_sub,neg_sq] at hh
   have hh' := lt_of_mul_lt_mul_left hh (by positivity)
   nlinarith [hs.1,hs.2]
+
+/-- The dissipative sign alone suffices. Neither regularity of R nor the
+absence of earlier returns is needed. Derivatives at endpoints are one-sided. -/
+theorem certificate (hm : 0 < m) (hg : 0 < g) (ht : 0 < T)
+    (hr : R 0 = 0) (hopp : ∀ z ≠ 0, R z * z < 0)
+    (hv : ∀ t ∈ Icc 0 T, HasDerivWithinAt v (a t) (Icc 0 T) t)
+    (hx : ∀ t ∈ Icc 0 T, HasDerivWithinAt x (v t) (Icc 0 T) t)
+    (eq : ∀ t ∈ Ioo 0 T, m * a t = -m*g + R (v t))
+    (h0 : x 0 = 0) (hT : x T = 0) (hp : 0 < v 0) :
+    |v T| < v 0 ∧ ∃ S ∈ Ioo 0 T, v S = 0 ∧
+      (∀ t ∈ Ioo 0 T, v t = 0 → t = S) ∧ S < T-S ∧
+      (∀ u ∈ Ico 0 S, ∀ w ∈ Ioc S T, x u = x w → |v w| < |v u|) := by
+  have vc : ContinuousOn v (Icc 0 T) := fun t h => (hv t h).continuousWithinAt
+  have xc : ContinuousOn x (Icc 0 T) := fun t h => (hx t h).continuousWithinAt
+  have vd (t) (h : t ∈ Ioo 0 T) :=
+    (hv t (Ioo_subset_Icc_self h)).hasDerivAt (Icc_mem_nhds h.1 h.2)
+  have xd (t) (h : t ∈ Ioo 0 T) :=
+    (hx t (Ioo_subset_Icc_self h)).hasDerivAt (Icc_mem_nhds h.1 h.2)
+  have he := h0.trans hT.symm
+  obtain ⟨S,hs,hz⟩ := exists_hasDerivAt_eq_zero ht xc he xd
+  have hu (t) (h : t ∈ Ioo 0 S) : 0 < v t := by
+    by_contra! hle
+    exact (turn hm hg hr hopp vc vd eq h.1.le h.2 hs.2 hle).ne hz
+  have hw (t) (h : t ∈ Ioo S T) : v t < 0 :=
+    turn hm hg hr hopp vc vd eq hs.1.le h.1 h.2 hz.le
+  have slower (u) (h : u ∈ Ico 0 S) (w) (h' : w ∈ Ioc S T) (heq : x u = x w) :
+      |v w| < |v u| := by
+    have e₁ := energy hopp vc xc vd xd eq h.1 h.2 hs.2.le
+      (fun z hz' => (hu z ⟨h.1.trans_lt hz'.1,hz'.2⟩).ne')
+    have e₂ := energy hopp vc xc vd xd eq hs.1.le h'.1 h'.2
+      (fun z hz' => (hw z ⟨hz'.1,hz'.2.trans_le h'.2⟩).ne)
+    have e := e₂.trans e₁
+    rw [heq, add_lt_add_iff_right] at e
+    exact sq_lt_sq.mp (lt_of_mul_lt_mul_left e (by positivity))
+  refine ⟨by simpa [abs_of_pos hp] using slower 0 ⟨le_rfl,hs.1⟩ T ⟨hs.2,le_rfl⟩ he,
+    S,hs,hz,?_,duration hg xc xd he hs (comparison hm hopp vc vd eq hs hz hu hw),slower⟩
+  intro t h hvz
+  rcases lt_trichotomy t S with hh|hh|hh
+  · exact False.elim ((hu t ⟨h.1,hh⟩).ne' hvz)
+  · exact hh
+  · exact False.elim ((hw t ⟨hh,h.2⟩).ne hvz)
+
+end
+end Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne1.Return

@@ -26,13 +26,14 @@ theorem certificate (W v : ℝ) (hv : 0 ≤ v) (hw : v < W) :
     have hc : ContinuousOn (fun s => W / (W^2-s^2)) (Set.uIcc (0:ℝ) v) := by
       refine continuousOn_const.div (show ContinuousOn (fun s : ℝ => W^2-s^2) (Set.uIcc (0:ℝ) v) by fun_prop) ?_
       intro s hs
+      change W^2-s^2 ≠ 0
       rw [sq_sub_sq]
       exact mul_ne_zero (hl s hs).1.ne' (hl s hs).2.ne'
     unfold u
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d (hc.intervalIntegrable),
       log_div (by positivity) (sub_pos.mpr hw).ne']
     simp [F]
-    <;> ring
+    ring
   have e : exp (2*u) = (W+v)/(W-v) := by
     rw [eq,show 2*((1/2)*log ((W+v)/(W-v))) = log ((W+v)/(W-v)) by ring,
       exp_log (div_pos (by positivity) (sub_pos.mpr hw))]
@@ -40,7 +41,7 @@ theorem certificate (W v : ℝ) (hv : 0 ≤ v) (hw : v < W) :
     rw [e]
     have := sub_pos.mpr hw
     field_simp
-    <;> ring
+    ring
   refine ⟨eq,r,r.trans ?_⟩
   rw [two_mul,exp_add,tanh_eq,exp_neg]
   field_simp

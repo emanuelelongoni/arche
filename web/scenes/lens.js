@@ -484,10 +484,7 @@ const bell = (pen, b) => {
   glass(g, L.x, L.y, L.r, () => {
     const u = L.r / wide;
     const [h, y0] = [L.r * 1.25, L.y + L.r * 0.6];
-    const Q = sample((x) => {
-      const v = x / Math.sqrt(n);
-      return v < NEEDLE.from || v > NEEDLE.to ? 0 : f(v);
-    }, -wide, wide, 260);
+    const Q = sample((x) => f(x / Math.sqrt(n)), -wide, wide, 260);
     g.beginPath();
     g.moveTo(L.x - L.r, y0);
     Q.forEach(([x, y]) => g.lineTo(L.x + u * x, y0 - h * y));

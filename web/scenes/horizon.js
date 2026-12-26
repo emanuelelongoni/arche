@@ -408,10 +408,10 @@ const lamps = (pen) => {
   const [AC, BD, BC, AD] = [len(0, 2), len(1, 3), len(1, 2), len(0, 3)];
   const y = b.y + (small ? 20 : 34);
   const x = b.x + b.w / 2;
-  label(g, `in the picture: (${AC.toFixed(1)} · ${BD.toFixed(1)}) : (${BC.toFixed(1)} · ${AD.toFixed(1)}) = ${((AC * BD) / (BC * AD)).toFixed(3)}`, x, y, px * 0.95);
+  label(g, `in the picture: (${AC.toFixed(1)} · ${BD.toFixed(1)}) : (${BC.toFixed(1)} · ${AD.toFixed(1)}) ≈ ${((AC * BD) / (BC * AD)).toFixed(3)}`, x, y, px * 0.95);
   const L = o.lamp;
-  const n = L >= 399 ? "very far" : Math.abs(L - Math.round(L)) < 1e-9 ? String(L) : L.toFixed(2);
-  label(g, L >= 399 ? "on the street: D is very far away, 2.000" : `on the street, D at ${n}: ${((2 * (L - 1)) / L).toFixed(3)}`, x, y + px * 1.75, px * 0.95, "#A33A22", 600);
+  const n = Math.abs(L - Math.round(L)) < 1e-9 ? String(L) : L.toFixed(2);
+  label(g, `on the street, D at ${n}: ${((2 * (L - 1)) / L).toFixed(3)}${L > 100 ? ", in the limit 2" : ""}`, x, y + px * 1.75, px * 0.95, "#A33A22", 600);
   if (!used.horizon2) {
     hint(g, "horizon2", "Drag the lamp D", b.x + b.w * 0.5, b.y + b.h * 0.965, 1, INK, `600 ${px}px ${FACE}`);
   }

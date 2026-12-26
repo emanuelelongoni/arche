@@ -20,7 +20,7 @@ private theorem waitZero : ∃ r : ℕ → ℕ, Computable r ∧
     rfl
   · rename_i hx
     rw [Part.eq_none_iff'.mpr (show ¬(φ x x).Dom from hx)]
-    rfl
+    simp
 
 def harmful (e : ℕ) := ∃ x, 0 ∈ φ e x
 
@@ -54,7 +54,8 @@ theorem scanner : Listed harmful ∧ ¬ Listed (fun e => ¬ harmful e) ∧
   apply neg
   have he : (fun e => ¬ harmful e) = (fun e => e ∈ L ∨ e ∈ {e | ¬ harmful e ∧ e ∉ L}) := by
     funext e
-    simp only [Set.mem_setOf_eq]
+    apply propext
+    change (¬ harmful e) ↔ e ∈ L ∨ (¬ harmful e ∧ e ∉ L)
     specialize safe e
     tauto
   rw [he]
@@ -87,17 +88,19 @@ theorem sameFunction :
   obtain ⟨r,hr,hrspec⟩ := waitZero
   have fixed (c : ℕ) (hc : ∀ y, φ c y = Part.some 0) :
       ¬ Listed (fun e => φ e = φ c) ∧ ¬ Listed (fun e => φ e ≠ φ c) := by
+    have extc (i : ℕ) : φ i = φ c ↔ ∀ y, φ i y = Part.some 0 := by
+      exact ⟨fun h y => by rw [h,hc],fun h => funext fun y => (h y).trans (hc y).symm⟩
     constructor
     · intro l
       exact haltListed.2 ((pull (R := fun e => φ e = φ c) hs
-        (fun x => by simpa [funext_iff,hc] using (hspec x).symm)).2.1 l)
+        (fun x => by simpa only [extc] using (hspec x).symm)).2.1 l)
     · intro l
       exact haltListed.2 ((pull (R := fun e => φ e ≠ φ c) hr
-        (fun x => by by_cases hx : K x <;> simp [funext_iff,hc,hrspec,hx])).2.1 l)
+        (fun x => by by_cases hx : K x <;> simp [Ne,extc,hrspec,hx])).2.1 l)
   obtain ⟨c,hc⟩ := indexOfPart (Computable.const (0:ℕ) (α := ℕ)).partrec
   have f := fixed c (fun y => by rw [hc]; rfl)
   have pc : Computable (fun e => Nat.pair e c) :=
-    Primrec.natPair.to_comp.comp Computable.id (Computable.const c)
+    Computable.encode.comp (Computable.id.pair (Computable.const c))
   exact ⟨⟨fun l => f.1 ((pull (R := equalPair) pc (fun x => by simp [equalPair])).2.1 l),
     fun l => f.2 ((pull (R := fun z => ¬ equalPair z) pc (fun x => by simp [equalPair])).2.1 l)⟩,fixed⟩
 

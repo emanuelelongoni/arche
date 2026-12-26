@@ -182,7 +182,7 @@ lemma compare : Function.Bijective f ∧ orderOf (s*t) = 0 := by
   have bij : Function.Bijective q := Function.bijective_iff_has_inverse.mpr
     ⟨back,DFunLike.congr_fun a,DFunLike.congr_fun d⟩
   constructor
-  · rw [eq]; exact Function.Bijective.comp ⟨Infinite.inj,Infinite.onto⟩ bij
+  · rw [eq]; exact (show Function.Bijective Infinite.rep from ⟨Infinite.inj,Infinite.onto⟩).comp bij
   · rw [← orderOf_injective _ bij.1,s,t,map_mul,q_gen,q_gen]
     exact Infinite.certificate.2.2.2.1
 
@@ -208,16 +208,94 @@ lemma inverse : t*s = (s*t)⁻¹ := by
 lemma reverseStep : s*(s*t)*s⁻¹ = (s*t)⁻¹ := by
   rw [← mul_assoc,square false,one_mul,inv_eq_iff_mul_eq_one.mpr (square false),inverse]
 
-#check zpow_eq_one_iff_right₀
-#check zpow_eq_one_iff_right
-#check orderOf_eq_zero_iff
-#check zpow_right_injective
-#check List.twoStepInduction
-#check odd_iff_not_even
-#check Nat.not_even_iff_odd
-#check IsConj.orderOf_eq
-#check isConj_iff
-#check List.length_cons
+lemma pair (a d : Bool) (ne : a ≠ d) : ∃ k : ℤ, gen a * gen d = (s*t)^k := by
+  cases a <;> cases d
+  · contradiction
+  · exact ⟨1,(zpow_one _).symm⟩
+  · exact ⟨-1,inverse.trans (zpow_neg_one _).symm⟩
+  · contradiction
+
+lemma shape (l : List Bool) (h : Alt l) :
+    ∃ k : ℤ, eval l = (s*t)^k * (if Even l.length then 1 else s) := by
+  induction l using List.twoStepInduction with
+  | nil => exact ⟨0,by simp [eval]⟩
+  | singleton a =>
+    cases a
+    · exact ⟨0,by simp [eval,s]⟩
+    · refine ⟨-1,?_⟩
+      rw [cons,show eval [] = 1 from rfl,mul_one,zpow_neg_one,← inverse]
+      simp only [List.length_singleton,ite_eq_right (by decide : ¬ Even (1:ℕ)),mul_assoc]
+      rw [show s*s = 1 from square false,mul_one]
+  | cons_cons a d l ih _ =>
+    obtain ⟨ne,hd⟩ := List.isChain_cons_cons.mp h
+    obtain ⟨m,hm⟩ := pair a d ne
+    obtain ⟨k,hk⟩ := ih (Infinite.drop hd)
+    refine ⟨m+k,?_⟩
+    rw [cons,cons,← mul_assoc,hm,hk,← mul_assoc,← zpow_add,List.length_cons,List.length_cons]
+    simp only [show Even (l.length+1+1) ↔ Even l.length by rw [Nat.even_iff,Nat.even_iff]; omega]
+
+lemma kernel : parity.ker = Subgroup.zpowers (s*t) := by
+  apply le_antisymm
+  · intro x hx
+    obtain ⟨h,e⟩ := reduced x
+    obtain ⟨k,hk⟩ := shape _ h
+    rw [ite_eq_left ((even x).mp hx),mul_one,e] at hk
+    exact ⟨k,hk.symm⟩
+  · apply Subgroup.zpowers_le.mpr
+    rw [MonoidHom.mem_ker,map_mul,s,t,gen,gen,parity,lift_of,lift_of]
+    exact (by decide : c*c = 1)
+
+lemma conjugate (k : ℤ) : ∃ (i : Bool) (x : P), (s*t)^k * s = x * gen i * x⁻¹ := by
+  have move (n : ℤ) : s * ((s*t)^n)⁻¹ = (s*t)^n * s := by
+    rw [← mul_inv_eq_iff_eq_mul,← zpow_neg,← conj_zpow,reverseStep,inv_zpow,zpow_neg,inv_inv]
+  rcases Int.even_or_odd' k with ⟨m,rfl|rfl⟩
+  · refine ⟨false,(s*t)^m,?_⟩
+    change _ = _ * s * _
+    rw [mul_assoc,move,← mul_assoc,← zpow_add,two_mul]
+  · refine ⟨true,(s*t)^(m+1),?_⟩
+    change _ = _ * t * _
+    have eq : t = (s*t)^(-1:ℤ)*s := by rw [zpow_neg_one,← inverse,mul_assoc,square false,mul_one]
+    conv_rhs => lhs; rhs; rw [eq]
+    rw [← mul_assoc,← zpow_add,mul_assoc,move,← mul_assoc,← zpow_add,
+      show m+1+ -1+(m+1) = 2*m+1 by ring]
+
+lemma odd (x : P) : Odd (seqOf x).length ↔ orderOf x = 2 := by
+  constructor
+  · intro h
+    obtain ⟨a,e⟩ := reduced x
+    obtain ⟨k,hk⟩ := shape _ a
+    rw [ite_eq_right (Nat.not_even_iff_odd.mpr h),e] at hk
+    obtain ⟨i,y,d⟩ := conjugate k
+    have ne : x ≠ 1 := fun r => Nat.not_even_iff_odd.mpr h ((even _).mp (r ▸ parity.ker.one_mem))
+    apply orderOf_eq_prime _ ne
+    rw [hk,d,conj_pow,sq,square,mul_one,mul_inv_cancel]
+  · intro h
+    apply Nat.not_even_iff_odd.mp
+    intro he
+    have hx := (even x).mpr he
+    rw [kernel] at hx
+    obtain ⟨k,rfl⟩ := hx
+    by_cases hz : k = 0
+    · simp [hz] at h
+    rw [orderOf_zpow' _ hz,compare.2] at h
+    simp at h
+
+theorem presentations :
+    f s = flip 0 ∧ f t = flip 1 ∧ Function.Bijective f ∧
+    (∀ x, Alt (seqOf x) ∧ eval (seqOf x) = x) ∧
+    (∀ l, Alt l → seqOf (eval l) = l) ∧ orderOf (s*t) = 0 ∧
+    (∀ x, x ∈ Subgroup.zpowers (s*t) ↔ Even (seqOf x).length) ∧
+    (Subgroup.zpowers (s*t)).Normal ∧ (Subgroup.zpowers (s*t)).index = 2 ∧
+    s*(s*t)*s⁻¹ = (s*t)⁻¹ ∧ (∀ x, Odd (seqOf x).length ↔ orderOf x = 2) := by
+  rw [← kernel]
+  refine ⟨f_gen _,f_gen _,compare.1,reduced,alternating,compare.2,even,inferInstance,?_,reverseStep,odd⟩
+  have ontoP : Function.Surjective parity := by
+    intro y
+    rcases casesC y with rfl|rfl
+    · exact ⟨1,map_one _⟩
+    · exact ⟨s,by rw [s,gen,parity,lift_of]; rfl⟩
+  rw [Subgroup.index_ker,MonoidHom.range_eq_top.mpr ontoP,Subgroup.card_top]
+  exact Nat.card_zmod 2
 
 end
 end Arche.Lessons.Astra.FreeFreeProducts1.Dihedral

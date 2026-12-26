@@ -71,7 +71,7 @@ lemma allGroups (B : Type u) [Group B] : Presents (id : B → B) ((FreeGroup.lif
       intro a b
       have e := hf (FreeGroup.of (a*b) * (FreeGroup.of a * FreeGroup.of b)⁻¹)
         (by simp [MonoidHom.mem_ker])
-      simpa [mul_inv_eq_one] using e }
+      simpa only [map_mul,map_inv,FreeGroup.lift_apply_of,mul_inv_eq_one] using e }
   exact ⟨h,fun _ => rfl,fun _ e => MonoidHom.ext e⟩
 
 lemma free (A : Type u) : Presents (@FreeGroup.of A) ∅ := by
@@ -130,5 +130,81 @@ lemma inf : Presents (fun _ : Unit => Multiplicative.ofAdd (1 : ℤ)) ∅ := by
     rw [← ofAdd_zsmul,zsmul_one]; simp
   exact (congrArg g eq.symm).trans ((map_zpow g _ _).trans (congrArg (· ^ z.toAdd) (hg ())))
 
+
+lemma existsProduct (G : I → Type u) [∀ i, Group (G i)] :
+    ∃ (P : Type u) (_ : Group P) (j : ∀ i, G i →* P), UP j := by
+  let R := fun i => ((FreeGroup.lift (id : G i → G i)).ker : Set (FreeGroup (G i)))
+  obtain ⟨j,h,_⟩ := combine R _ (fun i => allGroups (G i)) _ (canonical (unionR R))
+  exact ⟨_,inferInstance,j,h⟩
+
+lemma unionPresentation (R : ∀ i, Set (FreeGroup (X i))) :
+    ∃ j : ∀ i, PresentedGroup (R i) →* PresentedGroup (unionR R), UP j ∧
+      (∀ i, ∃! l : PresentedGroup (R i) →* PresentedGroup (unionR R),
+        ∀ a, l (PresentedGroup.of a) = PresentedGroup.of ⟨i,a⟩) ∧
+      (∀ i a, j i (PresentedGroup.of a) = PresentedGroup.of ⟨i,a⟩) ∧
+      ∀ (P : Type u) [Group P] (k : ∀ i, PresentedGroup (R i) →* P), UP k →
+        ∃ e : P ≃* PresentedGroup (unionR R), ∀ i a, e (k i (PresentedGroup.of a)) =
+          PresentedGroup.of ⟨i,a⟩ := by
+  obtain ⟨j,h,hj⟩ := combine R _ (fun i => canonical (R i)) _ (canonical (unionR R))
+  refine ⟨j,h,fun i => ⟨j i,(hj i).1,(hj i).2.1⟩,fun i => (hj i).1,?_⟩
+  intro P _ k hk
+  obtain ⟨e,he⟩ := (Shared.certificate hk h).2.1
+  exact ⟨e,fun i a => (DFunLike.congr_fun (he i) (PresentedGroup.of a)).trans ((hj i).1 a)⟩
+
+lemma copies (Y : Type) :
+    ∃ j : Y → Multiplicative ℤ →* FreeGroup Y, UP (G := fun _ => Multiplicative ℤ) j ∧
+      ∀ i, j i (Multiplicative.ofAdd 1) = FreeGroup.of i := by
+  let e : (Σ _ : Y, Unit) ≃ Y := ⟨Sigma.fst,fun i => ⟨i,()⟩,fun ⟨_,()⟩ => rfl,fun _ => rfl⟩
+  have pres : Presents (fun a => FreeGroup.of (e a)) (unionR (fun _ => ∅)) := by
+    refine ⟨by simp [unionR],?_⟩
+    intro T _ f _
+    refine ⟨FreeGroup.lift (fun y => f (e.symm y)),by simp,fun g h => FreeGroup.ext_hom _ _ ?_⟩
+    intro y
+    simpa using h (e.symm y)
+  obtain ⟨j,h,hj⟩ := combine (G := fun _ => Multiplicative ℤ) _ _ (fun _ => inf) _ pres
+  exact ⟨j,h,fun i => (hj i).1 ()⟩
+
+def factors (m : ℕ) (n : Option ℕ) : Bool → Type
+  | false => C m
+  | true => match n with
+    | none => Multiplicative ℤ
+    | some k => C k
+def rels (m : ℕ) (n : Option ℕ) : Bool → Set (FreeGroup Unit)
+  | false => {FreeGroup.of () ^ m}
+  | true => match n with
+    | none => ∅
+    | some k => {FreeGroup.of () ^ k}
+instance fg (m : ℕ) (n : Option ℕ) (b : Bool) : Group (factors m n b) := by
+  cases b
+  · exact inferInstanceAs (Group (C m))
+  cases n with
+  | none => exact inferInstanceAs (Group (Multiplicative ℤ))
+  | some k => exact inferInstanceAs (Group (C k))
+
+lemma cyclicPair (m : ℕ) (n : Option ℕ) :
+    ∃ j : ∀ b, factors m n b →* PresentedGroup (unionR (X := fun _ => Unit) (rels m n)), UP j := by
+  have p (b) : ∃ x : Unit → factors m n b, Presents x (rels m n b) := by
+    cases b
+    · exact ⟨gen m,cyc m⟩
+    cases n with
+    | none => exact ⟨_,inf⟩
+    | some k => exact ⟨_,cyc k⟩
+  choose x h using p
+  obtain ⟨j,hj,_⟩ := combine (X := fun _ => Unit) (rels m n) x h _ (canonical _)
+  exact ⟨j,hj⟩
+
+lemma ranks (m n : ℕ) :
+    ∃ j : ∀ b : Bool, FreeGroup (Fin (if b then n else m)) →* FreeGroup (Fin (m+n)),
+      UP (G := fun b : Bool => FreeGroup (Fin (if b then n else m))) j := by
+  let X := fun b : Bool => Fin (if b then n else m)
+  have size : Fintype.card (Σ b, X b) = Fintype.card (Fin (m+n)) := by
+    simp [Fintype.card_sigma,X,add_comm]
+  obtain ⟨j,h,_⟩ := freeUnion (X := X) (Fintype.equivOfCardEq size)
+  exact ⟨j,h⟩
+
+theorem certificate :
+    (type_of% (@unionPresentation.{u})) ∧ (type_of% (@freeUnion.{u})) ∧
+    (type_of% ranks) ∧ (type_of% copies) ∧ (type_of% cyclicPair) ∧ (type_of% (@existsProduct.{u})) :=
+  ⟨@unionPresentation,@freeUnion,ranks,copies,cyclicPair,@existsProduct⟩
 
 end Arche.Lessons.Astra.FreeFreeProducts1.Presentation

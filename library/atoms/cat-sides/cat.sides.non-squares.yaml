@@ -1,0 +1,19 @@
+id: cat.sides.non-squares
+kind: statement
+cluster: cat-sides
+status: draft
+title: The hundredth number that is not a square
+gist: The m-th positive integer that is no square is m plus the integer nearest to the square root of m.
+body: |-
+  For $m\ge1$ let $k$ be the integer nearest to $\sqrt m$. Then the $m$-th positive integer that is not a square is $m+k$. There is always exactly one nearest integer. It is the $k\ge1$ with
+  $$k^2-k<m\le k^2+k.$$
+
+  For $m=100$ this gives $110$, and for $m=1000$ it gives $1032$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.two-lists
+  capability: read
+  reason: The squares and the other numbers are two such lists.

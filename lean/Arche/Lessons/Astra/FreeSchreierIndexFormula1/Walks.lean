@@ -54,7 +54,7 @@ lemma transport (h : Reads Δ a l b) {g : FreeGroup X} (hg : g ∈ Δ.loops b) :
   obtain ⟨t,ht,rfl⟩ := hg
   refine ⟨s ++ t ++ invRev s,XGraph.isWalk_append.mpr
     ⟨_,XGraph.isWalk_append.mpr ⟨_,hs,ht⟩,XGraph.isWalk_invRev hs⟩,?_⟩
-  rw [XGraph.label_append,XGraph.label_append,label_invRev,← inv_mk,← mul_mk,← mul_mk]
+  rw [XGraph.label_append,XGraph.label_append,label_invRev,← mul_mk,← mul_mk,← inv_mk]
 
 lemma conjugate (h : Reads Δ a l b) (g : FreeGroup X) :
     g ∈ Δ.loops b ↔ mk l * g * (mk l)⁻¹ ∈ Δ.loops a := by
@@ -91,5 +91,48 @@ lemma action (hf : Δ.Folded) (hc : Complete Δ) (l : List (X × Bool)) :
     obtain ⟨c,s,hs,ls⟩ := hc.exists_walk t a
     have h : Reads Δ a t c := ⟨s,hs,ls⟩
     exact ((end_eq h).trans hb.symm) ▸ h
+
+lemma nonconverse :
+    ∃ (G : XGraph.{0,0,0} Unit) (z : G.V) (l : List (Unit × Bool)),
+      G.Folded ∧ Reads G z (reduce l) z ∧ ¬ ∃ b, Reads G z l b := by
+  let G : XGraph.{0,0,0} Unit := ⟨Unit,Empty,Empty.elim,Empty.elim,Empty.elim⟩
+  let l := [((),true),((),false)]
+  refine ⟨G,(),l,fun e => Empty.elim e,⟨[],rfl,?_⟩,?_⟩
+  · have h : reduce l = [] := by unfold l; decide
+    exact h.symm
+  · rintro ⟨_,s,_,e⟩
+    cases s with
+    | nil =>
+      change ([] : List (Unit × Bool)) = [((),true),((),false)] at e
+      cases e
+    | cons p _ => exact Empty.elim p.1
+
+theorem certificate (Δ : XGraph.{u,v,w} X) [DecidableEq X] :
+    (∀ s, IsReduced (Δ.label s) → IsReduced s) ∧
+    (Δ.Folded →
+      (∀ p q : Δ.E × Bool, (Δ.lab p.1,p.2) = (Δ.lab q.1,q.2) →
+        (Δ.from' p = Δ.from' q → p = q) ∧ (Δ.to' p = Δ.to' q → p = q)) ∧
+      (∀ a b c s t, Δ.IsWalk a s b → Δ.IsWalk a t c → Δ.label s = Δ.label t →
+        s = t ∧ b = c) ∧
+      (∀ a b l t, Reads Δ a (l ++ t) b ↔ ∃ z, Reads Δ a l z ∧ Reads Δ z t b) ∧
+      (∀ a b c l, Reads Δ a l c → Reads Δ b l c → a = b) ∧
+      (∀ a b s, Δ.IsWalk a s b → (IsReduced s ↔ IsReduced (Δ.label s))) ∧
+      (∀ a b l, Reads Δ a l b →
+        (∀ t, Red.Step l t → Reads Δ a t b) ∧ Reads Δ a (reduce l) b) ∧
+      (∀ a g, g ∈ Δ.loops a ↔ Reads Δ a (FreeGroup.toWord g) a) ∧
+      (∀ a b l, Reads Δ a l b → ∀ g, g ∈ Δ.loops b ↔ mk l * g * (mk l)⁻¹ ∈ Δ.loops a) ∧
+      (Complete Δ → ∀ l, ∃ e : Equiv.Perm Δ.V, (∀ a, Reads Δ a l (e a)) ∧
+        (∀ b, Reads Δ b (invRev l) (e.symm b)) ∧
+        ∀ t, mk t = mk l → ∀ a b, Reads Δ a t b ↔ b = e a)) ∧
+    (∃ (G : XGraph.{0,0,0} Unit) (z : G.V) (l : List (Unit × Bool)),
+      G.Folded ∧ Reads G z (reduce l) z ∧ ¬ ∃ b, Reads G z l b) := by
+  refine ⟨fun _ => XGraph.reduced_of_label,fun hf => ?_,nonconverse⟩
+  refine ⟨step hf,?_,fun _ _ _ _ => concat,
+    fun _ _ _ _ h h' => endpoint hf (reverse h) (reverse h'),
+    fun _ _ _ hs => ⟨XGraph.label_reduced hf hs,XGraph.reduced_of_label⟩,
+    fun _ _ _ => cancel hf,fun _ _ => XGraph.mem_loops_iff hf,fun _ _ _ => conjugate,action hf⟩
+  intro a b c s t hs ht e
+  obtain rfl := XGraph.walk_unique hf hs ht e
+  exact ⟨rfl,end_unique hs ht⟩
 
 end Arche.Lessons.Astra.FreeSchreierIndexFormula1.Walks

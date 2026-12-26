@@ -25,9 +25,11 @@ theorem certificate :
         (∀ u ∈ U, ‖v-p‖ ≤ ‖v-u‖)) ∧
       (∀ p ∈ U, ∀ q ∈ U, (∀ u ∈ U, ‖v-p‖ ≤ ‖v-u‖) →
         (∀ u ∈ U, ‖v-q‖ ≤ ‖v-u‖) → p = q)) ∧
+    (∀ m, NoNearest.cut m ∈ NoNearest.U ∧ ‖NoNearest.x - NoNearest.cut m‖ ^ 2 =
+      4 / 3 * (1 / 4 : ℝ) ^ m) ∧
     (¬ ∃ p ∈ NoNearest.U, ∀ u ∈ NoNearest.U,
       ‖NoNearest.x - p‖ ≤ ‖NoNearest.x - u‖) := by
-  refine ⟨?_, NoNearest.no_nearest⟩
+  refine ⟨?_, fun m => ⟨NoNearest.cut_mem m, NoNearest.dist_cut m⟩, NoNearest.no_nearest⟩
   intro 𝕜 V _ _ _ U v
   constructor
   · intro p hp

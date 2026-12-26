@@ -22,7 +22,7 @@ The rules, in order, for each changed path:
 5. `docs/`, `lessons/`, `web/`, `design/`, `.claude/` and Markdown select nothing.
 
 Rule 4 is a text match, not proof of independence. The full suite still runs on
-every push to main and nightly.
+main twice a week (.github/workflows/validate.yml).
 """
 import argparse
 import importlib.util

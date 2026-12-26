@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { start } from "../../lib/account/sync";
+import { settleDoor } from "../../lib/study/door";
 import { gardenSpace, pageSpace, titleOf, type Garden, type Space } from "../../lib/study/space";
 import { isRead, walked } from "../../lib/study/trail";
 import { Layer } from "./Layer";
@@ -11,7 +12,7 @@ import { Layer } from "./Layer";
 export function Study() {
   const path = usePathname();
   const [over, set] = useState<{ path: string; space: Space; host: HTMLElement; title: string } | null>(null);
-  useEffect(start, []);
+  useEffect(() => void settleDoor().finally(start), []);
   useEffect(() => {
     set(null);
     // The page of the day is there to be moved about, not written on.

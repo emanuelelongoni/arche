@@ -1,7 +1,9 @@
-import Arche.Lessons.CertFour.AbDual.Types
+import Arche.Lessons.Astra.AbelianFiniteStructure1.Shared
 
 namespace Arche.Lessons.Astra.AbelianFiniteStructure1.Primary
-open Arche.Lessons.CertFour.AbDual Shared Types
+open Arche.Lessons.CertFour.AbDual
+open Arche.Lessons.CertFour.AbDual.Shared Types
+open Arche.Lessons.Astra.AbelianFiniteStructure1.Shared
 open scoped DirectSum
 open Submodule Module
 
@@ -66,3 +68,50 @@ theorem existence (G : Type*) [CommGroup G] [Finite G] :
   · rw [hcard]
     exact (hp _).isPrimePow.pow (σ j).2
 
+variable {G : Type*} [CommGroup G] [Finite G]
+
+private theorem formula {s : ℕ} (Z : Fin s → Subgroup G) (hZ : IsInternalProduct Z)
+    (hz : ∀ i, IsCyclic (Z i) ∧ IsPrimePow (Nat.card (Z i)))
+    (p : ℕ) (hp : p.Prime) (k : ℕ) (hk : 1 ≤ k) :
+    count (fun i => Nat.card (Z i)) p k =
+      Nat.log p (Nat.card (tors G (p^k)) / Nat.card (tors G (p^(k-1)))) := by
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
+  rw [SizeOfKilledSubgroup.card_step hZ (fun i => (hz i).1) (fun _ => inferInstance)
+    (fun i => (hz i).2) p hp j, show j.succ - 1 = j from rfl, Nat.mul_div_cancel _ Nat.card_pos,
+    Nat.log_pow hp.one_lt]
+  rfl
+
+/-- Group the factors by prime for existence. For uniqueness use the atom's final
+observation that the killed-subgroup ratio ignores every other prime. -/
+theorem certificate (G : Type*) [CommGroup G] [Finite G] :
+    (∃ (s : ℕ) (Z : Fin s → Subgroup G), IsInternalProduct Z ∧
+      ∀ i, IsCyclic (Z i) ∧ IsPrimePow (Nat.card (Z i))) ∧
+    ∀ {s : ℕ} (Z : Fin s → Subgroup G), IsInternalProduct Z →
+      (∀ i, IsCyclic (Z i) ∧ IsPrimePow (Nat.card (Z i))) →
+      (Nat.card G = ∏ i, Nat.card (Z i)) ∧
+      (∀ p : ℕ, p.Prime → ∀ k : ℕ, 1 ≤ k →
+        count (fun i => Nat.card (Z i)) p k =
+          Nat.log p (Nat.card (tors G (p^k)) / Nat.card (tors G (p^(k-1))))) ∧
+      ∀ {t : ℕ} (W : Fin t → Subgroup G), IsInternalProduct W →
+        (∀ i, IsCyclic (W i) ∧ IsPrimePow (Nat.card (W i))) →
+        ∃ σ : Fin s ≃ Fin t, ∀ i, Nat.card (Z i) = Nat.card (W (σ i)) := by
+  refine ⟨existence G, ?_⟩
+  intro s Z hZ hz
+  refine ⟨hZ.card, formula Z hZ hz, ?_⟩
+  intro t W hW hw
+  have mult (n : ℕ) : Nat.card {i // Nat.card (Z i) = n} =
+      Nat.card {i // Nat.card (W i) = n} := by
+    by_cases hn : IsPrimePow n
+    · obtain ⟨p,k,hp,hk,rfl⟩ := hn
+      rw [exactCount _ (fun i => (hz i).2) p hp.nat_prime k hk,
+        exactCount _ (fun i => (hw i).2) p hp.nat_prime k hk,
+        formula Z hZ hz p hp.nat_prime k hk, formula W hW hw p hp.nat_prime k hk,
+        formula Z hZ hz p hp.nat_prime (k+1) (by omega),
+        formula W hW hw p hp.nat_prime (k+1) (by omega)]
+    · have : IsEmpty {i // Nat.card (Z i) = n} := ⟨fun i => hn (i.2 ▸ (hz i).2)⟩
+      have : IsEmpty {i // Nat.card (W i) = n} := ⟨fun i => hn (i.2 ▸ (hw i).2)⟩
+      rw [Nat.card_of_isEmpty, Nat.card_of_isEmpty]
+  let e := fun n => Classical.choice (Finite.card_eq.mp (mult n))
+  exact ⟨Equiv.ofFiberEquiv e, fun i => (Equiv.ofFiberEquiv_map e i).symm⟩
+
+end Arche.Lessons.Astra.AbelianFiniteStructure1.Primary

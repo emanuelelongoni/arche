@@ -117,7 +117,8 @@ private theorem shift (G : Type*) [CommGroup G] (p k : ℕ) :
     rw [pow_mul, show z ^ p = (y : G) from hz]
     exact congrArg Subtype.val hy
   · intro x y h
-    exact Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+    have he := congrArg Subtype.val h
+    exact Subtype.ext (Subtype.ext he)
   · rintro ⟨x, hx, z, hz⟩
     change z ^ (p * p^k) = x at hz
     rw [pow_mul] at hz
@@ -134,7 +135,7 @@ private theorem smaller (G : Type*) [CommGroup G] [Finite G] {p : ℕ} (hp : p.P
   obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card' (G := G) p h
   have big : 1 < Nat.card (tors G p) := by
     by_contra! hn
-    have one := Nat.card_le_one_iff_subsingleton.mp hn
+    have one := (Nat.card_eq_one_iff_unique.mp (le_antisymm hn Nat.card_pos)).1
     let y : tors G p := ⟨x, orderOf_dvd_iff_pow_eq_one.mp hx.dvd⟩
     have ho : x = 1 := congrArg Subtype.val (one.elim y 1)
     rw [ho, orderOf_one] at hx
@@ -157,6 +158,7 @@ universe u v
 private def Related (K : Type v) (G : Type u) [CommGroup K] [CommGroup G] :=
   (∃ f : K →* G, Function.Injective f) ∨ (∃ g : G →* K, Function.Surjective g)
 
+omit [Finite G] [Finite K] in
 private theorem pass {p : ℕ} (h : Related K G) : Related (pows K p) (pows G p) := by
   rcases h with ⟨f,hf⟩ | ⟨g,hg⟩
   · exact Or.inl ⟨restrict f p, fun _ _ eq => Subtype.ext (hf (congrArg Subtype.val eq))⟩
@@ -172,7 +174,7 @@ private theorem descend {p : ℕ} (hp : p.Prime) (n : ℕ) :
     ∀ (G : Type u) [CommGroup G] [Finite G], Nat.card G = n →
       ∀ (K : Type v) [CommGroup K] [Finite K], Related K G → Dom K G p := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G _ _ hn K _ _ h k
     by_cases hd : p ∣ Nat.card G
     · cases k with
@@ -195,5 +197,18 @@ theorem inductionThroughPowers (G : Type*) [CommGroup G] [Finite G] (p : ℕ)
   intro H
   exact ⟨descend hp _ G rfl H (.inl ⟨H.subtype, H.subtype_injective⟩),
     descend hp _ G rfl (G ⧸ H) (.inr ⟨QuotientGroup.mk' H, QuotientGroup.mk'_surjective H⟩)⟩
+
+/-- The intrinsic condition used in both statements compares the actual
+counts from any primary cyclic decompositions, without choosing a sorting. -/
+theorem counts {p : ℕ} (hp : p.Prime) (Z : Fin m → Subgroup G) (Y : Fin l → Subgroup K)
+    (iz : IsInternalProduct Z) (iy : IsInternalProduct Y)
+    (cz : ∀ i, IsCyclic (Z i)) (cy : ∀ i, IsCyclic (Y i))
+    (qz : ∀ i, IsPrimePow (Nat.card (Z i))) (qy : ∀ i, IsPrimePow (Nat.card (Y i))) :
+    Dom K G p ↔ ∀ k : ℕ, count (fun i => Nat.card (Y i)) p (k+1) ≤
+      count (fun i => Nat.card (Z i)) p (k+1) := by
+  apply forall_congr'
+  intro k
+  rw [card_layer iz cz qz p hp k, card_layer iy cy qy p hp k,
+    Nat.pow_le_pow_iff_right hp.one_lt]
 
 end Arche.Lessons.Astra.AbelianFiniteStructure1.Subgroups

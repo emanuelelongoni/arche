@@ -685,7 +685,7 @@ It forgets its kernel and keeps the rest. Every homomorphism is a quotient follo
    - *Afterwards the reader can* relate the orders of a group, a kernel and an image
    - *Needs* [Which subgroups are kernels?](#homs): Kernels are normal, and fibres are their cosets.
    - *Leads to* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): The same theorem for rings, with an ideal in place of $N$.
-   - *Leads to* [What is an image without elements?](categories.md#factorise): Every homomorphism first maps onto its image, and then the image is included in the target. In a category one asks for such a factorisation with arrows alone. An image, if there is one, is then determined up to exactly one isomorphism.
+   - *Leads to* [Is an image a part of the target or a quotient of the source?](categories.md#factorise): Every homomorphism first maps onto its image, and then the image is included in the target. In a category one asks for such a factorisation with arrows alone. An image, if there is one, is then determined up to exactly one isomorphism.
 4. **Which subgroups does a quotient have?** **Exists:** `dev.grp.homs.correspondence.subgroups-of-a-quotient`. 4 atoms.
    - *Answer:* Those of $G$ that contain $N$, each divided by $N$. Inclusions, indices and normality are the same above and below. A subgroup that does not contain $N$ is seen in the quotient only as the larger one $HN$.
    - *Opening:* Draw the subgroups of $\mathbb{Z}/12$. The drawing is already there among the subgroups of $\mathbb{Z}$, above $12\mathbb{Z}$.

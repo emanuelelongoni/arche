@@ -117,5 +117,33 @@ theorem exampleHours :
       W 10 100 times / 10 = 90 ∧ W 10 100 times / 2 = 450 := by
   norm_num [W, Fin.sum_univ_two]
 
+/-- All four parts, using the density and survival factors specified in the problem. -/
+theorem solution (hn : 0 < n) (hc : 0 < c) (hd : d ≤ n)
+    (ht : ∀ i, 0 < t i ∧ t i < c) :
+    (0 < d → (∑ i, t i) / (d : ℝ) ≤ c) ∧ W n c t / (n : ℝ) ≤ c ∧
+    (∀ r : ℝ, 0 < r → likelihood n c t r = r^d * exp (-r * W n c t) ∧
+      likelihood n c t r = exp (score n c t r) ∧
+      HasDerivAt (score n c t) ((d:ℝ) / r - W n c t) r) ∧
+    (0 < d → StrictConcaveOn ℝ (Ioi 0) (score n c t) ∧
+      let r := (d:ℝ) / W n c t
+      0 < W n c t ∧ 0 < r ∧ HasDerivAt (score n c t) 0 r ∧
+      (∀ s : ℝ, 0 < s → s ≠ r → likelihood n c t s < likelihood n c t r) ∧
+      1 / r = W n c t / (d:ℝ)) ∧
+    (d = 0 →
+      (∀ r, likelihood n c t r = exp (-r * ((n:ℝ) * c))) ∧
+      StrictAnti (likelihood n c t) ∧
+      Tendsto (likelihood n c t) (𝓝[>] 0) (𝓝 1) ∧
+      IsLUB (likelihood n c t '' Ioi 0) 1 ∧
+      (∀ r : ℝ, 0 < r → likelihood n c t r < 1) ∧
+      (¬ ∃ r : ℝ, 0 < r ∧ ∀ s : ℝ, 0 < s → likelihood n c t s ≤ likelihood n c t r) ∧
+      Tendsto (fun r : ℝ => 1/r) (𝓝[>] 0) atTop) ∧
+    (let times : Fin 2 → ℝ := ![30,70]
+     (∑ i, times i) / 2 = 50 ∧ W 10 100 times = 900 ∧
+     W 10 100 times / 10 = 90 ∧ W 10 100 times / 2 = 450) := by
+  obtain ⟨a,b⟩ := averages hn hd (fun i => (ht i).2)
+  exact ⟨a, b, fun r hr => ⟨product n c t r, exponential n c t hr, derivative n c t hr⟩,
+    fun hp => ⟨concave n c t hp, optimum n hc hp (fun i => (ht i).1)⟩,
+    by rintro rfl; exact noFailure hn hc t, exampleHours⟩
+
 end
 end Arche.Lessons.Astra.ProbFamilies3.Lamps

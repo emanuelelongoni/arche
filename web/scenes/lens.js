@@ -40,6 +40,22 @@ const newton = (n) => {
   return x;
 };
 
+/** The same as an exact fraction, rounded to sixteen places. */
+const newtonDigits = (n) => {
+  let [p, q] = [1n, 1n];
+  for (let i = 0; i < n; i++) [p, q] = [p * p + 2n * q * q, 2n * p * q];
+  const all = `${(2n * p * 10n ** 16n + q) / (2n * q)}`;
+  return `${all.slice(0, -16)}.${all.slice(-16)}`;
+};
+/** Two places, and a small number that is not zero in powers of ten. */
+const figure = (v) => {
+  if (Math.abs(v) < 1e-9) return "0";
+  if (Math.abs(v) >= 0.005) return v.toFixed(2).replace("-", "−");
+  const e = Math.floor(Math.log10(Math.abs(v)));
+  const m = (v / 10 ** e).toFixed(1).replace("-", "−");
+  return `${m}·10${[...String(e)].map((c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])).join("")}`;
+};
+
 export default {
   setup() {
     const o = this;
@@ -423,7 +439,7 @@ const pretend = (pen, b) => {
   const row = small ? 19 : 32;
   const f = small ? 15.5 : 25;
   for (let k = 0; k <= Math.round(o.step); k++) {
-    const v = newton(k).toFixed(16);
+    const v = newtonDigits(k);
     let same = 0;
     while (same < digits.length && v[same] === digits[same]) same++;
     const y = b.y + b.h * (small ? 0.64 : 0.68) + row * (k + 0.6);
@@ -560,13 +576,12 @@ const plane = (pen, b) => {
     });
   });
   const det = A[0] * A[3] - A[1] * A[2];
-  const show = (v) => (Math.abs(v) < 0.005 ? "0.00" : v.toFixed(2).replace("-", "−"));
   if (!small) {
     const [tx, ty] = [b.x + b.w / 2, y + r + 4];
-    word(g, `${show(A[0])}  ${show(A[1])}`, tx, ty - 24, 16, VIOLET);
-    word(g, `${show(A[2])}  ${show(A[3])}`, tx, ty - 3, 16, VIOLET);
+    word(g, `${figure(A[0])}  ${figure(A[1])}`, tx, ty - 24, 16, VIOLET);
+    word(g, `${figure(A[2])}  ${figure(A[3])}`, tx, ty - 3, 16, VIOLET);
   }
-  word(g, `determinant ${show(det)}`, b.x + b.w / 2, y + r + (small ? 14 : 30), size, RED, "center", 600);
+  word(g, `determinant ${figure(det)}`, b.x + b.w / 2, y + r + (small ? 14 : 30), size, RED, "center", 600);
   o.grips.push({
     x: b.x - 8,
     y: b.y - 8,

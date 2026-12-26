@@ -24,7 +24,7 @@ Let the lens stand over the point with the abscissa $a$ and enlarge $M$ times. A
 $$M\left(f\left(a+\tfrac xM\right)-f(a)\right).$$
 The curve is straight from very near if this comes as close as we like to $mx$, for one number $m$ and for all $x$ in the lens at once. Write $h$ for the small step $\frac xM$. Then this says
 $$f(a+h)=f(a)+mh+r(h),\qquad\frac{r(h)}h\to0 .$$
-For the difference to the line, seen in the lens, is $M\,r(h)$. This is $x\cdot\frac{r(h)}h$, and $x$ is never larger than the lens. Conversely, choose two places $d$ and $-d$ in the lens, with $d>0$. For a small step $h\ne0$ enlarge $\frac d{|h|}$ times. Then $h$ stands at one of the two, and the difference there is $d\cdot\left|\frac{r(h)}h\right|$. If it becomes small, $\frac{r(h)}h$ does too. At $h=0$ nothing is left over, $r(0)=0$.
+For the difference to the line, seen in the lens, is $M\,r(h)$. This is $x\cdot\frac{r(h)}h$, and $x$ is never larger than the lens. Conversely, choose two places $d$ and $-d$ in the lens, with $d>0$. For a small step $h\ne0$ enlarge $\frac d{|h|}$ times. Then $h$ stands at one of the two, and the difference there has the size $d\cdot\left|\frac{r(h)}h\right|$. If it becomes small, $\frac{r(h)}h$ does too. At $h=0$ nothing is left over, $r(0)=0$.
 
 We call $m$ the *slope* of $f$ at $a$, and write $f'(a)$. *It is not a quotient of nothing by nothing. It is the line that one sees.*
 
@@ -146,7 +146,7 @@ For $n=10$ this gives $3598696$, and $10!$ is $3628800$. There is [another way t
 ## In the plane
 @ What takes the place of the slope?
 
-A map of the plane moves every point. It bends the net of lines on the left into the one on the right. And below there are two lenses, one over the point and one over its image.
+A map of the plane gives each point an image. It bends the net of lines on the left into the one on the right. And below there are two lenses, one over the point and one over its image.
 
 [[turn|Squaring]] [[wave|A wave]] [[fold|A fold]]
 

@@ -29,11 +29,11 @@ The treatise [The same number over every point](/treatise/table) begins here.
 ## 1832: the group decides
 @ When can an equation be solved?
 
-[[#apart]]For Évariste Galois every equation has its group, and what one can do with the equation is written in it. He asks whether [the group can be taken apart](https://www.gutenberg.org/ebooks/40213): whether it has a subgroup whose left and right cosets are the same, other than the whole group and the one that only does nothing. If so, there is the subgroup, and there is a group of pieces. One goes on with both.
+[[#apart]]For Évariste Galois every equation has its group, once it is settled which numbers count as known, and what one can do with the equation is written in it. He asks whether [the group can be taken apart](https://www.gutenberg.org/ebooks/40213): whether it has a subgroup whose left and right cosets are the same, other than the whole group and the one that only does nothing. If so, there is the subgroup, and there is a group of pieces. One goes on with both.
 
 The $24$ moves come apart like this. They fall into two halves, each half into three parts, each part into two, and each of these into two. The sizes $2,3,2,2$ are all prime, and so an equation of the fourth degree can be solved with square roots and a cube root, and arithmetic between them.
 
-[[#five]]The general equation of the fifth degree has $120$ moves. They fall into two halves of $60$, and there it ends. The group of $60$ cannot be taken apart, and for this equation there is no such formula. He adds without proof that $5\cdot4\cdot3$ is the smallest size of a group that cannot be taken apart, unless its size is prime. He was twenty, and it was the night before the duel.
+[[#five]]Take the general equation of the fifth degree, and let the rational numbers and its coefficients be known. It has $120$ moves. They fall into two halves of $60$, and there it ends. The group of $60$ cannot be taken apart, and for this equation there is no such formula. He adds without proof that $5\cdot4\cdot3$ is the smallest size of a group that cannot be taken apart, if one leaves out the primes and the group of one element. He was twenty, and it was the night before the duel.
 
 ## 1854: anything at all
 @ What is left when one forgets what is moved?
@@ -47,7 +47,7 @@ Now two groups can be the same though they move different things. So one can ask
 ## 1870: letters in blocks
 @ What moves as a whole?
 
-[[#blocks]]Camille Jordan gives [a whole treatise](https://archive.org/details/traitdessubsti00jorduoft) to groups of substitutions of letters. To each equation, he says, corresponds a group in which its essential features are mirrored. Three questions stand out in it: whether each letter can be carried to each, whether the letters can be packed into blocks that move as wholes, with more than one letter and not all of them in a block, and whether the group is simple, that is, cannot be taken apart.
+[[#blocks]]Camille Jordan gives [a whole treatise](https://archive.org/details/traitdessubsti00jorduoft) to groups of substitutions of letters. To each equation, he says, corresponds a group in which its essential features are mirrored. Three questions stand out in it: whether each letter can be carried to each, whether the letters can be packed into blocks that move as wholes, with more than one letter and not all of them in a block, and whether the group is simple, that is, has more than one element and cannot be taken apart.
 
 Four single roots cannot be packed so. But they have six pairs, and these shall be the letters now. A pair and the pair of the two others make a block. Whatever move one makes, *the blocks stay whole*. There are three of them, and they move as Lagrange's three values did.
 
@@ -94,7 +94,7 @@ Groups are found in other people's houses. With each neighbour they share someth
 - **Linear algebra.** The solutions of a system of linear equations, if there are any, are a coset. But every subspace has a partner that has only zero in common with it and with which it generates the whole space, and a subgroup need not have one. In the group of the four quarter turns, the half turn has none.
 - **Geometry.** The shifts of a plane are a group, and the plane is a copy of it with no first point. Of a figure the group knows only what is symmetric about it.
 - **Topology.** Loops in a space move [the sheets that lie above a point](/treatise/loops). If the space is in one piece, and simple enough near each point, the ways in which the group can do that are all the coverings that there are. But two different spaces may have the same group, as a point and a sphere do.
-- **Combinatorics.** As soon as one asks which necklaces are the same, a group has entered. One counts, for each rotation, the necklaces that it leaves as they are. The average is the number of different necklaces, and nobody had to list them.
+- **Combinatorics.** As soon as one asks which necklaces are the same, a group has entered. Number the places of the beads. One counts, for each rotation, the ways to colour the numbered places that it leaves as they are. The average is the number of different necklaces, and nobody had to list them.
 - **Logic.** Some groups can be given by finitely many letters and laws, and among them there is one for which no procedure decides which words the laws make equal to one.
 
 ## The parts

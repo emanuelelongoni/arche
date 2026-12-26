@@ -42,13 +42,13 @@ const W = turn(TAU / 3);
 const V = turn(-TAU / 3);
 const under = (n, of) => (x, said, last) => follow(of(x, said), n, last);
 const FIVE = [1, 2, 3, 4, 5].map(coefficient);
-const TWO = [{ ...coefficient(1), name: "b" }, { ...coefficient(2), name: "c" }, { name: "D", at: spread }, { name: "√D", root: true, at: under(2, spread) }];
+const TWO = [{ ...coefficient(1), name: "b" }, { ...coefficient(2), name: "c" }, { name: "D", at: spread }, { name: "√D", root: true, at: (x, _, last) => follow(spread(x), 2, last ?? sub(x[0], x[1])) }];
 const NEAR = [[-0.02, -0.06], [-0.22, -0.03]];
 const THREE = [
   { name: "D", at: spread },
   { name: "√D", root: true, at: under(2, spread) },
   { name: "∛D", root: true, at: under(3, spread) },
-  { name: "√(a₃+…)", root: true, at: under(2, (x) => add(sums(x)[3], NEAR[0])) },
+  { name: "√(−a₃+…)", root: true, at: under(2, (x) => add(sums(x)[3], NEAR[0])) },
   { name: "∛(a₂+…)", root: true, at: under(3, (x) => add(sums(x)[2], NEAR[1])) },
 ];
 const U = (x) => add(x[0], mul(W, x[1]), mul(V, x[2]));
@@ -100,6 +100,32 @@ const along = (home, move, i, t) => {
   }
   const way = sub(b, a);
   return add(a, by(way, e), mul(way, [0, -0.1 * Math.sin(Math.PI * e)]));
+};
+
+const APART = 0.09;
+const PACE = 0.02;
+/** The way from one point towards another in small steps. Two points never meet: whatever is in the way is passed by on a circle. */
+export const lead = (from, z, others) => {
+  const way = [];
+  let at = from;
+  for (let k = 0; k < 400 && size(sub(z, at)) > 1e-9; k++) {
+    const left = sub(z, at);
+    let next = size(left) <= PACE ? z : add(at, by(left, PACE / size(left)));
+    const other = others.find((v) => size(sub(next, v)) < APART);
+    if (other) {
+      const [arm, aim] = [sub(at, other), sub(z, other)];
+      const a = Math.atan2(arm[1], arm[0]);
+      let rest = Math.atan2(aim[1], aim[0]) - a;
+      rest = Math.atan2(Math.sin(rest), Math.cos(rest));
+      const most = PACE / APART;
+      next = add(other, by(turn(a + clamp(rest, -most, most)), APART));
+      const moved = size(sub(next, at));
+      if (moved < 1e-6 || moved > 3 * PACE || others.some((v) => v !== other && size(sub(next, v)) < APART)) break;
+    }
+    way.push(next);
+    at = next;
+  }
+  return way;
 };
 
 const STEPS = 48;
@@ -223,15 +249,9 @@ export default {
       o.cv.style.cursor = "grabbing";
       let z = o.disc.from(q);
       if (size(z) > 1) z = by(z, 1 / size(z));
-      const from = o.s.x[o.held];
-      const n = Math.max(1, Math.ceil(size(sub(z, from)) / 0.03));
-      for (let k = 1; k <= n; k++) {
-        const w = add(from, by(sub(z, from), k / n));
-        // Two points never meet: one that comes too near is led around the other.
-        const other = o.s.x.find((v, j) => j !== o.held && size(sub(v, w)) < 0.09);
-        const gap = other && sub(w, other);
-        const safe = other ? add(other, by(size(gap) > 1e-6 ? by(gap, 1 / size(gap)) : [1, 0], 0.09)) : w;
-        o.s.x = o.s.x.map((v, j) => (j === o.held ? safe : v));
+      const rest = o.s.x.filter((_, j) => j !== o.held);
+      for (const w of lead(o.s.x[o.held], z, rest)) {
+        o.s.x = o.s.x.map((v, j) => (j === o.held ? w : v));
         note(o.s);
       }
     });
@@ -239,16 +259,14 @@ export default {
       if (o.held === null) return;
       // A point that is let go near a place takes it, if the place is free.
       const s = o.s;
-      const spot = s.home.findIndex((h) => size(sub(h, s.x[o.held])) < 0.14 && !s.x.some((v, j) => j !== o.held && size(sub(v, h)) < 0.02));
-      if (spot >= 0) {
-        const from = s.x[o.held];
-        for (let k = 1; k <= 8; k++) {
-          s.x = s.x.map((v, j) => (j === o.held ? add(from, by(sub(s.home[spot], from), k / 8)) : v));
-          note(s);
-        }
-        s.x[o.held] = [...s.home[spot]];
-        s.stand[o.held] = spot;
+      const rest = s.x.filter((_, j) => j !== o.held);
+      const spot = s.home.findIndex((h) => size(sub(h, s.x[o.held])) < 0.14 && !rest.some((v) => size(sub(v, h)) < APART));
+      const way = spot < 0 ? [] : lead(s.x[o.held], s.home[spot], rest);
+      for (const w of way) {
+        s.x = s.x.map((v, j) => (j === o.held ? w : v));
+        note(s);
       }
+      if (spot >= 0 && size(sub(s.x[o.held], s.home[spot])) < 1e-6) s.stand[o.held] = spot;
       o.held = null;
     };
     o.cv.addEventListener("pointerup", end);

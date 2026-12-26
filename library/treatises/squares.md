@@ -92,7 +92,7 @@ Let $x$ be the exact ratio of the strip that remains. With nothing thrown away, 
 $$\left|\alpha-\frac pq\right|=\frac{|p'q-pq'|}{q\,(xq+q')}\le\frac1{x\,q^2}.$$ {error}
 And $x$ is at least the next digit. For $\frac{355}{113}$ it is more than $292$. An arbitrary denominator $q$ promises an error of no more than $\frac1{2q}$, and here it is less than $\frac1{292\,q^2}$.
 
-That the next digit is $292$ one sees by calculating. A rule for the digits in the name of $\pi$ nobody knows.
+That the next digit is $292$ one sees by calculating. Nobody knows whether the digits in the name of $\pi$ stay below some bound.
 
 ## Thirteen
 @ Which primes are sums of two squares?
@@ -106,7 +106,7 @@ $$3^2+2^2=13 .$$
 
 [[prime|Another prime]]
 
-It always works. *Let $p>2$ be a prime that leaves $1$ on division by $4$. Then there is an $n<\frac p2$ such that $p$ divides $n^2+1$. The name of $\frac pn$ is the same backwards, and the rectangle that is left at the middle has sides $x,y$ with $x^2+y^2=p$.* {middle}
+It always works. *Let $p>2$ be a prime that leaves $1$ on division by $4$. Then there is an $n<\frac p2$ such that $p$ divides $n^2+1$. The name of $\frac pn$ that cutting gives is the same backwards, and the rectangle that is left at the middle has sides $x,y$ with $x^2+y^2=p$.* {middle}
 
 *Proof.* That $p$ divides some $n^2+1$ is an older theorem, linked at the top of the page. For $n$ one may take its remainder on division by $p$, and if this is more than half of $p$, take $p-n$. So $0<n<\frac p2$.
 

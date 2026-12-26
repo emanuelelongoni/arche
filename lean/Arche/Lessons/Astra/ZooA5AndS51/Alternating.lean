@@ -92,7 +92,7 @@ theorem certificate :
     conj4,not_conj2,not_conj3,by decide +kernel,σ_carries,by decide,odd,orders,count1,count2,count3,count5,?_⟩
   · ext a
     change IsConj (1 : G) a ↔ a = 1
-    simp
+    simp [eq_comm]
   · refine eq_bot_iff.mpr fun a ha => ?_
     have small {k : G} (h : a ∈ conjugatesOf k) : (conjugatesOf k).ncard = 1 := by
       rw [(show IsConj k a from h).conjugatesOf_eq]

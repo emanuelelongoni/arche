@@ -1,0 +1,57 @@
+id: nt.good-fractions.recognise.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: The column before is determined
+gist: A fraction has two expansions, whose lengths differ by one, and the sign of the determinant chooses the right
+  one.
+body: |-
+  *The argument*
+
+  *Step 1.* The matrix with the columns $(p,q)$ and $(p',q')$ is a product as claimed. Let $q=1$. If $q'=0$, then $p'=1$, and $n=0$, $b_0=p$ is right. If $q'=1$, then $p=p'+1$, and $n=1$, $b_0=p'$, $b_1=1$ is right. Now let $q\ge2$. The numbers $p$ and $q$ are coprime. By [[nt.digits.euclid]] the fraction $\frac pq$ has two expansions, and their numbers of digits differ by one. Take the one $[b_0;b_1,\ldots,b_n]$ with $(-1)^{n+1}=pq'-p'q$. By [[nt.digits.matrix]] the product of its matrices has a first column $(p,q)$ and a second column $(u,v)$ with $0\le v\le q$ and $pv-uq=(-1)^{n+1}$. So $p(v-q')=q(u-p')$, and $q$ divides $v-q'$. Neither $v$ nor $q'$ is $0$ or $q$, since both are coprime to $q\ge2$. So both lie strictly between $0$ and $q$. Therefore $v=q'$, and then $u=p'$.
+
+  *Step 2.* We have $\alpha=[b_0;b_1,\ldots,b_n,\omega]$. Let $x_{n+1}=\omega$ and $x_k=b_k+\frac1{x_{k+1}}$ for $k=n,\ldots,0$. The column $(x_k,1)$ is a multiple of $\begin{pmatrix}b_k&1\\1&0\end{pmatrix}$ times the column $(x_{k+1},1)$. So by the first step $(x_0,1)$ is a multiple of $(p\omega+p',q\omega+q')$, that is, $x_0=\alpha$.
+
+  *Step 3.* If $\alpha$ is irrational, its first partial quotients are $b_0,\ldots,b_n$, and $\alpha_{n+1}=\omega$. We have $x_{n+1}=\omega>1$, and $x_k>b_k\ge1$ for $1\le k\le n$. So $0<\frac1{x_{k+1}}<1$ for $0\le k\le n$. Therefore $b_k$ is the greatest integer below $x_k$, and $x_{k+1}=\frac1{x_k-b_k}$. This is the rule by which the partial quotients of $\alpha$ are formed. $\blacksquare$
+
+  *Remarks*
+
+  The condition for $q=1$ cannot be left out. For $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ and $\omega=\sqrt2$ the number is $\alpha=\frac1{\sqrt2+1}=\sqrt2-1$, with the partial quotients $0,2,2,\ldots$ It is $[0;1,\ldots]$ for no $\omega>1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.recognise
+requires:
+- atom: nt.digits.euclid
+  capability: apply
+  reason: A fraction has two expansions, and their numbers of digits differ by one.
+- atom: nt.digits.matrix
+  capability: apply
+  reason: It connects the digits with the matrix, and it gives the determinant.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The matrix with the columns $(p,q)$ and $(p',q')$ is a product as claimed.
+  title: The matrix is a product
+- id: s2
+  output: We have $\alpha=[b_0;b_1,\ldots,b_n,\omega]$.
+  title: The number has these digits
+  after:
+  - s1
+- id: s3
+  output: If $\alpha$ is irrational, its first partial quotients are $b_0,\ldots,b_n$, and $\alpha_{n+1}=\omega$.
+  title: The digits of an irrational number
+  after:
+  - s2
+hypotheses:
+- hypothesis: the determinant is one or minus one
+  used_in:
+  - s1
+- hypothesis: the remainder is larger than one
+  used_in:
+  - s3

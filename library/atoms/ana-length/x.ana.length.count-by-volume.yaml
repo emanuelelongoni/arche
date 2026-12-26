@@ -1,0 +1,23 @@
+id: x.ana.length.count-by-volume
+kind: problem
+cluster: ana-length
+status: draft
+title: Count cosets with a volume
+gist: Find the index of a lattice given by a matrix from volumes alone.
+body: Let $A$ be an $n\times n$ matrix with integer entries and $\det A\ne0$, and let $L=A\mathbb Z^n$ be the subgroup of
+  $\mathbb Z^n$ that consists of all $Av$ with $v\in\mathbb Z^n$. Show with volumes that $L$ has exactly $|\det A|$ cosets
+  in $\mathbb Z^n$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.linear
+  capability: read
+  reason: Know how a matrix changes volumes.
+exercises:
+- atom: ana.lebesgue.linear
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

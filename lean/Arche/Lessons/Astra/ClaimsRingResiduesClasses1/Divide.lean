@@ -30,7 +30,7 @@ theorem fractions_shown :
 private lemma criterion (a : ℕ) :
     IsUnit (a : ZMod 1000) ↔ ¬ 2 ∣ a ∧ ¬ 5 ∣ a := by
   rw [ZMod.isUnit_iff_coprime,show 1000 = (2*5)^3 by rfl,Nat.coprime_pow_right_iff (by decide),
-    Nat.coprime_mul_iff_right,Nat.coprime_comm a 2,Nat.coprime_comm a 5,
+    Nat.coprime_comm,Nat.coprime_mul_iff_left,
     Nat.prime_two.coprime_iff_not_dvd,(by decide : Nat.Prime 5).coprime_iff_not_dvd]
 
 theorem who_has_an_inverse :
@@ -44,8 +44,9 @@ theorem who_has_an_inverse :
     rw [criterion]
     fin_cases i <;> decide
   · intro p hp
-    rw [show 1000 = (2*5)^3 by rfl,hp.dvd_pow_iff_dvd (by decide),hp.dvd_mul,
+    rw [show 1000 = (2*5)*(2*5)*(2*5) by rfl,hp.dvd_mul,hp.dvd_mul,hp.dvd_mul,
       Nat.prime_dvd_prime_iff_eq hp Nat.prime_two,Nat.prime_dvd_prime_iff_eq hp (by decide)]
+    tauto
 
 theorem two_solutions_only :
     (∀ x : ZMod 10, x^2 = x → x^2 - x = 0) ∧

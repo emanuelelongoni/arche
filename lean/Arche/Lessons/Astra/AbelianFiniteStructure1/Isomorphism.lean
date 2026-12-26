@@ -1,4 +1,4 @@
-import Arche.Lessons.CertFour.AbDual.Types
+import Arche.Lessons.Astra.AbelianFiniteStructure1.Primary
 
 namespace Arche.Lessons.Astra.AbelianFiniteStructure1.Isomorphism
 open Arche.Lessons.CertFour.AbDual
@@ -64,31 +64,8 @@ lemma noDivisor {s : ℕ} (Z : Fin s → Subgroup G) (p k : ℕ) (hn : ¬ p^k �
   apply Finset.card_eq_zero.mpr
   exact Finset.filter_eq_empty_iff.mpr fun i _ hd => hn (hd.trans (Z i).card_subgroup_dvd_card)
 
-lemma exactCount {s : ℕ} (q : Fin s → ℕ) (hq : ∀ i, IsPrimePow (q i))
-    (p : ℕ) (hp : p.Prime) (k : ℕ) (hk : 0 < k) :
-    Nat.card {i // q i = p^k} = count q p k - count q p (k+1) := by
-  have h := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter (fun i => p^k ∣ q i))
-    (fun i => p^(k+1) ∣ q i)
-  rw [Finset.filter_filter, Finset.filter_filter] at h
-  have first (i : Fin s) : (p^k ∣ q i ∧ p^(k+1) ∣ q i) ↔ p^(k+1) ∣ q i :=
-    ⟨And.right, fun h => ⟨(pow_dvd_pow p (Nat.le_succ _)).trans h, h⟩⟩
-  have last (i : Fin s) : (p^k ∣ q i ∧ ¬ p^(k+1) ∣ q i) ↔ q i = p^k := by
-    obtain ⟨r,l,hr,_,he⟩ := hq i
-    constructor
-    · rintro ⟨a,b⟩
-      rw [← he] at a b ⊢
-      have eq := (Nat.prime_dvd_prime_iff_eq hp hr.nat_prime).mp
-        (hp.dvd_of_dvd_pow ((dvd_pow_self p hk.ne').trans a))
-      subst r
-      rw [Nat.pow_dvd_pow_iff_le_right hp.one_lt] at a b
-      rw [show l = k by omega]
-    · intro a
-      rw [a, Nat.pow_dvd_pow_iff_le_right hp.one_lt, Nat.pow_dvd_pow_iff_le_right hp.one_lt]
-      omega
-  simp only [first,last] at h
-  rw [Nat.card_eq_fintype_card,Fintype.card_subtype]
-  unfold count
-  omega
+open Arche.Lessons.Astra.AbelianFiniteStructure1.Shared (exactCount)
+open Arche.Lessons.Astra.AbelianFiniteStructure1.Primary (existence)
 
 lemma d_b (h : tests G H) : sameDivisors G H := by
   intro s t Z Y hZ hY hz hy
@@ -118,8 +95,8 @@ lemma d_b (h : tests G H) : sameDivisors G H := by
     rw [Nat.card_of_isEmpty,Nat.card_of_isEmpty]
 
 lemma b_a (h : sameDivisors G H) : Nonempty (G ≃* H) := by
-  obtain ⟨s,Z,hZ,hz⟩ := exists_primary G
-  obtain ⟨t,Y,hY,hy⟩ := exists_primary H
+  obtain ⟨s,Z,hZ,hz⟩ := existence G
+  obtain ⟨t,Y,hY,hy⟩ := existence H
   let e := fun d => Classical.choice (Finite.card_eq.mp (h Z Y hZ hY hz hy d))
   let σ := Equiv.ofFiberEquiv e
   let g (i : Fin s) : Z i ≃* Y (σ i) := by
@@ -145,3 +122,4 @@ theorem certificate : List.TFAE [Nonempty (G ≃* H), sameDivisors G H,
   tfae_finish
 
 end Arche.Lessons.Astra.AbelianFiniteStructure1.Isomorphism
+

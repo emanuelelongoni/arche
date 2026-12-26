@@ -20,6 +20,12 @@ source:
 references: []
 refutes: ana.ends.false-always
 requires:
+- atom: ana.ends.green
+  capability: read
+  reason: Know the kernel that fails to exist here.
+- atom: ana.ends.alternative
+  capability: read
+  reason: Know when a push has an answer.
 - atom: ana.ends.false-always
   capability: read
   reason: Know the claim.

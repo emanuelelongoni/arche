@@ -1,0 +1,45 @@
+id: ana.orbit-means.eg-cosines
+kind: example
+cluster: ana-orbit-means
+status: draft
+title: A million cosines, and the powers of two
+gist: The sum of the cosines of all whole numbers up to a million is less than two in absolute value, because every
+  cosine is a difference of two neighbours. For cosines of doubled angles this fails.
+body: |-
+  *Turning by one radian*
+
+  Let $R(t)=t+1$ on the circle $\mathbb R/2\pi\mathbb Z$, and let $f(t)=\cos t$. With $g(t)=-\dfrac{\sin(t-\frac12)}{2\sin\frac12}$ we have
+  $$g(t)-g(R(t))=\frac{\sin(t+\frac12)-\sin(t-\frac12)}{2\sin\frac12}=\cos t.$$
+  So $\cos t$ is a difference, and for $t=1$
+  $$\cos1+\cos2+\cdots+\cos n=\frac{\sin(n+\frac12)}{2\sin\frac12}-\frac12 .$$
+  This number lies between $-1.543$ and $0.543$ for every $n$. For $n=1\,000\,000$ it is $-0.351\ldots$ So the average of the first $n$ cosines has at most the size $\frac{1.543}n$. It tends to $0$, which is the average of the cosine over the circle.
+
+  *The squares of the cosines*
+
+  As $\cos^2k=\frac12+\frac12\cos2k$, the sum $\cos^21+\cdots+\cos^2n$ differs from $\frac n2$ by a bounded number: one uses the same formula with $2k$ and $\sin1$ in place of $k$ and $\sin\frac12$. So their average tends to $\frac12$. The constant function $\frac12$ is the part that the motion does not change.
+
+  *Doubling*
+
+  Let $D(x)=2x$ on $\mathbb R/\mathbb Z$ and $f(x)=\cos2\pi x$. Then $f(D^k(x))=\cos(2\pi2^kx)$. These functions are perpendicular to each other in $L^2$ and have the length $\frac1{\sqrt2}$. So the sum of the first $n$ has the length $\sqrt{\frac n2}$. This is not bounded. By [[ana.orbit-means.bounded-sums]] there is no $g\in L^2$ with $f=g-g\circ D$, although the integral of $f$ is $0$. The averages still tend to $0$ in the mean square, since their length is $\frac1{\sqrt{2n}}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.orbit-means.bounded-sums
+  capability: read
+  reason: It tells differences by their bounded sums.
+- atom: ana.measure.mean-ergodic
+  capability: read
+  reason: The averages converge in the mean square.
+relations:
+- relation: illuminates
+  target: ana.orbit-means.bounded-sums
+  reason: One function that is a difference and one that is only a limit of differences.
+parts:
+- id: turning-by-one-radian
+  title: Turning by one radian
+- id: the-squares-of-the-cosines
+  title: The squares of the cosines
+- id: doubling
+  title: Doubling

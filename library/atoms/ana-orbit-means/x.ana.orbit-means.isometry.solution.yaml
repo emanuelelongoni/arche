@@ -1,0 +1,58 @@
+id: x.ana.orbit-means.isometry.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: All averages are equally steep
+gist: A motion that keeps distances does not make a function steeper, so its averages have a uniform limit, and
+  a limit that does not change along a dense orbit is constant.
+body: |-
+  *The answer*
+
+  (c) Each cycle of doubling gives a mean. Doubling enlarges small distances, so the averages of a function become steeper and steeper.
+
+  *The argument*
+
+  *Step 1.* The averages have a subsequence that converges uniformly to a continuous $g$. They are bounded by the maximum of $|f|$. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is $\delta>0$ such that $d(x,y)<\delta$ implies $|f(x)-f(y)|\le\varepsilon$. As $d(T^i(x),T^i(y))=d(x,y)$, the same $\delta$ serves all $f\circ T^i$ and all averages. Use [[ana.contract.arzela-ascoli]].
+
+  *Step 2.* The function $g$ is constant. We have $|A_nf(T(x))-A_nf(x)|\le\frac2n\max|f|$. So $g\circ T=g$, and $g$ is constant on the orbit of $x_0$. This orbit is dense and $g$ is continuous.
+
+  *Step 3.* Part (b) holds. By [[ana.ergodic.invariant-mean]] (a) there is an invariant mean. Let $I$ be any of them. Then $I(f)=I(A_nf)$ for all $n$, and along the subsequence $A_nf$ tends uniformly to the constant $g$. So $I(f)=g$. This determines $I$. Use part (b) of the cited theorem.
+
+  *Step 4.* Part (c) holds. For $m\ge1$ the point $p=\frac1{2^m-1}$ satisfies $2^mp=p$ modulo $1$. The mean of $f$ over the cycle of $p$ is an invariant mean. The points $\frac1{2^m-1}$ for $m\ge2$ belong to different cycles: the cycle of $\frac1{2^m-1}$ consists of the $m$ different points $\frac{2^i}{2^m-1}$ with $0\le i<m$, so it has the length $m$. Different cycles are disjoint finite sets, so there is a continuous $f$ that is $1$ on the one and $0$ on the other, and the means are different. The argument breaks in the first step, because $T^i$ enlarges small distances by the factor $2^i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.isometry
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Bounded functions that are equally continuous have a uniformly convergent subsequence.
+- atom: ana.cont.uniform
+  capability: apply
+  reason: A continuous function on a compact space is uniformly continuous.
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: Uniform convergence of all averages to constants means that there is only one invariant mean.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The averages have a subsequence that converges uniformly to a continuous $g$.
+  title: A uniform limit
+- id: s2
+  output: The function $g$ is constant.
+  title: The limit is constant
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Only one mean
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Doubling

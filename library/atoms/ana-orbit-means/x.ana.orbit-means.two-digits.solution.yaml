@@ -1,0 +1,54 @@
+id: x.ana.orbit-means.two-digits.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: A square in the torus, and a line
+gist: The two coordinates for n and n squared fill the torus evenly, while those for n and twice n stay on a line.
+body: |-
+  *The answer*
+
+  (a) $\alpha^2=0.0906\ldots$, as for independent digits. (b) $\frac\alpha2=0.1505\ldots$ (c) They have the shares $\log_{10}(1+\frac1d)$ too.
+
+  *The argument*
+
+  A number $10^t$ begins with $1$ exactly if $t$ lies modulo $1$ in the arc $J=[0,\alpha)$.
+
+  *Step 1.* Part (a) holds. The two conditions say that the point $(n\alpha,n^2\alpha)$ of the torus lies in $J\times J$. These points are the orbit of $(0,0)$ under $R(x,y)=(x+\alpha,y+2x+\alpha)$. By [[ana.orbit-means.tower]] the averages of every continuous function along this orbit tend to its integral. The function that is $1$ on $J\times J$ and $0$ elsewhere lies between two continuous functions whose integrals differ as little as one likes from $\alpha^2$: take $g_1(x)g_1(y)$ and $g_2(x)g_2(y)$ with continuous $0\le g_1\le1_J\le g_2$ on the circle.
+
+  *Step 2.* Part (b) holds. Now both $n\alpha$ and $2n\alpha$ have to lie in $J$ modulo $1$. For $0\le t<\alpha$ we have $0\le2t<2\alpha<1$. So $2t$ lies in $J$ exactly if $t<\frac\alpha2$. So the condition says that $n\alpha$ lies in $[0,\frac\alpha2)$ modulo $1$. Use [[ana.orbit-means.arcs-uniformly]].
+
+  *Step 3.* For part (c) look at $n^2\alpha+n\log_{10}3$. This is a polynomial of degree $2$ in $n$ with an irrational leading coefficient. By part (b) of [[ana.orbit-means.tower]] it is evenly spread, whatever the other coefficient is. $\blacksquare$
+
+  *Remarks*
+
+  Among the first $1000$ numbers $n\ge1$ the condition in (a) holds for $95$ and the condition in (b) for $152$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.two-digits
+requires:
+- atom: ana.orbit-means.tower
+  capability: apply
+  reason: Orbits of the tower are evenly spread over the torus, and polynomials with an irrational leading coefficient
+    over the circle.
+- atom: ana.orbit-means.arcs-uniformly
+  capability: apply
+  reason: The multiples of an irrational number visit an arc for a share of time that is its length.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first digits of the two are independent
+- id: s2
+  output: Part (b) holds.
+  title: Not for the doubled exponent
+- id: s3
+  output: For part (c) look at $n^2\alpha+n\log_{10}3$.
+  title: Any other base in front

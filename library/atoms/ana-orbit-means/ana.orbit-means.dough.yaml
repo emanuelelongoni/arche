@@ -1,0 +1,24 @@
+id: ana.orbit-means.dough
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: Stretch, cut and stack
+gist: Cut a square of dough by a vertical line, stretch both parts to the full width, press them flat and stack
+  them. This keeps areas, and no division of the square survives it.
+body: |-
+  Let $0<p<1$ and $Q=[0,1)\times[0,1)$. Let $T:Q\to Q$ be given by
+  $$T(x,y)=\Bigl(\frac xp,\ p\,y\Bigr)\ \text{ for }x<p,\qquad T(x,y)=\Bigl(\frac{x-p}{1-p},\ p+(1-p)\,y\Bigr)\ \text{ for }x\ge p.$$
+  Then $T$ is a bijection, it preserves area, and it is ergodic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: The word ergodic is explained there.
+relations:
+- relation: illuminates
+  target: ana.ergodic.torus
+  reason: The proof is the one for linear maps of the torus, with vertical and horizontal lines in place of slanting
+    ones.

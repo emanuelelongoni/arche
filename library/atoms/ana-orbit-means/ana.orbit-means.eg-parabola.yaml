@@ -1,0 +1,52 @@
+id: ana.orbit-means.eg-parabola
+kind: example
+cluster: ana-orbit-means
+status: draft
+title: The parabola and its uneven shares
+gist: Under the step that sends x to four x times one minus x almost every start spends twenty per cent of its time
+  in the first tenth of the interval, because the motion is the shadow of doubling on a circle.
+body: |-
+  *The shadow*
+
+  Let $T(x)=4x(1-x)$ on $[0,1]$, let $D(\theta)=2\theta$ on $\mathbb R/\mathbb Z$, and let $h(\theta)=\sin^2\pi\theta$. Then $h(D(\theta))=\sin^22\pi\theta=4\sin^2\pi\theta\cos^2\pi\theta=T(h(\theta))$. For a Borel set $B\subseteq[0,1]$ let $\mu(B)$ be the length of $h^{-1}(B)$.
+
+  *The step keeps this weight and cannot be divided*
+
+  The length on the circle is preserved by $D$. So $\mu(T^{-1}(B))=|h^{-1}(T^{-1}(B))|=|D^{-1}(h^{-1}(B))|=\mu(B)$. Let $\mathcal I$ be the set of the arcs $[\frac j{2^m},\frac{j+1}{2^m})$. Finite disjoint unions of them approximate every Borel set, by [[ana.measure.regular]]. The map $D^m$ stretches such an arc $I$ evenly over the whole circle, so $|D^{-m}(A)\cap I|=|A|\,|I|$ for every Borel set $A$. By [[ana.orbit-means.stretching]] $D$ is ergodic. If $T^{-1}(B)=B$, then $D^{-1}(h^{-1}(B))=h^{-1}(B)$, so $\mu(B)$ is $0$ or $1$. So $T$ is ergodic for $\mu$.
+
+  *The shares*
+
+  For $0\le u\le1$ the condition $\sin^2\pi\theta\le u$ describes an arc around $0$, and
+  $$\mu([0,u])=\frac2\pi\arcsin\sqrt u .$$
+  So $\mu([0,0.1])=0.2048\ldots$ and $\mu([0.4,0.5])=0.0640\ldots$ By [[ana.ergodic.birkhoff]] these are the shares of time in the two intervals for $\mu$-almost every start. The weight $\mu$ has the density $\frac1{\pi\sqrt{x(1-x)}}$, which is positive on $(0,1)$. So $\mu$ and length have the same sets of measure $0$, and the shares hold for almost every start in the sense of length.
+
+  *Length is not kept, and some starts are exceptions*
+
+  The preimage of $[0,0.1]$ consists of two intervals with the length $1-\sqrt{0.9}=0.0513\ldots$ together, and not $0.1$. The start $0.75$ rests, since $4\cdot0.75\cdot0.25=0.75$. It never visits either interval.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.orbit-means.stretching
+  capability: apply
+  reason: Doubling is ergodic for length, since it stretches each binary interval over the circle.
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: The share of time in an interval is its weight.
+- atom: ana.measure.regular
+  capability: apply
+  reason: Every Borel set is up to a small measure a finite union of intervals.
+relations:
+- relation: illuminates
+  target: ana.ergodic.birkhoff
+  reason: The weight for which the theorem is used has to be found first.
+parts:
+- id: the-shadow
+  title: The shadow
+- id: the-step-keeps-this-weight-and-cannot-be-divided
+  title: The step keeps this weight and cannot be divided
+- id: the-shares
+  title: The shares
+- id: length-is-not-kept-and-some-starts-are-exceptions
+  title: Length is not kept, and some starts are exceptions

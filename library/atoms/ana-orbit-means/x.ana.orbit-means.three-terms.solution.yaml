@@ -1,0 +1,48 @@
+id: x.ana.orbit-means.three-terms.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: Squares of sums with three members
+gist: Over the field with two elements the square of a sum is the sum of the squares, also for three members.
+body: |-
+  *The answer*
+
+  (a) $u^iq^j$ with $q=u^{-1}+1+u$. (c) The cells $(i,j+2^n)$, $(i-2^n,j)$, $(i,j)$ and $(i+2^n,j)$. The chance is $\frac18$, and for four independent cells it would be $\frac1{16}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $u^iq^{j+1}=u^{i-1}q^j+u^iq^j+u^{i+1}q^j$. So the polynomials follow the rule of the cells, and for $j=0$ they are the coins.
+
+  *Step 2.* Part (b) holds. By the first step of [[ana.orbit-means.triangle-of-coins.proof]] it is enough that $u^iq^j$ and $u^kq^l$ are linearly independent over the field with two elements. They are not $0$, so this says that they are different. The lowest and the highest exponent of $u^iq^j$ are $i-j$ and $i+j$. They determine $i$ and $j$.
+
+  *Step 3.* Part (c) holds. Over the field with two elements $(x+y+z)^2=x^2+y^2+z^2$. So $q^{2^n}=u^{-2^n}+1+u^{2^n}$, and
+  $$u^iq^{j+2^n}=u^{i-2^n}q^j+u^iq^j+u^{i+2^n}q^j .$$
+  So the first of the four cells is the sum of the others. The polynomials of the three others are linearly independent, because the $u^{k}$ are, and multiplication by $q^j$ keeps this. So these three cells are independent, all three are $0$ with the chance $\frac18$, and then so is the fourth. Any two of the four cells differ by at least $2^n$ in one of the two coordinates. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.three-terms
+requires:
+- atom: ana.orbit-means.triangle-of-coins.proof
+  capability: apply
+  reason: Cells are polynomials, and independence of coins is linear independence.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The polynomials
+- id: s2
+  output: Part (b) holds.
+  title: Two cells
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Four cells
+  after:
+  - s1

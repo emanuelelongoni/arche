@@ -1,0 +1,50 @@
+id: ana.orbit-means.past-and-future.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: A weight that the two substitutions cancel
+gist: The factor by which the step shrinks areas is the factor by which the weight grows.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $(x',y')\in X\times X$. If $S(x,y)=(x',y')$, then $\frac1{y'}=a+y$ with $0<y<1$. So $a=\lfloor\frac1{y'}\rfloor$, $y=\frac1{y'}-a$ and $x=\frac1{a+x'}$. Conversely these formulas define a point of $X\times X$ that is sent to $(x',y')$, because $a\ge1$ and $a<\frac1x<a+1$. The statement on digits says that $\frac1x-a_1=[0;a_2,a_3,\ldots]$ and $\frac1{a_1+y}=[0;a_1,b_1,b_2,\ldots]$. Both follow from the definition of the continued fraction.
+
+  *Step 2.* Part (b) holds. On the strip where $a$ has a fixed value we have $x'=\frac1x-a$ and $y'=\frac1{a+y}$. So
+  $$1+x'y'=\frac{a+y+\frac1x-a}{a+y}=\frac{1+xy}{x\,(a+y)} .$$
+  The derivatives of $x'$ and $y'$ have the absolute values $\frac1{x^2}$ and $\frac1{(a+y)^2}$. By [[ana.measure.fubini]] one may substitute one variable after the other. For a Borel set $B$ in the strip this gives
+  $$\iint_{S(B)}\frac{dx'\,dy'}{(1+x'y')^2}=\iint_B\frac{x^2(a+y)^2}{(1+xy)^2}\cdot\frac{dx\,dy}{x^2(a+y)^2}=\iint_B\frac{dx\,dy}{(1+xy)^2}.$$
+  Add over all $a$. As $S$ is a bijection, $\nu(S(B))=\nu(B)$ for all Borel sets $B$ says that $S$ preserves $\nu$. The total weight is $1$ by the third step with $A=X$, since $\int_0^1\frac{dx}{1+x}=\ln2$.
+
+  *Step 3.* Part (c) holds. For $x>0$ we have $\int_0^1\frac{dy}{(1+xy)^2}=\Bigl[\frac y{1+xy}\Bigr]_0^1=\frac1{1+x}$. This gives the formula. The first coordinate of $S(x,y)$ is $G(x)$. So $S^{-1}(A\times X)=G^{-1}(A)\times X$, and both sets have the same weight. $\blacksquare$
+
+  *Remarks*
+
+  The formula $(1+xy)^{-2}$ is symmetric in $x$ and $y$. So the past looks like the future: the digits read backwards have the same shares, for each finite word and the reversed word. This can be read off from $S$, because the exchange of $x$ and $y$ turns $S$ into its inverse.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.past-and-future
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: An integral over the square is computed one variable after the other.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inverse map
+- id: s2
+  output: Part (b) holds.
+  title: The weight is kept
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The shadow
+  after:
+  - s2

@@ -1,0 +1,40 @@
+id: ana.orbit-means.eg-squares-motion
+kind: example
+cluster: ana-orbit-means
+status: draft
+title: The squares are the shadow of a motion
+gist: The points with the coordinates n times alpha and n squared times alpha form one orbit on the torus. So the
+  powers of two whose exponents are squares have the same shares of first digits as all powers of two.
+body: |-
+  *The motion*
+
+  Let $\alpha$ be irrational. On the circle the sequence $n^2\alpha$ is no orbit of a map that one could write down from the place alone, because the next step $(2n+1)\alpha$ depends also on $n$. So let the place carry $n\alpha$ as well. The map
+  $$R(x,y)=(x+\alpha,\ y+2x+\alpha)$$
+  of $(\mathbb R/\mathbb Z)^2$ sends $(n\alpha,n^2\alpha)$ to $\bigl((n+1)\alpha,(n+1)^2\alpha\bigr)$. So these points are the orbit of $(0,0)$. By [[ana.orbit-means.tower]] with $k=2$, $q_2=2$ and $\beta_2=\alpha$ this map is uniquely ergodic. So the orbit of $(0,0)$ is evenly spread over the torus, and $n^2\alpha$ is evenly spread over the circle.
+
+  *The first digits of $2^{n^2}$*
+
+  Let $\alpha=\log_{10}2$. The number $2^{n^2}$ begins with the digit $d$ exactly if $n^2\alpha$ lies modulo $1$ in the arc from $\log_{10}d$ to $\log_{10}(d+1)$. So the share of these $n$ tends to $\log_{10}\bigl(1+\frac1d\bigr)$. The first of these powers are $2,16,512,65536,33554432$. Among the first $1000$ of them, for $1\le n\le1000$, there are $303$ that begin with $1$. The limit of the share is $0.30102\ldots$
+
+  *A subsequence need not be evenly spread*
+
+  The exponents $n^2$ are some of the exponents $n$. This alone proves nothing: if one takes only the $n$ for which $n\alpha$ lies in $[0,\frac12)$ modulo $1$, one gets a subsequence that never enters the other half.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.orbit-means.tower
+  capability: apply
+  reason: The map of the torus has only one invariant mean.
+relations:
+- relation: illuminates
+  target: ana.orbit-means.tower
+  reason: The case of two floors, where everything can be written down.
+parts:
+- id: the-motion
+  title: The motion
+- id: the-first-digits-of-2-n-2
+  title: The first digits of $2^{n^2}$
+- id: a-subsequence-need-not-be-evenly-spread
+  title: A subsequence need not be evenly spread

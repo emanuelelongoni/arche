@@ -42,7 +42,8 @@ theorem independent_parts {Y : Fin 3 → Ω → ℝ} (hg : ∀ i, HasGaussianLaw
     IndepFun (average Y) (spread Y) P ∧
     ¬ IndepFun (Y 0 - Y 1) (Y 1 - Y 2) P ∧
     cov[average Y, Y 0; P] = v / 3 ∧ cov[Y 0 - Y 1, Y 1 - Y 2; P] = -v ∧
-    IndepFun (average Y) (differences Y) P := by
+    IndepFun (average Y) (differences Y) P ∧
+    ∀ w : Fin 3 → ℝ, (∑ i, w i) = 0 → (∑ i, (1 / 3 : ℝ) * w i) = 0 := by
   have lp (i) := (hg i).memLp_two
   have la : MemLp (average Y) 2 P := (((lp 0).add (lp 1)).add (lp 2)).const_smul _
   have c (i j : Fin 3) : cov[Y i, Y j; P] = if i = j then v else 0 := by
@@ -63,7 +64,7 @@ theorem independent_parts {Y : Fin 3 → Ω → ℝ} (hg : ∀ i, HasGaussianLaw
       (X := fun _ : Unit => average Y) (Y := fun p : Pair => Y p.1 - Y p.2)
       (joint hg hi) (fun _ p => by rw [covariance_sub_right la (lp _) (lp _), ca, ca, sub_self])
     exact h.comp (measurable_pi_apply ()) measurable_id
-  refine ⟨?_, ?_, ?_, ?_, ca 0, cd, all⟩
+  refine ⟨?_, ?_, ?_, ?_, ca 0, cd, all, ?_⟩
   · exact all.comp measurable_id (measurable_pi_apply (0,1))
   · intro h
     linarith [h.covariance_eq_zero la (lp 0), ca 0]
@@ -76,6 +77,8 @@ theorem independent_parts {Y : Fin 3 → Ω → ℝ} (hg : ∀ i, HasGaussianLaw
     exact all.comp measurable_id (show Measurable width by unfold width; fun_prop)
   · intro h
     linarith [h.covariance_eq_zero ((lp 0).sub (lp 1)) ((lp 1).sub (lp 2))]
+  · intro w hw
+    rw [← Finset.mul_sum, hw, mul_zero]
 
 end
 end Arche.Lessons.Astra.ClaimsDevProbLineResidualThreeAngles2.Gaussian

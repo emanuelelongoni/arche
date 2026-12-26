@@ -57,7 +57,30 @@ lemma angles_mean {e : Fin 4 → Ω → ℝ} (h : Errors P σ e) (m : Fin 4 → 
   simp only [angles,Finset.sum_add_distrib,hm,add_sub_cancel_left]
   rw [integral_div,sum_sq h]
   norm_num
-  ring
+
+lemma fit_repeated (y : Fin 3 → ℝ) :
+    IsLeast (Set.range fun c : ℝ => ∑ i, (y i - c)^2) (2 * repeated y) := by
+  constructor
+  · exact ⟨(∑ j, y j) / 3, by unfold repeated; ring⟩
+  · rintro _ ⟨c,rfl⟩
+    simp [repeated, Fin.sum_univ_succ]
+    nlinarith [sq_nonneg (y 0 + y 1 + y 2 - 3*c)]
+
+lemma fit_angles (y : Fin 4 → ℝ) :
+    IsLeast ((fun z : Fin 4 → ℝ => ∑ i, (y i - z i)^2) '' {z | ∑ i, z i = 360})
+      (angles y) := by
+  constructor
+  · refine ⟨fun i => y i - ((∑ j, y j) - 360) / 4, ?_, ?_⟩
+    · simp [Finset.sum_sub_distrib]
+      ring
+    · simp [angles]
+      ring
+  · rintro _ ⟨z,hz,rfl⟩
+    change ∑ i, z i = 360 at hz
+    have H := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := fun i => y i - z i)
+    simp only [Finset.sum_sub_distrib,hz,Finset.card_univ,Fintype.card_fin,Nat.cast_ofNat] at H
+    unfold angles
+    linarith
 
 theorem estimate_the_noise :
     repeated ![2,4,9] = 13 ∧ angles ![88,93,91,92] = 4 ∧

@@ -1,0 +1,27 @@
+id: ana.recurrence.bounded-gaps
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Punctual return
+gist: A point comes back near itself with bounded waits exactly if every orbit in the closure of its orbit is dense
+  there.
+body: |-
+  Let $X$ be a compact metric space, $T:X\to X$ continuous and $x\in X$. Let $M$ be the closure of the orbit of $x$. The following are equivalent.
+
+  (a) The set $M$ is minimal.
+
+  (b) For every $\varepsilon>0$ there is $g\ge1$ such that among any $g$ successive integers $m,m+1,\ldots,m+g-1$ with $m\ge0$ there is an $n$ with $d(T^n(x),x)<\varepsilon$.
+
+  So every continuous map of a nonempty compact metric space to itself has a point with the property (b).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: It defines minimal sets.
+relations:
+- relation: generalises
+  target: top.dynamics.recurrent
+  reason: Points of a minimal set come back, and moreover never too late.

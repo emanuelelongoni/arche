@@ -1,0 +1,58 @@
+id: ana.recurrence.overlap.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: The square of a sum, and a longest list
+gist: The square of the number of sets that contain a point has a large mean, and a longest list of times without
+  a good difference cannot be made longer.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f(x)$ be the number of the $i$ with $x\in A_i$. Then $\int f\,d\mu=ra$. By the inequality of Cauchy and Schwarz $\int f^2\,d\mu\ge r^2a^2$. On the other hand $\int f^2\,d\mu=\sum_{i,j}\mu(A_i\cap A_j)$. The $r$ members with $i=j$ contribute $ra$. So the mean of $\mu(A_i\cap A_j)$ over the $r(r-1)$ pairs with $i\ne j$ is at least
+  $$\frac{r^2a^2-ra}{r(r-1)}=a^2-\frac{a-a^2}{r-1}.$$
+  Some pair reaches the mean.
+
+  *Step 2.* Call $n\ge1$ *good* if $\mu(A\cap T^{-n}(A))\ge a^2-\varepsilon$. If no difference $m_j-m_i$ of the integers $0\le m_1<\cdots<m_r$ is good, then $r\le1+\frac{a-a^2}\varepsilon$. For $r=1$ this is clear. Let $r\ge2$. The sets $T^{-m_1}(A),\ldots,T^{-m_r}(A)$ have the measure $a$. For $i<j$ we have
+  $$T^{-m_i}(A)\cap T^{-m_j}(A)=T^{-m_i}\bigl(A\cap T^{-(m_j-m_i)}(A)\bigr),$$
+  and this has the measure $\mu\bigl(A\cap T^{-(m_j-m_i)}(A)\bigr)<a^2-\varepsilon$. By (a) some pair has at least $a^2-\frac{a-a^2}{r-1}$. So $\varepsilon<\frac{a-a^2}{r-1}$.
+
+  *Step 3.* Part (b) holds. By the second step there is a longest list $0\le m_1<\cdots<m_r$ without a good difference. We may subtract $m_1$ from all members, so let $m_1=0$. Let $g=m_r+1$, and let $t,\ldots,t+g-1$ be successive positive integers. The number $t+m_r$ is greater than $m_r$. If it is added to the list, the list becomes longer, so one of the differences $t+m_r-m_i$ is good. It lies between $t$ and $t+m_r=t+g-1$. $\blacksquare$
+
+  *Remarks*
+
+  The number $a^2$ cannot be replaced by a larger one in general. If the first digits of a random number are independent of the later ones, sets that are described by them meet their late preimages in exactly $a^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.overlap
+requires:
+- atom: ana.recurrence.words
+  capability: apply
+  reason: The preimages of the region have the measure of the region.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two of many sets overlap
+- id: s2
+  output: Call $n\ge1$ *good* if $\mu(A\cap T^{-n}(A))\ge a^2-\varepsilon$.
+  title: Lists without a good difference are short
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A longest list bounds the gaps
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mu(X)=1$
+  used_in:
+  - s1
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s2

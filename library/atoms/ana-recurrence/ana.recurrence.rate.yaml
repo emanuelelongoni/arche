@@ -1,0 +1,32 @@
+id: ana.recurrence.rate
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: How near and how soon
+gist: In a cube of dimension d almost every point comes back again and again within a distance of the order n to
+  the power minus one over d after n steps.
+body: |-
+  (A case of a theorem of Boshernitzan) Let $d\ge1$, let $\mu$ be a measure on the Borel sets of $X=[0,1]^d$ with $\mu(X)=1$, and let $T:X\to X$ preserve $\mu$. We write $|\cdot|$ for the usual distance.
+
+  (a) Let $K\ge1$ be an integer. The set of the points $x$ for which
+  $$|T^n(x)-x|\le\sqrt d\,\Bigl(\frac Kn\Bigr)^{1/d}\qquad\text{for infinitely many }n\ge1$$
+  contains a measurable set of measure at least $1-\frac1K$.
+
+  (b) For almost every $x$ there is a number $C$ with $|T^n(x)-x|\le C\,n^{-1/d}$ for infinitely many $n$.
+
+  It is not required that $T$ is continuous.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It says what it means that a step keeps a measure.
+relations:
+- relation: generalises
+  target: ana.recurrence.near-start
+  reason: For the cube it adds how near the point comes in terms of the time it takes.
+- relation: illuminates
+  target: nt.approx.dirichlet
+  reason: For a rotation of the circle all points come back at the same times, and Dirichlet's theorem gives them.

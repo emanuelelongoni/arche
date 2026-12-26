@@ -1,0 +1,45 @@
+id: x.ana.recurrence.which-lists.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: Three points on a cycle, or too many sets
+gist: Two lists miss the multiples of three, and in the two others a list of preimages must overlap.
+body: |-
+  *The answer*
+
+  The lists (a) and (b) can be avoided. The lists (c) and (d) are unavoidable. In particular the differences of the powers of two are unavoidable, although the powers of two are not.
+
+  *The argument*
+
+  *Step 1.* The lists in (a) and (b) can be avoided. No power of two is divisible by $3$. A square leaves the remainder $0$ or $1$ on division by $3$, so $n^2+1$ leaves $1$ or $2$. By [[ana.recurrence.times]] a cycle of three points avoids both lists.
+
+  *Step 2.* The multiples of $7$ are unavoidable. If $T$ preserves $\mu$, so does $T^7$. By [[ana.recurrence.some-return-soon]] for $T^7$ there is $n\ge1$ with $\mu(A\cap T^{-7n}(A))>0$.
+
+  *Step 3.* The list in (d) is unavoidable. We may assume $m_1\ge0$, by adding one number to all members. Let $\mu(A)=a>0$ and $r>\frac1a$. The sets $T^{-m_1}(A),\ldots,T^{-m_r}(A)$ have the measure $a$ each and together more than $1$. So there are $i<j$ for which $T^{-m_i}(A)\cap T^{-m_j}(A)=T^{-m_i}\bigl(A\cap T^{-(m_j-m_i)}(A)\bigr)$ has positive measure. As $T$ preserves $\mu$, $\mu\bigl(A\cap T^{-(m_j-m_i)}(A)\bigr)>0$. For $m_i=2^i$ this is the last claim. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.which-lists
+requires:
+- atom: ana.recurrence.times
+  capability: apply
+  reason: A cycle of three points avoids all numbers that are not divisible by three.
+- atom: ana.recurrence.some-return-soon
+  capability: apply
+  reason: In a space of measure one a region of positive measure meets itself after some number of steps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The lists in (a) and (b) can be avoided.
+  title: Two lists that miss the multiples of three
+- id: s2
+  output: The multiples of $7$ are unavoidable.
+  title: Multiples of seven
+- id: s3
+  output: The list in (d) is unavoidable.
+  title: Differences of an infinite sequence

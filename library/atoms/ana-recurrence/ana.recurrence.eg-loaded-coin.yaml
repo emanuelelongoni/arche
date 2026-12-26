@@ -1,0 +1,52 @@
+id: ana.recurrence.eg-loaded-coin
+kind: example
+cluster: ana-recurrence
+status: draft
+title: A loaded die, ten tosses, and two words
+gist: The mean number of throws until the first throw comes again is six for every die, and the word HH, which returns
+  as fast as HT, is met later.
+body: |-
+  *The setting*
+
+  Let $X$ be the set of all sequences $x=(x_0,x_1,x_2,\ldots)$ of results of independent throws, all with the same distribution, and let $\mu$ be the law of the sequence. The shift $\sigma(x)=(x_1,x_2,\ldots)$ preserves $\mu$, because it only forgets the first throw.
+
+  *The die*
+
+  Suppose that each of the six numbers has a positive chance. Cut $X$ into six pieces by the value of $x_0$. By [[ana.measure.borel-cantelli]] almost every sequence contains every number, so almost every point visits every piece. By [[ana.recurrence.own-piece]] the mean number of further throws until the first number comes again is $6$. The six chances need not be known.
+
+  *Ten tosses*
+
+  Toss a coin for which both sides have a positive chance, and cut $X$ into $2^{10}$ pieces by the word $x_0\ldots x_9$. Then the mean number of further tosses until the last ten tosses spell the word of the first ten is $1024$, for a fair coin and for every other. The mean says little about a single case. For a fair coin that has shown ten heads the chance is $\frac12$ that one more toss is enough.
+
+  *Two words*
+
+  Let the coin be fair, and let $H$ and $T$ be its sides. By [[ana.recurrence.mean-wait]] the words $HH$ and $HT$ both have the mean return time $4$. Now let $u$ be the mean number of tosses until $HH$ appears for the first time, and $v$ the same for $HT$.
+
+  - After $HT$ the last toss was $T$, which is of no use for the next $HT$. So the return takes as long as the first arrival, and $v=4$.
+  - After $HH$ the next toss is $H$ with the chance $\frac12$, and $HH$ is back after one toss. Otherwise it is $T$, and one begins anew. So $4=\frac12\cdot1+\frac12(1+u)$, and $u=6$.
+
+  Both means $u$ and $v$ are finite, because in each pair of tosses that do not overlap the word appears with the chance $\frac14$. The two words are equally frequent. But $HH$ comes in clusters, so one waits longer for the first.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.own-piece
+  capability: apply
+  reason: It gives the mean wait without knowing the chances.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: In endless independent throws a block with positive chance comes almost surely.
+relations:
+- relation: illuminates
+  target: ana.recurrence.mean-wait
+  reason: It separates the mean time of return from the mean time of first arrival.
+parts:
+- id: the-setting
+  title: The setting
+- id: the-die
+  title: The die
+- id: ten-tosses
+  title: Ten tosses
+- id: two-words
+  title: Two words

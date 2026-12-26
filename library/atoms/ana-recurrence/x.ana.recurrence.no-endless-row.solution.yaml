@@ -1,0 +1,37 @@
+id: x.ana.recurrence.no-endless-row.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: Blocks that grow
+gist: A row with the difference d cannot jump over a block of at least d numbers.
+body: |-
+  *The answer*
+
+  Colour one number red, the next two blue, the next three red, the next four blue, and so on.
+
+  *The argument*
+
+  *Step 1.* No infinite row has one colour. Let $a,a+d,a+2d,\ldots$ be given. Beyond $a$ there are red and blue blocks of at least $d$ successive numbers. Between two neighbouring members of the row there are only $d-1$ numbers, so the row has a member in each of these blocks. So both colours occur.
+
+  *Step 2.* The block with $k$ numbers is itself a row of $k$ numbers of one colour with the difference $1$. This does not contradict the first step, because each of these rows ends. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.no-endless-row
+requires:
+- atom: comb.ramsey.van-der-waerden
+  capability: read
+  reason: It promises rows of every finite length.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No infinite row has one colour.
+  title: No infinite row
+- id: s2
+  output: The block with $k$ numbers is itself a row of $k$ numbers of one colour with the difference $1$.
+  title: Rows of every finite length

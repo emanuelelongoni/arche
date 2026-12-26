@@ -1,0 +1,55 @@
+id: x.ana.recurrence.second-arrival.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: Long gaps are met more often
+gist: The mean wait of a random passenger depends on the squares of the gaps, because a long gap holds more minutes
+  in which to arrive.
+body: |-
+  *The answer*
+
+  (b) The mean wait is $3.6$ minutes for the irregular buses and $2$ minutes for a bus every $5$ minutes, although the mean gap is $5$ minutes in both cases.
+
+  *The argument*
+
+  Let $b_n$ be the measure of the points outside $A$ at the times $0,\ldots,n-1$, and $a_n$ the measure of the $x\in A$ with $r_A(x)>n$. By [[ana.recurrence.mean-wait.proof]] $b_n=a_n+b_{n+1}$.
+
+  *Step 1.* Part (a) holds. For $n\ge1$ we have $h(x)\ge n$ exactly if $x$ is outside $A$ at the times $0,\ldots,n-1$. So $\int_Xh\,d\mu=\sum_{n\ge1}b_n$. As almost every point visits $A$, $b_n\to0$, and so $b_n=\sum_{m\ge n}a_m$. So
+  $$\int_Xh\,d\mu=\sum_{n\ge1}\sum_{m\ge n}a_m=\sum_{m\ge1}m\,a_m.$$
+  And $\sum_{m\ge1}m\,a_m$ is the integral over $A$ of the function $\sum_{0\le m<r_A}m=\frac{r_A(r_A-1)}2$. Here $r_A$ is finite almost everywhere.
+
+  *Step 2.* The numbers in (b) are right. Let $X=\{0,1,\ldots,9\}$, where each point has the measure $\frac1{10}$, let $T(x)=x+1$ modulo $10$, and let the buses leave at the minutes in $A=\{0,1\}$. Then $r_A(0)=1$ and $r_A(1)=9$. So the mean wait is $\frac12\cdot\frac1{10}\bigl(0+72\bigr)=3.6$. With $A=\{0,5\}$ both return times are $5$, and the mean wait is $\frac12\cdot\frac1{10}(20+20)=2$.
+
+  *Step 3.* Part (c) holds. By [[ana.recurrence.mean-wait]] $\int_Ar_A\,d\mu=1$. By the inequality of Cauchy and Schwarz $1=\bigl(\int_Ar_A\cdot1\,d\mu\bigr)^2\le\mu(A)\int_Ar_A^2\,d\mu$, with equality exactly if $r_A$ is constant almost everywhere on $A$. This also holds if the last integral is infinite. Insert this in (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.second-arrival
+requires:
+- atom: ana.recurrence.mean-wait.proof
+  capability: apply
+  reason: The equation between the points outside the region at n moments and the points with a long return time.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sum of the b's
+- id: s2
+  output: The numbers in (b) are right.
+  title: The buses
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Equal gaps are best
+  after:
+  - s1
+hypotheses:
+- hypothesis: Almost every point visits $A$
+  used_in:
+  - s1

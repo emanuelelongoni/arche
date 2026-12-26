@@ -1,0 +1,44 @@
+id: ana.recurrence.eg-first-digit
+kind: example
+cluster: ana-recurrence
+status: draft
+title: The numbers that begin with one
+gist: The numbers whose first decimal digit is one have no share among all numbers, and still they give a motion
+  with a measure, on two points that rest.
+body: |-
+  *The set*
+
+  Let $S$ be the set of the positive integers whose first decimal digit is $1$: the numbers $1$, $10$ to $19$, $100$ to $199$, and so on. For $j\ge0$ the number of the members of $S$ below $2\cdot10^j$ is $1+10+\cdots+10^j=\frac{10^{j+1}-1}9$. Below $10^{j+1}$ there are no more. So among the numbers $0,\ldots,N-1$ the share of $S$ tends to
+  $$\frac59\ \text{ for }N=2\cdot10^j,\qquad\frac19\ \text{ for }N=10^{j+1}.$$
+  The share swings for ever between these values, and has no limit. The upper density of $S$ is $\frac59$: the share is largest at the ends of the blocks of members.
+
+  *The motion*
+
+  Let $s=(s_0,s_1,\ldots)$ with $s_i=1$ for $i\in S$ and $s_i=0$ otherwise. Let $T$ be the shift on $\{0,1\}^{\mathbb N}$, and look at the numbers $i<N$ with $N=2\cdot10^j$. For a fixed length $m$ ask which word $s_i,\ldots,s_{i+m-1}$ one sees from $i$. If it is not constant, one of the at most $2j+3$ changes between $0$ and $1$ up to that place lies among the next $m$ places. This happens for at most $(2j+3)m$ of the $i<N$, and their share tends to $0$. So the word is $11\ldots1$ for a share that tends to $\frac59$, and $00\ldots0$ for a share that tends to $\frac49$.
+
+  So the invariant measure that one gets along these $N$ is
+  $$\mu=\tfrac59\,\delta_{(1,1,1,\ldots)}+\tfrac49\,\delta_{(0,0,0,\ldots)},$$
+  where $\delta_x$ is the measure that gives the point $x$ the weight $1$. Both points are fixed by the shift.
+
+  *What one reads off*
+
+  For $A=\{x:x_0=1\}$ we have $\mu(A\cap T^{-n_1}(A)\cap\cdots\cap T^{-n_k}(A))=\frac59$ for all $n_1,\ldots,n_k\ge0$. So for any finite list of distances there are numbers $a$ for which $a$ and all $a+n_i$ begin with $1$, and the set of these $a$ has the upper density $\frac59$. Another choice of the $N$ gives another measure: along $N=10^{j+1}$ the weights are $\frac19$ and $\frac89$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.correspondence
+  capability: read
+  reason: It turns a set of numbers into a system with an invariant measure.
+relations:
+- relation: illuminates
+  target: ana.ergodic.correspondence
+  reason: An example in which the system can be written down.
+parts:
+- id: the-set
+  title: The set
+- id: the-motion
+  title: The motion
+- id: what-one-reads-off
+  title: What one reads off

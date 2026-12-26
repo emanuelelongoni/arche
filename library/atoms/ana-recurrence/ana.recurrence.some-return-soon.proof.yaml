@@ -1,0 +1,59 @@
+id: ana.recurrence.some-return-soon.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Too many sets of one size
+gist: The points that visit the region at the first hundred and one moments form sets of equal measure whose sum
+  exceeds one.
+body: |-
+  *The idea*
+
+  Sets whose measures add up to more than $1$ cannot be disjoint.
+
+  *The argument*
+
+  Let $k$ be the largest integer with $k\le\frac1a$. Then $(k+1)a>1$.
+
+  *Step 1.* There are $0\le i<j\le k$ with $\mu\bigl(T^{-i}(A)\cap T^{-j}(A)\bigr)>0$. The $k+1$ sets $A,T^{-1}(A),\ldots,T^{-k}(A)$ have the measure $a$ each. If any two of them met only in a set of measure $0$, their union would have the measure $(k+1)a>1$.
+
+  *Step 2.* The number $n=j-i$ is as claimed. We have $1\le n\le k\le\frac1a$. A point $x$ belongs to $T^{-i}(A)\cap T^{-j}(A)$ exactly if $y=T^i(x)$ satisfies $y\in A$ and $T^n(y)\in A$. So this set is $T^{-i}\bigl(A\cap T^{-n}(A)\bigr)$. As $T$ preserves $\mu$, it has the measure $\mu\bigl(A\cap T^{-n}(A)\bigr)$, and this is positive by the first step. $\blacksquare$
+
+  *Remarks*
+
+  The bound cannot be improved in general. If $X$ consists of $k$ points of the measure $\frac1k$ that $T$ moves round in one cycle, and $A$ is one of them, the first return takes $k=\frac1a$ steps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.some-return-soon
+requires:
+- atom: ana.recurrence.words
+  capability: apply
+  reason: The points that visit a set at a given time form a set of the same measure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are $0\le i<j\le k$ with $\mu\bigl(T^{-i}(A)\cap T^{-j}(A)\bigr)>0$.
+  title: Two moments with an overlap
+- id: s2
+  output: The number $n=j-i$ is as claimed.
+  title: Go to the earlier moment
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mu(X)=1$
+  used_in:
+  - s1
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\mu(A)>0$
+  used_in:
+  - s1

@@ -1,0 +1,27 @@
+id: ana.recurrence.window
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: The motion seen through a window
+gist: If one looks at a motion only at the moments when the point is in a region of finite size, one sees a motion
+  that keeps the size again.
+body: |-
+  Let $\mu$ be a measure on $X$, where $\mu(X)=\infty$ is allowed, and let $T:X\to X$ preserve $\mu$. Let $A$ be measurable with $\mu(A)<\infty$, and suppose that $r_A$ is finite almost everywhere on $A$. The *first return map* of $A$ is
+  $$S:A\to A,\qquad S(x)=T^{r_A(x)}(x),$$
+  where we let $S(x)=x$ on the set of measure $0$ on which $r_A(x)=\infty$.
+
+  (a) The map $S$ preserves the measure $\mu$ on $A$.
+
+  (b) Almost every point of $A$ returns to $A$ infinitely often.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It defines the return time.
+relations:
+- relation: illuminates
+  target: ana.recurrence.boole
+  reason: It makes a space of infinite length accessible to Poincaré's theorem.

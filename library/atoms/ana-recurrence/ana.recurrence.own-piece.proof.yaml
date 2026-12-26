@@ -1,0 +1,41 @@
+id: ana.recurrence.own-piece.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Add over the pieces
+gist: Each piece contributes the size of everything that visits it, and this is at most one.
+body: |-
+  *The argument*
+
+  *Step 1.* The claim holds. By [[ana.recurrence.mean-wait]]
+  $$\int_XR\,d\mu=\sum_{i=1}^k\int_{A_i}r_{A_i}\,d\mu=\sum_{i=1}^k\mu(V_i),$$
+  where $V_i$ is the set of all points that visit $A_i$ at some time $n\ge0$. Each $\mu(V_i)$ is at most $1$. So the sum is at most $k$, and it is $k$ exactly if all $\mu(V_i)$ are $1$. $\blacksquare$
+
+  *Remarks*
+
+  The sizes of the pieces do not matter. A small piece makes its points wait long, but it has few points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.own-piece
+requires:
+- atom: ana.recurrence.mean-wait
+  capability: apply
+  reason: It gives the integral of the return time over each piece.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The claim holds.
+  title: The sum over the pieces
+hypotheses:
+- hypothesis: $\mu(X)=1$
+  used_in:
+  - s1
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1

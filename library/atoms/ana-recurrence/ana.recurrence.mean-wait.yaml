@@ -1,0 +1,30 @@
+id: ana.recurrence.mean-wait
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: The mean wait
+gist: The return times over a region add up to the size of everything that ever visits the region.
+body: |-
+  (Kac) Let $\mu(X)<\infty$, let $T:X\to X$ preserve $\mu$, and let $A$ be measurable. Then
+  $$\int_Ar_A\,d\mu=\mu\Bigl(\,\bigcup_{n\ge0}T^{-n}(A)\Bigr).$$
+  On the right stands the measure of the set of all points that visit $A$ at some time $n\ge0$.
+
+  So if $\mu(X)=1$, $\mu(A)>0$ and almost every point visits $A$, then the mean of $r_A$ over $A$ is
+  $$\frac1{\mu(A)}\int_Ar_A\,d\mu=\frac1{\mu(A)}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It defines the return time.
+relations:
+- relation: generalises
+  target: prob.chains.kac
+  reason: For a chain that is started in its stationary distribution the shift on the paths preserves a measure,
+    and the region is the event that the first state is x.
+- relation: illuminates
+  target: x.ana.ergodic.return-time
+  reason: The solution there follows one orbit with the ergodic theorem. Here neither this theorem nor ergodicity
+    is needed.

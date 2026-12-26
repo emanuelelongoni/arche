@@ -1,0 +1,24 @@
+id: ana.recurrence.false-dense-times.witness
+kind: witness
+cluster: ana-recurrence
+status: draft
+title: Two halves that change places
+gist: A region that is empty at every odd time avoids half of all times.
+body: |-
+  Let $R$ be the set of the odd positive integers. For $N\ge1$ at least $\frac N2$ of the numbers $1,\ldots,N$ belong to $R$. Let $X$ consist of two points of the measure $\frac12$ each, let $T$ exchange them, and let $A$ be one of them. Then $T^n(A)\cap A=\varnothing$ for odd $n$, and $\mu(A\cap T^{-n}(A))=0$. So $R$ can be avoided.
+
+  *What is true*
+
+  It is not the size of the set that counts. The squares are unavoidable by [[ana.ergodic.squares]], although only about $\sqrt N$ of the numbers up to $N$ are squares.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.recurrence.false-dense-times
+requires:
+- atom: ana.recurrence.times
+  capability: apply
+  reason: A cycle avoids all times that are no multiples of its length.
+parts:
+- id: what-is-true
+  title: What is true

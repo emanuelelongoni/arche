@@ -1,0 +1,48 @@
+id: x.ana.recurrence.digits-again.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: One interval for each block
+gist: To begin with a given block means to lie in an interval, and the step of the map erases the first digit.
+body: |-
+  *The answer*
+
+  (a) The preimage of an interval consists of ten intervals of a tenth of its length. (b) Use Poincaré's theorem for the countably many intervals of numbers that begin with a given block. (c) For example $0.1\,2\,0\,2\,0\,0\,2\,0\,0\,0\,2\ldots$
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $0\le a<b\le1$ the preimage of $[a,b)$ consists of the ten disjoint intervals $\bigl[\frac{a+j}{10},\frac{b+j}{10}\bigr)$ with $j=0,\ldots,9$. Their total length is $b-a$. The intervals $[a,b)$, with the empty set, are closed under intersections and generate the Borel sets. The length of $B$ and the length of $T^{-1}(B)$ are two measures with the total mass $1$ that agree on them. By [[ana.measure.generator]] they agree on all Borel sets.
+
+  *Step 2.* Part (b) holds. The numbers that begin with a given block of $k$ digits form an interval $I$ of the length $10^{-k}$. The digits of $T^n(x)$ are those of $x$ without the first $n$. So $T^n(x)\in I$ says that the block stands at the places $n+1,\ldots,n+k$ of $x$. By [[ana.measure.recurrence]] almost every $x\in I$ is in $I$ at infinitely many times $n\ge1$. There are only countably many blocks, so almost every $x$ is no exception for any of them.
+
+  *Step 3.* The number in the answer has the first digit $1$, and all later digits are $2$ or $0$, with more and more zeros between the twos. So the digit $1$ never comes again. The expansion is not periodic from any place on, so the number is irrational. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.digits-again
+requires:
+- atom: ana.measure.recurrence
+  capability: apply
+  reason: Almost every point of an interval returns to it infinitely often.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Two finite measures that agree on the intervals agree on all Borel sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Length is preserved
+- id: s2
+  output: Part (b) holds.
+  title: Blocks come back
+  after:
+  - s1
+- id: s3
+  output: The number in the answer has the first digit $1$, and all later digits are $2$ or $0$, with more and more
+    zeros between the twos.
+  title: A number that never looks back

@@ -1,0 +1,26 @@
+id: ana.recurrence.false-twice.witness
+kind: witness
+cluster: ana-recurrence
+status: draft
+title: Three steps and six steps of a stretching map
+gist: On the torus a step that stretches brings a point nearly back after three steps and far away after six.
+body: |-
+  Let $X=\mathbb R^2/\mathbb Z^2$, where the distance of two points is the least distance of points of the plane that represent them, and let $T(x,y)=(2x+y,x+y)$. This is a homeomorphism with the inverse $(x,y)\mapsto(x-y,2y-x)$. Let $p=(0.01,\,0)$. Three steps multiply by $\begin{pmatrix}13&8\\8&5\end{pmatrix}$ and six by $\begin{pmatrix}233&144\\144&89\end{pmatrix}$. So
+  $$T^3(p)=(0.13,\,0.08),\qquad T^6(p)=(2.33,\,1.44)=(0.33,\,0.44).$$
+  The differences to $p$ are $(0.12,\,0.08)$ and $(0.32,\,0.44)$. All coordinates of these are at most $\frac12$, so the distances are $0.144\ldots$ and $0.544\ldots$ For $\varepsilon=0.15$ the assumption holds, and the conclusion does not.
+
+  *Where the argument breaks*
+
+  One would like to say that $T^n$ carries the pair $x,T^n(x)$ to the pair $T^n(x),T^{2n}(x)$ and that these are as near to each other. This is true if $T$ preserves distances, for example for a rotation. Then even $d(T^{kn}(x),x)<k\varepsilon$ for all $k\ge1$. A map that stretches tears the pair apart.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.recurrence.false-twice
+requires:
+- atom: ana.ergodic.torus
+  capability: read
+  reason: The map of the torus that is given by this matrix.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks

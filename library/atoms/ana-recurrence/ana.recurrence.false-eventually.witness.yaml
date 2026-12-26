@@ -1,0 +1,24 @@
+id: ana.recurrence.false-eventually.witness
+kind: witness
+cluster: ana-recurrence
+status: draft
+title: Half a turn away, again and again
+gist: Under an irrational rotation every point is far from its start at infinitely many times.
+body: |-
+  Let $\alpha$ be irrational, and let $T(x)$ be the fractional part of $x+\alpha$. This map preserves length: it exchanges two intervals. By [[nt.approx.kronecker]] there are infinitely many $n$ for which the fractional part of $n\alpha$ lies between $0.4$ and $0.6$, since every one of the infinitely many smaller intervals in it contains such a multiple. For these $n$ and every $x$ the number $|T^n(x)-x|$ is this fractional part or $1$ minus it. So it is greater than $0.4$. If the claim held for some $x$, then $\frac Cn>0.4$ for infinitely many $n$, which is impossible.
+
+  *What is true*
+
+  For almost every $x$ there is $C$ for which the inequality holds for infinitely many $n$, by [[ana.recurrence.rate]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.recurrence.false-eventually
+requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: The fractional parts of the multiples of an irrational number are dense.
+parts:
+- id: what-is-true
+  title: What is true

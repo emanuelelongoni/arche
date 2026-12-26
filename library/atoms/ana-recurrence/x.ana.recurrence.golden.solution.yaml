@@ -1,0 +1,47 @@
+id: x.ana.recurrence.golden.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: An integer that is not zero
+gist: The product of the small number p minus ng and a number of the order n is a whole number different from zero,
+  so the small number cannot be too small.
+body: |-
+  *The answer*
+
+  (a) is Dirichlet's theorem. In (b) the number $p^2+pn-n^2$ is a whole number that is not $0$, and it is $p-ng$ times a number smaller than $3n$ in absolute value. (c) follows from (b) for the rotation by $g$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $T^n(x)-x=n\alpha$ for all $x$. By [[nt.approx.dirichlet]] there are integers $p$ and $n$ with $1\le n\le N$ and $|n\alpha-p|\le\frac1{N+1}$.
+
+  *Step 2.* Part (b) holds. Let $p$ be the integer nearest to $ng$, so $|p-ng|=\|ng\|\le\frac12$. Let $g'=\frac{-\sqrt5-1}2$. Then $g+g'=-1$ and $gg'=-1$, so
+  $$(p-ng)(p-ng')=p^2+pn-n^2.$$
+  This is an integer. It is not $0$, because $g$ and $g'$ are irrational and $n\ne0$. So its absolute value is at least $1$. And $|p-ng'|\le|p-ng|+n(g-g')\le\frac12+n\sqrt5\le n\bigl(\tfrac12+\sqrt5\bigr)<3n$. So $\|ng\|>\frac1{3n}$.
+
+  *Step 3.* Part (c) holds. The map $T(x)=$ the fractional part of $x+g$ on $[0,1]$, with $T(1)=g$, preserves length. For $x\in[0,1)$ and $n\ge1$ the difference $T^n(x)-x$ differs from $ng$ by an integer. So $|T^n(x)-x|\ge\|ng\|>\frac1{3n}$. If $|T^n(x)-x|\le Cf(n)$ for infinitely many $n$, then $C\,n\,f(n)>\frac13$ for these $n$. This contradicts $n\,f(n)\to0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.golden
+requires:
+- atom: nt.approx.dirichlet
+  capability: apply
+  reason: Some multiple with a bounded factor lies near an integer.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One time for all points
+- id: s2
+  output: Part (b) holds.
+  title: The golden angle
+- id: s3
+  output: Part (c) holds.
+  title: The power cannot be improved
+  after:
+  - s2

@@ -1,0 +1,28 @@
+id: ana.recurrence.overlap
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Overlap as large as chance would have it
+gist: The times at which a region meets itself in nearly the square of its size come with bounded gaps.
+body: |-
+  Let $\mu(X)=1$.
+
+  (a) Let $r\ge2$, and let $A_1,\ldots,A_r$ be measurable sets with the same measure $a$. Then there are $i<j$ with
+  $$\mu(A_i\cap A_j)\ge a^2-\frac{a-a^2}{r-1}.$$
+
+  (b) (Khinchin) Let $T:X\to X$ preserve $\mu$, let $A$ be measurable with $\mu(A)=a$, and let $\varepsilon>0$. Then there is $g\ge1$ such that among any $g$ successive positive integers there is an $n$ with
+  $$\mu\bigl(A\cap T^{-n}(A)\bigr)\ge a^2-\varepsilon.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: The set of the points that are in a region after n steps is a preimage, and it is this set whose size
+    is kept.
+relations:
+- relation: generalises
+  target: ana.recurrence.some-return-soon
+  reason: Not only is there an overlap, it is nearly as large as for two independent sets, and it comes again and
+    again.

@@ -1,0 +1,23 @@
+id: ana.recurrence.twice
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Back after n and after 2n steps
+gist: From a theorem on three equally spaced numbers it follows that in every motion that keeps a finite measure
+  some points of each region come back twice at equal steps.
+body: |-
+  Let $\mu(X)=1$, let $T:X\to X$ preserve $\mu$, and let $A$ be measurable with $\mu(A)>0$. Then there is $n\ge1$ with
+  $$\mu\bigl(A\cap T^{-n}(A)\cap T^{-2n}(A)\bigr)>0.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: The hypothesis that T preserves the measure is explained there.
+relations:
+- relation: illuminates
+  target: top.dynamics.multiple-recurrence
+  reason: There a single point of a compact space is nearly back at equal steps, and here a set of positive measure
+    is back.

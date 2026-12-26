@@ -1,6 +1,6 @@
 import { run } from "./engine.js";
 
-/** One file for each treatise and each subject, fetched only when its page is opened. */
+/** One file for each treatise, subject and arc, fetched only when its page is opened. */
 const SCENES = {
   loops: () => import("./loops.js"),
   table: () => import("./table.js"),
@@ -16,6 +16,7 @@ const SCENES = {
   game: () => import("./game.js"),
   grids: () => import("./grids.js"),
   groups: () => import("./groups.js"),
+  best: () => import("./best.js"),
 };
 
 export const start = async (name, el) => run((await SCENES[name]()).default, el);

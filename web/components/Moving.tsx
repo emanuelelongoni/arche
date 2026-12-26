@@ -4,13 +4,13 @@ import { Header } from "./Mark";
 import { Scene, Signs } from "./Scene";
 
 /** A page of the higher levels: one argument, or one history, beside one scene that the text moves. */
-export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" }) {
+export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" | "arc" }) {
   const last = t.sections.length - 1;
   return (
     <div className="treatise" data-style={t.name}>
       <Header>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={kind === "subject" ? "/plan" : `/plan/${t.tree}#${t.plan}`}>{t.subject}</Link>
+          <Link href={kind === "treatise" ? `/plan/${t.tree}#${t.plan}` : "/plan"}>{t.subject}</Link>
         </nav>
       </Header>
       <main>
@@ -18,7 +18,7 @@ export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" 
           <Scene name={t.name}>
             <section className="part">
               <div className="words">
-                <p className="inq">A {kind}, in draft</p>
+                <p className="inq">{kind === "arc" ? "An arc" : `A ${kind}`}, in draft</p>
                 <h1>{t.title}</h1>
                 <p className="ask">{t.question}</p>
                 <div dangerouslySetInnerHTML={{ __html: t.opening }} />

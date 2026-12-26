@@ -15,7 +15,7 @@ A subject, the level above, has its own folder, [`library/subjects`](../subjects
 | [bells](bells.md) | groups | seven bells that ring | Whether every order can be rung once is decided by a parity on cosets. |
 | [squares](squares.md) | numbers | a rectangle that is cut into squares | One act answers six questions, because each cut can be undone in whole numbers. |
 | [lens](lens.md) | analysis | a lens over a curve one can move | The slope is what one sees from near, and halving leads from there back to the whole. |
-| [game](game.md) | logic | rows of points, and a page that plays against the reader | What can be defended in the game, no sentence can see. |
+| [game](game.md) | logic | rows of points, and a page that plays against the reader | What can be defended for n rounds, no sentence of depth n can see. |
 | [roots](roots.md) | fields | five points that change places, the braid they spin, and clocks | What a root forgets after there and back, five points still remember. |
 | [horizon](horizon.md) | geometry | a tiled floor in a picture frame that one can pull at a corner and walk on | If the line at infinity is a line like any other, two lines always meet and three curves are one. |
 | [grids](grids.md) | rings | grids of numbers, discs that cover them or leave holes | Ideals are missing numbers, and discs show that there are only two kinds of them. |

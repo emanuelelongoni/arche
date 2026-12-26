@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/newsreader-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/newsreader-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/newsreader-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Fraunces;
   font-style: normal;
   font-weight: 400;
@@ -342,6 +363,12 @@
   --c: #17130C;
   --k: #A3200F;
   --ff: Bricolage,sans-serif;
+}
+.treatise[data-style=best] {
+  --b: #F3E6CC;
+  --c: #17171F;
+  --k: #A3122E;
+  --ff: Newsreader,serif;
 }
 .treatise[data-style=planes] {
   --b: #F5F1E6;
@@ -701,4 +728,11 @@
 /* This face joins s and t like a print of the eighteenth century, which is hard to read here. */
 .treatise[data-style=horizon] :is(.words, h1, h2, p, em) {
   font-feature-settings: "kern", "liga" 0, "onum";
+}
+/* An arc passes from one paper to another; the scene sets the colour. */
+.treatise .steps {
+  padding-left: 1.3em;
+}
+.treatise .steps li {
+  margin: 0 0 .55em;
 }

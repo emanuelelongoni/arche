@@ -1,4 +1,4 @@
-// The treatises and the subjects that have a text of their own: library/treatises and library/subjects.
+// The treatises, subjects and arcs that have a text of their own: library/treatises, library/subjects and library/arcs.
 // README.md in the first gives the form of the files.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -36,6 +36,7 @@ export interface Treatise {
 
 const DIR = path.join(ROOT, "library/treatises");
 const SUBJECTS = path.join(ROOT, "library/subjects");
+const ARCS = path.join(ROOT, "library/arcs");
 const NAMESPACE = "Arche.Developments.Treatises.";
 const marked = new Marked({ gfm: true });
 export const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
@@ -52,25 +53,31 @@ const names = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).fil
 export const treatiseNames = (): string[] => names(DIR);
 /** The names of the subjects that are written; each is the id of its tree in the plan. */
 export const subjectNames = (): string[] => names(SUBJECTS);
+/** The names of the arcs that are written; each is the id of its arc in the plan. */
+export const arcNames = (): string[] => names(ARCS);
 
-const g = globalThis as typeof globalThis & { __archeTreatises?: Map<string, Treatise>; __archeSubjects?: Map<string, Treatise> };
+const g = globalThis as typeof globalThis & { __archeTreatises?: Map<string, Treatise>; __archeSubjects?: Map<string, Treatise>; __archeArcs?: Map<string, Treatise> };
 export function treatises(): Map<string, Treatise> {
   return (g.__archeTreatises ??= new Map(treatiseNames().map((n) => [n, read(DIR, n)])));
 }
 export function subjects(): Map<string, Treatise> {
   return (g.__archeSubjects ??= new Map(subjectNames().map((n) => [n, read(SUBJECTS, n)])));
 }
+export function arcs(): Map<string, Treatise> {
+  return (g.__archeArcs ??= new Map(arcNames().map((n) => [n, read(ARCS, n)])));
+}
 /** The written treatise of a treatise of the plan. */
 export const written = (planned: string): Treatise | undefined => [...treatises().values()].find((t) => t.plan === planned);
 
 function read(dir: string, name: string): Treatise {
   const [, head, text] = /^---\n([^]*?)\n---\n([^]*)$/.exec(readFileSync(path.join(dir, `${name}.md`), "utf8"))!;
-  const meta = parse(head) as { title: string; question: string; subject: string; treatise?: string; tree?: string; needs: string };
+  const meta = parse(head) as { title: string; question: string; subject: string; treatise?: string; tree?: string; arc?: string; needs: string };
   const proofs = path.join(dir, "certificates", `${name}.json`);
   const certificates = existsSync(proofs) ? (JSON.parse(readFileSync(proofs, "utf8")) as Certificate[]) : [];
   const tree = plan().trees.find((t) => (meta.treatise ? t.treatises.some((s) => s.id === meta.treatise) : t.id === meta.tree));
-  if (!tree) throw new Error(`${name}: the plan has no ${meta.treatise ?? meta.tree}`);
-  const inquiries = tree.treatises.find((s) => s.id === meta.treatise)?.inquiries ?? [];
+  const arc = plan().arcs.find((a) => a.id === meta.arc);
+  if (!tree && !arc) throw new Error(`${name}: the plan has no ${meta.arc ?? meta.treatise ?? meta.tree}`);
+  const inquiries = tree?.treatises.find((s) => s.id === meta.treatise)?.inquiries ?? [];
   let notes = 0;
   let trust = 0;
   let signs = 0;
@@ -123,13 +130,18 @@ function read(dir: string, name: string): Treatise {
   const [opening, ...parts] = text.split(/^## /m);
   // The parts of a subject: a treatise that is written, or its place in the plan.
   const shelf = () =>
-    `<ul>${tree.treatises
+    `<ul>${tree!.treatises
       .map((s) => {
         const file = treatiseNames().find((n) => new RegExp(`^treatise: ${s.id}$`, "m").test(readFileSync(path.join(DIR, `${n}.md`), "utf8")));
-        return `<li><a href="${file ? `/treatise/${file}` : `/plan/${tree.id}#${s.id}`}">${inline(s.title)}</a>${file ? " <small>written</small>" : ""}</li>`;
+        return `<li><a href="${file ? `/treatise/${file}` : `/plan/${tree!.id}#${s.id}`}">${inline(s.title)}</a>${file ? " <small>written</small>" : ""}</li>`;
       })
       .join("")}</ul>`;
   const list = () => `<ul>${inquiries.map((q) => `<li><a href="/inquiry/${q.id}">${inline(q.question)}</a></li>`).join("")}</ul>`;
+  // The steps of an arc: the inquiries it passes through, and what the idea becomes in each.
+  const steps = () => {
+    const question = new Map(plan().trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.map((q) => [q.id, q.question] as const))));
+    return `<ol class="steps">${arc!.steps.map(([id, what]) => `<li><a href="/inquiry/${id}">${inline(question.get(id)!)}</a> ${inline(what)}</li>`).join("")}</ol>`;
+  };
   const first = md(opening);
   const sections = parts.map((part): Section => {
     const [title, ...lines] = part.split("\n");
@@ -137,7 +149,7 @@ function read(dir: string, name: string): Treatise {
     const body = lines.join("\n").replace(/^@ (.*)\n/m, (_, q: string) => ((question = quote(q)), ""));
     return { title: quote(title), question, html: /^::treatises$/m.test(body)
         ? body.split(/^::treatises$/m).map(md).join(shelf())
-        : md(body.replace(/^::inquiries$/m, "")) + (/^::inquiries$/m.test(body) ? list() : "") };
+        : md(body.replace(/^::(inquiries|steps)$/m, "")) + (/^::inquiries$/m.test(body) ? list() : /^::steps$/m.test(body) ? steps() : "") };
   });
   return {
     name,
@@ -145,7 +157,7 @@ function read(dir: string, name: string): Treatise {
     question: meta.question,
     subject: meta.subject,
     plan: meta.treatise ?? "",
-    tree: tree.id,
+    tree: tree?.id ?? "",
     opening: first,
     sections,
     needs: md(meta.needs.trim()),

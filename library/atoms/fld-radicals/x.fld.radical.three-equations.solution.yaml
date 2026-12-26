@@ -1,0 +1,51 @@
+id: x.fld.radical.three-equations.solution
+kind: solution
+cluster: fld-radicals
+status: draft
+title: Look for an odd prime in the degree
+gist: The first group has four elements, in the second three divides the order, and in the third five does.
+body: |-
+  *The answer*
+
+  (a) Yes, with square roots, so it is also solvable by radicals. (b) No, but it is solvable by radicals. (c) No, but it is solvable by radicals.
+
+  *The argument*
+
+  *Step 1.* The roots in (a) are $\pm\sqrt{2+\sqrt2}$ and $\pm\sqrt{2-\sqrt2}$. Solve the quadratic equation for $x^2$. Both values are positive.
+
+  *Step 2.* In (b) no root can be written with real radicals. Modulo $2$ the polynomial is $x^4+x+1$. This has no root and is not $(x^2+x+1)^2$, so it is irreducible, and the given polynomial is irreducible over $\mathbb Q$. By [[fld.inverse-galois.resolvent]] the splitting field contains the roots of $y^3+4y^2-4y-17$. The values at $1,-1,17,-17$ are $-16,-10,5984,-3706$, so there is no rational root, and a root has degree $3$. So $3$ divides the degree of the splitting field. Use [[fld.radical.real-by-real]]. The group is a subgroup of $S_4$, so it is solvable [[grp.solvable.eg-derived-series-of-s4]], and the equation is solvable by radicals [[fld.galois.radicals]].
+
+  *Step 3.* In (c) no root can be written with real radicals, because the degree $5$ is not a power of $2$. The roots lie in $\mathbb Q(\zeta)$ with $\zeta=e^{2\pi i/11}$, since $2\cos\frac{k\cdot360°}{11}=\zeta^k+\zeta^{-k}$. This field arises from $\mathbb Q$ by adjoining $\zeta$ with $\zeta^{11}=1$, so it is one step with a radical. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.radical.three-equations
+requires:
+- atom: fld.radical.real-by-real
+  capability: apply
+  reason: The criterion.
+- atom: fld.inverse-galois.resolvent
+  capability: apply
+  reason: The cubic of the three pairings.
+- atom: grp.solvable.eg-derived-series-of-s4
+  capability: apply
+  reason: The group of all permutations of four things is solvable.
+- atom: fld.galois.radicals
+  capability: apply
+  reason: Solvable groups and radicals.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The roots in (a) are $\pm\sqrt{2+\sqrt2}$ and $\pm\sqrt{2-\sqrt2}$.
+  title: Nested square roots
+- id: s2
+  output: In (b) no root can be written with real radicals.
+  title: A cubic without a rational root
+- id: s3
+  output: In (c) no root can be written with real radicals, because the degree $5$ is not a power of $2$.
+  title: Degree five

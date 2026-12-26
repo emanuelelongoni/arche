@@ -1,0 +1,43 @@
+id: fld.radical.one-root-is-enough.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Adjoin the images of every root sign as well
+gist: In a larger Galois extension one adjoins with every root sign all its images, and the field that arises contains
+  all images of the one root.
+body: |-
+  *The argument*
+
+  Let $\alpha\in K_m$ be a root of $f$. Each $a_i$ is algebraic over $K$. So $K_m$ lies in a finite Galois extension $E$ of $K$, for example in a splitting field of the product of the different minimal polynomials of the $a_i$ [[fld.galois.equivalent]]. Let $G=\operatorname{Aut}(E/K)$.
+
+  *Step 1.* There is a field $N$ with $K_m\subseteq N\subseteq E$ that arises from $K$ by steps of the same kind and satisfies $\tau(N)=N$ for all $\tau\in G$. Adjoin to $K$ first all $\sigma(a_1)$ with $\sigma\in G$, one after the other, then all $\sigma(a_2)$, and so on up to all $\sigma(a_m)$. We have $\sigma(a_i)^{n_i}=\sigma(a_i^{n_i})\in\sigma(K_{i-1})$. This field is generated over $K$ by $\sigma(a_1),\ldots,\sigma(a_{i-1})$, which have been adjoined already. So each step adjoins a number of which a power lies in the field before. The elements of $G$ permute the generators of the last field $N$.
+
+  *Step 2.* All roots of $f$ lie in $N$. As $E$ is Galois over $K$ and contains $\alpha$, it contains the splitting field $L$ of $f$. The group $\operatorname{Aut}(L/K)$ carries $\alpha$ to every other root [[fld.symmetry.roots]], and each of its elements is the restriction of an element of $G$ [[fld.galois.normal-subgroups]]. So the roots are the $\tau(\alpha)$ with $\tau\in G$. They lie in $\tau(N)=N$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.radical.one-root-is-enough
+requires:
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Galois extensions contain all roots of an irreducible polynomial or none.
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: The group is transitive on the roots of an irreducible polynomial.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: Symmetries of a smaller Galois extension come from those of the larger one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a field $N$ with $K_m\subseteq N\subseteq E$ that arises from $K$ by steps of the same kind and
+    satisfies $\tau(N)=N$ for all $\tau\in G$.
+  title: A larger tower
+- id: s2
+  output: All roots of $f$ lie in $N$.
+  title: All roots
+  after:
+  - s1

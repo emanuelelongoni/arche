@@ -1,0 +1,23 @@
+id: fld.radical.false-degree-five.witness
+kind: witness
+cluster: fld-radicals
+status: draft
+title: A pure fifth root
+gist: The equation for a fifth root of 2 has degree five, is irreducible, and is solved by one root sign and the
+  fifth roots of 1.
+body: |-
+  The polynomial $x^5-2$ is irreducible by [[ring.reduction.eisenstein]] with the prime $2$. Its roots are $\zeta^k\sqrt[5]2$ with $\zeta^5=1$. So its splitting field arises from $\mathbb Q$ by two steps with fifth roots.
+
+  One may object that nothing else was to be expected from this form. The polynomial $x^5-5x+12$ in [[fld.radical.eg-solvable-neighbour]] has a formula too, and this one does not show it. What counts is the group and not the degree.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.radical.false-degree-five
+requires:
+- atom: fld.radical.eg-solvable-neighbour
+  capability: read
+  reason: A second equation of degree five with a formula.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: The polynomial is irreducible.

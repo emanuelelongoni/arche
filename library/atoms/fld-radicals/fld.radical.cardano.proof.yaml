@@ -1,0 +1,42 @@
+id: fld.radical.cardano.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Multiply out, and see what a cube root of 1 does
+gist: Product and sum of cubes are symmetric in the roots, and another choice of cube roots only changes the order
+  of the roots.
+body: |-
+  *The argument*
+
+  *Step 1.* The three formulas for the roots hold, and $uv=-3p$. We have $x_1+x_2+x_3=0$ and $x_1x_2+x_1x_3+x_2x_3=p$. As $\omega+\omega^2=-1$, $u+v=2x_1-x_2-x_3=3x_1$. In the same way $\omega^2u+\omega v=-x_1+2x_2-x_3=3x_2$ and $\omega u+\omega^2v=-x_1-x_2+2x_3=3x_3$. The product $uv$ is $x_1^2+x_2^2+x_3^2-(x_1x_2+x_1x_3+x_2x_3)=(x_1+x_2+x_3)^2-3p=-3p$.
+
+  *Step 2.* Also $u^3+v^3=-27q$, and (a) holds. We have $u^3+v^3=(u+v)(u+\omega v)(u+\omega^2v)$. By the first step $u+v=3x_1$. Multiply $\omega u+\omega^2v=3x_3$ by $\omega^2$ to get $u+\omega v=3\omega^2x_3$, and $\omega^2u+\omega v=3x_2$ by $\omega$ to get $u+\omega^2v=3\omega x_2$. The product is $27x_1x_2x_3=-27q$. The numbers $u^3$ and $v^3$ have this sum and the product $-27p^3$.
+
+  *Step 3.* Part (b) holds. The numbers $u'^3$ and $v'^3$ have the same sum and the same product as $u^3$ and $v^3$. So $u'^3$ is $u^3$ or $v^3$, and $v'^3$ is the other one. If $u$ and $v$ are exchanged, the first formula of (a) stays the same and the other two are exchanged. So let $u'^3=u^3$ and $v'^3=v^3$. If $u\ne0$, then $u'=\omega^ku$ for some $k$, and $u'v'=uv$ gives $v'=\omega^{-k}v$. If $u=0$, then $u'=0$, and $v'=\omega^{-k}v$ for some $k$. So in both cases $u'=\omega^ku$ and $v'=\omega^{-k}v$. For $k=1$ the three expressions are $x_3,x_1,x_2$. For $k=2$ do this twice. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.radical.cardano
+requires:
+- atom: fld.radical.cardano
+  capability: read
+  reason: The two expressions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three formulas for the roots hold, and $uv=-3p$.
+  title: Sum and product
+- id: s2
+  output: Also $u^3+v^3=-27q$, and (a) holds.
+  title: The roots
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Another choice
+  after:
+  - s1
+  - s2

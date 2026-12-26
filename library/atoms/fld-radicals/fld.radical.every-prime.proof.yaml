@@ -1,0 +1,48 @@
+id: fld.radical.every-prime.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Count the real roots
+gist: The curve rises, falls and rises again, so there are three real roots, and an equation of prime degree with
+  a formula has one or all roots real.
+body: |-
+  *The argument*
+
+  Let $f=x^p-px+1$.
+
+  *Step 1.* The polynomial $f$ is irreducible over $\mathbb Q$. Put $x-1$ for $x$. As $p$ is odd, the constant coefficient of $(x-1)^p-p(x-1)+1$ is $-1+p+1=p$. The coefficient of $x$ is $p-p=0$. The coefficients of $x^2,\ldots,x^{p-1}$ are those of $(x-1)^p$, and $p$ divides them. So [[ring.reduction.eisenstein]] applies with the prime $p$, and then [[ring.content.transfer]].
+
+  *Step 2.* Exactly three roots are real. The derivative $p(x^{p-1}-1)$ is positive for $|x|>1$ and negative for $|x|<1$. So $f$ increases up to $-1$, decreases from $-1$ to $1$, and increases again. We have $f(-1)=p>0$ and $f(1)=2-p<0$. For large $|x|$ the value has the sign of $x$. So there is exactly one root in each of the three intervals.
+
+  *Step 3.* The equation is not solvable by radicals. Otherwise it would have $1$ or $p$ real roots by part (a) of [[x.fld.inverse-galois.real-roots.solution]], and $3$ is neither. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.radical.every-prime
+requires:
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Irreducibility after replacing x by x-1.
+- atom: ring.content.transfer
+  capability: apply
+  reason: From whole to rational coefficients.
+- atom: x.fld.inverse-galois.real-roots.solution
+  capability: apply
+  reason: A solvable equation of prime degree has one or p real roots.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $f$ is irreducible over $\mathbb Q$.
+  title: Irreducible
+- id: s2
+  output: Exactly three roots are real.
+  title: Three real roots
+- id: s3
+  output: The equation is not solvable by radicals.
+  title: No radicals
+  after:
+  - s1
+  - s2

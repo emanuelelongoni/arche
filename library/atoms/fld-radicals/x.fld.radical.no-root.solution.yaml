@@ -1,0 +1,50 @@
+id: x.fld.radical.no-root.solution
+kind: solution
+cluster: fld-radicals
+status: draft
+title: Ask which permutations keep the number
+gist: If one product of two roots could be reached, all of them could, and then each root as well.
+body: |-
+  *The answer*
+
+  (b) No for two roots, yes for all five. (c) Yes.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Take $x^{n-5}(x^5-5x+1)$. If its splitting field were contained in a field that arises by radicals, the roots of the second factor could be reached.
+
+  *Step 2.* A product of two different roots cannot be reached. Suppose that $\alpha_1\alpha_2$ can. The minimal polynomial of this number is irreducible, and the group carries $\alpha_1\alpha_2$ to each $\alpha_i\alpha_j$ with $i\ne j$, because it consists of all permutations. By [[fld.radical.one-root-is-enough]] there is one field that arises by radicals and contains all these products. No root is $0$. So it contains
+  $$\frac{(\alpha_1\alpha_2)(\alpha_1\alpha_3)}{\alpha_2\alpha_3}=\alpha_1^2,$$
+  and after adjoining a square root also $\alpha_1$. This contradicts [[fld.radical.unsolvable-neighbour]]. The product of all five roots is $-1$.
+
+  *Step 3.* The number in (c) can be reached. Its square is the discriminant, which is rational [[ring.roots.discriminant]]. So it is a square root of a rational number. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.radical.no-root
+requires:
+- atom: fld.radical.one-root-is-enough
+  capability: apply
+  reason: One root is as hard as all.
+- atom: fld.radical.unsolvable-neighbour
+  capability: apply
+  reason: The group consists of all permutations.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: The square of the product of the differences is rational.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Every degree
+- id: s2
+  output: A product of two different roots cannot be reached.
+  title: Products of roots
+- id: s3
+  output: The number in (c) can be reached.
+  title: Differences

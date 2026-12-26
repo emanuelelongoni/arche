@@ -1,0 +1,43 @@
+id: x.fld.parameter.large-circle.solution
+kind: solution
+cluster: fld-radicals
+status: draft
+title: From far away only the outer coefficients count
+gist: In the new variable the middle term is small, so the new roots stay near the n-th roots of minus one, and
+  the factor in front turns all of them by one place.
+body: |-
+  *The answer*
+
+  (b) The excluded points are $2$ and $-2$. Go first once round $2$ and then once round $-2$, each time from $0$ and back to $0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Put $x=\sqrt[n]R\,e^{i\theta/n}y$ in $f_t(x)=0$ and divide by $Re^{i\theta}$. This gives
+  $$y^n-\varepsilon y+1=0,\qquad\varepsilon=n\,R^{-(n-1)/n}\,e^{-i\theta(n-1)/n} .$$
+  For $\varepsilon=0$ the roots are the $n$ different numbers $y_1,\ldots,y_n$ with $y_k^n=-1$. They are simple, so by [[ana.contract.implicit-function]] there are for small $|\varepsilon|$ continuous roots $y_k(\varepsilon)$ near $y_k$, in disjoint discs. Let $R$ be so large that this applies to all $\theta$. The root $x=\sqrt[n]R\,e^{i\theta/n}y_k(\varepsilon)$ divided by $\sqrt[n]R$ begins near $y_k$ and ends near $e^{2\pi i/n}y_k$. The $n$ numbers $y_k$ lie on a circle at equal distances. So each root ends in the place of the next one, and this is a cycle of length $n$.
+
+  *Step 2.* The loop in (b) moves the roots in a cycle. By [[fld.parameter.star]] with $\omega=1$ and $\omega=-1$ the first loop exchanges $0$ and $\sqrt3$, and the second one exchanges $0$ and $-\sqrt3$. The root $\sqrt3$ goes to $0$ and then to $-\sqrt3$. The root $0$ goes to $\sqrt3$ and stays there. The root $-\sqrt3$ stays and then goes to $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.parameter.large-circle
+requires:
+- atom: fld.parameter.star
+  capability: apply
+  reason: Exchanges along two loops.
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Simple roots depend continuously on a small coefficient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A large circle
+- id: s2
+  output: The loop in (b) moves the roots in a cycle.
+  title: Two loops one after the other

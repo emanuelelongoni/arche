@@ -1,0 +1,46 @@
+id: x.fld.parameter.two-theorems.solution
+kind: solution
+cluster: fld-radicals
+status: draft
+title: A half line has no loops
+gist: On a half line nothing can be moved round, on the whole set some loop moves the root, and for a pure fifth
+  root all loops commute in their effect.
+body: |-
+  *The answer*
+
+  (b) A loop that moves the root must leave the real line. (c) The loops only turn the five roots, and turns commute.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $g(x)=5x-x^5$. A real root is an $x$ with $g(x)=t$. For $x\ge-1$ we have $g(x)\le g(1)=4<t$, since $g$ increases on $[-1,1]$ and decreases afterwards. For $x\le-1$ the function $g$ decreases, and it takes each value from $-4$ on exactly once. So there is exactly one real root, and $s$ is the inverse of a continuous monotone function.
+
+  *Step 2.* Part (b) holds. Suppose that there is such an $h$, and let $x_0=h(0)$. By [[fld.parameter.star]] (c) there is a loop $\gamma$ in $B$ at $0$ along which $x_0$ moves to another root. But $h(\gamma(s))$ is continuous, begins in $x_0$ and consists of roots. So it follows $x_0$, and it ends in $h(0)=x_0$, a contradiction. The function in (a) is defined only on a half line, and a path in it that returns to its beginning returns the root as well.
+
+  *Step 3.* Part (c) holds. If $t$ goes along a loop in the plane without $0$, a root $x$ is multiplied by a fifth root of $1$, the same for all five roots. Two such permutations commute. So a commutator of loops moves no root. The second step in the proof of [[fld.parameter.layers]] fails, because the loops do not give all permutations. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.parameter.two-theorems
+requires:
+- atom: fld.parameter.layers
+  capability: read
+  reason: The proof whose second step is examined.
+- atom: fld.parameter.star
+  capability: apply
+  reason: Every permutation comes from a loop.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One real root
+- id: s2
+  output: Part (b) holds.
+  title: No function on B
+- id: s3
+  output: Part (c) holds.
+  title: A family with commuting permutations

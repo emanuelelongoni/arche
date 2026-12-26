@@ -184,15 +184,19 @@ def uncertified(library, busy):
         for need in set(re.findall(r"^- atom: (\S+)", text, re.M)):
             if not name.startswith(need + "."):
                 users[need] += 1
+    base = library.base
+    still_open = set(open_files(base))
     for place, tree, branch, names, kinds in places:
         for path in open_files(tree, library.changed.get(branch)):
-            if f"file:{path}" not in seen:
+            # what is certified in the base branch, perhaps through a copy of the pull request, is done
+            if f"file:{path}" not in seen and (path not in base.files or path in still_open):
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))
         for name in names:
             text = tree.read(tree.atoms[name])
             kind = field("kind", text)
-            if kind not in kinds or f"atom:{name}" in seen or re.search(r"^lean:", text, re.M):
+            if kind not in kinds or f"atom:{name}" in seen or re.search(r"^lean:", text, re.M) or (
+                    name in base.atoms and re.search(r"^lean:", base.read(base.atoms[name]), re.M)):
                 continue
             seen.add(f"atom:{name}")
             target = target_of(text) or name
@@ -361,6 +365,9 @@ def prepare(claim):
     old = subprocess.run(["git", "rev-parse", "--verify", "--quiet", mine], cwd=work(), capture_output=True)
     begun = not old.returncode  # left behind, or put back
     run("git", "checkout", "-q", "--detach", mine if begun else f"origin/{claim['start']}")
+    if begun and claim.get("round", 1) > 1:  # the text may have changed since; what Astra wrote stands
+        run("git", "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com",
+            "merge", "-q", "--no-edit", "-X", "ours", f"origin/{claim['start']}")
     return packages(), begun
 
 
@@ -500,7 +507,7 @@ def answer(name, path, close, sha):
     if not claim or claim.get("turn", OPUS) != OPUS:
         sys.exit(f"astra: {name} does not wait for an answer")
     text = report(path, f"## {OPUS} answer")
-    if sha:  # the text that Astra is to read now, and that counts as read once Astra has
+    if sha and claim["kind"] == "review":  # the text that Astra is to read now, and that counts as read once Astra has
         tree = astra.Tree(sha)
         claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
         claim["units"] = list(claim["shas"])

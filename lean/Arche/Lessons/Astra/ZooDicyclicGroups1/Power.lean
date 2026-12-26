@@ -62,10 +62,10 @@ lemma summed (j m : ℕ) : (geom j m : ZMod 3) =
     simp only [Nat.even_add_one]
     rcases Nat.even_or_odd j with hj|hj
     · simp [hj,hj.neg_one_pow]
-    · rw [if_neg hj.not_even,if_neg hj.not_even,hj.neg_one_pow]
+    · simp only [ite_eq_right (Nat.not_even_iff_odd.mpr hj),hj.neg_one_pow]
       rcases Nat.even_or_odd m with hm|hm
       · simp [hm,hm.neg_one_pow]
-      · simp [hm.not_even,hm.neg_one_pow]
+      · simp [Nat.not_even_iff_odd.mpr hm,hm.neg_one_pow]
 
 lemma reduced (hc : orderOf c = 3) (h : b * c = c^2 * b) (i j m : ℕ) :
     (c^i * b^j)^m =
@@ -74,7 +74,8 @@ lemma reduced (hc : orderOf c = 3) (h : b * c = c^2 * b) (i j m : ℕ) :
   let s : ℕ := if Even j then m else if Even m then 0 else 1
   have eq : c ^ (i * geom j m) = c ^ (i * s) := by
     rw [pow_eq_pow_iff_modEq,hc,← ZMod.natCast_eq_natCast_iff,Nat.cast_mul,Nat.cast_mul,summed]
-    simp [s,apply_ite]
+    unfold s
+    split_ifs <;> simp
   rw [formula h,eq]
   unfold s
   split_ifs <;> simp
@@ -101,7 +102,7 @@ lemma dictionary (card : Nat.card G = 12) (hc : orderOf c = 3) (hb : orderOf b =
          _ = c := by rw [← hc,pow_orderOf_eq_one,one_mul]
   have b4 : b^4 = 1 := by rw [← hb,pow_orderOf_eq_one]
   have comm : Commute (c^2) (b^2) := by
-    have e : Commute (b^2) c := by simpa [c4] using move h 2 1
+    have e : Commute (b^2) c := by simpa [c4,commute_iff_eq] using move h 2 1
     exact e.symm.pow_left _
   have sqr : (c^2*b^2)^2 = c := by
     rw [comm.mul_pow,← pow_mul,← pow_mul,c4,b4,mul_one]
@@ -115,23 +116,24 @@ lemma dictionary (card : Nat.card G = 12) (hc : orderOf c = 3) (hb : orderOf b =
     obtain ⟨z,rfl⟩ := (forms card hc hb).2 g
     exact mul_mem (pow_mem cc _) (pow_mem bb _)
   · have oc : orderOf (c^2) = 3 := by
-      rw [orderOf_pow',hc]; decide
+      rw [orderOf_pow' _ (by decide : (2 : ℕ) ≠ 0),hc]; decide
     have ob : orderOf (b^2) = 2 := by
-      rw [orderOf_pow',hb]; decide
+      rw [orderOf_pow' _ (by decide : (2 : ℕ) ≠ 0),hb]; decide
     rw [comm.orderOf_mul_eq_mul_orderOf_of_coprime (by rw [oc,ob]; decide),oc,ob]
   · have e : b * c^2 = c * b := by simpa [c4] using move h 1 2
     have f : b^2 * b^2 = 1 := by rw [← pow_add,b4]
-    rw [← mul_assoc,e,mul_assoc,((Commute.refl b).pow_right 2).eq,← mul_assoc,
+    rw [← mul_assoc,e,mul_assoc c b,((Commute.refl b).pow_right 2).eq,← mul_assoc,
       mul_inv_cancel_right]
     apply mul_eq_one_iff_eq_inv.mp
     have cb : Commute (b^2) (c^2) := comm.symm
     rw [mul_assoc,← mul_assoc (b^2),cb.eq,mul_assoc (c^2),f,mul_one,← pow_succ',
-      ← hc,pow_orderOf_eq_one]
+      show (2 : ℕ) + 1 = 3 from rfl,← hc,pow_orderOf_eq_one]
 
 theorem certificate (card : Nat.card G = 12) (hc : orderOf c = 3) (hb : orderOf b = 4)
     (h : b * c = c^2 * b) :
     Function.Bijective (fun z : Fin 3 × Fin 4 => c ^ z.1.val * b ^ z.2.val) ∧
     (∀ i j m : ℕ, (c^i * b^j)^m = c^(i * geom j m) * b^(m*j)) ∧
+    (∀ i j : ℕ, c^(i%3) * b^(j%4) = c^i * b^j) ∧
     (∀ i j m : ℕ, (c^i * b^j)^m =
       if Even j then c^(i*m) * b^(m*j)
       else if Even m then b^(m*j) else c^i * b^(m*j)) ∧
@@ -139,6 +141,7 @@ theorem certificate (card : Nat.card G = 12) (hc : orderOf c = 3) (hb : orderOf 
     (∀ a b : G, IsDicyclic 3 a b → ∀ (i : ℤ) (m k : ℕ),
       (a^i)^m = a^(i*m) ∧ (a^i*b)^(2*k) = a^(3*k) ∧
       (a^i*b)^(2*k+1) = a^(i+3*k) * b) :=
-  ⟨forms card hc hb,formula h,reduced hc h,dictionary card hc hb h,fun _ _ d => standard d⟩
+  ⟨forms card hc hb,formula h,
+    fun i j => by rw [← hc,← hb,pow_mod_orderOf,pow_mod_orderOf],reduced hc h,dictionary card hc hb h,fun _ _ d => standard d⟩
 
 end Arche.Lessons.Astra.ZooDicyclicGroups1.Power

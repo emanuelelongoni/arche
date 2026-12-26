@@ -85,7 +85,7 @@ theorem inside [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
   have three := ((o (a^2)).2.2.1).mpr (.inl rfl)
   refine ⟨fun d => eq_of_le_of_card_ge ?_ (by rw [Nat.card_zpowers, two, d]),
     fun d => eq_of_le_of_card_ge ?_ (by rw [Nat.card_zpowers, three, d]),
-    fun d => eq_of_le_of_card_ge ?_ (by rw [Nat.card_zpowers, h.order_a, d]; decide)⟩
+    fun d => eq_of_le_of_card_ge ?_ (by rw [Nat.card_zpowers, h.order_a, d])⟩
   · intro x hx
     have div := H.orderOf_dvd_natCard hx
     rw [d] at div
@@ -105,7 +105,7 @@ theorem inside [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
     fin_cases j
     · simp [Forms.words, pow_mem (mem_zpowers a)]
     · have div := H.orderOf_dvd_natCard hx
-      simp only [Forms.words, Fin.isValue, Fin.val_one, pow_one] at div
+      simp only [Forms.words, pow_one] at div
       rw [d, ((o _).2.2.2.2.1.mpr ⟨i, rfl⟩)] at div
       exact False.elim ((by decide : ¬ 4 ∣ 6) div)
 
@@ -126,7 +126,7 @@ theorem outside [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
       exact ⟨i, by simp [Forms.words]⟩
   have eq := eq_of_le_of_card_ge (zpowers_le.mpr hx) (by rw [Nat.card_zpowers, ox, d])
   rw [← eq]
-  rcases (o x).2.2.2.2.2.mp ox with rfl|rfl|rfl|rfl|rfl|rfl <;> simp [zpowers_inv]
+  rcases (o x).2.2.2.2.2.mp ox with rfl|rfl|rfl|rfl|rfl|rfl <;> simp only [zpowers_inv, or_true, true_or]
 
 theorem derived [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
     (norm : (zpowers (a^2)).Normal) :
@@ -156,7 +156,10 @@ theorem derived [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
     have dvd := _root_.orderOf_dvd_natCard (f b)
     rw [cq'] at dvd
     by_contra ne
-    have d : orderOf (f b) ∣ 2 := by omega
+    have d : orderOf (f b) ∣ 2 := by
+      obtain ⟨k,hk,hpow⟩ := (Nat.dvd_prime_pow Nat.prime_two (m := 2)).mp dvd
+      rw [hpow] at ne ⊢
+      interval_cases k <;> first | decide | contradiction
     have m := orderOf_dvd_iff_pow_eq_one.mp d
     rw [← map_pow, h.square (by decide)] at m
     have t := (_root_.commutator G).orderOf_dvd_natCard
@@ -164,3 +167,141 @@ theorem derived [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
     rw [c', (o _).2.1.mpr rfl] at t
     exact (by decide : ¬ 2 ∣ 3) t
   exact ⟨eq, c', cq', isCyclic_of_orderOf_eq_card _ (ord.trans cq'.symm), ord⟩
+
+def cycle (a b : G) : Prop :=
+  (zpowers b).map (MulAut.conj a) = zpowers (a^2*b) ∧
+  (zpowers (a^2*b)).map (MulAut.conj a) = zpowers (a*b) ∧
+  (zpowers (a*b)).map (MulAut.conj a) = zpowers b ∧
+  zpowers b ≠ zpowers (a*b) ∧ zpowers b ≠ zpowers (a^2*b) ∧
+  zpowers (a*b) ≠ zpowers (a^2*b)
+
+theorem cycleProof (e : Q ≃* G) : cycle (e A) (e B) := by
+  have act : e A * e B * (e A)⁻¹ = (e A)^2 * e B ∧
+      e A * ((e A)^2 * e B) * (e A)⁻¹ = (e A * e B)⁻¹ ∧
+      e A * (e A * e B) * (e A)⁻¹ = (e B)⁻¹ := by
+    simp only [← map_inv, ← map_mul, ← map_pow, e.injective.eq_iff]
+    decide +kernel
+  have notmem (x y : Q) (h : x ∉ (Finset.range (orderDicyclic 3 y)).image (y ^ ·)) :
+      zpowers (e x) ≠ zpowers (e y) := by
+    intro he
+    have m : e x ∈ zpowers (e y) := he ▸ mem_zpowers _
+    obtain ⟨k,hk⟩ := mem_zpowers_iff.mp m
+    rw [← map_zpow] at hk
+    exact h (by rw [← order_dicyclic, ← mem_zpowers_iff_mem_range_orderOf]
+                exact mem_zpowers_iff.mpr ⟨k,e.injective hk⟩)
+  unfold cycle
+  simp only [MonoidHom.map_zpowers, MonoidHom.coe_ofClass, MulAut.conj_apply, act.1,
+    act.2.1, act.2.2, zpowers_inv]
+  simp only [← map_mul, ← map_pow, true_and]
+  exact ⟨notmem _ _ (by decide),notmem _ _ (by decide),notmem _ _ (by decide)⟩
+
+theorem normalUnique {H : Subgroup G} {n : ℕ} (card : Nat.card H = n)
+    (uniq : ∀ K : Subgroup G, Nat.card K = n → K = H) : H.Normal := by
+  apply normal_iff_map_conj_eq.mpr
+  intro g
+  apply uniq
+  exact (card_map_of_injective (f := (MulAut.conj g).toMonoidHom)
+    (MulAut.conj g).injective).trans card
+
+def fixed (a : G) : Set (Subgroup G) :=
+  {⊥, zpowers (a^3), zpowers (a^2), zpowers a, ⊤}
+
+def others (a b : G) : Set (Subgroup G) := {zpowers b, zpowers (a*b), zpowers (a^2*b)}
+
+theorem subgroups [Finite G] (h : IsDicyclic 3 a b) (o : orders orderOf a b)
+    (c : cycle a b) :
+    (∀ H : Subgroup G, H ∈ fixed a ∪ others a b) ∧
+    (∀ H : Subgroup G, H.Normal ↔ H ∈ fixed a) ∧
+    (∀ H : Subgroup G, Nat.card H = 4 ↔ H ∈ others a b) ∧
+    Nat.card (Subgroup G) = 8 ∧ Nat.card {H : Subgroup G // H.Normal} = 5 := by
+  have c2 : Nat.card (zpowers (a^3)) = 2 := by
+    rw [Nat.card_zpowers]; exact (o _).2.1.mpr rfl
+  have c3 : Nat.card (zpowers (a^2)) = 3 := by
+    rw [Nat.card_zpowers]; exact (o _).2.2.1.mpr (.inl rfl)
+  have c6 : Nat.card (zpowers a) = 6 := (Nat.card_zpowers _).trans h.order_a
+  have c12 : Nat.card (⊤ : Subgroup G) = 12 := card_top.trans h.card
+  have four (H : Subgroup G) : Nat.card H = 4 ↔ H ∈ others a b := by
+    refine ⟨outside h o H, ?_⟩
+    simp only [others,Set.mem_insert_iff,Set.mem_singleton_iff]
+    rintro (rfl|rfl|rfl) <;> rw [Nat.card_zpowers] <;> apply (o _).2.2.2.2.2.mpr <;> tauto
+  have allH (H : Subgroup G) : H ∈ fixed a ∪ others a b := by
+    have d := H.card_subgroup_dvd_card
+    rw [h.card] at d
+    have cases' : Nat.card H = 1 ∨ Nat.card H = 2 ∨ Nat.card H = 3 ∨ Nat.card H = 4 ∨
+        Nat.card H = 6 ∨ Nat.card H = 12 := by
+      have test : ∀ i : Fin 13, i.val ∣ 12 → i.val = 1 ∨ i.val = 2 ∨ i.val = 3 ∨
+          i.val = 4 ∨ i.val = 6 ∨ i.val = 12 := by decide
+      exact test ⟨Nat.card H,Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) d)⟩ d
+    obtain ⟨t,u,v⟩ := inside h o H
+    rcases cases' with k|k|k|k|k|k
+    · simp [H.eq_bot_of_card_eq k, fixed]
+    · simp [t k, fixed]
+    · simp [u k, fixed]
+    · exact .inr ((four H).mp k)
+    · simp [v k, fixed]
+    · simp [H.eq_top_of_card_eq (k.trans h.card.symm), fixed]
+  have no (H : Subgroup G) (m : H ∈ others a b) : ¬ H.Normal := by
+    obtain ⟨u,v,w,d,e,f⟩ := c
+    simp only [others,Set.mem_insert_iff,Set.mem_singleton_iff] at m
+    intro hh
+    have eq := normal_iff_map_conj_eq.mp hh a
+    rcases m with rfl|rfl|rfl
+    · exact e (eq.symm.trans u)
+    · exact d (w.symm.trans eq)
+    · exact f (v.symm.trans eq)
+  have normal (H : Subgroup G) : H.Normal ↔ H ∈ fixed a := by
+    refine ⟨fun hn => (allH H).resolve_right (fun m => no H m hn), ?_⟩
+    simp only [fixed,Set.mem_insert_iff,Set.mem_singleton_iff]
+    rintro (rfl|rfl|rfl|rfl|rfl)
+    · infer_instance
+    · exact normalUnique c2 fun K => (inside h o K).1
+    · exact normalUnique c3 fun K => (inside h o K).2.1
+    · exact normalUnique c6 fun K => (inside h o K).2.2
+    · infer_instance
+  have cf : (fixed a).ncard = 5 := by
+    unfold fixed
+    rw [Set.ncard_insert_of_notMem,Set.ncard_insert_of_notMem,Set.ncard_insert_of_notMem,
+      Set.ncard_insert_of_notMem,Set.ncard_singleton]
+    all_goals simp only [Set.mem_insert_iff,Set.mem_singleton_iff]; grind [Subgroup.card_bot]
+  have co : (others a b).ncard = 3 := by
+    obtain ⟨_,_,_,d,e,f⟩ := c
+    unfold others
+    rw [Set.ncard_insert_of_notMem,Set.ncard_insert_of_notMem,Set.ncard_singleton] <;> simp [d,e,f]
+  refine ⟨allH,normal,four,?_,?_⟩
+  · have eq : fixed a ∪ others a b = Set.univ := Set.eq_univ_of_forall allH
+    have dis : Disjoint (fixed a) (others a b) :=
+      Set.disjoint_left.mpr fun H l r => no H r ((normal H).mpr l)
+    rw [← Set.ncard_univ, ← eq, Set.ncard_union_eq dis, cf, co]
+  · exact (Nat.card_congr (Equiv.subtypeEquivRight normal)).trans cf
+
+/-- The order-twelve sheet, expressed with the given standard generators. -/
+theorem certificate (h : IsDicyclic 3 a b) :
+    Function.Bijective (Forms.words 3 a b) ∧ orders orderOf a b ∧
+    (count G 1 = 1 ∧ count G 2 = 1 ∧ count G 3 = 2 ∧ count G 4 = 6 ∧ count G 6 = 2) ∧
+    classes IsConj a b ∧
+    ((∀ x : G, x ∈ center G ↔ x = 1 ∨ x = a^3) ∧
+      Nonempty (G ⧸ center G ≃* DihedralGroup 3) ∧
+      Nonempty (DihedralGroup 3 ≃* Equiv.Perm (ZMod 3))) ∧
+    (_root_.commutator G = zpowers (a^2) ∧ Nat.card (_root_.commutator G) = 3 ∧
+      Nat.card (G ⧸ _root_.commutator G) = 4 ∧ IsCyclic (G ⧸ _root_.commutator G) ∧
+      orderOf (QuotientGroup.mk' (_root_.commutator G) b) = 4) ∧
+    ((∀ H : Subgroup G, H ∈ fixed a ∪ others a b) ∧
+      (∀ H : Subgroup G, H.Normal ↔ H ∈ fixed a) ∧
+      (∀ H : Subgroup G, Nat.card H = 4 ↔ H ∈ others a b) ∧
+      Nat.card (Subgroup G) = 8 ∧ Nat.card {H : Subgroup G // H.Normal} = 5) ∧
+    cycle a b ∧
+    (¬ Nonempty (G ≃* DihedralGroup 6) ∧ ¬ Nonempty (G ≃* alternatingGroup (Fin 4))) := by
+  have : Finite G := Nat.finite_of_card_ne_zero (h.card.trans_ne (by decide))
+  obtain ⟨e,ha,hb⟩ := Forms.model (by decide) h
+  have ea : e.symm A = a := e.symm_apply_eq.mpr ha.symm
+  have eb : e.symm B = b := e.symm_apply_eq.mpr hb.symm
+  have ds := data e.symm
+  have z := centre e.symm
+  have c := cycleProof e.symm
+  rw [ea,eb] at ds c
+  rw [ea] at z
+  have sub := subgroups h ds.1 c
+  exact ⟨Forms.forms (by decide) h,ds.1,counts e,ds.2,z,
+    derived h ds.1 ((sub.2.1 _).mpr (by simp [fixed])),sub,c,different e⟩
+
+end Arche.Lessons.Astra.ZooDicyclicGroups1.Sheet

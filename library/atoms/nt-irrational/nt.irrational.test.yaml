@@ -1,0 +1,20 @@
+id: nt.irrational.test
+kind: statement
+cluster: nt-irrational
+status: draft
+title: A number is irrational if its multiples come close to integers
+gist: A real number is irrational exactly if some of its integer multiples are as close as one likes to integers
+  without being integers.
+body: |-
+  A real number $\alpha$ is irrational if and only if for every $\varepsilon>0$ there are integers $p$ and $q$ with
+  $$0<|q\alpha-p|<\varepsilon.$$
+
+  If $\alpha=\frac ab$ with integers $a$ and $b\ge1$, then every number $q\alpha-p$ that is not $0$ has at least the absolute value $\frac1b$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: nt.approx.dirichlet
+  reason: It gives the direction from irrational to close multiples.

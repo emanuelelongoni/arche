@@ -1,0 +1,26 @@
+id: nt.irrational.lcm-upper
+kind: statement
+cluster: nt-irrational
+status: draft
+title: An upper bound for the least common multiple of the first integers
+gist: The least common multiple of the numbers from one to n is at most a power of a number slightly larger than
+  three, for all large n.
+body: |-
+  Let $d_n$ be the least common multiple of $1,2,\ldots,n$, with $d_0=1$.
+
+  (a) For $n\ge1$ the number
+  $$M_n=\frac{n!}{\lfloor\frac n2\rfloor!\,\lfloor\frac n3\rfloor!\,\lfloor\frac n7\rfloor!\,\lfloor\frac n{42}\rfloor!}$$
+  is an integer, and $d_n$ divides $M_n\,d_{\lfloor n/42\rfloor}$.
+
+  (b) $d_n\le3.1^n$ for all sufficiently large $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.elementary-primes.chebyshev
+  reason: That theorem gives a lower bound, from the integral of a polynomial.
+- relation: illuminates
+  target: nt.irrational.eg-two-to-one
+  reason: The numbers two, three, seven and forty-two are its first denominators and the missing piece.

@@ -1,0 +1,237 @@
+title: Irrational and transcendental numbers
+question: How does one prove that a number is irrational?
+answer: >-
+  No integer lies strictly between $0$ and $1$. If $\alpha$ is a fraction with the denominator $b$, then every number $q\alpha-p$ with integers $p,q$ is a multiple of $\frac1b$. So one looks for such numbers that are not $0$ and as small as one likes. For roots they are powers, for $e$ and $\pi$ they are integrals. Each time one of three things is hard. The numbers must be built from integers, they must not be $0$, and they must be small.
+belongs: >-
+  A reading belongs if it proves that given numbers are irrational or satisfy no equation with integer coefficients. How well the best fractions imitate a number belongs to the inquiry on continued fractions, and better bounds for algebraic numbers to Thue's theorem.
+readings:
+  - id: why-root-integer-or-irrational
+    question: Why is the square root of two not a fraction?
+    role: spine
+    answer: >-
+      The powers of $\sqrt2-1$ have the form $a+b\sqrt2$ with integers $a,b$, and they tend to $0$ without being $0$. If $\sqrt2$ were a fraction, such numbers could not be smaller than one over its denominator. The same argument works for every equation with integer coefficients whose leading coefficient is $1$. Its rational solutions are integers.
+    opening: >-
+      $3363-2378\sqrt2=0.000148\ldots$ This number is $(\sqrt2-1)^{10}$. If $\sqrt2$ were a fraction with the denominator $b$, could the number be smaller than $\frac1b$? And what about $(\sqrt2-1)^{100}$?
+    able:
+      - prove that the real solution $1.3247\ldots$ of $x^3=x+1$ is irrational
+      - write the powers of $\sqrt3-1$ as $a+b\sqrt3$ and conclude that $\sqrt3$ is irrational
+      - say what one has to find in order to prove by size that a number is irrational
+    needs:
+      nearness/what-distances-say: Powers of a number between $0$ and $1$ tend to $0$.
+    helps:
+      division/why-one-factorisation: The other proof, by exponents of primes. It is compared with this one at the end.
+    atoms: [nt.approx.root-two, nt.irrational.test, nt.approx.rational-root, nt.approx.root-n]
+    shows:
+      proofs: [nt.approx.root-two.proof-by-small-powers, nt.irrational.test.proof, nt.approx.rational-root.proof-by-small-powers]
+      compares: [nt.approx.root-two.comparison]
+    leaves:
+      nt.approx.dirichlet: It gives the direction of the test that this inquiry does not use. It belongs to continued fractions.
+    leads:
+      irrational/how-fast-must-a-sum-be: Fractions that come close prove nothing. What if they come very close, very fast?
+      irrational/what-about-e-pi: The number $e$ is given by a sum and by no equation. Where does one find small numbers then?
+      irrational/which-numbers-not-algebraic: The test looks at $q\alpha-p$. What does one learn from $f(\frac pq)$ for a polynomial $f$?
+      spread/they-come-near-every-place: The numbers $q\alpha-p$ with integers $p,q$ form a group. For an irrational $\alpha$ it comes near every place of the line.
+    note: >-
+      The wrong turn is "fractions come as near to $\sqrt2$ as one likes, so it is none itself". The fractions $\frac3{10},\frac{33}{100},\frac{333}{1000}$ come as near to $\frac13$ as one likes. One has to multiply by the denominator first. Then the distance to the next integer is $\frac13$ every time and does not shrink. Tell this before the test, so that the reader sees why the test speaks of $q\alpha-p$ and not of $\alpha-\frac pq$.
+      The proof that teaches most is nt.approx.rational-root.proof-by-small-powers. Before it let the reader try $2X-1$ and find the step that breaks. The powers of $\frac12$ need new denominators. In nt.irrational.test only the easy direction is used in this inquiry. The other one rests on Dirichlet's theorem, which is quoted and belongs to continued fractions.
+      The picture is the line with the marks $\frac kb$, and the powers of $\sqrt2-1$ that fall into the gap beside $0$. Problem: x.nt.approx.logarithm. There an equation between integers decides and nothing is small, so not every proof is of this kind.
+
+  - id: how-fast-must-a-sum-be
+    question: Is the sum of a very fast series irrational?
+    role: tangent
+    answer: >-
+      Speed alone proves nothing, since $\frac12+\frac13+\frac17+\frac1{43}+\cdots=1$. But this sum stands at a border. Suppose that after each denominator $a$ the next one is at least $a^2-a+1$. Then the sum is rational only if from some place on it is exactly that.
+    opening: >-
+      The sum $\frac12+\frac13+\frac17+\frac1{43}+\frac1{1807}+\frac1{3263443}$ of six terms differs from $1$ by $9\cdot10^{-14}$. The first seven terms of the series for $e$ still leave an error of $2\cdot10^{-4}$. Continued without end, one of the two sums is a fraction. Which one would you guess?
+    able:
+      - decide with the theorem whether $\frac12+\frac14+\frac1{16}+\frac1{256}+\cdots$ is rational
+      - tell for a given series of unit fractions whether the theorem says anything about it
+      - calculate what is missing after $n$ terms of the sum $\frac12+\frac13+\frac17+\cdots$
+    needs:
+      series/which-tests-decide: What the sum of an infinite series is, and telescoping sums.
+    helps:
+      irrational/why-root-integer-or-irrational: What misses the sum has to be multiplied by the denominator.
+    atoms: [nt.irrational.unit-fractions]
+    shows:
+      proofs: [nt.irrational.unit-fractions.proof]
+      examples: [nt.irrational.eg-two-to-one]
+    leads:
+      irrational/which-denominator-can-be-paid: The numbers $2,3,7,42$ come back there and bound a least common multiple.
+      primes-first/why-they-never-end: Each of the numbers $2,3,7,43,1807$ is the product of the earlier ones plus one, as in Euclid's proof.
+    note: >-
+      The wrong turn is "the faster, the more irrational". In the example what is missing after $n$ terms is exactly one unit of the common denominator, and never less. The proof that teaches most is the only one. Positive integers cannot fall for ever. So in the end they stand still, and standing still is the exceptional case.
+      The series for $e$ is not reached by the theorem, because its denominators grow too slowly. It is irrational by the argument of series/what-e. So the theorem does not decide everything. For $\sum\frac1{2^{2^n}+1}$ the theorem is silent too, since the next denominator is too small by $2^{2^n}$. That sum is irrational by another theorem (Golomb, 1963), which is quoted. A more general theorem for sums of $\frac{b_n}{a_n}$ is due to Badea (1987).
+      The picture is a bar of length one. A half, a third and a seventh are filled in, and the hole that is left is always one brick of the wall. Problem: x.nt.irrational.numerators.
+
+  - id: what-about-e-pi
+    question: Why are the powers of $e$ and the number $\pi$ irrational?
+    role: spine
+    answer: >-
+      The partial sums of the series for $e^3$ are not good enough. What is missing, times the denominator, does not become small. Integrals of $f(x)e^{sx}$ and $f(x)\sin\pi x$ give better numbers, if the polynomial $f$ vanishes to a high order at both ends and all its derivatives there are integers. So $e^r$ is irrational for every rational $r\ne0$, and $\pi$ and $\pi^2$ are irrational.
+    opening: >-
+      One proves that $e$ is irrational by multiplying what is missing after the member $\frac1{q!}$ by $q!$. The result is less than $\frac1q$. Do the same for $e^2=\sum\frac{2^k}{k!}$. The results for $q=1,2,3,4,5,6$ are $4.4$, $4.8$, $6.3$, $9.3$, $14.7$, $24.1$. They grow, and the proof is dead. But $1001e-2721=0.00011\ldots$ and $576e^2-4256=0.096\ldots$ Where do such numbers come from?
+    able:
+      - prove that $e^3$ and $\ln2$ are irrational
+      - explain why the zeros of $f$ at both ends give integers, although $f$ has the denominator $n!$
+      - carry the proof for $e^s$ over to the sine and $\pi$
+    needs:
+      irrational/why-root-integer-or-irrational: For a fraction with the denominator $b$ the numbers $q\alpha-p$ are multiples of $\frac1b$.
+      series/what-e: The series of $e$, and the first proof that $e$ is irrational.
+      riemann-integral/what-can-calculated: Integration by parts, and integrals from antiderivatives.
+    atoms: [nt.approx.e, nt.irrational.exponential, nt.approx.pi, nt.irrational.pi-squared]
+    shows:
+      proofs: [nt.irrational.exponential.proof, nt.irrational.pi-squared.proof]
+    leaves:
+      ana.series.basel: That the reciprocal squares add up to a sixth of the square of pi is quoted.
+      nt.approx.e-squared: It rescues the first proof for one single power.
+    leads:
+      irrational/why-is-e-no-root: The powers $e,e^2,e^3$ are irrational one by one. Can a combination of several of them be $0$?
+      irrational/which-denominator-can-be-paid: These proofs leave integers at the ends. What if the integral leaves fractions?
+      continued/what-continued-fraction-e: Integrals of the same kind give all digits of the continued fraction of $e$.
+    note: >-
+      The wrong turn stands in the opening on purpose. The terms $2^k$ outweigh what the factorial gains. For $e^2$ alone there is a rescue, since one may write $ae=be^{-1}$, as in nt.approx.e-squared. That is a margin note. It does not serve $e^3$.
+      The proof that teaches most is nt.irrational.exponential.proof. Take $s=1$ first. The first four numbers are $3-e$, $7e-19$, $193-71e$ and $1001e-2721$, up to the sign. Then let the reader say what changes for the sine. The proof for $\pi^2$ is the same with two derivatives in each step. Show it, and quote that $\pi$ is irrational as a consequence. The proof of nt.approx.pi by itself becomes a link. The sum $1+\frac14+\frac19+\cdots$ is $\frac{\pi^2}6$, so it is irrational. Quote the value.
+      The picture shows the graphs of $\frac{x^n(1-x)^n}{n!}$ for $n=1,2,3$. They are flat at both ends and sink. Problem: x.nt.approx.cosine.
+
+  - id: which-numbers-not-algebraic
+    question: Can a number be too close to fractions?
+    role: spine
+    answer: >-
+      An irrational root of a polynomial of degree $d$ with integer coefficients stays at least $\frac c{q^d}$ away from every fraction $\frac pq$. So a number that comes closer than every power of the denominator allows is no root of any such polynomial. This gives numbers that are not algebraic, but not all of them, and not $e$.
+    opening: >-
+      Write $\sqrt2-1=0.41421356\ldots$ and deal its decimals out in blocks that end at the places $1,5,23,119,\ldots$ The first part is $0.4\,0000\,356237309504880168\,000\ldots$ and the second is $0.0\,1421\,000000000000000000\,8724\ldots$ Their sum solves the equation $x^2+2x=1$. Can you find an equation for one of the two parts?
+    able:
+      - show that $\sum_{k\ge1}2^{-k!}$ is no root of a polynomial with integer coefficients
+      - find a number $c>0$ with $|\sqrt2-\frac pq|\ge\frac c{q^2}$ for all fractions
+      - write a given real number as a sum of two numbers that are not algebraic
+    needs:
+      irrational/why-root-integer-or-irrational: A fraction that is not $0$ is at least one over its denominator.
+    helps:
+      sizes/what-always-larger: That there are far more real numbers than algebraic ones, without naming one.
+    atoms: [nt.approx.liouville, nt.approx.liouville-number, nt.irrational.liouville-numbers, nt.irrational.two-liouville]
+    shows:
+      terms: [nt.irrational.liouville-numbers]
+      proofs: [nt.approx.liouville.proof, nt.irrational.two-liouville.proof]
+      refutes: [nt.approx.false-cube]
+      examples: [nt.approx.false-cube.witness]
+    leads:
+      irrational/why-is-e-no-root: The number $e$ is not close enough to fractions for this argument. How does one show that it solves no equation?
+      thue/why-there-finitely-many-solutions: The exponent $d$ is far too large. Making it smaller bounds the number of solutions of equations.
+    note: >-
+      The wrong turn is "a number that is not algebraic must be far from all fractions". It is the reverse. Algebraic numbers keep their distance, and here being close is the proof. A second one is "then $e$ is caught too". Say only that the partial sums of its series are not close enough, and that the digits of its continued fraction show that no fractions are.
+      Begin with $\sqrt2$, where $|p^2-2q^2|\ge1$ does everything. The proof that teaches most is nt.approx.liouville.proof. It is the first page again, with $f(\frac pq)$ in place of $q\alpha-p$. Then the sum of two Liouville numbers, for the pleasure. The two parts in the opening are Liouville numbers or rational. If one were rational, the other would be irrational and algebraic, or rational too, and both are impossible. Let the reader do this.
+      The picture is two combs whose teeth fill each other's gaps, and below them the comb of $\sum10^{-k!}$. In the study of maps near a fixed point the condition of keeping a distance from fractions decides whether the map is a rotation in other coordinates. The theorem is ana.conformal.siegel, and Liouville's inequality is its hypothesis. That is a margin note. Problem: is $\sum_{k\ge1}10^{-2^k}$ shown to be transcendental by its partial sums? The answer is no, because for $q=10^{2^n}$ the error is a little more than $q^{-2}$.
+
+  - id: why-is-e-no-root
+    question: Why does $e$ satisfy no equation with integer coefficients?
+    role: spine
+    answer: >-
+      One list of integers $F(0),F(1),\ldots,F(n)$ serves all powers at once. The quotient $\frac{F(k)}{F(0)}$ is nearly $e^k$. If $a_0+a_1e+\cdots+a_ne^n=0$, then $a_0F(0)+\cdots+a_nF(n)$ would be an integer near $0$. It is not $0$, because a prime divides all terms but the first.
+    opening: >-
+      $8e^2-28e+17=0.00056\ldots$ Is there an equation that is exactly true? Take the three integers $6272$, $17049$, $46344$. Then $\frac{17049}{6272}=2.71827\ldots$ and $\frac{46344}{6272}=7.38903\ldots$ One denominator serves $e$ and $e^2$. And $3$ divides the second and the third number, but not the first. What can one do with this?
+    able:
+      - calculate the numbers $F(0)$ and $F(1)$ for a small prime and compare their quotient with $e$
+      - prove with the scheme that $e$ is no solution of $x^2-3x+1=0$
+      - explain where the proof uses that the prime is large
+    needs:
+      irrational/what-about-e-pi: The combination of derivatives $F$, whose values at the ends come out of an integral.
+      irrational/which-numbers-not-algebraic: What an algebraic and a transcendental number is.
+      primes-first/why-they-never-end: There are primes larger than any given number.
+    atoms: [nt.transc.e]
+    shows:
+      proofs: [nt.transc.e.proof]
+      examples: [nt.irrational.eg-hermite]
+      refutes: [nt.transc.false-sum]
+    leads:
+      irrational/what-did-lindemann-weierstrass-prove: The exponents were integers. What if they are roots themselves?
+      seen-from-below/one-equation-or-none: For rational numbers $e$ behaves like a variable. The sums, products and quotients that one can form with it are the rational functions.
+    note: >-
+      The wrong turn is "take the integral of the page on $e^s$, it is small and an integer". There the integrand was positive. Here the terms $a_kI(k)$ have different signs, and their sum could be $0$, which is a small integer too. One needs a reason for "not $0$" that is not size.
+      Do the case of two powers with the prime $3$ and the numbers of the opening first. There $17\cdot6272-28\cdot17049+8\cdot46344=4$. This is not $0$ modulo $3$, and one can see it without calculating the sum. Then ask before the second step of the proof for a polynomial whose derivatives at $1,\ldots,n$ are all divisible by $p$, while exactly one at $0$ is not. The reader can find the exponents $p-1,p,\ldots,p$. The proof in the catalogue uses the integral from $0$ to $k$ of $e^{k-u}f(u)$. Say how it is related to the integral of the page before.
+      The picture is the table of the derivatives of $f$ at $0,1,2$. All cells that $3$ divides are grey, and one cell is black. Problem: x.nt.transc.e-plus-pi. In December 2026 a proof was published that $e+\pi$ is transcendental. It follows from a proof of Schanuel's conjecture which was found by a computer system and whose formal version was checked by others. Look up the state of this before writing the page.
+
+  - id: what-did-lindemann-weierstrass-prove
+    question: Why can one not square the circle?
+    role: tangent
+    answer: >-
+      Every length that can be drawn with straightedge and compass is algebraic. If $\sqrt\pi$ were algebraic, so would be $i\pi$. But $e^{i\pi}+1=0$, and powers of $e$ with different algebraic exponents satisfy no linear equation with algebraic coefficients, except the one whose coefficients are all $0$.
+    opening: >-
+      Look at the curve $y=e^x$ and search for points whose two coordinates are algebraic. $(0,1)$ is one. There is no other on the whole curve. On $y=\sin(x+1)$ there is also just one. Which?
+    able:
+      - decide whether $\cos1$, $\ln3$, $e^{\sqrt2}+1$ and $\pi^2-\pi$ are algebraic
+      - explain why the proof for $e^{\sqrt2}$ takes both roots of $2$
+    needs:
+      irrational/why-is-e-no-root: The proof for $e$, with a prime and a polynomial.
+      constructible/what-each-stroke-pencil-solve: Each new point of a drawing solves an equation of degree at most two over the earlier ones.
+      seen-from-below/why-sums-stay-algebraic: Sums and products of algebraic numbers are algebraic.
+    helps:
+      whole-numbers/which-numbers-are-whole: The general proof, which is only sketched, replaces integers by algebraic integers.
+      galois/why-nothing-lost-either-direction: The general proof takes all conjugates of the exponents at once.
+    atoms: [nt.transc.lindemann-weierstrass, nt.irrational.root-exponent, nt.transc.values]
+    shows:
+      proofs: [nt.irrational.root-exponent.proof, nt.transc.values.proof]
+    leads:
+      constructible/which-lengths-out-reach: The other Greek problems fail by a degree. Here there is no degree at all.
+      thue/how-polynomial-made-vanish: There too one chooses a polynomial that vanishes to a high order. It is found by counting and not by a formula.
+    note: >-
+      The wrong turn is "take Hermite's proof and put $\sqrt2$ in place of $1$". The value $F(\sqrt2)$ is no integer, but of the form $u+v\sqrt2$, and the first page showed that such numbers can be very small without being $0$. The cure is to take both roots of $2$. Then $F(\sqrt2)+F(-\sqrt2)=2u$ is an integer. This is the proof that teaches most, and it is shown in full. For the general theorem name the three new steps, which are the product over all conjugates, algebraic integers in place of integers, and one polynomial for each exponent. The proof itself is behind a fold.
+      The circle needs only that $i\pi$ is not algebraic. The equation is $e^{i\pi}+e^0=0$ with the exponents $i\pi$ and $0$. Say where $i$ comes in. The number $i$ is algebraic, so $\pi$ would be algebraic together with $i\pi$. The theorem of Lindemann and Weierstrass says nothing about $e+\pi$, since $\pi$ is no algebraic exponent.
+      The picture is the curve $y=e^x$ with its one marked point. Problem: x.nt.transc.graph.
+
+  - id: which-denominator-can-be-paid
+    question: When is a small integral small enough?
+    role: tangent
+    answer: >-
+      With the right polynomials $P_n$ the integral of $\frac{P_n(x)}{1+x}$ from $0$ to $1$ is $a_n\ln2-b_n$, and the denominator of $b_n$ divides the least common multiple $d_n$ of $1,\ldots,n$. The integral is less than $0.172^n$, and $d_n$ is at most $3.1^n$ for large $n$. So the product tends to $0$. With other polynomials the denominators win.
+    opening: >-
+      $3\ln2-2=0.079\ldots$ and $26\ln2-18=0.022\ldots$ and $378\ln2-262=0.0096\ldots$ and $3852\ln2-2670=0.0029\ldots$ Four integrals gave these numbers, but only after multiplication by $1$, $2$, $6$ and $12$, to remove fractions. How do these factors go on, and will the numbers stay small?
+    able:
+      - calculate the combination $13\ln2-9$ from the polynomial $P_2$
+      - decide from two rates of growth whether a proof of this kind works
+      - bound the least common multiple with the fractions $\frac12,\frac13,\frac16$ and compare the result with $3.1^n$
+    needs:
+      irrational/what-about-e-pi: Integration by parts with a polynomial that vanishes at both ends to a high order.
+      primes-first/what-binomial-coefficient-know-about: The exponent of a prime in a factorial.
+    helps:
+      primes-first/how-many-there-up-x: The same least common multiple is bounded from below there, also by an integral.
+      irrational/how-fast-must-a-sum-be: The denominators $2,3,7$ and the piece $\frac1{42}$ that is left.
+    atoms: [nt.irrational.log-two, nt.irrational.lcm-upper]
+    shows:
+      proofs: [nt.irrational.log-two.proof, nt.irrational.lcm-upper.proof]
+    leaves:
+      nt.elementary-primes.chebyshev: It shows that the least common multiple is large. Here it must not be too large.
+    leads:
+      irrational/why-zeta3-irrational: The same race for the sum of the reciprocal cubes, where it is much closer.
+      orthogonal-polys/how-orthogonality-make-recursion: The polynomials $P_n$ are Legendre's, moved to the interval from $0$ to $1$. That one can integrate by parts $n$ times makes them orthogonal to all polynomials of smaller degree.
+    note: >-
+      Say at the beginning that $\ln2$ is known to be irrational from an earlier page. This page is there for the method, because the next one has no other.
+      The wrong turn is to use $x^n(1-x)^n$ once more. The integral of $\frac{x^n(1-x)^n}{1+x}$ is less than $4^{-n}$, but the degree is $2n$, so the denominators are only known to divide $d_{2n}$. The products for $n=1,\ldots,7$ are $0.23$, $0.27$, $0.29$, $0.90$, $0.61$, $1.55$, $4.70$. Differentiating $n$ times halves the degree and loses nothing in size.
+      The proof that teaches most is the bound for $d_n$. The numbers $\frac12,\frac13,\frac17,\frac1{42}$ add up to $1$, so the quotient of factorials grows only like a power. And every prime power between $\frac n{42}$ and $n$ divides it. Show the function $\lfloor x\rfloor-\lfloor\frac x2\rfloor-\lfloor\frac x3\rfloor-\lfloor\frac x7\rfloor-\lfloor\frac x{42}\rfloor$ in a graph up to $42$. The last step, which repeats the bound, can stand in a fold. Hanson proved $d_n<3^n$ in 1972 with more of these numbers, which is quoted. With $\frac12,\frac13,\frac16$ one gets a rate just above $3.36$.
+      The picture has a logarithmic scale. $\ln d_n$ is a staircase, and above it stands the line $n\ln5.82$.
+
+  - id: why-zeta3-irrational
+    question: Why is $1+\frac18+\frac1{27}+\frac1{64}+\cdots$ irrational?
+    role: bridge
+    answer: >-
+      Call the sum $\zeta(3)$. There are integrals $I_n=a_n\zeta(3)-b_n$ that are positive and at most a constant times $33.9^{-n}$. The numbers $a_n$ and $d_n^3b_n$ are integers, where $d_n$ is the least common multiple of $1,\ldots,n$. For large $n$ the factor $d_n^3$ is at most $29.8^n$. So the denominators lose, by a narrow margin.
+    opening: >-
+      Add the first hundred reciprocal cubes. The error is $5\cdot10^{-5}$, and the least common multiple of $1,\ldots,100$ has $41$ digits. The fraction $\frac{351}{292}$ is nearer to the sum, with an error of $2\cdot10^{-6}$. The partial sums need $487$ terms for that. Where does such a fraction come from, and is there one for every $n$?
+    able:
+      - derive the combination $10\zeta(3)-12$ from the polynomial $1-2x$
+      - say which inequality fails if one of the two bounds is weakened
+      - explain why the partial sums of the series prove nothing
+    needs:
+      irrational/which-denominator-can-be-paid: The polynomials $P_n$, the bound for $d_n$ and the largest value of $\frac{s(1-s)}{1+s}$.
+      limit-integral/may-one-integrate-either-order: The order of integration may be changed if the integrand is positive.
+      limit-integral/what-three-theorems: A series of positive functions may be integrated term by term.
+    atoms: [nt.approx.zeta-three, nt.approx.zeta-three-integrals, nt.irrational.beukers-bound, comb.hypergeometric.apery, comb.hypergeometric.finite]
+    shows:
+      proofs: [nt.approx.zeta-three-integrals.proof, nt.irrational.beukers-bound.proof, nt.approx.zeta-three.proof-without-the-prime-number-theorem]
+      examples: [nt.approx.eg-zeta-three]
+    leads:
+      closed-forms/how-machine-prove-identity: The numbers $a_n$ satisfy a recurrence. A machine finds the proof, and anyone can check it by multiplying out.
+    note: >-
+      The wrong turn is "these fractions are so good that we are done". With the bound $27^{-n}$ of nt.approx.zeta-three-integrals and $d_n\le3.1^n$ one is not done, since $29.8>27$. With $4^n$ for $d_n$ one is not done either, since $64>33.9$. Both bounds must be sharp enough, and the reader has already done one of them.
+      Show the first two steps of the proof for the integrals in full, because there $\zeta(3)$ and $d_n^3$ come from. For $n=1$ they give $10\zeta(3)-12$. The integrations by parts in three variables can stand in a fold. The proof that teaches most is the bound. For fixed $xy$ the third variable has a largest value, and what remains is the square of the function that decided the race for $\ln2$. The old proof with the prime number theorem is a link.
+      The picture is the race of the page before, with the rates $29.8$ and $33.9$, and $27$ as the one that would lose. Beside it stands the cube with the point $x=y=\sqrt2-1$, $w=\frac1{\sqrt2}$, where the quotient is largest. Apéry found the fractions in 1978 through the recurrence, and Beukers the integrals. The recurrence and the growth of $a_n$ are quoted.
+      On what came after. Which numbers $\zeta(5),\zeta(7),\ldots$ are irrational was open for a long time. In 2026 a proof for $\zeta(5)$ was published (Fauzan) and checked by computer in two systems, and more has been claimed since. Look up the state before writing the page, and do not write that it is open. Problem: how large may $c$ be, if a bound $d_n\le c^n$ for large $n$ is to be enough? The answer is every $c$ with $c^3<17+12\sqrt2$, so up to $3.238$. With the bound $27^{-n}$ one would need $c<3$.

@@ -310,6 +310,63 @@ theorem normalSubgroups :
     have h := (inspect hm).mp (transport iso.some d)
     omega
 
+-- The invariant proof only needs the upper bounds 2 (odd) and 4 (even).
+private lemma invariantProd (e : (G × F) ≃* D n) :
+    Nat.card (center G) * Nat.card (center F) = Nat.card (center (D n)) ∧
+    (_root_.commutator G).index * (_root_.commutator F).index = (_root_.commutator (D n)).index := by
+  constructor
+  · rw [← map_center_eq e, card_map_of_injective (f := e.toMonoidHom) e.injective,
+      center_prod, Nat.card_congr (prodEquiv (center G) (center F)).toEquiv, Nat.card_prod]
+  · have eq : _root_.commutator (G × F) = (_root_.commutator G).prod (_root_.commutator F) := by
+      exact (by rw [← commutator_prod_prod, top_prod_top]; rfl :
+        _root_.commutator (G × F) = (⁅⊤,⊤⁆ : Subgroup G).prod (⁅⊤,⊤⁆ : Subgroup F))
+    rw [← map_commutator_of_surjective (f := e.toMonoidHom) e.surjective,
+      index_map_equiv,eq,index_prod]
+
+private lemma derivedTwo : (r 1 : D n)^2 ∈ _root_.commutator (D n) := by
+  have eq : (r 1 : D n)^2 = ⁅r 1, sr 0⁆ := by
+    simp [commutatorElement_def]
+    ring_nf
+  rw [eq]
+  exact commutator_mem_commutator (mem_top _) (mem_top _)
+
+private lemma abLower [NeZero n] (h : H ≠ ⊥) : 2 ≤ (_root_.commutator H).index := by
+  by_contra! hsmall
+  have pos := index_ne_zero (H := _root_.commutator H)
+  have full := index_eq_one.mp (show (_root_.commutator H).index = 1 by omega)
+  have le : _root_.commutator H ≤ (rot n).subgroupOf H := by
+    refine Subgroup.commutator_le.mpr ?_
+    rintro ⟨x,hx⟩ _ ⟨y,hy⟩ _
+    change x * y * x⁻¹ * y⁻¹ ∈ rot n
+    cases x <;> cases y <;> simp only [inv_r,inv_sr,r_mul_r,r_mul_sr,sr_mul_r,sr_mul_sr] <;>
+      exact rotate _
+  rw [full] at le
+  have ab : IsMulCommutative H := by
+    refine ⟨⟨fun a b => Subtype.ext ?_⟩⟩
+    have ax : a.val ∈ rot n := le (mem_top a)
+    have bx : b.val ∈ rot n := le (mem_top b)
+    obtain ⟨i,hi⟩ := mem_zpowers_iff.mp ax
+    obtain ⟨j,hj⟩ := mem_zpowers_iff.mp bx
+    change a.val * b.val = b.val * a.val
+    rw [← hi,← hj,← zpow_add,← zpow_add,add_comm]
+  have := (nontrivial_iff_ne_bot H).mpr h
+  exact top_ne_bot (full.symm.trans ((commutator_eq_bot_iff H).mpr ab))
+
+private lemma abBound [NeZero n] :
+    (_root_.commutator (D n)).index ≤ 2 * n.gcd 2 := by
+  let L := zpowers ((r 1 : D n)^2)
+  have le : L ≤ _root_.commutator (D n) := zpowers_le.mpr derivedTwo
+  have c := L.index_mul_card
+  have sz : Nat.card L = n / Nat.gcd n 2 := by
+    rw [show L = zpowers ((r 1 : D n)^2) from rfl, Nat.card_zpowers,orderOf_pow,orderOf_r_one]
+  rw [sz,DihedralGroup.nat_card] at c
+  have idx : L.index = 2 * Nat.gcd n 2 := by
+    apply Nat.eq_of_mul_eq_mul_right (Nat.div_pos (Nat.le_of_dvd (NeZero.pos n) (Nat.gcd_dvd_left n 2))
+      (Nat.gcd_pos_of_pos_left 2 (NeZero.pos n)))
+    rw [c,mul_assoc,Nat.mul_div_cancel' (Nat.gcd_dvd_left n 2)]
+  rw [← idx]
+  exact Nat.le_of_dvd (Nat.pos_of_ne_zero index_ne_zero) (index_dvd_of_le le)
+
 
 end
 end Arche.Lessons.Astra.SeriesIndecomposableGroups1.Dihedral

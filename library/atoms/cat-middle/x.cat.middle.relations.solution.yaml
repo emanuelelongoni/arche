@@ -11,7 +11,7 @@ body: |-
 
   *Step 2.* In (b) the sum of $R$ and $S$ is $R\cup S$, and only the empty relation has a negative. The arrow with the components $R$ and $S$ relates $x$ to $y$ in the first copy of $Y$ if $(x,y)\in R$, and to $y$ in the second copy if $(x,y)\in S$. Collecting sends both copies of $y$ to $y$. If $R\cup S=\varnothing$, then $R=\varnothing$.
 
-  *Step 3.* For (c) let $R$ be a relation from $X$ to $Y$. Its kernel is the set $K$ of all $x$ that are related to no $y$, with the inclusion in $X$. For a relation $T$ to $X$ with $R\circ T=\varnothing$ has all its values in $K$. Its cokernel is the set of all $y$ to which no $x$ is related. The relation $s$ sends $x$ in the first copy to $x$ in the first copy, and $x$ in the second copy to $x$ in both copies. Each element is related to something, and to each element something is related. So the kernel and the cokernel are empty. If $s$ had an inverse $t$, then $t\circ s$ and $s\circ t$ would be identities. Let $x_1$ and $x_2$ be the copies of an element $x$. Since $s\circ t$ relates $x_2$ to $x_2$ only, some element $u$ with $(x_2,u)\in t$ has $(u,x_2)\in s$. Then $u=x_2$. But $(x_2,x_1)\in s$ too, so $s\circ t$ relates $x_2$ to $x_1$, a contradiction. $\blacksquare$
+  *Step 3.* For (c) let $R$ be a relation from $X$ to $Y$. Its kernel is the set $K$ of all $x$ that are related to no $y$, with the inclusion in $X$. Indeed each relation $T$ to $X$ with $R\circ T=\varnothing$ has all its values in $K$. Its cokernel is the set of all $y$ to which no $x$ is related, and the arrow from $Y$ to it relates each of these $y$ to itself. The relation $s$ sends $x$ in the first copy to $x$ in the first copy, and $x$ in the second copy to $x$ in both copies. Each element is related to something, and to each element something is related. So the kernel and the cokernel are empty. If $s$ had an inverse $t$, then $t\circ s$ and $s\circ t$ would be identities. Let $x_1$ and $x_2$ be the copies of an element $x$. Since $s\circ t$ relates $x_2$ to $x_2$ only, some element $u$ with $(x_2,u)\in t$ has $(u,x_2)\in s$. Then $u=x_2$. But $(x_2,x_1)\in s$ too, so $s\circ t$ relates $x_2$ to $x_1$, a contradiction. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -38,3 +38,12 @@ steps:
   title: Kernels and the shear
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Middle/Relations.lean
+  declaration: Arche.Lessons.Next.N6Middle.Relations.relationsAdd
+  scope: Parts (a), (b) and (c), by the three steps of the prose, in Mathlib's category RelCat of the sets of one
+    universe and their relations. The disjoint union is a product and a sum, c is the identity on it, and hypothesis
+    (i) follows for any choice of products and sums. The sum of (b) is the arrow ∇ ∘ c⁻¹ ∘ (R, S) of the certificate
+    for cat.middle.addition-forced, computed on the disjoint union. In (c) the kernel and the cokernel are the sets
+    of the prose with the inclusion and its converse; the matrix belongs to exactly one relation s, its kernel and
+    cokernel are zero objects, and s is not an isomorphism if X is not empty.

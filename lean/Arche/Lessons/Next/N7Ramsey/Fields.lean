@@ -160,83 +160,38 @@ lemma tables {p n : ℕ} {A B : Finset (ZMod p)} [Fact p.Prime]
   rw [e]
   exact (h.1 _).mp ⟨z, hz, rfl⟩
 
-/-- In a field with `16` elements the powers `1, ζ, ζ², ζ³` of an element of order `5` are linearly
-independent over the field with two elements: a smaller field of characteristic `2` contains no
-element of order `5`. -/
-lemma independent [Fintype F] [Algebra (ZMod 2) F] (h : Fintype.card F = 16) {ζ : F}
-    (one : ζ ≠ 1) (five : ζ ^ 5 = 1) :
-    LinearIndependent (ZMod 2) (fun i : Fin 4 => ζ ^ (i : ℕ)) := by
-  classical
-  let K := IntermediateField.adjoin (ZMod 2) {ζ}
-  have ord : orderOf ζ = 5 := orderOf_eq_prime five one
-  let g : K := IntermediateField.AdjoinSimple.gen (ZMod 2) ζ
-  have ordg : orderOf g = 5 := by
-    rw [← ord, ← IntermediateField.AdjoinSimple.coe_gen (ZMod 2) ζ]
-    exact (orderOf_injective K.val.toMonoidHom Subtype.val_injective g).symm
-  have g0 : g ≠ 0 := by intro z; rw [z, orderOf_zero] at ordg; omega
-  have dF : Module.finrank (ZMod 2) F = 4 := by
-    have := Module.card_eq_pow_finrank (K := ZMod 2) (V := F)
-    rw [h, ZMod.card] at this
-    exact Nat.pow_right_injective le_rfl (this.symm.trans (by norm_num))
-  have cK : Fintype.card K = 2 ^ Module.finrank (ZMod 2) K := by
-    rw [Module.card_eq_pow_finrank (K := ZMod 2) (V := K), ZMod.card]
-  have dvd : 5 ∣ 2 ^ Module.finrank (ZMod 2) K - 1 := by
-    rw [← cK, ← ordg]
-    exact orderOf_dvd_of_pow_eq_one (FiniteField.pow_card_sub_one_eq_one g g0)
-  have pos : 0 < Module.finrank (ZMod 2) K := Module.finrank_pos
-  have le : Module.finrank (ZMod 2) K ≤ 4 := dF ▸ Submodule.finrank_le K.toSubmodule
-  have four : Module.finrank (ZMod 2) K = 4 := by
-    generalize Module.finrank (ZMod 2) K = d at dvd pos le
-    interval_cases d <;> simp_all
-  have deg : (minpoly (ZMod 2) ζ).natDegree = 4 := by
-    rw [← four]
-    exact (IntermediateField.adjoin.finrank (IsIntegral.of_finite (ZMod 2) ζ)).symm
-  have := linearIndependent_pow (K := ZMod 2) ζ
-  rwa [deg] at this
-
-/-- The field with `16` elements. -/
+/-- The field with `16` elements: with `ζ = v / u` both `ζ` and `1 + ζ` have the fifth power `1`,
+and this gives `ζ ^ 3 = 1` and then `ζ = 1`. -/
 lemma sixteen [Fintype F] (h : Fintype.card F = 16) : ¬ Solvable F 3 := by
   rintro ⟨x, y, z, hx, hy, hz, e⟩
   have two : (1 : F) + 1 = 0 := two_eq_zero (k := 4) (by decide) h
-  have char : CharP F 2 := CharTwo.of_one_ne_zero_of_two_eq_zero one_ne_zero
-    (by rw [← one_add_one_eq_two]; exact two)
-  let alg : Algebra (ZMod 2) F := ZMod.algebra F 2
   have cube {x : F} (hx : x ≠ 0) : (x ^ 3) ^ 5 = 1 := by
     have := FiniteField.pow_card_sub_one_eq_one x hx
     rw [h] at this
     rw [← pow_mul]; exact this
-  let ζ := y ^ 3 / x ^ 3
   have x3 : x ^ 3 ≠ 0 := pow_ne_zero 3 hx
-  have five : ζ ^ 5 = 1 := by simp only [ζ, div_pow, cube hx, cube hy, div_one]
-  have eq : 1 + ζ = z ^ 3 / x ^ 3 := by
-    rw [← e]; simp only [ζ]; field_simp
+  obtain ⟨ζ, hζ⟩ : ∃ ζ, ζ = y ^ 3 / x ^ 3 := ⟨_, rfl⟩
+  have eq : 1 + ζ = z ^ 3 / x ^ 3 := by rw [← e, hζ, add_div, div_self x3]
+  have five : ζ ^ 5 = 1 := by rw [hζ, div_pow, cube hx, cube hy, div_one]
+  have five' : (1 + ζ) ^ 5 = 1 := by rw [eq, div_pow, cube hx, cube hz, div_one]
   have one : ζ ≠ 1 := by
     intro h1
     rw [h1, two] at eq
     exact div_ne_zero (pow_ne_zero 3 hz) x3 eq.symm
-  have ind := independent h one five
-  -- `ζ` generates the group of the five cubes
-  have : NeZero (orderOf ζ) := ⟨by rw [orderOf_eq_prime five one]; decide⟩
-  obtain ⟨j, hj, ej⟩ := (IsPrimitiveRoot.orderOf ζ |>.eq_pow_of_pow_eq_one (ξ := 1 + ζ) (by
-    rw [orderOf_eq_prime five one, eq, div_pow, cube hz, cube hx, div_one]))
-  rw [orderOf_eq_prime five one] at hj
-  have rel : ζ ^ 4 = 1 + ζ + ζ ^ 2 + ζ ^ 3 := by
-    have : (ζ - 1) * (1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4) = 0 := by linear_combination five
-    have := (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr one)
-    linear_combination this - (1 + ζ + ζ ^ 2 + ζ ^ 3) * two
-  -- the independence, written out
-  have no (a b c d : ZMod 2) (s : algebraMap (ZMod 2) F a + algebraMap (ZMod 2) F b * ζ +
-      algebraMap (ZMod 2) F c * ζ ^ 2 + algebraMap (ZMod 2) F d * ζ ^ 3 = 0) :
-      a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
-    have := Fintype.linearIndependent_iff.mp ind ![a, b, c, d] (by
-      simpa [Fin.sum_univ_four, Algebra.smul_def] using s)
-    exact ⟨this 0, this 1, this 2, this 3⟩
-  interval_cases j
-  · exact absurd (no 0 1 0 0 (by simp only [map_zero, map_one]; linear_combination -ej)).2.1 (by decide)
-  · exact absurd (no 1 0 0 0 (by simp only [map_zero, map_one]; linear_combination -ej)).1 (by decide)
-  · exact absurd (no 1 1 1 0 (by simp only [map_zero, map_one]; linear_combination -ej + ζ ^ 2 * two)).1 (by decide)
-  · exact absurd (no 1 1 0 1 (by simp only [map_zero, map_one]; linear_combination -ej + ζ ^ 3 * two)).1 (by decide)
-  · exact absurd (no 0 0 1 1 (by simp only [map_zero, map_one]; linear_combination ej - rel)).2.2.1 (by decide)
+  have fourth : (1 + ζ) ^ 4 = 1 + ζ ^ 4 := by
+    linear_combination (2 * ζ + 3 * ζ ^ 2 + 2 * ζ ^ 3) * two
+  have sum : 1 = ζ + ζ ^ 4 := calc
+    1 = (1 + ζ ^ 4) * (1 + ζ) := by rw [← fourth, ← pow_succ, five']
+    _ = 1 + ζ + ζ ^ 4 + ζ ^ 5 := by ring
+    _ = ζ + ζ ^ 4 := by linear_combination five + two
+  -- multiply by `ζ`
+  have mul : ζ = ζ ^ 2 + 1 := by linear_combination ζ * sum + five
+  have zero : 1 + ζ + ζ ^ 2 = 0 := by linear_combination mul + (1 + ζ ^ 2) * two
+  have three : ζ ^ 3 = 1 := by linear_combination (ζ - 1) * zero
+  apply one
+  calc ζ = ζ * ζ ^ 5 := by rw [five, mul_one]
+    _ = (ζ ^ 3) ^ 2 := by ring
+    _ = 1 := by rw [three, one_pow]
 
 /-- The numbers of elements of the finite fields with fewer than `17` elements are prime powers. -/
 lemma sizes [Fintype F] (h : Fintype.card F < 17) :

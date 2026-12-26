@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Square
 
 namespace Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Rectangle
 
@@ -21,7 +21,7 @@ theorem certificate {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (b : Fin m → 
     ext i j
     have col : (fun k => B.map f k j) = v j := by
       funext k
-      simp [B, f, ZMod.natCast_zmod_val]
+      simp [B, f]
     change (A.map f *ᵥ (fun k => B.map f k j)) i = E i j
     rw [col]
     exact congrFun (hv j) i
@@ -45,12 +45,6 @@ theorem certificate {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (b : Fin m → 
     have hi : ∑ j, A i j * u j = d * b i := congrFun hu i
     exact_mod_cast hi
   · intro j
-    rw [← Rat.divInt_eq_div, ← Nat.not_even_iff_odd, even_iff_two_dvd]
-    intro bad
-    have dvd : (2 : ℤ) ∣ d :=
-      dvd_trans (by exact_mod_cast bad : (2 : ℤ) ∣ ((Rat.divInt (u j) d).den : ℤ))
-        (Rat.den_dvd _ _)
-    have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd d 2).mpr (by simpa using dvd)
-    exact one_ne_zero (hd.symm.trans hz)
+    exact Square.oddDen (u j) d (ZMod.intCast_eq_one_iff_odd.mp hd)
 
 end Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Rectangle

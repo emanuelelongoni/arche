@@ -31,9 +31,33 @@ theorem m3 :
 
 end
 
+/-- The pair 2, 3 in the additive integers, compared to any set generating the
+unit ideal in a local ring. -/
+theorem m4 :
+    AddSubgroup.closure ({2, 3} : Set ℤ) = ⊤ ∧
+    AddSubgroup.closure ({2} : Set ℤ) ≠ ⊤ ∧
+    AddSubgroup.closure ({3} : Set ℤ) ≠ ⊤ ∧
+    ∀ (R : Type*) [CommRing R] [IsLocalRing R] (s : Set R),
+      Ideal.span s = ⊤ → ∃ x ∈ s, Ideal.span {x} = ⊤ := by
+  have alone (n : ℤ) (h : ¬ n ∣ 1) : AddSubgroup.closure ({n} : Set ℤ) ≠ ⊤ := by
+    intro ht
+    have le : AddSubgroup.closure ({n} : Set ℤ) ≤ AddSubgroup.zmultiples n :=
+      AddSubgroup.closure_le.mpr (Set.singleton_subset_iff.mpr (Int.mem_zmultiples_iff.mpr dvd_rfl))
+    rw [ht] at le
+    exact h (Int.mem_zmultiples_iff.mp (le (show (1 : ℤ) ∈ (⊤ : AddSubgroup ℤ) from trivial)))
+  refine ⟨?_, alone 2 (by decide), alone 3 (by decide), ?_⟩
+  · let H := AddSubgroup.closure ({2, 3} : Set ℤ)
+    have one : (1 : ℤ) ∈ H := by
+      rw [show (1 : ℤ) = 3 - 2 by decide]
+      exact H.sub_mem (AddSubgroup.subset_closure (by simp)) (AddSubgroup.subset_closure (by simp))
+    apply eq_top_iff.mpr
+    intro x _
+    simpa using H.zsmul_mem one x
+  · intro R _ _ s hs
+    by_contra! h
+    have le : Ideal.span s ≤ maximalIdeal R := Ideal.span_le.mpr fun x hx =>
+      show ¬ IsUnit x from fun hu => h x hx (Ideal.span_singleton_eq_top.mpr hu)
+    rw [hs] at le
+    exact (inferInstance : (maximalIdeal R).IsMaximal).ne_top (top_unique le)
+
 end Arche.Lessons.Astra.ClaimsDevRingNearFewestHundredColumns1.Local
-#check IsLocalRing.mem_maximalIdeal
-#check Ideal.span_singleton_eq_top
-#check AddSubgroup.zsmul_mem
-#check AddSubgroup.closure_singleton
-#check Int.mem_zmultiples_iff

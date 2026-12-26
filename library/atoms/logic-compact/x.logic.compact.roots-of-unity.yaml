@@ -1,0 +1,33 @@
+id: x.logic.compact.roots-of-unity
+kind: problem
+cluster: logic-compact
+status: draft
+title: All roots of unity, or only two
+gist: Choose the ultrafilter so that the field of all primes contains roots of unity of every order, or none beyond
+  plus and minus one.
+body: |-
+  As in [[logic.compact.eg-primes-vote]] let $F$ be the ultraproduct of the fields $\mathbb F_p$ with respect to an ultrafilter that contains no finite set.
+
+  (a) Show that the ultrafilter can be chosen such that for every $n\ge1$ there is an element of order $n$ in the multiplicative group of $F$.
+
+  (b) Show that it can be chosen such that $1$ and $-1$ are the only elements of finite order in this group.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.eg-primes-vote
+  capability: read
+  reason: The fields with p elements vote.
+- atom: nt.primes.one-mod-n
+  capability: apply
+  reason: Primes with the remainder one.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: Primes with the remainder minus one.
+exercises:
+- atom: logic.models.los
+  capability: apply
+cue: named
+difficulty:
+- idea

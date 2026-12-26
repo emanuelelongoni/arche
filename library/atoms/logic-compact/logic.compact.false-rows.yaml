@@ -1,0 +1,22 @@
+id: logic.compact.false-rows
+kind: refuted-claim
+cluster: logic-compact
+status: draft
+title: Does the compactness of products prove it all?
+gist: It is claimed that every assignment of yes and no to the sentences that respects "and", "or", "if" and "not"
+  comes from a structure.
+body: Let $v$ give each sentence of a language the value yes or no. Suppose that $\bot$ gets no, that $\varphi\wedge\psi$
+  gets yes exactly if both get yes, $\varphi\vee\psi$ exactly if at least one gets yes, and $\varphi\to\psi$ exactly
+  if $\varphi$ gets no or $\psi$ gets yes. Then there is a structure in which exactly the sentences with the value
+  yes are true.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: Truth in a structure.
+- atom: logic.compact.space-of-theories
+  capability: read
+  reason: The space whose points come from structures.

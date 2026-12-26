@@ -1,0 +1,31 @@
+id: grp.quiet.lamps
+kind: statement
+cluster: grp-quiet
+status: draft
+title: A circle of lamps
+gist: The group of a circle of n lamps with p states each, together with the turns of the circle, is nilpotent exactly
+  if n is a power of p, and then its class is n.
+body: |-
+  Let $p$ be a prime number and $n\ge1$. Let $B$ be the set of all functions $f:\mathbb Z/n\to\mathbb Z/p$, with addition, and let $(Tf)(i)=f(i+1)$. Let $W$ be the group of all pairs $(f,s)$ with $f\in B$ and $s\in\mathbb Z/n$ and the product
+  $$(f,s)(g,t)=(f+T^sg,\ s+t).$$
+
+  (a) $W$ is nilpotent if and only if $n$ is a power of $p$. Here $1=p^0$ counts as a power.
+
+  (b) If $n$ is a power of $p$, the class of $W$ is $n$.
+
+  *The lamps.* Let $p=2$. Then $f$ says which of $n$ lamps in a circle are on. The commutator of $f$ with the turn $(0,1)$ or with its inverse is $\pm(Tf-f)$ or $\pm(T^{-1}f-f)$, depending on the convention, and for $p=2$ there is no sign. We take $Tf-f$. So at each tick every lamp compares itself with the next one and is then on exactly if the two were different. By the theorem all patterns go dark if and only if $n$ is a power of $2$, and after $n$ ticks. If only one lamp is on at the start, no smaller number of ticks is enough.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The class counts how often one can take commutators with everything.
+relations:
+- relation: illuminates
+  target: grp.nilpotent.lower-central-series
+  reason: Each term is found by one linear map.
+- relation: uses
+  target: grp.products.wreath-product
+  reason: This is the wreath product of two cyclic groups.

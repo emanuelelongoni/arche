@@ -1,0 +1,47 @@
+id: grp.quiet.area.proof
+kind: proof
+cluster: grp-quiet
+status: draft
+title: A walk that goes round an area
+gist: A product with p factors x and as many inverses, and q factors y and as many inverses, reaches at most the
+  area pq, and nearly square rectangles are enough.
+body: |-
+  *The argument*
+
+  *Step 1.* Multiply a triple $(a,b,c)$ on the right by one factor. A factor $x^{\pm1}$ changes $a$ by $\pm1$ and nothing else. A factor $y^{\pm1}$ changes $b$ by $\pm1$ and $c$ by $\pm a$. So $a$ and $b$ describe a walk in the grid, and $c$ is a sum of the numbers $\pm a$ at the moments of the factors $y^{\pm1}$.
+
+  *Step 2.* Let a word give $z^m$. As $a$ and $b$ are $0$ at the end, it has as many factors $x$ as $x^{-1}$, say $p$, and as many $y$ as $y^{-1}$, say $q$. Let $a_0$ be the smallest and $a_1$ the largest value of $a$ on the way. To get from one to the other one needs at least $a_1-a_0$ factors $x$, or as many factors $x^{-1}$, so $a_1-a_0\le p$. The factors $y$ add at most $qa_1$ to $c$, and the factors $y^{-1}$ add at most $-qa_0$. So
+  $$m\le q(a_1-a_0)\le pq\le\frac{(p+q)^2}4 .$$
+  So $p+q\ge2\sqrt m$, and since $p+q$ is a whole number, $p+q\ge\lceil2\sqrt m\,\rceil$. The word has $2(p+q)$ factors.
+
+  *Step 3.* Let $s=\lceil2\sqrt m\,\rceil$, and let $p=\lfloor s/2\rfloor$ and $q=\lceil s/2\rceil$. Then $pq=\lfloor s^2/4\rfloor\ge m$, because $s^2/4\ge m$ and $m$ is a whole number. So there are $q$ whole numbers $0\le h_1\le h_2\le\dots\le h_q\le p$ with the sum $m$. Go from $a=0$ to $a=p$ with $p$ factors $x$, and on the way put a factor $y$ in at each height $h_1,\dots,h_q$. These add $h_1+\dots+h_q=m$ to $c$. Go back to $a=0$ with $p$ factors $x^{-1}$, and then take $q$ factors $y^{-1}$, which add nothing to $c$. The product is $(0,0,m)=z^m$, and it has $2p+2q=2s$ factors. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.quiet.area
+requires:
+- atom: grp.linear.heisenberg-over-the-integers
+  capability: read
+  reason: The product in coordinates.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Multiply a triple $(a,b,c)$ on the right by one factor.
+  title: What a word does
+- id: s2
+  output: Let a word give $z^m$.
+  title: At least so many
+- id: s3
+  output: Let $s=\lceil2\sqrt m\,\rceil$, and let $p=\lfloor s/2\rfloor$ and $q=\lceil s/2\rceil$.
+  title: So many are enough
+lean:
+  path: lean/Arche/Lessons/Next/N11Quiet/WayToCommutator.lean
+  declaration: Arche.Lessons.Next.N11Quiet.WayToCommutator.area
+  scope: 'The whole statement for every m ≥ 1 in the group of integer triples: 2⌈2√m⌉ is the least length of a word
+    in x, x⁻¹, y, y⁻¹ with the product z^m. As in the prose, the lower bound counts the factors, bounds c by the
+    largest and smallest height and uses m ≤ q(a₁ − a₀) ≤ pq ≤ (p+q)²/4, and the upper bound is the walk with a
+    factor y at each of q sorted heights with the sum m. The examples 4, 400, 10000 (least number of factors z or
+    z⁻¹) and 40000 (length of the word in which each z is written as xyx⁻¹y⁻¹) are included.'

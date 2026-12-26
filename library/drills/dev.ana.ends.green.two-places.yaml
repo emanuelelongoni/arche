@@ -1,0 +1,194 @@
+owner: dev.ana.ends.green.two-places
+piles:
+- name: glue
+  title: Push the string
+  show: 2
+  place: after the two measurements are compared
+  note: '*Which place is nearer to which end?* Find the smaller of the two places and its distance from the left end. Then
+    take the other place and its distance from the right end. A push at one place fixes both slopes.'
+  items:
+  - id: dev.ana.ends.green.two-places/even-string
+    marks: {purpose: answer-to-a-push, capability: apply, about: [ana.ends.green], needs: [], world: even string, load: 1,
+      belief: What a push does at another place depends only on the distance.}
+    form: numbers
+    question: An even string with $p = 1$ is held at $0$ and at $1$. It is pushed at $s$ with the force $1$. How far does
+      it give way at $x$?
+    rows:
+    - $x = \frac12$, $s = \frac12$
+    - $x = \frac14$, $s = \frac12$
+    - $x = \frac12$, $s = \frac14$
+    - $x = \frac14$, $s = \frac34$
+    answer:
+    - 1/4
+    - 1/8
+    - 1/8
+    - 1/16
+    explanation: The formula is $x(1 - s)$ for $x \le s$ and $s(1 - x)$ for $x \ge s$. So the values are $\frac12 \cdot
+      \frac12$, then $\frac14 \cdot \frac12$ twice, and $\frac14 \cdot \frac14$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.even_string
+      scope: To be written.
+  - id: dev.ana.ends.green.two-places/where-most
+    marks: {purpose: shape-of-the-answer, capability: apply, about: [ana.ends.green], needs: [], world: several, load: 2,
+      belief: The rope moves most where its pull is smallest.}
+    form: yesno
+    question: Any rope with a positive pull $p$ is held at both ends and pushed at one place only. Nothing else acts on
+      it. Is the place of the push always the place that moves most?
+    answer: true
+    explanation: Between an end and the push nothing acts, so $pu'$ is constant there. So $u'$ has one sign on each side,
+      for $p$ is positive. The rope moves away steadily from the first end to the push, and back steadily from there to
+      the other end. That the rope may be softer elsewhere changes nothing.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.where_most
+      scope: To be written.
+- name: exchange
+  title: What stays the same
+  show: 1
+  place: after the exchanged quantity
+  note: '*Watch the product.* The pull may change, and so may the area that the two solutions span. Only the product of
+    both stays as it is. You need not solve the equation.'
+  items:
+  - id: dev.ana.ends.green.two-places/no-solving
+    marks: {purpose: constant-of-two-solutions, capability: apply, about: [ana.ends.identity], needs: [], world: uneven
+        rope, load: 2, belief: Without knowing the solutions one can say nothing about them.}
+    form: numbers
+    question: On $[0, 3]$ let $p(x) = 1 + x$, and let $q$ be continuous. The functions $u$ and $v$ satisfy $-(pu')' + qu
+      = 0$ and $-(pv')' + qv = 0$, with $u(0) = 1$, $u'(0) = 0$, $v(0) = 0$ and $v'(0) = 1$. What is $uv' - u'v$?
+    rows:
+    - at $x = 1$
+    - at $x = 3$
+    answer:
+    - 1/2
+    - 1/4
+    explanation: The number $p\,(uv' - u'v)$ is the same everywhere. At $0$ it is $1 \cdot 1 = 1$. So $uv' - u'v = \frac1{1
+      + x}$, whatever $q$ is.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.no_solving
+      scope: To be written.
+- name: load
+  title: Add the pushes
+  show: 2
+  place: after one push has answered every load
+  note: '*From one push to a load.* Either integrate against the answer to one push, or look directly for the function with
+    the right second slope and correct it with a straight line. Both ways must agree at the ends.'
+  items:
+  - id: dev.ana.ends.green.two-places/middle-of-the-string
+    marks: {purpose: loads-add-up, capability: apply, about: [ana.ends.green], needs: [], world: even string, load: 2, belief: 'If
+        the loads on both sides are different, the middle must move.'}
+    form: numbers
+    question: An even string, $-u'' = f$, is held at $0$ and at $1$. How far does its middle give way under the load $f$?
+    rows:
+    - $f(x) = 1$
+    - $f(x) = x$
+    - $f(x) = 1 - 2x$
+    answer:
+    - 1/8
+    - 1/16
+    - '0'
+    explanation: For $f = 1$ the shape is $\frac{x(1 - x)}2$. For $f = x$ it is $\frac{x - x^3}6$, and at $\frac12$ this
+      is $\frac1{16}$. The third load is the first one minus twice the second one, so the middle moves by $\frac18 - \frac2{16}
+      = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.middle_of_the_string
+      scope: To be written.
+  - id: dev.ana.ends.green.two-places/one-end-free
+    marks: {purpose: answer-to-a-push, capability: apply, about: [ana.ends.green], needs: [], world: even string, load: 2,
+      belief: The answer to a push does not depend on the conditions at the ends.}
+    form: choice
+    question: 'Now the left end is held and the right end is free: $-u'''' = f$ on $[0, 1]$ with $u(0) = 0$ and $u''(1)
+      = 0$. What is the answer at $x$ to a push of size $1$ at $s$?'
+    options:
+    - The smaller of $x$ and $s$
+    - The larger of $x$ and $s$
+    - $x(1 - s)$ for $x \le s$, and $s(1 - x)$ for $x \ge s$
+    - The distance $|x - s|$
+    notes:
+    - ''
+    - What is it at $x = 0$?
+    - What is its slope at the right end?
+    - What is it at $x = 0$?
+    answer: 0
+    explanation: The shape for the left end is $x$ and the shape for the right end is $1$. So $c = 1 \cdot 1 - x \cdot 0
+      = 1$, and $G$ is $x$ for $x \le s$ and $s$ for $x \ge s$. Beyond the push the string is level, for nothing pulls it
+      back.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.one_end_free
+      scope: To be written.
+- name: alone
+  title: Which loads, which speeds?
+  show: 2
+  place: after the theorem on loads that do no work
+  note: '*First ask what can stand by itself.* Without a load, find all shapes that fit both ends. If there is only the
+    shape $0$, every load has an answer. If there is another, multiply the load by it and integrate.'
+  items:
+  - id: dev.ana.ends.green.two-places/which-loads
+    marks: {purpose: load-without-work, capability: apply, about: [ana.ends.alternative], needs: [], world: turned string,
+      load: 2, belief: 'If a shape can stand by itself, no load but 0 has an answer.'}
+    form: choice
+    many: true
+    question: For which loads $f$ is there a function $u$ on $[0, 1]$ with $-u'' - \pi^2u = f$ and $u(0) = u(1) = 0$?
+    options:
+    - $\sin\pi x$
+    - $\sin2\pi x$
+    - $\cos\pi x$
+    - $x - \frac12$
+    - $x^2$
+    notes:
+    - What is the integral of $\sin^2\pi x$?
+    - ''
+    - ''
+    - ''
+    - Can the integral be $0$ if the function is positive inside?
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: The shape $\sin\pi x$ stands by itself, so the condition is $\int_0^1f\sin\pi x\,dx = 0$. The function
+      $\sin\pi x$ is the same on both sides of the middle, and the second, third and fourth load change only their sign
+      there. So their integrals are $0$. For the first load the integral is $\frac12$, and for the last one it is positive,
+      since $x^2\sin\pi x > 0$ inside.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.which_loads
+      scope: To be written.
+  - id: dev.ana.ends.green.two-places/which-speeds
+    marks: {purpose: when-a-shape-stands-alone, capability: apply, about: [ana.ends.alternative, ana.ends.false-always],
+      needs: [], world: turned string, load: 2, belief: Above the first critical speed no load has an answer any more.}
+    form: choice
+    many: true
+    question: An even string is turned with the speed $\omega$, so that $-u'' - \omega^2u = f$ with $u(0) = u(1) = 0$. For
+      which $\omega$ is there a continuous load $f$ without an answer?
+    options:
+    - $1$
+    - $\pi$
+    - $5$
+    - $2\pi$
+    - $10$
+    notes:
+    - Is $\sin1$ equal to $0$?
+    - ''
+    - Is $\sin5$ equal to $0$?
+    - ''
+    - Is $\sin10$ equal to $0$?
+    answer:
+    - 1
+    - 3
+    explanation: The shapes that fit the left end without a load are the multiples of $\sin\omega x$. Such a shape also
+      fits the right end exactly if $\sin\omega = 0$. Among these numbers this holds for $\pi$ and for $2\pi$. For each
+      other speed every load has exactly one answer, also for those above $\pi$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsTwoPlaces.lean
+      declaration: Arche.Drills.Items.EndsTwoPlaces.which_speeds
+      scope: To be written.

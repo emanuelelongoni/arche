@@ -1,0 +1,72 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening and 'Shoot and miss'
+  claim: For p = 1/7 + x and w = 1 on [0,1] with u(0) = u(1) = 0 the first four eigenvalues of -(pu')' = lambda u, rounded
+    to three decimals, are 5.035, 20.519, 46.346 and 82.509, and the square roots of their quotients by the first one, rounded
+    to three decimals, are 1, 2.019, 3.034 and 4.048.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim1.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Shoot and miss'', the pause'
+  claim: Let u'' = -lambda u on [0,1] with u(0) = 0 and u'(0) = 1. Then u(1) = 0 exactly if lambda = n^2 pi^2 with an integer
+    n >= 1.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim2.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Two facts about the angle'' and ''From memory'''
+  claim: Let p be positive and continuously differentiable, q and w continuous, w > 0, and let u be a real solution, not
+    0, of -(pu')' + qu = lambda w u on [a,b]. Let r > 0 and theta be differentiable with pu' = r cos(theta) and u = r sin(theta).
+    Then theta' = cos(theta)^2/p + (lambda w - q) sin(theta)^2, and for each integer k there is at most one x with theta(x)
+    = k pi.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim3.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''What high tones know'', the pause'
+  claim: The integral of (1/7 + x)^(-1/2) over [0,1] is 2(sqrt(8/7) - sqrt(1/7)), which lies between 1.3821 and 1.3823,
+    and pi divided by it lies between 2.272 and 2.274. The square root of the first eigenvalue of the rope lies between
+    2.243 and 2.245, and a third of the square root of the third one between 2.269 and 2.270.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim4.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Where the count ends'''
+  claim: For -u'' = 4 pi^2 u the functions sin(2 pi x) and cos(2 pi x) are independent solutions with u(0) = u(1) and u'(0)
+    = u'(1). For positive integers j, k the function sin(jx) sin(ky) is 0 on the rim of [0,pi]^2 and satisfies -(u_xx +
+    u_yy) = (j^2 + k^2) u. The numbers j^2 + k^2, in order and with repetitions, begin 2, 5, 5, 8, 10, 10. The zeros of
+    sin(x) sin(3y) inside the square are the lines y = pi/3 and y = 2pi/3, and their complement in the open square has three
+    connected components.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim5.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem 'A string of beads'
+  claim: A real symmetric n x n matrix whose entries a_{i,i+1} are all different from 0 and whose entries a_{ij} with |i
+    - j| > 1 are 0 has n different eigenvalues.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim6.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'A tighter string is higher'
+  claim: Let 0 < p <= P on [a,b] be continuously differentiable and w > 0 continuous. The n-th eigenvalue of -(pu')' = lambda
+    w u with u(a) = u(b) = 0 is at most the n-th eigenvalue of the same problem with P in place of p. For p = 1/7 + x, w
+    = 1 on [0,1] the lowest one lies between pi^2/7 and 8 pi^2/7.
+  lean:
+    path: lean/Arche/Developments/EndsHalfTurns/Claim7.lean
+    declaration: Arche.Developments.EndsHalfTurns.Claim7.certificate
+    scope: To be written.
+    status: open

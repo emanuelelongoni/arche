@@ -1,0 +1,39 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening and 'Fit from below, fit from above'
+  claim: Let p(x) = 1/7 + x on [0,1], u1 = ln(1+7x) and u2 = ln 8 - ln(1+7x). Then p u1' = 1 and p u2' = -1, and G(x,s)
+    = u1(min(x,s)) u2(max(x,s)) / ln 8 is, for the pair (1/7, 3/7) and for the pair (3/7, 1/7), equal to (ln 2)/3. For each
+    s in (0,1) the function x -> G(x,s) is 0 at 0 and at 1, p times its slope is constant on (0,s) and on (s,1), and this
+    constant falls by 1 at s.
+  lean:
+    path: lean/Arche/Developments/EndsTwoPlaces/Claim1.lean
+    declaration: Arche.Developments.EndsTwoPlaces.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''What the pull must do'', the pause'
+  claim: For 0 < s < 1 the function that is x(1-s) for x <= s and s(1-x) for x >= s is the only continuous function on [0,1]
+    that is 0 at both ends, linear on [0,s] and on [s,1], and whose slope falls by 1 at s.
+  lean:
+    path: lean/Arche/Developments/EndsTwoPlaces/Claim2.lean
+    declaration: Arche.Developments.EndsTwoPlaces.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''All loads from one push'', the pause'
+  claim: The function x(1-x)/2 is the only solution of -u'' = 1 on [0,1] with u(0) = u(1) = 0, and it is the integral of
+    G(x,s) over s in [0,1], for the G of the claim before.
+  lean:
+    path: lean/Arche/Developments/EndsTwoPlaces/Claim3.lean
+    declaration: Arche.Developments.EndsTwoPlaces.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''When a shape can stand by itself'''
+  claim: For every real m the function u = (cos(pi x) - 1)/pi^2 + (m/pi) sin(pi x) satisfies -u'' - pi^2 u = 1, u(0) = 0,
+    u'(0) = m and u(1) = -2/pi^2.
+  lean:
+    path: lean/Arche/Developments/EndsTwoPlaces/Claim4.lean
+    declaration: Arche.Developments.EndsTwoPlaces.Claim4.certificate
+    scope: To be written.
+    status: open

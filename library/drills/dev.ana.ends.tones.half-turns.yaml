@@ -1,0 +1,162 @@
+owner: dev.ana.ends.tones.half-turns
+piles:
+- name: shoot
+  title: Tones of even strings
+  show: 2
+  place: after the first shots
+  note: '*Find the shape first.* Write down the shot from the left end, a multiple of a sine. Then ask what the condition
+    at the right end demands. The pull and the mass come in only when you put the shape into the equation.'
+  items:
+  - id: dev.ana.ends.tones.half-turns/how-many-times
+    marks: {purpose: tones-of-a-string, capability: apply, about: [ana.ends.tones], needs: [], world: even string, load: 1,
+      belief: The frequency and the number lambda grow in the same way.}
+    form: numbers
+    question: An even string has the pull $p$, the mass per length $w$ and the length $\ell$, all constant, and is held
+      at both ends. Its tones are the $\lambda = \omega^2$ for which $u(x)\cos\omega t$ is possible. How many times as large
+      as before is the named number?
+    rows:
+    - $\lambda_3$, compared with $\lambda_1$
+    - $\omega_3$, compared with $\omega_1$
+    - $\lambda_1$, if the pull is made four times as large
+    - $\lambda_1$, if the string is made twice as long
+    answer:
+    - '9'
+    - '3'
+    - '4'
+    - 1/4
+    explanation: The shapes are $\sin\frac{n\pi x}\ell$, and $\lambda_n = \frac pw\left(\frac{n\pi}\ell\right)^2$. So $\lambda_3
+      = 9\lambda_1$ and $\omega_3 = 3\omega_1$. With four times the pull $\lambda_1$ is four times as large, and with twice
+      the length a quarter of it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
+      declaration: Arche.Drills.Items.EndsHalfTurns.how_many_times
+      scope: To be written.
+  - id: dev.ana.ends.tones.half-turns/one-end-free
+    marks: {purpose: tones-of-a-string, capability: apply, about: [ana.ends.tones], needs: [], world: even string, load: 2,
+      belief: The frequencies of an even string are always as 1 to 2 to 3.}
+    form: choice
+    question: An even string is held at the left end and free at the right end, so that $u(0) = 0$ and $u'(1) = 0$. How
+      are its lowest three frequencies $\omega$ related?
+    options:
+    - As $1$ to $2$ to $3$
+    - As $1$ to $3$ to $5$
+    - As $1$ to $4$ to $9$
+    - As $1$ to $9$ to $25$
+    notes:
+    - Which condition holds at the free end?
+    - ''
+    - Frequency or its square, and which condition holds at the free end?
+    - Frequency, or its square?
+    answer: 1
+    explanation: The shot from the left is a multiple of $\sin\omega x$, and its slope at $1$ is a multiple of $\cos\omega$.
+      So $\omega$ is $\frac\pi2, \frac{3\pi}2, \frac{5\pi}2, \dots$
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
+      declaration: Arche.Drills.Items.EndsHalfTurns.one_end_free
+      scope: To be written.
+- name: angle
+  title: Read the angle
+  show: 2
+  place: after the two facts about the angle
+  note: '*Count multiples.* Which multiples of $\pi$ lie strictly between the angle at the start and the angle at the end?
+    Each of them was passed once. For the tones below, let the number under the angle grow and count again.'
+  items:
+  - id: dev.ana.ends.tones.half-turns/what-the-angle-says
+    marks: {purpose: count-with-the-angle, capability: apply, about: [ana.ends.tones], needs: [], world: uneven rope, load: 2,
+      belief: The angle tells the shape and nothing about the other tones.}
+    form: numbers
+    question: A shot for a rope with two held ends starts with $\theta = 0$. For the number $\lambda$ that was chosen, the
+      angle at the right end is $\theta$. How many are there?
+    rows:
+    - '$\theta = 3.4\,\pi$: zeros between the ends'
+    - '$\theta = 3.4\,\pi$: tones lower than $\lambda$'
+    - '$\theta = \pi$: zeros between the ends'
+    - '$\theta = 1.9\,\pi$: tones lower than $\lambda$'
+    answer:
+    - '3'
+    - '3'
+    - '0'
+    - '1'
+    explanation: For $\theta = 3.4\,\pi$ the angle has passed $\pi$, $2\pi$ and $3\pi$. If $\lambda$ falls, the angle at
+      the end falls and tends to $0$, and at $3\pi$, $2\pi$ and $\pi$ there is a tone each time. So three tones are lower.
+      For $\theta = \pi$ no multiple lies strictly between, and the chosen $\lambda$ is itself the first tone. For $\theta
+      = 1.9\,\pi$ only the first tone is lower.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
+      declaration: Arche.Drills.Items.EndsHalfTurns.what_the_angle_says
+      scope: To be written.
+  - id: dev.ana.ends.tones.half-turns/never-back
+    marks: {purpose: count-with-the-angle, capability: recognise, about: [ana.ends.tones], needs: [], world: any, load: 2,
+      belief: 'The angle always grows, because it counts zeros.'}
+    form: yesno
+    question: Let $-(pu')' + qu = \lambda wu$ with $u \ne 0$, and let $\theta$ be the angle of the point $(pu', u)$. Must
+      $\theta$ grow all the way from the left end to the right end?
+    answer: false
+    explanation: Only at the multiples of $\pi$ is this certain. Halfway between two of them $\theta' = \lambda w - q$,
+      and this is negative if $q$ is large there. For example, let $p = w = q = 1$ and $\lambda = 0$, so $u'' = u$. For
+      $u = \cosh x$ the angle is $\frac\pi2$ at $0$ and less than $\frac\pi2$ for $x > 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
+      declaration: Arche.Drills.Items.EndsHalfTurns.never_back
+      scope: To be written.
+- name: far
+  title: Far up, and elsewhere
+  show: 2
+  place: after the ring and the drum
+  note: '*How long does the wave travel?* The speed at a place is the root of the pull divided by the mass per length. Integrate
+    its reciprocal. For the second kind of question, ask if there is a first point where every shape must start in the same
+    way.'
+  items:
+  - id: dev.ana.ends.tones.half-turns/travel-times
+    marks: {purpose: time-of-travel, capability: apply, about: [ana.ends.far-tones], needs: [], world: several, load: 1,
+      belief: A stronger pull makes the time longer.}
+    form: numbers
+    question: What is the time $\tau = \int\sqrt{\frac wp}\,dx$, which decides the high tones?
+    rows:
+    - $p = 4$, $w = 1$ on $[0, 1]$
+    - $p = 1$, $w = (1 + x)^2$ on $[0, 1]$
+    - $p = x^2$, $w = 1$ on $[1, e]$
+    answer:
+    - 1/2
+    - 3/2
+    - '1'
+    explanation: The functions under the integral are $\frac12$, $1 + x$ and $\frac1x$. Their integrals are $\frac12$, $1
+      + \frac12$ and $\ln e - \ln1 = 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
+      declaration: Arche.Drills.Items.EndsHalfTurns.travel_times
+      scope: To be written.
+  - id: dev.ana.ends.tones.half-turns/two-shapes
+    marks: {purpose: one-shape-for-each-tone, capability: recognise, about: [ana.ends.tones], needs: [], world: several,
+      load: 2, belief: Uneven strings can have two shapes for one tone.}
+    form: choice
+    many: true
+    question: In which of these cases are there two shapes for one tone, neither of them a multiple of the other?
+    options:
+    - An even string, one end held and the other one free
+    - An even ring
+    - A rope whose pull and mass change along it, held at both ends
+    - A square drum, held at its rim
+    - A held rope that is pushed back by springs, more strongly in the middle
+    notes:
+    - How is a shot from the held end fixed?
+    - ''
+    - How is a shot from one end fixed?
+    - ''
+    - How is a shot from one end fixed?
+    answer:
+    - 1
+    - 3
+    explanation: If each end has a condition of its own, a shot from one end is fixed up to a factor. So there is one shape
+      for each tone, for every $p$, $q$ and $w$ as in the theorem. On the ring $\sin2\pi x$ and $\cos2\pi x$ have the same
+      tone, and on the square drum $\sin x\sin2y$ and $\sin2x\sin y$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHalfTurns.lean
+      declaration: Arche.Drills.Items.EndsHalfTurns.two_shapes
+      scope: To be written.

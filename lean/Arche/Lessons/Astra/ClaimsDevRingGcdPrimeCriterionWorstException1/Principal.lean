@@ -65,7 +65,7 @@ theorem chain_union (c : Set (Ideal R)) (ne : c.Nonempty) (chain : IsChain (· �
   have mem := fun x : R => Submodule.mem_sSup_of_directed (z := x) ne chain.directedOn
   constructor
   · ext x
-    simp only [SetLike.mem_coe,Set.mem_iUnion]
+    simp only [SetLike.mem_coe,Set.mem_iUnion, exists_prop]
     exact mem x
   · intro hp
     obtain ⟨u,hu⟩ := hp.principal

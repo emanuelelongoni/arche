@@ -16,23 +16,27 @@ source:
   last: 258
 cited_uses:
 - atom: grp.abelian.rank-well-defined
-  citation: '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative
-    and the adjugate formula.'
+  citation: '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative and
+    the adjugate formula.'
 proves: grp.abelian.bases-and-unimodular-matrices
 scope_review: reconciled
 references:
 - grp.abelian.rank-well-defined
 annotations:
   uses_note:
-  - '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative and
-    the adjugate formula.'
+  - '[[grp.abelian.rank-well-defined]]; from linear algebra, that the determinant is multiplicative and the adjugate
+    formula.'
   packaging:
   - Two directions, each direct.
 requires:
 - atom: grp.abelian.rank-well-defined
   capability: apply
-  reason: Every basis of the integer lattice has the same number of elements as the standard coordinate
-    basis.
+  reason: Every basis of the integer lattice has the same number of elements as the standard coordinate basis.
 - atom: grp.abelian.free-abelian-group
   capability: apply
   reason: The inverse of the coordinate map on a basis is represented by an integer matrix.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFreeAbelian1/Bases.lean
+  declaration: Arche.Lessons.Astra.AbelianFreeAbelian1.Bases.integer_inverse
+  scope: For all rectangular matrices and finite free bases, proves the square and determinant conditions by an
+    integer right inverse and the signed adjugate, including the independence criterion and determinant-two example.

@@ -139,7 +139,7 @@ And her place, as a function of the time? She never goes faster than one kilomet
 
 [^place]: For every time $t$ from $0$ to $2$ let $s(t)$ be the least upper bound of all $x$ with $T(x) \le t$. For places $x < y$ we have $T(y) - T(x) \ge y - x$. From this one gets $0 \le s(t') - s(t) \le t' - t$ for $t < t'$.
 
-Could she rest at *every* point? No, and the reason is short. A rest is a gap in the values of $T$. The gaps of different rests do not overlap. [In each gap there is a fraction][^gapfraction], and different gaps have different fractions. But the fractions can be put in a list.
+Could she rest at *every* point? No, and the reason is short. Each rest before the finish is a gap in the values of $T$, and at the finish there is at most one more. The gaps of different rests do not overlap. [In each gap there is a fraction][^gapfraction], and different gaps have different fractions. But the fractions can be put in a list.
 
 [^gapfraction]: Between any two real numbers [there is a fraction](/read/dev.ana.line.supremum.the-missing-border). Here it is a moment, measured in minutes, during the rest.
 
@@ -179,7 +179,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To undo a function is to turn its graph over. A rest before the finish becomes a jump of the time of arrival. In the other direction a jump leaves out some moments, and one gets the level piece back by filling them with the place of the rest.
 - A function that goes strictly up on an interval has a continuous inverse, even if it jumps itself. Two values serve as barriers.
 - For a continuous function on an interval *no value twice* is the same as *strictly up or strictly down*. To see it, move one pair of points to another.
-- A function that goes up can fail to be continuous only by jumping. The jumps can lie everywhere, but they can be put in a list.
+- A function that goes up can fail to be continuous only by jumping. There can be a jump between any two points, and still all the jumps can be put in a list.
 - Infinitely many things need not have a first one or a next one.
 :::
 

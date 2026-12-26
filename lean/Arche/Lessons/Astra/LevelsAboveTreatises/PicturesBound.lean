@@ -7,6 +7,7 @@ open MulAction
 variable (K : Type*) [Field K] [Finite K] {I A : Type} [Fintype I] [Fintype A]
   (Q : Quiv I A) (d : I → ℕ)
 
+omit [Fintype A] in
 /-- The same nonzero scalar at every vertex preserves every arrow. -/
 theorem scalars (hd : ∃ i, 0 < d i) (M : Mats K Q d) :
     Nat.card K - 1 ≤ Nat.card (stabilizer (Gd K d) M) := by

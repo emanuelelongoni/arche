@@ -66,9 +66,9 @@ lemma interpolate {K : Type*} [Field K] (S : Finset K) (y : K → K) :
       intro t ht
       rcases Finset.mem_insert.mp ht with h|h
       · subst t
-        simpa [IsRoot] using dvd_iff_isRoot.mp hr
+        simpa [sub_eq_zero,IsRoot] using dvd_iff_isRoot.mp hr
       · have hd : X-C t ∣ q := Finset.dvd_prod_of_mem _ h
-        simpa [IsRoot,hp t h] using dvd_iff_isRoot.mp (hd.trans hl)
+        simpa [sub_eq_zero,IsRoot,hp t h] using dvd_iff_isRoot.mp (hd.trans hl)
   obtain ⟨p,hp⟩ := existsValues S
   let q := ∏ t ∈ S, (X - C t)
   have hq : q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun t _ => X_sub_C_ne_zero _
@@ -85,7 +85,7 @@ lemma interpolate {K : Type*} [Field K] (S : Finset K) (y : K → K) :
   have hd := (degree_mod_lt p hq).trans_eq deg
   refine ⟨p%q,⟨hd,hv⟩,?_⟩
   rintro g ⟨hg,he⟩
-  exact Polynomial.eq_of_degrees_lt_of_eval_index_eq S (Set.injOn_id) hg hd
+  exact Polynomial.eq_of_degrees_lt_of_eval_index_eq S (Set.injOn_id _) hg hd
     fun t ht => (he t ht).trans (hv t ht).symm
 
 theorem zero_both (he : r*u + s*v = 1) (K : Type*) [Field K] :

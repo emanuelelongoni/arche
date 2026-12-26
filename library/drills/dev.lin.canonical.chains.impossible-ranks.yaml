@@ -25,10 +25,10 @@ piles:
     explanation: The $k$-th power reaches all dots but the first $k$ of each row. From rows with $4, 2, 2$ dots there remain
       $3 + 1 + 1 = 5$, then $2$, then $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
-      declaration: Arche.Drills.Items.ImpossibleRanks.ranks_from_rows
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalChainsImpossibleRanks2/Rows.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Rows.ranks_from_rows
+      scope: "For any chain basis of lengths 4,2,2, counts the tails to give the three ranks 5,2,1."
   - id: dev.lin.canonical.chains.impossible-ranks/kernel-of-square
     marks: {purpose: ranks-from-chains, capability: apply, about: [lin.operator.chain-lengths], needs: [], world: nilpotent
         operators, load: 1}
@@ -40,10 +40,10 @@ piles:
     explanation: '$N^2$ kills the last two dots of each row, and the whole row if it is shorter: $2 + 2 + 1 = 5$. Or count
       what is left: $N^2$ has rank $2$, and $7 - 2 = 5$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
-      declaration: Arche.Drills.Items.ImpossibleRanks.kernel_of_square
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalChainsImpossibleRanks2/Rows.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Rows.kernel_of_square
+      scope: "From chains of lengths 4,2,1 derives dimension seven and rank two for the square, hence nullity five."
 - name: lengths
   title: From ranks to chains
   show: 2
@@ -70,10 +70,10 @@ piles:
       and $2$ have at least length $3$. So one has length $1$, one has length $2$, and two have length $3$. Check: $1 +
       2 + 6 = 9$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
-      declaration: Arche.Drills.Items.ImpossibleRanks.find_the_lengths
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalChainsImpossibleRanks2/Rows.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Rows.find_the_lengths
+      scope: "Proves multiplicities 1,1,2 at lengths 1,2,3 in every chain basis with the specified ranks and cube zero."
   - id: dev.lin.canonical.chains.impossible-ranks/possible-ranks
     marks: {purpose: which-ranks-occur, capability: explain, about: [lin.operator.chain-lengths, lin.operator.nilpotent-form],
       needs: [], world: nilpotent operators, load: 3, belief: Every list of falling ranks belongs to some operator.}
@@ -95,10 +95,10 @@ piles:
       third loses $1, 2, 1$. The fourth loses $3, 1, 1$, and one more step must lose the last dimension: chains of lengths
       $4, 1, 1$. The fifth stops at the rank $2$, but for a nilpotent operator the rank falls until it is $0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
-      declaration: Arche.Drills.Items.ImpossibleRanks.possible_ranks
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalChainsImpossibleRanks2/Possible.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Possible.possible_ranks
+      scope: "All five options on every six-dimensional space. Constructs both positive cases via rank losses, excludes increasing losses and a positive plateau."
 - name: complement
   title: Chains with a complement
   show: 1
@@ -128,7 +128,7 @@ piles:
       \ne 0$. Then $N^2x = \alpha c$ and $Nx = \alpha b + \beta c$ lie in $W$. So $c$ and $b$ lie in $W$, and neither line
       meets $W$ only in $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
-      declaration: Arche.Drills.Items.ImpossibleRanks.which_line_splits_off
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalChainsImpossibleRanks2/Complement.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Complement.which_line_splits_off
+      scope: "All four options over any field. The fourth coordinate kernel complements d and c+d, and invariance obstructs complements for b and c."

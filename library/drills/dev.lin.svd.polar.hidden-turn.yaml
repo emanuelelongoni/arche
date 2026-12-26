@@ -22,10 +22,10 @@ piles:
     explanation: $A^{\mathsf T}A = \begin{pmatrix} 4 & 0 \\ 0 & 9 \end{pmatrix}$, and its positive root has $2$ and $3$
       on the diagonal. The other factor is $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, a quarter turn.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HiddenTurn.lean
-      declaration: Arche.Drills.Items.HiddenTurn.find_the_stretch
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn2/Stretch.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Stretch.solution
+      scope: "The Gram matrix has diagonal 4,9. Proves the unique positive definite stretch has diagonal 2,3 and the orthogonal factor sends (x,y) to (−y,x)."
   - id: dev.lin.svd.polar.hidden-turn/when-is-the-turn-determined
     marks: {purpose: when-the-turn-is-determined, capability: explain, about: [lin.svd.polar], needs: [], world: polar decomposition,
       load: 2, belief: Both factors are always determined.}
@@ -45,10 +45,10 @@ piles:
       0$. One can change $U$ on the kernel of $P$, for example by a sign, and $UP$ stays the same. The first and the fourth
       matrix are invertible, the others are not.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HiddenTurn.lean
-      declaration: Arche.Drills.Items.HiddenTurn.when_is_the_turn_determined
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn2/Unique.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Unique.when_is_the_turn_determined
+      scope: "Proves uniqueness for choices one and four and exhibits distinct factors for the others. Companion results show uniqueness for invertible matrices and the kernel reflection construction for singular ones."
 - name: nearest
   title: The nearest one
   show: 2
@@ -71,10 +71,10 @@ piles:
     explanation: The stretch $P$ has $3$ and $\frac12$ on the diagonal, and $A = UP$ with $1$ and $-1$ on the diagonal of
       $U$. The sum of the squares is $(3 - 1)^2 + (\frac12 - 1)^2 = \frac{17}4$. For $I$ it is $4 + \frac94$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HiddenTurn.lean
-      declaration: Arche.Drills.Items.HiddenTurn.nearest_orthogonal
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn2/Nearest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Nearest.nearest_orthogonal
+      scope: "All four costs and the global minimum 17/4, with equality exactly at the specified reflection, including its determinant and the factorization."
   - id: dev.lin.svd.polar.hidden-turn/least-distance
     marks: {purpose: distance-to-orthogonal-matrices, capability: apply, about: [lin.svd.polar], needs: [], world: polar
         decomposition, load: 2}
@@ -85,7 +85,7 @@ piles:
     explanation: It is $(4 - 1)^2 + (1 - 1)^2 + (0 - 1)^2 = 10$. It is reached for each $Q$ with $Qv_1 = u_1$ and $Qv_2
       = u_2$. There are two of them.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HiddenTurn.lean
-      declaration: Arche.Drills.Items.HiddenTurn.least_distance
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdPolarHiddenTurn2/Distance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Distance.least_distance
+      scope: "For any SVD with diagonal 4,1,0 proves minimum 10 over all orthogonal matrices and characterizes exactly two distinct minimizers, differing by the sign on the null axis."

@@ -24,10 +24,10 @@ piles:
       of size at least $3$. The sizes add up to $4$, so they are $3$ and $1$. For $5$ the rank falls by $1$, so there is
       one block, and it has size $2$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneTinyEntry.lean
-      declaration: Arche.Drills.Items.OneTinyEntry.count_blocks
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalJordanOneTinyEntry2/Blocks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Blocks.count_blocks
+      scope: "For the given complex matrix proves existence of a Jordan basis and for every such decomposition three blocks, greatest length three, and the block counts at both eigenvalues."
   - id: dev.lin.canonical.jordan.one-tiny-entry/similar-to-this
     marks: {purpose: similar-of-size-two, capability: explain, about: [lin.operator.jordan, lin.canonical.size-three], needs: [],
       world: similar matrices, load: 2, belief: The class of a matrix depends on the size of its entries.}
@@ -48,10 +48,10 @@ piles:
       $3$ times the identity, which is similar only to itself. So calculate trace and determinant, which must be $6$ and
       $9$. The last matrix has the trace $6$, but the determinant $8$, so its eigenvalues are $2$ and $4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneTinyEntry.lean
-      declaration: Arche.Drills.Items.OneTinyEntry.similar_to_this
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalJordanOneTinyEntry2/Similar.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Similar.similar_to_this
+      scope: "All five real matrices. Explicit invertible changes of basis for three choices and obstructions via the intertwining equation and determinant for the other two."
 - name: polynomials
   title: What the polynomials leave open
   show: 2
@@ -75,10 +75,10 @@ piles:
       second, the sizes for $1$ add up to $3$ with the largest $2$, so they are $2, 1$. The sizes for $-1$ add up to $3$
       with the largest $1$, so they are $1, 1, 1$. There is only one class, although the size of the matrix is $6$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneTinyEntry.lean
-      declaration: Arche.Drills.Items.OneTinyEntry.classes_left_open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalJordanOneTinyEntry2/Classes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Classes.classes_left_open
+      scope: "Counts the realized invariant factor lists of complex matrices with the stated characteristic and minimal polynomials. Proves completeness of the invariant, realizes each list and gives exact counts two and one."
   - id: dev.lin.canonical.jordan.one-tiny-entry/when-mu-decides
     marks: {purpose: when-two-polynomials-decide, capability: explain, about: [lin.canonical.size-three, lin.operator.jordan],
       needs: [], world: similar matrices, load: 2, belief: The two polynomials never decide from size four on.}
@@ -99,7 +99,7 @@ piles:
       If an eigenvalue occurs four times, the sizes $2, 2$ and $2, 1, 1$ have the same largest number. So only $t^4$ is
       a problem here. The polynomial $t^4 - 1$ has four different roots, and there is only one class.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneTinyEntry.lean
-      declaration: Arche.Drills.Items.OneTinyEntry.when_mu_decides
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalJordanOneTinyEntry2/Decides.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Decides.when_mu_decides
+      scope: "All four choices for complex matrices of size four. Two distinct invariant factor lists witness failure for X^4. Two distinct roots force uniqueness in the other cases."

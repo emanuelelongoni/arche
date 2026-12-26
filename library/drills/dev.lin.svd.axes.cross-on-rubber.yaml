@@ -12,7 +12,7 @@ piles:
       world: singular values, load: 1}
     form: numbers
     question: A real matrix $A$ of size three has the singular values $5$, $3$ and $0$, with $Av_i = \sigma_iu_i$ for orthonormal
-      $v_1, v_2, v_3$. What is the greatest length of $Av$ for vectors $v$ of length $1$ that are perpendicular to $v_1$?
+      bases $v_1, v_2, v_3$ and $u_1, u_2, u_3$. What is the greatest length of $Av$ for vectors $v$ of length $1$ that are perpendicular to $v_1$?
       What is the smallest length of $Av$ for vectors $v$ of length $1$ in the span of $v_1$ and $v_2$?
     rows:
     - greatest
@@ -23,10 +23,10 @@ piles:
     explanation: For $v = c_2v_2 + c_3v_3$ the length of the image is $3|c_2|$, at most $3$. For $v = c_1v_1 + c_2v_2$ the
       square of the length is $25c_1^2 + 9c_2^2$ with $c_1^2 + c_2^2 = 1$. It is at least $9$, and it is $9$ for $v = v_2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossOnRubber.lean
-      declaration: Arche.Drills.Items.CrossOnRubber.perpendicular_to_the_first
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdAxesCrossOnRubber2/Perp.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Perp.perpendicular_to_the_first
+      scope: "With the two orthonormal singular bases of the reading, proves the greatest and least image lengths in the indicated sets are both 3, attained at the second input axis."
   - id: dev.lin.svd.axes.cross-on-rubber/two-and-one
     marks: {purpose: recognise-singular-values, capability: explain, about: [lin.svd.existence, lin.svd.norm], needs: [],
       world: singular values, load: 2, belief: Singular values stand on the diagonal of a triangular matrix.}
@@ -48,10 +48,10 @@ piles:
       whose length is $\sqrt5$, greater than $2$. The last has the determinant $1$, and the product of the singular values
       is the absolute value of the determinant.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossOnRubber.lean
-      declaration: Arche.Drills.Items.CrossOnRubber.two_and_one
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdAxesCrossOnRubber2/Choices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Choices.two_and_one
+      scope: "All five options via orthogonal factorizations with diagonal 2,1. Excludes the third by its second column length and the fifth by its determinant."
 - name: compare
   title: Singular values and eigenvalues
   show: 2
@@ -74,10 +74,10 @@ piles:
     explanation: '$A^{\mathsf T}A = \begin{pmatrix} 25 & 15 \\ 15 & 25 \end{pmatrix}$ has the eigenvectors $(1, 1)$ and
       $(1, -1)$ with the eigenvalues $40$ and $10$. Check: the product $400$ is the square of the determinant $20$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossOnRubber.lean
-      declaration: Arche.Drills.Items.CrossOnRubber.squares_of_singular_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdAxesCrossOnRubber2/Squares.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Squares.ordered
+      scope: "Computes the ordered squared singular values 40 and 10 via the Gram characteristic polynomial. Also checks the two eigenvectors and determinant."
   - id: dev.lin.svd.axes.cross-on-rubber/true-for-all
     marks: {purpose: singular-values-and-eigenvalues, capability: explain, about: [lin.svd.uniqueness, lin.svd.norm, lin.svd.false-absolute-eigenvalues],
       needs: [], world: singular values, load: 2, belief: Singular values behave like eigenvalues when one calculates with
@@ -100,7 +100,7 @@ piles:
       \\ 0 & 0 \end{pmatrix}$ we have $A^2 = 0$, although $A$ has the singular value $1$. And for $A = -I$ the matrix $A
       + I$ is $0$, so its singular values are not $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CrossOnRubber.lean
-      declaration: Arche.Drills.Items.CrossOnRubber.true_for_all
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdAxesCrossOnRubber2/Universal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber2.Universal.true_for_all
+      scope: "Proves the eigenvalue bound in positive size, the invertibility criterion and adjoint invariance, and refutes squaring and adding one by explicit examples. Gram-root multisets agree with the singular basis values including multiplicities."

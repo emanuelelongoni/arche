@@ -25,10 +25,10 @@ piles:
     explanation: The distance for rank $k$ is $\sigma_{k+1}$. So it is $\sigma_2 = 4$, $\sigma_3 = 4$ and $\sigma_4 = 1$.
       With rank $2$ one comes no nearer than with rank $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FiftyTerms.lean
-      declaration: Arche.Drills.Items.FiftyTerms.read_the_distances
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms2/Distances.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Distances.certificate
+      scope: "Real and complex four by four matrices. Maximum on unit vectors and attained least errors 4, 4 and 1 under the three rank constraints."
   - id: dev.lin.svd.compress.fifty-terms/not-only-one
     marks: {purpose: several-best-approximations, capability: explain, about: [lin.svd.low-rank], needs: [], world: approximation
         by small rank, load: 2, belief: There is only one best approximation.}
@@ -48,16 +48,16 @@ piles:
       value on the diagonal. For the first $B$ these are $0$ and $2$, for the second $\frac12$ and $2$, for the third $3$
       and $0$, for the last $3$ and $2$. So in this norm there may be several best ones.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FiftyTerms.lean
-      declaration: Arche.Drills.Items.FiftyTerms.not_only_one
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms2/Best.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Best.not_only_one
+      scope: "Global minimum 2 via the inverse norm, and exact errors 2, 2, 3, 3 with ranks checked over real and complex scalars."
 - name: singular
   title: Near to no inverse
   show: 2
   place: before the last proof
   note: '*Look for a vector that becomes short.* If some vector of length one has a very short image, a matrix without inverse
-    is near. The determinant alone says nothing.'
+    is near. A tiny determinant alone does not show this.'
   items:
   - id: dev.lin.svd.compress.fifty-terms/distance-to-singular
     marks: {purpose: distance-to-no-inverse, capability: apply, about: [lin.svd.low-rank], needs: [], world: approximation
@@ -70,10 +70,10 @@ piles:
     explanation: $A$ sends the three vectors of the standard basis to perpendicular vectors of the lengths $2$, $5$ and
       $6$. So these are its singular values, and the smallest is $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FiftyTerms.lean
-      declaration: Arche.Drills.Items.FiftyTerms.distance_to_singular
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms2/Singular.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Singular.distance_to_singular
+      scope: "Explicit orthonormal directions and singular values 6, 5, 2 with attained distance 2 to the singular matrices over real and complex scalars."
   - id: dev.lin.svd.compress.fifty-terms/what-shows-it
     marks: {purpose: signs-of-near-singularity, capability: explain, about: [lin.svd.low-rank], needs: [], world: approximation
         by small rank, load: 2, belief: A small determinant means that a matrix without inverse is near.}
@@ -92,10 +92,10 @@ piles:
     - 2
     explanation: 'The distance is $\sigma_n$. If a vector $x$ has an image of length at most $\frac1{100}\|x\|$, then $\sigma_n
       \le \frac1{100}$. If $\|A^{-1}y\| = 200\|y\|$, take $x = A^{-1}y$: its image $y$ has the length $\frac1{200}\|x\|$.
-      A small determinant shows nothing, for example for the diagonal matrix of size $101$ with one entry $1$ and all others
-      $\frac12$. One small entry shows nothing either, as the identity has entries $0$.'
+      A small determinant does not show it, for example not for the diagonal matrix of size $101$ with one entry $1$ and all others
+      $\frac12$. One small entry does not show it either, as the identity has entries $0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FiftyTerms.lean
-      declaration: Arche.Drills.Items.FiftyTerms.what_shows_it
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms2/Signs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Signs.what_shows_it
+      scope: "Both sufficient conditions, and explicit normalized invertible counterexamples of sizes 101 and 2 for the determinant and entry tests."

@@ -4,25 +4,25 @@
   claim: Let T of size n >= 2 have 1 on the diagonal, -1 above it and 0 below it, and x = (2^(n-2), ..., 2, 1, 1). Then Tx = (0, ..., 0, 1), det T = 1,
     the smallest singular value is at most 2^(2-n), and T with -2^(2-n) in the lower left corner sends x to 0.
   lean:
-    path: lean/Arche/Developments/FiftyTerms/Claim1.lean
-    declaration: Arche.Developments.FiftyTerms.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms1/Triangular.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms1.Triangular.certificate
+    scope: "All dimensions n+2 including two. Computes the product, determinant and corner perturbation and bounds the smallest singular value of every ordered decomposition by the reciprocal of 2 to the n, with existence."
 - id: m2
   place: The problem "All points of the photograph"
   claim: For real matrices A, B of the same shape with rank B <= k the singular values satisfy s_i(A - B) >= s_(k+i)(A) for all i >= 1, and the sum of the
     squares of the entries of A - B is at least the sum of s_i(A)^2 over i > k.
   lean:
-    path: lean/Arche/Developments/FiftyTerms/Claim2.lean
-    declaration: Arche.Developments.FiftyTerms.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms1/Residual.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms1.Residual.m2
+    scope: "Every rectangular real A and B of rank B at most k. Singular values are indexed from zero and padded with zeros, so the n terms starting at index k give the full tail. Uses two low-rank truncations and Parseval for the sum of squares."
 - id: m3
   place: The problem "Smooth tables"
   claim: For x_i, y_j in [0, 1] the table e^(x_i y_j) of size n differs from a matrix of rank at most k in each entry by at most e/k!, and in norm by at
     most n e/k!. For n = 1000 and k = 13 this is at most 10^(-6). The distance of the identity of size n to every matrix of rank k < n is at least 1.
   lean:
-    path: lean/Arche/Developments/FiftyTerms/Claim3.lean
-    declaration: Arche.Developments.FiftyTerms.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms1/Smooth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms1.Smooth.m3
+    scope: "All sizes and orders, explicit Taylor factors, entrywise and Euclidean operator norm bounds, the numerical bound and storage count, and the identity lower bound. Uses the library remainder bound and invertibility near the identity."

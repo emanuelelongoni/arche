@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  The share of heads is $\frac12+\frac{D_n}{2n}$. It is close to $\frac12$ if $D_n$ is small compared with $n$, and not only if $D_n$ is small. A lead of heads is not paid back by the later tosses. It is divided by a larger and larger number.
+  The share of heads is $\frac12+\frac{D_n}{2n}$. It is close to $\frac12$ if $D_n$ is small compared with $n$, and not only if $D_n$ is small. The difference is typically of the size $\sqrt n$, and this is small compared with $n$. On average a lead of heads is not paid back by the later tosses. Still almost every endless sequence of tosses is level again and again, by [[prob.averages.lead-changes]]. At any single late time this is improbable.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -24,6 +24,16 @@ requires:
 - atom: prob.averages.lead
   capability: apply
   reason: Each single value of the difference has a small chance.
+- atom: prob.averages.lead-changes
+  capability: recognise
+  reason: Almost surely the numbers of heads and tails are equal infinitely often.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/LeadPaidBack.lean
+  declaration: Arche.Lessons.Next.N12Averages.LeadPaidBack.not_paid_back
+  scope: For every sequence of independent fair tosses on any probability space no real K has the claimed property.
+    The bound (K+1)/sqrt(n+1) < 1/2 for n >= 4(K+1)^2, the limit 0 and the equation for the share of heads are included,
+    and such a sequence is shown to exist. The remarks on the typical size of the difference and on sequences that
+    are level again and again are not formalised here.

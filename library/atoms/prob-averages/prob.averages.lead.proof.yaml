@@ -58,8 +58,15 @@ hypotheses:
 - hypothesis: The coin is fair
   used_in:
   - s1
-  - s2
+  - s3
 - hypothesis: The tosses are independent
   used_in:
   - s1
-  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/Lead.lean
+  declaration: Arche.Lessons.Next.N12Averages.Lead.lead_bounds
+  scope: 'All three parts, for n independent fair tosses on any probability space, by the four steps of the prose:
+    added means and variances with Chebyshev''s inequality (both from Mathlib), the product of the fractions (2i-1)(2i+1)/(2i)^2
+    and the equation b_{2m-1} = b_{2m}, the law of the number of heads, and the count of at most r+1 values between
+    -r and r. The largest binomial coefficient being the middle one is Mathlib''s lemma.'

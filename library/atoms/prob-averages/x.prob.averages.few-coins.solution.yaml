@@ -3,8 +3,8 @@ kind: solution
 cluster: prob-averages
 status: draft
 title: One bad outcome
-gist: Unless all tosses are tails, slightly more than half of the answers are one, so all the variance comes from
-  one outcome.
+gist: If one toss shows heads, slightly more than half of the parities are odd, so for many tosses nearly all the
+  variance comes from the single outcome without heads.
 body: |-
   *The answer*
 
@@ -18,7 +18,7 @@ body: |-
   $$\operatorname{Var}(M)=\frac1{n+1}\cdot\frac14+\frac n{n+1}\cdot\frac1{4n^2}=\frac1{4(n+1)}\Bigl(1+\frac1n\Bigr)=\frac1{4n}.$$
   For $n$ independent tosses the variance of the average is also $\frac1{n^2}\cdot\frac n4=\frac1{4n}$. This had to be so, because the $X_I$ are independent in pairs and variances are then added, by [[prob.finite.expectation]].
 
-  *Step 3.* Chebyshev's inequality [[prob.finite.markov-chebyshev]] gives the bound $\frac{1}{4n}\cdot4=\frac1n$. As $n\ge3$, the second value of $M$ has the distance $\frac1{2n}<\frac12$ from $\frac12$. So the event is $M=0$, with the chance $\frac1{n+1}$. The bound is nearly exact here. For $n$ independent tosses the event says that all results are equal, which has the chance $2\cdot2^{-n}$.
+  *Step 3.* Chebyshev's inequality [[prob.finite.markov-chebyshev]] gives the bound $\frac{1}{4n}\cdot4=\frac1n$. As $n\ge3$, the second value of $M$ has the distance $\frac1{2n}<\frac12$ from $\frac12$. So the event is $M=0$, with the chance $\frac1{n+1}$. For large $n$ the bound is nearly exact. For $n$ independent tosses the event says that all results are equal, which has the chance $2\cdot2^{-n}$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -51,3 +51,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/FewCoins.lean
+  declaration: Arche.Lessons.Next.N12Averages.FewCoins.few_coins
+  scope: All three parts, on the space of k tosses with 2^k equally likely lists, by the pairs of sets that differ
+    in one toss that shows heads. The n independent tosses are the space of 2^n equally likely lists. The second
+    reason for the variance, independence in pairs, uses the certificate of prob.independence.room and is the separate
+    theorem M_var_again. The remark that Chebyshev's bound is nearly exact for large n is not formalised.

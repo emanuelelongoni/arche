@@ -1,0 +1,24 @@
+id: x.prob.averages.no-bound
+kind: problem
+cluster: prob-averages
+status: draft
+title: Averages without a common bound
+gist: If no term is negative, the sums between two square numbers are caught between the sums at the ends.
+body: |-
+  Let $X_1,X_2,\ldots$ be random variables on a probability space with $X_i\ge0$, any two of them independent, all with the same expectation $m$ and with variances of at most $v$, where $v\ge0$ is a number. No common bound for the variables is assumed. Let $S_n=X_1+\cdots+X_n$.
+
+  (a) Show that almost surely $\frac{S_{k^2}}{k^2}\to m$ for $k\to\infty$.
+
+  (b) The proof for bounded variables uses that $S_n$ changes only a little between two square numbers. Why does this argument fail here? Find another one, and show that almost surely $\frac{S_n}n\to m$.
+
+  (c) Replace the condition $X_i\ge0$ by $X_i\ge-c$ with a number $c\ge0$, and show the same.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.averages.bounded
+  capability: apply
+cue: hinted
+difficulty:
+- idea

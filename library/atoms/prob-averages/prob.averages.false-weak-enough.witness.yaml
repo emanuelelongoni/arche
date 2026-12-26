@@ -2,20 +2,20 @@ id: prob.averages.false-weak-enough.witness
 kind: witness
 cluster: prob-averages
 status: draft
-title: Rare large jumps
-gist: Jumps of the size n that become rare, but not rare enough, disturb the average infinitely often.
+title: A lamp that raises the stakes
+gist: A lamp flashes ever more rarely and never stops, and each flash moves the average by its own weight.
 body: |-
-  Let $X_1=0$, and for $n\ge2$ let $X_n$ be $n$ and $-n$ with the chance $\frac1{2n\ln n}$ each, and $0$ otherwise. This is possible, as $n\ln n\ge2\ln2>1$. By [[prob.averages.many-from-one]] there are independent variables with these laws. They have the expectation $0$, and $\operatorname{Var}(X_n)=\frac n{\ln n}$ for $n\ge2$.
+  For $k\ge1$ let the variable with the number $n=2^k$ have the values $n$ and $-n$ with the chance $\frac1{2k}$ each, and the value $0$ otherwise. All other $X_n$ are $0$. By [[prob.averages.many-from-one]] there are independent variables with these laws. They have the expectation $0$, and $\operatorname{Var}(X_{2^k})=\frac{4^k}k$.
 
   *Errors become unlikely*
 
-  For $2\le i\le\sqrt n$ we have $\frac i{\ln i}\le\frac{\sqrt n}{\ln2}$. For $\sqrt n<i\le n$ we have $\ln i>\frac12\ln n$, so $\frac i{\ln i}\le\frac{2n}{\ln n}$. There are at most $\sqrt n$ numbers of the first kind and at most $n$ of the second. So for $n\ge2$
-  $$\operatorname{Var}\Bigl(\frac{S_n}n\Bigr)=\frac1{n^2}\sum_{i=2}^n\frac i{\ln i}\le\frac1{n\ln2}+\frac2{\ln n}\to0.$$
-  For every $\varepsilon>0$ the chance of $\bigl|\frac{S_n}n\bigr|\ge\varepsilon$ is at most the variance divided by $\varepsilon^2$, so it tends to $0$.
+  Let $2^K\le n<2^{K+1}$ with $K\ge1$. Then
+  $$\operatorname{Var}\Bigl(\frac{S_n}n\Bigr)=\frac1{n^2}\sum_{k=1}^K\frac{4^k}k\le4^{-K}\sum_{k=1}^K\frac{4^k}k.$$
+  The terms with $k\le\frac K2$ have a sum of at most $\sum_{k\le K/2}4^k\le\frac43\cdot2^K$. In the other terms $\frac1k<\frac2K$, so their sum is at most $\frac2K\cdot\frac43\cdot4^K$. So the variance is at most $\frac43\bigl(2^{-K}+\frac2K\bigr)$, and this tends to $0$ for $n\to\infty$. For every $\varepsilon>0$ the chance of $\bigl|\frac{S_n}n\bigr|\ge\varepsilon$ is at most the variance divided by $\varepsilon^2$, so it tends to $0$.
 
   *The averages do not converge*
 
-  The chance of $|X_n|=n$ is $\frac1{n\ln n}$, and the sum of these numbers is infinite, since $\ln\ln x$ grows without bound and has the derivative $\frac1{x\ln x}$. By [[ana.measure.borel-cantelli]](b) almost surely $|X_n|=n$ for infinitely many $n$. But for $n\ge2$
+  The chance of $|X_{2^k}|=2^k$ is $\frac1k$, and the sum of these numbers is infinite. The events are independent. By [[ana.measure.borel-cantelli]](b) almost surely $|X_n|=n$ for infinitely many $n$. But for $n\ge2$
   $$\frac{X_n}n=\frac{S_n}n-\frac{n-1}n\cdot\frac{S_{n-1}}{n-1}.$$
   If the averages converged to a real number, the right side would tend to $0$. So almost surely they do not converge.
 
@@ -47,3 +47,12 @@ parts:
   title: The averages do not converge
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/Lamp.lean
+  declaration: Arche.Lessons.Next.N12Averages.Lamp.lamp
+  scope: 'The example exists on the space of endless tosses, by the certificate of prob.averages.many-from-one,
+    and for all variables with these laws every step of the prose is proved: the expectations, the variance 4^k/k,
+    the equation and both bounds for the variance of the average, the limit 0 of the chances, |X_n| = n infinitely
+    often, and no convergence to a real number; so the claim is false. Both statements under "What is true" are
+    included, the second for expectation 0 and from the certificate of prob.martingales.strong-law. An additional
+    variable X_0 takes no part in the sums.'

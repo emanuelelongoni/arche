@@ -1,0 +1,59 @@
+id: ana.orbit-means.eg-band
+kind: example
+cluster: ana-orbit-means
+status: draft
+title: The band of near pairs, seen as an operator
+gist: Two points that turn by the same angle keep their distance. The set of all near pairs gives an operator on
+  functions, and one of its eigenspaces is the plane of cosine and sine, which the motion turns.
+body: |-
+  *The band*
+
+  Let $\alpha$ be irrational and $R(x)=x+\alpha$ on $\mathbb R/\mathbb Z$. Let $E$ be the set of the pairs $(x,y)$ with a distance less than $\frac14$. As $R$ keeps distances, $(R\times R)^{-1}(E)=E$. For each $x$ the points $y$ with $(x,y)\in E$ form an arc of length $\frac12$. So $E$ has the area $\frac12$, and $R\times R$ is not ergodic.
+
+  *The operator*
+
+  For $g\in L^2(\mathbb R/\mathbb Z)$ let
+  $$(Kg)(x)=\int_{x-1/4}^{x+1/4}g(y)\,dy .$$
+  So $K$ has the function of $E$ as its kernel. Let $e_n(x)=e^{2\pi inx}$ for $n\in\mathbb Z$. Then
+  $$Ke_n=\kappa_ne_n\qquad\text{with}\qquad\kappa_0=\frac12,\quad\kappa_n=\frac{\sin\frac{\pi n}2}{\pi n}\ \text{ for }n\ne0 .$$
+  So $\kappa_1=\kappa_{-1}=\frac1\pi$. For all other $n\ne0$ we have $|\kappa_n|\le\frac1{3\pi}$, because $\kappa_2=\kappa_{-2}=0$. By [[ana.fourier.parseval]] a function is $0$ almost everywhere if all its Fourier coefficients are $0$. If $Kg=\frac1\pi g$, compare the coefficients of both sides: that of $Kg$ for $e_n$ is $\kappa_n$ times that of $g$, so those of $g$ vanish for $n\ne\pm1$. So the eigenspace of $K$ for $\frac1\pi$ is spanned by $e_1$ and $e_{-1}$, or by $\cos2\pi x$ and $\sin2\pi x$.
+
+  *What the motion does there*
+
+  Let $Ug=g\circ R$. Then
+  $$U\cos2\pi x=\cos2\pi\alpha\,\cos2\pi x-\sin2\pi\alpha\,\sin2\pi x,\qquad U\sin2\pi x=\sin2\pi\alpha\,\cos2\pi x+\cos2\pi\alpha\,\sin2\pi x .$$
+  So $U$ turns this plane by an angle that is no multiple of $\pi$. No real function in it except $0$ is only multiplied by a number. The complex functions $e_1$ and $e_{-1}$ are, by $e^{2\pi i\alpha}$ and $e^{-2\pi i\alpha}$. The set $E$ has led back to a function that turns.
+
+  *How far the overlaps are from their mean*
+
+  Let $A=[0,\frac12)$, and let $\|t\|$ be the distance of $t$ from the nearest whole number. Then $|R^{-i}(A)\cap A|=\frac12-\|i\alpha\|$. By [[nt.approx.equidistribution]] and [[ana.fourier.weyl]] the averages of these overlaps tend to $\frac12-\int_0^1\|t\|\,dt=\frac14$, as ergodicity demands. But the averages of their distances from $\frac14$ tend to $\int_0^1\bigl|\frac14-\|t\|\bigr|\,dt=\frac18$, and not to $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.orbit-means.two-copies
+  capability: read
+  reason: Two copies side by side cannot be divided exactly if no function except the constants is only multiplied.
+- atom: nt.approx.equidistribution
+  capability: apply
+  reason: The multiples of an irrational number are evenly spread.
+- atom: ana.fourier.weyl
+  capability: apply
+  reason: Averages of continuous functions along an evenly spread sequence tend to the integral.
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: The waves are perpendicular, and nothing is perpendicular to all of them except zero.
+relations:
+- relation: illuminates
+  target: ana.orbit-means.two-copies
+  reason: The proof from (c) to (a), read on a set of pairs that does not change.
+parts:
+- id: the-band
+  title: The band
+- id: the-operator
+  title: The operator
+- id: what-the-motion-does-there
+  title: What the motion does there
+- id: how-far-the-overlaps-are-from-their-mean
+  title: How far the overlaps are from their mean

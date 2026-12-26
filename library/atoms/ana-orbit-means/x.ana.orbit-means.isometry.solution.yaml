@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The averages have a subsequence that converges uniformly to a continuous $g$. They are bounded by the maximum of $|f|$. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is $\delta>0$ such that $d(x,y)<\delta$ implies $|f(x)-f(y)|\le\varepsilon$. As $d(T^i(x),T^i(y))=d(x,y)$, the same $\delta$ serves all $f\circ T^i$ and all averages. Use [[ana.contract.arzela-ascoli]].
+  *Step 1.* The averages have a subsequence that converges uniformly to a continuous $g$. They are bounded by the maximum of $|f|$. Let $\varepsilon>0$. By [[top.compact.heine-cantor]] there is $\delta>0$ such that $d(x,y)<\delta$ implies $|f(x)-f(y)|\le\varepsilon$. As $d(T^i(x),T^i(y))=d(x,y)$, the same $\delta$ serves all $f\circ T^i$ and all averages. Use [[ana.contract.arzela-ascoli]].
 
   *Step 2.* The function $g$ is constant. We have $|A_nf(T(x))-A_nf(x)|\le\frac2n\max|f|$. So $g\circ T=g$, and $g$ is constant on the orbit of $x_0$. This orbit is dense and $g$ is continuous.
 
@@ -28,7 +28,7 @@ requires:
 - atom: ana.contract.arzela-ascoli
   capability: apply
   reason: Bounded functions that are equally continuous have a uniformly convergent subsequence.
-- atom: ana.cont.uniform
+- atom: top.compact.heine-cantor
   capability: apply
   reason: A continuous function on a compact space is uniformly continuous.
 - atom: ana.ergodic.invariant-mean

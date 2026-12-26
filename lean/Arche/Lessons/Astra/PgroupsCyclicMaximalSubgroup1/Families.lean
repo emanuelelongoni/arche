@@ -83,7 +83,9 @@ lemma indexFour (hn : 3 ≤ n) (card : Nat.card G = 2 ^ n)
   exact Nat.eq_of_mul_eq_mul_left (by positivity) e
 
 def MaxData (n : ℕ) (x : G) : Prop :=
-  SeriesOfMaximalClass n x ∧ commutator G = zpowers (x^2) ∧
+  SeriesOfMaximalClass n x ∧
+  (∀ i : ℕ, ⁅zpowers (x ^ 2 ^ i), (⊤ : Subgroup G)⁆ = zpowers (x ^ 2 ^ (i+1))) ∧
+  commutator G = zpowers (x^2) ∧
   Nat.card (commutator G) = 2 ^ (n-2) ∧ Nat.card (G ⧸ commutator G) = 4 ∧
   Nat.card (center G) = 2 ∧ (∀ g : G, g ∈ center G ↔ g = 1 ∨ g = x ^ 2 ^ (n-2))
 
@@ -96,7 +98,15 @@ lemma maxData (hn : 3 ≤ n) (card : Nat.card G = 2 ^ n) (h : IsPair 2 n x y r s
   have gen := ser.2.1 2 le_rfl
   rw [eq] at cnt gen
   have cen := centerByOrder hn card h cnt (one_lt_pow₀ (by decide) (by omega))
-  refine ⟨ser,by simpa using gen,cnt,by rw [← index_eq_card,indexFour hn card cnt],?_,?_⟩
+  have idx := index_eq_two (by omega) card h.order
+  have out : y⁻¹ ∉ zpowers x := by simpa using h.out
+  have act : (y⁻¹)⁻¹ * x * y⁻¹ = x ^ r := by simpa using h.act
+  have term (i : ℕ) : B x r (i+1) = zpowers (x ^ 2 ^ i) := by
+    by_cases h0 : i = 0
+    · simp [B,h0]
+    rw [← gamma_eq idx out act (by omega),ser.2.1 _ (by omega),Nat.add_sub_cancel]
+  refine ⟨ser,fun i => ?_,by simpa using gen,cnt,by rw [← index_eq_card,indexFour hn card cnt],?_,?_⟩
+  · rw [← term i,commutator_B idx out act (by omega),term]
   · rw [cen,Nat.card_zpowers,half hn h]
   · rw [cen]
     exact twoSet (half hn h)

@@ -17,18 +17,19 @@ lemma half (t : ℝ) : u (t+1/2) = -u t := by
 lemma exists_angle (h : ℂ → ℂ) (ch : ContinuousOn h {z | ‖z‖ = 1})
     (nz : ∀ z, ‖z‖ = 1 → h z ≠ 0) :
     ∃ θ : ℝ → ℝ, Continuous θ ∧ ∀ t, h (u t) = ‖h (u t)‖ * u (θ t) := by
-  have cu : Continuous u := by unfold u; fun_prop
+  have cu : Continuous u := Complex.continuous_exp.comp (continuous_ofReal.mul continuous_const)
   let f : C(ℝ,ℂ) := ⟨h ∘ u, ch.comp_continuous cu (fun t => norm_u t)⟩
   have ne (t) : f t ≠ 0 := nz _ (norm_u t)
   obtain ⟨w,⟨_,e⟩,_⟩ := Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts
     f (exp_log (ne 0)) ne
   refine ⟨fun t => (w t).im / (2*π), w.continuous.im.div_const _, fun t => ?_⟩
-  have eq : exp (w t) = h (u t) := e t
+  have eq : exp (w t) = h (u t) := congrFun e t
   rw [← eq, norm_exp, ofReal_exp, u, ← exp_add]
   congr 1
   unfold P
-  apply Complex.ext <;> simp
+  apply Complex.ext <;> simp [Complex.div_im,Complex.div_re]
   field_simp
+
 theorem certificate :
     (∀ h : ℂ → ℂ, ContinuousOn h {z | ‖z‖ = 1} →
       (∀ z, ‖z‖ = 1 → h z ≠ 0) → (∀ z, ‖z‖ = 1 → h (-z) = -h z) →

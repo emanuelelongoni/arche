@@ -1,0 +1,56 @@
+id: prob.walks.tilted.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Move the goal away
+gist: The chance to be ruined with no goal is a limit of chances with a goal, and the mean number of visits, counted
+  twice, sums a series.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $N\ge2$ let $E_N$ be the event that the walk reaches $0$ before $N$. By [[prob.finite.ruin]] the walk almost surely reaches one of the two, and $P(E_N)=1-h_N$, where $h_N=\frac1N$ for $p=q$ and $h_N=\frac{1-r}{1-r^N}$ with $r=\frac qp$ for $p\ne q$. The events $E_N$ grow with $N$, and together they form the event that $0$ is ever reached, since a walk that reaches $0$ after $t$ steps has not reached $t+2$ before. So the chance is $1-\lim h_N$. For $r=1$ the limit of $h_N$ is $0$, for $r>1$ it is $0$ too, and for $r<1$ it is $1-r$.
+
+  *Step 2.* Part (b) holds. After a first step to $1$ the walk returns with the chance $\min(1,\frac qp)$, by (a). After a first step to $-1$ it returns with the chance $\min(1,\frac pq)$, by (a) with the two directions exchanged. Together this is
+  $$p\min\Bigl(1,\frac qp\Bigr)+q\min\Bigl(1,\frac pq\Bigr)=2\min(p,q)=1-|p-q|,$$
+  since $p+q=1$. By [[prob.walks.visits]](c) the mean number of visits is $\frac1{|p-q|}$ for $p\ne q$.
+
+  *Step 3.* Part (c) holds. For $x=0$ both sides are $1$. For $0<x<\frac14$ let $p=\frac{1+\sqrt{1-4x}}2$ and $q=1-p$. Then $0<q<p<1$, $pq=x$ and $p-q=\sqrt{1-4x}$. The walk is at $0$ after $2n$ steps with the chance $\binom{2n}np^nq^n=\binom{2n}nx^n$, and never after an odd number of steps. So the left side is the mean number of visits to $0$, which is $\frac1{p-q}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.tilted
+requires:
+- atom: prob.finite.ruin
+  capability: apply
+  reason: It gives the chance to reach the goal N before zero.
+- atom: prob.walks.visits
+  capability: apply
+  reason: The mean number of visits is known from the chance of a return, and also as a sum over the times.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Down to zero
+- id: s2
+  output: Part (b) holds.
+  title: Home again
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The series
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/Tilted.lean
+  declaration: Arche.Lessons.Next.N12Walks.Tilted.tilted
+  scope: All three parts, for every sequence of independent steps 1 and -1 with the chances p and q on any probability
+    space; ever is an event about the endless walk. As in the prose, the chance in (a) is the limit of 1-h_N, with
+    h_N from the certificate of prob.finite.ruin, (b) follows from the first step and the exchange of the two directions,
+    and the mean number of visits comes from the certificate of prob.walks.visits for the group of the integers.
+    In (c) the walk with pq = x is constructed, its chance to be at 0 after 2n steps is proved by the first step,
+    and the series is the sum of these chances. Instead of the union of the growing events E_N the proof encloses
+    1-h_N between the chance to reach 0 within N-2 steps and the chance to reach 0 ever.

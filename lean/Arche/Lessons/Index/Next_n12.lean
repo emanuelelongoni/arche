@@ -44,5 +44,21 @@ import Arche.Lessons.Next.N12Independence.Subgroups
 import Arche.Lessons.Next.N12Independence.SumSeven
 import Arche.Lessons.Next.N12Independence.TwoChildren
 import Arche.Lessons.Next.N12Independence.Zeta
+import Arche.Lessons.Next.N12Walks.Arcsine
+import Arche.Lessons.Next.N12Walks.AtHome
+import Arche.Lessons.Next.N12Walks.BlindAlleys
+import Arche.Lessons.Next.N12Walks.ClosedStreets
+import Arche.Lessons.Next.N12Walks.Diagonal
+import Arche.Lessons.Next.N12Walks.Escape
+import Arche.Lessons.Next.N12Walks.FewerStreets
+import Arche.Lessons.Next.N12Walks.FirstReturn
+import Arche.Lessons.Next.N12Walks.LastZero
+import Arche.Lessons.Next.N12Walks.MoreStreets
+import Arche.Lessons.Next.N12Walks.OneVisit
+import Arche.Lessons.Next.N12Walks.Tilted
+import Arche.Lessons.Next.N12Walks.TimeAhead
+import Arche.Lessons.Next.N12Walks.Tree
+import Arche.Lessons.Next.N12Walks.TwoWalkers
+import Arche.Lessons.Next.N12Walks.Visits
 
 -- Certificates of lane n12 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n12` writes the imports.

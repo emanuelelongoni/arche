@@ -84,7 +84,7 @@ python3 tools/lint_atom_edits.py --base <base>   # each atom you changed against
 Before a merge:
 
 1. Merge the newest base branch into yours and commit. The result of the merge is what must pass.
-2. Push, then run `python3 tools/check.py --record` (with `--base` as above). It must end with 0 failed. `--record` notes the result on the commit, where the pull request shows it as "checks in the session". Whoever merges looks for that mark on the newest commit, and runs the command if it is missing.
+2. Push and open the pull request, then run `python3 tools/check.py --record` (with `--base` as above). It must end with 0 failed. `--record` writes the commit and the result into the description of the open pull request, as "Checks in the session". Whoever merges compares that commit with the newest one, and runs the command if they differ or the line is missing.
 3. Do not wait for a check from GitHub: none will come.
 
 While you work, `--only content`, `tests`, `lean` or `web` runs one part. Do not run the full Python suite as a routine: it mostly retests content you did not touch. The safety net on GitHub ([`validate.yml`](.github/workflows/validate.yml)) builds all of Lean and runs the full suite on `main`, Monday and Thursday night. If it fails after a merge of yours, the fix is yours. Lean is not ready in a fresh cloud checkout until `bash tools/cloud_lean.sh` has run.

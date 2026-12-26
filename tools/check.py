@@ -2,7 +2,7 @@
 
     python3 tools/check.py                       # everything this branch needs, compared with origin/main
     python3 tools/check.py --base origin/claude/inquiry-uniform-fibres
-    python3 tools/check.py --record              # ...and note the result on the pushed commit, for its pull request
+    python3 tools/check.py --record              # ...and write the result into the open pull request
     python3 tools/check.py --only lean           # one part: content, tests, lean or web
     python3 tools/check.py --full                # all Python tests and all of Lean (hours without an earlier build)
 
@@ -36,6 +36,7 @@ from lean_accept import forbidden_words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "emanuelelongoni/arche"
+MARK = "**Checks in the session:**"
 PARTS = ("content", "tests", "lean", "web")
 PINS = {"lean/lakefile.toml", "lean/lake-manifest.json", "lean/lean-toolchain"}
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(Arche(?:\.\w+)*)[ \t]*$", re.M)
@@ -198,18 +199,34 @@ def git(*words):
     return subprocess.run(["git", *words], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
+def with_line(body, line):
+    """A pull request's description with this line in it, in place of an earlier one, above the signature."""
+    kept = re.sub(rf"^{re.escape(MARK)}.*\n*", "", body or "", flags=re.M)
+    before, sign, after = kept.partition("🤖 Generated with")
+    return f"{before.rstrip()}\n\n{line}\n" + (f"\n{sign}{after}" if sign else "")
+
+
 def record(report, parts, base, full):
-    """A mark on the commit, which GitHub shows on its pull request. It costs no minutes."""
+    """One line in the description of the pull request whose newest commit this is."""
     if git("status", "--porcelain"):
         raise SystemExit("Not recorded: there are changes that are not committed.")
-    words = f"failed: {', '.join(report.failed)}" if report.failed else f"{', '.join(parts)}: passed"
-    body = {"state": "failure" if report.failed else "success", "context": "checks in the session",
-            "description": f"{words}{' (everything)' if full else f' (against {base})'}"[:140]}
-    done = subprocess.run(["gh", "api", f"repos/{REPO}/statuses/{git('rev-parse', 'HEAD')}", "--input", "-"],
-                          input=json.dumps(body), capture_output=True, text=True)
-    if done.returncode:
-        raise SystemExit(f"Not recorded. Push the commit first. {done.stderr.strip()}")
-    print(f"recorded on {git('rev-parse', '--short', 'HEAD')}")
+    commit = git("rev-parse", "HEAD")
+    result = f"failed: {', '.join(report.failed)}" if report.failed else f"passed: {', '.join(parts)}"
+    line = f"{MARK} `{commit[:9]}` against `{base}`{', everything' if full else ''}; {result}."
+
+    def api(path, *words, **options):
+        done = subprocess.run(["gh", "api", f"repos/{REPO}/{path}", *words], capture_output=True, text=True, **options)
+        if done.returncode:
+            raise SystemExit(f"Not recorded: {done.stderr.strip()}\nFor the pull request: {line}")
+        return json.loads(done.stdout)
+    found = [pull for pull in api("pulls?state=open&sort=updated&direction=desc&per_page=100")
+             if pull["head"]["sha"] == commit]
+    for pull in found:
+        body = json.dumps({"body": with_line(pull["body"], line)})
+        api(f"pulls/{pull['number']}", "-X", "PATCH", "--input", "-", input=body)
+        print(f"recorded in pull request {pull['number']}")
+    if not found:
+        raise SystemExit(f"Not recorded: no open pull request ends with this commit.\nFor the pull request: {line}")
 
 
 def main():
@@ -217,7 +234,7 @@ def main():
     parser.add_argument("--base", default="origin/main", help="the branch that the change goes into")
     parser.add_argument("--only", action="append", choices=PARTS, help="run this part only; may be given twice")
     parser.add_argument("--full", action="store_true", help="all Python tests, all of Lean and the site")
-    parser.add_argument("--record", action="store_true", help="note the result on the pushed commit")
+    parser.add_argument("--record", action="store_true", help="write the result into the pull request")
     args = parser.parse_args()
     parts = [part for part in PARTS if part in (args.only or PARTS)]
     try:

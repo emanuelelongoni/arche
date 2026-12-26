@@ -60,3 +60,11 @@ def test_a_changed_module_may_not_leave_a_gap(tmp_path):
                                 "lean/Arche/B.lean": "-- no sorry here\ntheorem b : 1 = 1 := rfl\n"})
     assert check.gaps({"lean/Arche/A.lean", "lean/Arche/B.lean", "lean/Arche/Gone.lean"}, root) == [
         "lean/Arche/A.lean: sorry"]
+
+
+def test_the_result_stands_once_in_the_description_above_the_signature():
+    body = "What changed.\n\n🤖 Generated with x\n\nhttps://example.org\n"
+    first = check.with_line(body, f"{check.MARK} `a`; failed: atoms.")
+    second = check.with_line(first, f"{check.MARK} `b`; passed: content.")
+    assert second == f"What changed.\n\n{check.MARK} `b`; passed: content.\n\n🤖 Generated with x\n\nhttps://example.org\n"
+    assert check.with_line(None, "x") == "\n\nx\n"

@@ -75,14 +75,14 @@ python3 tools/validate.py                  # the frozen graph must still pass
 python3 tools/gen_anchor_check.py --check
 python3 tools/lint_atom_edits.py --base <base>   # each atom you changed against its earlier version; paste the table into the PR
 python3 tools/affected_tests.py --run      # the Python tests your change can affect; often none
-(cd lean && lake build)                    # when you add or change a Lean certificate; CI runs it anyway
+(cd lean && lake build)                    # when you add or change a Lean certificate; nothing else does so before the merge
 ```
 
 Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine check. It takes minutes and mostly retests content you did not touch.
 
 - **Content only** (`library/`, `lean/`, `docs/`): run the validators, the Lean build of what you added, and `tools/affected_tests.py --run`. That last command compares your worktree with `origin/main` and runs only the tests that name a file you changed, which for new atoms is none.
 - **Tools, schema or tests**: run `tools/affected_tests.py --run` locally and leave the full suite to CI, which runs it after the merge to `main`.
-- **On a pull request CI runs only the Lean job (`anchors`).** The validators, the linters and the full Python suite (`graph`) and the site checks (`web`) run only after a merge to `main`. So run the checks above yourself before a merge: nothing on GitHub catches an error in them earlier. A check that runs only on `main` never holds up a merge, but if it fails there after yours, the fix is yours.
+- **On a pull request CI runs nothing**, because in a private repository its minutes are billed. The Lean build (`anchors`), the validators, the linters and the full Python suite (`graph`) and the site checks (`web`) run only after a merge to `main`, about 40 minutes each time, so group merges. So run the checks above yourself before a merge: nothing on GitHub catches an error in them earlier. A check that runs only on `main` never holds up a merge, but if it fails there after yours, the fix is yours.
 
 Certificates may use TauCeti, Hex and Foundation beside Mathlib. Search them and our own files with `tools/lean_search.py`, and share lemmas instead of copying them: [docs/agents/lean-libraries.md](docs/agents/lean-libraries.md) says for what and how. A fresh worktree has no Mathlib. Copy the packages of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; CI reports them only after a merge to `main`. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
 
@@ -109,7 +109,7 @@ These rules are for every reviewer. Astra reports every finding, not only P0 and
 
 ### Lean and computed evidence (`lean/`, `library/evidence/`)
 
-- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for CI.
+- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for the writer's `lake build`, which the pull request must report.
 - P1: `sorry`, `native_decide` or a new axiom behind a claim presented as proved.
 
 ### Code (`web/`, `tools/`)

@@ -1,29 +1,18 @@
 name: validate
 
-# Two jobs. `anchors` is the Lean build: it runs on every pull request, on a push
-# to main, nightly and on request. `graph` is everything else (validators, linters,
-# the full Python suite): it runs only on a push to main, that is after a merge, and
-# on request. On a pull request GitHub shows it as skipped, so run its checks locally
-# before you merge (AGENTS.md lists them).
+# Two jobs. `anchors` is the Lean build, `graph` everything else (validators, linters,
+# the full Python suite). Both run after a merge to main, and on request, never on a pull
+# request: in a private repository GitHub bills each minute beyond a monthly allowance, and
+# one run of both takes about 40. So run the checks locally before you merge (AGENTS.md).
+# On request, for any branch:
+#   gh api -X POST repos/emanuelelongoni/arche/actions/workflows/validate.yml/dispatches -f ref=<branch>
 on:
-  pull_request:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
-
-# One run at a time for each pull request, and at most one waiting: a new push
-# replaces the run that still waits, and a run in progress is finished. A run
-# that waits for hours behind newer pushes fails at the checkout, because GitHub
-# drops the merge commit it was made for. Other events are never grouped.
-concurrency:
-  group: validate-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: false
 
 jobs:
   graph:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,8 +46,6 @@ jobs:
           path: report.md
 
   anchors:
-    # Astra's certificates are not imported yet, so this build would not see them: tools/lean_accept.py checks them.
-    if: ${{ !startsWith(github.head_ref, 'codex/cert-') }}
     runs-on: ubuntu-latest
     # On main one build at a time, and at most one waiting, the newest: it holds every merge
     # before it, and it starts from what the build before it saved. A build that was replaced

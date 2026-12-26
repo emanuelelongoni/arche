@@ -38,7 +38,7 @@ theorem m5 :
   intro x y i s r
   constructor
   · have hi : i*i = -1 := const_I
-    have hu : IsUnit i := isUnit_iff_exists_inv.mpr ⟨-i, by rw [mul_neg, hi, neg_neg]⟩
+    have hu : IsUnit i := isUnit_iff_exists_inv.mpr ⟨-i, by linear_combination -hi⟩
     have hv : s*(x-i*y) = 1 := uUnit.val_inv
     have half : const (1/2) * 2 = 1 := by
       rw [← map_ofNat const 2, ← map_mul]

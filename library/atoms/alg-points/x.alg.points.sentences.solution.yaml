@@ -1,0 +1,46 @@
+id: x.alg.points.sentences.solution
+kind: solution
+cluster: alg-points
+status: draft
+title: One, four, and one more letter
+gist: The calculation gives 1, four classes lie below a letter, and a letter that does not occur divides every sentence.
+body: |-
+  *The answer*
+
+  (a) Yes. (b) Four. (c) $C=A\wedge q$, where the letter $q$ does not occur in $A$.
+
+  *The argument*
+
+  *Step 1.* Write $p$ and $q$ for the classes. The class of $(p\to q)\to p$ is $(p'\vee q)'\vee p=(p\wedge q')\vee p=p$. So the class of the whole formula is $p'\vee p=1$, and by [[alg.points.sentences]] it can be derived.
+
+  *Step 2.* A class is known from the set of the rows in which it is true, and $[C]\le[p]$ says that these rows are among the two in which $p$ is true. Two rows have four subsets.
+
+  *Step 3.* Only finitely many letters occur in $A$. Let $q$ be another one. As $[\neg A]\ne1$, the formula $\neg A$ cannot be derived. By [[alg.points.theories]] there is a valuation for which $A$ is true. It stays true if the value of $q$ is changed. So $A\wedge q$ is true for some valuation, and so is $A\wedge\neg q$. So $[A\wedge q]\ne0$, and $A\to(A\wedge q)$ is not true for all valuations, so $[A]\not\le[A\wedge q]$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.points.sentences
+requires:
+- atom: alg.points.sentences
+  capability: apply
+  reason: A formula can be derived exactly if its class is 1.
+- atom: alg.points.theories
+  capability: apply
+  reason: A class other than 0 is true for some valuation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Write $p$ and $q$ for the classes.
+  title: Calculate
+- id: s2
+  output: A class is known from the set of the rows in which it is true, and $[C]\le[p]$ says that these rows are
+    among the two in which $p$ is true.
+  title: Count rows
+- id: s3
+  output: Only finitely many letters occur in $A$.
+  title: A new letter

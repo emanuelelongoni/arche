@@ -1,0 +1,29 @@
+id: alg.points.eg-four-people
+kind: example
+cluster: alg-points
+status: draft
+title: Four people and two pictures
+gist: The three ways to split four people into pairs form a diamond, and one more way to sort them gives a pentagon.
+body: |-
+  Write an equivalence relation on $\{1,2,3,4\}$ by its classes.
+
+  *The diamond.* The relations $12|34$, $13|24$ and $14|23$ have in pairs only equality in common. Any two of them connect all four people. For example $1$ and $2$ are together in the first one, and $13$ and $24$ in the second. So with equality and the relation of all pairs they form a diamond.
+
+  *The pentagon.* Let $a=12|3|4$, $c=12|34$ and $b=13|24$. Then $a\subset c$. The relations $c$ and $b$ have only equality in common, so $a$ and $b$ do too. The steps $3,1,2,4$ belong in turn to $b$, $a$ and $b$. So $a$ and $b$ already connect all four. So these three with equality and the relation of all pairs form a pentagon.
+
+  *The number of steps.* In the pentagon $3$ and $4$ are related by $b\circ a\circ b$ and not by $a\circ b\circ a$. For from $3$ a step in $a$ leads only to $3$, one in $b$ then leads to $3$ or $1$, and one in $a$ to $3$, $1$ or $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.m3-n5-criterion
+  capability: read
+  reason: The diamond and the pentagon.
+relations:
+- relation: illuminates
+  target: alg.points.sorting
+  reason: Two lattices as lattices of equivalence relations.
+- relation: illuminates
+  target: alg.points.three-steps
+  reason: In the pentagon three steps are not enough.

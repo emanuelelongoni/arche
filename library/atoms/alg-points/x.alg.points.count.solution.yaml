@@ -1,0 +1,46 @@
+id: x.alg.points.count.solution
+kind: solution
+cluster: alg-points
+status: draft
+title: Three instead of two, a formula, a pentagon
+gist: The formula predicts 3 where 2 is true, the logarithm gives the least common multiple of three numbers, and
+  the subgroups of the square contain a pentagon.
+body: |-
+  *The answer*
+
+  (a) It predicts $3$ and the dimension is $2$. So the lattice is not distributive. (b) $\operatorname{lcm}(a,b,c)=\dfrac{abc\,\gcd(a,b,c)}{\gcd(a,b)\gcd(a,c)\gcd(b,c)}$.
+
+  *The argument*
+
+  *Step 1.* Each line has the dimension $1$, and all intersections are $0$. So the formula gives $3$. The three lines together span the plane. The dimension satisfies the conditions of [[alg.points.count]] on the subspaces of the plane. So by part (b) their lattice is not distributive.
+
+  *Step 2.* If $m$ divides $n$ and $m\ne n$, then $m<n$ and $\log m<\log n$. The formula for two holds because $mn=\gcd(m,n)\operatorname{lcm}(m,n)$. By [[grp.order.distributive-lattice]] this lattice is distributive. So the formula for three holds, and this is the logarithm of the equation in the answer.
+
+  *Step 3.* Let $r$ be a quarter turn and $s$ a reflection. Then $\{e\}$, $A=\{e,s\}$, $C=\{e,s,r^2,sr^2\}$, $B=\{e,rs\}$ and $D$ form a pentagon. For $A<C$, and $rs\notin C$, so $B\cap A=B\cap C=\{e\}$. The elements $s$ and $rs$ generate $r$ and so all of $D$. So the lattice is not modular, and part (a) of [[alg.points.count]] says that there is no such map $d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.points.count
+requires:
+- atom: alg.points.count
+  capability: apply
+  reason: Parts (a) and (b).
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The numbers with divisibility form a distributive lattice.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each line has the dimension $1$, and all intersections are $0$.
+  title: Three lines
+- id: s2
+  output: If $m$ divides $n$ and $m\ne n$, then $m<n$ and $\log m<\log n$.
+  title: The logarithm
+- id: s3
+  output: Let $r$ be a quarter turn and $s$ a reflection.
+  title: Reflections

@@ -1,0 +1,42 @@
+id: alg.points.counts.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: Add one element at a time
+gist: Between two lower sets one can always add a minimal new element, and a complement would have to contain what
+  is below it.
+body: |-
+  *The argument*
+
+  By [[comb.order.birkhoff]] we may take for $L$ the lattice of the lower sets of $J$, with $\cap$ and $\cup$.
+
+  *Step 1.* Let $D\subsetneq D'$ be lower sets, and let $p$ be a minimal element of $D'\setminus D$. Every $q<p$ in $J$ lies in $D'$, so it lies in $D$. So $D\cup\{p\}$ is a lower set between $D$ and $D'$. So in a maximal chain each step adds exactly one element. The chain begins with $\varnothing$ and ends with $J$. So it has $k$ steps.
+
+  *Step 2.* By Step 1 $L$ has a chain with $k+1$ elements. The lower sets are subsets of $J$, and there are $2^k$ of these.
+
+  *Step 3.* If no two different elements of $J$ are comparable, every subset is a lower set, and $L$ is the algebra of all subsets. Now let $L$ be a Boolean algebra, and suppose that $p<q$ in $J$. The lower set $D=\{r\in J:r\le p\}$ has a complement $E$, that is, a lower set with $D\cap E=\varnothing$ and $D\cup E=J$. Since $q\notin D$, we have $q\in E$, and so $p\in E$. But $p\in D$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.counts
+requires:
+- atom: comb.order.birkhoff
+  capability: apply
+  reason: The elements of L are the lower sets of J.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $D\subsetneq D'$ be lower sets, and let $p$ be a minimal element of $D'\setminus D$.
+  title: Chains
+- id: s2
+  output: By Step 1 $L$ has a chain with $k+1$ elements.
+  title: Sizes
+  after:
+  - s1
+- id: s3
+  output: If no two different elements of $J$ are comparable, every subset is a lower set, and $L$ is the algebra
+    of all subsets.
+  title: Complements

@@ -1,0 +1,51 @@
+id: alg.points.sorting.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: Put in the people who are missing
+gist: Measure distances by elements of the lattice, and whenever two points are near enough for a chain, add three
+  points that form one, without changing the old distances.
+body: |-
+  *The argument*
+
+  (Jónsson) If $L$ has no least element, add one, written $0$. Then $L$ is a sublattice of the larger lattice, and it is enough to prove the claim for that one.
+
+  *Step 1.* A *distance* on a set $X$ is a map $\delta:X\times X\to L$ with $\delta(x,x)=0$, $\delta(x,y)=\delta(y,x)$ and $\delta(x,z)\le\delta(x,y)\vee\delta(y,z)$. Then $\delta(x,y)\le a$ defines an equivalence relation $\varphi(a)$ on $X$. We have $\varphi(a\wedge b)=\varphi(a)\cap\varphi(b)$, and $\varphi(a)$ and $\varphi(b)$ are contained in $\varphi(a\vee b)$. So $\varphi(a)\circ\varphi(b)\circ\varphi(a)\circ\varphi(b)\subseteq\varphi(a\vee b)$. Begin with $X_0=L$, where $\delta(x,x)=0$ and $\delta(x,y)=x\vee y$ for $x\ne y$. This is a distance, and $\delta(0,a)=a$ for all $a$.
+
+  *Step 2.* Let $\delta$ be a distance on $X$. A *task* is a quadruple $(x,y,a,b)$ with $x,y\in X$, $a,b\in L$ and $\delta(x,y)\le a\vee b$. For each task add three new points $z_1,z_2,z_3$. Give $z_1$ the *anchor* $x$ and the *weight* $a$, $z_2$ the anchor $x$ and the weight $a\vee b$, and $z_3$ the anchor $y$ and the weight $b$. An old point is its own anchor and has the weight $0$. For two points that do not belong to the same task, or of which one is old, let
+  $$\delta(z,z')=w\vee\delta(p,p')\vee w',$$
+  where $p,p'$ are the anchors and $w,w'$ the weights. For the three points of one task let
+  $$\delta(z_1,z_2)=b,\qquad\delta(z_2,z_3)=a,\qquad\delta(z_1,z_3)=a\vee b.$$
+  The distances of old points do not change.
+
+  *Step 3.* This is a distance. For three points of which no two are new points of one task, the inequality follows from the one for the anchors. For the three points of one task it can be read off. Now let $z,z'$ belong to one task, and let $t$ be another point with the anchor $q$ and the weight $v$. Put $D(u)=\delta(u,q)\vee v$. Then
+  $$\delta(z_1,t)=a\vee D(x),\quad\delta(z_2,t)=a\vee b\vee D(x),\quad\delta(z_3,t)=b\vee D(y).$$
+  From $\delta(x,y)\le a\vee b$ we get $a\vee b\vee D(x)=a\vee b\vee D(y)$. For $z_1,z_2$ the three values $b$, $a\vee D(x)$ and $a\vee b\vee D(x)$ are such that each is at most the join of the other two. The same holds for $z_2,z_3$ with $a$, $a\vee b\vee D(y)$ and $b\vee D(y)$. For $z_1,z_3$ the values are $a\vee b$, $a\vee D(x)$ and $b\vee D(y)$. The first is at most the join of the others, the second is at most $a\vee b\vee D(y)$, and the third is at most $a\vee b\vee D(x)$.
+
+  *Step 4.* Begin with $X_0$ and apply Step 2 again and again. This gives sets $X_0\subseteq X_1\subseteq X_2\subseteq\cdots$ with distances that extend each other. Let $X$ be their union, with $\varphi$ as in Step 1. Let $\delta(x,y)\le a\vee b$. Then $x,y\in X_n$ for some $n$, and $(x,y,a,b)$ is a task there. In $X_{n+1}$ we have $\delta(x,z_1)=a$, $\delta(z_1,z_2)=b$, $\delta(z_2,z_3)=a$ and $\delta(z_3,y)=b$. So $x$ and $y$ are related by $\varphi(a)\circ\varphi(b)\circ\varphi(a)\circ\varphi(b)$. Finally let $\varphi(a)=\varphi(b)$. Then $\delta(0,a)=a\le a$ gives $\delta(0,a)\le b$, so $a\le b$. In the same way $b\le a$. So $\varphi$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.sorting
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A *distance* on a set $X$ is a map $\delta:X\times X\to L$ with $\delta(x,x)=0$, $\delta(x,y)=\delta(y,x)$
+    and $\delta(x,z)\le\delta(x,y)\vee\delta(y,z)$.
+  title: Distances in a lattice
+- id: s2
+  output: Let $\delta$ be a distance on $X$.
+  title: Three new points for each task
+- id: s3
+  output: This is a distance.
+  title: The triangle inequality
+  after:
+  - s2
+- id: s4
+  output: Begin with $X_0$ and apply Step 2 again and again.
+  title: Repeat
+  after:
+  - s3

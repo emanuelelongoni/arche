@@ -1,0 +1,37 @@
+id: alg.points.stone-round.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: Finitely many answers have a common point
+gist: By compactness all members of an ultrafilter of open and closed sets have a point in common, and a continuous
+  map is known from the inverse images of these sets.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h(x)=\{C\in B:x\in C\}$. This is an ultrafilter, and $h$ is injective by the hypothesis. Let $F$ be any ultrafilter in $B$. Finitely many members of $F$ have an intersection in $F$, and it is not empty. The members of $F$ are closed sets in a compact space. So they have a common point $x$. Then $F\subseteq h(x)$. If $C\in h(x)$ were not in $F$, its complement would be in $F$ and so in $h(x)$. So $F=h(x)$, and $h$ is surjective. The inverse image of the open set $S_C$ is $C$. So $h$ is continuous. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+
+  *Step 2.* Let $\varphi:B\to B'$ be a homomorphism. If $F$ is an ultrafilter in $B'$, then $\varphi^{-1}(F)$ is one in $B$, since $\varphi$ respects all operations. We have $\varphi^{-1}(F)\in S_a$ if and only if $\varphi(a)\in F$. So the inverse image of $S_a$ under $\varphi^*$ is $S_{\varphi(a)}$. So $\varphi^*$ is continuous. Moreover $\varphi^*$ determines $\varphi$, because $S_{\varphi(a)}$ determines $\varphi(a)$ by [[logic.models.stone]].
+
+  *Step 3.* Let $g:S(B')\to S(B)$ be continuous. For $a\in B$ the set $g^{-1}(S_a)$ is open and closed. By [[logic.models.stone]] there is exactly one $\varphi(a)\in B'$ with $g^{-1}(S_a)=S_{\varphi(a)}$. Inverse images respect unions, intersections and complements, so $\varphi$ is a homomorphism. For an ultrafilter $F$ in $B'$ we have $a\in\varphi^*(F)$ if and only if $F\in S_{\varphi(a)}=g^{-1}(S_a)$, that is, if $a\in g(F)$. So $\varphi^*=g$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.stone-round
+requires:
+- atom: logic.models.stone
+  capability: apply
+  reason: The sets that are open and closed are the sets of the elements of B.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Points are ultrafilters
+- id: s2
+  output: Let $\varphi:B\to B'$ be a homomorphism.
+  title: Homomorphisms give continuous maps
+- id: s3
+  output: Let $g:S(B')\to S(B)$ be continuous.
+  title: Continuous maps give homomorphisms

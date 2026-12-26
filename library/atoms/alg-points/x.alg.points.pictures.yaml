@@ -1,0 +1,32 @@
+id: x.alg.points.pictures
+kind: problem
+cluster: alg-points
+status: draft
+title: Find the five elements
+gist: Explain a false pentagon among divisors, find a true one among the subgroups of A4, and test distributivity
+  by one symmetric equation.
+body: |-
+  (a) The divisors $1,2,4,12$ of $12$ divide each other in this order, and $3$ divides $12$ and is not comparable with $2$ and $4$. So the five numbers are ordered like a pentagon. Why does this not show that the lattice of the divisors of $12$ is not distributive?
+
+  (b) Find a pentagon in the lattice of the subgroups of $A_4$.
+
+  (c) Show that a lattice is distributive if and only if
+  $$(x\wedge y)\vee(y\wedge z)\vee(z\wedge x)=(x\vee y)\wedge(y\vee z)\wedge(z\vee x)$$
+  for all $x,y,z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: A pentagon must bring its own meets and joins.
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+  reason: The two forbidden pictures.
+exercises:
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+cue: named
+difficulty:
+- coordination

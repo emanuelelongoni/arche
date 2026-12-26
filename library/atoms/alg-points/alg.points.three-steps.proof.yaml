@@ -1,0 +1,31 @@
+id: alg.points.three-steps.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: The middle step stays inside
+gist: If the ends and the outer steps lie in one class, so does the middle step.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\alpha\subseteq\gamma$. We must show that $(\alpha\vee\beta)\cap\gamma\subseteq\alpha\vee(\beta\cap\gamma)$, since the other inclusion holds in every lattice. Let $x\mathrel\gamma y$ and $x\mathrel\alpha u\mathrel\beta v\mathrel\alpha y$. As $\alpha\subseteq\gamma$, the elements $u,x,y,v$ are related to each other by $\gamma$. So $(u,v)\in\beta\cap\gamma$, and $x$ and $y$ are related by $\alpha\circ(\beta\cap\gamma)\circ\alpha$.
+
+  *Step 2.* If $\alpha\circ\beta=\beta\circ\alpha$, then $\alpha\circ\beta$ is reflexive and symmetric. It is transitive, since $\alpha\circ\beta\circ\alpha\circ\beta=\alpha\circ\alpha\circ\beta\circ\beta=\alpha\circ\beta$. So $\alpha\vee\beta=\alpha\circ\beta$, and this is contained in $\alpha\circ\beta\circ\alpha\subseteq\alpha\vee\beta$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.three-steps
+requires:
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: One inclusion holds in every lattice.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\alpha\subseteq\gamma$.
+  title: Three steps
+- id: s2
+  output: If $\alpha\circ\beta=\beta\circ\alpha$, then $\alpha\circ\beta$ is reflexive and symmetric.
+  title: Relations that permute

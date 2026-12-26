@@ -1,0 +1,36 @@
+id: alg.points.in-subgroups.proof
+kind: proof
+cluster: alg-points
+status: draft
+title: Exchange two people along a chain
+gist: A permutation that moves finitely many points inside classes is made of exchanges of neighbours in chains.
+body: |-
+  *The argument*
+
+  *Step 1.* By [[alg.points.sorting]] we may take for $L$ a lattice of equivalence relations on a set $X$. Let $G$ be the group of the permutations of $X$ that move only finitely many points. For an equivalence relation $\theta$ let $G_\theta$ be the subgroup of the $g\in G$ for which $g(x)\mathrel\theta x$ for all $x$. Then $G_{\theta\cap\eta}=G_\theta\cap G_\eta$. For $x\ne y$ the transposition $(x\,y)$ belongs to $G_\theta$ if and only if $x\mathrel\theta y$. So $\theta\mapsto G_\theta$ is injective.
+
+  *Step 2.* Let $H$ be the subgroup that $G_\theta$ and $G_\eta$ generate. It is contained in $G_{\theta\vee\eta}$. Conversely let $g\in G_{\theta\vee\eta}$. It is a product of disjoint cycles, and each cycle lies in one class. So $g$ is a product of transpositions $(x\,y)$ with $x\ne y$ in one class of $\theta\vee\eta$. For such $x,y$ there is a chain of different points from $x$ to $y$ in which each two neighbours are related by $\theta$ or by $\eta$. The transpositions of neighbours belong to $H$. They form a connected graph on the points of the chain, so by [[grp.permutations.transposition-graph]] they generate all permutations of these points. So $(x\,y)\in H$, and $g\in H$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.points.in-subgroups
+requires:
+- atom: alg.points.sorting
+  capability: apply
+  reason: The set X and the equivalence relations.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: Transpositions along a path generate all permutations of its points.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[alg.points.sorting]] we may take for $L$ a lattice of equivalence relations on a set $X$.
+  title: From relations to subgroups
+- id: s2
+  output: Let $H$ be the subgroup that $G_\theta$ and $G_\eta$ generate.
+  title: Suprema
+  after:
+  - s1

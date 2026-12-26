@@ -1,0 +1,52 @@
+id: x.alg.points.finite.solution
+kind: solution
+cluster: alg-points
+status: draft
+title: Two chains, eight sets, sixty maps
+gist: The prime powers form two chains, the order with four points has eight lower sets, and there are ten times
+  six monotone maps.
+body: |-
+  *The answer*
+
+  (a) $2<4<8$ and $3<9$. (b) $8$ elements and $4$ steps. (c) $60$.
+
+  *The argument*
+
+  *Step 1.* A divisor $n\ne1$ is irreducible if it is not the least common multiple of two smaller ones. If two primes divide $n$, it is the least common multiple of its prime powers. A power of a prime is irreducible, since of two of its divisors one is a multiple of the other. A lower set takes the first $0,1,2$ or $3$ members of one chain and the first $0,1$ or $2$ of the other. There are $4\cdot3=12$, and $72=2^3\cdot3^2$ has $12$ divisors.
+
+  *Step 2.* Go through the subsets of $\{p,q\}$. With neither of them there is one lower set, with $p$ alone one, with $q$ alone two, since $s$ may be added, and with both four, since $r$ and $s$ may be added freely. The sum is $8$. By [[alg.points.counts]] there are $4$ steps.
+
+  *Step 3.* By [[cat.mirror.finite-orders]] these maps correspond to the monotone maps from the order in (a) to the chain $2<4<8$. A monotone map from a chain with $m$ points to one with three points is a choice of $m$ values with repetition. For $m=3$ there are $10$, and for $m=2$ there are $6$. The two chains are independent, so there are $60$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.points.finite
+requires:
+- atom: comb.order.birkhoff
+  capability: apply
+  reason: Lower sets.
+- atom: cat.mirror.finite-orders
+  capability: apply
+  reason: Homomorphisms are inverse images under monotone maps.
+- atom: alg.points.counts
+  capability: apply
+  reason: The number of steps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A divisor $n\ne1$ is irreducible if it is not the least common multiple of two smaller ones.
+  title: Prime powers
+- id: s2
+  output: Go through the subsets of $\{p,q\}$.
+  title: Lower sets
+- id: s3
+  output: By [[cat.mirror.finite-orders]] these maps correspond to the monotone maps from the order in (a) to the
+    chain $2<4<8$.
+  title: Maps
+  after:
+  - s1

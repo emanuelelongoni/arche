@@ -1,0 +1,27 @@
+id: x.top.turns.clock
+kind: problem
+cluster: top-turns
+status: draft
+title: The hands of a clock
+gist: Between 0 and 12 o'clock the two hands meet 11 times, also if somebody moves them by hand, and the three hands
+  of a clock meet only at 12.
+body: |-
+  A clock has an hour hand and a minute hand. At 0 o'clock both point to the 12. In 12 hours the hour hand goes round once and the minute hand 12 times, each at a constant speed.
+
+  (a) How often do the two hands point in the same direction from 0 o'clock to 12 o'clock, where 12 o'clock is not counted?
+
+  (b) Now two children move the hands for 12 hours. The hands move continuously, forwards and backwards, and at the beginning and at the end both point to the 12. In all, the hour hand has made one round forwards and the minute hand twelve. Show that the hands have pointed in the same direction at 11 different times at least, where the end is not counted.
+
+  (c) A second hand is added to the clock of (a). It also points to the 12 at 0 o'clock and makes one round in each minute, 720 rounds in 12 hours. When do all three hands point in the same direction?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.degree
+  capability: read
+  reason: The degree counts rounds.
+exercises:
+- atom: top.turns.coincidences
+  capability: apply
+cue: hinted

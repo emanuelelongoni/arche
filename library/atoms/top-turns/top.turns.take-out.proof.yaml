@@ -1,0 +1,56 @@
+id: top.turns.take-out.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: Pull everything to a sphere around the hole
+gist: The space without the subspace can be deformed to the unit sphere of the orthogonal directions, and its dimension
+  is n-k-1.
+body: |-
+  *The idea*
+
+  Only the directions that are orthogonal to $V$ matter. In these directions one point has been taken out.
+
+  *The argument*
+
+  Let $m=n-k$, let $W$ be the space of all vectors that are orthogonal to $V$, and write the points of $\mathbb R^n$ as $v+w$ with $v\in V$ and $w\in W$. Then $\dim W=m$, and $U$ consists of the points with $w\ne0$. Let $S$ be the set of all $w\in W$ with $|w|=1$. It is homeomorphic to $S^{m-1}$.
+
+  *Step 1.* $S$ is a deformation retract of $U$. Take $H(v+w,t)=(1-t)v+\bigl(1-t+\frac t{|w|}\bigr)w$. The factor of $w$ is positive, so the point stays in $U$. For $t=1$ it is $\frac w{|w|}$, and points of $S$ do not move.
+
+  *Step 2.* Part (a) holds. For $m=1$ let $u\in W$ with $|u|=1$. The function $x\mapsto x\cdot u$ is continuous on $U$, never $0$, and it has positive and negative values. So the image of $U$ is no connected subset of $\mathbb R$ by [[top.connected.intervals]], and $U$ is not connected.
+
+  *Step 3.* Parts (b) and (c) hold. For $m\ge2$ the sphere $S$ is path connected, and by the paths $t\mapsto H(x,t)$ so is $U$. By Step 1 and [[top.turns.homotopy-invariance]] (b) the group of $U$ at a point of $S$ is that of $S$, and at all other points of $U$ it is isomorphic. For $m=2$ use [[top.turns.circle-integers]]. For $m\ge3$ use [[top.loops.sphere]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.take-out
+requires:
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: Homotopy equivalent spaces have the same loops.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: In (b) the sphere is a circle.
+- atom: top.loops.sphere
+  capability: apply
+  reason: In (c) the sphere has dimension at least 2.
+- atom: top.connected.intervals
+  capability: apply
+  reason: A linear form with values of both signs and never 0 divides the space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $S$ is a deformation retract of $U$.
+  title: A sphere around the hole
+- id: s2
+  output: Part (a) holds.
+  title: One dimension less
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Two dimensions less, and more
+  after:
+  - s1

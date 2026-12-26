@@ -1,0 +1,66 @@
+id: x.top.turns.two-witnesses.solution
+kind: solution
+cluster: top-turns
+status: draft
+title: What each witness overlooks
+gist: The roots forget a double round, and the turns forget the order.
+body: |-
+  *The answer*
+
+  (a) All six permutations occur. (c) No.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $H$ be a homotopy with fixed ends between two loops at $0$ in $X$, and let $z_0$ be one of the three roots. By Step 3 of the proof of [[top.turns.two-nails]] there is a continuous $Z$ on the square with $Z(0,0)=z_0$ that is a root for $H$ everywhere. On the sides $s=0$ and $s=1$ we have $H=0$, so there $Z$ is constant. Hence along both loops the root that begins at $z_0$ ends at $Z(1,0)=Z(1,1)$. The loop $a$ exchanges $0$ and $-\sqrt3$, and $b$ exchanges $0$ and $\sqrt3$. For a product of loops one permutation is carried out after the other. Two such exchanges generate all six permutations of three things.
+
+  *Step 2.* Part (b) holds. Along $a\cdot a$ the exchange is carried out twice, so nothing is moved. The map $w\mapsto\frac{w-2}{|w-2|}$ sends $a$ to the loop $-e(s)$ in $S^1$, which has the degree $1$. So by [[top.turns.circle-integers]] it sends $a\cdot a$ to a loop with the degree $2$. If $a\cdot a$ were homotopic to a constant loop, this degree would be $0$.
+
+  *Step 3.* The two loops in (c) give the same permutation and are not homotopic. Along $(a\cdot b)\cdot a$ the root $0$ goes to $-\sqrt3$, stays, and returns to $0$. The root $\sqrt3$ stays, goes to $0$ and then to $-\sqrt3$. So $-\sqrt3$ ends at $\sqrt3$. Along $(b\cdot a)\cdot b$ the root $0$ goes to $\sqrt3$, stays, and returns to $0$, and $\sqrt3$ goes to $0$, then to $-\sqrt3$, and stays. This is the same permutation. But around the point $2$ the first loop has the degree $2$ and the second one the degree $1$. For $w\mapsto\frac{w-2}{|w-2|}$ sends $b$ to a loop with the degree $0$, because $b$ lies in the disc $|w+2|\le2$, on which this map is continuous.
+
+  *Step 4.* Part (d) holds. The torus is a topological group with the multiplication of the coordinates. By [[top.loops.topological-group]] and [[top.loops.base-point]] its fundamental group at each point is commutative. So $f_*[\gamma]=f_*[a]\,f_*[b]\,f_*[a]^{-1}f_*[b]^{-1}=1$. By [[top.turns.two-nails]] $[\gamma]\ne1$. $\blacksquare$
+
+  *Remarks*
+
+  Both witnesses together still overlook some loops. The inquiry on the group of a union finds a complete answer, since no relation at all holds between $[a]$ and $[b]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.turns.two-witnesses
+requires:
+- atom: top.turns.two-nails
+  capability: apply
+  reason: Roots can be followed over a square, and the loop on two nails cannot be contracted.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: Homotopic loops in the circle have the same degree, and degrees are added.
+- atom: top.loops.topological-group
+  capability: apply
+  reason: The torus is a topological group.
+- atom: top.loops.base-point
+  capability: apply
+  reason: The groups at two points that are joined by a path are isomorphic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The permutation of a loop
+- id: s2
+  output: Part (b) holds.
+  title: A double round
+  after:
+  - s1
+- id: s3
+  output: The two loops in (c) give the same permutation and are not homotopic.
+  title: Three factors
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Two angles

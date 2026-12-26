@@ -1,0 +1,48 @@
+id: top.turns.circle-integers.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: Lift the loops, and average the lifts
+gist: The end of the lift does not move during a homotopy, lifts are joined by adding, and lifts with the same ends
+  can be averaged.
+body: |-
+  *The idea*
+
+  A lift is a real function. If the ends of two real functions agree, the functions can be averaged, and nothing is in the way.
+
+  *The argument*
+
+  Choose $x\in\mathbb R$ with $e(x)=b$. For a loop $\alpha$ at $b$ let $\widetilde\alpha$ be the lift with $\widetilde\alpha(0)=x$. So $\deg\alpha=\widetilde\alpha(1)-x$.
+
+  *Step 1.* Homotopic loops at $b$ have the same degree. Let $H$ be a homotopy with fixed ends from $\alpha$ to $\beta$. By [[top.loops.lifting]] it has a lift $\widetilde H:[0,1]^2\to\mathbb R$ with $\widetilde H(0,0)=x$. The functions $t\mapsto\widetilde H(0,t)$ and $t\mapsto\widetilde H(1,t)$ are continuous, and their values are $x$ plus integers, because $H(0,t)=H(1,t)=b$. So both are constant. By [[top.loops.path-lifting]] $\widetilde H(\cdot,0)=\widetilde\alpha$ and $\widetilde H(\cdot,1)=\widetilde\beta$. So $\widetilde\alpha(1)=\widetilde\beta(1)$.
+
+  *Step 2.* We have $\deg(\alpha\cdot\beta)=\deg\alpha+\deg\beta$. The lift of $\alpha\cdot\beta$ runs first through $\widetilde\alpha$ and then through $\widetilde\beta+\deg\alpha$. It ends at $x+\deg\beta+\deg\alpha$.
+
+  *Step 3.* The homomorphism is bijective. The loop $s\mapsto b\,e(ns)$ has the lift $x+ns$, so its degree is $n$. If $\deg\alpha=\deg\beta$, then $\widetilde\alpha$ and $\widetilde\beta$ have the same first and the same last value. So $(s,t)\mapsto e\bigl((1-t)\widetilde\alpha(s)+t\widetilde\beta(s)\bigr)$ is a homotopy with fixed ends from $\alpha$ to $\beta$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.circle-integers
+requires:
+- atom: top.loops.lifting
+  capability: apply
+  reason: A homotopy is a map on a square, and it has a lift.
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: There is exactly one lift with a given first value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Homotopic loops at $b$ have the same degree.
+  title: Homotopic loops have the same degree
+- id: s2
+  output: We have $\deg(\alpha\cdot\beta)=\deg\alpha+\deg\beta$.
+  title: Joined loops
+- id: s3
+  output: The homomorphism is bijective.
+  title: Every whole number once

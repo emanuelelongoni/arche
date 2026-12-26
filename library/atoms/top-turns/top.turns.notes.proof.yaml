@@ -1,0 +1,45 @@
+id: top.turns.notes.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: Compare the lift with the shortest angle, and hide a round between two notes
+gist: On each piece the lift minus its first value stays between minus one half and one half, so it is the shortest
+  angle.
+body: |-
+  *The idea*
+
+  Between two notes the angle can only be the shortest one if the path has no chance to get to the opposite side. If nothing is known about the speed, a whole round can be hidden between two notes.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Fix $k$ and let $h(s)=\widetilde\alpha(s)-\widetilde\alpha(s_{k-1})$ for $s\in[s_{k-1},s_k]$. Then $e(h(s))=\frac{\alpha(s)}{\alpha(s_{k-1})}\ne-1$, so $h(s)$ is never $\frac12$ or $-\frac12$. Since $h$ is continuous and $h(s_{k-1})=0$, by [[ana.cont.intermediate]] all its values lie in $(-\frac12,\frac12)$. So $h(s_k)=\ell\bigl(\frac{\alpha(s_k)}{\alpha(s_{k-1})}\bigr)$. Add these equations for $k=1,\dots,N$.
+
+  *Step 2.* Part (b) holds. For $s\in[s_{k-1},s_k]$ we have $|\widetilde\alpha(s)-\widetilde\alpha(s_{k-1})|\le L(s_k-s_{k-1})<\frac12$. So $\frac{\alpha(s)}{\alpha(s_{k-1})}=e(\widetilde\alpha(s)-\widetilde\alpha(s_{k-1}))\ne-1$.
+
+  *Step 3.* Part (c) holds. Let $u(s)=\frac{s}{s_1}$ for $s\le s_1$ and $u(s)=1$ for $s\ge s_1$, and let $\beta(s)=\alpha(s)\,e(u(s))$. This is continuous. At $s_0=0$ and at all $s_k$ with $k\ge1$ the number $u(s_k)$ is $0$ or $1$, so $\beta(s_k)=\alpha(s_k)$. The function $\widetilde\alpha+u$ is a lift of $\beta$, and it grows by $\deg\alpha+1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.notes
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that leaves an interval takes the value at its end.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The angle on one piece
+- id: s2
+  output: Part (b) holds.
+  title: Slow paths
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: A hidden round

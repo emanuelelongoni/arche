@@ -1,0 +1,55 @@
+id: top.turns.homotopy-invariance.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: The border of a square
+gist: The loop before, the way of the base point and the loop after are the sides of a square that is mapped into
+  the space.
+body: |-
+  *The idea*
+
+  While the space moves, the loop moves with it, and its base point draws a path. The whole motion is a map from a square.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\alpha$ be a loop at $a$, and let $F(s,t)=H(\alpha(s),t)$ on $[0,1]^2$. In the square the way from $(0,0)$ along the lower side and then up, and the way up and then along the upper side, are homotopic with fixed ends, because the square is convex. Apply $F$. The images are $(f\circ\alpha)\cdot\gamma$ and $\gamma\cdot(g\circ\alpha)$. So $[g\circ\alpha]=[\overline\gamma\cdot(f\circ\alpha)\cdot\gamma]$ by [[top.loops.group-laws]].
+
+  *Step 2.* Part (b) holds. Let $g:Y\to X$ be a homotopy inverse of $f$, let $a\in X$, and consider
+  $$\pi_1(X,a)\xrightarrow{\ f_*\ }\pi_1(Y,f(a))\xrightarrow{\ g_*\ }\pi_1(X,gf(a))\xrightarrow{\ f_*\ }\pi_1(Y,fgf(a)).$$
+  The identity of $X$ is homotopic to $g\circ f$. So by (a) the product of the first two maps is some $T_\gamma$, and it is bijective by [[top.loops.base-point]]. In the same way the product of the last two maps is bijective. Hence $g_*$ is surjective by the first claim and injective by the second. So $g_*$ is bijective, and then the first $f_*$ is bijective. For deformation retracts use [[top.homotopy.deformation]] (a).
+
+  *Step 3.* Part (c) holds. Let $f:X\to Y$ be a homotopy equivalence with the inverse $g$. For $y\in Y$ the homotopy from the identity to $f\circ g$ gives a path from $y$ to $f(g(y))$. The image $f(X)$ is path connected, because $X$ is. So $Y$ is path connected. For $a\in X$ the group $\pi_1(Y,f(a))$ has one element by (b), and by [[top.loops.base-point]] this holds at every point of $Y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.turns.homotopy-invariance
+requires:
+- atom: top.loops.base-point
+  capability: apply
+  reason: The map that belongs to a path is an isomorphism.
+- atom: top.loops.group-laws
+  capability: apply
+  reason: Products of classes of paths.
+- atom: top.homotopy.deformation
+  capability: apply
+  reason: The inclusion of a deformation retract is a homotopy equivalence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The square
+- id: s2
+  output: Part (b) holds.
+  title: There and back
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Simply connected spaces
+  after:
+  - s2

@@ -1,0 +1,43 @@
+id: x.top.turns.moore.solution
+kind: solution
+cluster: top-turns
+status: draft
+title: Time cannot be given back
+gist: Durations are added, so a product with duration zero has factors with duration zero, and a change of the timetable
+  does not change the class.
+body: |-
+  *The answer*
+
+  In (a) $\varepsilon$ is the walk with $r=0$. In (b) only $w=\varepsilon$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Both $(uv)w$ and $u(vw)$ last as long as $u$, $v$ and $w$ together, and they run through $u$, then $v$, then $w$, each at its own speed. A product with the walk of duration $0$ changes nothing.
+
+  *Step 2.* In (b) only $w=\varepsilon$ is possible. If $wv=\varepsilon$, the durations have the sum $0$, and none of them is negative. So both are $0$, and there is only one walk with the duration $0$.
+
+  *Step 3.* Part (c) holds. Let $w=(r,\alpha)$ and $v=(q,\beta)$ with $r+q>0$, and let $\sigma$ be the loop on $[0,1]$ that belongs to $wv$. Let $\varphi:[0,1]\to[0,1]$ be the function with $\varphi(0)=0$, $\varphi(\frac12)=\frac r{r+q}$, $\varphi(1)=1$ that is linear between these places. Then $\sigma\circ\varphi$ is the product of the loops that belong to $w$ and to $v$. The map $(s,t)\mapsto\sigma((1-t)\varphi(s)+ts)$ is a homotopy with fixed ends from $\sigma\circ\varphi$ to $\sigma$. So $\Phi(wv)=\Phi(w)\Phi(v)$. For $r+q=0$ all classes are neutral. A loop $\alpha$ on $[0,1]$ is the walk $(1,\alpha)$, so $\Phi$ is surjective. The class of a product depends only on the classes of the factors by [[top.loops.group-laws]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.turns.moore
+requires:
+- atom: top.loops.group-laws
+  capability: apply
+  reason: Homotopic paths have homotopic products.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first two laws
+- id: s2
+  output: In (b) only $w=\varepsilon$ is possible.
+  title: No way back
+- id: s3
+  output: Part (c) holds.
+  title: Classes

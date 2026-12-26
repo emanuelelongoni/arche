@@ -58,112 +58,12 @@ treatises:
       - id: matching
       - id: gluing-cats
       - id: factorise
-        question: When is a map a quotient followed by an inclusion?
-        readings:
-          - id: what-image-without-elements
-            question: What is an image without elements?
-            role: spine
-            atoms:
-              - cat.factor.sets-unique
-              - cat.factor.through-image
-              - cat.subobjects.image-of-function
-              - cat.subobjects.image-unique
-              - cat.subobjects.order
-              - cat.forks.exact-kernel
-              - cat.forks.image-scheme
-              - grp.order.canonical-factorisation
-            nearby:
-              - cat.cancel.mutual-factors
-              - cat.forks.scheme-coequaliser
-          - id: what-needed-linear-algebra-without
-            question: What is needed to do linear algebra without vectors?
-            role: spine
-            atoms:
-              - cat.abelian.exactness
-              - cat.abelian.elements
-              - cat.abelian.five
-              - cat.abelian.snake
-              - cat.biproduct.comparison
-              - cat.abelian.chasing
-              - cat.abelian.freyd-mitchell
-          - id: what-can-ignored
-            question: What can be ignored?
-            role: spine
-            atoms:
-              - cat.abelian.quotients
-              - cat.abelian.jordan-hoelder
-          - id: there-enough-objects-catch-every
-            question: Are there enough objects that catch every map?
-            role: spine
-            atoms:
-              - cat.abelian.injective-hull
-              - cat.abelian.injectives
-              - mod.exact.baer
-              - mod.exact.enough-injectives
   - id: adjunction
     title: Adjunction
     about: The one pattern behind free groups, closures and function spaces.
     inquiries:
       - id: adjoint-order
-        question: What does an adjunction look like when there is at most one arrow each way?
-        readings:
-          - id: what-any-relation-between-two
-            question: What does any relation between two sets give?
-            role: spine
-            atoms:
-              - cat.polarity.adjunction
-              - cat.polarity.bounds
-              - cat.polarity.chart
-              - cat.polarity.closures
-              - cat.polarity.complement
-              - cat.polarity.dual
-              - cat.polarity.halfway
-              - cat.polarity.images
-              - cat.polarity.interior
-              - cat.polarity.lists
-              - cat.polarity.monad
-              - cat.polarity.rectangle
-              - cat.polarity.reflect
-              - cat.polarity.reversing
-              - cat.polarity.triangles
-              - cat.adjunction.posets
-          - id: where-has-this-been-met
-            question: Where has this been met before?
-            role: spine
-            atoms:
-              - grp.order.galois-closed-elements-correspond
-              - grp.order.galois-closure
-              - fld.fixing.checklist
-              - fld.fixing.reverse
-              - grp.abelian.annihilator-correspondence
-              - geo.vanish.reversal
-              - fld.return.triple
       - id: free-forget
-        question: What do free groups, discrete spaces and function sets have in common?
-        readings:
-          - id: what-mean-free-on-something
-            question: What does it mean to be free on something?
-            role: spine
-            atoms:
-              - cat.adjunction.four-forms
-              - cat.adjunction.unique
-              - cat.adjunction.reflective
-              - grp.free.universal-property
-              - grp.free.free-group-needs-rank-generators
-              - cat.cocomplete.free-ring
-          - id: what-right-adjoint-preserve
-            question: What does a right adjoint preserve?
-            role: spine
-            atoms:
-              - cat.adjunction.limits
-              - cat.adjunction.kleisli
-              - cat.adjoint.unit
-          - id: when-functor-have-adjoint
-            question: When does a functor have an adjoint?
-            role: spine
-            atoms:
-              - cat.adjunction.freyd
-              - cat.adjunction.initial
       - id: monads
         question: What does a round trip leave behind?
         readings:
@@ -173,6 +73,7 @@ treatises:
             atoms:
               - cat.adjunction.monad
               - cat.adjunction.to-algebras
+              - cat.adjunction.kleisli
               - cat.monads.extremes
               - cat.monads.varieties
               - cat.monads.power-sets
@@ -191,6 +92,7 @@ treatises:
               - cat.monads.descent
               - cat.monads.distributive
               - cat.monads.idempotent
+              - cat.adjunction.reflective
       - id: yoneda-density
         question: How is every set-valued functor glued from representable ones?
         readings:

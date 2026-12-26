@@ -1,0 +1,24 @@
+id: x.comb.degrees.twelve-friends
+kind: problem
+cluster: comb-degrees
+status: draft
+title: Rounds of two, three and five
+gist: For a group in which any two people have exactly one common friend, find out which numbers of friends are
+  excluded by closed walks of length two, three and five.
+body: |-
+  Suppose that in a group of $n=d(d-1)+1$ people everybody has $d\ge3$ friends and any two people have exactly one common friend. The friendship theorem says that this is impossible.
+
+  (a) Let $d=8$. How many pairs of friends would there be, and how many groups of three friends? Which length of closed walks shows that there is no such group?
+
+  (b) For which $d$ do the closed walks of the lengths $2$, $3$ and $5$ give no contradiction? What is the smallest such $d$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.friendship.proof-by-closed-walks
+  capability: apply
+  reason: Closed walks of prime length are counted by a recursion and fall into groups.
+cue: named
+difficulty:
+- idea

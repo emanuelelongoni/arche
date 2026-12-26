@@ -55,5 +55,21 @@ import Arche.Lessons.Next.N3Layers.SixthRoot
 import Arche.Lessons.Next.N3Layers.Taylor
 import Arche.Lessons.Next.N3Layers.TwoLayers
 import Arche.Lessons.Next.N3Layers.TwoSextics
+import Arche.Lessons.Next.N3Reach.ByPrimes
+import Arche.Lessons.Next.N3Reach.FoldDegree
+import Arche.Lessons.Next.N3Reach.FoldHeptagon
+import Arche.Lessons.Next.N3Reach.FoldNine
+import Arche.Lessons.Next.N3Reach.FoldPolygons
+import Arche.Lessons.Next.N3Reach.GaloisCriterion
+import Arche.Lessons.Next.N3Reach.Ladders
+import Arche.Lessons.Next.N3Reach.Near
+import Arche.Lessons.Next.N3Reach.OneRoot
+import Arche.Lessons.Next.N3Reach.QuarticTest
+import Arche.Lessons.Next.N3Reach.SmallAngles
+import Arche.Lessons.Next.N3Reach.StickRoots
+import Arche.Lessons.Next.N3Reach.Thirteen
+import Arche.Lessons.Next.N3Reach.ThreeCurves
+import Arche.Lessons.Next.N3Reach.TotallyReal
+import Arche.Lessons.Next.N3Reach.TwoQuartics
 
 -- Certificates of lane n3 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n3` writes the imports.

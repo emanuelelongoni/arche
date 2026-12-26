@@ -1,0 +1,24 @@
+id: x.geo.incidence.rich-lines
+kind: problem
+cluster: geo-incidence
+status: draft
+title: How many lines can be rich?
+gist: How many lines can contain at least k of n given points?
+body: |-
+  Let $n\ge1$ points in the real plane be given, and let $k\ge2$. Show that at most
+  $$\frac{512\,n^2}{(k-1)^3}+\frac{8n}{k-1}$$
+  lines contain at least $k$ of these points. Compare this for $k$ between $2$ and $\sqrt n$ with the number of pairs of points divided by the number of pairs on such a line.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.probabilistic.incidences
+  capability: apply
+  reason: It bounds the number of meetings of points and lines.
+exercises:
+- atom: comb.probabilistic.incidences
+  capability: apply
+cue: named
+difficulty:
+- idea

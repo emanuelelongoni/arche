@@ -1,0 +1,20 @@
+id: fld.reach.fold
+kind: definition
+cluster: fld-reach
+status: draft
+title: Ruler, compass and one fold for two conditions
+gist: 'A new tool: fold the sheet so that two marked points come to lie on two drawn lines.'
+body: |-
+  Let $P$ and $Q$ be points and $g$ and $h$ lines in the plane. A *crease* for $P$, $g$, $Q$, $h$ is a line $\ell$ such that the mirror image of $P$ at $\ell$ lies on $g$ and the mirror image of $Q$ at $\ell$ lies on $h$.
+
+  Begin with the marks $(0,0)$ and $(1,0)$. As with ruler and compass, one may draw the line through two different marks and the circle around a mark through another one, and mark the common points of two different figures that are drawn. In addition, let $P$ and $Q$ be marks and $g$ and $h$ lines that are drawn. If there are only finitely many creases for $P$, $g$, $Q$, $h$, one may draw each of them.
+
+  A number $z$ *can be reached with folds* if after finitely many moves $(z,0)$ is a mark. We say that the regular polygon with $n$ sides can be drawn with folds if $\cos\frac{2\pi}n$ can be reached with folds.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: The rules for ruler and compass.

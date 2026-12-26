@@ -1,4 +1,3 @@
--- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.
 import Arche.Lessons.Next.N6Glue.Congruence
 import Arche.Lessons.Next.N6Glue.FalseOnto
 import Arche.Lessons.Next.N6Glue.FalseSurvive
@@ -42,6 +41,20 @@ import Arche.Lessons.Next.N6Match.Preserve
 import Arche.Lessons.Next.N6Match.Subgroups
 import Arche.Lessons.Next.N6Match.Towers
 import Arche.Lessons.Next.N6Match.Zigzag
+import Arche.Lessons.Next.N6Middle.Abelian
+import Arche.Lessons.Next.N6Middle.AbelianIgnore
+import Arche.Lessons.Next.N6Middle.AdditionExercise
+import Arche.Lessons.Next.N6Middle.AdditionFalseSubtraction
+import Arche.Lessons.Next.N6Middle.AdditionForced
+import Arche.Lessons.Next.N6Middle.Catch
+import Arche.Lessons.Next.N6Middle.Choice
+import Arche.Lessons.Next.N6Middle.Diagonal
+import Arche.Lessons.Next.N6Middle.ImagesFind
+import Arche.Lessons.Next.N6Middle.ImagesSpaces
+import Arche.Lessons.Next.N6Middle.Losses
+import Arche.Lessons.Next.N6Middle.Relations
+import Arche.Lessons.Next.N6Middle.Torsion
+import Arche.Lessons.Next.N6Middle.TwoAdditions
 import Arche.Lessons.Next.N6Mirror.AllAbelian
 import Arche.Lessons.Next.N6Mirror.ClosedClasses
 import Arche.Lessons.Next.N6Mirror.Embeddings
@@ -53,3 +66,25 @@ import Arche.Lessons.Next.N6Mirror.Own
 import Arche.Lessons.Next.N6Mirror.Promise
 import Arche.Lessons.Next.N6Mirror.Spaces
 import Arche.Lessons.Next.N6Mirror.TwoGenerators
+import Arche.Lessons.Next.N6Partners.AllSets
+import Arche.Lessons.Next.N6Partners.Brackets
+import Arche.Lessons.Next.N6Partners.BracketsFail
+import Arche.Lessons.Next.N6Partners.Discrete
+import Arche.Lessons.Next.N6Partners.Free
+import Arche.Lessons.Next.N6Partners.Networks
+import Arche.Lessons.Next.N6Partners.NetworksCount
+import Arche.Lessons.Next.N6Partners.TwoWays
+import Arche.Lessons.Next.N6Partners.WhichPartner
+import Arche.Lessons.Next.N6Sides.Both
+import Arche.Lessons.Next.N6Sides.BothExamples
+import Arche.Lessons.Next.N6Sides.Completion
+import Arche.Lessons.Next.N6Sides.CompletionLowerSets
+import Arche.Lessons.Next.N6Sides.CompletionNewPoints
+import Arche.Lessons.Next.N6Sides.DoubleAdjoint
+import Arche.Lessons.Next.N6Sides.DoubleQuantile
+import Arche.Lessons.Next.N6Sides.Lists
+import Arche.Lessons.Next.N6Sides.ListsExamples
+import Arche.Lessons.Next.N6Sides.Surely
+import Arche.Lessons.Next.N6Sides.SurelyString
+
+-- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.

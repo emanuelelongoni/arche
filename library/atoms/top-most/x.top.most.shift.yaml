@@ -1,0 +1,26 @@
+id: x.top.most.shift
+kind: problem
+cluster: top-most
+status: draft
+title: Shift a dust so that it misses all fractions
+gist: Every closed set of real numbers without an interval has a translate that contains no rational number.
+body: |-
+  Let $C\subseteq\mathbb R$ be a closed set that contains no interval of positive length. For a real number $t$ let $C+t$ be the set of all $c+t$ with $c\in C$.
+
+  (a) Show that there is a number $t$, as small as one likes, such that $C+t$ contains no rational number.
+
+  (b) Let $C_1,C_2,\dots$ be such sets. Is there one $t$ that serves for all of them?
+
+  (c) Is (a) still true for each set $C$ that contains no interval of positive length, if $C$ need not be closed?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.baire
+  capability: read
+  reason: Closed sets that cover the line.
+exercises:
+- atom: top.most.baire
+  capability: apply
+cue: hinted

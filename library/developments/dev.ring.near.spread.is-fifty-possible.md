@@ -27,7 +27,7 @@ Let us take something small enough to be seen at once. The vectors $(3, 1)$ and 
 
 Their determinant is $3 \cdot 2 - 1 \cdot 1 = 5$. That they are independent modulo $2$ means that this number is odd. So it is not $0$. And then they are independent over $\mathbb{Q}$. A calculation modulo $2$ has said something about rational numbers.
 
-And now back again. Since the determinant is $5$ and not $0$, the vectors are independent modulo every prime number that does not divide $5$. Only modulo $5$ they are not, and there indeed $(3, 1) = 3 \cdot (1, 2)$. *What holds at the point $2$ holds at almost all points.*
+And now back again. Since the determinant is $5$ and not $0$, the vectors are independent modulo every prime number that does not divide $5$. Only modulo $5$ they are not, and there indeed $(3, 1) = 3 \cdot (1, 2)$. *Columns of whole numbers that are independent modulo $2$ are independent modulo all but finitely many prime numbers.*
 
 :::pause
 Let $A$ be an integer matrix of any shape, and let its rank modulo $2$ be $r$. Show that its rank over $\mathbb{Q}$ is at least $r$. You may use that the rank of a matrix over a field is [the size of the largest square part whose determinant is not zero][^minor].

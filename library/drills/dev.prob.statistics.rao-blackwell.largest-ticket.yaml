@@ -22,7 +22,7 @@ piles:
     - The first three results of the five tosses.
     notes:
     - ''
-    - Suppose that the largest ticket is $30$. Can the smallest be $2$?
+    - Suppose that the largest ticket is $30$. Can the smallest be $21$ if $A = 20$? And if $A = 21$?
     - ''
     - Could you produce the last two results without knowing $\theta$?
     answer:
@@ -34,10 +34,10 @@ piles:
       on $A$, since no ticket can lie below $A + 1$. And the first three tosses say nothing about the last two, whose law
       depends on $\theta$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LargestTicket.lean
-      declaration: Arche.Drills.Items.LargestTicket.which_is_sufficient
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Sufficient.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Sufficient.which_is_sufficient
+      scope: "All four decisions via the equivalent Fisher–Neyman factorization criterion, with five ordered tosses and ordered samples of four distinct tickets in a shifted box of ten."
   - id: dev.prob.statistics.rao-blackwell.largest-ticket/improve-by-averaging
     marks: {purpose: average-an-estimator, capability: apply, about: [prob.statistics.rao-blackwell], needs: [], world: five
         tosses, load: 2, belief: The best estimate of $\theta^2$ is the square of the share of heads.}
@@ -57,10 +57,10 @@ piles:
       has heads at the first three places. The three rules are unbiased for $\theta$, $\theta^2$ and $\theta^3$, so the
       averaged ones are too.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LargestTicket.lean
-      declaration: Arche.Drills.Items.LargestTicket.improve_by_averaging
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Average.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Average.improve_by_averaging
+      scope: "Counts the ten orders and those with each prescribed initial run of heads. Computes the three conditional averages and proves unbiasedness of the averaged rules for all coin biases."
   - id: dev.prob.statistics.rao-blackwell.largest-ticket/variance-plus-bias
     marks: {purpose: split-the-error, capability: apply, about: [prob.statistics.model], needs: [], world: three rules,
       load: 1, belief: Only the variance counts.}
@@ -78,10 +78,10 @@ piles:
     explanation: 'It is the variance plus the square of the bias: $9 + 0$, then $4 + 2^2$. In the third case the average
       of the four results has the variance $\frac{16}{4} = 4$, and the bias is $1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LargestTicket.lean
-      declaration: Arche.Drills.Items.LargestTicket.variance_plus_bias
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Risk.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Risk.variance_plus_bias
+      scope: "From means, variances and independence computes the three mean squared errors, including the variance of the four-observation average."
 - name: limit
   title: How much does one observation contain?
   show: 3
@@ -112,10 +112,10 @@ piles:
       - \frac{k-1}{1-\theta}$. For $\theta = \frac12$ it is $4 - 2k$, and as $k$ has the mean $2$ and the variance $2$,
       the mean of the square is $4 \cdot 2 = 8$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LargestTicket.lean
-      declaration: Arche.Drills.Items.LargestTicket.information_of_reports
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Reports.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Reports.information_of_reports
+      scope: "Scores and information at one half for a toss, ten tosses, the both-heads indicator and the first-head waiting time. The last expectation is an infinite sum indexed by the number of preceding tails."
   - id: dev.prob.statistics.rao-blackwell.largest-ticket/does-the-limit-apply
     marks: {purpose: check-the-conditions, capability: explain, about: [prob.statistics.cramer-rao, prob.statistics.false-rate],
       needs: [], world: four models, load: 2, belief: The bound holds for every model with a parameter.}
@@ -142,10 +142,10 @@ piles:
       on $\theta$. In the third one there is no derivative for $N$, since $N$ runs through whole numbers, and the possible
       numbers depend on $N$ as well.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LargestTicket.lean
-      declaration: Arche.Drills.Items.LargestTicket.does_the_limit_apply
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Apply.does_the_limit_apply
+      scope: "Verifies Smooth for every estimator with positive finite information for the binomial count and die. Exhibits changing supports for translated uniforms and tickets and a gap in the set of ticket parameters."
   - id: dev.prob.statistics.rao-blackwell.largest-ticket/what-the-limit-says
     marks: {purpose: read-the-bound, capability: explain, about: [prob.statistics.cramer-rao, prob.statistics.false-unbiased],
       needs: [], world: a best rule, load: 2, belief: An estimator that reaches the bound is the best of all rules.}
@@ -154,7 +154,7 @@ piles:
     question: Let $0 < I(\theta) < \infty$, and let the assumptions of the theorem hold. An unbiased estimator has exactly
       the variance $\frac{1}{I(\theta)}$ for all $\theta$. What follows?
     options:
-    - No unbiased estimator from the same data has a smaller variance.
+    - No unbiased estimator that meets the assumptions, from the same data, has a smaller variance.
     - No estimator from the same data has a smaller mean squared error, for any $\theta$.
     - With a second independent observation of the same kind one cannot do better than this variance.
     - For each draw this estimator is at least as near to $\theta$ as every other unbiased one.
@@ -165,12 +165,12 @@ piles:
     - Is a statement about a mean a statement about each case?
     answer:
     - 0
-    explanation: 'By the theorem no unbiased estimator has a smaller variance. A rule with a bias may have a smaller mean
+    explanation: 'By the theorem no unbiased estimator to which it applies has a smaller variance. A rule with a bias may have a smaller mean
       squared error: the constant rule $5$ makes no error if $\theta = 5$, and it does not even look at the data. A second
       independent observation doubles the information, so for two observations the limit is smaller. And the theorem compares
       means of squares. It says nothing about a single draw.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/LargestTicket.lean
-      declaration: Arche.Drills.Items.LargestTicket.what_the_limit_says
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket2/Risk.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Risk.what_the_limit_says
+      scope: "Compares all unbiased competitors satisfying the theorem hypotheses. Gives a smooth efficient two-toss example refuting the other three options by direct risk, variance and pointwise comparisons."

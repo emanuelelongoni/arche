@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.AbelianDivisible1.Closure
 
 namespace Arche.Lessons.Astra.AbelianDivisible1.Prufer
 
@@ -10,7 +10,7 @@ abbrev Q := AddCircle (1 : ℚ)
 
 variable (p : ℕ) (hp : p.Prime)
 
-def P : AddSubgroup Q where
+def torsionPart (A : Type*) [AddCommGroup A] : AddSubgroup A where
   carrier := {x | ∃ k : ℕ, p^k • x = 0}
   zero_mem' := ⟨0,by simp⟩
   neg_mem' := by rintro x ⟨k,hk⟩; exact ⟨k,by rw [smul_neg,hk,neg_zero]⟩
@@ -18,6 +18,8 @@ def P : AddSubgroup Q where
     rintro x y ⟨k,hk⟩ ⟨l,hl⟩
     exact ⟨k+l,by rw [smul_add,pow_add,mul_smul _ _ y,hl,smul_zero,add_zero,
       mul_comm,mul_smul,hk,smul_zero]⟩
+
+abbrev P := torsionPart p Q
 
 theorem denominator (x : ℚ) : addOrderOf (x : Q) = x.den := by
   simpa using AddCircle.addOrderOf_coe_rat (p := (1 : ℚ)) (q := x)
@@ -33,7 +35,7 @@ lemma killed (x : Q) (k : ℕ) :
     rw [← AddCircle.coe_nsmul,nsmul_eq_mul]
     have h : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
     rw [Nat.cast_pow,mul_div_cancel₀ _ (pow_ne_zero _ h)]
-    exact AddCircle.coe_eq_zero_iff.mpr ⟨a,by simp⟩
+    exact (AddCircle.coe_eq_zero_iff _).mpr ⟨a,by simp⟩
 
 include hp in
 lemma member (x : Q) : x ∈ P p ↔ ∃ k : ℕ, addOrderOf x = p^k := by
@@ -50,7 +52,7 @@ def gen (hp : p.Prime) (k : ℕ) : P p :=
 def L (hp : p.Prime) (k : ℕ) := zmultiples (gen p hp k)
 
 lemma layer (k : ℕ) (x : P p) : x ∈ L p hp k ↔ p^k • x = 0 := by
-  rw [← Subtype.ext_iff]
+  rw [Subtype.ext_iff]
   change _ ↔ p^k • x.val = 0
   rw [killed p hp, L,mem_zmultiples_iff]
   apply exists_congr
@@ -66,9 +68,122 @@ lemma order (k : ℕ) : addOrderOf (gen p hp k) = p^k := by
 
 lemma card (k : ℕ) : Nat.card (L p hp k) = p^k := by rw [L,Nat.card_zmultiples,order]
 
-#check AddCircle.coe_eq_zero_iff
-#check Complex.exp_nat_mul
-#check QuotientAddGroup.lift
-#check QuotientAddGroup.quotientKerEquivOfSurjective
-#check AddEquiv.ofBijective
-#check AddSubgroup.isAddCyclic_zmultiples
+open Shared
+
+def E : ℚ →+ Additive ℂˣ where
+  toFun x := Additive.ofMul (Units.mk0 (Complex.exp (x * (2 * Real.pi * Complex.I))) (Complex.exp_ne_zero _))
+  map_zero' := by apply Additive.toMul.injective; apply Units.ext; simp
+  map_add' x y := by
+    apply Additive.toMul.injective
+    apply Units.ext
+    simp [add_mul,Complex.exp_add]
+
+lemma kerE (x : ℚ) : E x = 0 ↔ (x : Q) = 0 := by
+  rw [← Additive.toMul.injective.eq_iff,Units.ext_iff]
+  change Complex.exp (x * (2 * Real.pi * Complex.I)) = 1 ↔ _
+  rw [Complex.exp_eq_one_iff,AddCircle.coe_eq_zero_iff]
+  have ne : (2 * Real.pi * Complex.I : ℂ) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) (by exact_mod_cast Real.pi_ne_zero)) Complex.I_ne_zero
+  apply exists_congr
+  intro a
+  rw [mul_left_inj' ne,zsmul_one,eq_comm]
+  norm_cast
+
+def expQ : Q →+ Additive ℂˣ :=
+  QuotientAddGroup.lift (zmultiples (1 : ℚ)) E fun x hx =>
+    (kerE x).mpr (QuotientAddGroup.eq_zero_iff _ |>.mpr hx)
+
+lemma expQ_inj : Function.Injective expQ := by
+  apply (injective_iff_map_eq_zero expQ).mpr
+  intro x
+  induction x using QuotientAddGroup.induction_on with
+  | H x => exact (kerE x).mp
+
+lemma expQ_frac (a : ℤ) (k : ℕ) :
+    ((expQ (((a : ℚ) / p^k : ℚ) : Q)).toMul : ℂ) =
+    Complex.exp ((a : ℂ) / p^k * (2 * Real.pi * Complex.I)) := by
+  change Complex.exp (((((a : ℚ) / p^k : ℚ) : ℂ)) * _) = _
+  push_cast
+  rfl
+
+abbrev roots := torsionPart p (Additive ℂˣ)
+
+lemma root_iff (x : Additive ℂˣ) (n : ℕ) :
+    n • x = 0 ↔ (x.toMul : ℂ)^n = 1 := by
+  rw [← Additive.toMul.injective.eq_iff,Units.ext_iff]
+  simp
+
+include hp in
+lemma expOnto (z : Additive ℂˣ) (k : ℕ) (hz : p^k • z = 0) :
+    ∃ x : P p, expQ x.val = z := by
+  let w : ℂ := z.toMul
+  have hw : w ≠ 0 := z.toMul.ne_zero
+  have e : Complex.exp (↑(p^k : ℕ) * Complex.log w) = 1 := by
+    rw [Complex.exp_natCast_mul,Complex.exp_log hw]
+    exact (root_iff z _).mp hz
+  obtain ⟨a,ha⟩ := Complex.exp_eq_one_iff.mp e
+  have nz : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne_zero
+  rw [Nat.cast_pow] at ha
+  have f : (a : ℂ) / p^k * (2 * Real.pi * Complex.I) = Complex.log w := by
+    rw [div_mul_eq_mul_div,div_eq_iff (pow_ne_zero _ nz),mul_comm (Complex.log _)]
+    exact ha.symm
+  refine ⟨⟨_,k,(killed p hp _ _).mpr ⟨a,rfl⟩⟩,?_⟩
+  apply Additive.toMul.injective
+  apply Units.ext
+  rw [expQ_frac,f,Complex.exp_log hw]
+
+theorem exponential :
+    (∀ q : ℚ, addOrderOf (q : Q) = q.den) ∧
+    (∀ x : Q, x ∈ P p ↔ ∃ (a : ℤ) (n : ℕ), x = (((a : ℚ) / p^n : ℚ) : Q)) ∧
+    (∀ x : Q, x ∈ P p ↔ ∃ n : ℕ, addOrderOf x = p^n) ∧
+    (∀ z : Additive ℂˣ, z ∈ roots p ↔ ∃ n : ℕ, (z.toMul : ℂ)^(p^n) = 1) ∧
+    ∃ e : P p ≃+ roots p,
+      (∀ q : ℚ, ∀ h : (q : Q) ∈ P p, ((e ⟨q,h⟩).val.toMul : ℂ) =
+        Complex.exp (q * (2 * Real.pi * Complex.I))) ∧
+      (∀ k (x : P p), x ∈ L p hp k ↔ ((e x).val.toMul : ℂ)^(p^k) = 1) := by
+  let f : P p →+ roots p := (expQ.comp (P p).subtype).codRestrict _ (by
+    rintro ⟨x,k,h⟩
+    exact ⟨k,show p^k • expQ x = 0 by rw [← map_nsmul,h,map_zero]⟩)
+  have bij : Function.Bijective f := by
+    constructor
+    · intro x y h
+      exact Subtype.ext (expQ_inj (congrArg Subtype.val h))
+    · rintro ⟨z,k,hz⟩
+      obtain ⟨x,hx⟩ := expOnto p hp z k hz
+      exact ⟨x,Subtype.ext hx⟩
+  let e := AddEquiv.ofBijective f bij
+  refine ⟨denominator,?_,member p hp,?_,e,fun _ _ => rfl,?_⟩
+  · intro x
+    exact ⟨fun ⟨n,h⟩ => let ⟨a,e⟩ := (killed p hp x n).mp h; ⟨a,n,e⟩,
+      fun ⟨a,n,h⟩ => ⟨n,(killed p hp x n).mpr ⟨a,h⟩⟩⟩
+  · intro z
+    exact exists_congr fun n => root_iff z (p^n)
+  · intro k x
+    rw [layer,← root_iff,← e.injective.eq_iff,map_nsmul,map_zero,Subtype.ext_iff]
+    rfl
+
+include hp in
+lemma primary (x : P p) : ∃ k : ℕ, addOrderOf x = p^k := by
+  rw [← addOrderOf_injective (P p).subtype Subtype.val_injective]
+  exact (member p hp _).mp x.property
+
+include hp in
+lemma divP : Divisible (P p) := by
+  apply (Closure.primary hp (A := P p) (fun x => by
+    obtain ⟨k,h⟩ := x.property
+    exact ⟨k,Subtype.ext h⟩)).2.mpr
+  rintro ⟨x,k,h⟩
+  obtain ⟨a,rfl⟩ := (killed p hp _ _).mp h
+  refine ⟨⟨_,k+1,(killed p hp _ _).mpr ⟨a,rfl⟩⟩,Subtype.ext ?_⟩
+  change p • (((a : ℚ)/p^(k+1) : ℚ) : Q) = _
+  rw [← AddCircle.coe_nsmul,nsmul_eq_mul]
+  congr 1
+  have ne : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
+  field_simp
+
+#check Nat.card_congr
+#check AddSubgroup.eq_of_le_of_card_ge
+#check AddSubgroup.card_addSubgroup_dvd_card
+#check AddSubgroup.card_addSubgroup_le_card
+#check AddSubgroup.card_le_card_of_le
+#check Equiv.subtypeEquiv

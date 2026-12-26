@@ -52,3 +52,59 @@ theorem extension (D : Type*) [AddCommGroup D] :
   obtain ⟨g,hg⟩ := h n hn ((zmultiplesHom D x).comp e.toAddMonoidHom)
   refine ⟨g 1,?_⟩
   simpa [e,← map_nsmul] using hg (e.symm 1)
+
+private theorem includeK (D : AddSubgroup G) (hd : Divisible D)
+    (K : AddSubgroup G) (hk : Disjoint K D) : ∃ C, K ≤ C ∧ IsCompl D C := by
+  -- Glue the identity and zero maps on D and K into the projection on D + K.
+  let a : G →ₗ.[ℤ] D := ⟨D.toIntSubmodule,LinearMap.id⟩
+  let b : G →ₗ.[ℤ] D := ⟨K.toIntSubmodule,0⟩
+  have dis : Disjoint a.domain b.domain := by
+    apply Submodule.disjoint_def.mpr
+    intro x hx hy
+    exact AddSubgroup.disjoint_def.mp hk hy hx
+  let agree := LinearPMap.sup_h_of_disjoint a b dis
+  let p := a.sup b agree
+  obtain ⟨r,hr⟩ := extend hd p.domain.toAddSubgroup p.toFun.toAddMonoidHom
+  have fix (d : D) : r d = d := by
+    have le : a ≤ p := a.left_le_sup b agree
+    exact (hr ⟨d,le.1 d.property⟩).trans
+      (le.2 (x := d) (y := ⟨d,le.1 d.property⟩) rfl).symm
+  refine ⟨r.ker,?_,?_⟩
+  · intro k h
+    have le : b ≤ p := a.right_le_sup b agree
+    exact (hr ⟨k,le.1 h⟩).trans
+      (le.2 (x := ⟨k,h⟩) (y := ⟨k,le.1 h⟩) rfl).symm
+  · refine ⟨AddSubgroup.disjoint_def.mpr ?_,codisjoint_iff.mpr ?_⟩
+    · intro d h e
+      exact congrArg Subtype.val ((fix ⟨d,h⟩).symm.trans (AddMonoidHom.mem_ker.mp e))
+    · apply top_unique
+      intro x _
+      refine AddSubgroup.mem_sup.mpr ⟨r x,(r x).property,x - r x,?_,by abel⟩
+      rw [AddMonoidHom.mem_ker,map_sub,fix,sub_self]
+
+theorem identify (D C : AddSubgroup G) (h : IsCompl D C) :
+    Nonempty (C ≃+ (G ⧸ D)) := by
+  let q := QuotientAddGroup.mk' D
+  let f := q.comp C.subtype
+  refine ⟨AddEquiv.ofBijective f ⟨?_,?_⟩⟩
+  · intro x y e
+    apply Subtype.ext
+    apply sub_eq_zero.mp
+    apply AddSubgroup.disjoint_def.mp h.disjoint _ (C.sub_mem x.property y.property)
+    apply (QuotientAddGroup.eq_zero_iff _).mp
+    change q ((x : G) - y) = 0
+    rw [map_sub,sub_eq_zero]
+    exact e
+  · intro z
+    obtain ⟨x,rfl⟩ := QuotientAddGroup.mk'_surjective D z
+    obtain ⟨d,hd,c,hc,rfl⟩ := AddSubgroup.mem_sup.mp
+      (show x ∈ D ⊔ C by rw [h.sup_eq_top]; trivial)
+    refine ⟨⟨c,hc⟩,?_⟩
+    change q c = q (d+c)
+    rw [map_add,show q d = 0 from (QuotientAddGroup.eq_zero_iff _).mpr hd,zero_add]
+
+theorem summand (D : AddSubgroup G) (hd : Divisible D) : Summand D := by
+  obtain ⟨C,_,hC⟩ := includeK D hd ⊥ disjoint_bot_left
+  exact ⟨⟨C,hC⟩,includeK D hd,identify D⟩
+
+end Arche.Lessons.Astra.AbelianDivisible1.Extension

@@ -85,4 +85,59 @@ def U (R : Type*) [CommRing R] (n : ℕ) : Subgroup (GL (Fin n) R) where
   mul_mem' {g f} h t := (gap_iff _).mp (((gap_iff g).mpr h).prod ((gap_iff f).mpr t))
   inv_mem' {g} h := (gap_iff _).mp (((gap_iff g).mpr h).inv (by decide))
 
+open scoped commutatorElement
+
+def X {a b : Fin n} (h : a < b) (x : R) : U R n := by
+  let g : GL (Fin n) R :=
+    ⟨transvection a b x,transvection a b (-x),
+      by simp [transvection_mul_transvection_same a b h.ne],
+      by simp [transvection_mul_transvection_same a b h.ne]⟩
+  refine ⟨g,(gap_iff _).mp ?_⟩
+  change Gap 1 ((1 + single a b x) - 1 : M R n)
+  rw [add_sub_cancel_left]
+  intro r l hl
+  exact single_apply_of_ne _ _ _ _ _ (by omega)
+
+lemma Xval {a b : Fin n} (h : a < b) (x : R) :
+    (X h x).val.val = 1 + single a b x := rfl
+
+lemma Xcomm {a b c : Fin n} (h : a < b) (t : b < c) (x y : R) :
+    ⁅(X h x)⁻¹,(X t y)⁻¹⁆ = X (h.trans t) (x*y) := by
+  have e : X h x * X t y = X t y * X h x * X (h.trans t) (x*y) := by
+    apply Subtype.ext
+    apply Units.ext
+    simp only [Subgroup.coe_mul,Units.val_mul,Xval,Matrix.add_mul,Matrix.mul_add,
+      Matrix.one_mul,Matrix.mul_one,single_mul_single_same,
+      single_mul_single_of_ne _ _ _ _ (h.trans t).ne',
+      single_mul_single_of_ne _ _ _ _ h.ne',add_zero]
+    abel
+  rw [commutatorElement_def, inv_inv, inv_inv, mul_assoc, mul_assoc, e]
+  group
+
+lemma Xmem {a b : Fin n} (h : a < b) (x : R) (k : ℕ) (e : a.val + (k+1) ≤ b.val) :
+    X h x ∈ lowerCentralSeries (⊤ : Subgroup (U R n)) k := by
+  induction k generalizing b with
+  | zero => exact mem_top _
+  | succ k ih =>
+    let c : Fin n := ⟨b.val-1,by omega⟩
+    have l : a < c := by have : c.val = b.val-1 := rfl; omega
+    have r : c < b := by have : c.val = b.val-1 := rfl; omega
+    have g := ih l (by have : c.val = b.val-1 := rfl; omega)
+    have f := commutator_mem_commutator ((lowerCentralSeries _ k).inv_mem g)
+      ((⊤ : Subgroup (U R n)).inv_mem (mem_top (X r 1)))
+    rw [Xcomm,mul_one] at f
+    exact f
+
+theorem lower (R : Type*) [CommRing R] [Nontrivial R] {n : ℕ} (hn : 2 ≤ n) :
+    lowerCentralSeries (⊤ : Subgroup (U R n)) (n-2) ≠ ⊥ := by
+  let a : Fin n := ⟨0,by omega⟩
+  let b : Fin n := ⟨n-1,by omega⟩
+  have ab : a < b := by have : a.val = 0 := rfl; have : b.val = n-1 := rfl; omega
+  have g := Xmem ab (1 : R) (n-2) (by have : a.val = 0 := rfl; have : b.val = n-1 := rfl; omega)
+  intro e
+  rw [e,mem_bot] at g
+  have f := congrArg (fun z : U R n => z.val.val a b) g
+  change (1 + single a b (1 : R) : M R n) a b = (1 : M R n) a b at f
+  simp at f
+
 end Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Shared

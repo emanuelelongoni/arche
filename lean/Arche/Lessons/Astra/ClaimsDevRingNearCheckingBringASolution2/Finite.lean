@@ -51,7 +51,8 @@ private theorem quotient {M N : Type} [AddCommGroup M] [AddCommGroup N]
       change d • x = d • y
       rw [← sub_eq_zero, ← smul_sub]
       exact hk _ (by rw [map_sub, he, sub_self])
-  exact ⟨(IsLocalizedModule.iso S f).toAddEquiv⟩
+  let e := IsLocalizedModule.iso S f
+  exact ⟨{ toEquiv := e.toEquiv, map_add' := e.map_add }⟩
 
 private def red {n m : ℕ} (h : m ∣ n) : ZMod n →ₗ[ℤ] ZMod m :=
   (ZMod.castHom h (ZMod m)).toAddMonoidHom.toIntLinearMap
@@ -89,7 +90,7 @@ theorem count_near_a_prime :
     ident ?_ ?_⟩
   · simp [Nat.card_eq_fintype_card, ZMod.card]
   · simp [Nat.card_eq_fintype_card, ZMod.card]
-  · simp [Nat.card_eq_fintype_card, ZMod.card]
+  · simp [Nat.card_eq_fintype_card]
   · let r := red (by decide : 2 ∣ 6)
     apply quotient 2 1 3 (by decide) (r.prodMap (LinearMap.id : ZMod 2 →ₗ[ℤ] ZMod 2))
     · rintro ⟨x,y⟩
@@ -101,4 +102,32 @@ theorem count_near_a_prime :
       have hy : y = 0 := congrArg Prod.snd he
       exact Prod.ext (kill (by decide : 2 ∣ 6) 3 (by decide) x (congrArg Prod.fst he))
         (by simp [hy])
-  · simp [Nat.card_prod, Nat.card_eq_fintype_card, ZMod.card]
+  · simp [Nat.card_eq_fintype_card, ZMod.card]
+
+abbrev Local (p : ℕ) [Fact p.Prime] := Localization.AtPrime (ideal p)
+
+/-- The integer map and its scalar extension to any localization. -/
+def form {A : Type} [CommRing A] (v : A × A) : A := 84*v.1 + 90*v.2
+
+private theorem image (A : Type) [CommRing A] (z : A) :
+    z ∈ Set.range (form (A := A)) ↔ (6 : A) ∣ z := by
+  constructor
+  · rintro ⟨⟨x,y⟩,rfl⟩
+    exact ⟨14*x + 15*y, by simp [form]; ring⟩
+  · rintro ⟨w,rfl⟩
+    exact ⟨(-w,w), by simp [form]; ring⟩
+
+private theorem unit (p : ℕ) [Fact p.Prime] (n : ℕ) :
+    IsUnit (n : Local p) ↔ ¬ p ∣ n := by
+  have h := IsLocalization.AtPrime.isUnit_to_map_iff (Local p) (ideal p) (n : ℤ)
+  rw [mem_compl, map_natCast] at h
+  exact_mod_cast h
+
+private theorem criterion (p : ℕ) [hp : Fact p.Prime] :
+    Function.Surjective (form (A := Local p)) ↔ ¬ p ∣ 6 := by
+  rw [← unit p 6, isUnit_iff_dvd_one]
+  constructor
+  · intro h
+    exact (image (Local p) 1).mp (h 1)
+  · intro h z
+    exact (image (Local p) z).mpr (h.trans (one_dvd _))

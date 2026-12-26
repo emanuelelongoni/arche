@@ -135,6 +135,6 @@ theorem certificate (i : ℕ) :
   · exact upper G (fun j => (Pi.evalMonoidHom G j).comp (restricted G).subtype)
       (fun _ h => Subtype.ext (funext h)) (fun j y => ⟨axis G j y,axis_same G j y⟩) i
   · intro x hx
-    exact Subgroup.mem_pi.mpr fun j _ => lower_map (Pi.evalMonoidHom G j) i hx
+    exact fun j _ => lower_map (Pi.evalMonoidHom G j) i hx
 
 end Arche.Lessons.Astra.NilpotentCentralSeries1.Products

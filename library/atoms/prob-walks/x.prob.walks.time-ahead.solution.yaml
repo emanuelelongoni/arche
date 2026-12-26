@@ -19,7 +19,7 @@ body: |-
   $$b_n(k)=\frac12\sum_{j=1}^kf_{2j}\,b_{n-j}(k-j)+\frac12\sum_{j=1}^{n-k}f_{2j}\,b_{n-j}(k).$$
   By induction $b_{n-j}(k-j)=a_{k-j}a_{n-k}$ and $b_{n-j}(k)=a_ka_{n-k-j}$. By (b) the first sum is $a_ka_{n-k}$, and so is the second.
 
-  *Step 4.* Part (d). For $n=5$ the numbers $1024\,a_ka_{5-k}$ are $252,140,120,120,140,252$ for $k=0,\ldots,5$. At least eight tosses belong to one person for $k=0,1,4,5$. The number of these sequences is $252+140+140+252=784$. The number of the tosses that belong to Ann has the same law as the time of the last tie in [[prob.walks.last-zero]].
+  *Step 4.* Part (d). For $n=5$ the numbers $1024\,a_ka_{5-k}$ are $252,140,120,120,140,252$ for $k=0,\ldots,5$. The number of the tosses that belong to Ann is always even, because the chances in (c) have the sum $1$ by [[prob.walks.last-zero]]. So at least eight tosses belong to one person for $k=0,1,4,5$. The number of these sequences is $252+140+140+252=784$. The number of the tosses that belong to Ann has the same law as the time of the last tie in [[prob.walks.last-zero]].
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -55,3 +55,10 @@ steps:
   title: Ten tosses
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/TimeAhead.lean
+  declaration: Arche.Lessons.Next.N12Walks.TimeAhead.time_ahead
+  scope: All four parts, for independent fair tosses on any probability space, by the head put in front, the cut
+    at the first tie and the induction on n; steps 1 and 2 are in the file Ahead.lean. The remark that the number
+    of Ann's tosses has the law of the time of the last tie is included. That this number is always even, which
+    part (d) uses without saying so, is proved from the pairs of tosses 2i+1 and 2i+2.

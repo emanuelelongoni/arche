@@ -2,8 +2,8 @@ title: Marks on the time line
 question: Does a random walk return?
 answer: >-
   Mark each moment at which the walker is home. At every mark the walk begins again, so either there are almost surely infinitely many marks, or their number is finite and its mean is one divided by the chance that a mark is the
-  last. This mean is also the sum of the chances to be home at the single times. On the line and in the square grid the sum is infinite, and the walker surely comes back. In space it is finite. Closing streets cannot change the
-  certain return into an uncertain one, because the number of streets at home times the chance never to come back is a least value of a sum of squares, and closing streets only takes terms away.
+  last. This mean is also the sum of the chances to be home at the single times. On the line and in the square grid the sum is infinite, and the walker surely comes back. In space it is finite. Closing streets cannot make a certain
+  return uncertain. The number of streets at home times the chance never to come back is a limit of least values of sums of squares, and closing streets only takes terms away.
 belongs: >-
   A reading belongs if it asks when a walk is back at its start: for the first time, for the last time, how often, or in which places at all. How a walk on finitely many places forgets its start belongs to chains, what can be gained
   by stopping it belongs to fair games, and what it looks like from far away belongs to Brownian motion.
@@ -12,16 +12,16 @@ readings:
     question: Does the walker on the line come home?
     role: spine
     answer: >-
-      Yes, with certainty, and so again and again. The chance of still waiting after $2n$ steps equals the chance of being home after $2n$ steps, and this is about $\frac1{\sqrt{\pi n}}$. It tends to zero, but so slowly that the mean
+      Yes, almost surely, and so again and again. The chance of still waiting after $2n$ steps equals the chance of being home after $2n$ steps, and this is about $\frac1{\sqrt{\pi n}}$. It tends to zero, but so slowly that the mean
       waiting time is infinite.
     opening: >-
-      Toss a fair coin until heads and tails are level for the first time. Half of all games are over after two tosses. Now take twenty tosses. The chance that heads and tails are level at the end is $17.6\%$. The chance that they have
-      not been level even once since the start is also $17.6\%$, and not only roughly: both are $184756$ out of $1048576$. One number speaks of a walker who is at home, the other of a walker who has not been home at all. Is this an
-      accident?
+      Heads is a step to the right and tails a step to the left, and the walker is home when heads and tails are level. Toss a fair coin twenty times. The chance that heads and tails are level at the end is $17.6\%$. The chance that
+      they have not been level even once since the start is also $17.6\%$, and not only roughly: both are $184756$ out of $1048576$. One number speaks of a walker who is at home, the other of a walker who has not been home since the
+      start. Is this an accident? If it is not, then it becomes as rare not to have come home yet as it is to be home, and the question of the title is nearly answered.
     able:
       - calculate the chance that a fair game is level for the first time at a given moment
       - count the paths that avoid a line by reflecting those that meet it
-      - keep apart what is certain to happen and what happens after a finite time on average
+      - keep apart what happens almost surely and what happens after a finite time on average
     needs:
       averages-settle/what-is-never-paid-back: The lead of heads over tails, and that it is typically of the size $\sqrt n$.
       chance-means/can-fair-bets-be-unfair: The mean of a waiting time as the sum of the chances of waiting longer, and that it can be infinite.
@@ -35,96 +35,67 @@ readings:
       proofs: [prob.finite.no-return.proof, prob.walks.at-home.proof, prob.walks.first-return.proof]
     leads:
       return/why-almost-every-point-return: If a map keeps a finite total weight unchanged, almost every point of a set comes back to it, by [[ana.measure.recurrence]]. On all whole numbers a walk has no finite weight that it keeps, so that theorem says nothing here. The two results are only alike. The walker returns for another reason.
+      walks/how-often-home: The walker comes home once, almost surely. Does this go on for ever, and what if the coin is a little unfair?
       walks/what-last-zero-know: The first mark is known now. Where is the last one before a deadline?
     note: >-
       The wrong turn comes from the page on luck: the lead grows like $\sqrt n$, so one day the walker is gone for good. It breaks at the word "so". To be typically far off at each late time says nothing about all late times together. A
       second wrong turn waits after the theorem: a return is certain, so the mean waiting time is some number. Stop the game after $100$ tosses at the latest, and its mean length is $15.9$. With $10\,000$ it is $159.6$. The formula
       $4Na_N$ shows that it never settles. The proof that teaches most is the one of prob.finite.no-return. Tell it for four steps, where $6$ of the $16$ paths end at home and $6$ others never come home, and then in general: reflect the
       part before the first visit to zero, and watch the sum over all ends collapse to a single binomial coefficient. The picture shows these $16$ paths in groups, with one reflected path. Of prob.walks.at-home show the quotient and the
-      sum in part (c), and quote the constant from Wallis. For the certain return the bound $a_n\le\frac1{\sqrt{2n+1}}$ from the page on luck is enough. Say in a line what a return is, that the walk is at zero again at some later time.
-      Close with the question how a wait can be over with certainty and still last for ever on average, answered with the table of the mean lengths, and with x.prob.walks.one-visit (a) and (b) as a first use of the chances of ruin if
-      the reader has them.
-
-  - id: what-last-zero-know
-    question: When is a long game level for the last time?
-    role: spine
-    answer: >-
-      Most probably near its beginning or near its end, and least probably in the middle. The chance that the last tie of $2n$ tosses comes after $2k$ of them is the product of two chances from the page before, one for the part before
-      the tie and one for the part after it. For long games the share of the time until the last tie follows a fixed law, the arcsine law.
-    opening: >-
-      Two equal players toss a fair coin every second for a year, and each toss gives one of them a point. How likely is it that after the middle of the year they are never level again, so that one of them leads through the whole second
-      half? Most people guess a tiny number. The chance is one half.
-    able:
-      - find the law of the last tie in a fair game of any length
-      - judge whether a long lead is a sign of skill
-      - find identities for binomial coefficients from chances whose sum is one
-    needs:
-      walks/does-it-return: The chance of not coming back within an even number of steps equals the chance of being home then.
-      independence/when-does-one-say-nothing: The later tosses are independent of the earlier ones, so chances are multiplied.
-    helps:
-      riemann-integral/what-can-calculated: For the limit of long games a sum is read as an integral.
-      count-first/how-long-behind: The same question for games that must end level. There all possible times behind are equally likely.
-    atoms: [prob.walks.last-zero, prob.walks.arcsine]
-    shows:
-      proofs: [prob.walks.last-zero.proof, prob.walks.arcsine.proof]
-    leads:
-      count-first/how-long-behind: If the game has to end level, all $n+1$ possible times behind are equally likely. If it may end anywhere, the extremes are the most probable ones. This page ends with the second law. One condition on the end changes the whole law.
-      brownian/what-happens-when-starts-again: The last zero of Brownian motion before the time $1$ has exactly the limit law of this page, by [[prob.brownian.arcsine]]. There the arcsine is an angle in the plane, and no sum occurs. Nothing on this page proves that the two laws must agree.
-    note: >-
-      The wrong turn: the players are level again and again for ever, so the last tie before the end must be a recent one. It breaks at four tosses, where the last tie comes after $0$, $2$, $4$ tosses in $6$, $4$, $6$ of the $16$ games.
-      "Again and again" is a statement without a deadline, and the page before has shown that a single wait can be longer than any deadline. The proof that teaches most is the first one: one cut, two factors, and both are known. The
-      opening follows from the symmetry $p_k=p_{n-k}$ alone. The exact chance is a little more than one half, by half the chance of a last tie exactly in the middle, about $2\cdot10^{-8}$ for a year of seconds. The picture is a bath
-      with high ends: eleven bars for twenty tosses, from $0.176$ over $0.061$ in the middle back to $0.176$, with the limit density $\frac1{\pi\sqrt{t(1-t)}}$ drawn as an outline, and above it a few long paths with their last zero
-      marked. Say that in about one year out of ten the last tie comes in the first nine days, since $\frac2\pi\arcsin\sqrt{9/365}\approx0.100$. The limit theorem may be folded after its first step, but tell its trick, that the two ends
-      of the bath have the same weight, so that one need not look into them. Close with x.prob.walks.time-ahead, where the time ahead has the same law as the last tie, and with its last part: in ten tosses at least eight belong to one
-      player with a chance of $76.6\%$.
+      sum in part (c), and quote the constant from Wallis. For the certain return the bound $a_n\le\frac1{\sqrt{2n+1}}$ from the page on luck is enough. Say in a line what a return is, that the walk is at zero again at some later time,
+      and what certain means here: it has the chance one. The game with heads only is never level again, and it has the chance zero. Close with the question how a wait can be over almost surely and still last for ever on average,
+      answered with the table of the mean lengths.
 
   - id: how-often-home
-    question: If the walker comes back once, does this go on for ever?
+    question: How often does the walker come home?
     role: spine
     answer: >-
-      At each return the walk begins afresh. So at least $k$ returns have the chance $F^k$, where $F$ is the chance of one. If $F=1$, there is no last visit. If $F<1$, the mean number of visits, with the start included, is
-      $\frac1{1-F}$. The same number is the sum of the chances to be home at the single times, so one finds $F$ without following a single path.
+      At each return the walk begins afresh. So at least $k$ returns have the chance $F^k$, where $F$ is the chance of one. If $F=1$, there is almost surely no last visit. If $F<1$, there is one, and the mean number of visits, with the
+      start included, is $\frac1{1-F}$. The same number is the sum of the chances to be home at the single times. So a return is certain exactly if this sum is infinite.
     opening: >-
-      Bend a coin a little, so that it shows heads with the chance $51\%$. In the long run the lead of heads grows beyond every bound, so heads and tails are level for a last time. How often are they level before that? On average fifty
-      times, with the start included. For $60\%$ it is five times. Where do these simple numbers come from?
+      Bend a coin a little, so that it shows heads with the chance $51\%$. In the long run the lead of heads almost surely grows beyond every bound, so heads and tails are level for a last time. How often are they level in all? On
+      average fifty times, with the start included. For $60\%$ it is five times, and for the fair coin there is almost surely no last time. Where do these simple numbers come from, and what makes the fair coin different?
     able:
       - pass from the chances to be home at single times to the chance of a return, and back
       - calculate how often an unfair game is level on average, and the chance that a walker in a tree comes home
       - say why an infinite sum of chances alone does not show that something happens infinitely often
     needs:
       walks/does-it-return: The chances of the first return, and that a fair walk surely returns.
-      independence/when-may-gambler-stop: The gambler's ruin, the chance to reach one height before another. The page there quotes the unfair case, and here it is used.
-      averages-settle/why-average-coins-converge: The theorem of Borel and Cantelli, and that its second half needs independent events.
+      independence/when-may-gambler-stop: The gambler's ruin, the chance to reach one height before another. That page proves it for a fair game and quotes the unfair case, so this page proves the unfair case by looking one step ahead.
+      averages-settle/why-average-coins-converge: The theorem of Borel and Cantelli. It gives the wrong turn of this page, since its second half needs independent events and visits home are not independent.
+      independence/when-does-one-say-nothing: The steps after a return are independent of the steps before it, so the walk begins afresh there.
       series/which-tests-decide: The geometric series, and sums that are infinite.
     helps:
       limit-integral/what-three-theorems: The mean of an infinite sum of nonnegative variables is the sum of the means.
     atoms: [prob.walks.visits, prob.walks.tilted, prob.walks.tree]
     shows:
-      terms: [prob.independence.definition]
+      terms: [ana.measure.probability]
       proofs: [prob.walks.visits.proof, prob.walks.tilted.proof, prob.walks.tree.proof]
     leads:
-      series-memory/when-series-multiply: 'Cutting at the first return gives $u_n=f_1u_{n-1}+\cdots+f_nu_0$. For the power series with these coefficients this is the equation $U=1+FU$, by the rule for products. This page goes the other way: it finds the sum $\sum\binom{2n}nx^n=\frac1{\sqrt{1-4x}}$ by counting visits.'
-      amenable/what-random-walk-know-about: The tree with four streets at each corner is the picture of a free group with two generators. There the chances to be home shrink exponentially, by [[x.grp.amenable.return]]. For finitely generated groups this is what separates those with an invariant mean from the others, by [[grp.amenable.kesten]]. A finite sum of the chances is a weaker property.
+      series-memory/when-series-multiply: 'Cutting at the first return gives $u_n=f_1u_{n-1}+\cdots+f_nu_0$. For the power series $u(x)=\sum u_nx^n$ and $f(x)=\sum f_nx^n$ this is the equation $u=1+fu$, by the rule for products. This page goes the other way: it finds $\sum\binom{2n}nx^n=\frac1{\sqrt{1-4x}}$ for $0\le x<\frac14$ by counting visits.'
+      amenable/what-random-walk-know-about: The tree with four streets at each corner is the picture of a free group with two generators. There the chances to be home shrink exponentially, by [[x.grp.amenable.return]]. For steps chosen with equal chances from a finite generating set that contains the inverse of each of its elements, this separates the groups without an invariant mean from those with one, by [[grp.amenable.kesten]]. A finite sum of the chances is a weaker property.
       walks/depend-on-dimension: The question of a return is now a question about a sum. What does the sum say in the plane and in space?
     note: >-
       The wrong turn: the chances to be home have an infinite sum, so by Borel and Cantelli the walker is home infinitely often. The conclusion is right and the reason is not. The second half of that theorem needs independent events,
       and to be home after two steps and after four steps are not independent. The reader has a counterexample at hand. Let $N$ be the first head in tossing a fair coin and $X=2^N$. The events $X>1$, $X>2$, $X>3$, ... have an infinite
       sum of chances, and still only finitely many of them happen. What repairs the argument is the new beginning at each return. The proof that teaches most is step 3 of prob.walks.visits.proof, where one number is counted by times and
       by visits. The picture is a time line with marks and arcs between them: a row that never ends for a fair coin, and for the bent coin a row whose last arc is open. State the theorem for whole-number vectors and say in a line that
-      it holds in every countable group, since the page only uses that steps can be multiplied and undone. Then give the bent coin. The chance of a return is $2\min(p,q)$, and so $\frac1{1-F}=\frac1{|p-q|}$ explains the opening. The
-      walk in a tree follows in a line, since only the distance matters: with three streets at each corner the walker comes home with the chance $\frac12$. Fold part (c) of prob.walks.tilted if the page grows long. Close with
-      x.prob.walks.one-visit: between two visits home a fair walker visits the height one million on average exactly once, and every other height too.
+      it holds in every countable group, since the page only uses that steps can be multiplied and that the steps up to a return have the product $e$. Then give the bent coin. The chance of a return is $2\min(p,q)$, and so
+      $\frac1{1-F}=\frac1{|p-q|}$ explains the opening. The walk in a tree follows in a line, since only the distance matters: with three streets at each corner the walker comes home with the chance $\frac12$. The ruin with an unfair
+      coin takes three lines, since $h(x+1)-h(x)=\frac qp(h(x)-h(x-1))$ for the chance $h(x)$ to reach the goal. Name here that the chances of growing events tend to the chance of their union, which the page on closed streets uses
+      again. The count by times and by visits can be done up to a time $N$ with finite sums, if the reader does not know the theorem on infinite sums. Fold part (c) of prob.walks.tilted if the page grows long, and keep the tree, which
+      the page on closed streets needs. Close with x.prob.walks.one-visit: between two visits home a fair walker visits the height one million on average exactly once, and every other height too.
 
   - id: depend-on-dimension
     question: Does it depend on the dimension?
     role: spine
     answer: >-
-      Yes. For a walk to one of the neighbours in a grid a return is certain on the line and in the plane, and not in space. The chance to be home after $2n$ steps is of the size $n^{-1/2}$, $n^{-1}$ and $n^{-3/2}$ in the three cases,
-      and only the last of these has a finite sum. One sees it without geometry if several coins are tossed at the same moments.
+      Yes. For a walk to one of the neighbours in a grid a return is certain on the line and in the plane, and not in space. The chance to be home after $2n$ steps is of the size $n^{-1/2}$ on the line, of the size $n^{-1}$ in the
+      plane, and at most of the size $n^{-3/2}$ in space. Only the last of these has a finite sum. On the line and in the plane one sees this with coins that are tossed at the same moments. Three coins show the same change, but they are
+      another walk in space, and the walk to the six neighbours needs an estimate of its own.
     opening: >-
       Three friends toss a fair coin each, all at the same moments, for ever. Each of the three coins is level infinitely often. Any two of them are level at the same moment infinitely often too. And all three together? After the start
-      this happens on average less than once, and one day it has happened for the last time.
+      this happens on average less than once, and almost surely there is a last time. Three coins are a walker in space who moves along all three axes at once. How can the third dimension change everything?
     able:
       - decide from the size of the chances to be home whether a walk surely returns
       - recognise a walk that consists of independent walks on the line
@@ -139,7 +110,7 @@ readings:
     shows:
       proofs: [prob.walks.diagonal.proof, prob.finite.polya.proof]
     leads:
-      brownian/what-know-about-harmonic-functions: Brownian motion has its border between the plane and space too. In the plane it comes back to every disc and to no single point given in advance, and in space it goes to infinity, by [[prob.brownian.recurrence]]. The proof there uses a harmonic function and no sum of chances, so the two results are alike and neither is used for the other.
+      brownian/what-know-about-harmonic-functions: Brownian motion has its border between the plane and space too. In the plane it comes back to every disc and to no single point given in advance, and in space it goes to infinity, by [[prob.brownian.recurrence]]. The proof there uses a harmonic function and not the chances to be home at the single times, so the two results are alike and neither is used for the other.
       walks/can-closed-streets-lose-him: What is it about the plane that makes a return certain? Must one know all chances again if a few streets are closed?
     note: >-
       The wrong turn: each coordinate comes back to zero infinitely often, so sometimes all of them do so together. This breaks exactly between two and three. Infinitely many zeros in each of three rows need not meet. The chances are
@@ -147,18 +118,19 @@ readings:
       by $45^\circ$ it is two coins, and this is the proof that teaches most, because it counts nothing. In space the trick is lost, since there are six directions and not eight. Show the formula of prob.finite.polya.proof, step 4, as
       $a_n$ times a sum of squares, and fold the estimate with Stirling's formula. Part (a) of that atom is the theorem of the page before. The picture has the grid with its diagonals, and below it three rows of marks, the zeros of
       three coins, with the common marks joined. The exact number of the opening is about $0.39$, a numerical sum, and the page proves less than $\frac58$. A certain return can be invisible: in the plane the mean number of visits within
-      a million steps is about $5.2$, the start included. Say in the margin that a drunk man finds his way home and a drunk bird may not. Close with the drill of two walkers in the plane who start at the same place: are they surely
-      together again? The difference of their positions is a walk with other steps, and its chance to be at zero after $n$ steps is that of one walker after $2n$ steps.
+      a million steps is about $5.2$, the start included. Say in the margin that a drunk man finds his way home and a drunk bird may not. Close with x.prob.walks.two-walkers: two independent walkers in the plane meet again and again, on
+      the line three do so all together, and four do not.
 
   - id: can-closed-streets-lose-him
     question: Can one lose a walker by closing streets?
     role: spine
     answer: >-
-      Not in the plane. If a return is certain on a network, it is certain on every connected part of it. The chance alone may rise or fall when streets are closed. But the number of streets at home times the chance never to come back
-      is a least value of a sum of squares over the streets, so it can only become smaller.
+      Not in the plane. If a return is certain on a network, it is certain on every connected part that contains home and at least one street. The chance of a return alone may rise or fall when streets are closed. But the number of
+      streets at home times the chance never to come back cannot become larger. For a border at some distance from home, take the chance to reach the border before coming home in place of the chance never to come back. Then the product
+      is the least value of a sum of squares over the streets, and closing streets only takes terms away. After that the border is moved farther and farther out.
     opening: >-
-      An endless city has streets like squared paper. A mayor who wants to lose a walker closes streets, as many as he likes, infinitely many too, by any plan. He may build long corridors and mazes that open outwards. The walker stays
-      in the part that is still connected with home, and chooses at each corner among the open streets with equal chances. Can the mayor arrange it so that the walker perhaps never comes home?
+      An endless city has streets like squared paper. A mayor who wants to lose a walker closes streets, as many as he likes, infinitely many too, by any plan, but all of them before the walker sets out and never all four at home. He
+      may build long corridors and mazes that open outwards. The walker chooses at each corner among the open streets with equal chances. Can the mayor arrange it so that the walker perhaps never comes home?
     able:
       - show that a return is certain on a network by giving functions of small energy
       - compare two networks although no chance on them can be calculated
@@ -166,22 +138,64 @@ readings:
     needs:
       walks/how-often-home: The chance of a return, and the walk in a tree.
       walks/depend-on-dimension: In space a return is not certain, which bounds of the kind used here cannot show.
-      independence/when-may-gambler-stop: 'Looking one step ahead: the chance to reach one place before another is the mean of the chances at the neighbours.'
+      walks/does-it-return: What it means that a return has the chance one.
     helps:
-      chains/what-look-like-backwards: Functions that are the mean of their values at the neighbours are the subject there. The page proves in a few lines what it needs of them.
+      chains/what-look-like-backwards: 'Functions that are the mean of their values at the neighbours are treated there. The page proves what it needs of them: the chance to be home before the border is such a function, and the walker almost surely reaches home or the border.'
+      graph-means/when-can-one-go: Connected graphs and the distance in a graph. The page says in the margin what they are.
     atoms: [prob.walks.escape, prob.walks.fewer-streets, prob.walks.closed-streets]
     shows:
       proofs: [prob.walks.escape.proof, prob.walks.fewer-streets.proof, prob.walks.closed-streets.proof]
       examples: [prob.walks.false-more-streets.witness]
       refutes: [prob.walks.false-more-streets]
     leads:
-      spectra/what-electricity-know-about-spanning: Regard each street as a wire of resistance one. The function of this page is the voltage. If the border is a single vertex $b$, the least energy is one divided by the resistance between $a$ and $b$, by [[comb.spectra.rayleigh]], and closing streets raises the resistance. So a walker and a current solve the same problem, and this is a theorem.
+      spectra/what-electricity-know-about-spanning: Regard each street as a wire of resistance one. The function of this page is the voltage. If the border is a single vertex $b$, the least energy is one divided by the resistance between $a$ and $b$, by [[comb.spectra.rayleigh]], and closing streets never lowers the resistance, as long as the network stays connected. So a walker and a current solve the same problem, and this is a theorem.
       chains/what-chain: On a finite network a return is always certain. There the question is how long it takes, and what is left of the start after a long time.
     note: >-
-      Two wrong turns. Closing the streets that lead home makes a return less likely; and new streets give more ways to get lost. The second is the refuted claim. In the tree with three streets at each corner the chance of a return is
-      $\frac12$, and with one more blind alley at home it is $\frac58$. The product of the number of streets and the chance never to come back is $\frac32$ both times. So the reader sees which number to look at before the theorem comes.
-      The proof that teaches most is step 2 of prob.walks.escape.proof, where the mixed term vanishes. Say its lesson aloud: chances on two networks cannot be compared directly, but least values can, because every function on the large
-      network is also one on the small one. For the border at the distance $n$ show that chances fall towards the chance never to come back. Then the energy of one simple function decides the plane. It falls slowly where many streets
-      lead on, and between the distances $n-1$ and $n$ from home there are $8n-4$ streets. This also proves again that a return is certain in the plane, without any count of paths. In space the same bound stays above zero. This proves
-      nothing, since it is only a bound from above, and the page before is needed. The picture is a maze cut out of squared paper and coloured by the chance to be home before the border. State that at least one street at home stays
-      open. Close with x.prob.walks.blind-alleys: triangles, a network on which the test fails although a return is certain, and the tree, where the bound is exact.
+      The first thought is to close the streets that lead home. Try it by hand with a border at the distance $2$, and let $e$ be the chance to reach the border before coming home. With all streets open $e=\frac34$. Close the three outer
+      streets at one neighbour of home, and $e=\frac9{16}$. Close the street from home to it as well, and $e=\frac34$ again. So closing streets moves the chance in both directions, and nothing can be read from it. Multiply by the number
+      of streets at home: $3$, $\frac94$, $\frac94$. This product did not grow. The refuted claim shows the same without a border. In the tree with three streets at each corner the chance of a return is $\frac12$, with one more blind
+      alley at home it is $\frac58$, and the product is $\frac32$ both times. A new street that does not end at home can only lower the chance of a return, and this is the theorem. Two facts have to be proved here, since no earlier page
+      has them. Let $h(x)$ be the chance to be home before the border. Looking one step ahead, $h(x)$ is the mean of its values at the neighbours. And the walker almost surely reaches home or the border: from each of the finitely many
+      corners inside this happens within $L$ steps with a chance of at least some $\varepsilon>0$, so it fails $k$ times in a row with a chance of at most $(1-\varepsilon)^k$. The proof that teaches most is step 2 of
+      prob.walks.escape.proof, where the mixed term vanishes. Say its lesson aloud: chances on two networks cannot be compared directly, but least values can, because every function on the large network is also one on the small one.
+      Then push the border away. The least values fall towards the number of streets at home times the chance never to come back. For the endless city this is a greatest lower bound and in general no least value. Now one function of
+      small energy decides the plane, and here is the second wrong turn: let it fall evenly to zero at the distance $N$. Between the distances $n-1$ and $n$ there are $8n-4$ streets, together $4N^2$ up to $N$, so the energy is $4$ for
+      every $N$, and nothing is gained. Let it fall slowly where many streets lead on, by amounts proportional to $\frac1{8n-4}$. Then the energy tends to zero. This proves once more, without any count of paths, that a return is certain
+      in the plane. It also shows how slow this is: the bound for the chance to get away first reaches $\frac14$ at the distance $419$. In space the same bound never falls below $0.69$. This proves nothing, since it is a bound from
+      above, and the page on the dimension is needed. A mayor who may react while the walker walks can lose him easily, and this belongs in the margin. Fold the walk that reaches the border, the limit and the count of the streets, if
+      the page grows long. The picture is a maze cut out of squared paper within the distance $10$, coloured by $h$, with its product beside that of the open city, and small drawings of the three cities with a border at the distance
+      $2$. Close with x.prob.walks.blind-alleys. Its part (a) is a drill. In (b) the test fails, and a better function still decides.
+
+  - id: what-last-zero-know
+    question: When is a long game level for the last time?
+    role: spine
+    answer: >-
+      Most probably near its beginning or near its end, and least probably in the middle. The chance that the last tie of $2n$ tosses comes after $2k$ of them is the product of two chances from the first page, one for the part before
+      the tie and one for the part after it. For long games the share of the time until the last tie follows a fixed law, the arcsine law.
+    opening: >-
+      Two equal players toss a fair coin every second for a year, and each toss gives one of them a point. How likely is it that after the middle of the year they are never level again, so that one of them leads through the whole second
+      half? Most people guess a tiny number. The chance is one half, up to a few parts in a hundred million.
+    able:
+      - find the law of the last tie in a fair game of any length
+      - say why a long lead alone is no good evidence of skill
+      - find identities for binomial coefficients from chances whose sum is one
+    needs:
+      walks/does-it-return: The chance of not coming back within an even number of steps equals the chance of being home then.
+      independence/when-does-one-say-nothing: The later tosses are independent of the earlier ones, so chances are multiplied.
+    helps:
+      riemann-integral/why-area-slope-inverse-each: An area lies between lower and upper sums, and an antiderivative gives its value. For the limit of long games a sum is read as such an area.
+      count-first/how-long-behind: The same question for games that must end level. There all possible times behind are equally likely.
+    atoms: [prob.walks.last-zero, prob.walks.arcsine]
+    shows:
+      proofs: [prob.walks.last-zero.proof, prob.walks.arcsine.proof]
+    leads:
+      count-first/how-long-behind: If the game has to end level, all $n+1$ possible times behind are equally likely. If it may end anywhere, the extremes are the most probable ones. This page ends with the second law. One condition on the end changes the whole law.
+      brownian/what-happens-when-starts-again: The last zero of Brownian motion before the time $1$ has exactly the limit law of this page, by [[prob.brownian.arcsine]]. There the arcsine is an angle in the plane, and no sum occurs. Nothing on this page proves that the two laws must agree.
+    note: >-
+      The wrong turn: the players are level again and again for ever, so the last tie before the end must be a recent one. It breaks at four tosses, where the last tie comes after $0$, $2$, $4$ tosses in $6$, $4$, $6$ of the $16$ games.
+      "Again and again" is a statement without a deadline, and the first page has shown that a single wait can be longer than any deadline. The proof that teaches most is the first one: one cut, two factors, and both are known. The
+      opening follows from the symmetry $p_k=p_{n-k}$ alone. The exact chance is a little more than one half, by half the chance of a last tie exactly in the middle, about $2\cdot10^{-8}$ for a year of seconds. The picture is a bath
+      with high ends: eleven bars for twenty tosses, from $0.176$ over $0.061$ in the middle back to $0.176$, with the limit density $\frac1{\pi\sqrt{t(1-t)}}$ drawn as an outline, and above it a few long paths with their last zero
+      marked. Say that in about one year out of ten the last tie comes in the first nine days, since $\frac2\pi\arcsin\sqrt{9/365}\approx0.100$. The limit theorem may be folded after its first step, but tell its trick, that the two ends
+      of the bath have the same weight, so that one need not look into them. Close with x.prob.walks.time-ahead, where the time ahead has the same law as the last tie, and with its last part: in ten tosses at least eight belong to one
+      player with a chance of $76.6\%$.

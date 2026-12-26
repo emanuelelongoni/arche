@@ -14,7 +14,7 @@ body: |-
 
   *Step 2.* Part (a) holds. By the first step and [[prob.walks.escape]], used for $G_n$ and $B_n$, the number $\deg_G(a)\,e_n$ is the least value of $\mathcal E_{G_n}(f)$ for the functions $f$ on $G_n$ with $f(a)=1$ and $f=0$ on $B_n$. Continue such a function by $0$ to all vertices of $G$. Then $\mathcal E_G(f)=\mathcal E_{G_n}(f)$, since on all other edges both values are $0$. In this way one gets exactly the functions on $G$ with $f(a)=1$ that are $0$ at all distances of at least $n$. Each function that is $0$ outside a finite set is of this kind for some $n$. So the infimum is the limit of the numbers $\deg_G(a)\,e_n$, which decrease with $n$.
 
-  *Step 3.* Part (b) holds. If $H$ is finite, a return is certain on $H$, by [[prob.chains.hitting-finite]], and the left side is $0$. Let $H$ be infinite. If $f$ is a function on $G$ with $f(a)=1$ that is $0$ outside a finite set, its restriction to $H$ has the same two properties, and $\mathcal E_H(f)\le\mathcal E_G(f)$, because $H$ has fewer edges or the same. So the infimum for $H$ is at most the one for $G$. By (a) this is the inequality. If $F_G=1$, the right side is $0$. As $\deg_H(a)\ge1$, we get $F_H=1$. $\blacksquare$
+  *Step 3.* Part (b) holds. If $H$ is finite, a return is certain on $H$, by [[prob.chains.hitting-finite]], and the left side is $0$. Let $H$ be infinite. If $f$ is a function on $G$ with $f(a)=1$ that is $0$ outside a finite set, its restriction to $H$ has the same two properties, and $\mathcal E_H(f)\le\mathcal E_G(f)$, because every edge of $H$ is an edge of $G$ and no term is negative. So the infimum for $H$ is at most the one for $G$. By (a) this is the inequality. If $F_G=1$, the right side is $0$. As $\deg_H(a)\ge1$, we get $F_H=1$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -44,3 +44,11 @@ steps:
   title: Fewer streets
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/FewerStreets.lean
+  declaration: Arche.Lessons.Next.N12Walks.FewerStreets.fewer_streets
+  scope: 'Both parts, for any walks from a on G and on the subgraph H, with a return as an event of the whole infinite
+    walk. The steps are those of the prose with two changes: in place of the border at the distance n and the finite
+    graph inside it, the energy theorem is used on G for the set of all vertices at a distance of at least n, which
+    the walk meets first at that border; and part (a) is proved for all connected graphs with at least two vertices,
+    so that a finite H needs no separate case.'

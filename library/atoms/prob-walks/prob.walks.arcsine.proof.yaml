@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For $0<u<v<1$ the sum of the $p_k$ with $un<k\le vn$ tends to $G(v)-G(u)$. For $1\le k\le n-1$ [[prob.walks.at-home]](b) gives
   $$\frac1{\pi\sqrt{(k+\frac12)(n-k+\frac12)}}<p_k<\frac1{\pi\sqrt{k(n-k)}}=\frac1n\,g\Bigl(\frac kn\Bigr).$$
-  The quotient of the two bounds is $\Bigl(\bigl(1+\frac1{2k}\bigr)\bigl(1+\frac1{2(n-k)}\bigr)\Bigr)^{-1/2}$. For the $k$ in question $k>un$ and $n-k\ge(1-v)n$, so the quotient tends to $1$ uniformly in $k$. The sum of the upper bounds is a Riemann sum of the continuous function $g$ on $[u,v]$, up to a last piece whose length tends to $0$. So it tends to $\int_u^vg=G(v)-G(u)$, and the sum of the $p_k$ has the same limit.
+  The quotient of the two bounds is $\Bigl(\bigl(1+\frac1{2k}\bigr)\bigl(1+\frac1{2(n-k)}\bigr)\Bigr)^{-1/2}$. For the $k$ in question $k>un$ and $n-k\ge(1-v)n$, so the quotient tends to $1$ uniformly in $k$. The sum of the upper bounds is a Riemann sum of the continuous function $g$ on $[u,v]$, up to two pieces at the ends whose lengths tend to $0$. So it tends to $\int_u^vg=G(v)-G(u)$, and the sum of the $p_k$ has the same limit.
 
   *Step 2.* The claim holds for $0<x\le\frac12$. Let $s$ be the sum of the $p_k$ with $k\le xn$. As $p_k=p_{n-k}$, it is also the sum of the $p_k$ with $k\ge(1-x)n$. For $x<\frac12$ and $n\ge1$ the remaining $k$ satisfy $xn<k<(1-x)n$. By the first step their sum tends to $G(1-x)-G(x)=1-2G(x)$. It may differ from the sum there by one term with $k=(1-x)n$, and this term is at most $\frac1n\,g(1-x)$. All $p_k$ have the sum $1$. So $2s\to2G(x)$. For $x=\frac12$ the number $2s$ is $1$, or $1+p_{n/2}$ if $n$ is even, and $p_{n/2}\to0$. So $s\to\frac12=G(\frac12)$.
 
@@ -52,3 +52,12 @@ steps:
   title: The other values
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/Arcsine.lean
+  declaration: Arche.Lessons.Next.N12Walks.Arcsine.arcsine
+  scope: The full statement for every x with 0 ≤ x ≤ 1. The walk is made from one endless sequence of independent
+    fair tosses on any probability space, and L_n is the largest of the times 0, …, 2n at which it is at 0. The
+    steps are those of the prose, with the certificates of prob.walks.last-zero and prob.walks.at-home. The Riemann
+    sum is compared directly with the differences G(k/n) - G((k-1)/n) by the mean value theorem and the uniform
+    continuity of g, so no integral is written, and the value x = 1/2 is treated together with x < 1/2. The remark
+    on the idea is not formalised separately.

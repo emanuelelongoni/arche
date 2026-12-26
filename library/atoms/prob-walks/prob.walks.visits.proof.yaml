@@ -21,7 +21,7 @@ source:
 references: []
 proves: prob.walks.visits
 requires:
-- atom: prob.independence.definition
+- atom: ana.measure.probability
   capability: apply
   reason: What the later steps do is independent of the earlier ones.
 - atom: ana.measure.monotone
@@ -50,3 +50,12 @@ hypotheses:
 - hypothesis: The steps are independent and have the same law
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/Visits.lean
+  declaration: Arche.Lessons.Next.N12Walks.Visits.visits
+  scope: All three parts, for independent steps with the same law on any probability space, with values in any countable
+    group, by the three steps of the prose. F is the chance of the event that there is a return, and it is shown
+    to be the sum of the chances of a first return; the number of visits is the size (possibly infinite) of the
+    set of times at which the walk is at the neutral element, and its mean is an integral. All chances and means
+    are numbers of [0, ∞], where 1/(1-F) is ∞ for F = 1. That the mean of a sum of nonnegative variables is the
+    sum of the means is taken from Mathlib. The steps are numbered from 0.

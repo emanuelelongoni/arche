@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* Part (a). The first step has to go to $1$, with the chance $\frac12$. From $1$ the walk reaches $k$ before $0$ with the chance $\frac1k$, by [[prob.finite.ruin]] with the goal $k$. For $k=1$ this is right too, as it is at the goal already.
 
-  *Step 2.* Part (b). To reach $0$ before it is at $k$ again, the walk has to step to $k-1$, with the chance $\frac12$, and then reach $0$ before $k$. This has the chance $1-\frac{k-1}k=\frac1k$. Almost surely one of the two is reached. So the walk is at $k$ again before it reaches $0$ with the chance $1-\frac1{2k}$.
+  *Step 2.* Part (b). To reach $0$ before it is at $k$ again, the walk has to step to $k-1$, with the chance $\frac12$, and then reach $0$ before $k$. This has the chance $1-\frac{k-1}k=\frac1k$. If the walk steps to $k+1$, it almost surely comes to $k$ again before it can reach $0$, by [[prob.walks.first-return]]: a fair walk almost surely comes back, and so it comes back from one step above its start. So the walk is at $k$ again before it reaches $0$ with the chance $1-\frac1{2k}$.
 
   *Step 3.* Part (c). At each visit to $k$ the walk begins afresh. So for $m\ge1$ the chance of at least $m$ visits is $\frac1{2k}\bigl(1-\frac1{2k}\bigr)^{m-1}$. The sum over $m\ge1$ is $E(V_k)=\frac1{2k}\cdot2k=1$.
 
@@ -33,6 +33,9 @@ requires:
 - atom: ana.measure.monotone
   capability: apply
   reason: Means of infinitely many nonnegative variables are added.
+- atom: prob.walks.first-return
+  capability: apply
+  reason: A fair walk almost surely comes back to its start.
 parts:
 - id: answer
   title: The answer
@@ -56,3 +59,13 @@ steps:
   title: The time
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/OneVisit.lean
+  declaration: Arche.Lessons.Next.N12Walks.OneVisit.one_visit
+  scope: All four parts, for every k different from 0 and every sequence of independent fair steps on any probability
+    space; the visits are counted along the endless walk before its first return. As in the prose, (a) and (b) come
+    from the first step and the certificate of prob.finite.ruin, (c) from the chance of at least m visits, proved
+    by cutting the walk at its first visit to k, and (d) from counting the times before the return. In (b) the walk
+    starts at k. That a walk which steps from k to k+1 comes back to k almost surely, and that the walk returns
+    to 0 almost surely, is taken from prob.walks.tilted with p = 1/2. The hint to guess the answer first is not
+    formalised.

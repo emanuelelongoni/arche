@@ -3,7 +3,7 @@ kind: statement
 cluster: ana-steps
 status: draft
 title: Symmetry in time gives an even order
-gist: If a step backwards undoes a step forwards, the first error that remains has an even power, so a rule of order
+gist: If a step backwards undoes a step forwards, the order is an even number, so a rule of order
   one is already of order two.
 body: |-
   Let $f:\mathbb R^d\to\mathbb R^d$ be infinitely differentiable, and let $\Phi:(-\delta,\delta)\times\mathbb R^d\to\mathbb R^d$, $(h,x)\mapsto\Phi_h(x)$, be infinitely differentiable with $\Phi_0(x)=x$ and
@@ -15,7 +15,7 @@ body: |-
   *An example*
 
   For $q'=a(p)$, $p'=b(q)$ let one step be
-  $$p'=p+\tfrac h2b(q),\qquad q_1=q+h\,a(p'),\qquad p_1=p'+\tfrac h2b(q_1).$$
+  $$\tilde p=p+\tfrac h2b(q),\qquad q_1=q+h\,a(\tilde p),\qquad p_1=\tilde p+\tfrac h2b(q_1).$$
   This is called *leapfrog*. A step with $-h$ undoes it, and it agrees with the solution up to terms with $h^2$ at least. So its order is at least $2$, if $a$ and $b$ are infinitely differentiable.
 source:
   path: docs/proposals/levels/units/15-computation.yaml

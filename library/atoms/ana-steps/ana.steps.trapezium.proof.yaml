@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Parts (a) and (b) hold. We have $|R(z)|=\frac{|2+z|}{|2-z|}$. The points with the same distance from $2$ and $-2$ are those on the imaginary axis, and the points nearer to $-2$ are those with $\operatorname{Re}z<0$. After $k$ steps one has multiplied by $R(h\lambda)^k$, which tends to $0$ if and only if $|R(h\lambda)|<1$. And $e^{\lambda t}\to0$ for $t\to\infty$ if and only if $\operatorname{Re}\lambda<0$.
 
-  *Step 3.* Part (c) holds, since $R(z)=\frac{2/z+1}{2/z-1}$ for $z\ne0$. For the implicit method $x=z+h\lambda x$ gives $x=\frac z{1-h\lambda}$. $\blacksquare$
+  *Step 3.* Part (c) holds, since $R(z)=\frac{2/z+1}{2/z-1}$ for $z\ne0$. For the implicit method $x=z+h\lambda x$ gives $x=\frac z{1-h\lambda}$ if $h\lambda\ne1$. The factor $\frac1{1-h\lambda}$ tends to $0$ for $|h\lambda|\to\infty$. $\blacksquare$
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -44,3 +44,9 @@ hypotheses:
 - hypothesis: hλ is not 2
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaStepsComputation2/Trap.lean
+  declaration: Arche.Lessons.Astra.AnaStepsComputation2.Trap.certificate
+  scope: Derives the step off the pole, compares distances for both norm tests, proves equivalence of decay for
+    any starting value via the discrete and exact multipliers, and both limits at infinity. Implicit Euler formula
+    assumes its own denominator is nonzero.

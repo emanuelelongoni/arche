@@ -43,7 +43,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Groups, subgroups, cosets, quotients, homomorphisms | BSc | C-IA Groups; O-M1 | 563 | group-laws, subgroups, cyclic, fibres, index, quotient-group, homs | – | 41 of 41 | written |  |
 | Group actions, orbits, conjugacy | BSc | C-IA Groups; O-M1 | 149 | coset-actions, orbit-counting, fixed-points | – | 15 of 15 | written |  |
-| Permutations, sign, simplicity of A_n | BSc | C-IB Groups, Rings and Modules | 133 | cycles, alternating | – | 5 of 10 | in part |  |
+| Permutations, sign, simplicity of A_n | BSc | C-IB Groups, Rings and Modules | 134 | cycles, alternating | – | 5 of 10 | in part |  |
 | Sylow theorems, small groups | BSc | C-IB Groups, Rings and Modules; O-ASO Group Theory | 312 | sylow, small-groups | – | 13 of 13 | written |  |
 | Finitely generated abelian groups | BSc | C-IB Groups, Rings and Modules | 111 | fg-abelian | – | 0 of 9 | in part |  |
 | Composition series, soluble and nilpotent groups | BSc | O-ASO Group Theory; O-C2.4 | 316 | jordan-holder, solvable, nilpotent | – | 0 of 26 | in part |  |
@@ -65,7 +65,7 @@ How to read the columns is explained in [README.md](README.md).
 | Rings, ideals, quotients, fields of fractions | BSc | C-IB Groups, Rings and Modules; O-A3 | 88 | ring-actions, ideal-points, kill, first-rings, split-ring | – | 26 of 26 | written |  |
 | Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 26 of 33 | in part |  |
 | Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | modules-first, pid-modules | – | 0 of 12 | in part |  |
-| Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, noetherian, spectrum | integral, nullstellensatz | 4 of 26 | in part |  |
+| Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, noetherian, spectrum | integral, nullstellensatz | 7 of 26 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
 | Noncommutative rings, semisimple algebras | MSc | O-C2.5; P3 Topics in Non-commutative Algebra | 31 | – | semisimple, radical, weyl, ore, brauer | 0 of 11 | outline |  |
 | Exact sequences, resolutions, Ext and Tor | MSc | O-C2.2 | 35 | sequences, exact | extensions-modules, resolutions | 5 of 16 | in part |  |
@@ -98,14 +98,14 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Real numbers, sequences, series | BSc | C-IA Analysis I; O-M2 | 45 | line-gaps, series, nearness | – | 11 of 11 | written |  |
-| Continuity on an interval | BSc | C-IA Analysis I; O-M2 | 12 | continuity | – | 2 of 4 | in part |  |
+| Continuity on an interval | BSc | C-IA Analysis I; O-M2 | 12 | continuity | – | 4 of 4 | written |  |
 | Derivative in one variable, Taylor's theorem | BSc | C-IA Analysis I; O-M2 | 14 | derivative-first | – | 3 of 3 | written |  |
 | Riemann integral | BSc | C-IA Analysis I; O-M2 | 15 | riemann-integral | – | 3 of 3 | written |  |
 | Uniform convergence, Weierstrass approximation | BSc | C-IB Analysis II; C-II Topics in Analysis | 24 | exchange | function-limits | 3 of 5 | in part |  |
 | Metric spaces, completeness, contraction theorem | BSc | C-IB Analysis II; O-A2.1 | 32 | nearness, contraction | – | 9 of 9 | written |  |
 | Derivative in several variables | BSc | C-IB Analysis II; O-M5 | 9 | best-linear | – | 5 of 5 | written |  |
-| Second order: Taylor in several variables, Hessian, kinds of critical points | BSc | C-IA Differential Equations; C-IB Analysis II; O-M5 | 2 | – | second-order | 0 of 3 | outline | Taylor's formula of order two, the test by the Hessian, saddles, convex functions of several variables |
-| Inverse and implicit functions, Lagrange multipliers | BSc | C-IB Analysis II; C-IB Variational Principles | 5 | – | implicit | 0 of 2 | outline |  |
+| Second order: Taylor in several variables, Hessian, kinds of critical points | BSc | C-IA Differential Equations; C-IB Analysis II; O-M5 | 2 | second-order | – | 0 of 3 | in part | Taylor's formula of order two, the test by the Hessian, saddles, convex functions of several variables |
+| Inverse and implicit functions, Lagrange multipliers | BSc | C-IB Analysis II; C-IB Variational Principles | 5 | implicit | – | 0 of 3 | in part |  |
 | Line and surface integrals, Green, Gauss, Stokes | BSc | C-IA Vector Calculus; O-M5; M-18.02 | 13 | – | – | 0 of 0 | atoms without a place | line integrals and surfaces in general position; an inquiry of its own (physics thread) |
 | First ordinary differential equations: separable, linear, oscillations | BSc | C-IA Differential Equations; M-18.03; O-M3 | 10 | – | exponential | 0 of 2 | outline | separation, integrating factor, first solutions, resonance; an inquiry of its own (physics thread) |
 | Existence, uniqueness, dependence on the start | BSc | C-IB Analysis II; O-A1 | 15 | contraction | – | 5 of 5 | written | how long a solution lives |
@@ -155,7 +155,7 @@ How to read the columns is explained in [README.md](README.md).
 | Finite differences and spectral methods | BSc | C-II Numerical Analysis; O-B6.1; M-18.303 | 1 | – | grid | 0 of 3 | outline | everything: consistency, stability and convergence, the condition of Courant, Friedrichs and Lewy |
 | Finite elements | MSc | O-C6.4 | 1 | – | finite-pieces | 0 of 2 | outline | everything built on Lax–Milgram: Céa's lemma, error estimates |
 | Linear programming, duality, games | BSc | C-IB Optimisation; O-B6.3 | 23 | – | inequalities, network | 0 of 6 | outline |  |
-| Continuous optimisation | MSc | O-B6.2; O-C6.2; M-18.C25 | 11 | – | optimise, implicit | 0 of 4 | outline | Newton and quasi-Newton methods for minima, interior points |
+| Continuous optimisation | MSc | O-B6.2; O-C6.2; M-18.C25 | 11 | implicit | optimise | 0 of 5 | in part | Newton and quasi-Newton methods for minima, interior points |
 | Integer programming, submodular functions | MSc | O-B6.3; M-18.453, 18.455 | 22 | – | matroids, nearly-best | 0 of 4 | outline | totally unimodular matrices, cutting planes, submodular minimisation |
 
 ## Probability and statistics
@@ -206,7 +206,7 @@ How to read the columns is explained in [README.md](README.md).
 | Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, triangle, rotations | – | 11 of 31 | in part |  |
 | Projective geometry, conics | BSc | O-A13 | 31 | projective, conics | – | 6 of 14 | in part |  |
 | Spherical and hyperbolic geometry | BSc | C-IB Geometry; O-B3.2 | 23 | circles | hyperbolic | 0 of 15 | in part |  |
-| Curves and surfaces in space | BSc | C-II Differential Geometry; O-B3.2; M-18.950 | 20 | – | curves, inside-surface | 0 of 7 | outline | minimal surfaces beyond soap films of revolution |
+| Curves and surfaces in space | BSc | C-II Differential Geometry; O-B3.2; M-18.950 | 20 | curves | inside-surface | 0 of 10 | in part | minimal surfaces beyond soap films of revolution |
 | Manifolds, forms, de Rham cohomology | MSc | O-C3.3; P3 Differential Geometry; M-18.965 | 23 | – | manifolds | 0 of 4 | outline | the embedding theorem of Whitney |
 | Riemannian geometry | MSc | O-C3.11; P3 Riemannian Geometry | 17 | – | riemannian | 0 of 5 | outline | holonomy, symmetric spaces, submanifolds |
 | Connections on bundles, gauge theory, index theorem | MSc | P3 Differential Geometry; M-18.966 | 2 | – | gauge, bundles | 0 of 4 | outline | principal bundles, elliptic operators on manifolds, the index theorem |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 19 | 38 | 35 | 3 | 1 | 1 |
-| MSc | 79 | 0 | 15 | 52 | 8 | 0 | 4 |
+| BSc | 97 | 20 | 40 | 32 | 3 | 1 | 1 |
+| MSc | 79 | 0 | 16 | 51 | 8 | 0 | 4 |

@@ -25,10 +25,10 @@ piles:
     explanation: We get $3$, then $9 - 2 = 7$, then $21 - 6 = 15$. The polynomial is $w^2 - 3w + 2 = (w - 1)(w - 2)$, and
       in fact $z_k = 2^k - 1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MinusFive.lean
-      declaration: Arche.Drills.Items.MinusFive.go_on
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive2/Quiet.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Quiet.go_on
+      scope: "All three values, full formula, characteristic factorization and largest real zero."
   - id: dev.ana.steps.memory.minus-five/which-stay-bounded
     marks: {purpose: zeros-and-circle, capability: recognise, about: [ana.steps.recursion-bounded], needs: [], world: recursions
         with two terms, load: 2, belief: A double zero on the circle does no harm.}
@@ -55,10 +55,10 @@ piles:
       $w^2 - \frac12w - \frac12$ with $1$ and $-\frac12$, and $w^2 - 2w - 3$ with $3$ and $-1$. In the second rule $0, 1,
       2, 3, \dots$ grows, and in the last one $1, 3, 9, \dots$ does.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MinusFive.lean
-      declaration: Arche.Drills.Items.MinusFive.which_stay_bounded
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive2/Quiet.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Quiet.which_stay_bounded
+      scope: "The five factorizations, boundedness for the three marked options and explicit unbounded sequences for both others over real or complex scalars."
 - name: both-tests
   title: Two tests
   show: 2
@@ -90,10 +90,10 @@ piles:
       second is Euler's method. The third moves by $2h$ for the law $y' = 1$, where it should move by $h$. The fourth is
       exact for $1$ and for $t$, since $t + 2h = 3(t + h) - 2t - h$, but its polynomial has the zero $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MinusFive.lean
-      declaration: Arche.Drills.Items.MinusFive.which_converge
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive2/Convergence.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Convergence.which_converge
+      scope: "Full uniform grid convergence on every finite interval for options 0 and 1 and explicit counterexamples with convergent starts for 2 and 3. Direct estimates in finite-dimensional real inner product spaces."
   - id: dev.ana.steps.memory.minus-five/find-weights
     marks: {purpose: weights-from-motions, capability: apply, about: [ana.steps.dahlquist, ana.steps.multistep], needs: [],
       world: rules with two old values, load: 2, belief: The weights add up to one in every rule.}
@@ -113,10 +113,10 @@ piles:
       h \cdot 2\gamma h$. So $\gamma = 2$ and $\delta = 0$. In the last rule $t$ gives $2h = -h + h(\gamma + \delta)$, so
       the sum is $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MinusFive.lean
-      declaration: Arche.Drills.Items.MinusFive.find_weights
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Weights.find_weights
+      scope: "Both exactness tests are equivalences at arbitrary old times and every positive step size."
 - name: echo
   title: The echo
   show: 2
@@ -138,17 +138,17 @@ piles:
     explanation: We need $|1 - (-5)^k| > 6 \cdot 10^9$. For $k = 13$ it is about $1.2 \cdot 10^9$, which is too small. For
       $k = 14$ it is about $6.1 \cdot 10^9$. So a billionth has become more than $1$ after $13$ further steps.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MinusFive.lean
-      declaration: Arche.Drills.Items.MinusFive.billion
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive2/Echo.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Echo.billion
+      scope: "The recurrence gives the exact closed form and the least index with absolute value above one is fourteen."
   - id: dev.ana.steps.memory.minus-five/half-the-step
     marks: {purpose: grow-by-five, capability: explain, about: [ana.steps.recursion-bounded], needs: [], world: the sharp
         rule, load: 1, belief: Half the step means half the error.}
     form: choice
     question: In a calculation up to the time $1$ an early mistake is multiplied by $-5$ in each step, and altogether by
       a number of absolute value $K$. Now one uses half the step size, and still each step multiplies by $-5$. By which
-      absolute value is an early mistake now multiplied?
+      absolute value is a mistake now multiplied that is made at the same time as before?
     options:
     - $\frac{K}{16}$
     - $\frac K2$
@@ -163,7 +163,7 @@ piles:
     explanation: With twice as many steps the factor $5^N = K$ becomes $5^{2N} = K^2$. This is why smaller steps make things
       worse.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MinusFive.lean
-      declaration: Arche.Drills.Items.MinusFive.half_the_step
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsMemoryMinusFive2/Echo.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive2.Echo.half_the_step
+      scope: "For a mistake at the same time on both grids as in the explanation, N remaining amplifications become 2N. The factor is K squared and all three other choices fail."

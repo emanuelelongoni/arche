@@ -1,0 +1,30 @@
+id: geo.roads.false-costly.witness
+kind: witness
+cluster: geo-roads
+status: draft
+title: A plus sign
+gist: The border of a plus sign has twelve right angles and lies in a plane.
+body: |-
+  Put five equal squares together to a plus sign in the plane $z=0$, with the middle square around $0$. Its border $P$ is a polygon with twelve sides and twelve corners, and each outer angle is $\frac\pi2$. So $K=6\pi$.
+
+  But $P$ is not knotted. Every ray in the plane that begins in $0$ meets $P$ in exactly one point. Let $r(u)$ be the distance of this point from $0$ in the direction $u$, and let $q(u)$ be the same for the border of a fixed square around $0$. Both functions are continuous and positive. Let $H_t(0,z)=(0,z)$, and for $x\in\mathbb R^2$, $x\ne0$, let
+  $$H_t(x,z)=\left(\left(\frac{q(u)}{r(u)}\right)^tx,\ z\right),\qquad u=\frac x{|x|}.$$
+  This is a map as in [[geo.roads.knot]], and $H_1(P)$ is the border of the square.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.roads.false-costly
+relations:
+- relation: uses
+  target: geo.roads.knot
+  reason: It says what it means that a polygon is not knotted.
+lean:
+  path: lean/Arche/Lessons/Next/N10Roads/FalseCostly.lean
+  declaration: Arche.Lessons.Next.N10Roads.FalseCostly.false_costly
+  scope: 'For five squares with sides of length 2 around 0: the polygon with twelve corners has no crossings, each
+    outer angle is π/2, K = 6π, each ray in the plane from 0 meets it in exactly one point, and the map H of the
+    prose carries it to the border of the middle square, so the claim is false. The distances r(u) and q(u) are
+    written as 1/gP(u) and 1/gQ(u) with two explicit functions. The polygon is shown to be the set gP = 1 in the
+    plane, and the five squares together the set gP <= 1 (lemma five); that the first is the topological border
+    of the second is not stated.'

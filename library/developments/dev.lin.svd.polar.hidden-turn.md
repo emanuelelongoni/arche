@@ -76,14 +76,14 @@ This sum can be calculated in [any orthonormal basis][^any]: for a matrix $M$ it
 :::pause
 Let $Q^{\mathsf T}Q = 1$ and $Av_i = \sigma_iu_i$. Which unit vector $Qv_i$ is nearest to $\sigma_iu_i$? Conclude.
 +++
-Among all vectors of length $1$ the vector $u_i$ is nearest to $\sigma_iu_i$, since both point in the same direction. The distance is $|\sigma_i - 1|$. So
+If $\sigma_i > 0$, then among all vectors of length $1$ the vector $u_i$ is nearest to $\sigma_iu_i$, since both point in the same direction. The distance is $|\sigma_i - 1|$. If $\sigma_i = 0$, then $\sigma_iu_i$ is the zero vector, and all vectors of length $1$ have the distance $1$ from it. So
 
 $$\sum_{i=1}^n\|(A - Q)v_i\|^2 \ge \sum_{i=1}^n(\sigma_i - 1)^2 .$$
 
-Equality holds if $Qv_i = u_i$ for all $i$, that is, for $Q = U$. If all $\sigma_i > 0$, it holds only then.
+Equality holds exactly if $Qv_i = u_i$ for all $i$ with $\sigma_i > 0$. So it holds for the $Q$ with $Qv_i = u_i$ for all $i$, that is, for $Q = U$. If all $\sigma_i > 0$, it holds only then.
 :::
 
-So the best $Q$ can be chosen for all $n$ directions at once. *The nearest map that keeps lengths is the factor $U$.* As for a number $z \ne 0$: the point of the unit circle that is nearest to $z$ is $z/|z|$.
+So the best $Q$ can be chosen for all $n$ directions at once. *The factor $U$ is a nearest map that keeps lengths, and the only one if $A$ is invertible.* As for a number $z \ne 0$: the point of the unit circle that is nearest to $z$ is $z/|z|$.
 
 ::drills nearest
 

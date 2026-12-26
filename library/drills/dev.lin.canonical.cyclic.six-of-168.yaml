@@ -28,10 +28,10 @@ piles:
       So before the last there is either the same polynomial again, or two of degree one that divide each other, and these
       are equal. In $t - 1,\ t - 2,\ (t - 1)(t - 2)$ the first does not divide the second.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixOf168.lean
-      declaration: Arche.Drills.Items.SixOf168.which_lists
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalCyclicSixOf2/Lists.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Lists.which_lists
+      scope: "Realizability of each of the three admissible lists, exclusion of the mixed list and exhaustion of all possibilities."
   - id: dev.lin.canonical.cyclic.six-of-168/split-off
     marks: {purpose: kept-complement-for-cyclic, capability: explain, about: [lin.canonical.split-cyclic], needs: [], world: cyclic
         pieces, load: 2, belief: A vector that needs a smaller polynomial never gives a piece with a kept complement.}
@@ -53,10 +53,10 @@ piles:
       $2$ and not contain $b$. So it is not in the kernel, whose basis is $b, c$, and it contains some $x = \alpha a + \cdots$
       with $\alpha \ne 0$. Then $Tx = \alpha b$ lies in $W$, a contradiction.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixOf168.lean
-      declaration: Arche.Drills.Items.SixOf168.split_off
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalCyclicSixOf2/Split.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Split.split_off
+      scope: "All four choices over any field, with the explicit complement for c and obstruction for every complement of the line through b."
 - name: classes
   title: Classes and their sizes
   show: 2
@@ -80,10 +80,10 @@ piles:
       that divide each other: $t, t$ or $t + 1, t + 1$. These are six classes. The matrix is invertible if $0$ is not a
       root: $t^2 + 1$, $t^2 + t + 1$, and $t + 1, t + 1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixOf168.lean
-      declaration: Arche.Drills.Items.SixOf168.size_two
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalCyclicSixOf2/Small.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Small.certificate
+      scope: "All 16 matrices have unique similarity labels. The six realized labels are the four monic quadratics and two repeated linears, three invertible by the constant term."
   - id: dev.lin.canonical.cyclic.six-of-168/least-in-common
     marks: {purpose: irreducible-minimal-polynomial, capability: apply, about: [mod.pid.rational-form], needs: [], world: cyclic
         pieces, load: 2}
@@ -99,7 +99,7 @@ piles:
       constant, so all are equal to it. The degrees add up to $4$, so there are two. Both matrices have the same list, and
       so they are similar over $\mathbb{Q}$. The two polynomials are often not enough for size four, but here they are.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SixOf168.lean
-      declaration: Arche.Drills.Items.SixOf168.least_in_common
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalCyclicSixOf2/Common.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Common.least_in_common
+      scope: "Irreducibility forces the repeated list and rational similarity. Also real similarity and a contrasting pair with the same two polynomials in dimension four."

@@ -27,10 +27,10 @@ piles:
     explanation: '$1 = \frac15(t + 2) - \frac15(t - 3)$. So $x = \frac15(Tv + 2v)$ and $y = \frac15(3v - Tv)$. Here $Tv$
       has the coordinates $5, 10$. So $x$ has $3, 2$ and $y$ has $2, -2$. Check: $Tx$ has $9, 6$ and $Ty$ has $-4, 4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourDerivatives.lean
-      declaration: Arche.Drills.Items.FourDerivatives.two_parts
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Pairs.two_parts
+      scope: "Checks the annihilating product and characterizes every real pair satisfying the sum and both eigenvector equations by the four listed coordinates."
   - id: dev.lin.canonical.primary.four-derivatives/which-products-split
     marks: {purpose: when-it-splits, capability: recognise, about: [lin.operator.coprime-kernels], needs: [], world: polynomials,
       load: 2, belief: 'If the product of two factors is zero, the space splits along them.'}
@@ -54,10 +54,10 @@ piles:
       the common factor gives $0$, both kernels are the whole space, and the parts are not determined. In the last pair
       the two are never $0$ together, since their difference is $1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourDerivatives.lean
-      declaration: Arche.Drills.Items.FourDerivatives.which_products_split
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/ProductsFour.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.ProductsFour.which_products_split
+      scope: "Proves the universal unique splitting for choices 0, 1 and 4 and explicit failures for choices 2 and 3 on the real line and plane."
 - name: pieces
   title: Counting the pieces
   show: 2
@@ -83,10 +83,10 @@ piles:
       at $T$. On each piece the characteristic polynomial is a power of one irreducible polynomial, and the product of the
       three is the whole one. So the dimensions are the degrees $2$, $3$ and $2 \cdot 2 = 4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourDerivatives.lean
-      declaration: Arche.Drills.Items.FourDerivatives.how_large
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/Dimensions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Dimensions.how_large
+      scope: "Proves all three kernel dimensions for every real operator under the stated dimension and characteristic polynomial assumptions, via linear root multiplicities and coprime kernels."
   - id: dev.lin.canonical.primary.four-derivatives/over-which-field
     marks: {purpose: factors-and-field, capability: apply, about: [lin.operator.primary], needs: [], world: fields, load: 2}
     form: numbers
@@ -107,10 +107,10 @@ piles:
       - i)(t + i)$. Modulo $5$ the numbers $1, 2, 3, 4$ all have the fourth power $1$, so there are four factors of degree
       one. Modulo $2$ we have $t^4 - 1 = (t + 1)^4$: only one irreducible factor, and nothing splits off.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourDerivatives.lean
-      declaration: Arche.Drills.Items.FourDerivatives.over_which_field
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/FieldsFour.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.FieldsFour.over_which_field
+      scope: "Counts distinct monic irreducible factors over the four fields using the stated correspondence with primary pieces. Repeated factors are counted once."
 - name: disturbed
   title: A number and a small rest
   show: 2
@@ -136,10 +136,10 @@ piles:
     explanation: The characteristic polynomial is $t^2 - 2t + 1 = (t - 1)^2$. So $N = A - I = \begin{pmatrix} -1 & 1 \\
       -1 & 1 \end{pmatrix}$ has $N^2 = 0$, and $A^{100} = (I + N)^{100} = I + 100N$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourDerivatives.lean
-      declaration: Arche.Drills.Items.FourDerivatives.hundredth_power
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Pairs.hundredth_power
+      scope: "Checks that A minus the identity squares to zero and computes all four entries of the hundredth power via the formula for every exponent."
   - id: dev.lin.canonical.primary.four-derivatives/right-pair
     marks: {purpose: the-commuting-pair, capability: explain, about: [lin.operator.jordan-chevalley], needs: [], world: real
         matrices, load: 1, belief: The diagonalisable part of a triangular matrix is its diagonal.}
@@ -159,7 +159,7 @@ piles:
       is such a pair, and there is only one. For the diagonal matrix with $1, 2$ the rest $\begin{pmatrix} 0 & 1 \\ 0 &
       0 \end{pmatrix}$ is nilpotent too, but the two do not commute.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourDerivatives.lean
-      declaration: Arche.Drills.Items.FourDerivatives.right_pair
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinCanonicalPrimaryFourDerivatives2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Pairs.right_pair
+      scope: "For every pair of real two by two matrices the decomposition conditions hold exactly for the given matrix and zero. Exhibits the invertible diagonalizing change of basis and excludes every other choice."

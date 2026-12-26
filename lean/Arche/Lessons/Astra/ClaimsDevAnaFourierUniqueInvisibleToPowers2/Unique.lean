@@ -22,6 +22,7 @@ lemma shifted (f : F) (t : ℝ) (n : ℤ) :
   ring
 
 lemma symmetry {f : F} (hf : RealValued f) (n : ℤ) : a f (-n) = conj (a f n) := by
+  unfold RealValued at hf
   simp only [a,AddCircle.fourierCoeff,smul_eq_mul,← integral_conj,map_mul,hf,
     AddCircle.fourier_neg,starRingEnd_self_apply]
 
@@ -30,13 +31,13 @@ def sine : F := (-Complex.I/2) • e 2 + (Complex.I/2) • e (-2)
 
 lemma cos_eq (n : ℤ) (x : ℝ) :
     cosine n (x : T) = (Real.cos (2 * π * n * x) : ℂ) := by
-  simp only [cosine,e,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,
+  simp only [cosine,e,add_apply,smul_apply,smul_eq_mul,
     AddCircle.fourier_coe_apply,Complex.ofReal_one,div_one,Complex.ofReal_cos,Complex.cos]
   push_cast
   ring_nf
 
 lemma sin_eq (x : ℝ) : sine (x : T) = (Real.sin (4 * π * x) : ℂ) := by
-  simp only [sine,e,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,
+  simp only [sine,e,add_apply,smul_apply,smul_eq_mul,
     AddCircle.fourier_coe_apply,Complex.ofReal_one,div_one,Complex.ofReal_sin,Complex.sin]
   push_cast
   ring_nf
@@ -44,7 +45,7 @@ lemma sin_eq (x : ℝ) : sine (x : T) = (Real.sin (4 * π * x) : ℂ) := by
 lemma cos_real (n) : RealValued (cosine n) := by
   intro x
   induction x using QuotientAddGroup.induction_on with
-  | _ t => change conj (cosine n (t : T)) = _; rw [cos_eq,Complex.conj_ofReal]; rfl
+  | _ t => rw [cos_eq,Complex.conj_ofReal]
 
 lemma missing (f : F) (k : ℤ) (hk : k ≠ -k) (u v : ℂ) (hf : f = u • e k + v • e (-k)) :
     ∀ n, n ≠ k → n ≠ -k → a f n = 0 :=
@@ -75,7 +76,7 @@ theorem what_determines_f :
     simp [a,AddCircle.fourierCoeff]
   · intro f t n
     rw [shifted,norm_mul,Fejer.waveNorm,mul_one]
-  · exact fun x => cos_real _ _
+  · exact fun x => cos_real 1 (x + ((1/4 : ℝ) : T))
   · intro h
     have p := congrArg (fun f : F => f ((0 : ℝ) : T)) h
     change cosine 1 (((0 : ℝ) : T) + ((1/4 : ℝ) : T)) = cosine 1 ((0 : ℝ) : T) at p
@@ -109,7 +110,7 @@ theorem no_odd_shares :
     · rw [h n hn,zero_mul]
   · intro x
     induction x using QuotientAddGroup.induction_on with
-    | _ t => change conj (sine (t : T)) = _; rw [sin_eq,Complex.conj_ofReal]; rfl
+    | _ t => rw [sin_eq,Complex.conj_ofReal]
   · intro n hn
     obtain ⟨k,hk⟩ := hn
     exact missing sine 2 (by decide) (-Complex.I/2) (Complex.I/2) rfl n (by omega) (by omega)

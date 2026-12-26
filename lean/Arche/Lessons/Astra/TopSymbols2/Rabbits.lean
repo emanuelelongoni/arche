@@ -131,7 +131,6 @@ lemma every_pair (x : ℕ → Bool) : image pair x = alternating := by
       rw [word_succ, act_append, ih, Nat.succ_mul, word_add]
       have t : word alternating (0 + ((n*2 : ℕ) : ℕ)) 2 = [false,true] := by
         simp [word_succ',alternating]
-        all_goals omega
       simp only [Nat.cast_id]
       rw [t]
       rfl

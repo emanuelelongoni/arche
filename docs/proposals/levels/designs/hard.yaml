@@ -1,0 +1,203 @@
+title: Hard problems
+question: What separates easy problems from hard ones?
+answer: >-
+  For very many problems a proposed solution is easily checked, but every known way to find one takes far too long for some large inputs. These problems belong together. Each of them can be translated into one single problem about true and false, and this one into colourings, round trips and sums of numbers. So if one of these last problems has a fast method, all the others have one too. Nobody has proved that there is such a method, or that there is none. Fast means here that the number of steps is bounded by a polynomial, also in the worst case. What is known is that more time does solve new problems, that space is much more forgiving than time, and that some natural ways to attack the open question cannot succeed.
+belongs: >-
+  A reading belongs if it compares problems by the time or the space that they need, translates one into another by a fast program, or says why the question whether P is equal to NP resists. Fast methods belong to the inquiry on good methods. Lower bounds for circuits and conversations, chance, and answers that are only nearly best have inquiries of their own. Problems without any procedure belong to the inquiry before.
+readings:
+  - id: is-finding-harder-than-checking
+    question: Is it harder to find a solution than to check one?
+    role: spine
+    answer: >-
+      It seems so, and nobody has proved it. The class NP collects the problems whose solutions are short and quickly checked, and P those that can be decided quickly. One can always try all candidates, but there are too many. For many of these problems at least one thing is certain. If one could quickly say whether there is a solution, one could also quickly find it.
+    opening: >-
+      Can some of the numbers $14,27,33,41,58,76$ be added so that the sum is exactly $132$? Try it. A friend says to take $14$, $27$, $33$ and $58$. Which of the two tasks was more work, and what happens to each of them if there are sixty numbers, each with sixty digits? And now $133$. The friend says that it is impossible. How could you be convinced of this?
+    able:
+      - say what a certificate is, and give one for a colouring, a round trip or a sum
+      - count how the number of candidates grows with the length of the input
+      - find a solution with the help of a machine that only says yes or no
+    needs:
+      algorithms/how-one-sort: Counting the steps of a method in the worst case and on average.
+      little-machine/what-may-count-as-a-step: Machines with a tape, whose steps and cells are counted.
+      little-machine/what-does-little-cost: The length of a number is the number of its digits.
+    atoms: [logic.complexity.np-facts]
+    shows:
+      terms: [logic.complexity.machine, logic.complexity.np]
+      proofs: [logic.complexity.np-facts.proof]
+    leads:
+      hard/what-mean-reduce-one-problem: If one cannot show that a problem is hard, one can still show that it is as hard as another one.
+      no-procedure/what-waiting-confirms: The sets that a program can list are the problems with a certificate of any length that a program can check. If there is a certificate, a search through all words finds it. But for some of these sets no program can always tell that there is none.
+    note: >-
+      With six numbers there are $64$ choices, and with sixty more than $10^{18}$. Two of the $64$ have the sum $132$, the one of the friend and $33+41+58$. None has the sum $133$, and to be sure of this the reader has to go through all of them or to find a reason. So a "yes" can be checked in a moment, and for a "no" nothing of this kind is in sight. Sixty digits are needed in the question, because for small numbers a table finds the sums quickly, as a later page shows. The words fast and easy need a meaning. The page takes a polynomial in the length of the input, and says honestly why. It is the same for all the usual machines that read digits and change a bounded part in each step. The register machines of the little machine are a warning, since they are exponentially slower. It survives when one fast method hands its result to another. And for the problems that one meets in practice the exponents are often small. It is an agreement and not a truth about computers. The first wrong turn is to read NP as "not polynomial". Every problem in P is in NP. The second is that a yes-or-no machine is of little use, since it does not show the solution. For sums it does help. Ask again with the first number left out. If the answer is still yes, leave it out for good, and otherwise keep it. Go on with the next number. In the end exactly the numbers of one solution are left, after one question for each number. Only part (a) of the theorem belongs here. Parts (b) and (c) follow on two later pages. The picture is a tree of choices with one leaf that is lit. Checking walks down one branch, and trying walks through all of them. Close with the task to give certificates for these four questions. Is a number composite? Are two graphs the same up to the names of their points? Are there $k$ points of a graph of which any two are joined? Is there a way of at most $k$ roads through a given town and back? Then say for "this graph can not be coloured with three colours" why a certificate is not in sight. The key: a proper divisor, the map between the points, the $k$ points, the list of the roads. Four points of which any two are joined do prove that three colours are not enough, but only some graphs have them. A pentagon with a sixth point that is joined to all five has none, and it needs four colours. In general nobody knows a short certificate, and the page does not say that there is none.
+
+  - id: what-mean-reduce-one-problem
+    question: What does colouring with three colours have to do with logic?
+    role: spine
+    answer: >-
+      One can build a graph for every list of conditions with at most three parts, so that the graph can be coloured exactly if the conditions can be satisfied. The building is quick. So a fast method for colourings would give a fast method for conditions. Such a translation is called a reduction, and it compares two problems without solving either of them.
+    opening: >-
+      Can a graph calculate? Three colours are called true, false and blank, and joined vertices must have different colours. Two vertices $a$ and $b$ are given, and we agree that they are never blank. Add three vertices, one of them called $o$, and some edges, such that $o$ must be false if both $a$ and $b$ are false, but can be true otherwise. What could you build from many of these?
+    able:
+      - check a reduction in both directions
+      - build a gadget that behaves like "or"
+      - say in which direction a reduction transports a fast method, and in which one hardness
+    needs:
+      hard/is-finding-harder-than-checking: Certificates and polynomial time.
+      no-procedure/how-one-unsolvable-question-make: A translation that a program carries out, there without a bound on its time.
+      graph-means/how-few-colours: Colourings of graphs.
+    atoms: [logic.complexity.np-facts, logic.complexity.graphs, logic.complexity.three-sat]
+    shows:
+      proofs: [logic.complexity.graphs.proof, logic.complexity.three-sat.proof]
+      refutes: [logic.complexity.false-search]
+    leads:
+      hard/can-adding-be-hard: Can one translate the conditions into numbers as well?
+      hard/why-one-puzzle-holds-all: The conditions can express colourings, and colourings can express conditions. How much more can conditions express?
+      hard/how-near-are-easy-and-hard: With two colours in place of three the problem is easy. Where does the border run?
+      nearly-best/when-simple-rule-come-close: If the best answer is out of reach, how near can one come?
+    note: >-
+      Begin with the gadget and nothing else, and explain the word, a small part that is built in many times. The vertices $p,q,o$ are joined to each other, $a$ to $p$ and $b$ to $q$. Let the reader colour it in all four cases. If $a$ and $b$ are different, $o$ may have any colour. It is enough that $o$ can be true, since a graph only has to be colourable. Now explain the words. A variable or its negation is a literal, and a condition is an "or" of literals, which the atoms call a clause. The question whether some truth values satisfy all of them is called SAT. Two gadgets one after the other give "or" for three literals. A triangle of three vertices B, T and F fixes the names of the colours. Each variable, its negation and B form a further triangle, so one of the two is true and the other one false. Long conditions are first cut into conditions with three literals, with new variables. Then say what has been shown. Part (b) of the first facts says what a reduction carries over. The word NP-complete is explained here, but that conditions are complete is proved two pages later, and the page says so. A yes-or-no machine for conditions also finds the truth values, with one question for each variable, and the refuted claim shows how. The wrong turn is the direction. To show that colouring is hard one translates conditions into graphs, not graphs into conditions. The refuted claim logic.procedures.false-wrong-way shows this without time, and here one may recall it. The second wrong turn is to forget the time. A translation that solves the problem on the way and then writes down a trivial instance is a correct translation, but it proves nothing if it takes too long. Cliques are the second and shorter example. The graphs of maps are special. That three colours are hard for maps too needs one more gadget, which is only mentioned. The picture is the gadget, drawn large, with the four colourings. Close with the task to write the question whether a graph has a colouring with three colours as a list of conditions. Which problem is now shown to be at most as hard as which? The key: three variables for each vertex, four conditions which say that exactly one of the three is true, and three conditions for each edge. So colourings are at most as hard as conditions. This alone says nothing about colourings being hard.
+
+  - id: can-adding-be-hard
+    question: Can adding numbers be as hard as logic?
+    role: spine
+    answer: >-
+      Yes, if one has to choose which numbers are added. Decimal digits that never carry are separate accounts, one for each variable and one for each condition, and a sum can check them all at once. But the numbers in this translation are long. If they are small, a simple table finds the sum quickly. So it matters whether one counts the size of a number or its digits.
+    opening: >-
+      The numbers $1001, 1010, 110, 101, 10, 10, 1, 1$ are given, and some of them shall have the sum $1133$. In no place do the digits of all of them add up to more than nine, so nothing is ever carried. Look at the four places one by one. What does the first digit of $1133$ tell you about the first two numbers?
+    able:
+      - use digits as separate accounts, and make sure that no carry occurs
+      - find all sums with a table, and count its steps in two ways
+      - explain what is meant by a problem that is hard only for long numbers
+    needs:
+      hard/what-mean-reduce-one-problem: Reductions, and conditions with three literals.
+    atoms: [logic.complexity.subset-sum]
+    shows:
+      proofs: [logic.complexity.subset-sum.proof]
+    leads:
+      share-secret/how-hard-undo-power: Again the number is small on paper and large as a number of steps.
+      hard/why-one-puzzle-holds-all: Conditions have been translated into graphs and into numbers. What can be translated into conditions?
+      algorithms/when-is-rule-right: Paying with few coins is a related question. If each coin divides the next one and the smallest is $1$, the greedy rule is right.
+    note: >-
+      The numbers of the opening belong to the two variables $v,w$ and the conditions "not $v$, or $w$" and "$v$, or not $w$". The first four stand for $v$, not $v$, $w$ and not $w$. Do not say this at once. There are two solutions, for both true and for both false. In general there is one place for each variable and one for each condition. The number of a literal has a $1$ at the place of its variable and at the places of the conditions in which it occurs. The target has a $1$ at the variables and a $3$ at the conditions, and two small numbers for each condition fill the gap from one or two to three. If no literal of a condition is chosen, the two small numbers give only $2$. So they say "at least one is true". The conditions of the example have two literals each, and with three the sums of the digits are at most five. So the digit of a variable forces a choice between it and its negation. The wrong turn comes at the end. The table of all sums needs about $r\cdot s$ steps, and this looks like a polynomial. So has one shown that P is equal to NP? No, since $s$ has only about $\log_2s$ binary digits, and the length of the input is what counts. For numbers with a hundred digits the table does not fit into the world. The picture is an account book with one column for each digit. That the conditions themselves are as hard as anything in NP follows on the next page, and only then has the page shown its full weight. Close with this task. Translate "$u$ or $v$ or $w$", "not $u$ or not $v$", "not $v$ or $w$" into numbers, and read a solution off a choice with the sum $111333$. Would the translation still be right if the numbers were written in base $4$? The key: the numbers for $u$, not $u$, $v$, not $v$, $w$, not $w$ are $100100$, $100010$, $10100$, $10011$, $1101$, $1000$, and $100,100,10,10,1,1$ are added. For $(u,v,w)$ the solutions are $(0,0,1)$, $(1,0,1)$, $(0,1,1)$ and $(1,0,0)$. In base $4$ it is still right. The digits at a condition add up to at most $5$, and from the right each of them must leave $3$, so it is $3$ and nothing is carried. Then the places of the variables follow. In base $3$ it fails already for the two conditions "$v$" and "not $v$".
+
+  - id: why-one-puzzle-holds-all
+    question: Why can one puzzle contain all the others?
+    role: spine
+    answer: >-
+      Because a computation can be written into a table, and whether a table is right can be tested in small windows. Each window is a condition on a few variables. So the question whether some certificate is accepted becomes the question whether a list of conditions can be satisfied, for every problem in NP and by the same recipe.
+    opening: >-
+      A machine has worked for a million steps. Somebody shows you after every step its tape, the place of its head and its state, as a million rows one under the other. You do not know what the machine does, but you know its table of rules. How do you find out whether the rows are honest, if you may look at only three neighbouring cells and the one below them at a time?
+    able:
+      - write a computation as a table and name the conditions on it
+      - explain why conditions on small windows are enough
+      - deduce that a problem in NP is complete from one that is known to be
+    needs:
+      hard/what-mean-reduce-one-problem: Reductions, and conditions with three literals.
+      little-machine/what-may-count-as-a-step: One step changes only what is near the head.
+    atoms: [logic.complexity.cook-levin, logic.complexity.np-facts]
+    shows:
+      proofs: [logic.complexity.cook-levin.proof, logic.complexity.np-facts.proof]
+    leads:
+      hard/how-near-are-easy-and-hard: For a new problem in NP one translation from conditions is now enough. Where does the border to the easy problems run?
+      hard/why-question-p-np-difficult: Here a fast method for one puzzle would be a fast method for all. Why can nobody say whether there is one?
+      undecidable-math/what-words-hide: There a list of pairs of words writes down the whole run of a machine. Nothing bounds its length, and a procedure for such lists would decide whether a machine stops.
+    note: >-
+      The wrong turn is to expect that every new problem in NP must be examined on its own. The proof treats all of them at once, because it does not ask what the machine does. It asks only whether the first row contains the input, whether the machine has kept to its rules, and whether it accepts. The step that the opening does not give is that the entries of the table become unknowns. For each place and each possible entry there is one variable, "in this place stands this entry". Work with a tiny machine. It walks to the right over a word, is in the state $e$ after an even number of ones and in $o$ after an odd one, and writes "yes" or "no" at the first blank. For the word $11$ the table has four rows and three columns. An entry is one of three symbols, alone or together with one of four states, so there are $15$ entries and $180$ variables. Five kinds of condition are needed. In each place stands at least one entry, and at most one, the first row is right, every window is right, and "yes" stands in the last row. Write the conditions for one rule in full. Grouped by rules they are a few dozen for each window and not one for each triple of entries. This machine never goes left. For one that does the right cell of the window is needed too. Now leave the second letter of the word $1w$ open. Only $w=1$ can be completed, and nobody has searched, the conditions have decided it. This letter plays the part of the certificate, and here is the only place where the conditions have a choice. Then count the variables and conditions. Polynomial time is used twice, for the number of rows and for the length of the certificate, which has to fit into the first row. The machine here has one tape on which it also writes. That a machine with several tapes can be replaced by one with a single tape, with at most about the square of the time, is quoted and not proved. The recipe is the same for all problems, but the translation is one program for each problem, with its machine and its polynomial built in. A second wrong turn is to say that the conditions "simulate" the machine step by step in time. All rows are there at once, and they only have to fit. Then part (c) of the first facts. SAT is complete, the cutting into three literals is a reduction, and so conditions with three literals, colourings, cliques and sums are complete too. This keeps the promise of the two pages before. The picture is the table with one window of four cells drawn in colour. Close with this task. Our machine gets the word $10$, which it refuses. The conditions for it cannot be satisfied. Which of the five kinds can be left out, one at a time, without a false table getting through? The key: only "at least one entry". The first row has its entries, and each window forces the entry below, so this kind is superfluous here. Without "at most one" make all variables true. Without the first row take the table for $11$. Without the windows take an honest first row and "yes" in the last row. Without the last row the honest run passes, which ends in "no".
+
+  - id: how-near-are-easy-and-hard
+    question: How near are easy and hard problems to each other?
+    role: tangent
+    answer: >-
+      Very near. Conditions with two literals are easy, with three they are as hard as anything in NP. For a walk that uses every line once there is a fast method, and for a round trip that visits every point once nobody knows one. The difference is often that in the easy case one choice forces the next, and in the hard case it leaves options.
+    opening: >-
+      A guide wants to walk along every street of a town exactly once and to come back. Another one wants to visit every square exactly once and to come back. Both draw the same map, a small one with six squares, and later a map of a big city. Try both tasks on the small map. For which of them could you find a rule that you would trust on the big one?
+    able:
+      - solve conditions with two literals by following implications
+      - tell which small change of a problem changes its nature
+      - read a truth value from the direction in which a row is crossed
+    needs:
+      hard/what-mean-reduce-one-problem: Gadgets and reductions.
+      graph-means/when-every-line-once: A round walk along all lines exists if the degrees are even and the lines hold together.
+    atoms: [logic.complexity.hamilton-cycle]
+    shows:
+      proofs: [logic.complexity.hamilton-cycle.proof]
+    leads:
+      nearly-best/when-simple-rule-come-close: A shortest round trip through all towns is at least as hard to find as a round trip that uses only given roads. How much longer is one that a simple rule finds?
+      graph-means/how-few-colours: Two colours are enough exactly if no round walk has an odd length. For three colours nobody knows a rule that can be tested quickly for all graphs.
+    note: >-
+      Begin with two literals. The condition "$a$ or $b$" says that if $a$ is false then $b$ is true, and so it is a pair of arrows. A choice for one variable runs along the arrows until nothing more is forced or a contradiction appears. In the first case the choice is never regretted, and one goes on with a variable that has no value yet. In the second case one tries the other value, and if both fail there is no solution. With three literals the falling of one literal leaves an "or", and the running stops. This is the difference that the reader should see. The wrong turn is to believe that a problem with "every line once" and one with "every point once" must be about equally hard because they sound alike. The proof for round trips has one row for each variable, and a row can be crossed to the left or to the right. Draw one row and two points for conditions, one that contains $v$ and one that contains not $v$, each with its detour. Only one of the two detours fits a given direction. Leave the rest to the atom. The map of the opening with six squares may have the squares $1,2,3$ and $4,5,6$ with a street from each of the first three to each of the last three. Every square has three streets, so the first guide fails, and the round trip $1,4,2,5,3,6$ pleases the second one. Do not say that round trips cannot be found quickly. Say that nobody knows a fast method and that one would give fast methods for all of NP. Close with x.logic.complexity.two-sat.
+
+  - id: what-more-time-space-buy
+    question: Can more time solve new problems?
+    role: spine
+    answer: >-
+      Yes. With sufficiently much more time one can run every machine that has less, look at its answer on its own description, and say the opposite. So some problems that can be solved in exponential time have no polynomial method at all. This is one of the few places where a problem is proved to be hard, and not only as hard as others.
+    opening: >-
+      Up to now one problem was as hard as another. Is anything hard at all? An old computer may work about $n^2$ steps on an input of length $n$, and a new one about $n^5$ steps. Does the new one only do the same things more comfortably? Or is there a question that it answers for all inputs within its time, and the old one not within its time, however cleverly it is programmed?
+    able:
+      - build a machine that disagrees with every machine from a list
+      - say what the clock is needed for
+      - say what the theorem needs of the two bounds, and why it separates P from EXP
+    needs:
+      no-procedure/can-one-know-in-advance: The diagonal, there without a clock.
+      no-procedure/what-universal-machine: One machine carries out all others, here with a count of its steps.
+      hard/is-finding-harder-than-checking: Polynomial and exponential time.
+    atoms: [logic.complexity.hierarchy]
+    shows:
+      proofs: [logic.complexity.hierarchy.proof]
+    leads:
+      hard/can-space-be-used-again: And what does more space buy?
+      hard/why-question-p-np-difficult: Why does the same argument not separate P from NP?
+    note: >-
+      First recall the page on programs that stop. There the machine that says the opposite could not exist. Here it does exist, since a clock stops it in time, and it only cannot be as fast as the machines that it contradicts. The wrong turn is to let it simply run the given machine and invert the answer, which goes wrong if that machine takes too long or never stops. With the clock one must also be sure that the simulation is finished before the time is up, and so each machine is met on infinitely many inputs, by adding marks to its description. The theorem asks for more than would be necessary, since the simulation costs a square. Say this, and that sharper forms are known. It also asks that a machine can mark the time $t(n)$ within a multiple of this time, since otherwise it has no clock. A fixed factor is not what the theorem speaks of. That a computer may work a million times as long gives nothing by this theorem, and a million belongs to the wrong turns. The problem that is found is artificial. One can also find natural ones, but this is only mentioned. The picture is the table of machines and inputs once more, now with a height for the time. Show how $r(n)=2^n+n+1$ and $t(n)=8^{n+1}$ give $\mathbf P\ne\mathbf{EXP}$, but leave one gap open and close with it. For a machine with the bound $C(n+1)^k$ this is at most $r(n)$ only from some $N$ on. Why does this not matter? The key: there are only finitely many shorter inputs. Their answers can be built into the table of rules, and then the machine answers them while it reads them, in at most $n+1$ steps.
+
+  - id: can-space-be-used-again
+    question: How do you explore a huge maze with a small notebook?
+    role: spine
+    answer: >-
+      Ask for the middle of the way, and use the same pages twice. The rooms are the possible situations of a machine, and the doors are its steps. So guessing helps little if one counts space and not time. The space is at most squared, up to a fixed factor. And with a small notebook one can even convince oneself by guessing that a room can not be reached, if one knows how many rooms can.
+    opening: >-
+      A maze has a million rooms. The doors work in one direction only, and in each room you can see where its doors lead. Can one get from room $1$ to room $2$ in at most $1024$ steps? Your notebook has space for some fifty names of rooms, but you have all the time in the world. A list of all rooms that you have visited does not fit. What do you write down?
+    able:
+      - use a recursion that forgets its first half before it does the second
+      - count space as depth of a recursion times notes on each level
+      - turn a count into a proof that something is missing
+    needs:
+      hard/is-finding-harder-than-checking: Machines that guess, and machines with a bound on their cells.
+    helps:
+      hard/what-more-time-space-buy: What more time buys. Here the cells are counted in place of the steps.
+      little-machine/will-it-stop: A run with few configurations repeats one of them or ends soon.
+    atoms: [logic.complexity.savitch, logic.complexity.immerman]
+    shows:
+      proofs: [logic.complexity.savitch.proof, logic.complexity.immerman.proof]
+    leads:
+      finite-memory/why-guessing-not-necessary: With a memory that does not grow at all, guessing gives nothing new. The sets of states that are possible take its place.
+      hard/why-question-p-np-difficult: For time nobody knows a theorem like the first one. Whether guessing saves more than a polynomial is the question whether P is equal to NP.
+    note: >-
+      If there is a way of at most $1024$ steps from $1$ to $2$, some room lies on it with at most $512$ steps on each side. Try all rooms as this middle, one after the other. On each level one notes three rooms and which half is being tested, and there are eleven levels, for $1024,512,\ldots,1$ steps. So at most $33$ names are noted at once. This takes an absurd time, about $10^{63}$ tests, and the page should calculate it. Then the bridge. For a machine a room is a situation, that is its state, the places of its heads and what is written on its work tapes. With $s$ cells there are at most $2^{Cs}$ situations for a constant $C$, once $s\ge\log_2(n+2)$, and so a name has a length of about $s$. A machine that guesses has several doors in a room. The wrong turn is to keep a list of the rooms that have been seen, which is the right idea if time counts and the wrong one here. Then the second theorem. To prove by guessing that a room can be reached is easy, one guesses the way. How could one prove that it cannot be reached? If one knows that exactly $57$ rooms can be reached, one shows ways to $57$ other rooms. The number itself is found in the same manner, one step further from the beginning each time. This comes as a surprise to nearly everybody, and it surprised those who knew the field when it was found. The picture is the tree of middles with only one branch written down. Close with this task. In a maze with $n\ge2$ rooms no bound on the steps is given. How many digits does this method note? The key: a shortest way visits no room twice, so $n-1$ steps are enough. This gives about $\log_2n$ halvings, with three names of about $\log_2n$ digits and one mark on each level, so about $3(\log_2n)^2$ digits. This is what the method notes, and not what is necessary. If all doors work both ways, a multiple of $\log_2n$ digits is enough by a theorem of Reingold, which is only mentioned.
+
+  - id: why-question-p-np-difficult
+    question: Which proofs can never decide whether P is NP?
+    role: spine
+    answer: >-
+      All those that would stay true if every machine got the same helper. Give all machines a helper that answers questions of one kind at once. For one helper P and NP become equal, and for another one they become different. Arguments that only let one machine run another one stay true with every helper. So such an argument alone cannot decide the question.
+    opening: >-
+      Somebody says "I have a proof that finding is harder than checking. It uses only that one machine can run another one and say the opposite." You do not want to read two hundred pages. Imagine that every machine could ask the same oracle as often as it likes, at no cost. Would the proof still be right? And what if in that world finding is as easy as checking?
+    able:
+      - give every machine a helper, and check whether an argument survives this
+      - build a helper, and a question about it that every fast machine with this helper answers wrongly at some place
+      - tell a barrier for proofs from a statement about the problem itself
+    needs:
+      hard/what-more-time-space-buy: The diagonal argument with a clock. It survives every helper.
+      hard/can-space-be-used-again: In polynomial space guessing gives nothing new, and this gives the first helper.
+      hard/why-one-puzzle-holds-all: The table with windows, an argument that looks into the machine.
+    helps:
+      algorithms/can-one-sort-faster: An opponent who decides only after he has been asked.
+    atoms: [logic.complexity.oracles]
+    shows:
+      proofs: [logic.complexity.oracles.proof]
+    leads:
+      degrees/what-oracle-add: Helpers for problems without a procedure, and what one may ask them.
+      lower/why-can-few-layers-not: There one opens the box and looks at the gates. For small depth this has led to real lower bounds.
+    note: >-
+      The page does not say why people have not found a proof. It proves that one kind of argument is not enough, and it says so at the beginning. The first helper is so strong that it does not matter who asks it. It solves the problems of polynomial space, and guessing adds nothing there. The second helper hides one word among the $2^n$ words of length $n$, or none. A machine that guesses finds it at once. A machine that may ask only polynomially many questions has not looked everywhere, and so the helper can be chosen after the machine has asked. Compare this with the opponent on the page about sorting. The wrong turn is to read the theorem as saying that the question cannot be decided, or that it is independent of the axioms. It says only what kind of argument is not enough. The two hundred pages can be tested in this way. If each of their steps stays true when all machines get the same helper, they would also prove the statement for the first helper, where it is false. Name one argument that does not survive, the table with windows from the third page, because a question to the helper is not local. The picture is a box with a telephone. Fix on the page that the tape for questions is empty after each answer. Close with the task to show that the theorem on more time stays true if both classes get the same helper. The key: the machine that says the opposite has the helper too. When the machine that it runs asks a question, it copies the question to its own tape for questions and hands on the answer. In $T$ steps a question has at most $T$ letters, so each step costs at most a multiple of $T$ more, as before. The clock needs no helper.

@@ -66,7 +66,7 @@ export function Clocks() {
         </div>
       </div>
       <figcaption>
-        Imagine eight places at equal distances round the Earth, roughly where these towns lie. By the sun, each is three hours ahead of its neighbour to the west. A red number says how many hours are missing between two neighbours, with a minus if there are too many. Choose a clock and set it. Can you get rid of the red?{" "}
+        Imagine eight places at equal distances round the Earth, roughly where these towns lie. By the sun, each is three hours ahead of its neighbour to the west. A red number says how many hours are missing between two neighbours, with a minus if there are too many. It counts whole weeks too, though a clock then shows the same day and hour again. Choose a clock and set it. Can you get rid of the red?{" "}
         <button type="button" onClick={() => set(START)}>
           Begin again
         </button>

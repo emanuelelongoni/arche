@@ -43,7 +43,7 @@ def read():
         if key in topics:
             faults.append(f"topic {key} stands twice")
         places = [p.strip() for p in places.split(",")]
-        topics[key] = dict(id=key, part=part, name=name, atoms=atoms.split(), lacks=lacks, where=defaultdict(list),
+        topics[key] = dict(id=key, part=part, name=name, atoms=atoms.split(), lacks=lacks, where=defaultdict(list), guessed=[],
                            inquiries=[p for p in places if not p.startswith(">")],
                            elsewhere=[p[1:] for p in places if p.startswith(">")], levels=set())
     for part, (code, level, title, about) in lines("courses.txt"):
@@ -51,8 +51,12 @@ def read():
         out = about.startswith("-")
         courses.append(dict(school=school, code=code, level=level, title=title, out=about[1:].strip() if out else ""))
         for key in [] if out else about.split():
+            guess, key = key.endswith("?"), key.rstrip("?")
             if key not in topics:
                 faults.append(f"{school} {code}: no topic {key}")
+                continue
+            if guess:
+                topics[key]["guessed"].append(f"{school} {code}")
                 continue
             topics[key]["where"][school].append(code)
             topics[key]["levels"] |= {"U", "G"} if level == "B" else {level}
@@ -89,6 +93,7 @@ def table(topics, courses):
                 "|---|---|---|---|---:|---|"]
         for t in (t for t in topics.values() if t["part"] == part):
             where = "; ".join(f"{s} {', '.join(c)}" for s, c in t["where"].items())
+            where += f" (perhaps also {', '.join(t['guessed'])})" if t["guessed"] else ""
             place = ", ".join([f"[{q}](plan.md#{q})" for q in t["inquiries"]] + [ELSEWHERE[e] for e in t["elsewhere"]])
             stage = "BA" if "U" in t["levels"] else "MA"
             out.append(f"| {t['name']} | {stage} | {where} | {place} | {t['n'] or '–'} | {t['lacks']} |")
@@ -135,6 +140,7 @@ def main():
     print(f"{len(topics)} topics {dict(stage)}; {sum(bool(t['inquiries']) for t in topics.values())} have an inquiry; "
           f"{sum(bool(t['n']) for t in topics.values())} rest on mathematics in the library, {sum(bool(t['lacks']) for t in topics.values())} lack some")
     print(f"{len(plan['treatises'])} treatises, {len(ours)} inquiries, {sum(len(q['readings']) for q in ours)} readings")
+    print("taught by", dict(Counter(len(t["where"]) for t in topics.values())), "departments")
     print(f"taught by all five: {'; '.join(everywhere)}")
     sys.exit(bool(faults))
 

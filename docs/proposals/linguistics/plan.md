@@ -26,7 +26,7 @@ Two utterances are never alike, yet we hear the same word. Speech becomes langua
 
 1. What does a tube do to a buzz?
 2. How is a spectrogram made?
-3. Why do a child's "a" and a man's "a" sound the same?
+3. Why do a child's "a" and a man's "a" count as the same vowel?
 4. What do you hear when the ear and the eye disagree?
 
 - **Open:** What the listener recovers, the sound or the movement that made it.
@@ -69,7 +69,8 @@ Two utterances are never alike, yet we hear the same word. Speech becomes langua
 1. One form or two in the memory?
 2. Does it matter which rule comes first?
 3. What does a rule leave behind when its cause has gone?
-4. What can a chain of rules do that a single one cannot?
+4. Can a chain of rules be replaced by one machine, and what is lost?
+5. What does this account find hard?
 
 - **Open:** Whether there are hidden forms and steps between them, or only spoken forms compared with each other.
 - **What the reader works on:** Rules that the reader writes and orders, run on every form of the data
@@ -91,13 +92,13 @@ Two utterances are never alike, yet we hear the same word. Speech becomes langua
 
 <a id="beat"></a>
 
-### Where does a word have its beat?
+### Where do words have a beat, if they have one?
 
 1. How does one find the stress of an unknown word?
 2. What is a foot?
 3. What does melody add to a sentence?
 
-- **Open:** Whether languages really fall into rhythm classes.
+- **Open:** Whether every language has word stress, whether feet exist, and whether there are classes of rhythm.
 - **What the reader works on:** Recordings, verse, stress systems of several languages
 - **Topics:** Stress, metre, feet; Intonation, rhythm and phrasing
 
@@ -117,7 +118,7 @@ Two utterances are never alike, yet we hear the same word. Speech becomes langua
 
 ## 2. What is a word made of?
 
-Words look like the given units of language. They turn out to be built, to come in systems, and to mean by their place among others.
+Words look like the given units of language. Whether they are built from pieces or related as wholes, and whether they mean by themselves or by their place among others, is what the inquiries ask.
 
 <a id="pieces"></a>
 
@@ -125,7 +126,7 @@ Words look like the given units of language. They turn out to be built, to come 
 
 1. Where would you cut an unknown language?
 2. What is the plural piece in "feet"?
-3. Why can one say "kindness" but hardly "tallness"?
+3. Why can one say "curiosity" but hardly "gloriosity"?
 4. What if the meaning sits in a vowel pattern?
 
 - **Open:** Pieces put together, or whole words related by rules.
@@ -161,16 +162,16 @@ Words look like the given units of language. They turn out to be built, to come 
 
 ## 3. What holds a sentence together?
 
-A sentence is heard as a row of words and understood as something else. The evidence for hidden structure is what one cannot say.
+A sentence is heard as a row of words and understood as something else. Part of the evidence is what one cannot say, part is that one row of words can mean two things.
 
 <a id="hidden-tree"></a>
 
-### How do we know that a sentence is a tree and not a row?
+### How do we know that a sentence is more than a row of words?
 
 1. Which words of a sentence belong together?
 2. Why has this sentence two meanings?
 3. How does one test for a constituent, and when do the tests disagree?
-4. What does each phrase have at its centre?
+4. Has every phrase a centre?
 
 - **Open:** Constituents against dependencies between words.
 - **What the reader works on:** Sentences the reader takes apart; the tests answer
@@ -182,7 +183,7 @@ A sentence is heard as a row of words and understood as something else. The evid
 ### How does a language show who did what to whom?
 
 1. What do order, case and agreement each do?
-2. Why is the runner marked like the one who is hit?
+2. Why do some languages mark the one who arrives like the one who is hit?
 3. What does a causative do to a verb?
 4. Is there a subject in every language?
 
@@ -196,7 +197,7 @@ A sentence is heard as a row of words and understood as something else. The evid
 
 1. Where is the object in "What did you see?"
 2. Can the distance grow without end?
-3. From where can nothing be moved?
+3. Which gaps are bad?
 4. Is it grammar that forbids it, or memory?
 
 - **Open:** Movement or no movement; islands as grammar, as effort, or as discourse.
@@ -208,7 +209,7 @@ A sentence is heard as a row of words and understood as something else. The evid
 ### Why can "she" not be Anna in "She said that Anna was tired"?
 
 1. When may a pronoun and a name be the same person?
-2. Which relation in the tree decides?
+2. What changes with "herself", and which relation in the tree decides?
 3. Is it the tree or the discourse?
 
 - **Open:** Structural conditions against pragmatic ones.
@@ -220,7 +221,7 @@ A sentence is heard as a row of words and understood as something else. The evid
 
 ### Can a sentence contain words that are not there?
 
-1. Who leaves in "Anna promised to leave"?
+1. Who leaves in "Anna promised to leave", and who in "Anna seemed to leave"?
 2. What is left out in "Mary can swim and Bill can too"?
 3. How would one show that something silent is there?
 
@@ -230,20 +231,20 @@ A sentence is heard as a row of words and understood as something else. The evid
 
 <a id="rival-syntax"></a>
 
-### Four theories, one sentence. Do they disagree?
+### Many theories, the same sentences. Do they disagree?
 
 1. What does each theory draw?
 2. Where do they predict something different?
 3. What would it take to prefer one?
 
-- **Open:** Transformational, lexical-functional and head-driven, categorial, constructional grammar. All of it is open.
+- **Open:** Transformational, lexical-functional, head-driven, categorial, dependency and constructional grammar. All of it is open.
 - **What the reader works on:** The same ten sentences in every theory
 - **Mathematics that helps:** `proofs-programs`
 - **Topics:** Rival theories of syntax side by side; Cognitive and usage-based linguistics, metaphor, constructions
 
 ## 4. How is a meaning built?
 
-We understand sentences nobody has said before. Whatever a meaning is, it must be computable from its parts, and this alone rules out a great deal.
+We understand sentences nobody has said before. One proposal is that a meaning is computed from the meanings of the parts. What this excludes depends on what else one assumes, and the inquiries find out.
 
 <a id="compose"></a>
 
@@ -256,8 +257,7 @@ We understand sentences nobody has said before. Whatever a meaning is, it must b
 
 - **Open:** Whether meaning is composed strictly, and whether truth is the right thing to compute.
 - **What the reader works on:** Sentences the reader puts together from functions
-- **Mathematics that helps:** `proofs-programs`
-- **Shared with:** philosophy
+- **Mathematics that helps:** `maps`
 - **Topics:** Truth conditions, entailment, translation into logic; Composing meanings with functions (lambda calculus, types); Sets, relations, logic, algebra and trees for linguists
 
 <a id="quantity"></a>
@@ -269,11 +269,12 @@ We understand sentences nobody has said before. Whatever a meaning is, it must b
 3. Are the exceptions exceptions?
 4. Is the rule there because the rest cannot be learned?
 
-- **Open:** Whether every determiner is conservative; if so, whether the reason lies in learning, in grammar or in communication.
+- **Open:** Whether every language has such words; whether all of them are conservative; if so, whether the reason lies in learning, in grammar or in communication.
 - **What the reader works on:** Sets the reader draws, a count with proof, an invented word to be learned, the published experiments
 - **Mathematics that helps:** `maps`
 - **Source to begin with:** Hunter and Lidz 2013, as Spenader and de Villiers report it
 - **Source to begin with:** Spenader and de Villiers 2019, https://slpl.science.uva.nl/AC/AC2019/uploaded_files/inlineitem/Spenader_and_de_Villiers_Are_conservative_quantifie.pdf (abstract and introduction read)
+- **Source to begin with:** Ramotowska, van Maanen and Szymanik 2026, Cognition; Knowlton, Trueswell and Papafragou 2022: both report an advantage for conservative words in adults (known from search extracts only, not opened)
 - **Source to begin with:** Steinert-Threlkeld and Szymanik 2026, https://arxiv.org/abs/2611.15804 (abstract and contents read)
 - **Topics:** Quantifiers, what no determiner means, words such as "any"; Experiments on meaning; Sets, relations, logic, algebra and trees for linguists
 
@@ -284,35 +285,35 @@ We understand sentences nobody has said before. Whatever a meaning is, it must b
 1. Does the sentence have two meanings?
 2. Where is the second meaning in the grammar?
 3. Which orders does a language forbid?
+4. Why can one say "I did not see any" but not "I saw any"?
 
 - **Open:** Hidden movement, stored quantifiers, or meanings that shift.
-- **What the reader works on:** Small worlds in which one reading is true and the other false
+- **What the reader works on:** Small worlds for this sentence and for "Someone admires everyone", in which one reading is true and the other false
 - **Mathematics that helps:** `sentences`
-- **Topics:** Scope, bound variables, logical form
+- **Topics:** Quantifiers, what no determiner means, words such as "any"; Scope, bound variables, logical form
 
 <a id="when"></a>
 
 ### How does a verb place an event in time?
 
-1. Which three points of time does "had left" need?
+1. How many points of time does "had left" need?
 2. Why does one build a house in a year but walk for an hour?
 3. Can a language do without tense?
 
 - **Open:** Whether tense is needed, and whether events are things.
 - **What the reader works on:** A line of time on which the reader places what the verb says
 - **Mathematics that helps:** `modal`
-- **Shared with:** philosophy
 - **Topics:** Tense, aspect, events
 
 <a id="if-must"></a>
 
-### What do "if" and "must" say about what is not the case?
+### What do "if" and "must" look at beyond the facts?
 
-1. What does "must" look at?
+1. When is it true that it must be raining?
 2. When is "if A, then B" true?
 3. Do "may" and "must" mean the same in other languages?
 
-- **Open:** The main theories of conditionals, which are also philosophy's.
+- **Open:** Whether "if" is a truth function, a strict or a closest-worlds conditional, a limit on "must" and "may", or a matter of probability.
 - **What the reader works on:** Worlds in an order, which the reader changes
 - **Mathematics that helps:** `modal`
 - **Shared with:** philosophy
@@ -327,13 +328,13 @@ We understand sentences nobody has said before. Whatever a meaning is, it must b
 3. How tall is "tall"?
 
 - **Open:** Whether counting is a matter of grammar, of the world, or of perception.
-- **What the reader works on:** Nouns of several languages, a lattice of parts
+- **What the reader works on:** Nouns of several languages, a drawing of parts and their sums
 - **Mathematics that helps:** `order-laws`
 - **Topics:** Plurals, mass nouns, degrees and measurement
 
 ## 5. How is more understood than is said?
 
-What a sentence means leaves open most of what the hearer learns from it. The rest can be reasoned about, and lately also measured.
+What a sentence means leaves open most of what the hearer learns from it. How much of the rest is reasoning and how much is grammar is disputed, and lately also measured.
 
 <a id="who-is-meant"></a>
 
@@ -341,9 +342,9 @@ What a sentence means leaves open most of what the hearer learns from it. The re
 
 1. What do "I", "here" and "that" fix?
 2. When does one say "the"?
-3. How can "it" refer to a donkey nobody has mentioned?
+3. What does "it" stand for in "Every farmer who owns a donkey feeds it"?
 
-- **Open:** Whether the meaning of a sentence is a condition of truth or a change of what is known.
+- **Open:** Whether the meaning of a sentence is a condition of truth or a change of what is known; whether "it" can be a hidden description.
 - **What the reader works on:** Discourses the reader follows step by step
 - **Mathematics that helps:** `sentences`
 - **Shared with:** philosophy
@@ -356,7 +357,7 @@ What a sentence means leaves open most of what the hearer learns from it. The re
 1. Is it meant, or worked out?
 2. What is the hearer's reasoning about the speaker?
 3. When is it computed?
-4. Why do children take "some" more literally?
+4. Do children take "some" more literally, and when?
 
 - **Open:** Grammar or reasoning; the size of the effect in children.
 - **What the reader works on:** The experiment first, then its numbers, then a model with probabilities
@@ -375,7 +376,6 @@ What a sentence means leaves open most of what the hearer learns from it. The re
 - **Open:** How presuppositions survive in larger sentences.
 - **What the reader works on:** Sentences the reader denies, questions and doubts
 - **Mathematics that helps:** `truth`
-- **Shared with:** philosophy
 - **Topics:** What is taken for granted, and how it survives embedding; Focus, topic, questions and answers
 
 <a id="talk"></a>
@@ -384,15 +384,16 @@ What a sentence means leaves open most of what the hearer learns from it. The re
 
 1. What happens in the gap between two speakers?
 2. What makes two sentences a text?
-3. How much of a transcript is interpretation?
+3. Why say "Could you open the window?"
+4. How much of a transcript is interpretation?
 
-- **Open:** Whether conversation has a structure of its own.
+- **Open:** Whether conversation has a structure of its own; whether politeness follows the same principles everywhere.
 - **What the reader works on:** Transcripts of recorded talk
-- **Topics:** Conversation, coherence, analysis of real talk and text
+- **Topics:** Politeness and indirect requests; Conversation, coherence, analysis of real talk and text
 
 ## 6. How different can languages be?
 
-There are thousands of languages. What they share may come from the mind, from use, or from common descent, and one must know the last to speak of the others.
+There are thousands of languages. What they share may come from the mind, from use, from common descent, from contact or from chance, and these must be told apart.
 
 <a id="map-of-languages"></a>
 
@@ -408,7 +409,7 @@ There are thousands of languages. What they share may come from the mind, from u
 
 <a id="order-of-words"></a>
 
-### Why do languages that put the verb last also say "the table on"?
+### Why do most languages that put the verb last also say "the table on"?
 
 1. Which orders are common and which are rare?
 2. How many independent cases are 1,700 languages?
@@ -430,7 +431,7 @@ There are thousands of languages. What they share may come from the mind, from u
 3. Where does gesture end and sign begin?
 4. How does a new sign language arise?
 
-- **Open:** How far the grammar of signing follows the grammar of speech.
+- **Open:** What signing and speech share, and what is due to the hands and the eye.
 - **What the reader works on:** Filmed signs, with permission of the signers
 - **Topics:** Semiotics, gesture, language with images; Sign languages
 
@@ -451,7 +452,7 @@ There are thousands of languages. What they share may come from the mind, from u
 
 ### What does writing write?
 
-1. Words, syllables or sounds?
+1. Words, pieces of words, syllables or sounds?
 2. How can an unknown script be read?
 3. Did writing change what grammarians see?
 
@@ -461,7 +462,7 @@ There are thousands of languages. What they share may come from the mind, from u
 
 ## 7. How does a language become another?
 
-Nobody decides to change a language and no generation notices. Yet change is regular enough to calculate backwards.
+Most change in a language is planned by nobody. Some of it is regular enough to infer what came before; how regular is disputed.
 
 <a id="regular-change"></a>
 
@@ -487,14 +488,15 @@ Nobody decides to change a language and no generation notices. Yet change is reg
 - **Open:** The age and home of Indo-European; what a computed tree shows.
 - **What the reader works on:** Sets of related words from the open database IE-CoR
 - **Mathematics that helps:** `graph-means`
-- **Source to begin with:** Critique of Heggarty and others 2023: https://rootsofeurope.ku.dk/english/news/2023/archaeolinguistic-anachronisms/ (read; the study itself not opened)
+- **Source to begin with:** Critique of Heggarty and others 2023: https://rootsofeurope.ku.dk/english/news/2023/archaeolinguistic-anachronisms/ (read)
+- **Source to begin with:** Heggarty and others 2023, the study criticised there, to be opened first
 - **Topics:** Comparing languages and reconstructing their ancestor; Indo-European philology
 
 <a id="grammar-grows"></a>
 
 ### Where does grammar come from?
 
-1. How did "going to" stop meaning going?
+1. How did "going to" also come to mark the future?
 2. Can grammar turn back into words?
 3. Why does a word lose its force?
 
@@ -519,7 +521,7 @@ Nobody decides to change a language and no generation notices. Yet change is reg
 ### Why does the same person say it in two ways?
 
 1. How does one count a variable?
-2. What do age and class have to do with an r?
+2. What do age, class and gender have to do with an r?
 3. Is a change under way?
 4. Do people mean something by it?
 
@@ -535,14 +537,15 @@ Nobody decides to change a language and no generation notices. Yet change is reg
 1. How does a dialect become a standard?
 2. Who speaks what to whom?
 3. Can one hear prejudice?
+4. Whose English is English?
 
-- **Open:** Much, and part of it political. The positions are shown with their reasons.
+- **Open:** Whether a standard is an instrument that serves all or a privilege of some; whether schools should teach it instead of, or beside, what pupils speak. The positions are shown with their reasons.
 - **What the reader works on:** Documents of language policy, judgements of voices
-- **Topics:** Language with gender, class, politics and justice; Multilingual societies, language policy
+- **Topics:** Dialects, Englishes of the world; Language with gender, class, politics and justice; Multilingual societies, language policy
 
 ## 8. What does a speaker know without knowing it?
 
-Every child arrives at a grammar no one can fully state. What the child brings along is the oldest quarrel of the subject.
+Every child arrives at a grammar no one can fully state. What the child brings along is one of the great quarrels of the subject.
 
 <a id="child"></a>
 
@@ -550,7 +553,7 @@ Every child arrives at a grammar no one can fully state. What the child brings a
 
 1. What does an infant hear?
 2. What does a child's mistake show?
-3. What is never said wrongly?
+3. Are there mistakes that children never make?
 4. How is a word's meaning guessed?
 
 - **Open:** How much is inborn, and of what kind.
@@ -562,9 +565,9 @@ Every child arrives at a grammar no one can fully state. What the child brings a
 ### What can be learned from examples alone?
 
 1. Which game does the learner play?
-2. Why can no one learn every regular language from examples?
+2. Why can no single learner learn every regular language from examples of what belongs to it?
 3. What changes when chance is let in?
-4. Does the theorem say anything about children?
+4. What does the theorem assume about the learner?
 
 - **Open:** What the theorems show about real learners.
 - **What the reader works on:** A game of guessing languages, with proofs
@@ -600,7 +603,7 @@ Every child arrives at a grammar no one can fully state. What the child brings a
 
 ### What do slips of the tongue show?
 
-1. Which slips never happen?
+1. Which slips hardly ever happen?
 2. In what order is a sentence planned?
 
 - **Open:** Whether planning runs in separate stages.
@@ -633,6 +636,19 @@ Every child arrives at a grammar no one can fully state. What the child brings a
 - **Mathematics that helps:** `chains`
 - **Topics:** Origins and evolution of language, animal communication; Simulating how language is passed on
 
+<a id="thought"></a>
+
+### Does a language change how its speakers think?
+
+1. What did Whorf claim?
+2. Does a word for a colour change what one sees?
+3. How would one tell an effect of language from an effect of culture?
+
+- **Open:** Whether there are such effects, how large they are, and whether they last beyond the moment of speaking.
+- **What the reader works on:** Published experiments, taken first and read afterwards
+- **Shared with:** philosophy
+- **Topics:** Language and thought
+
 ## 9. How powerful must a grammar be?
 
 Grammars are mathematical objects as well as claims about people. Here theorems are possible, and here most care is needed about what they show.
@@ -644,7 +660,7 @@ Grammars are mathematical objects as well as claims about people. Here theorems 
 1. Is a finite memory enough for English?
 2. What does a grammar with brackets add?
 3. What do Swiss German verbs do that brackets cannot?
-4. What was wrong with the proof, and does it matter?
+4. A fault is claimed in the proof. Is it one, and does the conclusion survive?
 
 - **Open:** Which idealisation of English and of speakers the theorems rest on.
 - **What the reader works on:** Automata, grammars, a theorem and the sentences it depends on
@@ -660,7 +676,7 @@ Grammars are mathematical objects as well as claims about people. Here theorems 
 1. How many trees can one sentence have?
 2. How are all of them found at once?
 3. Which one is likely?
-4. How does a machine hear a word in noise?
+4. How does a machine hear a word, and how does it speak one?
 
 - **Open:** How near any of this is to what people do.
 - **What the reader works on:** A table that fills up as the reader watches, sentence chosen by the reader
@@ -705,14 +721,15 @@ The subject has changed its object more than once, from texts to systems to mind
 
 1. What did Panini's rules do?
 2. What did the Greeks and Romans take a word to be?
-3. What changed with the historical grammarians?
-4. What did Saussure and the Americans want from structure?
-5. What was new in 1957?
+3. Why did the Arabic grammarians describe their language?
+4. What changed with the historical grammarians?
+5. What did Saussure and the Americans want from structure?
+6. What was new in 1957?
 
 - **Open:** How far earlier grammarians asked our questions.
 - **What the reader works on:** Short passages from the works themselves
 - **Shared with:** philosophy
-- **Topics:** History of linguistics
+- **Topics:** Semiotics, gesture, language with images; History of linguistics
 
 <a id="what-is-known"></a>
 

@@ -123,7 +123,7 @@ lemma n_related (hp : p = 3 ∨ p = 5) (hH : Nat.card H = 2*p)
 lemma related (h : Nat.card H = Nat.card K) : Related H K := by
   have E := divs H
   simp only [Finset.mem_insert,Finset.mem_singleton] at E
-  have same (e : H = K) : Related H K := ⟨1,by simp [e]⟩
+  have same (e : H = K) : Related H K := ⟨1,by rw [e,map_one]; exact Subgroup.map_id _⟩
   rcases E with e|e|e|e|e|e|e|e|e
   · exact same ((card_eq_one.mp e).trans (card_eq_one.mp (h.symm.trans e)).symm)
   · obtain ⟨x,hx,rfl⟩ := generator Nat.prime_two e
@@ -139,12 +139,12 @@ lemma related (h : Nat.card H = Nat.card K) : Related H K := by
     refine ⟨u,?_⟩
     rw [MonoidHom.map_zpowers]
     exact congrArg zpowers (Subtype.ext hg'.symm)
-  · exact sylow_related Nat.prime_three (by rw [e,card_A5]; decide)
-      (by rw [← h,e,card_A5]; decide)
-  · exact sylow_related Nat.prime_two (by rw [e,card_A5]; decide)
-      (by rw [← h,e,card_A5]; decide)
-  · exact sylow_related Nat.prime_five (by rw [e,card_A5]; decide)
-      (by rw [← h,e,card_A5]; decide)
+  · exact sylow_related Nat.prime_three (by rw [e,card_A5]; decide +kernel)
+      (by rw [← h,e,card_A5]; decide +kernel)
+  · exact sylow_related Nat.prime_two (by rw [e,card_A5]; decide +kernel)
+      (by rw [← h,e,card_A5]; decide +kernel)
+  · exact sylow_related Nat.prime_five (by rw [e,card_A5]; decide +kernel)
+      (by rw [← h,e,card_A5]; decide +kernel)
   · exact n_related (p:=3) (.inl rfl) e (h.symm.trans e)
   · exact n_related (p:=5) (.inr rfl) e (h.symm.trans e)
   · obtain ⟨i,rfl⟩ := twelve e
@@ -185,13 +185,15 @@ lemma maximal (H : S) :
       exact (strict P (by rw [e]; exact zpowers_le.mpr hgP)
         (by rw [h,hP]; decide) (by rw [hP]; decide) hm).elim
     · have hN := ncard (.inl rfl) h
-      exact (strict (N H) H.le_normalizer (by omega) (by omega) hm).elim
+      exact (strict (N H) H.le_normalizer (by rw [h,hN]; decide) (by rw [hN]; decide) hm).elim
     · obtain ⟨i,e⟩ := four_is_V5 h
       exact (strict (fixing i) (by rw [e]; exact fun _ hg => mem_fixing.mpr hg.2)
         (by rw [h,card_fixing]; decide) (by rw [card_fixing]; decide) hm).elim
     · have hN := ncard (.inr rfl) h
-      exact (strict (N H) H.le_normalizer (by omega) (by omega) hm).elim
-    all_goals omega
+      exact (strict (N H) H.le_normalizer (by rw [h,hN]; decide) (by rw [hN]; decide) hm).elim
+    · exact .inl h
+    · exact .inr (.inl h)
+    · exact .inr (.inr h)
   · intro h
     refine ⟨by intro e; rw [e,card_top,card_A5] at h; omega,?_⟩
     intro K lt
@@ -201,9 +203,183 @@ lemma maximal (H : S) :
     have l : Nat.card H < Nat.card K := lt_of_not_ge (fun u => lt.ne (eq_of_le_of_card_ge lt.le u))
     simp only [Finset.mem_insert,Finset.mem_singleton] at e
     have he : Nat.card H = 6 ∧ Nat.card K = 12 := by
+      have de : Nat.card K = 1 ∨ Nat.card K = 2 ∨ Nat.card K = 3 ∨ Nat.card K = 4 ∨
+          Nat.card K = 5 ∨ Nat.card K = 6 ∨ Nat.card K = 10 ∨ Nat.card K = 12 := e
       rcases h with h|h|h <;> rw [h] at d <;> omega
     obtain ⟨i,rfl⟩ := twelve he.2
     obtain ⟨f⟩ := fix_iso i
     apply A4NoSix.bySquares.2.1 ((H.subgroupOf (fixing i)).map f.toMonoidHom)
     rw [card_map_of_injective f.injective,
       Nat.card_congr (subgroupOfEquivOfLe lt.le).toEquiv,he.1]
+
+lemma generated (hp : p = 3 ∨ p = 5) {g r : G} (hg : orderOf g = p)
+    (hr : orderOf r = 2) (he : r*g*r⁻¹ = g⁻¹) :
+    N (zpowers g) = closure ({g,r} : Set G) := by
+  have hc : Nat.card (zpowers g) = p := (Nat.card_zpowers g).trans hg
+  have ht : r ∈ N (zpowers g) := by
+    apply mem_normalizer_iff_map_conj_eq.mpr
+    rw [MonoidHom.map_zpowers]
+    exact (congrArg zpowers he).trans zpowers_inv
+  symm
+  let L := closure ({g,r} : Set G)
+  have d := L.orderOf_dvd_natCard (show g ∈ L from subset_closure (by simp))
+  have e := L.orderOf_dvd_natCard (show r ∈ L from subset_closure (by simp))
+  rw [hg] at d; rw [hr] at e
+  have cop : Nat.Coprime 2 p := by rcases hp with rfl|rfl <;> decide
+  apply eq_of_le_of_card_ge
+  · rw [closure_le]; rintro z (rfl|rfl)
+    · exact le_normalizer (mem_zpowers _)
+    · exact ht
+  · rw [ncard hp hc]; exact Nat.le_of_dvd Nat.card_pos (cop.mul_dvd_of_dvd_of_dvd e d)
+
+def triple (a b c : Fin 5) (ab : a ≠ b) (bc : b ≠ c) : G := ⟨cyc a b c,cyc_mem ab bc⟩
+
+lemma triangle (a b c : Fin 5) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) :
+    ∃ r : G, ∃ q s : Fin 5, [a,b,c,q,s].Nodup ∧ r.val = swap a b * swap q s ∧
+      N (zpowers (triple a b c ab bc)) = closure {triple a b c ab bc,r} := by
+  have E : ∀ a b c : Fin 5, a ≠ b → a ≠ c → b ≠ c → ∃ q s : Fin 5,
+      [a,b,c,q,s].Nodup ∧ (swap a b * swap q s) * cyc a b c * (swap a b * swap q s)⁻¹ =
+        (cyc a b c)⁻¹ ∧ (swap a b * swap q s)^2 = 1 ∧ swap a b * swap q s ≠ 1 := by decide +kernel
+  obtain ⟨q,s,nd,inv,sq,ne⟩ := E a b c ab ac bc
+  have qs : q ≠ s := by simp at nd; tauto
+  let r : G := ⟨swap a b * swap q s,mem_alternatingGroup.mpr
+    (by rw [map_mul,sign_swap ab,sign_swap qs]; decide)⟩
+  have hr : orderOf r = 2 := orderOf_eq_prime (Subtype.ext sq) (fun e => ne (congrArg Subtype.val e))
+  have hg : orderOf (triple a b c ab bc) = 3 := (order_type _).2.2.1.mpr (cyc_facts a b c ab ac bc).1
+  exact ⟨r,q,s,nd,rfl,generated (.inl rfl) hg hr (Subtype.ext inv)⟩
+
+lemma pentagon : Nat.card (zpowers x) = 5 ∧ N (zpowers x) = closure {x,t} := by
+  have hg := (order_type x).2.2.2.mpr (by decide +kernel)
+  exact ⟨(Nat.card_zpowers _).trans hg,generated (.inr rfl) hg
+    ((order_type t).2.1.mpr (by decide +kernel)) inverts⟩
+
+open Arche.Drills.Items TwentyEightGroups TwoRunsPSquaredQ
+
+lemma transfer {B : Type} [Group B] (e : Nat.card H = Nat.card K)
+    (iso : Nonempty (K ≃* B)) : Nonempty (H ≃* B) := by
+  obtain ⟨g,hg⟩ := related e
+  obtain ⟨f⟩ := iso
+  exact ⟨((MulEquiv.subgroupMap (MulAut.conj g) H).trans (MulEquiv.subgroupCongr hg)).trans f⟩
+
+-- Restriction to the three points is faithful, since swapping the two remaining
+-- points alone would give an odd permutation.
+lemma six (hH : Nat.card H = 6) : Nonempty (H ≃* Perm (Fin 3)) := by
+  let L := keeping {3,4}
+  have c : Nat.card L = 6 := card_keeping _ (by decide)
+  apply transfer (hH.trans c.symm)
+  let B := {i : Fin 5 // i.val < 3}
+  let e : B ≃ Fin 3 := ⟨fun i => ⟨i.val.val,i.property⟩,fun i =>
+    ⟨⟨i.val,by omega⟩,i.isLt⟩,fun i => rfl,fun i => rfl⟩
+  have inv : ∀ g : L, ∀ i, (g.val.val i).val < 3 ↔ i.val < 3 := by decide +kernel
+  let f : L →* Perm B := MonoidHom.mk' (fun g =>
+    g.val.val.subtypePerm (p:=fun i => i.val < 3) (inv g)) (fun _ _ => rfl)
+  have hi : Function.Injective f := by
+    rw [injective_iff_map_eq_one]
+    have key : ∀ g : L, (∀ i : B, g.val.val i.val = i.val) → g = 1 := by decide +kernel
+    intro g hg
+    exact key g fun i => congrArg Subtype.val (DFunLike.congr_fun hg i)
+  have card : Nat.card (Perm B) = 6 := by rw [Nat.card_perm,Nat.card_congr e,Nat.card_fin]; decide
+  exact ⟨(MulEquiv.ofBijective f ((Nat.bijective_iff_injective_and_card _).mpr
+    ⟨hi,c.trans card.symm⟩)).trans e.permCongrHom⟩
+
+lemma ten (hH : Nat.card H = 10) : Nonempty (H ≃* DihedralGroup 5) := by
+  let L := N (zpowers x)
+  have c : Nat.card L = 10 := ncard (.inr rfl) pentagon.1
+  apply transfer (hH.trans c.symm)
+  let g : L := ⟨x,le_normalizer (mem_zpowers _)⟩
+  let r : L := ⟨t,by rw [show L = _ from pentagon.2]; exact subset_closure (by simp)⟩
+  have hg : orderOf g = 5 := (orderOf_coe _).symm.trans ((order_type x).2.2.2.mpr (by decide))
+  have hr : orderOf r = 2 := (orderOf_coe _).symm.trans ((order_type t).2.1.mpr (by decide))
+  have out : r ∉ zpowers g := by
+    intro h
+    have d := (zpowers g).orderOf_dvd_natCard h
+    rw [Nat.card_zpowers,hg,hr] at d
+    contradiction
+  exact dihedral_of_rules c hg out (Subtype.ext (by decide : t^2 = 1)) (Subtype.ext inverts)
+
+def sizes : Fin 9 → ℕ := ![1,2,3,4,5,6,10,12,60]
+def counts : Fin 9 → ℕ := ![1,15,10,5,6,10,6,5,1]
+
+lemma table (i : Fin 9) : (row (sizes i)).ncard = counts i := by
+  fin_cases i
+  · have e : row 1 = {⊥} := Set.ext fun _ => card_eq_one
+    change (row 1).ncard = 1; rw [e,Set.ncard_singleton]
+  · exact two
+  · exact number3
+  · exact number4
+  · exact number5
+  · exact (normal_bij (p:=3) (.inl rfl)).ncard_eq.symm.trans number3
+  · exact (normal_bij (p:=5) (.inr rfl)).ncard_eq.symm.trans number5
+  · exact twelve_count
+  · have e : row 60 = {⊤} := by
+      ext H
+      exact ⟨fun h => H.eq_top_of_card_eq ((show Nat.card H = 60 from h).trans card_A5.symm),
+        fun h => by change H = ⊤ at h; change Nat.card H = 60; rw [h,card_top,card_A5]⟩
+    change (row 60).ncard = 1
+    rw [e,Set.ncard_singleton]
+
+lemma total : Nat.card S = 59 := by
+  have e : (⋃ i, row (sizes i)) = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro H
+    exact Set.mem_iUnion.mpr ((by decide : ∀ k ∈ ({1,2,3,4,5,6,10,12,60} : Finset ℕ),
+      ∃ i, k = sizes i) _ (divs H))
+  have d : Pairwise (Function.onFun _root_.Disjoint (fun i => row (sizes i))) := by
+    intro i j ne
+    apply Set.disjoint_left.mpr
+    intro H hi hj
+    exact ne ((by unfold Function.Injective; decide : Function.Injective sizes)
+      ((show Nat.card H = sizes i from hi).symm.trans hj))
+  rw [← Set.ncard_univ,e.symm,Set.ncard_iUnion_of_finite (fun _ => Set.toFinite _) d,
+    finsum_eq_sum_of_fintype]
+  simp_rw [table]
+  decide +kernel
+
+lemma prime_iso (hp : p.Prime) (hH : Nat.card H = p) : Nonempty (H ≃* C p) := by
+  have : Fact p.Prime := ⟨hp⟩
+  have := isCyclic_of_prime_card hH
+  exact ⟨mulEquivOfCyclicCardEq (hH.trans (card_C p).symm)⟩
+
+theorem certificate :
+    Nat.card S = 59 ∧ (∀ i, (row (sizes i)).ncard = counts i) ∧
+    (∀ H K : S, Nat.card H = Nat.card K → Related H K) ∧
+    (∀ H : S, IsCoatom H ↔ Nat.card H = 6 ∨ Nat.card H = 10 ∨ Nat.card H = 12) ∧
+    (∀ H : S, Nat.card H = 1 ↔ H = ⊥) ∧
+    (∀ H : S, Nat.card H = 60 ↔ H = ⊤) ∧
+    (∀ H : S, Nat.card H = 2 → Nonempty (H ≃* C 2) ∧
+      ∃ g : G, typeA g = {2,2} ∧ H = zpowers g) ∧
+    (∀ H : S, Nat.card H = 3 → Nonempty (H ≃* C 3) ∧
+      ∃ g : G, typeA g = {3} ∧ H = zpowers g) ∧
+    (∀ H : S, Nat.card H = 5 → Nonempty (H ≃* C 5) ∧
+      ∃ g : G, typeA g = {5} ∧ H = zpowers g) ∧
+    (∀ H : S, Nat.card H = 4 ↔ ∃ i, H = V5 i) ∧ Function.Injective V5 ∧
+    (∀ i : Fin 5, IsKleinFour (V5 i) ∧
+      ∀ g : G, g ∈ V5 i ↔ g = 1 ∨ (typeA g = {2,2} ∧ g.val i = i)) ∧
+    Set.BijOn moved (row 3) {s : Set (Fin 5) | s.ncard = 3} ∧
+    Set.BijOn N (row 3) (row 6) ∧ (∀ H : S, Nat.card H = 6 → Nonempty (H ≃* Perm (Fin 3))) ∧
+    (∀ a b c : Fin 5, ∀ (ab : a ≠ b) (_ : a ≠ c) (bc : b ≠ c),
+      ∃ r : G, ∃ q s : Fin 5, [a,b,c,q,s].Nodup ∧ r.val = swap a b * swap q s ∧
+      N (zpowers (triple a b c ab bc)) = closure {triple a b c ab bc,r}) ∧
+    Set.BijOn N (row 5) (row 10) ∧ (∀ H : S, Nat.card H = 10 → Nonempty (H ≃* DihedralGroup 5)) ∧
+    (Nat.card (zpowers x) = 5 ∧ N (zpowers x) = closure {x,t}) ∧
+    (∀ H : S, Nat.card H = 12 ↔ ∃ i, H = fixing i) ∧ Function.Injective fixing ∧
+    (∀ i, Nonempty (fixing i ≃* A 4)) := by
+  refine ⟨total,table,fun _ _ => related,maximal,fun _ => card_eq_one,
+    fun H => ⟨fun h => H.eq_top_of_card_eq (h.trans card_A5.symm),
+      fun e => by rw [e,card_top,card_A5]⟩,?_,?_,?_,?_,V5_injective,
+    fun i => ⟨klein i,mem_V5 i⟩,three_sets,normal_bij (p:=3) (.inl rfl),fun _ => six,
+    triangle,normal_bij (p:=5) (.inr rfl),fun _ => ten,pentagon,subgroupsOfA5.2.1,
+    fixing_injective,fix_iso⟩
+  · intro H h
+    obtain ⟨g,o,e⟩ := generator Nat.prime_two h
+    exact ⟨prime_iso Nat.prime_two h,g,(order_type _).2.1.mp o,e⟩
+  · intro H h
+    obtain ⟨g,o,e⟩ := generator Nat.prime_three h
+    exact ⟨prime_iso Nat.prime_three h,g,(order_type _).2.2.1.mp o,e⟩
+  · intro H h
+    obtain ⟨g,o,e⟩ := generator Nat.prime_five h
+    exact ⟨prime_iso Nat.prime_five h,g,(order_type _).2.2.2.mp o,e⟩
+  · intro H
+    exact ⟨four_is_V5,by rintro ⟨i,rfl⟩; exact card_V5 i⟩
+
+end Arche.Lessons.Astra.ZooA5AndS51.Subgroups

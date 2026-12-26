@@ -16,7 +16,7 @@ theorem certificate :
   · intro t ht
     rw [zero]
     refine ⟨hasDerivAt_const _ _, ?_⟩
-    simpa [f, abs_of_nonneg (sq_nonneg t), Real.sqrt_sq ht] using (hasDerivAt_id' t).pow 2
+    simpa [Pi.pow_def, f, abs_of_nonneg (sq_nonneg t), Real.sqrt_sq ht] using (hasDerivAt_id' t).pow 2
   · intro h z hz step k
     induction k with
     | zero => exact hz

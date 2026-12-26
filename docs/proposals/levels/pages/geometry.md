@@ -1039,6 +1039,7 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
    - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
 3. **Can a closed surface move?** 3 atoms.
    - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes)
+   - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What is a face?](#polytopes) · [Which counts are possible?](#polytopes)
 
 <a id="isoperimetric"></a>
 
@@ -1111,7 +1112,7 @@ Shapes given by polynomials.
 ### How many functions have only the poles one allows?
 
 1. **What does one complex coordinate force on a surface?** 4 atoms.
-   - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
+   - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What does a loop do to the points above it?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 3. **What corrects the first count of functions with given poles?** 3 atoms.
@@ -1151,7 +1152,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### What is left of mechanics when all coordinates are forgotten?
 
 1. **Why has a symplectic space no local shape?** 2 atoms.
-   - *Needs, traced:* [What does an invertible derivative give?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Needs, traced:* [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
    - *Missing, statement:* Darboux's theorem: near every point a symplectic form has the standard form in suitable coordinates. It is the contrast to curvature.
 2. **What happens to a phase space when a symmetry is divided out?** 1 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction)

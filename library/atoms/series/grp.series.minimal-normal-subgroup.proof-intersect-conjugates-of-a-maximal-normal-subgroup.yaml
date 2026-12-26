@@ -57,12 +57,15 @@ requires:
   reason: Form normal products with successive intersections when proving the product projection is onto.
 - atom: grp.homs.conjugation-automorphism
   capability: apply
-  reason: Transport the maximal normal subgroup and its quotient by each ambient conjugation restricted to
-    N.
+  reason: Transport the maximal normal subgroup and its quotient by each ambient conjugation restricted to N.
 - atom: grp.products.direct-product
   capability: apply
   reason: Assemble successive quotient coordinates into the map with kernel their intersection.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Use the surjection onto the product and its trivial kernel to obtain the direct power of the simple
-    quotient.
+  reason: Use the surjection onto the product and its trivial kernel to obtain the direct power of the simple quotient.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMinimalNormalSubgroups1/Intersect.lean
+  declaration: Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Intersect.intersect
+  scope: Part one by a shortest family of conjugate maximal-normal kernels. Quotient coordinates transported to
+    the same simple quotient, with surjectivity by successive corrections. Only N is finite.

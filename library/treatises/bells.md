@@ -55,7 +55,7 @@ So such an exchange changes the number of circles by exactly one. It is an odd p
 ## Rooms of one size
 @ Why can one ring in blocks?
 
-[[#hunt]]The simplest rule takes two changes in turn. On four bells, exchange both pairs, then the middle two, then both pairs, and so on. Each bell walks to the back and to the front again. After $8$ rows the bells are at home, and $16$ orders have not been heard.
+[[#hunt]]The simplest rule takes two changes in turn. On four bells, exchange both pairs, then the middle two, then both pairs, and so on. Each bell walks to the back and to the front again. After $8$ changes the bells are at home, and $16$ orders have not been heard.
 
 Start the same rule at one of those. The changes ask only for places, and not for the bells that stand there. So one gets $8$ rows again. *Two such blocks are the same or have no row in common*, for from any row of a block the rule leads round the whole block. The $24$ orders fall into three rooms of eight. {rooms} These are [cosets](R:dev.grp.cosets.lagrange.equal-cosets), and ringers used them long before anybody spoke of groups.
 
@@ -101,7 +101,7 @@ W. H. Thompson proved it in 1886, by looking at cases. R. A. Rankin saw in 1948 
 
 [[#near]]No lead comes back to its beginning after one step or after two, whichever they are. So each circle has at least three leads. With all $360$ leads on circles there are at least two of these, and so *none has more than $357$*. {near} The search reaches that: one circle of $357$ leads and one of three bobs. That is $4998$ rows, and $42$ are missing.
 
-[[#single]]Then one needs a third call. At a *single* the last change exchanges two pairs in place of three. So it leads from an even row with bell $1$ in front to an odd one. After it the leads begin with odd rows.
+[[#single]]Then one needs a third call. A *single* follows a bob for thirteen changes, and then exchanges two pairs in place of three. So the whole lead has an odd number of odd changes, and it leads from an even row with bell $1$ in front to an odd one. After it the leads begin with odd rows.
 
 A bob can be rung backwards. Between its $14$ rows there are $13$ changes, and these are the same when they are read from the end. Each change undoes itself. So whoever starts at the last row of a bob, and rings a bob from there, meets its $14$ rows in the opposite order. The change that joins one lead to the next undoes itself too. So a whole circle of bobs can be rung backwards.
 
@@ -111,6 +111,6 @@ It remains to join the two circles. In the peal drawn here the $357$th lead begi
 
 On 7 July 1751 a peal with two singles by John Holt was rung for the first time, at St Margaret's in Westminster. The Cumberland Youths' record of a later ringing of it, in 1796, says that he sat in a chair, with his manuscript in his hand, and called from it. In his peal too, by modern accounts, the singles stand at the end of the $357$th lead and of the $360$th. The peal drawn here is another one, found by the search.
 
-Thompson's theorem explains why he needed at least two. Without singles it is impossible. With only one the last row would be odd, and the bells would not be at home. {two}
+Thompson's theorem explains why he needed at least two. Without singles it is impossible. With only one, the row at which the bells arrive after the last change would be odd, and rounds is even. {two}
 
 ::inquiries

@@ -73,7 +73,7 @@ So with $n$ moves one can count up to $2^n-2$, and after that all finite rows lo
 
 Above there are all numbers of a line, and below only the fractions. There are far more points above, and below there is a hole at $\sqrt2$, at $\pi$, and at every number that is not a fraction. Can a sentence see the holes?
 
-[[#dense]]*Press where you like, above or below, as often as you like.* The page always has an answer. Between two fractions there is another one, and beyond each there is one. More is never needed. If your point was chosen before, the page takes its partner. If not, it lies between two neighbours among the chosen points, or beyond them all, and the page needs only some point in the corresponding place. (The picture begins again after eight rounds. The page would not have to.)
+[[#dense]]*Press where you like, above or below, as often as you like.* The page always has an answer. Between two fractions there is another one, and beyond each there is one. More is never needed. If your point was chosen before, the page takes its partner. If not, it lies between two neighbours among the chosen points, or beyond them all, and the page needs only some point in the corresponding place. (The picture passes over a point that is pressed again, and after eight pairs it begins anew. The page would not have to.)
 
 [[clear|Clear the lines]]
 
@@ -88,13 +88,13 @@ Play. The rule for rows helps the page here as well. A gap may now have infinite
 ## Almost every world
 @ What is true in a world that was made by chance?
 
-Leave the rows, and take points of which any two are joined or not. A sentence may now speak of "joined" instead of the order. For each pair of different points somebody has thrown a fair coin.
+Leave the rows, and take points of which any two are joined or not. A sentence may now speak of "joined" instead of the order. For each two different points somebody has thrown a fair coin, each time independently. No point is joined to itself.
 
 [[#graph]]*Press some points.* Press once, and you wish for a point that is joined to it. Press twice, and you wish for one that is not joined to it. The other points that fulfil all your wishes light up. *For three given wishes there is nearly always one.*
 
 [[throw|Throw the coins again]] [[wishless|No wishes]]
 
-Let $N$ be the number of points, and take $m$ wishes about $m$ different points. One of the other $N-m$ points fulfils them all with the probability $2^{-m}$, for $m$ coins decide it. Two such points depend on different coins. So the probability that none of the $N-m$ fulfils them is $(1-2^{-m})^{N-m}$. There are at most $(2N)^m$ ways to make $m$ wishes. So the probability that some wishes remain unfulfilled is at most
+Let $N$ be the number of points, and take $m$ wishes about $m$ different points. Each single one of the other $N-m$ points fulfils them all with the probability $2^{-m}$, for $m$ coins decide it. Two such points depend on different coins. So the probability that none of the $N-m$ fulfils them is $(1-2^{-m})^{N-m}$. There are at most $(2N)^m$ ways to make $m$ wishes. So the probability that some wishes remain unfulfilled is at most
 $$(2N)^m\,(1-2^{-m})^{N-m},$$
 and this tends to $0$ as $N$ grows, for a power is nothing against an exponential. With the $44$ points of the picture that is not yet so: three given wishes fail only about once in $240$ throws, but there are more than $100\,000$ ways to make three wishes, and one can expect some hundreds of them to fail.
 
@@ -121,7 +121,7 @@ And whoever wins has said something. *If you can win in $n$ rounds, some sentenc
 
 *Proof.* Take a world in which $k$ points are chosen. We write down a statement about them that holds in another world, for $k$ points there, exactly if the page can hold $n$ rounds between the two. For $n=0$ it says which of the points are the same and how each pair stands. For $n$ rounds it says two things. For each point $x$ of our world, there is a point for which the statement for $n-1$ rounds holds that we wrote down for the chosen points together with $x$. And every point fulfils one of these statements. The first part answers your moves in our world, and the second your moves in the other.
 
-If our world is endless, there seem to be endlessly many $x$. But let us write each statement in one fixed way. For $n=0$ we go through the pairs of chosen points in a fixed order and note for each what holds. For a given number of points only finitely many such notes are possible. For $n$ rounds it matters only *which* statements for $n-1$ rounds occur among the $x$, and we write down each of them once, in a fixed order. If there are finitely many for $n-1$ rounds, there are finitely many ways to choose some of them, and so finitely many statements for $n$ rounds. So each of them has an end. With no point chosen it is a sentence, of depth at most $n$, and it is true in our world. If you can win, it is false in the other.
+If our world is endless, there seem to be endlessly many $x$. But let us write each statement in one fixed way. For $n=0$ we go through the pairs of chosen points in a fixed order and note for each what holds. For a given number of points only finitely many such notes are possible. (With no point there is nothing to note, and we take a sentence that is always true. And a choice among no statements is always false.) For $n$ rounds it matters only *which* statements for $n-1$ rounds occur among the $x$, and we write down each of them once, in a fixed order. If there are finitely many for $n-1$ rounds, there are finitely many ways to choose some of them, and so finitely many statements for $n$ rounds. So each of them has an end. With no point chosen it is a sentence, of depth at most $n$, and it is true in our world. If you can win, it is false in the other.
 
 And a list of sentences without end can say what no single one says. "There are at least $2$ points", "there are at least $3$ points", and so on: together they say that there are infinitely many. No sentence does it alone. For take the world that begins like $0,1,2,\dots$ and ends like $\dots,-2,-1$, with nothing in between. The gap in which the two parts meet is infinite, but one can take any finite number of steps into it from either end. That is all the rule on gaps needs. So the page can hold $n$ rounds between this world and every finite row with at least $2^n-1$ points. So whatever a sentence says of this endless world, it says of some finite ones too.
 

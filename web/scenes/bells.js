@@ -61,10 +61,12 @@ const leads = () => {
     for (let g = i; room[g] < 0; g = back[to[0][g]]) room[g] = n;
     n++;
   }
-  return { to, room };
+  return { to, room, name };
 };
-/** The choice that leaves one circle of 357 and one of 3. */
-const BEST = [..."001110100000100000101001101111000100010110000010100001000001000001011101"].map(Number);
+/** The choice that leaves one circle of 357 and one of 3, from which PEAL is made: only here do two singles join them as told. */
+const BEST = [..."010010100011101110000000000001001010000000011000000001001011110101011110"].map(Number);
+/** The row at which the small circle begins, so that backwards it follows on the first single. */
+const SMALL = "1235476";
 
 const circles = (next) => {
   const seen = new Uint8Array(next.length);
@@ -746,8 +748,9 @@ export default {
     }
     const n = this.rings.length;
     const m = Math.max(...this.rings.map((c) => c.length));
-    if (this.p >= 7 && n === 2 && m === 357) this.joined(g, al, now, s);
-    const joined = this.p >= 7 && n === 2 && past(this, "single") > 60;
+    const whole = this.p >= 7 && calls.join() === BEST.join();
+    if (whole) this.joined(g, al, now, s);
+    const joined = whole && past(this, "single") > 60;
     this.say(g, joined ? "5040 rows, each once" : `${n} circles, an even number`, cx, r.y + r.h + (narrow ? 2 : -4), narrow ? 18 : 25, INK);
     this.say(g, joined ? "Two singles join the circles" : n > 60 ? "gold: plain, red: bob" : `The largest has ${m} of the 360 leads`, cx, r.y + r.h + (narrow ? 19 : 22), narrow ? 14 : 18, DIM, "center", "italic");
     hint(g, "wheel", "Press a point: its room of five changes", cx, r.y + (narrow ? -10 : -10), al, INK, `italic ${narrow ? 15 : 18}px ${FELL}`);
@@ -758,7 +761,8 @@ export default {
     const a = al * seg(past(this, "single"), 40, 160);
     if (a <= 0) return;
     const [big, little] = [...this.rings].sort((p, q) => q.length - p.length);
-    const way = [...big, ...[...little].reverse()].map((i) => this.px[i]);
+    const k = little.indexOf(this.leads.name.get(SMALL));
+    const way = [...big, ...[...little.slice(k), ...little.slice(0, k)].reverse()].map((i) => this.px[i]);
     g.globalAlpha = a;
     g.strokeStyle = BLUE;
     g.lineWidth = this.narrow ? 2.5 : 4;
@@ -803,7 +807,7 @@ export default {
     }
     if (p === 7 && past(this, "near") > 0 && !this.ended) {
       this.ended = 1;
-      if (Math.max(...this.rings.map((c) => c.length)) < 357) this.set([...BEST]);
+      if (this.calls.join() !== BEST.join()) this.set([...BEST]);
     }
     const ring = this.hearing ? 1 : 0;
     this.shown = mix(this.shown ?? 0, ring, still ? 1 : 0.12);

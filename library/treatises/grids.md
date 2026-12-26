@@ -28,14 +28,14 @@ Call a set of numbers of the grid an *ideal* if it contains $0$, all sums of its
 
 *Here every ideal consists of the multiples of one number.* If it has only the number $0$, that is clear. Otherwise take a shortest $\alpha\ne0$ in it. If $\beta$ is in the ideal, then so is $\rho=\beta-\kappa\alpha$. It is shorter than $\alpha$, so it is $0$.
 
-The numbers $1,-1,i,-i$ divide everything, and no others do, for they are the only ones with the norm $1$. We say that a number is *split* if it is written as a product of two numbers, neither of them one of these four.
+The numbers $1,-1,i,-i$ divide everything, and no others do, for they are the only ones with the norm $1$. We say that a number is *split* if it is written as a product of two numbers, neither of them one of these four. A *Gaussian prime* is a number other than $0$ and these four that cannot be split.
 
-*And if $\pi$ cannot be split, is not one of the four, and divides $\beta\gamma$, then it divides $\beta$ or $\gamma$.* For $(\pi,\beta)=(\delta)$, and $\delta$ divides $\pi$. If $\delta$ is $\pi$ up to a factor $1,-1,i,-i$, then $\pi$ divides $\beta$. Otherwise $\delta$ is one of these four, so $1=\pi x+\beta y$. Hence $\gamma=\pi\gamma x+\beta\gamma y$ is divisible by $\pi$. From this it follows, as for the integers, that every number except $0$ and the four can be factored into numbers that cannot be split, in only one way. (A splitting ends, for the norms get smaller. And "only one way" leaves open the order, and factors $1,-1,i,-i$ that are moved from one number to another.)
+*And if a Gaussian prime $\pi$ divides $\beta\gamma$, then it divides $\beta$ or $\gamma$.* For $(\pi,\beta)=(\delta)$, and $\delta$ divides $\pi$. If $\delta$ is $\pi$ up to a factor $1,-1,i,-i$, then $\pi$ divides $\beta$. Otherwise $\delta$ is one of these four, so $1=\pi x+\beta y$. Hence $\gamma=\pi\gamma x+\beta\gamma y$ is divisible by $\pi$. From this it follows, as for the integers, that every number except $0$ and the four is a product of Gaussian primes, in only one way. (A splitting ends, for the norms get smaller. And "only one way" leaves open the order, and factors $1,-1,i,-i$ that are moved from one number to another.)
 
 ## The primes of the plane
 @ Which prime numbers fall apart?
 
-These are the numbers $a+bi$ that cannot be split. *Touch a dot*, and you see how it factors.
+The marked squares are the Gaussian primes. *Touch a dot*, and you see how it factors.
 
 [[#gauss]]On the axis stand $3$, $7$, $11$, $19$, but not $5$, $13$ and $17$, for $5=(2+i)(2-i)$. If $p=\alpha\beta$ is split, then $p^2=N(\alpha)N(\beta)$, so $p=N(\alpha)=a^2+b^2$.
 

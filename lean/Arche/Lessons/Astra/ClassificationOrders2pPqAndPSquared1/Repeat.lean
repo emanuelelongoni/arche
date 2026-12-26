@@ -70,14 +70,66 @@ lemma residues (hp : p.Prime) (hq : q.Prime) :
     refine ⟨⟨Units.mk0 x ne,?_⟩,rfl⟩
     change (Units.mk0 x ne)^p = 1
     exact Units.ext (by simpa using hx)
-#check Int.dvd_of_mul_dvd_mul_right
-#check mul_dvd_mul_iff_right
-#check Int.mul_dvd_mul_iff_right
-#check orderOf_eq_prime
-#check Subgroup.card_dvd_of_le
-#check Subgroup.orderOf_mem_dvd_card
-#check Subgroup.mem_zpowers
-#check Nat.div_mul_cancel
+
+/-- In a cyclic unit group, the solutions are exactly the powers with
+exponent divisible by (q-1)/p. -/
+lemma rootGenerator (hp : p.Prime) (hq : q.Prime) (hd : p ∣ q-1) :
+    ∃ g : (ZMod q)ˣ, orderOf g = q-1 ∧ roots p q = zpowers (g^((q-1)/p)) ∧
+      orderOf (g^((q-1)/p)) = p := by
+  have : Fact q.Prime := ⟨hq⟩
+  obtain ⟨g,hg⟩ := IsCyclic.exists_generator (α := (ZMod q)ˣ)
+  have og := orderOf_eq_card_of_forall_mem_zpowers hg
+  rw [Nat.card_eq_fintype_card,ZMod.card_units] at og
+  have ord : orderOf (g^((q-1)/p)) = p := by
+    have e := orderOf_pow_orderOf_div (x := g) (orderOf_pos g).ne' (og.symm ▸ hd : p ∣ orderOf g)
+    rwa [og] at e
+  refine ⟨g,og,le_antisymm ?_ (zpowers_le.mpr ?_),ord⟩
+  · intro x hx
+    obtain ⟨s,rfl⟩ := mem_zpowers_iff.mp (hg x)
+    change (g^s)^p = 1 at hx
+    rw [←zpow_natCast,←zpow_mul,←orderOf_dvd_iff_zpow_eq_one,og] at hx
+    have fac : ((↑((q-1)/p):ℤ) * p) = ↑(q-1:ℕ) := by exact_mod_cast Nat.div_mul_cancel hd
+    rw [←fac] at hx
+    obtain ⟨k,hk⟩ := Int.dvd_of_mul_dvd_mul_right (by exact_mod_cast hp.ne_zero : (p:ℤ) ≠ 0) hx
+    refine mem_zpowers_iff.mpr ⟨k,?_⟩
+    rw [←zpow_natCast,←zpow_mul,←hk]
+  · exact orderOf_dvd_iff_pow_eq_one.mp ord.dvd
+
+theorem rootCount (p q : ℕ) (hp : p.Prime) (hq : q.Prime) :
+    Nat.card {x : ZMod q // x^p = 1} = (if p ∣ q-1 then p else 1) ∧
+    (p ∣ q-1 → Nat.card (roots p q) = p ∧
+      (∀ H : Subgroup (ZMod q)ˣ, Nat.card H = p → H = roots p q) ∧
+      ∀ x ∈ roots p q, x ≠ 1 → zpowers x = roots p q) := by
+  have : Fact q.Prime := ⟨hq⟩
+  have : Fact p.Prime := ⟨hp⟩
+  rw [residues hp hq]
+  by_cases hd : p ∣ q-1
+  · obtain ⟨g,_,hg,ord⟩ := rootGenerator hp hq hd
+    have size : Nat.card (roots p q) = p := by rw [hg,Nat.card_zpowers,ord]
+    have unique (H : Subgroup (ZMod q)ˣ) (card : Nat.card H = p) : H = roots p q := by
+      apply Subgroup.eq_of_le_of_card_ge _ (size.trans card.symm).le
+      intro x hx
+      change x^p = 1
+      have e := pow_card_eq_one' (x := (⟨x,hx⟩ : H))
+      rw [card] at e
+      simpa using congrArg H.subtype e
+    refine ⟨by rw [ite_eq_left hd,size],fun _ => ⟨size,unique,?_⟩⟩
+    intro x hx ne
+    apply unique
+    rw [Nat.card_zpowers]
+    exact orderOf_eq_prime (show x^p = 1 from hx) ne
+  · refine ⟨?_,fun h => (hd h).elim⟩
+    rw [ite_eq_right hd,Subgroup.card_eq_one,Subgroup.eq_bot_iff_forall]
+    intro x hx
+    by_contra ne
+    have h := orderOf_dvd_natCard x
+    rw [orderOf_eq_prime (show x^p = 1 from hx) ne,Nat.card_eq_fintype_card,
+      ZMod.card_units] at h
+    exact hd h
+
+theorem certificate : (type_of% (@iterated)) ∧ (type_of% (@congruence)) ∧
+    (type_of% (@normal)) ∧ (type_of% rootCount) :=
+  ⟨@iterated,@congruence,@normal,rootCount⟩
 
 end
 end Arche.Lessons.Astra.ClassificationOrders2pPqAndPSquared1.Repeat

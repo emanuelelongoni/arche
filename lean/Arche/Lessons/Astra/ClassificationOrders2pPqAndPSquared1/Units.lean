@@ -38,9 +38,8 @@ def residue (a : G) : MulAut (zpowers a) →* ZMod (orderOf a) where
     rw [action, map_zpow, action, zpow_mul]
 
 /-- Evaluation gives the usual isomorphism to units, with the chosen generator. -/
-def autUnits (a : G) (ha : IsOfFinOrder a) :
+def autUnits (a : G) :
     MulAut (zpowers a) ≃* (ZMod (orderOf a))ˣ := by
-  letI : Finite (zpowers a) := ha.finite_zpowers
   refine MulEquiv.ofBijective (residue a).toHomUnits
     ((Nat.bijective_iff_injective_and_card _).mpr ⟨?_, ?_⟩)
   · intro ψ φ h
@@ -60,7 +59,7 @@ variable {a b : G} {t : ℤ}
 /-- The inclusion by conjugation is onto, since the subgroup is finite. -/
 theorem normalizes (ha : IsOfFinOrder a) (h : b * a * b⁻¹ = a ^ t) :
     zpowers b ≤ normalizer (zpowers a : Set G) := by
-  letI : Finite (zpowers a) := ha.finite_zpowers
+  let : Finite (zpowers a) := ha.finite_zpowers
   apply zpowers_le.mpr
   rw [mem_normalizer_iff_map_conj_eq]
   apply Subgroup.eq_of_le_of_card_ge
@@ -76,7 +75,7 @@ def rho (ha : IsOfFinOrder a) (h : b * a * b⁻¹ = a ^ t) :
 
 def twist (ha : IsOfFinOrder a) (h : b * a * b⁻¹ = a ^ t) :
     zpowers b →* (ZMod (orderOf a))ˣ :=
-  (autUnits a ha).toMonoidHom.comp (rho ha h)
+  (autUnits a).toMonoidHom.comp (rho ha h)
 
 theorem twist_gen (ha : IsOfFinOrder a) (h : b * a * b⁻¹ = a ^ t) :
     (twist ha h (gen b)).val = (t : ZMod (orderOf a)) := by

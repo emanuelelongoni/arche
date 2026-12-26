@@ -134,3 +134,106 @@ private lemma undo {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) : s r (T r x) = x := b
   exact le_antisymm (csSup_le (nonempty r hr ht) fun _ hy =>
     (strict r).le_iff_le.mp hy.2) (le_csSup (bounded r _) ⟨hx, le_rfl⟩)
 
+private lemma cont_s : ContinuousOn (s r) (Icc 0 2) := by
+  intro t ht
+  apply Metric.continuousWithinAt_iff.mpr
+  intro ε hε
+  refine ⟨ε, hε, ?_⟩
+  intro u hu h
+  rw [Real.dist_eq] at h ⊢
+  rcases le_total t u with htu | hut
+  · have hs := speed r hr ht.1 htu
+    rw [abs_of_nonneg hs.1]
+    exact hs.2.trans_lt ((le_abs_self _).trans_lt h)
+  · have hs := speed r hr hu.1 hut
+    rw [abs_sub_comm, abs_of_nonneg hs.1]
+    exact hs.2.trans_lt ((le_abs_self _).trans_lt (by rwa [abs_sub_comm]))
+
+/-- The level interval is exact, with both endpoints included. -/
+private lemma level (hinj : Function.Injective r) (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+    s r t = r n ↔ t ∈ Icc (T r (r n)) (T r (r n) + weight n) := by
+  have hn := hr n
+  constructor
+  · intro hs
+    constructor
+    · apply le_of_tendsto (left r (r n))
+      filter_upwards [self_mem_nhdsWithin] with x hx
+      have hxs : x < s r t := (show x < r n from hx).trans_eq hs.symm
+      obtain ⟨y, hy, hxy⟩ := exists_lt_of_lt_csSup (nonempty r hr ht) hxs
+      exact ((strict r) hxy).le.trans hy.2
+    · apply ge_of_tendsto (right r hinj n)
+      filter_upwards [Ioc_mem_nhdsGT hn.2] with x hx
+      by_contra! h
+      have hxt : x ∈ places r t := ⟨⟨hn.1.le.trans hx.1.le, hx.2⟩, h.le⟩
+      have hxs : x ≤ s r t := le_csSup (bounded r t) hxt
+      exact hx.1.not_ge (hxs.trans hs.le)
+  · intro h
+    refine le_antisymm (csSup_le (nonempty r hr ht) ?_) (le_csSup (bounded r t)
+      ⟨⟨hn.1.le, hn.2.le⟩, h.1⟩)
+    intro y hy
+    by_contra! hny
+    linarith [jump r hinj n hny, hy.2, h.2]
+
+private lemma endpoint (hinj : Function.Injective r) (n : ℕ) :
+    0 ≤ T r (r n) ∧ T r (r n) + weight n ≤ 2 := by
+  constructor
+  · exact (start r hr).ge.trans ((strict r).monotone (hr n).1.le)
+  · linarith [jump r hinj n (hr n).2, finish r hr]
+
+private lemma interval (hinj : Function.Injective r)
+    (all : ∀ q : ℚ, (q : ℝ) ∈ Ioo (0 : ℝ) 1 → ∃ n, r n = q)
+    (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) :
+    ∃ c d : ℝ, a ≤ c ∧ c < d ∧ d ≤ b ∧ ∀ t ∈ Icc c d, s r t = s r c := by
+  rcases (mono r hr ha hab.le).eq_or_lt with he | h
+  · refine ⟨a, b, le_rfl, hab, le_rfl, fun t ht => ?_⟩
+    exact le_antisymm ((mono r hr (ha.trans ht.1) ht.2).trans he.ge) (mono r hr ha ht.1)
+  obtain ⟨q, hq₁, hq₂⟩ := exists_rat_btwn h
+  obtain ⟨n, hn⟩ := all q ⟨(mem r hr ha).1.trans_lt hq₁,
+    hq₂.trans_le (mem r hr (ha.trans hab.le)).2⟩
+  rw [← hn] at hq₁ hq₂
+  let c := T r (r n)
+  let d := c + weight n
+  have hc : 0 ≤ c := (endpoint r hr hinj n).1
+  have hcd : c < d := lt_add_of_pos_right _ (weight_pos n)
+  have hc' : s r c = r n := undo r hr ⟨(hr n).1.le, (hr n).2.le⟩
+  have hd' : s r d = r n := (level r hr hinj n (hc.trans hcd.le)).mpr ⟨hcd.le, le_rfl⟩
+  refine ⟨c, d, ?_, hcd, ?_, fun t ht =>
+    ((level r hr hinj n (hc.trans ht.1)).mpr ht).trans hc'.symm⟩
+  · by_contra! hca
+    exact hq₁.not_ge (hc'.ge.trans (mono r hr hc hca.le))
+  · by_contra! hbd
+    exact hq₂.not_ge ((mono r hr (ha.trans hab.le) hbd.le).trans hd'.le)
+
+/-- All rational rests, with zero-based indexing and no hypotheses on the order
+    of the enumeration. The sum is of the lengths of the exact level intervals. -/
+theorem m5 (hinj : Function.Injective r)
+    (_rat : ∀ n, ∃ q : ℚ, r n = q)
+    (all : ∀ q : ℚ, (q : ℝ) ∈ Ioo (0 : ℝ) 1 → ∃ n, r n = q) :
+    StrictMono (T r) ∧ T r 0 = 0 ∧ T r 1 = 2 ∧
+    (∀ n y, r n < y → weight n < T r y - T r (r n)) ∧
+    (∀ x : ℝ, (∀ n, r n ≠ x) → ContinuousAt (T r) x) ∧
+    (∀ t u : ℝ, 0 ≤ t → t ≤ u → u ≤ 2 → 0 ≤ s r u - s r t ∧ s r u - s r t ≤ u - t) ∧
+    ContinuousOn (s r) (Icc 0 2) ∧ (∀ x ∈ Icc (0 : ℝ) 1, s r (T r x) = x) ∧
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 2 →
+      ∃ c d : ℝ, a ≤ c ∧ c < d ∧ d ≤ b ∧ ∀ t ∈ Icc c d, s r t = s r c) ∧
+    (∀ n, 0 ≤ T r (r n) ∧ T r (r n) + weight n ≤ 2 ∧
+      {t ∈ Icc (0 : ℝ) 2 | s r t = r n} = Icc (T r (r n)) (T r (r n) + weight n)) ∧
+    HasSum (fun n => (T r (r n) + weight n) - T r (r n)) 1 := by
+  refine ⟨strict r, start r hr, finish r hr, fun n _ h => jump r hinj n h, ?_,
+    fun _ _ ht h _ => speed r hr ht h, cont_s r hr, fun _ hx => undo r hr hx,
+    fun a b ha hab _ => interval r hr hinj all a b ha hab, ?_, ?_⟩
+  · intro x hx
+    exact limit r le_rfl (step r x) (fun n => away r le_rfl n (hx n))
+  · intro n
+    obtain ⟨hl, hu⟩ := endpoint r hr hinj n
+    refine ⟨hl, hu, ?_⟩
+    ext t
+    constructor
+    · exact fun h => (level r hr hinj n h.1.1).mp h.2
+    · intro h
+      have ht := hl.trans h.1
+      exact ⟨⟨ht, h.2.trans hu⟩, (level r hr hinj n ht).mpr h⟩
+  · simpa only [add_sub_cancel_left, weight] using hasSum_geometric_two' 1
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals1.Rests

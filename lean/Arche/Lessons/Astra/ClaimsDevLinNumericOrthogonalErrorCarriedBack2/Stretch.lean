@@ -20,11 +20,11 @@ lemma diagonal_apply (d : Fin n → ℝ) (x : V n) (i : Fin n) :
 lemma witness (d : Fin n → ℝ) (i : Fin n) (h : 0 ≤ d i) :
     d i ∈ factors (diagonal d) := by
   let x : V n := WithLp.toLp 2 (Pi.single i (1:ℝ))
-  have nx : ‖x‖ = 1 := by simp [EuclideanSpace.norm_eq,x,Pi.single_apply]
+  have nx : ‖x‖ = 1 := by simp [x]
   have hx : act (diagonal d) x = d i • x := by
     ext j
     rw [diagonal_apply]
-    by_cases hj : j = i <;> simp [x,Pi.single_apply,hj]
+    by_cases hj : j = i <;> simp [x,hj]
   exact ⟨x,nx,by rw [hx,norm_smul,nx,mul_one,Real.norm_of_nonneg h]⟩
 
 lemma result (d : Fin n → ℝ) (i j : Fin n) (hp : 0 < d i)
@@ -57,7 +57,7 @@ lemma result (d : Fin n → ℝ) (i j : Fin n) (hp : 0 < d i)
 def D : M 2 := diagonal ![300,3]
 theorem product : condition D 100 ∧ condition (Dᵀ * D) 10000 ∧ condition D⁻¹ 100 := by
   have eq : Dᵀ * D = diagonal ![(90000:ℝ),9] := by
-    rw [D,transpose_diagonal,diagonal_mul_diagonal]
+    rw [D,diagonal_transpose,diagonal_mul_diagonal]
     congr 1
     ext i
     fin_cases i <;> norm_num
@@ -68,8 +68,11 @@ theorem product : condition D 100 ∧ condition (Dᵀ * D) 10000 ∧ condition D
     fin_cases i <;> fin_cases j <;> norm_num [Matrix.diagonal_apply,Matrix.one_apply]
   rw [eq,inv]
   refine ⟨?_,?_,?_⟩
-  · simpa [D] using result ![300,3] 1 0 (by norm_num) (by intro k;fin_cases k <;> norm_num)
-  · simpa using result ![90000,9] 1 0 (by norm_num) (by intro k;fin_cases k <;> norm_num)
+  · unfold D
+    convert result ![300,3] 1 0 (by norm_num) (by intro k;fin_cases k <;> norm_num) using 1
+    norm_num
+  · convert result ![90000,9] 1 0 (by norm_num) (by intro k;fin_cases k <;> norm_num) using 1
+    norm_num
   · convert result ![1/300,1/3] 0 1 (by norm_num) (by intro k;fin_cases k <;> norm_num) using 1
     norm_num
 

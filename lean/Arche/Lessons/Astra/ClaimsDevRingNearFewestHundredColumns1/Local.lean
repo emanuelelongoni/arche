@@ -42,7 +42,7 @@ theorem m4 :
   have alone (n : ℤ) (h : ¬ n ∣ 1) : AddSubgroup.closure ({n} : Set ℤ) ≠ ⊤ := by
     intro ht
     have le : AddSubgroup.closure ({n} : Set ℤ) ≤ AddSubgroup.zmultiples n :=
-      AddSubgroup.closure_le.mpr (Set.singleton_subset_iff.mpr (Int.mem_zmultiples_iff.mpr dvd_rfl))
+      (AddSubgroup.closure_le _).mpr (Set.singleton_subset_iff.mpr (Int.mem_zmultiples_iff.mpr dvd_rfl))
     rw [ht] at le
     exact h (Int.mem_zmultiples_iff.mp (le (show (1 : ℤ) ∈ (⊤ : AddSubgroup ℤ) from trivial)))
   refine ⟨?_, alone 2 (by decide), alone 3 (by decide), ?_⟩

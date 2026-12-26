@@ -130,7 +130,7 @@ lemma border_empty (H : Dual S D) {f : Finset α → Bit} (h : ∀ e ∈ D, bord
     S.twice e hc ⟨t,ht,het⟩, CharTwo.two_nsmul]
 
 /-- A square restriction with zero kernel realizes every labeling. -/
-lemma solve {X Y : Type*} [DecidableEq X] (A : Finset X) (B : Finset Y)
+lemma solve {X Y : Type*} [DecidableEq X] [DecidableEq Y] (A : Finset X) (B : Finset Y)
     (hc : A.card = B.card) (L : (X → Bit) → Y → Bit)
     (sub : ∀ a b y, L (a - b) y = L a y - L b y)
     (ker : ∀ a, (∀ x, x ∉ A → a x = 0) → (∀ y ∈ B, L a y = 0) → ∀ x ∈ A, a x = 0)
@@ -138,7 +138,7 @@ lemma solve {X Y : Type*} [DecidableEq X] (A : Finset X) (B : Finset Y)
   let extn (a : A → Bit) (x : X) := if h : x ∈ A then a ⟨x,h⟩ else 0
   let g (a : A → Bit) (y : B) := L (extn a) y
   have hg : Function.Bijective g := by
-    refine (Fintype.bijective_iff_injective_and_card g).mpr ⟨?_, by simp [Fintype.card_fun,hc]⟩
+    refine (Fintype.bijective_iff_injective_and_card g).mpr ⟨?_, by simp [hc]⟩
     intro a b hab
     have hz := ker (extn a - extn b) (fun x hx => by simp [extn,hx]) (by
       intro y hy
@@ -175,5 +175,71 @@ lemma match_border (H : Dual S D) (u : Finset α → Bit) :
       intro a ha h t ht
       rw [dual_constant H h t (mem_erase.mp ht).2 r hr, ha r (notMem_erase _ _)]) u
   exact ⟨f,h⟩
+
+def combination (C : Finset (Finset α)) (L : Finset α → Finset α → Bit)
+    (c : Finset α → Bit) (e : Finset α) := ∑ d ∈ C, c d * L d e
+
+lemma combine_round {C : Finset (Finset α)} {L : Finset α → Finset α → Bit}
+    (h : ∀ d ∈ C, Round S (L d)) (c : Finset α → Bit) : Round S (combination C L c) := by
+  intro v hv
+  unfold incidence combination
+  rw [sum_comm]
+  apply Finset.sum_eq_zero
+  intro d hd
+  rw [← mul_sum, show ∑ e ∈ S.E.filter (v ∈ ·), L d e = 0 from h d hd v hv, mul_zero]
+
+/-- The calm edges index fundamental rounds. A binary combination of them
+is a border only with zero coefficients, and every round differs from one
+such combination by a border. Values outside the surface are immaterial. -/
+theorem halves_loops (H : Primal S T) (G : Dual S D) (dis : Disjoint T D) :
+    let C := S.E \ (T ∪ D)
+    (C.card : ℤ) = 2 - S.chi ∧
+    ∃ L : Finset α → Finset α → Bit,
+      (∀ d ∈ C, Round S (L d) ∧ ∀ e ∈ S.E, e ∉ T → L d e = if d = e then 1 else 0) ∧
+      (∀ c f, (∀ e ∈ S.E, combination C L c e = border S f e) → ∀ d ∈ C, c d = 0) ∧
+      (∀ a, Round S a → ∃ c f, ∀ e ∈ S.E, a e = combination C L c e + border S f e) := by
+  let C := S.E \ (T ∪ D)
+  have hc : C.card + (T.card + D.card) = S.E.card := by
+    rw [← card_union_of_disjoint dis]
+    exact card_sdiff_add_card_eq_card (union_subset H.edges G.edges)
+  have hsize : (C.card : ℤ) = 2 - S.chi := by
+    unfold Surface.chi
+    have := H.size
+    have := G.size
+    omega
+  choose L hl hL using fun d : Finset α => close H (fun e => if d = e then 1 else 0)
+  have val (c : Finset α → Bit) (e : Finset α) (he : e ∉ T) :
+      combination C L c e = if e ∈ C then c e else 0 := by
+    unfold combination
+    simp_rw [fun d => hL d e he]
+    simp
+  have zero (c : Finset α → Bit) (e : Finset α) (he : e ∈ D) :
+      combination C L c e = 0 := by
+    rw [val c e (fun ht => disjoint_left.mp dis ht he)]
+    simp [C,he]
+  refine ⟨hsize,L,fun d _ => ⟨hl d,fun e _ => hL d e⟩,?_,?_⟩
+  · intro c f h d hd
+    have hz := border_empty G (f := f) fun e he => (h e (G.edges he)).symm.trans (zero c e he)
+    obtain ⟨he,hnot⟩ := mem_sdiff.mp hd
+    have ha := (h d he).trans (hz d he)
+    rw [val c d (fun ht => hnot (mem_union_left _ ht)),ite_eq_left hd] at ha
+    exact ha
+  · intro a ha
+    obtain ⟨f,hf⟩ := match_border G a
+    let c := a - border S f
+    have hr : Round S (c - combination C L c) := by
+      intro v hv
+      unfold c
+      rw [inc_sub,inc_sub,ha v hv,border_round S f v hv,
+        combine_round (C := C) (L := L) (fun d _ => hl d) _ v hv,sub_self,sub_self]
+    have rem := tree_empty H hr (by
+      intro e he ht
+      rw [Pi.sub_apply]
+      by_cases hd : e ∈ D
+      · rw [zero c e hd]
+        simp [c,hf e hd]
+      · rw [val c e ht, ite_eq_left (mem_sdiff.mpr ⟨he,by simp [ht,hd]⟩), sub_self])
+    refine ⟨c,f,fun e he => ?_⟩
+    exact sub_eq_iff_eq_add.mp (sub_eq_zero.mp (rem e he))
 
 end Arche.Lessons.Astra.TreatisesHalvesZero.Loops

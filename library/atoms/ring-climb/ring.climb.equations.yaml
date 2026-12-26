@@ -1,0 +1,18 @@
+id: ring.climb.equations
+kind: statement
+cluster: ring-climb
+status: draft
+title: Finitely many of the equations say everything
+gist: From any set of polynomial equations in finitely many unknowns one can choose finitely many with the same
+  solutions.
+body: Let $R$ be a commutative Noetherian ring, $n\ge0$, and let $S$ be any set of polynomials in $R[x_1,\dots,x_n]$.
+  There is a finite subset $T\subseteq S$ that generates the same ideal as $S$. If $L$ is a commutative ring with
+  a ring homomorphism $R\to L$, then the common zeros of $T$ in $L^n$ are the common zeros of $S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.finitely-many
+  capability: read
+  reason: Polynomials in finitely many variables over a Noetherian ring form a Noetherian ring.

@@ -1,0 +1,30 @@
+id: geo.circles.invariant
+kind: statement
+cluster: geo-circles
+status: draft
+title: A number that two circles keep
+gist: A number made from two radii and the distance of the centres changes at most its sign under an inversion,
+  and tells whether the circles cross, touch or miss each other.
+body: |-
+  Let $K$ and $K'$ be different circles in the plane with the centres $c,c'$ and the radii $s,s'$. Let $\delta=|c-c'|$ and
+  $$g(K,K')=\frac{s^2+s'^2-\delta^2}{2ss'} .$$
+
+  (a) Let $I$ be the inversion in a circle with a centre $o$ that lies neither on $K$ nor on $K'$. Then $g(I(K),I(K'))$ is $-g(K,K')$ if $o$ lies inside one of the circles $K,K'$ and outside the other, and $g(K,K')$ if not.
+
+  (b) We have
+  $$g^2-1=\frac{\bigl((s-s')^2-\delta^2\bigr)\bigl((s+s')^2-\delta^2\bigr)}{4s^2s'^2}.$$
+  The circles have two common points if $|g|<1$, one if $|g|=1$ and none if $|g|>1$. If $g>1$, one of them lies inside the other. If $g<-1$, each lies outside the other.
+
+  (c) If $p$ is a common point of $K$ and $K'$ and $\theta$ is the angle at $p$ between the segments from $p$ to $c$ and from $p$ to $c'$, then $g=\cos\theta$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: It gives the centre and the radius of the image of a circle.
+relations:
+- relation: specialises
+  target: geo.inversion.touching
+  reason: The same number is there an inner product, and lines are included.

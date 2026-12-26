@@ -114,6 +114,57 @@ theorem criterion : Unique (p := p) (G := G) (H := H) := by
   obtain ⟨k⟩ := inversion i j hi hj neg
   exact ⟨⟨(f.trans k).trans g.symm⟩,⟨f⟩,⟨g.trans k.symm⟩⟩
 
+private lemma cyclicPair (p : ℕ) [NeZero p] : ∃ a b : C (4*p), Pair p a b 1 := by
+  let g := Multiplicative.ofAdd (1 : ZMod (4*p))
+  have og : orderOf g = 4*p := ZMod.addOrderOf_one _
+  refine ⟨g^4,g^p,Nat.card_zmod _,?_,?_,?_⟩
+  · rw [orderOf_pow_of_dvd (by decide : 4 ≠ 0) (by rw [og]; exact dvd_mul_right _ _),og,
+      Nat.mul_div_cancel_left _ (by decide)]
+  · rw [orderOf_pow_of_dvd (NeZero.ne p) (by rw [og]; exact dvd_mul_left _ _),og,
+      Nat.mul_div_cancel _ (NeZero.pos p)]
+  · rw [zpow_one,mul_comm, mul_inv_cancel_right]
+
+private lemma dicPair (p : ℕ) [NeZero p] : ∃ a b : QuaternionGroup p, Pair p a b (-1) := by
+  let x := QuaternionGroup.a (1 : ZMod (2*p)) (n := p)
+  let y := QuaternionGroup.xa (0 : ZMod (2*p)) (n := p)
+  have ox : orderOf x = 2*p := QuaternionGroup.orderOf_a_one
+  have inv : y * x * y⁻¹ = x⁻¹ := by
+    rw [mul_inv_eq_iff_eq_mul,eq_inv_mul_iff_mul_eq]
+    simp [x,y]
+  refine ⟨x^2,y,?_,?_,QuaternionGroup.orderOf_xa _,?_⟩
+  · rw [Nat.card_eq_fintype_card,QuaternionGroup.card]
+  · rw [orderOf_pow_of_dvd (by decide : 2 ≠ 0) (by rw [ox]; exact dvd_mul_right _ _),ox,
+      Nat.mul_div_cancel_left _ (by decide)]
+  · rw [← conj_pow, inv, inv_pow, zpow_neg_one]
+
+theorem exhibit (odd : p ≠ 2) (d : Pair p a b t) :
+    ((t : ZMod p) = 1 → Nonempty (G ≃* C (4*p))) ∧
+    ((t : ZMod p) = -1 → Nonempty (G ≃* QuaternionGroup p)) ∧
+    (p % 4 = 1 → orderOf (t : ZMod p) = 4 →
+      ∀ (i : (ZMod p)ˣ) (hi : orderOf i = 4), Nonempty (G ≃* F i hi)) := by
+  refine ⟨?_,?_,?_⟩
+  · intro ht
+    obtain ⟨_,_,m⟩ := cyclicPair p
+    exact same odd d m (by simpa using ht)
+  · intro ht
+    obtain ⟨_,_,m⟩ := dicPair p
+    exact same odd d m (by simpa using ht)
+  · intro mod ht i hi
+    have nz : (t : ZMod p) ≠ 0 := by
+      intro h
+      have pow := orderOf_dvd_iff_pow_eq_one.mp ht.dvd
+      rw [h,zero_pow (by decide : 4 ≠ 0)] at pow
+      exact zero_ne_one pow
+    let j := Units.mk0 _ nz
+    have hj : orderOf j = 4 := orderOf_units.symm.trans ht
+    have sq : (j.val)^2 = i.val^2 := (square j hj).trans (square i hi).symm
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp sq with eq | eq
+    · obtain ⟨_,_,m⟩ := model i hi (show (t : ZMod p) = i.val from eq)
+      exact same odd d m rfl
+    · obtain ⟨u,hu⟩ := ZMod.intCast_surjective i.val
+      obtain ⟨x,y,m⟩ := model i hi hu
+      exact (cube i j hi hj mod eq x y a b u t m d hu rfl).2.2
+
 
 end
 end Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Faithful

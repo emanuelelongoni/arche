@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Astra.AnaStepsComputation2.Leapfrog
 
 namespace Arche.Lessons.Astra.AnaStepsComputation2.Symmetric
 
@@ -104,7 +105,7 @@ private lemma perturb {F : ℝ × E → E} {x : E} (hF : ContDiffAt ℝ 1 F (0,x
 
 /-- Symmetric one-step methods have even order. The big-O on the joint
 neighbourhood of (0,x) makes the estimate uniform in the initial point. -/
-theorem certificate (f : E → E) (hf : ContDiff ℝ 1 f) (φ : ℝ → E → E)
+theorem parity (f : E → E) (hf : ContDiff ℝ 1 f) (φ : ℝ → E → E)
     (hs : Solves f φ) (F : ℝ × E → E) (hF : ∀ x, ContDiffAt ℝ 1 F (0,x))
     (h0 : ∀ x, F (0,x) = x)
     (hsym : ∀ x, ∀ᶠ h : ℝ in 𝓝 0, F (-h,F (h,x)) = x)
@@ -151,5 +152,21 @@ theorem certificate (f : E → E) (hf : ContDiff ℝ 1 f) (φ : ℝ → E → E)
   have h := tendsto_nhds_unique l lim
   rw [← two_smul ℝ, smul_eq_zero] at h
   exact hx (h.resolve_left two_ne_zero)
+
+theorem certificate :
+    (∀ (f : E → E), ContDiff ℝ 1 f → ∀ φ : ℝ → E → E, Solves f φ →
+      ∀ F : ℝ × E → E, (∀ x, ContDiffAt ℝ 1 F (0,x)) → (∀ x, F (0,x) = x) →
+      (∀ x, ∀ᶠ h : ℝ in 𝓝 0, F (-h,F (h,x)) = x) →
+      ∀ (p : ℕ) (c : E → E), Continuous c →
+      (∀ x : E, (fun z : ℝ × E => φ z.1 z.2 - F z - z.1^(p+1) • c z.2)
+        =O[𝓝 (0,x)] (fun z => z.1^(p+2))) → (∃ x, c x ≠ 0) → Even p) ∧
+    (∀ a b : E → E, ContDiff ℝ ∞ a → ContDiff ℝ ∞ b →
+      (∀ h x, Leapfrog.step a b (-h) (Leapfrog.step a b h x) = x) ∧
+      ∀ (T : ℝ) (q p : ℝ → E),
+        (∀ t ∈ Icc 0 T, HasDerivAt q (a (p t)) t) →
+        (∀ t ∈ Icc 0 T, HasDerivAt p (b (q t)) t) →
+        ∃ C : ℝ, 0 ≤ C ∧ ∀ t h : ℝ, 0 ≤ t → 0 ≤ h → t+h ≤ T →
+          ‖(q (t+h), p (t+h)) - Leapfrog.step a b h (q t,p t)‖ ≤ C*h^3) :=
+  ⟨parity,fun a b => Leapfrog.certificate a b⟩
 
 end Arche.Lessons.Astra.AnaStepsComputation2.Symmetric

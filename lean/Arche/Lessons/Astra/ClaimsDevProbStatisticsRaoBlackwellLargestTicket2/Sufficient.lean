@@ -37,8 +37,17 @@ def box (A : ℕ) (x : Tickets) : ℝ :=
 
 private lemma inBox (A : ℕ) (x : Tickets) :
     (∀ i, A < x i ∧ x i ≤ A + 10) ↔ A < least x ∧ largest x ≤ A + 10 := by
-  simp only [least, largest, lt_min_iff, max_le_iff, Fin.forall_fin_succ]
-  tauto
+  simp only [least, largest, lt_min_iff, max_le_iff]
+  constructor
+  · intro h
+    exact ⟨⟨⟨(h 0).1, (h 1).1⟩, (h 2).1, (h 3).1⟩,
+      ⟨(h 0).2, (h 1).2⟩, (h 2).2, (h 3).2⟩
+  · rintro ⟨⟨⟨a,b⟩,c,d⟩,⟨e,f⟩,g,h⟩ i
+    fin_cases i
+    · exact ⟨a,e⟩
+    · exact ⟨b,f⟩
+    · exact ⟨c,g⟩
+    · exact ⟨d,h⟩
 
 theorem which_is_sufficient :
     Factors coin heads ∧ ¬ Factors box largest ∧ Factors box extremes ∧
@@ -63,15 +72,18 @@ theorem which_is_sufficient :
   · classical
     refine ⟨fun A t => if A < t.1 ∧ t.2 ≤ A + 10 then 1/(10*9*8*7) else 0,
       fun x => if Function.Injective x then 1 else 0, ?_, ?_, ?_⟩
-    · intro A t; split <;> norm_num
-    · intro x; split <;> norm_num
+    · intro A t; dsimp only; split <;> norm_num
+    · intro x; dsimp only; split <;> norm_num
     · intro A x
       simp only [box, inBox, extremes]
       split_ifs <;> simp_all
   · intro h
     have e := cross h ⟨1/2, by norm_num⟩ ⟨1/3, by norm_num⟩
       ![true,true,true,true,true] ![true,true,true,false,false] rfl
-    norm_num [coin, heads, Fin.sum_univ_succ] at e
+    have h5 : heads ![true,true,true,true,true] = 5 := by decide
+    have h3 : heads ![true,true,true,false,false] = 3 := by decide
+    rw [coin, coin, coin, coin, h5, h3] at e
+    norm_num at e
 
 end
 end Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket2.Sufficient

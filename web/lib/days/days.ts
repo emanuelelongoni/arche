@@ -132,8 +132,8 @@ export const POSTS: Record<PostId, Post> = {
   solid: {
     id: "solid",
     family: "build",
-    title: "Three pentagons leave a gap of 36 degrees. The gap knows how large the solid will be.",
-    say: "Fold the cardboard until it closes, and turn it about. At every corner three pentagons meet.",
+    title: "Three pentagons leave a gap of 36 degrees. The gap knows how many corners the solid will have.",
+    say: "Fold the cardboard until it closes, and turn it about. At every corner it is the same: three pentagons meet.",
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.grp.actions.orbit-counting.colourings", "cycles", "How many necklaces, bracelets and coloured cubes are there?", "Take a finished solid in your hand and turn it. Which colourings look the same?"),

@@ -47,12 +47,12 @@ export function Corner() {
       <p role="status">
         {c.gap > 0 ? (
           <>
-            The gap is {c.gap}°, and 720 ÷ {c.gap} = {c.corners}. So {c.corners} corners, {c.faces} faces: {c.name}.
+            The gap is {c.gap}°, and 720 ÷ {c.gap} = {c.corners}. If every corner is like this one, the solid has {c.corners} corners and {c.faces} faces: {c.name}.
           </>
         ) : c.gap === 0 ? (
-          <>No gap. The cards lie flat, and one can go on for ever: a floor of tiles, and no solid.</>
+          <>No gap. The cards lie flat, and one can tile a whole floor in this way, but build no corner of a solid.</>
         ) : (
-          <>{-c.gap}° too much. The cards must bulge up and down like a saddle, and never close to a ball.</>
+          <>{-c.gap}° too much. The cards must go up and down like a saddle. With every corner like this one they never close to a ball.</>
         )}
       </p>
     </figure>

@@ -90,7 +90,7 @@ export default function Solid({ post }: PostProps) {
   }, []);
   const held = useRef<[number, number] | null>(null);
   const spin = (dx: number, dy: number) => setView((v) => ({ ...v, yaw: v.yaw + dx, pitch: v.pitch + dy }));
-  const closed = view.part >= 0.995;
+  const closed = view.part === 1;
   return (
     <Stage
       post={post}
@@ -100,7 +100,7 @@ export default function Solid({ post }: PostProps) {
           ref={canvas}
           tabIndex={0}
           role="img"
-          aria-label={closed ? "A solid of twelve pentagons, closed. Turn it by dragging, or with the arrow keys." : "Twelve pentagons of cardboard, joined at their edges and partly folded. Turn them by dragging, or with the arrow keys."}
+          aria-label={closed ? "A solid of twelve pentagons, closed. Turn it by dragging, or with the arrow keys." : `Twelve pentagons of cardboard, joined at their edges and ${view.part ? "partly folded" : "lying flat"}. Turn them by dragging, or with the arrow keys.`}
           onPointerDown={(e) => ((held.current = [e.clientX, e.clientY]), e.currentTarget.setPointerCapture(e.pointerId))}
           onPointerMove={(e) => {
             if (!held.current) return;

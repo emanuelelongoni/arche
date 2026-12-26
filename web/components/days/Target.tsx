@@ -4,7 +4,7 @@ import { useState } from "react";
 import { towards } from "../../lib/days/target";
 
 const AFTER = [10, 100, 1000, 10000];
-const amount = (x: number) => x.toFixed(4).replace("-", "−");
+const amount = (x: number) => x.toFixed(4).replace(/^-(?=0\.0000$)/, "").replace("-", "−");
 
 /** Any amount one likes, from the same payments. */
 export function Target() {

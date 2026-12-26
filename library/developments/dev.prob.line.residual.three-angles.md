@@ -111,13 +111,13 @@ $$T = \frac{a_0^{\mathsf T}\varepsilon}{s\,\|a_0\|} = \frac{Z}{s/\sigma} .$$
 
 What is the law of this number? Multiply all errors by $10$. Then $Z$ is the same as before, and $s$ and $\sigma$ are both ten times as large. *So the law of $T$ does not depend on $\sigma$.* It depends only on the number $k = n - r$ of degrees of freedom: $Z$ is standard normal, $\frac{ks^2}{\sigma^2}$ is the sum of the squares of $k$ standard normal variables, and by the last theorem all of them are independent. One can put this law in a table, once and for all.
 
-It is called the *$t$ law* with $k$ degrees of freedom. William Gosset found it in 1908, when he worked for a brewery, and published it under the name Student. In this table stands the number $c$ for which $T$ lies between $-c$ and $c$ with the chance $0.95$:
+It is called the *$t$ law* with $k$ degrees of freedom. William Gosset found it in 1908, when he worked for a brewery, and published it under the name Student. In this table stands a number $c$ for which $T$ lies between $-c$ and $c$ with the chance $0.95$, up to an error of less than $0.001$:
 
 | $k$ | $1$ | $2$ | $3$ | $4$ | $10$ | $30$ | $\sigma$ known |
 |---|---|---|---|---|---|---|---|
 | $c$ | $12.71$ | $4.30$ | $3.18$ | $2.78$ | $2.23$ | $2.04$ | $1.96$ |
 
-For the slope we have $k = 3$. With the chance $0.95$, up to the rounding of the table, the error of the slope is at most $3.18 \cdot s\|a_0\| \approx 3.18 \cdot 0.35 \approx 1.1$. So we answer: *the slope lies between $-0.3$ and $1.9$*. The method, used with the exact number $c$, is right with the chance $0.95$, [whatever the true line and the true $\sigma$ are][^level].
+For the slope we have $k = 3$. With the chance $0.95$, up to this small error, the error of the slope is at most $3.18 \cdot s\|a_0\| \approx 3.18 \cdot 0.35 \approx 1.1$. So we answer: *the slope lies between $-0.3$ and $1.9$*. The method, used with the exact number $c$, is right with the chance $0.95$, [whatever the true line and the true $\sigma$ are][^level].
 
 [^level]: The chance belongs to the method, before the data are there. For the one interval from $-0.3$ to $1.9$ the model contains no chance. The true slope either lies in it or not.
 

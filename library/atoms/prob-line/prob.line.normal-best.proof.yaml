@@ -50,8 +50,8 @@ steps:
   output: Along this line $E_{\beta_t}(S)=\lambda^{\mathsf T}\beta+t$.
   title: One line of parameters
 - id: s2
-  output: The laws of $Y$ for the parameters $\beta_t$ satisfy the conditions of [[prob.statistics.cramer-rao]], and
-    their information at every $t$ is $\frac{|u|^2}{\sigma^2}$.
+  output: The laws of $Y$ for the parameters $\beta_t$ satisfy the conditions of [[prob.statistics.cramer-rao]],
+    and their information at every $t$ is $\frac{|u|^2}{\sigma^2}$.
   title: The information on this line
 - id: s3
   output: The theorem holds.
@@ -72,3 +72,9 @@ hypotheses:
 - hypothesis: The number is estimable
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/ProbLine1/NormalBest.lean
+  declaration: Arche.Lessons.Astra.ProbLine1.NormalBest.normal_best
+  scope: All measurable unbiased estimators with finite second moments, all parameter values and arbitrary least
+    squares choices. Gaussian shifts along the estimable direction with explicit differentiation bounds and Cramer-Rao,
+    including the zero functional.

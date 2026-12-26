@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  By [[prob.families.logistic]] there is a greatest value if and only if the data are not separated. Here it is enough to add one answer $1$ at $x=1$ and one answer $0$ at $x=4$. A program that looks for the maximum of separated data stops at some large $b$ that says more about the program than about the data.
+  By [[prob.families.logistic]] there is a greatest value if and only if the data are not separated. Here it is enough to add one answer $1$ at $x=1$ and one answer $0$ at $x=4$. A program that improves the curve step by step, and stops when the gain becomes small, may report a large $b$. This number says more about the rule for stopping than about the data.
 source:
   path: docs/proposals/coverage/README.md
   original: true
@@ -22,3 +22,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/ProbFamilies2/Clear.lean
+  declaration: Arche.Lessons.Astra.ProbFamilies2.Clear.witness
+  scope: Strict separation, all four observed probabilities and limits, product below one, strict increase on the
+    centered line, arbitrarily better fits and nonattainment. The signed two-column log-likelihood criterion gives
+    attainment after the two additions. No assertion about a numerical program.

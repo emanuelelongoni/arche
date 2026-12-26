@@ -19,7 +19,11 @@
     scope: "Proves the pair a,b costs 5 and has worth 30 and no feasible subset of the five readings has larger worth."
 - id: m3
   place: '"May one look again?"'
-  claim: For independent standard normal errors the chance that |S_n| >= 1.96 sqrt(n) for some n from 1 to 10 lies between 0.185 and 0.195, and for some n from 1 to 100 between 0.365 and 0.375. (Numerical integration gives 0.19334 and 0.37360.)
+  claim: For independent standard normal errors let q(n, k, x) be the chance that a sum which stands at x after k steps stays
+    strictly inside the borders +-1.96 sqrt(j) at each of the next n steps j = k+1, ..., k+n. Then q(0, k, x) = 1, and
+    q(n+1, k, x) is the mean of q(n, k+1, x+Z) on the event |x+Z| < 1.96 sqrt(k+1), for a standard normal Z. So the chance that
+    |S_j| >= 1.96 sqrt(j) for some j from 1 to n is 1 - q(n, 0, 0). (Numerical integration of this formula gives 0.19334 for
+    n = 10 and 0.37360 for n = 100. These two numbers are computed and not proved.)
   lean:
     path: lean/Arche/Developments/SevenInAThousand/Claim3.lean
     declaration: Arche.Developments.SevenInAThousand.Claim3.certificate
@@ -30,7 +34,7 @@
   claim: For k > 0, positive chances p0, p1, p2 on a finite set and A = {p1 >= k p0}, if p2/p0 is a strictly increasing function
     of p1/p0, then p0(B) <= p0(A) implies p1(B) <= p1(A) and p2(B) <= p2(A); and p0(A) <= 1/k.
   lean:
-    path: lean/Arche/Developments/SevenInAThousand/Claim4.lean
-    declaration: Arche.Developments.SevenInAThousand.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand1/Rivals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Rivals.rivals
+    scope: "Both power comparisons and the size bound for positive k, including empty A. Strict order preservation suffices without equal ratios at ties. Only p1 needs normalization."

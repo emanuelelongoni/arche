@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* For tosses until the third tail the chance is $\frac{67}{2048}$.  There are at least nine heads before the third tail if and only if the first eleven tosses contain at most two tails. The chance is $2^{-11}(1+11+55)$.
 
-  *Step 3.* The posterior is the same for both plans.  Each single sequence with nine heads and three tails has the chance $\theta^9(1-\theta)^3$. For the first plan the report has the chance $\binom{12}3\theta^9(1-\theta)^3$, and for the second one $\binom{11}2\theta^9(1-\theta)^3$, because the last toss must be a tail. A factor that does not contain $\theta$ cancels in the posterior density. $\blacksquare$
+  *Step 3.* The posterior is the same for both plans.  Each single sequence with nine heads and three tails has the chance $\theta^9(1-\theta)^3$. For the first plan the numbers nine and three alone have the chance $\binom{12}3\theta^9(1-\theta)^3$. For the second plan they have the chance $\binom{11}2\theta^9(1-\theta)^3$, because the last toss must be a tail. If the last tail is counted as a part of the report for the first plan too, then its chance is $\binom{11}2\theta^9(1-\theta)^3$ for both. A factor that does not contain $\theta$ cancels in the posterior density. $\blacksquare$
 
   *Remarks*
 
@@ -49,3 +49,8 @@ steps:
 - id: s3
   output: The posterior is the same for both plans.
   title: Constant factors cancel
+lean:
+  path: lean/Arche/Lessons/Astra/ProbEvidence3/Plans.lean
+  declaration: Arche.Lessons.Astra.ProbEvidence3.Plans.two_plans
+  scope: Proves both exact tail probabilities, decimal bounds, threshold comparisons and posterior equality for
+    every prior on (0,1). Covers both counts alone and counts with a final tail as data for twelve tosses.

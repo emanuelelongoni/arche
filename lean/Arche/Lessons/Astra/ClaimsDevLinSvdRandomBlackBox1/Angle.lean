@@ -102,7 +102,7 @@ lemma extremes {s : ℝ} (hs : 0 < s) (h1 : s < 1) (t : ℝ) :
   have bot : den (s^2) t - s^2 = (1 - s^2) * cos t ^ 2 := by
     unfold den
     linear_combination s^2 * sin_sq_add_cos_sq t
-  rw [squared hs, le_div_iff₀ hd, div_le_iff₀ hd, div_eq_iff hd, div_eq_iff hd, one_mul]
+  rw [squared hs, le_div_iff₀ hd, div_le_iff₀ hd, div_eq_iff hd.ne', div_eq_iff hd.ne', one_mul]
   have sp := sq_pos_of_pos hs
   refine ⟨?_, ?_, ?_, ?_⟩
   · nlinarith [mul_nonneg h.le (sq_nonneg (sin t))]

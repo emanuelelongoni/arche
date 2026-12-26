@@ -50,7 +50,7 @@ theorem samples (A : Matrix (Fin m) (Fin n) ℝ) (hk : k ≤ A.rank) :
         ext1 j
         simp [Fin.init]
       rw [e]
-      exact ⟨hh, by simpa using avoid⟩
+      exact ⟨hh, by simpa [E] using avoid⟩
     filter_upwards [(split_row (gauss (Fin n)) (Fin.last k)).quasiMeasurePreserving.ae key] with g hg
     have e : (Fin.snoc (fun j => g ((Fin.last k).succAbove j)) (g (Fin.last k)) :
         Fin (k+1) → Fin n → ℝ) = g := by
@@ -76,7 +76,8 @@ theorem certificate (A : Matrix (Fin m) (Fin n) ℝ) (hk : A.rank = k) :
   refine ⟨B.toMatrix', ?_, fun i => ?_⟩
   · intro h
     apply hf
-    ext x
+    apply LinearMap.ext
+    intro x
     have b : B x = 0 := by rw [← LinearMap.toMatrix'_mulVec, h, zero_mulVec]
     exact congrFun b ⟨0,pos⟩
   · rw [LinearMap.toMatrix'_mulVec]

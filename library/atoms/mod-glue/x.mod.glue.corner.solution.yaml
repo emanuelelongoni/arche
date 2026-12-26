@@ -3,8 +3,8 @@ kind: solution
 cluster: mod-glue
 status: draft
 title: One number, two numbers, no common eigenvalue
-gist: The first corner can be cleared exactly for t = 0, the second for a+d = 0 and c = 0, and all corners can be
-  cleared exactly if the two blocks have no common eigenvalue.
+gist: The first corner can be cleared exactly for t = 0, the second for a+d = 0 and c = 0, and over the complex
+  numbers all corners can be cleared exactly if the two blocks have no common eigenvalue.
 body: |-
   *The answer*
 
@@ -44,3 +44,10 @@ steps:
 - id: s3
   output: We have $u'=Ax+Xy-YBy=Au+(AY+X-YB)y=Au$.
   title: Differential equations
+lean:
+  path: lean/Arche/Lessons/Next/N9Extensions/CornerSolution.lean
+  declaration: Arche.Lessons.Next.N9Extensions.CornerSolution.solution
+  scope: (a) and (b) over any field, with the matrices Z, the commutant p+qN, the traces and the dimension 2 of
+    the space of the classes. (c) For x and y differentiable on the real line u = x-Yy satisfies u' = Au, and every
+    corner can be cleared exactly if A and B have no common eigenvalue; as in the prose this uses x.lin.bilinear.equation
+    (b), certified in First/L2Tensors/Equation.lean.

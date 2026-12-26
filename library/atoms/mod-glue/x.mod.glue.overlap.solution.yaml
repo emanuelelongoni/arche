@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* A polynomial that $x$ and $y$ divide is divisible by $xy$. So $(x)\cap(y)=(xy)$, and by [[mod.glue.common]] the first module is $0$. For $I=J=(x,y)$ it is $I/I^2$. The classes of $x$ and $y$ form a basis over $K$, so the dimension is $2$.
 
-  *Step 3.* Both $I$ and $J$ kill $(I\cap J)/IJ$, because $I(I\cap J)\subseteq IJ$ and $J(I\cap J)\subseteq IJ$. So $I+J=R$ kills it, and it is $0$.
+  *Step 3.* Both $I$ and $J$ kill $(I\cap J)/IJ$, because $I(I\cap J)\subseteq IJ$ and $J(I\cap J)\subseteq IJ$. So $I+J=R$ kills it, and it is $0$. By [[mod.glue.common]] it is isomorphic to $\operatorname{Tor}_1(R/I,R/J)$, so this is $0$ as well.
 
   *Step 4.* By [[mod.glue.six-left]] and the symmetry in [[mod.glue.common]] we have $\operatorname{Tor}_1(M,C)\cong\operatorname{Tor}_1(C,M)=0$. So by exactness the map is injective. $\blacksquare$
 source:
@@ -49,3 +49,11 @@ steps:
 - id: s4
   output: By [[mod.glue.six-left]] and the symmetry in [[mod.glue.common]] we have $\operatorname{Tor}_1(M,C)\cong\operatorname{Tor}_1(C,M)=0$.
   title: A flat quotient
+lean:
+  path: lean/Arche/Lessons/Next/N9Extensions/Overlap.lean
+  declaration: Arche.Lessons.Next.N9Extensions.Overlap.overlap
+  scope: All four parts. (a) is stated with remainders and divisibility of natural numbers. In (b) Tor_1 is 0 for
+    the axes; for the origin it has dimension 2 over K, with a basis that goes to the classes of x and y in I/I^2.
+    (c) and (d) follow the prose. Tor_1 is computed by an arbitrary projective resolution. That an element of (x,y)
+    without linear part lies in the square is taken from Mathlib's description of the powers of the ideal of the
+    variables.

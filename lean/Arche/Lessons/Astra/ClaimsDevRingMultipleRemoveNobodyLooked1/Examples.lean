@@ -54,4 +54,29 @@ theorem critical_cubic (q : ℚ) :
     · exact ⟨1, X+2, by simp only [Rat.cast_ofNat, map_one, map_ofNat]; ring⟩
     · exact ⟨-1, X-2, by simp only [Rat.cast_neg, Rat.cast_ofNat, map_neg, map_one, map_ofNat]; ring⟩
 
+
+theorem binary :
+    let f : (ZMod 2)[X] := X^5 + X^3
+    f = X^3 * (X+1)^2 ∧ derivative f = X^4 + X^2 ∧
+    derivative f ∣ f ∧ f = derivative f * X ∧ f / derivative f = X := by
+  intro f
+  have two : (2 : (ZMod 2)[X]) = 0 := by
+    rw [← map_ofNat C 2, show (2 : ZMod 2) = 0 by decide, map_zero]
+  have e : derivative f = X^4 + X^2 := by
+    rw [show f = X^5 + X^3 from rfl, map_add, derivative_pow, derivative_pow, derivative_X]
+    norm_num
+    rw [show (5 : ZMod 2) = 1 by decide, show (3 : ZMod 2) = 1 by decide, map_one]
+    ring
+  have d : f = derivative f * X := by rw [e]; unfold f; ring
+  refine ⟨?_, e, ⟨_, d⟩, d, ?_⟩
+  · unfold f
+    linear_combination -X^4 * two
+  · have nz : derivative f ≠ 0 := by
+      rw [e]
+      intro h
+      have hh := congrArg (fun p : (ZMod 2)[X] => p.coeff 4) h
+      simp [coeff_X_pow] at hh
+    apply mul_left_cancel₀ nz
+    exact (EuclideanDomain.mul_div_cancel' nz ⟨_, d⟩).trans d
+
 end Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.Examples

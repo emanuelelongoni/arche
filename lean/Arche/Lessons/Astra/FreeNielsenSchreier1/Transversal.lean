@@ -5,6 +5,7 @@ import Arche.Lessons.Astra.FreeNielsenSchreier1.Walks
 namespace Arche.Lessons.Astra.FreeNielsenSchreier1.Transversal
 
 open FreeGroup SimpleGraph Action
+open Arche.Lessons.GroupProofs.FreeWords1.Shared
 open Arche.Lessons.GroupProofs.FreeUniversal2.CoreGraphs
 open Arche.Lessons.GroupProofs.FreeGraphs1.SchreierBasis
 open Arche.Lessons.GroupProofs.FreeWords2.WalkInTree

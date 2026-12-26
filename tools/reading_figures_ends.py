@@ -150,3 +150,65 @@ if reading("dev.ana.ends.tones.half-turns"):
         f.path(f"M{x0} {n1(y0 + a / 3)}H{x0 + a}M{x0} {n1(y0 + 2 * a / 3)}H{x0 + a}", "x")
         for i, c in enumerate("+−+"):
             f.text(x0 + a / 2, y0 + a * (2 * i + 1) / 6 + 6, c)
+
+if reading("dev.ana.ends.basis.turned-round"):
+    with Fig("two", 300) as f:
+        g = Graph(f, 28, 118, 200, 320)
+        g.line(0, 0, 1, 0)
+        b = 8 / math.pi ** 3  # the share of x(1 - x) in sin(pi x)
+        g.curve(lambda x: x * (1 - x), 0, 1, "h"); g.curve(lambda x: b * math.sin(math.pi * x), 0, 1, "x")
+        g = Graph(f, 28, 270, 200, 92)
+        g.line(0, 0, 1, 0); g.line(0, 1, 1, 1, "h")
+        g.curve(lambda x: sum(4 / (n * math.pi) * math.sin(n * math.pi * x) for n in range(1, 10, 2)), 0, 1, "x", 160)
+        g.dot(0, 0, "a"); g.dot(1, 0, "a")
+    with Fig("give", 226) as f:
+        t = lambda x: math.log(1 + 7 * x)
+        d = lambda x: t(x) * (math.log(8) - t(x)) / math.log(8)
+        g = Graph(f, 28, 150, 200, 230)
+        pts = [g.at(i / 100, d(i / 100)) for i in range(101)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", "wash")
+        trace(f, pts, "l"); g.line(0, 0, 1, 0)
+        g.text(0, 0, "floor", 4, 20, size=13); g.text(1, 0, "ceiling", -8, 20, size=13)
+        total, tones = 9 / 7 - 2 / math.log(8), (5.0346, 20.519, 46.346, 82.509)
+        assert sum(1 / x for x in tones) < total
+        x, y, unit = 28, 196, 200 / total
+        f.raw(f'<rect class="l" fill="none" x="{x}" y="{y}" width="200" height="16"/>')
+        for i, lam in enumerate(tones):
+            f.path(f"M{n1(x)} {y}H{n1(x + unit / lam)}V{y + 16}H{n1(x)}Z", "wash" if i % 2 == 0 else "l", ' fill="none"' if i % 2 else "")
+            x += unit / lam
+
+
+def chain(z):
+    """The function of the hanging chain, the sum of (-z)^n / (n!)^2."""
+    total, term, n = 1.0, 1.0, 0
+    while abs(term) > 1e-17 or n < abs(z):
+        n += 1
+        term *= -z / n ** 2
+        total += term
+    return total
+
+
+if reading("dev.ana.ends.singular.hanging-chain"):
+    zeros = (1.4457964907, 7.6178155859, 18.7217516977, 34.7600711066)
+    assert all(abs(chain(z)) < 1e-8 for z in zeros)
+    with Fig("swings", 236) as f:
+        for left, z, size in ((40, zeros[0], 26), (128, zeros[1], 26), (214, zeros[2], 26)):
+            g = Graph(f, left, 218, 200, size, upright=True)
+            g.line(0, 0, 1, 0, "h", DASH)
+            trace(f, [g.at(i / 160, chain(z * i / 160)) for i in range(161)], "l")
+            g.dot(1, 0, "a", 3.6)
+            g.line(1, -.75, 1 - 1 / z, -.75, "x"); g.dot(1, -.75, "x", 2.4); g.dot(1 - 1 / z, -.75, "x", 4)
+    with Fig("nail", 160) as f:
+        g = Graph(f, 28, 130, 200, 105)
+        g.line(0, 0, 1, 0)
+        for e in (1e-1, 1e-3, 1e-6):
+            h = lambda x: 1 - math.log(1 + x / e) / math.log(1 + 1 / e)
+            trace(f, [g.at((i / 200) ** 4, h((i / 200) ** 4)) for i in range(201)], "l")
+        g.dot(0, 1, "x"); g.dot(1, 0, "a")
+        g.text(0, 0, "0", 0, 20, size=13); g.text(1, 0, "1", 0, 20, size=13)
+    with Fig("curve", 176) as f:
+        g = Graph(f, 26, 100, 5.7, 78)
+        g.line(0, 0, 36, 0)
+        trace(f, [g.at((i / 200) ** 2 * 36, chain((i / 200) ** 2 * 36)) for i in range(201)], "l")
+        for i, z in enumerate(zeros):
+            g.dot(z, 0, "x", 3.4); g.text(z, 0, "_μ_" + "₁₂₃₄"[i], 9 if i % 2 == 0 else 2, -10 if i % 2 else 20, size=13)

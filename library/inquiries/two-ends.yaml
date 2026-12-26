@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: melody
+  title: A string for your melody
+  question: |-
+    An even string that is held at both ends has the frequencies $1, 2, 3, \dots$, up to a factor. You are the maker of the string now. Which tones can you give it?
+
+    1. Begin with a string that has no mass itself and carries two small equal beads. It has only two tones. Write down the forces, find the tones, and place the beads so that the second frequency is $1.5$ times the first one. Which ratios can you reach?
+    2. Now take a string with the pull $1$ whose mass per length changes from place to place, but always lies between $1$ and $2$. Between which bounds must $\frac{\lambda_2}{\lambda_1}$ lie? Then calculate some such strings by shooting from one end. How close do you come to your bounds?
+    3. Write a program that changes a string a little at a time, until its first three frequencies are the ones you want. Choose three, and make the string. Is it the only one?
+    4. Find two different strings with exactly the same tones. Then think about how much more one would have to hear in order to know the string.
+  good:
+    - "The equations for the beads come from the balance of forces, and small angles are named as an assumption."
+    - "The bounds in the second part are proved, and the strings that were calculated are compared with them."
+    - "For the program it is said how the tones were calculated, and how large the error may be."
+    - "What was proved and what was only seen on the screen are kept apart."
+  note: |-
+    If both beads have the distance $a$ from their end of a string of length $1$, and $b = 1 - 2a$ is the distance between them, then $\frac{\lambda_2}{\lambda_1} = 1 + \frac{2a}b$.
+  why: |-
+    *The question turned round.* From a string to its tones there is a way that always works. From the tones back to a string there is a whole field of mathematics.
+- id: network
+  title: Push here, measure there
+  question: |-
+    For a rope it does not matter if one pushes at $s$ and measures at $x$, or the other way round. Where else is this true, and where is it false?
+
+    1. A walker goes about on finitely many places. From $x$ they go to $y$ with the chance $P(x, y)$. Some places are homes, where the walker stops, and from every place a home can be reached. Let $g(x, s)$ be the mean number of visits to $s$ before that, for a walker who starts at $x$. Suppose that there are positive numbers $m(x)$ with $m(x)P(x, y) = m(y)P(y, x)$ for all places. Show that $m(x)\,g(x, s) = m(s)\,g(s, x)$ for all places that are not homes.
+    2. Let $m$ exist as in the first part. What does this mean for a net of wires, where current comes in at one point and one measures the voltage at another? Say which quantities correspond to $m$, $P$ and $g$. If you have a battery, some resistors and a measuring device, test it.
+    3. Find a walk on three places for which there are no such numbers $m$. How can one see from the chances $P$ alone if they exist?
+    4. Look for a case from daily life or from another science in which acting here and measuring there is *not* the same as the other way round. Say what the equation looks like, and which step of the proof fails.
+  good:
+    - "The first part says why the numbers $g(x, s)$ are finite."
+    - "The table of what corresponds to what is complete, with units."
+    - "The test in the third part is proved in one direction at least, and tried on a walk with more than three places."
+    - "In the last part a definite step of the proof is named."
+  note: |-
+    A walker on a triangle who goes on in one direction with the chance $\tfrac23$ and back with $\tfrac13$ has no such numbers $m$.
+  why: |-
+    *Ropes, walks and wires.* One small calculation, that two solutions exchange a constant, stands behind all three.
+- id: necklace
+  title: Weigh the end of a chain
+  question: |-
+    Theory says that a thin chain swings in its first tone like a small weight on a thread of $0.692$ of its length. Take a chain, a thread and a clock.
+
+    1. Measure it, for two chains or for two lengths of one chain. Time many swings at once. Say before you begin how large an error you expect, and from where. Try the second tone too, where the thread has $0.131$ of the length.
+    2. Hang a small ring at the lower end, whose mass is a part $\varepsilon$ of the mass of the chain. Find the equation, and find what must hold at the lower end. Your condition will contain $\lambda$ itself. Which of our theorems does not apply any more?
+    3. Find out what is left. Are the tones still real? Are two shapes still perpendicular, and in what sense? How many still points has the $n$-th shape?
+    4. Calculate the first tone as a function of $\varepsilon$, and measure it for some rings. What happens for very small and for very large $\varepsilon$?
+  good:
+    - "The measured numbers stand there with their errors, also those that do not fit."
+    - "The condition at the lower end is derived from the forces on the ring."
+    - "The new way in which two shapes are perpendicular is proved and not guessed."
+    - "Both limits in the last part are compared with something that is already known."
+  note: |-
+    If two shapes $u$ and $v$ of the chain with the ring belong to different tones, then $\int_0^1uv\,dx + \varepsilon\,u(0)v(0) = 0$. The length and the mass of the chain are $1$ here.
+  why: |-
+    *Analysis and an experiment.* The logarithm at the free end cannot be seen on a necklace. Its consequence can be timed with a clock.

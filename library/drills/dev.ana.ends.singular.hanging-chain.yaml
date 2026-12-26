@@ -1,0 +1,156 @@
+owner: dev.ana.ends.singular.hanging-chain
+piles:
+- name: one
+  title: One series only
+  show: 2
+  place: after the logarithm has appeared
+  note: '*From one coefficient to the next.* Write down what the equation does to a single power of $x$, and compare the
+    coefficients. Then ask what the constant of two solutions says about any solution that the series does not give.'
+  items:
+  - id: dev.ana.ends.singular.hanging-chain/next-coefficients
+    marks: {purpose: recursion-from-an-equation, capability: apply, about: [ana.ends.chain], needs: [], world: chain, load: 1,
+      belief: The coefficients are those of the exponential function.}
+    form: numbers
+    question: Let $u = 1 + a_1x + a_2x^2 + a_3x^3 + \cdots$ satisfy $(xu')' = u$. What are the first coefficients?
+    rows:
+    - $a_1$
+    - $a_2$
+    - $a_3$
+    answer:
+    - '1'
+    - 1/4
+    - 1/36
+    explanation: The coefficient of $x^n$ in $(xu')'$ is $(n + 1)^2a_{n + 1}$. So $a_{n + 1} = \frac{a_n}{(n + 1)^2}$, and
+      $a_n = \frac1{(n!)^2}$. This is the function of the chain with $\lambda = -1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHangingChain.lean
+      declaration: Arche.Drills.Items.EndsHangingChain.next_coefficients
+      scope: To be written.
+  - id: dev.ana.ends.singular.hanging-chain/bounded-near-zero
+    marks: {purpose: bounded-as-a-condition, capability: apply, about: [ana.ends.chain], needs: [], world: chain, load: 2,
+      belief: Without a condition at the lower end there are always two free constants.}
+    form: yesno
+    question: Let $u$ and $v$ satisfy $-(xu')' = 5u$ and $-(xv')' = 5v$ for $0 < x \le 1$, and let both be bounded near
+      $0$. Must one of them be a multiple of the other?
+    answer: true
+    explanation: The number $x\,(uv' - u'v)$ is a constant $k$. If $k \ne 0$, at least one of the two is unbounded near
+      $0$, for only the multiples of $B(5x)$ are bounded. So both are multiples of $B(5x)$, and one is a multiple of the
+      other.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHangingChain.lean
+      declaration: Arche.Drills.Items.EndsHangingChain.bounded_near_zero
+      scope: To be written.
+- name: chain
+  title: Swing the chain
+  show: 2
+  place: after the tones of the chain
+  note: '*Which lengths and which speeds?* The number $\lambda$ is the length times the square of the angular speed, divided
+    by the acceleration of gravity. Heights are parts of the whole length. The zeros of one function give all the rest.'
+  items:
+  - id: dev.ana.ends.singular.hanging-chain/longer-chain
+    marks: {purpose: tones-of-the-chain, capability: apply, about: [ana.ends.chain], needs: [], world: chain, load: 2, belief: A
+        shorter chain changes the ratio of its tones.}
+    form: numbers
+    question: A thin chain swings in its first tone, with the angular speed $\omega_1$ and the zeros $\mu_1 < \mu_2 < \cdots$
+      of $B$. How many times as large does the named quantity become, if the chain is cut to a quarter of its length?
+    rows:
+    - $\omega_1$
+    - the length of the thread for the first tone
+    - the ratio $\frac{\omega_2}{\omega_1}$
+    answer:
+    - '2'
+    - 1/4
+    - '1'
+    explanation: We have $\omega_1^2 = \frac{g\mu_1}\ell$. A quarter of the length gives four times $\omega_1^2$, so twice
+      $\omega_1$. The thread has the length $\frac\ell{\mu_1}$. The ratio $\frac{\omega_2}{\omega_1} = \sqrt{\frac{\mu_2}{\mu_1}}$
+      does not depend on the length.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHangingChain.lean
+      declaration: Arche.Drills.Items.EndsHangingChain.longer_chain
+      scope: To be written.
+  - id: dev.ana.ends.singular.hanging-chain/threads-left
+    marks: {purpose: sum-over-all-tones, capability: apply, about: [ana.ends.chain], needs: [], world: chain, load: 3, belief: What
+        is left of a sum belongs to the next term.}
+    form: choice
+    question: The threads for all tones of a chain of length $1$ have together the length $1$. The first four have about
+      $0.6917$, $0.1313$, $0.0534$ and $0.0288$. What does this say about the lowest zero of $B$ that is not among the first
+      four?
+    options:
+    - It is equal to $\frac1{0.0948}$.
+    - It is less than $\frac1{0.0948}$.
+    - It is larger than $\frac1{0.0948}$.
+    - Nothing at all.
+    notes:
+    - Is there only one thread left?
+    - How long can one of the remaining threads be?
+    - ''
+    - Can a remaining thread be longer than all remaining threads together?
+    answer: 2
+    explanation: The four threads have together about $0.9052$. So $\frac1{\mu_5}$ is one term of a sum of positive numbers
+      that is about $0.0948$, and $\mu_5 > 10.5$. That is true but weak, for $\mu_5 > \mu_4 \approx 34.8$ is known already.
+      The sum gives a bound from below and none from above.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHangingChain.lean
+      declaration: Arche.Drills.Items.EndsHangingChain.threads_left
+      scope: To be written.
+- name: powers
+  title: Which powers?
+  show: 2
+  place: after the theorem on the mild breakdown
+  note: '*Look only at the lowest power.* Bring the equation into the form $x^2u'''' + x\,b(x)\,u'' + c(x)\,u = 0$ and read
+    off $b(0)$ and $c(0)$. The roots tell how the solutions begin. Whether there is a logarithm may need a second look.'
+  items:
+  - id: dev.ana.ends.singular.hanging-chain/starting-powers
+    marks: {purpose: starting-powers, capability: apply, about: [ana.ends.power-series], needs: [], world: several, load: 2,
+      belief: A solution always begins with a power that is a whole number.}
+    form: numbers
+    question: For which $r$ can a solution begin with $x^r$? Give the larger root of $I(r)$, and then the smaller one.
+    rows:
+    - $x^2u'' + (x^2 - 2)u = 0$, the larger one
+    - $x^2u'' + (x^2 - 2)u = 0$, the smaller one
+    - $2xu'' + u' + u = 0$, the larger one
+    - $2xu'' + u' + u = 0$, the smaller one
+    answer:
+    - '2'
+    - '-1'
+    - 1/2
+    - '0'
+    explanation: 'For the first equation $I(r) = r(r - 1) - 2 = (r - 2)(r + 1)$. For the second one multiply by $\frac x2$:
+      $x^2u'''' + \frac12xu'' + \frac x2u = 0$, so $I(r) = r(r - 1) + \frac r2 = r\left(r - \frac12\right)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHangingChain.lean
+      declaration: Arche.Drills.Items.EndsHangingChain.starting_powers
+      scope: To be written.
+  - id: dev.ana.ends.singular.hanging-chain/mild-or-violent
+    marks: {purpose: mild-or-violent, capability: recognise, about: [ana.ends.power-series, ana.ends.false-formal], needs: [],
+      world: several, load: 2, belief: Every point where the factor of the second derivative is 0 can be treated by the
+        theorem.}
+    form: choice
+    many: true
+    question: In which equations is the point $0$ of the mild kind, so that the theorem can be used?
+    options:
+    - $x^2u'' + xu' + (x^2 - 9)u = 0$
+    - $x^3u'' + u = 0$
+    - $xu'' + (1 - x)u' + 3u = 0$
+    - $x^2u'' + u' + u = 0$
+    notes:
+    - ''
+    - Divide by $x$. What is $c(x)$?
+    - ''
+    - What is $b(x)$, if $x\,b(x)$ is the factor of $u'$?
+    answer:
+    - 0
+    - 2
+    explanation: Bring the factor of $u''$ to $x^2$. In the first one $b = 1$ and $c = x^2 - 9$. In the third one, multiplied
+      by $x$, $b = 1 - x$ and $c = 3x$. In the second one $c = \frac1x$, and in the fourth one $b = \frac1x$, and these
+      are not power series.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EndsHangingChain.lean
+      declaration: Arche.Drills.Items.EndsHangingChain.mild_or_violent
+      scope: To be written.

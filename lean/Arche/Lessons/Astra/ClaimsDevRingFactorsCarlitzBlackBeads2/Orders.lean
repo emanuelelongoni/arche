@@ -69,17 +69,53 @@ theorem isItIrreducible (c : Classes R) (hc : orderOf c = 4) (x : R)
     apply H {P} (Multiset.le_add_right _ _) (by simp)
     · intro e; have := congrArg Multiset.card e; simp at this
     · simpa using u
-#check IsRelPrime.pow_right
-#check IsRelPrime.mul_dvd
-#check Irreducible.associated_of_dvd
-#check Associated.irreducible
-#check Multiset.exists_cons_of_mem
-#check Multiset.dvd_prod
-#check Multiset.isUnit_prod_iff
-#check Multiset.prod_eq_unit_iff
-#check pow_right_injective₀
-#check IsUnit.of_pow_isUnit
-#check IsUnit.of_mul_eq_one
-#check pow_eq_pow_iff_right
-#check pow_right_injective
-#check pow_injective_of_not_isUnit
+
+private theorem single (s : Multiset R) (hs : ∀ x ∈ s, Irreducible x)
+    (hi : Irreducible s.prod) : s.card = 1 := by
+  induction s using Multiset.induction_on with
+  | empty => exact (hi.not_isUnit (by simp)).elim
+  | cons x t _ =>
+    rw [Multiset.prod_cons] at hi
+    have hu := (hi.isUnit_or_isUnit rfl).resolve_left (hs x (by simp)).not_isUnit
+    have : t = 0 := by
+      by_contra ht
+      obtain ⟨y,hy⟩ := Multiset.exists_mem_of_ne_zero ht
+      exact (hs y (by simp [hy])).not_isUnit (isUnit_of_dvd_unit (Multiset.dvd_prod hy) hu)
+    simp [this]
+
+/-- If one factor avoids Q it must take all six copies of P. -/
+private theorem avoids {P Q : Ideal R} (p : Prime P) (q : Prime Q)
+    (a b : R) (ha : Irreducible a) (hb : Irreducible b)
+    (ea : span {a} = P^6) (eb : span {b} = Q^6)
+    (s : Multiset R) (hs : ∀ x ∈ s, Irreducible x) (h : span {s.prod} = P^6*Q^6)
+    (x : R) (hx : x ∈ s) (hn : ¬ Q ∣ span {x}) : s.card = 2 := by
+  have hd : span {x} ∣ P^6*Q^6 := by
+    rw [← h, span_singleton_dvd_span_singleton_iff_dvd]
+    exact Multiset.dvd_prod hx
+  have hxa : x ∣ a := by
+    rw [← span_singleton_dvd_span_singleton_iff_dvd, ea]
+    exact (q.irreducible.isRelPrime_iff_not_dvd.mpr hn).symm.pow_right.dvd_of_dvd_mul_right hd
+  have ex := (span_singleton_eq_span_singleton.mpr
+    ((hs x hx).associated_of_dvd ha hxa)).trans ea
+  obtain ⟨t,rfl⟩ := Multiset.exists_cons_of_mem hx
+  rw [Multiset.prod_cons, ← span_singleton_mul_span_singleton, ex] at h
+  have ht := mul_left_cancel₀ (pow_ne_zero 6 p.ne_zero) h
+  have hi := (span_singleton_eq_span_singleton.mp (eb.trans ht.symm)).irreducible hb
+  rw [Multiset.card_cons, single t (Multiset.forall_mem_cons.mp hs).2 hi]
+
+private theorem pairs {P Q : Ideal R} (s : Multiset R)
+    (hs : ∀ x ∈ s, span {x} = P*Q) : span {s.prod} = (P*Q)^s.card := by
+  induction s using Multiset.induction_on with
+  | empty => simp [one_eq_top]
+  | cons x t ih =>
+    rw [Multiset.prod_cons, ← span_singleton_mul_span_singleton, hs x (by simp),
+      ih (Multiset.forall_mem_cons.mp hs).2, Multiset.card_cons, pow_succ']
+
+/-- Absorb the unit in the first factor to obtain exact equality of products. -/
+private theorem realize {d x : R} {s : Multiset R} (hx : Irreducible x)
+    (hs : ∀ y ∈ s, Irreducible y) (e : span {x*s.prod} = span {d}) :
+    ∃ t : Multiset R, t.prod = d ∧ (∀ y ∈ t, Irreducible y) ∧ t.card = s.card + 1 := by
+  obtain ⟨u,hu⟩ := span_singleton_eq_span_singleton.mp e
+  refine ⟨(x*u) ::ₘ s, ?_, Multiset.forall_mem_cons.mpr
+    ⟨(associated_mul_unit_right x u u.isUnit).irreducible hx, hs⟩, rfl⟩
+  rw [Multiset.prod_cons, ← hu]; ring

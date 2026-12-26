@@ -267,4 +267,82 @@ theorem lattice :
   ⟨total, casesA, injT, injP, card_VA, fun i => ⟨ct i, tv i⟩, fun i => ⟨cp i, mp i⟩,
     exclude6, upper, maximal⟩
 
+
+lemma moveP (i : Fin 4) (g : A4) :
+    (P i).map (MulAut.conj g).toMonoidHom = P (g.val i) := by
+  ext x
+  rw [Subgroup.mem_map_equiv, mp, mp]
+  change g.val.symm (x.val (g.val i)) = i ↔ _
+  exact g.val.symm_apply_eq
+
+theorem byLattice (H : Subgroup A4) : H.Normal ↔ H = ⊥ ∨ H = VA ∨ H = ⊤ := by
+  constructor
+  · intro hn
+    rcases casesA H with e|e|e|⟨i,rfl⟩|⟨i,rfl⟩
+    · exact .inl e
+    · exact .inr (.inr e)
+    · exact .inr (.inl e)
+    · have h := hn.conj_mem (t i) (Subgroup.mem_zpowers _) c
+      have move : ∀ i, ¬ (c * t i * c⁻¹ = 1 ∨ c * t i * c⁻¹ = t i) := by decide +kernel
+      exact (move i ((mt i _).mp h)).elim
+    · have h := (Subgroup.normal_iff_map_conj_eq.mp hn) d
+      have e := injP ((moveP i d).symm.trans h)
+      exact ((show ∀ j : Fin 4, d.val j ≠ j by decide +kernel) i e).elim
+  · rintro (rfl|rfl|rfl)
+    · infer_instance
+    · apply Subgroup.normal_iff_map_conj_eq.mpr
+      intro g
+      apply unique4
+      rw [Subgroup.card_map_of_injective (MulAut.conj g).injective, card_VA]
+    · infer_instance
+
+lemma unionV (g : A4) : g ∈ VA ↔ g = 1 ∨ IsConj d g := by
+  rw [mv, isConj_iff]
+  revert g
+  decide +kernel
+
+theorem byClasses (H : Subgroup A4) : H.Normal ↔ H = ⊥ ∨ H = VA ∨ H = ⊤ := by
+  constructor
+  · intro hn
+    have s := class_sizes.2.2 H hn
+    have hd := H.card_subgroup_dvd_card
+    rw [card_a4] at hd
+    simp only [Finset.mem_insert, Finset.mem_singleton] at s
+    rcases s with h|h|h|h|h|h
+    · exact .inl (H.eq_bot_of_card_eq h)
+    · right; left
+      apply Subgroup.eq_of_le_of_card_ge _ (by rw [h,card_VA])
+      intro g hg
+      by_contra ng
+      have big : Nat.card {x : A4 // IsConj g x} = 4 := by
+        rw [mv] at ng
+        simp only [isConj_iff]
+        rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+        exact (show ∀ z : A4, ¬ z^2 = 1 →
+          (Finset.univ.filter fun x : A4 => ∃ a : A4, a * z * a⁻¹ = x).card = 4 by decide +kernel) g ng
+      have incl (x : A4) (hx : IsConj g x) : x ∈ H := by
+        obtain ⟨a,rfl⟩ := isConj_iff.mp hx
+        exact hn.conj_mem _ hg _
+      let f : {x : A4 // IsConj g x} → H := fun x => ⟨x.1,incl _ x.2⟩
+      have bij := (Nat.bijective_iff_injective_and_card f).mpr
+        ⟨fun _ _ he => Subtype.ext (congrArg (fun z : H => z.val) he),big.trans h.symm⟩
+      obtain ⟨x,hx⟩ := bij.2 1
+      have eq : x.val = 1 := congrArg (fun z : H => z.val) hx
+      obtain ⟨a,ha⟩ := isConj_iff.mp x.property
+      rw [eq, mul_inv_eq_one, mul_eq_left] at ha
+      exact ng (ha.symm ▸ VA.one_mem)
+    · rw [h] at hd; contradiction
+    · rw [h] at hd; contradiction
+    · rw [h] at hd; contradiction
+    · exact .inr (.inr (H.eq_top_of_card_eq (h.trans card_a4.symm)))
+  · rintro (rfl|rfl|rfl)
+    · infer_instance
+    · constructor
+      intro x hx a
+      rw [unionV] at hx ⊢
+      rcases hx with rfl | hx
+      · exact .inl (by simp)
+      · exact .inr (hx.trans (isConj_iff.mpr ⟨a,rfl⟩))
+    · infer_instance
+
 end Arche.Lessons.Astra.ZooAlternatingGroupA41.Subgroups

@@ -85,7 +85,7 @@ That a proof has a certificate and that a text was reviewed are two things. Say 
 
 ## For writers
 
-- A proof without a `lean:` block, and a reading, treatise, subject, page, inquiry, design or file of drills that is new or changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
+- A proof without a `lean:` block, and a reading, treatise, subject, arc, atlas, page, inquiry, design or file of drills that is new or changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
 - A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`.
 - Hints for a proof or a review go into a note `docs/agents/astra-batch/<lane>.md`. Name each atom or page by its full ID: whoever gets that piece is pointed to the note.
 

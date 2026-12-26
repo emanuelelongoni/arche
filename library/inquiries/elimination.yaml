@@ -6,7 +6,7 @@
 
     1. For a system of linear equations over a field the answer is known: a combination of the equations that says $0 = 1$. Say exactly what one writes down, and how one checks it. How long is it, compared with the system?
     2. A finite graph is to be coloured with two colours, so that each edge joins different colours. What can one show if this is impossible? Prove that it can always be shown.
-    3. A linear equation with whole coefficients, such as $6x + 10y - 15z = 7$, is to have a *whole* solution. What can one show if there is none? Then take two equations.
+    3. A linear equation with integer coefficients, such as $6x + 10y - 15z = 7$, is to have a solution in *integers*. What can one show if there is none? Then take two equations.
     4. Take linear inequalities with real numbers, for example $x + y \le 1$, $x \ge 1$, $y \ge 1$. Which combinations of them are allowed? Find what can be shown if there is no solution, and test it on several examples.
     5. Now take a problem for which you know nothing better than to try all cases, for example a colouring with three colours. What would a short proof of "there is none" look like? Compare it with your four answers.
   good:
@@ -14,24 +14,24 @@
   - "It is said how many steps the check takes."
   - "Part 5 says honestly what is not known to the writer."
   note: |-
-    Checks: a graph that cannot be coloured with two colours contains a round trip with an odd number of edges. The equation in part 3 has whole solutions, since $6$, $10$ and $15$ have no common divisor except $1$. With $6x + 10y = 7$ it is different.
+    Checks: a graph that cannot be coloured with two colours contains a round trip with an odd number of edges. The equation in part 3 has solutions in integers, since $6$, $10$ and $15$ have no common divisor except $1$. With $6x + 10y = 7$ it is different.
   why: |-
     *The other half of a theorem.* A solution speaks for itself. That there is no solution also deserves something that one can hold in one's hand.
 - id: whole-solutions
-  title: A test with fractions for whole numbers
+  title: A test with fractions for integers
   question: |-
-    Let $A$ be a matrix with $m$ rows and whole entries, and $b$ a column of $m$ whole numbers. When has $Ax = b$ a solution in whole numbers?
+    Let $A$ be a matrix with $m$ rows and integer entries, and $b$ a column of $m$ integers. When has $Ax = b$ a solution in integers?
 
     1. Over the fractions $Ax = b$ has a solution exactly if each row $y$ with $yA = 0$ has $yb = 0$. Explain this in your own words.
-    2. Suppose that $x$ is a whole solution, and that $y$ is a row of *fractions* for which all entries of $yA$ are whole. What follows for $yb$? Use it to show that $2x + 4z = 3$ has no whole solution.
-    3. Show that this test is enough: if $yb$ is whole for each such $y$, there is a whole solution. Begin with one equation. Then ask which changes of the unknowns and of the equations lose nothing.
+    2. Suppose that $x$ is a solution in integers, and that $y$ is a row of *fractions* for which all entries of $yA$ are integers. What follows for $yb$? Use it to show that $2x + 4z = 3$ has no solution in integers.
+    3. Show that this test is enough: if $yb$ is an integer for each such $y$, there is a solution in integers. Begin with one equation. Then ask which changes of the unknowns and of the equations lose nothing.
     4. Another test: $Ax = b$ has a solution modulo $n$, for every $n \ge 1$. Is this enough as well? Compare the two tests.
     5. Is the second test still enough for an equation that is not linear? Try $(x^2 - 13)(x^2 - 17)(x^2 - 221) = 0$ with remainders modulo several $n$, powers of $2$ among them.
   good:
-  - "The allowed changes in part 3 can be undone in whole numbers, and this is said."
+  - "The allowed changes in part 3 can be undone in integers, and this is said."
   - "In part 4 each test is derived from the other, or both from the same normal form."
   - "Part 5 separates what was tried from what was proved."
   note: |-
-    A check for part 3: the test says that $a_1x_1 + \dots + a_nx_n = b$, with not all $a_i$ equal to $0$, has a whole solution exactly if the greatest common divisor of the $a_i$ divides $b$.
+    A check for part 3: the test says that $a_1x_1 + \dots + a_nx_n = b$, with not all $a_i$ equal to $0$, has a solution in integers exactly if the greatest common divisor of the $a_i$ divides $b$.
   why: |-
-    *Look at it through other numbers.* A question on whole numbers is answered by fractions, or by remainders. Each of the two sees a part, and for linear equations each part is enough.
+    *Look at it through other numbers.* A question on integers is answered by fractions, or by remainders. Each of the two sees a part, and for linear equations each part is enough.

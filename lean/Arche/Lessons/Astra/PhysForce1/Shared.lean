@@ -53,4 +53,72 @@ lemma cutoff (op : IsOpen J) (co : Convex ℝ J) (ca : a ∈ J) (cb : b ∈ J)
     filter_upwards [B.eventuallyEq_one_of_mem_ball mem] with z hz
     simp [U,hz]
 
+
+structure Path (m : ℝ) (U x v : ℝ → ℝ) : Prop where
+  dx : ∀ t, HasDerivAt x (v t) t
+  dv : ∀ t, HasDerivAt v (-deriv U (x t)/m) t
+
+variable {U x v : ℝ → ℝ}
+
+def field (m : ℝ) (U : ℝ → ℝ) (p : ℝ × ℝ) := (p.2,-deriv U p.1/m)
+
+lemma smooth_field (m : ℝ) (h : ContDiff ℝ 2 U) : ContDiff ℝ 1 (field m U) := by
+  have d : ContDiff ℝ 1 (deriv U) := h.deriv'
+  unfold field
+  fun_prop
+
+lemma Path.energy (h : Path m U x v) (hm : 0 < m) (cu : ContDiff ℝ 2 U) (t : ℝ) :
+    m/2*v t^2 + U (x t) = m/2*v 0^2 + U (x 0) :=
+  Energy.conserved convex_univ hm (fun s _ => (h.dx s).hasDerivWithinAt)
+    (fun s _ => (h.dv s).hasDerivWithinAt) (mapsTo_univ _ _)
+    (fun s _ => ((cu.differentiable (by decide)) s).hasDerivAt.hasDerivWithinAt)
+    (mem_univ t) (mem_univ 0)
+
+lemma Path.unique (h : Path m U x v) (cu : ContDiff ℝ 2 U) {y u : ℝ → ℝ}
+    (k : Path m U y u) (x0 : x 0 = y 0) (v0 : v 0 = u 0) : x = y ∧ v = u := by
+  have e := Global.unique_global (smooth_field m cu)
+    (y := fun t => (y t,u t)) (z := fun t => (x t,v t))
+    (fun t => (k.dx t).prodMk (k.dv t)) (fun t => (h.dx t).prodMk (h.dv t)) (by simp [x0,v0])
+  exact ⟨funext fun t => congrArg Prod.fst (congrFun e t),
+    funext fun t => congrArg Prod.snd (congrFun e t)⟩
+
+lemma global (hm : 0 < m) (cu : ContDiff ℝ 2 U) (bound : ∃ M, ∀ x, -M ≤ U x) (a w : ℝ) :
+    ∃ x v, Path m U x v ∧ x 0 = a ∧ v 0 = w := by
+  obtain ⟨M,lo⟩ := bound
+  let L := √(2/m*(m/2*w^2+U a+M))
+  obtain ⟨y,y0,hy⟩ := Global.exists_global (x := (a,w)) (smooth_field m cu) fun T => by
+    refine ⟨max (L*T+|a|) L, fun τ hτ z z0 hz => ?_⟩
+    obtain ⟨σ,hs,d⟩ : ∃ σ : ℝ, |σ| = 1 ∧ ∀ s ∈ Icc 0 τ,
+        HasDerivWithinAt z (σ • field m U (z s)) (Icc 0 τ) s := by
+      rcases hz with hz | hz
+      · exact ⟨1,abs_one,fun s h => by simpa using (hz s h).2⟩
+      · exact ⟨-1,by simp,fun s h => by simpa using (hz s h).2⟩
+    have dx : ∀ s ∈ Icc 0 τ, HasDerivWithinAt (fun s => (z s).1) (σ*(z s).2) (Icc 0 τ) s :=
+      fun s h => (d s h).fst
+    have dv : ∀ s ∈ Icc 0 τ, HasDerivWithinAt (fun s => (z s).2)
+        (σ*(-deriv U (z s).1/m)) (Icc 0 τ) s := fun s h => (d s h).snd
+    have h0 := left_mem_Icc.mpr hτ.1
+    have speed (s) (h : s ∈ Icc 0 τ) : |(z s).2| ≤ L := by
+      have e := Energy.constant (f := fun t => m/2*(z t).2^2 + U (z t).1) (convex_Icc 0 τ)
+        (fun t ht => by
+          refine ((((dv t ht).pow 2).const_mul (m/2)).add
+            (((cu.differentiable (by decide)) _).hasDerivAt.comp_hasDerivWithinAt t
+              (dx t ht))).congr_deriv ?_
+          field_simp
+          ring) h h0
+      simp only [z0] at e
+      apply le_sqrt_of_sq_le
+      rw [sq_abs,div_mul_eq_mul_div,le_div_iff₀ hm]
+      linarith [lo (z s).1]
+    have place := (convex_Icc 0 τ).norm_image_sub_le_of_norm_hasDerivWithin_le (C := L) dx
+      (fun s h => by rw [norm_mul,norm_eq_abs,hs,one_mul]; exact speed s h) h0
+      (right_mem_Icc.mpr hτ.1)
+    simp only [z0,sub_zero,norm_eq_abs,abs_of_nonneg hτ.1] at place
+    refine max_le_max ?_ (speed τ (right_mem_Icc.mpr hτ.1))
+    have aux := (abs_sub_abs_le_abs_sub (z τ).1 a).trans place
+    change |(z τ).1| ≤ _
+    linarith [mul_le_mul_of_nonneg_left hτ.2 (show 0 ≤ L by unfold L; positivity)]
+  exact ⟨fun t => (y t).1,fun t => (y t).2,⟨fun t => (hy t).fst,fun t => (hy t).snd⟩,
+    by simp [y0],by simp [y0]⟩
+
 end Arche.Lessons.Astra.PhysForce1.Shared

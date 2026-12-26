@@ -10,6 +10,8 @@ import "./reading.css";
 import "./study.css";
 import "./days.css";
 import Counted from "../components/Counted";
+import { Foot } from "../components/foot/Foot";
+import { Keeper } from "../components/offline/Keeper";
 import { Study } from "../components/study/Study";
 import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 
@@ -41,8 +43,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB" className={`${macron.variable} ${newsreader.variable} ${mono.variable} ${hand.variable}`}>
       <body>
         {children}
+        <Foot />
         <Study />
         <Counted />
+        <Keeper />
       </body>
     </html>
   );

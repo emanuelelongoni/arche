@@ -10,14 +10,14 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   workers: 2,
   reporter: "list",
-  use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1024, height: 1366 }, hasTouch: true, acceptDownloads: true },
+  use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1024, height: 1366 }, hasTouch: true, acceptDownloads: true, serviceWorkers: "block" },
   webServer: [
     { command: `node tests/browser/neon.mjs ${PORT + 1}`, url: NEON, reuseExistingServer: false },
     {
       command: `node node_modules/next/dist/bin/next start -p ${PORT}`,
       url: `http://localhost:${PORT}/desk`,
       reuseExistingServer: false,
-      env: { DATABASE_URL: "postgresql://reader:none@db.test.invalid/arche", NEON_AUTH_BASE_URL: `${NEON}/auth`, ARCHE_TEST_SQL: `${NEON}/sql`, ANTHROPIC_API_KEY: "none", ANTHROPIC_BASE_URL: NEON, REVIEW_READERS: "other@example.org, Invited@example.org, writer@example.org" },
+      env: { DATABASE_URL: "postgresql://reader:none@db.test.invalid/arche", NEON_AUTH_BASE_URL: `${NEON}/auth`, ARCHE_TEST_SQL: `${NEON}/sql`, CRON_SECRET: "a secret for the tests", BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_test_none", VERCEL_BLOB_API_URL: `${NEON}/blob`, ANTHROPIC_API_KEY: "none", ANTHROPIC_BASE_URL: NEON, REVIEW_READERS: "other@example.org, Invited@example.org, writer@example.org" },
     },
   ],
 });

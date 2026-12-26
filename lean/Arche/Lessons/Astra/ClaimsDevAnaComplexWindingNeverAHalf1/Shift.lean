@@ -100,9 +100,10 @@ theorem certificate :
         ⇑(1 - a⁻¹ • R : Hardy →L[ℂ] Hardy) := by
       funext x
       change R x - a • x = (-a) • (x - a⁻¹ • R x)
-      simp only [neg_smul, smul_sub, smul_smul, mul_inv_cancel₀ na, one_smul, neg_sub]
+      simp only [neg_smul, smul_sub, smul_smul, neg_mul, mul_inv_cancel₀ na, one_smul]
+      abel
     rw [eq]
-    exact (LinearEquiv.smulOfNeZero Hardy (-a) (neg_ne_zero.mpr na)).bijective.comp
+    exact (LinearEquiv.smulOfNeZero ℂ Hardy (-a) (neg_ne_zero.mpr na)).bijective.comp
       (invert inv 1)
 
 end Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Shift

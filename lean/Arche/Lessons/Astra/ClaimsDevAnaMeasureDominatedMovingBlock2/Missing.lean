@@ -1,0 +1,24 @@
+import Mathlib
+open Set MeasureTheory Real Filter Topology
+#check integral_rpow_mul_exp_neg_mul_Ioi
+#check integral_exp_mul_Ioi
+#check integrableOn_exp_mul_Ioi
+#check integrableOn_rpow_mul_exp_neg_mul_rpow
+#check not_integrableOn_Ioi_inv
+#check IntegrableOn.mono_set
+#check Integrable.mono'
+#check Real.tendsto_sqrt_atTop
+#check Real.Gamma_two
+#check Real.Gamma_nat_eq_factorial
+#check Real.sq_sqrt
+#check Real.exp_neg
+#check ae_restrict_mem
+#check Measure.restrict_Ioi_eq_restrict_Ici
+#check integrableOn_Ici_iff_integrableOn_Ioi
+#check hasDerivAt_id'
+#check HasDerivAt.exp
+#check HasDerivAt.pow
+#check HasDerivAt.mul_const
+#check integral_const_mul
+#check integral_sub
+#check Filter.eventually_atTop.1

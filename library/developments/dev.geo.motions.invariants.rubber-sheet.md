@@ -15,7 +15,7 @@ Draw a triangle on a thin sheet of rubber and stretch the sheet, by the same fac
 
 The middle of a side is still the middle. Parallel lines are still parallel. But a right angle is gone, and the longest side may now be another one.
 
-That was easy to see. The harder question is this. We say that lengths are lost. But could a clever person not define *some* number for two points of the sheet, perhaps by a long construction with parallels and middles, that is the same before and after? How could one ever be certain that there is no such number?
+That was easy to see. The harder question is this. We say that lengths are lost. But could a clever person not define *some* number for two points of the sheet, perhaps by a long construction with parallels and middles, that is the same before and after, and that is not simply the same for all pairs? How could one ever be certain that there is no such number?
 
 :::write guess line
 How could one prove that something can *not* be measured on the sheet? Guess in one line.
@@ -23,9 +23,11 @@ How could one prove that something can *not* be measured on the sheet? Guess in 
 
 ## When nothing can be measured
 
-The sheet may also be turned, shifted, or laid down with the other side up. These maps and everything that one can make of them, forwards and backwards, form a group. It consists of all invertible [affine maps][^affine] of the plane. A *kept quantity* for pairs of points gives a value to every two different points $P$ and $Q$, and it gives the same value to $g(P)$ and $g(Q)$, for each $g$ in the group. The value may be a number, or a colour, or "yes".
+The sheet may be stretched in any direction and by any positive factor. It may also be turned, shifted, or laid down with the other side up. These maps and everything that one can make of them, forwards and backwards, form a group. [It consists of all][^all] invertible [affine maps][^affine] of the plane. A *kept quantity* for pairs of points gives a value to every two different points $P$ and $Q$, and it gives the same value to $g(P)$ and $g(Q)$, for each $g$ in the group. The value may be a number, or a colour, or "yes".
 
 [^affine]: Maps $x \mapsto Ax + b$ with an invertible matrix $A$. They send averages to averages and lines to lines. We met them when we asked [how much of a map one must know](/read/dev.geo.affine.determined.three-points).
+
+[^all]: Let $A$ be an invertible matrix. Take perpendicular directions $u$ and $v$ of length $1$ and turn both by a quarter turn. Then $\langle Au, Av\rangle$ changes its sign, so it is $0$ somewhere on the way. For such $u$ and $v$ stretch by $|Au|$ along $u$ and by $|Av|$ along $v$. Then turn the plane, or turn it over, so that $u$ and $v$ come to the directions of $Au$ and $Av$. This is $x \mapsto Ax$, and a shift does the rest.
 
 :::atom geo.affine.determined | Three points decide
 Let $P, Q, R$ be three points of the plane that are not on one line, and let $P', Q', R'$ be three such points, too. Then there is exactly one invertible affine map with $P \mapsto P'$, $Q \mapsto Q'$ and $R \mapsto R'$.
@@ -39,9 +41,9 @@ Take two pairs. What would connect their values?
 Let $P \ne Q$ and $P' \ne Q'$. Choose a point $R$ that is not on the line through $P$ and $Q$, and $R'$ likewise. By the theorem there is a map $g$ in the group with $g(P) = P'$ and $g(Q) = Q'$. A kept quantity has the same value for $P, Q$ as for $g(P), g(Q)$, that is, for $P', Q'$.
 :::
 
-So no construction, however long, finds a number for two points of the sheet that tells one pair from another. We have not gone through the constructions. We have looked at the group.
+So if a construction, however long, gives a number for two different points of the sheet, and the maps do not change it, then it does not tell one pair from another. We have not gone through the constructions. We have looked at the group.
 
-With three points on one line it is different. If $P \ne Q$ and $R$ is on their line, then $R = P + t(Q - P)$ for exactly one number $t$. An affine map keeps such combinations, so $t$ is kept. It says how far along $R$ lies, if one goes from $P$ to $Q$ in one unit of time.
+With three points on one line it is different. If $P \ne Q$ and $R$ is on their line, then $R = P + t(Q - P)$ for exactly one number $t$. An invertible affine map keeps such combinations, and the images of $P$ and $Q$ are different again. So $t$ is kept. It says how far along $R$ lies, if one goes from $P$ to $Q$ in one unit of time.
 
 :::pause
 Is there any other quantity for such three points, one that $t$ does not already know?
@@ -53,7 +55,7 @@ The pattern is general. Let a group $G$ act on a set $L$ of *figures*: pairs of 
 
 > **What can be measured.** A quantity on $L$ is kept by $G$ exactly if it is constant on each orbit. So to know the orbits is to know all kept quantities. If there is only one orbit, there is nothing to measure.
 
-A larger group carries more figures to each other. So its orbits are larger, and it keeps less. Here are four groups of maps of the plane. Each contains the one above it. For the last one the plane also needs its [points at infinity][^photo].
+If a group is contained in a larger one, each of its orbits lies in an orbit of the larger group. When orbits merge, less is kept. When none do, the same is kept. Here are four groups of maps of the plane. Each contains the one above it. For the last one the plane also needs its [points at infinity][^photo]. The second and the third row show that a larger group may keep just as much.
 
 | the maps | two different points | three on a line |
 |---|---|---|
@@ -62,7 +64,7 @@ A larger group carries more figures to each other. So its orbits are larger, and
 | affine | nothing | $t$ |
 | photographs of photographs | nothing | nothing, if all three are different |
 
-[^photo]: A photograph of a plane may send a point to infinity. For three points of a line [nothing is kept, and for four points one number](/read/dev.geo.infinity.cross-ratio.the-car), the cross ratio.
+[^photo]: A photograph of a plane may send a point to infinity. For three different points of a line [nothing is kept, and for four different points one number](/read/dev.geo.infinity.cross-ratio.the-car), the cross ratio.
 
 :::pause yes
 In the first row, is every kept quantity for two points decided by the distance?
@@ -74,7 +76,7 @@ Yes. If $|PQ| = |P'Q'|$, shift the plane so that $P$ goes to $P'$. Then turn it 
 
 ## One triangle is enough
 
-The theorem also has a cheerful side. If the group is large, there is little to measure, and so there is little to prove. For a *statement* about figures is a quantity as well. Its values are "true" and "false".
+The theorem also has a cheerful side. If the orbits are large, there is little to measure, and so there is little to prove. For a *statement* about figures is a quantity as well. Its values are "true" and "false".
 
 :::write medians proof | Work with the best one
 A *median* of a triangle joins a corner to the middle of the opposite side. Prove that the three medians of every triangle have a common point, by looking at one triangle only.
@@ -83,17 +85,17 @@ Which triangle would you like best?
 +++ hint
 Why is "the three medians have a common point" a kept statement for the affine maps?
 +++
-An affine map sends corners to corners of the new triangle, middles to middles and lines to lines. So it sends medians to medians, and an invertible one sends a common point of them to a common point. The statement is kept.
+An invertible affine map sends corners to corners of the new triangle, middles to middles and lines to lines. So it sends medians to medians, and a common point of them to a common point. The statement is kept.
 
 By the theorem on three points all triangles are in one orbit. So the statement is true for all triangles or for none. Now take a triangle with three equal sides. Each median is the mirror line of a reflection that exchanges two corners. [The centre](/read/dev.geo.motions.centre.impossible-brooch), the average of the three corners, is left alone by each of these reflections. So it lies on all three lines.
 :::
 
-This is more than a trick for medians. *First ask which group keeps the statement. Then take the best figure of the orbit.* The larger the group, the better the figure that one may take.
+This is more than a trick for medians. *First ask which group keeps the statement. Then take the best figure of the orbit.* The larger the orbit, the more figures one may choose from.
 
 :::pause
 The three *heights* of a triangle have a common point, too. In a triangle with equal sides the heights are the medians. Why does this not prove it for all triangles?
 +++
-A height stands at a right angle on a side, and affine maps do not keep right angles. They send heights to lines that are no heights. The maps that keep heights are those that keep shapes, and for this smaller group not all triangles are in one orbit. One triangle of each shape would have to be tested.
+A height stands at a right angle on a side, and affine maps do not keep right angles. They need not send a height to a height. Only the maps that keep shapes send the heights of *every* triangle to heights, and for this smaller group not all triangles are in one orbit. One triangle of each shape would have to be tested.
 :::
 
 ::drills enough
@@ -130,7 +132,7 @@ Let $\sigma$ be an odd permutation, and take a list in $R$. At least two points 
 
 With two places one cannot see on four points whether a permutation is even. With four places one can.
 
-And on an infinite set? There a relation with finitely many places never sees a whole bijection. Take the bijections of the natural numbers that move only finitely many numbers. They form a group.
+And on an infinite set? There no finite list names all points. And there are groups that one cannot recover, even from *all* relations with finitely many places that they keep. Take the bijections of the natural numbers that move only finitely many numbers. They form a group.
 
 :::pause
 Let $f$ be *any* bijection of the natural numbers. Show that $f$ keeps every relation, with finitely many places, that this group keeps.
@@ -146,10 +148,10 @@ One direction is the argument above. For the other take the orbit of the list. I
 
 ## Two scales
 
-We have a set of maps on the one side, and what they keep on the other. [More maps, less that is kept][^scales]. More that is to be kept, fewer maps. It is worth seeing how little this uses.
+We have a set of maps on the one side, and what they keep on the other. [The more maps, the less is kept][^scales], or the same. The more is to be kept, the fewer maps do it, or the same. It is worth seeing how little this uses.
 
 [^scales]: ![scales]
-  To the left the groups grow downwards. To the right what they keep becomes less.
+  To the left the groups grow downwards. To the right what they keep becomes less, or stays the same.
 
 Let there be two kinds of things, and between them one relation: "$g$ keeps $R$". For a set $M$ of things of the first kind let $M^*$ be the set of all things of the second kind to which *all* members of $M$ are related. For a set $S$ of the second kind let $S^*$ be the same in the other direction.
 
@@ -160,18 +162,18 @@ What happens to $M^*$ if $M$ grows?
 +++
 If $g$ is in $M$, it is related to everything in $M^*$, for that is how $M^*$ is made. So $g$ is in $M^{**}$. In the same way $S \subseteq S^{**}$ for each $S$ on the other side.
 
-If $M$ grows, the condition for $M^*$ becomes harder, so $M^*$ shrinks. Apply this to $M \subseteq M^{**}$: we get $M^{***} \subseteq M^*$. And $S \subseteq S^{**}$ for $S = M^*$ is the other inclusion.
+If $M$ grows, the condition for $M^*$ becomes harder, or stays the same, so $M^*$ shrinks or stays the same. Apply this to $M \subseteq M^{**}$: we get $M^{***} \subseteq M^*$. And $S \subseteq S^{**}$ for $S = M^*$ is the other inclusion.
 :::
 
-So there are always *closed* sets on both sides, those with $M^{**} = M$, and they correspond one to one, with the order reversed. This costs nothing. The mathematics is in the question which sets are closed. For bijections of a finite set we have found it: exactly the groups. Here is the same question in other places.
+So there are always *closed* sets on both sides, those with $M^{**} = M$, and they correspond one to one, with the order reversed. This costs nothing. The mathematics is in the question which sets are closed. For bijections of a finite set the answer is: exactly the groups. We have seen that a group is recovered from what it keeps. And whatever is to be kept, the bijections that keep it form a group. The identity keeps it, with $f$ and $g$ also $fg$, and the inverse of $f$ too, since on a finite set it is $f$ done several times. Here is the same question in other places.
 
 | one side | the other side | closed are |
 |---|---|---|
 | bijections of a finite set | relations | all groups |
 | vectors in $F^n$ | linear equations with $0$ on the right | [all subspaces](/read/dev.lin.dual.annihilator.equations-of-a-subspace) |
-| operations on a finite set | relations | [what can be built from gates](/read/dev.alg.closure.pol-inv.a-reason-for-every-no) |
+| operations with at least one place on a finite set, not empty | relations | [sets that contain the projections and all that can be composed from their members](/read/dev.alg.closure.pol-inv.a-reason-for-every-no) |
 
-And what can be *said* in a language is kept by the symmetries of the things about which one speaks. There [the way back fails](/read/dev.logic.sentences.symmetry.which-hand): something may be kept by all symmetries, and there is still no sentence for it.
+And what can be *said* in a language is kept by the symmetries of the things about which one speaks. There [the way back fails](/read/dev.logic.sentences.symmetry.which-hand): a set of things may be kept by all symmetries, and there is still no formula that describes it without naming single things.
 
 :::recall guess
 Your guess at the beginning:
@@ -182,7 +184,7 @@ Your guess at the beginning:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To show that something cannot be measured, find a map in the group that carries one figure to another.
+- To show that nothing can be measured, find for any two figures a map in the group that carries one to the other. To show that *one* quantity is not kept, a single map that changes its value is enough.
 - To know all kept quantities, know the orbits.
 - A statement is a quantity with two values. If all figures are in one orbit, test it on the best one.
 - Before you choose a good figure, ask which maps keep the statement.
@@ -198,7 +200,7 @@ An invertible affine map $x \mapsto Ax + b$ multiplies all areas by the same num
 +++ hint
 Take $A = (0, 0)$, $B = (3, 0)$ and $C = (0, 3)$.
 +++
-Affine maps keep points at one third of a side, lines, and quotients of areas. So the statement is kept, and one triangle is enough. With the corners $(0,0)$, $(3,0)$, $(0,3)$ we get $D = (2, 1)$, $E = (0, 2)$ and $F = (1, 0)$. The lines are $y = \frac x2$, $y = 2 - \frac{2x}3$ and $y = 3 - 3x$. They meet in $\frac17(12, 6)$, $\frac17(6, 3)$ and $\frac17(3, 12)$. The sides that leave the second of these points are $\frac17(6, 3)$ and $\frac17(-3, 9)$. So the small triangle has the area
+Invertible affine maps keep points at one third of a side, lines, and quotients of areas. So the statement is kept, and one triangle is enough. With the corners $(0,0)$, $(3,0)$, $(0,3)$ we get $D = (2, 1)$, $E = (0, 2)$ and $F = (1, 0)$. The lines are $y = \frac x2$, $y = 2 - \frac{2x}3$ and $y = 3 - 3x$. They meet in $\frac17(12, 6)$, $\frac17(6, 3)$ and $\frac17(3, 12)$. The sides that leave the second of these points are $\frac17(6, 3)$ and $\frac17(-3, 9)$. So the small triangle has the area
 $$\tfrac12 \cdot \tfrac1{49}\,(6 \cdot 9 + 3 \cdot 3) = \tfrac12 \cdot \tfrac97 .$$
 The large one has $\frac12 \cdot 9$, and this is seven times as much.
 :::

@@ -25,7 +25,7 @@ readings:
       exchange/any-order-of-adding: Sums of numbers that are not negative may be taken in any order and in groups.
     helps:
       sizes/what-fits-into-list: Countable sets. The page says in the margin what is meant.
-      riemann-integral/why-area-slope-inverse-each: The integral by lower and upper sums, which has no value for the function that is 1 on the dust.
+      riemann-integral/why-area-slope-inverse-each: The integral by lower and upper sums, which has no value for the function on $[0,1]$ that is 1 on the dust and 0 elsewhere.
       opens/what-open-sets-keep: Open and closed sets. On the line the page needs only that an open set is a union of countably many intervals.
     atoms: [ana.length.dust, ana.lebesgue.existence, ana.lebesgue.caratheodory, ana.measure.continuity, ana.length.open-outside, ana.measure.cantor-set]
     shows:
@@ -36,7 +36,7 @@ readings:
     leads:
       measure/how-few-sets-decide-a-measure: Two measures that give each bounded interval its length agree on all Borel sets. Why?
       measure/which-sets-have-no-length: Is there a set that cuts some test set with a loss?
-      limit-integral/what-if-one-cuts-the-values: The function that is 1 on the dust has no integral by lower and upper sums. With lengths of sets it has the integral $\frac12$.
+      limit-integral/what-if-one-cuts-the-values: The function on $[0,1]$ that is 1 on the dust and 0 elsewhere has no integral by lower and upper sums. With lengths of sets it has the integral $\frac12$.
       averages/what-small-averages-say: The dust contains no interval of positive length, but around almost every one of its grains it fills nearly all of each interval that is small enough.
       baire/why-can-small-sets-not: The dust is small in another sense, for it is closed and contains no interval of positive length. The line is not a union of countably many such sets, and still it is the union of a set of length zero with countably many of them.
       chance-means/how-can-chance-zero-happen: Toss a fair coin for ever, each toss independent of all the tosses before it. The chance of an event about the tosses is the length of a set of numbers between 0 and 1, those whose binary digits show the event.
@@ -107,8 +107,8 @@ readings:
       continuity/how-bad-can-function: Functions with $f(x+y)=f(x)+f(y)$ that are not multiples of $x$ exist by a choice of a basis over the fractions. By the theorem on distances none of them is measurable.
       averages/what-small-averages-say: The crowded interval is a first case of a theorem on almost all points of a set.
     note: >-
-      The four demands are: every set has a length, the unit interval has the length 1, translations do not change it, and lengths add up along sequences of pairwise disjoint sets. Any three of them can be kept. Without the first there is the length of measurable sets, without the second the value 0 for all sets, without the third the value 1 for sets that contain 0 and 0 for the others, and without the last the outer length. The wrong turn is to give the set $V$ its outer length and to go on. It breaks at the sum over the copies. The circle of the opening is $[0,1)$ with addition modulo 1; say it at once, and use only rational turns.
-      The proof that teaches most is the one with the crowded interval, with the picture of two sets that each fill more than three quarters of nearly the same interval and must meet. It is a pigeonhole argument for lengths. The proof with the overlap $|A\cap(A+t)|$ is told in five lines and compared: it needs no interval, only that a small translation changes a set of finite length little. Then the second look at Vitali's set.
+      The four demands are: every set has a length, the unit interval has the length 1, translations do not change it, and lengths add up along sequences of pairwise disjoint sets. Any three of them can be kept. Without the first there is the length of measurable sets, without the second the value 0 for all sets, without the third the value 1 for sets that contain 0 and 0 for the others, and without the last the outer length. The wrong turn is to give the set $V$ its outer length and to go on. It breaks at the sum over the copies. The circle of the opening is $[0,1)$ with addition modulo 1; say it at once. Use each rational turn $q$ with $0\le q<1$ once. To turn $V$ by $q$, cut it at $1-q$ and translate the lower part by $q$ and the upper part by $q-1$. So a length that translations do not change is not changed by a turn either.
+      The proof that teaches most is the one with the crowded interval, with the picture of two sets that each fill more than three quarters of nearly the same interval and must meet. It is a pigeonhole argument for lengths. The proof with the overlap $|A\cap(A+t)|$ is told in five lines and compared: it needs no crowded interval, only a set of finite positive length and that a small translation changes such a set little. This second fact comes from finite unions of intervals. Then the second look at Vitali's set.
       The set that is measurable and no Borel set uses the staircase, which is met properly only in the inquiry on averages. Tell it as a tangent at the end of the page, with a picture, and send the reader to the atom for the details. Problem: x.ana.length.two-dusts, whose part (c) says that a set can have all small distances and the length zero. The other problem is x.ana.measure.additive.
 
   - id: what-determinant-volume
@@ -135,7 +135,7 @@ readings:
       proofs: [ana.lebesgue.linear.proof-by-elementary-matrices, ana.lebesgue.linear.proof-by-the-ball]
       compares: [ana.lebesgue.linear.comparison]
     leads:
-      averages/how-does-a-bent-map-move-volume: A bent map is nearly linear on a small cube. There the factor changes from place to place.
+      averages/how-does-a-bent-map-move-volume: A map with continuous derivatives is nearly linear near each point. Its factor there is the absolute value of the determinant of the derivative, and it can change from place to place.
       lattice-points/what-volume-force: The index of a lattice of full rank in the points with whole coordinates is a volume, by a comparison of two tiles. The same comparison shows that a set with more volume than one tile contains two different points whose difference lies in the lattice.
       isoperimetric/why-ball: Volumes and linear maps are the first tools there.
     note: >-

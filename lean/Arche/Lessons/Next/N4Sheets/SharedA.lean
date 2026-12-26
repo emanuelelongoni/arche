@@ -53,6 +53,7 @@ theorem restrict_local {f : E → X} {A : Set E} {B : Set X} (oA : IsOpen A) (oB
   exact h.comp (isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.1
     oA.isOpenEmbedding_subtypeVal.isLocalHomeomorph) (fun z _ => z.2)
 
+omit [TopologicalSpace E] [TopologicalSpace X] in
 /-- If `A = f⁻¹(B)`, the fibres of the restricted map are those of `f`. -/
 theorem fibre_card {f : E → X} {A : Set E} {B : Set X} (hA : A = f ⁻¹' B) (g : A → B)
     (hg : ∀ z, (g z : X) = f z) (b : B) : (g ⁻¹' {b}).ncard = (f ⁻¹' {b.1}).ncard := by

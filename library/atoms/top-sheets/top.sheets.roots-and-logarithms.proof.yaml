@@ -16,13 +16,13 @@ body: |-
 
   *Step 2.* Let $\gamma$ be a loop in $\mathbb C\setminus\{0\}$. Its lifts under $p_n$ are closed if and only if $n$ divides $W(\gamma)$, and its lifts under $\exp$ are closed if and only if $W(\gamma)=0$. By [[top.loops.path-lifting]] there is a continuous $\theta$ with $\gamma(s)=|\gamma(s)|\,e^{2\pi i\theta(s)}$, and $W(\gamma)=\theta(1)-\theta(0)$. The lifts under $p_n$ are $s\mapsto\zeta\,|\gamma(s)|^{1/n}e^{2\pi i\theta(s)/n}$ with $\zeta^n=1$, since these are $n$ lifts with different beginnings. Such a lift is closed exactly if $\frac{\theta(1)-\theta(0)}n$ is an integer. The lifts under $\exp$ are $s\mapsto\ln|\gamma(s)|+2\pi i(\theta(s)+k)$ with $k\in\mathbb Z$. They are closed exactly if $\theta(1)=\theta(0)$.
 
-  *Step 3.* Parts (a), (b) and (c) hold. Choose $y\in Y$ and $e$ with $e^n=f(y)$. By [[top.coverings.criterion]] there is a lift $g$ of $f$ under $p_n$ with $g(y)=e$ if and only if every class $f_*[\alpha]$ lies in the image of the fundamental group above. By [[top.coverings.fibre-action]] (b) this means that the lift of $f\circ\alpha$ from $e$ is closed, so by Step 2 that $n$ divides $W(f\circ\alpha)$. This has to hold for the loops $\alpha$ at $y$. Then it holds for every loop $\alpha$ in $Y$. For join $y$ to the beginning of $\alpha$ by a path $\delta$. The loop $\delta\cdot\alpha\cdot\overline\delta$ makes the same number of turns under $f$, because the angle on the way back undoes that on the way out. For (b) use $\exp$ in the same way. If $Y$ is simply connected, the criterion is always satisfied.
+  *Step 3.* Parts (a), (b) and (c) hold. If $Y$ is empty, there is nothing to show. Otherwise choose $y\in Y$ and $e$ with $e^n=f(y)$. By [[top.coverings.criterion]] there is a lift $g$ of $f$ under $p_n$ with $g(y)=e$ if and only if every class $f_*[\alpha]$ lies in the image of the fundamental group above. By [[top.coverings.fibre-action]] (b) this means that the lift of $f\circ\alpha$ from $e$ is closed, so by Step 2 that $n$ divides $W(f\circ\alpha)$. This has to hold for the loops $\alpha$ at $y$. Then it holds for every loop $\alpha$ in $Y$. For join $y$ to the beginning of $\alpha$ by a path $\delta$. The loop $\delta\cdot\alpha\cdot\overline\delta$ makes the same number of turns under $f$, because the angle on the way back undoes that on the way out. For (b) use $\exp$ in the same way. If $Y$ is simply connected, the criterion is always satisfied.
 
   *Step 4.* Part (d) holds. Let $Y=\mathbb C\setminus[-2,2]$. It is open, so it is locally path connected, and it is path connected. Let $\alpha$ be a loop in $Y$. For $c\in[-2,2]$ the function $\alpha-c$ has no zero, and it depends continuously on $c$. So the loops $\frac{\alpha-c}{|\alpha-c|}$ in $S^1$, as maps of the circle, are homotopic to each other, and by [[top.loops.degree-homotopy]] $W(\alpha-c)$ is the same number for all $c$. By [[top.loops.degree]] $W(\alpha^2-4)=W(\alpha-2)+W(\alpha+2)=2W(\alpha-2)$. This is even, so (a) gives a square root. For the loop $\alpha(s)=3e^{2\pi is}$ we have $W(\alpha\mp2)=W(\alpha-0)=1$. This is odd, so neither $z-2$ nor $z+2$ has a continuous square root on $Y$. $\blacksquare$
 
   *Remarks*
 
-  The proof of (d) does not use that the cut is straight. It holds for every path from $-2$ to $2$ whose complement is path connected. If $g$ is a square root of $z^2-4$ on $\mathbb C\setminus[-2,2]$, then $u=\frac{z+g}2$ satisfies $u+\frac1u=z$, since $\frac1u=\frac{z-g}2$. So on this set the equation $u+\frac1u=z$ can be solved continuously.
+  The proof of (d) does not use that the cut is straight. It holds for every path from $-2$ to $2$ whose complement is path connected, if one takes for the second claim a circle $\alpha$ around $0$ that is so large that the path lies inside it. If $g$ is a square root of $z^2-4$ on $\mathbb C\setminus[-2,2]$, then $u=\frac{z+g}2$ satisfies $u+\frac1u=z$, since $\frac1u=\frac{z-g}2$. So on this set the equation $u+\frac1u=z$ can be solved continuously.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -77,3 +77,11 @@ steps:
   title: The plane without an interval
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Roots.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Roots.rootsAndLogarithms
+  scope: Parts (a) to (d), for all path connected and locally path connected spaces Y; the number of turns is the
+    degree of the loop (f∘α)/|f∘α|. The strips over the slit plane, the explicit lifts and the criterion are those
+    of the prose, and Step 4 moves c along the cut. The criterion is applied at every base point, instead of carrying
+    the number of turns from one base point to another along δ·α·δ̄. In Step 1 the exponential map is known to be
+    open from Mathlib. The remarks (other cuts, and the equation u + 1/u = z) are not formalised.

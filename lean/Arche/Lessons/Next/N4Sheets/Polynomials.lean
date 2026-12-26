@@ -18,9 +18,10 @@ section
 variable {f : ℂ[X]} (hf : 1 ≤ f.natDegree) (b : ℂ)
 include hf
 
+omit hf in
 theorem shift_degree : (f - C b).natDegree = f.natDegree := natDegree_sub_C
 theorem shift_ne : f - C b ≠ 0 := fun h => by
-  have := shift_degree hf b
+  have := shift_degree (f := f) b
   rw [h, natDegree_zero] at this
   omega
 
@@ -28,9 +29,10 @@ theorem fibre_eq : f.eval ⁻¹' {b} = ((f - C b).roots.toFinset : Set ℂ) := b
   ext z
   simp [mem_roots (shift_ne hf b), sub_eq_zero]
 
+omit hf in
 /-- `f - b` is a product of `n` factors `z - zᵢ`. -/
 theorem card_roots : Multiset.card (f - C b).roots = f.natDegree :=
-  (splits_iff_card_roots.1 (IsAlgClosed.splits (f - C b))).trans (shift_degree hf b)
+  (splits_iff_card_roots.1 (IsAlgClosed.splits (f - C b))).trans (shift_degree (f := f) b)
 
 theorem fibre_finite : (f.eval ⁻¹' {b}).Finite := by
   rw [fibre_eq hf]; exact Finset.finite_toSet _
@@ -39,11 +41,11 @@ theorem fibre_ncard : (f.eval ⁻¹' {b}).ncard = (f - C b).roots.toFinset.card 
   rw [fibre_eq hf, ncard_coe_finset]
 
 theorem fibre_le : (f.eval ⁻¹' {b}).ncard ≤ f.natDegree := by
-  rw [fibre_ncard hf, ← card_roots hf b]; exact Multiset.toFinset_card_le _
+  rw [fibre_ncard hf, ← card_roots (f := f) b]; exact Multiset.toFinset_card_le _
 
 theorem fibre_pos : 1 ≤ (f.eval ⁻¹' {b}).ncard := by
   have : (f - C b).roots ≠ 0 := by
-    rw [← Multiset.card_pos, card_roots hf]; omega
+    rw [← Multiset.card_pos, card_roots]; omega
   obtain ⟨z, hz⟩ := Multiset.exists_mem_of_ne_zero this
   rw [fibre_ncard hf]
   exact Finset.card_pos.2 ⟨z, Multiset.mem_toFinset.2 hz⟩
@@ -51,7 +53,7 @@ theorem fibre_pos : 1 ≤ (f.eval ⁻¹' {b}).ncard := by
 /-- The fibre has fewer than `n` points exactly if two of the `zᵢ` are equal, and this happens
 exactly if some `zᵢ` is a zero of `f'`. -/
 theorem fibre_iff : (f.eval ⁻¹' {b}).ncard = f.natDegree ↔ b ∉ S f := by
-  rw [fibre_ncard hf, ← card_roots hf b, Multiset.toFinset_card_eq_card_iff_nodup,
+  rw [fibre_ncard hf, ← card_roots (f := f) b, Multiset.toFinset_card_eq_card_iff_nodup,
     Multiset.nodup_iff_count_le_one]
   have key (z : ℂ) : 1 < (f - C b).roots.count z ↔ f.eval z = b ∧ f.derivative.eval z = 0 := by
     rw [count_roots, one_lt_rootMultiplicity_iff_isRoot (shift_ne hf b)]
@@ -77,7 +79,7 @@ variable {f : ℂ[X]} (hf : 1 ≤ f.natDegree)
 include hf
 
 theorem derivative_ne : f.derivative ≠ 0 := fun h => by
-  have := natDegree_eq_zero_of_derivative_eq_zero h
+  have := derivative_eq_zero.1 h
   omega
 
 theorem S_finite : (S f).Finite := by
@@ -97,13 +99,13 @@ end
 /-- By the inverse function theorem `f` is a local homeomorphism where `f'` has no zero. -/
 theorem local_homeo (f : ℂ[X]) : IsLocalHomeomorphOn f.eval {z | f.derivative.eval z ≠ 0} := by
   intro z hz
-  let e := (f.hasStrictDerivAt z).toOpenPartialHomeomorph _ hz
-  exact ⟨e, (f.hasStrictDerivAt z).hasStrictFDerivAt_equiv hz |>.mem_toOpenPartialHomeomorph_source,
-    rfl⟩
+  have h := (f.hasStrictDerivAt z).hasStrictFDerivAt_equiv hz
+  exact ⟨h.toOpenPartialHomeomorph _, h.mem_toOpenPartialHomeomorph_source,
+    h.toOpenPartialHomeomorph_coe.symm⟩
 
 /-- Part (a), first half, for every way of writing the restricted map. -/
 theorem covering {f : ℂ[X]} (hf : 1 ≤ f.natDegree) {E B : Set ℂ} (hB : B = (S f)ᶜ)
-    (hE : E = f.eval ⁻¹' B) (g : E → B) (hg : ∀ z, (g z : ℂ) = f.eval z) :
+    (hE : E = f.eval ⁻¹' B) (g : E → B) (hg : ∀ z : E, (g z : ℂ) = f.eval (z : ℂ)) :
     IsCoveringMap g ∧ ∀ b, (g ⁻¹' {b}).ncard = f.natDegree := by
   have oB : IsOpen B := hB ▸ (S_finite hf).isClosed.isOpen_compl
   have oE : IsOpen E := hE ▸ oB.preimage f.continuous
@@ -114,7 +116,7 @@ theorem covering {f : ℂ[X]} (hf : 1 ≤ f.natDegree) {E B : Set ℂ} (hB : B =
     exact hz ⟨z, h, rfl⟩
   have count (b : B) : (g ⁻¹' {b}).ncard = f.natDegree := by
     rw [fibre_card hE g hg]
-    exact (fibre_iff hf _).2 (by have := b.2; rwa [hB] at this)
+    exact (fibre_iff hf _).2 (hB.subset b.2)
   have loc := restrict_local oE oB ((local_homeo f).mono nz) g hg
   exact ⟨(FiniteFibres.finiteFibres loc.continuous loc).1 _ hf count, count⟩
 
@@ -126,16 +128,48 @@ theorem denominator (s t : ℝ) : (1 + t * s * Complex.I : ℂ) ≠ 0 := fun h =
   have := congrArg Complex.re h
   simp at this
 
-/-- On the arc, `(z - a)/(z - b)` lies on the ray through `-(1 + is)`. So the arc lies on a circle
-through `a` and `b`, or on a line for `s = 0`, and a point that is not `a` or `b` lies on at most one
-arc. -/
-theorem arc_unique {a b z : ℂ} (hab : a ≠ b) (ha : z ≠ a) {s t : ℝ} (h : arc a b s t = z) :
-    s = ((z - b) / (z - a)).im / ((z - b) / (z - a)).re * -1 ∨ z = b := by
-  sorry
+theorem arc_continuous (a b : ℂ) (s : ℝ) : Continuous (arc a b s) := by
+  have c1 : Continuous fun t : ℝ => (1 - t : ℂ) * a + t * (1 + s * Complex.I) * b := by fun_prop
+  have c2 : Continuous fun t : ℝ => (1 + t * s * Complex.I : ℂ) := by fun_prop
+  exact c1.div₀ c2 (denominator s)
 
-/-- The plane without a finite set is path connected. -/
+/-- On the arc, `(z - a)/(z - b)` lies on the line through `0` and `1 + is`. So the arc lies on a
+circle through `a` and `b`, or on a line for `s = 0`, and a point that is not `a` or `b` lies on at
+most one arc: the point determines `s`. -/
+theorem arc_unique {a b z : ℂ} (ha : z ≠ a) (hb : z ≠ b) {s t : ℝ} (h : arc a b s t = z) :
+    s = ((z - a) / (z - b)).im / ((z - a) / (z - b)).re := by
+  have d := denominator s t
+  have h1 : z - a = t * (1 + s * Complex.I) * (b - a) / (1 + t * s * Complex.I) := by
+    rw [← h, arc]; field_simp; ring
+  have h2 : z - b = (1 - t) * (a - b) / (1 + t * s * Complex.I) := by
+    rw [← h, arc]; field_simp; ring
+  have ab : a - b ≠ 0 := fun h0 => hb (sub_eq_zero.1 (by rw [h2, h0]; simp))
+  have t1 : (1 - t : ℂ) ≠ 0 := fun h0 => hb (sub_eq_zero.1 (by rw [h2, h0]; simp))
+  have t0 : t ≠ 0 := fun h0 => ha (sub_eq_zero.1 (by rw [h1, h0]; simp))
+  have t1' : 1 - t ≠ 0 := by exact_mod_cast t1
+  have q : (z - a) / (z - b) = ((-t / (1 - t) : ℝ) : ℂ) * (1 + s * Complex.I) := by
+    rw [h1, h2]; push_cast; field_simp; ring
+  have q0 : -t / (1 - t) ≠ 0 := div_ne_zero (neg_ne_zero.2 t0) t1'
+  rw [q, Complex.re_ofReal_mul, Complex.im_ofReal_mul, mul_div_mul_left _ _ q0]
+  simp
+
+/-- The plane without a finite set is path connected: only finitely many of the infinitely many arcs
+from `a` to `b` meet the finite set. -/
 theorem plane {F : Set ℂ} (hF : F.Finite) : IsPathConnected Fᶜ := by
-  sorry
+  rw [isPathConnected_iff]
+  refine ⟨hF.infinite_compl.nonempty, fun a ha b hb => ?_⟩
+  obtain ⟨s, hs⟩ := (hF.image fun z => ((z - a) / (z - b)).im / ((z - a) / (z - b)).re)
+    |>.infinite_compl.nonempty
+  have h0 : arc a b s 0 = a := by simp [arc]
+  refine JoinedIn.ofLine (f := arc a b s) (arc_continuous a b s).continuousOn h0 ?_ ?_
+  · have h := denominator s 1
+    rw [arc, div_eq_iff h]
+    push_cast
+    ring
+  · rintro _ ⟨t, -, rfl⟩ hz
+    have za : arc a b s t ≠ a := fun h => ha (by rw [h] at hz; exact hz)
+    have zb : arc a b s t ≠ b := fun h => hb (by rw [h] at hz; exact hz)
+    exact hs ⟨arc a b s t, hz, (arc_unique za zb rfl).symm⟩
 
 /-! ### Step 3 -/
 
@@ -144,7 +178,7 @@ theorem S_empty {f : ℂ[X]} (hf : 1 ≤ f.natDegree) : S f = ∅ ↔ f.natDegre
   · intro h
     by_contra hn
     obtain ⟨c, hc⟩ := IsAlgClosed.exists_root f.derivative (by
-      rw [degree_derivative_eq _ (by omega)]
+      rw [degree_derivative (by omega)]
       exact_mod_cast (by omega : f.natDegree - 1 ≠ 0))
     exact (h ▸ (⟨c, hc, rfl⟩ : f.eval c ∈ S f) : f.eval c ∈ (∅ : Set ℂ))
   · intro h
@@ -159,7 +193,7 @@ theorem partB {f : ℂ[X]} (hf : 2 ≤ f.natDegree) : ¬ IsCoveringMap (fun z : 
   intro cov
   have h1 : 1 ≤ f.natDegree := by omega
   obtain ⟨v, hv⟩ : (S f).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h => by have := (S_empty h1).1 h; omega
+    ne_empty_iff_nonempty.1 fun h => by have := (S_empty h1).1 h; omega
   obtain ⟨w, hw⟩ := (S_finite h1).infinite_compl.nonempty
   obtain ⟨φ⟩ := Arche.Lessons.Coverings.Sheets.sheets cov v w
   have same : (f.eval ⁻¹' {v}).ncard = (f.eval ⁻¹' {w}).ncard := Nat.card_congr φ
@@ -223,8 +257,9 @@ theorem polynomials :
   · have hE : ({1, -1, 2, -2}ᶜ : Set ℂ) = cubic.eval ⁻¹' {2, -2}ᶜ := by
       rw [preimage_compl, cubic_preimage]
     let g : ({1, -1, 2, -2}ᶜ : Set ℂ) → ({2, -2}ᶜ : Set ℂ) :=
-      fun z => ⟨cubic.eval z, by have := z.2; rw [hE] at this; exact this⟩
+      fun z => ⟨cubic.eval z, hE.subset z.2⟩
     obtain ⟨h1, h2⟩ := covering (by rw [cubic_degree]; omega) (by rw [cubic_S]) hE g fun _ => rfl
     exact ⟨g, fun z => cubic_eval z, h1, fun b => (h2 b).trans cubic_degree⟩
 
 end Arche.Lessons.Next.N4Sheets.Polynomials
+

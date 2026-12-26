@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* $K$ has exactly three subgroups of index $2$, the sets of all $(m,n)$ with even $m$, with even $n$ and with even $m+n$. A subgroup of index $2$ is normal, so it is the kernel of a homomorphism $\varphi$ from $K$ onto the group $\mathbb Z/2$. The elements $(1,0)$ and $(0,1)$ generate $K$, since $(m,n)=(0,1)^n(1,0)^m$. So $\varphi$ is determined by its values at them, and there are at most three possibilities besides the trivial homomorphism. The maps $(m,n)\mapsto m$, $(m,n)\mapsto n$ and $(m,n)\mapsto m+n$ modulo $2$ are homomorphisms, since $(-1)^mn'+n\equiv n'+n$. The space $Q$ is path connected, and it has arbitrarily small simply connected open neighbourhoods, the images of discs. So by [[top.coverings.classification]] the path connected coverings correspond to the subgroups up to conjugation, and by [[top.coverings.fibre-action]] the number of sheets is the index. Normal subgroups are conjugate only to themselves. So there are three coverings with two sheets.
 
-  *Step 3.* Exactly the first subgroup $H$ gives a torus. The covering that belongs to a subgroup $H$ has the space $\mathbb R^2/H$. For even $m$ the elements $(m,n)$ are the translations by the vectors of $2\mathbb Z\times\mathbb Z$. The map $(x,y)\mapsto(\frac x2,y)$ carries these to the translations by $\mathbb Z^2$, so $\mathbb R^2/H$ is homeomorphic to the torus $\mathbb R^2/\mathbb Z^2$. The other two subgroups contain $(1,0)$ and $(0,2)$, or $(1,1)$ and $(0,2)$. In both cases the product in one order has the second coordinate less by $4$ than in the other, so the subgroup is not commutative. Its quotient has this subgroup as its fundamental group. The torus has the commutative group $\mathbb Z^2$, by [[top.coverings.examples]].
+  *Step 3.* Exactly the first subgroup $H$ gives a torus. The covering that belongs to a subgroup $H$ has the space $\mathbb R^2/H$. Indeed the lift to $\mathbb R^2/H$ of the loop that belongs to $k\in K$ leads from the class of a point $e$ to the class of $ke$, and this is closed exactly if $k\in H$. For even $m$ the elements $(m,n)$ are the translations by the vectors of $2\mathbb Z\times\mathbb Z$. The map $(x,y)\mapsto(\frac x2,y)$ carries these to the translations by $\mathbb Z^2$, so $\mathbb R^2/H$ is homeomorphic to the torus $\mathbb R^2/\mathbb Z^2$. The other two subgroups contain $(1,0)$ and $(0,2)$, or $(1,1)$ and $(0,2)$. In both cases the product in one order has the second coordinate less by $4$ than in the other, so the subgroup is not commutative. Its quotient has this subgroup as its fundamental group. The torus has the commutative group $\mathbb Z^2$, by [[top.coverings.examples]].
 
   *Step 4.* Part (c) holds. For a covering of the torus by $Q$ the group $\pi_1(Q)\cong K$ would be isomorphic to a subgroup of $\mathbb Z^2$, by [[top.coverings.fibre-action]] (b). But $K$ is not commutative. $\blacksquare$
 
@@ -69,3 +69,12 @@ steps:
   title: The torus below
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Klein.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Klein.klein
+  scope: Parts (a), (b) and (c), for the group K of maps of the plane as it is defined in the problem. The fundamental
+    group of Q is isomorphic to K at every point and not commutative; the subgroups of index 2 are exactly the three
+    of the text; their quotients of the plane are coverings of Q with two sheets, no two isomorphic, every path
+    connected covering with two sheets is isomorphic to one of them, and its space is homeomorphic to the torus
+    exactly for the subgroup with even m; Q does not cover the torus. The steps are those of the prose. The remark
+    that the two other spaces are Klein bottles again is not formalised.

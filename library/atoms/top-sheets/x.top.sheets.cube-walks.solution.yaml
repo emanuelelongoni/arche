@@ -53,3 +53,14 @@ steps:
   title: Five faces
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/CubeWalks.lean
+  declaration: Arche.Lessons.Next.N4Sheets.CubeWalks.cubeWalks
+  scope: Parts (a), (b) and (c), for the edges of the cube [0,1]³ as a subset of space and any corner v. (a) Five
+    loops generate the group, and a product of them and their reverses in which no loop stands next to its own reverse
+    is trivial only if it is empty. (b) No four loops generate, by counting letters modulo 2. (c) For each of the
+    six faces that is not chosen there are corners, walks from v and loops once around the five others that generate.
+    The spanning tree is that of the prose, relative to the omitted face. The older certificate of top.coverings.graph-free
+    does not give the free basis for a given space, so SharedGraph.free proves it for every graph with a spanning
+    tree, from the rules that give values to walks in SurfaceWords.SideGraph and not by the unfolded graph. The
+    remarks are not formalised.

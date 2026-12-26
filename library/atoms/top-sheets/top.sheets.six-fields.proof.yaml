@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* The rest of (b) holds. For $H=\{u,\frac{\omega^k}u\}$ the map $u\mapsto z_k(u)=r(\omega^ku)$ is constant exactly on the orbits of $H$. By [[top.sheets.cubic]] it is a covering of $E$ by $\widehat E$, so it is open and onto. By [[top.nearness.homeomorphism-tests]] it induces a homeomorphism $\widehat E/H\to E$. It is an isomorphism of coverings, since $f(r(\omega^ku))=g(\omega^ku)=g(u)$. For the subgroup with three elements use $v=u^3$. It maps $\widehat E$ onto the set of all $v\ne0$ with $v^2\ne1$, it is open, it is constant exactly on the orbits, and $v+\frac1v=g(u)$.
 
-  *Step 4.* Part (c) holds. Let $H$ be the set of all $\varphi\in G$ with $s\circ\varphi=s$. This is a subgroup. If $s(u)=s(v)$, then $g(u)=g(v)$, so $v=\varphi(u)$ for some $\varphi\in G$. The maps $s\circ\varphi$ and $s$ are lifts of $g$ that agree at $u$. So by [[top.coverings.unique-lift]] they are equal, and $\varphi\in H$. Hence $s$ is constant exactly on the orbits of $H$. It is onto. For let $m\in M$, and join $s(u)$ to $m$ by a path $\beta$ in $M$. The lift of $q\circ\beta$ to $\widehat E$ that begins at $u$ is sent by $s$ to a lift of $q\circ\beta$ that begins at $s(u)$, so to $\beta$. So $m$ is in the image. The map $s$ is open, because $g$ and $q$ are local homeomorphisms. By [[top.nearness.homeomorphism-tests]] it induces a homeomorphism $\widehat E/H\to M$. $\blacksquare$
+  *Step 4.* Part (c) holds. Let $H$ be the set of all $\varphi\in G$ with $s\circ\varphi=s$. This is a subgroup. If $s(u)=s(v)$, then $g(u)=g(v)$, so $v=\varphi(u)$ for some $\varphi\in G$. The maps $s\circ\varphi$ and $s$ are lifts of $g$ that agree at $u$. So by [[top.coverings.unique-lift]] they are equal, and $\varphi\in H$. Hence $s$ is constant exactly on the orbits of $H$. It is onto. For let $m\in M$, and join $s(u)$ to $m$ by a path $\beta$ in $M$. The lift of $q\circ\beta$ to $\widehat E$ that begins at $u$ is sent by $s$ to a lift of $q\circ\beta$ that begins at $s(u)$, so to $\beta$. So $m$ is in the image. The map $s$ is open, because $g$ and $q$ are local homeomorphisms. By [[top.nearness.homeomorphism-tests]] it induces a homeomorphism $\widehat E/H\to M$ that carries the class of $u$ to $s(u)$. It respects the maps to $B$, because $q\circ s=g$. The orbits of $H$ are the sets on which $s$ is constant. As only the identity in $G$ has a fixed point, $H$ is determined by the orbit of one point. $\blacksquare$
 
   *Remarks*
 
@@ -74,3 +74,12 @@ steps:
   title: There are no others
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/SixFields.lean
+  declaration: Arche.Lessons.Next.N4Sheets.SixFields.sixFields
+  scope: Parts (a), (b) and (c), with every row of the table; the field theory is in SixFieldsAlgebra.lean. The
+    six maps are the dihedral group of order 6; it acts on ℂ(u) by F ↦ F∘a⁻¹, so that one subgroup H gives both
+    the field and the covering. The bounds for the degrees, Artin's theorem and the correspondence (both from Mathlib),
+    the sheets as cosets, the open maps that are constant on the orbits, and the argument for (c) with the two lifts
+    are those of the prose. That the maps Ê/H → B are coverings comes from a lemma in SharedC.lean. The remarks
+    are not formalised.

@@ -1,4 +1,4 @@
-import Mathlib.Logic.Basic
+import Mathlib.Tactic.NormNum
 
 namespace Arche.Lessons.Astra.ClaimsDevPhilAbsentStandInRootOfOne1.Stand
 

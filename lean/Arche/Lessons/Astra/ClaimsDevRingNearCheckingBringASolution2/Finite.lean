@@ -131,3 +131,27 @@ private theorem criterion (p : ℕ) [hp : Fact p.Prime] :
     exact (image (Local p) 1).mp (h 1)
   · intro h z
     exact (image (Local p) z).mpr (h.trans (one_dvd _))
+
+theorem where_not_surjective :
+    (∀ z : ℤ, z ∈ Set.range (form (A := ℤ)) ↔ 6 ∣ z) ∧
+    (∀ (p : ℕ) [Fact p.Prime],
+      (Function.Surjective (form (A := Local p)) ↔
+        IsUnit (84 : Local p) ∨ IsUnit (90 : Local p)) ∧
+      (¬ Function.Surjective (form (A := Local p)) ↔ p = 2 ∨ p = 3)) := by
+  refine ⟨image ℤ, ?_⟩
+  intro p hp
+  rw [criterion, show IsUnit (84 : Local p) ↔ ¬ p ∣ 84 by simpa using unit p 84,
+    show IsUnit (90 : Local p) ↔ ¬ p ∣ 90 by simpa using unit p 90]
+  have h : p ∣ 6 ↔ p ∣ 84 ∧ p ∣ 90 := by
+    constructor
+    · intro hd
+      exact ⟨hd.trans (by decide), hd.trans (by decide)⟩
+    · rintro ⟨h₁,h₂⟩
+      exact Nat.dvd_sub h₂ h₁
+  constructor
+  · rw [h]; tauto
+  · rw [not_not, show 6 = 2*3 by decide, hp.out.dvd_mul,
+      Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two,
+      Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_three]
+
+end Arche.Lessons.Astra.ClaimsDevRingNearCheckingBringASolution2.Finite

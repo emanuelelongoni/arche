@@ -154,17 +154,17 @@ private lemma words_up (n : ℕ) : Ln onceUp n = range (zerosOnes n) := by
       refine ⟨k, (splitAt (jump t) i k ?_ ?_).symm⟩
       · intro j hj
         dsimp [k] at hj
-        exact if_pos (by omega)
+        exact ite_eq_left (by omega)
       · intro j hj
         dsimp [k] at hj
         dsimp [jump, k]
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
   · rintro ⟨k, rfl⟩
     refine ⟨jump k.val, (cases_up _).mpr (.inr ⟨_,rfl⟩), 0, splitAt _ _ k ?_ ?_⟩
     · intro j hj
-      exact if_pos (by omega)
+      exact ite_eq_left (by omega)
     · intro j hj
-      exact if_neg (by omega)
+      exact ite_eq_right (by omega)
 
 private lemma count_up (n : ℕ) : (Ln onceUp n).ncard = n+1 := by
   have inj : Function.Injective (zerosOnes n) := by
@@ -173,5 +173,75 @@ private lemma count_up (n : ℕ) : (Ln onceUp n).ncard = n+1 := by
     norm_num [zerosOnes, List.count_replicate] at e
     exact Fin.ext e
   rw [words_up, ncard_range_of_injective inj, Nat.card_fin]
+
+def ban : Set (List (Fin 2)) := {[0,0], [1,1], [0,1,0]}
+
+private lemma ban_empty : avoid ban = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  intro x hx
+  have different (i : ℤ) : x i ≠ x (i+1) := by
+    intro e
+    apply hx [x i, x i]
+    · generalize x i = a
+      fin_cases a <;> simp [ban]
+    refine ⟨i, ?_⟩
+    change word x i (1+1) = _
+    rw [word_succ, word_succ, word_zero, ← e]
+  have zero : ∃ i, x i = 0 := by
+    have := different 0
+    by_cases h : x 0 = 0
+    · exact ⟨_,h⟩
+    exact ⟨0+1, by omega⟩
+  obtain ⟨i, hi⟩ := zero
+  have h1 := different i
+  have h2 := different (i+1)
+  apply hx [0,1,0] (by simp [ban])
+  refine ⟨i, ?_⟩
+  change word x i (1+1+1) = _
+  rw [word_succ, word_succ, word_succ, word_zero, hi,
+    show x (i+1) = 1 by omega, show x (i+1+1) = 0 by omega]
+
+private lemma entropy_up : entropy onceUp = 0 := by
+  have ne : onceUp.Nonempty := ⟨fun _ => 0, (mono_iff _).mpr monotone_const⟩
+  have h := (entropy_limit ne).1
+  simp_rw [count_up, Nat.cast_add, Nat.cast_one] at h
+  apply tendsto_nhds_unique h
+  have t : Tendsto (fun n : ℕ => (n : ℝ)+1) atTop atTop :=
+    tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+  simpa [Function.comp_def] using
+    (Real.tendsto_pow_log_div_mul_add_atTop 1 (-1) 1 one_ne_zero).comp t
+
+def constantSeq (a : Fin 2) : Binary := fun _ => a
+
+private lemma fixed_up (n : ℕ) (hn : 1 ≤ n) :
+    {x ∈ onceUp | shift^[n] x = x} = range constantSeq := by
+  ext x
+  constructor
+  · rintro ⟨hx, h⟩
+    rcases (cases_up x).mp hx with ⟨a,rfl⟩ | ⟨t,rfl⟩
+    · exact ⟨a,rfl⟩
+    · have e := periodic_eq h (t-1)
+      dsimp [jump] at e
+      split_ifs at e <;> omega
+  · rintro ⟨a,rfl⟩
+    refine ⟨(mono_iff _).mpr monotone_const, ?_⟩
+    funext i
+    exact shift_iterate _ _ _
+
+theorem short_lists :
+    (∀ x : Binary, x ∈ onceUp ↔ (∃ a : Fin 2, x = fun _ => a) ∨ ∃ t, x = jump t) ∧
+    (∀ n, Ln onceUp n = range (zerosOnes n) ∧ (Ln onceUp n).ncard = n+1) ∧
+    entropy onceUp = 0 ∧
+    (∀ n : ℕ, 1 ≤ n →
+      {x ∈ onceUp | shift^[n] x = x} = range constantSeq ∧
+      {x ∈ onceUp | shift^[n] x = x}.ncard = 2) ∧
+    ban.Finite ∧ [0] ∉ ban ∧ [1] ∉ ban ∧ avoid ban = ∅ := by
+  refine ⟨cases_up, fun n => ⟨words_up n, count_up n⟩, entropy_up, ?_,
+    by simp [ban], by simp [ban], by simp [ban], ban_empty⟩
+  intro n hn
+  refine ⟨fixed_up n hn, ?_⟩
+  rw [fixed_up n hn, ncard_range_of_injective, Nat.card_fin]
+  intro a b h
+  exact congrFun h 0
 
 end Arche.Lessons.Astra.TopSymbols2.Blocks

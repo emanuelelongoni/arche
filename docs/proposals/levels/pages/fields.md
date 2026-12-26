@@ -429,7 +429,7 @@ A finite group of automorphisms of a field fixes a smaller field, and the degree
    - *Needs* [Do the subgroups find every field in between?](#galois): Fields of degree $2$ belong to subgroups of index $2$, and the degree of a number is the number of its images.
    - *Needs* [Why are the units modulo a prime cyclic?](groups.md#cyclic): The units modulo a prime number form a cyclic group.
    - *Needs* [Why has a cyclic group one subgroup for each divisor?](groups.md#cyclic): A cyclic group has one subgroup for each divisor of its order.
-   - *Leads to* [How does one see the law of quadratic reciprocity?](numbers.md#reciprocity): Let $q$ be an odd prime number different from $p$. The automorphism $\zeta\mapsto\zeta^q$ changes the sign of the hidden square root or not. Reading this sign in two ways proves the law of quadratic reciprocity.
+   - *Leads to* [Why do two primes give each other the same answer, or opposite ones?](numbers.md#reciprocity): Let $q$ be an odd prime number different from $p$. The automorphism $\zeta\mapsto\zeta^q$ changes the sign of the hidden square root or not. Reading this sign in two ways proves the law of quadratic reciprocity.
    - *Leads to* [Which polygons can be drawn?](#constructible): A polygon can be drawn if its field goes up in steps of degree $2$. The first step is the square root of this page.
    - *Leads to* [Which fields are made of roots of unity?](#kummer): Every square root of a whole number lies in some field of roots of unity. Which other numbers do?
    - *Leads to* [Which roots belong together?](rings.md#polynomials): The three pairings of the roots of $X^4+1$ gave three factorisations. Here they belong to the three subgroups with two elements.
@@ -482,7 +482,7 @@ A finite group of automorphisms of a field fixes a smaller field, and the degree
 1. **What does a radical step look like in the group?** 5 atoms.
    - *Needs, traced:* [Do the subgroups find every field in between?](#galois) · [Which subgroups are kernels?](groups.md#homs) · [What does an extension look like from inside itself?](#symmetric-extension)
 2. **Why does the fifth degree fail?** 3 atoms.
-   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Do the subgroups find every field in between?](#galois) · [What if a prime divides almost all coefficients?](rings.md#polynomials) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Which symmetries does a field in between have itself?](#galois) · [What if a prime divides almost all coefficients?](rings.md#polynomials) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What does the cubic show?](#group-of-equation) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
@@ -506,7 +506,7 @@ A finite group of automorphisms of a field fixes a smaller field, and the degree
 ### Which finite groups are Galois groups over $\mathbb{Q}$?
 
 1. **Which groups come easily?** 7 atoms.
-   - *Needs, traced:* [Do the subgroups find every field in between?](#galois) · [What does counting branch points give?](geometry.md#riemann-surfaces) · [When is one element enough to generate an extension?](#separable) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [What does counting branch points give?](geometry.md#riemann-surfaces) · [When is one element enough to generate an extension?](#separable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 
 ## Finite fields and infinite extensions
 

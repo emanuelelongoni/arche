@@ -264,7 +264,7 @@ theorem index :
       (Finite (Vec n ⧸ A.vecMulLinear.range) ↔ (A.map (Int.cast : ℤ → ℚ)).rank = n) ∧
       ((A.map (Int.cast : ℤ → ℚ)).rank = n →
         Nat.card (Vec n ⧸ A.vecMulLinear.range) = Gcd.delta A) := by
-  refine ⟨fun _ => squareIndex,fun _ _ A => ⟨criterion A,?_⟩⟩
+  refine ⟨fun A => squareIndex A,fun {m n} A => ⟨criterion A,?_⟩⟩
   intro h
   obtain ⟨P,Q,d,hp,hq,tail,diag⟩ := smith A
   have pos := (fullRank A P Q d hp hq tail diag).mp h

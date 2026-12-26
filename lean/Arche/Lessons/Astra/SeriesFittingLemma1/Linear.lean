@@ -20,6 +20,7 @@ def Claim : Prop :=
   (∃ n ≤ finrank F V, Stable T n) ∧
   (∀ n, Stable T n → Parts T n) ∧ Parts T (finrank F V)
 
+omit [FiniteDimensional F V] in
 lemma package (bound : ∃ n ≤ finrank F V, Stable T n)
     (parts : ∀ n, Stable T n → Parts T n) : Claim T := by
   refine ⟨bound,parts,parts _ ?_⟩
@@ -74,7 +75,9 @@ lemma rankBound : ∃ n ≤ finrank F V, Stable T n := by
   apply Submodule.eq_of_le_of_finrank_eq
   · obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le hm
     rw [add_comm,pow_add]
-    exact ker_le_ker_comp
+    intro x hx
+    change (T^k) ((T^n) x) = 0
+    rw [mem_ker.mp hx,map_zero]
   · have a := finrank_range_add_finrank_ker (T^m)
     have b := finrank_range_add_finrank_ker (T^n)
     rw [stable m hm] at a
@@ -117,3 +120,65 @@ theorem ranksOfPowersStabilise : Claim T := by
     (∃ e : range (T^n) ≃ₗ[F] range (T^n), ∀ x, (e x).val = (T^1) x.val) ∧
     (∃ h : ∀ x ∈ ker (T^n), T x ∈ ker (T^n), (T.restrict h)^n = 0) from
     ⟨⟨dis,codisjoint_iff.mpr full⟩,bijRange T n 1 h,m,nil T n m⟩)
+
+lemma kernelBound : ∃ n ≤ finrank F V, Stable T n := by
+  obtain ⟨k,hk,eq⟩ := Module.End.exists_ker_pow_eq_ker_pow_succ T
+  refine ⟨k,hk,fun m hm => ?_⟩
+  have ke : ker (T^m) = ker (T^k) := by
+    simpa [Nat.add_sub_of_le hm] using (Module.End.ker_pow_constant eq (m-k)).symm
+  refine ⟨Submodule.eq_of_le_of_finrank_eq (ranges T hm) ?_,ke⟩
+  have a := finrank_range_add_finrank_ker (T^m)
+  rw [ke] at a
+  exact Nat.add_right_cancel (a.trans (finrank_range_add_finrank_ker (T^k)).symm)
+
+def scalars (F V : Type*) [Field F] [AddCommGroup V] [Module F V] (c : F) :
+    Multiplicative V →* Multiplicative V :=
+  (c • AddMonoidHom.id V).toMultiplicative
+
+def space {H : Subgroup (Multiplicative V)} (h : Admissible (scalars F V) H) : Submodule F V where
+  carrier := {x | Multiplicative.ofAdd x ∈ H}
+  add_mem' := fun hx hy => H.mul_mem hx hy
+  zero_mem' := H.one_mem
+  smul_mem' := fun c x hx => h c _ hx
+
+lemma conditions (F V : Type*) [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional F V] :
+    MaxOn (Multiplicative V) (fun H => H.Normal ∧ Admissible (scalars F V) H) ∧
+    MinOn (Multiplicative V) (fun H => H.Normal ∧ Admissible (scalars F V) H) := by
+  constructor
+  · intro H h m
+    let f : ℕ →o Submodule F V := ⟨fun i => space (h i).2,fun _ _ e _ hx => m e hx⟩
+    obtain ⟨n,hn⟩ := monotone_stabilizes_iff_noetherian.mpr (inferInstance : IsNoetherian F V) f
+    exact ⟨n,fun i hi => Subgroup.ext fun x =>
+      show x.toAdd ∈ f i ↔ x.toAdd ∈ f n by rw [hn i hi]⟩
+  · intro H h m
+    let f : ℕ →o (Submodule F V)ᵒᵈ := ⟨fun i => space (h i).2,fun _ _ e _ hx => m e hx⟩
+    obtain ⟨n,hn⟩ := IsArtinian.monotone_stabilizes f
+    refine ⟨n,fun i hi => Subgroup.ext fun x => ?_⟩
+    change x.toAdd ∈ (f i : Submodule F V) ↔ x.toAdd ∈ (f n : Submodule F V)
+    rw [hn i hi]
+
+def hom := T.toAddMonoidHom.toMultiplicative
+
+omit [FiniteDimensional F V] in
+lemma iterEq (n : ℕ) (x : V) :
+    iter (hom T) n (.ofAdd x) = .ofAdd ((T^n) x) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [pow_succ']
+    exact congrArg (hom T) ih
+
+omit [FiniteDimensional F V] in
+lemma kerEq (n : ℕ) (x : V) :
+    Multiplicative.ofAdd x ∈ (iter (hom T) n).ker ↔ x ∈ ker (T^n) := by
+  rw [MonoidHom.mem_ker,iterEq,mem_ker]
+  rfl
+
+omit [FiniteDimensional F V] in
+lemma rangeEq (n : ℕ) (x : V) :
+    Multiplicative.ofAdd x ∈ (iter (hom T) n).range ↔ x ∈ range (T^n) := by
+  constructor
+  · rintro ⟨y,hy⟩
+    exact ⟨y.toAdd,congrArg Multiplicative.toAdd ((iterEq T n y.toAdd).symm.trans hy)⟩
+  · rintro ⟨y,rfl⟩
+    exact ⟨_,iterEq T n y⟩

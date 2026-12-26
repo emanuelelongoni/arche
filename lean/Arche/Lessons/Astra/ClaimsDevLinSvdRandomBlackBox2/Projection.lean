@@ -53,4 +53,20 @@ theorem error_from_one_point :
     norm_num [err, Fin.sum_univ_two, A, PA, col]
     nlinarith [sq_pos_of_ne_zero ne]
 
+
+/-- The extra comparison in the explanation. Every line through the origin
+has a unit direction. The first axis attains the lower bound. -/
+theorem best_line :
+    (∀ u : Vec, (∑ i, u i ^ 2) = 1 → ∀ t s : ℝ,
+      1 ≤ err (A.col 0) (t • u) + err (A.col 1) (s • u)) ∧
+    err (A.col 0) ((2 : ℝ) • ![1,0]) + err (A.col 1) ((0 : ℝ) • ![1,0]) = 1 := by
+  constructor
+  · intro u hu t s
+    rw [Fin.sum_univ_two] at hu
+    norm_num [err, Fin.sum_univ_two, A, col]
+    have h := add_nonneg (sq_nonneg (t - 2*u 0)) (sq_nonneg (s - u 1))
+    have ht := congrArg (fun r : ℝ => (t^2 + s^2 - 4) * r) hu
+    nlinarith [sq_nonneg (u 1)]
+  · norm_num [err, Fin.sum_univ_two, A, col]
+
 end Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Projection

@@ -288,3 +288,40 @@ theorem normal_condition {G : Type*} [Group G] (f : Monoid.End G)
     rw [hx,ha]
   have hz : (f ^ n) x = 1 := he hmx
   exact hne (hx.symm.trans hz)
+
+theorem which_condition :
+    (∀ (G : Type*) [Group G] (f : Monoid.End G), Function.Surjective f →
+      ACC G → Function.Injective f) ∧
+    (∀ (G : Type*) [Group G] [Finite G], ACC G ∧
+      ∀ f : Monoid.End G, Function.Surjective f → Function.Injective f) ∧
+    (∀ H : ℕ → Subgroup (Multiplicative D), ¬ StrictAnti H) ∧
+    (∀ x y : Multiplicative D, x * y = y * x) ∧
+    Function.Surjective (AddMonoidHom.toMultiplicative double) ∧
+    ¬ Function.Injective (AddMonoidHom.toMultiplicative double) ∧
+    frac two 1 1 ≠ 0 ∧ double (frac two 1 1) = 0 := by
+  have hhalf : frac two 1 1 ≠ 0 := by
+    intro he
+    have h := order_frac (p := two) 1
+    rw [he,addOrderOf_zero] at h
+    exact (by decide : (1 : ℕ) ≠ 2^1) h
+  have hz : double (frac two 1 1) = 0 := (dbl_frac 1 0).trans (frac_zero 1)
+  refine ⟨fun _ _ => normal_condition,?_,?_,fun _ _ => mul_comm _ _,?_,?_,hhalf,hz⟩
+  · intro G _ _
+    have acc : ACC G := by
+      rintro ⟨H,_,h⟩
+      have : Finite ℕ := Finite.of_injective H h.injective
+      exact not_finite ℕ
+    exact ⟨acc, fun f hf => normal_condition f hf acc⟩
+  · intro H h
+    exact no_descent _ (Subgroup.toAddSubgroup'.strictMono.comp_strictAnti h)
+  · intro x
+    obtain ⟨y,hy⟩ := onto x.toAdd
+    exact ⟨Multiplicative.ofAdd y,congrArg Multiplicative.ofAdd hy⟩
+  · intro h
+    have h' : Function.Injective double := fun x y he => congrArg Multiplicative.toAdd
+      (h (a₁ := Multiplicative.ofAdd x) (a₂ := Multiplicative.ofAdd y)
+        (congrArg Multiplicative.ofAdd he))
+    exact hhalf (h' (hz.trans (map_zero double).symm))
+
+end
+end Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Prufer

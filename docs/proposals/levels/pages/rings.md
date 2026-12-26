@@ -975,7 +975,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
    - *Needs* [What can one element generate?](#ring-actions): The quotient $M/IM$ is a module over $R/I$. For a maximal ideal it is a vector space.
    - *Needs* [What does a determinant say where one cannot divide?](linear.md#determinant): A matrix over a ring can be inverted exactly if its determinant is a unit.
    - *Needs* [Can a function be zero at every point and not be zero?](#spectrum): Prime and maximal ideals as places where a function can be zero.
-   - *Helped by* [When does a family give every vector exactly one name?](linear.md#basis): In a vector space a system from which nothing can be left out is a basis.
+   - *Helped by* [When does a family give every vector exactly one name?](linear.md#basis): If a family spans a vector space, and no longer does so when any one vector is left out, it is a basis.
    - *Leads to* [What can a calculation modulo $2$ say about real numbers?](#local): The table was calculated modulo $2$, and the solution is one in rational numbers. How far does what is seen at a point reach?
    - *Leads to* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first): For smooth functions the class of $f-f(0)$ in $\mathfrak m/\mathfrak m^2$ is the derivative at $0$ times the class of $x$. So this quotient is what a function keeps of its slope.
    - *Leads to* [Can one go on for ever naming elements that are missing?](#noetherian): The step that goes wrong without finitely many generators is a reason to study rings in which every submodule of a finitely generated module is finitely generated too.

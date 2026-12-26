@@ -1,0 +1,92 @@
+import Mathlib
+
+namespace Arche.Lessons.Astra.FreeNielsenSchreier1.Orbits
+
+open SimpleGraph
+
+variable {V : Type*} {Γ : SimpleGraph V} {G : Type*} [Group G] [MulAction G V]
+  {v₀ : V} {D : Set V} {z : V}
+
+def Good (Γ : SimpleGraph V) (G : Type*) [Group G] [MulAction G V] (v₀ : V) (D : Set V) :=
+  v₀ ∈ D ∧ (Γ.induce D).Connected ∧ ∀ d ∈ D, ∀ g : G, g • d ∈ D → g • d = d
+
+def Covered (G : Type*) [Group G] [MulAction G V] (D : Set V) (v : V) :=
+  ∃ d ∈ D, ∃ g : G, g • d = v
+
+def Eligible (Γ : SimpleGraph V) (G : Type*) [Group G] [MulAction G V] (D : Set V) (z : V) :=
+  (∃ d ∈ D, Γ.Adj d z) ∧ ¬ Covered G D z
+
+lemma initial : Good Γ G v₀ {v₀} := by
+  refine ⟨rfl, Connected.of_subsingleton, ?_⟩
+  rintro d hd g hg
+  exact (Set.mem_singleton_iff.mp hg).trans (Set.mem_singleton_iff.mp hd).symm
+
+lemma unions {C : Set (Set V)} (all : ∀ D ∈ C, Good Γ G v₀ D)
+    (chain : IsChain (· ⊆ ·) C) (ne : C.Nonempty) : Good Γ G v₀ (⋃₀ C) := by
+  obtain ⟨A,hA⟩ := ne
+  have base := Set.subset_sUnion_of_mem hA (all A hA).1
+  refine ⟨base, connected_iff_exists_forall_reachable.mpr ⟨⟨v₀,base⟩, ?_⟩, ?_⟩
+  · rintro ⟨x,hx⟩
+    obtain ⟨B,hB,hx⟩ := Set.mem_sUnion.mp hx
+    exact ((all B hB).2.1 ⟨v₀,(all B hB).1⟩ ⟨x,hx⟩).map
+      (Γ.induceHomOfLE (Set.subset_sUnion_of_mem hB)).toHom
+  · intro d hd g hg
+    obtain ⟨B,hB,hd⟩ := Set.mem_sUnion.mp hd
+    obtain ⟨E,hE,hg⟩ := Set.mem_sUnion.mp hg
+    obtain ⟨U,hU,b,e⟩ := chain.directedOn hB hE
+    exact (all U hU).2.2 d (b hd) g (e hg)
+
+lemma extend (h : Good Γ G v₀ D) (hz : Eligible Γ G D z) : Good Γ G v₀ (insert z D) := by
+  obtain ⟨⟨d,hd,adj⟩,out⟩ := hz
+  have sub := Set.subset_insert z D
+  refine ⟨sub h.1, connected_iff_exists_forall_reachable.mpr ⟨⟨d,sub hd⟩, ?_⟩, ?_⟩
+  · rintro ⟨x,hx⟩
+    rcases Set.mem_insert_iff.mp hx with rfl | hx
+    · exact Adj.reachable adj
+    · exact (h.2.1 ⟨d,hd⟩ ⟨x,hx⟩).map (Γ.induceHomOfLE sub).toHom
+  · intro x hx g hg
+    rcases Set.mem_insert_iff.mp hx with rfl | hx <;>
+      rcases Set.mem_insert_iff.mp hg with hg | hg
+    · exact hg
+    · exact (out ⟨_,hg,g⁻¹,inv_smul_smul g x⟩).elim
+    · exact (out ⟨_,hx,g,hg⟩).elim
+    · exact h.2.2 x hx g hg
+
+lemma full (ht : Γ.IsTree) (act : ∀ (g : G) {u v : V}, Γ.Adj u v → Γ.Adj (g • u) (g • v))
+    (h : Good Γ G v₀ D) (stop : ∀ z, ¬ Eligible Γ G D z) (v : V) :
+    ∃! d : V, d ∈ D ∧ v ∈ MulAction.orbit G d := by
+  have cover : Covered G D v := by
+    have reach := ht.connected v₀ v
+    rw [reachable_eq_reflTransGen] at reach
+    induction reach with
+    | refl => exact ⟨v₀,h.1,1,one_smul _ _⟩
+    | @tail x y _ adj ih =>
+      obtain ⟨d,hd,g,hg⟩ := ih
+      have edge := act g⁻¹ adj
+      rw [← hg, inv_smul_smul] at edge
+      have cov : Covered G D (g⁻¹ • y) := by
+        by_contra hn
+        exact stop _ ⟨⟨d,hd,edge⟩,hn⟩
+      obtain ⟨a,ha,k,hk⟩ := cov
+      exact ⟨a,ha,g*k,by rw [mul_smul,hk,smul_inv_smul]⟩
+  obtain ⟨d,hd,g,hg⟩ := cover
+  refine ⟨d,⟨hd,MulAction.mem_orbit_iff.mpr ⟨g,hg⟩⟩,?_⟩
+  rintro a ⟨ha,hv⟩
+  obtain ⟨k,hk⟩ := MulAction.mem_orbit_iff.mp hv
+  have e : (k⁻¹ * g) • d = a := by rw [mul_smul,hg,← hk,inv_smul_smul]
+  exact e.symm.trans (h.2.2 d hd _ (e.symm ▸ ha))
+
+theorem orbit_subtree (ht : Γ.IsTree) (G : Type*) [Group G] [MulAction G V]
+    (act : ∀ (g : G) {u v : V}, Γ.Adj u v → Γ.Adj (g • u) (g • v)) (v₀ : V) :
+    ∃ D : Set V, v₀ ∈ D ∧ (Γ.induce D).Connected ∧ ∀ v : V, ∃! d : V, d ∈ D ∧ v ∈ MulAction.orbit G d := by
+  let S := {D | Good Γ G v₀ D}
+  have bound (C : Set (Set V)) (all : C ⊆ S) (ch : IsChain (· ⊆ ·) C) (ne : C.Nonempty) :
+      ∃ U ∈ S, ∀ B ∈ C, B ⊆ U :=
+    ⟨⋃₀ C,unions (fun _ h => all h) ch ne,fun _ h => Set.subset_sUnion_of_mem h⟩
+  obtain ⟨D,_,hm⟩ := zorn_subset_nonempty S bound {v₀} initial
+  have h : Good Γ G v₀ D := hm.prop
+  refine ⟨D,h.1,h.2.1,full ht act h ?_⟩
+  intro z hz
+  have e := hm.eq_of_ge (extend h hz) (Set.subset_insert z D)
+  exact hz.2 ⟨z,e.symm ▸ Set.mem_insert z D,1,one_smul _ _⟩
+

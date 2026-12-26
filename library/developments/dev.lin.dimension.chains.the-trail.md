@@ -8,7 +8,7 @@ mathematics: dev.lin.dimension.chains.the-trail/mathematics.yaml
 assumes: []
 ---
 
-I think of two numbers and tell you only their sum and their difference. Then you know my numbers. If the sum is $7$ and the difference is $3$, they were $5$ and $2$. So the rule
+On this page the whole numbers are the integers, so the negative ones are among them, and fractions may be negative too. I think of two such numbers and tell you only their sum and their difference. Then you know my numbers. If the sum is $7$ and the difference is $3$, they were $5$ and $2$. So the rule
 
 $$f(x, y) = (x + y,\ x - y)$$
 
@@ -52,7 +52,7 @@ become *strictly* smaller at each step, for ever. And the points of the trail ar
 
 > **The trail.** Let $f : X \to X$ be one-to-one, and let $y$ be a point that $f$ misses. For every $n \ge 0$ the point $f^n(y)$ lies in $f^n(X)$ and not in $f^{n+1}(X)$.
 
-One missed point, and there are infinitely many. So a one-to-one map from a set to itself is onto as soon as *something forbids an endless trail*. In a finite set there is no room for infinitely many different points. This is the old theorem, and we have not counted.
+One missed point gives infinitely many different points, and each of them is missed by the next power of $f$. So a one-to-one map from a set to itself is onto as soon as *something forbids an endless trail*. In a finite set there is no room for infinitely many different points. This is the old theorem, and we have not counted.
 
 But the pairs of fractions have room for infinitely many points. Something else must forbid the trail there.
 
@@ -86,7 +86,7 @@ The whole numbers have the same rule, and $y = (1, 0)$ is missed. Which step of 
 
 Now a third kind of room. Let $X$ be a [compact][^compact] metric space, for example a closed disc or the surface of a ball, and let $f : X \to X$ keep all distances. Then $f$ is one-to-one. Must it be onto? Again let $y$ be missed. The image $f(X)$ is compact, and so it is closed. So $y$ is not only outside of it: [there is a gap][^clear]. All points of $f(X)$ are at a distance of at least some $\delta > 0$ from $y$.
 
-[^compact]: For a metric space this says: from every sequence of points one can choose a part that converges. A closed and bounded piece of the plane is compact.
+[^compact]: For a metric space this says: from every sequence of points one can choose a subsequence that converges to a point of the space. A closed and bounded piece of the plane is compact.
 
 [^clear]: ![clear]
   Each point of the trail keeps all later ones at a distance of at least $\delta$. In a compact space there is no room for infinitely many such points.
@@ -97,13 +97,13 @@ How far is $f^m(y)$ from $f^n(y)$ at least, if $m < n$?
 Strike out $m$ steps, for $f$ keeps distances: it is the distance of $y$ from $f^{n-m}(y)$. This is a point of $f(X)$. So the distance is at least $\delta$.
 :::
 
-No part of the trail converges, because any two of its points are at least $\delta$ apart. In a compact space this cannot be.
+No subsequence of the trail converges, because any two of its points are at least $\delta$ apart. In a compact space this cannot be.
 
 > **Three trails.** Let $f : X \to X$ be one-to-one, and let $y$ be missed.
 >
 > - The points of the trail are different. So $X$ is not a finite set.
 > - If $f$ is a linear map of a vector space, they are independent. So the dimension of $X$ is not finite.
-> - If $X$ is a compact metric space, $f$ cannot keep all distances. For then the points of the trail would be some fixed $\delta > 0$ apart.
+> - If $X$ is a compact metric space, $f$ cannot keep all distances. For then there would be one $\delta > 0$ such that any two points of the trail are at least $\delta$ apart.
 
 It is one proof. What changes is what *different* means, and how much room there is for things that are different in this sense. It must be a sense that $f$ respects, so that one may strike out steps on both sides.
 
@@ -119,7 +119,7 @@ The trail is $1, \tfrac12, \tfrac14, \dots$. The first point has a gap around it
 
 The trail gave us a second thing: images that shrink for ever. Sometimes it is easier to forbid this.
 
-Take the fractions whose denominator is a power of $2$, and count two of them as equal if they differ by a whole number. With addition they form a group $D$. Think of [the hands of a clock][^clock] that may point to $\tfrac12$, to $\tfrac14$ and $\tfrac34$, to the eighths, and so on. This group is infinite, and it is no vector space. Yet every homomorphism $f : D \to D$ that is one-to-one is onto. Why? Look at its subgroups. A subgroup that contains a fraction with the denominator $2^n$, in lowest terms, contains all multiples of $\tfrac1{2^n}$. So a subgroup that is not all of $D$ is one of the finite groups with $2^n$ elements. From $D$ one can go down to a smaller subgroup, but from there on one is in a finite group. *Every descent ends.*
+Take the fractions whose denominator is a power of $2$, and count two of them as equal if they differ by a whole number. With addition they form a group $D$. Think of [the hands of a clock][^clock] that may point to $\tfrac12$, to $\tfrac14$ and $\tfrac34$, to the eighths, and so on. This group is infinite, and it is no vector space. Yet every homomorphism $f : D \to D$ that is one-to-one is onto. Why? Look at its subgroups. A subgroup that contains a fraction with the denominator $2^n$, in lowest terms, contains all multiples of $\tfrac1{2^n}$, for its numerator is odd and has an inverse modulo $2^n$. If arbitrarily large denominators occur in a subgroup, it is therefore all of $D$. Otherwise let $2^n$ be the largest one. Then the subgroup consists of the multiples of $\tfrac1{2^n}$ and is finite, with $2^n$ elements. From $D$ one can go down to a smaller subgroup, but from there on one is in a finite group. *Every descent ends.*
 
 [^clock]: ![clock]
   The group $D$, as far as the sixteenths. The larger the dot, the smaller the denominator. The subgroups that are not everything are finite: $1$, $2$, $4$, $8$, … positions of the hand.
@@ -150,7 +150,7 @@ Follow the wrong again. Let $f : X \to X$ be onto, and suppose $f(a) = f(b)$ wit
 
 > **The trail backwards.** If $f : X \to X$ is onto and not one-to-one, then for each $n \ge 0$ there are two points that $f^n$ keeps apart and $f^{n+1}$ merges.
 
-So now something *grows* for ever: the list of the pairs that are merged after $n$ steps. For a homomorphism of groups $f^n$ merges $u$ and $v$ exactly when $uv^{-1}$ lies in the kernel of $f^n$. So here it is the kernels that grow, $\ker f \subset \ker f^2 \subset \cdots$. To forbid this one needs that one cannot go *up* for ever.
+So now something *grows* for ever: the list of the pairs that are merged after $n$ steps. For a homomorphism of groups $f^n$ merges $u$ and $v$ exactly when $uv^{-1}$ lies in the kernel of $f^n$. So here it is the kernels that grow, $\ker f \subset \ker f^2 \subset \cdots$. It is enough to forbid that these kernels grow for ever. One way is to know that one cannot go *up* for ever in any normal subgroups.
 
 :::atom grp.series.endomorphisms-under-chain-conditions | Two conditions, two conclusions
 Let $G$ be a group and $f : G \to G$ a homomorphism.
@@ -159,7 +159,7 @@ Let $G$ be a group and $f : G \to G$ a homomorphism.
 - If one cannot go down for ever in the subgroups of $G$, and $f$ is one-to-one, then $f$ is onto.
 :::
 
-The two halves are not the same theorem, and one cannot exchange the conditions. [Doubling shows it][^doubling]. On the whole numbers doubling is one-to-one and not onto. There one can go down for ever, but not up: above the multiples of $12$ there are only those of $1, 2, 3, 4, 6$. On the group $D$ doubling is onto and not one-to-one, since $\tfrac12$ goes to $0$. There one can go up for ever, but not down.
+The two halves are not the same theorem, and one cannot exchange the conditions. [Doubling shows it][^doubling]. On the whole numbers doubling is one-to-one and not onto. There one can go down for ever, but not up. For a subgroup with more than one element [consists of the multiples of some $m \ge 1$](/atom/grp.foundations.subgroups-of-z), and the larger ones belong to the smaller divisors of $m$. Above the multiples of $12$ there are only those of $1, 2, 3, 4, 6$. On the group $D$ doubling is onto and not one-to-one, since $\tfrac12$ goes to $0$. There one can go up for ever, but not down.
 
 [^doubling]: ![doubling]
   One rule on two groups. On the left the images shrink. On the right the kernels grow.
@@ -200,7 +200,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - When something is wrong in one place, do not only look at it. Apply the map to it, and see where the wrong goes.
 - "Different" can mean different, independent, or at least $\delta$ apart. Choose the sense for which there is no room.
 - For one-to-one maps watch the images, which go down. For maps that are onto watch what is merged, which goes up.
-- Where one-to-one means onto, one can prove that something exists by proving that there are never two.
+- Where one-to-one means onto, one can prove that every point is reached by proving that no point is reached twice.
 - If one proof has worked in three places, write down what it used. That is often a theorem of its own.
 :::
 
@@ -215,11 +215,11 @@ There are $n^2$ pairs, a finite set. So the rule $(x, y) \mapsto (x + y, x - y)$
 :::
 
 :::write enough proof | Just enough vectors
-Let $v_1, \dots, v_n$ be elements of $\mathbb Z^n$ such that every element of $\mathbb Z^n$ is a combination of them with whole coefficients. Show that the coefficients are determined. So no list of $n$ vectors that reaches everything can be wasteful, although $\mathbb Z^n$ is no vector space.
+Let $v_1, \dots, v_n$ be elements of $\mathbb Z^n$ such that every element of $\mathbb Z^n$ is a combination of them with integer coefficients. Show that the coefficients are determined. So no list of $n$ vectors that reaches everything can be wasteful, although for $n \ge 1$ the group $\mathbb Z^n$ cannot be made into a vector space.
 +++ hint
 Which map from $\mathbb Z^n$ to itself is onto here?
 +++ hint
-You may use fractions to prove something about whole numbers.
+You may use fractions to prove something about integers.
 +++
 Let $f(c_1, \dots, c_n) = c_1v_1 + \dots + c_nv_n$. This is a map from $\mathbb Z^n$ to itself, and it is onto. We have to show that it is one-to-one. The same formula gives a linear map $F$ from $\mathbb Q^n$ to itself. Its image is a subspace, and it contains $\mathbb Z^n$, so it contains the standard basis. So $F$ is onto. As $\mathbb Q^n$ has finite dimension, $F$ is one-to-one, and then so is $f$.
 

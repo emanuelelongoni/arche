@@ -9,10 +9,10 @@ piles:
   items:
   - id: dev.lin.dimension.chains.the-trail/same-parity
     marks: {purpose: what-is-reached, capability: apply, about: [lin.dimension.injective-iff-surjective], needs: [], world: Z^2,
-      load: 1, belief: What can be done with fractions can be done with whole numbers.}
+      load: 1, belief: What can be done with fractions can be done with integers.}
     form: choice
     many: true
-    question: Which of these pairs are the sum and the difference, in this order, of two *whole* numbers?
+    question: Which of these pairs are the sum and the difference, in this order, of two *integers*? They may be negative.
     options:
     - $(3, 1)$
     - $(4, 1)$
@@ -24,7 +24,7 @@ piles:
     - 2
     - 3
     explanation: If $s = x + y$ and $d = x - y$, then $s + d = 2x$ and $s - d = 2y$. So $s$ and $d$ are both even or both
-      odd. If they are, then $x = \tfrac{s+d}2$ and $y = \tfrac{s-d}2$ are whole. Here $(3, 1)$ comes from $2$ and $1$,
+      odd. If they are, then $x = \tfrac{s+d}2$ and $y = \tfrac{s-d}2$ are integers. Here $(3, 1)$ comes from $2$ and $1$,
       $(0, 0)$ from $0$ and $0$, and $(-2, 6)$ from $2$ and $-4$.
     lean:
       status: certified
@@ -78,8 +78,7 @@ piles:
     - 1
     - 4
     explanation: A finite set has no room for infinitely many different points, $\mathbb Q^2$ has none for three independent
-      vectors, and a closed disc has none for infinitely many points that keep a fixed distance from each other. Among the
-      whole numbers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the polynomials $p \mapsto X \cdot
+      vectors, and a closed disc has none for infinitely many points any two of which are at least $\delta$ apart, for one $\delta > 0$. Among the integers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the polynomials $p \mapsto X \cdot
       p$ is linear and one-to-one, and it misses $1$.
     lean:
       status: certified
@@ -100,8 +99,7 @@ piles:
     answer:
     - 0
     - 1
-    explanation: A finite set has no room for infinitely many different points, and $\mathbb Q^2$ has none for three independent
-      vectors. Among the whole numbers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the endless sequences,
+    explanation: A finite set has no room for infinitely many different points, and $\mathbb Q^2$ has none for three independent vectors. Among the integers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the endless sequences,
       moving every entry one place on and writing $0$ in front is linear and one-to-one, and it misses $(1, 0, 0, \dots)$.
     lean:
       status: certified
@@ -141,7 +139,7 @@ piles:
       world: Prufer group, load: 2, belief: A map that is onto loses nothing.}
     form: numbers
     question: Let $D$ be the group of the fractions whose denominator is a power of $2$, where two fractions count as equal
-      if they differ by a whole number. How many elements of $D$ does doubling send to $0$
+      if they differ by an integer. How many elements of $D$ does doubling send to $0$
     rows:
     - in one step?
     - in at most two steps?
@@ -150,8 +148,8 @@ piles:
     - 2
     - 4
     - 8
-    explanation: 'Doubling $n$ times multiplies by $2^n$. The result is a whole number exactly for the fractions $\tfrac
-      k{2^n}$, and modulo whole numbers there are $2^n$ of them. The kernels grow for ever, although doubling is onto: $\tfrac
+    explanation: 'Doubling $n$ times multiplies by $2^n$. The result is an integer exactly for the fractions $\tfrac
+      k{2^n}$, and modulo integers there are $2^n$ of them. The kernels grow for ever, although doubling is onto: $\tfrac
       k{2^n}$ is the double of $\tfrac k{2^{n+1}}$.'
     lean:
       status: certified
@@ -175,7 +173,7 @@ piles:
     - 2
     explanation: The kernels of $f, f^2, f^3, \dots$ are normal subgroups, and they grow. If $f$ is onto and not one-to-one,
       they grow strictly for ever. So the first fact is enough, and the third implies it. The second is not enough. Take
-      the fractions with a power of $2$ as denominator, up to whole numbers. There one cannot go down for ever, and doubling
+      the fractions with a power of $2$ as denominator, where two count as equal if they differ by an integer. There one cannot go down for ever, and doubling
       is onto and sends $\tfrac12$ to $0$. The last one is not enough, for that group is commutative.
     lean:
       status: certified

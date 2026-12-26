@@ -121,7 +121,7 @@ Write $A = (A + B) + (-B)$. The matrices $B$ and $-B$ have the same rank. So $\o
 
 You know this pattern from the absolute value: $\big||x| - |y|\big| \le |x + y| \le |x| + |y|$. Indeed one can take $\operatorname{rank}(A - B)$ as the *distance* of two matrices. It is $0$ only if they are equal, it is the same in both directions, and [a detour is never shorter][^elsewhere]. A matrix of rank $r$ is [a sum of $r$ products of a column and a row](/read/dev.lin.rank.rows.thousand-rows). So in this distance two matrices are close if they differ by a few such products, even if every single number is different.
 
-[^elsewhere]: It is also unchanged if one adds the same matrix to both. But it is no length in the usual sense. The matrix $2A$ should be twice as far from $0$ as $A$, and it has the same rank. [Which distances come from lengths?](/read/dev.ana.near.unit-ball.no-dents)
+[^elsewhere]: It is also unchanged if one adds the same matrix to both. But for real matrices with at least one row and one column it does not come from a length in the usual sense. Take a matrix $A \ne 0$. Then $2A$ should be twice as far from $0$ as $A$, and it has the same rank. [Which distances come from lengths?](/read/dev.ana.near.unit-ball.no-dents)
 
 ::drills sums
 

@@ -32,7 +32,7 @@ In that basis $A^{10}$ is diagonal with the entries $\lambda_1^{10}, \lambda_2^{
 
 This [explains the surprise][^elsewhere]. But the proof needed a basis of eigenvectors, and [there is not always one](/read/dev.lin.invariant.diagonal.twice-is-nothing). Do we really need zeros on both sides of the diagonal?
 
-[^elsewhere]: One can also count these numbers. Draw an arrow for each $1$ in $A$. The trace of $A^{10}$ is the number of closed walks with ten steps, each counted once for every starting point. For a prime number of steps one can [turn such walks like a ring of beads](/read/dev.grp.actions.lucas-congruence.rings-of-beads).
+[^elsewhere]: One can also count these numbers. Draw an arrow from $i$ to $j$ if $a_{ij} = 1$. The trace of $A^{10}$ is the number of closed walks with ten steps. A walk is the list of its ten points in order, so if one begins the same round at another point, it counts again only if the list is another one. For a prime number of steps one can [turn such walks like a ring of beads](/read/dev.grp.actions.lucas-congruence.rings-of-beads).
 
 For the trace of a power, less than a diagonal is enough. A matrix is *upper triangular* if all entries below the diagonal are $0$. If one multiplies two such matrices, the result is upper triangular again, and [on the diagonal the entries are simply multiplied][^product]. So we can ask for less: a triangle in place of a diagonal.
 
@@ -74,9 +74,9 @@ Read (b) and (c) together: put the operator into its own characteristic polynomi
 For which operators is there such a basis? By (c) the characteristic polynomial must then be a product of factors $t - d$ with $d$ in the field. So the quarter turn of the real plane has no triangle, for $t^2 + 1$ is not such a product over $\mathbb{R}$. *This is the only obstacle.*
 
 :::pause
-Let $\chi_T$ be a product of such factors. How do you find $v_1$? And how do you go on, when you know [what an invariant subspace does](/read/dev.lin.invariant.blocks.deck-of-cards)?
+Let $\chi_T$ be a product of such factors. How do you find $v_1$, if $V$ is not $\lbrace 0 \rbrace$? And how do you go on, when you know [what an invariant subspace does](/read/dev.lin.invariant.blocks.deck-of-cards)?
 +++
-$\chi_T$ has a root $\lambda$, so there is an eigenvector $v_1$. Let $U$ be its line. The operator $\overline{T}$ on $V/U$ has the characteristic polynomial $\chi_T$ divided by $t - \lambda$. This is again a product of such factors, and the dimension has become smaller by $1$. So take an eigenvector of $\overline{T}$. It is the class of some vector $v_2$. Go on in this way.
+$\chi_T$ has a root $\lambda$, so there is an eigenvector $v_1$. Let $U$ be its line. The operator $\overline{T}$ on $V/U$ has the characteristic polynomial $\chi_T$ divided by $t - \lambda$. This is again a product of such factors, and the dimension has become smaller by $1$. So if $V/U$ is not $\lbrace 0 \rbrace$, take an eigenvector of $\overline{T}$. It is the class of some vector $v_2$. Go on in this way, and stop when the quotient is $\lbrace 0 \rbrace$.
 :::
 
 That the class of $v_2$ is an eigenvector with an eigenvalue $\mu$ says that $Tv_2$ is $\mu v_2$ *plus a multiple of $v_1$*. This is what a triangle allows.
@@ -126,7 +126,7 @@ Let $T$ be an operator on a vector space $V$ of finite dimension $n$ over a fiel
 +++ hint
 (a) Use induction on $n$. Begin with an eigenvector, and use the operator on the quotient by its line.
 +++
-(a) For $n = 0$ there is nothing to prove. Let $n \ge 1$. Then $\chi_T$ has a root $\lambda \in K$, and so there is a vector $v_1 \ne 0$ with $Tv_1 = \lambda v_1$. Its line $U$ is invariant. For the operator $\overline{T}$ on $V/U$ we have $\chi_T = (t - \lambda)\,\chi_{\overline{T}}$. As a polynomial over a field can be taken apart in only one way, $\chi_{\overline{T}}$ is a product of factors $t - \mu$ too. The dimension of $V/U$ is $n - 1$. So by induction $V/U$ has a basis of classes $v_2 + U, \dots, v_n + U$ in which the matrix of $\overline{T}$ is upper triangular. Then $v_1, v_2, \dots, v_n$ is a basis of $V$. For $k \ge 2$ the class of $Tv_k$ is a combination of the classes of $v_2, \dots, v_k$. So $Tv_k$ is a combination of $v_1, v_2, \dots, v_k$. Hence the matrix of $T$ is upper triangular.
+(a) For $n = 0$ there is nothing to prove. Let $n \ge 1$. Then $\chi_T$ has a root $\lambda \in K$, and so there is a vector $v_1 \ne 0$ with $Tv_1 = \lambda v_1$. Its line $U$ is invariant. For the operator $\overline{T}$ on $V/U$ we have $\chi_T = (t - \lambda)\,\chi_{\overline{T}}$. As $\lambda$ is a root of $\chi_T$, one of the factors of $\chi_T$ is $t - \lambda$. Cancel it on both sides: $\chi_{\overline{T}}$ is the product of the other factors $t - \mu$. The dimension of $V/U$ is $n - 1$. So by induction $V/U$ has a basis of classes $v_2 + U, \dots, v_n + U$ in which the matrix of $\overline{T}$ is upper triangular. Then $v_1, v_2, \dots, v_n$ is a basis of $V$. For $k \ge 2$ the class of $Tv_k$ is a combination of the classes of $v_2, \dots, v_k$. So $Tv_k$ is a combination of $v_1, v_2, \dots, v_k$. Hence the matrix of $T$ is upper triangular.
 
 (b) If the matrix is upper triangular with the diagonal $d_1, \dots, d_n$, then $tI$ minus the matrix is upper triangular too. Its determinant is the product of the diagonal, $(t - d_1)\cdots(t - d_n)$.
 :::
@@ -164,7 +164,7 @@ There are $16$ matrices of size two over the field with the elements $0$ and $1$
 
 (b) Their determinant is $1$, so they permute the three nonzero vectors. They have no eigenvector, so they fix none of them. A permutation of three things that fixes none leads them around in a circle. One matrix does it in one direction, and the other in the opposite one.
 
-(c) One needs a root $\omega$ of $t^2 + t + 1$. It is neither $0$ nor $1$, so $0, 1, \omega, \omega + 1$ are four different elements, and no smaller field is enough. In the field with the four elements $0, 1, \omega, \omega + 1$ the polynomial is $(t - \omega)(t - \omega - 1)$. The two roots are different, so there is even a basis of eigenvectors.
+(c) One needs a root $\omega$ of $t^2 + t + 1$. It is neither $0$ nor $1$, so $0, 1, \omega, \omega + 1$ are four different elements, and no smaller field is enough. There is such a field with four elements: calculate with polynomials in $t$ over $\mathbb{F}_2$ modulo $t^2 + t + 1$, which has no root and so is irreducible. Each residue has exactly one representative of degree less than $2$, and $\omega$ is the class of $t$. In this field with the elements $0, 1, \omega, \omega + 1$ the polynomial is $(t - \omega)(t - \omega - 1)$. The two roots are different, so there is even a basis of eigenvectors.
 :::
 
 :::write prime-sums proof | The primes in the list

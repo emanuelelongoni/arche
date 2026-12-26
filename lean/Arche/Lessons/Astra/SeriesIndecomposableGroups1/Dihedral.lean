@@ -310,20 +310,6 @@ theorem normalSubgroups :
     have h := (inspect hm).mp (transport iso.some d)
     omega
 
-#check Subgroup.prodEquiv
-#check Subgroup.prodEquivProd
-#check Subgroup.prod_top_top
-#check Subgroup.top_prod_top
-#check Subgroup.index_le_of_le
-#check Subgroup.index_dvd_of_le
-#check Subgroup.index_ne_zero
-#check isCyclic_of_surjective
-#check Subgroup.map_zpowers
-#check Subgroup.zpowers_eq_top
-#check Subgroup.commutator_le
-#check commutator_eq_bot_iff
-#check Subgroup.Normal.quotient_commutative_iff_commutator_le
-#check Subgroup.card_map_of_injective
-#check Subgroup.index_eq_card
+
 end
 end Arche.Lessons.Astra.SeriesIndecomposableGroups1.Dihedral

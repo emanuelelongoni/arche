@@ -60,7 +60,7 @@ lemma transfer {A B K : Mesh α} {r : Option α}
     have e := old q hq z (node_union.mpr (.inr a)) y (node_union.mpr (.inl hy))
     rw [← same y hy,← e]
     unfold q
-    rw [if_pos a]
+    rw [ite_eq_left a]
     exact ⟨fun hp => ⟨x,hx,hp⟩,fun ⟨w,hw,hp⟩ => (b w hw x hx).mp hp⟩
   intro x hx y hy
   rcases node_union.mp hx with k|u <;> rcases node_union.mp hy with l|v

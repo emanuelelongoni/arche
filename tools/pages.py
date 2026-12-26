@@ -106,7 +106,7 @@ def main():
     pages = sorted(p for p in (ROOT / "library/pages").glob("*.md") if p.name != "README.md")
     faults = [f"{p.stem}: {f}" for p in pages for f in check(p, atoms)]
     faults += [f"{p.name}: has no page" for p in (ROOT / "library/pages").glob("*.yaml")
-               if not p.with_name(p.name.replace(".mathematics.yaml", ".md")).is_file()]
+               if not p.with_name(re.sub(r"\.(?:mathematics|bench)\.yaml$", ".md", p.name)).is_file()]
     print("\n".join(faults) or f"{len(pages)} pages, no fault")
     return 1 if faults else 0
 

@@ -1,0 +1,49 @@
+"""tools/hands.py: a proof on the bench agrees with itself, and what a text names exists."""
+import copy
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import hands  # noqa: E402
+
+GOOD = {
+    "conditions": [{"id": "A", "says": "a"}, {"id": "B", "says": "b"}],
+    "lines": [{"says": "one", "uses": ["A"]}, {"says": "two", "uses": [1, "B"]}, {"says": "three", "uses": ["B"]}],
+    "without": {
+        "A": {"instead": "-", "stands": [3], "why": "-", "still": "-", "example": "-"},
+        "B": {"instead": "-", "stands": [1], "why": "-", "still": "-", "example": "-"},
+    },
+}
+
+
+def broken(change):
+    b = copy.deepcopy(GOOD)
+    change(b)
+    return hands.bench(b)
+
+
+def test_a_bench_agrees_with_itself():
+    assert hands.bench(GOOD) == []
+    assert hands.rests(GOOD["lines"], 2) == {1, "A", "B"}
+
+
+def test_what_a_bench_may_not_say():
+    assert "does not rest on it" in broken(lambda b: b["without"]["A"].update(stands=[]))[0]
+    assert "no line falls" in broken(lambda b: b["without"]["A"].update(stands=[1, 2, 3]))[0]
+    assert "no earlier line" in broken(lambda b: b["lines"][0].update(uses=[2]))[0]
+    assert "each condition" in broken(lambda b: b["without"].pop("B"))[0]
+
+
+def test_a_text(tmp_path):
+    (tmp_path / "x").mkdir()
+    text = tmp_path / "x.md"
+    text.write_text("## One\n\n:::aloud\n$x_n$ | x n\n:::\n")
+    (tmp_path / "x/again.yaml").write_text("- {part: One, ask: a, say: b}\n")
+    assert hands.check(text, tmp_path) == []
+    (tmp_path / "x/again.yaml").write_text("- {part: Two, ask: a, say: b}\n")
+    text.write_text("## One\n\n::bench y\n\n::worlds proof\n\n:::aloud\n$x_n$ | $x$ n\n:::\n")
+    assert [f.split(":")[0] for f in hands.check(text, tmp_path)] == ["no proof of y on the bench", "", "again", "aloud"]
+
+
+def test_the_library():
+    assert hands.main() == 0

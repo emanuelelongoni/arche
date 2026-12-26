@@ -74,3 +74,30 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: >-
+    "The same sentence, said of" (worlds.yaml), and the tool that lets the reader refute a claim
+  claim: >-
+    Let x, y, p be positive whole numbers. Then p divides x and y, and every positive whole number that divides both divides p, exactly when p is the greatest common divisor of x and y. Let x, y, p be real numbers. Then p <= x, p <= y, and s <= p for every real s with s <= x and s <= y, exactly when p is the smaller of x and y. Let A, B, P be subsets of one set. Then P is contained in A and in B, and contains every subset that is contained in both, exactly when P is the intersection of A and B.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim7.lean
+    declaration: Arche.Developments.ProductByArrows.Claim7.certificate
+    status: open
+- id: m8
+  place: >-
+    "The same proof, told in" (worlds.yaml), Sets
+  claim: >-
+    Let P with p, q and Q with p', q' be products of the sets X and Y. Sending each element of P to the element of Q with the same two answers, and each element of Q to the one of P with the same two answers, gives two maps that undo each other.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim8.lean
+    declaration: Arche.Developments.ProductByArrows.Claim8.certificate
+    status: open
+- id: m9
+  place: >-
+    The tool "0 to 5, by 2 and 3", and what it says
+  claim: >-
+    Among the numbers 0 to 5 each pair of remainders on division by 2 and by 3 belongs to exactly one. Among the numbers 0 to 11, of the twelve pairs of remainders on division by 2 and by 6, six belong to none and six to exactly two.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim9.lean
+    declaration: Arche.Developments.ProductByArrows.Claim9.certificate
+    status: open

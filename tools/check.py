@@ -125,6 +125,7 @@ def content(report, fork, full):
         "atoms": py("tools/validate_atoms.py"),
         "drills": py("tools/drills.py"),
         "pages": py("tools/pages.py"),
+        "what a reader takes in hand": py("tools/hands.py"),
         "levels": py("tools/levels.py"),
         "frozen graph": py("tools/validate.py"),
         "anchor file": py("tools/gen_anchor_check.py", "--check"),

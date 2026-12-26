@@ -26,7 +26,7 @@ jobs:
         run: python3 tools/validate_atoms.py
 
       - name: Check the drills and the pages of atoms
-        run: python3 tools/drills.py && python3 tools/pages.py
+        run: python3 tools/drills.py && python3 tools/pages.py && python3 tools/hands.py
       - name: Validate graph
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date

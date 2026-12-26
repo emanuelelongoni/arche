@@ -6,6 +6,9 @@ import { atomBody, bodyUnderTitle, atomTitle, inline, md, plainText, shape, texT
 import type { CheckView } from "./check";
 import { drillFigure, noteHtml, pileOf, teachHtml } from "./drills";
 import { isBrief, keyOf, type PileItem, type PileView } from "./drill";
+import { aloudHtml, benchOf, worldsOf } from "./hands";
+import type { BenchView } from "./bench";
+import type { World } from "../components/Worlds";
 import { proofMap, type ProofMapSpec, type ProofMapView } from "./proofmap";
 
 export interface Development {
@@ -24,6 +27,14 @@ export type Block =
   | { type: "prose"; html: string }
   /** Something that computes: one of components/study/objects.tsx, and how it is set at first. */
   | { type: "live"; name: string; state: Record<string, unknown> }
+  /** Sentences whose numbers can be changed: the text says them as they are at first. */
+  | { type: "said"; name: string; html: string }
+  /** A picture as wide as the text and its margin, with words below it. */
+  | { type: "figure"; svg: string; html: string }
+  /** A proof with its conditions, one of which the reader takes away. `carry`: it can also speak of the step that the reader drew. */
+  | { type: "bench"; bench: BenchView; carry: boolean }
+  /** One statement, or its proof, in several settings. */
+  | { type: "worlds"; worlds: World[]; proof: boolean }
   | { type: "atom" | "problem"; id: string; kind: string; html: string; solution?: string; lean?: LeanRecord }
   /** An atom told in the words of the reading. Its link opens the atom itself. */
   | { type: "told"; id: string; kind: string; title: string; html: string }
@@ -50,9 +61,12 @@ const DIRECTIVE = /^::(atom|problem|check|proofs|drills)\s+(\S+)\s*$/;
 /** `::live pairs group=z12 h=0 k=1`; a list is written `set=0,4,8`. */
 const LIVE = /^::live\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/;
 const value = (v: string): unknown => (v.includes(",") ? v.split(",").map(value) : /^-?\d+$/.test(v) ? Number(v) : v);
+/** `::bench <atom>`, with `carry` where the reader has drawn a step; `::worlds statement` and `::worlds proof`. */
+const BENCH = /^::bench\s+(\S+)(\s+carry)?\s*$/;
+const WORLDS = /^::worlds\s+(statement|proof)\s*$/;
 const PLACE = /^::(neighbours|techniques)\s*$/;
-/** `:::atom <id> | <title>`, `:::claim <name> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
-const FENCE = /^:::(atom|pause|note|write|recall|claim)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
+/** `:::live <name>`, `:::figure <name>`, `:::aloud`, `:::atom <id> | <title>`, `:::claim <name> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
+const FENCE = /^:::(atom|pause|note|write|recall|claim|live|figure|aloud)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
 
 const g = globalThis as typeof globalThis & { __archeDevs?: Map<string, Development> };
 
@@ -191,6 +205,19 @@ export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] 
         blocks.push({ type: "note", html: teachHtml(text, pic) });
         continue;
       }
+      if (f[1] === "live") {
+        blocks.push({ type: "said", name: f[2] ?? "", html: render(text) });
+        continue;
+      }
+      if (f[1] === "figure") {
+        const svg = pic(f[2] ?? "");
+        blocks.push(svg ? { type: "figure", svg, html: render(text) } : { type: "missing", what: `the figure ${f[2]}` });
+        continue;
+      }
+      if (f[1] === "aloud") {
+        blocks.push({ type: "note", html: aloudHtml(text) });
+        continue;
+      }
       if (f[1] === "recall") {
         blocks.push({ type: "recall", id: `${dev.id}/${f[2]}`, html: render(text) });
         continue;
@@ -223,6 +250,20 @@ export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] 
     if (live) {
       flush();
       blocks.push({ type: "live", name: live[1], state: Object.fromEntries(live[2].trim().split(/\s+/).filter(Boolean).map((p) => [p.slice(0, p.indexOf("=")), value(p.slice(p.indexOf("=") + 1))])) });
+      continue;
+    }
+    const onBench = BENCH.exec(lines[i]);
+    if (onBench) {
+      flush();
+      const bench = benchOf(onBench[1]);
+      blocks.push(bench ? { type: "bench", bench, carry: !!onBench[2] } : { type: "missing", what: `the bench of ${onBench[1]}` });
+      continue;
+    }
+    const said = WORLDS.exec(lines[i]);
+    if (said) {
+      flush();
+      const worlds = worldsOf(dev.id);
+      blocks.push(worlds ? { type: "worlds", worlds, proof: said[1] === "proof" } : { type: "missing", what: "the other settings" });
       continue;
     }
     const d = DIRECTIVE.exec(lines[i]);

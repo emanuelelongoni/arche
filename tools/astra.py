@@ -107,7 +107,7 @@ class Tree:
         elif kind == "treatise":
             own = [p for p in (f"{base}.md", f"{KINDS[kind]}/certificates/{name}.json") if p in self.files]
         elif kind == "page":
-            own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
+            own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml", f"{base}.bench.yaml") if p in self.files]
         else:
             own = [p for p in (f"{base}.yaml",) if p in self.files]
         if not own:

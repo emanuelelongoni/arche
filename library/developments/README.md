@@ -68,6 +68,24 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways.
 4. In a map of proofs, read each strut as a claim: what stands lower must suffice for what stands on it. "The products agree when" does not carry a count that needs "exactly when".
 
+## What the reader takes in hand
+
+Tried on `dev.ana.contract.banach.repeating-a-step` and `dev.cat.products.comparison.known-by-arrows`. The owner ruled on each on 26 December 2026. The rule behind all of them: the reader moves something and the text answers. Nothing plays by itself.
+
+| In the source | On the page | Where it belongs |
+|---|---|---|
+| `::live <name>` for the large tools of `web/components/study/Live.tsx` | Something the reader changes, as wide as the text and its margin. In `own-step` they draw an example of their own, which later parts then speak of. | Where an example of the reader's own can go through the page |
+| `:::live <name>` sentences `:::` | Sentences whose numbers can be pulled. The page shows the sentences as written until it has come alive. | Where the first example is a computation |
+| `:::figure <name>` caption `:::` | A picture across text and margin | Where the picture carries the thought. Small pictures in the margin remain, and most pictures are small. |
+| `::bench <atom>`, or `::bench <atom> carry` | The proof on the bench, described in [library/pages](../pages/README.md). With `carry` its lines can also say what they mean for the reader's own step. | First of all on the page of the theorem. In a reading only where the story needs it. |
+| `::worlds statement`, `::worlds proof` | One statement, and one proof, told in several settings, from `<id>/worlds.yaml` | Only where the settings are truly cases of one thing, and each telling is exact by itself |
+| `:::aloud`, rows `$sign$ \| words`, `:::` | A note in the margin, "Read it as": how one says the sign out loud. Words only, no sound, and no explanation of what the sign means. | Where a sign first appears that a reader may not know how to say |
+| `<id>/again.yaml` | A choice under the title, "Come back to it": each part folds to one question, with something to compare with, and opens on demand | Every reading that is worth coming back to. A question asks for the idea of its part, not for a detail. |
+
+`again.yaml` is a list of `part` (a heading, exactly), `ask` and `say`. `worlds.yaml` has `steps`, the names of the steps of the proof, and `worlds`, each with `name`, `says`, perhaps `so`, and `proof`, one text for each step; what changes from world to world stands in bold.
+
+The text must read whole without any of this. New sentences that assert mathematics are entered in `mathematics.yaml`, those of a tool or a YAML file too. `python3 tools/hands.py` checks the forms. Signs that say what they stand for when touched were tried and turned down.
+
 ## Writing a development
 
 These rules differ from the ones for atoms in `AGENTS.md`, and win for this work.

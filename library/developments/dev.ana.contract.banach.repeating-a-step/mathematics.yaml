@@ -90,3 +90,39 @@
       - Classical.choice
       - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: >-
+    The bench, "$T$ maps $X$ into $X$" taken away (library/pages/ana.contract.banach.bench.yaml)
+  claim: >-
+    Let T(x) = x/2 + 1 for 0 <= x <= 1. Then |T(x) - T(y)| = (1/2)|x - y| for all x, y there, T(0) = 1, T(1) = 3/2, which is not between 0 and 1, and T(x) = x holds for no x with 0 <= x <= 1. Among all real numbers it holds for x = 2 only.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim8.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim8.certificate
+    status: open
+- id: m9
+  place: >-
+    The bench, "$X$ has at least one point" taken away
+  claim: >-
+    The empty set, with its only metric, is a complete metric space. Its only map to itself satisfies d(Tx, Ty) <= q d(x, y) for all x, y and every q with 0 <= q < 1, and has no fixed point.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim9.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim9.certificate
+    status: open
+- id: m10
+  place: >-
+    The drawing in the section "Two walkers", and its words
+  claim: >-
+    Let f map the numbers from 0 to 1 continuously into themselves. Then f(x) = x for some x. If f is made of finitely many straight pieces and q is the largest absolute value of their slopes, then |f(x) - f(y)| <= q |x - y| for all x and y, and no smaller number has this property.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim10.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim10.certificate
+    status: open
+- id: m11
+  place: >-
+    The picture of the steps laid end to end, and the picture of the hole
+  claim: >-
+    For 0 <= q < 1 and every n the sum 1 + q + ... + q^n is at most 1/(1 - q), and no smaller number bounds all these sums. Let x_0 = 2, x_(n+1) = 1 + 1/x_n and g = (1 + sqrt 5)/2, and let F(1) = F(2) = 1, F(k+2) = F(k+1) + F(k). Then x_n = F(n+3)/F(n+2) and x_n - g = (1 - g)^(n+2)/F(n+2). So the places lie on the two sides of g in turn.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim11.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim11.certificate
+    status: open

@@ -33,9 +33,9 @@ This number is called the *Euler characteristic*, and we write $\chi$ for it.
 [[#share]]Read the right side like this. Each corner has $1$. Each triangle takes $\frac12$ away, and *it may share this out among its three corners as it likes.* For a corner $v$ let $k(v)$ be $1$ less all that was taken from it. Then, however the triangles share,
 $$\sum_v k(v)=V-\tfrac12F=\chi .$$
 
-That is the whole idea. A triangle can share by height, by angle, or equally, and each rule tells something else about the surface. But the sum knows nothing of the rule.
+That is the whole idea. {share} A triangle can share by height, by angle, or equally, and each rule tells something else about the surface. But the sum knows nothing of the rule.
 
-*And it does not depend on the triangles.* Put a new corner into a triangle and join it to the three others: there is one corner more, and there are two triangles more. Put a new corner on an edge and join it to the two corners opposite: the same. In a quadrilateral of two triangles take the other diagonal, if it is not an edge already: nothing changes. {T0: From any division of a surface into triangles one comes to any other by such steps and their reverses, if one may also bend the edges. So $\chi$ belongs to the surface.} For the ball we shall not need this.
+*And it does not depend on the triangles.* Put a new corner into a triangle and join it to the three others: there is one corner more, and there are two triangles more. Put a new corner on an edge and join it to the two corners opposite: the same. In a quadrilateral of two triangles take the other diagonal, if it is not an edge already: nothing changes. {steps} {T0: From any division of a surface into triangles one comes to any other by such steps and their reverses, if one may also bend the edges. So $\chi$ belongs to the surface.} For the ball we shall not need this.
 
 ## By height
 @ Why do the passes balance the peaks?
@@ -53,7 +53,7 @@ $$\text{peaks}-\text{passes}+\text{hollows}=\chi .$$
 
 If the land changes and there is one peak more, and as many hollows as before, there is one pass more too. One cannot have the one without the other.
 
-There is always a highest corner and a lowest one. *So on a ring there are always at least two passes*, for the sum is $0$. {T0: For a smooth surface with a smooth height, on which the ground is level only at ordinary peaks, passes and hollows, the same is true. Marston Morse made a theory of it.}
+There is always a highest corner and a lowest one. *So on a ring there are always at least two passes*, for the sum is $0$. {height} {T0: For a smooth surface with a smooth height, on which the ground is level only at ordinary peaks, passes and hollows, the same is true. Marston Morse made a theory of it.}
 
 ## By angle
 @ What does a corner know of the whole?
@@ -62,7 +62,7 @@ There is always a highest corner and a lowest one. *So on a ring there are alway
 
 Let $s$ be the sum of the angles that meet at $v$. Then $k(v)=1-\frac s{360^\circ}$. So $360^\circ-s$ is what is missing at the corner to a full turn. Cut the corner open and lay it flat, and it is the gap. (If the angles make more than a full turn, the pieces overlap, and the overlap is a gap with a minus.) At a corner of a cube three right angles meet, and $90^\circ$ are missing. There are eight corners, and $8\cdot90^\circ=720^\circ$. *Pull the corners of the solid in the picture.*
 
-**All that is missing makes $360^\circ\cdot\chi$ together.** On everything that is a ball it is $720^\circ$. René Descartes knew this for convex solids, and it stands in a manuscript of which only a copy was left.
+**All that is missing makes $360^\circ\cdot\chi$ together.** {angle} On everything that is a ball it is $720^\circ$. René Descartes knew this for convex solids, and it stands in a manuscript of which only a copy was left.
 
 Whoever makes one corner sharper takes something from the others. On the ring the outside has corners at which something is missing, and inside there are corners with too much. The two cancel to the last degree.
 
@@ -74,7 +74,7 @@ Whoever makes one corner sharper takes something from the others. On the ring th
 
 Now add the areas of all $F$ triangles. They make $4\pi$. The angles make a full turn at each corner, $2\pi V$ in all. So $4\pi=2\pi V-\pi F$, and that is
 $$V-\tfrac12F=2 .$$
-Adrien-Marie Legendre proved it like this in 1794. The surface of a convex solid can be drawn on a sphere in this way: put a lamp inside, and the edges cast arcs of great circles. And our planet is seen from its centre as a sphere too. So for all of these $\chi=2$. If a solid has sides with more than three edges, divide them by diagonals: each brings one edge and one side more, and $V-E+F$ stays as it is.
+Adrien-Marie Legendre proved it like this in 1794. {girard} The surface of a convex solid can be drawn on a sphere in this way: put a lamp inside, and the edges cast arcs of great circles. And our planet is seen from its centre as a sphere too. So for all of these $\chi=2$. If a solid has sides with more than three edges, divide them by diagonals: each brings one edge and one side more, and $V-E+F$ stays as it is.
 
 ## In equal parts
 @ Why are there always twelve pentagons?
@@ -84,7 +84,7 @@ $$\sum_v(6-n_v)=6\chi .$$
 
 Draw a country round every corner, with a border across every edge. Then a corner with $n$ triangles becomes a country with $n$ neighbours, and wherever countries meet, there are three of them. So this is a law about maps. A country with six neighbours counts nothing, one with five counts $1$, one with seven counts $-1$.
 
-**On a ball the sum is $12$.** *If all countries have five or six neighbours, exactly twelve have five.* It is so on a football, on the shell of many viruses, and on the molecule of sixty carbon atoms. The hexagons may be very many. The twelve do not go away.
+**On a ball the sum is $12$.** *If all countries have five or six neighbours, exactly twelve have five.* {six} It is so on a football, on the shell of many viruses, and on the molecule of sixty carbon atoms. The hexagons may be very many. The twelve do not go away.
 
 [[ball|A ball]] [[ring|A ring]] [[double|A double ring]]
 
@@ -97,7 +97,7 @@ And if every country has the same number $n$ of neighbours, on a ball, and at le
 
 [[#wind]]The fourth count needs no numbers to share. Take $V-E+F$ and let things cancel in pairs: a corner with an edge that ends in it, or an edge with a triangle that it bounds. Each pair counts $1-1=0$. Think of an arrow from the one to the other, as if a wind blew there. What is in no pair is *calm*.
 
-**The calm corners, less the calm edges, and the calm triangles added make $\chi$.** So on a ball it can never blow everywhere: at least two things are calm. On the ring it can. Go round it always in the same direction: let each corner blow into the edge in front of it, and each of the other edges into the triangle in front of it. In the picture of the ring all is paired, and nothing is left.
+**The calm corners, less the calm edges, and the calm triangles added make $\chi$.** {wind} So on a ball it can never blow everywhere: at least two things are calm. On the ring it can. Go round it always in the same direction: let each corner blow into the edge in front of it, and each of the other edges into the triangle in front of it. In the picture of the ring all is paired, and nothing is left.
 
 [[ball|A ball]] [[ring|A ring]] [[double|A double ring]]
 
@@ -114,7 +114,7 @@ So at every moment there is a place on the Earth where no wind blows along the g
 
 *So a ball with $g$ handles has*
 $$\chi=2-2g .$$
-The ring is a ball with one handle and has $0$. And what we saw becomes a law for all of them. On a ball with $g$ handles there are at least $2g$ passes. The angles that are missing make $720^\circ\cdot(1-g)$. If $g\ne1$, one cannot comb it.
+The ring is a ball with one handle and has $0$. {handle} And what we saw becomes a law for all of them. On a ball with $g$ handles there are at least $2g$ passes. The angles that are missing make $720^\circ\cdot(1-g)$. If $g\ne1$, one cannot comb it.
 
 {T0: And there is nothing else. Every closed surface in space is a ball with handles, if one asks only how it hangs together, and not how it lies in space or is knotted there. So this one number says which surface it is.} Whoever walks over a planet in the fog, and adds up what is missing at the corners, knows in the end how many handles it has.
 
@@ -132,7 +132,7 @@ The picture shows how the wind finds them. All corners but one blow towards that
 - All triangles are reached. If not, the border of those that are reached would consist of edges on the ways, for across every other edge one can go on. And it would not be empty. For without a border the triangles round each corner are all in the set or all outside, and then the surface would be in two pieces.
 - So $V-1$ edges are on the ways, $F-1$ are crossed by the wind, and $E-(V-1)-(F-1)=2-\chi=2g$ are calm.
 - No sum of one or more different ones of the $2g$ closed ways is a border. For the wind crosses none of their edges. So if a triangle belongs to the set, the one from which it was reached does too, and the other way round. Then all belong to it or none, and the border is empty. But each calm edge lies in only one of the closed ways.
-- Every other round comes from these and from borders. As long as it has edges that the wind crosses, take one of those nearest to the calm triangle, and add the border of the triangle that the wind enters across it. This edge is gone then, and new crossed edges can only be such as lead on from that triangle, farther out. In the end no crossed edge is left. For each calm edge that is left add its closed way. What remains lies on the ways, and so it is empty.
+- Every other round comes from these and from borders. As long as it has edges that the wind crosses, take one of those nearest to the calm triangle, and add the border of the triangle that the wind enters across it. This edge is gone then, and new crossed edges can only be such as lead on from that triangle, farther out. In the end no crossed edge is left. For each calm edge that is left add its closed way. What remains lies on the ways, and so it is empty. {loops}
 
 {T0: This holds in every dimension, for everything that is made of finitely many cells. Count the corners, less the edges, and all the two-dimensional faces added, flat or bent, less the solid cells, and so on. The result is the number of pieces, less the number of independent loops, and the number of independent cavities added, and so on, where they are counted modulo two as here, or with the numbers of another field. The left side can be counted by anyone who has cut the thing into pieces. The right side does not depend on the pieces. And if one replaces the numbers by groups, they say more than the sum: that is homology.}
 

@@ -15,4 +15,4 @@ The form of the file, the marks `{T0:…}`, `{T:…}` and `{key}`, and the way i
 
 | Page | Question | Scene | Checked |
 |---|---|---|---|
-| `lists` | Why does one list answer so many questions? | `web/scenes/lists.js` | By its writer (Opus 5.6). A script played the game of the scene from 300 random beginnings on each of six nets and compared the number of moves with the count of roots, and tried the balanced nets, the curves of two knots, the mirrors and the cross-ratio. No Lean certificate, no independent review. |
+| `lists` | Why does one list answer so many questions? | `web/scenes/lists.js` | By its writer (Opus 5.6). A script played the game of the scene from 300 random beginnings on each of six nets and compared the number of moves with the count of roots, and tried the balanced nets, the curves of two knots, the mirrors and the cross-ratio. GPT-6.3 Astra reviewed it independently and wrote the Lean certificates of its marked claims, which are in `certificates/lists.json`. |

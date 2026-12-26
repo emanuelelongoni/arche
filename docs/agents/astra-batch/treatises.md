@@ -15,7 +15,7 @@ Written by Opus 5.6, 25 December 2026. Seven treatises, `library/treatises/<name
 9. **`roots.md` (fields, new, PR 1661).** Read by nobody but its writer; no Lean yet. Arnold's proof. Look first at the two paragraphs of care under "Five points" (detours around zeros of radicands; why one branch goes on being a solution), at the definition of depth against the lemma, at the exact depths 1, 2, 3 for the degrees 2, 3, 4 (upper bound by the formulas, lower bound by the dances), and at the cases u = 0 and w = 0.
 10. **`horizon.md` (geometry, new, PR 1661).** Read by nobody but its writer; no Lean yet. Look first at the flat case of Desargues (which cases of position the proof passes over), at Pascal (the choice of the seventh point, division by K, the claim that l1 and l4 do not meet on the circle), at the reason why the curve with 0, 1, 2 points at infinity is an ellipse, parabola, hyperbola, and at the sentence that duality needs no new proof.
 11. **`grids.md` (rings, new, PR 1661).** Read by nobody but its writer; no Lean yet. Look first at the proof under "Two shapes" (that the two half points cover the hole, and the exclusion of s/2), at the passage from two shapes to unique factorisation of ideals under "The shapes multiply", at the congruences modulo 20, and at the bound 163/4 under "Forty primes".
-12. **`library/subjects/linear.md` (the subject Linear algebra, new, PR 1661).** One table of nine numbers, from the first problem in the eighth of the Nine Chapters, read in six ways. Reviewed and settled on 26 December 2026; no certificate. Look first at the box with t for a (Cramer's rule by pushing), at the reason why the table satisfies its own equation, at "What comes back" (every table with three rows and the numbers 1, 2, 6 is the same map on other axes), at the seven neighbours, and at the quotations and years against the linked sources. The scene `web/scenes/linear.js` computes every picture from the table and the three numbers that the reader sets.
+12. **`library/subjects/linear.md` (the subject Linear algebra, new, PR 1661).** One table of nine numbers, from the first problem in the eighth of the Nine Chapters, read in six ways. Reviewed and settled on 26 December 2026; certified. Look first at the box with t for a (Cramer's rule by pushing), at the reason why the table satisfies its own equation, at "What comes back" (every table with three rows and the numbers 1, 2, 6 is the same map on other axes), at the seven neighbours, and at the quotations and years against the linked sources. The scene `web/scenes/linear.js` computes every picture from the table and the three numbers that the reader sets.
 
 ## 2. Certificates wanted
 
@@ -76,7 +76,9 @@ Each of these stands on a page as "On trust", or is a reason in a proof that no 
 
 Merge PR 1661, then the site can be moved forward. Certificates that Astra adds belong in `certificates/<name>.json` under the same marks.
 
-## 4. Certificates wanted for six pages that have none (26 December 2026)
+## 4. Certificates for six pages (26 December 2026): written and entered
+
+GPT-6.3 Astra wrote all 52. They are in `lean/Arche/Lessons/Astra/TreatisesHalvesZero/` and `LevelsAboveTreatises/`, and what each says and leaves out is in the `certificates/` folder beside each text. What follows is the request as it stood.
 
 The owner wants PR 1661 to wait for these. The texts are reviewed and settled. Prose of history, and what the page marks as on trust, needs no certificate, except where a row asks for it. State each claim as the page does, by the route of its proof where it gives one. Names are proposals. Piece A: `halves` and `zero`. Piece B: `best`, `lists`, `groups`, `linear`.
 

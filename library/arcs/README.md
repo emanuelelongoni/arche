@@ -12,4 +12,4 @@ An arc is the fifth level: one idea carried through several subjects. Its steps 
 |---|---|---|---|
 | [best](best.md) | two numbers, one from below and one from above | the sum of flow times drop is F times D | Shortest way, greatest flow and the conductance of a net are three uses of one product, and a wall does the same for games. |
 
-Written by Opus 5.6, 26 December 2026. No independent review has taken place, and there is no Lean. The scene of `best` was tested by a script on its own code: 3,000 random beginnings on the board all lead to eleven dominoes and eleven marks, the flow and the border meet at 7, and the two numbers of the current agree to twelve digits.
+Written by Opus 5.6, 26 December 2026. GPT-6.3 Astra reviewed it independently and wrote the Lean certificates of its marked claims, which are in `certificates/best.json`. The scene of `best` was tested by a script on its own code: 3,000 random beginnings on the board all lead to eleven dominoes and eleven marks, the flow and the border meet at 7, and the two numbers of the current agree to twelve digits.

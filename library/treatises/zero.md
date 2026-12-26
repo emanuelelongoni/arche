@@ -38,7 +38,7 @@ Now polynomials with real coefficients.
 
 - Say $x^2+1=0$. After division by $x^2+1$ each polynomial leaves a remainder $a+bx$, and $(a+bx)(c+dx)=(ac-bd)+(ad+bc)x$. These are the complex numbers. $x$ is what one calls $i$, and nobody had to imagine it. Augustin-Louis Cauchy explained them so in 1847.
 - Say $x^2=0$. Then $f(a+x)=f(a)+f'(a)\,x$ for every polynomial $f$. The slope is there, and nothing has tended to anything.
-- Say $x-a=0$. Then $f(x)$ is $f(a)$. *To take a value is to declare something zero.*
+- Say $x-a=0$. Then $f(x)$ is $f(a)$. *To take a value is to declare something zero.* {ideal}
 
 ## When nothing has no parts
 @ Where may one divide?
@@ -53,13 +53,13 @@ If $12=0$, then $3\cdot4=0$, though neither $3$ nor $4$ is. It must be so: where
 
 A ring in which $1\ne0$ and one may divide by everything except $0$ is a *field*. If two things in it are not zero, their product is not zero either, for one can divide it by both.
 
-The proof used nothing but the single declaration. So it holds for polynomials with coefficients in a field $F$ as well. *Let $f$ have a degree of at least $1$, and let it not be a product of two polynomials of lower degree. Declare $f=0$, and one may divide.*
+The proof used nothing but the single declaration. So it holds for polynomials with coefficients in a field $F$ as well. *Let $f$ have a degree of at least $1$, and let it not be a product of two polynomials of lower degree. Declare $f=0$, and one may divide.* {field}
 
 [[#zeros]]One consequence carries all that follows. **In a field, a polynomial of degree $d$ is zero at no more than $d$ places.**
 
 *Proof.* Let $f(a)=0$. Then $f$ becomes zero if one says $x-a=0$, so $f=(x-a)h$, and $h$ has the degree $d-1$. If $f$ is zero at another place $b$, then $(b-a)\,h(b)=0$, and so $h(b)=0$. So $f$ has at most one zero more than $h$. Go on in this way until the degree is $0$. $\square$
 
-We only used that two things that are not zero have a product that is not zero. So the same holds for whole numbers. But without this it can fail. If $8=0$, then $x^2-1$ is zero at $1$, $3$, $5$ and $7$.
+We only used that two things that are not zero have a product that is not zero. So the same holds for whole numbers. But without this it can fail. If $8=0$, then $x^2-1$ is zero at $1$, $3$, $5$ and $7$. {places}
 
 ## Two at once
 @ What if the nothing has parts?
@@ -74,11 +74,11 @@ The confusion was only in the order. Sort the rows and columns by the remainder 
 
 *Proof.* Look for a thing that is $a$ where $u=0$, and $b$ where $v=0$. Take $a\cdot sv+b\cdot ru$. Where $u=0$, we have $sv=1$, so this is $a$. Where $v=0$, it is $b$. And it is the only one: if $t$ is a multiple of $u$ and of $v$, then $t=t\,ru+t\,sv$, and both terms are multiples of $uv$. $\square$
 
-Here $1=3\cdot5-2\cdot7$. So the number that leaves $a$ on division by $5$ and $b$ on division by $7$ is $15b-14a$.
+Here $1=3\cdot5-2\cdot7$. So the number that leaves $a$ on division by $5$ and $b$ on division by $7$ is $15b-14a$. {both}
 
 [[#curve]]The same line of algebra draws curves. *Move the four points.* If $a$ and $b$ are different numbers in a field, then $x-a$ and $x-b$ together make $1$, for $\frac{(x-b)-(x-a)}{a-b}=1$. In the picture the numbers are the real ones, where $1,2,3,4$ are different. Multiply the three lines for $1,4$, for $2,4$ and for $3,4$, and one sees that $(x-1)(x-2)(x-3)$ and $x-4$ make $1$ too. So one can take $(x-1)(x-2)(x-3)(x-4)=0$ apart step by step. A polynomial that is known up to this product is known by its values at $1,2,3,4$, and every four values occur. The pale curves are all equal to the dark one there, for they pass through the same points. Exactly one of them has a degree below four.
 
-*So a polynomial of degree below $k$ is known by its values at any $k$ different places, and these may be anything.* [It is one theorem with that on remainders](R:dev.ring.interpolation.crt.three-theorems).
+*So a polynomial of degree below $k$ is known by its values at any $k$ different places, and these may be anything.* {values} [It is one theorem with that on remainders](R:dev.ring.interpolation.crt.three-theorems).
 
 ## In either order
 @ What if one declares two different things?
@@ -87,7 +87,7 @@ Here $1=3\cdot5-2\cdot7$. So the number that leaves $a$ on division by $5$ and $
 
 But one sees different things on the two ways. The picture shows the $p^2$ numbers with $0$ in the middle. Black or blue are those that make nothing with some number that is not zero. The blue ones among them are those for which $a^2+b^2$, as the picture shows $a$ and $b$, is $p$ itself.
 
-Which are they? Multiply $z=a+bi$ by $\bar z=a-bi$, and it gives $a^2+b^2$. If this is not zero, divide $\bar z$ by it, and there is a number that makes $1$ with $z$. Then $z$ makes nothing only with $0$. If it is zero, but $z$ is not, then $z$ makes nothing with $\bar z$, which is not zero either. And $0$ makes nothing with $1$. *So we look for the $a+bi$ with $a^2+b^2=0$.*
+Which are they? Multiply $z=a+bi$ by $\bar z=a-bi$, and it gives $a^2+b^2$. If this is not zero, divide $\bar z$ by it, and there is a number that makes $1$ with $z$. Then $z$ makes nothing only with $0$. If it is zero, but $z$ is not, then $z$ makes nothing with $\bar z$, which is not zero either. And $0$ makes nothing with $1$. *So we look for the $a+bi$ with $a^2+b^2=0$.* {pairs}
 
 [[pfive|5]] [[pseven|7]] [[peleven|11]] [[pthirteen|13]] [[ptwentynine|29]]
 
@@ -100,7 +100,7 @@ Which are they? Multiply $z=a+bi$ by $\bar z=a-bi$, and it gives $a^2+b^2$. If t
 
 *Proof.* Let $m$ be the whole part of $\sqrt p$. There are $(m+1)^2$ pairs $(u,v)$ with $0\le u,v\le m$, and that is more than $p$. So two different pairs give the same $u-kv$ where $p=0$. Let $a$ and $b$ be the differences of their first and of their second numbers. Then $a=kb$ there, and $a^2+b^2=(k^2+1)\,b^2=0$. So $a^2+b^2$ is a multiple of $p$. It is not $0$, and it is less than $2p$, because $a^2$ and $b^2$ are less than $p$. $\square$
 
-In the picture these points are blue, on the circle of radius $\sqrt p$. If $p$ leaves $3$, it is no sum of two squares. For $p=a^2+b^2$ says $(a+bi)(a-bi)=0$ where $p=0$. There one of the two is zero, and so $a$ and $b$ are both multiples of $p$. But then $a^2+b^2$ is a multiple of $p^2$, and $p$ is not. (Another way to the two squares is to [cut a rectangle](/treatise/squares).)
+In the picture these points are blue, on the circle of radius $\sqrt p$. If $p$ leaves $3$, it is no sum of two squares. For $p=a^2+b^2$ says $(a+bi)(a-bi)=0$ where $p=0$. There one of the two is zero, and so $a$ and $b$ are both multiples of $p$. But then $a^2+b^2$ is a multiple of $p^2$, and $p$ is not. {squares} (Another way to the two squares is to [cut a rectangle](/treatise/squares).)
 
 ## Every byte a number
 @ Can one divide 256 things?
@@ -113,9 +113,9 @@ First say $2=0$. Only $0$ and $1$ are left, and that is a field. Now take the po
 
 *Press the little squares above it* and choose what is to be zero. If the polynomial has parts, black cells appear: products that are nothing. In the square it is
 $$x^8+x^4+x^3+x^2+1=0 .$$
-If this had parts, one of them would have a degree from $1$ to $4$. There are $30$ such polynomials, and none of them divides it. *So one may divide, and every byte is a number of a field with $256$ numbers.*
+If this had parts, one of them would have a degree from $1$ to $4$. There are $30$ such polynomials, and none of them divides it. *So one may divide, and every byte is a number of a field with $256$ numbers.* {byte}
 
-[[#powers]]We call $x$ in this field $\alpha$. {T0: Its powers $1,\alpha,\alpha^2,\ldots,\alpha^{254}$ are all different, and so they are all numbers that are not zero. That is found by calculating them.} Sort the table by them, and the noise becomes stripes, for $\alpha^i\alpha^j=\alpha^{i+j}$. With other polynomials this need not succeed, even if they have no parts. {T0: But in every finite field there is some number whose powers are all the numbers that are not zero.}
+[[#powers]]We call $x$ in this field $\alpha$. {T: Its powers $1,\alpha,\alpha^2,\ldots,\alpha^{254}$ are all different, and so they are all numbers that are not zero. That is found by calculating them.} Sort the table by them, and the noise becomes stripes, for $\alpha^i\alpha^j=\alpha^{i+j}$. With other polynomials this need not succeed, even if they have no parts. {T0: But in every finite field there is some number whose powers are all the numbers that are not zero.}
 
 ## Nine signs and seventeen more
 @ How does one write so that it can be spoilt?
@@ -136,9 +136,9 @@ Multiply these lines by any numbers and add them. So for every polynomial $P$ of
 $$c_1P(\beta_1)+\cdots+c_nP(\beta_n)=0 .$$
 Now choose $P$ as the product of all $x-\beta_j$ except one. It has a degree of at most $16$, and it is zero at all the $\beta_j$ except that one. So one term is left alone, and it is not zero. That cannot be. $\square$
 
-So if at most eight signs are wrong, only one word fits. For two words, each with at most eight signs different from what one sees, would differ from each other in at most sixteen. If exactly nine are wrong, no word is so near, for another one would differ from the right one in at most $17$. Then the page sees at least that it cannot read. If more are wrong, even that is not certain: what is left can lie near to a different word. And if one knows *which* signs are missing, seventeen may be missing: any nine of the $26$ determine all the others.
+So if at most eight signs are wrong, only one word fits. For two words, each with at most eight signs different from what one sees, would differ from each other in at most sixteen. If exactly nine are wrong, no word is so near, for another one would differ from the right one in at most $17$. Then the page sees at least that it cannot read. If more are wrong, even that is not certain: what is left can lie near to a different word. And if one knows *which* signs are missing, seventeen may be missing: any nine of the $26$ determine all the others. {far}
 
-Irving Reed and Gustave Solomon found such codes in 1960. {T0: They are as good as can be: whenever $q^9$ words of $26$ signs are chosen from an alphabet of $q$ signs, with $q\ge2$, some two of them differ in at most $18$.}
+Irving Reed and Gustave Solomon found such codes in 1960. {T: They are as good as can be: whenever $q^9$ words of $26$ signs are chosen from an alphabet of $q$ signs, with $q\ge2$, some two of them differ in at most $18$.}
 
 ## Where it was spoilt
 @ How does the page find the wrong signs?
@@ -162,7 +162,7 @@ These are linear equations for the $l_i$. The page tries $m=1$, then $m=2$, and 
 $$\sum_je_j\,L(\beta_j)\,\beta_j^k=0\qquad(0\le k\le16-m).$$
 The $L$ in the claim is zero at all $\beta_j$, so it is a solution for $m=n$. Now let $L$ be any solution with $m\le n\le8$. Then, as before, $\sum_je_jL(\beta_j)P(\beta_j)=0$ for all $P$ of degree at most $16-m$. That is at least $8$, and the product of all $x-\beta_j$ except one has the degree $n-1\le7$. So each $e_jL(\beta_j)$ is zero, and $L$ is zero at all $n$ places. So its degree is at least $n$. And if it is $n$, it is the product. $\square$
 
-Now try the $26$ places. Where $L$ is zero, the sign is wrong. Let $P$ be the product of all $x-\beta_i$ except $x-\beta_j$. The same combination, made of the $s_k$ with the coefficients of $P$, is $e_jP(\beta_j)$. Divide it by $P(\beta_j)$, which is not zero, and there is $e_j$. Take the errors away, and the word is there.
+Now try the $26$ places. Where $L$ is zero, the sign is wrong. {find} Let $P$ be the product of all $x-\beta_i$ except $x-\beta_j$. The same combination, made of the $s_k$ with the coefficients of $P$, is $e_jP(\beta_j)$. Divide it by $P(\beta_j)$, which is not zero, and there is $e_j$. Take the errors away, and the word is there.
 
 All this rests on the condition that at most eight signs are wrong. The page cannot know whether that is so, for it sees only the signs as they are. *We know more than it does*, because the picture remembers what was printed. So below the square it says when the page has been misled. It takes long rubbing to come to that.
 
@@ -171,11 +171,11 @@ Nothing was used in all this but the zeros of polynomials, and that one may divi
 ## What nothing is
 @ Is this only one way to forget?
 
-[[#three]]It is the only one, if one wants to go on calculating. Let a map take a ring to another one, and let it respect sums, products and $1$. Let $N$ be all that goes to $0$. Sums of such things go to $0$, and multiples too, so $N$ is an ideal. And $a$ and $b$ go to the same thing exactly if $a-b$ goes to $0$. *So what the map can still tell apart is the ring in which $N$ has been declared zero, and nothing else.* And [to map out of such a ring](R:dev.ring.quotient.kill.maps-out) is to map out of the old one, so that what was declared zero goes to zero.
+[[#three]]It is the only one, if one wants to go on calculating. Let a map take a ring to another one, and let it respect sums, products and $1$. Let $N$ be all that goes to $0$. Sums of such things go to $0$, and multiples too, so $N$ is an ideal. And $a$ and $b$ go to the same thing exactly if $a-b$ goes to $0$. *So what the map can still tell apart is the ring in which $N$ has been declared zero, and nothing else.* And [to map out of such a ring](R:dev.ring.quotient.kill.maps-out) is to map out of the old one, so that what was declared zero goes to zero. {map}
 
-A shape can be made in this way too. Take the polynomials in $x$ and $y$ with real coefficients, and say $x^2+y^2-1=0$. {T0: Two of them are equal then exactly if they have the same values at all points of the circle.} So the ring that is left is the circle, as far as polynomials can see it. With $x^2+y^2+1=0$ there is a ring too, and in the real plane there is not one point to it. [What a point is](R:dev.ring.points.functions.a-space-from-its-ring) must then be said anew, out of the ring.
+A shape can be made in this way too. Take the polynomials in $x$ and $y$ with real coefficients, and say $x^2+y^2-1=0$. {T: Two of them are equal then exactly if they have the same values at all points of the circle.} So the ring that is left is the circle, as far as polynomials can see it. With $x^2+y^2+1=0$ there is a ring too, and in the real plane there is not one point to it. [What a point is](R:dev.ring.points.functions.a-space-from-its-ring) must then be said anew, out of the ring.
 
-And however many things one declares zero, {T0: in polynomials in finitely many variables over a field, finitely many of them are enough. The others follow.} David Hilbert proved it in 1890.
+And however many things one declares zero, {T: in polynomials in finitely many variables over a field, finitely many of them are enough. The others follow.} David Hilbert proved it in 1890.
 
 [[eight|Spoil eight signs]] [[mend|Mend it]]
 

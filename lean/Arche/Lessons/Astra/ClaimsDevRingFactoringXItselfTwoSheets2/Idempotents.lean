@@ -32,6 +32,9 @@ theorem irreducible :
   have b := splits (6 : ZMod 15) (by decide) (by decide) (by decide)
   rw [show (1-4 : ZMod 12) = 9 by decide,map_ofNat,map_ofNat] at a
   rw [show (1-6 : ZMod 15) = 10 by decide,map_ofNat,map_ofNat] at b
+  have : Nontrivial (ZMod 5) := ⟨0,1,by decide⟩
+  have : Nontrivial (ZMod 8) := ⟨0,1,by decide⟩
+  have : Nontrivial (ZMod 9) := ⟨0,1,by decide⟩
   exact ⟨irreducible_of (by decide),a.1,irreducible_of (by decide),
     irreducible_of (by decide),b.1,a.2.1,a.2.2.1,a.2.2.2,b.2⟩
 

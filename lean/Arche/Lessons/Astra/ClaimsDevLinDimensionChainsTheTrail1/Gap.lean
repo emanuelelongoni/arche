@@ -39,7 +39,7 @@ theorem m4 {X : Type*} [MetricSpace X] [CompactSpace X] :
     obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hlim.cauchySeq δ hd
     exact (hs _ _ (hφ (Nat.lt_succ_self N)).ne).not_gt
       (hN N le_rfl (N+1) (Nat.le_succ N))
-  · exact (continuous_subtype_val.div_const (2:ℝ)).subtype_mk _
+  · exact (continuous_subtypeVal.div_const (2:ℝ)).subtype_mk _
   · intro x y he
     apply Subtype.ext
     have h : x.val / 2 = y.val / 2 := congrArg Subtype.val he

@@ -35,7 +35,7 @@ Begin with any answer for the loaf, as unfair as you like, say $(1, 0, 0)$. Rena
 $$\begin{aligned} &\tfrac16\bigl(2\,(1,0,0) + 2\,(0,1,0) + 2\,(0,0,1)\bigr) \\ &\quad = \bigl(\tfrac13, \tfrac13, \tfrac13\bigr) . \end{aligned}$$
 
 [^loaf]: ![loaf]
-  All answers form a plane. The corners are the three most unfair ones. Every exchange of two people is a reflection of the picture. Only the point in the middle is left alone by all of them.
+  All answers form a plane. Those without a negative share form this triangle, and at each corner one person gets everything. Positive weights that add up to $1$ never lead out of it. Every exchange of two people is a reflection of the picture. Only the point in the middle is left alone by all of them.
 
 For three people one would hardly go this way. But it works for questions where nobody can guess a symmetric answer. Let us say what we need.
 
@@ -183,13 +183,13 @@ If $h$ moves the shares first, the element $hg$ has the share $c(g)$.
 2. Let $h$ be in $G$. It sends the image of $c$ to $\sum_g c(g)\,(hg)(x)$. This is the image of the shares that $h$ has moved, for there $hg$ has the share $c(g)$. If $h$ does not change $c$, then it does not change the image either.
 :::
 
-So if the loaf can be shared fairly among the elements of $G$, then *every* question over $F$ on which $G$ acts by affine maps, and which has an answer at all, has a symmetric one. And if this one question has no fair answer, the theorem is already false for it. The loaf at the beginning was not just an example. It is the example on which everything depends.
+So if the loaf can be shared fairly among the elements of $G$, then *every* flat of answers over $F$ on which $G$ acts by affine maps, and which has a point at all, has one that nobody moves. And if this one question has no fair answer, the theorem is already false for it. The loaf at the beginning was not just an example. It is the example on which everything depends.
 
 This is worth looking for in other places. Instead of testing a claim on all objects, find one object that maps to all others in a suitable way, and test it there.
 
 It also shows where to go if $G$ is infinite. Then no constant function has the sum $1$, and the shift by $1$ on a line leaves no point alone. But one can ask for shares that are *almost* fair. [For some infinite groups][^mean] there are such shares, and for others there are none.
 
-[^mean]: *A look ahead.* Give each of the whole numbers $1, \dots, n$ the share $\frac1n$. If one moves all shares by one place, only the two ends change, by $\frac2n$ together. Groups that allow this are called [amenable](/atom/grp.amenable.means).
+[^mean]: *A look ahead.* Give each of the whole numbers $1, \dots, n$ the share $\frac1n$. If one moves all shares by one place, only the two ends change, by $\frac2n$ together. So the whole numbers, which act on the line by shifts, have almost fair shares. In general one asks for more than one shift: for any finite list of elements of the group and any $\varepsilon > 0$, there should be a finite, non-empty set in the group whose equal shares change by less than $\varepsilon$ in all under *each* element of the list. Groups that allow this are called [amenable](/atom/grp.amenable.means).
 
 :::recall guess
 Your guess at the beginning:
@@ -201,9 +201,9 @@ Your guess at the beginning:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If a question has a symmetry, look at all its answers at once. The group acts on them.
-- An average prefers nobody. If averages of answers are answers, there is a symmetric answer.
+- An average prefers nobody. If a finite group acts on the answers by affine maps, take the images of one answer, one for each element of the group. If their average exists and is an answer, it is a symmetric one.
 - If one cannot average what one is looking for, describe it by something that one can average: a subspace by a projection.
-- Watch the division. One must be able to divide by the number of elements of the group.
+- Watch the division. To be certain of a symmetric answer in every flat that has a point, one must be able to divide by the number of elements of the group.
 - To see whether a theorem is true for all objects, look for one that decides for all others.
 :::
 
@@ -232,7 +232,7 @@ Let $G$ be a finite group of invertible linear maps of $\mathbb R^n$. An *inner 
 +++ hint
 Which averages of inner products are inner products for certain?
 +++
-They form no flat. For an inner product $B$ also $3B$ is one, and $2 \cdot B + (-1) \cdot 3B = -B$ is an average with weights that add up to $1$, but it is no inner product.
+For $n \ge 1$ they form no flat. For an inner product $B$ also $3B$ is one, and $2 \cdot B + (-1) \cdot 3B = -B$ is an average with weights that add up to $1$, but it is no inner product.
 
 But averages with *positive* weights are inner products, since a sum of positive numbers is positive. Our average uses only the weights $\frac1N$. So take any inner product $B_0$, for example the usual one, and let
 $$B(v, w) = \tfrac1N \sum_{g \in G} B_0(gv, gw) .$$

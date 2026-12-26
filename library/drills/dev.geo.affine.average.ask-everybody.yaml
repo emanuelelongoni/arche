@@ -57,9 +57,9 @@ piles:
       load: 2, belief: It is enough that the group carries answers to answers.}
     form: choice
     many: true
-    question: A finite group acts on a set $X$ of real functions on the real line, and every element of the group carries
-      sums to sums and multiples to the same multiples. For which of these sets $X$ does the average of the images of a
-      function in $X$ always lie in $X$ again?
+    question: A finite group acts by linear maps on the space of all real functions on the real line, and each of these maps
+      carries the set $X$ of functions into itself. For which of these sets $X$ does the average of the images of a function
+      in $X$ lie in $X$ again, whatever the group and its action are?
     options:
     - the functions with $f(0) = 1$
     - the functions with $f(0) \ge 1$
@@ -71,9 +71,9 @@ piles:
     - 1
     - 3
     explanation: 'The average uses only positive weights that add up to $1$. The functions with $f(0) = 1$, those with $f(0)
-      \ge 1$ and those with $f(x) = f(0) + x$ for all $x$ are closed under such averages. Not so the functions with $f(0)^2
-      = 1$: the average of the constants $1$ and $-1$ is $0$. And the average of the functions $1$ and $-1$ vanishes everywhere,
-      although neither of them vanishes anywhere.'
+      \ge 1$ and those with $f(x) = f(0) + x$ for all $x$ are closed under such averages. For the other two let the group consist
+      of the identity and of $f \mapsto -f$. It carries both sets into themselves, and the images of the constant function
+      $1$ are $1$ and $-1$. Their average is $0$ everywhere, so it lies in neither set.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Functions.lean
@@ -144,16 +144,16 @@ piles:
       load: 2, belief: A sum of points that is symmetric is a symmetric point.}
     form: fault
     question: Let $G$ consist of the identity and one other element $g$. It acts by affine maps on a flat $X$ over the field
-      with the two elements $0$ and $1$. Somebody wants to show that $g$ leaves a point alone. Which is the first line that
+      with the two elements $0$ and $1$, and $X$ is not empty. Somebody wants to show that $g$ leaves a point alone. Which is the first line that
       does not follow?
     lines:
-    - Take a point $x$ of $X$. As $g(g(x)) = x$, the element $g$ exchanges $x$ and $g(x)$.
+    - Take a point $x$ of $X$. The element $g$ sends $x$ to $g(x)$, and $g(x)$ back to $x$, as $g(g(x)) = x$.
     - An affine map sends an average to the average of the images, with the same weights.
     - So $c = x + g(x)$ is a point of $X$.
     - Applying $g$ gives $g(x) + x$, and this is $c$ again.
     answer: 2
     explanation: 'With $1 + 1 = 0$ the weights $1$ and $1$ add up to $0$. So $x + g(x)$ is a shift, namely the one from
-      $x$ to $g(x)$, and not a point of $X$. The claim is false: on the pairs $(x, y)$ with $x + y = 1$ the exchange of
+      $x$ to $g(x)$, and nothing says that it is a point of $X$. The claim is false: on the pairs $(x, y)$ with $x + y = 1$ the exchange of
       $x$ and $y$ leaves nothing alone.'
     lean:
       status: certified

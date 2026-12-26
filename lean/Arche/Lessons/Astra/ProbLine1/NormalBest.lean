@@ -125,12 +125,12 @@ lemma smooth (d : E) (S : E → ℝ) (hm : Measurable S)
 lemma information (d : E) (t : ℝ) :
     info (law d) (p d) t = ENNReal.ofReal (‖d‖^2) := by
   have eq (x) : score (p d) t x = ⟪d,x - t • d⟫ := by
-    rw [score, if_pos (pos _ _ _), dp, (deriv_p _ _ _).deriv,
+    rw [score, ite_eq_left (pos _ _ _), dp, (deriv_p _ _ _).deriv,
       mul_div_cancel_right₀ _ (pos _ _ _).ne']
   have hi : MemLp id 2 (stdGaussian E) := IsGaussian.memLp_two_id
   have hcov := covarianceBilin_apply hi d d
   rw [covarianceBilin_stdGaussian,innerSL_apply_apply,real_inner_self_eq_norm_sq] at hcov
-  simp only [integral_id_stdGaussian,sub_zero,← sq] at hcov
+  simp only [id_eq,integral_id_stdGaussian,sub_zero,← sq] at hcov
   unfold info law
   simp_rw [eq]
   rw [lintegral_map (by fun_prop) (by fun_prop)]
@@ -149,7 +149,100 @@ lemma lower {d : E} (hd : d ≠ 0) {S : E → ℝ} (hm : Measurable S)
   have h := CramerRao.inequality hm (fun t _ => hi t) (smooth d S hm hi) (mem_univ 0) hp hf
   have de : deriv (fun t => ∫ x, S x ∂law d t) 0 = 1 := by
     simp_rw [he]
-    simpa using ((hasDerivAt_id' (0:ℝ)).const_add c).deriv
+    simp
   rw [de,one_pow,information,ENNReal.toReal_ofReal (sq_nonneg _)] at h
   have e : law d 0 = stdGaussian E := by simp [law]
   rwa [e] at h
+
+lemma gaussian_errors (σ : ℝ) :
+    Shared.Errors (stdGaussian E) σ (fun z : E => σ • z) := by
+  have hi : MemLp id 2 (stdGaussian E) := IsGaussian.memLp_two_id
+  refine ⟨hi.const_smul σ, ?_, ?_⟩
+  · intro a
+    simp_rw [real_inner_smul_right]
+    rw [integral_const_mul, integral_inner (𝕜 := ℝ) (f := fun z : E => z) (hi.integrable (by simp))]
+    simp [integral_id_stdGaussian]
+  · intro a b
+    have H := covarianceBilin_apply hi a b
+    rw [covarianceBilin_stdGaussian,innerSL_apply_apply] at H
+    simp only [id_eq,integral_id_stdGaussian,sub_zero] at H
+    rw [H,← integral_const_mul]
+    apply integral_congr_ae
+    exact .of_forall fun x => by simp only [real_inner_smul_right]; ring
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- Steps 1 and 3. Move the parameter along v/‖a‖². The score calculation
+above is in standardized coordinates, so the information is ‖a‖⁻²/σ². -/
+lemma along {X : F →ₗ[ℝ] E} {l : F} {a : E} (ha : a ∈ X.range)
+    (hl : X.adjoint a = l) {σ : ℝ} (hs : 0 < σ) {S : E → ℝ} (hm : Measurable S)
+    (hi : ∀ β, Integrable (fun z => S (X β + σ • z)^2) (stdGaussian E))
+    (he : ∀ β, (∫ z, S (X β + σ • z) ∂stdGaussian E) = ⟪l,β⟫) (β : F) :
+    σ^2 * ‖a‖^2 ≤ Var[fun z => S (X β + σ • z); stdGaussian E] := by
+  by_cases h : a = 0
+  · simp [h]
+  obtain ⟨v,hv⟩ := ha
+  have hp := norm_pos_iff.mpr h
+  let d := (σ * ‖a‖^2)⁻¹ • a
+  let B (t : ℝ) := β + (t / ‖a‖^2) • v
+  let T (x : E) := S (X β + σ • x)
+  have ht : Measurable T := by unfold T; fun_prop
+  have eq (z : E) (t : ℝ) : T (z + t • d) = S (X (B t) + σ • z) := by
+    unfold T B d
+    rw [map_add,map_smul,hv,smul_add,smul_smul,smul_smul]
+    rw [show σ * t * (σ * ‖a‖^2)⁻¹ = t / ‖a‖^2 by field_simp]
+    congr 1
+    abel
+  have i (t) : Integrable (fun x => T x ^ 2) (law d t) := by
+    rw [law, integrable_map_measure (by fun_prop) (by fun_prop)]
+    simpa only [Function.comp_def,eq] using hi (B t)
+  have e (t) : (∫ x, T x ∂law d t) = ⟪l,β⟫ + t := by
+    rw [law, integral_map (by fun_prop) ht.aestronglyMeasurable]
+    simp_rw [eq, he]
+    unfold B
+    rw [inner_add_right,real_inner_smul_right, ← hl, LinearMap.adjoint_inner_left X v,
+      hv, real_inner_self_eq_norm_sq]
+    field_simp
+  have hd : d ≠ 0 := smul_ne_zero (by positivity) h
+  have value : 1 / ‖d‖^2 = σ^2 * ‖a‖^2 := by
+    unfold d
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity)]
+    field_simp
+  exact value ▸ lower hd ht i _ e
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Z : Ω → E}
+
+omit [BorelSpace E] in
+lemma transfer (hZ : HasLaw Z (stdGaussian E) P) {T : E → ℝ} (hm : Measurable T) :
+    Var[fun ω => T (Z ω); P] = Var[T; stdGaussian E] := by
+  rw [← hZ.map_eq, variance_map hm.aemeasurable hZ.aemeasurable]
+  rfl
+
+/-- prob.line.normal-best.proof. Z is the standardized error vector. Neither S
+nor the chosen least squares solution is required to be linear. -/
+theorem normal_best (hZ : HasLaw Z (stdGaussian E) P)
+    {X : F →ₗ[ℝ] E} {l : F} (estimable : ∃ a : E, X.adjoint a = l)
+    {σ : ℝ} (hs : 0 < σ) {S : E → ℝ} (hm : Measurable S)
+    (hi : ∀ β, Integrable (fun ω => S (X β + σ • Z ω)^2) P)
+    (he : ∀ β, (∫ ω, S (X β + σ • Z ω) ∂P) = ⟪l,β⟫)
+    (β : F) (b : Ω → F)
+    (hb : ∀ ω, X (b ω) = X.range.starProjection (X β + σ • Z ω)) :
+    Var[fun ω => ⟪l,b ω⟫; P] ≤ Var[fun ω => S (X β + σ • Z ω); P] := by
+  obtain ⟨w,hw⟩ := estimable
+  let a := X.range.starProjection w
+  have ha : a ∈ X.range := X.range.starProjection_apply_mem _
+  have hl : X.adjoint a = l := (Markov.project X w).trans hw
+  have idb (ω) := Markov.fit ha hl (hb ω)
+  have i (γ) : Integrable (fun z => S (X γ + σ • z)^2) (stdGaussian E) := by
+    rw [← hZ.map_eq,integrable_map_measure (by apply Measurable.aestronglyMeasurable; fun_prop) hZ.aemeasurable]
+    exact hi γ
+  have e (γ) : (∫ z, S (X γ + σ • z) ∂stdGaussian E) = ⟪l,γ⟫ := by
+    rw [← hZ.map_eq,integral_map hZ.aemeasurable (by apply Measurable.aestronglyMeasurable; fun_prop)]
+    exact he γ
+  simp_rw [idb]
+  rw [transfer hZ (T := fun z => ⟪a,X β + σ • z⟫) (by fun_prop),
+    transfer hZ (T := fun z => S (X β + σ • z)) (by fun_prop),
+    Markov.weighted_variance (gaussian_errors σ) a (X β)]
+  exact along ha hl hs hm i e β
+
+end Arche.Lessons.Astra.ProbLine1.NormalBest

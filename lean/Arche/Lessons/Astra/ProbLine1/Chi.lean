@@ -6,6 +6,7 @@ namespace Arche.Lessons.Astra.ProbLine1.Chi
 open Shared
 noncomputable section
 
+/-- The squared length is the sum of independent squared standard normals. -/
 theorem iid (k : ℕ) : chi k = (Measure.pi (fun _ : Fin k => gaussianReal 0 1)).map
     (fun z => ∑ i, (z i)^2) := by
   rw [chi, ← map_pi_eq_stdGaussian (ι := Fin k), Measure.map_map (by fun_prop) (by fun_prop)]
@@ -59,6 +60,7 @@ private lemma kernel (x : ℝ) (hx : 0 < x) :
   rw [show -(1/2 * x^2) = -(x^2) / 2 by ring]
   field_simp
 
+/-- Fold the negative half-line onto the positive half-line, then put q = x². -/
 private lemma square_law : square = gammaMeasure (1/2) (1/2) := by
   apply Measure.ext_of_lintegral
   intro f hf
@@ -87,7 +89,7 @@ private lemma square_law : square = gammaMeasure (1/2) (1/2) := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact sq_pos_of_pos hy
+      exact sq_pos_of_pos (show (0:ℝ) < y from hy)
     · intro hx
       exact ⟨√x, Real.sqrt_pos.mpr hx, Real.sq_sqrt (le_of_lt hx)⟩
   have sub := lintegral_image_eq_lintegral_abs_deriv_mul
@@ -100,7 +102,7 @@ private lemma square_law : square = gammaMeasure (1/2) (1/2) := by
   apply setLIntegral_congr_fun measurableSet_Ioi
   intro x hx
   dsimp [H, F]
-  rw [← mul_assoc, kernel x hx, mul_assoc]
+  rw [← mul_assoc, ← mul_assoc, kernel x hx]
 
 private def coef (a : ℝ) : ℝ := ((1:ℝ)/2) ^ a / Gamma a
 
@@ -108,6 +110,7 @@ private def weight (a b x : ℝ) : ℝ≥0∞ :=
   if 0 ≤ x ∧ x ≤ 1 then ENNReal.ofReal
     (coef a * coef b / coef (a+b) * x^(a-1) * (1-x)^(b-1)) else 0
 
+/-- Substitution s = qx leaves a weight independent of q, supported on [0,1]. -/
 private lemma scaled {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq : 0 < q) (x : ℝ) :
     ENNReal.ofReal |q| * (gammaPDF a (1/2) (q*x) * gammaPDF b (1/2) (-(q*x)+q)) =
     gammaPDF (a+b) (1/2) q * weight a b x := by
@@ -117,10 +120,10 @@ private lemma scaled {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq : 0 < q) (x : �
       have hc : 0 < coef a := div_pos (by positivity) (Gamma_pos_of_pos ha)
       have hd : 0 < coef b := div_pos (by positivity) (Gamma_pos_of_pos hb)
       have hz := sub_nonneg.mpr hy
-      rw [show -(q*x)+q = q*(1-x) by ring, abs_of_pos hq, weight, if_pos ⟨hx,hy⟩,
+      rw [show -(q*x)+q = q*(1-x) by ring, abs_of_pos hq, weight, ite_eq_left ⟨hx,hy⟩,
         gammaPDF_of_nonneg (mul_nonneg hq.le hx), gammaPDF_of_nonneg (mul_nonneg hq.le hz),
         gammaPDF_of_nonneg hq.le]
-      fold coef
+      rw [← coef, ← coef, ← coef]
       rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul hq.le,
         ← ENNReal.ofReal_mul (by positivity)]
       congr 1
@@ -133,7 +136,68 @@ private lemma scaled {a b q : ℝ} (ha : 0 < a) (hb : 0 < b) (hq : 0 < q) (x : �
         show -(1/2 * q) = -(1/2 * (q*x)) + -(1/2 * (q*(1-x))) by ring, Real.exp_add]
       field_simp
     · have hn : -(q*x)+q < 0 := by nlinarith
-      rw [gammaPDF_of_neg hn, weight, if_neg (by tauto)]
+      rw [gammaPDF_of_neg hn, weight, ite_eq_right (by tauto)]
       simp
-  · rw [gammaPDF_of_neg (mul_neg_of_pos_of_neg hq (lt_of_not_ge hx)), weight, if_neg (by tauto)]
+  · rw [gammaPDF_of_neg (mul_neg_of_pos_of_neg hq (lt_of_not_ge hx)), weight, ite_eq_right (by tauto)]
     simp
+
+/-- The convolution is proportional to the new gamma density. Total mass fixes the constant. -/
+private lemma convolution {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    gammaMeasure a (1/2) ∗ gammaMeasure b (1/2) = gammaMeasure (a+b) (1/2) := by
+  have := isProbabilityMeasure_gammaMeasure ha (show (0 : ℝ) < 1/2 by norm_num)
+  have := isProbabilityMeasure_gammaMeasure hb (show (0 : ℝ) < 1/2 by norm_num)
+  have := isProbabilityMeasure_gammaMeasure (add_pos ha hb) (show (0 : ℝ) < 1/2 by norm_num)
+  let C := ∫⁻ x, weight a b x
+  have he : gammaMeasure a (1/2) ∗ gammaMeasure b (1/2) =
+      C • gammaMeasure (a+b) (1/2) := by
+    unfold gammaMeasure
+    rw [conv_withDensity_eq_lconvolution (mg _) (mg _), ← withDensity_smul C (mg _)]
+    apply withDensity_congr_ae
+    filter_upwards [volume.ae_ne (0 : ℝ)] with q hq
+    rw [lconvolution_def, Pi.smul_apply, smul_eq_mul]
+    rcases hq.lt_or_gt with h | h
+    · rw [gammaPDF_of_neg h, mul_zero]
+      conv_rhs => rw [← lintegral_zero (μ := (volume : Measure ℝ))]
+      exact lintegral_congr fun x => by
+        rcases lt_or_ge x 0 with hx | hx
+        · rw [gammaPDF_of_neg hx, zero_mul]
+        · rw [gammaPDF_of_neg (show -x+q < 0 by linarith), mul_zero]
+    · have changeVar := lintegral_image_eq_lintegral_abs_deriv_mul
+        (f := fun x : ℝ => q*x) (f' := fun _ => q) MeasurableSet.univ
+        (fun x _ => by simpa using (hasDerivAt_id' x).const_mul q |>.hasDerivWithinAt (s := univ))
+        (fun _ _ _ _ => mul_left_cancel₀ h.ne')
+        (fun s => gammaPDF a (1/2) s * gammaPDF b (1/2) (-s+q))
+      have image : (fun x : ℝ => q*x) '' univ = univ := by
+        ext t
+        exact ⟨fun _ => trivial, fun _ => ⟨t/q, trivial, by field_simp⟩⟩
+      rw [image, Measure.restrict_univ] at changeVar
+      rw [changeVar, mul_comm C]
+      unfold C
+      rw [← lintegral_const_mul' _ _ (show gammaPDF (a+b) (1/2) q ≠ ∞ from ENNReal.ofReal_ne_top)]
+      exact lintegral_congr (scaled ha hb h)
+  have hc := congrArg (fun μ : Measure ℝ => μ univ) he
+  simp only [smul_apply, measure_univ, smul_eq_mul, mul_one] at hc
+  rw [he, ← hc, one_smul]
+
+/-- Step 1 of prob.line.student.proof. The shape is k/2 and the rate is 1/2. -/
+theorem density (k : ℕ) (hk : 0 < k) : chi k = gammaMeasure ((k:ℝ)/2) (1/2) := by
+  induction k, hk using Nat.le_induction with
+  | base =>
+    have zero : chi 0 = Measure.dirac 0 := by simp [iid, Measure.map_const]
+    have : IsProbabilityMeasure square := (Measure.isProbabilityMeasure_map_iff (Measurable.aemeasurable (show Measurable (fun x : ℝ => x^2) by fun_prop))).mpr inferInstance
+    rw [add_square 0, zero, Measure.conv_dirac_zero, square_law, Nat.cast_one]
+  | succ k hk ih =>
+    rw [add_square, square_law, ih, convolution (by norm_num) (by positivity)]
+    push_cast
+    congr 1
+    ring
+
+theorem pdf (k : ℕ) {q : ℝ} (hq : 0 < q) :
+    gammaPDF ((k:ℝ)/2) (1/2) q =
+      ENNReal.ofReal (1 / (2 ^ ((k:ℝ)/2) * Gamma ((k:ℝ)/2)) *
+        q ^ ((k:ℝ)/2 - 1) * exp (-q/2)) := by
+  rw [gammaPDF_of_nonneg hq.le, Real.div_rpow (by norm_num) (by norm_num), Real.one_rpow,
+    div_div, show -(1/2 * q) = -q/2 by ring]
+
+end
+end Arche.Lessons.Astra.ProbLine1.Chi

@@ -1,0 +1,45 @@
+id: nt.equations.false-moduli.witness
+kind: witness
+cluster: nt-equations
+status: draft
+title: Two fourth powers and a square
+gist: The sum of two fourth powers is never a square, but modulo every number there are positive solutions.
+body: |-
+  *The example*
+
+  The equation $x^4+y^4=z^2$ has no solution in positive integers [[nt.squares.fermat-four]].
+
+  *The check*
+
+  Let $m\ge1$ and take $(x,y,z)=(1,m,1)$. These are positive integers, and $1+m^4\equiv1\pmod m$.
+
+  *What is true*
+
+  If there are no solutions modulo some $m$, then there are none in integers. The converse fails. One may object that $m$ is $0$ modulo $m$, so that the solution is not a serious one. But for each equation $x^n+y^n=z^n$ and every sufficiently large prime $p$ there are solutions modulo $p$ in which no number is divisible by $p$ [[comb.ramsey.fermat]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.equations.false-moduli
+requires:
+- atom: nt.squares.fermat-four
+  capability: apply
+  reason: The equation has no solution in positive integers.
+relations:
+- relation: uses
+  target: comb.ramsey.fermat
+  reason: It gives solutions modulo large primes in which no number is divisible by the prime.
+parts:
+- id: the-example
+  title: The example
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/FalseModuli.lean
+  declaration: Arche.Lessons.Next.N5Equations.FalseModuli.falseModuli
+  scope: 'The claim, for equations P = Q between polynomials over ℤ in any finite number of variables, is false:
+    x⁴ + y⁴ = z² has no solution in positive integers (from the certified theorem), and (1, m, 1) satisfies it modulo
+    every m ≥ 1. Also proved: an equation without solutions modulo some m has none in integers. The last sentence,
+    on xⁿ + yⁿ = zⁿ modulo large primes, is the certified theorem of comb.ramsey.fermat, imported.'

@@ -1,0 +1,42 @@
+id: phys.force.two-bodies.proof
+kind: proof
+cluster: phys-force
+status: draft
+title: Add, and divide
+gist: The sum of the two equations speaks of the centre, and the difference of their quotients of the shift.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $(x_1,x_2)\mapsto(c,r)$ is linear and invertible: $x_1=c+\frac{m_2}{m_1+m_2}r$ and $x_2=c-\frac{m_1}{m_1+m_2}r$.
+
+  *Step 2.* If the two equations hold, their sum is $(m_1+m_2)c''=0$. Dividing by the masses and subtracting gives $r''=\bigl(\frac1{m_1}+\frac1{m_2}\bigr)F(r)=\frac1\mu F(r)$.
+
+  *Step 3.* Conversely let $c''=0$ and $\mu r''=F(r)$. By Step 1, $m_1x_1''=\frac{m_1m_2}{m_1+m_2}r''=\mu r''=F(r)$, and $m_2x_2''=-\mu r''=-F(r)$.
+
+  *Step 4.* For the given $F$ divide by $\mu$: $\frac{m_1m_2}\mu=m_1+m_2$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.force.two-bodies
+requires: []
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Centre and shift determine both places.
+  title: Other coordinates
+- id: s2
+  output: $c^{\prime\prime}=0$ and $\mu r^{\prime\prime}=F(r)$.
+  title: Add and subtract
+- id: s3
+  output: The two equations follow.
+  title: And back
+  after:
+  - s1
+- id: s4
+  output: $r^{\prime\prime}=-\gamma(m_1+m_2)\frac r{|r|^3}$.
+  title: Attraction
+  after:
+  - s2

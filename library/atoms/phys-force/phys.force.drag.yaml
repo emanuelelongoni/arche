@@ -1,0 +1,30 @@
+id: phys.force.drag
+kind: statement
+cluster: phys-force
+status: draft
+title: A fall through air
+gist: If the air resists with the square of the speed, a falling body approaches a final speed, and the formula contains
+  the mass and the shape only in one length.
+body: |-
+  Let $m,g,k>0$. Put
+  $$W=\sqrt{\frac{mg}k},\qquad\tau=\frac Wg.$$
+  There is exactly one differentiable $v:[0,\infty)\to\mathbb R$ with $m\,v'=mg-k\,|v|\,v$ and $v(0)=0$. It is $v(t)=W\tanh\frac t\tau$. The way that is fallen is
+  $$s(t)=\int_0^tv(r)\,dr=\frac mk\log\cosh\frac t\tau.$$
+
+  (a) $v(t)<W$ for all $t$, and $v(t)\to W$ for $t\to\infty$.
+
+  (b) $s(t)<\frac g2t^2$ for $t>0$, and $s(t)-(Wt-\frac mk\log2)\to0$ for $t\to\infty$.
+
+  (c) A body that has fallen the way $s$ has the speed $W\sqrt{1-e^{-2ks/m}}$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.rates.one-way
+  capability: read
+  reason: Know that the final speed is approached and not reached.
+relations:
+- relation: illuminates
+  target: phys.observers.scale-free
+  reason: The motion is not a power of the time, and τ is the time that hides in it.

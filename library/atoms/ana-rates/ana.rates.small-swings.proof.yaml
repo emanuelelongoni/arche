@@ -1,0 +1,65 @@
+id: ana.rates.small-swings.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: Between two springs
+gist: Compare the zeros of the motion with those of two swings, one a little too stiff and one a little too soft.
+body: |-
+  *The idea*
+
+  Near $0$ the pull $V'(x)$ lies between that of a spring that is a little too soft and that of one that is a little too stiff. The motion then crosses $0$ less often than the one and more often than the other.
+
+  *The argument*
+
+  *Step 1.* Let $q(x)=\frac{V'(x)}x$ for $x\ne0$ and $q(0)=\omega^2$. Since $V'(0)=0$, $q$ is continuous. So there is $\rho\in(0,r)$ with $(\omega-\varepsilon)^2<q(x)<(\omega+\varepsilon)^2$ for $|x|\le\rho$. In particular $V'$ has the sign of $x$ there, so $V$ grows strictly with the distance from $0$ on both sides. We may assume $V(0)=0$. Choose $\delta\le\rho$ with $V(h)<\min(V(\rho),V(-\rho))$ for $|h|<\delta$, and let $0<|h|<\delta$.
+
+  *Step 2.* As long as the motion exists, its energy $\frac12x'^2+V(x)$ is constant, because its derivative is $x'(x''+V'(x))=0$. So it is $V(h)>0$. Hence $V(x)\le V(h)$, so $x$ does not reach $\pm\rho$, and $|x'|\le\sqrt{2V(h)}$. As $V'$ satisfies a Lipschitz condition on $[-\rho,\rho]$, [[ana.contract.picard]] continues the motion by a step whose length does not depend on where it is. So there is exactly one motion, for all times. If $x'(s)=0$, then $x(s+t)$ and $x(s-t)$ are motions with the same beginning. So they agree.
+
+  *Step 3.* The motion satisfies $x''+Q(t)x=0$ with the continuous function $Q(t)=q(x(t))$, and $(\omega-\varepsilon)^2<Q<(\omega+\varepsilon)^2$. Let $a$ be any time. By [[ana.ode.sturm]] (b), $x$ has a zero strictly between the neighbouring zeros $a$ and $a+\frac\pi{\omega-\varepsilon}$ of $\sin((\omega-\varepsilon)(t-a))$. So $x$ has zeros before and after every time, and if $a$ is a zero, the next one comes earlier than $a+\frac\pi{\omega-\varepsilon}$. If $a<b$ are neighbouring zeros of $x$, then $\sin((\omega+\varepsilon)(t-a))$ has a zero strictly between them, so $b-a>\frac\pi{\omega+\varepsilon}$. In particular the zeros do not pile up.
+
+  *Step 4.* Let $a$ be the first zero after $0$ and $b$ the next one. At a zero $x'\ne0$, because the energy is not $0$. So $x$ changes its sign there. Between $a$ and $b$ there is a time $s$ with $x'(s)=0$. By Step 2 the motion is symmetric about $0$ and about $s$. So $x(t+2s)=x(-t)=x(t)$, and $T=2s$ is a period. Moreover $-a$ is a zero, no zero lies between $-a$ and $a$, and $b=2s-a$. So $T=a+b=2a+(b-a)$ is the sum of two distances of neighbouring zeros, and Step 3 gives the bounds.
+
+  *Step 5.* The zeros in an interval $[-a,-a+T)$ are $-a$ and $a$, and there $x'$ has different signs. A smaller positive period $T'$ would have the form $\frac Tk$ with a whole number $k\ge2$, since the function is not constant. It would move $-a$ to zeros with the same sign of $x'$, and there is none other in the interval. So $T$ is the smallest period. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.small-swings
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: Place and velocity at one time determine the motion, for a time that has a common lower bound.
+- atom: ana.ode.sturm
+  capability: apply
+  reason: Compare the zeros with those of a faster and a slower sine.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $|x|\le\rho$ the quotient $V^{\prime}(x)/x$ lies between $(\omega-\varepsilon)^2$ and $(\omega+\varepsilon)^2$.
+  title: Two springs
+- id: s2
+  output: The energy keeps it near $0$ for all times, and it is symmetric about each time of rest.
+  title: The motion stays
+  after:
+  - s1
+- id: s3
+  output: Neighbouring zeros are between $\frac\pi{\omega+\varepsilon}$ and $\frac\pi{\omega-\varepsilon}$ apart.
+  title: Zeros
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Two reflections of the time make a period, which is the sum of two such distances.
+  title: Two halves
+  after:
+  - s2
+  - s3
+- id: s5
+  output: No smaller period is possible.
+  title: The smallest
+  after:
+  - s4

@@ -1,0 +1,46 @@
+id: ana.flux.work.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: Define the height by walking
+gist: Choose a point and call the work on the way to x the height of x.
+body: |-
+  *The argument*
+
+  *Step 1.* From (1) to (3). By the chain rule $\frac d{dt}f(\gamma(t))=\langle F(\gamma(t)),\gamma'(t)\rangle$ on each piece. Adding up over the pieces gives $\int_\gamma F=f(\gamma(b))-f(\gamma(a))$.
+
+  *Step 2.* From (3) to (2). A closed path has the same ends as the constant path, whose integral is $0$. From (2) to (3): walk along the one path and back along the other. The integral over the path walked backwards has the opposite sign, so the two integrals agree.
+
+  *Step 3.* From (3) to (1). Choose $p\in U$, and let $f(x)=\int_\gamma F$ for a path $\gamma$ from $p$ to $x$. By (3) this does not depend on the path. Let $e_i$ be a unit vector of the coordinates. If $h$ is so small that the segment from $x$ to $x+he_i$ lies in $U$, then $f(x+he_i)-f(x)=\int_0^hF_i(x+se_i)\,ds$. Since $F_i$ is continuous, the quotient by $h$ tends to $F_i(x)$ for $h\to0$. So $\frac{\partial f}{\partial x_i}=F_i$, and these are continuous.
+
+  *Step 4.* The formula in Step 1 determines $f(q)-f(p)$ for all $q$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.flux.work
+requires:
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Add up the slope of f along the path.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate the integral over a short segment.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\int_\gamma F=f(\gamma(b))-f(\gamma(a))$.
+  title: Slopes add up to a difference of heights
+- id: s2
+  output: (2) and (3) say the same.
+  title: Closed paths and pairs of paths
+- id: s3
+  output: $f(x)=\int_\gamma F$ has the partial derivatives $F_i$.
+  title: Walk to define the height
+- id: s4
+  output: The work determines all differences of heights.
+  title: Up to a constant
+  after:
+  - s1

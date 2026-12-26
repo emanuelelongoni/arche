@@ -1,0 +1,90 @@
+owner: dev.phys.force.drag.four-against-one
+piles:
+- name: final
+  title: Where the push equals the weight
+  show: 1
+  place: after the race on the bench
+  note: '*A balance, no equation.* At the final speed the push of the air is as large as the weight. Ask by which factor
+    each of them has changed, and only then what the speed must do.'
+  items:
+  - id: dev.phys.force.drag.four-against-one/other-final-speeds
+    marks: {purpose: balance-of-push-and-weight, capability: apply, about: [phys.force.drag], needs: [], world: air, load: 2,
+      belief: The final speed grows in proportion to the mass.}
+    form: numbers
+    question: The push of the air on a falling body is $C\varrho\,d^2v^2$, where $d$ is its width, $v$ its speed, $\varrho$
+      the density of the air and $C$ a number that depends only on the shape. A certain ball has the final speed $12$ metres
+      per second. What are the final speeds of these balls, in metres per second, if nothing else changes?
+    rows:
+    - nine times the mass, with the same width
+    - half the width, with the same mass
+    - the same ball in air that is four times as dense
+    - a ball of the same material that is four times as wide
+    answer:
+    - 36
+    - 24
+    - 6
+    - 24
+    explanation: The weight $mg$ equals $C\varrho d^2W^2$, so $W$ is in proportion to $\frac1d\sqrt{\frac m\varrho}$. Nine
+      times the mass gives $3 \cdot 12$. Half the width gives $2 \cdot 12$. Four times the density of the air gives $\frac12
+      \cdot 12$. A ball of the same material that is four times as wide has $64$ times the mass, so the factor is $\frac{\sqrt{64}}4
+      = 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourAgainstOne.lean
+      declaration: Arche.Drills.Items.FourAgainstOne.other_final_speeds
+      scope: To be written.
+- name: early-late
+  title: Early and late
+  show: 2
+  place: after the race has been calculated
+  note: '*Compare with the one length.* Mass divided by the constant of the push is a length. A way that is much shorter
+    is a free fall. A way that is much longer is a steady one.'
+  items:
+  - id: dev.phys.force.drag.four-against-one/which-are-true
+    marks: {purpose: early-and-late, capability: recognise, about: [phys.force.drag], needs: [], world: air, load: 2, belief: After
+        some time the body falls exactly with its final speed.}
+    form: choice
+    many: true
+    question: A body falls from rest, is pulled by its weight and held back by a push of the air that is in proportion to
+      the square of its speed. $W$ is its final speed. What is true?
+    options:
+    - Just after the beginning its velocity changes at a rate that is as near to $g$ as one likes.
+    - From some moment on its speed is $W$.
+    - At half the final speed its velocity changes at the rate $\frac12g$.
+    - After the time $t > 0$ it has fallen less than $Wt$.
+    - After the time $t > 0$ it has fallen less than $\frac12gt^2$.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The speed is $W\tanh(gt/W)$. It grows all the time and is always less than $W$, so it never equals $W$.
+      The rate of the speed is $g\left(1 - \frac{v^2}{W^2}\right)$, which is $g$ at the beginning and $\frac34g$ at half
+      the final speed. The way after the time $t$ is always less than $\frac12gt^2$, because the speed is less than $gt$.
+      And it is always less than $Wt$. In fact it falls behind by nearly $\frac{W^2}g\log2$ in the end.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourAgainstOne.lean
+      declaration: Arche.Drills.Items.FourAgainstOne.which_are_true
+      scope: To be written.
+  - id: dev.phys.force.drag.four-against-one/one-length
+    marks: {purpose: one-length-decides, capability: apply, about: [phys.force.drag], needs: [], world: air, load: 2, belief: A
+        body that is thrown down is always faster than one that is let go.}
+    form: numbers
+    question: A body with the final speed $20$ metres per second falls from rest through still air, whose push goes with
+      the square of the speed. Take $g = 10$ metres per second in each second.
+    rows:
+    - the final speed divided by $g$, in seconds
+    - the square of the final speed divided by $g$, in metres
+    - its speed after $3$ seconds if it is thrown downwards with $20$ metres per second
+    answer:
+    - 2
+    - 40
+    - 20
+    explanation: The time is $\frac Wg = 2$ and the length $\frac{W^2}g = 40$. Seen from a long time after the start, the
+      body has fallen as if it had moved with the speed $W$ all the time, but had begun later by $\frac Wg\log2$. After
+      any way it is slower than its final speed, but thrown downwards with $20$ it already has it and keeps it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourAgainstOne.lean
+      declaration: Arche.Drills.Items.FourAgainstOne.one_length
+      scope: To be written.

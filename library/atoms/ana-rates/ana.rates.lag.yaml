@@ -1,0 +1,21 @@
+id: ana.rates.lag
+kind: statement
+cluster: ana-rates
+status: draft
+title: Smaller and later
+gist: A state that follows a wave at a rate in proportion to the gap repeats the wave with a smaller height and a delay,
+  and one angle gives both.
+body: |-
+  Let $a,\omega>0$, and let $\delta\in(0,\frac\pi2)$ be the angle with $\tan\delta=\frac\omega a$. The solutions $x:\mathbb R\to\mathbb R$ of
+  $$x'=a\,(\cos\omega t-x)$$
+  are the functions
+  $$x(t)=\cos\delta\,\cos(\omega t-\delta)+Ke^{-at}\qquad(K\in\mathbb R).$$
+  So every solution approaches the wave $\cos\delta\cos(\omega t-\delta)$, which is lower than $\cos\omega t$ by the factor $\cos\delta$ and later by the time $\frac\delta\omega$. This delay is less than a quarter of a period and less than $\frac1a$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.rates.memory
+  capability: apply
+  reason: Two solutions differ by a multiple of an exponential function.

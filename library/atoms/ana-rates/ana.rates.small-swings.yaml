@@ -1,0 +1,27 @@
+id: ana.rates.small-swings
+kind: statement
+cluster: ana-rates
+status: draft
+title: Why nearly everything swings
+gist: Near a lowest point of the energy all narrow motions are periodic, with nearly the same period, and only the second
+  derivative counts.
+body: |-
+  Let $r>0$, and let $V:(-r,r)\to\mathbb R$ have a continuous second derivative, with $V'(0)=0$ and $V''(0)=\omega^2$ for some $\omega>0$. For every $\varepsilon$ with $0<\varepsilon<\omega$ there is a $\delta>0$ such that the following holds for all $h$ with $0<|h|<\delta$. There is exactly one twice differentiable function $x:\mathbb R\to(-r,r)$ with
+  $$x''=-V'(x),\qquad x(0)=h,\qquad x'(0)=0.$$
+  It is periodic, and its smallest positive period $T$ satisfies
+  $$\frac{2\pi}{\omega+\varepsilon}<T<\frac{2\pi}{\omega-\varepsilon}.$$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know that place and velocity at one time determine the motion.
+- atom: ana.rates.swing
+  capability: read
+  reason: Know the motion when the pull is exactly in proportion.
+relations:
+- relation: illuminates
+  target: ana.ode.eg-pendulum
+  reason: For the pendulum V is minus the cosine, and narrow swings take nearly 2π.

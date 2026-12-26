@@ -1,0 +1,24 @@
+id: phys.force.turning
+kind: statement
+cluster: phys-force
+status: draft
+title: Back and forth between two walls
+gist: A motion between two places where the hill is steep and as high as the energy is periodic, and its period is an
+  integral.
+body: |-
+  Let $m>0$, let $V$ have a continuous second derivative on an open interval $J$, and let $a<b$ lie in $J$ with
+  $$V(a)=V(b)=E,\qquad V(s)<E\ \text{ for }a<s<b,\qquad V'(a)<0<V'(b).$$
+  There is exactly one twice differentiable $x:\mathbb R\to J$ with $mx''=-V'(x)$, $x(0)=a$ and $x'(0)=0$. Its values fill $[a,b]$, and it is periodic with the smallest positive period
+  $$T=2\int_a^b\sqrt{\frac m{2\,(E-V(s))}}\;ds,$$
+  where the integral is a limit at both ends and is finite.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.force.energy
+  capability: apply
+  reason: The energy gives the speed at each place.
+- atom: ana.rates.travel-time
+  capability: apply
+  reason: The time is an integral over the place.

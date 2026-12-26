@@ -1,0 +1,20 @@
+id: phys.force.false-two-pictures
+kind: refuted-claim
+cluster: phys-force
+status: draft
+title: Do two pictures fix the motion?
+gist: A place and a velocity at one time fix a motion. One might think that two places at two times do the same.
+body: Let $F:\mathbb R\to\mathbb R$ be differentiable with a continuous derivative, and let $t_1<t_2$. If two solutions
+  $x$ and $y$ of $x''=F(x)$ on $\mathbb R$ satisfy $x(t_1)=y(t_1)$ and $x(t_2)=y(t_2)$, then $x=y$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know what does fix a motion.
+relations:
+- relation: illuminates
+  target: ana.rates.swing
+  reason: All swings on one spring come back at the same moment.

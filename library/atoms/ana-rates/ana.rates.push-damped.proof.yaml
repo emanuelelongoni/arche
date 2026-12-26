@@ -1,0 +1,43 @@
+id: ana.rates.push-damped.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: Push in the complex plane
+gist: The answer to a turning push is a turning motion, and one complex number holds its width and its delay.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $(R(\omega_0^2-\omega^2))^2+(2c\omega R)^2=1$ and $2c\omega R>0$, so there is exactly one such angle $\delta$. In one formula, $Re^{-i\delta}=\frac1{\omega_0^2-\omega^2+2ic\omega}$.
+
+  *Step 2.* Let $z(t)=Re^{-i\delta}e^{i\omega t}$. Then $z''+2cz'+\omega_0^2z=(-\omega^2+2ic\omega+\omega_0^2)Re^{-i\delta}e^{i\omega t}=e^{i\omega t}$. The real part of this equation says that $w=\operatorname{Re}z$ is a solution.
+
+  *Step 3.* The difference $u=x-w$ satisfies $u''+2cu'+\omega_0^2u=0$. The roots of $X^2+2cX+\omega_0^2$ are $-c\pm\sqrt{c^2-\omega_0^2}$. If $c<\omega_0$, their real part is $-c$. If $c\ge\omega_0$, both are real and negative, since $\sqrt{c^2-\omega_0^2}<c$. By [[ana.ode.constant-coefficients]] $u$ is a combination of functions $e^{\lambda t}$ or $te^{\lambda t}$ with these roots $\lambda$, and tends to $0$.
+
+  *Step 4.* Put $s=\omega^2$. Then $R^{-2}=(\omega_0^2-s)^2+4c^2s=\bigl(s-(\omega_0^2-2c^2)\bigr)^2+4c^2(\omega_0^2-c^2)$. For $2c^2<\omega_0^2$ this is smallest at $s=\omega_0^2-2c^2$. Otherwise it grows with $s>0$. This is (b). $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.push-damped
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: apply
+  reason: Write the difference of two solutions with the roots of the polynomial.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $Re^{-i\delta}=\frac1{\omega_0^2-\omega^2+2ic\omega}$.
+  title: One complex number
+- id: s2
+  output: The real part of a turning motion is a solution.
+  title: A turning push
+  after:
+  - s1
+- id: s3
+  output: The difference of two solutions tends to $0$.
+  title: The rest dies out
+- id: s4
+  output: Complete the square in $\omega^2$.
+  title: The widest answer

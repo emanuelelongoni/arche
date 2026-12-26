@@ -1174,6 +1174,7 @@ inside-surface/what-straight-path-when-shortest:
   riemannian/what-carrying-direction-round-loop: geo.riemannian.exponential uses geo.riemannian.parallel, and 1 more
 inside-surface/what-total-curvature-know:
   degree/how-often-map-cover-sphere: top.intersections.gauss-map uses top.intersections.sphere-count
+  flux/what-loop-surrounds: geo.surfaces.gauss-bonnet uses ana.forms.green
   inside-surface/how-bending-measured: geo.surfaces.gauss-bonnet uses geo.surfaces.curvature, and 1 more
 riemannian/what-carrying-direction-round-loop:
   contraction/when-law-change-fix-future: geo.riemannian.parallel uses ana.contract.gronwall
@@ -1259,6 +1260,7 @@ high-dim/what-slices-sections-look-like:
   limit-integral/may-one-integrate-either-order: geo.convex-bodies.difference uses ana.measure.fubini
 packing/how-packing-bounded-from-above:
   compact-groups/average-over-all: geo.packing.positive-polynomials uses top.haar.mean
+  flux/what-closed-surface-counts: geo.packing.positive-polynomials uses ana.forms.divergence
   measure/what-determinant-volume: geo.packing.positive-polynomials uses ana.lebesgue.polar
   orthogonal-polys/how-orthogonality-make-recursion: geo.packing.positive-polynomials uses ana.approx.orthogonal
   packing/which-lattices-best: geo.packing.delsarte uses nt.modforms.e8
@@ -1343,8 +1345,9 @@ phase-space/no-local-shape:
 phase-space/divide-by-symmetry:
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
 harmonic-forms/one-harmonic-form:
-  cohomology/what-can-integrals-differential-forms: geo.manifolds.de-rham uses ana.forms.poincare
+  cohomology/what-can-integrals-differential-forms: geo.manifolds.de-rham uses ana.forms.stokes
   exact/what-chasing-diagram-really-prove: geo.manifolds.de-rham uses mod.exact.five
+  flux/when-does-way-matter: geo.manifolds.de-rham uses ana.forms.poincare
   functions-enough/how-local-functions-added-up: geo.manifolds.de-rham uses geo.manifolds.partition
   homology/why-count-ignores-triangles: geo.manifolds.de-rham uses top.singular.excision
   measure/what-determinant-volume: geo.manifolds.de-rham uses ana.lebesgue.change-of-variables
@@ -1428,6 +1431,7 @@ residues/why-integral-only-whole-numbers:
   compact-operators/what-can-known-about-operator: ana.fredholm.toeplitz uses ana.fredholm.atkinson
   compact-operators/what-index-count: ana.fredholm.toeplitz uses ana.fredholm.toeplitz-products
   continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
+  flux/when-does-way-matter: ana.forms.winding uses ana.forms.poincare
   holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity
   loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting, and 1 more
   residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
@@ -1643,6 +1647,7 @@ heat-wave/what-charge-want:
   heat-wave/what-boundary-know-about-inside: ana.potential.reflection uses ana.pde.maximum, and 2 more
 distributions/what-one-point-source-solve:
   distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing
+  flux/what-closed-surface-counts: ana.distributions.fundamental uses ana.forms.divergence
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value
   limit-integral/what-three-theorems: ana.distributions.principal-value uses ana.measure.dominated
   measure/what-determinant-volume: ana.distributions.fundamental uses ana.lebesgue.polar, and 1 more
@@ -2291,5 +2296,5 @@ relativity/what-four-vectors-circles-spinors:
   homs/dividing-out-the-kernel: grp.linear.su2-covers-so3 uses grp.homs.first-isomorphism
   rotations/which-finite-groups-turn-sphere: grp.linear.su2-covers-so3 uses grp.linear.euler-rotation-theorem
 gauge/what-parallel-transport-measure:
-  contraction/when-law-change-fix-future: geo.riemannian.parallel uses ana.contract.gronwall
+  contraction/when-law-change-fix-future: ana.forms.curvature uses ana.contract.dependence, and 1 more
   riemannian/what-carrying-direction-round-loop: geo.riemannian.curvature uses geo.riemannian.connection, and 1 more

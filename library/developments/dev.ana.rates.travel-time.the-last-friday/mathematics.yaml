@@ -1,0 +1,63 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Doublings that hurry" and the pause after "Ask when, not where"'
+  claim: The solution of x' = x²/200 with x(0) = 1 is x(t) = 200/(200 - t) on [0, 200). It has the values 2, 4, 8, 16 at the times 100, 150, 175, 187.5.
+    For c > 0 a solution of x' = x/70 multiplied by c is a solution again.
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim1.lean
+    declaration: Arche.Developments.TheLastFriday.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: The pause on last days
+  claim: The improper integrals over [1, ∞) of s^(-1.1) and 1/(1+s²) are finite, the first is 10; those of s^(-1/2) and s^(-1) are infinite.
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim2.lean
+    declaration: Arche.Developments.TheLastFriday.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"What the signs already tell": the bound for the time to a place of rest'
+  claim: Let f(c) = 0 and |f(s)| <= L |s - c| with L > 0 for |s - c| <= r. If x is differentiable with x' = f(x) and 0 < |x(t) - c| <= r for t in [t0, t1],
+    then t1 - t0 >= (1/L) log(|x(t0) - c| / |x(t1) - c|).
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim3.lean
+    declaration: Arche.Developments.TheLastFriday.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Does the state really know everything?"'
+  claim: Let x be a differentiable function on an interval with x' > 0. Then there is exactly one function f on the set of its values with x' = f(x). For
+    Torricelli's law x' = -k √x with k > 0 the time from the height h to 0 is (2/k) √h, and the time from 4h to h equals that from h to 0.
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim4.lean
+    declaration: Arche.Developments.TheLastFriday.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"The last day, with nothing in front of you"'
+  claim: Let k > 0 and let x be differentiable on an interval I containing 0 with x' = k x² and x(0) = x0 > 0. Then t < 1/(k x0) for all t in I, and x(t)
+    = x0/(1 - k x0 t) for all t >= 0 in I.
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim5.lean
+    declaration: Arche.Developments.TheLastFriday.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"A law that lives for less than four seconds"'
+  claim: The solution of x' = 1 + x² with x(0) = a on the largest possible interval is tan(t + arctan a) on (-π/2 - arctan a, π/2 - arctan a), an interval
+    of length π for every real a.
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim6.lean
+    declaration: Arche.Developments.TheLastFriday.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"The last part of the way"'
+  claim: For x' = x(1 - x) with 0 < x < 1 the time from p to q > p is log(q/(1-q)) - log(p/(1-p)). From 1/100 to 1/2 and from 1/2 to 99/100 it is log 99,
+    which lies between 4.59 and 4.60. If x is a solution, then so is 1 - x(-t).
+  lean:
+    path: lean/Arche/Developments/TheLastFriday/Claim7.lean
+    declaration: Arche.Developments.TheLastFriday.Claim7.certificate
+    scope: To be written.
+    status: open

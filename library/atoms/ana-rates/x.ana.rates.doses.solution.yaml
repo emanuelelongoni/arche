@@ -1,0 +1,47 @@
+id: x.ana.rates.doses.solution
+kind: solution
+cluster: ana-rates
+status: draft
+title: A geometric series
+gist: The oldest tablets count least, and the sum has a limit.
+body: |-
+  *Answer*
+
+  Let $q=e^{-a\tau}$. (a) $d\,\frac{1-q^n}{1-q}$, which tends to $\frac d{1-q}$. (b) $\frac d{1-q}$. (c) After the $n$-th tablet there is $2d\,(1-2^{-n})$, which tends to $2d$. The first dose should be two tablets.
+
+  *The argument*
+
+  *Step 1.* Between two tablets $x'=-ax$, so after the time $\tau$ the factor $q$ is left, by [[ana.rates.memory]]. If $x_n$ is the amount after the $n$-th tablet, then $x_1=d$ and $x_{n+1}=qx_n+d$. So $x_n=d(1+q+\cdots+q^{n-1})=d\,\frac{1-q^n}{1-q}$. Since $0<q<1$, this tends to $\frac d{1-q}$.
+
+  *Step 2.* The number $L=\frac d{1-q}$ satisfies $qL+d=L$. So if the first dose is $L$ and all the others are $d$, the amount after each tablet is $L$. No other first dose does this, because the amount after the first tablet is the first dose.
+
+  *Step 3.* In (c) $q=\frac12$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+solves: x.ana.rates.doses
+requires:
+- atom: ana.rates.memory
+  capability: apply
+  reason: The factor for the time between two tablets.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $x_n=d\,\frac{1-q^n}{1-q}$.
+  title: Add up
+- id: s2
+  output: $L=\frac d{1-q}$ satisfies $qL+d=L$.
+  title: A fixed point
+  after:
+  - s1
+- id: s3
+  output: For $q=\frac12$ the limit is $2d$.
+  title: A half
+  after:
+  - s1
+  - s2

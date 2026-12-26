@@ -1,0 +1,20 @@
+id: ana.rates.false-arrive
+kind: refuted-claim
+cluster: ana-rates
+status: draft
+title: Does one never arrive where the speed is 0?
+gist: Near a place of rest a motion gets slower and slower. One might conclude that it never gets there.
+body: Let $f:\mathbb R\to\mathbb R$ be continuous, and let $x:[0,\infty)\to\mathbb R$ be differentiable with $x'(t)=f(x(t))$
+  for all $t\ge0$ and $f(x(0))\ne0$. Then $f(x(t))\ne0$ for all $t\ge0$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.rates.one-way
+  capability: read
+  reason: Know a condition under which it is true.
+relations:
+- relation: contrasts-with
+  target: ana.rates.one-way
+  reason: There the speed near a zero is at most in proportion to the distance.

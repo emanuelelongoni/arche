@@ -6,7 +6,7 @@ A shore: the places where the other trees meet something that was not made by ma
 
 ## Measuring motion
 
-What units, clocks and moving observers settle before a force is named.
+What units, clocks and moving observers settle before a force is named, and what a force then decides.
 
 <a id="before-forces"></a>
 
@@ -65,6 +65,60 @@ More than one would think. A law that is right in all units has no free choice l
    - *Leads to* [Which maps keep distances?](geometry.md#plane-motions): Two reflections make a rotation, and it counts the collisions of two bodies at a wall.
    - *Leads to* [Why do velocities not add?](#relativity): With another change of observer the sum of the masses is no longer kept.
    - *For the writer:* After Huygens, De motu corporum ex percussione. That the kinetic energy is half of mass times speed squared is assumed here, with a reason from the height of a throw. The experiment with the balls needs a warning. The last problem counts the collisions of two bodies at a wall by two reflections.
+
+<a id="law-of-force"></a>
+
+### What does a law of force decide, and what does it leave to the beginning?
+
+A law of force says how velocities change, and nothing about places or velocities themselves. So the beginning is free, and it consists of a place and a velocity. After that everything is decided. On a line one number, the energy, tells how far a body gets, where it turns and how long it takes. If there is air, the energy goes down, and instead the body forgets how it began.
+
+*What belongs here.* A reading belongs if a law of force is given and one asks what the bodies then do, with one or two bodies. What needs no force at all stands in *What is settled about a motion before any force is named?* Planets, symmetries and many swings stand in *What stays constant while everything moves?*
+
+1. **What does one picture of a motion not tell?** 1 atoms.
+   - *Answer:* Where the body goes next. A law of force gives the rate of the velocity, so a state is a place together with a velocity. Two pictures at two times need not be enough either: all swings on one spring meet again after half a period.
+   - *Opening:* A photograph shows a ball in the air, two metres above the ground. Is it going up or coming down? No care with the photograph will tell you. How many pictures does one need to know the future, and is the law of force the reason?
+   - *Afterwards the reader can* turn a law of force into a rule for the state, a point in a plane of places and velocities
+   - *Afterwards the reader can* draw the paths in that plane, and say why they do not cross
+   - *Afterwards the reader can* tell which data fix a motion and which do not
+   - *Needs* [Can one tell below decks whether the ship is moving?](#before-forces): Velocities depend on the observer and their rates do not.
+   - *Needs* [When does a law of change fix the future?](analysis.md#contraction): A rule for the state has one future.
+   - *Leads to* [What is phase space?](#action): The plane of states has a geometry of its own.
+   - *Leads to* [What does a push at one place do everywhere?](analysis.md#two-ends): Conditions at two ends instead of one beginning.
+   - *For the writer:* That rates of velocities, and not of accelerations, answer to forces is found by measurement. Give the photograph a real scale.
+2. **How does a body know that it must turn back?** 3 atoms.
+   - *Answer:* It does not know. But one number stays the same, half the mass times the square of the speed plus the height of the hill, and so it can climb no higher than that number. Where the hill is steep it turns after a finite time. On the rounded summit it would arrive only after an infinite time.
+   - *Opening:* Roll a marble towards the top of a smooth hill, with just the speed that is needed to reach the summit and no more. When does it arrive? A little faster, and it is over the top in a moment. A little slower, and it comes back. And exactly right?
+   - *Afterwards the reader can* find the hill that belongs to a force on a line
+   - *Afterwards the reader can* read turning points, periods and escapes from a drawing of the hill and a horizontal line
+   - *Afterwards the reader can* write the period as an integral, and say why it is finite at the ends
+   - *Afterwards the reader can* prove that a rounded summit is not reached
+   - *Needs* [What happens if the rate depends on the state alone?](analysis.md#first-equations): The time as an area.
+   - *Needs* [Why does nearly everything swing in the same way?](analysis.md#first-equations): Near the bottom of the hill.
+   - *Leads to* [When does the work depend on the way?](analysis.md#flux): In the plane not every force has a hill.
+   - *Leads to* [Why do planets move on ellipses?](#conserved): The distance from the sun moves on a line as well, under a hill of its own.
+   - *Leads to* [Why does a symmetry conserve something?](#conserved): Why this number is kept - the law does not change with the time.
+   - *For the writer:* The hill is a drawing of the energy and not a track in a landscape. A marble on a real track has another equation, since the speed belongs to the way along the track, and it rolls as well. Problems x.geo.mechanics.separatrix and x.phys.force.tunnel.
+3. **What does the air do to a falling body?** **Exists:** `dev.phys.force.drag.four-against-one`. 1 atoms.
+   - *Answer:* It gives the fall a final speed, and with it a time and a length of its own. With a resistance in proportion to the square of the speed everything is decided by one length, the mass divided by the constant of the resistance. So four paper cases in one another fall in the end twice as fast as one.
+   - *Opening:* Take five paper cases for small cakes. Put four of them into one another, and hold the fifth beside them. If you drop them together, the four win easily. Now hold the single one at half the height. Which arrives first?
+   - *Afterwards the reader can* find the final speed without solving the equation
+   - *Afterwards the reader can* test with paper cases how the resistance depends on the speed, using only two heights
+   - *Afterwards the reader can* solve the equation of the fall, and read what it says early and late
+   - *Afterwards the reader can* decide when the air can be neglected
+   - *Needs* [What does a film without a clock know about a fall?](#before-forces): There the paper was the place at which the power law fails.
+   - *Needs* [What happens if the rate depends on the state alone?](analysis.md#first-equations): The rate of the speed depends on the speed alone.
+   - *Leads to* [What do two bodies do that only have each other?](#law-of-force): What the air gains when the body loses.
+   - *For the writer:* That the resistance goes with the square is measured and holds for a certain range only. Tiny drops feel a resistance in proportion to the speed. The time of the start is not negligible for low heights, so give the calculated difference at arrival.
+4. **What do two bodies do that only have each other?** 2 atoms.
+   - *Answer:* Their centre of mass goes on uniformly, whatever the force. The shift from one to the other moves as a single body would. So the Sun moves too, and Kepler's third law needs a small correction. A rocket carries with it what it pushes away, and its speed grows only with the logarithm of its mass.
+   - *Opening:* In space there is nothing to push against. How does a rocket get faster? It takes its road along and throws it away behind it. And why, then, is most of a rocket fuel, however good the engine is?
+   - *Afterwards the reader can* split a problem of two bodies into two problems of one
+   - *Afterwards the reader can* calculate the wobble of a star from the mass of its planet
+   - *Afterwards the reader can* derive the speed of a rocket from the momentum alone
+   - *Afterwards the reader can* explain why rockets have stages
+   - *Needs* [What does a collision keep?](#before-forces): Momentum, and the common velocity.
+   - *Leads to* [Why do planets move on ellipses?](#conserved): One body and a fixed centre, which is now justified.
+   - *For the writer:* That the forces are opposite is an assumption here, Newton's third law, and with moving charges it is not true without the momentum of the field. Data for one star and planet and for one rocket from their primary sources, with the date.
 
 ## Motion
 
@@ -149,6 +203,5 @@ Statistics and fields.
 
 ### What is a force, if it is a way of comparing directions?
 
-1. **What does parallel transport measure?** 3 atoms.
+1. **What does parallel transport measure?** 5 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does carrying a direction round a loop do to it?](geometry.md#riemannian)
-   - *Missing, definition:* A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F = J$. The question of the inquiry.

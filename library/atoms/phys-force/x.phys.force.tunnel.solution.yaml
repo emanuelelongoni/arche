@@ -1,0 +1,46 @@
+id: x.phys.force.tunnel.solution
+kind: solution
+cluster: phys-force
+status: draft
+title: Every tunnel is the same swing
+gist: Along the tunnel the pull is in proportion to the distance from its middle.
+body: |-
+  *Answer*
+
+  (a) The time is $\pi\sqrt{\frac Rg}$, about $42$ minutes. (b) $\sqrt{gR}$, about $7.9$ kilometres per second.
+
+  *The argument*
+
+  *Step 1.* Let $M$ be the middle of the tunnel and $x$ the shift from $M$ along the tunnel. The line from the centre $Z$ of the Earth to $M$ is perpendicular to the tunnel. The pull at the place $x$ is the vector from there to $Z$, times $\frac gR$. Its part along the tunnel is $-\frac gRx$, and the other part is taken up by the wall. So $x''=-\omega^2x$ with $\omega=\sqrt{\frac gR}$.
+
+  *Step 2.* If the tunnel has the length $2l$, the carriage begins with $x=l$ at rest. By [[ana.rates.swing]] $x=l\cos\omega t$. It is for the first time at $-l$ when $\omega t=\pi$, so after $\pi\sqrt{\frac Rg}$, whatever $l$ is. For the given numbers $\sqrt{\frac Rg}$ is about $806$ seconds, and the time is about $2532$ seconds, or $42$ minutes.
+
+  *Step 3.* The speed $|x'|=l\omega|\sin\omega t|$ is largest in the middle, $l\omega$. For the tunnel through the centre $l=R$, and the speed is $R\sqrt{\frac gR}=\sqrt{gR}$, about $7906$ metres per second. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+solves: x.phys.force.tunnel
+requires:
+- atom: ana.rates.swing
+  capability: apply
+  reason: The motion from rest is a cosine.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $x^{\prime\prime}=-\frac gRx$.
+  title: The pull along the tunnel
+- id: s2
+  output: The trip takes $\pi\sqrt{\frac Rg}$.
+  title: Half a swing
+  after:
+  - s1
+- id: s3
+  output: The highest speed is $\sqrt{gR}$ for the tunnel through the centre.
+  title: The speed
+  after:
+  - s2

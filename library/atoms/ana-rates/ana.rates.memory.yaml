@@ -1,0 +1,32 @@
+id: ana.rates.memory
+kind: statement
+cluster: ana-rates
+status: draft
+title: What a linear rate remembers
+gist: The solution of a linear equation of first order is an average of the past, in which recent times count more.
+body: |-
+  Let $I$ be an interval, $t_0\in I$ and $x_0\in\mathbb R$, and let $a,g:I\to\mathbb R$ be continuous. Put $A(t)=\int_{t_0}^ta(s)\,ds$.
+
+  (a) There is exactly one differentiable $x:I\to\mathbb R$ with $x'+a(t)x=g(t)$ and $x(t_0)=x_0$, namely
+  $$x(t)=e^{-A(t)}\Bigl(x_0+\int_{t_0}^te^{A(s)}g(s)\,ds\Bigr).$$
+
+  (b) The difference of two solutions of the same equation is $K\,e^{-A(t)}$ with a constant $K$.
+
+  (c) Let $a>0$ be constant and $g=ab$ with a continuous function $b$. Then for $t\ge t_0$
+  $$x(t)=e^{-a(t-t_0)}x_0+\int_{t_0}^ta\,e^{-a(t-s)}\,b(s)\,ds,\qquad e^{-a(t-t_0)}+\int_{t_0}^ta\,e^{-a(t-s)}ds=1.$$
+  So if $x_0$ and all values of $b$ lie between $m$ and $M$, then so does $x(t)$ for all $t\ge t_0$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.leibniz
+  capability: read
+  reason: Know the rule for the slope of a product.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate an integral with a moving end.
+relations:
+- relation: illuminates
+  target: ana.ode.variation
+  reason: The same formula with a matrix in the place of the number a.

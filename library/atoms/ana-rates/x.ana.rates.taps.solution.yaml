@@ -1,0 +1,53 @@
+id: x.ana.rates.taps.solution
+kind: solution
+cluster: ana-rates
+status: draft
+title: Taps are arrows that turn
+gist: Each tap is an arrow of length 1, and their sum is the width of the swing.
+body: |-
+  *Answer*
+
+  (a) At rest for the odd multiples of $\pi$, and most widely, with the width $2$, for the multiples of $2\pi$. (b) The width is $\left|\frac{\sin(ns/2)}{\sin(s/2)}\right|$ if $s$ is not a multiple of $2\pi$, and $n$ otherwise. For $0<s<2\pi$ it is at rest exactly for $s=\frac{2\pi k}n$ with $k=1,\dots,n-1$.
+
+  *The argument*
+
+  *Step 1.* By [[ana.rates.swing]] a tap at the time $r$, from rest, gives $\sin(t-r)$ for $t\ge r$. The equation is linear, so after several taps the motion is the sum of the motions that each tap alone would give.
+
+  *Step 2.* After the last tap $x(t)=\sum_{j=0}^{n-1}\sin(t-js)=\operatorname{Im}\Bigl(e^{it}\sum_{j=0}^{n-1}e^{-ijs}\Bigr)$. So the width is the absolute value of $S=\sum_{j=0}^{n-1}e^{-ijs}$, and the swing is at rest if and only if $S=0$.
+
+  *Step 3.* If $e^{-is}=1$, then $S=n$. Otherwise $S=\frac{e^{-ins}-1}{e^{-is}-1}$. Since $|e^{i\alpha}-1|=2\left|\sin\frac\alpha2\right|$, we get $|S|=\left|\frac{\sin(ns/2)}{\sin(s/2)}\right|$. This is $0$ exactly if $ns$ is a multiple of $2\pi$ and $s$ is not.
+
+  *Step 4.* For $n=2$ and $s$ not a multiple of $2\pi$ this is $|S|=2\left|\cos\frac s2\right|$. It is $0$ for the odd multiples of $\pi$. It is less than $2$, and for the multiples of $2\pi$ we have $|S|=2$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+solves: x.ana.rates.taps
+requires:
+- atom: ana.rates.swing
+  capability: apply
+  reason: A swing is determined by place and velocity at one time.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A tap at the time $r$ adds $\sin(t-r)$.
+  title: One tap
+- id: s2
+  output: The width is the length of a sum of arrows.
+  title: Arrows
+  after:
+  - s1
+- id: s3
+  output: $|S|=\left|\frac{\sin(ns/2)}{\sin(s/2)}\right|$ if $s$ is not a multiple of $2\pi$.
+  title: The sum
+  after:
+  - s2
+- id: s4
+  output: For $n=2$ it is $2\left|\cos\frac s2\right|$.
+  title: Two taps
+  after:
+  - s3

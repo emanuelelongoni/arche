@@ -1,0 +1,31 @@
+id: ana.rates.travel-time
+kind: statement
+cluster: ana-rates
+status: draft
+title: Ask when, not where
+gist: If the speed depends on the place alone and is never 0, the time of arrival is an integral, and the motion is its
+  inverse.
+body: |-
+  Let $J$ be an open interval, let $f:J\to\mathbb R$ be continuous and nowhere $0$, and let $x_0\in J$. Put
+  $$G(y)=\int_{x_0}^y\frac{ds}{f(s)}\qquad(y\in J).$$
+
+  (a) $G$ is injective, its set of values $I=G(J)$ is an open interval that contains $0$, and $x=G^{-1}:I\to J$ is differentiable with $x'=f(x)$ and $x(0)=x_0$.
+
+  (b) Let $I'$ be an interval that contains $0$, and let $y:I'\to J$ be differentiable with $y'=f(y)$ and $y(0)=x_0$. Then $I'\subseteq I$, and $y=x$ on $I'$.
+
+  (c) For $x_1\in J$ the function $t\mapsto x(t+G(x_1))$ solves the same equation and has the value $x_1$ at $0$. So all motions in $J$ are one motion with different beginnings.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate an integral with a moving end.
+- atom: ana.deriv.inverse
+  capability: read
+  reason: Know the slope of an inverse function.
+relations:
+- relation: illuminates
+  target: ana.ode.false-forever
+  reason: The motion ends after a finite time exactly if the integral up to the end of the line is finite.

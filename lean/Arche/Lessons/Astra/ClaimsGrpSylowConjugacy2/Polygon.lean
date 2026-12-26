@@ -54,5 +54,87 @@ theorem mirrors (hn : 3 ≤ n) :
         obtain ⟨x,hx,s,f⟩ := b h
         exact ⟨f,Set.ncard_eq_two.mpr ⟨_,_,hx,s⟩⟩
 
+abbrev G := DihedralGroup 6
+abbrev P := Sylow 2 G
+private abbrev cast3 := ZMod.castHom (show 3 ∣ 6 by decide) (ZMod 3)
+
+private theorem model (S : P) : ∃ c : ZMod 3, S.toSubgroup = X (by decide : 3 ∣ 6) c := by
+  obtain ⟨⟨i,h⟩,he⟩ := eq_X_of_reflection (a := 1) (k := 3) rfl (by decide) (by decide) S
+  exact ⟨_,he i h⟩
+
+private theorem shape (S : P) :
+    ∃ i : ZMod 6, Even i.val ∧ Odd (i+3).val ∧
+      (S : Set G) = {1,r 3,sr i,sr (i+3)} := by
+  obtain ⟨c,hc⟩ := model S
+  have aux : ∀ d : ZMod 3, ∃ i : ZMod 6, i.val % 2 = 0 ∧ (i+3).val % 2 = 1 ∧
+      ∀ j : ZMod 6, cast3 j = d ↔ j = i ∨ j = i+3 := by decide
+  obtain ⟨i,he,ho,hm⟩ := aux c
+  refine ⟨i,Nat.even_iff.mpr he,Nat.odd_iff.mpr ho,?_⟩
+  ext g
+  change g ∈ S.toSubgroup ↔ _
+  rw [hc]
+  cases g with
+  | r j =>
+    rw [r_mem]
+    simpa [one_def] using (show ∀ j : ZMod 6, cast3 j = 0 ↔ j = 0 ∨ j = 3 by decide) j
+  | sr j =>
+    rw [sr_mem]
+    simpa [one_def] using hm j
+
+private theorem perpendicular (i : ZMod 6) :
+    u (theta 6 i.val / 2) ⬝ᵥ u (theta 6 (i+3).val / 2) = 0 := by
+  have hx : ∀ j : ZMod 6, (j+3).val = j.val + 3 ∨ j.val = (j+3).val + 3 := by decide
+  have aux (a b : ℕ) (h : a = b + 3) :
+      u (theta 6 a / 2) ⬝ᵥ u (theta 6 b / 2) = 0 := by
+    have he : theta 6 a / 2 - theta 6 b / 2 = Real.pi / 2 := by
+      rw [h]
+      simp only [theta]
+      push_cast
+      ring
+    have eq := congrArg Real.cos he
+    rw [Real.cos_sub,Real.cos_pi_div_two] at eq
+    simp [u,dotProduct,Fin.sum_univ_two]
+    linarith
+  rcases hx i with h|h
+  · rw [dotProduct_comm]
+    exact aux _ _ h
+  · exact aux _ _ h
+
+theorem crosses :
+    Nat.card P = 3 ∧
+    (∀ S : P, ∃ i : ZMod 6,
+      (S : Set G) = {1,r 3,sr i,sr (i+3)} ∧ sr i * sr (i+3) = r 3 ∧
+      (fixedVerts i).ncard = 2 ∧ fixedVerts (i+3) = ∅ ∧ (swaps (i+3)).ncard = 2 ∧
+      (∀ x ∈ swaps (i+3), onAxis (i+3) ((1/2 : ℝ) • (xy (v x) + xy (v (x+1))))) ∧
+      u (theta 6 i.val / 2) ⬝ᵥ u (theta 6 (i+3).val / 2) = 0) ∧
+    (∀ S : P, ρ 6 • S ≠ S) ∧
+    (∀ S T : P, ∃ j : ℕ, j < 3 ∧ ρ 6 ^ j • S = T) := by
+  refine ⟨(dihedral_sylow_two_enumeration (n := 6) (a := 1) (k := 3) rfl
+    (by decide)).2.2.1,?_,?_,?_⟩
+  · intro S
+    obtain ⟨i,he,ho,h⟩ := shape S
+    obtain ⟨x,hx,hf,_⟩ := (even_axes (by decide) (by decide) i).1 he
+    obtain ⟨y,hy,hs,hz⟩ := (even_axes (by decide) (by decide) (i+3)).2 ho
+    exact ⟨i,h,by rw [sr_mul_sr,add_sub_cancel_left],Set.ncard_eq_two.mpr ⟨_,_,hx,hf⟩,
+      hz,Set.ncard_eq_two.mpr ⟨_,_,hy,hs⟩,fun j => (axis_points _ j).2,perpendicular i⟩
+  · intro S h
+    obtain ⟨c,hc⟩ := model S
+    have H : S.toSubgroup.map (MulAut.conj (r 1)).toMonoidHom = S.toSubgroup :=
+      congrArg Sylow.toSubgroup h
+    rw [hc,conj_r] at H
+    obtain ⟨i,hi⟩ := ZMod.castHom_surjective (by decide : 3 ∣ 6) c
+    have hm : sr i ∈ X (by decide : 3 ∣ 6) c := sr_mem.mpr hi
+    rw [← H,sr_mem,hi,map_one] at hm
+    exact (show ∀ a : ZMod 3, a ≠ a - 2 * 1 by decide) c hm
+  · intro S T
+    obtain ⟨c,hc⟩ := model S
+    obtain ⟨d,hd⟩ := model T
+    have aux : ∀ a b : ZMod 3, ∃ j : Fin 3, a - 2 * cast3 j.val = b := by decide
+    obtain ⟨j,hj⟩ := aux c d
+    refine ⟨j.val,j.isLt,Sylow.ext ?_⟩
+    rw [ρ,r_one_pow]
+    change S.toSubgroup.map (MulAut.conj (r (j.val : ZMod 6))).toMonoidHom = T.toSubgroup
+    rw [hc,hd,conj_r,hj]
+
 end
 end Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Polygon

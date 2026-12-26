@@ -11,10 +11,10 @@ noncomputable section
 abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 theorem conjugateReflection (s : AffineSubspace ℝ Plane) [Nonempty s]
-    (g : Plane ≃ᵃⁱ[ℝ] Plane) (x : Plane) :
-    g (reflection s (g.symm x)) = reflection (s.map g.toAffineIsometry.toAffineMap) x := by
-  have h := reflection_map s g.toAffineIsometry (g.symm x)
-  rw [AffineIsometryEquiv.coe_toAffineIsometry,g.apply_symm_apply] at h
+    (g : Plane ≃ᵢ Plane) (x : Plane) :
+    g (reflection s (g.symm x)) = reflection (s.map g.toRealAffineIsometryEquiv.toAffineIsometry.toAffineMap) x := by
+  have h := reflection_map s g.toRealAffineIsometryEquiv.toAffineIsometry (g.symm x)
+  rw [AffineIsometryEquiv.coe_toAffineIsometry,IsometryEquiv.coeFn_toRealAffineIsometryEquiv,g.apply_symm_apply] at h
   exact h.symm
 
 theorem twiceOdd {G : Type*} [Group G] {m : ℕ} (hg : Nat.card G = 2*m) (hm : Odd m) :
@@ -53,51 +53,51 @@ theorem twiceOdd {G : Type*} [Group G] {m : ℕ} (hg : Nat.card G = 2*m) (hm : O
     have e := Set.ext_iff.mp he u
     rw [commute_iff_eq,eq_comm]
     simpa only [SetLike.mem_coe,Subgroup.mem_centralizer_singleton_iff, Set.mem_insert_iff,
-      Set.mem_singleton_iff] using e
+      Set.mem_singleton_iff,commute_iff_eq] using e
 
-attribute [local reducible] ZMod
+-- ZMod 0 is definitionally ℤ.
 abbrev D := DihedralGroup 0
 
-def act : D → ℤ → ℤ
-  | r j, x => x + (j : ℤ)
-  | sr j, x => -(j : ℤ) - x
+def act : D → ZMod 0 → ZMod 0
+  | r j, x => x + (j : ZMod 0)
+  | sr j, x => -(j : ZMod 0) - x
 
-abbrev mirror (c : ℤ) : D := sr (-c)
+abbrev mirror (c : ZMod 0) : D := sr (-c)
 
-def H (c : ℤ) : Subgroup D where
+def H (c : ZMod 0) : Subgroup D where
   carrier := {u | u = 1 ∨ u = mirror c}
   one_mem' := Or.inl rfl
   mul_mem' := by
     rintro _ _ (rfl|rfl) (rfl|rfl) <;> simp [mirror,sr_mul_self]
   inv_mem' := by rintro _ (rfl|rfl) <;> simp [mirror]
 
-lemma shiftInfinite (j : ℤ) (hj : j ≠ 0) : orderOf (r j : D) = 0 := by
+lemma shiftInfinite (j : ZMod 0) (hj : j ≠ 0) : orderOf (r j : D) = 0 := by
   rw [orderOf_eq_zero_iff']
   intro k hk
   rw [r_pow,one_def]
-  exact fun h => (mul_ne_zero hj (by exact_mod_cast hk.ne' : (k : ℤ) ≠ 0)) (r.inj h)
+  exact fun h => (mul_ne_zero (show (j:ℤ) ≠ 0 from hj) (by exact_mod_cast hk.ne' : (k : ℤ) ≠ 0)) (r.inj h)
 
-lemma distinctProduct (c d : ℤ) (ne : c ≠ d) : orderOf (mirror c * mirror d) = 0 := by
+lemma distinctProduct (c d : ZMod 0) (ne : c ≠ d) : orderOf (mirror c * mirror d) = 0 := by
   rw [mirror,mirror,sr_mul_sr]
-  exact shiftInfinite (-d - -c) (by omega)
+  exact shiftInfinite (-d - -c) (sub_ne_zero.mpr (mt neg_inj.mp (Ne.symm ne)))
 
 def PowerTwo (K : Subgroup D) := ∀ x ∈ K, ∃ j : ℕ, orderOf x = 2^j
 
-lemma largest (c : ℤ) (K : Subgroup D) (le : H c ≤ K) (h : PowerTwo K) : K = H c := by
+lemma largest (c : ZMod 0) (K : Subgroup D) (le : H c ≤ K) (h : PowerTwo K) : K = H c := by
   apply le_antisymm _ le
   rintro (j|j) hj
-  · by_cases hz : (j : ℤ) = 0
+  · by_cases hz : (j : ZMod 0) = 0
     · exact Or.inl (congrArg r hz)
     obtain ⟨n,hn⟩ := h _ hj
     exact ((pow_ne_zero n (by decide : (2:ℕ) ≠ 0)) (hn.symm.trans (shiftInfinite j hz))).elim
-  · have e : sr j = mirror (-(j:ℤ)) := by unfold mirror; rw [neg_neg]
-    by_cases hz : c = -(j:ℤ)
+  · have e : sr j = mirror (-(j:ZMod 0)) := by unfold mirror; rw [neg_neg]
+    by_cases hz : c = -(j:ZMod 0)
     · exact Or.inr (hz.symm ▸ e)
     obtain ⟨n,hn⟩ := h _ (K.mul_mem (le (show mirror c ∈ H c from Or.inr rfl)) hj)
     rw [e,distinctProduct _ _ hz] at hn
     exact ((pow_ne_zero n (by decide : (2:ℕ) ≠ 0)) hn.symm).elim
 
-lemma conjPair (c d : ℤ) (g : D) :
+lemma conjPair (c d : ZMod 0) (g : D) :
     (H c).map (MulAut.conj g).toMonoidHom = H d ↔ g * mirror c * g⁻¹ = mirror d := by
   constructor
   · intro h
@@ -122,15 +122,21 @@ lemma conjPair (c d : ℤ) (g : D) :
 theorem infiniteRow :
     Function.Injective act ∧
     (∀ g h x, act (g*h) x = act g (act h x)) ∧
-    (∀ c x : ℤ, act (r c) x = x+c ∧ act (mirror c) x = c-x) ∧
-    (∀ g : D, ∃ c : ℤ, g = r c ∨ g = mirror c) ∧
-    (∀ c : ℤ, (∀ x : D, x ∈ H c ↔ x = 1 ∨ x = mirror c) ∧ PowerTwo (H c) ∧
+    (∀ c x : ZMod 0, act (r c) x = x+c ∧ act (mirror c) x = c-x) ∧
+    (∀ g : D, ∃ c : ZMod 0, g = r c ∨ g = mirror c) ∧
+    (∀ c : ZMod 0, (∀ x : D, x ∈ H c ↔ x = 1 ∨ x = mirror c) ∧ PowerTwo (H c) ∧
       ∀ K : Subgroup D, H c ≤ K → PowerTwo K → K = H c) ∧
-    (∀ c d : ℤ, (∃ g : D, (H c).map (MulAut.conj g).toMonoidHom = H d) ↔ Even (c-d)) ∧
-    (∀ c d : ℤ, c ≠ d → orderOf (mirror c * mirror d) = 0) := by
+    (∀ c d : ZMod 0, (∃ g : D, (H c).map (MulAut.conj g).toMonoidHom = H d) ↔ Even (c-d)) ∧
+    (∀ c d : ZMod 0, c ≠ d → orderOf (mirror c * mirror d) = 0) := by
   refine ⟨?_,?_,?_,?_,?_,?_,distinctProduct⟩
   · rintro (i|i) (j|j) e <;> have a := congrFun e 0 <;> have b := congrFun e 1 <;>
-      simp only [act] at a b <;> first | exact congrArg r (by omega) | exact congrArg sr (by omega) | omega
+      simp [act] at a b
+    · exact congrArg r a
+    · have e : (2 : ZMod 0) = 0 := by linear_combination b - a
+      exact (show (2:ℤ) ≠ 0 by decide) e |>.elim
+    · have e : (2 : ZMod 0) = 0 := by linear_combination a - b
+      exact (show (2:ℤ) ≠ 0 by decide) e |>.elim
+    · exact congrArg sr a
   · rintro (i|i) (j|j) x <;> simp only [act,r_mul_r,sr_mul_r,sr_mul_sr,r_mul_sr] <;> ring
   · intro c x
     exact ⟨rfl,by change - -c - x = c - x; rw [neg_neg]⟩
@@ -148,13 +154,13 @@ theorem infiniteRow :
     constructor
     · rintro ⟨(i|i),h⟩
       · rw [mirror,mirror,inv_r,r_mul_sr,sr_mul_r,sr.injEq] at h
-        exact ⟨-i,by omega⟩
+        exact ⟨-i,by linear_combination -h⟩
       · rw [mirror,mirror,inv_sr,sr_mul_sr,r_mul_sr,sr.injEq] at h
-        exact ⟨c+i,by omega⟩
+        exact ⟨c+i,by linear_combination -h⟩
     · rintro ⟨k,hk⟩
       refine ⟨r (-k),?_⟩
       rw [mirror,mirror,inv_r,r_mul_sr,sr_mul_r,sr.injEq]
-      omega
+      linear_combination -hk
 
 end
 end Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Reflections

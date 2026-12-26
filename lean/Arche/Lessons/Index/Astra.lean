@@ -419,6 +419,10 @@ import Arche.Lessons.Astra.ExtensionsSplitExtensions1.Retractions
 import Arche.Lessons.Astra.ExtensionsSplitExtensions1.Section
 import Arche.Lessons.Astra.FreeCyclicReduction1.Roots
 import Arche.Lessons.Astra.FreeCyclicReduction1.Tree
+import Arche.Lessons.Astra.FreeFreeProducts1.Dihedral
+import Arche.Lessons.Astra.FreeFreeProducts1.Presentation
+import Arche.Lessons.Astra.FreeFreeProducts1.Shared
+import Arche.Lessons.Astra.FreeFreeProducts1.Torsion
 import Arche.Lessons.Astra.FreeNielsenSchreier1.Action
 import Arche.Lessons.Astra.FreeNielsenSchreier1.Cosets
 import Arche.Lessons.Astra.FreeNielsenSchreier1.Generators
@@ -427,6 +431,13 @@ import Arche.Lessons.Astra.FreeNielsenSchreier1.Orbits
 import Arche.Lessons.Astra.FreeNielsenSchreier1.Tiles
 import Arche.Lessons.Astra.FreeNielsenSchreier1.Transversal
 import Arche.Lessons.Astra.FreeNielsenSchreier1.Walks
+import Arche.Lessons.Astra.FreePingPong1.Elements
+import Arche.Lessons.Astra.FreePingPong1.Factors
+import Arche.Lessons.Astra.FreePingPong1.Letters
+import Arche.Lessons.Astra.FreePingPong1.Mobius
+import Arche.Lessons.Astra.FreePingPong1.Positive
+import Arche.Lessons.Astra.FreePingPong1.Sanov
+import Arche.Lessons.Astra.FreePingPong1.Signs
 import Arche.Lessons.Astra.FreePresentations1.FreeQuotient
 import Arche.Lessons.Astra.FreePresentations1.Largest
 import Arche.Lessons.Astra.FreePresentations1.Rank
@@ -512,6 +523,7 @@ import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper
 import Arche.Lessons.Astra.NilpotentCommutatorCalculus1.Conjugate
 import Arche.Lessons.Astra.NilpotentCommutatorCalculus1.HallWitt
+import Arche.Lessons.Astra.NilpotentNilpotentGroups1.Centre
 import Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Delete
 import Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Embedding
 import Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Induction

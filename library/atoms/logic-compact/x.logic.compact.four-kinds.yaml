@@ -1,0 +1,37 @@
+id: x.logic.compact.four-kinds
+kind: problem
+cluster: logic-compact
+status: draft
+title: One sentence, a list, a list for the opposite, or nothing
+gist: Decide for four kinds of structures how well sentences can describe them.
+body: |-
+  A class of structures is one of four kinds. (1) One sentence describes it. (2) A list of sentences describes it, but no single sentence does. (3) Its complement is of kind (2). (4) No list describes it, and no list describes its complement. Here a list *describes* a class if its models are exactly the structures in the class.
+
+  Which kind are the following classes? The language is that of groups for (a), (c) and (d), and that of rings for (b). The complement consists of all other structures for the same language.
+
+  (a) The groups in which $x^2=1$ for all $x$.
+
+  (b) The fields of characteristic $0$.
+
+  (c) The groups that contain an element of finite order other than the neutral element.
+
+  (d) The groups in which every element has finite order.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.one-sentence
+  capability: read
+  reason: One sentence, or lists for a class and for its opposite.
+- atom: logic.models.compactness
+  capability: apply
+  reason: New constants and finite parts.
+exercises:
+- atom: logic.models.compactness
+  capability: select
+- atom: logic.compact.one-sentence
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

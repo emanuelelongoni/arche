@@ -16,6 +16,13 @@ import Arche.Lessons.Next.N2Obey.OddPowers
 import Arche.Lessons.Next.N2Obey.Seven
 import Arche.Lessons.Next.N2Obey.Shadowless
 import Arche.Lessons.Next.N2Obey.TraceOfCommutator
+import Arche.Lessons.Next.N2Pieces.CubeGroup
+import Arche.Lessons.Next.N2Pieces.Infinite
+import Arche.Lessons.Next.N2Pieces.LargeLowerPiece
+import Arche.Lessons.Next.N2Pieces.NoCopy
+import Arche.Lessons.Next.N2Pieces.Operator
+import Arche.Lessons.Next.N2Pieces.PrimeLists
+import Arche.Lessons.Next.N2Pieces.QuarterTurn
 import Arche.Lessons.Next.N2Renaming.FiveUnknowns
 import Arche.Lessons.Next.N2Renaming.NinePoints
 import Arche.Lessons.Next.N2Renaming.NoSign

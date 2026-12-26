@@ -1,0 +1,17 @@
+id: top.functions.false-local-choice
+kind: refuted-claim
+cluster: top-functions
+status: draft
+title: Does a choice that is possible near each point give one for the whole space?
+gist: Without convex sets the local choices need not fit together, as the square roots on the circle show.
+body: Let $X$ be a metric space, and for each $x\in X$ let $C_x\subseteq\mathbb R^m$ be a set. Suppose that each
+  point of $X$ has an open neighbourhood $U$ with a continuous map $s:U\to\mathbb R^m$ such that $s(x)\in C_x$ for
+  all $x\in U$. Then there is a continuous map $s:X\to\mathbb R^m$ with $s(x)\in C_x$ for all $x\in X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.convex-choice
+  capability: read
+  reason: The claim leaves out that the sets are convex.

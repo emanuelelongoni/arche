@@ -45,12 +45,22 @@ annotations:
 requires:
 - atom: grp.pgroups.class-two-commutator-pairing
   capability: apply
-  reason: The commutator pairing is well defined, multiplicative and alternating, with trivial radical
-    on the central quotient.
+  reason: The commutator pairing is well defined, multiplicative and alternating, with trivial radical on the central
+    quotient.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: The central quotient is a vector space and the multiplicative pairing becomes a bilinear form
-    over its field.
+  reason: The central quotient is a vector space and the multiplicative pairing becomes a bilinear form over its
+    field.
 - atom: grp.pgroups.frattini-of-p-group
   capability: apply
   reason: The central quotient is elementary abelian since the centre equals the Frattini subgroup.
+lean:
+  path: lean/Arche/Lessons/PGroups/ExtraspecialSymplecticForm.lean
+  declaration: Arche.Lessons.PGroups.ExtraspecialSymplecticForm.commutatorForm
+  scope: 'All three parts: for an extraspecial p-group and a generator z of its centre there is exactly one map
+    f on V = G/Z(G) with [x,y] = z^f, and it is a bilinear, alternating, non-degenerate form; dim V = 2n with n
+    at least 1, the order of G is p^(1+2n), and V has a symplectic basis. The change of f under another generator
+    and the criterion for commuting elements are included. As in the prose, f is read off from the commutator pairing
+    and the space is split into a plane and its orthogonal complement by induction on the dimension; the zero space
+    serves as the start of the induction. The closing remark on forms that are only skew-symmetric for p = 2 is
+    not formalised.'

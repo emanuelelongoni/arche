@@ -1,0 +1,27 @@
+id: nt.remainders.value-sum
+kind: statement
+cluster: nt-remainders
+status: draft
+title: The sum of all values of a polynomial
+gist: Over a finite field the sum of all values of a polynomial can be read from every (q-1)-st coefficient, and
+  it is zero if the degree is smaller than q minus one.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $f=a_0+a_1X+a_2X^2+\cdots$ be a polynomial over $F$.
+
+  (a) We have
+  $$\sum_{x\in F}f(x)=-\bigl(a_{q-1}+a_{2(q-1)}+a_{3(q-1)}+\cdots\bigr).$$
+  In particular the sum is $0$ if the degree of $f$ is smaller than $q-1$.
+
+  (b) Let $c\in F$. If $f(c)\ne0$ and $f(x)=0$ for all $x\ne c$, then the degree of $f$ is at least $q-1$. The polynomial $1-(X-c)^{q-1}$ is of this kind.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The degree of the polynomial is bounded.
+relations:
+- relation: generalises
+  target: nt.modular.power-sum
+  reason: The sum of all values of a power is the case of a single term.

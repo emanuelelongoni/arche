@@ -34,12 +34,19 @@ annotations:
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: The successive lower terms up to termination strictly decrease and each index is a nontrivial
-    power of p.
+  reason: The successive lower terms up to termination strictly decrease and each index is a nontrivial power of
+    p.
 - atom: grp.pgroups.cyclic-iff-one-maximal
   capability: apply
-  reason: A cyclic abelianisation of a finite p-group implies the group is cyclic, so the first index
-    is at least p squared in the nonabelian case.
+  reason: A cyclic abelianisation of a finite p-group implies the group is cyclic, so the first index is at least
+    p squared in the nonabelian case.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The product of the indices along the lower central series equals the order of the group.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SharpClassBound.lean
+  declaration: Arche.Lessons.Nilpotent.SharpClassBound.abelianisation_is_not_cyclic
+  scope: 'A group of order p^n with n at least 2 is nilpotent of class at most n-1. The proof counts indices down
+    the lower central series as in the prose: every step is strict, and the first has index at least p^2 because
+    a finite p-group with cyclic abelianisation is abelian, a fact proved through the Frattini subgroup in an earlier
+    file of the library. Nilpotency of finite p-groups is taken from Mathlib.'

@@ -1,3 +1,16 @@
+import Arche.Lessons.Next.N5Mutual.ByDifference
+import Arche.Lessons.Next.N5Mutual.Counts
+import Arche.Lessons.Next.N5Mutual.Deceiver
+import Arche.Lessons.Next.N5Mutual.EndingNine
+import Arche.Lessons.Next.N5Mutual.EulerForm
+import Arche.Lessons.Next.N5Mutual.Examples
+import Arche.Lessons.Next.N5Mutual.FourCoordinates
+import Arche.Lessons.Next.N5Mutual.JacobiCards
+import Arche.Lessons.Next.N5Mutual.LongRuns
+import Arche.Lessons.Next.N5Mutual.PerfectShuffle
+import Arche.Lessons.Next.N5Mutual.Polygons
+import Arche.Lessons.Next.N5Mutual.RootThirteen
+import Arche.Lessons.Next.N5Mutual.Shuffle
 import Arche.Lessons.Next.N5Primes.Avoiding
 import Arche.Lessons.Next.N5Primes.Blocks
 import Arche.Lessons.Next.N5Primes.ByShares
@@ -14,5 +27,17 @@ import Arche.Lessons.Next.N5Primes.Stripes
 import Arche.Lessons.Next.N5Primes.Thin
 import Arche.Lessons.Next.N5Primes.Values
 import Arche.Lessons.Next.N5Primes.Waves
+import Arche.Lessons.Next.N5Remainders.Cubes
+import Arche.Lessons.Next.N5Remainders.CurvePoints
+import Arche.Lessons.Next.N5Remainders.EveryModulus
+import Arche.Lessons.Next.N5Remainders.FixesAll
+import Arche.Lessons.Next.N5Remainders.Forms
+import Arche.Lessons.Next.N5Remainders.FourthPowers
+import Arche.Lessons.Next.N5Remainders.OneModulus
+import Arche.Lessons.Next.N5Remainders.PowerClasses
+import Arche.Lessons.Next.N5Remainders.PrimePowers
+import Arche.Lessons.Next.N5Remainders.Reciprocals
+import Arche.Lessons.Next.N5Remainders.Values
+import Arche.Lessons.Next.N5Remainders.VectorSelections
 
 -- Certificates of lane n5 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n5` writes the imports.

@@ -1,0 +1,41 @@
+id: grp.rows.coefficient.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: The regular character sees only the identity
+gist: The regular character is the order of the group at the identity and zero elsewhere, so applied to an element
+  of the group algebra it gives the coefficient of the identity.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $R(g)=\sum_\chi\chi(e)\chi(g)$. By [[grp.extensions.permutation-character]] $R(e)=|G|$ and $R(g)=0$ for $g\ne e$. We have $h^{-1}z=\sum_ga_gh^{-1}g$. So
+  $$\sum_\chi\chi(e)\operatorname{tr}\rho_\chi(h^{-1}z)=\sum_ga_g\sum_\chi\chi(e)\chi(h^{-1}g)=\sum_ga_gR(h^{-1}g)=|G|\,a_h . \qquad\blacksquare$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.coefficient
+requires:
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The values of the regular character.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $R(g)=\sum_\chi\chi(e)\chi(g)$.
+  title: Move to the identity
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  note: The regular representation has finite dimension.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/Coefficient.lean
+  declaration: Arche.Lessons.Next.N11Rows.Coefficient.coefficient
+  scope: 'For a finite group G, any complete list of irreducible complex representations (irreducible, pairwise
+    not isomorphic, every irreducible one isomorphic to a member), any z in the group algebra and any h, the coefficient
+    of h in z is the stated sum of traces. The proof is the one of the prose: the values of the regular character
+    are imported from the certificate of grp.extensions.permutation-character, and the two sums are exchanged. That
+    a complete list exists is the lemma exists_complete.'

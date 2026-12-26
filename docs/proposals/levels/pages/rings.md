@@ -1275,7 +1275,7 @@ Existence theorems turned into procedures.
 2. **Why are there finitely many generators?** 3 atoms.
    - *Needs, traced:* [Can infinitely many equations say more than finitely many?](#noetherian)
 3. **How are invariants counted?** 2 atoms.
-   - *Needs, traced:* [How is a character table filled in?](groups.md#characters) · [What does one equation do?](#dimension-ring) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants)
+   - *Needs, traced:* [What does the sum of a diagonal know?](groups.md#characters) · [What does one equation do?](#dimension-ring) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants)
 4. **What are the invariants of the solids and of matrices?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens)
 

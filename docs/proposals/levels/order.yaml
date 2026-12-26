@@ -320,23 +320,6 @@ braids/how-braid-act-on-loops:
 braids/which-braids-close-same-knot:
   knots/what-polynomial-attached-knot-detect: grp.braids.jones uses top.knots.bracket
   series-memory/what-last-step-tells: grp.braids.temperley-lieb uses comb.paths.objects
-characters/why-characters-orthogonal:
-  complete-reducibility/what-averaging-buy: grp.extensions.character-determines-representation uses grp.extensions.complete-reducibility, and 1 more
-  complete-reducibility/what-can-commute-with-irreducible: grp.extensions.character-orthogonality uses grp.extensions.schur-endomorphisms-are-scalars, and 1 more
-characters/how-character-table-filled:
-  characters/why-characters-orthogonal: grp.extensions.fixed-space-dimension uses grp.extensions.elementary-trace-identities, and 2 more
-  complete-reducibility/what-can-commute-with-irreducible: grp.chars.central-character uses grp.extensions.schur-lemma, and 1 more
-  duality-ab/how-many-characters-has-finite: grp.extensions.linear-characters uses grp.abelian.dual-group
-  fibres/equal-cosets: grp.extensions.linear-characters uses grp.cosets.lagrange
-  solvable/what-commutators-measure: grp.extensions.linear-characters uses grp.solvable.abelianisation-universal-property
-characters/which-numbers-can-degrees:
-  characters/how-character-table-filled: grp.chars.degree-divides uses grp.chars.central-character
-  characters/why-characters-orthogonal: grp.chars.degree-divides uses grp.extensions.character-orthogonality
-  complete-reducibility/what-can-commute-with-irreducible: grp.chars.abelian-index uses grp.extensions.irreducibles-of-abelian-groups
-characters/what-characters-count:
-  characters/how-character-table-filled: grp.chars.count-products uses grp.chars.central-character, and 1 more
-  characters/why-characters-orthogonal: grp.chars.commutators uses grp.extensions.character-orthogonality, and 1 more
-  complete-reducibility/what-can-commute-with-irreducible: grp.chars.commutators uses grp.extensions.schur-lemma, and 1 more
 induction/what-adjoint-restriction:
   characters/why-characters-orthogonal: grp.chars.mackey uses grp.extensions.character-determines-representation
 induction/what-two-subgroups-induced-representation:
@@ -365,6 +348,7 @@ symmetric-reps/how-matrices-permutations-determine-each:
   semisimple/which-matrices-generate-everything: grp.symmetric.schur-weyl uses ring.noncomm.double-centraliser
   sl2/what-representations: ring.lie-representations.powers uses ring.lie.sl2-reducible
 finite-lie-reps/which-come-from-triangular-matrices:
+  characters/how-character-table-filled: grp.finite-linear.steinberg uses grp.extensions.new-characters-from-old
   characters/why-characters-orthogonal: grp.finite-linear.principal uses grp.extensions.character-determines-representation, and 1 more
   duality-ab/what-orthogonality-relations-for: grp.finite-linear.principal uses grp.abelian.orthogonality-relations
   gl/how-elements-mathrmgl-2-over: grp.finite-linear.principal uses grp.finite-linear.classes, and 1 more
@@ -372,7 +356,7 @@ finite-lie-reps/which-come-from-triangular-matrices:
   indecomposables/what-endomorphism-long-run: grp.finite-linear.unipotent uses grp.series.fitting-decomposition-of-a-linear-map
   induction/what-adjoint-restriction: grp.finite-linear.principal uses grp.chars.induced-formula
 finite-lie-reps/which-not:
-  characters/how-character-table-filled: grp.finite-linear.table uses grp.extensions.permutation-character
+  characters/how-character-table-filled: grp.finite-linear.index-two uses grp.extensions.new-characters-from-old, and 1 more
   characters/why-characters-orthogonal: grp.finite-linear.cuspidal uses grp.extensions.character-determines-representation, and 2 more
   complete-reducibility/what-can-commute-with-irreducible: grp.finite-linear.psl uses grp.extensions.schur-endomorphisms-are-scalars
   duality-ab/what-orthogonality-relations-for: grp.finite-linear.cuspidal uses grp.abelian.orthogonality-relations
@@ -611,7 +595,7 @@ syzygies/how-long-must-resolution:
 invariants/why-there-finitely-many-generators:
   noetherian/why-one-more-variable-no: ring.invariants.hilbert uses ring.chains.hilbert
 invariants/how-invariants-counted:
-  characters/how-character-table-filled: ring.invariants.molien uses grp.extensions.fixed-space-dimension
+  characters/what-one-trace-knows: ring.invariants.molien uses grp.extensions.fixed-space-dimension
   dimension-ring/what-one-equation: ring.invariants.chevalley uses ring.comm.dimension
   invariant/when-there-basis-eigenvectors: ring.invariants.chevalley uses lin.operator.finite-order, and 1 more
   invariants/why-there-finitely-many-generators: ring.invariants.chevalley uses ring.invariants.hilbert

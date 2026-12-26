@@ -2,7 +2,7 @@ import Arche.Lessons.FourierPointwise.Jordan
 
 namespace Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Variation
 
-open Set MeasureTheory
+open Set _root_.MeasureTheory
 open scoped Real
 open Arche.Lessons.FourierPointwise.Shared (D)
 

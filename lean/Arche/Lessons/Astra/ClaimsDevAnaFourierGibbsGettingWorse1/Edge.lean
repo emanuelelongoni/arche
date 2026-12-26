@@ -1,4 +1,4 @@
-import Arche.Lessons.FourierPointwise.Gibbs
+import Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Profile
 
 open Filter Topology MeasureTheory
 open scoped Real
@@ -174,7 +174,7 @@ lemma project (q : ℝ → ℂ) (N : ℕ) (j : ℤ) (hj : j ∈ Finset.Icc (-(N:
     Continuous.intervalIntegrable (by fun_prop) _ _]
   simp only [mul_assoc,wave_mul,intervalIntegral.integral_const_mul,wave_mean]
   rw [Finset.sum_eq_single_of_mem (-j) (by rw [Finset.mem_Icc] at hj ⊢; omega)]
-  · simp [coeff]
+  · simp
   · intro i _ ne
     simp [show i+j ≠ 0 by omega]
 
@@ -188,13 +188,105 @@ lemma energy (hq : Square q) (N : ℕ) :
     rw [product _ (sc.intervalIntegrable _ _), product _ h]
     exact Finset.sum_congr rfl fun j hj => by rw [project q N j hj]
   have qi := h.mul_continuousOn (g := S q N) sc.continuousOn
-  have si := (sc.mul sc).intervalIntegrable (0:ℝ) 1 (μ := volume)
+  have si : IntervalIntegrable (fun x => S q N x * S q N x) volume 0 1 := (sc.mul sc).intervalIntegrable (0:ℝ) 1 (μ := volume)
   have e (x : ℝ) : (q x - S q N x)^2 =
       (q x ^ 2 - q x * S q N x) - (q x * S q N x - S q N x * S q N x) := by ring
   simp_rw [e]
   rw [intervalIntegral.integral_sub ((sqInt hq).1.sub qi) (qi.sub si),
     intervalIntegral.integral_sub (sqInt hq).1 qi,
     intervalIntegral.integral_sub qi si,same,sub_self,sub_zero,(sqInt hq).2,product q h]
+
+def u (i : ℕ) := (1 : ℝ)/(2*i+1)^2
+
+lemma basel : HasSum u (π^2/8) := by
+  let f := fun i : ℕ => (1 : ℝ)/(i:ℝ)^2
+  have hs : HasSum f (π^2/6) := hasSum_zeta_two
+  have he := hs.summable.comp_injective (i := fun k : ℕ => 2*k)
+    (by intro i j h; dsimp at h; omega)
+  have ho := hs.summable.comp_injective (i := fun k : ℕ => 2*k+1)
+    (by intro i j h; dsimp at h; omega)
+  have even : (∑' k, f (2*k)) = 1/4 * ∑' k, f k := by
+    rw [← tsum_mul_left]
+    apply tsum_congr
+    intro k
+    unfold f
+    push_cast
+    ring
+  have h := tsum_even_add_odd (f := f) he ho
+  rw [even, hs.tsum_eq] at h
+  have eq : (∑' k, f (2*k+1)) = π^2/8 := by linarith
+  have a := ho.hasSum
+  simp only [Function.comp_def] at a
+  rw [eq] at a
+  unfold u
+  simpa [f] using a
+
+lemma tail (n : ℕ) (hn : 0 < n) :
+    1 - 8/π^2 * ∑ i ∈ Finset.range n, u i < 1/(4*n) := by
+  have estimate (m : ℕ) (hm : n ≤ m) :
+      (∑ i ∈ Finset.range m, u i) + 1/(4*m) ≤
+      (∑ i ∈ Finset.range n, u i) + 1/(4*n) := by
+    induction m, hm using Nat.le_induction with
+    | base => exact le_rfl
+    | succ m hm ih =>
+      have pos : (0:ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+      rw [Finset.sum_range_succ,Nat.cast_succ,add_assoc]
+      refine le_trans (add_le_add le_rfl ?_) ih
+      unfold u
+      field_simp
+      nlinarith
+  have a : π^2/8 ≤ (∑ i ∈ Finset.range n, u i) + 1/(4*n) := by
+    refine le_of_tendsto basel.tendsto_sum_nat ?_
+    filter_upwards [eventually_ge_atTop n] with m hm
+    exact le_trans (le_add_of_nonneg_right (by positivity)) (estimate m hm)
+  have b : (8:ℝ) < π^2 := by nlinarith [Real.pi_gt_three]
+  have c := mul_lt_mul_of_pos_right b (show (0:ℝ) < 1/(4*n) by positivity)
+  rw [div_mul_eq_mul_div, sub_lt_iff_lt_add', ← sub_lt_iff_lt_add, lt_div_iff₀ (by positivity)]
+  linarith
+
+lemma mass (hq : Square q) (n : ℕ) (hn : 0 < n) :
+    (∑ i ∈ Finset.Icc (-((2*n-1:ℕ):ℤ)) ((2*n-1:ℕ):ℤ), coeff q i * coeff q (-i)) =
+      ((8/π^2 * ∑ i ∈ Finset.range n, u i : ℝ) : ℂ) := by
+  rw [odds _ (fun i => by rw [even hq,zero_mul]) _ hn,Finset.mul_sum,Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [neg_neg,(ocoeff hq i).1,(ocoeff hq i).2,u]
+  have nz : 2*(i:ℂ)+1 ≠ 0 := by exact_mod_cast (show 2*i+1 ≠ 0 by omega)
+  have np : (π:ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  push_cast
+  field_simp
+  ring_nf
+  simp [Complex.I_sq]
+
+lemma err (hq : Square q) (n : ℕ) (hn : 0 < n) :
+    (∫ x in (0:ℝ)..1, ‖q x - S q (2*n-1) x‖^2) < 1/(4*n) := by
+  let T := S q (2*n-1)
+  have hc : Continuous T := cont _ _
+  have eq (a : ℝ) (x : ℝ) : ((‖(a:ℂ) - T x‖^2 : ℝ) : ℂ) = ((a:ℂ) - T x)^2 := by
+    unfold T
+    rw [formula hq n hn,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs,sq_abs,
+      Complex.ofReal_pow]
+  have e : (∫ x in (0:ℝ)..1, ‖q x - T x‖^2) = 1 - 8/π^2 * ∑ i ∈ Finset.range n, u i := by
+    apply Complex.ofReal_injective
+    rw [← intervalIntegral.integral_ofReal,Complex.ofReal_sub,Complex.ofReal_one,← mass hq n hn,
+      ← energy hq]
+    change (∫ x in (0:ℝ)..1, ((‖q x - T x‖^2 : ℝ) : ℂ)) = ∫ x in (0:ℝ)..1, (q x - T x)^2
+    have a := (splitInt hq (fun z x => ((‖z - T x‖^2 : ℝ) : ℂ)) (by intro; fun_prop)).2
+    have b := (splitInt hq (fun z x => (z - T x)^2) (by intro; fun_prop)).2
+    have ep := eq 1
+    have en := eq (-1)
+    simp only [Complex.ofReal_one,Complex.ofReal_neg] at ep en
+    rw [a,b]
+    simp only [ep,en]
+  exact e.trans_lt (tail n hn)
+
+theorem certificate (q : ℝ → ℂ) (hq : Square q) :
+    (∀ n, 0 < n → ∀ x, S q (2*n-1) x = p n x) ∧
+    Tendsto (fun n : ℕ => S q (2*n-1) (1/(4*n))) atTop (𝓝 ((2*G : ℝ) : ℂ)) ∧
+    ∀ n, 0 < n → (∫ x in (0:ℝ)..1, ‖q x - S q (2*n-1) x‖^2) < 1/(4*n) := by
+  refine ⟨formula hq,?_,err hq⟩
+  refine ((Complex.continuous_ofReal.tendsto _).comp (limit Profile.first)).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  exact (formula hq n hn _).symm
 
 end Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Edge
 end

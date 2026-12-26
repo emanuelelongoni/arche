@@ -25,10 +25,10 @@ piles:
     explanation: For the factor $c$ it is $c^2 \cdot 4 + (1-c)^2 \cdot 4$. For $c = 1$ and for $c = 0$ this is $4$, and
       for $c = \frac12$ it is $1 + 1 = 2$. The best factor is $\frac{\|\theta\|^2}{\|\theta\|^2 + d} = \frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CatBridgeBook.lean
-      declaration: Arche.Drills.Items.CatBridgeBook.error_of_a_factor
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2/Factor.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Factor.certificate
+      scope: "Proves the risk for every real factor under the stated standard Gaussian marginals, the three answers and the strict unique optimum at one half. No independence needed."
   - id: dev.prob.statistics.stein-paradox.cat-bridge-book/exchange-for-a-derivative
     marks: {purpose: use-stein-lemma, capability: apply, about: [prob.statistics.stein-lemma], needs: [], world: powers
         of a normal variable, load: 2, belief: The mean of a product is the product of the means.}
@@ -46,10 +46,10 @@ piles:
       For $Z^3$ it is $3Z^2$, and $Z^2$ has the mean $1 + 1 = 2$. In the last case take $g(z) = z - 1$, with the derivative
       $1$: this is the variance.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CatBridgeBook.lean
-      declaration: Arche.Drills.Items.CatBridgeBook.exchange_for_a_derivative
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2/Derivative.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Derivative.exchange_for_a_derivative
+      scope: "Uses the certified integration-by-parts identity under the normal law of mean one and variance one to prove integrability and all three expectations, including the second moment of Z."
 - name: together
   title: What is better, and for whom?
   show: 2
@@ -84,10 +84,10 @@ piles:
       $X = \theta$ happens to be exact, every change does harm. And the rule may be used with $X - p$ for any $p$ that was
       fixed before.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CatBridgeBook.lean
-      declaration: Arche.Drills.Items.CatBridgeBook.what_the_paradox_says
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2/Paradox.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Paradox.certificate
+      scope: "All five choices under the product normal law. Proves strictly worse first-coordinate risk at (3,0,0) analytically, total risk below three for unrestricted means, failure at an exact observation and the translated result for every fixed target including (5,5,5)."
   - id: dev.prob.statistics.stein-paradox.cat-bridge-book/gain-at-zero
     marks: {purpose: choose-the-amount, capability: apply, about: [prob.statistics.stein-paradox], needs: [], world: ten
         numbers, load: 2, belief: 'The more one shortens, the better.'}
@@ -106,7 +106,7 @@ piles:
     explanation: It is $d - \left(2a(d-2) - a^2\right)\frac{1}{d-2}$. With $d = 10$ and $a = 8$ this is $10 - 8 = 2$. With
       $a = 4$ it is $10 - \frac{64 - 16}{8} = 4$, and with $a = 16$ it is $10 - 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/CatBridgeBook.lean
-      declaration: Arche.Drills.Items.CatBridgeBook.gain_at_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2/Zero.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Zero.gain_at_zero
+      scope: "Derives the general risk from the given inverse moment and standard Gaussian coordinate laws, then evaluates all three actual expectations in dimension ten. Independence is not otherwise required."

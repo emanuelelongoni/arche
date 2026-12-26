@@ -12,8 +12,8 @@ abbrev Good (P : Mat) := 0 ≤ P 0 0 ∧ 0 ≤ P 0 1 ∧ 0 ≤ P 1 0 ∧ 0 ≤ P
 lemma more {P : Mat} (hp : P = 1 ∨ Good P) : Good (T*P) ∧ Good (L*P) := by
   rcases hp with rfl|⟨a,b,c,d,e⟩
   · decide
-  have l (i j : Fin 2) : (L*P) i j = L i 0 * P 0 j + L i 1 * P 1 j := by change (L.val * P.val) i j = _; rw [Matrix.mul_apply,Fin.sum_univ_two]; rfl
-  have t (i j : Fin 2) : (T*P) i j = T i 0 * P 0 j + T i 1 * P 1 j := by change (T.val * P.val) i j = _; rw [Matrix.mul_apply,Fin.sum_univ_two]; rfl
+  have l (i j : Fin 2) : (L*P) i j = L i 0 * P 0 j + L i 1 * P 1 j := by change (L.val * P.val) i j = _; rw [Matrix.mul_apply,Fin.sum_univ_two]
+  have t (i j : Fin 2) : (T*P) i j = T i 0 * P 0 j + T i 1 * P 1 j := by change (T.val * P.val) i j = _; rw [Matrix.mul_apply,Fin.sum_univ_two]
   simp only [Good,l,t]
   simp [T,L]
   omega

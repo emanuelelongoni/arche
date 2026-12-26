@@ -71,7 +71,7 @@ theorem certificate {A : Type*} [CommGroup A] (φ : P →* A) (hf : Group.IsAbel
     have h : V x = 1 := hx
     have hpow : q x ^ P.index = 1 := by rw [← modF, h, map_one]
     have ho := Nat.eq_one_of_dvd_coprimes cop
-      ((orderOf_dvd_natCard (q x)).trans (card_dvd_of_surjective q (QuotientGroup.mk'_surjective _)))
+      ((orderOf_dvd_natCard (q x)).trans (card_dvd_of_surjective (QuotientGroup.mk'_surjective P.focalSubgroupOf)))
       (orderOf_dvd_of_pow_eq_one hpow)
     exact (QuotientGroup.eq_one_iff x).mp (orderOf_eq_one_iff.mp ho)
   have hk := le_antisymm (h1.trans h2) h3
@@ -81,7 +81,7 @@ theorem certificate {A : Type*} [CommGroup A] (φ : P →* A) (hf : Group.IsAbel
       exact index_dvd_of_le (show (P : Subgroup G) ≤ W.range.comap V from
         fun x hx => ⟨⟨x,hx⟩, rfl⟩)
     have hd' := (W.range.relIndex_dvd_card V.range).trans
-      (V.range.card_subgroup_dvd_card.trans (card_dvd_of_surjective φ hf.surjective))
+      (V.range.card_subgroup_dvd_card.trans (card_dvd_of_surjective hf.surjective))
     exact le_antisymm (relIndex_eq_one.mp (Nat.eq_one_of_dvd_coprimes cop hd' hd))
       (by rintro _ ⟨x,rfl⟩; exact ⟨x,rfl⟩)
   refine ⟨reps, le_antisymm h1 (h2.trans h3), hk, him, ?_⟩

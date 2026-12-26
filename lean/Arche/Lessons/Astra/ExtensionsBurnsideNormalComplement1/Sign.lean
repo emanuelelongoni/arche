@@ -60,21 +60,79 @@ lemma halve [Finite G] (x : G) (he : Even (orderOf x))
   rw [Subgroup.index,Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective ε onto).toEquiv,
     Nat.card_eq_fintype_card,Fintype.card_units_int]
 
-#check Nat.not_odd_iff_even
-#check orderOf_eq_one_iff
-#check SemiconjBy.orderOf_eq
-#check orderOf_submonoid
-#check orderOf_subgroup
-#check Nat.Coprime.coprime_dvd_left
-#check Nat.Coprime.coprime_dvd_right
-#check Nat.eq_one_of_dvd_coprimes
-#check Subgroup.mem_normalizer_iff
-#check Subgroup.mem_centralizer_iff
-#check IsCyclic.commGroup
-#check Subgroup.IsComplement'.QuotientMulEquiv
-#check Subgroup.isComplement'_of_coprime
-#check Subgroup.IsComplement'.disjoint
-#check QuotientGroup.eq_one_iff
-#check orderOf_map_dvd
-#check Nat.mul_right_cancel
+lemma normal_odd (K : Subgroup G) (h : ∀ g, g ∈ K ↔ Odd (orderOf g)) : K.Normal := by
+  constructor
+  intro x hx g
+  apply (h _).mpr
+  change Odd (orderOf ((MulAut.conj g).toMonoidHom x))
+  rw [orderOf_injective _ (MulAut.conj g).injective]
+  exact (h x).mp hx
+
+lemma odd_mem (H : Subgroup G) [H.Normal] (i : H.index = 2)
+    {g : G} (h : Odd (orderOf g)) : g ∈ H := by
+  have dvd := orderOf_dvd_of_pow_eq_one
+    (show (g : G ⧸ H) ^ H.index = 1 by
+      rw [← QuotientGroup.mk_pow,QuotientGroup.eq_one_iff]; exact H.pow_index_mem g)
+  rw [i] at dvd
+  exact (QuotientGroup.eq_one_iff g).mp (orderOf_eq_one_iff.mp
+    (Nat.eq_one_of_dvd_coprimes h.coprime_two_left dvd
+      (orderOf_map_dvd (QuotientGroup.mk' H) g)))
+
+/-- The generator squared generates the cyclic Sylow subgroup inside
+the sign kernel, as its order accounts for the entire 2-part there. -/
+lemma odd_subgroup (a m : ℕ) (hm : Odd m) :
+    ∀ (T : Type u) [Group T] [Finite T], Nat.card T = 2^a*m →
+      ∀ x : T, orderOf x = 2^a →
+        ∃ K : Subgroup T, K.index = 2^a ∧ ∀ g, g ∈ K ↔ Odd (orderOf g) := by
+  induction a with
+  | zero =>
+    intro T _ _ h x hx
+    rw [pow_zero,one_mul] at h
+    refine ⟨⊤,by simp,fun g => iff_of_true (mem_top _) ?_⟩
+    exact (Nat.Coprime.coprime_dvd_left ((orderOf_dvd_natCard g).trans h.dvd)
+      hm.coprime_two_right).odd_of_right
+  | succ a ih =>
+    intro T _ _ h x hx
+    have ev : Even (orderOf x) := hx.symm ▸ (Nat.even_pow.mpr ⟨even_two,by omega⟩)
+    have od : Odd (Nat.card T / orderOf x) := by
+      rwa [hx,h,Nat.mul_div_cancel_left _ (by positivity)]
+    obtain ⟨H,hn,hi⟩ := halve x ev od
+    have sz : Nat.card H = 2^a*m := by
+      apply Nat.mul_right_cancel (by decide : 0 < 2)
+      rw [← hi,H.card_mul_index,h,hi,pow_succ,mul_right_comm]
+    let y : H := ⟨x^2,by rw [← hi]; exact H.pow_index_mem x⟩
+    have oy : orderOf y = 2^a := by
+      rw [← orderOf_injective H.subtype Subtype.coe_injective]
+      change orderOf (x^2) = _
+      rw [orderOf_pow_of_dvd (by decide : 2 ≠ 0) (even_iff_two_dvd.mp ev),
+        hx,pow_succ,Nat.mul_div_cancel _ (by decide)]
+    obtain ⟨K,ki,mem⟩ := ih H sz y oy
+    refine ⟨K.map H.subtype,by rw [index_map_subtype,ki,hi,pow_succ],fun g => ?_⟩
+    constructor
+    · rintro ⟨z,hz,rfl⟩
+      rw [orderOf_injective H.subtype Subtype.coe_injective]
+      exact (mem z).mp hz
+    · intro hg
+      let z : H := ⟨g,odd_mem H hi hg⟩
+      refine ⟨z,(mem z).mpr ?_,rfl⟩
+      rw [← orderOf_injective H.subtype Subtype.coe_injective]
+      exact hg
+
+lemma central (P : Sylow 2 G) (cy : IsCyclic P) (K : Subgroup G) [K.Normal]
+    (comp : K.IsComplement' P) : normalizer P = centralizer (P : Set G) := by
+  refine le_antisymm ?_ (centralizer_le_normalizer _)
+  intro u hu x hx
+  have inp : u*x*u⁻¹*x⁻¹ ∈ P :=
+    P.mul_mem ((mem_normalizer_iff.mp hu x).mp hx) (P.inv_mem hx)
+  let π := (comp.symm.QuotientMulEquiv).toMonoidHom.comp (QuotientGroup.mk' K)
+  have eq : π (u*x*u⁻¹*x⁻¹) = 1 := by
+    rw [map_mul,map_mul,map_mul,map_inv,map_inv,(IsCyclic.commGroup (α := ↥P)).mul_comm (π u),
+      mul_inv_cancel_right,mul_inv_cancel]
+  have ink : u*x*u⁻¹*x⁻¹ ∈ K :=
+    (QuotientGroup.eq_one_iff _).mp (comp.symm.QuotientMulEquiv.injective
+      (eq.trans (map_one comp.symm.QuotientMulEquiv).symm))
+  exact (mul_inv_eq_iff_eq_mul.mp (mul_inv_eq_one.mp
+    (Subgroup.disjoint_def.mp comp.disjoint ink inp))).symm
+
+
 end Arche.Lessons.Astra.ExtensionsBurnsideNormalComplement1.Sign

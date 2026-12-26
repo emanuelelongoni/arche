@@ -1,0 +1,43 @@
+id: x.cat.match.inherit.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: Carry the section along
+gist: Finite fibres and sections are passed on, and the other two properties speak of the whole map and are not.
+body: |-
+  *The argument*
+
+  *Step 1.* Property (a) is passed on, since by [[cat.match.fibres]] each fibre of $p$ is a copy of a fibre of $g$.
+
+  *Step 2.* Properties (b) and (c) are not passed on. For (b) let $Y$ and $Z$ have one element and let $X$ have two. Then $g$ is constant, and $p$ is a bijection onto $X$, so it is not constant. For (c) let $Z=\{0,1\}$, let $g$ be the inclusion of $Y=\{0\}$ and $f$ the inclusion of $X=\{0\}$. Then $g$ is not surjective and $p$ is.
+
+  *Step 3.* A section $s:Z\to Y$ of $g$ gives a section of $p$, in every category. The arrows $1_X:X\to X$ and $s\circ f:X\to Y$ satisfy $f\circ1_X=g\circ(s\circ f)$. So there is an arrow $t:X\to P$ with $p\circ t=1_X$. This proves (d) and (e). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.inherit
+requires:
+- atom: cat.match.fibres
+  capability: apply
+  reason: The fibres of the pullback are copies of fibres.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Property (a) is passed on, since by [[cat.match.fibres]] each fibre of $p$ is a copy of a fibre of $g$.
+  title: Finite fibres
+- id: s2
+  output: Properties (b) and (c) are not passed on.
+  title: Two that are not passed on
+- id: s3
+  output: A section $s:Z\to Y$ of $g$ gives a section of $p$, in every category.
+  title: Sections
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Inherit.lean
+  declaration: Arche.Lessons.Next.N6Match.Inherit.solution
+  scope: All parts (a) to (e) with the two examples of the prose; (a) uses the bijection of fibres of cat.match.fibres.
+    For sets the pullback is the set of matching pairs with its first projection, not an arbitrary pullback, and
+    (d) is stated for sets in arbitrary universes with the section x ↦ (x, s(f(x))), next to (e) for every category
+    and every pullback. Constant means that any two values are equal.

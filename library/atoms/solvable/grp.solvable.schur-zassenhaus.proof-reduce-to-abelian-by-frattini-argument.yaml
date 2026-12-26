@@ -89,6 +89,17 @@ annotations:
     (a least group in which some normal Hall subgroup has no complement must have every Sylow subgroup
     of $N$ normal in $G$, and then $Z(P)$ gives a contradiction); that is the same idea, not a second
     proof.
+techniques:
+- atom: tech.frattini-argument
+  citation: For a Sylow subgroup $P$ of the normal subgroup $N$, one has $G = N\,N_G(P)$. So $N_G(P)$ still has
+    $G/N$ as a quotient, and a complement found inside it is a complement in $G$.
+  distance: 1
+  span: whole
+- atom: tech.induct-on-the-order
+  citation: If $P$ is not normal, the smaller group $N_G(P)$ already contains a complement. If it is, a complement
+    in $G/Z(P)$ is lifted, and only a case with an abelian normal subgroup is left.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.existence
   capability: apply

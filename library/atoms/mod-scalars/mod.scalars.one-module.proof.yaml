@@ -1,0 +1,47 @@
+id: mod.scalars.one-module.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: The module sends its own elements to every place
+gist: Each element is a sum of images of the chosen elements under linear maps of the module to itself, and the
+  map t passes through these.
+body: |-
+  *The idea*
+
+  If all modules are asked, the ring sends its element $1$ to every element of every module. Here only linear maps from $M$ to $M$ are available. But a linear map $u:M\to R$, followed by $x\mapsto xm$, is one.
+
+  *The argument*
+
+  *Step 1.* With $r=\sum_iu_i(t(m_i))$ we have $t(m)=rm$ for all $m\in M$. Fix $m\in M$. The map $f_i:M\to M$, $f_i(x)=u_i(x)m$, is linear, since $u_i(sx)m=s\,u_i(x)m$. As $t$ is additive and commutes with the $f_i$,
+  $$t(m)=t\Bigl(\sum_iu_i(m_i)m\Bigr)=\sum_it(f_i(m_i))=\sum_if_i(t(m_i))=\sum_iu_i(t(m_i))\,m=rm .$$
+
+  *Step 2.* The element $r$ is unique. If $rm=r'm$ for all $m\in M$, then
+  $$r-r'=(r-r')\sum_iu_i(m_i)=\sum_iu_i\bigl((r-r')m_i\bigr)=0 .$$
+
+  *Step 3.* Multiplication by $r$ is additive and commutes with every linear map. This says that $r(m+m')=rm+rm'$ and $f(rm)=rf(m)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.one-module
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $r=\sum_iu_i(t(m_i))$ we have $t(m)=rm$ for all $m\in M$.
+  title: Finding the ring element
+- id: s2
+  output: The element $r$ is unique.
+  title: There is only one
+- id: s3
+  output: Multiplication by $r$ is additive and commutes with every linear map.
+  title: The converse
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/OneModule.lean
+  declaration: Arche.Lessons.Next.N9Scalars.OneModule.one_module
+  scope: 'The full statement for a ring that need not commute: existence with r = sum of u_i(t(m_i)) through the
+    maps x -> u_i(x)m, uniqueness by the computation of Step 2, and the converse, which is proved for every module
+    without the maps u_i.'

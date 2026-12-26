@@ -1,0 +1,28 @@
+id: x.mod.grid.similar-minors
+kind: problem
+cluster: mod-grid
+status: draft
+title: Similar or not, without eigenvalues
+gist: Decide with minors whether matrices are similar, and recognise the operators for which one polynomial decides.
+body: |-
+  (a) Let $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, let $I$ be the identity matrix of size two, and let
+  $$A=\begin{pmatrix}J&0\\0&J\end{pmatrix},\qquad B=\begin{pmatrix}J&I\\0&J\end{pmatrix}$$
+  over $\mathbb Q$. Compute the greatest common divisors of the minors of $tI-A$ and of $tI-B$ of each size. Are $A$ and $B$ similar?
+
+  (b) Let $K$ be a field and let $A$ be an $n\times n$ matrix over $K$ with $n\ge2$, such that the minors of $tI-A$ of size $n-1$ have no common divisor of positive degree. Show that every matrix with the same characteristic polynomial and with the same property is similar to $A$.
+
+  (c) A finite commutative group with $n$ elements in which some element has the order $n$ is determined by $n$ up to isomorphism. What is the corresponding statement on operators?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.similar-minors
+  capability: apply
+  reason: Minors of t minus the matrix decide.
+exercises:
+- atom: mod.grid.similar-minors
+  capability: apply
+cue: named
+difficulty:
+- coordination

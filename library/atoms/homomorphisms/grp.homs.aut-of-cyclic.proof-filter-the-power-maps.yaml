@@ -55,6 +55,12 @@ annotations:
     [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
   packaging:
   - Direct; part 1 by exhibiting the inverse in one direction and a kernel element in the other.
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: If gcd(k, n) = 1, write sk + tn = 1. Then taking s-th powers undoes taking k-th powers in a cyclic group
+    of order n, so $x\mapsto x^k$ is an automorphism.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.homs-between-cyclic
   capability: apply

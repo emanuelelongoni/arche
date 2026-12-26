@@ -1,0 +1,48 @@
+id: logic.ordinals.erasing-ends.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: A receipt for each erased point
+gist: Each erased point gets an interval with rational ends, and no two points get the same one.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F$ be closed, and first let $F_\alpha$ be closed. For each isolated point of $F_\alpha$ choose an open interval that contains no other point of $F_\alpha$. Then $F_{\alpha+1}$ is $F_\alpha$ without the union of these intervals. So it is closed. An intersection of closed sets is closed. The claim follows by induction on $\alpha$.
+
+  *Step 2.* Part (b) holds. For every $F$ we have $F_\beta\subseteq F_\alpha$ for $\beta\ge\alpha$, by induction on $\beta$. Let $x$ be erased in the round after $\alpha$. There is an open interval $I(x)$ with rational ends such that $x$ is the only point of $F_\alpha$ in it. Let $y\ne x$ be another erased point, erased in the round after $\beta$, and let $\beta\ge\alpha$. As $y\in F_\beta\subseteq F_\alpha$, the point $y$ does not lie in $I(x)$. But it lies in $I(y)$. So $I(x)\ne I(y)$. There are only countably many intervals with rational ends.
+
+  *Step 3.* Part (c) holds. If $F_{\alpha+1}\ne F_\alpha$ for all $\alpha<\omega_1$, choose for each of these $\alpha$ a point that is erased in the round after $\alpha$. These points are different, since a point is erased only once. So uncountably many points would be erased, against (b). Let $F_{\alpha+1}=F_\alpha$. Then no point of $F_\alpha$ is isolated, and by induction $F_\beta=F_\alpha$ for all $\beta\ge\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.erasing-ends
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: There are uncountably many countable ordinals.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Pairs of rational numbers can be listed.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Closed sets
+- id: s2
+  output: Part (b) holds.
+  title: Receipts
+- id: s3
+  output: Part (c) holds.
+  title: The end
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/ErasingEnds.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.ErasingEnds.erasing_ends
+  scope: 'Parts (a), (b), (c) and the closing sentences for every set F of real numbers, with "closed" as a hypothesis
+    only in (a) and for the closedness of the remaining part, by the three steps of the prose: chosen intervals,
+    an interval with rational ends as a receipt for each erased point, and the uncountability of ω₁, taken from
+    the certificate of logic.sets.omega-one. "Finite or countable ordinal α" is read as: the set of the smaller
+    ordinals is countable. That every point of F outside the last set was erased in some round is proved as a separate
+    lemma.'

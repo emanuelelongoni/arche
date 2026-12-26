@@ -1,0 +1,27 @@
+id: geo.helly.many-walls
+kind: statement
+cluster: geo-helly
+status: draft
+title: How to show that several convex sets have no common point
+gist: If compact convex sets have no common point, a sum of at most n plus one inequalities proves it.
+body: |-
+  Let $k\ge2$, and let $C_1,\dots,C_k\subseteq\mathbb R^n$ be compact, convex and not empty. The following are equivalent.
+
+  (i) The sets $C_1,\dots,C_k$ have no common point.
+
+  (ii) There are affine functions $f_1,\dots,f_k$ on $\mathbb R^n$ with $f_i\ge0$ on $C_i$ for each $i$, such that
+  $$f_1(x)+\dots+f_k(x)=-1\qquad\text{for all }x\in\mathbb R^n.$$
+
+  If they hold, one can choose the functions in (ii) such that at most $n+1$ of them are not $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.separation
+  capability: read
+  reason: Part (b) treats two sets.
+relations:
+- relation: generalises
+  target: geo.between.separation
+  reason: For two compact sets it is the wall in part (b), written as two functions.

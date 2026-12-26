@@ -45,6 +45,19 @@ hypotheses:
   - s1
   - s2
   note: It need not be prime to $n$.
+techniques:
+- atom: tech.more-things-than-places
+  citation: There are $(k+1)^2>n$ pairs $(i,j)$ of numbers from $0$ to $k$, but only $n$ remainders of $i-aj$. So
+    two different pairs give the same remainder.
+  distance: 1
+  span:
+  - s1
+- atom: tech.look-at-the-difference
+  citation: Two small pairs give the same remainder of $i-aj$ modulo $n$. Their difference $(x,y)$ then satisfies
+    $x\equiv ay$, and it is still small.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/SumsOfSquares/Thue.lean
   declaration: Arche.Lessons.SumsOfSquares.Thue.thue

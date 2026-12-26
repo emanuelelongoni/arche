@@ -1,0 +1,56 @@
+id: x.top.most.dimension.solution
+kind: solution
+cluster: top-most
+status: draft
+title: A subspace that contains a ball is everything
+gist: Subspaces of finite dimension are closed, and a proper subspace contains no ball.
+body: |-
+  *The answer*
+
+  (a) and (b) hold, and in (c) there is no such norm.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $W$ be a subspace of finite dimension. By [[ana.near.finite-dimension]] it is complete, so it is closed in $V$. Suppose that it contains a ball with the centre $w$ and the radius $r>0$. For $v\in V$ with $v\ne0$ the vector $w+\frac r{2\|v\|}v$ lies in $W$, so $v$ does. Then $V=W$ has finite dimension, against the hypothesis. So no subspace of finite dimension contains a nonempty open set. By [[top.most.baire]] (b), with $U=V$, countably many of them do not cover $V$.
+
+  *Step 2.* Part (b) holds. If $v_1,v_2,\dots$ were a basis, each vector would lie in one of the subspaces spanned by $v_1,\dots,v_n$. This contradicts (a).
+
+  *Step 3.* In (c) there is none. The polynomials $1,x,x^2,\dots$ are a basis of this space. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.most.dimension
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: One of countably many closed sets that cover the space contains a ball.
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: Subspaces of finite dimension are complete, so they are closed.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Subspaces of finite dimension
+- id: s2
+  output: Part (b) holds.
+  title: No countable basis
+  after:
+  - s1
+- id: s3
+  output: In (c) there is none.
+  title: Polynomials
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Dimension.lean
+  declaration: Arche.Lessons.Next.N4Most.Dimension.dimension
+  scope: All of (a), (b) and (c), by the steps of the prose. That a subspace of finite dimension is complete is
+    taken from Mathlib. The list in (b) is an infinite one, numbered from 0; a finite list is excluded at once by
+    the hypothesis and is not treated. In (c) a complete norm is written out as a function N with the laws of a
+    norm for which each Cauchy sequence converges, and 1, x, x², … is proved to be a basis.

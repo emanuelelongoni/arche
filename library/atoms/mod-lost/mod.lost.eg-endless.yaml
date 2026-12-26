@@ -1,0 +1,48 @@
+id: mod.lost.eg-endless
+kind: example
+cluster: mod-lost
+status: draft
+title: Every finite part can be solved
+gist: An endless chain of equations has no solution in whole numbers although any finite number of its equations
+  has one, and among the fractions it has a solution.
+body: |-
+  Look for whole numbers $y_0,y_1,y_2,\dots$ with
+  $$y_0=1+2y_1,\quad y_1=2y_2,\quad y_2=1+2y_3,\quad y_3=2y_4,\quad\dots$$
+
+  *Finitely many equations.* Set the last unknown that occurs equal to $0$ and compute the others backwards. So any finite number of these equations has a solution, and also a solution modulo every number.
+
+  *All equations.* From $y_0=1+2y_1$ and $y_1=2y_2$ we get $y_0=1+4y_2$, so $3y_0+1=4(3y_2+1)$. In the same way $3y_2+1=4(3y_4+1)$, and so on. So $3y_0+1$ is divisible by $4^k$ for every $k$. It follows that $3y_0+1=0$, and no whole number satisfies this. So there is no solution in whole numbers.
+
+  *Among the fractions.* The numbers $y_0=y_2=\dots=-\frac13$ and $y_1=y_3=\dots=-\frac23$ satisfy all equations.
+
+  The system is consistent. Take a combination of finitely many equations, each with a coefficient other than $0$. It contains the unknown with the smallest number in these equations, since this unknown occurs in only one of them, with the coefficient $1$ there. So by [[mod.lost.systems]] the group $\mathbb Z$ is not injective.
+
+  *Modulo $n$.* The same argument shows that the system is consistent over $\mathbb Z/n$ for each $n\ge1$, since in each equation the unknown with the smaller number has the coefficient $1$. The ring $\mathbb Z/n$ is injective over itself [[mod.lost.residues-injective]]. So the whole system has a solution modulo every number, and none in whole numbers. For finitely many equations this cannot happen [[mod.pid.solve-integers]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.lost.systems
+  capability: apply
+  reason: A module in which a consistent system has no solution is not injective.
+- atom: mod.lost.residues-injective
+  capability: apply
+  reason: Over Z/n every consistent system can be solved.
+relations:
+- relation: illuminates
+  target: mod.lost.systems
+  reason: The integers are not injective. The equation 2y = 1 shows this already. Here every finite part can be
+    solved, and the whole cannot.
+- relation: contrasts-with
+  target: mod.pid.solve-integers
+  reason: Finitely many equations in whole numbers have a solution as soon as they have one modulo every number.
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Endless.lean
+  declaration: Arche.Lessons.Next.N9Lost.Endless.endless
+  scope: 'The claims of the example: finite parts solved backwards from 0, also modulo every number, divisibility
+    of 3y_0+1 by all powers of 4, no solution in whole numbers, the solution among the fractions, the consistency
+    by the smallest unknown over Z and over every Z/n, that Z is not injective, and a solution of the whole system
+    modulo every n >= 1, because Z/n is injective over itself. The equations are written y_n = e_n + 2y_{n+1} with
+    e_n = 1, 0, 1, 0, ... The closing remark on finitely many equations is not formalised here; it is mod.pid.solve-integers,
+    which has its own certificate.'

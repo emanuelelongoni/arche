@@ -1,0 +1,112 @@
+id: tech.split-the-one
+kind: technique
+cluster: techniques
+status: draft
+title: Split the one
+gist: Write 1 as a sum of parts, each good for one condition. Multiply by it, and everything splits in the same way.
+body: |-
+  *What one sees*
+
+  A thing has to satisfy several conditions, and each condition alone would be easy. A number shall leave the remainder $2$ modulo $3$ and the remainder $4$ modulo $5$. The number $10$ is $1$ modulo $3$ and $0$ modulo $5$, and the number $6$ is $0$ modulo $3$ and $1$ modulo $5$. So $2\cdot10+4\cdot6=44$ does what is asked. Behind it is $10+6=16$, which is $1$ modulo $15$.
+
+  *The move*
+
+  (a) Find the conditions, the places or the values that should not disturb one another.
+
+  (b) Write $1=e_1+\cdots+e_n$, where each $e_i$ is good for the $i$-th condition: it is a multiple of something, or it is $0$ outside of one place.
+
+  (c) Multiply the thing $x$ by this equation. So $x=e_1x+\cdots+e_nx$.
+
+  (d) Treat each part $e_ix$ by itself, and add the results.
+
+  The step to be found is (b). For coprime integers it is Bézout's identity, [[nt.division.euclid]]. For open sets that cover a manifold it is [[geo.manifolds.partition]]. Check in (d) that the claim passes to sums. In a ring, an element is a sum of multiples of the $e_i$ in only one way exactly if $e_ie_j=0$ for $i\ne j$. The parts respect products only if, besides, each $e_i$ commutes with everything. See [[ring.split.product]].
+
+  *The same move in different places*
+
+  | | One is the sum of | It is multiplied by | Each part |
+  |---|---|---|---|
+  | [[nt.division.coprime-divisor.proof|If $d$ divides $ab$]] | $dx$ and $ay$, for coprime $d$ and $a$ | the number $b$ | is a multiple of $d$ |
+  | [[ring.points.finite-functions.proof|Functions on a finite set]] | functions that are $1$ at one point and $0$ elsewhere | a function $g$ | knows one value of $g$ |
+  | [[lin.operator.diagonalisable.proof-by-interpolation|A basis of eigenvectors]] | polynomials $L_i$, with $L_i(\lambda_i)=1$ and $L_i(\lambda_j)=0$ | a vector $v$, after inserting $T$ | is $0$ or an eigenvector for $\lambda_i$ |
+  | [[geo.manifolds.stokes.proof|Stokes' theorem]] | smooth functions, each $0$ outside of one chart | a differential form $\omega$ | lives in one chart, where one can calculate |
+  | [[top.sheaves.spec.proof|Fractions with different denominators]] | multiples $b_jf_j^N$ of powers of the denominators | the wanted element $s$ | is $b_ja_j'$, without a denominator |
+
+  In the second row, and in the third after $T$ is inserted, two different summands have the product $0$. So the parts of a given thing are unique there. In the first and the fourth row the product need not be $0$, and the proof does not ask for it. The sum $1$ is what all rows share.
+
+  *Where it fails*
+
+  *There may be no such sum.* The polynomials $2$ and $X$ in $\mathbb Z[X]$ have only the common divisors $1$ and $-1$. But $2u+Xv$ always has an even constant term, so it is never $1$. Having no common divisor is not enough for (b). See [[ring.gcd.false-bezout.witness]].
+
+  *The parts may disturb one another in products.* Let $P$ and $Q$ be the $2\times2$ matrices with a single $1$, in the upper left and in the lower right corner. Then $P+Q=1$ and $PQ=QP=0$. Each matrix $r$ is $rP+rQ$, but this does not respect products, because $P$ and $Q$ do not commute with all matrices. See [[ring.split.separate.witness]].
+
+  *The claim may not pass to sums.* On the unit circle let several functions $w$ with $w(z)^2=z$ be given, each continuous on its own arc. If two of them have the values $1$ and $-1$ at $z=1$, and both weights are $\frac12$ there, the sum is $0$. But $0^2\ne1$. Step (d) is false for this equation. An average of solutions of a linear equation is again a solution, but this equation is not linear.
+
+  *Not the same*
+
+  Ask whether the local answers agree. If they do, no weights are needed: see [[tech.agree-on-overlaps-and-glue]]. If the parts belong to primes and the difficulty lies inside one part, see [[tech.argue-one-prime-at-a-time]]. If only one term is wanted, see [[tech.kill-all-but-one]].
+
+  *Try it*
+
+  - [[ring.split.complement-unique]]: an ideal has at most one complement that is an ideal. If $r$ kills one of the two ideals, what is left of $r$?
+  - [[grp.sylow.generated-by-all-sylows]]: every element of a finite group is a product of elements of prime power order. What are they, and which numbers have the sum $1$?
+  - [[ring.near.projective]]: how are finitely many local maps made into one map?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- geo.manifolds.partition
+- geo.manifolds.stokes.proof
+- grp.sylow.generated-by-all-sylows
+- lin.operator.diagonalisable.proof-by-interpolation
+- nt.division.coprime-divisor.proof
+- nt.division.euclid
+- ring.gcd.false-bezout.witness
+- ring.near.projective
+- ring.points.finite-functions.proof
+- ring.split.complement-unique
+- ring.split.product
+- ring.split.separate.witness
+- tech.agree-on-overlaps-and-glue
+- tech.argue-one-prime-at-a-time
+- tech.kill-all-but-one
+- top.sheaves.spec.proof
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.split-the-one
+  name: Split the one
+  cue: Several conditions have nothing in common, or each place has its own answer, and one thing is wanted that serves
+    them all.
+  move: Write 1 as a sum of parts, each good for one condition. Multiply by it, and everything splits in the same way.
+  near:
+  - tech.argue-one-prime-at-a-time
+  - tech.agree-on-overlaps-and-glue
+  - tech.kill-all-but-one
+  - tech.bezout-idempotents
+relations:
+- relation: confusable-with
+  target: tech.argue-one-prime-at-a-time
+  reason: There the parts are named by primes and the main work is done in one part. Here the work is to find the sum,
+    and there need be no primes.
+- relation: confusable-with
+  target: tech.agree-on-overlaps-and-glue
+  reason: There the local answers agree where they meet, and so they are already one thing. Here they may differ, and
+    the weights make one answer out of them.
+- relation: confusable-with
+  target: tech.kill-all-but-one
+  reason: There one wants a single term and makes the others vanish. Here all parts are kept, and their sum is the whole.
+- relation: confusable-with
+  target: tech.bezout-idempotents
+  reason: The case of integers with coprime moduli.

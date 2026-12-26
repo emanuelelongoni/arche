@@ -1,0 +1,34 @@
+id: x.mod.grid.recurrences
+kind: problem
+cluster: mod-grid
+status: draft
+title: Pairs of sequences
+gist: Count the solutions of systems of recurrences over two fields, and find the condition for a system with more
+  equations than unknowns.
+body: |-
+  Look for pairs of sequences $x_0,x_1,\dots$ and $y_0,y_1,\dots$ in a field $K$.
+
+  (a) Let $K$ be the field with two elements. How many pairs satisfy $x_{j+2}=x_{j+1}+y_j$ and $y_{j+2}=x_j+y_{j+1}$ for all $j\ge0$?
+
+  (b) How large is the space of the pairs with $x_{j+1}+y_{j+1}=x_j$ and $x_{j+1}+y_{j+1}=y_j$ for all $j\geq0$, over $\mathbb Q$ and over the field with two elements?
+
+  (c) Let $f$ and $g$ be sequences in $K$. When is there a sequence $x$ with $x_{j+1}=f_j$ and $x_{j+2}=g_j$ for all $j\ge0$? Which combination of the equations is the obstacle?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.constants
+  capability: apply
+  reason: The degree of the determinant counts the free constants.
+- atom: mod.grid.divisible
+  capability: apply
+  reason: Which right sides are possible.
+exercises:
+- atom: mod.grid.constants
+  capability: apply
+- atom: mod.grid.divisible
+  capability: apply
+cue: hinted
+difficulty:
+- length

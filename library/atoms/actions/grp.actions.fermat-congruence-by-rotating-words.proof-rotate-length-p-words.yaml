@@ -9,6 +9,12 @@ body: First take a nonnegative a. Cyclic rotation acts on words of length p in a
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: The cyclic group of order $p$ rotates the $a^p$ words of length $p$. Only the $a$ constant words stay
+    fixed and all other orbits have $p$ words, so $a^p\equiv a$ modulo $p$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.fixed-point-congruence
   reason: Count fixed words modulo p for the action of the cyclic group of order p.

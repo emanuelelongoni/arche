@@ -1,0 +1,69 @@
+id: x.comb.series.no-symmetry.solution
+kind: solution
+cluster: comb-series
+status: draft
+title: Three arms of different lengths
+gist: Two ends at the same point can be exchanged, and so can two equal arms. Up to six points every tree has a
+  symmetry, and with seven points exactly one shape has none.
+body: |-
+  *The answer*
+
+  (a) $n=7$. (b) One shape, with $7!=5040$ of the $7^5=16807$ trees.
+
+  *The argument*
+
+  Let $T$ be a tree with $n\ge2$ vertices whose only symmetry is the identity.
+
+  *Step 1.* No two leaves of $T$ have the same neighbour, and $T$ is not a path. Two leaves with the same neighbour can be exchanged. A path with at least two vertices can be turned round.
+
+  *Step 2.* A longest path $v_0,v_1,\ldots,v_k$ in $T$ has $k\ge5$. Every neighbour of $v_1$ except $v_2$ is a leaf, because otherwise there would be a longer path. So $v_1$ has only the neighbours $v_0$ and $v_2$, by the first step. In the same way $v_{k-1}$ has only two neighbours. Since $T$ is not a path, some $v_i$ with $2\le i\le k-2$ has a further neighbour. So $k\ge4$. If $k=4$, this is $v_2$, and exchanging $v_0$ with $v_4$ and $v_1$ with $v_3$ is a symmetry. So $k\ge5$.
+
+  *Step 3.* Part (a) and the first claim of (b) hold. The path has at least $6$ vertices, and there is at least one more, so $n\ge7$. For $n=7$ we have $k=5$ and one vertex $w$ that is joined to $v_2$ or to $v_3$. Reading the path in the other direction exchanges the two cases, so there is one shape. It consists of a vertex $v_2$ and three arms with $1$, $2$ and $3$ further vertices. A symmetry fixes $v_2$, the only vertex with three neighbours, and it carries each arm to an arm of the same length. So it is the identity.
+
+  *Step 4.* The second claim of (b) holds. By [[comb.series.weighted-shapes]] a shape whose only symmetry is the identity comes from $n!$ trees with named vertices. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.series.no-symmetry
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Trees have exactly one path between two vertices.
+- atom: comb.series.weighted-shapes
+  capability: apply
+  reason: It gives the number of namings.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No two leaves of $T$ have the same neighbour, and $T$ is not a path.
+  title: No two leaves at one vertex
+- id: s2
+  output: A longest path $v_0,v_1,\ldots,v_k$ in $T$ has $k\ge5$.
+  title: A longest path
+  after:
+  - s1
+- id: s3
+  output: Part (a) and the first claim of (b) hold.
+  title: Seven vertices
+  after:
+  - s2
+- id: s4
+  output: The second claim of (b) holds.
+  title: The namings
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Rigid.lean
+  declaration: Arche.Lessons.Next.N7Series.Rigid.no_symmetry
+  scope: 'Both parts: 7 is the least n >= 2 for which a tree with n vertices has only the identity as a symmetry,
+    the trees with this property on 7 vertices are exactly those isomorphic to the tree with the edges 01, 12, 23,
+    34, 45, 26, and they are 5040 of the 16807 trees. A symmetry is a permutation of the vertices that carries edges
+    to edges. The proof follows the prose: two leaves at one vertex and paths are excluded, then a longest path
+    has at least 5 edges, then the seventh vertex hangs at v_2 or v_3, and the path is reversed in the second case.
+    The number 5040 is the size of a shape with one symmetry, by the first step of comb.series.weighted-shapes.
+    That the arms are preserved is checked with small finite case distinctions.'

@@ -30,27 +30,54 @@ Junyi Academy published the answers of 247,606 learners to 722 exercises of scho
 
 School exercises are not proofs, and these numbers may be different here.
 
+## Known before, or learned here?
+
+Invented learners study for sixteen weeks, one reading on each of five days a week, 80 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column 0.6 to 2.4).
+
+On the evening of 25 December this showed a fault. Of readings that such a learner had never read and was never asked about, the engine believed some to be held with a probability above 0.9. In truth 9% of those were. It took every good answer as a sign of how far somebody had come in the subject, also the answers given right after reading a page. So whoever read twelve pages in order and answered well was soon thought to know pages further on, and was sent past them. Bayesian knowledge tracing has kept these two apart from its beginning: what was there at the start, and what was learned since. Now the engine does it too.
+
+| Learners | Before: the proposal fits | Readings still there a month later | Now: the proposal fits | Readings still there |
+|---|---|---|---|---|
+| As the calculation expects | 53% | 42.4 | 86% | 61.6 |
+| Knew much before (40 to 95% of what they could) | 36% | 56.7 | 71% | 75.3 |
+| Knew things here and there, without what they need | 43% | 61.3 | 67% | 74.4 |
+| Learn two readings a week elsewhere, and do not say so | 43% | 64.0 | 70% | 78.2 |
+| Half of what they read does not stay at all | 68% | 30.2 | 74% | 33.6 |
+
+"Fits" means that the learner has everything needed and does not have the reading. "Before" is the engine as it was, with its check after 6 readings or two weeks. The mean squared error of what the engine believes about a reading fell from 0.140 to 0.020 in the first row.
+
+These learners were invented by the one who built the engine. The four other kinds were made to break its assumptions, and it holds with them, with one loss: of the last kind 78% of the proposals now come when everything they need is there, in place of 90%, because the engine expects a reading to stay. But that somebody who answers well after reading did not know the next pages is itself an assumption. A mathematician who leafs through what they know will at first be proposed things they have. For them there is an assessment, and the button *I know this*.
+
 ## When should one be assessed?
 
-Invented learners study for sixteen weeks, one reading on each of five days a week, 70 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column about 1.3).
-
-| Way | Questions beyond the readings' own | The proposal fits | Has what the proposal needs | Readings still there a month later |
+| Way, with the engine as it is now | Questions beyond the readings' own | The proposal fits | Has what the proposal needs | Readings still there a month later |
 |---|---|---|---|---|
-| Neither reviews nor checks | 0 | 19% | 53% | 17.8 |
-| Reviews only | 125 | 29% | 66% | 28.2 |
-| Reviews, and two more of them a day | 134 | 30% | 59% | 28.7 |
-| Reviews, and a larger exam every four weeks | 189 | 42% | 77% | 35.1 |
-| Reviews, and a check every two weeks | 206 | 46% | 80% | 37.3 |
-| Reviews, and a check after 3 readings | 239 | 42% | 84% | 34.3 |
-| Reviews, and a check after 8 readings | 204 | 43% | 76% | 37.2 |
-| Our first idea: when the doubt has grown | 195 | 39% | 76% | 33.8 |
-| **Reviews, and a check after 6 readings or two weeks with any** | 215 | 47% | 78% | 37.8 |
+| Neither reviews nor checks | 0 | 78% | 82% | 45.2 |
+| Reviews only | 209 | 86% | 94% | 60.8 |
+| Reviews, and two more of them a day | 215 | 89% | 95% | 62.3 |
+| Reviews, and a check after 6 readings | 265 | 89% | 95% | 63.1 |
+| **Reviews, and a check after 12 readings or four weeks with any** | 232 | 86% | 93% | 61.6 |
 
-- Reviews make the largest difference, and checks add to it. More reviews of the kind that is due add nothing.
-- When exactly a check comes matters little. Our first idea, to measure the growing doubt, was more complicated and did not do better, so we dropped it.
-- Of the ways that did equally well we took the one that follows the work: somebody who studies a lot is asked sooner, and somebody on holiday is not asked at all.
+- **Reviews make the largest difference.**
+- **Checks add little or nothing now.** Before the repair they raised the last column from 30.4 to 42.4, because they corrected the fault. Without them the four other kinds of learners end with 74.1, 72.3, 77.6 and 33.0 readings, against 75.3, 74.4, 78.2 and 33.6 with them. So we ask half as often as before. We do not drop them: every invented learner answers three questions on each page, and a real one may answer none.
+- They follow the work. Somebody on holiday is not asked at all.
 
-"Fits" means that the learner has everything needed and does not have the reading. The two marked runs, every two weeks and ours, were computed after the choice of subject for a check was repaired, the others before it; by that repair the every-two-weeks row went from 45 to 46% fitting, from 76 to 80% having what is needed, and from 37.5 to 37.3 readings.
+## What did not help
+
+All on the new engine with 32 learners, who differ in how fast they forget by a factor of about 1.8 up or down (standard deviation). The usual way left them with 61.1 readings.
+
+| Way of coming back | Readings still there a month later |
+|---|---|
+| The interval fitted to each learner's own successes | 61.8 |
+| The interval fitted to their true speed, which no engine can know | 59.4 |
+| A third of that interval | 61.8 |
+| What is best kept first; what is most probably held first | 61.0; 61.1 |
+| The shortest interval first; the longest first | 61.8; 60.7 |
+| What most stands on first | 61.3 |
+| Leaving out what another review of the day uses; what any due one uses | 59.6; 61.3 |
+| Up to eight a day in place of four | 60.1 |
+
+The standard errors are about 1, so these are all the same. The code of these trials is not kept.
 
 ## How well one assessment finds the edge
 

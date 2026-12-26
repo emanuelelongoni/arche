@@ -1,0 +1,46 @@
+id: grp.sums.false-types-give-position.witness
+kind: witness
+cluster: grp-sums
+status: draft
+title: One subgroup contains more doubles than the other
+gist: In Z/8 x Z/4 x Z/2 two subgroups of type (4, 2) have quotients of type (4, 2), but only one has all its elements
+  of order two among the doubles.
+body: |-
+  *The argument*
+
+  Let $G=\mathbb Z/8\times\mathbb Z/4\times\mathbb Z/2$, written additively, and
+  $$H=\langle(2,0,0),(0,0,1)\rangle,\qquad K=\langle(2,0,1),(0,2,0)\rangle .$$
+
+  *Step 1.* The element $(2,0,0)$ has the order $4$ and its multiples have the last entry $0$, so $H\cong\mathbb Z/4\times\mathbb Z/2$. The element $(2,0,1)$ has the order $4$ and its multiples have the middle entry $0$, so $K\cong\mathbb Z/4\times\mathbb Z/2$.
+
+  *Step 2.* We have $G/H\cong\mathbb Z/2\times\mathbb Z/4$. The quotient $G/K$ has $\frac{64}8=8$ elements. Let $x$ and $y$ be the classes of $(1,0,0)$ and $(0,1,0)$. Then $2x$ is the class of $(2,0,0)$, which is not in $K$, and $4x$ is the class of $(4,0,0)=2\cdot(2,0,1)$, which is $0$. So $x$ has the order $4$. Further $2y=0$, and $y$ is no multiple of $x$, because each element of $K$ has an even middle entry. So $G/K=\langle x\rangle\times\langle y\rangle\cong\mathbb Z/4\times\mathbb Z/2$.
+
+  *Step 3.* An automorphism of $G$ carries $2G=\{2g:g\in G\}$ to itself. The elements of order $2$ in $K$ are $(4,0,0)$, $(0,2,0)$ and $(4,2,0)$, and all of them lie in $2G$. But $H$ contains $(0,0,1)$, which has order $2$ and does not lie in $2G$. So no automorphism carries $H$ to $K$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.sums.false-types-give-position
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $(2,0,0)$ has the order $4$ and its multiples have the last entry $0$, so $H\cong\mathbb Z/4\times\mathbb
+    Z/2$.
+  title: Two subgroups
+- id: s2
+  output: We have $G/H\cong\mathbb Z/2\times\mathbb Z/4$.
+  title: The quotients
+- id: s3
+  output: An automorphism of $G$ carries $2G=\{2g:g\in G\}$ to itself.
+  title: No automorphism
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/FalseTypes.lean
+  declaration: Arche.Lessons.Next.N2Sums.FalseTypes.types_do_not_give_position
+  scope: 'For G = Z/8 x Z/4 x Z/2 and the two subgroups H and K of the prose: H, K and G/K are isomorphic to Z/4
+    x Z/2, G/H is isomorphic to Z/2 x Z/4, and no automorphism of G carries H to K; so the claim for all finite
+    abelian groups is false. The steps are those of the prose: an element of order 4 and an element of order 2 that
+    is no multiple of it; the classes x and y in G/K with 64/8 = 8 elements; the three elements of order 2 in K,
+    all doubles, against (0,0,1) in H. The isomorphism G/H = Z/2 x Z/4, which the prose only states, is given by
+    an explicit homomorphism with the kernel H.'

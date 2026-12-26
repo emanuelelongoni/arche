@@ -51,6 +51,17 @@ annotations:
     (rank $1$), [[grp.products.internal-product-of-many]].'
   packaging:
   - Reduction to $\mathbb{Z}^n$, then induction on $n$ with base case $n = 0$ and two cases in the step.
+techniques:
+- atom: tech.split-off-one-piece
+  citation: The last coordinates of the vectors in $H$ form $d\mathbb Z$. For $d>0$ one vector $w$ with last coordinate
+    $d$ is split off, and the rest is a subgroup of $\mathbb Z^{n-1}$, which has a basis by induction.
+  distance: 2
+  span: whole
+- atom: tech.project-onto-a-factor
+  citation: $H\le\mathbb Z^n$ is studied through its image under the last coordinate, which is $d\mathbb Z$, and
+    through the vectors of $H$ with last coordinate $0$, which lie in a copy of $\mathbb Z^{n-1}$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.abelian.rank-of-free-abelian
   capability: apply

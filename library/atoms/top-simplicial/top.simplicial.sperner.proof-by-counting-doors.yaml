@@ -34,6 +34,13 @@ steps:
   title: Rooms and doors
   after:
   - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The pairs of a room and one of its doors are counted twice. By rooms their parity is that of the rooms
+    with all labels, and by doors it is that of the doors on the boundary.
+  distance: 2
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Simplicial/SpernerDoors.lean
   declaration: Arche.Lessons.Simplicial.SpernerDoors.sperner

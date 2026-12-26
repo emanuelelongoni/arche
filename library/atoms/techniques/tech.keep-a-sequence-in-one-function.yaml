@@ -1,0 +1,112 @@
+id: tech.keep-a-sequence-in-one-function
+kind: technique
+cluster: techniques
+status: draft
+title: Keep a sequence in one function
+gist: Make the numbers the coefficients of one power series. A rule for the numbers becomes an equation for the series.
+body: |-
+  *What one sees*
+
+  For each whole number $n$ there is an answer, for example the number of ways to set $n$ pairs of brackets. The small answers can be counted by hand: $1,1,2,5,14$. There is also a rule that gives each answer from the earlier ones. Here it is $C_{n+1}=C_0C_n+C_1C_{n-1}+\cdots+C_nC_0$. But a formula for $C_n$, or the size of $C_n$ for large $n$, is not in sight.
+
+  *The move*
+
+  (a) Write the sequence as one power series $A=a_0+a_1X+a_2X^2+\cdots$. The power of $X$ marks the place, and nothing is lost.
+
+  (b) Translate the rule into a statement about $A$. To move all terms one place on is to multiply by $X$. The sum $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$ is the coefficient of $X^n$ in $AB$. If the rule contains binomial coefficients, try $a_n\frac{X^n}{n!}$ in place of $a_nX^n$.
+
+  (c) Work with $A$ as with one thing. Solve the equation, factor it, differentiate it, or compare it with a second formula for $A$.
+
+  (d) Go back. Read off a coefficient, or see how $A$ behaves near a point.
+
+  Step (b) is the hard one. If objects are counted, ask how an object falls into a first piece and a rest. Unions, pairs and finite sequences of objects have their fixed translations, see [[comb.genfun.operations]]. Two things must be checked. Each coefficient has to be made from finitely many terms. And if a number is put in for $X$, the series has to converge there.
+
+  *The same move in different places*
+
+  | | The sequence | What its series satisfies | What one reads off |
+  |---|---|---|---|
+  | [[comb.count.vandermonde.proof-by-polynomials|Choosing from two groups]] | $\binom m0,\binom m1,\binom m2,\ldots$ | $(1+t)^m(1+t)^n=(1+t)^{m+n}$ | one coefficient on both sides |
+  | [[comb.count.catalan.proof-by-generating-functions|Balanced brackets]] | the number $C_n$ for $n$ pairs | $C=1+tC^2$ | a formula for $C_n$ |
+  | [[logic.automata.counting.proof|Words that a finite machine accepts]] | the number of accepted words of length $n$ | it is a sum of entries of $(I-XM)^{-1}$, with a matrix $M$ | it is a quotient of two polynomials |
+  | [[prob.finite.polya.proof|Coming home on a random walk]] | the chance $u_n$ to be home after $n$ steps | $U=1+FU$, with $F$ for the first returns | $\sum u_n=\infty$ exactly if a return is certain |
+  | [[ana.gamma.zeta-even.proof-by-the-cotangent|Sums of reciprocal even powers]] | $\sum\frac1{n^2},\ \sum\frac1{n^4},\ \sum\frac1{n^6},\ \ldots$ | it gives $\pi x\cot\pi x$, whose series is also known otherwise | all the values at once |
+  | [[grp.presentations.relations.proof|Finite $p$-groups need many relations]] | the dimensions $c_n$ of larger and larger quotients | an inequality, for $0<t<1$ | more than $\frac{d^2}4$ relators, if $d$ generators are needed |
+
+  In each row infinitely many statements, one for each $n$, have become one statement. A formula for the series is not always needed. In the fourth row an equation between two unknown series is enough, and in the last row an inequality.
+
+  *Where it fails*
+
+  *The series may not exist.* Take finite sequences of objects, and let the size of a sequence be the sum of the sizes. If there is an object of size $0$, one can repeat it as often as one likes. So there are infinitely many sequences of size $0$, and the first coefficient is not a number. See [[comb.genfun.false-empty-piece.witness]].
+
+  *The wrong kind of series hides the rule.* The number $B_n$ of ways to divide a set with $n$ elements into blocks satisfies $B_{n+1}=\sum_k\binom nkB_k$. For $n=2$ this is $1\cdot1+2\cdot1+1\cdot2=5$. The product of $1+X+X^2+\cdots$ and $\sum B_nX^n$ has at $X^2$ the coefficient $1+1+2=4$, so it is not what the rule asks for. With $\frac{X^n}{n!}$ in place of $X^n$ the product is right, see [[comb.genfun.bell-recursion]].
+
+  *A number may not be allowed for the variable.* In the second row, $t=1$ would give a real number $y$ with $y=1+y^2$. There is none. All coefficients $C_n$ are at least $1$, so the series diverges for $t=1$. As a statement about coefficients the equation is still true.
+
+  *Not the same*
+
+  If only the next few terms are wanted, one can compute them one by one, and [[tech.solve-for-one-piece-at-a-time]] is enough. If the rule gives only the step from one term to the next, try [[tech.telescope]] first. If one number is counted twice and no series is needed, it is [[tech.compute-one-thing-in-two-ways]].
+
+  *Try it*
+
+  - [[comb.genfun.sicherman]]: what is one die, if throwing two dice is to be a multiplication?
+  - [[comb.partitions.odd-distinct]]: there are two proofs. One of them never matches single partitions with each other. What does it compare?
+  - [[comb.partitions.many-coins]]: only the size of the answer for large $n$ is asked. Which feature of the function decides about it?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.gamma.zeta-even.proof-by-the-cotangent
+- comb.count.catalan.proof-by-generating-functions
+- comb.count.vandermonde.proof-by-polynomials
+- comb.genfun.bell-recursion
+- comb.genfun.false-empty-piece.witness
+- comb.genfun.operations
+- comb.genfun.sicherman
+- comb.partitions.many-coins
+- comb.partitions.odd-distinct
+- grp.presentations.relations.proof
+- logic.automata.counting.proof
+- prob.finite.polya.proof
+- tech.compute-one-thing-in-two-ways
+- tech.solve-for-one-piece-at-a-time
+- tech.telescope
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.keep-a-sequence-in-one-function
+  name: Keep a sequence in one function
+  cue: There is an answer for each number, and each answer depends on the earlier ones.
+  move: Make the numbers the coefficients of one power series. A rule for the numbers becomes an equation for the series.
+  near:
+  - tech.solve-for-one-piece-at-a-time
+  - tech.compute-one-thing-in-two-ways
+  - tech.telescope
+requires:
+- atom: comb.genfun.ordinary
+  capability: read
+  reason: It says what the generating function of a sequence is.
+relations:
+- relation: confusable-with
+  target: tech.solve-for-one-piece-at-a-time
+  reason: There the terms are found one after the other, each from those before it. Here all of them are found at once,
+    from one equation.
+- relation: confusable-with
+  target: tech.compute-one-thing-in-two-ways
+  reason: There one number is read in two ways. Comparing the coefficients of two series does this for infinitely many
+    numbers at the same time.
+- relation: confusable-with
+  target: tech.telescope
+  reason: There the rule gives the difference of two neighbours, and one adds these differences. Here the rule may use
+    many earlier terms, and products of them.

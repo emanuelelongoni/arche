@@ -1,0 +1,26 @@
+id: x.geo.circles.antipodes
+kind: problem
+cluster: geo-circles
+status: draft
+title: Opposite points
+gist: A map of the sphere that keeps all circles and is not a mirror is to be written with as few mirrors as possible.
+body: |-
+  Let $a(z)=-\frac1{\bar z}$ for $z\in\mathbb C\setminus\{0\}$, $a(0)=\infty$ and $a(\infty)=0$.
+
+  (a) Show that $a$ carries generalised circles to generalised circles and that it is not the inversion in any generalised circle.
+
+  (b) What is the smallest number of inversions whose product is $a$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.circles.circle-maps
+  capability: apply
+  reason: It says which maps keep circles.
+exercises:
+- atom: geo.circles.circle-maps
+  capability: apply
+cue: named
+difficulty:
+- idea

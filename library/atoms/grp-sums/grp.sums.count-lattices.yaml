@@ -1,0 +1,23 @@
+id: grp.sums.count-lattices
+kind: statement
+cluster: grp-sums
+status: draft
+title: How many subgroups of index n the lattice has
+gist: The number of subgroups of index n in Z^k satisfies a recursion over the divisors of n, is the sum of the
+  divisors for k = 2, and has a product as its generating function for the powers of a prime.
+body: |-
+  For $k\ge0$ and $n\ge1$ let $a_k(n)$ be the number of subgroups of index $n$ in $\mathbb Z^k$. Then $a_0(1)=1$, $a_0(n)=0$ for $n>1$, and
+  $$a_k(n)=\sum_{e\mid n}e\,a_{k-1}(e)\qquad(k\ge1).$$
+
+  So $a_1(n)=1$, and $a_2(n)$ is the sum of the divisors of $n$. For $n=1,2,\dots,6$ these are $1,3,4,7,6,12$.
+
+  For a prime number $p$ one has the identity of power series
+  $$\sum_{m\ge0}a_k(p^m)\,x^m=\prod_{i=0}^{k-1}\frac1{1-p^ix}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: read
+  reason: The subgroups of Z^k are free, with at most k basis elements.

@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* A proper subgroup $H$ lies in some maximal subgroup $M$, and $M$ contains $\Phi(G)$ as well; so $\Phi(G) H$ is stuck inside $M$.
 
-  *Part 1.* Let $G$ be finite and $G = \Phi(G) H$. Suppose $H \ne G$. Then $H$ lies in a maximal subgroup $M$ of $G$, by the first fact of the preamble. By definition $\Phi(G) \le M$. So every product $fh$ with $f \in \Phi(G)$ and $h \in H$ lies in $M$, that is, $\Phi(G) H \le M \ne G$. This contradicts $G = \Phi(G) H$. So $H = G$.
+  *Part 1.* Let $G$ be finite and $G = \Phi(G) H$. Suppose $H \ne G$. Then $H$ lies in a maximal subgroup $M$ of $G$: as $G$ is finite, take for $M$ a proper subgroup of largest order among those that contain $H$. By definition $\Phi(G) \le M$. So every product $fh$ with $f \in \Phi(G)$ and $h \in H$ lies in $M$, that is, $\Phi(G) H \le M \ne G$. This contradicts $G = \Phi(G) H$. So $H = G$.
 
-  *Part 2, "if".* We prove the contrapositive, in any group: let $N$ be a normal subgroup with $N \not\le \Phi(G)$. Then $\Phi(G) \ne G$, so $G$ has maximal subgroups, and one of them, say $M$, does not contain $N$. By the second fact of the preamble, $NM = G$. So $M$ is a subgroup other than $G$ with $G = NM$.
+  *Part 2, "if".* We prove the contrapositive, in any group: let $N$ be a normal subgroup with $N \not\le \Phi(G)$. Then $\Phi(G) \ne G$, so $G$ has maximal subgroups, and one of them, say $M$, does not contain $N$. Since $N$ is normal, $NM$ is a subgroup; it contains $M$, and it is not $M$, because $N \not\le M$; as $M$ is maximal, $NM = G$. So $M$ is a subgroup other than $G$ with $G = NM$.
 
   *Part 2, "only if".* Let $N \le \Phi(G)$ and $G = NH$. Then $G = NH \subseteq \Phi(G) H \subseteq G$, so $G = \Phi(G) H$, and $H = G$ by part 1. $\blacksquare$
 source:
@@ -18,21 +18,17 @@ source:
   last: 287
 cited_uses:
 - atom: grp.cosets.product-is-subgroup
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 - atom: grp.nilpotent.frattini-subgroup-definition
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 - atom: tech.put-it-inside-a-maximal-subgroup
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 - atom: tech.supplement-a-maximal-subgroup
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 proves: grp.nilpotent.frattini-supplement
 scope_review: reconciled
 references:
@@ -52,5 +48,14 @@ requires:
   reason: Every maximal subgroup contains the Frattini subgroup.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: A normal subgroup together with any subgroup has a product subgroup, so escaping a maximal subgroup
-    forces that product to be all of G.
+  reason: A normal subgroup together with any subgroup has a product subgroup, so escaping a maximal subgroup forces
+    that product to be all of G.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniSubgroup.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniSubgroup.putHInsideAMaximalSubgroup
+  scope: 'Parts 1 and 2 for a finite group, by the prose''s argument with a maximal subgroup. Also proved, as the
+    remarks of the statement say: both parts hold in every group whose proper subgroups all lie in maximal ones,
+    finitely generated groups and groups with the maximal condition on subgroups are of this kind, and a normal
+    subgroup outside Phi(G) has a proper supplement in every group. The remark on finitely generated Phi(G) is certified
+    with the proof that discards the generators of Phi(G), and the failure for the additive group Q belongs to another
+    atom and is not formalised here.'

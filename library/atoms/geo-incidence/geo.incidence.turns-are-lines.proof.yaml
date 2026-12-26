@@ -1,0 +1,52 @@
+id: geo.incidence.turns-are-lines.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: Solve for the centre
+gist: The centre of a turn that carries p to q runs along the middle line of the two points when the angle changes.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The turn about $c$ by $\theta$ is $z\mapsto c+e^{i\theta}(z-c)$. It carries $p$ to $q$ exactly if $(1-e^{i\theta})\,c=q-e^{i\theta}p$. Let $t=\cot\frac\theta2$. Multiply by $\frac{ie^{-i\theta/2}}{2\sin(\theta/2)}$. On the left we get $c$, because $1-e^{i\theta}=-2i\,e^{i\theta/2}\sin\frac\theta2$. On the right we get
+  $$\frac{i\bigl(e^{-i\theta/2}q-e^{i\theta/2}p\bigr)}{2\sin(\theta/2)}=\frac{i(t-i)q-i(t+i)p}2=\frac{p+q}2+\frac{i(q-p)}2t .$$
+  As $\theta$ runs from $0$ to $360^\circ$, both ends left out, $t$ takes each real value once.
+
+  *Step 2.* The lines are different, and they are parallel exactly if $q-p=s-r$. The direction of $\ell_{p,q}$ is $\left(\frac{i(q-p)}2,1\right)$. So two lines are parallel or equal exactly if $q-p=s-r$. If they are equal, the points with $t=0$ give also $p+q=r+s$, so $p=r$ and $q=s$, which is excluded.
+
+  *Step 3.* Part (b) holds. If the lines have a common point, one turn carries $p$ to $q$ and $r$ to $s$, so $|p-r|=|q-s|$. If they are parallel, $q-s=p-r$. Conversely let $|p-r|=|q-s|$. This number is not $0$, since $(p,q)\ne(r,s)$. So $a=\frac{q-s}{p-r}$ is defined and has absolute value $1$, and the map $z\mapsto q+a(z-p)$ carries $p$ to $q$ and $r$ to $s$. If $a=1$, then $q-p=s-r$, and the lines are parallel. If $a\ne1$, let $c$ be the solution of $c=q+a(c-p)$. The map is $z\mapsto c+a(z-c)$, a turn about $c$ other than the identity. Its point lies on both lines. $\blacksquare$
+
+  *Remarks*
+
+  So the pairs of equal distances in a set of $n$ points are counted by pairs of $n^2$ lines in space. This is how Guth and Katz begin their proof that $n\ge2$ points have at least $\frac{cn}{\log n}$ different distances, with a constant $c>0$ that does not depend on the points. The bound on lines that they need is proved with polynomials, like the bound for joints.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.turns-are-lines
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The centre
+- id: s2
+  output: The lines are different, and they are parallel exactly if $q-p=s-r$.
+  title: Different lines and parallel lines
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Common points
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/TurnsLines.lean
+  declaration: Arche.Lessons.Next.N10Incidence.TurnsLines.turns_are_lines
+  scope: 'Both parts, along the three steps of the prose, with angles between 0 and 2π. The opening claim is included:
+    these turns are maps other than the identity, different for different pairs of centre and angle, and they correspond
+    one to one to the points of ℂ × ℝ. Parallel means that one line is a translate of the other. The remark on the
+    theorem of Guth and Katz and on counting pairs of equal distances is not formalised.'

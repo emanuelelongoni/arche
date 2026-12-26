@@ -1,0 +1,29 @@
+id: mod.scalars.double-commutant
+kind: statement
+cluster: mod-scalars
+status: draft
+title: What commutes with all that commutes with an operator
+gist: On a space of finite dimension an operator that commutes with everything that commutes with T is a polynomial
+  in T.
+body: |-
+  Let $V$ be a vector space of finite dimension over a field $K$, and let $T$ and $S$ be operators on $V$. The following are equivalent.
+
+  (a) $S$ commutes with every operator on $V$ that commutes with $T$.
+
+  (b) $S=p(T)$ for a polynomial $p$ with coefficients in $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.operator.structure
+  capability: read
+  reason: A space with an operator is a module over the polynomials.
+relations:
+- relation: generalises
+  target: lin.operator.commutant
+  reason: There T has a cyclic vector and commuting with T is enough. Here T is any operator, and more is asked
+    of S.
+- relation: contrasts-with
+  target: ring.noncomm.false-double
+  reason: For an algebra that is not made by one operator the claim can fail.

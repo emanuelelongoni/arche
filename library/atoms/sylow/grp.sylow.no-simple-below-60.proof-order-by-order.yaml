@@ -88,6 +88,17 @@ annotations:
     [[grp.sylow.order-30]], [[grp.sylow.mersenne-order]].'
   packaging:
   - Contradiction, by cases on the order.
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: The number $n_p$ divides the index of a Sylow $p$-subgroup and is 1 modulo $p$. For most composite orders
+    below 60, some prime $p$ leaves only $n_p = 1$, so that Sylow subgroup is normal.
+  distance: 2
+  span: whole
+- atom: tech.compare-the-order-with-n-factorial
+  citation: At orders 12, 24 and 48 there may be 3 Sylow 2-subgroups, and at 36 there may be 4 Sylow 3-subgroups.
+    The group order does not divide $3!$ or $4!$, so the action on them has a kernel.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply

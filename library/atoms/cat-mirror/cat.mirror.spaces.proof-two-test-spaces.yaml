@@ -1,0 +1,47 @@
+id: cat.mirror.spaces.proof-two-test-spaces
+kind: proof
+cluster: cat-mirror
+status: draft
+title: Carry the two test spaces over
+gist: An equivalence would turn two test spaces that work from outside into two that work from inside, and these
+  do not exist.
+body: |-
+  *The argument*
+
+  *Step 1.* Suppose that $D$ is an equivalence from the opposite of the category of spaces to this category. Then there are spaces $X',Y'$ and a continuous map $g:Y'\to X'$ that is not a homeomorphism, such that for $T=S$ and $T=I$ from [[cat.looks.spaces]] the map $s\mapsto D(g)\circ s$ is a bijection from the arrows $D(T)\to D(X')$ to the arrows $D(T)\to D(Y')$. Part (a) of [[cat.looks.spaces]], applied to the set of the two spaces $D(S)$ and $D(I)$, gives a continuous map $f:X\to Y$ that is not a homeomorphism, for which $s\mapsto f\circ s$ is a bijection for the arrows from $D(S)$ and from $D(I)$. By [[cat.adjunction.equivalence]] there are $X'$ and $Y'$ with $D(X')\cong X$ and $D(Y')\cong Y$, and with these isomorphisms $f$ becomes an arrow $D(X')\to D(Y')$ that is $D(g)$ for some $g:Y'\to X'$. If $g$ were a homeomorphism, then $D(g)$ would be an isomorphism, and so would $f$.
+
+  *Step 2.* The map $g$ is a homeomorphism, which contradicts step 1. For $T=S$ and $T=I$ the arrows $D(T)\to D(X')$ are the $D(k)$ with $k:X'\to T$, each for exactly one $k$, and $D(g)\circ D(k)=D(k\circ g)$. So $k\mapsto k\circ g$ is a bijection from the continuous maps $X'\to T$ to the continuous maps $Y'\to T$. By part (b) of [[cat.looks.spaces]] $g$ is a homeomorphism. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.mirror.spaces
+requires:
+- atom: cat.looks.spaces
+  capability: apply
+  reason: Part (a) is applied to the images of the two spaces of part (b).
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: An equivalence is full, faithful and reaches every object up to isomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that $D$ is an equivalence from the opposite of the category of spaces to this category.
+  title: The map to be tested
+- id: s2
+  output: The map $g$ is a homeomorphism, which contradicts step 1.
+  title: It would be a homeomorphism
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every topological space is an object of the category.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/Spaces.lean
+  declaration: Arche.Lessons.Next.N6Mirror.Spaces.spaces
+  scope: There is no equivalence between Mathlib's category TopCat, in any universe, and its opposite. Both steps
+    are followed; the two parts of cat.looks.spaces are taken from its certificate, and Mathlib supplies that an
+    equivalence is full, faithful and reaches every object up to isomorphism.

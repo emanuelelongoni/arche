@@ -1,0 +1,26 @@
+id: x.logic.truth.three-axioms
+kind: problem
+cluster: logic-truth
+status: draft
+title: Can one axiom be saved?
+gist: Each of the three axioms is needed, and a table with two or three values shows it.
+body: The axioms are $A\to(B\to A)$, $(A\to(B\to C))\to((A\to B)\to(A\to C))$ and $(\neg A\to\neg B)\to(B\to A)$,
+  and the rule is "from $B$ and $B\to C$ get $C$". Can one of the three axioms be left out, because its formulas
+  can be derived from the other two?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: The three axioms and the rule.
+- atom: logic.truth.false-if-alone
+  capability: compare
+  reason: A table with more values shows that something cannot be derived.
+exercises:
+- atom: logic.models.propositional
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -54,6 +54,17 @@ annotations:
     (part 1), [[grp.foundations.generated-subgroup]]; that a linear form may be prescribed on a basis.'
   packaging:
   - Induction on $n$; Step 4 is a direct reduction.
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: A matrix g of determinant 1 is multiplied by at most two transvections until it fixes $e_1$. What is
+    left comes from a smaller matrix, for which the claim is already known.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: Once the matrix fixes $e_1$, its first column is done with. The lower right block is a matrix of determinant
+    1 and size n − 1, to which the induction applies.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.order.basis-exists
   capability: apply

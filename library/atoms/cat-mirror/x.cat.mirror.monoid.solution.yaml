@@ -1,0 +1,53 @@
+id: x.cat.mirror.monoid.solution
+kind: solution
+cluster: cat-mirror
+status: draft
+title: Which factor wins
+gist: In the monoid the left factor decides a product and in its mirror image the right one, while inversion turns
+  every group round.
+body: |-
+  *The argument*
+
+  *Step 1.* The multiplication is associative. If one of three factors is $1$, it can be left out. If $x,y,z\in\{a,b\}$, then $(xy)z=xz=x$ and $x(yz)=xy=x$.
+
+  *Step 2.* There is no isomorphism from $M$ to $M^{op}$. It would send $1$ to $1$ and $a,b$ to two different elements $c,d$ of $\{a,b\}$. In $M$ we have $ab=a$. So $c\cdot d=c$ in $M^{op}$. But $c\cdot d=dc=d$.
+
+  *Step 3.* For a group $G$ the map $x\mapsto x^{-1}$ is an isomorphism from $G$ to $G^{op}$. It is bijective, and $(xy)^{-1}=y^{-1}x^{-1}=x^{-1}\cdot y^{-1}$. In $M$ the elements $a$ and $b$ have no inverse, because no product with a factor $a$ or $b$ is $1$.
+
+  *Step 4.* The two categories are not equivalent. An equivalence between them is a functor that is bijective on arrows, since each category has only one object. Such a functor is an isomorphism of monoids from $M$ to $M^{op}$, against step 2. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.mirror.monoid
+requires:
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: An equivalence is a bijection on the arrows between two objects.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse of a product is the product of the inverses in the other order.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The multiplication is associative.
+  title: Associative
+- id: s2
+  output: There is no isomorphism from $M$ to $M^{op}$.
+  title: Not isomorphic
+- id: s3
+  output: For a group $G$ the map $x\mapsto x^{-1}$ is an isomorphism from $G$ to $G^{op}$.
+  title: Groups
+- id: s4
+  output: The two categories are not equivalent.
+  title: Not equivalent
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/Monoid.lean
+  declaration: Arche.Lessons.Next.N6Mirror.Monoid.monoidSolution
+  scope: All four parts, by the steps of the prose. The opposite monoid is Mathlib's, and the category with one
+    object is Mathlib's SingleObj, in which the composite g ∘ f is the product g f. Step 4 takes from Mathlib that
+    an equivalence of categories is bijective on the arrows between two objects.

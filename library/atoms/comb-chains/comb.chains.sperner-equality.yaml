@@ -1,0 +1,22 @@
+id: comb.chains.sperner-equality
+kind: statement
+cluster: comb-chains
+status: draft
+title: Only the middle levels
+gist: A largest family of sets of which none contains another consists of all sets of one middle size.
+body: Let $n\ge0$, and let $\mathcal F$ be a family of subsets of $\{1,\ldots,n\}$ such that no member contains
+  another one and $|\mathcal F|=\binom n{\lfloor n/2\rfloor}$. If $n$ is even, $\mathcal F$ consists of all subsets
+  with $\frac n2$ elements. If $n$ is odd, $\mathcal F$ consists of all subsets with $\frac{n-1}2$ elements or of
+  all subsets with $\frac{n+1}2$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.sperner
+  capability: read
+  reason: The theorem gives the largest number, and this statement gives the families that reach it.
+relations:
+- relation: illuminates
+  target: comb.order.sperner
+  reason: It says which families reach the bound.

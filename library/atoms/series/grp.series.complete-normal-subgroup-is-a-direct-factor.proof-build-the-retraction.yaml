@@ -16,11 +16,11 @@ source:
   last: 476
 cited_uses:
 - atom: grp.homs.conjugation-automorphism
-  citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for
-    $\gamma_{gh} = \gamma_g\gamma_h$.'
+  citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for $\gamma_{gh}
+    = \gamma_g\gamma_h$.'
 - atom: grp.products.retraction-gives-direct-factor
-  citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for
-    $\gamma_{gh} = \gamma_g\gamma_h$.'
+  citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for $\gamma_{gh}
+    = \gamma_g\gamma_h$.'
 proves: grp.series.complete-normal-subgroup-splits-off-centraliser
 scope_review: reconciled
 references:
@@ -28,8 +28,7 @@ references:
 - grp.products.retraction-gives-direct-factor
 annotations:
   uses_note:
-  - '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for $\gamma_{gh}
-    = \gamma_g\gamma_h$.'
+  - '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for $\gamma_{gh} = \gamma_g\gamma_h$.'
   packaging:
   - Direct, by exhibiting the map.
 requires:
@@ -39,5 +38,11 @@ requires:
     uniquely.
 - atom: grp.products.retraction-gives-direct-factor
   capability: apply
-  reason: Split off N from the retraction fixing it pointwise and identify the complementary kernel with the
-    centraliser.
+  reason: Split off N from the retraction fixing it pointwise and identify the complementary kernel with the centraliser.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/CompleteNormalSubgroup.lean
+  declaration: Arche.Lessons.GroupSeries.CompleteNormalSubgroup.direct_factor_by_retraction
+  scope: 'The decomposition G = N × C_G(N) for an arbitrary group, together with the homomorphism of the proof:
+    it sends g to the element of N that acts on N as g does, fixes N pointwise and has kernel C_G(N). It follows
+    the prose step by step; the cited fact that a retraction onto a normal subgroup splits off its kernel is proved
+    on the spot.'

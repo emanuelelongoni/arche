@@ -1,0 +1,80 @@
+id: x.comb.series.forests.solution
+kind: solution
+cluster: comb-series
+status: draft
+title: Powers of one series
+gist: Sets of k trees are counted by the k-th power of f divided by k!, and all sets by e^f, which is f divided
+  by X.
+body: |-
+  *The answer*
+
+  (a) $\binom{n-1}{k-1}n^{n-k}$. (b) $(n+1)^{n-1}$.
+
+  *The argument*
+
+  *Step 1.* The trees with $n$ named points and one marked point are $n^{n-1}$ in number, and their exponential series $f$ satisfies $f=Xe^f$. Remove the marked point from such a tree, and mark its former neighbours. This leaves a forest on the other points with one marked point in each tree, or nothing at all, and every such forest arises in this way. By [[comb.partitions.exponential]] these forests have the series $e^f$. The factor $X$ stands for the point that was removed. By [[comb.partitions.lagrange]] with $\varphi=e^X$ the coefficient of $X^n$ in $f$ is $\frac1n\cdot\frac{n^{n-1}}{(n-1)!}=\frac{n^{n-1}}{n!}$. Since each tree has $n$ points that can be marked, there are $n^{n-2}$ trees for $n\ge1$.
+
+  *Step 2.* Part (a) holds. Use [[comb.partitions.exponential]] over the ring $\mathbb Q[t]$ with $c_n=t\,n^{n-1}$. Then a forest with $k$ trees is counted with the factor $t^k$, and the series is $\exp(tf)=\sum_kt^k\frac{f^k}{k!}$. So the number is $\frac{n!}{k!}$ times the coefficient of $X^n$ in $f^k$, which is $\frac kn\cdot\frac{n^{n-k}}{(n-k)!}$. This gives $\frac{(n-1)!}{(k-1)!\,(n-k)!}\,n^{n-k}$.
+
+  *Step 3.* The first claim of (b) holds. For $t=1$ the series is $e^f$. By the first step this is $\frac fX$, and the coefficient of $X^n$ in it is $\frac{(n+1)^n}{(n+1)!}=\frac{(n+1)^{n-1}}{n!}$.
+
+  *Step 4.* A reason without a sum is one additional point. Add the point $n+1$ and join it to all marked points. This gives a connected graph on $n+1$ points. A forest with $k$ trees has $n-k$ edges, so there are $n$ edges now, and by [[comb.graphs.tree]] the graph is a tree. Conversely remove the point $n+1$ from a tree on $n+1$ points, and mark its former neighbours. Each component of what is left contains exactly one of them. So the forests correspond to the $(n+1)^{n-1}$ trees on $n+1$ points. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.series.forests
+requires:
+- atom: comb.partitions.lagrange
+  capability: apply
+  reason: It gives the coefficients of f and of its powers.
+- atom: comb.partitions.exponential
+  capability: apply
+  reason: Sets of trees are counted by an exponential.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Trees are recognised by their number of edges.
+relations:
+- relation: illuminates
+  target: comb.graphs.cayley
+  reason: The first step proves its formula once more, by an equation for a series.
+- relation: same-idea-as
+  target: x.comb.paths.parking
+  reason: The same number counts the lists of wishes with which all cars find a place.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The trees with $n$ named points and one marked point are $n^{n-1}$ in number, and their exponential series
+    $f$ satisfies $f=Xe^f$.
+  title: The series of the trees
+- id: s2
+  output: Part (a) holds.
+  title: Exactly k trees
+  after:
+  - s1
+- id: s3
+  output: The first claim of (b) holds.
+  title: Any number of trees
+  after:
+  - s1
+- id: s4
+  output: A reason without a sum is one additional point.
+  title: A reason
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Forests.lean
+  declaration: Arche.Lessons.Next.N7Series.Forests.forests
+  scope: 'For every n >= 1: the number of forests with exactly k marked trees (1 <= k <= n), the number of all forests,
+    and the bijection of step 4 with the trees that have one more point, given by joining that point to all marked
+    points. A forest is a graph without cycles with a set of marked points that has exactly one point in each component.
+    The steps are those of the prose, except that the number n^(n-1) of the trees with a marked point is taken from
+    the certified theorem of Cayley, where the prose finds it from f = X e^f by removing the marked point. f = X
+    e^f by Lagrange inversion, the exponential formula over Q[t] and the coefficient of t^k, then t = 1 and f/X,
+    then the additional point with the count of the edges. The additional point is a new element beside 1, ...,
+    n instead of the number n + 1; the uniqueness of the marked point in a component is proved by the edge to the
+    additional point, which lies on no cycle.'

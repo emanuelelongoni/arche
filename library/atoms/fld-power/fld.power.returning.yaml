@@ -1,0 +1,21 @@
+id: fld.power.returning
+kind: statement
+cluster: fld-power
+status: draft
+title: What returns after m powers
+gist: The elements of a finite field that return after taking the q-th power m times form a field whose size is
+  given by a greatest common divisor.
+body: |-
+  Let $K$ be a field with $q^n$ elements that has a subfield $F$ with $q$ elements. Let $m\ge1$, and let $g$ be the greatest common divisor of $m$ and $n$. Then
+  $$\{x\in K:x^{q^m}=x\}=\{x\in K:x^{q^g}=x\},$$
+  and this set is a subfield of $K$ with exactly $q^g$ elements.
+
+  In particular $\gcd(q^m-1,q^n-1)=q^g-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.frobenius.finite
+  capability: read
+  reason: The map that takes the qth power.

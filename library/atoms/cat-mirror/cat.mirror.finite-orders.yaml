@@ -1,0 +1,32 @@
+id: cat.mirror.finite-orders
+kind: statement
+cluster: cat-mirror
+status: draft
+title: Monotone maps read backwards
+gist: Between finite partially ordered sets a monotone map is the same as a map of their lower sets in the other
+  direction that keeps unions, intersections and the two extreme sets.
+body: |-
+  For a finite partially ordered set $P$ let $D(P)$ be the set of its *lower sets*, the subsets $U$ such that $p\le q\in U$ implies $p\in U$. Unions and intersections of lower sets are lower sets.
+
+  (a) If $u:P\to Q$ is a monotone map between finite partially ordered sets, then $U\mapsto u^{-1}(U)$ is a map $u^{-1}:D(Q)\to D(P)$. It respects unions and intersections of two sets, and it sends $\varnothing$ to $\varnothing$ and $Q$ to $P$. Moreover $1_P^{-1}$ is the identity, and $(v\circ u)^{-1}=u^{-1}\circ v^{-1}$.
+
+  (b) Every map $h:D(Q)\to D(P)$ that respects unions and intersections of two sets and sends $\varnothing$ to $\varnothing$ and $Q$ to $P$ is $u^{-1}$ for exactly one monotone map $u:P\to Q$.
+
+  (c) Call $E\in D(Q)$ *irreducible* if $E\ne\varnothing$ and $E=U\cup V$ with $U,V\in D(Q)$ is only possible with $U=E$ or $V=E$. The irreducible elements of $D(Q)$ are exactly the sets ${\downarrow}q=\{r\in Q:r\le q\}$, and ${\downarrow}q\subseteq{\downarrow}q'$ if and only if $q\le q'$. So $Q$ is found again in $D(Q)$.
+
+  (d) Let $m,k\ge0$. The monotone maps from $m$ points in a row to $k+1$ points in a row correspond one to one to the monotone maps from $k$ points in a row to $m+1$ points in a row.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.examples.monotone-maps
+  capability: read
+  reason: Monotone maps are the arrows between ordered sets.
+relations:
+- relation: illuminates
+  target: cat.examples.preimages
+  reason: If no two different elements are comparable, this is that theorem for finite sets.
+- relation: illuminates
+  target: comb.order.birkhoff
+  reason: Every nonempty finite distributive lattice is, up to isomorphism, the lattice of lower sets in this statement.

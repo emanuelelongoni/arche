@@ -19,6 +19,20 @@ source:
   original: true
 references: []
 proves: ring.free.roots
+techniques:
+- atom: tech.split-off-one-piece
+  citation: A root a gives p = (X − a)q. The quotient q has degree one less, and every other root of p is a root
+    of q, so the count goes on with q.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.look-at-the-difference
+  citation: Two polynomials f and g of degree less than n agree at n places. Their difference has n roots and degree
+    less than n, so it is 0.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: ring.free.universal
   capability: apply

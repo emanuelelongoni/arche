@@ -1,0 +1,30 @@
+id: top.turns.two-nails
+kind: statement
+cluster: top-turns
+status: draft
+title: A picture on two nails
+gist: Around the first nail, around the second, and both back again is a loop that can be contracted if either nail
+  is taken out, and not while both are there.
+body: |-
+  Let $X=\mathbb C\setminus\{2,-2\}$, and let $a(s)=2-2e(s)$ and $b(s)=-2+2e(s)$. These are loops at $0$ in $X$. The first one runs once around $2$, the second one once around $-2$. Let $\gamma=a\cdot b\cdot\overline a\cdot\overline b$.
+
+  (a) $\gamma$ is homotopic to a constant loop in $\mathbb C\setminus\{2\}$, and also in $\mathbb C\setminus\{-2\}$.
+
+  (b) $\gamma$ is not homotopic to a constant loop in $X$. So $\pi_1(X,0)$ is not commutative.
+
+  (c) $X$ is not homeomorphic to a topological group.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Loops, their products and the fundamental group.
+- atom: top.loops.topological-group
+  capability: read
+  reason: In a topological group loops commute.
+relations:
+- relation: illuminates
+  target: grp.letters.nails
+  reason: There the words in two letters are studied. Here it is shown that the loop itself cannot be pulled off.

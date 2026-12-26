@@ -1,0 +1,54 @@
+id: cat.looks.false-epic.witness
+kind: witness
+cluster: cat-looks
+status: draft
+title: A remainder that cannot be taken back
+gist: The integers go onto the integers modulo two, but the identity of the small group does not come from the integers.
+body: |-
+  *The example*
+
+  In the category of groups let $f:\mathbb Z\to\mathbb Z/2$ send each integer to its class.
+
+  *The argument*
+
+  *Step 1.* The homomorphism $f$ is epic, because it is surjective ([[cat.cancel.by-underlying-function]]).
+
+  *Step 2.* The identity of $\mathbb Z/2$ is not $f\circ s$ for any $s:\mathbb Z/2\to\mathbb Z$. An element of $\mathbb Z/2$ has at most the order $2$, and $0$ is the only integer of finite order. So $s$ is trivial, and $f\circ s$ is trivial. $\blacksquare$
+
+  *Remarks*
+
+  One half of the claim is true. If the condition holds, then $f$ has a section by [[cat.looks.dictionary]], and an arrow with a section is epic. In the example the arrow $\mathbb Z/2\to\mathbb Z/2$ does come from the source after a change of place: composed with the surjective $\mathbb Z\to\mathbb Z/2$ it is $f\circ1_{\mathbb Z}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.looks.false-epic
+requires:
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: A surjective homomorphism is epic.
+relations:
+- relation: illuminates
+  target: cat.looks.dictionary
+  reason: There it is shown that the condition in the claim means having a section.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The homomorphism $f$ is epic, because it is surjective ([[cat.cancel.by-underlying-function]]).
+  title: The arrow is epic
+- id: s2
+  output: The identity of $\mathbb Z/2$ is not $f\circ s$ for any $s:\mathbb Z/2\to\mathbb Z$.
+  title: One arrow does not come from the source
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/Dictionary.lean
+  declaration: Arche.Lessons.Next.N6Looks.Dictionary.false_epic
+  scope: 'In the category of groups, with the integers and the integers modulo two written multiplicatively, the
+    class map is epic and the identity of the small group does not factor through it, so the claim fails. Both remarks
+    are included: the condition implies epic in every category, and the identity composed with the class map comes
+    from the source. That surjective gives epic is proved in the file for this map.'

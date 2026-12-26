@@ -1,0 +1,33 @@
+id: x.ring.climb.parts
+kind: problem
+cluster: ring-climb
+status: draft
+title: Parts that inherit and parts that do not
+gist: Decide for subrings of polynomial rings whether they are Noetherian, with a projection, with finitely many
+  polynomials from which the ring is made, or with a climb.
+body: |-
+  Let $K$ be a field. Which of these rings are Noetherian?
+
+  (a) The ring of the polynomials in $K[x,y]$ in which only monomials of even degree occur.
+
+  (b) The ring of the polynomials $f\in K[x]$ with $f(0)=f(1)$.
+
+  (c) The ring of the polynomials in $\mathbb Q[x]$ whose constant term is an integer.
+
+  (d) Let $G$ be a finite group of automorphisms of a commutative Noetherian ring $S$, such that the number $|G|$ has an inverse in $S$. Show that the ring $S^G$ of the elements that all of $G$ leaves fixed is Noetherian.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.climb.retract
+  capability: apply
+  reason: A projection carries the condition to the subring.
+exercises:
+- atom: ring.climb.retract
+  capability: apply
+- atom: ring.climb.false-subring
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

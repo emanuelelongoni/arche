@@ -36,6 +36,13 @@ source:
   original: true
 references: []
 proves: grp.permutations.cycles-of-equal-length
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The pairs of an $m$-cycle and a product of $k$ of them that contains it are counted twice. Each product
+    contains $k$ cycles, and each cycle can be completed in $N$ ways. So the two classes are equally large exactly
+    if $N=k$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle-type
   capability: apply

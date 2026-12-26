@@ -1,0 +1,20 @@
+id: x.comb.pairs.days
+kind: problem
+cluster: comb-pairs
+status: draft
+title: One day for each guest
+gist: Every guest is free on some days in a row, and one has to decide whether each can get a day of their own.
+body: A house has one guest room. Each of $n\ge1$ guests can come on any day from the day $a_i$ to the day $b_i$,
+  where $a_i\le b_i$ are integers, and wants to stay one day. Show that every guest can get a day alone if and only
+  if for any two days $c\le d$ at most $d-c+1$ guests have $c\le a_i$ and $b_i\le d$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: The guests are matched with days.
+cue: named
+difficulty:
+- idea

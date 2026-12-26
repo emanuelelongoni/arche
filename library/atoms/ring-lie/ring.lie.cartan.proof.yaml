@@ -25,6 +25,19 @@ source:
   original: true
 references: []
 proves: ring.lie.cartan
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: The trace of $x$ times the operator with the conjugate eigenvalues is $\sum\lvert a_i\rvert^2$. It is
+    known to be $0$, so every eigenvalue $a_i$ of $x$ is $0$.
+  distance: 1
+  span:
+  - s3
+- atom: tech.move-it-to-the-other-side
+  citation: In $\operatorname{tr}([u,v]y)$ the bracket is moved from $u$ to $y$, which gives $\operatorname{tr}(u[v,y])$.
+    There the assumption on traces can be used.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: lin.operator.jordan-chevalley
   capability: apply

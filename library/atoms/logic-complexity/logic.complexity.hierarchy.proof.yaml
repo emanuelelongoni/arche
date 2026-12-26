@@ -42,6 +42,15 @@ steps:
   title: P and EXP
   after:
   - s2
+techniques:
+- atom: tech.differ-from-each-on-the-list
+  citation: The list is that of all machines that run in time $r$. A machine with more time simulates each $M$ on
+    a word that contains the description of $M$ and gives the opposite answer, so it decides another problem than
+    $M$.
+  distance: 2
+  span:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Complexity/Hierarchy.lean
   declaration: Arche.Lessons.Complexity.Hierarchy.certificate

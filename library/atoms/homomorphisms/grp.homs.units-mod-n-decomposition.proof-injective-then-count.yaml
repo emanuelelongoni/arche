@@ -40,6 +40,17 @@ annotations:
   - '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
   packaging:
   - Direct; fact (i) by induction on $r$; surjectivity by comparing sizes.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: Sending a residue modulo n to its residues modulo the coprime $m_i$ is injective. Both sides have $n=m_1\cdots
+    m_r$ elements, so every list of residues is reached.
+  distance: 1
+  span: whole
+- atom: tech.enlarge-the-problem
+  citation: The question is about units, but their number on the two sides is not yet compared. So the map is studied
+    on all n residues, where the sizes are plainly equal, and the units are picked out after.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.units-mod-n-form-a-group
   capability: apply

@@ -73,6 +73,12 @@ annotations:
   packaging:
   - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative, then an explicit
     inverse.'
+techniques:
+- atom: tech.check-well-definedness
+  citation: The map sends the coset $aA_0$ to $bB_0$ for any pair $(a,b)$ in $L$. Two pairs of $L$ whose first entries
+    share a coset also have second entries in one coset, so the choice of the pair does not matter.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.products.direct-product
   capability: apply

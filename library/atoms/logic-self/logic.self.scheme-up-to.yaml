@@ -1,0 +1,27 @@
+id: logic.self.scheme-up-to
+kind: statement
+cluster: logic-self
+status: draft
+title: Where the changed diagonal crosses itself
+gist: If the changed diagonal of a table is a row up to some relation, then at the crossing an entry is related
+  to its own change.
+body: |-
+  Let $T$ and $K$ be sets, let $r:T\times T\to K$ and $j:K\to K$ be maps, and let $\sim$ be any relation on $K$. Read $r$ as a table in which $r(t_0,t)$ stands in the row $t_0$ and the column $t$. Suppose that there is $t_0\in T$ with
+  $$r(t_0,t)\sim j(r(t,t))\qquad\text{for all }t\in T.$$
+  Then $r(t_0,t_0)\sim j(r(t_0,t_0))$.
+
+  So if no $k\in K$ satisfies $k\sim j(k)$, then no row is related to the changed diagonal in this way.
+
+  *What is new.* Two entries need not be equal. They may be programs that compute the same function, or sentences that a theory proves to be equivalent. The change $j$ need not send related entries to related entries.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: read
+  reason: The same with equality.
+relations:
+- relation: generalises
+  target: cat.transpose.diagonal-scheme
+  reason: There the relation is equality.

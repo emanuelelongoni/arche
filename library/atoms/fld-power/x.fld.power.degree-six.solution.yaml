@@ -1,0 +1,61 @@
+id: x.fld.power.degree-six.solution
+kind: solution
+cluster: fld-power
+status: draft
+title: Eighteen halves and two that stay
+gist: Each of the nine polynomials gives two cubics over four elements, and the two cubics over two elements stay
+  irreducible.
+body: |-
+  *The answer*
+
+  (a) $9$. (b) Over $4$ elements two factors of degree $3$, over $8$ elements three factors of degree $2$, and over $32$ elements it stays irreducible. (c) $20=9\cdot2+2$.
+
+  *The argument*
+
+  *Step 1.* There are $9$ irreducible polynomials of degree $6$. By [[nt.functions.irreducible-count]] $N_1+2N_2+3N_3+6N_6=64$ over $\mathbb F_2$. In the same way $N_1=2$, then $N_1+2N_2=4$ gives $N_2=1$, and $N_1+3N_3=8$ gives $N_3=2$. So $6N_6=64-2-2-6=54$.
+
+  *Step 2.* The factors are as in the answer. The fields have $2^m$ elements with $m=2,3,5$, and the greatest common divisors with $6$ are $2,3,1$. Use [[fld.power.larger-base]].
+
+  *Step 3.* There are $20$ monic irreducible cubics over the field $F'$ with $4$ elements. The count is $M_1+3M_3=64$ with $M_1=4$, so $M_3=20$. Now let $h$ be one of these cubics, and let $x$ be a root in a field with $64$ elements [[fld.power.orbit-polynomial]]. The degree $d$ of $x$ over $\mathbb F_2$ divides $6$. It is not $1$ or $2$, because then $x$ would satisfy $x^4=x$ and lie in $F'$. If $d=3$, the minimal polynomial of $x$ over $\mathbb F_2$ is one of the $N_3=2$ cubics, and it stays irreducible over $F'$. So it is $h$. If $d=6$, then $h$ is one of the two factors of one of the $N_6=9$ polynomials of degree $6$. Different polynomials of degree $6$ have no common root, so these factors are all different. Together this gives $2+9\cdot2=20$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.power.degree-six
+requires:
+- atom: nt.functions.irreducible-count
+  capability: apply
+  reason: The sum of the degrees.
+- atom: fld.power.larger-base
+  capability: apply
+  reason: The number and the degree of the factors.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: Orbits of the squaring map.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $9$ irreducible polynomials of degree $6$.
+  title: Degree six
+- id: s2
+  output: The factors are as in the answer.
+  title: Three larger fields
+- id: s3
+  output: There are $20$ monic irreducible cubics over the field $F'$ with $4$ elements.
+  title: Cubics over four elements
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/DegreeSix.lean
+  declaration: Arche.Lessons.Next.N3Finite.DegreeSix.main
+  scope: 'All three parts, for any field F with 2 elements and any fields with 4, 8 and 32 elements that contain
+    it: 9 irreducible polynomials of degree 6; two different factors of degree 3, three different factors of degree
+    2, or none proper; 20 monic irreducible cubics over a field with 4 elements. The explanation is formalised as
+    a disjoint union: 2 cubics come from F, and 9·2 are the factors of the polynomials of degree 6. The counts come
+    from the certified equation for the numbers N_d and the factors from the certificate of fld.power.larger-base,
+    as in the prose.'

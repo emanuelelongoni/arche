@@ -42,6 +42,17 @@ annotations:
     unique factorisation of integers.'
   packaging:
   - 'Direct: reduction to prime powers, then a telescoping sum.'
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: A divisor of n is a choice of one power of each prime, and $\varphi$ respects coprime products. So the
+    sum over the divisors is a product of sums, one for each prime of n.
+  distance: 1
+  span: whole
+- atom: tech.telescope
+  citation: For one prime p the summands are $\varphi(p^j)=p^j-p^{j-1}$. Adding them for j from 1 to k leaves $p^k-1$,
+    and with $\varphi(1)=1$ the sum is $p^k$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.totient-multiplicative
   capability: apply

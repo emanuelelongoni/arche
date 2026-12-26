@@ -1,0 +1,52 @@
+id: x.fld.layers.lines.solution
+kind: solution
+cluster: fld-layers
+status: draft
+title: Apply the derivation to its own coefficient
+gist: In characteristic 2 a line belongs to a field exactly if the derivation kills its coefficient, and then one
+  element that it kills generates the field.
+body: |-
+  *The answer*
+
+  (a) Those for $c=x^2$ and $c=\frac yx$. (b) The fields are $K(y+x^3)$ and $K(xy)$.
+
+  *The argument*
+
+  *Step 1.* The line $LD_c$ belongs to a field exactly if $D_c(c)=0$. By [[fld.inseparable.jacobson]] it belongs to a field exactly if it contains $D_c\circ D_c$, and by [[fld.inseparable.eg-two-variables]] this means $D_c(c)=0$. We calculate modulo $2$:
+  $$D_c(x^2)=0,\qquad D_c(x)=1,\qquad (\partial_x+y\,\partial_y)(y)=y,\qquad D_{y/x}\left(\frac yx\right)=\frac y{x^2}+\frac yx\cdot\frac1x=\frac{2y}{x^2}=0 .$$
+  In the last calculation the derivative of $\frac1x$ is $-\frac1{x^2}=\frac1{x^2}$.
+
+  *Step 2.* The fields are $K(y+x^3)$ and $K(xy)$. By [[fld.inseparable.jacobson]] the field that belongs to a line has the degree $2$ below $L$, so it has the degree $2$ over $K$, and any element outside $K$ that $D_c$ sends to $0$ generates it. The elements $y+x^3$ and $xy$ do not lie in $K$, because $\partial_y(y+x^3)=1$ and $\partial_x(xy)=y$. For $c=x^2$ we have $D_c(y+x^3)=x^2+3x^2=0$. For $c=\frac yx$ we have $D_c(xy)=y+\frac yx\cdot x=2y=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.layers.lines
+requires:
+- atom: fld.inseparable.eg-two-variables
+  capability: apply
+  reason: The condition on a line is worked out there.
+- atom: fld.inseparable.jacobson
+  capability: apply
+  reason: A line belongs to a field exactly if it contains the square of the derivation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The line $LD_c$ belongs to a field exactly if $D_c(c)=0$.
+  title: The test
+- id: s2
+  output: The fields are $K(y+x^3)$ and $K(xy)$.
+  title: The fields
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/Lines.lean
+  declaration: Arche.Lessons.Next.N3Layers.Lines.lines
+  scope: Both parts for L = 𝔽₂(x, y) and K = 𝔽₂(x², y²). Exactly the lines for c = x² and c = y/x among the four
+    are of the form Der_M(L) with M between K and L, and the only such M are K(y+x³) and K(xy). The criterion D_c(c)
+    = 0, the four values and the comparison of degrees follow the prose; the criterion and Jacobson's theorem are
+    taken from our certificates. That y+x³ and xy are not in K is proved with ∂_y and ∂_x, as in the prose.

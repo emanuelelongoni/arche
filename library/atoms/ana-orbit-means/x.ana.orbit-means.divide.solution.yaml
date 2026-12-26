@@ -1,0 +1,58 @@
+id: x.ana.orbit-means.divide.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: Stretch it, or find something that stays
+gist: Tripling stretches small arcs over the circle. The two other maps leave a function in place that is not constant.
+body: |-
+  *The answer*
+
+  (a) is ergodic, (b) and (c) are not. In (d) the limit is $\displaystyle\int_0^1f(x+t,y+t)\,dt$, the average over the line through $(x,y)$ in the direction $(1,1)$.
+
+  *The argument*
+
+  *Step 1.* The map in (a) is ergodic. The preimage of an arc consists of three arcs of a third of its length, so tripling preserves length. The map $T^m$ stretches each arc $I=[\frac j{3^m},\frac{j+1}{3^m})$ evenly over the circle. So $|T^{-m}(A)\cap I|=|A|\,|I|$. By [[ana.measure.regular]] disjoint unions of such arcs approximate every Borel set. Use [[ana.orbit-means.stretching]] with $c=1$.
+
+  *Step 2.* The maps in (b) and (c) are not ergodic. In (b) the arc of the points at a distance less than $\frac14$ from $0$ is equal to its preimage and has the length $\frac12$. In (c) the difference $y-x$ does not change. So the set of the $(x,y)$ for which $y-x$ has a representative in $[0,\frac12)$ is equal to its preimage. Its area is $\frac12$, because for each $x$ the points $y$ form an arc of length $\frac12$.
+
+  *Step 3.* Part (d) holds, and the averages converge at every point. Let $g(t)=f(x+t,y+t)$. This function is continuous and has the period $1$, and $f(T^i(x,y))=g(i\alpha)$. By [[nt.approx.equidistribution]] and [[ana.fourier.weyl]] the averages of $g(i\alpha)$ tend to $\int_0^1g(t)\,dt$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.divide
+requires:
+- atom: ana.orbit-means.stretching
+  capability: apply
+  reason: Arcs that are stretched evenly make a map ergodic.
+- atom: ana.measure.regular
+  capability: apply
+  reason: Every Borel set is up to a small measure a finite union of intervals.
+- atom: ana.fourier.weyl
+  capability: apply
+  reason: Averages of continuous functions along an evenly spread sequence tend to the integral.
+- atom: nt.approx.equidistribution
+  capability: apply
+  reason: The multiples of an irrational number are evenly spread.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map in (a) is ergodic.
+  title: Tripling
+- id: s2
+  output: The maps in (b) and (c) are not ergodic.
+  title: Two maps that can be divided
+- id: s3
+  output: Part (d) holds, and the averages converge at every point.
+  title: The limit for two equal turns
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Divide.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Divide.divide
+  scope: (a) Tripling preserves length and is ergodic, by the arcs [j/3^m,(j+1)/3^m) and the stretching theorem.
+    (b), (c) The maps preserve length and area and are not ergodic, with the invariant sets of the prose of measure
+    1/2. (d) For continuous real f and irrational α the averages converge at every point to the integral along the
+    diagonal, from the certified equidistribution of the multiples of α and Weyl's criterion.

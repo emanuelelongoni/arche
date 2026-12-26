@@ -28,6 +28,14 @@ source:
   original: true
 references: []
 proves: nt.digits.euclid
+techniques:
+- atom: tech.split-off-one-piece
+  citation: One division takes the integer part off a fraction, and the rest turned upside down is again a fraction,
+    with a shorter expansion. So existence and uniqueness of the digits follow step by step.
+  distance: 2
+  span:
+  - s1
+  - s3
 requires:
 - atom: nt.digits.finite
   capability: apply

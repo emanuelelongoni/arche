@@ -1,0 +1,31 @@
+id: x.grp.obey.seven
+kind: problem
+cluster: grp-obey
+status: draft
+title: The orders 2, 3 and 7
+gist: Show that the largest group with the orders 2, 3, 7 of a, b, ab is infinite and has only the trivial commutative
+  quotient, and find a finite group with such elements among the permutations of seven points.
+body: |-
+  Let $T=\langle a,b\mid a^2,\ b^3,\ (ab)^7\rangle$.
+
+  (a) Show that $T$ is infinite, and that every homomorphism from $T$ to a commutative group sends everything to $e$.
+
+  (b) Find permutations of seven points with the orders $2$, $3$ and $7$ for $a$, $b$ and $ab$.
+
+  (c) Show that the group $\langle a,b\mid a^2,\ b^3,\ (ab)^7,\ (aba^{-1}b^{-1})^4\rangle$ has at least $84$ elements.
+
+  *Hint.* For (b) try two exchanges for $a$ and two cycles of three points for $b$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.obey.three-orders
+  capability: apply
+  reason: It says which orders occur and that the group is infinite.
+exercises:
+- atom: grp.obey.three-orders
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

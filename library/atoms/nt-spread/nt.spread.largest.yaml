@@ -1,0 +1,24 @@
+id: nt.spread.largest
+kind: statement
+cluster: nt-spread
+status: draft
+title: A recipe for primes that never finds five
+gist: If one multiplies all primes found so far, adds one and always takes the largest prime divisor, then two and
+  three are found first and five never.
+body: |-
+  Let $q_1=2$, and for $k\ge1$ let $q_{k+1}$ be the largest prime divisor of $q_1q_2\cdots q_k+1$. The primes $q_1,q_2,q_3,\ldots$ are all different, and none of them is $5$.
+
+  The sequence begins $2,\ 3,\ 7,\ 43,\ 139,\ 50207$. The fifth member comes from $2\cdot3\cdot7\cdot43+1=1807=13\cdot139$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: The next member exists because every number from two on has a prime divisor.
+relations:
+- relation: illuminates
+  target: nt.primes.infinite.proof-product-plus-one
+  reason: The recipe of that proof gives a new prime at each step, and here one sees that it can leave a prime out
+    forever.

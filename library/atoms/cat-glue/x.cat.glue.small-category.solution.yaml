@@ -1,0 +1,54 @@
+id: x.cat.glue.small-category.solution
+kind: solution
+cluster: cat-glue
+status: draft
+title: Words, round trips, and a free group on two letters
+gist: A functor out of the result is a choice of arrows with matching ends, and this names the free thing in each
+  case.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) one gets the monoid of all words in two letters $f$ and $g$. A functor that makes $A$ and $B$ equal is a choice of an object $x$ and of any two arrows $x\to x$. This is what a functor from the monoid of words is, as in [[cat.glue.loop]] (c).
+
+  *Step 2.* In (b) one gets the monoid of all words in the letters $a$ and $b$. A functor that makes the three objects equal is a choice of two arrows $s,t:x\to x$ for $a$ and $b$. The value at $b\circ a$ must be $t\circ s$ and is no further choice.
+
+  *Step 3.* In (c) there are two objects, $A$ and $B$, and the arrows from $A$ to $A$ are the powers of $b\circ a$. A functor that makes $A$ and $C$ equal is a choice of objects $x,y$ and of arrows $s:x\to y$ and $t:y\to x$. Let $\mathcal Q$ have the objects $A,B$ and as arrows all words in which $a$ and $b$ alternate, together with an empty word at each object. A word goes from $A$ if its first arrow is $a$, and from $B$ if it is $b$, and composition writes words one after the other. Then $s$ and $t$ determine exactly one functor from $\mathcal Q$. The words from $A$ to $A$ are the powers of $b\circ a$, one for each $n\ge0$.
+
+  *Step 4.* In (d) the free group on two letters arises. Let the objects be $1,2,3$, and let $a$ and $b$ be the arrows $1\to2$ and $2\to3$. Every other arrow is an identity or a composite of $a$, $b$ and their inverses, and all composites with the same ends are equal. So a functor that makes the objects equal is a choice of two isomorphisms $s,t:x\to x$. Any two are allowed: send the arrow from $i$ to $j$ to $r_j\circ r_i^{-1}$, where $r_1=1_x$, $r_2=s$ and $r_3=t\circ s$. By [[grp.free.universal-property]] such a choice is the same as a functor from the free group on two letters. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.glue.small-category
+requires:
+- atom: cat.glue.loop
+  capability: apply
+  reason: It treats separate arrows whose ends are made equal.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The free group on two letters receives the answer to the last part.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) one gets the monoid of all words in two letters $f$ and $g$.
+  title: Two parallel arrows
+- id: s2
+  output: In (b) one gets the monoid of all words in the letters $a$ and $b$.
+  title: Two arrows in a row
+- id: s3
+  output: In (c) there are two objects, $A$ and $B$, and the arrows from $A$ to $A$ are the powers of $b\circ a$.
+  title: A round trip
+- id: s4
+  output: In (d) the free group on two letters arises.
+  title: Three objects joined by isomorphisms
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/SmallCategory.lean
+  declaration: Arche.Lessons.Next.N6Glue.SmallCategory.smallCategory
+  scope: All four answers as coequalisers with existence and uniqueness of the factoring functor, for functors to
+    every category in any fixed universes, with the values of the given arrows; the category of (b) and (c) is the
+    ordered set of three elements. In (c) the alternating words are an inductive type of words built letter by letter,
+    there are two objects, and each word from A to A is the power of b ∘ a for exactly one n. In (d) any two isomorphisms
+    x → x occur as values, by the arrow from i to j going to r_j ∘ r_i⁻¹; the objects 1, 2, 3 of the prose are 0,
+    1, 2.

@@ -1,0 +1,56 @@
+id: x.top.mapping.linear.solution
+kind: solution
+cluster: top-mapping
+status: draft
+title: The norm lets only films pass, but not all
+gist: A linear function that is small on the unit ball is small near each point, but coordinates that run away vanish
+  at each point without getting small on the ball.
+body: |-
+  *The answer*
+
+  The norm lets only films pass. For $E=\ell^2$ it does not let every film pass.
+
+  *The argument*
+
+  *Step 1.* Evaluation is continuous. For $x,x_0\in E$ and $\varphi,\varphi_0\in E'$
+  $$|\varphi(x)-\varphi_0(x_0)|\le|(\varphi-\varphi_0)(x)|+|\varphi_0(x-x_0)|\le\|\varphi-\varphi_0\|\,\|x\|+\|\varphi_0\|\,\|x-x_0\|.$$
+  The right side tends to $0$ for $x\to x_0$ and $\varphi\to\varphi_0$. If $a$ is continuous, then $(x,z)\mapsto(x,a(z))\mapsto a(z)(x)$ is.
+
+  *Step 2.* The coordinates form a film that is not continuous for the norm. At $(x,n)$ with $n\ne\infty$ the map is continuous, since $\{n\}$ is open and $\varphi_n$ is continuous. Let $x\in\ell^2$ and $\varepsilon>0$. Since $\sum x_n^2<\infty$, there is $N$ with $|x_n|<\frac\varepsilon2$ for $n\ge N$. If $\|y-x\|<\frac\varepsilon2$ and $n\ge N$, then $|\varphi_n(y)|\le|x_n|+\|y-x\|<\varepsilon$. This is continuity at $(x,\infty)$. But $\|\varphi_n\|=1$ for each $n$, so $\varphi_n$ does not tend to $\varphi_\infty=0$ in the norm.
+
+  *Step 3.* By Step 1 the norm lets only films pass, and by Step 2 it does not let every film pass for $E=\ell^2$. There is no contradiction. The theorem [[top.mapping.locally-compact]] speaks about a topology on the set of all continuous functions, and about both conditions together. The tents in its proof are not linear. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.mapping.linear
+requires:
+- atom: top.mapping.locally-compact
+  capability: read
+  reason: The theorem speaks about all continuous functions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Evaluation is continuous.
+  title: Evaluation is continuous
+- id: s2
+  output: The coordinates form a film that is not continuous for the norm.
+  title: The coordinates form a film
+- id: s3
+  output: By Step 1 the norm lets only films pass, and by Step 2 it does not let every film pass for $E=\ell^2$.
+  title: Which condition holds
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/Linear.lean
+  declaration: Arche.Lessons.Next.N4Mapping.Linear.solution
+  scope: 'Parts (a), (b) and (c) for real normed spaces and parameter spaces in the lowest universe; E ≠ 0 is not
+    needed. The parameters are the one-point compactification of the natural numbers, numbered from 0, and its neighbourhoods
+    of ∞ are described. Same route: the estimate for the evaluation, almost all coordinates smaller than ε/2, and
+    the norm 1 of each coordinate. That a tent is not linear is proved; the comparison with top.mapping.locally-compact
+    is otherwise left to the prose.'

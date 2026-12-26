@@ -50,6 +50,17 @@ annotations:
   packaging:
   - 'Direct: a construction, then uniqueness by computing the constructed elements from any competitor. The technique
     is [[tech.bezout-on-exponents]].'
+techniques:
+- atom: tech.split-the-one
+  citation: The number $1$ is written as $vn+um$, so $g=g^{vn}g^{um}$. The first factor has order $m$ and the second
+    has order $n$.
+  distance: 1
+  span: whole
+- atom: tech.bezout-on-exponents
+  citation: With $um+vn=1$, raising $g=x'y'$ to the power $vn$ removes $y'$ and leaves $x'^{1-um}=x'$. So both factors
+    are fixed powers of $g$, and there is only one such pair.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

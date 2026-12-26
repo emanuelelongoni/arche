@@ -34,6 +34,14 @@ body: |-
 source:
   path: library/evidence/zero-divisors.md
 references: []
+techniques:
+- atom: tech.look-through-every-map
+  citation: The maps are $f\mapsto f(x)$, one for each point $x$. Functions with the same value at every point are
+    equal, so each ring law is checked at one $x$, where it is a law in $R$.
+  distance: 1
+  span:
+  - additive
+  - distributive
 requires:
 - atom: ring.divisors.ring
   capability: apply

@@ -1,0 +1,71 @@
+id: nt.equations.square-plus-eleven.proof
+kind: proof
+cluster: nt-equations
+status: draft
+title: Compare coefficients in the larger ring
+gist: In the ring with halves there is division with remainder, so the factor is a cube, and the coefficient of
+  the root leaves only a few cases.
+body: |-
+  *The argument*
+
+  Let $y^2+11=x^3$, let $\theta=\sqrt{-11}$ and $R=\mathbb Z\bigl[\frac{1+\theta}2\bigr]$. The elements of $R$ are the numbers $\frac{a+b\theta}2$ with integers $a\equiv b\pmod2$, and the norm of such a number is $\frac{a^2+11b^2}4$.
+
+  *Step 1.* The number $x$ is odd, and $11$ does not divide it. If $x$ is even, then $8$ divides $y^2+11$, so $y$ is odd. But then $y^2+11\equiv1+11\equiv4\pmod8$. If $11\mid x$, then $11\mid y$, and $121$ divides $x^3-y^2=11$, which is false.
+
+  *Step 2.* Every common divisor of $y+\theta$ and $y-\theta$ in $R$ is a unit. It divides $2\theta$, so its norm divides $44$. Its norm also divides $(y+\theta)(y-\theta)=x^3$, because this is the norm of $y+\theta$. By the first step $x^3$ is coprime to $44$. So the norm is $1$.
+
+  *Step 3.* There are integers $a\equiv b\pmod2$ with $y+\theta=\bigl(\frac{a+b\theta}2\bigr)^3$. The ring $R$ has division with remainder [[ring.quadratic.discs]], so all its ideals are principal and factorisation in $R$ is unique [[ring.factors.pid-unique]]. The product of the two factors is $x^3$, and they have no irreducible divisor in common. So each is a unit times a cube. The units have the norm $1$. From $a^2+11b^2=4$ we get $b=0$ and $a=\pm2$, so they are $\pm1$, and these are cubes.
+
+  *Step 4.* Exactly the four solutions remain. Multiply out and compare the coefficients:
+  $$8y=a(a^2-33b^2),\qquad8=b(3a^2-11b^2).$$
+  So $b$ divides $8$, and $3a^2=11b^2+\frac8b$. For $b=1,-1,2,-2,4,-4,8,-8$ the right side is $19,3,48,40,178,174,705,703$. Three times a square are only $3$ and $48$. For $b=-1$ we get $a=\pm1$, $y=\mp4$ and $x=\frac{a^2+11b^2}4=3$. For $b=2$ we get $a=\pm4$, $y=\mp58$ and $x=15$. All four are solutions, since $16+11=27$ and $3364+11=3375$. This proves (a). The signs $a=-1$, $b=-1$ and $a=-4$, $b=2$ give the two equations of (b).
+
+  *Step 5.* The number $4+\theta$ is not a cube in $\mathbb Z[\theta]$. If $4+\theta=(a'+b'\theta)^3$ with integers $a',b'$, then the fourth step applies to $a=2a'$ and $b=2b'$. As $b$ is even, $b=2$ and $a=\pm4$, so $y=\mp58$, and not $4$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.equations.square-plus-eleven
+requires:
+- atom: ring.quadratic.discs
+  capability: apply
+  reason: The ring with halves has division with remainder.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Factorisation in a principal ideal domain is unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $x$ is odd, and $11$ does not divide it.
+  title: The number x is odd and not divisible by eleven
+- id: s2
+  output: Every common divisor of $y+\theta$ and $y-\theta$ in $R$ is a unit.
+  title: The two factors have only units in common
+  after:
+  - s1
+- id: s3
+  output: There are integers $a\equiv b\pmod2$ with $y+\theta=\bigl(\frac{a+b\theta}2\bigr)^3$.
+  title: The factor is a cube
+  after:
+  - s2
+- id: s4
+  output: Exactly the four solutions remain.
+  title: Two cases remain
+  after:
+  - s3
+- id: s5
+  output: The number $4+\theta$ is not a cube in $\mathbb Z[\theta]$.
+  title: The cubes in the smaller ring
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/SquarePlusEleven.lean
+  declaration: Arche.Lessons.Next.N5Equations.SquarePlusEleven.squarePlusEleven
+  scope: 'All of (a) and (b). The four solutions are found by the steps of the prose in the ring of pairs p + qω
+    with ω² = ω - 3: x is odd and prime to 11, a common divisor of the two factors has a norm that divides 44 and
+    x³, the ring is principal by the certified division with remainder for m = 11, and the coefficients are compared
+    for each divisor of 8. Part (b) is stated in the complex numbers with √-11 = i√11; that 4 + √-11 is not a cube
+    uses the same comparison with even numbers. The description of the ring by halves with equal parity is a separate
+    lemma (halves), and the two identities of (b) are checked directly.'

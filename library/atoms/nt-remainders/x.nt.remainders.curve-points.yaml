@@ -1,0 +1,32 @@
+id: x.nt.remainders.curve-points
+kind: problem
+cluster: nt-remainders
+status: draft
+title: The points of a curve, counted by one coefficient
+gist: Read the number of solutions of a cubic equation modulo a prime from one coefficient of a power of the cubic
+  polynomial.
+body: |-
+  Let $p$ be an odd prime, and let $f$ be a polynomial of degree $3$ over $\mathbb Z/p$. Let $N$ be the number of pairs $(x,y)$ of classes modulo $p$ with $y^2=f(x)$.
+
+  (a) Let $c$ be the coefficient of $X^{p-1}$ in $f^{(p-1)/2}$. Prove that $N\equiv-c\pmod p$. Begin with the number of $y$ for a given $x$.
+
+  (b) Let $f=X^3+X$ and $p\equiv3\pmod4$. Prove that $N\equiv0\pmod p$ by (a), and then find $N$ in another way.
+
+  (c) Let $f=X^3+X$ and $p=13$. Find $N$ without a table of all pairs.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.remainders.value-sum
+  capability: apply
+  reason: The sum of all values is read from a coefficient.
+- atom: nt.remainders.power-classes
+  capability: apply
+  reason: It tells how many square roots a class has.
+exercises:
+- atom: nt.remainders.value-sum
+  capability: apply
+cue: hinted
+difficulty:
+- idea

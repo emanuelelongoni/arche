@@ -56,15 +56,14 @@ references:
 - grp.pgroups.frattini-of-p-group
 annotations:
   uses_note:
-  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
-    [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
   packaging:
   - 'Direct: a free action, counted.'
 requires:
 - atom: grp.pgroups.frattini-of-p-group
   capability: apply
-  reason: The Frattini quotient is characteristic and elementary abelian, defining the action on a vector
-    space.
+  reason: The Frattini quotient is characteristic and elementary abelian, defining the action on a vector space.
 - atom: grp.pgroups.burnside-basis
   capability: apply
   reason: Each tuple lifting a basis of the Frattini quotient generates the group.
@@ -80,3 +79,12 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: The order of an automorphism of coprime order lying in a p-group must be one.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniQuotientAutomorphisms.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniQuotientAutomorphisms.countLifts
+  scope: 'Parts 1, 2 and 3 for a group of order pⁿ with p prime and P/Φ(P) of order pᵈ, together with the isomorphism
+    of Aut(P/Φ(P)) with GL_d over the field with p elements; Φ(P) is defined as the intersection of the maximal
+    subgroups. The proof follows the text: K acts freely on the lifts of a basis, so its order divides their number,
+    and part 3 comes from the kernel and image of the induced homomorphism. Of the facts that the statement recalls
+    from other atoms, those used are proved (P/Φ(P) is elementary abelian, lifts of a basis generate P); the equality
+    Φ(P) = PᵖP'' and the general equivalence of the basis theorem are not formalised.'

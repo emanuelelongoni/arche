@@ -48,6 +48,17 @@ annotations:
   - '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - A case split on $\lvert \Omega \rvert$; distinctness by counting.
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: If every element of the abelian group $G$ of order $p^2$ satisfies $x^p = e$, then $G$ is a vector space
+    over $\mathbb{F}_p$. It has dimension 2, and a basis shows that $G \cong C_p \times C_p$.
+  distance: 2
+  span: whole
+- atom: tech.distinguish-by-an-invariant
+  citation: The two groups are told apart by the number of elements of order $p$. There are $p-1$ of them in $C_{p^2}$
+    and $p^2-1$ in $C_p \times C_p$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.pgroups.order-p-squared
   capability: apply

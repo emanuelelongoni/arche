@@ -1,0 +1,62 @@
+id: geo.circles.residues.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Look modulo four and modulo three
+gist: Modulo four nothing ever changes, and modulo three only two patterns occur.
+body: |-
+  *The argument*
+
+  *Step 1.* Modulo $4$ the four numbers are always $3,2,2,3$, in this order. This holds at the beginning. If a number $3$ is replaced, the new one is $2(2+2+3)-3=11\equiv3$. If a number $2$ is replaced, the new one is $2(3+2+3)-2=14\equiv2$.
+
+  *Step 2.* Modulo $3$ the four numbers are, in some order, $2,2,2,0$ or $2,2,0,0$. At the beginning they are $2,2,2,0$. In this pattern the replacement of the $0$ gives $2\cdot6-0\equiv0$, and that of a $2$ gives $2(2+2+0)-2=6\equiv0$ and leads to the second pattern. In the second pattern the replacement of a $0$ gives $2(2+2+0)-0=8\equiv2$ and leads to the first, and that of a $2$ gives $2(2+0+0)-2=2$.
+
+  *Step 3.* Every number that arises leaves the remainder $2$, $3$, $6$ or $11$ modulo $12$. By the first two steps the remainder is $2$ or $3$ modulo $4$ and $0$ or $2$ modulo $3$. The four combinations are $2$, $6$, $3$ and $11$ modulo $12$.
+
+  *Step 4.* No number smaller than $-1$ arises. Leave out steps that undo the step before. The first step gives $15$, $6$, $6$ or $3$. We show by induction that after each step the new number is the greatest of the four, and that each two of the four have a positive sum. This holds after the first step. Let $l$ be the number that was changed last, let another number $k\le l$ be replaced, and let $a,b$ be the other two. The new number is $2(l+a+b)-k\ge l+2(a+b)>l$. So it is positive and the greatest, and its sum with each of $l$, $a$, $b$ is positive, because it is larger than $l$, and $l+a$, $l+b$ and $2l$ are positive.
+
+  *Step 5.* The claim on the circles holds. Give the unit circle its outside as interior. Then the four circles at the beginning have disjoint interiors and the curvatures $-1,2,2,3$. By [[geo.circles.fourth-circle]] there is only one other circle that touches three of them, apart from these. By [[geo.inversion.descartes]] it has the curvature that arises in one step, and the interiors are disjoint again. So all curvatures are numbers that arise. A circle of the radius $\frac1n$ with $n\ge2$ has the curvature $n$ or $-n$, and $-n$ is excluded by the fourth step. The numbers $4,5,7,8,9,10$ are excluded by the third. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.residues
+requires:
+- atom: geo.inversion.descartes
+  capability: apply
+  reason: Exchanging a circle replaces its curvature by twice the sum of the others minus itself.
+- atom: geo.circles.fourth-circle
+  capability: apply
+  reason: Only two circles touch three given circles that touch each other.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Modulo $4$ the four numbers are always $3,2,2,3$, in this order.
+  title: Modulo four
+- id: s2
+  output: Modulo $3$ the four numbers are, in some order, $2,2,2,0$ or $2,2,0,0$.
+  title: Modulo three
+- id: s3
+  output: Every number that arises leaves the remainder $2$, $3$, $6$ or $11$ modulo $12$.
+  title: Together
+  after:
+  - s1
+  - s2
+- id: s4
+  output: No number smaller than $-1$ arises.
+  title: Nothing below minus one
+- id: s5
+  output: The claim on the circles holds.
+  title: The circles
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/Residues.lean
+  declaration: Arche.Lessons.Next.N10Circles.Residues.residues
+  scope: The numbers modulo 4, 3 and 12 as in the prose, and the claim on the circles for every sequence of exchanges,
+    starting from any four circles as described (their existence is proved too). It includes that no number that
+    arises is less than -1, which is needed to exclude the curvatures -9 and -10; and that the exchanged circle
+    is the only other one is taken from geo.circles.fourth-circle.

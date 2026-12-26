@@ -1,0 +1,25 @@
+id: fld.radical.resolvent-values
+kind: statement
+cluster: fld-radicals
+status: draft
+title: How many values the power of Lagrange's sum has
+gist: The sum of n letters with the powers of a root of unity as factors, raised to the power n, takes (n-1)! values
+  when the letters are permuted.
+body: |-
+  Let $n\ge2$, let $K$ be a field, and let $\zeta\in K$ have the order $n$ in the group $K\setminus\{0\}$. The polynomial
+  $$R=(x_1+\zeta x_2+\zeta^2x_3+\cdots+\zeta^{n-1}x_n)^n$$
+  takes exactly $(n-1)!$ different values if the variables are permuted in all ways.
+
+  For $n=3$ these are $2$ values, for $n=4$ there are $6$, and for $n=5$ there are $24$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.resolvent
+  capability: read
+  reason: The number of values is the index of a subgroup.
+relations:
+- relation: generalises
+  target: fld.radical.cardano
+  reason: For three letters there are two values, and this gives the formula.

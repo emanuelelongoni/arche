@@ -1,0 +1,23 @@
+id: nt.spread.gap
+kind: statement
+cluster: nt-spread
+status: draft
+title: A gap that comes early
+gist: After the product of the primes up to k there are k minus one composite numbers in a row, and this product
+  is at most the k-th power of four.
+body: |-
+  Let $k\ge2$ be an integer and let $P$ be the product of all primes $p\le k$. Then the $k-1$ consecutive integers $P+2,\ P+3,\ \ldots,\ P+k$ are composite, and $P\le4^k$.
+
+  For $k=13$ the product is $P=30030$, and the numbers from $30032$ to $30043$ are composite. The factorial $13!=6227020800$ gives a gap of the same length.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.gaps
+  capability: compare
+  reason: The factorial there gives gaps of the same kind much later.
+relations:
+- relation: illuminates
+  target: nt.primes.gaps
+  reason: The factorial is replaced by a much smaller multiple of the small primes.

@@ -1,0 +1,64 @@
+id: x.nt.mutual.half-of-the-ones.solution
+kind: solution
+cluster: nt-mutual
+status: draft
+title: Two signs that agree
+gist: The symbol is one if the two signs agree, and the class is a square only if both are plus.
+body: |-
+  *The answer*
+
+  (a) $\frac{(p-1)(q-1)}2$. (b) $\frac{(p-1)(q-1)}4$, which is half of them.
+
+  *The argument*
+
+  *Step 1.* For each pair of signs $(\varepsilon,\delta)$ there are $\frac{p-1}2\cdot\frac{q-1}2$ classes $a$ modulo $n$ with $\bigl(\frac ap\bigr)=\varepsilon$ and $\bigl(\frac aq\bigr)=\delta$. By [[grp.products.crt-congruences]] the classes $a$ correspond to the pairs of a class modulo $p$ and a class modulo $q$. By [[nt.reciprocity.half]] there are $\frac{p-1}2$ classes modulo $p$ with the sign $\varepsilon$, and $\frac{q-1}2$ modulo $q$ with the sign $\delta$.
+
+  *Step 2.* Exactly $\frac{(p-1)(q-1)}2$ classes have $\bigl(\frac an\bigr)=1$. These are the classes with the pairs of signs $(1,1)$ and $(-1,-1)$.
+
+  *Step 3.* Exactly $\frac{(p-1)(q-1)}4$ of them are squares modulo $n$. If $a\equiv x^2\pmod n$, then $a$ is a square modulo $p$ and modulo $q$, so both signs are $1$. Conversely, if $a\equiv u^2\pmod p$ and $a\equiv v^2\pmod q$, take $x$ with $x\equiv u\pmod p$ and $x\equiv v\pmod q$. Then $x^2\equiv a\pmod n$. $\blacksquare$
+
+  *Remarks*
+
+  For $77=7\cdot11$ there are $30$ classes with symbol $1$, and $15$ of them are squares.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.mutual.half-of-the-ones
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: A class modulo the product is a pair of classes.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Modulo each prime half of the nonzero classes are squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each pair of signs $(\varepsilon,\delta)$ there are $\frac{p-1}2\cdot\frac{q-1}2$ classes $a$ modulo
+    $n$ with $\bigl(\frac ap\bigr)=\varepsilon$ and $\bigl(\frac aq\bigr)=\delta$.
+  title: Pairs of signs
+- id: s2
+  output: Exactly $\frac{(p-1)(q-1)}2$ classes have $\bigl(\frac an\bigr)=1$.
+  title: The classes with symbol one
+  after:
+  - s1
+- id: s3
+  output: Exactly $\frac{(p-1)(q-1)}4$ of them are squares modulo $n$.
+  title: The squares
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Counts.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Counts.halfOfTheOnesAndRemark
+  scope: 'For different odd primes p and q, the number of classes modulo pq with Jacobi symbol 1 is (p-1)(q-1)/2,
+    the number of squares among them is (p-1)(q-1)/4, and the first is twice the second. The proof has the three
+    steps of the prose: the count for each pair of signs by the Chinese remainder theorem and the certified count
+    of squares modulo a prime, the pairs (1, 1) and (-1, -1), and the square root put together from two square roots.
+    The remark is included: 30 and 15 for 77.'

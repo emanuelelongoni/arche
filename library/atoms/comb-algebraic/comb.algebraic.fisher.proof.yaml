@@ -23,6 +23,17 @@ source:
   original: true
 references: []
 proves: comb.algebraic.fisher
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: Each set becomes a column with $n$ places. The matrix of all common sizes is positive definite, so the
+    $m$ columns are independent in a space of dimension $n$, and $m\le n$.
+  distance: 2
+  span: whole
+- atom: tech.count-with-zero-and-one
+  citation: The sets become the columns of a matrix $M$ with entries 0 and 1, and $M^TM$ contains the sizes of the
+    intersections. Its rank is $m$, and it is at most the number $n$ of points.
+  distance: 1
+  span: whole
 requires:
 - atom: lin.rank.product
   capability: apply

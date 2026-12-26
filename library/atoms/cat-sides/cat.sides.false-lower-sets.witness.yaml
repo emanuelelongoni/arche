@@ -1,0 +1,35 @@
+id: cat.sides.false-lower-sets.witness
+kind: witness
+cluster: cat-sides
+status: draft
+title: A lattice in which nothing was missing
+gist: The divisors of six form a complete lattice with four elements and have six lower sets.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $P=L=\{1,2,3,6\}$ with divisibility, and let $j$ be the identity. $P$ is a complete lattice. Its lower sets are $\varnothing$, $\{1\}$, $\{1,2\}$, $\{1,3\}$, $\{1,2,3\}$ and $P$. An embedding is injective, and there is no injective map from six elements to four.
+
+  *Step 2.* The least upper bound of $2$ and $3$ in $P$ is $6$. Among the lower sets $\{1,2,3\}$ lies above ${\downarrow}2$ and ${\downarrow}3$ and below ${\downarrow}6$. So ${\downarrow}6$ is not the supremum any more. If one asks for bounds and asks back, $\{1,2,3\}$ becomes $P={\downarrow}6$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.sides.false-lower-sets
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $P=L=\{1,2,3,6\}$ with divisibility, and let $j$ be the identity.
+  title: The four divisors
+- id: s2
+  output: The least upper bound of $2$ and $3$ in $P$ is $6$.
+  title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/CompletionLowerSets.lean
+  declaration: Arche.Lessons.Next.N6Sides.CompletionLowerSets.falseLowerSets
+  scope: 'The refuted claim is false for P = L = {1,2,3,6} with divisibility and the identity, by both steps of
+    the prose: P is a complete lattice, the six lower sets are listed by a finite check, and there is no injective
+    map from six elements to four. Also 6 is the supremum of 2 and 3, the lower set {1,2,3} lies above ↓2 and ↓3
+    and strictly below ↓6, so ↓6 is not their supremum among the lower sets, and the bounds of the bounds of {1,2,3}
+    are P = ↓6. The claim is negated for ordered sets and lattices in the lowest universe.'

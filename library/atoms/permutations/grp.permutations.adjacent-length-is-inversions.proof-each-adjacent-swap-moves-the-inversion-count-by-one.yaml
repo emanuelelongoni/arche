@@ -30,6 +30,12 @@ annotations:
   - Only the definition of the product of two permutations; the lemma is proved here.
   packaging:
   - A lower bound by an invariant that moves by one at each step, matched by a greedy procedure.
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Each swap of neighbours changes the number of inversions by exactly one. It is $0$ for the identity,
+    so a permutation with $k$ inversions needs at least $k$ swaps.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.inversions
   capability: apply

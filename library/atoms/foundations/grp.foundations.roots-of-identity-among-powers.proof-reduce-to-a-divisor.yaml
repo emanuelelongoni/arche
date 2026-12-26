@@ -40,6 +40,12 @@ annotations:
     [[grp.foundations.distinct-powers]].'
   packaging:
   - 'Direct, in two steps: a reduction, then the special case.'
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: A power x of g satisfies $x^n=e$. If also $x^m=e$, then d = um + vn gives $x^d=e$. So the exponent m
+    may be replaced by d = gcd(m, n), which divides n.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

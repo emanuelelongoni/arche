@@ -1,0 +1,35 @@
+id: comb.degrees.false-chvatal-converse.witness
+kind: witness
+cluster: comb-degrees
+status: draft
+title: Five points with two neighbours each
+gist: The list 2,2,2,2,2 fails the test, but the only graph with these degrees is one cycle.
+body: |-
+  *The example*
+
+  Take $n=5$ and the list $2,2,2,2,2$. For $i=2<\frac52$ we have $d_2=2\le2$ and $d_3=2<3$. So the list fails. Let $G$ be a graph with five vertices in which every degree is $2$. Begin at a vertex and go on along edges, never back along the edge just used. The first vertex that comes a second time closes a cycle, and it is the one where one began, because every other vertex on the way has both its edges used. The vertices on this cycle have no other neighbours. If the cycle had only $3$ or $4$ vertices, then the one or two others would have degrees of at most $1$. So the cycle has five vertices.
+
+  *What is true*
+
+  By [[comb.degrees.chvatal-sharp]] some list that is at least as large at every place belongs to a graph without such a cycle. Here $2,2,2,3,3$ is one. Two vertices are joined to each of three others, and nothing else is joined. A cycle would have to go to and fro between the two sides, which have different sizes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.degrees.false-chvatal-converse
+requires:
+- atom: comb.degrees.chvatal-sharp
+  capability: compare
+  reason: It speaks of larger lists.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Chvatal.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Chvatal.converse
+  scope: 'The claim is refuted by the list 2,2,2,2,2: every graph with five vertices and these degrees has a cycle
+    through all vertices, found by going on from edge to edge as in the prose. The true version is included, from
+    the certified sharpness theorem, and so is the graph with the degrees 2,2,2,3,3. That graph has no such cycle
+    because a walk to and fro that closes has an even length, and the length would be 5.'

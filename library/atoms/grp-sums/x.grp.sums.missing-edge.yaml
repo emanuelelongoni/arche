@@ -1,0 +1,34 @@
+id: x.grp.sums.missing-edge
+kind: problem
+cluster: grp-sums
+status: draft
+title: Two friends who do not know each other
+gist: Find the group that belongs to four friends of whom two are not neighbours, and decide how many coins one
+  friend can hand over completely to another.
+body: |-
+  Four friends $1,2,3,4$ have coins, and debts are allowed. All are neighbours, except that $1$ and $2$ are not. In a move one of them gives one coin to each neighbour or takes one from each neighbour.
+
+  (a) Write down the four moves as rows of a matrix, bring it to its diagonal form, and find the group $\mathbb Z^4$ divided by the rows.
+
+  (b) One friend has $c$ coins and the others have none. For which $c\ge1$ can another friend get all of them? The answer depends on the pair.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: Rows and columns are simplified without any division.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The diagonal gives the group.
+relations:
+- relation: specialises
+  target: grp.sums.coins
+  reason: The graph is the complete graph on four points without one edge.
+exercises:
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+cue: named
+difficulty:
+- coordination

@@ -158,7 +158,7 @@ readings:
     leads:
       finite-memory/why-guessing-not-necessary: Take away the right to write and to turn back, and only finitely many states are left as a memory.
       little-machine/what-does-little-cost: Each kind of machine can do the work of the other. Does it cost the same?
-      hard/what-more-time-space-buy: On a tape one can count cells as well as steps, and ask what more of each would buy.
+      hard/can-space-be-used-again: On a tape one can count cells as well as steps, and cells can be used again.
     note: >-
       Begin with the wrong turn. A system may have any partial map as its step. Take pairs $(x,0)$ and $(y,1)$, let the step send $(x,0)$ to $(f(x),1)$, and let all $(y,1)$ be final. Then every function with a value everywhere is computed in one step. So the word system does not say what a machine is, and something must be demanded. Say that the demand made here goes back to Turing, that Church's thesis claims that nothing which deserves the name procedure is left out, and that this claim cannot be a theorem, since "procedure" has no definition in it. The source is A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, Proceedings of the London Mathematical Society 42, 1936. The main proof of the page is part (b), from the tape to registers. Let the reader first do the move of the opening. To the right, $314$ becomes $10\cdot314+1$. The other part is read from its far end, as $295$, so that the digit next to the head is the last one. It is divided by ten, and the remainder $5$ is the new digit under the head. The way with strokes takes one paragraph and a walk by hand. A figure in the margin closes the circle of the earlier pages. Registers become fractions, fractions two registers, two registers a tape, and a tape three registers. In this circle the input is written in a new form at some places, and the page says at which. The picture is the strip, cut at the head and folded so that the two halves lie side by side as two stacks of digits. Close with x.logic.machines.add-one, and use another table as the example of the page.
 
@@ -207,7 +207,7 @@ readings:
       terms: [nt.division.exponent]
       proofs: [logic.machines.counter-cost.proof]
     leads:
-      algorithms/what-shortest-way: The structure that keeps classes in a forest is judged in the same way, by all its operations together.
+      algorithms/when-may-one-step-be-expensive: The structure that keeps classes in a forest is judged in the same way, by all its operations together.
       primes-first/what-binomial-coefficient-know-about: For a prime base $p$ the zeros at the ends of $1,\ldots,n$ count the factors $p$ in $n!$. So the same sum proves Legendre's formula.
     note: >-
       The number is $1\,111\,104$. The wrong turn is the worst case times the number of steps. The reader can also count wheel by wheel, since the last wheel moves $n$ times, the one before $\lfloor n/10\rfloor$ times and so on. Show this first, and then the account, which teaches more, because it still works where one cannot count each wheel. The picture is the sum of the digits as a saw, rising by one and falling by nine for each wheel that goes back to zero. Close with x.logic.machines.odometer. Its second part shows that the account fails if one may also go down.

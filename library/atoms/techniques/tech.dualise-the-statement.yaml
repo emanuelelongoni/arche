@@ -2,17 +2,92 @@ id: tech.dualise-the-statement
 kind: technique
 cluster: techniques
 status: draft
-body: Exchange subgroups with quotients, kernels with images, injections with surjections, intersections
-  with joins, ascending with descending, and ask whether the mirrored statement holds.
+title: Turn the statement round
+gist: Reverse all arrows, or all inclusions, everywhere at once. A known theorem then becomes a second one.
+body: |-
+  *What one sees*
+
+  Two theorems look alike, but in one of them everything runs backwards. One speaks of unions and the other of intersections, one of the smallest and the other of the largest, one of arrows out and the other of arrows in. One of them has been proved. One begins to write the proof of the other, and it is the same proof with every step the other way round.
+
+  *The move*
+
+  (a) Say what is exchanged: a set with its complement, points with lines, arrows out with arrows in.
+
+  (b) Find a real mirror. This is a rule that gives for each thing a turned thing, reverses each inclusion or arrow, and leads back if one uses it twice. To find it, and to know that the turned things are again of the kind that the theorem allows, is the hard step.
+
+  (c) Translate every word of the known theorem, the assumptions too.
+
+  (d) Apply the known theorem to the turned things. Do not prove it again. Then read the result in the old world.
+
+  For arrows there is a theorem that covers (b) once for all: what is true in every category remains true when all arrows are turned ([[cat.duality.principle]]). For the points and hyperplanes of a projective space there is one too ([[geo.infinity.duality]]).
+
+  *The same move in different places*
+
+  | | What is exchanged | A statement | Its mirror image |
+  |---|---|---|---|
+  | [[top.tube.fip.proof|Compact spaces]] | open and closed sets, by complements | if open sets cover the space, finitely many of them do | if any finitely many of the closed sets meet, all have a common point |
+  | [[cat.terminal.closed-under-iso.proof|Ends of a category]] | arrows out and arrows in | a copy of an initial object is initial | a copy of a terminal object is terminal |
+  | [[lin.spectral.kernel-image.proof|An operator and its adjoint]] | $T$ and $T^*$, a subspace and its orthogonal complement | $\ker T^*=(\operatorname{im}T)^\perp$ | $\operatorname{im}T^*=(\ker T)^\perp$ |
+  | [[grp.abelian.subgroups-and-quotients-match.proof-through-the-dual|Finite commutative groups]] | a subgroup $H$ and the characters that are $1$ on $H$ | each subgroup is a copy of a quotient | each quotient is a copy of a subgroup |
+  | [[geo.conics.brianchon.proof|Six tangents of a conic]] | points and lines of the plane | six points of a conic: opposite sides of the hexagon meet on one line | six tangents: the lines joining opposite corners pass through one point |
+
+  The mirror is a different thing in each row, and so is its price. Complements and turned arrows are there for every set and every category. In the third row taking the complement twice has to lead back, which holds in finite dimension. In the fourth it is needed that the group is finite and commutative. In the last row one has to know that the tangents of a conic are themselves the points of a conic, and this needs $1+1\ne0$.
+
+  *Where it fails*
+
+  *The mirror image speaks about another world.* Among the natural numbers $0,1,2,\ldots$ there is a smallest one. The mirror image says that there is a largest one, and this is false. It is true for the numbers in reversed order, but that is not the same ordered set. A statement about one thing has a mirror image about the turned thing. Only a statement about all things of a kind gives a new one about all of them, if the turned things are of the same kind. See [[cat.duality.principle]].
+
+  *An assumption is lost on the way.* The integers under addition have the quotient $\mathbb Z/2$ with two elements. But they have no subgroup with two elements, since $x+x=0$ only for $x=0$. The fourth row needs a finite group. See [[grp.abelian.false-quotient-is-a-subgroup-infinite]].
+
+  *Twice round may not lead back.* A vector space $V$ can be turned into the space $V^*$ of its linear functions. Turning twice gives $V^{**}$. If $V$ has infinite dimension, there are elements of $V^{**}$ that come from no vector of $V$. So (b) is false for this mirror. See [[lin.further.false-double-dual]].
+
+  *Not the same*
+
+  Are assumption and conclusion exchanged, or is each of them turned round in its own place? The first is [[tech.ask-for-the-converse]], and it needs a new proof. If only one operation changes its place in a formula, see [[tech.move-it-to-the-other-side]].
+
+  *Try it*
+
+  - [[cat.cancel.epic-rules]]: if $g\circ f$ is epic, then $g$ is epic. The rules for monic arrows are known ([[cat.cancel.monic-rules]]). Which of the two arrows do they speak about, and why is it not the same one?
+  - [[grp.linear.points-and-hyperplanes]]: over a finite field an invertible matrix fixes as many hyperplanes as points. Which matrix treats points as this one treats hyperplanes?
+  - [[comb.matroids.intersection]]: how large can a set be that is independent in two matroids? A formula for unions is known ([[comb.matroids.union]]). What does it mean for a union that an intersection is large?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- cat.cancel.epic-rules
+- cat.cancel.monic-rules
+- cat.duality.principle
+- cat.terminal.closed-under-iso.proof
+- comb.matroids.intersection
+- comb.matroids.union
+- geo.conics.brianchon.proof
+- geo.infinity.duality
+- grp.abelian.false-quotient-is-a-subgroup-infinite
+- grp.abelian.subgroups-and-quotients-match.proof-through-the-dual
+- grp.linear.points-and-hyperplanes
+- lin.further.false-double-dual
+- lin.spectral.kernel-image.proof
+- tech.ask-for-the-converse
+- tech.move-it-to-the-other-side
+- top.tube.fip.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.dualise-the-statement
-  name: Dualise
-  move: Exchange subgroups with quotients, kernels with images, injections with surjections, intersections
-    with joins, ascending with descending, and ask whether the mirrored statement holds.
-  cue: A statement about subgroups whose counterpart for quotients has not been asked, or a construction
-    that starts from the bottom and could start from the top.
+  name: Turn the statement round
+  move: Reverse all arrows, or all inclusions, everywhere at once. A known theorem then becomes a second one.
+  cue: Turning all arrows, or all inclusions, round gives a statement of the same kind.
   instances:
   - grp.nilpotent.central-series
   - grp.nilpotent.frattini-subgroup
@@ -21,11 +96,10 @@ details:
   - grp.series.chain-conditions
   - grp.order.lattice
   near:
-  - tech.pass-to-the-character-group
   - tech.ask-for-the-converse
+  - tech.move-it-to-the-other-side
+  - tech.pass-to-the-character-group
   - tech.carry-over-by-analogy
-requires: []
-references: []
 relations:
 - relation: catalogue-instance
   target: grp.abelian.divisible-group
@@ -46,11 +120,16 @@ relations:
   target: grp.series.chain-conditions
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.ask-for-the-converse
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.carry-over-by-analogy
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
+  target: tech.ask-for-the-converse
+  reason: The converse of "if A, then B" is "if B, then A". The mirror image is "if A turned round, then B turned round".
+    A theorem can have a true mirror image and a false converse.
+- relation: confusable-with
+  target: tech.move-it-to-the-other-side
+  reason: There one operation inside a formula goes from one partner to the other. Here the whole statement is turned
+    round.
+- relation: confusable-with
   target: tech.pass-to-the-character-group
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: This is one special mirror, for finite commutative groups.

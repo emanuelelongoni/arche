@@ -1,0 +1,112 @@
+id: tech.put-in-the-case-that-tells-all
+kind: technique
+cluster: techniques
+status: draft
+title: Put in the case that tells all
+gist: A condition holds for every input. Put in the one input for which it says exactly what is wanted.
+body: |-
+  *What one sees*
+
+  One knows very much and wants something small. A condition is known for all numbers, for all subsets or for all maps, and the claim is about one number, one element or one point. For example, $f^{-1}(f(A))=A$ is known for every subset $A$, and one wants to know whether two different points can have the same image. There are too many cases to look at.
+
+  *The move*
+
+  (a) Write down the condition, and mark what is free in it: "for all $x$", "for every set $A$".
+
+  (b) Write beside it the fact that is wanted.
+
+  (c) Look for an input at which the condition turns into this fact, or into something close to it.
+
+  (d) Check that this input is allowed. It must belong to those for which the condition is known.
+
+  (e) Put it in and read what the condition says.
+
+  The hard step is (c). There are two good questions. Which input makes most of the condition trivial? Try $0$, $1$, $-1$, an inverse, or the same thing twice. And which input knows everything about the thing in question? Try the identity map, a set with one point, all neighbourhoods of a point together, or a letter that satisfies no equation.
+
+  *The same move in different places*
+
+  | | Known for all | The case that is put in | What it says |
+  |---|---|---|---|
+  | [[lin.spaces.subspace-test.proof|A subspace]] | $v+rw$ lies in $S$, for all $v,w$ in the non-empty set $S$ and all numbers $r$ | $w=v$ and $r=-1$ | $0$ lies in $S$ |
+  | [[comb.count.even-odd.proof-by-the-binomial-theorem|Even and odd subsets]] | $(x+y)^n=\sum_k\binom nkx^ky^{n-k}$, here with $n\ge1$ | $x=-1$ and $y=1$ | as many even subsets as odd ones |
+  | [[set.maps.there-and-back.proof|There and back with sets]] | $f^{-1}(f(A))=A$ for every set $A$ | $A=\{x\}$ | only $x$ has the image $f(x)$ |
+  | [[nt.whole.trace-form.proof|A number with trace zero against all]] | $\operatorname{Tr}(\gamma\beta)=0$ for all $\gamma$ in a number field | $\gamma=\beta^{-1}$, if $\beta\ne0$ | $\operatorname{Tr}(1)=0$, which is false, so $\beta=0$ |
+  | [[top.filters.filters-suffice.proof|Continuity, seen by filters]] | if a proper filter converges to $x$, its image converges to $f(x)$ | the filter of all neighbourhoods of $x$ | $f$ is continuous at $x$ |
+  | [[ring.cancel.power-additive.proof|The wrong formula for powers]] | $(a+b)^n=a^n+b^n$ in all commutative rings of characteristic $m$ | a letter $a=X$, and $b=1$, in polynomials | $m$ divides $\binom ni$ for $0<i<n$ |
+
+  In the third, the fifth and the sixth row nothing is lost. From what the case says, taken for all $x$ in the third row, the condition follows for every input. In the second row much is lost, and it does not matter, because only one fact was wanted.
+
+  *Where it fails*
+
+  *The case may not be allowed.* Say that a map $f$ can be cancelled if $f\circ u=f\circ v$ always implies $u=v$. For maps between sets one puts in maps $u,v$ from a set with one point, and it follows that $f$ is one-to-one. Now admit only abelian groups in which every element can be divided by $1,2,3,\ldots$, and the homomorphisms between them. Then the projection from $\mathbb Q$ to $\mathbb Q/\mathbb Z$ can be cancelled, although $0$ and $1$ have the same image. Two homomorphisms from $\mathbb Z$ to $\mathbb Q$ would show the difference. But $\mathbb Z$ is not admitted, since $1$ cannot be divided by $2$ in it. Step (d) fails. See [[cat.cancel.monic-not-injective.witness]].
+
+  *The case may be too special.* Test the formula $(a+b)^3=a^3+b^3$ in the integers modulo $6$. It holds for all $a$ and $b$ there, because each number has the same remainder modulo $6$ as its cube. This does not show that $6$ divides $\binom31=3$. The letter $X$ shows more: in the polynomials modulo $6$ one has $(X+1)^3=X^3+3X^2+3X+1$, and this is not $X^3+1$. See [[ring.cancel.false-one-ring.witness]].
+
+  *Not the same*
+
+  Is no single input enough, and does one need all of them together? See [[tech.look-through-every-map]]. Is the condition known in a few cases, and wanted for all? See [[tech.check-on-generators]]. Is the input chosen so that all terms but one become zero? See the narrower move [[tech.kill-all-but-one]]. Are all maps used together, in place of the thing? See [[tech.replace-a-thing-by-what-it-does]].
+
+  *Try it*
+
+  - [[lin.factor.one-sided]]: it is known for every linear map $S$ on $V$ when $S$ has the form $R\circ T$ with a linear $R$. For which $S$ does this answer the question?
+  - [[cat.terminal.trivial-group]]: from a group $T$ there is exactly one homomorphism to each group. Which group should one look at to see that $T$ has only one element?
+  - [[geo.plane.pappus]]: a statement on parallel lines holds for all points on two lines. Which points does one choose if one wants to know whether $\lambda\mu=\mu\lambda$?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- cat.cancel.monic-not-injective.witness
+- cat.terminal.trivial-group
+- comb.count.even-odd.proof-by-the-binomial-theorem
+- geo.plane.pappus
+- lin.factor.one-sided
+- lin.spaces.subspace-test.proof
+- nt.whole.trace-form.proof
+- ring.cancel.false-one-ring.witness
+- ring.cancel.power-additive.proof
+- set.maps.there-and-back.proof
+- tech.check-on-generators
+- tech.kill-all-but-one
+- tech.look-through-every-map
+- tech.replace-a-thing-by-what-it-does
+- top.filters.filters-suffice.proof
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.put-in-the-case-that-tells-all
+  name: Put in the case that tells all
+  cue: A condition is given for all maps, all sets or all inputs, and one concrete fact is wanted.
+  move: A condition holds for every input. Put in the one input for which it says exactly what is wanted.
+  near:
+  - tech.look-through-every-map
+  - tech.check-on-generators
+  - tech.kill-all-but-one
+  - tech.replace-a-thing-by-what-it-does
+relations:
+- relation: confusable-with
+  target: tech.look-through-every-map
+  reason: There no single map tells enough, and all maps of a family are needed together. Here one input is enough.
+- relation: confusable-with
+  target: tech.check-on-generators
+  reason: That goes the other way. There something is known in a few cases and is wanted for all. Here it is known for
+    all and is used in one.
+- relation: confusable-with
+  target: tech.kill-all-but-one
+  reason: There the input is chosen to make unwanted terms of an equation vanish. That is one good reason to choose an
+    input, and there are others.
+- relation: confusable-with
+  target: tech.replace-a-thing-by-what-it-does
+  reason: There a thing is replaced by all maps into it or out of it. Putting in the identity map is how one gets the
+    thing back.

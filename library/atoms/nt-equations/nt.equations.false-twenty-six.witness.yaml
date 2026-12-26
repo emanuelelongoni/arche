@@ -1,0 +1,55 @@
+id: nt.equations.false-twenty-six.witness
+kind: witness
+cluster: nt-equations
+status: draft
+title: One and twenty-seven
+gist: One plus twenty-six is a cube, but the factor is the cube of an ideal that has no generator.
+body: |-
+  *The example*
+
+  Let $d=26$ and $(x,y)=(3,1)$. Then $1^2+26=3^3$.
+
+  *The check*
+
+  Suppose that $1+\sqrt{-26}=(a+b\sqrt{-26})^3$. Then $1=b(3a^2-26b^2)$. So $b=\pm1$ and $3a^2=26\pm1$. As $25$ is not divisible by $3$, we get $b=1$ and $a=\pm3$. But then the first coefficient is $a^3-78a=\mp207$, and not $1$.
+
+  *What is behind it*
+
+  Let $J=(3,1+\sqrt{-26})$ and $\bar J=(3,1-\sqrt{-26})$. Then
+  $$J\bar J=(9,\,3+3\sqrt{-26},\,3-3\sqrt{-26},\,27)=(3),$$
+  since the ideal contains $9$ and $6$. In $R=\mathbb Z[\sqrt{-26}]$ the quotient $R/J$ has three elements, so $J$ is a prime ideal, and so is $\bar J$. They are different, for an ideal that contains both contains $2$ and $3$. By unique factorisation [[nt.ideals.factorisation]] the ideal $(1+\sqrt{-26})$, which divides $(27)=J^3\bar J^3$, is a product of factors $J$ and $\bar J$. It does not lie in $\bar J$, because otherwise $\bar J$ would contain $2$ and $3$. So it is a power of $J$, and its conjugate is the same power of $\bar J$. Their product is $(27)$, so $(1+\sqrt{-26})=J^3$. But $J$ is not principal. A generator $a+b\sqrt{-26}$ would have the norm $a^2+26b^2=3$, which is impossible.
+
+  *What is true*
+
+  The other solution that the formula gives is $207^2+26=35^3$. If every ideal with a principal cube is principal, then the claim holds [[nt.equations.mordell-family]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.equations.false-twenty-six
+requires:
+- atom: nt.ideals.factorisation
+  capability: apply
+  reason: The ideal with the norm twenty-seven is a product of prime ideals above three.
+relations:
+- relation: contrasts-with
+  target: nt.equations.mordell-family
+  reason: The condition on ideals there makes the claim true.
+parts:
+- id: the-example
+  title: The example
+- id: the-check
+  title: The check
+- id: what-is-behind-it
+  title: What is behind it
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/TwentySix.lean
+  declaration: Arche.Lessons.Next.N5Equations.TwentySix.falseTwentySix
+  scope: 'The claim is refuted by d = 26 and (x, y) = (3, 1), by comparison of coefficients. Also proved is all
+    that is said about J = (3, 1 + √-26): the four generators of the product with the conjugate, which is (3), the
+    quotients with three elements, both ideals prime and different, (1 + √-26) = J³ by unique factorisation and
+    conjugation as in the prose, and J not principal, since no element has the norm 3. The solution 207² + 26 =
+    35³ of the formula is included, and that the claim holds for each d with the condition on ideals, from the certificate
+    of nt.equations.mordell-family.'

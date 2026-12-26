@@ -143,6 +143,7 @@ readings:
       The coefficients are integers without square factors. Say why this may be assumed. Problem: x.nt.places.climb.
 
   - id: what-changes-with-four
+    exists: dev.nt.quadratic.hasse-minkowski.one-new-prime
     question: What changes with four unknowns?
     role: spine
     answer: >-
@@ -156,8 +157,6 @@ readings:
     needs:
       hasse/local-solutions-fit-together: The theorem for three unknowns.
       hasse/what-p-adic-number: Fractions close to given numbers at finitely many places.
-      quadratic/how-form-made-diagonal: Each form can be written without mixed terms.
-      progressions/why-there-no-zero-at: There is a prime in every possible class of remainders.
     atoms: [nt.quadratic.hasse-minkowski, nt.quadratic.representing, nt.quadratic.local]
     shows:
       proofs: [nt.quadratic.representing.proof, nt.quadratic.hasse-minkowski.proof]
@@ -168,9 +167,10 @@ readings:
       witt/when-may-part-cancelled: The same theorem decides whether two forms over the rational numbers are the same. For this one needs to cancel equal parts.
     note: >-
       The question of the opening has the answer *none*. The wrong turn: choose a number that suits at the places $2$, $3$, $7$ and use only these primes. For $x^2+y^2=t=3z^2+7w^2$, up to squares, the first form allows from these primes and their products only $t=1,2$, and the second only $t=3,7$. The places ask, up to squares, for $t>0$, for $t\sim1$ at $3$, for $t\sim3$ at $7$ and for $t\sim2$ or $10$ at $2$. Put $t=2\ell$ with a prime $\ell$. Then $\ell\equiv2$ modulo $3$, $\ell\equiv5$ modulo $7$, and $\ell\equiv1$ or $5$ modulo $8$. The second choice gives $\ell=5$ and $t=10=1+9=3+7$, the first gives $\ell=89$ and $t=178=13^2+3^2=3+7\cdot5^2$. Only the place $\ell$ was not checked, and the law of even numbers settles it. It breaks at the wish to use no new prime. The solution of the whole equation is $x=3$, $y=z=w=1$.
-      Problem: x.nt.places.one-place. Dirichlet's theorem is quoted. Diagonal forms are the starting point; that each form can be made diagonal is quoted from the reading on forms if it exists, and is otherwise proved in the margin. Show the case of four unknowns in full and the step to five as an idea.
+      Problem: x.nt.places.one-place. Dirichlet's theorem is quoted. Diagonal forms are the starting point; that each form can be made diagonal is said in the margin. Show the case of four unknowns in full and the step to five as an idea.
 
   - id: where-principle-fail
+    exists: dev.nt.places.quartic.one-sign-too-many
     question: Where does the principle fail?
     role: spine
     answer: >-
@@ -184,7 +184,6 @@ readings:
     needs:
       hasse/local-solutions-fit-together: The theorem for one equation of degree two in three unknowns.
       hasse/what-all-places-together-know: The product of all signs is one.
-      reciprocity/how-one-see-law-quadratic: A prime factor of $y$ is a square modulo $17$.
     atoms: [nt.places.quartic, nt.places.quartic-symbol, nt.places.selmer, nt.padic.local-global-fails]
     shows:
       proofs: [nt.places.quartic.proof, nt.places.quartic-symbol.proof, nt.places.selmer.proof]

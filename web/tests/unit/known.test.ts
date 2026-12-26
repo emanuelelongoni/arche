@@ -99,6 +99,22 @@ test("somebody who has everything is proposed nothing they have", () => {
   assert.deepEqual(proposals(b, { worth: ones }), []);
 });
 
+test("what was learned here says nothing about what was there before", () => {
+  const mean = (l: number[]) => l.reduce((a, x) => a + x, 0) / l.length;
+  // The first dozen readings of the first subject, read here and answered well, from somebody who had not begun.
+  const first = real.flatMap((r, i) => (r.tree === real[0].tree ? [i] : []));
+  const read = first.slice(0, 12);
+  const rest = first.slice(12);
+  const say = (after: boolean) => believe(real.map((r) => ({ id: r.id, needs: r.needs, tree: r.tree === real[0].tree ? 0 : 1 })), [0, 0], read.map((of) => ({ of, answer: "right", guess: 0.2, ...(after ? { after } : {}) })));
+  const [before, here, nothing] = [say(false), say(true), believe(real.map((r) => ({ id: r.id, needs: r.needs, tree: r.tree === real[0].tree ? 0 : 1 })), [0, 0], [])];
+  const held = (b: typeof here, of: number[]) => mean(of.map((i) => b.held[i]));
+  assert.ok(held(here, read) > 0.85);
+  assert.ok(held(before, rest) > held(nothing, rest) + 0.05);
+  assert.ok(held(here, rest) < held(nothing, rest) + 0.03);
+  // What stands on them is now within reach.
+  assert.ok(mean(rest.filter((i) => real[i].needs.every((j) => read.includes(j))).map((i) => here.edge[i])) > 0.6);
+});
+
 test("what is set aside is not proposed", () => {
   const b = believe(nodes, 0.3, []);
   const [first] = proposals(b, { worth: ones });

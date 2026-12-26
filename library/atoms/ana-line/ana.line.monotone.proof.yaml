@@ -19,6 +19,13 @@ source:
   original: true
 references: []
 proves: ana.line.monotone
+techniques:
+- atom: tech.go-to-the-border
+  citation: Let $s$ be the least upper bound of the terms. Just below $s$, above $s-\varepsilon$, there is a term,
+    and no term is above $s$. As the sequence never goes down, all later terms stay in between.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.line.supremum
   capability: apply

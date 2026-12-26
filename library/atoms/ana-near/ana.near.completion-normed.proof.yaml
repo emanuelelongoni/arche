@@ -25,6 +25,21 @@ source:
   original: true
 references: []
 proves: ana.near.completion-normed
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: New points $y,z$ are limits of old vectors $v_n,w_n$, and $y+z$ is the limit of $v_n+w_n$. The laws
+    hold for the old vectors, and by continuity they hold for the limits.
+  distance: 2
+  span:
+  - s1
+  - s3
+- atom: tech.check-on-generators
+  citation: Each law, such as $(y+z)+u=y+(z+u)$, holds for the old vectors. All others are limits of these and both
+    sides are continuous, so the law holds everywhere.
+  distance: 2
+  span:
+  - s2
+  - s3
 requires:
 - atom: top.compact.extension
   capability: apply

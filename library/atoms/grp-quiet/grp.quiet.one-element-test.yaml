@@ -1,0 +1,19 @@
+id: grp.quiet.one-element-test
+kind: statement
+cluster: grp-quiet
+status: draft
+title: A test with two elements
+gist: A finite group is nilpotent exactly if for any two elements x and y the repeated commutator of y with the
+  same x reaches the identity.
+body: |-
+  Let $G$ be a finite group and $[a,b]=a^{-1}b^{-1}ab$. For $x,y\in G$ let
+  $$y_0=y,\qquad y_{i+1}=[y_i,x]\quad(i\ge0).$$
+  The group $G$ is nilpotent if and only if for all $x,y\in G$ there is an $i$ with $y_i=e$. (M. Zorn, $1936$)
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Commutators with any elements, not only with one, come to an end.

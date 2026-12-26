@@ -1,0 +1,40 @@
+id: prob.walks.false-more-streets.witness
+kind: witness
+cluster: prob-walks
+status: draft
+title: A blind alley at home
+gist: Whoever enters a blind alley comes back at once, so a blind alley at home raises the chance of a return if
+  it is less than one.
+body: |-
+  Let $G$ be the infinite tree in which every vertex has three neighbours. By [[prob.walks.tree]] the chance of a return to $a$ is $\frac12$. Let $G'$ arise from $G$ by a new vertex $b$ and the edge $ab$. A walker who goes from $a$ to $b$ is back at $a$ after the next step. A walker who goes from $a$ to one of the three old neighbours comes back with the chance $\frac12$, as before, since until the return the walk uses only edges of the tree. So on $G'$ the chance of a return is
+  $$\frac14\cdot1+\frac34\cdot\frac12=\frac58>\frac12.$$
+
+  *What is true*
+
+  The number of streets at home times the chance never to come back does not become smaller when streets are added, by [[prob.walks.fewer-streets]]. Here it is $3\cdot\frac12=\frac32$ before and $4\cdot\frac38=\frac32$ after. The blind alley changes both factors and not the product. If the new street does not end at $a$, the number of streets at $a$ stays the same, and then the claim is true.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.walks.false-more-streets
+requires:
+- atom: prob.walks.false-more-streets
+  capability: read
+  reason: This claim is refuted.
+- atom: prob.walks.tree
+  capability: apply
+  reason: It gives the chance of a return in the tree with three streets at every corner.
+- atom: prob.walks.fewer-streets
+  capability: recognise
+  reason: The number that does not fall when streets are added.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/MoreStreets.lean
+  declaration: Arche.Lessons.Next.N12Walks.MoreStreets.more_streets
+  scope: The claim is written out for all graphs, all ways to add one edge with or without a new end, and all walks,
+    and it is refuted by the tree with three streets at every corner and a blind alley at a. The chances 1/2 and
+    1/4 + 3/4 · 1/2 = 5/8 and the products 3/2 before and after are proved for every walk on the two graphs, and
+    such walks are constructed. The tree is the graph of the reduced words in three letters, whose tree property
+    is taken from TauCeti; the chance 1/2 comes from the certificate of prob.walks.tree.

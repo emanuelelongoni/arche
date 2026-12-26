@@ -25,6 +25,17 @@ annotations:
   - Left cancellation, finiteness, and the laws of exponents in a monoid.
   packaging:
   - Direct; the pigeonhole principle on the list of powers.
+techniques:
+- atom: tech.more-things-than-places
+  citation: The $N+1$ powers $a,a^2,\dots,a^{N+1}$ lie in a monoid with $N$ elements, so two of them are equal.
+    Cancelling the shorter one gives a power of $a$ equal to $e$.
+  distance: 1
+  span: whole
+- atom: tech.pigeonhole-on-powers
+  citation: In a finite monoid two powers $a^i=a^j$ with $j<i$ coincide. Cancelling $a^j$ gives $a^{i-j}=e$, and
+    the power just before is the inverse of $a$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.powers-in-a-monoid
   capability: apply

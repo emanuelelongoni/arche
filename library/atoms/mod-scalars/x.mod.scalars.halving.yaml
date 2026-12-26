@@ -1,0 +1,29 @@
+id: x.mod.scalars.halving
+kind: problem
+cluster: mod-scalars
+status: draft
+title: Rules for groups of odd order
+gist: Decide which recipes are rules on a class of finite abelian groups, find their residues, and say which come
+  from an integer.
+body: |-
+  A *rule* on a class of abelian groups assigns to each group $A$ of the class a map $t_A:A\to A$ such that $f\circ t_A=t_B\circ f$ for all homomorphisms $f:A\to B$ between groups of the class.
+
+  (a) In an abelian group of finite odd order each element $a$ has exactly one half, an element $h$ with $2h=a$. Show that $a\mapsto h$ is a rule on the finite abelian groups of odd order. Find its residue $r_n$ for each odd $n\ge1$. Is there an integer $N$ with $h=Na$ in all these groups?
+
+  (b) Each element $a$ of a finite abelian group is in exactly one way a sum $a=b+c$ in which the order of $b$ is a power of $2$ and the order of $c$ is odd. Show that $a\mapsto c$ is a rule on all finite abelian groups. What is its residue $r_{12}$? Does it come from an integer?
+
+  (c) Let $s_A(a)=a$ if $a$ has odd order, and $s_A(a)=0$ otherwise. Is this a rule on all finite abelian groups?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.some-modules
+  capability: apply
+  reason: A rule is found from its values in the cyclic groups.
+exercises:
+- atom: mod.scalars.some-modules
+  capability: apply
+cue: hinted
+difficulty:
+- idea

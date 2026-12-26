@@ -1,0 +1,45 @@
+id: grp.obey.hamilton.proof
+kind: proof
+cluster: grp-obey
+status: draft
+title: Conjugation by i inverts j and keeps its square
+gist: Cancelling in the line gives ij = k and jk = i, so i turns j into its inverse, while it commutes with j^2
+  = i^2.
+body: |-
+  *The argument*
+
+  *Step 1.* From $ijk=k^2$ we cancel $k$ on the right and get $ij=k$. From $ijk=i^2$ we cancel $i$ on the left and get $jk=i$. Together $j\,ij=i$, so $ij=j^{-1}i$ and
+  $$iji^{-1}=j^{-1} .$$
+  But $i$ commutes with $i^2=j^2$. So $j^2=ij^2i^{-1}=(iji^{-1})^2=j^{-2}$, and $z^2=j^4=e$.
+
+  *Step 2.* Let $P$ be the group of part (b), and let $Q=\langle a,b\mid a^2=b^2=(ab)^2\rangle$. In $P$ we have $k=ij$ by Step 1, so $i^2=j^2=(ij)^2$, and there is a homomorphism $Q\to P$ with $a\mapsto i$, $b\mapsto j$. In $Q$ the elements $a,b,ab$ obey the line, since $a\,b\,(ab)=(ab)^2$. So there is a homomorphism $P\to Q$ with $i\mapsto a$, $j\mapsto b$, $k\mapsto ab$ ([[grp.free.von-dyck]]). The two are inverse to each other, as one sees on the generators. By [[grp.free.quaternion-presentation]] the group $Q$ is isomorphic to $Q_8$, where $a$ and $b$ go to $i$ and $j$, and $ab$ goes to $ij=k$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.obey.hamilton
+requires:
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: Two generators with the same square, which is also the square of their product, give the quaternion group.
+relations:
+- relation: uses
+  target: grp.free.von-dyck
+  reason: Homomorphisms in both directions are found by checking relations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From $ijk=k^2$ we cancel $k$ on the right and get $ij=k$.
+  title: The common value has the square e
+- id: s2
+  output: Let $P$ be the group of part (b), and let $Q=\langle a,b\mid a^2=b^2=(ab)^2\rangle$.
+  title: Two generators suffice
+lean:
+  path: lean/Arche/Lessons/Next/N2Obey/Hamilton.lean
+  declaration: Arche.Lessons.Next.N2Obey.Hamilton.hamilton
+  scope: Part (a) for any group, and part (b) with Q8 as the group of the eight real quaternions ±1, ±i, ±j, ±k,
+    where i, j, k go to the elements with the same names; also Hamilton's line itself and the remark on C2 x C2.
+    The steps are those of the prose, with the two inverse homomorphisms between the presentations. The cited presentation
+    of Q8 is proved here from the certified count of the group with a² = b², bab⁻¹ = a⁻¹.

@@ -1,0 +1,21 @@
+id: cat.looks.false-epic
+kind: refuted-claim
+cluster: cat-looks
+status: draft
+title: Is epic the same as surjective on generalised elements?
+gist: It is claimed that an arrow is epic exactly if every arrow into its target comes from an arrow into its source.
+body: |-
+  Let $f:X\to Y$ be an arrow of a category. Then $f$ is epic if and only if for every object $S$ every arrow $S\to Y$ is $f\circ s$ for some $s:S\to X$.
+
+  *Why it is tempting.* Monic means injective on all generalised elements, and for sets epic means surjective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: The claim is about this notion.
+- atom: cat.points.generalised
+  capability: read
+  reason: The elements in the claim are arrows from all objects.

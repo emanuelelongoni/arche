@@ -17,6 +17,18 @@ source:
   original: true
 references: []
 proves: top.filters.compact-uniform
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: Continuity gives an entourage $B_x$ that depends on the point $x$. Finitely many sets $B_{x_k}[x_k]$
+    cover $X$, and the intersection of these $B_{x_k}$ works at all points.
+  distance: 1
+  span: whole
+- atom: tech.go-through-a-third-point
+  citation: Two points $x$ and $x'$ that are close are both close to one centre $x_k$. So $f(x)$ and $f(x')$ are
+    both close to $f(x_k)$, and hence to each other.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: top.filters.uniform-topology
   capability: apply

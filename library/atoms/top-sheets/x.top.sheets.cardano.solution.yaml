@@ -1,0 +1,80 @@
+id: x.top.sheets.cardano.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: What a commutator cannot see
+gist: Along a loop aba⁻¹b⁻¹ every single root of a function comes back, but the roots of the cubic move on by one
+  place.
+body: |-
+  *The answer*
+
+  (a) $z=u+\frac1u$ with $u^3=\frac{w+\sqrt{w^2-4}}2$. (b) $\sqrt3$ ends at $-\sqrt3$, $-\sqrt3$ at $0$, and $0$ at $\sqrt3$. (d) The cube root.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $v$ be a solution of $v^2-wv+1=0$, so $v=\frac{w\pm\sqrt{w^2-4}}2$. Then $v\ne0$ and $v+\frac1v=w$. Let $u^3=v$. By [[top.sheets.cubic]] $z=u+\frac1u$ is a root of $z^3-3z=w$, and the three choices of $u$ give the three roots.
+
+  *Step 2.* Part (b) holds. By the proof of [[top.turns.two-nails]] $a$ exchanges $0$ and $-\sqrt3$, $b$ exchanges $0$ and $\sqrt3$, and $\overline a$ and $\overline b$ do the same as $a$ and $b$. Along $a,b,\overline a,\overline b$ the root $\sqrt3$ goes to $\sqrt3$, $0$, $-\sqrt3$, $-\sqrt3$. The root $-\sqrt3$ goes to $0$, $\sqrt3$, $\sqrt3$, $0$. The root $0$ goes to $-\sqrt3$, $-\sqrt3$, $0$, $\sqrt3$. No root comes back.
+
+  *Step 3.* Part (c) holds. Suppose that there are such $g$ and $h$. The map $w\mapsto\frac{g(w)}{|g(w)|}$ sends loops in $B$ to loops in $S^1$. By [[top.turns.circle-integers]] the number of turns of $g\circ\gamma$ is the sum of those of $g\circ a$, $g\circ b$, $g\circ\overline a$ and $g\circ\overline b$, and this is $0$. By Step 2 of the proof of [[top.sheets.roots-and-logarithms]] there is a closed lift of $g\circ\gamma$, a continuous $\rho:[0,1]\to\mathbb C$ with $\rho(s)^n=g(\gamma(s))$ and $\rho(1)=\rho(0)$. Then $z(s)=h(\gamma(s),\rho(s))$ is continuous, it is a root for $\gamma(s)$ at every time, and $z(1)=z(0)$. So a root comes back along $\gamma$, against (b).
+
+  *Step 4.* Part (d) holds. Along $\gamma$ the function $w^2-4$ makes no turns, by the argument in Step 3 with $g(w)=w^2-4$. So its square root comes back, and with it $v$. If $u$ came back too, then $z=u+\frac1u$ would come back, against (b). $\blacksquare$
+
+  *Remarks*
+
+  With two layers, a root of a function that contains a root, (a) is a formula. It is no accident that two layers are enough here. The commutators of $S_3$ are the three rotations, and these commute.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.cardano
+requires:
+- atom: top.sheets.cubic
+  capability: apply
+  reason: The substitution z=u+1/u.
+- atom: top.turns.two-nails
+  capability: apply
+  reason: The two exchanges of roots.
+- atom: top.sheets.roots-and-logarithms
+  capability: apply
+  reason: A root comes back along a loop exactly if the number of turns is divisible by n.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: The number of turns of a product of loops is the sum.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Each root can be followed in exactly one way.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Cardano's way
+- id: s2
+  output: Part (b) holds.
+  title: All three roots move
+- id: s3
+  output: Part (c) holds.
+  title: One root sign
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Which root moves
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Cardano.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Cardano.cardano
+  scope: Parts (a) to (d). In (a) the three cube roots of (w+s)/2 give exactly the three roots, for either square
+    root s. In (b) the three ends are composed from the exchanges along a and b; the solution of (c) counts the
+    turns of g along the commutator as in the prose. In (d) every continuous choice of the square root along the
+    loop comes back and no continuous choice of the cube root does, and such choices exist. The remark on the commutators
+    of S₃ is not formalised.

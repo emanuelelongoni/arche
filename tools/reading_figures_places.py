@@ -141,3 +141,33 @@ with Fig("stairs", 226) as f:
             assert t * t - n == m * c
             f.line(x + 104, y + 9, x + 104, y + 40, "h")
             f.text(x + 110 if i < 2 else x + 98, y + 30, f"{t}² − {n} = {m} · {c}", "start" if i < 2 else "end", 11)
+
+# ---------------------------------------------------------------- what changes with four unknowns
+page("dev.nt.quadratic.hasse-minkowski.one-new-prime")
+
+with Fig("places", 118) as f:
+    t, places = 10, ("∞", 2, 3, 7, 5)
+    X = lambda j: 34 + 42 * j + (20 if j == 4 else 0)
+    for j, v in enumerate(places):
+        f.text(X(j), 16, str(v), size=13)
+    for y, label, (a, b) in ((48, "_x_² + _y_² = 10_s_²", (1, 1)), (98, "3_z_² + 7_w_² = 10_s_²", (3, 7))):
+        assert all(symbol(a * t, b * t, v) == 1 for v in places[1:])
+        f.text(18, y - 12, label, "start", 12)
+        f.line(18, y, 240, y, "h")
+        for j in range(4):
+            f.dot(X(j), y, "a", 4.6)
+        f.raw(f'<circle class="x" cx="{X(4)}" cy="{y}" r="5"/>')
+
+# ---------------------------------------------------------------- where the principle fails
+page("dev.nt.places.quartic.one-sign-too-many")
+
+with Fig("signs", 62) as f:
+    for j, v in enumerate(("∞", 2, 3, 5, 7, 11, 13, 17, 19)):
+        x = 16 + 25 * j
+        # every solution at 17 has a remainder y that is not a square; elsewhere 17 is a square or y a unit
+        minus = v == 17
+        if minus:
+            assert all(symbol(y, 17, 17) == -1 for y in range(1, 17) if pow(2 * y * y, 4, 17) == 1)
+        f.text(x, 18, str(v), size=13)
+        f.raw(f'<rect x="{x - 8}" y="30" width="16" height="16" rx="2" class="{"a" if minus else "wash"}"/>')
+    f.text(243, 42, "…", size=13)

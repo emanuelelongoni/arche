@@ -1,0 +1,71 @@
+id: x.set.choice.infinite-switch.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: Independent of every finite part
+gist: Whatever the first switches show, the lamp is on with chance one half, and so it would be independent of itself.
+body: |-
+  *The answer*
+
+  (a) In each group of positions that differ at finitely many switches there are two possibilities. (b) The set would be independent of itself. (c) The lamp is on if the number of switches that are up is even, or if it is odd.
+
+  *The argument*
+
+  *Step 1.* Part (c) holds. Start with all switches down and the lamp in one of its two states. Each move changes the lamp, so its state after some moves depends on whether their number is even or odd. Every position is reached by moving each switch that is up once. So the state in the first position decides everything. Both possibilities are perfect wirings, since one move changes the number of switches that are up by one.
+
+  *Step 2.* Part (a) holds. Call two positions close if they differ at finitely many switches only. This is an equivalence relation, and every move stays in one class. Let $K$ be a class and $p\in K$. A position in $K$ is reached from $p$ by moving once each of the finitely many switches where it differs. So a wiring for the positions in $K$ in which every move changes the lamp is determined by the state in $p$, and as in Step 1 both states give one. So for each class there are exactly two such wirings. Choose one of the two for every class. Together they are a perfect wiring.
+
+  *Step 3.* Let $S$ be the set of the positions with the lamp on, and suppose that $S$ has a probability in the sense of (b). Then $P(S\cap Z)=\frac12P(Z)$ for every event $Z$ that is given by the positions of the first $n$ switches. Moving switch $n+1$ is a bijection of the set of all positions to itself. It preserves the probability, because the coin is fair, and it carries $Z$ to $Z$. It exchanges $S$ with its complement. So $S\cap Z$ and $Z\setminus S$ have the same probability.
+
+  *Step 4.* Part (b) holds. The two finite measures $B\mapsto P(S\cap B)$ and $B\mapsto\frac12P(B)$ agree on all events of Step 3. These include the set of all positions, they are closed under intersections, and they generate all events. By [[ana.measure.generator]] the two measures agree on all events, and so also on sets that differ from an event by a part of an event of probability $0$. For $B=S$ this gives $P(S)=\frac12P(S)$, so $P(S)=0$. For the set of all positions it gives $P(S)=\frac12$. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  So already the choice from pairs gives sets that have no probability. As with the socks made of numbers, every rule that names such a wiring names a set that is no event.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.choice.infinite-switch
+requires:
+- atom: prob.limits.zero-one
+  capability: compare
+  reason: The same trick, an event that is independent of itself.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Two finite measures that agree on finite conditions agree on all events.
+- atom: prob.chance.endless
+  capability: apply
+  reason: The probability for an endless row of fair coins.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (c) holds.
+  title: Finitely many switches
+- id: s2
+  output: Part (a) holds.
+  title: Pairs of wirings
+- id: s3
+  output: Let $S$ be the set of the positions with the lamp on, and suppose that $S$ has a probability in the sense
+    of (b).
+  title: One half everywhere
+- id: s4
+  output: Part (b) holds.
+  title: Independent of itself
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Switches.lean
+  declaration: Arche.Lessons.Next.N8Choice.Switches.infinite_switch
+  scope: All three parts, with switches numbered from 0. (a) Each class of positions that differ at finitely many
+    switches has exactly two wirings, every choice of one of the two for each class gives a perfect wiring, and
+    so there is one; (b) for every probability on the sequences that gives 2⁻ⁿ to each word of length n (there is
+    one), the set of positions with the lamp on is not an event, even up to a part of an event of probability 0;
+    (c) with n switches the perfect wirings are the even and the odd one, and they are different. The four steps
+    are those of the prose, with the certified theorem on two measures that agree on a generator, and the invariance
+    under a flip from the certificate for endless tossing. The choice from the pairs is an explicit input in (a),
+    but Lean cannot certify that no more choice is used; the closing remark is not formalised.

@@ -53,6 +53,17 @@ annotations:
   packaging:
   - 'Two cases on $d$. When $d = 1$: transport a known result along a relabelling. When $d > 1$: an invariant
     structure that every generator preserves.'
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: If $\gcd(b-a, n) = 1$, a power of the $n$-cycle sends $a$ to $b$. Renaming the points along this power
+    turns the pair into $(1\,2)$ and $(1\,2\cdots n)$, which generate $S_n$.
+  distance: 2
+  span: whole
+- atom: tech.find-an-invariant-of-the-moves
+  citation: If $d = \gcd(b-a, n) > 1$, both generators carry residue classes modulo $d$ to residue classes, so all
+    their products do. The transposition $(1\,2)$ does not, so it is not reached.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.permutations.power-of-a-cycle
   capability: apply

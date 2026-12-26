@@ -1,0 +1,24 @@
+id: top.sheets.false-alike
+kind: refuted-claim
+cluster: top-sheets
+status: draft
+title: Are all sheets of a connected covering alike?
+gist: False. The three roots of z³-3z=w can be exchanged by loops, but there is no continuous rule that makes another
+  root out of a root.
+body: '**Claim (refuted).** Let $p:E\to X$ be a covering with path connected $E$, and let $e$ and $e''$ be two points
+  of $E$ with $p(e)=p(e'')$. Then there is a homeomorphism $\varphi:E\to E$ with $p\circ\varphi=p$ and $\varphi(e)=e''$.'
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.deck
+  capability: read
+  reason: The symmetries of a covering.
+relations:
+- relation: illuminates
+  target: top.coverings.fibre-action
+  reason: Loops do carry every point of a fibre to every other one.
+- relation: illuminates
+  target: top.coverings.eg-circle-sets
+  reason: The same two exchanges, there for loops of a graph.

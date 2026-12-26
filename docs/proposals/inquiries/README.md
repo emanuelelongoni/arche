@@ -1,4 +1,29 @@
-# Inquiries: four forms to choose from
+# Inquiries: what they are, and forms for them
+
+## Second round: what is a level-2 unit?
+
+26 December 2026, Opus 5.6. After the four forms below the owner asked for the idea itself: what exactly an inquiry is, whether it comes before or after its readings, and what a good order towards a goal is. The answer is in `units/`, as a page with five playable experiments. Nothing there is decided.
+
+**Proposal.** A reading gives an answer. An inquiry is a question that the student holds until they can answer it. It opens before its readings and closes after them. In between the student comes back to it, and each time their answer has changed.
+
+| Idea | Where the readings stand | What the student ends with |
+|---|---|---|
+| A question you carry | between opening and closing | an answer they can defend, and new questions |
+| A laboratory | after | a sentence of their own, which the readings prove |
+| A missing word | after | a definition that they needed |
+| A common thread | before | one idea out of several proofs, used on something new |
+| A chain of problems | only for looking up | a proof that nobody has shown them |
+
+We propose the first as what an inquiry is, and the others as ways to open or close it.
+
+- **Order.** Questions go down from the goal, answers come up. A reading comes first only when the question has words that mean nothing to the student yet.
+- **What the student decides.** Which open question to follow, whether to read or to try again, and whether to take an answer on credit.
+- **What the designs say.** `units/path.py` counts it. With each of the 201 readings as a goal that have at least nine others under them, the median way has 17 readings from 7 inquiries, and the median number of these inquiries that is read whole is 0. Fifteen inquiries need each other in a circle, so they cannot be taken whole in any order.
+- **Checked.** `units/check.mjs` tests the data of the experiments. A script went through all of them in Chromium at 1280 and 390 pixels. No theorem was certified for these texts, and nobody has reviewed them independently.
+
+Build with `node docs/proposals/inquiries/units/build.mjs <folder>` and serve the folder as described below.
+
+# First round: four forms
 
 A proposal with four working trials, 26 December 2026, written by Opus 5.6. Nothing here is on the site. No existing page is changed. The owner chooses a form, or several, before any other inquiry is touched.
 

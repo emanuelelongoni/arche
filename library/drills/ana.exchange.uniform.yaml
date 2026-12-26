@@ -22,10 +22,10 @@ piles:
       the worst place is $\frac12$, and $2^6 = 64$, $2^7 = 128$. For $0 \le x \le \frac9{10}$ the worst place is $\frac9{10}$,
       where $x^{43} \approx 0.0108$ and $x^{44} \approx 0.0097$. The nearer to $1$ one goes, the larger $N$ becomes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.one_number
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples.one_number
+      scope: "Exact least indices 3, 7 and 44 by monotonicity and strict endpoint comparisons."
   - id: ana.exchange.uniform/which-uniform
     marks: {purpose: find-the-worst-place, capability: recognise, about: [ana.exchange.uniform], needs: [real-numbers],
       world: R, load: 3, belief: A factor that vanishes at the bad end always makes the convergence uniform.}
@@ -49,10 +49,10 @@ piles:
       decrease, and their sum is $1 - x^{n + 1} \le 1$. And $\frac{\sin nx}n$ is at most $\frac1n$ in absolute value. The
       other two have a place, depending on $n$, where the value stays away from $0$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.which_uniform
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples.which_uniform
+      scope: "All four sequences converge pointwise to zero on [0,1]. Only the first and third do so uniformly. Includes the 1/(n+1) bound and the quarter witnesses for options two and four."
 - name: detour
   title: What passes to the limit?
   show: 3
@@ -68,10 +68,10 @@ piles:
     explanation: 'Take one $n$ for which all errors are less than $1$. If $|f_n(x)| \le M$ for all $x$, then $|f(x)| \le
       M + 1$ for all $x$. For pointwise convergence it is false: let $f_n(x) = x$ for $|x| \le n$ and $f_n(x) = 0$ elsewhere.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.bounded
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Closure.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure.bounded
+      scope: "A single late map bounds the limit. The pointwise lemma verifies the truncated identity counterexample."
   - id: ana.exchange.uniform/jump-lost
     marks: {purpose: pass-to-the-limit, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 1,
       belief: A uniform limit is continuous only if the maps are.}
@@ -82,10 +82,10 @@ piles:
     explanation: Let $f_n(x) = 0$ for $x < 0$ and $f_n(x) = \frac1n$ for $x \ge 0$. All errors from $0$ are at most $\frac1n$,
       and each $f_n$ jumps at $0$. Uniform limits keep continuity, but they can also gain it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.jump_lost
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Limits.jump_lost
+      scope: "For each positive index the stated step jumps at zero with error at most 1/n. The limit is continuous and convergence uniform, yet continuity is not eventual."
   - id: ana.exchange.uniform/order-of-choice
     marks: {purpose: pass-to-the-limit, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 2,
       belief: Pointwise convergence gives one index that serves for all points.}
@@ -103,10 +103,10 @@ piles:
       somewhere. Uniform convergence would give every $n$ that is large enough. The other lines follow from the ones before.
       The result is false: the limit can jump.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.order_of_choice
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Limits.order_of_choice
+      scope: "Continuous ramps have a discontinuous pointwise limit. For ε = 1 no index works everywhere. The later implications are checked separately."
 - name: words
   title: One number for all
   show: 3
@@ -135,10 +135,10 @@ piles:
       error is less than $\varepsilon$” becomes: there is an $\varepsilon$ such that for each $N$ there are $n \ge N$ and
       $s$ with an error of at least $\varepsilon$. The place may change with $n$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.negation
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Logic.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Logic.negation
+      scope: "Option 2 is equivalent to failure of uniform convergence on any type including the empty type. The accompanying distractors theorem rules out the other three by a moving unit spike."
   - id: ana.exchange.uniform/two-pieces
     marks: {purpose: order-the-words, capability: recognise, about: [ana.exchange.uniform], needs: [], world: R, load: 1}
     form: yesno
@@ -149,10 +149,10 @@ piles:
       places. With infinitely many pieces this fails: $x^n \to 0$ uniformly for $0 \le x \le 1 - \frac1k$, for each $k =
       1, 2, \dots$, but not uniformly for $0 \le x < 1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.two_pieces
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Closure.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure.two_pieces
+      scope: "Take the larger cutoff on two sets covering any domain. The countable_cover lemma proves failure for the specified increasing cover of [0,1)."
   - id: ana.exchange.uniform/product
     marks: {purpose: order-the-words, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 2,
       belief: Uniform convergence respects products as pointwise convergence does.}
@@ -163,7 +163,7 @@ piles:
       \frac{2x}n + \frac1{n^2}$, and at $x = n$ this is more than $2$. If $f$ and $g$ are bounded, the answer is yes. For
       sums it is always yes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/UniformConvergence.lean
-      declaration: Arche.Drills.Items.UniformConvergence.product
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Closure.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure.product
+      scope: "Adding 1/n to the identity gives uniform convergence but squaring fails at x=n. The bounded_products and sums lemmas prove both positive assertions."

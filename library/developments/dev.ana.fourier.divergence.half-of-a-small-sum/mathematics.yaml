@@ -1,0 +1,51 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and "Move the cut"
+  claim: >-
+    For n >= 1 let Q_n be the sum over 1 <= k <= n of (e_{2n-k} - e_{2n+k})/k. Then |Q_n(x)| <= 2 pi for all x, Q_n(0) = 0, and S_{2n} Q_n(0) = 1 + 1/2 + ... + 1/n
+    > ln n.
+  lean:
+    path: lean/Arche/Developments/HalfOfASmallSum/Claim1.lean
+    declaration: Arche.Developments.HalfOfASmallSum.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Was it an accident?"'
+  claim: >-
+    The least upper bound of |S_N f(0)| over all continuous f of period 1 with |f| <= 1 is the integral L_N of |D_N| over [-1/2, 1/2], and L_N >= (4/pi^2)(1 + 1/2
+    + ... + 1/N).
+  lean:
+    path: lean/Arche/Developments/HalfOfASmallSum/Claim2.lean
+    declaration: Arche.Developments.HalfOfASmallSum.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"What does not go wrong", the example'
+  claim: >-
+    The sum over n >= 1 of sin(2 pi n x)/sqrt(n) converges for every real x. There is no continuous function of period 1 whose Fourier coefficients are 1/(2 i sqrt
+    n) for n >= 1, -1/(2 i sqrt|n|) for n <= -1 and 0 for n = 0.
+  lean:
+    path: lean/Arche/Developments/HalfOfASmallSum/Claim3.lean
+    declaration: Arche.Developments.HalfOfASmallSum.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "Not too fast either"
+  claim: >-
+    For N >= 1 we have L_N <= 3 + ln N. For every continuous f of period 1, S_N f(0)/ln N tends to 0 for N -> infinity.
+  lean:
+    path: lean/Arche/Developments/HalfOfASmallSum/Claim4.lean
+    declaration: Arche.Developments.HalfOfASmallSum.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "Rules for computing areas"
+  claim: >-
+    Let Q_n(f) be the sum over finitely many i of w_{n,i} f(x_{n,i}), with different points x_{n,i} in [0,1] for fixed n, and let Q_n(p) be the integral of p over
+    [0,1] for every polynomial p of degree at most n. If the sums over i of |w_{n,i}| are bounded, then Q_n(f) tends to the integral of f for every continuous f on
+    [0,1]. If they are not bounded, there is a continuous f for which Q_n(f) is not bounded.
+  lean:
+    path: lean/Arche/Developments/HalfOfASmallSum/Claim5.lean
+    declaration: Arche.Developments.HalfOfASmallSum.Claim5.certificate
+    scope: To be written.
+    status: open

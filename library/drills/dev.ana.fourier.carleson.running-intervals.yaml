@@ -1,0 +1,138 @@
+owner: dev.ana.fourier.carleson.running-intervals
+piles:
+- name: almost
+  title: Few exceptions
+  show: 2
+  place: after the remark that the proof breaks down for the partial sums
+  note: '*Look at the neighbours, not at the point.* The value of a function at the point itself has no influence on its
+    shares.'
+  items:
+  - id: dev.ana.fourier.carleson.running-intervals/limits-of-averages
+    marks: {purpose: use-almost-every, capability: apply, about: [ana.fourier-pointwise.fejer-lebesgue], needs: [], world: the
+        circle, load: 2, belief: The averages converge to the value of the function at every point.}
+    form: numbers
+    question: For an integrable function $f$ with the period $1$ let $S_Nf$ be the sum of $\hat f(n)e^{2\pi inx}$ over $|n|
+      \le N$, and let $\sigma_Nf = \frac1N(S_0f + \dots + S_{N - 1}f)$. Let $f(x) = 5$ if $x$ is a fraction, and $f(x) =
+      2 + \cos2\pi x$ otherwise. Find the limits of $\sigma_Nf(x)$ for $N \to \infty$ at these points.
+    rows:
+    - $x = 0$
+    - $x = \frac12$
+    - $x = \frac14$
+    answer:
+    - 3
+    - 1
+    - 2
+    explanation: 'The fractions have the length zero. So $f$ has the same shares as $g(x) = 2 + \cos2\pi x$, and $\sigma_Nf
+      = \sigma_Ng$. As $g$ is continuous, the limit is $g(x)$ at every $x$: $3$, $1$ and $2$. It is not $f(x) = 5$, and
+      this is allowed, because these are only points of a set of length zero.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningIntervals.lean
+      declaration: Arche.Drills.Items.RunningIntervals.limits_of_averages
+      scope: To be written.
+  - id: dev.ana.fourier.carleson.running-intervals/which-have-length-zero
+    marks: {purpose: recognise-length-zero, capability: recognise, about: [ana.fourier-pointwise.fejer-lebesgue], needs: [],
+      world: the line, load: 2, belief: A set that has a point in every interval has a positive length.}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers have the length zero?
+    options:
+    - all numbers that can be written with finitely many decimal digits
+    - all irrational numbers between $0$ and $1$
+    - all numbers $a + b\sqrt2$ with whole numbers $a$ and $b$
+    - the union of the intervals from $k$ to $k + \frac1{20k}$, $k = 1, 2, 3, \dots$
+    notes:
+    - ''
+    - ''
+    - Can one write them in a row?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'A set that can be written in a row has the length zero: cover the $k$th point by an interval of the length
+      $\varepsilon 2^{-k}$. This holds for the fractions with a power of ten below. The numbers $a + b\sqrt2$ can be written
+      in a row, too, since the pairs of whole numbers can. The irrational numbers between $0$ and $1$ are what remains of
+      an interval of the length $1$ after a set of length zero is taken away. The union of the intervals contains an interval
+      of the length $\frac1{20}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningIntervals.lean
+      declaration: Arche.Drills.Items.RunningIntervals.which_have_length_zero
+      scope: To be written.
+- name: bound
+  title: Which kind of convergence?
+  show: 3
+  place: after Carleson's theorem
+  note: '*Three questions first.* What is assumed about the function? Which sums are meant, the partial sums or their averages?
+    And is it said for every point, for almost every point, or in the mean?'
+  items:
+  - id: dev.ana.fourier.carleson.running-intervals/which-convergence
+    marks: {purpose: choose-the-right-theorem, capability: recognise, about: [ana.fourier-mean.carleson], needs: [], world: the
+        circle, load: 2, belief: What holds at almost every point holds at every point if the function is continuous.}
+    form: choice
+    many: true
+    question: For an integrable function $f$ with the period $1$ let $S_Nf$ be the sum of $\hat f(n)e^{2\pi inx}$ over $|n|
+      \le N$, and let $\sigma_Nf = \frac1N(S_0f + \dots + S_{N - 1}f)$. Which of these statements are true? (You may use
+      every theorem that you know.)
+    options:
+    - If $f$ is continuous, then $S_Nf(x) \to f(x)$ for every $x$.
+    - If $f$ is continuous, then $S_Nf(x) \to f(x)$ for almost every $x$.
+    - If $f$ is integrable, then $\sigma_Nf(x) \to f(x)$ for almost every $x$.
+    - If $f$ is integrable, then $S_Nf(x) \to f(x)$ for almost every $x$.
+    notes:
+    - ''
+    - ''
+    - ''
+    - What did Kolmogorov find?
+    answer:
+    - 1
+    - 2
+    explanation: 'The Fourier series of a continuous function may diverge at some points, but by Carleson''s theorem only
+      on a set of length zero. The averages of an integrable function come back at almost every point, by the theorem of
+      Fejér and Lebesgue. For the partial sums this is false: Kolmogorov found an integrable function for which they diverge
+      at almost every point.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningIntervals.lean
+      declaration: Arche.Drills.Items.RunningIntervals.which_convergence
+      scope: To be written.
+  - id: dev.ana.fourier.carleson.running-intervals/who-is-hit
+    marks: {purpose: follow-running-intervals, capability: apply, about: [ana.fourier-mean.maximal], needs: [], world: the
+        circle, load: 2, belief: 'If the lengths tend to 0, a point is no longer hit in the end.'}
+    form: numbers
+    question: Intervals run round the circle of the length $1$. The $k$th one has the length $\frac1k$ and begins where
+      the one before has ended; the first begins at $0$. Each contains its beginning and not its end. After the first interval,
+      which are the next three that contain the point $0$? Give their numbers $k$.
+    rows:
+    - second hit
+    - third hit
+    - fourth hit
+    answer:
+    - 2
+    - 4
+    - 11
+    explanation: The $k$th interval ends after the way $1 + \frac12 + \dots + \frac1k$. The point $0$ is reached again at
+      the ways $1, 2, 3$. The second interval begins at the way $1$. The third ends at $\frac{11}6 < 2$ and the fourth at
+      $\frac{25}{12} > 2$. After ten intervals the way is $2.9289\dots$, after eleven $3.0198\dots$. The waiting times grow,
+      but the sum passes every bound, so $0$ is hit again and again.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningIntervals.lean
+      declaration: Arche.Drills.Items.RunningIntervals.who_is_hit
+      scope: To be written.
+  - id: dev.ana.fourier.carleson.running-intervals/small-in-the-mean
+    marks: {purpose: compare-mean-and-points, capability: explain, about: [ana.fourier-mean.maximal], needs: [], world: functions
+        on an interval, load: 3, belief: Small integrals never say anything about single points.}
+    form: yesno
+    question: Let $f_1, f_2, \dots$ be functions on the interval from $0$ to $1$ with $\int_0^1|f_k(x)|^2\,dx \le \frac1{k^2}$
+      for every $k$. Does it follow that $f_k(x) \to 0$ for almost every $x$?
+    answer: true
+    explanation: For $t > 0$ the points with $|f_k(x)| > t$ have at most the length $\frac1{k^2t^2}$. The sum of these lengths
+      is finite. So for large $m$ the points where this happens for some $k \ge m$ have together as little length as one
+      likes. Hence almost every point lies in only finitely many of these sets. With the bound $\frac1k$ in place of $\frac1{k^2}$
+      it would not follow.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningIntervals.lean
+      declaration: Arche.Drills.Items.RunningIntervals.small_in_the_mean
+      scope: To be written.

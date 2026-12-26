@@ -1,0 +1,51 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Multiply instead of adding"'
+  claim: >-
+    Every whole number n with |n| <= 13 is a + 3b + 9c with exactly one choice of a, b, c from -1, 0, 1. The Fourier coefficient at n of (1 + cos 2 pi x)(1 + cos
+    6 pi x)(1 + cos 18 pi x) is 2^{-(|a| + |b| + |c|)} for these n and 0 for all others.
+  lean:
+    path: lean/Arche/Developments/WeighingWithPowersOfThree/Claim1.lean
+    declaration: Arche.Developments.WeighingWithPowersOfThree.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"From finite to infinite"'
+  claim: >-
+    Let 1 <= lambda_1 < lambda_2 < ... be whole numbers with lambda_{k+1} >= 3 lambda_k. Let f be continuous with period 1 and f^(n) = 0 for all n that are not among
+    the lambda_k. Then the sum of |f^(lambda_k)| is at most 2 max|f|. So there is no continuous f with f^(3^k) = 1/(k+1) for k >= 0 and f^(n) = 0 for the other n.
+  lean:
+    path: lean/Arche/Developments/WeighingWithPowersOfThree/Claim2.lean
+    declaration: Arche.Developments.WeighingWithPowersOfThree.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Not smooth"'
+  claim: >-
+    The function f(x), the sum over k >= 0 of 2^{-k} e^{2 pi i 2^k x}, is continuous, and it is not continuously differentiable.
+  lean:
+    path: lean/Arche/Developments/WeighingWithPowersOfThree/Claim3.lean
+    declaration: Arche.Developments.WeighingWithPowersOfThree.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "The same shares, close together"
+  claim: >-
+    For every k >= 0 there are signs such that the sum of +- e^{2 pi i n x} over 0 <= n < 2^k is at most sqrt(2 * 2^k) in absolute value for all x. For all m >= 1
+    and all signs the greatest value of |the sum of +- e^{2 pi i 3^j x} over 0 <= j < m| is at least m/2.
+  lean:
+    path: lean/Arche/Developments/WeighingWithPowersOfThree/Claim4.lean
+    declaration: Arche.Developments.WeighingWithPowersOfThree.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "How many weights?"
+  claim: >-
+    Let A be a set of m positive whole numbers for which the 3^m sums of eps_a a, with eps_a from -1, 0, 1, are all different. Then the sum of |c_a| is at most 2
+    max|f| for f the sum of c_a e^{2 pi i a x} over a in A. If all numbers in A are at most n, then 3^m <= 2 m n + 1. The set {3, 5, 6, 7} does not have this property,
+    and {1, 6, 9} has it.
+  lean:
+    path: lean/Arche/Developments/WeighingWithPowersOfThree/Claim5.lean
+    declaration: Arche.Developments.WeighingWithPowersOfThree.Claim5.certificate
+    scope: To be written.
+    status: open

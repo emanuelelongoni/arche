@@ -1,0 +1,150 @@
+owner: dev.ana.fourier.divergence.half-of-a-small-sum
+piles:
+- name: pieces
+  title: Where does the cut fall?
+  show: 2
+  place: after the remark on patience
+  note: '*List the frequencies first.* A partial sum keeps a frequency or drops it, and nothing in between. Write down which
+    ones are kept before you add.'
+  items:
+  - id: dev.ana.fourier.divergence.half-of-a-small-sum/cut-a-block
+    marks: {purpose: read-a-partial-sum, capability: apply, about: [ana.fourier.divergence], needs: [], world: the circle,
+      load: 1, belief: A partial sum of a small function is small.}
+    form: numbers
+    question: Let $e_n(x) = e^{2\pi inx}$ and $Q = \dfrac{e_3 - e_9}3 + \dfrac{e_4 - e_8}2 + (e_5 - e_7)$. Let $S_NQ$ be
+      the part with the frequencies up to $N$. Find the values at $0$.
+    rows:
+    - $S_6Q(0)$
+    - $S_7Q(0)$
+    - $S_9Q(0)$
+    answer:
+    - 11/6
+    - 5/6
+    - 0
+    explanation: All waves are $1$ at $0$. $S_6$ keeps $e_3$, $e_4$ and $e_5$ with $\frac13 + \frac12 + 1 = \frac{11}6$.
+      $S_7$ keeps $-e_7$ as well. $S_9$ keeps everything, and the terms cancel.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
+      declaration: Arche.Drills.Items.HalfOfASmallSum.cut_a_block
+      scope: To be written.
+  - id: dev.ana.fourier.divergence.half-of-a-small-sum/one-for-all
+    marks: {purpose: put-functions-together, capability: explain, about: [ana.fourier.divergence], needs: [], world: the
+        circle, load: 3, belief: Adding all bad functions gives a function that is bad for every N.}
+    form: yesno
+    question: For every whole number $N \ge 1$ let $f_N$ be a continuous function with period $1$, $|f_N| \le 1$ and $S_Nf_N(0)
+      \ge \frac14\ln N$. ($S_Nf$ is the sum of $\hat f(n)e_n$ over $|n| \le N$, where $e_n(x) = e^{2\pi inx}$ and $\hat
+      f(n) = \int_0^1f(x)e_{-n}(x)\,dx$.) Is there always a number $M$ such that $S_N\bigl(\frac{f_1}1 + \frac{f_2}4 + \frac{f_3}9
+      + \cdots\bigr)(0) \ge \frac14\ln N - M$ for all $N$?
+    answer: false
+    explanation: The function $f_N$ enters the sum only with the factor $\frac1{N^2}$, and $\frac{\ln N}{N^2}$ tends to
+      $0$. So its large partial sum contributes next to nothing. One must take only a few of the $f_N$, with $N$ growing
+      so fast that the factors do not spoil it. And one can choose each $f_M$ as a finite sum of waves with frequencies
+      up to $3M$, say. Then for $N > 3M$ its part at $0$ is only $\frac{f_M(0)}{M^2}$, and all partial sums of the whole
+      series at $0$ stay bounded.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
+      declaration: Arche.Drills.Items.HalfOfASmallSum.one_for_all
+      scope: To be written.
+- name: norms
+  title: How large can it become?
+  show: 3
+  place: after the pause on the averages
+  note: '*Try the function that is worst for this map.* It has the size $1$ and the right sign or direction wherever the
+    map looks.'
+  items:
+  - id: dev.ana.fourier.divergence.half-of-a-small-sum/three-norms
+    marks: {purpose: find-a-norm, capability: apply, about: [ana.fourier.uniform-boundedness], needs: [], world: continuous
+        functions, load: 2, belief: The norm of a sum of values is the sum of the coefficients.}
+    form: numbers
+    question: Let $f$ run through all continuous functions with period $1$, complex values and $|f| \le 1$ everywhere. What
+      is the least upper bound for the size of these numbers?
+    rows:
+    - $3f(0) - 2f(\frac12)$
+    - $\int_0^1f(x)e^{-10\pi ix}\,dx$
+    - $\int_0^1f(x)(1 + \cos2\pi x)\,dx$
+    answer:
+    - 5
+    - 1
+    - 1
+    explanation: For the first take $f(0) = 1$ and $f(\frac12) = -1$. The second is an average of $f(x)e^{-10\pi ix}$, so
+      it is at most $1$, and $f(x) = e^{10\pi ix}$ gives $1$. The third is an average of values of $f$ with the weight $2\cos^2\pi
+      x \ge 0$, whose integral is $1$. So it is at most $1$, and the constant $1$ gives $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
+      declaration: Arche.Drills.Items.HalfOfASmallSum.three_norms
+      scope: To be written.
+  - id: dev.ana.fourier.divergence.half-of-a-small-sum/which-stay-bounded
+    marks: {purpose: decide-by-norms, capability: recognise, about: [ana.fourier.uniform-boundedness], needs: [], world: continuous
+        functions, load: 3, belief: For a continuous function a difference over a short way makes up for every factor.}
+    form: choice
+    many: true
+    question: For which of these sequences of maps are the numbers $T_nf$, $n = 1, 2, 3, \dots$, bounded for *every* continuous
+      function $f \colon [0, 1] \to \mathbb R$?
+    options:
+    - $T_nf = n\bigl(f(\frac1n) - f(0)\bigr)$
+    - $T_nf = n\int_0^{1/n}f(x)\,dx$
+    - $T_nf = \sum_{k = 1}^n\frac1kf(\frac1k)$
+    - $T_nf = 4n\int_0^{1/n}(1 - nx)f(x)\,dx$
+    notes:
+    - How large can it be for $|f| \le 1$?
+    - ''
+    - Try the constant $1$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: By the principle on this page one only has to ask if the norms are bounded. They are $2n$, $1$, $1 + \frac12
+      + \dots + \frac1n$ and $2$. In the last case the factor is large, but the interval is short. For the first and the
+      third the norms are not bounded, so some continuous $f$ has unbounded values. For the third one can take $f(x) = 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
+      declaration: Arche.Drills.Items.HalfOfASmallSum.which_stay_bounded
+      scope: To be written.
+  - id: dev.ana.fourier.divergence.half-of-a-small-sum/without-completeness
+    marks: {purpose: use-completeness, capability: explain, about: [ana.fourier.uniform-boundedness], needs: [], world: finite
+        sums of waves, load: 3, belief: Unbounded norms always give a bad vector.}
+    form: yesno
+    question: Let $P$ be the space of all finite sums of waves $e_n(x) = e^{2\pi inx}$ with the norm $\max|p|$. The maps
+      $p \mapsto S_Np(0)$, where $S_N$ keeps the waves with $|n| \le N$, have norms that are not bounded. Is there a $p$
+      in $P$ for which the numbers $S_Np(0)$ are not bounded?
+    answer: false
+    explanation: For each finite sum $p$ of waves we have $S_Np = p$ from some $N$ on, so the numbers are bounded. This
+      does not contradict the principle, since $P$ is not complete. Its missing limits are the continuous functions, and
+      there bad ones exist.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
+      declaration: Arche.Drills.Items.HalfOfASmallSum.without_completeness
+      scope: To be written.
+- name: unique
+  title: The coefficients are certain
+  show: 1
+  place: after the sketch of Cantor's theorem
+  note: '*Two series, one sum.* If two series of waves have the same sum at every point, subtract them. So one series that
+    you can guess is enough.'
+  items:
+  - id: dev.ana.fourier.divergence.half-of-a-small-sum/which-coefficients
+    marks: {purpose: use-uniqueness, capability: apply, about: [ana.fourier-pointwise.uniqueness], needs: [], world: series
+        of waves, load: 2, belief: Convergence at each point does not determine the coefficients.}
+    form: numbers
+    question: Let $c_n$ be complex numbers with $\displaystyle\lim_{N \to \infty}\sum_{|n| \le N}c_ne^{2\pi inx} = 3 + 4\cos^2(2\pi
+      x)$ for every real $x$. Find these coefficients.
+    rows:
+    - $c_0$
+    - $c_1$
+    - $c_2$
+    answer:
+    - 5
+    - 0
+    - 1
+    explanation: We have $4\cos^2(2\pi x) = 2 + 2\cos4\pi x = 2 + e^{4\pi ix} + e^{-4\pi ix}$. So one such series has $c_0
+      = 5$ and $c_2 = c_{-2} = 1$, and all others $0$. By Cantor's theorem there is no other.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfOfASmallSum.lean
+      declaration: Arche.Drills.Items.HalfOfASmallSum.which_coefficients
+      scope: To be written.

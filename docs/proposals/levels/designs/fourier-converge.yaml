@@ -40,6 +40,7 @@ readings:
   - id: what-happens-at-a-jump
     question: What happens at a jump?
     role: spine
+    exists: dev.ana.fourier.gibbs.getting-worse
     answer: >-
       At the jump itself the partial sums tend to the mean of the two limits, whatever value the function has there. Beside the jump they rise too high, and this does not stop. For the saw that jumps from $-\frac12$ to $\frac12$ the highest value tends to $0.5895\dots$, and the place where it is taken moves towards the jump. The number is $\frac1\pi\int_0^\pi\frac{\sin u}u\,du$, the first arch of one curve. Every jump shows the same excess, in proportion to its height.
     opening: >-
@@ -70,6 +71,7 @@ readings:
   - id: what-can-go-wrong
     question: What can go wrong?
     role: spine
+    exists: dev.ana.fourier.divergence.half-of-a-small-sum
     answer: >-
       For a continuous function the partial sums at one point can grow beyond all bounds. One can write such a function down, from pieces that hide a harmonic sum. And one can see without a formula that it must exist: the maps $f\mapsto S_Nf(0)$ have norms that grow like $\log N$, and in a complete space such maps cannot all stay bounded at every vector. One thing does not go wrong. If a series of waves converges to $0$ at every point, all its coefficients are $0$, even if it was never the series of a function.
     opening: >-
@@ -103,6 +105,7 @@ readings:
   - id: what-if-most-frequencies-missing
     question: What if most frequencies are missing?
     role: tangent
+    exists: dev.ana.fourier.lacunary.weighing-with-powers-of-three
     answer: >-
       Then nothing can go wrong, and nothing can be hidden. If each frequency is at least $q>1$ times the one before, a continuous function made of such waves has shares with a finite sum, at most a multiple of its largest value. So the series converges uniformly. The waves behave almost as if they were independent of each other: for given directions of the shares there is one positive function that feels all of them at once.
     opening: >-
@@ -130,10 +133,11 @@ readings:
   - id: does-it-converge-almost-everywhere
     question: Does the series converge at almost every point?
     role: spine
+    exists: dev.ana.fourier.carleson.running-intervals
     answer: >-
       For the averages of the partial sums yes, for every integrable function: they come back at almost every point. For the partial sums themselves it is a deep theorem, found only in 1966, if the square of the function is integrable. For functions that are only integrable it is false. All questions of this kind have one key: a bound for the size of the set where the largest partial sum is large.
     opening: >-
-      A continuous function can have a Fourier series that runs away at a point. It can do so at very many points. In 1913 Lusin asked whether it can do so on a set that has a positive length. For more than fifty years many expected the answer to be yes. It is no.
+      A continuous function can have a Fourier series that runs away at a point. It can do so at very many points. Can it do so on a set that has a positive length? About 1915 Lusin conjectured that it cannot. For fifty years nobody could prove it, until Carleson did in 1966.
     able:
       - say exactly what "almost every point" allows and what it does not
       - prove convergence almost everywhere from a bound for the largest partial sum

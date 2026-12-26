@@ -634,3 +634,93 @@ if reading("dev.ana.complex.winding.never-a-half"):
         p.curve(snail, 0, 2 * math.pi, "l", 200)
         p.arrow(snail(1.0), snail(1.04), "l")
         p.text(.4, "2"); p.text(1.75, "1"); p.text(-.75 + 1j, "0")
+
+if reading("dev.ana.fourier.gibbs.getting-worse"):
+    saw = lambda n: lambda x: sum(math.sin(2 * math.pi * k * x) / (math.pi * k) for k in range(1, n + 1))
+    with Fig("saw", 200) as f:
+        p = Graph(f, 24, 166, 1080, 240)
+        p.line(0, 0, .205, 0); p.line(0, 0, 0, .62)
+        p.line(0, .5, .205, .295, "h"); p.line(0, .5, .205, .5, "h", DASH)
+        for n, k in ((5, "l"), (10, "l"), (50, "x")):
+            p.curve(saw(n), 0, .2, k, 400)
+        p.text(0, .5, "½", -10); p.text(0, 0, "0", 0, 18); p.text(.2, 0, "0.2", 0, 18)
+
+    with Fig("zoom", 190) as f:
+        p = Graph(f, 24, 158, 54, 220)
+        p.line(0, 0, 4.1, 0); p.line(0, 0, 0, .64); p.line(0, .5, 4.1, .5, "h", DASH)
+        for n, k in ((5, "l"), (10, "l"), (50, "x")):
+            p.curve(lambda s: saw(n)(s / (2 * n)), 0, 4, k, 300)
+        p.text(0, .5, "½", -10)
+        for s in range(5):
+            p.text(s, 0, str(s), 0, 18)
+
+    with Fig("arch", 170) as f:
+        p = Graph(f, 24, 136, 66, 108)
+        sinc = lambda u: math.sin(u) / u if u else 1
+        for k in range(1, 11):
+            a, b = math.pi * (k - 1) / 10, math.pi * k / 10
+            h = max(sinc(b), 0)
+            f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (p.at(a, 0), p.at(a, h), p.at(b, h), p.at(b, 0))) + "Z", "wash")
+            p.line(a, h, b, h, "x"); p.line(a, 0, a, h, "x")
+        p.line(0, 0, 3.3, 0); p.curve(sinc, 0, math.pi)
+        p.text(0, 0, "0", 0, 18); p.text(math.pi, 0, "_π_", 0, 18)
+
+if reading("dev.ana.fourier.divergence.half-of-a-small-sum"):
+    with Fig("blocks", 180) as f:
+        p = Graph(f, 14, 88, 11.6, 62)
+        p.line(0, 0, 20, 0)
+        for k in range(1, 7):
+            p.bar(12 - k, 1 / k, "l"); p.bar(12 + k, -1 / k, "x")
+        p.line(12.5, -1.12, 12.5, 1.2, "h", DASH)
+        for n, dy in ((0, 18), (6, 18), (18, -8)):
+            p.text(n, 0, str(n), 0, dy)
+        p.text(12.5, -1.12, "12", 0, 18)
+
+if reading("dev.ana.fourier.lacunary.weighing-with-powers-of-three"):
+    with Fig("bars", 280) as f:
+        p = Graph(f, 20, 140, 216, 15)
+        p.line(0, 0, 1, 0)
+        p.curve(lambda x: math.prod(1 + math.cos(2 * math.pi * k * x) for k in (1, 3, 9)), 0, 1, "l", 700)
+        p.text(0, 0, "0", 0, 17); p.text(1, 0, "1", 0, 17)
+        q = Graph(f, 128, 252, 8.6, 78)
+        q.line(-14, 0, 14, 0)
+        for used in range(27):
+            signs = (used % 3 - 1, used // 3 % 3 - 1, used // 9 - 1)
+            q.bar(sum(s * k for s, k in zip(signs, (1, 3, 9))), .5 ** sum(map(abs, signs)), "x")
+        for n in (-13, -9, 0, 9, 13):
+            q.text(n, 0, str(n).replace("-", "−"), 0, 18)
+
+    with Fig("rough", 170) as f:
+        p = Graph(f, 20, 100, 216, 36)
+        p.line(0, 0, 1, 0)
+        p.curve(lambda x: sum(2 ** -k * math.cos(2 * math.pi * 2 ** k * x) for k in range(10)), 0, 1, "l", 1024)
+        p.text(0, 0, "0", 0, 60); p.text(1, 0, "1", 0, 60)
+
+if reading("dev.ana.fourier.carleson.running-intervals"):
+    with Fig("running", 250) as f:
+        p = Graph(f, 24, 236, 212, 13.6)
+        p.line(0, 0, 0, 16.4); p.line(1, 0, 1, 16.4)
+        start = 0.0
+        for k in range(1, 17):
+            a, b, y = start % 1, start % 1 + 1 / k, 16.4 - k
+            for u, v in ([(a, b)] if b <= 1 else [(a, 1), (0, b - 1)]):
+                p.line(u, y, v, y, "x")
+            start += 1 / k
+        p.text(0, 0, "0", 0, 14); p.text(1, 0, "1", 0, 14)
+
+    with Fig("largest", 190) as f:
+        p = Graph(f, 130, 160, 220, 112)
+        p.line(-.5, 0, .5, 0)
+
+        def largest(x, top=200):
+            s = best = .25
+            for n in range(1, top + 1):
+                s += 2 * math.sin(math.pi * n / 4) / (math.pi * n) * math.cos(2 * math.pi * n * x)
+                best = max(best, abs(s))
+            return best
+        p.curve(largest, -.5, .5, "x", 800)
+        for u, y, v, z in ((-.5, 0, -.125, 0), (-.125, 1, .125, 1), (.125, 0, .5, 0)):
+            p.line(u, y, v, z, "l")
+        p.line(-.125, 0, -.125, 1, "h", DASH); p.line(.125, 0, .125, 1, "h", DASH)
+        p.text(-.5, 0, "−½", 4, 18); p.text(0, 0, "0", 0, 18); p.text(.5, 0, "½", -4, 18)
+        p.text(0, 1, "1", 0, 18)

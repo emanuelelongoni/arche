@@ -1,0 +1,190 @@
+owner: dev.ana.fourier.gibbs.getting-worse
+piles:
+- name: middle
+  title: The middle
+  show: 2
+  place: after the pause on the word point
+  note: '*Forget the value at the point.* Look what the function does just to the right and just to the left, and go once
+    round the circle if the point is an end of the interval.'
+  items:
+  - id: dev.ana.fourier.gibbs.getting-worse/limits-with-jumps
+    marks: {purpose: sum-at-a-jump, capability: apply, about: [ana.fourier-pointwise.dini], needs: [], world: the circle,
+      load: 1, belief: The sums tend to the value that the function has at the point.}
+    form: numbers
+    question: The function $f$ has the period $1$, with $f(x) = 6$ for $0 \le x \le \frac14$ and $f(x) = 2$ for $\frac14
+      < x < 1$. $S_Nf$ is the sum of $\hat f(n)e^{2\pi inx}$ over $|n| \le N$, with $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$.
+      Find the limits for $N \to \infty$.
+    rows:
+    - $S_Nf(0)$
+    - $S_Nf(\frac18)$
+    - $S_Nf(\frac14)$
+    answer:
+    - 4
+    - 6
+    - 4
+    explanation: At $0$ the function comes from the left with the value $2$ and goes on with $6$. The sums tend to the middle,
+      $4$, although $f(0) = 6$. At $\frac18$ the function is constant nearby, so the sums tend to $6$. At $\frac14$ the
+      middle is $4$ again.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.limits_with_jumps
+      scope: To be written.
+  - id: dev.ana.fourier.gibbs.getting-worse/series-from-the-saw
+    marks: {purpose: find-a-series-by-a-point, capability: apply, about: [ana.fourier-pointwise.dini], needs: [], world: series,
+      load: 2, belief: A function with a jump cannot give the value of a series.}
+    form: numbers
+    question: Let $w$ have the period $1$ with $w(0) = 0$ and $w(x) = \frac12 - x$ for $0 < x < 1$, and let $S_Nw(x) = \displaystyle\sum_{k
+      = 1}^N\frac{\sin2\pi kx}{\pi k}$. It is known that $S_Nw(x) \to w(x)$ for every $x$. Find the number $c$ for which
+      the series $1 - \frac13 + \frac15 - \frac17 + \cdots$ has the sum $c\,\pi$.
+    answer: 1/4
+    explanation: Take $x = \frac14$. Then $\sin\frac{\pi k}2$ is $0$ for even $k$ and $1, -1, 1, \dots$ for $k = 1, 3, 5,
+      \dots$ So $w(\frac14) = \frac14 = \frac1\pi\bigl(1 - \frac13 + \frac15 - \cdots\bigr)$, and the sum is $\frac\pi4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.series_from_the_saw
+      scope: To be written.
+- name: excess
+  title: At a point, or everywhere
+  show: 2
+  place: after the theorem on the excess
+  note: '*Ask what is fixed first.* Read each statement slowly: is the point chosen before the number of waves, or may it
+    depend on this number?'
+  items:
+  - id: dev.ana.fourier.gibbs.getting-worse/what-tends-to-the-saw
+    marks: {purpose: at-each-point-or-uniformly, capability: recognise, about: [ana.fourier-pointwise.gibbs], needs: [],
+      world: the circle, load: 3, belief: 'If a sequence of functions converges at every point, the largest values converge
+        to the largest value.'}
+    form: choice
+    many: true
+    question: Let $w$ have the period $1$ with $w(0) = 0$ and $w(x) = \frac12 - x$ for $0 < x < 1$, and let $S_Nw(x) = \displaystyle\sum_{k
+      = 1}^N\frac{\sin2\pi kx}{\pi k}$. Which statements are true?
+    options:
+    - For every $x$ and every $\varepsilon > 0$ there is an $M$ with $|S_Nw(x) - w(x)| < \varepsilon$ for all $N \ge M$.
+    - For every $\varepsilon > 0$ there is an $M$ with $|S_Nw(x) - w(x)| < \varepsilon$ for all $N \ge M$ and all $x$.
+    - The highest value of $S_Nw$ tends to $\frac12$.
+    - $\displaystyle\int_0^1|S_Nw(x) - w(x)|^2\,dx \to 0$
+    notes:
+    - ''
+    - How large is $S_Nw$ just beside the jump?
+    - How large is $S_Nw$ just beside the jump?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'At each point the sums tend to $w$. But for every large $N$ there is a point beside the jump with $S_Nw(x)
+      > 0.58$, while $w(x) < \frac12$. So the second and the third statement are false. In the mean the error tends to $0$:
+      its square has the integral $\sum_{k > N}\frac1{2\pi^2k^2}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.what_tends_to_the_saw
+      scope: To be written.
+  - id: dev.ana.fourier.gibbs.getting-worse/where-is-the-top
+    marks: {purpose: zoom-with-the-frequency, capability: apply, about: [ana.fourier-pointwise.gibbs], needs: [], world: the
+        circle, load: 2, belief: With more waves the excess becomes lower.}
+    form: numbers
+    question: Let $w$ have the period $1$ with $w(0) = 0$ and $w(x) = \frac12 - x$ for $0 < x < 1$, and let $S_Nw(x) = \displaystyle\sum_{k
+      = 1}^N\frac{\sin2\pi kx}{\pi k}$. For large $N$ the first and highest top of $S_Nw$ to the right of $0$ lies at about
+      $x = \frac1{2N}$. Somebody draws $S_{100}w$ and $S_{800}w$. By which factor must the $x$-direction be stretched more
+      in the second drawing, so that the two tops stand at the same place? And how high is the top in the second drawing,
+      if it is $0.59$ in the first, rounded to two decimals?
+    rows:
+    - the factor
+    - the height
+    answer:
+    - 8
+    - '0.59'
+    explanation: The place of the top moves from about $\frac1{200}$ to about $\frac1{1600}$, which is $8$ times nearer.
+      The height tends to a limit $0.5895\dots$, and it does not go down to $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.where_is_the_top
+      scope: To be written.
+- name: every
+  title: Every jump
+  show: 1
+  place: after the pause on averages
+  note: '*Only the height counts.* Compare the jump with the one of the saw. And remember which kind of average can leave
+    the range of the values and which cannot.'
+  items:
+  - id: dev.ana.fourier.gibbs.getting-worse/excess-of-a-jump
+    marks: {purpose: excess-in-proportion, capability: apply, about: [ana.fourier-pointwise.gibbs], needs: [], world: the
+        circle, load: 2, belief: The excess depends on the height of the function.}
+    form: numbers
+    question: 'A function with period $1$ is constant near $0$ on each side: $3$ to the left and $7$ to the right. It has
+      no other jump, and between the jumps a continuous slope. Let $G = 0.5895\dots$ be the limit of the highest values
+      for a saw that jumps from $-\frac12$ to $\frac12$. To the right of $0$ the highest values of the partial sums near
+      the jump tend to $7 + c\,(G - \frac12)$. Find $c$. And what do the partial sums at $0$ tend to?'
+    rows:
+    - $c$
+    - the limit at $0$
+    answer:
+    - 4
+    - 5
+    explanation: Subtract $4$ times the saw. The rest is continuous, and its partial sums tend to it uniformly. So the excess
+      is $4$ times the excess $G - \frac12$ of the saw. That is about $0.36$. At $0$ the sums tend to the middle.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.excess_of_a_jump
+      scope: To be written.
+- name: variation
+  title: Up and down
+  show: 2
+  place: after the test of Jordan
+  note: '*Add up all rises and falls.* Going to and fro is allowed, even infinitely often, if the total way is finite. Look
+    at the heights of the swings, not at their number.'
+  items:
+  - id: dev.ana.fourier.gibbs.getting-worse/total-way
+    marks: {purpose: measure-the-variation, capability: apply, about: [ana.fourier-pointwise.jordan], needs: [], world: the
+        line, load: 1, belief: The variation is the difference between the largest and the smallest value.}
+    form: numbers
+    question: For a function $v$ on an interval let $V$ be the least number with $\sum|v(x_i) - v(x_{i - 1})| \le V$ for
+      all $x_0 \le x_1 \le \dots \le x_m$ in the interval. Find $V$ on $[0, 1]$.
+    rows:
+    - $\sin2\pi x$
+    - $x^2 - x$
+    - $x^{10}$
+    answer:
+    - 4
+    - 1/2
+    - 1
+    explanation: The sine goes up by $1$, down by $2$ and up by $1$. The second function falls from $0$ to $-\frac14$ and
+      rises to $0$. The third only rises, by $1$ altogether.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.total_way
+      scope: To be written.
+  - id: dev.ana.fourier.gibbs.getting-worse/which-have-bounded-variation
+    marks: {purpose: recognise-bounded-variation, capability: recognise, about: [ana.fourier-pointwise.jordan], needs: [],
+      world: the line, load: 2, belief: A continuous function on a closed interval has bounded variation.}
+    form: choice
+    many: true
+    question: 'Which of these functions on $[-\frac12, \frac12]$, each with the value $0$ at $0$, have bounded variation?
+      (That is: there is a number $V$ with $\sum|v(x_i) - v(x_{i - 1})| \le V$ for all $x_0 \le \dots \le x_m$.)'
+    options:
+    - $\sqrt{|t|}$
+    - $t\sin\frac1t$
+    - $t^2\sin\frac1t$
+    - $\sin\frac1t$
+    notes:
+    - ''
+    - Add up the heights of the swings.
+    - ''
+    - Add up the heights of the swings.
+    answer:
+    - 0
+    - 2
+    explanation: The first falls on one side and rises on the other. The third has the slope $2t\sin\frac1t - \cos\frac1t$,
+      which is at most $2$ in size, so its variation is at most $2$. The second swings between the heights $\frac1{\pi(k
+      + 1/2)}$ with changing signs, and the sum of these heights has no bound. The last one swings between $-1$ and $1$
+      infinitely often.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/GettingWorse.lean
+      declaration: Arche.Drills.Items.GettingWorse.which_have_bounded_variation
+      scope: To be written.

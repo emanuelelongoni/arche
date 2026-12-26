@@ -1,0 +1,29 @@
+id: geo.table.box
+kind: statement
+cluster: geo-table
+status: draft
+title: Four bounces, always of the same length
+gist: From every point of an ellipse a ball can be sent so that it is home after four bounces, and the way always
+  has the length of two diagonals of the box around the ellipse.
+body: |-
+  Let $S$ be the ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $a>b>0$, let $s=\sqrt{a^2+b^2}$, and let $D$ be the ellipse with the half axes $\frac{a^2}s$ and $\frac{b^2}s$ and the same axes. Then $D$ lies inside $S$ and has the same foci.
+
+  (a) The two tangents to $S$ from a point $T$ outside $S$ are perpendicular if and only if $|T|=s$.
+
+  (b) A chord of $S$ is tangent to $D$ if and only if the tangents of $S$ at its ends meet in a point $T$ with $|T|=s$.
+
+  (c) Let $P_0,P_1,P_2,\dots$ be the path of a ball in $S$ whose first line $P_0P_1$ is tangent to $D$. Then $P_4=P_0$, and $P_0P_1P_2P_3$ is a parallelogram with the perimeter $4s$.
+
+  For $a=4$ and $b=3$ the perimeter is $20$, and $D$ has the half axes $3.2$ and $1.8$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.table.caustic
+  capability: read
+  reason: It says what stays the same along a path.
+relations:
+- relation: illuminates
+  target: geo.conics.poncelet
+  reason: One case in which all paths close can be seen without any theory.

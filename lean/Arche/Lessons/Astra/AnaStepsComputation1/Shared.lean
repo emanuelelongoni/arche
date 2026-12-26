@@ -41,7 +41,7 @@ lemma initial (m : ℕ) (a x g : ℕ → ℝ) {j : ℕ} (hj : j < m) :
 
 lemma equation (m : ℕ) (a x g : ℕ → ℝ) (ha : a m = 1) (k : ℕ) :
     lhs m a (solve m a x g) k = g k := by
-  rw [lhs, sum_range_succ,ha,one_smul,solve.eq_def m a x g (k+m), if_neg (by omega),
+  rw [lhs, sum_range_succ,ha,one_smul,solve.eq_def m a x g (k+m), ite_eq_right (by omega),
     Nat.add_sub_cancel]
   simp only [smul_eq_mul]
   rw [← Finset.sum_attach (range m) (fun j => a j * solve m a x g (k+j))]

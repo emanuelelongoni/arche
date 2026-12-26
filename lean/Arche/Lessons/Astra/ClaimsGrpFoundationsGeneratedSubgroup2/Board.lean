@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Fin
@@ -79,14 +80,14 @@ theorem knight_figure (x y : ℤ) (hx : |x| ≤ 3) (hy : |y| ≤ 3) :
     IsLeast {k | Reach (x,y) k} (depth x y) ∧
     depth x y = depth |x| |y| ∧ depth x y = depth y x := by
   have index (z : ℤ) (hz : |z| ≤ 3) : ∃ i, pos i = z := by
-    rw [abs_le] at hz
+    rw [← Int.natCast_natAbs] at hz
     exact ⟨⟨(z+3).toNat,by omega⟩,by simp [pos]; omega⟩
   have cell : (x,y) ∈ ball (depth x y) ∧
       (depth x y = 0 ∨ (x,y) ∉ ball (depth x y - 1)) := by
     obtain ⟨i,rfl⟩ := index x hx
     obtain ⟨j,rfl⟩ := index y hy
     exact table.2.2.2.2.2 i j
-  refine ⟨⟨(mem_ball _ _).mp cell.1,?_⟩, by simp [depth], ?_⟩
+  refine ⟨⟨(mem_ball _ _).mp cell.1,?_⟩, by simp [depth,Int.natAbs_abs], ?_⟩
   · intro k hk
     obtain ⟨l,h,d,eq⟩ := hk
     by_contra! less

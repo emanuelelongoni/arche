@@ -20,7 +20,8 @@ lemma triangular {a : ℝ} (ha : 0 < a) (ha' : a < 1) (b : ℝ) :
     | succ k ih =>
       rw [pow_succ',← mulVec_mulVec,ih]
       ext i
-      fin_cases i <;> simp [G,mulVec,dotProduct,Fin.sum_univ_two,pow_succ] <;> field_simp <;> ring
+      fin_cases i <;> simp [G,mulVec,dotProduct,Fin.sum_univ_two,pow_succ] <;> field_simp
+      ring
   have p := tendsto_pow_atTop_nhds_zero_of_lt_one ha.le ha'
   have q := tendsto_self_mul_const_pow_of_lt_one ha.le ha'
   apply tendsto_pi_nhds.mpr
@@ -36,7 +37,7 @@ lemma paired {G : Mat} (hg : G^2 = (0.6 : ℝ) • (1 : Mat)) : Dies G := by
   have even (y : Vec) : Tendsto (fun k : ℕ => G^(2*k) *ᵥ y) atTop (𝓝 0) := by
     have p := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 0.6)
       (by norm_num : (0.6 : ℝ) < 1)
-    simpa [pow_mul,hg,smul_pow,smul_mulVec] using
+    simpa only [pow_mul,hg,_root_.smul_pow,one_pow,smul_mulVec,one_mulVec,zero_smul] using
       (show Tendsto (fun k : ℕ => (0.6 : ℝ)^k • y) atTop (𝓝 ((0 : ℝ) • y)) from
         p.smul tendsto_const_nhds)
   intro U hU

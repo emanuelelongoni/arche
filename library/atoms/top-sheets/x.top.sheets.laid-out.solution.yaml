@@ -1,0 +1,57 @@
+id: x.top.sheets.laid-out.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: A hexagon with doubled sides
+gist: The six orderings of three sheets form a ring in which a and b alternate, and the rank is seven.
+body: |-
+  *The answer*
+
+  (b) $N$ is a ring of six vertices in which neighbours are joined by two edges, alternately two copies of $a$ and two copies of $b$. The rank is $7$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The covering $q$ has $|P|$ sheets, where $P$ is the group of the permutations of the fibre $F$ over $x$ by loops. Let $e\in F$, let $H$ be its stabiliser in $\pi_1(X,x)$, and let $K$ be the kernel of the action on $F$. By [[top.coverings.fibre-action]] $n$ is the index of $H$, and $|P|$ is the index of $K$. We have $K\subseteq H$, and the indices are finite. So $|P|=n$ exactly if $H=K$. If $H=K$, then $H$ is normal. If $H$ is normal, it is the stabiliser $g^{-1}Hg$ of every point $e\cdot g$, so $H=K$. By [[top.coverings.deck]] this says that $p$ is normal. For $n=2$ the order $|P|$ is a multiple of $2$ and a divisor of $2!$, so it is $2$.
+
+  *Step 2.* The graph in (b) has six vertices, the orderings of $1,2,3$. The permutations $\sigma=(1\,2)$ and $\tau=(2\,3)$ generate $S_3$, so all six orderings are joined. From each vertex an edge $a$ goes to the ordering in which $1$ and $2$ are exchanged, and an edge $a$ comes back from there. So these two vertices are joined by two edges $a$. In the same way each vertex is joined by two edges $b$ to another one. Going on with $a$ and $b$ in turn one passes through all six vertices before one comes back, because $\sigma\tau$ has the order $3$. The covering has $6$ vertices and $6\cdot2=12$ edges. By [[top.coverings.graph-free]] the rank is $12-6+1=7$.
+
+  *Step 3.* Part (c) holds. Let $\sigma=(1\,2)$ for $n\ge2$, and let $\tau=(1\,2\,\dots\,n)$. For $n=1$ take the identity twice. By [[top.coverings.graph-free]] $\pi_1(X)$ is free on $[a]$ and $[b]$. So it acts on $\{1,\dots,n\}$ from the right such that $[a]$ and $[b]$ act by $\sigma$ and $\tau$. This action is transitive. By [[top.coverings.classification]] there is a path connected covering that belongs to the stabiliser of $1$, and its fibre with the action of the loops is isomorphic to $\{1,\dots,n\}$. By [[grp.permutations.two-standard-generators-for-sn]] the two permutations generate $S_n$. So $P$ is the group of all permutations of the fibre, and $N$ has $n!$ sheets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.laid-out
+requires:
+- atom: top.sheets.closure
+  capability: apply
+  reason: The number of sheets is the order of the group of permutations.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Stabilisers and the number of sheets.
+- atom: top.coverings.deck
+  capability: apply
+  reason: Normal coverings.
+- atom: top.coverings.graph-free
+  capability: apply
+  reason: The rank of the fundamental group of a finite graph.
+- atom: top.coverings.classification
+  capability: apply
+  reason: Every subgroup of the group of loops belongs to a covering.
+- atom: grp.permutations.two-standard-generators-for-sn
+  capability: apply
+  reason: Two permutations that generate all.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Its own closure
+- id: s2
+  output: The graph in (b) has six vertices, the orderings of $1,2,3$.
+  title: The hexagon
+- id: s3
+  output: Part (c) holds.
+  title: All permutations

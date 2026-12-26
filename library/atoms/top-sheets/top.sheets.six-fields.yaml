@@ -1,0 +1,40 @@
+id: top.sheets.six-fields
+kind: statement
+cluster: top-sheets
+status: draft
+title: Six fields and six coverings
+gist: Between the functions of w and the functions of u lie as many fields as there are subgroups of S₃, and each
+  belongs to a covering of the plane without two points.
+body: |-
+  Let $L=\mathbb C(u)$ be the field of rational functions in $u$, let $w=u^3+\frac1{u^3}$ and $K=\mathbb C(w)$. Let $G$ be the group of the six substitutions $u\mapsto\omega^ku$ and $u\mapsto\frac{\omega^k}u$ with $\omega=e^{2\pi i/3}$, $k=0,1,2$. Let $g:N\to B$ be the covering of [[top.sheets.cubic]], where $B=\mathbb C\setminus\{2,-2\}$.
+
+  (a) $L/K$ is a Galois extension of degree $6$ with the group $G$, which is isomorphic to $S_3$. There are exactly six fields between $K$ and $L$, and they belong to the six subgroups of $G$:
+
+  | subgroup | field | degree over $K$ |
+  |---|---|---|
+  | the identity | $\mathbb C(u)$ | 6 |
+  | $u,\ \frac1u$ | $\mathbb C(u+\frac1u)$ | 3 |
+  | $u,\ \frac\omega u$ | $\mathbb C(\omega u+\frac1{\omega u})$ | 3 |
+  | $u,\ \frac{\omega^2}u$ | $\mathbb C(\omega^2u+\frac1{\omega^2u})$ | 3 |
+  | $u,\ \omega u,\ \omega^2u$ | $\mathbb C(u^3)$ | 2 |
+  | all six | $\mathbb C(w)$ | 1 |
+
+  (b) For each subgroup $H$ of $G$ the map $N/H\to B$ that $g$ induces is a path connected covering, and its number of sheets is the degree of the field $L^H$ over $K$. For the three subgroups with two elements this covering is isomorphic to $f:E\to B$, $f(z)=z^3-3z$, where $E=\mathbb C\setminus\{1,-1,2,-2\}$. For the subgroup with three elements it is isomorphic to $v\mapsto v+\frac1v$ on $\mathbb C\setminus\{0,1,-1\}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sheets.cubic
+  capability: read
+  reason: The covering with six sheets over the cubic.
+- atom: fld.galois.correspondence
+  capability: read
+  reason: Fields in between and subgroups.
+relations:
+- relation: illuminates
+  target: fld.parameter.riemann-existence
+  reason: The general theorem behind this table.
+- relation: illuminates
+  target: fld.galois.kummer
+  reason: The last step is a cube root.

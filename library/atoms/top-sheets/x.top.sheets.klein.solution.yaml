@@ -1,0 +1,71 @@
+id: x.top.sheets.klein.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: Subgroups with index two
+gist: The three subgroups of index two are given by the parity of m, of n and of m+n, and only the first one is
+  commutative.
+body: |-
+  *The answer*
+
+  (b) There are three. One of them is a torus and the other two are not. (c) No.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write $(m,n)$ for the map $(x,y)\mapsto(x+m,(-1)^my+n)$. Carrying out $(m',n')$ first and then $(m,n)$ gives $(m+m',(-1)^mn'+n)$. If $m\ne0$, the first coordinate of a point changes by at least $1$. If $m=0$ and $n\ne0$, the second one does. So every disc of radius $\frac13$ is moved off itself by all elements except the identity. By [[top.coverings.free-quotient]] the map to $Q$ is a covering, and as $\mathbb R^2$ is simply connected, $\pi_1(Q)\cong K$. We have $(1,0)(0,1)=(1,-1)$ and $(0,1)(1,0)=(1,1)$, so $K$ is not commutative.
+
+  *Step 2.* $K$ has exactly three subgroups of index $2$, the sets of all $(m,n)$ with even $m$, with even $n$ and with even $m+n$. A subgroup of index $2$ is normal, so it is the kernel of a homomorphism $\varphi$ from $K$ onto the group $\mathbb Z/2$. The elements $(1,0)$ and $(0,1)$ generate $K$, since $(m,n)=(0,1)^n(1,0)^m$. So $\varphi$ is determined by its values at them, and there are at most three possibilities besides the trivial homomorphism. The maps $(m,n)\mapsto m$, $(m,n)\mapsto n$ and $(m,n)\mapsto m+n$ modulo $2$ are homomorphisms, since $(-1)^mn'+n\equiv n'+n$. The space $Q$ is path connected, and it has arbitrarily small simply connected open neighbourhoods, the images of discs. So by [[top.coverings.classification]] the path connected coverings correspond to the subgroups up to conjugation, and by [[top.coverings.fibre-action]] the number of sheets is the index. Normal subgroups are conjugate only to themselves. So there are three coverings with two sheets.
+
+  *Step 3.* Exactly the first subgroup $H$ gives a torus. The covering that belongs to a subgroup $H$ has the space $\mathbb R^2/H$. For even $m$ the elements $(m,n)$ are the translations by the vectors of $2\mathbb Z\times\mathbb Z$. The map $(x,y)\mapsto(\frac x2,y)$ carries these to the translations by $\mathbb Z^2$, so $\mathbb R^2/H$ is homeomorphic to the torus $\mathbb R^2/\mathbb Z^2$. The other two subgroups contain $(1,0)$ and $(0,2)$, or $(1,1)$ and $(0,2)$. In both cases the product in one order has the second coordinate less by $4$ than in the other, so the subgroup is not commutative. Its quotient has this subgroup as its fundamental group. The torus has the commutative group $\mathbb Z^2$, by [[top.coverings.examples]].
+
+  *Step 4.* Part (c) holds. For a covering of the torus by $Q$ the group $\pi_1(Q)\cong K$ would be isomorphic to a subgroup of $\mathbb Z^2$, by [[top.coverings.fibre-action]] (b). But $K$ is not commutative. $\blacksquare$
+
+  *Remarks*
+
+  The two other spaces are Klein bottles again. For even $n$ the map $(x,y)\mapsto(x,\frac y2)$ carries the subgroup to $K$. For even $m+n$ one first shifts the plane by $\frac12$ in the direction of $y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.klein
+requires:
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: The covering by the plane and the fundamental group of the quotient.
+- atom: top.coverings.classification
+  capability: apply
+  reason: Coverings correspond to subgroups up to conjugation.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: The number of sheets is the index, and the group above goes injectively to the group below.
+- atom: top.coverings.examples
+  capability: apply
+  reason: The fundamental group of the torus.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The covering
+- id: s2
+  output: $K$ has exactly three subgroups of index $2$, the sets of all $(m,n)$ with even $m$, with even $n$ and
+    with even $m+n$.
+  title: Three subgroups
+  after:
+  - s1
+- id: s3
+  output: Exactly the first subgroup $H$ gives a torus.
+  title: The spaces above
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The torus below
+  after:
+  - s1

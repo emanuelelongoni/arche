@@ -1,0 +1,60 @@
+id: top.sheets.torus-coverings.proof
+kind: proof
+cluster: top-sheets
+status: draft
+title: Finer and coarser squared paper
+gist: A covering with n sheets is the plane modulo a sublattice of index n.
+body: |-
+  *The idea*
+
+  The torus is the plane modulo $\mathbb Z^2$. A subgroup $\Lambda$ forgets some of the translations, and the plane modulo $\Lambda$ is a larger torus that lies over the first one.
+
+  *The argument*
+
+  *Step 1.* The path connected coverings of $T$ with $n$ sheets correspond to the subgroups $\Lambda$ of index $n$ in $\mathbb Z^2$, and there are $\sigma(n)$ of them. We identify $T$ with $\mathbb R^2/\mathbb Z^2$ by $(x,y)\mapsto(e^{2\pi ix},e^{2\pi iy})$. By [[top.coverings.free-quotient]] $\pi_1(T)\cong\mathbb Z^2$, where a loop corresponds to the end of its lift from $0$. Every point of $T$ has arbitrarily small simply connected neighbourhoods. So [[top.coverings.classification]] applies. The group is commutative, so conjugate subgroups are equal. By [[top.coverings.fibre-action]] the number of sheets is the index. By [[grp.sums.count-lattices]] the number of subgroups of index $n$ is $\sigma(n)$.
+
+  *Step 2.* The covering that belongs to $\Lambda$ is $\mathbb R^2/\Lambda\to\mathbb R^2/\mathbb Z^2$, and $\mathbb R^2/\Lambda$ is homeomorphic to $T$. A disc $V$ of radius $\frac13$ is moved off itself by all translations of $\mathbb Z^2$ except $0$. Over the image of $V$ in $T$ lie the images of the sets $V+v$ with $v\in\mathbb Z^2$, one for each coset of $\Lambda$. So the map is a covering with path connected $\mathbb R^2/\Lambda$. The lift of the loop that belongs to $v$, from the class of $0$, ends at the class of $v$. It is closed exactly for $v\in\Lambda$. So by [[top.coverings.fibre-action]] (b) the subgroup of this covering is $\Lambda$. By [[grp.abelian.subgroups-of-free-abelian]] $\Lambda$ has a basis with at most two elements. If the elements of $\Lambda$ were all on one line through $0$, the index would be infinite. So there is a basis $v_1,v_2$, and these vectors are linearly independent over $\mathbb R$. The linear map with $(1,0)\mapsto v_1$ and $(0,1)\mapsto v_2$ carries $\mathbb Z^2$ onto $\Lambda$, and it induces a homeomorphism from $\mathbb R^2/\mathbb Z^2$ to $\mathbb R^2/\Lambda$.
+
+  *Step 3.* Part (b) holds. The three maps are given on the plane by the linear maps $(x,y)\mapsto(2x,y)$, $(x,2y)$ and $(x+y,x-y)$. For such a linear map $A$, which is invertible over $\mathbb R$ and has integers as entries, the map of $\mathbb R^2/\mathbb Z^2$ to itself is the covering of Step 2 with $\Lambda=A\mathbb Z^2$, after the homeomorphism $\mathbb R^2/\mathbb Z^2\to\mathbb R^2/\Lambda$ that $A$ induces. The three subgroups are the sets of the $(a,b)$ with even $a$, with even $b$ and with even $a+b$. They have the index $2$ and are different. As $\sigma(2)=3$, these are all. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.sheets.torus-coverings
+requires:
+- atom: top.coverings.classification
+  capability: apply
+  reason: Coverings correspond to subgroups up to conjugation.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: The plane modulo a lattice, and its fundamental group.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: The number of sheets is the index of the subgroup.
+- atom: grp.sums.count-lattices
+  capability: apply
+  reason: The number of subgroups of index n in the lattice.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: Subgroups of the lattice have a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The path connected coverings of $T$ with $n$ sheets correspond to the subgroups $\Lambda$ of index $n$
+    in $\mathbb Z^2$, and there are $\sigma(n)$ of them.
+  title: Subgroups of the lattice
+- id: s2
+  output: The covering that belongs to $\Lambda$ is $\mathbb R^2/\Lambda\to\mathbb R^2/\mathbb Z^2$, and $\mathbb
+    R^2/\Lambda$ is homeomorphic to $T$.
+  title: The spaces above
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two sheets
+  after:
+  - s1

@@ -1,0 +1,39 @@
+id: top.sheets.false-alike.witness
+kind: witness
+cluster: top-sheets
+status: draft
+title: No root can be made out of another
+gist: A continuous rule would respect both exchanges of roots, and only the identity does.
+body: |-
+  Let $B=\mathbb C\setminus\{2,-2\}$, $E=\mathbb C\setminus\{1,-1,2,-2\}$ and $f(z)=z^3-3z$. By [[top.sheets.polynomials]] $f:E\to B$ is a covering with three sheets, and $E$ is path connected. We show more than is needed. *If $h:E\to\mathbb C$ is continuous and $f(h(z))=f(z)$ for all $z\in E$, then $h(z)=z$ for all $z$.*
+
+  The values of $h$ lie in $E$, because $E$ is the inverse image of $B$. Over $0$ lie the points $0,\sqrt3,-\sqrt3$. By the proof of [[top.turns.two-nails]] the loop $a(s)=2-2e^{2\pi is}$ exchanges $0$ and $-\sqrt3$ and brings $\sqrt3$ back to itself. Let $\widetilde a$ be the lift of $a$ that begins and ends at $\sqrt3$. Then $h\circ\widetilde a$ is a lift of $a$ that begins and ends at $h(\sqrt3)$. Only the lift from $\sqrt3$ is closed, so $h(\sqrt3)=\sqrt3$. The map $h$ and the identity are both lifts of $f:E\to B$ and agree at $\sqrt3$. By [[top.coverings.unique-lift]] they are equal.
+
+  So there is no homeomorphism $\varphi$ as in the claim with $\varphi(0)=\sqrt3$.
+
+  *What is true*
+
+  By [[top.coverings.deck]] the claim holds for all $e$ and $e'$ over one point of a path connected and locally path connected $X$ exactly if the subgroup of the covering is normal. This is the case for every covering with two sheets, since a subgroup of index $2$ is normal, and whenever the fundamental group of $X$ is commutative.
+
+  *Where the argument breaks.* A loop carries the first point to the second. One would like to carry the whole space along this loop. For a point over another place one must first go to the beginning of the loop, and this can be done in different ways. They give the same result only if the loop commutes with the others in its effect on the fibre.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.sheets.false-alike
+requires:
+- atom: top.sheets.polynomials
+  capability: apply
+  reason: The cubic is a covering of the plane without two points.
+- atom: top.turns.two-nails
+  capability: apply
+  reason: The two loops exchange two roots each.
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Two lifts that agree at one point are equal.
+- atom: top.coverings.deck
+  capability: apply
+  reason: The deck transformations are transitive exactly for a normal subgroup.
+parts:
+- id: what-is-true
+  title: What is true

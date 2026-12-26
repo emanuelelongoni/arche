@@ -1,0 +1,51 @@
+id: x.top.sheets.cone.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: Contract over the tip
+gist: Everything can be pulled up to the tip, but a neighbourhood that does not reach the tip projects back to the
+  rings.
+body: |-
+  *The answer*
+
+  (c) One, the identity of $Z$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $z$ be the tip. The maps $h_t(x,u)=(x,u+t(1-u))$ with $0\le t\le1$ lead from the identity of $Z$ to the constant map with the value $z$, and they keep the tip fixed. They are well defined. That they depend continuously on $(x,u,t)$ is clear on $H\times[0,1]\times[0,1]$. It passes to $Z\times[0,1]$. For $H\times[0,1]\times[0,1]$ is compact and $Z\times[0,1]$ is a Hausdorff space, so the map between them is closed, and $Z\times[0,1]$ has the quotient topology. The set $\{z\}$ is a deformation retract, and by [[top.turns.homotopy-invariance]] $Z$ is simply connected. Every loop in any neighbourhood can be contracted in $Z$. So one can take $Z$ itself as the neighbourhood.
+
+  *Step 2.* Part (b) holds. Let $N$ be the set of all points $(x,u)$ with $u<\frac12$. It is open. Let $M\subseteq N$ be a neighbourhood of $(0,0)$. For some $r>0$ it contains all $(x,0)$ with $|x|<r$, so it contains $C_m\times\{0\}$ for some $m$. Let $\alpha$ be the loop in $M$ that runs once around this circle. The map $\pi:N\to H$, $\pi(x,u)=x$, is continuous. If $\alpha$ could be contracted in $M$, then $\pi\circ\alpha$ could be contracted in $H$. By the argument in [[top.sheets.false-universal.witness]] this is impossible.
+
+  *Step 3.* Part (c) holds. Let $p:E\to Z$ be a covering with path connected $E$, which is not empty. The fundamental group of $Z$ is trivial. So by [[top.coverings.fibre-action]] (c) each fibre has exactly one point. A covering with one sheet is a homeomorphism, so $p$ is isomorphic to the identity of $Z$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.cone
+requires:
+- atom: top.sheets.false-universal.witness
+  capability: apply
+  reason: Once around a small ring cannot be contracted among the rings.
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: A space that can be deformed to a point is simply connected.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: The number of sheets is the index of a subgroup.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Up to the tip
+- id: s2
+  output: Part (b) holds.
+  title: Below the tip
+- id: s3
+  output: Part (c) holds.
+  title: Only one covering
+  after:
+  - s1

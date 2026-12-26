@@ -1049,22 +1049,6 @@ van-kampen/what-if-overlap-two-pieces:
   homs/isomorphism: top.loops.prediction uses grp.homs.hom-preserves-structure
   loops-first/how-one-measure-angle-along: top.loops.turn uses top.loops.winding
   van-kampen/what-group-union: top.loops.prediction uses top.loops.chart, and 1 more
-coverings/how-coverings-match-subgroups:
-  coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 4 more
-  loops-first/why-loops-form-group: top.gear.motion uses top.gear.winding, and 1 more
-coverings/where-coverings-come-from:
-  coverings/how-coverings-match-subgroups: top.surfaces.coverings uses top.coverings.classification
-  coverings/what-can-lifted: top.coverings.free-quotient uses top.coverings.homotopy-lifting
-  surfaces/how-surface-cut-open-sewn: top.surfaces.coverings uses top.surfaces.normal-form
-coverings/what-coverings-field-extensions-actions:
-  coset-actions/conjugate-subgroups: grp.actions.coset-actions-isomorphic-iff-conjugate uses grp.actions.stabilisers-conjugate, and 1 more
-  coset-actions/every-transitive-action: grp.actions.coset-actions-isomorphic-iff-conjugate uses grp.actions.coset-action, and 1 more
-  coverings/how-coverings-match-subgroups: top.coverings.classification uses top.coverings.fibre-action, and 2 more
-  coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 2 more
-coverings/what-coverings-for-curved-spaces:
-  coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 2 more
-  coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.criterion, and 2 more
-  riemannian/when-can-every-two-points: geo.riemannian.cartan-hadamard uses geo.riemannian.hopf-rinow, and 1 more
 interchange/what-higher-groups-loops:
   homs/isomorphism: top.interchange.sphere uses grp.foundations.transport-of-structure
   interchange/what-happens-when-two-compositions: top.interchange.higher uses top.interchange.double
@@ -1118,7 +1102,8 @@ fixed-hex/what-can-shared-without-envy:
   homology/what-follows-from-bare-fact: top.simplicial.fair-division uses top.simplicial.sperner, and 1 more
 surfaces/how-one-tell-two-surfaces:
   coverings/how-coverings-match-subgroups: top.surfaces.coverings uses top.coverings.classification
-  coverings/where-coverings-come-from: top.surfaces.classification uses top.coverings.graph-free
+  coverings/what-graph-unfolds-to: top.surfaces.classification uses top.coverings.graph-free
+  coverings/what-loop-does-to-sheets: top.surfaces.coverings uses top.coverings.fibre-action
   euler/why-count-not-depend-on: top.surfaces.few-vertices uses comb.graphs.genus, and 1 more
   surfaces/how-surface-cut-open-sewn: top.surfaces.coverings uses top.surfaces.normal-form
   van-kampen/what-group-union: top.surfaces.classification uses top.surfaces.van-kampen
@@ -1224,7 +1209,8 @@ riemannian/what-neighbouring-geodesics:
   riemannian/what-carrying-direction-round-loop: geo.riemannian.constant uses geo.riemannian.parallel, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.second-variation uses geo.riemannian.exponential
 riemannian/what-curvature-say-about-whole:
-  coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.criterion, and 1 more
+  coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.unique-lift, and 1 more
+  coverings/what-loop-does-to-sheets: geo.riemannian.bonnet-myers uses top.coverings.fibre-action, and 1 more
   riemannian/what-carrying-direction-round-loop: geo.riemannian.bonnet-myers uses geo.riemannian.parallel, and 1 more
   riemannian/what-neighbouring-geodesics: geo.riemannian.bonnet-myers uses geo.riemannian.second-variation, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.bonnet-myers uses geo.riemannian.hopf-rinow, and 4 more
@@ -1335,7 +1321,7 @@ riemann-surfaces/what-one-complex-coordinate-force:
   residues/what-happens-near-hole: geo.riemann-surfaces.algebraic uses ana.complex.removable, and 1 more
 riemann-surfaces/what-counting-branch-points-give:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 1 more
-  coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion, and 1 more
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.monodromy uses top.coverings.fibre-action, and 3 more
   riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-surfaces.canonical uses geo.riemann-surfaces.residues, and 1 more
 riemann-surfaces/what-corrects-count:
   harmonic-forms/complex-splits: geo.riemann-roch.principal-parts uses geo.riemann-roch.dbar
@@ -1362,7 +1348,7 @@ schemes/what-replaces-hausdorff-compact:
   schemes/what-scheme-known-by: geo.schemes.separated uses geo.schemes.fibre-product
   split-ring/many-ideals: geo.schemes.finite uses ring.crt.family
 schemes/what-operatornamespecmathbbz-know-about-primes:
-  coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
@@ -1406,6 +1392,7 @@ curves-on-surface/fans:
   lattice-points/can-set-without-lattice-points: geo.lattice-polytopes.ehrhart uses geo.lattice-polytopes.half-open
 points-and-holes/count-as-trace:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.monodromy uses top.coverings.fibre-action
   elliptic-curves/how-many-points-modulo-prime: nt.elliptic.hasse uses nt.elliptic.frobenius-degrees
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.monodromy uses geo.riemann-surfaces.punctures
 function-limits/why-uniform-convergence-right-notion:

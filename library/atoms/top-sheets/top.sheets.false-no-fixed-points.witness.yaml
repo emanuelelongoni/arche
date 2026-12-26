@@ -1,0 +1,36 @@
+id: top.sheets.false-no-fixed-points.witness
+kind: witness
+cluster: top-sheets
+status: draft
+title: Turn a circle by an irrational angle
+gist: Every orbit comes near every point, so a nonempty open set of orbits contains all of them.
+body: |-
+  Let $\alpha$ be an irrational number, and let $k\in\mathbb Z$ act on $S^1$ by $z\mapsto e^{2\pi ik\alpha}z$. If $k\ne0$, then $k\alpha$ is not an integer, so no point is fixed.
+
+  Let $W$ be a nonempty open set of $S^1/\mathbb Z$. Its inverse image is open and not empty, and by [[nt.approx.kronecker]] it contains a point of every orbit. So $W$ is the whole space. The space of orbits has only two open sets. Its number of points is not finite, because every orbit is countable and the circle is not.
+
+  Suppose that $S^1\to S^1/\mathbb Z$ is a covering. By [[top.coverings.covering]] there is an evenly covered set $U$ that is not empty, so $U$ is the whole space. A sheet over it is a subset of the circle that is homeomorphic to $S^1/\mathbb Z$. But in a subset of the circle with more than one point there are open sets that contain one of two points and not the other. This is a contradiction.
+
+  *What is true*
+
+  If $G$ is finite and $E$ is a Hausdorff space, the claim holds. For $e\in E$ the points $ge$ with $g\in G$ are different, so they have disjoint open neighbourhoods $U_g$. Let $V$ be the intersection of the finitely many sets $g^{-1}U_g$. This is an open neighbourhood of $e$. For $g\ne1$ we have $gV\subseteq U_g$ and $V\subseteq U_1$, so $gV$ and $V$ are disjoint. Now [[top.coverings.free-quotient]] applies.
+
+  *Where the argument breaks.* That $g$ moves the point $e$ gives a neighbourhood of $e$ that $g$ moves off itself. For infinitely many $g$ these neighbourhoods may shrink to the point $e$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.sheets.false-no-fixed-points
+requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: The multiples of an irrational number come near every place modulo 1.
+- atom: top.coverings.covering
+  capability: apply
+  reason: A sheet over an evenly covered set is homeomorphic to it.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: For finite groups its condition is satisfied.
+parts:
+- id: what-is-true
+  title: What is true

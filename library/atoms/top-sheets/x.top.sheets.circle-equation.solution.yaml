@@ -1,0 +1,39 @@
+id: x.top.sheets.circle-equation.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: One logarithm for two functions
+gist: The function p+iq has no zero, and g exists exactly if it has a continuous logarithm.
+body: |-
+  *The answer*
+
+  (b) $p(z)=\operatorname{Re}z$ and $q(z)=\operatorname{Im}z$. (c) There is such a $g$ exactly if $p+iq$ makes no turns around $0$ along any loop in $Y$.
+
+  *The argument*
+
+  *Step 1.* Let $h=p+iq$. There is a continuous $g$ with $p=\cos g$ and $q=\sin g$ if and only if $h$ has a continuous logarithm. We have $(p+iq)(p-iq)=p^2+q^2=1$. So $h$ has no zero, and $p-iq=\frac1h$. If $g$ exists, then $h=\cos g+i\sin g=e^{ig}$, and $ig$ is a logarithm of $h$. Conversely let $h=e^{l}$ with a continuous $l$, and let $g=-il$. Then $p+iq=e^{ig}$ and $p-iq=e^{-ig}$, so $p=\frac{e^{ig}+e^{-ig}}2=\cos g$ and $q=\frac{e^{ig}-e^{-ig}}{2i}=\sin g$.
+
+  *Step 2.* All three parts follow. By [[top.sheets.roots-and-logarithms]] (b) $h$ has a continuous logarithm exactly if $W(h\circ\alpha)=0$ for every loop $\alpha$ in $Y$, which is (c). For a simply connected $Y$ there is always one, by part (c) of the same theorem. For (b) let $p(z)=\operatorname{Re}z$ and $q(z)=\operatorname{Im}z$ on $S^1$. Then $p^2+q^2=1$ and $h(z)=z$. For the loop $\alpha(s)=e^{2\pi is}$ the function $h$ makes one turn. So there is no $g$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.circle-equation
+requires:
+- atom: top.sheets.roots-and-logarithms
+  capability: apply
+  reason: A continuous logarithm exists exactly if no loop makes a turn.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $h=p+iq$.
+  title: One function without a zero
+- id: s2
+  output: All three parts follow.
+  title: The three parts
+  after:
+  - s1

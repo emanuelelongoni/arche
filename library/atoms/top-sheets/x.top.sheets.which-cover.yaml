@@ -1,0 +1,33 @@
+id: x.top.sheets.which-cover
+kind: problem
+cluster: top-sheets
+status: draft
+title: Which of these maps are coverings?
+gist: The exponential map and the cosine on its proper set are coverings, and the exponential map without the point
+  0 is not, though all its fibres are infinite.
+body: |-
+  Each of the following maps is continuous and surjective, and each point has an open neighbourhood that is mapped homeomorphically onto an open set. Which of them are coverings, and with how many sheets?
+
+  (a) $\mathbb C\to\mathbb C\setminus\{0\}$, $z\mapsto e^z$.
+
+  (b) $\mathbb C\setminus\{0\}\to\mathbb C\setminus\{0\}$, $z\mapsto e^z$.
+
+  (c) $\mathbb C\setminus\pi\mathbb Z\to\mathbb C\setminus\{1,-1\}$, $z\mapsto\cos z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Coverings.
+relations:
+- relation: illuminates
+  target: top.coverings.false-local-homeomorphism
+  reason: Another map of this kind, with infinite fibres.
+exercises:
+- atom: top.coverings.sheets
+  capability: apply
+- atom: top.coverings.free-quotient
+  capability: apply
+cue: hinted

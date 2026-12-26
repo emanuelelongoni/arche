@@ -4,71 +4,71 @@
   claim: After n steps each stick is shorter than 1/2^n for n >= 1, so between any two different points of the dust there
     is a point that was cut out. The cuts have the total length 1/4 + 2/16 + 4/64 + ... = 1/2.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim1.lean
-    declaration: Arche.Developments.HalfAStick.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Dust.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust.half_stick
+    scope: "In the middle-cut construction for one half, the stage n stick length is strictly below 1/2^n for positive n, and a point removed at a finite stage separates every pair of distinct surviving points. Both the cut series and the union of cuts have length one half."
 - id: m2
   place: '''The cheapest cover'''
   claim: Let U be the union of all cuts and F the dust in [0,1], and let c(A) be the greatest lower bound of the total lengths
     of finitely many bounded intervals that cover A. Then c(U) = 1 and c(F) = 1/2, while the union of U and F is [0,1] with
     c = 1.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim2.lean
-    declaration: Arche.Developments.HalfAStick.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Dust.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust.prices
+    scope: "The union of all middle cuts has finite-cover price one by density. The closed surviving set has price one half, and their union is the unit interval with price one."
 - id: m3
   place: '''Is everything free now?'''
   claim: Every countable set of real numbers has the outer length 0. For all sets A_1, A_2, ... of real numbers the outer
     length of the union is at most the sum of the outer lengths.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim3.lean
-    declaration: Arche.Developments.HalfAStick.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Outer.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer.countable_and_union
+    scope: "Every countable subset of the real line has Lebesgue outer length zero. Arbitrary sequences of subsets satisfy countable subadditivity, using volume on all sets with values in the extended nonnegative reals."
 - id: m4
   place: '''To cut without loss'', the half line'
   claim: For every real c and every set T of real numbers the outer length of T is the sum of the outer lengths of the part
     of T below c and of the rest.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim4.lean
-    declaration: Arche.Developments.HalfAStick.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Outer.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer.half_line
+    scope: "For every real c the strict lower half-line splits the outer length of any subset additively, without assuming measurability or finiteness of that subset."
 - id: m5
   place: '''What does the proof use'', the pause after the theorem'
   claim: The price c with finitely many intervals satisfies c(A_1 u ... u A_n) <= c(A_1) + ... + c(A_n) for bounded sets,
     but the fractions in [0,1] are a countable union of points with c = 0 and have c = 1.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim5.lean
-    declaration: Arche.Developments.HalfAStick.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Shared.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Shared.certificate
+    scope: "The infimum cost of finite bounded interval covers equals the measure of the closure for bounded sets. Proves finite subadditivity and exhibits the rationals in the unit interval as a sequence of free singletons whose union costs one."
 - id: m6
   place: '''What a measurable set looks like'''
   claim: If A is a set of real numbers with finite outer length that cuts every set without loss, then for every eps > 0
     there is an open set O containing A such that the outer length of O without A is less than eps.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim6.lean
-    declaration: Arche.Developments.HalfAStick.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Outer.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer.open_approximation
+    scope: "A set of finite outer length satisfying the stated cutting identity admits an open superset with arbitrarily small excess outer length. No Borel measurability is imposed."
 - id: m7
   place: '''A dust of any length'''
   claim: Let 0 < s < 1. If in step n one cuts an open interval of length 2(1-s)/4^n out of the middle of each of the 2^(n-1)
     sticks, there is always room, for each stick is more than twice as long as the cut, and what remains in the end has
     the length s.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim7.lean
-    declaration: Arche.Developments.HalfAStick.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Dust.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust.any_length
+    scope: "For every real s strictly between zero and one, the unit stick has 2^n disjoint closed sticks at stage n. Each leaves equal end pieces around the prescribed open middle gap at step n+1 and has length greater than twice that gap. The decreasing intersection is closed and has length s."
 - id: m8
   place: Drill 'free-sets'
   claim: The set of the numbers in [0,1] that have a decimal expansion without the digit 7 has the Lebesgue measure 0.
   lean:
-    path: lean/Arche/Developments/HalfAStick/Claim8.lean
-    declaration: Arche.Developments.HalfAStick.Claim8.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick1/Decimals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals.certificate
+    scope: "All numbers in the unit interval admitting a decimal expansion omitting seven have outer length zero. The existential expansion includes ambiguous endpoints and recurring nines."

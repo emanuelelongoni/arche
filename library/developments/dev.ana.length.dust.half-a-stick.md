@@ -17,7 +17,7 @@ All pieces cut out have together the length
 
 $$\begin{aligned}&\frac14 + \frac2{16} + \frac4{64} + \cdots \\ &\quad= \frac14 + \frac18 + \frac1{16} + \cdots = \frac12 .\end{aligned}$$
 
-What is left at the very end is a kind of dust. No two grains of it hang together: after $n$ steps each stick is shorter than $\frac1{2^n}$, so between any two grains there is a cut at some time. Not the smallest interval has survived. And still, half of the stick was never cut out.
+What is left at the very end is a kind of dust. No two grains of it hang together: after $n \ge 1$ steps each stick is shorter than $\frac1{2^n}$, so between any two grains there is a cut at some time. Not the smallest interval has survived. And still, half of the stick was never cut out.
 
 :::write guess line
 So how long is the dust? Is it $\frac12$, because this is what the cuts have left? Or is it $0$, because there is no piece in it that one could measure? Say what you believe, and why.

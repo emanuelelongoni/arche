@@ -688,14 +688,6 @@ How well can a fraction imitate an irrational number?
 
 ### How does one prove that a number is irrational?
 
-1. **Why is a root an integer or irrational?** 3 atoms.
-   - *Needs, traced:* [Why can a number not be factored in two ways?](#division)
-2. **What about $e$ and $\pi$?** 3 atoms.
-3. **Which numbers are not algebraic?** 5 atoms.
-4. **What did Lindemann and Weierstrass prove?** 2 atoms.
-   - *Needs, traced:* [Why is nothing lost in either direction?](fields.md#galois) · [What is an integral element?](rings.md#integral)
-5. **Why is $\zeta(3)$ irrational?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [How does analysis return to counting?](#pnt)
 No integer lies strictly between $0$ and $1$. If $\alpha$ is a fraction with the denominator $b$, then every number $q\alpha-p$ with integers $p,q$ is a multiple of $\frac1b$. So one looks for such numbers that are not $0$ and as small as one likes. For roots they are powers, and for $e$ and $\pi$ they come from integrals. Each time one of three things is hard. The numbers must be built from integers, they must not be $0$, and they must be small.
 
 *What belongs here.* A reading belongs if it proves that given numbers are irrational, or that they are roots of no polynomial with integer coefficients except $0$, or if it proves a bound that such a proof needs. How well the best fractions imitate a number belongs to the inquiry on continued fractions, and better bounds for algebraic numbers to Thue's theorem.

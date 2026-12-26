@@ -203,12 +203,6 @@ Lay the unit of weight on a rectangle, with a column for each result of the firs
 
 ### When do averages settle down?
 
-1. **What does a variance promise?** 3 atoms.
-   - *Needs, traced:* [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is length for a complicated set?](analysis.md#measure)
-2. **Why does the average of coins converge?** 3 atoms.
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What if one cuts the values and not the domain?](analysis.md#limit-integral)
-3. **Which events of the far future are certain?** 2 atoms.
-   - *Needs, traced:* [How few sets decide a measure?](analysis.md#measure)
 Repeat an experiment independently, always with the same chances, and draw the average after each repetition. All possible histories form a fan of paths. If a single result has a finite mean, counted without sign, almost every path finally stays as close to the mean as one likes. If it has none, almost every path of averages is unbounded. The typical size of the total error does not shrink. For a fair coin it grows like the square root of the number of repetitions, and only the division makes it small.
 
 *What belongs here.* A reading belongs if it asks what happens to an average, or to an event about all repetitions, when their number grows without end. How the error is distributed around the mean belongs to the bell curve, how unlikely a large error is belongs to rare events, and what a single variable or finitely many independent ones do comes before.

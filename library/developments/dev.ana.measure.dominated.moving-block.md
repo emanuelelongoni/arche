@@ -222,5 +222,5 @@ Let $f_n \ge 0$ tend to $f$ at every point, and let $\int f_n\,d\mu$ tend to $\i
 +++ hint
 Look at $f_n + f - |f_n - f|$. Can it be negative?
 +++
-We have $|f_n - f| \le f_n + f$. So $f_n + f - |f_n - f|$ is not negative, and it tends to $2f$. By Fatou $2\int f\,d\mu \le \liminf\bigl(\int f_n\,d\mu + \int f\,d\mu - \int|f_n - f|\,d\mu\bigr) = 2\int f\,d\mu - \limsup\int|f_n - f|\,d\mu$. Subtract. So the errors tend to $0$. If nothing is lost in the total, nothing is lost anywhere.
+From some $n$ on $\int f_n\,d\mu$ is finite, and we look only at these $n$. We have $|f_n - f| \le f_n + f$. So $f_n + f - |f_n - f|$ is not negative, and it tends to $2f$. By Fatou $2\int f\,d\mu \le \liminf\bigl(\int f_n\,d\mu + \int f\,d\mu - \int|f_n - f|\,d\mu\bigr) = 2\int f\,d\mu - \limsup\int|f_n - f|\,d\mu$. Subtract. So the errors tend to $0$. If nothing is lost in the total, nothing is lost anywhere.
 :::

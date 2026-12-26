@@ -469,11 +469,6 @@ Nearly, yes. If the step keeps a measure, the whole has a finite size and distan
 
 ### When does the average over time equal the average over space?
 
-1. **Which averages along an orbit converge?** 6 atoms.
-2. **Which digits are typical?** 4 atoms.
-   - *Needs, traced:* [How can every number be given a name in whole numbers?](numbers.md#approximations) · [Why does the average of coins converge?](probability.md#averages-settle) · [Which averages along an orbit converge?](#ergodic) · [How few sets decide a measure?](analysis.md#measure)
-3. **What is stronger than ergodic?** 2 atoms.
-   - *Needs, traced:* [What fills the gaps between functions?](analysis.md#limit-integral) · [How few sets decide a measure?](analysis.md#measure)
 Let a step keep a measure of total size one, and let a function be integrable. For almost every start the averages of the function along the orbit converge. The limit is the average over the space for every such function exactly if the space cannot be divided, that is, if every set that the step does not change has the measure zero or one. For a continuous step on a nonempty compact metric space all starts give one limit for each continuous function, and they do so uniformly, exactly if there is only one invariant mean. Such a fair motion need not forget where it began. To forget is a stronger property, and there are several degrees of it.
 
 *What belongs here.* A reading belongs if it asks what the averages along an orbit do in the long run, or what fair visiting leaves open. Whether and when a point comes back belongs to the inquiry on return. Independent trials belong to probability, and the even spread of a single sequence of numbers belongs to number theory unless a motion explains it. How many orbits one can tell apart belongs to entropy.

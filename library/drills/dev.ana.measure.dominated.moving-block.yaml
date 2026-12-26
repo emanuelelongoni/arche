@@ -27,10 +27,10 @@ piles:
       1)$. Their areas are $1 + \frac1n \cdot n = 2$, and the limit has area $1$. The third ones have the areas $\frac1n$,
       which tend to $0$. The last ones tend to $0$ at every point, and their areas are always $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MovingBlock.lean
-      declaration: Arche.Drills.Items.MovingBlock.how_much_is_lost
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Loss.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Loss.certificate
+      scope: "All four sequences of rectangles, their pointwise limits and exact areas for n ≥ 1, with limiting area minus area of the limit equal to 2, 1, 0 and 3."
   - id: dev.ana.measure.dominated.moving-block/which-inequality
     marks: {purpose: never-more, capability: apply, about: [ana.measure.fatou], needs: [], world: any, load: 2, belief: Area
         can appear in the limit.}
@@ -57,15 +57,15 @@ piles:
     explanation: 'By the theorem it is at most $5$. Each value from $0$ to $5$ occurs: let a part of the area $a$ stay where
       it is, and let a block of area $5 - a$ go away. More than $5$ is impossible.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MovingBlock.lean
-      declaration: Arche.Drills.Items.MovingBlock.which_inequality
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Fatou.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Fatou.certificate
+      scope: "Fatou bound for all measures, including infinite values as candidates. Fixed and escaping unit-width blocks on the real line realize every permitted area from zero to five."
 - name: roof
   title: Is there a roof?
   show: 2
   place: after the three theorems are together
-  note: '*Look for the lowest roof.* At each point take the largest value that any of the functions has there. If even this
+  note: '*Look for the lowest roof.* At each point take the least upper bound of the absolute values that the functions have there. If even this
     function has an infinite area, no roof will do. But then the limit may still be harmless.'
   items:
   - id: dev.ana.measure.dominated.moving-block/find-the-roof
@@ -88,16 +88,16 @@ piles:
     answer:
     - 0
     - 3
-    explanation: The first functions are at most $e^{-x}$. In the fourth case the largest value at $x$ is at most $\frac1{1
+    explanation: The first functions are at most $e^{-x}$. In the fourth case every absolute value at $x$ is at most $\frac1{1
       + x^2}$. For the second sequence, at $x \ge 1$ take a whole number $n$ with $x \le n < x + 1$. The value there is
       $\frac1n$, at least $\frac1{x + 1}$, and this has an infinite area. For the third one $n\,e^{-nx}$ has at $x < 1$,
       for a whole number $n$ between $\frac1{2x}$ and $\frac2x$, a value of at least $\frac1{2x}e^{-2}$, and this has an
       infinite area near $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MovingBlock.lean
-      declaration: Arche.Drills.Items.MovingBlock.find_the_roof
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Find.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Find.certificate
+      scope: "Certifies the four choices and the two obstruction estimates. Proves the cosine supremum bound and refutes attainment at x=1/2, so there the least upper bound is not a largest value."
   - id: dev.ana.measure.dominated.moving-block/roof-or-not
     marks: {purpose: enough-or-needed, capability: apply, about: [ana.measure.dominated], needs: [], world: several, load: 2,
       belief: The common bound is necessary for the limit of the integrals.}
@@ -105,14 +105,14 @@ piles:
     question: The functions $f_n \ge 0$ tend to $0$ at every point of the line, and $\int f_n\,dx$ tends to $0$. Must there
       be a function with a finite integral over all of them?
     answer: false
-    explanation: Let $f_n$ be $\frac1n$ on the interval from $n$ to $n + 1$ and $0$ elsewhere. The areas are $\frac1n$ and
+    explanation: Let $f_n$ be $\frac1n$ for $n \le x < n + 1$ and $0$ elsewhere. The areas are $\frac1n$ and
       tend to $0$. But the lowest roof is $\frac1n$ on each of these intervals, and its area $1 + \frac12 + \frac13 + \cdots$
       is infinite. So a roof is enough, but it is not needed.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MovingBlock.lean
-      declaration: Arche.Drills.Items.MovingBlock.roof_or_not
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Roof.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Roof.certificate
+      scope: "Half-open intervals [n,n+1), with nonnegativity, pointwise and integral limits, the greatest height on each interval and failure of domination via harmonic divergence."
 - name: knob
   title: Turn the knob
   show: 2
@@ -138,10 +138,10 @@ piles:
       1$ this is $6$. For $n = 2$ and $t = \frac12$ it is $2 \cdot 8 = 16$, and an eighth of it is $2$. For $n = 4$ and
       $t = 1$ it is $24$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MovingBlock.lean
-      declaration: Arche.Drills.Items.MovingBlock.knob_values
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Knob.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Knob.certificate
+      scope: "General moment formula for every natural exponent and positive parameter via the Gamma integral. Includes all three answers and the unscaled value 16."
   - id: dev.ana.measure.dominated.moving-block/what-is-missing
     marks: {purpose: slope-under-the-integral, capability: recognise, about: [ana.integrate.false-parameter], needs: [],
       world: several, load: 2, belief: For smooth functions no condition is needed.}
@@ -163,7 +163,7 @@ piles:
       - \frac2x\right)e^{-1} = \frac1{ex}$. For large $x$ this $t$ is as close to $0$ as one likes. So each roof over the
       slopes near $t = 0$ is at least $\frac1{ex}$ for all large $x$, and this has an infinite area.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/MovingBlock.lean
-      declaration: Arche.Drills.Items.MovingBlock.what_is_missing
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock2/Missing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock2.Missing.certificate
+      scope: "Smoothness, slopes, all parameter integrals, different results at zero and the 1/(ex) obstruction to an integrable common bound."

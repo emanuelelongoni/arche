@@ -35,10 +35,10 @@ piles:
       costs its length, however short it is. And if the numbers in $[0, 1]$ that are not fractions were free, then with
       the fractions the whole of $[0, 1]$ would be free.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAStick.lean
-      declaration: Arche.Drills.Items.HalfAStick.free_sets
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Free.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Free.free_sets
+      scope: "All five outer lengths, allowing arbitrary decimal expansions without 7 including tails of nines. Uses a cover by 9^n intervals."
   - id: dev.ana.length.dust.half-a-stick/finite-and-endless
     marks: {purpose: finite-or-endless, capability: apply, about: [ana.length.false-finite-covers], needs: [], world: several,
       load: 2, belief: 'Since fractions are few, one can cover them without covering the rest.'}
@@ -50,10 +50,10 @@ piles:
       intervals, so there would be some space around $x$ that none of them meets. But in this space there are fractions.
       With a sequence of intervals the distances may go to $0$, and then the argument breaks.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAStick.lean
-      declaration: Arche.Drills.Items.HalfAStick.finite_and_endless
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Intervals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Intervals.finite_and_endless
+      scope: "A finite family of closed intervals covering the rationals in [0,1] covers that interval by closure. Companion countable_failure uses rational singletons."
 - name: cuts
   title: Good cuts
   show: 2
@@ -68,7 +68,7 @@ piles:
     question: Somebody claims that the dust of the opening has the outer length $0$. Which is the first line that does not
       follow? Here $F$ is the dust, and after $n$ steps there are $2^n$ sticks of the same length $\ell_n$.
     lines:
-    - After step $n$ every stick is shorter than $\frac1{2^n}$.
+    - After step $n$, for $n \ge 1$, every stick is shorter than $\frac1{2^n}$.
     - So $\ell_n$ goes to $0$.
     - So the total length $2^n\ell_n$ goes to $0$.
     - The dust lies in these sticks, so $\lambda^*(F) \le 2^n\ell_n$ for every $n$.
@@ -78,10 +78,10 @@ piles:
       \frac1{4^n}\right)$, and $2^n\ell_n = \frac12 + \frac1{2^{n+1}}$ goes to $\frac12$. The next line is right as a bound,
       and it gives $\lambda^*(F) \le \frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAStick.lean
-      declaration: Arche.Drills.Items.HalfAStick.where_is_the_gap
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Gap.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Gap.where_is_the_gap
+      scope: "Each positive step has stick length below 2^(-n), tending to zero. Total length equals the stage measure and tends to half, not zero. Verifies the dust bound and exact measure."
   - id: dev.ana.length.dust.half-a-stick/which-sets-cut-well
     marks: {purpose: closed-under-steps, capability: recognise, about: [ana.lebesgue.caratheodory], needs: [], world: any,
       load: 2, belief: All rules for finitely many sets hold for all families of sets.}
@@ -109,10 +109,10 @@ piles:
       side: for $A = B = [0, 1]$ the left side is $1$ and the right side $2$. A union over all points $x$ of the sets that
       contain only $x$ can be any set at all, and the theorem speaks of sequences only.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAStick.lean
-      declaration: Arche.Drills.Items.HalfAStick.which_sets_cut_well
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Cuts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Cuts.which_sets_cut_well
+      scope: "Checks all five alternatives with the Carathéodory criterion. Counterexamples use a repeated interval and a nonmeasurable union of singletons."
 - name: dust
   title: Change the cuts
   show: 2
@@ -139,10 +139,10 @@ piles:
     explanation: In step $n$ there are $2^{n-1}$ cuts, together $\frac1k \cdot \frac1{2^{n+1}}$. All steps together take
       away $\frac1{2k}$. So the dust has the length $1 - \frac1{2k}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAStick.lean
-      declaration: Arche.Drills.Items.HalfAStick.one_over_k
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Dust.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Dust.one_over_k
+      scope: "Explicit middle cuts for real k ≥ 1/2 give length 1 − 1/(2k). Verifies all four equivalences including all positive integer k."
   - id: dev.ana.length.dust.half-a-stick/shrinking-to-nothing
     marks: {purpose: limits-of-sets, capability: apply, about: [ana.measure.continuity], needs: [], world: any, load: 2,
       belief: 'If sets shrink to nothing, their lengths go to zero.'}
@@ -167,7 +167,7 @@ piles:
       of what all have in common, and this is nothing. The first condition gives this at once. The half lines $[n, \infty)$
       are closed, and they have nothing in common, but all of them have infinite length.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAStick.lean
-      declaration: Arche.Drills.Items.HalfAStick.shrinking_to_nothing
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Intervals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Intervals.shrinking
+      scope: "Both sufficient hypotheses follow from finiteness of any term. The hundredth term has index 99. Closed half-lines refute the other options."

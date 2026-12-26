@@ -4,51 +4,51 @@
   claim: For n on (0,1/n), 1 on [n,n+1] and 1/n on [0,n], each 0 elsewhere on the real line, the integral is 1 for every
     n >= 1, and the values tend to 0 at every point.
   lean:
-    path: lean/Arche/Developments/MovingBlock/Claim1.lean
-    declaration: Arche.Developments.MovingBlock.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock1/Blocks.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Blocks.m1
+    scope: "Each of the three stated real blocks has integral one for every positive n and tends to zero at every real point."
 - id: m2
   place: '''One roof over all'''
   claim: The least upper bound over n of each of the three sequences of the opening has an infinite integral over the real
     line.
   lean:
-    path: lean/Arche/Developments/MovingBlock/Claim2.lean
-    declaration: Arche.Developments.MovingBlock.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock1/Roofs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Roofs.m2
+    scope: "Each pointwise supremum over positive indices has infinite nonnegative integral on the line. Uses m1 and dominated convergence by contradiction."
 - id: m3
   place: '''Never more'', the end'
   claim: 'For f_n = -1 on [n,n+1] and 0 elsewhere the inequality of Fatou is false: the integral of the limit is 0 and the
     integrals are -1.'
   lean:
-    path: lean/Arche/Developments/MovingBlock/Claim3.lean
-    declaration: Arche.Developments.MovingBlock.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock1/Blocks.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Blocks.m3
+    scope: "The negative unit block has integral −1 and tends to zero pointwise. Explicitly compares both sides of Fatou’s inequality."
 - id: m4
   place: '''A knob on the integral'''
   claim: For every n >= 0 the integral of x^n e^-x over (0,infinity) is n!, and near t = 1, for t > 1/2, the n-th derivative
     of e^(-tx) in t is at most x^n e^(-x/2) in absolute value.
   lean:
-    path: lean/Arche/Developments/MovingBlock/Claim4.lean
-    declaration: Arche.Developments.MovingBlock.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock1/Gamma.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Gamma.m4
+    scope: "Differentiation under the integral gives the factorial moment for every natural n. On x > 0 and t > 1/2 the absolute nth derivative has the integrable bound x^n exp(−x/2)."
 - id: m5
   place: '''A knob on the integral'', the margin note'
   claim: For each n >= 0 the least upper bound over t > 0 of x^n e^(-tx) is not integrable over (0,infinity).
   lean:
-    path: lean/Arche/Developments/MovingBlock/Claim5.lean
-    declaration: Arche.Developments.MovingBlock.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock1/Gamma.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Gamma.m5
+    scope: "The pointwise supremum for t > 0 is x^n on x > 0 and is not integrable there, including n = 0."
 - id: m6
   place: '''Without a roof'''
   claim: (Scheffe) If f_n >= 0 are measurable and tend to f at every point, and the integrals of f_n tend to the integral
     of f, which is finite, then the integral of |f_n - f| tends to 0.
   lean:
-    path: lean/Arche/Developments/MovingBlock/Claim6.lean
-    declaration: Arche.Developments.MovingBlock.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureDominatedMovingBlock1/Scheffe.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureDominatedMovingBlock1.Scheffe.certificate
+    scope: "Scheffé for measurable nonnegative real functions on any measure space, using extended integrals so initial masses may be infinite. Applies dominated convergence to the minimum."

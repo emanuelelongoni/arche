@@ -24,6 +24,16 @@ import Arche.Lessons.Next.N7Moves.Subsets
 import Arche.Lessons.Next.N7Moves.TimeBehind
 import Arche.Lessons.Next.N7Moves.TwiceAhead
 import Arche.Lessons.Next.N7Moves.Zeckendorf
+import Arche.Lessons.Next.N7Pairs.Coin
+import Arche.Lessons.Next.N7Pairs.Hall
+import Arche.Lessons.Next.N7Pairs.Infinite
+import Arche.Lessons.Next.N7Pairs.Konig
+import Arche.Lessons.Next.N7Pairs.Offers
+import Arche.Lessons.Next.N7Pairs.Ones
+import Arche.Lessons.Next.N7Pairs.Permutation
+import Arche.Lessons.Next.N7Pairs.Refuted
+import Arche.Lessons.Next.N7Pairs.Trees
+import Arche.Lessons.Next.N7Pairs.Triangles
 import Arche.Lessons.Next.N7Series.Backwards
 import Arche.Lessons.Next.N7Series.Branches
 import Arche.Lessons.Next.N7Series.Coins

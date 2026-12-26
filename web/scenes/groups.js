@@ -94,15 +94,16 @@ const TAU = 2 * Math.PI;
 export default {
   setup() {
     const o = this;
-    Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: null, last: MOVES.two.map((_, i) => i) });
+    Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: [], auto: null, long: 850, last: MOVES.two.map((_, i) => i) });
     o.old = o.g;
     o.make = (key) => {
       const now = performance.now();
-      // A press during a move is remembered and made after it.
-      if (o.move && now - o.t0 < 900) {
-        o.waiting = key;
+      // Presses during a move are made after it, all of them and in their order, and faster the more there are.
+      if (o.move) {
+        o.waiting.push(key);
         return;
       }
+      o.long = 850 / (1 + o.waiting.length);
       Object.assign(o, { old: o.g, g: times(MOVES[key], o.g), move: MOVES[key], last: MOVES[key], turn: spin(MOVES[key]), t0: now, key });
     };
     o.turn = spin(MOVES.three);
@@ -134,22 +135,22 @@ export default {
     const o = this;
     const g = o.cv.getContext("2d");
     const ms = performance.now();
-    if (o.move && ms - o.t0 > 900) {
-      Object.assign(o, { old: o.g, move: null });
-      if (o.waiting) {
-        const key = o.waiting;
-        o.waiting = null;
-        o.make(key);
-      }
-    }
+    if (o.move && ms - o.t0 > o.long + 50) Object.assign(o, { old: o.g, move: null });
+    if (!o.move && o.waiting.length) o.make(o.waiting.shift());
     // Whenever a new picture has come up, one move shows what is acted on. After that it waits for the reader.
     const here = Math.round(p);
     if (here !== o.seen && Math.abs(p - here) < 0.06) {
       o.seen = here;
-      if (!still && here < 8) o.make(KEYS[here % 4]);
+      if (!still && here < 8) o.auto = KEYS[here % 4];
+    }
+    // It comes after the moves of the reader.
+    if (o.auto && !o.move) {
+      const key = o.auto;
+      o.auto = null;
+      o.make(key);
     }
     if (!still && !used.groups && !o.move && (p < 0.05 || p > 8.6) && ms - o.t0 > 2200) o.make(KEYS[Math.floor(Math.random() * 4)]);
-    const raw = o.move ? clamp((ms - o.t0) / 850) : 1;
+    const raw = o.move ? clamp((ms - o.t0) / o.long) : 1;
     const t = still ? 1 : ease(raw);
     const lift = Math.sin(Math.PI * t);
 
@@ -251,16 +252,17 @@ const roots = (pen, places, r) => {
   });
 };
 
-const timeline = ({ g, p }, x, y, w) => {
+const timeline = ({ g, o, p }, x, y, w) => {
   const at = (year) => x + 18 + ((w - 36) * (year - 1771)) / 140;
   g.strokeStyle = INK;
   g.lineWidth = 1.5;
   lines(g, [[at(1771), y], [at(1911), y]]);
   g.stroke();
   YEARS.forEach((year) => disc(g, at(year), y, 3, INK));
-  const k = clamp(p - 1, 0, 5);
+  // The last section has two years: the second preface comes with its own paragraph.
+  const k = clamp(p - 1, 0, 5) + (p > 5.9 ? seg(past(o, "later"), -90, 70) : 0);
   const i = Math.floor(k);
-  const now = mix(YEARS[i], YEARS[Math.min(5, i + 1)], ease(k - i));
+  const now = mix(YEARS[i], YEARS[Math.min(6, i + 1)], ease(k - i));
   disc(g, at(now), y, 9, RED);
   label(g, String(Math.round(now)), clamp(at(now), x + 24, x + w - 24), y + 36, 24, RED, 600);
 };

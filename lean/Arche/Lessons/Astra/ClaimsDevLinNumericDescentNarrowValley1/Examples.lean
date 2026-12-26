@@ -1,5 +1,5 @@
 import Mathlib
-namespace Arche.Lessons.Astra.LevelsAboveTreatises.Examples
+namespace Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Examples
 noncomputable section
 
 abbrev Point := ℝ × ℝ
@@ -103,4 +103,4 @@ theorem valley :
   · norm_num [start,cg,A,alpha,along,dot,z₀]
 
 end
-end Arche.Lessons.Astra.LevelsAboveTreatises.Examples
+end Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Examples

@@ -995,7 +995,7 @@ How often it went round, if there is one hole to go round. This whole number can
    - *Needs* [Is there one margin for all points?](#compact): One size of steps for the whole square.
    - *Helped by* [What may one choose freely?](groups.md#free): Words for the ways to hang a picture, on two nails and on more.
    - *Helped by* [What happens when two compositions share a unit?](#interchange): Another proof that loops in a topological group commute, from two products.
-   - *Leads to* [What do the roots do when the coefficients go round a loop?](fields.md#radicals): Loops of the coefficients permute the roots, and for the general polynomial all permutations occur. That is a theorem, fld.parameter.loops.
+   - *Leads to* [What do the roots do when a coefficient goes round a loop?](fields.md#radicals): Loops of the coefficients permute the roots, and for the general polynomial all permutations occur. That is a theorem, fld.parameter.loops.
    - *Leads to* [What is the group of a union?](#van-kampen): The loop $a^2ba^{-2}b^{-1}$ makes no turns in all, and it brings the roots back. Is it caught? The plane without two points can be pulled together to two circles that meet in one point. What is the group of such a union?
    - *Leads to* [What can be lifted?](#coverings): Angles and roots were followed in the same way. What do the two have in common?
    - *Leads to* [What happens when two compositions share a unit?](#interchange): The square again, for spheres in the place of loops.

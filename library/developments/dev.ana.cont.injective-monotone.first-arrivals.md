@@ -110,7 +110,7 @@ On a circle two points [can change places without meeting][^circle]: let them st
 
 ## How many rests?
 
-Back to the runner. If a function goes up, it can fail to be continuous only by jumping. Let us see how it looks at a point $x$. All values to the left are below $f(x)$ or equal to it, so they have a least upper bound, which is at most $f(x)$. All values to the right have a greatest lower bound, which is at least $f(x)$. If the two bounds are equal, $f$ is continuous at $x$. If not, there is a gap of positive length between them, and inside this gap there is at most one value, $f(x)$ itself. For the runner the gap is the time of a rest.
+Back to the runner. If a function goes up, it can fail to be continuous only by jumping. Let us see how it looks at a point $x$ inside the interval. (At an end only one side counts, and for the missing side take $f(x)$ itself.) All values to the left are below $f(x)$ or equal to it, so they have a least upper bound, which is at most $f(x)$. All values to the right have a greatest lower bound, which is at least $f(x)$. If the two bounds are equal, $f$ is continuous at $x$. If not, there is a gap of positive length between them, and inside this gap there is at most one value, $f(x)$ itself. For the runner the gap is the time of a rest.
 
 How many rests can a run have? As many as she likes, one might say, but not infinitely many, since time would run out. But think of [rests of half a minute, a quarter, an eighth][^halves], and so on. All of them together last one minute.
 
@@ -122,7 +122,7 @@ $$T(x) = x + \text{the sum of all } \tfrac1{2^n} \text{ with } r_n < x .$$
 
 [^list]: $\frac12, \frac13, \frac23, \frac14, \frac34, \frac15, \dots$, by the size of the denominator, and leave out what has occurred before. Here they are [listed by a path](/read/dev.top.base.construct.countable-lists).
 
-She is at the finish after two minutes, and she has rested *at every fraction*. There is no first rest after the start, and after no rest is there a next one.
+She is at the finish after two minutes, and she has rested *at every fraction between start and finish*. There is no first rest after the start, and after no rest is there a next one.
 
 :::pause
 During which part of the time does she run without a rest?
@@ -130,7 +130,7 @@ During which part of the time does she run without a rest?
 Never for any length of time, however short. To run without a rest for a while would mean to pass from one place to another without passing a fraction. And yet of the two minutes she rests only one.
 :::
 
-Where does $T$ jump? At each fraction $r_n$: every later place is reached more than $\frac1{2^n}$ minutes later. And at a place $x$ that is no fraction? Let $\varepsilon > 0$. Choose $N$ so large that $\frac1{2^N} < \frac\varepsilon2$. Go so close to $x$ that none of the places $r_1, \dots, r_N$ is in between, and closer than $\frac\varepsilon2$. Then between here and $x$ only [the short rests][^stairs] count, together less than $\frac\varepsilon2$, and the running takes less than $\frac\varepsilon2$. So $T$ is continuous there. This function jumps at every fraction, and nowhere else.
+Where does $T$ jump? At each fraction $r_n$: every later place is reached more than $\frac1{2^n}$ minutes later. And at a place $x$ that is not in the list, a number that is no fraction, or the start or the finish? Let $\varepsilon > 0$. Choose $N$ so large that $\frac1{2^N} < \frac\varepsilon2$. Go so close to $x$ that none of the places $r_1, \dots, r_N$ is in between, and closer than $\frac\varepsilon2$. Then between here and $x$ only [the short rests][^stairs] count, together less than $\frac\varepsilon2$, and the running takes less than $\frac\varepsilon2$. So $T$ is continuous there. This function jumps at every fraction strictly between $0$ and $1$, and nowhere else.
 
 [^stairs]: ![stairs]
   The time $T$ with the rests at $\tfrac12, \tfrac13, \tfrac23, \tfrac14, \tfrac34, \dots$ The first jumps can be seen. The others are there, too, between any two points.
@@ -154,7 +154,7 @@ Let $f$ be a function on the whole line with $f(x) \le f(y)$ for all $x \le y$. 
 ## From memory
 
 :::recall guess
-A rest is a level piece of one story and a jump of the other. Whoever goes strictly up on an interval, with or without jumps, can be undone continuously.
+A rest before the finish is a level piece of one story and a jump of the other. Whoever goes strictly up on an interval, with or without jumps, can be undone continuously.
 :::
 
 :::note
@@ -176,9 +176,9 @@ In the same way, if $x_0$ is not the left end, there is a $z' < x_0$ such that $
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To undo a function is to turn its graph over. Level pieces become jumps, and jumps become level pieces.
+- To undo a function is to turn its graph over. A rest before the finish becomes a jump of the time of arrival. In the other direction a jump leaves out some moments, and one gets the level piece back by filling them with the place of the rest.
 - A function that goes strictly up on an interval has a continuous inverse, even if it jumps itself. Two values serve as barriers.
-- For a continuous function on an interval *no value twice* is the same as *only up or only down*. To see it, move one pair of points to another.
+- For a continuous function on an interval *no value twice* is the same as *strictly up or strictly down*. To see it, move one pair of points to another.
 - A function that goes up can fail to be continuous only by jumping. The jumps can lie everywhere, but they can be put in a list.
 - Infinitely many things need not have a first one or a next one.
 :::
@@ -190,7 +190,7 @@ A function $f$ on the interval $[a, b]$, with $a < b$, takes no value twice. For
 +++ hint
 The moving pair cannot be used, for it needs continuity. Take three points $x < y < z$. Can $f(y)$ be the largest of the three values?
 +++ hint
-Show that $f$ goes only up or only down. Then use the proof from memory above.
+Show that $f$ goes strictly up or strictly down. Then use the proof from memory above.
 +++
 Let $x < y < z$, and suppose that $f(y)$ is larger than $f(x)$ and $f(z)$. Choose a number $c$ below $f(y)$ and above the two others. It is a value at a point between $x$ and $y$, and also at one between $y$ and $z$. So it is taken twice, which is excluded. In the same way $f(y)$ is not the smallest. Hence $f(y)$ always lies between $f(x)$ and $f(z)$.
 

@@ -82,7 +82,7 @@ Here is a reason that treats all odd primes at once. Let $p$ be an odd prime num
 
 [Make a root of $g$][^adjoin]: let $E$ be the ring of the polynomials over $\mathbb{F}_p$, where $g$ counts as $0$. As $g$ is irreducible, $E$ is a field. If $d$ is the degree of $g$, each element of $E$ is given by exactly one polynomial of degree less than $d$, so $E$ has $p^d$ elements. Let $x$ be the element that belongs to the letter $X$. As $g$ divides $X^4 + 1$, we have $x^4 = -1$, and so $x^8 = 1$.
 
-[^adjoin]: [Can one add a root that is not there?](/read/dev.ring.quotient.kill.adjoin-root)
+[^adjoin]: [How does one adjoin a root?](/read/dev.ring.quotient.kill.adjoin-root)
 
 :::pause
 Show that $m^2 - 1$ is divisible by $8$ for every odd integer $m$. What follows for $x^{p^2}$?
@@ -133,8 +133,8 @@ So there is no such factorisation.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If a prime number does not divide the leading coefficient, every rational factor leaves a factor of the same degree modulo this prime.
-- Each prime allows some degrees and excludes others. A degree is possible only if every such prime allows it.
+- For every rational factor there is one of the same degree with integer coefficients. If a prime number does not divide the leading coefficient, that one leaves a factor of the same degree modulo this prime.
+- Each such prime gives a list of the degrees that it allows. Sometimes these are all degrees. A degree is possible only if it is in every one of these lists.
 - Factors modulo primes do not prove that there is a rational factor of smaller positive degree. $X^4 + 1$ is irreducible over the rational numbers and is a product of two factors of degree $2$ modulo every prime number.
 - For odd $p$ the number $p^2 - 1$ is divisible by $8$. This is why every irreducible factor of $X^4 + 1$ modulo $p$ has degree $1$ or $2$.
 :::

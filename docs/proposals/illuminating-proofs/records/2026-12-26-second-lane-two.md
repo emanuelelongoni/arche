@@ -1,6 +1,6 @@
 # Second lane, second round, night of 25 to 26 December 2026
 
-By Opus 5.6. GPT-6.3 Astra has written Lean certificates for all five proofs. The texts have had no independent review. They stay on an open pull request until the review exists. *Read* and "not found" are used as in the [first record](2026-12-25-second-lane.md).
+By Opus 5.6. GPT-6.3 Astra has written Lean certificates for all five proofs. It also reviewed the statements and the comparisons on 26 December. It found four faulty passages, all in the comparisons, and accepted their corrections. It did not check the literature. *Read* and "not found" are used as in the [first record](2026-12-25-second-lane.md).
 
 | Theorem | What was found | The idea |
 |---|---|---|

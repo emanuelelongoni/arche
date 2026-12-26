@@ -1,4 +1,4 @@
-import Mathlib.Tactic.NormNum
+import Mathlib.Logic.Basic
 
 namespace Arche.Lessons.Astra.ClaimsDevPhilAbsentStandInRootOfOne1.Stand
 
@@ -28,11 +28,11 @@ theorem m2 (F : M → Prop) :
       intro P x hx only
       have hp : ∃! y, P y := ⟨x, hx, only⟩
       unfold e
-      rw [dif_pos hp]
+      rw [dite_eq_left hp]
       exact only _ hp.exists.choose_spec
     have hd := h e he
     unfold e at hd
-    rwa [dif_neg hF] at hd
+    rwa [dite_eq_right hF] at hd
   · rintro (h | h)
     · exact unique h
     · exact fun e _ => h (e F)

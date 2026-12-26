@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Shift
 
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Equation
@@ -55,3 +55,37 @@ lemma determined (y : ℝ → ℝ) (iv : IVP y)
   rw [h0,h1]
   ring
 
+open Shift
+
+lemma special (y : ℝ → ℝ) : IVP y ↔ y = fun x => x * exp x := by
+  refine ⟨fun h => determined y h ((solutions 2 1 y).mp ?_), by rintro rfl; exact example_mem⟩
+  obtain ⟨hy,hd,he,_,_⟩ := h
+  constructor
+  · intro j hj
+    interval_cases j
+    · exact hy
+    · exact hd
+  · have s : shift 1 y = deriv y - y := by ext; simp [shift]
+    change shift 1 (shift 1 y) = 0
+    rw [s]
+    ext x
+    simp only [shift, deriv_sub (hd x) (hy x), Pi.sub_apply, Pi.zero_apply, he]
+    ring
+
+theorem certificate (n : ℕ) (l : ℝ) :
+    (∀ y : ℝ → ℝ, diffN n y ∧ (shift l)^[n] y = 0 ↔
+      ∃ p : ℝ[X], p.degree < n ∧ ∀ x, y x = exp (l*x) * p.eval x) ∧
+    (∃ S : Submodule ℝ (ℝ → ℝ), (∀ y, y ∈ S ↔ diffN n y ∧ (shift l)^[n] y = 0) ∧
+      Module.finrank ℝ S = n) ∧
+    (∀ y, IVP y ↔ y = fun x => x * exp x) := by
+  refine ⟨fun y => by simpa only [mem_degreeLT] using solutions n l y,
+    ⟨LinearMap.range (family n l), ?_, dimension n l⟩, special⟩
+  intro y
+  rw [solutions]
+  constructor
+  · rintro ⟨p,rfl⟩
+    exact ⟨p.val,p.property,fun _ => rfl⟩
+  · rintro ⟨p,hp,e⟩
+    exact ⟨⟨p,hp⟩, (funext e).symm⟩
+
+end Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Equation

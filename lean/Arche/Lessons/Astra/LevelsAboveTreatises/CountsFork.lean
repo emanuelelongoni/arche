@@ -50,7 +50,11 @@ lemma parity {n : ℕ} (y : Point n false) : ∃ k : ℤ, ∑ i, y.val i = 2*k :
   change ∃ k : ℤ, ∑ i, put s p i = 2*k
   rw [sumPair s _ (fun i hi => not_ne_iff.mp (mt (support s p i).mp hi)),first,second]
   unfold sign
-  split_ifs <;> omega
+  split_ifs
+  · exact ⟨1,by norm_num⟩
+  · exact ⟨0,by norm_num⟩
+  · exact ⟨0,by norm_num⟩
+  · exact ⟨-1,by norm_num⟩
 
 lemma inj : Function.Injective (arrows (l:=l)) := by
   intro x y he
@@ -79,7 +83,7 @@ theorem fork (r : ℕ) (hr : 1 ≤ r) :
     · exact dvd_mul_of_dvd_right ⟨k,by omega⟩ _
     · exact dvd_mul_of_dvd_left ⟨k+1,by omega⟩ _
   rw [Nat.choose_two_right, show l+3-1 = l+2 by omega, show (if false then 2 else 4) = 2*2 by rfl,
-    ← mul_assoc, Nat.div_mul_cancel hdiv]
+    ← mul_assoc, Nat.div_mul_cancel hdiv,Nat.succ_eq_add_one]
   ring
 
 end

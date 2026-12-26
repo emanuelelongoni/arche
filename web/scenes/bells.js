@@ -711,13 +711,15 @@ export default {
     this.seek(now);
     const { cx, u } = this.dots(g, al, this, true);
     const s = clamp(u * 0.22, 1.5, narrow ? 3.4 : 5);
+    const whole = this.p >= 7 && calls.join() === BEST.join();
+    const open = whole && past(this, "single") > 40 ? this.closing() : [];
     for (const bob of [0, 1]) {
       g.globalAlpha = al * 0.85;
       g.strokeStyle = bob ? RED : BRASS;
       g.lineWidth = narrow ? 1.1 : 1.6;
       g.beginPath();
       this.next.forEach((h, i) => {
-        if (calls[L.room[i]] !== bob) return;
+        if (calls[L.room[i]] !== bob || open.includes(i)) return;
         g.moveTo(...this.px[i]);
         g.lineTo(...this.px[h]);
       });
@@ -748,13 +750,18 @@ export default {
     }
     const n = this.rings.length;
     const m = Math.max(...this.rings.map((c) => c.length));
-    const whole = this.p >= 7 && calls.join() === BEST.join();
     if (whole) this.joined(g, al, now, s);
     const joined = whole && past(this, "single") > 60;
     this.say(g, joined ? "5040 rows, each once" : `${n} circles, an even number`, cx, r.y + r.h + (narrow ? 2 : -4), narrow ? 18 : 25, INK);
-    this.say(g, joined ? "Two singles join the circles" : n > 60 ? "gold: plain, red: bob" : `The largest has ${m} of the 360 leads`, cx, r.y + r.h + (narrow ? 19 : 22), narrow ? 14 : 18, DIM, "center", "italic");
+    this.say(g, joined ? "Two singles take the place of the two links home" : n > 60 ? "gold: plain, red: bob" : `The largest has ${m} of the 360 leads`, cx, r.y + r.h + (narrow ? 19 : 22), narrow ? 14 : 18, DIM, "center", "italic");
     hint(g, "wheel", "Press a point: its room of five changes", cx, r.y + (narrow ? -10 : -10), al, INK, `italic ${narrow ? 15 : 18}px ${FELL}`);
     window.__circles = this.rings.map((c) => c.length).sort((a, b) => b - a).slice(0, 4);
+  },
+  /** The leads whose link home is replaced by a single: the last of the large circle, and the last of the small one. */
+  closing() {
+    const [big, little] = [...this.rings].sort((p, q) => q.length - p.length);
+    const k = little.indexOf(this.leads.name.get(SMALL));
+    return [big.at(-1), little.at(k - 1)];
   },
   /** The way of the full peal: round the large circle, a single, the small one backwards, a single. */
   joined(g, al, now, s) {

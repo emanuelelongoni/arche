@@ -50,7 +50,6 @@ theorem m2 (S : Finset ℝ) (hS : S.Nonempty) (w : ℝ → ℝ) (hw : ∀ x ∈ 
   rw [variance, mean]
   change (Z S u η * Z S w η - Z S v η * Z S v η) / Z S w η ^ 2 = _
   field_simp [(pos η).ne']
-  <;> ring
 
 end
 end Arche.Lessons.Astra.ClaimsDevProbFamiliesDerivativesSlopeIsTheMean1.Moments

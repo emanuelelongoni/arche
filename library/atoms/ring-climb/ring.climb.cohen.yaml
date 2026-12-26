@@ -1,0 +1,24 @@
+id: ring.climb.cohen
+kind: statement
+cluster: ring-climb
+status: draft
+title: It is enough to look at the prime ideals
+gist: If every prime ideal of a commutative ring has a finite list of generators, then every ideal has one.
+body: Let $R$ be a commutative ring with $1$ in which every prime ideal is finitely generated. Then every ideal
+  of $R$ is finitely generated.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.generation
+  capability: read
+  reason: Finite lists of generators for ideals.
+- atom: ring.spec.prime
+  capability: read
+  reason: Only the prime ideals are tested.
+relations:
+- relation: illuminates
+  target: ring.chains.reverse
+  reason: Together the two say that a commutative ring has the ascending chain condition if its prime ideals have
+    finite lists of generators.

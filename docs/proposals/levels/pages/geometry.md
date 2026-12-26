@@ -721,7 +721,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
    - *Needs, traced:* [Can an element be put together from fractions?](rings.md#spectrum)
    - *Missing, statement:* The cohomology of the line bundles on projective space over a field. The calculation on which all finiteness theorems rest.
 2. **Why is it always finite?** 1 atoms.
-   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What does finite generation give?](rings.md#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](rings.md#noetherian) · [Why does one more variable do no harm?](rings.md#noetherian)
+   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [Can a part need more generators than the whole?](rings.md#noetherian) · [If each element of an ideal kills something, is there one thing that all of them kill?](rings.md#noetherian) · [Can infinitely many equations say more than finitely many?](rings.md#noetherian)
    - *Missing, statement:* Serre's theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite dimension and vanishes after enough twisting. It gives the Hilbert polynomial its meaning.
 
 <a id="curves-on-surface"></a>

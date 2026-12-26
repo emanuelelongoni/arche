@@ -1,0 +1,29 @@
+id: cat.glue.two-is-five
+kind: statement
+cluster: cat-glue
+status: draft
+title: Two equals five, in four categories
+gist: The same request to make two and five equal has a different answer among sets, orders, monoids and groups.
+body: |-
+  Let $\mathbb N=\{0,1,2,\dots\}$.
+
+  (a) *Sets.* The coequaliser of the two maps from a set with one point to $\mathbb N$ with the values $2$ and $5$ makes $2$ and $5$ one point and keeps all other numbers apart.
+
+  (b) *Partial orders.* The coequaliser of the same two maps, among partially ordered sets and monotone maps and with $\mathbb N$ ordered by size, makes $2,3,4,5$ one point and keeps all other numbers apart.
+
+  (c) *Monoids.* The coequaliser of the two homomorphisms $n\mapsto2n$ and $n\mapsto5n$ from $(\mathbb N,+)$ to $(\mathbb N,+)$ has five elements. They are the classes
+  $$\{0\},\quad\{1\},\quad\{2,5,8,\dots\},\quad\{3,6,9,\dots\},\quad\{4,7,10,\dots\}.$$
+
+  (d) *Groups.* The coequaliser of $n\mapsto2n$ and $n\mapsto5n$ from $\mathbb Z$ to $\mathbb Z$ is $\mathbb Z/3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: Each answer is a coequaliser of the two maps that choose 2 and 5.
+relations:
+- relation: illuminates
+  target: cat.coequalisers.groups-and-sets
+  reason: There one request about the symmetries of a triangle is answered among groups and among sets.

@@ -1,0 +1,56 @@
+id: x.cat.glue.how-many-left.solution
+kind: solution
+cluster: cat-glue
+status: draft
+title: A road that ends in a circle
+gist: The numbers below a are left alone, and the numbers from a on fall into b minus a classes.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) exactly $b$ classes are left, the classes of $0,1,\dots,b-1$. Let $d=b-a$. From $a\approx b$ follows $a+c\approx a+c+d$ for every $c\ge0$. So every number $n\ge b$ is related to $n-d$, and in the end to a number below $b$. For the converse send $n$ to the pair of $\min(n,a)$ and the class of $n$ modulo $d$, with the operation $\min(i+j,a)$ in the first entry. This is a homomorphism with equal values at $a$ and $b$. If $n<n'<b$ had the same value, then $n'-n$ would be divisible by $d$, so $n'\ge n+d$ and $n<a$. Then $\min(n,a)=n$ is not $\min(n',a)$.
+
+  *Step 2.* In $\mathbb Z$ there are $b-a$ elements left. There $a=b$ is the same request as $b-a=0$, so the quotient is $\mathbb Z/(b-a)$.
+
+  *Step 3.* The quotient in (a) is a group exactly if $a=0$. For $a=0$ it is $\mathbb Z/b$. If $a>0$, the class of $0$ is $\{0\}$, by the homomorphism in step 1. If $1$ had an inverse, then $1+c\approx0$ for some $c\ge0$, but $1+c\ne0$.
+
+  *Step 4.* It factors exactly if $m$ divides $10^b-10^a$, by [[cat.cocomplete.monoids]]. Modulo $148$ the powers of $10$ are $1,10,100,112,84$ and then again $100$. So the smallest numbers are $a=2$ and $b=5$. In the division $1:148$ the remainders are these powers. So after two digits the digits repeat with period three: $\frac1{148}=0.00\,675\,675\,675\dots$ $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.glue.how-many-left
+requires:
+- atom: cat.glue.two-is-five
+  capability: compare
+  reason: The proof for 2 and 5 is repeated with other numbers.
+- atom: cat.cocomplete.monoids
+  capability: apply
+  reason: Homomorphisms that make a and b equal factor through the quotient.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) exactly $b$ classes are left, the classes of $0,1,\dots,b-1$.
+  title: Natural numbers
+- id: s2
+  output: In $\mathbb Z$ there are $b-a$ elements left.
+  title: Integers
+- id: s3
+  output: The quotient in (a) is a group exactly if $a=0$.
+  title: When it is a group
+  after:
+  - s1
+- id: s4
+  output: It factors exactly if $m$ divides $10^b-10^a$, by [[cat.cocomplete.monoids]].
+  title: Decimals
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/HowManyLeft.lean
+  declaration: Arche.Lessons.Next.N6Glue.HowManyLeft.howManyLeft
+  scope: 'Parts (a) to (d) for all natural numbers a < b, by the steps of the prose: the classes of 0, …, b-1 are
+    all classes and are separated by the pair of min(n,a) and n modulo b-a; the quotient of ℤ is ℤ/(b-a); the quotient
+    of the monoid is a group exactly if a = 0; the powers of 10 factor exactly if m divides 10^b - 10^a. For m =
+    148 every pair that works has a ≥ 2 and b ≥ 5, and (2,5) works. The decimal expansion is proved as a convergent
+    series over the real numbers whose digits come from the division 1:148 and are 0, 0 and then 6, 7, 5 repeated.'

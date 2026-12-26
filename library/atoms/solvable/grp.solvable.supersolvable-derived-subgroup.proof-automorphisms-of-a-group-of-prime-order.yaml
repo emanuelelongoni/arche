@@ -62,9 +62,8 @@ references:
 - grp.solvable.supersolvable-chief-factors
 annotations:
   uses_note:
-  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
-    [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
-    [[grp.solvable.commutator-trivial-iff-commute]].'
+  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.commutator-trivial-iff-commute]].'
   packaging:
   - Direct.
 requires:
@@ -93,3 +92,11 @@ requires:
   capability: apply
   reason: Read the images of the intersection terms as central after their commutators vanish in the successive
     quotients.
+lean:
+  path: lean/Arche/Lessons/Solvable/SupersolvableDerivedSubgroup.lean
+  declaration: Arche.Lessons.Solvable.SupersolvableDerivedSubgroup.derived_subgroup_centralises
+  scope: 'Both parts for a finite supersolvable group. Part 1 holds for every pair of normal subgroups K below H
+    with no normal subgroup of G strictly between: the index is a prime p, the centraliser C is normal, G/C is cyclic
+    of order dividing p - 1, and G'' lies in C. Part 2 is stated for every chief series, with the factors D_i/D_(i+1)
+    in the centre of G''/D_(i+1). The proof is that of the text, by the action of G on H/K and the units modulo
+    p. The version in coordinates at the end is not formalised.'

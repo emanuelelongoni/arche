@@ -1,3 +1,16 @@
+-- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.
+import Arche.Lessons.Next.N6Glue.Congruence
+import Arche.Lessons.Next.N6Glue.FalseOnto
+import Arche.Lessons.Next.N6Glue.FalseSurvive
+import Arche.Lessons.Next.N6Glue.HowManyLeft
+import Arche.Lessons.Next.N6Glue.Loop
+import Arche.Lessons.Next.N6Glue.OtherFactors
+import Arche.Lessons.Next.N6Glue.Rationals
+import Arche.Lessons.Next.N6Glue.Reflexive
+import Arche.Lessons.Next.N6Glue.SmallCategory
+import Arche.Lessons.Next.N6Glue.Survives
+import Arche.Lessons.Next.N6Glue.TwoGroups
+import Arche.Lessons.Next.N6Glue.TwoIsFive
 import Arche.Lessons.Next.N6Looks.Cut
 import Arche.Lessons.Next.N6Looks.Dictionary
 import Arche.Lessons.Next.N6Looks.FalseObject
@@ -40,5 +53,3 @@ import Arche.Lessons.Next.N6Mirror.Own
 import Arche.Lessons.Next.N6Mirror.Promise
 import Arche.Lessons.Next.N6Mirror.Spaces
 import Arche.Lessons.Next.N6Mirror.TwoGenerators
-
--- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.

@@ -1,0 +1,36 @@
+id: fld.adjoin.false-mutual.witness
+kind: witness
+cluster: fld-adjoin
+status: draft
+title: Degree six holds degree three
+gist: The root of a sextic brings three cube roots of 2, and no cube root of 2 brings a root of the sextic, because
+  the degree is too small.
+body: |-
+  *The example*
+
+  Let $K=\mathbb Q$, $f=X^6+108$ and $g=X^3-2$. By [[fld.adjoin.eg-six-and-three]] both are irreducible, and $g$ has three roots in $\mathbb Q(a)$ for a root $a$ of $f$.
+
+  *The argument*
+
+  If $f$ had a root in $\mathbb Q(b)$, this root would generate a field of degree $6$ inside a field of degree $3$. That is impossible. What is mutual is the number of pieces, three and three. The degrees of the pieces are $1,1,1$ on one side and $2,2,2$ on the other. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.adjoin.false-mutual
+requires:
+- atom: fld.adjoin.eg-six-and-three
+  capability: apply
+  reason: The two factorisations are calculated there.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/SixAndThree.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.SixAndThree.not_mutual
+  scope: Both polynomials are irreducible, and for all roots a, b in any extensions of Q the cubic has three different
+    roots in Q(a), the sextic has none in Q(b), and the pieces have the degrees 1, 1, 1 and 2, 2, 2. The negation
+    of the refuted claim, for all fields K, is part of the theorem. The proof compares the degrees 6 and 3 as in
+    the text.

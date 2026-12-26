@@ -16,8 +16,9 @@ theorem prescribed (size : Nat.card M = 4) (ne : a ≠ b) (p q : Prop) :
   have rb : b ∉ R := by simp [R]
   have four : (𝒫 R).ncard = 4 := by
     have : Finite M := Nat.finite_of_card_ne_zero (by omega)
-    rw [ncard_powerset, show R.ncard = 2 by rw [show R = ({a,b} : Set M)ᶜ from rfl, ncard_compl,
-      ncard_pair ne, size]; decide]
+    unfold R
+    rw [ncard_powerset, ncard_compl, ncard_pair ne, size]
+    decide
   refine Eq.trans ?_ four
   refine ncard_congr (fun G _ => G ∩ R) (fun _ _ => inter_subset_right) ?_ ?_
   · rintro G H ⟨ga, gb⟩ ⟨ha, hb⟩ e
@@ -43,12 +44,12 @@ theorem prescribed (size : Nat.card M = 4) (ne : a ≠ b) (p q : Prop) :
 
 theorem how_often (size : Nat.card M = 4) (ne : a ≠ b) (F : M → Prop)
     (fb : F b) (only : ∀ x, F x → x = b) :
-    (∀ G : Set M, The F G ↔ b ∈ G) ∧
+    (∀ G : Set M, The F (fun y => y ∈ G) ↔ b ∈ G) ∧
     Nat.card (Set M) = 16 ∧
-    {G : Set M | The F G ↔ a ∈ G}.ncard = 8 ∧
-    {G : Set M | The F G ∧ a ∉ G}.ncard = 4 := by
+    {G : Set M | The F (fun y => y ∈ G) ↔ a ∈ G}.ncard = 8 ∧
+    {G : Set M | The F (fun y => y ∈ G) ∧ a ∉ G}.ncard = 4 := by
   have : Finite M := Nat.finite_of_card_ne_zero (by omega)
-  have key (G : Set M) : The F G ↔ b ∈ G := by
+  have key (G : Set M) : The F (fun y => y ∈ G) ↔ b ∈ G := by
     constructor
     · rintro ⟨x, hx, _, gx⟩
       exact only x hx ▸ gx
@@ -59,10 +60,10 @@ theorem how_often (size : Nat.card M = 4) (ne : a ≠ b) (F : M → Prop)
     simpa using prescribed size ne False False
   refine ⟨key, ?_, ?_, ?_⟩
   · simpa [size] using ncard_powerset (univ : Set M)
-  · have eq : {G : Set M | The F G ↔ a ∈ G} =
+  · have eq : {G : Set M | The F (fun y => y ∈ G) ↔ a ∈ G} =
         {G | a ∈ G ∧ b ∈ G} ∪ {G | a ∉ G ∧ b ∉ G} := by
       ext G
-      simp only [mem_setOf_eq, mem_union, key]
+      simp only [mem_ofPred_eq, mem_union, key]
       tauto
     rw [eq, ncard_union_eq, both, neither]
     exact Set.disjoint_left.mpr fun _ h k => k.1 h.1

@@ -137,7 +137,7 @@ theorem quadratic (A : GL (Fin 2) F) :
     · rintro ⟨s,hs⟩ hn
       refine ⟨_,_,?_,roots s hs⟩
       intro he
-      have e := (div_left_inj' (mul_ne_zero ht hc)).mp (coe_eq_coe.mp he)
+      have e := (div_left_inj₀ (mul_ne_zero ht hc)).mp (coe_eq_coe.mp he)
       have hz : 2*s = 0 := by linear_combination e
       exact hn (by rw [hs,(mul_eq_zero.mp hz).resolve_left ht,zero_mul])
     · intro hz
@@ -152,3 +152,84 @@ theorem quadratic (A : GL (Fin 2) F) :
         refine ⟨2*A 1 0*x + (A 1 1 - A 0 0), ?_⟩
         rw [hd]
         linear_combination -4*A 1 0 * (coord A x).mp hx
+
+def Root (A : GL (Fin 2) F) (t : F) :=
+  t^2 - (A 0 0 + A 1 1)*t + (A 0 0*A 1 1 - A 0 1*A 1 0) = 0
+
+def E (A : GL (Fin 2) F) (t : F) (x : OnePoint F) :=
+  ∃ (v : Fin 2 → F) (hv : v ≠ 0), point v hv = x ∧ A.val *ᵥ v = t • v
+
+private lemma has (A : GL (Fin 2) F) (t : F) :
+    Root A t ↔ Module.End.HasEigenvalue A.val.toLin' t := by
+  rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, charpoly_toLin', charpoly_fin_two]
+  simp [Polynomial.IsRoot, Root, trace, Fin.sum_univ_two, det_fin_two]
+
+private lemma E.root {A : GL (Fin 2) F} {x : OnePoint F} {t : F} (h : E A t x) :
+    Root A t := by
+  obtain ⟨v,hv,_,he⟩ := h
+  exact (has A t).mpr (Module.End.hasEigenvalue_of_hasEigenvector (x := v)
+    ⟨Module.End.mem_eigenspace_iff.mpr he,hv⟩)
+
+private lemma E.fixed {A : GL (Fin 2) F} {x : OnePoint F} {t : F} (h : E A t x) :
+    Fix A x := by
+  have hr := h.root
+  obtain ⟨v,hv,rfl,he⟩ := h
+  apply (eigen A v hv).mpr
+  refine ⟨t,?_,he⟩
+  rintro rfl
+  exact det_ne A (by simpa [Root] using hr)
+
+private lemma ofFixed (A : GL (Fin 2) F) (x : OnePoint F) (h : Fix A x) : ∃ t, E A t x := by
+  have hpt : ∃ (v : Fin 2 → F) (hv : v ≠ 0), point v hv = x := by
+    induction x using OnePoint.rec with
+    | infty =>
+      exact ⟨![1,0],by simp, (equivProjectivization F).symm_apply_apply ∞⟩
+    | coe x =>
+      exact ⟨![x,1],by simp, (equivProjectivization F).symm_apply_apply x⟩
+  obtain ⟨v,hv,rfl⟩ := hpt
+  obtain ⟨t,-,he⟩ := (eigen A v hv).mp h
+  exact ⟨t,v,hv,rfl,he⟩
+
+private lemma ofRoot {A : GL (Fin 2) F} {t : F} (h : Root A t) : ∃ x, E A t x := by
+  obtain ⟨v,hv⟩ := ((has A t).mp h).exists_hasEigenvector
+  exact ⟨_,v,hv.2,rfl,hv.apply_eq_smul⟩
+
+private lemma sameValue {A : GL (Fin 2) F} {x : OnePoint F} {t u : F}
+    (h : E A t x) (g : E A u x) : t = u := by
+  obtain ⟨v,hv,rfl,he⟩ := h
+  obtain ⟨w,hw,hwv,hg⟩ := g
+  have eq := (equivProjectivization F).symm.injective hwv
+  obtain ⟨a,ha⟩ := (Projectivization.mk_eq_mk_iff' F w v hw hv).mp eq
+  apply smul_left_injective F hw
+  rw [← hg, ← ha, mulVec_smul, he, smul_comm]
+
+private lemma samePoint {A : GL (Fin 2) F} (hn : mk A ≠ 1) {x y : OnePoint F} {t : F}
+    (h : E A t x) (g : E A t y) : x = y := by
+  obtain ⟨v,hv,rfl,he⟩ := h
+  obtain ⟨w,hw,rfl,hg⟩ := g
+  by_contra hne
+  have li : LinearIndependent F ![v,w] := by
+    rw [← Projectivization.independent_mk_iff_LinearIndependent hv hw,
+      Projectivization.independent_pair_iff_ne]
+    exact fun e => hne (congrArg (equivProjectivization F).symm e)
+  have top : Submodule.span F (Set.range ![v,w]) = ⊤ :=
+    li.span_eq_top_of_card_eq_finrank (by simp)
+  have full : (⊤ : Submodule F (Fin 2 → F)) ≤ Module.End.eigenspace A.val.toLin' t := by
+    rw [← top]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    apply Module.End.mem_eigenspace_iff.mpr
+    fin_cases i
+    · exact he
+    · exact hg
+  have each (z : OnePoint F) : Fix A z := by
+    have claim (u : Fin 2 → F) (hu : u ≠ 0) : Fix A (point u hu) :=
+      E.fixed (t := t) ⟨u,hu,rfl,Module.End.mem_eigenspace_iff.mp (full (Submodule.mem_top))⟩
+    induction z using OnePoint.rec with
+    | infty => simpa [point] using claim ![1,0] (by simp)
+    | coe z => simpa [point] using claim ![z,1] (by simp)
+  exact hn (eq_one_of_fix (each ∞) (each (0:F)) (each (1:F)))
+
+#check linearIndependent_fin2
+#check Module.Basis.linearIndependent
+#check LinearIndependent.pair_iff

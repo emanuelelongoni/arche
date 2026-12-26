@@ -93,7 +93,7 @@ theorem triples (F : Type*) [Field F] [DecidableEq F] :
   · intro T U
     obtain ⟨u, hu, _⟩ := explicit T
     obtain ⟨v, hv, _⟩ := explicit U
-    refine ⟨v⁻¹ * u, by rw [mul_smul, hu, ← hv, inv_smul_smul], ?_⟩
+    refine ⟨v⁻¹ * u, by change (v⁻¹ * u) • T = U; rw [mul_smul, hu, ← hv, inv_smul_smul], ?_⟩
     intro g hg
     have fix : (v * g * u⁻¹) • std F = std F := by
       rw [mul_smul, mul_smul, ← hu, inv_smul_smul, hg, hv, hu]

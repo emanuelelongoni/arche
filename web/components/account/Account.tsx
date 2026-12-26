@@ -212,7 +212,7 @@ export function Account() {
         <>
           <p>With an account, what you write on one device is there on the others. Everything can be read without one.</p>
           <SignIn done={() => location.reload()} />
-          <p className="quiet">There is no password. Your address is used to sign you in and for nothing else. What you write is stored with your account, and you can take it out or delete it at any time.</p>
+          <p className="quiet">There is no password. Your address is used to sign you in and for nothing else. What you write is stored with your account, and you can take it out or delete it at any time. <Link href="/privacy">More on privacy</Link>.</p>
         </>
       )}
     </div>

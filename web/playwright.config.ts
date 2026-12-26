@@ -10,7 +10,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   workers: 2,
   reporter: "list",
-  use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1024, height: 1366 }, hasTouch: true, acceptDownloads: true },
+  use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1024, height: 1366 }, hasTouch: true, acceptDownloads: true, serviceWorkers: "block" },
   webServer: [
     { command: `node tests/browser/neon.mjs ${PORT + 1}`, url: NEON, reuseExistingServer: false },
     {

@@ -41,7 +41,7 @@ Done. `https://www.arche.academy/api/account` answers `"on":true` when both sett
 
 They take effect with the next deployment. The morning after, the store should hold a file `nightly/<date>.jsonl.gz`.
 
-Before strangers can sign up, three more things: your own mail sender (**Custom SMTP provider**; the shared one is rate-limited), your own Google credentials if you want "Sign in with Google", and **Allow Localhost** off.
+Before strangers can sign up, four more things: a name and an address for the privacy notice (`ANSWERS_FOR_IT` in `lib/site.ts`), your own mail sender (**Custom SMTP provider**; the shared one is rate-limited), your own Google credentials if you want "Sign in with Google", and **Allow Localhost** off.
 
 ## 3. Claude: the review of written answers
 

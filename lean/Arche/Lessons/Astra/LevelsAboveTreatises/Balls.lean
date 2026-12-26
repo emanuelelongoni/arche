@@ -3,12 +3,12 @@ namespace Arche.Lessons.Astra.LevelsAboveTreatises.Balls
 open Arche.Lessons.Quivers Arche.Lessons.Quivers.Graphs Moves Exceptional8 Real
 
 abbrev Point := Option (Arm arms) → ℤ
-noncomputable def length (x : Point) := √(2 * (form (starG arms) x : ℝ))
+noncomputable def length (x : Point) := √(2 * (↑(form (starG arms) x) : ℝ))
 
 theorem nearest :
     (∀ x : Point, x ≠ 0 → √2 ≤ length x) ∧
     Nat.card {x : Point // length x = √2} = 240 := by
-  have bound (x : Point) (hx : x ≠ 0) : (1:ℝ) ≤ (form (starG arms) x : ℝ) := by
+  have bound (x : Point) (hx : x ≠ 0) : (1:ℝ) ≤ (↑(form (starG arms) x) : ℝ) := by
     exact_mod_cast Int.add_one_le_of_lt (good listed x hx)
   constructor
   · intro x hx
@@ -22,7 +22,7 @@ theorem nearest :
       · subst x; norm_num [length,form]
       have h := bound x hx
       rw [length, Real.sqrt_inj (by linarith) (by norm_num)]
-      rw [← Int.cast_inj (R := ℝ) (a := form (starG arms) x) (b := 1)]
+      rw [← Int.cast_inj (α := ℝ) (m := form (starG arms) x) (n := 1)]
       push_cast
       constructor <;> intro <;> linarith
     change Nat.card (Subtype (fun x : Point => length x = √2)) = 240

@@ -242,7 +242,8 @@ def to_certify(library, claims):
             "units": [t[3] for t in some], "start": first[2]}
 
 
-def to_review(library, claims, records):
+def to_review(library, claims, records, only=None):
+    """The next text to read; with `only`, the first of these units that Astra has not read, in their order."""
     busy = {u for c in claims if holds(c, claims) for u in c["units"]}
     done = {(r["unit"], r["text"]) for r in records[0]}
     todo = []  # (unit, tree), the most important first
@@ -255,6 +256,8 @@ def to_review(library, claims, records):
     for u, t in todo:
         first.setdefault(u, t)
     todo = {u: t for u, t in first.items() if u not in busy}
+    if only is not None:
+        todo = {u: todo[u] for u in only if u in todo}
     if not todo:
         return None
     unit, tree = next(iter(todo.items()))
@@ -302,6 +305,9 @@ def choose(kind, claims, library, todo, records):
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
     if asked:
         return asked
+    urgent = to_review(library, claims, records, todo.get("first", [])) if kind != "certify" else None
+    if urgent:
+        return urgent
     lately = [c["kind"] for c in claims if c["state"] != "back" and age(c) < WEEK]
     order = [kind] if kind else sorted(["certify", "review"], key=lately.count)
     for k in order:

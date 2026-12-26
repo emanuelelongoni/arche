@@ -274,3 +274,16 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")  # the corrected text counts as read
     w.main(["next", "review"])
     assert "Nothing is left" in capsys.readouterr().out
+
+
+def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.z.md").write_text("A page.\n")
+    (desk / w.NOTES / "plan.json").write_text('{"skip": [], "asked": [], "first": ["page:grp.none", "page:grp.z"]}')
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "first")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    w.main(["next"])
+    assert "page:grp.z" in capsys.readouterr().out
+    w.main(["next"])
+    assert "page:grp.z" not in capsys.readouterr().out

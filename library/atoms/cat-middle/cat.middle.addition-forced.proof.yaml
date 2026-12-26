@@ -1,0 +1,94 @@
+id: cat.middle.addition-forced.proof
+kind: proof
+cluster: cat-middle
+status: draft
+title: Copy, collect, and undo a shear
+gist: Copying and collecting give a commutative addition, and the minus sign is an entry of the inverse of an arrow
+  that kills nothing and leaves nothing over.
+body: |-
+  *The argument*
+
+  Let $p_1,p_2$ be the projections of $Y\times Y$, let $j_1,j_2:Y\to Y\times Y$ be the arrows with the components $(1,0)$ and $(0,1)$, and let $\sigma=\nabla c^{-1}:Y\times Y\to Y$. Since $j_1$ and $j_2$ are $c$ on the two parts of $Y+Y$, we have $\sigma j_1=\sigma j_2=1$. Define $f+g=\sigma\circ(f,g)$.
+
+  *Step 1.* We have $f+0=f=0+f$. For $(f,0)=j_1f$, so $f+0=\sigma j_1f=f$. The other equation is similar. Also, an arrow out of $Y\times Y$ is determined by its compositions with $j_1$ and $j_2$, since $c$ is an isomorphism.
+
+  *Step 2.* We have $(f+g)t=ft+gt$ and $s(f+g)=sf+sg$. The first equation holds because $(f,g)t=(ft,gt)$. For $s:Y\to Z$ the arrows $s\sigma$ and $\sigma(s\times s)$ from $Y\times Y$ to $Z$ both give $s$ after $j_1$ and after $j_2$, since $(s\times s)j_i=j_is$. So they are equal, and $s(f+g)=s\sigma(f,g)=\sigma(sf,sg)=sf+sg$.
+
+  *Step 3.* The addition is associative and commutative. Let $a,b,a',b':X\to Y$, and let $u=(a,a')$ and $v=(b,b')$ be the arrows $X\to Y\times Y$. By step 2 the components of $u+v$ are $a+b$ and $a'+b'$. So
+  $$(a+b)+(a'+b')=\sigma(u+v)=\sigma u+\sigma v=(a+a')+(b+b').$$
+  With $a'=0$ this is $(a+b)+b'=a+(b+b')$. With $a=b'=0$ it is $b+a'=a'+b$.
+
+  *Step 4.* There is no other addition that makes $\mathcal C$ additive. Let $\boxplus$ be one. In an additive category the neutral arrows are those through the zero object. So $j_1p_1\boxplus j_2p_2$ has the components $p_1$ and $p_2$ and is the identity of $Y\times Y$. Hence $\sigma=\sigma j_1p_1\boxplus\sigma j_2p_2=p_1\boxplus p_2$, and $f+g=\sigma(f,g)=f\boxplus g$.
+
+  *Step 5.* For each object $X$ the arrow $s:X\times X\to X\times X$ with the components $p_1+p_2$ and $p_2$ is an isomorphism. Let $st=0$. Then $p_2t=0$ and $p_1t=p_1t+p_2t=0$, so $t=0$. So the kernel of $s$ is $0$. Let $us=0$. We have $sj_1=j_1$ and $sj_2=j_1+j_2$, as the components show. So $uj_1=0$ and $uj_1+uj_2=0$, hence $uj_2=0$, and $u=0$ by step 1. So the cokernel of $s$ is $0$. Therefore one may take identities for $q$ and $m$, and then $h=s$. By (ii) it is an isomorphism.
+
+  *Step 6.* Every arrow has a negative, and $\mathcal C$ is abelian. Let $n=p_1s^{-1}j_2:X\to X$. From $s(s^{-1}j_2)=j_2$ we read off the two components: $p_2s^{-1}j_2=1$, and $n+p_2s^{-1}j_2=p_1j_2=0$. So $n+1=0$. For $f:X\to Y$ step 2 gives $fn+f=f(n+1)=0$. So the arrows $X\to Y$ form an abelian group, composition is bilinear, and $\mathcal C$ is additive. By (ii) and [[cat.middle.abelian]] it is abelian. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.middle.addition-forced
+requires:
+- atom: cat.middle.abelian
+  capability: apply
+  reason: Once arrows form groups, it shows that the category is abelian.
+relations:
+- relation: illuminates
+  target: top.interchange.laws
+  reason: Step 3 is the argument of that theorem for one operation, in rows and in columns.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f+0=f=0+f$.
+  title: The sum and zero
+- id: s2
+  output: We have $(f+g)t=ft+gt$ and $s(f+g)=sf+sg$.
+  title: Composition respects sums
+  after:
+  - s1
+- id: s3
+  output: The addition is associative and commutative.
+  title: Rows and columns
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is no other addition that makes $\mathcal C$ additive.
+  title: No other addition
+  after:
+  - s1
+  - s2
+- id: s5
+  output: For each object $X$ the arrow $s:X\times X\to X\times X$ with the components $p_1+p_2$ and $p_2$ is an
+    isomorphism.
+  title: The shear
+  after:
+  - s2
+  - s3
+- id: s6
+  output: Every arrow has a negative, and $\mathcal C$ is abelian.
+  title: The minus sign
+  after:
+  - s5
+hypotheses:
+- hypothesis: Sum and product of two objects agree.
+  used_in:
+  - s1
+  - s2
+  note: Otherwise $c^{-1}$ does not exist and collecting makes no sense for a pair.
+- hypothesis: Middle arrows are isomorphisms.
+  used_in:
+  - s5
+  note: For commutative monoids the first hypothesis holds, and one cannot subtract.
+lean:
+  path: lean/Arche/Lessons/Next/N6Middle/AdditionForced.lean
+  declaration: Arche.Lessons.Next.N6Middle.AdditionForced.additionForced
+  scope: 'The whole statement, by the six steps of the prose: each arrow has exactly one middle arrow; under (i)
+    and (ii) there is exactly one structure of an additive category, its sum is ∇c⁻¹(f,g), and with it the category
+    is abelian (each monomorphism is a kernel of its cokernel, each epimorphism a cokernel of its kernel). The arrows
+    through the zero object are given as Mathlib''s zero morphisms, of which a category with a zero object has only
+    one family; (i) and (ii) are stated for chosen products, sums, kernels and cokernels, which does not depend
+    on the choice. The converse half of cat.middle.abelian (b), cited in step 6, is proved in the same file, with
+    the argument for epimorphisms written out instead of obtained by turning the arrows round.'

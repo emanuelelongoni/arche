@@ -1,0 +1,50 @@
+id: cat.middle.eg-two-additions
+kind: example
+cluster: cat-middle
+status: draft
+title: One composition and two additions
+gist: Exchange the primes two and three in all factorisations, and the integers get a second addition for the same
+  multiplication.
+body: |-
+  *A map that respects products*
+
+  Since factorisations are unique, there is a map $\varphi:\mathbb Z\to\mathbb Z$ that exchanges the primes $2$ and $3$ in every factorisation. So $\varphi(0)=0$, and
+  $$\varphi(\pm2^a3^bk)=\pm3^a2^bk$$
+  for all $a,b\ge0$ and each $k\ge1$ that is divisible neither by $2$ nor by $3$. Then $\varphi(mn)=\varphi(m)\varphi(n)$ and $\varphi(\varphi(m))=m$ for all $m$ and $n$.
+
+  *A second addition*
+
+  Let $m\boxplus n=\varphi(\varphi(m)+\varphi(n))$. The map $\varphi$ carries this operation to the usual addition, so the integers form an abelian group under $\boxplus$. Also
+  $$k(m\boxplus n)=\varphi\bigl(\varphi(k)\varphi(m)+\varphi(k)\varphi(n)\bigr)=km\boxplus kn.$$
+  But $1\boxplus1=\varphi(2)=3$.
+
+  *In the words of categories*
+
+  Consider the category with one object whose arrows are the integers, composed by multiplication. Both $+$ and $\boxplus$ make it a category with additive morphisms. So the composition of arrows alone does not determine how they are added.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.biproduct.additive
+  capability: read
+  reason: Additive morphisms are defined there.
+relations:
+- relation: illuminates
+  target: cat.middle.addition-forced
+  reason: Without products and sums of two objects the addition is not forced.
+parts:
+- id: a-map-that-respects-products
+  title: A map that respects products
+- id: a-second-addition
+  title: A second addition
+- id: in-the-words-of-categories
+  title: In the words of categories
+lean:
+  path: lean/Arche/Lessons/Next/N6Middle/TwoAdditions.lean
+  declaration: Arche.Lessons.Next.N6Middle.TwoAdditions.twoAdditions
+  scope: All claims of the example. Exactly one map satisfies the displayed conditions (the prose takes its existence
+    for granted); it respects products and is its own inverse, both read off the factorisation 2^a 3^b k. The group
+    under ⊞ is the usual one carried over by φ; the displayed distributive law and 1 ⊞ 1 = 3 are proved. On the
+    category with one object whose arrows are the integers, composed by multiplication, + and ⊞ are the sums of
+    two different structures of Mathlib's Preadditive, which is a category with additive morphisms.

@@ -104,6 +104,7 @@ import Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Median
 import Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Poll
 import Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Rules
 import Arche.Lessons.Astra.ClaimsDevProbEvidenceDualityBehindACurtain2.Tickets
+import Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Recurrence
 import Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Rivals
 import Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Shopping
 import Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Tickets
@@ -247,6 +248,7 @@ import Arche.Lessons.Astra.ProbEvidence3.Twenty
 import Arche.Lessons.Astra.ProbEvidence4.NoFailures
 import Arche.Lessons.Astra.ProbFamilies1.Derivatives
 import Arche.Lessons.Astra.ProbFamilies1.Logistic
+import Arche.Lessons.Astra.ProbFamilies1.TwoClasses
 import Arche.Lessons.Astra.ProbFamilies2.Clear
 import Arche.Lessons.Astra.ProbFamilies3.Four
 import Arche.Lessons.Astra.ProbFamilies3.Lamps

@@ -20,7 +20,7 @@ Do you agree with the last sentence? If not, what is $0.007$ the chance of?
 
 ## A chance read backwards
 
-The number $0.007$ is the chance of the draw, *if the statement about the box is true*. The sentence turns it round, and speaks of the chance of the statement, given the draw. These are two different things. Most people who are over a hundred years old are women, but few women are over a hundred years old.
+The number $0.007$ is the chance that the largest of the four tickets is at most $30$, *if the statement about the box is true*. The sentence turns it round, and speaks of the chance of the statement, given the draw. These are two different things. Most people who are over a hundred years old are women, but few women are over a hundred years old.
 
 How different can they be? Suppose that somebody tests a thousand hypotheses, and that $990$ of them are true. The method rejects a true hypothesis with the chance $0.05$ and a false one with the chance $0.8$.
 
@@ -47,7 +47,7 @@ Is there any draw of four tickets that would *not* be so rare?
 No. All sets of four tickets have the same chance $\frac{1}{3921225}$, and one of them must come. That something very rare has happened is no evidence. It happens each time.
 :::
 
-So one has to ask how likely the same draw is *if something else is true*. If the box holds only $40$ tickets, then the chance of the draw $1, 2, 3, 30$ is $\frac{1}{91390}$. This is $43$ times as large. A draw counts against a hypothesis if a rival explains it much better.
+So one has to ask how likely the same draw is *if something else is true*. If the box holds only $40$ tickets, then the chance of the draw $1, 2, 3, 30$ is $\frac{1}{91390}$. This is about $43$ times as large. A draw counts against a hypothesis if a rival explains it much better.
 
 Let us make this precise. There are two laws, $p_0$ for the hypothesis and $p_1$ for its rival. A *test* names the results for which we reject the hypothesis. It can fail in two ways, and so it has two numbers. Its *size* is the chance to reject if $p_0$ is true. Its *power* is the chance to reject if $p_1$ is true. We want a small size and a large power.
 
@@ -80,7 +80,7 @@ Let $p_0$ and $p_1$ be the densities, or the chances, of two laws. Let a test re
 
 The points with $p_1 = k\,p_0$ may be treated in any way. One can even let a coin decide there, so that the size is exactly the one that is allowed.
 
-Now go back to the box, and test $100$ tickets against $40$. If the largest ticket is above $40$, the rival is impossible. Otherwise the quotient is always $43$. So reject if [the largest ticket is at most $40$][^forty].
+Now go back to the box, and test $100$ tickets against $40$. If the largest ticket is above $40$, the rival is impossible. Otherwise the quotient is always the same, about $43$. So reject if [the largest ticket is at most $40$][^forty].
 
 [^forty]: The size is $\binom{40}{4} : \binom{100}{4} \approx 0.023$, and the power is $1$. It is rare that a test is so good. An edge that moves is easy to see.
 
@@ -116,12 +116,12 @@ You test whether a coin is fair. After $100$ tosses the p-value is $0.08$. You t
 The coin is fair. How likely is it that this researcher will publish some day, if nothing limits the number of tosses?
 :::
 
-It is certain, up to the chance $0$. Suppose that one adds up independent errors with the mean $0$ and the variance $1$. For a single large $n$ the sum $S_n$ is beyond $\pm1.96\sqrt n$ with the chance $0.05$. But [the sum gets new chances again and again][^walk], and with the chance $1$ it is beyond these borders infinitely often. For standard normal errors that are looked at after each step, one can calculate the chance that it has crossed them at least once. A computer gives about $0.19$ for $10$ steps, and about $0.37$ for $100$ steps.
+It is certain, up to the chance $0$. Suppose that one adds up independent errors, all with the same law, the mean $0$ and the variance $1$. For a single large $n$ the sum $S_n$ is beyond $\pm1.96\sqrt n$ with a chance of about $0.05$. But [the sum gets new chances again and again][^walk], and with the chance $1$ it is beyond these borders infinitely often. For standard normal errors that are looked at after each step, one can calculate the chance that it has crossed them at least once. A computer gives about $0.19$ for $10$ steps, and about $0.37$ for $100$ steps.
 
 [^walk]: ![walk]
   A sum of random errors, and the borders $\pm1.96\sqrt n$. The sum wanders on the scale $\sqrt n$, just like the borders. So it meets them sooner or later.
 
-This follows from two theorems that we only quote. By the central limit theorem the chance to be beyond the border does not go to $0$. And by the law of zero or one, "infinitely often" has either the chance $0$ or the chance $1$.
+This follows from two theorems that we only quote. By the central limit theorem the chance to be beyond the border does not go to $0$. And by a law of zero or one, which Edwin Hewitt and Leonard Savage found for independent variables with the same law, "infinitely often" has either the chance $0$ or the chance $1$.
 
 *A p-value keeps its promise only for a plan that was fixed before.*
 

@@ -21,14 +21,14 @@
   place: '"May one look again?"'
   claim: For independent standard normal errors let q(n, k, x) be the chance that a sum which stands at x after k steps stays
     strictly inside the borders +-1.96 sqrt(j) at each of the next n steps j = k+1, ..., k+n. Then q(0, k, x) = 1, and
-    q(n+1, k, x) is the mean of q(n, k+1, x+Z) on the event |x+Z| < 1.96 sqrt(k+1), for a standard normal Z. So the chance that
+    q(n+1, k, x) = E(1[|x+Z| < 1.96 sqrt(k+1)] q(n, k+1, x+Z)) for a standard normal Z, where 1[...] is 1 if the condition holds and 0 otherwise. So the chance that
     |S_j| >= 1.96 sqrt(j) for some j from 1 to n is 1 - q(n, 0, 0). (Numerical integration of this formula gives 0.19334 for
     n = 10 and 0.37360 for n = 100. These two numbers are computed and not proved.)
   lean:
-    path: lean/Arche/Developments/SevenInAThousand/Claim3.lean
-    declaration: Arche.Developments.SevenInAThousand.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand1/Recurrence.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Recurrence.certificate
+    scope: "For independent standard normal errors defines q by the product law and proves the start value, the recursion as an integral with the indicator, and the crossing chance as one minus q(n, 0, 0), for all n, k, x. The two computed decimal numbers are outside the certificate."
 - id: m4
   place: '"A test against two rivals"'
   claim: For k > 0, positive chances p0, p1, p2 on a finite set and A = {p1 >= k p0}, if p2/p0 is a strictly increasing function

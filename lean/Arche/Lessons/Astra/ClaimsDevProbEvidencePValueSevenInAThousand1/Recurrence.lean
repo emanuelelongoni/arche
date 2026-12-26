@@ -57,7 +57,7 @@ lemma reduce (n k : ℕ) (x : ℝ) :
       (fun _ : Fin (n+1) => gaussianReal 0 1) 0).symm
     have hf := (mp.integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)).2 hF
     rw [← integral_indicator_one (safe_measurable _ _ _), ← mp.integral_comp',
-      integral_prod (fun p => (safe (n+1) k x).indicator (1 : (Fin (n+1) → ℝ) → ℝ) 
+      integral_prod (fun p => (safe (n+1) k x).indicator (1 : (Fin (n+1) → ℝ) → ℝ)
           ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n+1) => ℝ) 0).symm p)) hf, survival]
     apply integral_congr_ae
     filter_upwards with z
@@ -81,6 +81,23 @@ theorem crossing (n : ℕ) :
   congr 1
   ext e
   simp [safe]
+
+/-- Survival defined directly as the probability of the inequalities. -/
+def q (n k : ℕ) (x : ℝ) := (law n).real (safe n k x)
+
+/-- Full probability recursion. The integrand vanishes outside the
+one-step safe event. No division by the mass of that event occurs. -/
+theorem certificate :
+    (∀ k x, q 0 k x = 1) ∧
+    (∀ n k x, q (n+1) k x =
+      ∫ z, (if |x+z| < 1.96 * Real.sqrt (k + (1:ℝ))
+        then q n (k+1) (x+z) else 0) ∂gaussianReal 0 1) ∧
+    ∀ n : ℕ, (law n).real {e | ∃ j : Fin n,
+      1.96 * Real.sqrt ((j.val : ℝ) + 1) ≤ |partialSum e j|} = 1 - q n 0 0 := by
+  refine ⟨fun k x => ?_, fun n k x => ?_, fun n => ?_⟩
+  · rw [q, reduce, survival]
+  · simp only [q, reduce, survival]
+  · rw [q, reduce, crossing]
 
 end
 end Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand1.Recurrence

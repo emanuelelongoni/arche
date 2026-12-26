@@ -648,6 +648,7 @@ import Arche.Lessons.Astra.TopCircle3.Five
 import Arche.Lessons.Astra.TopCircle3.Locked
 import Arche.Lessons.Astra.TopCircle3.Names
 import Arche.Lessons.Astra.TopCircle3.Steep
+import Arche.Lessons.Astra.TopSimplicialHomology1.Antipode
 import Arche.Lessons.Astra.TopSymbols1.Itinerary
 import Arche.Lessons.Astra.TopSymbols2.Blocks
 import Arche.Lessons.Astra.TopSymbols2.MissingPair

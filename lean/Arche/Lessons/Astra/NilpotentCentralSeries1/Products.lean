@@ -106,6 +106,17 @@ lemma lower_restricted (i : ℕ) (x : restricted G) :
         rw [off k e,hs k (by simp [e,hk])]
     simpa using (lower _ i).mul_mem ha hb
 
+lemma binary_lower {P Q : Type*} [Group P] [Group Q] (i : ℕ) :
+    lower (P × Q) i = (lower P i).prod (lower Q i) := by
+  ext x
+  constructor
+  · intro hx
+    exact ⟨lower_map (MonoidHom.fst P Q) i hx, lower_map (MonoidHom.snd P Q) i hx⟩
+  · rintro ⟨hp,hq⟩
+    have a := lower_map (MonoidHom.inl P Q) i hp
+    have b := lower_map (MonoidHom.inr P Q) i hq
+    simpa using (lower _ i).mul_mem a b
+
 theorem certificate (i : ℕ) :
     (∀ (P Q : Type*) [Group P] [Group Q],
       lower (P × Q) i = (lower P i).prod (lower Q i) ∧
@@ -117,11 +128,13 @@ theorem certificate (i : ℕ) :
     (∀ x : restricted G, x ∈ lower (restricted G) i ↔ ∀ j, x.val j ∈ lower (G j) i) ∧
     lower (∀ j, G j) i ≤ Subgroup.pi Set.univ (fun j => lower (G j) i) := by
   classical
-  refine ⟨fun P Q _ _ => ⟨top_lowerCentralSeries_prod i,SetLike.ext fun x => binary i x⟩,
-    ?_,?_,lower_restricted G i,top_lowerCentralSeries_pi_le i⟩
+  refine ⟨fun P Q _ _ => ⟨binary_lower i,SetLike.ext fun x => binary i x⟩,
+    ?_,?_,lower_restricted G i,?_⟩
   · exact upper G (Pi.evalMonoidHom G) (fun _ h => funext h)
       (fun j y => ⟨(axis G j y).val,axis_same G j y⟩) i
   · exact upper G (fun j => (Pi.evalMonoidHom G j).comp (restricted G).subtype)
       (fun _ h => Subtype.ext (funext h)) (fun j y => ⟨axis G j y,axis_same G j y⟩) i
+  · intro x hx
+    exact Subgroup.mem_pi.mpr fun j _ => lower_map (Pi.evalMonoidHom G j) i hx
 
 end Arche.Lessons.Astra.NilpotentCentralSeries1.Products

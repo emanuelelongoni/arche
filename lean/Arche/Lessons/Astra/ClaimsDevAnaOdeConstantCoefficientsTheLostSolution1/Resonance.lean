@@ -72,3 +72,49 @@ lemma off (a : E) (w : ℝ) (hw : 0 < w) (hne : w ≠ 1) :
     field_simp
     ring
 
+
+def Conclusion (f p q : ℝ → E) (g : ℝ → ℝ → E) : Prop :=
+  Solves f p q ∧ p 0 = 0 ∧ q 0 = 0 ∧
+  (∀ y v, Solves f y v → y 0 = 0 → v 0 = 0 → y = p ∧ v = q) ∧
+  (∀ w : ℝ, 0 < w → w ≠ 1 → ∀ y v, Solves (g w) y v → ∃ B : ℝ, ∀ t, ‖y t‖ ≤ B)
+
+private lemma general (a : E) :
+    Conclusion (fun t => cos t • a) (fun t => res t • a) (fun t => speed t • a)
+      (fun w t => cos (w*t) • a) := by
+  refine ⟨resonant a,by simp [res],by simp [speed],?_,?_⟩
+  · intro y v h hy hv
+    have eq : y = fun t => res t • a := by
+      funext t
+      simpa [hy,hv,res,speed] using difference h (resonant a) t
+    refine ⟨eq,?_⟩
+    subst y
+    funext t
+    exact (h t).1.unique ((resonant a t).1)
+  · intro w hw hne y v h
+    let A := y 0 - (cos (w*0) / (1-w^2)) • a
+    let B := v 0 - (-sin (w*0)*w / (1-w^2)) • a
+    refine ⟨1 / |1-w^2| * ‖a‖ + ‖A‖ + ‖B‖,fun t => ?_⟩
+    rw [difference h (off a w hw hne) t]
+    apply (norm_add_le _ _).trans
+    apply add_le_add
+    · apply (norm_add_le _ _).trans
+      apply add_le_add
+      · rw [norm_smul,Real.norm_eq_abs,abs_div]
+        exact mul_le_mul_of_nonneg_right
+          (div_le_div_of_nonneg_right (abs_cos_le_one _) (abs_nonneg _)) (norm_nonneg _)
+      · rw [norm_smul,Real.norm_eq_abs]
+        exact mul_le_of_le_one_left (norm_nonneg _) (abs_cos_le_one _)
+    · rw [norm_smul,Real.norm_eq_abs]
+      exact mul_le_of_le_one_left (norm_nonneg _) (abs_sin_le_one _)
+
+theorem certificate :
+    Conclusion cos (fun t => t/2 * sin t) speed (fun w t => cos (w*t)) ∧
+    Conclusion (fun t => (cos t : ℂ)) (fun t => (t : ℂ)/2 * (sin t : ℂ))
+      (fun t => (speed t : ℂ)) (fun w t => (cos (w*t) : ℂ)) := by
+  constructor
+  · simpa only [smul_eq_mul,mul_one,res] using general (1 : ℝ)
+  · simpa only [Complex.real_smul,mul_one,res,Complex.ofReal_mul,Complex.ofReal_div,
+      Complex.ofReal_ofNat] using general (1 : ℂ)
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Resonance

@@ -31,8 +31,9 @@ private lemma exponential {v : ℝ → ℝ} (a : ℝ)
     ring
   have e := is_const_of_deriv_eq_zero (fun s => (zero s).differentiableAt)
     (fun s => (zero s).deriv) t 0
-  simp only [neg_mul,exp_neg,mul_zero,neg_zero,exp_zero,inv_one,mul_one] at e
-  exact mul_inv_eq_iff_eq_mul.mp e
+  simp only [neg_mul,exp_neg,mul_zero,exp_zero,mul_one] at e
+  rw [← div_eq_mul_inv] at e
+  exact (div_eq_iff (exp_ne_zero _)).mp e
 
 /-- Applying the factor with root -c-w first leaves a single exponential
 of initial value one. This remains valid when w is zero. -/
@@ -57,7 +58,7 @@ private lemma factor {c w : ℝ} (hw : w^2 = c^2 - 1) (y : ℝ → ℝ) :
     refine ⟨y0,by simp [eq,y0],fun t => (dy t).differentiableAt,fun t => ?_⟩
     rw [eq]
     convert (dex (-c+w) t).sub ((dy t).const_mul (c+w)) using 1
-    linear_combination y t * hw
+    linear_combination -y t * hw
 
 private lemma unique {c w : ℝ} (hw : w^2 = c^2 - 1) {y z : ℝ → ℝ}
     (hy : Solves c y) (hz : Solves c z) : y = z := by
@@ -92,6 +93,7 @@ private lemma distinct {c : ℝ} (hc : 1 < c) (y : ℝ → ℝ) : Solves c y ↔
 private lemma dc (t : ℝ) : HasDerivAt critical ((1-t)*exp (-t)) t := by
   unfold critical
   convert (hasDerivAt_id' t).mul (hasDerivAt_id' t).neg.exp using 1
+  simp only [Pi.neg_apply]
   ring
 
 private lemma repeated (y : ℝ → ℝ) : Solves 1 y ↔ y = critical := by
@@ -103,6 +105,55 @@ private lemma repeated (y : ℝ → ℝ) : Solves 1 y ↔ y = critical := by
     simp [critical]
     ring
   exact ⟨fun h => unique hw h sol, fun e => e.symm ▸ sol⟩
+
+
+private lemma converge (t : ℝ) :
+    Tendsto (fun c => door c t) (𝓝[>] 1) (𝓝 (critical t)) := by
+  let g := fun w : ℝ => (exp (w*t) - exp (-w*t))/2
+  have dg : HasDerivAt g t 0 := by
+    convert (((hasDerivAt_id' (0 : ℝ)).mul_const t).exp.sub
+      (((hasDerivAt_id' (0 : ℝ)).neg.mul_const t).exp)).div_const 2 using 1
+    simp
+  have dw : Tendsto rate (𝓝[>] 1) (𝓝[≠] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨?_,?_⟩
+    · have h : Continuous rate := by unfold rate; fun_prop
+      simpa [rate] using (h.continuousWithinAt (s := Ioi 1) (x := 1)).tendsto
+    · filter_upwards [self_mem_nhdsWithin] with c hc
+      exact (above hc).ne'
+  have damp : Tendsto (fun c : ℝ => exp (-c*t)) (𝓝[>] 1) (𝓝 (exp (-t))) := by
+    have h : Continuous (fun c : ℝ => exp (-c*t)) := by fun_prop
+    simpa using (h.continuousWithinAt (s := Ioi 1) (x := 1)).tendsto
+  refine (Tendsto.mul (dg.tendsto_slope.comp dw) damp).congr' ?_
+  filter_upwards with c
+  simp only [Function.comp_apply,slope_def_field,g,door,neg_zero,zero_mul,exp_zero,sub_self,
+    zero_div,sub_zero]
+  ring
+
+private lemma peak (t : ℝ) (ht : t ≠ 1) : critical t < critical 1 := by
+  have h : Continuous critical := continuous_iff_continuousAt.mpr fun x => (dc x).continuousAt
+  rcases lt_or_gt_of_ne ht with l|r
+  · have m : StrictMonoOn critical (Iic 1) := by
+      apply strictMonoOn_of_deriv_pos (convex_Iic _) h.continuousOn
+      rw [interior_Iic]
+      intro x hx
+      rw [(dc x).deriv]
+      exact mul_pos (sub_pos.mpr hx) (exp_pos _)
+    exact m l.le self_mem_Iic l
+  · have m : StrictAntiOn critical (Ici 1) := by
+      apply strictAntiOn_of_deriv_neg (convex_Ici _) h.continuousOn
+      rw [interior_Ici]
+      intro x hx
+      rw [(dc x).deriv]
+      exact mul_neg_of_neg_of_pos (sub_neg.mpr hx) (exp_pos _)
+    exact m self_mem_Ici r.le r
+
+theorem certificate :
+    (∀ c : ℝ, 1 < c → ∀ y, Solves c y ↔ y = door c) ∧
+    (∀ y, Solves 1 y ↔ y = critical) ∧
+    (∀ t, Tendsto (fun c => door c t) (𝓝[>] 1) (𝓝 (critical t))) ∧
+    critical 1 = 1 / exp 1 ∧ ∀ t, t ≠ 1 → critical t < critical 1 :=
+  ⟨fun _ h => distinct h,repeated,converge,by simp [critical,exp_neg],peak⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Door

@@ -49,14 +49,15 @@ lemma binomial (n : ℕ) :
   unfold squares at h
   exact_mod_cast h
 
-lemma closed_form (n : ℕ) : (∑ k ∈ range (n+1), k^2) = n*(n+1)*(2*n+1)/6 := by
-  have six : (∑ k ∈ range (n+1), k^2)*6 = n*(n+1)*(2*n+1) := by
+lemma six (n : ℕ) : (∑ k ∈ range (n+1), k^2)*6 = n*(n+1)*(2*n+1) := by
     induction n with
     | zero => simp
     | succ n ih =>
       rw [sum_range_succ,add_mul,ih]
       ring
-  rw [← six, Nat.mul_div_cancel _ (by decide)]
+
+lemma closed_form (n : ℕ) : (∑ k ∈ range (n+1), k^2) = n*(n+1)*(2*n+1)/6 := by
+  rw [← six n, Nat.mul_div_cancel _ (by decide)]
 
 def partialSums (p : ℂ[X]) (n : ℕ) := ∑ k ∈ range (n+1), p.eval (k:ℂ)
 
@@ -110,10 +111,11 @@ lemma sums (p : ℂ[X]) (hp : p ≠ 0) :
 theorem certificate :
     (∀ n, fwdDiff 1 squares n = (n+1:ℤ)^2) ∧ (fwdDiff 1)^[4] squares = 0 ∧
     (∀ n : ℕ, (∑ k ∈ range (n+1), k^2) = n.choose 1 + 3*n.choose 2 + 2*n.choose 3 ∧
-       n.choose 1 + 3*n.choose 2 + 2*n.choose 3 = n*(n+1)*(2*n+1)/6) ∧
+       n.choose 1 + 3*n.choose 2 + 2*n.choose 3 = n*(n+1)*(2*n+1)/6 ∧
+       (∑ k ∈ range (n+1), k^2)*6 = n*(n+1)*(2*n+1)) ∧
     ∀ p : ℂ[X], p ≠ 0 → ∃ q : ℂ[X], q.natDegree = p.natDegree+1 ∧
       ∀ n : ℕ, q.eval (n:ℂ) = ∑ k ∈ range (n+1), p.eval (k:ℂ) :=
-  ⟨first,fourth,fun n => ⟨binomial n,(binomial n).symm.trans (closed_form n)⟩,sums⟩
+  ⟨first,fourth,fun n => ⟨binomial n,(binomial n).symm.trans (closed_form n),six n⟩,sums⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Sums

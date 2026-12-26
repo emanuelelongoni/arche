@@ -83,15 +83,14 @@ lemma adjacent {p q : P} (a : p ∈ C) (b : q ∈ C) (h : d p q = 4) :
     ∃ i, act i u = p ∧ act i v = q := by
   rcases four a with rfl|rfl|rfl|rfl <;> rcases four b with rfl|rfl|rfl|rfl <;>
     norm_num [u,v,d] at h
-  all_goals
-    first | exact ⟨(0,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(1,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(2,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(3,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(0,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(1,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(2,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
-          | exact ⟨(3,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(0,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(3,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(0,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(1,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(1,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(2,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(3,0),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
+  · exact ⟨(2,1),by norm_num [u,v,act,Function.iterate_succ_apply,R,S]⟩
 
 lemma determined {g f : P → P} (hg : Iso g) (hf : Iso f)
     (z : g 0 = f 0) (a : g u = f u) (b : g v = f v) (sur : Function.Surjective f) : g = f := by
@@ -106,4 +105,46 @@ lemma determined {g f : P → P} (hg : Iso g) (hf : Iso f)
   have : q = p := Prod.ext (by linarith) (by linarith)
   exact h.symm.trans (congrArg f this)
 
+
+lemma surAct (i : I) : Function.Surjective (act i) := by
+  have r : Function.Surjective R := fun q => ⟨(q.2,-q.1),by simp [R]⟩
+  have s : Function.Surjective S := fun q => ⟨(-q.1,q.2),by simp [S]⟩
+  exact (r.iterate i.1.val).comp (s.iterate i.2.val)
+
+lemma classify {g : P → P} (hg : Iso g) (hq : g '' Q = Q) : ∃ i, g = act i := by
+  obtain ⟨i,a,b⟩ := adjacent (opposite hg hq (show u ∈ C by norm_num [C,u])).1
+    (opposite hg hq (show v ∈ C by norm_num [C,v])).1 (by rw [hg]; norm_num [d,u,v])
+  exact ⟨i,determined hg (eight i).1 (by rw [fixes hg hq, fixes (eight i).1 (eight i).2])
+    a.symm b.symm (surAct i)⟩
+
+lemma distinct : Function.Injective act := by
+  rintro ⟨i,j⟩ ⟨k,l⟩ h
+  have a := congrFun h u
+  have b := congrFun h v
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
+    norm_num [act,u,v,Function.iterate_succ_apply,R,S] at a <;> norm_num [act,u,v,Function.iterate_succ_apply,R,S] at b <;> rfl
+
+theorem certificate :
+    Function.Injective act ∧ (∀ i, Iso (act i)) ∧
+    ∀ g : P → P, Iso g →
+      (g '' Q = Q ↔ ∃ i, g = act i) ∧
+      (g '' Q = Q → g 0 = 0 ∧ Set.BijOn g C C ∧
+        ∀ f : P → P, Iso f → f '' Q = Q → Set.EqOn g f C → g = f) := by
+  refine ⟨distinct,fun i => (eight i).1,fun g hg =>
+    ⟨⟨classify hg,by rintro ⟨i,rfl⟩; exact (eight i).2⟩,fun h => ⟨fixes hg h,?_,?_⟩⟩⟩
+  · have fin : C.Finite := ((((Set.finite_singleton (-v)).insert (-u)).insert v).insert u).subset (fun p hp => four hp)
+    have inj : Function.Injective g := by
+      intro p q e
+      have a := hg p q
+      rw [e] at a
+      simp [d] at a
+      apply Prod.ext <;> nlinarith [sq_nonneg (p.1-q.1),sq_nonneg (p.2-q.2)]
+    exact (fin.injOn_iff_bijOn_of_mapsTo (fun _ hp => (opposite hg h hp).1)).mp inj.injOn
+  intro f hf hq e
+  obtain ⟨i,rfl⟩ := classify hf hq
+  exact determined hg hf (by rw [fixes hg h,fixes hf hq]) (e (by norm_num [u,C] : u ∈ C))
+    (e (by norm_num [v,C] : v ∈ C)) (surAct i)
+
+end
+end Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Square
 

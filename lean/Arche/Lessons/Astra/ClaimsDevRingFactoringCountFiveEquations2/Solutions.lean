@@ -22,7 +22,8 @@ lemma row (p : ℕ) [hp : Fact p.Prime] (s r : ℕ) (e : s = p^r) : Row p s r :=
       Nat.card_eq_fintype_card,ZMod.card]
   change p ^ (factors f).ncard = p ^ r
   rw [← card,← e,← h]
-  exact Nat.card_congr (Equiv.setCongr eq.symm)
+  change Nat.card (↥(fixed f : Set (AdjoinRoot f))) = Nat.card (↥{a : AdjoinRoot f | a^p = a})
+  rw [eq]
 
 local instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 

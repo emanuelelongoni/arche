@@ -83,4 +83,25 @@ theorem degreesModuloThree :
       ![{0}, {4}, {1, 3}, {2, 6}, {5, 7}] ![1, 1, 2, 2, 2] := by
   apply verify _ _ _ _ 2 <;> decide
 
+/-- A list of degrees, up to arbitrary reordering of the factors. -/
+def Degrees {k : ℕ} (v : Fin k → ℕ) : Prop :=
+  ∃ e : Fin k ≃ factors (X ^ 8 - 1 : (ZMod 3)[X]), ∀ i, (e i).val.natDegree = v i
+
+theorem degreeChoices :
+    ¬ Degrees ![1, 7] ∧ ¬ Degrees ![1, 1, 6] ∧ Degrees ![1, 1, 2, 2, 2] ∧
+    ¬ Degrees ![1, 1, 1, 1, 4] ∧ ¬ Degrees ![2, 2, 2, 2] := by
+  obtain ⟨e, he⟩ := degreesModuloThree.2.2.2
+  have length {k : ℕ} (v : Fin k → ℕ) (h : Degrees v) : k = 5 := by
+    obtain ⟨f, _⟩ := h
+    simpa using Nat.card_congr (f.trans e.symm)
+  refine ⟨fun h => (by decide : 2 ≠ 5) (length _ h),
+    fun h => (by decide : 3 ≠ 5) (length _ h), ⟨e, he⟩, ?_,
+    fun h => (by decide : 4 ≠ 5) (length _ h)⟩
+  rintro ⟨f, hf⟩
+  obtain ⟨i, hi⟩ := e.surjective (f 4)
+  have noFour : ∀ j : Fin 5, (![1, 1, 2, 2, 2] : Fin 5 → ℕ) j ≠ 4 := by decide
+  apply noFour i
+  rw [← he, hi, hf]
+  rfl
+
 end Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Cycles

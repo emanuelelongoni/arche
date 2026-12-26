@@ -31,10 +31,10 @@ lemma upper (hu : Profile u) :
   have inside : EqOn u (fun _ => u a) (ball (0 : ℂ) 1) := by
     intro z hz
     have e : ‖exp (f z)‖ = ‖exp (f a)‖ := he hz
-    rwa [norm_exp, norm_exp, ← re z hz, ← re a ha', Real.exp_inj] at e
+    rwa [norm_exp, norm_exp, ← re z hz, ← re a ha', Real.exp_injective.eq_iff] at e
   have all : EqOn u (fun _ => u a) (closedBall (0 : ℂ) 1) :=
     inside.of_subset_closure cu continuousOn_const ball_subset_closedBall
-      (by rw [closure_ball (by norm_num : (1:ℝ) ≠ 0)])
+      (by rw [closure_ball _ one_ne_zero])
   refine ⟨1, norm_one, fun w hw => ?_⟩
   exact (maxa w hw).trans_eq (all (by simp : (1:ℂ) ∈ closedBall 0 1)).symm
 

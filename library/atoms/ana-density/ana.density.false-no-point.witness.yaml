@@ -3,7 +3,8 @@ kind: witness
 cluster: ana-density
 status: draft
 title: Endless coins, written with the digits zero and two
-gist: A coin decides each digit in base three. No single point has a chance, and all chances lie in a set of length zero.
+gist: A coin decides each digit in base three. No single point has a chance, and all chances lie in a set of length
+  zero.
 body: |-
   For $t\in[0,1)$ let $d_1(t),d_2(t),\ldots$ be the digits of $t$ in base $2$, not all $1$ from some place on. Let $\varphi(t)=\sum_k\frac{2d_k(t)}{3^k}$. This is a limit of step functions, so it is measurable. Let $\nu=\varphi_*\lambda$ be the image of the length on $[0,1)$, see [[ana.density.push-forward]].
 
@@ -13,7 +14,7 @@ body: |-
 
   *What is true*
 
-  By [[ana.measure.radon-nikodym]] there is a density if $\nu$ gives nothing to any set of length $0$. Here $\nu$ is singular to the length.
+  If $\nu$ gives nothing to any set of length $0$, there is a density. For each integer $n$ apply [[ana.measure.radon-nikodym]] on the interval $[n,n+1)$, where the length is a finite measure, and put the densities together. Here $\nu$ is singular to the length.
 source:
   path: docs/proposals/levels/units/10-analysis.yaml
   original: true
@@ -32,3 +33,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/AnaDensityAnalysis2/Coins.lean
+  declaration: Arche.Lessons.Astra.AnaDensityAnalysis2.Coins.certificate
+  scope: Binary digits mapped to ternary 0 and 2 give a measurable injection on [0,1). Its pushforward is a probability
+    with zero singleton masses, singular to length and without density. Also proves the corrected density assertion.
+    Uses the Cantor homeomorphism for injection and stage volumes for nullity.

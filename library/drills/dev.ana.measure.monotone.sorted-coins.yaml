@@ -27,10 +27,10 @@ piles:
       does not count. In the last one the value $2^n$ occurs on a set of length $\frac1{4^n}$ for $n \ge 1$. This gives
       $\frac12 + \frac14 + \cdots = 1$. On the rest, of length $\frac23$, the value is $\frac92$, which gives $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SortedCoins.lean
-      declaration: Arche.Drills.Items.SortedCoins.value_times_size
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Values.value_times_size
+      scope: "The four nonnegative Lebesgue integrals on the unit interval are 2, 2, 3 and 4. Covers all Lebesgue measurable sets of the specified lengths, pairwise disjoint in the last part, and resets the floor function at one."
   - id: dev.ana.measure.monotone.sorted-coins/sure-to-be-measurable
     marks: {purpose: stay-measurable, capability: recognise, about: [ana.integrate.measurable], needs: [], world: any, load: 2,
       belief: What can be done to measurable functions can also be undone.}
@@ -57,10 +57,10 @@ piles:
       If a set $A$ is not measurable, let $g$ be $1$ on $A$ and $-1$ elsewhere. Then $g^2 = 1$ is measurable, and $g$ is
       not.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SortedCoins.lean
-      declaration: Arche.Drills.Items.SortedCoins.sure_to_be_measurable
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Measurable.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Measurable.sure_to_be_measurable
+      scope: "On any measurable space the first two functions have measurable product, finite pointwise infima of the sequence are measurable, and convergence to zero defines a measurable set. A two-point space gives a nonmeasurable sign function with measurable square."
 - name: grow
   title: Growing and falling
   show: 2
@@ -85,10 +85,10 @@ piles:
     explanation: Let $f_n = 1 - \frac1n$ and $s = f = 1$. Then no $f_n(x)$ ever reaches $s(x)$, and all sets $E_n$ are empty.
       With $cs$ in place of $s$, for a number $c < 1$, the line is right.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SortedCoins.lean
-      declaration: Arche.Drills.Items.SortedCoins.without_the_factor
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Convergence.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Convergence.without_the_factor
+      scope: "The comparison sets grow but can all be empty for the measurable increasing sequence 1−1/(n+1) converging to one. For every finite nonnegative lower function, scaling by c < 1 gives full coverage even at an infinite limit."
   - id: dev.ana.measure.monotone.sorted-coins/falling-functions
     marks: {purpose: growing-and-falling, capability: apply, about: [ana.measure.monotone], needs: [], world: any, load: 2,
       belief: For falling functions there is no theorem.}
@@ -100,10 +100,10 @@ piles:
       f_n\,d\mu$ tends to $\int f_3\,d\mu$, and all these numbers are finite. The first two functions do not matter for
       the limit.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SortedCoins.lean
-      declaration: Arche.Drills.Items.SortedCoins.falling_functions
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Convergence.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Convergence.falling_functions
+      scope: "For every measure, decreasing nonnegative measurable real functions tending pointwise to zero have integrals tending to zero when the third integral is finite. Uses monotone convergence on differences from the third term, allowing infinite earlier integrals."
 - name: layers
   title: Layers and jumps
   show: 2
@@ -115,8 +115,8 @@ piles:
     marks: {purpose: average-by-layers, capability: apply, about: [ana.integrate.layers], needs: [], world: several, load: 1,
       belief: One must list all cases to find an average.}
     form: numbers
-    question: How many throws does one need on average until this happens for the first time? The throw at which it happens
-      is counted.
+    question: The coin and the dice are fair, and no throw influences another. How many throws does one need on average until
+      this happens for the first time? The throw at which it happens is counted.
     rows:
     - a coin shows heads
     - a die shows a five
@@ -131,10 +131,10 @@ piles:
       - 1}$. The sum is $\frac1{1 - (1 - p)} = \frac1p$. For two dice, two sixes have the chance $\frac1{36}$. An even sum
       has the chance $\frac12$, two even numbers have $\frac14$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SortedCoins.lean
-      declaration: Arche.Drills.Items.SortedCoins.how_long_does_one_wait
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Throws.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Throws.how_long_does_one_wait
+      scope: "For independent fair throws, counting equally likely finite strings gives the stopping-time law, its tail probabilities, and means 2, 6, 36 and 4 including the successful throw. Also checks the probability of an even sum."
   - id: dev.ana.measure.monotone.sorted-coins/reached-by-columns
     marks: {purpose: reached-by-columns, capability: recognise, about: [ana.second-proofs.lebesgue-criterion], needs: [],
       world: several, load: 3, belief: A function with infinitely many jumps has no integral of the old kind.}
@@ -162,7 +162,7 @@ piles:
       at the points of the Cantor set, which has length $0$. A rising function can have only countably many jumps, for each
       of them needs a fraction of its own between the values on its two sides.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SortedCoins.lean
-      declaration: Arche.Drills.Items.SortedCoins.reached_by_columns
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Columns.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaMeasureMonotoneSortedCoins2.Columns.reached_by_columns
+      scope: "Verifies all five answers via the lower and upper sum criterion. Proves the four exact relative discontinuity sets, the zero length of the Cantor set by ternary covers, and countability of discontinuities for every nondecreasing function."

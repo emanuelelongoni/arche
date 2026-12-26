@@ -40,7 +40,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: It is enough to show $\mu^*(T)\ge\mu^*(T\cap A)+\mu^*(T\setminus A)$ for closed $A\ne\varnothing$ and $\mu^*(T)<\infty$.
+  output: It is enough to show $\mu^*(T)\ge\mu^*(T\cap A)+\mu^*(T\setminus A)$ for closed $A\ne\varnothing$ and
+    $\mu^*(T)<\infty$.
   title: Closed sets are enough
 - id: s2
   output: Let $T_n$ be the set of all $x\in T$ with $d(x,A)\ge\frac1n$, and $R_k=T_{k+1}\setminus T_k$. Then $\sum_k\mu^*(R_k)<\infty$.
@@ -66,3 +67,8 @@ hypotheses:
 - hypothesis: A is closed
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLengthAnalysis1/Metric.lean
+  declaration: Arche.Lessons.Astra.AnaLengthAnalysis1.Metric.certificate
+  scope: Alternating separated rings and their vanishing tails give Borel measurability and an agreeing measure.
+    Includes Hausdorff measure for every nonnegative exponent.

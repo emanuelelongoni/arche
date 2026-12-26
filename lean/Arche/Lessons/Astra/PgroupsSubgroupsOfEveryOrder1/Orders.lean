@@ -69,13 +69,15 @@ def Positioned (G : Type*) [Group G] (d : ℕ) : Prop :=
 private theorem byCentre (hp : p.Prime) (hg : Nat.card G = p ^ n) (k : ℕ) (hk : k ≤ n) :
     Positioned G (p ^ k) := by
   induction n using Nat.strong_induction_on generalizing G k with
-  | h n ih =>
+  | ind n ih =>
     have : Fact p.Prime := ⟨hp⟩
     have : Finite G := Nat.finite_of_card_ne_zero (hg ▸ pow_ne_zero _ hp.ne_zero)
     obtain ⟨c, hc, ec⟩ := (Nat.dvd_prime_pow hp).1
       (hg ▸ (center G).card_subgroup_dvd_card : Nat.card (center G) ∣ p ^ n)
     by_cases small : k ≤ c
-    · obtain ⟨K, hK⟩ :=
+    · let _ : CommGroup (center G) :=
+        { (inferInstance : Group (center G)) with mul_comm := fun x y => Subtype.ext (mem_center_iff.1 y.2 x) }
+      obtain ⟨K, hK⟩ :=
         AbelianSubgroupsOfEveryOrder.quotient_by_an_element_of_order_p hp ec k small
       let N := K.map (center G).subtype
       have sub : N ≤ center G := by

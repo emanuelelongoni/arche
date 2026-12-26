@@ -1,23 +1,23 @@
-import Mathlib.Data.Finite.Perm
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Table
 import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Actions
 
 namespace Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Threes
 
 open MulAction
-private abbrev X := Sylow 3 (Equiv.Perm (Fin 5))
+abbrev X := Sylow 3 (Equiv.Perm (Fin 5))
 
 /-- The orbits for the conjugation action of any one of the ten subgroups. -/
-theorem three_threes_aux (total : Nat.card X = 10) (S : X) :
+theorem three_threes (S : X) :
     Nat.card X = 10 ∧ fixedPoints S X = {S} ∧
     (∀ R : X, R ≠ S → Nat.card (orbit S R) = 3) ∧
     Nat.card {q : orbitRel.Quotient S X // q ≠ Quotient.mk'' S} = 3 := by
   classical
+  have total : Nat.card X = 10 := Table.five_three
   have : Fact (Nat.Prime 3) := ⟨by decide⟩
   let := Fintype.ofFinite X
   let := Fintype.ofFinite S
   have hs : Nat.card S = 3 := by
-    rw [S.card_eq_multiplicity, Nat.card_perm, Nat.card_fin]
-    decide
+    exact Elements.size 3 (by rw [Nat.card_perm, Nat.card_fin]; decide) (by rw [Nat.card_perm, Nat.card_fin]; decide) S
   have fixed (R : X) : R ∈ fixedPoints S X ↔ R = S := by
     refine ⟨fun h => Actions.only_one_stays S R h, ?_⟩
     rintro rfl

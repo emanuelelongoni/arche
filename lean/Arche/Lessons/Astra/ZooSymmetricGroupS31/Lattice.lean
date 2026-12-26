@@ -21,14 +21,14 @@ def M (i : Fin 6) : S where
 lemma six : Nat.card G = 6 := by rw [Nat.card_perm,Nat.card_fin]; decide
 lemma m0 : M 0 = ⊥ := by ext g; change g ∈ B 0 ↔ g = 1; revert g; decide
 lemma m5 : M 5 = ⊤ := by ext g; change g ∈ B 5 ↔ True; revert g; decide
-lemma m4 : M 4 = A := by ext g; change g ∈ B 4 ↔ g ∈ A; revert g; decide +kernel
+lemma m4 : M 4 = A := by ext g; change g ∈ B 4 ↔ g ∈ A; rw [Equiv.Perm.mem_alternatingGroup]; revert g; decide +kernel
 
 lemma order_t (i : Fin 3) : orderOf (t i) = 2 := by
   apply orderOf_eq_prime <;> revert i <;> decide
 
 lemma sCard (i : Fin 6) : Nat.card (M i) = ![1,2,2,2,3,6] i := by
   change Nat.card ↥(B i) = _
-  rw [Nat.card_coe_finset]
+  rw [Nat.card_eq_fintype_card, Fintype.card_coe]
   revert i; decide +kernel
 
 lemma mT (i : Fin 3) : M (j i) = zpowers (t i) := by
@@ -125,5 +125,82 @@ theorem by_order : Claim := by
   intro i hn
   obtain ⟨k,hk⟩ := (by decide : ∀ i : Fin 3, ∃ k, j i ≠ j k) i
   obtain ⟨g,hg⟩ := conjugate i k
-  have e : g ∈ normalizer (M (j i) : Set G) := subset_normalizer_of_normal
+  have e : g ∈ normalizer (M (j i) : Set G) := (le_normalizer_of_normal (K:=⊤) (H:=M (j i))) (mem_top g)
   exact hk (inj ((mem_normalizer_iff_map_conj_eq.mp e).symm.trans hg))
+
+def cycles : Finset G := {a,a^2}
+def swaps : Finset G := {t 0,t 1,t 2}
+
+lemma mix {H : S} {i : Fin 3} {g : G} (ht : t i ∈ H) (hg : g ∈ H)
+    (hc : g ∈ cycles) : H = ⊤ := by
+  have d2 := H.orderOf_dvd_natCard ht
+  have d3 := H.orderOf_dvd_natCard hg
+  have e : orderOf g = 3 := orderOf_eq_prime
+    ((by decide : ∀ g ∈ cycles, g^3 = 1) g hc) ((by decide : ∀ g ∈ cycles, g ≠ 1) g hc)
+  rw [order_t] at d2
+  rw [e] at d3
+  apply H.eq_top_of_card_eq
+  exact Nat.dvd_antisymm H.card_subgroup_dvd_card
+    (by rw [six]; exact (by decide : Nat.Coprime 2 3).mul_dvd_of_dvd_of_dvd d2 d3)
+
+lemma pair {H : S} {i k : Fin 3} (hi : t i ∈ H) (hk : t k ∈ H) (ne : i ≠ k) : H = ⊤ :=
+  mix hi (H.mul_mem hi hk)
+    ((by decide +kernel : ∀ i k : Fin 3, i ≠ k → t i * t k ∈ cycles) i k ne)
+
+lemma by_elements : ListComplete := by
+  intro H
+  by_cases top : H = ⊤
+  · exact ⟨5,m5.trans top.symm⟩
+  have all : ∀ g : G, g = 1 ∨ g ∈ cycles ∨ ∃ i, g = t i := by decide +kernel
+  by_cases ht : ∃ i, t i ∈ H
+  · obtain ⟨i,hi⟩ := ht
+    refine ⟨j i,le_antisymm (by rw [mT]; exact zpowers_le.mpr hi) ?_⟩
+    intro g hg
+    rcases all g with rfl|hc|⟨k,rfl⟩
+    · exact one_mem _
+    · exact (top (mix hi hg hc)).elim
+    · have h : i = k := by_contra fun ne => top (pair hi hg ne)
+      rw [← h,mT]; exact mem_zpowers _
+  push Not at ht
+  by_cases hc : ∃ x ∈ cycles, x ∈ H
+  · obtain ⟨x,hx,h⟩ := hc
+    refine ⟨4,le_antisymm ?_ ?_⟩
+    · intro y hy
+      rcases (by decide +kernel : ∀ x ∈ cycles, ∀ y ∈ B 4, y = 1 ∨ y = x ∨ y = x^2)
+        x hx y hy with rfl|rfl|rfl
+      · exact one_mem _
+      · exact h
+      · exact H.pow_mem h _
+    · intro y hy
+      rcases all y with rfl|hy'|⟨k,rfl⟩
+      · exact one_mem _
+      · exact (by decide : ∀ z ∈ cycles, z ∈ B 4) y hy'
+      · exact (ht k hy).elim
+  · refine ⟨0,m0.trans (Eq.symm (eq_bot_iff.mpr ?_))⟩
+    intro g hg
+    rcases all g with rfl|hg'|⟨i,rfl⟩
+    · exact one_mem _
+    · exact (hc ⟨g,hg',hg⟩).elim
+    · exact (ht i hg).elim
+
+-- In a normal subgroup the class of any transposition brings all three
+-- transpositions along with the identity.
+lemma by_classes (i : Fin 3) : ¬ (M (j i)).Normal := by
+  intro hn
+  have cl : ∀ i : Fin 3, ∀ g : G, g ∈ swaps ↔ ∃ k : G, k * t i * k⁻¹ = g := by decide +kernel
+  have sub : insert 1 swaps ⊆ B (j i) := by
+    intro g hg
+    rcases Finset.mem_insert.mp hg with rfl|h
+    · exact (M _).one_mem
+    obtain ⟨k,rfl⟩ := (cl i g).mp h
+    exact hn.conj_mem _ (by rw [mT]; exact mem_zpowers _) k
+  exact (by decide : ∀ i, ¬ (insert 1 swaps).card ≤ (B (j i)).card) i (Finset.card_le_card sub)
+
+theorem by_generation : Claim ∧
+    (∀ i k : Fin 3, i ≠ k → closure ({t i,t k} : Set G) = ⊤) ∧
+    (∀ i : Fin 3, ∀ x ∈ cycles, closure ({t i,x} : Set G) = ⊤) := by
+  refine ⟨finish by_elements by_classes,fun i k ne => ?_,fun i x hx => ?_⟩
+  · exact pair (subset_closure (by simp)) (subset_closure (by simp)) ne
+  · exact mix (i:=i) (subset_closure (by simp)) (subset_closure (by simp)) hx
+
+end Arche.Lessons.Astra.ZooSymmetricGroupS31.Lattice

@@ -46,8 +46,8 @@ lemma derived : commutator S = A ∧ Nat.card (S ⧸ commutator S) = 2 ∧
     · exact (commutator S).one_mem
     · exact hm
     · exact (commutator S).mul_mem hm hm
-  rw [le_antisymm upper lower]
-  exact ⟨rfl,two,cy⟩
+  have hq : Nat.card (S ⧸ commutator S) = 2 := by rw [le_antisymm upper lower]; exact two
+  exact ⟨le_antisymm upper lower,hq,isCyclic_of_prime_card hq⟩
 
 theorem cycles : Result ∧ commutator S = A ∧ Nat.card (S ⧸ commutator S) = 2 ∧
     IsCyclic (S ⧸ commutator S) := by
@@ -88,6 +88,7 @@ lemma orbit {x : S} {s : Finset S} {n : ℕ} (h : ∀ g : S, g*x = x*g ↔ g ∈
     (hs : s.card = n) : (conjugatesOf x).ncard * n = 6 := by
   have hc : (C x : Set S) = ↑s := by
     ext g
+    rw [SetLike.mem_coe, Subgroup.mem_centralizer_singleton_iff]
     exact h g
   have he : Nat.card (C x) = n := by
     change Nat.card ↥(C x : Set S) = _
@@ -102,7 +103,7 @@ theorem centralisers : Result := by
   have hb := orbit (x := b) (n := 2) rb (by decide)
   apply pack
   · symm
-    apply Set.eq_of_subset_of_ncard_le
+    refine Set.eq_of_subset_of_ncard_le ?_ ?_
     · intro g hg
       simp only [T,Finset.mem_coe,Finset.mem_insert,Finset.mem_singleton] at hg
       rcases hg with rfl|rfl|rfl
@@ -111,7 +112,7 @@ theorem centralisers : Result := by
       · exact isConj_iff.mpr ⟨a,by decide⟩
     · rw [Set.ncard_coe_finset,show T.card = 3 by decide]; omega
   · symm
-    apply Set.eq_of_subset_of_ncard_le
+    refine Set.eq_of_subset_of_ncard_le ?_ ?_
     · intro g hg
       simp only [R,Finset.mem_coe,Finset.mem_insert,Finset.mem_singleton] at hg
       rcases hg with rfl|rfl

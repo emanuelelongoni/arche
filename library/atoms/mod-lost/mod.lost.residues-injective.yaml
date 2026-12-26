@@ -1,0 +1,26 @@
+id: mod.lost.residues-injective
+kind: statement
+cluster: mod-lost
+status: draft
+title: The integers modulo n are injective over themselves
+gist: Every homomorphism into Z/n from a subgroup of an abelian group that n kills can be extended, so a cyclic
+  subgroup of the largest possible order splits off.
+body: |-
+  Let $n\ge1$.
+
+  (a) The ring $\mathbb Z/n$ is injective as a module over itself.
+
+  (b) Let $B$ be an abelian group in which $n$ kills every element, and let $b\in B$ have the order $n$. Then there is a subgroup $D$ of $B$ with $B=\langle b\rangle\oplus D$. The group $B$ may be infinite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: read
+  reason: Injective modules.
+relations:
+- relation: illuminates
+  target: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+  reason: There the group is a finite p-group, and one of the proofs extends the identity step by step in the same
+    way.

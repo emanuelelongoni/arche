@@ -1,0 +1,204 @@
+title: What gets lost on the way
+question: What is lost when an exact sequence passes through a construction?
+answer: >-
+  Take all linear maps from a module $M$, or all linear maps to $M$, or tensor with $M$. Each of these keeps one end of a short exact sequence and may lose the other. What is lost can be computed. One lifts an element, applies the map and sees by how much the lift fails, and the failures give the next terms of a longer sequence. For some modules $M$ nothing is ever lost. From a projective module every map can be lifted, to an injective one every map can be extended, and in a flat one the solutions of linear equations with the right side $0$ all come from the ring. Which modules these are depends on the ring.
+belongs: >-
+  A reading belongs if it follows a sequence that is exact through one construction, and says what is lost or why nothing is. What exactness means belongs with exact sequences. How many extensions there are and what continues the lost end in all degrees belong with extensions of modules, and projective modules without a basis over rings that do not fall apart belong with $K_0$.
+readings:
+  - id: what-exact-sequence-say
+    question: Which equations have more solutions after dividing out than before?
+    role: spine
+    answer: >-
+      The linear maps from a module $M$ with generators and relations into $A$ are the solutions in $A$ of the equations that the relations write down. If $A$ is a submodule of $B$, its solutions are the solutions in $B$ that lie in $A$. But a solution in the quotient $B/A$ need not come from a solution in $B$. For maps into a fixed module it is the other way round. A map from $B/A$ is a map from $B$ that vanishes on $A$, and a map from $A$ need not extend to $B$.
+    opening: >-
+      Solve $4x=0$. Among the whole numbers there is one solution, and among the fractions there is one. Now count fractions modulo $1$, as on a clock where one hour is the whole circle. There are four solutions, $0,\frac14,\frac12$ and $\frac34$. This clock is the quotient $\mathbb Q/\mathbb Z$, and both $\mathbb Q$ and $\mathbb Z$ have only the solution $0$. Where do the three others come from?
+    able:
+      - read the linear maps from a module as the solutions of equations, and count them for cyclic groups
+      - say which end of a short exact sequence survives, for maps from $M$ and for maps to $M$
+      - find a solution in a quotient that does not come from above, and a map that does not extend
+    needs:
+      ring-actions/what-ring-has-a-basis: A linear map may be prescribed on generators if it respects the relations.
+      sequences/arrives-and-dies: Exact sequences.
+    helps:
+      quotient-group/lifting: Two lifts of the same element differ by an element of the kernel.
+    atoms: [mod.exact.hom, mod.lost.solutions]
+    shows:
+      proofs: [mod.lost.solutions.proof, mod.exact.hom.proof]
+      examples: [mod.lost.eg-clock, mod.exact.false-exact.witness, mod.lost.false-ends-enough.witness]
+      refutes: [mod.lost.false-ends-enough, mod.exact.false-exact]
+    leaves:
+      mod.balance.test: Two maps in a row give $0$ exactly if the image of the first lies in the kernel of the second. Known from exact sequences.
+      mod.exact.split: Three forms of splitting. That a sequence that splits stays exact is one line on the page. For maps from $M$ a section is carried along, and for maps to $M$ a retraction.
+    leads:
+      exact/what-chasing-diagram-really-prove: The lift of $\frac14$ fails by $4\cdot\frac14=1$. What does this whole number know?
+      cocycle/what-section-fail-by: There a representative is chosen in each class of a group. The choice fails to be a homomorphism by elements of the subgroup.
+    note: >-
+      The wrong turn is to choose a fraction over the solution and to say that it solves the equation above. The word solves is wrong. The number $\frac14$ lies over the solution, and $4\cdot\frac14=1$ is not $0$. One only knows that the result is a whole number. Keep this $1$, since the next page begins with it. The proof that teaches most is Step 1 of mod.exact.hom.proof. A map that becomes zero on the right has its values in the kernel, and the kernel is $A$. Of mod.exact.false-exact show the half on linear maps. The half on tensor products was seen with modules. Then ask whether it is enough that a construction keeps injective and surjective maps. The doubles in mod.lost.false-ends-enough.witness keep both, and a hole appears in the middle. The picture shows the solutions of $4x=0$ three times, as one point on the line of whole numbers, one point on the line of fractions and four points on the circle, with arrows to the next. No arrow ends in the three new points. Close with x.mod.lost.fixed-points. In its last part conjugation takes the place of the equation. The number $-1$ is a square, but not of a number that conjugation fixes.
+
+  - id: what-chasing-diagram-really-prove
+    question: Where does what is lost go?
+    role: spine
+    answer: >-
+      Into the cokernel at the other end. Lift the element, apply the vertical map, and go back to the left. The result is known up to what the left vertical map reaches. This gives a map from the last kernel to the first cokernel that nobody had written down, and with it three kernels and three cokernels stand in one exact sequence.
+    opening: >-
+      Take the four solutions of $4x=0$ on the clock of the fractions modulo $1$ again, that is $0,\frac14,\frac12,\frac34$. Lift each to a fraction and multiply by $4$. You get $0,1,2,3$. These are the four remainders modulo $4$. If you lift $\frac14$ to $\frac54$ instead, you get $5$, which is the same remainder. So what the lifts miss seems to be a remainder, and each remainder modulo $4$ occurs once. Now divide the whole numbers by $6$ and solve $4x=0$ in $\mathbb Z/6$. Which remainders modulo $4$ do you get this time?
+    able:
+      - compute the connecting map for a given diagram, and say why the choices do not matter
+      - find the number of elements of $A/nA$ from a basis modulo torsion and the elements that $n$ kills
+      - carry out a chase and name the hypothesis at each step
+      - replace a chase through five columns by cutting the rows at the images and using the snake lemma once
+    needs:
+      exact/what-exact-sequence-say: Solutions in a quotient that do not come from above.
+      sequences/first-chase: How an element is moved through a diagram.
+      sequences/what-is-left-over: Kernels, images and what lies between them.
+      sequences/two-ends-and-a-middle: In a finite exact sequence of finite groups the sizes cancel in turn.
+      sequences/a-way-back: Over a quotient with a basis a sequence splits.
+      pid-modules/which-rings-keep-bases: A finitely generated abelian group without torsion has a basis.
+    helps:
+      factorise/how-chase-without-choosing: The same lemma in any abelian category, where there are no elements to choose.
+    atoms: [mod.exact.snake, mod.lost.index-count, mod.exact.five]
+    shows:
+      proofs: [mod.exact.snake.proof, mod.lost.index-count.proof, mod.exact.five.proof-by-the-snake]
+      compares: [mod.exact.five.comparison]
+    leaves:
+      mod.exact.nine: Three short exact sequences on top of each other. It is read off the snake lemma twice and can be set as a problem.
+      mod.lost.snake-natural: A map between two diagrams respects the connecting maps. One line in the margin, for the time when the five lemma is applied to long sequences.
+      mod.cone.chase: The connecting maps of a cone are the vertical maps. It belongs with complexes.
+      mod.cone.row: The short exact sequence of complexes that belongs to a cone. It belongs with complexes.
+    leads:
+      exact/what-one-long-sequence-compute: Connecting maps find loops, turns and a missing logarithm, each from its own diagram.
+      elliptic-curves/why-finitely-many-points-generate: For a group $E(\mathbb Q)$ with finitely many generators, and four points that $2$ kills, the count says that $E(\mathbb Q)/2E(\mathbb Q)$ has $4\cdot2^r$ elements. In this way one finds bounds for the rank $r$.
+      compact-operators/what-index-count: For operators with finite kernel and cokernel dimensions are subtracted, where here numbers of elements are divided.
+    note: >-
+      The wrong turn is to say that $c\mapsto a'$ is a map from $\ker\gamma$ to $A'$. The two lifts of $\frac14$ give $1$ and $5$. It breaks at the words choose $b$. The repair is the theorem. Two lifts differ by an element of $A$, so the results differ by its image under $\alpha$, and the class in the cokernel stays. A chase may choose freely as long as it says where the choices die. The proof that teaches most is Step 1 of mod.exact.snake.proof. Show Steps 1, 3 and 4 in full, leave 2 and 5 to the reader with the diagram drawn, and give one line to 6. Then use all six terms in mod.lost.index-count. The count says that $|A/nA|$ and $|A[n]|$ have the fixed quotient $n^r$. In the opening with $\mathbb Z/6$ the connecting map goes to $\mathbb Z/4$ and has the values $0$ and $2$ only. By exactness its values are what the next map kills. This map is the multiplication by $6$ on $\mathbb Z/4$. For the fractions the next group was $0$, so every class was a value. The five lemma comes last, by cutting the rows into short ones. The comparison says which hypothesis serves which half. The picture shows the diagram once, with the kernels above and the cokernels below, and the path of $\frac14$ as one bent line through the fraction $\frac14$, the number $1$ and its class. The path of the lift $\frac54$ in a second colour ends at the same class. Close with x.mod.lost.snake.
+
+  - id: which-modules-lose-nothing
+    question: From which modules can every map be lifted?
+    role: spine
+    answer: >-
+      From the modules with a basis, because there a map may be prescribed freely, from their direct summands, and from no others. These are the projective modules. It is the same to say that every short exact sequence that ends in the module splits. Whether an abelian group is projective depends on the ring that acts on it. The group with two elements is not projective over $\mathbb Z$ or $\mathbb Z/4$, and it is over $\mathbb Z/10$.
+    opening: >-
+      On the first page a map from a group with four elements could not be lifted. With two elements it is the same. The map $\mathbb Z/4\to\mathbb Z/2$ is surjective, and one would like to choose over $1$ an element whose double is $0$. The elements over $1$ are $1$ and $3$, and neither will do. Now let the residues modulo $10$ act by multiplication, and take the group with the two elements $0$ and $5$. Let $M\to\{0,5\}$ be a surjective map of modules over $\mathbb Z/10$, and let $y$ be an element over $5$ whose double is not $0$. Can you make from $y$ another element over $5$ whose double is $0$? You need one multiplication.
+    able:
+      - lift a map from a module without a basis
+      - decide which cyclic modules over $\mathbb Z/n$ are projective
+      - pass between lifting, splitting and being a summand of a free module
+      - say for which $n$ every sequence of $\mathbb Z/n$-modules splits
+    needs:
+      exact/what-exact-sequence-say: What a sequence keeps for the maps from $M$.
+      sequences/a-way-back: Sequences that split, and when a cyclic group comes apart.
+      ring-actions/what-ring-has-a-basis: A map may be prescribed on a basis.
+    helps:
+      local/free-near-every-point: The finitely generated projective modules as the images of matrices with $E^2=E$.
+    atoms: [mod.exact.projective, mod.lost.residues-projective]
+    shows:
+      proofs: [mod.exact.projective.proof, mod.lost.residues-projective.proof]
+      refutes: [mod.exact.false-projective, mod.exact.false-split]
+      examples: [mod.exact.false-projective.witness]
+    leaves:
+      mod.exact.schanuel: Two projective modules over the same module. It belongs with resolutions.
+    leads:
+      complete-reducibility/what-averaging-buy: Let $G$ be a finite group whose order is not $0$ in the field $K$. By averaging every subspace that $G$ keeps has a complement that $G$ keeps. So every module over the group algebra $K[G]$ is projective, as every module over $\mathbb Z/n$ is if no square of a prime number divides $n$. The averaging works in every dimension, once a basis of the subspace has been extended.
+      exact/when-can-every-map-be-extended: Now turn all arrows round. Into which modules can every map be extended?
+      exact/when-do-solutions-come-from-ring: Projective modules lose nothing in tensor products either. Which others have this property?
+      k0/which-projective-modules-not-free: Over some rings there are projective modules that are not free although the ring does not fall apart.
+    note: >-
+      The multiplication is by $5$, since $5\cdot5=5$ and $2\cdot5y=0$. The wrong turn is to lift the value of the generator and to stop there. This is allowed on a basis and not on generators, as the relation $2\cdot1=0$ shows. The proof that teaches most is Step 4 of mod.exact.projective.proof. One lifts the values on a basis of the larger free module and restricts to the summand. The trick of Step 3, the free module on all elements of $P$, is worth a sentence, since it needs no knowledge of $P$. Then ask which groups $\mathbb Z/m$ are projective over $\mathbb Z/n$. The answer is the condition of coprime orders that the reader knows from the splitting of clocks. The second part of the theorem, for $n$ that no square of a prime number divides, can be folded after its first case $n=6$. The claim mod.exact.false-split protects the word splits. It is not enough that the modules fit. The picture shows $\mathbb Z/10$ as a table with two columns and five rows, with one row for each residue modulo $5$. The numbers $0$ and $5$ form the row of $0$. Beside it is $\mathbb Z/4$, where the group with two elements sits at the bottom and has no place beside it. Close with x.mod.lost.idempotent.
+
+  - id: when-do-solutions-come-from-ring
+    question: When do all solutions come from the ring?
+    role: spine
+    answer: >-
+      When the module is flat. A module $M$ over a commutative ring $R$ is flat if tensoring with it keeps every injective map injective. This holds exactly if every solution in $M$ of finitely many linear equations with the right side $0$ and coefficients in $R$ is a combination of solutions in $R$, with coefficients in $M$. Over a principal ideal domain flat means that no element other than $0$ is killed by a scalar other than $0$. In general this is not enough.
+    opening: >-
+      In whole numbers the solutions of $4x=6y$ are the multiples of $(3,2)$. In real numbers they are the real multiples of $(3,2)$. Modulo $12$ there is one more kind. The pair $(0,6)$ is a solution, since $4\cdot0=0$ and $6\cdot6=36$ is $0$ as well, and no multiple of $(3,2)$ modulo $12$ is equal to it. Now take any equations with integer coefficients and the right side $0$, as many as you like, but finitely many. Is every real solution a sum of real multiples of integer solutions? And what do the real numbers have that the numbers modulo $12$ do not have?
+    able:
+      - find a solution in a module that does not come from the ring, or show that there is none
+      - decide whether a sum of tensors is $0$, and write down the reason
+      - decide whether a module over a principal ideal domain is flat
+      - replace real solutions of equations with integer coefficients by integer ones
+    needs:
+      modules-first/what-tensor-product-keep-what: What a tensor product keeps, and that it may lose injectivity.
+      exact/what-exact-sequence-say: Solutions in a module, in a submodule and in a quotient.
+      pid-modules/which-rings-keep-bases: Over a principal ideal domain a finitely generated module without torsion has a basis.
+      exact/which-modules-lose-nothing: A projective module is a direct summand of a free one, and the group with two elements is projective over $\mathbb Z/6$.
+    atoms: [mod.exact.flat, mod.lost.vanish, mod.lost.flat-equations]
+    shows:
+      proofs: [mod.exact.flat.proof, mod.lost.vanish.proof, mod.lost.flat-equations.proof]
+      examples: [mod.lost.eg-accident, mod.exact.false-flat.witness]
+      refutes: [mod.exact.false-flat]
+    leads:
+      extensions-modules/what-tor-ext-continue: What a tensor product loses can be collected in a module of its own. How is it computed?
+      exact/when-can-every-map-be-extended: So far the right sides were $0$. If they are not, when is there a solution at all?
+    note: >-
+      Say first what the page has to do with tensor products. A solution in $M$ is an element of $M^n$ that a matrix sends to $0$. The page shows that it comes from a tensor in $S\otimes M$, where $S$ is the kernel of the matrix in $R^n$, as soon as nothing is lost. The wrong turn is that in a module without torsion all solutions come from the ring. Over a principal ideal domain this is true. In the ideal $(x,y)$ of $K[x,y]$ the equation $y\cdot a=x\cdot b$ has the solution $(x,y)$. In the ring it comes from $(x,y)\cdot1$, and $1$ is not in the ideal. The proof that teaches most is Step 1 of mod.lost.flat-equations.proof. The solutions in $R$ are the kernel of a matrix, and tensoring this kernel with $M$ gives all solutions in $M$ exactly if nothing is lost. For the way back one must know when a sum of tensors is $0$. The lemma mod.lost.vanish says that there is always a finite reason, and that the reason may use elements of the larger module. This is the point where a submodule and the whole module may disagree. Show it in the example $2\otimes1=0$ in $\mathbb Z\otimes\mathbb Z/2$. The further element is $1$ in the left factor, with the right factor $0$. The coefficients are $1$ and $-2$, since $1\cdot2-2\cdot1=0$ and $-2\cdot1=0$ in $\mathbb Z/2$. In $2\mathbb Z\otimes\mathbb Z/2$ this element is missing. Step 3 of the proof on equations may be folded. Say that flat and projective are not the same. The fractions are flat over $\mathbb Z$ and are not projective. The picture shows the twelve by twelve grid of pairs modulo $12$ with the multiples of $(3,2)$ joined and the solutions of $4x=6y$ marked, among them those outside. Close with x.mod.lost.rational, where a positive real solution gives a positive one in whole numbers.
+
+  - id: when-can-every-map-be-extended
+    question: Where do equations without a contradiction always have a solution?
+    role: spine
+    answer: >-
+      In an injective module, one that receives an extension of every map from a submodule to the whole module. There even infinitely many equations with infinitely many unknowns have a solution, if no combination of them reads $0=e$ with $e\ne0$. Conversely this property makes a module injective, and it is enough to test systems with a single unknown. Over a principal ideal domain the injective modules are those in which one can divide by every scalar except $0$. The whole numbers are not injective, and the fractions modulo $1$ are.
+    opening: >-
+      Look for whole numbers with $y_0=1+2y_1$, $y_1=2y_2$, $y_2=1+2y_3$, $y_3=2y_4$, and so on for ever. The first hundred equations are easy. Put $0$ for the last unknown and compute backwards. In the same way every finite number of them can be solved. Can all of them be solved at once? Compute $y_0$ for one, two, three and more equations, with $0$ for the last unknown. You get $1,1,5,5,21,21$, and it does not settle.
+    able:
+      - test by ideals whether a module is injective
+      - decide whether a system with infinitely many unknowns can have a contradiction
+      - find a map to $\mathbb Q/\mathbb Z$ that does not vanish at a given element
+      - split off a cyclic subgroup of order $n$ from an abelian group that $n$ kills
+    needs:
+      exact/what-exact-sequence-say: Maps as solutions of equations, and maps that do not extend.
+      ring-actions/what-ring-has-a-basis: A map may be prescribed on generators, also infinitely many, if it respects the relations.
+      sequences/a-way-back: A map onto a submodule that fixes it splits it off.
+    helps:
+      choice/how-many-forms-choice-appear: Zorn's lemma, which is used once and quoted.
+      pid-modules/how-many-free-constants: Sequences and smooth functions are divisible over the polynomials.
+      pid-modules/when-whole-numbers-solve-system: Finitely many equations in whole numbers, where all moduli together decide.
+      fg-abelian/why-every-finite-abelian-group: A map from a subgroup extended by one element.
+      factorise/there-enough-objects-catch-every: The same notion in any abelian category.
+    atoms: [mod.exact.baer, mod.lost.systems, mod.lost.divisible-injective, mod.lost.residues-injective, mod.lost.dual-test]
+    shows:
+      proofs: [mod.lost.systems.proof, mod.exact.baer.proof, mod.lost.divisible-injective.proof, mod.lost.residues-injective.proof, mod.lost.dual-test.proof]
+      examples: [mod.lost.eg-endless]
+    leaves:
+      mod.exact.enough-injectives: Every module lies in an injective one. Stated on the page on injective objects, and here the problem at the end does the abelian groups.
+      mod.pid.solve-integers: Its second proof uses a map to $\mathbb Q/\mathbb Z$. A line names it.
+    leads:
+      dual/what-subspace-become-among-measurements: Over a field every vector outside a subspace is seen by a linear functional that vanishes on the subspace. Here every element outside a subgroup is seen by a map to $\mathbb Q/\mathbb Z$ that vanishes on the subgroup. Both follow from the extension of maps.
+      infinite-abelian/which-abelian-groups-can-always: Which abelian groups can be divided?
+    note: >-
+      This page is the mirror image of the one on lifting. There the maps start in the module, and here they arrive in it. A module is injective exactly if the maps to it lose nothing. The wrong turn is that the endless system can be solved because every finite part can. For whole numbers it breaks, since $4^k$ divides $3y_0+1$ for every $k$. Among the fractions $-\frac13$ and $-\frac23$ in turn are a solution, and any other $y_0$ would do as well, because one may divide by $2$ at each step. Say what a contradiction is. The coefficients of a combination are scalars, so $2y=1$ is without contradiction over $\mathbb Z$. On the page on whole numbers fractions were allowed as coefficients. First read a system as a map. Its rows generate a submodule of a free module, and the right sides are a map on it. The step that teaches most is the second one of mod.exact.baer.proof. To extend a map to one more element $x$ one must respect all multiples $rx$ that are already there, and the scalars $r$ of these multiples form an ideal. Say why infinitely many steps succeed here. Each step keeps the map that it extends, so the union is a map. In the endless system the solutions of the finite parts do not extend one another. Zorn's lemma is only the last stroke. Then one unknown is enough, by a proof of three lines, and mod.lost.divisible-injective is two lines, since an ideal has one generator. A second trap is that injective always means divisible. The ring $\mathbb Z/4$ is injective over itself, and there $1$ is not divisible by $2$. The equation $2y=1$ has a contradiction there, since its double reads $0=2$. Every ring $\mathbb Z/n$ is injective over itself. So the endless system can be solved modulo every number, all equations at once. Of mod.lost.dual-test prove part (a) and fold part (b). That a cyclic subgroup of order $n$ splits off is known for finite groups. New is that the group may be infinite. The word character is not needed. The picture shows a staircase of unknowns, each one computed from the next, with no last step, and beside it one step of Baer with the ideal of the scalars $r$ for which $rx$ is already below. Close with x.mod.lost.extend.
+
+  - id: what-one-long-sequence-compute
+    question: What do a loop in a network, a full turn and a missing logarithm have in common?
+    role: bridge
+    joins: [homology, sheaves]
+    answer: >-
+      Each is found by the connecting map of one diagram. Something is given on the whole and is replaced by something on each of two pieces. A loop is cut into two parts, and an angle or a logarithm is chosen on each piece. The failure is seen on the common part, as the ends of the cut loop or as the difference of the two choices. It is determined up to a change of the choices, and it is $0$ exactly if they can be made without a failure.
+    opening: >-
+      Take two networks in the shape of a star, each with a centre and three wires. Neither has a loop. Join them at the three tips. Now there are loops. How many of them are independent? Two, one fewer than the points where the networks meet. No wire was added. Now take two trees, as large as you like, that share seven points and no wire. How many independent loops are there, and where did they come from?
+    able:
+      - count the loops of a network from two parts and what they have in common
+      - compute the number of turns of a direction from two lifts
+      - set up the two rows of a snake for a new problem that has two pieces
+      - say in which of several similar sequences the snake lemma is the reason, and in which it is not
+    needs:
+      exact/what-chasing-diagram-really-prove: The connecting map and the six terms.
+      sequences/what-is-left-over: Loops and pieces of a network as kernel and cokernel, and independent loops.
+      sequences/two-ends-and-a-middle: A long exact sequence is cut into short ones.
+    helps:
+      sheaves/where-surjectivity-lost: Choices of a direction in degrees around a lamp, on three pieces that do not agree.
+    atoms: [mod.lost.two-networks, mod.lost.compass, mod.exact.long]
+    shows:
+      proofs: [mod.lost.two-networks.proof, mod.lost.compass.proof, mod.exact.long.proof]
+    leaves:
+      top.simplicial.mayer-vietoris: What the theorem on two networks becomes in all dimensions. Named with a link, and shown with homology.
+      top.sheaves.exponential: The case of holomorphic functions, by an integral. There the number of turns is an integral. In the last problem here the connecting map finds it.
+      top.fibrations.sequence: A long sequence of the same form, for paths and spheres. It is proved by lifting paths and cubes, since there is no short exact sequence of complexes to begin with. Its last terms are only sets.
+      mod.homological.long: Long sequences for Tor and Ext. They belong with extensions of modules.
+    leads:
+      homology/how-holes-computed-from-two: Surfaces and higher holes from two halves.
+      sheaves/where-surjectivity-lost: More than two pieces, and the rule that the disagreements must satisfy.
+      fibrations/what-long-sequence-compute: A path in the base is lifted, and its end may lie elsewhere in the fibre.
+      extensions-modules/what-tor-ext-continue: How is the sequence continued if a construction loses one end?
+    note: >-
+      The wrong turn is that a loop in the union is a loop in one part plus a loop in the other. There are none in either star. It breaks when one cuts the loop at the tips. The part in the first star is no longer closed. Its boundary lies in the common part, and this boundary is the value of the connecting map. The proof that teaches most is the one of mod.lost.compass. There is one diagram, every group in it can be seen, and every cokernel can be computed. Do the network first, because there only finite sums occur. Then the needle. A compass is carried once round a circle, and its direction is a continuous function to the circle $\mathbb R/\mathbb Z$. On each half of the way the angle can be followed. At the first common point the two angles agree by choice, and at the second they differ by the number of turns. That a path in the circle lifts to the line is quoted, with a link. The logarithm is left to the last problem, which quotes that a holomorphic function without zeros has one on a slit plane. Readers without complex analysis stop after its first part. The theorem on long sequences comes at the end, as the snake lemma, used in each degree first for the two rows and then for the step between them. For the network there are only two degrees, and one use is enough. Be careful with the word same. For homology the snake lemma is the proof. For sheaves it is the proof if there are two pieces and lifts exist on both. For more pieces one compares the lifts directly. For fibrations the recipe is alike. A path lifts, and its end may be another element of the fibre. The needle is a true case of this, for the line over the circle. The count of loops uses that dimensions in an exact sequence cancel in turn. Prove this in a line by cutting the sequence into short ones, and link mod.exact.euler. The picture shows the same bent line three times below each other, for the loop, for the needle and for the function $z$. Close with x.mod.lost.pieces.

@@ -846,7 +846,7 @@ Algebra from pieces.
 3. **What follows from the bare fact that a sphere cannot be shrunk to a point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How often does a map cover a sphere?](#degree)
 4. **Why does the count not depend on the triangles?** 4 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
 
 <a id="euler"></a>
 
@@ -866,7 +866,7 @@ Algebra from pieces.
 1. **What can be multiplied?** 4 atoms.
    - *Needs, traced:* [What can be lifted?](#coverings) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
 2. **Why does a closed manifold look the same from both ends of its dimensions?** 3 atoms.
-   - *Needs, traced:* [What can be multiplied?](#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why does the count not depend on the triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [Why are there only even dimensions?](linear.md#symplectic)
+   - *Needs, traced:* [What can be multiplied?](#cohomology) · [Where does what is lost go?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why does the count not depend on the triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder) · [Why are there only even dimensions?](linear.md#symplectic)
 3. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
 
 <a id="sheaves"></a>
@@ -1012,7 +1012,7 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [Where do all bundles come from?](#bundles) · [Is a limit of solvable problems solvable?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often does a map cover a sphere?](#degree)
 2. **Where do all bundles come from?** 5 atoms.
 3. **How is a twist measured?** 4 atoms.
-   - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [What does chasing a diagram really prove?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
+   - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [Where does what is lost go?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
 
 <a id="fibrations"></a>
 
@@ -1025,7 +1025,7 @@ Surfaces, manifolds, knots and bundles.
 3. **What do maps between spheres count?** 2 atoms.
    - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [How much must two subspaces share?](linear.md#dimension)
 4. **What do all the homotopy groups together know about a space?** 4 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
+   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder)
 
 <a id="knots"></a>
 

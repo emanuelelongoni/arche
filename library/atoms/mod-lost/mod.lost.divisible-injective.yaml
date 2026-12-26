@@ -1,0 +1,33 @@
+id: mod.lost.divisible-injective
+kind: statement
+cluster: mod-lost
+status: draft
+title: Over a principal ideal domain injective means divisible
+gist: Over a principal ideal domain a module receives an extension of every linear map exactly if its elements can
+  be divided by every scalar other than 0.
+body: |-
+  Let $R$ be an integral domain and $E$ an $R$-module.
+
+  (a) If $E$ is injective, then $E$ is divisible. This means that for every $a\ne0$ in $R$ and every $f\in E$ there is $y\in E$ with $ay=f$.
+
+  (b) If $R$ is a principal ideal domain and $E$ is divisible, then $E$ is injective.
+
+  So $\mathbb Q$ and $\mathbb Q/\mathbb Z$ are injective over $\mathbb Z$. Over the polynomials in one variable the space of all sequences, with the shift, is injective, and so is the space of the smooth complex functions on $\mathbb R$, with the derivative [[mod.grid.sequences-functions]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: read
+  reason: Injective modules.
+- atom: mod.grid.divisible
+  capability: read
+  reason: Divisible modules.
+relations:
+- relation: generalises
+  target: grp.abelian.homomorphisms-into-divisible-extend
+  reason: The case of the integers.
+- relation: contrasts-with
+  target: mod.lost.residues-injective
+  reason: Over Z/4 the ring itself is injective, and 1 is not divisible by 2 there. The ring has zero divisors.

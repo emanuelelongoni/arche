@@ -69,7 +69,7 @@ If $x$ and $y$ are in $U$, each lies in some member of the chain. One of these t
 If $U = (u)$, the generator $u$ lies in some member $I$ of the chain. Then $(u) \subseteq I \subseteq U = (u)$. So $I = (u)$ has one generator. But the members of the chain have none.
 :::
 
-So the union of a chain of exceptions is again an exception, and there is a largest one, in the sense that it cannot be enlarged. There may be many such.
+So the union of a nonempty chain of exceptions is again an exception. For the empty chain one can take any exception, since we suppose that there is one. So there is a largest exception, in the sense that it cannot be enlarged. There may be many such.
 
 :::pause
 Why did this work for the property "has no single generator"? Would it also work if one looks for a *smallest* exception?
@@ -93,7 +93,7 @@ Now let $S$ be a set of elements of a commutative ring, such as "all powers of o
 Let $I$ be an ideal of a commutative ring, and let $S$ be a set that contains $1$ and with two elements their product. If $I$ contains no element of $S$, then among the ideals that contain $I$ and no element of $S$ there is one that cannot be enlarged. Every such ideal is prime.
 :::
 
-Again a union of a chain is allowed, so Zorn's lemma gives a largest one. [Let $M$ be such an ideal][^hit].
+Again the union of a nonempty chain is allowed, and for the empty chain one takes $I$. So Zorn's lemma gives a largest one. [Let $M$ be such an ideal][^hit].
 
 [^hit]: ![hit]
   $M$ contains no element of $S$. But both larger ideals contain one. The product of these two elements is in $S$ as well. It lies in both larger ideals, but not in $M$.
@@ -119,7 +119,7 @@ In both cases *the property of the two larger ideals is passed on to a product. 
 
 ## Unique factorisation
 
-Now we can also ask the prime ideals about factorisation. An element is [prime][^el] if it is not $0$ and generates a prime ideal.
+Now we can also ask the prime ideals about factorisation. *Unique* always means: up to the order of the factors and up to units, as in $6 = 2 \cdot 3 = (-3)(-2)$. An element is [prime][^el] if it is not $0$ and generates a prime ideal.
 
 [^el]: That is, it is neither $0$ nor a unit, and it divides a product only if it divides one of the factors.
 
@@ -132,8 +132,10 @@ One direction is short.
 :::pause
 Let factorisation be unique, and let $P \ne \{0\}$ be a prime ideal. Find a prime element in $P$.
 +++
-Take $a \ne 0$ in $P$. It is no unit, because $P$ is not the whole ring. So it is a product of irreducible elements. As $P$ is prime, it contains one of them. If factorisation is unique, irreducible elements are prime.
+Take $a \ne 0$ in $P$. It is no unit, because $P$ is not the whole ring. So it is a product of irreducible elements. As $P$ is prime, it contains one of them. If factorisation is unique, [irreducible elements are prime][^irr]. So this one is a prime element in $P$.
 :::
+
+[^irr]: Let an irreducible $q$ divide $ab$. If $a$ or $b$ is $0$ or a unit, $q$ divides $a$ or $b$. Otherwise write $ab = qc$, and factor $a$, $b$ and, if it is not a unit, $c$. As $ab$ has only one factorisation, $q$ is up to a unit one of the factors of $a$ or of $b$.
 
 For the other direction let $S$ be the set of all units and all products of a unit and prime elements. It contains $1$ and with two elements their product. We need one more fact about it: *if a product $ab$ is in $S$, then $a$ and $b$ are in $S$.*
 
@@ -169,7 +171,7 @@ Then $ss' = m(m' + r'b) + ram' + rr'ab$ is in $S$, so it is not in $M$. The firs
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To exclude exceptions, take one that cannot be enlarged. Then every larger ideal is known.
-- Zorn's lemma gives such an exception, if the union of every nonempty chain of exceptions is an exception.
+- Suppose that there is an exception and that the union of every nonempty chain of exceptions is an exception. Then Zorn's lemma gives one that cannot be enlarged.
 - For "no single generator" and for "avoids $S$" a largest exception is a prime ideal. In the second case $S$ has to contain $1$ and all products of its elements.
 - In an integral domain it is enough to look at the prime ideals, if one wants to know whether every ideal has one generator, or whether factorisation exists and is unique.
 :::

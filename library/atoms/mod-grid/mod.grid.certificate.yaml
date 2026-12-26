@@ -1,0 +1,32 @@
+id: mod.grid.certificate
+kind: statement
+cluster: mod-grid
+status: draft
+title: What prevents a solution without fractions
+gist: A system over a principal ideal domain that is not a field has a solution exactly if no combination of the
+  equations with fractions as coefficients has a left side without fractions and a right side with one.
+body: |-
+  Let $R$ be a principal ideal domain with the field of fractions $K$, let $A$ be an $m\times n$ matrix over $R$ and $b\in R^m$.
+
+  (a) There is $x\in R^n$ with $Ax=b$ if and only if both conditions hold.
+  1. $ub=0$ for every row $u\in K^m$ with $uA=0$.
+  2. $ub\in R$ for every row $u\in K^m$ for which all entries of $uA$ lie in $R$.
+
+  (b) If $R$ is not a field, condition 2 alone is enough.
+
+  (c) Suppose that $A\neq0$ and that $Ax=b$ has a solution in $K^n$. Let $a_1,\dots,a_r$ be the nonzero entries of a diagonal form of $A$ in which each entry divides the next [[mod.pid.smith]]. If there is $x\in R^n$ such that all entries of $Ax-b$ are divisible by $a_r$, then $Ax=b$ has a solution in $R^n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.matrix
+  capability: read
+  reason: A matrix as a linear map between free modules.
+relations:
+- relation: generalises
+  target: mod.pid.solve-integers
+  reason: For the integers it follows that solvability modulo every number is enough.
+- relation: contrasts-with
+  target: lin.systems.obstruction
+  reason: Over a field the only obstacle is a combination that reads 0 = 1.

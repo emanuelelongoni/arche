@@ -1,0 +1,39 @@
+id: mod.grid.eg-no-constant
+kind: example
+cluster: mod-grid
+status: draft
+title: Two equations of second order without a constant
+gist: A system of two differential equations of second order has exactly one solution for all right sides, because
+  its determinant is a constant other than 0.
+body: |-
+  Look for smooth functions $x$ and $y$ on $\mathbb R$ with
+  $$x''+x+y''=f,\qquad x''+y''-y=g .$$
+  Both equations have order two. How many constants can be chosen?
+
+  None. The difference of the equations is $x+y=f-g$. So $x''+y''=f''-g''$, and
+  $$x=f-f''+g'',\qquad y=f''-g''-g .$$
+  Conversely these functions satisfy both equations. So for all smooth $f$ and $g$ there is exactly one solution, and nothing had to be integrated.
+
+  With $D$ for the derivative the matrix of the system is $\begin{pmatrix}D^2+1&D^2\\D^2&D^2-1\end{pmatrix}$. Its determinant is $D^4-1-D^4=-1$, of degree $0$.
+
+  For $x''=y$, $y''=x$ the matrix is $\begin{pmatrix}D^2&-1\\-1&D^2\end{pmatrix}$ with the determinant $D^4-1$. By [[mod.grid.constants]] and [[mod.grid.sequences-functions]] four constants are free among the functions with complex values, and here this is the sum of the orders. The same holds for real values. The real and the imaginary part of a solution are solutions, because the coefficients are real. So the real solutions form a real space of dimension four.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.constants
+  capability: apply
+  reason: The degree of the determinant is the number of the constants.
+relations:
+- relation: illuminates
+  target: mod.grid.constants
+  reason: The orders of the equations add up to 4, and no constant is free.
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/NoConstant.lean
+  declaration: Arche.Lessons.Next.N9Grid.NoConstant.no_constant
+  scope: The unique smooth solution and its formula, by the difference of the two equations, for functions with
+    values in any real normed space, so for real and for complex functions. For complex functions also the matrix
+    of the system with determinant -1 and a solution space of dimension 0, and for x'' = y, y'' = x the determinant
+    t^4 - 1 and dimension 4, by the certificates of mod.grid.constants and mod.grid.sequences-functions. The comparison
+    with the sum of the orders and the real space of dimension four are not separate statements.

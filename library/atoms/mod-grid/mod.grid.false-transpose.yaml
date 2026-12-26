@@ -1,0 +1,16 @@
+id: mod.grid.false-transpose
+kind: refuted-claim
+cluster: mod-grid
+status: draft
+title: Is an integer matrix similar to its transpose?
+gist: It is claimed that every integer matrix can be turned into its transpose by an integer change of basis.
+body: For every square matrix $C$ with integer entries there is an integer matrix $P$ with $\det P=\pm1$ and $PCP^{-1}=C^{\mathsf
+  T}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.similar-minors
+  capability: read
+  reason: Over a field it is true.

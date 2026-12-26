@@ -667,4 +667,3 @@ theorem slander : Theory IsAxiom paS ∧ Theory T tS ∧ ¬ Proves T bot ∧ Pro
     exact part_a (((secondIncompleteness T_theory).1.2 bot).2 ⟨p, hp⟩)
 
 end Arche.Lessons.Next.N8Self.Slander
-#print axioms Arche.Lessons.Next.N8Self.Slander.slander

@@ -3,7 +3,7 @@ kind: proof
 cluster: logic-self
 status: draft
 title: A program that stops if it is said not to stop
-gist: The program v waits until the tester says that v never stops, and then it stops.
+gist: Given its own number, the program v waits until the tester says that v never stops on it, and then it stops.
 body: |-
   *The argument*
 
@@ -45,3 +45,9 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: The repair
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/BlindSpot.lean
+  declaration: Arche.Lessons.Next.N8Self.BlindSpot.blind_spot
+  scope: One total computable b for all honest testers, with (a) and (b), by the three steps of the prose; in (b)
+    the new blind spot is shown to be different for every number of the improved tester. The remark, a second proof
+    that the complement of K cannot be listed, is the separate theorem `complement_not_listed`.

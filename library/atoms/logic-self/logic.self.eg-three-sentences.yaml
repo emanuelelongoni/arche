@@ -20,7 +20,7 @@ body: |-
 
   Now let $T=\mathrm{PA}$, and let $N$ be a large number, for example $10^{(10^{100})}$. The number of a sentence with this content can be found as before, where $N$ is written as a short term. So there is a sentence $L$ such that $\mathrm{PA}$ proves
   $$L\leftrightarrow\forall p\,(p<N\to\operatorname{th}(p)\ne\ulcorner L\urcorner).$$
-  Suppose that $L$ has a proof with a number below $N$. All that $\mathrm{PA}$ proves is true, so $L$ is true. So $L$ has no such proof, a contradiction. So there is none, and $L$ is true. And $\mathrm{PA}$ proves $L$: for each of the finitely many numbers $p<N$ it can compute $\operatorname{th}(p)$ and see that it is not $\ulcorner L\urcorner$. So $L$ has a proof, but each proof has a number of at least $N$. We have just convinced ourselves in a few lines that $L$ is true, and we used that $\mathrm{PA}$ proves only true sentences.
+  Suppose that $L$ has a proof with a number below $N$. All that $\mathrm{PA}$ proves is true, so $L$ is true. So $L$ has no such proof, a contradiction. So there is none, and $L$ is true. And $\mathrm{PA}$ proves $L$: for each of the finitely many numbers $p<N$ it can compute $\operatorname{th}(p)$ and see that it is not $\ulcorner L\urcorner$, and by [[logic.self.small-numbers]] (a) it proves that there are no other numbers below $N$. So $L$ has a proof, but each proof has a number of at least $N$. We have just convinced ourselves in a few lines that $L$ is true, and we used that $\mathrm{PA}$ proves only true sentences.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -35,6 +35,9 @@ requires:
 - atom: logic.modal.loeb
   capability: compare
   reason: Löb's theorem.
+- atom: logic.self.small-numbers
+  capability: apply
+  reason: Which numbers arithmetic finds below a given one.
 relations:
 - relation: same-idea-as
   target: x.logic.modal.sentences
@@ -46,3 +49,10 @@ parts:
   title: '"I have a proof"'
 - id: i-have-no-proof-with-a-number-below-n
   title: '"I have no proof with a number below N"'
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/ThreeSentences.lean
+  declaration: Arche.Lessons.Next.N8Self.ThreeSentences.three_sentences
+  scope: 'The three sentences exist, and each sentence with the stated equivalence has the stated properties. Third
+    sentence: for T=PA and every closed term with value N; L is true, PA proves L, and each proof of L has a number
+    of at least N. The number 10^(10^100) is shown to be the value of a term with 125 signs. The comment that a
+    few lines convince us of L is not formalised.'

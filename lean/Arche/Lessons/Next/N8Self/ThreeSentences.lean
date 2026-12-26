@@ -106,8 +106,9 @@ lemma holds_noneBelow (I : Mod) (s : Tm (Empty ⊕ Fin 0)) (A : Fm Empty 0) :
 lemma noneBelow_true (s : Tm (Empty ⊕ Fin 0)) (A : Fm Empty 0) :
     N.Holds (noneBelow s A) ↔ ∀ p < val s, (th paS).ev ![p] ≠ numb A := by
   rw [holds_noneBelow, N_num, N_num]
-  refine forall_congr' fun p => imp_congr_left ?_
-  exact (ev_sub (p + 1) (val s) ▸ Nat.sub_eq_zero_iff_le : sub.ev ![val s, p + 1] = 0 ↔ p + 1 ≤ val s)
+  have e : ∀ p : ℕ, sub.ev ![val s, p + 1] = 0 ↔ p < val s := fun p => by
+    rw [ev_sub, Nat.sub_eq_zero_iff_le]; exact Iff.rfl
+  exact forall_congr' fun p => imp_congr_left (e p)
 
 /-- There is a sentence `L` for which `PA` proves `L ↔ ∀p (p < N → th(p) ≠ ⌜L⌝)`. -/
 lemma exists_L (s : Tm (Empty ⊕ Fin 0)) : ∃ L, PA (iff_ L (noneBelow s L)) := by
@@ -220,4 +221,3 @@ theorem three_sentences (hT : Theory T t) (con : ¬ Proves T bot) :
     val_big, signs_big⟩
 
 end Arche.Lessons.Next.N8Self.ThreeSentences
-#print axioms Arche.Lessons.Next.N8Self.ThreeSentences.three_sentences

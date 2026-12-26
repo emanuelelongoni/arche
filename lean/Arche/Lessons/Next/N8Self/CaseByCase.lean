@@ -611,11 +611,12 @@ lemma nu_computable (C : Sym 3) : Computable fun e => numb (nu C e) := by
 
 /-! ### The theorem -/
 
-/-- `v` has the properties (a) and (b) for the theory `T`. -/
+/-- `v` has the properties (a), (b) and (c) for the theory `T`. -/
 structure Case (C : Sym 3) (T : Fm Empty 0 → Prop) (v : ℕ) : Prop where
   each : ∀ n, PA (shows C v n 0)
   isTrue : N.Holds (nu C v)
   whole : ¬ Proves T (nu C v)
+  denial : (∀ A, Proves T A → N.Holds A) → ¬ Proves T (nu C v).neg
 
 lemma exists_case {C : Sym 3} (hC : Clock C) {T : Fm Empty 0 → Prop}
     (pa : ∀ E, IsAxiom E → T E) (list : CanList T) (con : ¬ Proves T bot) : ∃ v, Case C T v := by
@@ -642,7 +643,11 @@ lemma exists_case {C : Sym 3} (hC : Clock C) {T : Fm Empty 0 → Prop}
     exact e0.symm.trans e1
   -- Step 3: the equations are true, so `PA` proves them
   have z : ∀ n, C.ev ![v, v, n] = 0 := hC.never v v fun d => b ((hv v).2 d)
-  exact ⟨v, fun n => pa_shows (z n), (true_nu C v).2 z, b⟩
+  have a : N.Holds (nu C v) := (true_nu C v).2 z
+  -- Step 4: by (a) the sentence `¬ν(v)` is false
+  have c : (∀ A, Proves T A → N.Holds A) → ¬ Proves T (nu C v).neg := fun tr h =>
+    (N.sat_neg _ _).1 (tr _ h) a
+  exact ⟨v, fun n => pa_shows (z n), a, b, c⟩
 
 /-- The theory `T` with the further axiom `A`. -/
 def with_ (T : Fm Empty 0 → Prop) (A : Fm Empty 0) (E : Fm Empty 0) : Prop := T E ∨ E = A
@@ -664,13 +669,15 @@ lemma recognisable_with {T : Fm Empty 0 → Prop} (h : Recognisable T) (A : Fm E
 /-- `logic.self.case-by-case.proof`, for each function symbol `C` for the clock, and there is one.
 The first part is the theorem: if `T` contains the axioms of `PA`, a program can list what `T`
 proves, and `T` does not prove `0 = S0`, then there is `v` such that `PA` proves
-`C(v, v, n) = 0` for each `n`, the sentence `ν(v)` is true, and `T` does not prove `ν(v)`.
+`C(v, v, n) = 0` for each `n`, the sentence `ν(v)` is true, `T` does not prove `ν(v)`, and, if all
+sentences that `T` proves are true, `T` does not prove `¬ν(v)` either.
 The second part is the paragraph "More axioms do not help": if moreover all axioms of `T` are true
 and a program can recognise them, then `T` has such a `v`, and for each such `v` the theory
 `T + ν(v)` has the same properties and a number `v'` of its own, with `ν(v') ≠ ν(v)`. -/
 theorem case_by_case : (∃ C : Sym 3, Clock C) ∧ ∀ C : Sym 3, Clock C →
     (∀ T : Fm Empty 0 → Prop, (∀ E, IsAxiom E → T E) → CanList T → ¬ Proves T bot →
-      ∃ v, (∀ n, PA (shows C v n 0)) ∧ N.Holds (nu C v) ∧ ¬ Proves T (nu C v)) ∧
+      ∃ v, (∀ n, PA (shows C v n 0)) ∧ N.Holds (nu C v) ∧ ¬ Proves T (nu C v) ∧
+        ((∀ A, Proves T A → N.Holds A) → ¬ Proves T (nu C v).neg)) ∧
     ∀ T : Fm Empty 0 → Prop, (∀ E, IsAxiom E → T E) → (∀ E, T E → N.Holds E) → Recognisable T →
       (∃ v, Case C T v) ∧ ∀ v, Case C T v →
         (∀ E, IsAxiom E → with_ T (nu C v) E) ∧ (∀ E, with_ T (nu C v) E → N.Holds E) ∧
@@ -679,7 +686,7 @@ theorem case_by_case : (∃ C : Sym 3, Clock C) ∧ ∀ C : Sym 3, Clock C →
         ∃ v', Case C (with_ T (nu C v)) v' ∧ nu C v' ≠ nu C v := by
   refine ⟨exists_clock, fun C hC => ⟨fun T pa list con => ?_, fun T pa tr rec => ?_⟩⟩
   · obtain ⟨v, h⟩ := exists_case hC pa list con
-    exact ⟨v, h.each, h.isTrue, h.whole⟩
+    exact ⟨v, h.each, h.isTrue, h.whole, h.denial⟩
   -- what follows from true axioms is true
   have con : ∀ T : Fm Empty 0 → Prop, (∀ E, T E → N.Holds E) → ¬ Proves T bot :=
     fun T tr h => holds_bot (I := N) (h.sound N.toInterp tr)

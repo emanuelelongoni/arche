@@ -51,7 +51,7 @@ theorem lie_decidable :
     (Primrec.eq.decide.to_comp.comp (cl.comp ((fst.pair cx).pair ct)) (Computable.const 1))
     (Primrec.nat_lt.decide.to_comp.comp (Computable.const 0)
       (cl.comp ((cx.pair cx).pair ct)))).of_eq fun p => ?_
-  simp [Lie]
+  exact Bool.eq_iff_iff.mpr (by rw [decide_eq_true_eq]; simp [Lie])
 
 /-- Part (a). -/
 theorem complement_listed : Listed (fun i => i ∉ H) := by

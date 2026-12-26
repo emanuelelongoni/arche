@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Whether $i\in H$ depends only on the function $\varphi_i$. The function that is defined nowhere is honest. The constant function $0$ is not honest, because there is a program that stops on its own number. So $H$ is neither empty nor all of $\mathbb N$, and by [[logic.diagonal.rice]] it is not decidable. If $H$ were listable, then by (a) and [[logic.diagonal.listable]] it would be decidable.
 
-  *Step 3.* Part (c). The function $b$ of [[logic.self.blind-spot]] is computable. So a machine can compute the same number as the friend. But the answer is true only if the tester is honest. By (b) no program confirms this for all honest testers. The friend has been told. $\blacksquare$
+  *Step 3.* Part (c). The function $b$ of [[logic.self.blind-spot]] is computable. So a machine can compute the same number as the friend. But only for an honest tester is it guaranteed that the answer is true. By (b) no program confirms this for all honest testers. The friend has been told. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -43,3 +43,10 @@ steps:
 - id: s3
   output: Part (c).
   title: The friend
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/HonestTesters.lean
+  declaration: Arche.Lessons.Next.N8Self.HonestTesters.honest_testers
+  scope: '(a) and (b) by Steps 1 and 2 of the prose. For (c): one total computable b gives for each honest tester
+    a true answer that it does not give, so that by (b) only the honesty of the tester is out of reach for a program;
+    the words about the friend are an interpretation. That the answer can also be true for a tester that is not
+    honest is the separate theorem `true_answer_for_a_liar`.'

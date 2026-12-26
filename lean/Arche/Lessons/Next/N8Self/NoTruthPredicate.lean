@@ -79,4 +79,3 @@ theorem no_truth_predicate (pa : ∀ E, IsAxiom E → T E) (Tr : Fm Empty 1)
   exact mp pa h3 h2
 
 end Arche.Lessons.Next.N8Self.NoTruthPredicate
-#print axioms Arche.Lessons.Next.N8Self.NoTruthPredicate.no_truth_predicate

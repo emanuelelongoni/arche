@@ -7,7 +7,7 @@ gist: Truth cannot be listed, a contradiction proves everything, and a world wit
 body: |-
   *The answer*
 
-  (a) Yes. No program can list the theorems. (b) Yes. $T$ proves $0=S0$. (c) Yes. $T$ does not contain the axioms of $\mathrm{PA}$. (d) No.
+  (a) Yes. No program can list the theorems. (b) Yes. $T$ proves $0=S0$. (c) Yes. $T$ does not contain the axioms of $\mathrm{PA}$, and it proves $0=S0$. (d) No.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (b) holds. $\mathrm{PA}$ proves $0\ne S0$. From a contradiction every sentence follows.
 
-  *Step 3.* Part (c) holds. A structure in which the axiom is true has exactly one element. All function symbols have the only possible meaning. So any two such structures are isomorphic, and the same sentences are true in all of them. By [[logic.truth.completeness]] $T$ proves these sentences. The axiom $Sx\ne0$ of $\mathrm{PA}$ is false there, so $T$ does not prove it.
+  *Step 3.* Part (c) holds. A structure in which the axiom is true has exactly one element. All function symbols have the only possible meaning. So any two such structures are isomorphic, and the same sentences are true in all of them. By [[logic.truth.completeness]] $T$ proves these sentences. The axiom $Sx\ne0$ of $\mathrm{PA}$ is false there, so $T$ does not prove it. The sentence $0=S0$ is true there, so $T$ proves it. So the other assumption fails too. But $T$ is free of contradiction, since it has a model.
 
   *Step 4.* Part (d) holds. If $0=S0$ followed from $T$, then $\mathrm{PA}$ would prove $\nu(v)$, which it does not. A program can list what $T$ proves, since it can list the axioms. So all assumptions of [[logic.self.undecided]] are satisfied, and some question stays open. This holds although $T$ contains a false axiom. $\blacksquare$
 source:
@@ -48,3 +48,10 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: A false axiom
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/WhichAssumption.lean
+  declaration: Arche.Lessons.Next.N8Self.WhichAssumption.which_assumption
+  scope: Parts (a) to (e). For (a), (b) and (d) the file also proves that the other assumptions of logic.self.undecided
+    hold. In (c) all structures with the axiom satisfy the same sentences; the completeness theorem of the repository
+    is for theories that contain PA, so its instance for this one theory is proved directly, by building the proof
+    along the sentence. That the theory in (c) proves 0=S0 is shown too.

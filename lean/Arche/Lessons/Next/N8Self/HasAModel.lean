@@ -1,4 +1,4 @@
-import Arche.Lessons.Next.N8Self.Church
+import Arche.Lessons.Next.N8Self.FiniteModels
 import Arche.Lessons.Next.N8Truth.Completeness
 
 /-!
@@ -12,36 +12,7 @@ namespace Arche.Lessons.Next.N8Self.HasAModel
 
 open Arche.Lessons.First.W1Sentences Syntax
 open Arche.Lessons.Next.N8Truth.Lists
-open Church Primrec
-
-/-- `φ` is true in some structure. -/
-def Possible {L : Syntax.Language.{0, 0}} (φ : Formula L) : Prop :=
-  ∃ (M : Type) (_ : Nonempty M) (S : Str L M), True' S φ
-
-/-- `φ` is true in some structure with finitely many elements. -/
-def FinPossible {L : Syntax.Language.{0, 0}} (φ : Formula L) : Prop :=
-  ∃ (M : Type) (_ : Nonempty M) (_ : Finite M) (S : Str L M), True' S φ
-
-/-- A program can list the set `P`: in the step `n` it writes down one element or nothing, and it writes
-down exactly the elements of `P`. -/
-def CanList {α : Type} [Primcodable α] (P : α → Prop) : Prop :=
-  ∃ f : ℕ → Option α, Computable f ∧ ∀ a, P a ↔ ∃ n, f n = some a
-
-/-- Go through all pairs `(a, b)` and write down `a` if `(a, b)` passes a test. -/
-theorem canList_of_test {α β : Type} [Primcodable α] [Primcodable β] {R : α × β → Prop}
-    (hR : PrimrecPred R) {P : α → Prop} (h : ∀ a, P a ↔ ∃ b, R (a, b)) : CanList P := by
-  obtain ⟨_, hR⟩ := hR
-  refine ⟨fun n => (Encodable.decode (α := α × β) n).bind fun p => if R p then some p.1 else none,
-    (Primrec.option_bind Primrec.decode (Primrec.ite (PrimrecPred.comp ⟨_, hR⟩ Primrec.snd)
-      (option_some.comp (Primrec.fst.comp Primrec.snd)) (Primrec.const none)).to₂).to_comp,
-    fun a => (h a).trans ⟨?_, ?_⟩⟩
-  · rintro ⟨b, hb⟩
-    exact ⟨Encodable.encode (a, b), by simp [hb]⟩
-  · rintro ⟨n, hn⟩
-    obtain ⟨⟨a', b⟩, -, h2⟩ := Option.bind_eq_some_iff.mp hn
-    split_ifs at h2 with h3
-    cases h2
-    exact ⟨b, h3⟩
+open Church FiniteModels Primrec
 
 variable {m : ℕ}
 
@@ -81,11 +52,13 @@ theorem fold_subst (x : ℕ) (u : Tm m) (φ : Fm m) :
     intro s t
     simp only [E, Formula.subst]
     congr 1; funext i; fin_cases i <;> rfl
+  have hT := foldT_subst x u
+  simp only [wordT] at hT
   induction φ using formula_ind with
-  | rel s t => rw [hE]; simp [fold, E, foldT_subst, substOp, word, wordT]
+  | rel s t => rw [hE]; simp [fold, E, hT, substOp, word, wordT]
   | all y φ h => by_cases k : y = x <;> simp [fold, h, substOp, word, Formula.subst, k]
   | ex y φ h => by_cases k : y = x <;> simp [fold, h, substOp, word, Formula.subst, k]
-  | _ => simp_all [fold, foldT_subst, substOp, word, wordT, Formula.subst]
+  | _ => simp_all [fold, substOp, word, wordT, Formula.subst]
 
 section
 variable {α : Type} [Primcodable α] {x : α → ℕ} {u : α → Tm m} {f : α → Fm m}
@@ -136,7 +109,7 @@ theorem fold_freeFor (x : ℕ) (u : Tm m) (φ : Fm m) :
         (x ∈ φ.free \ {y} → y ∉ u.vars ∧ φ.FreeFor x u)) := by
     intro y k φ p hk h1 h2
     have h3 : x ∈ freeOp (k, y) [p.1] ↔ x ∈ φ.free \ {y} := by
-      rw [h1, ← mem_free φ x |>.to_eq.symm ▸ Iff.rfl]
+      rw [h1]
       simp [freeOp, show k ≠ 0 by omega, hk, mem_free]
     by_cases hx : x ∈ φ.free \ {y}
     · by_cases hy : y ∈ u.vars <;> simp [freeForOp, hk, h3, hx, hy, mem_varsT, h2]
@@ -144,7 +117,12 @@ theorem fold_freeFor (x : ℕ) (u : Tm m) (φ : Fm m) :
   induction φ using formula_ind with
   | all y φ h => exact ⟨by simp [fold, freeForOp, h.1], hq y 9 φ _ (by omega) h.1 h.2⟩
   | ex y φ h => exact ⟨by simp [fold, freeForOp, h.1], hq y 10 φ _ (by omega) h.1 h.2⟩
-  | _ => simp_all [fold, E, foldT_freeFor, freeForOp, Formula.FreeFor, and_comm]
+  | bot => simp [fold, freeForOp, Formula.FreeFor]
+  | eq s t => simp [fold, foldT_freeFor, freeForOp, Formula.FreeFor]
+  | rel s t => simp [fold, E, foldT_freeFor, freeForOp, Formula.FreeFor]
+  | and φ ψ h k | or φ ψ h k | imp φ ψ h k =>
+    exact ⟨by simp [fold, freeForOp, h.1, k.1],
+      by simp [fold, freeForOp, h.2, k.2, Formula.FreeFor, and_comm]⟩
 
 theorem p_freeFor (hx : Primrec x) (hu : Primrec u) (hf : Primrec f) :
     PrimrecPred fun a => (f a).FreeFor (x a) (u a) := by
@@ -178,6 +156,7 @@ def pick (s : List (Line m)) (i : ℕ) : Line m := s.getD i ([.bot], .bot)
 
 noncomputable def without (φ : Fm m) (Γ : List (Fm m)) : List (Fm m) := Γ.filter (· ≠ φ)
 
+open scoped Classical in
 /-- The rules. Each takes its premises from the pile and puts its conclusion there. If a rule does not
 fit, nothing happens. -/
 noncomputable def rules : List (Inst m × List (Line m) → List (Line m)) := [
@@ -226,6 +205,7 @@ noncomputable def infer (s : List (Line m)) (i : Inst m) : List (Line m) :=
   (rules.map fun r => r (i, s)).getD i.1 s
 noncomputable def derive (w : List (Inst m)) (s : List (Line m)) : List (Line m) := w.foldl infer s
 
+open scoped Classical in
 theorem primrec_rules : ∀ r ∈ rules (m := m), Primrec r := by
   let X := Inst m × List (Line m)
   have i : Primrec fun p : X => p.1 := Primrec.fst
@@ -321,39 +301,51 @@ theorem correct_rules : ∀ r ∈ rules (m := m), ∀ (i : Inst m) (s : List (Li
   simp only [rules, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true, and_true]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     rintro ⟨-, ⟨φ, ψ⟩, x, t, u⟩ s hs <;>
-    have h0 := hp 0 hs <;> have h1 := hp 1 hs <;> have h2 := hp 2 hs <;> dsimp only <;>
+    have h0 := hp 0 hs <;> have h1 := hp 1 hs <;> have h2 := hp 2 hs <;> (try dsimp only) <;>
     generalize pick s 0 = q0 at * <;> generalize pick s 1 = q1 at * <;>
     generalize pick s 2 = q2 at * <;> obtain ⟨Γ0, χ0⟩ := q0 <;> obtain ⟨Γ1, χ1⟩ := q1 <;>
-    obtain ⟨Γ2, χ2⟩ := q2 <;> dsimp only <;> try split_ifs with c <;> try exact hs
-  · exact hd 0 _ hs fun M _ S a h => h φ (by simp)
-  · exact hd 2 _ hs fun M _ S a h => ⟨h1 M S a fun γ k => h γ (by simp [k]),
+    obtain ⟨Γ2, χ2⟩ := q2 <;> (try dsimp only) <;> try split_ifs with c <;> try exact hs
+  · refine List.forall_mem_cons.mp (hd 0 _ hs fun M _ S a h => ?_)
+    exact h φ (by simp)
+  · refine List.forall_mem_cons.mp (hd 2 _ hs fun M _ S a h => ?_)
+    exact ⟨h1 M S a fun γ k => h γ (by simp [k]),
       h0 M S a fun γ k => h γ (by simp [k])⟩
-  · subst c; exact hd 1 _ hs fun M _ S a h => (h0 M S a h).1
-  · subst c; exact hd 1 _ hs fun M _ S a h => (h0 M S a h).2
-  · exact hd 1 _ hs fun M _ S a h => Or.inl (h0 M S a h)
-  · exact hd 1 _ hs fun M _ S a h => Or.inr (h0 M S a h)
+  · subst c; refine hd 1 _ hs fun M _ S a h => ?_
+    exact (h0 M S a h).1
+  · subst c; refine hd 1 _ hs fun M _ S a h => ?_
+    exact (h0 M S a h).2
+  · refine List.forall_mem_cons.mp (hd 1 _ hs fun M _ S a h => ?_)
+    exact Or.inl (h0 M S a h)
+  · refine List.forall_mem_cons.mp (hd 1 _ hs fun M _ S a h => ?_)
+    exact Or.inr (h0 M S a h)
   · obtain ⟨rfl, rfl⟩ := c
     refine hd 3 _ hs fun M _ S a h => ?_
     rcases h2 M S a fun γ k => h γ (by simp [k]) with k | k
     · exact h1 M S a (hw k fun γ k => h γ (by simp [k]))
     · exact h0 M S a (hw k fun γ k => h γ (by simp [k]))
-  · exact hd 1 _ hs fun M _ S a h k => h0 M S a (hw k h)
+  · refine List.forall_mem_cons.mp (hd 1 _ hs fun M _ S a h => ?_)
+    exact fun k => h0 M S a (hw k h)
   · subst c
-    exact hd 2 _ hs fun M _ S a h => h1 M S a (fun γ k => h γ (by simp [k]))
+    refine hd 2 _ hs fun M _ S a h => ?_
+    exact h1 M S a (fun γ k => h γ (by simp [k]))
       (h0 M S a fun γ k => h γ (by simp [k]))
   · subst c
     refine hd 1 _ hs fun M _ S a h => by_contra fun k => ?_
     exact h0 M S a (hw (φ := φ.not) k h)
-  · exact hd 1 _ hs fun M _ S a h v => h0 M S _ fun γ k => (hu S a γ v (c γ k)).2 (h γ k)
+  · refine hd 1 _ hs fun M _ S a h => ?_
+    exact fun v => h0 M S _ fun γ k => (hu S a γ v (c γ k)).2 (h γ k)
   · obtain ⟨rfl, c⟩ := c
-    exact hd 1 _ hs fun M _ S a h => (Semantics.substitution S φ x t c a).2 (h0 M S a h _)
+    refine hd 1 _ hs fun M _ S a h => ?_
+    exact (Semantics.substitution S φ x t c a).2 (h0 M S a h _)
   · obtain ⟨rfl, c⟩ := c
-    exact hd 1 _ hs fun M _ S a h => ⟨_, (Semantics.substitution S φ x t c a).1 (h0 M S a h)⟩
+    refine hd 1 _ hs fun M _ S a h => ?_
+    exact ⟨_, (Semantics.substitution S φ x t c a).1 (h0 M S a h)⟩
   · obtain ⟨rfl, c1, c2⟩ := c
     refine hd 2 _ hs fun M _ S a h => ?_
     obtain ⟨v, hv⟩ := h1 M S a fun γ k => h γ (by simp [k])
     exact (hu S a χ0 v c1).1 (h0 M S _ (hw hv fun γ k => (hu S a γ v (c2 γ k)).2 (h γ (by simp [k]))))
-  · exact hd 0 _ hs fun M _ S a h => rfl
+  · refine List.forall_mem_cons.mp (hd 0 _ hs fun M _ S a h => ?_)
+    exact rfl
   · obtain ⟨rfl, rfl, c1, c2⟩ := c
     refine hd 2 _ hs fun M _ S a h => (Semantics.substitution S φ x t c2 a).2 ?_
     have e : u.value S a = t.value S a := h1 M S a fun γ k => h γ (by simp [k])
@@ -407,10 +399,10 @@ theorem derive_of_derivable {Γ : Finset (Fm m)} {φ : Fm m} (h : Rules.Derivabl
     exact ⟨_, Δ ++ Δ', ap h1 k1, two (1, (φ, φ), 0, (t0, t0)) h2 k2 fun s => rfl⟩
   | @and_left Γ φ ψ _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
-    exact ⟨_, Δ, h1, one (2, (φ, ψ), 0, (t0, t0)) h2 fun s => if_pos rfl⟩
+    exact ⟨_, Δ, h1, one (2, (φ, ψ), 0, (t0, t0)) h2 fun s => ite_eq_left rfl⟩
   | @and_right Γ φ ψ _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
-    exact ⟨_, Δ, h1, one (3, (φ, ψ), 0, (t0, t0)) h2 fun s => if_pos rfl⟩
+    exact ⟨_, Δ, h1, one (3, (φ, ψ), 0, (t0, t0)) h2 fun s => ite_eq_left rfl⟩
   | @or_left Γ φ ψ _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
     exact ⟨_, Δ, h1, one (4, (ψ, ψ), 0, (t0, t0)) h2 fun s => rfl⟩
@@ -424,37 +416,37 @@ theorem derive_of_derivable {Γ : Finset (Fm m)} {φ : Fm m} (h : Rules.Derivabl
     refine ⟨w ++ (v ++ (r ++ [(6, (φ, ψ), 0, (t0, t0))])),
       Δ ++ (without φ Δ' ++ without ψ Δ''), ap h1 (ap (wo k1) (wo l1)), fun s => ?_⟩
     rw [app, app, app, h2, k2, l2]
-    exact if_pos ⟨rfl, rfl⟩
+    exact ite_eq_left ⟨rfl, rfl⟩
   | @imp_intro Γ φ ψ _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
     exact ⟨_, without φ Δ, wo h1, one (7, (φ, φ), 0, (t0, t0)) h2 fun s => rfl⟩
   | @imp_elim Γ φ ψ _ _ h k =>
     obtain ⟨w, Δ, h1, h2⟩ := h
     obtain ⟨v, Δ', k1, k2⟩ := k
-    exact ⟨_, Δ ++ Δ', ap h1 k1, two (8, (ψ, ψ), 0, (t0, t0)) h2 k2 fun s => if_pos rfl⟩
+    exact ⟨_, Δ ++ Δ', ap h1 k1, two (8, (ψ, ψ), 0, (t0, t0)) h2 k2 fun s => ite_eq_left rfl⟩
   | @contradiction Γ φ _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
-    exact ⟨_, without φ.not Δ, wo h1, one (9, (φ, φ), 0, (t0, t0)) h2 fun s => if_pos rfl⟩
+    exact ⟨_, without φ.not Δ, wo h1, one (9, (φ, φ), 0, (t0, t0)) h2 fun s => ite_eq_left rfl⟩
   | @all_intro Γ φ x hx _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
-    exact ⟨_, Δ, h1, one (10, (φ, φ), x, (t0, t0)) h2 fun s => if_pos fun γ hγ => hx γ (h1 γ hγ)⟩
+    exact ⟨_, Δ, h1, one (10, (φ, φ), x, (t0, t0)) h2 fun s => ite_eq_left fun γ hγ => hx γ (h1 γ hγ)⟩
   | @all_elim Γ φ x t ht _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
-    exact ⟨_, Δ, h1, one (11, (φ, φ), x, (t, t0)) h2 fun s => if_pos ⟨rfl, ht⟩⟩
+    exact ⟨_, Δ, h1, one (11, (φ, φ), x, (t, t0)) h2 fun s => ite_eq_left ⟨rfl, ht⟩⟩
   | @ex_intro Γ φ x t ht _ h =>
     obtain ⟨w, Δ, h1, h2⟩ := h
-    exact ⟨_, Δ, h1, one (12, (φ, φ), x, (t, t0)) h2 fun s => if_pos ⟨rfl, ht⟩⟩
+    exact ⟨_, Δ, h1, one (12, (φ, φ), x, (t, t0)) h2 fun s => ite_eq_left ⟨rfl, ht⟩⟩
   | @ex_elim Γ φ χ x hx hχ _ _ h k =>
     obtain ⟨w, Δ, h1, h2⟩ := h
     obtain ⟨v, Δ', k1, k2⟩ := k
     exact ⟨_, Δ ++ without φ Δ', ap h1 (wo k1), two (13, (φ, φ), x, (t0, t0)) h2 k2 fun s =>
-      if_pos ⟨rfl, hχ, fun γ hγ => hx γ (wo k1 γ hγ)⟩⟩
+      ite_eq_left ⟨rfl, hχ, fun γ hγ => hx γ (wo k1 γ hγ)⟩⟩
   | @eq_refl Γ t => exact ⟨[(14, (.bot, .bot), 0, (t, t))], [], by simp, fun s => rfl⟩
   | @eq_elim Γ φ x s t hs ht _ _ h k =>
     obtain ⟨w, Δ, h1, h2⟩ := h
     obtain ⟨v, Δ', k1, k2⟩ := k
     exact ⟨_, Δ ++ Δ', ap h1 k1, two (15, (φ, φ), x, (t, s)) h2 k2 fun _ =>
-      if_pos ⟨rfl, rfl, hs, ht⟩⟩
+      ite_eq_left ⟨rfl, rfl, hs, ht⟩⟩
 
 theorem countable_lang : CountableLanguage (lang m) := by
   refine ⟨fun k => ?_, fun k => ?_⟩
@@ -467,12 +459,12 @@ theorem countable_lang : CountableLanguage (lang m) := by
   · have : Subsingleton (Rel k) := ⟨fun a b => by cases a; cases b; rfl⟩
     exact inferInstanceAs (Countable (Rel k))
 
-/-- A program can list the sentences that are true in all structures. -/
-theorem list_valid : CanList fun φ : Sentence m => Valid φ.1 := by
-  refine canList_of_test (β := List (Inst m)) (R := fun p => ([], p.1.1) ∈ derive p.2 [])
-    (p_mem ((Primrec.const []).pair ((Primrec.subtypeVal (hp := primrec_isSentence)).comp Primrec.fst))
-      (primrec_derive.comp Primrec.snd)) fun φ => ⟨fun h => ?_, ?_⟩
-  · -- completeness
+/-- A sentence is true in all structures exactly if some list of instructions derives it. -/
+theorem valid_iff_derived (φ : Sentence m) :
+    Valid φ.1 ↔ ∃ w : List (Inst m), (([], φ.1) : Line m) ∈ derive w [] := by
+  constructor
+  · intro h
+    -- completeness
     have h1 : Derives (∅ : Set (Fm m)) φ.1 := (N8Truth.Completeness.completeness.{0, 0, 0}
       countable_lang ∅ (by simp [Sentences]) φ.1 φ.2).1.mpr fun M _ S _ => h M S
     obtain ⟨Γ, h2, h3⟩ := h1
@@ -481,6 +473,16 @@ theorem list_valid : CanList fun φ : Sentence m => Valid φ.1 := by
     exact ⟨w, by simp [h5, this]⟩
   · rintro ⟨w, hw⟩ M _ S a
     exact correct_derive w [] (by simp) _ hw M S a (by simp)
+
+/-- A program can list the sentences that are true in all structures. -/
+theorem list_valid : CanList fun φ : Sentence m => Valid φ.1 := by
+  have h1 : Primrec fun p : Sentence m × List (Inst m) => p.1.1 :=
+    (Primrec.subtypeVal (hp := primrec_isSentence)).comp Primrec.fst
+  have h2 : Primrec fun p : Sentence m × List (Inst m) => (([], p.1.1) : Line m) :=
+    (Primrec.const []).pair h1
+  have h3 : Primrec fun p : Sentence m × List (Inst m) => derive p.2 [] :=
+    primrec_derive.comp Primrec.snd
+  exact canList_of_test (p_mem h2 h3) valid_iff_derived
 
 /-! ### Step 1 -/
 
@@ -530,5 +532,30 @@ theorem step_one (hm : ¬ ComputablePred fun φ : Sentence m => Valid φ.1) :
   refine decide_eq_decide.mpr ⟨fun h => (hf' φ).2 ⟨_, h⟩, fun h => ?_⟩
   exact (Nat.find_spec (ex φ)).resolve_right fun k =>
     (valid_iff φ).1 h ((hg' _).2 ⟨_, k⟩)
+
+/-- x.logic.self.has-a-model.solution. For the language of `logic.self.church` (`m` is such that no
+algorithm decides which sentences are true in all structures): (a) no program can list the possible
+sentences; (b) a program can list the finitely possible ones; (c) so some possible sentence is not
+finitely possible. In the language with one relation symbol only, the sentence `endless` of the
+answer is an example, since it is true for `<` on `ℕ` and each structure in which it is true is
+infinite. -/
+theorem has_a_model :
+    (∃ m : ℕ, (¬ ComputablePred fun φ : Sentence m => Valid φ.1) ∧
+      (¬ CanList fun φ : Sentence m => Possible φ.1) ∧
+      (CanList fun φ : Sentence m => FinPossible φ.1) ∧
+      ∃ φ : Sentence m, Possible φ.1 ∧ ¬ FinPossible φ.1) ∧
+    IsSentence endless ∧ Possible endless ∧ ¬ FinPossible endless ∧
+    ∀ (M : Type) [Nonempty M] (S : Str oneRel M), True' S endless → Infinite M := by
+  refine ⟨?_, endless_sentence, endless_possible, endless_not_finPossible,
+    fun M _ S hS => endless_infinite S hS⟩
+  obtain ⟨m, hm⟩ := church
+  refine ⟨m, hm, step_one hm, list_finPossible, ?_⟩
+  -- Step 3: otherwise (b) would give a list of the possible sentences
+  by_contra! all
+  refine step_one hm ?_
+  obtain ⟨f, hf, h⟩ := list_finPossible (m := m)
+  refine ⟨f, hf, fun φ => Iff.trans ⟨all φ, ?_⟩ (h φ)⟩
+  rintro ⟨M, hM, _, S, hS⟩
+  exact ⟨M, hM, S, hS⟩
 
 end Arche.Lessons.Next.N8Self.HasAModel

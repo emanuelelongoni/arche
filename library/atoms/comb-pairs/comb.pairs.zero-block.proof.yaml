@@ -1,0 +1,47 @@
+id: comb.pairs.zero-block.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: The lines outside the cover
+gist: If n independent squares do not exist, n - 1 lines cover all marked squares, and the other lines form the
+  block.
+body: |-
+  *The argument*
+
+  Let the rows and the columns be points, and let each marked square be an edge between its row and its column.
+
+  *Step 1.* Statement (a) implies (b). By (a) the largest number of independent edges is at most $n-1$. By [[comb.order.konig]] there is a cover with at most $n-1$ elements. Add further rows or columns until it has exactly $n-1$ elements. The other $2n-(n-1)=n+1$ rows and columns meet in no marked square. They are $r$ rows and $s$ columns with $r+s=n+1$.
+
+  *Step 2.* Statement (b) implies (a). The $2n-(n+1)=n-1$ rows and columns that do not belong to the block contain all marked squares. Each row and each column contains at most one of any squares in different rows and different columns. So there are at most $n-1$ such marked squares. $\blacksquare$
+
+  *Remarks*
+
+  In (b) we have $r,s\ge1$, since there are only $n$ rows and $n$ columns. For a square matrix over a field (b) says that a block of zeros is so large that each product in the sum over all permutations contains a zero. So the determinant is $0$, whatever the other entries are.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.zero-block
+requires:
+- atom: comb.order.konig
+  capability: apply
+  reason: It gives a small set of rows and columns that contain all marked squares.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: From the squares to the block
+- id: s2
+  output: Statement (b) implies (a).
+  title: From the block to the squares
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Konig.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Konig.zeroBlock
+  scope: 'The equivalence by the two steps of the prose: a cover with at most n-1 rows and columns from the certified
+    theorem of König, enlarged to exactly n-1, and its complement; conversely the bound by the lines outside the
+    block. Both remarks are included: r,s>=1, and for a matrix over a field with such a block of zeros every product
+    of the determinant contains a zero, so the determinant is 0.'

@@ -552,7 +552,8 @@ export default {
     const y0 = r.y + (narrow ? 20 : 0);
     this.paper = { x: x0, y: y0, s };
     const D = 0.85;
-    const t = (now - this.print) / D;
+    // The time of a frame can lie a little before the press.
+    const t = Math.max(0, now - this.print) / D;
     const busy = !still && t < cut.length + 0.6;
     const done = busy ? Math.min(cut.length, Math.floor(t)) : cut.length;
     // As one reads, the stamps are taken away one by one; later each of them shrinks to one place of the diagonal.

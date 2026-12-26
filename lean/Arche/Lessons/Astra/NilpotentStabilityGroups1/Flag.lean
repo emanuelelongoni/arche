@@ -110,7 +110,8 @@ lemma iso : Nonempty ((flag p n).stab ≃* U (ZMod p) n) := by
   refine ⟨((matrix p n).subgroupMap _).trans (MulEquiv.subgroupCongr ?_)⟩
   ext g
   obtain ⟨a,rfl⟩ := (matrix p n).surjective g
-  rw [Subgroup.mem_map_equiv,MulEquiv.symm_apply_apply,criterion]
+  rw [← criterion]
+  exact ⟨fun ⟨x,hx,e⟩ => (matrix p n).injective e ▸ hx,fun h => ⟨a,h,rfl⟩⟩
 
 variable [hp : Fact p.Prime]
 

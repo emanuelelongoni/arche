@@ -1,0 +1,23 @@
+id: x.ana.length.independent-systems
+kind: problem
+cluster: ana-length
+status: draft
+title: Independence is known from simple events
+gist: Show that it is enough to test independence on systems of simple events.
+body: Let $P$ be a measure with $P(X)=1$ on a set $\mathcal A$ of measurable subsets of $X$. Let $\mathcal E,\mathcal F\subseteq\mathcal
+  A$ both contain $X$ and be closed under intersections of two sets. Suppose that $P(E\cap F)=P(E)P(F)$ for all $E\in\mathcal
+  E$ and $F\in\mathcal F$. Show that the same equation holds for all $E\in\sigma(\mathcal E)$ and $F\in\sigma(\mathcal F)$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.generator
+  capability: read
+  reason: Know when two measures are equal.
+exercises:
+- atom: ana.measure.generator
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

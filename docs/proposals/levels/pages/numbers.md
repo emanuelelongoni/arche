@@ -1027,7 +1027,7 @@ Ideals, units and the way primes behave.
 ### What does the zeta function of a field count?
 
 1. **How many ideals have a given norm?** 4 atoms.
-   - *Needs, traced:* [Which rings have this property?](rings.md#dedekind) · [What does a circle know about its inside?](analysis.md#holomorphic) · [How many units?](#ideals) · [Which primes lie over a given one?](rings.md#integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure) · [How does one know that no whole number is missing?](#whole-numbers)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [Which rings have this property?](rings.md#dedekind) · [What does a circle know about its inside?](analysis.md#holomorphic) · [How many units?](#ideals) · [Which primes lie over a given one?](rings.md#integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure) · [How does one know that no whole number is missing?](#whole-numbers)
 2. **What does it give for quadratic and cyclotomic fields?** 6 atoms.
    - *Needs, traced:* [What are the integers of a cyclotomic field?](#cyclotomic) · [How do primes split in a larger ring?](rings.md#dedekind) · [What is a character for?](#progressions) · [How many ideals have a given norm?](#zeta-fields)
 

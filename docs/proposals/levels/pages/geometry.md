@@ -670,7 +670,7 @@ Curvature, seen from outside and from inside.
 1. **What does the hyperbolic plane look like from inside?** 4 atoms.
    - *Needs, traced:* [How does a number know that four points lie on a circle?](#circles)
 2. **What do angles determine?** 4 atoms.
-   - *Needs, traced:* [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic)
 3. **What are its motions?** 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
 4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
@@ -839,11 +839,11 @@ In a space of dimension $n$, for at least $n+1$ sets, it is enough that any $n+1
 ### Which shape encloses the most?
 
 1. **Why the circle?** 3 atoms.
-   - *Needs, traced:* [What do the shares know about smoothness?](analysis.md#fourier-series) · [Can a function hide from all waves?](analysis.md#fourier-series) · [What do needles know about length?](#isoperimetric) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What do the shares know about smoothness?](analysis.md#fourier-series) · [Can a function hide from all waves?](analysis.md#fourier-series) · [What do needles know about length?](#isoperimetric)
 2. **Why the ball?** 5 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 3. **What do needles know about length?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [May one integrate in either order?](analysis.md#limit-integral) · [What if one cuts the values and not the domain?](analysis.md#limit-integral)
 
 <a id="high-dim"></a>
 
@@ -858,7 +858,7 @@ In a space of dimension $n$, for at least $n+1$ sets, it is enough that any $n+1
 ### How tightly can balls be packed?
 
 1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
 2. **Which lattices are best?** 5 atoms.
 
 ## Equations
@@ -956,7 +956,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### Which form represents a hole best?
 
 1. **Why does every class contain exactly one harmonic form?** 1 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [Where does what is lost go?](algebra.md#exact) · [When do local choices give one choice for the whole space?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What can integrals of differential forms detect?](topology.md#cohomology) · [Where does what is lost go?](algebra.md#exact) · [When do local choices give one choice for the whole space?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology)
    - *Missing, statement:* Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form. The method of the nearest point, for cohomology.
 2. **How do complex coordinates split the holes?** 1 atoms.
    - *Needs, traced:* [When do families of functions have limits?](analysis.md#conformal) · [What does a circle know about its inside?](analysis.md#holomorphic)

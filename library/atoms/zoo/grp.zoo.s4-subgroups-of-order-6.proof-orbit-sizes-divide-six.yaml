@@ -16,17 +16,17 @@ source:
   last: 309
 cited_uses:
 - atom: grp.actions.cauchy
-  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
-    element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element of
+    order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.actions.orbit-stabiliser-index
-  citation: '[[grp.actions.orbit-stabiliser-index]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]]
-    (an element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.orbit-stabiliser-index]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element
+    of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.actions.stabilisers-conjugate
-  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
-    element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element of
+    order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.zoo.s4-cycle-types
-  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
-    element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element of
+    order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
 proves: grp.zoo.s4-subgroups-of-order-6
 scope_review: reconciled
 references:
@@ -36,11 +36,11 @@ references:
 - grp.zoo.s4-cycle-types
 annotations:
   uses_note:
-  - '[[grp.actions.orbit-stabiliser-index]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element
-    of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+  - '[[grp.actions.orbit-stabiliser-index]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element of order
+    $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
   packaging:
-  - 'Direct: the $3$-cycle gives an orbit of size $3$, divisibility rules out an orbit of size $4$, and
-    the point left over is fixed.'
+  - 'Direct: the $3$-cycle gives an orbit of size $3$, divisibility rules out an orbit of size $4$, and the point
+    left over is fixed.'
 requires:
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
@@ -48,3 +48,7 @@ requires:
 - atom: grp.actions.cauchy
   capability: apply
   reason: An element of order three forces a three-element orbit once transitivity is excluded.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSymmetricGroupS41/Six.lean
+  declaration: Arche.Lessons.Astra.ZooSymmetricGroupS41.Six.by_orbits
+  scope: Same conclusions by orbit divisibility, since the three moving points cannot share an orbit with the fourth.

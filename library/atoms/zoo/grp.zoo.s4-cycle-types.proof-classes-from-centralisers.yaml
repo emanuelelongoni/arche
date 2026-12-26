@@ -14,19 +14,24 @@ source:
   last: 281
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
-  citation: '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the
-    list of five types from step 1 of the cycle-choosing proof.'
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the list of
+    five types from step 1 of the cycle-choosing proof.'
 proves: grp.zoo.s4-cycle-type-class-sizes
 scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 annotations:
   uses_note:
-  - '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the list of
-    five types from step 1 of the cycle-choosing proof.'
+  - '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the list of five types
+    from step 1 of the cycle-choosing proof.'
   packaging:
   - 'Direct: four class sizes read off as indices of known stabilisers, and a count that leaves no room.'
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: The stabiliser of a representative under conjugation gives the size of its class.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSymmetricGroupS41/Cycles.lean
+  declaration: Arche.Lessons.Astra.ZooSymmetricGroupS41.Cycles.byCentralizers
+  scope: All of the linked class-size statement via conjugation orbits and centralizers, exhausting the group by
+    their sizes.

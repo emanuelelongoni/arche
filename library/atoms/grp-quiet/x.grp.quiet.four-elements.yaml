@@ -1,0 +1,24 @@
+id: x.grp.quiet.four-elements
+kind: problem
+cluster: grp-quiet
+status: draft
+title: A Fitting subgroup with four elements
+gist: Find all finite solvable groups whose largest nilpotent normal subgroup has four elements.
+body: Find, up to isomorphism, all finite solvable groups $G$ whose Fitting subgroup $F(G)$ has exactly four elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.nilpotent.quotient-by-fitting-embeds
+  capability: apply
+  reason: A finite solvable group is bounded by its Fitting subgroup.
+- atom: grp.nilpotent.fitting-subgroup
+  capability: apply
+  reason: The largest nilpotent normal subgroup.
+exercises:
+- atom: grp.nilpotent.quotient-by-fitting-embeds
+  capability: apply
+cue: named
+difficulty:
+- coordination

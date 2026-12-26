@@ -1,0 +1,51 @@
+id: logic.procedures.waiting-time.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: Give up too early infinitely often
+gist: The programs that stop in time form a decidable set, and finitely many exceptions would not change this.
+body: |-
+  *The argument*
+
+  Let $T$ be the function of [[logic.diagonal.universal]], so that $\varphi_e(e)$ stops within $t$ steps if and only if $T(e,e,t)>0$.
+
+  *Step 1.* The set $D$ of all $e$ with $T(e,e,w(e))>0$ is decidable and is contained in $K$. The functions $w$ and $T$ are computable and total, so one can compute $T(e,e,w(e))$ for every $e$. If this is $y+1$, then $\varphi_e(e)=y$, so $e\in K$.
+
+  *Step 2.* The set $K\setminus D$ is infinite. If it were finite, then $K$ would differ from the decidable set $D$ at only finitely many numbers, and $K$ would be decidable by [[logic.procedures.exceptions]]. This contradicts [[logic.diagonal.halting]]. The elements of $K\setminus D$ are the $e\in K$ for which $\varphi_e(e)$ does not stop within $w(e)$ steps. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.waiting-time
+requires:
+- atom: logic.procedures.exceptions
+  capability: apply
+  reason: Finitely many exceptions do not change decidability.
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Whether a computation stops within a given number of steps is decided by a primitive recursive function.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: The set K is not decidable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $D$ of all $e$ with $T(e,e,w(e))>0$ is decidable and is contained in $K$.
+  title: Those that stop in time
+- id: s2
+  output: The set $K\setminus D$ is infinite.
+  title: Infinitely many are missed
+  after:
+  - s1
+hypotheses:
+- hypothesis: The function w is computable and total
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/WaitingTime.lean
+  declaration: Arche.Lessons.Next.N13Procedures.WaitingTime.waiting_time
+  scope: For every total computable w the set of all e in K with T(e,e,w(e)) = 0 is infinite, with the clock T and
+    the set K of the certificates of logic.diagonal.universal and logic.diagonal.halting. The programs that stop
+    in time form a decidable subset of K, and finitely many exceptions would make K decidable.

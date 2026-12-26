@@ -2,16 +2,92 @@ id: tech.pair-off-with-an-involution
 kind: technique
 cluster: techniques
 status: draft
-body: Pair each element of a finite set with its image under a map that is its own inverse, such as g -> g^{-1};
-  the elements paired with themselves then have the same parity as the whole set.
+title: Pair things off
+gist: Give each thing a partner, so that the two together contribute something known. Only the things without a partner
+  are left to study.
+body: |-
+  *What one sees*
+
+  A finite sum or product is wanted, or a number of things, or only whether this number is odd or even. Most of the things seem to come in twos, and two that belong together give something simple. Take a finite group with an even number of elements, and put each element next to its inverse. The neutral element is its own inverse, so it stands alone. If it were the only one, the number of elements would be odd. So there is another element that is its own inverse.
+
+  *The move*
+
+  (a) Find a rule that sends each thing to a partner. Applied twice, the rule must lead back to the start. Such a map is called an involution.
+
+  (b) See what a thing and its partner give together: the sum $0$, a fixed product, or an even number.
+
+  (c) Find the things that are their own partners.
+
+  (d) Put the pairs together. What remains is the contribution of the things from (c), and for a product of factors that commute also a power of the fixed product. In a finite set the number of all things and the number of those that stay alone are both even or both odd. So if the set has an odd number of members, at least one stays alone.
+
+  The hard step is (a). Look for a small change that undoes itself: put one element in or take it out, exchange two places, take the inverse, reflect. If the place of the change depends on the thing, the partner must lead to the same place. The first touch of a wall is such a place, if one changes only what comes after it.
+
+  *The same move in different places*
+
+  | | The partner | What a pair gives | Who stays alone |
+  |---|---|---|---|
+  | [[comb.count.even-odd.proof-by-a-switch|Subsets of a finite set with an element $a$]] | put $a$ in, or take it out | one even subset and one odd one | nobody |
+  | [[nt.reciprocity.euler-criterion.proof-pairs-with-product-a|Nonzero classes $x$ modulo an odd prime]] | $a/x$, for a fixed class $a\ne0$ | the product $a$ | the two square roots of $a$, if it has any |
+  | [[lin.exterior.characterised.proof|The terms of a determinant with two equal columns]] | exchange the roles of the two columns | the sum $0$ | nobody |
+  | [[comb.paths.barriers.proof|Counting the paths that touch neither of two walls]] | reflect the part after the first touch of a wall | opposite signs, so $0$ | the paths that touch no wall |
+  | [[ring.gauss.fermat.proof-by-windmills|Triples $x,y,z>0$ with $x^2+4yz=p$, for a prime $p=4k+1$]] | first a rule with three cases, then the exchange of $y$ and $z$ | each time an even number | by the first rule only $(1,1,k)$ |
+
+  In the first and the third row nobody stays alone, and the pairs give the whole answer. In the second and the fourth row the answer lies with those who stay alone. In the last row one set has two different pairings. The first shows that the number of triples is odd. So the second must also leave somebody alone, and there $y=z$ and $p=x^2+(2y)^2$. The pairs say nothing about where this triple is.
+
+  *Where it fails*
+
+  *The rule may not lead back.* Send each class modulo $3$ to the next one, $x\mapsto x+1$. No class stays where it is, and yet there are three, an odd number. Applied twice, the rule gives $x+2$ and not $x$. The things go round in a circle of three, and (a) is false.
+
+  *A thing may be its own partner without being zero.* Let $f(v,w)$ be a product that changes its sign when $v$ and $w$ are exchanged. Then $f(v,w)$ and $f(w,v)$ cancel. For $v=w$ there is only one term, and one learns $2f(v,v)=0$, not $f(v,v)=0$. In the field with two elements, where $-1=1$, the product $f(x,y)=xy$ satisfies the condition, but $f(1,1)=1$. Step (c) was left out. See [[lin.volume.false-exchange.witness]].
+
+  *An infinite set has no parity.* Put the numbers $0,1,2,3,\ldots$ into the pairs $0,1$ and $2,3$ and so on. Then nobody is alone. In the pairs $1,2$ and $3,4$ and so on, the $0$ is alone. In a finite set one of these would be impossible.
+
+  *Not the same*
+
+  How many things belong together? Here it is always two, or one alone. If all parts of more than one thing have a size divisible by a prime $p$, see [[tech.count-fixed-points-mod-p]]. If a part may have any size, see [[tech.count-by-fibres]]. If the terms cancel because each is a difference of neighbours, see [[tech.telescope]].
+
+  *Try it*
+
+  Name the partner first, then ask who is alone.
+
+  - [[lin.exterior.odd-alternating]]: that $n$ is odd is needed twice, once for the pairs and once for those who might be alone. Where?
+  - [[nt.reciprocity.minus-one]]: find all classes with $x^{-1}=x$ or $x^{-1}=-x$ modulo $13$, and then modulo $7$. What is different?
+  - [[grp.foundations.product-of-all-elements]]: after the first pairing some elements are left. When can these be paired once more?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- comb.count.even-odd.proof-by-a-switch
+- comb.paths.barriers.proof
+- grp.foundations.product-of-all-elements
+- lin.exterior.characterised.proof
+- lin.exterior.odd-alternating
+- lin.volume.false-exchange.witness
+- nt.reciprocity.euler-criterion.proof-pairs-with-product-a
+- nt.reciprocity.minus-one
+- ring.gauss.fermat.proof-by-windmills
+- tech.count-by-fibres
+- tech.count-fixed-points-mod-p
+- tech.telescope
+grain: move
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.pair-off-with-an-involution
-  name: Pair off with an involution
-  move: Pair each element of a finite set with its image under a map that is its own inverse, such as g ->
-    g^{-1}; the elements paired with themselves then have the same parity as the whole set.
-  cue: 'A parity question: an even or odd count, or the existence of an element equal to its own inverse.'
+  name: Pair things off
+  move: Give each thing a partner, so that the two together contribute something known. Only the things without a partner
+    are left to study.
+  cue: Most things should not matter in the end, because each has a partner.
   instances:
   - grp.foundations.order-of-element
   - grp.actions.cauchy
@@ -19,9 +95,10 @@ details:
   - grp.zoo.units-mod-n
   near:
   - tech.count-fixed-points-mod-p
+  - tech.telescope
+  - tech.count-by-fibres
+  - tech.track-a-parity-invariant
   - tech.count-elements-by-order
-requires: []
-references: []
 relations:
 - relation: catalogue-instance
   target: grp.zoo.units-mod-n
@@ -40,8 +117,18 @@ relations:
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.count-fixed-points-mod-p
-  reason: The technique catalogue identifies these moves as easily confused.
-title: Pair off with an involution
-gist: A map that is its own inverse sorts a finite set into pairs and fixed elements, so the fixed elements
-  have the parity of the set.
-grain: move
+  reason: There a finite group whose order is a power of a prime $p$ moves the things, and those that are not fixed form
+    parts of size divisible by $p$. The number of fixed things is then known modulo $p$. Pairs are the case of a group
+    with two elements.
+- relation: confusable-with
+  target: tech.telescope
+  reason: There each term cancels against a part of its neighbour in a fixed order. Here the partner may be anywhere,
+    and a map says where.
+- relation: confusable-with
+  target: tech.count-by-fibres
+  reason: There things are sorted by a value, and any number of them may have the same value. Here they come in twos,
+    except for the things that are alone.
+- relation: confusable-with
+  target: tech.track-a-parity-invariant
+  reason: There one watches whether a number stays even or odd while something is moved. Here nothing moves, and the
+    parity of one set is found from a smaller one.

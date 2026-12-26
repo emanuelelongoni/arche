@@ -1,0 +1,21 @@
+id: set.choice.what-is-left
+kind: statement
+cluster: set-choice
+status: draft
+title: One choice function well-orders its set
+gist: Always take the chosen element of what is left, and nothing is left over at the end.
+body: |-
+  Let $X$ be a non-empty set, and let $c$ be a choice function on its non-empty subsets, so $c(A)\in A$ for each non-empty $A\subseteq X$. No other form of choice is used. Then there is a well-ordering of $X$ in which every $x\in X$ is the element that $c$ chooses from the set of all elements that do not come before $x$.
+
+  With the axiom of choice there is such a function $c$ for every non-empty set. So every set can be well-ordered.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: The climb of a suitable rule.
+- atom: grp.order.well-ordering-theorem
+  capability: compare
+  reason: The theorem for all sets, with other proofs.

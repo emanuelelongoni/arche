@@ -1,0 +1,59 @@
+id: mod.scalars.lost.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: Divide by r above, and look below
+gist: A lost element is r times an element outside the submodule, and the class of this element in the quotient
+  is killed by r.
+body: |-
+  *The idea*
+
+  A class $a+rA$ is lost if $a=rb$ with $b\in B$ but not with $b\in A$. Then $b$ is not $0$ in $B/A$, although $rb=a$ is.
+
+  *The argument*
+
+  *Step 1.* The kernel is $L=(A\cap rB)/rA$, and $rb+rA\mapsto\overline{b}$ defines a linear map $\delta:L\to C[r]/D$, where $D$ is the image of $B[r]$ in $C$. Let $rb\in A$. Then the class of $b$ in $C$ is killed by $r$, so it lies in $C[r]$. If $rb_1$ is another name of the same element of $L$, then $rb_1-rb=ra$ with $a\in A$. So $b_1-b-a\in B[r]$, and the classes of $b_1$ and $b$ in $C$ differ by an element of $D$.
+
+  *Step 2.* The map $\delta$ is an isomorphism. Every element of $C[r]$ is the class of some $b\in B$ with $rb\in A$, so $\delta$ is surjective. If the class of $b$ lies in $D$, then $b=b'+a$ with $rb'=0$ and $a\in A$. So $rb=ra\in rA$, and the class of $rb$ is $0$ in $L$. This proves (a).
+
+  *Step 3.* If $C[r]=0$, then $L=0$. This is (a) with a quotient of the zero module, and it proves (b).
+
+  *Step 4.* For $m,n\ge1$ the kernel of the multiplication by $m$ on $\mathbb Z/n$ is isomorphic to $(\mathbb Z/m)[n]$ and has $\gcd(m,n)$ elements. Take $R=B=\mathbb Z$, $A=m\mathbb Z$ and $r=n$. The isomorphism $\mathbb Z\to A$, $k\mapsto mk$, turns $A/nA\to B/nB$ into $k+n\mathbb Z\mapsto mk+n\mathbb Z$. As $B[n]=0$, the kernel is isomorphic to $(\mathbb Z/m)[n]$. With $d=\gcd(m,n)$ the integer $m$ divides $nk$ if and only if $\frac md$ divides $k$. So $(\mathbb Z/m)[n]$ consists of the multiples of $\frac md$, and these are $d$ elements. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.lost
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel is $L=(A\cap rB)/rA$, and $rb+rA\mapsto\overline{b}$ defines a linear map $\delta:L\to C[r]/D$,
+    where $D$ is the image of $B[r]$ in $C$.
+  title: The map to the quotient
+- id: s2
+  output: The map $\delta$ is an isomorphism.
+  title: It is surjective with the right kernel
+  after:
+  - s1
+- id: s3
+  output: If $C[r]=0$, then $L=0$.
+  title: Nothing in the quotient is killed
+  after:
+  - s2
+- id: s4
+  output: For $m,n\ge1$ the kernel of the multiplication by $m$ on $\mathbb Z/n$ is isomorphic to $(\mathbb Z/m)[n]$
+    and has $\gcd(m,n)$ elements.
+  title: The integers
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/Lost.lean
+  declaration: Arche.Lessons.Next.N9Scalars.Lost.lost
+  scope: Parts (a), (b) and (c). In (a) the isomorphism δ sends the class of rb ∈ A to the class of b; it is shown
+    to be well defined, linear, surjective and injective as in Steps 1 and 2. These steps are proved for A up to
+    isomorphism, so that Step 4 can use them for Z → mZ, k ↦ mk. The order gcd(m, n) is counted as in the prose,
+    by the multiples of m/gcd(m, n).

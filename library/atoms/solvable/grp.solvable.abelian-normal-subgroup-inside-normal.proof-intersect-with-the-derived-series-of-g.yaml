@@ -35,8 +35,7 @@ annotations:
 requires:
 - atom: grp.solvable.derived-series
   capability: interpret
-  reason: Choose the last point at which the descending derived series still has nontrivial intersection with
-    N.
+  reason: Choose the last point at which the descending derived series still has nontrivial intersection with N.
 - atom: grp.solvable.derived-series-fully-invariant
   capability: apply
   reason: Ensure each derived term is normal in G.
@@ -46,3 +45,10 @@ requires:
 - atom: grp.solvable.commutator-trivial-iff-commute
   capability: apply
   reason: Infer abelianness once commutators lie in the following trivial intersection.
+lean:
+  path: lean/Arche/Lessons/Solvable/AbelianNormalInside.lean
+  declaration: Arche.Lessons.Solvable.AbelianNormalInside.abelian_normal_from_ambient
+  scope: 'For solvable G and a non-trivial normal subgroup N: a largest index i with a non-trivial intersection
+    of N and the i-th derived term exists, and for that index the intersection is non-trivial, abelian, normal in
+    G and contained in N. The proof is that of the text, with normality of the derived terms from Mathlib; the comparison
+    with the other proof and its example are not formalised.'

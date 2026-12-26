@@ -23,6 +23,21 @@ source:
   original: true
 references: []
 proves: ana.series.dirichlet-test
+techniques:
+- atom: tech.telescope
+  citation: Each $a_n$ is written as a difference $A_n-A_{n-1}$ of bounded partial sums. After regrouping, the factors
+    $b_n-b_{n+1}$ appear, and their sum collapses to $b_1$.
+  distance: 2
+  span:
+  - s1
+  - s2
+- atom: tech.move-it-to-the-other-side
+  citation: Each $a_n$ is a difference of two neighbouring partial sums. In $\sum a_nb_n$ the differences are moved
+    to the $b_n$, where they are not negative and have a finite sum.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: ana.series.comparison-test
   capability: apply

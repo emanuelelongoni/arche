@@ -33,6 +33,12 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index]].'
   packaging:
   - Direct; (2) is (1) applied with $P$ in place of $G$ and $\lbrace e \rbrace$ in place of $H$.
+techniques:
+- atom: tech.factor-an-index-through-a-subgroup
+  citation: A subgroup $M$ between $H$ and $G$ splits the index as $p=[G:M][M:H]$. As $p$ is prime, one factor is
+    $1$, so $M$ is $G$ or $H$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply

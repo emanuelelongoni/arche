@@ -37,6 +37,13 @@ hypotheses:
 - hypothesis: The graph is a tree.
   used_in:
   - s2
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: A loop in an infinite tree is compact, so it meets finitely many edges. They lie in a finite tree, and
+    this can be contracted edge by edge.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Coverings/Tree.lean
   declaration: Arche.Lessons.Coverings.Tree.Rooted.simplyConnected

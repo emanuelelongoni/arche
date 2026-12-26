@@ -1,0 +1,25 @@
+id: top.mapping.never-opposite
+kind: statement
+cluster: top-mapping
+status: draft
+title: Maps to a sphere that are never opposite can be deformed into each other
+gist: If two maps to a sphere never take opposite values, the shorter arc between the values deforms one into the
+  other, so on a compact space the kinds of maps are open.
+body: |-
+  Let $S^n=\{y\in\mathbb R^{n+1}:|y|=1\}$ with $n\ge0$.
+
+  (a) Let $X$ be a topological space, and let $f,g:X\to S^n$ be continuous with $f(x)\ne-g(x)$ for all $x$. Then $f$ and $g$ are homotopic. The condition says the same as $|f(x)-g(x)|<2$ for all $x$.
+
+  (b) Let $K$ be a nonempty compact space, and let $C(K,S^n)$ have the distance $D(f,g)=\max_x|f(x)-g(x)|$. For each $f\in C(K,S^n)$ the set of all maps that are homotopic to $f$ is open and closed in $C(K,S^n)$, and it is path connected.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: What a homotopy between two maps is.
+relations:
+- relation: illuminates
+  target: top.homotopy.deformation
+  reason: There $\mathbb R^n\setminus\{0\}$ is pushed to the sphere. Here a segment is pushed to it.

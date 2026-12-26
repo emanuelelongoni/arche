@@ -1,0 +1,33 @@
+id: x.mod.scalars.who-knows
+kind: problem
+cluster: mod-scalars
+status: draft
+title: Which groups know the integers?
+gist: Find for given abelian groups all additive maps that commute with every additive map, and decide whether they
+  are multiplications by integers.
+body: |-
+  For an abelian group $M$ let $Z(M)$ be the set of all additive maps $M\to M$ that commute with every additive map $M\to M$. Multiplications by integers always belong to it. Find $Z(M)$, and say whether it contains anything else, for
+
+  (a) $M=\mathbb Z/m\oplus\mathbb Z/n$ with $m,n\ge1$ and $m$ dividing $n$,
+
+  (b) $M=\mathbb Z\oplus\mathbb Z/2$,
+
+  (c) the group $M$ of the rational numbers whose denominators are powers of $2$,
+
+  (d) the direct sum $M$ of all groups $\mathbb Z/p$, one for each prime number $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.one-module
+  capability: apply
+  reason: One of the groups needs a linear map to the ring with the value one.
+exercises:
+- atom: mod.scalars.one-module
+  capability: apply
+- atom: mod.scalars.false-faithful
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

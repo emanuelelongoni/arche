@@ -54,6 +54,17 @@ annotations:
     matrix.'
   packaging:
   - Induction on $n$; inside each step a direct construction.
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: An invertible matrix A is multiplied by elementary transvections until only diag(1, ..., 1, det A) is
+    left. If det A = 1 this is the identity, so A is a product of transvections.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: Row and column additions make the corner entry 1 and clear the rest of the first row and column. What
+    remains is a matrix of size n − 1 with the same determinant.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.transvection
   capability: interpret

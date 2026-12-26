@@ -1,0 +1,50 @@
+id: nt.mutual.eg-four-primes
+kind: example
+cluster: nt-mutual
+status: draft
+title: Four primes decide for all
+gist: Whether five is a square modulo a prime can be read from the last digit of the prime, and to know this it
+  is enough to look at the primes three, seven, eleven and nineteen.
+body: |-
+  *The number five*
+
+  Here $4a=20$. An odd prime other than $5$ is congruent modulo $20$ to one of $\pm1,\pm3,\pm7,\pm9$. The primes $19$, $3$, $7$ and $11$ lie in these four pairs of classes, in this order.
+
+  Modulo $19$ and $11$ the number $5$ is a square, because $9^2=4\cdot19+5$ and $4^2=11+5$. Modulo $3$ it is $2$, which is no square. Modulo $7$ the nonzero squares are $1,2,4$. So by [[nt.mutual.euler-form]] $5$ is a square modulo $p$ exactly if $p\equiv\pm1$ or $\pm9\pmod{20}$. These are the odd primes that end in $1$ or $9$.
+
+  *The number three*
+
+  Here $4a=12$, and the pairs of classes are $\pm1$ and $\pm5$. The primes $11$ and $5$ lie in them. We have $5^2=2\cdot11+3$, and modulo $5$ the nonzero squares are $1$ and $4$. So for a prime $p>3$ the number $3$ is a square modulo $p$ exactly if $p\equiv\pm1\pmod{12}$.
+
+  *The number two*
+
+  Here $4a=8$, and the pairs are $\pm1$ and $\pm3$. We have $3^2=7+2$, and modulo $3$ the only nonzero square is $1$. So for an odd prime $p$ the number $2$ is a square modulo $p$ exactly if $p\equiv\pm1\pmod8$. This is [[nt.reciprocity.two]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.mutual.euler-form
+  capability: apply
+  reason: It reduces the question to one prime for each pair of classes.
+relations:
+- relation: illuminates
+  target: nt.mutual.euler-form
+  reason: The theorem is used for the numbers five, three and two.
+- relation: uses
+  target: nt.reciprocity.two
+  reason: The case of the number two is the same rule modulo eight.
+parts:
+- id: the-number-five
+  title: The number five
+- id: the-number-three
+  title: The number three
+- id: the-number-two
+  title: The number two
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Examples.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Examples.fourPrimes
+  scope: 'The criteria for 5 (modulo 20, and by the last digit), for 3 (modulo 12) and for 2 (modulo 8), each deduced
+    from Euler''s form with the primes of the prose: 19, 3, 7, 11, then 11, 5, then 7, 3. Also stated: the classes
+    modulo 20 and 12 in which such primes lie, the four equations such as 9² = 4·19 + 5, and the lists of nonzero
+    squares modulo 3, 5 and 7. The criterion for 2 is proved from Euler''s form and not taken from nt.reciprocity.two.'

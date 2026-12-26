@@ -1,0 +1,27 @@
+id: x.ana.recurrence.two-poles
+kind: problem
+cluster: ana-recurrence
+status: draft
+title: Subtract two reciprocals
+gist: Does the line still keep its lengths, and does everything still come back, if the step has two places where
+  it tears the line apart?
+body: |-
+  Let $T(x)=x-\dfrac1{x-1}-\dfrac1{x+1}$ for $x\ne\pm1$, and $T(1)=T(-1)=0$.
+
+  (a) Show that every real number $c$ has exactly three preimages under $T$ apart from $\pm1$, and that their sum is $c$.
+
+  (b) Show that $T$ preserves length.
+
+  (c) Show that almost every point of every Borel set $B\subseteq\mathbb R$ returns to $B$ infinitely often. Look at the window $[-2,2]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.recurrence.boole
+  capability: reconstruct
+- atom: ana.recurrence.criterion
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

@@ -18,6 +18,12 @@ references:
 - grp.order.cartesian-product
 - grp.order.product-empty-cases
 proves: grp.order.finite-choice
+techniques:
+- atom: tech.split-off-one-piece
+  citation: One index $k$ is taken out of $I$. For the other indices the elements are already chosen, by induction,
+    and one element of $X_k$ is added.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.order.product-empty-cases
   capability: apply

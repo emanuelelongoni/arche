@@ -1,0 +1,50 @@
+id: geo.incidence.lattice-triangles.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: An empty triangle is half of a tile
+gist: Two copies of an empty triangle form a parallelogram without further lattice points, so its sides generate
+  all lattice points and its area is one.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Shift the triangle by a vector of $\mathbb Z^2$, so that $a=0$, and let $u=b$, $v=c$. The parallelogram of all $su+tv$ with $0\le s,t\le1$ consists of the triangle with $s+t\le1$ and its image under $z\mapsto u+v-z$. This map carries $\mathbb Z^2$ to itself. So the only points of $\mathbb Z^2$ in the parallelogram are its corners. Let $z\in\mathbb Z^2$. Then $z=su+tv$ with real $s,t$. Subtract the integer parts of $s$ and $t$. The result is a point of $\mathbb Z^2$ of the form $s'u+t'v$ with $0\le s',t'<1$, so it is the corner $0$. So $s$ and $t$ are integers. So the matrix with the columns $u,v$ has an inverse with integer entries. Its determinant and that of the inverse are integers with the product $1$. So the determinant is $1$ or $-1$, and the triangle has the area $\frac12$.
+
+  *Step 2.* Part (b) holds. Let $S=P\cap\mathbb Z^2$. The corners of $P$ are in $S$, so $\operatorname{conv}S=P$. The divisions in (b) are the divisions of $S$ in [[geo.incidence.triangles]]. With $n=I+B$ and $h=B$ there are $2(I+B)-B-2$ triangles.
+
+  *Step 3.* Part (c) holds. The area of $P$ is the sum of the areas of the triangles, $\frac12(2I+B-2)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.lattice-triangles
+requires:
+- atom: geo.incidence.triangles
+  capability: apply
+  reason: It gives the number of the triangles.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Empty triangles
+- id: s2
+  output: Part (b) holds.
+  title: The number
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The area
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/LatticeTriangles.lean
+  declaration: Arche.Lessons.Next.N10Incidence.LatticeTriangles.lattice_triangles
+  scope: All three parts, along the three steps of the prose. P is the convex hull of a finite set of points with
+    integer coordinates and has inner points; the area is the Lebesgue measure. Part (a) uses the half-turn of the
+    tile, the integer parts and the integer inverse matrix; that a triangle has half the determinant as its area
+    is taken from the certified Triangles.TriangleArea. Parts (b) and (c) use the certified geo.incidence.triangles
+    for S = P ∩ ℤ².

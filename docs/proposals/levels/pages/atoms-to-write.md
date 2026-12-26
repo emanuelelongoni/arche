@@ -3,6 +3,7 @@
 # Atoms still to be written
 
 125 atoms that the proposed readings need and the library does not hold: 105 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 refuted-claim, 2 comparison.
+117 atoms that the proposed readings need and the library does not hold: 102 statement, 7 definition, 1 example, 5 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -16,17 +17,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero | When is elimination a factorisation? | The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence. |
 | statement | For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique | When is elimination a factorisation? | It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique. |
-
-## Iteration 3: The first arc from end to end, with pieces and averages
-
-2 atoms.
-
-### Groups in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
-| statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 
 ## Iteration 4: The first treatises
 
@@ -49,13 +39,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 ## Later
 
 117 atoms.
+111 atoms.
 
 ### Groups
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement, with what each instance adds | How is the same argument used for modules and for groups? | The bridge reading would otherwise invent the comparison in prose. |
-| proof | Huppert: a finite group whose maximal subgroups all have prime index is supersolvable | What does it mean that every chief factor is cyclic? | `grp.solvable.huppert-converse` proves two steps and leaves the last case. |
 | statement | Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of finite length) | When does a group fail to be a sum? | Says how far the description does reach; without it the inquiry has no end. |
 | statement | Frobenius's criterion for a normal $p$-complement | When does a normal complement at a prime exist? | The library has Burnside's; the reading compares them. |
 | statement | Alperin's fusion theorem: conjugation of subsets of a Sylow subgroup is a chain of conjugations in normalisers of its subgroups | Where is the conjugacy of $p$-elements decided? | The atlas asks whether the pattern can be studied without the group. This is the first theorem of that study. |
@@ -182,7 +171,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | Period doubling in a one-parameter family of interval maps (the bifurcation theorem) | What does period three imply? | The library has the start and the end of the passage. |
 | statement | The kneading sequence decides the order of the quadratic family (statement, first cases) | What does period three imply? | Links intervals to symbols. |
-| statement | Furstenberg's correspondence principle | What does Furstenberg's idea say about numbers? | The bridge between dense sets of integers and measure-preserving systems. |
 | statement | The variational principle: topological entropy is the supremum of the measure entropies | How fast do orbits separate? | Both entropies are held and never compared. |
 | statement | The Mandelbrot set is connected (Douady and Hubbard) | What does the map of all the parameters look like? | The family has the dichotomy and the definition; this is the theorem of the picture. |
 | statement | Mahler's compactness criterion | What is the space of lattices? | The first theorem on the space of lattices. |

@@ -53,6 +53,12 @@ annotations:
     [[grp.cosets.normal-subgroup]].'
   packaging:
   - Case split on the two subgroups allowed by maximality; the second case is refuted by contradiction.
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: 'If $MM''=G$ for $M''=gMg^{-1}$, then $g=xm$ with $x\in M''$, $m\in M$. Without the factor $m$ the element
+    lies in $M''$ and still gives the same conjugate: $M''=xMx^{-1}$. So $M''=M$.'
+  distance: 3
+  span: whole
 requires:
 - atom: grp.cosets.product-is-subgroup
   capability: apply

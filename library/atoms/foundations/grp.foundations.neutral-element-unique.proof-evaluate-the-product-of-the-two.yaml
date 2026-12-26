@@ -29,6 +29,17 @@ annotations:
   - '[[grp.foundations.neutral-element]] and nothing else; associativity is not used.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: A left neutral $l$ and a right neutral $r$ are put into one product $l*r$. Because of $l$ it equals
+    $r$, and because of $r$ it equals $l$.
+  distance: 1
+  span: whole
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The one element $l*r$ is read twice. As $l$ is left neutral it is $r$, and as $r$ is right neutral it
+    is $l$, so $l=r$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.neutral-element
   capability: apply

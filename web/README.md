@@ -24,6 +24,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
+| The treatises, `library/treatises/*.md` with `certificates/*.json` | `lib/treatises.ts`, and `scenes/*.js` for what is drawn | when the site is built |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
 | `library/placement/*.yaml`, `library/placement/steps/*.yaml`, `library/paths/ideas.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
@@ -42,6 +43,8 @@ The plan alone says which trees, treatises, inquiries and readings there are, an
 **Links.** A branch or a thread is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan, and are fetched from `/crown/why` when an inquiry is first chosen. Those of outlines are only traced from proofs and are not shown.
 
 **Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
+
+**Techniques.** `lib/techniques.ts` reads which proof makes which move from the proofs themselves, and the situations from `library/techniques/situations.yaml` ([the rules](../library/techniques/README.md)). `lib/recognise.ts` chooses the theorems and the four cues for `/techniques/practice`; the sets are made at build and are always the same for the same library.
 
 **What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers of the reader, `lib/next.ts` works out at build what the page needs. The browser fetches it from `/next/data`, and from `/next/questions/<reading>` all that may be asked about one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`. `node scripts/simulate-study.mjs 40 112` lets them study for sixteen weeks and compares when to assess; it takes ten minutes. The results are in [evidence.md](../docs/proposals/next/evidence.md).
 
@@ -125,8 +128,9 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 
 The site is the Vercel project `arche`, at <https://www.arche.academy>; <https://arche.academy> leads there. The project's Root Directory is `web`.
 
-- **What is deployed.** The branch `online`, which is the project's Production Branch, and nothing else ([`vercel.json`](vercel.json)): a merge into `main` does not change the site. [`online.yml`](../.github/workflows/online.yml) moves `online` to `main` three times a day (06:10, 13:10 and 20:10 in Rome, an hour later in summer) if anything has changed that a page could show. If a build fails, the site stays as it was.
-- **To bring something online at once,** run that workflow by hand: on GitHub under Actions, or `gh api -X POST repos/emanuelelongoni/arche/actions/workflows/online.yml/dispatches -f ref=main`. Do so for something a reader is waiting for or a fault on the site, not for each merge.
+- **What is deployed.** The branch `online`, which is the project's Production Branch, and nothing else ([`vercel.json`](vercel.json)): a merge into `main` does not change the site. If a build fails, the site stays as it was.
+- **What may go online.** Nothing unverified (the owner, 25 December 2026). Before `online` moves, compare it with `main`: `git diff --stat origin/online origin/main -- library docs/proposals/levels`. Every mathematical claim that is new there has a Lean certificate, or is marked on the page as taken on trust, or was reviewed by Astra. If one is not, `online` stays where it is until the claim is verified or taken out of `main`.
+- **How it goes online.** Run the workflow [`online.yml`](../.github/workflows/online.yml), which moves `online` to `main`: on GitHub under Actions, or `gh api -X POST repos/emanuelelongoni/arche/actions/workflows/online.yml/dispatches -f ref=main`. Do so for several merges together, not for each.
 - **What it costs.** A deployment is billed for 3 to 5 minutes of building (about $0.05) and leaves about 1.2 GB of pages, which are billed for as long as Vercel keeps the deployment. At one for each merge, 77 on 25 December 2026, that is more than the plan includes; at three to five a day it is not. `npm run check:pages` against the live site asks for every page: run it after a deployment that needs checking, not after each merge.
 - **How it finds the library.** The pages made at build read the library as they do here. The server that makes atom pages has no `library/atoms`: `npm run build` first writes all atoms into two files in `web/.pack` (`writePack` in `lib/repo.ts`) and the plan into a third, and `outputFileTracingIncludes` in `next.config.ts` names these and the few other files read at run time. A page that needs another file at run time needs it named there. Where `library/atoms` exists, the pack is never read.
 - **Atom pages** are kept by Vercel's cache from the first visit until the next deployment.

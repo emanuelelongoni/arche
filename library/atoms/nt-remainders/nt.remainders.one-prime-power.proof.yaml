@@ -1,0 +1,55 @@
+id: nt.remainders.one-prime-power.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Put the coordinates together
+gist: By the Chinese remainder theorem a point modulo the product is a pair of points, and it is a solution exactly
+  if both are.
+body: |-
+  *The argument*
+
+  *Step 1.* If $m$ and $m'$ are coprime, the map that sends $x\in(\mathbb Z/mm')^k$ to its remainders in $(\mathbb Z/m)^k$ and $(\mathbb Z/m')^k$ is a bijection onto the pairs. This holds for each coordinate by [[grp.products.crt-congruences]], and so for all $k$ of them.
+
+  *Step 2.* We have $N(mm')=N(m)N(m')$. Let $x$ correspond to the pair $(u,v)$. The value $f_i(x)$ has the remainders $f_i(u)$ modulo $m$ and $f_i(v)$ modulo $m'$. Since $m$ and $m'$ are coprime, $f_i(x)$ is $0$ modulo $mm'$ exactly if both remainders are $0$. So the solutions $x$ correspond to the pairs of solutions.
+
+  *Step 3.* If $N(m)=0$, then $N(p^e)=0$ for one of the prime powers in $m$. For $m=1$ there is one point, and it is a solution, so $m>1$. Write $m=p_1^{e_1}\cdots p_s^{e_s}$ with different primes. By the second step, used $s-1$ times, $N(m)=N(p_1^{e_1})\cdots N(p_s^{e_s})$. If the product is $0$, one factor is $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.one-prime-power
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Each coordinate modulo the product corresponds to a pair of remainders.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m$ and $m'$ are coprime, the map that sends $x\in(\mathbb Z/mm')^k$ to its remainders in $(\mathbb
+    Z/m)^k$ and $(\mathbb Z/m')^k$ is a bijection onto the pairs.
+  title: Points are pairs of points
+- id: s2
+  output: We have $N(mm')=N(m)N(m')$.
+  title: Solutions are pairs of solutions
+  after:
+  - s1
+- id: s3
+  output: If $N(m)=0$, then $N(p^e)=0$ for one of the prime powers in $m$.
+  title: One prime power is enough
+  after:
+  - s2
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: The modulus is split into its prime powers.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/PrimePowers.lean
+  declaration: Arche.Lessons.Next.N5Remainders.PrimePowers.one_prime_power
+  scope: 'For any finite family of integer polynomials in k variables (k = 0 and the empty family are allowed):
+    N(mm'') = N(m)N(m'') for coprime m, m'', and N(m) = 0 with m ≥ 1 gives m > 1 and a prime p dividing m with N(p^e)
+    = 0 for the largest power p^e that divides m. The proof has the three steps of the prose; the Chinese remainder
+    theorem and the induction over the prime powers of m are taken from Mathlib. Of the example 33, N(33) = N(11)
+    = 0 and N(3) ≠ 0 are proved for y^5 = x² + 4.'

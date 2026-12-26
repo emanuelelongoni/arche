@@ -100,7 +100,7 @@ readings:
     atoms: [ana.measure.borel-cantelli, prob.averages.bounded, ana.measure.strong-law, prob.averages.many-from-one]
     shows:
       terms: [ana.measure.probability]
-      proofs: [ana.measure.borel-cantelli.proof, prob.averages.bounded.proof]
+      proofs: [ana.measure.borel-cantelli.proof, prob.averages.bounded.proof, ana.measure.strong-law.proof]
       examples: [prob.averages.false-weak-enough.witness, ana.measure.false-borel-cantelli.witness]
       refutes: [prob.averages.false-weak-enough, ana.measure.false-borel-cantelli]
     leads:
@@ -116,8 +116,9 @@ readings:
       most is the one of prob.averages.bounded, squares first and then the gaps. Give it for the coin, and ask afterwards what was used: a common bound, equal means, independence in pairs. The answer is the theorem. A step that slips
       away easily is the passage from one $\varepsilon$ to all of them, through $1,\frac12,\frac13,\dots$ and countably many events of chance zero. The picture shows whole paths in a funnel with gates at the square numbers, drawn with
       equal distances in $\sqrt n$ and up to at least $400$, since after the gate at $k^2$ the share of heads can still move by about $\frac1k$. The counterexample is the lamp again: at the time $2^k$, with the chance $\frac1k$, one
-      wins or loses $2^k$. That independent variables with given laws exist is quoted from prob.averages.many-from-one with its one idea, the rows. Quote only the first sentence of ana.measure.strong-law, because the second one gives
-      away the next page. Close with x.prob.averages.no-bound, where the gaps have to be filled in another way. x.ana.measure.digits is a second problem, and for it prob.averages.bounded is enough.
+      wins or loses $2^k$. That independent variables with given laws exist is quoted from prob.averages.many-from-one with its one idea, the rows. Quote only the first paragraph of ana.measure.strong-law with its folded proof, because
+      the second paragraph gives away the next page. The proof bounds the mean of the fourth power, and Markov's inequality then bounds the chance of an error. Close with x.prob.averages.no-bound, where the gaps have to be filled in
+      another way. x.ana.measure.digits is a second problem, and for it prob.averages.bounded is enough.
 
   - id: when-averages-never-settle
     question: Can averages refuse to settle?
@@ -142,7 +143,7 @@ readings:
       proofs: [prob.averages.no-mean.proof, prob.martingales.strong-law.proof-by-truncation]
     leads:
       ergodic/which-digits-typical: The digits of the continued fraction of almost every number behave alike. The share of each digit settles, and the averages of the digits tend to infinity, by [[ana.ergodic.digits]]. Those digits are not independent, so another theorem gives the averages of bounded functions there. The cut at a height that grows afterwards is the same as in [[x.prob.averages.shares-settle]].
-      fair-games/when-must-converge: The strong law has a second proof, in which one looks at the averages backwards in time. Then they form a fair game, and such games converge.
+      fair-games/what-martingale: The strong law has a second proof, in which one looks at the averages backwards in time. Then they form a fair game that is read backwards, and such a game always converges, by [[prob.martingales.reverse]].
     note: >-
       The wrong turn is to give each result a sign by a toss of a coin and to hope that symmetry makes the averages settle at zero. It breaks at a single result. If the averages converged, the last result divided by $n$ would tend to
       zero, since it is the difference of two sums. But infinitely often it is larger than $1$ in size. This shows that the averages do not converge. The same step with $Kn$ in place of $n$, for every $K$, shows that they are unbounded.
@@ -180,7 +181,7 @@ readings:
       proofs: [prob.limits.zero-one.proof, prob.limits.random-signs.proof-by-a-maximal-inequality, prob.averages.lead-changes.proof]
     leads:
       series/what-power-series-at-border: Take independent coefficients for a power series. Its radius of convergence does not depend on the first coefficients, so almost surely it is one fixed number, although the series is random.
-      fair-games/when-must-converge: 'The series with random signs is a game with fair bets whose squares have a finite sum. Its convergence is a case of a theorem about such games. That the bets shrink is not enough: with $\frac1{\sqrt n}$ in place of $\frac1n$ the series almost surely does not converge.'
+      fair-games/when-must-converge: 'The series with random signs is a game with fair bets whose squares have a finite sum. Its convergence is a case of a theorem about such games. That the bets shrink is not enough: with $\frac1{\sqrt n}$ in place of $\frac1n$ the series almost surely does not converge, which the library does not prove yet.'
     note: >-
       That an average converges is an event of the far future too, so its chance is zero or one. With this sentence the page joins the two before it. The wrong turn is that every event about infinitely many tosses belongs to the far
       future. It breaks at the event that the sum of the series is positive. This makes sense only after the convergence is proved, so it comes late on the page. If all signs are turned over, the sum changes its sign, so the sum is

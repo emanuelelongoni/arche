@@ -336,7 +336,9 @@ const meter = (pen, low, high, from, to, lowText, highText) => {
   if (h !== null) line(g, [[X(h), y], [b.x + b.w, y]], HIGH, thick);
   // A number beyond the end of the scale: the bar is cut there.
   if (h !== null && h > to) {
-    for (const d of [0.45, 0.8]) line(g, [[b.x + b.w * (1 - 0.01) - thick * d - 1, y + thick * 0.8], [b.x + b.w * (1 - 0.01) - thick * d + 5, y - thick * 0.8]], pen.paper, 2.5);
+    const end = b.x + b.w;
+    line(g, [[end - thick * 5, y], [end, y]], HIGH, thick);
+    for (const d of [2, 3]) line(g, [[end - thick * d - 4, y + thick * 0.8], [end - thick * d + 4, y - thick * 0.8]], pen.paper, 3);
   }
   const met = low !== null && high !== null && Math.abs(low - high) < 1e-6;
   const said = (v, dir) => (met && Math.abs(show(v).replace("−", "-") - v) > 1e-9 ? ` ≈ ${show(v)}` : `: ${bound(v, dir)}`);
@@ -633,15 +635,19 @@ const players = (pen) => {
   const { g, o, b, px, small } = pen;
   const T = TABLES[o.table];
   const row = px * 1.35;
-  const cell = Math.min(b.w / 7, px * 3);
-  const left = b.x + (b.w - cell * 6) / 2;
+  // On a phone held sideways the table stands beside the plot.
+  const beside = b.h < 200 && b.w > 420;
+  const span = beside ? b.w * 0.56 : b.w;
+  const cell = Math.min(span / 7, px * 3);
+  const left = b.x + (span - cell * 6) / 2;
+  const first = b.y + (beside ? b.h * 0.35 : 0);
   ["first row", "second row"].forEach((name, r) => {
-    word(g, name, left + cell * 1.8, b.y + row * (r + 0.4), px * 0.9, INK, "right");
-    T.forEach((c, j) => word(g, show(c[r]), left + cell * (2.6 + j), b.y + row * (r + 0.4), px, INK, "center", 600));
+    word(g, name, left + cell * 1.8, first + row * (r + 0.4), px * 0.9, INK, "right");
+    T.forEach((c, j) => word(g, show(c[r]), left + cell * (2.6 + j), first + row * (r + 0.4), px, INK, "center", 600));
   });
-  const top = b.y + row * 1.9;
+  const top = beside ? b.y : b.y + row * 1.9;
   const u = Math.min(b.w, b.y + b.h - top) / 8;
-  const [x0, y0] = [b.x + b.w / 2 - 1 * u, top + 5 * u];
+  const [x0, y0] = [b.x + b.w * (beside ? 0.79 : 0.5) - u, top + 5 * u];
   const X = ([x, y]) => [x0 + x * u, y0 - y * u];
   const back = ([x, y]) => [(x - x0) / u, (y0 - y) / u];
   const m = Math.max(...o.mine);

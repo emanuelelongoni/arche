@@ -105,7 +105,7 @@ In the picture these points are blue, on the circle of radius $\sqrt p$. If $p$ 
 ## Every byte a number
 @ Can one divide 256 things?
 
-[[#bytes]]A sign of the square is a row of eight, each $1$ or $0$. (On paper black is $1$ and light is $0$, but not everywhere. Number the rows and the columns from $0$. Where the two numbers add up to a multiple of $3$, black and light have been exchanged before printing, so that no large patches arise. The page first undoes this. The $26$ signs take $208$ of the $441$ places. The rest are the eyes and other marks by which a phone finds its way.) There are $256$ such rows. If one says $256=0$, one cannot divide, for $2\cdot128=0$. But we may choose otherwise.
+[[#bytes]]A sign of the square is a row of eight, each $1$ or $0$. (The $26$ signs take $208$ of the $441$ places. The rest are the eyes and other marks by which a phone finds its way. In the $208$ places black is $1$ and light is $0$, but not in all of them. Number the rows and the columns from $0$. Wherever the two numbers of one of these places add up to a multiple of $3$, black and light have been exchanged before printing, to break up long runs. The page first undoes this.) There are $256$ such rows. If one says $256=0$, one cannot divide, for $2\cdot128=0$. But we may choose otherwise.
 
 First say $2=0$. Only $0$ and $1$ are left, and that is a field. Now take the polynomials with these coefficients, and read a row of eight as one of degree below $8$. So $01001101$ is $x^6+x^3+x^2+1$. If some polynomial of degree $8$ is declared zero, these rows are exactly the remainders. So they can be added and multiplied. The picture is the table of products of the $255$ rows that are not zero.
 

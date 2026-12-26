@@ -76,10 +76,15 @@ export const letters = (signs) => {
   const b = signs.slice(0, 9).flatMap((v) => bits(v, 8));
   const take = (from, n) => parseInt(b.slice(from, from + n).join(""), 2);
   if (take(0, 4) !== 2) return null;
+  const n = take(4, 9);
+  if (n > 10) return null;
   let text = "";
-  for (let i = 0; i < Math.min(take(4, 9), 10); i += 2) {
-    const v = take(13 + (i / 2) * 11, 11);
-    text += (LETTERS[Math.floor(v / 45)] ?? "?") + LETTERS[v % 45];
+  for (let i = 0; i < n; i += 2) {
+    // Two letters in eleven bits, and a last one that stands alone in six.
+    const two = i + 1 < n;
+    const v = take(13 + (i / 2) * 11, two ? 11 : 6);
+    if (v >= (two ? 2025 : 45)) return null;
+    text += (two ? LETTERS[Math.floor(v / 45)] : "") + LETTERS[v % 45];
   }
   return text;
 };

@@ -18,6 +18,7 @@ const SCENES = {
   halves: () => import("./halves.js"),
   zero: () => import("./zero.js"),
   groups: () => import("./groups.js"),
+  linear: () => import("./linear.js"),
   best: () => import("./best.js"),
   lists: () => import("./lists.js"),
 };

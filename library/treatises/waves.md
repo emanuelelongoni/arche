@@ -32,18 +32,18 @@ Pull at a fifth of the length, and $c_5=0$. The fifth wave rests at that very po
 
 [[mid|Pluck it in the middle]]
 
-The $n^2$ below says something too. Let a shape be smooth except at one place. If it jumps there, its shares fall at least as fast as $1/n$. If it is $0$ at both ends and has only a corner there, they fall at least as fast as $1/n^2$. In general let the $k$th derivative be the first that jumps, let it have a continuous derivative on each side, up to the break, and let the shape and its derivatives of even order below $k$ be $0$ at both ends. Then the shares fall at least as fast as $1/n^{k+1}$. {quiet} The smoother the shape, the less there is of its high waves. One integration by parts for each derivative proves it. (That the pieces on both sides are smooth is needed. A shape can be so rough elsewhere that its shares fall more slowly.)
+The $n^2$ below says something too. Let a shape have one break, and let it be smooth on each side, up to the break. If it jumps there, its shares fall at least as fast as $1/n$. If it is $0$ at both ends and has only a corner there, they fall at least as fast as $1/n^2$. In general let the $k$th derivative be the first that jumps, let it have a continuous derivative on each side, up to the break, and let the shape and its derivatives of even order below $k$ be $0$ at both ends. Then the shares fall at least as fast as $1/n^{k+1}$. {quiet} The smoother the shape, the less there is of its high waves. One integration by parts for each derivative proves it. (That the pieces on both sides are smooth is needed. A shape can be so rough elsewhere that its shares fall more slowly.)
 
 ## Putting it back
 @ When does a Fourier series give the function back?
 
 Now add the waves up again, one after another. If $f$ is continuous and the shares $|c_n|$ have a finite sum, as for the plucked string, the sums come close to $f$ everywhere at once. {uniform} For what is missing after $N$ waves is at most the rest of that finite sum. So they come close to some continuous shape $S$, everywhere at once. Then one may again add up the areas wave by wave, and so $S$ has the same shares as $f$. All shares of $f-S$ are $0$, and by Pythagoras $\int(f-S)^2=0$. Both are continuous, so $S=f$, at the ends too.
 
-Where the shape jumps, they do not. Look at the lower line. It shows a shape that is first $1$ and then $-1$. Beside the jump the sum shoots over, and more waves do not cure it. Take the shape that is $1$ along the whole string. Continued to the left it jumps from $-1$ to $1$ at the end. Its shares are $\frac4{\pi n}$ for odd $n$, and $0$ for even $n$. Look at the sum of $N$ waves very near the end, at $x=\frac u{N\pi}$. It is a sum of strips of width $\frac{2u}N$ under the curve $\frac2\pi\cdot\frac{\sin t}t$, from $0$ to $u$ or one half strip farther, and so for large $N$ it comes close to the area
+Where the shape jumps, they do not. Look at the lower line. It runs from $x=0$ to $x=2$, twice as far as the string, and shows at half its height a shape that is first $1$ and then $-1$. Beside the jump the sum shoots over, and more waves do not cure it. Take the shape that is $1$ along the whole string. Continued to the left it jumps from $-1$ to $1$ at the end. Its shares are $\frac4{\pi n}$ for odd $n$, and $0$ for even $n$. Look at the sum of $N$ waves very near the end, at $x=\frac u{N\pi}$. It is a sum of strips of width $\frac{2u}N$ under the curve $\frac2\pi\cdot\frac{\sin t}t$, from $0$ to $u$ or one half strip farther, and so for large $N$ it comes close to the area
 
 $$\frac2\pi\int_0^{u}\frac{\sin t}{t}\,dt ,$$
 
-which is largest at $u=\pi$. For beyond $\pi$ the arches of $\frac{\sin t}t$ lie in turn below and above zero, and each is smaller than the one before. The value there is about $1.179$, where it ought to be $1$. So for every large number of waves, however large, the sum rises too high somewhere near the end, by about nine hundredths of the jump. {gibbs} {T:The same happens at a jump inside, if the shape is smooth on both sides of it.} Only the place where it does so moves closer to the edge.
+which is largest at $u=\pi$. For beyond $\pi$ the arches of $\frac{\sin t}t$ lie in turn below and above zero, and each is smaller than the one before. The value there is about $1.179$, where it ought to be $1$. So for every large number of waves, however large, the sum rises too high somewhere near the end, by about nine hundredths of the jump. {gibbs} {T:The same happens at a jump inside, if the shape is smooth on both sides of it, up to the jump.} Only the place where it does so moves closer to the edge.
 
 There is a cure. Do not take the last sum, but the average of the first $N$ sums, and count the empty sum, which is $0$, as the first. [[#cure]]This replaces each value of $f$ by an average of its neighbours. For that let $f$ be continued beyond the ends: as an odd function that repeats itself after $2$, and with the value $0$ at all whole numbers. The neighbour at the distance $t$, with $t$ from $-1$ to $1$, has the weight
 
@@ -80,7 +80,7 @@ because $n^2\ge n$ for every whole number. $\square$ {isoperimetric}
 
 So a cord of length $\ell$ encloses at most $\frac{\ell^2}{4\pi}$. And $n^2=n$ only for $0$ and $1$. If nothing is lost, only $c_0$ and $c_1$ are left: one point, and one circle about it. **The circle encloses most, and nothing else does.** The whole reason is that no whole number lies between $0$ and $1$. Hurwitz found this proof in 1901.
 
-For a curve that crosses itself or goes round twice the inequality holds too, but then $A$ is a sum in which some parts count twice, or as negative. {T:That the integral of $z$ against $z'$ is the area inside a curve without crossings is Green's theorem.}
+For a curve that crosses itself or goes round twice the inequality holds too, but then $A$ is a sum in which some parts count twice, or as negative. {T:For a curve without crossings that keeps its inside on the left, the integral $A$ above is the area inside. That is Green's theorem.}
 
 ## Short, or pure
 @ Why can a function and its frequencies not both be concentrated?

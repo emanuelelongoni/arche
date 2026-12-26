@@ -644,7 +644,12 @@ const lines = (pen) => {
   if (o.change) {
     const t = still ? 1 : (pen.now - o.change.since) / (o.change.over ? 2600 : 1500);
     if (t < 1) seen = o.change.at(clamp(t));
-    else [o.lines, o.change] = [[0, Math.PI / 2, Math.PI / 4, Math.atan(o.change.left)], null];
+    else {
+      // Each line keeps the end at which its number stands.
+      const rest = [0, Math.PI / 2, Math.PI / 4, Math.atan(o.change.left)];
+      o.lines = o.change.at(1).lines.map(([x, y], i) => (Math.cos(rest[i]) * x + Math.sin(rest[i]) * y < 0 ? rest[i] + Math.PI : rest[i]));
+      o.change = null;
+    }
   }
   const left = o.change ? o.change.left : ratio(o.lines);
   // While the plane is being turned over, one sees the disc from the side.

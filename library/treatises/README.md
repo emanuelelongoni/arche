@@ -2,7 +2,7 @@
 
 Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens`, `game`, `roots`, `horizon` and `grids` followed the same night, and `halves` and `zero` the day after. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
 
-An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs/README.md). A subject, the level above, has its own folder, [`library/subjects`](../subjects/groups.md): it tells a history beside one scene, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
+An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs/README.md). A subject, the level above, has its own folder, [`library/subjects`](../subjects/) ([groups](../subjects/groups.md), [linear](../subjects/linear.md)): it tells a history beside one scene, with one object that stays the same throughout, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
 
 | Text | Subject | The one scene | What the treatise says that no part says |
 |---|---|---|---|

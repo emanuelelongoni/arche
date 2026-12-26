@@ -140,7 +140,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If each point has a countable local base, then sequences find the closure of every set and test every function for continuity.
 - The proof: make the sets of the base shrink, and choose one point from each.
 - In some other spaces a point can touch a set without being the limit of any sequence in it.
-- From a limit to a statement on open sets one gets in every space. For the way back a list is enough, and without one it can fail.
+- In every space the limit of a sequence in $A$ lies in the closure of $A$, and a continuous function respects limits of sequences. For the converse of each, a countable local base at the point is enough. Without one, each converse can fail.
 :::
 
 ## Problems

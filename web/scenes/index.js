@@ -21,6 +21,7 @@ const SCENES = {
   linear: () => import("./linear.js"),
   analysis: () => import("./analysis.js"),
   best: () => import("./best.js"),
+  averages: () => import("./averages.js"),
   lists: () => import("./lists.js"),
 };
 

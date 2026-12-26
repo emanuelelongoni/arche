@@ -15,6 +15,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/treatise/<name>` | A treatise that has a text of its own: one argument beside one scene, which the text moves. |
+| `/subject/<tree>` | A subject that has a text of its own: its history beside one scene, then its neighbours, then its parts. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |

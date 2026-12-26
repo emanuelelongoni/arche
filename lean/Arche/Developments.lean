@@ -2056,3 +2056,6 @@ import Arche.Developments.Treatises.Planes3
 import Arche.Developments.Treatises.Planes4
 import Arche.Developments.Treatises.Planes5
 import Arche.Developments.Treatises.Planes6
+import Arche.Developments.Treatises.Bells
+import Arche.Developments.Treatises.Bells2
+import Arche.Developments.Treatises.Bells3

@@ -1,0 +1,54 @@
+id: x.nt.good-fractions.display.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: A digit that is far too large
+gist: The digits of the decimal fraction are small until a very large one comes, and the fraction before it is the
+  answer.
+body: |-
+  *The answer*
+
+  The fraction is $\frac{18}{133}$.
+
+  *The argument*
+
+  *Step 1.* The fraction $\frac{18}{133}$ gives the result. By [[nt.digits.euclid]] the decimal fraction $\frac{1353383459}{10^{10}}$ has the digits $0,7,2,1,1,2,1$ and then $1599743$. So it is very near to $[0;7,2,1,1,2,1]=\frac{18}{133}=0.13533834586\ldots$, and this is rounded to the given number.
+
+  *Step 2.* No other fraction with a denominator $q<70000$ gives it. Two numbers that give the same ten decimals differ by at most $10^{-10}$. If $\frac pq\ne\frac{18}{133}$, then $\bigl|\frac pq-\frac{18}{133}\bigr|\ge\frac1{133q}>\frac1{133\cdot70000}>10^{-7}$. $\blacksquare$
+
+  *Remarks*
+
+  One does not have to know $133$ in advance. Two different fractions with denominators up to $70000$ differ by at least $\frac1{70000^2}$, which is more than $2\cdot10^{-10}$. So ten decimals determine every fraction with such a denominator.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.display
+requires:
+- atom: nt.digits.euclid
+  capability: apply
+  reason: Euclid's algorithm gives the digits of the decimal fraction.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The fraction $\frac{18}{133}$ gives the result.
+  title: The fraction
+- id: s2
+  output: No other fraction with a denominator $q<70000$ gives it.
+  title: It is the only one
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Display.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Display.display
+  scope: The decimal fraction is [0; 7, 2, 1, 1, 2, 1, 1599743, 3, 7, 2] and 18/133 is [0; 7, 2, 1, 1, 2, 1]; 18/133
+    gives the ten decimals; every fraction with a denominator below 70000 that gives them is equal to 18/133; and
+    the remark, for any two fractions with denominators up to 70000. To give the decimals means to differ from 0.1353383459
+    by at most half a unit of the tenth decimal. The digits are checked by their value; the divisions of Euclid's
+    algorithm are not carried out.

@@ -1,0 +1,18 @@
+id: ana.density.signed
+kind: statement
+cluster: ana-density
+status: draft
+title: A measure with signs is a difference of two measures
+gist: If gains and losses are counted together, one set holds all gains and its complement all losses.
+body: |-
+  (Hahn and Jordan) Let $\mathcal A$ be the set of measurable subsets of $X$, and let $\sigma:\mathcal A\to\mathbb R$ satisfy $\sigma(\bigcup A_i)=\sum\sigma(A_i)$ for all sequences of disjoint $A_i\in\mathcal A$. Then there is $P\in\mathcal A$ with
+  $$\sigma(A)\ge0\text{ if }A\subseteq P,\qquad\sigma(A)\le0\text{ if }A\subseteq X\setminus P\qquad(A\in\mathcal A).$$
+  So $\sigma=\sigma^+-\sigma^-$ with the finite measures $\sigma^+(A)=\sigma(A\cap P)$ and $\sigma^-(A)=-\sigma(A\setminus P)$. They do not depend on the choice of $P$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures.

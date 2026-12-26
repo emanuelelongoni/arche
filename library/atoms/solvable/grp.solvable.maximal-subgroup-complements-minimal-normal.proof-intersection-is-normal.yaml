@@ -41,11 +41,18 @@ requires:
   reason: Use normality of N to make the product a subgroup and hence equal to the full group by maximality.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Recognise that the intersection is normal in G after checking its invariance under conjugation by
-    both factors.
+  reason: Recognise that the intersection is normal in G after checking its invariance under conjugation by both
+    factors.
 - atom: grp.series.minimal-normal-subgroup
   capability: interpret
   reason: Use minimal normality of N to force its proper normal intersection to be trivial.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Compute the index of the complement from the order of N and the trivial intersection.
+lean:
+  path: lean/Arche/Lessons/Solvable/MaximalSubgroupsOfSolvable.lean
+  declaration: Arche.Lessons.Solvable.MaximalSubgroupsOfSolvable.intersection_is_normal
+  scope: 'The whole theorem for an arbitrary group, finite or not: G = MN, the intersection is trivial, M is a complement
+    of N, and the index of M is the order of N when G is finite. The proof is that of the text: the intersection
+    is normalised by M and centralised by N, so it is normal in G and trivial by minimality. The remark that abelian
+    cannot be dropped is a separate atom and is not part of this certificate.'

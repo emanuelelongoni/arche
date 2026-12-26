@@ -1,0 +1,25 @@
+id: x.cat.partners.brackets
+kind: problem
+cluster: cat-partners
+status: draft
+title: More laws without counting
+gist: Prove that B times nothing is nothing, and multiply out many summands, by the arrows out.
+body: |-
+  Let $\mathcal C$ and $B$ be as in [[cat.partners.distributive]].
+
+  (a) Let $0$ be an initial object, that is, let there be exactly one arrow from $0$ to each object. Show that $0\times B$ is initial.
+
+  (b) Let $(A_j)_{j\in J}$ be a family of objects that has a sum $A$ with arrows $i_j:A_j\to A$. Show that $A\times B$ with the arrows $i_j\times1_B$ is a sum of the objects $A_j\times B$.
+
+  (c) In the category of groups the group with one element is initial. Use (a) to find all groups $B$ for which every exponential $K^B$ exists.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.partners.distributive
+  capability: apply
+  reason: The proof is adapted to other sums.
+cue: named
+difficulty:
+- coordination

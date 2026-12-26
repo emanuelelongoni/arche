@@ -1,0 +1,22 @@
+id: x.nt.remainders.two-fractions
+kind: problem
+cluster: nt-remainders
+status: draft
+title: Two fractions that hide from every modulus
+gist: Decide when a product of two linear polynomials without integer roots has a root modulo every number.
+body: Let $a,b\ge2$ be integers. The polynomial $f=(aX-1)(bX-1)$ has no integer root. Prove that it has a root modulo
+  every $m\ge1$ if and only if $a$ and $b$ are coprime.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.remainders.false-every-clock
+  capability: apply
+  reason: The example with one half and one third is the first case.
+exercises:
+- atom: grp.products.crt-congruences
+  capability: apply
+cue: hinted
+difficulty:
+- length

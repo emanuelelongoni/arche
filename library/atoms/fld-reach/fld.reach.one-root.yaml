@@ -1,0 +1,25 @@
+id: fld.reach.one-root
+kind: statement
+cluster: fld-reach
+status: draft
+title: One stroke, one square root
+gist: Every common point of two lines or circles has coordinates in the old field with one real square root added.
+body: |-
+  Let $F$ be a subfield of $\mathbb R$. Let two different figures be given, each of them a line or a circle of positive radius, and let both be defined over $F$ [[fld.draw.plane]]. Let $p$ be a common point of the two.
+
+  Then there is a number $d\in F$ with $d\ge0$ such that both coordinates of $p$ lie in $F(\sqrt d)$. For two lines they lie in $F$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.plane
+  capability: read
+  reason: Lines and circles defined over a field.
+relations:
+- relation: generalises
+  target: fld.draw.cut
+  reason: There the field is supposed to contain all square roots, and here one root is named.
+- relation: generalises
+  target: fld.draw.circles
+  reason: There the field is supposed to contain all square roots, and here one root is named.

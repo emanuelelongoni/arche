@@ -1,0 +1,30 @@
+id: grp.pieces.cube
+kind: statement
+cluster: grp-pieces
+status: draft
+title: The pieces of the cube group
+gist: The group of positions of Rubik's cube has 21 composition factors, two large alternating groups, twelve groups
+  with two elements and seven with three.
+body: |-
+  Let $B$ be the set of all $(x,y,\sigma,\tau)$ with
+  $$x\in(\mathbb Z/3)^8,\quad y\in(\mathbb Z/2)^{12},\quad\sigma\in S_8,\quad\tau\in S_{12},\qquad\sum x_i=0,\quad\sum y_i=0,\quad\operatorname{sgn}\sigma=\operatorname{sgn}\tau,$$
+  with the product $(x,y,\sigma,\tau)(x',y',\sigma',\tau')=(x+\sigma x',\,y+\tau y',\,\sigma\sigma',\,\tau\tau')$, where a permutation moves the entries to their new places.
+
+  Then $B$ is a group with $43\,252\,003\,274\,489\,856\,000$ elements. Its composition factors are $A_8$ and $A_{12}$, each once, $C_2$, twelve times, and $C_3$, seven times. So there are $21$ pieces.
+
+  *The cube.* The permutations $\sigma$ and $\tau$ say where the $8$ corners and the $12$ edges of Rubik's cube are, and $x$ and $y$ say how they are turned. It is known that the six turns of the faces generate a group that is isomorphic to $B$ (C. Bandelow, *Inside Rubik's Cube and Beyond*, $1982$). This is quoted here and not proved.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The pieces that a composition series leaves.
+relations:
+- relation: illuminates
+  target: grp.series.length-additive
+  reason: The pieces are found from one normal subgroup and its quotient.
+- relation: illuminates
+  target: grp.permutations.eg-sign-quarter-turn
+  reason: There one sees why the two signs agree.

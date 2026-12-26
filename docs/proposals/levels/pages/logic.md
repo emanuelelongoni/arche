@@ -163,7 +163,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Afterwards the reader can* deny an implication, and tell it from its converse
    - *Afterwards the reader can* find a formula for a given table
    - *Helped by* [What does a map do to the subsets of a set?](#maps): A statement about the elements of a set is a map to the set with the two truth values.
-   - *Leads to* [What are the rules of proof?](#truth): For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and one rule produce exactly these formulas.
+   - *Leads to* [Which few rules of proof are enough?](#truth): For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and one rule produce exactly these formulas.
    - *For the writer:* Return to the cards after the table for "if": only E and 7 can refute the claim, since only a true first part with a false second part does. The definition of "if" is for saying "for every n: if … then" with one meaning in all cases. Name the laws of De Morgan for the denial of "and" and "or", and let the reader check them by tables. Problem to use: `x.logic.sentences.one-sign`. The tempting step from an implication to its converse breaks in the row where the first part is false. That this is the most frequent error in proofs may be said.
 2. **When is a sentence true?** **Exists:** `dev.logic.sentences.truth.square-is-two`. 2 atoms.
    - *Answer:* When the structure in which it is read makes it true. A language fixes the symbols, terms name elements, and formulas are statements about them. A structure gives the symbols a meaning, and truth is defined along the way in which the formula is built. It depends only on the variables that are free. A term may be put in place of a variable, if none of its variables gets caught.
@@ -206,8 +206,8 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Afterwards the reader can* show that a sentence cannot be derived, by giving a structure
    - *Needs* [When is a sentence true?](#sentences): The rules for quantifiers insert terms, and soundness speaks of truth in structures.
    - *Needs* [What changes if "every" and "some" change places?](#sentences): The example derives one order of the quantifiers from the other.
-   - *Leads to* [What are the rules of proof?](#truth): Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all cases can be derived.
-   - *Leads to* [Why does a consistent theory have a model?](#truth): The same for sentences with quantifiers is Gödel's completeness theorem.
+   - *Leads to* [Which few rules of proof are enough?](#truth): Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all cases can be derived.
+   - *Leads to* [Can a world be made out of words?](#truth): The same for sentences with quantifiers is Gödel's completeness theorem.
    - *For the writer:* Put each rule beside the sentence that one writes in a proof: "assume", "let x be arbitrary", "there is such an x, call it c", "we distinguish two cases". The rules are for checking a proof without understanding it, and for proving theorems about all proofs. The opening is the false claim. It breaks at "arbitrary": something had been assumed about $x$. The completeness theorem is stated and not proved. Problem to use: `x.logic.sentences.derivable`. Its third sentence is a famous one: in every room with somebody in it there is a person such that, if this person wears a hat, everybody does.
 
 <a id="proof-objects"></a>
@@ -270,7 +270,7 @@ An element of a type. A statement is read as the type of its proofs. A proof of 
    - *Afterwards the reader can* prove by induction that no tree is its own branch
    - *Afterwards the reader can* explain why the types that speak about all types of a universe lie in the next one
    - *Needs* [Which types can be given by saying how their elements are made?](#proof-objects): The type of trees is given by its constructor.
-   - *Leads to* [Why does a consistent theory have a model?](#truth): A reading of the rules in sets shows that they are free of contradiction, if there are large enough sets. What a model shows, and what it needs, is the subject there. The two situations are only alike.
+   - *Leads to* [Can a world be made out of words?](#truth): A reading of the rules in sets shows that they are free of contradiction, if there are large enough sets. What a model shows, and what it needs, is the subject there. The two situations are only alike.
    - *For the writer:* This is Russell's paradox in the form of Mirimanoff: the set of all well-founded sets. Compare with Cantor's theorem that no set is as large as the set of its subsets. The reader needs both answers to the opening: a list of names may contain its own name, but a tree cannot be built before its branches. Girard's theorem is quoted.
 6. **What if equivalent types were equal?** **Exists:** `dev.logic.objects.univalence.strokes-and-digits`. 1 atoms.
    - *Answer:* Then whatever is proved of one could be carried to the other by a function. The axiom of univalence says that the proofs of an equality between types are exactly the equivalences. It forces equations with several proofs, since the type with two elements can be exchanged with itself. In the reading by sets the axiom is false.
@@ -293,9 +293,79 @@ What a sentence can and cannot see.
 
 ### Why does everything that is true in every structure have a proof?
 
-1. **What are the rules of proof?** 2 atoms.
-2. **Why does a consistent theory have a model?** 3 atoms.
-   - *Needs, traced:* [How does one go back and forth?](#categorical) · [In how many forms does choice appear?](#choice) · [How large can models be?](#compactness) · [What are the rules of proof?](#truth)
+Because a list of sentences that does not contradict itself has a model, and the model can be made of names. So if a sentence has no proof, its denial is true somewhere. Truth here means truth in every model of the axioms, not truth for the numbers and not truth in all finite cases. If the axioms have only one countable model and no finite one, each question about them has an answer. If a machine can recognise the axioms, it can find every proof, but as long as it finds none one does not know in general whether to go on waiting.
+
+*What belongs here.* A reading belongs if it asks whether a proof or a counterexample exists. What a proof is comes before, in *Sentences*. What one can build because proofs are finite is the subject of *compactness*. Which questions no machine can decide comes with the one diagonal argument.
+
+1. **Which few rules of proof are enough?** 2 atoms.
+   - *Answer:* For sentences made with "if" and "not", three axioms and one rule. The table of a sentence that is true in all its rows can be turned into a derivation, row by row. None of these three axioms can be left out, though other choices are possible. The two that speak of "if" alone do not give every law about "if".
+   - *Opening:* Look at "if (if (if p, then q), then p), then p". The table has four rows, and the sentence is true in all of them. Now prove it. You may assume "if (if p, then q), then p", and you want p. The only rules are that you may assume something, and that from "if A, then B" and A you get B.
+   - *Afterwards the reader can* derive "if p, then p" from the axioms
+   - *Afterwards the reader can* turn a table without a false row into a derivation
+   - *Afterwards the reader can* show with a table of three values that something cannot be derived
+   - *Needs* [What do "and", "or", "if" and "not" mean?](#sentences): Tables for "if" and "not".
+   - *Needs* [What is a proof?](#sentences): What a derivation is, and that derivable sentences are true.
+   - *Helped by* [What does a proof of "and", "or" and "if" consist of?](#proof-objects): There "p or not p" gets no proof without the rule of contradiction, and again three values show it.
+   - *Leads to* [Can a world be made out of words?](#truth): With "every" and "some" there is no table with finitely many rows. What takes its place?
+   - *Leads to* [When must a computation end?](#proofs-programs): The first two axioms are the types of two programs, and the rule is applying a program to an input.
+   - *For the writer:* The wrong turn is that a law about "if" must follow from the axioms about "if". The three values refute it. The proof that teaches most melts two rows into one. Do it with the sentence of the opening, four rows, then two, then one. The picture is this tournament of rows. Say once that these axioms are derivable by the rules of *Sentences*, so that those rules are enough for "if" and "not" too. Close with x.logic.truth.three-axioms.
+2. **Can a world be made out of words?** 3 atoms.
+   - *Answer:* Yes, if the words do not contradict each other. Give a name to everything that is said to exist, answer every open question without causing a contradiction, and take the names as inhabitants, where names that the list calls equal count as one. Then a sentence is true in this world exactly if it can be derived from the completed list.
+   - *Opening:* Three things are known about a land. Nobody is taller than themselves. If A is taller than B and B is taller than C, then A is taller than C. And for everybody there is somebody taller. You may know such a land. But suppose that you had only the three sentences. Whom could you find in it?
+   - *Afterwards the reader can* say which of two obstacles prevents the given names from being a world
+   - *Afterwards the reader can* build by hand a world for a short list of sentences
+   - *Afterwards the reader can* explain why the completed list is not unique, and give a list for which the worlds differ too
+   - *Needs* [When is a sentence true?](#sentences): Structures, and when a sentence is true in one.
+   - *Needs* [What is a proof?](#sentences): The rules for "every", "some" and "equal", and that derivable sentences are true.
+   - *Needs* [What fits into a list?](#sizes): Finite sequences of signs from a list can be put in a list, and so can the sentences of a countable language.
+   - *Helped by* [What is the freest algebra with given laws?](algebra.md#laws): A world of expressions for equations, where neither obstacle occurs.
+   - *Leads to* [If something cannot be proved, must it be false somewhere?](#truth): What does this say about sentences that have no proof?
+   - *Leads to* [What is the largest group that obeys given relations?](groups.md#presentations): There a group is made of words up to the equations that can be derived. Equations promise nobody without a name and never one of two things without saying which. So the words with only the derivable equations are already a model.
+   - *Leads to* [In how many forms does choice appear?](#choice): If the symbols of a language cannot be listed, one needs more names, and Zorn's lemma gives the answers.
+   - *For the writer:* The reader will say that the natural numbers live there. Answer that this is a world brought along, and that a recipe is wanted for lists for which nobody has one in mind. Structures are not empty here. The wrong turn is to take the names at hand and to let hold what can be derived. Call somebody c. Somebody is taller than c, and nobody with a name is. Then add "of two different people one is taller" and a second name d. Of c taller, d taller, and c equal to d the list demands one and gives none. Each failure is one half of the repair. Say why a name comes with an "if". It names somebody only if there is such a one. The proof that teaches most is the induction for the world of names. At each step ask which half is used. The picture shows the land of the opening being built. After the first name comes a taller one, then one taller than that, and beside them stands a second name. The three sentences do not say how it compares with the first. Close with x.logic.truth.rules-only.
+3. **If something cannot be proved, must it be false somewhere?** 1 atoms.
+   - *Answer:* Yes. What is true in every model of the axioms can be derived from them, and what cannot be derived is false in some model. But it need not be false in the model that one had in mind, nor in a finite one.
+   - *Opening:* Every number is even or odd. Try to prove it from the rules for calculating alone, that is, from the laws for adding, multiplying and comparing whole numbers from 0 on, and from the rule that nothing lies between 0 and 1. Induction is not among them.
+   - *Afterwards the reader can* show that a sentence is not derivable by finding a world where it is false
+   - *Afterwards the reader can* tell "true for the numbers", "true in all finite models" and "true in all models" apart
+   - *Afterwards the reader can* explain why every sentence without a derivation has a counterexample
+   - *Needs* [Can a world be made out of words?](#truth): A list of sentences without a contradiction has a model.
+   - *Needs* [What is a proof?](#sentences): Derivable sentences are true in every structure.
+   - *Leads to* [How does one show that an equation does not follow?](algebra.md#laws): For equations one single algebra refutes all equations that do not follow, and the derivations need only replacing equals by equals.
+   - *Leads to* [What can a theory of arithmetic not prove about itself?](#one-argument): One can add more true axioms. As long as a machine can recognise them, some true sentence about numbers still has no derivation. Its denial is then true in some other world.
+   - *Leads to* [Why do injective polynomial maps hit everything?](#compactness): A theorem about the complex numbers is proved there with finite fields. For each number of variables and each degree it is one sentence, and this sentence is true in every algebraically closed field. So by completeness it can be derived from their axioms.
+   - *For the writer:* The wrong turn is "it is true, and everything true has a proof". It stops at the word true. The rules have other models beside the numbers, and what the rules lack is induction. The proof that teaches most has four lines and turns "it has no proof" into "its denial causes no contradiction". The picture has two columns, sentences with a derivation and sentences with a counterexample. Soundness says that no sentence stands in both, and completeness that each stands in one. Close with x.logic.truth.root-of-two.
+4. **Can a few axioms answer every question?** 2 atoms.
+   - *Answer:* Sometimes. If the axioms have no finite model and all their countable models are isomorphic, every sentence or its negation can be derived. This is so for dense orders without ends. So the rational and the real numbers agree on every sentence about their order.
+   - *Opening:* Is there a sentence that is true for the real numbers and false for the rational ones? You may use "less than", "equal", "and", "or", "not", "if", and "every number" and "some number". Nothing else.
+   - *Afterwards the reader can* prove that a list of axioms decides every sentence
+   - *Afterwards the reader can* carry a sentence about order from the rational numbers to the real ones
+   - *Afterwards the reader can* say what a sentence about elements cannot express
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): A sentence that cannot be derived is false in some model.
+   - *Needs* [Can a world be made out of words?](#truth): A list without a contradiction has a finite or countable model.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences.
+   - *Needs* [What fits into a list?](#sizes): The rational numbers can be listed.
+   - *Needs* [What is always larger?](#sizes): The real numbers cannot be listed.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): What it means that the line has no gaps.
+   - *Leads to* [If every truth has a proof, can a machine find out what is true?](#truth): If each question has an answer, can it be found by searching?
+   - *Leads to* [How does one go back and forth?](#categorical): Cantor's theorem is proved there in the way that works for many other structures.
+   - *Leads to* [How large can models be?](#compactness): Infinite models can be made larger, and uncountable ones smaller, without changing what is true in them. So for axioms without finite models one uncountable size with only one model can do the same work.
+   - *For the writer:* The wrong turn is the sentence "every non-empty set with an upper bound has a least one". It stops at "every set", since the sentences here speak of elements only. The proof that teaches most says that an open question would give two worlds, and they are the same world. The picture shows two roads from the axioms, one to a world with the sentence and one to a world without it, and an isomorphism between their ends. Close with x.logic.truth.dense-ends.
+5. **If every truth has a proof, can a machine find out what is true?** *(bridge)* 1 atoms.
+   - *Answer:* If it can recognise the axioms, it finds each proof by listing all of them. If there is none, the search may go on for ever, and a search through all finite structures need not help, since there may be only infinite counterexamples. If such axioms decide everything, a search always ends. It also ends for sentences without the equality sign that speak only of properties of single things.
+   - *Opening:* Two machines work on one sentence. The first writes down all proofs, one after another, and stops if it finds one of the sentence. The second goes through all finite structures and stops if the sentence is false in one of them. Can it happen that neither ever stops?
+   - *Afterwards the reader can* say what it gives that a set can be listed, and what it does not give
+   - *Afterwards the reader can* find a sentence for which both machines run for ever
+   - *Afterwards the reader can* name kinds of sentences for which a search surely ends
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): A sentence without a derivation is false in some model.
+   - *Needs* [Can a few axioms answer every question?](#truth): Axioms that decide every sentence.
+   - *Needs* [Can a world be made out of words?](#truth): The land in which everybody has somebody taller.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences. The closing problem uses the proof.
+   - *Needs* [What can be built from adding and subtracting one?](computation.md#little-machine): What a program can compute.
+   - *Leads to* [What does a program not know about programs?](#one-argument): That these two machines fail does not show that every machine fails. There one meets a question that no program always answers, namely whether a program stops.
+   - *Leads to* [What does a proof checker check?](#proofs-programs): A machine can check a proof line by line. Finding one is another matter.
+   - Joins: [How little must a machine be able to do in order to compute everything?](computation.md#little-machine)
+   - *For the writer:* Say how a machine goes through all finite structures. For finitely many symbols there are only finitely many structures on the set {1, …, n}, and every structure with n elements is isomorphic to one of them. Say also in one line each what it means that a program lists a set and that it decides one. Programs work on words here, which can be numbered. The wrong turn is "either there is a proof or there is a counterexample, so one of the machines will stop". The first half is the completeness theorem. The second machine sees finite structures only, and the land of the second page has no finite likeness. The proof that teaches most is the double search, which ends though nobody knows when. The picture shows the sentences as a field. Two regions grow from its sides as the machines run, and a strip between them is never reached. Say that this page does not show that no machine can do better. Close with x.logic.truth.one-place.
 
 <a id="compactness"></a>
 
@@ -308,7 +378,7 @@ What a sentence can and cannot see.
 3. **How large can models be?** 1 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
 4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes) · [Why does a consistent theory have a model?](#truth)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
 5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
@@ -335,7 +405,7 @@ What a sentence can and cannot see.
 ### What can be defined once the language is fixed?
 
 1. **Which properties of finite graphs have a probability of zero or one?** 2 atoms.
-   - *Needs, traced:* [How does one go back and forth?](#categorical) · [What is compactness, and what does it build?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why does a consistent theory have a model?](#truth)
+   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Can a few axioms answer every question?](#truth)
 2. **What can a theory define without saying so?** 2 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Can every detour be removed?](#cut)
 3. **What can be defined with addition, multiplication and order?** 4 atoms.
@@ -485,7 +555,7 @@ When their elements can be matched, and for this it is enough that each of the t
    - *Helped by* [When can a map be undone as well as possible?](algebra.md#two-orders): Maps that respect the order between subsets. In the margin one can see the cut as a set that such a map leaves fixed.
    - *Leads to* [Has a square more points than its side?](#sizes): The theorem makes such comparisons easy. Now one can compare the line with the plane.
    - *Leads to* [How can a ball be cut into two balls?](groups.md#amenable): If the two given maps move finitely many pieces by motions, so does the bijection. This is Banach's form of the theorem, and with it one passes from one ball to every bounded body with an interior point.
-   - *Leads to* [What can be ignored?](categories.md#factorise): The two groups of the counterexample have chains of subgroups of every length. In an abelian category, objects of finite length that embed into each other in both directions are isomorphic, because a length can be counted.
+   - *Leads to* [What may be counted as nothing?](categories.md#factorise): The two groups of the counterexample have chains of subgroups of every length. In an abelian category, objects of finite length that embed into each other in both directions are isomorphic, because a length can be counted.
    - *For the writer:* Let the reader make the bijection. Try to use $g$ backwards wherever possible and $f$ elsewhere. No element of $Y$ is missed, but $x$ and $g(f(x))$ clash if $x$ is not a value of $g$. With $f(n)=g(n)=n+1$ on the natural numbers $0$ and $2$ both go to $1$. So $2$ must use $f$, then $4$, and so on, and after these repairs nothing is wrong. This is the proof of set.match.two-parts. Then the disc. The proof of set.size.schroeder-bernstein by lines of ancestors is the same cut, except that the lines which never end go to the other map. On them both maps work. The centre of the disc is such a line, and it makes a good pause. This proof gets one picture, three kinds of chains. For the opening draw the disc and the square with ever smaller copies inside, in two colours. One colour does not move, the other is shrunk once. Say that shrinking is allowed here. Without it the question is another one and much harder, even for equal areas. The refuted claim comes at the end. The maps between $(0,1)$ and $[0,1]$ respect the order on each part, and an inequality between elements of different parts is not under control. Of the groups in the witness say only one sentence with a link. Close with x.set.match.two-bodies, and say there that a similarity takes lines to lines.
 4. **Has a square more points than its side?** 3 atoms.
    - *Answer:* No. Space has no more points either, and there are no more sequences of real numbers and no more continuous functions than real numbers. Each of these things is known from countably many yes-or-no answers, so it can be coded by a set of natural numbers. Such sets are as many as the real numbers. All functions from the line to itself are more.
@@ -657,8 +727,69 @@ Nothing, if a rule does it. A rule may use everything that is there, but no name
 
 ### What can be said when things are only compared?
 
-1. **What does every closed family of sets share?** 9 atoms.
-2. **What are the parts and quotients of an order?** 8 atoms.
+Often a whole number, and often that something must happen. If everything that is ready can be done at once, the longest chain says how many rounds a finite work needs. Every order is what some rankings agree on, and the least number of rankings is its dimension. In some orders one cannot go on for ever naming things that are neither equal to nor above anything named before. And a rule that respects a complete order leaves something as it is.
+
+*What belongs here.* A reading belongs if "below" does the work in it, even where hours or places are given besides. Best bounds and closures come before, in *Two orders that answer each other*, and are used here. How many chains cover an order is told in *Orders first*. Orders of words and trees come with the strength of theories.
+
+1. **How many rounds does it take if some things must wait for others?** 3 atoms.
+   - *Answer:* As many as the longest chain has members, if everything that is ready can be done at once. Give each thing the number of members of the longest chain that ends with it. Things with equal numbers never wait for each other. Fewer rounds are impossible, since the members of a chain need different ones.
+   - *Opening:* Divide the numbers from 1 to 100 into groups so that in no group one number divides another. How many groups do you need? Think of the groups as rounds, in which a number has to wait for its divisors.
+   - *Afterwards the reader can* find the least number of rounds for a finite order, and prove that fewer are not enough
+   - *Afterwards the reader can* draw a finite order with as few lines as possible
+   - *Afterwards the reader can* say which jobs must not be late
+   - *Needs* [What does one have to name before one can speak of a part?](algebra.md#structures): What a partial order is.
+   - *Needs* [What can a proof by induction use?](#numbers): Every non-empty set of natural numbers has a least member.
+   - *Leads to* [Can one more worker make the work last longer?](#order-laws): What if only three things can be done at once?
+   - *Leads to* [How few chains cover an order?](combinatorics.md#orders-first): Exchange the words chain and antichain. The sentence remains true for finite orders, but the proof given here does not carry over.
+   - *For the writer:* The wrong turn is to take the largest group first. For the numbers 2, 3, 4, 5, 14, 30 it gives three groups where two are enough. The proof that teaches most is that heights rise along the order. The picture shows the numbers to 100 on seven floors, with the staircase 1, 2, 4, up to 64. Close with x.set.order.no-slack.
+2. **Can one more worker make the work last longer?** *(tangent)* 1 atoms.
+   - *Answer:* Yes, if everybody takes the next job from a fixed list. But no plan in which nobody waits without need lasts twice as long as the best one.
+   - *Opening:* Nine jobs stand on a list, some long and some short, and some must wait for others. Whoever is free takes the first job on the list that may begin. Three workers need twelve hours. A fourth one comes, just as good as the others, and with the same list the work takes fifteen.
+   - *Afterwards the reader can* follow a list of jobs and draw the plan
+   - *Afterwards the reader can* find the chain that is to blame for the idle hours
+   - *Afterwards the reader can* bound the length of a plan from below in two ways
+   - *Needs* [How many rounds does it take if some things must wait for others?](#order-laws): The longest chain, and that a finite order has minimal elements.
+   - *Leads to* [Why is the largest flow the smallest cut?](combinatorics.md#network): Here two simple bounds hold for every plan, and the best plan need not reach them. There a simple bound is always reached.
+   - *For the writer:* Let the reader draw both plans as bars on squared paper, four rows and fifteen columns, before anything is said. The wrong turn is the sentence "more help cannot do harm". The proof that teaches most goes back from the last job and asks whom it waited for. Close with x.set.order.last-job.
+3. **Can every order be made from rankings, and how many does it take?** 3 atoms.
+   - *Answer:* Every order is exactly what all its rankings agree on. Often a few are enough. For a finite order two are enough exactly if it can be drawn in the plane with "at least as far right and at least as high". The subsets of a set with $n\ge1$ elements need $n$ rankings.
+   - *Opening:* Put the numbers 2, 3, 6, 10, 15 as points on a sheet of paper. The point of a multiple must lie at least as far right and at least as high as the point of its divisor, and for two numbers of which none divides the other this must not happen. That can be done. Now add the 5.
+   - *Afterwards the reader can* complete an order to a ranking without running into a circle
+   - *Afterwards the reader can* draw an order in the plane, or show by three crossed pairs, where there are such, that it cannot be done
+   - *Afterwards the reader can* find the dimension of the divisors of a number
+   - *Needs* [How many rounds does it take if some things must wait for others?](#order-laws): Partial orders, chains and their pictures.
+   - *Needs* [In how many forms does choice appear?](#choice): Zorn's lemma, for infinite sets only.
+   - *Needs* [Why can a number not be factored in two ways?](numbers.md#division): The divisors of a number are read from the exponents of its prime factors.
+   - *Leads to* [Can votes be added up fairly?](combinatorics.md#together-c): To follow the voters only where all agree always gives an order, but seldom a ranking. What does it cost to demand a ranking?
+   - *Leads to* [Must it end if nobody may name anything equal to or above what was named before?](#order-laws): For which infinite orders has every ranking a first element in each part that is not empty?
+   - *For the writer:* The wrong turn is to decide freely for each incomparable pair. Then 10 before 3 and 15 before 2 give a circle, and the same circle is the proof that teaches most, since it says why no ranking can turn two of the pairs round. The picture shows the three pairs 2 and 15, 3 and 10, 5 and 6 as crossed threads. Name one open question. Has every finite order that is not a chain two elements such that the one comes before the other in at least a third and at most two thirds of all rankings? Kislitsyn asked this in 1968. Do finite orders completely before the infinite ones, which can be folded away. Say that three crossed pairs are a reason and not the only one. Close with x.set.order.light.
+4. **Must it end if nobody may name anything equal to or above what was named before?** 3 atoms.
+   - *Answer:* Exactly if there is neither an endless descent nor an infinite set of incomparable things. These are also the orders all of whose rankings are well-orders. Pairs of natural numbers have this property, and so have triples and longer lists. That it ends does not mean that anyone can say when.
+   - *Opening:* We take turns in naming whole numbers with no prime factors but 2 and 3, and no number may be a multiple of an earlier one. You begin with 6. Must it end? Can you say beforehand when?
+   - *Afterwards the reader can* decide whether the game with a given order must end
+   - *Afterwards the reader can* find the finitely many minimal members of a set of pairs of numbers
+   - *Afterwards the reader can* tell "it ends" from "I know when"
+   - *Needs* [Can every order be made from rankings, and how many does it take?](#order-laws): Every order has a ranking.
+   - *Needs* [How does one go on after infinitely many steps?](#choice): What a well-order is.
+   - *Needs* [If one can always take one more step, can one walk for ever?](#choice): Endless walks need dependent choice.
+   - *Needs* [What can a proof by induction use?](#numbers): No descending sequence of natural numbers is endless.
+   - *Leads to* [Can infinitely many equations say more than finitely many?](rings.md#noetherian): There every ideal is generated by finitely many polynomials. For ideals generated by monomials this is Dickson's lemma.
+   - *Leads to* [What is division by several polynomials?](rings.md#groebner): The orders of monomials used there are rankings of divisibility, and so they are well-orders.
+   - *Leads to* [Which orders have no infinite bad sequence?](#strength): Words and trees in place of pairs of numbers.
+   - *Leads to* [When has a game a winner before it begins?](combinatorics.md#games): If two players see everything and one of them must win in the end, one of them can force it. The usual proof counts backwards from a bound for the number of moves. Here there is no bound.
+   - *For the writer:* The wrong turn is to look for one number that gets smaller with every move. After the 6 there is no number of moves that remain, since the next player may say $2^{1000}$. A pair of numbers does go down, as with the bag of red and blue sweets in *The numbers*, but with ten prime factors nobody wants to find the right list. The proof that teaches most is that of Dickson's lemma by sequences. One keeps a part of the sequence whose first exponents never fall, and then a part of this part whose second exponents never fall. The picture is the quarter plane, from which each move cuts away all that lies to the right of a point and above it. For practice, the numbers $2^a3^b$ from 100 on that are multiples of no other one are 108, 128, 144, 162, 192, 243. Close with x.set.order.poisoned.
+5. **What must a rule leave unchanged if it respects an order?** 2 atoms.
+   - *Answer:* At least one thing, if every set of things has a least upper bound. There are a smallest and a largest thing that the rule does not change. The largest one is the least upper bound of everything that the rule raises or keeps. Neither continuity nor a distance is needed.
+   - *Opening:* A hundred people. The square is empty. The first person goes there in any case, the second as soon as at least one other is there, the third as soon as there are two, and so on. All hundred come. Now the second one wants to see two others before going. How many come? And who would leave if all hundred were there?
+   - *Afterwards the reader can* find the smallest and the largest state at rest for a rule on subsets
+   - *Afterwards the reader can* say when repeating a rule is enough, and when it is not
+   - *Afterwards the reader can* recognise a definition of the form "the smallest set such that" as a fixed point
+   - *Needs* [When does every set have a best bound?](algebra.md#two-orders): Orders in which every set has a least upper bound.
+   - *Needs* [When is there a smallest closed set around every set?](algebra.md#two-orders): The smallest closed set around a set.
+   - *Helped by* [When does repeating a step lead to a solution?](analysis.md#contraction): Another reason for fixed points, from distances.
+   - *Leads to* [How are two injections turned into a bijection?](#sizes): The bijection made from two injections comes from a set that a rule leaves unchanged.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): There a map that shortens all distances by a common factor below 1, in a complete space that is not empty, has just one fixed point. Here there can be many, and no distance is needed.
+   - *For the writer:* Say early that the rule makes a set of people out of a set of people, and that these sets are compared by inclusion. Use the theorem on repetition for finite sets of people only, where no word on chains is needed. The wrong turn is to begin with nobody, to repeat, and to take what comes out. For finitely many people this is right. With infinitely many people Zoe, who waits for infinitely many others, never comes in any round. The proof that teaches most has four lines, and at each inequality one should ask which hypothesis it uses. The picture is the unit square with an increasing curve that has jumps. Quote the theorem of Davis from 1955. If every order-preserving map of a lattice to itself has a fixed point, the lattice is complete. Close with x.set.order.two-rules.
 
 <a id="ordinals"></a>
 

@@ -1,0 +1,18 @@
+id: set.order.dimension
+kind: definition
+cluster: set-order
+status: draft
+title: The dimension of an order
+gist: The dimension is the least number of rankings that together say exactly what the order says.
+body: |-
+  Let $(X,\le)$ be a non-empty partially ordered set. Rankings $R_1,\ldots,R_k$ of it with $k\ge1$ *determine* the order if $x\le y$ holds exactly when $x$ is equal to $y$ or comes before $y$ in each of the rankings $R_1,\ldots,R_k$. The *dimension* of the order is the least number $k$ for which there are $k$ rankings that determine it. If no finite number of rankings is enough, the dimension is infinite.
+
+  An order has dimension $1$ if and only if it is total.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.rankings
+  capability: read
+  reason: Rankings, and that all of them together give back the order.

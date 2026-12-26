@@ -36,9 +36,13 @@ requires:
   reason: The image of a commutator subgroup in a quotient is the commutator subgroup of the images.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: The quotient by the product of the known subgroups makes both factors commute with the other
-    subgroup.
+  reason: The quotient by the product of the known subgroups makes both factors commute with the other subgroup.
 - atom: grp.cosets.centraliser
   capability: apply
-  reason: Elements commuting with a subgroup form a subgroup, hence products of the images also centralise
-    it.
+  reason: Elements commuting with a subgroup form a subgroup, hence products of the images also centralise it.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CommutatorOfNormalProducts.lean
+  declaration: Arche.Lessons.Nilpotent.CommutatorOfNormalProducts.centraliseInTheQuotient
+  scope: 'Part 2 of the theorem only, which is what this proof proves, for normal subgroups of any group: the images
+    of H and K in G/[H,L][K,L] lie in the centraliser of the image of L, hence so does the image of HK. Part 1 is
+    taken from the shared lemma, as the prose does.'

@@ -1,0 +1,69 @@
+id: fld.reach.totally-real.proof
+kind: proof
+cluster: fld-reach
+status: draft
+title: The same calculation in another picture
+gist: An embedding of the field of a drawing gives a second drawing, in which a sum of two squares is again not
+  negative.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $K\subseteq\mathbb R$ be a finite extension of $\mathbb Q$. If $\sigma(K)\subseteq\mathbb R$ for every homomorphism $\sigma:K\to\mathbb C$ of fields, then all elements of $K$ are totally real. Conversely, if finitely many totally real numbers generate $K$, then $\sigma(K)\subseteq\mathbb R$ for all $\sigma$. Let $c\in K$, and let $c'$ be a complex root of its minimal polynomial. There is a homomorphism $\mathbb Q(c)\to\mathbb C$ with $c\mapsto c'$, and by [[fld.embeddings.extend]] it extends to some $\sigma:K\to\mathbb C$. So $c'=\sigma(c)$ is real. For the converse, $\sigma$ sends each generator to a root of its minimal polynomial, and this is real.
+
+  *Step 2.* Part (a) holds. Let $a$ and $b$ be totally real, and let $K=\mathbb Q(a,b)$. By the first step all elements of $K$ are totally real, so sums, differences, products and quotients of $a$ and $b$ are. Let $r=\sqrt{a^2+b^2}$, and let $\sigma:K(r)\to\mathbb C$ be a homomorphism. The numbers $\sigma(a)$ and $\sigma(b)$ are real. So $\sigma(r)^2=\sigma(a)^2+\sigma(b)^2$ is a real number that is not negative, and $\sigma(r)$ is real. So $\sigma(K(r))\subseteq\mathbb R$, and by the first step $r$ is totally real.
+
+  *Step 3.* Part (b) holds. Rational numbers are totally real. The common point of two lines is found from the coordinates of the marks by adding, subtracting, multiplying and dividing. If $A$ and $B$ are marks and $B-A=(a,b)$, the stick marks $A\pm\frac1{\sqrt{a^2+b^2}}(a,b)$. By (a) all these coordinates are totally real.
+
+  *Step 4.* Part (c) holds. The stick marks the point $\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$ on the line through $(0,0)$ and $(1,1)$. A ruler can calculate with the coordinates of marks by [[geo.constructions.coordinates]], where all free choices are made among the rational points. So it finds from this the numbers $\sqrt2=2\cdot\frac1{\sqrt2}$ and $\sqrt2-1$, and it marks the points $(\sqrt2-1,0)$ and $(\sqrt2-1,1)$. The second coordinate $y$ of a common point satisfies
+  $$y^2=1-(\sqrt2-1)^2=2\sqrt2-2 .$$
+  There is a homomorphism $\sigma:\mathbb Q(y)\to\mathbb C$ with $\sigma(\sqrt2)=-\sqrt2$, by [[fld.embeddings.extend]]. Then $\sigma(y)^2=-2\sqrt2-2<0$. So $\sigma(y)$ is a root of the minimal polynomial of $y$ and not real, and $y$ is not totally real. By (b) the point cannot be found with ruler and stick. The unit circle and the line are figures for ruler and compass, and $2\sqrt2-2>0$, so they meet. $\blacksquare$
+
+  *Remarks*
+
+  In the second picture the line stands at $-\sqrt2-1$ and misses the circle. The stick also meets a circle of radius $1$, but only with lines through the centre, and such a line meets the circle in every picture.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.reach.totally-real
+requires:
+- atom: fld.embeddings.extend
+  capability: apply
+  reason: An embedding of a field extends to a finite extension.
+- atom: geo.constructions.coordinates
+  capability: apply
+  reason: A ruler calculates with the coordinates of the marks.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $K\subseteq\mathbb R$ be a finite extension of $\mathbb Q$.
+  title: Conjugates are images
+- id: s2
+  output: Part (a) holds.
+  title: The field
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The moves
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The point that is missed
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/TotallyReal.lean
+  declaration: Arche.Lessons.Next.N3Reach.TotallyReal.totally_real
+  scope: 'Parts (a), (b) and (c), in the four steps of the prose: conjugates as images under homomorphisms to C
+    (from fld.embeddings.extend), the field with the roots of a^2+b^2, the moves, and y^2 = 2√2-2 with √2 sent to
+    -√2. That a ruler''s free choices can be made among the rational points is proved in Stick.found_of_con, so
+    geo.constructions.coordinates applies. In (c) the line passes through two found points, the common points are
+    listed, none can be found with the stick, and each is marked with ruler and compass in the sense of fld.draw.rules.
+    The two remarks on the second picture are not formalised.'

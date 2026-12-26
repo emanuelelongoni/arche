@@ -16,6 +16,13 @@ import Arche.Lessons.Next.N2Obey.OddPowers
 import Arche.Lessons.Next.N2Obey.Seven
 import Arche.Lessons.Next.N2Obey.Shadowless
 import Arche.Lessons.Next.N2Obey.TraceOfCommutator
+import Arche.Lessons.Next.N2Pieces.CubeGroup
+import Arche.Lessons.Next.N2Pieces.Infinite
+import Arche.Lessons.Next.N2Pieces.LargeLowerPiece
+import Arche.Lessons.Next.N2Pieces.NoCopy
+import Arche.Lessons.Next.N2Pieces.Operator
+import Arche.Lessons.Next.N2Pieces.PrimeLists
+import Arche.Lessons.Next.N2Pieces.QuarterTurn
 import Arche.Lessons.Next.N2Renaming.FiveUnknowns
 import Arche.Lessons.Next.N2Renaming.NinePoints
 import Arche.Lessons.Next.N2Renaming.NoSign
@@ -37,6 +44,13 @@ import Arche.Lessons.Next.N2Self.Pentagon
 import Arche.Lessons.Next.N2Self.Q8ByRotations
 import Arche.Lessons.Next.N2Self.ThreeQuarters
 import Arche.Lessons.Next.N2Self.Translations
+import Arche.Lessons.Next.N2Solvable.EveryDivisor
+import Arche.Lessons.Next.N2Solvable.FiveObjects
+import Arche.Lessons.Next.N2Solvable.HuppertHiddenFloor
+import Arche.Lessons.Next.N2Solvable.ModuloFrattini
+import Arche.Lessons.Next.N2Solvable.Orders
+import Arche.Lessons.Next.N2Solvable.Reorder
+import Arche.Lessons.Next.N2Solvable.ThreeBooks
 import Arche.Lessons.Next.N2Sums.Coins
 import Arche.Lessons.Next.N2Sums.CountLattices
 import Arche.Lessons.Next.N2Sums.ExponentSplits

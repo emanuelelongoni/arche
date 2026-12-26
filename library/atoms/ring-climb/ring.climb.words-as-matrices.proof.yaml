@@ -1,0 +1,45 @@
+id: ring.climb.words-as-matrices.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: The larger row shows the first letter
+gist: Multiplying by A from the left adds the second row to the first, so the first row of a word that begins with
+  a is the larger one.
+body: |-
+  *The argument*
+
+  All matrices of words have entries that are not negative, and their determinant is $1$.
+
+  *Step 1.* The matrix of a word shows whether the word is empty, begins with $a$, or begins with $b$. Let $N$ have the rows $p$ and $q$. The matrix $AN$ has the rows $p+q$ and $q$, and $BN$ has the rows $p$ and $p+q$. So if a word begins with $a$, each entry of the first row of its matrix is at least the entry below it. If it begins with $b$, each entry of the second row is at least the entry above it. If both held, the two rows would be equal and the determinant would be $0$. For the identity matrix neither holds.
+
+  *Step 2.* Two words $v$ and $w$ with the same matrix are equal. We use induction on the length of $v$. By Step 1 both are empty, or both begin with the same letter. In the second case the matrix of this letter can be cancelled, because it has an inverse. The rest of $v$ and the rest of $w$ have the same matrix, and they are equal by induction.
+
+  *Step 3.* Part (b) holds. Let $C=\{c_0,\dots,c_{k-1}\}$, and send $c_i$ to the word $a^ib$. In a word made of such pieces the pieces can be read off, since each one ends with its only $b$. So this map from the words over $C$ to the words in $a$ and $b$ is injective, and it sends $vw$ to the image of $v$ followed by that of $w$. Then apply (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.climb.words-as-matrices
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix of a word shows whether the word is empty, begins with $a$, or begins with $b$.
+  title: Reading the first letter
+- id: s2
+  output: Two words $v$ and $w$ with the same matrix are equal.
+  title: Reading the whole word
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: More letters
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/Words.lean
+  declaration: Arche.Lessons.Next.N9Climb.Words.words_as_matrices
+  scope: Both parts, for words as lists and matrices over the integers, with C any finite type (the empty one included).
+    As in the prose the larger row shows the first letter, the matrix of that letter is cancelled, and in (b) the
+    letter c_i goes to the word a^i b.

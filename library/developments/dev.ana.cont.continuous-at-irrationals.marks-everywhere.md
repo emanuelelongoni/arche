@@ -15,7 +15,7 @@ Let us go on without end and give every fraction a mark. Over $\frac pq$, in low
 Between any two places there are marks, and between any two places there are places without a mark. Walk along the ruler and look at the [height][^ruler]. It goes up and down without a moment of rest.
 
 [^ruler]: ![ruler]
-  The marks up to the denominator $40$, between $0$ and $1$. The line is at the height $\frac16$, and only eleven marks reach it.
+  The marks up to the denominator $40$, between $0$ and $1$. The line is at the height $\frac16$, and only eleven marks strictly between $0$ and $1$ reach it.
 
 :::write guess line
 Is the height continuous anywhere? At which places? Guess before you calculate.
@@ -40,7 +40,7 @@ We have proved the first part. The second is a surprise. Both sorts of numbers l
 :::pause
 The obvious attempt: let $g(x) = 0$ if $x$ is a fraction, and let $g(x)$ be something small if it is not. What goes wrong with "something small"?
 +++
-The heights had to sink towards *each* place without a mark. This was possible because only finitely many marks nearby are high. So we would need heights for the numbers that are not fractions such that on a bounded stretch only finitely many are higher than $\frac12$, only finitely many higher than $\frac13$, and so on. Then these numbers could be put in a list: first those above $\frac12$, then those above $\frac13$ that are new, and so on. But they [cannot be listed](/atom/top.trace.interval-uncountable), since the fractions can, and all real numbers together cannot. So this attempt fails. It does not show yet that every attempt fails.
+Try to copy the ruler: every number that is no fraction gets a positive height, and on a bounded stretch only finitely many heights are above $\frac12$, only finitely many above $\frac13$, and so on. Then the numbers between $0$ and $1$ that are not fractions could be put in a list: first those with a height above $\frac12$, then the new ones above $\frac13$, and so on. But they [cannot be listed](/atom/top.trace.interval-uncountable), since the fractions can, and all numbers between $0$ and $1$ together cannot. So a copy of the ruler is impossible. Some other function might still do it, for a function can be continuous at every fraction without this rule about high places.
 :::
 
 ## One number for the trouble
@@ -68,11 +68,11 @@ Suppose now that a function $f$ is calm at every fraction. We want to find a cal
 One cannot just take a point and hope. We must *catch* it. Put the fractions in a list, $r_1, r_2, r_3, \dots$, and build [a nest of intervals][^nest].
 
 [^nest]: ![nest]
-  Each interval lies inside the one before, the values of $f$ on it differ less, and one more fraction is outside.
+  Each interval lies inside the one before. On $I_n$ the values of $f$ differ by at most $\frac1n$, and $r_1, \dots, r_n$ are all outside.
 
-Begin with some interval. In it there is a fraction other than $r_1$. This fraction is calm, so on a small interval around it the values of $f$ differ by at most $1$. Make this interval so small that it does not contain $r_1$, include its ends, and call it $I_1$.
+Begin with an open interval that is not empty. In it there is a fraction other than $r_1$. This fraction is calm, so there is a small window around it in which the values of $f$ differ by at most $1$. Inside this window choose a closed interval around the fraction, longer than a point and so short that it does not contain $r_1$. Call it $I_1$.
 
-Inside $I_1$ there is a fraction other than $r_2$. It is calm, so around it there is a smaller interval $I_2$ on which the values differ by at most $\frac12$, and which does not contain $r_2$. We put $I_2$ into the inside of $I_1$, away from the ends. Go on like this. On $I_n$ the values differ by at most $\frac1n$, and $r_n$ is not in it.
+Inside $I_1$, away from the ends, there is a fraction other than $r_2$. It is calm, so in the same way there is a closed interval $I_2$ around it, longer than a point, on which the values differ by at most $\frac12$, and which does not contain $r_2$. We take it so short that it lies in the inside of $I_1$, away from the ends. Go on like this. On $I_n$ the values differ by at most $\frac1n$, and $r_n$ is not in it.
 
 The intervals are closed and each contains the next. So there is a point $c$ [in all of them][^nested]. It is not $r_1$, because it is in $I_1$. It is not $r_2$, because it is in $I_2$. It is no fraction at all. And it is calm. For $c$ lies inside $I_n$ and not at an end, because it is in $I_{n+1}$. So a window around $c$ fits into $I_n$, and there the spread is at most $\frac1n$. This holds for every $n$, and so $\omega(c) = 0$.
 
@@ -83,12 +83,12 @@ The intervals are closed and each contains the next. So there is a point $c$ [in
 :::pause
 Where does this proof break if we exchange the roles again? The height of the marks is calm at all places without a mark, and at no fraction. Try to catch a calm fraction.
 +++
-Every interval contains a calm point, and around it there is a smaller interval with a small spread. So a nest can be built, and it catches a calm point. But in order to make sure that this is a fraction we would have to avoid all the other numbers, one at each step. They cannot be listed, so one never gets through.
+Every interval contains a calm point, and around it there is a smaller interval with a small spread. So a nest can be built, and it catches a calm point. But is this point a fraction? Our argument made sure of what $c$ is not by avoiding one number at each step. To repeat it we would have to avoid all numbers that are not fractions in this way. They cannot be listed, so one never gets through.
 :::
 
 We have used only that the fractions can be listed and lie everywhere. For any such set of points the same is true. It is [the simplest case][^baire] of a principle that finds points in large spaces.
 
-[^baire]: The principle is Baire's theorem: in a complete space, countably many closed sets without inner points do not fill any ball. Here one takes the sets of points with $\omega(x) \ge \frac1n$, and each fraction as a set of its own.
+[^baire]: The principle is Baire's theorem: in a complete space, countably many closed sets without inner points do not fill any ball. Here one takes the sets of points with $\omega(x) \ge \frac1n$, and each fraction as a set of its own. The first are closed by the problem *Trouble does not stop suddenly* below, and they have no inner points because every interval contains a calm fraction.
 
 ::drills calm
 
@@ -129,9 +129,9 @@ is a point of the graph. With arbitrary numbers $r$ and $s$ the combinations wou
 [^dust]: ![dust]
   Some points of one such graph, with $f(1) = 1$ and $f(\sqrt2) = 0$, and the line that a calm function with $f(1) = 1$ would have.
 
-Is there such a function? We need prices for all real numbers at once that fit together. Give the amount $1$ the price $1$ and the amount $\sqrt2$ the price $0$. These choices do not disturb each other, since no fraction times $1$ is $\sqrt2$. Then all numbers $r + s\sqrt2$ with fractions $r$ and $s$ have a price, $r$. Take a number that has none yet, give it any price, and go on. That one can come to an end with this is [a theorem][^choice], and it uses the axiom of choice. Nobody has written down a formula for such a function.
+Is there such a function? We need prices for all real numbers at once that fit together. Give the amount $1$ the price $1$ and the amount $\sqrt2$ the price $0$. These choices do not disturb each other, since no fraction times $1$ is $\sqrt2$. Then all numbers $r + s\sqrt2$ with fractions $r$ and $s$ have a price, $r$. Take a number that has none yet, give it any price, and go on. That one can come to an end with this is [a theorem][^choice], and it uses the axiom of choice. Its proof tells us that there is such a function, and it does not tell us how to find the price of a given number.
 
-[^choice]: Over the fractions the real numbers form a vector space, and [every vector space has a basis](/read/dev.lin.bases.existence.always-a-basis). The prices of the basis can be chosen freely, and then the law decides all the others.
+[^choice]: Over the fractions the real numbers form a vector space, and $1$ and $\sqrt2$ [belong to a basis of it](/read/dev.lin.bases.existence.always-a-basis). The prices of the basis can be chosen freely, and then the law decides all the others. For example, let the price of $x$ be the coefficient of $1$ when $x$ is written in the basis.
 
 :::pause
 Somebody plots a wild function on a screen. What will be seen?
@@ -145,12 +145,12 @@ A black screen, if every point of the graph is drawn as a small dot: in every li
 
 Can a function be bad if it is calm *everywhere*? For a long time it was common to think of a continuous function as a curve that has a direction at most points. But there are continuous functions that have no slope at any point. And they are not rare: [as close as one likes to every continuous function][^most] on $[0, 1]$ there is one. We do not prove it here.
 
-[^most]: [The statement and a proof](/atom/ana.second-proofs.nowhere). The distance of two functions is the largest difference of their values. The proof uses a nest once more, this time of balls in the space of all continuous functions.
+[^most]: [The statement and a proof](/atom/ana.second-proofs.nowhere). The distance of two functions $f$ and $g$ is the largest value of $|f(x) - g(x)|$. The proof uses a nest once more, this time of balls in the space of all continuous functions.
 
 ## From memory
 
 :::recall guess
-A place without a mark is a calm place: any height that you name is reached by only finitely many marks nearby, and so by none in a small window.
+A place without a mark is a calm place: whatever positive height you name, only finitely many marks nearby are as high as this or higher, and a small window contains none of them.
 :::
 
 :::note
@@ -176,7 +176,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The oscillation says how bad a function is at a point: how far apart the values remain in smaller and smaller windows. It is $0$ exactly where the function is continuous.
 - A function can be calm exactly at the numbers that are not fractions. The other way round is impossible.
-- To catch a point with infinitely many properties, build a nest and take care of one property at each step. This works if the properties can be listed.
+- To catch a point with infinitely many properties, build a nest and take care of one property at each step. This works if the properties can be listed, and if inside every interval there is a smaller one, longer than a point, on which the next property holds.
 - If the function obeys a law, the law may carry what happens at one point to all others. A function that respects addition is calm everywhere or wild everywhere.
 :::
 

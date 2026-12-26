@@ -1,0 +1,53 @@
+id: x.set.order.light.solution
+kind: solution
+cluster: set-order
+status: draft
+title: Two directions of light, and points on a circle
+gist: On the line the two scales are t+x and t-x, and in the plane n points of a circle need n rankings.
+body: |-
+  *The answer*
+
+  (a) The two scales are $t+x$ and $t-x$. (b) For every $n$ there are events that need at least $n$ rankings.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $|x'-x|\le t'-t$ means that $x'-x\le t'-t$ and $x-x'\le t'-t$, that is, $t-x\le t'-x'$ and $t+x\le t'+x'$. By [[set.order.scales]] two rankings are enough. Here $\le$ is a partial order, since $t-x$ and $t+x$ determine $t$ and $x$. One ranking is not enough, because $(0,0)$ and $(0,1)$ are incomparable.
+
+  *Step 2.* In the plane there are for every $n\ge2$ events $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$ such that $a_i\le b_j$ holds if and only if $i\ne j$. Let $c_1,\ldots,c_n$ be different points of the circle with radius $1$ and centre $0$, and let $a_i=(0,c_i)$. The point $-c_i$ of the circle has the distance $2$ from $c_i$ and a smaller distance from each other point of the circle. Let $r_i$ be the largest distance of $-c_i$ from the points $c_j$ with $j\ne i$. So $r_i<2$. Let $b_i=(r_i,-c_i)$. Then $a_j\le b_i$ for $j\ne i$, and $a_i\not\le b_i$.
+
+  *Step 3.* Part (b) holds. By the triangle inequality $\le$ is transitive, and it is a partial order. If $k$ rankings determined it, then by [[set.order.crossed]] and Step 2 we should have $k\ge n$ for every $n\ge2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.order.light
+requires:
+- atom: set.order.scales
+  capability: apply
+  reason: Two maps to the real numbers.
+- atom: set.order.crossed
+  capability: apply
+  reason: The lower bound for crossed pairs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The line
+- id: s2
+  output: In the plane there are for every $n\ge2$ events $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$ such that $a_i\le
+    b_j$ holds if and only if $i\ne j$.
+  title: Points on a circle
+- id: s3
+  output: Part (b) holds.
+  title: No finite number
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/Light.lean
+  declaration: Arche.Lessons.Next.N8Order.Light.light
+  scope: Both parts by the steps of the prose. (a) The relation is a partial order on ℝ × ℝ, it is given by the
+    scales t + x and t − x, and it has dimension 2. (b) The places are the points of the Euclidean plane; for every
+    n ≥ 2 the 2n events with points on the circle are constructed as in the prose, they need at least n rankings
+    by set.order.crossed, and no finite number of rankings determines the order.

@@ -1,0 +1,92 @@
+id: geo.circles.turns.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Opposite points stay opposite
+gist: A turn commutes with the exchange of opposite points, and this forces the form of the matrix, while the formula
+  for the chord shows that this form keeps distances.
+body: |-
+  *The argument*
+
+  Write $A(z)=-\frac1{\bar z}$, with $A(0)=\infty$ and $A(\infty)=0$. Call a matrix *special* if its rows are $(a,b)$ and $(-\bar b,\bar a)$ with $|a|^2+|b|^2=1$. Products and inverses of special matrices are special, as one sees by multiplying out.
+
+  *Step 1.* We have $\varphi(-P)=A(\varphi(P))$ for $P\in S$. For $P=(x,y,t)$ with $t\ne\pm1$ let $w=x+iy$. Then $\varphi(P)=\frac w{1-t}$ and $\varphi(-P)=-\frac w{1+t}$, and $\varphi(-P)\,\overline{\varphi(P)}=-\frac{|w|^2}{1-t^2}=-1$. The two poles go to $0$ and $\infty$.
+
+  *Step 2.* (i) implies (ii). Rotations carry opposite points to opposite points, so $f\circ A=A\circ f$. Let $M$ be a matrix of $f$ with determinant $1$, with the rows $(a,b)$ and $(c,d)$. Then $f(A(z))$ is given by $\bar z$ and the matrix with the rows $(b,-a)$ and $(d,-c)$, and $A(f(z))$ by $\bar z$ and the matrix with the rows $(-\bar c,-\bar d)$ and $(\bar a,\bar b)$. Both have determinant $1$ and give the same fractional linear map, so they are equal up to a sign $\varepsilon$. So $d=\varepsilon\bar a$ and $b=-\varepsilon\bar c$, that is, $c=-\varepsilon\bar b$. The determinant is $1=ad-bc=\varepsilon(|a|^2+|b|^2)$. So $\varepsilon=1$.
+
+  *Step 3.* If $f$ has a special matrix, then $F$ keeps the distances of points of $S$. By [[geo.inversion.stereographic]] the points with the projections $z,w\in\mathbb C$ have the distance $\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}}$. Let $q(z)=-\bar bz+\bar a$. If $q(z),q(w)\ne0$, then
+  $$|f(z)-f(w)|=\frac{|z-w|}{|q(z)||q(w)|},\qquad1+|f(z)|^2=\frac{|az+b|^2+|q(z)|^2}{|q(z)|^2}=\frac{1+|z|^2}{|q(z)|^2}.$$
+  So the distance stays the same. The map $F$ is continuous, since $f$ and $\varphi$ are. So the claim holds also for the points that were left out.
+
+  *Step 4.* (ii) implies (i). For $P,Q\in S$ we have $P\cdot Q=1-\frac12|P-Q|^2$. So $F$ keeps inner products. Let $T$ be the linear map that agrees with $F$ on the three unit vectors of the axes. Their images are an orthonormal basis, so $T$ is orthogonal. For $P\in S$ the vectors $F(P)$ and $T(P)$ have the same inner products with this basis, so $F(P)=T(P)$. The map $f$ has a fixed point $p$, because its matrix has an eigenvector. So $T$ fixes a vector $P\ne0$. On the plane perpendicular to $P$ the map $T$ is a rotation or a reflection. A reflection would fix a second vector that is perpendicular to $P$, and then all points of a great circle, and $f$ would have more than two fixed points. So it is a rotation.
+
+  *Step 5.* (i) implies (iii). The axis meets $S$ in two opposite points. By the first step their projections are $p$ and $A(p)$, and $f$ fixes them. By [[geo.inversion.moebius]] there is a fractional linear $h$ with $h(p)=0$ and $h(A(p))=\infty$, and $h\circ f\circ h^{-1}$ is $z\mapsto\kappa z$. If $|\kappa|<1$, then $f^n(z)$ tends to $p$ for each $z\ne A(p)$. If $|\kappa|>1$, it tends to $A(p)$ for each $z\ne p$. But a rotation keeps the distances from the two points of the axis. So $|\kappa|=1$.
+
+  *Step 6.* (iii) implies (ii). Let $\mu$ be a complex number with $\mu^2=\kappa$. The matrix $D$ with the diagonal $(\mu,\bar\mu)$ is special and belongs to $z\mapsto\kappa z$, because $\bar\mu=\frac1\mu$. If $p\in\mathbb C$, let $U$ be the special matrix with the rows $\frac1{\sqrt{1+|p|^2}}(p,-1)$ and $\frac1{\sqrt{1+|p|^2}}(1,\bar p)$. Its map $u$ sends $\infty$ to $p$ and $0$ to $-\frac1{\bar p}$. So $u^{-1}\circ f\circ u$ fixes $0$ and $\infty$, and it is $z\mapsto\kappa z$ or $z\mapsto\frac1\kappa z$. In both cases it has a special matrix, and so has $f$. If $p=\infty$, take $p=0$ instead.
+
+  *Step 7.* Every rotation occurs, and only once. The map $z\mapsto e^{i\theta}z$ belongs to the rotation by $\theta$ about the vertical axis. For any axis choose $u$ as in the sixth step, where $p$ belongs to one of its points. By the fourth step $u$ belongs to a rotation $R$ or to the identity. It carries the vertical axis to the given one. So $u\circ(z\mapsto e^{i\theta}z)\circ u^{-1}$ belongs to the rotation by $\theta$ about the given axis. Different maps $f$ belong to different maps $F$, because $\varphi$ is a bijection. $\blacksquare$
+
+  *Remarks*
+
+  The angle can be read from the matrix. The special matrix in (ii) has the determinant $1$ and the eigenvalues $\mu$ and $\bar\mu$ with $|\mu|=1$, and $\kappa$ is $\mu^2$ or $\bar\mu^2$. So a rotation by the angle $\theta$ has $a+\bar a=2\cos\frac\theta2$ or $a+\bar a=-2\cos\frac\theta2$. Both signs occur, since $(-a,-b)$ gives the same map.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.turns
+requires:
+- atom: geo.inversion.stereographic
+  capability: apply
+  reason: The distance of two points of the sphere in terms of their projections.
+- atom: geo.inversion.moebius
+  capability: apply
+  reason: A fractional linear map with two fixed points is a multiplication in other coordinates.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\varphi(-P)=A(\varphi(P))$ for $P\in S$.
+  title: Opposite points
+- id: s2
+  output: (i) implies (ii).
+  title: A turn has the special form
+  after:
+  - s1
+- id: s3
+  output: If $f$ has a special matrix, then $F$ keeps the distances of points of $S$.
+  title: The special form keeps distances
+- id: s4
+  output: (ii) implies (i).
+  title: The special form gives a turn
+  after:
+  - s1
+  - s3
+- id: s5
+  output: (i) implies (iii).
+  title: The fixed points of a turn
+  after:
+  - s1
+  - s4
+- id: s6
+  output: (iii) implies (ii).
+  title: From the fixed points to the form
+  after:
+  - s3
+- id: s7
+  output: Every rotation occurs, and only once.
+  title: Every turn occurs
+  after:
+  - s4
+  - s6
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/Turns.lean
+  declaration: Arche.Lessons.Next.N10Circles.Turns.turns
+  scope: The equivalence of (i), (ii) and (iii), and that every rotation belongs to exactly one fractional linear
+    map, along the seven steps of the prose. The rotation by an angle about the axis through a unit vector u is
+    given by the formula cos(t) P + sin(t) u x P + (1 - cos(t)) (u.P) u, and the rotation by 0 is counted as a rotation.
+    The distances are computed at the finite points and carried over by continuity, and |kappa| = 1 follows from
+    the limits of the iterates, as in the prose. Of a reflection only the one further fixed vector is used, not
+    the whole great circle.

@@ -38,6 +38,19 @@ steps:
   title: The colouring
   after:
   - s2
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: Neighbours must differ, so the colour of one vertex forces the colours along every walk. A vertex gets
+    its colour from the parity of a walk to it, and without odd cycles no two walks disagree.
+  distance: 1
+  span:
+  - s3
+- atom: tech.choose-an-extremal-object
+  citation: Among the closed walks of odd length a shortest one is taken. If it met a vertex twice, it would fall
+    into two closed walks, and one of them would be odd and shorter. So it is a cycle.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Graphs/Bipartite.lean
   declaration: Arche.Lessons.Graphs.Bipartite.coloring

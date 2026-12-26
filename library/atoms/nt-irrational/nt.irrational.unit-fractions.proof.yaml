@@ -1,0 +1,65 @@
+id: nt.irrational.unit-fractions.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Positive integers cannot fall for ever
+gist: If the sum is rational, the rests multiplied by a common denominator are positive integers that never increase,
+  so they are constant in the end.
+body: |-
+  *The argument*
+
+  Let $R_n=\sum_{k\ge n}\frac1{a_k}$.
+
+  *Step 1.* We have $R_n\le\frac1{a_n-1}$ for all $n$, and equality holds if the rule holds exactly from $n$ on. The hypothesis says $a_{k+1}-1\ge a_k(a_k-1)$. So
+  $$\frac1{a_k}=\frac1{a_k-1}-\frac1{a_k(a_k-1)}\le\frac1{a_k-1}-\frac1{a_{k+1}-1},$$
+  with equality if the rule holds exactly at $k$. Add over $k\ge n$. The numbers $a_k$ tend to infinity, since $a_{k+1}-a_k\ge(a_k-1)^2\ge1$. So the sum on the right is $\frac1{a_n-1}$. In particular the sum of the series is finite.
+
+  *Step 2.* If the sum is $\frac pq$ with integers $p,q\ge1$, then $N_n=q\,a_1\cdots a_{n-1}R_n$ is a positive integer for all $n$, and $N_{n+1}\le N_n$. It is an integer, because $R_n=\frac pq-\sum_{k<n}\frac1{a_k}$. From $R_{n+1}=R_n-\frac1{a_n}$ we get
+  $$N_{n+1}-N_n=q\,a_1\cdots a_{n-1}\bigl(a_nR_n-1-R_n\bigr)=q\,a_1\cdots a_{n-1}\bigl((a_n-1)R_n-1\bigr),$$
+  and by the first step this is not positive.
+
+  *Step 3.* If the sum is rational, then the rule holds exactly from some place on. Positive integers cannot decrease infinitely often. So there is an $m$ with $N_{n+1}=N_n$ for all $n\ge m$, that is, $R_n=\frac1{a_n-1}$. For $n\ge m$ therefore
+  $$\frac1{a_n}=R_n-R_{n+1}=\frac1{a_n-1}-\frac1{a_{n+1}-1}.$$
+  So $\frac1{a_{n+1}-1}=\frac1{a_n(a_n-1)}$, and $a_{n+1}=a_n^2-a_n+1$.
+
+  *Step 4.* If the rule holds exactly from $m$ on, then the sum is rational. By the first step it is $\sum_{k<m}\frac1{a_k}+\frac1{a_m-1}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.unit-fractions
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $R_n\le\frac1{a_n-1}$ for all $n$, and equality holds if the rule holds exactly from $n$ on.
+  title: A bound for the rests
+- id: s2
+  output: If the sum is $\frac pq$ with integers $p,q\ge1$, then $N_n=q\,a_1\cdots a_{n-1}R_n$ is a positive integer
+    for all $n$, and $N_{n+1}\le N_n$.
+  title: Integers that do not increase
+  after:
+  - s1
+- id: s3
+  output: If the sum is rational, then the rule holds exactly from some place on.
+  title: In the end the rule holds exactly
+  after:
+  - s2
+- id: s4
+  output: If the rule holds exactly from $m$ on, then the sum is rational.
+  title: The converse
+  after:
+  - s1
+hypotheses:
+- hypothesis: the denominators grow at least by the rule
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/UnitFractions.lean
+  declaration: Arche.Lessons.Next.N5Irrational.UnitFractions.unitFractions
+  scope: 'For integers a_n ≥ 2 with a_(n+1) ≥ a_n² - a_n + 1, indexed from 0 instead of 1: the series converges,
+    and its sum is rational if and only if the rule holds with equality from some place on. The four steps of the
+    prose, with the bound 1/(a_n - 1) for the rests, the non-increasing positive integers q·a_1⋯a_(n-1)·R_n, and
+    the value of the sum in the converse. The example of the statement, that the sum of 1/2^(2^n) is irrational,
+    is proved from it as UnitFractions.towers.'

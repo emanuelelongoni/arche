@@ -29,6 +29,12 @@ annotations:
   - '[[grp.foundations.inverse-of-product]].'
   packaging:
   - A chain of equalities.
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The inverse of $ab$ is $ab$ itself, since every element is its own inverse. By the rule for products
+    it is also $b^{-1}a^{-1}=ba$. So $ab=ba$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.involution
   capability: apply

@@ -1,0 +1,59 @@
+id: fld.reach.eg-ladders
+kind: example
+cluster: fld-reach
+status: draft
+title: Two ladders in an alley
+gist: The width of an alley in which two ladders cross at a given height leads to an equation of degree 4, and ruler
+  and compass cannot find it.
+body: |-
+  *The equation*
+
+  An alley has two vertical walls. A ladder of length $3$ stands at the foot of the left wall and leans against the right wall at the height $A$. A ladder of length $2$ stands at the foot of the right wall and leans against the left wall at the height $B$. They cross at the height $1$. How wide is the alley?
+
+  Let $w$ be the width. Then $A^2+w^2=9$ and $B^2+w^2=4$, so $A^2-B^2=5$. Let the crossing have the distance $tw$ from the left wall. Then $1=tA=(1-t)B$, so $\frac1A+\frac1B=1$. This gives $A>1$ and $B=\frac A{A-1}$. Insert this into $A^2-B^2=5$ and multiply by $(A-1)^2$. The result is
+  $$A^4-2A^3-5A^2+10A-5=0 .$$
+  For $A>1$ the number $A^2-\left(\frac A{A-1}\right)^2$ increases with $A$. So there is only one solution, $A=2.7357\ldots$, and the width is $w=\sqrt{9-A^2}=1.2311\ldots$
+
+  *The test*
+
+  With $a=-2$, $b=-5$, $c=10$ and $d=-5$ the cubic of [[fld.reach.quartic-test]] is
+  $$g=Y^3+5Y^2+20 .$$
+  A rational root would be an integer that divides $20$. It would be negative, since $g>0$ for $Y\ge0$. But $g$ has the values $24$, $32$, $36$, $20$, $-480$ and $-5980$ at $-1,-2,-4,-5,-10,-20$. So $g$ has no rational root. The number $A$ is irrational, because a rational root would be one of $\pm1$, $\pm5$, and the values there are $-1$, $-17$, $295$ and $695$. So $A$ cannot be constructed.
+
+  The polynomial of $A$ is irreducible, and $A$ has degree $4$, a power of $2$. For it has no rational root, and a factorisation into two rational quadratic polynomials would give $g$ a rational root, as the first step of [[fld.reach.quartic-test.proof]] shows.
+
+  *The width*
+
+  If $w$ could be constructed, then so could $A=\sqrt{9-w^2}$. So no ruler and compass can find the width of the alley from the unit of length.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.quartic-test
+  capability: apply
+  reason: A cubic without rational root forbids the irrational real roots.
+- atom: fld.reach.quartic-test.proof
+  capability: apply
+  reason: A factorisation into quadratic polynomials gives a root of the cubic.
+- atom: fld.draw.arithmetic
+  capability: apply
+  reason: The height is found from the width by a square root.
+relations:
+- relation: illuminates
+  target: fld.reach.quartic-test
+  reason: A length of degree 4 that no drawing reaches.
+parts:
+- id: the-equation
+  title: The equation
+- id: the-test
+  title: The test
+- id: the-width
+  title: The width
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/Ladders.lean
+  declaration: Arche.Lessons.Next.N3Reach.Ladders.ladders
+  scope: The two ladders are segments in the plane with a common point at height 1. Proved are all equations of
+    the prose for every solution, that A^2-(A/(A-1))^2 increases for A>1, existence and uniqueness of the solution
+    with 2.7357<A<2.7358 and 1.2311<w<1.2312, the cubic with its six values and no rational root, the irrationality
+    of A, and that neither A nor w is constructible. The remark that the polynomial of A is irreducible is not formalised.

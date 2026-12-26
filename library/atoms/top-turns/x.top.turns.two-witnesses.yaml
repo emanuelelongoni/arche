@@ -1,0 +1,31 @@
+id: x.top.turns.two-witnesses
+kind: problem
+cluster: top-turns
+status: draft
+title: Two witnesses, turns and roots
+gist: Some loops around two nails are told apart by their numbers of turns and not by the roots of the cubic, others
+  by the roots and not by the turns.
+body: |-
+  Let $X=\mathbb C\setminus\{2,-2\}$ with the loops $a$ and $b$ at $0$ and $\gamma=a\cdot b\cdot\overline a\cdot\overline b$ as in [[top.turns.two-nails]]. Along a loop at $0$ follow the three roots of $z^3-3z=w$ that begin at $0,\sqrt3,-\sqrt3$. Their ends are a permutation of these three numbers.
+
+  (a) Show that homotopic loops at $0$ give the same permutation. Which permutations occur?
+
+  (b) Show that $a\cdot a$ gives the permutation that moves nothing, but is not homotopic to a constant loop.
+
+  (c) Show that $(a\cdot b)\cdot a$ and $(b\cdot a)\cdot b$ give the same permutation. Are they homotopic?
+
+  (d) Let $f(w)=\bigl(\frac{w-2}{|w-2|},\frac{w+2}{|w+2|}\bigr)$, a map from $X$ to the torus $S^1\times S^1$. Show that $f\circ\gamma$ is homotopic to a constant loop in the torus. Conclude that $f_*:\pi_1(X,0)\to\pi_1(S^1\times S^1,f(0))$ is not injective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.turns.two-nails
+  capability: read
+  reason: The two loops and what they do to the roots.
+exercises:
+- atom: top.turns.two-nails
+  capability: apply
+- atom: top.loops.topological-group
+  capability: apply
+cue: hinted

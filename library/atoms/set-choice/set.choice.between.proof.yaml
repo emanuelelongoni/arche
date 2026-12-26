@@ -1,0 +1,47 @@
+id: set.choice.between.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Walk through finite lists of choices
+gist: A relation between short and longer lists turns independent choices into dependent ones.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $c$ be the choice function. Take some $x_0\in X$, and let $x_{n+1}=c(\{y:x_n\mathrel Ry\})$. These sets are not empty. This defines the sequence by recursion.
+
+  *Step 2.* Part (b) holds. Let $X_0,X_1,\ldots$ be non-empty sets. Let $T$ be the set of all finite lists $(x_0,\ldots,x_{k-1})$ with $k\ge0$ and $x_j\in X_j$. For $s,t\in T$ let $s\mathrel Rt$ mean that $t$ is $s$ with one more entry at the end. As the sets $X_k$ are not empty, every list can be continued in this way. By dependent choice there are lists $t_0,t_1,t_2,\ldots$, each longer by one entry than the one before. All of them are beginnings of one endless sequence $x_0,x_1,x_2,\ldots$, and $x_n\in X_n$ for all $n$. $\blacksquare$
+
+  *Remarks*
+
+  Neither implication can be reversed. This is quoted: if the usual axioms without choice are consistent, they do not prove that countable choice implies dependent choice, or that dependent choice implies the axiom of choice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.between
+requires:
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: The axiom of choice gives a choice function on the non-empty subsets of every set.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: From all choices to a walk
+- id: s2
+  output: Part (b) holds.
+  title: From a walk to a list of choices
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Between.lean
+  declaration: Arche.Lessons.Next.N8Choice.Between.between
+  scope: 'Part (a) for one set X with a choice function on its non-empty subsets, its consequence "choice implies
+    dependent choice", and part (b) "dependent choice implies countable choice", for the sets of one universe, by
+    the steps of the prose: the sequence x_{n+1} = c({y : x_n R y}), and dependent choice applied to the finite
+    lists ordered by "one more entry at the end". Lean''s logic contains the axiom of choice, so in general it cannot
+    certify that a proof avoids it; each principle is an explicit hypothesis, and in this file the axiom report
+    of Lean does not list the axiom of choice either. The quoted remark that neither implication can be reversed
+    is not formalised.'

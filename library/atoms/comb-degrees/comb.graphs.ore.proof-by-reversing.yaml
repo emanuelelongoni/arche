@@ -1,0 +1,56 @@
+id: comb.graphs.ore.proof-by-reversing
+kind: proof
+cluster: comb-degrees
+status: draft
+title: Turn an arc of the circle
+gist: Put all vertices in a circle and turn one arc after another, so that each time there are fewer neighbours
+  in the circle who are not neighbours in the graph.
+body: |-
+  *The idea*
+
+  Let the guests sit down in any order, and repair the circle. This gives a method and not only a contradiction.
+
+  *The argument*
+
+  Put all vertices in a circle. A place between two vertices next to each other in the circle is *bad* if they are not neighbours in $G$.
+
+  *Step 1.* If there is a bad place, number the vertices along the circle as $v_1,\ldots,v_n$ such that it lies between $v_n$ and $v_1$; then there is an $i$ with $2\le i\le n-2$ such that $v_1v_{i+1}$ and $v_iv_n$ are edges. Among the numbers $i=1,\ldots,n-1$ there are $d(v_1)$ for which $v_{i+1}$ is a neighbour of $v_1$, and $d(v_n)$ for which $v_i$ is a neighbour of $v_n$. Together these are at least $n$, so some $i$ has both properties. Since $v_1$ and $v_n$ are not neighbours, $i\ne1$ and $i\ne n-1$.
+
+  *Step 2.* The circle
+  $$v_1,\ v_{i+1},\ v_{i+2},\ \ldots,\ v_n,\ v_i,\ v_{i-1},\ \ldots,\ v_2$$
+  has fewer bad places. The arc from $v_2$ to $v_i$ has been turned and put behind $v_n$. In the circle this is the same as turning the arc from $v_1$ to $v_i$ in its place. The places between $v_n$ and $v_1$ and between $v_i$ and $v_{i+1}$ have disappeared, and the first of them was bad. The new places between $v_1$ and $v_{i+1}$ and between $v_n$ and $v_i$ are not bad. All others are as before.
+
+  *Step 3.* Parts (a) and (b) hold. The number of bad places is at most $n$ in the beginning, and each turn makes it smaller. After at most $n$ turns there is no bad place, and the circle is a cycle through all vertices. In (b) any two degrees have at least the sum $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.graphs.ore
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a bad place, number the vertices along the circle as $v_1,\ldots,v_n$ such that it lies between
+    $v_n$ and $v_1$; then there is an $i$ with $2\le i\le n-2$ such that $v_1v_{i+1}$ and $v_iv_n$ are edges.
+  title: A bad place
+- id: s2
+  output: The circle $v_1,\ v_{i+1},\ v_{i+2},\ \ldots,\ v_n,\ v_i,\ v_{i-1},\ \ldots,\ v_2$.
+  title: Turn the arc
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The end
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Rounds.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Rounds.reversing
+  scope: 'Both parts, by the steps of the prose: a circle is a list without repetition that contains all vertices,
+    it is numbered so that a bad place lies between the last vertex and the first, the count of the two degrees
+    gives the place i, and the turned circle has fewer bad places. The method is stated too: from any circle at
+    most n turns, each with fewer bad places, lead to a circle without a bad place. Nothing is taken from the certificate
+    of the other proof.'

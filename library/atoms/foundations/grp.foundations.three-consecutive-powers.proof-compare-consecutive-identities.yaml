@@ -47,6 +47,17 @@ annotations:
   - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The power $(ab)^{n+1}$ is computed once from the law at n and once from the law at n + 1. Comparing
+    the two and cancelling gives $b^na=ab^n$.
+  distance: 1
+  span: whole
+- atom: tech.compute-one-thing-in-two-ways
+  citation: $(ab)^{n+1}$ is $a^nb^nab$ by the law at n, and $a^{n+1}b^{n+1}$ by the law at n + 1. What is left after
+    cancelling is $b^na=ab^n$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

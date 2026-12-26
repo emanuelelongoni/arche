@@ -1,0 +1,113 @@
+id: tech.compare-with-a-known-one
+kind: technique
+cluster: techniques
+status: draft
+title: Compare with a known one
+gist: Put something simple beside the complicated thing, on the side that helps. What is known about the simple one then
+  decides.
+body: |-
+  *What one sees*
+
+  There is a sum, an integral, a probability or a function that one cannot compute. But its exact value is not what is asked. The question is whether it is finite, whether it tends to $0$, or whether it passes every bound. For $\frac1{2+1}+\frac1{4+2}+\frac1{8+3}+\cdots$, with the terms $\frac1{2^n+n}$, no formula comes to mind. But each term is smaller than $\frac1{2^n}$, and these numbers have the sum $1$.
+
+  *The move*
+
+  (a) Decide what you expect. To show that something is small or finite, you need a simple thing that is larger. To show that it is large, you need one that is smaller. To find an exact value, you need one on each side.
+
+  (b) Find the simple thing.
+
+  (c) Prove the inequality, at every place where it is used.
+
+  (d) Add, multiply or integrate the inequalities, and use what is known about the simple thing.
+
+  Step (b) is the hard one. One can replace all terms of a block by the largest or by the smallest of them, a function by a step or by a constant, and a factor $1-x$ by $e^{-x}$, which is never smaller. The simple thing must be one about which something is known: a geometric series, the harmonic series, an exponential function. In (d) check the signs. Inequalities may be multiplied if all numbers in them are at least $0$. For series the move is a theorem, [[ana.series.comparison-test]].
+
+  *The same move in different places*
+
+  | | The complicated thing | The simple one beside it | What follows |
+  |---|---|---|---|
+  | [[ana.series.harmonic.proof-by-blocks|The harmonic series]] | the $2^k$ terms after $\frac1{2^k}$ | smaller: $2^k$ times $\frac1{2^{k+1}}$, which is $\frac12$ | the sums pass every bound |
+  | [[prob.finite.markov-chebyshev.proof|How often a quantity is large]] | a random $X\ge0$ | smaller: $a$ where $X\ge a$, and $0$ elsewhere | $X\ge a$ has at most the probability $\frac{E(X)}a$ |
+  | [[nt.primes.infinite.proof-harmonic-series|There are infinitely many primes]] | the sums $1+\frac12+\cdots+\frac1N$ | larger, if the primes were finitely many: one fixed product over them | a contradiction, by the first row |
+  | [[nt.computation.collision.proof|Until a random map repeats a value]] | the probability $(1-\frac1n)\cdots(1-\frac kn)$ | larger: $e^{-k^2/2n}$ | on average at most $1+\sqrt{\pi n/2}$ different values |
+  | [[geo.riemannian.distance.proof|Distances in a curved space]] | the length of a curve near a point | on both sides: constants times its length on a flat map | both ways to measure give the same open sets |
+  | [[logic.diagonal.ackermann.proof|What nested loops can compute]] | any primitive recursive function $f$ | larger: one row $A(m,\cdot)$ of Ackermann's function | $A(n,n)$ is not primitive recursive |
+
+  The simple thing need not be a good approximation. The function $A(m,\cdot)$ can be far larger than $f$, and this does no harm. Only two points count: it lies on the right side, and one knows something about it.
+
+  *Where it fails*
+
+  *On the wrong side one learns nothing.* For $n\ge1$ both $\frac1{n^2}$ and $\frac1{2n}$ are at most $\frac1n$. The sum of the first numbers is finite, and the sum of the second is not. To be smaller than something with an infinite sum says nothing.
+
+  *The signs may spoil the addition.* Let $a_n=-1$ and $b_n=0$ for all $n$. Then $a_n\le b_n$, and $\sum b_n$ converges, but $\sum a_n$ does not. The comparison has to be made for $\lvert a_n\rvert$.
+
+  *What is known may answer another question.* Let $X_n$ be $n^2$ with probability $\frac1n$, and $0$ otherwise. The mean is $n$, and it grows beyond every bound. But the probability that $X_n$ is not $0$ is $\frac1n$. The inequality in the second row bounds a probability from above. A large mean does not bound it from below. The same happens when one counts figures in random graphs, see [[prob.graphs.false-expectation.witness]].
+
+  *Not the same*
+
+  Ask whether the second thing must be near or only on one side. If it must be near, see [[tech.go-through-a-third-point]]. If both sides of the inequality are given and only the proof is missing, see [[tech.let-the-derivative-judge]] and [[tech.a-square-is-never-negative]]. If a few terms do not obey the estimate, treat them alone: [[tech.split-into-few-and-small]].
+
+  *Try it*
+
+  - [[ana.series.basel]]: some of the proofs put each $\frac1{x^2}$ between two expressions with a sine or a cotangent. These look harder. Why are they easier to add?
+  - [[ana.series.radius]]: suppose that the terms are bounded at one point. What can stand beside the terms at a point nearer to $0$?
+  - [[ana.ineq.amgm]]: one of the proofs divides each number by the mean and then uses one inequality $n$ times. Which one, and why does the product on the other side become so simple?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.ineq.amgm
+- ana.series.basel
+- ana.series.comparison-test
+- ana.series.harmonic.proof-by-blocks
+- ana.series.radius
+- geo.riemannian.distance.proof
+- logic.diagonal.ackermann.proof
+- nt.computation.collision.proof
+- nt.primes.infinite.proof-harmonic-series
+- prob.finite.markov-chebyshev.proof
+- prob.graphs.false-expectation.witness
+- tech.a-square-is-never-negative
+- tech.go-through-a-third-point
+- tech.let-the-derivative-judge
+- tech.split-into-few-and-small
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.compare-with-a-known-one
+  name: Compare with a known one
+  cue: The thing itself is complicated, but something simpler is certainly larger, or certainly smaller.
+  move: Put something simple beside the complicated thing, on the side that helps. What is known about the simple one
+    then decides.
+  near:
+  - tech.go-through-a-third-point
+  - tech.split-into-few-and-small
+  - tech.let-the-derivative-judge
+  - tech.a-square-is-never-negative
+relations:
+- relation: confusable-with
+  target: tech.go-through-a-third-point
+  reason: There the third thing has to be close to both others. Here the simple thing may be far away, if only it lies
+    on the right side.
+- relation: confusable-with
+  target: tech.split-into-few-and-small
+  reason: There different terms need different arguments. Here one estimate is used for all of them.
+- relation: confusable-with
+  target: tech.let-the-derivative-judge
+  reason: There two expressions are given, and one has to show which is larger. Here one of the two has to be invented.
+- relation: confusable-with
+  target: tech.a-square-is-never-negative
+  reason: There an inequality is found by writing a difference as a square. It is one way to prove the inequality that
+    is needed here.

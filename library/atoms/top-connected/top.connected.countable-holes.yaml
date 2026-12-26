@@ -1,0 +1,30 @@
+id: top.connected.countable-holes
+kind: statement
+cluster: top-connected
+status: draft
+title: Countably many holes do not stop a walker in the plane
+gist: Two points outside a countable set are joined by a path of two segments that avoids the set, so a continuous
+  height takes each value in between at uncountably many places.
+body: |-
+  Let $n\ge2$.
+
+  (a) Let $D\subseteq\mathbb R^n$ be countable, and let $p\ne q$ be points of $\mathbb R^n\setminus D$. Then there is a point $m$ such that the segments from $p$ to $m$ and from $m$ to $q$ contain no point of $D$. In particular $\mathbb R^n\setminus D$ is path connected.
+
+  (b) Let $f:\mathbb R^n\to\mathbb R$ be continuous, and let $c$ lie strictly between two values of $f$. Then $f$ takes the value $c$ at uncountably many points.
+
+  (c) No continuous map $\mathbb R^n\to\mathbb R$ is injective. So $\mathbb R^n$ is not homeomorphic to $\mathbb R$.
+
+  Countable includes finite and empty.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: The first part joins two points by a path.
+relations:
+- relation: illuminates
+  target: top.loops.plane-and-space
+  reason: For the line and the plane it is enough to remove points. For the plane and space one looks at loops around
+    a removed point.

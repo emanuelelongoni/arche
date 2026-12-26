@@ -37,6 +37,17 @@ annotations:
   - '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the totient identity.'
   packaging:
   - Direct; inclusion and exclusion, then two corollaries.
+techniques:
+- atom: tech.count-with-zero-and-one
+  citation: For a number a with t of the primes of n as divisors, the signed sum over sets of these primes is $(1-1)^t$.
+    It is 1 if a is coprime to n and 0 if not, so adding over a counts $\varphi(n)$.
+  distance: 1
+  span: whole
+- atom: tech.exchange-the-order
+  citation: The signed sum over sets S of primes counts the multiples of $e_S$ up to n. Summing first over S for
+    each fixed number a makes the inner sum 1 or 0.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.totient
   capability: apply

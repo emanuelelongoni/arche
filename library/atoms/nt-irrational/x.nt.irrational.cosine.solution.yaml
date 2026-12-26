@@ -1,0 +1,58 @@
+id: x.nt.irrational.cosine.solution
+kind: solution
+cluster: nt-irrational
+status: draft
+title: The terms alternate and decrease
+gist: What is missing is not zero because the terms alternate in sign and decrease strictly.
+body: |-
+  *The answer*
+
+  (a) What is missing after $\frac1{(2m)!}$ has the sign of the next term, and it is smaller than this term. (b) What is missing, multiplied by $(2m)!$, tends to infinity in absolute value, so it is not less than $1$ for any large $m$.
+
+  *The argument*
+
+  *Step 1.* For $m\ge1$ let $R_m=(2m)!\sum_{k>m}\frac{(-1)^k}{(2k)!}$. Then $0<|R_m|<\frac1{(2m+1)(2m+2)}$. The terms alternate in sign, and their absolute values decrease strictly to $0$. So the sum has the sign of the first term, it is not $0$, and it is smaller than the first term, which is $\frac1{(2m+1)(2m+2)}$ in absolute value.
+
+  *Step 2.* The number $\cos1$ is irrational. Suppose that $\cos1=\frac pq$ with integers $p$ and $q\ge1$, and take $m=q$. Then $(2m)!\cos1$ is an integer, and so is $(2m)!\sum_{k\le m}\frac{(-1)^k}{(2k)!}$. So $R_m$ is an integer. By the first step $0<|R_m|<1$, a contradiction.
+
+  *Step 3.* For $\cos3$ the first step fails. The first missing term, multiplied by $(2m)!$, is $\frac{3^{2m+2}}{(2m+1)(2m+2)}$ in absolute value, and this tends to $\infty$. The next term is smaller by the factor $\frac9{(2m+3)(2m+4)}$, so what is missing is almost as large. $\blacksquare$
+
+  *Remarks*
+
+  That $\cos3$ is irrational too follows from [[nt.transc.values]]. The proof with an integral can be adapted as well.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.irrational.cosine
+relations:
+- relation: uses
+  target: nt.transc.values
+  reason: A remark uses that cosines of algebraic numbers other than zero are transcendental.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $m\ge1$ let $R_m=(2m)!\sum_{k>m}\frac{(-1)^k}{(2k)!}$.
+  title: What is missing
+- id: s2
+  output: The number $\cos1$ is irrational.
+  title: The cosine is irrational
+  after:
+  - s1
+- id: s3
+  output: For $\cos3$ the first step fails.
+  title: The number three
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/Cosine.lean
+  declaration: Arche.Lessons.Next.N5Irrational.Cosine.cosine
+  scope: (a) The sign of what is missing and the bound of step 1 for m ≥ 1, and the irrationality of cos 1 with
+    m = q, as in the prose; the bounds for alternating sums with decreasing terms are Mathlib's. (b) For cos 3 the
+    first missing term times (2m)! is 3^(2m+2)/((2m+1)(2m+2)) and tends to infinity, the next is smaller by the
+    factor 9/((2m+3)(2m+4)), and what is missing, divided by the first missing term, tends to 1, so it is not less
+    than 1 for any large m. The remark that cos 3 is irrational is not formalised.

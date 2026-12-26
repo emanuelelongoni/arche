@@ -1,0 +1,45 @@
+id: geo.incidence.crossing.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: A random part again
+gist: The proof of the crossing lemma is repeated, and one sees that it uses four different ends for each pair and
+  nothing else.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $U$ be a set of vertices with $e_U$ edges of $G$ between them, and let $x_U$ be the number of pairs of $X$ with both edges among these; then $x_U\ge e_U-3|U|$. Remove from each of the $x_U$ pairs one edge. At least $e_U-x_U$ edges are left, and no pair of $X$ is left among them. By the hypothesis $e_U-x_U\le3|U|$. If $U$ is the set of all vertices, this is (a).
+
+  *Step 2.* Part (b) holds. Let $p=\frac{4n}e\le1$. Put each vertex into $U$ with the probability $p$, independently of the others. The mean of $|U|$ is $pn$. An edge is counted in $e_U$ if both its ends are in $U$, so the mean of $e_U$ is $p^2e$. A pair of $X$ has four different ends, so the mean of $x_U$ is $p^4|X|$. Take the mean on both sides of the first step. This gives $p^4|X|\ge p^2e-3pn$, so
+  $$|X|\ge\frac e{p^2}-\frac{3n}{p^3}=\frac{e^3}{16n^2}-\frac{3e^3}{64n^2}=\frac{e^3}{64n^2}.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.crossing
+relations:
+- relation: same-idea-as
+  target: comb.probabilistic.crossing.proof
+  reason: The weak bound is applied to a random part.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $U$ be a set of vertices with $e_U$ edges of $G$ between them, and let $x_U$ be the number of pairs
+    of $X$ with both edges among these; then $x_U\ge e_U-3|U|$.
+  title: The weak bound
+- id: s2
+  output: Part (b) holds.
+  title: The strong bound
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/Crossing.lean
+  declaration: Arche.Lessons.Next.N10Incidence.Crossing.crossing
+  scope: 'Both parts, for a finite simple graph and a finite set X of unordered pairs of its edges without a common
+    end, with the hypothesis on U and F exactly as in the atom. The proof follows the two steps of the prose: one
+    edge is removed from each of the x_U pairs, then the means of |U|, e_U and x_U are taken for a random set U
+    with p = 4n/e. The means of random sets are imported from the folder of comb.probabilistic.crossing; its theorem
+    is not used.'

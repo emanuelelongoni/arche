@@ -28,6 +28,14 @@ body: |-
   *Step 4.* The nonunits form the ideal $M$. Assume the complement test and suppose that a nonunit $x$ lies outside $M$. Write $1=m+rx$ as in the enlargement calculation. The product $rx$ cannot be a unit. Otherwise $(rx)v=1$ would give $x(rv)=1$ by commutativity, contradicting the choice of $x$. The complement test now makes
   $$1-rx=m$$
   a unit. But $m$ belongs to the proper ideal $M$, which contains no unit by [[ring.local.nonunits.proof]]. Hence every nonunit belongs to $M$, and every member of $M$ is a nonunit. The ideal condition follows, completing the equivalence. $\blacksquare$
+techniques:
+- atom: tech.split-the-one
+  citation: The number 1 is written as a + (1 − a), and as m + rx with m in a maximal ideal M. If x is a nonunit
+    outside M, both parts of the second sum are nonunits, against the test for rx.
+  distance: 2
+  span:
+  - s2
+  - s4
 requires:
 - atom: ring.maximal.above
   capability: apply

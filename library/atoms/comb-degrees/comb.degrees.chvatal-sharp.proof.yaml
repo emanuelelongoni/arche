@@ -1,0 +1,39 @@
+id: comb.degrees.chvatal-sharp.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: A few points hold together too many pieces
+gist: If i points are joined to everything and i others only to these, then without the i points the graph falls
+  into i + 1 pieces, and a cycle would fall into at most i.
+body: |-
+  *The argument*
+
+  Let $A$, $B$ and $C$ be sets without common elements, with $i$, $i$ and $n-2i\ge1$ elements. Join each vertex of $A$ to all other vertices, and join any two vertices of $C$.
+
+  *Step 1.* The ordered degrees of this graph are $i$, taken $i$ times, then $n-i-1$, taken $n-2i$ times, and then $n-1$, taken $i$ times, and they are at least as large as the given numbers. A vertex of $B$ has only the $i$ neighbours in $A$. A vertex of $C$ has $i+(n-2i-1)=n-i-1$ neighbours, and $i\le n-i-1$. A vertex of $A$ has $n-1$. For $j\le i$ we have $d_j\le d_i\le i$. For $i<j\le n-i$ we have $d_j\le d_{n-i}\le n-i-1$. The others are at most $n-1$.
+
+  *Step 2.* There is no cycle through all vertices. Remove the $i\ge1$ vertices of $A$. A cycle through all vertices would fall into at most $i$ pieces, each of them connected. But the rest of the graph has $i+1$ components, the $i$ vertices of $B$ and the set $C$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.chvatal-sharp
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The ordered degrees of this graph are $i$, taken $i$ times, then $n-i-1$, taken $n-2i$ times, and then
+    $n-1$, taken $i$ times, and they are at least as large as the given numbers.
+  title: The graph and its degrees
+- id: s2
+  output: There is no cycle through all vertices.
+  title: No round trip
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Chvatal.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Chvatal.sharp
+  scope: The full statement for integers d_j, with the graph of the prose on the vertices 0,...,n-1 and its ordered
+    degrees given by the formula of step 1. The pieces after the removal of A are counted by a function that is
+    constant along the remaining edges and has i+1 values, while a cycle through all vertices allows at most i.

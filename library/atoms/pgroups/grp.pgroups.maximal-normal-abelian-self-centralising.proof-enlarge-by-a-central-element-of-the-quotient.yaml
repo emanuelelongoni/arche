@@ -37,17 +37,17 @@ source:
   last: 319
 cited_uses:
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.homs.n-over-c]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.homs.n-over-c]].'
 - atom: grp.homs.n-over-c
-  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.homs.n-over-c]].'
 - atom: grp.pgroups.normal-meets-centre
-  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
+  citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
+    [[grp.homs.n-over-c]].'
 proves: grp.pgroups.maximal-normal-abelian-self-centralising
 scope_review: reconciled
 references:
@@ -79,3 +79,11 @@ requires:
 - atom: grp.homs.n-over-c
   capability: apply
   reason: Once the centraliser equals A, conjugation embeds G modulo A into its automorphism group.
+lean:
+  path: lean/Arche/Lessons/PGroups/MaximalNormalAbelianInPGroups.lean
+  declaration: Arche.Lessons.PGroups.MaximalNormalAbelianInPGroups.enlarge_by_a_central_element
+  scope: 'Existence and statements 1 to 3 for a finite p-group, and the converse for an arbitrary group. Statement
+    1 follows the prose: an element of the centraliser outside A that is central modulo A is adjoined to A. That
+    step is a lemma already in the library, proved for nilpotent groups and applied here to p-groups; existence
+    comes from Zorn''s lemma instead of finiteness. Statement 2 comes from the conjugation action, whose kernel
+    is the centraliser.'

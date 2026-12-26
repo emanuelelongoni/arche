@@ -30,19 +30,25 @@ references:
 - grp.sylow.frattini-argument
 annotations:
   uses_note:
-  - '[[grp.nilpotent.normaliser-condition]], [[grp.sylow.first-facts]], [[grp.sylow.frattini-argument]],
-    and the Steps of the normaliser proof named above.'
+  - '[[grp.nilpotent.normaliser-condition]], [[grp.sylow.first-facts]], [[grp.sylow.frattini-argument]], and the
+    Steps of the normaliser proof named above.'
   packaging:
-  - A cycle of implications; the step (d) $\Rightarrow$ (e) by contradiction, with the same extremal choice
-    as in the normaliser proof.
+  - A cycle of implications; the step (d) $\Rightarrow$ (e) by contradiction, with the same extremal choice as in
+    the normaliser proof.
 requires:
 - atom: grp.sylow.first-facts
   capability: apply
   reason: A Sylow subgroup of G remains a Sylow subgroup of any subgroup containing it.
 - atom: grp.sylow.frattini-argument
   capability: apply
-  reason: A normal maximal subgroup containing a Sylow normaliser would, together with that normaliser,
-    generate G.
+  reason: A normal maximal subgroup containing a Sylow normaliser would, together with that normaliser, generate
+    G.
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
   reason: A subgroup is normal exactly when its normaliser is the whole group.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SevenCharacterisations.lean
+  declaration: Arche.Lessons.Nilpotent.SevenCharacterisations.frattiniArgumentOnAMaximalSubgroup
+  scope: 'The whole statement: in a finite group whose maximal subgroups are all normal, every Sylow subgroup is
+    normal. As in the prose, a proper subgroup M of largest order containing N_G(P) is maximal, and the Frattini
+    argument (taken from Mathlib) gives G = M N_G(P) = M, a contradiction.'

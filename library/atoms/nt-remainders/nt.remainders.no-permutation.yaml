@@ -1,0 +1,23 @@
+id: nt.remainders.no-permutation
+kind: statement
+cluster: nt-remainders
+status: draft
+title: Polynomials that must repeat a value
+gist: If the degree of a polynomial is at least two and divides q minus one, then the polynomial does not permute
+  the field with q elements.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $f\in F[X]$ be a polynomial of degree $d\ge2$. If $d$ divides $q-1$, then there are $x\ne y$ in $F$ with $f(x)=f(y)$.
+
+  So no polynomial of degree $3$ takes seven different values modulo $7$. The hypothesis cannot be left out. Modulo $5$ the values of $X^3$ are $0,1,3,2,4$. Modulo $7$ the polynomial $X^4+3X$ takes the values $0,4,1,6,2,3,5$ for $0,1,\ldots,6$. Here $3$ does not divide $4$, and $4$ does not divide $6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The hypothesis is about the degree.
+relations:
+- relation: uses
+  target: nt.remainders.value-sum
+  reason: A power of the polynomial has a nonzero sum of values, which a permutation excludes.

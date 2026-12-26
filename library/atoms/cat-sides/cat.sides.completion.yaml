@@ -1,0 +1,30 @@
+id: cat.sides.completion
+kind: statement
+cluster: cat-sides
+status: draft
+title: An order knows its gaps
+gist: The sets that come back when one asks for upper bounds and then for lower bounds form the smallest complete
+  lattice around an ordered set.
+body: |-
+  Let $P$ be a partially ordered set. For $A\subseteq P$ let $A^u$ be the set of all upper bounds and $A^l$ the set of all lower bounds of $A$ in $P$. Let $C(P)$ be the family of all $A\subseteq P$ with $(A^u)^l=A$, ordered by inclusion. For $x\in P$ let ${\downarrow}x=\{y\in P:y\le x\}$. An *embedding* $j$ of one ordered set in another is a map with $x\le x'\iff j(x)\le j(x')$.
+
+  (a) $C(P)$ is a complete lattice, and $x\mapsto{\downarrow}x$ is an embedding of $P$ in $C(P)$. It sends each supremum and each infimum that exists in $P$ to a supremum and an infimum in $C(P)$.
+
+  (b) Let $j$ be an embedding of $P$ in a complete lattice $L$. Then $A\mapsto\sup j(A)$ is an embedding of $C(P)$ in $L$, and it sends ${\downarrow}x$ to $j(x)$.
+
+  (c) If in (b) each element of $L$ is the supremum of a set of elements $j(x)$ and also the infimum of a set of such elements, then this embedding is an isomorphism of ordered sets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: Every subset of a complete lattice has a supremum and an infimum.
+- atom: alg.closure.from-relation
+  capability: read
+  reason: Asking for bounds and asking back is the case of the relation of order.
+relations:
+- relation: illuminates
+  target: alg.closure.eg-answers
+  reason: For the fractions one gets the real numbers with two ends.

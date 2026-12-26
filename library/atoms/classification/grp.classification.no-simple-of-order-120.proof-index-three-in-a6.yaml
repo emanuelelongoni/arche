@@ -47,6 +47,17 @@ annotations:
   packaging:
   - Contradiction.
 proves: grp.classification.no-simple-of-order-120
+techniques:
+- atom: tech.act-on-cosets
+  citation: A simple group of order $120$ would be a subgroup of index $3$ in $A_6$. Then $A_6$ would act on three
+    cosets, and the map to $S_3$ would have a kernel.
+  distance: 2
+  span: whole
+- atom: tech.list-the-possible-kernels
+  citation: The map from $A_6$ to $S_3$ cannot be injective, since $360>6$, and it is not trivial. So its kernel
+    would be a normal subgroup that the simple group $A_6$ does not have.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.coset-action
   capability: apply

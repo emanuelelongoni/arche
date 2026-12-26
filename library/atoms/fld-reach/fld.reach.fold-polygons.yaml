@@ -1,0 +1,24 @@
+id: fld.reach.fold-polygons
+kind: statement
+cluster: fld-reach
+status: draft
+title: Which polygons can be folded?
+gist: With folds the primes 2 and 3 are allowed in the degree, so the polygons with 7, 9, 13 and 19 sides can be
+  drawn, and the one with 11 sides cannot.
+body: |-
+  Let $n\ge3$. The regular polygon with $n$ sides can be drawn with ruler, compass and folds if and only if
+  $$\varphi(n)=2^a3^b\qquad\text{with }a,b\ge0 .$$
+
+  So the polygons with $7$, $9$, $13$ and $19$ sides can be drawn, and the smallest number of sides that cannot be reached is $11$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.fold
+  capability: read
+  reason: What can be reached with folds.
+relations:
+- relation: contrasts-with
+  target: geo.constructions.gauss-wantzel
+  reason: Without folds only the prime 2 is allowed.

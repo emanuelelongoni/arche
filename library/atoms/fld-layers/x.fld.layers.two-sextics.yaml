@@ -1,0 +1,32 @@
+id: x.fld.layers.two-sextics
+kind: problem
+cluster: fld-layers
+status: draft
+title: Two equations of degree six
+gist: Two polynomials that look alike are compared, and only for one of them the hidden part has elements above
+  the small field.
+body: |-
+  Calculate modulo $3$, with variables $s$ and $t$. For a finite extension $L/K$ let $S$ be the field of the elements that are separable over $K$, and let $P$ be the field of the elements that have an iterated third power in $K$.
+
+  (a) Let $K=\mathbb F_3(s)$ and $L=K(a)$ with $a^6+s\,a^3+1=0$. Find $S$ and $P$. Hint: look at $a+\frac1a$.
+
+  (b) Let $K=\mathbb F_3(s,t)$ and $L=K(a)$ with $a^6+s\,a^3+t=0$. Find $S$ and $P$.
+
+  (c) Is $L/K$ normal in (a)? And in (b)?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.layers.two-layers
+  capability: apply
+  reason: The field of the separable elements is found with one generator.
+- atom: fld.layers.false-below.witness
+  capability: adapt
+  reason: The argument with the squared quadratic equation is carried over to third powers.
+exercises:
+- atom: fld.layers.two-layers
+  capability: apply
+cue: hinted
+difficulty:
+- idea

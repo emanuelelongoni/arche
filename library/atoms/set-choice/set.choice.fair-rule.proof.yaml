@@ -1,0 +1,58 @@
+id: set.choice.fair-rule.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Turn the round table
+gist: If a vote can be turned without leaving anybody in place, no fair rule can name a winner.
+body: |-
+  *The argument*
+
+  *Step 1.* For $n=1,2,4$ there is a fair rule. One element is its own winner. Of two elements the chosen one is the winner. For four elements take the rule in Steps 1 and 2 of [[set.choice.pairs-to-four.proof]]. It speaks only of the numbers of votes and of the choice from a pair, and a bijection that carries one vote to another respects both.
+
+  *Step 2.* If a vote on $S$ is carried to itself by some bijections $S\to S$ that have no common fixed element, there is no fair rule for the number of elements of $S$. Each of these bijections would carry the winner to the winner, that is, leave it in place.
+
+  *Step 3.* For odd $n\ge3$ there is no fair rule. Seat the elements $0,1,\ldots,n-1$ at a round table, and choose from $\{x,y\}$ the element $x$ if $y$ is one of the $\frac{n-1}2$ next ones after $x$. For each pair this holds for exactly one of the two. Turning the table by one seat respects the vote and leaves nobody in place.
+
+  *Step 4.* For even $n\ge6$ there is no fair rule. Use two tables, with $3$ and with $n-3$ seats. Both numbers are odd and at least $3$. At each table choose as in Step 3. From two elements at different tables choose the one at the first table. Turning the first table respects the vote, and so does turning the second. Together the two turns leave nobody in place. $\blacksquare$
+
+  *Remarks*
+
+  For three elements the vote of Step 3 is the game of rock, paper and scissors.
+
+  This theorem does not prove that choices from triples cannot be derived from choices from pairs. It only excludes the natural way. That there is no other way is a theorem of set theory, which is quoted here: if the usual axioms without the axiom of choice are consistent, they stay consistent when one adds that there are choices from every family of pairs but not from every family of triples.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.fair-rule
+requires:
+- atom: set.choice.pairs-to-four
+  capability: read
+  reason: Its proof counts the votes in a set of four.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $n=1,2,4$ there is a fair rule.
+  title: Three rules
+- id: s2
+  output: If a vote on $S$ is carried to itself by some bijections $S\to S$ that have no common fixed element, there
+    is no fair rule for the number of elements of $S$.
+  title: An obstacle
+- id: s3
+  output: For odd $n\ge3$ there is no fair rule.
+  title: Odd numbers
+- id: s4
+  output: For even $n\ge6$ there is no fair rule.
+  title: Even numbers
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/FairRule.lean
+  declaration: Arche.Lessons.Next.N8Choice.FairRule.fair_rule
+  scope: 'The full equivalence for every n ≥ 1, by Steps 1 to 4: the rules for 1, 2 and 4 elements (the last is
+    the rule of set.choice.pairs-to-four.proof, shown to be respected by bijections), the obstacle of symmetries
+    without a common fixed element, one round table for odd n ≥ 3 and two tables with 3 and n−3 seats for even n
+    ≥ 6. A fair rule is a map defined for all votes on all sets with n elements of one universe. The remarks (rock,
+    paper and scissors, and the quoted independence theorem of set theory) are not formalised.'

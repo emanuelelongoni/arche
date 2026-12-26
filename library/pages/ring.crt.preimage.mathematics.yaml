@@ -90,3 +90,13 @@
     scope: For any n different primes there is a positive x such that the square of the i-th prime divides x + i for i =
       0, …, n − 1; hence for every n there is such a row of n consecutive positive integers. 548 is the smallest positive
       x with 4 | x, 9 | x + 1 and 25 | x + 2, so the first row for the squares in this order.
+- id: finite-pairs
+  place: the note beside the drills on more conditions
+  claim: Finitely many conditions x ≡ r_i mod m_i on an integer x have a common solution exactly when r_i ≡ r_j mod gcd(m_i,
+    m_j) for all i and j.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/PagesFieldsAndRemainders/Congruences.lean
+    declaration: Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences.finite_congruences
+    scope: Both directions, for every finite family of integers r_i and m_i, also with no condition at all, with modulus
+      0 (which prescribes the number itself) and with negative moduli.

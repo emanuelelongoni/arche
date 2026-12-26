@@ -65,6 +65,12 @@ annotations:
   packaging:
   - Direct, with a construction that stops because $G$ is finite, and induction on $j$ for the uniqueness in part
     2.
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: From $\{e\}$ on, an element outside the subgroup reached so far is added, and this doubles the subgroup.
+    As $G$ is finite this stops, and it can stop only at $G$, so $|G|=2^k$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.exponent-two-abelian
   capability: apply

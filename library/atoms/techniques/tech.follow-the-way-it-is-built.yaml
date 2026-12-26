@@ -1,0 +1,111 @@
+id: tech.follow-the-way-it-is-built
+kind: technique
+cluster: techniques
+status: draft
+title: Follow the way it is built
+gist: Prove the claim for the simplest things, and show that each way of building hands it on.
+body: |-
+  *What one sees*
+
+  A claim is made about infinitely many things, which can be long and complicated: all formulas, all words, all figures that can be drawn. But all of them are built. One starts from a few simple ones, and there are only a few ways to make new ones from old ones. For example, in every expression made from numbers with $+$, $\cdot$ and brackets there are as many opening as closing brackets.
+
+  *The move*
+
+  (a) List the simplest things.
+
+  (b) List all the ways of building.
+
+  (c) Prove the claim for the simplest things.
+
+  (d) For each way of building, suppose the claim for the parts and prove it for the whole.
+
+  Then the claim holds for everything that is built. The step that takes thought is (d), and often only one of the ways is hard. This one shows which hypothesis is needed. If (d) does not go through, change the claim, not the list. Check that the list is complete: the claim is proved only for what these ways can reach.
+
+  *The same move in different places*
+
+  | | The simplest | The ways of building | What is handed on |
+  |---|---|---|---|
+  | [[set.numbers.laws.proof|$(k+m)+n=k+(m+n)$]] | $n=0$ | from $n$ to the next number | the equation, for this $n$ |
+  | [[comb.graphs.chromatic-polynomial.proof|Colouring a tree]] | one vertex | hang on a new vertex by one edge | with $n$ vertices there are $q(q-1)^{n-1}$ colourings with $q$ colours |
+  | [[grp.cosets.centre-from-generators.proof-induction-on-word-length|Is $z$ in the centre?]] | $e$ | multiply by a generator or its inverse | the element commutes with $z$ |
+  | [[logic.sentences.isomorphism.proof|Truth in two copies]] | equations and relations | $\land$, $\lor$, $\to$, $\forall$, $\exists$ | true in $M$ exactly if true for the copies in $N$ |
+  | [[ana.measure.regular.proof|Borel sets, for a finite measure]] | closed sets | complements and countable unions | nearly the same size as a closed set inside and an open one outside |
+  | [[fld.draw.forward.proof|Points drawn with ruler and compass]] | two given points | cut lines and circles with each other | coordinates reached from $\mathbb Q$ by arithmetic and square roots |
+
+  In the fourth row the hypotheses are used one at a time. That the map between the copies is one-to-one is used for equations, and that it is onto is used for $\forall$ and $\exists$. In the fifth row one need not know how a given Borel set was built. The sets with the property include the closed ones and are closed under the ways of building, and so all Borel sets are among them.
+
+  *Where it fails*
+
+  *One way of building may not hand the claim on.* In the lambda calculus terms are made from variables by forming functions and by applying one term to another. The term $\omega=\lambda x.xx$, which applies its argument to itself, is fully computed. But $\omega\omega$ becomes $\omega\omega$ again in each step, and it is never finished. So "it can be computed to the end" is not handed on by application. See [[logic.lambda.false-normal.witness]].
+
+  *The list may not reach everything.* In the group of the eight symmetries of a square let $s$ be a reflection and $r$ a quarter turn. The element $s$ commutes with $s$ and with $r^2$, and so with everything that is made from these two. But $rs\ne sr$, and $s$ is not in the centre. The elements $s$ and $r^2$ do not generate $r$. See [[grp.cosets.false-commuting-with-a-non-generating-set.witness]].
+
+  *To define is more than to prove.* One may also define something by following the building. Then each thing must be built in only one way. The word $1-1-1$ can be made as $(1-1)-1$ or as $1-(1-1)$, with the values $-1$ and $1$. With brackets, or with the sign in front, this cannot happen: see [[alg.laws.unique-reading]]. For a proof it does not matter in how many ways a thing can be built.
+
+  *Not the same*
+
+  Ask who decides how the thing is taken apart. If its definition does, it is this move. If you choose the piece yourself, see [[tech.split-off-one-piece]]. If the operations respect the claim anyway, only the start is left to check: see [[tech.check-on-generators]].
+
+  *Try it*
+
+  - [[logic.sentences.soundness]]: whatever can be derived is true. What is built here, and what are the ways of building?
+  - [[alg.laws.term-operations]]: every operation given by a term can be composed from very few operations. Which ones belong to the simplest terms?
+  - [[logic.automata.kleene]]: every language written with letters, unions, products and stars is recognised by a finite automaton. What has to be shown about each sign?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- alg.laws.term-operations
+- alg.laws.unique-reading
+- ana.measure.regular.proof
+- comb.graphs.chromatic-polynomial.proof
+- fld.draw.forward.proof
+- grp.cosets.centre-from-generators.proof-induction-on-word-length
+- grp.cosets.false-commuting-with-a-non-generating-set.witness
+- logic.automata.kleene
+- logic.lambda.false-normal.witness
+- logic.sentences.isomorphism.proof
+- logic.sentences.soundness
+- set.numbers.laws.proof
+- tech.check-on-generators
+- tech.split-off-one-piece
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.follow-the-way-it-is-built
+  name: Follow the way it is built
+  cue: The claim is about all formulas, words, trees or sets of a kind, and each is made from simpler ones in a few ways.
+  move: Prove the claim for the simplest things, and show that each way of building hands it on.
+  near:
+  - tech.check-on-generators
+  - tech.split-off-one-piece
+  - tech.define-the-smallest-such-object
+  - tech.strengthen-the-statement-to-induct
+relations:
+- relation: confusable-with
+  target: tech.check-on-generators
+  reason: There the claim is known to be respected by the operations, for example because two maps are homomorphisms,
+    and only the generators are left to check. Here showing that each operation hands it on is the main work.
+- relation: confusable-with
+  target: tech.split-off-one-piece
+  reason: There one chooses what to take away, and has to show that the rest is of the same kind. Here the definition
+    says how the thing is put together.
+- relation: confusable-with
+  target: tech.define-the-smallest-such-object
+  reason: There one defines a thing as the smallest that contains something and is closed under certain steps. Here one
+    uses such a definition to prove something about all its members.
+- relation: confusable-with
+  target: tech.strengthen-the-statement-to-induct
+  reason: That is the remedy when one way of building does not hand the claim on.

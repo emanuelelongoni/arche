@@ -86,6 +86,17 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - Parts 1 to 3 by contradiction; part 4 direct; part 5 by reduction to part 4.
+techniques:
+- atom: tech.act-on-cosets
+  citation: A subgroup of index $k>1$ gives an action of the simple group $G$ on $k$ cosets. The kernel is trivial
+    and no element is odd, so $G$ lies in $A_k$ and $|G|$ divides $k!/2$.
+  distance: 2
+  span: whole
+- atom: tech.list-the-possible-kernels
+  citation: A simple group has only the kernels $\{e\}$ and $G$. The action on $k>1$ cosets is not trivial, so it
+    is injective, and the sign map cannot have a kernel of index $2$, so it is trivial.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply

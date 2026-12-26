@@ -97,8 +97,8 @@ annotations:
 relations:
 - relation: uses
   target: x.grp.series.series-and-refinements.12
-  reason: The first step of each segment of the refined series is the subgroup L_i of that exercise, with
-    the isomorphism of its part (c).
+  reason: The first step of each segment of the refined series is the subgroup L_i of that exercise, with the isomorphism
+    of its part (c).
 requires:
 - atom: grp.series.series-on-subgroups-and-quotients
   capability: apply
@@ -114,13 +114,21 @@ requires:
   reason: Identify the first factor in each block with its counterpart above the first normal step.
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: Match the later factors of each block with the factors of the refined chain inside the first normal
-    step.
+  reason: Match the later factors of each block with the factors of the refined chain inside the first normal step.
 - atom: grp.series.refinement
   capability: apply
-  reason: Check increasing positions of original terms and match the positions of the quotient factors and
-    the inductive factors.
+  reason: Check increasing positions of original terms and match the positions of the quotient factors and the inductive
+    factors.
 - atom: grp.series.subnormal-subgroup
   capability: interpret
   reason: Identify repeated terms with trivial factors so their matched positions can be deleted in the repetition-free
     case.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/SchreierRefinement.lean
+  declaration: Arche.Lessons.GroupSeries.SchreierRefinement.schreier_one_at_a_time
+  scope: The same full claim as for the grid proof, by this proof's induction on the length of the second series,
+    for all groups at once (theorem refine_one_at_a_time). The two series of N, the refinements of both series,
+    the first and the later steps of each block, and the matching of the factors are those of the prose; only the
+    isomorphism of the first step of a block is taken from the certified theorem on induced series instead of being
+    derived again from the first isomorphism theorem. Part 2 follows by deleting repeated terms, with the same lemma
+    as in the grid proof, as the prose says.

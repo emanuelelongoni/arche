@@ -19,6 +19,13 @@ source:
   original: true
 references: []
 proves: comb.count.catalan
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: In an unbalanced sequence all brackets up to the first mistake are exchanged. Doing it again restores
+    the sequence. So each has a partner with $n+1$ opening brackets, and these are easy to count.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: comb.count.binomial
   capability: apply

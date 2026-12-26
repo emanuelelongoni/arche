@@ -25,6 +25,12 @@ source:
   original: true
 references: []
 proves: ana.contract.banach
+techniques:
+- atom: tech.iterate-until-it-settles
+  citation: From any point $x$ one goes to $Tx$, $T^2x$ and so on. The steps shrink like a geometric series, so
+    the points converge, and the limit is left unchanged by $T$.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.contract.contraction
   capability: apply

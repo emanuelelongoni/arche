@@ -63,6 +63,12 @@ annotations:
   packaging:
   - Direct. The technique is [[tech.compute-order-as-lcm]], in the general form in which the two cyclic subgroups
     may overlap.
+techniques:
+- atom: tech.separate-the-subgroup-factors
+  citation: If $(ab)^k=e$, then $a^k=b^{-k}$. The left side is a power of $a$ and the right side a power of $b$,
+    so this element lies in the intersection, whose order bounds it.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

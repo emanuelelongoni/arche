@@ -1,0 +1,111 @@
+id: tech.enlarge-the-problem
+kind: technique
+cluster: techniques
+status: draft
+title: Make room by adding something
+gist: Add what the argument is missing, a point, a variable, a dimension, a root. Argue there, and come back.
+body: |-
+  *What one sees*
+
+  An argument would finish the proof at once, but it needs something that is not there. A polynomial has no root among the numbers one is allowed to use. A method works for $4$ or $8$ numbers, and there are $5$. A figure lies in the plane, and one would like to look at it from the side. The question itself does not mention the missing thing.
+
+  *The move*
+
+  (a) Write down the argument that one would like to use, and mark the place where it stops.
+
+  (b) Add what is missing there, and as little else as possible: a point, a letter, a dimension, a larger field. This is the step that needs an idea. The argument in (a) tells you what to look for.
+
+  (c) Check that the old thing is still there unchanged. Different old elements must stay different.
+
+  (d) Carry out the argument in the larger place.
+
+  (e) Come back. Take the added thing away again, or show that the answer lies in the old place. This is a step of its own, and it can be harder than (d).
+
+  *The same move in different places*
+
+  | | What is added | What is possible now | The way back |
+  |---|---|---|---|
+  | [[ana.ineq.amgm.proof-doubling-and-stepping-back|Arithmetic and geometric means]] | copies of the mean $S$ | the length is a power of two, and doubling reaches it | the added factors $S$ cancel, if $S>0$ |
+  | [[comb.walks.open-euler.proof|Drawing a figure in few strokes]] | for each pair of odd vertices a new vertex, joined to both | one closed walk uses every edge | without the new vertices it falls into the strokes |
+  | [[geo.plane.desargues.proof-through-space|Two triangles in perspective]] | a third dimension | two planes meet in a line | the three points of the claim lie in both planes |
+  | [[lin.spectral.real-spectral.proof-through-the-complex-numbers|Eigenvectors of real symmetric matrices]] | the complex numbers | the characteristic polynomial has a root | the symmetry shows that the root is real |
+  | [[geo.vanish.strong.proof|Polynomials that vanish on a figure over $\mathbb C$]] | a variable $T$ with the equation $Tf=1$ | no point satisfies all equations, so they combine to $1$ | put $T=\frac1f$ and clear denominators |
+  | [[grp.sylow.existence.proof-embed-in-gl|A subgroup of full $p$-power order]] | a group of matrices that contains the given group $G$ | there such a subgroup can be written down | a conjugate of it is cut with $G$ |
+
+  What is added is different in every row, but the last column is never empty. Each proof has its own reason why the result does not stay outside. In the fourth row it is the symmetry of the matrix. Without it the same enlargement proves nothing about real numbers, as the third case below shows.
+
+  *Where it fails*
+
+  *There may be no larger place of the kind one needs.* The Moulton plane is made from the usual plane by bending the lines of negative slope where they cross the vertical axis. Two different points still have exactly one line through them. But the theorem in the third row is false there. So no space can be put around this plane in which the proof of the third row works, since it would prove the theorem. See [[geo.projective.moulton]].
+
+  *The old thing may not survive.* Zero has no reciprocal among the integers. If one adds a number $u$ with $0\cdot u=1$ and keeps the rules for calculating, then $1=0\cdot u=0$, and all integers become equal. Here (c) fails. See [[ring.localisation.false-embedding]].
+
+  *The answer may stay outside.* The quarter turn $(x,y)\mapsto(y,-x)$ has the eigenvalues $i$ and $-i$ over the complex numbers. It has no real eigenvalue, and no line of the real plane through $0$ is kept. The argument in the larger place was right, and (e) is impossible. See [[lin.turn.spectrum]].
+
+  *Not the same*
+
+  Does the claim become larger, or the place? If one proves more about the same things, it is [[tech.strengthen-the-statement-to-induct]]. If there is too much and not too little, go the other way: leave things out ([[tech.reduce-to-finitely-many]]), or let them count as zero ([[tech.work-in-a-quotient]]).
+
+  *Try it*
+
+  - [[lin.charpoly.ab-ba]]: for square matrices $AB$ and $BA$ have the same characteristic polynomial. In which single matrix could both products be hidden?
+  - [[comb.count.catalan]]: in a balanced row of brackets the opening ones may be level with the closing ones. A known theorem counts the rows in which they are always strictly ahead ([[comb.count.ballot]]). How can one get from one kind to the other?
+  - [[ring.gauss.fermat]]: which odd primes are sums of two squares? Where can $x^2+y^2$ be written as a product?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.ineq.amgm.proof-doubling-and-stepping-back
+- comb.count.ballot
+- comb.count.catalan
+- comb.walks.open-euler.proof
+- geo.plane.desargues.proof-through-space
+- geo.projective.moulton
+- geo.vanish.strong.proof
+- grp.sylow.existence.proof-embed-in-gl
+- lin.charpoly.ab-ba
+- lin.spectral.real-spectral.proof-through-the-complex-numbers
+- lin.turn.spectrum
+- ring.gauss.fermat
+- ring.localisation.false-embedding
+- tech.reduce-to-finitely-many
+- tech.strengthen-the-statement-to-induct
+- tech.work-in-a-quotient
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.enlarge-the-problem
+  name: Make room by adding something
+  cue: Inside the given place there is no room for the obvious argument.
+  move: Add what the argument is missing, a point, a variable, a dimension, a root. Argue there, and come back.
+  near:
+  - tech.strengthen-the-statement-to-induct
+  - tech.reduce-to-finitely-many
+  - tech.work-in-a-quotient
+  - tech.replace-a-thing-by-what-it-does
+relations:
+- relation: confusable-with
+  target: tech.strengthen-the-statement-to-induct
+  reason: There more is claimed about the same things. Here the things themselves get company, and the claim may stay
+    as it is.
+- relation: confusable-with
+  target: tech.reduce-to-finitely-many
+  reason: This is the opposite direction. There one leaves out everything that the claim does not touch.
+- relation: confusable-with
+  target: tech.work-in-a-quotient
+  reason: There something is made invisible because it is in the way. Here something is added because it is missing.
+- relation: confusable-with
+  target: tech.replace-a-thing-by-what-it-does
+  reason: There the thing moves into a place where one can calculate, and nothing is added to it.

@@ -19,6 +19,13 @@ source:
   original: true
 references: []
 proves: ana.deriv.taylor
+techniques:
+- atom: tech.telescope
+  citation: The error of the Taylor polynomial is differentiated with respect to its centre $t$. Each term gives
+    two parts, neighbouring parts cancel, and only $-\frac{f^{(n+1)}(t)}{n!}(x-t)^n$ remains.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.deriv.mean-value
   capability: apply

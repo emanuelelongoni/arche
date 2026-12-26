@@ -1,0 +1,109 @@
+id: tech.replace-a-thing-by-what-it-does
+kind: technique
+cluster: techniques
+status: draft
+title: Replace a thing by what it does
+gist: Describe a thing by its effect on all others. Effects can be composed, added and compared, even where the thing
+  itself cannot.
+body: |-
+  *What one sees*
+
+  A thing is given, and there is nothing inside it to work with. A point of a plane has no parts, and two points cannot be added. An element of an abstract group is only a name. But the thing does something to the others: it has a distance from each of them, or it multiplies them, or it moves them. If one knows how far a point is from every point of the space, one knows which point it is.
+
+  *The move*
+
+  (a) Say what the thing does, and to what: a map $x\mapsto ax$, a list of distances, the set of all fractions below it, the arrows into it.
+
+  (b) Show that nothing is lost: different things do different things. Look for one special place where the thing itself can be read off, such as $x=1$, where $a\cdot1=a$. Often this takes one line, but without it (e) is impossible.
+
+  (c) Translate the operations. A product should become "first one, then the other". An equation between things should become an equation between effects.
+
+  (d) Work with the effects, and use what is true for maps, functions or sets without any new proof.
+
+  (e) Come back through the special place in (b).
+
+  The idea lies in (a). One should choose an effect that belongs to a world one knows better.
+
+  *The same move in different places*
+
+  | | What the thing does | What one gains | Why nothing is lost |
+  |---|---|---|---|
+  | [[grp.foundations.generalised-associativity.proof-compose-left-translations|A product $p$ of many factors with brackets]] | it sends $x$ to $px$ | the factors act one after the other, without brackets | $pe=p$ for the neutral element $e$ |
+  | [[fld.extensions.multiplication.proof|An element $a$ of a field extension of finite degree]] | it sends $x$ to $ax$ | a matrix over the smaller field | $a\cdot1=a$ |
+  | [[top.compact.completion.proof-by-distance-functions|A point $x$ of a metric space]] | it has a distance from each point | the distances are functions, and limits of functions exist | the lists of $x$ and $x'$ differ by $d(x,x')$ at the place $x'$ |
+  | [[ana.line.unique.proof|A number $x$ in a complete ordered field]] | certain fractions lie below it | the same fractions are in every other such field | between two different numbers there is a fraction |
+  | [[geo.coordinates.theorem.proof|A point $P$ of an affine plane with Desargues' theorem]] | it gives the translation that moves $O$ to $P$ | translations can be added, points cannot | the translation sends $O$ to $P$ |
+  | [[cat.maps.known-by-maps.proof|An object $A$ of a category]] | it receives arrows from all objects | a rule for all these arrows that respects composition is one arrow | $1_A$ is one of them, and $g=1_A\circ g$ |
+
+  The last column names a place where the thing shows itself: the neutral element, the number $1$, the point $x'$, a fraction, the origin, the identity. In the third and the fourth row this place depends on the two things that one compares. The proofs come from different subjects, and each of them returns through such a place.
+
+  *Where it fails*
+
+  *Different things may do the same.* Let real $2$ by $2$ matrices of determinant $1$ act on the lines through $0$ in the plane. The matrix $-I$ sends every line to itself, and so does $I$. So a matrix is not known from what it does to lines, and (b) fails. See [[grp.linear.false-sl-faithful-on-points]].
+
+  *There may be no place where it shows itself.* On the set $\{0,1\}$ let every product be $0$. This multiplication is associative. But $x\mapsto0x$ and $x\mapsto1x$ are the same map, since $1x=0$ too. No element is neutral here. For this reason the proof in the first row begins by adding a neutral element if there is none.
+
+  *Not every effect belongs to a thing.* A vector $v$ sends each linear function $f$ to the number $f(v)$. This describes $v$ completely. But if the space has infinite dimension, there are other linear maps from the functions to the numbers, which come from no vector. So before (e) one must check that the effect at the end is still the effect of a thing. See [[lin.further.false-double-dual]].
+
+  *Not the same*
+
+  Do you only want to know whether two things are equal, or do you calculate with the effects? For the first see [[tech.look-through-every-map]]. Is the thing missing altogether? Then its description has to become the thing: [[tech.make-it-from-its-descriptions]].
+
+  *Try it*
+
+  - [[cat.examples.matrices]]: the product of matrices is associative. Is there a reason that needs no double sums?
+  - [[ana.operators.dual-norm]]: every normed space lies in a complete one. What does a vector do to a bounded linear function?
+  - [[grp.products.cancellation]]: if $A\times G\cong B\times G$ for finite groups, then $A\cong B$. One cannot divide by a group. Which numbers that belong to a group could one divide by?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.line.unique.proof
+- ana.operators.dual-norm
+- cat.examples.matrices
+- cat.maps.known-by-maps.proof
+- fld.extensions.multiplication.proof
+- geo.coordinates.theorem.proof
+- grp.foundations.generalised-associativity.proof-compose-left-translations
+- grp.linear.false-sl-faithful-on-points
+- grp.products.cancellation
+- lin.further.false-double-dual
+- tech.look-through-every-map
+- tech.make-it-from-its-descriptions
+- top.compact.completion.proof-by-distance-functions
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.replace-a-thing-by-what-it-does
+  name: Replace a thing by what it does
+  cue: The thing has no inner structure to calculate with, but it stands in relations to all others.
+  move: Describe a thing by its effect on all others. Effects can be composed, added and compared, even where the thing
+    itself cannot.
+  near:
+  - tech.look-through-every-map
+  - tech.act-on-itself-by-translation
+  - tech.make-it-from-its-descriptions
+relations:
+- relation: confusable-with
+  target: tech.look-through-every-map
+  reason: There many maps look at one thing, in order to decide whether two things are equal. Here the list of all readings
+    takes the place of the thing, and one calculates with it.
+- relation: confusable-with
+  target: tech.act-on-itself-by-translation
+  reason: This is the case of a group. Each element becomes the map that multiplies all elements by it.
+- relation: confusable-with
+  target: tech.make-it-from-its-descriptions
+  reason: There the thing does not exist yet and is made from a description. Here it exists, and its description is easier
+    to handle.

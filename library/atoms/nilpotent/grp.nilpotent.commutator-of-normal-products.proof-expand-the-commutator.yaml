@@ -5,6 +5,8 @@ status: draft
 body: |-
   **Proof of the theorem on normal subgroups: expand the commutator.**
 
+  *Conventions.* Here $[a,b]=a^{-1}b^{-1}ab$ and $a^g=g^{-1}ag$. The rules used are (C2) $[ab,c]=[a,c]^b\,[b,c]$ and (C5) $[a,b]^g=[a^g,b^g]$.
+
   *Idea.* Rule (C2) writes $[hk, l]$ as a conjugate of $[h, l]$ times $[k, l]$, and normality absorbs the conjugation.
 
   *Part 1.* Let $g \in G$. By (C5), $[h, k]^g = [h^g, k^g]$, and $h^g \in H$, $k^g \in K$ because $H$ and $K$ are normal. So conjugation by $g$ maps the generating set of $[H, K]$ into itself, and, as in part 2 of [[grp.nilpotent.commutator-subgroup-basics]], $[H, K]^g = [H, K]$. Next, $[h, k] = (k^{-1})^h\, k$ lies in $K$ because $K$ is normal, and $[h, k] = h^{-1}\, h^k$ lies in $H$ because $H$ is normal. So every generator lies in $H \cap K$.
@@ -47,8 +49,14 @@ annotations:
 requires:
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
-  reason: The symmetry, conjugation, and containment rules put the commutators in the intersection of
-    the normal factors.
+  reason: The symmetry, conjugation, and containment rules put the commutators in the intersection of the normal
+    factors.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
   reason: The product of normal commutator subgroups is itself a normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CommutatorOfNormalProducts.lean
+  declaration: Arche.Lessons.Nilpotent.CommutatorOfNormalProducts.expandTheCommutator
+  scope: 'Parts 1 and 2 for normal subgroups of any group, with products as sets of products, by conjugating generators
+    and by expanding [hk,l] = [h,l]^k [k,l]. The remark after the theorem is included: part 2 for subgroups that
+    need not be normal, when HK is a subgroup and K normalises [H,L]. That normality cannot be dropped is not included.'

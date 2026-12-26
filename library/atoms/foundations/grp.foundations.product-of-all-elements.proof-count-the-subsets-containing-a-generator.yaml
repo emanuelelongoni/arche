@@ -32,6 +32,17 @@ annotations:
   - Steps 1 and 2 of the double-pairing proof; [[grp.foundations.exponent-two-order]].
   packaging:
   - Direct, by cases on $k$.
+techniques:
+- atom: tech.exchange-the-order
+  citation: 'The elements with square e are the products of subsets of $a_1,\ldots,a_k$. In the product of them
+    all, one collects by generator instead of by subset: each $a_i$ occurs $2^{k-1}$ times.'
+  distance: 2
+  span: whole
+- atom: tech.pair-off-with-an-involution
+  citation: Each element with $x^2\neq e$ stands beside its inverse, and the pair has product e. Only the elements
+    with $x^2=e$ are left in the product.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.involution
   capability: apply

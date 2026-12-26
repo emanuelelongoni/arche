@@ -1,0 +1,24 @@
+id: x.logic.procedures.missed-program
+kind: problem
+cluster: logic-procedures
+status: draft
+title: Find a safe program that the list has missed
+gist: From a program that lists only safe programs, compute a safe one that is not on its list.
+body: |-
+  Call $e\in\mathbb N$ *safe* if $\varphi_e(x)=0$ for no $x$. For $e\in\mathbb N$ let $D_e$ be the set of all $x$ for which $\varphi_e(x)$ is defined. The sets $D_e$ are the listable sets.
+
+  (a) Show that there is a total computable function $h:\mathbb N\to\mathbb N$ with this property: if $D_e$ contains only safe numbers, then $h(e)$ is safe and $h(e)\notin D_e$.
+
+  (b) Use $h$ to compute, from a number $e$ such that $D_e$ contains only safe numbers, a sequence of safe numbers $h_1,h_2,\ldots$ that are all different and do not lie in $D_e$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.procedures.scanner
+  capability: apply
+- atom: logic.diagonal.universal
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -39,6 +39,18 @@ hypotheses:
 - hypothesis: Only two distances occur.
   used_in:
   - s1
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: Each point gets a polynomial that is $0$ at all other points and not at itself. So the polynomials are
+    independent, and they lie in a space of dimension at most $\frac{(n+1)(n+4)}2$.
+  distance: 1
+  span: whole
+- atom: tech.kill-all-but-one
+  citation: Each point $p_i$ has a function $f_i$ that is $0$ at all other points and not at $p_i$. Evaluating $\sum
+    c_if_i=0$ at $p_j$ leaves only the term with $c_j$, so $c_j=0$.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/CountingAlgebra/Distances.lean
   declaration: Arche.Lessons.CountingAlgebra.Distances.bound

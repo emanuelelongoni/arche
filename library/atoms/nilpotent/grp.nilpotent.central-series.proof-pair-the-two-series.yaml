@@ -10,24 +10,23 @@ body: |-
   *If $Z_c = G$ then $\gamma_{c+1} = 1$.* If $c = 0$ then $G = Z_0 = 1$ and $\gamma_1 = 1$. If $c \ge 1$, then $\gamma_{c+1} = [\gamma_c, G] = [\gamma_c, Z_c] = 1$ by [[grp.nilpotent.lower-centralises-upper]].
 
   *If $\gamma_{c+1} = 1$ then $Z_c = G$.* Induct on $c$, proving for each $c$ the statement "for every group $G$, $\gamma_{c+1}(G) = 1$ implies $Z_c(G) = G$". For $c = 0$, $\gamma_1(G) = G = 1$ and $Z_0(G) = 1 = G$. Let $c \ge 1$ and suppose the statement for $c - 1$. If $\gamma_{c+1}(G) = [\gamma_c(G), G] = 1$, every element of $\gamma_c(G)$ commutes with every element of $G$, so $\gamma_c(G) \le Z(G)$. Put $\bar G = G/Z(G)$. By part 3 of [[grp.nilpotent.series-terms-characteristic]], $\gamma_c(\bar G) = \gamma_c(G) Z(G)/Z(G)$, which is trivial. The statement for $c - 1$, applied to $\bar G$, gives $Z_{c-1}(\bar G) = \bar G$. By part 3 of [[grp.nilpotent.upper-central-series]] with $k = 1$, $Z_{c-1}(\bar G) = Z_c(G)/Z(G)$. So $Z_c(G)/Z(G) = G/Z(G)$, and $Z_c(G) = G$ by the correspondence ([[grp.homs.correspondence]]). $\blacksquare$
-
 source:
   path: lessons/groups/nilpotent/01-central-series.md
   first: 258
   last: 273
 cited_uses:
 - atom: grp.homs.correspondence
-  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
-    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.upper-central-series]],
+    [[grp.homs.correspondence]].'
 - atom: grp.nilpotent.lower-centralises-upper
-  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
-    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.upper-central-series]],
+    [[grp.homs.correspondence]].'
 - atom: grp.nilpotent.series-terms-characteristic
-  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
-    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.upper-central-series]],
+    [[grp.homs.correspondence]].'
 - atom: grp.nilpotent.upper-central-series
-  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
-    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.upper-central-series]],
+    [[grp.homs.correspondence]].'
 proves: grp.nilpotent.central-series-termination-equivalence
 scope_review: reconciled
 references:
@@ -47,11 +46,18 @@ requires:
   reason: If the c-th upper term is all of G, it commutes with the c-th lower term.
 - atom: grp.nilpotent.series-terms-characteristic
   capability: apply
-  reason: Killing the c-th lower term by passing to the centre quotient gives the inductive termination
-    one step earlier.
+  reason: Killing the c-th lower term by passing to the centre quotient gives the inductive termination one step
+    earlier.
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
   reason: The centre quotient shifts the upper series by one step.
 - atom: grp.homs.correspondence
   capability: apply
   reason: An upper term whose quotient is the whole quotient group equals G.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/UpperAndLowerSeries.lean
+  declaration: Arche.Lessons.Nilpotent.UpperAndLowerSeries.pair_the_two_series
+  scope: 'The statement that this proof proves, grp.nilpotent.central-series-termination-equivalence, for every
+    group and every c ≥ 0. The proof follows the text: one direction because γ_c commutes with Z_c, the other by
+    induction on c over all groups through G/Z(G); the cited theorem that γ_i and Z_i commute is itself proved in
+    the same file, by the induction of its own atom.'

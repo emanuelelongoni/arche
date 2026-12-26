@@ -46,6 +46,13 @@ hypotheses:
 - hypothesis: $k\le n$.
   used_in:
   - s1
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: Two code words agree at the roots of the difference of two polynomials of degree less than $k$. So they
+    agree in at most $k-1$ places and differ in all others.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/CountingAlgebra/ReedSolomon.lean
   declaration: Arche.Lessons.CountingAlgebra.ReedSolomon.code

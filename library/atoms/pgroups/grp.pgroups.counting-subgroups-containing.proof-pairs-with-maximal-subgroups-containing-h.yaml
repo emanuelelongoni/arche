@@ -38,9 +38,16 @@ annotations:
 requires:
 - atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
   capability: apply
-  reason: The number of maximal subgroups containing either the fixed subgroup or an intermediate subgroup
-    is congruent to one modulo p.
+  reason: The number of maximal subgroups containing either the fixed subgroup or an intermediate subgroup is congruent
+    to one modulo p.
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
-  reason: Each maximal subgroup containing H is strictly smaller, so induction counts the intermediate
-    subgroups inside it.
+  reason: Each maximal subgroup containing H is strictly smaller, so induction counts the intermediate subgroups
+    inside it.
+lean:
+  path: lean/Arche/Lessons/PGroups/SubgroupCounts.lean
+  declaration: Arche.Lessons.PGroups.SubgroupCounts.pairs_above
+  scope: 'The whole theorem, by the induction and the double count of pairs (K, M) of the prose. The cited lemma,
+    that a proper subgroup lies in 1 modulo p maximal subgroups, is proved in the same file by another route than
+    in the library: maximal subgroups are matched with the subgroups of order p of the group of homomorphisms to
+    a cyclic group of order p that kill H.'

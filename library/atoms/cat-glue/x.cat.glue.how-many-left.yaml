@@ -1,0 +1,29 @@
+id: x.cat.glue.how-many-left
+kind: problem
+cluster: cat-glue
+status: draft
+title: How many numbers are left?
+gist: Set two numbers equal in the natural numbers and in the integers, count what remains, and explain the length
+  of a decimal period.
+body: |-
+  Let $0\le a<b$ be integers.
+
+  (a) Show that setting $a$ and $b$ equal in the monoid $(\mathbb N,+)$, that is, taking the quotient by the smallest congruence with $a\approx b$, leaves exactly $b$ elements.
+
+  (b) How many elements are left if $a$ and $b$ are set equal in the group $\mathbb Z$?
+
+  (c) For which $a<b$ is the quotient in (a) a group?
+
+  (d) Let $m\ge1$. When does the homomorphism $n\mapsto10^n$ from $(\mathbb N,+)$ to the classes modulo $m$ with multiplication factor through the quotient in (a)? Take $m=148$ and find the smallest $a$ and $b$ with $a<b$. What do they say about the decimal expansion of $\frac1{148}$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.glue.two-is-five
+  capability: compare
+  reason: The case of 2 and 5 is the pattern.
+cue: named
+difficulty:
+- idea
+- coordination

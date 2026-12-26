@@ -33,6 +33,12 @@ steps:
   title: Matrices
   after:
   - s1
+techniques:
+- atom: tech.look-through-every-map
+  citation: The maps reduce the entries of an integer matrix modulo $m$. For a matrix $M\ne I$ some entry $c$ of
+    $M-I$ is not $0$, and it is still not $0$ modulo $m$ if $m>|c|$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Geometric/ResiduallyFinite.lean
   declaration: Arche.Lessons.Geometric.ResiduallyFinite.closure

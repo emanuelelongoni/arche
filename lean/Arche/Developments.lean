@@ -264,6 +264,13 @@ import Arche.Developments.NoSolution.Claim2
 import Arche.Developments.NoSolution.Claim3
 import Arche.Developments.NoSolution.Claim4
 import Arche.Developments.NoSolution.Claim5
+import Arche.Developments.NearEachPoint.Claim1
+import Arche.Developments.NearEachPoint.Claim2
+import Arche.Developments.NearEachPoint.Claim3
+import Arche.Developments.NearEachPoint.Claim4
+import Arche.Developments.NearEachPoint.Claim5
+import Arche.Developments.NearEachPoint.Claim6
+import Arche.Developments.NearEachPoint.Claim7
 import Arche.Developments.OddNumber.Claim1
 import Arche.Developments.OddNumber.Claim2
 import Arche.Developments.OddNumber.Claim3

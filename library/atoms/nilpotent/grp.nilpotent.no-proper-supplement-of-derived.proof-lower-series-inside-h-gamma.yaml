@@ -42,5 +42,12 @@ requires:
   reason: Iterating to the end of the lower series yields the subgroup H alone.
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
-  reason: Images of commutator subgroups can be computed in the quotient to place the derived subgroup
-    inside the next product.
+  reason: Images of commutator subgroups can be computed in the quotient to place the derived subgroup inside the
+    next product.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SupplementsAndMaximalSubgroups.lean
+  declaration: Arche.Lessons.Nilpotent.SupplementsAndMaximalSubgroups.lower_series_inside_h_gamma
+  scope: The whole theorem, for every nilpotent group, finite or not; the hypothesis is that the set of products
+    HG' is all of G. As in the prose, G = H gamma_i is proved for all i >= 2 by induction, by cancelling the factors
+    that are central modulo gamma_(i+1) from a commutator, and the last term of the lower series gives H = G; class
+    0 is treated apart. The remark that the statement fails without nilpotency belongs to another atom.

@@ -23,6 +23,20 @@ source:
   original: true
 references: []
 proves: comb.games.fifteen
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Each move changes the colour of the empty cell and is one transposition. When the empty cell is back,
+    the number of moves is even, so no odd permutation can be reached.
+  distance: 1
+  span:
+  - s1
+- atom: tech.check-on-generators
+  citation: To reach every even permutation of the tiles it is enough to reach the cycles of three consecutive places,
+    because they generate all the others.
+  distance: 1
+  span:
+  - s3
+  - s4
 requires:
 - atom: grp.permutations.sign
   capability: apply

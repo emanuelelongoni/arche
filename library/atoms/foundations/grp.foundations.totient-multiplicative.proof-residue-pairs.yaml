@@ -41,6 +41,17 @@ annotations:
   - '[[grp.foundations.totient]], Euclid''s lemma, unique factorisation; not the totient identity.'
   packaging:
   - Part 1 direct, by an explicit bijection; part 2 a direct count; part 3 induction on the number of prime divisors.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: A residue modulo mn is sent to its residues modulo m and n. Only injectivity is checked. Both sides
+    have mn elements, so every pair of residues occurs.
+  distance: 1
+  span: whole
+- atom: tech.argue-one-prime-at-a-time
+  citation: 'The primes of n do not disturb one another: $\varphi$ is multiplicative on coprime factors. So it is
+    enough to count for one prime power, where only the multiples of p are struck out.'
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.totient
   capability: apply

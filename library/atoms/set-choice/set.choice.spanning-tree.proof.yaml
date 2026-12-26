@@ -1,0 +1,53 @@
+id: set.choice.spanning-tree.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: The first station on the way to the capital
+gist: In a suitable graph every spanning tree contains a choice from each set.
+body: |-
+  *The idea*
+
+  Think of towns, each with several stations. Every station has a line to its town and a line to the capital. A tree leaves only one way from each town to the capital, and this way begins at one of the stations.
+
+  *The argument*
+
+  *Step 1.* Statement (b) implies (a). Let $(X_i)_{i\in I}$ be a family of non-empty sets. Take as vertices one vertex $r$, one vertex $t_i$ for every $i\in I$, and one vertex $(i,x)$ for every $i\in I$ and $x\in X_i$, all different. Join each $(i,x)$ with $t_i$ and with $r$. As no $X_i$ is empty, each vertex is connected with $r$. By (b) this graph has a spanning tree. In it exactly one path leads from $t_i$ to $r$: there is one because the tree is connected, and two different ones would give a cycle. The neighbours of $t_i$ are vertices $(i,x)$. So the first vertex after $t_i$ on this path is $(i,x_i)$ with some $x_i\in X_i$. This is a rule that gives an element of every $X_i$.
+
+  *Step 2.* Statement (a) implies (b). Let $G$ be a connected graph. Consider the sets of edges of $G$ that contain no cycle, ordered by inclusion. The empty set is one. The union of a chain of such sets is one too, because a cycle has finitely many edges, and they would all lie in one set of the chain. By [[grp.order.zorn]], which follows from (a), there is a maximal such set $F$. Suppose that the graph with all vertices of $G$ and the edges $F$ is not connected. Since $G$ is connected, some edge $xy$ of $G$ joins two different components. By maximality $F$ together with $xy$ contains a cycle. This cycle uses $xy$, and the rest of it connects $x$ and $y$ in $F$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.spanning-tree
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Walks and components.
+- atom: grp.order.zorn
+  capability: apply
+  reason: It gives a set of edges without a cycle that cannot be enlarged.
+- atom: grp.order.zorn-equivalents
+  capability: apply
+  reason: Zorn's lemma follows from the axiom of choice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (b) implies (a).
+  title: From trees to choices
+- id: s2
+  output: Statement (a) implies (b).
+  title: From choices to trees
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/SpanningTree.lean
+  declaration: Arche.Lessons.Next.N8Choice.SpanningTree.spanning_tree
+  scope: 'Both implications, for graphs with any number of vertices in one universe. From trees to choices: the
+    graph with capital, towns and stations, and the first station on the only path from a town to the capital, so
+    that only the hypothesis on spanning trees makes the infinitely many choices. From choices to trees: a maximal
+    set of edges without a cycle, from Zorn''s lemma as an explicit hypothesis, and the edge between two components
+    as in the prose. The cited step from the axiom of choice to Zorn''s lemma is Mathlib''s theorem, which uses
+    the choice in Lean''s logic and not the hypothesis; for the same reason "without the axiom of choice" is not
+    certified.'

@@ -1,0 +1,72 @@
+id: logic.ordinals.every-number.proof-by-copies
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: Small copies of all earlier sets
+gist: Copies of the sets for all smaller ordinals, each infinitely often, are placed closer and closer to zero,
+  and zero survives them all.
+body: |-
+  *The idea*
+
+  For $\omega$ one takes copies of the sets for $0,1,2,\ldots$ and lets them shrink towards $0$. The same works for every ordinal whose predecessors can be put in a list.
+
+  *The argument*
+
+  We show a little more: for each finite or countable $\alpha$ there is a finite or countable closed set $F(\alpha)\subseteq[0,1]$ such that $F(\alpha)_\alpha$ has exactly one point. Then $F(\alpha)_{\alpha+1}=\varnothing$. The sets are constructed by recursion on $\alpha$.
+
+  *Step 1.* Let $F(0)=\{0\}$.
+
+  *Step 2.* Let $\alpha>0$. Let $\alpha_1,\alpha_2,\alpha_3,\ldots$ be a sequence in which every ordinal smaller than $\alpha$ occurs infinitely often, and no other. Let $T_n$ be the image of $F(\alpha_n)$ under $x\mapsto2^{-n}\left(1+\frac x2\right)$, and let $F(\alpha)$ consist of $0$ and all $T_n$ with $n\ge1$. The set $T_n$ lies between $2^{-n}$ and $\frac32\cdot2^{-n}$. It is closed, and there are gaps between different $T_n$. Only finitely many $T_n$ contain numbers above a given positive bound. So $F(\alpha)$ is closed. It is finite or countable. The rounds take their course in each $T_n$ as in $F(\alpha_n)$, because whether a point of $T_n$ is isolated depends only on $T_n$.
+
+  *Step 3.* The point $0$ is in $F(\alpha)_\beta$ for all $\beta\le\alpha$. We use induction on $\beta$. For $\beta=0$ and at limit ordinals it is clear. Let $\beta<\alpha$ and $0\in F(\alpha)_\beta$. There are infinitely many $n$ with $\alpha_n=\beta$, and for these the set $T_n$ still has a point after $\beta$ rounds. These points tend to $0$. So $0$ is not isolated in $F(\alpha)_\beta$, and it is in $F(\alpha)_{\beta+1}$.
+
+  *Step 4.* After $\alpha$ rounds nothing is left of any $T_n$, because $\alpha_n+1\le\alpha$. So $F(\alpha)_\alpha=\{0\}$. $\blacksquare$
+
+  *Remarks*
+
+  The construction ends at $\omega_1$, since the ordinals before $\omega_1$ cannot be put in a sequence. By [[logic.ordinals.erasing-ends]] no other construction goes further.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.every-number
+requires:
+- atom: logic.ordinals.erasing
+  capability: apply
+  reason: The rounds, also at a limit.
+- atom: logic.ordinals.recursion
+  capability: apply
+  reason: Constructions along a line of ordinals.
+relations:
+- relation: generalises
+  target: logic.ordinals.eg-rounds
+  reason: The set of the example is made in this way.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $F(0)=\{0\}$.
+  title: One point at the start
+- id: s2
+  output: Let $\alpha>0$.
+  title: Copies near zero
+- id: s3
+  output: The point $0$ is in $F(\alpha)_\beta$ for all $\beta\le\alpha$.
+  title: Zero stays
+- id: s4
+  output: After $\alpha$ rounds nothing is left of any $T_n$, because $\alpha_n+1\le\alpha$.
+  title: Zero goes last
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/EveryNumberCopies.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.EveryNumberCopies.every_number_by_copies
+  scope: 'The whole statement and the stronger one of the proof: F lies in [0, 1] and exactly one point is left
+    after α rounds. The four steps of the prose are followed: {0} for α = 0, copies of the earlier sets along a
+    sequence in which each smaller ordinal occurs infinitely often, 0 is left after all β ≤ α rounds, and nothing
+    of the copies after α. The recursion is an induction on α that proves the existence of F(α). "Finite or countable
+    ordinal α" is read as: the set of the smaller ordinals is countable. The remarks on ω₁ and on the choices are
+    not formalised.'

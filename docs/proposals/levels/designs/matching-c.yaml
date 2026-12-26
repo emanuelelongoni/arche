@@ -1,0 +1,247 @@
+title: Pairs
+question: When can everyone be matched?
+answer: >-
+  For finitely many people, either all can be matched, or there is one thing that proves that they cannot, and it can be checked without a search. The inquiry is about this thing. Between two sides it is a group with too few candidates. If one asks, still between two sides, for as many pairs as possible, it is a set of points that touches every line and has only as many points as there are pairs. In one group without sides it is a set of people whose departure leaves too many odd pieces. The tool behind this is to lay two matchings over each other. One sees only paths and cycles, and where a larger matching is ahead, the smaller one can be improved.
+belongs: >-
+  A reading belongs if it asks whether things can be put into pairs, how one proves that they cannot, or how a pairing is found. Flows in networks, matroids and prices have inquiries of their own, and each of them generalises a page of this one.
+readings:
+  - id: what-prevents-matching
+    question: Everybody has a list of candidates. When can all choose at once, each a different one?
+    role: spine
+    answer: >-
+      For finitely many people exactly when no group has fewer candidates together than members. Such a group is an obvious obstacle. The theorem of Hall says that there is no other. If somebody is left over, ask the holders of the wanted candidates whether they can change, and so on. Either a free candidate turns up, or the person left over and all who were asked are together the obstacle.
+    opening: >-
+      Dominoes are to cover a chessboard from which six squares have been cut. They are the squares $(0,3)$, $(1,2)$, $(2,1)$ near one corner and $(5,5)$, $(6,6)$, $(7,7)$ at the opposite one, where rows and columns are numbered from $0$ to $7$. There are $29$ white and $29$ black squares left, and every square still has a neighbour. Every white square needs a black neighbour for itself alone. Begin with $(0,0)$, $(1,1)$ and $(0,2)$ and see how far you come. How could you convince somebody that there is no covering, without trying them all? Is there always such a reason?
+    able:
+      - find a matching, or name a group that prevents it
+      - turn a tiling, a timetable or a choice of representatives into lists of candidates
+      - reduce the test to fewer groups if the lists have a special form
+    needs:
+      counting-means/what-counting-twice-gives: More people than candidates cannot be served one to one.
+    helps:
+      graph-means/what-holds-together: Paths in a graph, for the search.
+    atoms: [comb.order.hall]
+    shows:
+      proofs: [comb.order.hall.proof-by-alternating-paths]
+      examples: [comb.pairs.eg-cut-board]
+      refutes: [comb.pairs.false-each-and-all, comb.games.false-colours]
+      compares: [comb.order.hall.comparison]
+    leads:
+      matching-c/two-cuttings: Is there a case in which one sees at once that no group has too few candidates?
+      matching-c/what-proves-largest: What if not all can be matched? How many can?
+      matroids/what-two-notions-independence-share: Choose vectors in place of candidates, and ask that they are linearly independent and not only different. Then the number of candidates of a group is replaced by the dimension that they span.
+    note: >-
+      The squares $(0,0)$, $(1,1)$ and $(0,2)$ have only the neighbours $(0,1)$ and $(1,0)$. The surprise is that three squares settle it, and that every impossible covering has such a reason. The wrong turn is to look at each person and at all together. Three people who know the same two candidates pass both tests if a fourth person knows many. One also sees where the attempt breaks. When the last person is to be served, all candidates may be taken, by people who could have chosen otherwise. That is the way out and the heart of the proof. Draw the search as a tree from the person left over, with a line back from each taken candidate to its holder. If it stops, the people in the tree have one candidate less than members. Say what is used, namely that everything is finite. Tell the comparison in three sentences. The picture is the tree beside the corner of the board. Close with x.comb.pairs.days.
+
+  - id: two-cuttings
+    question: A set is cut into pieces of one size, and then again in another way into pieces of the same size. Can one choice take exactly one element from each piece of both kinds?
+    role: spine
+    answer: >-
+      Always, if the set is finite, and the whole set can even be divided into such choices. Any $k$ pieces of the first kind contain as many elements as $k$ pieces of the second kind, so they cannot fit into fewer. That is the condition of Hall. For three cuttings the same is false.
+    opening: >-
+      Shuffle a pack of $52$ cards and deal it into $13$ piles of four. Take one card from each pile. Can you do it so that you hold an ace, a two, a three and so on up to a king? Try it a few times. Does it always work? And if it does, can you do it again with the $39$ cards that are left?
+    able:
+      - prove by one count that common representatives exist
+      - add a row to an unfinished Latin square
+      - show what can go wrong if the sizes differ, or if there are three cuttings
+    needs:
+      matching-c/what-prevents-matching: The theorem of Hall.
+    helps:
+      fibres/equal-cosets: The left cosets of a subgroup have the same size, and so have the right ones. They are two cuttings of a group.
+    atoms: [comb.order.regular, comb.pairs.equal-pieces, comb.order.common-representatives]
+    shows:
+      proofs: [comb.order.regular.proof, comb.pairs.equal-pieces.proof]
+      refutes: [comb.pairs.false-three-cuttings]
+    leads:
+      matching-c/infinitely-many: Does this need that the set is finite?
+      positive-matrices/when-chain-settle: A table with entries at least $0$, in which every row and every column has the sum $1$, is a weighted mean of tables with a single $1$ in every row and column. The proof is the same count with weights.
+    note: >-
+      The wrong turn is to go from pile to pile and to take any rank that is still missing. For the piles $\{1,2\}$, $\{1,3\}$, $\{2,3\}$ one can take $2$ and then $3$, and the last pile has nothing new, although $1,3,2$ would do. The heart is one line. The lines that leave $k$ piles are $4k$, and each rank receives only four. So $k$ piles hold at least $k$ ranks. Once one choice has been taken away, all numbers have become smaller by one, and the argument can be repeated. Then name what was used, two cuttings into pieces that all have one size, and give the theorem in this form. Two cuttings of $\{1,\ldots,6\}$ into three pieces, of which only the second has equal ones, $\{1\},\{2\},\{3,4,5,6\}$ and $\{1,2\},\{3,4\},\{5,6\}$, show that the sizes matter. The cosets come as a surprise, because $aH$ and $Hb$ can lie very differently, and still one list of representatives serves both. The atom also treats subgroups of finite index in an infinite group, by dividing out a normal subgroup, and this may be folded. The refuted claim has four points and three directions, and the reader can check it by hand. The picture shows the cards as threads between $13$ piles and $13$ ranks, with one choice in red. Close with the Latin squares, part (b) of comb.order.regular, first for two rows of five symbols by hand.
+
+  - id: what-proves-largest
+    question: You have made many pairs. How do you know that nobody can make more?
+    role: spine
+    answer: >-
+      Show as many points as you have pairs, such that every possible pair contains one of them. Then no matching can be larger, because each pair needs a point of its own. Between two finite sides such a proof exists for every largest matching. This is the theorem of König.
+    opening: >-
+      On a board with $100\times100$ squares a block of $51$ rows and $50$ columns in one corner is burnt. How many rooks can stand on the other squares so that none attacks another, and how do you prove that there cannot be more? Are $100$ possible? There are still $7450$ good squares. Now repair one burnt square, any one you like. Can they stand now?
+    able:
+      - prove with a set of rows and columns that a number of rooks is the largest possible
+      - tell a matching that cannot be extended from a largest one
+      - see from a block of zeros that a determinant is $0$
+    needs:
+      matching-c/what-prevents-matching: The theorem of Hall.
+    helps:
+      determinant/why-there-only-one-alternating: A determinant is a sum over all permutations.
+    atoms: [comb.order.konig, comb.pairs.zero-block]
+    shows:
+      proofs: [comb.order.konig.proof-by-halls-theorem, comb.pairs.zero-block.proof]
+      terms: [comb.matchings.matching]
+      refutes: [comb.pairs.false-stuck]
+      compares: [comb.order.konig.comparison]
+    leads:
+      matching-c/two-matchings-overlaid: How do a matching and a larger one lie to each other, and where can the smaller one be improved?
+      network/why-largest-flow-smallest-cut: Let water flow from the left to the right. A matching becomes a flow and a cover a cut. Is the largest flow always as large as the smallest cut?
+      orders-first/how-wide-order: Few chains that cover an order, and many elements of which none lies above another, prove for each other in the same way that nothing better exists.
+    note: >-
+      The $49$ whole rows and the $50$ whole columns contain all good squares, and a line holds one rook, so $99$ is the most. After one repair $100$ rooks fit. Put one on the repaired square, the other $50$ damaged rows into the $50$ whole columns, and the $49$ whole rows into the $49$ columns that are left. The wrong turn is the sentence that no rook can be added, so there are as many as possible. On a path with three lines the middle one cannot be extended, and the two outer ones are better. To be stuck is a fact about one choice. A cover is a fact about the board. Rooks that do not attack each other, independent edges and a matching are three names for one thing, and the page says so once. The heart is the proof that a smallest cover can be matched with points outside it. If a part of it had too few partners, these partners could replace it, and the cover would be smaller. So the obstacle of the first page becomes an improvement here. Then turn the theorem round. No $n$ rooks can stand exactly if there is a burnt block with $r+s=n+1$, and this is what one can show to somebody. The picture is a board with $5\times5$ squares and a burnt $3\times3$ corner, with four rooks and the four lines. Close with x.comb.pairs.burnt-squares.
+
+  - id: two-matchings-overlaid
+    question: Two people have made pairs in the same crowd, and one of them has made more. Where can the other improve?
+    role: spine
+    answer: >-
+      Lay one over the other, and leave out the pairs that both have made. At each point at most two lines meet, one of each kind. So one sees only paths, single points included, and cycles. The two kinds alternate, and so every cycle has an even length. On every piece one can change from the one matching to the other without touching the rest. If the second matching is larger, it is ahead on some piece. This piece is a path that begins and ends with its lines, and there the first one can be improved.
+    opening: >-
+      A game. You put a coin on any square of a chessboard with $8\times8$ squares. Then we take turns, and I begin. A move takes the coin to a neighbouring square, not a diagonal one, where it has not been yet. Whoever cannot move loses. I say before we start that I shall win. What do I look at? Then play it on boards with $2\times3$ and with $3\times3$ squares. On one of them you can win if you choose the first square well.
+    able:
+      - win the game, or say who does
+      - improve a matching along a path, and say why there is such a path whenever a larger matching exists
+      - describe what two matchings look like together
+    needs:
+      graph-means/what-holds-together: Paths, cycles and components.
+    helps:
+      count-first/what-odd-number-proves: Two pairings of one set, followed in turn, lead there from one exception to another.
+      matching-c/what-prevents-matching: Between two sides the search for a free candidate finds such a path.
+    atoms: [comb.matchings.exchange, comb.matchings.berge, comb.pairs.coin-game]
+    shows:
+      terms: [comb.matchings.matching]
+      proofs: [comb.matchings.exchange.proof, comb.matchings.berge.proof, comb.pairs.coin-game.proof]
+    leads:
+      matching-c/what-if-there-no-two: Now one knows when a matching can be improved. But how does one convince somebody that it cannot?
+      cycles/when-two-permutations-conjugate: Two perfect matchings are two permutations, each of which undoes itself. Their product has two cycles of length $k$ for each piece with $2k$ points, where a common pair counts as a piece with two points.
+      games/when-has-game-winner-before: In every finite game of this kind one of the players can force a win. Here one can even say who.
+    note: >-
+      Call the players the placer and the mover. In the atom they are the first and the second. On the $2\times3$ board and on the whole chessboard the mover wins, on $3\times3$ the placer, who must begin in a corner or in the centre. The wrong turn is to count the squares, even for the mover and odd for the placer. Take a chessboard without two opposite corners. It has $62$ squares, and still the one who places the coin wins, because dominoes cannot cover it. So the mover looks at a covering by dominoes and always goes to the other half of the domino. That is half of the theorem and comes first. For the other half one needs a good answer without a covering, and here the page turns to its subject. Take a matching as large as possible and begin at a point that it misses. If the opponent ever reached another missed point, the way of the coin would have one more line outside the matching than in it. So one could exchange along the way and get a larger matching. This is one half of Berge's theorem. Now let both plans play against each other. The placer follows a matching $M$, which may not be the largest, and begins at a point that $M$ misses. The mover follows a perfect matching $N$ and is never stuck. So the coin stops at another point that $M$ misses, and its way is a path on which $M$ can be improved. These ways are paths of the overlay of $M$ and $N$. The overlay can also contain cycles, which the coin never enters. If one looks at the whole overlay, one no longer needs that $N$ is perfect. The heart is the comparison with an unknown larger matching. It must be ahead on some piece, and that piece is a path on which one can improve. So a comparison of two whole things gives a step at one place. The picture shows two pairings of twelve points in black and red, with one path that has one more red line. Say also that two perfect matchings give only cycles and common pairs, since the next page uses it. Close with x.comb.pairs.fixed-start, with the hint that one can also exchange along a path of even length.
+
+  - id: what-if-there-no-two
+    question: What if the people who are to be paired form one group and not two sides?
+    role: spine
+    answer: >-
+      Then it is not enough that no group has too few acquaintances. This gives only a permutation that sends everybody to an acquaintance, and it may run round cycles of odd length. The right obstacle is a set of $s$ people whose departure leaves more than $s$ separate pieces with an odd number of people. The theorem of Tutte says that there is no other.
+    opening: >-
+      If everybody on two sides knows exactly three people on the other side, all can be paired. Now there are $16$ people in one group, and each knows exactly three others. In the middle stands one person who knows one member of each of three groups of five people. In each group this member $a$ also knows $d$ and $e$, and $b$, $c$, $d$, $e$ know each other except for $d$ and $e$. Can they form eight pairs of acquaintances? If not, what is different from before?
+    able:
+      - prove with a set and a count of odd pieces that there is no perfect matching
+      - prove with such a set how many people must stay alone
+      - say what the condition of Hall gives in one group
+    needs:
+      matching-c/what-prevents-matching: The theorem of Hall.
+      matching-c/two-matchings-overlaid: Two matchings laid over each other.
+      matching-c/two-cuttings: If everybody has the same number of lines, no group has too few candidates.
+      graph-means/what-holds-together: What happens to a tree when a line is removed, for the last problem.
+      cycles/how-permutation-cut-into-cycles: Every permutation is a product of cycles without common elements.
+    atoms: [comb.pairs.permutation, comb.matchings.tutte, comb.matchings.deficiency]
+    shows:
+      terms: [comb.matchings.matching]
+      refutes: [comb.pairs.false-one-group]
+      proofs: [comb.pairs.permutation.proof, comb.matchings.tutte.proof-by-saturation, comb.matchings.deficiency.proof]
+    leaves:
+      comb.matchings.gallai-edmonds: What all largest matchings of a graph look like. It answers a later question, and its proof is long.
+      comb.matchings.gallai: The lemma behind another proof of Tutte's theorem.
+    leads:
+      matching-c/pairs-of-triangles: Is there a condition that one can see at a glance, as for two sides?
+      matching-c/how-matching-found-by-algebra: Odd cycles are the trouble. Is there a calculation in which they cancel?
+    note: >-
+      Without the person in the middle three pieces with five people are left. In each of them somebody has no partner inside, and only one of these three can take the person in the middle. So at least two stay alone. The wrong turn is the condition of Hall. It holds here by the same count as on the page on two cuttings, since everybody has three lines. Look at what its proof finds. Everybody appears twice, once choosing and once chosen. The proof finds different choices for all, but if I choose you, you may choose somebody else. So one gets a permutation. Cut its even cycles into pairs, and only odd cycles are left. Two triangles are the smallest case with an even number of people, and eight people suffice for a connected one. Then Tutte. With nobody removed its condition already says that the number of people is even. Let the reader first prove that the condition is needed, which is the count of the opening. The heart is the other direction by adding lines. Add acquaintances until every further one would create a perfect matching. Remove those who know everybody. In each piece that is left all know each other. To show this one takes two matchings that are perfect except for one forbidden line each, and lays them over each other. Draw the case in which both forbidden lines lie on one cycle. The proof of the formula for the number of people left alone may be folded. The picture shows the $16$ points with the middle one removed. Close with x.comb.pairs.trees, where it is enough to remove single points.
+
+  - id: pairs-of-triangles
+    question: Can a closed surface made of triangles always be divided into pairs of neighbours?
+    role: spine
+    answer: >-
+      Yes, if there are finitely many triangles, each with three different corners, and no two with the same three corners. Each triangle has three neighbours, and no neighbourhood is a bridge, that is, the only connection between two parts of the surface. For such graphs Petersen proved that there is always a perfect matching, because every odd piece is held by at least three lines. That there is no bridge follows from a count of the sides at one point.
+    opening: >-
+      An icosahedron has $20$ triangles. Paint them in pairs, so that the two triangles of a pair have a common side and get the same colour, and use ten colours. This can be done. But does it work for every closed surface, however large and crooked? It is made of finitely many triangles, each with three different corners. No two triangles have the same three corners, and every side belongs to exactly two triangles. The last condition matters. A triangle with one more triangle at each of its sides has a border, and it cannot be divided in this way.
+    able:
+      - use the condition of Tutte by counting the lines that leave a piece
+      - say why a graph has no bridge
+      - turn a net of triangles into a net of quadrilaterals with twice as large pieces
+    needs:
+      matching-c/what-if-there-no-two: The theorem of Tutte.
+      graph-means/what-holds-together: What happens to a connected graph when a line is removed.
+    atoms: [comb.matchings.petersen, comb.pairs.triangles]
+    shows:
+      proofs: [comb.matchings.petersen.proof, comb.pairs.triangles.proof]
+      refutes: [comb.pairs.false-glued]
+    leads:
+      homology/why-has-boundary-no-boundary: One side alone cannot be the whole boundary of a piece of the surface. This is a case of the rule that a boundary has no boundary.
+      planar/what-euler-s-formula-forbid: For a surface like a sphere the numbers of points, lines and triangles are connected by another equation.
+    note: >-
+      Replace triangles by points and common sides by lines. Then every point has three lines, and the question is that of the page before. The condition of Tutte speaks about all sets, and nobody can test them all. The heart of Petersen's proof is a count that does it for all sets at once. An odd piece in which every point has three lines sends out an odd number of lines. One line would be a bridge, so there are at least three. But each of the $s$ points that were removed receives only three. The wrong turn is that three lines at each point are enough, as for two sides. The group of $16$ people shows that they are not, and its three lines in the middle are bridges. It is written out in the solution of x.comb.matchings.bridges. Then ask why a closed surface has no bridge. Suppose that a piece $K$ hangs together with the rest only along the side $uv$. Count at the point $u$ the sides of the triangles in $K$. Each triangle there has two different ones, so the number is even. But $uv$ is counted once and every other side twice or never. The surface may have handles like a torus, it may consist of several parts, and it may cross itself. But each triangle must have three different corners. The simplest way to lose this is to glue a triangle to itself. The refuted claim is a sphere made of four triangles in which this happens, and there the three triangles at the outside all want the one in the middle. It is not the only way. The graph of the $16$ people also belongs to a sphere of triangles, in which no triangle is glued to itself, but the two ends of some sides are the same point. The picture is an icosahedron with ten colours, and beside it the piece $K$ around $u$. Close with x.comb.pairs.octahedron.
+
+  - id: how-matching-found-by-algebra
+    question: Can one learn that everybody can be paired without finding a single pair?
+    role: spine
+    answer: >-
+      Yes. Write a variable for each line into a table, once with plus and once with minus, on the two sides of the diagonal. The determinant is not zero exactly if there is a perfect matching. In numbers, put random remainders in place of the variables. If the result is not $0$, there is a perfect matching for certain. If there is a perfect matching, the result is $0$ only with a small chance, at most the number of people divided by the prime number.
+    opening: >-
+      There are $1000$ people, and you know who can work with whom. Write a table with $1000$ rows and columns, fill it by a simple rule with random remainders modulo the prime number $1\,000\,003$, and calculate one determinant. If it is not $0$, all can work in pairs. Nobody has found a pair. What is the rule, and why does it work?
+    able:
+      - calculate a Pfaffian for four points and read off the matchings
+      - say on which side the random test can err, and how to make the error smaller
+      - find the terms of a determinant that cancel if rows and columns are exchanged with a change of sign
+    needs:
+      matching-c/what-if-there-no-two: Odd cycles are what prevents a permutation from giving pairs.
+      matching-c/two-matchings-overlaid: Two perfect matchings together form cycles of even length and double lines.
+      determinant/why-there-only-one-alternating: A determinant is a sum over all permutations with signs.
+      cycles/what-sign: The sign of a cycle depends on its length.
+      division/what-remainders-keep: Modulo a prime number one can divide by every remainder except $0$.
+    atoms: [comb.matchings.tutte-matrix, comb.matchings.pfaffian]
+    shows:
+      proofs: [comb.matchings.tutte-matrix.proof, comb.matchings.pfaffian.proof-by-pairs-of-matchings]
+      refutes: [comb.pairs.false-ones]
+      compares: [comb.matchings.pfaffian.comparison]
+    leaves:
+      comb.algebraic.few-zeros: A polynomial of degree $d$ that is not $0$ vanishes for at most the share $\frac dq$ of all choices from $q$ numbers. It is stated and used once.
+    leads:
+      tilings/how-determinant-count-tilings: If one can choose $1$ or $-1$ as an entry for each line, as integers, so that all matchings give the same term, the Pfaffian counts them up to its sign. Between two sides a determinant of half the size does it. For which boards can such entries be found?
+    note: >-
+      Say first that one calculates with remainders modulo a prime number as with fractions, so determinants have their usual rules. Begin with ones and without signs. The triangle has the determinant $2$ and no perfect matching. The square has the determinant $0$ and two perfect matchings. So this wrong turn fails in two different ways. Odd cycles contribute although they give no pairs, and in the square the terms of the two ways round cancel those of the matchings. Signs cure the first and variables the second. The heart is to reverse an odd cycle. In a table that changes its sign when rows and columns are exchanged an odd number of factors changes the sign, and the two terms cancel. This is the trouble of the page before, and here it disappears by itself. Then the square. Its Pfaffian is $x_{12}x_{34}+x_{14}x_{23}$, because the pair of diagonals is missing, and the determinant is the square of this. In general two matchings laid over each other give a term of the determinant, and this is the proof to show. With $1000$ people the polynomial has the degree $1000$, so a wrong $0$ has a chance of at most one in a thousand. Of the theorem on the rank only the case of perfect matchings is needed, and the rest may be folded. The picture shows a triangle run through in both directions with the products plus and minus, and a square with its two matchings. Close with x.comb.pairs.find-it.
+
+  - id: when-nobody-tempted-leave
+    question: Everybody has preferences. Can one match them so that no two would rather have each other?
+    role: spine
+    answer: >-
+      Between two finite sides of the same size always, if everybody ranks all members of the other side without ties. One side asks, and the other side keeps the best offer so far. In the end nobody is tempted. The side that asks gets, person by person, the best that any stable matching allows, and the other side the worst. In one group without sides it can be impossible.
+    opening: >-
+      Three applicants $1$, $2$, $3$ want one of the places $x$, $y$, $z$ each. Applicant $1$ likes them in the order $x,y,z$, applicant $2$ in the order $y,z,x$ and applicant $3$ in the order $z,x,y$. The places have wishes too. $x$ likes the applicants in the order $2,3,1$, $y$ in the order $3,1,2$ and $z$ in the order $1,2,3$. Match them so that no applicant and no place prefer each other to what they got. How many solutions do you find, and who is happy in which? Would there be one for any other wishes?
+    able:
+      - carry out the procedure with offers, and test whether a result is stable
+      - say who gains if the other side asks
+      - combine two stable matchings into one in which each applicant has the better of the two places
+    needs:
+      count-first/what-odd-number-proves: A procedure that never returns to an earlier state must end, if there are finitely many states.
+    atoms: [comb.order.stable, comb.matchings.stable]
+    shows:
+      proofs: [comb.order.stable.proof, comb.matchings.stable.proof]
+      refutes: [comb.pairs.false-repair, comb.matchings.false-roommates]
+    leads:
+      lattices/which-pictures-forbidden: The stable matchings form a distributive lattice, in which larger means better for all applicants. What do such lattices look like in general?
+      together-c/what-stable-bargain: What if the two members of a pair can share a gain in any proportion?
+    note: >-
+      In the opening there are three solutions. If the applicants ask, each of them gets the first wish and each place its last. If the places ask, it is the other way round. In the third one all six get their second wish. The wrong turn is to begin anywhere and to let two people join who prefer each other. With three applicants this can lead back to the beginning after four steps. It breaks because a step pleases two and may hurt two others. In the procedure with offers the places only get better applicants and the applicants only go on to worse places, so nothing returns. The heart is the third step of the proof. Look at the first time that somebody is refused by a place that they have in some stable matching. Of the lattice show how two stable matchings are joined, when each applicant takes the better of the two places. That no two applicants take the same place is the surprise, and it follows from the opposite interests. The opening cannot show it, because there one solution is better for all applicants than the next. Take two separate groups, each with two applicants and two places and two solutions, and choose different ones in the two groups. The proof that these operations form a distributive lattice may be folded. For people of one kind the example with four persons shows that there may be no stable solution, when three of them chase each other. The picture shows the three solutions of the opening one above the other, with the wishes of the two sides running in opposite directions. Close with x.comb.pairs.lie.
+
+  - id: infinitely-many
+    question: One matching leaves out nobody on the left, and another nobody on the right. Is there one that leaves out nobody at all, even for infinitely many people?
+    role: tangent
+    answer: >-
+      Yes, for sets of any size. Lay the two over each other and decide for each piece separately. If all lists are finite, it is also enough to test finite groups. With infinite lists the condition of Hall can hold, and still somebody is left over.
+    opening: >-
+      Two endless rows of dancers, $a_0,a_1,a_2,\ldots$ and $b_0,b_1,b_2,\ldots$ In the first dance $a_n$ dances with $b_{n+1}$, and $b_0$ has nobody. In the second $b_n$ dances with $a_{n+1}$, and $a_0$ has nobody. For the third dance only pairs may be formed that have danced before. Can everybody dance?
+    able:
+      - lay two infinite matchings over each other and choose in each piece
+      - say where the lists must be finite
+      - derive that two sets have the same size if each fits into the other
+    needs:
+      matching-c/two-matchings-overlaid: Pieces of two matchings laid over each other.
+      matching-c/two-cuttings: If every point has the same number of lines, all can be matched. This is carried over from finite sets.
+      compact/can-all-wishes-be-granted: The theorem of Hall for infinitely many people with finite lists.
+    atoms: [comb.pairs.both-sides, comb.pairs.regular-infinite]
+    shows:
+      proofs: [comb.pairs.both-sides.proof, comb.pairs.regular-infinite.proof]
+      refutes: [comb.order.false-infinite-hall]
+    leaves:
+      comb.order.hall-infinite: Its proof belongs to the page on compactness. Here it is used.
+    leads:
+      sizes/how-two-injections-turned-into: Each of two sets fits into the other. That page follows one element back through both maps, and the pieces are the same as here.
+    note: >-
+      The third dance takes $a_nb_{n+1}$ and $b_na_{n+1}$ for even $n$. Laid over each other, the two dances form two endless paths, one that begins at $a_0$ and one that begins at $b_0$. On the first the first dance is right and on the second the second one. The wrong turn is the condition of Hall for infinite lists. Person $0$ likes $1,2,3,\ldots$, and person $i$ likes only $i$. Every group has enough candidates, and person $0$ is left over. The search on the first page of this inquiry breaks, because it need not end. The heart is the second step of the proof. If a piece contains somebody on the left whom the second matching misses, then along the whole piece the first matching always leads from left to right, so nobody on the right is missed by it. Then read the theorem for two injective maps, and it is the one of Cantor, Schröder and Bernstein. The picture shows the two rows with both dances. Close with x.comb.pairs.endless-board.

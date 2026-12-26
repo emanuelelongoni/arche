@@ -1,0 +1,63 @@
+id: nt.approx.zeta-three.proof-without-the-prime-number-theorem
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Pay with an elementary bound
+gist: With the sharper bound for the integrals an elementary estimate of the least common multiple is enough.
+body: |-
+  *The idea*
+
+  The first proof has the weaker bound $27^{-n}$ for the integrals and the prime number theorem for the denominators. Here an elementary bound takes the place of the prime number theorem. It is weaker and gives $29.791^n$ for $d_n^3$. So $27^{-n}$ is no longer enough, and the sharper bound for the integrals is needed. The race is close, with $29.791$ against $33.9$.
+
+  *The argument*
+
+  Let $I_n=a_n\zeta(3)-b_n$ be as in [[nt.approx.zeta-three-integrals]], and let $d_n$ be the least common multiple of $1,\ldots,n$. Then $a_n$ and $d_n^3b_n$ are integers.
+
+  *Step 1.* For all large $n$ we have $d_n^3\le29.791^n$. By [[nt.irrational.lcm-upper]] $d_n\le3.1^n$, and $3.1^3=29.791$.
+
+  *Step 2.* The integers $q=d_n^3a_n$ and $p=d_n^3b_n$ satisfy $0<q\,\zeta(3)-p<\varepsilon$ for given $\varepsilon>0$ and all large $n$. For $q\zeta(3)-p=d_n^3I_n$, and by [[nt.irrational.beukers-bound]] this is positive and at most $2\zeta(3)\bigl(\frac{29.791}{33.9}\bigr)^n$. By [[nt.irrational.test]] $\zeta(3)$ is irrational. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.approx.zeta-three
+requires:
+- atom: nt.approx.zeta-three-integrals
+  capability: apply
+  reason: It gives the combinations of one and the number, with their denominators.
+- atom: nt.irrational.beukers-bound
+  capability: apply
+  reason: It bounds the integrals.
+- atom: nt.irrational.lcm-upper
+  capability: apply
+  reason: It bounds the denominators.
+- atom: nt.irrational.test
+  capability: apply
+  reason: Small combinations that are not zero prove irrationality.
+relations:
+- relation: contrasts-with
+  target: nt.approx.zeta-three.proof
+  reason: There the integrals are estimated less exactly, and the prime number theorem is needed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all large $n$ we have $d_n^3\le29.791^n$.
+  title: The denominators
+- id: s2
+  output: The integers $q=d_n^3a_n$ and $p=d_n^3b_n$ satisfy $0<q\,\zeta(3)-p<\varepsilon$ for given $\varepsilon>0$
+    and all large $n$.
+  title: The combinations are small
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/ZetaThree.lean
+  declaration: Arche.Lessons.Next.N5Irrational.ZetaThree.irrational
+  scope: The number ζ(3), as the sum of 1/m³ over m ≥ 1, is irrational, without hypotheses. As in the prose, d_n³
+    ≤ 29.791^n for large n comes from the certificate of nt.irrational.lcm-upper, and with the certified bound for
+    I_n the integers q = d_n³a_n and p = d_n³b_n satisfy 0 < qζ(3)-p ≤ 2ζ(3)(29.791/33.9)^n. The prime number theorem
+    is not used. Only the direction of nt.irrational.test that is needed is proved, in this file; the values of
+    a_n and b_n and their denominators come from the certificate of nt.approx.zeta-three-integrals.

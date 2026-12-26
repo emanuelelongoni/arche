@@ -1,0 +1,20 @@
+id: nt.remainders.three-cubes
+kind: statement
+cluster: nt-remainders
+status: draft
+title: Numbers that are no sum of three cubes
+gist: An integer that leaves the remainder four or five on division by nine is not a sum of three cubes, even if
+  negative cubes are allowed.
+body: |-
+  Let $n$ be an integer with $n\equiv4$ or $n\equiv5\pmod9$. Then there are no integers $x,y,z$ with $x^3+y^3+z^3=n$.
+
+  So $4$, $5$, $13$, $14$, $22$, $23$, $31$ and $32$ are not sums of three cubes. For $33$ this argument says nothing, and indeed
+  $$33=8866128975287528^3+(-8778405442862239)^3+(-2736111468807040)^3.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The statement is about remainders on division by nine.

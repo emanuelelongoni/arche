@@ -37,6 +37,19 @@ hypotheses:
 - hypothesis: The permutations have no fixed point.
   used_in:
   - s1
+techniques:
+- atom: tech.split-off-one-piece
+  citation: The element $n$ is taken out of its cycle in a permutation without fixed points. What remains is a permutation
+    without fixed points of $n-1$ or of $n-2$ elements.
+  distance: 1
+  span:
+  - s1
+- atom: tech.telescope
+  citation: After division by $n!$ the recursion says that $\frac{D_n}{n!}-\frac{D_{n-1}}{(n-1)!}=\frac{(-1)^n}{n!}$.
+    Adding these differences leaves $\frac{D_n}{n!}$ on one side and the sum on the other.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Counting/Derangements.lean
   declaration: Arche.Lessons.Counting.Derangements.byRecursion

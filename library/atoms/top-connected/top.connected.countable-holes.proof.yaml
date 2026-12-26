@@ -1,0 +1,70 @@
+id: top.connected.countable-holes.proof
+kind: proof
+cluster: top-connected
+status: draft
+title: Offer more routes than there are holes
+gist: Uncountably many routes have only their ends in common, and each hole spoils at most one of them.
+body: |-
+  *The idea*
+
+  One does not build a path around the holes. One offers more routes than there are holes, any two of which meet only at the ends. Each hole can spoil only one.
+
+  *The argument*
+
+  *Step 1.* There are points $m_t$, one for each $t\in\mathbb R$, such that the routes $p\to m_t\to q$ for different $t$ have only $p$ and $q$ in common. Since $n\ge2$, there is a vector $v\ne0$ orthogonal to $q-p$. Let $m_t=\frac12(p+q)+tv$. Each point of the plane through $p$, $q$ and $p+v$ can be written in exactly one way as $p+\alpha(q-p)+\beta v$. The points of the segment from $p$ to $m_t$ are those with $0\le\alpha\le\frac12$ and $\beta=2\alpha t$. Those of the segment from $m_t$ to $q$ have $\frac12\le\alpha\le1$ and $\beta=2(1-\alpha)t$. The only points with $\alpha=0$ or $\alpha=1$ are $p$ and $q$. For $0<\alpha<1$ the numbers $\alpha$ and $\beta$ determine $t$. So such a point lies on at most one route.
+
+  *Step 2.* Some route contains no point of $D$, and (a) holds. A point of $D$ is neither $p$ nor $q$. By Step 1 it lies on at most one route. So the numbers $t$ whose route meets $D$ form a countable set. By [[top.trace.interval-uncountable]] there is a real number $t$ outside this set. The set $\mathbb R^n\setminus D$ is not empty, since $\mathbb R^n$ is not countable, and a point is joined to itself by a constant path.
+
+  *Step 3.* Part (b) holds. Let $f(p)<c<f(q)$, and suppose that $D=\{x:f(x)=c\}$ is countable. The points $p$ and $q$ are not in $D$. By (a) there is a path $\gamma$ from $p$ to $q$ outside $D$. The continuous function $f\circ\gamma$ on $[0,1]$ begins below $c$ and ends above it. By [[ana.cont.intermediate]] it takes the value $c$, at a point of $D$. This is a contradiction.
+
+  *Step 4.* Part (c) holds. If $f$ were continuous and injective, it would have two different values, and a number $c$ strictly between them. By (b) it takes the value $c$ at more than one point. A homeomorphism from $\mathbb R^n$ to $\mathbb R$ would be continuous and injective. $\blacksquare$
+
+  *Remarks*
+
+  There is a bijection from $\mathbb R^2$ to $\mathbb R$, so counting the points does not prove (c).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.connected.countable-holes
+requires:
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: There are uncountably many routes, one for each real number.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Along a path the height takes the values in between.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are points $m_t$, one for each $t\in\mathbb R$, such that the routes $p\to m_t\to q$ for different
+    $t$ have only $p$ and $q$ in common.
+  title: A route for every real number
+- id: s2
+  output: Some route contains no point of $D$, and (a) holds.
+  title: Each hole spoils at most one route
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The height c is taken uncountably often
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: A line has not enough room
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/Holes.lean
+  declaration: Arche.Lessons.Next.N4Pieces.Holes.countable_holes
+  scope: 'Parts (a), (b) and (c) in full, for the Euclidean space of every dimension n at least 2, with the empty
+    and finite sets among the countable ones. Same route: the points (p+q)/2 + tv with v orthogonal to q-p, the
+    coordinates alpha and beta, at most one route through each hole, an uncountable interval of numbers t, then
+    the intermediate value theorem along a path. The remark on a bijection from the plane to the line is not formalised.'

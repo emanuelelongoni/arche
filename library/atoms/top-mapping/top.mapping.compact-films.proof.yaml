@@ -1,0 +1,64 @@
+id: top.mapping.compact-films.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: One tube around the whole space
+gist: The points where the difference is small form an open set around a compact slice, and the tube lemma finds
+  one neighbourhood of the parameter for all places.
+body: |-
+  *The idea*
+
+  At each single place the difference is small for parameters near $z_0$. How near may depend on the place. The tube lemma gives one neighbourhood of $z_0$ for all places.
+
+  *The argument*
+
+  *Step 1.* $D$ is a distance on $C(K,Y)$. The function $x\mapsto d(f(x),g(x))$ is continuous on the nonempty compact space $K$. So it has a greatest value. Otherwise let $s$ be the least upper bound of the values, or $\infty$. The open sets where the function is less than $c$, for the numbers $c<s$, cover $K$. Finitely many of them cover $K$, so one of them is $K$, and $s$ is not the least upper bound. The greatest value $D(f,g)$ is $0$ only if $f=g$, and it is symmetric in $f$ and $g$. For each $x$ we have $d(f(x),h(x))\le d(f(x),g(x))+d(g(x),h(x))\le D(f,g)+D(g,h)$, and this gives the triangle inequality.
+
+  *Step 2.* If $(x,z)\mapsto a(z)(x)$ is continuous, then $a$ is continuous. Let $z_0\in Z$ and $\varepsilon>0$. The set
+  $$O=\{(x,z)\in K\times Z:d(a(z)(x),a(z_0)(x))<\varepsilon\}$$
+  is open, because both arguments of $d$ are continuous in $(x,z)$. It contains $K\times\{z_0\}$. By [[top.family.tube]] there is an open $W$ around $z_0$ with $K\times W\subseteq O$. For $z\in W$ all differences are less than $\varepsilon$. So the greatest one is, and $D(a(z),a(z_0))<\varepsilon$.
+
+  *Step 3.* If $a$ is continuous, then $(x,z)\mapsto a(z)(x)$ is continuous. Let $x_0\in K$, $z_0\in Z$ and $\varepsilon>0$. There is an open $W$ around $z_0$ with $D(a(z),a(z_0))<\frac\varepsilon2$ for $z\in W$. The map $a(z_0)$ is continuous. So there is an open $V$ around $x_0$ with $d(a(z_0)(x),a(z_0)(x_0))<\frac\varepsilon2$ for $x\in V$. For $(x,z)\in V\times W$
+  $$d(a(z)(x),a(z_0)(x_0))\le D(a(z),a(z_0))+d(a(z_0)(x),a(z_0)(x_0))<\varepsilon.$$
+  This is continuity at $(x_0,z_0)$. $\blacksquare$
+
+  *Remarks*
+
+  Step 3 does not use that $K$ is compact, except for the existence of $D$. No condition is put on the space $Z$ of parameters.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.compact-films
+requires:
+- atom: top.family.tube
+  capability: apply
+  reason: An open set around $K\times\{z_0\}$ contains a tube.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $D$ is a distance on $C(K,Y)$.
+  title: The greatest distance is a distance
+- id: s2
+  output: If $(x,z)\mapsto a(z)(x)$ is continuous, then $a$ is continuous.
+  title: A continuous film gives a continuous path
+  after:
+  - s1
+- id: s3
+  output: If $a$ is continuous, then $(x,z)\mapsto a(z)(x)$ is continuous.
+  title: A continuous path gives a continuous film
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/CompactFilms.lean
+  declaration: Arche.Lessons.Next.N4Mapping.CompactFilms.compact_films
+  scope: All of (a) and (b), by the three steps of the prose. D is defined as the supremum of the distances and
+    proved to be the greatest one; continuity of a is taken for the topology of the distance D, not for Mathlib's
+    topology on C(K,Y). The tube lemma and the greatest value come from Archē's certificates in N4Finite/Tube.lean.
+    The parameter spaces Z range over an arbitrary universe. The remarks are not formalised.

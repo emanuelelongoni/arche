@@ -74,6 +74,17 @@ annotations:
     1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
   packaging:
   - Induction on $n$ in Steps 1 and 2 and in the count of flags; then direct.
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: The upper triangular matrices are the stabiliser of the standard flag, and $GL_n$ carries this flag
+    to every other one. So $|GL_n|$ is the number of complete flags times $|B|$.
+  distance: 1
+  span: whole
+- atom: tech.count-fixed-points-mod-p
+  citation: A $p$-group of matrices acts on the $q^n$ vectors, so the number of fixed vectors is divisible by $p$.
+    The zero vector is fixed, so some non-zero vector is fixed as well.
+  distance: 1
+  span: whole
 relations:
 - relation: specialises
   target: grp.linear.p-subgroups-fix-a-vector

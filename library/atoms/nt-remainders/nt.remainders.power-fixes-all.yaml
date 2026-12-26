@@ -1,0 +1,35 @@
+id: nt.remainders.power-fixes-all
+kind: statement
+cluster: nt-remainders
+status: draft
+title: For which moduli the n-th power gives every number back
+gist: For a fixed exponent the moduli for which every number is congruent to its power are the divisors of one product
+  of different primes.
+body: |-
+  Let $n\ge2$ be an integer, and let $G_n$ be the product of all primes $p$ for which $p-1$ divides $n-1$. There are finitely many of them, because they satisfy $p\le n$.
+
+  (a) Let $m\ge1$. Then $a^n\equiv a\pmod m$ holds for every integer $a$ if and only if $m$ divides $G_n$.
+
+  (b) The number $G_n$ is the greatest common divisor of all the numbers $a^n-a$ with $a\in\mathbb Z$.
+
+  | $n$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $13$ | $14$ |
+  |---|---|---|---|---|---|---|---|---|
+  | $G_n$ | $2$ | $6$ | $2$ | $30$ | $2$ | $42$ | $2730$ | $2$ |
+
+  For $n=13$ the divisors of $12$ are $1,2,3,4,6,12$. The numbers one larger are $2,3,4,5,7,13$, and only $4$ is not a prime. So $G_{13}=2\cdot3\cdot5\cdot7\cdot13$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The statement is about a congruence that holds for all integers.
+relations:
+- relation: generalises
+  target: nt.modular.korselt
+  reason: The case in which the modulus is equal to the exponent is the theorem there.
+- relation: same-idea-as
+  target: nt.padic-analysis.von-staudt
+  reason: For even k from two on the same product, for the exponent k plus one, is the denominator of a Bernoulli
+    number.

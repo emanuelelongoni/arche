@@ -1,0 +1,116 @@
+id: tech.let-the-derivative-judge
+kind: technique
+cluster: techniques
+status: draft
+title: Let the derivative judge
+gist: Put what is to be compared into one function. Its derivative is zero or keeps one sign, so one known value decides.
+body: |-
+  *What one sees*
+
+  Two expressions contain a variable, and one should be equal to the other, or never larger. At one place they are easy: at $x=0$ both $e^x$ and $1+x$ are $1$. Elsewhere one cannot calculate their values side by side. But their derivatives may be simpler than they are. Or some number is said to stay the same during a motion, although everything that it is made of changes.
+
+  *The move*
+
+  (a) Put everything into one function $h$ of one variable. For an inequality take the difference of the two sides, or their quotient if both are positive. If a function is thought to be $e^{ct}$, multiply it by $e^{-ct}$. If two distant things are to be compared, join them by a path and measure along the path.
+
+  (b) Differentiate $h$.
+
+  (c) Show that the derivative is $0$ everywhere, or that it has one sign on each side of the known place. If the sign cannot be seen, do the same once more with $h'$ in place of $h$.
+
+  (d) Go to the place where $h$ is known, and read off the claim.
+
+  The theorem behind (d) is [[ana.deriv.sign]]. The hard step is (a). One looks for the combination in which the derivatives of the parts cancel. One must check that the domain is an interval, that $h$ is continuous on it, and that the sign of $h'$ is known at all inner points.
+
+  *The same move in different places*
+
+  | | The one function | Its derivative | What is known |
+  |---|---|---|---|
+  | [[ana.ineq.exponential-tangent.proof|Is $1+x\le e^x$?]] | $e^x-1-x$ | $e^x-1$, negative before $0$ and positive after it | the value $0$ at $x=0$ |
+  | [[ana.integral.gaussian.proof-by-a-parameter|The area under $e^{-x^2}$]] | $\bigl(\int_0^xe^{-t^2}dt\bigr)^2$ plus a second integral | $0$: one part grows as fast as the other shrinks | the value $\frac\pi4$ at $x=0$ |
+  | [[ana.ode.exponential.proof|Has $x'=Ax$ a second solution $y$?]] | $e^{-(t-t_0)A}\,y(t)$ | $0$ | the value $x_0$ at $t=t_0$ |
+  | [[comb.partitions.exp-log.proof|Do $\exp$ and $\log$ of formal series undo each other?]] | $\exp(\log C)\cdot C^{-1}$, a formal series | $0$, by the rules alone | the constant coefficient $1$ |
+  | [[geo.surfaces.clairaut.proof|A geodesic on a surface of revolution]] | the distance to the axis times $\cos\alpha$, with $\alpha$ the angle to the circles | $0$ | nothing: the claim is that it is constant |
+  | [[prob.gaussian.slepian.proof|Which random vector stays low more often?]] | a mean of $F\bigl(\sqrt s\,X+\sqrt{1-s}\,Y\bigr)$ | never positive, in part (a) | at $s=0$ it belongs to $Y$, at $s=1$ to $X$ |
+
+  In no row does one calculate the function directly at a general place. In the fourth row there is no limit and no graph. Over a ring that contains the rational numbers a formal series is known from its derivative and its constant coefficient, and that is enough. In the last row the variable $s$ does not occur in the question. It was put in so that there is something to differentiate.
+
+  *Where it fails*
+
+  *The domain may have a gap.* Let $h(x)=\arctan x+\arctan\frac1x$ for $x\ne0$. Its derivative is $\frac1{1+x^2}-\frac1{1+x^2}=0$. But $h(1)=\frac\pi2$ and $h(-1)=-\frac\pi2$. In (d) one cannot walk from $1$ to $-1$ inside the domain. See [[ana.linearise.false-zero.witness]] for a simpler function of this kind.
+
+  *One point is not enough.* Let $f(0)=0$ and $f(x)=x+2x^2\sin\frac1x$ for $x\ne0$. Then $f'(0)=1$. But $f'\bigl(\frac1{2\pi n}\bigr)=1-2=-1$ for $n=1,2,3,\ldots$, so $f$ increases on no interval around $0$. Step (c) needs the sign at every inner point. See [[ana.deriv.false-local-increase.witness]].
+
+  *The derivative may vanish for another reason.* Over the field with $p$ elements the formal derivative of $X^p$ is $pX^{p-1}=0$, and $X^p$ is not constant. In the fourth row the coefficients come from a ring that contains the rational numbers, so that $na_n=0$ gives $a_n=0$ for $n\ge1$.
+
+  *Not the same*
+
+  Ask where you know the derivative. If you know it at one point only, you learn something about the neighbourhood of this point: see [[tech.linearise]]. If the thing that you follow cannot change by a little, you need no derivative: see [[tech.deform-and-watch]]. If the difference is a square that you can write down, see [[tech.a-square-is-never-negative]].
+
+  *Try it*
+
+  - [[ana.ineq.power-convex]]: the power of a mean and the mean of the powers. Which straight line would you compare the graph with, and where do the two meet?
+  - [[ana.linearise.determinant]]: in part (c), $\det(\exp A)=e^{\operatorname{tr}A}$ contains no variable. Where would you put one?
+  - [[geo.curves.frenet]]: three vectors move along a curve and stay perpendicular to each other. Which products would you differentiate?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.deriv.false-local-increase.witness
+- ana.deriv.sign
+- ana.ineq.exponential-tangent.proof
+- ana.ineq.power-convex
+- ana.integral.gaussian.proof-by-a-parameter
+- ana.linearise.determinant
+- ana.linearise.false-zero.witness
+- ana.ode.exponential.proof
+- comb.partitions.exp-log.proof
+- geo.curves.frenet
+- geo.surfaces.clairaut.proof
+- prob.gaussian.slepian.proof
+- tech.a-square-is-never-negative
+- tech.deform-and-watch
+- tech.linearise
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.let-the-derivative-judge
+  name: Let the derivative judge
+  cue: Two expressions in one variable are to be compared on an interval, and one knows them at one place.
+  move: Put what is to be compared into one function. Its derivative is zero or keeps one sign, so one known value decides.
+  near:
+  - tech.linearise
+  - tech.deform-and-watch
+  - tech.look-at-the-difference
+  - tech.a-square-is-never-negative
+requires:
+- atom: ana.deriv.sign
+  capability: read
+  reason: Says that a derivative that is zero or keeps its sign on an interval controls the values of the function.
+relations:
+- relation: confusable-with
+  target: tech.linearise
+  reason: There the derivative at one point describes the thing near this point. Here the derivative is known at every
+    point, and the result holds for the whole interval.
+- relation: confusable-with
+  target: tech.deform-and-watch
+  reason: There one follows a property along a path, for example a whole number that cannot jump. Here one follows a
+    number, and its derivative says how it moves.
+- relation: confusable-with
+  target: tech.look-at-the-difference
+  reason: There both things satisfy the same condition, and one studies the condition for the difference. Here two expressions
+    may be quite different, and a derivative compares them.
+- relation: confusable-with
+  target: tech.a-square-is-never-negative
+  reason: There a formula for the difference shows its sign directly. Here only the sign of the derivative can be seen.

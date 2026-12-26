@@ -1,0 +1,54 @@
+id: x.logic.compact.commuting-powers.solution
+kind: solution
+cluster: logic-compact
+status: draft
+title: Inequalities can be multiplied
+gist: If x is smaller than y, so are its powers, and conjugation respects this.
+body: |-
+  *The answer*
+
+  (c) For example $a=(1,0)$ and $ab=(1,1)$. Both have the square $(2,0)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $u<v$ and $u'<v'$, then $uu'<vu'<vv'$. So $x<y$ implies $x^m<y^m$, and $y<x$ implies $y^m<x^m$. If $x^m=y^m$, neither is possible.
+
+  *Step 2.* Part (b) holds. We have $x^m=y^nx^my^{-n}=(y^nxy^{-n})^m$. By (a) $x=y^nxy^{-n}$. So $x$ commutes with $y^n$, and $y^n=xy^nx^{-1}=(xyx^{-1})^n$. By (a) again $y=xyx^{-1}$.
+
+  *Step 3.* Part (c) holds, since $(1,0)(1,0)=(2,0)$ and $(1,1)(1,1)=(2,-1+1)=(2,0)$. $\blacksquare$
+
+  *Remarks*
+
+  Here $a^2$ commutes with $b$, but $a$ does not. So (b) shows once more that this group cannot be ordered.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.compact.commuting-powers
+requires:
+- atom: logic.models.ordered-groups
+  capability: read
+  reason: Orders on groups.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Powers
+- id: s2
+  output: Part (b) holds.
+  title: Commuting powers
+- id: s3
+  output: Part (c) holds, since $(1,0)(1,0)=(2,0)$ and $(1,1)(1,1)=(2,-1+1)=(2,0)$.
+  title: Two square roots
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/CommutingPowers.lean
+  declaration: Arche.Lessons.Next.N8Compact.CommutingPowers.commuting_powers
+  scope: Parts (a), (b) and (c) by the three steps of the prose, (c) in the certified group of pairs. The remark
+    that a² commutes with b and a does not is included; the conclusion drawn from it, that the group cannot be ordered,
+    is not restated here (it is proved in the file on false-torsion-free).

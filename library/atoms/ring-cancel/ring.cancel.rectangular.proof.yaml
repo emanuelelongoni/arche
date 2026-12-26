@@ -24,6 +24,12 @@ source:
   original: true
 references: []
 proves: ring.cancel.rectangular
+techniques:
+- atom: tech.guess-where-it-is-forbidden
+  citation: The geometric series for $(1-uv)^{-1}$ has no meaning here, but calculating with it suggests $1+u(1-vu)^{-1}v$.
+    This expression makes sense, and multiplying out proves that it is the inverse.
+  distance: 1
+  span: whole
 requires:
 - atom: ring.divisors.matrices
   capability: apply

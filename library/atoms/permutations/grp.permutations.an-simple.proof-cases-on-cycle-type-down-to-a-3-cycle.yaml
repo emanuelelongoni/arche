@@ -63,6 +63,20 @@ source:
   first: 574
   last: 574
 proves: grp.permutations.an-simple
+techniques:
+- atom: tech.commutate-to-shrink-support
+  citation: For $y$ in the normal subgroup $N$ and a 3-cycle $g$, the element $gyg^{-1}y^{-1}$ lies in $N$ and is
+    a product of two 3-cycles. With $g$ well chosen, much of it cancels.
+  distance: 1
+  span:
+  - membership
+  - three-cycle
+- atom: tech.catch-one-generator-and-conjugate
+  citation: One 3-cycle has been found in the normal subgroup $N$ of $A_n$. For $n \ge 5$ a normal subgroup of $A_n$
+    that contains one 3-cycle is all of $A_n$.
+  distance: 1
+  span:
+  - whole-group
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply

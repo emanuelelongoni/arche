@@ -2194,3 +2194,141 @@ ul.finder {
   font-weight: 500;
   font-style: italic;
 }
+
+/* ── Techniques ───────────────────────────────────────────────────────────────────────────── */
+.page .route__how {
+  display: block;
+  margin: 2px 0 6px;
+}
+.page #at-work h3 {
+  margin: 26px 0 6px;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+}
+.moves small + small {
+  margin-top: 5px;
+}
+.page--techniques {
+  max-width: 1040px;
+}
+.page--techniques .page__head {
+  margin-bottom: 28px;
+  max-width: 44rem;
+}
+.situation {
+  margin-top: 64px;
+  scroll-margin-top: 80px;
+}
+.situation > p {
+  max-width: 40rem;
+  color: var(--ink-3);
+}
+/* What one sees stands first, since that is what a reader has; the name comes second. */
+.page .cues {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.cues > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 44px;
+  margin: 0;
+  padding: 14px 0;
+  border-top: var(--hairline) solid var(--rule-strong);
+  line-height: 1.4;
+}
+.page .cues > li > p {
+  margin: 0;
+}
+.cues a {
+  font-style: italic;
+  text-decoration: none;
+}
+.cues a:hover {
+  text-decoration: underline;
+}
+.cues small {
+  display: block;
+  font-size: 15.5px;
+  color: var(--ink-3);
+}
+.recognise__all {
+  max-width: 40rem;
+  min-height: 60vh;
+  scroll-margin-top: 80px;
+}
+.page .recognise__ask,
+.page .recognise__said {
+  margin: 26px 0 0;
+  font-style: italic;
+}
+.recognise__said:focus {
+  outline: none;
+}
+.page .recognise__opts {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.recognise__opts li {
+  margin: 0;
+}
+.recognise__opts button,
+.recognise__next button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 9px 14px;
+  text-align: left;
+  line-height: 1.4;
+  background: var(--air);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.recognise__opts button {
+  width: 100%;
+}
+:is(.recognise__opts, .recognise__next) button:hover {
+  border-color: var(--canopy);
+}
+.recognise[data-over] .recognise__opts li {
+  padding: 12px 14px;
+  border-left: 2px solid transparent;
+  color: var(--ink-3);
+}
+.recognise[data-over] .recognise__opts li[data-used="true"] {
+  border-left-color: var(--canopy);
+  color: var(--ink);
+}
+.recognise[data-over] .recognise__opts li[data-used="true"] {
+  order: -1;
+}
+.recognise[data-over] .recognise__opts li[data-mine] {
+  background: var(--canopy-tint);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.recognise__opts li > a {
+  display: block;
+  margin-top: 4px;
+  font-style: italic;
+}
+.page .recognise__opts li > p {
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+.page .recognise__next {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 24px 0 0;
+}
+@media (max-width: 720px) {
+  .cues > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

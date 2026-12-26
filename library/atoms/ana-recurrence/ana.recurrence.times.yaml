@@ -1,0 +1,39 @@
+id: ana.recurrence.times
+kind: definition
+cluster: ana-recurrence
+status: draft
+title: Times that cannot be avoided
+gist: A set of times is unavoidable if under every step that keeps a measure of total size one each region of positive
+  size meets itself again at one of these times.
+body: |-
+  A set $R$ of positive integers is *unavoidable* if the following holds: for every space $X$ with a measure $\mu$, $\mu(X)=1$, every map $T:X\to X$ that preserves $\mu$ and every measurable $A$ with $\mu(A)>0$ there is $n\in R$ with
+  $$\mu\bigl(A\cap T^{-n}(A)\bigr)>0.$$
+  Otherwise $R$ can be *avoided*. In the literature an unavoidable set is called a *set of recurrence*.
+
+  *How a set is avoided*
+
+  To show that $R$ can be avoided one motion is enough. Let $q\ge2$, let $X$ consist of $q$ points of the measure $\frac1q$, and let $T$ move them round in one cycle. A single point $A$ meets itself only after multiples of $q$ steps. So if $R$ contains no multiple of $q$, it can be avoided. For example, the odd numbers can be avoided, by two points that change places.
+
+  *What this is good for*
+
+  If $R$ is unavoidable, then every set $S$ of integers $\ge0$ with positive upper density contains two members whose difference belongs to $R$, by [[ana.ergodic.correspondence]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It defines when a step preserves a measure and what holds almost everywhere.
+relations:
+- relation: illuminates
+  target: ana.ergodic.squares
+  reason: In this language part (a) there says that the squares are unavoidable.
+- relation: illuminates
+  target: ana.ergodic.correspondence
+  reason: An unavoidable set gives differences in every set of numbers of positive upper density.
+parts:
+- id: how-a-set-is-avoided
+  title: How a set is avoided
+- id: what-this-is-good-for
+  title: What this is good for

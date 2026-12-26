@@ -1,0 +1,25 @@
+id: mod.grid.highest-terms
+kind: statement
+cluster: mod-grid
+status: draft
+title: When the orders add up
+gist: A square system whose determinant is not 0 leaves as many constants free as its orders add up to exactly if
+  the matrix of its highest coefficients has a determinant other than 0, and otherwise it leaves fewer.
+body: |-
+  Let $K$ be a field, $A$ an $n\times n$ matrix over $K[t]$ with $n\ge1$, and let $r_1,\dots,r_n\ge0$ be integers such that all entries of row $i$ have a degree of at most $r_i$. Let $L$ be the matrix over $K$ whose entry at the place $(i,j)$ is the coefficient of $t^{r_i}$ in the entry of $A$ at this place.
+
+  (a) The polynomial $\det A$ has no term of a degree above $r_1+\dots+r_n$, and its coefficient at $t^{r_1+\dots+r_n}$ is $\det L$.
+
+  (b) Let $\det A\ne0$, and let $F$ be as in [[mod.grid.constants]]. Then the solutions $y\in F^n$ of $Ay=0$ form a space of a dimension of at most $r_1+\dots+r_n$. The dimension is equal to this number if and only if $\det L\ne0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.constants
+  capability: read
+  reason: The degree of the determinant is the number of the free constants.
+relations:
+- relation: illuminates
+  target: mod.grid.eg-no-constant
+  reason: There the highest coefficients have the determinant 0, and all four constants are lost.

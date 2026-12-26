@@ -19,6 +19,13 @@ source:
   original: true
 references: []
 proves: ana.ode.determinant
+techniques:
+- atom: tech.let-the-derivative-judge
+  citation: The function $\det\exp(tA)\cdot e^{-t\operatorname{tr}A}$ has the derivative $0$ and is $1$ at $t=0$.
+    So it is $1$ for every $t$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ana.ode.exponential
   capability: apply

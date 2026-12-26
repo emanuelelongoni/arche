@@ -1,0 +1,33 @@
+id: x.set.choice.two-colours
+kind: problem
+cluster: set-choice
+status: draft
+title: How hard is it to use two colours?
+gist: Colouring infinitely many separate graphs with two colours is exactly as hard as choosing from pairs.
+body: |-
+  A graph may have infinitely many vertices here. A *good colouring* gives each vertex one of the colours red and blue, such that neighbours always have different colours. Consider the statement
+
+  > Every graph without a cycle of odd length has a good colouring.
+
+  (a) Where does the usual proof use a choice?
+
+  (b) Show without the axiom of choice that this statement is true if and only if every family of sets with two elements has a choice function.
+
+  (c) Deduce that the statement gives a choice function for every family of sets with four elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.bipartite
+  capability: compare
+  reason: The theorem for finite graphs, whose proof also works for one connected graph with infinitely many vertices.
+- atom: set.choice.spanning-tree
+  capability: compare
+  reason: Another theorem on graphs that contains choices.
+exercises:
+- atom: set.choice.spanning-tree
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

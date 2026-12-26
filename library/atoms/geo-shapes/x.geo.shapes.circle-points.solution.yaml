@@ -1,0 +1,69 @@
+id: x.geo.shapes.circle-points.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: Choose three diameters first
+gist: Of the eight ways to take one end of each of three diameters exactly two put the centre inside the triangle.
+body: |-
+  *The answer*
+
+  It is $\frac34$.
+
+  *The argument*
+
+  Let the circle be the unit circle around $0$.
+
+  *Step 1.* A triangle with its corners $a,b,c$ on the unit circle has three acute angles if and only if $0$ is inside the triangle. Write $0=ua+vb+wc$ with $u+v+w=1$. The angle at $a$ is seen from the arc $bc$. It is acute exactly if $a$ and $0$ are on the same side of the line $bc$, right if $0$ is on this line, and obtuse if $0$ is on the other side: with the midpoint $m$ of $bc$ and $\langle b,c\rangle=2|m|^2-1$ we have
+  $$\langle b-a,c-a\rangle=1+\langle b,c\rangle-\langle a,b+c\rangle=2|m|^2-2\langle a,m\rangle=2\langle m,m-a\rangle .$$
+  If $m\ne0$, the line $bc$ consists of the $p$ with $\langle m,m-p\rangle=0$, and for $p=0$ the value $|m|^2$ is positive. So the angle is acute exactly if $u>0$. The same holds for $b$ and $c$.
+
+  *Step 2.* Let $a,b,c$ be unit vectors no two of which are parallel. Of the eight triangles with the corners $\pm a,\pm b,\pm c$ exactly two contain $0$ in their inside. There are real numbers $u,v,w$, not all $0$, with $ua+vb+wc=0$, and they are unique up to a common factor. None of them is $0$, because no two of the vectors are parallel. With signs $\varepsilon_i=\pm1$ we have $0=(\varepsilon_1u)(\varepsilon_1a)+(\varepsilon_2v)(\varepsilon_2b)+(\varepsilon_3w)(\varepsilon_3c)$. So $0$ is inside the triangle $\varepsilon_1a,\varepsilon_2b,\varepsilon_3c$ exactly if $\varepsilon_1u,\varepsilon_2v,\varepsilon_3w$ are all positive or all negative. There are two such choices.
+
+  *Step 3.* The triangle is acute with the probability $\frac14$ and obtuse with the probability $\frac34$. Choose first three points $a,b,c$ with the uniform law, and then three signs by tossing a fair coin. The points $\varepsilon_1a,\varepsilon_2b,\varepsilon_3c$ are again independent with the uniform law. With probability $1$ no two of the points are parallel. Then by the second step the probability for the signs is $\frac28$. A right angle has probability $0$, because then two of the points are opposite to each other. $\blacksquare$
+
+  *Remarks*
+
+  The same number $\frac34$ comes out for three normal points of the plane in [[geo.shapes.obtuse]], where the corners do not lie on a given circle. The two proofs are different.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.circle-points
+requires:
+- atom: geo.affine.coordinates
+  capability: apply
+  reason: The centre has exactly one triple of weights with respect to the triangle.
+- atom: x.geo.motions.right-angle
+  capability: compare
+  reason: A side through the centre belongs to a right angle.
+- atom: geo.shapes.obtuse
+  capability: compare
+  reason: Another law of chance with the same answer.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A triangle with its corners $a,b,c$ on the unit circle has three acute angles if and only if $0$ is inside
+    the triangle.
+  title: Acute means that the centre is inside
+- id: s2
+  output: Let $a,b,c$ be unit vectors no two of which are parallel.
+  title: Eight triangles for three diameters
+- id: s3
+  output: The triangle is acute with the probability $\frac14$ and obtuse with the probability $\frac34$.
+  title: The probability
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/CirclePoints.lean
+  declaration: Arche.Lessons.Next.N10Shapes.CirclePoints.circle_points
+  scope: 'The probability 3/4 for an obtuse triangle and 1/4 for an acute one, and probability 0 for a right angle
+    or a degenerate triangle. The uniform law is a probability measure on the unit circle that is invariant under
+    rotations (a Haar measure). The three steps of the prose are followed: acute means that 0 is inside, two of
+    eight choices of signs, and the mean over the signs in place of three tosses of a coin.'

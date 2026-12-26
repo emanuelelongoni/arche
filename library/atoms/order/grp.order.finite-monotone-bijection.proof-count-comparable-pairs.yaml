@@ -29,6 +29,12 @@ annotations:
   - '[[grp.order.finite-injective-iff-surjective]], [[grp.order.order-isomorphism]].'
   packaging:
   - Direct; a count forces surjectivity.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: The map $f$ sends pairs $x\le y$ injectively to such pairs. Both ordered sets have equally many of them,
+    a finite number, so every pair $f(x)\le f(y)$ comes from a pair $x\le y$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.order.finite-injective-iff-surjective
   capability: apply

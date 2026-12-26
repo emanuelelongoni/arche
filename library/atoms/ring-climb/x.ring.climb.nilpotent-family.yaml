@@ -1,0 +1,28 @@
+id: x.ring.climb.nilpotent-family
+kind: problem
+cluster: ring-climb
+status: draft
+title: One vector for a whole family
+gist: Find a common partner for the elements of an ideal in a quotient of polynomials, and a vector that a family
+  of commuting nilpotent matrices kills.
+body: |-
+  (a) Let $R=\mathbb Z[X]/(X^2,5X)$, and write $X$ for its class. Find all elements of $R$ that are killed by an element other than $0$. Do they form an ideal, and is there one element other than $0$ that kills all of them?
+
+  (b) Let $V\neq0$ be a vector space of finite dimension over a field $K$, and let $T_1,T_2,\dots$ be finitely or infinitely many nilpotent operators on $V$ that commute with one another. Show that there is a vector $v\ne0$ with $T_iv=0$ for all $i$.
+
+  (c) Is (b) true without the assumption that the operators commute?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.depth.associated
+  capability: apply
+  reason: An ideal of zero divisors on a finitely generated module over a Noetherian ring kills an element other
+    than zero.
+exercises:
+- atom: ring.depth.associated
+  capability: apply
+cue: hinted
+difficulty:
+- idea

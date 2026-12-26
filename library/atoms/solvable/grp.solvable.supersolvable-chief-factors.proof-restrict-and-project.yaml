@@ -24,33 +24,26 @@ source:
   last: 265
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.cosets.product-is-subgroup
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.homs.quotient-universal-property
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.series.chief-series-exists
-  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
 proves: grp.solvable.supersolvable-chief-factors
 scope_review: reconciled
 references:
@@ -63,9 +56,8 @@ references:
 - grp.series.chief-series-exists
 annotations:
   uses_note:
-  - '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
-    [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  - '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - A cycle of implications; the main one, (a) $\Rightarrow$ (d), is direct.
 requires:
@@ -93,3 +85,12 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: Lift that prime-order subgroup to a normal subgroup between the terms of the chief factor.
+lean:
+  path: lean/Arche/Lessons/Solvable/SupersolvableChiefFactors.lean
+  declaration: Arche.Lessons.Solvable.SupersolvableChiefFactors.chief_factors_by_projection
+  scope: 'For a finite group the formulations (a), (b), (c), (d) of supersolvability are equivalent, and every minimal
+    normal subgroup of a finite supersolvable group has prime order. The proof follows the text: the subgroups (G_i
+    ∩ H)K jump from H to K at one step, so H/K is cyclic, and its unique subgroup of prime order gives a normal
+    subgroup of G. The existence of chief series, cited in the text, is proved in the same file. The remarks in
+    the second paragraph of the theorem (chief factors as minimal normal subgroups of quotients, and the failure
+    of the converse) are not formalised.'

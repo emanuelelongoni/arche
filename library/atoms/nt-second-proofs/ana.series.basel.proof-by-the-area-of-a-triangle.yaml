@@ -31,6 +31,20 @@ source:
   original: true
 references: []
 proves: ana.series.basel
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: New coordinates $u,v$ with $x=\frac{\sin u}{\cos v}$ and $y=\frac{\sin v}{\cos u}$ have the determinant
+    $1-x^2y^2$. It cancels the denominator, and the integral becomes the area of a triangle.
+  distance: 1
+  span:
+  - s2
+  - s3
+- atom: tech.exchange-the-order
+  citation: The numbers $\frac1{(2n+1)^2}$ are integrals of $x^{2n}y^{2n}$ over a square. Summing before integrating
+    gives a geometric series, so the whole sum is one integral of $\frac1{1-x^2y^2}$.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ana.measure.monotone
   capability: apply

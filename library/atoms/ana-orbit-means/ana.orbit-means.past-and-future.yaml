@@ -1,0 +1,29 @@
+id: ana.orbit-means.past-and-future
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: The digits to come and the digits seen
+gist: If one keeps the digits of a continued fraction that have been read, the step becomes a bijection of the square
+  with a symmetric weight, and Gauss's weight is its shadow.
+body: |-
+  Let $X$ be the set of the irrational numbers in $(0,1)$. For $(x,y)\in X\times X$ let $a=\lfloor\frac1x\rfloor$ and
+  $$S(x,y)=\Bigl(\frac1x-a,\ \frac1{a+y}\Bigr).$$
+
+  (a) The map $S:X\times X\to X\times X$ is a bijection. If $x=[0;a_1,a_2,a_3,\ldots]$ and $y=[0;b_1,b_2,\ldots]$, then $S(x,y)=\bigl([0;a_2,a_3,\ldots],[0;a_1,b_1,b_2,\ldots]\bigr)$.
+
+  (b) The map $S$ preserves the measure
+  $$\nu(B)=\frac1{\ln2}\iint_B\frac{dx\,dy}{(1+xy)^2},\qquad\nu(X\times X)=1.$$
+
+  (c) For a Borel set $A\subseteq X$ we have $\nu(A\times X)=\dfrac1{\ln2}\displaystyle\int_A\frac{dx}{1+x}$. So Gauss's map $G(x)=\frac1x-\lfloor\frac1x\rfloor$ preserves the measure on the right.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.gauss-map
+  capability: read
+  reason: It defines the map that erases the first digit, and Gauss's weight.
+relations:
+- relation: illuminates
+  target: ana.ergodic.gauss-map
+  reason: It shows where the weight comes from. There it is given and then checked.

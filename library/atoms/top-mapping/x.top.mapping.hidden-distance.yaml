@@ -1,0 +1,29 @@
+id: x.top.mapping.hidden-distance
+kind: problem
+cluster: top-mapping
+status: draft
+title: Which groups keep some distance?
+gist: A group of homeomorphisms of a compact metric space keeps some distance for the same topology exactly if it
+  has a common margin at each point.
+body: |-
+  Let $X$ be a nonempty compact metric space with the distance $d$, and let $G$ be a group of homeomorphisms $X\to X$.
+
+  (a) Suppose that $G$ has a common margin at each point: for each $x\in X$ and $\varepsilon>0$ there is an open $U$ around $x$ with $d(g(x),g(y))<\varepsilon$ for all $y\in U$ and $g\in G$. Show that $d'(x,y)=\sup_{g\in G}d(g(x),g(y))$ is a distance on $X$ that gives the same topology, and that every $g\in G$ keeps it.
+
+  (b) Suppose that some distance on $X$ gives the same topology and is kept by every $g\in G$. Show that $G$ has a common margin at each point.
+
+  (c) Is there a distance on $[0,1]$ that gives the usual topology and is kept by the map $x\mapsto x^2$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.ascoli
+  capability: read
+  reason: What a common margin is.
+exercises:
+- atom: top.mapping.isometry-group
+  capability: apply
+- atom: top.mapping.ascoli
+  capability: apply
+cue: hinted

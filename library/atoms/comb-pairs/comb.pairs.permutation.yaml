@@ -1,0 +1,30 @@
+id: comb.pairs.permutation
+kind: statement
+cluster: comb-pairs
+status: draft
+title: What Hall's condition gives for one group
+gist: If every set of vertices has at least as many neighbours as members, one gets a permutation along edges, and
+  that means separate edges and odd cycles that cover everything.
+body: |-
+  Let $G$ be a finite graph with the set $V$ of vertices. The following are equivalent.
+
+  (a) For every $S\subseteq V$ at least $|S|$ vertices have a neighbour in $S$.
+
+  (b) There is a permutation $\sigma$ of $V$ such that $\sigma(x)$ is a neighbour of $x$ for every $x\in V$.
+
+  (c) There are edges and cycles of odd length in $G$, no two of them with a common vertex, that together cover all vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Graphs, neighbours and cycles are used.
+relations:
+- relation: same-idea-as
+  target: comb.order.hall
+  reason: The same condition, with one set in the place of two.
+- relation: contrasts-with
+  target: comb.matchings.tutte
+  reason: For a perfect matching a stronger condition is needed.

@@ -1,0 +1,26 @@
+id: set.order.crossed
+kind: statement
+cluster: set-order
+status: draft
+title: How many rankings do the subsets of a set need?
+gist: As many as the set has elements, and already the sets with one element and the sets that lack one element
+  need so many.
+body: |-
+  Let $n\ge1$.
+
+  (a) Let $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$ be elements of a partially ordered set such that $a_i\le b_j$ holds if and only if $i\ne j$. Then any rankings that determine the order are at least $n$ in number.
+
+  (b) The subsets of a set with $n$ elements, ordered by inclusion, have dimension $n$.
+
+  (c) Let $N>1$ be a whole number with exactly $n$ different prime factors. The divisors of $N$, ordered by divisibility, have dimension $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.dimension
+  capability: read
+  reason: The dimension of an order.
+- atom: set.order.scales
+  capability: apply
+  reason: Scales give an upper bound for the dimension.

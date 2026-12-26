@@ -42,16 +42,23 @@ annotations:
   uses_note:
   - '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
   packaging:
-  - 'Induction on $j$, with the statement quantified over all $i$ so that the step may use the index $i
-    + 1$. Technique: [[tech.rotate-with-three-subgroups-lemma]].'
+  - 'Induction on $j$, with the statement quantified over all $i$ so that the step may use the index $i + 1$. Technique:
+    [[tech.rotate-with-three-subgroups-lemma]].'
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
   reason: Replacing a term by its brackets with G turns the target into a triple commutator.
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
-  reason: Symmetry and containment of the subgroup commutators let the induction hypotheses bound the
-    other two bracketings.
+  reason: Symmetry and containment of the subgroup commutators let the induction hypotheses bound the other two
+    bracketings.
 - atom: grp.nilpotent.three-subgroups-lemma
   capability: apply
   reason: If two rotated triple commutators vanish modulo the desired lower term, so does the third.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CommutatorsOfSeriesTerms.lean
+  declaration: Arche.Lessons.Nilpotent.CommutatorsOfSeriesTerms.inductWithThreeSubgroups
+  scope: The inclusion for every group and all i, j at least 1, with the series numbered from 1 as in the prose,
+    by induction on j for all i at once and one use of the three subgroups lemma for normal subgroups. That lemma
+    is derived in the file from Mathlib's version with trivial commutators, applied in a quotient. That equality
+    can fail is not included.

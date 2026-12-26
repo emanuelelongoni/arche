@@ -34,6 +34,17 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
   packaging:
   - Direct; part 2 is "a map is determined by one value".
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: An equivariant map $f$ on $G/H$ must satisfy $f(gH)=g\cdot f(H)$, so the value at $H$ forces all others.
+    That value must be fixed by $H$, and every such point gives a map.
+  distance: 1
+  span: whole
+- atom: tech.determine-an-equivariant-map-at-one-point
+  citation: The image $x$ of the base coset $H$ decides the whole map, $gH\mapsto g\cdot x$. The points allowed
+    as $x$ are exactly those fixed by every element of $H$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply

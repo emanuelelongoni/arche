@@ -55,6 +55,17 @@ annotations:
     in $\Omega$ it would lie in no member of $\Omega$ (lying in one, it would equal it), so by step 2
     it would fix nothing and $|\Omega| \equiv 0$, against $|\Omega| \equiv 1$ from the action of $S$.
     That is the same idea, not a second proof.'
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: A $p$-group $T$ acts on the set of conjugates of $S$, whose size is 1 modulo $p$. The number of conjugates
+    that $T$ fixes is then also 1 modulo $p$, so it is not 0.
+  distance: 1
+  span: whole
+- atom: tech.interpret-the-fixed-points
+  citation: A conjugate $R$ of $S$ is fixed by $T$ when $T$ normalises $R$, and for a Sylow subgroup $R$ this means
+    that $T$ lies in $R$. So a fixed point is a conjugate of $S$ that contains $T$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.first-facts
   capability: apply

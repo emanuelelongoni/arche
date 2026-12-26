@@ -39,6 +39,17 @@ annotations:
   - '[[grp.sylow.product-with-normal-p-subgroup]], [[grp.sylow.first-facts]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: A normal $p$-subgroup $N$ is multiplied by a Sylow $p$-subgroup $P$. The product is a $p$-subgroup that
+    contains $P$, so it equals $P$ by maximality, and $N$ lies in $P$.
+  distance: 1
+  span: whole
+- atom: tech.combine-all-conjugates
+  citation: Conjugation only permutes the Sylow $p$-subgroups among themselves. So the intersection of all of them
+    is carried to itself, and it is a normal subgroup.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.product-with-normal-p-subgroup
   capability: apply

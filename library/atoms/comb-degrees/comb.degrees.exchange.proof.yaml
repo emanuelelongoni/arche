@@ -1,0 +1,38 @@
+id: comb.degrees.exchange.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: The better partner has a neighbour to give away
+gist: If v knows y but not x, although x has at least as many neighbours, then x has a neighbour that y does not
+  have, and the two edges can be exchanged.
+body: |-
+  *The argument*
+
+  *Step 1.* If $x=x_i$ is not a neighbour of $v$ and $y=x_j$ is one, with $i<j$, then an exchange makes $x$ a neighbour of $v$ in place of $y$ and changes no other neighbour of $v$. We have $d(x)\ge d(y)$. Leave $y$ out of the neighbours of $x$, and $x$ out of the neighbours of $y$. If $x$ and $y$ are neighbours, both sets lose one element, and otherwise none. So $x$ still has at least as many neighbours as $y$. The vertex $v$ is a neighbour of $y$ and not of $x$. So there is a neighbour $z\ne y$ of $x$ that is not a neighbour of $y$. Here $z\ne v$. Now replace the edges $vy$ and $xz$ by $vx$ and $yz$, which were not edges.
+
+  *Step 2.* After finitely many such exchanges the neighbours of $v$ are $x_1,\ldots,x_{d(v)}$. The list $x_1,\ldots,x_{n-1}$ stays in order, because no degree changes. Each exchange of the first step makes the sum of the places of the neighbours of $v$ smaller. So no more are possible after some time. Then no neighbour of $v$ comes later in the list than a vertex that is not a neighbour. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.exchange
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x=x_i$ is not a neighbour of $v$ and $y=x_j$ is one, with $i<j$, then an exchange makes $x$ a neighbour
+    of $v$ in place of $y$ and changes no other neighbour of $v$.
+  title: One exchange
+- id: s2
+  output: After finitely many such exchanges the neighbours of $v$ are $x_1,\ldots,x_{d(v)}$.
+  title: Repeat it
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Exchange.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Exchange.exchange
+  scope: 'For every finite graph: an exchange changes no degree, and for every vertex v and every list of the other
+    vertices with degrees that do not increase, finitely many exchanges lead to a graph in which the neighbours
+    of v are exactly the first d(v) of the list. The proof follows the two steps: the neighbour z that x can give
+    away, and the sum of the places of the neighbours of v, which each exchange makes smaller.'

@@ -1,0 +1,46 @@
+id: x.comb.pairs.days.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: A group falls into runs of days
+gist: The days on which some guest of a group can come fall into runs, and each guest belongs to one run.
+body: |-
+  *The answer*
+
+  By the marriage theorem one has to look at all groups of guests, and it is enough to look at one group for each interval of days.
+
+  *The argument*
+
+  *Step 1.* The condition is necessary. The guests with $c\le a_i$ and $b_i\le d$ need different days among the $d-c+1$ days from $c$ to $d$.
+
+  *Step 2.* The condition is sufficient. Let $S$ be a set of guests, and let $N(S)$ be the set of all days on which at least one of them can come. Divide $N(S)$ into runs of consecutive days $R_1,\ldots,R_m$, each as long as possible. The days of one guest in $S$ follow each other, so they lie in one run. For a run $R_j$ from $c$ to $d$ at most $d-c+1=|R_j|$ guests in $S$ have all their days in it. So $|S|\le|R_1|+\cdots+|R_m|=|N(S)|$. By [[comb.order.hall]] the guests can get different days. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.days
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Groups of guests and their days are compared.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The condition is necessary.
+  title: The condition is needed
+- id: s2
+  output: The condition is sufficient.
+  title: It is enough
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Hall.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Hall.days
+  scope: 'The equivalence for any finite set of guests and integer days, also without guests. It follows both steps:
+    necessity by counting days, sufficiency by dividing the days of a group into its longest runs, each an interval,
+    and adding the bounds; Hall''s theorem is taken from its certificate. The introductory sentence of the solution
+    is not a separate statement.'

@@ -1,0 +1,51 @@
+id: mod.lost.flat-equations.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Solve again among the new unknowns
+gist: Tensoring the kernel of the matrix gives the combination, one equation after the other gives several, and
+  the condition for a zero sum of tensors gives back flatness.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) implies (b). Let $S\subseteq R^n$ be the kernel of $A$ and $I\subseteq R^m$ its image. The sequence $0\to S\to R^n\to I\to0$ is exact. By [[mod.exact.tensor]] $S\otimes M\to M^n\to I\otimes M\to0$ is exact, where $R^n\otimes M$ is identified with $M^n$. As $M$ is flat, $I\otimes M\to R^m\otimes M=M^m$ is injective. So if $Ay=0$, then $y$ goes to $0$ in $I\otimes M$, and it is the image of some $\sum_ls_l\otimes z_l$ with $s_l\in S$. This image is $\sum_ls_lz_l$.
+
+  *Step 2.* (b) implies (c), and (c) implies (b). For the second one use induction on $m$. Let $y$ solve $m\geq2$ equations. By (c) for the first equation $y=Sz$, where the columns of the $n\times q$ matrix $S$ solve the first equation and $z\in M^q$. If $q=0$, then $y=0$, and there is nothing to show. The other equations, with the matrix $A'$, say $(A'S)z=0$. These are $m-1$ equations for $z$. So by induction $z=Tw$, where the columns of $T$ satisfy $(A'S)T=0$. Then $y=(ST)w$, and the columns of $ST$ solve all $m$ equations.
+
+  *Step 3.* (b) implies (a). Let $f:N\to B$ be an injective linear map, and let $x=\sum_{i\le n}a_i\otimes m_i\in N\otimes M$ go to $0$ in $B\otimes M$. Let $b_i=f(a_i)$. By [[mod.lost.vanish]] there are $b_{n+1},\dots,b_{n+p}\in B$, $z=(z_1,\dots,z_q)\in M^q$ and a matrix over $R$, whose first $n$ rows form $C$ and whose last $p$ rows form $D$, such that $(m_1,\dots,m_n)=Cz$, $Dz=0$ and
+  $$\sum_{i\le n}C_{ij}b_i+\sum_{k\le p}D_{kj}b_{n+k}=0\qquad\text{for all }j .$$
+  By (b) $z=Sw$ with a matrix $S$ over $R$ such that $DS=0$, and $w$ has entries in $M$. If $p=0$, take the identity matrix as $S$ and $w=z$. If $q=0$, all $m_i$ are $0$ and $x=0$. Multiply the equation above by $S_{jl}$ and add over $j$. As $DS=0$, this leaves $\sum_i(CS)_{il}f(a_i)=0$. As $f$ is injective, $\sum_i(CS)_{il}a_i=0$ for each $l$. Now $(m_1,\dots,m_n)=(CS)w$, so
+  $$x=\sum_ia_i\otimes\sum_l(CS)_{il}w_l=\sum_l\Bigl(\sum_i(CS)_{il}a_i\Bigr)\otimes w_l=0 .$$
+  So $f\otimes1$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.flat-equations
+requires:
+- atom: mod.exact.tensor
+  capability: apply
+  reason: A quotient sequence stays exact on the right.
+- atom: mod.lost.vanish
+  capability: apply
+  reason: When a sum of tensors is zero.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Flat modules have no accidental solutions
+- id: s2
+  output: (b) implies (c), and (c) implies (b).
+  title: From one equation to several
+- id: s3
+  output: (b) implies (a).
+  title: Back to flatness
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/FlatEquations.lean
+  declaration: Arche.Lessons.Next.N9Lost.FlatEquations.flat_equations
+  scope: 'The equivalence of (a), (b) and (c), with flatness as defined in Mathlib. The three steps are those of
+    the prose: tensor the exact sequence of kernel and image of the matrix, solve one equation after the other by
+    induction, and go back to flatness with the certificate of mod.lost.vanish.proof. Mathlib''s equational criterion
+    for flatness is not used; that flat means that f⊗1 is injective for every injective f comes from Mathlib.'

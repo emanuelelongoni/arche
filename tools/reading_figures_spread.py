@@ -220,3 +220,75 @@ if reading("dev.ana.spread.settle.four-plates"):
                 g.through(pts, "l")
         g.dot(0, 1, "a"); g.dot(-1, 0, "c", 3); g.dot(1, 0, "c", 3)
         g.text(0, 1, "1", 12, 5)
+
+if reading("dev.ana.spread.shock.two-films"):
+    with Fig("films", 250) as f:
+        for i, t in enumerate((0, .5, 1, 1.5)):
+            y = 44 + 58 * i
+            for left, first in ((12, True), (140, False)):
+                g = Graph(f, left + 22, y, 38, 30)
+                s = (1 + t) / 2
+                pts = [(-.55, 1), (s, 1), (s, 0), (2.1, 0)] if first or t >= 1 else [(-.55, 1), (t, 1), (1, 0), (2.1, 0)]
+                g.line(-.55, 0, 2.1, 0)
+                g.through(pts, "l")
+    with Fig("lines", 210) as f:
+        g = Graph(f, 70, 186, 66, 84)
+        g.line(-1, 0, 2.6, 0)
+        for i in range(-9, 15):
+            y = i / 6
+            c = 1 if y <= 0 else 0 if y >= 1 else 1 - y
+            end = 1 if 0 <= y <= 1 else 2 * y - 1 if y > 1 else 1 - 2 * y  # where the way meets the jump
+            t0, t1 = max(0, -1 - y if c else 0), min(end, 2)
+            if t1 > t0 and y < 2.6:
+                g.line(y + c * t0, t0, y + c * t1, t1, "l")
+        g.line(1, 1, 1.5, 2, "x", ' stroke-width="3.5"')
+        g.text(-1, 0, "0", -10, 4, size=13); g.text(-1, 1, "1", -10, 4, size=13)
+    with Fig("fan", 130) as f:
+        for left, jump in ((6, True), (136, False)):
+            g = Graph(f, left + 42, 112, 36, 88)
+            g.line(-1.1, 0, 1.9, 0)
+            for i in (-4, -3, -2, -1):
+                g.line(i / 4, 0, i / 4, 1, "l")
+            for i in range(1, 8):
+                y = i / 4
+                g.line(y, 0, min(1.9, y + 1), min(1, 1.9 - y), "l")
+            if jump:
+                for t in (.25, .5, .75):
+                    g.line(t / 2, t, t / 2, 1, "l"); g.line(t / 2, t, t / 2 + 1 - t, 1, "l")
+                g.line(0, 0, .5, 1, "x", ' stroke-width="3"')
+            else:
+                for i in range(6):
+                    g.line(0, 0, i / 5, 1, "l")
+    with Fig("step", 110) as f:
+        g = Graph(f, 128, 92, 38, 66)
+        g.line(-3, 0, 3, 0)
+        for e, k in ((.2, "l"), (.04, "x")):
+            g.curve(lambda y: 1 / (1 + math.exp(y / (2 * e))), -3, 3, k, 240)
+
+if reading("dev.ana.spread.segment.shadow-of-a-circle"):
+    with Fig("shadow", 190) as f:
+        r, x0, y0 = 72, 128, 90
+        f.raw(f'<circle class="h" cx="{x0}" cy="{y0}" r="{r}" fill="none"/>')
+        f.path(f"M{x0 - r} {y0}h{2 * r}", "l")
+        for i in range(12):
+            t = math.pi * (i + .5) / 6
+            x, y = x0 + r * math.cos(t), y0 - r * math.sin(t)
+            f.path(f"M{n1(x)} {n1(y)}V{y0}", "x", DASH)
+            f.dot(x, y, "c", 3.4)
+            if y < y0:
+                f.dot(x, y0, "a", 3.4)
+    with Fig("four", 100) as f:
+        rest = 1 / math.sqrt(5)
+        assert abs(1 / (1 + rest) + 1 / (2 * rest) - 1 / (1 - rest)) < 1e-12
+        for i, x in enumerate((1 / 3, rest)):
+            g = Graph(f, 128, 30 + 42 * i, 104, 1)
+            g.line(-1, 0, 1, 0)
+            for s in (-1, -x, x, 1):
+                g.dot(s, 0, "a" if i else "c")
+    with Fig("density", 150) as f:
+        g = Graph(f, 128, 128, 100, 62)
+        g.line(-1.15, 0, 1.15, 0)
+        g.through([(-math.cos(t), 1 / (math.pi * math.sin(t))) for t in (.17 + (math.pi - .34) * i / 100 for i in range(101))], "l")
+        g.line(-1, .5, 1, .5, "x", DASH)
+        for x in (-1, 0, 1):
+            g.text(x, 0, str(x).replace("-", "−"), 0, 18, size=13)

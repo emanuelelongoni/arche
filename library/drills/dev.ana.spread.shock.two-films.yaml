@@ -1,0 +1,173 @@
+owner: dev.ana.spread.shock.two-films
+piles:
+- name: break
+  title: When does it break?
+  show: 2
+  place: after the moment of breaking
+  note: '*Look for the steepest fall.* The values themselves do not matter, nor how high the start is. Only the slope of
+    the start decides, at the one place where it falls most steeply.'
+  items:
+  - id: dev.ana.spread.shock.two-films/breaking-time
+    marks: {purpose: time-of-breaking, capability: apply, about: [ana.pde.burgers], needs: [], world: smooth starts, load: 1,
+      belief: Large values break sooner.}
+    form: numbers
+    question: A smooth function $f$ is the start of $u_t + u\,u_x = 0$. Up to which time is the solution smooth?
+    rows:
+    - $f(x) = \sin2x$
+    - $f(x) = -\arctan x$
+    - $f(x) = 7 - \frac14\sin x$
+    answer:
+    - 1/2
+    - '1'
+    - '4'
+    explanation: The slopes are $2\cos2x$, with the infimum $-2$, then $-\frac1{1 + x^2}$ with the infimum $-1$ at $x =
+      0$, and $-\frac14\cos x$ with the infimum $-\frac14$. The time is $-\frac1m$. That the third start is always above
+      $6$ changes nothing.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoFilms.lean
+      declaration: Arche.Drills.Items.SpreadTwoFilms.breaking_time
+      scope: To be written.
+  - id: dev.ana.spread.shock.two-films/never-breaks
+    marks: {purpose: time-of-breaking, capability: recognise, about: [ana.pde.burgers], needs: [], world: smooth starts,
+      load: 1, belief: A smooth and bounded start gives a smooth solution.}
+    form: choice
+    many: true
+    question: For which starts is there a smooth solution of $u_t + u\,u_x = 0$ for all times $t \ge 0$?
+    options:
+    - $\arctan x$
+    - $e^{-x^2}$
+    - $\cos x$
+    - $5$
+    notes:
+    - ''
+    - What happens on the right side of the bell?
+    - What happens between $0$ and $\pi$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: There is one exactly if the start never falls. The functions $\arctan x$ and $5$ never fall. A bell $e^{-x^2}$
+      falls on its right side, and $\cos x$ falls between $0$ and $\pi$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoFilms.lean
+      declaration: Arche.Drills.Items.SpreadTwoFilms.never_breaks
+      scope: To be written.
+- name: jumps
+  title: Jumps and their speeds
+  show: 2
+  place: after the two balances that disagree
+  note: '*Put a box around the jump.* What flows in on the left and out on the right must be what the box gains, because
+    the jump moves. Values may be negative, and jumps may move to the left.'
+  items:
+  - id: dev.ana.spread.shock.two-films/three-steps
+    marks: {purpose: speed-of-a-jump, capability: apply, about: [ana.conservation.jump], needs: [], world: steps, load: 2,
+      belief: Two jumps keep their distance.}
+    form: numbers
+    question: The amount of $u$ is kept, with the flow $\frac{u^2}2$. At the start $u$ is $2$ for $x < 0$, $1$ between $0$
+      and $1$, and $0$ for $x > 1$. All jumps go down.
+    rows:
+    - How fast is the left jump at first?
+    - When do the two jumps meet?
+    - How fast is the jump after that?
+    answer:
+    - 3/2
+    - '1'
+    - '1'
+    explanation: The left jump has the speed $\frac{2 + 1}2$ and the right one $\frac{1 + 0}2$. The distance $1$ between
+      them shrinks by $1$ in a unit of time. They meet at $t = 1$, and after that a single jump from $2$ to $0$ moves with
+      the speed $\frac{2 + 0}2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoFilms.lean
+      declaration: Arche.Drills.Items.SpreadTwoFilms.three_steps
+      scope: To be written.
+  - id: dev.ana.spread.shock.two-films/other-flow
+    marks: {purpose: speed-of-a-jump, capability: apply, about: [ana.conservation.jump], needs: [], world: traffic, load: 2,
+      belief: The speed of a jump is always the mean of the two values.}
+    form: numbers
+    question: Another quantity between $0$ and $1$ is kept too, but its flow is $\varrho(1 - \varrho)$. With which speed
+      does a jump move from $\varrho = \frac14$ on the left to the value on the right that is given below?
+    rows:
+    - $1$
+    - $\frac34$
+    - $\frac12$
+    answer:
+    - -1/4
+    - '0'
+    - 1/4
+    explanation: The speed is the difference of the flows divided by the difference of the values. The flow at $\frac14$
+      is $\frac3{16}$. For $1$ we get $\frac{0 - 3/16}{3/4} = -\frac14$, for $\frac34$ the flows are equal, and for $\frac12$
+      we get $\frac{1/4 - 3/16}{1/4} = \frac14$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoFilms.lean
+      declaration: Arche.Drills.Items.SpreadTwoFilms.other_flow
+      scope: To be written.
+- name: allowed
+  title: Which future?
+  show: 1
+  place: after the theorem on the one future
+  note: '*Draw the lines on both sides of the jump.* Each value has its own speed. If the lines run into the jump, it may
+    stay. If they come out of it, somebody has made up the values.'
+  items:
+  - id: dev.ana.spread.shock.two-films/which-one
+    marks: {purpose: allowed-jumps, capability: apply, about: [ana.conservation.kruzhkov, ana.conservation.entropy-jump],
+      needs: [], world: steps, load: 2, belief: 'If the balance holds, it is the right future.'}
+    form: choice
+    many: true
+    question: With the flow $\frac{u^2}2$, which of these are the right future of their start, for $t > 0$?
+    options:
+    - $-1$ for $x < 0$ and $1$ for $x > 0$, for all times
+    - $1$ for $x < 0$ and $-1$ for $x > 0$, for all times
+    - $-1$ for $x < -t$, then $\frac xt$, and $1$ for $x > t$
+    - $-1$ for $-\frac t2 < x < 0$, $1$ for $0 < x < \frac t2$, and $0$ elsewhere, from the start $0$
+    notes:
+    - Which way do the values next to the jump move?
+    - ''
+    - ''
+    - Look at the jump in the middle.
+    answer:
+    - 1
+    - 2
+    explanation: A jump may only go down. From $-1$ to $1$ the values run away from each other, and the right future is
+      a fan. From $1$ to $-1$ they run against each other, and the jump stands still. The fan $\frac xt$ between $-t$ and
+      $t$ is continuous and satisfies the law. In the last case the jumps have the right speeds, but the one in the middle
+      goes up, and the right future of $0$ is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoFilms.lean
+      declaration: Arche.Drills.Items.SpreadTwoFilms.which_one
+      scope: To be written.
+- name: friction
+  title: The price of a jump
+  show: 1
+  place: after the lost energy is found twice
+  note: '*In, out and gained.* The energy flows with a third of the cube. Compare what flows in on the left and out on the
+    right with what the moving jump adds between them.'
+  items:
+  - id: dev.ana.spread.shock.two-films/lost-energy
+    marks: {purpose: energy-of-a-jump, capability: apply, about: [ana.spread.cole-hopf, ana.conservation.jump], needs: [],
+      world: steps, load: 2, belief: A jump that stands still loses nothing.}
+    form: numbers
+    question: The amount of $u$ is kept, with the flow $\frac{u^2}2$. For a smooth solution the energy $\frac{u^2}2$ flows
+      with $\frac{u^3}3$. How much energy does a jump destroy in a unit of time?
+    rows:
+    - from $2$ to $0$
+    - from $1$ to $-1$
+    - from $3$ to $2$
+    answer:
+    - 2/3
+    - 2/3
+    - 1/12
+    explanation: 'From $2$ to $0$ the speed is $1$. The energy grows by $2$, and $\frac83$ flows in, so $\frac23$ is lost.
+      From $1$ to $-1$ the jump stands still, $\frac13$ flows in from the left and $\frac13$ from the right. From $3$ to
+      $2$ the speed is $\frac52$: the energy grows by $\frac52\left(\frac92 - 2\right) = \frac{25}4$, and $9 - \frac83 =
+      \frac{19}3$ remains of the flow. The difference is $\frac1{12}$. The loss depends only on the height of the jump,
+      and it is a twelfth of its cube.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoFilms.lean
+      declaration: Arche.Drills.Items.SpreadTwoFilms.lost_energy
+      scope: To be written.

@@ -182,7 +182,7 @@ On the circle both are $0$. By the maximum principle $u \le 1$, and close enough
 
 So $u \le 0$ everywhere outside of the needle, and it cannot come near the value $1$ at its tip. There is no such $u$. The needle may be as hot as it likes, and in the state of rest [the plate does not notice it][^size].
 
-[^size]: The point is too small. How small a set must be for this can be measured with its *capacity*. One can also think of a random walk in the disc: the chance that it hits a given point is $0$.
+[^size]: The point is too small. How small a set must be for this can be measured with its *capacity*. One can also think of a path of pure chance in the disc, a *Brownian motion*: the chance that it ever hits a given other point is $0$.
 
 ## What to take with you
 

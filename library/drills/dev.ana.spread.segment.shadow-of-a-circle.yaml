@@ -1,0 +1,148 @@
+owner: dev.ana.spread.segment.shadow-of-a-circle
+piles:
+- name: four
+  title: Pushes that cancel
+  show: 2
+  place: after the potential of the circle
+  note: '*Write down who pushes in which direction.* A charge that may move is at rest where the pushes from both sides
+    are equal. In the plane a push is the charge divided by the distance.'
+  items:
+  - id: dev.ana.spread.segment.shadow-of-a-circle/between-two
+    marks: {purpose: balance-of-pushes, capability: apply, about: [ana.potential.energy], needs: [], world: segment, load: 1,
+      belief: It rests nearer to the larger charge.}
+    form: numbers
+    question: A charge $1$ can slide between a fixed charge $a$ at $0$ and a fixed charge $b$ at $1$. All are positive,
+      and the force is $\frac{ab}r$ for charges $a$ and $b$ at the distance $r$. Where does it rest?
+    rows:
+    - $a = 1$, $b = 1$
+    - $a = 1$, $b = 3$
+    - $a = 2$, $b = 1$
+    answer:
+    - 1/2
+    - 1/4
+    - 2/3
+    explanation: At $x$ the pushes are $\frac ax$ and $\frac b{1 - x}$. They are equal for $a(1 - x) = bx$, so $x = \frac
+      a{a + b}$. The larger charge keeps it further away.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadShadow.lean
+      declaration: Arche.Drills.Items.SpreadShadow.between_two
+      scope: To be written.
+  - id: dev.ana.spread.segment.shadow-of-a-circle/circle-potential
+    marks: {purpose: potential-of-a-circle, capability: apply, about: [ana.potential.energy], needs: [], world: circle,
+      load: 2, belief: Inside a charged circle one is pushed towards the centre.}
+    form: numbers
+    question: A charge $1$ is spread evenly over the circle of radius $1$ around $0$. The potential at $x$ is the mean of
+      $\ln\frac1{|x - y|}$ over the circle. Find $e^{U(x)}$ at a point at the given distance from the centre.
+    rows:
+    - distance $0$
+    - distance $\frac12$
+    - distance $3$
+    answer:
+    - '1'
+    - '1'
+    - 1/3
+    explanation: Inside the circle the potential is $0$ everywhere, so $e^U = 1$ at the distances $0$ and $\frac12$. Outside
+      it is $-\ln|x|$, as if all the charge were in the centre. So $e^U = \frac1{|x|} = \frac13$ at the distance $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadShadow.lean
+      declaration: Arche.Drills.Items.SpreadShadow.circle_potential
+      scope: To be written.
+- name: shadow
+  title: Look from the side
+  show: 2
+  place: after the share between two points
+  note: '*Go up to the circle.* A piece of the segment is the shadow of two arcs, one above and one below. How long are
+    they together, as a part of the whole circle?'
+  items:
+  - id: dev.ana.spread.segment.shadow-of-a-circle/shares
+    marks: {purpose: charge-on-a-segment, capability: apply, about: [ana.spread.segment], needs: [], world: segment, load: 1,
+      belief: Equal lengths carry equal charges.}
+    form: numbers
+    question: The charge $1$ on the segment from $-1$ to $1$ is at rest, with the least energy. Which part of it lies between
+      the two points?
+    rows:
+    - $\frac12$ and $1$
+    - $0$ and $\frac{\sqrt2}2$
+    - $-\frac{\sqrt2}2$ and $\frac{\sqrt2}2$
+    answer:
+    - 1/3
+    - 1/4
+    - 1/2
+    explanation: 'Above $\left[\frac12, 1\right]$ the angle runs from $0$ to $60$ degrees, and below too: $120$ of $360$
+      degrees. For $0$ to $\frac{\sqrt2}2$ it is from $45$ to $90$ degrees, twice, so $90$ of $360$. Between $-\frac{\sqrt2}2$
+      and $\frac{\sqrt2}2$ it is twice as much.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadShadow.lean
+      declaration: Arche.Drills.Items.SpreadShadow.shares
+      scope: To be written.
+  - id: dev.ana.spread.segment.shadow-of-a-circle/evenly-spread
+    marks: {purpose: constant-potential, capability: recognise, about: [ana.spread.segment, ana.potential.energy], needs: [],
+      world: segment, load: 2, belief: Spread evenly means that all forces cancel.}
+    form: yesno
+    question: A charge is spread evenly over the segment from $-1$ to $1$. Is its potential the same at all points of the
+      segment?
+    answer: false
+    explanation: If it were constant, the even charge would be the one with the least energy. But this one is unique, and
+      it is the shadow of the circle, which is not even. In fact the potential is $1$ in the middle and $1 - \ln2$ at the
+      ends. So the charge is pushed to the ends.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadShadow.lean
+      declaration: Arche.Drills.Items.SpreadShadow.evenly_spread
+      scope: To be written.
+- name: size
+  title: Sizes of sets
+  show: 2
+  place: after the capacity of a segment
+  note: '*Compare with a circle.* Its capacity is its radius. Stretching by a factor multiplies the capacity by this factor,
+    and a set that lies in another one cannot have more.'
+  items:
+  - id: dev.ana.spread.segment.shadow-of-a-circle/capacities
+    marks: {purpose: capacity-of-a-set, capability: apply, about: [ana.potential.capacity, ana.spread.segment], needs: [],
+      world: plane sets, load: 1, belief: An infinite set has a positive capacity.}
+    form: numbers
+    question: What is the capacity?
+    rows:
+    - of a disc of radius $3$
+    - of a segment of length $4$
+    - of the set of all $\frac1n$ with $n \ge 1$, together with $0$
+    answer:
+    - '3'
+    - '1'
+    - '0'
+    explanation: The disc has the capacity of its rim, and this is the radius. The segment has a quarter of its length.
+      The set of the points $\frac1n$ with $0$ is countable, so its capacity is $0$, although it has infinitely many points.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadShadow.lean
+      declaration: Arche.Drills.Items.SpreadShadow.capacities
+      scope: To be written.
+  - id: dev.ana.spread.segment.shadow-of-a-circle/which-needles
+    marks: {purpose: capacity-of-a-set, capability: recognise, about: [ana.potential.capacity], needs: [], world: plane
+        sets, load: 1, belief: A set without area has the capacity $0$.}
+    form: choice
+    many: true
+    question: Which of these sets have the capacity $0$, so that no charge of finite energy sits on them?
+    options:
+    - A set of a million points
+    - A segment of length $\frac1{1000}$
+    - All points of $[0, 1]$ that are fractions with a denominator below $1000$
+    - A circle of radius $10^{-9}$
+    notes:
+    - ''
+    - What is a quarter of its length?
+    - ''
+    - Is its radius $0$?
+    answer:
+    - 0
+    - 2
+    explanation: Finite and countable sets have the capacity $0$. The short segment has the capacity $\frac1{4000}$ and
+      the small circle $10^{-9}$. These are small numbers, but not $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadShadow.lean
+      declaration: Arche.Drills.Items.SpreadShadow.which_needles
+      scope: To be written.

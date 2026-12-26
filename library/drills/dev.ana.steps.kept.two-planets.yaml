@@ -25,10 +25,10 @@ piles:
     explanation: The points $(q, p)$ are $(2, 1)$, $(1, -1)$, $(-1, -2)$, $(-2, -1)$. After three steps one is exactly opposite
       to the start, so after six steps one is back. The value of $q^2 + p^2 - qp$ is $3$ at each of them.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPlanets.lean
-      declaration: Arche.Drills.Items.TwoPlanets.go_round
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets2/Orbit.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Orbit.go_round
+      scope: "All three positions and speeds, negation after three steps, return after six and invariant value 3 for every iterate of the real step."
   - id: dev.ana.steps.kept.two-planets/slow-growth
     marks: {purpose: growth-each-step, capability: apply, about: [ana.steps.oscillator], needs: [], world: a swing, load: 2,
       belief: One percent for each step can be neglected.}
@@ -49,10 +49,10 @@ piles:
     explanation: We need $n > \frac{\ln 1000}{\ln 1.01} \approx \frac{6.908}{0.00995} \approx 694$. That is about eleven
       turns, since a turn takes about $63$ steps.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPlanets.lean
-      declaration: Arche.Drills.Items.TwoPlanets.slow_growth
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets2/Growth.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Growth.slow_growth
+      scope: "Euler multiplier, first crossing at 695, keyed interval, side estimates and logarithmic bounds, plus turn counts for angular steps 0.1 and arctan(0.1)."
 - name: no-loss
   title: Can one go back?
   show: 4
@@ -83,10 +83,10 @@ piles:
     explanation: The first is a shear. The second has the determinant $1 + h^2$. The third is a shear followed by a shear,
       although it is not linear. The fourth multiplies one direction by $1 + h$ and divides the other by it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPlanets.lean
-      declaration: Arche.Drills.Items.TwoPlanets.which_keep_area
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Area.which_keep_area
+      scope: "For every positive h, proves all three area preservations for arbitrary subsets of the real plane and area scaling by 1+h² for the second map, including failure on the unit square."
   - id: dev.ana.steps.kept.two-planets/which-permute
     marks: {purpose: undo-a-rounded-step, capability: recognise, about: [ana.steps.rounded], needs: [], world: a grid, load: 2,
       belief: Rounding always loses something.}
@@ -111,10 +111,10 @@ piles:
       still there. The second map sends $(0, 0)$ and $(1, 0)$ to the same point. The fourth one never reaches a point with
       an odd first number.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPlanets.lean
-      declaration: Arche.Drills.Items.TwoPlanets.which_permute
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets2/Grid.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Grid.which_permute
+      scope: "All four bijectivity decisions on integer pairs with real floors, including inverse constructions, the collision and every missed odd first coordinate."
   - id: dev.ana.steps.kept.two-planets/all-back
     marks: {purpose: cycles-of-a-step, capability: apply, about: [ana.steps.rounded], needs: [], world: a finite grid, load: 1,
       belief: All points return after as many steps as there are points.}
@@ -133,10 +133,10 @@ piles:
       number of steps that $3$, $4$ and $5$ divide, and the least one is $60$. In a bijection each point has exactly one
       that leads to it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPlanets.lean
-      declaration: Arche.Drills.Items.TwoPlanets.all_back
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets2/Grid.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Grid.all_back
+      scope: "Existence for twelve points, first return 4 for each point of a four-cycle, simultaneous return exactly at common multiples with least positive 60, and one predecessor per point."
   - id: dev.ana.steps.kept.two-planets/sweep
     marks: {purpose: equal-areas, capability: apply, about: [x.ana.steps.areas], needs: [], world: a planet, load: 2, belief: The
         areas agree only for short steps.}
@@ -159,7 +159,7 @@ piles:
     explanation: 'The speed becomes $(-2, 3)$, so $q_1 = (0, 3)$. Then it becomes $(-2, 0)$, and $q_2 = (-2, 3)$. Twice
       the area is $|0 \cdot 3 - 3 \cdot (-2)| = 6$. It is the same for the first triangle: $2 \cdot 3 - 0 \cdot 0 = 6$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoPlanets.lean
-      declaration: Arche.Drills.Items.TwoPlanets.sweep
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets2/Orbit.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets2.Orbit.sweep
+      scope: "Both plane positions and updated velocities and both doubled triangle areas as absolute determinants with the sun at the origin."

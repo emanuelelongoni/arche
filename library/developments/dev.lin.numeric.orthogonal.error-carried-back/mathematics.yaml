@@ -7,86 +7,86 @@
     (1.99, 1.99) into (2.81, 0.01). The exact rotation gives the lower right entry 0.0199/sqrt(1.9801), which lies between
     0.01414 and 0.01415.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim1.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Rounding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Rounding.rotation
+    scope: "All four Gram entries, radius, rotation coefficients, transformed columns and right side for any nearest three-digit decimal rounding, plus exact entry and strict bounds."
 - id: m2
   place: '"A good method and a bad answer"'
   claim: Solving 1.40x+1.40y=2.81, 0.014y=0.01 with three digits gives y=0.714, x=1.29. For this pair the left sides of
     the first system are 1.99686 and 1.9911.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim2.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Rounding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Rounding.back_substitution
+    scope: "Every three-digit nearest decimal rule gives the stated rounded solve and both exact original left-hand sides."
 - id: m3
   place: '"Which matrix E must be added"'
   claim: For invertible G1, G2 and A1 = G1 A + F1, A2 = G2 A1 + F2 the matrix E = G1^{-1}F1 + G1^{-1}G2^{-1}F2 is the only
     one with G2 G1 (A+E) = A2.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim3.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/TwoSteps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.TwoSteps.certificate
+    scope: "Characterizes every solution E by an equivalence for arbitrary rectangular data and two invertible square matrices over a commutative ring."
 - id: m4
   place: Margin note on the size of a matrix
   claim: For a real matrix the norm |A| is at most |A|_F, and |GA|_F = |A|_F if G keeps all lengths.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim4.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/MatrixSize.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.MatrixSize.matrix_size
+    scope: "Operator norm bounded by Frobenius norm and preservation of Frobenius norm under every length-preserving left multiplication on finite real matrices."
 - id: m5
   place: Margin note on the order of the zeros
   claim: Let the first p-1 columns of a matrix be zero below the diagonal, and column p be zero in the rows p+1,...,q-1.
     A rotation of the rows p and q that makes the entry (q,p) zero keeps all these zeros.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim5.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Zeros.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Zeros.certificate
+    scope: "Preserves both earlier regions of zeros and clears the target entry for any two-row update of rotation form, even without requiring unit coefficients in quadrature. Column positions use row labels."
 - id: m6
   place: '"A detour that costs half of the digits"'
   claim: For an invertible real matrix A the condition number of A^T A is the square of that of A. For the matrix of the
     opening it is 39601.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim6.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim6.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Condition.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Condition.condition
+    scope: "Proves the condition number identity for all invertible finite real matrices with the Euclidean operator norm, and exact values 199 and 39601 for the example."
 - id: m7
   place: '"Rotations avoid the detour"'
   claim: Let A have m >= n rows and independent columns, and let G keep lengths with GA = (R; 0), R upper triangular with
     n rows, and Gb = (c; d). Then |b-Ax| is least exactly for the x with Rx = c, and the least value is |d|.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim7.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim7.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Residual.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Residual.certificate
+    scope: "For injective A and length-preserving linear G with the stated block identities, proves attainment, the minimum norm, and both directions of the minimizer criterion. Triangularity is unnecessary."
 - id: m8
   place: Solution of "Home without growing"
   claim: Let G_1,...,G_k keep all lengths, a_i = G_i a_{i-1} + f_i, |f_i| <= eta |a_{i-1}|. Then there is e with a_k = G_k...G_1(a_0+e)
     and |e| <= ((1+eta)^k - 1)|a_0|.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim8.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim8.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Home.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Home.certificate
+    scope: "All finite sequences of length-preserving linear steps on finite-dimensional real normed spaces, including zero steps and zero initial data. Pulls each error back through the prefix product."
 - id: m9
   place: Problem "A line through three points"
   claim: The sum (q-1)^2+(m+q-3)^2+(2m+q-4)^2 is least exactly for m=3/2, q=7/6, and the least value is 1/6.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim9.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim9.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Fit.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Fit.certificate
+    scope: "The stated sum of squares has minimum one sixth at exactly the claimed slope and intercept. Completes two squares."
 - id: m10
   place: Problem "One mirror for a whole column"
   claim: Let v be in R^n and not a nonnegative multiple of e_1, and w = v-|v|e_1. Then the reflection x -> x - 2<x,w>/<w,w>
     w sends v to |v|e_1.
   lean:
-    path: lean/Arche/Developments/ErrorCarriedBack/Claim10.lean
-    declaration: Arche.Developments.ErrorCarriedBack.Claim10.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericOrthogonalErrorCarriedBack1/Mirror.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericOrthogonalErrorCarriedBack1.Mirror.certificate
+    scope: "The reflection formula has a nonzero denominator and sends the input to its length times any designated unit vector under the stated exclusion, in every real inner product space."

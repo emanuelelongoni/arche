@@ -24,10 +24,10 @@ piles:
     explanation: Up to the time $T$ there are $\frac Th$ steps, so the errors add up to at most $\frac Th \cdot h^3 = Th^2$.
       This is $\frac{1}{100}$, then $\frac{1}{10\,000}$, and $\frac{4}{100} = \frac{1}{25}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
-      declaration: Arche.Drills.Items.TwoAndAHalf.add_them_up
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf2/Sum.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Sum.add_them_up
+      scope: "Proves the three step counts and sharp total error bounds starting with zero error, including attaining sequences of errors."
   - id: dev.ana.steps.order.two-and-a-half/two-starts
     marks: {purpose: old-errors-grow, capability: apply, about: [ana.steps.one-step], needs: [], world: any law with a bound,
       load: 2, belief: Distances always grow.}
@@ -52,10 +52,10 @@ piles:
       \le e^2$. For $f(y) = 2y$ the factor is exactly $1.2^{10} \approx 6.2$, so $3$ is too small. For $f(y) = -2y$ each
       step multiplies by $0.8$, and the distance becomes smaller.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
-      declaration: Arche.Drills.Items.TwoAndAHalf.two_starts
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf2/Starts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Starts.two_starts
+      scope: "Both universal bounds for every admissible law and starting pair together with the exponential estimate, the numerical factor and both exact counterexamples."
 - name: order
   title: What a step does
   show: 3
@@ -82,10 +82,10 @@ piles:
       \cdot 8 = 10$, so the result is $8 + \frac12 \cdot 10 = 13$. For $y'' = y^2$: $2 + 4 = 6$ in Euler''s method. The
       point for asking is $2 + \frac12 \cdot 4 = 4$, and the result is $2 + 16 = 18$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
-      declaration: Arche.Drills.Items.TwoAndAHalf.one_step_by_hand
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf2/Step.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Step.one_step_by_hand
+      scope: "Verifies both Euler steps, both intermediate midpoint queries and both full midpoint steps for the given laws."
   - id: dev.ana.steps.order.two-and-a-half/read-off-order
     marks: {purpose: read-off-order, capability: apply, about: [ana.steps.one-step], needs: [], world: four methods, load: 1,
       belief: The order is the factor by which the error falls.}
@@ -105,17 +105,18 @@ piles:
       = 4 = 2^2$. If $h$ is divided by $3$, the error is divided by $3^p$: $\frac{0.3}{0.1} = 3$ and $\frac{0.81}{0.01}
       = 81 = 3^4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
-      declaration: Arche.Drills.Items.TwoAndAHalf.read_off_order
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf2/Power.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Power.read_off_order
+      scope: "For each error pair, the power model with a common constant and positive initial step is possible exactly for the stated real exponent."
   - id: dev.ana.steps.order.two-and-a-half/three-questions
     marks: {purpose: questions-and-order, capability: apply, about: [ana.steps.stages], needs: [], world: the law of growth,
       load: 2, belief: Three questions give the order three.}
     form: choice
     question: A method calculates three values of $f$ in each step. For $y' = y$ one step of length $h$ multiplies by $1
       + h + \frac{h^2}{2} + \frac{h^3}{8}$. Its order $p$ for this law is the largest number for which one step from the
-      solution errs by at most a constant times $h^{p+1}$. What is $p$?
+      solution errs by at most a constant times $h^{p+1}$, from every starting value, where the constant may depend on this value.
+      What is $p$?
     options:
     - $1$
     - $2$
@@ -131,10 +132,10 @@ piles:
       by about $\frac{h^3}{24}$. So the error of a step has the size of $h^3$, and $p = 2$. Three questions allow the order
       $3$, but they do not guarantee it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
-      declaration: Arche.Drills.Items.TwoAndAHalf.three_questions
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf2/StageOrder.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.StageOrder.method_order
+      scope: "Exact leading coefficient and greatest real order two on each positive step interval for every nonzero start, and order two across all starts including the exact zero solution."
 - name: best-step
   title: The best step
   show: 1
@@ -159,7 +160,7 @@ piles:
     explanation: We have $h + \frac\rho h = \bigl(\sqrt h - \sqrt{\rho/h}\bigr)^2 + 2\sqrt\rho$, which is smallest for $h
       = \sqrt\rho$. So $\frac1h = \frac{1}{\sqrt\rho}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
-      declaration: Arche.Drills.Items.TwoAndAHalf.equal_parts
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf2/Balance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf2.Balance.equal_parts
+      scope: "The square-root identity and exact minimizer for any positive rounding size and step, with all three reciprocal step counts."

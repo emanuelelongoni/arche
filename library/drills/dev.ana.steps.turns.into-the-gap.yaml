@@ -24,10 +24,10 @@ piles:
     explanation: In $AB$ the columns of $A$ are multiplied by $1$ and $3$, so the entry is $6$. In $BA$ the rows are multiplied
       by $1$ and $3$, so it is $2$. And $6 - 2 = 4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IntoTheGap.lean
-      declaration: Arche.Drills.Items.IntoTheGap.one_commutator
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Commute.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap2.Commute.one_commutator
+      scope: "Both full matrix products and the commutator with upper right entries 6, 2 and 4."
   - id: dev.ana.steps.turns.into-the-gap/nothing-lost
     marks: {purpose: when-order-counts, capability: recognise, about: [ana.steps.two-motions], needs: [], world: 2 by 2
         matrices, load: 2, belief: Nothing is lost only if one matrix is a multiple of the other.}
@@ -52,10 +52,10 @@ piles:
       is lost. For the two matrices in the last case the commutator is diagonal with the entries $1$ and $-1$, so for some
       $h$ the two sides differ.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IntoTheGap.lean
-      declaration: Arche.Drills.Items.IntoTheGap.nothing_lost
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Commute.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap2.Commute.nothing_lost
+      scope: "All three commuting cases at every positive time, with the last commutator and a counterexample to exponential equality at time one."
 - name: palindrome
   title: Better turns
   show: 2
@@ -87,10 +87,10 @@ piles:
       the list of factors is the same from both ends. For the first one the inverse is $e^{-hB}e^{-hA}$, and this is $S(-h)
       = e^{-hA}e^{-hB}$ only if the exponentials commute. In the third the list from behind is $\frac23A, B, \frac13A$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IntoTheGap.lean
-      declaration: Arche.Drills.Items.IntoTheGap.which_palindromes
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Palindrome.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap2.Palindrome.which_palindromes
+      scope: "Universal cancellation for both symmetric lists, a commutation equivalence for the first, and explicit two-dimensional counterexamples to the first and third."
   - id: dev.ana.steps.turns.into-the-gap/how-many-rounds
     marks: {purpose: errors-and-rounds, capability: apply, about: [ana.steps.two-motions], needs: [], world: two ways of
         taking turns, load: 1, belief: Half the error always needs twice the rounds.}
@@ -106,10 +106,10 @@ piles:
     explanation: For simple turns the error must become $40$ times smaller, so one needs $40 \cdot 10$ rounds. For the palindrome
       it must become $25 = 5^2$ times smaller, so one needs $5 \cdot 10$ rounds.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IntoTheGap.lean
-      declaration: Arche.Drills.Items.IntoTheGap.how_many_rounds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Moves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap2.Moves.how_many_rounds
+      scope: "The exact targets and least positive round counts under the given error laws are 400 and 50."
 - name: robot
   title: Back and forth
   show: 2
@@ -132,10 +132,10 @@ piles:
     explanation: After the first drive it stands at $(2, 0)$. Then it looks along the second axis, and $2$ backwards leads
       to $(2, -2)$. The last turn does not change the place.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IntoTheGap.lean
-      declaration: Arche.Drills.Items.IntoTheGap.large_moves
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Moves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap2.Moves.large_moves
+      scope: "Four successive positions and headings for a drive of two units and a quarter turn, ending at (2,-2) facing forward."
   - id: dev.ana.steps.turns.into-the-gap/other-order
     marks: {purpose: calculate-commutator, capability: explain, about: [ana.steps.two-motions], needs: [], world: any two
         matrices, load: 2, belief: The two orders differ by half the commutator.}
@@ -156,7 +156,7 @@ piles:
       + BA + \frac12A^2$. The difference is $AB - BA$. Each of the two products misses $e^{h(A + B)}$ by half of this, in
       opposite directions.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/IntoTheGap.lean
-      declaration: Arche.Drills.Items.IntoTheGap.other_order
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Coefficients.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap2.Coefficients.other_order
+      scope: "Both ordered quadratic terms and the simultaneous term with cubic remainders. Opposite half-commutator errors give the full commutator on subtraction."

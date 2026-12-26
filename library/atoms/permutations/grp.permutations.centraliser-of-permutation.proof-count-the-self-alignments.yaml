@@ -24,17 +24,17 @@ source:
   last: 263
 cited_uses:
 - atom: grp.cosets.centraliser
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.cycle-decomposition
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.disjoint-permutations-commute
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 proves: grp.permutations.centraliser-of-permutation
 scope_review: reconciled
 references:
@@ -44,8 +44,8 @@ references:
 - grp.permutations.disjoint-permutations-commute
 annotations:
   uses_note:
-  - '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
-    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  - '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - 'Direct: a description of the set, then a count by successive choices.'
 techniques:
@@ -60,11 +60,16 @@ requires:
   reason: Read the renamed cycles of the conjugate, including fixed points.
 - atom: grp.permutations.cycle-decomposition
   capability: apply
-  reason: Use uniqueness of the decomposition to match cycles up to rotations and permutations of equal
-    lengths.
+  reason: Use uniqueness of the decomposition to match cycles up to rotations and permutations of equal lengths.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Equate the centralising condition with equality to the conjugate.
 - atom: grp.permutations.disjoint-permutations-commutation
   capability: apply
   reason: Describe powers of the individual rotations as independent commuting products.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Align.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Align.certificate
+  scope: Uses the existing cycle-coordinate bijection including singleton orbits. For every written ordering identifies
+    the generated rotation group and the position-preserving shuffles, counts them and proves unique factorisation.
+    Counts the centraliser via their product, including absent lengths.

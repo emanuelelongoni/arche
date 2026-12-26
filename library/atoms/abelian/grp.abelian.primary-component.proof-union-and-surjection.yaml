@@ -68,12 +68,16 @@ requires:
   reason: The subgroups killed by successive powers form the ascending union defining the component.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The order of each element divides the group order, and the index formula gives the order of
-    the quotient by the kernel.
+  reason: The order of each element divides the group order, and the index formula gives the order of the quotient
+    by the kernel.
 - atom: grp.abelian.product-of-cyclics-covers
   capability: apply
-  reason: Multiplication defines a surjection from the product of the cyclic subgroups of the elements
-    in the component.
+  reason: Multiplication defines a surjection from the product of the cyclic subgroups of the elements in the component.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The order of the component divides the order of that product because it is a quotient.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianPrimaryDecomposition1/Component.lean
+  declaration: Arche.Lessons.Astra.AbelianPrimaryDecomposition1.Component.certificate
+  scope: Order characterization and increasing union of kernels, exact kernel, size a prime power via the cyclic
+    cover, and the full group criterion.

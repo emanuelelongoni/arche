@@ -40,8 +40,7 @@ references:
 - grp.permutations.centraliser-of-permutation
 annotations:
   uses_note:
-  - '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]],
-    [[grp.permutations.centraliser-of-permutation]].'
+  - '[[grp.cosets.class-of-central-element]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.centraliser-of-permutation]].'
   packaging:
   - 'Direct: an inequality with its case of equality.'
 requires:
@@ -53,8 +52,12 @@ requires:
   reason: Translate the singleton class condition into index one.
 - atom: grp.permutations.centraliser-order-from-cycle-type
   capability: apply
-  reason: Bound the resulting centraliser order by factorials and determine which cycle types can attain
-    equality.
+  reason: Bound the resulting centraliser order by factorials and determine which cycle types can attain equality.
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: Compare the centraliser order with n factorial.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Classes.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Classes.certificate
+  scope: Singleton classes via full centraliser order. Uses both factorial bounds and their equality cases, including
+    small degrees, to identify the centre and show commutativity for n at most two.

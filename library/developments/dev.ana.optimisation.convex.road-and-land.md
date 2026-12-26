@@ -209,7 +209,8 @@ Let $f$ be a real function on an open convex set $U$ of $\mathbb R^n$ such that 
 Take two points, and walk from the one to the other.
 +++
 Let $x$ and $y$ be points of $U$, and let $h = y - x$. The points $x + th$ with $0 \le t \le 1$ lie in $U$, and since $U$ is open, this is so for some $t$ a little beyond both ends as well. Let $\varphi(t) = f(x + th)$ on this open interval. By the chain rule $\varphi''(t) = D^2f(x + th)(h, h) \ge 0$. So $\varphi$ is convex, and
-$$\begin{aligned}f((1 - t)x + ty) = \varphi(t) &\le (1 - t)\varphi(0) + t\varphi(1) \\ &= (1 - t)f(x) + tf(y) .\end{aligned}$$
+$$\varphi(t) \le (1 - t)\varphi(0) + t\varphi(1) \quad\text{for } 0 \le t \le 1 .$$
+This is the inequality for $f$, since $\varphi(t) = f((1 - t)x + ty)$, $\varphi(0) = f(x)$ and $\varphi(1) = f(y)$.
 :::
 
 ## What to take with you

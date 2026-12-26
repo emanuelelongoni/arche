@@ -2,8 +2,7 @@
 
 # Atoms still to be written
 
-110 atoms that the proposed readings need and the library does not hold: 97 statement, 6 definition, 1 example, 5 proof, 1 construction.
-113 atoms that the proposed readings need and the library does not hold: 98 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
+107 atoms that the proposed readings need and the library does not hold: 94 statement, 6 definition, 1 example, 5 proof, 1 construction.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -37,8 +36,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-105 atoms.
-108 atoms.
+102 atoms.
 
 ### Groups
 
@@ -120,15 +118,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | A regular linear boundary problem of second order whose homogeneous problem has only the zero solution is solved, for every continuous right-hand side, by integration against one continuous kernel | What does a push at one place do everywhere? | Green's function is here for a loaded string only. |
-| statement | The eigenfunctions of a regular Sturm–Liouville problem form an orthogonal basis of the weighted space of square integrable functions, and the eigenvalues are simple and tend to infinity | Which tones does an uneven string have? | It carries the spectral theorem for compact operators to all separated equations. |
-| statement | At a regular singular point a linear equation of second order has a solution that is a power times a convergent power series, and the second one may need a logarithm | What do solutions do near a point where the equation breaks down? | Frobenius's method; Bessel's and the hypergeometric equation are its examples. |
-| statement | Let $f$ and $g_1,\ldots,g_m$ be continuously differentiable on an open set of $n$-space, and let $f(a)$ be the largest or the least value of $f$ on the set where all $g_i$ vanish. If the derivatives $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $Df(a)$ is a linear combination of them | What is a best point on a surface? | The library has one condition only. With several, one sees what the linear dependence means, and the proof is the same with a map to a space of dimension $m+1$. |
-| statement | Let $U$ be an open set of a normed space, $f:U\to\mathbb R$ differentiable, and let $Df$ be differentiable at $a$. Then $f(a+h)=f(a)+Df(a)h+\frac12D^2f(a)(h,h)+r(h)$ with $\frac{r(h)}{\|h\|^2}\to0$ as $h\to0$ | What does the second derivative decide? | The library has the formula in one variable and the symmetry of the second derivative, but not this step between them. |
-| statement | Let $f$ be a differentiable function on an open set of $n$-space with $Df(a)=0$, and let $Df$ be differentiable at $a$. If $D^2f(a)(h,h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$. If it is negative for all $h\ne0$, a strict local maximum, and if it takes both signs, neither | What does the second derivative decide? | The test by the matrix of second derivatives is in every first course on several variables. |
-| refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |
-| statement | Let $f$ be a real function on an open convex set $U$ of $n$-space, twice differentiable at every point. Then $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h$ | When is a lowest point nearby the lowest of all? | The test in one variable is here; the test in several is used by the pages on descent. |
-| refuted-claim | If a differentiable function on the plane has exactly one critical point, and this is a strict local minimum, then it is the least value on the plane | When is a lowest point nearby the lowest of all? | The function $x^2+y^2(1-x)^3$ refutes it. In one variable the claim is true. |
 | statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
 | statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
 | statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |

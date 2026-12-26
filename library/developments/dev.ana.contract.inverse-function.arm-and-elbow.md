@@ -178,7 +178,9 @@ The arm shows it, too. A full turn of the shoulder changes nothing. And even wit
 
 Where does the arm have no inverse derivative? In general
 
-$$Df = \begin{pmatrix}-\sin\alpha - \sin\gamma & -\sin\gamma\\ \cos\alpha + \cos\gamma & \cos\gamma\end{pmatrix} , \qquad \gamma = \alpha + \beta .$$
+$$Df = \begin{pmatrix}-\sin\alpha - \sin\gamma & -\sin\gamma\\ \cos\alpha + \cos\gamma & \cos\gamma\end{pmatrix} ,$$
+
+where $\gamma$ stands for $\alpha + \beta$.
 
 :::pause
 Calculate the determinant. It becomes very short. Could one have known beforehand that $\alpha$ does not appear in it?

@@ -62,7 +62,8 @@
   place: Fences (the conditions are enough)
   claim: >-
     Let f, g_1, ..., g_r be convex on R^n and differentiable at p, let g_i(p) <= 0, l_i >= 0, l_i g_i(p) = 0 for all i and Df(p) + sum l_i Dg_i(p) = 0. Then f(p)
-    <= f(x) for every x with g_i(x) <= 0 for all i. (No continuity of the partial derivatives is assumed.)
+    <= f(x) for every x with g_i(x) <= 0 for all i. (No continuity of the partial derivatives is assumed.) More generally, for t >= 0 and an index k, f(x) >= f(p)
+    - l_k t for every x with g_k(x) <= t and g_i(x) <= 0 for i /= k.
   lean:
     path: lean/Arche/Developments/PriceOfAFence/Claim7.lean
     declaration: Arche.Developments.PriceOfAFence.Claim7.certificate

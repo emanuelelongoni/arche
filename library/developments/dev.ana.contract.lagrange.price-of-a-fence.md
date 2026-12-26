@@ -142,7 +142,7 @@ What do the two fences do? The first one holds us back. We press against it, and
 
 The first line says that all forces are in balance. The second says that a fence can push but not pull. The third says that [a fence that we do not touch][^slack] does not push: if $g_i(x_*) < 0$, then $\lambda_i = 0$.
 
-[^slack]: The sign is another than before, since here we want $f$ to be *small*. If a fence is moved outwards by a little, the least value of $f$ goes down by about $\lambda_i$ times as much.
+[^slack]: The sign is another than before, since here we want $f$ to be *small*. If all functions are convex and the fence $g_i \le 0$ is moved to $g_i \le t$ with $t > 0$, the least value of $f$ goes down by at most $\lambda_it$.
 
 :::pause
 Find the two prices in the garden. Then move the first fence to $x \le 2 + t$ and check the price.

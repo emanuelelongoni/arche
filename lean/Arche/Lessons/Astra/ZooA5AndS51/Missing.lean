@@ -109,3 +109,28 @@ theorem normalizer_five (P : Sylow 5 (A 5)) :
   rw [Nat.card_prod, all, P.stabilizer_eq_normalizer, Nat.card_univ, six, card_A5] at eq
   omega
 
+
+private theorem twenty (H : Subgroup (A 5)) (h : Nat.card H = 20) : False := by
+  obtain ⟨P⟩ : Nonempty (Sylow 5 H) := inferInstance
+  obtain ⟨dvd, mod⟩ := counting (q := 5) (m := 4) (k := 1) (G := H) h (by decide)
+  have bound := Nat.le_of_dvd (by decide : 0 < 4) dvd
+  change Nat.card (Sylow 5 H) % 5 = 1 % 5 at mod
+  have hn := (normal_iff_count P).mpr (by omega)
+  let K := (P : Subgroup H).map H.subtype
+  have hc : Nat.card K = 5 :=
+    (Nat.card_congr ((P : Subgroup H).equivMapOfInjective H.subtype
+      H.subtype_injective).toEquiv.symm).trans
+        (order_index (m := 4) (k := 1) h (by decide) P).1
+  let Q : Sylow 5 (A 5) := Sylow.ofCard K (by rw [hc, card_A5]; decide)
+  have le : H ≤ normalizer (K : Set (A 5)) := by
+    have := (P : Subgroup H).le_normalizer_map H.subtype
+    rw [normalizer_eq_top_iff.mpr hn, map_top, H.range_subtype] at this
+    exact this
+  have size := Subgroup.card_le_card_of_le le
+  have ten : Nat.card (normalizer (K : Set (A 5))) = 10 := normalizer_five Q
+  omega
+
+theorem elements : Claim :=
+  ⟨card_A5, by decide, fun H => ⟨fifteen H, twenty H, thirty H⟩⟩
+
+end Arche.Lessons.Astra.ZooA5AndS51.Missing

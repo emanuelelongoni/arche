@@ -116,7 +116,7 @@ Let $p < q$ be primes. If $p$ does not divide $q - 1$, every group with $pq$ ele
 :::pause
 For $p = 2$ the condition always holds, so for every odd prime $q$ there are two groups with $2q$ elements. Which group is the second?
 +++
-The solutions of $c^2 = 1$ are $1$ and $-1$. So the maps are $x \mapsto x + d$ and $x \mapsto -x + d$. Put the numbers modulo $q$ at the corners of a regular polygon with $q$ sides, and these are its rotations and its reflections. It is the [dihedral group](/atom/grp.classification.dihedral-group). Each reflection keeps one corner, and that is why there are $q$ subgroups of order $2$.
+The solutions of $c^2 = 1$ are $1$ and $-1$. So the maps are $x \mapsto x + d$ and $x \mapsto -x + d$. Put the numbers modulo $q$ at the corners of a regular polygon with $q$ sides, and these are its rotations and its reflections. It is the [dihedral group](/atom/grp.zoo.dn). As $q$ is odd, [each reflection keeps one corner](/atom/grp.zoo.dn-axis-convention), and that is why there are $q$ subgroups of order $2$.
 :::
 
 :::recall guess

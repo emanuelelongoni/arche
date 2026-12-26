@@ -44,7 +44,7 @@ export function Cosine() {
           </li>
         ))}
       </ol>
-      <figcaption>The key “cos” of a calculator, with angles in radians. What it means does not matter here. Begin with your year of birth, or with any other number that has at most nine digits before the point.</figcaption>
+      <figcaption>The key “cos” of a calculator, with angles in radians. What it means does not matter here. Begin with your year of birth, or with any whole number of at most nine digits, with a minus too if you like.</figcaption>
     </figure>
   );
 }

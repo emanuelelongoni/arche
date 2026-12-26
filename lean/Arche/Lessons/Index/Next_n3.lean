@@ -12,6 +12,23 @@ import Arche.Lessons.Next.N3Adjoin.SixAndThree
 import Arche.Lessons.Next.N3Adjoin.SumsOfRoots
 import Arche.Lessons.Next.N3Adjoin.TowardsClosure
 import Arche.Lessons.Next.N3Adjoin.UnseenRoots
+import Arche.Lessons.Next.N3Between.ClosedSteps
+import Arche.Lessons.Next.N3Between.Closures
+import Arche.Lessons.Next.N3Between.Copies
+import Arche.Lessons.Next.N3Between.Corners
+import Arche.Lessons.Next.N3Between.CubeRootFields
+import Arche.Lessons.Next.N3Between.FalseMiddle
+import Arche.Lessons.Next.N3Between.FixedFunctions
+import Arche.Lessons.Next.N3Between.FourPoints
+import Arche.Lessons.Next.N3Between.Heptagon
+import Arche.Lessons.Next.N3Between.MeetJoin
+import Arche.Lessons.Next.N3Between.MiddleSymmetries
+import Arche.Lessons.Next.N3Between.OneSquareRoot
+import Arche.Lessons.Next.N3Between.OneVariable
+import Arche.Lessons.Next.N3Between.OrbitSum
+import Arche.Lessons.Next.N3Between.PowersOfTwo
+import Arche.Lessons.Next.N3Between.TenFields
+import Arche.Lessons.Next.N3Between.ThreeQuartics
 import Arche.Lessons.Next.N3Layers.Artin
 import Arche.Lessons.Next.N3Layers.Bounded
 import Arche.Lessons.Next.N3Layers.ByPlaces
@@ -38,5 +55,21 @@ import Arche.Lessons.Next.N3Layers.SixthRoot
 import Arche.Lessons.Next.N3Layers.Taylor
 import Arche.Lessons.Next.N3Layers.TwoLayers
 import Arche.Lessons.Next.N3Layers.TwoSextics
+import Arche.Lessons.Next.N3Reach.ByPrimes
+import Arche.Lessons.Next.N3Reach.FoldDegree
+import Arche.Lessons.Next.N3Reach.FoldHeptagon
+import Arche.Lessons.Next.N3Reach.FoldNine
+import Arche.Lessons.Next.N3Reach.FoldPolygons
+import Arche.Lessons.Next.N3Reach.GaloisCriterion
+import Arche.Lessons.Next.N3Reach.Ladders
+import Arche.Lessons.Next.N3Reach.Near
+import Arche.Lessons.Next.N3Reach.OneRoot
+import Arche.Lessons.Next.N3Reach.QuarticTest
+import Arche.Lessons.Next.N3Reach.SmallAngles
+import Arche.Lessons.Next.N3Reach.StickRoots
+import Arche.Lessons.Next.N3Reach.Thirteen
+import Arche.Lessons.Next.N3Reach.ThreeCurves
+import Arche.Lessons.Next.N3Reach.TotallyReal
+import Arche.Lessons.Next.N3Reach.TwoQuartics
 
 -- Certificates of lane n3 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n3` writes the imports.

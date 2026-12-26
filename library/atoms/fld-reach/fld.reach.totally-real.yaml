@@ -1,0 +1,26 @@
+id: fld.reach.totally-real
+kind: statement
+cluster: fld-reach
+status: draft
+title: What a stick cannot replace
+gist: Ruler and stick reach only numbers all of whose conjugates are real, and a point that a compass finds at once
+  has a coordinate with conjugates that are not real.
+body: |-
+  A real number is called *totally real* if it is algebraic over $\mathbb Q$ and all complex roots of its minimal polynomial over $\mathbb Q$ are real.
+
+  (a) The totally real numbers form a field. If $a$ and $b$ are totally real, then so is $\sqrt{a^2+b^2}$.
+
+  (b) Every point that can be found with ruler and stick has totally real coordinates.
+
+  (c) The line $x=\sqrt2-1$ can be drawn with ruler and stick. Its common points with the circle $x^2+y^2=1$ cannot be found with ruler and stick. They can be found with ruler and compass.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.stick
+  capability: read
+  reason: The rules for ruler and stick.
+- atom: fld.embeddings.extend
+  capability: read
+  reason: Embeddings can be extended.

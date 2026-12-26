@@ -1,0 +1,30 @@
+id: top.mapping.locally-compact
+kind: statement
+cluster: top-mapping
+status: draft
+title: Which metric spaces have a right topology on their functions?
+gist: On the continuous functions on a metric space some topology lets exactly the films pass if and only if each
+  point has a compact neighbourhood.
+body: |-
+  Let $X$ be a metric space.
+
+  (a) There is a topology on $C(X,\mathbb R)$ that lets every film pass and only films if and only if each point of $X$ has a compact neighbourhood.
+
+  (b) There is no such topology on $C(\mathbb Q,\mathbb R)$.
+
+  (c) There is no such topology on $C(E,\mathbb R)$, if $E$ is a real normed vector space of infinite dimension.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.one-topology
+  capability: read
+  reason: What it means that a topology lets exactly the films pass.
+- atom: top.family.compact
+  capability: read
+  reason: Locally compact spaces.
+relations:
+- relation: illuminates
+  target: cat.exponentials.spaces
+  reason: The general theorem speaks about all targets at once. Here the target is the line, and the proof is short.

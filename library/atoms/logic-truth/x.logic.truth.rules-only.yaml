@@ -1,0 +1,34 @@
+id: x.logic.truth.rules-only
+kind: problem
+cluster: logic-truth
+status: draft
+title: When the names are enough
+gist: If all axioms have the form if these then that, the names with everything derivable form a model, and the
+  first of all.
+body: |-
+  Consider a language with at least one constant. A *simple rule* is a sentence
+  $$\forall x_1\ldots\forall x_m\,(A_1\land\cdots\land A_k\to B)$$
+  with $m,k\ge0$, in which $A_1,\ldots,A_k$ and $B$ are equations or have the form $R(t_1,\ldots,t_l)$. For $k=0$ the sentence is $\forall x_1\ldots\forall x_m\,B$. Let $T$ be a set of simple rules, and let $M$ be the structure of names: its elements are the terms without variables, where $s$ and $t$ are the same if $T\vdash s=t$, and a relation holds if it is derivable from $T$.
+
+  (a) Show that $M$ is a model of $T$.
+
+  (b) Let $N$ be any model of $T$. Show that there is exactly one map $h:M\to N$ that respects the constants and the function symbols, and that it carries true relations to true relations.
+
+  (c) Let the language have a constant $c$, a function symbol $f$ and a relation symbol $<$, and let $T$ say that $x<f(x)$ for all $x$, and that $x<y$ and $y<z$ imply $x<z$. Which structure is $M$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.false-names-suffice
+  capability: compare
+  reason: The two obstacles there do not occur here.
+- atom: logic.sentences.rules
+  capability: apply
+  reason: Inserting terms and the rules for equality.
+exercises:
+- atom: logic.truth.consistent
+  capability: apply
+cue: hinted
+difficulty:
+- idea

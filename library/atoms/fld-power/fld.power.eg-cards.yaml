@@ -1,0 +1,52 @@
+id: fld.power.eg-cards
+kind: example
+cluster: fld-power
+status: draft
+title: Five colours tell five cards
+gist: Thirty-one cards are laid so that the colours of any five neighbours tell where one is, however often the
+  pack is cut.
+body: |-
+  *The trick*
+
+  Take a pack of $31$ cards. It may be cut as often as one likes. Five people take one card each from the top, one after the other. Those with a red card stand up. Then all five cards can be named.
+
+  *The rule*
+
+  Write $1$ for red and $0$ for black. The colours follow the rule
+  $$u_{k+5}=u_{k+2}+u_k\pmod2 .$$
+  A card is red exactly if one of the cards three and five places before it is red and the other one is not. The pack from the top is
+  $$0000100101100111110001101110101,$$
+  and after the last card one goes on with the first. A cut only changes where one begins on this ring.
+
+  *Why it works*
+
+  The polynomial $X^5+X^2+1$ is irreducible over $\mathbb F_2$. It has no root, and the only irreducible polynomial of degree $2$ is $X^2+X+1$. Modulo this one $X^3$ is $1$, so $X^5+X^2+1$ becomes $X^2+X^2+1=1$, which is not $0$. So $K=\mathbb F_2[X]/(X^5+X^2+1)$ is a field with $32$ elements. The order of the class $a$ of $X$ divides $31$. Since $31$ is a prime and $a\ne1$, the order is $31$. By [[fld.power.longest-sequence]] each pattern of five colours except five times black occurs exactly once on the ring. So the five answers tell the place, and one only has to know the order of the pack.
+
+  There are $16$ red cards, because $16$ of the $31$ patterns begin with red. At least one of the five people always stands.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.longest-sequence
+  capability: apply
+  reason: Each window occurs once in a period.
+relations:
+- relation: illuminates
+  target: fld.power.longest-sequence
+  reason: The case of two elements and five places.
+parts:
+- id: the-trick
+  title: The trick
+- id: the-rule
+  title: The rule
+- id: why-it-works
+  title: Why it works
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Cards.lean
+  declaration: Arche.Lessons.Next.N3Finite.Cards.cards
+  scope: 'The string of 31 digits, the rule at every place of the ring, the colour rule in words, irreducibility
+    by the argument of the prose, the 32 elements, the order 31, and each nonzero pattern exactly once by the certified
+    theorem on the longest sequence. Also the 16 red cards, and the trick: after any list of cuts the five colours
+    determine the five upper cards, and at least one of these is red. The polynomial of the rule is written X^5
+    + X^2 + 1, and the field is F_2[X] modulo it.'

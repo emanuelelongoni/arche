@@ -1,0 +1,59 @@
+id: x.prob.averages.no-bound.solution
+kind: solution
+cluster: prob-averages
+status: draft
+title: Catch the sum between two squares
+gist: Sums of nonnegative terms grow, so the sum at a time lies between the sums at the square numbers on both sides.
+body: |-
+  *The answer*
+
+  (b) A single term may be large, so the difference between $S_n$ and $S_{k^2}$ need not have a bound. But $S_n$ does not decrease with $n$, so it lies between its values at two neighbouring square numbers.
+
+  *The argument*
+
+  *Step 1.* Part (a). The variables $X_i-m$ have the expectation $0$, and the expectation of the product of two different ones is $0$, because they are independent. So $E\bigl((S_n-nm)^2\bigr)$ is the sum of the variances, at most $nv$. For $\varepsilon>0$ the chance of $|S_n-nm|\ge n\varepsilon$ is therefore at most $\frac v{n\varepsilon^2}$. For $n=k^2$ these numbers have a finite sum over $k$. By [[ana.measure.borel-cantelli]](a) almost surely only finitely many of the events $\bigl|\frac{S_{k^2}}{k^2}-m\bigr|\ge\varepsilon$ happen. This holds for $\varepsilon=1,\frac12,\frac13,\ldots$ at once, since countably many events of chance $0$ have the chance $0$ together.
+
+  *Step 2.* Part (b). For $n\ge1$ let $k$ be the integer with $k^2\le n<(k+1)^2$. As no term is negative, $S_{k^2}\le S_n\le S_{(k+1)^2}$. Hence
+  $$\frac{k^2}{(k+1)^2}\cdot\frac{S_{k^2}}{k^2}\le\frac{S_n}n\le\frac{(k+1)^2}{k^2}\cdot\frac{S_{(k+1)^2}}{(k+1)^2}.$$
+  For $n\to\infty$ also $k\to\infty$, and the first factors on both sides tend to $1$. By (a) both sides almost surely tend to $m$.
+
+  *Step 3.* Part (c). The variables $X_i+c$ are nonnegative, any two of them are independent, and they have the expectation $m+c$ and the same variances. By (b) their averages $\frac{S_n}n+c$ almost surely tend to $m+c$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.averages.no-bound
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: At the square numbers almost surely only finitely many large errors happen.
+- atom: prob.averages.bounded.proof
+  capability: adapt
+  reason: The step to the square numbers is the same, and the step across the gaps is new.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The square numbers
+- id: s2
+  output: Part (b).
+  title: The gaps
+  after:
+  - s1
+- id: s3
+  output: Part (c).
+  title: A lower bound instead of zero
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/NoBound.lean
+  declaration: Arche.Lessons.Next.N12Averages.NoBound.no_common_bound
+  scope: 'All three parts, for variables with finite variances. Part (a) uses the lemmas in Shared.lean that also
+    serve prob.averages.bounded; part (b) catches the average between the sums at two neighbouring squares, and
+    part (c) adds the constant c, as in the prose. That the first argument fails is made precise by an example that
+    the prose does not give: variables as in the problem for which S_2 - S_1 exceeds every number with a positive
+    chance. The variables are numbered from 0.'

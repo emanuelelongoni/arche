@@ -1,3 +1,14 @@
+import Arche.Lessons.Next.N12Averages.Bounded
+import Arche.Lessons.Next.N12Averages.FewCoins
+import Arche.Lessons.Next.N12Averages.Lamp
+import Arche.Lessons.Next.N12Averages.Lead
+import Arche.Lessons.Next.N12Averages.LeadAfterTen
+import Arche.Lessons.Next.N12Averages.LeadChanges
+import Arche.Lessons.Next.N12Averages.LeadPaidBack
+import Arche.Lessons.Next.N12Averages.ManyFromOne
+import Arche.Lessons.Next.N12Averages.NoBound
+import Arche.Lessons.Next.N12Averages.NoMean
+import Arche.Lessons.Next.N12Averages.SharesSettle
 import Arche.Lessons.Next.N12Chance.Averages
 import Arche.Lessons.Next.N12Chance.BadLuck
 import Arche.Lessons.Next.N12Chance.Box

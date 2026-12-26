@@ -1,0 +1,34 @@
+id: nt.equations.mordell-family
+kind: statement
+cluster: nt-equations
+status: draft
+title: When a square plus d is a cube
+gist: For many numbers d the equation in which a square plus d is a cube is solved completely by one formula, provided
+  that no ideal class has order three.
+body: |-
+  Let $d\ge1$ be an integer that no square greater than $1$ divides, with $d\equiv1$ or $2\pmod4$. Suppose that every nonzero ideal of $\mathbb Z[\sqrt{-d}]$ whose third power is principal is itself principal.
+
+  (a) The equation $y^2+d=x^3$ has a solution in integers if and only if $d=3a^2+1$ or $d=3a^2-1$ for an integer $a\ge0$.
+
+  (b) In this case $a$ is determined by $d$, and the solutions are exactly
+  $$x=a^2+d,\qquad y=\pm(a^3-3ad).$$
+
+  Without the condition on ideals these numbers are still solutions, but there can be others [[nt.equations.false-twenty-six]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.integers
+  capability: read
+  reason: For these d the ring of integers consists of the numbers a plus b times the root.
+relations:
+- relation: generalises
+  target: nt.ideals.mordell
+  reason: The number five is a case in which the formula gives nothing.
+- relation: generalises
+  target: nt.diophantine.square-plus
+  reason: The numbers one and two are the first cases.
+- relation: contrasts-with
+  target: nt.equations.false-twenty-six
+  reason: Without the condition on ideals there can be other solutions.

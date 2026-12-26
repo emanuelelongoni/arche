@@ -1,0 +1,28 @@
+id: x.ana.recurrence.halve
+kind: problem
+cluster: ana-recurrence
+status: draft
+title: Subtract the reciprocal and halve
+gist: What does Newton's method do when it looks for a root that is not there?
+body: |-
+  Let $T(x)=\frac12\bigl(x-\frac1x\bigr)$ for $x\ne0$ and $T(0)=0$. This is one step of Newton's method for the equation $x^2+1=0$, which has no real solution.
+
+  (a) Let $x=\cot\theta$ with $0<\theta<\pi$ and $\theta\ne\frac\pi2$. Which angle belongs to $T(x)$?
+
+  (b) Show that $T$ preserves the measure $\nu(B)=\frac1\pi\int_B\frac{dx}{1+x^2}$ on the Borel sets of $\mathbb R$, and that $\nu(\mathbb R)=1$.
+
+  (c) Conclude that for almost every start $x$ the orbit comes back to $x$ as closely as one likes.
+
+  (d) Find a start that comes back exactly after two steps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.recurrence.near-start
+  capability: apply
+- atom: top.orbits.map-of-systems
+  capability: apply
+cue: hinted
+difficulty:
+- idea

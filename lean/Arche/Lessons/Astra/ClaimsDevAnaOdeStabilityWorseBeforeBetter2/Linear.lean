@@ -1,0 +1,14 @@
+import Mathlib
+#check hasFDerivAt_fst
+#check HasFDerivAt.sin
+#check HasFDerivAt.pow
+#check HasFDerivAt.prodMk
+#check HasFDerivAt.const_mul
+#check antitoneOn_of_deriv_nonpos
+#check HasDerivWithinAt.hasDerivAt
+#check Matrix.det_fin_two
+#check Complex.sq_re
+#check Complex.sq_im
+#check Filter.Tendsto.of_tendsto_nhdsWithin
+#check Metric.tendsto_atTop
+#check IsCompact.exists_isMinOn

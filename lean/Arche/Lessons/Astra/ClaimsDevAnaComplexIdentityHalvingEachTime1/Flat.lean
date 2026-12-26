@@ -12,12 +12,11 @@ theorem smooth : ContDiff ℝ ∞ wave := by
   have he : wave = expNegInvGlue ∘ (fun x => x / Real.log 2) := by
     funext x
     by_cases h : 0 < x
-    · simp only [wave, h, if_true, Function.comp_apply, expNegInvGlue,
-        if_neg (not_le.mpr (div_pos h hp)), Real.rpow_def_of_pos (by norm_num : (0:ℝ) < 2)]
+    · simp only [wave, h, ite_true, Function.comp_apply, expNegInvGlue,
+        ite_eq_right (not_le.mpr (div_pos h hp)), Real.rpow_def_of_pos (by norm_num : (0:ℝ) < 2)]
       congr 1
       field_simp
-      ring
-    · rw [wave, if_neg h, Function.comp_apply, expNegInvGlue.zero_of_nonpos
+    · rw [wave, ite_eq_right h, Function.comp_apply, expNegInvGlue.zero_of_nonpos
         (div_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hp.le)]
   rw [he]
   exact expNegInvGlue.contDiff.comp (by fun_prop)
@@ -27,7 +26,7 @@ lemma flat (k : ℕ) : iteratedDeriv k wave 0 = 0 := by
     intro x hx
     have eq : wave =ᶠ[𝓝 x] 0 := by
       filter_upwards [Iio_mem_nhds hx] with y hy
-      exact if_neg (not_lt.mpr (le_of_lt (mem_Iio.mp hy)))
+      exact ite_eq_right (not_lt.mpr (le_of_lt (mem_Iio.mp hy)))
     rw [eq.iteratedDeriv_eq k, iteratedDeriv_const_zero]
     rfl
   have c := e.closure (smooth.continuous_iteratedDeriv k (by simp)) continuous_const
@@ -35,7 +34,7 @@ lemma flat (k : ℕ) : iteratedDeriv k wave 0 = 0 := by
 
 lemma values (n : ℕ) (hn : 1 ≤ n) : wave (1/n) = ((2:ℝ)⁻¹)^n := by
   have hp : 0 < (n : ℝ) := by exact_mod_cast hn
-  rw [wave, if_pos (by positivity), neg_div, one_div, one_div, inv_inv,
+  rw [wave, ite_eq_left (by positivity), neg_div, one_div, one_div, inv_inv,
     Real.rpow_neg (by norm_num : (0:ℝ) ≤ 2), Real.rpow_natCast, inv_pow]
 
 lemma impossible {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0)

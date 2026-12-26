@@ -75,3 +75,59 @@ private lemma grouping (ho : Odd p) : (∃ k : ZMod p, k^2 = -1) ↔ p % 4 = 1 :
     simp [card_insert_of_notMem, hn] at h
     simp only [not_exists.mpr hk, false_iff]
     omega
+
+private lemma pairs {k : ZMod p} (hk : k^2 = -1) : ∃ a b : ℤ, a^2 + b^2 = (p : ℤ) := by
+  let m := p.sqrt
+  let f : Fin (m+1) × Fin (m+1) → ZMod p := fun u => u.1.val - k*u.2.val
+  obtain ⟨u,v,ne,e⟩ := Fintype.exists_ne_map_eq_of_card_lt f (by
+    simp only [Fintype.card_prod, Fintype.card_fin, ZMod.card]
+    exact Nat.lt_succ_sqrt p)
+  let a := (u.1.val : ℤ) - v.1.val
+  let b := (u.2.val : ℤ) - v.2.val
+  have he : (a : ZMod p) = k*b := by
+    dsimp [f] at e
+    dsimp [a,b]
+    push_cast
+    linear_combination e
+  have hd : (p : ℤ) ∣ a^2 + b^2 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [he, mul_pow, hk]
+    ring
+  have hp := Fact.out (p := p.Prime)
+  have hl : m*m < p := lt_of_le_of_ne (Nat.sqrt_le p)
+    (fun e => hp.prime.not_isSquare ⟨m,e.symm⟩)
+  have bound (i j : Fin (m+1)) : ((i.val : ℤ) - j.val)^2 < p := by
+    have hu : (m : ℤ)*m < p := by exact_mod_cast hl
+    have lo : -(m : ℤ) ≤ (i.val : ℤ) - j.val := by omega
+    have hi : (i.val : ℤ) - j.val ≤ m := by omega
+    nlinarith
+  have ha : a^2 < p := bound u.1 v.1
+  have hb : b^2 < p := bound u.2 v.2
+  have hpos : 0 < a^2 + b^2 := by
+    by_contra! h
+    have ea : a = 0 := by nlinarith [sq_nonneg b]
+    have eb : b = 0 := by nlinarith [sq_nonneg a]
+    dsimp [a,b] at ea eb
+    exact ne (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega)))
+  refine ⟨a,b,?_⟩
+  obtain ⟨t,ht⟩ := hd
+  have hp' : (0 : ℤ) < p := by exact_mod_cast hp.pos
+  have l : 0 < t := by by_contra! h; nlinarith
+  have r : t < 2 := by by_contra! h; nlinarith
+  rw [ht, show t = 1 by omega, mul_one]
+
+private lemma converse {a b : ℤ} (e : a^2+b^2 = p) : ∃ k : ZMod p, k^2 = -1 := by
+  have he : (a : ZMod p)^2 + (b : ZMod p)^2 = 0 := by
+    simpa using congrArg (fun z : ℤ => (z : ZMod p)) e
+  by_cases hb : (b : ZMod p) = 0
+  · have ha : (a : ZMod p) = 0 := by simpa [hb] using he
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at ha hb
+    have h : (p : ℤ)^2 ∣ p := e ▸ dvd_add (pow_dvd_pow_of_dvd ha 2) (pow_dvd_pow_of_dvd hb 2)
+    have hp := (Fact.out (p := p.Prime)).one_lt
+    have h' : p^2 ∣ p := by exact_mod_cast h
+    have := Nat.le_of_dvd (by omega) h'
+    nlinarith
+  · refine ⟨a / (b : ZMod p), ?_⟩
+    rw [div_pow, div_eq_iff (pow_ne_zero 2 hb)]
+    linear_combination he

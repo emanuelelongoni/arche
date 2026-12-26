@@ -88,7 +88,8 @@ private lemma minimal {A : Mat} (h : A^2 = -1) :
   refine ⟨v, hv, fun w hw => ?_⟩
   have hl := Nat.find_min' he (show ∃ u, (frame A u).det ≠ 0 ∧
     (frame A u).det.natAbs = (frame A w).det.natAbs from ⟨w, hw, rfl⟩)
-  omega
+  rw [← heq] at hl
+  simpa using (Int.ofNat_le.mpr hl)
 
 /-- Use balanced remainders for the two coordinates with common denominator det P.
 This is the nearest-corner argument with the denominator cleared. -/

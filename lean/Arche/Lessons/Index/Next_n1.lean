@@ -5,6 +5,7 @@ import Arche.Lessons.Next.N1Cancel.FourElements
 import Arche.Lessons.Next.N1Cancel.Functions
 import Arche.Lessons.Next.N1Cancel.MatrixUnits
 import Arche.Lessons.Next.N1Cancel.OneShift
+import Arche.Lessons.Next.N1Cancel.PrincipalIntersection
 import Arche.Lessons.Next.N1Cancel.OneSided
 import Arche.Lessons.Next.N1Cancel.Paths
 import Arche.Lessons.Next.N1Cancel.Rectangular

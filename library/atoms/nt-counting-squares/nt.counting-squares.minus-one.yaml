@@ -1,0 +1,17 @@
+id: nt.counting-squares.minus-one
+kind: statement
+cluster: nt-counting-squares
+status: draft
+title: Minus one is a sum of two squares modulo a prime
+gist: Modulo an odd prime minus one need not be a square, but it is always a sum of two squares.
+body: |-
+  Let $p$ be an odd prime. There are integers $a,b$ with $|a|,|b|<\frac p2$ and an integer $m$ with $1\le m<p$ such that
+  $$a^2+b^2+1=mp.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.reciprocity.minus-one
+  reason: One square is enough only for primes that are one modulo four.

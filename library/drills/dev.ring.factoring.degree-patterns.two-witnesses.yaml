@@ -28,7 +28,7 @@ piles:
     - 2
     - 3
     - 5
-    explanation: A factor with rational coefficients leaves a factor of the same degree modulo $7$. This is made of none,
+    explanation: By Gauss's lemma there is for each factor with rational coefficients one of the same degree with integer coefficients. It leaves a factor of the same degree modulo $7$. This is made of none,
       one or both of the irreducible factors, so its degree is $0$, $2$, $3$ or $5$.
     lean:
       status: certified
@@ -56,8 +56,8 @@ piles:
     - 0
     - 2
     - 4
-    explanation: In the first case one prime allows $0, 1, 3, 4$ and the other $0, 2, 4$. In the second both allow $1$.
-      In the third only $0$ and $4$ are allowed. In the fourth both allow $2$. In the last, one prime allows $0, 2, 3, 5$
+    explanation: In the first case one prime allows $0, 1, 3, 4$ and the other $0, 2, 4$. In the second both allow $1$, and $X(X^3 - 2)$ has these degrees modulo $7$ and $5$.
+      In the third only $0$ and $4$ are allowed. In the fourth both allow $2$, and $(X^2 + 1)(X^2 + 2)$ has these degrees modulo $7$ and $3$. In the last, one prime allows $0, 2, 3, 5$
       and the other $0, 1, 4, 5$.
     lean:
       status: certified
@@ -96,7 +96,7 @@ piles:
   title: What primes prove, and what not
   show: 2
   place: before "Two primes, from memory"
-  note: '*In which direction?* A rational factor leaves something modulo each prime. For each claim ask whether it goes
+  note: '*In which direction?* By Gauss''s lemma one may take a rational factor with integer coefficients. If a prime does not divide the leading coefficient of the polynomial, this factor keeps its degree modulo it. For each claim ask whether it goes
     in this direction, and try to find a polynomial for which it fails.'
   items:
   - id: dev.ring.factoring.degree-patterns.two-witnesses/true-for-all
@@ -116,8 +116,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'If $f$ had a rational factor of smaller positive degree, it would leave a factor of the same degree modulo
-      each prime. So the first is true, and a rational root $r$, which is an integer because the leading coefficient is
+    explanation: 'If $f$ had a rational factor of smaller positive degree, there would be one of the same degree with integer coefficients, by Gauss''s lemma. As the leading coefficient of $f$ is $1$, it would leave a factor of the same degree modulo each prime. So the first is true, and a rational root $r$, which is an integer because the leading coefficient is
       $1$, leaves a root. The others fail for $X^4 + 1$: it is irreducible over the rational numbers and a product of two
       factors of degree $2$ modulo every prime number.'
     lean:

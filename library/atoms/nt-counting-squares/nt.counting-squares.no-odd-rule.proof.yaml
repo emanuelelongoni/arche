@@ -1,0 +1,50 @@
+id: nt.counting-squares.no-odd-rule.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: The determinant of a skew matrix
+gist: Two of the matrices of the rule would give an invertible matrix that is skew, and in odd dimension there is
+  none.
+body: |-
+  *The argument*
+
+  Suppose there is such a map, and let $A$ and $B$ be the matrices of the linear maps $y\mapsto z(e_1,y)$ and $y\mapsto z(e_2,y)$, where $e_1,e_2$ are the first two unit vectors.
+
+  *Step 1.* The matrices $A$ and $B$ are orthogonal, and $Ay\cdot By=0$ for all $y$. They keep lengths, because $|e_1|=|e_2|=1$. Since $|e_1+e_2|^2=2$, we have
+  $$2|y|^2=|Ay+By|^2=|Ay|^2+2\,Ay\cdot By+|By|^2=2|y|^2+2\,Ay\cdot By.$$
+
+  *Step 2.* The matrix $S=A^TB$ is orthogonal, and $S^T=-S$. We have $y\cdot Sy=Ay\cdot By=0$ for all $y$. Insert $y+y'$. This gives $y\cdot Sy'+y'\cdot Sy=0$ for all $y,y'$.
+
+  *Step 3.* This is impossible. We have $\det S=\det S^T=(-1)^n\det S=-\det S$, so $\det S=0$. But an orthogonal matrix is invertible. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.no-odd-rule
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrices $A$ and $B$ are orthogonal, and $Ay\cdot By=0$ for all $y$.
+  title: Two orthogonal matrices
+- id: s2
+  output: The matrix $S=A^TB$ is orthogonal, and $S^T=-S$.
+  title: A skew matrix
+  after:
+  - s1
+- id: s3
+  output: This is impossible.
+  title: Its determinant
+  after:
+  - s2
+hypotheses:
+- hypothesis: the dimension is odd
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5SquareSums/NoOddRule.lean
+  declaration: Arche.Lessons.Next.N5SquareSums.NoOddRule.noOddRule
+  scope: 'For odd n ≥ 3 there is no bilinear map z from pairs of vectors of Euclidean ℝⁿ to ℝⁿ with |z(x,y)| = |x||y|.
+    The proof is that of the prose: the orthogonal matrices A and B of the first two unit vectors, the orthogonal
+    skew matrix AᵀB, and its determinant.'

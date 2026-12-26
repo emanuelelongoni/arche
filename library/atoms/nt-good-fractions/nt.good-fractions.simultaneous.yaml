@@ -1,0 +1,29 @@
+id: nt.good-fractions.simultaneous
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: One denominator for several numbers
+gist: Several real numbers can be approximated at the same time by fractions with one common denominator that is
+  not too large.
+body: |-
+  (Dirichlet) Let $m,N\ge1$ be integers and $\alpha_1,\ldots,\alpha_m$ real numbers.
+
+  (a) There are integers $q$ and $p_1,\ldots,p_m$ with $1\le q\le N^m$ and
+  $$|q\alpha_i-p_i|<\frac1N\qquad\text{for all }i.$$
+
+  (b) If at least one $\alpha_i$ is irrational, then there are infinitely many $q\ge1$ for which there are integers $p_1,\ldots,p_m$ with
+  $$\Bigl|\alpha_i-\frac{p_i}q\Bigr|<\frac1{q^{1+1/m}}\qquad\text{for all }i.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: nt.approx.dirichlet
+  reason: For one number this is almost Dirichlet's theorem, which has a slightly better bound.
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Simultaneous.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Simultaneous.simultaneous
+  scope: 'Parts (a) and (b) for m ≥ 1 real numbers, with the real exponent 1 + 1/m and the set of good denominators
+    infinite. The proof has the three steps of the prose: boxes and pigeonholes, the difference of two multiples,
+    and for an irrational number the distance of qα from the nearest integer.'

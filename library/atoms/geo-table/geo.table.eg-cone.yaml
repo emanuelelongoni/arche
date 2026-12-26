@@ -1,0 +1,48 @@
+id: geo.table.eg-cone
+kind: example
+cluster: geo-table
+status: draft
+title: Two balls in a paper cone
+gist: A plane between a ball of radius one and a ball of radius nine cuts a cone in an ellipse that is eight long
+  and six wide.
+body: |-
+  *The cone*
+
+  Take the cone $x^2+y^2=z^2$. Its axis is the $z$-axis, with $n=(0,0,1)$, and its half angle is $\alpha=45^\circ$. So $\sin\alpha=\cos\alpha=\frac1{\sqrt2}$. A ball with the centre $(0,0,s)$ and the radius $\frac s{\sqrt2}$ touches the cone. For $s=\sqrt2$ the radius is $1$, and for $s=9\sqrt2$ it is $9$. The distance of the centres is $8\sqrt2>10$, so the balls do not meet.
+
+  *The plane*
+
+  Let $E$ be the plane $\sqrt7\,x+5z=9\sqrt2$. The vector $(\sqrt7,0,5)$ has the length $\sqrt{32}=4\sqrt2$. So $m=\frac1{4\sqrt2}(\sqrt7,0,5)$, $\delta=\frac94$ and $\kappa=\frac5{4\sqrt2}>\frac1{\sqrt2}$. In [[geo.conics.dandelin-ellipse]]
+  $$s_1=\frac{9/4}{\frac5{4\sqrt2}+\frac1{\sqrt2}}=\sqrt2,\qquad s_2=\frac{9/4}{\frac5{4\sqrt2}-\frac1{\sqrt2}}=9\sqrt2 .$$
+  So $E$ touches both balls.
+
+  *The cut*
+
+  The sum of the distances to the points of contact $F_1$, $F_2$ is $(s_2-s_1)\cos\alpha=8$. The distance of $F_1$ and $F_2$ is $8\sqrt2\cdot\sqrt{1-\frac{25}{32}}=2\sqrt7$. So the half axes are $a=4$ and $b=\sqrt{16-7}=3$. In its own plane the cut is the ellipse $\frac{x^2}{16}+\frac{y^2}9=1$. It has the same shape at both ends, although one end is much nearer to the tip of the cone.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.dandelin-ellipse
+  capability: apply
+  reason: It gives the balls, the foci and the length of the cut.
+relations:
+- relation: illuminates
+  target: geo.conics.dandelin-ellipse
+  reason: All numbers of the theorem are computed for one cone.
+parts:
+- id: the-cone
+  title: The cone
+- id: the-plane
+  title: The plane
+- id: the-cut
+  title: The cut
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/EgCone.lean
+  declaration: Arche.Lessons.Next.N10Table.EgCone.eg_cone
+  scope: 'All computed claims, in the order of the text: the half angle, the touching balls and their disjointness,
+    the plane with its normal vector, s₁ and s₂, one point of contact with each sphere, the sum 8, the distance
+    2√7, and the cut as the image of x²/16 + y²/9 = 1 under a map from the plane onto E that keeps distances. The
+    half axes come from geo.conics.dandelin-ellipse and geo.conics.focal, which are imported. The closing remark
+    on the equal shape of the two ends is not stated separately.'

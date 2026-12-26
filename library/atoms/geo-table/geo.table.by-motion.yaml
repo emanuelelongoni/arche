@@ -1,0 +1,24 @@
+id: geo.table.by-motion
+kind: statement
+cluster: geo-table
+status: draft
+title: Every equation of degree two is a conic or almost nothing
+gist: After a turn and a shift a real equation of degree two in two unknowns describes an ellipse, a hyperbola,
+  a parabola, or at most two lines.
+body: |-
+  Let $f$ be a real polynomial of degree two in two variables. Then there is a map $g$ of the plane that keeps distances such that the set of the points $X$ with $f(g(X))=0$ is one of the following:
+
+  - an ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $a\ge b>0$, a hyperbola $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ with $a,b>0$, or a parabola $y^2=4px$ with $p>0$,
+  - the empty set, one point, one line, or two different lines.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: It fixes the three equations.
+relations:
+- relation: contrasts-with
+  target: geo.conics.quadrics
+  reason: There all invertible affine maps are allowed, and lengths are lost.

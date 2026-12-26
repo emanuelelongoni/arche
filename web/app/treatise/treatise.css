@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Atkinson;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Atkinson;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Atkinson;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/treatise/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Literata;
   font-style: normal;
   font-weight: 400;
@@ -425,6 +446,12 @@
   --ff: Spectral,serif;
   /* Low figures would make 0 and 1 look like letters in the knots. */
   font-feature-settings: "kern", "liga", "lnum";
+}
+.treatise[data-style=zero] {
+  --b: #D9F24F;
+  --c: #14140F;
+  --k: #3A1FC9;
+  --ff: Atkinson,sans-serif;
 }
 .treatise[data-style=planes] {
   --b: #F5F1E6;

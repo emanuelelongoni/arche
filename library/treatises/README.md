@@ -1,6 +1,6 @@
 # The treatises
 
-Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens`, `game`, `roots`, `horizon` and `grids` followed the same night, and `halves` the day after. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
+Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens`, `game`, `roots`, `horizon` and `grids` followed the same night, and `halves` and `zero` the day after. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
 
 An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs/README.md). A subject, the level above, has its own folder, [`library/subjects`](../subjects/groups.md): it tells a history beside one scene, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
 
@@ -20,6 +20,7 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 | [horizon](horizon.md) | geometry | a tiled floor in a picture frame that one can pull at a corner and walk on | If the line at infinity is a line like any other, two lines always meet and three curves are one. |
 | [grids](grids.md) | rings | grids of numbers, discs that cover them or leave holes | Ideals are missing numbers, and discs show that there are only two kinds of them. |
 | [halves](halves.md) | topology | a small planet, a ring and a double ring, to turn and to raise mountains on | Peaks, angles, countries and winds count the same number, because a triangle has one half to share out. |
+| [zero](zero.md) | rings | a printed square that can be read although one has rubbed out parts of it | Clocks, complex numbers, remainders, curves, two squares and a code that mends itself are one act: to say of a thing that it is zero. |
 
 ## What we propose as the rule for a treatise
 

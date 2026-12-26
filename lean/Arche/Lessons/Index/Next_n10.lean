@@ -5,12 +5,14 @@ import Arche.Lessons.Next.N10Circles.EgSixBalls
 import Arche.Lessons.Next.N10Circles.FourBeads
 import Arche.Lessons.Next.N10Circles.FourthCircle
 import Arche.Lessons.Next.N10Circles.Fractions
+import Arche.Lessons.Next.N10Circles.Invariant
 import Arche.Lessons.Next.N10Circles.Linkage
 import Arche.Lessons.Next.N10Circles.MirrorPairs
 import Arche.Lessons.Next.N10Circles.OneCentre
 import Arche.Lessons.Next.N10Circles.Pairs
 import Arche.Lessons.Next.N10Circles.Period
 import Arche.Lessons.Next.N10Circles.Residues
+import Arche.Lessons.Next.N10Circles.RingExists
 import Arche.Lessons.Next.N10Circles.SixBalls
 import Arche.Lessons.Next.N10Circles.Turns
 import Arche.Lessons.Next.N10Circles.TwoHalves

@@ -67,14 +67,5 @@ theorem contrast : (2 : FiveHalf.R) ∣ FiveHalf.el 1 1 ^ 2 := by
   push_cast [FiveHalf.two_R]
   linear_combination FiveHalf.w_sq
 
-theorem m5 :
-    (∀ a b : R, a ≠ 0 → ¬ a ∣ b → ∃ x y : R, a*x+b*y ≠ 0 ∧ N (a*x+b*y) < N a) ∧
-    (∀ z : ℂ, ∃ a b : ℤ,
-      ‖z - (a + b*theta)‖ < 1 ∨ ‖2*z - (a + b*theta)‖^2 < 0.48) ∧
-    IsPrincipalIdealRing R ∧ (2 : FiveHalf.R) ∣ FiveHalf.el 1 1 ^ 2 := by
-  refine ⟨fun a b ha nd => ?_, near, principal, contrast⟩
-  obtain ⟨x,y,hpos,hlt⟩ := descend ha nd
-  exact ⟨x,y,fun h => hpos.ne' ((nz _).mpr h),hlt⟩
-
 end
 end Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Double

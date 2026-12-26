@@ -47,7 +47,7 @@ def labelled (j : Names K N Q) : GroupExtension N G Q where
   inl_injective := K.subtype_injective.comp j.1.injective
   rightHom_surjective := j.2.symm.surjective.comp (QuotientGroup.mk'_surjective K)
   range_inl_eq_ker_rightHom := by
-    rw [MonoidHom.range_comp, MonoidHom.range_eq_top.mpr j.1.surjective, map_top,range_subtype,
+    rw [MonoidHom.range_comp, MonoidHom.range_eq_top.mpr j.1.surjective, Subgroup.map_top,range_subtype,
       MonoidHom.ker_comp_of_injective _ _ j.2.symm.injective,QuotientGroup.ker_mk']
 
 lemma image (j : Names K N Q) : (labelled j).inl.range = K := by
@@ -98,6 +98,20 @@ lemma transport (D : GroupExtension N F Q) (u : F ≃* G) :
   refine ⟨E,⟨u,rfl,funext fun x => ?_⟩,rfl⟩
   change D.rightHom (u.symm (u x)) = _
   rw [u.symm_apply_apply]
+
+def rel (N G Q : Type*) [Group N] [Group G] [Group Q] : Setoid (GroupExtension N G Q) where
+  r E D := Nonempty (E.Equiv D)
+  iseqv := ⟨fun E => ⟨GroupExtension.Equiv.refl E⟩,fun ⟨f⟩ => ⟨f.symm⟩,
+    fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩
+
+abbrev Classes (N G Q : Type*) [Group N] [Group G] [Group Q] := Quotient (rel N G Q)
+
+def cls (E : GroupExtension N G Q) : Classes N G Q := Quotient.mk _ E
+
+lemma cls_eq (E D : GroupExtension N G Q) : cls E = cls D ↔ Nonempty (E.Equiv D) :=
+  ⟨Quotient.exact,Quotient.sound (s := rel N G Q) (a := E) (b := D)⟩
+
+abbrev Cosets (K : Subgroup G) [K.Normal] := P K ⧸ (rho K).range
 
 end
 end Arche.Lessons.Astra.ExtensionsExtensionProblem1.Shared

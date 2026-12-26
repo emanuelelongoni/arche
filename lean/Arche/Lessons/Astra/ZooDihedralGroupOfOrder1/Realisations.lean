@@ -205,7 +205,7 @@ theorem onVertices (i : ZMod 4) :
   rw [(permutations.1 i).1,(permutations.1 i).2]
   have h : ∀ i : ZMod 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
   rcases h i with rfl|rfl|rfl|rfl <;> constructor <;> funext j <;> fin_cases j <;>
-    simp +decide [vertex,R,S,signed,sign,mulVec,dotProduct,Fin.sum_univ_two] <;> norm_num
+    simp +decide [vertex,signed,sign,mulVec,dotProduct,Fin.sum_univ_two]
 
 theorem certificate :
     (Function.Injective signed ∧ (∀ a b, signed (a*b) = signed a * signed b) ∧

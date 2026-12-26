@@ -1,0 +1,47 @@
+id: x.logic.self.bound-decides.solution
+kind: solution
+cluster: logic-self
+status: draft
+title: Let the program count its own steps
+gist: A program that prints how long it has waited turns a bound for values into a bound for times.
+body: |-
+  *The argument*
+
+  Let $T(e,x,t)$ be the clock of [[logic.diagonal.universal]]. The program $\varphi_e(x)$ stops within $t$ steps if $T(e,x,t)>0$.
+
+  *Step 1.* Part (a) holds. Let $g(e,y)$ be the least $t$ with $T(e,e,t)>0$. It is computable, and it is defined exactly if $e\in K$. There is a total computable $s$ with $\varphi_{s(e)}(y)=g(e,y)$. If $e\in K$, then $\varphi_{s(e)}(0)$ is the least time $t$ within which $\varphi_e(e)$ stops. By the definition of $B$ we have $t\le B(s(e))$.
+
+  *Step 2.* Part (b) holds. Given $e$, find $m=f(s(e))$ and look whether $T(e,e,t)>0$ for some $t\le m$. If so, then $e\in K$. If $e\in K$, then by (a) there is such a $t\le B(s(e))\le m$. So if there is none, $e\notin K$.
+
+  *Step 3.* Part (c) holds. If $f$ were computable, $K$ would be decidable by (b), against [[logic.diagonal.halting]]. In the first proof the program $e$ computes $f(e)+1$ from its own number $e$. Here the diagonal is hidden in the theorem that $K$ is not decidable. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.self.bound-decides
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: The clock, and inputs built into programs.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: The set of programs that stop on their own number is not decidable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A program that prints a time
+- id: s2
+  output: Part (b) holds.
+  title: Wait long enough
+- id: s3
+  output: Part (c) holds.
+  title: No bound
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/BoundDecides.lean
+  declaration: Arche.Lessons.Next.N8Self.BoundDecides.bound_decides
+  scope: All three parts by the three steps of the prose. In (b) the decision is made by one computable function
+    of e and the single value f(s(e)), which does not depend on f; (c) follows from (b) and the undecidability of
+    K. The comparison with the first proof about the busy beaver is an explanation and is not formalised.

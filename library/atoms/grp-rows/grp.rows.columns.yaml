@@ -1,0 +1,25 @@
+id: grp.rows.columns
+kind: statement
+cluster: grp-rows
+status: draft
+title: The columns of a character table
+gist: Two different columns of the character table of a finite group are perpendicular, and the squares in one column
+  add up to the order of the centraliser.
+body: |-
+  Let $G$ be a finite group, and let $\chi$ run through its irreducible complex characters. For $a,b\in G$
+  $$\sum_\chi\chi(a)\,\overline{\chi(b)}=\begin{cases}|C_G(a)|&\text{if $a$ and $b$ are conjugate},\\0&\text{otherwise.}\end{cases}$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The rows of the table are the irreducible characters, and the columns belong to the classes.
+relations:
+- relation: illuminates
+  target: grp.extensions.permutation-character
+  reason: The case b = e is the regular character.
+- relation: same-idea-as
+  target: grp.extensions.character-orthogonality
+  reason: The same for the rows, where the classes are weighted by their sizes.

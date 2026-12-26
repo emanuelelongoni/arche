@@ -1,0 +1,155 @@
+owner: dev.top.morse.heights.seven-summits
+piles:
+- name: rings
+  title: Read the ring
+  show: 2
+  place: after the three kinds
+  note: '*Go once around.* Write L for a lower and H for a higher neighbour. Count the stretches of L, and remember that
+    the last neighbour stands next to the first.'
+  items:
+  - id: dev.top.morse.heights.seven-summits/count-the-stretches
+    marks: {purpose: count-stretches, capability: apply, about: [top.morse.heights], needs: [], world: surfaces of triangles,
+      load: 2, belief: Each group of L in the written list is a stretch of its own.}
+    form: numbers
+    question: A corner has the height $5$. Its neighbours, once around the ring, have the heights given in each line. As
+      how many passes is the corner counted?
+    rows:
+    - $3, 7, 2, 1, 8, 9$
+    - $2, 8, 3, 9, 1, 7$
+    - $1, 2, 9, 8, 3$
+    answer:
+    - 1
+    - 2
+    - 0
+    explanation: The first ring is L H L L H H, with two stretches of L. The second is L H L H L H with three. The third
+      is L L H H L, and since the last L stands next to the first, there is only one stretch.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenSummits.lean
+      declaration: Arche.Drills.Items.SevenSummits.count_the_stretches
+      scope: To be written.
+  - id: dev.top.morse.heights.seven-summits/five-neighbours-monkey
+    marks: {purpose: how-many-neighbours-for-a-pass, capability: recognise, about: [top.morse.heights], needs: [], world: surfaces
+        of triangles, load: 2, belief: The number of neighbours says nothing about passes.}
+    form: yesno
+    question: A corner has exactly five neighbours, all of heights different from its own. Can it be counted as two passes?
+    answer: false
+    explanation: For two passes one needs three separate stretches of lower neighbours, and between them three stretches
+      of higher ones. This makes at least six neighbours.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenSummits.lean
+      declaration: Arche.Drills.Items.SevenSummits.five_neighbours_monkey
+      scope: To be written.
+- name: water
+  title: What comes in?
+  show: 2
+  place: after the count
+  note: '*Only what is finished.* An edge or a triangle comes in when its last corner gets wet. Look at the lower neighbours
+    only, and at pairs of them that are next to each other.'
+  items:
+  - id: dev.top.morse.heights.seven-summits/what-gets-wet
+    marks: {purpose: local-change-of-the-count, capability: apply, about: [top.morse.heights], needs: [], world: surfaces
+        of triangles, load: 2, belief: Higher neighbours come in at the same time.}
+    form: numbers
+    question: The water reaches a corner with seven neighbours. Five of them are lower, and they form two separate stretches
+      in the ring. How many edges and how many triangles come in together with the corner? By how much does the count $N$
+      change?
+    rows:
+    - edges
+    - triangles
+    - change of $N$
+    answer:
+    - 5
+    - 3
+    - -1
+    explanation: There is one edge for each lower neighbour. Stretches with $k$ and $5 - k$ members contain $k - 1$ and
+      $4 - k$ pairs, together $3$. So the change is $1 - 5 + 3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenSummits.lean
+      declaration: Arche.Drills.Items.SevenSummits.what_gets_wet
+      scope: To be written.
+  - id: dev.top.morse.heights.seven-summits/what-is-independent
+    marks: {purpose: independent-of-the-heights, capability: recognise, about: [top.morse.heights], needs: [], world: surfaces
+        of triangles, load: 2, belief: The number of passes belongs to the surface.}
+    form: choice
+    many: true
+    question: The corners of a closed surface made of triangles get new heights, all different. Passes are counted as on
+      this page. Which of these numbers remain the same, whatever the surface and whatever the heights are?
+    options:
+    - the number of passes
+    - the number of pits minus the number of passes plus the number of peaks
+    - the remainder on division by $2$ of the number of pits, passes and peaks together
+    - the number of pits plus the number of peaks
+    notes:
+    - Raise a corner in the middle of a slope.
+    - ''
+    - ''
+    - Raise a corner in the middle of a slope.
+    answer:
+    - 1
+    - 2
+    explanation: Pits minus passes plus peaks is corners minus edges plus triangles. The sum with only plus signs differs
+      from it by twice the number of passes, so it is always even or always odd. The number of peaks and the number of passes
+      can change if the surface has enough corners.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenSummits.lean
+      declaration: Arche.Drills.Items.SevenSummits.what_is_independent
+      scope: To be written.
+- name: shapes
+  title: Islands, balls and rings
+  show: 2
+  place: after the ring
+  note: '*First the number of the surface.* It is $2$ for a ball and $0$ for a ring. For an island the sea is a pit, too.
+    Then only one number is missing.'
+  items:
+  - id: dev.top.morse.heights.seven-summits/missing-passes
+    marks: {purpose: count-passes, capability: apply, about: [top.morse.heights], needs: [], world: landscapes on surfaces,
+      load: 2, belief: The shape of the surface does not matter for the number of passes.}
+    form: numbers
+    question: How many passes are there on an island with five summits and two hollows? On a ball with four peaks and one
+      pit? On a ring with three peaks and two pits?
+    rows:
+    - island
+    - ball
+    - ring
+    answer:
+    - 6
+    - 3
+    - 5
+    explanation: On the island there are three pits, with the sea, and $3 - 6 + 5 = 2$. On the ball $1 - 3 + 4 = 2$. On
+      the ring $2 - 5 + 3 = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenSummits.lean
+      declaration: Arche.Drills.Items.SevenSummits.missing_passes
+      scope: To be written.
+  - id: dev.top.morse.heights.seven-summits/impossible-on-a-ball
+    marks: {purpose: constraints-on-a-ball, capability: recognise, about: [top.morse.heights], needs: [], world: landscapes
+        on surfaces, load: 2, belief: Only the sum matters.}
+    form: choice
+    many: true
+    question: Somebody lists pits, passes and peaks of landscapes on a ball. Which of the lists are certainly wrong?
+    options:
+    - one pit, no pass, one peak
+    - one pit, two passes, one peak
+    - two pits, one pass, one peak
+    - no pit, one pass, three peaks
+    notes:
+    - ''
+    - ''
+    - ''
+    - Where is the lowest corner?
+    answer:
+    - 1
+    - 3
+    explanation: The lowest corner is a pit and the highest one is a peak, so there is at least one of each. And the number
+      of pits minus passes plus peaks must be $2$. The second list gives $0$, as on a ring. In the last list there is no
+      pit.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenSummits.lean
+      declaration: Arche.Drills.Items.SevenSummits.impossible_on_a_ball
+      scope: To be written.

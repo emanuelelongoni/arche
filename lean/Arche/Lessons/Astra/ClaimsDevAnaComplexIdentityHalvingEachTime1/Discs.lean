@@ -63,3 +63,31 @@ lemma discMean {f : ℂ → ℂ} (hf : Differentiable ℂ f) (a : ℂ) {R : ℝ}
   simp_rw [hm, setIntegral_const, area _ hr.le] at e
   exact e
 
+theorem certificate {f : ℂ → ℂ} {M R : ℝ} (hf : Differentiable ℂ f)
+    (hb : ∀ w, ‖f w‖ ≤ M) (z : ℂ) (hr : 0 < R) :
+    volume.real (closedBall z R \ closedBall (0 : ℂ) R) ≤ π * (2 * R * ‖z‖ + ‖z‖^2) ∧
+    ‖f z - f 0‖ ≤ 2 * M * π * (2 * R * ‖z‖ + ‖z‖^2) / (π * R^2) := by
+  refine ⟨by simpa using crescent z 0 hr,?_⟩
+  have hm : 0 ≤ M := (norm_nonneg _).trans (hb 0)
+  let C (a b : ℂ) := ∫ x in closedBall a R \ closedBall b R, f x
+  have bound (a b : ℂ) : ‖C a b‖ ≤ M * (π * (2 * R * dist a b + dist a b ^ 2)) :=
+    (norm_setIntegral_le_of_norm_le_const
+      (measure_mono sdiff_subset |>.trans_lt measure_closedBall_lt_top)
+      (fun x _ => hb x)).trans (mul_le_mul_of_nonneg_left (crescent a b hr) hm)
+  have both (a b : ℂ) : (∫ x in closedBall a R ∩ closedBall b R, f x) + C a b =
+      (π * R^2) • f a :=
+    (integral_inter_add_sdiff measurableSet_closedBall
+      (hf.continuous.continuousOn.integrableOn_compact (isCompact_closedBall a R))).trans
+      (discMean hf a hr)
+  have e := both 0 z
+  rw [inter_comm] at e
+  have h : (π * R^2) • (f z - f 0) = C z 0 - C 0 z := by
+    rw [smul_sub, ← both z 0, ← e, add_sub_add_left_eq_sub]
+  have v := (norm_sub_le (C z 0) (C 0 z)).trans (add_le_add (bound z 0) (bound 0 z))
+  rw [← h, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), dist_zero_right,
+    dist_zero_left] at v
+  rw [le_div_iff₀ (by positivity)]
+  linarith
+
+end Arche.Lessons.Astra.ClaimsDevAnaComplexIdentityHalvingEachTime1.Discs
+

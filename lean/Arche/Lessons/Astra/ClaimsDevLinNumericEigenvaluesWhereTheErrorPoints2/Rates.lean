@@ -45,14 +45,19 @@ lemma rate (a b c x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0)
     simp only [Pi.div_apply,Function.comp_apply,pow_succ]
     field_simp
 
+lemma component (a b x y : ℝ) (n : ℕ) :
+    |y*b^(n+1)| / |x*a^(n+1)| = (|y*b^n| / |x*a^n|) * (|b| / |a|) := by
+  rw [pow_succ,pow_succ,← mul_assoc,← mul_assoc x,abs_mul (y*b^n),abs_mul (x*a^n),div_mul_div_comm]
+
 theorem corrected (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+    (∀ a b u v : ℝ, ∀ n : ℕ, |v*b^(n+1)| / |u*a^(n+1)| = (|v*b^n| / |u*a^n|) * (|b| / |a|)) ∧
     Rate 10 9 1 x y z (9/10) ∧
     Rate (1/1) (1/9) (1/10) z y x (1/9) ∧
     Rate (1/(10-9.95)) (1/(9-9.95)) (1/(1-9.95)) x y z (1/19) ∧
     Rate (1/(9-8)) (1/(10-8)) (1/(1-8)) y x z (1/2) ∧
     (1/19:ℝ) < 1/9 ∧ (1/9:ℝ) < 1/2 ∧ (1/2:ℝ) < 9/10 ∧
     (1/10:ℝ) ≠ 9/10 := by
-  refine ⟨?_,?_,?_,?_,by norm_num,by norm_num,by norm_num,by norm_num⟩
+  refine ⟨component,?_,?_,?_,?_,by norm_num,by norm_num,by norm_num,by norm_num⟩
   · convert rate 10 9 1 x y z hx hy (by norm_num) (by norm_num) using 1; norm_num
   · convert rate (1/1) (1/9) (1/10) z y x hz hy (by norm_num) (by norm_num) using 1; norm_num
   · convert rate (1/(10-9.95)) (1/(9-9.95)) (1/(1-9.95)) x y z hx hy

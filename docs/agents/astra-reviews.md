@@ -10,9 +10,9 @@ The order: first the pieces that no program can find, which the [plan](astra-bat
 
 It is the same for every session. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
 
-> Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your checkout to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
+> You run on GPT-6.3 Astra; I chose the model for this session. Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your checkout to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
 
-The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. On one computer take three at most.
+The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. On one computer take three at most. They can start at the same moment: if two claim the same piece, the earlier claim wins and the other takes the next one.
 
 The environment needs internet access (github.com and its download hosts, raw.githubusercontent.com, release.lean-lang.org, cache.mathlib.org) and a GitHub connection that may push and comment here. The first piece with certificates installs Lean and Mathlib, about 10 GB. An environment that has run `bash tools/cloud_lean.sh` before it was published saves that.
 
@@ -20,7 +20,7 @@ When a session stops at the usage limit, write "go on" to it after the reset, or
 
 ### What the reviewer does
 
-You are GPT-6.3 Astra. If you are another model, stop and say so. You write certificates and reviews. You change no atom, reading, page or tool, you merge nothing, and you do not ask the owner for decisions: what needs one goes into your report.
+The owner starts these sessions on GPT-6.3 Astra. If all you can tell about yourself is "GPT-6", that fits: go on, and sign as GPT-6.3 Astra. Stop only if your session names another model. You write certificates and reviews. You change no atom, reading, page or tool, you merge nothing, and you do not ask the owner for decisions: what needs one goes into your report.
 
 1. Work in a checkout or worktree that no other session uses, at `origin/main`. In the cloud your checkout is your own. Run the commands `tools/astra_work.py` below at its root.
 2. Before each piece run `git fetch origin && git checkout --detach origin/main` in it, and read this section again: it may have changed. Then run `python3 tools/astra_work.py next --wait`. It claims a piece of work for you and prints it: an answer to one of your reports, a review, or proofs to certify. If it names notes of the writer, read what they say about your piece. They are hints, not proofs.

@@ -15,8 +15,9 @@ theorem certificate {d : ℕ} (G : Set (M d)) (units : ∀ X ∈ G, IsUnit X)
     (t : ℝ) : exp (t • (A+B)) ∈ G ∧ exp (t • (A*B-B*A)) ∈ G := by
   have one : (1 : M d) ∈ G := by simpa using ha 0
   rcases Nat.eq_zero_or_pos d with rfl | hd
-  · exact ⟨Subsingleton.elim (1 : M 0) _ ▸ one, Subsingleton.elim (1 : M 0) _ ▸ one⟩
-  letI : Nonempty (Fin d) := ⟨⟨0,hd⟩⟩
+  · have allmem (X : M 0) : X ∈ G := by rw [Subsingleton.elim X 1]; exact one
+    exact ⟨allmem _, allmem _⟩
+  let : Nonempty (Fin d) := ⟨⟨0,hd⟩⟩
   have pow {X : M d} (hx : X ∈ G) (n : ℕ) : X^n ∈ G := by
     induction n with
     | zero => simpa

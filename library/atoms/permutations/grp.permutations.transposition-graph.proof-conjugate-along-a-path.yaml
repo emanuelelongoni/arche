@@ -66,8 +66,7 @@ techniques:
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Use containment in all subgroups containing the transpositions and add transpositions obtained
-    by conjugation.
+  reason: Use containment in all subgroups containing the transpositions and add transpositions obtained by conjugation.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Build the transposition of the two ends of a path from successive edges.
@@ -80,3 +79,8 @@ requires:
 - atom: grp.permutations.sym-depends-only-on-cardinality
   capability: apply
   reason: Count the independent choices of permutations for each component.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Graph.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Graph.certificate
+  scope: Path conjugation, then cycle decomposition into successive swaps inside components. Includes the independent
+    factorial product, connectivity and the lower bound by adding one edge at a time.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof that finite $p$-groups are nilpotent, of class at most $n$: induct on the order through the centre.**
 
-  *What it proves.* That $G$ is nilpotent of class at most $n$: the first two claims of the theorem. The last claim, that the upper series strictly increases, is proved by the upper-series proof.
+  *What it proves.* All three claims of the theorem. The induction gives that $G$ is nilpotent of class at most $n$, and the strict growth of the upper series is then deduced from nilpotence at the end.
 
   *Idea.* A non-trivial finite $p$-group has a non-trivial centre, so the quotient by the centre is a smaller $p$-group; it is nilpotent by induction, and nilpotency climbs back through a central subgroup with the class going up by at most one.
 
@@ -33,13 +33,12 @@ annotations:
   uses_note:
   - '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
   packaging:
-  - 'Strong induction on the exponent $n$ of the order. Technique: [[tech.pass-to-quotient-by-centre]],
-    an instance of [[tech.induct-on-the-order]].'
+  - 'Strong induction on the exponent $n$ of the order. Technique: [[tech.pass-to-quotient-by-centre]], an instance
+    of [[tech.induct-on-the-order]].'
 requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply
-  reason: A nontrivial finite p-group has nontrivial centre, so the central quotient has strictly smaller
-    order.
+  reason: A nontrivial finite p-group has nontrivial centre, so the central quotient has strictly smaller order.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of the quotient by the nontrivial centre is a smaller power of p.
@@ -49,3 +48,8 @@ requires:
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
   reason: The upper series of a nilpotent group cannot stabilize before reaching the group.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentPGroupsNilpotent1/Induction.lean
+  declaration: Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Induction.throughCentre
+  scope: Strong induction through the centre gives nilpotence and the class bound. The closing no-stalling argument
+    also gives strict growth and the order bounds, despite the shorter introductory description.

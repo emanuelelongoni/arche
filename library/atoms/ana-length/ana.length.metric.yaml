@@ -1,0 +1,23 @@
+id: ana.length.metric
+kind: statement
+cluster: ana-length
+status: draft
+title: An outer measure that adds up over a distance
+gist: If an outer measure is additive for two sets with a distance between them, all Borel sets are measurable.
+body: |-
+  Let $X$ be a metric space with the distance $d$, and let $\mu^*$ be an outer measure on $X$ with
+  $$\mu^*(E\cup G)=\mu^*(E)+\mu^*(G)$$
+  whenever there is $\eta>0$ with $d(x,y)\ge\eta$ for all $x\in E$ and $y\in G$. Then every Borel set $A$ of $X$ is measurable, that is, $\mu^*(T)=\mu^*(T\cap A)+\mu^*(T\setminus A)$ for all $T\subseteq X$. So $\mu^*$ is a measure on the Borel sets.
+
+  In particular, for every $s\ge0$ the Hausdorff measure $H^s$ is a measure on the Borel sets of $\mathbb R^d$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know outer measures and measurable sets.
+- atom: ana.fractals.measure
+  capability: read
+  reason: Know the Hausdorff measure.

@@ -25,7 +25,7 @@ lemma single (A : R) : Quad (fun h => exp (h • A)) A ((1/2:ℝ) • (A^2)) := 
   refine ((H.comp_tendsto t).trans e).congr_left fun s => ?_
   simp [FormalMultilinearSeries.partialSum, Finset.sum_range_succ, expSeries_apply_eq,
     Nat.factorial, smul_pow, smul_smul]
-  <;> module
+  module
 
 lemma append {f : ℝ → R} {A Q : R} (hq : Quad f A Q)
     (hs : (fun h => f h - 1 - h • A) =O[𝓝 0] fun h => h^2) (B : R) :
@@ -41,5 +41,30 @@ lemma append {f : ℝ → R} {A Q : R} (hq : Quad f A Q)
   simp only [smul_add]
   rw [show s^2 • (A*B) = (s • A)*(s • B) by rw [smul_mul_smul_comm, sq]]
   noncomm_ring
+
+theorem certificate {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℝ) :
+    Quad (fun h => exp (h • A)*exp (h • B)) (A+B)
+      ((1/2:ℝ) • (A^2) + A*B + (1/2:ℝ) • (B^2)) ∧
+    Quad (fun h => exp (h • (A+B))) (A+B)
+      ((1/2:ℝ) • (A^2 + A*B + B*A + B^2)) ∧
+    Quad (fun h => exp ((h/2) • A)*exp (h • B)*exp ((h/2) • A)) (A+B)
+      ((1/2:ℝ) • ((A+B)^2)) := by
+  refine ⟨append (single A) (second A) B, ?_, ?_⟩
+  · rw [show A^2 + A*B + B*A + B^2 = (A+B)^2 by noncomm_ring]
+    exact single (A+B)
+  let C := (1/2:ℝ) • A
+  have hs : (fun h : ℝ => exp (h • C)*exp (h • B) - 1 - h • (C+B)) =O[𝓝 0] fun h => h^2 := by
+    refine ((sumStep C B).add (second (C+B))).congr_left fun h => ?_
+    rw [← add_sub_assoc, ← add_sub_assoc, sub_add_cancel]
+    rfl
+  have q := append (append (single C) (second C) B) hs C
+  have hl : C+B+C = A+B := by unfold C; module
+  have hc : (1/2:ℝ) • (C^2) + C*B + (1/2:ℝ) • (B^2) + (C+B)*C + (1/2:ℝ) • (C^2) =
+      (1/2:ℝ) • ((A+B)^2) := by
+    unfold C
+    simp only [pow_two, add_mul, mul_add, smul_mul_assoc, mul_smul_comm]
+    module
+  rw [hl, hc] at q
+  simpa only [C, smul_smul, div_eq_mul_inv, one_mul] using! q
 
 end Arche.Lessons.Astra.ClaimsDevAnaStepsTurnsIntoTheGap1.Coefficients

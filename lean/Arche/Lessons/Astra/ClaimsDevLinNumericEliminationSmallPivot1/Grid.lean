@@ -32,7 +32,7 @@ theorem m3 :
     (∀ x ∈ Set.Icc (1000:ℝ) 10000, x ∈ Fl 10 3 ↔ ∃ k : ℤ, x = k*10) := by
   constructor
   · rintro x ⟨l,u⟩
-    simpa using decade (-2) x (by norm_num; linarith) (by norm_num; linarith)
+    simpa only [show (10:ℝ)^(-2:ℤ) = 0.01 by norm_num] using decade (-2) x (by norm_num; linarith) (by norm_num; linarith)
   · rintro x ⟨l,u⟩
     simpa using decade 1 x (by norm_num; linarith) (by norm_num; linarith)
 

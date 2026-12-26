@@ -1,0 +1,28 @@
+id: x.geo.helly.triangle-coin
+kind: problem
+cluster: geo-helly
+status: draft
+title: The smallest coin on a triangle
+gist: When is the circle through three points the smallest one that contains them?
+body: |-
+  Let $A$, $B$, $C$ be three points of the plane that do not lie on one line.
+
+  (a) Show that the smallest disc that contains them has the segment $AB$ as a diameter if the angle at $C$ is at least $90^\circ$.
+
+  (b) Show that it is the disc of the circle through $A$, $B$, $C$ if all three angles are less than $90^\circ$.
+
+  (c) Find the smallest disc for $(-5,0)$, $(5,0)$, $(0,1)$, and compare its radius with that of the circle through these points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.helly.smallest-ball
+  capability: apply
+  reason: It says how the points on the boundary must lie.
+exercises:
+- atom: geo.helly.smallest-ball
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,19 @@
+id: comb.pairs.false-repair
+kind: refuted-claim
+cluster: comb-pairs
+status: draft
+title: Does it help to let the tempted ones go?
+gist: It is claimed that one reaches a stable matching by letting two people who prefer each other join, again and
+  again.
+body: Let $A$ be a set of $n$ applicants and $B$ a set of $n$ places, each with a strict order of preference for
+  the members of the other set. Begin with any bijection $f:A\to B$. As long as $f$ is not stable, choose an applicant
+  $a$ and a place $b$ with $f(a)\ne b$ who prefer each other to what they have. Let $a$ get $b$, and let the applicant
+  who had $b$ get the former place of $a$. Then this ends after finitely many steps, however the choices are made.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.stable
+  capability: read
+  reason: Applicants, places, preferences and stable bijections are explained there.

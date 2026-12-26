@@ -996,6 +996,6 @@ Linear algebra over an ordered field.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [What can a turning number prove?](topology.md#loops-first)
 2. **When does a chain settle?** 5 atoms.
 3. **What becomes of this when plus is maximum?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
 4. **What does a chain of chances know as a matrix?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to take the exponential of an operator?](#exponential) · [When does a random walk forget where it began?](probability.md#chains) · [What do the eigenvalues of a graph know?](combinatorics.md#spectra)

@@ -1,0 +1,27 @@
+id: x.top.turns.flies
+kind: problem
+cluster: top-turns
+status: draft
+title: A string does not catch on flies
+gist: Space without finitely many points is simply connected, although one point is enough to hold a loop in the
+  plane.
+body: |-
+  Let $n\ge3$, let $F$ be a finite subset of $\mathbb R^n$, and let $U=\mathbb R^n\setminus F$.
+
+  (a) Show that each loop in $U$ is homotopic in $U$ to one that consists of finitely many segments, each run through at a constant speed.
+
+  (b) Let $u_0,u_1,\dots,u_N=u_0$ be the corners of such a loop in $U$. Show that there is a point $q$ such that no point of $F$ lies in one of the triangles with the corners $q,u_{k-1},u_k$.
+
+  (c) Conclude that $U$ is simply connected. Where does the argument fail for $n=2$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Simply connected spaces.
+exercises:
+- atom: top.loops.sphere
+  capability: apply
+cue: hinted

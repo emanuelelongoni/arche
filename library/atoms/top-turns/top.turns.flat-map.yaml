@@ -1,0 +1,25 @@
+id: top.turns.flat-map
+kind: statement
+cluster: top-turns
+status: draft
+title: No map of the whole earth is without a tear or a double point
+gist: A continuous map from the sphere to the plane sends two opposite points to one, so no part of space with inner
+  points fits continuously and injectively into the plane.
+body: |-
+  (a) There is no continuous injective map $S^2\to\mathbb R^2$.
+
+  (b) Let $n\ge3$ and let $U$ be a nonempty open subset of $\mathbb R^n$. There is no continuous injective map $U\to\mathbb R^2$.
+
+  In particular $\mathbb R^n$ and $\mathbb R^2$ are not homeomorphic for $n\ge3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.borsuk-ulam
+  capability: read
+  reason: Two opposite points have the same image.
+relations:
+- relation: generalises
+  target: top.loops.plane-and-space
+  reason: There only homeomorphisms are excluded.

@@ -1,0 +1,18 @@
+id: comb.pairs.false-each-and-all
+kind: refuted-claim
+cluster: comb-pairs
+status: draft
+title: Is it enough to look at each one and at all together?
+gist: It is claimed that all can be matched if everyone has at least two candidates and there are enough candidates
+  in all.
+body: Let $A$ be a finite set, and for each $a\in A$ let $N(a)$ be a finite set with at least two elements. Suppose
+  that the union of all $N(a)$ has at least $|A|$ elements. Then one can choose an element of $N(a)$ for each $a\in
+  A$ such that all these elements are different.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.hall
+  capability: compare
+  reason: Its condition speaks about every group and not only about the whole.

@@ -663,10 +663,72 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
 
 ### What does it mean to take the exponential of an operator?
 
-1. **How is a linear law of change solved?** 5 atoms.
-   - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical)
-2. **What do the powers of a matrix do in the long run?** 3 atoms.
-   - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a linear law of change solved?](#exponential) · [Which triangles can be reached?](#invariant)
+It means to follow the law $x'=Ax$ for one unit of time. The solution that starts at $x_0$ is $e^{tA}x_0$, and to see it one splits the space into parts on which $A$ is a number plus a nilpotent operator. There the series stops, and the motion is $e^{\lambda t}$ times a polynomial in $t$. This settles what happens in the long run: everything dies out exactly if all eigenvalues have negative real parts, although it may grow at first. And it raises the question back, which maps can be reached by following a law that never changes.
+
+*What belongs here.* A reading belongs if it asks about a linear law with finitely many numbers, in steps or in continuous time. That the exponential series converges and solves the law, also in infinite dimension, is proved in *What is a space whose points are maps?* One number and its rate stand in *How does one read the future from a rule for the rate?*, what a law that is not linear does near a point in *What happens near a point that stays put?*, and operators that are not bounded in *When does an operator generate a motion?*
+
+1. **How is a linear law of change solved?** 3 atoms.
+   - *Answer:* By splitting the space. If $(A-\lambda)^mv=0$, then $e^{tA}v=e^{\lambda t}\bigl(v+t(A-\lambda)v+\cdots+\frac{t^{m-1}}{(m-1)!}(A-\lambda)^{m-1}v\bigr)$, a finite sum, and over the complex numbers every vector is a sum of such $v$. So a linear law in finitely many numbers knows only three things: growing or dying, turning, and powers of $t$. One number is known without solving anything: every volume grows by the factor $e^{t\operatorname{tr}A}$.
+   - *Opening:* Three motions. The money in a bank that pays at every moment, a horse on a carousel, and a ball that rolls on ice. The first grows faster and faster, the second comes back, the third moves the same way in each second. One and the same formula, $e^{tA}x_0$, describes all three. Where is the $e$ in the ball on the ice?
+   - *Afterwards the reader can* calculate $e^{tA}$ for a matrix of size two from its eigenvalues, without a basis of eigenvectors
+   - *Afterwards the reader can* solve $x'=Ax$ by splitting the starting vector into parts that a power of $A-\lambda$ kills
+   - *Afterwards the reader can* say which functions of $t$ can occur in a solution, and which cannot
+   - *Afterwards the reader can* find the factor by which volumes grow from the trace alone
+   - *Needs* [What can one do in a space whose points are maps?](analysis.md#operators): The exponential series of a map converges, and $e^{tA}x_0$ is the only solution.
+   - *Needs* [How do the factors of a polynomial split a space?](#canonical): Over the complex numbers the space is a sum of parts on which $A$ is a number plus a nilpotent operator.
+   - *Needs* [What does a linear map do to every volume?](#determinant): The determinant is the factor for volumes, and the trace.
+   - *Helped by* [Which triangles can be reached?](#invariant): A triangular matrix shows its eigenvalues on the diagonal.
+   - *Helped by* [Why does an operator satisfy its own polynomial?](#annihilate): For size two, a matrix satisfies its characteristic polynomial.
+   - *Leads to* [What does an equation with many derivatives ask?](#exponential): One number whose acceleration depends on place and speed is such a law, and there powers of $t$ appear by themselves.
+   - *Leads to* [What can a turning number prove?](topology.md#loops-first): For a fixed $t$ the map $e^{tA}$ can be led back to the map that does nothing through invertible maps, by letting the time run back to $0$. So its determinant is positive if $A$ is real.
+   - *Leads to* [What is the exponential of an unbounded operator?](analysis.md#evolution): Heat also follows a linear law, but its operator is not bounded, and the series is no longer available for every start.
+   - *Leads to* [How long does it take?](probability.md#chains): A random walk that may jump at any moment follows a linear law for its chances. The columns of the matrix have the sum zero, because no chance is lost.
+   - *For the writer:* The ball is $x'=v$, $v'=0$, with $N^2=0$ and $e^{tN}=1+tN$. In the plane of place and velocity a square of starts is sheared, and its area stays. The wrong turn is to believe that only $e^{\lambda t}$ can occur, and to look for a basis of eigenvectors. It breaks for the ball. For size two give the two formulas: $e^{tA}=e^{\lambda t}(1+t(A-\lambda))$ for one eigenvalue, and $e^{tA}=e^{\lambda t}P+e^{\mu t}(1-P)$ with $P=\frac{A-\mu}{\lambda-\mu}$ for two. The convergence of the series is not done again; link the carousel. The second proof of the determinant formula, that $\det e^{tA}$ satisfies $d'=\operatorname{tr}(A)d$, is the one that explains. The picture shows the three laws as three fields of arrows. Part (c) of lin.further.exponential-parts, on Jordan blocks, may stay in the statement and is not needed on the page.
+2. **What does an equation with many derivatives ask?** 2 atoms.
+   - *Answer:* Which functions a polynomial in the derivative turns into zero. If the polynomial has the root $\lambda$ exactly $m$ times, it kills $e^{\lambda t}$ times every polynomial of degree less than $m$, and nothing is killed but sums of such functions. For sequences the shift takes the place of the derivative, and the answer is the same with $\lambda^j$. If something pushes from outside, the solution is a sum of the answers to all pushes of the past.
+   - *Opening:* A heavy door with a closer. If the closer is weak, the door swings through several times. If it is strong, the door creeps. Somewhere between them is a setting at which the door closes best. At exactly this setting something odd happens to the mathematics: one of the two solutions is lost.
+   - *Afterwards the reader can* write down all solutions of a linear equation with constant coefficients from the roots of a polynomial
+   - *Afterwards the reader can* do the same for a recurrence, and find a formula for its terms
+   - *Afterwards the reader can* explain why a double root brings a factor $t$, by letting two roots come together
+   - *Afterwards the reader can* find the answer to a push from outside as an integral over the past
+   - *Needs* [How is a linear law of change solved?](#exponential): The exponential solves the law, and powers of $t$ occur.
+   - *Needs* [How do the factors of a polynomial split a space?](#canonical): The factors of a polynomial split the kernel.
+   - *Helped by* [When does one vector carry the whole operator?](#annihilate): One equation for one sequence is one matrix with a cyclic vector.
+   - *Leads to* [What can one read off a denominator?](combinatorics.md#generating): The same formula for the terms of a recurrence comes from splitting a fraction into partial fractions. In both, a root that occurs twice brings a factor that grows with the index.
+   - *Leads to* [How long can a rule with a short memory go on before it repeats?](fields.md#finite-fields): Over a finite field the solutions of a recurrence repeat, and the question becomes after how many steps.
+   - *Leads to* [How does a system answer a sudden push?](analysis.md#to-algebra): The function that is integrated against the push is the answer to one sudden push.
+   - *For the writer:* The door is $y''+2cy'+y=0$. The roots are $-c\pm\sqrt{c^2-1}$. The slower of the two rates of dying out is $c$ for $c\le1$ and $c-\sqrt{c^2-1}<1$ for $c>1$, so it is largest at $c=1$. The key is one line: $(D-\lambda)(e^{\lambda t}u)=e^{\lambda t}u'$. The wrong turn is to count $n$ solutions $e^{\lambda t}$ for a polynomial of degree $n$. At a double root one is lost, and it comes back as the limit of $\frac{e^{\mu t}-e^{\lambda t}}{\mu-\lambda}$. For pushes: $y''+y=\cos t$ has the solution $\frac t2\sin t$, because $D^2+1$ kills the push itself, so $(D^2+1)^2$ kills $y$, and each root occurs twice. That is what resonance is here. The picture shows the door for a weak, the best and a strong setting. The problem x.ana.ode.damped is the opening itself, so its solution is done on the page.
+3. **What do the powers of a matrix do in the long run?** 3 atoms.
+   - *Answer:* They tend to zero exactly if every eigenvalue is smaller than one in absolute value, and $e^{tA}$ tends to zero exactly if every eigenvalue of $A$ has a negative real part. On the way there everything may grow. But one can measure lengths with another quadratic form, for which nothing ever grows, and with this ruler the statement survives small terms that are not linear.
+   - *Opening:* Two faults in a machine. The second dies out by itself. The first dies out as well, but as long as the second is there, it feeds the first. Everything decays, one would say. Yet with $x'=-x+10y$ and $y'=-y$ a second fault of size one drives the first up to almost four. When may one say that a disturbance dies out, and how does one see it?
+   - *Afterwards the reader can* decide from the eigenvalues whether all powers, or all solutions, tend to zero
+   - *Afterwards the reader can* explain why a decay may begin with a growth, and give an example
+   - *Afterwards the reader can* find a quadratic form that falls along every solution, for a matrix of size two
+   - *Afterwards the reader can* carry the statement over to a law that is only nearly linear
+   - *Needs* [How is a linear law of change solved?](#exponential): Each part of a solution is $e^{\lambda t}$ times a polynomial.
+   - *Needs* [How do the factors of a polynomial split a space?](#canonical): A matrix is a diagonalisable one plus a nilpotent one that commutes with it.
+   - *Needs* [What does positivity add?](#nearest): A positive form measures lengths.
+   - *Helped by* [When does a law of change fix the future?](analysis.md#contraction): A law with a continuous derivative has exactly one solution for each start.
+   - *Helped by* [What takes the place of the slope?](analysis.md#best-linear): The derivative is the linear part, and the error is small in comparison.
+   - *Leads to* [How does a differential equation show at a resting point whether the motion dies out?](dynamics.md#fixed): There the theorem for laws comes from the theorem for steps, by looking once in each unit of time. Here it comes from a form that falls all the time.
+   - *Leads to* [What can be reached and what can be seen?](analysis.md#control): What if one may push? Then one can often choose the eigenvalues.
+   - *Leads to* [What is a chain?](probability.md#chains): If a state can be left for ever, the powers of the remaining matrix hold the chances to be still inside.
+   - *Leads to* [Can a poor guess repair itself?](computation.md#numerics): A repetition that repairs a poor guess works exactly if the powers of its matrix tend to zero.
+   - *For the writer:* From $(0,1)$ the solution of the opening is $(10te^{-t},e^{-t})$, with the largest value $\frac{10}e\approx3.68$ at $t=1$. The form is $V=x^2+10xy+51y^2=(x+5y)^2+26y^2$, and along the solutions $V'=-2x^2-2y^2$. The library calls half of it $x^{\mathsf T}Px$ with $P=\int_0^\infty e^{tA^{\mathsf T}}e^{tA}dt$: the value at $x$ is the whole future of $|x|^2$, added up. So it must fall. This is the idea of the page. The wrong turn is to watch the ordinary length, or to read the decay from the diagonal of a matrix that is not triangular. The picture shows a solution that leaves a circle and never leaves an ellipse. fixed/what-law-says-at-rest quotes ana.ode.linearise and leaves its proof to this page. Do it, but for a law with $f(x)=Ax+r(x)$, and quote that a solution which stays in a ball does not end.
+4. **Can every movement be stopped half way?** *(tangent)* 1 atoms.
+   - *Answer:* Over the complex numbers yes: every invertible matrix is an exponential, so there is a law that arrives there after one unit of time, and a place half way. There are many such laws, because a full turn more does not show. Over the real numbers a positive determinant is necessary and not sufficient. If the law itself changes with a period, one looks at it once in each period, and there it is as good as constant.
+   - *Opening:* In old films the wheels of a coach sometimes turn backwards. The film has only $24$ pictures in a second. From one picture to the next a spoke has gone nearly to the place of its neighbour, and the eye takes the shortest way. Suppose somebody gives you a linear map, the change from one picture to the next. What can you say about the motion between them?
+   - *Afterwards the reader can* find a logarithm of an invertible complex matrix of size two
+   - *Afterwards the reader can* say which real matrices of size two are exponentials of real ones
+   - *Afterwards the reader can* explain why a logarithm is never the only one
+   - *Afterwards the reader can* reduce a linear law with a period to a law that does not change
+   - *Needs* [How is a linear law of change solved?](#exponential): The exponential of a number plus a nilpotent operator.
+   - *Needs* [How do the factors of a polynomial split a space?](#canonical): The splitting of a matrix.
+   - *Helped by* [Which operators have square roots?](#canonical): The half of a logarithm gives a square root.
+   - *Leads to* [Which operators have square roots?](#canonical): A matrix that is not invertible has no logarithm, but it may still have a square root.
+   - *Leads to* [What can be lifted?](topology.md#coverings): For numbers the exponential winds the plane round the plane without zero, endlessly often, and a logarithm is a choice of a sheet.
+   - *Leads to* [How does a string sound?](analysis.md#heat-wave): A law with a period in space and not in time. The same theorem says which waves run through a crystal.
+   - *For the writer:* The real matrix $\begin{pmatrix}-1&0\\0&-2\end{pmatrix}$ has the determinant $2$ and is no exponential of a real matrix, since a real matrix $R$ with $R^2=M$ would commute with $M$, so be diagonal, and $r^2=-1$ is impossible. But $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$ is one: half a turn. The logarithm of $1+N$ is the finite sum $N-\frac{N^2}2+\cdots$. The wrong turn is that $\det M>0$ is enough. In the part on periodic laws the existence of $X(t)$ is quoted, and the step is $X(t+T)=X(t)X(T)$. The picture shows two spokes and the two ways between them. Check the number of pictures in a second and the history of the wheel before they are told as facts.
 
 ## Lengths and angles
 
@@ -907,12 +969,51 @@ Pairings without length: squares, signs and symplectic pairs.
 
 ### When are two quadratic forms the same?
 
+If a change of coordinates carries one into the other. If two is not zero, every form becomes a sum of squares with coefficients, but the coefficients depend on the way that one takes. What remains depends on the numbers. Over the real numbers it is how many coefficients are positive, negative and zero. Over a finite field, for a form without a zero coefficient, it is the dimension and whether the product of the coefficients is a square.
+
+*What belongs here.* A reading belongs if it compares forms under all invertible changes of coordinates. If only changes that keep lengths are allowed, the question belongs to *Which operators have perpendicular eigenvectors?* What is left when parts are cancelled belongs to *What remains of a form when its trivial planes are removed?*, and forms over the rational numbers to *When does an equation of degree two have a rational solution?*
+
 1. **How is a form made diagonal?** 3 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](#dimension)
+   - *Answer:* Take one vector with a value that is not zero. The vectors perpendicular to it form a complement, and one goes on there. Such a vector exists as soon as the form is not zero, because the squares know all products: $4xy=(x+y)^2-(x-y)^2$. For this two must not be zero, and over the field with two elements the form $xy$ cannot be made diagonal in any way.
+   - *Opening:* You want to multiply large numbers and have only a table of squares. Is this enough? It is: $47\cdot53=50^2-3^2=2500-9$. The squares know all products. Before there were calculating machines, people used printed tables of this kind.
+   - *Afterwards the reader can* find the symmetric product that belongs to a quadratic form, and say where one divides by two
+   - *Afterwards the reader can* complete squares in several variables, also if no square is there to begin with
+   - *Afterwards the reader can* find a basis of perpendicular vectors for a given form
+   - *Afterwards the reader can* explain why the coefficients are not determined, and how the determinant changes
+   - *Needs* [What does a form say without lengths?](#nearest): Bilinear forms, Gram matrices, and when a space is the sum of a subspace and its perpendicular space.
+   - *Helped by* [What does the procedure of Gram and Schmidt give?](#nearest): For a positive form the same steps give an orthonormal basis.
+   - *Leads to* [What do the signs of a real form mean?](#quadratic): Two people get different coefficients. What must agree?
+   - *Leads to* [When does $z^2=ax^2+by^2$ have only the solution zero?](numbers.md#hasse): Over the rational numbers one asks a form with three variables whether it takes the value zero. The first step there is to make it diagonal.
+   - *Leads to* [How does one know that no whole number is missing?](numbers.md#whole-numbers): The trace of a product is a form of this kind, and its determinant is the discriminant. A new basis over the whole numbers has the determinant $1$ or $-1$, so there the number does not change at all.
+   - *For the writer:* The wrong turn is that $xy+yz+zx$ cannot be begun, because no square is there. One makes a square, $x=u+v$, $y=u-v$. In words: if $q(e_1)=q(e_2)=0$ and $b(e_1,e_2)\ne0$, then $q(e_1+e_2)=2b(e_1,e_2)\ne0$. Over $\mathbb F_2$ show directly that $xy$ is no $ax^2+by^2$ in any coordinates: over this field $(x+y)^2=x^2+y^2$, so such a sum is additive, and $xy$ is not. Mind the sentence: what is refuted is that $xy$ comes from a symmetric product. The splitting $V=U\oplus U^\perp$ is known from the first reading of nearest, there for finite dimension, which is enough here. The picture shows a rectangle with the sides $47$ and $53$ in the square with the side $50$. Close with x.lin.forms.isotropic. The printed tables of quarter squares must be checked in a source.
 2. **What do the signs of a real form mean?** 2 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [How is a form made diagonal?](#quadratic)
+   - *Answer:* Each of them counts. The number of plus signs is the largest dimension of a subspace on which the form is positive away from zero, and this has nothing to do with coordinates. So two real forms on spaces of the same finite dimension are the same exactly if their signs agree in number. Whether all signs are plus can be read from the determinants of the corners. That they are not negative is not enough for a form that is nowhere negative.
+   - *Opening:* Two people complete the squares in $x^2+6xy+y^2$. One gets $(x+3y)^2-8y^2$, the other $2(x+y)^2-(x-y)^2$. The coefficients are different, and both are right. Could a third person, with more skill, get two plus signs?
+   - *Afterwards the reader can* count the signs of a form in the way that is easiest for it
+   - *Afterwards the reader can* prove that the number of plus signs does not depend on the way, with two subspaces that cannot meet
+   - *Afterwards the reader can* decide with corner determinants whether a form is positive, and say what the test does not say about zero
+   - *Afterwards the reader can* make a positive form and another one diagonal at the same time
+   - *Needs* [How is a form made diagonal?](#quadratic): Every form is a sum of squares with coefficients.
+   - *Needs* [How much must two subspaces share?](#dimension): Two subspaces whose dimensions are too large must share a vector.
+   - *Helped by* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): The signs are also those of the eigenvalues.
+   - *Leads to* [What does the second derivative decide?](analysis.md#second-order): Near a point where the derivative vanishes a function looks like a form, if this form has no zero coefficient. The signs tell pits, peaks and passes apart.
+   - *Leads to* [What does parallel transport measure?](physics.md#gauge): In the geometry of space and time the form has one sign that differs from the others, and no choice of coordinates can remove it.
+   - *Leads to* [How do coupled things oscillate?](physics.md#conserved): The energy of motion is a positive form and the energy of position another one. Making both diagonal at once finds the motions in which all parts swing in step.
+   - *For the writer:* The proof is one picture: a cone in space, with a line inside it and a plane outside. The wrong turn is that the number of plus signs is the number of positive entries on the diagonal of the matrix. In $x^2+6xy+y^2$ both are positive. For the corners take the proof by splitting in full, $d_n=d_{n-1}q(w)$, and tell the proof by interlacing in two lines. The false claim: the matrix with the diagonal $0,-1$. The problem x.lin.forms.two-at-once is a tangent worth its place: with one positive form, the other one has perpendicular axes for it.
 3. **What are the forms over a finite field?** 3 atoms.
-   - *Needs, traced:* [How is a form made diagonal?](#quadratic)
+   - *Answer:* If the number of elements is odd, there are only two in each dimension from one on, among those without a zero coefficient. From two variables on such a form takes every value except perhaps zero, so one can split off a square again and again, until one coefficient is left. This matters only up to squares. And a conic has almost as many points as the field: one more or one less.
+   - *Opening:* How many points has a circle? Take the numbers from $0$ to $6$ and calculate as on a clock with seven hours. Then $x^2+y^2=1$ has exactly $8$ solutions. With thirteen hours there are $12$, with $11$ hours $12$ again. It is always one more or one less than the number of hours. Who has counted so evenly?
+   - *Afterwards the reader can* show that a form in two variables takes every value but perhaps zero, by comparing the sizes of two sets
+   - *Afterwards the reader can* bring a form over a finite field to its short list, and decide when two are the same
+   - *Afterwards the reader can* count the points of a conic with the lines through one of its points
+   - *Afterwards the reader can* say what is different for the real numbers
+   - *Needs* [How is a form made diagonal?](#quadratic): Every form is a sum of squares with coefficients, and a determinant that is known up to squares.
+   - *Needs* [Which pairs of remainders occur?](rings.md#split-ring): Calculating with remainders.
+   - *Helped by* [What do the signs of a real form mean?](#quadratic): The same question over the real numbers.
+   - *Leads to* [When does $z^2=ax^2+by^2$ have only the solution zero?](numbers.md#hasse): If a prime does not divide the coefficients, solutions modulo this prime are easy to have, and they can be improved to solutions with infinitely many digits.
+   - *Leads to* [How many points has a curve modulo $p$?](numbers.md#gauss-sums): For other curves the number of points is not so even, and one asks how far it is from the number of elements.
+   - *Leads to* [How many points has a circle modulo an odd prime?](numbers.md#reciprocity): Counting the points of $x_1^2+\cdots+x_n^2=1$ in two ways gives the law for two odd primes.
+   - *For the writer:* The circle: $-ab=-1$ is a square modulo $5$ and $13$ and not modulo $3$, $7$ and $11$. So the counts are $4,12$ and $4,8,12$. The wrong turn is that the lines through $P$ give one point each, so $s+1$ points: a line in a direction with $q(d)=0$ gives none, and there are two such directions or none. The tangent gives $P$ itself. The real circle shows the same lines. The second proof, with signs, is told in short. The picture shows the eight points of the circle modulo $7$. With coefficients: $x^2+y^2$ and $3x^2+3y^2$ are the same form modulo $7$, because $9$ is a square, although $3$ is no square there.
 
 <a id="witt"></a>
 

@@ -1,0 +1,215 @@
+owner: ring.residues.classes
+piles:
+- name: easiest
+  title: Take the easiest member
+  show: 3
+  place: after the pause on a large power
+  note: '*Do not multiply first.* Look for a small member of each class, perhaps a negative one, or for a power that is
+    near a multiple of the modulus. Only at the end go back to the name that is asked for.'
+  items:
+  - id: ring.residues.classes/three-displays
+    marks: {purpose: take-the-easiest-member, capability: apply, about: [ring.residues.classes], needs: [], world: integers,
+      load: 1, belief: One must first carry out the whole multiplication.}
+    form: numbers
+    question: Which number from $0$ to $999$ is in the same class modulo $1000$?
+    rows:
+    - as $997 \cdot 998 \cdot 999$
+    - as $-7150$
+    - as $999^7$
+    answer:
+    - 994
+    - 850
+    - 999
+    explanation: $997 \cdot 998 \cdot 999$ is in the class of $(-3)(-2)(-1) = -6$, and $-6 + 1000 = 994$. Next, $-7150 +
+      8000 = 850$. Last, $999^7$ is in the class of $(-1)^7 = -1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.three_displays
+      scope: To be written.
+  - id: ring.residues.classes/weekday-ahead
+    marks: {purpose: take-the-easiest-member, capability: apply, about: [ring.residues.classes], needs: [], world: integers,
+      load: 2, belief: For the remainder of a power one needs the power.}
+    form: numbers
+    question: 'Which number $r$ from $0$ to $6$ has this property: the day $r$ days after today has the same weekday as
+      the day in the row?'
+    rows:
+    - the day in $100$ days
+    - the day in $10^6$ days
+    - the day in $2^{100}$ days
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: $100 = 14 \cdot 7 + 2$. Then $10^6 = 1000000$ is in the class of $3^6 = 9^3$, and so of $2^3 = 8$, and
+      of $1$. Since $2^3 = 8$ is in the class of $1$, the power $2^{99}$ is in the class of $1$, and $2^{100}$ in that of
+      $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.weekday_ahead
+      scope: To be written.
+  - id: ring.residues.classes/adding-weekdays
+    marks: {purpose: number-or-place, capability: explain, about: [ring.residues.classes, grp.actions.torsor], needs: [],
+      world: weekdays, load: 2, belief: What has the names of classes can be added like classes.}
+    form: yesno
+    question: Anna gives Monday the number $0$, Tuesday $1$, and so on to Sunday $6$. Ben gives Sunday the number $0$, Monday
+      $1$, and so on to Saturday $6$. Each of them calculates “Tuesday plus Wednesday” with their own numbers modulo $7$,
+      and says which weekday has the result as its number. Do they name the same day?
+    answer: false
+    explanation: Anna calculates $1 + 2 = 3$, which is Thursday for her. Ben calculates $2 + 3 = 5$, which is Friday for
+      him. A class modulo $7$ says how far it is from one weekday to another. That a weekday *is* a class depends on which
+      day is called $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.adding_weekdays
+      scope: To be written.
+- name: rules
+  title: Is it a rule for classes?
+  show: 3
+  place: after the claim that there are no other ways
+  note: '*Go once round.* Replace $a$ by $a + kn$, where $n$ is the modulus of the class that is given. Does the result
+    stay in the same class for the modulus where it has to live?'
+  items:
+  - id: ring.residues.classes/which-rules
+    marks: {purpose: depends-on-the-member, capability: recognise, about: [ring.residues.classes], needs: [], world: integers,
+      load: 2, belief: One can pass to a smaller modulus but never to a larger one.}
+    form: choice
+    many: true
+    question: Each rule takes the class of an integer $a$ for a first modulus and gives a class for a second one. Which
+      of them really depend only on the class of $a$?
+    options:
+    - 'from modulo $12$ to modulo $4$: $a$ goes to the class of $a$'
+    - 'from modulo $4$ to modulo $12$: $a$ goes to the class of $a$'
+    - 'from modulo $4$ to modulo $12$: $a$ goes to the class of $3a$'
+    - 'from modulo $4$ to modulo $8$: $a$ goes to the class of $a^2$'
+    - 'from modulo $5$ to modulo $5$: $a$ goes to the class of $|a|$'
+    notes:
+    - ''
+    - $0$ and $4$ are in one class modulo $4$ and in two classes modulo $12$.
+    - ''
+    - ''
+    - $-1$ and $4$ are in one class modulo $5$, and $1$ and $4$ are not.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the first, $a + 12k$ and $a$ differ by a multiple of $4$. For the third, $3(a + 4k) = 3a + 12k$. For
+      the fourth, $(a + 4k)^2 = a^2 + 8ak + 16k^2$. The second fails for $0$ and $4$, and the last for $-1$ and $4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.which_rules
+      scope: To be written.
+  - id: ring.residues.classes/forced-modulus
+    marks: {purpose: which-modulus, capability: apply, about: [ring.residues.classes], needs: [], world: integers, load: 2,
+      belief: To make two numbers zero one needs a multiple of both.}
+    form: numbers
+    question: Integers are put into classes that can be added. The two numbers in each row are to lie in the class of $0$,
+      and apart from that as few integers as possible are to be put together. Then two integers are together exactly when
+      their difference is a multiple of $n$. What is $n$?
+    rows:
+    - $12$ and $18$
+    - $10$ and $21$
+    - $8$ and $-20$
+    answer:
+    - 6
+    - 1
+    - 4
+    explanation: 'The class of $0$ contains all sums and differences of its members, and it consists of the multiples of
+      $n$. So $n$ divides both numbers. The greatest common divisor is enough, and it lies in the class: $6 = 18 - 12$,
+      $1 = 21 - 2 \cdot 10$, and $4 = 3 \cdot 8 - 20$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.forced_modulus
+      scope: To be written.
+  - id: ring.residues.classes/last-digit-of-square
+    marks: {purpose: depends-on-the-member, capability: apply, about: [ring.residues.classes], needs: [], world: integers,
+      load: 2, belief: 'If classes can be multiplied, they can also be added.'}
+    form: yesno
+    question: Put two integers together if their squares have the same remainder modulo $7$. Can one *add* these classes
+      by $[a] + [b] = [a + b]$?
+    answer: false
+    explanation: $1$ and $6$ are together, because $36 = 5 \cdot 7 + 1$. But $1 + 1 = 2$ and $1 + 6 = 7$ are not, for their
+      squares $4$ and $49$ leave $4$ and $0$. One can multiply these classes, because $(ab)^2 = a^2 b^2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.last_digit_of_square
+      scope: To be written.
+- name: dividing
+  title: Divide
+  show: 3
+  place: after the claim on fractions
+  note: '*Ask for the common divisor.* If the number shares a divisor greater than $1$ with the modulus, there is no inverse,
+    and something else than zero is sent to zero. If not, look among the multiples of the modulus plus one.'
+  items:
+  - id: ring.residues.classes/fractions-shown
+    marks: {purpose: find-an-inverse, capability: apply, about: [ring.residues.classes], needs: [], world: integers, load: 2,
+      belief: Only integers have a class.}
+    form: numbers
+    question: Which number from $0$ to $999$ stands for the fraction, modulo $1000$?
+    rows:
+    - $-\tfrac13$
+    - $\tfrac19$
+    - $\tfrac1{11}$
+    answer:
+    - 333
+    - 889
+    - 91
+    explanation: $3 \cdot 333 = 999$, which is in the class of $-1$. Next, $9 \cdot 889 = 8001$. Last, $11 \cdot 91 = 1001$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.fractions_shown
+      scope: To be written.
+  - id: ring.residues.classes/who-has-an-inverse
+    marks: {purpose: find-an-inverse, capability: recognise, about: [ring.residues.classes, ring.residues.annihilator],
+      needs: [], world: integers, load: 1, belief: Every number except zero has an inverse.}
+    form: choice
+    many: true
+    question: Which of these numbers have an inverse modulo $1000$?
+    options:
+    - $36$
+    - $77$
+    - $125$
+    - $501$
+    - $999$
+    notes:
+    - $36$ and $1000$ are both even.
+    - ''
+    - $125$ and $1000$ are both divisible by $5$.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The prime numbers that divide $1000$ are $2$ and $5$. A number has an inverse exactly when neither of them
+      divides it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.who_has_an_inverse
+      scope: To be written.
+  - id: ring.residues.classes/two-solutions-only
+    marks: {purpose: product-zero, capability: explain, about: [ring.residues.classes, ring.residues.annihilator], needs: [],
+      world: integers, load: 2, belief: A product is zero only if a factor is zero.}
+    form: fault
+    question: Someone wants all $x$ in $\mathbb{Z}/10$ with $x^2 = x$. Which is the first line that does not follow from
+      what stands before it?
+    lines:
+    - Let $x^2 = x$. Then $x^2 - x = [0]$.
+    - So $x\,(x - [1]) = [0]$.
+    - So $x = [0]$ or $x - [1] = [0]$.
+    - So $x$ is $[0]$ or $[1]$.
+    answer: 2
+    explanation: 'In $\mathbb{Z}/10$ a product can be $[0]$ although no factor is: $[5]\,[4] = [0]$. So $x = [5]$ is a solution
+      too, and so is $x = [6]$, because $[6]\,[5] = [0]$. Modulo a prime number the line would be right.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwelveKeys.lean
+      declaration: Arche.Drills.Items.TwelveKeys.two_solutions_only
+      scope: To be written.

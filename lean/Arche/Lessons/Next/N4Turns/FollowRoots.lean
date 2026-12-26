@@ -2,9 +2,9 @@ import Mathlib
 import Arche.Lessons.CompactSpaces.HeineCantor
 
 /-!
-Steps 2 and 3 of `top.turns.two-nails.proof`: the three roots of `z³ - 3z = w` stay apart on a
-compact set of parameters that avoids `2` and `-2`, and they can be followed over the square and
-along a path in exactly one way.
+`top.turns.follow-roots.proof`: the three roots of `z³ - 3z = w` stay apart on a compact set of
+parameters that avoids `2` and `-2`, and they can be followed along a path and over the square in
+exactly one way.
 -/
 
 open scoped unitInterval
@@ -19,22 +19,19 @@ def cub (z : ℂ) : ℂ := z ^ 3 - 3 * z
 
 @[fun_prop] lemma continuous_cub : Continuous cub := by unfold cub; fun_prop
 
+/-! ### Step 1 -/
+
 /-- The three roots for a number `w`, each as often as it occurs. -/
 lemma three_roots (w : ℂ) : ∃ z₁ z₂ z₃ : ℂ, ∀ z,
     (z - z₁) * (z - z₂) * (z - z₃) = z ^ 3 - 3 * z - w := by
-  obtain ⟨t, ht⟩ := IsAlgClosed.exists_pow_nat_eq (w ^ 2 - 4) (n := 2) (by norm_num)
-  obtain ⟨u, hu⟩ := IsAlgClosed.exists_pow_nat_eq ((w + t) / 2) (n := 3) (by norm_num)
-  have hv : (w + t) / 2 * ((w - t) / 2) = 1 := by linear_combination (-1 / 4) * ht
-  have hu0 : u ≠ 0 := by
-    rintro rfl
-    rw [← hu] at hv
-    norm_num at hv
-  have h1 : (u + u⁻¹) ^ 3 - 3 * (u + u⁻¹) = w := by
-    have h3 : u⁻¹ ^ 3 = (w - t) / 2 := by
-      rw [inv_pow, hu]; exact inv_eq_of_mul_eq_one_right hv
-    have h4 : u * u⁻¹ = 1 := mul_inv_cancel₀ hu0
-    linear_combination hu + h3 + 3 * (u + u⁻¹) * h4
-  generalize u + u⁻¹ = x at h1
+  -- the fundamental theorem of algebra gives one root `x`
+  obtain ⟨x, hx⟩ := IsAlgClosed.exists_root
+    (Polynomial.X ^ 3 - Polynomial.C 3 * Polynomial.X - Polynomial.C w : Polynomial ℂ) (by
+      have : (Polynomial.X ^ 3 - Polynomial.C 3 * Polynomial.X - Polynomial.C w :
+        Polynomial ℂ).degree = 3 := by compute_degree!
+      rw [this]; norm_num)
+  have h1 : x ^ 3 - 3 * x - w = 0 := by simpa using hx
+  -- the other two are the roots of `z² + xz + x² - 3`
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (12 - 3 * x ^ 2) (n := 2) (by norm_num)
   refine ⟨x, (-x + s) / 2, (-x - s) / 2, fun z => ?_⟩
   linear_combination (-(z - x) / 4) * hs - h1
@@ -43,19 +40,44 @@ lemma three_roots (w : ℂ) : ∃ z₁ z₂ z₃ : ℂ, ∀ z,
 lemma discriminant {w z₁ z₂ z₃ : ℂ}
     (h : ∀ z, (z - z₁) * (z - z₂) * (z - z₃) = z ^ 3 - 3 * z - w) :
     (z₁ - z₂) ^ 2 * (z₂ - z₃) ^ 2 * (z₃ - z₁) ^ 2 = 27 * (4 - w ^ 2) := by
-  have a := h 0
-  have b := h 1
-  have c := h (-1)
-  have s1 : z₁ + z₂ + z₃ = 0 := by linear_combination a - b / 2 - c / 2
-  have s2 : z₁ * z₂ + z₂ * z₃ + z₃ * z₁ = -3 := by linear_combination b / 2 - c / 2
-  have s3 : w = z₁ * z₂ * z₃ := by linear_combination a
-  have e3 : z₃ = -z₁ - z₂ := by linear_combination s1
-  subst e3
-  have q : z₁ ^ 2 + z₁ * z₂ + z₂ ^ 2 = 3 := by linear_combination -s2
-  rw [s3]
-  -- `-4p³ - 27w²` for the coefficient `p` with `p = -3`.
-  have p3 : 4 * (z₁ ^ 2 + z₁ * z₂ + z₂ ^ 2) ^ 3 = 4 * 3 ^ 3 := by rw [q]
-  linear_combination p3
+  have s1 : z₁ + z₂ + z₃ = 0 := by linear_combination h 0 - h 1 / 2 - h (-1) / 2
+  have s2 : z₁ * z₂ + z₂ * z₃ + z₃ * z₁ = -3 := by linear_combination h 1 / 2 - h (-1) / 2
+  -- the difference of the other two roots besides `x`
+  have pair {x y z : ℂ} (t1 : x + y + z = 0) (t2 : x * y + y * z + z * x = -3) :
+      (y - z) ^ 2 = 3 * (2 - x) * (2 + x) := by
+    linear_combination (y + z - x) * t1 - 4 * (t2 - x * t1)
+  have d1 := pair s1 s2
+  have d2 := pair (x := z₂) (y := z₃) (z := z₁) (by linear_combination s1)
+    (by linear_combination s2)
+  have d3 := pair (x := z₃) (y := z₁) (z := z₂) (by linear_combination s1)
+    (by linear_combination s2)
+  -- put `2` and `-2` for `z`
+  have m : (2 - z₁) * (2 - z₂) * (2 - z₃) = 2 - w := by linear_combination h 2
+  have q : (2 + z₁) * (2 + z₂) * (2 + z₃) = 2 + w := by linear_combination -h (-2)
+  rw [d1, d2, d3]
+  linear_combination 27 * ((2 + z₁) * (2 + z₂) * (2 + z₃)) * m + 27 * (2 - w) * q
+
+/-- The number `27(4 - w²)` is not `0` for `w ≠ 2, -2`. -/
+lemma discriminant_ne {w : ℂ} (h2 : w ≠ 2) (h2' : w ≠ -2) : 27 * (4 - w ^ 2) ≠ 0 := by
+  refine mul_ne_zero (by norm_num) fun h => ?_
+  have : (w - 2) * (w + 2) = 0 := by linear_combination -h
+  rcases mul_eq_zero.mp this with h | h
+  · exact h2 (sub_eq_zero.mp h)
+  · exact h2' (eq_neg_of_add_eq_zero_left h)
+
+/-- Part (a): for `w ≠ 2, -2` the equation has three different roots. -/
+lemma three_different {w : ℂ} (h2 : w ≠ 2) (h2' : w ≠ -2) : {z : ℂ | cub z = w}.ncard = 3 := by
+  obtain ⟨z₁, z₂, z₃, h⟩ := three_roots w
+  have d := discriminant_ne h2 h2'
+  rw [← discriminant h] at d
+  refine Set.ncard_eq_three.mpr ⟨z₁, z₂, z₃, ?_, ?_, ?_, ?_⟩
+  · rintro rfl; simp at d
+  · rintro rfl; simp at d
+  · rintro rfl; simp at d
+  · ext z
+    change cub z = w ↔ z = z₁ ∨ z = z₂ ∨ z = z₃
+    rw [← sub_eq_zero, show cub z - w = _ from (h z).symm]
+    simp [sub_eq_zero, or_assoc]
 
 /-- The roots are bounded: `|z| ≥ 2` gives `|w| ≥ |z|`. -/
 lemma bounded {w z : ℂ} (h : cub z = w) : ‖z‖ ≤ max 2 ‖w‖ := by
@@ -80,7 +102,7 @@ lemma one_pair {μ B x y t : ℝ} (hB : 0 < B) (hx : 0 ≤ x) (hy : 0 ≤ y)
   calc x ^ 2 * y ^ 2 * t ^ 2 ≤ x ^ 2 * (2 * B) ^ 2 * (2 * B) ^ 2 := by gcongr
     _ = x ^ 2 * (2 * B) ^ 4 := by ring
 
-/-- Step 2 of `top.turns.two-nails.proof`. Over a compact space `K` the three roots have distances
+/-- Part (a). Over a compact space `K` the three roots have distances
 of at least some `δ > 0` from each other. -/
 theorem roots_apart {K : Type*} [TopologicalSpace K] [CompactSpace K] (w : C(K, X)) :
     ∃ δ > 0, ∀ p, ∃ z₁ z₂ z₃ : ℂ,
@@ -91,12 +113,7 @@ theorem roots_apart {K : Type*} [TopologicalSpace K] [CompactSpace K] (w : C(K, 
   have cD : ContinuousOn D Set.univ :=
     (continuous_const.mul (continuous_const.sub (cw.pow 2))).norm.continuousOn
   have pD : ∀ p ∈ Set.univ, (0 : ℝ) < D p := by
-    intro p _
-    refine norm_pos_iff.mpr (mul_ne_zero (by norm_num) fun h => ?_)
-    have : ((w p).1 - 2) * ((w p).1 + 2) = 0 := by linear_combination -h
-    rcases mul_eq_zero.mp this with h | h
-    · exact (w p).2.1 (sub_eq_zero.mp h)
-    · exact (w p).2.2 (eq_neg_of_add_eq_zero_left h)
+    exact fun p _ => norm_pos_iff.mpr (discriminant_ne (w p).2.1 (w p).2.2)
   obtain ⟨μ, hμ, hm⟩ := IsCompact.exists_forall_le' isCompact_univ cD pD
   obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn
     (f := fun p : K => (w p).1) cw.continuousOn
@@ -140,6 +157,8 @@ lemma apart {K : Type*} [TopologicalSpace K] [CompactSpace K] (w : C(K, X)) :
     | (exfalso; linarith)
     | (exfalso; rw [norm_sub_rev] at hd; linarith)
 
+/-! ### Step 2 -/
+
 /-- If the parameters differ by less than `ρ³`, some root for `w` is nearer than `ρ` to `z`. -/
 lemma neighbour {z w : ℂ} {ρ : ℝ} (hρ : 0 < ρ) (h : ‖cub z - w‖ < ρ ^ 3) :
     ∃ r, cub r = w ∧ ‖r - z‖ < ρ := by
@@ -158,20 +177,7 @@ lemma neighbour {z w : ℂ} {ρ : ℝ} (hρ : 0 < ρ) (h : ‖cub z - w‖ < ρ 
     rw [show ρ ^ 3 = ρ * ρ * ρ by ring]; gcongr
   linarith
 
-/-- The points where two continuous choices of a root agree are all points or none. -/
-lemma follow_unique {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [PreconnectedSpace Y]
-    (w : C(Y, X)) {Z Z' : Y → ℂ} (hZ : Continuous Z) (hZ' : Continuous Z')
-    (h : ∀ p, cub (Z p) = w p) (h' : ∀ p, cub (Z' p) = w p) {p₀ : Y} (h₀ : Z p₀ = Z' p₀) :
-    Z = Z' := by
-  obtain ⟨δ, hδ, ha⟩ := apart w
-  have closed : IsClosed {p | Z p = Z' p} := isClosed_eq hZ hZ'
-  have same : {p | Z p = Z' p} = {p | ‖Z p - Z' p‖ < δ} := by
-    ext p
-    exact ⟨fun e => by simpa [show Z p = Z' p from e] using hδ, ha p _ _ (h p) (h' p)⟩
-  have op : IsOpen {p | Z p = Z' p} := by
-    rw [same]; exact isOpen_lt (by fun_prop) continuous_const
-  have all := (show IsClopen {p | Z p = Z' p} from ⟨closed, op⟩).eq_univ ⟨p₀, h₀⟩
-  exact funext fun p => (all ▸ Set.mem_univ p : p ∈ {p | Z p = Z' p})
+/-! ### Step 3 -/
 
 /-- One step: from the root at the time `u` to its neighbour at the time `v`. -/
 lemma step {Y : Type*} [TopologicalSpace Y] {δ : ℝ} (hδ : 0 < δ) {f g : Y → ℂ}
@@ -205,7 +211,51 @@ lemma step {Y : Type*} [TopologicalSpace Y] {δ : ℝ} (hδ : 0 < δ) {f g : Y �
   rw [← e]
   exact hd.trans_le (min_le_left _ _)
 
-/-- Step 3 of `top.turns.two-nails.proof`, for the square. -/
+/-! ### Step 4 -/
+
+/-- The segment from `x` to `y` in the unit interval. -/
+def seg (x y : I) : C(I, I) :=
+  ⟨fun t => ⟨(1 - (t : ℝ)) * x + t * y,
+    convex_Icc (0 : ℝ) 1 x.2 y.2 (sub_nonneg.2 t.2.2) t.2.1 (by ring)⟩, by fun_prop⟩
+
+@[simp] lemma seg_zero (x y : I) : seg x y 0 = x := by ext; simp [seg]
+@[simp] lemma seg_one (x y : I) : seg x y 1 = y := by ext; simp [seg]
+
+/-- Two continuous choices of a root that agree at the beginning of a segment `s` agree at its end:
+their distance is `0` or at least `δ` at each place, and it takes no value between. -/
+lemma follow_along {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
+    (w : C(Y, X)) {Z Z' : Y → ℂ} (hZ : Continuous Z) (hZ' : Continuous Z')
+    (h : ∀ p, cub (Z p) = w p) (h' : ∀ p, cub (Z' p) = w p) (s : C(I, Y))
+    (h₀ : Z (s 0) = Z' (s 0)) : Z (s 1) = Z' (s 1) := by
+  obtain ⟨δ, hδ, ha⟩ := apart w
+  by_contra hne
+  have far : δ ≤ ‖Z (s 1) - Z' (s 1)‖ :=
+    not_lt.mp fun hd => hne (ha _ _ _ (h _) (h' _) hd)
+  obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge
+    (f := fun t => ‖Z (s t) - Z' (s t)‖) (c := δ / 2) (by fun_prop)
+    ⟨0, by simp only [h₀, sub_self, norm_zero]; positivity⟩ ⟨1, by linarith⟩
+  have ht : ‖Z (s t) - Z' (s t)‖ = δ / 2 := ht
+  have e := ha _ _ _ (h (s t)) (h' (s t)) (by rw [ht]; linarith)
+  rw [e, sub_self, norm_zero] at ht
+  linarith
+
+/-- Two continuous choices of a root along a path that agree at one place `p₀` are equal. -/
+lemma follow_unique (w : C(I, X)) {Z Z' : I → ℂ} (hZ : Continuous Z) (hZ' : Continuous Z')
+    (h : ∀ p, cub (Z p) = w p) (h' : ∀ p, cub (Z' p) = w p) {p₀ : I} (h₀ : Z p₀ = Z' p₀) :
+    Z = Z' :=
+  funext fun q => by simpa using follow_along w hZ hZ' h h' (seg p₀ q) (by simpa using h₀)
+
+/-- The same over the square. -/
+lemma follow_unique_square (w : C(I × I, X)) {Z Z' : I × I → ℂ} (hZ : Continuous Z)
+    (hZ' : Continuous Z') (h : ∀ p, cub (Z p) = w p) (h' : ∀ p, cub (Z' p) = w p)
+    {p₀ : I × I} (h₀ : Z p₀ = Z' p₀) : Z = Z' :=
+  funext fun q => by
+    simpa using follow_along w hZ hZ' h h' ((seg p₀.1 q.1).prodMk (seg p₀.2 q.2))
+      (by simpa using h₀)
+
+/-! ### Parts (b) and (c) -/
+
+/-- Part (c): Step 3 gives the map over the square, and Step 4 says that it is the only one. -/
 theorem follow_square (w : C(I × I, X)) (z₀ : ℂ) (h₀ : cub z₀ = w (0, 0)) :
     ∃! Z : C(I × I, ℂ), Z (0, 0) = z₀ ∧ ∀ p, cub (Z p) = w p := by
   obtain ⟨δ, hδ, ha⟩ := apart w
@@ -250,9 +300,9 @@ theorem follow_square (w : C(I × I, X)) (z₀ : ℂ) (h₀ : cub z₀ = w (0, 0
   have hZ' (q) : cub (Z q) = w q := by rw [hZ]; simp [m, tN]
   refine ⟨⟨Z, cZ⟩, ⟨hz, hZ'⟩, fun Z' h' => ?_⟩
   exact ContinuousMap.coe_injective
-    (follow_unique w Z'.continuous cZ h'.2 hZ' (h'.1.trans hz.symm))
+    (follow_unique_square w Z'.continuous cZ h'.2 hZ' (h'.1.trans hz.symm))
 
-/-- Step 3 of `top.turns.two-nails.proof`, for a path. -/
+/-- Part (b), from the map over the square for `(s,t) ↦ w(s)`. -/
 theorem follow_path (w : C(I, X)) (z₀ : ℂ) (h₀ : cub z₀ = w 0) :
     ∃! Z : C(I, ℂ), Z 0 = z₀ ∧ ∀ s, cub (Z s) = w s := by
   obtain ⟨Z, ⟨hz, hZ⟩, -⟩ := follow_square ⟨fun p => w p.1, by fun_prop⟩ z₀ h₀
@@ -260,5 +310,26 @@ theorem follow_path (w : C(I, X)) (z₀ : ℂ) (h₀ : cub z₀ = w 0) :
   exact ContinuousMap.coe_injective
     (follow_unique w (p₀ := 0) Z'.continuous (by fun_prop) h'.2 (fun s => hZ (s, 0))
       (h'.1.trans hz.symm))
+
+/-- Certifies `top.turns.follow-roots.proof`, for the equation `z³ - 3z = w` and the space `X`, the
+plane without `2` and `-2`. (a) There are three different roots for `w ≠ 2, -2`, and over a compact
+space different roots for the same point have distances of at least some `δ > 0`. (b) Along a path in
+`X` each root for the first point can be followed in exactly one way. (c) The same over the square,
+beginning at the corner `(0,0)`. -/
+theorem follow_roots :
+    -- (a)
+    ((∀ w : ℂ, w ≠ 2 → w ≠ -2 → {z : ℂ | z ^ 3 - 3 * z = w}.ncard = 3) ∧
+      ∀ (K : Type*) [TopologicalSpace K] [CompactSpace K] (w : C(K, X)),
+        ∃ δ > 0, ∀ p, ∀ z z' : ℂ, z ^ 3 - 3 * z = w p → z' ^ 3 - 3 * z' = w p → z ≠ z' →
+          δ ≤ ‖z - z'‖) ∧
+    -- (b)
+    (∀ (w : C(I, X)) (z₀ : ℂ), z₀ ^ 3 - 3 * z₀ = w 0 →
+      ∃! Z : C(I, ℂ), Z 0 = z₀ ∧ ∀ s, Z s ^ 3 - 3 * Z s = w s) ∧
+    -- (c)
+    ∀ (w : C(I × I, X)) (z₀ : ℂ), z₀ ^ 3 - 3 * z₀ = w (0, 0) →
+      ∃! Z : C(I × I, ℂ), Z (0, 0) = z₀ ∧ ∀ p, Z p ^ 3 - 3 * Z p = w p := by
+  refine ⟨⟨fun w => three_different, fun K _ _ w => ?_⟩, follow_path, follow_square⟩
+  obtain ⟨δ, hδ, ha⟩ := apart w
+  exact ⟨δ, hδ, fun p z z' hz hz' hne => not_lt.mp fun hd => hne (ha p z z' hz hz' hd)⟩
 
 end Arche.Lessons.Next.N4Turns.FollowRoots

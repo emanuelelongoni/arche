@@ -6,7 +6,8 @@ import Arche.Lessons.Loops.TopologicalGroup
 import Arche.Lessons.Next.N4Turns.FollowRoots
 
 /-!
-`top.turns.two-nails.proof`, Steps 1, 4, 5 and 6. Steps 2 and 3 are in `FollowRoots.lean`.
+`top.turns.two-nails.proof`, Steps 1 to 4. That roots can be followed in exactly one way is
+`top.turns.follow-roots`, certified in `FollowRoots.lean`.
 -/
 
 open scoped unitInterval
@@ -176,7 +177,7 @@ lemma among {w x y z u : ℂ} (hx : cub x = w) (hy : cub y = w) (hz : cub z = w)
     linear_combination hu - hx + (x - u) * q1
   simpa [sub_eq_zero] using this
 
-/-! ### Step 4 -/
+/-! ### Step 2 -/
 
 /-- `a(1-s)` is the conjugate of `a(s)`. -/
 lemma a_symm (s : I) : (a (σ s)).1 = conj (a s).1 := by
@@ -243,8 +244,8 @@ lemma a_half : (a half).1 = 4 := by
   rw [a_apply, show ((half : I) : ℝ) = 1 / 2 from rfl, this]
   norm_num
 
-/-- Step 4. Along `a` the root `√3` returns, and `0` and `-√3` are exchanged. -/
-theorem step4 : Leads a r r ∧ Leads a 0 (-r) ∧ Leads a (-r) 0 := by
+/-- Step 2. Along `a` the root `√3` returns, and `0` and `-√3` are exchanged. -/
+theorem along_a : Leads a r r ∧ Leads a 0 (-r) ∧ Leads a (-r) 0 := by
   have begins {z₀ : ℂ} (h : cub z₀ = 0) : ∃ Z : C(I, ℂ), Z 0 = z₀ ∧ ∀ s, cub (Z s) = a s :=
     (follow_path a.toContinuousMap z₀ (h.trans (congrArg Subtype.val a.source).symm)).exists
   have ends {Z : C(I, ℂ)} (h : ∀ s, cub (Z s) = a s) : Z 1 = 0 ∨ Z 1 = r ∨ Z 1 = -r :=
@@ -316,7 +317,7 @@ theorem step4 : Leads a r r ∧ Leads a 0 (-r) ∧ Leads a (-r) 0 := by
     · exact absurd (z1.trans h.symm) (apart 1)
   exact ⟨⟨x, x0, x1, hx⟩, ⟨z, z0, z1, hz⟩, ⟨y, y0, y1, hy⟩⟩
 
-/-! ### Step 5 -/
+/-! ### Step 3 -/
 
 /-- `b(s) = -a(s)`, and if `z` is a root for `w`, then `-z` is a root for `-w`. -/
 lemma mirror {z z' : ℂ} (h : Leads a z z') : Leads b (-z) (-z') := by
@@ -327,18 +328,18 @@ lemma mirror {z z' : ℂ} (h : Leads a z z') : Leads b (-z) (-z') := by
 
 /-- Along `b` the root `-√3` returns, and `0` and `√3` are exchanged. -/
 theorem leads_b : Leads b (-r) (-r) ∧ Leads b 0 r ∧ Leads b r 0 := by
-  obtain ⟨h1, h2, h3⟩ := step4
+  obtain ⟨h1, h2, h3⟩ := along_a
   exact ⟨mirror h1, by simpa using mirror h2, by simpa using mirror h3⟩
 
 /-- Along `γ` the root that begins at `√3` ends at `-√3`. -/
 lemma leads_γ : Leads γ r (-r) :=
-  ((step4.1.trans leads_b.2.2).trans step4.2.2.symm).trans leads_b.1.symm
+  ((along_a.1.trans leads_b.2.2).trans along_a.2.2.symm).trans leads_b.1.symm
 
 /-- A continuous choice of a root for the constant loop is constant. -/
 lemma side {Z : I → ℂ} (cZ : Continuous Z) (h : ∀ s, cub (Z s) = 0) (s t : I) : Z s = Z t :=
   congrFun (follow_unique (ContinuousMap.const I O) cZ continuous_const h (fun _ => h t) rfl) s
 
-/-- The square of Step 3 for a homotopy with fixed ends between loops at `0`: the first
+/-- The map of `follow_square` for a homotopy with fixed ends between loops at `0`: the first
 coordinate is the place on the loop, the second one the time of the homotopy. -/
 lemma film {α β : Path O O} (H : α.Homotopy β) {z₀ : ℂ} (h₀ : cub z₀ = 0) :
     ∃ Z : C(I × I, ℂ), Z (0, 0) = z₀ ∧ ∀ s t, cub (Z (s, t)) = H (t, s) := by
@@ -381,7 +382,7 @@ lemma loops_commute (h : ∀ x y : FundamentalGroup Y o, x * y = y * x) (α β :
 theorem not_commutative : ¬ ∀ x y : FundamentalGroup X O, x * y = y * x :=
   fun h => γ_not_trivial (commutator (loops_commute h a b))
 
-/-! ### Step 6 -/
+/-! ### Step 4 -/
 
 lemma pathConnected : PathConnectedSpace X := by
   have h := (Set.toFinite ({2, -2} : Set ℂ)).countable.isPathConnected_compl_of_one_lt_rank
@@ -411,7 +412,8 @@ lemma pull_back {G : Type*} [TopologicalSpace G] (h : Y ≃ₜ G) {α β : Path 
   have := H.eq_fst t hs
   simp [this]
 
-theorem step6 (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+/-- Step 4. -/
+theorem not_a_group (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     IsEmpty (X ≃ₜ G) := by
   refine ⟨fun h => γ_not_trivial (commutator (pull_back h ?_))⟩
   have := pathConnected
@@ -429,6 +431,6 @@ theorem two_nails :
       (γ.map intoB.continuous).Homotopic (Path.refl _)) ∧
     (¬ γ.Homotopic (Path.refl O) ∧ ¬ ∀ x y : FundamentalGroup X O, x * y = y * x) ∧
     ∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G], IsEmpty (X ≃ₜ G) :=
-  ⟨step1, ⟨γ_not_trivial, not_commutative⟩, fun G => step6 G⟩
+  ⟨step1, ⟨γ_not_trivial, not_commutative⟩, fun G => not_a_group G⟩
 
 end Arche.Lessons.Next.N4Turns.TwoNails

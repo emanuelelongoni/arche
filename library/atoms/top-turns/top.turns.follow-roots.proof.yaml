@@ -17,9 +17,9 @@ body: |-
 
   *Step 2.* Take $\delta$ as in (a). If $z$ is a root for $w(p)$ and $|w(p)-w(q)|<(\frac\delta4)^3$, then exactly one root for $w(q)$ has a distance less than $\frac\delta2$ from $z$, and this distance is less than $\frac\delta4$. Let $z_1,z_2,z_3$ be the roots for $w(q)$. Then
   $$(z-z_1)(z-z_2)(z-z_3)=z^3-3z-w(q)=w(p)-w(q).$$
-  So some $z_j$ has a distance less than $\frac\delta4$ from $z$. The others have a distance of at least $\delta$ from $z_j$, so more than $\frac\delta2$ from $z$. Call $z_j$ the neighbour of $z$ at $q$.
+  So some $z_j$ has at most the distance $|w(p)-w(q)|^{1/3}<\frac\delta4$ from $z$. The others have a distance of at least $\delta$ from $z_j$, so more than $\frac\delta2$ from $z$. Call $z_j$ the neighbour of $z$ at $q$.
 
-  *Step 3.* In (c) there is such a map $Z$. By [[top.compact.heine-cantor]] there is $N$ such that $|w(p)-w(q)|<(\frac\delta4)^3$ if the distance of $p$ and $q$ is at most $\frac2N$. For $q\in[0,1]^2$ let $Z_0(q)=z_0$, and for $k=1,\dots,N$ let $Z_k(q)$ be the neighbour of $Z_{k-1}(q)$ at $\frac kNq$. Each $Z_k$ is continuous. For if $q'$ is near $q$, then $Z_{k-1}(q')$ is near $Z_{k-1}(q)$, and the neighbour of $Z_k(q)$ at $\frac kNq'$ is near $Z_k(q)$. So the distance of this root from $Z_{k-1}(q')$ is less than $\frac\delta2$, and it is $Z_k(q')$. Let $Z=Z_N$. For $q=(0,0)$ all points $\frac kNq$ are $(0,0)$, and the neighbour of $z_0$ there is $z_0$ itself. So $Z(0,0)=z_0$. For (b) use the map $(s,t)\mapsto w(s)$ and take $Z(s,0)$.
+  *Step 3.* In (c) there is such a map $Z$. By [[top.compact.heine-cantor]] there is $N$ such that $|w(p)-w(q)|<(\frac\delta4)^3$ if the distance of $p$ and $q$ is at most $\frac2N$. For $q\in[0,1]^2$ let $Z_0(q)=z_0$, and for $k=1,\dots,N$ let $Z_k(q)$ be the neighbour of $Z_{k-1}(q)$ at $\frac kNq$. Each $Z_k$ is continuous. For if $q'\to q$, then $Z_{k-1}(q')\to Z_{k-1}(q)$ by induction. The neighbour of $Z_k(q)$ at $\frac kNq'$ has at most the distance $|w(\frac kNq)-w(\frac kNq')|^{1/3}$ from $Z_k(q)$, which tends to $0$. So for $q'$ near $q$ the distance of this root from $Z_{k-1}(q')$ is less than $\frac\delta2$, and it is $Z_k(q')$. Let $Z=Z_N$. For $q=(0,0)$ all points $\frac kNq$ are $(0,0)$, and the neighbour of $z_0$ there is $z_0$ itself. So $Z(0,0)=z_0$. For (b) use the map $(s,t)\mapsto w(s)$ and take $Z(s,0)$.
 
   *Step 4.* There is only one such map. Let $Z$ and $Z'$ be two of them, and let $q$ be a point of the interval or the square. Along the segment from the first point to $q$ the distance $|Z-Z'|$ is continuous, it is $0$ or at least $\delta$ at each place, and it begins with $0$. By [[ana.cont.intermediate]] it is always $0$. $\blacksquare$
 source:
@@ -61,3 +61,11 @@ steps:
   title: Only one way
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Turns/FollowRoots.lean
+  declaration: Arche.Lessons.Next.N4Turns.FollowRoots.follow_roots
+  scope: 'Parts (a), (b) and (c) for z³-3z = w, by the four steps of the prose: the bound δ from the product of
+    the squares of the differences 27(4-w²), the neighbour of a root, the way from (0,0) in N small steps with Heine–Cantor
+    from Archē''s certificate, and uniqueness along a segment by the intermediate value theorem. In (a) the compact
+    space K is arbitrary and may be empty. In Step 1 the fundamental theorem of algebra gives one root, and the
+    other two come from the quadratic equation z²+z₁z+z₁²-3 = 0.'

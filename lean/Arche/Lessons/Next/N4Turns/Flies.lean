@@ -328,9 +328,9 @@ theorem polygon_contracts (hn : 3 ≤ n) {F : Set (E n)} (hF : F.Finite)
   · exact Subtype.ext (by simp)
   · exact Subtype.ext (by simp)
 
-/-- Step 3: `U` is simply connected. For the path from `u` to `v` over `q` the point `q` is chosen
-so that no point of `F` lies on the segments from `u` and from `v` to `q`; the segment from `u` to
-`v` itself may contain points of `F`. -/
+/-- Step 3: `U` is simply connected. For the path from `u` to `v` over `q` the point `q` of the
+curve lies on none of the lines through a point of `F` and one of the points `u`, `v`. This is Step 2
+for the two segments that consist of `u` alone and of `v` alone. -/
 theorem partC (hn : 3 ≤ n) {F : Set (E n)} (hF : F.Finite) : Simply (Fᶜ : Set (E n)) := by
   constructor
   · intro x y

@@ -89,9 +89,9 @@ lemma perm_a : perm a = names.permCongr (Equiv.swap 0 2) := by
   obtain ⟨i, rfl⟩ := names.surjective z
   rw [Equiv.permCongr_apply, Equiv.symm_apply_apply]
   fin_cases i
-  · exact perm_eq (z := x₀) (z' := x₂) step4.2.1
-  · exact perm_eq (z := x₁) (z' := x₁) step4.1
-  · exact perm_eq (z := x₂) (z' := x₀) step4.2.2
+  · exact perm_eq (z := x₀) (z' := x₂) along_a.2.1
+  · exact perm_eq (z := x₁) (z' := x₁) along_a.1
+  · exact perm_eq (z := x₂) (z' := x₀) along_a.2.2
 
 /-- `b` exchanges `0` and `√3`. -/
 lemma perm_b : perm b = names.permCongr (Equiv.swap 0 1) := by
@@ -159,9 +159,9 @@ lemma around_a : around a = 1 := by
 lemma perm_aa : perm (a.trans a) = Equiv.refl Roots := by
   ext1 z
   rcases each z with rfl | rfl | rfl
-  · exact perm_eq (step4.2.1.trans step4.2.2)
-  · exact perm_eq (step4.1.trans step4.1)
-  · exact perm_eq (step4.2.2.trans step4.2.1)
+  · exact perm_eq (along_a.2.1.trans along_a.2.2)
+  · exact perm_eq (along_a.1.trans along_a.1)
+  · exact perm_eq (along_a.2.2.trans along_a.2.1)
 
 lemma aa_not_trivial : ¬ (a.trans a).Homotopic (Path.refl O) := fun h => by
   have := around_homotopic h
@@ -179,7 +179,7 @@ lemma around_b : around b = 0 := by
 
 /-- Both loops of (c) fix `0` and exchange `√3` and `-√3`. -/
 lemma same_perm : perm ((a.trans b).trans a) = perm ((b.trans a).trans b) := by
-  obtain ⟨a1, a0, a2⟩ := step4
+  obtain ⟨a1, a0, a2⟩ := along_a
   obtain ⟨b2, b0, b1⟩ := leads_b
   ext1 z
   rcases each z with rfl | rfl | rfl

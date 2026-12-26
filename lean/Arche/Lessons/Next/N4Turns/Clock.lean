@@ -1,6 +1,5 @@
 import Mathlib
 import Arche.Lessons.Next.N4Turns.CircleIntegers
-import Arche.Lessons.Next.N4Turns.Coincidences
 
 /-!
 The hands of a clock. The time runs from `0` to `1` in twelve hours, and `e t` is the direction after
@@ -10,7 +9,7 @@ The hands of a clock. The time runs from `0` to `1` in twelve hours, and `e t` i
 open scoped unitInterval Real
 noncomputable section
 namespace Arche.Lessons.Next.N4Turns.Clock
-open Arche.Lessons.Loops Lifting Degree CircleIntegers
+open Arche.Lessons.Loops Lifting CircleIntegers
 
 lemma same_direction (x y : ℝ) : e x = e y ↔ ∃ n : ℤ, y - x = n := by
   rw [← integral,esub,div_eq_one,eq_comm]
@@ -50,34 +49,47 @@ lemma partA : {s : ℝ | 0 ≤ s ∧ s < 1 ∧ e s = e (12 * s)}.encard = 11 := 
     have : (i:ℝ) = j := by linarith
     exact_mod_cast this
 
-/-- Step 2: a closed movement of a hand is a map of the circle. -/
-lemma asMap (H : Path (1:Circle) 1) : ∃ f : C(Circle,Circle), (∀ s, f (lap s) = H s) ∧
-    degree f = deg H := by
-  obtain ⟨f,hf⟩ := descend lap clap onto H H.continuous
-    (ends H (H.target.trans H.source.symm))
-  exact ⟨f,hf,degree_eq f H (fun s => (hf s).symm)⟩
+/-- Step 2: the lift of the movement of a hand from the 12 to the 12. It begins with `0`, and it ends
+with the number of the rounds. -/
+lemma rounds (H : Path (1:Circle) 1) : ∃ h : C(I,ℝ), h 0 = 0 ∧ h 1 = deg H ∧ ∀ s, e (h s) = H s := by
+  obtain ⟨h,⟨h0,hh⟩,-⟩ := smallSteps H.toContinuousMap 0 (e0.trans H.source.symm)
+  have d := deg_eq H h.continuous hh
+  exact ⟨h,h0,by linarith,hh⟩
 
 /-- Step 2. -/
 lemma partB (hour minute : Path (1:Circle) 1) (h1 : deg hour = 1) (h12 : deg minute = 12) :
     11 ≤ {s : I | s ≠ 1 ∧ hour s = minute s}.encard := by
-  obtain ⟨f,hf,df⟩ := asMap hour
-  obtain ⟨g,hg,dg⟩ := asMap minute
-  -- they agree at 11 points of the circle at least
-  have points := Coincidences.coincidences.1 f g
-  rw [df,dg,h1,h12] at points
-  -- each point of the circle belongs to a time before the end
-  have time (z : Circle) : ∃ s : I, s ≠ 1 ∧ lap s = z := by
-    obtain ⟨s,rfl⟩ := onto z
-    by_cases h : s = 1
-    · exact ⟨0,zero_ne_one,by rw [h,lap0,lap1]⟩
-    · exact ⟨s,h,rfl⟩
-  choose t t1 ht using time
-  refine le_trans ?_ (Set.encard_le_encard_of_injOn (s := {z | f z = g z}) (f := t) ?_ ?_)
-  · exact points
-  · intro z hz
-    exact ⟨t1 z,by rw [← hf,← hg,ht]; exact hz⟩
-  · intro z _ w _ h
-    rw [← ht z,← ht w,h]
+  obtain ⟨h,a0,a1,ha⟩ := rounds hour
+  obtain ⟨m,b0,b1,hb⟩ := rounds minute
+  rw [h1] at a1
+  rw [h12] at b1
+  -- `m - h` goes from `0` to `11`, so it takes each of the values `0, 1, …, 10`
+  have value (k : Fin 11) : ∃ s : I, m s - h s = (k.val:ℝ) := by
+    have hk : (k.val:ℝ) ≤ 11 := by exact_mod_cast k.2.le
+    exact mem_range_of_exists_le_of_exists_ge (f := fun s => m s - h s) (by fun_prop)
+      ⟨0,by simp [a0,b0]⟩ ⟨1,by simp only [a1,b1]; push_cast; linarith⟩
+  choose t ht using value
+  -- these times are different
+  have inj : Function.Injective t := by
+    intro i j hij
+    have := (ht i).symm.trans ((by rw [hij] : m (t i) - h (t i) = m (t j) - h (t j)).trans (ht j))
+    exact Fin.ext (by exact_mod_cast this)
+  have sub : Set.range t ⊆ {s : I | s ≠ 1 ∧ hour s = minute s} := by
+    rintro _ ⟨k,rfl⟩
+    constructor
+    · -- at the end the value is `11`
+      intro hk
+      have v := ht k
+      rw [hk,a1,b1] at v
+      have : (k.val:ℝ) < 11 := by exact_mod_cast k.2
+      push_cast at v
+      linarith
+    · rw [← ha,← hb]
+      exact (same_direction _ _).mpr ⟨k.val,by rw [ht]; simp⟩
+  have count : (Set.range t).encard = 11 := by
+    rw [← Set.image_univ,inj.encard_image,Set.encard_univ]
+    simp
+  exact count ▸ Set.encard_le_encard sub
 
 /-- Step 3. -/
 lemma partC (s : ℝ) (h0 : 0 ≤ s) (h1 : s ≤ 1) :

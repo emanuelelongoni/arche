@@ -10,7 +10,7 @@ degree `0` around each of the two missing points and is not homotopic to a const
 open scoped unitInterval
 noncomputable section
 namespace Arche.Lessons.Next.N4Turns.FalseZeroWinding
-open Arche.Lessons.Loops FollowRoots TwoNails CircleIntegers
+open Arche.Lessons.Loops Lifting FollowRoots TwoNails CircleIntegers
 
 /-- The map `w ↦ (w - p) / |w - p|` from the plane without `p` to the circle. -/
 def direction (p : ℂ) : C(Without p, Circle) where
@@ -55,15 +55,21 @@ lemma turns_commutator (α β : Path o o) :
   rw [turns_trans, turns_trans, turns_trans, turns_symm, turns_symm]
   ring
 
-/-- What is true: with one missing point the degree decides. The direction is deformed as in the
-circle, and at the same time the distance from `p` goes to its first value. -/
+/-- What is true: with one missing point the degree decides. With `α(s) - p = ρ(s) e(θ(s))` and the
+degree `0` we have `θ(1) = θ(0)`, and `ρ` and `θ` are averaged with their first values. -/
 theorem one_point (α : Path o o) (h : turns α = 0) : α.Homotopic (Path.refl o) := by
-  obtain ⟨K⟩ := step3' (α.map (direction p).continuous)
-    ((Path.refl o).map (direction p).continuous) (h.trans turns_refl.symm)
+  let θ := lift (α.map (direction p).continuous)
+  have hθ (s) : e (θ s) = direction p (α s) := e_lift _ s
+  have θ1 : θ 1 = θ 0 := by
+    have h1 := lift_one (α.map (direction p).continuous)
+    rw [show deg (α.map (direction p).continuous) = 0 from h, Int.cast_zero, add_zero] at h1
+    exact h1.trans (lift_zero _).symm
   have pos (w : Without p) : 0 < ‖w.1 - p‖ := norm_pos_iff.mpr (sub_ne_zero.mpr w.2)
   have polar (w : Without p) : p + (‖w.1 - p‖ : ℂ) * (direction p w : ℂ) = w.1 := by
     rw [direction_apply, mul_div_cancel₀ _ (Complex.ofReal_ne_zero.mpr (pos w).ne')]; ring
   let ρ (x : I × I) : ℝ := (1 - x.1.val) * ‖(α x.2).1 - p‖ + x.1.val * ‖o.1 - p‖
+  let A (x : I × I) : ℝ := (1 - x.1.val) * θ x.2 + x.1.val * θ 0
+  have cA : Continuous A := by unfold A; fun_prop
   have cρ : Continuous ρ := by unfold ρ; fun_prop
   have hρ (x) : 0 < ρ x := by
     unfold ρ
@@ -71,28 +77,28 @@ theorem one_point (α : Path o o) (h : turns α = 0) : α.Homotopic (Path.refl o
     · rw [← h0]; simpa using pos (α x.2)
     · exact add_pos_of_nonneg_of_pos
         (mul_nonneg (sub_nonneg.mpr x.1.2.2) (norm_nonneg _)) (mul_pos h0 (pos o))
-  refine ⟨{ toFun := fun x => ⟨p + (ρ x : ℂ) * (K x : ℂ), fun h => ?_⟩
+  refine ⟨{ toFun := fun x => ⟨p + (ρ x : ℂ) * (e (A x) : ℂ), fun h => ?_⟩
             continuous_toFun := by fun_prop
             map_zero_left := ?_
             map_one_left := ?_
             prop' := ?_ }⟩
-  · exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (hρ x).ne') (K x).coe_ne_zero
+  · exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (hρ x).ne') (e (A x)).coe_ne_zero
       (by linear_combination h)
   · intro s
     apply Subtype.ext
-    simpa [ρ] using polar (α s)
+    simpa [ρ, A, hθ] using polar (α s)
   · intro s
     apply Subtype.ext
-    simpa [ρ] using polar o
+    simpa [ρ, A, hθ] using polar o
   · intro t s hs
-    have e : α s = o := by
+    have both : α s = o ∧ θ s = θ 0 := by
       rcases hs with hs | hs
-      · rw [hs, α.source]
-      · rw [Set.mem_singleton_iff.mp hs, α.target]
-    have k : K (t, s) = direction p (α s) := K.eq_fst t hs
+      · rw [hs]; exact ⟨α.source, rfl⟩
+      · rw [Set.mem_singleton_iff.mp hs]; exact ⟨α.target, θ1⟩
     apply Subtype.ext
-    change p + (ρ (t, s) : ℂ) * (K (t, s) : ℂ) = (α s).1
-    rw [k, show ρ (t, s) = ‖(α s).1 - p‖ by simp only [ρ]; rw [e]; ring, polar]
+    change p + (ρ (t, s) : ℂ) * (e (A (t, s)) : ℂ) = (α s).1
+    rw [show A (t, s) = θ s by simp only [A]; rw [both.2]; ring, hθ,
+      show ρ (t, s) = ‖(α s).1 - p‖ by simp only [ρ]; rw [both.1]; ring, polar]
 end
 
 /-- The refuted claim: for a finite set `P` of points of the plane and a loop in the complement, if

@@ -17,7 +17,7 @@ export default defineConfig({
       command: `node node_modules/next/dist/bin/next start -p ${PORT}`,
       url: `http://localhost:${PORT}/desk`,
       reuseExistingServer: false,
-      env: { DATABASE_URL: "postgresql://reader:none@db.test.invalid/arche", NEON_AUTH_BASE_URL: `${NEON}/auth`, ARCHE_TEST_SQL: `${NEON}/sql`, ANTHROPIC_API_KEY: "none", ANTHROPIC_BASE_URL: NEON, REVIEW_READERS: "other@example.org, Invited@example.org, writer@example.org" },
+      env: { DATABASE_URL: "postgresql://reader:none@db.test.invalid/arche", NEON_AUTH_BASE_URL: `${NEON}/auth`, ARCHE_TEST_SQL: `${NEON}/sql`, CRON_SECRET: "a secret for the tests", BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_test_none", VERCEL_BLOB_API_URL: `${NEON}/blob`, ANTHROPIC_API_KEY: "none", ANTHROPIC_BASE_URL: NEON, REVIEW_READERS: "other@example.org, Invited@example.org, writer@example.org" },
     },
   ],
 });

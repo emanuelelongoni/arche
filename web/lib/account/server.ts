@@ -46,6 +46,8 @@ export const ready = () =>
     .transaction([
       sql()`select pg_advisory_xact_lock(7381)`,
       sql()`create table if not exists study_readers (reader text primary key, version bigint not null)`,
+      // Changed only when a copy is brought back: browsers then no longer trust what they remember of the account.
+      sql()`alter table study_readers add column if not exists life bigint not null default 0`,
       sql()`create table if not exists study_papers (
         reader text not null references study_readers on delete cascade, id text not null,
         version bigint not null, body json, size int not null, stored timestamptz not null default now(),

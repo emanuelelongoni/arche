@@ -4,7 +4,7 @@
 // asks what other devices have written. Without a connection everything waits here.
 import { useSyncExternalStore } from "react";
 import { VERSION } from "../study/backup";
-import { onOwed, owed, owes, reader, settle } from "../study/store";
+import { anew, onOwed, owed, owes, reader, settle } from "../study/store";
 import type { Question, Reply } from "./papers";
 
 /**
@@ -26,11 +26,17 @@ const unpacked = async (r: Response) => (await new Response(r.body!.pipeThrough(
 
 async function round(): Promise<State> {
   const refused = new Set<string>();
+  let again = false;
   for (;;) {
-    const { since, send } = await owed(refused);
-    const r = await fetch("/api/papers", { method: "POST", body: await packed({ reader: reader!.id, form: VERSION, since, send }), headers: { "content-type": "application/octet-stream" }, signal: AbortSignal.timeout(60_000) });
+    const { since, life, send } = await owed(refused);
+    const r = await fetch("/api/papers", { method: "POST", body: await packed({ reader: reader!.id, form: VERSION, since, life, send }), headers: { "content-type": "application/octet-stream" }, signal: AbortSignal.timeout(60_000) });
     if (!r.ok) {
-      const { why } = (await r.json().catch(() => ({}))) as { why?: string };
+      const { why, life } = (await r.json().catch(() => ({}))) as { why?: string; life?: number };
+      if (why === "life" && !again) {
+        again = true;
+        await anew(life!);
+        continue;
+      }
       if (r.status === 413 && why !== "full" && send.length === 1) {
         // One page too large to go through at all; the others still can.
         refused.add(send[0].id);

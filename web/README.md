@@ -121,6 +121,22 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 - A browser may end a page before the database has stored the last words. `store.ts` therefore also lays them in localStorage as the page goes (`…:left:<id>`), and takes them up when it next opens the database.
 - `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
 - `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
+- **Deleting an account** (`DELETE /api/account`) takes away all rows of the reader and then the address. Neon's own way of doing the last step is tried first; where it refuses, the row goes from its table `neon_auth."user"`. Both were tested only with the stand-in.
+
+### The nightly copy
+
+Neon's free plan can go back only 6 hours. So every night at 02:17 UTC Vercel asks for `/api/nightly` (`schedules` in `vercel.json`), and `app/api/nightly/route.ts` puts one file, `nightly/<date>.jsonl.gz`, into a private Vercel Blob store: the addresses, the records and the reviews of all accounts. Files older than 30 days are thrown away once the new one is there. It needs the store and `CRON_SECRET` (SETUP.md, part 2); until then it answers 401 or 501 and nothing is copied. The files are private but not encrypted by us: whoever can open the Vercel project can read them, as they can the database.
+
+To bring a copy back, download the file from the store, on the Vercel dashboard under **Storage**, and run
+
+```sh
+DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz            # says what is in it and changes nothing
+DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz --write
+```
+
+It adds what is missing and changes no row that is there. The tables must exist: open `/api/account` once before. A reader who has signed up again in the meantime gets their work under the new account. Each restored account also gets a new number for its `life`; a browser that remembers another then offers everything it holds, and both are put together, so what was written after the copy and is still in a browser is not lost. After going back in time by Neon's own means, do the same by hand: `update study_readers set life = extract(epoch from now())::bigint`.
+
+Do not keep a copy in this repository or on a page: it is public, and the file holds what people wrote.
 
 ## Online
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { deleteAll, enterCode, Refused, sendCode, signOut } from "../../lib/account/client";
+import { deleteAccount, deleteAll, enterCode, Refused, sendCode, signOut } from "../../lib/account/client";
 import { sync, useSync } from "../../lib/account/sync";
 import { reader } from "../../lib/study/store";
 import { Before, Standing } from "./Standing";
@@ -86,7 +86,7 @@ function SignIn({ email: known = "", done }: { email?: string; done: () => void 
 
 function SignedIn() {
   const state = useSync();
-  const [ask, setAsk] = useState<"out" | "delete" | null>(null);
+  const [ask, setAsk] = useState<"out" | "delete" | "account" | null>(null);
   const [busy, setBusy] = useState(false);
   const [told, setTold] = useState("");
   const act = async (f: () => Promise<void>) => {
@@ -169,6 +169,25 @@ function SignedIn() {
           <p className="acts">
             <button type="button" className="btn" disabled={busy} onClick={() => setAsk("delete")}>
               Delete everything I have written
+            </button>
+          </p>
+        )}
+        {ask === "account" ? (
+          <>
+            <p>This deletes your account: your email address and everything named above, for good. The nightly copies that protect all accounts against accidents still hold it for 30 days, and nothing is taken from them unless the whole site has to be restored. On another device where you are signed in, what you wrote stays in its browser until you sign out there.</p>
+            <p className="acts">
+              <button type="button" className="btn" disabled={busy} onClick={() => void act(async () => (await deleteAccount(), location.reload()))}>
+                Delete my account for good
+              </button>
+              <button type="button" className="btn" disabled={busy} onClick={() => setAsk(null)}>
+                Keep my account
+              </button>
+            </p>
+          </>
+        ) : (
+          <p className="acts">
+            <button type="button" className="btn" disabled={busy} onClick={() => setAsk("account")}>
+              Delete my account
             </button>
           </p>
         )}

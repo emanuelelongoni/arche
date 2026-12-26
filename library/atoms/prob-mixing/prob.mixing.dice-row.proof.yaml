@@ -1,0 +1,41 @@
+id: prob.mixing.dice-row.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: The one who is behind moves
+gist: The die under the walker who is behind has not been read by anybody, and exactly one of its six numbers leads
+  to the other walker.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). While the walkers are apart, the one who is behind stands at a place $m$ and the other at $m+g$ with $1\le g\le5$. This is true at the beginning. The walker who is behind goes to $m+Z_m$. For $Z_m=g$ they are together. For each other value the new gap is $|g-Z_m|$. It is at most $5$, since $g$ and $Z_m$ lie between $1$ and $6$. After the move both are at places greater than $m$. So the places from which moves are made increase strictly, and the die at such a place has not been read before. It is independent of everything that has happened so far. So each move brings them together with the chance $\frac16$, whatever happened before.
+
+  *Step 2.* Part (b). The sum of the two places is at most $5+6=11$ at the beginning, and each move adds at most $6$. If they are together at the place $m$ after at most $31$ moves, then $2m\le11+6\cdot31=197$, so $m\le98$. By (a) this has a chance of at least $1-\left(\frac56\right)^{31}$, and $\left(\frac56\right)^{31}<0.0036$.
+
+  *Step 3.* Part (c). With a chance of at least $1-5\left(\frac56\right)^{31}>0.98$ each of $R_2,\ldots,R_6$ has a common place with $R_1$ among $1,\ldots,98$. If two of the sets have a common place, they contain the same places from there on, because the place alone decides how one goes on. So the largest of these five common places belongs to all six sets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.mixing.dice-row
+requires:
+- atom: prob.independence.blocks
+  capability: apply
+  reason: A die that has not been read is independent of all that has happened before.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: One number of six
+- id: s2
+  output: Part (b).
+  title: How far they come
+  after:
+  - s1
+- id: s3
+  output: Part (c).
+  title: All six
+  after:
+  - s2

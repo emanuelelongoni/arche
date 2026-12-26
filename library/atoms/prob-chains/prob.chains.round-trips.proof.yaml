@@ -1,0 +1,52 @@
+id: prob.chains.round-trips.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Chances without a whirl are heights
+gist: The quotients of the chances in the two directions are differences on a graph, written with products, and
+  they come from heights exactly if every round trip has the product one.
+body: |-
+  *The argument*
+
+  The positive real numbers form an abelian group under multiplication. For neighbours $x,y$ in $G$ let $d(x,y)=\frac{p_{xy}}{p_{yx}}$. Then $d(y,x)=d(x,y)^{-1}$. So $d$ are differences on $G$ in the sense of [[comb.heights.differences]], written with products in place of sums.
+
+  *Step 1.* If (a) holds, then $d$ comes from heights. By [[prob.chains.kac]] all $\pi_x$ are positive. From $\pi_xp_{xy}=\pi_yp_{yx}$ one gets $d(x,y)=\frac{\pi_y}{\pi_x}$. This is the difference of the heights $\pi$.
+
+  *Step 2.* Statement (b) says that the product of $d$ along every closed walk is $1$, and (c) says this for every cycle. By [[comb.heights.loops]] each of the two holds exactly if $d$ comes from heights.
+
+  *Step 3.* If $d$ comes from heights $h$, then (a) holds. The heights are positive numbers with $\frac{p_{xy}}{p_{yx}}=\frac{h(y)}{h(x)}$, so $h(x)p_{xy}=h(y)p_{yx}$ for neighbours. If $x\ne y$ are not neighbours, both sides are $0$, and for $x=y$ they are equal. Divide $h$ by the sum of its values. This gives a distribution in balance. By [[lin.positive.detailed-balance]] it is stationary, and by [[prob.chains.kac]] it is $\pi$.
+
+  In a tree there are no cycles, so (c) holds. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chains.round-trips
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: Differences come from heights exactly if they add up to zero along every cycle.
+- atom: lin.positive.detailed-balance
+  capability: apply
+  reason: A distribution in balance is stationary.
+- atom: prob.chains.kac
+  capability: apply
+  reason: There is only one stationary distribution, and it is positive.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) holds, then $d$ comes from heights.
+  title: Balance gives heights
+- id: s2
+  output: Statement (b) says that the product of $d$ along every closed walk is $1$, and (c) says this for every
+    cycle.
+  title: Round trips
+  after:
+  - s1
+- id: s3
+  output: If $d$ comes from heights $h$, then (a) holds.
+  title: Heights give balance
+  after:
+  - s2

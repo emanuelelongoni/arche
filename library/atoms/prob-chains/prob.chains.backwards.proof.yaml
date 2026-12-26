@@ -1,0 +1,33 @@
+id: prob.chains.backwards.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Push the weight through the product
+gist: Each balance moves the weight of the equilibrium past one factor and turns this factor round.
+body: |-
+  *The argument*
+
+  *Step 1.* (b) implies (a). For $k=1$ statement (b) says $\pi_xp_{xy}=\pi_yp_{yx}$.
+
+  *Step 2.* (a) implies (b). The left side of (b) is $\pi_{x_0}p_{x_0x_1}p_{x_1x_2}\cdots p_{x_{k-1}x_k}$. By (a) $\pi_{x_0}p_{x_0x_1}=p_{x_1x_0}\pi_{x_1}$, then $\pi_{x_1}p_{x_1x_2}=p_{x_2x_1}\pi_{x_2}$, and so on. After $k$ steps the product is
+  $$p_{x_1x_0}p_{x_2x_1}\cdots p_{x_kx_{k-1}}\pi_{x_k}.$$
+  This is the chance of the course $x_k,x_{k-1},\ldots,x_0$. For $k=0$ both sides are $\pi_{x_0}$. For an event add the chances of all courses that belong to it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chains.backwards
+requires:
+- atom: prob.chains.chain
+  capability: apply
+  reason: The chance of a course is a product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (b) implies (a).
+  title: One step is enough
+- id: s2
+  output: (a) implies (b).
+  title: Factor by factor

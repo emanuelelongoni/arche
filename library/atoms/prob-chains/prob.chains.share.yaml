@@ -1,0 +1,22 @@
+id: prob.chains.share
+kind: statement
+cluster: prob-chains
+status: draft
+title: The share of time spent in a state
+gist: Over a long time a walker who can get everywhere spends a fixed share of the time in each state, even if the
+  walk never settles.
+body: |-
+  Let $P$ be an irreducible stochastic matrix on a finite nonempty set $S$, and let $\pi$ be its stationary distribution. There is a number $C$ such that for all $x,y\in S$ and all $n\ge1$
+  $$\Bigl|\frac1n\sum_{k=0}^{n-1}(P^k)_{xy}-\pi_y\Bigr|\le\frac Cn.$$
+  The sum divided by $n$ is the mean share of the times $0,1,\ldots,n-1$ at which the walker who starts at $x$ is in $y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.kac
+  capability: read
+  reason: An irreducible chain has exactly one stationary distribution.
+- atom: prob.chains.steps
+  capability: read
+  reason: Powers of the matrix give the chances at later times.

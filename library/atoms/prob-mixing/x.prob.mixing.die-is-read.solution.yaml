@@ -1,0 +1,51 @@
+id: x.prob.mixing.die-is-read.solution
+kind: solution
+cluster: prob-mixing
+status: draft
+title: One place in three and a half
+gist: The distance to the next die that is read is a chain that forgets its start, and its equilibrium can be written
+  down.
+body: |-
+  *The answer*
+
+  (c) The limit is $\frac27$, whatever the beginning is.
+
+  *The argument*
+
+  *Step 1.* Part (a). If $X_n=r\ge1$, the die at $n$ is not read and $X_{n+1}=r-1$. If $X_n=0$, the die at $n$ is read, and the next place is $n+Z_n$, so $X_{n+1}=Z_n-1$. This has each of the values $0,\ldots,5$ with the chance $\frac16$. The number $Z_n$ is independent of $X_1,\ldots,X_n$, because these depend only on the start and on $Z_1,\ldots,Z_{n-1}$. So $X_1,X_2,\ldots$ is the chain with $p_{r,r-1}=1$ for $r\ge1$ and $p_{0,s}=\frac16$ for $0\le s\le5$. It begins at $X_1=i-1$ if the walker begins at the place $i$.
+
+  *Step 2.* Part (b). The equation $\pi=\pi P$ says $\pi_s=\pi_{s+1}+\frac16\pi_0$ for $0\le s\le4$ and $\pi_5=\frac16\pi_0$. So $\pi_s=\frac{6-s}6\pi_0$ for all $s$. The sum is $\frac{21}6\pi_0=1$. This gives $\pi_0=\frac6{21}$ and $\pi_s=\frac{6-s}{21}$, and no other solution.
+
+  *Step 3.* Part (c). From $r$ the chain can be at $0$ after $r$ steps, and it can stay at $0$, since $p_{00}=\frac16$. So from any two states two walkers can both be at $0$ after five steps. By [[prob.mixing.forgets]] the chance of $X_n=0$ tends to $\pi_0=\frac27$ for every start. This is the chance that the die at $n$ is read. A die shows $\frac{1+2+3+4+5+6}6=\frac72$ on average, so one place in $\frac72$ is read.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.mixing.die-is-read
+requires:
+- atom: prob.mixing.forgets
+  capability: apply
+  reason: The chain forgets its start, since any two walkers can be at zero at the same time.
+- atom: prob.chains.kac
+  capability: recognise
+  reason: The limit is one divided by the mean number of places between two dice that are read.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The chain
+- id: s2
+  output: Part (b).
+  title: The equilibrium
+  after:
+  - s1
+- id: s3
+  output: Part (c).
+  title: The limit
+  after:
+  - s1
+  - s2

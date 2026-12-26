@@ -1,0 +1,26 @@
+id: x.prob.mixing.die-is-read
+kind: problem
+cluster: prob-mixing
+status: draft
+title: The die that is read
+gist: Someone walks along a row of dice and reads some of them. What is the chance that a far die is read?
+body: |-
+  Fair dice $Z_1,Z_2,\ldots$ are thrown independently and lie in an endless row. A walker begins at one of the places $1,\ldots,6$, reads the die there, goes on by as many places as it shows, reads the die there, and so on.
+
+  (a) For $n\ge1$ let $m$ be the first place $\ge n$ at which the walker reads a die, and let $X_n=m-n$. Show that $X_1,X_2,\ldots$ is a Markov chain on $\{0,1,2,3,4,5\}$, and find its matrix.
+
+  (b) Show that $\pi_r=\frac{6-r}{21}$ is its only stationary distribution.
+
+  (c) What is the limit, for $n\to\infty$, of the chance that the die at the place $n$ is read? Does it depend on the place at which the walker begins? Explain the number without the matrix.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.mixing.forgets
+  capability: apply
+- atom: prob.chains.share
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

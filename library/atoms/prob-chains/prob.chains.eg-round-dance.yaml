@@ -1,0 +1,36 @@
+id: prob.chains.eg-round-dance
+kind: example
+cluster: prob-chains
+status: draft
+title: Equal heaps and a current
+gist: On three places in a circle the uniform distribution stays, and still everybody can see in which direction
+  the film runs.
+body: |-
+  A walker on the three places $0,1,2$ of a circle goes from $x$ to $x+1$ with the chance $\frac34$ and to $x-1$ with the chance $\frac14$, modulo $3$.
+
+  *The equilibrium*
+
+  Into each place come $\frac34$ of one neighbour and $\frac14$ of the other. So the uniform distribution $\pi=(\frac13,\frac13,\frac13)$ is stationary. Each place can be reached from each place, so it is the only stationary distribution.
+
+  *The film*
+
+  The course $0,1,2,0$ has the chance $\frac13\cdot\left(\frac34\right)^3=\frac9{64}$. The same course backwards, $0,2,1,0$, has the chance $\frac13\cdot\left(\frac14\right)^3=\frac1{192}$. So a round in one direction is $27$ times as frequent as a round in the other.
+
+  *What is missing*
+
+  From $0$ to $1$ goes the weight $\frac13\cdot\frac34=\frac14$ in each step, and from $1$ to $0$ only $\frac1{12}$. The heaps do not change, because what flows out of a place on one side comes in on the other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.backwards
+  capability: read
+  reason: This chain is in equilibrium and is not in balance.
+parts:
+- id: the-equilibrium
+  title: The equilibrium
+- id: the-film
+  title: The film
+- id: what-is-missing
+  title: What is missing

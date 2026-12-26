@@ -1,0 +1,57 @@
+id: x.prob.mixing.odd-circle.solution
+kind: solution
+cluster: prob-mixing
+status: draft
+title: To and fro takes two steps
+gist: Walks can always be made longer by two, so only the parity matters.
+body: |-
+  *The answer*
+
+  (b) The king forgets, and the knight does not.
+
+  *The argument*
+
+  Every vertex has a neighbour, since $G$ is connected and has an edge. A walk that ends at $z$ can be made longer by $2$: go to a neighbour of $z$ and back. From $x$ to $z$ there is a walk of $t$ steps exactly if $(P^t)_{xz}>0$.
+
+  *Step 1.* Suppose that $G$ has a closed walk of odd length through the vertex $z$. Let $x$ and $y$ be vertices. There are walks from $x$ to $z$ and from $y$ to $z$. If one of their lengths is even and the other odd, go round the odd closed walk after one of them. Now both are even or both odd. Make the shorter one longer by going to and fro. Then both have the same length $t$, and so (b) of [[prob.mixing.forgets]] holds. The walk forgets its start.
+
+  *Step 2.* Suppose that $G$ has no closed walk of odd length. Let $x$ and $y$ be neighbours. If walks of the same length $t$ led from $x$ and from $y$ to one vertex $z$, then the first one, the second one backwards and the edge from $y$ to $x$ would form a closed walk of the odd length $2t+1$. So (b) of [[prob.mixing.forgets]] fails, and the walk does not forget its start.
+
+  *Step 3.* Part (b). A king can go round three squares that touch each other, in three moves. So he forgets. A knight changes the colour of his square in each move. So he comes back only after an even number of moves, and he does not forget. Both boards are connected, since each piece can get from every square to every other.
+
+  *Step 4.* Part (c). Let $S'$ be the set of all vertices to which a walk of even length leads from $x$. Two steps at once lead from $S'$ to $S'$. So $P^2$, restricted to $S'$, is a stochastic matrix. For $u,v\in S'$ a walk of even length $2m$ leads from $u$ to $v$, by way of $x$. From $v$ one comes to $v$ in $2m$ steps by going to and fro. So $u$ and $v$ can be at $v$ after $m$ double steps. By [[prob.mixing.forgets]] the differences of the chances for the starts $u$ and $v$ tend to $0$ along the even times. A difference after one more step is a sum of such differences, each multiplied by a chance. So the differences tend to $0$ along the odd times too.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.mixing.odd-circle
+requires:
+- atom: prob.mixing.forgets
+  capability: apply
+  reason: The start is forgotten exactly if two walkers can be at one place at the same time.
+- atom: comb.graphs.bipartite
+  capability: recognise
+  reason: Without a closed walk of odd length the graph has two sides.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that $G$ has a closed walk of odd length through the vertex $z$.
+  title: With an odd closed walk
+- id: s2
+  output: Suppose that $G$ has no closed walk of odd length.
+  title: Without one
+- id: s3
+  output: Part (b).
+  title: The chessboard
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c).
+  title: One side
+  after:
+  - s2

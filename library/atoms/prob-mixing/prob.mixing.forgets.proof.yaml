@@ -1,0 +1,59 @@
+id: prob.mixing.forgets.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Two walkers who go on together
+gist: Let two walkers go independently until they meet and together from then on. The difference of their chances
+  is at most the chance that they have not met.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) implies (b). Let $x,y\in S$. For each $t$ the numbers $(P^t)_{yz}$ have the sum $1$, so one of them is at least $\frac1{|S|}$. By (a) there is a $t$ such that $(P^t)_{xz}$ and $(P^t)_{yz}$ differ by less than $\frac1{|S|}$ for all of the finitely many $z$. For this $t$ and this $z$ both are positive.
+
+  *Step 2.* Suppose (b). Two walkers move on $S$. If they are at $x\ne y$, they go to $x'$ and $y'$ with the chance $p_{xx'}p_{yy'}$. If both are at $x$, they go together to $x'$ with the chance $p_{xx'}$. This is a chain on $S\times S$. In each step each of the walkers, seen alone, goes from $x$ to $x'$ with the chance $p_{xx'}$, wherever the other one is. So each walker alone is a chain with the matrix $P$.
+
+  *Step 3.* Let $T$ be the first $t\ge0$ at which the two walkers are in one state. There are $c>0$ and $0\le\theta<1$ with $P_{(x,y)}(T>t)\le c\,\theta^t$ for all $x,y,t$. For this we show that the set of the pairs $(z,z)$ can be reached from every pair $(x,y)$. Take $t$ and $z$ from (b), and a course of $t$ steps from $x$ to $z$ and one from $y$ to $z$, both with positive chances. If the two courses are at one state at an earlier time, the first such time is a meeting that has a positive chance. Otherwise the pair goes along both courses with a positive chance, the product of the two. Now [[prob.chains.hitting-finite]] applies.
+
+  *Step 4.* For all $x,y,B,t$ we have $|P_x(X_t\in B)-P_y(X_t\in B)|\le c\,\theta^t$. Let $X_t$ and $Y_t$ be the places of the two walkers with the starts $x$ and $y$. For $T\le t$ they are equal. So the events $X_t\in B$ and $Y_t\in B$ differ only if $T>t$. With $B=\{z\}$ this gives (a).
+
+  *Step 5.* By [[lin.positive.stationary]] there is a stationary distribution $\pi$. Then $\pi(B)=\sum_y\pi_yP_y(X_t\in B)$. So $P_x(X_t\in B)-\pi(B)$ is a mean of the differences in Step 4, with the weights $\pi_y$, and it is at most $c\,\theta^t$ in absolute value. For $t\to\infty$ this determines $\pi(B)$. So there is only one stationary distribution. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.mixing.forgets
+requires:
+- atom: prob.chains.hitting-finite
+  capability: apply
+  reason: The chance not to have met decreases exponentially.
+- atom: lin.positive.stationary
+  capability: apply
+  reason: There is a stationary distribution.
+- atom: prob.chains.steps
+  capability: apply
+  reason: Powers of the matrix give the chances at later times.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Forgetting needs a meeting
+- id: s2
+  output: Suppose (b).
+  title: A walk of pairs
+- id: s3
+  output: Let $T$ be the first $t\ge0$ at which the two walkers are in one state.
+  title: They meet
+  after:
+  - s2
+- id: s4
+  output: For all $x,y,B,t$ we have $|P_x(X_t\in B)-P_y(X_t\in B)|\le c\,\theta^t$.
+  title: The difference of the chances
+  after:
+  - s3
+- id: s5
+  output: By [[lin.positive.stationary]] there is a stationary distribution $\pi$.
+  title: The equilibrium
+  after:
+  - s4

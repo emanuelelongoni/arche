@@ -1,0 +1,27 @@
+id: prob.chains.false-shortcut
+kind: refuted-claim
+cluster: prob-chains
+status: draft
+title: Does a new street ever make the way longer?
+gist: One more street between two corners seems to help a walker on the way to a goal, or at least not to hinder.
+body: |-
+  *The false claim*
+
+  Let $G$ be a connected finite graph and let $a\ne b$ be vertices. In each step a walker goes from a vertex to one of its neighbours, each with the same chance. If an edge is added to $G$, the mean time that the walker needs from $a$ to $b$ does not become larger.
+
+  *Why it is tempting*
+
+  The new street makes no way longer, and some ways shorter. For the length of a shortest way the claim is true. Also the mean time for the way from $a$ to $b$ and back, divided by the number of edges, does not become larger. By [[prob.chains.commute]] this quotient is twice a resistance.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.hitting
+  capability: read
+  reason: It gives equations for mean times.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

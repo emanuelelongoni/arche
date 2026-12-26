@@ -1,0 +1,59 @@
+id: x.prob.mixing.row-without-beginning.solution
+kind: solution
+cluster: prob-mixing
+status: draft
+title: Six walkers stand for all
+gist: Nobody can jump over six places in a row, so all walkers from far away pass through one small window, and
+  those in the window soon meet.
+body: |-
+  *The answer*
+
+  (b) Exactly $\frac27$.
+
+  *The argument*
+
+  *Step 1.* Let $N\ge0$ and let $W_N$ be the window of the six places $-N-5,\ldots,-N$. A walker who begins at a place $\le-N$ visits a place in $W_N$. If the start lies to the left of the window, look at the first visited place that is $\ge-N-5$. The place before it was at most $-N-6$, and a step has at most the length $6$. So this place is at most $-N$.
+
+  *Step 2.* Part (a). Let $E_N$ be the event that the six walkers who begin in $W_N$ have a common place that is $\le0$. If $E_N$ happens, all walkers from places $\le-N$ visit this place, by Step 1, and from there on they go the same way. So all of them visit $0$, or none does. Let $j\ge0$ and $N\ge3j$. Number the places anew, so that the window has the places $1,\ldots,6$. Then $0$ has the number $N+6$. As in the proof of [[prob.mixing.dice-row]] two of the walkers have met after $j$ moves with the chance $1-\left(\frac56\right)^j$, at a place $m$ with $2m\le11+6j$, so $m\le3j+5\le N+5$. So $P(E_N)\ge1-5\left(\frac56\right)^j$. This tends to $1$ if $N$ and $j$ grow. So the chance that some $E_N$ happens is $1$.
+
+  *Step 3.* Part (b). Let $B$ be the event that for some $N\ge0$ all walkers from places $\le-N$ visit $0$. Let $q_N$ be the chance that the walker from $-N$ visits $0$. If $E_N$ happens, then $B$ happens exactly if the walker from $-N$ visits $0$. So $|P(B)-q_N|\le1-P(E_N)$, and this tends to $0$. By [[x.prob.mixing.die-is-read]] $q_N$ tends to $\frac27$. So $P(B)=\frac27$.
+
+  *Remarks*
+
+  At no finite distance is the chance exactly this limit for every walker. Here the walkers do not begin later and later. The row is extended on the side of the past, and the answer at $0$ does not change any more from some moment on.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.mixing.row-without-beginning
+requires:
+- atom: prob.mixing.dice-row
+  capability: apply
+  reason: Six walkers who begin side by side soon visit a common place.
+- atom: x.prob.mixing.die-is-read
+  capability: apply
+  reason: It gives the limit of the chance that a far die is read.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The chance of a union of events is at least the chance of each of them.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $N\ge0$ and let $W_N$ be the window of the six places $-N-5,\ldots,-N$.
+  title: A window
+- id: s2
+  output: Part (a).
+  title: They meet before zero
+  after:
+  - s1
+- id: s3
+  output: Part (b).
+  title: The chance
+  after:
+  - s2

@@ -1,0 +1,47 @@
+id: prob.chains.last-on-circle.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Wait beside the place
+gist: Before a place can be visited the walker stands beside it, and from then on the task is the same for all places.
+body: |-
+  *The argument*
+
+  *Step 1.* Almost surely every place is visited. Every place can be reached from every place. So by [[prob.chains.hitting-finite]] each of the finitely many places is reached after a finite time with the chance $1$.
+
+  *Step 2.* Let $v\ne0$, and let $u$ be the first neighbour of $v$ at which the walker stands, at the time $0$ or later. Let $w$ be the other neighbour of $v$. Then $v$ is the last place exactly if $w$ is visited before $v$. The walker cannot reach $v$ without standing beside it first, so $u$ is visited before $v$. If $v$ is the last place, $w$ is visited before it. Conversely, a walker who gets from $u$ to $w$ without touching $v$ has walked round the other way, and so has visited all places except $v$.
+
+  *Step 3.* This has the chance $\frac1{n-1}$. From the first time at $u$ on, the walk starts afresh. Cut the circle at $v$ and lay it on a line: $v$ at $0$, $u$ at $1$, and so on, up to $w$ at $n-1$. Up to the first visit to $v$ or $w$ this is the walk of a gambler with one coin who stops at $0$ or $n-1$ coins. By [[prob.finite.ruin]] (b) the chance to reach $n-1$ first is $\frac1{n-1}$. It is the same for both values of $u$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chains.last-on-circle
+requires:
+- atom: prob.finite.ruin
+  capability: apply
+  reason: It gives the chance to reach one end of a line before the other.
+- atom: prob.chains.hitting-finite
+  capability: apply
+  reason: Every place is visited after a finite time.
+- atom: prob.chains.steps
+  capability: apply
+  reason: From the moment when the walker stands beside the place, the walk starts afresh.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Almost surely every place is visited.
+  title: Every place is visited
+- id: s2
+  output: Let $v\ne0$, and let $u$ be the first neighbour of $v$ at which the walker stands, at the time $0$ or
+    later.
+  title: Beside the place
+  after:
+  - s1
+- id: s3
+  output: This has the chance $\frac1{n-1}$.
+  title: Cut the circle
+  after:
+  - s2

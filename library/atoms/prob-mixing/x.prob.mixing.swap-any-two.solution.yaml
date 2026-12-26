@@ -1,0 +1,59 @@
+id: x.prob.mixing.swap-any-two.solution
+kind: solution
+cluster: prob-mixing
+status: draft
+title: Name a card and a place
+gist: If the named card and the named place are both in disagreement, one step repairs at least one place.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). Whatever the order of the deck is, the place of a uniformly chosen card is a uniformly chosen place, and it is independent of $p$.
+
+  *Step 2.* Part (b). Call a card *settled* if it lies at the same place in both decks, and call that place settled too. The other $D$ cards lie at the other $D$ places, in both decks. After the step $c$ lies at $p$ in both decks, so it is settled.
+
+  If $c$ and $p$ are settled, both decks do the same with the same two cards, and $D$ does not change. If $c$ is settled and lies at $q$, and $p$ is not, then $c$ stays settled and the two different cards from $p$ come to $q$. Nothing else changes, and $D$ stays the same. If $c$ is not settled and $p$ is settled with the card $e$, then $c$ becomes settled, $e$ goes to two different places, and $D$ stays the same. If neither $c$ nor $p$ is settled, then no settled card is moved and $c$ becomes settled, so $D$ becomes smaller. This last case has the chance $\left(\frac Dn\right)^2$.
+
+  *Step 3.* The first half of part (c). As long as $D=k$, each step makes $D$ smaller with a chance of at least $\frac{k^2}{n^2}$, whatever happened before. So $D$ has the value $k$ at $\frac{n^2}{k^2}$ times on average at most. The value $D=1$ is impossible, because a single card would have only one place left. So the mean time $E(T)$ until the decks agree is at most
+  $$n^2\sum_{k=2}^n\frac1{k^2}<n^2\sum_{k=2}^n\Bigl(\frac1{k-\frac12}-\frac1{k+\frac12}\Bigr)<\frac{n^2}{\frac32}=\frac23n^2.$$
+
+  *Step 4.* The second half. The uniform distribution is stationary, since the exchange of $i$ and $j$ permutes the orders. Decks that agree stay in agreement. By [[prob.mixing.coupling]] (b) the chance after $t$ steps differs from the uniform one by at most the largest value of $P(T>t)$ over all pairs of starts. The numbers $P(T>s)$ do not increase with $s$ and have the sum $E(T)$ by [[prob.chance.tail-sum]]. So $(t+1)P(T>t)\le E(T)<\frac23n^2$. For $t\ge\frac83n^2$ this gives $P(T>t)<\frac14$.
+
+  *Remarks*
+
+  This bound is far from the truth. The instruction is good only at the beginning. When few cards are left in disagreement, both the card and the place have to be found by chance.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.mixing.swap-any-two
+requires:
+- atom: prob.mixing.coupling
+  capability: apply
+  reason: The chance that the decks still differ bounds the distance from the equilibrium.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: It bounds the chance of a long wait by the mean waiting time.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a).
+  title: The same chain
+- id: s2
+  output: Part (b).
+  title: The four cases
+  after:
+  - s1
+- id: s3
+  output: The first half of part (c).
+  title: The mean time
+  after:
+  - s2
+- id: s4
+  output: The second half.
+  title: The distance
+  after:
+  - s3

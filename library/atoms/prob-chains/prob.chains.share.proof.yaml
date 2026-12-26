@@ -1,0 +1,55 @@
+id: prob.chains.share.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: A sum in which almost everything cancels
+gist: The difference between the start and the equilibrium is itself a change made by one step, and changes in a
+  row cancel.
+body: |-
+  *The idea*
+
+  If a row can be written as $v-vP$, then its images under $I,P,\ldots,P^{n-1}$ have the sum $v-vP^n$, however large $n$ is.
+
+  *The argument*
+
+  *Step 1.* A function $f$ on $S$ with $Pf=f$ is constant. Choose a state $a$. It can be reached from every state. The function $f$ and the constant function with the value $f(a)$ agree at $a$, and at every other state each is the mean of its values one step later. By [[prob.chains.harmonic]] there is only one such function.
+
+  *Step 2.* Every row $w$ with $\sum_xw_x=0$ has the form $w=v(I-P)$. By Step 1 the columns $f$ with $(I-P)f=0$ form a space of dimension $1$. So with $m=|S|$ the matrix $I-P$ has the rank $m-1$, and the rows $v(I-P)$ form a space of dimension $m-1$. Each of them has the sum $0$, since the rows of $P$ have the sum $1$. The rows with the sum $0$ form a space of dimension $m-1$ too. So the two spaces are equal.
+
+  *Step 3.* The bound holds. Let $\delta_x$ be the row with a $1$ at $x$ and zeros elsewhere. By Step 2 there is a row $v_x$ with $\delta_x-\pi=v_x(I-P)$. Since $\pi P^k=\pi$,
+  $$\sum_{k=0}^{n-1}(\delta_xP^k-\pi)=\sum_{k=0}^{n-1}(\delta_x-\pi)P^k=v_x(I-P^n).$$
+  By [[lin.positive.markov]] the sum of the absolute values of this row is at most $2\|v_x\|_1$. The entry at $y$ on the left side is $\sum_{k<n}(P^k)_{xy}-n\pi_y$. Divide by $n$ and let $C$ be the largest of the numbers $2\|v_x\|_1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chains.share
+requires:
+- atom: prob.chains.harmonic
+  capability: apply
+  reason: A function that one step does not change is known from its value at one state.
+- atom: prob.chains.steps
+  capability: apply
+  reason: Powers of the matrix give the chances at later times.
+- atom: lin.positive.markov
+  capability: apply
+  reason: A stochastic matrix does not lengthen a row.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A function $f$ on $S$ with $Pf=f$ is constant.
+  title: Functions that a step does not change
+- id: s2
+  output: Every row $w$ with $\sum_xw_x=0$ has the form $w=v(I-P)$.
+  title: Rows with the sum zero
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The sum collapses
+  after:
+  - s2

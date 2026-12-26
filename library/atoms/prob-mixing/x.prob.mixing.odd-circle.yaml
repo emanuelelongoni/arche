@@ -1,0 +1,26 @@
+id: x.prob.mixing.odd-circle
+kind: problem
+cluster: prob-mixing
+status: draft
+title: Which cities make one forget?
+gist: On some street maps the walker's start leaves a trace for ever, and on others it does not.
+body: |-
+  Let $G$ be a finite connected graph with at least one edge. In each step a walker goes from a vertex to one of its neighbours, each with the same chance.
+
+  (a) Show that the walk forgets its start, in the sense of [[prob.mixing.forgets]] (a), exactly if $G$ has a closed walk of odd length.
+
+  (b) A knight and a king move at random on an empty chessboard. Which of them forgets where he began?
+
+  (c) Suppose that $G$ has no closed walk of odd length. Show that the only thing that the walk does not forget is the side on which it began: if a walk of even length leads from $x$ to $y$, then the chances for the starts $x$ and $y$ still have differences that tend to $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.mixing.forgets
+  capability: apply
+- atom: comb.graphs.bipartite
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

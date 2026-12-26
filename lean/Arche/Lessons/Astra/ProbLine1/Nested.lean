@@ -70,7 +70,7 @@ lemma expectation (h : V ≤ W) (hr : finrank ℝ V < finrank ℝ W)
   unfold gain
   rw [integral_div,old]
   field_simp
-  <;> ring
+  ring
 
 lemma gaussian (h : V ≤ W) (hw : finrank ℝ W < finrank ℝ E)
     {μ : E} (hm : μ ∈ W) {σ : ℝ} (hs : 0 < σ)
@@ -112,7 +112,7 @@ lemma gaussian (h : V ≤ W) (hw : finrank ℝ W < finrank ℝ E)
       difference h]
   dsimp only [test,gain]
   rw [e,norm_smul,Real.norm_eq_abs,abs_of_pos hs,mul_pow,scale W hm hs,
-    mul_div_assoc,mul_div_assoc (σ^2),mul_div_mul_left _ _ (by positivity : σ^2 ≠ 0)]
+    mul_div_assoc,mul_div_assoc (σ^2) _ (df W : ℝ),mul_div_mul_left _ _ (by positivity : σ^2 ≠ 0)]
 
 omit [MeasurableSpace E] [BorelSpace E] in
 lemma single (h : V ≤ W) {a : E} (ha : a ∈ W) (hne : a ≠ 0)
@@ -120,15 +120,35 @@ lemma single (h : V ≤ W) {a : E} (ha : a ∈ W) (hne : a ≠ 0)
     gap V W = 1 ∧ ∀ y, estimate W y ≠ 0 →
       test V W y = (⟪a,y⟫ / (Real.sqrt (estimate W y) * ‖a‖))^2 := by
   have e : Vᗮ ⊓ W = ℝ ∙ a := by
-    rw [hv,Submodule.orthogonal_inf_orthogonal_inf_of_le (Submodule.span_singleton_le_iff_mem.mpr ha)]
+    rw [hv,Submodule.orthogonal_inf_orthogonal_inf_of_le ((Submodule.span_singleton_le_iff_mem a W).mpr ha)]
   have g : gap V W = 1 := by rw [← dim h,e,finrank_span_singleton hne]
   refine ⟨g,?_⟩
   intro y _
   have hp : 0 ≤ estimate W y := by unfold estimate; positivity
   have hn := norm_pos_iff.mpr hne
-  rw [test,gain,g,← difference h,e,Submodule.starProjection_singleton,
+  rw [test,gain,g,← difference h]
+  simp only [e]
+  rw [Submodule.starProjection_singleton,
     norm_smul,Real.norm_eq_abs,mul_pow,sq_abs,div_pow,div_pow,mul_pow, Real.sq_sqrt hp]
   norm_num
   field_simp
-  <;> ring
+
+theorem nested (h : V ≤ W) (hr : finrank ℝ V < finrank ℝ W) (hw : finrank ℝ W < finrank ℝ E) :
+    (∀ y : E, ‖y - V.starProjection y‖^2 = ‖y - W.starProjection y‖^2 +
+      ‖W.starProjection y - V.starProjection y‖^2) ∧
+    (∀ μ ∈ W, ∀ {σ : ℝ} {ε : Ω → E}, Errors P σ ε →
+      (∫ ω, gain V W (μ + ε ω) ∂P) =
+        σ^2 + ‖μ - V.starProjection μ‖^2 / gap V W ∧
+      (∫ ω, estimate W (μ + ε ω) ∂P) = σ^2) ∧
+    (∀ μ ∈ W, ∀ {σ : ℝ}, 0 < σ → ∀ {Z : Ω → E}, HasLaw Z (stdGaussian E) P →
+      let Y := fun ω => μ + σ • Z ω
+      IndepFun (fun ω => gain V W (Y ω)) (fun ω => estimate W (Y ω)) P ∧
+      (∀ᵐ ω ∂P, 0 < estimate W (Y ω)) ∧
+      (μ ∈ V → HasLaw (fun ω => test V W (Y ω)) (fisher (gap V W) (df W)) P)) ∧
+    (∀ a ∈ W, a ≠ 0 → V = (ℝ ∙ a)ᗮ ⊓ W → gap V W = 1 ∧ ∀ y, estimate W y ≠ 0 →
+      test V W y = (⟪a,y⟫ / (Real.sqrt (estimate W y) * ‖a‖))^2) :=
+  ⟨pyth h,fun _ hm _ _ he => ⟨expectation h hr hm he,Residual.unbiased W hw hm he⟩,
+    fun _ hm _ hs _ hz => gaussian h hw hm hs hz,fun _ ha hn hv => single h ha hn hv⟩
+
+end Arche.Lessons.Astra.ProbLine1.Nested
 

@@ -114,7 +114,7 @@ piles:
     marks: {purpose: average-by-layers, capability: apply, about: [ana.integrate.layers], needs: [], world: several, load: 1,
       belief: One must list all cases to find an average.}
     form: numbers
-    question: The coin and the dice are fair, no throw influences another, and two dice that are thrown together do not influence each other. How many throws does one need on average until
+    question: The coin and the dice are fair, each throw is independent of all the throws before it, and two dice that are thrown together do not influence each other. How many throws does one need on average until
       this happens for the first time? The throw at which it happens is counted.
     rows:
     - a coin shows heads
@@ -158,8 +158,7 @@ piles:
     - 4
     explanation: What counts is the length of the set where the function is not continuous. For the first function and the
       fourth this is all of $[0, 1]$. The second fails only at $0$ and at the points $\frac1n$. The third fails exactly
-      at the points of the Cantor set, which has length $0$. A rising function can have only countably many jumps, for each
-      of them needs a fraction of its own between the values on its two sides.
+      at the points of the Cantor set, which has length $0$. For a rising function look at a point between $0$ and $1$ where it is not continuous. The limits from the left and from the right are different there, and there is a fraction between them. At another such point it is another fraction. So there are only countably many such points, and the two ends add at most two more.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaMeasureMonotoneSortedCoins2/Columns.lean

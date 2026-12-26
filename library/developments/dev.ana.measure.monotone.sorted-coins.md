@@ -110,7 +110,7 @@ $$\int f\,d\mu = \lim_{n \to \infty}\int f_n\,d\mu .$$
 
 It would be nice if some $f_n$ had already grown over $s$. But this need not happen. Let $f_n = 1 - \frac1n$ and $s = 1$. No $f_n$ ever reaches $s$, at any point!
 
-So give in a little. Take a number $c$ with $0 < c < 1$ and try with $cs$. Now at *every* point $x$ we have $f_n(x) \ge c\,s(x)$ from some time on. Where $s(x) = 0$ this is clear from the beginning. Where $s(x) > 0$, the limit of $f_n(x)$ is at least $s(x)$, and this is more than $c\,s(x)$. It does not happen at all points at the same time. So let $E_n$ be the set of the points [where $f_n(x) \ge c\,s(x)$][^over]. It is measurable, for on each of the finitely many sets where $s$ has one value we only compare $f_n$ with one number. These sets grow, and together they are all of $X$.
+So give in a little. Take a number $c$ with $0 < c < 1$ and try with $cs$. Now at *every* point $x$ we have $f_n(x) \ge c\,s(x)$ from some time on. Where $s(x) = 0$ this is clear from the beginning. Where $s(x) > 0$, the limit of $f_n(x)$ is at least $s(x)$, and this is more than $c\,s(x)$. It need not happen at all points at the same time. So let $E_n$ be the set of the points [where $f_n(x) \ge c\,s(x)$][^over]. It is measurable, for on each of the finitely many sets where $s$ has one value we only compare $f_n$ with one number. These sets grow, and together they are all of $X$.
 
 [^over]: ![over]
   The function $f_n$ and the simple function $cs$. The set $E_n$, where $f_n \ge cs$, is marked on the line. With $n$ it grows to everything.
@@ -196,7 +196,7 @@ Let the measure be a chance and let $f$ count something, with the values $0, 1, 
 
 $$P(f \ge 1) + P(f \ge 2) + P(f \ge 3) + \cdots .$$
 
-How often must one throw a fair die on average until the first six comes, if no throw influences another? At least $n$ throws are needed if the first $n - 1$ show no six, and this has the chance $\left(\frac56\right)^{n - 1}$. (If no six ever comes, the number of throws is $\infty$. The chance of this is not larger than any of these numbers, so it is $0$.) So the average is $1 + \frac56 + \left(\frac56\right)^2 + \cdots = 6$. No table of cases is needed. [Averages][^average] are integrals, and one may add them layer by layer.
+How often must one throw a fair die on average until the first six comes, if each throw is independent of all the throws before it? At least $n$ throws are needed if the first $n - 1$ show no six, and this has the chance $\left(\frac56\right)^{n - 1}$. (If no six ever comes, the number of throws is $\infty$. The chance of this is not larger than any of these numbers, so it is $0$.) So the average is $1 + \frac56 + \left(\frac56\right)^2 + \cdots = 6$. No table of cases is needed. [Averages][^average] are integrals, and one may add them layer by layer.
 
 [^average]: The chance is a measure on the set of all endless sequences of throws. [The integral from layers](/atom/ana.integrate.layers)
 

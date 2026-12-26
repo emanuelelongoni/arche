@@ -1,0 +1,24 @@
+id: geo.walls.shadows
+kind: statement
+cluster: geo-walls
+status: draft
+title: Shadows and cuts of polytopes
+gist: Images of polytopes under affine maps and intersections of two polytopes are polytopes again.
+body: |-
+  Let $P$ and $Q$ be polytopes in $\mathbb R^n$.
+
+  (a) If $A\colon\mathbb R^n\to\mathbb R^m$ is an affine map, then $A(P)$ is a polytope.
+
+  (b) $P\cap Q$ is a polytope.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.two-descriptions
+  capability: apply
+  reason: A polytope can be given by its corners or by its walls.
+relations:
+- relation: illuminates
+  target: geo.polytopes.two-descriptions
+  reason: Each part is plain in one description and hidden in the other.

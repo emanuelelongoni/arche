@@ -1,0 +1,45 @@
+id: geo.walls.back.proof
+kind: proof
+cluster: geo-walls
+status: draft
+title: Strict inequalities leave some room
+gist: A little way past x zero only the equalities at x zero can be broken.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x\in P$ and $y=x_0+\varepsilon(x_0-x)$. For $i\in I$ we have $\langle a_i,y\rangle=b_i+\varepsilon(b_i-\langle a_i,x\rangle)$. This is at most $b_i$ exactly if $\langle a_i,x\rangle=b_i$. For $i\notin I$ the inequality is strict at $x_0$, so it holds at $y$ if $\varepsilon$ is small.
+
+  *Step 2.* Part (b) holds. Let $\langle c,\cdot\rangle$ be largest at $x_0$, and let $x\in P_I$. By (a) $x_0+\varepsilon(x_0-x)\in P$ for some $\varepsilon>0$. So $\langle c,x_0-x\rangle\le0$. Also $\langle c,x\rangle\le\langle c,x_0\rangle$. So the values are equal.
+
+  *Step 3.* Part (c) holds. For $c=\sum_{i\in I}a_i$ the function $\langle c,\cdot\rangle$ is at most $\sum_{i\in I}b_i$ on $P$, with equality exactly on $P_I$. So $P_I$ is a face, and it contains $x_0$. If a face $F\ne P$ contains $x_0$, it is the set where some linear function is largest, and by (b) $P_I\subseteq F$. For $F=P$ this is clear. Now let $F$ be any face. For each $i$ for which it is possible choose a point of $F$ at which the inequality $i$ is strict, and let $x_0$ be the mean of these points, or any point of $F$ if there are none. As $F$ is convex, $x_0\in F$. Each $i\in I(x_0)$ is an equality on all of $F$. So $F\subseteq P_{I(x_0)}\subseteq F$.
+
+  *Step 4.* Part (d) holds. Near $x_0$ the inequalities with $i\notin I$ are strict. So near $x_0$ the set $P_I$ is the affine subspace of the solutions of $\langle a_i,x\rangle=b_i$, $i\in I$, and it lies in this subspace. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.walls.back
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: It defines faces by linear functions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Go back
+- id: s2
+  output: Part (b) holds.
+  title: The function is constant
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The smallest face
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The dimension

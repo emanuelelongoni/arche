@@ -1,0 +1,24 @@
+id: geo.walls.false-direction.witness
+kind: witness
+cluster: geo-walls
+status: draft
+title: A pyramid with the tip up or down
+gist: Four edges arrive at the tip or none.
+body: |-
+  Let $P$ be the convex hull of the four points $(\pm1,\pm1,0)$ and the tip $(0,0,1)$. The tip is joined with all four corners of the square by edges.
+
+  For the heights $x+2y+10z$ the tip is the highest vertex. In the square $0$, $1$, $1$, $2$ edges arrive, and at the tip $4$. So the numbers for $i=0,\dots,4$ are $1,2,1,0,1$.
+
+  For the heights $x+2y-10z$ the tip is the lowest vertex. One more edge arrives at each corner of the square, so $1$, $2$, $2$, $3$, and none at the tip. The numbers are $1,1,2,1,0$.
+
+  *What is true*
+
+  For simple polytopes the claim holds, by [[geo.polytopes.dehn-sommerville]] (a). The proof breaks at the tip. The two edges from the tip to opposite corners of the square do not belong to a face of dimension $2$ that has exactly these two edges at the tip.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.walls.false-direction
+parts:
+- id: what-is-true
+  title: What is true

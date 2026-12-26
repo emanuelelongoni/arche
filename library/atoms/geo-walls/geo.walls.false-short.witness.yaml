@@ -1,0 +1,24 @@
+id: geo.walls.false-short.witness
+kind: witness
+cluster: geo-walls
+status: draft
+title: Twice d corners and two to the power d walls
+gist: The hull of the unit vectors and their negatives breaks every such bound.
+body: |-
+  The polytope $C$ of [[geo.walls.cross]] in $\mathbb R^d$ has $2d$ vertices, and every list of closed half-spaces for it has at least $2^d$ members. For a given $c$ one has $2^d>2cd$ if $d$ is large.
+
+  *What is true*
+
+  In the plane a polygon has as many sides as corners. In space a polytope of dimension $3$ with $k$ vertices has at most $2k-4$ faces of dimension $2$, by [[geo.walls.three-counts]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.walls.false-short
+requires:
+- atom: geo.walls.cross
+  capability: apply
+  reason: It counts the corners and the walls.
+parts:
+- id: what-is-true
+  title: What is true

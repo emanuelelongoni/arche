@@ -1,0 +1,38 @@
+id: geo.walls.simple.proof
+kind: proof
+cluster: geo-walls
+status: draft
+title: The distances from the walls are coordinates
+gist: Near a corner with d walls the polytope looks like the set of all points with coordinates at least 0.
+body: |-
+  *The argument*
+
+  Let $P$ be given by inequalities $\langle a_i,x\rangle\le b_i$ of which none is superfluous. By [[geo.walls.facets]] they belong to the facets.
+
+  *Step 1.* (a) implies (c). Let $v$ be a vertex, and let $I=I(v)$. By (a) and by (d) of [[geo.walls.back]] the $d$ vectors $a_i$ with $i\in I$ are linearly independent. So the numbers $y_i=b_i-\langle a_i,x\rangle$ for $i\in I$ are affine coordinates in $\mathbb R^d$. All of them are $0$ at $v$ and at least $0$ on $P$. Near $v$ the set $P$ consists of all points with $y_i\ge0$ for $i\in I$. By [[geo.polytopes.faces]] (a) the faces that contain $v$ are the sets $P_J$ with $J\subseteq I$. Near $v$ such a face consists of the points with $y_i=0$ for $i\in J$ and $y_i\ge0$ for the other $i\in I$. So its dimension is $d-|J|$, and different $J$ give different faces. In particular the edges at $v$ are the $P_J$ with $|J|=d-1$, and there is one for each $i\in I$, on which only $y_i$ varies. The face $P_J$ contains the edges for $i\in I\setminus J$ and no others. So $k$ chosen edges at $v$ are exactly the edges at $v$ of one face, namely the one for the complement of the $k$ indices, and it has the dimension $k$.
+
+  *Step 2.* (b) implies (a). Let $v$ be a vertex, and let $w_1,\dots,w_d$ be the other ends of its edges. They do not lie in a common hyperplane with $v$. Otherwise some affine function, not constant, would be $0$ at all these points, and Step 5 of [[geo.walls.facets.proof]] gives a contradiction. Let $G$ be a facet that contains $v$. It is a polytope of dimension $d-1$ in its hyperplane. If $d\ge2$, by [[geo.walls.facets]] (c) at least $d-1$ of its edges contain $v$, and these are edges of $P$. Not all $d$ edges lie in $G$. So $G$ contains exactly $d-1$ of the $w_i$, and together with $v$ these determine the hyperplane of $G$. So there are at most $d$ facets at $v$, and by [[geo.walls.facets]] (c) at least $d$. If $d=1$, $P$ is a segment, and each vertex lies in exactly one facet, namely itself.
+
+  That (c) implies (b) is part of the definition. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.walls.simple
+requires:
+- atom: geo.walls.facets
+  capability: apply
+  reason: It says which walls are needed and counts at a corner.
+- atom: geo.walls.back
+  capability: apply
+  reason: It gives the dimension of a face from its equalities.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (c).
+  title: Coordinates at a corner
+- id: s2
+  output: (b) implies (a).
+  title: From edges to facets

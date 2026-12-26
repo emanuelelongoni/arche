@@ -10,7 +10,7 @@ body: |-
 
   Both proofs read from the order of a product that two images move a common pair of points in the same direction. The question is whether it is the same pair for all images.
 
-  [[grp.permutations.automorphisms-preserving-three-cycles.proof-overlap-in-two-points]] fixes the pair of the first two images and excludes for each further image that it misses the pair. For this it computes a product of three elements, which has order $5$ before and not after the automorphism.
+  [[grp.permutations.automorphisms-preserving-three-cycles.proof-overlap-in-two-points]] fixes the pair of the first two images and excludes for each further image that it misses the pair. For this it computes a product of three elements. The product of each further generator with the first two is a $5$-cycle, so its image has order $5$ too. If the image of the generator missed the pair, the three images would move only four points, and no permutation of four points has order $5$.
 
   [[grp.permutations.automorphisms-preserving-three-cycles.proof-too-large-for-four-points]] asks which families of triples meet in pairs at all. There are two kinds [[grp.permutations.sets-that-meet-in-all-but-one]]. One is the wanted one, and the other lies in four points and so has room for $12$ even permutations only. No product of three elements is computed.
 
@@ -18,7 +18,7 @@ body: |-
 
   The same argument, with pairs in place of triples, proves the theorem on automorphisms that preserve transpositions [[grp.permutations.automorphisms-preserving-transpositions]]. There the second family is a triangle.
 
-  The families are known in combinatorics. Join two sets with $k$ elements if they differ in one element. The families of the theorem are the sets of vertices that are all joined to each other in this graph, the Johnson graph. The theorem has a counterpart for subspaces of a vector space: if subspaces of dimension $k$ meet in dimension $k-1$ each, they have a common subspace of dimension $k-1$, or they lie in one of dimension $k+1$. It holds for the same reason.
+  The families are known in combinatorics. Join two sets with $k$ elements if they differ in one element. The families of the theorem are the sets of vertices that are all joined to each other in this graph, the Johnson graph. The theorem has a counterpart for subspaces of a vector space: if subspaces of dimension $k$ meet in dimension $k-1$ each, they have a common subspace of dimension $k-1$, or they lie in one of dimension $k+1$. The proof has the same plan, with sums in place of unions. Take two members $A$ and $B$, and let $I=A\cap B$ and $U=A+B$. Suppose that a member $C$ does not contain $I$. Then $C\cap A$ and $C\cap B$ have dimension $k-1$ and are different, because otherwise both would be equal to $I$. So they span $C$, and $C\subseteq U$. Their intersection $C\cap I$ has dimension $k-2$. A member $D$ that is not contained in $U$ therefore contains $I$, and $D\cap U=I$. Then $C\cap D\subseteq C\cap I$ has dimension at most $k-2$, which is impossible.
 
   *Where it stops*
 

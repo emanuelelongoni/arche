@@ -199,7 +199,16 @@ def test_open_claims_of_a_pull_request_come_first(desk, github, tmp_path, monkey
     git(desk, "add", "-A")
     git(desk, "commit", "-qm", "page")
     git(desk, "push", "-q", "origin", "claude/page")
+    # another claim there has been certified in the base branch since
+    (desk / page).with_name("grp.v.mathematics.yaml").write_text("- id: v\n  lean:\n    status: open\n")
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "copied")
+    git(desk, "push", "-q", "origin", "HEAD:claude/page")
     git(desk, "checkout", "-q", "main")
+    (desk / page).with_name("grp.v.mathematics.yaml").write_text("- id: v\n  lean:\n    status: certified\n")
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "certified")
+    git(desk, "push", "-q", "origin", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")
     pull = {"number": 7, "draft": False, "head": {"ref": "claude/page", "repo": {"full_name": astra.REPO}}, "base": {"ref": "main"}}
     github["pulls"] = [pull, {**pull, "number": 8, "draft": True}]
     w.main(["next", "certify"])

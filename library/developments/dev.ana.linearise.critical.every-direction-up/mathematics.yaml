@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Two parabolas
+  claim: >-
+    Let f(x,y) = (y - x^2)(y - 2x^2). For every m /= 0 and 0 < |x| < |m|/2 we have f(x,mx) > 0; f(x,0) = 2x^4, f(0,y) = y^2 and f(x, 3x^2/2) = -x^4/4.
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim1.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: A formula of second order (the derivative of the error)
+  claim: >-
+    Let f be a real function, differentiable on an open set U of R^n, with Df differentiable at a, and let r(h) = f(a+h) - f(a) - Df(a)h - D^2f(a)(h,h)/2. Then for
+    a + h in U the function r is differentiable at h, and Dr(h)k = Df(a+h)k - Df(a)k - D^2f(a)(h,k) for all k.
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim2.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: A common stretch
+  claim: >-
+    Let n >= 1 and let Q be a continuous real function on R^n with Q(ch) = c^2 Q(h) for all real c and Q(h) > 0 for all h /= 0. Then there is m > 0 with Q(h) >= m
+    |h|^2 for all h. If r is a real function defined near 0 with r(h)/|h|^2 -> 0 as h -> 0, there is d > 0 with Q(h)/2 + r(h) >= m|h|^2/4 for all |h| < d, h /= 0.
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim3.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: How to see the signs
+  claim: >-
+    The form A s^2 + 2B st + C t^2 with real A, B, C is positive for all (s,t) /= (0,0) exactly if A > 0 and AC - B^2 > 0, negative for all of them exactly if A <
+    0 and AC - B^2 > 0, and it takes both signs exactly if AC - B^2 < 0.
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim4.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: How to see the signs (a landscape)
+  claim: >-
+    The function x^3 + y^3 - 3xy has its level places exactly at (0,0) and (1,1). It has neither a local minimum nor a local maximum at (0,0), and a strict local
+    minimum at (1,1).
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim5.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: What the sphere has done
+  claim: >-
+    On the real Hilbert space of square summable sequences let f(x) = sum over n >= 1 of (x_n^2/n - x_n^3). This is defined and differentiable everywhere, with Df(0)
+    = 0, and Df is differentiable at 0 with D^2f(0)(h,h) = sum 2 h_n^2/n > 0 for h /= 0. At 2/n times the n-th unit vector f has the value -4/n^3. So 0 is not a local
+    minimum.
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim6.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Three level places
+  claim: >-
+    The function x^4 + y^4 - 4xy has exactly the level places (0,0), (1,1), (-1,-1). It is at least -2 everywhere, with equality exactly at (1,1) and (-1,-1), and
+    has neither a local minimum nor a local maximum at (0,0).
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim7.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: A common stretch is enough
+  claim: >-
+    Let f be a real function on the plane and d > 0 with f(tu) > f(0) for all unit vectors u and 0 < t < d. Then f has a strict local minimum at 0. For f = (y - x^2)(y
+    - 2x^2) and u = (cos p, sin p) with 0 < p < pi/2 we have f(tu) > 0 for 0 < t < sin p/(2 cos^2 p) and f(tu) < 0 for t between this number and its double.
+  lean:
+    path: lean/Arche/Developments/EveryDirectionUp/Claim8.lean
+    declaration: Arche.Developments.EveryDirectionUp.Claim8.certificate
+    scope: To be written.
+    status: open

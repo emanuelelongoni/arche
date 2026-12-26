@@ -68,7 +68,9 @@ $$D^2f(a)(h, h) = f_{xx}\,s^2 + 2f_{xy}\,st + f_{yy}\,t^2 .$$
 :::atom ana.linearise.second-order | The formula of second order
 Let $f$ be a real function on an open set $U$ of $\mathbb R^n$ that is differentiable at every point of $U$, and let $Df$ be differentiable at the point $a$. Then
 
-$$f(a + h) = f(a) + Df(a)h + \tfrac12D^2f(a)(h, h) + r(h) , \qquad \frac{r(h)}{|h|^2} \to 0 \text{ for } h \to 0 .$$
+$$f(a + h) = f(a) + Df(a)h + \tfrac12D^2f(a)(h, h) + r(h) ,$$
+
+where $\frac{r(h)}{|h|^2} \to 0$ for $h \to 0$.
 :::
 
 Where does it come from? Everything that we want to know about the error $r(h)$ is hidden in its derivative.
@@ -152,7 +154,7 @@ On $y = -x$ we get $x^2 - 4x^2 + x^2 = -2x^2$, which is negative. Completing the
 
 The same calculation settles all cases with two variables. For $A \ne 0$
 
-$$As^2 + 2Bst + Ct^2 = A\left(s + \tfrac BAt\right)^2 + \frac{AC - B^2}A\,t^2 .$$
+$$\begin{aligned}&As^2 + 2Bst + Ct^2 \\ &\quad= A\left(s + \tfrac BAt\right)^2 + \frac{AC - B^2}A\,t^2 .\end{aligned}$$
 
 So the form is positive for all $(s, t) \ne (0, 0)$ exactly if $A > 0$ and $AC - B^2 > 0$. It is negative for all of them exactly if $A < 0$ and $AC - B^2 > 0$. And if $AC - B^2 < 0$, it takes both signs. (This is true for $A = 0$ as well. Then $B \ne 0$, and one sees it at $2Bst + Ct^2 = t\,(2Bs + Ct)$.) In more variables one goes on [completing squares][^forms], or uses the determinants of [the corners of the matrix](/atom/lin.forms.definite-minors).
 
@@ -226,7 +228,7 @@ Begin with $(x^2 - y^2)^2$. What is missing?
 $f_x = 4x^3 - 4y$ and $f_y = 4y^3 - 4x$. Both are $0$ if $y = x^3$ and $x = y^3$, so $x = x^9$. This gives $(0, 0)$, $(1, 1)$ and $(-1, -1)$. The second derivatives are $f_{xx} = 12x^2$, $f_{xy} = -4$ and $f_{yy} = 12y^2$. At $(0, 0)$ we have $AC - B^2 = -16$, a pass. At the other two $A = 12$ and $AC - B^2 = 128$, two pits, both at the height $-2$.
 
 The test says only that they are lowest nearby. But
-$$(x^2 - y^2)^2 + 2(xy - 1)^2 = x^4 + y^4 - 4xy + 2 = f(x, y) + 2 .$$
+$$\begin{aligned}(x^2 - y^2)^2 + 2(xy - 1)^2 &= x^4 + y^4 - 4xy + 2 \\ &= f(x, y) + 2 .\end{aligned}$$
 So $f(x, y) \ge -2$ everywhere, with equality only if $x^2 = y^2$ and $xy = 1$, that is, at the two pits.
 :::
 

@@ -115,7 +115,7 @@ Again $y = 2x$, and $5x^2 = c$. The best value is $5x = \sqrt{5c}$. Its slope is
 
 This is no accident. Let the condition be $g(x) = c$, and suppose that for each $c$ near $0$ there is a best point $a(c)$, which depends differentiably on $c$. The best value is $f(a(c))$. We differentiate it by the chain rule, and use $Df = \lambda\,Dg$ at the point $a(c)$:
 
-$$\frac{d}{dc}\,f(a(c)) = Df\,a'(c) = \lambda\,Dg\,a'(c) = \lambda\,\frac{d}{dc}\,g(a(c)) = \lambda\,\frac{d}{dc}\,c = \lambda .$$
+$$\begin{aligned}\frac{d}{dc}\,f(a(c)) &= Df\,a'(c) = \lambda\,Dg\,a'(c) \\ &= \lambda\,\frac{d}{dc}\,g(a(c)) = \lambda\,\frac{d}{dc}\,c = \lambda .\end{aligned}$$
 
 So $\lambda$ says how much the best value grows if the condition is relaxed by one unit, to first order. If somebody offers to relax the condition for money, then $\lambda$ is the price per unit at which it is just not worth it any more.
 

@@ -91,7 +91,7 @@ That is all. In the end everything is wet, and $N$ is the count of the whole sur
 :::atom top.morse.heights | The count of a landscape
 Let a closed surface be made of finitely many triangles, and let its corners have different heights. Then
 
-$$\#\text{pits} - \#\text{passes} + \#\text{peaks} = \#\text{corners} - \#\text{edges} + \#\text{triangles} .$$
+$$\begin{aligned}&\#\text{pits} - \#\text{passes} + \#\text{peaks} \\ &\quad= \#\text{corners} - \#\text{edges} + \#\text{triangles} .\end{aligned}$$
 :::
 
 Look at the two sides. The left one is about the landscape, about high and low. The right one *does not know the heights at all*. You may choose new heights as wildly as you like, raise valleys and sink summits. New peaks appear, others go. But the number of pits minus passes plus peaks remains the same, always.
@@ -213,7 +213,7 @@ A closed surface is made of $F$ triangles, with $V$ corners and $E$ edges, and $
 Count the pairs of an edge and a triangle to which it belongs, in two ways.
 +++
 Every edge belongs to two triangles, and every triangle has three edges. So $2E = 3F$. Every edge has two ends, so the sum of all $n(v)$ is $2E$. The sum of all $6 - n(v)$ is
-$$6V - 2E = 6V - 6E + 4E = 6V - 6E + 6F = 12 ,$$
+$$\begin{aligned}6V - 2E &= 6V - 6E + 4E \\ &= 6V - 6E + 6F = 12 ,\end{aligned}$$
 since $4E = 6F$. If all corners had six or more neighbours, the sum would be at most $0$.
 
 On a ring the sum is $0$. In the net of this page every corner has exactly six neighbours. So the claim is false there.

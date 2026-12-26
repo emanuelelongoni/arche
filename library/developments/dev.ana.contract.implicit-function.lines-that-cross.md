@@ -153,7 +153,9 @@ When does it have an inverse? If $D_yF$ has one, we can calculate back: from the
 :::atom ana.contract.implicit-function | The implicit function theorem
 Let $m, n \ge 1$, let $U$ be open in $\mathbb R^m \times \mathbb R^n$, and let $F$ be a continuously differentiable map from $U$ to $\mathbb R^n$. Let $F(a, b) = 0$, and let $D_yF(a, b)$ have an inverse. Then there are open balls $P$ around $a$ and $Q$ around $b$ such that for every $x$ in $P$ there is exactly one $y = g(x)$ in $Q$ with $F(x, y) = 0$. The map $g$ is continuously differentiable, and
 
-$$Dg(x) = -D_yF(x, g(x))^{-1}\, D_xF(x, g(x)) .$$
+$$Dg(x) = -(D_yF)^{-1}\, D_xF ,$$
+
+with both parts of the derivative taken at $(x, g(x))$.
 :::
 
 The formula comes from the chain rule, applied to $F(x, g(x)) = 0$. Now this is allowed, since we know that $g$ is differentiable. Notice the two balls. For $x$ in $P$ there may be more solutions, but not in $Q$.

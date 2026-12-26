@@ -22,7 +22,7 @@ In which positions of the arm can the hand go a little way in every direction th
 
 Let the upper arm and the forearm both have the length $1$. (Think of $25$ centimetres.) The shoulder is at $(0, 0)$. Let $\alpha$ be the direction of the upper arm, and let $\beta$ be the angle by which the elbow is bent, so that $\beta = 0$ is the stretched arm. [The hand is at][^arm]
 
-$$f(\alpha, \beta) = \bigl(\cos\alpha + \cos(\alpha + \beta),\ \sin\alpha + \sin(\alpha + \beta)\bigr) .$$
+$$f(\alpha, \beta) = \begin{pmatrix}\cos\alpha + \cos(\alpha + \beta)\\ \sin\alpha + \sin(\alpha + \beta)\end{pmatrix} .$$
 
 [^arm]: ![arm]
   The arm with its two angles. In pale lines the other position that brings the hand to the same place.
@@ -43,7 +43,9 @@ $$A = Df\!\left(0, \tfrac\pi2\right) = \begin{pmatrix}-1 & -1\\ 1 & 0\end{pmatri
 
 It takes a small change of the angles to a change of the place. We want to go the other way. The place should change by $(0.2,\ 0.1)$, so we ask for the angles $h$ with $Ah = (0.2,\ 0.1)$:
 
-$$h = A^{-1}\begin{pmatrix}0.2\\ 0.1\end{pmatrix} = \begin{pmatrix}0 & 1\\ -1 & -1\end{pmatrix}\begin{pmatrix}0.2\\ 0.1\end{pmatrix} = \begin{pmatrix}0.1\\ -0.3\end{pmatrix} .$$
+$$h = \begin{pmatrix}0 & 1\\ -1 & -1\end{pmatrix}\begin{pmatrix}0.2\\ 0.1\end{pmatrix} = \begin{pmatrix}0.1\\ -0.3\end{pmatrix} .$$
+
+Here the first matrix is $A^{-1}$.
 
 So turn the shoulder by $0.1$, and take $0.3$ off the bend of the elbow. The hand arrives at about $(1.194,\ 1.080)$. It is $5$ millimetres off.
 
@@ -84,11 +86,13 @@ It takes both to the same point: $S(x) = x + A^{-1}(y - b) - (x - a) = a + A^{-1
 
 The derivative of $S$ at $x$ is
 
-$$DS(x) = 1 - A^{-1}Df(x) = A^{-1}\bigl(A - Df(x)\bigr) ,$$
+$$\begin{aligned}DS(x) &= 1 - A^{-1}Df(x) \\ &= A^{-1}\bigl(A - Df(x)\bigr) ,\end{aligned}$$
 
 where $1$ is the map that changes nothing. At $a$ this is $0$. As $Df$ is continuous, it is still small near $a$. So there is a radius $r > 0$ such that the closed ball $B$ around $a$ with this radius lies in $U$, and $\|DS(x)\| \le \frac12$ for all $x$ in $B$. A bound for the derivative [bounds the change][^segment], so
 
-$$|S(x) - S(x')| \le \tfrac12\,|x - x'| \qquad\text{for all } x \text{ and } x' \text{ in } B .$$
+$$|S(x) - S(x')| \le \tfrac12\,|x - x'|$$
+
+for all $x$ and $x'$ in $B$.
 
 [^segment]: Along a straight segment on which the norm of the derivative is at most $M$, a map moves at most $M$ times as far as its argument. [How far apart can two maps with the same derivative be?](/read/dev.ana.linearise.antiderivatives.two-altimeters) In a ball the segment between two points stays in the ball.
 
@@ -100,7 +104,7 @@ Are we done? Two walkers in $B$ come closer. But nobody has said that they stay 
 How far may $y$ be from $b$, so that $S$ takes every point of $B$ to a point of $B$? Look first at what $S$ does to $a$.
 +++
 $S(a) - a = A^{-1}(y - b)$ has at most the length $\|A^{-1}\|\,|y - b|$. Let this be less than $\frac r2$. Then for every $x$ in $B$
-$$|S(x) - a| \le |S(x) - S(a)| + |S(a) - a| < \tfrac12\,r + \tfrac12\,r = r .$$
+$$\begin{aligned}|S(x) - a| &\le |S(x) - S(a)| + |S(a) - a| \\ &< \tfrac12\,r + \tfrac12\,r = r .\end{aligned}$$
 So it is enough that $|y - b| < \frac r{2\,\|A^{-1}\|}$. We even see that $S(x)$ is never on the rim of $B$.
 :::
 
@@ -174,12 +178,12 @@ The arm shows it, too. A full turn of the shoulder changes nothing. And even wit
 
 Where does the arm have no inverse derivative? In general
 
-$$Df(\alpha, \beta) = \begin{pmatrix}-\sin\alpha - \sin(\alpha + \beta) & -\sin(\alpha + \beta)\\ \cos\alpha + \cos(\alpha + \beta) & \cos(\alpha + \beta)\end{pmatrix} .$$
+$$Df = \begin{pmatrix}-\sin\alpha - \sin\gamma & -\sin\gamma\\ \cos\alpha + \cos\gamma & \cos\gamma\end{pmatrix} , \qquad \gamma = \alpha + \beta .$$
 
 :::pause
 Calculate the determinant. It becomes very short. Could one have known beforehand that $\alpha$ does not appear in it?
 +++
-It is $-\sin\alpha\cos(\alpha + \beta) + \cos\alpha\sin(\alpha + \beta) = \sin\beta$. The other terms cancel.
+It is $-\sin\alpha\cos\gamma + \cos\alpha\sin\gamma = \sin(\gamma - \alpha) = \sin\beta$. The other terms cancel.
 
 If the whole arm is turned at the shoulder, the picture on the table is turned, and a turn does not change areas. The determinant says [by which factor small areas are multiplied][^volume]. So it cannot depend on $\alpha$.
 :::

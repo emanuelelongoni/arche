@@ -80,7 +80,9 @@ If one level place is not enough, what is? We need something that speaks about t
 
 A real function $f$ on a [convex set][^convexset] is called *convex* if for all points $x$ and $y$ of the set
 
-$$f((1 - t)x + ty) \le (1 - t)f(x) + tf(y) \qquad\text{for } 0 \le t \le 1 .$$
+$$f((1 - t)x + ty) \le (1 - t)f(x) + tf(y)$$
+
+for $0 \le t \le 1$.
 
 [^convexset]: A set that contains with any two points the whole segment between them. [What lies between two points, and between many?](/read/dev.geo.between.hull.the-dog-is-home)
 
@@ -117,7 +119,9 @@ By the chain rule $\varphi'(t) = Df(x + th)h$ and $\varphi''(t) = D^2f(x + th)(h
 :::atom ana.optimisation.convex-second | Convex, by the second derivative
 Let $f$ be a real function on an open convex set $U$ in $\mathbb R^n$, let $f$ be differentiable, and let $Df$ be differentiable at every point of $U$. Then $f$ is convex if and only if
 
-$$D^2f(x)(h, h) \ge 0 \qquad\text{for all } x \text{ in } U \text{ and all } h .$$
+$$D^2f(x)(h, h) \ge 0$$
+
+for all $x$ in $U$ and all $h$.
 :::
 
 Compare this with the test at a level place. There the form had to be positive at *one* point, and we learned something about the neighbourhood. Here it may be $0$, but we ask at *every* point, and we learn something about the whole.
@@ -174,7 +178,7 @@ Let $v$ and $w$ be the vectors of length $1$ that point from $p$ to $q$ and from
 For each vector $y$ we have $|y| \ge \langle y, e\rangle$ if $|e| \le 1$. How long is $v + w$?
 +++
 We have $|v + w|^2 = 2 + 2\langle v, w\rangle \le 1$. Let $h = x - p$. Then
-$$|x - q| = |q - p - h| \ge \langle q - p - h, v\rangle = |q - p| - \langle h, v\rangle ,$$
+$$\begin{aligned}|x - q| = |q - p - h| &\ge \langle q - p - h, v\rangle \\ &= |q - p| - \langle h, v\rangle ,\end{aligned}$$
 and in the same way $|x - r| \ge |r - p| - \langle h, w\rangle$. And $|x - p| = |h| \ge \langle h, v + w\rangle$, since $|v + w| \le 1$. We add the three lines. The products with $h$ cancel, and
 $$L(x) \ge |q - p| + |r - p| = L(p) .$$
 :::
@@ -205,7 +209,7 @@ Let $f$ be a real function on an open convex set $U$ of $\mathbb R^n$ such that 
 Take two points, and walk from the one to the other.
 +++
 Let $x$ and $y$ be points of $U$, and let $h = y - x$. The points $x + th$ with $0 \le t \le 1$ lie in $U$, and since $U$ is open, this is so for some $t$ a little beyond both ends as well. Let $\varphi(t) = f(x + th)$ on this open interval. By the chain rule $\varphi''(t) = D^2f(x + th)(h, h) \ge 0$. So $\varphi$ is convex, and
-$$f((1 - t)x + ty) = \varphi(t) \le (1 - t)\varphi(0) + t\varphi(1) = (1 - t)f(x) + tf(y) .$$
+$$\begin{aligned}f((1 - t)x + ty) = \varphi(t) &\le (1 - t)\varphi(0) + t\varphi(1) \\ &= (1 - t)f(x) + tf(y) .\end{aligned}$$
 :::
 
 ## What to take with you

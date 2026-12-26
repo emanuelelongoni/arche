@@ -176,6 +176,11 @@ const label = (g, text, x, y, size, colour = TEXT, align = "center", weight = 40
   g.fillStyle = colour;
   g.fillText(text, x, y);
 };
+/** The largest size, at most `size`, at which each of the lines fits into the width. */
+const within = (g, lines, size, width, weight = 400) => {
+  g.font = `${weight} ${size}px ${FACE}`;
+  return size * Math.min(1, width / Math.max(...lines.map((t) => g.measureText(t).width)));
+};
 /** Runs of squares, each a sheet of paper; those too small to be seen one by one are drawn as one strip. */
 const squares = ({ g, o }, runs, m, { sides = false, shift = 0, count = Infinity, fade = null } = {}) => {
   let left = count;
@@ -412,7 +417,11 @@ const nine = (pen, box) => {
     const size = Math.min(s * m.s * 0.42, 40);
     if (size > 5) label(g, String(s), m.x + (x + s / 2) * m.s, m.y + (y + s / 2) * m.s + size * 0.34, size, BACK);
   });
-  label(g, "33 × 32, nine squares, no two alike", pen.foot.x + pen.foot.w / 2, pen.foot.y, pen.narrow ? 15 : 21);
+  const all = "33 × 32, nine squares, no two alike";
+  const big = pen.narrow ? 15 : 21;
+  const lines = within(g, [all], big, pen.foot.w) < big ? ["33 × 32, nine squares,", "no two alike"] : [all];
+  const size = within(g, lines, big, pen.foot.w);
+  lines.forEach((t, i) => label(g, t, pen.foot.x + pen.foot.w / 2, pen.foot.y + i * size * 1.25, size));
 };
 
 /** The second areas: those of squares stand on the line, and the one of the whole hangs below it. */
@@ -438,26 +447,45 @@ const ledger = (pen, box) => {
   g.fillStyle = PAPERS[1];
   g.fillRect(box.x, line + 2, u * 1.2, u * 1.2);
   const size = narrow ? 15 : 20;
-  label(g, "f(s)² for each square: never below the line", box.x, line - Math.min(k, u * 1.3) - 16, size, TEXT, "left");
+  const all = "f(s)² for each square: never below the line";
+  const above = within(g, [all], size, box.w) < size ? ["f(s)² for each square:", "never below the line"] : [all];
+  const top = line - Math.min(k, u * 1.3) - 16;
+  above.forEach((t, i) => label(g, t, box.x, top - (above.length - 1 - i) * size * 1.25, within(g, above, size, box.w), TEXT, "left"));
   label(g, "−1", box.x + u * 0.6, line + u * 0.78, u * 0.5, BACK);
-  label(g, "f(1) · f(α) for the whole", box.x + u * 1.2 + 14, line + u * 0.68, size, TEXT, "left");
+  const below = "f(1) · f(α) for the whole";
+  if (within(g, [below], size, box.w - u * 1.2 - 14) === size) label(g, below, box.x + u * 1.2 + 14, line + u * 0.68, size, TEXT, "left");
+  else label(g, below, box.x, line + u * 1.2 + size * 1.4, within(g, [below], size, box.w), TEXT, "left");
 };
 
 const powers = ({ g, narrow }, box, unit) => {
   const rows = narrow ? [2, 5, 8, 12, 16] : [1, 2, 3, 5, 8, 12, 16];
-  const size = Math.min(box.h / (rows.length * 1.32), narrow ? 19 : 27);
-  rows.forEach((k, i) => {
-    const y = box.y + size * (1 + 1.3 * i);
+  const table = rows.map((k) => {
     // The power is a whole number less the same power of the other root, which soon is too small for the usual digits.
     const other = [1, -1].find((e) => Math.abs(unit + e / unit - Math.round(unit + e / unit)) < 1e-6) / unit;
     const rest = other ** k;
     const near = Math.round(unit ** k + rest);
     const places = Math.max(5, Math.ceil(-Math.log10(Math.abs(rest))) + 1);
-    const whole = String(rest > 0 ? near - 1 : near);
-    const part = (rest > 0 ? 1 - rest : -rest).toFixed(places).slice(2);
-    const mid = box.x + box.w * 0.62;
-    label(g, `ε${[...String(k)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")}`, box.x + box.w * 0.1, y, size, GOLD, "left");
-    label(g, whole, mid, y, size, TEXT, "right");
-    label(g, `.${part}`, mid, y, size, Math.abs(rest) < 0.02 ? GOLD : TEXT, "left");
+    return {
+      name: `ε${[...String(k)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")}`,
+      whole: String(rest > 0 ? near - 1 : near),
+      part: `.${(rest > 0 ? 1 - rest : -rest).toFixed(places).slice(2)}`,
+      close: Math.abs(rest) < 0.02,
+    };
+  });
+  // Three columns, and all points of the numbers below one another.
+  let size = Math.min(box.h / (rows.length * 1.32), narrow ? 19 : 27);
+  g.font = `400 ${size}px ${FACE}`;
+  const widest = (key) => Math.max(...table.map((r) => g.measureText(r[key]).width));
+  const columns = [widest("name"), widest("whole"), widest("part")];
+  const need = columns[0] + size + columns[1] + columns[2];
+  const s = Math.min(1, box.w / need);
+  size *= s;
+  const x = box.x + (box.w - need * s) / 2;
+  const point = x + (need - columns[2]) * s;
+  table.forEach((r, i) => {
+    const y = box.y + size * (1 + 1.3 * i);
+    label(g, r.name, x, y, size, GOLD, "left");
+    label(g, r.whole, point, y, size, TEXT, "right");
+    label(g, r.part, point, y, size, r.close ? GOLD : TEXT, "left");
   });
 };

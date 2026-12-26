@@ -610,6 +610,9 @@ const flat = (pen, b, t) => {
     line(g, sample((x) => Math.min(1e6, M ** k * FLAT.f(x / M)), -wide, wide, 200).map(([x, y]) => [l.x + s * x, l.y - s * y]), INK, small ? 2.4 : 3.6);
     dot(g, l.x, l.y, small ? 5 : 7, RED);
   }, wide / M);
-  word(g, `${times(M)} × across`, L.x + L.r * 0.8, L.y - L.r * 0.86, size, INK, "left", 600);
-  word(g, `${M ** k < 1e6 ? times(M ** k) : `${times(Math.round(M ** k / 1e6))} million`} × up`, L.x + L.r * 0.8, L.y - L.r * 0.86 + size * 1.25, size, INK, "left", 600);
+  const up = `${M ** k < 1e6 ? times(M ** k) : `${times(Math.round(M ** k / 1e6))} million`} × up`;
+  g.font = `600 ${size}px ${FACE}`;
+  const at = Math.min(L.x + L.r * 0.8, pen.o.w - 10 - g.measureText(up).width);
+  word(g, `${times(M)} × across`, at, L.y - L.r * 0.86, size, INK, "left", 600);
+  word(g, up, at, L.y - L.r * 0.86 + size * 1.25, size, INK, "left", 600);
 };

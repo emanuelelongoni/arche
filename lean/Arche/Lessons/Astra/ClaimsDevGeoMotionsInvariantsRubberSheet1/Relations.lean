@@ -119,7 +119,7 @@ def symmetries [Finite X] (S : Set (Relation X)) : Subgroup (Perm X) where
     have inj : Function.Injective F := by
       intro b c e
       exact Subtype.ext (funext fun i => f.injective (congrFun (congrArg Subtype.val e) i))
-    obtain ⟨b,hb⟩ := Finite.surjective_of_injective F inj ⟨a,ha⟩
+    obtain ⟨b,hb⟩ := Finite.surjective_of_injective inj ⟨a,ha⟩
     have e : f ∘ b.val = a := congrArg Subtype.val hb
     change ⇑f⁻¹ ∘ a ∈ R.2
     rw [← e, ← Function.comp_assoc, show ⇑f⁻¹ ∘ f = id from funext f.symm_apply_apply]
@@ -138,7 +138,7 @@ theorem closure :
     constructor
     · exact fun h => ⟨symmetries (dual respects M), h.symm⟩
     rintro ⟨G,rfl⟩
-    letI := Fintype.ofFinite Y
+    let := Fintype.ofFinite Y
     let a := (Fintype.equivFin Y).symm
     exact Set.Subset.antisymm
       (fun f hf => (recover G a a.surjective f).mp (hf ⟨_,lists G a⟩ (stable G a)))

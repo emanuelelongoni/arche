@@ -1,3 +1,4 @@
+import Mathlib.Data.Finite.Perm
 import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Actions
 
 namespace Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Threes
@@ -30,7 +31,7 @@ theorem three_threes_aux (total : Nat.card X = 10) (S : X) :
     split
     · exact e.mpr ‹_›
     · exact ((by decide : Nat.Prime 3).eq_one_or_self_of_dvd _ d).resolve_left (mt e.mp ‹_›)
-  refine ⟨total, Set.ext fixed, fun R h => (sizes R).trans (if_neg h), ?_⟩
+  refine ⟨total, Set.ext fixed, fun R h => (sizes R).trans (ite_eq_right h), ?_⟩
   let Q := orbitRel.Quotient S X
   let q₀ : Q := Quotient.mk'' S
   let := Fintype.ofFinite Q
@@ -44,7 +45,7 @@ theorem three_threes_aux (total : Nat.card X = 10) (S : X) :
         exact hg.symm.trans ((fixed S).mpr rfl g)
       simp only [eq]
       split <;> decide
-  have sum := Finset.sum_congr (Finset.univ : Finset Q) (fun q _ => weight q)
+  have sum := Finset.sum_congr (rfl : (Finset.univ : Finset Q) = Finset.univ) (fun q _ => weight q)
   have card : (∑ q : Q, Nat.card q.orbit) = 10 :=
     (Nat.card_sigma.symm.trans (Nat.card_congr (selfEquivSigmaOrbits' S X)).symm).trans total
   rw [Finset.sum_add_distrib, card] at sum

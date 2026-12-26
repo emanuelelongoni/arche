@@ -190,6 +190,7 @@ theorem table :
     Nat.card (Sylow 2 (Perm (Fin 5))) = 15 ∧
     Nat.card (Sylow 3 (Perm (Fin 5))) = 10 ∧
     Nat.card (Sylow 5 (Perm (Fin 5))) = 6 := by
+  let : Fact (Nat.Prime 5) := ⟨by decide⟩
   refine ⟨?_, ?_, ?_, ?_, symm_two 4 (.inl rfl), ?_, alt_five_two, ?_, ?_,
     symm_two 5 (.inr rfl), five_three, ?_⟩
   · exact Nat.mul_right_cancel (by decide : 0 < 1)

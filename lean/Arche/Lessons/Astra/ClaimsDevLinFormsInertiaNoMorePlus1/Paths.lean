@@ -127,3 +127,58 @@ lemma normal {A : Mat n} (ha : A ∈ space n) :
   have nz := ha.2
   rw [hP, det_mul, det_mul, det_diagonal] at nz
   exact ⟨d,fun i hi => nz (by rw [Finset.prod_eq_zero (Finset.mem_univ i) hi]; simp),e⟩
+
+lemma pm {A : Mat n} (ha : A ∈ space n) : p A + m A = n := by
+  obtain ⟨d,hn,e⟩ := normal ha
+  have z : zeros d = ∅ := by ext; simp [zeros, hn]
+  rw [(counts e).1, (counts e).2]
+  simpa [z] using total d
+
+lemma invariant (γ : I → Mat n) (hc : Continuous γ) (h : ∀ t, γ t ∈ space n) (a b : I) :
+    p (γ a) = p (γ b) := by
+  have c : Continuous fun z : I × Vec n => (γ z.1).toQuadraticForm' z.2 := by
+    simp only [eval, dotProduct, mulVec]
+    fun_prop
+  apply IsLocallyConstant.apply_eq_of_preconnectedSpace (f := fun t => p (γ t)) _ a b
+  apply (IsLocallyConstant.iff_eventually_eq _).mpr
+  intro s
+  have h1 : ∀ᶠ t in 𝓝 s, p (γ s) ≤ p (γ t) := lower (fun t => (γ t).toQuadraticForm') c s
+  have h2 : ∀ᶠ t in 𝓝 s, m (γ s) ≤ m (γ t) :=
+    lower (fun t => -(γ t).toQuadraticForm') c.neg s
+  filter_upwards [h1,h2] with t ht ht'
+  have := pm (h t)
+  have := pm (h s)
+  omega
+
+lemma orientation (P : Mat n) (hP : P.det ≠ 0) (d : Vec n) :
+    ∃ R : Mat n, 0 < R.det ∧ Rᵀ * diagonal d * R = Pᵀ * diagonal d * P := by
+  rcases hP.lt_or_gt with ht | ht
+  · cases isEmpty_or_nonempty (Fin n) with
+    | inl h => simp at ht
+    | inr h =>
+      obtain ⟨i⟩ := h
+      let r : Vec n := fun j => if j = i then -1 else 1
+      have neg : (diagonal r).det = -1 := by simp [det_diagonal,r]
+      have eq : (diagonal r)ᵀ * diagonal d * diagonal r = diagonal d := by
+        rw [diagonal_transpose,diagonal_mul_diagonal,diagonal_mul_diagonal]
+        congr 1
+        ext j
+        by_cases he : j = i <;> simp [r,he]
+      refine ⟨diagonal r * P, by rw [det_mul,neg,neg_one_mul]; exact neg_pos.mpr ht, ?_⟩
+      rw [transpose_mul, mul_assoc Pᵀ, ← mul_assoc _ (diagonal r), eq, ← mul_assoc]
+  · exact ⟨P,ht,rfl⟩
+
+lemma reduce {A : Mat n} (ha : A ∈ space n) {d : Vec n}
+    (e : Equivalent A.toQuadraticForm' (weightedSumSquares ℝ d)) :
+    JoinedIn (space n) A (diagonal d) := by
+  obtain ⟨P,hP⟩ := congruence ha.1 e
+  have ne := ha.2
+  rw [hP,det_mul,det_mul] at ne
+  obtain ⟨R,hR,eq⟩ := orientation P (right_ne_zero_of_mul ne) d
+  have c : Continuous fun X : Mat n => Xᵀ * diagonal d * X := by fun_prop
+  have j := ((positive R hR).map c.continuousOn).mono (V := space n) (by
+    rintro _ ⟨X,hx,rfl⟩
+    refine ⟨by simp [Matrix.IsSymm, Matrix.mul_assoc],?_⟩
+    rw [det_mul,det_mul,det_transpose]
+    exact mul_ne_zero (mul_ne_zero hx (right_ne_zero_of_mul (left_ne_zero_of_mul ne))) hx)
+  simpa only [eq,← hP,transpose_one,one_mul,mul_one] using j

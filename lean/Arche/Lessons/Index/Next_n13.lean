@@ -1,3 +1,8 @@
+import Arche.Lessons.Next.N13Boolean.DegreeOne
+import Arche.Lessons.Next.N13Boolean.MajorityOfThree
+import Arche.Lessons.Next.N13Boolean.Tribes
+import Arche.Lessons.Next.N13Convince.Straighten
+import Arche.Lessons.Next.N13Convince.TurnedColours
 import Arche.Lessons.Next.N13Machines.AddOne
 import Arche.Lessons.Next.N13Machines.Clock
 import Arche.Lessons.Next.N13Machines.Counter
@@ -51,5 +56,6 @@ import Arche.Lessons.Next.N13Procedures.SixProperties
 import Arche.Lessons.Next.N13Procedures.Together
 import Arche.Lessons.Next.N13Procedures.WaitingTime
 import Arche.Lessons.Next.N13Procedures.WrongWay
+import Arche.Lessons.Next.N13Roots.FourRoots
 
 -- Certificates of lane n13 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n13` writes the imports.

@@ -1,0 +1,41 @@
+id: geo.helly.coin.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: Ask for the place of the coin
+gist: The places from which one point is covered form a convex set, and a common place for all points is a common
+  point of these sets.
+body: |-
+  *The argument*
+
+  *Step 1.* For $s\in S$ let $C_s=\{x\in\mathbb R^n:s\in x+K\}$. Then $C_s=\{s-k:k\in K\}$, and this set is compact and convex.
+
+  *Step 2.* The theorem holds. If $S$ has at most $n+1$ points, there is nothing to show. Otherwise any $n+1$ of the sets $C_s$ have a common point by assumption. The sets $C_s$ and $C_{s'}$ are different for $s\ne s'$, because a bounded set that is not empty is not equal to a shifted copy of itself. So by [[geo.convex.helly]] (b) all $C_s$ have a common point $x$, and $S\subseteq x+K$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.coin
+requires:
+- atom: geo.convex.helly
+  capability: apply
+  reason: Any n plus one of the sets of places meet, so all of them do.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $s\in S$ let $C_s=\{x\in\mathbb R^n:s\in x+K\}$.
+  title: Places
+- id: s2
+  output: The theorem holds.
+  title: A common place
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Helly/Coin.lean
+  declaration: Arche.Lessons.Next.N10Helly.Coin.coin
+  scope: 'Stated for any real inner product space of finite dimension n. The theorem for any set S, also empty or
+    infinite, and the example of closed balls of radius r >= 0. The two steps of the prose: the sets C_s are compact,
+    convex and different for different s, and Helly''s theorem (b), taken from the certified geo.convex.helly, is
+    applied to the family of these sets.'

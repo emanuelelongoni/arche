@@ -1,0 +1,64 @@
+id: x.prob.walks.time-ahead.solution
+kind: solution
+cluster: prob-walks
+status: draft
+title: Cut at the first tie
+gist: Before the first tie one person has all tosses, with equal chances, and after it a shorter game begins.
+body: |-
+  *The answer*
+
+  (d) The chance is $\frac{784}{1024}$, more than three quarters.
+
+  *The argument*
+
+  *Step 1.* Part (a). All tosses belong to Ann if and only if $S_t\ge0$ for all $t\le2n$. Put a head in front of such a sequence. This gives exactly the sequences of $2n+1$ tosses for which $S$ is positive after each of the $2n+1$ tosses, so these have the chance $\frac12x$, where $x$ is the chance that we look for. After $2n$ tosses $S$ is even. If it is positive, it is at least $2$, and it is still positive after the next toss. So $\frac12x$ is also the chance that $S$ is positive after each of the first $2n$ tosses. By [[prob.finite.no-return]] and symmetry this is $\frac12a_n$. So $x=a_n$.
+
+  *Step 2.* Part (b). If $S_{2m}=0$, there is a first tie at some time $2j$ with $1\le j\le m$. The later $2m-2j$ tosses are independent of the first ones, and they have to end level again. This has the chance $a_{m-j}$.
+
+  *Step 3.* Part (c). Let $b_n(k)$ be the chance that exactly $2k$ of $2n$ tosses belong to Ann, for $n\ge0$. We show $b_n(k)=a_ka_{n-k}$ by induction on $n$. For $n=0$ both sides are $1$. Let $n\ge1$. The case $k=n$ is (a), and the case $k=0$ follows by exchanging Ann and Bob: a toss belongs to Bob exactly if $S_{t-1}\le0$ and $S_t\le0$. Now let $0<k<n$. Then both have some toss, and the account changes by one in each toss, so there is a tie after the start. Let the first one be at the time $2j$. Until then all tosses belong to one person, to each of them with the same chance. After it a game with $2n-2j$ tosses begins. If the first $2j$ tosses belong to Ann, then $j\le k$, and $2k-2j$ of the later ones have to be hers. Otherwise all $2k$ have to come later. So
+  $$b_n(k)=\frac12\sum_{j=1}^kf_{2j}\,b_{n-j}(k-j)+\frac12\sum_{j=1}^{n-k}f_{2j}\,b_{n-j}(k).$$
+  By induction $b_{n-j}(k-j)=a_{k-j}a_{n-k}$ and $b_{n-j}(k)=a_ka_{n-k-j}$. By (b) the first sum is $a_ka_{n-k}$, and so is the second.
+
+  *Step 4.* Part (d). For $n=5$ the numbers $1024\,a_ka_{5-k}$ are $252,140,120,120,140,252$ for $k=0,\ldots,5$. The number of the tosses that belong to Ann is always even, because the chances in (c) have the sum $1$ by [[prob.walks.last-zero]]. So at least eight tosses belong to one person for $k=0,1,4,5$. The number of these sequences is $252+140+140+252=784$. The number of the tosses that belong to Ann has the same law as the time of the last tie in [[prob.walks.last-zero]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.walks.time-ahead
+requires:
+- atom: prob.finite.no-return
+  capability: apply
+  reason: The walk stays above zero with half the chance of not coming back.
+- atom: prob.walks.last-zero
+  capability: recognise
+  reason: The same law as for the last tie.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: Never below zero
+- id: s2
+  output: Part (b).
+  title: The first tie
+- id: s3
+  output: Part (c).
+  title: The law
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d).
+  title: Ten tosses
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/TimeAhead.lean
+  declaration: Arche.Lessons.Next.N12Walks.TimeAhead.time_ahead
+  scope: All four parts, for independent fair tosses on any probability space, by the head put in front, the cut
+    at the first tie and the induction on n; steps 1 and 2 are in the file Ahead.lean. The remark that the number
+    of Ann's tosses has the law of the time of the last tie is included. That this number is always even, which
+    part (d) uses without saying so, is proved from the pairs of tosses 2i+1 and 2i+2.

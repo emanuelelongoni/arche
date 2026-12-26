@@ -1,0 +1,43 @@
+id: geo.helly.farthest.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: A ball around the set
+gist: The set lies in a ball, and the tangent plane of the ball touches it only in one point.
+body: |-
+  *The argument*
+
+  *Step 1.* The wall touches $C$ only in $e$. Let $y\in C$ and $y\ne e$, and let $v=y-z$. Then $|v|\le|u|$ and $v\ne u$. So
+  $$0<|v-u|^2=|v|^2+|u|^2-2u\cdot v\le2|u|^2-2u\cdot v .$$
+  So $u\cdot v<u\cdot u$, that is, $u\cdot y<u\cdot e$.
+
+  *Step 2.* The point $e$ is extreme. Let $e$ be the middle of $x,y\in C$. Then $u\cdot e$ is the mean of $u\cdot x$ and $u\cdot y$, and neither is greater than $u\cdot e$. So both are equal to it, and by the first step $x=y=e$.
+
+  *Step 3.* The point exists for a compact set. The continuous function $y\mapsto|y-z|$ has a greatest value on $C$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.farthest
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The wall touches $C$ only in $e$.
+  title: The wall
+- id: s2
+  output: The point $e$ is extreme.
+  title: The corner
+  after:
+  - s1
+- id: s3
+  output: The point exists for a compact set.
+  title: Existence
+lean:
+  path: lean/Arche/Lessons/Next/N10Helly/Farthest.lean
+  declaration: Arche.Lessons.Next.N10Helly.Farthest.farthest
+  scope: 'All parts in ℝⁿ: the strict inequality for the other points of C, that e is extreme, defined by midpoints
+    as in geo.convex.extreme, and the existence of e for a compact non-empty C and every z. The three steps of the
+    prose: the expansion of |v - u|², the mean of u · x and u · y, and the greatest value of the distance. The convexity
+    of C is not needed and is left out.'

@@ -1,0 +1,35 @@
+id: ana.recurrence.false-eventually.witness
+kind: witness
+cluster: ana-recurrence
+status: draft
+title: Half a turn away, again and again
+gist: Under an irrational rotation every point is far from its start at infinitely many times.
+body: |-
+  Let $\alpha$ be irrational, and let $T(x)$ be the fractional part of $x+\alpha$. This map preserves length: it exchanges two intervals. By [[nt.approx.kronecker]] there are infinitely many $n$ for which the fractional part of $n\alpha$ lies between $0.4$ and $0.6$, since every one of the infinitely many smaller intervals in it contains such a multiple. For these $n$ and every $x$ the number $|T^n(x)-x|$ is this fractional part or $1$ minus it. So it is greater than $0.4$. If the claim held for some $x$, then $\frac Cn>0.4$ for infinitely many $n$, which is impossible.
+
+  *What is true*
+
+  For almost every $x$ there is $C$ for which the inequality holds for infinitely many $n$, by [[ana.recurrence.rate]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.recurrence.false-eventually
+requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: The fractional parts of the multiples of an irrational number are dense.
+- atom: ana.recurrence.rate
+  capability: read
+  reason: The weaker statement that is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/FalseEventually.lean
+  declaration: Arche.Lessons.Next.N14Return.FalseEventually.witness
+  scope: For every irrational α the map x ↦ fractional part of x+α of [0,1) preserves length (proved by the exchange
+    of two intervals), for infinitely many n every point is farther than 0.4 from its start, no point x has a number
+    C with the bound for all n, and so the claim is false. The infinitely many n come from Archē's certified Kronecker
+    theorem, applied to infinitely many disjoint intervals between 0.4 and 0.6. The section “What is true” is included
+    for every map of [0,1) that preserves length; it uses the steps of the certified rate theorem with d=1.

@@ -73,21 +73,25 @@ theorem certificate {ε : ℝ} (hε : 0 < ε) :
     simpa only [mul_one_div] using
       (Real.summable_one_div_nat_rpow.mpr (by linarith : 1 < 1 + ε)).mul_left (4:ℝ)
   have ht : (∑' q, volume (A ε q)) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum (estimate hε))
-  have ha := ae_finite_setOfPred_mem ht
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum (estimate hε))
+  have ha : ∀ᵐ x : ℝ, {q | x ∈ A ε q}.Finite := ae_finite_setOfPred_mem (s := A ε) ht
   refine ⟨estimate hε, hs, ht, ha, ?_, ?_⟩
   · have hall : ∀ᵐ x : ℝ, ∀ m : ℤ, {q | x - m ∈ A ε q}.Finite :=
-      ae_all_iff.mpr fun m => (measurePreserving_sub_right volume (m:ℝ)).quasiMeasurePreserving.ae ha
+      by
+        apply ae_all_iff.mpr
+        intro m
+        exact (measurePreserving_sub_right volume (m:ℝ)).quasiMeasurePreserving.ae
+          (p := fun y : ℝ => {q | y ∈ A ε q}.Finite) ha
     filter_upwards [hall] with x hx
     let m := ⌊x⌋
     have hy : x - m ∈ Icc (0:ℝ) 1 :=
-      ⟨sub_nonneg.mpr (Int.floor_le x), by dsimp [m]; linarith [Int.lt_floor_add_one x]⟩
+      ⟨sub_nonneg.mpr (Int.floor_le x), (Int.fract_lt_one x).le⟩
     let S := fun q : ℕ => (fun p : ℤ => (p + m*q, q)) '' Icc (0:ℤ) (q:ℤ)
     have hS (q : ℕ) : (S q).Finite := (finite_Icc _ _).image _
     refine ((hx m).biUnion (t := S) (fun q _ => hS q)).subset ?_
     rintro ⟨p,q⟩ hp
     have hq : 1 ≤ q := hp.1
-    have h0 : (0:ℝ) < q := by exact_mod_cast hq
+    have h0 : (0:ℝ) < q := by exact_mod_cast (show 0 < q from hq)
     have he : x - m - ((p - m*q : ℤ):ℝ) / q = x - (p:ℝ) / q := by
       push_cast
       field_simp

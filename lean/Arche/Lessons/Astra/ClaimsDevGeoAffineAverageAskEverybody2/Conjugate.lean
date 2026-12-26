@@ -5,7 +5,7 @@ import Mathlib.GroupTheory.OrderOfElement
 namespace Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Conjugate
 open Subgroup Multiplicative ClaimsDevGeoAffineAverageAskEverybody1.Complements
 
-def Conjugate {G : Type*} [Group G] (K L : Subgroup G) :=
+def Related {G : Type*} [Group G] (K L : Subgroup G) :=
   ∃ g : G, L = K.map (MulAut.conj g).toMonoidHom
 
 /-- K is a transversal precisely when it meets each coset once. -/
@@ -15,7 +15,7 @@ theorem cosets {G : Type*} [Group G] (A K : Subgroup G) :
 
 def Certain (m n : ℕ) :=
   ∀ {G : Type} [Group G] [Finite G] (A K L : Subgroup G) [A.Normal] [IsMulCommutative A],
-    Nat.card A = m → Nat.card K = n → K.IsComplement' A → L.IsComplement' A → Conjugate K L
+    Nat.card A = m → Nat.card K = n → K.IsComplement' A → L.IsComplement' A → Related K L
 
 theorem coprime {m n : ℕ} (h : Nat.Coprime m n) : Certain m n := by
   intro G _ _ A K L _ _ hm hn hk hl
@@ -26,7 +26,7 @@ theorem coprime {m n : ℕ} (h : Nat.Coprime m n) : Certain m n := by
 abbrev C (p : ℕ) := Multiplicative (ZMod p)
 abbrev Plane (p : ℕ) := C p × C p
 
-variable {p : ℕ} [NeZero p]
+variable {p : ℕ}
 
 def axis (p : ℕ) : Subgroup (Plane p) := (MonoidHom.snd (C p) (C p)).ker
 
@@ -63,7 +63,7 @@ private lemma axis_card (p : ℕ) [NeZero p] : Nat.card (axis p) = p := by
     right_inv := fun t => rfl }
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, ZMod.card]
 
-private lemma line_card (m : ZMod p) : Nat.card (line m) = p := by
+private lemma line_card [NeZero p] (m : ZMod p) : Nat.card (line m) = p := by
   let e : line m ≃ ZMod p := {
     toFun := fun g => g.val.2.toAdd
     invFun := fun t => ⟨(ofAdd (m * t), ofAdd t), rfl⟩
@@ -71,7 +71,7 @@ private lemma line_card (m : ZMod p) : Nat.card (line m) = p := by
     right_inv := fun t => rfl }
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, ZMod.card]
 
-private lemma distinct {m n : ZMod p} (h : Conjugate (line m) (line n)) : m = n := by
+private lemma distinct {m n : ZMod p} (h : Related (line m) (line n)) : m = n := by
   obtain ⟨g, hg⟩ := h
   have a : (ofAdd m, ofAdd (1 : ZMod p)) ∈ line m := (mul_one m).symm
   have b := Subgroup.mem_map_of_mem (MulAut.conj g).toMonoidHom a
@@ -79,3 +79,47 @@ private lemma distinct {m n : ZMod p} (h : Conjugate (line m) (line n)) : m = n 
   simp [MulAut.conj_apply, mul_comm g, mul_assoc] at b
   change m = n * 1 at b
   simpa using b
+
+/-- The unique representative above 1 generates the entire complement. -/
+private lemma allLines [NeZero p] (K : Subgroup (Plane p)) (h : K.IsComplement' (axis p)) :
+    ∃ m : ZMod p, line m = K := by
+  obtain ⟨⟨⟨a,b⟩, hab⟩, e, _⟩ := (sections K).mp h (ofAdd 1)
+  change b = ofAdd 1 at e
+  subst b
+  refine ⟨a.toAdd, eq_of_le_of_card_ge ?_ (le_of_eq ?_)⟩
+  · rintro ⟨x,y⟩ hx
+    change x.toAdd = a.toAdd * y.toAdd at hx
+    have e : (a, ofAdd (1 : ZMod p)) ^ y.toAdd.val = (x,y) := by
+      apply Prod.ext <;> apply Multiplicative.toAdd.injective
+      · simp [toAdd_pow, nsmul_eq_mul, hx, mul_comm]
+      · simp [toAdd_pow, nsmul_eq_mul]
+    rw [← e]
+    exact K.pow_mem hab _
+  · rw [← h.index_eq_card, (isLine a.toAdd).index_eq_card]
+
+def Example (p : ℕ) :=
+  Nat.card (Plane p) = p * p ∧ (∀ x : Plane p, x ^ p = 1) ∧ Nat.card (axis p) = p ∧
+  (∀ m : ZMod p, (line m).IsComplement' (axis p) ∧ Nat.card (line m) = p) ∧
+  (∀ K : Subgroup (Plane p), K.IsComplement' (axis p) → ∃ m : ZMod p, line m = K) ∧
+  (∀ m n : ZMod p, Related (line m) (line n) → m = n) ∧ ¬ Certain p p
+
+theorem counter [NeZero p] (hp : 1 < p) : Example p := by
+  have card : Nat.card (C p) = p := by
+    rw [Nat.card_congr (Multiplicative.toAdd : C p ≃ ZMod p),
+      Nat.card_eq_fintype_card, ZMod.card]
+  have pow (g : C p) : g ^ p = 1 := card ▸ pow_card_eq_one' (x := g)
+  refine ⟨by rw [Nat.card_prod, card], fun x => ?_, axis_card p,
+    fun m => ⟨isLine m, line_card m⟩, allLines, fun _ _ => distinct, ?_⟩
+  · exact Prod.ext (pow x.1) (pow x.2)
+  · intro h
+    letI : Fact (1 < p) := ⟨hp⟩
+    exact zero_ne_one (distinct (h (axis p) (line 0) (line 1) (axis_card p)
+      (line_card 0) (isLine 0) (isLine 1)))
+
+/-- The slopes in the two examples enumerate respectively two and three
+pairwise nonconjugate complements. The coprime pairs always give conjugacy. -/
+theorem conjugate_for_certain :
+    Example 2 ∧ Certain 4 3 ∧ Example 3 ∧ Certain 5 4 :=
+  ⟨counter (by decide), coprime (by decide), counter (by decide), coprime (by decide)⟩
+
+end Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Conjugate

@@ -24,10 +24,10 @@ piles:
     explanation: $\langle v, a \rangle = 5 + 1 - 3 + 1 = 4$ and $\langle v, b \rangle = 5 - 1 + 3 + 1 = 8$. Divide by $\langle
       a, a \rangle = \langle b, b \rangle = 4$. The rest is $v - a - 2b = (2, 2, 2, 2)$, with the length $4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.how_much_of_each
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Mixture.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Mixture.certificate
+      scope: "Coordinate products, residual, distance four and uniqueness of coefficients 1 and 2 by minimizing squared Euclidean distance."
   - id: lin.nearest.projection/on-a-line
     marks: {purpose: calculate-a-projection, capability: apply, about: [lin.nearest.projection], needs: [], world: plane,
       load: 1, belief: One need not divide by the square of the length.}
@@ -44,10 +44,10 @@ piles:
     explanation: The products are $\langle (4, 3), (1, 2) \rangle = 10$ and $\langle (1, 2), (1, 2) \rangle = 5$. So take
       $2$ times $(1, 2)$. The rest $(2, -1)$ is perpendicular to $(1, 2)$, and the square of its length is $5$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.on_a_line
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Line.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Line.certificate
+      scope: "All coordinate products and the perpendicular residual, with minimum squared distance five attained only at twice the direction."
   - id: lin.nearest.projection/test-the-points
     marks: {purpose: test-a-point, capability: recognise, about: [lin.nearest.projection], needs: [], world: space, load: 2,
       belief: The nearest point on one spanning line is nearest in the plane.}
@@ -66,10 +66,10 @@ piles:
     explanation: $(3, 0, 0) - (2, 1, -1) = (1, -1, 1)$ has the product $0$ with both vectors, and $(2, 1, -1) = 2\,(1, 1,
       0) - (0, 1, 1)$ lies in $U$. The point $(\tfrac32, \tfrac32, 0)$ is only the nearest one on the line of $(1, 1, 0)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.test_the_points
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Plane.certificate
+      scope: "Unique minimum for all combinations, orthogonality, the separate line minimum and exclusion of the third point."
 - name: proofs
   title: What each proof uses
   show: 3
@@ -101,10 +101,10 @@ piles:
     explanation: To compare a point $p$ with the other points of $U$ one only needs two vectors at a time, so the dimension
       does not matter. That there is a nearest point at all is the only place where finite dimension is used.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.in_infinite_dimension
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Infinite.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Infinite.certificate
+      scope: "Orthogonality iff minimality and uniqueness for arbitrary real or complex inner product spaces. Finite truncations have geometric squared error tending to zero but no nearest finite sequence exists."
   - id: lin.nearest.projection/a-crooked-basis
     marks: {purpose: calculate-a-projection, capability: apply, about: [lin.nearest.projection], needs: [], world: space,
       load: 2, belief: The number at $b_1$ is the product with $b_1$.}
@@ -120,10 +120,10 @@ piles:
     explanation: The rest must be perpendicular to $b_1$ and $b_2$. This gives $x + y = 5$ and $x + 2y = 12$. So $y = 7$
       and $x = -2$. The nearest point is $(5, 7, 0)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.a_crooked_basis
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Crooked.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Crooked.certificate
+      scope: "Residual products give the two simultaneous equations. The unique minimizing coefficients are −2 and 7 with projected coordinates (5,7,0)."
   - id: lin.nearest.projection/must-it-be-perpendicular
     marks: {purpose: use-of-a-good-basis, capability: explain, about: [lin.nearest.projection], needs: [], world: spaces,
       load: 2, belief: The sum of the parts is right for every basis of unit vectors.}
@@ -134,10 +134,10 @@ piles:
     explanation: Take $v = b_1$. It lies in $U$, so it is its own nearest point. The formula gives $b_1 + \langle b_1, b_2
       \rangle b_2$. This is $b_1$ only if $\langle b_1, b_2 \rangle = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.must_it_be_perpendicular
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Perpendicular.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Perpendicular.certificate
+      scope: "Unit lengths and the nearest-point formula imply orthogonality over real or complex scalars, without needing independence."
 - name: moves
   title: Two parts at a right angle
   show: 3
@@ -159,10 +159,10 @@ piles:
     explanation: $13^2 = 5^2 + 12^2$, because $Pv$ and $v - Pv$ are perpendicular. And $\langle v, Pv \rangle = \langle
       Pv, Pv \rangle + \langle v - Pv, Pv \rangle = 25 + 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.lengths
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Lengths.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Lengths.certificate
+      scope: "Both answers for every orthogonal projection over real or complex scalars using the inner product linear in the second Mathlib argument."
   - id: lin.nearest.projection/which-are-orthogonal
     marks: {purpose: cut-in-two, capability: recognise, about: [lin.nearest.projection], needs: [], world: plane, load: 2,
       belief: Every map with $P^2 = P$ goes to the nearest point.}
@@ -187,10 +187,10 @@ piles:
       x)$, which is not perpendicular to $(1, 1)$ in general. The fourth is no projection: done twice, it changes nothing
       at all.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.which_are_orthogonal
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Maps.certificate
+      scope: "Classifies all four maps using membership in a fixed line and perpendicular residuals. Shows that swapping twice is identity and fails idempotence."
   - id: lin.nearest.projection/nearest-to-zero
     marks: {purpose: cut-in-two, capability: apply, about: [lin.nearest.projection], needs: [], world: space, load: 2}
     form: numbers
@@ -206,7 +206,7 @@ piles:
     explanation: Go from $0$ in the direction of $w = (2, 1, 2)$. The point $tw$ satisfies the equation if $9t = 9$. The
       difference of two points of the plane is perpendicular to $w$, so by Pythagoras every other point is farther away.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/NearestPage.lean
-      declaration: Arche.Drills.Items.NearestPage.nearest_to_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection1/Zero.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection1.Zero.certificate
+      scope: "The intersection with the normal, perpendicularity of all differences and squared-distance decomposition giving the unique nearest triple."

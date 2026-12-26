@@ -42,6 +42,15 @@ import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Scales
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Sheets
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Averages
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Numbers
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Crooked
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Infinite
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Lengths
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Line
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Maps
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Mixture
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Perpendicular
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Plane
+import Arche.Lessons.Astra.ClaimsLinNearestProjection1.Zero
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers

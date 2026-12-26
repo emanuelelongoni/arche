@@ -130,6 +130,7 @@ lemma growth (M C : ℝ) : ∃ t : ℝ, 0 ≤ t ∧ C * Real.exp (M*t) <
 
 open Complex
 
+set_option maxHeartbeats 600000 in
 lemma infinitely_many : (Function.support (coeff model)).Infinite := by
   intro hfin
   let S := hfin.toFinset
@@ -148,8 +149,11 @@ lemma infinitely_many : (Function.support (coeff model)).Infinite := by
     rw [eqc, tsum_eq_sum (s := S) (fun i hi => by
       have hz : coeff model i = 0 := by simpa [S,Function.mem_support] using hi
       simp [hz])] at e
-    simpa only [g, v, F₀, smul_apply, smul_eq_mul, circle_coe, e_coe, model,
-      Arche.Lessons.Next.CxWaves.Shift.wave, w, ofReal_sin, ofReal_mul, ofReal_ofNat] using e
+    change (∑ k ∈ S, coeff model k * Smooth.e k (x : T)) = model x at e
+    simp_rw [e_coe] at e
+    have ex : v x = model x := by simp [model,v]
+    rw [ex]
+    exact e
   have everywhere : g = v := by
     have ht : Tendsto ofReal (𝓝[≠] (0:ℝ)) (𝓝[≠] (0:ℂ)) := by
       simpa using (continuous_ofReal.continuousWithinAt (x := (0:ℝ)) (s := {0}ᶜ)).tendsto_nhdsWithin
@@ -180,7 +184,42 @@ lemma infinitely_many : (Function.support (coeff model)).Infinite := by
     have e : 2 * (π:ℂ) * z * I = t := by rw [mul_right_comm];exact wz
     unfold v
     rw [norm_exp,Complex.sin, neg_mul, e]
-    simp [w,Complex.div_re,Complex.div_im,← Complex.ofReal_exp]
+    rw [← ofReal_neg, ← ofReal_exp, ← ofReal_exp]
+    simp only [w,mul_re,mul_im,sub_re,sub_im,ofReal_im,ofReal_re,I_re,I_im, div_ofNat_re,div_ofNat_im,show (2:ℂ).re = 2 by norm_num]
     ring_nf
   rw [everywhere,big] at small
   exact hgt.not_ge small
+
+include h hp hu in
+lemma main : ∃ n : ℤ, turns f = w*n ∧
+    (∃ g : ℝ → ℝ, Continuous g ∧ (∀ t, f t = Complex.exp (w*g t)) ∧ ∀ t, g (t+1) = g t + n) ∧
+    HasSum (fun k => ‖coeff f k‖^2) 1 ∧
+    HasSum (fun k : ℤ => (k:ℝ)*‖coeff f k‖^2) (n:ℝ) ∧
+    ((∑' k : ℤ, |(k:ℝ)| *‖coeff f k‖^2) < 1 →
+      ∃ g : ℝ → ℝ, Continuous g ∧ Function.Periodic g 1 ∧ ∀ t, f t = Complex.exp (w*g t)) := by
+  obtain ⟨n,wind,g,c,proj,inc⟩ := lifting h hp hu
+  obtain ⟨mass,e⟩ := series h hp hu wind
+  refine ⟨n,wind,⟨g,c,proj,inc⟩,mass,e,fun small => ⟨g,c,?_,proj⟩⟩
+  have b := norm_tsum_le_tsum_norm e.summable.norm
+  rw [e.tsum_eq] at b
+  simp only [Real.norm_eq_abs, abs_mul, abs_pow,abs_norm] at b
+  have ne : |(n:ℝ)| < 1 := b.trans_lt small
+  have nn : |n| < 1 := by exact_mod_cast ne
+  have z : n = 0 := by rw [abs_lt] at nn; omega
+  intro t
+  simp [inc,z]
+
+theorem certificate :
+    (∀ f : ℝ → ℂ, ContDiff ℝ 1 f → Function.Periodic f 1 → (∀ x, ‖f x‖ = 1) →
+      ∃ n : ℤ, turns f = w*n ∧
+        (∃ g : ℝ → ℝ, Continuous g ∧ (∀ t, f t = Complex.exp (w*g t)) ∧ ∀ t, g (t+1) = g t + n) ∧
+        HasSum (fun k => ‖coeff f k‖^2) 1 ∧
+        HasSum (fun k : ℤ => (k:ℝ)*‖coeff f k‖^2) (n:ℝ) ∧
+        ((∑' k : ℤ, |(k:ℝ)| *‖coeff f k‖^2) < 1 →
+          ∃ g : ℝ → ℝ, Continuous g ∧ Function.Periodic g 1 ∧ ∀ t, f t = Complex.exp (w*g t))) ∧
+    (ContDiff ℝ 1 model ∧ Function.Periodic model 1 ∧ ∀ x, ‖model x‖ = 1) ∧
+    (Function.support (coeff model)).Infinite :=
+  ⟨fun _ => main,smooth_model,infinitely_many⟩
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf1.Shares

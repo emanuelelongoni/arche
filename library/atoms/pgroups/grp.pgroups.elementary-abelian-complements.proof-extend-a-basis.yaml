@@ -36,8 +36,8 @@ references:
 - grp.products.internal-direct-product
 annotations:
   uses_note:
-  - '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
-    [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
+  - '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.products.internal-direct-product]],
+    [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Direct.
 requires:
@@ -53,3 +53,12 @@ requires:
 - atom: grp.homs.characteristic-subgroup
   capability: apply
   reason: A subgroup moved by an automorphism is not characteristic.
+lean:
+  path: lean/Arche/Lessons/PGroups/ComplementsInElementaryAbelian.lean
+  declaration: Arche.Lessons.PGroups.ComplementsInElementaryAbelian.extend_a_basis
+  scope: 'Both parts for every prime p and every finite abelian group with x^p = 1 for all x, written multiplicatively:
+    every subgroup W has a complement U and multiplication is an isomorphism from W x U to the group; a subgroup
+    that is neither trivial nor everything is moved by an automorphism, so exactly the two trivial subgroups are
+    characteristic. As in the prose, the group is identified with C_p^n, a basis of W is extended to a basis, and
+    an automorphism takes a non-zero element of W to an element outside W. The closing remarks of the statement,
+    on C_4 x C_2 and on the number of complements, are not formalised.'

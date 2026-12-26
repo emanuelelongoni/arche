@@ -49,28 +49,27 @@ references:
 - grp.pgroups.units-mod-prime-power
 annotations:
   uses_note:
-  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]],
-    [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.p-th-power-map-class-two]]
+    (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct.
 relations:
 - relation: same-idea-as
   target: grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map
-  reason: Both find an element of order p outside the cyclic subgroup by counting the kernel of the p-th
-    power map, which is a homomorphism for odd p.
+  reason: Both find an element of order p outside the cyclic subgroup by counting the kernel of the p-th power map,
+    which is a homomorphism for odd p.
 requires:
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: A nonabelian group of prime-power order has order at least p cubed.
 - atom: grp.pgroups.units-mod-prime-power
   capability: apply
-  reason: For odd p, a nontrivial unit action of order p has exponent one plus a nonzero multiple of the
-    relevant prime power.
+  reason: For odd p, a nontrivial unit action of order p has exponent one plus a nonzero multiple of the relevant
+    prime power.
 - atom: grp.pgroups.cyclic-index-p-normal-form
   capability: apply
-  reason: The data identify the centre and derived subgroup and recognize the model with the normalized
-    action and zero power parameter.
+  reason: The data identify the centre and derived subgroup and recognize the model with the normalized action and
+    zero power parameter.
 - atom: grp.pgroups.p-th-power-map-class-two
   capability: apply
   reason: Taking p-th powers is a homomorphism because the derived subgroup is central and killed by p.
@@ -79,5 +78,13 @@ requires:
   reason: The image is the centre, so the kernel has order p squared.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: Only p elements of the cyclic maximal subgroup belong to the p-th power kernel, allowing an
-    outside element of order p.
+  reason: Only p elements of the cyclic maximal subgroup belong to the p-th power kernel, allowing an outside element
+    of order p.
+lean:
+  path: lean/Arche/Lessons/PGroups/CyclicMaximalSubgroup.lean
+  declaration: Arche.Lessons.PGroups.CyclicMaximalSubgroup.kernel_of_the_pth_power_map
+  scope: 'For odd p, a non-abelian group of order p^n with a cyclic subgroup of index p has n at least 3, has a
+    pair with data (1 + p^(n-2), 0) and is isomorphic to the modular group, which is the group that the normal form
+    theorem builds from these data. The proof is that of the prose: the derived subgroup is central of exponent
+    p, the p-th power map is a homomorphism onto the centre, its kernel has p^2 elements and so contains an element
+    outside the cyclic subgroup, and a power of that element acts in the standard way.'

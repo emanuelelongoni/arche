@@ -1,0 +1,24 @@
+id: set.choice.baire
+kind: statement
+cluster: set-choice
+status: draft
+title: Baire's theorem is dependent choice
+gist: That countably many dense open sets have a dense intersection in a complete metric space says as much as the
+  axiom of dependent choice.
+body: |-
+  The following two statements are equivalent, and this is proved without the axiom of choice.
+
+  (a) The axiom of dependent choice.
+
+  (b) In every complete metric space the intersection of countably many dense open sets is dense.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.dependent
+  capability: read
+  reason: The axiom of dependent choice.
+- atom: top.baire.nested
+  capability: compare
+  reason: The theorem of Baire with its proof.

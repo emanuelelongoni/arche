@@ -371,7 +371,7 @@ Symbols, entropy, stretching.
 ### What does iterating a quadratic polynomial draw?
 
 1. **What is the Julia set?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
 2. **What does the critical point decide?** 4 atoms.
    - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [Can new coordinates turn a map exactly into multiplication by one number?](#fixed) · [What does self-similarity give?](#fractals) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic)
 3. **Which starting point finds which root?** *(tangent)* 1 atoms.

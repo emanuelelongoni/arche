@@ -49,3 +49,12 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: Limits that are whole numbers
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Breaks.lean
+  declaration: Arche.Lessons.Next.N4Most.Breaks.breaks
+  scope: All of (a), (b), (c) and (d), by the four steps of the prose with the same ramps h_k. The list is counted
+    from 0, so the weights are (1/2)^(n+1), and h_k has the terms with the numbers 0 to k-1. In (c) the countably
+    many dense open sets of the two kinds are put into one list, and part (a) of Baire's theorem comes from N4Most/Baire.lean.
+    In (d) the limit is a function with values in the integers; the given interval is an open interval (a,b), which
+    each interval of positive length contains, and the interval found in it is closed. The point of continuity comes
+    from the certificate of top.most.pointwise-limit in N4Most/PointwiseLimit.lean.

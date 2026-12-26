@@ -53,3 +53,11 @@ steps:
 - id: s4
   output: In (c) take all sets $\{x\}$ with $x\in[0,1]$.
   title: Without a list
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/Disjoint.lean
+  declaration: Arche.Lessons.Next.N4Most.Disjoint.disjoint
+  scope: All of (a), (b) and (c), by the steps of the prose. (a) is proved for every family of at least two disjoint
+    nonempty closed sets with the union [0,1], listed or not, so that it is not an empty statement; (b) says that
+    no such family has a finite or countable index set. The walk to the border is a lemma of its own, and its mirror
+    image is derived by t ↦ -t. That [0,1] is in one piece is taken from Mathlib. In (c) it is also proved that
+    there are uncountably many points.

@@ -4,7 +4,7 @@ import Mathlib.Analysis.Real.Sqrt
 
 /-!
 Some stride hits infinitely many targets, and Croft's theorem (`top.most.strides.proof`).
-The sets `G₁, G₂, …` of the prose are `G U 0, G U 1, …` here.
+The sets `G₁, G₂, …` of the prose are `G U 0, G U 1, …` here, and `F₁, F₂, …` are `F f ε 0, F f ε 1, …`.
 -/
 
 set_option autoImplicit false
@@ -117,8 +117,88 @@ lemma exists_stride {U : Set ℝ} (hU : IsOpen U) (hub : ¬ BddAbove U) {a b : �
   have hx0 : 0 < x := ha.trans_lt hx.1
   exact ⟨x, hx, (infinite_iff hx0).2 fun N => (hxG N).resolve_right (not_lt.2 hx0.le)⟩
 
-/-- Step 3, Croft's theorem. -/
+/-- Step 3: the strides `x` in `[1, 2]` with `|f (nx)| ≤ ε` for all `n ≥ N + 1`. -/
+def F (f : ℝ → ℝ) (ε : ℝ) (N : ℕ) : Set (Icc (1 : ℝ) 2) := {x | ∀ n : ℕ, N < n → |f (n * x)| ≤ ε}
+
+/-- Step 3: `F f ε N` is closed, because `f` is continuous. -/
+lemma isClosed_F {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0)) (ε : ℝ) (N : ℕ) :
+    IsClosed (F f ε N) := by
+  simp only [F, ofPred_forall]
+  refine isClosed_iInter fun n => isClosed_iInter fun hn => ?_
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (Nat.zero_le N).trans_lt hn
+  have hc : Continuous fun x : Icc (1 : ℝ) 2 => f (n * x) :=
+    hf.comp_continuous (continuous_const.mul continuous_subtypeVal) fun x =>
+      mul_pos hn0 (one_pos.trans_le x.2.1)
+  exact isClosed_le hc.abs continuous_const
+
+/-- Step 3: a nonempty open subset of the space `[1, 2]` contains an interval `(c, d)` with
+`1 ≤ c < d ≤ 2`. -/
+lemma interval_of_open {V : Set (Icc (1 : ℝ) 2)} (hV : IsOpen V) (hne : V.Nonempty) :
+    ∃ c d : ℝ, 1 ≤ c ∧ c < d ∧ d ≤ 2 ∧ ∀ x : Icc (1 : ℝ) 2, c < x → x < d → x ∈ V := by
+  obtain ⟨v, hv⟩ := hne
+  obtain ⟨r, hr, h⟩ := Metric.isOpen_iff.1 hV v hv
+  refine ⟨max 1 (v - r), min 2 (v + r), le_max_left _ _, ?_, min_le_left _ _, fun x h1 h2 => h ?_⟩
+  · have := v.2.1
+    have := v.2.2
+    refine max_lt (lt_min one_lt_two ?_) (lt_min ?_ ?_) <;> linarith
+  · rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
+    constructor <;> linarith [(max_lt_iff.1 h1).2, (lt_min_iff.1 h2).2]
+
+/-- Step 3, Croft's theorem, by the closed sets `F f ε N` and part (b) of Baire's theorem in the
+complete space `[1, 2]`. -/
 lemma croft {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0))
+    (h : ∀ x, 0 < x → Tendsto (fun n : ℕ => f (n * x)) atTop (𝓝 0)) :
+    Tendsto f atTop (𝓝 0) := by
+  -- it is enough to have `|f t| ≤ ε` for all large `t`
+  suffices H : ∀ ε > 0, ∃ B : ℝ, ∀ t, B < t → |f t| ≤ ε by
+    refine Metric.tendsto_atTop.2 fun ε hε => ?_
+    obtain ⟨B, hB⟩ := H (ε / 2) (half_pos hε)
+    refine ⟨B + 1, fun t ht => ?_⟩
+    rw [Real.dist_eq, sub_zero]
+    exact (hB t (by linarith)).trans_lt (half_lt_self hε)
+  intro ε hε
+  -- the sets `F f ε N` cover `[1, 2]`
+  have covered : (univ : Set (Icc (1 : ℝ) 2)) ⊆ ⋃ N, F f ε N := by
+    intro x _
+    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (h x (one_pos.trans_le x.2.1)) ε hε
+    refine mem_iUnion.2 ⟨N, fun n hn => ?_⟩
+    have := hN n hn.le
+    rw [Real.dist_eq, sub_zero] at this
+    exact this.le
+  have : Nonempty (Icc (1 : ℝ) 2) := ⟨⟨1, le_rfl, one_le_two⟩⟩
+  -- so one of them contains an interval `(c, d)`
+  obtain ⟨N, V, hV, hne, -, hVF⟩ :=
+    (Baire.baire (X := Icc (1 : ℝ) 2) isOpen_univ univ_nonempty).2.1 _ (isClosed_F hf ε) covered
+  obtain ⟨c, d, hc, hcd, hd, hI⟩ := interval_of_open hV hne
+  -- the multiples of `(c, d)` from `M` on cover everything beyond `Mc`
+  obtain ⟨M, hM⟩ := exists_nat_gt (max (c / (d - c)) N)
+  have hNM : N < M := by exact_mod_cast (le_max_right _ _).trans_lt hM
+  refine ⟨M * c, fun t ht => ?_⟩
+  obtain ⟨n, hn, h1, h2⟩ :=
+    cover (one_pos.trans_le hc) hcd ((le_max_left _ _).trans_lt hM) ht
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (Nat.zero_le N).trans_lt (hNM.trans_le hn)
+  have hx1 : c < t / n := by rwa [lt_div_iff₀ hn0, mul_comm]
+  have hx2 : t / n < d := by rwa [div_lt_iff₀ hn0, mul_comm]
+  have hx := hVF (hI ⟨t / n, hc.trans hx1.le, hx2.le.trans hd⟩ hx1 hx2) n (hNM.trans_le hn)
+  rwa [mul_div_cancel₀ _ hn0.ne'] at hx
+
+/-- `top.most.strides.proof`. (a) Let `U ⊆ (0, ∞)` be open and not bounded. For most `x` in
+`(0, ∞)` there are infinitely many positive integers `n` with `nx ∈ U`, and such `x` exist in each
+interval `(a, b)` with `0 ≤ a < b`. (b) (Croft) If `f` is continuous on `(0, ∞)` and
+`f (x), f (2x), f (3x), …` converges to `0` for each `x > 0`, then `f (t) → 0` for `t → ∞`. -/
+theorem strides :
+    (∀ U : Set ℝ, U ⊆ Ioi 0 → IsOpen U → ¬ BddAbove U →
+      (Baire.MostPoints fun x : Ioi (0 : ℝ) => {n : ℕ | 0 < n ∧ n * (x : ℝ) ∈ U}.Infinite) ∧
+      ∀ a b : ℝ, 0 ≤ a → a < b → ∃ x ∈ Ioo a b, {n : ℕ | 0 < n ∧ n * x ∈ U}.Infinite) ∧
+    (∀ f : ℝ → ℝ, ContinuousOn f (Ioi 0) →
+      (∀ x, 0 < x → Tendsto (fun n : ℕ => f (n * x)) atTop (𝓝 0)) → Tendsto f atTop (𝓝 0)) :=
+  ⟨fun _ _ hU hub => ⟨most hU hub, fun _ _ ha hab => exists_stride hU hub ha hab⟩,
+    fun _ hf h => croft hf h⟩
+
+/-! ### The remarks: part (b) from part (a), and the roots of the primes -/
+
+/-- The first remark of `top.most.strides.proof`: Croft's theorem also follows from part (a). -/
+theorem croft_from_a {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0))
     (h : ∀ x, 0 < x → Tendsto (fun n : ℕ => f (n * x)) atTop (𝓝 0)) :
     Tendsto f atTop (𝓝 0) := by
   by_contra hno
@@ -143,21 +223,6 @@ lemma croft {f : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0))
   rw [Real.dist_eq, sub_zero] at this
   exact lt_asymm this hn.2.2
 
-/-- `top.most.strides.proof`. (a) Let `U ⊆ (0, ∞)` be open and not bounded. For most `x` in
-`(0, ∞)` there are infinitely many positive integers `n` with `nx ∈ U`, and such `x` exist in each
-interval `(a, b)` with `0 ≤ a < b`. (b) (Croft) If `f` is continuous on `(0, ∞)` and
-`f (x), f (2x), f (3x), …` converges to `0` for each `x > 0`, then `f (t) → 0` for `t → ∞`. -/
-theorem strides :
-    (∀ U : Set ℝ, U ⊆ Ioi 0 → IsOpen U → ¬ BddAbove U →
-      (Baire.MostPoints fun x : Ioi (0 : ℝ) => {n : ℕ | 0 < n ∧ n * (x : ℝ) ∈ U}.Infinite) ∧
-      ∀ a b : ℝ, 0 ≤ a → a < b → ∃ x ∈ Ioo a b, {n : ℕ | 0 < n ∧ n * x ∈ U}.Infinite) ∧
-    (∀ f : ℝ → ℝ, ContinuousOn f (Ioi 0) →
-      (∀ x, 0 < x → Tendsto (fun n : ℕ => f (n * x)) atTop (𝓝 0)) → Tendsto f atTop (𝓝 0)) :=
-  ⟨fun _ _ hU hub => ⟨most hU hub, fun _ _ ha hab => exists_stride hU hub ha hab⟩,
-    fun _ hf h => croft hf h⟩
-
-/-! ### The remark: the roots of the primes -/
-
 open Classical in
 /-- The function that is `1` at the roots of the prime numbers and `0` elsewhere. -/
 noncomputable def root (t : ℝ) : ℝ := if ∃ p : ℕ, p.Prime ∧ t = √p then 1 else 0
@@ -179,7 +244,7 @@ lemma same_prime {p q n m : ℕ} (hp : p.Prime) (hq : q.Prime) (hn : 0 < n) (hm 
       (fun h => hne ((Nat.prime_dvd_prime_iff_eq hp hq).1 h) : ¬ p ∣ q)] at this
   omega
 
-/-- The remark of `top.most.strides.proof`: in (b) the function must be continuous. For the
+/-- The second remark of `top.most.strides.proof`: in (b) the function must be continuous. For the
 function `root` at most one multiple of each `x > 0` has the value `1`, so the values at the
 multiples converge to `0`, but `root t` does not tend to `0`. -/
 theorem roots_of_primes :

@@ -1,8 +1,9 @@
 import Arche.Lessons.Next.N4Most.ClosedCover
 import Arche.Lessons.SecondProofs.NowhereDifferentiable
+import Arche.Lessons.ContinuousFunctions.Injective
 
-/-! Most continuous functions on `[0,1]` are monotone on no interval, and many of them have no derivative
-at any point. The space `E = C([0,1], ℝ)` and the derivative within `[0,1]` are those of
+/-! Most continuous functions on `[0,1]` are monotone on no interval, have different values at different
+rational numbers and have no derivative at any point. None of them is injective on an interval. The space `E = C([0,1], ℝ)` and the derivative within `[0,1]` are those of
 `ana.second-proofs.nowhere`. -/
 
 namespace Arche.Lessons.Next.N4Most.Monotone
@@ -101,20 +102,54 @@ theorem partA {p q : I} (hpq : p < q) : IsClosed (Mono p q) ∧ NoBall (Mono p q
   ⟨(up_closed p q).union (down_closed p q),
     union_noBall (up_closed p q) (up_noBall hpq) (down_noBall hpq)⟩
 
+/-- The functions with equal values at `p` and `q`. -/
+def Same (p q : I) : Set E := {f | f p = f q}
+
+/-- Step 2. The set is closed, since an equation of values passes to the limit. -/
+lemma same_closed (p q : I) : IsClosed (Same p q) := by
+  refine IsSeqClosed.isClosed fun u f hu hf => ?_
+  have lim (z : I) : Filter.Tendsto (fun k => u k z) Filter.atTop (nhds (f z)) :=
+    ((continuous_eval_const z).tendsto f).comp hf
+  exact tendsto_nhds_unique ((lim p).congr fun k => hu k) (lim q)
+
+/-- Step 2. The function `f(x) + εx`. -/
+noncomputable def tilt (f : E) (ε : ℝ) : E := ⟨fun x => f x + ε * x, by fun_prop⟩
+
+lemma tilt_dist (f : E) {ε : ℝ} (hε : 0 < ε) : dist (tilt f ε) f ≤ ε := by
+  refine (ContinuousMap.dist_le hε.le).mpr fun x => ?_
+  change dist (f x + ε * x) (f x) ≤ ε
+  rw [Real.dist_eq, add_sub_cancel_left, abs_of_nonneg (mul_nonneg hε.le x.2.1)]
+  exact mul_le_of_le_one_right hε.le x.2.2
+
+lemma tilt_out {p q : I} (hpq : p < q) {f : E} (hf : f ∈ Same p q) {ε : ℝ} (hε : 0 < ε) :
+    tilt f ε ∉ Same p q := by
+  intro h
+  have h1 : f p + ε * p = f q + ε * q := h
+  have h2 : f p = f q := hf
+  have h3 : 0 < ε * ((q:ℝ) - p) := mul_pos hε (sub_pos.mpr (show (p:ℝ) < q from hpq))
+  linarith
+
+/-- Step 2, part (b). -/
+theorem partB {p q : I} (hpq : p < q) : IsClosed (Same p q) ∧ NoBall (Same p q) := by
+  refine ⟨same_closed p q, fun f r hr sub => ?_⟩
+  exact tilt_out hpq (sub (mem_ball_self hr)) (half_pos hr)
+    (sub (mem_ball.mpr ((tilt_dist f (half_pos hr)).trans_lt (half_lt_self hr))))
+
 /-- The pairs `p < q` of rational numbers in `[0,1]`. -/
 def Pair : Type := {c : ℚ × ℚ // 0 ≤ (c.1:ℝ) ∧ (c.1:ℝ) < c.2 ∧ (c.2:ℝ) ≤ 1}
 
 instance : Countable Pair := inferInstanceAs (Countable (Subtype _))
 
-/-- The functions that are monotone between the two rational numbers. -/
-def MonoPair (c : Pair) : Set E :=
-  Mono ⟨c.1.1, c.2.1, c.2.2.1.le.trans c.2.2.2⟩ ⟨c.1.2, c.2.1.trans c.2.2.1.le, c.2.2.2⟩
+/-- The first number of a pair, as a point of `[0,1]`. -/
+def Pair.fst (c : Pair) : I := ⟨c.1.1, c.2.1, c.2.2.1.le.trans c.2.2.2⟩
+/-- The second number of a pair, as a point of `[0,1]`. -/
+def Pair.snd (c : Pair) : I := ⟨c.1.2, c.2.1.trans c.2.2.1.le, c.2.2.2⟩
 
-lemma monoPair (c : Pair) : IsClosed (MonoPair c) ∧ NoBall (MonoPair c) := partA c.2.2.1
+lemma Pair.lt (c : Pair) : c.fst < c.snd := c.2.2.1
 
-/-- Step 2. Each interval contains one with rational ends. -/
+/-- Step 3. Each interval contains one with rational ends. -/
 lemma rational {f : E} {J : Set I} (hJ : J.OrdConnected) {a b : I} (ha : a ∈ J) (hb : b ∈ J)
-    (hab : a < b) (h : MonotoneOn f J ∨ AntitoneOn f J) : ∃ c, f ∈ MonoPair c := by
+    (hab : a < b) (h : MonotoneOn f J ∨ AntitoneOn f J) : ∃ c : Pair, f ∈ Mono c.fst c.snd := by
   obtain ⟨p, h1, h2⟩ := exists_rat_btwn (show (a:ℝ) < b from hab)
   obtain ⟨q, h3, h4⟩ := exists_rat_btwn h2
   refine ⟨⟨(p, q), a.2.1.trans h1.le, h3, h4.le.trans b.2.2⟩, ?_⟩
@@ -129,50 +164,94 @@ lemma nowhereDense {A : Set E} (hA : IsClosed A) (hn : NoBall A) : NowhereDense 
   obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.mp hV f hf
   exact hn f r hr (hb.trans (hA.closure_eq ▸ sub))
 
-/-- Step 2, part (b). -/
-theorem partB : MostPoints fun f : E => ∀ p q : I, p < q → f ∉ Mono p q := by
-  have : Nonempty Pair := ⟨⟨(0, 1), by norm_num⟩⟩
-  obtain ⟨l, hl⟩ := exists_surjective_nat Pair
-  refine Meagre.mono (B := ⋃ n, MonoPair (l n))
-    ⟨_, fun n => nowhereDense (monoPair (l n)).1 (monoPair (l n)).2, rfl⟩ fun f hf => ?_
-  simp only [mem_ofPred_eq, not_forall, not_not] at hf
-  obtain ⟨p, q, hpq, h⟩ := hf
-  obtain ⟨c, hc⟩ := rational ordConnected_Icc (left_mem_Icc.mpr hpq.le) (right_mem_Icc.mpr hpq.le)
-    hpq h
-  obtain ⟨n, rfl⟩ := hl c
-  exact mem_iUnion.mpr ⟨n, hc⟩
+/-- The three wishes of (c). An interval of positive length is a set of points of `[0,1]` that has at least two
+elements and contains with two points all between them. -/
+def Wishes (f : E) : Prop :=
+  (∀ J : Set I, J.OrdConnected → J.Nontrivial → ¬ (MonotoneOn f J ∨ AntitoneOn f J)) ∧
+  (∀ x y : I, (x:ℝ) ∈ range ((↑) : ℚ → ℝ) → (y:ℝ) ∈ range ((↑) : ℚ → ℝ) → x ≠ y → f x ≠ f y) ∧
+  ∀ x, ¬ DiffAt f x
 
-/-- Step 3, part (c). -/
-theorem partC (f : E) {r : ℝ} (hr : 0 < r) : ∃ g ∈ ball f r,
-    (∀ J : Set I, J.OrdConnected → J.Nontrivial → ¬ (MonotoneOn g J ∨ AntitoneOn g J)) ∧
-    ∀ x, ¬ DiffAt g x := by
+/-- Step 3. Two different rational numbers of `[0,1]` with equal values are a pair as in (b). -/
+lemma same_pair {f : E} {x y : I} (hx : (x:ℝ) ∈ range ((↑) : ℚ → ℝ))
+    (hy : (y:ℝ) ∈ range ((↑) : ℚ → ℝ)) (hxy : x < y) (h : f x = f y) :
+    ∃ c : Pair, f ∈ Same c.fst c.snd := by
+  obtain ⟨x, x0, x1⟩ := x
+  obtain ⟨y, y0, y1⟩ := y
+  obtain ⟨s, rfl⟩ := hx
+  obtain ⟨t, rfl⟩ := hy
+  exact ⟨⟨(s, t), x0, hxy, y1⟩, h⟩
+
+/-- Step 3. All functions that fail one of the wishes lie in countably many closed sets without a ball. -/
+lemma failures : ∃ F : ℕ → Set E, (∀ n, IsClosed (F n)) ∧ (∀ n, NoBall (F n)) ∧
+    ∀ f, ¬ Wishes f → f ∈ ⋃ n, F n := by
   obtain ⟨A, cA, nA, hA⟩ := nowhere.1
-  by_contra! H
-  obtain ⟨i, V, hV, ⟨g, hg⟩, -, sub⟩ := baire_closed (F := Sum.elim MonoPair A) isOpen_ball
-    ⟨f, mem_ball_self hr⟩ (by rintro (c | n); exacts [(monoPair c).1, cA n]) (fun g hg => by
-      by_cases h : ∃ x, DiffAt g x
-      · obtain ⟨n, hn⟩ := hA g h
-        exact mem_iUnion.mpr ⟨Sum.inr n, hn⟩
-      · have : ∃ J : Set I, J.OrdConnected ∧ J.Nontrivial ∧ (MonotoneOn g J ∨ AntitoneOn g J) := by
-          by_contra! K
-          obtain ⟨x, hx⟩ := H g hg K
-          exact h ⟨x, hx⟩
-        obtain ⟨J, hJ, nt, mono⟩ := this
-        obtain ⟨a, ha, b, hb, hab⟩ := nt.exists_lt
-        obtain ⟨c, hc⟩ := rational hJ ha hb hab mono
-        exact mem_iUnion.mpr ⟨Sum.inl c, hc⟩)
-  obtain ⟨s, hs, hb⟩ := Metric.isOpen_iff.mp hV g hg
-  rcases i with c | n
-  exacts [(monoPair c).2 g s hs (hb.trans sub), nA n g s hs (hb.trans sub)]
+  let B : Pair ⊕ Pair ⊕ ℕ → Set E :=
+    Sum.elim (fun c => Mono c.fst c.snd) (Sum.elim (fun c => Same c.fst c.snd) A)
+  obtain ⟨l, hl⟩ := exists_surjective_nat (Pair ⊕ Pair ⊕ ℕ)
+  have hB : ∀ i, IsClosed (B i) ∧ NoBall (B i) := by
+    rintro (c | c | n)
+    exacts [partA c.lt, partB c.lt, ⟨cA n, nA n⟩]
+  refine ⟨fun n => B (l n), fun n => (hB _).1, fun n => (hB _).2, fun f hf => ?_⟩
+  suffices ∃ i, f ∈ B i by
+    obtain ⟨i, hi⟩ := this
+    obtain ⟨n, rfl⟩ := hl i
+    exact mem_iUnion.mpr ⟨n, hi⟩
+  by_contra! out
+  refine hf ⟨fun J hJ nt mono => ?_, fun x y hx hy hxy h => ?_, fun x hx => ?_⟩
+  · obtain ⟨a, ha, b, hb, hab⟩ := nt.exists_lt
+    obtain ⟨c, hc⟩ := rational hJ ha hb hab mono
+    exact out (.inl c) hc
+  · obtain ⟨c, hc⟩ := hxy.lt_or_gt.elim (fun l => same_pair hx hy l h)
+      fun l => same_pair hy hx l h.symm
+    exact out (.inr (.inl c)) hc
+  · obtain ⟨n, hn⟩ := hA f ⟨x, hx⟩
+    exact out (.inr (.inr n)) hn
 
-/-- `x.top.most.monotone.solution`, all three parts. In (c) an interval of positive length is a set of points
-of `[0,1]` that has at least two elements and contains with two points all between them. -/
+/-- Step 3, part (c): most functions have the three properties, and each ball contains one that has them. -/
+theorem partC : MostPoints Wishes ∧ ∀ (f : E) (r : ℝ), 0 < r → ∃ g ∈ ball f r, Wishes g := by
+  obtain ⟨F, cF, nF, hF⟩ := failures
+  refine ⟨Meagre.mono ⟨F, fun n => nowhereDense (cF n) (nF n), rfl⟩ hF, fun f r hr => ?_⟩
+  by_contra! H
+  -- otherwise the closed sets cover the ball, and one of them contains a ball
+  obtain ⟨n, V, hV, ⟨g, hg⟩, -, sub⟩ :=
+    baire_closed isOpen_ball ⟨f, mem_ball_self hr⟩ cF fun g hg => hF g (H g hg)
+  obtain ⟨s, hs, hb⟩ := Metric.isOpen_iff.mp hV g hg
+  exact nF n g s hs (hb.trans sub)
+
+/-- Step 4. A function in `C` that is injective on an interval is monotone on an interval `[a,b]` inside it. -/
+lemma mono_of_injOn {f : E} {J : Set I} (hJ : J.OrdConnected) {a b : I} (ha : a ∈ J) (hb : b ∈ J)
+    (hab : a < b) (inj : InjOn f J) : f ∈ Mono a b := by
+  -- the function as a function on the line
+  let F : ℝ → ℝ := IccExtend zero_le_one f
+  have val (x : I) : F x = f x := IccExtend_val _ _ x
+  have mem {x : ℝ} (hx : x ∈ Icc (a:ℝ) b) : x ∈ Icc (0:ℝ) 1 := ⟨a.2.1.trans hx.1, hx.2.trans b.2.2⟩
+  have injF : InjOn F (Icc (a:ℝ) b) := fun x hx y hy e =>
+    congrArg Subtype.val (inj (hJ.out ha hb (show (⟨x, mem hx⟩ : I) ∈ Icc a b from hx))
+      (hJ.out ha hb (show (⟨y, mem hy⟩ : I) ∈ Icc a b from hy))
+      ((val ⟨x, mem hx⟩).symm.trans (e.trans (val ⟨y, mem hy⟩))))
+  have contF : ContinuousOn F (Icc (a:ℝ) b) := (f.continuous.Icc_extend' (h := zero_le_one)).continuousOn
+  refine (ContinuousFunctions.Injective.orderInverse (show (a:ℝ) < b from hab) contF injF).1.imp
+    (fun up x hx y hy hxy => ?_) fun down x hx y hy hxy => ?_
+  · rw [← val, ← val]; exact up.monotoneOn hx hy hxy
+  · rw [← val, ← val]; exact down.antitoneOn hx hy hxy
+
+/-- Step 4, part (d): the answer is no. -/
+theorem partD {f : E} (hf : Wishes f) (J : Set I) (hJ : J.OrdConnected) (nt : J.Nontrivial) :
+    ¬ InjOn f J := fun inj => by
+  obtain ⟨a, ha, b, hb, hab⟩ := nt.exists_lt
+  exact hf.1 (Icc a b) ordConnected_Icc
+    ⟨a, left_mem_Icc.mpr hab.le, b, right_mem_Icc.mpr hab.le, hab.ne⟩ (mono_of_injOn hJ ha hb hab inj)
+
+/-- `x.top.most.monotone.solution`, all four parts. (a) The functions that are monotone on `[p,q]` form a closed
+set without a ball. (b) So do the functions with `f(p) = f(q)`. (c) Most functions have the three properties
+in `Wishes`, and each ball contains such a function. (d) A function with the three properties is not injective
+on any interval of positive length. -/
 theorem monotone :
     (∀ p q : I, p < q → IsClosed (Mono p q) ∧ ∀ (f : E) (r : ℝ), 0 < r → ¬ ball f r ⊆ Mono p q) ∧
-    (MostPoints fun f : E => ∀ p q : I, p < q → f ∉ Mono p q) ∧
-    ∀ (f : E) (r : ℝ), 0 < r → ∃ g ∈ ball f r,
-      (∀ J : Set I, J.OrdConnected → J.Nontrivial → ¬ (MonotoneOn g J ∨ AntitoneOn g J)) ∧
-      ∀ x, ¬ DiffAt g x :=
-  ⟨fun _ _ h => partA h, partB, fun f _ hr => partC f hr⟩
+    (∀ p q : I, p < q → IsClosed {f : E | f p = f q} ∧
+      ∀ (f : E) (r : ℝ), 0 < r → ¬ ball f r ⊆ {f : E | f p = f q}) ∧
+    (MostPoints Wishes ∧ ∀ (f : E) (r : ℝ), 0 < r → ∃ g ∈ ball f r, Wishes g) ∧
+    ∀ f : E, Wishes f → ∀ J : Set I, J.OrdConnected → J.Nontrivial → ¬ InjOn f J :=
+  ⟨fun _ _ h => partA h, fun _ _ h => partB h, partC, fun _ hf => partD hf⟩
 
 end Arche.Lessons.Next.N4Most.Monotone

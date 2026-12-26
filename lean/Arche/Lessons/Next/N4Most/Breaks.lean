@@ -1,10 +1,11 @@
 import Arche.Lessons.Next.N4Most.Baire
+import Arche.Lessons.Next.N4Most.PointwiseLimit
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Tactic
 
 /-!
-A function that is continuous exactly at the irrational numbers, ramps that converge to it, and the reason
-why no function is continuous exactly at the rational numbers.
+A function that is continuous exactly at the irrational numbers, ramps that converge to it, the reason
+why no function is continuous exactly at the rational numbers, and limits with whole numbers as values.
 The list `r₁, r₂, …` is `r 0, r 1, …` here, so the weight `2⁻ⁿ` of the prose is `(1/2)^(n+1)`.
 -/
 
@@ -237,17 +238,46 @@ lemma iInter_ne_rat {G : ℕ → Set ℝ} (hG : ∀ k, IsOpen (G k)) : ⋂ k, G 
   have e2 : (2 * n + 1) / 2 = n := by omega
   simp [S, e1, e2] at this
 
+/-- Step 4: a limit `v` of continuous functions whose values are whole numbers is constant on some interval
+inside each open interval `(a, b)`. -/
+lemma constant_somewhere {u : ℕ → ℝ → ℝ} {v : ℝ → ℤ} (hu : ∀ n, Continuous (u n))
+    (hv : ∀ x, Tendsto (fun n => u n x) atTop (𝓝 (v x : ℝ))) {a b : ℝ} (hab : a < b) :
+    ∃ c d : ℝ, c < d ∧ Icc c d ⊆ Ioo a b ∧ ∃ m : ℤ, ∀ y ∈ Icc c d, v y = m := by
+  -- the limit is continuous at some point `p` of `(a, b)`
+  obtain ⟨p, hp, hc⟩ := (PointwiseLimit.pointwise_limit.1 ℝ u (fun x => (v x : ℝ)) hu hv).2 _
+    isOpen_Ioo (nonempty_Ioo.2 hab)
+  -- near `p` the values differ from `v p` by less than `1`
+  obtain ⟨δ, hδ, near⟩ := Metric.continuousAt_iff.1 hc 1 one_pos
+  obtain ⟨η, hη, inside⟩ := Metric.isOpen_iff.1 isOpen_Ioo p hp
+  have hm : 0 < min δ η := lt_min hδ hη
+  have close : ∀ y ∈ Icc (p - min δ η / 2) (p + min δ η / 2), dist y p < min δ η := by
+    intro y hy
+    rw [Real.dist_eq, abs_lt]
+    constructor <;> linarith [hy.1, hy.2]
+  refine ⟨p - min δ η / 2, p + min δ η / 2, by linarith,
+    fun y hy => inside ((close y hy).trans_le (min_le_right _ _)), v p, fun y hy => ?_⟩
+  -- they are whole numbers, so they are equal to `v p`
+  have h1 := near ((close y hy).trans_le (min_le_left _ _))
+  rw [Real.dist_eq] at h1
+  have h2 : |v y - v p| < 1 := by exact_mod_cast h1
+  exact sub_eq_zero.1 (Int.abs_lt_one_iff.1 h2)
+
 /-- Certifies `x.top.most.breaks.solution`, for a list `r` that contains each rational number once.
 (a) `f` is continuous exactly at the irrational numbers. (b) The ramps `h_k` are continuous and converge to `f` at
 each point. (c) The points at which a function is continuous are the intersection of countably many open sets, and
-they are never exactly the rational numbers. -/
+they are never exactly the rational numbers. (d) If continuous functions `u_n` converge at each point to a whole
+number `v x`, each interval `(a, b)` contains an interval `[c, d]` of positive length on which `v` is constant. -/
 theorem breaks (r : ℕ → ℚ) (hr : Function.Bijective r) :
     (∀ x, ContinuousAt (f r) x ↔ Irrational x) ∧
     ((∀ k, Continuous (h r k)) ∧ ∀ x, Tendsto (fun k => h r k x) atTop (𝓝 (f r x))) ∧
-    ∀ g : ℝ → ℝ, (∃ G : ℕ → Set ℝ, (∀ k, IsOpen (G k)) ∧ {x | ContinuousAt g x} = ⋂ k, G k) ∧
-      {x | ContinuousAt g x} ≠ range ((↑) : ℚ → ℝ) := by
+    (∀ g : ℝ → ℝ, (∃ G : ℕ → Set ℝ, (∀ k, IsOpen (G k)) ∧ {x | ContinuousAt g x} = ⋂ k, G k) ∧
+      {x | ContinuousAt g x} ≠ range ((↑) : ℚ → ℝ)) ∧
+    ∀ (u : ℕ → ℝ → ℝ) (v : ℝ → ℤ), (∀ n, Continuous (u n)) →
+      (∀ x, Tendsto (fun n => u n x) atTop (𝓝 (v x : ℝ))) → ∀ a b : ℝ, a < b →
+        ∃ c d : ℝ, c < d ∧ Icc c d ⊆ Ioo a b ∧ ∃ m : ℤ, ∀ y ∈ Icc c d, v y = m := by
   refine ⟨fun x => ⟨fun hx => ?_, continuousAt r⟩, ⟨continuous_h r, tendsto_h r⟩, fun g => ⟨⟨_,
-    fun k => isOpen_steady g (k + 1), continuity_eq g⟩, ?_⟩⟩
+    fun k => isOpen_steady g (k + 1), continuity_eq g⟩, ?_⟩,
+    fun _ _ hu hv _ _ hab => constant_somewhere hu hv hab⟩
   · rintro ⟨p, rfl⟩
     obtain ⟨n, rfl⟩ := hr.2 p
     exact not_continuousAt r n hx

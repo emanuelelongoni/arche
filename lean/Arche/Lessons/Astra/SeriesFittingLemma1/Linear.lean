@@ -197,9 +197,9 @@ theorem vectorSpaceAsAnOperatorGroup : Claim T := by
     intro m hm
     constructor
     · refine Subgroup.ext (fun x => ?_)
-      rw [kerEq T m x.toAdd,kerEq T n x.toAdd,(h m hm).2]
+      exact (kerEq T m x.toAdd).trans ((show x.toAdd ∈ ker (T^m) ↔ x.toAdd ∈ ker (T^n) by rw [(h m hm).2]).trans (kerEq T n x.toAdd).symm)
     · refine Subgroup.ext (fun x => ?_)
-      rw [rangeEq T m x.toAdd,rangeEq T n x.toAdd,(h m hm).1]
+      exact (rangeEq T m x.toAdd).trans ((show x.toAdd ∈ range (T^m) ↔ x.toAdd ∈ range (T^n) by rw [(h m hm).1]).trans (rangeEq T n x.toAdd).symm)
   obtain ⟨⟨prod,bij,maps,-⟩,-⟩ :=
     (Fitting.operators (scalars F V) (hom T) normal linear mx mn).2 n st
   have dis : Disjoint (range (T^n)) (ker (T^n)) := by

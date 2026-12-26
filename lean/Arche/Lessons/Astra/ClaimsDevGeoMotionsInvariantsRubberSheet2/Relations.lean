@@ -93,4 +93,45 @@ theorem five_points :
   rw [Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fin]
   decide
 
+/-- Use labels 0,1,2 for the three points in cyclic order. -/
+def Preserves (P : Fin 3 → Fin 3 → Prop) (σ : Perm (Fin 3)) : Prop :=
+  ∀ i j, P i j → P (σ i) (σ j)
+
+def Rotations (P : Fin 3 → Fin 3 → Prop) : Prop :=
+  ∀ n : ℕ, Preserves P (finRotate 3 ^ n)
+
+def onePair (i j : Fin 3) : Prop := i = 0 ∧ j = 1
+
+def cyclePairs (i j : Fin 3) : Prop :=
+  (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 0)
+
+def bothWays (i j : Fin 3) : Prop := (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0)
+
+/-- Only the oriented cycle survives all rotations and fails the specified exchange. -/
+theorem three_points_even :
+    (∀ σ : Perm (Fin 3), Preserves (fun i j => i ≠ j) σ) ∧
+    ¬ Rotations onePair ∧
+    (Rotations cyclePairs ∧ ¬ Preserves cyclePairs (swap 0 1)) ∧
+    ¬ Rotations bothWays := by
+  refine ⟨fun σ _ _ h => σ.injective.ne h, ?_, ⟨?_, ?_⟩, ?_⟩
+  · intro h
+    have e := h 1 0 1 ⟨rfl,rfl⟩
+    rw [pow_one] at e
+    exact absurd e (by unfold onePair; decide)
+  · have step : Preserves cyclePairs (finRotate 3) := by
+      unfold Preserves cyclePairs
+      decide
+    intro n
+    induction n with
+    | zero => rw [pow_zero]; exact fun _ _ h => h
+    | succ n ih =>
+      rw [pow_succ']
+      exact fun i j h => step _ _ (ih i j h)
+  · intro h
+    exact absurd (h 0 1 (.inl ⟨rfl,rfl⟩)) (by unfold cyclePairs; decide)
+  · intro h
+    have e := h 1 0 1 (.inl ⟨rfl,rfl⟩)
+    rw [pow_one] at e
+    exact absurd e (by unfold bothWays; decide)
+
 end Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Relations

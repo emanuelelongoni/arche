@@ -84,7 +84,7 @@ def grid (n : ℕ) (u : ℝ≥0∞) := ⌊(2:ℝ)^n * cap n u⌋₊
 def floorStep (n : ℕ) (u : ℝ≥0∞) : ℝ := grid n u / (2:ℝ)^n
 
 lemma cap_le (n : ℕ) (u : ℝ≥0∞) : cap n u ≤ n := by
-  simpa only [ENNReal.toReal_natCast] using
+  simpa only [cap, ENNReal.toReal_natCast] using
     (ENNReal.toReal_mono (ENNReal.natCast_ne_top n) (min_le_right u n))
 
 def steps (f : X → ℝ≥0∞) (hf : Measurable f) (n : ℕ) : SimpleFunc X ℝ≥0∞ where
@@ -92,7 +92,9 @@ def steps (f : X → ℝ≥0∞) (hf : Measurable f) (n : ℕ) : SimpleFunc X �
   measurableSet_fiber' y := by
     have hc : Measurable (fun x => cap n (f x)) := (hf.min measurable_const).ennreal_toReal
     have hg : Measurable (fun x => grid n (f x)) := (hc.const_mul ((2:ℝ)^n)).nat_floor
-    exact (hg.natCast.div_const ((2:ℝ)^n)).ennreal_ofReal (measurableSet_singleton y)
+    have h : Measurable (fun x => (grid n (f x) : ℝ)) :=
+      (measurable_of_countable (f := fun m : ℕ => (m:ℝ))).comp hg
+    exact (h.div_const ((2:ℝ)^n)).ennreal_ofReal (measurableSet_singleton y)
   finite_range' := by
     let B := ⌊(2:ℝ)^n * n⌋₊
     refine ((finite_Iic B).image (fun k : ℕ => ENNReal.ofReal (k / (2:ℝ)^n))).subset ?_
@@ -128,7 +130,62 @@ lemma error (n : ℕ) (u : ℝ≥0∞) (hu : u ≤ n) :
   have he := Nat.lt_floor_add_one ((2:ℝ)^n * u.toReal)
   rw [abs_of_nonneg (sub_nonneg.mpr ((div_le_iff₀ (by positivity)).mpr (by rwa [mul_comm _ ((2:ℝ)^n)])))]
   field_simp
+  rw [mul_comm ((2:ℝ)^n)] at he
   linarith
+
+lemma approx_limit (u : ℝ≥0∞) :
+    Tendsto (fun n => ENNReal.ofReal (floorStep n u)) atTop (𝓝 u) := by
+  by_cases hu : u = ∞
+  · subst u
+    apply ENNReal.tendsto_nat_nhds_top.congr'
+    exact Eventually.of_forall fun n => by
+      have e : grid n ∞ = 2^n * n := by
+        rw [grid,cap,min_eq_right le_top,ENNReal.toReal_natCast,
+          show (2:ℝ)^n * n = ((2^n * n : ℕ) : ℝ) by push_cast; rfl, Nat.floor_natCast]
+      simp [floorStep,e,mul_div_cancel_left₀]
+  obtain ⟨N,hN⟩ := exists_nat_gt u.toReal
+  have hn : u ≤ N := by
+    simpa [ENNReal.ofReal_toReal hu] using ENNReal.ofReal_le_ofReal hN.le
+  have h : Tendsto (fun n => floorStep n u) atTop (𝓝 u.toReal) := by
+    apply Metric.tendsto_nhds.mpr
+    intro ε hε
+    filter_upwards [eventually_ge_atTop N, (tendsto_pow_atTop_nhds_zero_of_lt_one
+      (by norm_num : (0:ℝ) ≤ 2⁻¹) (by norm_num)).eventually (gt_mem_nhds hε)] with n a b
+    rw [dist_comm]
+    exact (error n u (hn.trans (Nat.cast_le.mpr a))).trans b
+  simpa only [ENNReal.ofReal_toReal hu] using ENNReal.tendsto_ofReal h
+
+lemma approximation (f : X → ℝ≥0∞) (hf : Measurable f) :
+    ∃ s : ℕ → SimpleFunc X ℝ≥0∞, Monotone s ∧ (∀ n x, s n x ≠ ∞) ∧
+      (∀ x, Tendsto (fun n => s n x) atTop (𝓝 (f x))) ∧
+      ((∃ B : ℕ, ∀ x, f x ≤ B) →
+        TendstoUniformly (fun n x => (s n x).toReal) (fun x => (f x).toReal) atTop) := by
+  refine ⟨steps f hf, step_mono f hf, fun _ _ => ENNReal.ofReal_ne_top,
+    fun x => approx_limit (f x), ?_⟩
+  rintro ⟨B,hB⟩
+  apply Metric.tendstoUniformly_iff.mpr
+  intro ε hε
+  filter_upwards [eventually_ge_atTop B, (tendsto_pow_atTop_nhds_zero_of_lt_one
+    (by norm_num : (0:ℝ) ≤ 2⁻¹) (by norm_num)).eventually (gt_mem_nhds hε)] with n a b x
+  change dist (f x).toReal (ENNReal.ofReal (floorStep n (f x))).toReal < ε
+  rw [ENNReal.toReal_ofReal (by unfold floorStep; positivity)]
+  exact (error n (f x) ((hB x).trans (Nat.cast_le.mpr a))).trans b
+
+theorem measurable :
+    (∀ f g : X → ℝ, Measurable f → Measurable g → ∀ φ : ℝ → ℝ, Continuous φ →
+      Measurable (f+g) ∧ Measurable (f*g) ∧ Measurable (fun x => max (f x) (g x)) ∧
+        Measurable (φ ∘ f)) ∧
+    (∀ f : ℕ → X → EReal, (∀ i, Measurable (f i)) →
+      Measurable (fun x => ⨆ n, f n x) ∧ Measurable (fun x => ⨅ n, f n x) ∧
+      Measurable (fun x => limsup (fun n => f n x) atTop) ∧
+      Measurable (fun x => liminf (fun n => f n x) atTop) ∧
+      MeasurableSet {x | ∃ l : EReal, Tendsto (fun n => f n x) atTop (𝓝 l)}) ∧
+    (∀ f : X → ℝ≥0∞, Measurable f →
+      ∃ s : ℕ → SimpleFunc X ℝ≥0∞, Monotone s ∧ (∀ n x, s n x ≠ ∞) ∧
+        (∀ x, Tendsto (fun n => s n x) atTop (𝓝 (f x))) ∧
+        ((∃ B : ℕ, ∀ x, f x ≤ B) →
+          TendstoUniformly (fun n x => (s n x).toReal) (fun x => (f x).toReal) atTop)) :=
+  ⟨arithmetic, limits, approximation⟩
 
 end
 end Arche.Lessons.Astra.AnaIntegrateAnalysis1.Measurable

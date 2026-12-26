@@ -203,4 +203,17 @@ theorem counterexample :
     exact lower_nonpos hc hq p hg.1 eg
   linarith
 
+/-- ana.integrate.riemann.proof, all three parts. -/
+theorem riemann :
+    (∀ a b : ℝ, a < b → ∀ f : ℝ → ℝ, RiemannIntegral.Defs.Integrable f a b →
+      IntegrableOn f (Icc a b) ∧ NullMeasurable f (volume.restrict (Icc a b)) ∧
+        (∫ x in Icc a b, f x) = RiemannIntegral.Defs.integral f a b) ∧
+    (∀ f : ℝ → ℝ, (∀ x ∈ Ici (0 : ℝ), 0 ≤ f x) →
+      (∀ m : ℝ, 0 < m → RiemannIntegral.Defs.Integrable f 0 m) →
+      Tendsto (fun m => ENNReal.ofReal (RiemannIntegral.Defs.integral f 0 m)) atTop
+        (𝓝 (∫⁻ x in Ici 0, ENNReal.ofReal (f x)))) ∧
+    (∃ f : ℝ → ℝ, IntegrableOn f (Icc 0 1) ∧ (∫ x in Icc (0 : ℝ) 1, f x) = 1/2 ∧
+      ∀ g, g =ᵐ[volume.restrict (Icc 0 1)] f → ¬ RiemannIntegral.Defs.Integrable g 0 1) :=
+  ⟨fun _ _ _ _ => agreement, fun _ => halfLine, counterexample⟩
+
 end Arche.Lessons.Astra.AnaIntegrateAnalysis1.Riemann

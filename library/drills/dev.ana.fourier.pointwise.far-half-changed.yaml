@@ -1,0 +1,155 @@
+owner: dev.ana.fourier.pointwise.far-half-changed
+piles:
+- name: local
+  title: Near and far
+  show: 2
+  place: after the section on dividing by a wave
+  note: '*In the end, or for each sum?* Keep these two apart. Then ask whether the function is known near the point, and
+    what it does there.'
+  items:
+  - id: dev.ana.fourier.pointwise.far-half-changed/limit-from-a-piece
+    marks: {purpose: converge-from-local-knowledge, capability: apply, about: [ana.waves.localisation], needs: [], world: the
+        circle, load: 1, belief: One must know the function on the whole circle to know the limit.}
+    form: numbers
+    question: The function $f$ is continuous with period $1$. For $0.4 < x < 0.6$ it is $f(x) = 4x$. Nothing else is known
+      about it. $S_Nf$ is the sum of $\hat f(n)e^{2\pi inx}$ over $|n| \le N$, with $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$.
+      Find the limits for $N \to \infty$.
+    rows:
+    - $S_Nf(\frac12)$
+    - $S_N(f^2)(\frac12)$
+    - $S_Nf(\frac52)$
+    answer:
+    - 2
+    - 4
+    - 2
+    explanation: Near $\frac12$ the function has a slope, so the partial sums tend to its value $2$. The function $f^2$
+      is $16x^2$ near $\frac12$, and its sums tend to $4$. The partial sums have the period $1$, too, so at $\frac52$ they
+      are the same as at $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FarHalfChanged.lean
+      declaration: Arche.Drills.Items.FarHalfChanged.limit_from_a_piece
+      scope: To be written.
+  - id: dev.ana.fourier.pointwise.far-half-changed/equal-in-the-end
+    marks: {purpose: limit-or-equality, capability: explain, about: [ana.waves.localisation], needs: [], world: the circle,
+      load: 3, belief: What is far away has no influence on any late partial sum.}
+    form: yesno
+    question: Let $f$ and $g$ be continuous with period $1$, and let $f(x) = g(x)$ for $|x| < \frac1{10}$. $S_Nf$ is the
+      sum of $\hat f(n)e^{2\pi inx}$ over $|n| \le N$, with $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$. Must there be an
+      $M$ with $S_Nf(0) = S_Ng(0)$ for all $N \ge M$?
+    answer: false
+    explanation: The difference tends to $0$, but it need not become $0$. Let $d$ be the roof with the height $1$ on the
+      interval from $0.2$ to $0.8$, and $0$ elsewhere on the circle. For $f = g + d$ the difference is $S_Nd(0)$. If it
+      were the same for all $N \ge M$, then $\hat d(n) + \hat d(-n) = 0$ for all $n > M$. The roof is symmetric, so $\hat
+      d(n) = \hat d(-n)$, and all these shares would be $0$. Then $d$ would be a finite sum of waves. But such a sum has
+      no corners.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FarHalfChanged.lean
+      declaration: Arche.Drills.Items.FarHalfChanged.equal_in_the_end
+      scope: To be written.
+- name: fast
+  title: What a fast wave leaves
+  show: 2
+  place: after the theorem on fast waves
+  note: '*Which factor stays the same?* The theorem needs a fixed function times one wave. Write a product of fast waves
+    as a sum of single ones before you use it.'
+  items:
+  - id: dev.ana.fourier.pointwise.far-half-changed/bound-by-a-shift
+    marks: {purpose: bound-shares-by-a-shift, capability: apply, about: [ana.fourier.riemann-lebesgue], needs: [], world: the
+        circle, load: 2, belief: The size of the shares depends on the size of the function only.}
+    form: numbers
+    question: Let $f$ have the period $1$ and $|f(x) - f(y)| \le 6|x - y|$ for all $x$ and $y$. Shift by half a wavelength
+      to find a bound for $\left|\int_0^1f(x)e^{-2\pi inx}\,dx\right|$. What does this give for the two frequencies?
+    rows:
+    - $n = 10$
+    - $n = -30$
+    answer:
+    - 3/20
+    - 1/20
+    explanation: The integral is $\frac12\int_0^1(f(x) - f(x + h))e^{-2\pi inx}\,dx$ with $h = \frac1{2n}$. So it is at
+      most $\frac12 \cdot 6 \cdot \frac1{2|n|} = \frac3{2|n|}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FarHalfChanged.lean
+      declaration: Arche.Drills.Items.FarHalfChanged.bound_by_a_shift
+      scope: To be written.
+  - id: dev.ana.fourier.pointwise.far-half-changed/which-tend-to-zero
+    marks: {purpose: recognise-a-fast-wave, capability: recognise, about: [ana.fourier.riemann-lebesgue], needs: [], world: integrals,
+      load: 2, belief: Whatever contains a fast wave averages out.}
+    form: choice
+    many: true
+    question: Which of these integrals tend to $0$ for $t \to \infty$?
+    options:
+    - $\int_0^1x^2\cos(tx)\,dx$
+    - $\int_0^1e^x\sin^2(tx)\,dx$
+    - $\int_0^1x^2\sin(tx)\cos(tx)\,dx$
+    - $\int_0^1|\sin(tx)|\,dx$
+    notes:
+    - ''
+    - Is this fast wave as often positive as negative?
+    - ''
+    - Is this fast wave as often positive as negative?
+    answer:
+    - 0
+    - 2
+    explanation: 'The first is a fixed function times a fast wave. In the third $\sin(tx)\cos(tx) = \frac12\sin(2tx)$, again
+      one fast wave. But $\sin^2(tx) = \frac12 - \frac12\cos(2tx)$, and the constant part does not average out: the second
+      integral tends to $\frac12\int_0^1e^x\,dx$. The last one tends to the average of $|\sin|$, which is $\frac2\pi$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FarHalfChanged.lean
+      declaration: Arche.Drills.Items.FarHalfChanged.which_tend_to_zero
+      scope: To be written.
+- name: dini
+  title: Fast enough?
+  show: 2
+  place: after the condition of Dini
+  note: '*Add the two sides first.* Only the sum of the values at the same distance to the right and to the left counts.
+    Then compare with the distance $t$ and ask for the area.'
+  items:
+  - id: dev.ana.fourier.pointwise.far-half-changed/which-satisfy-dini
+    marks: {purpose: check-a-condition-at-a-point, capability: apply, about: [ana.fourier-pointwise.dini], needs: [], world: the
+        circle, load: 3, belief: A continuous function always satisfies the condition.}
+    form: choice
+    many: true
+    question: A continuous function $f$ with period $1$ is given near $0$ by one of these formulas, with $f(0) = 0$. For
+      which of them is $\displaystyle\int_0^{1/2}\frac{|f(t) + f(-t)|}t\,dt$ finite?
+    options:
+    - $f(t) = |t|^{1/3}$
+    - $f(t) = \dfrac1{\ln(1/|t|)}$
+    - $f(t) = \dfrac1{\ln^2(1/|t|)}$
+    - $f(t) = \dfrac1{\ln(1/t)}$ for $t > 0$ and $f(-t) = -f(t)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the first the integrand is $2t^{-2/3}$ near $0$, with the antiderivative $6t^{1/3}$. For the second
+      it is $\frac2{t\ln(1/t)}$, with the antiderivative $-2\ln\ln\frac1t$, which is not bounded. For the third it is $\frac2{t\ln^2(1/t)}$,
+      with the antiderivative $\frac2{\ln(1/t)}$, which is bounded. In the last case $f(t) + f(-t) = 0$ near $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FarHalfChanged.lean
+      declaration: Arche.Drills.Items.FarHalfChanged.which_satisfy_dini
+      scope: To be written.
+  - id: dev.ana.fourier.pointwise.far-half-changed/squares-from-a-point
+    marks: {purpose: find-a-series-by-a-point, capability: apply, about: [ana.fourier-pointwise.dini], needs: [], world: series,
+      load: 2, belief: Each function gives only one series.}
+    form: numbers
+    question: Let $f(x) = x^2$ for $|x| \le \frac12$, continued with period $1$. Then $\hat f(0) = \int_0^1f = \frac1{12}$
+      and $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx = \frac{(-1)^n}{2\pi^2n^2}$ for $n \ne 0$. Find the two series. In
+      each case give the number $c$ for which the sum is $c\,\pi^2$.
+    rows:
+    - $1 + \frac14 + \frac19 + \frac1{16} + \cdots$
+    - $1 - \frac14 + \frac19 - \frac1{16} + \cdots$
+    answer:
+    - 1/6
+    - 1/12
+    explanation: The function is continuous and has a slope or a corner everywhere, so its series comes back at every point.
+      At $\frac12$ the waves are $(-1)^n$, so $\frac14 = \frac1{12} + \frac1{\pi^2}\sum\frac1{n^2}$, and the first sum is
+      $\frac{\pi^2}6$. At $0$ we get $0 = \frac1{12} + \frac1{\pi^2}\sum\frac{(-1)^n}{n^2}$, so the second sum is $\frac{\pi^2}{12}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FarHalfChanged.lean
+      declaration: Arche.Drills.Items.FarHalfChanged.squares_from_a_point
+      scope: To be written.

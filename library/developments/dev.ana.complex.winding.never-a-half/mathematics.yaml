@@ -1,0 +1,63 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The exponential function rounds"'
+  claim: >-
+    Let gamma be a continuous closed path in the plane without 0 on [0, 1], continuously differentiable on each of finitely many intervals that make up [0, 1]. Then
+    the integral of gamma'/gamma over [0, 1] is 2 pi i times a whole number, and this number is theta(1) - theta(0) for every continuous real theta with gamma(t)
+    = |gamma(t)| e^{2 pi i theta(t)}.
+  lean:
+    path: lean/Arche/Developments/NeverAHalf/Claim1.lean
+    declaration: Arche.Developments.NeverAHalf.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"One can count crossings"'
+  claim: >-
+    Let gamma be a continuous closed path in the plane without 0, with gamma(0) not on the ray of positive real numbers. Let it meet this ray at finitely many times
+    only, and near each of them let the imaginary part change its sign. Then the winding number around 0 is the number of times at which the sign changes from minus
+    to plus, minus the number of times at which it changes from plus to minus.
+  lean:
+    path: lean/Arche/Developments/NeverAHalf/Claim2.lean
+    declaration: Arche.Developments.NeverAHalf.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Equal numbers, one wire"'
+  claim: >-
+    Two continuous closed paths in the plane without 0 with the same winding number around 0 are homotopic through continuous closed paths in the plane without 0.
+  lean:
+    path: lean/Arche/Developments/NeverAHalf/Claim3.lean
+    declaration: Arche.Developments.NeverAHalf.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Far away", the pauses'
+  claim: >-
+    Let H be the space of square summable sequences, read as power series. For n >= 0 the index of T_{z^n} is -n and that of T_{z^{-n}} is n. For a complex a with
+    |a| < 1 the multiplication by z - a on H is injective, and its image is the set of all h in H with h(a) = 0. For |a| > 1 it is bijective.
+  lean:
+    path: lean/Arche/Developments/NeverAHalf/Claim4.lean
+    declaration: Arche.Developments.NeverAHalf.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "A whole number made of shares"
+  claim: >-
+    Let f be continuously differentiable with period 1 and |f(x)| = 1 for all x, with the Fourier coefficients c_k. Then the sum of |c_k|^2 is 1, and the sum of k
+    |c_k|^2 is the winding number of f around 0. If the sum of |k| |c_k|^2 is less than 1, then f = e^{2 pi i g} with a continuous real g of period 1. For f(x) =
+    e^{2 pi i sin(2 pi x)} infinitely many c_k are not 0.
+  lean:
+    path: lean/Arche/Developments/NeverAHalf/Claim5.lean
+    declaration: Arche.Developments.NeverAHalf.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "Two places with the same weather"
+  claim: >-
+    Let h be continuous on the unit circle with values in the plane without 0 and h(-z) = -h(z). Then its winding number around 0 is odd. For every continuous map
+    g from the unit sphere in three-dimensional space to the plane there is a point p with g(p) = g(-p).
+  lean:
+    path: lean/Arche/Developments/NeverAHalf/Claim6.lean
+    declaration: Arche.Developments.NeverAHalf.Claim6.certificate
+    scope: To be written.
+    status: open

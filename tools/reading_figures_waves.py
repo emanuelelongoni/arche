@@ -466,3 +466,159 @@ if reading("dev.ana.transform.poisson.almost-ten"):
         p.curve(lambda x: sum(c * s(x - n) for n, c in v.items()), -4.5, 4.5, "x", 240)
         for n in range(-4, 5):
             p.dot(n, v.get(n, 0), "a", 3.2)
+
+if reading("dev.ana.complex.removable.mended-by-a-square"):
+    with Fig("circles", 200) as f:
+        p = Plane(f, 128, 100, 92)
+        p.line(-1.06j, 1.06j, "h")
+        for c in (1, 2, 4):
+            r = 1 / (2 * c)
+            p.circle(r, r, "l"); p.circle(-r, r, "x")
+        p.dot(0, "c", 3.4)
+
+    with Fig("disc", 200) as f:
+        p = Plane(f, 128, 100, 88)
+        p.circle(0, 1)
+        holes = (-.45 + .3j, .4 + .42j, .12 - .48j)
+        for k, a in enumerate(holes):
+            p.circle(a, .2, "x"); p.dot(a, "c", 3.4)
+        for t in (.3, 2.4, 4.5):
+            p.arrow(turn(t - .02), turn(t + .02), "l")
+        for a in holes:
+            p.arrow(a + .2 * turn(.5), a + .2 * turn(.7), "x", (0, 0), 3.4)
+
+    with Fig("cosine", 130) as f:
+        p = Graph(f, 24, 104, 33, 78)
+        p.line(-.2, 0, 6.5, 0); p.line(0, 0, 0, 1.1)
+        p.line(0, 1 / math.sqrt(3), 2 * math.pi, 1 / math.sqrt(3), "h", DASH)
+        p.curve(lambda t: 1 / (2 + math.cos(t)), 0, 2 * math.pi)
+        p.text(0, 0, "0", 0, 18); p.text(math.pi, 0, "_π_", 0, 18); p.text(2 * math.pi, 0, "2_π_", 0, 18)
+
+if reading("dev.ana.fourier.pointwise.far-half-changed"):
+    with Fig("cut", 250) as f:
+        half = lambda x: max(math.cos(2 * math.pi * x), 0)
+        c = shares(half, 4)
+        for base, top in ((90, 1), (212, 4)):
+            p = Graph(f, 128, base, 220, 62)
+            p.line(-.52, 0, .52, 0)
+            for s in (-1, 1):
+                p.curve(lambda x: math.cos(2 * math.pi * x), s * .25, s * .31, "h", 40, DASH)
+            p.curve(half, -.5, .5, "l", 200)
+            p.curve(partial(c, top), -.5, .5, "x", 200)
+            p.text(0, 0, "0", 0, 18); p.text(-.5, 0, "−½", 6, 18); p.text(.5, 0, "½", -4, 18)
+
+    with Fig("half", 130) as f:
+        p = Graph(f, 14, 66, 228, 46)
+        slow = lambda x: .55 + .4 * math.sin(2.6 * x + .4)
+        p.line(0, 0, 1, 0)
+        p.curve(slow, 0, 1, "h"); p.curve(lambda x: -slow(x), 0, 1, "h", 120, DASH)
+        p.curve(lambda x: slow(x) * math.sin(2 * math.pi * 9 * x), 0, 1, "l", 500)
+
+    with Fig("envelope", 220) as f:
+        p = Graph(f, 128, 90, 226, 12.5)
+        edge = lambda t: math.sqrt(abs(t)) / math.sin(math.pi * abs(t))
+        p.line(-.52, 0, .52, 0)
+        for s in (-1, 1):
+            for v in (-1, 1):
+                p.curve(lambda t: v * edge(t), s * .0022, s * .5, "h", 400)
+        p.curve(lambda t: math.sqrt(abs(t)) * (1 + 2 * sum(math.cos(2 * math.pi * n * t) for n in range(1, 13))), -.5, .5, "x", 600)
+
+if reading("dev.ana.complex.argument.dog-on-a-leash"):
+    with Fig("park", 210) as f:
+        p = Plane(f, 128, 106, 74)
+        walker = lambda t: (1 + .12 * math.cos(3 * t + 1)) * turn(t) * complex(1, 0) + .06
+        leash = lambda t: (.42 + .16 * math.sin(2 * t)) * turn(5 * t + .8)
+        p.curve(walker, 0, 2 * math.pi, "l", 160)
+        p.curve(lambda t: walker(t) + leash(t), 0, 2 * math.pi, "x", 300)
+        for k in range(7):
+            t = 2 * math.pi * (k + .3) / 7
+            p.line(walker(t), walker(t) + leash(t), "h"); p.dot(walker(t), "a", 3); p.dot(walker(t) + leash(t), "c", 3)
+        x, y = p.at(0)
+        f.dot(x, y, "a", 5)
+
+    with Fig("half", 170) as f:
+        p = Plane(f, 88, 85, 66)
+        p.region([1 + turn(2 * math.pi * k / 90) for k in range(90)])
+        p.circle(1, 1, "h", DASH)
+        p.line(-1.15j, 1.15j, "h"); p.line(-.5, 2.3, "h")
+        q = 1.3 + .62j
+        p.line(0, q, "x"); p.dot(q, "c"); p.dot(0, "a"); p.dot(1, "a", 3)
+        p.text(0, "0", -10, 17); p.text(1, "1", 0, 18)
+
+    with Fig("values", 170) as f:
+        p = Plane(f, 58, 85, 46)
+        cubic = lambda z: z ** 3 + .3 * z + .25
+        p.circle(0, 1)
+        roots = [1, .4 + .9j, (.4 + .9j) ** 2]
+        for _ in range(80):
+            for k in range(3):
+                roots[k] -= cubic(roots[k]) / math.prod(roots[k] - roots[j] for j in range(3) if j != k)
+        for r in roots:
+            p.dot(r, "c", 3.6)
+        p.arrow(turn(.77), turn(.8), "l")
+        q = Plane(f, 180, 85, 46)
+        q.curve(lambda t: cubic(turn(t)), 0, 2 * math.pi, "x", 300)
+        q.dot(0, "a"); q.text(0, "0", -9, 16)
+
+if reading("dev.ana.complex.residue-paths.beside-the-line"):
+    with Fig("half", 178) as f:
+        p = Plane(f, 128, 126, 104)
+        p.line(-1.18, 1.18, "h")
+        p.region([turn(math.pi * k / 60) for k in range(61)])
+        p.line(-1, 1); p.curve(turn, 0, math.pi)
+        p.arrow(-.12, .02, "l"); p.arrow(turn(1.7), turn(1.75), "l")
+        for k in range(4):
+            p.dot(.42 * turn(math.pi / 4 + k * math.pi / 2), "c" if k < 2 else "b", 4)
+        p.text(-1, "−_R_", -4, 20); p.text(1, "_R_", 2, 20)
+
+    with Fig("sector", 190) as f:
+        p = Plane(f, 118, 160, 116)
+        z = turn(2 * math.pi / 3)
+        p.region([0] + [turn(2 * math.pi / 3 * k / 40) for k in range(41)])
+        p.line(-.5, 1.1, "h")
+        p.line(0, 1); p.line(z, 0); p.curve(turn, 0, 2 * math.pi / 3)
+        p.arrow(.55, .62, "l"); p.arrow(.5 * z, .44 * z, "l"); p.arrow(turn(.8), turn(.85), "l")
+        p.dot(.42 * turn(math.pi / 3), "c"); p.dot(-.42, "b")
+        p.text(0, "0", 0, 20); p.text(1, "_R_", 0, 20)
+
+    with Fig("circle", 196) as f:
+        p = Plane(f, 128, 98, 24)
+        p.line(-4.9, 4.9, "h")
+        p.circle(0, 3.5)
+        for n in range(-4, 5):
+            p.dot(n, "a", 3.4)
+        for z in (1j, -1j):
+            p.dot(z, "c")
+        p.arrow(3.5 * turn(.9), 3.5 * turn(.95), "l")
+
+if reading("dev.ana.complex.winding.never-a-half"):
+    angle = lambda t: t + .36 * math.sin(6 * math.pi * t + 1.5) + .5
+    far = lambda t: .72 + .3 * math.sin(2 * math.pi * t - .6) + .1 * math.cos(6 * math.pi * t)
+    steps = [k / 6000 for k in range(6001)]
+    crossings = [(t, angle(t) < 1) for t, u in zip(steps, steps[1:]) if (angle(t) < 1) != (angle(u) < 1)]
+    with Fig("ray", 210) as f:
+        p = Plane(f, 118, 104, 88)
+        p.line(0, 1.45, "h")
+        p.curve(lambda t: far(t) * turn(2 * math.pi * angle(t)), 0, 1, "l", 400)
+        for t in (.2, .7):
+            p.arrow(far(t - .004) * turn(2 * math.pi * angle(t - .004)), far(t) * turn(2 * math.pi * angle(t)), "l")
+        for t, up in crossings:
+            p.dot(far(t), "a" if up else "c", 3.8)
+        p.dot(0, "a"); p.text(0, "0", -10, 5)
+
+    with Fig("graph", 190) as f:
+        p = Graph(f, 34, 164, 206, 72)
+        for n in (0, 1, 2):
+            p.line(0, n, 1, n); p.text(0, n, str(n), -12)
+        p.curve(angle, 0, 1, "l", 300)
+        for t, up in crossings:
+            p.dot(t, 1, "a" if up else "c", 3.8)
+        for t in (0, 1):
+            p.dot(t, angle(t), "b")
+
+    with Fig("regions", 190) as f:
+        p = Plane(f, 88, 95, 50)
+        snail = lambda t: (1 + 1.75 * math.cos(t)) * turn(t)
+        p.curve(snail, 0, 2 * math.pi, "l", 200)
+        p.arrow(snail(1.0), snail(1.04), "l")
+        p.text(.4, "2"); p.text(1.75, "1"); p.text(-.75 + 1j, "0")

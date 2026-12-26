@@ -1,0 +1,146 @@
+owner: dev.ana.complex.argument.dog-on-a-leash
+piles:
+- name: count
+  title: Watch the edge
+  show: 2
+  place: after the section on what the values do
+  note: '*Which zeros lie inside?* Each counts with its order, and those outside do not count at all. Ask before you count
+    whether the function has a complex derivative at every point of the disc.'
+  items:
+  - id: dev.ana.complex.argument.dog-on-a-leash/how-often-round
+    marks: {purpose: count-turns-of-values, capability: apply, about: [ana.complex.argument], needs: [], world: the plane,
+      load: 1, belief: The value goes round as often as the degree says.}
+    form: numbers
+    question: The point $z$ goes once round the circle $|z| = 1$, counterclockwise. How often does the value go round $0$?
+      Count turns to the left as positive and turns to the right as negative.
+    rows:
+    - $z^3(z - 2)$
+    - $(2z - 1)(z + 3)$
+    - $\bar z^2$
+    answer:
+    - 3
+    - 1
+    - -2
+    explanation: The first function has a zero of order $3$ at $0$, and its other zero $2$ lies outside. The second has
+      the zeros $\frac12$ and $-3$, and only the first lies inside. The third is not holomorphic. With $z = e^{it}$ it is
+      $e^{-2it}$, which goes twice round in the other direction.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DogOnALeash.lean
+      declaration: Arche.Drills.Items.DogOnALeash.how_often_round
+      scope: To be written.
+  - id: dev.ana.complex.argument.dog-on-a-leash/integral-of-the-quotient
+    marks: {purpose: count-zeros-by-an-integral, capability: apply, about: [ana.complex.argument], needs: [], world: the
+        plane, load: 2, belief: A zero of order two counts once.}
+    form: numbers
+    question: Find $\displaystyle\frac1{2\pi i}\int\frac{f'(z)}{f(z)}\,dz$ for these functions, once round the circle $|z|
+      = \frac52$, counterclockwise.
+    rows:
+    - $f(z) = (z - 1)^2(z - 3)$
+    - $f(z) = \sin\pi z$
+    - $f(z) = e^z$
+    answer:
+    - 2
+    - 5
+    - 0
+    explanation: The integral counts the zeros inside with their orders. The first function has the zero $1$ of order $2$,
+      and $3$ lies outside. The second has the zeros $-2, -1, 0, 1, 2$ inside, each of order $1$. The third has no zeros.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DogOnALeash.lean
+      declaration: Arche.Drills.Items.DogOnALeash.integral_of_the_quotient
+      scope: To be written.
+- name: rouche
+  title: Who wins at the edge?
+  show: 3
+  place: after the section on the dog as a theorem
+  note: '*Find the walker.* It must be larger than everything else together, at every point of the edge. On different circles
+    different terms can win.'
+  items:
+  - id: dev.ana.complex.argument.dog-on-a-leash/zeros-in-a-ring
+    marks: {purpose: count-zeros-in-a-disc, capability: apply, about: [ana.complex.rouche], needs: [], world: polynomials,
+      load: 2, belief: One must find the zeros to count them.}
+    form: numbers
+    question: Let $p(z) = z^7 - 5z^3 + 1$. How many zeros, counted with their orders, does it have in each of these sets?
+    rows:
+    - $|z| < 1$
+    - $1 < |z| < 2$
+    answer:
+    - 3
+    - 4
+    explanation: On $|z| = 1$ the term $5z^3$ has the size $5$, and the rest is at most $2$. So there are three zeros in
+      $|z| < 1$ and none on the circle. On $|z| = 2$ the term $z^7$ has the size $128$, and the rest is at most $41$. So
+      all seven zeros lie in $|z| < 2$, and four of them in the ring.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DogOnALeash.lean
+      declaration: Arche.Drills.Items.DogOnALeash.zeros_in_a_ring
+      scope: To be written.
+  - id: dev.ana.complex.argument.dog-on-a-leash/leash-and-dog
+    marks: {purpose: compare-two-ways-round, capability: explain, about: [ana.complex.rouche], needs: [], world: a park,
+      load: 2, belief: Only the walker may be the one with the greater distance.}
+    form: yesno
+    question: A walker and a dog move about a lamp post and come back to where they began. This time the leash is always
+      shorter than the distance from the *dog* to the post. The walker never touches the post. Must both have gone round
+      the post equally often?
+    answer: true
+    explanation: Let the post be at $0$, the walker at $w$ and the dog at $d$. Then $\bigl|\frac{w - d}d\bigr| < 1$, so
+      $\frac wd$ lies in the disc with the centre $1$ and the radius $1$. The angle between the two directions is always
+      less than a quarter of a turn. The two change their places in the argument, and nothing else changes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DogOnALeash.lean
+      declaration: Arche.Drills.Items.DogOnALeash.leash_and_dog
+      scope: To be written.
+  - id: dev.ana.complex.argument.dog-on-a-leash/one-point-stays
+    marks: {purpose: count-zeros-in-a-disc, capability: apply, about: [ana.complex.rouche], needs: [], world: the disc,
+      load: 3, belief: The number depends on the function.}
+    form: numbers
+    question: A function $f$ is holomorphic on an open set that contains the closed disc $|z| \le 1$, and $|f(z)| < 1$ for
+      all $z$ with $|z| = 1$. How many solutions does $f(z) = z$ have in $|z| < 1$, counted with their orders as zeros of
+      $f(z) - z$?
+    answer: 1
+    explanation: On the circle $|-z| = 1 > |f(z)|$. So $f(z) - z$ has as many zeros in the disc as $-z$, that is one. Exactly
+      one point stays where it is.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DogOnALeash.lean
+      declaration: Arche.Drills.Items.DogOnALeash.one_point_stays
+      scope: To be written.
+- name: near
+  title: A small change
+  show: 1
+  place: after the pause on the polynomials for the exponential function
+  note: '*Draw a small circle round each zero of the limit.* What is counted inside it stays the same for late functions.
+    How it is spread out inside is not decided.'
+  items:
+  - id: dev.ana.complex.argument.dog-on-a-leash/what-survives
+    marks: {purpose: follow-zeros-to-a-limit, capability: recognise, about: [ana.conformal.hurwitz], needs: [], world: the
+        disc, load: 3, belief: A zero of order two stays a zero of order two.}
+    form: choice
+    many: true
+    question: The functions $f_1, f_2, \dots$ and $f$ are holomorphic on an open set that contains the disc $|z| \le 1$,
+      and $f_n \to f$ uniformly on this disc. On the circle $|z| = 1$ the function $f$ has no zero. In $|z| < 1$ it has
+      one zero, at $0$, of order $2$. What must hold for all large $n$?
+    options:
+    - $f_n$ has exactly two zeros in $|z| < 1$, counted with their orders.
+    - $f_n$ has a zero of order $2$ in $|z| < 1$.
+    - If $f_n$ and $f$ are real on the real line, $f_n$ has a real zero in $|z| < 1$.
+    - All zeros of $f_n$ in $|z| < 1$ satisfy $|z| < \frac1{100}$.
+    notes:
+    - ''
+    - Try $z^2 + \frac1{2n}$.
+    - Try $z^2 + \frac1{2n}$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: On the circle $|f|$ has a positive least value, and $|f_n - f|$ becomes smaller. So $f_n$ has two zeros
+      inside, counted with their orders. The same holds for every smaller circle round $0$, so both zeros are close to $0$.
+      But $f_n(z) = z^2 + \frac1{2n}$ with the limit $z^2$ has two different zeros, none of them is real, and $f_n(0) \ne
+      0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DogOnALeash.lean
+      declaration: Arche.Drills.Items.DogOnALeash.what_survives
+      scope: To be written.

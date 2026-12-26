@@ -1,0 +1,69 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Let f have period 1 and f(x) = max(cos 2 pi x, 0). Then f^(0) = 1/pi, f^(1) = f^(-1) = 1/4, f^(n) = 0 for the other odd n, and f^(2k) = f^(-2k) = (-1)^{k+1}/(pi
+    (4k^2 - 1)) for k >= 1. The partial sums S_1, S_2, S_4, S_6 at 0 are 0.818, 1.031, 0.988, 1.006, each up to 0.0006. For no N is S_N f(0) = 1.
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim1.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Divide by a wave"'
+  claim: >-
+    Let g be continuous with period 1 and f = (e_1 - 1) g. Then the coefficient f^(n) is g^(n-1) - g^(n), and S_N f(0) = g^(-N-1) - g^(N).
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim2.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"A series from one point", and the pause on x = 1/4'
+  claim: >-
+    The sum over k >= 1 of (-1)^{k+1}/(4k^2 - 1) is pi/4 - 1/2, and the sum over k >= 1 of 1/(4k^2 - 1) is 1/2.
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim3.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Fast waves average out"'
+  claim: >-
+    Let f be continuous with period 1 and n a whole number other than 0. Then f^(n) is half the integral over 0 <= x <= 1 of (f(x) - f(x + 1/(2n))) e^{-2 pi i n x}.
+    So |f^(n)| is at most half of the greatest value of |f(x) - f(x + 1/(2n))|.
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim4.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Is continuity enough?"'
+  claim: >-
+    For real t that is not a whole number, the sum of e^{2 pi i n t} over |n| <= N is sin((2N+1) pi t)/sin(pi t). The improper integral of 1/(t ln(1/t)) over 0 <
+    t <= 1/4 is infinite.
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim5.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "All poles of the cotangent"
+  claim: >-
+    Let a be real, not a whole number, and f(x) = cos(2 pi a x) for |x| <= 1/2, continued with period 1. Then f^(n) = (-1)^n sin(pi a)/(2 pi) times 2a/(a^2 - n^2),
+    and pi cot(pi a) = 1/a + the sum over n >= 1 of 2a/(a^2 - n^2). The sum over n >= 1 of 1/n^2 is pi^2/6.
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim6.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "A sum with a hidden direction"
+  claim: >-
+    For every whole number N >= 1 the sum of e^{2 pi i j^2/N} over j = 0, ..., N-1 is sqrt(N) (1 + i)(1 + i^{-N})/2. The integral of e^{2 pi i w^2} over the real
+    line, as the limit of the integrals from -A to B for A, B -> infinity, is (1 + i)/2.
+  lean:
+    path: lean/Arche/Developments/FarHalfChanged/Claim7.lean
+    declaration: Arche.Developments.FarHalfChanged.Claim7.certificate
+    scope: To be written.
+    status: open

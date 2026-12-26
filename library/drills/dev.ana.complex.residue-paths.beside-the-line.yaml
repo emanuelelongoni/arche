@@ -1,0 +1,149 @@
+owner: dev.ana.complex.residue-paths.beside-the-line
+piles:
+- name: line
+  title: Go out, and come back for free
+  show: 2
+  place: after the pause on quotients of polynomials
+  note: '*First the way back, then the poles.* Compare the length of the half circle with the size of the function on it.
+    Then collect only the poles above the line.'
+  items:
+  - id: dev.ana.complex.residue-paths.beside-the-line/two-areas
+    marks: {purpose: integrate-over-the-line, capability: apply, about: [ana.complex.residue-paths], needs: [], world: integrals,
+      load: 2, belief: 'All poles count, also those below the line.'}
+    form: numbers
+    question: Find the integrals over the whole real line. In each case give the number $c$ for which the integral is $c\,\pi$.
+    rows:
+    - $\displaystyle\int_{-\infty}^\infty\frac{dx}{x^2 + 2x + 5}$
+    - $\displaystyle\int_{-\infty}^\infty\frac{dx}{(x^2 + 1)(x^2 + 4)}$
+    answer:
+    - 1/2
+    - 1/6
+    explanation: For the first the pole above the line is $-1 + 2i$, and there the slope of the denominator is $2z + 2 =
+      4i$. So the integral is $\frac{2\pi i}{4i} = \frac\pi2$. For the second the poles are $i$ and $2i$. The residues are
+      $\frac1{2i \cdot 3} = \frac1{6i}$ and $\frac1{(-3) \cdot 4i} = -\frac1{12i}$. Together $\frac1{12i}$, so the integral
+      is $\frac\pi6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BesideTheLine.lean
+      declaration: Arche.Drills.Items.BesideTheLine.two_areas
+      scope: To be written.
+  - id: dev.ana.complex.residue-paths.beside-the-line/free-way-back
+    marks: {purpose: estimate-the-way-back, capability: recognise, about: [ana.complex.residue-paths], needs: [], world: integrals,
+      load: 3, belief: It is enough that the function tends to zero.}
+    form: choice
+    many: true
+    question: Let $R$ be large. For which of these functions does the integral over the half circle $z = Re^{it}$, $0 \le
+      t \le \pi$, tend to $0$ for $R \to \infty$?
+    options:
+    - $\dfrac{z^2}{1 + z^4}$
+    - $\dfrac z{1 + z^2}$
+    - $\dfrac{e^{iz}}{1 + z^2}$
+    - $\dfrac{e^{-iz}}{1 + z^2}$
+    notes:
+    - ''
+    - Compare the size with the length of the way.
+    - ''
+    - What is the size at $z = iR$?
+    answer:
+    - 0
+    - 2
+    explanation: The half circle has the length $\pi R$. The first function has there at most the size $\frac{R^2}{R^4 -
+      1}$. In the third $|e^{iz}| \le 1$ above the line, so the size is at most $\frac1{R^2 - 1}$. The second function behaves
+      like $\frac1z$ for large $z$, and its integral over the half circle tends to $\pi i$. The last function has at $z
+      = iR$ the size $\frac{e^R}{R^2 - 1}$. By the residue at $i$ and the integral over the line one sees that the half
+      circle keeps a part that is not $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BesideTheLine.lean
+      declaration: Arche.Drills.Items.BesideTheLine.free_way_back
+      scope: To be written.
+- name: wave
+  title: With a wave
+  show: 2
+  place: after the section on the wrong function
+  note: '*A bound costs nothing.* A cosine is never larger than $1$. And replace it before you leave the line by the exponential
+    that falls on the side where you close.'
+  items:
+  - id: dev.ana.complex.residue-paths.beside-the-line/waves-and-poles
+    marks: {purpose: integrate-a-wave, capability: apply, about: [ana.complex.residue-paths], needs: [], world: integrals,
+      load: 2, belief: The integral with a cosine is the residue of the function with a cosine.}
+    form: numbers
+    question: Find $\displaystyle\int_{-\infty}^\infty\frac{\cos2x}{x^2 + 9}\,dx$. It has the form $c\,\pi e^{-k}$ with
+      a fraction $c$ and a whole number $k$.
+    rows:
+    - $c$
+    - $k$
+    answer:
+    - 1/3
+    - 6
+    explanation: Take $\frac{e^{2iz}}{z^2 + 9}$ above the line. The pole is $3i$, with the residue $\frac{e^{-6}}{6i}$.
+      So the integral is $\frac{2\pi i}{6i}e^{-6} = \frac\pi3e^{-6}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BesideTheLine.lean
+      declaration: Arche.Drills.Items.BesideTheLine.waves_and_poles
+      scope: To be written.
+  - id: dev.ana.complex.residue-paths.beside-the-line/too-large
+    marks: {purpose: check-by-a-rough-bound, capability: recognise, about: [ana.complex.residue-paths], needs: [], world: integrals,
+      load: 1, belief: One must compute an integral to judge a result.}
+    form: yesno
+    question: Somebody finds the value $3.5$ for $\displaystyle\int_{-\infty}^\infty\frac{\cos5x}{1 + x^2}\,dx$. Can this
+      be right?
+    answer: false
+    explanation: As $|\cos5x| \le 1$, the integral is at most $\int_{-\infty}^\infty\frac{dx}{1 + x^2} = \pi \approx 3.14$.
+      (The value is $\pi e^{-5} \approx 0.02$.)
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BesideTheLine.lean
+      declaration: Arche.Drills.Items.BesideTheLine.too_large
+      scope: To be written.
+- name: sums
+  title: Sectors and sums
+  show: 2
+  place: after the section on sums as round trips
+  note: '*Where does the function repeat itself?* A power repeats itself on a ray, the cotangent after each whole number.
+    Then ask which poles you have gone round.'
+  items:
+  - id: dev.ana.complex.residue-paths.beside-the-line/turn-to-the-same-values
+    marks: {purpose: choose-a-sector, capability: apply, about: [ana.complex.residue], needs: [], world: integrals, load: 2,
+      belief: One always goes back on the other half of the line.}
+    form: numbers
+    question: For $\displaystyle\int_0^\infty\frac{dx}{1 + x^n}$ one goes back on a ray on which $1 + z^n$ has the same
+      values as on the half line $x \ge 0$. What is the smallest positive angle of such a ray, as a part of a full turn?
+      And how many poles of $\frac1{1 + z^6}$ lie strictly between the half line and the ray at a third of a turn?
+    rows:
+    - the angle for $n = 5$
+    - the angle for $n = 6$
+    - the poles
+    answer:
+    - 1/5
+    - 1/6
+    - 2
+    explanation: $z^n$ repeats itself if $z$ is turned by $\frac1n$ of a round. The poles of $\frac1{1 + z^6}$ have the
+      angles $30°, 90°, 150°, \dots$ Two of them lie between $0°$ and $120°$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BesideTheLine.lean
+      declaration: Arche.Drills.Items.BesideTheLine.turn_to_the_same_values
+      scope: To be written.
+  - id: dev.ana.complex.residue-paths.beside-the-line/residues-of-the-cotangent
+    marks: {purpose: sum-by-residues, capability: apply, about: [ana.complex.residue], needs: [], world: series, load: 2,
+      belief: Every zero of a denominator gives a residue that is not zero.}
+    form: numbers
+    question: Find the residues of these functions at the given points.
+    rows:
+    - $(z^2 + 1)\,\pi\cot\pi z$ at $3$
+    - $\cos z \cdot \pi\cot\pi z$ at $0$
+    - $\dfrac{\pi\cot\pi z}{z - \frac12}$ at $\frac12$
+    answer:
+    - 10
+    - 1
+    - 0
+    explanation: The function $\pi\cot\pi z$ has the residue $1$ at every whole number $n$. With a factor $f$ that is holomorphic
+      near $n$ it is $f(n)$. So we get $3^2 + 1 = 10$ and $\cos0 = 1$. At $\frac12$ the cotangent factor is $\pi\cot\frac\pi2
+      = 0$. So the quotient is bounded there, and the residue is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BesideTheLine.lean
+      declaration: Arche.Drills.Items.BesideTheLine.residues_of_the_cotangent
+      scope: To be written.

@@ -1,0 +1,147 @@
+owner: dev.ana.complex.winding.never-a-half
+piles:
+- name: count
+  title: Count the turns
+  show: 2
+  place: after the section on three proofs
+  note: '*Which way is easiest?* For a formula with powers follow the angle. For a drawing choose a ray that is crossed
+    as seldom as possible.'
+  items:
+  - id: dev.ana.complex.winding.never-a-half/turns-of-formulas
+    marks: {purpose: find-a-winding-number, capability: apply, about: [ana.complex.residue-paths], needs: [], world: the
+        plane, load: 2, belief: A path of the third power always goes round three times whatever is added.}
+    form: numbers
+    question: For $0 \le t \le 1$ let $z = e^{2\pi it}$. How often does each of these closed paths go round $0$, counted
+      counterclockwise?
+    rows:
+    - $z^3 + \frac12$
+    - $z^2 \cdot \bar z^3$
+    - $3 + z$
+    answer:
+    - 3
+    - -1
+    - 0
+    explanation: In the first $z^3$ has the size $1$, and $\frac12$ is a disturbance that is always smaller. So the path
+      goes round as often as $z^3$. The second path is $z^2 \cdot \frac1{z^3} = \frac1z$, which goes round once in the other
+      direction. The third stays in the disc with the centre $3$ and the radius $1$, and $0$ is not in it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NeverAHalf.lean
+      declaration: Arche.Drills.Items.NeverAHalf.turns_of_formulas
+      scope: To be written.
+  - id: dev.ana.complex.winding.never-a-half/crossings
+    marks: {purpose: count-crossings, capability: apply, about: [top.loops.path-lifting], needs: [], world: the plane, load: 2,
+      belief: Every crossing counts one.}
+    form: numbers
+    question: A closed path avoids $0$. It meets the ray of all positive real numbers exactly $7$ times and goes each time
+      from one side to the other. At $5$ of these points it goes from below to above, at the other $2$ from above to below.
+      What is its winding number around $0$? And how often, at the least, does it meet the ray of all negative real numbers?
+    rows:
+    - winding number
+    - meetings with the other ray, at least
+    answer:
+    - 3
+    - 3
+    explanation: From below to above is to the left, seen from $0$. So the number is $5 - 2 = 3$. Every ray gives the same
+      number. For the followed angle, measured in full turns, rises by $3$, so it takes at least three values of the form
+      whole number plus $\frac12$. So the path meets the other ray at least three times.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NeverAHalf.lean
+      declaration: Arche.Drills.Items.NeverAHalf.crossings
+      scope: To be written.
+- name: regions
+  title: Bend, but do not touch
+  show: 2
+  place: after the proof that equal numbers can be bent into each other
+  note: '*What is forbidden?* Bending is allowed as long as nothing is pulled over the point. So look for a way of the points
+    or of the wire that never meets the other.'
+  items:
+  - id: dev.ana.complex.winding.never-a-half/can-it-be-half
+    marks: {purpose: use-that-whole-numbers-do-not-change, capability: recognise, about: [ana.complex.residue-paths], needs: [],
+      world: the plane, load: 2, belief: The winding number counts loops without a sign.}
+    form: choice
+    many: true
+    question: Let $\gamma$ be a closed path made of finitely many smooth pieces, and let $n(a) = \frac1{2\pi i}\int_\gamma\frac{dz}{z
+      - a}$ for the points $a$ that are not on $\gamma$. Which statements are always true?
+    options:
+    - $n(a) \ge 0$ for all $a$
+    - If a path from $a$ to $b$ does not meet $\gamma$, then $n(a) = n(b)$.
+    - There is an $R$ with $n(a) = 0$ for all $a$ with $|a| > R$.
+    - If $n(a) = n(b)$, then some path from $a$ to $b$ does not meet $\gamma$.
+    notes:
+    - Try a circle in the other direction.
+    - ''
+    - ''
+    - Draw a curve with several loops.
+    answer:
+    - 1
+    - 2
+    explanation: If $a$ moves without meeting the path, $n(a)$ changes continuously and is whole, so it stays the same.
+      Far away it is $0$. But if one goes straight from $a$ to $b$ and meets the path at two points, the changes there can
+      cancel each other or add up. For the figure eight the numbers in the two loops are $1$ and $-1$. So a point with the
+      number $0$ and one with the number $1$ need not be separated by only one crossing, and $n$ may be negative.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NeverAHalf.lean
+      declaration: Arche.Drills.Items.NeverAHalf.can_it_be_half
+      scope: To be written.
+  - id: dev.ana.complex.winding.never-a-half/two-holes
+    marks: {purpose: use-winding-numbers, capability: apply, about: [ana.complex.residue-paths], needs: [], world: the plane,
+      load: 2, belief: The strongest pole contributes most.}
+    form: numbers
+    question: A closed path avoids the points $1$ and $-1$. It goes round $1$ twice counterclockwise and round $-1$ once
+      clockwise. Find $\displaystyle\frac1{2\pi i}\int\Bigl(\frac3{z - 1} + \frac4{z + 1} + \frac5{(z - 1)^2}\Bigr)dz$ along
+      the path.
+    answer: 2
+    explanation: The first term gives $3 \cdot 2 = 6$, the second $4 \cdot (-1) = -4$. The third has an antiderivative on
+      the plane without $1$, so it gives $0$. Together $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NeverAHalf.lean
+      declaration: Arche.Drills.Items.NeverAHalf.two_holes
+      scope: To be written.
+- name: index
+  title: One hole, and missing dimensions
+  show: 2
+  place: after the theorem of Gohberg and Krein
+  note: '*Look at the difference.* One measured value on the unit circle decides about all closed ways. And for operators
+    do not ask what is lost, but what is lost on one side more than on the other.'
+  items:
+  - id: dev.ana.complex.winding.never-a-half/one-value-is-enough
+    marks: {purpose: decide-exact-or-not, capability: explain, about: [ana.forms.winding], needs: [], world: the plane without
+        a point, load: 3, belief: One integral cannot decide about all closed ways.}
+    form: yesno
+    question: Let $P\,dx + Q\,dy$ be an expression with smooth functions $P$ and $Q$ on the plane without $0$, and $\frac{\partial
+      Q}{\partial x} = \frac{\partial P}{\partial y}$ everywhere there. Its integral once round the unit circle is $0$.
+      Is it the change $df$ of some smooth function $f$ on the plane without $0$?
+    answer: true
+    explanation: Every such expression is $c$ times the change of the angle, in full turns, plus some $df$, where $c$ is
+      the integral round the unit circle. Here $c = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NeverAHalf.lean
+      declaration: Arche.Drills.Items.NeverAHalf.one_value_is_enough
+      scope: To be written.
+  - id: dev.ana.complex.winding.never-a-half/missing-dimensions
+    marks: {purpose: count-missing-dimensions, capability: apply, about: [ana.fredholm.toeplitz], needs: [], world: power
+        series, load: 3, belief: The degree of the polynomial is the number of missing dimensions.}
+    form: numbers
+    question: 'Let $H$ be the space of all power series $a_0 + a_1z + a_2z^2 + \cdots$ with a finite sum $\sum|a_n|^2$.
+      How many dimensions are missing in the image, if one multiplies all elements of $H$ by the given polynomial? (That
+      is: how many linear conditions must an element of $H$ satisfy to be in the image?)'
+    rows:
+    - $z^2$
+    - $(2z - 1)(z - 3)$
+    answer:
+    - 2
+    - 1
+    explanation: For the first polynomial the results are exactly the elements of $H$ that have a zero of order at least
+      $2$ at $0$. For the second, $2z - 1$ has its zero $\frac12$ inside the unit circle, and all results are $0$ there.
+      The other factor $z - 3$ has no zero with $|z| \le 1$, and one can always divide by it. In both cases the number of
+      zeros inside is the number of missing dimensions.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NeverAHalf.lean
+      declaration: Arche.Drills.Items.NeverAHalf.missing_dimensions
+      scope: To be written.

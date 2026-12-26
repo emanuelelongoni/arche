@@ -8,6 +8,7 @@ readings:
   - id: what-happens-near-hole
     question: What happens near a hole?
     role: spine
+    exists: dev.ana.complex.removable.mended-by-a-square
     answer: >-
       One of three things. If the function is bounded near the hole, there was no hole: one value makes it holomorphic. If $(z-a)^kf(z)$ is bounded for some $k$, the function is a sum of finitely many negative powers and a holomorphic function, and its size tends to infinity or stays bounded. Otherwise it comes near every number, on every small disc round the hole. In the second case a round trip costs $2\pi i$ times the coefficient of $\frac1{z-a}$, and nothing else.
     opening: >-
@@ -37,6 +38,7 @@ readings:
   - id: how-integral-count-zeros
     question: How does an integral count zeros?
     role: spine
+    exists: dev.ana.complex.argument.dog-on-a-leash
     answer: >-
       Walk once round the edge of a disc and watch the value $f(z)$. It runs round $0$ as often as $f$ has zeros in the disc, each counted with its order. The integral of $\frac{f'}f$, divided by $2\pi i$, counts these turns. So the number of zeros can only change if a zero crosses the edge. If $g$ is smaller than $f$ all along the edge, $f$ and $f+g$ have equally many zeros inside.
     opening: >-
@@ -68,6 +70,7 @@ readings:
   - id: which-definite-integrals-fall-residues
     question: Which definite integrals fall to residues?
     role: tangent
+    exists: dev.ana.complex.residue-paths.beside-the-line
     answer: >-
       Those for which the line, or the piece of it, can be closed to a loop at little cost. The large arc must contribute nothing in the end, or a known multiple of what one looks for. So the art is to choose the function and the way. Then the value is read off from finitely many points that the line does not even contain. In the same way a sum over all whole numbers is an integral round a large circle, with a function that has a pole at each of them.
     opening: >-
@@ -99,6 +102,7 @@ readings:
     question: How can an integral take only whole numbers as values?
     role: bridge
     joins: [loops-first, cohomology, compact-operators]
+    exists: dev.ana.complex.winding.never-a-half
     answer: >-
       Because it measures how far one has gone on a circle, and at the end one is back where one began. Going round in the plane without $0$, the angle grows continuously, and the total is a whole number of turns. The integral of $\frac{dz}{2\pi iz}$ finds it. It does not change if the loop is bent, for a whole number cannot change a little. Up to antiderivatives there is no other such integral in the plane without a point. And the same number appears far away: as the dimension that an operator on functions on the circle gains or loses.
     opening: >-
@@ -111,8 +115,8 @@ readings:
       - recognise the winding number in the index of an operator
     needs:
       residues/how-integral-count-zeros: The number of zeros as an integral.
-      loops-first/how-one-measure-angle-along: The angle can be followed along a path, and loops on a circle are counted by whole numbers.
     helps:
+      loops-first/how-one-measure-angle-along: The angle can be followed along a path, and loops on a circle are counted by whole numbers.
       compact-operators/what-index-count: The index of an operator.
       cohomology/what-can-integrals-differential-forms: What integrals of forms measure.
     atoms: [top.loops.circle, top.loops.winding, ana.forms.winding, ana.complex.argument, ana.complex.residue-paths, ana.fredholm.toeplitz]

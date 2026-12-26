@@ -1,0 +1,69 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Two factors too many"'
+  claim: >-
+    The function sin(1/x) has no limit for x -> 0 on the real line. The function x^2 sin(1/x), with the value 0 at 0, is differentiable at every point of the line,
+    with the derivative 0 at 0. For z = iy with y > 0 one has |sin(1/z)| = (e^{1/y} - e^{-1/y})/2.
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim1.lean
+    declaration: Arche.Developments.MendedByASquare.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Large, but in order"'
+  claim: >-
+    Let f be holomorphic near a but for a, and let k >= 1 be the least whole number for which (z - a)^k f(z) is bounded near a. Then near a the function f is c_k/(z-a)^k
+    + ... + c_1/(z-a) + h(z) with h holomorphic near a, also at a, and c_k is not 0. Near a one has |f(z)| >= |c_k|/(2|z-a|^k).
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim2.lean
+    declaration: Arche.Developments.MendedByASquare.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Everywhere at once"'
+  claim: >-
+    For every complex c other than 0 and every r > 0 there are infinitely many z with 0 < |z| < r and e^{1/z} = c. The points with |e^{1/z}| = e^c, c a real number
+    other than 0, are the circle with the centre 1/(2c) and the radius 1/(2|c|) without the point 0.
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim3.lean
+    declaration: Arche.Developments.MendedByASquare.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"What a round trip costs"'
+  claim: >-
+    If p and q are holomorphic near a, q(a) = 0 and q'(a) is not 0, then the residue of p/q at a is p(a)/q'(a). The residue of e^z/z^3 at 0 is 1/2.
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim4.lean
+    declaration: Arche.Developments.MendedByASquare.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"An integral without integrating"'
+  claim: >-
+    The integral of 1/(2 + cos t) over 0 <= t <= 2 pi is 2 pi/sqrt 3.
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim5.lean
+    declaration: Arche.Developments.MendedByASquare.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "Why few points are enough"
+  claim: >-
+    Let q = -2 + sqrt 3. For real t, 1/(2 + cos t) is 1/sqrt 3 times the sum over all whole numbers k of q^{|k|} e^{ikt}. The average of 1/(2 + cos(2 pi j/n)) over
+    j = 0, ..., n-1 is (1 + q^n)/(sqrt 3 (1 - q^n)) for n >= 1. Its distance from 1/sqrt 3 is less than 10^-6 for n = 11 and larger for n = 10.
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim6.lean
+    declaration: Arche.Developments.MendedByASquare.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "Coins of value one, two and three"
+  claim: >-
+    Let a_n be the number of triples (x, y, z) of whole numbers >= 0 with x + 2y + 3z = n. Then a_n = (n+3)^2/12 - 7/72 + (-1)^n/8 + (2/9) cos(2 pi n/3), and a_n
+    is the whole number nearest to (n+3)^2/12.
+  lean:
+    path: lean/Arche/Developments/MendedByASquare/Claim7.lean
+    declaration: Arche.Developments.MendedByASquare.Claim7.certificate
+    scope: To be written.
+    status: open

@@ -1,7 +1,7 @@
 title: Ruler and compass
 question: What can be drawn with a ruler and a compass?
 answer: >-
-  Every tool has a field. Each stroke with ruler and compass solves an equation of degree one or two, so from a segment of length $1$ one reaches the numbers at the top of a tower of real fields with steps of degree $2$, and no others. Whether a given algebraic number is among them is decided by the field that all its conjugates generate together: its degree must be a power of $2$. A fold of paper adds steps of degree $3$. A stick instead of the compass takes something away that no degree shows.
+  Every tool has a field. Each stroke with ruler and compass solves an equation of degree one or two, so from a segment of length $1$ one reaches the numbers at the top of a tower of real fields with steps of degree $2$, and no others. Whether a given real algebraic number is among them is decided by the field that all its conjugates generate together: its degree must be a power of $2$. A fold of paper adds steps of degree $3$. A stick instead of the compass takes something away that no degree shows.
 belongs: >-
   A reading belongs if it asks which numbers a tool reaches with finitely many moves, and what the tool cannot leave. Equations solved with roots of any degree, all fields of roots of unity, and numbers reached only as limits are inquiries of their own.
 readings:
@@ -19,8 +19,6 @@ readings:
     needs:
       seen-from-below/a-space-with-a-product: The degree of an extension, and that degrees multiply in a tower.
       seen-from-below/one-equation-or-none: An element of degree $2$ satisfies a quadratic equation.
-    helps:
-      polynomials/when-two-polynomials-share-root: How many common points two curves can have. Two curves of degree $2$ can lead to an equation of degree $4$.
     atoms: [geo.constructions.carlyle, fld.reach.one-root, fld.draw.arithmetic, fld.draw.criterion]
     shows:
       terms: [fld.draw.rules, fld.draw.plane, fld.draw.tower]
@@ -38,6 +36,7 @@ readings:
     leads:
       constructible/which-lengths-out-reach: Every step of the tower has degree $2$. Which numbers does this exclude?
     note: >-
+      Give the rules before anything else: two points at the start, lines through two marks, circles around a mark through a mark, and finitely many moves. Say how a point becomes two numbers, and what it means if the circle misses the axis.
       The wrong turn is to expect more from two circles than from a line and a circle, since two equations of degree $2$ can lead to one of degree $4$. Subtract the two equations, and only a line is left. The parabolas $y=x^2$ and $y^2=2x$ really do more: they meet at $\sqrt[3]2$.
       The proof that teaches most is this subtraction. Show sums and products with parallels, and draw a parallel once with the compass. The long recipe in fld.draw.arithmetic.proof is only for reference. The picture is the circle of the opening, and beside it two circles with the line through their common points. Close with x.fld.reach.three-curves.
 
@@ -45,9 +44,9 @@ readings:
     question: Which lengths are out of reach?
     role: spine
     answer: >-
-      All numbers whose degree over the rational numbers is not a power of $2$, and all numbers that satisfy no rational equation. For the degree of a tower is a power of $2$, and the degree of each number in it divides this power. So the cube cannot be doubled and the angle of $60°$ cannot be divided into three equal parts.
+      Certainly all numbers whose degree over the rational numbers is not a power of $2$, and all numbers that satisfy no rational equation. For the degree of a tower is a power of $2$, and the degree of each number in it divides this power. So the cube cannot be doubled and the angle of $60°$ cannot be divided into three equal parts.
     opening: >-
-      Type $1$ into a calculator. Then repeat: times $2$, square root, square root. After five rounds it shows $1.25963\ldots$, and $\sqrt[3]2$ is $1.25992\ldots$ Each of these steps can be done with ruler and compass, and after ten rounds no microscope sees a difference. So one can double the cube as exactly as one likes. What can it mean, then, that it is impossible?
+      Type $1$ into a calculator. Then repeat: times $2$, square root, square root. After five rounds it shows $1.25963\ldots$, and $\sqrt[3]2$ is $1.25992\ldots$ Each of these steps can be done with ruler and compass, and after twenty rounds the difference is smaller than an atom if the unit is a metre. A cube with the edge $\sqrt[3]2$ has twice the volume of a cube with the edge $1$. So one can double the cube as exactly as one likes. What can it mean, then, that it is impossible?
     able:
       - prove that a length cannot be drawn, from one irreducible polynomial
       - say what a drawing that only comes close proves, and what it does not
@@ -56,7 +55,7 @@ readings:
       constructible/what-each-stroke-pencil-solve: Numbers that can be drawn lie in towers of real quadratic steps.
       seen-from-below/why-sums-stay-algebraic: The degree of an element divides the degree of the extension.
     helps:
-      contraction/why-has-contraction-fixed-point: Why the calculator converges, whatever number one starts with.
+      contraction/why-has-contraction-fixed-point: Why the calculator converges to the same number from every start that is at least $1$.
     atoms: [fld.draw.required, fld.draw.order]
     shows:
       proofs: [fld.draw.required.proof, fld.draw.order.proof]
@@ -70,26 +69,25 @@ readings:
       constructible/is-power-two-enough: The degree excludes $3$, $5$ and $6$. Does degree $4$ always allow a drawing?
       constructible/what-fold-paper-add: The cube root of $2$ can be found if one more tool is allowed.
     note: >-
-      The wrong turn is that the procedure of the calculator never ends, so the number is out of reach. By the same reason one could not draw $\frac13$, the limit of the exponents $\frac14,\frac5{16},\frac{21}{64},\dots$. That one way fails says nothing about the others. One needs something that all finite drawings have in common, and this is the degree.
-      The proof that teaches most is that of fld.draw.required. Climb with the drawing, and read the degree of the number only once, at the end. The picture is a staircase with the floors $1$, $2$, $4$, $8$, and a step of height $3$ that fits between no two floors. Close with x.fld.reach.small-angles.
+      The wrong turn is that the procedure of the calculator never ends, so the number is out of reach. After $n$ rounds the calculator shows $2^{e_n}$ with $e_{n+1}=\frac{1+e_n}4$. By the same reason one could not draw $\frac13$, the limit of the exponents $\frac14,\frac5{16},\frac{21}{64},\dots$. That one way fails says nothing about the others. One needs something that all finite drawings have in common, and this is the degree.
+      The proof that teaches most is that of fld.draw.required. Climb with the drawing, and read the degree of the number only once, at the end. The picture is a staircase in which each floor carries twice the number of the one below, and beside it a stretch by the factor $3$, which leads from no floor to another. Close with x.fld.reach.small-angles.
 
   - id: is-power-two-enough
     question: Is a power of two enough?
     role: spine
     answer: >-
-      No. There are numbers of degree $4$ that cannot be drawn. A real algebraic number can be drawn exactly if the field that all its conjugates generate has a power of $2$ as its degree, and then the square roots can be chosen inside the field of the number itself. For an equation of degree $4$ one cubic equation decides: one looks whether it has a rational root.
+      No. There are numbers of degree $4$ that cannot be drawn. A real algebraic number can be drawn exactly if the field that all its conjugates generate has a power of $2$ as its degree, and then the square roots can be chosen inside the field of the number itself. For an irreducible equation of degree $4$ one cubic equation decides about the real roots: one looks whether it has a rational root.
     opening: >-
       Two ladders lean across an alley, one $3$ metres long and one $2$ metres long, each from the foot of one wall to the other wall. They cross $1$ metre above the ground. How wide is the alley? About $1.23$ metres. The height $A$ at which the longer ladder touches the wall satisfies $A^4-2A^3-5A^2+10A-5=0$. The degree is $4$, a power of $2$. Is there a drawing that finds the width exactly?
     able:
-      - decide with a cubic whether the real roots of a rational polynomial of degree $4$ can be drawn
+      - decide with a cubic whether the irrational real roots of a rational polynomial of degree $4$ can be drawn
       - find the square roots from a rational root of this cubic
       - explain why the field of one number does not decide, and the field of all its conjugates does
     needs:
       constructible/which-lengths-out-reach: The degree of a number that can be drawn is a power of $2$.
       galois/why-nothing-lost-either-direction: The correspondence, with the index as the degree.
       p-groups/what-maximal-subgroups-p-group: In a group of order a power of $2$ each smaller subgroup lies in one of index $2$. Quoted.
-    helps:
-      symmetric-extension/when-many-enough: Two steps of degree $2$ need not make a Galois extension.
+      symmetric-extension/when-many-enough: The field of all roots of a rational polynomial is Galois. Two steps of degree $2$ need not make a Galois extension.
     atoms: [fld.reach.quartic-test, fld.reach.galois-criterion]
     shows:
       proofs: [fld.reach.quartic-test.proof, fld.reach.galois-criterion.proof]
@@ -101,22 +99,22 @@ readings:
       fld.draw.quartic: The polynomial $X^4-2X-2$ is irreducible. Known from the page on the correspondence.
     leads:
       constructible/which-polygons-can-drawn: For the regular polygons the field of all conjugates is known. What does the criterion say about them?
-      group-of-equation/what-cubic-show: The cubic of this page is made from the sums $x_1x_2+x_3x_4$. It tells something about the group of the equation of degree $4$.
+      group-of-equation/how-can-group-found-without: The cubic of this page is made from the sums $x_1x_2+x_3x_4$. The field that its roots generate says much about the group of an irreducible equation of degree $4$.
       radicals/what-radical-step-look-like: Replace the square roots by roots of any degree. The plan of the proof stays the same, and roots of unity are the new difficulty.
     note: >-
-      The wrong turn is that $4=2\cdot2$, so there must be a field half way. Look for it. A field $F$ before the last step splits the polynomial into two quadratic factors, and the sum $\theta$ of their constant terms lies in $F$. But $\theta$ satisfies $Y^3+5Y^2+20=0$, which has no rational root. So it has degree $3$, and $F$ has no room for it. This proof of part (b) needs no Galois theory and comes first.
+      Say first that with the width one could also draw $A=\sqrt{9-w^2}$. Then look for a field half way between $\mathbb Q$ and $\mathbb Q(A)$. Over such a field the polynomial splits into two quadratic factors, and the sum $\theta$ of their constant terms satisfies $Y^3+5Y^2+20=0$. This has no rational root, so $\theta$ has degree $3$, and there is no such field. The wrong turn is to conclude at once that $A$ cannot be drawn. A drawing may make a detour through numbers that do not lie in $\mathbb Q(A)$. The repair is to look at the last field $F$ of the drawing before $A$ appears. It contains a $\theta$ too, and its degree is a power of $2$. This proof of part (b) needs no Galois theory and comes first. The criterion shows afterwards that detours never help.
       The proof that teaches most is the way back in the criterion. In the group one climbs from the subgroup that fixes $z$ and not from the trivial one, so all fields stay inside $\mathbb Q(z)$ and real. The picture shows the subgroups above the one that fixes a root, once for the ladders with nothing in between, and once for $\sqrt[4]2$ with one group half way. Close with x.fld.reach.two-quartics.
 
   - id: which-polygons-can-drawn
     question: Which polygons can be drawn?
     role: spine
     answer: >-
-      Those whose number of corners is a power of $2$ times different primes of the form $2^{2^k}+1$, such as $3$, $5$ and $17$. The symmetries that decide are not the rotations of the polygon. They are the maps $\zeta\mapsto\zeta^k$, which keep one corner and carry neighbours apart. For $17$ corners they form a cyclic group of order $16$, and halving it again and again gives the square roots.
+      Those whose number of corners is a power of $2$ times different primes of the form $2^{2^k}+1$, such as $3$, $5$ and $17$. The symmetries that decide are not the rotations of the polygon. They are the maps $\zeta\mapsto\zeta^k$, which keep the corner $1$ and, except for $k=\pm1$, carry neighbours apart. For $17$ corners they form a cyclic group of order $16$, and halving it again and again gives the square roots.
     opening: >-
       Take a regular polygon with $17$ corners on the unit circle, and number the corners from $0$, which is the point $(1,0)$. Double the first coordinates of the corners $1$, $2$, $4$, $8$ and add them: $1.8649+1.4780+0.1845-1.9659=1.5615\ldots$ This is $\frac{\sqrt{17}-1}2$. With the corners $1,2,3,4$ one gets $4.4189\ldots$, and no single square root gives this number. What do $1,2,4,8$ have in common?
     able:
       - decide for a given number of corners whether the regular polygon can be drawn
-      - find the first quadratic equation for a polygon with a prime number of corners
+      - find the first quadratic equation for a polygon with a prime number of corners that has the remainder $1$ modulo $4$
       - put polygons together from others
     needs:
       constructible/is-power-two-enough: The field of all conjugates decides.
@@ -132,16 +130,16 @@ readings:
       fld.galois.polygons: The same theorem with Euler's function. It follows from the degree of all fields of roots of unity.
     leads:
       constructible/what-fold-paper-add: The heptagon is out of reach. Its cosine has degree $3$, and there is a tool for this.
-      kummer/which-fields-made-roots-unity: Here only roots of unity of prime order and their squares are needed. What do the others look like?
+      kummer/which-fields-made-roots-unity: Here only roots of unity are needed whose order is a prime or the square of a prime. What do the others look like?
     note: >-
       The wrong turn is to use the symmetry that one sees, the rotation by one corner. It moves the number $1$, and an automorphism of a field does not. The map $\zeta\mapsto\zeta^3$ runs through the corners $1,3,9,10,13,5,15,11,16,14,8,7,4,12,2,6$. Every second one of these is $\pm1,\pm2,\pm4,\pm8$.
-      The proof that teaches most is the second step for $17$: the product of the two sums has to be a whole number, because doubling the index permutes the terms of each sum. The general theorem comes afterwards. That $\zeta$ has degree $p-1$ is Eisenstein's criterion. That no further primes of the form $2^{2^k}+1$ are known is a report and not a theorem. The picture is the polygon with $1,2,4,8$ and their mirror images in black and the other eight in white. Close with x.fld.reach.thirteen.
+      The proof that teaches most is the second step for $17$: why the product of the two sums is a whole number. Doubling the index permutes the terms of each sum $A$ and $B$, so the product is $mA+nB$ with whole numbers $m$ and $n$. Multiplying the index by $3$ exchanges $A$ and $B$, so $m=n$. A second wrong turn is that $1,2,4,8$ belong together as powers of $2$. For $13$ corners $1,2,4,8$ do not work. What counts is that doubling leads back, since $16$ is the mirror image of $1$. The general theorem comes afterwards. That $\zeta$ has degree $p-1$ is Eisenstein's criterion. That no further primes of the form $2^{2^k}+1$ are known is a report and not a theorem. The picture is the polygon with $1,2,4,8$ and their mirror images in black and the other eight in white. Close with x.fld.reach.thirteen.
 
   - id: what-fold-paper-add
     question: What does one fold of paper add?
     role: spine
     answer: >-
-      The roots of cubic equations, and nothing more. A fold that brings two points onto two lines has a slope of degree at most $3$ over the field of the drawing. So degrees may now contain the prime $3$ besides $2$. The heptagon and the polygon with $9$ corners can be folded, and the one with $11$ corners cannot.
+      The roots of cubic equations, and nothing more. If only finitely many folds bring two points onto two lines, each crease is vertical or has a slope of degree at most $3$ over the field of the drawing. So degrees may now contain the prime $3$ besides $2$. The heptagon and the polygon with $9$ corners can be folded, and the one with $11$ corners cannot.
     opening: >-
       Take squared paper. Fold it so that the point $(1,1)$ comes to lie on the line $y=-1$ and at the same time the point $(-1,-2)$ on the line $x=1$. There are three ways to do this, and only one of the creases rises from left to right. Its slope is $1.24697\ldots$, which is $2\cos\frac{360°}7$. No ruler and compass can draw the regular heptagon, and here it lies in one crease. How can a fold do what a compass cannot?
     able:
@@ -152,6 +150,7 @@ readings:
       constructible/which-polygons-can-drawn: The field of a regular polygon, and the condition for ruler and compass.
       constructible/what-each-stroke-pencil-solve: Lines and circles cost one square root.
       galois/why-nothing-lost-either-direction: A chain of subgroups gives a chain of fields.
+      galois/what-all-eighth-roots-unity: The field of all $n$th roots of unity has the degree $\varphi(n)$ and a commutative group. This is quoted there and here.
     atoms: [geo.constructions.origami, fld.reach.fold-degree, fld.reach.fold-polygons, geo.constructions.marked-ruler]
     shows:
       terms: [fld.reach.fold]
@@ -159,35 +158,11 @@ readings:
       examples: [fld.reach.eg-fold-heptagon, geo.constructions.eg-double-cube]
     leads:
       radicals/which-equations-prime-degree-can: The polygon with $11$ corners needs an equation of degree $5$. Can roots of higher degree solve it?
-      constructible/can-stick-replace-compass: One tool more gives the prime $3$. What does one tool less take away?
+      constructible/what-can-one-tool-alone: One tool more gives the prime $3$. What does one tool less take away?
     note: >-
       The wrong turn is that a fold is a reflection, and reflections can be done with ruler and compass. This is right for a line that one knows. Here the line has to be found, so that two things happen at once. A second one is that now everything can be drawn.
+      Let the reader first fold for one condition only and see that a whole family of creases is left. Show early how the slope becomes a number: the heights of the crease at $x=0$ and $x=1$ differ by the slope.
       The proof that teaches most is that of geo.constructions.origami. A line has two parameters. The first condition removes one, and the second one leaves a cubic equation. The general bound on the degree may be folded. The picture shows the three creases, and then the two parabolas that all three of them touch. The marked ruler of Archimedes is one more tool, shown as a short example without a claim that it does the same as a fold. Close with x.fld.reach.fold-nine.
-
-  - id: can-stick-replace-compass
-    question: Can a stick of length one replace the compass?
-    role: tangent
-    answer: >-
-      Not entirely. With a ruler and a stick that lays off the length $1$ on a line one reaches square roots of sums of two squares, and so $\sqrt2$ and $\sqrt5$ and even the regular pentagon. But every number that one reaches has only real conjugates. The point where the line $x=\sqrt2-1$ meets the unit circle does not have this property.
-    opening: >-
-      Draw the unit circle and the vertical line at $\sqrt2-1\approx0.414$. They meet at the height $0.910\ldots$ Now draw the same picture once more with $-\sqrt2$ in the place of $\sqrt2$. The line stands at $-2.414$ and misses the circle. No calculation with rational numbers can tell $\sqrt2$ from $-\sqrt2$. If each step of a tool works in both pictures, can this tool ever find the point?
-    able:
-      - decide with conjugates that ruler and stick cannot reach a number
-      - find a number with the stick by writing it as a root of a sum of two squares
-    needs:
-      constructible/what-each-stroke-pencil-solve: What ruler and compass reach.
-      places-for-a-field/what-do-we-choose: An embedding of a field extends to a larger field.
-      places-for-a-field/how-many-places: The images of a number under all embeddings are its conjugates.
-    atoms: [fld.reach.totally-real]
-    shows:
-      terms: [fld.reach.stick]
-      proofs: [fld.reach.totally-real.proof]
-    leads:
-      ordered/what-prevents-order: Each embedding into the real numbers gives an order of the field. A sum of squares is positive in all of them.
-      constructible/what-can-one-tool-alone: Take the stick away too. What is left for the ruler?
-    note: >-
-      The wrong turn is that the stick is a compass, since its end runs on a circle of radius $1$. But one meets this circle only with lines through its centre, and such a line meets the circle in every picture.
-      The proof that teaches most is the only one: a root of a sum of two squares stays real in every picture. The picture is the two drawings side by side. A theorem of Hilbert says that the stick reaches every totally real number that ruler and compass reach. It can be named, but it is not proved in the library. Close with x.fld.reach.stick-roots.
 
   - id: what-can-one-tool-alone
     question: What can a ruler do alone?
@@ -209,7 +184,34 @@ readings:
     leaves:
       geo.inversion.mohr-mascheroni: The compass alone finds every point that both tools find. The proof is about inversion and not about fields.
     leads:
+      constructible/can-stick-replace-compass: A ruler with one circle finds everything. What if one has a stick in the place of the circle?
       projective/what-pappus-desargues-know-about: Calculating with a ruler turns points into numbers. Which theorems about lines make the rules of calculation true?
     note: >-
       The wrong turn is that a clever choice of one more point may help. It breaks if an opponent makes the choices. A construction must succeed for every choice, so also for points from a set in which the midpoint is missing.
-      The proof that teaches most is the first step for the ruler alone, where this set is made with $\sqrt2$. That the centre of a circle cannot be found needs a transcendental number, and this proof may be folded. The picture is the figure of the complete quadrilateral that draws a parallel, and beside it a photograph of the same figure. Close with x.geo.constructions.halve.
+      The proof that teaches most is the first step for the ruler alone, where this set is made with $\sqrt2$. The proof here that the centre of a circle cannot be found uses a transcendental number, and it may be folded. The picture is the figure of the complete quadrilateral that draws a parallel, and beside it a photograph of the same figure. Close with x.geo.constructions.halve.
+
+  - id: can-stick-replace-compass
+    question: Can a stick of length one replace the compass?
+    role: tangent
+    answer: >-
+      Not entirely. Suppose that all points with rational coordinates are marked. With a ruler and a stick that lays off the length $1$ on a line one reaches square roots of sums of two squares, and so $\sqrt2$ and $\sqrt5$ and even the regular pentagon. But every number that one reaches has only real conjugates. The point where the line $x=\sqrt2-1$ meets the unit circle does not have this property.
+    opening: >-
+      A stick of length $1$ may be laid on a drawn line with one end at a mark, and then the other end is marked too. Together with a ruler it finds $\sqrt2$. Can it do everything that a compass does? Draw the unit circle and the vertical line at $\sqrt2-1\approx0.414$. They meet at the height $0.910\ldots$ Now draw the same picture once more with $-\sqrt2$ in the place of $\sqrt2$. The line stands at $-2.414$ and misses the circle. No equation with rational coefficients can tell $\sqrt2$ from $-\sqrt2$. If each move with the stick works in both pictures, can the stick ever find the point?
+    able:
+      - decide with conjugates that ruler and stick cannot reach a number
+      - find a number with the stick by writing it as a root of a sum of two squares
+    needs:
+      constructible/what-each-stroke-pencil-solve: What ruler and compass reach.
+      constructible/what-can-one-tool-alone: A ruler can calculate with the coordinates of marks if a few points are given.
+      constructible/is-power-two-enough: The minimal polynomial of $\sqrt{1+\sqrt2}$. Only the closing problem uses it.
+      places-for-a-field/what-do-we-choose: An embedding of a field extends to a larger field.
+      places-for-a-field/how-many-places: The images of a number under all embeddings are its conjugates.
+    atoms: [fld.reach.totally-real]
+    shows:
+      terms: [fld.reach.stick]
+      proofs: [fld.reach.totally-real.proof]
+    leads:
+      ordered/what-prevents-order: Each embedding into the real numbers gives an order of the field. A sum of squares is never negative in any of them.
+    note: >-
+      The wrong turn is that the stick is a compass, since its end runs on a circle of radius $1$. But one meets this circle only with lines through its centre, and such a line meets the circle in every picture.
+      Follow three moves in two columns before the word embedding. The proof that teaches most is the only one: a root of a sum of two squares stays real in every picture. The picture is the two drawings side by side. A theorem of Hilbert says that the stick reaches every totally real number that ruler and compass reach. It can be named, but it is not proved in the library. Close with x.fld.reach.stick-roots.

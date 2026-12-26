@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* Let $n>2$ be a prime $p$ or the square $p^2$ of a prime $p$, let $\zeta=e^{2\pi i/n}$ and $c=2\cos\frac{2\pi}n$. Then $\mathbb Q(\zeta)$ is Galois over $\mathbb Q$ of the degree $p-1$ or $p(p-1)$, and $c$ has half of this degree. By [[ring.roots.cyclotomic-prime-power]] the minimal polynomial of $\zeta$ has the degree $p-1$ or $p(p-1)$. All its roots are powers of $\zeta$, so $\mathbb Q(\zeta)$ is Galois. We have $c=\zeta+\zeta^{-1}$, so $\zeta$ is a root of $X^2-cX+1$. As $c$ is real and $\zeta$ is not, $\zeta$ has degree $2$ over $\mathbb Q(c)$.
 
-  *Step 3.* If $n=2^ap_1\cdots p_r$ with different primes $p_i=2^{2^k}+1$, the polygon can be drawn. First let $n=p=2^m+1$ be a prime. All conjugates of $c$ lie in $\mathbb Q(\zeta)$, whose degree is $2^m$. By [[fld.reach.galois-criterion]] $c$ can be constructed. Next let $m$ and $n$ be coprime, and suppose that both polygons can be drawn. Take whole numbers $u$ and $v$ with $un+vm=1$. Then $\frac{2\pi}{mn}=u\cdot\frac{2\pi}m+v\cdot\frac{2\pi}n$, and by the first step the polygon with $mn$ sides can be drawn. Halving the angle takes care of the factor $2^a$.
+  *Step 3.* If $n=2^ap_1\cdots p_r$ with different primes $p_i=2^{2^k}+1$, the polygon can be drawn. First let $n=p=2^m+1$ be a prime. All conjugates of $c$ lie in $\mathbb Q(\zeta)$, whose degree is $2^m$. By [[fld.reach.galois-criterion]] $c$ can be constructed. Next let $k$ and $l$ be coprime, and suppose that the polygons with $k$ and with $l$ sides can be drawn. Take whole numbers $u$ and $v$ with $ul+vk=1$. Then $\frac{2\pi}{kl}=u\cdot\frac{2\pi}k+v\cdot\frac{2\pi}l$, and by the first step the polygon with $kl$ sides can be drawn. Halving the angle takes care of the factor $2^a$.
 
   *Step 4.* If the polygon with $n$ sides can be drawn, then $n$ has this form. Let $p$ be an odd prime that divides $n$. By joining every $\frac np$-th vertex one draws the polygon with $p$ sides. By the second step and [[fld.draw.required]] $\frac{p-1}2$ is a power of $2$. So $p=2^m+1$ with $m\ge1$. Here $m$ is a power of $2$. If not, $m=uv$ with an odd number $u>1$, and the number $2^v+1$ divides $2^{uv}+1$, so $p$ would not be a prime. If $p^2$ divided $n$, the polygon with $p^2$ sides could be drawn too, and $\frac{p(p-1)}2$ would be a power of $2$. But $p$ is odd. $\blacksquare$
 source:
@@ -63,3 +63,14 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/ByPrimes.lean
+  declaration: Arche.Lessons.Next.N3Reach.ByPrimes.gauss_wantzel
+  scope: 'For n ≥ 3 a regular polygon with n sides, of any place and size, can have all its vertices marked with
+    ruler and compass from two given points if and only if n is a power of 2 times a product of different primes
+    2^(2^k)+1. The four steps follow the prose: angles, the degrees for a prime and its square from ring.roots.cyclotomic-prime-power
+    (proved for all prime powers, used for these two), then fld.reach.galois-criterion with coprime factors and
+    halving, then every m-th vertex with fld.draw.required. The first sentence, that the polygon can be drawn if
+    and only if cos(2π/n) can be constructed, is proved in SharedC.lean from the squares of two chords. The main
+    theorem also has the five primes and the divisor 641 of the statement; that no other such primes are known is
+    not formalised.'

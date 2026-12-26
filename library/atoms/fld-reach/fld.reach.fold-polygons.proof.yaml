@@ -74,3 +74,12 @@ steps:
   after:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/FoldPolygons.lean
+  declaration: Arche.Lessons.Next.N3Reach.FoldPolygons.fold_polygons
+  scope: The equivalence for every n at least 3, the polygons with 7, 9, 13 and 19 sides, and 11 as the smallest
+    number that cannot be reached. Drawings are finite derivations from (0,0) and (1,0) with the moves of the definition
+    fld.reach.fold (Fold.lean). Steps 1 to 3 are in FoldNecessary.lean, steps 4 and 5 in FoldSufficient.lean, the
+    arithmetic with more moves in SharedD.lean. In step 5 each new element of a step of degree 2 or 3 is treated
+    as its generator. That M is Galois with a quotient group comes from the Mathlib lemma on abelian extensions.
+    The values of φ for n = 3 to 11, 13 and 19 from the remark are used in the proof.

@@ -20,6 +20,8 @@ body: |-
   $$g=Y^3+5Y^2+20 .$$
   A rational root would be an integer that divides $20$. It would be negative, since $g>0$ for $Y\ge0$. But $g$ has the values $24$, $32$, $36$, $20$, $-480$ and $-5980$ at $-1,-2,-4,-5,-10,-20$. So $g$ has no rational root. The number $A$ is irrational, because a rational root would be one of $\pm1$, $\pm5$, and the values there are $-1$, $-17$, $295$ and $695$. So $A$ cannot be constructed.
 
+  The polynomial of $A$ is irreducible, and $A$ has degree $4$, a power of $2$. For it has no rational root, and a factorisation into two rational quadratic polynomials would give $g$ a rational root, as the first step of [[fld.reach.quartic-test.proof]] shows.
+
   *The width*
 
   If $w$ could be constructed, then so could $A=\sqrt{9-w^2}$. So no ruler and compass can find the width of the alley from the unit of length.
@@ -31,6 +33,9 @@ requires:
 - atom: fld.reach.quartic-test
   capability: apply
   reason: A cubic without rational root forbids the irrational real roots.
+- atom: fld.reach.quartic-test.proof
+  capability: apply
+  reason: A factorisation into quadratic polynomials gives a root of the cubic.
 - atom: fld.draw.arithmetic
   capability: apply
   reason: The height is found from the width by a square root.
@@ -45,3 +50,10 @@ parts:
   title: The test
 - id: the-width
   title: The width
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/Ladders.lean
+  declaration: Arche.Lessons.Next.N3Reach.Ladders.ladders
+  scope: The two ladders are segments in the plane with a common point at height 1. Proved are all equations of
+    the prose for every solution, that A^2-(A/(A-1))^2 increases for A>1, existence and uniqueness of the solution
+    with 2.7357<A<2.7358 and 1.2311<w<1.2312, the cubic with its six values and no rational root, the irrationality
+    of A, and that neither A nor w is constructible. The remark that the polynomial of A is irreducible is not formalised.

@@ -20,7 +20,7 @@ body: |-
 
   *Step 4.* From (c) follows (a). All fields in (c) lie in $\mathbb Q(z)\subseteq\mathbb R$. So they form a real quadratic tower, and [[fld.draw.criterion]] applies.
 
-  *Step 5.* With $z$ one can construct every real root $z'$ of the minimal polynomial. The number $z'$ has the same minimal polynomial, so the field $N$ is the same, and (b) holds for $z'$ too. $\blacksquare$
+  *Step 5.* If $z$ can be constructed, then so can every real root $z'$ of its minimal polynomial. The number $z'$ has the same minimal polynomial, so the field $N$ is the same, and (b) holds for $z'$ too. $\blacksquare$
 
   *Remarks*
 
@@ -66,10 +66,19 @@ steps:
   output: From (c) follows (a).
   title: From the fields to the drawing
 - id: s5
-  output: With $z$ one can construct every real root $z'$ of the minimal polynomial.
+  output: If $z$ can be constructed, then so can every real root $z'$ of its minimal polynomial.
   title: The other real roots
   after:
   - s1
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/GaloisCriterion.lean
+  declaration: Arche.Lessons.Next.N3Reach.GaloisCriterion.galois_criterion
+  scope: For every real algebraic z the equivalence of (a), (b), (c), and that if z is constructible, then so is
+    every real root of its minimal polynomial; constructible means that (z,0) can be marked by the moves of fld.draw.rules.
+    All five steps follow the prose, with the product of the X^2-σ(a), the splitting field of h_0 h, and the chain
+    of subgroups from G down to H; the subgroup of index 2 that contains H comes from Mathlib's lemma on subgroups
+    of prime power order in place of grp.pgroups.maximal-subgroups. The closing remark on chains down to the trivial
+    group is not formalised.

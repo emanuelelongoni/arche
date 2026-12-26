@@ -23,10 +23,10 @@ piles:
       so the average is $(3, 3)$. Indeed $g(3, 3) = (3, 3)$. Any other point to begin with gives the same, since $x = y$
       and $y = 6 - x$ have only this common solution.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.four_steps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane.four_steps
+      scope: "Orbit calculation, common average and unique fixed point for the whole real plane."
   - id: dev.geo.affine.average.ask-everybody/fair-clock
     marks: {purpose: when-one-can-divide, capability: apply, about: [grp.extensions.maschke], needs: [], world: Z/6, load: 2,
       belief: A symmetric linear equation always has a symmetric solution.}
@@ -48,10 +48,10 @@ piles:
       common divisor except $1$. Here these are $5$, with $s = 5$, and $7$, with $s = 1$. For $n = 4$ one gets only $4s
       \in \{0, 2, 4\}$, and for $n = 9$ only $0$ and $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.fair_clock
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Clock.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Clock.fair_clock
+      scope: "All six options, the general coprimality test, witnesses and possible residues."
   - id: dev.geo.affine.average.ask-everybody/which-sets
     marks: {purpose: averages-stay-inside, capability: recognise, about: [grp.extensions.maschke], needs: [], world: functions,
       load: 2, belief: It is enough that the group carries answers to answers.}
@@ -75,10 +75,10 @@ piles:
       = 1$: the average of the constants $1$ and $-1$ is $0$. And the average of the functions $1$ and $-1$ vanishes everywhere,
       although neither of them vanishes anywhere.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.which_sets
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Functions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Functions.which_sets
+      scope: "All five classes for linear actions on functions, with negation by a group of order two for both counterexamples."
 - name: points
   title: What is averaged?
   show: 2
@@ -103,10 +103,10 @@ piles:
       $(x, y) \mapsto \tfrac{x + y}2\,(1, 1)$, and $(4, 10)$ goes to $(7, 7)$. It is $0$ on the line $x = -y$, which the
       exchange carries into itself.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.mirror_projection
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Plane.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane.mirror_projection
+      scope: "Conjugation by the exchange, formula for the mean, its value at (4,10) and invariant kernel."
   - id: dev.geo.affine.average.ask-everybody/complement-for-certain
     marks: {purpose: where-one-can-divide, capability: recognise, about: [grp.extensions.maschke], needs: [], world: representations,
       load: 2, belief: Over the rational numbers one can always average.}
@@ -128,10 +128,10 @@ piles:
       of $(1, 1)$ into itself, and neither of the other two lines. Over $\mathbb Q$ the maps $(x, y) \mapsto (x + ny, y)$
       for whole $n$ form a group, and the first axis is the only line that all of them carry into itself.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.complement_for_certain
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Complement.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Complement.complement_for_certain
+      scope: "Both positive cases in arbitrary dimension, with exchange and integer shear counterexamples and their invariant lines."
 - name: shifts
   title: Points and shifts
   show: 3
@@ -156,10 +156,10 @@ piles:
       $x$ to $g(x)$, and not a point of $X$. The claim is false: on the pairs $(x, y)$ with $x + y = 1$ the exchange of
       $x$ and $y$ leaves nothing alone.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.no_average_here
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Fault.no_average_here
+      scope: "Affine maps preserve combinations with total weight one. On x+y=1 over F₂ the involution swaps coordinates and the sum is a direction outside the flat."
   - id: dev.geo.affine.average.ask-everybody/how-many-fair
     marks: {purpose: fixed-shifts, capability: apply, about: [grp.extensions.maschke], needs: [], world: F_5^3, load: 2,
       belief: There is at most one symmetric answer.}
@@ -175,10 +175,10 @@ piles:
     explanation: If all renamings leave the triple alone, then $x = y = z$ and $3x = 1$. Modulo $5$ this gives $x = 2$,
       so there is one. If only the first two are exchanged, the triple is $(x, x, 1 - 2x)$ with any $x$, so there are five.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.how_many_fair
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Clock.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Clock.how_many_fair
+      scope: "The fixed triples under all permutations and one swap, with cardinalities one and five."
   - id: dev.geo.affine.average.ask-everybody/conjugate-for-certain
     marks: {purpose: coprime-gives-conjugate, capability: recognise, about: [grp.extensions.schur-zassenhaus-abelian-kernel],
       needs: [], world: complements, load: 2, belief: All complements of a normal subgroup are conjugate.}
@@ -199,7 +199,7 @@ piles:
       $2$ elements has two such partners. The group is commutative, so they are not conjugate. The group with nine elements
       in which every cube is $e$ shows the same for $3$ and $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AskEverybody.lean
-      declaration: Arche.Drills.Items.AskEverybody.conjugate_for_certain
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoAffineAverageAskEverybody2/Conjugate.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Conjugate.conjugate_for_certain
+      scope: "Coprime orders ensure conjugacy. The two examples classify all complements by slope and separate their conjugacy classes."

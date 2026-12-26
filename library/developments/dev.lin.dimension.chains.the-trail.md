@@ -150,7 +150,7 @@ Follow the wrong again. Let $f : X \to X$ be onto, and suppose $f(a) = f(b)$ wit
 
 > **The trail backwards.** If $f : X \to X$ is onto and not one-to-one, then for each $n \ge 0$ there are two points that $f^n$ keeps apart and $f^{n+1}$ merges.
 
-So now something *grows* for ever: the list of the pairs that are merged after $n$ steps. For a homomorphism of groups this is the kernel of $f^n$, and the kernels grow, $\ker f \subset \ker f^2 \subset \cdots$. To forbid this one needs that one cannot go *up* for ever.
+So now something *grows* for ever: the list of the pairs that are merged after $n$ steps. For a homomorphism of groups $f^n$ merges $u$ and $v$ exactly when $uv^{-1}$ lies in the kernel of $f^n$. So here it is the kernels that grow, $\ker f \subset \ker f^2 \subset \cdots$. To forbid this one needs that one cannot go *up* for ever.
 
 :::atom grp.series.endomorphisms-under-chain-conditions | Two conditions, two conclusions
 Let $G$ be a group and $f : G \to G$ a homomorphism.

@@ -27,10 +27,10 @@ piles:
       odd. If they are, then $x = \tfrac{s+d}2$ and $y = \tfrac{s-d}2$ are whole. Here $(3, 1)$ comes from $2$ and $1$,
       $(0, 0)$ from $0$ and $0$, and $(-2, 6)$ from $2$ and $-4$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.same_parity
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Numbers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Numbers.same_parity
+      scope: "Integer sums and differences are exactly pairs with equal residues modulo two. Checks all five options and supplies the three witnesses."
   - id: dev.lin.dimension.chains.the-trail/doubling-twelve
     marks: {purpose: images-shrink, capability: apply, about: [grp.series.endomorphisms-under-chain-conditions], needs: [],
       world: Z/12, load: 2, belief: 'If the images stop shrinking, the map is onto.'}
@@ -50,10 +50,10 @@ piles:
       The images stop shrinking, although $f$ is not onto. That is possible because $f$ is not one-to-one: $0$ and $6$ have
       the same double.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.doubling_twelve
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Numbers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Numbers.doubling_twelve
+      scope: "Computes the images of the first three iterates on ZMod 12, with counts 6, 3, 3, the collision of 0 and 6 and failure of surjectivity."
 - name: room
   title: Is there room?
   show: 3
@@ -82,10 +82,10 @@ piles:
       whole numbers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the polynomials $p \mapsto X \cdot
       p$ is linear and one-to-one, and it misses $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.must_be_onto
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Onto.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Onto.must_be_onto
+      scope: "Surjectivity for injections on 1 through 100, injective linear maps on the rational plane and isometries of every closed Euclidean disc. Integer doubling and multiplication by X on rational polynomials miss 1."
   - id: dev.lin.dimension.chains.the-trail/must-be-onto-plain
     marks: {purpose: which-room, capability: recognise, about: [lin.dimension.injective-iff-surjective], needs: [], world: many,
       load: 2, belief: It depends only on whether the set is finite.}
@@ -104,10 +104,10 @@ piles:
       vectors. Among the whole numbers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the endless sequences,
       moving every entry one place on and writing $0$ in front is linear and one-to-one, and it misses $(1, 0, 0, \dots)$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.must_be_onto_plain
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Onto.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Onto.must_be_onto_plain
+      scope: "The same finite set and rational plane conclusions, with integer doubling missing 1 and the injective linear shift on all rational sequences missing the first unit vector."
   - id: dev.lin.dimension.chains.the-trail/which-line
     marks: {purpose: where-finite-is-used, capability: explain, about: [lin.dimension.injective-iff-surjective], needs: [],
       world: vector spaces, load: 2, belief: Independent families are always finite.}
@@ -125,10 +125,10 @@ piles:
       gives $y$ in the image, so line 3 is right. But a space may very well contain an infinite independent family. The
       space of all polynomials contains $1, X, X^2, \dots$ Line 4 is where finite dimension would be needed.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.which_line
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Trail.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Trail.which_line
+      scope: "For an injective linear endomorphism and a missed vector, proves exact image membership and exclusion at each step, injectivity and independence of the trail, and failure of finite dimensionality. Line four fails for multiplication by X and the independent powers of X, also shown separately in counterexample."
 - name: mirror
   title: Up or down?
   show: 3
@@ -154,10 +154,10 @@ piles:
       k{2^n}$, and modulo whole numbers there are $2^n$ of them. The kernels grow for ever, although doubling is onto: $\tfrac
       k{2^n}$ is the double of $\tfrac k{2^{n+1}}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.killed
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Prufer.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Prufer.killed
+      scope: "On the dyadic subgroup of the rationals modulo integers, doubling is onto and its nth iterate kills exactly classes k/2^n. Proves strict growth, general size 2^n and counts 2, 4 and 8."
   - id: dev.lin.dimension.chains.the-trail/which-condition
     marks: {purpose: which-direction, capability: recognise, about: [grp.series.endomorphisms-under-chain-conditions], needs: [],
       world: groups, load: 2, belief: Any chain condition gives either conclusion.}
@@ -178,10 +178,10 @@ piles:
       the fractions with a power of $2$ as denominator, up to whole numbers. There one cannot go down for ever, and doubling
       is onto and sends $\tfrac12$ to $0$. The last one is not enough, for that group is commutative.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.which_condition
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Prufer.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Prufer.which_condition
+      scope: "The ascending chain condition on normal subgroups suffices by strict kernel growth, and finite groups satisfy it. The commutative dyadic group has no infinite strictly descending subgroup chain, but doubling is onto and kills the nonzero half."
   - id: dev.lin.dimension.chains.the-trail/only-images
     marks: {purpose: only-images-matter, capability: explain, about: [grp.series.endomorphisms-under-chain-conditions],
       needs: [], world: Q, load: 2, belief: 'If one can go down for ever in all subgroups, the conclusion fails.'}
@@ -198,7 +198,7 @@ piles:
       one gets $f(\tfrac mn) = \tfrac mn a$. If it is one-to-one, then $a \ne 0$, and it is onto. Only the *images* must
       not shrink for ever. Subgroups that are not images do not matter.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheTrail.lean
-      declaration: Arche.Drills.Items.TheTrail.only_images
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionChainsTheTrail2/Images.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail2.Images.only_images
+      scope: "The subgroups generated by 2^n strictly decrease. Every additive endomorphism of the rationals multiplies by its value at 1 and has zero or full range. Injectivity implies surjectivity. Successor refutes the unrestricted set claim."

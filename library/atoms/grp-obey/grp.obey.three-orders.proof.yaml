@@ -1,0 +1,87 @@
+id: grp.obey.three-orders.proof
+kind: proof
+cluster: grp-obey
+status: draft
+title: The trace of a commutator
+gist: Two complex matrices whose traces are cosines have the three given orders up to sign, and the trace of their
+  commutator is at least 2 exactly if the three angles have a sum of at most 180 degrees.
+body: |-
+  *The argument*
+
+  Put $\alpha=\frac\pi l$, $\beta=\frac\pi m$, $\gamma=\frac\pi n$, and
+  $$x=2\cos\alpha,\quad y=2\cos\beta,\quad w=-e^{i\gamma},\qquad A=\begin{pmatrix}x&-1\\1&0\end{pmatrix},\quad B=\begin{pmatrix}0&w\\-w^{-1}&y\end{pmatrix}.$$
+  Both have the determinant $1$. We calculate in the group of complex $2\times2$ matrices with determinant $1$, divided by $\{1,-1\}$.
+
+  *Step 1.* The eigenvalues of $A$ are the roots of $\lambda^2-x\lambda+1$, that is, $e^{i\alpha}$ and $e^{-i\alpha}$. They are different, because $0<\alpha\le\frac\pi2$. So $A$ is similar to a diagonal matrix, and $A^k=\pm1$ holds exactly if $e^{ik\alpha}=\pm1$, that is, if $l$ divides $k$. In the same way $B^k=\pm1$ holds exactly if $m$ divides $k$. Further
+  $$AB=\begin{pmatrix}w^{-1}&xw-y\\0&w\end{pmatrix},\qquad BA=\begin{pmatrix}w&0\\y-xw^{-1}&w^{-1}\end{pmatrix}.$$
+  As $w^2=e^{2i\gamma}\ne1$, the eigenvalues $w$ and $w^{-1}$ of $AB$ are different, and $(AB)^k=\pm1$ holds exactly if $n$ divides $k$. So up to sign the relations of $T$ hold, and by [[grp.free.von-dyck]] there is a homomorphism from $T$ with $a\mapsto\pm A$, $b\mapsto\pm B$. The images of $a,b,ab$ have the orders $l,m,n$, and in $T$ the orders divide these numbers. This proves (a).
+
+  *Step 2.* Let $C=ABA^{-1}B^{-1}=(AB)(BA)^{-1}$, and $z=w+w^{-1}=-2\cos\gamma$. The inverse of $BA$ is $\begin{pmatrix}w^{-1}&0\\xw^{-1}-y&w\end{pmatrix}$. So
+  $$\operatorname{tr}C=w^{-2}+w^2-(xw-y)(y-xw^{-1})=(z^2-2)-(xyz-x^2-y^2)=x^2+y^2+z^2-xyz-2 .$$
+  With the cosines this reads $\operatorname{tr}C-2=4(\cos^2\alpha+\cos^2\beta+\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma-1)$.
+
+  *Step 3.* Let $s=\frac12(\alpha+\beta+\gamma)$. We have $2\cos s\cos(s-\alpha)=\cos(\beta+\gamma)+\cos\alpha$ and $2\cos(s-\beta)\cos(s-\gamma)=\cos\alpha+\cos(\beta-\gamma)$. Multiply the two and use $\cos(\beta+\gamma)\cos(\beta-\gamma)=\cos^2\beta+\cos^2\gamma-1$. This gives
+  $$\operatorname{tr}C-2=16\cos s\,\cos(s-\alpha)\cos(s-\beta)\cos(s-\gamma) .$$
+  Now let $\frac1l+\frac1m+\frac1n\le1$, so $\alpha+\beta+\gamma\le\pi$. Then $0<s\le\frac\pi2$ and $\cos s\ge0$. Also $s-\alpha=\frac12(\beta+\gamma-\alpha)$ lies between $-\frac\pi4$ and $\frac\pi2$ and is less than $\frac\pi2$, since $\beta+\gamma\le\pi$ and $\alpha>0$. So $\cos(s-\alpha)>0$, and the same holds for the other two factors. So $\operatorname{tr}C$ is a real number and at least $2$. If instead $\alpha+\beta+\gamma>\pi$, then $\frac\pi2<s\le\frac{3\pi}4$ and $\cos s<0$. The other three factors are positive again, since $\beta+\gamma\le\pi$ and $\alpha>0$, and $s-\alpha\ge-\frac\pi4$. So the trace is then below $2$. This is not needed for the theorem.
+
+  *Step 4.* The matrices $AB$ and $BA$ are different, because $w^{-1}\ne w$. So $C\ne1$. If $\operatorname{tr}C>2$, then $C$ has a real eigenvalue $\lambda>1$, and $C^k$ has the eigenvalue $\lambda^k\ne\pm1$ for $k\ge1$. If $\operatorname{tr}C=2$, then $1$ is the only eigenvalue, so $C=1+N$ with $N\ne0$ and $N^2=0$. Then $C^k=1+kN\ne1$, and $C^k\ne-1$ because its trace is $2$. In both cases no power $C^k$ with $k\ge1$ is $\pm1$. So the image of $aba^{-1}b^{-1}$ has infinite order, and so has this element of $T$. This proves (b).
+
+  *Step 5.* Let $\frac1l+\frac1m+\frac1n>1$. By [[grp.free.triangle-presentation-symmetry]] we may assume $l\le m\le n$. Then $l=2$, because $\frac33=1$. If $m=2$, then $T$ has $2n$ elements by [[grp.free.dihedral-presentation]]. If $m\ge3$, then $\frac1m+\frac1n>\frac12$ gives $m=3$ and $n\le5$, and $T$ is finite by [[grp.free.polyhedral-presentations]]. This proves (c). $\blacksquare$
+
+  *Remarks*
+
+  *The case $l=2$, $m=3$.* Here $x=0$ and $y=1$, so $\operatorname{tr}C=z^2-1=4\cos^2\frac\pi n-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.obey.three-orders
+requires:
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: The groups for the orders 2, 3, 3 and 2, 3, 4 and 2, 3, 5 are finite.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Two reflections whose product has order n generate a group with 2n elements.
+- atom: grp.free.triangle-presentation-symmetry
+  capability: apply
+  reason: The order in which l, m, n are written does not matter.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Matrices that obey the relations up to sign give a homomorphism.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The eigenvalues of $A$ are the roots of $\lambda^2-x\lambda+1$, that is, $e^{i\alpha}$ and $e^{-i\alpha}$.
+  title: Three orders
+- id: s2
+  output: Let $C=ABA^{-1}B^{-1}=(AB)(BA)^{-1}$, and $z=w+w^{-1}=-2\cos\gamma$.
+  title: The trace of the commutator
+- id: s3
+  output: Let $s=\frac12(\alpha+\beta+\gamma)$.
+  title: The sign
+- id: s4
+  output: The matrices $AB$ and $BA$ are different, because $w^{-1}\ne w$.
+  title: Infinite order
+- id: s5
+  output: Let $\frac1l+\frac1m+\frac1n>1$.
+  title: The finite cases
+hypotheses:
+- hypothesis: l, m, n are at least 2
+  used_in:
+  - s1
+  - s3
+  note: So that the matrices have two different eigenvalues and the angles are at most 90 degrees.
+lean:
+  path: lean/Arche/Lessons/Next/N2Obey/TraceOfCommutator.lean
+  declaration: Arche.Lessons.Next.N2Obey.TraceOfCommutator.three_orders
+  scope: 'Parts (a), (b), (c) for all l, m, n at least 2, and the paragraph on the orders 2, 3, n: the numbers 6,
+    12, 24, 60, infinite from n = 6 on, matrices up to sign with the commutator trace 4cos²(π/n) - 1, its six values
+    (the last between 2.246 and 2.247), and the powers of a matrix with real trace from 2 on. Steps 1 to 4 are in
+    ThreeOrders.lean with the matrices and the order of the prose, Step 5 in TriangleCounts.lean, where the cited
+    theorems on the exponents, on T(2,2,n) and on T(2,3,n) are proved by counting cosets of the subgroup generated
+    by ab; the cited isomorphisms with D_n, S3, A4, S4 and A5 are not stated there.'

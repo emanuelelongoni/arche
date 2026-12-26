@@ -1,0 +1,25 @@
+id: top.turns.homotopy-invariance
+kind: statement
+cluster: top-turns
+status: draft
+title: A deformation of the space does not change the loops
+gist: Homotopic maps do the same to loops up to a change of the base point, and a homotopy equivalence gives an
+  isomorphism of the fundamental groups.
+body: |-
+  (a) Let $H:X\times[0,1]\to Y$ be a homotopy from $f$ to $g$, let $a\in X$, and let $\gamma(t)=H(a,t)$. This is a path in $Y$ from $f(a)$ to $g(a)$. Then
+  $$g_*=T_\gamma\circ f_*:\pi_1(X,a)\to\pi_1(Y,g(a)),\qquad\text{where }T_\gamma[\beta]=[\overline\gamma\cdot\beta\cdot\gamma].$$
+
+  (b) Let $f:X\to Y$ be a homotopy equivalence. Then $f_*:\pi_1(X,a)\to\pi_1(Y,f(a))$ is an isomorphism for each $a\in X$. In particular this holds for the inclusion of a deformation retract.
+
+  (c) If $X$ and $Y$ are homotopy equivalent and $X$ is simply connected, then $Y$ is simply connected.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.base-point
+  capability: read
+  reason: The isomorphism that belongs to a path.
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Homotopies of maps, and homotopy equivalences.

@@ -1,0 +1,28 @@
+id: x.set.order.no-slack
+kind: problem
+cluster: set-order
+status: draft
+title: Which jobs may not be late?
+gist: Each job has an earliest and a latest round, and they agree exactly on the longest chains.
+body: |-
+  Let $P$ be a finite non-empty partially ordered set of jobs, where $x<y$ means that $x$ must be finished before $y$ begins. Let a longest chain have $n$ elements. A *plan* in $n$ rounds gives every job a round $r(x)\in\{1,\ldots,n\}$ such that $r(x)<r(y)$ whenever $x<y$.
+
+  (a) Find the earliest and the latest round that $x$ can have in such a plan.
+
+  (b) Show that $x$ has the same round in all these plans if and only if $x$ lies in a chain with $n$ elements.
+
+  (c) Let $P$ be the set of the numbers from $1$ to $100$, ordered by divisibility. Which numbers have only one possible round?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.height-and-levels
+  capability: apply
+  reason: The least number of rounds.
+exercises:
+- atom: grp.order.height-and-levels
+  capability: apply
+cue: named
+difficulty:
+- idea

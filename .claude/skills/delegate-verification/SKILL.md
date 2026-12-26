@@ -5,6 +5,8 @@ description: Hand the verification of drafted atoms (first mathematical read, Sa
 
 The writer writes atoms. The verifier, an Opus 5.6 subagent, produces their evidence. Do not write Sage replays or Lean certificates in the main session: brief a subagent, check what comes back, and commit it. The subagent is briefed by the writer and runs on the same model, so its reading is a pre-review. The independent review by GPT-6.3 Astra on the PR still happens (see review-group-atoms).
 
+Since 25 December 2026 the owner leaves Lean certificates to GPT-6.3 Astra's batches ([astra-reviews.md](../../../docs/agents/astra-reviews.md)): what is merged without one enters Astra's work by itself. Use this skill for a certificate only where the work cannot wait for a batch, and for the first read and the Sage replay as before.
+
 Until 23 December 2026 GPT-6.3 Astra held this role through the Codex plugin. It is now kept for reviews. Do not start plugin runs for evidence.
 
 ## Prepare the worktree

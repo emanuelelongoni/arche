@@ -1,0 +1,26 @@
+id: x.cat.sides.struck-out
+kind: problem
+cluster: cat-sides
+status: draft
+title: What is left when a list is struck out?
+gist: Find the list that is left when the triangular numbers, the powers of two, or the integer parts of the multiples
+  of an irrational number are struck out.
+body: |-
+  From the positive integers a list is struck out. In (a) and (b) find a formula for the $m$-th number that is left.
+
+  (a) The numbers $1,3,6,10,\dots$, where the $n$-th is $\frac{n(n+1)}2$.
+
+  (b) The powers $1,2,4,8,\dots$ of $2$.
+
+  (c) Let $\alpha>1$ be irrational. Now keep the numbers $\lfloor\alpha\rfloor,\lfloor2\alpha\rfloor,\lfloor3\alpha\rfloor,\dots$ and strike out all others. Find the $n$-th number that is struck out.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.two-lists
+  capability: apply
+  reason: The other list is the other side of the staircase.
+cue: named
+difficulty:
+- coordination

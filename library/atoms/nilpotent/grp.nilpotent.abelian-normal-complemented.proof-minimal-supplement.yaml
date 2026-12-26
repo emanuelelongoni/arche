@@ -2,11 +2,11 @@ id: grp.nilpotent.abelian-normal-complemented.proof-minimal-supplement
 kind: proof
 cluster: nilpotent
 status: draft
-body: Take $H$ of least order with $AH=G$, and put $K=A\cap H$. Both $A$ and $H$ normalise $K$, since
-  $A$ is abelian and normal, so $K\trianglelefteq G$. If $K\ne1$, then $K\not\le\Phi(G)$, and some maximal
-  subgroup $M$ misses $K$. Normality of $K$ gives $KM=G$. By [[grp.cosets.dedekind-law]], $H=H\cap KM=K(H\cap
-  M)$ since $K\le H$. Then $A(H\cap M)=G$, with $H\cap M$ a proper subgroup of $H$ because $K\not\le M$.
-  This contradicts the choice of $H$. Thus $A\cap H=1$, and $H$ is a complement.
+body: Take $H$ of least order with $AH=G$, and put $K=A\cap H$. Both $A$ and $H$ normalise $K$, since $A$ is abelian
+  and normal, so $K\trianglelefteq G$. If $K\ne1$, then $K\not\le\Phi(G)$, and some maximal subgroup $M$ misses
+  $K$. Normality of $K$ gives $KM=G$. By [[grp.cosets.dedekind-law]], $H=H\cap KM=K(H\cap M)$ since $K\le H$. Then
+  $A(H\cap M)=G$, with $H\cap M$ a proper subgroup of $H$ because $K\not\le M$. This contradicts the choice of $H$.
+  Thus $A\cap H=1$, and $H$ is a complement.
 source:
   path: lessons/techniques/apply-dedekind-modular-law.md
   first: 492
@@ -27,3 +27,10 @@ requires:
 - atom: grp.cosets.dedekind-law
   capability: apply
   reason: Intersecting the product KM with H gives a smaller supplement to A.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/AbelianNormalComplemented.lean
+  declaration: Arche.Lessons.Nilpotent.AbelianNormalComplemented.abelianNormalComplemented
+  scope: 'The whole statement for a finite group G, with the Frattini subgroup defined as the intersection of the
+    maximal subgroups; a complement H satisfies AH = G and A ∩ H = 1. The proof follows the text: a supplement H
+    of least order, normality of A ∩ H, a maximal subgroup that misses it, and Dedekind''s law to obtain a smaller
+    supplement.'

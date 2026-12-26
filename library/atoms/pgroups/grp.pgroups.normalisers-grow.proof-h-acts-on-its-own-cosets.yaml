@@ -49,6 +49,17 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count modulo $p$.'
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: The $p$-group $H$ acts on its own cosets in $G$, and their number is divisible by $p$. So the number
+    of fixed cosets is divisible by $p$; it is not 0, because $H$ itself is fixed.
+  distance: 1
+  span: whole
+- atom: tech.interpret-the-fixed-points
+  citation: A coset $aH$ is fixed by all of $H$ exactly when $a^{-1}Ha = H$, that is, when $a$ normalises $H$. So
+    counting fixed cosets counts the cosets of $H$ in its normaliser.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.coset-action
   capability: apply

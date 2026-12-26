@@ -1,0 +1,52 @@
+id: nt.primes.reciprocals.proof-by-shares
+kind: proof
+cluster: nt-spread
+status: draft
+title: Only one number avoids all primes
+gist: If the reciprocals had a bounded sum, a positive share of the numbers would have no prime divisor at all.
+body: |-
+  *The argument*
+
+  Let $S$ be the set of all primes. For real $x\ge1$ let $A_S(x)$ be the number of integers $n$ with $1\le n\le x$ that no prime divides.
+
+  *Step 1.* The quotient $\frac{A_S(x)}x$ tends to $0$. By [[nt.primes.prime-divisor]] every integer $n\ge2$ has a prime divisor. So only $n=1$ is counted, and $A_S(x)=1$.
+
+  *Step 2.* The sums $\sum_{p\in T}\frac1p$ over finite sets $T$ of primes are not bounded. If they were, then by [[nt.spread.avoiding]] the quotient $\frac{A_S(x)}x$ would tend to a positive number, against the first step. $\blacksquare$
+
+  *Remarks*
+
+  The work was done before, in the theorem on shares. It says that primes with a bounded sum of reciprocals leave a positive share of the numbers untouched. The primes together leave only the number $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.primes.reciprocals
+requires:
+- atom: nt.spread.avoiding
+  capability: apply
+  reason: It connects the share of the numbers that avoid a set of primes with the sum of their reciprocals.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Every number from two on has a prime divisor.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The quotient $\frac{A_S(x)}x$ tends to $0$.
+  title: The share is zero
+- id: s2
+  output: The sums $\sum_{p\in T}\frac1p$ over finite sets $T$ of primes are not bounded.
+  title: The sum has no bound
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/ByShares.lean
+  declaration: Arche.Lessons.Next.N5Primes.ByShares.reciprocals
+  scope: For every real C a finite set of primes has a sum of reciprocals greater than C. As in the prose, only
+    the number 1 avoids all primes, so A_S(x)/x tends to 0, and bounded sums would give a positive limit by the
+    certified nt.spread.avoiding. No certificate of nt.primes.reciprocals is imported, directly or indirectly. The
+    comparison with the squares in the statement is included, with the bound 2 from the certificate of nt.functions.reciprocal-squares;
+    the sentence that there are more primes than squares is not formalised.

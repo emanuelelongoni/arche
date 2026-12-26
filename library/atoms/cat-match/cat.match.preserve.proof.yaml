@@ -1,0 +1,92 @@
+id: cat.match.preserve.proof
+kind: proof
+cluster: cat-match
+status: draft
+title: Follow the construction of the limit
+gist: The functor keeps products, then equalisers, then the one equaliser between two products that gives the limit.
+body: |-
+  *The argument*
+
+  *Step 1.* The functor $F$ sends a product of two objects to a product. By [[cat.pullback-laws.over-terminal]] a product $X\times Y$ with its projections is a pullback of $X\to1\leftarrow Y$. Its image is a pullback of $F(X)\to F(1)\leftarrow F(Y)$, and $F(1)$ is terminal. So it is a product of $F(X)$ and $F(Y)$. Hence $F$ also sends the pair $\langle a,b\rangle$ to the pair of $F(a)$ and $F(b)$, because $F$ respects the two equations that describe a pair.
+
+  *Step 2.* The functor $F$ sends finite products to products. For no factor this is the hypothesis on terminal objects. If it is true for a family, it is true for the family with one more factor by step 1 and [[cat.families.one-more-factor]], for the product that is built there. Another product of the same family differs from this one by an isomorphism that respects the projections, and $F$ keeps isomorphisms.
+
+  *Step 3.* The functor $F$ sends equalisers to equalisers. Let $f,g:X\to Y$. By [[cat.pullback-laws.equalisers]] the pullback of $\langle f,g\rangle$ along the diagonal of $Y$ gives an equaliser $e:E\to X$ of $f$ and $g$. Its image is a pullback of $\langle F(f),F(g)\rangle$ along the diagonal of $F(Y)$, by step 1. So by the same theorem, used in $\mathcal D$ with the product $F(Y\times Y)$, the arrow $F(e)$ is an equaliser of $F(f)$ and $F(g)$. Every other equaliser of $f$ and $g$ is $e$ after an isomorphism.
+
+  *Step 4.* The diagram $D$ has a limit that $F$ sends to a limit. Since $D$ is finite, the products $P$ and $Q$ of [[cat.complete.equaliser-of-products]] exist, and so does an equaliser $\varepsilon$ of the two arrows $v,w:P\to Q$. By steps 2 and 3 $F(P)$ and $F(Q)$ are the products for the diagram $F(D)$, the arrows $F(v)$ and $F(w)$ satisfy the equations that determine the two arrows there, and $F(\varepsilon)$ is their equaliser. By the third part of that theorem, used in $\mathcal D$, the images of the legs form a limit of $F(D)$.
+
+  *Step 5.* Every limit $(L,\lambda_j)$ of $D$ is sent to a limit. By [[cat.limits.unique]] there is an isomorphism from $L$ to the limit of step 4 that respects the legs. Its image is an isomorphism that respects the images of the legs. So $(F(L),F(\lambda_j))$ is a limit too. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.match.preserve
+requires:
+- atom: cat.pullback-laws.over-terminal
+  capability: apply
+  reason: A product is a pullback over a terminal object.
+- atom: cat.pullback-laws.equalisers
+  capability: apply
+  reason: An equaliser is the pullback of a pair along the diagonal.
+- atom: cat.families.one-more-factor
+  capability: apply
+  reason: Finite products are built one factor at a time.
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: The limit is an equaliser between two products, in both categories.
+- atom: cat.limits.unique
+  capability: apply
+  reason: Two limits of one diagram differ by an isomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor $F$ sends a product of two objects to a product.
+  title: Products of two objects
+- id: s2
+  output: The functor $F$ sends finite products to products.
+  title: Finite products
+  after:
+  - s1
+- id: s3
+  output: The functor $F$ sends equalisers to equalisers.
+  title: Equalisers
+  after:
+  - s1
+- id: s4
+  output: The diagram $D$ has a limit that $F$ sends to a limit.
+  title: One limit
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Every limit $(L,\lambda_j)$ of $D$ is sent to a limit.
+  title: Every limit
+  after:
+  - s4
+hypotheses:
+- hypothesis: $F$ keeps terminal objects and pullback squares.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The diagram is finite.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $\mathcal C$ has a terminal object and pullbacks.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Preserve.lean
+  declaration: Arche.Lessons.Next.N6Match.Preserve.preserve
+  scope: 'The full statement for Mathlib''s categories and functors in arbitrary universes, with diagrams given
+    by finitely many indices and edges, by the five steps of the prose: products over the terminal object, one more
+    factor, equalisers along the diagonal, one equaliser between two products, and the isomorphism of two limits.
+    Limits are the textbook conditions of Universal.lean, and nothing is assumed about limits in the target. The
+    theorems that the prose cites are taken from the certificates of those atoms; Mathlib''s limits and its theorems
+    on preserved limits are not used.'

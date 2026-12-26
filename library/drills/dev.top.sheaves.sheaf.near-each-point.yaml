@@ -1,0 +1,206 @@
+owner: dev.top.sheaves.sheaf.near-each-point
+piles:
+- name: local
+  title: Seen from near by
+  show: 1
+  place: after the definition of a local property
+  note: '*Try to cheat.* For each property imagine a function that has it on some interval around each point, and let these
+    intervals be as short as you like. Then try to spoil the property far away.'
+  items:
+  - id: dev.top.sheaves.sheaf.near-each-point/which-are-local
+    marks: {purpose: near-and-everywhere, capability: apply, about: [top.sheaves.sheaf], needs: [], world: functions on
+        the line, load: 2, belief: A property that compares two distant points cannot be local.}
+    form: choice
+    many: true
+    question: Let $f$ be a real function on the whole line. Suppose that each point lies in some open interval on which
+      $f$ has a certain property. For which of these properties does it follow that $f$ has it on the whole line?
+    options:
+    - $f$ is differentiable
+    - $f$ is bounded
+    - $f$ is $0$ at no point
+    - '$f$ never decreases: if $x < y$, then $f(x) \le f(y)$'
+    - $f$ is uniformly continuous
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: '*Differentiable* is asked at each point, and so is *is $0$ nowhere*. For *never decreasing* take $a <
+      b$. If $f(b)$ were less than $f(a)$, halve the interval from $a$ to $b$. On one of the halves the function would again
+      be smaller at the right end than at the left end. Halve again and again. The intervals shrink to a point, and some
+      of them lie in an open interval on which $f$ never decreases. Here it matters that the line is in one piece: on two
+      separate intervals $f$ can be $1$ on the left one and $0$ on the right one. The function $x$ is bounded near each
+      point and not on the whole. The function $x^2$ is uniformly continuous on each bounded interval, but not on the line.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NearEachPoint.lean
+      declaration: Arche.Drills.Items.NearEachPoint.which_are_local
+      scope: 'Differentiable, nowhere 0 and never decreasing pass from an open interval around each point to the whole line,
+        for every real function. Bounded and uniformly continuous do not: x is bounded near each point and not on the line,
+        and x^2 is uniformly continuous on each bounded interval and not on the line. One step of the halving in the explanation
+        is proved; the result for never decreasing is proved by cutting the interval into finitely many pieces.'
+- name: uniqueness
+  title: One too many
+  show: 1
+  place: after the definition of a sheaf
+  note: '*Which of the two goes wrong?* A section can be missing, or there can be more than one. For the second, look for
+    something that is not zero, but vanishes near each point.'
+  items:
+  - id: dev.top.sheaves.sheaf.near-each-point/one-too-many
+    marks: {purpose: missing-or-too-many, capability: apply, about: [top.sheaves.sheaf], needs: [], world: functions on
+        the line, load: 3, belief: 'Restricting can lose nothing, because every point is still there.'}
+    form: choice
+    many: true
+    question: To each open set $U$ of the line there belong certain real functions on $U$. In some of the rules two functions
+      count as the same if their difference is of a certain kind. For which rules can two *different* elements over the
+      same $U$ become the same near each point of $U$?
+    options:
+    - bounded functions, without counting any two as the same
+    - continuous functions; the same if the difference is bounded on $U$
+    - continuous functions; the same if the difference is constant on $U$
+    - continuous functions; the same if each point of $U$ has an open interval on which the difference is constant
+    - all functions; the same if they differ at finitely many points only
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'Two functions that are equal near each point are equal, so the first rule is safe. In the second rule
+      $x$ and $0$ are different on the line, but the same near each point. In the third take two separate intervals, and
+      on them a function with two different constants: it is $0$ near each point, but not constant on the whole. In the
+      fourth rule a difference that is locally constant near each point is locally constant. In the fifth take the function
+      that is $1$ at the integers and $0$ elsewhere. Near each point it is different from $0$ at one point at most, but
+      on the line at infinitely many.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NearEachPoint.lean
+      declaration: Arche.Drills.Items.NearEachPoint.one_too_many
+      scope: 'All five rules respect restriction. For the first and the fourth rule, two different elements over an open
+        set never become the same near each point. For the other three they can, with the examples of the explanation: x
+        and 0 on the line, a function with the values 0 and 1 on two separate intervals, and the function that is 1 at the
+        integers and 0 elsewhere.'
+- name: germs
+  title: The same near zero
+  show: 1
+  place: after the definition of a germ
+  note: '*An interval, however small.* To have the same germ, two functions must be equal on a whole open interval around
+    the point. A common value, or a common tangent, is less.'
+  items:
+  - id: dev.top.sheaves.sheaf.near-each-point/same-germ
+    marks: {purpose: compare-germs, capability: recognise, about: [top.sheaves.sheaf], needs: [], world: functions on the
+        line, load: 1, belief: Two functions with the same value and the same slope have the same germ.}
+    form: choice
+    many: true
+    question: Two functions on the line have the same *germ* at $0$ if they are equal on some open interval that contains
+      $0$. Which pairs have the same germ at $0$?
+    options:
+    - $x$ and $|x|$
+    - $0$ and $\max(x - 1, 0)$
+    - $x$ and $\max(x, -\frac1{1000})$
+    - $1$ and $\cos x$
+    - $x^2$ and $x^3$
+    answer:
+    - 1
+    - 2
+    explanation: $\max(x - 1, 0)$ is $0$ for all $x \le 1$, and $\max(x, -\frac1{1000})$ is $x$ for all $x \ge -\frac1{1000}$.
+      The functions $x$ and $|x|$ are equal to the right of $0$, but not to the left. $\cos x$ and $1$ have the same value
+      and the same slope at $0$, but close to $0$ and beside it $\cos x$ is less than $1$. $x^2$ and $x^3$ are equal at
+      $0$ and $1$ only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NearEachPoint.lean
+      declaration: Arche.Drills.Items.NearEachPoint.same_germ
+      scope: 'The second and the third pair have the same germ at 0, and the other three pairs have not. The reasons in
+        the explanation are proved too: where the functions of each pair are equal, that cos x and 1 have the same value
+        and slope at 0, and that cos x is less than 1 for 0 < |x| < 1.'
+- name: maps
+  title: Near, and everywhere
+  show: 2
+  place: after the statement on germs of a map
+  note: '*First on germs, then on sections.* In the first question decide what happens at the point where the factor is
+    zero. In the second, look for the line that uses something that was not given.'
+  items:
+  - id: dev.top.sheaves.sheaf.near-each-point/times-x
+    marks: {purpose: germs-of-a-map, capability: apply, about: [top.sheaves.stalks], needs: [], world: functions on the
+        line, load: 2, belief: At the zero of the factor something is lost.}
+    form: choice
+    many: true
+    question: For each open set $U$ of the line take the continuous real functions on $U$. The map $m$ multiplies each function
+      $f(x)$ by $x$. It also acts on the germs at each point $a$. There two functions count as the same if they are equal
+      on some open interval around $a$. Which statements are true?
+    options:
+    - $m$ is one-to-one on the germs at each point
+    - $m$ is onto on the germs at each point
+    - $m$ is onto on the germs at each point $a \ne 0$
+    - $m$ is one-to-one on the functions on $U$, for each open set $U$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $x f(x) = 0$ near $a$, then $f$ is $0$ near $a$, except perhaps at the point $0$, and there it is $0$
+      too, because $f$ is continuous. So $m$ is one-to-one on the germs at each point and on the functions on each $U$.
+      If $a \ne 0$, one can divide by $x$ near $a$. But every function $x f(x)$ is $0$ at $0$, so the function $1$ does
+      not have this form near $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NearEachPoint.lean
+      declaration: Arche.Drills.Items.NearEachPoint.times_x
+      scope: For the sheaf of continuous real functions on open sets of the line, multiplication by x is one-to-one on the
+        germs at each point and on the functions on each open set. It is onto on the germs at each point other than 0. At
+        0 it is not onto, since the germ of the function 1 is not reached.
+  - id: dev.top.sheaves.sheaf.near-each-point/false-lift
+    marks: {purpose: where-one-to-one-is-used, capability: explain, about: [top.sheaves.stalks], needs: [], world: sheaves,
+      load: 2, belief: What can be lifted near each point can be lifted.}
+    form: fault
+    question: Let $\varphi \colon F \to G$ be a map between sheaves of abelian groups on a space $X$, and let each section
+      of $G$ be, near each point, the image of a section of $F$. Somebody wants to show that each section $t$ of $G$ over
+      $X$ is the image of a section of $F$ over $X$. Which is the first line that does not follow?
+    lines:
+    - There are open sets $U_i$ with the union $X$, and sections $s_i$ of $F$ over $U_i$, such that $\varphi(s_i)$ is the
+      restriction of $t$ to $U_i$.
+    - On $U_i \cap U_j$ the restrictions of $s_i$ and $s_j$ have the same image under $\varphi$.
+    - So $s_i$ and $s_j$ have the same restriction to $U_i \cap U_j$.
+    - So there is a section $s$ of $F$ over $X$ with the restriction $s_i$ to each $U_i$.
+    - $\varphi(s)$ and $t$ have the same restriction to each $U_i$, so $\varphi(s) = t$.
+    answer: 2
+    explanation: That two sections have the same image does not make them equal. Their difference is a section that $\varphi$
+      sends to $0$, and there can be others than $0$. If $\varphi$ is also one-to-one on the sections over each open set,
+      the line is right, and so is the rest. Without this even the result can be false. Take the locally constant integer
+      functions on the line, and let $\varphi$ keep only the values at $0$ and at $1$. The values $0$ and $1$ come from
+      such functions near each point, but not from one on the whole line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NearEachPoint.lean
+      declaration: Arche.Drills.Items.NearEachPoint.false_lift
+      scope: 'For every such map of sheaves the first two lines follow, the fourth follows from the third, and the fifth
+        from the ones before it. The third does not follow: in an example on the real line two such sections differ on the
+        intersection, and t is not the image of any section over the whole line. If the map is one-to-one on the sections
+        over each open set, the third line is right and t is an image.'
+- name: repair
+  title: How many after the repair?
+  show: 1
+  place: after the four repairs
+  note: '*Near is less than everywhere.* To be constant near each point is a weaker demand than to be constant. Ask what
+    it still forbids on one interval, and what it no longer forbids on several.'
+  items:
+  - id: dev.top.sheaves.sheaf.near-each-point/count-locally-constant
+    marks: {purpose: count-sections, capability: apply, about: [top.sheaves.sheafify, top.sheaves.sheaf], needs: [], world: functions
+        on intervals, load: 1, belief: Constant near each point is the same as constant.}
+    form: numbers
+    question: Let $U$ be the union of the open intervals from $0$ to $1$, from $2$ to $3$ and from $4$ to $5$. We look at
+      functions on $U$ whose values are $0$, $1$ or $2$. How many of them are constant? How many are constant on some open
+      interval inside $U$ around each point of $U$?
+    rows:
+    - constant
+    - constant near each point
+    answer:
+    - 3
+    - 27
+    explanation: There is one constant function for each of the three values. A function that is constant near each point
+      is continuous. On an interval it cannot get from one of the values to another without a jump, so it is constant there.
+      But on the three intervals the values can be chosen separately, and this gives $3 \cdot 3 \cdot 3 = 27$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NearEachPoint.lean
+      declaration: Arche.Drills.Items.NearEachPoint.count_locally_constant
+      scope: On the union of the three intervals there are 3 constant functions with values in {0, 1, 2}, and 27 that are
+        constant on an open interval inside the union around each point. These are continuous and constant on each of the
+        three intervals, and the three values can be chosen freely.

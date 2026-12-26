@@ -1,0 +1,52 @@
+id: x.top.mapping.hidden-distance.solution
+kind: solution
+cluster: top-mapping
+status: draft
+title: Take the worst case over the group
+gist: The largest distance that two points ever get under the group is kept by the group, and the common margin
+  makes it give the old topology.
+body: |-
+  *The answer*
+
+  (a) and (b) hold. In (c) there is no such distance.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The space $X$ is compact, so $d$ is bounded and $d'(x,y)$ is a real number. It is symmetric and satisfies the triangle inequality, since each $d(g(x),g(y))$ does. The identity belongs to $G$, so $d'\ge d$. Hence $d'(x,y)=0$ only for $x=y$, and every set that is open for $d$ is open for $d'$. For $x$ and $\varepsilon>0$ take $U$ as in the hypothesis. For $y\in U$ we have $d'(x,y)\le\varepsilon$. So every set that is open for $d'$ is open for $d$. For $h\in G$ the elements $gh$ with $g\in G$ are all elements of $G$. So $d'(h(x),h(y))=\sup_gd(gh(x),gh(y))=d'(x,y)$.
+
+  *Step 2.* Part (b) holds. Let $d'$ be such a distance, and let $\varepsilon>0$. The identity from $X$ with $d'$ to $X$ with $d$ is continuous on a compact space. By [[top.compact.heine-cantor]] there is $\delta>0$ such that $d'(x,y)<\delta$ implies $d(x,y)<\varepsilon$. Let $U$ be the set of all $y$ with $d'(x,y)<\delta$. For $y\in U$ and $g\in G$ we have $d'(g(x),g(y))=d'(x,y)<\delta$, so $d(g(x),g(y))<\varepsilon$.
+
+  *Step 3.* There is no such distance for the square. Let $h(x)=x^2$. It is a homeomorphism of $[0,1]$. If a distance is kept by $h$, it is kept by the group of all $h^n$ with $n\in\mathbb Z$. By Step 2 this group would have a common margin at $1$. But $h^n(1)=1$, and for $y<1$ we have $h^n(y)=y^{2^n}\to0$. So there is no margin for $\varepsilon=\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.mapping.hidden-distance
+requires:
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: A continuous map on a compact metric space is uniformly continuous.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The worst case is a distance
+- id: s2
+  output: Part (b) holds.
+  title: The converse
+- id: s3
+  output: There is no such distance for the square.
+  title: The square
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/HiddenDistance.lean
+  declaration: Arche.Lessons.Next.N4Mapping.HiddenDistance.solution
+  scope: 'Parts (a), (b) and (c) in full, for every group of homeomorphisms of a nonempty compact metric space;
+    distances are functions with the three laws, and to give the topology is stated with open sets. Same route:
+    the least upper bound over the group, the theorem of Heine and Cantor (top.compact.heine-cantor) for the identity,
+    and the powers y^(2^n) for the square.'

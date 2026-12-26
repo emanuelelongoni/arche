@@ -1,0 +1,73 @@
+id: geo.incidence.unit-distances.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: Draw the circles as a graph
+gist: The arcs between neighbouring points on the unit circles are the edges of a drawing with few crossings, so
+  there are few of them.
+body: |-
+  *The idea*
+
+  (Székely) Draw the circle with the radius $1$ around each point. It passes through all points at the distance $1$. Cut it at these points into arcs.
+
+  *The argument*
+
+  Let $M$ be the set of the $n$ points. For $p\in M$ let $C_p$ be the circle around $p$ with the radius $1$, and let $d_p$ be the number of points of $M$ on it. Then $\sum_pd_p=2u$.
+
+  *Step 1.* The circles with $d_p\ge3$ are divided by the points of $M$ on them into at least $2u-2n$ arcs, and each arc joins two different points and contains no other point of $M$. A circle with $d_p\ge3$ is divided into $d_p$ arcs. The other circles have at most $2n$ of the $2u$ points.
+
+  *Step 2.* There is a graph with the vertex set $M$, without multiple edges, whose edges are $e\ge u-n$ of these arcs. On one circle with at least three points two arcs do not have the same two ends. Two different points $q,r$ lie on $C_p$ only if $p$ has the distance $1$ from both, and there are at most two such $p$. So at most two arcs join $q$ and $r$. Keep one of them for each pair.
+
+  *Step 3.* Let $X$ be the set of the pairs of edges that have no common end and meet; then $|X|\le n(n-1)$. Two arcs of one circle without a common end do not meet. Let two edges of a pair of $X$ belong to the circles $C_p\ne C_q$ and meet in $x$. Then $x$ is not in $M$, because an arc contains no points of $M$ but its ends, and the edges have no common end. So $x$ lies inside only one arc of $C_p$ and only one of $C_q$, and $x$, $p$, $q$ determine the pair of edges. Two circles have at most two common points. So there are at most $2\binom n2$ such pairs.
+
+  *Step 4.* The bound holds. If $e<4n$, then $u\le e+n<5n$. Let $e\ge4n$. By the fact on drawings the hypothesis of [[geo.incidence.crossing]] holds: if $F$ is a set of edges between points of $U$ and no pair of $X$ lies in $F$, then $|F|\le3|U|$. For $U=\varnothing$ this is clear. So $\frac{e^3}{64n^2}\le|X|<n^2$. This gives $e<4n^{4/3}$, and $u\le e+n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.unit-distances
+requires:
+- atom: geo.incidence.crossing
+  capability: apply
+  reason: Many edges force many crossings.
+relations:
+- relation: same-idea-as
+  target: comb.probabilistic.incidences.proof
+  reason: Pieces of curves between neighbouring points are the edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The circles with $d_p\ge3$ are divided by the points of $M$ on them into at least $2u-2n$ arcs, and each
+    arc joins two different points and contains no other point of $M$.
+  title: The arcs
+- id: s2
+  output: There is a graph with the vertex set $M$, without multiple edges, whose edges are $e\ge u-n$ of these
+    arcs.
+  title: No double edges
+  after:
+  - s1
+- id: s3
+  output: Let $X$ be the set of the pairs of edges that have no common end and meet; then $|X|\le n(n-1)$.
+  title: The crossings
+  after:
+  - s2
+- id: s4
+  output: The bound holds.
+  title: The bound
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/UnitDistances.lean
+  declaration: Arche.Lessons.Next.N10Incidence.UnitDistances.unit_distances
+  scope: 'The bound 4n^(4/3) + 5n for every set of n ≥ 1 points of the plane, written as the complex numbers. The
+    fact on drawings is assumed, not proved: it is the explicit hypothesis DrawingFact, stated for all finite simple
+    graphs, all placings of the vertices at different points and all simple arcs (injective continuous images of
+    [0,1]) that contain no vertices but their ends; if edges without a common end never meet, a graph with v ≥ 1
+    vertices has at most 3v edges. Everything else is proved along the four steps of the prose, also that the arcs
+    of the circles are such a drawing, and the certified geo.incidence.crossing is used. The remark on Euler''s
+    formula and on Hanani and Tutte is not formalised.'

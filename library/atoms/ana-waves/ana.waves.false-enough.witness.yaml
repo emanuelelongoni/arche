@@ -1,0 +1,42 @@
+id: ana.waves.false-enough.witness
+kind: witness
+cluster: ana-waves
+status: draft
+title: Leave out one wave
+gist: The waves that remain are still infinitely many, and the missing one stays at least as far from all their sums
+  as it is from zero.
+body: |-
+  Take the waves $e_n(x)=e^{2\pi inx}$ for all integers $n\ne1$, in any order. By [[ana.fourier.bessel]] they are perpendicular to each other and have the mean square $1$. Let $f=e_1$.
+
+  *The distance stays*
+
+  Let $u$ be a finite sum $\sum_{n\ne1}c_ne_n$. Then $e_1$ is perpendicular to $u$, so
+  $$\|e_1-u\|^2=\|e_1\|^2+\|u\|^2=1+\|u\|^2\ge1.$$
+  So no such sum is closer to $e_1$ than $1$.
+
+  *What is true*
+
+  All waves together do come close to every continuous periodic function [[ana.fourier.fejer]]. But this has to be proved for the waves. That they are perpendicular and infinitely many does not show it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.waves.false-enough
+requires:
+- atom: ana.waves.false-enough
+  capability: read
+  reason: Find infinitely many perpendicular functions that miss one.
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: Different waves are perpendicular.
+parts:
+- id: the-distance-stays
+  title: The distance stays
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/FalseEnough.lean
+  declaration: Arche.Lessons.Next.CxWaves.FalseEnough.falseEnough
+  scope: The claim is false. In any order the waves e_n with n ≠ 1 satisfy its hypotheses, the mean square of e_1
+    - u is 1 plus that of u for every finite sum u of them, and so none is closer to e_1 than 1. Also that finite
+    sums of all waves come arbitrarily close, in the mean, to every continuous function with period 1.

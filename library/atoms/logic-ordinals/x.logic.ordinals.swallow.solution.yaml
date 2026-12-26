@@ -1,0 +1,55 @@
+id: x.logic.ordinals.swallow.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: Put it in front again and again
+gist: If one copy leaves no trace, any finite number of copies leaves none, and so infinitely many fit in front.
+body: |-
+  *The answer*
+
+  (b) $\beta=\omega^2$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\alpha+\beta=\beta$. Then $\alpha\cdot n+\beta=\beta$ for every $n$, by induction, since $\alpha\cdot(n+1)+\beta=\alpha\cdot n+(\alpha+\beta)$. So $\alpha\cdot n\le\beta$ for all $n$, and $\alpha\cdot\omega$, the least upper bound of the $\alpha\cdot n$, is at most $\beta$. Conversely let $\beta=\alpha\cdot\omega+\rho$. We have $\alpha+\alpha\cdot\omega=\alpha\cdot(1+\omega)=\alpha\cdot\omega$. So $\alpha+\beta=\beta$.
+
+  *Step 2.* Part (b) holds. By (a) the smallest $\beta$ is $(\omega+1)\cdot\omega$. We have $\omega\cdot n\le(\omega+1)\cdot n\le\omega\cdot(n+1)$, the last one because $\omega+1\le\omega\cdot2$ and $1+\omega=\omega$ give $(\omega+1)\cdot n=\omega\cdot n+1$ for $n\ge1$. The least upper bound of the $\omega\cdot n$ is $\omega\cdot\omega=\omega^2$.
+
+  *Step 3.* Part (c) holds. Suppose that $\alpha+\beta=\beta$ for all $\alpha<\beta$, and let $\alpha,\gamma<\beta$. Then $\alpha+\gamma<\alpha+\beta=\beta$. So $\beta$ is not such a sum. Conversely, suppose that $\beta$ is not such a sum, and let $\alpha<\beta$ and $\beta=\alpha+\rho$. Then $\rho\le\beta$, and $\rho<\beta$ is excluded. So $\rho=\beta$. $\blacksquare$
+
+  *Remarks*
+
+  The ordinals of (c) are exactly the powers $\omega^\delta$, as [[x.logic.sets.closed-under-sums]] shows.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.swallow
+requires:
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: The associative law, and subtracting from the front.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Infinitely many copies
+- id: s2
+  output: Part (b) holds.
+  title: An example
+- id: s3
+  output: Part (c) holds.
+  title: Not a sum of two smaller ones
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Swallow.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Swallow.swallow
+  scope: All three parts, by the three steps of the prose; (b) says that ω² is the least element of the set of all
+    β with (ω+1)+β = β. In Step 2 the equation (ω+1)·n = ω·n+1 for n ≥ 1 and the comparison of the two least upper
+    bounds are proved as in the prose. Ordinals are Mathlib's. The remark that the ordinals of (c) are the powers
+    of ω is not formalised here.

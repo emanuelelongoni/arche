@@ -1,0 +1,56 @@
+id: x.mod.grid.count-modulo.solution
+kind: solution
+cluster: mod-grid
+status: draft
+title: One factor for each unknown
+gist: After a change of the unknowns each equation stands alone, and it has as many solutions as the greatest common
+  divisor of its coefficient and N.
+body: |-
+  *The answer*
+
+  (a) $N^{n-r}\prod_{i=1}^r\gcd(N,a_i)$. (b) $N\cdot\gcd(N,4)$, that is, $1,4,3,16,5,12,7,32$.
+
+  *The argument*
+
+  *Step 1.* In (a) let $PAQ=D$ be the diagonal form. Modulo $N$ the matrices $P$ and $Q$ stay invertible. So $x=Qy$ gives a bijection between the solutions $y$ of $Dy=0$ and those $x$ of $Ax=0$. The equation $a_iy_i=0$ in $\mathbb Z/N$ has $\gcd(N,a_i)$ solutions, and the other $n-r$ unknowns are free.
+
+  *Step 2.* In (b) the entries have the greatest common divisor $1$ and the $2\times2$ minors $-4,-8,-4$ have $4$. So $a_1=1$, $a_2=4$, $r=2$ and $n=3$.
+
+  *Step 3.* The first claim of (c) is part (c) of [[mod.grid.certificate]]. Let $d$ be a proper divisor of $a_r$, and let $e_r$ be the column with $1$ at the place $r$ and $0$ elsewhere. Take $b=P^{-1}(d\,e_r)$. The system $Dy=d\,e_r$ has the rational solution with $y_r=\frac d{a_r}$, no integer solution, and the solution $y=0$ modulo $d$. The same holds for $Ax=b$ with $x=Qy$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.grid.count-modulo
+requires:
+- atom: mod.pid.smith
+  capability: apply
+  reason: The diagonal form.
+- atom: mod.grid.certificate
+  capability: apply
+  reason: Part (c) says that the last entry is enough as a modulus.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) let $PAQ=D$ be the diagonal form.
+  title: Counting
+- id: s2
+  output: In (b) the entries have the greatest common divisor $1$ and the $2\times2$ minors $-4,-8,-4$ have $4$.
+  title: The example
+  after:
+  - s1
+- id: s3
+  output: The first claim of (c) is part (c) of [[mod.grid.certificate]].
+  title: The best modulus
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/CountModulo.lean
+  declaration: Arche.Lessons.Next.N9Grid.CountModulo.count_modulo
+  scope: Parts (a), (b) and (c), for an arbitrary diagonal form with entries numbered from 0. The count uses the
+    bijection x = Qy and gcd(N, a_i) solutions of each equation; (b) is proved as N gcd(N,4) for all N ≥ 1 and as
+    the list for N = 1,...,8; (c) cites part (c) of the certificate and takes b = P^{-1}(d e_r) for a proper divisor
+    d, where proper means that a_r does not divide d. A solution modulo d is an integer vector x for which d divides
+    all entries of Ax - b.

@@ -1,0 +1,46 @@
+id: lin.numeric.eg-two-lines
+kind: example
+cluster: lin-numeric
+status: draft
+title: Two lines that are nearly parallel
+gist: A change of half a percent on the right side moves the answer by its whole length.
+body: |-
+  Let $A=\begin{pmatrix}1&0.99\\0.99&1\end{pmatrix}$. The two equations of $Ax=b$ are two lines in the plane.
+
+  *Three right sides*
+
+  - For $b=(1.99,1.99)$ the answer is $(1,1)$.
+  - For $b=(1.98,2.00)$ the answer is $(0,2)$.
+  - For $b=(2.00,1.98)$ the answer is $(2,0)$.
+
+  From the first to the second right side $b$ changes by $e=(-0.01,0.01)$. This is $\frac{0.01}{1.99}=\frac1{199}$ of its length. The answer changes by $(-1,1)$, which has the same length as the answer $(1,1)$.
+
+  *Why this happens*
+
+  The vectors $(1,1)$ and $(1,-1)$ are eigenvectors with the eigenvalues $1.99$ and $0.01$. As $A$ is symmetric and both eigenvalues are positive, they are the singular values. So $\kappa(A)=199$. The right side $(1.99,1.99)$ lies in the direction that is stretched most, and the change in the direction that is stretched least. So in $\frac{\|y-x\|}{\|x\|}\le\kappa(A)\frac{\|e\|}{\|b\|}$ there is equality.
+
+  *The nearest matrix that cannot be inverted*
+
+  Subtract $0.01$ times the projection to the line of $(1,-1)$. This gives $\begin{pmatrix}0.995&0.995\\0.995&0.995\end{pmatrix}$, the matrix of two equal lines.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.approx.condition
+  capability: apply
+  reason: The bound for the relative error is attained here.
+parts:
+- id: three-right-sides
+  title: Three right sides
+- id: why-this-happens
+  title: Why this happens
+- id: the-nearest-matrix-that-cannot-be-inverted
+  title: The nearest matrix that cannot be inverted
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/TwoLines.lean
+  declaration: Arche.Lessons.Next.C4Numeric.TwoLines.two_lines
+  scope: The three systems with their only answers, the two changes and their lengths, the eigenvectors, the singular
+    values 1.99 and 0.01, κ(A) = 199, and equality in the bound. The bound itself is the lemma change_right, and
+    the nearest matrix that cannot be inverted is the theorem two_lines_nearest in the same file. The picture of
+    lines in the plane is not formalised.

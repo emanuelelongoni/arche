@@ -1,0 +1,56 @@
+id: x.mod.lost.extend.solution
+kind: solution
+cluster: mod-lost
+status: draft
+title: No, yes, no
+gist: The integers cannot be divided, the ring with one element of square 0 is injective over itself, and with two
+  such elements whose product is 0 as well the map that sends one to the other cannot be extended.
+body: |-
+  *The answer*
+
+  (a) Only $K[x]/(x^2)$. (b) $24$, for example $(a,b)\mapsto\frac a4$ and $(a,b)\mapsto\frac b6$.
+
+  *The argument*
+
+  *Step 1.* The group $\mathbb Z$ is not divisible, so it is not injective by [[mod.lost.divisible-injective]]. The ideals of $R=K[x]/(x^2)$ are $0$, $(x)$ and $R$, because $a+bx$ with $a\ne0$ has the inverse $a^{-1}-a^{-2}bx$. Let $h:(x)\to R$ be linear and $h(x)=c$. Then $xc=h(x^2)=0$, so $c=xd$ with some $d\in R$, and $r\mapsto rd$ extends $h$. By [[mod.exact.baer]] this ring is injective over itself. In $K[x,y]/(x^2,xy,y^2)$ the ideal $(x)$ consists of the multiples of $x$ by elements of $K$, and $kx\mapsto ky$ with $k\in K$ is linear, because $x$ and $y$ kill both sides. An extension would send $1$ to some $r$ with $xr=y$. But $xr$ is a multiple of $x$ by an element of $K$.
+
+  *Step 2.* A homomorphism is given by an image of $(1,0)$ that $4$ kills and an image of $(0,1)$ that $6$ kills. There are $4$ and $6$ of these in $\mathbb Q/\mathbb Z$, so there are $24$ homomorphisms. The first example has the value $\frac12$ at $(2,0)$, and the second one has the value $\frac13$ at $(0,2)$.
+
+  *Step 3.* Let $A$ be an abelian group, and take one copy of $\mathbb Q/\mathbb Z$ for each $\chi\in A^*$. The map $a\mapsto(\chi(a))_\chi$ is a homomorphism, and by [[mod.lost.dual-test]] (a) only $0$ goes to $0$. In a product one divides in each component. So the product is divisible, and it is injective by [[mod.lost.divisible-injective]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.lost.extend
+requires:
+- atom: mod.exact.baer
+  capability: apply
+  reason: Extend from ideals.
+- atom: mod.lost.divisible-injective
+  capability: apply
+  reason: Injective modules over a domain are divisible, and over the integers the converse holds.
+- atom: mod.lost.dual-test
+  capability: apply
+  reason: Part (a).
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $\mathbb Z$ is not divisible, so it is not injective by [[mod.lost.divisible-injective]].
+  title: Three rings
+- id: s2
+  output: A homomorphism is given by an image of $(1,0)$ that $4$ kills and an image of $(0,1)$ that $6$ kills.
+  title: Twenty-four maps
+- id: s3
+  output: Let $A$ be an abelian group, and take one copy of $\mathbb Q/\mathbb Z$ for each $\chi\in A^*$.
+  title: An embedding
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Extend.lean
+  declaration: Arche.Lessons.Next.N9Lost.Extend.solution
+  scope: Parts (a), (b) and (c), by the three steps of the prose. The two rings of (a) are the literal quotients
+    of the polynomial rings over an arbitrary field; the list of the ideals of K[x]/(x^2) and the map kx -> ky without
+    an extension are separate theorems of the file, ideals and no_extension. The product in (c) is taken over an
+    arbitrary index set.

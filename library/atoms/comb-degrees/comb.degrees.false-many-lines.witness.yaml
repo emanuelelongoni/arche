@@ -1,0 +1,36 @@
+id: comb.degrees.false-many-lines.witness
+kind: witness
+cluster: comb-degrees
+status: draft
+title: One guest who knows only one other
+gist: Nineteen people who all know each other and a twentieth who knows one of them make 172 of 190 pairs and no
+  round.
+body: |-
+  *The example*
+
+  Let $19$ of $20$ vertices be joined to each other, and let the last one be joined to exactly one of them. There are $\frac{19\cdot18}2+1=172$ edges, and $\frac{20\cdot19}2=190$ pairs. Since $172>171=\frac9{10}\cdot190$, the condition holds. In a cycle through all vertices every vertex has two different neighbours. But the last vertex has only one.
+
+  *Where the argument breaks*
+
+  The missing edges can all lie at one vertex. For any number of vertices $n\ge3$ the same graph has $\frac{(n-1)(n-2)}2+1$ edges, and only $n-2$ pairs are missing. Their share $\frac{2(n-2)}{n(n-1)}$ becomes as small as one likes. So nine tenths cannot be replaced by any other number below one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.degrees.false-many-lines
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: A vertex on a cycle has two neighbours.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Rounds.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Rounds.manyLines
+  scope: The graph with n=k+2 vertices for every k>=1, with its number of edges, the n-2 missing pairs, their share
+    and its limit 0; the case of 20 vertices with 172 edges and 190 pairs; and the refutation of the claim for nine
+    tenths and for every real share below one. There is no cycle because every vertex on it would have two different
+    neighbours.

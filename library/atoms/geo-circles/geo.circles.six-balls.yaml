@@ -1,0 +1,28 @@
+id: geo.circles.six-balls
+kind: statement
+cluster: geo-circles
+status: draft
+title: Six balls around three
+gist: If three balls touch each other, then a chain of balls around them, each touching all three and the one before,
+  closes after exactly six, and opposite balls have the same sum of curvatures.
+body: |-
+  Two balls in $\mathbb R^3$ *touch from outside* if the distance of their centres is the sum of their radii. All radii are positive. Let $A,B,C$ be three balls with the radii $a,b,c$, each two of which touch from outside. Let $S_0,S_1,\dots,S_6$ be balls with the radii $s_0,\dots,s_6$ such that
+
+  - each $S_j$ touches $A$, $B$ and $C$ from outside,
+  - $S_j$ and $S_{j+1}$ touch from outside for $0\le j\le5$,
+  - $S_{j+1}\ne S_{j-1}$ for $1\le j\le5$.
+
+  Then $S_6=S_0$, and
+  $$\frac1{s_0}+\frac1{s_3}=\frac1{s_1}+\frac1{s_4}=\frac1{s_2}+\frac1{s_5}=2\left(\frac1a+\frac1b+\frac1c\right).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.circles.fourth-circle
+  capability: compare
+  reason: In the plane one direction is left and gives two circles, in space a plane is left and gives a ring.
+relations:
+- relation: generalises
+  target: geo.circles.fourth-circle
+  reason: The same calculation with one more dimension.

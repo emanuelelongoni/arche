@@ -32,6 +32,12 @@ annotations:
   - '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with a case split.
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The parity map sends $K$ into $\{1,-1\}$, and the part of $K$ sent to $1$ is $K\cap H$. So $K\cap H$
+    is all of $K$ if only $1$ occurs, and half of $K$ if both signs occur.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.index-two-parity
   capability: apply
@@ -39,3 +45,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Computes the finite cardinal conclusion in K.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IndexTwoParityRule.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IndexTwoParityRule.meets_by_restricting_parity
+  scope: The same full claim as for the proof that injects cosets, for arbitrary groups. The parity map with values
+    in the units of the integers is restricted to K, its kernel is the intersection, and part 5 of the parity rule
+    applied to K gives index two; normality, the outside coset and both products are read off from signs. Lagrange's
+    theorem in K comes from Mathlib.

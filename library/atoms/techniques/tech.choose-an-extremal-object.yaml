@@ -2,19 +2,91 @@ id: tech.choose-an-extremal-object
 kind: technique
 cluster: techniques
 status: draft
-body: Among all objects of a kind (elements, subgroups with a property, generating sets, intersections),
-  choose one that is largest or smallest in some measure, and show that it must have the property wanted,
-  since otherwise a better one could be built.
+title: Choose an extremal object
+gist: Take the best candidate there is. If it still fell short, one could make a better one, and there is none.
+body: |-
+  *What one sees*
+
+  One looks for something with a certain property. There are many candidates, most of them bad. But a bad candidate can always be made a little better: a walk that is stuck at the wrong place can be made longer, a list of vectors that does not reach everything can take in one more.
+
+  *The move*
+
+  (a) Say what the candidates are. There must be at least one.
+
+  (b) Say what is measured: a length, a number of elements, a degree, a distance.
+
+  (c) Make sure that some candidate is the best. A least value exists for whole numbers that are not negative. A greatest one exists if there is a bound, and for a continuous function on a compact space.
+
+  (d) Take a best candidate and suppose that it lacks the property. Improve it. This is impossible, so it has the property.
+
+  Nearly all the work is in (d). To find a proof, begin there: ask how a bad candidate could be improved. The answer tells you what to measure.
+
+  *The same move in different places*
+
+  | | The candidates | What is best | If it falls short |
+  |---|---|---|---|
+  | [[comb.graphs.eulerian.proof|A walk through every edge]] | walks that use no edge twice | the longest | an edge that is left over makes it longer |
+  | [[lin.exchange.subspace.proof|A basis of a subspace]] | independent lists in it | the one with most members | a vector that is not reached can be added |
+  | [[ana.contract.compact-weak.proof|A point that a map leaves alone]] | all points of the space | the point that moves least | its image moves even less |
+  | [[lin.spectral.real-spectral.proof-by-maximising|A direction that a map keeps]] | vectors of length one | where $\langle Tv,v\rangle$ is largest | a small step to the side makes it larger |
+  | [[fld.galois.independence.proof|No relation between symmetries]] | relations that are not trivial | the shortest | two versions of it, subtracted, give a shorter one |
+
+  In the last row nothing good is found. The best candidate can always be improved, so there was no candidate at all.
+
+  *Where it fails*
+
+  *There may be no best one.* Let $T(x)=x+\frac1x$ for $x\ge1$. Then any two points come closer to each other, as in the third row, and the image of each point moves less than the point. But each point moves, by $\frac1x$, and no point moves least. The space goes on for ever, and (c) is false. See [[ana.contract.false-weak.witness]].
+
+  *The improvement may need more than one thinks.* In a commutative finite group, an element $a$ of largest order can be improved whenever the order of some $b$ does not divide the order of $a$. So all orders divide the largest one. In $S_3$ the orders are $1$, $2$ and $3$. The best element has order $3$, and $2$ does not divide $3$. The product that should be better is not, because the two elements do not commute. See [[tech.choose-an-extremal-object.false-largest-order-is-exponent.witness]].
+
+  *Best by one measure is not best by another.* A list of generators from which nothing can be left out need not be a list with the fewest members: $2$ and $3$ generate the integers and neither can be left out, but $1$ does it alone.
+
+  *Not the same*
+
+  If there is a smallest candidate that lies inside all others, one need not choose: see [[tech.define-the-smallest-such-object]]. If nothing can be counted or measured and only inclusion is left, one needs [[tech.take-a-maximal-object-by-zorn]]. If the candidates are the exceptions to the theorem, it is called [[tech.take-a-minimal-counterexample]].
+
+  *Try it*
+
+  Before you open the proofs, say in each case what the candidates are, what is measured, and how a bad one is improved.
+
+  - [[comb.walks.shorten]]: from a walk one can always get a path that visits no vertex twice.
+  - [[nt.primes.prime-divisor]]: every whole number greater than $1$ has a prime divisor.
+  - [[lin.spectral.real-spectral]]: there is a second proof that chooses not a vector but a whole basis. What does it make small?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- ana.contract.compact-weak.proof
+- ana.contract.false-weak.witness
+- comb.graphs.eulerian.proof
+- comb.walks.shorten
+- fld.galois.independence.proof
+- lin.exchange.subspace.proof
+- lin.spectral.real-spectral
+- lin.spectral.real-spectral.proof-by-maximising
+- nt.primes.prime-divisor
+- tech.choose-an-extremal-object.false-largest-order-is-exponent.witness
+- tech.define-the-smallest-such-object
+- tech.take-a-maximal-object-by-zorn
+- tech.take-a-minimal-counterexample
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.choose-an-extremal-object
   name: Choose an extremal object
-  move: Among all objects of a kind (elements, subgroups with a property, generating sets, intersections),
-    choose one that is largest or smallest in some measure, and show that it must have the property wanted,
-    since otherwise a better one could be built.
-  cue: An existence statement in which any candidate can be improved unless it already has the property
-    wanted.
+  move: Take the best candidate there is. If it still fell short, one could make a better one, and there is none.
+  cue: There are candidates, and one that falls short could be improved.
   instances:
   - grp.abelian.finite-structure
   - grp.abelian.exponent
@@ -23,19 +95,18 @@ details:
   - grp.sylow.containment
   - grp.order.poset
   near:
-  - tech.take-least-exponent-and-divide
-  - tech.take-a-minimal-counterexample
+  - tech.define-the-smallest-such-object
+  - tech.iterate-until-the-chain-stabilises
   - tech.take-a-maximal-object-by-zorn
+  - tech.take-a-minimal-counterexample
+  - tech.take-least-exponent-and-divide
   - tech.normalise-a-sylow-intersection
   - tech.take-a-self-centralising-normal-subgroup
   - tech.split-off-an-element-of-maximal-order
-  - tech.iterate-until-the-chain-stabilises
-  - tech.define-the-smallest-such-object
 requires:
 - atom: grp.order.extremal-elements
   capability: read
-  reason: Distinguishes maximal objects from greatest objects and explains which improvement contradicts the choice.
-references: []
+  reason: Tells a largest element from one that no other exceeds.
 relations:
 - relation: catalogue-instance
   target: grp.abelian.exponent
@@ -56,22 +127,10 @@ relations:
   target: grp.sylow.containment
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.define-the-smallest-such-object
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.iterate-until-the-chain-stabilises
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.normalise-a-sylow-intersection
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.split-off-an-element-of-maximal-order
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.take-a-maximal-object-by-zorn
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.take-a-minimal-counterexample
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.take-a-self-centralising-normal-subgroup
@@ -79,3 +138,18 @@ relations:
 - relation: confusable-with
   target: tech.take-least-exponent-and-divide
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.define-the-smallest-such-object
+  reason: There one intersects everything of a kind and gets an object that lies inside all others. A minimal choice
+    need not lie inside the others, and there may be several.
+- relation: confusable-with
+  target: tech.iterate-until-the-chain-stabilises
+  reason: There one improves again and again and shows that this must end. Here one goes to the end at once and improves
+    a single time.
+- relation: confusable-with
+  target: tech.take-a-maximal-object-by-zorn
+  reason: There no number measures the candidates, so that a last one exists has to be proved with chains.
+- relation: confusable-with
+  target: tech.take-a-minimal-counterexample
+  reason: There the candidates are the counterexamples, and a contradiction is wanted. Here the chosen object is itself
+    what one was looking for, or leads to it.

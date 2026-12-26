@@ -50,3 +50,13 @@ requires:
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: Transfer the isomorphism of unit groups to automorphism groups of cyclic groups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsCrt1/Units.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsCrt1.Units.unit_groups
+  scope: For coprime positive m and n, reduction in both coordinates is an isomorphism of the unit group modulo
+    mn with the product of the unit groups; phi(mn) = phi(m)phi(n); and for cyclic groups of orders mn, m and n
+    the automorphism group of the first is isomorphic to the product of the other two. As in the text, bijectivity
+    on units is deduced from the bijective multiplicative reduction map by lifting the pair of inverses, the totient
+    formula by counting, and the last part from Aut(C_k) being the units modulo k. The bijection for coprime moduli
+    and the description of Aut(C_k) are taken from Mathlib; the closing remark on greatest common divisors is not
+    formalised.

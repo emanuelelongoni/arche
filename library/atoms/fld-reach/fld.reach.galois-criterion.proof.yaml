@@ -1,0 +1,84 @@
+id: fld.reach.galois-criterion.proof
+kind: proof
+cluster: fld-reach
+status: draft
+title: Climb from the group of the number
+gist: A tower is made symmetric by adding the square roots of all conjugates, and in a group of 2-power order one
+  climbs from any subgroup to the top by steps of index 2.
+body: |-
+  *The idea*
+
+  The last field of a drawing need not contain the conjugates of its elements. So one first makes it larger, until it does. For the way back one must stay inside the real field $\mathbb Q(z)$. The group tells how.
+
+  *The argument*
+
+  *Step 1.* Let $\mathbb Q=F_0\subset F_1\subset\cdots\subset F_n$ be real fields in which each step has degree $2$. Then $F_n$ lies in a field $P_n\subseteq\mathbb C$ that is Galois over $\mathbb Q$ and has a power of $2$ as its degree. For $n=0$ take $P_0=\mathbb Q$. Suppose that $P_i\supseteq F_i$ is found. By completing the square one sees that $F_{i+1}=F_i(\sqrt a)$ for some $a\in F_i$. Let $G_i$ be the group of $P_i$ over $\mathbb Q$, and let $h=\prod_{\sigma\in G_i}(X^2-\sigma(a))$. The group permutes the factors, so $h$ has rational coefficients. Let $P_{i+1}$ be the field that the roots of $h$ generate over $P_i$. The field $P_i$ is the splitting field of some $h_0\in\mathbb Q[X]$, so $P_{i+1}$ is the splitting field of $h_0h$. It is also the splitting field of the product of the different irreducible factors of $h_0h$ with leading coefficient $1$, and this product has no multiple root. By [[fld.galois.equivalent]] it is Galois over $\mathbb Q$. It arises from $P_i$ by adjoining square roots one after the other, so its degree is a power of $2$ again. It contains $\sqrt a$, and so it contains $F_{i+1}$.
+
+  *Step 2.* From (a) follows (b). By [[fld.draw.criterion]] $z$ lies in the last field $F_n$ of a tower as in the first step. The field $P_n$ is Galois over $\mathbb Q$ and contains $z$, so it contains all roots of the minimal polynomial. Hence $N\subseteq P_n$, and $[N:\mathbb Q]$ divides a power of $2$.
+
+  *Step 3.* From (b) follows (c). The group $G$ of $N$ over $\mathbb Q$ has a power of $2$ as its order. Let $H$ be the subgroup that fixes $z$. It belongs to the field $\mathbb Q(z)$. If $H\ne G$, then by [[grp.pgroups.maximal-subgroups]] $H$ lies in a subgroup $G_1$ of index $2$ in $G$. The order of $G_1$ is a power of $2$ as well. So one can go on with $H$ and $G_1$ until one arrives at $H$. By [[fld.galois.correspondence]] the chain $G\supset G_1\supset\cdots\supset H$ belongs to a chain of fields from $\mathbb Q$ to $\mathbb Q(z)$ with steps of degree $2$.
+
+  *Step 4.* From (c) follows (a). All fields in (c) lie in $\mathbb Q(z)\subseteq\mathbb R$. So they form a real quadratic tower, and [[fld.draw.criterion]] applies.
+
+  *Step 5.* If $z$ can be constructed, then so can every real root $z'$ of its minimal polynomial. The number $z'$ has the same minimal polynomial, so the field $N$ is the same, and (b) holds for $z'$ too. $\blacksquare$
+
+  *Remarks*
+
+  A chain of subgroups from $G$ to the trivial group would give a chain of fields from $\mathbb Q$ to $N$. But these fields need not be real, and then they say nothing about a drawing. So one climbs from $H$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.reach.galois-criterion
+requires:
+- atom: fld.draw.criterion
+  capability: apply
+  reason: Numbers that can be drawn are the elements of towers of real quadratic steps.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Fields in between belong to subgroups, with the index as the degree.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: The splitting field of a separable polynomial is Galois.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Each proper subgroup of a 2-group lies in a subgroup of index 2.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\mathbb Q=F_0\subset F_1\subset\cdots\subset F_n$ be real fields in which each step has degree $2$.
+  title: A symmetric tower
+- id: s2
+  output: From (a) follows (b).
+  title: From the tower to the degree
+  after:
+  - s1
+- id: s3
+  output: From (b) follows (c).
+  title: From the degree to the fields
+- id: s4
+  output: From (c) follows (a).
+  title: From the fields to the drawing
+- id: s5
+  output: If $z$ can be constructed, then so can every real root $z'$ of its minimal polynomial.
+  title: The other real roots
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Reach/GaloisCriterion.lean
+  declaration: Arche.Lessons.Next.N3Reach.GaloisCriterion.galois_criterion
+  scope: For every real algebraic z the equivalence of (a), (b), (c), and that if z is constructible, then so is
+    every real root of its minimal polynomial; constructible means that (z,0) can be marked by the moves of fld.draw.rules.
+    All five steps follow the prose, with the product of the X^2-σ(a), the splitting field of h_0 h, and the chain
+    of subgroups from G down to H; the subgroup of index 2 that contains H comes from Mathlib's lemma on subgroups
+    of prime power order in place of grp.pgroups.maximal-subgroups. The closing remark on chains down to the trivial
+    group is not formalised.

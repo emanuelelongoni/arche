@@ -1,0 +1,48 @@
+id: comb.degrees.false-infinite-friends.witness
+kind: witness
+cluster: comb-degrees
+status: draft
+title: Introduce a new friend for every pair
+gist: Begin with five people in a ring, and give every pair without a common friend a new one, again and again.
+body: |-
+  *The example*
+
+  Let $V_0$ consist of five people in a ring, where neighbours in the ring are friends. If $V_k$ is given, add for each pair $\{a,b\}$ of different elements of $V_k$ without a common friend in $V_k$ one new person, whose only friends in $V_{k+1}$ are $a$ and $b$. This gives $V_{k+1}$. Let $V$ be the union of all $V_k$. Friends are all pairs that are friends in some $V_k$.
+
+  *Never two common friends*
+
+  In each $V_k$ two different people have at most one common friend. In the ring this is true. Suppose it is true in $V_k$. Two old people get a new common friend only if they had none, and then only one. Let $w$ be the new friend of $a$ and $b$, and let $c$ be an old person. If $c$ and $w$ had two common friends, these would be $a$ and $b$, and $c$ would be a common friend of $a$ and $b$ in $V_k$. But there was none. Two new people belong to different pairs, and these have at most one common element.
+
+  *Exactly one, and nobody knows all*
+
+  Two different people of $V$ lie in some $V_k$, and in $V_{k+1}$ they have a common friend. They never have two. No two people who are in $V_k$ become friends later. In $V_0$ everybody has two people who are not friends. A new person has only two friends among the at least five people who were there before. So nobody is a friend of all others. By [[comb.graphs.friendship]] the set $V$ is infinite.
+
+  *Where the argument breaks*
+
+  The proof for finite graphs shows that all have the same number of friends, and then it counts closed walks. Here everybody has infinitely many friends, and there is nothing to count.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.degrees.false-infinite-friends
+requires:
+- atom: comb.graphs.friendship
+  capability: compare
+  reason: Its proof counts all people and so needs a finite number.
+parts:
+- id: the-example
+  title: The example
+- id: never-two-common-friends
+  title: Never two common friends
+- id: exactly-one-and-nobody-knows-all
+  title: Exactly one, and nobody knows all
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Friends.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Friends.infiniteFriends
+  scope: 'The construction of the prose: the ring of five, one new person for every pair without a common friend,
+    and the union of all stages. Proved are: at most one common friend in every stage, exactly one in the union,
+    nobody knows all, and the set is infinite by the certified friendship theorem; so the claim is refuted. That
+    everybody has infinitely many friends, which the prose only states, is proved too. The remark on where the finite
+    proof breaks is otherwise not formalised.'

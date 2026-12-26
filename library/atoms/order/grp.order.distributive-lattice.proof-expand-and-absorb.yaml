@@ -45,20 +45,20 @@ source:
   last: 532
 cited_uses:
 - atom: grp.order.eg-number-orders
-  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
-    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]],
+    [[grp.order.sublattice-and-homomorphism]].'
 - atom: grp.order.eg-power-set-lattice
-  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
-    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]],
+    [[grp.order.sublattice-and-homomorphism]].'
 - atom: grp.order.lattice
-  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
-    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]],
+    [[grp.order.sublattice-and-homomorphism]].'
 - atom: grp.order.lattice-inequalities
-  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
-    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]],
+    [[grp.order.sublattice-and-homomorphism]].'
 - atom: grp.order.sublattice-and-homomorphism
-  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
-    [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
+  citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]],
+    [[grp.order.sublattice-and-homomorphism]].'
 proves: grp.order.distributive-lattice
 scope_review: reconciled
 references:
@@ -78,8 +78,8 @@ annotations:
 requires:
 - atom: grp.order.lattice
   capability: apply
-  reason: Commutativity, associativity, absorption, and passage to the dual control the distributive and
-    complement identities.
+  reason: Commutativity, associativity, absorption, and passage to the dual control the distributive and complement
+    identities.
 - atom: grp.order.lattice-inequalities
   capability: apply
   reason: Monotonicity of meet proves distributivity in a total order.
@@ -92,3 +92,13 @@ requires:
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
   reason: A sublattice inherits distributivity because its operations are those of the ambient lattice.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/DistributiveLattices.lean
+  declaration: Arche.Lessons.GroupProofs.Order.DistributiveLattices.distributive_lattices
+  scope: 'All four statements: the two laws and the dual lattice, modularity, the examples (total orders, power
+    sets, the natural numbers under divisibility with 0, the divisors of n, sublattices), unique complements and
+    the five laws of a Boolean algebra, with power sets as an example. The computations are those of the prose,
+    made again in the dual lattice for the dual laws; the exponents of a gcd and an lcm come from Mathlib. The closing
+    remark is included too: the diamond is modular and not distributive, by its table, and is isomorphic to the
+    subgroup lattice of Klein''s group. The alternative proof of statement 2 by the pentagon criterion, given after
+    the end of the proof, is left out.'

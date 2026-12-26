@@ -45,6 +45,17 @@ annotations:
   - '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
   packaging:
   - 'Direct: define on generators, check relations, then an injective map between sets of the same size.'
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: $PSL_2(\mathbb F_7)$ has a presentation with three generators and six relations. Three matrices over
+    $\mathbb F_2$ satisfy the same six relations, so a homomorphism to $GL_3(\mathbb F_2)$ exists.
+  distance: 1
+  span: whole
+- atom: tech.compare-sizes-to-force-equality
+  citation: The homomorphism from $PSL_2(\mathbb F_7)$ to $GL_3(\mathbb F_2)$ is injective because the first group
+    is simple. Both groups have 168 elements, so it is also onto.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.zoo.psl2-f7-presentation
   capability: apply

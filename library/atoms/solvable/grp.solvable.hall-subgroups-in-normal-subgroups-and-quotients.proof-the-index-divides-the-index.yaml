@@ -48,8 +48,8 @@ references:
 - grp.homs.second-isomorphism
 annotations:
   uses_note:
-  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
-    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]],
+    [[grp.homs.second-isomorphism]].'
   packaging:
   - Direct.
 requires:
@@ -58,8 +58,8 @@ requires:
   reason: Show the product with the normal subgroup is a subgroup.
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: Identify the index of the intersection in the normal subgroup with the index of the Hall subgroup
-    in the product.
+  reason: Identify the index of the intersection in the normal subgroup with the index of the Hall subgroup in the
+    product.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: See that both relevant indices divide the original Hall index.
@@ -75,3 +75,11 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: Keep normality after projecting the product to the quotient.
+lean:
+  path: lean/Arche/Lessons/Solvable/HallSubgroupsInherited.lean
+  declaration: Arche.Lessons.Solvable.HallSubgroupsInherited.hall_inherited
+  scope: 'For a finite group G, a normal subgroup M and any set of primes: the intersection of a Hall subgroup with
+    M and its image in G/M are Hall subgroups, and the same for normal Hall subgroups, with normality. The proof
+    follows the text: the product formula gives [M : H meet M] = [HM : H], the index is multiplicative, and the
+    second isomorphism theorem gives the order of the image. That the first statement can fail when M is not normal
+    is not formalised.'

@@ -1,0 +1,23 @@
+id: x.comb.degrees.four-friends
+kind: problem
+cluster: comb-degrees
+status: draft
+title: Seventeen and eighteen are not enough
+gist: Show by eigenvalues that a graph in which all degrees are 4 and that has no cycles of length three or four
+  has at least 19 vertices.
+body: Let $G$ be a finite graph with at least one vertex in which every vertex has the degree $4$ and which has
+  no cycles of length $3$ or $4$. Show that $G$ has at least $19$ vertices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.moore
+  capability: apply
+  reason: It gives the bound 17.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Graphs, degrees and cycles are used.
+cue: named
+difficulty:
+- idea

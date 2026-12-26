@@ -1,0 +1,53 @@
+id: logic.ordinals.train.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: A stop at which all old business is settled
+gist: Climb to a stop by which all who will ever get off have got off, again and again, and look at the limit.
+body: |-
+  *The argument*
+
+  *Step 1.* For each $\beta<\omega_1$ there is $\beta'<\omega_1$ with $\beta'>\beta$ such that everybody who gets on at a stop up to $\beta$, and who gets off at some stop, gets off at a stop before $\beta'$. There are only countably many stops up to $\beta$, so by [[set.size.countable-union]] only countably many people get on there. By [[logic.sets.omega-one]] (a) the stops at which they get off have a least upper bound smaller than $\omega_1$.
+
+  *Step 2.* Part (a) holds. Let $\beta_0=\beta$ and $\beta_{n+1}=\beta_n'$, and let $\lambda<\omega_1$ be the least upper bound of the $\beta_n$. Suppose that somebody is on the train on arrival at $\lambda$. Each of those got on at a stop smaller than $\lambda$, so at a stop up to some $\beta_n$, and did not get off before $\beta_{n+1}<\lambda$. So by Step 1 each of them never gets off. But at the stop $\lambda$ one of them must get off, a contradiction.
+
+  *Step 3.* Part (b) holds. Suppose that somebody gets on at the stop $\beta$ and never gets off. By (a) there is $\lambda>\beta$ at which the train arrives empty. But this person is on it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.train
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Countably many countable ordinals have a countable upper bound.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Countably many countable crowds are countable together.
+relations:
+- relation: same-idea-as
+  target: logic.sets.omega-one.proof
+  reason: Climb and take the limit.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $\beta<\omega_1$ there is $\beta'<\omega_1$ with $\beta'>\beta$ such that everybody who gets
+    on at a stop up to $\beta$, and who gets off at some stop, gets off at a stop before $\beta'$.
+  title: Old business
+- id: s2
+  output: Part (a) holds.
+  title: The limit
+- id: s3
+  output: Part (b) holds.
+  title: Nobody stays
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Train.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Train.train
+  scope: Parts (a) and (b), by the three steps of the prose, for every set of people and every timetable that obeys
+    the rules. The stops are Mathlib's ordinals smaller than ω₁; the rules are the fields of the structure `Line`,
+    among them that only passengers get off, and that the train starts empty follows from the definition of those
+    on the train. In (b) the stop at which somebody gets off is also shown to be later than the one at which he
+    or she got on. That countably many countable ordinals have a least upper bound below ω₁ is taken from Mathlib,
+    as the prose cites it.

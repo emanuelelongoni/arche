@@ -1,0 +1,59 @@
+id: x.set.order.two-rules.solution
+kind: solution
+cluster: set-order
+status: draft
+title: Take all elements that both rules raise
+gist: The supremum of the elements that both maps raise is fixed by both.
+body: |-
+  *The answer*
+
+  (a) The supremum of all $x$ with $x\le f(x)$ and $x\le g(x)$ is such an element. (b) Take two constant maps with different values. (c) Yes.
+
+  *The argument*
+
+  *Step 1.* Let $A$ be the set of all $x\in L$ with $x\le f(x)$ and $x\le g(x)$, and let $z$ be its supremum. Then $z\in A$. For $x\in A$ we have $x\le z$, so $x\le f(x)\le f(z)$. So $f(z)$ is an upper bound of $A$, and $z\le f(z)$. In the same way $z\le g(z)$.
+
+  *Step 2.* We have $f(z)=z$ and $g(z)=z$. Applying $f$ to $z\le f(z)$ gives $f(z)\le f(f(z))$. Applying $f$ to $z\le g(z)$ gives $f(z)\le f(g(z))=g(f(z))$. So $f(z)\in A$, and $f(z)\le z$. With Step 1 $f(z)=z$. In the same way $g(z)=z$.
+
+  *Step 3.* Part (b) holds. In the lattice $\{0,1\}$ with $0<1$ let $f$ have the constant value $0$ and $g$ the constant value $1$. Both preserve the order, and they have no common fixed point.
+
+  *Step 4.* Part (c) holds. Let $A$ be the set of all elements that every map of the set raises or keeps. The first two steps remain valid, with any map of the set as $f$ and all others in turn as $g$. $\blacksquare$
+
+  *Remarks*
+
+  For continuous functions from the interval $[0,1]$ to itself the answer to (a) is no. Boyce and Huneke found commuting continuous functions without a common fixed point, independently of each other, and published them in 1969.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.order.two-rules
+requires:
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Every subset has a supremum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $A$ be the set of all $x\in L$ with $x\le f(x)$ and $x\le g(x)$, and let $z$ be its supremum.
+  title: Both maps raise the supremum
+- id: s2
+  output: We have $f(z)=z$ and $g(z)=z$.
+  title: The supremum is fixed
+- id: s3
+  output: Part (b) holds.
+  title: Without commuting
+- id: s4
+  output: Part (c) holds.
+  title: Many maps
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/TwoRules.lean
+  declaration: Arche.Lessons.Next.N8Order.TwoRules.two_rules
+  scope: All three parts, by the four steps of the prose, for every complete lattice; in (a) the common fixed point
+    is the supremum named there, and in (c) the set of maps may be infinite or empty. The lattice {0,1} of (b) is
+    Lean's Bool with false < true. The remark on continuous functions (Boyce and Huneke) is not formalised.

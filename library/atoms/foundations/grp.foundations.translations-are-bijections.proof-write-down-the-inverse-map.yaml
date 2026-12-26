@@ -23,7 +23,19 @@ annotations:
   packaging:
   - 'Direct: an explicit inverse.'
 proves: grp.foundations.translations-are-bijections
+techniques:
+- atom: tech.write-down-the-way-back
+  citation: The map $x\mapsto ax$ is undone by $x\mapsto a^{-1}x$, in either order. So it is one-to-one and onto,
+    and nothing else has to be checked.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Cancel a translation by composing with translation by the inverse element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TranslationsAndTransport.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TranslationsAndTransport.translations_by_inverse_map
+  scope: For every group, finite or infinite, left and right translation by a are bijections whose two-sided inverses
+    are the translations by the inverse of a. The four compositions are computed as in the prose, which writes out
+    the left case only.

@@ -1,0 +1,62 @@
+id: x.nt.mutual.neighbours.solution
+kind: solution
+cluster: nt-mutual
+status: draft
+title: A sum of products of two symbols
+gist: For a nonzero class the product of a and its neighbour has the symbol of one plus the inverse of a, and this
+  class takes every value except one.
+body: |-
+  *The answer*
+
+  There are $\frac14\Bigl(p-4-\bigl(\frac{-1}p\bigr)\Bigr)$ such classes. This is $\frac{p-5}4$ if $p\equiv1\pmod4$, and $\frac{p-3}4$ if $p\equiv3\pmod4$.
+
+  *The argument*
+
+  Write $\chi(a)=\bigl(\frac ap\bigr)$.
+
+  *Step 1.* We have $\sum_a\chi(a(a+1))=-1$, where $a$ runs through all classes. The class $a=0$ contributes $0$. For $a\ne0$ we have $a(a+1)=a^2(1+a^{-1})$, so $\chi(a(a+1))=\chi(1+a^{-1})$. When $a$ runs through the nonzero classes, $1+a^{-1}$ runs through all classes except $1$. By [[nt.reciprocity.half]] the sum of $\chi$ over all classes is $0$, so without the class $1$ it is $-1$.
+
+  *Step 2.* The number of classes is $\frac14\sum_{a\ne0,-1}(1+\chi(a))(1+\chi(a+1))$. For $a\ne0,-1$ both symbols are $1$ or $-1$. The product of the two brackets is $4$ if both are $1$, and $0$ otherwise.
+
+  *Step 3.* This number is $\frac14(p-4-\chi(-1))$. Expand the product. The ones add up to $p-2$. The sum of $\chi(a)$ over $a\ne0,-1$ is $-\chi(-1)$. The sum of $\chi(a+1)$ over $a\ne0,-1$ is $-\chi(1)=-1$. The sum of $\chi(a)\chi(a+1)$ is $-1$ by the first step, since the classes $0$ and $-1$ contribute $0$. $\blacksquare$
+
+  *Remarks*
+
+  For $p=71$ there are $17$ such classes. If the signs of $a$ and $a+1$ were chosen by two throws of a coin, one would expect about $\frac p4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.mutual.neighbours
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: The symbol respects products, and its sum over all classes is zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\sum_a\chi(a(a+1))=-1$, where $a$ runs through all classes.
+  title: The sum of the products
+- id: s2
+  output: The number of classes is $\frac14\sum_{a\ne0,-1}(1+\chi(a))(1+\chi(a+1))$.
+  title: The count as a sum
+- id: s3
+  output: This number is $\frac14(p-4-\chi(-1))$.
+  title: The value
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Counts.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Counts.neighboursAndRemark
+  scope: 'For every odd prime p: the sum of the symbols of a(a+1) is -1, the number of classes a with a and a+1
+    both nonzero squares is (p - 4 - (-1/p))/4 as a rational number, and this is (p-5)/4 or (p-3)/4 as p is 1 or
+    3 modulo 4. The proof has the three steps of the prose, with the substitution a ↦ 1 + 1/a and the expansion
+    of the product of the two brackets. The remark is included: 17 classes for p = 71. The comparison with two throws
+    of a coin is not formalised.'

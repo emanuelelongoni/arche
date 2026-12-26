@@ -16,7 +16,7 @@ test("every subject has its name on the first page, on a screen and on a phone",
     await page.goto("/map");
     await still(page);
     const names = await crown(page, (c) => c.told.filter((t) => t.alpha > 0.9).map((t) => t.text));
-    expect(names).toHaveLength(16);
+    expect(names).toHaveLength(17);
     // The scale of levels fits, so that all of them can be reached.
     const bar = page.getByRole("navigation", { name: "How near" });
     expect(await bar.evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(1);

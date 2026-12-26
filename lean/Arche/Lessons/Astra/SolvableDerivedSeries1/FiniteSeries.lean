@@ -1,4 +1,5 @@
 import Arche.Lessons.GroupSeries.JordanHolder
+import Arche.Lessons.Astra.SolvableDerivedSeries1.Abelian
 
 namespace Arche.Lessons.Astra.SolvableDerivedSeries1.FiniteSeries
 
@@ -56,7 +57,6 @@ lemma abelian {S : Series G} (h : S.FactorsHave PrimeOrder) : S.FactorsHave Abel
   exact ⟨hn,IsCyclic.commGroup.mul_comm⟩
 
 theorem equivalence
-    (refine_factor : ∀ (Q : Type u) [Group Q] [Finite Q], AbelianFactor Q → Cut Q)
     (G : Type u) [Group G] [Finite G] :
     ((∃ S : Series G, S.FactorsHave AbelianFactor) ↔
       ∃ S : Series G, S.IsComposition ∧ S.FactorsHave PrimeOrder) ∧
@@ -77,7 +77,7 @@ theorem equivalence
   have forward : (∃ S : Series G, S.FactorsHave AbelianFactor) →
       ∃ S : Series G, S.IsComposition ∧ S.FactorsHave PrimeOrder := by
     rintro ⟨S,h⟩
-    obtain ⟨T,ht⟩ := refine_series refine_factor S h
+    obtain ⟨T,ht⟩ := refine_series Abelian.refine_abelian S h
     exact ⟨T,simple ht,ht⟩
   exact ⟨⟨forward,back ∘ universal⟩,⟨universal,forward ∘ back⟩⟩
 

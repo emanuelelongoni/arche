@@ -40,7 +40,7 @@ lemma product (l : ℝ) (u : ℝ → ℝ) (hu : Differentiable ℝ u) :
   have he : HasDerivAt (fun t => exp (l * t)) (exp (l * x) * l) x := by
     simpa using ((hasDerivAt_id' x).const_mul l).exp
   unfold shift
-  rw [(he.mul (hu x).hasDerivAt).deriv]
+  rw [(he.fun_mul (hu x).hasDerivAt).deriv]
   ring
 
 private lemma drop (n : ℕ) (p : ℝ[X]) :
@@ -113,7 +113,7 @@ theorem solutions (n : ℕ) (l : ℝ) (y : ℝ → ℝ) :
         fun_prop).mul dy
       have eq : y = fun x => exp (l * x) * u x := by
         funext x
-        simp [u, neg_mul, exp_neg, ← mul_assoc, exp_ne_zero]
+        simp [u, neg_mul, exp_neg, exp_ne_zero]
       have same : Set.EqOn (deriv u) (deriv (fun x => q.eval x)) Set.univ := by
         intro x _
         have step := e x
@@ -129,7 +129,7 @@ theorem solutions (n : ℕ) (l : ℝ) (y : ℝ → ℝ) :
         exact congrArg (exp (l * x) * ·) (hc (Set.mem_univ x))
     · rintro ⟨p, hp, e⟩
       rw [show y = _ from funext e]
-      refine ⟨smooth _ _ _, (ih _).mpr ?_⟩
+      refine ⟨smooth _ _ _, ((ih _).mpr ?_).2⟩
       rw [product l _ p.differentiable]
       have d : deriv (fun x => p.eval x) = fun x => (derivative p).eval x :=
         funext fun _ => p.deriv

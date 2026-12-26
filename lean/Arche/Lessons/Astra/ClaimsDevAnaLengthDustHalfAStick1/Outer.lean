@@ -20,4 +20,12 @@ theorem half_line (c : ℝ) (T : Set ℝ) :
     volume T = volume (T ∩ Iio c) + volume (T \ Iio c) :=
   (measure_inter_add_sdiff T measurableSet_Iio).symm
 
+theorem open_approximation (A : Set ℝ) (finite : volume A ≠ ∞)
+    (cut : ∀ T : Set ℝ, volume T = volume (T ∩ A) + volume (T \ A))
+    (ε : ℝ≥0∞) (he : 0 < ε) :
+    ∃ O : Set ℝ, A ⊆ O ∧ IsOpen O ∧ volume (O \ A) < ε := by
+  obtain ⟨O,hAO,hO,lt⟩ := A.exists_isOpen_lt_add finite he.ne'
+  rw [cut O, inter_eq_right.mpr hAO] at lt
+  exact ⟨O,hAO,hO, (ENNReal.add_lt_add_iff_left finite).mp lt⟩
+
 end Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer

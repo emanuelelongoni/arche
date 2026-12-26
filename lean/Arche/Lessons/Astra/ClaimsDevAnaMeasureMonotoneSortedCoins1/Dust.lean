@@ -138,6 +138,7 @@ theorem hole {a b : ℝ} (ab : a < b) : ∃ t ∈ Icc a b, t ∉ F := by
       (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)
     have g := tendsto_pow_atTop_nhds_zero_of_lt_one
       (by norm_num : (0:ℝ) ≤ 1/4) (by norm_num)
+    unfold w
     simpa only [zero_add, zero_div] using (h.add g).div_const 2
   obtain ⟨n,hn⟩ := (lim.eventually (gt_mem_nhds (sub_pos.mpr ab))).exists
   change w n < b-a at hn

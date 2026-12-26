@@ -47,6 +47,7 @@ import Arche.Lessons.Next.N7Pairs.Triangles
 import Arche.Lessons.Next.N7Ramsey.Colours
 import Arche.Lessons.Next.N7Ramsey.Fields
 import Arche.Lessons.Next.N7Ramsey.Infinite
+import Arche.Lessons.Next.N7Ramsey.Nested
 import Arche.Lessons.Next.N7Ramsey.Numbers
 import Arche.Lessons.Next.N7Ramsey.Points
 import Arche.Lessons.Next.N7Ramsey.Rows

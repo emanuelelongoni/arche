@@ -14,13 +14,15 @@ body: |-
 
   *Step 1.* Part (a) holds. The six substitutions are different automorphisms of $L$ over $\mathbb C$, and they form a group $G$, which is isomorphic to $S_3$ by [[top.sheets.cubic]] (c). They fix $w$, so $K\subseteq L^G$. The element $u$ is a root of $T^6-wT^3+1$ over $K$, and $L=K(u)$. So $[L:K]\le6$. By [[fld.galois.artin]] $[L:L^G]=6$. So $L^G=K$, and $L/K$ is Galois with the group $G$. The group $S_3$ has six subgroups, the trivial one, three with two elements, one with three elements and the whole group. By [[fld.galois.correspondence]] there are six fields in between, and $[L^H:K]=\frac6{|H|}$. For $H=\{u,\frac{\omega^{k}}u\}$ the function $z_k=\omega^ku+\frac1{\omega^ku}$ is fixed by $H$. The element $\omega^ku$ is a root of $T^2-z_kT+1$ over $\mathbb C(z_k)$, so $[L:\mathbb C(z_k)]\le2=[L:L^H]$. As $\mathbb C(z_k)\subseteq L^H$, the two are equal. Here $z_k$ is fixed, because $\omega^k\cdot\frac{\omega^k}u=\frac1{\omega^ku}$. For $H=\{u,\omega u,\omega^2u\}$ the function $u^3$ is fixed, and $u$ is a root of $T^3-u^3$. So $\mathbb C(u^3)=L^H$ in the same way.
 
-  *Step 2.* For every subgroup $H$ the map $N/H\to B$ is a covering with $\frac6{|H|}$ sheets, and $N/H$ is path connected. By [[top.sheets.cubic]] the set $B$ is the space of the orbits of $G$ on $N$. Each point of $N$ has an open neighbourhood $V$ whose images $\varphi(V)$ with $\varphi\in G$ are disjoint. The inverse image of $g(V)$ in $N/H$ consists of the images of the sets $\varphi(V)$, and those of $\varphi(V)$ and $\psi(V)$ are equal if $\varphi$ and $\psi$ are in one coset $H\varphi$, and disjoint otherwise. Each is mapped homeomorphically onto $g(V)$. So the number of sheets is the number of cosets. As an image of $N$, the space $N/H$ is path connected.
+  *Step 2.* For every subgroup $H$ the map $\widehat E/H\to B$ is a covering with $\frac6{|H|}$ sheets, and $\widehat E/H$ is path connected. By [[top.sheets.cubic]] the orbits of $G$ on $\widehat E$ are the fibres of $g$. Each point $w$ of $B$ has a path connected open neighbourhood that is evenly covered by $g$. The six sheets over it are the images $\varphi(V)$ of one of them, $V$, with $\varphi\in G$, because $G$ is transitive on the fibres and only the identity has a fixed point. The inverse image of $g(V)$ in $\widehat E/H$ consists of the images of the sets $\varphi(V)$, and those of $\varphi(V)$ and $\psi(V)$ are equal if $\varphi$ and $\psi$ are in one coset $H\varphi$, and disjoint otherwise. Each is mapped homeomorphically onto $g(V)$. So the number of sheets is the number of cosets. As an image of $\widehat E$, the space $\widehat E/H$ is path connected.
 
-  *Step 3.* The rest of (b) holds. For $H=\{u,\frac{\omega^k}u\}$ the map $u\mapsto z_k(u)=r(\omega^ku)$ is constant exactly on the orbits of $H$. By [[top.sheets.cubic]] it is a covering of $E$ by $N$, so it is open and onto. By [[top.nearness.homeomorphism-tests]] it induces a homeomorphism $N/H\to E$. It is an isomorphism of coverings, since $f(r(\omega^ku))=g(\omega^ku)=g(u)$. For the subgroup with three elements use $v=u^3$. It maps $N$ onto the set of all $v\ne0$ with $v^2\ne1$, it is open, it is constant exactly on the orbits, and $v+\frac1v=g(u)$. $\blacksquare$
+  *Step 3.* The rest of (b) holds. For $H=\{u,\frac{\omega^k}u\}$ the map $u\mapsto z_k(u)=r(\omega^ku)$ is constant exactly on the orbits of $H$. By [[top.sheets.cubic]] it is a covering of $E$ by $\widehat E$, so it is open and onto. By [[top.nearness.homeomorphism-tests]] it induces a homeomorphism $\widehat E/H\to E$. It is an isomorphism of coverings, since $f(r(\omega^ku))=g(\omega^ku)=g(u)$. For the subgroup with three elements use $v=u^3$. It maps $\widehat E$ onto the set of all $v\ne0$ with $v^2\ne1$, it is open, it is constant exactly on the orbits, and $v+\frac1v=g(u)$.
+
+  *Step 4.* Part (c) holds. Let $H$ be the set of all $\varphi\in G$ with $s\circ\varphi=s$. This is a subgroup. If $s(u)=s(v)$, then $g(u)=g(v)$, so $v=\varphi(u)$ for some $\varphi\in G$. The maps $s\circ\varphi$ and $s$ are lifts of $g$ that agree at $u$. So by [[top.coverings.unique-lift]] they are equal, and $\varphi\in H$. Hence $s$ is constant exactly on the orbits of $H$. It is onto. For let $m\in M$, and join $s(u)$ to $m$ by a path $\beta$ in $M$. The lift of $q\circ\beta$ to $\widehat E$ that begins at $u$ is sent by $s$ to a lift of $q\circ\beta$ that begins at $s(u)$, so to $\beta$. So $m$ is in the image. The map $s$ is open, because $g$ and $q$ are local homeomorphisms. By [[top.nearness.homeomorphism-tests]] it induces a homeomorphism $\widehat E/H\to M$. $\blacksquare$
 
   *Remarks*
 
-  The three fields of degree $3$ are different subfields of $L$, but $u\mapsto\omega u$ carries one to the next. The coverings that belong to them are different quotients of $N$ and isomorphic over $B$. The two sides agree in this too. The field $\mathbb C(u^3)$ is the first step of Cardano's formula. One solves $v^2-wv+1=0$, and then one takes a cube root of $v$.
+  The three fields of degree $3$ are different subfields of $L$, but $u\mapsto\omega u$ carries one to the next. The coverings that belong to them are different quotients of $\widehat E$ and isomorphic over $B$. The two sides agree in this too. The field $\mathbb C(u^3)$ is the first step of Cardano's formula. One solves $v^2-wv+1=0$, and then one takes a cube root of $v$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -36,9 +38,12 @@ requires:
 - atom: top.sheets.cubic
   capability: apply
   reason: The six maps, their action without fixed points, and the coverings.
-- atom: top.coverings.free-quotient
+- atom: top.coverings.unique-lift
   capability: apply
-  reason: Small sets are moved off themselves.
+  reason: Two lifts that agree at one point are equal.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Paths can be lifted.
 - atom: top.nearness.homeomorphism-tests
   capability: apply
   reason: A continuous open bijection is a homeomorphism.
@@ -54,12 +59,18 @@ steps:
   output: Part (a) holds.
   title: The six fields
 - id: s2
-  output: For every subgroup $H$ the map $N/H\to B$ is a covering with $\frac6{|H|}$ sheets, and $N/H$ is path connected.
+  output: For every subgroup $H$ the map $\widehat E/H\to B$ is a covering with $\frac6{|H|}$ sheets, and $\widehat
+    E/H$ is path connected.
   title: The coverings between
   after:
   - s1
 - id: s3
   output: The rest of (b) holds.
   title: What they are
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: There are no others
   after:
   - s2

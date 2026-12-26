@@ -18,11 +18,11 @@ body: |-
 
   *Step 3.* Parts (a), (b) and (c) hold. Choose $y\in Y$ and $e$ with $e^n=f(y)$. By [[top.coverings.criterion]] there is a lift $g$ of $f$ under $p_n$ with $g(y)=e$ if and only if every class $f_*[\alpha]$ lies in the image of the fundamental group above. By [[top.coverings.fibre-action]] (b) this means that the lift of $f\circ\alpha$ from $e$ is closed, so by Step 2 that $n$ divides $W(f\circ\alpha)$. This has to hold for the loops $\alpha$ at $y$. Then it holds for every loop $\alpha$ in $Y$. For join $y$ to the beginning of $\alpha$ by a path $\delta$. The loop $\delta\cdot\alpha\cdot\overline\delta$ makes the same number of turns under $f$, because the angle on the way back undoes that on the way out. For (b) use $\exp$ in the same way. If $Y$ is simply connected, the criterion is always satisfied.
 
-  *Step 4.* Part (d) holds. Let $Y=\mathbb C\setminus[-2,2]$. It is open, so it is locally path connected, and it is path connected. For $z\in Y$ the number $q(z)=\frac{z-2}{z+2}$ is not a real number $\le0$. For $q=-t$ with $t\ge0$ gives $z=\frac{2(1-t)}{1+t}\in[-2,2]$. On the plane without the real numbers $\le0$ the angle can be chosen continuously in $(-\frac12,\frac12)$. So $W(q\circ\alpha)=0$ for every loop $\alpha$ in $Y$, and $W(\alpha-2)=W(\alpha+2)$. By [[top.loops.degree]] $W(\alpha^2-4)=W(\alpha-2)+W(\alpha+2)=2W(\alpha-2)$. This is even, so (a) gives a square root. For the loop $\alpha(s)=3e^{2\pi is}$ we have $|{\mp}2|<|\alpha(s)|$, so $W(\alpha\mp2)=W(\alpha)=1$. This is odd, so neither $z-2$ nor $z+2$ has a continuous square root on $Y$. $\blacksquare$
+  *Step 4.* Part (d) holds. Let $Y=\mathbb C\setminus[-2,2]$. It is open, so it is locally path connected, and it is path connected. Let $\alpha$ be a loop in $Y$. For $c\in[-2,2]$ the function $\alpha-c$ has no zero, and it depends continuously on $c$. So the loops $\frac{\alpha-c}{|\alpha-c|}$ in $S^1$, as maps of the circle, are homotopic to each other, and by [[top.loops.degree-homotopy]] $W(\alpha-c)$ is the same number for all $c$. By [[top.loops.degree]] $W(\alpha^2-4)=W(\alpha-2)+W(\alpha+2)=2W(\alpha-2)$. This is even, so (a) gives a square root. For the loop $\alpha(s)=3e^{2\pi is}$ we have $W(\alpha\mp2)=W(\alpha-0)=1$. This is odd, so neither $z-2$ nor $z+2$ has a continuous square root on $Y$. $\blacksquare$
 
   *Remarks*
 
-  If $g$ is a square root of $z^2-4$ on $\mathbb C\setminus[-2,2]$, then $u=\frac{z+g}2$ satisfies $u+\frac1u=z$, since $\frac1u=\frac{z-g}2$. So on this set the equation $u+\frac1u=z$ can be solved continuously.
+  The proof of (d) does not use that the cut is straight. It holds for every path from $-2$ to $2$ whose complement is path connected. If $g$ is a square root of $z^2-4$ on $\mathbb C\setminus[-2,2]$, then $u=\frac{z+g}2$ satisfies $u+\frac1u=z$, since $\frac1u=\frac{z-g}2$. So on this set the equation $u+\frac1u=z$ can be solved continuously.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -47,6 +47,9 @@ requires:
 - atom: top.loops.degree
   capability: apply
   reason: The degree of a product is the sum of the degrees.
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: The degree does not change during a homotopy.
 parts:
 - id: idea
   title: The idea

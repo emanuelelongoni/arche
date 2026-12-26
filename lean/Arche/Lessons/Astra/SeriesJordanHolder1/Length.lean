@@ -77,3 +77,69 @@ theorem normal (S : Series G) (hS : S.IsComposition) (N : Subgroup G) [N.Normal]
     · exact absurd eq (v i).2
     · exact iso
 
+private theorem through (S : Series G) (hS : S.IsComposition) (N : Subgroup G) [hn : N.Normal] :
+    Split S N := by
+  open Arche.Lessons.GroupSeries.RefineToComposition in
+    obtain ⟨C,hC,k,hk,rfl⟩ := exists_through (refine_against_composition_series G S hS).1
+      (Subgroup.Normal.isSubnormal hn)
+  let T := Arche.Lessons.GroupSeries.RefineToComposition.below C k
+  let Q := Arche.Lessons.GroupSeries.RefineToComposition.above C (N := tm C k) (p := k) rfl
+  have ht : T.IsComposition := Arche.Lessons.GroupSeries.RefineToComposition.below_isComposition hC k
+  have hq : Q.IsComposition := Arche.Lessons.GroupSeries.RefineToComposition.above_isComposition hC rfl hk
+  have hc : (splice Q T).IsComposition := splice_factorsHave isSimpleGroup_invariant hq ht
+  have eq := by_refinements S (splice Q T) hS hc
+  refine ⟨T,Q,ht,hq,eq.length_eq.trans (Nat.add_comm Q.length T.length),?_⟩
+  intro X _
+  rw [eq.multiplicity_eq,spliceCount hq ht, Nat.add_comm]
+
+def Claim (S : Series G) : Prop :=
+  (∀ (N : Subgroup G) [N.Normal], Split S N ∧
+    ∀ (T : Series N) (Q : Series (G ⧸ N)), T.IsComposition → Q.IsComposition →
+      S.length = T.length + Q.length ∧ ∀ (X : Type u) [Group X],
+        multiplicity S X = multiplicity T X + multiplicity Q X) ∧
+  ∀ H : Subgroup G, H.IsSubnormal → (∃ T : Series H, T.IsComposition) ∧
+    ∀ T : Series H, T.IsComposition → ∀ (X : Type u) [Group X], multiplicity T X ≤ multiplicity S X
+
+private theorem conclude
+    (step : ∀ {K : Type u} [Group K] (C : Series K), C.IsComposition →
+      ∀ (N : Subgroup K) [N.Normal], Split C N)
+    (S : Series G) (hS : S.IsComposition) : Claim S := by
+  constructor
+  · intro N _
+    refine ⟨step S hS N,?_⟩
+    obtain ⟨A,B,a,b,l,m⟩ := step S hS N
+    intro T Q t q
+    have e := by_refinements A T a t
+    have f := by_refinements B Q b q
+    exact ⟨by rw [l,e.length_eq,f.length_eq],fun X _ => by
+      rw [m X,e.multiplicity_eq X,f.multiplicity_eq X]⟩
+  intro H h
+  suffices ∃ T : Series H, T.IsComposition ∧
+      ∀ (X : Type u) [Group X], multiplicity T X ≤ multiplicity S X by
+    obtain ⟨T,t,m⟩ := this
+    refine ⟨⟨T,t⟩,fun U u X _ => ?_⟩
+    rw [(by_refinements U T u t).multiplicity_eq X]
+    exact m X
+  induction h with
+  | top =>
+    let e : G ≃* (⊤ : Subgroup G) := Subgroup.topEquiv.symm
+    refine ⟨transport S e,transport_factorsHave isSimpleGroup_invariant hS e,fun X _ => ?_⟩
+    exact (multiplicity_of_equivalent (transport_equivalent
+      (isSubnormal_of_factorsHave hS) e) X).ge
+  | step H K le _ hn ih =>
+    obtain ⟨C,c,m⟩ := ih
+    obtain ⟨T,Q,t,_,_,eq⟩ := step C c (H.subgroupOf K)
+    let e := Subgroup.subgroupOfEquivOfLe le
+    refine ⟨transport T e,transport_factorsHave isSimpleGroup_invariant t e,fun X _ => ?_⟩
+    rw [← multiplicity_of_equivalent (transport_equivalent (isSubnormal_of_factorsHave t) e) X]
+    apply le_trans _ (m X)
+    rw [eq]
+    exact Nat.le_add_right _ _
+
+theorem byCutting (S : Series G) (hS : S.IsComposition) : Claim S :=
+  conclude normal S hS
+
+theorem byRefining (S : Series G) (hS : S.IsComposition) : Claim S :=
+  conclude through S hS
+
+end Arche.Lessons.Astra.SeriesJordanHolder1.Length

@@ -43,7 +43,7 @@ This holds for every small circle. So $f$ is constant on a disc around $a$, and 
 
 What does this say about the table? The closed disc is bounded and contains its edge, so [$|p|$ has a largest value there][^largest]. It is not taken inside, for $p$ is not constant. So it is taken on the edge, and there it is larger than the value $1$ in the centre. You cannot keep the product at $1$ or below. That it reaches $2$ we shall see at the end.
 
-[^largest]: A continuous function on a closed and bounded part of the plane has a largest and a least value. [In how many ways can one say that the line has no gaps?](/read/dev.ana.line.equivalent-forms.six-promises)
+[^largest]: A continuous real function on a closed and bounded part of the plane that is not empty [has a largest and a least value](/atom/ana.contract.compact).
 
 ## All values nearby
 
@@ -190,9 +190,9 @@ For one pin the farthest point of the edge is the opposite one, at the distance 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The absolute value of a holomorphic function has no peak inside a connected open set, unless the function is constant. For the value at a point is an average.
-- With one value it takes all values close by.
-- The only hollows are zeros. If a function is not $0$, look at its reciprocal.
-- So a polynomial has a root: its landscape rises on all sides, and the lowest point is a zero.
+- If it is not constant, it takes with one value all values close by.
+- If it is not constant, its only hollows are zeros. If a function is not $0$, look at its reciprocal.
+- So a polynomial that is not constant has a root: its landscape rises on all sides, and the lowest point is a zero.
 - A holomorphic map of the disc into itself that keeps the centre moves no point outwards. For another point, move it to the centre first.
 - To find a large value, take an average over points at which the terms that you do not know cancel.
 :::

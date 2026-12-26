@@ -1,0 +1,33 @@
+id: x.ana.length.two-dusts
+kind: problem
+cluster: ana-length
+status: draft
+title: The sum of two dusts
+gist: Add the points of the Cantor set to one another and see what one gets.
+body: |-
+  Let $C$ be the Cantor set, the set of all numbers $\sum_{k\ge1}a_k3^{-k}$ with $a_k\in\{0,2\}$.
+
+  (a) Show that every number in $[0,2]$ is a sum of two elements of $C$.
+
+  (b) Show that every number in $[-1,1]$ is a difference of two elements of $C$.
+
+  (c) What does this say about the converse of the theorem of Steinhaus?
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.cantor-set
+  capability: read
+  reason: Know the Cantor set and that its length is zero.
+- atom: ana.measure.steinhaus
+  capability: read
+  reason: Know the theorem whose converse is asked for.
+exercises:
+- atom: ana.measure.cantor-set
+  capability: apply
+- atom: ana.measure.steinhaus
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

@@ -24,10 +24,10 @@ piles:
     explanation: The share of the $k$-th derivative at $n$ is $(2\pi in)^k\hat f(n)$. For $n = 0$ and $k = 1$ this is $0$.
       For $n = 1$ and $k = 2$ it is $-4\pi^2 \cdot 2$. For $n = 1$ and $k = 4$ it is $16\pi^4 \cdot 2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SameWavesMoved.lean
-      declaration: Arche.Drills.Items.SameWavesMoved.shares_of_derivatives
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved2/Derivative.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Derivative.shares_of_derivatives
+      scope: "The period integrals of the first, second and fourth derivatives at the specified frequencies equal 0, −8π² and 32π⁴ for smooth period-one functions."
   - id: dev.ana.fourier.smooth.same-waves-moved/power-of-fall
     marks: {purpose: read-the-fall-from-the-first-jump, capability: apply, about: [ana.fourier.smooth], needs: [], world: a
         circle, load: 3, belief: A polynomial on the interval always gives a smooth function on the circle.}
@@ -47,10 +47,10 @@ piles:
       $0$ and $2$. The third derivative is $24x - 12$, and it jumps from $12$ to $-12$. A jump in the third derivative leaves
       shares like $\frac1{n^4}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SameWavesMoved.lean
-      declaration: Arche.Drills.Items.SameWavesMoved.power_of_fall
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved2/Fall.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Fall.power_of_fall
+      scope: "For the explicit periodic extensions the greatest bounded powers are 1, 2 and 4. Each upper bound covers all integers and the lower comparison along even frequencies rules out every higher power."
 - name: back
   title: From the shares to the function
   show: 2
@@ -85,10 +85,10 @@ piles:
       1$ has a corner, and its shares $\frac1{\pi^2n^2}$ and $0$ satisfy the second condition. It also satisfies the third
       one.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SameWavesMoved.lean
-      declaration: Arche.Drills.Items.SameWavesMoved.which_bounds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved2/Choices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Choices.which_bounds
+      scope: "Cubic decay, weighted absolute summability and finite support each suffice for C¹. The periodic corner satisfies the other two hypotheses without being C¹."
   - id: dev.ana.fourier.smooth.same-waves-moved/alternating-squares
     marks: {purpose: sum-a-series, capability: apply, about: [ana.fourier.smooth], needs: [], world: a parabola, load: 2,
       belief: 'With alternating signs the sum is half as large, because half of the terms are taken away.'}
@@ -99,10 +99,10 @@ piles:
     explanation: Put $x = \frac12$. Then $\cos2\pi nx = (-1)^n$, so $\frac14 = \frac16 + \frac1{\pi^2}\bigl(1 - \frac14
       + \frac19 - \cdots\bigr)$. The sum is $\pi^2\bigl(\frac14 - \frac16\bigr) = \frac{\pi^2}{12}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SameWavesMoved.lean
-      declaration: Arche.Drills.Items.SameWavesMoved.alternating_squares
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved2/Alternating.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Alternating.alternating_squares
+      scope: "The alternating reciprocal squares sum to π²/12 and 12 is the unique real denominator giving that value."
 - name: gap
   title: Necessary or enough?
   show: 1
@@ -137,7 +137,7 @@ piles:
       of $2$ refutes the second statement, a function with a corner the fourth. The last one is the exact answer for all
       orders.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SameWavesMoved.lean
-      declaration: Arche.Drills.Items.SameWavesMoved.which_implications
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved2/Choices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Choices.which_implications
+      scope: "The three universal statements on decay, uniform convergence and all derivatives hold. A lacunary function and the periodic corner refute the remaining two."

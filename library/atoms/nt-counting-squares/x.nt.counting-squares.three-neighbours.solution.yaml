@@ -1,0 +1,51 @@
+id: x.nt.counting-squares.three-neighbours.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: A square in the middle
+gist: One puts a square in the middle, and then only the number before it needs an idea.
+body: |-
+  *The answer*
+
+  For example $n=4k^4+4k^2$ with $k\ge1$. Four consecutive integers cannot all be sums of two squares.
+
+  *The argument*
+
+  *Step 1.* For $k\ge1$ and $n=4k^4+4k^2$ the numbers $n,n+1,n+2$ are sums of two squares. We have
+  $$n=(2k^2)^2+(2k)^2,\qquad n+1=(2k^2+1)^2+0^2,\qquad n+2=(2k^2+1)^2+1^2.$$
+
+  *Step 2.* Among four consecutive integers one is $3$ modulo $4$, and it is not a sum of two squares. Squares are $0$ or $1$ modulo $4$, so a sum of two squares is $0$, $1$ or $2$. $\blacksquare$
+
+  *Remarks*
+
+  For $k=1$ these are $8,9,10$, and for $k=2$ they are $80,81,82$. The second step also follows from [[nt.squares.which]], since a number that is $3$ modulo $4$ has a prime factor of this kind to an odd power.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.three-neighbours
+requires:
+- atom: nt.squares.which
+  capability: read
+  reason: It gives a second reason why four neighbours are too many.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $k\ge1$ and $n=4k^4+4k^2$ the numbers $n,n+1,n+2$ are sums of two squares.
+  title: Three neighbours
+- id: s2
+  output: Among four consecutive integers one is $3$ modulo $4$, and it is not a sum of two squares.
+  title: Four neighbours
+lean:
+  path: lean/Arche/Lessons/Next/N5SquareSums/GapsAndNeighbours.lean
+  declaration: Arche.Lessons.Next.N5SquareSums.GapsAndNeighbours.threeNeighbours
+  scope: For k ≥ 1 and n = 4k⁴ + 4k² the numbers n, n + 1, n + 2 are sums of two squares, so there are infinitely
+    many such n ≥ 1. No four consecutive integers are all sums of two squares, because one of them is 3 modulo 4.
+    The values 8 and 80 of n for k = 1 and k = 2 are included. The second reason in the last sentence of the remark
+    is not formalised.

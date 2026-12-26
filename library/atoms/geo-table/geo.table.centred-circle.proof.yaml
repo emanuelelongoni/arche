@@ -1,0 +1,59 @@
+id: geo.table.centred-circle.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: Begin at the top of the circle
+gist: It is enough to follow the chain from one point, and at the top of the circle the figure is symmetric.
+body: |-
+  *The argument*
+
+  By [[geo.conics.poncelet]] it is enough to look at $P=(0,R)$.
+
+  *Step 1.* The tangents of $D$ through $P$ are $y=mx+R$ with $m^2=\frac{R^2-b^2}{a^2}$. Their second points $Q$ and $Q'$ on $S$ are mirror images in the axis $x=0$, and both have the height
+  $$h=R\,\frac{1-m^2}{1+m^2}=R\,\frac{a^2+b^2-R^2}{a^2-b^2+R^2}.$$
+  The line $mx-y=-R$ is a tangent exactly if $a^2m^2+b^2=R^2$, by Step 1 of [[geo.table.focal-product.proof]]. The vertical line through $P$ passes through $0$ and is no tangent. Insert $y=mx+R$ into $x^2+y^2=R^2$. The solution $x\ne0$ is $-\frac{2mR}{1+m^2}$, and then $y=h$.
+
+  *Step 2.* Part (a) holds. Let $Q=T(P)$ and $Q'=T^{-1}(P)$. Then $T^3(P)=P$ means $T(Q)=Q'$. The two tangents through $Q$ are $QP$ and the line to $T(Q)$. So $T(Q)=Q'$ exactly if the line $QQ'$ is a tangent. This is the line $y=h$, and it is a tangent exactly if $h=b$ or $h=-b$. After multiplication with the denominator $h=-b$ becomes
+  $$R^3-bR^2-(a^2+b^2)R-b(a^2-b^2)=(R-a-b)(R+a-b)(R+b)=0 .$$
+  For $R>a>b$ only the first factor can be $0$. The equation $h=b$ arises if $b$ is replaced by $-b$. Its solutions are $a-b$, $-a-b$ and $b$, and none of them is greater than $a$.
+
+  *Step 3.* Part (b) holds. Let $\varrho$ be the reflection in the axis $x=0$. It carries $D$ and $S$ to themselves and exchanges left and right, so $T^{-1}=\varrho T\varrho$. As $\varrho(P)=P$, we have $T^{-2}(P)=\varrho(T^2(P))$. So $T^4(P)=P$ exactly if $T^2(P)$ is its own mirror image, that is, $T^2(P)=(0,R)$ or $T^2(P)=(0,-R)$. The first is impossible, because $T(Q)\ne P$: the second tangent through $Q$ is another line than $QP$. If $T^2(P)=(0,-R)$, the chords from $Q$ to $(0,R)$ and $(0,-R)$ are perpendicular, since these points are the ends of a diameter of $S$. So the two tangents from $Q$ to $D$ are perpendicular, and $R^2=|Q|^2=a^2+b^2$ by [[geo.table.box]] (a). Conversely, if $R^2=a^2+b^2$, the two tangents through $Q$ are perpendicular, one of them meets $S$ in $(0,R)$, and so the other meets it in $(0,-R)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.centred-circle
+requires:
+- atom: geo.conics.poncelet
+  capability: apply
+  reason: One point that comes home is enough.
+- atom: geo.table.box
+  capability: apply
+  reason: It says from which points the tangents are perpendicular.
+- atom: geo.table.focal-product.proof
+  capability: apply
+  reason: Its first step says when a line is a tangent.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tangents of $D$ through $P$ are $y=mx+R$ with $m^2=\frac{R^2-b^2}{a^2}$.
+  title: The first two chords
+- id: s2
+  output: Part (a) holds.
+  title: Three steps
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Four steps
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/CentredCircle.lean
+  declaration: Arche.Lessons.Next.N10Table.CentredCircle.centred_circle
+  scope: 'Both equivalences for the map T of the certified geo.conics.poncelet, together with the facts that D lies
+    inside S and that T exists and is unique. The three steps of the prose: the height of the second points of the
+    tangents through (0, R), the factored equation for R, and T⁻¹ = ϱTϱ with the certified geo.table.box (a). The
+    radii 7 and 5 for a = 4, b = 3 are in CentredCircle.centred_circle_example.'

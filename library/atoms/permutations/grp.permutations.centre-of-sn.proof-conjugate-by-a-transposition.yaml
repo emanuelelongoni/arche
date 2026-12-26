@@ -31,11 +31,16 @@ annotations:
 requires:
 - atom: grp.permutations.cycle
   capability: apply
-  reason: Choose the transposition swapping the image of the moved point with a third point and fixing
-    the original point.
+  reason: Choose the transposition swapping the image of the moved point with a third point and fixing the original
+    point.
 - atom: grp.cosets.centre
   capability: apply
   reason: Use change under conjugation by a group element to rule out centrality.
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: Bound the symmetric group order by two for the small degrees.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Swap.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Swap.certificate
+  scope: Redirects a moved arrow by swapping its target with a third point. Proves the full centre and commutativity
+    for degrees at most two by counting elements.

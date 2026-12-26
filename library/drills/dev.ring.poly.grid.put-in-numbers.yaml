@@ -4,7 +4,7 @@ piles:
   title: Zeros on a grid
   show: 4
   place: before "When all values are zero"
-  note: '*Degree against side.* Take a polynomial other than $0$ of total degree $d$, and let each letter take $s$ values. At most the part $\tfrac ds$ of the points of the grid are zeros.'
+  note: '*Degree against side.* Take a polynomial other than $0$ of total degree $d$ with coefficients in a field, and let each letter take the same $s \ge 1$ different values. At most the part $\tfrac ds$ of the points of the grid are zeros.'
   items:
   - id: dev.ring.poly.grid.put-in-numbers/largest-number-of-zeros
     marks: {purpose: bound-the-zeros, capability: apply, about: [comb.algebraic.few-zeros], needs: [], world: grids of numbers,
@@ -32,7 +32,7 @@ piles:
     marks: {purpose: bound-the-zeros, capability: apply, about: [comb.algebraic.few-zeros], needs: [], world: grids of numbers,
       load: 1}
     form: numbers
-    question: Let $x$ and $y$ take the values $0, 1, 2, 3, 4$. How many of the $25$ points are zeros of the polynomial?
+    question: Let $x$ and $y$ take the values $0, 1, 2, 3, 4$, and calculate with integers. How many of the $25$ points are zeros of the polynomial?
     rows:
     - $X - Y$
     - $XY$
@@ -84,8 +84,7 @@ piles:
     - 0
     - 3
     explanation: Equal polynomials have equal values everywhere, so different values disprove the claim. Equal values can
-      also come from different polynomials, if the point is a zero of the difference. How probable this is depends on the
-      degree and on the range of the numbers.
+      also come from different polynomials, if the point is a zero of the difference. The bound of the page says how rarely *different* polynomials pass, if the degree is small compared with the range. It does not say how probable it is that polynomials are equal if they pass. For example $X_1^2 - X_1$ and $0$ have the same value whenever one chooses only from $0$ and $1$. If a coin decides whether one tests this pair or $0$ and $0$, both always pass, and only in half of the cases the polynomials are equal.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers2/Test.lean
@@ -95,8 +94,7 @@ piles:
   title: From values to identities
   show: 3
   place: before "Zero on an infinite grid, from memory"
-  note: '*A full grid, or only many points?* Infinitely many zeros can lie on a curve. What counts is a set of points in
-    which every letter takes infinitely many values independently of the others.'
+  note: '*A full grid, or only many points?* Infinitely many zeros can lie on a curve. It is enough that the set contains a full grid, in which every letter takes infinitely many values independently of the others. If it does not, look for a polynomial that is $0$ on the set.'
   items:
   - id: dev.ring.poly.grid.put-in-numbers/enough-zeros
     marks: {purpose: recognise-a-grid, capability: recognise, about: [ring.poly.grid], needs: [], world: the plane, load: 2,

@@ -63,7 +63,7 @@ So the shifts form a normal subgroup of the group of all these maps. It is the k
 
 In our four moves two parts and their inverses are multiplied. Two turns about $0$ can be exchanged, and so everything cancels. What is left is in the kernel: a shift.
 
-:::pause yes
+:::pause no
 Every $f$ is a shift after its part $A$, in exactly one way. So one could think: such a map is a pair, and its two members have nothing to do with each other. Test this with a sheet of paper. Push it one step to the right, and then turn it by half a turn about a point of the table. Now first turn, and then push it one step to the right. Is it the same?
 +++
 No. Compare with a sheet that is only turned. In the first case the turn carries the step along, and our sheet lies one step to the left of that one. In the second case it lies one step to the right. So the two results are two steps apart.

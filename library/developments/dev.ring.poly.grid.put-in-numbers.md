@@ -36,7 +36,7 @@ It can: take the product of all $X - i$ for $i = 1, \dots, 10000$. But its degre
 So the zeros can be many, but they lie on something thin. In a square grid of points a line contains only a small part. [If the degree is small compared with the side of the grid, the zeros are rare][^grid].
 
 [^grid]: ![grid]
-  A grid with $6 \cdot 6$ points. The dark points are the zeros of $(X - Y)(X + Y - 5)$. There are $12$, and the bound for degree $2$ is $2 \cdot 6 = 12$.
+  A grid with $6 \cdot 6$ points. Both coordinates go from $0$ to $5$. The dark points are the zeros of $(X - Y)(X + Y - 5)$. There are $12$, and the bound for degree $2$ is $2 \cdot 6 = 12$.
 
 :::atom comb.algebraic.few-zeros | Few zeros on a grid
 Let $K$ be a field, $S$ a finite nonempty set of elements of $K$, and $f \ne 0$ a polynomial in $n \ge 1$ letters with coefficients in $K$ and of total degree $d$. Then at most $d \cdot \lvert S \rvert^{n - 1}$ of the $\lvert S \rvert^n$ points with all coordinates in $S$ are zeros of $f$.
@@ -88,7 +88,7 @@ Let $R$ be an integral domain and $S$ an infinite set of elements of $R$. If a p
 
 The word *grid* is important. Infinitely many zeros are not enough.
 
-:::pause yes
+:::pause no
 For $n \ge 2$ letters, is a polynomial with rational coefficients and infinitely many rational zeros always the polynomial $0$?
 +++
 No. $XY$ has infinitely many zeros and is not $0$. With one letter it would be true.
@@ -120,7 +120,9 @@ Two equal polynomials with integer coefficients have the same value if one puts 
 
 ## Can one do without chance?
 
-The test with random numbers is fast, and it is almost certain. A method that is always certain is to put in all points of a grid with $s = d + 1$. For $d = 100$ and three letters these are more than a million points, and with every additional letter there are $101$ times as many. For polynomials that are given by formulas with brackets nobody knows a method without chance that is always fast. This is an open problem of computer science.
+The test with random numbers is fast, and it is almost certain. A method that is always certain is to put in all points of a grid with $s = d + 1$. For $d = 100$ and three letters these are more than a million points, and with every additional letter there are $101$ times as many. Is there a method without chance whose time is bounded by a polynomial in the length of the input, for all formulas with rational coefficients and brackets, where the number of letters and the degree may grow? [This is an open problem of computer science][^pit].
+
+[^pit]: It is called *polynomial identity testing*. A. Shpilka and A. Yehudayoff describe it in *Arithmetic circuits: a survey of recent results and open questions* (2010). In December 2026 we found no solution of the general case.
 
 ::drills identities
 

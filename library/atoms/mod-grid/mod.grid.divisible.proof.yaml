@@ -1,0 +1,39 @@
+id: mod.grid.divisible.proof
+kind: proof
+cluster: mod-grid
+status: draft
+title: One unknown at a time
+gist: In the diagonal form each equation has one unknown, and then one divides.
+body: |-
+  *The argument*
+
+  *Step 1.* If $Ay=f$ and $uA=0$, then $uf=(uA)y=0$.
+
+  *Step 2.* Conversely let $PAQ=D$ be a diagonal form with invertible $P$ and $Q$, with the diagonal entries $a_i$, and let $h=Pf$. With $y=Qz$ the system becomes $Dz=h$. For a row of $D$ with an entry $a_i\ne0$ there is $z_i\in F$ with $a_iz_i=h_i$. If the row $i$ of $D$ is $0$, then the row $p_i$ of $P$ has $p_iA=0$, because $p_iAQ=0$ and $Q$ is invertible. So $h_i=p_if=0$, and the equation holds. For the unknowns that are left take $z_i=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.grid.divisible
+requires:
+- atom: mod.pid.smith
+  capability: apply
+  reason: The diagonal form of the matrix.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Ay=f$ and $uA=0$, then $uf=(uA)y=0$.
+  title: The condition is necessary
+- id: s2
+  output: Conversely let $PAQ=D$ be a diagonal form with invertible $P$ and $Q$, with the diagonal entries $a_i$,
+    and let $h=Pf$.
+  title: The condition is enough
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/Divisible.lean
+  declaration: Arche.Lessons.Next.N9Grid.Divisible.divisible
+  scope: For a divisible module over a principal ideal domain and any finite matrix, also with no rows or no columns,
+    a system has a solution exactly if every row that kills the matrix kills the right side. The two steps follow
+    the prose; the diagonal form comes from the certificate of mod.pid.smith, a zero row of it gives a row of P
+    that kills A, and the other rows are solved one unknown at a time.

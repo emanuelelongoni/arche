@@ -1,0 +1,202 @@
+owner: dev.ana.spread.string.finger-in-the-middle
+piles:
+- name: halves
+  title: Two halves on the way
+  show: 2
+  place: after the formula for the endless string
+  note: '*Do not follow the string, follow the halves.* From a place $x$ look back to both sides, as far as something could
+    have come in the time that has passed. Whatever the start was there, only half of it arrives.'
+  items:
+  - id: dev.ana.spread.string.finger-in-the-middle/values
+    marks: {purpose: follow-running-shapes, capability: apply, about: [ana.pde.wave], needs: [], world: endless string,
+      load: 1, belief: A shape becomes flatter while it runs.}
+    form: numbers
+    question: An endless string with $c = 2$ starts from rest in the shape $f(x) = 1 - |x|$ for $|x| \le 1$, and $f(x) =
+      0$ elsewhere. How far does it stand out?
+    rows:
+    - at $x = 0$, $t = \frac14$
+    - at $x = 0$, $t = 1$
+    - at $x = 6$, $t = 3$
+    - at $x = \frac12$, $t = \frac12$
+    answer:
+    - 1/2
+    - '0'
+    - 1/2
+    - 1/4
+    explanation: 'We need half the sum of $f(x + 2t)$ and $f(x - 2t)$. At $x = 0$, $t = \frac14$ this is $\frac12\left(\frac12
+      + \frac12\right)$. At $x = 0$, $t = 1$ both values are $0$: the halves have left. At $x = 6$, $t = 3$ one half has
+      just arrived with its peak. At $x = \frac12$, $t = \frac12$ it is $\frac12\left(0 + \frac12\right)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.values
+      scope: To be written.
+  - id: dev.ana.spread.string.finger-in-the-middle/which-motions
+    marks: {purpose: which-motions-allowed, capability: apply, about: [ana.pde.wave], needs: [], world: formulas, load: 2,
+      belief: Only waves that look like a sine satisfy the equation of a string.}
+    form: choice
+    many: true
+    question: Which of these functions satisfy $u_{tt} = 9\,u_{xx}$?
+    options:
+    - $e^{x - 3t}$
+    - $\sin(3x)\sin(3t)$
+    - $\sin(x)\cos(3t)$
+    - $x^2 + 9t^2$
+    notes:
+    - ''
+    - Take two derivatives in $t$ and two in $x$. Which factors come out?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: A function of $x + 3t$ or of $x - 3t$ satisfies the equation, and so does a sum of two such functions.
+      The first is of this kind. The third is $\frac12\left(\sin(x + 3t) + \sin(x - 3t)\right)$. The fourth is $\frac12\left((x
+      + 3t)^2 + (x - 3t)^2\right)$. For the second one $u_{tt} = u_{xx}$, and the factor $9$ is missing.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.which_motions
+      scope: To be written.
+- name: mirror
+  title: Between two walls
+  show: 2
+  place: after the theorem on half a period
+  note: '*Draw the corners first.* They run with the speed $c$ and turn round at the walls. Outside of the region between
+    them, nothing has happened yet, or everything has happened already.'
+  items:
+  - id: dev.ana.spread.string.finger-in-the-middle/middle-point
+    marks: {purpose: plucked-string-in-time, capability: apply, about: [ana.spread.string], needs: [], world: plucked string,
+      load: 2, belief: Each point of the string starts to move at once.}
+    form: numbers
+    question: A string on $[0, 1]$ with $c = 1$ is plucked at $\frac14$ to the height $1$ and let go from rest. How far
+      does its middle stand out?
+    rows:
+    - at $t = \frac15$
+    - at $t = \frac12$
+    - at $t = 1$
+    - at $t = 2$
+    answer:
+    - 2/3
+    - '0'
+    - -2/3
+    - 2/3
+    explanation: At the start the middle is at $\frac{1 - 1/2}{3/4} = \frac23$. The first corner needs the time $\frac14$
+      to get there, so at $t = \frac15$ nothing has happened. At $t = 1$ the string is mirrored and upside down, and the
+      middle is at $-\frac23$. At $t = \frac12$ the formula gives $\frac12\left(F(1) + F(0)\right) = 0$. After the time
+      $2$ all begins again.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.middle_point
+      scope: To be written.
+  - id: dev.ana.spread.string.finger-in-the-middle/same-after-half
+    marks: {purpose: plucked-string-in-time, capability: recognise, about: [ana.spread.string], needs: [], world: shapes,
+      load: 2, belief: 'After half a period each shape is upside down, so none can be back.'}
+    form: choice
+    question: A string between two walls starts from rest in the shape $f$. After half a period it has the shape $f$ again,
+      for the first time. Which shape can $f$ be?
+    options:
+    - $\sin\pi x$
+    - $x(1 - x)$
+    - $\sin2\pi x$
+    - No shape except $0$
+    notes:
+    - Mirror it, and turn it upside down. Is it the same?
+    - Mirror it, and turn it upside down. Is it the same?
+    - ''
+    - Upside down *and* mirrored. Can the two cancel?
+    answer: 2
+    explanation: After half a period the shape is $-f(1 - x)$. So we need $f(1 - x) = -f(x)$, a shape that changes its sign
+      when it is mirrored. This holds for $\sin2\pi x$, but then the shape is back after half a period. For $\sin\pi x$
+      and $x(1 - x)$ the mirror image is $f$ itself, so after half a period they stand upside down.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.same_after_half
+      scope: To be written.
+- name: finger
+  title: Pluck and touch
+  show: 2
+  place: after the riddle of the finger is solved
+  note: '*Two questions for each tone.* Was it started? It was if it moves at the place of the pluck. Does it survive? It
+    does if it stands still at the place of the finger.'
+  items:
+  - id: dev.ana.spread.string.finger-in-the-middle/which-survive
+    marks: {purpose: tones-of-a-pluck, capability: apply, about: [ana.spread.string], needs: [], world: plucked string,
+      load: 2, belief: After the finger in the middle all even tones are there.}
+    form: choice
+    many: true
+    question: A string is plucked at a quarter of its length and then touched in the middle. Which of these tones does one
+      still hear?
+    options:
+    - Tone $1$
+    - Tone $2$
+    - Tone $3$
+    - Tone $4$
+    - Tone $6$
+    notes:
+    - Does it move in the middle?
+    - ''
+    - Does it move in the middle?
+    - Does it move at a quarter?
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: The finger in the middle leaves the even tones. The pluck at $\frac14$ does not start the tones with $\sin\frac{n\pi}4
+      = 0$, which are $4, 8, 12, \dots$ There remain $2, 6, 10, \dots$
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.which_survive
+      scope: To be written.
+  - id: dev.ana.spread.string.finger-in-the-middle/other-place
+    marks: {purpose: tones-of-a-pluck, capability: apply, about: [ana.spread.string], needs: [], world: plucked string,
+      load: 2, belief: Only a finger at the place of the pluck brings silence.}
+    form: yesno
+    question: A string is plucked at $\frac25$ and touched at $\frac15$. In our model of the finger, does it fall silent?
+    answer: true
+    explanation: The tones that are still at $\frac15$ are $5, 10, 15, \dots$ These are also the tones that are still at
+      $\frac25$, and so the pluck did not start them. All others are taken away by the finger.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.other_place
+      scope: To be written.
+- name: home
+  title: Does it come home?
+  show: 1
+  place: after the drum that never returns
+  note: '*Compare the frequencies in pairs.* The start comes back exactly if there is one length of time in which every
+    tone that takes part does a whole number of swings. So the quotients decide, not the frequencies themselves.'
+  items:
+  - id: dev.ana.spread.string.finger-in-the-middle/drums
+    marks: {purpose: when-a-mixture-returns, capability: apply, about: [ana.pde.eigenvalues], needs: [], world: square drum,
+      load: 2, belief: A mixture with irrational frequencies never comes back.}
+    form: choice
+    many: true
+    question: A square drum starts from rest in a sum of two of its tones, each with the factor $1$. The tone $(m, n)$ has
+      the frequency $\sqrt{m^2 + n^2}$, up to a common factor. Which sums come back exactly to the start at some later time?
+    options:
+    - $(1, 1)$ and $(2, 2)$
+    - $(1, 1)$ and $(1, 7)$
+    - $(1, 2)$ and $(3, 4)$
+    - $(1, 1)$ and $(1, 3)$
+    notes:
+    - ''
+    - ''
+    - What is $\frac5{\sqrt5}$?
+    - What is $\frac{\sqrt{10}}{\sqrt2}$?
+    answer:
+    - 0
+    - 1
+    explanation: The frequencies are $\sqrt2$ and $2\sqrt2$ in the first case and $\sqrt2$ and $\sqrt{50} = 5\sqrt2$ in
+      the second. The quotients are $2$ and $5$. In the third case we have $\sqrt5$ and $5$, with the quotient $\sqrt5$,
+      and in the last one $\sqrt2$ and $\sqrt{10}$, again with $\sqrt5$. This is not a fraction.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFinger.lean
+      declaration: Arche.Drills.Items.SpreadFinger.drums
+      scope: To be written.

@@ -1,0 +1,129 @@
+owner: dev.ana.spread.space.thunder
+piles:
+- name: sphere
+  title: Which sphere, which moment?
+  show: 2
+  place: after the ball of radius one is heard at the distance three
+  note: '*Draw the sphere around the listener, not around the source.* It grows with the speed of sound. Find the moment
+    at which it first meets the source, and the moment at which it leaves it.'
+  items:
+  - id: dev.ana.spread.space.thunder/further-away
+    marks: {purpose: sound-as-a-mean, capability: apply, about: [ana.spread.space], needs: [], world: space, load: 2, belief: A
+        sound becomes longer on its way.}
+    form: numbers
+    question: In space let $c = 1$, and let $g = 1$ in the ball of radius $1$ around $0$ and $0$ elsewhere. The listener
+      is at the distance $5$. The part of their sphere of radius $t$ in the ball is a cap of height $\frac{1 - (t - 5)^2}{10}$,
+      for $4 \le t \le 6$. How large is $u$?
+    rows:
+    - at $t = 3$
+    - at $t = 5$
+    - at $t = \frac{11}2$
+    - at $t = 7$
+    answer:
+    - '0'
+    - 1/20
+    - 3/80
+    - '0'
+    explanation: The cap has the area $2\pi t\,h$, a part $\frac h{2t}$ of the sphere. So $u = t \cdot \frac h{2t} = \frac
+      h2 = \frac{1 - (t - 5)^2}{20}$. At $t = 3$ the sphere has not reached the ball, and at $t = 7$ it has passed it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadThunder.lean
+      declaration: Arche.Drills.Items.SpreadThunder.further_away
+      scope: To be written.
+  - id: dev.ana.spread.space.thunder/hollow-source
+    marks: {purpose: when-is-it-heard, capability: apply, about: [ana.spread.space], needs: [], world: space, load: 1, belief: In
+        a space that is surrounded by the source the sound goes on.}
+    form: choice
+    question: In space let $c = 1$. The push $g$ is positive between the spheres of radius $2$ and $3$ around $0$, and $0$
+      elsewhere. The listener stands at $0$, in the middle. At which moments do they hear something?
+    options:
+    - From $t = 0$ to $t = 3$
+    - From $t = 2$ to $t = 3$
+    - From $t = 2$ on, for ever
+    - From $t = 2$ to $t = 6$
+    notes:
+    - What lies at the distance $1$ from the listener?
+    - ''
+    - Which places does one hear at $t = 10$?
+    - Which places does one hear at $t = 5$?
+    answer: 1
+    explanation: The sphere of radius $t$ around the listener lies in the source exactly for $2 < t < 3$. Before this it
+      has not reached the source, and after this it has left it. It does not matter that the source is on all sides.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadThunder.lean
+      declaration: Arche.Drills.Items.SpreadThunder.hollow_source
+      scope: To be written.
+- name: plane
+  title: In the plane
+  show: 2
+  place: after the three ways to fade
+  note: '*See the plane from the side.* A sound in the plane is a sound in space whose source is a whole column. Ask for
+    the nearest point of the column, for the furthest one, and how much of it is heard at one moment.'
+  items:
+  - id: dev.ana.spread.space.thunder/long-after
+    marks: {purpose: how-a-push-fades, capability: apply, about: [ana.spread.space, ana.pde.wave], needs: [], world: three
+        spaces, load: 2, belief: A sound gets weaker with time in each space.}
+    form: numbers
+    question: A push with $g \ge 0$ in a small region is over, and a long time has passed. If one waits twice as long again,
+      by which factor has $u$ changed? Give the limit for large $t$, and $0$ if $u$ itself is $0$.
+    rows:
+    - on a line
+    - in the plane
+    - in space
+    answer:
+    - '1'
+    - 1/2
+    - '0'
+    explanation: On the line $u$ stays at $\frac1{2c}\int g$. In the plane the root is about $ct$, so $u$ is about a constant
+      divided by $t$. In space there is silence.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadThunder.lean
+      declaration: Arche.Drills.Items.SpreadThunder.long_after
+      scope: To be written.
+  - id: dev.ana.spread.space.thunder/never-silent
+    marks: {purpose: how-a-push-fades, capability: apply, about: [ana.spread.space], needs: [], world: plane, load: 2, belief: Far
+        away from the source the sound must be over at some time.}
+    form: yesno
+    question: In the plane let $g$ be continuous, $0$ outside of a disc, never negative, and positive at one point at least.
+      Is there a place at which $u$ is $0$ again at some time after the sound has arrived?
+    answer: false
+    explanation: The formula is an integral over the disc of radius $ct$ around the listener, of $g$ divided by a positive
+      root. If the sound has arrived, there are points in the disc where $g$ is positive. The disc only grows. So the integral
+      is positive for all later times.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadThunder.lean
+      declaration: Arche.Drills.Items.SpreadThunder.never_silent
+      scope: To be written.
+- name: dimensions
+  title: Two, or something else?
+  show: 1
+  place: after the equation in n dimensions
+  note: '*One product rule decides.* Differentiate a power of the radius times the average twice. Compare the factor in
+    front of the first derivative with the one that comes from the size of the spheres.'
+  items:
+  - id: dev.ana.spread.space.thunder/what-is-in-the-way
+    marks: {purpose: why-three-dimensions, capability: apply, about: [ana.spread.space], needs: [], world: n dimensions,
+      load: 2, belief: In each dimension a power of the radius turns the averages into a string.}
+    form: numbers
+    question: In $n$ dimensions let $m_{rr} + \frac{n - 1}r\,m_r = m_{tt}$, and let $w = r^k m$ with $k = \frac{n - 1}2$.
+      Then $w_{tt} = w_{rr} + \frac\alpha{r^2}\,w$ with a number $\alpha$. If $\alpha = 0$, it is the equation of a string.
+      What is $\alpha$?
+    rows:
+    - $n = 2$
+    - $n = 3$
+    - $n = 5$
+    answer:
+    - 1/4
+    - '0'
+    - '-2'
+    explanation: By the product rule $w_{rr} = r^k\left(m_{rr} + \frac{2k}r\,m_r + \frac{k(k - 1)}{r^2}\,m\right)$. As $2k
+      = n - 1$, this is $w_{tt} + \frac{k(k - 1)}{r^2}w$. So $\alpha = -k(k - 1)$, with $k = \frac12, 1, 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadThunder.lean
+      declaration: Arche.Drills.Items.SpreadThunder.what_is_in_the_way
+      scope: To be written.

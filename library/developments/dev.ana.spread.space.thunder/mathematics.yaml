@@ -1,0 +1,65 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''A push on a line'', the pause'
+  claim: Let g be 1 on [-1,1] and 0 elsewhere, and u(t) = (1/2) times the integral of g over [3-t,3+t]. Then u(t) = 0 for
+    0 <= t <= 2, u(t) = (t-2)/2 for 2 <= t <= 4, and u(t) = 1 for t >= 4.
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim1.lean
+    declaration: Arche.Developments.SpreadThunder.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''What a listener can know'', the pause, and ''From memory'''
+  claim: For m(r) with continuous second derivative on r > 0, (r^2 m')' = r (r m)''. If m(r,t) has continuous second partial
+    derivatives for r > 0 and (r^2 m_r)_r = (r^2/c^2) m_tt with c > 0, then w = r m satisfies w_tt = c^2 w_rr.
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim2.lean
+    declaration: Arche.Developments.SpreadThunder.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''The listener sits at the wall'', the pause'
+  claim: Let h be even and continuous on R, c > 0, t > 0, and w(r) = (1/2c) times the integral of s h(s) over [r-ct, r+ct].
+    Then w(0) = 0 and w'(0) = t h(ct).
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim3.lean
+    declaration: Arche.Developments.SpreadThunder.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''The listener sits at the wall'', the second pause'
+  claim: Let x in R^3 have |x| = 3, and 2 <= t <= 4. The part of the sphere with centre x and radius t that lies in the
+    closed unit ball around 0 has the share (1-(t-3)^2)/(12 t) of the area of this sphere. For t < 2 and for t > 4 the sphere
+    does not meet the closed unit ball.
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim4.lean
+    declaration: Arche.Developments.SpreadThunder.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''What the beings in the plane hear'', the last pause'
+  claim: Let x in R^2 have |x| = 3 and t > 4. The integral over the unit disc around 0 of 1/(2 pi sqrt(t^2 - |x-y|^2)) dy
+    lies strictly between 1/(2 sqrt(t^2-4)) and 1/(2 sqrt(t^2-16)), and t times it tends to 1/2 for t to infinity.
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim5.lean
+    declaration: Arche.Developments.SpreadThunder.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem 'How long does the thunder last?'
+  claim: The distances from the point (1,0) of the plane to the points (0,h) with 0 <= h <= 3 fill the interval [1, sqrt(10)],
+    and those from (0,0) to the points (s,1) with |s| <= 3/2 fill [1, sqrt(13)/2]. And 6.4 < 3 sqrt(10) - 3 < 6.5, 2.4 <
+    3 sqrt(13)/2 - 3 < 2.5.
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim6.lean
+    declaration: Arche.Developments.SpreadThunder.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'Silent everywhere, and yet more and more'
+  claim: For t > 2 the integral of 4 pi r^2 (1-(t-r)^2)/(4r) over r in [t-1,t+1] is 4 pi t/3.
+  lean:
+    path: lean/Arche/Developments/SpreadThunder/Claim7.lean
+    declaration: Arche.Developments.SpreadThunder.Claim7.certificate
+    scope: To be written.
+    status: open

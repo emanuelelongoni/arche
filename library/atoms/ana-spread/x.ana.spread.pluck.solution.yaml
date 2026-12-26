@@ -12,7 +12,7 @@ body: |-
   *The argument*
 
   *Step 1.* Part (a) holds. The slope of $f$ is $\frac1a$ on $(0,a)$ and $-\frac1{1-a}$ on $(a,1)$. Integrate by parts on both pieces. The terms with $f$ cancel at $a$, and $f=0$ at the ends. So
-  $$b_n=\frac2{n\pi}\int_0^1f'(x)\cos n\pi x\,dx=\frac2{n^2\pi^2}\Bigl(\frac1a+\frac1{1-a}\Bigr)\sin n\pi a,$$
+  $$\begin{aligned}b_n&=\frac2{n\pi}\int_0^1f'(x)\cos n\pi x\,dx\\&=\frac2{n^2\pi^2}\Bigl(\frac1a+\frac1{1-a}\Bigr)\sin n\pi a,\end{aligned}$$
   because $\int_0^a\cos n\pi x\,dx=\frac{\sin n\pi a}{n\pi}$ and $\int_a^1\cos n\pi x\,dx=-\frac{\sin n\pi a}{n\pi}$.
 
   *Step 2.* Part (b) holds. We have $b_n=0$ exactly if $na$ is an integer. For irrational $a$ this never happens, and for $a=\frac pq$ in lowest terms it happens for the multiples of $q$.

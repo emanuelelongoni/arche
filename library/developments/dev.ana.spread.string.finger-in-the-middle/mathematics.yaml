@@ -1,0 +1,67 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''A wall turns a shape round'', the pause on the slope and the paragraph on one point'
+  claim: Let F be the odd function of period 2 that is 3x on [0,1/3] and (3/2)(1-x) on [1/3,1], and u(x,t) = (F(x+t)+F(x-t))/2.
+    For 0 < t < 1/3 and 1/3 - t < x < 1/3 + t, u(x,t) = 1 + (3/4)(x - 1/3) - (9/4)t. The middle u(1/2,t) is 3/4 for 0 <=
+    t <= 1/6, is 3/4 - (9/4)(t - 1/6) for 1/6 <= t <= 5/6, and is -3/4 for 5/6 <= t <= 7/6.
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim1.lean
+    declaration: Arche.Developments.SpreadFinger.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''A wall turns a shape round'', the pause on half a period, and the text before the theorem'
+  claim: 'If F: R -> R is odd with period 2, then u(x,t) = (F(x+t)+F(x-t))/2 satisfies u(0,t) = u(1,t) = 0 and u(x,t+1)
+    = -u(1-x,t) for all x and t.'
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim2.lean
+    declaration: Arche.Developments.SpreadFinger.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Two shapes that run'', the second pause'
+  claim: Let u have continuous second partial derivatives and u_tt = c^2 u_xx with c > 0. Then r = u_t + c u_x satisfies
+    r_t = c r_x, and s -> r(x0 - c s, s) is constant.
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim3.lean
+    declaration: Arche.Developments.SpreadFinger.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''The same motion as a mixture of tones'''
+  claim: For 0 < a < 1 let f be the function on [0,1] that is x/a for x <= a and (1-x)/(1-a) for x >= a, and b_n = 2 sin(n
+    pi a)/(a(1-a) pi^2 n^2). Then f(x) is the sum of the series b_n sin(n pi x), which converges absolutely, and for the
+    odd continuation F of f with period 2 and all x, t in R the sum of b_n cos(n pi t) sin(n pi x) is (F(x+t)+F(x-t))/2.
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim4.lean
+    declaration: Arche.Developments.SpreadFinger.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''What the finger knows'''
+  claim: 'For 0 < a < 1 and each integer n >= 1 the numbers b_n of the claim before satisfy: b_n = 0 if and only if sin(n
+    pi a) = 0. So no n has both sin(n pi a) = 0 and b_n not 0. For a = 1/2, b_n is not 0 exactly for odd n. For each n,
+    sin(n pi/3) = 0 if and only if sin(2 n pi/3) = 0.'
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim5.lean
+    declaration: Arche.Developments.SpreadFinger.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''A drum does not come home'', the pause'
+  claim: There is no real number s different from 0 with cos(sqrt(2) s) = 1 and cos(sqrt(5) s) = 1.
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim6.lean
+    declaration: Arche.Developments.SpreadFinger.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'Only two speeds'
+  claim: Let 0 < a < 1 and F the odd function with period 2 that is x/a on [0,a] and (1-x)/(1-a) on [a,1]. Where F is differentiable
+    at x+t and at x-t, the derivative in t of (F(x+t)+F(x-t))/2 is 0 or 1/(2a(1-a)) or -1/(2a(1-a)). For each x in [0,1]
+    the set of the t in [0,2] for which it is not 0 has the length 4a(1-a)(F(x)+F(1-x)).
+  lean:
+    path: lean/Arche/Developments/SpreadFinger/Claim7.lean
+    declaration: Arche.Developments.SpreadFinger.Claim7.certificate
+    scope: To be written.
+    status: open

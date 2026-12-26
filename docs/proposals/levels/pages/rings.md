@@ -999,7 +999,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
    - *Afterwards the reader can* name for an ideal $(a,b)$ with $a+d=1$ and $ad=bc$ the two pieces $D(a)$ and $D(d)$, and a generator on each
    - *Afterwards the reader can* make examples of such ideals from the equations $a+d=1$ and $ad=bc$
    - *Afterwards the reader can* show with a norm or with a change of sign that one generator is not enough
-   - *Needs* [What can a calculation modulo $2$ say about real numbers?](#local): What generates at a point generates on a neighbourhood.
+   - *Needs* [What can a calculation modulo $2$ say about real numbers?](#local): If a module is finitely generated, then elements that generate it at a point generate it on a neighbourhood.
    - *Needs* [When does a greatest common divisor exist?](#unique-factorisation): Greatest common divisors in a ring with unique factorisation, and why a function made of sine and cosine cannot change its sign exactly once around the circle.
    - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): The functions made of sine and cosine form a domain.
    - *Helped by* [Can an element be put together from fractions?](#spectrum): Elements that agree on the overlaps can be glued. Generators that differ by a unit cannot always.
@@ -1025,7 +1025,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
    - *Opening:* On a clock with six hours the matrix $(3)$ with one entry is equal to its square, since $3\cdot3=9=3$. Is its rank $0$ or $1$? Modulo $2$ it is $1$, and modulo $3$ it is $0$. If a diagonal matrix $E$ has $r$ entries $1$ and the others $0$, then $\det(1+(T-1)E)=T^r$. Here one gets $1+(T-1)3=4+3T$, which is $T$ modulo $2$ and $1$ modulo $3$. So one formula knows both ranks. The two examples of the page on twisted ideals came from such matrices too. What do they all have in common?
    - *Afterwards the reader can* make a matrix with $E^2=E$ diagonal on a neighbourhood of a given point
    - *Afterwards the reader can* find the ranks of such a matrix over $\mathbb Z/n$ from one determinant
-   - *Afterwards the reader can* show by a jump of the rank that a module which is free near every point is not free on finitely many pieces
+   - *Afterwards the reader can* show that a module which is free near every point is not free on finitely many pieces, because in every neighbourhood of one point there are points with another rank
    - *Needs* [What can a calculation modulo $2$ say about real numbers?](#local): A determinant that is not zero at a point is not zero on a neighbourhood.
    - *Needs* [If one generator is enough near every point, is one enough?](#local): Two such matrices that are not diagonal over the whole ring.
    - *Needs* [What may be checked near each point?](#local): Kernels, images and quotients can be formed before or after passing to fractions, and the ring of sequences of zeros and ones.

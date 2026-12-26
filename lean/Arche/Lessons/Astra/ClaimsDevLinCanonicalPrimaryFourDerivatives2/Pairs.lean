@@ -29,4 +29,25 @@ theorem two_parts :
     refine ⟨?_,?_,?_⟩ <;> ext i <;> fin_cases i <;>
       norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
+theorem hundredth_power :
+    let A : Mat := !![0,1;-1,2]
+    (A - 1)^2 = 0 ∧ A^100 = !![-99,100;-100,101] := by
+  intro A
+  have formula (n : ℕ) :
+      A^n = !![1-(n : ℝ), (n : ℝ); -(n : ℝ),1+(n : ℝ)] := by
+    induction n with
+    | zero =>
+      ext i j
+      fin_cases i <;> fin_cases j <;> norm_num [Matrix.one_apply]
+    | succ n ih =>
+      rw [pow_succ, ih]
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        norm_num [A, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A, sq, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  · rw [formula]
+    norm_num
+
 end Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Pairs

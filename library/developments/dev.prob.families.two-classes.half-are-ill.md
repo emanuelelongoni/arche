@@ -98,7 +98,7 @@ Let the densities in the two classes be $e^{\eta_1 \cdot T(x) - A(\eta_1)}$ and 
 (b) If only a part of all individuals enters a study, one of the class $c$ with the chance $s_c > 0$, whatever $x$ is, then in the study the same holds with the same $b$, and with $a + \ln\frac{s_1}{s_0}$ in place of $a$.
 :::
 
-So a study with chosen proportions can find $b$, and it cannot find $a$, unless it knows $\frac{s_1}{s_0}$. In the picture the wrong proportions *shift the curve to the side*. How steep it is depends only on how different the two groups are.
+So a study with chosen proportions can find $b$, as long as different numbers $a$ and $b$ give different curves. (If $T$ is constant, they do not.) It cannot find $a$, unless it knows $\frac{s_1}{s_0}$. In the picture the wrong proportions *shift the curve to the side*. How steep it is depends only on how different the two groups are.
 
 If one knows from somewhere else how common the illness is, one can shift the curve back.
 

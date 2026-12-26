@@ -18,7 +18,7 @@ Now there is an answer. Is the chance that $N \le 61$ about one half, about nine
 
 ## Weigh every box again
 
-Before the draw each size $N$ has [the same weight][^before] $\frac{1}{71}$. Now look how well each size explains what has happened. If the box holds $N$ tickets, a given set of four has the chance $1 : \binom N4$. For $N = 30$ this is $\frac{1}{27405}$, and for $N = 100$ it is $\frac{1}{3921225}$, which is $143$ times smaller. So a small box explains the draw much better.
+Before the draw each size $N$ has [the same weight][^before] $\frac{1}{71}$. Now look how well each size explains what has happened. If the box holds $N$ tickets, a given set of four has the chance $1 : \binom N4$. For $N = 30$ this is $\frac{1}{27405}$, and for $N = 100$ it is $\frac{1}{3921225}$, which is about $143$ times smaller. So a small box explains the draw much better.
 
 [^before]: ![before]
   Above each size its weight: before the draw as a line, and after the draw as bars. The sum is $1$ both times.
@@ -95,19 +95,19 @@ By the factor $R_n = \frac{p_\theta(X_1) \cdots p_\theta(X_n)}{p_{\theta_0}(X_1)
 
 [^root]: The mean of $\sqrt{R_n}$ is $\rho^n$ with a number $\rho < 1$. See [What do very many observations tell?](/read/dev.prob.statistics.glivenko.staircase)
 
-So each wrong law loses its duel with the true one, however the weights were at the beginning. There are only finitely many duels.
+So each wrong law loses its duel with the true one, whatever positive weights they had at the beginning. There are only finitely many duels.
 
 :::atom prob.statistics.bayes-consistent | The posterior finds the truth
 Let finitely many laws be given. One of them is the true one, and all the others differ from it. If the true law has a positive weight at the beginning, then its weight after $n$ independent observations tends to $1$, with the chance $1$.
 :::
 
-There is one beginning that cannot be repaired. If the true law has the weight $0$, it has the weight $0$ for ever, since $0$ times something is $0$. *Whoever excludes a possibility at the start will not learn from any data that it is true.*
+There is one beginning that cannot be repaired. If the true law has the weight $0$, it keeps the weight $0$ as long as the new weights are defined, since $0$ times something is $0$. *Whoever excludes a possibility at the start will not learn from any data that it is true.*
 
 ## Somebody who does not believe in parameters
 
 What is the number $\theta$ of a coin? Nobody has ever seen it. One sees only heads and tails. A strict person might say: "I give chances only to things that can be observed. I know nothing about this coin except that the order of the results tells nothing. Heads, heads, tails is for me as likely as tails, heads, heads."
 
-A sequence of results $X_1, X_2, \dots$ with the values $1$ and $0$ is called *exchangeable* if each finite list of values has the same chance as every rearrangement of it. This is all that the strict person says. Independent tosses have this property, but it is much weaker.
+A sequence of results $X_1, X_2, \dots$ with the values $1$ and $0$ is called *exchangeable* if each finite list of values has the same chance as every rearrangement of it. This is all that the strict person says. Independent tosses of one coin have this property, but it is much weaker.
 
 :::pause
 Let $M_n$ be the share of ones among the first $n$ results. Let $a$ be the mean of $X_1$ and $b$ the mean of $X_1X_2$. Calculate the mean of $(M_1 - M_2)^2$, and guess what the mean of $(M_m - M_n)^2$ is for $m \le n$.
@@ -208,5 +208,5 @@ For (c) compare the quotients $\frac{\pi'(\theta)}{\pi(\theta)}$.
 
 (c) $L * \pi = \pi$ means that $L(\theta)\pi(\theta)$ is a constant multiple of $\pi(\theta)$, so $L$ is constant. This holds for each $\pi$. For $\pi, \pi' \in B$ the function $\frac{\pi'}{\pi}$ carries $\pi$ to $\pi'$. If $K$ and $L$ both do, then $L^{-1}K$ fixes $\pi$, so it is constant.
 
-(d) It is a piece of evidence: the chances of an observation for all $\theta$, up to a common factor. The difference between two beliefs is always exactly one such piece. The group acts freely and transitively, so no point of $B$ is distinguished by the action. *One can say what the data add. Where to begin, the group does not say.* The even law is singled out only if one also asks that the names of the parameters may be exchanged.
+(d) It is a piece of evidence: the chances of an observation for all $\theta$, up to a common factor. The difference between two beliefs is always exactly one such piece. The group $G/C$ acts so that any law can be carried to any other one. So for $m \ge 2$ no point of $B$ is distinguished by the action. *One can say what the data add. Where to begin, the group does not say.* The even law is singled out only if one also asks that the names of the parameters may be exchanged.
 :::

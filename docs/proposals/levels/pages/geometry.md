@@ -231,7 +231,7 @@ Three points of the plane are their mean plus the corners of two equilateral tri
    - *Leads to* [Where should three towns dig one well?](#triangle): Three times the size of the larger part is a length of roads.
    - *Leads to* [How does one make any polygon regular?](#triangle): The same for polygons with more corners.
    - *Leads to* [What is the same in every Fourier transform?](analysis.md#fourier-transform): The two parts and the mean are the Fourier transform of a function on the group with three elements. For this group the theorem of Peter and Weyl there gives the sum of the squares, hence the sum of the squares of the distances from the mean, and from it part (b) follows.
-   - *Leads to* [Why must cubic equations with real roots pass through complex numbers?](fields.md#radicals): The three solutions of a cubic equation are three points of the plane, and the known formula finds them as the mean plus these two parts, as geo.shapes.ellipse shows. For three different real solutions the parts are not real.
+   - *Leads to* [What can real root signs do if all roots are real?](fields.md#radicals): The three solutions of a cubic equation are three points of the plane, and the known formula finds them as the mean plus these two parts, as geo.shapes.ellipse shows. For three different real solutions the parts are not real.
    - *For the writer:* This is the first page of the inquiry that calculates with complex numbers, and no earlier reading teaches them. So it says what they are for the plane, in half a page. A point is a number $x+iy$, adding adds arrows, multiplying by a number of absolute value 1 is a turn about zero, and the conjugate is the mirror image. The turn by a third of a full turn is $\omega$, and $1+\omega+\omega^2=0$, because the turn leaves the sum of the three arrows as it is, and it leaves only zero in place. The wrong turn is to look for one equilateral triangle that is nearest and to expect the rest to have no form. The rest is the second triangle. Let the reader find the two parts by asking which combination of $a,b,c$ vanishes for an equilateral triangle. The proof that teaches most is that of geo.shapes.parts. Show Step 2, the length of one side, since the next readings use it, and then Step 3, where the mixed terms cancel and only the two sizes are left. Then prove Napoleon's theorem again in one line, with the remark after that proof. The picture is a scalene triangle and its two parts, with the three pairs of arrows that are added. As a problem let the reader find the parts of the triangle $1,\ i,\ -1$, and check the area with them.
 7. **Where should three towns dig one well?** 2 atoms.
    - *Answer:* Where the three roads make equal angles, if no angle of the triangle reaches $120°$, and otherwise in the town at the large angle. The proof does not search. It turns two of the three arrows by $120°$ and $240°$, adds all three, and the place of the well drops out. What remains is a lower bound, three times the size of the larger equilateral part. If no angle is larger than $120°$, there is one place where nothing is lost, and this is the best. Otherwise something is lost everywhere, and least in the town.
@@ -303,7 +303,7 @@ Three points of the plane are their mean plus the corners of two equilateral tri
    - *Needs* [How much of a map must one know to know all of it?](#affine): The affine map that carries one triangle to another.
    - *Needs* [Why do distances, cones and equations give the same curves?](#conics): An ellipse by its axes and by its foci.
    - *Helped by* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first): The derivative of a polynomial, here with complex numbers and only as a rule of calculation.
-   - *Leads to* [Why must cubic equations with real roots pass through complex numbers?](fields.md#radicals): If the three zeros are real and different, the triangle is flat and the two parts are not real, but conjugate to each other. So the formula goes through complex numbers although the answer is real. For an irreducible cubic with rational coefficients this cannot be avoided, and that is a theorem there.
+   - *Leads to* [What can real root signs do if all roots are real?](fields.md#radicals): If the three zeros are real and different, the triangle is flat and the two parts are not real, but conjugate to each other. So the formula goes through complex numbers although the answer is real. For an irreducible cubic with rational coefficients this cannot be avoided, and that is a theorem there.
    - *Leads to* [Where do the roots of the derivative lie?](rings.md#real-roots): For every polynomial of degree at least 2 the zeros of the derivative lie in the convex hull of its zeros. For three zeros one knows the place.
    - Joins: [What is a conic?](#conics) · [How does one tell whether a polynomial factors?](rings.md#polynomials)
    - *For the writer:* The wrong turn is that the ellipse needs calculus or a search for tangents. An affine map carries a circle in an equilateral triangle to it, and midpoints and tangents go along. The proof that teaches most is Step 3 of geo.shapes.ellipse.proof, where a sum of two turning arrows becomes a cosine and a sine. The two arrows turn in opposite directions, and this is a picture of its own, two wheels that draw an ellipse. A triangle with a double focus is equilateral. The statement says that this ellipse touches the sides at their midpoints. It does not say that it is the only one. The theorem on zeros of derivatives in general is ring.roots.gauss-lucas; quote it. For the first ability turn $P$ by an angle and $Q$ by the same angle backwards. The sizes and the product stay, so the ellipse stays, and the triangle slides around it. As a problem let the reader solve $z^3-9z-28=0$ with $P=1$ and $Q=3$, and draw its triangle and its ellipse.
@@ -659,7 +659,7 @@ Curvature, seen from outside and from inside.
 3. **What do neighbouring geodesics do?** 3 atoms.
    - *Needs, traced:* [What is a straight path, and when is it shortest?](#inside-surface) · [What does carrying a direction round a loop do to it?](#riemannian) · [When can every two points be joined?](#riemannian)
 4. **What does curvature say about the whole space?** 5 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does carrying a direction round a loop do to it?](#riemannian) · [What do neighbouring geodesics do?](#riemannian) · [When can every two points be joined?](#riemannian)
+   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does a loop do to the points above it?](topology.md#coverings) · [What does carrying a direction round a loop do to it?](#riemannian) · [What do neighbouring geodesics do?](#riemannian) · [When can every two points be joined?](#riemannian)
 5. **What can be heard of a shape?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What is a weak derivative worth?](analysis.md#distributions) · [When does a weak solution exist?](analysis.md#distributions) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform)
 
@@ -670,7 +670,7 @@ Curvature, seen from outside and from inside.
 1. **What does the hyperbolic plane look like from inside?** 4 atoms.
    - *Needs, traced:* [How does a number know that four points lie on a circle?](#circles)
 2. **What do angles determine?** 4 atoms.
-   - *Needs, traced:* [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic)
 3. **What are its motions?** 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
 4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
@@ -839,11 +839,11 @@ In a space of dimension $n$, for at least $n+1$ sets, it is enough that any $n+1
 ### Which shape encloses the most?
 
 1. **Why the circle?** 3 atoms.
-   - *Needs, traced:* [What do the shares know about smoothness?](analysis.md#fourier-series) · [Can a function hide from all waves?](analysis.md#fourier-series) · [What do needles know about length?](#isoperimetric) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What do the shares know about smoothness?](analysis.md#fourier-series) · [Can a function hide from all waves?](analysis.md#fourier-series) · [What do needles know about length?](#isoperimetric)
 2. **Why the ball?** 5 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 3. **What do needles know about length?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [May one integrate in either order?](analysis.md#limit-integral) · [What if one cuts the values and not the domain?](analysis.md#limit-integral)
 
 <a id="high-dim"></a>
 
@@ -858,7 +858,7 @@ In a space of dimension $n$, for at least $n+1$ sets, it is enough that any $n+1
 ### How tightly can balls be packed?
 
 1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
 2. **Which lattices are best?** 5 atoms.
 
 ## Equations
@@ -907,7 +907,7 @@ Shapes given by polynomials.
 1. **What does one complex coordinate force on a surface?** 4 atoms.
    - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
 2. **What does counting branch points give?** 5 atoms.
-   - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+   - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What does a loop do to the points above it?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 3. **What corrects the first count of functions with given poles?** 3 atoms.
    - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 4. **Which points can be the zeros and poles of one function?** 2 atoms.
@@ -924,7 +924,7 @@ Shapes given by polynomials.
 3. **What replaces Hausdorff and compact?** 2 atoms.
    - *Needs, traced:* [What is an integral element?](rings.md#integral) · [Which primes lie over a given one?](rings.md#integral) · [What may be checked near each point?](rings.md#local) · [What is an affine scheme?](#schemes) · [What is a scheme known by?](#schemes) · [What do many coprime ideals give?](rings.md#split-ring)
 4. **What does $\operatorname{Spec} \mathbb{Z}$ know about primes and curves?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What do modules over such a ring look like?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [Which primes lie over a given one?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What does counting branch points give?](#riemann-surfaces) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one tell two surfaces apart?](topology.md#surfaces) · [How is a surface cut open and sewn up?](topology.md#surfaces) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
+   - *Needs, traced:* [What does a loop do to the points above it?](topology.md#coverings) · [What do modules over such a ring look like?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [Which primes lie over a given one?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What does counting branch points give?](#riemann-surfaces) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one tell two surfaces apart?](topology.md#surfaces) · [How is a surface cut open and sewn up?](topology.md#surfaces) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
    - Joins: [When is every ideal a product of primes?](rings.md#dedekind) · [What happens to the primes when the ring is enlarged?](rings.md#integral) · [How many functions have only the poles one allows?](#riemann-surfaces)
 
 <a id="tropical"></a>
@@ -956,7 +956,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### Which form represents a hole best?
 
 1. **Why does every class contain exactly one harmonic form?** 1 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [Where does what is lost go?](algebra.md#exact) · [When do local choices give one choice for the whole space?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What can integrals of differential forms detect?](topology.md#cohomology) · [Where does what is lost go?](algebra.md#exact) · [When do local choices give one choice for the whole space?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology)
    - *Missing, statement:* Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form. The method of the nearest point, for cohomology.
 2. **How do complex coordinates split the holes?** 1 atoms.
    - *Needs, traced:* [When do families of functions have limits?](analysis.md#conformal) · [What does a circle know about its inside?](analysis.md#holomorphic)
@@ -989,5 +989,5 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### What do solutions modulo $p$ know about the complex solutions?
 
 1. **How can one count points by a trace?** 2 atoms.
-   - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [How many points are there modulo a prime?](numbers.md#elliptic-curves) · [What does counting branch points give?](#riemann-surfaces)
+   - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What does a loop do to the points above it?](topology.md#coverings) · [How many points are there modulo a prime?](numbers.md#elliptic-curves) · [What does counting branch points give?](#riemann-surfaces)
    - *Missing, statement:* The Weil conjectures for curves: rationality, functional equation and the bound for the zeros of the zeta function. Proved for elliptic curves here; the general case may have to be quoted.

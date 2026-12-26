@@ -1,0 +1,26 @@
+id: x.ana.orbit-means.positive-share
+kind: problem
+cluster: ana-orbit-means
+status: draft
+title: Not only again, but often
+gist: Almost every point of a region comes back to it. For what share of the time is it there?
+body: |-
+  Let $T$ preserve the measure $\mu$ with $\mu(X)=1$, and let $A$ be measurable. For $x\in X$ let $a_n(x)$ be the number of the $i$ with $0\le i<n$ and $T^i(x)\in A$. By the pointwise ergodic theorem $\frac{a_n(x)}n$ converges for almost every $x$.
+
+  (a) Let $Z$ be the set of the points $x$ with $\frac{a_n(x)}n\to0$. Show that $T^{-1}(Z)=Z$.
+
+  (b) Show that $\mu(A\cap Z)=0$. So almost every point of $A$ spends a positive share of its time in $A$.
+
+  (c) Why does this contain the theorem that almost every point of $A$ returns to $A$ infinitely often?
+
+  (d) Is there a number $c>0$ that depends only on $\mu(A)$ such that the limit is at least $c$ for almost every point of $A$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+cue: hinted
+difficulty:
+- idea

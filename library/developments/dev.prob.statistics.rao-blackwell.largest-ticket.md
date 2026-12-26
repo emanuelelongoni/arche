@@ -109,7 +109,7 @@ $$1 \le \operatorname{Var}(S) \cdot I(\theta) .$$
 
 [^cauchy]: For random numbers $A$ and $B$ the square of the mean of $AB$ is at most the mean of $A^2$ times the mean of $B^2$. It is the statement that a cosine is at most $1$, in a space where the inner product is a mean.
 
-*So no unbiased rule has a variance below $\frac{1}{I(\theta)}$.* For independent observations the chances are multiplied, so the scores are added. They have the mean $0$ and are independent, so the products have the mean $0$, and [the information is added][^add]. For $n$ tosses it is $\frac{n}{\theta(1-\theta)}$. The share of heads has exactly the smallest possible variance, and the search is over.
+*So no unbiased rule has a variance below $\frac{1}{I(\theta)}$.* For independent observations the chances are multiplied, so the scores are added. They have the mean $0$ and are independent, so the products have the mean $0$, and [the information is added][^add]. For $n$ tosses it is $\frac{n}{\theta(1-\theta)}$. The share of heads has exactly the smallest variance that an unbiased rule can have, and the search is over.
 
 [^add]: The word fits: twice as many independent observations contain twice as much information.
 
@@ -121,7 +121,7 @@ Let the chances or densities $p_\theta(x)$ be differentiable in $\theta$ on an o
 
 ## The tickets do not obey
 
-With $n$ tosses the smallest variance falls like $\frac1n$. Now go back to the box, and draw $n$ tickets. The variance of the good rule is $\frac{(N+1)(N-n)}{n(n+2)}$. If $n$ is large, and $N$ is much larger still, this falls like $\frac{1}{n^2}$. How can this be?
+With $n$ tosses the smallest variance falls like $\frac1n$. Now go back to the box, and draw $n$ tickets. The variance of the good rule is $\frac{(N+1)(N-n)}{n(n+2)}$. If $n$ is large, and $N$ is much larger still, this is nearly $\frac{N^2}{n^2}$. For a fixed large box it falls like $\frac{1}{n^2}$, as long as $n$ is small beside $N$. How can this be?
 
 :::pause
 Which assumption of the theorem does a box with an unknown last number violate? Think of the continuous version too: numbers that are spread evenly from $0$ to an unknown $\theta$.
@@ -137,7 +137,7 @@ For $n$ independent numbers that are spread evenly from $0$ to $\theta$, the rul
 ## Must one be right on average?
 
 :::pause no
-In an hour a telephone rings $X$ times, where $X$ has [the Poisson law][^poisson] with an unknown mean $\lambda$. We want to know the chance $e^{-2\lambda}$ that the next two hours are quiet. It can be shown that there is exactly one unbiased rule: say $1$ if $X$ is even, and $-1$ if $X$ is odd. Is it a good rule?
+In an hour a telephone rings $X$ times, where $X$ has [the Poisson law][^poisson] with an unknown mean $\lambda > 0$. The numbers of calls in different hours are independent and have the same law. We want to know the chance $e^{-2\lambda}$ that the next two hours are quiet. It can be shown that exactly one rule that uses only $X$ is unbiased: say $1$ if $X$ is even, and $-1$ if $X$ is odd. Is it a good rule?
 +++
 It is absurd. If the telephone rang three times, it says that the chance is $-1$. If it rang a hundred times, it says that silence is certain. Say $0$ in place of $-1$, and the rule is better for every $\lambda$, though it is no longer right on average.
 :::

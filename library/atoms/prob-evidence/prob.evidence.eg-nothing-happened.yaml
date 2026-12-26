@@ -3,8 +3,8 @@ kind: example
 cluster: prob-evidence
 status: draft
 title: It never happened in a hundred trials
-gist: Even if an event has not been seen in many trials, its chance need not be zero, and one can say how large it
-  may still be.
+gist: Even if an event has not been seen in many trials, its chance need not be zero, and one can say how large
+  it may still be.
 body: |-
   In $n$ independent trials, each with the same unknown chance $\theta\in[0,1]$ of a failure, there was no failure. What can be said about $\theta$?
 
@@ -38,3 +38,9 @@ parts:
   title: A rule for the head
 - id: what-it-does-not-say
   title: What it does not say
+lean:
+  path: lean/Arche/Lessons/Astra/ProbEvidence4/NoFailures.lean
+  declaration: Arche.Lessons.Astra.ProbEvidence4.NoFailures.certificate
+  scope: For positive trial count and 0 < α < 1 proves lower-tail p-value validity, confidence coverage, the half-open
+    interval for zero failures, logarithmic and rule-of-three bounds and both numerical examples with strict decimal
+    bounds.

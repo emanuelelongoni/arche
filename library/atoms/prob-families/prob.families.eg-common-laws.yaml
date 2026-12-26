@@ -3,8 +3,8 @@ kind: example
 cluster: prob-families
 status: draft
 title: Four laws in one form
-gist: The laws of coins, of rare events, of measurements and of waiting times differ only in the measure and in the
-  normalising function.
+gist: The laws of coins, of rare events, of measurements and of waiting times differ only in the measure and in
+  the normalising function.
 body: |-
   Each line is an exponential family with $d=1$. The parameter in the first column is the usual one.
 
@@ -19,7 +19,7 @@ body: |-
 
   *Two parameters*
 
-  All normal laws together form a family with $d=2$ and $T(x)=(x,x^2)$. With the length as $\mu$ the exponent $-\frac{(x-m)^2}{2s^2}$ gives $\eta=\bigl(\frac m{s^2},-\frac1{2s^2}\bigr)$. So for normal observations one needs to keep only the sum and the sum of the squares.
+  All normal laws with a positive variance $s^2$ together form a family with $d=2$ and $T(x)=(x,x^2)$. With the length as $\mu$ the exponent $-\frac{(x-m)^2}{2s^2}$ gives $\eta=\bigl(\frac m{s^2},-\frac1{2s^2}\bigr)$. So for normal observations one needs to keep only the sum and the sum of the squares.
 
   *One that does not belong*
 
@@ -37,3 +37,9 @@ parts:
   title: Two parameters
 - id: one-that-does-not-belong
   title: One that does not belong
+lean:
+  path: lean/Arche/Lessons/Astra/ProbFamilies4/Common.lean
+  declaration: Arche.Lessons.Astra.ProbFamilies4.Common.common_laws
+  scope: Four scalar density laws with exact domains and log partitions. General Gaussian with positive variance,
+    exact parameter image and sample factorization. Uniform laws with different endpoints cannot share any such
+    family.

@@ -8,7 +8,7 @@ mathematics: dev.prob.evidence.duality.behind-a-curtain/mathematics.yaml
 assumes: []
 ---
 
-Somebody thinks of a number and does not tell you which. Behind a curtain two fair coins are tossed. For each coin you are told a result: the number plus $1$ if the coin shows heads, and the number minus $1$ if it shows tails.
+Somebody thinks of a number and does not tell you which. Behind a curtain two fair coins are tossed, independently. For each coin you are told a result: the number plus $1$ if the coin shows heads, and the number minus $1$ if it shows tails.
 
 If you hear $7$ and $9$, [the number is $8$][^middle]. If you hear $9$ twice, it can be $8$ or $10$. In such a case you always guess the smaller one, here $8$.
 
@@ -32,7 +32,7 @@ The coins can fall in four ways, and they are equally likely:
 | heads, heads | twice the number plus $1$ | right |
 | tails, tails | twice the number minus $1$ | wrong |
 
-So three quarters is correct as a statement about the method. But if you have heard $7$ and $9$, you are not three quarters sure. You are completely sure. And if you have heard $9$ and $9$, you know that one of the last two rows has happened, and nothing speaks for one more than for the other.
+So three quarters is correct as a statement about the method. But if you have heard $7$ and $9$, you are not three quarters sure. You are completely sure. And if you have heard $9$ and $9$, you know that the number is $8$ or $10$. Each of the two gives this pair with the chance $\frac14$, so the pair does not prefer one of them.
 
 *A chance that is correct before the data are seen need not fit the data that have come.*
 
@@ -197,7 +197,7 @@ Let $K$ be the number of observations below $m$. Which law does it have, and whi
 
 (b) One needs $\frac{1+n}{2^{n-1}} \le 0.05$. For $n = 8$ it is $\frac{9}{128} \approx 0.07$, and for $n = 9$ it is $\frac{10}{256} \approx 0.04$. For larger $n$ it becomes smaller. So $n = 9$.
 
-(c) The interval becomes longer with each new observation, and never shorter. With a thousand observations it reaches from one extreme to the other. One can cut off very many observations at both ends and still keep the level $0.95$. Then the interval becomes shorter with more data.
+(c) The interval never becomes shorter with a new observation, and it becomes longer whenever a new extreme appears. With a thousand observations it reaches from one extreme to the other. One can cut off very many observations at both ends and still keep the level $0.95$. This gives a shorter interval for the same data. If the median is unique, and the parts that remain on both sides of the middle become a smaller and smaller share of the data, then the ends come together at the median.
 :::
 
 :::write rows-and-columns proof | Rows and columns without chances

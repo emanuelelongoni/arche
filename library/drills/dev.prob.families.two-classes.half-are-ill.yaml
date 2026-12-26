@@ -24,10 +24,10 @@ piles:
       without, so the chance is $\frac38$. A chance of $\frac{1}{11}$ has the odds $\frac{1}{10}$. Multiplied by $5$ they
       are $\frac12$, and the chance is $\frac13$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAreIll.lean
-      declaration: Arche.Drills.Items.HalfAreIll.odds_and_back
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesTwoClassesHalfAreIll2/Odds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesTwoClassesHalfAreIll2.Odds.conversions
+      scope: "Both inverse identities on the probability and finite odds domains, and all three conversions."
   - id: dev.prob.families.two-classes.half-are-ill/quotient-of-odds
     marks: {purpose: calculate-odds-ratio, capability: apply, about: [prob.families.two-classes, x.prob.families.four-numbers],
       needs: [], world: a study with 250 persons, load: 1, belief: The quotient of the odds depends on how many healthy
@@ -45,12 +45,12 @@ piles:
     - 8/3
     explanation: The exposed are $20$ ill and $40$ healthy persons, with the odds $\frac12$. The others are $30$ ill and
       $160$ healthy persons, with the odds $\frac{3}{16}$. The quotient is $\frac12 \cdot \frac{16}{3} = \frac83$. Only
-      this last number is also an estimate for everybody, if nobody was chosen because of the exposure.
+      this last number is also an estimate for everybody, if within each of the two classes the choice had nothing to do with the exposure.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAreIll.lean
-      declaration: Arche.Drills.Items.HalfAreIll.quotient_of_odds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesTwoClassesHalfAreIll2/Odds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesTwoClassesHalfAreIll2.Odds.quotient
+      scope: "Odds for both rows and their quotient, invariance under positive class weights, and changes of individual odds. No assertion of unbiasedness."
 - name: curve
   title: What moves, and what stays?
   show: 2
@@ -78,10 +78,10 @@ piles:
       For the coins the quotient is $\left(\frac{1-\theta_1}{1-\theta_0}\right)^x\frac{\theta_1}{\theta_0}$, so $q = \frac34
       : \frac12 = \frac32$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAreIll.lean
-      declaration: Arche.Drills.Items.HalfAreIll.slope_between_two_laws
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesTwoClassesHalfAreIll2/Slopes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesTwoClassesHalfAreIll2.Slopes.slope_between_two_laws
+      scope: "Unique logistic slopes under equal priors for both Gaussian density pairs and the unique exponential of the slope for geometric masses."
   - id: dev.prob.families.two-classes.half-are-ill/what-carries-over
     marks: {purpose: what-carries-over, capability: explain, about: [prob.families.two-classes], needs: [], world: a chosen
         sample, load: 2, belief: Nothing from a study with wrong proportions is true for everybody.}
@@ -106,7 +106,7 @@ piles:
       and with it the factor $e^b$ by which the odds grow if $x$ grows by $1$. The place where the chance is $\frac12$ is
       $-\frac{a}{b}$, and it moves. A chance itself changes with the odds.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/HalfAreIll.lean
-      declaration: Arche.Drills.Items.HalfAreIll.what_carries_over
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbFamiliesTwoClassesHalfAreIll2/Shift.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbFamiliesTwoClassesHalfAreIll2.Shift.what_carries_over
+      scope: "Class-only selection with ratio 1000, population and study sigmoid curves on the real line, both midpoints, unit-step odds factor and constant case."

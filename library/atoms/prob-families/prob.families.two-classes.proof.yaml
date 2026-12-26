@@ -15,7 +15,11 @@ body: |-
   $$\frac\pi{1-\pi}\cdot\frac{e^{\eta_1\cdot T(x)-A(\eta_1)}}{e^{\eta_0\cdot T(x)-A(\eta_0)}},$$
   and their logarithm is $a+b\cdot T(x)$.
 
-  *Step 2.* Part (b) holds.  In the study the shares of the classes are proportional to $\pi s_1$ and $(1-\pi)s_0$. Within a class the entry does not depend on $X$, so the law of $X$ given the class is still $P_{\eta_c}$. The first step applies with the new odds $\frac{\pi s_1}{(1-\pi)s_0}$ in place of $\frac\pi{1-\pi}$. $\blacksquare$
+  *Step 2.* Part (b) holds.  In the study the shares of the classes are proportional to $\pi s_1$ and $(1-\pi)s_0$. Within a class the entry does not depend on $X$, so the law of $X$ given the class is still $P_{\eta_c}$. The first step applies with the new odds $\frac{\pi s_1}{(1-\pi)s_0}$ in place of $\frac\pi{1-\pi}$.
+
+  *Step 3.* Part (c) holds.  All densities of the family are positive, so the law of the class and the observation in the study determines the chance of the class $1$ given $X=x$ for $\mu$-almost every $x$. Suppose that $\sigma(a'+b\cdot T)=\sigma(u+v\cdot T)$ holds $\mu$-almost everywhere. The function $\sigma$ is strictly increasing, so $(a'-u)+(b-v)\cdot T=0$ almost everywhere, and by the assumption $u=a'$ and $v=b$. For the second claim let $r>0$ be so small that
+  $$s_1^*=\frac{r\pi s_1}{\pi^*}\qquad\text{and}\qquad s_0^*=\frac{r(1-\pi)s_0}{1-\pi^*}$$
+  are at most $1$. In the study the shares of the two classes are proportional to $\pi^*s_1^*$ and $(1-\pi^*)s_0^*$, and so to $\pi s_1$ and $(1-\pi)s_0$ as before. The laws within the classes are the same too. But the number $a$ of the population changes with $\pi^*$, because $\ln\frac{\pi^*}{1-\pi^*}$ does. $\blacksquare$
 source:
   path: docs/proposals/coverage/README.md
   original: true
@@ -42,6 +46,11 @@ steps:
   title: Another share of the classes
   after:
   - s1
+- id: s3
+  output: Part (c) holds.
+  title: What the study determines
+  after:
+  - s2
 hypotheses:
 - hypothesis: Both laws belong to one exponential family
   used_in:
@@ -49,3 +58,7 @@ hypotheses:
 - hypothesis: Within a class the entry into the study does not depend on the observation
   used_in:
   - s2
+  - s3
+- hypothesis: No linear combination of T and the constant one vanishes almost everywhere, except the trivial one
+  used_in:
+  - s3

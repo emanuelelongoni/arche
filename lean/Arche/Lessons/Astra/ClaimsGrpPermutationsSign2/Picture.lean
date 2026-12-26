@@ -87,9 +87,12 @@ lemma geometry (l : List Row) (hl : valid l) :
     rw [eq]
     ring
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1200000 in
 theorem picture : (type_of% discrete) ∧ (∀ l ∈ [left,right], valid l) ∧ (type_of% geometry) := by
   refine ⟨discrete,?_,geometry⟩
-  unfold valid
-  decide
+  intro l hl
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hl
+  rcases hl with rfl|rfl <;> unfold valid <;> decide +kernel
 
 end Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Picture

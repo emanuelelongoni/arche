@@ -164,6 +164,36 @@ lemma powers {b : ℕ} (hb : 0 < b) :
         intro hd
         exact product S (hx (dvd_of_mul_right_dvd hd)) (hy (dvd_of_mul_left_dvd hd)) hxy
     exact aux b dvd_rfl
+lemma example_bad : 3 ∈ D (⟨zmultiples (2/3),by
+    intro h
+    have e : (2/3 : ℚ) ∈ zmultiples (2/3) := mem_zmultiples _
+    rw [h,mem_bot] at e
+    norm_num at e⟩ : Groups) ∧ (1/3 : ℚ) ∉ zmultiples (2/3) := by
+  refine ⟨⟨2,by decide,by decide,?_⟩,?_⟩
+  · simp
+  · rintro ⟨k,hk⟩
+    dsimp only at hk
+    rw [zsmul_eq_mul] at hk
+    have : k*2 = 1 := by exact_mod_cast (show (k : ℚ)*2 = 1 by linarith)
+    omega
+
+theorem certificate :
+    IsLeast {n : ℕ | 0 < n ∧ (n : ℚ) ∈ S.val} (z S) ∧
+    (∀ n : ℤ, (n : ℚ) ∈ S.val ↔ (z S : ℤ) ∣ n) ∧
+    (∀ d : ℕ, ∀ a ∈ N S d, (a : ℚ) ∈ S.val ∧ (z S : ℤ) ∣ a) ∧
+    (∀ d ∈ D S, Nat.Coprime (z S) d ∧ (z S : ℚ)/d ∈ S.val ∧
+      N S d = {a | ∃ q : ℤ, q.natAbs.Coprime d ∧ a = q*z S}) ∧
+    (∀ x : ℚ, (x ∈ S.val ↔ ∃ d ∈ D S, ∃ q : ℤ, q.natAbs.Coprime d ∧ x = (q : ℚ)*z S/d) ∧
+      (x ∈ S.val ↔ ∃ d ∈ D S, ∃ q : ℤ, x = (q : ℚ)*z S/d)) ∧
+    1 ∈ D S ∧ (∀ b ∈ D S, ∀ d, d ∣ b → d ∈ D S) ∧
+    (∀ b ∈ D S, ∀ c ∈ D S, b.lcm c ∈ D S ∧ (b.Coprime c → b*c ∈ D S)) ∧
+    (∀ b : ℕ, b > 0 → (b ∈ D S ↔ ∀ p : ℕ, Nat.Prime p → p ∣ b → p^(b.factorization p) ∈ D S)) ∧
+    (1/3 : ℚ) ∉ zmultiples (2/3) := by
+  exact ⟨⟨⟨positive S,member S⟩,fun _ h => least S h.1 h.2⟩, integers S,
+    fun _ _ h => ⟨(numerator S h).1,(numerator S h).2.1⟩,
+    fun _ h => ⟨coprime S h,small S h,numerators S h⟩,sets S,oneD S,
+    fun _ h _ => divisor S h,fun _ hb _ hc => ⟨lcm S hb hc,product S hb hc⟩,
+    fun _ => powers S,example_bad.2⟩
 end
 
 end Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.Invariants

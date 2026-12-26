@@ -101,4 +101,63 @@ theorem largest (size : Nat.card G = p^2) : result G p := by
     obtain ⟨x,hx⟩ := cyc.exists_ofOrder_eq_natCard
     exact big ⟨x,hx.trans size⟩
 
+theorem roots (size : Nat.card G = p^2) : result G p := by
+  let _ : CommGroup G := IsPGroup.commGroupOfCardEqPrimeSq size
+  have : Finite G := Nat.finite_of_card_ne_zero (size ▸ pow_ne_zero _ hp.out.ne_zero)
+  let Ω : Subgroup G :=
+    { carrier := {x | x ^ p = 1}
+      one_mem' := one_pow _
+      mul_mem' := fun {x y} hx hy => (mul_pow x y p).trans (by
+        change x ^ p = 1 at hx
+        change y ^ p = 1 at hy
+        rw [hx,hy,one_mul])
+      inv_mem' := fun {x} hx => (inv_pow x p).trans (by
+        change x ^ p = 1 at hx
+        rw [hx,inv_one]) }
+  have orders (x : G) (hx : x ≠ 1) : orderOf x = p ∨ orderOf x = p^2 := by
+    obtain ⟨i,hi,he⟩ := (Nat.dvd_prime_pow hp.out).mp
+      ((orderOf_dvd_natCard x).trans (dvd_of_eq size))
+    interval_cases i
+    · exact False.elim (hx (orderOf_eq_one_iff.mp (by simpa using he)))
+    · exact .inl (by simpa using he)
+    · exact .inr he
+  have : Nontrivial G := Finite.one_lt_card_iff_nontrivial.mp
+    (by rw [size]; exact Nat.one_lt_pow two_ne_zero hp.out.one_lt)
+  obtain ⟨x,hx⟩ := exists_ne (1 : G)
+  have ex : ∃ y : G, orderOf y = p := by
+    rcases orders x hx with h|h
+    · exact ⟨x,h⟩
+    · refine ⟨x ^ p,?_⟩
+      rw [orderOf_pow',h,Nat.gcd_eq_right (dvd_pow_self _ two_ne_zero),
+        sq,Nat.mul_div_cancel _ hp.out.pos]
+      exact hp.out.ne_zero
+  obtain ⟨y,hy⟩ := ex
+  have ne : Ω ≠ ⊥ := by
+    intro e
+    have mem : y ∈ Ω := (orderOf_eq_prime_iff.mp hy).1
+    rw [e,mem_bot] at mem
+    exact (orderOf_eq_prime_iff.mp hy).2 mem
+  obtain ⟨i,hi,hΩ⟩ := (Nat.dvd_prime_pow hp.out).mp
+    (Ω.card_subgroup_dvd_card.trans (dvd_of_eq size))
+  apply conclude size
+  interval_cases i
+  · exact False.elim (ne (card_eq_one.mp (by simpa using hΩ)))
+  · left
+    have outside : ∃ z, z ∉ Ω := by
+      by_contra! h
+      have e : Ω = ⊤ := top_unique fun a _ => h a
+      rw [e,card_top,size,pow_one] at hΩ
+      nlinarith [hp.out.two_le]
+    obtain ⟨z,hz⟩ := outside
+    refine (model size).mpr ⟨z,(orders z (fun he => hz (he ▸ Ω.one_mem))).resolve_left ?_⟩
+    exact fun h => hz (orderOf_eq_prime_iff.mp h).1
+  · right
+    have full := Ω.eq_top_of_card_eq (hΩ.trans size.symm)
+    have killed (a : G) : a^p = 1 := show a ∈ Ω by rw [full]; exact mem_top _
+    obtain ⟨d,⟨e⟩⟩ := exists_equiv_of_basis killed
+    have dim : d = 2 := Nat.pow_right_injective hp.out.two_le
+      ((card_power (p := p) d).symm.trans ((Nat.card_congr e.toEquiv).symm.trans size))
+    subst d
+    exact ⟨e.trans { piFinTwoEquiv fun _ => C p with map_mul' := fun _ _ => rfl }⟩
+
 end Arche.Lessons.Astra.PgroupsOrderPSquared1.Models

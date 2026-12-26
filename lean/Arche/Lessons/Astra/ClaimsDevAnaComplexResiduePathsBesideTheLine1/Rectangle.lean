@@ -9,13 +9,13 @@ namespace Arche.Lessons.Astra.ClaimsDevAnaComplexResiduePathsBesideTheLine1.Rect
 
 variable {f : ℂ → ℂ} {C M : ℝ}
 
-lemma smallSide (hC : 0 < C) (bound : ∀ z : ℂ, M ≤ ‖z‖ → ‖z‖^2 * ‖f z‖ ≤ C)
+lemma smallSide (_hC : 0 < C) (bound : ∀ z : ℂ, M ≤ ‖z‖ → ‖z‖^2 * ‖f z‖ ≤ C)
     (a w : ℝ → ℂ) (hw : ∀ R > 0, ‖w R‖ ≤ 2*R)
     (far : ∀ R > 0, ∀ t : ℝ, R ≤ ‖a R + t*w R‖) :
     Tendsto (fun R => side f (a R) (w R)) atTop (𝓝 0) := by
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   refine squeeze_zero' (.of_forall fun _ => norm_nonneg _) ?_
-    (tendsto_const_nhds.div_atTop (r := 2*C) tendsto_id)
+    (tendsto_const_nhds.div_atTop (a := 2*C) tendsto_id)
   filter_upwards [eventually_gt_atTop 0, eventually_ge_atTop M] with R hR hM
   have h (t : ℝ) : ‖f (a R + t*w R) * w R‖ ≤ 2*C/R := by
     let z := a R + t*w R
@@ -36,6 +36,7 @@ lemma bottom (R : ℝ) : side f (-R) (2*R) = ∫ x in -R..R, f x := by
   rw [← h, ← intervalIntegral.integral_smul, side]
   apply intervalIntegral.integral_congr
   intro x _
+  dsimp only
   rw [Complex.real_smul]
   push_cast
   ring_nf
@@ -46,7 +47,7 @@ lemma limit (hC : 0 < C) (bound : ∀ z : ℂ, M ≤ ‖z‖ → ‖z‖^2 * ‖
   have hi : Integrable (fun x : ℝ => f x) := by
     refine hc.locallyIntegrable.integrable_of_isBigO_cocompact ?_
       (integrable_inv_one_add_sq.integrableAtFilter _)
-    rw [← cobounded_eq_cocompact, isBigO_iff]
+    rw [← Metric.cobounded_eq_cocompact, isBigO_iff]
     refine ⟨2*C, ?_⟩
     filter_upwards [eventually_cobounded_le_norm M, eventually_cobounded_le_norm 1] with x hx h1
     have h := bound x (by rwa [Complex.norm_real])
@@ -62,7 +63,7 @@ lemma limit (hC : 0 < C) (bound : ∀ z : ℂ, M ≤ ‖z‖ → ‖z‖^2 * ‖
   have left := smallSide hC bound (fun R => -(R:ℂ)) (fun R => R*I) v
     (fun R h t => by apply le_trans _ (abs_re_le_norm _); simp [abs_of_pos h])
   have top := smallSide hC bound (fun R => -R+R*I) (fun R => 2*(R:ℂ))
-    (fun R h => by simp [norm_mul,abs_of_pos h])
+    (fun R h => by simp [abs_of_pos h])
     (fun R h t => by apply le_trans _ (im_le_norm _); simp)
   have low := intervalIntegral_tendsto_integral hi tendsto_neg_atTop_atBot tendsto_id
   simp only [boundary, bottom]
@@ -94,14 +95,18 @@ lemma inside {R : ℝ} (h : 0 < R) (b : ℂ) (hb : 0 < b.im) (hbR : ‖b‖ < R)
   have hi := (im_le_norm b).trans_lt hbR
   refine ⟨(b.re+R)/(2*R),⟨by apply div_pos <;> linarith, (div_lt_one (by positivity)).mpr (by linarith)⟩,
     b.im/R,⟨div_pos hb h,(div_lt_one h).mpr hi⟩,?_⟩
-  ext <;> simp <;> field_simp <;> ring
+  push_cast
+  have nz : (R : ℂ) ≠ 0 := by exact_mod_cast h.ne'
+  conv_lhs => rw [← Complex.re_add_im b]
+  field_simp
+  ring
 
-theorem rational (p q : ℂ[X]) (hp : p ≠ 0) (hn : ∀ x : ℝ, q.eval x ≠ 0)
+theorem rational (p q : ℂ[X]) (hp : p ≠ 0) (hn : ∀ x : ℝ, q.eval (x : ℂ) ≠ 0)
     (hd : p.natDegree + 2 ≤ q.natDegree) :
-    (∫ x : ℝ, p.eval x / q.eval x) =
+    (∫ x : ℝ, p.eval (x : ℂ) / q.eval (x : ℂ)) =
       2*π*I * ∑ b ∈ upper q, res (fun z => p.eval z / q.eval z) b := by
   have hq : q ≠ 0 := by intro e; simpa [e] using hn 0
-  let g := fun z => p.eval z / q.eval z
+  let g := fun z : ℂ => p.eval z / q.eval z
   obtain ⟨C,hC,M,hM⟩ := decay p q hp hd
   have hc : Continuous fun x : ℝ => g x :=
     (p.continuous.comp continuous_ofReal).div (q.continuous.comp continuous_ofReal) hn
@@ -112,31 +117,31 @@ theorem rational (p q : ℂ[X]) (hp : p ≠ 0) (hn : ∀ x : ℝ, q.eval x ≠ 0
     by_cases h : 0 < b.im
     · exact .of_forall fun _ _ => h
     have hi : b.im < 0 := lt_of_le_of_ne (not_lt.mp h) fun he => hn b.re (by
-      rw [show (b.re : ℂ) = b by ext <;> simp [he]]
+      rw [show (b.re : ℂ) = b by apply Complex.ext <;> simp [he]]
       exact (mem_roots hq).mp (Multiset.mem_toFinset.mp hb))
     filter_upwards [mem_nhdsWithin_of_mem_nhds (lt_mem_nhds hi)] with r hr
     exact fun hr' => (not_lt.mpr (le_of_lt hr) hr').elim
-  obtain ⟨r,hr,hgap⟩ := (self_mem_nhdsWithin.and gap).exists
+  obtain ⟨r,hr,hgap⟩ := ((eventually_mem_nhdsWithin).and gap).exists
   change r < 0 at hr
   have large : ∀ᶠ R : ℝ in atTop, ∀ b ∈ upper q, ‖b‖ < R :=
     (eventually_all_finset _).mpr fun b _ => eventually_gt_atTop _
   filter_upwards [eventually_gt_atTop 0,large] with R hR hbig
   symm
-  apply residues _ (isOpen_lt continuous_const continuous_im) (convex_halfSpace_im_gt r)
+  refine residues ?_ (isOpen_lt continuous_const continuous_im) (convex_halfSpace_im_gt r) ?_ (upper q) ?_ ?_ ?_
   · apply left_im
     simp
     positivity
   · rintro z ⟨s,hs,t,ht,rfl⟩
-    change r < _
+    change r < (-(R:ℂ) + s*(2*R) + t*(R*I)).im
     simp
     exact hr.trans_le (mul_nonneg ht.1 hR.le)
-  · exact fun b hb => inside hR b (Finset.mem_filter.mp hb).2 (hbig b hb)
+  · exact fun b hb => inside hR b ((Finset.mem_filter.mp (show b ∈ upper q from hb)).2) (hbig b hb)
   · intro z hz ho
     have ne : q.eval z ≠ 0 := by
       intro h
       have hm := Multiset.mem_toFinset.mpr ((mem_roots hq).mpr (show q.IsRoot z from h))
       exact ho (Finset.mem_filter.mpr ⟨hm,hgap z hm hz⟩)
-    exact (p.differentiableAt z).div (q.differentiableAt z) ne
+    exact p.differentiableAt.div q.differentiableAt ne
   · intro z _
     exact (p.differentiable.analyticAt z).meromorphicAt.div
       (q.differentiable.analyticAt z).meromorphicAt

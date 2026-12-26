@@ -58,7 +58,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): The line is complete, said in several ways.
    - *Leads to* [Can what is missing be added?](#nearness): If something is missing, one can try to add it.
    - *Leads to* [When does repeating a step lead to a solution?](#contraction): Completeness gives an equation its solution.
-   - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): A nonempty complete space is not a union of countably many closed sets that contain no ball. The proof puts closed balls inside each other, with radii that go to $0$, and completeness gives them a common point.
+   - *Leads to* [Can countably many thin sets fill the plane?](topology.md#baire): A nonempty complete space is not a union of countably many closed sets that contain no ball. The proof puts closed balls inside each other, with radii that go to $0$, and completeness gives them a common point.
    - *For the writer:* Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
 4. **Can what is missing be added?** **Exists:** `dev.ana.near.completion.the-horizon`. 5 atoms.
    - *Answer:* Yes. Every metric space lies densely in a complete one, and any two such spaces correspond in exactly one way that fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space passes through it in one way. Sums and multiples extend too, so a normed space becomes a Banach space.
@@ -473,9 +473,9 @@ Continuity is a promise about each point and its surroundings: a small enough st
    - *Needs* [Why is no value skipped?](#continuity): Continuity at a point.
    - *Helped by* [What fits into a list?](logic.md#sizes): The fractions can be put in a list.
    - *Helped by* [Why is there always a basis?](linear.md#basis): For the wild function that respects addition.
-   - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): The nest that catches a point is the proof that small sets cannot fill a complete space, in its simplest case.
+   - *Leads to* [Can countably many thin sets fill the plane?](topology.md#baire): The nest that catches a point is the proof that small sets cannot fill a complete space, in its simplest case.
    - *Leads to* [How large is a set of measure zero?](#measure): A bounded function on a closed bounded interval has an integral in Riemann's sense exactly if its bad points can be covered by a sequence of intervals of a total length as small as one likes.
-   - *Leads to* [What exists because most things are like it?](topology.md#baire): The proof there does not point at a function without slopes. It shows that the others are too few.
+   - *Leads to* [Can one find a thing by showing that most things are like it?](topology.md#baire): The proof there does not point at a function without slopes. It shows that the others are too few.
    - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): Over the fractions the real numbers are a vector space, and there the wild function is linear.
    - *For the writer:* One number holds the page, the oscillation $\omega(x)$, and every step uses it. Allow $\omega(x)=\infty$, since the page works on the whole line and with functions that are not bounded; the atom assumes a bounded function on $[a,b]$. For the ruler the oscillation at a fraction $\frac pq$ is $\frac1q$. On a bounded stretch only finitely many marks are higher than $\varepsilon$. The wrong turn is to exchange the roles of the two kinds of numbers, since both lie everywhere. It breaks because the fractions can be listed. Suppose $f$ is continuous at every fraction. Every open interval contains a fraction other than $r_n$, there $\omega=0$, so around it there is a closed interval without $r_n$ on which the values differ by at most $\frac1n$. Put each interval into the *inside* of the one before, so that the common point is no end. It is no fraction, and $\omega=0$ there. Then a law: $f(x+y)=f(x)+f(y)$, a price list. Since $f(x+h)-f(x)=f(h)$, the oscillation is the same everywhere. One calm point makes all calm, $f(r)=rf(1)$ for fractions, and continuity does the rest. The atom's proof with a bound on an interval is for a problem. That a wild one exists uses the axiom of choice, and the page says so. [[ana.second-proofs.nowhere]] stands at the end as an outlook of a few lines without its proof: calm everywhere is still not smooth. Link the page where it is proved, and explain what *most* means there. Do not say that the set of bad points is closed: for the ruler it is the set of fractions. The points with $\omega(x)\ge\varepsilon$ form a closed set; say it in words, that what they come close to is one of them. Pictures: the ruler, with a line at the height $\varepsilon$ and only a few marks above it; the nest; the wild graph as dust over the plane, and the straight line.
 
@@ -791,7 +791,7 @@ Because a complex derivative forbids every distortion, and this makes walks roun
    - *Leads to* [How much of such a function decides all of it?](#holomorphic): A function that is a power series near each point cannot be changed in one place only.
    - *Leads to* [How much of each wave is in a function?](#fourier-series): On the unit circle the terms $z^n$ are the pure waves, and the coefficients of the power series are their shares.
    - *Leads to* [What happens near a hole?](#residues): What if the function is not defined at one point inside?
-   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): How fast a counting sequence grows can often be read off from the nearest point at which its function breaks down.
+   - *Leads to* [What can one read off a denominator?](combinatorics.md#generating): How fast a counting sequence grows can often be read off from the nearest point at which its function breaks down.
    - *For the writer:* Begin with polynomials: for degree less than $n$ the values at the $n$-th roots of unity give all values, with the weight $\frac{1-z^n}{1-z/\omega}$. As $n$ grows the weight tends to $\frac{w}{w-z}$ and the average to an integral. This finds the formula. The proof for all holomorphic functions is that of the atom. The wrong turn: so any values on the circle give a function inside. The formula always gives a holomorphic function, but its values near the border need not be the given ones: for $\bar w$ it gives $0$. The proof of the formula uses the triangle theorem with one exceptional point. Say that the radius of convergence is now visible: $\frac1{1+x^2}$ has a series only up to $1$, and the line does not show why. Pictures: the weights on the circle for the centre and for a point near the border.
 4. **How much of such a function decides all of it?** 3 atoms.
    - *Answer:* Very little. If a holomorphic function on a connected open set is known at infinitely many points that crowd at a point of the set, it is known everywhere. For near each point it is either $0$ or $(z-a)^m$ times something that is not $0$ there, so its zeros stand apart. And a holomorphic function on the whole plane that stays bounded is constant. On the line none of this is true.
@@ -1063,7 +1063,7 @@ Think of a function that repeats after every full round of a circle. Among such 
 1. **What remains when everything else cancels?** 5 atoms.
    - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 2. **How large are the coefficients of a large power?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Why are $e$, $e^2$, $e^3$ and $\pi$ irrational?](numbers.md#irrational) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **Can a Fourier transform be restricted to a sphere?** 3 atoms.
    - *Needs, traced:* [How is a function recovered from its transform?](#fourier-transform) · [How does one operator bound follow from two others?](#multipliers) · [What remains when everything else cancels?](#oscillation)
 
@@ -1078,7 +1078,7 @@ Linear algebra with limits.
 1. **What is no longer compact?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
 2. **What does completeness force on a family of operators?** 3 atoms.
-   - *Needs, traced:* [What exists because most things are like it?](topology.md#baire)
+   - *Needs, traced:* [Can countably many thin sets fill the plane?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.
 4. **What do convex compact sets look like?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What is no longer compact?](#banach) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](topology.md#homology)
@@ -1273,7 +1273,7 @@ Equations and integrals with a very large or a very small number in them, and eq
 ### What is the cheapest way to move a heap?
 
 1. **What do prices prove about the cheapest plan?** 2 atoms.
-   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities) · [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities) · [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
    - *Missing, statement:* Kantorovich's duality: for a continuous cost on compact metric spaces the least cost of a plan is the greatest value of a pair of prices. The infinite form of the duality of linear programs.
 2. **How far apart are two heaps?** 0 atoms.
    - *Missing, statement:* On a compact metric space the least cost of transport, with the distance as cost, is a metric for the convergence of laws. It gives the space of probability measures a geometry.

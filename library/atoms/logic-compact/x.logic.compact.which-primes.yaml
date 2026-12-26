@@ -1,0 +1,33 @@
+id: x.logic.compact.which-primes
+kind: problem
+cluster: logic-compact
+status: draft
+title: Which primes divide it?
+gist: For any set of primes there is a countable world like the natural numbers with an element divisible by exactly
+  these primes.
+body: |-
+  Let $L$ be the language with $+,\cdot,<,0,1$. We look at countable $L$-structures in which the same sentences are true as in $\mathbb N$.
+
+  (a) Let $A$ be a set of prime numbers. Show that there are such a structure $M$ and an element $c\in M$ that is divisible in $M$ by all primes in $A$ and by no other prime number $2,3,5,7,\ldots$
+
+  (b) Show that among these structures there are as many that are pairwise not isomorphic as there are real numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.countable
+  capability: apply
+  reason: Write down what is wanted and look at finite parts.
+- atom: logic.compact.infinitely-many
+  capability: read
+  reason: Structures with the same true sentences as the natural numbers.
+- atom: set.size.continuum
+  capability: apply
+  reason: How many sets of natural numbers there are.
+exercises:
+- atom: logic.compact.countable
+  capability: apply
+cue: named
+difficulty:
+- idea

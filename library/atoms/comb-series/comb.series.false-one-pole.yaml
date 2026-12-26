@@ -1,0 +1,17 @@
+id: comb.series.false-one-pole
+kind: refuted-claim
+cluster: comb-series
+status: draft
+title: Do the numbers of ways always grow smoothly?
+gist: It is claimed that the number of ways to pay n, divided by the expected power of n, has a limit for all kinds
+  of coins.
+body: Let $a_1,\ldots,a_k$ be different positive integers with $k\ge1$, and let $N(n)$ be the number of $(x_1,\ldots,x_k)$
+  with integers $x_i\ge0$ and $a_1x_1+\cdots+a_kx_k=n$. Then $\frac{N(n)}{n^{k-1}}$ has a limit for $n\to\infty$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.many-coins
+  capability: compare
+  reason: It assumes that the coins have no common divisor.

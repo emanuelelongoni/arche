@@ -734,7 +734,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 3. **How many lattice points are there?** 7 atoms.
    - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a set without lattice points be thick?](#lattice-points)
 4. **Can a set without lattice points be thick?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does volume force?](#lattice-points) · [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does volume force?](#lattice-points) · [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
    - *Missing, construction:* The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time. Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it.
    - *Missing, statement:* Minkowski's second theorem on successive minima. Part of ticket 1004.
    - *Missing, statement:* Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction. Part of ticket 1004.

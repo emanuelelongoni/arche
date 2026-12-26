@@ -1,0 +1,27 @@
+id: fld.power.normal-basis
+kind: statement
+cluster: fld-power
+status: draft
+title: Coordinates that the q-th power rotates
+gist: Some element and its repeated q-th powers form a basis, and in the coordinates of such a basis the q-th power
+  is a rotation.
+body: |-
+  Let $K$ be a field with $q^n$ elements that has a subfield $F$ with $q$ elements.
+
+  (a) There is an element $b\in K$ such that $b,b^q,b^{q^2},\ldots,b^{q^{n-1}}$ is a basis of $K$ over $F$.
+
+  (b) Let $b$ be such an element. If $x=c_0b+c_1b^q+\cdots+c_{n-1}b^{q^{n-1}}$ with $c_i\in F$, then
+  $$x^q=c_{n-1}b+c_0b^q+c_1b^{q^2}+\cdots+c_{n-2}b^{q^{n-1}} .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.frobenius.finite
+  capability: read
+  reason: The map that takes the qth power.
+relations:
+- relation: contrasts-with
+  target: fld.infinite-galois.normal-basis
+  reason: There the group of any Galois extension with a cyclic group takes the place of the qth powers. For finite
+    fields a count of roots takes the place of the independence of automorphisms.

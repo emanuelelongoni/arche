@@ -1,0 +1,26 @@
+id: x.ana.recurrence.golden
+kind: problem
+cluster: ana-recurrence
+status: draft
+title: The rotation that comes back worst
+gist: Can a point come back nearer than one over n, up to a factor, after n steps of every rotation?
+body: |-
+  Let $\alpha$ be a real number, and let $T(x)=x+\alpha$ on the circle $\mathbb R/\mathbb Z$. For a real number $t$ let $\|t\|$ be the distance from $t$ to the nearest integer. So $\|x-y\|$ is the distance of two points on the circle.
+
+  (a) Show that for each $N\ge1$ there is one $n$ with $1\le n\le N$ and $\|T^n(x)-x\|\le\frac1{N+1}$ for all $x$ at once.
+
+  (b) Let $g=\frac{\sqrt5-1}2$, so $g^2+g=1$. Show that $\|ng\|>\frac1{3n}$ for every $n\ge1$. For an integer $p$ look at the number $p^2+pn-n^2$.
+
+  (c) Conclude that in the theorem on the rate of return, for $d=1$, the power $n^{-1}$ cannot be replaced by a function $f(n)$ with $n\,f(n)\to0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.recurrence.rate
+  capability: explain
+- atom: nt.approx.dirichlet
+  capability: apply
+cue: hinted
+difficulty:
+- idea

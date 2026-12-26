@@ -529,7 +529,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
    - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The two polynomials have the same irreducible factors.
    - *Needs* [What does a kept subspace look like in the matrix?](#invariant): The trace is the sum over two parts of the space.
    - *Leads to* [What are the chains of a nilpotent operator?](#canonical): The ranks of the powers describe a nilpotent operator completely.
-   - *Leads to* [What do the two central series count?](groups.md#nilpotent): Only alike. A nilpotent group also reaches the trivial group after finitely many steps, but the steps are quotients by centres and not powers of one map.
+   - *Leads to* [How many commutators can one nest before nothing is left?](groups.md#nilpotent): Only alike. A nilpotent group also reaches the trivial group after finitely many steps, but the steps are quotients by centres and not powers of one map.
    - *For the writer:* The picture shows a strictly triangular matrix whose zeros grow by one diagonal with each power. The page says what the characteristic of a field is. In the witness on commutators it takes the matrices of size $p$ directly, without a quotient. Problem x.lin.charpoly.two-by-two answers the opening. That the traces of $AB$ and $BA$ agree was proved with the determinant.
 4. **When does one vector carry the whole operator?** **Exists:** `dev.lin.annihilate.cyclic.move-the-list`. 4 atoms.
    - *Answer:* If the vector and its images span the space. In finite dimension such a vector exists exactly when the minimal and the characteristic polynomial agree. In any case some vector has the minimal polynomial of the operator as its own. The matrix in the basis $v,Tv,T^2v,\ldots$ is then the companion matrix, which consists of ones, zeros and the coefficients of the polynomial with a minus sign, and only polynomials in $T$ commute with $T$.
@@ -996,6 +996,6 @@ Linear algebra over an ordered field.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [What can a turning number prove?](topology.md#loops-first)
 2. **When does a chain settle?** 5 atoms.
 3. **What becomes of this when plus is maximum?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
 4. **What does a chain of chances know as a matrix?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to take the exponential of an operator?](#exponential) · [When does a random walk forget where it began?](probability.md#chains) · [What do the eigenvalues of a graph know?](combinatorics.md#spectra)

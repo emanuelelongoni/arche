@@ -1,0 +1,55 @@
+id: x.fld.power.which-return.solution
+kind: solution
+cluster: fld-power
+status: draft
+title: Greatest common divisors with twelve
+gist: The exponents 5, 8 and 9 have the greatest common divisors 1, 4 and 3 with 12, and two maximal subfields contain
+  all elements that do not generate the field.
+body: |-
+  *The answer*
+
+  (a) $2$, $16$ and $8$. (b) $10$ elements. The smallest subfield that contains both has $64$ elements. (c) $4020$.
+
+  *The argument*
+
+  *Step 1.* The equations have $2$, $16$ and $8$ solutions. The exponents are $2^5$, $2^8$ and $2^9$. The greatest common divisors of $5$, $8$ and $9$ with $12$ are $1$, $4$ and $3$. By [[fld.power.returning]] with $q=2$ the numbers of solutions are $2^1$, $2^4$ and $2^3$.
+
+  *Step 2.* The two subfields together have $10$ elements, and the smallest subfield that contains both has $64$. By [[fld.finite.divisors]] a subfield is determined by a divisor $d$ of $12$, and it contains both exactly if $2$ and $3$ divide $d$. The smallest such $d$ is $6$. The intersection belongs to the divisor $1$, so it has $2$ elements, and $4+8-2=10$.
+
+  *Step 3.* Exactly $4020$ elements lie in no smaller subfield. Each divisor $d<12$ of $12$ divides $4$ or $6$. So the elements of smaller subfields are those of the subfields with $2^4$ and $2^6$ elements. These two meet in the subfield with $2^2$ elements. Together they have $16+64-4=76$ elements, and $4096-76=4020$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.power.which-return
+requires:
+- atom: fld.power.returning
+  capability: apply
+  reason: The number of solutions.
+- atom: fld.finite.divisors
+  capability: apply
+  reason: Subfields and divisors of twelve.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equations have $2$, $16$ and $8$ solutions.
+  title: The three equations
+- id: s2
+  output: The two subfields together have $10$ elements, and the smallest subfield that contains both has $64$.
+  title: Four and eight elements
+- id: s3
+  output: Exactly $4020$ elements lie in no smaller subfield.
+  title: Generators
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/WhichReturn.lean
+  declaration: Arche.Lessons.Next.N3Finite.WhichReturn.which_return
+  scope: 'All answers for every field K with 4096 elements: (a) 2, 16 and 8 solutions; (b) the subfields with 4
+    and with 8 elements exist and are unique, their union has 10 elements, and the smallest subfield that contains
+    both has 64; (c) 4020 elements lie in no subfield except K. The three steps of the prose, with the certified
+    fld.power.returning and fld.finite.divisors.'

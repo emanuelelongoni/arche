@@ -122,7 +122,7 @@ private lemma cyclicPair (p : ℕ) [NeZero p] : ∃ a b : C (4*p), Pair p a b 1 
       Nat.mul_div_cancel_left _ (by decide)]
   · rw [orderOf_pow_of_dvd (NeZero.ne p) (by rw [og]; exact dvd_mul_left _ _),og,
       Nat.mul_div_cancel _ (NeZero.pos p)]
-  · rw [zpow_one,mul_comm, mul_inv_cancel_right]
+  · rw [zpow_one,mul_comm (g^p) (g^4), mul_inv_cancel_right]
 
 private lemma dicPair (p : ℕ) [NeZero p] : ∃ a b : QuaternionGroup p, Pair p a b (-1) := by
   let x := QuaternionGroup.a (1 : ZMod (2*p)) (n := p)

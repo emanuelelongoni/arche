@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it asks about a linear law with finitely many numbers, in steps or in continuous time. That the exponential series converges and solves the law, also in infinite dimension, is proved in *What is a space whose points are maps?* One number and its rate stand in *How does one read the future from a rule for the rate?*, what a law that is not linear does near a point in *What happens near a point that stays put?*, and operators that are not bounded in *When does an operator generate a motion?*
 readings:
   - id: how-linear-law-change-solved
+    exists: dev.ana.ode.exponential.ball-on-the-ice
     question: How is a linear law of change solved?
     role: spine
     answer: >-
@@ -27,7 +28,6 @@ readings:
     atoms: [ana.ode.exponential, lin.further.exponential-parts, ana.ode.determinant]
     shows:
       proofs: [lin.further.exponential-parts.proof, ana.ode.determinant.proof-by-triangular-form, ana.ode.determinant.proof-by-a-differential-equation]
-      refutes: [ana.ode.false-sum]
       compares: [ana.ode.determinant.comparison]
     leads:
       exponential/what-equation-many-derivatives-ask: One number whose acceleration depends on place and speed is such a law, and there powers of $t$ appear by themselves.
@@ -35,10 +35,11 @@ readings:
       evolution/what-exponential-unbounded-operator: Heat also follows a linear law, but its operator is not bounded, and the series is no longer available for every start.
       chains/how-long-take: A random walk that may jump at any moment follows a linear law for its chances. The columns of the matrix have the sum zero, because no chance is lost.
     note: >-
-      The ball is $x'=v$, $v'=0$, with $N^2=0$ and $e^{tN}=1+tN$. In the plane of place and velocity a square of starts is sheared, and its area stays. The wrong turn is to believe that only $e^{\lambda t}$ can occur, and to look for a basis of eigenvectors. It breaks for the ball. For size two give the two formulas: $e^{tA}=e^{\lambda t}(1+t(A-\lambda))$ for one eigenvalue, and $e^{tA}=e^{\lambda t}P+e^{\mu t}(1-P)$ with $P=\frac{A-\mu}{\lambda-\mu}$ for two. The convergence of the series is not done again; link the carousel. The second proof of the determinant formula, that $\det e^{tA}$ satisfies $d'=\operatorname{tr}(A)d$, is the one that explains. The picture shows the three laws as three fields of arrows.
+      The ball is $x'=v$, $v'=0$, with $N^2=0$ and $e^{tN}=1+tN$. In the plane of place and velocity a square of starts is sheared, and its area stays. The wrong turn is to believe that only $e^{\lambda t}$ can occur, and to look for a basis of eigenvectors. It breaks for the ball. For size two give the two formulas: $e^{tA}=e^{\lambda t}(1+t(A-\lambda))$ for one eigenvalue, and $e^{tA}=e^{\lambda t}P+e^{\mu t}(1-P)$ with $P=\frac{A-\mu}{\lambda-\mu}$ for two. The convergence of the series is not done again, and ana.ode.false-sum is refuted there too, with the same two matrices; link the carousel. The second proof of the determinant formula, that $\det e^{tA}$ satisfies $d'=\operatorname{tr}(A)d$, is the one that explains. The picture shows the three laws as three fields of arrows.
       Part (c) of lin.further.exponential-parts, on Jordan blocks, may stay in the statement and is not needed on the page.
 
   - id: what-equation-many-derivatives-ask
+    exists: dev.ana.ode.constant-coefficients.the-lost-solution
     question: What does an equation with many derivatives ask?
     role: spine
     answer: >-
@@ -66,6 +67,7 @@ readings:
       The door is $y''+2cy'+y=0$. The roots are $-c\pm\sqrt{c^2-1}$. The slower of the two rates of dying out is $c$ for $c\le1$ and $c-\sqrt{c^2-1}<1$ for $c>1$, so it is largest at $c=1$. The key is one line: $(D-\lambda)(e^{\lambda t}u)=e^{\lambda t}u'$. The wrong turn is to count $n$ solutions $e^{\lambda t}$ for a polynomial of degree $n$. At a double root one is lost, and it comes back as the limit of $\frac{e^{\mu t}-e^{\lambda t}}{\mu-\lambda}$. For pushes: $y''+y=\cos t$ has the solution $\frac t2\sin t$, because $D^2+1$ kills the push itself, so $(D^2+1)^2$ kills $y$, and each root occurs twice. That is what resonance is here. The picture shows the door for a weak, the best and a strong setting. The problem x.ana.ode.damped is the opening itself, so its solution is done on the page.
 
   - id: what-powers-matrix-long-run
+    exists: dev.ana.ode.stability.worse-before-better
     question: What do the powers of a matrix do in the long run?
     role: spine
     answer: >-
@@ -97,6 +99,7 @@ readings:
       From $(0,1)$ the solution of the opening is $(10te^{-t},e^{-t})$, with the largest value $\frac{10}e\approx3.68$ at $t=1$. The form is $V=x^2+10xy+51y^2=(x+5y)^2+26y^2$, and along the solutions $V'=-2x^2-2y^2$. The library calls half of it $x^{\mathsf T}Px$ with $P=\int_0^\infty e^{tA^{\mathsf T}}e^{tA}dt$: the value at $x$ is the whole future of $|x|^2$, added up. So it must fall. This is the idea of the page. The wrong turn is to watch the ordinary length, or to read the decay from the diagonal of a matrix that is not triangular. The picture shows a solution that leaves a circle and never leaves an ellipse. fixed/what-law-says-at-rest quotes ana.ode.linearise and leaves its proof to this page. Do it, but for a law with $f(x)=Ax+r(x)$, and quote that a solution which stays in a ball does not end.
 
   - id: can-every-map-be-stopped-half-way
+    exists: dev.ana.ode.logarithm.wheels-that-turn-back
     question: Can every movement be stopped half way?
     role: tangent
     answer: >-

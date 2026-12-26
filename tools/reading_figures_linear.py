@@ -1475,3 +1475,97 @@ if reading("dev.lin.svd.compress.fifty-terms"):
             f.raw(f'<rect class="{"a" if i < 3 else "b"}" x="{x}" y="{96 - v}" width="16" height="{v}"/>')
             if i in (0, 3): f.text(x + 8, 115, "_σ_₁" if i == 0 else "_σ_₄")
         f.line(20, 96, 236, 96, "h")
+
+if reading("dev.lin.forms.diagonal.table-of-squares"):
+    # The rectangle 47 by 53 in the square of side 50. The strip of width 3 is drawn too wide.
+    with Fig("rectangle", 150) as f:
+        s, k, y0 = 84, 18, 34
+        f.box(16, y0 + k, s, s - k, "wash", r=0); f.box(16 + s, y0 + k, k, s - k, "a", r=0)
+        f.arrow(124, 76, 152, 76)
+        x = 156
+        f.box(x, y0 + k, s, s - k, "wash", r=0); f.box(x, y0, s - k, k, "a", r=0)
+        f.raw(f'<rect class="b" x="{x + s - k}" y="{y0}" width="{k}" height="{k}"/>')
+        f.text(66, 138, "53"); f.text(198, 138, "50"); f.text(231, 26, "3")
+
+if reading("dev.lin.forms.inertia.no-more-plus"):
+    # The double cone u² = v² + w² around the u-axis, seen from a little above, with the axis inside and the plane u = 0.
+    with Fig("cone", 176) as f:
+        cx, cy, h, r, e = 128, 88, 62, 46, 11
+        f.path(f"M{cx - 104} {cy + 20}L{cx + 72} {cy + 20}L{cx + 104} {cy - 20}L{cx - 72} {cy - 20}Z", "wash")
+        for s in (-1, 1):
+            y = cy + s * h
+            f.raw(f'<ellipse class="h" fill="none" cx="{cx}" cy="{y}" rx="{r}" ry="{e}"/>')
+            f.line(cx, cy, cx - r, y); f.line(cx, cy, cx + r, y)
+        f.line(cx, 10, cx, 166, "l")
+        f.dot(cx, cy, "b", 4)
+        f.text(cx + 12, 16, "_u_"); f.text(cx + 96, cy + 32, "_u_ = 0")
+
+if reading("dev.lin.forms.finite.circle-on-a-clock"):
+    with Fig("circle", 170) as f:
+        u, cx, cy = 23, 128, 84
+        for x in range(-3, 4):
+            for y in range(-3, 4):
+                on = (x * x + y * y - 1) % 7 == 0
+                f.dot(cx + u * x, cy - u * y, "b" if on else "a", 6 if on else 2.4)
+
+if reading("dev.ana.ode.exponential.ball-on-the-ice"):
+    # The fields of the laws u' = u, u' = Ju and (x, v)' = (v, 0).
+    with Fig("laws", 96) as f:
+        k, u = 0.42, 17
+        for cx, (a, b, c, d) in ((44, (1, 0, 0, 1)), (128, (0, -1, 1, 0)), (212, (0, 1, 0, 0))):
+            for x in (-2, -1, 0, 1, 2):
+                for y in (-2, -1, 0, 1, 2):
+                    X, Y = cx + u * x, 48 - u * y
+                    dx, dy = u * k * (a * x + b * y), -u * k * (c * x + d * y)
+                    if dx or dy: f.arrow(X, Y, X + dx, Y + dy, cut=(0, 0))
+                    else: f.dot(X, Y, "a", 2)
+
+if reading("dev.ana.ode.constant-coefficients.the-lost-solution"):
+    def door(c, t):
+        if c == 1: return (1 + t) * math.exp(-t)
+        if c < 1:
+            w = math.sqrt(1 - c * c)
+            return math.exp(-c * t) * (math.cos(w * t) + c / w * math.sin(w * t))
+        w = math.sqrt(c * c - 1); a, b = -c + w, -c - w
+        return (a * math.exp(b * t) - b * math.exp(a * t)) / (a - b)
+    with Fig("doors", 132) as f:
+        at = lambda t, y: (22 + 15 * t, 74 - 56 * y)
+        f.line(14, 74, 250, 74, "h")
+        for c, cls in ((0.2, "h"), (3, "h"), (1, "l")):
+            f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (at(0.1 * i, door(c, 0.1 * i)) for i in range(149))), cls)
+        f.text(94, 112, "_c_ = ⅕"); f.text(150, 32, "_c_ = 3"); f.text(62, 68, "_c_ = 1", size=11)
+
+if reading("dev.ana.ode.stability.worse-before-better"):
+    # The solution from (0, 1), the unit circle, and the ellipse x² + 10xy + 51y² = 51.
+    with Fig("ellipse", 104) as f:
+        u, cx, cy = 14.5, 128, 52
+        at = lambda x, y: (cx + u * x, cy - u * y)
+        curve = lambda pts, cls: f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), cls)
+        ang = [math.pi * i / 60 for i in range(121)]
+        f.line(6, cy, 250, cy, "h")
+        curve([at(math.cos(a), math.sin(a)) for a in ang], "h")
+        R = math.sqrt(51)
+        ell = [(R * math.cos(a) - 5 * R / math.sqrt(26) * math.sin(a), R / math.sqrt(26) * math.sin(a)) for a in ang]
+        assert all(abs(x * x + 10 * x * y + 51 * y * y - 51) < 1e-9 for x, y in ell)
+        curve([at(x, y) for x, y in ell], "h")
+        curve([at(10 * t * math.exp(-t), math.exp(-t)) for t in (0.05 * i for i in range(161))], "l")
+        f.dot(*at(0, 1), "a", 4); f.dot(*at(0, 0), "b", 4)
+
+if reading("dev.ana.ode.logarithm.wheels-that-turn-back"):
+    # Twelve spokes, turned by 24 degrees from the first picture to the second.
+    with Fig("spokes", 128) as f:
+        r, d = 44, math.pi / 180
+        for cx, turn in ((62, 0), (194, 24)):
+            cy = 62
+            f.raw(f'<circle class="h" fill="none" cx="{cx}" cy="{cy}" r="{r}"/>')
+            for i in range(12):
+                a = (90 - 30 * i - turn) * d
+                f.line(cx, cy, cx + r * math.cos(a), cy - r * math.sin(a), "l" if i == 0 else "h")
+            if turn:
+                a = (90 - turn) * d
+                f.dot(cx + r * math.cos(a), cy - r * math.sin(a), "a", 4)
+                a = (90 + 30 - turn) * d
+                f.dot(cx + r * math.cos(a), cy - r * math.sin(a), "b", 4)
+            else:
+                f.dot(cx, cy - r, "a", 4)
+        f.arrow(112, 62, 144, 62)

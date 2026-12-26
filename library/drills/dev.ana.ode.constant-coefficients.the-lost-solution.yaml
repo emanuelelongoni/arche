@@ -1,0 +1,103 @@
+owner: dev.ana.ode.constant-coefficients.the-lost-solution
+piles:
+- name: roots
+  title: Roots and solutions
+  show: 3
+  place: before "The best door"
+  note: '*Count each root as often as it occurs.* A root $\lambda$ that occurs $m$ times allows $e^{\lambda t}$ times polynomials
+    of degree less than $m$. For sequences the shift takes the place of the derivative.'
+  items:
+  - id: dev.ana.ode.constant-coefficients.the-lost-solution/third-order
+    marks: {purpose: solutions-from-roots, capability: apply, about: [ana.ode.constant-coefficients], needs: [], world: constant
+        coefficients, load: 1}
+    form: choice
+    many: true
+    question: Which functions solve $y^{\prime\prime\prime} - 3y^{\prime\prime} = 0$?
+    options:
+    - $5 - 2t$
+    - $e^{3t}$
+    - $te^{3t}$
+    - $t + e^{3t}$
+    - $t^2$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The polynomial is $X^3 - 3X^2 = X^2(X - 3)$. So the solutions are the sums $\alpha + \beta t + \gamma e^{3t}$.
+      The root $3$ occurs only once, so $te^{3t}$ is none, and the root $0$ occurs twice, so $t^2$ is none.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheLostSolution.lean
+      declaration: Arche.Drills.Items.TheLostSolution.third_order
+      scope: To be written.
+  - id: dev.ana.ode.constant-coefficients.the-lost-solution/smallest-equation
+    marks: {purpose: smallest-polynomial-for-a-function, capability: apply, about: [ana.ode.constant-coefficients], needs: [],
+      world: constant coefficients, load: 2}
+    form: numbers
+    question: For each function find the smallest degree of a polynomial $p \ne 0$ with complex coefficients and $p(D)y
+      = 0$, where $D$ is the derivative.
+    rows:
+    - $te^{2t} + \cos t$
+    - $t^3$
+    - $\sin^2t$
+    answer:
+    - 4
+    - 4
+    - 3
+    explanation: For $te^{2t}$ one needs $(X - 2)^2$, and for $\cos t$ one needs $(X - i)(X + i)$. Together the degree is
+      $4$. For $t^3$ it is $X^4$. And $\sin^2t = \frac12 - \frac12\cos2t$ needs the roots $0$, $2i$ and $-2i$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheLostSolution.lean
+      declaration: Arche.Drills.Items.TheLostSolution.smallest_equation
+      scope: To be written.
+  - id: dev.ana.ode.constant-coefficients.the-lost-solution/recurrence
+    marks: {purpose: recurrence-with-double-root, capability: apply, about: [ana.ode.constant-coefficients], needs: [],
+      world: constant coefficients, load: 1}
+    form: numbers
+    question: Let $a_0 = 1$, $a_1 = 6$ and $a_{j + 2} = 4a_{j + 1} - 4a_j$. Then $a_j = (\alpha + \beta j)2^j$. Find $\alpha$,
+      $\beta$ and $a_5$.
+    rows:
+    - $\alpha$
+    - $\beta$
+    - $a_5$
+    answer:
+    - 1
+    - 2
+    - 352
+    explanation: $X^2 - 4X + 4 = (X - 2)^2$. From $a_0 = 1$ we get $\alpha = 1$, and from $a_1 = 2(1 + \beta) = 6$ we get
+      $\beta = 2$. So $a_5 = 11 \cdot 32 = 352$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheLostSolution.lean
+      declaration: Arche.Drills.Items.TheLostSolution.recurrence
+      scope: To be written.
+- name: pushes
+  title: Pushes
+  show: 1
+  place: before the last proof
+  note: '*Whose roots are they?* Find a polynomial in the derivative that kills the push. If it shares no root with the
+    polynomial of the thing, no new factor $t$ appears.'
+  items:
+  - id: dev.ana.ode.constant-coefficients.the-lost-solution/unbounded
+    marks: {purpose: which-push-resonates, capability: apply, about: [ana.ode.variation, ana.ode.constant-coefficients],
+      needs: [], world: constant coefficients, load: 2, belief: Only a push that is written with the same rhythm can resonate.}
+    form: choice
+    many: true
+    question: For which pushes $g$ are the solutions of $y^{\prime\prime} + 4y = g(t)$ not bounded for $t \ge 0$?
+    options:
+    - $g = \cos t$
+    - $g = \sin2t$
+    - $g = 1$
+    - $g = \cos^2t$
+    answer:
+    - 1
+    - 3
+    explanation: The thing has the roots $\pm2i$. The push $\sin2t$ has them too. So has $\cos^2t = \frac12 + \frac12\cos2t$,
+      although this is not seen at first. Then $t\cos2t$ or $t\sin2t$ occurs. For $\cos t$ and for a constant push no root
+      occurs twice, and all solutions are bounded.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheLostSolution.lean
+      declaration: Arche.Drills.Items.TheLostSolution.unbounded
+      scope: To be written.

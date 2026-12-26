@@ -1,0 +1,45 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A number and something nilpotent"'
+  claim: Let A be a complex 2 by 2 matrix. If l is its only eigenvalue, e^(tA) = e^(lt)(1 + t(A - l)). If it has two different eigenvalues l, m and P =
+    (A - m)/(l - m), then e^(tA) = e^(lt) P + e^(mt)(1 - P).
+  lean:
+    path: lean/Arche/Developments/BallOnTheIce/Claim1.lean
+    declaration: Arche.Developments.BallOnTheIce.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"A number and something nilpotent"'
+  claim: Each component of each solution of x' = Ax with a complex n by n matrix A is a finite sum of functions c t^k e^(lt) with eigenvalues l of A and
+    0 <= k < n.
+  lean:
+    path: lean/Arche/Developments/BallOnTheIce/Claim2.lean
+    declaration: Arche.Developments.BallOnTheIce.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The question on two rooms
+  claim: The solution of x' = -2x + y, y' = x - 2y with x(0) = 20, y(0) = 0 is x = 10 e^(-t) + 10 e^(-3t), y = 10 e^(-t) - 10 e^(-3t).
+  lean:
+    path: lean/Arche/Developments/BallOnTheIce/Claim3.lean
+    declaration: Arche.Developments.BallOnTheIce.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The problem "Nothing is lost"
+  claim: Let A be a real n by n matrix, n >= 1, with entries >= 0 off the diagonal and column sums 0. For t >= 0 the entries of e^(tA) are >= 0 and its
+    column sums are 1, and there is w != 0 with Aw = 0.
+  lean:
+    path: lean/Arche/Developments/BallOnTheIce/Claim4.lean
+    declaration: Arche.Developments.BallOnTheIce.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The problem "When does everything come back?"
+  claim: 'For a complex matrix A and T > 0: e^(TA) = 1 if and only if A is diagonalisable and all its eigenvalues are of the form 2 pi i k/T with integers
+    k. For the law of (x, x'', y, y'') with x'''' = -x, y'''' = -2y there is no T > 0 with e^(TA) = 1.'
+  lean:
+    path: lean/Arche/Developments/BallOnTheIce/Claim5.lean
+    declaration: Arche.Developments.BallOnTheIce.Claim5.certificate
+    scope: To be written.
+    status: open

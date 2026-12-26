@@ -104,7 +104,7 @@ theorem m7 :
     rw [map_mul, map_inv, mul_inv_eq_one] at hh
     exact huv hh
 
-private def term (n : ℕ) : Icc (0:ℝ) 1 :=
+noncomputable def term (n : ℕ) : Icc (0:ℝ) 1 :=
   ⟨1 / (n:ℝ), by
     refine ⟨by positivity, ?_⟩
     by_cases h : n = 0

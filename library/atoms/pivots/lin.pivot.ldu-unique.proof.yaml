@@ -25,6 +25,14 @@ source:
   part: unique.proof
 references:
 - L.p405-408.unique
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: One matrix is written as $DX$ and as $YD'$. The first form has zeros below the diagonal and the second
+    has zeros above it, so only the diagonal is left.
+  distance: 2
+  span:
+  - separate
+  - cancel
 requires:
 - atom: lin.pivot.unit-triangular
   capability: apply

@@ -1,0 +1,22 @@
+id: x.logic.procedures.compose
+kind: problem
+cluster: logic-procedures
+status: draft
+title: Putting two programs together by a program
+gist: The number of a program that runs two others one after the other can be computed.
+body: |-
+  (a) Show that there is a total computable function $c:\mathbb N^2\to\mathbb N$ such that for all $d,e,x$
+  $$\varphi_{c(d,e)}(x)=\varphi_e(\varphi_d(x)),$$
+  where the left side is defined exactly if $\varphi_d(x)$ and $\varphi_e(\varphi_d(x))$ are defined.
+
+  (b) Let $\langle e,x\rangle$ be the number of the pair $(e,x)$. Show that there is one $u$ such that $\varphi_u(\langle e,x\rangle)=\varphi_e(x)$ for all $e$ and $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.diagonal.universal
+  capability: apply
+cue: hinted
+difficulty:
+- notation

@@ -1,0 +1,29 @@
+id: x.prob.walks.time-ahead
+kind: problem
+cluster: prob-walks
+status: draft
+title: How long is Ann ahead?
+gist: Ann and Bob toss a fair coin again and again, and the time during which Ann is ahead has a surprising law.
+body: |-
+  Ann gets a point from Bob for each head, and Bob gets one from Ann for each tail. The coin is fair, and it is tossed $2n$ times, independently, with $n\ge1$. Let $S_t$ be Ann's account after $t$ tosses, with $S_0=0$. The toss $t$ *belongs to Ann* if $S_{t-1}\ge0$ and $S_t\ge0$. Otherwise it belongs to Bob. Let $a_k=\binom{2k}k\frac1{4^k}$, and let $f_{2j}$ be the chance that $S$ is $0$ after $2j$ tosses for the first time since the start.
+
+  (a) Show that all $2n$ tosses belong to Ann with the chance $a_n$.
+
+  (b) Show that $\sum_{j=1}^mf_{2j}\,a_{m-j}=a_m$ for $m\ge1$.
+
+  (c) Show that for $0\le k\le n$ exactly $2k$ tosses belong to Ann with the chance $a_k\,a_{n-k}$.
+
+  (d) In ten tosses, what is the chance that at least eight of them belong to the same person?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.walks.last-zero
+  capability: apply
+- atom: prob.walks.first-return
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

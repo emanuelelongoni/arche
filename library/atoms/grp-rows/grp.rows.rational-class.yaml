@@ -1,0 +1,23 @@
+id: grp.rows.rational-class
+kind: statement
+cluster: grp-rows
+status: draft
+title: Values that are integers
+gist: If an element of finite order is conjugate to all its powers with coprime exponents, all characters have integer
+  values there, so all entries in the table of a symmetric group are integers.
+body: |-
+  Let $G$ be a finite group, and let $g\in G$ have the order $n$. If $g$ is conjugate to $g^j$ for every $j\ge1$ that is coprime to $n$, then $\chi(g)\in\mathbb Z$ for every complex character $\chi$ of $G$.
+
+  In particular all characters of the symmetric groups $S_m$ have only integer values.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character-values
+  capability: read
+  reason: A value is a sum of roots of unity.
+relations:
+- relation: illuminates
+  target: grp.permutations.conjugate-to-coprime-powers
+  reason: This is why the tables of the symmetric groups contain only integers.

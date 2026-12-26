@@ -1,0 +1,25 @@
+id: logic.ordinals.train
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: The train that arrives empty
+gist: If there is a stop for each countable ordinal, and at each one somebody gets off and only countably many get
+  on, nobody is on the train at the end.
+body: |-
+  A train has one stop for each ordinal $\alpha<\omega_1$. It starts empty at the stop $0$. At each stop first at least one passenger gets off, if there is anybody on the train. Then finitely or countably many people get on, or nobody. Nobody gets on twice. On arrival at a stop $\alpha$ those are on the train who got on at a stop before $\alpha$ and did not get off before $\alpha$.
+
+  (a) For each $\beta<\omega_1$ there is a stop $\lambda>\beta$ at which the train arrives empty.
+
+  (b) Everybody who gets on gets off at some stop. So nobody is on the train after all stops.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.omega-one
+  capability: read
+  reason: The ordinal omega one.
+relations:
+- relation: illuminates
+  target: logic.sets.fodor
+  reason: The train is a hand-made case of that theorem.

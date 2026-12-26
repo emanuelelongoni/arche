@@ -17,6 +17,12 @@ source:
   original: true
 references: []
 proves: logic.diagonal.halting
+techniques:
+- atom: tech.differ-from-each-on-the-list
+  citation: If halting were decidable, a program could stop on $x$ exactly if program $x$ does not stop on $x$.
+    It differs from each program $e$ at the input $e$, so it has no number.
+  distance: 1
+  span: whole
 requires:
 - atom: logic.diagonal.universal
   capability: apply

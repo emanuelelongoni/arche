@@ -1,0 +1,57 @@
+id: nt.remainders.eg-eleven
+kind: example
+cluster: nt-remainders
+status: draft
+title: The first modulus that notices
+gist: The equation in which a fifth power is a square plus four has solutions modulo every number up to ten, and
+  none modulo eleven.
+body: |-
+  *The equation*
+
+  Does $y^5=x^2+4$ have a solution in integers?
+
+  *Ten moduli that say nothing*
+
+  For $m=1,2,\ldots,10$ there is a solution modulo $m$. One can take
+
+  | $m$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | $x$ | $0$ | $1$ | $0$ | $1$ | $0$ | $1$ | $0$ | $1$ | $0$ | $3$ |
+  | $x^2+4$ | $0$ | $1$ | $1$ | $1$ | $4$ | $5$ | $4$ | $5$ | $4$ | $3$ |
+  | $y$ | $0$ | $1$ | $1$ | $1$ | $4$ | $5$ | $2$ | $5$ | $7$ | $3$ |
+
+  This is no accident. For these $m$ the number $5$ is coprime to $\varphi(m)$. So $5u\equiv1\pmod{\varphi(m)}$ for some $u\ge1$, and by Euler's theorem [[grp.cosets.fermat-euler]] every unit $c$ modulo $m$ is a fifth power, $c=(c^u)^5$. It is enough to find an $x$ for which $x^2+4$ is a unit.
+
+  *The modulus eleven*
+
+  The first prime $p$ for which $5$ divides $p-1$ is $11$. Modulo $11$ the fifth powers are $0$, $1$ and $-1$ [[nt.remainders.power-classes]]. So $y^5-4$ is $7$, $8$ or $6$. The squares modulo $11$ are $0,1,3,4,5,9$. None of them is $6$, $7$ or $8$. So the equation has no solution modulo $11$, and none in integers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.remainders.power-classes
+  capability: apply
+  reason: It counts the fifth powers modulo a prime.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Euler's theorem makes every unit a fifth power modulo each of the first ten numbers.
+relations:
+- relation: illuminates
+  target: nt.remainders.power-classes
+  reason: The first prime for which the fifth powers are rare is the first modulus that excludes the equation.
+parts:
+- id: the-equation
+  title: The equation
+- id: ten-moduli-that-say-nothing
+  title: Ten moduli that say nothing
+- id: the-modulus-eleven
+  title: The modulus eleven
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/PowerClasses.lean
+  declaration: Arche.Lessons.Next.N5Remainders.PowerClasses.eleven
+  scope: The ten columns of the table, with x² + 4 coprime to m in each; a solution modulo each m from 1 to 10;
+    5 is coprime to φ(m) for these m; if 5 is coprime to φ(m), every unit c is (c^u)^5 with 5u ≡ 1 modulo φ(m),
+    by Euler's theorem. The number 11 is the least prime p with 5 dividing p-1; the fifth powers modulo 11 are 0,
+    1, -1 (from the certified power classes), the squares are 0, 1, 3, 4, 5, 9 (computed), and so y^5 = x² + 4 has
+    no solution modulo 11 and none in integers.

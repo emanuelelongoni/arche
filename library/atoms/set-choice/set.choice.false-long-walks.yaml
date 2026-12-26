@@ -1,0 +1,17 @@
+id: set.choice.false-long-walks
+kind: refuted-claim
+cluster: set-choice
+status: draft
+title: Do walks of every length give an endless walk?
+gist: It is claimed that walks of all finite lengths can be put together to one that never ends.
+body: Let $R$ be a relation on a set $X$ and $a\in X$. Suppose that for every $n$ there are $x_0,\ldots,x_n\in X$
+  with $x_0=a$ and $x_0\mathrel Rx_1\mathrel R\cdots\mathrel Rx_n$. Then, as $n$ grows, one obtains an endless sequence
+  $a=x_0\mathrel Rx_1\mathrel Rx_2\mathrel R\cdots$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.dependent
+  capability: compare
+  reason: The axiom assumes that there is no dead end anywhere.

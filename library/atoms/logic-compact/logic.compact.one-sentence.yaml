@@ -1,0 +1,22 @@
+id: logic.compact.one-sentence
+kind: statement
+cluster: logic-compact
+status: draft
+title: If yes and no can both be listed
+gist: If a kind of structure and its opposite can both be described by lists of sentences, one sentence is enough.
+body: |-
+  Let $L$ be a language, and let $K$ be a class of $L$-structures. The following are equivalent.
+
+  (a) There is a sentence that is true in the structures in $K$ and false in all other $L$-structures.
+
+  (b) There are a set $T$ of sentences whose models are exactly the structures in $K$, and a set $T'$ of sentences whose models are exactly the $L$-structures that are not in $K$.
+
+  *Example.* The infinite sets are the models of the sentences "there are at least $n$ elements" for $n=1,2,3,\ldots$ There is no set of sentences whose models are the finite sets. So no single sentence says "infinite".
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Models of a set of sentences.

@@ -12,6 +12,20 @@ source:
   part: change.proof
 references:
 - arche.sections.change
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two normalised sections $t$ and $s$ project to the same element of $Q$. So $t(x)s(x)^{-1}$ lies in the
+    kernel $A$, and it is recorded there as a function $c(x)$.
+  distance: 1
+  span:
+  - read
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: The factor set records how far a section is from a homomorphism. Replacing $s(x)$ by $i(c(x))s(x)$ changes
+    it by exactly $c(x) + x \cdot c(y) - c(xy)$.
+  distance: 2
+  span:
+  - expand
+  - collect
 requires:
 - atom: grp.extensions.extension
   capability: read

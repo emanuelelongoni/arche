@@ -24,6 +24,19 @@ source:
   original: true
 references: []
 proves: comb.boolean.expansion
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Let $i$ lie in exactly one of $S$ and $T$. The points of the cube are paired by changing the sign of
+    $x_i$. The product $\chi_S\chi_T$ has opposite values at the two points of a pair, so its mean is 0.
+  distance: 1
+  span:
+  - s1
+- atom: tech.count-with-zero-and-one
+  citation: The function that is 1 at one point $a$ of the cube and 0 elsewhere is the product of the factors $\frac{1+a_ix_i}2$.
+    Multiplied out it is a sum of the functions $\chi_S$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: comb.boolean.characters
   capability: apply

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* If $K$ escaped from a maximal subgroup $M$ of $G$, then $G = KM$. Intersecting this factorisation with $H$ gives $H = K(H \cap M)$, a supplement of $K$ inside $H$. But $K$ lies in $\Phi(H)$, which has no proper supplement in $H$, so $H \cap M = H$, and that puts $K$ back inside $M$.
 
-  *Part 1.* Let $K$ be normal in $G$ with $K \le \Phi(H)$, where $H \le G$. Suppose that $K \not\le \Phi(G)$. Then $\Phi(G) \ne G$, and some maximal subgroup $M$ of $G$ does not contain $K$. By the second fact of the preamble, $G = KM$.
+  *Part 1.* Let $K$ be normal in $G$ with $K \le \Phi(H)$, where $H \le G$. Suppose that $K \not\le \Phi(G)$. Then $\Phi(G) \ne G$, and some maximal subgroup $M$ of $G$ does not contain $K$. Since $K$ is normal in $G$, $KM$ is a subgroup; it contains $M$ strictly, because $K \not\le M$, and $M$ is maximal, so $G = KM$.
 
   Now $K \le \Phi(H) \le H$. Dedekind's law ([[grp.cosets.dedekind-law]]) says that for subgroups $A, B, L$ with $A \le L$ one has $A(B \cap L) = AB \cap L$. With $A = K$, $B = M$ and $L = H$:
 
@@ -72,8 +72,8 @@ annotations:
 requires:
 - atom: grp.cosets.dedekind-law
   capability: apply
-  reason: Intersecting the product of a normal subgroup and a maximal subgroup with H gives the product
-    needed for the supplement argument.
+  reason: Intersecting the product of a normal subgroup and a maximal subgroup with H gives the product needed for
+    the supplement argument.
 - atom: grp.nilpotent.frattini-supplement
   capability: apply
   reason: A subgroup of the Frattini subgroup cannot have a proper supplement in H.
@@ -84,3 +84,10 @@ requires:
   capability: apply
   reason: The Frattini subgroup of a normal subgroup is normal in the ambient group because it is characteristic
     in the normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniOfNormalSubgroups.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniOfNormalSubgroups.dedekindLawInTheNormalSubgroup
+  scope: 'Both parts for a finite group G, and the remark that part 1 holds for every group G and every finite subgroup
+    H. The proof is that of the prose: G = KM, Dedekind''s law checked on elements, and the supplement theorem in
+    H (taken from Mathlib). The remark that part 2 fails for subgroups that are not normal belongs to another atom
+    and is not formalised here.'

@@ -32,3 +32,10 @@ requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: Subgroups with trivial intersection and covering sum give an internal direct product.
+lean:
+  path: lean/Arche/Lessons/PGroups/ComplementsInElementaryAbelian.lean
+  declaration: Arche.Lessons.PGroups.ComplementsInElementaryAbelian.largest_subgroup_avoiding_w
+  scope: 'Every subgroup W of a finite abelian group with x^p = 1 for all x, written multiplicatively, has a complement
+    U, and multiplication is an isomorphism from W x U to the group. The proof is that of the prose and uses no
+    linear algebra: U has largest order among the subgroups that meet W trivially, and an element y outside WU would
+    be recovered from y^b by an inverse of b modulo p. The remark on C_4 x C_2 after the proof is not formalised.'

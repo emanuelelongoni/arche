@@ -1,0 +1,28 @@
+id: set.order.wqo-rankings
+kind: statement
+cluster: set-order
+status: draft
+title: When is every ranking a well-order?
+gist: Exactly if there is neither an endless descent nor an infinite set of incomparable things.
+body: |-
+  For a partial order $\le$ on a set $X$ the following are equivalent.
+
+  (a) It is a well-quasi-order: in every infinite sequence $x_1,x_2,\ldots$ in $X$ there are $i<j$ with $x_i\le x_j$.
+
+  (b) There is no infinite sequence $x_1>x_2>x_3>\cdots$, and there is no infinite antichain.
+
+  (c) Every ranking of $(X,\le)$ is a well-order.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.termination.well-quasi-order
+  capability: read
+  reason: The notion of a well-quasi-order.
+- atom: set.order.rankings
+  capability: apply
+  reason: Every partial order has a ranking.
+- atom: set.choice.well-order
+  capability: read
+  reason: What a well-order is.

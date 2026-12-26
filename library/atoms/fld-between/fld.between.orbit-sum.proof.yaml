@@ -1,0 +1,53 @@
+id: fld.between.orbit-sum.proof
+kind: proof
+cluster: fld-between
+status: draft
+title: A sum that cannot always be zero
+gist: The orbit sum is fixed by the group, and it is not the zero map because different automorphisms are independent.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $T$ is linear over $K$, and $T(a)\in K$ for every $a\in L$. For $c\in K$ we have $\sigma(ca)=c\,\sigma(a)$. For $\tau\in G$ we have $\tau(T(a))=\sum_\sigma\tau\sigma(a)=T(a)$, because $\tau\sigma$ runs through $G$ when $\sigma$ does.
+
+  *Step 2.* The image of $T$ is $K$. By [[fld.galois.independence]] the sum of the different automorphisms $\sigma\in G$ is not the zero map. So $T(a)\ne0$ for some $a$. The image is a subspace of $K$ over $K$ that is not $0$, and $K$ has dimension $1$ over itself. This proves (a).
+
+  *Step 3.* Part (b) holds. Let $c\in K$. By the second step $c=T(a)$ for some $a\in L$, and $a=\sum_ik_ib_i$ with finitely many $k_i\in k$ and $b_i\in B$. Since $k\subseteq K$, we get $c=\sum_ik_iT(b_i)$. $\blacksquare$
+
+  *Remarks*
+
+  For an element $c\in K$ we have $T(c)=|G|\,c$. If $|G|$ is not $0$ in $L$, this shows at once that the image is $K$. In general this short way is closed. In the field with four elements and its group of order $2$ we have $T(1)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.between.orbit-sum
+requires:
+- atom: fld.galois.independence
+  capability: apply
+  reason: A sum of different automorphisms is not zero.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $T$ is linear over $K$, and $T(a)\in K$ for every $a\in L$.
+  title: The image lies in the fixed field
+- id: s2
+  output: The image of $T$ is $K$.
+  title: The image is everything
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Spanning sets
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/OrbitSum.lean
+  declaration: Arche.Lessons.Next.N3Between.OrbitSum.orbit_sum
+  scope: Parts (a) and (b) for every finite group G of automorphisms of any field L, every subfield k of the fixed
+    field and every spanning set B, finite or not. The proof follows the three steps and uses the certified independence
+    of automorphisms. The remark T(c) = |G|c and its use when |G| is not 0 are in `remarks`, with T(1) = 0 for a
+    group of order 2 in characteristic 2; the field with four elements itself is in `FixedFunctions.lean`.

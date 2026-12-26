@@ -1,0 +1,30 @@
+id: x.ring.climb.steps
+kind: problem
+cluster: ring-climb
+status: draft
+title: How many steps down?
+gist: Find the longest chains of ideals in quotients of the integers and of polynomials, bound the number of maximal
+  ideals, and show that the ideals of a ring without 1 can climb for ever without descending for ever.
+body: |-
+  (a) How many steps has the longest chain of different ideals in $\mathbb Z/n$ for $n\ge1$? How many in $K[x]/(f)$ for a field $K$ and a polynomial $f\neq0$?
+
+  (b) Let $R$ be a commutative ring that contains a field $K$ and has the finite dimension $d$ as a vector space over $K$. Show that $R$ has at most $d$ maximal ideals. For which numbers $d\geq1$ is there such a ring with exactly $d$ maximal ideals?
+
+  (c) Let $G$ be the group of all fractions $\frac a{2^n}$ with integers $a$ and $n\ge0$, modulo the integers. Give it the multiplication in which every product is $0$. Show that every descending sequence of ideals of this ring without $1$ becomes constant, and that not every ascending one does. Which steps in the proof of [[ring.artinian.zero-product]] fail for this ring?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.artinian.zero-product
+  capability: explain
+  reason: Part (c) asks where its proof uses the element 1.
+- atom: ring.artinian.when
+  capability: recognise
+  reason: A common bound for all chains is equivalent to the descending condition.
+exercises:
+- atom: ring.artinian.when
+  capability: explain
+cue: hinted
+difficulty:
+- coordination

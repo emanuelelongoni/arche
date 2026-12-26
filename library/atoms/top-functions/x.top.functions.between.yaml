@@ -1,0 +1,26 @@
+id: x.top.functions.between
+kind: problem
+cluster: top-functions
+status: draft
+title: A continuous function between two others
+gist: Where constants do near each point, an average of constants does everywhere.
+body: |-
+  Let $X$ be a metric space. The functions $g$ and $h$ below need not be continuous.
+
+  (a) Let $g:X\to\mathbb R$ be a function such that each point of $X$ has a neighbourhood on which $g$ is bounded above. Show that there is a continuous $f:X\to\mathbb R$ with $f\ge g$.
+
+  (b) Let $g<h$ be real functions on $X$ such that for each real number $c$ the sets where $g<c$ and where $h>c$ are open. Show that there is a continuous $f$ with $g<f<h$.
+
+  (c) Suppose that $X$ is not compact. Show that there is a function $g$ as in (a) that is not bounded above.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.convex-choice
+  capability: read
+  reason: The allowed values form intervals.
+exercises:
+- atom: top.functions.convex-choice
+  capability: apply
+cue: hinted

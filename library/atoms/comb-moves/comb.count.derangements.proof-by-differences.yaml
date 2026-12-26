@@ -1,0 +1,55 @@
+id: comb.count.derangements.proof-by-differences
+kind: proof
+cluster: comb-moves
+status: draft
+title: The left edge of the table of factorials
+gist: Sort all permutations by the set of elements that they move. This writes n! as a sum over derangement numbers,
+  and a table of differences undoes it.
+body: |-
+  *The idea*
+
+  The number of all permutations is easy. Each permutation moves some elements, and there it is a permutation without a fixed point.
+
+  *The argument*
+
+  *Step 1.* For all $n\ge0$ we have $n!=\sum_{k=0}^n\binom nkD_k$. For a permutation of $\{1,\ldots,n\}$ let $M$ be the set of the elements that it moves. It sends $M$ to $M$ and has no fixed point there. Conversely a subset $M$ with $k$ elements and one of the $D_k$ permutations of $M$ without a fixed point give a permutation that moves exactly the elements of $M$.
+
+  *Step 2.* The formula holds. By part (a) of [[comb.moves.differences]] with $f(n)=n!$ and $g(k)=D_k$ we get
+  $$D_n=\sum_{j=0}^n(-1)^{n-j}\binom njj!=\sum_{j=0}^n(-1)^{n-j}\frac{n!}{(n-j)!}=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.$$
+
+  This is the claim. $\blacksquare$
+
+  *Remarks*
+
+  By part (b) of the same statement the numbers $1,0,1,2,9,44,\ldots$ are the left edge of the table of differences of $1,1,2,6,24,120,\ldots$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.count.derangements
+requires:
+- atom: comb.moves.differences
+  capability: apply
+  reason: A sum with binomial coefficients is undone.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all $n\ge0$ we have $n!=\sum_{k=0}^n\binom nkD_k$.
+  title: Sort all permutations
+- id: s2
+  output: The formula holds.
+  title: The formula
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Differences.lean
+  declaration: Arche.Lessons.Next.N7Moves.Differences.derangements_formula
+  scope: The formula over the rational numbers, for every n, with D_0 = 1. Permutations are sorted by the set of
+    the elements that they move, then part (a) of the statement on differences is applied. The remark that the D_k
+    are the left edge of the table of the factorials is the last part; its numerical values are not listed.

@@ -43,8 +43,8 @@ annotations:
   - '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
     the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
   packaging:
-  - 'Direct: a special case of a theorem already proved. The move is [[tech.carry-over-by-analogy]], carried
-    out once and for all in [[grp.series.operator-jordan-holder]].'
+  - 'Direct: a special case of a theorem already proved. The move is [[tech.carry-over-by-analogy]], carried out
+    once and for all in [[grp.series.operator-jordan-holder]].'
 requires:
 - atom: grp.series.chief-iff-minimal-normal-factors
   capability: apply
@@ -54,5 +54,15 @@ requires:
   reason: Use equivariant matching of factors and the bound on nontrivial factors of any operator series.
 - atom: grp.series.chief-series-exists.proof-refine-until-the-length-bound
   capability: apply
-  reason: Reuse the longest-refinement construction with the new length bound and retain the given normal term
-    or chief factor.
+  reason: Reuse the longest-refinement construction with the new length bound and retain the given normal term or
+    chief factor.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/ChiefJordanHolder.lean
+  declaration: Arche.Lessons.GroupSeries.ChiefJordanHolder.by_operators
+  scope: 'Both parts, for every group that has a chief series: equal length and a bijection of the factors by isomorphisms
+    that commute with conjugation; the chief length bounds every normal series without repeated terms; each such
+    series refines to a chief series; every normal subgroup is a term of a chief series; and every chief factor
+    is G-isomorphic to a factor of any given chief series. It follows the prose: chief series are the composition
+    series for G acting on itself by conjugation, the certified Jordan-Hölder theorem with operators is applied,
+    and the argument of greatest length is reused with the new bound. The closing remarks of the statement on composition
+    series are not formalised.'

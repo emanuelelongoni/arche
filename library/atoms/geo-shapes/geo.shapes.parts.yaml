@@ -1,0 +1,32 @@
+id: geo.shapes.parts
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Every triangle is the sum of two equilateral ones
+gist: Three complex numbers are their mean plus the corners of two equilateral triangles that run round in opposite
+  directions, and the area and the sides are read from the two sizes.
+body: |-
+  Let $\omega=e^{2\pi i/3}$, and let $a,b,c$ be complex numbers. Put
+  $$g=\frac{a+b+c}3,\qquad P=\frac{a+\omega b+\omega^2c}3,\qquad Q=\frac{a+\omega^2b+\omega c}3 .$$
+
+  (a) We have
+  $$a=g+Q+P,\qquad b=g+\omega Q+\omega^2P,\qquad c=g+\omega^2Q+\omega P,$$
+  and $g,P,Q$ are the only numbers with this property. The points $Q,\omega Q,\omega^2Q$ are the corners of an equilateral triangle around $0$ in counterclockwise order, or all $0$. The points $P,\omega^2P,\omega P$ are such corners in clockwise order, or all $0$.
+
+  (b) $|b-c|^2+|c-a|^2+|a-b|^2=9\,(|Q|^2+|P|^2)$.
+
+  (c) Let $F$ be the area of the triangle $a,b,c$, taken as positive in counterclockwise order, as negative in clockwise order, and as $0$ for three points on one line. Then $F=\dfrac{3\sqrt3}4\,(|Q|^2-|P|^2)$.
+
+  (d) $|b-c|^2+|c-a|^2+|a-b|^2\ge4\sqrt3\,|F|$. Equality holds exactly if $P=0$ or $Q=0$, that is, for equilateral triangles and for $a=b=c$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: compare
+  reason: The three numbers are the Fourier coefficients of a function on three points.
+relations:
+- relation: illuminates
+  target: geo.plane.napoleon
+  reason: The combination that vanishes there is one of the two parts.

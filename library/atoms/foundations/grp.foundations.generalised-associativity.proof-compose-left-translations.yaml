@@ -47,6 +47,17 @@ annotations:
     none).'
   packaging:
   - Strong induction on the number of factors; direct.
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: A bracketed product $p$ is replaced by what it does to a test element, $x\mapsto px$. This is one factor
+    acting after another, where no brackets occur, and $x=e$ gives $p$ back.
+  distance: 1
+  span: whole
+- atom: tech.act-on-itself-by-translation
+  citation: Each factor $a_i$ acts on the monoid by left multiplication. Any bracketed product acts as these maps
+    carried out in turn, so its value at $e$ does not depend on the brackets.
+  distance: 2
+  span: whole
 relations:
 - relation: same-idea-as
   target: grp.permutations.cayley

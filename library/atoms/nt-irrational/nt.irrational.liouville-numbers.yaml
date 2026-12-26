@@ -1,0 +1,22 @@
+id: nt.irrational.liouville-numbers
+kind: definition
+cluster: nt-irrational
+status: draft
+title: Liouville numbers
+gist: A Liouville number is a real number that fractions approach faster than every power of the denominator.
+body: |-
+  A real number $x$ is a *Liouville number* if for every integer $n\ge1$ there are integers $p$ and $q\ge2$ with
+  $$0<\Bigl|x-\frac pq\Bigr|<\frac1{q^n}.$$
+
+  An example is $L=\sum_{k\ge1}10^{-k!}$. For $q=10^{n!}$ the sum of the first $n$ terms is a fraction $\frac pq$, and $0<L-\frac pq<\frac2{q^{n+1}}<\frac1{q^n}$ [[nt.approx.liouville-number.proof]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: nt.approx.liouville-number.proof
+  reason: It estimates the example.
+- relation: contrasts-with
+  target: nt.approx.liouville
+  reason: An algebraic irrational number keeps a distance that is given by one power of the denominator.

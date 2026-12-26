@@ -1,0 +1,121 @@
+id: tech.make-it-from-its-descriptions
+kind: technique
+cluster: techniques
+status: draft
+title: Make it from its descriptions
+gist: Take the descriptions of the missing thing, say when two of them mean the same, and let the classes be the new
+  things.
+body: |-
+  *What one sees*
+
+  Something is missing. No whole number gives $1$ when it is doubled. The fractions $1$, $1.4$, $1.41$, $1.414,\ldots$ that one gets from the digits of $\sqrt2$ have no fraction as their limit. Still, one can say exactly what is meant: "the quotient of $1$ and $2$", "the limit of this sequence". There are many ways to say it: the quotient of $2$ and $4$ should be the same thing.
+
+  *The move*
+
+  (a) Collect the descriptions. They are made of things that exist: pairs, sequences, words, polynomials.
+
+  (b) Say when two descriptions mean the same. The rule may speak only of things that exist.
+
+  (c) Check that this is an equivalence relation, and take its classes as the new things.
+
+  (d) Define on the descriptions what one wants to do with the new things, for example how to add them. Check that the result does not depend on the description.
+
+  (e) Find the old things among the new ones. Check that nothing is missing any more.
+
+  The hard step is (b). To find the rule, suppose for a moment that the missing things are there. Write down that two of them are equal, and change the equation until it contains only old things. So $\frac ab=\frac cd$ becomes $ad=cb$. This is a way to find the rule and proves nothing. The proof is (c) to (e).
+
+  *The same move in different places*
+
+  | | What is missing | A description of it | Two mean the same if |
+  |---|---|---|---|
+  | [[set.numbers.rationals-work.proof|Fractions]] | quotients of integers | a pair $(a,b)$ of integers with $b\ne0$ | for $(a,b)$ and $(c,d)$: $ad=cb$ |
+  | [[top.compact.completion.proof-by-cauchy-sequences|A space without gaps]] | limits | a sequence whose members come close to each other | the distance of their $n$-th members tends to $0$ |
+  | [[ring.splitting.quotient.proof|A root for a polynomial]] | a root of an irreducible polynomial $f$ | a polynomial, read as a calculation with the root | their difference is a multiple of $f$ |
+  | [[logic.automata.myhill-nerode.proof|A smallest automaton]] | its states | a word that has been read | the same continuations complete them to words of the language |
+  | [[top.coverings.universal.proof|A covering in which all loops shrink]] | its points | a path from a fixed point of the space below | one can be deformed into the other with fixed ends |
+  | [[alg.laws.derivation.proof|An algebra with no accidental laws]] | its elements | a term, such as $x\cdot(y\cdot x)$ | the given laws allow one to derive that they are equal |
+
+  In every row a new thing is a class of descriptions, or something that stands for one, and the last column never mentions the missing thing. In the third and in the last row the wanted equations hold because they were declared to hold. What needs a proof is that not too much has become equal.
+
+  *Where it fails*
+
+  *The rule may not be an equivalence relation.* Allow all pairs of integers as fractions, also those with second entry $0$. By the rule $ad=cb$ the pair $(1,1)$ means the same as $(0,0)$, and $(0,0)$ means the same as $(0,1)$. But $(1,1)$ and $(0,1)$ do not mean the same, since $1\cdot1\ne0\cdot1$. See [[set.numbers.false-zero-denominator.witness]].
+
+  *The old things may become equal.* In the integers modulo $6$ no $z$ satisfies $2z=1$. Suppose that such a $z$ is added all the same, and the laws of a ring are kept. Then $3=3\cdot2z=(3\cdot2)z=0$. So $3$ and $0$ have become equal, and the old ring is not inside the new one. This is the danger in (e). For fractions in general see [[ring.localisation.embedding]].
+
+  *An operation may depend on the description.* Try to add fractions by adding the numerators and adding the denominators. From $\frac12$ and $\frac11$ one gets $\frac23$. From $\frac24$ and $\frac11$ one gets $\frac35$. But $\frac12=\frac24$ and $\frac23\ne\frac35$. Step (d) fails.
+
+  *Not the same*
+
+  Is there a larger place already in which the thing can be found? See [[tech.enlarge-the-problem]], and if it is the smallest of its kind there, [[tech.define-the-smallest-such-object]]. Are the classes known, and is a map out of them wanted? See [[tech.factor-through-the-quotient]]. Does the thing exist, and is it replaced by its relations to others? See [[tech.replace-a-thing-by-what-it-does]]. Spaces can be completed in this way too: [[top.compact.completion.proof-by-distance-functions]] replaces points by their distances.
+
+  *Try it*
+
+  - [[set.numbers.integers-work]]: negative numbers are wanted, and only $0,1,2,\ldots$ with sums and products are there. How can one say without subtraction that two differences are equal?
+  - [[ring.ore.condition]]: fractions $a^{-1}b$ are wanted in a ring where $ab$ and $ba$ may differ. What could such a fraction do to the element $a$, and to its multiples?
+  - [[logic.typed.heyting-complete]]: an algebra is wanted in which only the formulas with a proof get the value $1$. What could its elements be?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- alg.laws.derivation.proof
+- logic.automata.myhill-nerode.proof
+- logic.typed.heyting-complete
+- ring.localisation.embedding
+- ring.ore.condition
+- ring.splitting.quotient.proof
+- set.numbers.false-zero-denominator.witness
+- set.numbers.integers-work
+- set.numbers.rationals-work.proof
+- tech.define-the-smallest-such-object
+- tech.enlarge-the-problem
+- tech.factor-through-the-quotient
+- tech.replace-a-thing-by-what-it-does
+- top.compact.completion.proof-by-cauchy-sequences
+- top.compact.completion.proof-by-distance-functions
+- top.coverings.universal.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.make-it-from-its-descriptions
+  name: Make it from its descriptions
+  cue: The thing is missing, but one can say very well which one is meant, in many ways.
+  move: Take the descriptions of the missing thing, say when two of them mean the same, and let the classes be the new
+    things.
+  near:
+  - tech.enlarge-the-problem
+  - tech.define-the-smallest-such-object
+  - tech.factor-through-the-quotient
+  - tech.replace-a-thing-by-what-it-does
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The new things are the classes of a relation with these three properties.
+relations:
+- relation: confusable-with
+  target: tech.enlarge-the-problem
+  reason: There one goes to a larger place and works in it. Here the larger place does not exist yet and is made.
+- relation: confusable-with
+  target: tech.define-the-smallest-such-object
+  reason: There the thing is cut out of something that is there already, as the smallest part of a kind. Here nothing
+    contains it yet.
+- relation: confusable-with
+  target: tech.factor-through-the-quotient
+  reason: There the classes are given, and a map out of them is wanted. Here the classes themselves are wanted. The check
+    that a rule does not depend on the description is the same.
+- relation: confusable-with
+  target: tech.replace-a-thing-by-what-it-does
+  reason: There the thing exists, and one looks at its relations to all others in place of it. Here only descriptions
+    exist.

@@ -1,0 +1,60 @@
+id: x.top.symbols.rabbits.solution
+kind: solution
+cluster: top-symbols
+status: draft
+title: Each word begins with the one before
+gist: The lengths are Fibonacci numbers, and an eigenvector of the matrix of the substitution gives the frequencies,
+  which are the inverse of the golden ratio and its square.
+body: |-
+  *Answer*
+
+  (a) $F_{n+2}$ letters, with the Fibonacci numbers $F_1=F_2=1$. (b) $\frac1\varphi$ for $0$ and $\frac1{\varphi^2}$ for $1$. (c) The periodic sequence $010101\ldots$
+
+  *The argument*
+
+  *Step 1.* We have $\zeta^{n+1}(0)=\zeta^n(0)\,\zeta^{n-1}(0)$ for $n\ge1$. Indeed $\zeta^{n+1}(0)=\zeta^n(01)=\zeta^n(0)\zeta^n(1)$ and $\zeta(1)=0$. The lengths of $\zeta^0(0)=0$ and $\zeta(0)=01$ are $1=F_2$ and $2=F_3$. So $\zeta^n(0)$ has $F_{n+2}$ letters.
+
+  *Step 2.* There is exactly one fixed sequence. By $\zeta(0)=01$ the word $\zeta^{n+1}(0)$ begins with $\zeta^n(0)$ for every $n\ge0$. So there is one sequence $x$ that begins with all these words, and $\zeta(x)=x$. Let $\zeta(y)=y$. As $\zeta(0)$ and $\zeta(1)$ begin with $0$, $y$ begins with $0$. So $y=\zeta^n(y)$ begins with $\zeta^n(0)$ for all $n$, and $y=x$.
+
+  *Step 3.* The frequencies are $\frac1\varphi$ and $\frac1{\varphi^2}$. The matrix is $M=\begin{pmatrix}1&1\\1&0\end{pmatrix}$, and $M^2$ has only positive entries, so $\zeta$ is primitive. The column $v$ with the entries $\frac1\varphi$ and $\frac1{\varphi^2}$ has the sum $1$, because $\varphi^2=\varphi+1$, and $Mv=\varphi v$. Use [[top.symbolic.substitution]] (b).
+
+  *Step 4.* The sequence $x$ is not periodic from any place on. Otherwise the frequency of $0$ would be the share of the zeros in one period, which is rational. But $\frac1\varphi$ is irrational.
+
+  *Step 5.* Part (c) holds. Every fixed sequence of a power of $\eta$ is a succession of words $01$. $\blacksquare$
+
+  *Remarks*
+
+  So being primitive gives frequencies, but it does not exclude a period.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.symbols.rabbits
+requires:
+- atom: top.symbolic.substitution
+  capability: apply
+  reason: The frequencies are the entries of the positive eigenvector.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\zeta^{n+1}(0)=\zeta^n(0)\,\zeta^{n-1}(0)$ for $n\ge1$.
+- id: s2
+  output: There is exactly one fixed sequence.
+- id: s3
+  output: The frequencies are $\frac1\varphi$ and $\frac1{\varphi^2}$.
+- id: s4
+  output: The sequence $x$ is not periodic from any place on.
+- id: s5
+  output: Part (c) holds.
+lean:
+  path: lean/Arche/Lessons/Astra/TopSymbols2/Rabbits.lean
+  declaration: Arche.Lessons.Astra.TopSymbols2.Rabbits.rabbits
+  scope: With false for zero and true for one, proves primitivity, a unique fixed sequence, Fibonacci lengths F_(n+2),
+    frequencies 1/φ and 1/φ², and no eventual period. The second primitive substitution produces 0101… from every
+    input.

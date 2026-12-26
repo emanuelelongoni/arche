@@ -1,0 +1,24 @@
+id: prob.walks.at-home
+kind: statement
+cluster: prob-walks
+status: draft
+title: The chance to be level
+gist: The chance that heads and tails are level after 2n fair tosses is caught between two simple bounds and behaves
+  like one divided by the square root of pi n.
+body: |-
+  For $n\ge0$ let $a_n=\binom{2n}n\frac1{4^n}$. This is the chance that $2n$ independent tosses of a fair coin show as many heads as tails.
+
+  (a) $a_0=1$ and $a_{n+1}=\frac{2n+1}{2n+2}\,a_n$.
+
+  (b) The numbers $na_n^2$ increase, the numbers $(n+\frac12)a_n^2$ decrease, and both tend to $\frac1\pi$. So for $n\ge1$
+  $$\frac1{\sqrt{\pi(n+\frac12)}}<a_n<\frac1{\sqrt{\pi n}}.$$
+
+  (c) $a_0+a_1+\cdots+a_{n-1}=2n\,a_n$ for all $n\ge0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.series.wallis
+  capability: apply
+  reason: It gives the constant pi.

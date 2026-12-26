@@ -1,0 +1,55 @@
+id: mod.lost.residues-projective.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Split the ring, then split the module
+gist: The sequence from Z/n to Z/m splits exactly for coprime orders, and a module over a ring without square factors
+  falls apart into vector spaces.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $l=\frac nm$. The sequence
+  $$0\to\mathbb Z/l\to\mathbb Z/n\to\mathbb Z/m\to0,\qquad a\mapsto ma,\quad b\mapsto b,$$
+  is exact. By [[mod.sequences.coprime]] it splits if and only if $l$ and $m$ have no common factor larger than $1$. If $\mathbb Z/m$ is projective, it splits by [[mod.exact.projective]]. If it splits, then $\mathbb Z/n\cong\mathbb Z/l\oplus\mathbb Z/m$, so $\mathbb Z/m$ is a summand of a free module, and it is projective.
+
+  *Step 2.* Let $n=p_1\cdots p_s$ with different prime numbers, and let $M$ be a $\mathbb Z/n$-module. Let $q_i=\frac n{p_i}$ and $M_i=\{x\in M:p_ix=0\}$. The numbers $q_1,\dots,q_s$ have no common prime factor, so $1=c_1q_1+\dots+c_sq_s$ with whole numbers $c_i$. (For $n=1$ the module is $0$, and there is nothing to show.) Then $x=\sum c_iq_ix$ with $q_ix\in M_i$. If $\sum x_i=0$ with $x_i\in M_i$, multiply by $c_jq_j$. As $p_i$ divides $q_j$ for $i\ne j$, this gives $c_jq_jx_j=0$. But $c_jq_j$ is $1$ modulo $p_j$, so $x_j=0$. So $M$ is the direct sum of the $M_i$. Each $M_i$ is a vector space over the field $\mathbb Z/p_i$, so it is a direct sum of copies of $\mathbb Z/p_i$. By Step 1 there is for each $i$ a module $Q_i$ such that $\mathbb Z/p_i\oplus Q_i\cong\mathbb Z/n$. Add one copy of $Q_i$ for each copy of $\mathbb Z/p_i$. The sum is free, so $M$ is projective.
+
+  *Step 3.* If $p^2$ divides $n$, then $p$ and $\frac np$ have the common factor $p$, and $\mathbb Z/p$ is not projective by Step 1. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.residues-projective
+requires:
+- atom: mod.exact.projective
+  capability: apply
+  reason: Projective means that every sequence that ends there splits, and that it is a summand of a free module.
+- atom: mod.sequences.coprime
+  capability: apply
+  reason: When the sequence of cyclic groups splits.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One cyclic module
+- id: s2
+  output: Let $n=p_1\cdots p_s$ with different prime numbers, and let $M$ be a $\mathbb Z/n$-module.
+  title: No square factor
+  after:
+  - s1
+- id: s3
+  output: If $p^2$ divides $n$, then $p$ and $\frac np$ have the common factor $p$, and $\mathbb Z/p$ is not projective
+    by Step 1.
+  title: A square factor
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/ResiduesProjective.lean
+  declaration: Arche.Lessons.Next.N9Lost.ResiduesProjective.residues_projective
+  scope: The opening remark on modules over Z/n, (a) and (b), by the three steps of the prose; projective means
+    that maps can be lifted along every surjective linear map, for modules of every universe. The sequence and its
+    splitting are imported from the certificate of mod.sequences.coprime. A summand is given by two maps with the
+    composite 1, so the complements Q_i are not written out; the numbers c_i come from the prime factors being coprime
+    in pairs.

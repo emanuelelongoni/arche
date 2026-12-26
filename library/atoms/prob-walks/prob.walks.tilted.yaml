@@ -1,0 +1,26 @@
+id: prob.walks.tilted
+kind: statement
+cluster: prob-walks
+status: draft
+title: An unfair coin comes back finitely often
+gist: With an unfair coin the chance that the game is ever level again is one minus the difference of the two chances.
+body: |-
+  Let $0<p<1$ and $q=1-p$. A walk on $\mathbb Z$ makes independent steps, each $1$ with the chance $p$ and $-1$ with the chance $q$.
+
+  (a) A walk that starts at $1$ ever reaches $0$ with the chance $\min\bigl(1,\frac qp\bigr)$.
+
+  (b) A walk that starts at $0$ ever returns to $0$ with the chance $1-|p-q|=2\min(p,q)$. For $p\ne q$ it is at $0$ on average $\frac1{|p-q|}$ times, with the start included.
+
+  (c) For $0\le x<\frac14$
+  $$\sum_{n=0}^\infty\binom{2n}nx^n=\frac1{\sqrt{1-4x}}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.ruin
+  capability: read
+  reason: The chance to reach one height before another.
+- atom: prob.walks.visits
+  capability: read
+  reason: The mean number of visits home.

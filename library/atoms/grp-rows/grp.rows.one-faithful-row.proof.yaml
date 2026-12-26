@@ -1,0 +1,66 @@
+id: grp.rows.one-faithful-row.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: Different values give an invertible system
+gist: If an irreducible character occurs in none of these powers, a system of linear equations with a Vandermonde
+  matrix forces its value at the identity to be zero.
+body: |-
+  *The argument*
+
+  Let $a_1=\chi(e),a_2,\dots,a_r$ be the different values of $\chi$, and let
+  $$b_j=\sum_{g:\ \chi(g)=a_j}\overline{\psi(g)} .$$
+
+  *Step 1.* Suppose that $\langle\chi^m,\psi\rangle=0$ for all $m$ with $0\le m<r$. Then
+  $$0=|G|\langle\chi^m,\psi\rangle=\sum_g\chi(g)^m\,\overline{\psi(g)}=\sum_{j=1}^ra_j^m\,b_j\qquad(0\le m<r),$$
+  where $a_j^0=1$ also for $a_j=0$. The matrix with the entries $a_j^m$ is invertible by [[lin.exterior.vandermonde]], because the $a_j$ are different. So all $b_j$ are $0$.
+
+  *Step 2.* By [[grp.extensions.character-values]] $\chi(g)=\chi(e)$ holds only for elements that act as the identity, and here this is only $e$. So $b_1=\overline{\psi(e)}=\psi(e)\ne0$, a contradiction.
+
+  *Step 3.* In $S_4$ let the classes be ordered as in [[grp.extensions.eg-table-of-s4]], with the sizes $1,6,3,8,6$. The values $3,1,-1,0,-1$ are four different numbers, and $3$ occurs only at $e$, so the representation is faithful. The square is $9,1,1,0,1$. Its inner products with the rows $1,1,1,1,1$ and $1,-1,1,1,-1$ and $2,0,2,-1,0$ and $3,1,-1,0,-1$ and $3,-1,-1,0,1$ are $\frac{24}{24}$, $\frac{0}{24}$, $\frac{24}{24}$, $\frac{24}{24}$ and $\frac{24}{24}$. The powers with the exponents $0$ and $1$ do not contain the sign either. The cube is $27,1,-1,0,-1$, and its inner product with the sign is $\frac{27-6-3+6}{24}=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.one-faithful-row
+requires:
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: The matrix of the powers of different numbers is invertible.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: Only the elements that act as the identity have the value of e.
+- atom: grp.extensions.eg-table-of-s4
+  capability: compare
+  reason: The table for the example.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that $\langle\chi^m,\psi\rangle=0$ for all $m$ with $0\le m<r$.
+  title: Equations
+- id: s2
+  output: By [[grp.extensions.character-values]] $\chi(g)=\chi(e)$ holds only for elements that act as the identity,
+    and here this is only $e$.
+  title: The value at the identity
+- id: s3
+  output: In $S_4$ let the classes be ordered as in [[grp.extensions.eg-table-of-s4]], with the sizes $1,6,3,8,6$.
+  title: The example
+hypotheses:
+- hypothesis: The representation is faithful
+  used_in:
+  - s2
+  note: Only e has the value of e.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/OneFaithfulRow.lean
+  declaration: Arche.Lessons.Next.N11Rows.OneFaithfulRow.oneFaithfulRow
+  scope: 'For every finite group and every faithful complex representation of finite dimension, also of dimension
+    0, each irreducible character occurs in some power χ^m with 0 ≤ m < r, where r is the number of different values;
+    χ^m is proved to be the character of the m-th tensor power, with χ^0 = 1. The proof follows Steps 1 and 2: the
+    sums b_j, the invertible matrix of the powers a_j^m from the certificate of the Vandermonde determinant, and
+    b_1 = ψ(e) ≠ 0. For S_4 the five classes with their sizes, the five rows, the four values, the inner products
+    of the square with all rows, the powers 0 and 1 and the cube against the sign are proved, and also that the
+    sign is the only irreducible character that the square does not contain. The table of S_4, which the prose cites,
+    is proved in OneFaithfulRowSFour.lean, where its completeness is read off from the regular character instead
+    of from the sum of the squares. The attribution to Burnside and Brauer is not covered.'

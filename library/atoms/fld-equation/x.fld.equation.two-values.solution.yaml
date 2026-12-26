@@ -1,0 +1,62 @@
+id: x.fld.equation.two-values.solution
+kind: solution
+cluster: fld-equation
+status: draft
+title: A quadratic equation for two expressions
+gist: Sum and product of the two values are symmetric in the roots, so they are found from the coefficients. An
+  irreducible cubic over the rational numbers has a group of three elements exactly if the quadratic equation has
+  a rational root.
+body: |-
+  *The answer*
+
+  (a) The identity and the two cycles of length $3$. (b) $y^2-3qy+9q^2+p^3$. (c) Three elements for the first one, and six for the second one.
+
+  *The argument*
+
+  *Step 1.* Exactly the identity and the two cycles keep $P_1$. If the variables move round, the three terms of $P_1$ move round. The exchange of $x_1$ and $x_2$ carries $P_1$ to $P_2$, and $P_2\ne P_1$. The other two exchanges are products of this one with a cycle, so they also carry $P_1$ to $P_2$.
+
+  *Step 2.* The polynomial in (b) is as stated. Let $u$ and $v$ be the two values. From the coefficients $\alpha_1+\alpha_2+\alpha_3=0$, $\alpha_1\alpha_2+\alpha_1\alpha_3+\alpha_2\alpha_3=p$ and $\alpha_1\alpha_2\alpha_3=-q$. The product of the first two of these is $u+v+3\alpha_1\alpha_2\alpha_3$. So $u+v=3q$. For the product $uv$, multiply out:
+  $$uv=\sum_i\alpha_i^4\alpha_j\alpha_k+\sum_{i<j}\alpha_i^3\alpha_j^3+3\alpha_1^2\alpha_2^2\alpha_3^2 .$$
+  In the first sum $j$ and $k$ are the other two indices, so it is $-q\sum_i\alpha_i^3$. Since $\alpha_i^3=-p\alpha_i-q$, $\sum_i\alpha_i^3=-3q$, and the first sum is $3q^2$. For the second sum let $b_1,b_2,b_3$ be the products $\alpha_i\alpha_j$ with $i<j$. Then $b_1+b_2+b_3=p$, and the sum of the products of two of them is $\alpha_1\alpha_2\alpha_3(\alpha_1+\alpha_2+\alpha_3)=0$, and $b_1b_2b_3=q^2$. So $b_1^3+b_2^3+b_3^3=p^3+3q^2$. So $uv=3q^2+p^3+3q^2+3q^2=9q^2+p^3$.
+
+  *Step 3.* The groups are as in (c). Both cubics are irreducible, since only $\pm1$ and $\pm7$, or $\pm1$ and $\pm5$, can be rational roots, and none is one. For $p=-7$ and $q=7$ the polynomial is $y^2-21y+98=(y-7)(y-14)$. The two values are different and rational. By [[fld.equation.resolvent]] the group keeps $P_1$, so it is contained in the group of the first step. By [[fld.symmetry.roots]] the group is transitive on three roots, so it has these three elements. For $q=5$ the polynomial is $y^2-15y-118$. Its discriminant is $697=17\cdot41$, which is not a square. So the group does not keep the expression. It contains an element of order $2$, and as it is transitive, $3$ divides its order. So it has six elements. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.equation.two-values
+requires:
+- atom: fld.equation.resolvent
+  capability: apply
+  reason: What an expression tells about the group.
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: The group of an irreducible polynomial is transitive on the roots.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Exactly the identity and the two cycles keep $P_1$.
+  title: Who keeps the expression
+- id: s2
+  output: The polynomial in (b) is as stated.
+  title: The values for a cubic
+- id: s3
+  output: The groups are as in (c).
+  title: Two cubics
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/TwoValues.lean
+  declaration: Arche.Lessons.Next.N3Equation.TwoValues.main
+  scope: 'All three parts: (a) over every field K exactly the identity and the two cycles of length 3 keep P_1,
+    and every other permutation carries it to P_2, which is different; (b) for every field K and every extension
+    field that contains the roots, multiple roots allowed, y^2-3qy+9q^2+p^3 is the product of the two linear factors
+    of the values; (c) for any splitting field over Q and any numbering of the roots, the group of x^3-7x+7 is the
+    identity and the two cycles, and that of x^3-7x+5 is S_3, with 3 and 6 automorphisms. The three steps of the
+    prose, with the certified fld.equation.resolvent in (c); that P_1 and P_2 differ is shown by putting x, 1, 0
+    for the variables.'

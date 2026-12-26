@@ -1,0 +1,28 @@
+id: x.prob.walks.one-visit
+kind: problem
+cluster: prob-walks
+status: draft
+title: One visit to every height
+gist: How often does a fair walk visit a given height before it comes home for the first time?
+body: |-
+  A walk on $\mathbb Z$ starts at $0$, and each step is $1$ or $-1$ with the chance $\frac12$, independently. Let $k\ne0$ be an integer, and let $V_k$ be the number of visits to $k$ before the first return to $0$.
+
+  (a) With which chance does the walk visit $k$ before it returns to $0$?
+
+  (b) A walk that is at $k$ goes on. With which chance is it at $k$ again before it reaches $0$?
+
+  (c) Calculate $E(V_k)$. Guess first how it depends on $k$.
+
+  (d) Conclude once more that the mean time until the first return is infinite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.finite.ruin
+  capability: apply
+- atom: prob.walks.first-return
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

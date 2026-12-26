@@ -136,5 +136,71 @@ theorem crosses :
     change S.toSubgroup.map (MulAut.conj (r (j.val : ZMod 6))).toMonoidHom = T.toSubgroup
     rw [hc,hd,conj_r,hj]
 
+abbrev Cosets (S : P) := G ⧸ S.toSubgroup
+
+theorem hexagon_cosets (S T : P) (hne : S ≠ T) :
+    let a : Cosets S := (1 : G)
+    Nat.card (Cosets S) = 3 ∧
+    ∃ b c : Cosets S, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
+      Set.univ = ({a,b,c} : Set (Cosets S)) ∧
+      (∀ x : Cosets S, (∀ t ∈ T, t • x = x) ↔ x = c) ∧
+      (∃ t ∈ T, t • a = b ∧ t • b = a) ∧
+      (∀ t ∈ T, (t • a = a ∧ t • b = b) ∨ (t • a = b ∧ t • b = a)) := by
+  intro a
+  have card : Nat.card (Cosets S) = 3 := by
+    obtain ⟨d,h⟩ := model S
+    change S.toSubgroup.index = 3
+    rw [h,Subgroup.index_eq_card_div,card_X _ (q := 2) rfl,DihedralGroup.nat_card]
+  have notle : ¬ T.toSubgroup ≤ S.toSubgroup :=
+    fun le => hne (Sylow.ext (T.maximal_isPGroup.eq_of_ge S.isPGroup le))
+  obtain ⟨t,ht,hts⟩ := Set.not_subset.mp notle
+  let b := t • a
+  have ab : a ≠ b := by
+    change (↑(1 : G) : Cosets S) ≠ ↑(t * 1)
+    simpa [QuotientGroup.eq] using hts
+  obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G S T
+  let c : Cosets S := ↑g
+  have fixed (u : G) (hu : u ∈ T) : u • c = c := by
+    rw [← hg] at hu
+    change u ∈ S.toSubgroup.map (MulAut.conj g).toMonoidHom at hu
+    rw [mem_map_conj] at hu
+    change (↑(u * g) : Cosets S) = ↑g
+    symm
+    rw [QuotientGroup.eq,← mul_assoc]
+    exact hu
+  have ac : a ≠ c := fun h => ab (by change a = t • a; rw [h,fixed t ht])
+  have bc : b ≠ c := fun h => ac (MulAction.injective t (h.trans (fixed t ht).symm))
+  have all : Set.univ = ({a,b,c} : Set (Cosets S)) := by
+    symm
+    apply Set.eq_of_subset_of_ncard_le (Set.subset_univ _)
+    rw [Set.ncard_univ,card,Set.ncard_eq_three.mpr ⟨_,_,_,ab,ac,bc,rfl⟩]
+  have acts (u : G) (hu : u ∈ T) :
+      (u • a = a ∧ u • b = b) ∨ (u • a = b ∧ u • b = a) := by
+    have two (x : Cosets S) (hx : x ≠ c) : u • x = a ∨ u • x = b := by
+      have mem := Set.mem_univ (u • x)
+      rw [all] at mem
+      rcases mem with h|h|h
+      · exact Or.inl h
+      · exact Or.inr h
+      · exact (hx (MulAction.injective u ((show u • x = c from h).trans
+          (fixed u hu).symm))).elim
+    have dif := (MulAction.injective u).ne ab
+    rcases two a ac with h|h <;> rcases two b bc with k|k
+    · exact (dif (h.trans k.symm)).elim
+    · exact Or.inl ⟨h,k⟩
+    · exact Or.inr ⟨h,k⟩
+    · exact (dif (h.trans k.symm)).elim
+  have ba : t • b = a := ((acts t ht).resolve_left (fun h => ab h.1.symm)).2
+  refine ⟨card,b,c,ab,ac,bc,all,?_,⟨t,ht,rfl,ba⟩,acts⟩
+  intro x
+  refine ⟨fun h => ?_,by rintro rfl; exact fixed⟩
+  have mem := Set.mem_univ x
+  rw [all] at mem
+  simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at mem
+  rcases mem with rfl|rfl|h'
+  · exact (ab (h t ht).symm).elim
+  · exact (ab (ba.symm.trans (h t ht))).elim
+  · exact h'
+
 end
 end Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Polygon

@@ -80,6 +80,31 @@ lemma square : P^2 = Ideal.span {B} := by
       nlinarith [Real.sin_sq_add_cos_sq t]
     exact e ▸ (P*P).mul_mem_left _ h
 
+lemma diff (x y : Trig) : HasDerivAt (fn (x*S+y*B)) (fn x 0) 0 := by
+  rw [map_add,map_mul,map_mul,fs,fb]
+  have h := ((polynomial x).2.hasDerivAt.mul (Real.hasDerivAt_sin 0)).add
+    ((polynomial y).2.hasDerivAt.mul ((Real.hasDerivAt_cos 0).const_sub 1))
+  simpa using! h
+
+theorem m6 :
+    (∀ z : Trig, z ∈ P ↔ fn z 0 = 0) ∧
+    P = Ideal.span {sin 1, 1 - cos 1} ∧ P^2 = Ideal.span {1 - cos 1} ∧
+    ∀ z : Trig, z ∈ P^2 ↔ fn z 0 = 0 ∧ deriv (fn z) 0 = 0 := by
+  refine ⟨mem,generators,square,fun z => ⟨?_,?_⟩⟩
+  · rw [square,Ideal.mem_span_singleton']
+    rintro ⟨y,rfl⟩
+    exact ⟨(mem _).mp (P.mul_mem_left y hb),by simpa using (diff 0 y).deriv⟩
+  · rintro ⟨hz,hd⟩
+    have hz' := (mem z).mpr hz
+    rw [generators] at hz'
+    obtain ⟨x,y,rfl⟩ := Ideal.mem_span_pair.mp hz'
+    have hx : x ∈ P := (mem x).mpr ((diff x y).deriv.symm.trans hd)
+    apply Ideal.add_mem
+    · rw [sq]
+      exact Ideal.mul_mem_mul hx hs
+    · rw [square]
+      exact Ideal.mem_span_singleton'.mpr ⟨y,rfl⟩
+
 end
 
 end Arche.Lessons.Astra.ClaimsDevRingCircleIdealsThreePoints1.Square

@@ -1,0 +1,25 @@
+id: comb.colours.tickets
+kind: statement
+cluster: comb-colours
+status: draft
+title: Tickets from station to station
+gist: If tickets are joined when one ends where the other begins, there is no triangle, and the number of colours
+  is the logarithm to the base 2 of the number of stations, rounded up.
+body: |-
+  Let $n\ge2$. Let the vertices be the pairs $(i,j)$ of integers with $1\le i<j\le n$, and join $(i,j)$ to $(j,k)$ for all $i<j<k$.
+
+  (a) This graph has no triangle.
+
+  (b) For $q\ge1$ it has a colouring with $q$ colours, in which neighbours have different colours, exactly if $n\le2^q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Colourings and triangles of a graph are used.
+relations:
+- relation: same-idea-as
+  target: comb.graphs.mycielski
+  reason: Another family without triangles that needs many colours.

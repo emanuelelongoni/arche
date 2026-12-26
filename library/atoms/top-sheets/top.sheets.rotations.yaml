@@ -1,0 +1,31 @@
+id: top.sheets.rotations
+kind: statement
+cluster: top-sheets
+status: draft
+title: Turning twice can be undone
+gist: The unit quaternions cover the rotations of space twice, so a full turn is a loop that cannot be contracted,
+  and two full turns can.
+body: |-
+  Let $S^3$ be the set of the quaternions of length $1$, and let $\mathrm{SO}(3)$ be the group of the rotations of $\mathbb R^3$ around axes through $0$, as a subset of the $3\times3$ matrices. For $q\in S^3$ let $\rho(q)$ be the rotation $v\mapsto qvq^{-1}$ of the pure quaternions.
+
+  (a) The map $\rho:S^3\to\mathrm{SO}(3)$ is a covering with two sheets, and $\pi_1(\mathrm{SO}(3),1)$ has exactly two elements.
+
+  (b) Let $n$ be a pure quaternion of length $1$ and $k\in\mathbb Z$. For $0\le s\le1$ let $\delta_k(s)$ be the rotation about the axis $n$ by the angle $2\pi ks$. The loop $\delta_k$ is homotopic to a constant loop if and only if $k$ is even.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.rotation
+  capability: read
+  reason: Each unit quaternion gives a rotation.
+- atom: top.coverings.fibre-action
+  capability: read
+  reason: Loops, lifts and the fundamental group.
+relations:
+- relation: specialises
+  target: top.fibrations.rotation-groups
+  reason: There the rotations of all dimensions, here the loop itself.
+- relation: illuminates
+  target: geo.quaternions.false-choice
+  reason: Why no continuous choice of a quaternion exists.

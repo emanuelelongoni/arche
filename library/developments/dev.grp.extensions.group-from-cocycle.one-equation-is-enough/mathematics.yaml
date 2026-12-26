@@ -5,43 +5,43 @@
     x = y = t. Then (0,e) is neutral on both sides, left and right multiplication by each element are bijections, and for u = (0,t) (uu)u = (1,t) and u(uu)
     = (2,t).
   lean:
-    path: lean/Arche/Developments/OneEquationIsEnough/Claim1.lean
-    declaration: Arche.Developments.OneEquationIsEnough.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1/Sign.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Sign.opening
+    scope: "The specified table on Z/3 × {e,t} has the stated identity, bijective left and right translations, and the two different values of the triple product."
 - id: m2
   place: '"The equation is enough": the quaternion group'
   claim: For a in Z/4, t acting by a -> -a and f(t,t) = 2 the pairs form a group in which every (a,t) has the square (2,e), and it is isomorphic to the
     quaternion group of order 8. With f(t,t) = 0 it is isomorphic to the dihedral group of order 8.
   lean:
-    path: lean/Arche/Developments/OneEquationIsEnough/Claim2.lean
-    declaration: Arche.Developments.OneEquationIsEnough.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1/Sign.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Sign.orderEight
+    scope: "The two products on Z/4 × {e,t} are transported group laws isomorphic to QuaternionGroup 2 and DihedralGroup 4, both of order eight. The square of every pair over t in the former is (2,e)."
 - id: m3
   place: '"Same group, different extension"'
   claim: For k in Z/3 let G_k be the group of pairs with the table k*f, f(x,y) = 1 if x + y >= 3 for x, y in {0,1,2}, else 0. In G_k every element over
     1 has the cube (k, 0). G_1 and G_2 are cyclic of order 9, and G_i, G_j are not equivalent extensions for i different from j.
   lean:
-    path: lean/Arche/Developments/OneEquationIsEnough/Claim3.lean
-    declaration: Arche.Developments.OneEquationIsEnough.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1/Nine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Nine.certificate
+    scope: "Constructs all three groups on pairs modulo 3 with the specified carry. Proves the cube formula, order nine, cyclicity for k = 1 and 2, and nonexistence of a group isomorphism fixing the kernel and quotient when the carries differ."
 - id: m4
   place: '"Carrying something else"'
   claim: For each digit k the pairs of remainders modulo 10 with (a,x) + (b,y) = (a + b + k*carry(x,y), x + y) form a group, and it is cyclic if and only
     if k is coprime to 10.
   lean:
-    path: lean/Arche/Developments/OneEquationIsEnough/Claim4.lean
-    declaration: Arche.Developments.OneEquationIsEnough.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1/Carry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Carry.certificate
+    scope: "Constructs the group law and proves cyclicity for every positive modulus. At modulus 10 proves the addition formula, cardinality 100, tenfold sum (xk,0), and cyclicity exactly when k is coprime to 10. Necessity uses projection of a generator instead of a common prime divisor."
 - id: m5
   place: '"Count the classes"'
   claim: Let t act on Z/n, n >= 1, by a -> -a. The number of classes of normalised 2-cocycles of a group of order two with values in Z/n is 1 for odd n
     and 2 for even n.
   lean:
-    path: lean/Arche/Developments/OneEquationIsEnough/Claim5.lean
-    declaration: Arche.Developments.OneEquationIsEnough.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1/Classes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Classes.certificate
+    scope: "For every order-two group and positive modulus n, normalized sign-action cocycle tables modulo normalized changes of section have one class for odd n and two for even n. Evaluation at the nonidentity pair identifies the quotient with residues satisfying −m = m."

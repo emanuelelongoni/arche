@@ -1,0 +1,41 @@
+id: fld.equation.other-roots.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: Sum and difference of the other two
+gist: The sum of the other two roots is known from the coefficient, and their difference is the root of the discriminant
+  divided by the derivative.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Since $f=(x-a)(x-b)(x-c)$ has no term $x^2$, $a+b+c=0$, so $b+c=-a$. The derivative at $a$ is $f'(a)=(a-b)(a-c)$. It is not $0$, because the roots are different. So $b-c=\frac\delta{f'(a)}$. Add and subtract, and divide by $2$.
+
+  *Step 2.* Part (b) holds. If $D$ is a square in $K$, then $\delta\in K$, because $\delta$ is one of the two square roots of $D$. So $b$ and $c$ lie in $K(a)$ by (a). Conversely, if $b,c\in K(a)$, then $\delta\in K(a)$. The degree of $K(\delta)$ over $K$ is $1$ or $2$, because $\delta^2=D\in K$. It divides $[K(a):K]=3$. So it is $1$, and $\delta\in K$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.other-roots
+requires:
+- atom: ring.roots.discriminant
+  capability: read
+  reason: The discriminant of a cubic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The formula
+- id: s2
+  output: Part (b) holds.
+  title: When the root is enough
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/OtherRoots.lean
+  declaration: Arche.Lessons.Next.N3Equation.OtherRoots.other_roots
+  scope: 'Everything, for any field K in which 2 is not 0 and any extension field that contains the three different
+    roots: D=-4p^3-27q^2, both formulas with the derivative at a, and the equivalence in (b). Both steps follow
+    the prose; the sum of the roots is obtained by subtracting the equations of the roots, and the discriminant
+    formula is taken from an earlier certificate.'

@@ -1,0 +1,43 @@
+id: fld.radical.resolvent-values.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Only moving all letters round keeps the power
+gist: A permutation keeps the power exactly if it multiplies the sum by a root of unity, and then it shifts all
+  letters by the same number of places.
+body: |-
+  *The argument*
+
+  Let $S=x_1+\zeta x_2+\cdots+\zeta^{n-1}x_n$, so $R=S^n$. For $\pi\in S_n$ let $\pi P$ be the polynomial that arises from $P$ if each $x_i$ is replaced by $x_{\pi(i)}$.
+
+  *Step 1.* Exactly $n$ permutations keep $R$. If $\pi R=R$, then $(\pi S)^n=S^n$. So $\frac{\pi S}S$ is a root of $y^n-1$ in the field of rational functions. This polynomial has the $n$ different roots $\zeta^k$. So $\pi S=\zeta^kS$ for some $k$. The coefficient of $x_{\pi(i)}$ in $\pi S$ is $\zeta^{i-1}$, and in $\zeta^kS$ it is $\zeta^{k+\pi(i)-1}$. So $\pi(i)\equiv i-k$ modulo $n$ for all $i$. Conversely each of the $n$ permutations $i\mapsto i-k$ modulo $n$ satisfies $\pi S=\zeta^kS$, and it keeps $R$.
+
+  *Step 2.* There are $(n-1)!$ values. By [[fld.equation.resolvent]] their number is the index of the subgroup of the $n$ permutations of the first step, which is $\frac{n!}n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.radical.resolvent-values
+requires:
+- atom: fld.equation.resolvent
+  capability: apply
+  reason: The number of values is the index of the subgroup that keeps the expression.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Exactly $n$ permutations keep $R$.
+  title: Which permutations keep the power
+- id: s2
+  output: There are $(n-1)!$ values.
+  title: Count
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/ResolventValues.lean
+  declaration: Arche.Lessons.Next.N3Radicals.ResolventValues.main
+  scope: 'The full statement for every n >= 2 and every field with an element of order n, with the numbers 2, 6
+    and 24 for n = 3, 4 and 5. The steps are those of the prose: the quotient in the field of rational functions,
+    the comparison of coefficients, exactly n permutations that keep R, and the index from the certified fld.equation.resolvent.
+    The variables are numbered from 0 to n-1.'

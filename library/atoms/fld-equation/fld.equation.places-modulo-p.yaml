@@ -1,0 +1,28 @@
+id: fld.equation.places-modulo-p
+kind: statement
+cluster: fld-equation
+status: draft
+title: The roots in characteristic p
+gist: The ring that the complex roots generate can be mapped to characteristic p, the roots go to the roots modulo
+  p one to one, and any two such maps differ by exactly one symmetry.
+body: |-
+  Let $f\in\mathbb Z[x]$ have the leading coefficient $1$ and different complex roots $\alpha_1,\ldots,\alpha_n$. Let $R=\mathbb Z[\alpha_1,\ldots,\alpha_n]$, and let $G$ be the group of the automorphisms of $L=\mathbb Q(\alpha_1,\ldots,\alpha_n)$. Every $\sigma\in G$ permutes the roots, so $\sigma(R)=R$.
+
+  Let $p$ be a prime for which $f$ modulo $p$ has no multiple root, and let $\Omega$ be an algebraically closed field of characteristic $p$.
+
+  (a) There is a ring homomorphism $\varphi:R\to\Omega$. Each such homomorphism maps $\alpha_1,\ldots,\alpha_n$ one to one onto the roots of $f$ modulo $p$ in $\Omega$.
+
+  (b) If $\varphi$ and $\psi$ are two ring homomorphisms from $R$ to $\Omega$, there is exactly one $\sigma\in G$ with $\psi=\varphi\circ\sigma$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.values
+  capability: read
+  reason: Symmetric values of the roots are integers.
+relations:
+- relation: illuminates
+  target: fld.embeddings.splitting-unique
+  reason: There the isomorphisms of splitting fields form a torsor under the group, and here the maps to characteristic
+    p do.

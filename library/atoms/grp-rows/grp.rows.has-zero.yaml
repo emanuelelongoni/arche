@@ -1,0 +1,20 @@
+id: grp.rows.has-zero
+kind: statement
+cluster: grp-rows
+status: draft
+title: Every row of degree above one has a zero
+gist: An irreducible complex character of a finite group whose degree is greater than one is zero at some element.
+body: Let $\chi$ be an irreducible complex character of a finite group $G$ with $\chi(e)>1$. Then there is a $g\in
+  G$ with $\chi(g)=0$. (Burnside)
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The value is the trace of a matrix.
+relations:
+- relation: contrasts-with
+  target: grp.extensions.linear-characters
+  reason: A character of degree one is a homomorphism and has no zero.

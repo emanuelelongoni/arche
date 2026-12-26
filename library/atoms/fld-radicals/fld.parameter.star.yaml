@@ -1,0 +1,27 @@
+id: fld.parameter.star
+kind: statement
+cluster: fld-radicals
+status: draft
+title: One coefficient moves, and the roots change places
+gist: If the last coefficient of one simple family runs round certain points, the root 0 is exchanged with one of
+  the other roots, and these exchanges give every permutation.
+body: |-
+  Let $n\ge2$, and let $B$ be the set of all $t\in\mathbb C$ with $t^{n-1}\ne(n-1)^{n-1}$. So $B$ is the plane without the $n-1$ points $(n-1)\omega$ with $\omega^{n-1}=1$. For $t\in\mathbb C$ let $f_t=x^n-nx+t$.
+
+  (a) The polynomial $f_t$ has $n$ different roots exactly if $t\in B$. Along a path in $B$ each root can be followed in exactly one continuous way.
+
+  (b) The roots of $f_0$ are $0$ and the numbers $r_\omega=\omega\sqrt[n-1]n$ with $\omega^{n-1}=1$. For each such $\omega$ let $t$ go from $0$ on the straight segment to a point near $(n-1)\omega$, once round this point on a small circle, and back on the segment. If the circle is small enough, the roots $0$ and $r_\omega$ are exchanged, and each other root returns to its place.
+
+  (c) For every permutation of the roots of $f_0$ there is a loop in $B$ at $0$ along which the roots move in this way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.loops
+  capability: read
+  reason: Following the roots along a path of coefficients.
+relations:
+- relation: illuminates
+  target: fld.parameter.loops
+  reason: There all coefficients may move, and here only one does, so that one can draw the loops.

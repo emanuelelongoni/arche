@@ -621,7 +621,7 @@ At one point it knows the best straight line. Knowing the slope at every point o
 1. **What does an invertible derivative give?** 4 atoms.
    - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [How does one calculate with slopes, and what do they force?](#derivative-first)
 2. **What is a best point on a surface?** 2 atoms.
-   - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [What does an invertible derivative give?](#implicit) · [What does the slope promise?](#optimise)
+   - *Needs, traced:* [Which points of a convex set do the walls find?](geometry.md#helly) · [What does an invertible derivative give?](#implicit) · [What does the slope promise?](#optimise)
 
 <a id="inequalities-ana"></a>
 

@@ -1,0 +1,56 @@
+id: x.top.sheets.falls-off.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: The two roots meet at the missing point
+gist: The roots that begin at 0 and at minus the root of 3 both run to -1, which has been taken out.
+body: |-
+  *The answer*
+
+  (b) Only from $\sqrt3$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Over $0$ lie three points of $E$. We have $z^3-3z-2=(z+1)^2(z-2)$, so over $2$ lies only the point $2$. The plane is connected, so by [[top.coverings.sheets]] $f:E\to\mathbb C$ is not a covering.
+
+  *Step 2.* Part (b) holds. The derivative $3(z^2-1)$ is positive on $(1,\infty)$ and on $(-\infty,-1)$ and negative on $(-1,1)$. So on the real line $f$ maps $[1,\infty)$ bijectively and increasingly onto $[-2,\infty)$. Its inverse function there is continuous, so it gives a lift of $w$ that begins at $\sqrt3$ and ends in $E$. All its values are greater than $1$, because $w(s)>-2$. In the same way $f$ maps $(-1,1)$ onto $(-2,2)$ and $(-\infty,-1)$ onto $(-\infty,2)$. For $s<\frac12$ this gives a real root of $f(z)=w(s)$ in $(-1,1)$ that begins at $0$, and one in $(-\infty,-1)$ that begins at $-\sqrt3$. Both are continuous and tend to $-1$ for $s\to\frac12$. Suppose that a lift to $E$ begins at one of these two points. For $s<\frac12$ the path $w$ stays in the plane without $2$ and $-2$, and there it has only one lift from this point, by [[top.sheets.polynomials]] and [[top.coverings.homotopy-lifting]]. So the lift agrees with this real root for $s<\frac12$. As it is continuous, its value at $\frac12$ is $-1$. But $-1\notin E$.
+
+  *Step 3.* Part (c) holds. By [[top.sheets.polynomials]] $f$ is a covering of the plane without $2$ and $-2$ by a subset of $E$, and the three points lie in this subset. By [[top.coverings.homotopy-lifting]] the path has a lift from each of them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.falls-off
+requires:
+- atom: top.coverings.sheets
+  capability: apply
+  reason: Over a connected space all fibres have the same number of points.
+- atom: top.sheets.polynomials
+  capability: apply
+  reason: A covering with three sheets.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Over a covering every path can be lifted, in exactly one way from each point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Count the points
+- id: s2
+  output: Part (b) holds.
+  title: Follow the real roots
+- id: s3
+  output: Part (c) holds.
+  title: Around the bad values
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/FallsOff.lean
+  declaration: Arche.Lessons.Next.N4Sheets.FallsOff.fallsOff
+  scope: Parts (a), (b) and (c), and the facts that the exercise states (the map is surjective and a local homeomorphism,
+    and its fibre over 0). In (b) the real root functions are the continuous inverses of the map on [1,∞) and [-1,1];
+    the root in (-∞,-1] is minus the root in [1,∞), since the map is odd. They are taken on the closed intervals,
+    so that their value -1 at s = 1/2 replaces the limit of the prose. Unique lifting for s < 1/2 and the lifts
+    in (c) use the certificates of the coverings lessons.

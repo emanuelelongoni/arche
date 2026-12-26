@@ -1,0 +1,65 @@
+id: top.sheets.finite-fibres.proof
+kind: proof
+cluster: top-sheets
+status: draft
+title: Separate the points of a fibre
+gist: Small neighbourhoods of the points of one fibre have a common image, and over it nothing else can lie.
+body: |-
+  *The idea*
+
+  Give each point of the fibre over $x$ its own neighbourhood. Over a small neighbourhood of $x$ each of them contributes one point. The only danger is that there are more points somewhere else.
+
+  *The argument*
+
+  *Step 1.* Let the fibre over $x$ consist of finitely many points $e_1,\dots,e_n$. There are disjoint open sets $V_1,\dots,V_n$ with $e_i\in V_i$ that $p$ maps homeomorphically onto open sets. Since $E$ is a Hausdorff space, the finitely many points have disjoint open neighbourhoods. Intersect each of them with a neighbourhood that $p$ maps homeomorphically onto an open set. Smaller open subsets of such a neighbourhood have the same property.
+
+  *Step 2.* Part (a) holds. Let $U=p(V_1)\cap\dots\cap p(V_n)$. This is an open set that contains $x$. For $x'\in U$ each $V_i$ contains a point over $x'$. These are $n$ different points, so they are the whole fibre. Hence $p^{-1}(U)$ is the disjoint union of the open sets $V_i\cap p^{-1}(U)$, and $p$ maps each of them homeomorphically onto $U$.
+
+  *Step 3.* Part (b) holds. Let $x\in X$. Points are closed in $X$, so the fibre $F$ over $x$ is closed in $E$ and hence compact. Each point of $F$ has a neighbourhood that contains no other point of $F$. Finitely many of these neighbourhoods cover $F$, so $F$ is finite. Take $V_1,\dots,V_n$ as in Step 1, where $n=0$ is possible. The set $C=E\setminus(V_1\cup\dots\cup V_n)$ is closed in $E$ and hence compact. So $p(C)$ is compact, and it is closed, because $X$ is a Hausdorff space. It does not contain $x$. Let $U$ be the set of all points of $p(V_1)\cap\dots\cap p(V_n)$ that are not in $p(C)$, where for $n=0$ the intersection is $X$. It is open and contains $x$, and $p^{-1}(U)$ lies in $V_1\cup\dots\cup V_n$. So $p^{-1}(U)$ is the disjoint union of the sets $V_i\cap p^{-1}(U)$, and each of them is mapped homeomorphically onto $U$. $\blacksquare$
+
+  *Remarks*
+
+  The third step uses the same two facts as the proof of [[top.infinity.bijection]]. That theorem needs no assumption on neighbourhoods, because the map there is a bijection. In neither part can one leave out that $E$ is a Hausdorff space. If one doubles one point $x$ of a circle, the map back to the circle is a local homeomorphism from a compact space, and it is not a covering. If one adds one more copy of the circle without $x$, all fibres have two points, and still it is not a covering. For infinite fibres the first part is false. This is shown in [[x.top.sheets.which-cover]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.sheets.finite-fibres
+requires:
+- atom: top.coverings.covering
+  capability: apply
+  reason: What it means that an open set is evenly covered.
+- atom: top.infinity.bijection
+  capability: compare
+  reason: Images of compact sets in Hausdorff spaces are closed there too.
+relations:
+- relation: illuminates
+  target: x.top.sheets.which-cover
+  reason: There infinite fibres of equal size are not enough.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let the fibre over $x$ consist of finitely many points $e_1,\dots,e_n$.
+  title: Separate sheets
+- id: s2
+  output: Part (a) holds.
+  title: No other point is left
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The compact case
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/FiniteFibres.lean
+  declaration: Arche.Lessons.Next.N4Sheets.FiniteFibres.finiteFibres
+  scope: Parts (a) and (b) for arbitrary topological spaces, with E Hausdorff; empty fibres are allowed in (b).
+    The disjoint neighbourhoods, the intersection of the images and the closed set p(C) are those of the prose.
+    The doubled circles of the remarks are not formalised.

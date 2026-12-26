@@ -18,6 +18,19 @@ source:
   original: true
 references: []
 proves: logic.typed.heyting-complete
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: No rule leads from assumptions to a formula with a smaller value than they have together. In a chain
+    of three values $p\lor\neg p$ can have the value $\frac12$, so it cannot be deduced.
+  distance: 1
+  span: whole
+- atom: tech.make-it-from-its-descriptions
+  citation: An algebra is wanted in which only provable formulas have the value $1$. It is made of the formulas
+    themselves, and two are identified if each can be deduced from the other.
+  distance: 2
+  span:
+  - s2
+  - s3
 requires:
 - atom: set.maps.there-and-back
   capability: recognise

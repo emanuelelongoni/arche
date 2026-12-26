@@ -1,0 +1,57 @@
+id: fld.equation.resolvent.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: A symmetry moves the value as it moves the expression
+gist: Applying a symmetry to the value of an expression gives the value of the permuted expression, and everything
+  follows from this formula.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. A permutation of the variables permutes $P_1,\ldots,P_k$, since $\pi(\rho P)=(\pi\rho)P$. So (a) is a case of [[fld.equation.values]].
+
+  *Step 2.* For $\sigma\in G$ and every $j$ the number $\sigma(v_j)$ is the value of $\sigma P_j$ at $(\alpha_1,\ldots,\alpha_n)$. Since $\sigma$ fixes the coefficients of $P_j$, we have $\sigma(P_j(\alpha_1,\ldots,\alpha_n))=P_j(\alpha_{\sigma(1)},\ldots,\alpha_{\sigma(n)})$, and this is $(\sigma P_j)(\alpha_1,\ldots,\alpha_n)$.
+
+  *Step 3.* Part (b) holds. The field $L$ is Galois over $K$, because $f$ has no multiple root [[fld.galois.equivalent]]. So $v_j\in K$ means $\sigma(v_j)=v_j$ for all $\sigma\in G$. If $\sigma P_j=P_j$ for all $\sigma\in G$, this is true by the second step. Conversely let $v_j\in K$, and let $\sigma P_j=P_i$. Then $v_i=\sigma(v_j)=v_j$. If no other value is equal to $v_j$, then $i=j$. In this case $G$ lies in the subgroup of all $\pi$ with $\pi P_j=P_j$. If $P_j=\rho P$, this subgroup is $\rho H\rho^{-1}$.
+
+  *Step 4.* Part (c) holds. Now $j\mapsto v_j$ is injective, and by the second step $G$ permutes the values as it permutes the $P_j$. Let $B$ be an orbit of $G$ on the values, and let $h=\prod_{v\in B}(y-v)$. The elements of $G$ permute the factors of $h$, so $h$ has coefficients in $K$. A polynomial over $K$ with a root in $B$ has all elements of $B$ as roots, so it is divisible by $h$. So $h$ is irreducible, and $r$ is the product of these $h$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.resolvent
+requires:
+- atom: fld.equation.values
+  capability: apply
+  reason: The coefficients are symmetric values.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: What the whole group fixes lies in K.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The coefficients
+- id: s2
+  output: For $\sigma\in G$ and every $j$ the number $\sigma(v_j)$ is the value of $\sigma P_j$ at $(\alpha_1,\ldots,\alpha_n)$.
+  title: The formula
+- id: s3
+  output: Part (b) holds.
+  title: One value in K
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The factors
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Resolvent.lean
+  declaration: Arche.Lessons.Next.N3Equation.Resolvent.main
+  scope: The number k as the index of H and parts (a), (b), (c), for every field K, every monic f of degree n with
+    n different roots in its splitting field and every P in K[x_1,…,x_n]. Part (c) is a bijection between the orbits
+    of G on the P_j and the monic irreducible factors of r, with the factor as the product over the orbit and its
+    degree as the size of the orbit. The proof follows the four steps; that every irreducible factor arises is shown
+    by a root of the factor instead of the decomposition of r into the h.

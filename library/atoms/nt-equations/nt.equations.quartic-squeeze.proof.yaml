@@ -1,0 +1,72 @@
+id: nt.equations.quartic-squeeze.proof
+kind: proof
+cluster: nt-equations
+status: draft
+title: Two different squares cannot be close
+gist: Eight times the root is an integer near the value of a quadratic polynomial, and two different integers have
+  squares that are far apart.
+body: |-
+  *The idea*
+
+  For large $x$ the root of $f(x)$ is close to $x^2+\frac a2x+\frac{4b-a^2}8$. After multiplication by $8$ this is an integer. So $8y$ and $g(x)$ are two integers whose squares are nearly equal.
+
+  *The argument*
+
+  *Step 1.* We have $64f-g^2=\alpha X+\beta$ with
+  $$\alpha=64c-8a(4b-a^2),\qquad\beta=64d-(4b-a^2)^2,$$
+  and $\alpha,\beta$ are not both $0$. For
+  $$g^2=64X^4+64aX^3+\bigl(16a^2+16(4b-a^2)\bigr)X^2+8a(4b-a^2)X+(4b-a^2)^2,$$
+  and the coefficient of $X^2$ is $64b$. If $\alpha=\beta=0$, then $f=\bigl(\frac g8\bigr)^2$, which is excluded.
+
+  *Step 2.* If $y^2=f(x)$ and $\alpha x+\beta\ne0$, then $2|g(x)|-1\le|\alpha x+\beta|$. Let $u=8|y|$ and $v=|g(x)|$. These are integers $\ge0$ with $u^2-v^2=\alpha x+\beta\ne0$. If $u>v$, then $u^2-v^2\ge(v+1)^2-v^2=2v+1$. If $u<v$, then $v^2-u^2\ge v^2-(v-1)^2=2v-1$.
+
+  *Step 3.* There are only finitely many $x$. At most one $x$ satisfies $\alpha x+\beta=0$, because $\alpha$ and $\beta$ are not both $0$. For the others the inequality of the second step holds. Its left side grows like $16x^2$ and its right side at most like $|\alpha|\,|x|$. So it fails for all large $|x|$. $\blacksquare$
+
+  *Remarks*
+
+  For $f=X^4+X^3+X^2+X+1$ we get $g=8X^2+4X+3$ and $\alpha X+\beta=40X+55$. The inequality leaves only $-1\le x\le3$, and among these $x=-1,0,3$ give the squares $1,1,121$. The proof needs the even degree. The root of $X^3+X^2+X+1$ grows like $x^{3/2}$, and no polynomial stays close to it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.equations.quartic-squeeze
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $64f-g^2=\alpha X+\beta$ with $\alpha=64c-8a(4b-a^2),\qquad\beta=64d-(4b-a^2)^2$.
+  title: The square root is nearly a quadratic polynomial
+- id: s2
+  output: If $y^2=f(x)$ and $\alpha x+\beta\ne0$, then $2|g(x)|-1\le|\alpha x+\beta|$.
+  title: Different squares are far apart
+  after:
+  - s1
+- id: s3
+  output: There are only finitely many $x$.
+  title: Only finitely many are left
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the leading coefficient is one
+  used_in:
+  - s1
+- hypothesis: the polynomial is not a square
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/QuarticSqueeze.lean
+  declaration: Arche.Lessons.Next.N5Equations.QuarticSqueeze.quarticSqueeze
+  scope: 'For all integers a, b, c, d for which f is not the square of a polynomial over ℚ: the identity 64f - g²
+    = αX + β with the α and β of the prose, not both 0; the inequality for every integral solution with αx + β ≠
+    0; and the finiteness of the set of x, with the explicit bound |x| ≤ |α| + |β| + 8|a| + 2|4b - a²| + 1, which
+    the prose does not state. The three steps are those of the prose; that αx + β = 0 for at most one x is a separate
+    lemma, and this x is shown to obey the same bound. The example X⁴ + X³ + X² + X + 1 of the remark is included:
+    the inequality holds exactly for -1 ≤ x ≤ 3, and the squares are 1, 1, 121 at -1, 0, 3. The comment on cubics
+    is not formalised.'

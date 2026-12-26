@@ -16,6 +16,19 @@ source:
   original: true
 references: []
 proves: alg.structures.product
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The equations $p_if=f_i$ say what each component of $f(c)$ is. So only $f(c)=(f_i(c))$ is possible,
+    and it is a homomorphism because each component is one.
+  distance: 1
+  span:
+  - s1
+- atom: tech.look-through-every-map
+  citation: Two elements of $C$ have the same image in the product exactly if every $f_i$ gives them the same value.
+    So the joint map is one-to-one as soon as each pair of different elements is told apart by some $f_i$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: alg.universal.variety
   capability: apply

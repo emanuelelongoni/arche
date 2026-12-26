@@ -1,0 +1,23 @@
+id: geo.circles.pairs
+kind: statement
+cluster: geo-circles
+status: draft
+title: What two circles have in common with two others
+gist: Two pairs of circles can be moved to each other by inversions exactly if one number agrees for them.
+body: |-
+  For two generalised circles $K_1\ne K_2$ let $\gamma(K_1,K_2)=|\langle v_1,v_2\rangle|$, where $v_1,v_2$ are oriented circles with $K_{v_i}=K_i$. Let $K_1\ne K_2$ and $L_1\ne L_2$ be generalised circles. There is a product $f$ of finitely many inversions with $f(K_1)=L_1$ and $f(K_2)=L_2$ if and only if
+  $$\gamma(K_1,K_2)=\gamma(L_1,L_2).$$
+
+  For circles with the radii $s,s'$ and the distance $\delta$ of their centres this number is $\left|\frac{s^2+s'^2-\delta^2}{2ss'}\right|$. If they cross at an angle $\theta$, it is $|\cos\theta|$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.oriented
+  capability: read
+  reason: It writes a circle as a vector and defines the inner product.
+relations:
+- relation: generalises
+  target: geo.inversion.coaxal
+  reason: There a pair is brought to a simple form, and here the simple forms are compared.

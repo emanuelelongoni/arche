@@ -1,0 +1,65 @@
+id: top.mapping.isometry-group.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: Two of the repetitions are close to each other
+gist: Ascoli's theorem makes the group compact, and among many powers of one symmetry two lie in the same small
+  set.
+body: |-
+  *The idea*
+
+  Keeping distances is the best common margin one can have. So the symmetries form a compact set. In a compact set infinitely many powers cannot stay far from each other.
+
+  *The argument*
+
+  *Step 1.* $\operatorname{Iso}(X)$ is a group. Composites of maps that keep distances keep distances, and so does the identity. Such a map is injective, and it is surjective by [[x.top.compact.isometry.solution]]. Its inverse keeps distances too.
+
+  *Step 2.* $\operatorname{Iso}(X)$ is compact. If $d(x,y)<\varepsilon$, then $d(f(x),f(y))<\varepsilon$ for all $f\in\operatorname{Iso}(X)$. This is a common margin. The values lie in the compact space $X$. By [[top.mapping.ascoli]] the closure of $\operatorname{Iso}(X)$ in $C(X,X)$ is compact. The set is closed, because for all $x$ and $y$ the condition $d(f(x),f(y))=d(x,y)$ passes to limits.
+
+  *Step 3.* Composition and inverse are continuous. For $f,f',g,g'\in\operatorname{Iso}(X)$
+  $$D(f\circ g,f'\circ g')\le D(f\circ g,f\circ g')+D(f\circ g',f'\circ g')\le D(g,g')+D(f,f'),$$
+  since $f$ keeps distances. For the inverse put $x=f(y)$. Then $d(f^{-1}(x),g^{-1}(x))=d(y,g^{-1}(f(y)))=d(g(y),f(y))$. Hence $D(f^{-1},g^{-1})=D(f,g)$.
+
+  *Step 4.* Part (b) holds. By Step 2 there are finitely many sets $A_1,\dots,A_N$ that cover $\operatorname{Iso}(X)$ such that any two elements of the same $A_i$ have a distance less than $\varepsilon$. Balls with the radius $\frac\varepsilon3$ will do. Let $f\in\operatorname{Iso}(X)$. Two of the $N+1$ maps $\mathrm{id},f,f^2,\dots,f^N$ lie in the same set, say $f^i$ and $f^j$ with $i<j$. Let $n=j-i$. Since $f^i$ keeps distances, $d(x,f^n(x))=d(f^i(x),f^j(x))<\varepsilon$ for all $x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.isometry-group
+requires:
+- atom: top.mapping.ascoli
+  capability: apply
+  reason: A common margin gives a compact closure.
+- atom: x.top.compact.isometry.solution
+  capability: apply
+  reason: A map of a compact metric space to itself that keeps distances is surjective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{Iso}(X)$ is a group.
+  title: The symmetries form a group
+- id: s2
+  output: $\operatorname{Iso}(X)$ is compact.
+  title: The group is compact
+- id: s3
+  output: Composition and inverse are continuous.
+  title: Composition and inverse are continuous
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: The return
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/IsometryGroup.lean
+  declaration: Arche.Lessons.Next.N4Mapping.IsometryGroup.isometry_group
+  scope: 'Parts (a) and (b) in full. Iso(X) is the set of all distance-preserving maps inside C(X,X) with the greatest
+    distance; the group structure is an instance in the file, and the theorem states that its product, unit and
+    inverse are those of maps. Same route: surjectivity from the certified x.top.compact.isometry.solution, compactness
+    by the theorem of Ascoli and a closed condition, the two distance estimates for composition and inverse, and
+    two of N+1 powers in one of N balls of radius epsilon/3.'

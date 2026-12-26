@@ -2,35 +2,97 @@ id: tech.average-over-the-group
 kind: technique
 cluster: techniques
 status: draft
+title: Average over the group
+gist: Take any candidate and the mean of all its images under the symmetries. A symmetry only reorders them, so the mean
+  stays fixed.
 body: |-
-  In an additive module, average the orbit of a choice under a finite group action if division by the
-  group order is defined. Acting by a group element reindexes the sum, so the average is invariant. The
-  multiplicative version uses commuting factors and, when needed, inversion of the corresponding power
-  map.
+  *What one sees*
 
-  A transversal need not be preserved by translation. The transfer accounts for changes of representatives
-  and uses an unnormalised product in the abelianisation. See
-  [[grp.extensions.transfer-homomorphism-and-transversal-independence]].
+  There is a group of symmetries, and one wants something that all of them leave alone: a point, a scalar product, a projection, a polynomial. Without the symmetry it would be easy to find. One can choose a basis or a point and has it. But the choice prefers one direction, and some symmetry turns it into another one. For example, an equilateral triangle has many points, but which one stays fixed under all its symmetries?
 
-  A worked multiplicative occurrence is [[x.grp.products.internal-semidirect-product.21.solution]]. The
-  input is the identity $d(hh') = d(h)\,\varphi_h(d(h'))$ in an abelian normal subgroup $N$, which
-  compares a complement of $N$ with a given complement $H$. Multiplying it over all $h' \in H$ reindexes
-  the left side and gives $d(h)^{|H|} = u\,\varphi_h(u)^{-1}$, where $u$ is the product of the values of
-  $d$. Because $|H|$ is coprime to $|N|$, the power map $n \mapsto n^{|H|}$ of $N$ is invertible, and
-  the output is $d(h) = v\,\varphi_h(v)^{-1}$ with $v^{|H|} = u$: the complement is the conjugate of $H$
-  by $v$.
+  *The move*
+
+  (a) Forget the symmetry and take any candidate $x$.
+
+  (b) Apply all elements of the group to it and add the results. If one can divide by the order $\lvert G\rvert$, take the mean $\frac1{\lvert G\rvert}\sum_{g\in G}gx$.
+
+  (c) Apply an element $h$. If $h$ respects sums, or at least means, the terms $gx$ become the terms $hgx$. With $g$ also $hg$ runs through the whole group. So the sum has the same terms in another order, and it does not change.
+
+  (d) Check that the mean is still a candidate.
+
+  Step (c) is always the same. The step that needs thought is (d), and it decides what one should average. Look for a form of the problem in which means of good things are good: points of a convex set, positive functions, maps that are the identity on a given subspace.
+
+  If the mean does not work, try the product of all images. It needs factors that commute, but no division.
+
+  *The same move in different places*
+
+  | | One begins with | All images together | Why it is still good |
+  |---|---|---|---|
+  | [[geo.plane.finite-group.proof|A fixed point of a finite group of isometries]] | any point | the mean of its images | the mean of points is a point |
+  | [[grp.extensions.maschke.proof-average-an-inner-product|A scalar product that a finite group preserves]] | any scalar product $\langle u,v\rangle_0$ | the sum of all $\langle gu,gv\rangle_0$ | sums of positive numbers are positive |
+  | [[grp.extensions.maschke.proof-average-a-projection|An invariant complement]] | any projection $\pi_0$ onto the subspace $W$ | the mean of all $g\pi_0g^{-1}$ | each term maps into $W$ and is the identity on $W$ |
+  | [[fld.galois.artin.proof-by-orbits|A polynomial over the fixed field]] | $x-\alpha$ | the product of $x-\beta$ over all images $\beta$ of $\alpha$ | $\alpha$ is still a root |
+  | [[ana.ergodic.invariant-mean.proof|A mean that a motion $T$ preserves]] | the value of $f$ at a point | the mean over $n$ steps, then a limit | one more step changes it by at most $\frac2n\max\lvert f\rvert$ |
+
+  The first candidate may be as bad as one likes, and step (c) never looks at it. In the second and the fourth row nothing is divided. In the last row there are infinitely many steps and no finite sum over all of them. A long piece is enough, because its two ends weigh little.
+
+  *Where it fails*
+
+  *One may be unable to divide.* Over the field with two elements let $g(x,y)=(x+y,y)$. Then $g^2=1$. The projection $\pi_0(x,y)=(x,0)$ and its image $g\pi_0g^{-1}(x,y)=(x+y,0)$ have the sum $(y,0)$. On the line $y=0$ this is $0$ and not the identity. To repair it one would divide by $2$, which is $0$. In fact this line has no invariant complement. See [[ring.noncomm.false-maschke.witness]].
+
+  *The group may be infinite.* Let $n\in\mathbb Z$ act on $\mathbb C^2$ by $(x,y)\mapsto(x+ny,y)$. The images of the projection $(x,y)\mapsto(x,0)$ are $(x,y)\mapsto(x-ny,0)$. Their means over $0\le n<N$ are $\bigl(x-\frac{N-1}2y,0\bigr)$, and these have no limit. Here too no invariant complement exists. See [[grp.extensions.false-maschke-for-infinite-groups.witness]].
+
+  *The mean may be of another kind.* The half turn $z\mapsto-z$ maps the unit circle to itself. The mean of $z$ and $-z$ is $0$, and this is not on the circle. No point of the circle stays fixed.
+
+  *Not the same*
+
+  Does one want the mean itself, or only something that is at least as good as the mean? In the second case see [[tech.average-forces-a-good-one]]. Is a number of orbits wanted? See [[tech.count-orbits-by-averaging]]. If one has representatives of cosets and not a whole group, a symmetry changes the representatives too. Then see [[tech.use-the-transfer]].
+
+  *Try it*
+
+  Say in each case what is chosen, and why the result is still good.
+
+  - [[ring.invariants.separate]]: for two different orbits of a finite group some invariant polynomial has different values. The field is arbitrary. What does this forbid?
+  - [[fld.galois.theorem-90]]: the images are added with weights. How does one make sure that the sum is not $0$?
+  - [[grp.extensions.schur-zassenhaus-abelian-kernel|An abelian normal subgroup of a finite group has a complement if its order is prime to its index]]. What is averaged, and where can one divide?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- ana.ergodic.invariant-mean.proof
+- fld.galois.artin.proof-by-orbits
+- fld.galois.theorem-90
+- geo.plane.finite-group.proof
+- grp.extensions.false-maschke-for-infinite-groups.witness
+- grp.extensions.maschke.proof-average-a-projection
+- grp.extensions.maschke.proof-average-an-inner-product
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.extensions.transfer-homomorphism-and-transversal-independence
+- ring.invariants.separate
+- ring.noncomm.false-maschke.witness
+- tech.average-forces-a-good-one
+- tech.count-orbits-by-averaging
+- tech.use-the-transfer
+- x.grp.products.internal-semidirect-product.21.solution
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.average-over-the-group
   name: Average over the group
-  move: |-
-    In an additive module, average the orbit of a choice under a finite group action if division by the
-    group order is defined. Acting by a group element reindexes the sum, so the average is invariant. The
-    multiplicative version uses commuting factors and, when needed, inversion of the corresponding power
-    map.
-  cue: A projection, a section or a cocycle that is not compatible with the group, where the order of
-    the group is coprime to the characteristic or to the order of the module.
+  move: Take any candidate and the mean of all its images under the symmetries. A symmetry only reorders them, so the
+    mean stays fixed.
+  cue: There is a thing of the right kind, but it does not respect a symmetry.
   instances:
   - grp.extensions.maschke
   - grp.extensions.transfer
@@ -38,18 +100,13 @@ details:
   - grp.abelian.dual-group
   - x.grp.products.internal-semidirect-product.21.solution
   near:
-  - tech.bezout-on-exponents
+  - tech.average-forces-a-good-one
   - tech.count-orbits-by-averaging
+  - tech.use-the-transfer
+  - tech.define-the-smallest-such-object
+  - tech.bezout-on-exponents
   - tech.choose-a-section-and-measure-its-failure
   - tech.pass-to-the-character-group
-  - tech.use-the-transfer
-requires:
-- atom: grp.actions.action
-  capability: read
-  reason: Explains why acting by a group element reindexes the terms of a finite group average.
-references:
-- grp.extensions.transfer-homomorphism-and-transversal-independence
-- x.grp.products.internal-semidirect-product.21.solution
 relations:
 - relation: catalogue-instance
   target: grp.abelian.dual-group
@@ -70,15 +127,25 @@ relations:
   target: tech.choose-a-section-and-measure-its-failure
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
-  target: tech.count-orbits-by-averaging
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.pass-to-the-character-group
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.use-the-transfer
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: catalogue-instance
   target: x.grp.products.internal-semidirect-product.21.solution
-  reason: Step average multiplies the identity d(hh′) = d(h) φ_h(d(h′)) over all h′ in H to obtain a formula
-    for d(h)^|H|. Step root inverts the power map because |H| is coprime to |N|.
+  reason: Step average multiplies the identity d(hh′) = d(h) φ_h(d(h′)) over all h′ in H to obtain a formula for d(h)^|H|.
+    Step root inverts the power map because |H| is coprime to |N|.
+- relation: confusable-with
+  target: tech.average-forces-a-good-one
+  reason: There one computes a mean to learn that some candidate is at least as good. Here the mean itself is the object
+    that one wants.
+- relation: confusable-with
+  target: tech.count-orbits-by-averaging
+  reason: There numbers of fixed points are averaged, and the result is a number of orbits. Here a point, a map or a
+    function is averaged, and the result is one that the group fixes.
+- relation: confusable-with
+  target: tech.use-the-transfer
+  reason: There one multiplies over representatives of cosets, which the group does not only reorder. The errors lie
+    in a subgroup and are collected in its abelianisation.
+- relation: confusable-with
+  target: tech.define-the-smallest-such-object
+  reason: There one gets an object that respects every symmetry because it is described without a choice. Here one begins
+    with a choice and removes its effect.

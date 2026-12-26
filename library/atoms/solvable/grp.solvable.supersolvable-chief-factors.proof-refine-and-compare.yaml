@@ -44,11 +44,10 @@ references:
 - grp.series.schreier-refinement
 annotations:
   uses_note:
-  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
-    [[grp.series.chief-series-exists]].'
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]], [[grp.series.chief-series-exists]].'
   packaging:
-  - A cycle of implications; (a) $\Rightarrow$ (b) by repeated insertion, which stops because the number
-    of non-trivial factors is bounded.
+  - A cycle of implications; (a) $\Rightarrow$ (b) by repeated insertion, which stops because the number of non-trivial
+    factors is bounded.
 requires:
 - atom: grp.solvable.supersolvable-group
   capability: interpret
@@ -68,3 +67,13 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: Turn prime-order factors into cyclic factors.
+lean:
+  path: lean/Arche/Lessons/Solvable/SupersolvableChiefFactors.lean
+  declaration: Arche.Lessons.Solvable.SupersolvableChiefFactors.chief_factors_by_refinement
+  scope: 'The same statement as for the other proof, by the steps of the prose: insertion of normal subgroups until
+    every factor has prime order, such a series is a chief series, and two chief series have isomorphic factors
+    up to order. Instead of repeating insertions, the formal proof takes a longest normal series with cyclic factors
+    and no repeated terms; lengths are bounded by the logarithm of the group order, not by the number of its prime
+    factors. The Jordan-Hölder theorem for chief series, cited in the text, is proved in the file without the action
+    of G, by the grids of Schreier''s theorem. The comparison of the two proofs is not formalised, nor are the remarks
+    in the second paragraph of the theorem.'

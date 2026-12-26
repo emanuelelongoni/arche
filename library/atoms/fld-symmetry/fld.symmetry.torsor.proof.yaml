@@ -23,6 +23,19 @@ source:
   original: true
 references: []
 proves: fld.symmetry.torsor
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two embeddings $x,y$ of $L$ with the same image are compared by $y^{-1}x$. This is an automorphism of
+    $L$ over $K$, and it leads from one to the other.
+  distance: 2
+  span:
+  - s2
+- atom: tech.compare-sizes-to-force-equality
+  citation: For a fixed embedding $x$ the map $g\mapsto g\cdot x$ from the group to the embeddings is injective.
+    If both sets have $[L:K]$ elements, it reaches every embedding.
+  distance: 1
+  span:
+  - s5
 requires:
 - atom: fld.embeddings.extend
   capability: apply

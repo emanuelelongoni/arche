@@ -1,0 +1,22 @@
+id: fld.power.digits
+kind: statement
+cluster: fld-power
+status: draft
+title: The q-th power moves the digits one place
+gist: If the elements of a finite field are written as powers of one element, taking the q-th power moves the digits
+  of the exponent one place round.
+body: |-
+  Let $K$ be a field with $q^n$ elements that has a subfield with $q$ elements, and let $a$ be a generator of the cyclic group $K^\times$ [[grp.abelian.finite-subgroup-of-field-cyclic]].
+
+  Consider the words $k_{n-1}\ldots k_1k_0$ of $n$ digits from $0,1,\ldots,q-1$. Assign the element $0$ to the word $00\ldots0$, and to every other word the element
+  $$a^k\qquad\text{with}\qquad k=k_{n-1}q^{n-1}+\cdots+k_1q+k_0 .$$
+
+  This is a bijection from the words to the elements of $K$. If $x$ belongs to the word $k_{n-1}k_{n-2}\ldots k_0$, then $x^q$ belongs to the word $k_{n-2}\ldots k_0k_{n-1}$, in which the first digit has moved to the end.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: read
+  reason: The nonzero elements are the powers of one element.

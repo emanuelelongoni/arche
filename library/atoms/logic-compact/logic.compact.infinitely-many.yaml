@@ -1,0 +1,26 @@
+id: logic.compact.infinitely-many
+kind: statement
+cluster: logic-compact
+status: draft
+title: Infinitely many, or one that is new
+gist: A property holds for infinitely many natural numbers exactly if in a larger world with the same true sentences
+  one of the new numbers has it.
+body: |-
+  Let $L$ be the language with $+,\cdot,<,0,1$. Let $M$ be an $L$-structure in which the same sentences are true as in $\mathbb N$. Regard $\mathbb N$ as a part of $M$, where $n$ is the value of $1+\cdots+1$ with $n$ summands. The elements of $M$ outside $\mathbb N$ are called *new*, and we suppose that there are new elements.
+
+  (a) Every new element is larger than all natural numbers.
+
+  (b) Let $\varphi(x)$ be a formula of $L$ whose only free variable is $x$. The following are equivalent.
+
+  - $\varphi(n)$ is true in $\mathbb N$ for infinitely many $n$.
+  - $\varphi(c)$ is true in $M$ for some new $c$.
+
+  *Example.* There are infinitely many primes $p$ for which $p+2$ is a prime too, if and only if there is a new $c$ such that $c$ and $c+2$ have no divisors in $M$ except $1$ and themselves.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.nonstandard
+  capability: read
+  reason: Larger structures in which the same sentences are true as in the natural numbers.

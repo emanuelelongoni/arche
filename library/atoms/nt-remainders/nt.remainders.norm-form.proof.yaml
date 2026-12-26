@@ -1,0 +1,53 @@
+id: nt.remainders.norm-form.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Multiplication by a nonzero element can be undone
+gist: The entries of the matrix are linear in the coordinates, and the determinant is not zero because a nonzero
+  element has an inverse.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $\nu$ is a homogeneous polynomial of degree $n$ in $x_1,\ldots,x_n$. Let $M_i$ be the matrix of $y\mapsto e_iy$ in the given basis [[fld.extensions.multiplication]]. Then $\nu(x)=\det(x_1M_1+\cdots+x_nM_n)$. Each entry of this matrix is a sum $\sum_ic_ix_i$ with $c_i\in K$. The determinant is a sum of products of $n$ entries, each with a sign, so each of its monomials has degree $n$.
+
+  *Step 2.* If $x\ne0$, then $\nu(x)\ne0$. The element $a=x_1e_1+\cdots+x_ne_n$ is not $0$, because the $e_i$ are linearly independent. So $a$ has an inverse in $L$, and multiplication by $a^{-1}$ undoes multiplication by $a$. An invertible linear map has a determinant different from $0$.
+
+  *Step 3.* Over every finite field $K$ there is such a form for every $n\ge1$. There is an irreducible polynomial $g$ of degree $n$ over $K$, by part (b) of [[x.nt.functions.irreducible-in-every-degree]]. The residues modulo $g$ form a field $L$ that has degree $n$ over $K$. The form $\nu$ of this extension has the properties (a) and (b). It is not the zero polynomial, since it has a value different from $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.norm-form
+requires:
+- atom: fld.extensions.multiplication
+  capability: apply
+  reason: Multiplication by an element is a linear map with a matrix.
+- atom: x.nt.functions.irreducible-in-every-degree
+  capability: apply
+  reason: Over a finite field there is an irreducible polynomial of every degree.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\nu$ is a homogeneous polynomial of degree $n$ in $x_1,\ldots,x_n$.
+  title: The determinant is a form
+- id: s2
+  output: If $x\ne0$, then $\nu(x)\ne0$.
+  title: Its only zero
+  after:
+  - s1
+- id: s3
+  output: Over every finite field $K$ there is such a form for every $n\ge1$.
+  title: Finite fields
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/Forms.lean
+  declaration: Arche.Lessons.Next.N5Remainders.Forms.normForm
+  scope: For a field extension L/K with a basis of n elements the determinant ν(x) of multiplication by x_1e_1 +
+    ⋯ + x_ne_n is given by a homogeneous polynomial of degree n and is 0 only for x = 0; over every finite field
+    and for every n ≥ 1 there is a homogeneous polynomial of degree n in n variables with 0 as its only zero. The
+    polynomial is det(X_1M_1 + ⋯ + X_nM_n) as in the prose, and multiplication by the inverse gives (b). The extension
+    of degree n of a finite field is taken from Mathlib.

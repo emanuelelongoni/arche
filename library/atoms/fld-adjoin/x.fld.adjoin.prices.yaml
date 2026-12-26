@@ -1,0 +1,31 @@
+id: x.fld.adjoin.prices
+kind: problem
+cluster: fld-adjoin
+status: draft
+title: Prices of all roots
+gist: For several polynomials the degree of the splitting field is found, and the ring of all roots is taken apart.
+body: |-
+  (a) Let $p$ be a prime number. Find the degree of the splitting field of $X^p-2$ over $\mathbb Q$. You may use that $1+X+\dots+X^{p-1}$ is irreducible over $\mathbb Q$.
+
+  (b) Into how many fields does the ring of all roots of $X^p-2$ over $\mathbb Q$ fall?
+
+  (c) Find the degree of the splitting field of $X^4+1$ over $\mathbb Q$, and into how many fields the ring of its roots falls.
+
+  (d) Let $K$ be a field and let $f$ be a product of $n$ different factors $X-c_i$ over $K$. Describe the ring of all roots of $f$ over $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.adjoin.all-roots-field
+  capability: apply
+  reason: The number of fields in the ring of all roots is the factorial divided by the degree.
+- atom: fld.extensions.finite
+  capability: apply
+  reason: The degree of a field in between divides the whole degree.
+exercises:
+- atom: fld.adjoin.all-roots-field
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,54 @@
+id: x.logic.interactive.turned-colours.solution
+kind: solution
+cluster: logic-interactive
+status: draft
+title: A turn keeps the differences
+gist: Turns leave the difference of two colours modulo 3 unchanged, and only the uniform choice among all six renamings
+  hides it.
+body: |-
+  *The answer*
+
+  The conversation convinces as before, but if the graph is connected, it gives the colouring away up to a turn. Only the uniform choice among all six renamings makes all looks alike.
+
+  *The argument*
+
+  *Step 1.* The bound in (a) still holds. In its proof only the contents of the boxes are used, and these are fixed before the verifier chooses. How the prover has found them does not matter.
+
+  *Step 2.* The verifier knows $\kappa$ up to a turn. A turn adds a constant to the colours modulo $3$. So if the boxes of $x$ and $y$ contain $a$ and $b$, then $\kappa(y)-\kappa(x)\equiv b-a\pmod3$, in whichever round this was seen. Choose a vertex $x_0$ and give it the colour $1$. Every other vertex $x$ is joined to $x_0$ by a path, and adding the differences along the path gives $\kappa(x)-\kappa(x_0)$. The colouring that is found is $\kappa$ with the constant $1-\kappa(x_0)$ added, so it is $\kappa$ after a turn.
+
+  *Step 3.* If all pairs $(\pi(i),\pi(j))$ with $i\ne j$ have the same distribution, then $\pi$ is uniform. Let $\rho$ be a permutation of $\{1,2,3\}$. The pair $(\pi(1),\pi(2))$ determines $\pi$, since the third colour is what is left. So for each permutation $\sigma$
+  $$P(\pi=\sigma)=P\bigl((\pi(1),\pi(2))=(\sigma(1),\sigma(2))\bigr)=P\bigl((\pi(\rho(1)),\pi(\rho(2)))=(\sigma(1),\sigma(2))\bigr)=P(\pi\rho=\sigma)=P(\pi=\sigma\rho^{-1}).$$
+  As $\rho$ runs through all permutations, so does $\sigma\rho^{-1}$. So all six probabilities are equal, and each is $\frac16$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.interactive.turned-colours
+requires:
+- atom: logic.interactive.three-colouring
+  capability: apply
+  reason: Part (b) is proved there without any use of the renaming.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound in (a) still holds.
+  title: A false claim
+- id: s2
+  output: The verifier knows $\kappa$ up to a turn.
+  title: The differences add up along a path
+- id: s3
+  output: If all pairs $(\pi(i),\pi(j))$ with $i\ne j$ have the same distribution, then $\pi$ is uniform.
+  title: Only the uniform choice
+lean:
+  path: lean/Arche/Lessons/Next/N13Convince/TurnedColours.lean
+  declaration: Arche.Lessons.Next.N13Convince.TurnedColours.turned_colours
+  scope: All three parts, with the colours 0, 1, 2 modulo 3 and the boxes and rounds of the certificate of logic.interactive.three-colouring.
+    (a) is proved for the prover who draws one of the three turns uniformly, with any map from the vertices to the
+    colours in each round, and for every prover with any random choices, from the bound for one round there; a true
+    claim is still accepted with certainty. (b) The colouring that is written down is a function of the opened pairs
+    alone, by adding differences along a path from x₀, and it is κ after the turn by 1 - κ(x₀); the paths are chosen
+    by the axiom of choice, so no algorithm is stated. (c) follows the prose with the permutation ρ.

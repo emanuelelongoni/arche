@@ -1,0 +1,306 @@
+title: Coverings
+question: Which spaces lie evenly over a given one?
+answer: >-
+  Over a space that is path connected and simple enough near each point, as many as its group of loops has actions on sets. Each loop below permutes the points above, and these permutations tell everything. The spaces in one piece belong to the subgroups, up to conjugation, the number of sheets is the index, and the symmetries come from the normaliser. The largest one belongs to the trivial subgroup, and no loop is left in it.
+belongs: >-
+  A reading belongs if it is about maps that look near each point below like several copies laid over one another, and about what can be followed from below to above. How the group of loops is put together from parts of the space is asked in *How do the loops of the pieces determine the loops of the whole?* Maps whose fibres are more than separate points belong to *How does a map come apart into a base and a fibre?* What coverings do for manifolds with curvature and for complex curves is told where these are studied.
+readings:
+  - id: what-can-lifted
+    question: What can be lifted?
+    role: spine
+    answer: >-
+      Every path, and every deformation of paths, if the space above lies evenly over the space below. This means that each point below has a neighbourhood over which there are only separate copies of it. The place at which one begins above then decides the whole path above. If the map only looks one to one near each point above, a path may come to an end.
+    opening: >-
+      A wire rises above a ring like a spiral stair and makes two rounds. Its two ends do not belong to it. An ant sits on the wire, and its shadow falls straight down on the ring. You move the shadow along the ring, and the ant has to stay above it, without jumping. Can it always do so? Now take a wire without ends, which winds around for ever upwards and downwards. Near each point of the wire the two cases look exactly alike. So what does one have to ask, if it is not something about the points of the wire?
+    able:
+      - decide whether a map is a covering, by looking at everything that lies over a small neighbourhood below
+      - prove that two lifts are equal because they agree at one point
+      - follow a path from below to above, and say where this fails for a map that is only one to one near each point
+    needs:
+      loops-first/how-one-measure-angle-along: The angle along a path, followed in small steps, and the same over a square.
+      loops-first/what-can-turning-number-prove: Every polynomial of degree $n\ge1$ is a product of $n$ linear factors, times a number.
+      connected/what-map-two-colours-detect: A connected space cannot be painted in two colours without a border.
+      connected/why-line-not-plane: Two points of the plane are joined by a path that avoids given points, finitely many or countably many.
+      compact/how-local-facts-become-finite: Finitely many small intervals are enough for $[0,1]$.
+      compact/what-can-added-space-make: A continuous image of a compact space in a Hausdorff space is closed.
+      contraction/how-many-theorems-one-contraction: Near a point with an invertible derivative a map is a homeomorphism between open sets.
+    helps:
+      loops-first/does-order-matter: The three roots of a cubic, followed along a path.
+    atoms: [top.coverings.unique-lift, top.coverings.homotopy-lifting, top.coverings.sheets, top.sheets.finite-fibres, top.sheets.polynomials]
+    shows:
+      terms: [top.coverings.covering]
+      proofs: [top.coverings.unique-lift.proof, top.coverings.homotopy-lifting.proof, top.coverings.sheets.proof, top.sheets.finite-fibres.proof, top.sheets.polynomials.proof]
+      refutes: [top.coverings.false-local-homeomorphism]
+    leaves:
+      top.gear.follow: The lift of a path of $n$ turns, for a circle that lies three times over a circle. It belongs to the reading about two gears.
+      top.gear.lifting: The definition and the lifting of paths and deformations once more, stated for the use with gears.
+      top.gear.rebuild: How the circle above is put together again from the three points over one point.
+    leads:
+      coverings/what-loop-does-to-sheets: A path can be lifted. If it is a loop below, is it a loop above?
+      riemannian/what-curvature-say-about-whole: A map between curved spaces that near each point above is one to one onto an open set and keeps all lengths there is a covering if both spaces are connected and the space above is complete, so that no path of finite length runs out of it. That is a theorem, geo.riemannian.local-isometry.
+      fibrations/what-hopf-map-show: What can be lifted if a fibre is a circle and not a set of separate points?
+    note: >-
+      The wrong turn asks only that the wire looks like the ring near each of its points. Take the interval $(0,2)$ and send $t$ to $e^{2\pi it}$. Start with $t=\frac12$ and let the shadow go back by half a round. The ant would have to reach $0$, and $0$ is not there. The reader should find the bad point below. It is $1$, for over it there is only one point, and over all others there are two. So one has to look from below. Give the definition now, and prove first that two lifts that agree somewhere are equal. This proof teaches most. Paint a point green if the two lifts agree there and red if not, and no point lies at a border. The number of sheets is the same argument once more. That lifts exist is proved by small steps, as for the angle, and one step now means one sheet. Counting the points of the fibres does not save the wrong turn. A wire with one end that is missing, which winds upwards for ever, has infinitely many points over every place, and the ant can still fall off. When does the look near each point suffice after all? Let the space above be a Hausdorff space. Then it suffices that all fibres have the same finite number of points, at least one, or that the space above is compact and the space below is a Hausdorff space. The first of these gives a large supply of examples, since for a polynomial one only has to count roots. Draw the graph over the real line and mark the values at which two roots meet. Picture, the endless wire as a spiral over the ring, a path below and three copies above it. The problem x.top.sheets.falls-off closes the page.
+
+  - id: what-loop-does-to-sheets
+    question: What does a loop do to the points above it?
+    role: spine
+    answer: >-
+      It permutes them, and the permutation does not change if the loop is deformed. The loops that bring one chosen point back to itself form a subgroup. If the space on which a map is defined is path connected and simple enough near its points, this subgroup decides whether the map can be lifted. So on a space that is path connected and locally path connected a continuous complex function without zeros has a continuous square root exactly if it turns an even number of times around zero along every loop.
+    opening: >-
+      Take the segment from $-2$ to $2$ out of the plane. For which of the three functions $z-2$, $z+2$ and $z^2-4$ can one choose a square root at every place that is left, so that the choice never jumps? For $z-2$ walk around the segment, and the root comes back with the other sign. For $z+2$ it is the same. If the first two are impossible, how could their product be possible? Try it. If you find a formula, bend the segment into a zigzag from $-2$ to $2$ and try again.
+    able:
+      - find the permutation of the points above that belongs to a loop
+      - decide whether a function without zeros has a continuous root or logarithm, by counting turns along loops
+      - decide whether a given map can be lifted, from what it does to loops
+    needs:
+      coverings/what-can-lifted: Lifts of paths and of deformations, and that they are determined by one point. Polynomials as coverings.
+      loops-first/why-loops-form-group: The group of loops, and the homomorphism that belongs to a map.
+      loops-first/how-one-measure-angle-along: The number of turns, and that it is added for products.
+      loops-first/does-order-matter: The cubic $z^3-3z=w$, and two loops each of which exchanges two of its three roots.
+      fibres/orbit-map: The points of an orbit correspond to the cosets of a stabiliser. Here the action is from the right, so the cosets are the sets $Hg$.
+      fibres/equal-cosets: Cosets of a subgroup, and their number.
+    helps:
+      functions-enough/how-local-functions-added-up: There is no continuous square root on the whole circle.
+    atoms: [top.coverings.fibre-action, top.coverings.criterion, top.sheets.roots-and-logarithms]
+    shows:
+      proofs: [top.coverings.fibre-action.proof, top.coverings.criterion.proof, top.sheets.roots-and-logarithms.proof]
+    leaves:
+      top.gear.marked: The points over one point as cosets of $3\mathbb Z$, for a circle that lies three times over a circle.
+      top.gear.motion: How loops move these three points, written as an action from the left.
+      top.gear.returns: The loops that bring one of the three points back, which are the multiples of three.
+    leads:
+      coverings/how-coverings-match-subgroups: Each covering in one piece gives a subgroup. Does each subgroup come from a covering?
+      conformal/what-can-function-omit: A holomorphic function on the plane that omits the values $1$ and $-1$ is the cosine of a holomorphic function. This is one way to begin the proof that it is constant.
+      radicals/what-roots-do-round-loop: If a formula for the roots of an equation contained only one root sign, one could follow its value along a loop. What would come back?
+    note: >-
+      The wrong turn multiplies impossibilities. Neither factor has a root, so the product has none. But along the way around the segment both roots change their sign, and the product of two signs is $+$. So the reader guesses that $z^2-4$ has a root. For the straight segment there is a formula, $(z+2)\sqrt{\frac{z-2}{z+2}}$ with the usual root, because the quotient is never zero or negative there. Let the reader find it. For a zigzag nobody finds one, and now the claim has to be proved for all loops and all places at once. This is the reason for the general theorem. Before it comes the action. Over a value of the function lie its two roots, and a loop brings each of them back or exchanges them. The cubic is an example with three points. A loop below begins and ends at $x$, its lift begins at a point over $x$ and ends at one, and because deformations can be lifted, only the class of the loop matters. Say that paths are read from left to right, and that therefore loops act from the right. The proof that teaches most is the second step of the criterion. One wants to define the lift at $z$ as the end of a lifted path. Two paths may give two ends, and the condition on the subgroups is exactly what forbids it. Then the root of $f$ is the lift of $f$ over the map $z\mapsto z^n$, and a logarithm is the lift over the exponential map. Say where the condition of being locally path connected is used, only for the continuity at the end. Recall the complex exponential function, $e^{t+i\varphi}=e^t(\cos\varphi+i\sin\varphi)$. The opening gets its answer in part (d). Move a point $c$ along the cut from $-2$ to $2$. The number of turns around $c$ cannot change on the way, so a loop turns equally often around both ends, and the sum is even. This works for the zigzag too. The page may add that with this root $g$ the function $u=\frac{z+g}2$ solves the equation $u+\frac1u=z$, which comes back later. Picture, the plane with the slit and a loop around it, and beside it two arrows that turn by a half. The problem x.top.sheets.circle-equation closes the page.
+
+  - id: where-coverings-come-from
+    question: Where do coverings come from?
+    role: spine
+    answer: >-
+      Many come from groups that move things. If each point has a neighbourhood that every element except the identity moves off itself, the space lies evenly over the space of its orbits. If the space above is simply connected, the loops below form that very group. So one finds in a line the group of the torus, and that a full turn of space cannot be deformed to rest if beginning and end stay fixed, but two full turns can.
+    opening: >-
+      Hold one end of a belt and let a friend turn the buckle once around, by $360^\circ$, about the length of the belt. Then both keep the directions of their hands. Move the belt over, under and around the hands as you like, the twist does not go away. Now begin again and turn the buckle by $720^\circ$. With a little patience the belt becomes straight. How can a double twist be less than a single one?
+    able:
+      - check whether a group moves small neighbourhoods off themselves
+      - find the group of loops of a space of orbits
+      - show with quaternions that a full turn, made twice, can be deformed to rest
+    needs:
+      coverings/what-can-lifted: The definition, and lifts of paths and deformations.
+      coverings/what-loop-does-to-sheets: Loops below and the ends of their lifts, and when a map can be lifted.
+      gluing-spaces/what-orbits-form: The space of the orbits of a group, and that the map to it is open.
+      gluing-spaces/how-points-are-glued: A continuous map that is constant on the orbits gives a continuous map on the space of orbits.
+      loops-first/why-sphere-forgets: Loops on the sphere of dimension three can be contracted.
+      rotations/why-must-full-turn-sometimes: Each rotation belongs to two unit quaternions, $q$ and $-q$, with half of the angle.
+      compact/what-can-added-space-make: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+      spread/they-come-near-every-place: The multiples of an irrational number come near every place, up to whole numbers.
+    atoms: [top.coverings.free-quotient, top.sheets.rotations]
+    shows:
+      examples: [top.coverings.examples]
+      proofs: [top.coverings.free-quotient.proof, top.sheets.rotations.proof]
+      refutes: [top.sheets.false-no-fixed-points, geo.quaternions.false-choice]
+    leads:
+      spin/what-quaternions-know-about-rotation: That there are two sheets over the rotations is a theorem in every dimension from three on. That there are things in nature that notice the difference is an experience.
+      rotations/which-finite-groups-turn-sphere: A finite group of unit quaternions moves every unit quaternion if an element other than $1$ is multiplied from the left. So it is the group of loops of a space of dimension three.
+      fibrations/what-long-sequence-compute: The same loops for the rotations of any space, found by letting rotations move a sphere.
+      coverings/is-there-a-largest: Here the simple space above was given. Can one also find it from below?
+    note: >-
+      The wrong turn is a sentence that one would like to use as the condition. No element except the identity has a fixed point. Turn a circle again and again by an irrational part of a full turn, forwards and backwards. No point is fixed, but every orbit comes near every point. So the space of orbits has only two open sets, like the example on the page about orbits, and no nonempty open set in it is evenly covered. What the sentence leaves out is one neighbourhood that is good for all elements at once. Here every arc, however short, meets one of its images. For a finite group on a Hausdorff space the sentence is true. Say too that not every covering comes from a group in this way. The cubic of the first page does not, and a later page shows why. The proof that teaches most is part (b). A path from $e$ to $ge$ becomes a loop below, and carrying the second path along by $g$ turns the product of loops into the product in the group. Then comes the belt. A belt is a path of rotations, for at each place along it one reads how it is turned there. The page needs from quaternions only that $q$ and $-q$ give the same rotation and no other quaternion does, and that a rotation by $\theta$ has $\cos\frac\theta2$ and $\sin\frac\theta2$ in it. So after a full turn the path above has gone from $1$ to $-1$. The theorem proves the part of the opening that says never. For the part that says yes it gives a deformation of the directions along the belt. That a real belt in space can follow it is shown by trying, and the page says so. Mention that for the circle over $P^1(\mathbb R)$ the space above is not simply connected, and then the conclusion about the group is false. Picture, the belt at three moments, and the sphere with a path between two opposite points, drawn one dimension lower. The problem x.top.sheets.which-cover closes the page. A second one is x.top.coverings.circle-maps, which uses the torus and the space of lines through a point.
+
+  - id: is-there-a-largest
+    question: Can one unfold a space until no loop is left?
+    role: spine
+    answer: >-
+      Yes, if every point has a neighbourhood whose loops can be contracted in the space, for a space that is path connected and locally path connected. The points of the unfolded space are the walks from a fixed place, where two walks count as one if they can be deformed into each other with fixed ends. Without the condition on small loops there is no such space.
+    opening: >-
+      In a computer game somebody who leaves the screen on the right comes back on the left, and who leaves at the top comes back at the bottom. You want to draw a map on which you never return to an old place if your way there cannot be pulled together. So the same place of the game appears many times on the map. Which places of the map are the same, and which are different? Give a rule that uses only walks in the game. Then try your rule in a world of two ring roads that touch at one place.
+    able:
+      - describe the points of the unfolded space by walks, for a ring, a torus and two rings that touch
+      - decide whether the condition on small loops holds
+      - explain why it is enough that small loops can be contracted in the space, even if they cannot be contracted in the neighbourhood
+    needs:
+      coverings/what-can-lifted: Coverings, and lifts of paths and deformations.
+      coverings/what-loop-does-to-sheets: The number of sheets is the index of a subgroup.
+      coverings/where-coverings-come-from: The plane over the torus.
+      loops-first/why-loops-form-group: Classes of paths, joining and going back.
+      loops-first/does-order-matter: The loops $a$ and $b$ around two nails run on two circles that touch at $0$. There $ab$ cannot be deformed into $ba$, even in the plane without the nails, so not on the circles either.
+      loops-first/what-loops-not-notice: A space that can be pulled together to a point is simply connected.
+      without-distance/how-few-sets-suffice: A topology made from a base.
+    atoms: [top.coverings.universal]
+    shows:
+      proofs: [top.coverings.universal.proof]
+      refutes: [top.sheets.false-universal]
+    leads:
+      coverings/how-coverings-match-subgroups: If one does not unfold as far as possible, what lies between the space and its unfolded form?
+      coverings/what-graph-unfolds-to: What does the map of the ring roads look like, and what if there are more roads?
+      riemannian/what-curvature-say-about-whole: On a complete connected manifold that nowhere has positive curvature each walk can be pulled to exactly one straightest one, so the unfolded space is $\mathbb R^n$. That is a theorem, geo.riemannian.cartan-hadamard.
+      continuation/when-two-paths-agree: A power series that is continued along walks has a value for each walk.
+    note: >-
+      A first try counts how often one has gone out on the right and at the top, less the times one came back. For the game this is right. For the two ring roads it is wrong, because once around the first and then the second is not the same walk as once around the second and then the first, though the counts agree. The rule that holds for both is that a place of the map is a place of the game together with a way to it, up to deformation. The next wrong turn is to believe that this works for every space. Take in the plane the rings with the centres $(\frac1n,0)$ and the radii $\frac1n$. They all touch at $0$. Each disc around $0$ contains whole rings, and none of them can be contracted, because one can press all other rings to the point $0$. The rule still gives a set of points. It breaks where two walks that end near each other should be neighbours if they differ by a small walk, for here a small walk may be an essential one. The proof that teaches most is the third step. While somebody walks in the game, the place on the map is the walk so far. So the lift of a walk $\gamma$ ends at the class of $\gamma$, and if it is a loop on the map, this class is trivial. Do the first two steps with a picture of one good neighbourhood and its copies. The converse is short and shows that the condition is not only convenient. For the ring roads the page says only that at each crossing of the map four roads go off, two forwards and two backwards. What this map is comes on the page on nets. Say in the margin that the condition asks for contraction in the whole space. A tent over the rings shows why. Picture, the plane of screens with several walks to copies of one place, and the rings that shrink to a point. The problem x.top.sheets.cone closes the page.
+
+  - id: how-coverings-match-subgroups
+    question: How do coverings match subgroups?
+    role: spine
+    answer: >-
+      Exactly, if the space below is path connected, locally path connected, and its small loops can be contracted. Each subgroup of the group of loops belongs to a covering in one piece with a marked point, and the number of sheets is its index. If no point is marked, conjugate subgroups give the same covering. The space above alone does not tell which subgroup it is.
+    opening: >-
+      Squared paper without end is rolled up so that all squares fall on one, each on the next one to the right and on the next one above. This gives a torus. Now roll it up less, again only by shifting the paper, so that exactly two squares remain. Paint the paper red and blue, and let squares fall together only if they have the same colour. One way is to paint the columns in turn red and blue, another is to paint the rows. Is there a third way? And in how many ways can exactly six squares remain? In each case the result is again a torus. How can one say that two of them are different?
+    able:
+      - list the coverings of a space with few sheets, from the subgroups or from permutations
+      - say what changes if another point above is marked
+      - tell two coverings apart although the spaces above are homeomorphic
+    needs:
+      coverings/what-loop-does-to-sheets: The subgroup that belongs to a point above, and when a map can be lifted.
+      coverings/is-there-a-largest: The space of walks.
+      coverings/where-coverings-come-from: The torus as the plane modulo translations.
+      coset-actions/conjugate-subgroups: The subgroups that fix two points of one orbit are conjugate.
+      fg-abelian/what-subgroups-free-abelian-group: Subgroups of $\mathbb Z^2$ have a basis, and the number of those with a given index.
+      index/index-two: A subgroup of index two is normal.
+      quotient-group/cosets-form-a-group: A normal subgroup is the kernel of the map to the quotient group.
+    atoms: [top.coverings.classification, top.sheets.torus-coverings]
+    shows:
+      proofs: [top.coverings.classification.proof, top.sheets.torus-coverings.proof]
+    leaves:
+      top.surfaces.coverings: Which closed surfaces lie over which. It belongs to the surfaces.
+      top.gear.generator: What changes for the circle that lies three times over a circle if one counts turns backwards.
+      top.gear.labels: Names for the three points over a point of that circle.
+    leads:
+      coverings/what-graph-unfolds-to: What are the coverings of a net of wires, and what do they say about subgroups of a free group?
+      coverings/are-sheets-alike: Can one see in the subgroup whether the sheets are alike?
+      surfaces/how-one-tell-two-surfaces: A torus covers a torus with any finite number $n\ge1$ of sheets. For a closed orientable surface with more holes a space above in one piece has more holes than the one below, if there are finitely many sheets and at least two.
+      riemann-surfaces/what-counting-branch-points-give: Coverings in one piece of a sphere without finitely many points, at least one, with finitely many sheets, are lists of permutations with one orbit and the product $1$, up to a new numbering of the sheets, and they describe the maps from compact complex curves to the sphere that are not constant. That is a theorem, geo.riemann-surfaces.monodromy.
+    note: >-
+      The wrong turn is to name a covering by the group of the space above. All three tori over the torus with two sheets have the group $\mathbb Z^2$, and yet no two of them are isomorphic as coverings. It breaks at the word group. What counts is the subgroup, with its place inside the group below. These are the pairs $(a,b)$ with even $a$, with even $b$ and with even $a+b$. The third way of the opening keeps the squares of a chessboard, one white and one black. With six squares there are twelve ways, the sum of the divisors of $6$. For the general theorem use the page before. A point of the unfolded space is a walk. Now let two walks to the same place count as one if they differ by a loop in $H$. That is the whole construction, and the reader can check that it is right for the trivial group and for the whole group. The proof that teaches most is the other half, that conjugate subgroups give the same covering. There are two lifts, one each way, and each round trip is the identity because it agrees with it at one point. The torus cannot show what the marked point does, because its loops commute. Take two rings that touch and three sheets, where the first loop exchanges the first two sheets and the second loop the last two. The first loop comes back only at the third sheet, the second loop only at the first. So the three marked points give three different subgroups, and they are conjugate. Say exactly what isomorphic means, that the homeomorphism has to respect the maps to the space below. The page may give the circle as a first example, with one covering in one piece for each finite number of sheets, and the line. Picture, squared paper with the three ways to keep two squares, in two colours. The problem x.top.sheets.klein closes the page. There the loops do not commute. With two sheets a torus lies over the Klein bottle, and the Klein bottle lies over itself in two ways.
+
+  - id: what-graph-unfolds-to
+    question: How many loops does a net of wires have?
+    role: spine
+    answer: >-
+      A net of wires is a graph, with knots for vertices. If it is connected and finite, it has as many independent loops as there are wires left when a tree has been chosen that reaches every knot. These loops obey no relation, so the group is free. The reason is that the net unfolds to a tree. A subgroup moves the same tree, and the tree divided by it is again a net. So each subgroup of a free group is free.
+    opening: >-
+      A spider walks along the edges of a wire cube, begins and ends at one corner, and leaves a thread behind. The thread may slide along the wire but not leave it. Going around one face is such a walk, and there are six faces. Can every walk be put together from walks around faces, each reached by a fixed way and left by the same way? Are all six needed? Would four walks do, if they were chosen cleverly?
+    able:
+      - find a free basis for the loops in a connected net from a tree
+      - decide whether two walks in a net can be deformed into each other, by writing words
+      - draw the net that belongs to a subgroup of a free group and read off its generators
+    needs:
+      coverings/where-coverings-come-from: The group of loops of a space of orbits.
+      coverings/is-there-a-largest: The unfolded space as the space of walks.
+      free/what-word-cannot-shortened: Reduced words, and that different reduced words are different elements.
+      free/which-maps-free-group-allow: What a free basis is.
+      free/how-one-tell-rank-free: A free group on $n$ letters is not generated by fewer than $n$ elements.
+      gluing-spaces/how-points-are-glued: Intervals glued at their ends.
+      compact/how-local-facts-become-finite: Every open cover of a compact space has a finite part that covers it.
+    helps:
+      free/what-subgroups-look-like-as: The same theorem on subgroups, with words and a tree in the net of cosets.
+      graph-means/what-holds-together: A tree that reaches every point of a finite graph.
+      loops-first/does-order-matter: For one word around two nails it was shown that it cannot be undone.
+    atoms: [top.coverings.tree, top.coverings.graph-free, grp.free.nielsen-schreier]
+    shows:
+      terms: [top.coverings.graph]
+      proofs: [top.coverings.tree.proof, top.coverings.graph-free.proof, grp.free.nielsen-schreier.proof-coverings-of-graphs]
+    leads:
+      van-kampen/what-group-union: The plane without two points can be pulled together to two rings that touch. So its group is free on two loops. How does one find the group if discs are glued into a net?
+      trees/which-groups-act-freely-on: If a group moves a tree, and no element except the identity leaves a point or an edge in its place, the group is free.
+      folding/how-graph-folded-until-tells: If only some words of a subgroup are given, one can still find its net.
+    note: >-
+      The wrong turn counts faces. There are six, so one guesses that six loops are needed, or that three are enough because the cube has three directions. Then one takes a tree. It reaches the eight corners with seven of the twelve edges, and five edges are left. Whoever walks in the net writes down a letter for each of these five edges. The proof that teaches most is Step 2. The unfolded net has a copy of the tree for each word, and it is itself a tree because a reduced word that is not empty is not the identity. So the page on words did the work. Give the lemma on trees before, and say that a thread is compact, so it meets only finitely many edges in points that are not knots. For the faces turn the cube so that the face that is not used is on top. Then each of the other faces shows one new edge, or an edge that is known and a new one. That any five faces suffice is the part that surprises. That four walks never do is the theorem on the number of generators of a free group. The finished page of the inquiry on free groups has the theorem on subgroups with words. Here it takes three lines, because a subgroup moves the same tree. Do not count the number of generators for a given index again. Refer to it. Picture, the cube with the tree in a second colour, and the tree in which four roads meet at each crossing, drawn smaller and smaller. The problem x.top.sheets.cube-walks closes the page.
+
+  - id: are-sheets-alike
+    question: Are the sheets of a covering alike?
+    role: spine
+    answer: >-
+      Not always, not even if loops lead from every sheet to every other. Let the space below be path connected and locally path connected, and let the space above be in one piece. A symmetry has to go together with all loops at once. The symmetries reach every sheet exactly if the subgroup is normal.
+    opening: >-
+      From one root $z$ of $z^2=w$ one finds the other by a rule, $-z$, that is good for all $w\ne0$ at once. The equation $z^3-3z=w$ has three roots, if $w$ is not $2$ or $-2$, and some loop leads from any of them to any other. Is there a rule that makes out of one root another root, without a jump, for all these $w$ at once? Division gives $\frac{-z\pm\sqrt{12-3z^2}}2$. Can one choose the sign?
+    able:
+      - find all symmetries of a covering with few sheets, as the permutations that commute with the loops
+      - decide whether a covering is normal
+      - prove that there is no continuous rule that makes another root of the cubic out of a root
+    needs:
+      coverings/how-coverings-match-subgroups: Coverings and subgroups, and what another marked point does.
+      coverings/what-loop-does-to-sheets: Loops permute the points of a fibre, when a map can be lifted, and when a function has a continuous square root.
+      coverings/what-can-lifted: Polynomials as coverings, and that two lifts that agree at one point are equal.
+      loops-first/does-order-matter: Two loops around $2$ and $-2$, each of which exchanges two roots of the cubic.
+      fibres/equal-cosets: Cosets of a subgroup.
+      quotient-group/centralisers-and-normalisers: The normaliser of a subgroup.
+      index/index-two: A subgroup of index two is normal.
+      coverings/what-graph-unfolds-to: The group of two touching rings is free on two loops, so any two permutations of the sheets may be chosen.
+    helps:
+      coset-actions/maps: The maps of a set that commute with a transitive action. The page is the same theorem for spaces.
+    atoms: [top.coverings.deck]
+    shows:
+      proofs: [top.coverings.deck.proof]
+      refutes: [top.sheets.false-alike]
+    leads:
+      coverings/can-one-make-sheets-alike: If the sheets are not alike, is something missing that one could add?
+    note: >-
+      The wrong turn is a plan. Some loop carries the first point to the second. Send the first to the second, and let the loops do the rest, so that the end of a loop from the first point goes to the end of the same loop from the second. This is well defined only if each loop that brings the first point back also brings the second one back. With two sheets nothing can go wrong. With three it does. The loop around $2$ brings back only the root $\sqrt3$, so a rule that respects all loops must send $\sqrt3$ to itself, and then it is the identity. There is a second way to see it. If $h$ makes another root out of $z$, then $(2h+z)^2=12-3z^2=-3(z-2)(z+2)$. But this function turns once around zero while $z$ walks once around $2$ on a small circle, so it has no continuous root. The reader may object that $z^2-4$ had a root on the page about loops. There the whole segment was taken out, and here only four points, so that $z$ may walk around $2$ alone. The proof that teaches most is the theorem on symmetries. Loops act from the right, symmetries from the left, and the two commute. Repair the plan. It works exactly if the loop $g$ from the first point to the second satisfies $g^{-1}Hg=H$, and the lifting of maps then gives the symmetry. So a permutation $\varphi$ of the fibre that commutes with all loops comes from a symmetry. For a loop $g$ from $e$ to $\varphi(e)$ the points $e$ and $\varphi(e)$ are brought back by the same loops, so $g$ normalises $H$, and the symmetry agrees with $\varphi$ at $e$ and hence, because both respect the loops, on the fibre. Say that the word normal is taken from groups here. Picture, three vertices in a row with double edges between them and a loop at each end, which is the covering of two touching rings with $(1\,2)$ and $(2\,3)$, and beside it the triangle with $(1\,2\,3)$ for both loops, which can be turned. The problem x.top.coverings.figure-eight closes the page. It asks for all coverings of two touching rings with three sheets in one piece, and which of them are normal. Let the reader also find the symmetries of each.
+
+  - id: can-one-make-sheets-alike
+    question: Can one add sheets until all are alike?
+    role: spine
+    answer: >-
+      Yes, if there are finitely many. Let the space below be path connected and locally path connected, and let the space above be in one piece. Take as new points the orderings of a whole fibre, as far as loops lead from one to another. This gives a covering whose sheets are alike, and it lies over the old one. For the cubic $z^3-3z=w$ one finds it also by putting $z=u+\frac1u$.
+    opening: >-
+      No continuous rule makes another root of $z^3-3z=w$ out of a root, and the obstacle was the root of $12-3z^2$. Put $z=u+\frac1u$ and look at $12-3z^2$ again. How many values of $u$ belong to one $w$, and which rules lead from one of them to the others? Was this only luck with this equation?
+    able:
+      - find the six symmetries of the covering above the cubic, and what they do with the three roots
+      - construct the normal covering above a covering with finitely many sheets
+      - find its number of sheets from the permutations that the loops make
+    needs:
+      coverings/are-sheets-alike: Symmetries, normal coverings, and that the three roots are not alike.
+      coverings/what-can-lifted: Polynomials as coverings, and when a map that is one to one near each point is a covering.
+      coverings/what-loop-does-to-sheets: Loops permute the points of a fibre, and when a map can be lifted.
+      coset-actions/kernel: The elements that move no point of a set form a normal subgroup.
+      homs/dividing-out-the-kernel: The group modulo a kernel is the image.
+      coverings/what-graph-unfolds-to: The number of generators for a net.
+    atoms: [top.sheets.cubic, top.sheets.closure]
+    shows:
+      proofs: [top.sheets.cubic.proof, top.sheets.closure.proof]
+    leads:
+      coverings/what-coverings-field-extensions-actions: To lay out all points of a fibre is what one does with the roots of a polynomial. How far does this go?
+      adjoin/what-all-roots-cost: If one adjoins all roots of a polynomial of degree $n$, the degree is at most $n!$, for the same reason. The two proofs do not use each other.
+      radicals/what-roots-do-round-loop: For the general polynomial of degree $n$ all $n!$ permutations of the roots come from loops.
+    note: >-
+      Let the reader compute. One gets $12-3z^2=-3(u-\frac1u)^2$, a square, and the other two roots become $\omega u+\frac1{\omega u}$ and $\omega^2u+\frac1{\omega^2u}$ with $\omega=e^{2\pi i/3}$. Six values of $u$ belong to one $w$, and six rules lead from one to all. The wrong turn is to hope for fewer than six, for example for three sheets that are joined in a better way. But a loop that brings back a point above must bring back all three roots, and the loops permute them in all six ways, so there are at least six sheets. This remark is already the construction. A new point is a list of all points of a fibre. A loop that brings back one list has moved nothing, so the subgroup is a kernel, and kernels are normal. The proof that teaches most is that of the last theorem. Tell its part (c), that no smaller one will do, in two sentences, and refer to the atom. The space of all lists may fall into pieces, and one takes one piece. For three sheets that are turned in a circle, the lists make two pieces with three sheets each. Picture, the three vertices in a row from the page before, and above them a hexagon with doubled sides, with the lists $123$, $213$ and so on at its corners. The problem x.top.sheets.laid-out closes the page.
+
+  - id: what-coverings-field-extensions-actions
+    question: What do coverings, field extensions and actions have in common?
+    role: bridge
+    joins: [galois, coset-actions, infinite-galois]
+    answer: >-
+      In each case things are known from a set on which a group acts. For the coverings of a space that is simple enough it is a fibre, moved by the loops. For the algebras that a finite Galois extension splits it is the set of their homomorphisms to this extension, moved by its group. What is in one piece is a set with one orbit, and this is a set of cosets. The two theories part where infinitely many sheets are allowed.
+    opening: >-
+      Let $w=u^3+\frac1{u^3}$. Take rational functions with complex coefficients. Between those of $w$ and those of $u$ lie the functions of $u^3$ and those of $u+\frac1u$. Are there more? Over the plane of $w$ without $2$ and $-2$ lies the plane of $u$ without seven points, with six sheets. Between them lie the plane of $v=u^3$ and the plane of $z=u+\frac1u$, each without some points. Are there more? Two spaces count as the same here if a homeomorphism between them respects both the map from the plane of $u$ and the map to the plane of $w$. Make two lists, one of fields and one of spaces. Which of the two would you trust yourself to complete?
+    able:
+      - put side by side the subgroups, the fields and the coverings that belong to one group, with degrees and numbers of sheets
+      - translate normal, degree, conjugate and in one piece from one side to the other
+      - say what is a theorem on each side, what joins the two sides, and where the likeness ends
+    needs:
+      coverings/what-loop-does-to-sheets: Loops permute a fibre, and a root comes back along a loop exactly if the number of turns is divisible by $n$.
+      coverings/are-sheets-alike: Symmetries and normal coverings.
+      coverings/can-one-make-sheets-alike: The covering with six sheets over the cubic.
+      coverings/how-coverings-match-subgroups: Coverings and subgroups.
+      galois/what-group-automorphisms-fix: The degree over the field that a finite group fixes is the order of the group.
+      galois/why-nothing-lost-either-direction: Subgroups and the fields in between.
+      coset-actions/every-transitive-action: A set with one orbit is a set of cosets.
+      coset-actions/pieces: Every set with an action is made of orbits.
+      same-everywhere/when-categories-same: What it means that two categories are equivalent.
+      loops-first/does-order-matter: The loop around two nails that makes no turns.
+    helps:
+      symmetric-extension/when-many-enough: The homomorphisms of an extension into a larger field.
+      adjoin/how-degrees-multiply: Degrees of extensions.
+    atoms: [top.sheets.six-fields, top.coverings.equivalence, fld.descent.split-algebras, fld.galois.correspondence, grp.actions.coset-actions-isomorphic-iff-conjugate]
+    shows:
+      examples: [top.coverings.eg-circle-sets]
+      proofs: [top.sheets.six-fields.proof, top.coverings.equivalence.proof]
+    leads:
+      infinite-galois/why-topology-needed: For infinite extensions not every subgroup belongs to a field. That is a theorem, fld.infinite-galois.krull.
+      inverse-galois/which-groups-come-easily: Every finite covering in one piece of the sphere without finitely many points belongs to a field of functions. The step from the space to the functions is a theorem of Riemann, which is quoted there, fld.parameter.riemann-existence.
+      radicals/why-fifth-degree-fail: Two layers of root signs are enough for a cubic. For degree five no number of layers is.
+      points-and-holes/count-as-trace: Points over finite fields are moved by a group too, and one can count them with it.
+    note: >-
+      Begin with the table. The group has six elements and six subgroups. For the fields the count is quick, since $u$ is a root of $T^6-wT^3+1$ and the six substitutions are different. For the spaces one divides the six sheets by each subgroup, and it is the same list. That nothing else lies between has the same reason as for symmetries, two lifts that agree at one point are equal. The row with $u^3$ is the first step of the formula for the cubic, a square root, and the last step is a cube root. The wrong turn goes too far. It says that the loops of the space are the group of all algebraic extensions of the field of functions. Take the plane without $0$. Its loops are $\mathbb Z$. But if one adjoins all roots $z^{1/n}$ to $\mathbb C(z)$, an automorphism chooses for each $n$ a root of unity, and the choices only have to fit together. There are uncountably many of them. The covering with infinitely many sheets, that of the logarithm, has no field here, because the logarithm is not algebraic. The proof that teaches most is Step 3 of the equivalence. A map of one fibre is spread over the whole space along paths, and it is the respect for loops that makes the result independent of the path. The reader has seen this twice, for the lifting of maps and for symmetries. For fields the page states the theorem on split algebras and compares it line by line. A proof of the correspondence that goes through such sets is fld.galois.correspondence.proof-by-split-algebras, and the page tells its idea. Say which joins are theorems. Each side is equivalent to sets with an action. Between the two sides directly there is a theorem for finite coverings of the sphere without finitely many points, and it rests on a hard theorem of Riemann that the page quotes. The library proves from it the way from a covering to its field, with the degree and the group. That every finite extension of $\mathbb C(w)$ arises in this way is quoted. The match holds for the other compact connected complex curves too. For the other spaces of this inquiry, graphs for example, the two sides are only alike. Mind the directions. For coverings the loops act from the right and the arrows keep their direction. For split algebras the group acts from the left and the arrows turn round, since a homomorphism $A\to B$ makes out of each homomorphism $B\to E$ one from $A$ to $E$. In the table of the page the match can be checked by hand. Picture, three columns with the six subgroups, the six fields and the six coverings, drawn with one to six layers. The problem x.top.sheets.cardano closes the page.

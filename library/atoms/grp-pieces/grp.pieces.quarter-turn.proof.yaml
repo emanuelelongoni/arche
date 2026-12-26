@@ -1,0 +1,59 @@
+id: grp.pieces.quarter-turn.proof
+kind: proof
+cluster: grp-pieces
+status: draft
+title: A kept line needs a square root of minus one
+gist: A kept line gives a number whose square is minus one, and multiplication by i is the quarter turn, so kept
+  subspaces are ideals.
+body: |-
+  *The argument*
+
+  *Step 1.* A line is kept exactly if it is spanned by a vector $v\ne0$ with $Av=\lambda v$ for some $\lambda\in\mathbb F_p$. For $v=(x,y)$ this means $-y=\lambda x$ and $x=\lambda y$. Then $y\ne0$, for otherwise $x=0$ too. So we may take $y=1$ and $x=\lambda$, and the condition is $\lambda^2=-1$. So the kept lines are the lines of $(\lambda,1)$ with $\lambda^2=-1$, and different $\lambda$ give different lines. On the line of $(\lambda,1)$ the map $A$ multiplies by $\lambda$.
+
+  *Step 2.* Let $p\equiv1\pmod4$. By [[grp.foundations.wilson-theorem]] we have $(p-1)!=-1$ in $\mathbb F_p$. Pair $k$ with $p-k=-k$ for $1\le k\le\frac{p-1}2$. As $\frac{p-1}2$ is even, the product is the square of $\left(\frac{p-1}2\right)!$. So there is $a$ with $a^2=-1$. The equation $\lambda^2=-1$ has the solutions $a$ and $-a$ and no others, since $(\lambda-a)(\lambda+a)=0$. They are different, because $2a\ne0$. This gives (a). Let $p\equiv3\pmod4$. If $\lambda^2=-1$, then $\lambda$ has the order $4$ in the group of the $p-1$ units, so $4$ divides $p-1$, which is false. This gives (b). For $p=2$ the equation has the one solution $\lambda=1$. The image of $(0,1)$ is $(-1,0)=(1,0)=(0,1)+(1,1)$. So $A$ acts as the identity on $V/U$, where $U$ is the line, and not on $V$. This gives (c).
+
+  *Step 3.* The map $x+yi\mapsto(x,y)$ modulo $p$ is a homomorphism of the additive group $\mathbb Z[i]$ onto $V$ with the kernel $p\,\mathbb Z[i]$. As $i(x+yi)=-y+xi$, multiplication by $i$ becomes $A$. So the subgroups of $\mathbb Z[i]$ that contain $p\,\mathbb Z[i]$ correspond to the subgroups of $V$, and these are the subspaces, since multiples by elements of $\mathbb F_p$ are repeated sums. Such a subgroup of $\mathbb Z[i]$ is an ideal exactly if it is mapped into itself by $i$, that is, if the subspace is kept.
+
+  *Step 4.* A chain of kept subspaces into which nothing can be inserted corresponds to a chain of ideals $\mathbb Z[i]=I_0>I_1>\dots>I_n=(p)$ into which no ideal can be inserted. In $\mathbb Z[i]$ one can divide with a remainder of smaller absolute value, so $I_j=(d_j)$ for some $d_j$ ([[ring.euclid.generator]]). Then $d_{j+1}=d_jq_j$, and $q_j$ is not a unit. If $q_j$ were a product $rs$ of two numbers that are not units, then $(d_jr)$ could be inserted. So all $q_j$ are prime, and $p$ is $q_0\cdots q_{n-1}$ up to a unit. So $n$ is the number of prime factors of $p$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.pieces.quarter-turn
+requires:
+- atom: ring.gauss.three-worlds
+  capability: compare
+  reason: It describes the residue rings of the Gaussian integers in the same three cases.
+- atom: grp.foundations.wilson-theorem
+  capability: apply
+  reason: It gives a square root of minus one if p leaves the remainder 1 modulo 4.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Where one can divide with a smaller remainder, every ideal consists of the multiples of one number.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A line is kept exactly if it is spanned by a vector $v\ne0$ with $Av=\lambda v$ for some $\lambda\in\mathbb
+    F_p$.
+  title: Kept lines
+- id: s2
+  output: Let $p\equiv1\pmod4$.
+  title: The three cases
+- id: s3
+  output: The map $x+yi\mapsto(x,y)$ modulo $p$ is a homomorphism of the additive group $\mathbb Z[i]$ onto $V$
+    with the kernel $p\,\mathbb Z[i]$.
+  title: Ideals
+- id: s4
+  output: A chain of kept subspaces into which nothing can be inserted corresponds to a chain of ideals $\mathbb
+    Z[i]=I_0>I_1>\dots>I_n=(p)$ into which no ideal can be inserted.
+  title: The number of steps
+lean:
+  path: lean/Arche/Lessons/Next/N2Pieces/QuarterTurn.lean
+  declaration: Arche.Lessons.Next.N2Pieces.QuarterTurn.quarter_turn
+  scope: 'Parts (a) to (d) by the steps of the prose, with the existence of a by Wilson''s theorem in (a), the correspondence
+    as an order isomorphism given by x + yi ↦ (x, y), and in (d) both the longest chains and every chain into which
+    no kept subspace can be inserted. Wilson''s theorem, that ideals of ℤ[i] have one generator, and unique factorisation
+    there are taken from Mathlib. The closing remarks are proved too: every line and its quotient have p elements,
+    in case (b) only 0 and V are kept, and in case (a) no isomorphism of the two pieces respects A.'

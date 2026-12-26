@@ -1,0 +1,38 @@
+id: comb.colours.redei.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: A complete graph needs n colours
+gist: The number of colours forces a directed path with n players, and these are all.
+body: |-
+  *The argument*
+
+  *Step 1.* There is such a row. Join any two players, and direct each edge from the winner to the loser. In a colouring any two vertices have different colours, so $n$ colours are needed. By [[comb.chromatic.gallai-roy]] there is a directed path with at least $n$ different vertices, and there are only $n$. $\blacksquare$
+
+  *Remarks*
+
+  One can also insert the players one after another. Let $x_1,\ldots,x_k$ be a row, and let $y$ be a new player. If $y$ has beaten somebody in the row, put $y$ directly before the first such player. Otherwise put $y$ at the end.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.redei
+requires:
+- atom: comb.chromatic.gallai-roy
+  capability: apply
+  reason: It gives a directed path with as many vertices as the graph needs colours.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is such a row.
+  title: The path
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Streets.lean
+  declaration: Arche.Lessons.Next.N7Colours.Streets.redei
+  scope: The full statement; the row is a list without repetition that contains every player. The proof colours
+    the complete graph and uses the certificate of the theorem of Gallai and Roy, as the prose does. The remark
+    on inserting the players one after another is proved separately, in insert_player and redei_by_insertion.

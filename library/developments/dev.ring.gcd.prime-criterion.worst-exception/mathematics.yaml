@@ -4,27 +4,42 @@
   claim: Let R be an integral domain and M an ideal without a single generator such that every ideal strictly larger than M has one generator. Then M is
     prime. So if all prime ideals of R are principal, all ideals are.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGcdPrimeCriterionWorstException1/Principal.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Principal.m1
+    scope: "Primality of every maximal nonprincipal ideal via the colon ideal and the resulting criterion, even for arbitrary commutative rings."
 - id: m2
   place: '"Is there a largest exception?"'
   claim: In a commutative ring the union of a nonempty chain of nonprincipal ideals is a nonprincipal ideal. So every nonprincipal ideal is contained in
     one that is maximal among the nonprincipal ideals.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGcdPrimeCriterionWorstException1/Principal.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Principal.m2
+    scope: "Nonprincipal union of a nonempty chain, and a maximal nonprincipal extension of each given nonprincipal ideal."
 - id: m3
   place: '"The same proof for other exceptions"'
   claim: Let S be a subset of a commutative ring that contains 1 and is closed under products, and I an ideal with no element of S. There is an ideal that
     is maximal among those that contain I and no element of S, and every such ideal is prime.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGcdPrimeCriterionWorstException1/Avoid.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Avoid.separation
+    scope: "Zorn maximality among ideals containing I and avoiding S, primality of each, and product witnesses in both larger ideals outside M."
 - id: m4
   place: '"Unique factorisation"'
   claim: Let S be the set of the products of a unit and finitely many prime elements of an integral domain. If ab is in S, then a and b are. The domain
     has unique factorisation if and only if every prime ideal other than 0 contains a prime element.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGcdPrimeCriterionWorstException1/Products.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Products.m4
+    scope: "Closure under taking factors including the empty prime product with a unit, and both directions of the prime ideal criterion via the Kaplansky steps."
 - id: m5
   place: The problem "Zero at every point"
   claim: In a commutative ring an element lies in every prime ideal if and only if one of its powers is 0. Modulo 72 these are the multiples of 6.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingGcdPrimeCriterionWorstException1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingGcdPrimeCriterionWorstException1.Powers.powers
+    scope: "Membership in every prime ideal iff a positive power vanishes, and the multiples of six modulo 72 both as residues and by representative."

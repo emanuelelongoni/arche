@@ -1,0 +1,26 @@
+id: nt.equations.quartic-squeeze
+kind: statement
+cluster: nt-equations
+status: draft
+title: A quartic that is a square too rarely
+gist: The value of a monic quartic polynomial at an integer is a square only for finitely many integers, unless
+  the polynomial is itself a square.
+body: |-
+  Let $f=X^4+aX^3+bX^2+cX+d$ with integers $a,b,c,d$, and suppose that $f$ is not the square of a polynomial with rational coefficients. Put
+  $$g=8X^2+4aX+(4b-a^2).$$
+  Then $64f-g^2=\alpha X+\beta$ with integers $\alpha,\beta$ that are not both $0$.
+
+  If $x$ and $y$ are integers with $y^2=f(x)$, then $\alpha x+\beta=0$ or
+  $$2|g(x)|-1\le|\alpha x+\beta|.$$
+  So there are only finitely many such $x$, and one can list them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: x.nt.diophantine.squeeze
+  reason: The problem treats one quartic polynomial by the same comparison.
+- relation: contrasts-with
+  target: nt.squares.pythagorean
+  reason: An equation of degree two can have infinitely many solutions, and size does not limit them.

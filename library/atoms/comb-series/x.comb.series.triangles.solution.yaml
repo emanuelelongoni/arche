@@ -1,0 +1,47 @@
+id: x.comb.series.triangles.solution
+kind: solution
+cluster: comb-series
+status: draft
+title: The shorter rope wins
+gist: An even perimeter 2m gives the integer nearest to m squared over twelve, and adding one to each side shows
+  that 99 has as many triangles as 102.
+body: |-
+  *The answer*
+
+  There are $217$ triangles for $99$ and $208$ for $100$.
+
+  *The argument*
+
+  *Step 1.* For $m\ge3$ there are $N(m-3)$ triangles with the perimeter $2m$, where $N$ is as in [[comb.series.three-coins]]. Let $a\ge b\ge c$ be the sides, and let $x=m-a$, $y=m-b$, $z=m-c$. These are integers with $x\le y\le z$ and the sum $m$, and the triangle is not flat exactly if $x\ge1$. Conversely $x\le y\le z$ with $x\ge1$ and the sum $m$ give the sides $m-x$, $m-y$, $m-z$, which are positive. Now $x-1$, $y-x$ and $z-y$ can be any integers $u,v,w\ge0$ with $3u+2v+w=m-3$. So their number is $N(m-3)$, the integer nearest to $\frac{m^2}{12}$. For $m=50$ this is $208$, since $\frac{2500}{12}=208.33\ldots$
+
+  *Step 2.* There are as many triangles with the perimeter $99$ as with the perimeter $102$, and these are $217$. Add $1$ to each side. If $a<b+c$ holds for the longest side, it also holds after this. Conversely let $a'\ge b'\ge c'$ be a triangle with the perimeter $102$. Then $b'+c'-a'=102-2a'$ is even and positive, so it is at least $2$. Subtracting $1$ from each side leaves $(b'-1)+(c'-1)>a'-1$. Moreover $c'\ge2$, because $c'\ge a'-b'+2$. So one gets a triangle with the perimeter $99$. For $m=51$ the first step gives the integer nearest to $\frac{2601}{12}=216.75$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.series.triangles
+requires:
+- atom: comb.series.three-coins
+  capability: apply
+  reason: It counts the ways to pay with one, two and three.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m\ge3$ there are $N(m-3)$ triangles with the perimeter $2m$, where $N$ is as in [[comb.series.three-coins]].
+  title: An even perimeter
+- id: s2
+  output: There are as many triangles with the perimeter $99$ as with the perimeter $102$, and these are $217$.
+  title: An odd perimeter
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Coins.lean
+  declaration: Arche.Lessons.Next.N7Series.Coins.triangles
+  scope: Both numbers, 217 and 208, the formula for every even perimeter 2m with m >= 3, and the bijection between
+    the perimeters 99 and 102, with the substitutions of the prose. A triangle up to congruence is given by its
+    whole side lengths a >= b >= c >= 1 with a < b + c; that such lengths describe the triangles of the plane up
+    to congruence is not formalised.

@@ -1,0 +1,60 @@
+id: mod.grid.minus-five.proof
+kind: proof
+cluster: mod-grid
+status: draft
+title: The smallest parallelogram
+gist: The area that a vector spans with its image is a quadratic form, and a vector for which it is smallest gives
+  the matrix.
+body: |-
+  *The argument*
+
+  *Step 1.* All these matrices are similar over $\mathbb Q$. As $-5$ is not a square in $\mathbb Q$, no such $M$ is a multiple of $I$. So the entries of $tI-M$ have no common divisor of positive degree. The characteristic polynomial has degree $2$, and it is $t^2+5$, since $M$ has no other minimal polynomial. So all $M$ have the same divisors of minors, and [[mod.grid.similar-minors]] applies.
+
+  *Step 2.* For $v\in\mathbb Z^2$ let $q_M(v)$ be the determinant of the matrix with the columns $v$ and $Mv$. If $v\neq0$, then $q_M(v)\ne0$, and all these values have the same sign. By Step 1 the trace of $M$ is $0$, so $M=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$ with $a^2+bc=-5$, and $c\ne0$. For $v=(x,y)$
+  $$q_M(v)=cx^2-2axy-by^2,\qquad c\,q_M(v)=(cx-ay)^2+5y^2 .$$
+  The last expression is positive for $v\ne0$. If $P$ is an integer matrix with $\det P=\pm1$, then
+  $$q_{PMP^{-1}}(Pv)=\det(Pv,PMv)=\det P\cdot q_M(v).$$
+  So for similar matrices the sets of values agree up to one common sign.
+
+  *Step 3.* $A$ and $B$ are not similar over $\mathbb Z$. We have $q_A=x^2+5y^2$ with the value $1$, and $q_B=2x^2+2xy+3y^2$. As $2q_B=(2x+y)^2+5y^2$ is never $2$, the form $q_B$ does not have the value $1$, and $-1$ is excluded by the sign.
+
+  *Step 4.* Let $M^2=-5I$. Then $M$ is similar to $A$ or to $B$. If the values of $q_M$ are negative, conjugate $M$ by the diagonal matrix with $1,-1$, which has the determinant $-1$. So let them be positive. Let $m$ be the smallest value on vectors $v\neq0$, and $v$ a vector with $q_M(v)=m$. Then $v$ is not a multiple $kv'$ with $k\geq2$, because $q_M(v')=\frac m{k^2}$ would be smaller. So there is $w\in\mathbb Z^2$ with $\det(v,w)=1$, and $v,w$ is a basis of $\mathbb Z^2$. Let $Mv=rv+sw$. Then $m=\det(v,Mv)=s$. If $w$ is replaced by $w+kv$, then $r$ is replaced by $r-km$. So we may assume $-\frac m2\le r<\frac m2$. In the basis $v,w$ the matrix is $\begin{pmatrix}r&b\\m&-r\end{pmatrix}$ with $r^2+bm=-5$, and
+  $$-b=\det(w,Mw)=q_M(w)\ge m .$$
+  So $m^2\le-bm=r^2+5\le\frac{m^2}4+5$, and $m\le2$. If $m=1$, then $r=0$ and $b=-5$, and the matrix is $A$. If $m=2$, then $r$ is $-1$ or $0$, and $r^2+5=-2b$ is even, so $r=-1$ and $b=-3$. The matrix is $B$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.grid.minus-five
+requires:
+- atom: mod.grid.similar-minors
+  capability: apply
+  reason: Over the rational numbers minors decide.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All these matrices are similar over $\mathbb Q$.
+  title: Over the rational numbers
+- id: s2
+  output: For $v\in\mathbb Z^2$ let $q_M(v)$ be the determinant of the matrix with the columns $v$ and $Mv$.
+  title: The form of a matrix
+- id: s3
+  output: $A$ and $B$ are not similar over $\mathbb Z$.
+  title: A and B are different
+  after:
+  - s2
+- id: s4
+  output: Let $M^2=-5I$.
+  title: Every matrix is one of the two
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/SmallestParallelogram.lean
+  declaration: Arche.Lessons.Next.N9Grid.SmallestParallelogram.minus_five
+  scope: 'The whole statement: A and B have the square -5I, every such M is similar over Z to exactly one of them,
+    and all are similar over Q. Similar means PMP^(-1) = M'' with an integer matrix P of determinant 1 or -1. Step
+    1 goes through the ideals of minors and mod.grid.similar-minors; Steps 2 to 4 (the form q_M, the values of q_B,
+    a vector with the smallest value) are in MinusFive.lean of the same folder. Step 1 and the reduction of Step
+    4 up to m^2 <= r^2 + n are proved for M^2 = -nI with every n >= 1.'

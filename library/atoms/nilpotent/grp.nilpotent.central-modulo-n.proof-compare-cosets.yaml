@@ -32,9 +32,14 @@ annotations:
 requires:
 - atom: grp.cosets.coset
   capability: apply
-  reason: Equality of the two product cosets is equivalent to membership of their quotient in the normal
-    subgroup.
+  reason: Equality of the two product cosets is equivalent to membership of their quotient in the normal subgroup.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: The quotient multiplication allows centrality to be checked by comparing the two possible product
-    cosets.
+  reason: The quotient multiplication allows centrality to be checked by comparing the two possible product cosets.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CentralModuloN.lean
+  declaration: Arche.Lessons.Nilpotent.CentralModuloN.centralModuloN
+  scope: 'Both parts, for an arbitrary group G and normal subgroup N, with [x, g] written out as x⁻¹g⁻¹xg as in
+    the atom, and with the reading for N ≤ H stated for the image H/N of H in G/N. The proof is that of the text:
+    xN and gN commute exactly when (gx)⁻¹(xg) lies in N, and N contains all [h, g] exactly when it contains the
+    subgroup [H, G] that they generate.'

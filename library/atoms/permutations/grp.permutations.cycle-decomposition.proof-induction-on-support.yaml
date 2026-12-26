@@ -70,6 +70,17 @@ annotations:
     (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]] (for uniqueness).'
   packaging:
   - Strong induction on the size of the support, of a strengthened statement.
+techniques:
+- atom: tech.split-off-one-piece
+  citation: A moved point is followed until it returns, which gives one cycle $c$ of $\sigma$. Then $c^{-1}\sigma$
+    moves fewer points, and it is a product of disjoint cycles by induction.
+  distance: 1
+  span: whole
+- atom: tech.strengthen-the-statement-to-induct
+  citation: The claim also says that the points of each cycle are an orbit of the permutation. So the cycles of
+    $c^{-1}\sigma$ contain only points that it moves, and they are disjoint from $c$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.permutations.orbits-of-a-permutation
   capability: apply

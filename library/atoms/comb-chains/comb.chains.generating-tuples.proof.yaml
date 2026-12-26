@@ -1,0 +1,47 @@
+id: comb.chains.generating-tuples.proof
+kind: proof
+cluster: comb-chains
+status: draft
+title: Sort all lists by what they generate
+gist: Every list in a subgroup generates exactly one subgroup, so the number of all lists is a sum over the subgroups
+  below, and this sum is undone.
+body: |-
+  *The argument*
+
+  *Step 1.* For each subgroup $H$ of $G$ we have $|H|^k=\sum_{K\le H}\varphi_k(K)$. There are $|H|^k$ lists in $H^k$, and each of them generates exactly one subgroup $K$ of $H$.
+
+  *Step 2.* Part (a) holds. Apply part (a) of [[comb.order.mobius]] to the finite ordered set of the subgroups of $G$, with $f(H)=|H|^k$ and $g(H)=\varphi_k(H)$, at the place $G$.
+
+  *Step 3.* Part (b) holds. The subgroups of $G$ form a finite lattice, in which the meet is the intersection. Its greatest element is $G$, and its coatoms are the maximal subgroups. Apply part (b) of [[comb.chains.joins]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.chains.generating-tuples
+requires:
+- atom: comb.order.mobius
+  capability: apply
+  reason: A sum over an order is undone.
+- atom: comb.chains.joins
+  capability: apply
+  reason: Weights vanish outside the meets of coatoms.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each subgroup $H$ of $G$ we have $|H|^k=\sum_{K\le H}\varphi_k(K)$.
+  title: All lists
+- id: s2
+  output: Part (a) holds.
+  title: The formula
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The zeros
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Generate.lean
+  declaration: Arche.Lessons.Next.N7Chains.Generate.generatingTuples
+  scope: 'Both parts for every finite group and every k >= 0, by the three steps of the prose: lists sorted by the
+    subgroup that they generate, Möbius inversion at the place G, and the certified theorem on meets of coatoms.'

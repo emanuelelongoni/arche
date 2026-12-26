@@ -1,0 +1,57 @@
+id: geo.circles.period.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Look at the map from its fixed points
+gist: With the fixed points at zero and infinity the map multiplies by a number, and it comes home exactly if this
+  number is a root of one.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.inversion.moebius]] there is a fractional linear $h$ such that $h\circ f\circ h^{-1}$ is $z\mapsto z+1$ or $z\mapsto\kappa z$ with $\kappa\ne0,1$. The claim for $f$ and the claim for $h\circ f\circ h^{-1}$ are the same. In the first case only $\infty$ is fixed, and no other point ever returns. In the second case let $z\ne0,\infty$ and $\kappa^nz=z$. Then $\kappa^n=1$, and the $n$-th power is the identity.
+
+  *Step 2.* Part (b) holds. By the first step $f$ has the period $n\ge2$ exactly if it is conjugate to $z\mapsto\kappa z$, where $n$ is the smallest exponent with $\kappa^n=1$. This means $\kappa=e^{2\pi iq/n}$ with $q$ prime to $n$. By [[geo.inversion.moebius]]
+  $$\tau=\kappa+\frac1\kappa+2=2+2\cos\frac{2\pi q}n=4\cos^2\frac{\pi q}n .$$
+  Conversely let $\tau$ have this value. Then $\tau\ne4$, because $\frac qn$ is not an integer. So $f$ is conjugate to $z\mapsto\kappa z$ with $\kappa+\frac1\kappa=\tau-2=2\cos\frac{2\pi q}n$. This quadratic equation for $\kappa$ has the solutions $e^{\pm2\pi iq/n}$, and both have $n$ as the smallest exponent.
+
+  *Step 3.* If $M$ has rational entries and $f$ has the period $n$, then $n\in\{2,3,4,6\}$. Let $x=\kappa+\frac1\kappa=\tau-2$, a rational number. Let $T_0=2$, $T_1=X$ and $T_{m+1}=X\,T_m-T_{m-1}$. Then $T_m(x)=\kappa^m+\kappa^{-m}$, by induction. For $m\ge1$ the polynomial $T_m$ has integer coefficients and the leading term $X^m$. Since $T_n(x)=2$, the rational number $x$ is a zero of a polynomial with integer coefficients and leading coefficient $1$. So $x$ is an integer. And $x=2\cos\frac{2\pi q}n$ is between $-2$ and $2$, and not $2$, because $\kappa\ne1$. So $x$ is $-2$, $-1$, $0$ or $1$. The number $\kappa$ is then $-1$, or a zero of $X^2+X+1$, of $X^2+1$ or of $X^2-X+1$. The smallest exponents are $2$, $3$, $4$ and $6$.
+
+  *Step 4.* The four maps have $\tau=0,1,2,3$. The traces are $0,1,2,3$ and the determinants $-1,1,2,3$. By (b) the periods are $2,3,4,6$, since $4\cos^2$ of $90^\circ$, $60^\circ$, $45^\circ$ and $30^\circ$ is $0,1,2,3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.period
+requires:
+- atom: geo.inversion.moebius
+  capability: apply
+  reason: Every map is a shift or a multiplication in suitable coordinates.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two simple forms
+- id: s2
+  output: Part (b) holds.
+  title: The period and the trace
+  after:
+  - s1
+- id: s3
+  output: If $M$ has rational entries and $f$ has the period $n$, then $n\in\{2,3,4,6\}$.
+  title: Rational coefficients
+  after:
+  - s2
+- id: s4
+  output: The four maps have $\tau=0,1,2,3$.
+  title: Four examples
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/Period.lean
+  declaration: Arche.Lessons.Next.N10Circles.Period.period
+  scope: All three parts, along the four steps of the prose. The period is the least n >= 1 for which the n-th iterate
+    on the extended plane is the identity. The normal forms z + 1 and kappa z are taken from the certified geo.inversion.moebius,
+    the description of the primitive n-th roots of unity and the theorem on rational roots of monic integer polynomials
+    from Mathlib. The four maps are given by their matrices together with their formulas at the finite points.

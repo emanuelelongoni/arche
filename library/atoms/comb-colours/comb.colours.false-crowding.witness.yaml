@@ -1,0 +1,39 @@
+id: comb.colours.false-crowding.witness
+kind: witness
+cluster: comb-colours
+status: draft
+title: Groups of ninety among two hundred
+gist: The groups that contain one given person are almost half of all, but twenty-two colours are needed if groups
+  of one colour must always meet.
+body: |-
+  *The example*
+
+  Let the vertices be the sets of $90$ people out of $200$, and join two of them if they have nobody in common. Every permutation of the people gives a symmetry, and any set of $90$ people can be carried to any other. By [[comb.order.erdos-ko-rado]] a set of vertices without edges has at most $\binom{199}{89}=\frac{90}{200}\binom{200}{90}$ elements, and the sets that contain one given person reach this number. So $\lceil\frac na\rceil=\lceil\frac{20}9\rceil=3$. But by [[geo.discrete.kneser]] one needs $200-180+2=22$ colours.
+
+  *Where the argument breaks*
+
+  Three colours would be enough if the vertices could be divided into sets that are nearly as large as the largest one. But large sets without edges overlap too much. If one takes the groups with one person, then those among the rest with a second person, and so on, only a small part is left soon. This small part still needs many colours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.colours.false-crowding
+requires:
+- atom: geo.discrete.kneser
+  capability: apply
+  reason: It gives the number of colours.
+- atom: comb.order.erdos-ko-rado
+  capability: apply
+  reason: It gives the largest set without edges.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Crowding.lean
+  declaration: Arche.Lessons.Next.N7Colours.Crowding.ninety
+  scope: 'The groups of 90 among 200 people: the symmetries, the largest set without edges from the certified theorem
+    of Erdős, Ko and Rado, the quotient 3, and the chromatic number 22 from the certified theorem of Lovász. The
+    last remark is made precise for ten persons: less than one group in 400 is left, and at least 12 colours are
+    needed for these. The remark that large sets without edges overlap too much is not formalised separately.'

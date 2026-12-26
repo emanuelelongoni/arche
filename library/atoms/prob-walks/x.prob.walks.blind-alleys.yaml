@@ -1,0 +1,27 @@
+id: x.prob.walks.blind-alleys
+kind: problem
+cluster: prob-walks
+status: draft
+title: What the number of streets can tell
+gist: Counting the streets from one distance to the next is a good test for a certain return, and it is not a perfect
+  one.
+body: |-
+  A walker goes in each step from a vertex of a connected graph to one of its neighbours, each with the same chance, independently of the past. For a vertex $a$ and $n\ge1$ let $c_n$ be the number of the edges between the distances $n-1$ and $n$ from $a$.
+
+  (a) Cover the plane with equilateral triangles in the usual way, six at every corner, and take their sides as streets. Show that $c_n=12n-6$, and conclude that a return is certain.
+
+  (b) Take the streets of a half-line, that is, the vertices $0,1,2,\ldots$ with an edge between $k$ and $k+1$ for every $k$. For each $k\ge0$ add $4^k$ blind alleys at $k$, that is, $4^k$ new vertices that are connected only with $k$. Show that $\sum\frac1{c_n}$ is finite for $a=0$, and that a return to $0$ is certain nevertheless.
+
+  (c) Take the infinite tree with $d\ge3$ streets at every corner. What does the bound with the numbers $c_n$ say about the chance of a return, and what is this chance?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: prob.walks.closed-streets
+  capability: apply
+- atom: prob.walks.fewer-streets
+  capability: apply
+cue: named
+difficulty:
+- idea

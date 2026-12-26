@@ -112,10 +112,10 @@ Compare the two proofs line by line:
 |---|---|---|
 | exception | $M$ without generator | $M$ without element of $S$ |
 | larger ideals | have a generator | contain an element of $S$ |
-| from two of them | $\alpha j$ generates $M$ | $ss'$ is in $M$ |
+| from two of them, if $ab$ is in $M$ | $\alpha j$ generates $M$ | $ss'$ is in $M$ |
 | so | $M$ is prime | $M$ is prime |
 
-In both cases *the property of the two larger ideals is passed on to a product, and the product falls back into $M$.*
+In both cases *the property of the two larger ideals is passed on to a product. If $ab$ were in $M$, this product would fall back into $M$, and $M$ would be no exception.*
 
 ## Unique factorisation
 

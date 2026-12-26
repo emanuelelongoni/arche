@@ -1,0 +1,47 @@
+id: cat.match.false-epic.witness
+kind: witness
+cluster: cat-match
+status: draft
+title: The natural numbers seen from below zero
+gist: The natural numbers decide every homomorphism from the integers, but over the numbers up to zero only zero
+  is left of them.
+body: |-
+  *The example*
+
+  In the category of monoids let $g$ be the inclusion of $\mathbb N=\{0,1,2,\dots\}$ in $\mathbb Z$, with addition, and let $f$ be the inclusion of $X=\{0,-1,-2,\dots\}$. By [[cat.group.nat-int]] $g$ is epic.
+
+  *The argument*
+
+  *Step 1.* The monoid $\{0\}$ with its inclusions in $X$ and in $\mathbb N$ is a pullback of $f$ and $g$. If homomorphisms $a:T\to X$ and $b:T\to\mathbb N$ satisfy $f\circ a=g\circ b$, then each value is a number that is at most $0$ and at least $0$. So $a$ and $b$ have only the value $0$, and both factor through $\{0\}$ in exactly one way.
+
+  *Step 2.* The inclusion $\{0\}\to X$ is not epic. The inclusion $X\to\mathbb Z$ and the homomorphism $X\to\mathbb Z$ that sends everything to $0$ are different, and they agree at $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.match.false-epic
+requires:
+- atom: cat.group.nat-int
+  capability: apply
+  reason: The inclusion of the natural numbers in the integers is epic among monoids.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The monoid $\{0\}$ with its inclusions in $X$ and in $\mathbb N$ is a pullback of $f$ and $g$.
+  title: The pullback
+- id: s2
+  output: The inclusion $\{0\}\to X$ is not epic.
+  title: It is not epic
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/FalseEpic.lean
+  declaration: Arche.Lessons.Next.N6Match.FalseEpic.witness
+  scope: 'In the category of all monoids of the lowest universe: g is epic (from the certificate of cat.group.nat-int),
+    the monoid with one element is a pullback of f and g, its arrow to X is not epic, and the claim for all categories
+    is refuted. The steps are those of the prose. Addition is written multiplicatively, and {0} is an abstract monoid
+    with one element.'

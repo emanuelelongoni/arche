@@ -13,7 +13,7 @@ $$X^5 - X^4 - 3X^3 + X^2 + 3X + 1 .$$
 
 The golden ratio $\tfrac12(1 + \sqrt5)$ is a root of it, and even [a double root][^double]. One can find this out with a few divisions of polynomials with rational coefficients. One does not have to look for a root, and one does not have to know the golden ratio.
 
-[^double]: A root $a$ of $f$ is a *double root*, or more generally a *multiple root*, if $(X - a)^2$ divides $f$. Otherwise it is *simple*.
+[^double]: A root $a$ of $f$ is a *multiple root* if $(X - a)^2$ divides $f$. It is a *double root* if, moreover, $(X - a)^3$ does not divide $f$. A root that is not multiple is *simple*.
 
 :::write guess line
 How does the graph of a real polynomial look near a double root? Could this help? One line.

@@ -1,0 +1,45 @@
+id: comb.colours.comparability.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: The height is a colour
+gist: Give each element the number of elements of a longest chain that ends there.
+body: |-
+  *The argument*
+
+  *Step 1.* At least $h$ colours are needed, and $h$ is the largest number of elements any two of which are joined. Elements any two of which are comparable form a chain, and conversely. In a colouring they all have different colours.
+
+  *Step 2.* There is a colouring with $h$ colours. For $x\in P$ let $h(x)$ be the largest number of elements of a chain whose greatest element is $x$. Then $1\le h(x)\le h$. If $x<y$, such a chain for $x$ can be continued by $y$, so $h(x)<h(y)$.
+
+  *Step 3.* Part (b) holds. A subset of $P$ is an ordered set with the same comparisons, so part (a) applies to it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.comparability
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Elements any two of which are joined have different colours.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At least $h$ colours are needed, and $h$ is the largest number of elements any two of which are joined.
+  title: The bound from below
+- id: s2
+  output: There is a colouring with $h$ colours.
+  title: The height
+- id: s3
+  output: Part (b) holds.
+  title: Every part
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Streets.lean
+  declaration: Arche.Lessons.Next.N7Colours.Streets.comparability
+  scope: Both parts, with the existence of the largest number of elements of a chain. The colouring is the height
+    h(x), the largest number of elements of a chain with greatest element x (shifted by one, so that the colours
+    begin at 0), and part (b) applies part (a) to the subset as an ordered set.

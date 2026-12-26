@@ -1,0 +1,29 @@
+id: x.logic.self.own-number
+kind: problem
+cluster: logic-self
+status: draft
+title: What a program can do with its own number
+gist: A program can stop only on its own number, and this shows that the halting question is not one about functions.
+body: |-
+  (a) Show that there is $e$ such that $\varphi_e(y)$ is defined exactly for $y=e$.
+
+  (b) Show that every computable partial function has infinitely many numbers in the list $\varphi_0,\varphi_1,\ldots$
+
+  (c) Let $K$ be the set of all $x$ for which $\varphi_x(x)$ is defined. Show that there are $e\in K$ and $e'\notin K$ with $\varphi_e=\varphi_{e'}$. What does this say about Rice's theorem and the halting problem?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: apply
+  reason: A program may use its own number.
+- atom: logic.diagonal.rice
+  capability: compare
+  reason: Questions that depend only on the function.
+exercises:
+- atom: logic.diagonal.recursion-theorem
+  capability: apply
+cue: hinted
+difficulty:
+- idea

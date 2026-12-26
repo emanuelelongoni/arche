@@ -66,7 +66,7 @@ Bishops lived in cities with governors, taxes, courts and games.
 - What happened to the empire in the third century, and who put it together again?
 - How was a law made, and who heard of it?
 
-To know: provincia and governor; citizenship and the edict of 212; the tetrarchy; consuls and the names of years; how a year is written; the Theodosian Code; a household and its slaves; patronage.
+To know: provincia and governor; citizenship and the edict of 212; the tetrarchy; consuls and the names of years; **how a year is written** (written); the Theodosian Code; a household and its slaves; patronage.
 
 ### Ancient philosophy, as Christians met it
 
@@ -77,7 +77,7 @@ The Fathers argue with Plato, Aristotle and the Stoics, and in their words.
 - What comes after the One? Plotinus
 - What was a philosophical school, seen from inside?
 
-To know: ousia; hypostasis; logos; nous; participation; the categories; the passions, and being free of them; Middle Platonism; Neoplatonism.
+To know: ousia; **hypostasis** (written); logos; nous; participation; the categories; the passions, and being free of them; Middle Platonism; Neoplatonism.
 
 ### Greek and Latin letters, and the art of speaking
 
@@ -117,7 +117,7 @@ To know: Septuagint; Second Temple; synagogue; Pharisees; Qumran; the Synoptic p
 
 Needs: Greek.
 
-To know: Papyrus 52; critical apparatus; codex; nomina sacra; stemma; variant reading; uncial and minuscule; catena; versio; pseudepigraphon; florilegium; dating by handwriting.
+To know: **Papyrus 52** (written); **critical apparatus** (written); codex; nomina sacra; stemma; variant reading; uncial and minuscule; catena; versio; pseudepigraphon; florilegium; dating by handwriting.
 
 #### What do stone, paint and rubbish tell that books do not?
 
@@ -175,7 +175,7 @@ To know: the name Christian; God-fearers; Epistle of Barnabas; Dialogue with Try
 
 Needs: The Bible and the Judaism of the Second Temple; The Roman empire, from Augustus to Justinian.
 
-To know: Didache; First Clement; bishop and presbyter; deacon; eucharist; agape; letters of Ignatius; Apostolic Tradition; widows.
+To know: **Didache** (written); First Clement; bishop and presbyter; deacon; eucharist; agape; letters of Ignatius; Apostolic Tradition; widows.
 
 #### Was there one Christianity at the beginning, or many?
 
@@ -194,7 +194,7 @@ To know: hairesis; rule of faith; Valentinus; Marcion; Nag Hammadi library; Mont
 
 #### Why were they punished?
 
-- What was the crime? A governor asks his emperor
+- **What was the crime? A governor asks his emperor** (written)
 - How many, how often, and who says so?
 - What did it cost to sacrifice a pinch of incense?
 - What do pagans say of Christians, and how do we know?
@@ -241,7 +241,7 @@ To know: Tertullian; Cyprian; traditor; Donatism; Circumcellions; conference of 
 
 #### Who decided what is in the Bible?
 
-- When did the New Testament have twenty-seven books?
+- **When did the New Testament have twenty-seven books?** (written)
 - Whose Old Testament, the shorter or the longer?
 - What did people read that is not in it?
 
@@ -290,7 +290,7 @@ Written: [open the inquiry](https://claude.ai/artifact/K6LD6kU8muuE39sETvom9Q).
 
 Needs: How did they keep to one God before Nicaea?; What did Constantine change?.
 
-To know: homoousios; hypostasis; creed; Creed of Nicaea; Arius; Athanasius; anathema; homoiousios.
+To know: homoousios; **hypostasis** (written); creed; Creed of Nicaea; Arius; Athanasius; anathema; homoiousios.
 
 #### How does one count to three without adding?
 

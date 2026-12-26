@@ -38,7 +38,7 @@ lemma values (A : M n) (d : SVD A.toEuclideanLin n n) :
 
 lemma bound (A : M n) (hn : 0 < n) :
     ∃ s, IsGreatest {x | x ∈ sv A} s ∧
-      ∀ z : ℂ, A.toEuclideanLin.HasEigenvalue z → ‖z‖ ≤ s := by
+      ∀ z : ℂ, Module.End.HasEigenvalue A.toEuclideanLin z → ‖z‖ ≤ s := by
   obtain ⟨d,_⟩ := spectral A.toEuclideanLin (n := n) (m := n) (by simp) (by simp)
   let i : Fin n := ⟨0,hn⟩
   refine ⟨d.σ i, ⟨?_,?_⟩,?_⟩
@@ -59,7 +59,7 @@ def shift : M 2 := !![0,1;0,0]
 
 theorem true_for_all (A : M n) :
     (0 < n → ∃ s, IsGreatest {x | x ∈ sv A} s ∧
-      ∀ z : ℂ, A.toEuclideanLin.HasEigenvalue z → ‖z‖ ≤ s) ∧
+      ∀ z : ℂ, Module.End.HasEigenvalue A.toEuclideanLin z → ‖z‖ ≤ s) ∧
     (IsUnit A ↔ 0 ∉ sv A) ∧
     sv (shift^2) ≠ (sv shift).map (fun x => x^2) ∧
     sv Aᴴ = sv A ∧
@@ -75,7 +75,7 @@ theorem true_for_all (A : M n) :
     have h : (1 : ℝ) ∈ sv (shift^2) := by rw [e,val]; simp
     simp [sq,sv,charpoly_zero,roots_pow,two_smul] at h
   · rw [sv,sv,conjTranspose_conjTranspose,charpoly_mul_comm]
-  · simp [sv,charpoly_zero,charpoly_one,show (X - 1 : ℂ[X]).roots = {1} by
+  · norm_num [sv,charpoly_zero,charpoly_one,show (X - 1 : ℂ[X]).roots = {1} by
       simpa using roots_X_sub_C (1 : ℂ)]
 
 end

@@ -25,7 +25,10 @@ piles:
     - 4
     explanation: 'With $r$ factors there are $p^r$ solutions: $8 = 2^3$, $5 = 5^1$, $9 = 3^2$ and $16 = 2^4$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Solutions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Solutions.rows
+      scope: "For all four rows derive the number of distinct monic irreducible factors from the fixed-point count in the quotient and the squarefree hypothesis."
   - id: dev.ring.factoring.count.five-equations/solutions-in-a-field
     marks: {purpose: solve-in-a-field, capability: apply, about: [ring.factoring.count], needs: [], world: finite fields,
       load: 1, belief: By Fermat every element satisfies the equation.}
@@ -41,7 +44,10 @@ piles:
     explanation: $a^2 - a = a(a - 1)$ has at most two roots in a field, and $0$ and $1$ are roots. The other six elements
       satisfy $a^8 = a$, but not $a^2 = a$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Solutions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Solutions.eight
+      scope: "For every field of size eight exactly zero and one are fixed by squaring and all eight are fixed by the eighth power."
   - id: dev.ring.factoring.count.five-equations/without-the-derivative
     marks: {purpose: check-the-hypothesis, capability: explain, about: [ring.factoring.count], needs: [], world: polynomials
         modulo p, load: 1, belief: 'If only the constants solve the equation, f is irreducible.'}
@@ -54,10 +60,13 @@ piles:
     - The equation is not linear here.
     - The count tells nothing about irreducibility here, because a factor is repeated.
     answer: 3
-    explanation: $X^2 = X \cdot X$ is not irreducible. The count works only if no factor is repeated. Here the derivative
+    explanation: $X^2 = X \cdot X$ is not irreducible. If a factor may be repeated, only two solutions do not mean that $f$ is irreducible. Here the derivative
       of $f$ is $0$, so $f$ divides it, and one sees that a factor is repeated.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Repeated.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Repeated.withoutTheDerivative
+      scope: "All four options. Squaring is linear, X² has a repeated factor and zero derivative, and only 0 and 1 are fixed both here and for an irreducible quintic."
 - name: cycles
   title: Double and come back
   show: 3
@@ -81,7 +90,10 @@ piles:
     explanation: 'Modulo $5$: $\{0\}$ and $\{1, 2, 4, 3\}$. Modulo $7$: $\{0\}$, $\{1, 2, 4\}$ and $\{3, 6, 5\}$. Modulo
       $15$: $\{0\}$, $\{5, 10\}$, $\{1, 2, 4, 8\}$, $\{3, 6, 12, 9\}$ and $\{7, 14, 13, 11\}$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Cycles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Cycles.countTheCycles
+      scope: "The exact three factor counts from the full orbit tables for doubling modulo 5, 7 and 15."
   - id: dev.ring.factoring.count.five-equations/degrees-modulo-three
     marks: {purpose: count-by-cycles, capability: apply, about: [ring.factoring.roots-of-unity], needs: [], world: polynomials
         modulo p, load: 2}
@@ -97,7 +109,10 @@ piles:
     explanation: 'Multiply by $3$ modulo $8$: $\{0\}$, $\{4\}$ (since $12 = 4$), $\{1, 3\}$, $\{2, 6\}$ and $\{5, 7\}$.
       So the degrees are $1, 1, 2, 2, 2$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Cycles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Cycles.degreeChoices
+      scope: "All five degree lists checked via the five orbits of tripling modulo eight, including arbitrary reordering."
   - id: dev.ring.factoring.count.five-equations/splitting-element
     marks: {purpose: split-with-an-element, capability: explain, about: [ring.factoring.count], needs: [], world: polynomials
         modulo p, load: 2, belief: One element of B always separates all factors.}
@@ -118,4 +133,7 @@ piles:
       modulo $f$. So $f = \gcd(f, h) \cdot \gcd(f, h + 1)$ with two factors of positive degree. One of them is irreducible
       and the other is a product of two irreducible polynomials. So one element $h$ does not separate all three.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Split.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations2.Split.splitting
+      scope: "Product and exactly one irreducible gcd, with X⁴−X and X³ refuting the proposed divisibility."

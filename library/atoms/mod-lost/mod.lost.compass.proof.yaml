@@ -1,0 +1,65 @@
+id: mod.lost.compass.proof
+kind: proof
+cluster: mod-lost
+status: draft
+title: Two half circles and two points
+gist: On each half circle the direction lifts to a real angle, and at the two common points the lifts differ by
+  whole numbers, whose difference is the number of turns.
+body: |-
+  *The argument*
+
+  *Step 1.* The path $s\mapsto f(e^{2\pi is})$ in $T$ has a continuous lift $h$ to $\mathbb R$ by [[top.coverings.homotopy-lifting]], because $\mathbb R\to T$ is a covering. The values $h(0)$ and $h(1)$ lie over the same element $f(1)$, so $h(1)-h(0)$ is a whole number. Two lifts differ by a continuous function with whole values on $[0,1]$. It is constant, so the difference does not change.
+
+  *Step 2.* Let $U$ and $V$ be the upper and the lower closed half circle. They have the points $1$ and $-1$ in common. For $G=\mathbb Z,\mathbb R,T$ let
+  $$\beta_G:C(U,G)\oplus C(V,G)\to G\oplus G,\qquad(u,v)\mapsto\bigl(u(1)-v(1),\,u(-1)-v(-1)\bigr).$$
+  The rows
+  $$0\to C(U,\mathbb Z)\oplus C(V,\mathbb Z)\to C(U,\mathbb R)\oplus C(V,\mathbb R)\to C(U,T)\oplus C(V,T)\to0,\qquad0\to\mathbb Z^2\to\mathbb R^2\to T^2\to0$$
+  are exact. For the first row note that a half circle is the image of an interval, so that a continuous map to $T$ has a lift to $\mathbb R$, as in Step 1. The maps $\beta_G$ commute with the rows.
+
+  *Step 3.* The kernel of $\beta_G$ consists of the pairs that agree at both common points. As $U$ and $V$ are closed, these are the continuous functions on $S$, so the kernel is $C(S,G)$. A continuous function from $U$, $V$ or $S$ to $\mathbb Z$ is constant. So $C(S,\mathbb Z)=\mathbb Z$, the image of $\beta_{\mathbb Z}$ is $\{(k,k):k\in\mathbb Z\}$, and $(k,l)\mapsto l-k$ is an isomorphism from its cokernel to $\mathbb Z$. The map $\beta_{\mathbb R}$ is surjective, since there are continuous functions on $U$ with given values at $1$ and $-1$. By [[mod.exact.snake]] the sequence
+  $$0\to\mathbb Z\to C(S,\mathbb R)\to C(S,T)\xrightarrow{\delta}\mathbb Z\to0$$
+  is exact.
+
+  *Step 4.* We have $\delta=w$. For $f\in C(S,T)$ let $h$ be as in Step 1. Let $u(e^{2\pi is})=h(s)$ for $0\le s\le\frac12$ and $v(e^{2\pi is})=h(s)$ for $\frac12\le s\le1$. These are lifts of $f$ on $U$ and on $V$, with $u(1)=h(0)$, $v(1)=h(1)$ and $u(-1)=v(-1)=h(\frac12)$. So $\beta_{\mathbb R}(u,v)=(h(0)-h(1),0)$, and $\delta(f)=0-(h(0)-h(1))=w(f)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.lost.compass
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The exact sequence of kernels and cokernels.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: A path in the circle lifts to the line.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The path $s\mapsto f(e^{2\pi is})$ in $T$ has a continuous lift $h$ to $\mathbb R$ by [[top.coverings.homotopy-lifting]],
+    because $\mathbb R\to T$ is a covering.
+  title: The number of turns is well defined
+- id: s2
+  output: Let $U$ and $V$ be the upper and the lower closed half circle.
+  title: Two rows
+- id: s3
+  output: The kernel of $\beta_G$ consists of the pairs that agree at both common points.
+  title: Kernels and cokernels
+  after:
+  - s2
+- id: s4
+  output: We have $\delta=w$.
+  title: The connecting map
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Compass.lean
+  declaration: Arche.Lessons.Next.N9Lost.Compass.compass
+  scope: 'The full statement, for Mathlib''s unit circle and R/Z: a real angle h exists, h(1)-h(0) is a whole number
+    independent of h, and the sequence is exact with the number of turns as a homomorphism. The four steps follow
+    the prose, with the two closed half circles, the maps beta_G and the certified snake lemma. Path lifting for
+    the covering of R/Z by R is taken from Mathlib; each half circle is the image of the interval through the angle
+    arccos(Re z)/2pi or 1 minus it.'

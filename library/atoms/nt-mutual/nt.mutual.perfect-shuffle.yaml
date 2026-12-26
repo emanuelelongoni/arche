@@ -1,0 +1,29 @@
+id: nt.mutual.perfect-shuffle
+kind: statement
+cluster: nt-mutual
+status: draft
+title: The sign of a perfect shuffle
+gist: The perfect shuffle of an even number of cards doubles the place of each card, and its sign is found by counting
+  crossings.
+body: |-
+  Let $m\ge1$, and let $2m$ cards have the places $0,1,\ldots,2m-1$. Cut the deck into two halves and interleave them so that the first card stays the first: for $0\le x<m$ the card at the place $x$ goes to $2x$, and the card at the place $m+x$ goes to $2x+1$. Put $n=2m-1$.
+
+  (a) The last card stays, and the card at a place $x<n$ goes to the place $y<n$ with $y\equiv2x\pmod n$.
+
+  (b) Exactly $\frac{m(m-1)}2=\frac{n^2-1}8$ pairs of cards change their order.
+
+  (c) Therefore $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$ for every odd $n\ge1$.
+
+  For $54$ cards the number of pairs is $\frac{27\cdot26}2=351$. It is odd, and so $2$ is not a square modulo the prime $53$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: read
+  reason: The sign is found from the number of inversions.
+relations:
+- relation: uses
+  target: nt.mutual.shuffle
+  reason: Doubling the place is multiplication by two modulo an odd number.

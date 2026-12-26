@@ -1,0 +1,62 @@
+id: grp.quiet.lamps.proof
+kind: proof
+cluster: grp-quiet
+status: draft
+title: The commutator is a linear map
+gist: The lower central series consists of the images of the powers of T-1, and T satisfies the polynomial X^n-1,
+  which divides a power of X-1 exactly if n is a power of p.
+body: |-
+  *The argument*
+
+  Identify $f\in B$ with $(f,0)$. Then $B$ is a commutative normal subgroup of $W$. Let $t=(0,1)$. We have $tft^{-1}=Tf$, and the elements of $W$ are the products $ft^s$.
+
+  *Step 1.* Let $M$ be a subgroup of $B$ with $TM=M$. Then $[M,W]=(T-1)M$. For let $m\in M$ and $w=ft^s$. As $B$ is commutative, conjugation with $w$ or $w^{-1}$ takes $m$ to $T^{\pm s}m$, so the commutator of $m$ and $w$ is $\pm(T^{j}-1)m$ for some $j\ge0$. As $T^j-1=(T-1)(T^{j-1}+\dots+1)$ and $M$ is kept by $T$, it lies in $(T-1)M$. Conversely, the commutators with $t$ or $t^{-1}$ give all $\pm(T-1)m$, and these form the group $(T-1)M$. The group $(T-1)M$ is again kept by $T$.
+
+  *Step 2.* The group $(T-1)B$ is normal in $W$, and in the quotient $t$ commutes with the image of $B$. So the quotient is commutative, and $\gamma_2(W)\le(T-1)B$. By Step 1 $(T-1)B=[B,W]\le\gamma_2(W)$. So $\gamma_2(W)=(T-1)B$, and by Step 1 $\gamma_{i+1}(W)=(T-1)^iB$ for all $i\ge1$. Hence $W$ is nilpotent if and only if $(T-1)^i=0$ on $B$ for some $i\ge1$.
+
+  *Step 3.* Let $\delta\in B$ be $1$ at $0$ and $0$ elsewhere. The functions $\delta,T\delta,\dots,T^{n-1}\delta$ are a basis of $B$ over $\mathbb Z/p$, and $T^n=1$. So a polynomial $h$ over $\mathbb Z/p$ satisfies $h(T)=0$ if and only if $X^n-1$ divides $h$. For one may divide by $X^n-1$ with a remainder $r$ of degree less than $n$, and $r(T)\delta=0$ only for $r=0$. So $(T-1)^i=0$ if and only if $X^n-1$ divides $(X-1)^i$.
+
+  Let $n=p^km$, where $p$ does not divide $m$. Then $X^n-1=(X^m-1)^{p^k}$. If $m=1$, this is $(X-1)^n$, and it divides $(X-1)^i$ exactly for $i\ge n$. So $W$ is nilpotent, and $\gamma_{i+1}(W)=1$ holds for $i\ge n$ but, if $n\ge2$, not for $i=n-1$. For $n=1$ the group $W\cong\mathbb Z/p$ is commutative and not trivial. So the class is $n$. If $m>1$, then $X^m-1=(X-1)(X^{m-1}+\dots+1)$. The second factor has the value $m\ne0$ at $1$ and a positive degree. So it has an irreducible factor other than $X-1$, and $X^n-1$ divides no power of $X-1$. So $W$ is not nilpotent.
+
+  *Step 4.* If $n$ is a power of $2$ and $p=2$, then $(T-1)^n=0$, so all patterns are dark after $n$ ticks. By Step 3 $(T-1)^{n-1}\delta\ne0$, since $X^n-1$ does not divide $(X-1)^{n-1}$ and $h(T)\delta=0$ implies $h(T)=0$. If $n$ is not a power of $2$, no power of $T-1$ is $0$, so by the same reason one lit lamp never goes dark. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.quiet.lamps
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The group is nilpotent exactly if the series reaches the identity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $M$ be a subgroup of $B$ with $TM=M$.
+  title: Commutators in B
+- id: s2
+  output: The group $(T-1)B$ is normal in $W$, and in the quotient $t$ commutes with the image of $B$.
+  title: The lower central series
+- id: s3
+  output: Let $\delta\in B$ be $1$ at $0$ and $0$ elsewhere.
+  title: The polynomial
+- id: s4
+  output: If $n$ is a power of $2$ and $p=2$, then $(T-1)^n=0$, so all patterns are dark after $n$ ticks.
+  title: One lamp
+hypotheses:
+- hypothesis: p is a prime number
+  used_in:
+  - s3
+  note: So that a p-th power of a sum is the sum of the p-th powers.
+lean:
+  path: lean/Arche/Lessons/Next/N11Quiet/Lamps.lean
+  declaration: Arche.Lessons.Next.N11Quiet.Lamps.lamps
+  scope: 'For every n ≥ 1 and every prime p, W is built with the product of the statement and is nilpotent exactly
+    if n = p^k for some k ≥ 0, and then its nilpotency class is n. The paragraph on the lamps is included for p
+    = 2: the commutators with the turn are Tf - f and f - Tf, both equal the tick, all patterns go dark exactly
+    if n is a power of 2, then n ticks are enough and fewer are never enough for one lit lamp, and for other n one
+    lit lamp never goes dark. The proof follows Steps 1 to 4, with [M, W] = (T - 1)M, γ_{i+1}(W) = (T - 1)^i B and
+    the divisibility of (X - 1)^i by X^n - 1. Small differences: the subgroups M of B are taken as subspaces over
+    Z/p, which is the same, and γ_2(W) ≤ (T - 1)B is read off from a formula for the commutator of two elements
+    instead of from the commutative quotient. The lower central series is Mathlib''s, which counts from 0.'

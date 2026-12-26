@@ -1,0 +1,85 @@
+id: fld.parameter.star.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Two real roots meet at 1
+gist: On the way to the excluded point two real roots approach each other, and a turn round it is half a turn for
+  their difference.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The derivative of $f_t$ is $n(x^{n-1}-1)$. So a multiple root $x$ satisfies $x^{n-1}=1$, and $t=nx-x^n=(n-1)x$. So $t^{n-1}=(n-1)^{n-1}$. Conversely, if $t=(n-1)\omega$ with $\omega^{n-1}=1$, then $\omega$ is a multiple root, and it is the only one. For $t\in B$ all roots are simple, and they can be followed as in the third step of [[fld.parameter.loops.proof]].
+
+  *Step 2.* Let $0\le t<n-1$. Then $f_t$ has a root $x_-(t)\in[0,1)$ and a root $x_+(t)\in(1,\sqrt[n-1]n]$, both continuous in $t$, with $x_-(0)=0$ and $x_+(0)=\sqrt[n-1]n$. The function $nx-x^n$ increases on $[0,1]$ from $0$ to $n-1$ and decreases on $[1,\sqrt[n-1]n]$ from $n-1$ to $0$. The two roots are the values of its inverse functions.
+
+  *Step 3.* If $t$ runs once round $n-1$ on a small enough circle that begins on the segment, the two roots $x_-$ and $x_+$ are exchanged. Put $x=1+w$ and $c=\frac{n(n-1)}2$. Then
+  $$nx-x^n=n-1-c\,w^2\bigl(1+w\,e(w)\bigr)$$
+  with a polynomial $e$. Let $t=n-1-c\,s^2$ with a small complex number $s\ne0$, and $w=sz$. Then $f_t(x)=0$ means
+  $$z^2\bigl(1+sz\,e(sz)\bigr)=1 .$$
+  For $s=0$ this has the simple solutions $z=1$ and $z=-1$. By [[ana.contract.implicit-function]] there are continuous functions $z_+$ and $z_-$ of $s$ near $0$ that solve it, with $z_+(0)=1$ and $z_-(0)=-1$, and there are no other solutions near $1$ and $-1$. If $(s,z)$ is a solution, so is $(-s,-z)$. So $z_+(-s)=-z_-(s)$. For a real $s>0$ the values are real, since the equation has real coefficients and the complex conjugate of $z_\pm(s)$ is a solution near $\pm1$ as well. So $x_+(t)=1+sz_+(s)$ and $x_-(t)=1+sz_-(s)$ for small $s>0$. Now let $s$ run through $\delta e^{i\theta/2}$ with a small $\delta>0$ and $\theta$ from $0$ to $2\pi$. Then $t$ runs once round $n-1$. The root $1+sz_+(s)$ begins in $x_+$ and ends in $1-\delta z_+(-\delta)=1+\delta z_-(\delta)$, which is $x_-$. In the same way the other one goes from $x_-$ to $x_+$.
+
+  *Step 4.* The other $n-2$ roots return. By the formula for $nx-x^n$ in the third step $1$ is exactly a double root of $f_{n-1}$. So there are $n-2$ other roots, and by the first step they are simple. By [[ana.contract.implicit-function]] they are continuous functions of $t$ in a disc around $n-1$. If the circle lies in this disc, they return at the end of the circle. The way back on the segment undoes the way there.
+
+  *Step 5.* Part (b) holds. For $\omega=1$ it is the content of the last three steps. We have $f_{\omega t}(\omega x)=\omega f_t(x)$, as $\omega^n=\omega$. So if $t$ is replaced by $\omega t$, all roots are multiplied by $\omega$. This carries the loop round $n-1$ to the one round $(n-1)\omega$, and the exchange of $0$ and $r_1$ to that of $0$ and $r_\omega$.
+
+  *Step 6.* Part (c) holds. If one loop is followed by another, the permutations are composed. The exchanges of $0$ with each other root generate all permutations by [[grp.permutations.standard-transpositions-generate-sn]]. Each exchange is its own inverse, so products of them are enough. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.parameter.star
+requires:
+- atom: fld.parameter.loops.proof
+  capability: apply
+  reason: Why simple roots can be followed.
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: A simple root depends continuously on the coefficients.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: The exchanges of one point with all others generate all permutations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiple roots
+- id: s2
+  output: Let $0\le t<n-1$.
+  title: On the segment
+  after:
+  - s1
+- id: s3
+  output: If $t$ runs once round $n-1$ on a small enough circle that begins on the segment, the two roots $x_-$
+    and $x_+$ are exchanged.
+  title: On the circle
+  after:
+  - s1
+- id: s4
+  output: The other $n-2$ roots return.
+  title: The other roots
+  after:
+  - s1
+- id: s5
+  output: Part (b) holds.
+  title: The other points
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: All permutations
+  after:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/Star.lean
+  declaration: Arche.Lessons.Next.N3Radicals.Star.star
+  scope: 'All three parts for every n ≥ 2, by the six steps of the prose. In (a) also that n - 1 points are excluded;
+    the following of roots is taken from the certificate of fld.parameter.loops.proof. In (b) the loop is explicit:
+    the segment from 0 to (n - 1 - ε)ω, the circle of radius ε once round (n - 1)ω counterclockwise, and the segment
+    back; one bound for ε serves all ω. In the third step z₋ is defined by z₋(s) = -z₊(-s) instead of by a second
+    use of the implicit function theorem, and in the fourth step the n - 2 other roots are counted by writing f_{n-1}
+    = (x - 1)²h with h separable. That the exchanges of 0 with the other roots generate all permutations is proved
+    from the fact that transpositions do.'

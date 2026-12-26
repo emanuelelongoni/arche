@@ -1,0 +1,27 @@
+id: top.mapping.ascoli
+kind: statement
+cluster: top-mapping
+status: draft
+title: Which sets of maps have a compact closure?
+gist: A set of continuous maps on a compact space has a compact closure for the greatest distance exactly if its
+  values at each point do and all maps have a common margin at each point.
+body: |-
+  Let $K$ be a nonempty compact space and $Y$ a metric space with the distance $d$. Let $C(K,Y)$ have the distance $D(f,g)=\max_{x\in K}d(f(x),g(x))$, and let $F\subseteq C(K,Y)$. The closure of $F$ in $C(K,Y)$ is compact if and only if the following two conditions hold.
+
+  (i) For each $x\in K$ and $\varepsilon>0$ there is an open $U\subseteq K$ around $x$ with $d(f(y),f(x))<\varepsilon$ for all $y\in U$ and all $f\in F$.
+
+  (ii) For each $x\in K$ the set $F(x)=\{f(x):f\in F\}$ has a compact closure in $Y$.
+
+  If they hold, every sequence in $F$ has a subsequence that converges uniformly to a continuous map. In (i) the set $U$ may depend on $x$ and $\varepsilon$, but not on $f$. We call this a *common margin* at $x$. For $Y=\mathbb R^n$ condition (ii) says that $F(x)$ is bounded for each $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.compact-films
+  capability: read
+  reason: The distance $D$ on the set of maps.
+relations:
+- relation: generalises
+  target: ana.contract.arzela-ascoli
+  reason: The compact space need not be metric, the target is any metric space, and the converse is added.

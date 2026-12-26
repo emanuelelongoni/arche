@@ -1,0 +1,40 @@
+id: logic.self.case-by-case
+kind: statement
+cluster: logic-self
+status: draft
+title: Every case can be proved, the whole cannot
+gist: A theory of arithmetic does not prove some true sentence of the form "at every time", although it proves the
+  sentence for each single time.
+body: |-
+  Let $T$ be a set of sentences in the language of $\mathrm{PA}$ that contains the axioms of $\mathrm{PA}$. Suppose that a program can list the sentences that $T$ proves, and that $T$ does not prove $0=S0$.
+
+  Let $C$ be the function symbol for the clock of [[logic.diagonal.universal]]. So $C(e,x,t)=y+1$ for all large $t$ if $\varphi_e(x)=y$, and $C(e,x,t)=0$ for all $t$ if $\varphi_e(x)$ is not defined. For $e\in\mathbb N$ let $\nu(e)$ be the sentence $\forall t\;C(\overline e,\overline e,t)=0$. It says that the program $e$ never stops on its own number.
+
+  Then there is $v\in\mathbb N$ with the following properties.
+
+  (a) $\mathrm{PA}$ proves $C(\overline v,\overline v,\overline n)=0$ for each $n\in\mathbb N$. So $\nu(v)$ is true.
+
+  (b) $T$ does not prove $\nu(v)$.
+
+  (c) If all sentences that $T$ proves are true, then $T$ does not prove $\neg\nu(v)$ either.
+
+  *More axioms do not help.* If all axioms of $T$ are true and a program can recognise them, one can add $\nu(v)$. The new theory has the same properties, and so it has a $v'$ of its own.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Peano arithmetic with a symbol for each primitive recursive function.
+- atom: logic.diagonal.universal
+  capability: read
+  reason: The clock of a program.
+- atom: logic.diagonal.incompleteness
+  capability: compare
+  reason: A form without a particular language, for theories that prove only true sentences.
+relations:
+- relation: same-idea-as
+  target: logic.diagonal.incompleteness
+  reason: There all theorems are assumed to be true. Here the sentences are written down, and it is enough that
+    the theory is free of contradiction.

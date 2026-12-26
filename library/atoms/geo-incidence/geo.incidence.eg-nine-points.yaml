@@ -1,0 +1,42 @@
+id: geo.incidence.eg-nine-points
+kind: example
+cluster: geo-incidence
+status: draft
+title: Nine points on paper and nine points modulo three
+gist: The lines through exactly two of nine grid points are bent together in threes if one calculates modulo three.
+body: |-
+  *On paper*
+
+  Let $S$ be the set of the nine points $(x,y)$ with $x,y\in\{0,1,2\}$ in the real plane. They form $\binom92=36$ pairs. Eight lines contain three of the points, the three rows, the three columns and the two diagonals. Each of them contains three pairs, so $24$ pairs are used. Every other line contains at most two of the points. The other $12$ pairs lie on $12$ lines with exactly two points. For example the line through $(0,0)$ and $(1,2)$ is one of them.
+
+  *Modulo three*
+
+  Read the coordinates of the same nine points modulo three, as points of $\mathbb F_3^2$. Now every line has exactly three points, and two points lie on exactly one line. So there are $\frac{36}3=12$ lines. The rows, the columns and the two diagonals are lines again, since the points of each satisfy the same equation as before. The four others are
+  $$\{(0,0),(1,2),(2,1)\},\quad\{(1,0),(0,1),(2,2)\},\quad\{(1,0),(2,1),(0,2)\},\quad\{(2,0),(0,1),(1,2)\}.$$
+  The equations are $x+y=0$, $x+y=1$, $x-y=1$ and $x-y=2$. Each of these lines contains three of the $12$ pairs from above. So the $12$ lines with two points on paper are bent together, three at a time, to four lines with three points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.false-sylvester.witness
+  capability: apply
+  reason: In the plane over the field with three elements every line has three points.
+relations:
+- relation: illuminates
+  target: geo.plane.sylvester-gallai
+  reason: One sees where the lines with two points go when the theorem fails.
+parts:
+- id: on-paper
+  title: On paper
+- id: modulo-three
+  title: Modulo three
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/NinePoints.lean
+  declaration: Arche.Lessons.Next.N10Incidence.NinePoints.nine_points
+  scope: 'Both parts. On paper the lines are all lines of the real plane: the eight named lines are exactly those
+    with three of the points, they use 24 of the 36 pairs, every other line has at most two of the points, and the
+    other 12 pairs are exactly the pairs on the 12 lines with two points; one of these goes through (0,0) and (1,2).
+    Modulo three the number 12 follows as 36/3 from three points on each line and one line through two points; the
+    12 lines are the eight and the four listed ones with their equations, and each of the four contains three of
+    the 12 pairs, each pair in exactly one. Small tables of residues are checked by calculation in the kernel.'

@@ -1,0 +1,21 @@
+id: cat.glue.false-survive
+kind: refuted-claim
+cluster: cat-glue
+status: draft
+title: Does a ring survive when it is glued along a common part?
+gist: It is claimed that two commutative rings with a common subring both stay whole when they are glued along it.
+body: |-
+  Let $f:C\to A$ and $g:C\to B$ be injective homomorphisms of commutative rings, and let $P$ with $i:A\to P$ and $j:B\to P$ be a pushout of $f$ and $g$ in the category of commutative rings. Then $i$ and $j$ are injective.
+
+  *Why it is tempting.* It is true for sets and for groups. If a leg destroys something, one looks for the fault in a map that was not injective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: Gluing is the pushout in the category of commutative rings.
+- atom: grp.trees.amalgam-normal-form
+  capability: compare
+  reason: For groups the claim is true.

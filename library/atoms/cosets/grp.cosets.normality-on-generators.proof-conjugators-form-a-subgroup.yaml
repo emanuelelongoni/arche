@@ -60,6 +60,12 @@ annotations:
     [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - 'Direct: find a subgroup containing the generators.'
+techniques:
+- atom: tech.check-on-generators
+  citation: The elements $g$ with $gNg^{-1}=N$ form a subgroup. If it contains the generators $t$ of $G$, it is
+    all of $G$, and for each $t$ only the generators of $N$ have to be tested.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   capability: apply

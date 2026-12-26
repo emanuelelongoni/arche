@@ -1,0 +1,18 @@
+id: comb.colours.coins
+kind: statement
+cluster: comb-colours
+status: draft
+title: Coins on a table
+gist: Finitely many equal coins that do not overlap can be painted with four colours such that coins that touch
+  have different colours.
+body: Let finitely many points in the plane be given, any two of them at a distance of at least $1$. They are the
+  centres of coins of diameter $1$ that do not overlap. Two coins touch if their centres have the distance $1$.
+  The coins can be coloured with four colours such that coins that touch each other have different colours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.colours.order
+  capability: apply
+  reason: It is enough that every part has a coin with at most three neighbours.

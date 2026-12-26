@@ -1,0 +1,50 @@
+id: comb.series.tree-orbits.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Every symmetry keeps the centre
+gist: Send each vertex to the first edge on its way to the centre. This matches the kinds of vertices with the kinds
+  of edges, and only the centre itself is left over.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a vertex that every symmetry fixes, or an edge that every symmetry carries to itself. If the tree has at least three vertices, remove all its leaves. What is left is a tree with at least one vertex. A symmetry carries leaves to leaves, so it gives a symmetry of the smaller tree. Repeat this until one or two vertices are left.
+
+  *Step 2.* If every symmetry fixes a vertex $z$, then $p-1=q$ and $t=0$. Send each vertex $x\ne z$ to the first edge on its path to $z$. This is a bijection from the vertices other than $z$ to the edges, because each edge has exactly one end that is farther from $z$ than the other one, and it is the first edge for this end only. A symmetry $\sigma$ carries the path from $x$ to $z$ to the path from $\sigma(x)$ to $z$. So the bijection matches the kinds of vertices other than $z$ with the kinds of edges. The vertex $z$ is a kind of its own. The two ends of an edge have different distances from $z$, so no symmetry exchanges them.
+
+  *Step 3.* If no vertex is fixed by all symmetries, there is an edge $e=uv$ as in the first step, and then $p-1=q-1$ and $t=1$. Send each vertex other than $u$ and $v$ to the first edge on its path to the nearer end of $e$. As in the second step this matches the kinds of vertices other than $u$ and $v$ with the kinds of edges other than $e$. The edge $e$ is a kind of its own. Some symmetry does not fix $u$, and it carries $e$ to itself, so it exchanges $u$ and $v$. Therefore $u$ and $v$ form one kind, and $t=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.tree-orbits
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Trees with at least two vertices have leaves, and paths in a tree are unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a vertex that every symmetry fixes, or an edge that every symmetry carries to itself.
+  title: The centre
+- id: s2
+  output: If every symmetry fixes a vertex $z$, then $p-1=q$ and $t=0$.
+  title: The centre is a vertex
+  after:
+  - s1
+- id: s3
+  output: If no vertex is fixed by all symmetries, there is an edge $e=uv$ as in the first step, and then $p-1=q-1$
+    and $t=1$.
+  title: The centre is an edge
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Kinds.lean
+  declaration: Arche.Lessons.Next.N7Series.Kinds.kinds
+  scope: 'For every finite tree, p - q + t = 1 as an equation of integers, with p and q the numbers of classes of
+    vertices and of edges under the symmetries of the graph. The proof has the three steps of the prose: the centre
+    found by removing all leaves again and again (taken from Species/TreeCentre.lean), then the map from a vertex
+    to the first edge on its path to the fixed vertex or the fixed edge. In step 3 the map is also defined on u
+    and v, which both go to the edge e, so p = q is read off at once instead of p - 1 = q - 1.'

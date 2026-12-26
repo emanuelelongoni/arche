@@ -1,0 +1,51 @@
+id: x.cat.sides.new-points.solution
+kind: solution
+cluster: cat-sides
+status: draft
+title: Points for the gaps and points for the ends
+gist: Only what bounds can distinguish is added, one point for each gap and at most two at the ends.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) two elements are new, $\varnothing$ and $P$. We have $\varnothing^u=P$ and $P^l=\varnothing$, since $n\ge2$. A set $\{x\}$ is ${\downarrow}x$. A set with at least two elements has no upper bound, so its double answer is $\varnothing^l=P$. There are $2^n$ lower sets, because every subset is one.
+
+  *Step 2.* For the natural numbers one element is new. The sets ${\downarrow}x$ are members. The empty set is none, since $\varnothing^{ul}=\{0\}$. A finite set that is not empty gives ${\downarrow}x$ for its greatest element $x$. An infinite set has no upper bound and gives the whole set, which is new. For the integers two are new, $\varnothing$ and $\mathbb Z$, since now $\varnothing^{ul}=\mathbb Z^l=\varnothing$. A set that is not empty gives ${\downarrow}x$ if it has a greatest element, and otherwise it has no upper bound.
+
+  *Step 3.* In (c) three elements are new, as in the remark on the theorem. The embedding sends a member to the least common multiple of its elements. So $\varnothing$ goes to $1$, $\{2,3\}$ to $6$ and $P$ to $36$, and $\{2,3,12\}$ and $\{2,3,18\}$ go to $12$ and $18$. The divisors $4$ and $9$ are not reached.
+
+  *Step 4.* The set $L$ of the real numbers with $-\infty$ and $\infty$ is a complete lattice, and $\mathbb Q$ is embedded in it. Each real number $r$ is the supremum of the fractions below it and the infimum of the fractions above it, because between $r$ and any other real number there is a fraction. The element $\infty$ is the supremum of all fractions and the infimum of the empty set of fractions, and $-\infty$ is the supremum of the empty set and the infimum of all. So part (c) of the theorem applies. The new elements are the irrational numbers and the two ends. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.sides.new-points
+requires:
+- atom: cat.sides.completion
+  capability: apply
+  reason: Parts (b) and (c) of the theorem.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) two elements are new, $\varnothing$ and $P$.
+  title: Nothing can be compared
+- id: s2
+  output: For the natural numbers one element is new.
+  title: Whole numbers
+- id: s3
+  output: In (c) three elements are new, as in the remark on the theorem.
+  title: Four divisors
+- id: s4
+  output: The set $L$ of the real numbers with $-\infty$ and $\infty$ is a complete lattice, and $\mathbb Q$ is
+    embedded in it.
+  title: Fractions
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/CompletionNewPoints.lean
+  declaration: Arche.Lessons.Next.N6Sides.CompletionNewPoints.newPoints
+  scope: Parts (a) to (d), by the four steps of the prose, with the members of C(P), the new members and their number
+    in (a), (b) and (c), and the 2^n lower sets in (a). In (c) the embedding is the one of part (b) of the theorem;
+    it sends a member to the least common multiple of its elements, its values are those of the prose, and exactly
+    4 and 9 are not reached. In (d) the real numbers with two ends are Mathlib's extended real numbers, whose completeness
+    is taken from Mathlib; the isomorphism comes from part (c) of the theorem, sends ↓q to q, and maps the new members
+    onto the irrational numbers and the two ends.

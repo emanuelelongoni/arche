@@ -1,0 +1,66 @@
+id: top.functions.ring-knows-space.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: Points become ideals, touching becomes containing
+gist: A sum of squares without a zero is invertible, and functions tell a point from a closed set.
+body: |-
+  *The idea*
+
+  Everything that one says about points and closed sets is translated into a statement about ideals. An isomorphism of rings respects such statements.
+
+  *The argument*
+
+  The space $X$ is normal by [[top.sep.zones-result]], and its points are closed. So by [[top.functions.normal-tests]] (c) there is for each closed set $B$ and each point $x\notin B$ a function $f\in C(X)$ with $f=0$ on $B$ and $f(x)=1$.
+
+  *Step 1.* The ideals $M_x$ are maximal, and every maximal ideal is one of them. The map $f\mapsto f(x)$ is a homomorphism from $C(X)$ onto the field $\mathbb R$ with the kernel $M_x$. So $M_x$ is maximal. Let $I$ be an ideal that is contained in no $M_x$. For each $x$ there is $f_x\in I$ with $f_x(x)\ne0$. It has no zero in some neighbourhood of $x$. Finitely many of these neighbourhoods cover $X$. The sum $g$ of the squares of the corresponding functions lies in $I$ and is positive everywhere. So $\frac1g\in C(X)$ and $1=\frac1g\cdot g\in I$. Hence $I=C(X)$. So each maximal ideal is contained in some $M_x$, and then it is equal to $M_x$.
+
+  *Step 2.* If $x\ne y$, then $M_x\ne M_y$. The set $\{x\}$ is closed. There is $f\in C(X)$ with $f(x)=0$ and $f(y)=1$. It lies in $M_x$ and not in $M_y$. With Step 1 this proves (a).
+
+  *Step 3.* Part (b) holds. The intersection consists of all $f\in C(X)$ that are $0$ on $A$. If $x\in\overline A$, such a function is $0$ at $x$ by continuity. If $x\notin\overline A$, there is $f\in C(X)$ with $f=0$ on $\overline A$ and $f(x)=1$. It lies in the intersection and not in $M_x$.
+
+  *Step 4.* Part (c) holds. If $h:X\to Y$ is a homeomorphism, then $f\mapsto f\circ h$ is an isomorphism from $C(Y)$ to $C(X)$. Conversely let $\Phi:C(X)\to C(Y)$ be an isomorphism. It sends the maximal ideals of $C(X)$ to those of $C(Y)$. So by (a) there is a bijection $h:X\to Y$ with $\Phi(M_x)=M_{h(x)}$. Since $\Phi$ respects intersections and inclusions of ideals, (b) shows that $x\in\overline A$ if and only if $h(x)\in\overline{h(A)}$. So $h$ and its inverse send closed sets to closed sets, and $h$ is a homeomorphism. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.ring-knows-space
+requires:
+- atom: top.functions.normal-tests
+  capability: apply
+  reason: A point outside a closed set has a function that tells them apart.
+- atom: top.sep.zones-result
+  capability: apply
+  reason: Compact Hausdorff spaces are normal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The ideals $M_x$ are maximal, and every maximal ideal is one of them.
+  title: Every maximal ideal belongs to a point
+- id: s2
+  output: If $x\ne y$, then $M_x\ne M_y$.
+  title: Different points have different ideals
+- id: s3
+  output: Part (b) holds.
+  title: Touching is containing
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Isomorphic rings, homeomorphic spaces
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/RingKnowsSpace.lean
+  declaration: Arche.Lessons.Next.N4Functions.RingKnowsSpace.ring_knows_space
+  scope: 'Parts (a), (b) and (c) in full, with the empty intersection equal to the whole ring; isomorphisms are
+    isomorphisms of rings. Same route: the sum of the squares and its reciprocal for a finite cover, functions that
+    separate a point from a closed set (Urysohn''s lemma and the normality of compact Hausdorff spaces are taken
+    from Mathlib, as the prose cites them), and the bijection h with Φ(M_x) = M_{h(x)}, which respects closures.
+    Mathlib''s theorems on the ideals of C(X) are not used.'

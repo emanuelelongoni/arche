@@ -1,0 +1,22 @@
+id: set.choice.pairs-to-four
+kind: statement
+cluster: set-choice
+status: draft
+title: From pairs to sets of four
+gist: Whoever can choose from every pair can choose from every set with four elements.
+body: |-
+  The following is proved without the axiom of choice.
+
+  (a) If every family of sets with two elements has a choice function, then every family of sets with four elements has one.
+
+  (b) Let $k,n\ge1$. If every family of sets with $kn$ elements has a choice function, then every family of sets with $n$ elements has one.
+
+  So choosing from all pairs and choosing from all sets of four are equally hard.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: It says what a choice function for a family is.

@@ -23,7 +23,10 @@ piles:
     explanation: The product is $6X^2 + 5X + 1$ over the integers. Modulo $6$ the first term is $0$, and $5X + 1$ remains.
       Modulo $4$ the product of $2X + 1$ and $2X + 1$ is $4X^2 + 4X + 1 = 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringXItselfTwoSheets2/Degrees.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringXItselfTwoSheets2.Degrees.product
+      scope: "All three exact polynomial degrees in the corresponding coefficient rings."
   - id: dev.ring.factoring.x-itself.two-sheets/find-the-partner
     marks: {purpose: use-the-sheets, capability: apply, about: [ring.factoring.x-itself], needs: [], world: polynomials
         modulo n, load: 2}
@@ -38,7 +41,10 @@ piles:
     explanation: Modulo $2$ we have $f = X$, so $g$ must be $1$. Modulo $5$ we have $f = 1$, so $g$ must be $X$. Now $6X
       + 5$ is $1$ modulo $2$ and $X$ modulo $5$. Indeed $(5X + 6)(6X + 5) = 30X^2 + 61X + 30 = X$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringXItselfTwoSheets2/Partner.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringXItselfTwoSheets2.Partner.findThePartner
+      scope: "All four products, reductions modulo 2 and 5, and uniqueness of 6X+5 among all partners."
   - id: dev.ring.factoring.x-itself.two-sheets/where-degrees-add
     marks: {purpose: know-where-degrees-add, capability: recognise, about: [ring.poly.product-degree], needs: [], world: any
         commutative ring, load: 1, belief: Degrees of polynomials always add.}
@@ -60,7 +66,10 @@ piles:
       3 = 0$, and modulo $15$ we have $3 \cdot 5 = 0$. Modulo the prime number $7$ there is a field. Two polynomials other
       than $0$ with integer coefficients have a product other than $0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringXItselfTwoSheets2/Degrees.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringXItselfTwoSheets2.Degrees.whereAdd
+      scope: "Universal degree additivity for each of the three domains and explicit zero-divisor counterexamples over Z/9 and Z/15."
 - name: idempotents
   title: Elements that equal their square
   show: 3
@@ -87,7 +96,10 @@ piles:
       different prime number in $n$, multiplied together. $7$ and $27 = 3^3$ have one prime number, $12 = 4 \cdot 3$ has
       two, and $30 = 2 \cdot 3 \cdot 5$ has three.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringXItselfTwoSheets2/Idempotents.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringXItselfTwoSheets2.Idempotents.counts
+      scope: "Exact counts by filtering all residues modulo 7, 12, 27 and 30."
   - id: dev.ring.factoring.x-itself.two-sheets/x-irreducible-modulo
     marks: {purpose: decide-for-x, capability: recognise, about: [ring.factoring.x-itself], needs: [], world: polynomials
         modulo n, load: 2, belief: It holds only if n is a prime number.}
@@ -108,7 +120,10 @@ piles:
     explanation: 'Exactly for the powers of prime numbers: $5$, $8$ and $9$. For $12 = 4 \cdot 3$ take $e = 4$, since $16
       = 4$ modulo $12$. Then $(4X + 9)(9X + 4) = 36X^2 + 97X + 36 = X$. For $15$ take $e = 6$, since $36 = 6$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringXItselfTwoSheets2/Idempotents.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringXItselfTwoSheets2.Idempotents.irreducible
+      scope: "All five irreducibility tests and explicit nonunit factorizations for both composite moduli with distinct prime factors."
   - id: dev.ring.factoring.x-itself.two-sheets/statements-modulo-four
     marks: {purpose: decide-for-x, capability: explain, about: [ring.factoring.x-itself, ring.poly.involution, ring.content.units],
       needs: [], world: polynomials modulo n, load: 2, belief: 'If X is irreducible, everything is as over a field.'}
@@ -128,4 +143,7 @@ piles:
       nonunits, since only $0$ and $1$ satisfy $e^2 = e$. But $X$ divides $2 \cdot 2 = 0$ and does not divide $2$, so $X$
       is not prime. And $X \cdot X = (X + 2)(X + 2)$ is a second factorisation of $X^2$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringXItselfTwoSheets2/Four.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringXItselfTwoSheets2.Four.certificate
+      scope: "All five truth values, including distinct multisets of irreducibles modulo associates for X²."

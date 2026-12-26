@@ -1,0 +1,23 @@
+id: geo.shapes.no-formula
+kind: statement
+cluster: geo-shapes
+status: draft
+title: The incentre is not a polynomial in the corners
+gist: Unlike the centroid and the orthocentre, the incentre of a triangle in the unit circle cannot be calculated
+  from the corners by sums and products alone.
+body: |-
+  There is no polynomial $f$ in six variables with complex coefficients such that for every three different complex numbers $a,b,c$ of the absolute value $1$ the number
+  $$f(a,b,c,\bar a,\bar b,\bar c)$$
+  is the incentre of the triangle $a,b,c$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.arcs
+  capability: compare
+  reason: With square roots of the corners there is a polynomial.
+relations:
+- relation: illuminates
+  target: geo.triangles.square-roots
+  reason: It explains why square roots of the corners occur in the formula.

@@ -3,38 +3,59 @@
   place: The opening and "In particular"
   claim: X^4 + 4 = (X^2 - 2X + 2)(X^2 + 2X + 2), and X^n + 4 is irreducible in Q[X] for every odd n at least 1.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Applications.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Applications.m1
+    scope: "Quartic identity over rationals and irreducibility for every odd natural exponent by the single edge at two."
 - id: m2
   place: '"When the prime divides the last coefficient once"'
   claim: If p is prime, f = a_n X^n + ... + a_0 has integer coefficients, n at least 1, p divides a_0, ..., a_{n-1}, not a_n, and p^2 does not divide a_0,
     then f is irreducible in Q[X].
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Applications.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Applications.m2
+    scope: "Integer coefficients and rational irreducibility, including nonprimitive input, by the one-edge argument of height one."
 - id: m3
   place: '"Gauss''s lemma on a slope"'
   claim: For a prime p, a real number s and f = sum a_i X^i, not 0, in Q[X] let w(f) be the minimum of v_p(a_i) + s i over the i with a_i not 0. Then w(gh)
     = w(g) + w(h) for all g, h not 0 in Q[X].
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Edge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Edge.m3
+    scope: "Minimum on nonzero coefficients using padicValRat and multiplicativity for every real slope."
 - id: m4
   place: '"One straight edge"'
   claim: Let f = a_n X^n + ... + a_0 be in Q[X], n at least 1, a_0 and a_n not 0, p prime, m = v_p(a_0) - v_p(a_n), and v_p(a_i) at least v_p(a_n) + m(n-i)/n
     for all i with a_i not 0. If f = gh with deg g = k, then n divides mk. So if m and n are coprime, f is irreducible in Q[X].
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Edge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Edge.m4
+    scope: "Signed height difference, divisibility for every factor before assuming coprimality and irreducibility when coprime."
 - id: m5
   place: '"A whole point only leaves room"'
   claim: X^6 - 4 = (X^3 - 2)(X^3 + 2), and X^6 + 4 is irreducible in Q[X].
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Six.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Six.m5
+    scope: "Both sextics over the rationals. A cubic factor of the plus case would have a real root."
 - id: m6
   place: '"When the picture says nothing"'
   claim: For f in Q[X], f(X+1) is irreducible if and only if f is. For a prime p the polynomial 1 + X + ... + X^(p-1) is irreducible in Z[X]. For p = 5,
     f(X+1) = X^4 + 5X^3 + 10X^2 + 10X + 5. 1 + X + X^2 + X^3 = (1+X)(1+X^2).
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Shift.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Shift.m6
+    scope: "Rational translation equivalence, prime geometric sum over integers by shifted Eisenstein, and both identities."
 - id: m7
   place: The problem "Curves that cannot be split"
   claim: For a field K and m, n at least 1 the polynomial X^n - Y^m is irreducible in K[X,Y] if and only if m and n are coprime.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine1/Applications.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine1.Applications.m7
+    scope: "Both directions over any field in the iterated polynomial ring K[Y][X], written with the outer variable X."

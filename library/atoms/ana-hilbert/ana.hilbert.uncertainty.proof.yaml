@@ -38,6 +38,13 @@ steps:
 - id: s3
   output: For $f(x)=e^{-x^2/2}$ we have $f'=-xf$.
   title: Equality
+techniques:
+- atom: tech.move-it-to-the-other-side
+  citation: In $\int1\cdot\lvert f\rvert^2$ the factor $1$ is the derivative of $x$. The derivative is moved to
+    $\lvert f\rvert^2$, and an integral of $xf$ times $f'$ appears.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/HilbertSpaces/Uncertainty.lean
   declaration: Arche.Lessons.HilbertSpaces.Uncertainty.heisenberg

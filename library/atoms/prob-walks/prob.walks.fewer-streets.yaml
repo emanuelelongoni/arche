@@ -1,0 +1,23 @@
+id: prob.walks.fewer-streets
+kind: statement
+cluster: prob-walks
+status: draft
+title: Closing streets does not help to lose a walker
+gist: The number of streets at home times the chance never to come back does not become larger when streets are
+  closed.
+body: |-
+  Let $G$ be an infinite connected graph in which every vertex has only finitely many neighbours, and let $a$ be a vertex. A walker starts at $a$ and goes in each step to one of the neighbours, each with the same chance, independently of the past. Let $F_G$ be the chance that the walker returns to $a$. For a real function $f$ on the vertices that is $0$ outside a finite set let $\mathcal E_G(f)=\sum_{xy}(f(x)-f(y))^2$, where the sum runs over the edges.
+
+  (a) $\deg_G(a)(1-F_G)=\inf\{\mathcal E_G(f):f(a)=1,\ f=0\text{ outside a finite set}\}$.
+
+  (b) Let $H$ be a connected subgraph of $G$ that contains $a$ and at least one edge. Then
+  $$\deg_H(a)(1-F_H)\le\deg_G(a)(1-F_G).$$
+  So if a return to $a$ is certain on $G$, it is certain on $H$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.escape
+  capability: read
+  reason: The same number for a finite graph is a least energy.

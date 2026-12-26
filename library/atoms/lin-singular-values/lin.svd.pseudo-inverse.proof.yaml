@@ -25,6 +25,13 @@ source:
   original: true
 references: []
 proves: lin.svd.pseudo-inverse
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the two orthonormal bases of the singular value decomposition, $A$ multiplies the $i$-th direction
+    by $\sigma_i$. So $X$ divides by $\sigma_i$ where $\sigma_i\ne0$ and gives $0$ elsewhere.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: lin.svd.existence
   capability: apply

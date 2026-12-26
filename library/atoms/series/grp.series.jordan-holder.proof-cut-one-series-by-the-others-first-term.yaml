@@ -20,20 +20,20 @@ source:
   last: 347
 cited_uses:
 - atom: grp.series.equivalence-ignores-trivial-factors
-  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
-    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
-    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
-    proof does not need the name "maximal normal subgroup".'
+  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s law),
+    [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the proof does
+    not need the name "maximal normal subgroup".'
 - atom: grp.series.refinement
-  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
-    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
-    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
-    proof does not need the name "maximal normal subgroup".'
+  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s law),
+    [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the proof does
+    not need the name "maximal normal subgroup".'
 - atom: x.grp.series.composition-series.13
-  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
-    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
-    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
-    proof does not need the name "maximal normal subgroup".'
+  citation: '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s law),
+    [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
+    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the proof does
+    not need the name "maximal normal subgroup".'
 proves: grp.series.jordan-holder
 scope_review: reconciled
 references:
@@ -42,21 +42,30 @@ references:
 - x.grp.series.composition-series.13
 annotations:
   uses_note:
-  - '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s
-    law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
-    (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
-    proof does not need the name "maximal normal subgroup".'
+  - '[[x.grp.series.composition-series.13]] (which uses the second isomorphism theorem and Dedekind''s law), [[grp.series.equivalence-ignores-trivial-factors]]
+    (part 1, deleting repeated terms), [[grp.series.refinement]] (the definition of equivalence). That $G/N$ is
+    simple comes from $T$ being a composition series; the proof does not need the name "maximal normal subgroup".'
   packaging:
   - Strong induction on the length of $S$, as in the diamond proof.
 requires:
 - atom: x.grp.series.composition-series.13.solution
   capability: apply
-  reason: Split the factors of the first series into the two induced composition series on the normal subgroup
-    and its quotient.
+  reason: Split the factors of the first series into the two induced composition series on the normal subgroup and
+    its quotient.
 - atom: grp.homs.simple-group
   capability: interpret
-  reason: Use simplicity of the quotient by the other first term to ensure its induced series has just one
-    nontrivial factor.
+  reason: Use simplicity of the quotient by the other first term to ensure its induced series has just one nontrivial
+    factor.
 - atom: grp.series.refinement
   capability: apply
   reason: Extend the inductive match of factors inside the normal subgroup by the single factor outside it.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/JordanHolder.lean
+  declaration: Arche.Lessons.GroupSeries.JordanHolder.by_cutting
+  scope: 'The full claim for an arbitrary group, finite or not: any two composition series have the same length
+    and a bijection of the indices matches isomorphic factors; no factor is trivial, and each group occurs equally
+    often among the factors of both. The converse remark, that equal multiplicities of the simple groups give a
+    bijection, is the separate theorem equivalent_of_multiplicity in the same file. It follows the prose: strong
+    induction on the length, the two cases for each index (theorem cut, which proves the cited exercise), the induced
+    composition series of N and of the simple quotient G/N, the single index on the quotient side, and the extension
+    of the bijection by that index.'

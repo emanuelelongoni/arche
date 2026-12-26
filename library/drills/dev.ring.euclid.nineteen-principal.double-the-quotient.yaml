@@ -23,7 +23,10 @@ piles:
     explanation: $d$ is the smallest positive number in the ideal, and the greatest common divisor. $6 = 30 - 24$. And $1
       = 3 \cdot 5 - 2 \cdot 7$. And $5 = 15 - 10$, while $25$ is a multiple of $5$, too.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Integers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Integers.generators
+      scope: "All three sets of combinations, exact divisibility, least positive generator and gcd values 6, 1, 5."
   - id: dev.ring.euclid.nineteen-principal.double-the-quotient/smallest-nonunit
     marks: {purpose: find-the-smallest, capability: recognise, about: [ring.euclid.side-minimum], needs: [], world: integers,
       load: 1}
@@ -44,7 +47,10 @@ piles:
     explanation: The units are $1$ and $-1$. The next size is $2$, and $2$ and $-2$ have it. Indeed every integer leaves
       on division by $2$ the remainder $0$ or a unit.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Integers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Integers.smallest
+      scope: "Among all nonzero integer nonunits exactly 2 and −2 minimize absolute value. Also gives the possible remainders for division by two."
   - id: dev.ring.euclid.nineteen-principal.double-the-quotient/norms-in-the-ring
     marks: {purpose: calculate-norms, capability: apply, about: [ring.euclid.nineteen], needs: [], world: complex numbers,
       load: 2}
@@ -68,7 +74,10 @@ piles:
       + \tfrac b2)^2 + \tfrac{19}4b^2$. For $b = 0$ it is a square. For $b = \pm1$ it is one of $5, 7, 11, 17, \dots$, and
       for $\lvert b \rvert \ge 2$ it is at least $19$. So $3$ and $13$ do not occur.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Distances.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Distances.norms
+      scope: "All six norm choices, with witnesses for 1, 5, 7, 11 and exclusion of 3 and 13."
   - id: dev.ring.euclid.nineteen-principal.double-the-quotient/which-condition-is-enough
     marks: {purpose: judge-a-condition, capability: explain, about: [ring.euclid.almost-iff-principal, ring.euclid.generator],
       needs: [], world: any integral domain, load: 2, belief: A size that grows under multiplication is enough.}
@@ -89,7 +98,10 @@ piles:
       in the ideal. The fourth holds for the number of irreducible factors among polynomials with integer coefficients,
       where the multiples of $2$ and $X$ together have no single generator.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Conditions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Conditions.certificate
+      scope: "Both sufficient implications with the size extended arbitrarily to zero, and both counterexamples using factor count on integer polynomials and the ideal (2,X)."
 - name: gaps
   title: Quotients and gaps
   show: 3
@@ -118,7 +130,10 @@ piles:
       = \tfrac14\sqrt5$, less than $1$. $\tfrac14\theta$ has the same distance from $0$. The number $\tfrac\theta2$ lies
       halfway between two rows, at the height $\tfrac14\sqrt{19}$, which is more than $1$. So does $\tfrac{1 + \theta}2$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Distances.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Distances.disc
+      scope: "Every disc membership and both gap exclusions with the strict complex distance test."
   - id: dev.ring.euclid.nineteen-principal.double-the-quotient/inverse-modulo-two
     marks: {purpose: calculate-modulo-two, capability: apply, about: [ring.euclid.nineteen-principal], needs: [], world: a
         finite field, load: 1}
@@ -134,7 +149,10 @@ piles:
     explanation: $\theta(1 + \theta) = \theta + \theta^2 = 2\theta - 5$, and this is $1$ modulo $2$. $\theta \cdot 1 = \theta$
       and $\theta \cdot \theta = \theta - 5$, which is $1 + \theta$ modulo $2$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Ring.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Ring.inverseModuloTwo
+      scope: "All candidate products and existence of the inverse 1+θ in the quotient ring by (2)."
   - id: dev.ring.euclid.nineteen-principal.double-the-quotient/true-about-the-ring
     marks: {purpose: know-the-ring, capability: explain, about: [ring.euclid.nineteen-principal, ring.euclid.nineteen-obstruction],
       needs: [], world: complex numbers, load: 2, belief: Without division with remainder there is no unique factorisation.}
@@ -156,4 +174,7 @@ piles:
       so factorisation is unique, and every irreducible element is prime. $2$ is irreducible, because no element has the
       norm $2$. And $1 = (1 - \theta)\theta - 2 \cdot 2$, so the combinations of $2$ and $\theta$ are all of $R$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2/Ring.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient2.Ring.trueAboutTheRing
+      scope: "All five options, including the obstruction without monotonicity and the expression of every element as a combination of 2 and θ."

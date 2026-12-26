@@ -1,0 +1,80 @@
+id: top.mapping.ascoli.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: The tube lemma once more, with the roles exchanged
+gist: One direction applies the tube lemma to the compact set of functions, the other one finds the closure inside
+  a compact product.
+body: |-
+  *The idea*
+
+  The value $f(x)$ is continuous in $f$ and $x$ together. If the functions form a compact set, the tube lemma can be used with the roles exchanged, and it gives one neighbourhood of $x$ for all functions. In the other direction all lists of values form a compact product. The common margin says that finitely many values nearly fix a function.
+
+  *The argument*
+
+  *Step 1.* If the closure $\Phi$ of $F$ in $C(K,Y)$ is compact, (i) and (ii) hold. The inclusion $\Phi\to C(K,Y)$ is continuous. By [[top.mapping.compact-films]] (b) the map $(y,f)\mapsto f(y)$ is continuous on $K\times\Phi$. Let $x\in K$ and $\varepsilon>0$. The set $O$ of all $(y,f)$ with $d(f(y),f(x))<\varepsilon$ is open in $K\times\Phi$ and contains $\{x\}\times\Phi$. Since $\Phi$ is compact, [[top.family.tube]] gives an open $U$ around $x$ with $U\times\Phi\subseteq O$. This is (i). The set $\{f(x):f\in\Phi\}$ is the image of a compact set under a continuous map, so it is compact, and it is closed in $Y$. It contains $F(x)$. So the closure of $F(x)$ is a closed subset of it, and it is compact.
+
+  *Step 2.* Let (i) and (ii) hold. Let $P$ be the product of the closures $\overline{F(x)}$ for $x\in K$, with the product topology, and let $G$ be the closure of $F$ in $P$. Then $G$ is compact, all its elements are continuous maps $K\to Y$, and in (i) one may put $G$ in place of $F$, with $\le\varepsilon$ in place of $<\varepsilon$. By [[top.compact.tychonoff]] and (ii) the space $P$ is compact, so its closed subset $G$ is. Let $x$, $\varepsilon$ and $U$ be as in (i), and let $y\in U$. The set of all $g\in P$ with $d(g(y),g(x))\le\varepsilon$ is closed in $P$, since $g(y)$ and $g(x)$ are two coordinates of $g$. It contains $F$, so it contains $G$. This holds for every $x$ and $\varepsilon$. So each $g\in G$ is continuous.
+
+  *Step 3.* On $G$ the product topology and the topology of the distance $D$ agree. For each $x$ the map $g\mapsto g(x)$ is continuous for $D$. So the open sets of the product topology are open for $D$. Conversely let $g\in G$ and $\varepsilon>0$. By Step 2 each $x\in K$ has an open neighbourhood $U_x$ with $d(h(y),h(x))\le\frac\varepsilon4$ for all $y\in U_x$ and $h\in G$. Finitely many of them cover $K$, for points $x_1,\dots,x_m$. The set of all $h\in G$ with $d(h(x_i),g(x_i))<\frac\varepsilon4$ for $i=1,\dots,m$ is open in the product topology. For such an $h$ and $y\in U_{x_i}$
+  $$d(h(y),g(y))\le d(h(y),h(x_i))+d(h(x_i),g(x_i))+d(g(x_i),g(y))<\tfrac{3\varepsilon}4.$$
+  So $D(h,g)<\varepsilon$.
+
+  *Step 4.* If (i) and (ii) hold, the closure of $F$ in $C(K,Y)$ is compact. By Steps 2 and 3 the set $G$ is a compact subset of the metric space $C(K,Y)$. So it is closed there. It contains $F$, hence the closure of $F$, and this is a closed subset of a compact set. The sentence about sequences follows with [[top.compact.three-forms]]. $\blacksquare$
+
+  *Remarks*
+
+  Step 3 is the point of the theorem. In the product two functions are close if they are close at finitely many points. With a common margin this is enough for all points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.ascoli
+requires:
+- atom: top.family.tube
+  capability: apply
+  reason: An open set around a compact slice contains a tube.
+- atom: top.mapping.compact-films
+  capability: apply
+  reason: The value is continuous in the map and the place together.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: A product of compact spaces is compact.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: In a compact metric space every sequence has a convergent subsequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If the closure $\Phi$ of $F$ in $C(K,Y)$ is compact, (i) and (ii) hold.
+  title: A compact closure gives a common margin and compact sets of values
+- id: s2
+  output: Let (i) and (ii) hold.
+  title: A closed set of functions in a compact product
+- id: s3
+  output: On $G$ the product topology and the topology of the distance $D$ agree.
+  title: Two topologies on it agree
+  after:
+  - s2
+- id: s4
+  output: If (i) and (ii) hold, the closure of $F$ in $C(K,Y)$ is compact.
+  title: The closure is compact
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/Ascoli.lean
+  declaration: Arche.Lessons.Next.N4Mapping.Ascoli.ascoli
+  scope: 'The whole statement for a nonempty compact space K (not assumed Hausdorff) and a metric space Y: the equivalence,
+    the uniformly convergent subsequence, and the sentence that for Y = R^n condition (ii) means bounded values.
+    Same route: the tube lemma on K times the closure of F, then the closure G of F in the product of the closures
+    of the F(x), the common margin carried over to G, the agreement of the two topologies on G by a finite cover,
+    and compactness of the image. The distance is Mathlib''s on C(K,Y), which CompactFilms.dist_greatest shows to
+    be the greatest pointwise distance; G is formed in the full product, where the product of the closures is closed.
+    The tube lemma, Tychonoff''s theorem and sequential compactness are cited from Mathlib.'

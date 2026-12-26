@@ -24,6 +24,25 @@ source:
   original: true
 references: []
 proves: ana.linearise.determinant
+techniques:
+- atom: tech.linearise
+  citation: The determinant of $1+H$ is multiplied out. The terms with one $H$ add up to the trace, and all terms
+    with two or more are at most a constant times $\|H\|^2$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.deform-and-watch
+  citation: The map $\exp(tA)$ leads from the identity at $t=0$ to $\exp A$ at $t=1$. On the way $\det(\exp(tA))\,e^{-t\operatorname{tr}A}$
+    has the derivative $0$, so it keeps the value $1$.
+  distance: 2
+  span:
+  - s3
+- atom: tech.let-the-derivative-judge
+  citation: With a variable $t$ the function $\det(\exp(tA))\,e^{-t\operatorname{tr}A}$ has the derivative $0$.
+    At $t=0$ it is $1$, and $t=1$ gives the formula.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: lin.volume.scaling
   capability: apply

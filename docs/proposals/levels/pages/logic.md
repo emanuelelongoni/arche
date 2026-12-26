@@ -705,7 +705,7 @@ They let a table meet its own diagonal, after every entry of the diagonal has be
 ### Which ordinary mathematical questions admit no procedure?
 
 1. **Which sets of numbers can one equation describe?** 3 atoms.
-   - *Needs, traced:* [When does it repeat?](numbers.md#continued) · [What can one find out by waiting?](computation.md#no-procedure) · [What does a program not know about programs?](#one-argument) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
+   - *Needs, traced:* [Why can the smallest solution of $x^2-dy^2=1$ be so large?](numbers.md#continued) · [What can one find out by waiting?](computation.md#no-procedure) · [What does a program not know about programs?](#one-argument) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
 2. **What can a finite list of words hide?** 4 atoms.
    - *Needs, traced:* [What can one find out by waiting?](computation.md#no-procedure) · [Which sets of numbers can one equation describe?](#undecidable-math)
 

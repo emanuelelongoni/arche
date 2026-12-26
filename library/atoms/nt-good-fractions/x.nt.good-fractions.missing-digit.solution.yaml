@@ -1,0 +1,60 @@
+id: x.nt.good-fractions.missing-digit.solution
+kind: solution
+cluster: nt-good-fractions
+status: draft
+title: The share of one digit
+gist: At every place the digit j takes at least a fixed share of each interval, so avoiding it for ever leaves length
+  zero.
+body: |-
+  *The answer*
+
+  At each place the digit $j$ takes at least the share $\frac1{(j+1)(j+2)}$.
+
+  *The argument*
+
+  *Step 1.* Among the numbers in $(0,1)$ with given digits $a_1,\ldots,a_k$ those with $a_{k+1}=j$ are the irrational numbers of an interval, whose length has at least the share $s=\frac1{(j+1)(j+2)}$. By the first step of [[nt.good-fractions.shares.proof]] the numbers with these digits belong to the remainders $\omega>1$, and their distance from $\frac{p_k}{q_k}$ is $\frac1{q_k^2(\omega+\beta)}$ with $\beta=\frac{q_{k-1}}{q_k}\in[0,1]$. The condition $a_{k+1}=j$ says $j<\omega<j+1$. So the share is
+  $$(1+\beta)\Bigl(\frac1{j+\beta}-\frac1{j+1+\beta}\Bigr)=\frac{1+\beta}{(j+\beta)(j+1+\beta)}\ge\frac1{(j+1)(j+2)},$$
+  because $0\le\beta\le1$.
+
+  *Step 2.* The numbers in $(0,1)$ with $a_1,\ldots,a_k\ne j$ lie in countably many intervals of total length at most $(1-s)^k$. For $k=0$ the interval $(0,1)$ is enough. If it holds for $k$, take in each of the intervals, which belong to the choices of $a_1,\ldots,a_k\ne j$, the part with $a_{k+1}\ne j$. It consists of countably many intervals, one for each digit, up to end points, and by the first step its length has at most the share $1-s$. As $(1-s)^k$ tends to $0$, the numbers without $j$ at any place form a set of measure $0$. $\blacksquare$
+
+  *Remarks*
+
+  A countable union of sets of measure $0$ has measure $0$. So in almost every number all positive integers occur among the partial quotients.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.good-fractions.missing-digit
+requires:
+- atom: nt.good-fractions.shares.proof
+  capability: adapt
+  reason: Its first step describes the numbers with given first digits and measures them.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Among the numbers in $(0,1)$ with given digits $a_1,\ldots,a_k$ those with $a_{k+1}=j$ are the irrational
+    numbers of an interval, whose length has at least the share $s=\frac1{(j+1)(j+2)}$.
+  title: The share of the digit
+- id: s2
+  output: The numbers in $(0,1)$ with $a_1,\ldots,a_k\ne j$ lie in countably many intervals of total length at most
+    $(1-s)^k$.
+  title: Digit after digit
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/MissingDigit.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.MissingDigit.missing_digit
+  scope: 'Both steps and the result, for every j ≥ 1: the interval of the numbers with given first digits and next
+    digit j, its exact share (1+β)/((j+β)(j+1+β)) and the lower bound 1/((j+1)(j+2)); the cover of the numbers with
+    a₁, …, a_k ≠ j by countably many intervals, one for each choice of digits, of total length at most (1-s)^k;
+    and measure 0 for the irrational numbers in (0,1) without the digit j. The interval for the digit j is found
+    by applying part (a) of the certificate of nt.good-fractions.shares.proof to the k+1 digits a₁, …, a_k, j, and
+    the lengths from its distance formula. The remark, for almost every real number and the partial quotients after
+    a₀, is the separate theorem remark.'

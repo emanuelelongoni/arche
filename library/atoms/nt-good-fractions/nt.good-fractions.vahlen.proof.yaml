@@ -1,0 +1,39 @@
+id: nt.good-fractions.vahlen.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: The two errors add up
+gist: The number lies between the two convergents, so their errors add up to one over the product of the denominators.
+body: |-
+  *The argument*
+
+  Let $q=q_{k-1}$ and $q'=q_k$.
+
+  *Step 1.* The two errors have the sum $\frac1{qq'}$. By [[nt.approx.convergents]] $\alpha$ lies between the two convergents, and these differ by $\frac1{qq'}$.
+
+  *Step 2.* At least one error is smaller than claimed. Otherwise $\frac1{qq'}\ge\frac1{2q^2}+\frac1{2q'^2}$, that is, $\bigl(\frac1q-\frac1{q'}\bigr)^2\le0$. So $q=q'$. As $q$ and $q'$ are coprime, $q=q'=1$. Then the sum of the errors is $1$ and each is at least $\frac12$, so each is $\frac12$. This is impossible for an irrational $\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.vahlen
+requires:
+- atom: nt.approx.convergents
+  capability: apply
+  reason: It gives the determinant and the two sides.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two errors have the sum $\frac1{qq'}$.
+  title: The sum of the errors
+- id: s2
+  output: At least one error is smaller than claimed.
+  title: Not both can be large
+  after:
+  - s1
+hypotheses:
+- hypothesis: the number is irrational
+  used_in:
+  - s2

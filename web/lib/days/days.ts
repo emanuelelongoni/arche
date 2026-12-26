@@ -90,7 +90,7 @@ export const POSTS: Record<PostId, Post> = {
   seventh: {
     id: "seventh",
     family: "look",
-    title: "The black triangle is one seventh of the large one, whatever you do to it.",
+    title: "The black triangle is one seventh of the large one, in every triangle.",
     say: "Each line goes from a corner to a point one third along the opposite side. Pull the corners about.",
     read: { href: "#story", text: "Read the story" },
     ways: [

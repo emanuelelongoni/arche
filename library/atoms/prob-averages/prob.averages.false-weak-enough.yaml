@@ -1,0 +1,18 @@
+id: prob.averages.false-weak-enough
+kind: refuted-claim
+cluster: prob-averages
+status: draft
+title: If an error becomes unlikely, does it stop?
+gist: If at each late time the average is probably close to the mean, one would like to conclude that it finally
+  stays there.
+body: Let $X_1,X_2,\ldots$ be independent random variables with expectation $0$ and finite variances, and let $S_n=X_1+\cdots+X_n$.
+  Suppose that $P\bigl(\bigl|\frac{S_n}n\bigr|\ge\varepsilon\bigr)\to0$ for every $\varepsilon>0$. Then almost surely
+  $\frac{S_n}n\to0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The claim compares chances at single times with an almost sure statement.

@@ -1,0 +1,24 @@
+id: comb.series.weighted-shapes
+kind: statement
+cluster: comb-series
+status: draft
+title: Dividing by n!
+gist: The number of structures with names, divided by n!, counts every shape with one over the number of its symmetries
+  as weight.
+body: |-
+  Let $F$ be a species and $n\ge0$. Two structures $a,b\in F[\{1,\ldots,n\}]$ have the same *shape* if $F[\sigma](a)=b$ for some permutation $\sigma$ of $\{1,\ldots,n\}$. A *symmetry* of $a$ is a permutation $\sigma$ with $F[\sigma](a)=a$. The number of symmetries depends only on the shape. Then
+  $$\frac{|F[\{1,\ldots,n\}]|}{n!}=\sum_a\frac1{\text{number of symmetries of }a},$$
+  where $a$ runs through one structure of each shape.
+
+  For trees and $n=4$ this is $\frac{16}{24}=\frac16+\frac12$. The star has $6$ symmetries, and the path has $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.species.species
+  capability: read
+  reason: Structures and their transport are defined there.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: Shapes are orbits, and symmetries form stabilisers.

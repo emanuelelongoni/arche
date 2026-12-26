@@ -1,0 +1,55 @@
+id: x.comb.pairs.octahedron.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: The eight corners of a cube
+gist: The triangles of an octahedron are joined like the corners of a cube, and one sorts by the vertical edges
+  that are used.
+body: |-
+  *The answer*
+
+  (a) In $9$ ways. (b) A triangle with a further triangle at each of its three sides.
+
+  *The argument*
+
+  *Step 1.* The triangles of the octahedron with the points $\pm e_1,\pm e_2,\pm e_3$ correspond to the $8$ choices of signs $(s_1,s_2,s_3)$, and two of them have a common side exactly if they differ in one sign. The triangle of $(s_1,s_2,s_3)$ has the points $s_1e_1,s_2e_2,s_3e_3$. So one has to count the perfect matchings of the graph of a cube.
+
+  *Step 2.* This graph has $9$ perfect matchings. The bottom and the top are cycles with four vertices, and four vertical edges join them. Let $U$ be the set of the bottom vertices whose vertical edge is used. The other bottom vertices are matched in the bottom, and the top vertices above them in the top. If $U$ has four elements, there is $1$ way. If $U$ is empty, there are $2$ ways in the bottom and $2$ in the top, so $4$ in all. If $U$ consists of two neighbours, the two other bottom vertices are neighbours, and there is $1$ way. There are $4$ such sets $U$. If $U$ consists of two opposite vertices, the others are not neighbours, and there is no way. If $U$ has an odd number of elements, an odd number of vertices is left in the bottom, and there is no way. So there are $1+4+4=9$ ways.
+
+  *Step 3.* In (b) take a triangle $abc$ and the triangles $abx$, $bcy$ and $caz$ with three new points $x,y,z$. Each of the three outer triangles has a common side only with $abc$. So each pair would have to contain $abc$, and two pairs are impossible. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.octahedron
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: The pairs are perfect matchings of a graph.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The triangles of the octahedron with the points $\pm e_1,\pm e_2,\pm e_3$ correspond to the $8$ choices
+    of signs $(s_1,s_2,s_3)$, and two of them have a common side exactly if they differ in one sign.
+  title: The cube
+- id: s2
+  output: This graph has $9$ perfect matchings.
+  title: The count
+  after:
+  - s1
+- id: s3
+  output: In (b) take a triangle $abc$ and the triangles $abx$, $bcy$ and $caz$ with three new points $x,y,z$.
+  title: An open surface
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Triangles.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Triangles.octahedronPairs
+  scope: (a) The octahedron, given by the eight choices of signs, is a closed surface of 8 triangles and has exactly
+    9 partitions into pairs with a common side. They correspond to the perfect matchings of the cube, which are
+    counted by the set U of the vertical edges as in the prose; the numbers of ways for each of the 16 sets U come
+    from a finite check in the kernel instead of by inspection. (b) The triangles abc, abx, bcy, caz are connected
+    along common sides, each side belongs to at most two of them, and there is no such partition, because each pair
+    would contain abc.

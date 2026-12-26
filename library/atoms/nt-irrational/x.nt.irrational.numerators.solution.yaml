@@ -1,0 +1,53 @@
+id: x.nt.irrational.numerators.solution
+kind: solution
+cluster: nt-irrational
+status: draft
+title: One theorem and one telescope
+gist: The first sum has denominators that grow faster than the rule, and the second is a telescoping sum with the
+  value one.
+body: |-
+  *The answer*
+
+  (a) No. (b) Yes, it is $1$. (c) The theorem speaks of sums of unit fractions, and in (b) the numerators are not $1$.
+
+  *The argument*
+
+  *Step 1.* The sum in (a) is irrational. Let $a=2^{2^n}-1\ge3$ be a denominator. The next one is $(a+1)^2-1=a^2+2a$, and this is larger than $a^2-a+1$. So by [[nt.irrational.unit-fractions]] the sum is irrational.
+
+  *Step 2.* The sum in (b) is $1$. For $x=2^{-2^n}$ the term is $\frac x{1-x^2}$, and
+  $$\frac x{1-x^2}=\frac x{1-x}-\frac{x^2}{1-x^2}.$$
+  The number $x^2$ belongs to $n+1$. So the sum telescopes. The first term is $\frac{1/2}{1-1/2}=1$, and $\frac x{1-x}$ tends to $0$. $\blacksquare$
+
+  *Remarks*
+
+  In (b) the terms are not of the form $\frac1{a_n}$ with integers. For instance $\frac4{15}$ is no unit fraction.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.irrational.numerators
+requires:
+- atom: nt.irrational.unit-fractions
+  capability: apply
+  reason: It decides the first sum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sum in (a) is irrational.
+  title: The first sum is irrational
+- id: s2
+  output: The sum in (b) is $1$.
+  title: The second sum is one
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/Numerators.lean
+  declaration: Arche.Lessons.Next.N5Irrational.Numerators.numerators
+  scope: (a) The sum of 1/(2^(2^n) - 1) over n ≥ 1 converges and is irrational, by the certified theorem on unit
+    fractions. (b) The sum of 2^(2^n)/(2^(2^(n+1)) - 1) over n ≥ 0 is 1, by the telescope x/(1-x) - x²/(1-x²) with
+    x = 2^(-2^n). (c) No term of the second sum is of the form 1/a with an integer a; the comment that the theorem
+    therefore does not apply is this fact and not a further claim. The first three terms of (b) are checked.

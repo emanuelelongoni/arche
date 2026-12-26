@@ -25,7 +25,7 @@ lemma roots (F : M) (z : ℂ) : z ∈ spectrum ℂ F ↔
   simp [det_fin_two,scalar_apply]
 
 lemma first (z : ℂ) : z ∈ spectrum ℂ A ↔ z = 1/2 ∨ z = 1/3 := by
-  simp [roots,A]
+  simp [roots,A,sub_eq_zero]
 lemma second (z : ℂ) : z ∈ spectrum ℂ B ↔
     z = ↑(Real.sqrt (1/2)) ∨ z = -↑(Real.sqrt (1/2)) := by
   rw [roots,← sq_eq_sq_iff_eq_or_eq_neg, ← Complex.ofReal_pow,
@@ -37,7 +37,7 @@ lemma fourth (z : ℂ) : z ∈ spectrum ℂ D ↔ z = 9/10 ∨ z = -9/10 := by
 lemma rotation (k : ℕ) : (E^k)ᵀ * E^k = 1 ∧ (E^k).det = 1 := by
   constructor
   · have e : Eᵀ * E = 1 := by
-      ext i j; fin_cases i <;> fin_cases j <;> norm_num [E,mul_fin_two,one_apply]
+      ext i j; fin_cases i <;> fin_cases j <;> norm_num [E,Matrix.mul_apply,Fin.sum_univ_two,one_apply,Function.swap]
     induction k with
     | zero => simp
     | succ k ih => rw [pow_succ',transpose_mul,mul_assoc,← mul_assoc Eᵀ,e,one_mul,ih]

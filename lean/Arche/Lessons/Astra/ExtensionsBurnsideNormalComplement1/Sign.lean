@@ -144,7 +144,7 @@ theorem certificate [Finite G] (P : Sylow 2 G) (cy : IsCyclic P) :
   have size : Nat.card G = 2^a * P.index := by rw [← ha,P.card_mul_index]
   obtain ⟨x,hx⟩ := IsCyclic.exists_generator (α := ↥P)
   have ox : orderOf (x : G) = 2^a :=
-    (orderOf_injective P.subtype Subtype.coe_injective x).trans
+    (orderOf_injective (P : Subgroup G).subtype Subtype.coe_injective x).trans
       ((orderOf_eq_card_of_forall_mem_zpowers hx).trans ha)
   obtain ⟨K,hi,hk⟩ := odd_subgroup a P.index hm G size x.val ox
   have kn := normal_odd K hk

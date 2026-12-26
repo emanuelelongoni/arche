@@ -183,6 +183,7 @@ import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Directions
 import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Few
 import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Guarantee
 import Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley2.Third
+import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Angle
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Inverse
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Polynomials
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.QR
@@ -192,6 +193,7 @@ import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.St
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Corner
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Powers
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.QR
+import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Rates
 import Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints2.Residual
 import Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot1.Back
 import Arche.Lessons.Astra.ClaimsDevLinNumericEliminationSmallPivot1.Grid
@@ -217,6 +219,7 @@ import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Matrices
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Pair
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Paths
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Sine
+import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Limit
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Mistake
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Powers
 import Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople2.Rounds

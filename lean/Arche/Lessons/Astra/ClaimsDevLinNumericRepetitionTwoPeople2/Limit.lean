@@ -50,10 +50,23 @@ theorem sharp (q : ℝ) (hq : 0 ≤ q) (hl : q < 1) :
     exact (not_lt.mpr h₁.le) h₂
 
 theorem limit_of_errors :
+    (∀ q : ℝ, 0 ≤ q → q < 1 → ∃ d : ℕ → ℝ, d 0 = 0 ∧ (∀ n, 0 ≤ d n) ∧
+      (∀ n, d (n+1) = q*d n + 1/1000) ∧ (∀ n, d n = (1/1000) * ∑ i ∈ Finset.range n, q^i) ∧
+      Tendsto d atTop (𝓝 (1/(1-q)/1000))) ∧
     IsLeast {b | asymptoticBound (1/2) b} 2 ∧
     IsLeast {b | asymptoticBound (9/10) b} 10 ∧
     IsLeast {b | asymptoticBound (99/100) b} 100 := by
-  refine ⟨?_,?_,?_⟩
+  refine ⟨?_,?_,?_,?_⟩
+  · intro q hq hl
+    obtain ⟨d,h0,hp,hs,ht⟩ := (sharp q hq hl).2
+    refine ⟨d,h0,hp,hs,?_,ht⟩
+    intro n
+    induction n with
+    | zero => simp [h0]
+    | succ n ih =>
+      rw [hs,ih,Finset.sum_range_succ']
+      simp only [pow_succ', ← Finset.mul_sum, pow_zero]
+      ring
   · convert (sharp (1/2) (by norm_num) (by norm_num)).1 using 1; norm_num
   · convert (sharp (9/10) (by norm_num) (by norm_num)).1 using 1; norm_num
   · convert (sharp (99/100) (by norm_num) (by norm_num)).1 using 1; norm_num

@@ -32,7 +32,7 @@ and both brackets are in $N$. So sums and products do not notice which of the eq
 
 [[#two]]And if one declares two numbers zero, $12$ and $18$? Then $18-12=6$ is zero. With $12$ and $7$ even $1$ is zero, for $1=3\cdot12-5\cdot7$, and then everything is.
 
-**In the whole numbers a single declaration is always enough.** For let $N$ be all that has become zero, and more than $0$ alone. Take the smallest positive number $d$ in $N$. If $t$ is in $N$, divide: $t=qd+r$ with $0\le r<d$. Then $r=t-qd$ is in $N$ too, and as $d$ was the smallest, $r=0$. So $N$ is the multiples of $d$. For polynomials in one variable the same is true if one may divide by each coefficient that is not zero. There one takes the lowest degree.
+**In the whole numbers a single declaration is always enough.** For let $N$ be all that has become zero, and more than $0$ alone. Take the smallest positive number $d$ in $N$. If $t$ is in $N$, divide: $t=qd+r$ with $0\le r<d$. Then $r=t-qd$ is in $N$ too, and as $d$ was the smallest, $r=0$. So $N$ is the multiples of $d$. For polynomials in one variable the same is true if one may divide by each coefficient that is not zero. There one takes, of all that are in $N$ and not zero, one of the lowest degree.
 
 Now polynomials with real coefficients.
 
@@ -49,11 +49,11 @@ Now polynomials with real coefficients.
 
 If $12=0$, then $3\cdot4=0$, though neither $3$ nor $4$ is. It must be so: where a number is a product, its parts make nothing. *If $p$ is a prime, there is no black cell.* And there is more. **In each row there is a $1$. So one may divide by everything that is not zero.**
 
-*Proof.* Let $a$ not be a multiple of $p$. Declare both $p$ and $a$ zero. We know that this is a single declaration, $d=0$ with $d>0$, and that $p$ and $a$ are multiples of $d$. So $d$ is $1$ or $p$, and it is not $p$. So $d=1$, and since $1$ has become zero, it is a sum of multiples: $1=ua+vp$. Go back to where only $p$ is zero. There it says $ua=1$. $\square$
+*Proof.* Let $a$ not be a multiple of $p$. Declare both $p$ and $a$ zero. We know that this is a single declaration, $d=0$ with $d>0$, and that $p$ and $a$ are multiples of $d$. So $d$ is $1$ or $p$, and it is not $p$. So $d=1$, and $1$ has become zero. Now the sums $ua+vp$ with whole $u$ and $v$ are an ideal already, and $a$ and $p$ are in it. So nothing else has become zero, and $1$ is one of them: $1=ua+vp$. Go back to where only $p$ is zero. There it says $ua=1$. $\square$
 
 A ring in which $1\ne0$ and one may divide by everything except $0$ is a *field*. If two things in it are not zero, their product is not zero either, for one can divide it by both.
 
-The proof used nothing but the single declaration. So it holds for polynomials with coefficients in a field $F$ as well. *Let $f$ have a degree of at least $1$, and let it not be a product of two polynomials of lower degree. Declare $f=0$, and one may divide.* {field}
+The same holds for polynomials with coefficients in a field $F$. *Let $f$ have a degree of at least $1$, and let it not be a product of two polynomials of lower degree. Declare $f=0$, and one may divide.* {field} The proof is as before, with $f$ in the place of $p$. As $f$ is a multiple of $d$, either $d$ is a number that is not zero, or it is $f$ times such a number. In the second case $a$ would be a multiple of $f$. In the first one divides by the number, and has $1$.
 
 [[#zeros]]One consequence carries all that follows. **In a field, a polynomial of degree $d$ is zero at no more than $d$ places.**
 
@@ -164,7 +164,7 @@ The $L$ in the claim is zero at all $\beta_j$, so it is a solution for $m=n$. No
 
 Now try the $26$ places. Where $L$ is zero, the sign is wrong. {find} Let $P$ be the product of all $x-\beta_i$ except $x-\beta_j$. The same combination, made of the $s_k$ with the coefficients of $P$, is $e_jP(\beta_j)$. Divide it by $P(\beta_j)$, which is not zero, and there is $e_j$. Take the errors away, and the word is there.
 
-All this rests on the condition that at most eight signs are wrong. The page cannot know whether that is so, for it sees only the signs as they are. *We know more than it does*, because the picture remembers what was printed. So below the square it says when the page has been misled. It takes long rubbing to come to that.
+All this rests on the condition that at most eight signs are wrong. When the page finds a word, it cannot know whether that was so, for it sees only the signs as they are. *We know more than it does*, because the picture remembers what was printed. So below the square it says when the page has been misled. It takes long rubbing to come to that.
 
 Nothing was used in all this but the zeros of polynomials, and that one may divide.
 

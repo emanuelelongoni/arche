@@ -313,10 +313,7 @@ const line = (g, points, colour, w, dash = []) => {
   g.setLineDash([]);
 };
 /** Rounded, for `dir` -1 downwards and for 1 upwards, so that a bound stays a bound. */
-const bound = (v, dir) => {
-  const r = Math.round(v * 1000) / 1000;
-  return show(Math.abs(r - v) < 1e-9 ? r : (dir < 0 ? Math.floor(v * 1000) : Math.ceil(v * 1000)) / 1000);
-};
+const bound = (v, dir) => show((dir < 0 ? Math.floor(v * 1000) : Math.ceil(v * 1000)) / 1000);
 const show = (v) => (Math.abs(v - Math.round(v)) < 5e-4 ? String(Math.round(v)) : v.toFixed(3)).replace("-", "−");
 const tip = (pen, text, y = pen.b.y - pen.px * 0.3) => hint(pen.g, `best${pen.o.k}`, text, pen.b.x + pen.b.w / 2, y, 1, INK, `600 ${pen.px}px ${FACE}`);
 

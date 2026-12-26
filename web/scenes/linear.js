@@ -329,14 +329,15 @@ const given = ({ g, o }, x, y, w, h) => {
 };
 
 // ── The years, drawn to scale ────────────────────────────────────────────────────────────────
-const YEARS = [263, 1750, 1829, 1858, 1888, 1907];
-const timeline = ({ g, p }, x, y, w) => {
+const YEARS = [263, 1750, 1829, 1858, 1888, 1907, 1998];
+const timeline = ({ g, o, p }, x, y, w) => {
   const at = (year) => x + 14 + ((w - 28) * (year - 263)) / (1998 - 263);
   line(g, [[at(263), y], [at(1998), y]], INK, 1.3);
-  [...YEARS, 1998].forEach((year) => dot(g, at(year), y, 3, INK));
-  const k = clamp(p - 1, 0, 5);
+  YEARS.forEach((year) => dot(g, at(year), y, 3, INK));
+  // The last section has two years: 1998 comes with its own paragraph.
+  const k = clamp(p - 1, 0, 5) + (p > 5.9 ? seg(past(o, "search"), -90, 70) : 0);
   const i = Math.floor(k);
-  const now = mix(YEARS[i], YEARS[Math.min(5, i + 1)], ease(k - i));
+  const now = mix(YEARS[i], YEARS[Math.min(6, i + 1)], ease(k - i));
   dot(g, at(now), y, 8, RED);
   label(g, String(Math.round(now)), clamp(at(now), x + 24, x + w - 24), y + 34, 23, RED, 600);
 };
@@ -361,8 +362,9 @@ const sheaf = (g, x, y, s, colour) => {
 };
 const field = ({ g, o, narrow }, b, mini) => {
   const H = b.h / 3;
-  const zero = b.x + b.w * 0.16;
-  const unitless = (b.w * 0.8) / 72;
+  // A lot gives from -36 to 72, so zero stands a third of the way.
+  const zero = b.x + b.w * 0.34;
+  const unitless = (b.w * 0.64) / 72;
   M.forEach((row, i) => {
     const y = b.y + i * H;
     const s = Math.min(H * 0.5, b.w / 8.1);

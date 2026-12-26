@@ -14,9 +14,9 @@ How to read the columns is explained in [README.md](README.md).
 | Axiom of choice, Zorn's lemma | BSc | C-II Logic; O-B1.2 | 23 | choice, order-laws | – | 0 of 12 | in part |  |
 | Completeness and compactness of first-order logic | BSc | C-II Logic; O-B1.1 | 31 | truth, compactness, sentences | – | 5 of 17 | in part |  |
 | Model theory: types, categoricity, definability | MSc | P3 Model Theory; O-C1.1 | 44 | – | categorical, definable, real-algebra | 0 of 11 | outline | stability theory |
-| Gödel's incompleteness theorems | MSc | O-C1.2 | 25 | – | one-argument | 0 of 3 | outline |  |
+| Gödel's incompleteness theorems | MSc | O-C1.2 | 25 | one-argument | – | 0 of 8 | in part |  |
 | Axiomatic set theory, constructible sets, forcing | MSc | O-C1.4; P3 The Continuum Hypothesis | 31 | – | forcing, real-sets | 0 of 7 | outline | large cardinals, determinacy as a theorem of set theory |
-| Computable functions, degrees of unsolvability | BSc | C-II Automata; M-18.515 | 32 | no-procedure | degrees, one-argument | 0 of 15 | in part |  |
+| Computable functions, degrees of unsolvability | BSc | C-II Automata; M-18.515 | 32 | no-procedure, one-argument | degrees | 0 of 20 | in part |  |
 | Automata and formal languages | BSc | C-II Automata; M-18.404 | 14 | finite-memory | – | 0 of 12 | in part |  |
 | Complexity: P, NP, randomness, proofs | BSc | M-18.404, 18.405 | 49 | hard, coins-help, convince | lower | 0 of 23 | in part | the PCP theorem |
 | Type theory and proofs as programs | MSc | P3 Homotopy Type Theory | 30 | proof-objects | proofs-programs | 6 of 9 | in part | higher inductive types |
@@ -63,7 +63,7 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Rings, ideals, quotients, fields of fractions | BSc | C-IB Groups, Rings and Modules; O-A3 | 88 | ring-actions, ideal-points, kill, first-rings, split-ring | – | 26 of 26 | written |  |
-| Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 13 of 33 | in part |  |
+| Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 26 of 33 | in part |  |
 | Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | modules-first, pid-modules | – | 0 of 12 | in part |  |
 | Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, noetherian, spectrum | integral, nullstellensatz | 4 of 26 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
@@ -79,10 +79,10 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Field extensions, Galois correspondence, solving equations | BSc | C-II Galois Theory; O-B3.1 | 314 | seen-from-below, places-for-a-field, symmetric-extension, adjoin, galois, group-of-equation, separable, finite-fields | radicals | 11 of 44 | in part |  |
+| Field extensions, Galois correspondence, solving equations | BSc | C-II Galois Theory; O-B3.1 | 322 | seen-from-below, places-for-a-field, symmetric-extension, adjoin, galois, radicals, group-of-equation, separable, finite-fields | – | 11 of 47 | in part |  |
 | Congruences, primitive roots, quadratic reciprocity | BSc | C-II Number Theory; O-ASO Number Theory | 37 | division, whole-numbers, remainders, reciprocity | – | 9 of 26 | in part |  |
-| Binary quadratic forms, sums of squares | BSc | C-II Number Theory; O-B3.6 | 24 | – | binary-forms, sums-squares | 0 of 6 | outline |  |
-| Continued fractions, Pell's equation, approximation | BSc | C-II Number Theory; O-B3.6 | 29 | irrational, approximations | continued | 3 of 16 | in part |  |
+| Binary quadratic forms, sums of squares | BSc | C-II Number Theory; O-B3.6 | 24 | sums-squares | binary-forms | 0 of 11 | in part |  |
+| Continued fractions, Pell's equation, approximation | BSc | C-II Number Theory; O-B3.6 | 29 | continued, irrational, approximations | – | 3 of 22 | in part |  |
 | Primality tests and factoring | BSc | C-II Number Theory | 15 | share-secret, algorithms | – | 0 of 17 | in part | factor bases and the continued fraction method |
 | Number fields, class group, units | BSc | C-II Number Fields; O-B3.4 | 23 | – | ideals, cyclotomic | 0 of 7 | outline |  |
 | Local fields | MSc | P3 Local Fields | 34 | – | padic-analysis, local-global | 0 of 6 | outline |  |
@@ -110,8 +110,8 @@ How to read the columns is explained in [README.md](README.md).
 | First ordinary differential equations: separable, linear, oscillations | BSc | C-IA Differential Equations; M-18.03; O-M3 | 10 | – | exponential | 0 of 2 | outline | separation, integrating factor, first solutions, resonance; an inquiry of its own (physics thread) |
 | Existence, uniqueness, dependence on the start | BSc | C-IB Analysis II; O-A1 | 15 | contraction | – | 5 of 5 | written | how long a solution lives |
 | Boundary value problems, Sturm–Liouville, Green's functions | BSc | C-IB Methods; O-A6 | 2 | – | two-ends | 0 of 3 | outline | the general theory: Green's function, expansion in eigenfunctions, Frobenius's method, special functions |
-| Measure and Lebesgue integral | BSc | C-II Probability and Measure; O-A4; M-18.125 | 43 | – | measure, limit-integral, averages | 0 of 9 | outline |  |
-| Lp spaces, maximal function | MSc | O-B4.5; C-II Analysis of Functions | 26 | – | averages, limit-integral, multipliers | 0 of 9 | outline |  |
+| Measure and Lebesgue integral | BSc | C-II Probability and Measure; O-A4; M-18.125 | 43 | measure, limit-integral, averages | – | 3 of 15 | in part |  |
+| Lp spaces, maximal function | MSc | O-B4.5; C-II Analysis of Functions | 26 | averages, limit-integral | multipliers | 2 of 13 | in part |  |
 | Complex analysis: Cauchy, residues | BSc | C-IB Complex Analysis; O-A2.2 | 42 | holomorphic | residues, continuation, conformal, zeros | 1 of 23 | in part |  |
 | Laplace transform, inversion by contours | BSc | C-IB Complex Methods; O-ASO Integral Transforms; M-18.03 | 0 | – | to-algebra | 0 of 2 | outline without atoms | everything, though Watson's lemma is here |
 | Fourier series and transform | BSc | C-IB Methods; O-M5; O-C4.7; M-18.103 | 27 | fourier-series | fourier-converge, fourier-transform, uncertainty | 0 of 15 | in part |  |
@@ -139,8 +139,8 @@ How to read the columns is explained in [README.md](README.md).
 | Calculus of variations | BSc | C-IB Variational Principles; O-ASO Calculus of Variations | 10 | – | best-function, action | 0 of 5 | outline |  |
 | Optimal control, dynamic programming | MSc | O-C8.7 | 14 | – | control | 0 of 3 | outline | Bellman's equation, Hamilton–Jacobi–Bellman, random control |
 | Optimal transport and gradient flows | MSc | O-C4.9 | 0 | – | cheapest-heap | 0 of 3 | outline without atoms | everything |
-| Dynamical systems: phase plane, stability, bifurcation, chaos | BSc | C-II Dynamical Systems; O-B5.6; M-18.385 | 56 | fixed | plane-flow, interval, circle, symbols, hyperbolic-dyn | 0 of 22 | in part | centre manifolds and normal forms |
-| Ergodic theory | MSc | M-18.118 | 11 | return | ergodic, entropy-dyn | 0 of 13 | in part |  |
+| Dynamical systems: phase plane, stability, bifurcation, chaos | BSc | C-II Dynamical Systems; O-B5.6; M-18.385 | 56 | fixed, circle, symbols | plane-flow, interval, hyperbolic-dyn | 0 of 27 | in part | centre manifolds and normal forms |
+| Ergodic theory | MSc | M-18.118 | 11 | return, ergodic | entropy-dyn | 0 of 20 | in part |  |
 | Integrable systems, solitons | MSc | C-II Integrable Systems | 0 | – | solitons | 0 of 2 | outline without atoms | everything: Lax pairs, the Korteweg–de Vries equation, inverse scattering |
 
 ## Numerical mathematics and optimisation
@@ -188,7 +188,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Topological spaces, compactness, connectedness | BSc | C-IB Topological Spaces; O-A5 | 73 | opens, without-distance, gluing-spaces, compact, connected, convergence | – | 22 of 36 | in part |  |
 | Separation, metrisation, compactification | MSc | O-C1.3 | 28 | functions-enough, function-spaces | recognise | 0 of 16 | in part |  |
-| Fundamental group and covering spaces | BSc | C-II Algebraic Topology; O-B3.5 | 48 | loops-first | van-kampen, coverings | 0 of 14 | in part |  |
+| Fundamental group and covering spaces | BSc | C-II Algebraic Topology; O-B3.5 | 48 | loops-first, coverings | van-kampen | 0 of 18 | in part |  |
 | Classification of surfaces | BSc | C-IB Topological Spaces; O-B3.2 | 8 | – | surfaces, euler | 0 of 5 | outline |  |
 | Homology | BSc | C-II Algebraic Topology; O-C3.1 | 33 | – | homology, degree, fixed-hex, euler | 0 of 14 | outline |  |
 | Cohomology, products, duality | MSc | O-C3.1; P3 Algebraic Topology; M-18.905 | 10 | – | cohomology | 0 of 3 | outline | universal coefficients, Künneth's formula |
@@ -204,7 +204,7 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, triangle, rotations | – | 11 of 31 | in part |  |
-| Projective geometry, conics | BSc | O-A13 | 31 | projective | conics | 6 of 10 | in part |  |
+| Projective geometry, conics | BSc | O-A13 | 31 | projective, conics | – | 6 of 14 | in part |  |
 | Spherical and hyperbolic geometry | BSc | C-IB Geometry; O-B3.2 | 23 | circles | hyperbolic | 0 of 15 | in part |  |
 | Curves and surfaces in space | BSc | C-II Differential Geometry; O-B3.2; M-18.950 | 20 | – | curves, inside-surface | 0 of 7 | outline | minimal surfaces beyond soap films of revolution |
 | Manifolds, forms, de Rham cohomology | MSc | O-C3.3; P3 Differential Geometry; M-18.965 | 23 | – | manifolds | 0 of 4 | outline | the embedding theorem of Whitney |
@@ -224,8 +224,8 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Counting, generating functions, partitions | BSc | M-18.211; M-18.212 | 44 | count-first, generating, counting-means | partitions | 4 of 18 | in part |  |
-| Graphs: matchings, connectivity, planarity, colouring | BSc | C-II Graph Theory; O-B8.5 | 54 | graph-means, graphs-first, matching-c | colouring, planar, minors | 6 of 29 | in part |  |
-| Extremal and Ramsey theory | BSc | C-II Graph Theory; P3 Ramsey Theory; O-C8.3 | 25 | – | turan, ramsey | 0 of 7 | outline |  |
+| Graphs: matchings, connectivity, planarity, colouring | BSc | C-II Graph Theory; O-B8.5 | 54 | graph-means, graphs-first, matching-c, colouring | planar, minors | 6 of 33 | in part |  |
+| Extremal and Ramsey theory | BSc | C-II Graph Theory; P3 Ramsey Theory; O-C8.3 | 25 | ramsey | turan | 0 of 11 | in part |  |
 | Probabilistic method, random graphs | MSc | O-C8.4; P3 Probabilistic Combinatorics; M-18.226 | 19 | – | chance-exists, thresholds | 0 of 7 | outline |  |
 | Algebraic combinatorics: tableaux, symmetric functions | MSc | M-18.212; M-18.217 | 26 | – | tableaux, algebra-counts | 0 of 6 | outline | the ring of symmetric functions, Littlewood–Richardson |
 | Networks and epidemics on graphs | MSc | O-C5.4 | 12 | – | spectra | 0 of 3 | outline | random walks as centrality, communities, spreading |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 19 | 35 | 38 | 3 | 1 | 1 |
-| MSc | 79 | 0 | 13 | 54 | 8 | 0 | 4 |
+| BSc | 97 | 19 | 38 | 35 | 3 | 1 | 1 |
+| MSc | 79 | 0 | 15 | 52 | 8 | 0 | 4 |

@@ -7,7 +7,7 @@ mathematics: dev.ring.circle.gcd.odd-number/mathematics.yaml
 assumes: []
 ---
 
-To find the greatest common divisor of two things, one collects common factors until none is left. Let us do this in the ring $T$ of [all functions that can be written with real numbers, $\cos t$ and $\sin t$][^T], for
+To find the greatest common divisor of two things, one collects common factors until none is left. Let us do this in the ring $T$ of [all polynomials in $\cos t$ and $\sin t$ with real coefficients][^T], for
 
 $$\begin{aligned} f &= \sin t \cos t , \\ g &= \sin t\,(\cos t + \sin t - 1) . \end{aligned}$$
 
@@ -59,7 +59,7 @@ Factorisation is unique. So a divisor of $90$ has only the primes $2$, $3$ and $
 Let $R$ be an integral domain with unique factorisation. Let $p_1, \dots, p_n$ be irreducible elements, no two of which differ by a unit, and let $a = u\prod p_i^{e_i}$ and $b = v\prod p_i^{f_i}$ with units $u$ and $v$ and exponents $\ge 0$. Then $\prod p_i^{\min(e_i, f_i)}$ is a greatest common divisor of $a$ and $b$.
 :::
 
-So in $T$ unique factorisation must fail. Indeed the function $\sin t\cos t$ has two factorisations, as we saw at the beginning. All four factors have degree $1$, so they are irreducible. But if one allows complex coefficients, every ideal has one generator, and [factorisation becomes unique][^complex]. Let us go there and look back.
+So in $T$ unique factorisation must fail. Indeed we saw two different factorisations of $\sin t\cos t$ at the beginning. All four factors have degree $1$, so they are irreducible. But if one allows complex coefficients, every ideal has one generator, and [factorisation becomes unique][^complex]. Let us go there and look back.
 
 [^complex]: [Why does one generator for every ideal make factorisation unique?](/read/dev.ring.factors.pid-unique.two-halves)
 
@@ -67,7 +67,7 @@ So in $T$ unique factorisation must fail. Indeed the function $\sin t\cos t$ has
 
 ## A function is a list of points
 
-Put $u = e^{it}$. A sum $h = \sum c_ku^k$ with complex $c_k$, where $k$ may be negative, becomes a polynomial in $u$ if one multiplies it by a power of $u$. So it is a constant times a power of $u$ times factors $u - a$ with $a \ne 0$, if it is not $0$. We call these $a$ the [*zeros*][^order] of $h$, and count each as often as its factor occurs. The constants other than $0$ and the powers of $u$ are the units here. So up to units $h$ is a list of points of the plane without $0$.
+Put $u = e^{it}$. A sum $h = \sum c_ku^k$ with complex $c_k$, where $k$ may be negative, becomes a polynomial in $u$ if one multiplies it by a power of $u$. So it is a constant times a power of $u$ times factors $u - a$ with $a \ne 0$, if it is not $0$. We call these $a$ the [*zeros*][^order] of $h$, and count each as often as its factor occurs. The units are here the functions $cu^k$ with a constant $c \ne 0$ and an integer $k$. So up to units $h$ is a list of points of the plane without $0$.
 
 [^order]: For $t$ real, $u = e^{it}$ lies on the unit circle. So the zeros of $h$ as a function of $t$ are only those zeros $a$ that lie on the circle.
 
@@ -94,9 +94,9 @@ Conversely, each list of $2n$ numbers with these properties belongs to a functio
 That the number is even one can also understand without complex numbers. When $t$ has gone once around, the function is back at its old value, so it has changed its sign an even number of times. And it changes its sign exactly at those zeros that occur an odd number of times. So there is an even number of these, and the others add an even number, too.
 
 :::pause
-Let $f, g \ne 0$ be in $T$, and let each zero of $f$ occur in $g$ at least as often. Then $g = hf$ with a complex function $h$. Why is $h$ in $T$?
+Let $f, g \ne 0$ be in $T$, and let each zero of $f$ occur in $g$ at least as often. Cancel the factors of $f$ in $g$. This gives $g = hf$, where $h = \sum c_ku^k$ has complex coefficients. Why is $h$ in $T$?
 +++
-$h^*f = h^*f^* = (hf)^* = g^* = g = hf$. Cancel $f \ne 0$: we get $h^* = h$. In $h = \sum c_ku^k$ this says that $c_{-k}$ is the conjugate of $c_k$. So $c_ku^k + c_{-k}u^{-k}$ is $a \cos kt + b \sin kt$ with real $a$ and $b$ for $k \ge 1$, and $c_0$ is real. Hence $h$ is in $T$.
+$h^*f = h^*f^* = (hf)^* = g^* = g = hf$. Cancel $f \ne 0$: we get $h^* = h$. For the coefficients of $h$ this says that $c_{-k}$ is the conjugate of $c_k$. So $c_ku^k + c_{-k}u^{-k}$ is $a \cos kt + b \sin kt$ with real $a$ and $b$ for $k \ge 1$, and $c_0$ is real. Hence $h$ is in $T$.
 :::
 
 For the converse in the box one has to find a function for every list. Two points $e^{i\alpha}$ and $e^{i\beta}$ of the circle belong to $\cos\tfrac{\alpha - \beta}2 - \cos\bigl(t - \tfrac{\alpha + \beta}2\bigr)$, the function of [the line through them][^chord], or of the tangent if they are equal. A pair $a, 1/\bar a$ belongs to $1 + a\bar a - \bar au - au^{-1}$. Every list is made of such pairs, and one multiplies their functions.
@@ -113,7 +113,7 @@ Now return to $f = \sin t\cos t$ and $g = \sin t\,(\cos t + \sin t - 1)$. All th
 :::pause
 Which lists of points belong to common divisors of $f$ and $g$? Is there one that contains all the others?
 +++
-The list must be a part of the common list $0, \tfrac\pi2, \pi$, and it must have an even number of points. So it is empty, or it consists of two of the three points. The empty one belongs to the constants, and the three pairs belong to $\sin t$, $\cos t + \sin t - 1$ and $1 + \cos t - \sin t$. None of the three pairs contains the others. So there are three common divisors that cannot be enlarged, and no greatest one.
+The list must be a part of the common list $0, \tfrac\pi2, \pi$, and it must have an even number of points. So it is empty, or it consists of two of the three points. The empty one belongs to the constants, and the three pairs belong to $\sin t$, $\cos t + \sin t - 1$ and $1 + \cos t - \sin t$. None of the three pairs contains the others. So up to constant factors there are three common divisors that cannot be enlarged, and there is no greatest one.
 :::
 
 This is the reason: *three points are common, a common divisor can take only two of them, and it matters which one is left out.*
@@ -129,7 +129,7 @@ Let $f, g \ne 0$ be in $T$, and let $m$ be the number of their common zeros on t
 :::pause
 Prove the third statement. *Hint:* a greatest common divisor would belong to a list that contains the lists of all common divisors. Which point is missing in it?
 +++
-Common divisors belong to the parts of the common list that contain with each $a$ outside the circle also $1/\bar a$, and that have an even number of points on the circle. Suppose that one such part $E$ contains all the others. Since $m$ is odd, one point $p$ of the circle occurs in $E$ less often than in the common list. There is a common zero $q \ne p$ on the circle. Take the common list without one copy of $q$. This has an even number of points on the circle, and it contains $p$ as often as the common list. So it is not contained in $E$, a contradiction.
+Common divisors belong to the parts of the common list in which $a$ and $1/\bar a$ occur equally often for each $a$ off the circle, and that have an even number of points on the circle. Suppose that one such part $E$ contains all the others. Since $m$ is odd, one point $p$ of the circle occurs in $E$ less often than in the common list. There is a common zero $q \ne p$ on the circle. Take the common list without one copy of $q$. This has an even number of points on the circle, and it contains $p$ as often as the common list. So it is not contained in $E$, a contradiction.
 :::
 
 In the first case one can take the whole common list. In the second one leaves out one copy of the only point there is. Every other allowed part is contained in what remains.
@@ -175,7 +175,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A greatest common divisor is a common divisor that all common divisors divide. In an integral domain two elements may have none.
 - If factorisation is unique, take the smaller exponents.
-- A function in $T$ other than $0$ is known up to a constant by its complex zeros, each counted as often as it occurs. Those outside the circle come in pairs $a, 1/\bar a$, and the number of those on the circle is even.
+- A function in $T$ other than $0$ is known up to a constant by its complex zeros, each counted as often as it occurs. Those off the circle come in pairs $a, 1/\bar a$, and the number of those on the circle is even.
 - Two functions in $T$ other than $0$ have no greatest common divisor exactly if the number of their common zeros on the circle, each counted with the smaller multiplicity, is odd and these are not all at one point.
 - A greatest common divisor of $f$ and $g$ need not be a combination $xf + yg$.
 :::

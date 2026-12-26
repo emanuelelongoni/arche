@@ -8,7 +8,7 @@ mathematics: dev.lin.numeric.eigenvalues.where-the-error-points/mathematics.yaml
 assumes: []
 ---
 
-Here is a matrix that ruins the solution of a system by enlarging every error:
+Here is a matrix that ruins the solution of a system, because it can enlarge an error very much:
 
 $$A = \begin{pmatrix} 1 & 0.99 \\ 0.99 & 1 \end{pmatrix}.$$
 
@@ -63,7 +63,7 @@ If $x_0$ is not in the image of $A - \lambda I$, the lines through $x_k$ converg
 
 That is what happened at the beginning, with $\mu = 0$. The wrong part shrinks by $\frac{0.01}{1.99} = \frac{1}{199}$ in each step.
 
-But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu I$ then has nearly no inverse, and solving with it enlarges every error. It does. And for a symmetric matrix it enlarges an error most [in the direction of the eigenvector that we want][^harmless]. We only want to know the line, so an error along it does no harm.
+But is it not foolish to take $\mu$ close to an eigenvalue? The matrix $A - \mu I$ then has nearly no inverse, and solving with it can enlarge errors enormously. And it does. But for a symmetric matrix it enlarges an error most [in the direction of the eigenvector that we want][^harmless]. We only want to know the line, so an error along it does no harm.
 
 [^harmless]: For a symmetric matrix the largest stretching of $(A - \mu I)^{-1}$ is $\frac{1}{|\lambda - \mu|}$, and it is reached on the eigenvectors for an eigenvalue nearest to $\mu$.
 
@@ -84,7 +84,7 @@ Here is the recipe that comes out of this idea. It looks too simple to do anythi
 
 $$A_1 = A, \quad A_k = Q_kR_k, \quad A_{k+1} = R_kQ_k .$$
 
-Try it with $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, whose eigenvalues are $3$ and $1$. The next matrices are
+Try it with $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, whose eigenvalues are $3$ and $1$, and take $R_k$ with a positive diagonal each time. The next matrices are, rounded,
 
 $$\begin{gathered} \begin{pmatrix} 2.8 & 0.6 \\ 0.6 & 1.2 \end{pmatrix}, \quad \begin{pmatrix} 2.976 & 0.220 \\ 0.220 & 1.024 \end{pmatrix}, \\ \begin{pmatrix} 2.997 & 0.074 \\ 0.074 & 1.003 \end{pmatrix}. \end{gathered}$$
 
@@ -134,7 +134,7 @@ One learns to find eigenvalues as the zeros of the characteristic polynomial. Fo
 
 $$13.07, \quad 13.91, \quad 15.08 .$$
 
-The coefficients are rounded in the sixteenth digit. But the coefficient of $t^{19}$ is $-210$, and if it changes by a tiny $\varepsilon$, the zero $16$ moves by about [$2.4 \cdot 10^9\,\varepsilon$][^rate].
+The coefficients are rounded in the sixteenth digit. But the coefficient of $t^{19}$ is $-210$, and if it changes by a tiny $\varepsilon$, the zero $16$ moves a distance of about [$2.4 \cdot 10^9\,|\varepsilon|$][^rate].
 
 [^rate]: If $P(z) = 0$ and one adds $\varepsilon t^{19}$ to $P$, the zero moves by about $-\frac{z^{19}}{P'(z)}\,\varepsilon$. For $z = 16$ the denominator is $15! \cdot 4!$, which is small beside $16^{19}$.
 

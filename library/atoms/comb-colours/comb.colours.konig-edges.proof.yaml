@@ -1,0 +1,51 @@
+id: comb.colours.konig-edges.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: Exchange two colours along a path
+gist: If no colour is free at both ends of a new edge, exchange two colours along a path from the one end, which
+  cannot arrive at the other.
+body: |-
+  *The argument*
+
+  Use induction on the number of edges. Let $uv$ be an edge, and let all other edges be coloured in the required way.
+
+  *Step 1.* Some colour $c$ is missing at $u$, and some colour $d$ is missing at $v$. Without $uv$ each of the two vertices has at most $\Delta-1$ edges. If $c$ is also missing at $v$, give $uv$ the colour $c$. So let $c$ occur at $v$.
+
+  *Step 2.* Exchanging $c$ and $d$ on a suitable set of edges makes $c$ missing at $v$. Each vertex has at most one edge of the colour $c$ and at most one of the colour $d$. So the edges of each colour are a matching, and by [[comb.matchings.exchange]] the edges with these two colours form paths and cycles. The one that contains $v$ is a path $W$ that begins at $v$, because $d$ is missing there, and its first edge has the colour $c$. Exchange $c$ and $d$ on $W$. The colouring is still correct, and $c$ is missing at $v$.
+
+  *Step 3.* The vertex $u$ does not lie on $W$, so $c$ is still missing there, and $uv$ can get the colour $c$. Suppose that $u$ lies on $W$. Since $c$ is missing at $u$, it is the other end of $W$, and the last edge has the colour $d$. The colours alternate from $c$ to $d$, so $W$ has an even number of edges. Then $u$ and $v$ are on the same side. But they are joined by an edge. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.konig-edges
+requires:
+- atom: comb.matchings.exchange
+  capability: apply
+  reason: The edges of two colours form paths and cycles.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some colour $c$ is missing at $u$, and some colour $d$ is missing at $v$.
+  title: Two free colours
+- id: s2
+  output: Exchanging $c$ and $d$ on a suitable set of edges makes $c$ missing at $v$.
+  title: The path
+  after:
+  - s1
+- id: s3
+  output: The vertex $u$ does not lie on $W$, so $c$ is still missing there, and $uv$ can get the colour $c$.
+  title: The other end
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Rounds.lean
+  declaration: Arche.Lessons.Next.N7Colours.Rounds.konig_edges
+  scope: 'The full statement for a finite graph with a side for each vertex: a colouring of the edges by Fin D.
+    The proof removes one edge at a time (induction along proper subgraphs), finds the colours c and d by counting,
+    exchanges them on the alternating way W from v, and excludes u from W by parity. That W does not return to a
+    vertex and contains every edge of the two colours at its vertices is proved directly from the alternation, instead
+    of quoting that the edges form paths and cycles.'

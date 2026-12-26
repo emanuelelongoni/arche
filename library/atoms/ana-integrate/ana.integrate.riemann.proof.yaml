@@ -1,0 +1,71 @@
+id: ana.integrate.riemann.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: Squeeze the function between steps
+gist: Lower and upper sums are integrals of step functions, and the limits of these enclose the function.
+body: |-
+  *The idea*
+
+  A lower sum is the integral of a step function below $f$, and an upper sum of one above. If the sums come together, so do the step functions, except on a set of measure $0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose partitions $P_1,P_2,\ldots$ of $[a,b]$, each with all points of the one before, such that the upper sum minus the lower sum tends to $0$. On the open pieces of $P_n$ let $l_n$ be the greatest lower bound and $u_n$ the least upper bound of $f$ on the closed piece, and let $l_n=u_n=f$ at the finitely many points of $P_n$. Outside the countable set $D$ of all points of partitions $l_1\le l_2\le\cdots\le f\le\cdots\le u_2\le u_1$. The integrals of $l_n$ and $u_n$ are the lower and the upper sum of $P_n$, as finitely many points have the measure $0$. Let $l=\lim l_n$ and $u=\lim u_n$ outside $D$, and $l=u=f$ on $D$. By [[ana.measure.monotone]] for $l_n-l_1$ and $u_1-u_n$, $\int l\,d\lambda$ and $\int u\,d\lambda$ are the limits of the lower and the upper sums. So both are the Riemann integral, and $\int(u-l)\,d\lambda=0$. Then $\lambda(\{u-l>\frac1m\})=0$ for every $m$, so $u=l$ outside a set $N$ of measure $0$. Outside $N$ we have $f=l$. So $\{f>t\}$ and $\{l>t\}$ differ only by a subset of $N$, and such a set is measurable. So $f$ is measurable and $\int f\,d\lambda=\int l\,d\lambda$.
+
+  *Step 2.* Part (b) holds. The functions $f1_{[0,m]}$ increase to $f$. Use (a) and [[ana.measure.monotone]].
+
+  *Step 3.* Part (c) holds. Let $F$ be the set of [[ana.length.dust]]. Then $\int1_F\,d\lambda=\lambda(F)=\frac12$. Let $g$ be a function on $[0,1]$ with $g=1_F$ outside a set $N$ of measure $0$. Take a partition of $[0,1]$ into pieces of positive length. The complement of $F$ is open, and it meets the inside of each piece. So in each piece it contains an interval of positive length, and this has a point outside $N$, where $g=0$. So every lower sum of $g$ is at most $0$. The pieces that contain a point of $F\setminus N$ cover $F\setminus N$, so they have together at least the length $\frac12$, and on each $g$ has the value $1$ somewhere. If $g$ were Riemann integrable, its integral would be at most $0$, and by (a) it is $\int1_F\,d\lambda=\frac12$. $\blacksquare$
+
+  *Remarks*
+
+  In (b) the function must not be negative. The limit of $\int_0^m\frac{\sin x}x\,dx$ exists, although $\int_0^\infty\bigl|\frac{\sin x}x\bigr|\,dx=\infty$. So the function is not integrable in the new sense.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.riemann
+requires:
+- atom: ana.integrate.riemann
+  capability: read
+  reason: Know the claims.
+- atom: ana.length.dust
+  capability: apply
+  reason: Use a closed set of positive length without intervals.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Find the integrals of the limits of step functions.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: Integrate differences of step functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Between two rows of steps
+- id: s2
+  output: Part (b) holds.
+  title: Growing intervals
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: A function that only the new integral reaches
+  after:
+  - s1
+hypotheses:
+- hypothesis: f is bounded
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaIntegrateAnalysis1/Riemann.lean
+  declaration: Arche.Lessons.Astra.AnaIntegrateAnalysis1.Riemann.riemann
+  scope: Completed measurability and Darboux agreement, nonnegative half-line limit including infinity, and the
+    half-measure example under all null modifications. Uses countable envelopes of half-open step bounds and constructs
+    a closed dust by covering rationals and cutting to length one half. Omits the sine remark.

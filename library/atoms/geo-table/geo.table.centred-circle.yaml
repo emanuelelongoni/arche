@@ -1,0 +1,27 @@
+id: geo.table.centred-circle
+kind: statement
+cluster: geo-table
+status: draft
+title: An ellipse in a circle with the same centre
+gist: Between a circle and an ellipse with one centre triangles fit exactly if the radius is the sum of the half
+  axes, and quadrilaterals exactly if it is half the diagonal of the box.
+body: |-
+  Let $D$ be the ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $a>b>0$, and let $S$ be the circle with the centre $0$ and the radius $R>a$. Let $T\colon S\to S$ be the map of [[geo.conics.poncelet]].
+
+  (a) $T^3$ is the identity if and only if $R=a+b$.
+
+  (b) $T^4$ is the identity if and only if $R^2=a^2+b^2$.
+
+  For $a=4$ and $b=3$ these are the radii $7$ and $5$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.poncelet
+  capability: read
+  reason: It defines the chain of tangents and says that closing does not depend on the first point.
+relations:
+- relation: illuminates
+  target: geo.conics.poncelet
+  reason: Two cases in which one can decide by one drawing.

@@ -20,11 +20,11 @@ body: |-
   $$g=(a+b-ab)(1-a+ac)=a+b-ab-a^2+a^2c-ab+a^2b+abc-a^2bc.$$
   Replace $a^2$ by $a$. Then $a-a$, $abc-abc$ and one of the two terms $-ab$ against $ab$ cancel, and $b-ab+ac$ is left. Its value is $\frac12-\frac14+\frac14=\frac12$, and four of the eight choices make both clauses true. For $g$ each of the two factors has the value $\frac34$.
 
-  *Step 4.* A fast method for the value of $f$ in the middle would give $\mathbf P=\mathbf{NP}$. For a list of clauses in which no variable occurs twice in one clause, $g$ is $1$ at the choices that make all clauses true and $0$ at the others. So $f(\frac12,\ldots,\frac12)=\frac N{2^n}$, and this is $0$ exactly if there is no solution. Repeated literals and clauses with a variable and its negation can be removed first without changing the set of solutions. So SAT would be in $\mathbf P$, and SAT is NP-complete. $\blacksquare$
+  *Step 4.* A fast method for the value of $f$ in the middle would give $\mathbf P=\mathbf{NP}$. For a list of clauses in which no variable occurs twice in one clause, $g$ is $1$ at the choices that make all clauses true and $0$ at the others. So $f(\frac12,\ldots,\frac12)=\frac N{2^n}$, and this is $0$ exactly if there is no solution. Repeated literals and clauses with a variable and its negation can be removed first without changing the set of solutions. If no clause is left, every choice is a solution. So SAT would be in $\mathbf P$, and SAT is NP-complete. $\blacksquare$
 
   *Remarks*
 
-  The value of $g$ in the middle can be calculated quickly from the clauses, but it says nothing on the number of solutions. The conversation in [[logic.interactive.counting]] works with $g$, and it has to ask about other numbers than $0$ and $1$.
+  The value of $g$ in the middle can be calculated quickly from the clauses, but it does not determine the number of solutions. For the clauses "$a$", "$b$" and for the clauses "$a$", "not $a$" it is $\frac14$, with one solution and with none. The conversation in [[logic.interactive.counting]] works with $g$, and it has to ask about other numbers than $0$ and $1$.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -61,3 +61,13 @@ steps:
   title: What a fast way would give
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Convince/Straighten.lean
+  declaration: Arche.Lessons.Next.N13Convince.Straighten.straighten
+  scope: 'All four parts, for polynomials over ℚ in n variables, where f is defined by replacing each exponent k
+    ≥ 1 by 1 in every term. As in the prose: x^k = x at 0 and 1, the mean of two values for one variable after the
+    other, the example multiplied out in nine terms, and N/2^n, which is 0 exactly if there is no solution. In (d)
+    the polynomial-time method is a function computed by a finite stack machine that writes the value as a fraction
+    of two binary numbers for all lists of clauses with at least one variable and none twice in a clause; the clauses
+    are cleaned first, so SAT is in P, and P = NP follows from the certificate of logic.complexity.cook-levin, which
+    the prose cites. The remarks on g are not formalised.'

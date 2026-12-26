@@ -8,7 +8,7 @@ gist: Turns leave the difference of two colours modulo 3 unchanged, and only the
 body: |-
   *The answer*
 
-  The conversation convinces as before, but it gives the colouring away. Only the uniform choice among all six renamings makes all looks alike.
+  The conversation convinces as before, but if the graph is connected, it gives the colouring away up to a turn. Only the uniform choice among all six renamings makes all looks alike.
 
   *The argument*
 
@@ -43,3 +43,12 @@ steps:
 - id: s3
   output: If all pairs $(\pi(i),\pi(j))$ with $i\ne j$ have the same distribution, then $\pi$ is uniform.
   title: Only the uniform choice
+lean:
+  path: lean/Arche/Lessons/Next/N13Convince/TurnedColours.lean
+  declaration: Arche.Lessons.Next.N13Convince.TurnedColours.turned_colours
+  scope: All three parts, with the colours 0, 1, 2 modulo 3 and the boxes and rounds of the certificate of logic.interactive.three-colouring.
+    (a) is proved for the prover who draws one of the three turns uniformly, with any map from the vertices to the
+    colours in each round, and for every prover with any random choices, from the bound for one round there; a true
+    claim is still accepted with certainty. (b) The colouring that is written down is a function of the opened pairs
+    alone, by adding differences along a path from x₀, and it is κ after the turn by 1 - κ(x₀); the paths are chosen
+    by the axiom of choice, so no algorithm is stated. (c) follows the prose with the permutation ρ.

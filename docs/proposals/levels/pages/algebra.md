@@ -317,7 +317,7 @@ What a construction loses, and how to keep account of it.
 ### In how many ways can two modules be stuck together?
 
 1. **What does a pair of extensions add up to?** 3 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [May one choose an element that is not there?](categories.md#factorise) · [Into which objects can every arrow be continued?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
+   - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
 2. **What do Tor and Ext continue?** 12 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact)
 3. **What is common to extensions of modules and of groups?** *(bridge)* 5 atoms.
@@ -343,7 +343,7 @@ What a construction loses, and how to keep account of it.
 2. **How is a total complex read by its rows?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does dividing out the kernel leave?](groups.md#homs) · [Which subgroups are kernels?](groups.md#homs) · [How do the cosets form a group?](groups.md#quotient-group)
 3. **What remains of complexes when only their homology counts?** 4 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [May one choose an element that is not there?](categories.md#factorise) · [Into which objects can every arrow be continued?](categories.md#factorise) · [What may be checked near each point?](rings.md#local)
+   - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What may be checked near each point?](rings.md#local)
 
 <a id="spectral-sequences"></a>
 
@@ -374,7 +374,7 @@ Modules as diagrams of vector spaces.
 ### Is the decomposition into indecomposable pieces unique?
 
 1. **Why are local endomorphism rings enough?** 6 atoms.
-   - *Needs, traced:* [May one choose an element that is not there?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise)
+   - *Needs, traced:* [What is needed to do linear algebra without vectors?](categories.md#factorise)
 
 <a id="morita"></a>
 

@@ -77,3 +77,28 @@ lemma unbounded (hw : 0 < w) (B : ℝ) : ∃ t > 0, B < resonant w t := by
   rw [peak hw k, lt_div_iff₀ (by positivity), lt_div_iff₀ (by positivity)]
   rw [div_lt_iff₀ pi_pos] at hk
   linarith [pi_pos]
+
+theorem certificate (hw : 0 < w) (ho : 0 < ω) :
+    (ω ≠ w →
+      (∀ x, Solves w 0 0 (drive ω) x ↔ x = regular w ω) ∧
+      ∀ t, |regular w ω t| ≤ 2 / |w^2 - ω^2|) ∧
+    (ω = w →
+      (∀ x, Solves w 0 0 (drive ω) x ↔ x = resonant w) ∧
+      (∀ k : ℕ, let t := (4*(k:ℝ)+1)*π/(2*w)
+                resonant w t = t/(2*w)) ∧
+      ∀ B : ℝ, ∃ t > 0, B < resonant w t) := by
+  constructor
+  · intro hn
+    have h := regular_solution hw ho hn
+    refine ⟨fun x => ⟨unique hw h,fun he => he.symm ▸ h⟩,fun t => ?_⟩
+    rw [regular, abs_div]
+    refine div_le_div_of_nonneg_right ?_ (abs_nonneg _)
+    apply abs_le.mpr
+    constructor <;> linarith [neg_one_le_cos (ω*t),cos_le_one (ω*t),neg_one_le_cos (w*t),cos_le_one (w*t)]
+  · intro heq
+    subst ω
+    have h := resonant_solution hw
+    exact ⟨fun x => ⟨unique hw h,fun he => he.symm ▸ h⟩,peak hw,unbounded hw⟩
+
+end
+end Arche.Lessons.Astra.AnaRates1.Push

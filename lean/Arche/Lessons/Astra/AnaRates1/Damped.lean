@@ -156,3 +156,59 @@ private lemma forced {c p w d : ℝ} (hcos : cos d = R c p w * (p^2-w^2))
   have h := turn k (k*A) t
   rw [eq, Complex.sub_re, Complex.sub_re, et, Complex.re_ofReal_mul, Complex.re_ofReal_mul] at h
   exact h
+
+private lemma forget {c p w : ℝ} (hc : 0 < c) (hp : 0 < p) {x y : ℝ → ℝ}
+    (hx : Sol c p w x) (hy : Sol c p w y) :
+    Tendsto (fun t => x t - y t) atTop (𝓝 0) := by
+  obtain ⟨v,hv⟩ := hx
+  obtain ⟨z,hz⟩ := hy
+  obtain ⟨a,b,ha,hb,hs,hm⟩ := roots hc hp
+  have h := homogeneous (fun t => ↑(x t-y t)) (fun t => ↑(v t-z t)) a b ha hb (fun t => by
+    refine ⟨((hv t).1.sub (hz t).1).ofReal_comp, ?_⟩
+    convert ((hv t).2.sub (hz t).2).ofReal_comp using 1
+    rw [hs, hm]
+    push_cast
+    ring)
+  simpa [Function.comp_def] using (Complex.continuous_re.tendsto 0).comp h
+
+private lemma smaller {c p x y : ℝ} (hc : 0 < c) (hx : 0 < x)
+    (h : (x^2-(p^2-2*c^2))^2 < (y^2-(p^2-2*c^2))^2) :
+    R c p y < R c p x := by
+  unfold R
+  apply one_div_lt_one_div_of_lt (by positivity)
+  exact Real.sqrt_lt_sqrt (by positivity) (by linarith)
+
+theorem certificate {c p w : ℝ} (hc : 0 < c) (hp : 0 < p) (hw : 0 < w) :
+    (∃! d : ℝ, d ∈ Set.Ioo 0 π ∧ cos d = R c p w * (p^2-w^2) ∧ sin d = 2*c*w*R c p w) ∧
+    (∀ d : ℝ, cos d = R c p w * (p^2-w^2) → sin d = 2*c*w*R c p w →
+      Sol c p w (fun t => R c p w * cos (w*t-d)) ∧
+      ∀ x, Sol c p w x → Tendsto (fun t => x t - R c p w * cos (w*t-d)) atTop (𝓝 0)) ∧
+    (2*c^2 < p^2 →
+      let q := √(p^2 - 2*c^2)
+      0 < q ∧ R c p q = 1/(2*c*√(p^2-c^2)) ∧
+        ∀ s : ℝ, 0 < s → s ≠ q → R c p s < R c p q) ∧
+    (p^2 ≤ 2*c^2 → StrictAntiOn (R c p) (Set.Ioi 0)) := by
+  refine ⟨phase hc hw, ?_, ?_, ?_⟩
+  · intro d hd hs
+    exact ⟨forced hd hs, fun _ hx => forget hc hp hx (forced hd hs)⟩
+  · intro h q
+    have hq : 0 < q := Real.sqrt_pos.mpr (by linarith)
+    have hq2 : q^2 = p^2-2*c^2 := sq_sqrt (by linarith)
+    refine ⟨hq, ?_, ?_⟩
+    · unfold R
+      rw [hq2, show (p^2-(p^2-2*c^2))^2+4*c^2*(p^2-2*c^2) = (2*c)^2*(p^2-c^2) by ring,
+        Real.sqrt_mul (sq_nonneg _), sqrt_sq (by positivity)]
+    · intro s hs hne
+      apply smaller hc hq
+      rw [hq2, sub_self, zero_pow (by decide : 2 ≠ 0)]
+      exact sq_pos_of_ne_zero (by
+        intro he
+        apply hne
+        nlinarith)
+  · intro h x hx y _ hxy
+    change 0 < x at hx
+    apply smaller hc hx
+    apply pow_lt_pow_left₀ (by nlinarith) (by nlinarith) (by decide)
+
+end
+end Arche.Lessons.Astra.AnaRates1.Damped

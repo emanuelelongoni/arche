@@ -45,7 +45,7 @@ theorem certificate {J : Set ℝ} {f : ℝ → ℝ} {p : ℝ} (j : OrdConnected 
         exact inv_pos.mpr (pos y (interior_subset hy))).injOn
     · exact (strictAntiOn_of_deriv_neg j.convex c fun y hy => by
         rw [(d y (interior_subset hy)).deriv]
-        exact inv_neg.mpr (neg y (interior_subset hy))).injOn
+        exact inv_neg_iff.mpr (neg y (interior_subset hy))).injOn
   have mp (y) (hy : y ∈ J) : map G (𝓝 y) = 𝓝 (G y) := by
     have ds : HasStrictDerivAt G (f y)⁻¹ y :=
       hasStrictDerivAt_of_hasDerivAt_of_continuousAt
@@ -90,7 +90,7 @@ theorem certificate {J : Set ℝ} {f : ℝ → ℝ} {p : ℝ} (j : OrdConnected 
     exact (l (my ht)).symm.trans (congrArg x (eq ht))
   · intro q hq
     refine ⟨by rw [zero_add,l hq],fun t ht => ?_⟩
-    simpa using (dx _ ht).comp t ((hasDerivAt_id' t).add_const (G q))
+    simpa [Function.comp_def] using (dx _ ht).comp t ((hasDerivAt_id' t).add_const (G q))
 
 end
 

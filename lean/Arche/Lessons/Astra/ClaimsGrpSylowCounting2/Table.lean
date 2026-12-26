@@ -63,7 +63,7 @@ private theorem cover {G : Type*} [Group G] [Finite G] (s : Finset G)
   have card (S : Sylow 2 G) : (t S).card = c := by
     rw [← hc S]
     unfold t
-    rw [← Set.ncard_eq_toFinset_card, Set.ncard_eq_nat_card]
+    rw [← Set.ncard_eq_toFinset_card]
     rfl
   exact (Finset.card_le_card sub).trans (Finset.card_biUnion_le.trans
     (by simp [card, Nat.card_eq_fintype_card]))
@@ -77,7 +77,14 @@ private theorem symm_two (n : ℕ) (hn : n = 4 ∨ n = 5) :
     Nat.card (Sylow 2 (Perm (Fin n))) = n.factorial / 8 := by
   have hc (S : Sylow 2 (Perm (Fin n))) : Nat.card S = 8 := by
     rw [Sylow.card_eq_multiplicity, Nat.card_perm, Nat.card_fin]
-    rcases hn with rfl|rfl <;> decide
+    have he : n.factorial.factorization 2 = 3 := by
+      apply le_antisymm
+      · apply Nat.le_of_lt_succ
+        rw [← not_le, ← Nat.prime_two.pow_dvd_iff_le_factorization (Nat.factorial_ne_zero n)]
+        rcases hn with rfl|rfl <;> decide
+      · rw [← Nat.prime_two.pow_dvd_iff_le_factorization (Nat.factorial_ne_zero n)]
+        rcases hn with rfl|rfl <;> decide
+    rw [he]; decide
   let a := Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = {4}
   let b := Finset.univ.filter fun g : Perm (Fin n) => g.cycleType = {2,2}
   have dis : Disjoint a b := by
@@ -89,6 +96,7 @@ private theorem symm_two (n : ℕ) (hn : n = 4 ∨ n = 5) :
     rcases Finset.mem_union.mp hg with h | h
     · refine ⟨2, ?_⟩
       rw [← lcm_cycleType, (Finset.mem_filter.mp h).2, Multiset.lcm_singleton, normalize_eq]
+      decide
     · exact ⟨1, double g (Finset.mem_filter.mp h).2⟩) 8 hc
   rw [Finset.card_union_of_disjoint dis] at bound
   unfold a b at bound
@@ -115,7 +123,7 @@ private theorem alt_upper : Nat.card (Sylow 2 (alternatingGroup (Fin 5))) ≤ 5 
   have h (S : Sylow 2 (alternatingGroup (Fin 5))) :=
     S.isPGroup.nonempty_fixed_point_of_prime_not_dvd_card (Fin 5) (by rw [Nat.card_fin]; decide)
   choose f hf using h
-  rw [← Nat.card_fin 5]
+  conv_rhs => rw [← Nat.card_fin 5]
   apply Nat.card_le_card_of_injective f
   intro S T e
   let s := Finset.univ.erase (f S)
@@ -139,3 +147,28 @@ private theorem alt_upper : Nat.card (Sylow 2 (alternatingGroup (Fin 5))) ≤ 5 
   rw [Sylow.ext_iff] at he ⊢
   exact (Subgroup.map_comap_eq_self (le S rfl)).symm.trans
     ((congrArg (Subgroup.map j) he).trans (Subgroup.map_comap_eq_self (le T e.symm)))
+
+private theorem alt_five_two : Nat.card (Sylow 2 (alternatingGroup (Fin 5))) = 5 := by
+  let b := Finset.univ.filter fun g : alternatingGroup (Fin 5) => g.val.cycleType = {2,2}
+  have bound := cover b (by
+    intro g hg
+    refine ⟨1, ?_⟩
+    simpa using double g.val (Finset.mem_filter.mp hg).2) 4 (by
+      intro S
+      rw [Sylow.card_eq_multiplicity, nat_card_alternatingGroup, Nat.card_fin]
+      have he : Nat.factorization 60 2 = 2 := by
+        apply le_antisymm
+        · apply Nat.le_of_lt_succ
+          rw [← not_le, ← Nat.prime_two.pow_dvd_iff_le_factorization (by decide : 60 ≠ 0)]
+          decide
+        · rw [← Nat.prime_two.pow_dvd_iff_le_factorization (by decide : 60 ≠ 0)]
+          decide
+      change 2 ^ Nat.factorization 60 2 = 4
+      rw [he]; decide)
+  unfold b at bound
+  rw [AlternatingGroup.card_of_cycleType, Fintype.card_fin] at bound
+  have up := alt_upper
+  have odd := card_sylow_modEq_one 2 (alternatingGroup (Fin 5))
+  unfold Nat.ModEq at odd
+  change 15 ≤ Nat.card (Sylow 2 (alternatingGroup (Fin 5))) * 4 at bound
+  omega

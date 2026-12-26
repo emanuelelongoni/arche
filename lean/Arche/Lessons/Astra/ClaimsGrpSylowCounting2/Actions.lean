@@ -16,10 +16,10 @@ theorem only_one_stays (S R : Sylow p G) (h : ∀ s : S, (s : G) • R = R) : R 
 
 theorem one_orbit (S : Sylow p G) :
     orbit G S = Set.univ ∧
-    Nat.card (Sylow p G) = Nat.card G / Nat.card (normalizer S) ∧
+    Nat.card (Sylow p G) = Nat.card G / Nat.card (normalizer (S : Set G)) ∧
     Nat.card (Sylow p G) ∣ Nat.card G / Nat.card S := by
   have full : orbit G S = Set.univ := S.orbit_eq_top
-  have count : Nat.card (Sylow p G) = (normalizer S).index := by
+  have count : Nat.card (Sylow p G) = (normalizer (S : Set G)).index := by
     rw [← S.stabilizer_eq_normalizer, index_eq_card,
         ← Nat.card_congr (orbitEquivQuotientStabilizer G S), full]
     exact Nat.card_congr (Equiv.Set.univ _).symm
@@ -28,17 +28,17 @@ theorem one_orbit (S : Sylow p G) :
   exact index_dvd_of_le le_normalizer
 
 theorem fixed_cosets {j : ℕ} (H : Subgroup G) (h : Nat.card H = p ^ j) :
-    (∀ g : G, (g : G ⧸ H) ∈ fixedPoints H (G ⧸ H) ↔ g ∈ normalizer H) ∧
-    Nat.card (normalizer H) / Nat.card H ≡ Nat.card G / Nat.card H [MOD p] ∧
-    (p ∣ Nat.card G / Nat.card H → H < normalizer H) := by
-  have count : Nat.card (normalizer H) / Nat.card H = H.relIndex (normalizer H) := by
-    have e := H.relIndex_mul_card (normalizer H)
+    (∀ g : G, (g : G ⧸ H) ∈ fixedPoints H (G ⧸ H) ↔ g ∈ normalizer (H : Set G)) ∧
+    Nat.card (normalizer (H : Set G)) / Nat.card H ≡ Nat.card G / Nat.card H [MOD p] ∧
+    (p ∣ Nat.card G / Nat.card H → H < normalizer (H : Set G)) := by
+  have count : Nat.card (normalizer (H : Set G)) / Nat.card H = H.relIndex (normalizer (H : Set G)) := by
+    have e := H.relIndex_mul_card (normalizer (H : Set G))
     rw [inf_eq_left.mpr le_normalizer] at e
     rw [← e, Nat.mul_div_cancel _ Nat.card_pos]
   have congr := (IsPGroup.of_card h).card_modEq_card_fixedPoints (G ⧸ H)
   rw [Nat.card_congr (Sylow.fixedPointsMulLeftCosetsEquivQuotient H)] at congr
   rw [count, ← H.index_eq_card_div]
-  have hc : H.relIndex (normalizer H) ≡ H.index [MOD p] := congr.symm
+  have hc : H.relIndex (normalizer (H : Set G)) ≡ H.index [MOD p] := congr.symm
   refine ⟨fun _ => Sylow.mem_fixedPoints_mul_left_cosets_iff_mem_normalizer, hc, ?_⟩
   intro hd
   refine lt_of_le_not_ge le_normalizer fun hn => hp.out.not_dvd_one ?_

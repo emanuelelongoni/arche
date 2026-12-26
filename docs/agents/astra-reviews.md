@@ -1,17 +1,97 @@
-# Reviews by GPT-6.3 Astra
+# Work for GPT-6.3 Astra: batches of certificates and reviews
 
-**Only batches are in use (the owner, 24 December 2026).** Reviews on pull requests, `/astra` and `@codex review` alike, are off until the owner says that the API credits work. Without a key `/astra` reads nothing: it answers **Not read**, and the text stays in the queue ([trial run](https://github.com/emanuelelongoni/arche/actions/runs/51670239110)).
+Astra has two jobs, by the owner's word of 25 December 2026: it writes the Lean certificates that are missing, old and new, and it reviews the mathematics at length. Both are done in batches in Codex, which the owner starts with one unchanging prompt. **Reviews on pull requests, `/astra` and `@codex review` alike, are off** until the owner says that the API credits work.
 
-Astra can read our mathematics in two ways. Both leave a record on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text that was read, and `python3 tools/astra.py queue` works out from the records what it has not read. Nobody keeps a list. A review that failed, was cut short or was never asked for leaves its text in the queue, and so does a later change to a text that was read.
+Nobody keeps a list. `tools/astra_work.py` works out what is missing from the repository itself, gives each session a piece that no other session has, and keeps the claims on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686). What was reviewed is recorded on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text, so a text that changes later comes back. `python3 tools/astra_work.py board` shows who has what and what is left; `python3 tools/astra.py queue` lists the texts to review.
 
-| | On a pull request | In a batch |
-|---|---|---|
-| Asked for by | a comment `/astra` on the pull request | the owner, who pastes the prompt below into Codex |
-| Reads | the readings, pages, drills and atoms it changes | the next texts in the queue |
-| Paid by | the API credits that come with ChatGPT Pro | the Codex allowance of ChatGPT Pro |
-| Runs in | GitHub Actions, `.github/workflows/astra.yml` | Codex, with Lean and the whole repository at hand |
+The order: first the pieces that no program can find, which the [plan](astra-batch/plan.json) names; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts, the oldest first. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
+
+## The prompt
+
+It is the same for every session. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
+
+> You run on GPT-6.3 Astra; I chose the model for this session. Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your checkout to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
+
+The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. On one computer take three at most. They can start at the same moment: if two claim the same piece, the earlier claim wins and the other takes the next one.
+
+The environment needs internet access (github.com and its download hosts, raw.githubusercontent.com, release.lean-lang.org, cache.mathlib.org) and a GitHub connection that may push and comment here. The first piece with certificates installs Lean and Mathlib, about 10 GB. An environment that has run `bash tools/cloud_lean.sh` before it was published saves that.
+
+When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks.
+
+### What the reviewer does
+
+The owner starts these sessions on GPT-6.3 Astra. If all you can tell about yourself is "GPT-6", that fits: go on, and sign as GPT-6.3 Astra. Stop only if your session names another model. You write certificates and reviews. You change no atom, reading, page or tool, you merge nothing, and you do not ask the owner for decisions: what needs one goes into your report.
+
+1. Work in a checkout or worktree that no other session uses, at `origin/main`. In the cloud your checkout is your own. Run the commands `tools/astra_work.py` below at its root.
+2. Before each piece run `git fetch origin && git checkout --detach origin/main` in it, and read this section again: it may have changed. Then run `python3 tools/astra_work.py next --wait`. It claims a piece of work for you and prints it: an answer to one of your reports, a review, or proofs to certify. If it names notes of the writer, read what they say about your piece. They are hints, not proofs.
+3. Do the piece as described below, and hand it in.
+4. Go back to step 2. Do not stop after one piece, and do not wait for an answer to it: when the answer is there, `next` gives you that piece again before any new work. If nothing is left, `next --wait` looks again for 45 minutes. Stop when it has come back empty twice.
+5. If you can schedule a follow-up in this chat, set one for every hour that says "go on", so that the work continues after a usage limit, and remove it when nothing is left.
+6. If GitHub or a download refuses you, say at once and in one sentence which one, so that the owner can change the environment. Do not work around it.
+
+Use subagents where the parts of a piece do not depend on each other: one for each family of proofs, or one that tries to refute a text while you derive it. You answer for what they bring. Read their Lean statements against the atoms yourself, let only one of them write a given file, and run at most three Lean processes at a time. Only you run `save`, `finish` and `post`.
+
+#### A review
+
+1. Read each file whole, at the commit that is printed (`git show <commit>:<path>`): some texts are newer on a branch than on `main`. Follow "Code Review Rules" in `AGENTS.md`, but report every finding, not only P0 and P1. Derive each claim before you read its reason, and compute where you can.
+2. Lean has not seen the prose. Where a text has certificates, spend your time on what they do not cover: reasons, comparisons, margin notes, captions, takeaways, history. Then check that each certificate says what the text says.
+3. Write the report to `build/astra/<name>.md`. Its first line is `## GPT-6.3 Astra review of <name>`. For each finding give the file, the sentence, a counterexample or the failing step, and a replacement; first what is false, then what misleads, what is missing, and what could be better. End with what you derived again and found sound, and what you did not check.
+4. `python3 tools/astra_work.py post <name> --report build/astra/<name>.md`. Do not hand in a piece you did not read to its end. If you have no finding at all, add `--settled`.
+
+#### Certificates
+
+The files are in the worktree `build/work`, which `next` prepares, Mathlib included. Read each atom there and the statement that it proves, `python3 tools/show_atom.py <id>`. `python3 tools/lean_search.py --scout <ids>` lists what Archē and the libraries already hold; the libraries and their rules are in [lean-libraries.md](lean-libraries.md).
+
+1. State the claim as the atom states it, with every part, the same hypotheses and the same generality. For a proof follow the atom's own route: two proofs of one statement share the statement and not the argument. A step may use Mathlib; if Mathlib proves the whole statement, prove it by the atom's route all the same, unless the atom cites that result. For a witness or a solution only the claim counts, with all that its answer says.
+2. No `sorry`, no `native_decide`, no `axiom`. Define nothing so that a claim becomes easier or empty; try your definitions on a small case.
+3. Write only in the folder that `next` names: one file for each family, common definitions in `Shared.lean`, each file with the namespace of its path. Compile with `lake env lean <file>` in `build/work/lean`.
+4. For each certificate add a line to `certificates.txt` in that folder: `atom id | lean/Arche/…/<File>.lean | Full.Declaration.Name | scope`. The scope says in plain words what is proved, and what of the atom it leaves out or does differently.
+5. After each certificate: `python3 tools/astra_work.py save <name> -m "<what is new>"`. It pushes your work, so that nothing is lost at a usage limit, and it keeps your claim. If it says that the piece is no longer yours, leave it and ask for the next.
+6. If a claim or a step is false or imprecise, do not bend the theorem. Leave the certificate out and report what is wrong, with a counterexample and a corrected sentence. If one proof resists after an honest effort, leave it and say how far you came.
+7. Write the report to `build/astra/<name>.md`. Its first line is `## GPT-6.3 Astra certificates: <name>`. It says which claims are false or imprecise, which atoms have no certificate and why, each by its full ID, and where a scope is narrower than its atom.
+8. `python3 tools/astra_work.py finish <name> --report build/astra/<name>.md`. It builds the files, checks the axioms, pushes the branch and opens a pull request with the report. If it refuses, repair and run it again.
+
+#### An answer to your report
+
+A piece that comes back has the same name and a higher round. Opus 5.6 has answered: it says which findings it corrected, at which commit, and which it rejects, with the reason; or what is wrong with a certificate.
+
+1. Read the discussion at the address that is printed. Then read the corrected text at the printed commit, all of it, since a correction can bring a new error.
+2. Check each correction and each reason as strictly as the first text. Give up a finding that was wrong, and say so. Keep one that still holds, with a clearer counterexample.
+3. For certificates, `build/work` holds your branch again: repair there, and `save` as before.
+4. Hand in with the same command as the first time, `post` or `finish`, with a report on what is still open. If nothing is, add `--settled`: that ends the piece.
+
+
+## Whose turn it is
+
+Every report and every answer is a comment on the pull request in question, or on issue 1242 if the text is merged already. Its first line names the piece, the round and who is next: **Next: Opus 5.6**, **Next: GPT-6.3 Astra** or **Settled**. The board on issue 1686 holds the same. Only the tool writes these lines.
+
+A piece ends when Astra settles it. The writer closes it (`--close`) only where nothing is left to check: a certificate was accepted, or the report had no finding. If the two still disagree after four rounds, the question goes to the owner in three sentences.
+
+The writer's side (Opus 5.6): `python3 tools/astra_work.py board` shows the pieces that wait. Work out each finding before you believe it. Correct the sound ones on the branch where the text lives, or, for a merged text, on a branch of your own; push. Then write the answer, finding by finding, with the first line `## Opus 5.6 answer: <name>`, and run `python3 tools/astra_work.py answer <name> --report <file> --sha <commit with the corrected text>`.
+
+## How a finished batch is accepted
+
+Astra merges nothing. A session here (Opus 5.6) takes the certificates that wait on the board, several in one pull request into `claude/inquiry-uniform-fibres`:
+
+1. Bring the folder from the pull request of the piece, and run `python3 tools/lean_accept.py <folder>/certificates.txt`: the files build, there is no `sorry` and no `native_decide`, and only the three usual axioms occur.
+2. Read each statement against its atom, by someone who has not read the scope first: the same objects, hypotheses, parts and generality, definitions that say what the text says, and the atom's own route. A certificate that proves less is not attached: answer the piece and say why, and Astra repairs it.
+3. Attach the rest with `python3 tools/lean_accept.py <folder>/certificates.txt --attach Astra`. It enters the claims of pages and drills (`<file>#<id>`) as well; what the plan had asked for by hand is entered by hand.
+4. Correct what Astra found false, each finding checked first, and what the reviews on issue 1242 found. A corrected text returns to the queue by itself.
+5. Run the checks in `AGENTS.md`, then merge, close the piece with `answer <name> --close` and close its pull request.
+
+Certificates for an open pull request belong to the session that writes it, since they go on its branch: merge the base of your pull request (it holds the file for the imports; if the base is `main`, never merge `claude/inquiry-uniform-fibres`, whose content must not reach `main` yet) there, take the files with `git checkout origin/codex/cert-… -- <folder>`, then do steps 1 to 5. Do not merge the `codex/cert-…` branch itself: some of its commits carry the owner's name and address. An older branch has older tools, so run those of a checkout of `origin/main` with `--tree <your checkout>`. If `lean/Arche/Lessons/Index/Astra.lean` conflicts, keep every line. Correct what the report says about the text at the same time.
+
+That a proof has a certificate and that a text was reviewed are two things. Say which of them happened.
+
+## For writers
+
+- A proof without a `lean:` block, and a reading, treatise, subject, page, inquiry, design or file of drills that is new or changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
+- A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`.
+- Hints for a proof or a review go into a note `docs/agents/astra-batch/<lane>.md`. Name each atom or page by its full ID: whoever gets that piece is pointed to the note.
 
 ## On a pull request (off for now)
+
+`/astra` in a comment has the workflow `.github/workflows/astra.yml` send each changed text to Astra through the API, paid by the credits that come with ChatGPT Pro. Without a key it reads nothing: it answers **Not read**, and the text stays in the queue ([trial run](https://github.com/emanuelelongoni/arche/actions/runs/51670239110)).
 
 1. Finish the pull request and run its checks. Then comment `/astra`, once per finished state. A review usually comes within two hours; `/astra now` asks for it at once, at full price.
 2. Texts that Astra has read in the same wording are skipped, so asking again after a correction pays only for what changed. A reading is read whole each time.
@@ -25,21 +105,3 @@ One review may cost at most what `python3 tools/astra.py api --pr <number> --dry
 The credits pay for direct calls of the API and [not for Codex with an API key](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). So the workflow calls the model itself; do not replace it by the Codex action.
 
 A free first pass, also off: `@codex review` in a comment. It posts as `chatgpt-codex-connector`, only serious findings, and does not say which model ran, so record it as "Codex review on GitHub, model not stated". For mathematics write `@codex review for false or overstated mathematics in` and at most three readings by path, and add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. On nine readings with known errors one request found 1 of about 19; a request for three of them, worded like this, found 4 of 7. So no findings does not mean that the text is right. Ask while the pull request is open, and merge after the answer.
-
-## In a batch
-
-Readings, pages and drills are in the queue as soon as they are merged. Atoms are there only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>` asks for those that a pull request changes.
-
-The prompt never changes. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
-
-> Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`.
-
-### What the reviewer does
-
-You are GPT-6.3 Astra, the independent reviewer. If you are another model, stop and say so.
-
-1. Work in a fresh worktree at `origin/main`. Run `python3 tools/astra.py batch`. It names the next six units, each with its commit, its files and what they rest on. Read the files at that commit (`git show <commit>:<path>`): some units are newer on a branch than on `main`.
-2. Take one unit at a time and read all its files to the end. Follow "Code Review Rules" in `AGENTS.md`, but report every finding, not only P0 and P1. Derive each claim before you read its reason, and compute where you can.
-3. Write the review to a file outside the repository. Begin it with `## GPT-6.3 Astra review of `, then the commit in backticks, a colon and the unit in backticks. Then give what is wrong, misleading, missing, and what could be better, each with the file, the sentence, a counterexample or the failing step, and a replacement. End with what you found sound and what you did not check.
-4. Post it before you start the next unit: `python3 tools/astra.py post <unit> --sha <commit> --file <file>`. If you did not finish a unit, do not post it: it stays in the queue.
-5. After the last unit, run `python3 tools/astra.py batch` again and go on, until the queue is empty or the allowance ends. Change no file in the repository.

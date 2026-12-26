@@ -60,7 +60,7 @@ lemma orbit_card (x : DihedralGroup n) : (orbit x).ncard = size x := by
       exact Arche.Lessons.Astra.ZooDihedralGroups1.Geometry.half_count he _ (by omega)
     · have eq : orbit (sr i) = Set.range sr := by ext x; simp [orbit,he,eq_comm]
       rw [← orbit.eq_2,eq,← Nat.card_coe_set_eq,← Nat.card_congr (Equiv.ofInjective (sr (n := n)) (fun _ _ => sr.inj)),
-        Nat.card_eq_fintype_card,ZMod.card,if_neg he]
+        Nat.card_eq_fintype_card,ZMod.card,ite_eq_right he]
 
 lemma stabil_card (x : DihedralGroup n) :
     size x * (stabil x).ncard = 2*n := by
@@ -135,10 +135,115 @@ lemma commute_forms (x y : DihedralGroup n) :
       simp only [stabil,sub_eq_iff_eq_add]
       split <;> rename_i he <;> simp [he,add_comm,-r_zero]
 
+omit [NeZero n] in
 lemma os (x : DihedralGroup n) :
     (conjugatesOf x).ncard * (↑(centralizer ({x} : Set (DihedralGroup n))) :
       Set (DihedralGroup n)).ncard = 2*n := by
   rw [← index_centralizer_eq_ncard,← Nat.card_coe_set_eq,← DihedralGroup.nat_card]
   exact index_mul_card _
+
+lemma count (hc : ∀ x : DihedralGroup n, conjugatesOf x = orbit x) :
+    Nat.card (ConjClasses (DihedralGroup n)) = n/2 + 1 + (if Even n then 2 else 1) := by
+  have hn := NeZero.ne n
+  let d := if Even n then 2 else 1
+  let f : Fin (n/2+1) ⊕ Fin d → ConjClasses (DihedralGroup n) :=
+    Sum.elim (fun i => ConjClasses.mk (r ↑i.val)) (fun i => ConjClasses.mk (sr ↑i.val))
+  have eq (x y : DihedralGroup n) : ConjClasses.mk x = ConjClasses.mk y ↔ y ∈ orbit x := by
+    rw [ConjClasses.mk_eq_mk_iff_isConj,← hc]; rfl
+  have ld : d ≤ n := by unfold d; split <;> simp_all only [even_iff_two_dvd] <;> omega
+  have inj : Function.Injective f := by
+    rintro (i|i) (j|j) e <;> simp only [f,Sum.elim_inl,Sum.elim_inr,eq,orbit,
+      Set.mem_insert_iff,Set.mem_singleton_iff,Set.mem_ofPred_eq] at e
+    · have vi : (i.val : ZMod n).val = i.val := ZMod.val_natCast_of_lt (by omega)
+      have vj : (j.val : ZMod n).val = j.val := ZMod.val_natCast_of_lt (by omega)
+      apply congrArg Sum.inl
+      apply Fin.ext
+      rcases e with h|h
+      · have := congrArg ZMod.val (r.inj h);omega
+      · have := congrArg ZMod.val (r.inj h)
+        rw [ZMod.neg_val,vi,vj] at this
+        split at this
+        · rename_i h0
+          rw [h0,ZMod.val_zero] at vi
+          omega
+        · omega
+    · simp at e
+    · simp at e
+    · obtain ⟨k,h,t⟩ := e
+      rw [← sr.inj h,ZMod.val_natCast_of_lt (by omega),ZMod.val_natCast_of_lt (by omega)] at t
+      apply congrArg Sum.inr
+      apply Fin.ext
+      unfold d at *
+      split at * <;> grind
+  have sur : Function.Surjective f := by
+    intro c
+    obtain ⟨x,rfl⟩ := ConjClasses.exists_rep c
+    cases x with
+    | r i =>
+      have hi := ZMod.val_lt i
+      by_cases h : i.val ≤ n/2
+      · exact ⟨.inl ⟨i.val,by omega⟩,by simp [f]⟩
+      · have nz : NeZero i := ⟨fun e => by simp [e] at h⟩
+        have l := ZMod.val_neg_of_ne_zero i
+        refine ⟨.inl ⟨(-i).val,by omega⟩,?_⟩
+        simp only [f,Sum.elim_inl,eq,orbit,ZMod.natCast_zmod_val,neg_neg]
+        exact Or.inr rfl
+    | sr i =>
+      by_cases he : Even n
+      · refine ⟨.inr ⟨i.val%2,by simp [d,he]; omega⟩,?_⟩
+        simp only [f,Sum.elim_inr,eq,orbit,Set.mem_ofPred_eq]
+        exact ⟨i,rfl,by rw [ZMod.val_natCast_of_lt (by have := ZMod.val_lt i;omega)];simp⟩
+      · refine ⟨.inr ⟨0,by simp [d,he]⟩,?_⟩
+        exact (eq _ _).mpr ⟨i,rfl,fun e => (he e).elim⟩
+  rw [← Nat.card_congr (Equiv.ofBijective f ⟨inj,sur⟩),Nat.card_sum,Nat.card_fin,Nat.card_fin]
+
+def Result (m : ℕ) [NeZero m] : Prop :=
+  (∀ x : DihedralGroup m, conjugatesOf x = orbit x ∧ (conjugatesOf x).ncard = size x ∧
+    (centralizer ({x} : Set (DihedralGroup m)) : Set (DihedralGroup m)) = stabil x) ∧
+  (Odd m → Nat.card (ConjClasses (DihedralGroup m)) = (m+3)/2 ∧
+    2*m = 1 + ((m-1)/2)*2 + m) ∧
+  (Even m → Nat.card (ConjClasses (DihedralGroup m)) = (m+6)/2 ∧
+    2*m = 1 + 1 + (m/2-1)*2 + m/2 + m/2) ∧
+  (m ≤ 2 → (∀ x y : DihedralGroup m, x*y = y*x) ∧ ∀ x : DihedralGroup m, conjugatesOf x = {x})
+
+lemma conclude (hc : ∀ x : DihedralGroup n, conjugatesOf x = orbit x)
+    (hz : ∀ x : DihedralGroup n, (centralizer ({x} : Set (DihedralGroup n)) :
+      Set (DihedralGroup n)) = stabil x) : Result n := by
+  refine ⟨fun x => ⟨hc x,by rw [hc,orbit_card],hz x⟩,?_,?_,?_⟩
+  · intro ho
+    rw [count hc,ite_eq_right (Nat.not_even_iff_odd.mpr ho)]
+    obtain ⟨m,hm⟩ := ho
+    omega
+  · intro he
+    rw [count hc,ite_eq_left he]
+    obtain ⟨m,hm⟩ := he
+    have := NeZero.ne n
+    omega
+  · intro h
+    refine ⟨small h,fun x => Set.Subset.antisymm ?_ (Set.singleton_subset_iff.mpr mem_conjugatesOf_self)⟩
+    intro y hy
+    obtain ⟨g,rfl⟩ := isConj_iff.mp hy
+    rw [small h g x,mul_inv_cancel_right]
+    exact rfl
+
+theorem centralisers_first : Result n := by
+  have hz (x : DihedralGroup n) : (centralizer ({x} : Set (DihedralGroup n)) :
+      Set (DihedralGroup n)) = stabil x := Set.ext (commute_forms x)
+  refine conclude (fun x => Eq.symm (Set.eq_of_subset_of_ncard_le (lower_orbit x) ?_)) hz
+  have h := os x
+  rw [hz] at h
+  have pos : 0 < (stabil x).ncard := Nat.pos_of_ne_zero (fun e => by
+    rw [e,mul_zero] at h; have := NeZero.ne n;omega)
+  rw [orbit_card]
+  exact (Nat.mul_right_cancel pos (h.trans (stabil_card x).symm)).le
+
+theorem conjugates_first : Result n := by
+  refine conclude direct_orbit (fun x => Eq.symm (Set.eq_of_subset_of_ncard_le
+    (fun y h => (commute_forms x y).mpr h) ?_))
+  have h := os x
+  rw [direct_orbit,orbit_card] at h
+  have pos : 0 < size x := Nat.pos_of_ne_zero (fun e => by
+    rw [e,zero_mul] at h; have := NeZero.ne n;omega)
+  exact (Nat.mul_left_cancel pos (h.trans (stabil_card x).symm)).le
 
 end Arche.Lessons.Astra.ZooDihedralSubgroupsAndCentre1.Classes

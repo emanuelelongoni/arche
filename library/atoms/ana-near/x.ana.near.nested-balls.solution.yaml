@@ -14,7 +14,7 @@ body: |-
 
   (a) If $b\ne a$, let $u=\frac{b-a}{\|b-a\|}$. If $b=a$, let $u$ be any vector of length $1$, which exists because $V\ne\{0\}$. The point $b+su$ lies in $B[b,s]$, so it lies in $B[a,r]$. Its distance from $a$ is $\|(b-a)+su\|=\|b-a\|+s$, because $b-a=\|b-a\|u$ in both cases. So $\|b-a\|+s\le r$.
 
-  (b) By (a) we have $r_1\ge r_2\ge\cdots>0$. So the $r_n$ converge, and they form a Cauchy sequence. For $m\ge n$ part (a) gives $\|a_m-a_n\|\le r_n-r_m$. So the centres form a Cauchy sequence. Let $a$ be the limit. For each $n$ and all $m\ge n$ we have $\|a_m-a_n\|\le r_n-r_m\le r_n$. Let $m\to\infty$. Then $\|a-a_n\|\le r_n$, so $a\in B[a_n,r_n]$.
+  (b) By (a) we have $r_1\ge r_2\ge\cdots>0$. The $r_n$ decrease and are bounded below by $0$, so they converge by [[ana.line.monotone]], and by [[ana.near.limits]] they form a Cauchy sequence. For $m\ge n$ part (a) gives $\|a_m-a_n\|\le r_n-r_m$. So the centres form a Cauchy sequence. Let $a$ be the limit. For each $n$ and all $m\ge n$ we have $\|a_m-a_n\|\le r_n-r_m\le r_n$. Let $m\to\infty$. Then $\|a-a_n\|\le r_n$, so $a\in B[a_n,r_n]$.
 
   (c) In $X=\{0,1\}$ the ball with the centre $0$ and the radius $5$ is $X$. It lies in the ball with the centre $0$ and the radius $1$, which is also $X$. But $\|b-a\|=0$ is not at most $1-5$. The argument needs a point at the distance exactly $s$ from the centre $b$, in the direction away from $a$, and $X$ has no such point. $\blacksquare$
 source:
@@ -26,6 +26,9 @@ requires:
 - atom: ana.near.limits
   capability: apply
   reason: Limits and Cauchy sequences.
+- atom: ana.line.monotone
+  capability: apply
+  reason: The decreasing radii converge.
 parts:
 - id: answer
   title: The answer

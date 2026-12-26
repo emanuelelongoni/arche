@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The order of the choices in Step 2 is the whole proof. For each single tent a smaller neighbourhood of $x_0$ would avoid it. But $U$ is chosen before the tents.
+  The order of the choices in Step 2 is the whole proof. A single tent with $n\,d(x_0,x_n)>2$ is $0$ near $x_0$, and a smaller $U$ would avoid it. But $U$ is chosen before the tents.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -65,3 +65,12 @@ steps:
   title: The rational numbers and spaces of infinite dimension
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/LocallyCompact.lean
+  declaration: Arche.Lessons.Next.N4Mapping.LocallyCompact.locally_compact
+  scope: All of (a), (b) and (c), by the steps of the prose with the film of tents; the tents are numbered from
+    0, so the n-th is max(0, 2-(n+1)d(x,x_n)), and the parameters are the one-point compactification of the natural
+    numbers. The topology is required to be right for the parameter spaces Z in the universe of X; if each point
+    has a compact neighbourhood, the compact-open topology is right for the Z of every universe. The equivalence
+    of the forms of compactness and the theorem of Riesz are Archē's certificates ThreeForms.lean and RieszBall.lean.
+    The remark is not formalised.

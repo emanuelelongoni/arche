@@ -55,3 +55,16 @@ steps:
 - id: s4
   output: The polygons for the law $2\sqrt{|x|}$ are constant.
   title: The special law
+lean:
+  path: lean/Arche/Lessons/Next/N4Mapping/Polygons.lean
+  declaration: Arche.Lessons.Next.N4Mapping.Polygons.solution
+  scope: 'Parts (a) to (d) in full; (a) and (b) for every real normed space with compact closed balls in place of
+    R^n, together with the existence of the polygon for each k. Same route: the polygon stays in the ball, it is
+    the integral of the speed at the last corner, the errors are h times the least upper bound of the differences
+    of F at near points, then the theorem on attempts. Uniqueness under the bound for the differences is cited from
+    Mathlib. In (c) the square of the difference of two solutions does not increase; the law -2√max(x,0) does not
+    increase with x, has no number L on any ball with 0 as an inner point, and is bounded by 10 for the start 1
+    and r = 20; on [0,2] its only solution is (1-t)^2 until 1 and 0 after that, and all polygons converge to it.
+    In (d), for the law 2√|x| with r = 4 and M = 4, both 0 and t^2 are shown to be solutions, and every polygon
+    is constant 0. The helper lemmas on the times and on the differences of F, and the cited uniqueness, are in
+    PolygonsShared.lean.'

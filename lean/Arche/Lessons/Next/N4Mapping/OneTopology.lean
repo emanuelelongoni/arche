@@ -1,5 +1,7 @@
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Homeomorph.Defs
+import Mathlib.Topology.Instances.RatLemmas
+import Mathlib.Topology.UnitInterval
 import Mathlib.Tactic
 
 /-!
@@ -90,5 +92,51 @@ theorem one_topology (X : Type u) (Y : Type v) [TopologicalSpace X] [Topological
   obtain ⟨hT₁, hT₂⟩ := (exactly_iff T).1 hT
   exact TopologicalSpace.ext (funext fun A => propext
     ⟨open_of_every_of_only hS₁ hT₂, open_of_every_of_only hT₁ hS₂⟩)
+
+/-- A continuous map from the interval `[0, 1]` to the rational numbers is constant. -/
+theorem rational_constant {f : unitInterval → ℚ} (hf : Continuous f) (z w : unitInterval) : f z = f w :=
+  (isPreconnected_range hf).subsingleton (mem_range_self z) (mem_range_self w)
+
+/-- The usual topology of the rational numbers, on the set of all maps from a point to them. -/
+@[instance_reducible] def usual : TopologicalSpace C(Unit, ℚ) := .induced (fun f => f ()) inferInstance
+
+/-- The remark in `top.mapping.one-topology.proof`: the interval `[0, 1]` alone is not enough as space of
+parameters. For a point `X` and `Y = ℚ` the set `C(X, Y)` is the set `ℚ`; all films over `[0, 1]` are
+constant; and for the usual topology as for the discrete one `⊥` the continuous maps `[0, 1] → C(X, Y)`
+are the constant ones, and these are exactly the maps `z ↦ g_z` of films `g`. The two topologies are
+different. -/
+theorem interval_not_enough :
+    Function.Bijective (fun f : C(Unit, ℚ) => f ()) ∧
+    (∀ (g : C(Unit × unitInterval, ℚ)) z w, picture g z = picture g w) ∧
+    (∀ T : TopologicalSpace C(Unit, ℚ), T = usual ∨ T = ⊥ → ∀ a : unitInterval → C(Unit, ℚ),
+      (Continuous[_, T] a ↔ ∀ z w, a z = a w) ∧
+      (Continuous[_, T] a ↔ ∃ g : C(Unit × unitInterval, ℚ), a = picture g)) ∧
+    usual ≠ ⊥ := by
+  have inj : Function.Injective (fun f : C(Unit, ℚ) => f ()) := fun f g h => ContinuousMap.ext fun _ => h
+  have films (g : C(Unit × unitInterval, ℚ)) (z w) : picture g z = picture g w :=
+    inj (rational_constant (g.continuous.comp (continuous_const.prodMk continuous_id)) z w)
+  refine ⟨⟨inj, fun q => ⟨⟨fun _ => q, continuous_const⟩, rfl⟩⟩, films, fun T hT a => ?_, fun h => ?_⟩
+  · have const : Continuous[_, T] a ↔ ∀ z w, a z = a w := by
+      constructor
+      · intro ha z w
+        have : Continuous[_, usual] a := by
+          rcases hT with rfl | rfl
+          · exact ha
+          · exact continuous_le_rng bot_le ha
+        exact inj (rational_constant (continuous_induced_rng.1 this) z w)
+      · intro h
+        rw [show a = fun _ => a 0 from funext fun z => h z 0]
+        exact @continuous_const _ _ _ T _
+    refine ⟨const, const.trans ⟨fun h => ?_, ?_⟩⟩
+    · exact ⟨⟨fun p => a 0 p.1, (a 0).continuous.comp continuous_fst⟩, funext fun z => h z 0⟩
+    · rintro ⟨g, rfl⟩
+      exact films g
+  · -- the set of the map `0` would be open for the usual topology, but `0` is no isolated point of `ℚ`
+    have op : IsOpen[usual] {f : C(Unit, ℚ) | f () = 0} := by rw [h]; trivial
+    obtain ⟨U, hU, e⟩ := isOpen_induced_iff.1 op
+    have : U = {0} := by
+      ext q
+      exact Set.ext_iff.1 e ⟨fun _ => q, continuous_const⟩
+    exact not_isOpen_singleton (0 : ℚ) (this ▸ hU)
 
 end Arche.Lessons.Next.N4Mapping.OneTopology

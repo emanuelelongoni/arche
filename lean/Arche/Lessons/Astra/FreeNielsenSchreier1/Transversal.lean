@@ -4,7 +4,8 @@ import Arche.Lessons.Astra.FreeNielsenSchreier1.Walks
 
 namespace Arche.Lessons.Astra.FreeNielsenSchreier1.Transversal
 
-open FreeGroup SimpleGraph Action
+open FreeGroup SimpleGraph
+open Arche.Lessons.Astra.FreeNielsenSchreier1.Action
 open Arche.Lessons.GroupProofs.FreeWords1.Shared
 open Arche.Lessons.GroupProofs.FreeUniversal2.CoreGraphs
 open Arche.Lessons.GroupProofs.FreeGraphs1.SchreierBasis
@@ -24,7 +25,7 @@ lemma road_aux (w : List (X × Bool)) (h : IsReduced w) :
   | nil =>
     refine ⟨.nil, by simp, fun x => ?_⟩
     simp only [Walk.support_nil, List.mem_singleton, List.prefix_nil]
-    exact ⟨fun e => e.symm ▸ toWord_one, fun e => by rw [← mk_toWord (x := x), e]; rfl⟩
+    exact ⟨fun e => e.symm ▸ toWord_one, fun e => by rw [← mk_toWord (x := x), e]⟩
   | append_singleton w y ih =>
     obtain ⟨p,hp,hs⟩ := ih (isReduced_concat.mp h).1
     have e : (tree X).Adj (mk (w ++ [y])) (mk w) :=
@@ -40,7 +41,9 @@ lemma road_aux (w : List (X × Bool)) (h : IsReduced w) :
 
 lemma road (g : FreeGroup X) :
     ∃ p : (tree X).Walk g 1, p.IsPath ∧ ∀ x, x ∈ p.support ↔ x.toWord <+: g.toWord := by
-  simpa only [mk_toWord] using road_aux g.toWord isReduced_toWord
+  have h := road_aux g.toWord isReduced_toWord
+  rw [mk_toWord] at h
+  exact h
 
 lemma connected_iff (h1 : 1 ∈ D) : Prefixes D ↔ ((tree X).induce D).Connected := by
   constructor

@@ -1,0 +1,40 @@
+id: x.cat.middle.relations.solution
+kind: solution
+cluster: cat-middle
+status: draft
+title: The sum is the union
+gist: A union of relations is empty only if both are, and the shear relates one element to two.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. There is exactly one relation from $\varnothing$ to $X$ and exactly one from $X$ to $\varnothing$, the empty one. So $\varnothing$ is a zero object, and the arrows $0$ are the empty relations. Let $A\sqcup B$ be the disjoint union. A relation from $T$ to $A\sqcup B$ is a pair of a relation from $T$ to $A$ and one from $T$ to $B$, namely its two parts. The parts are its compositions with the relations $p_1$ and $p_2$ that send each element of $A$, or of $B$, to itself. So $A\sqcup B$ is a product. In the same way it is a sum, with the inclusions. The arrow $c$ from the sum to the product is the identity, since an element of $A$ in the union has itself as its part in $A$ and nothing in $B$.
+
+  *Step 2.* In (b) the sum of $R$ and $S$ is $R\cup S$, and only the empty relation has a negative. The arrow with the components $R$ and $S$ relates $x$ to $y$ in the first copy of $Y$ if $(x,y)\in R$, and to $y$ in the second copy if $(x,y)\in S$. Collecting sends both copies of $y$ to $y$. If $R\cup S=\varnothing$, then $R=\varnothing$.
+
+  *Step 3.* For (c) let $R$ be a relation from $X$ to $Y$. Its kernel is the set $K$ of all $x$ that are related to no $y$, with the inclusion in $X$. For a relation $T$ to $X$ with $R\circ T=\varnothing$ has all its values in $K$. Its cokernel is the set of all $y$ to which no $x$ is related. The relation $s$ sends $x$ in the first copy to $x$ in the first copy, and $x$ in the second copy to $x$ in both copies. Each element is related to something, and to each element something is related. So the kernel and the cokernel are empty. If $s$ had an inverse $t$, then $t\circ s$ and $s\circ t$ would be identities. Let $x_1$ and $x_2$ be the copies of an element $x$. Since $s\circ t$ relates $x_2$ to $x_2$ only, some element $u$ with $(x_2,u)\in t$ has $(u,x_2)\in s$. Then $u=x_2$. But $(x_2,x_1)\in s$ too, so $s\circ t$ relates $x_2$ to $x_1$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.middle.relations
+requires:
+- atom: cat.middle.addition-forced
+  capability: apply
+  reason: The sum is computed by its formula.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Disjoint unions
+- id: s2
+  output: In (b) the sum of $R$ and $S$ is $R\cup S$, and only the empty relation has a negative.
+  title: Unions
+  after:
+  - s1
+- id: s3
+  output: For (c) let $R$ be a relation from $X$ to $Y$.
+  title: Kernels and the shear
+  after:
+  - s1

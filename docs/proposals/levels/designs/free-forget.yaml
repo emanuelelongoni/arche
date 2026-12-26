@@ -72,7 +72,7 @@ readings:
       examples: [cat.partners.false-counts.witness]
       refutes: [cat.partners.false-counts]
     leaves:
-      cat.adjoint.unit: That the universal arrows form a natural transformation. It is a line in the theorem on the four forms, and stands there with a longer proof.
+      cat.adjoint.unit: That the universal arrows form a natural transformation. It is one line in the proof of the theorem on the four forms. This atom has a longer proof.
       cat.adjunction.reflective: Partners of an inclusion. It is met again with monads whose second round trip gives nothing new.
     leads:
       kill/polynomial-ring: The ring of polynomials with integer coefficients can be made in two steps, first the monomials and then their sums with coefficients. Both steps have partners, so their composite is the left partner of the functor from commutative rings to sets. This is x.cat.adjunction.composition, and by the theorem here it cannot come out differently.
@@ -88,7 +88,7 @@ readings:
     question: Why is the product of two groups so easy to find, and their sum so hard?
     role: spine
     answer: >-
-      Because the functor that forgets has a left partner, and whatever has a left partner sends limits to limits. In the same way a functor with a right partner keeps colimits. The functor that forgets the group makes no such promise for sums. Two groups side by side have two neutral elements, so the sum is not kept, and this proves that there is no right partner. So a single limit that is lost proves that there is no left partner, however cleverly one looks for it.
+      Because the functor that forgets has a left partner, and whatever has a left partner sends limits to limits. In the same way a functor with a right partner keeps colimits. The functor that forgets the group makes no such promise for sums. Two groups side by side have two neutral elements, so the sum is not kept, and this proves that there is no right partner. In the same way a single limit that is lost proves that there is no left partner, however cleverly one looks for it.
     opening: >-
       The product of two groups has the pairs as its elements. It is the same for rings, for spaces and for networks, and nobody has to think about it. Now put a set with two elements and a set with three side by side. That gives five elements. Join a group with two elements and a group with three in the freest way, with no relation between them, and the result is infinite. Why is the
       one so tame and the other so wild?
@@ -100,7 +100,8 @@ readings:
       free-forget/what-mean-free-on-something: The column of four functors.
       free-forget/choices-fit: A partner is the same as a universal arrow for each object.
       matching/how-all-limits-built-from: Limits, as best cones over a diagram.
-      gluing-cats/how-all-colimits-built: Colimits, and sums of groups.
+      gluing-cats/what-glued-along-what: Sums of groups, and why the one in the opening is infinite.
+      gluing-cats/how-all-colimits-built: Colimits.
       connected/what-pieces-space: The pieces of a space, and that they need not be open.
     atoms: [cat.adjunction.limits]
     shows:
@@ -125,10 +126,10 @@ readings:
     question: Can one find the free group without writing down a single word?
     role: spine
     answer: >-
-      Yes. Take one copy of each group with two chosen elements that generate it, multiply these groups together, and keep what the two families of chosen elements generate there. In general a functor from a category
+      Yes. Take a set of groups with two chosen generators that contains a copy of every such group, multiply these groups together, and keep what the two families of chosen elements generate there. In general a functor from a category
       with all small limits has a left partner exactly if it keeps these limits and if for each object a set of candidates is enough.
     opening: >-
-      Take the group with two elements three times, and mark two elements in it each time, first $1,0$, then $0,1$, then $1,1$. In the product of the three put $x=(1,0,1)$ and $y=(0,1,1)$. They generate a group with four elements. This is the free group on two letters among all groups in which every square is $e$, though none of the three factors is free. Now drop the law. Nobody can list the groups that two elements generate. Multiply them all together anyway.
+      Take the group with two elements three times, and mark two elements in it each time, first $1,0$, then $0,1$, then $1,1$. In the product of the three put $x=(1,0,1)$ and $y=(0,1,1)$. They generate a group with four elements. This is the free group on two letters among all groups in which every square is $e$, though none of the three factors is free on two letters. Now drop the law. Nobody has an overview of the groups that two elements generate. Multiply them all together anyway.
     able:
       - build a free object as a part of a product
       - say where the size of a collection matters, and give a case in which it fails
@@ -151,14 +152,14 @@ readings:
       free/what-word-cannot-shortened: The group is there, but which words are equal in it? That different words that cannot be shortened are different needs a group that tells them apart. This is what the building with words adds.
     note: >-
       Say at the start that the earlier page on best solutions did this for quotients of one group, which form a set by themselves. New is that the candidates are not given.
-      The wrong turn: then multiply all groups with two chosen elements. Each set $s$ gives a group $\{s\}$ with one element, so there is no set of them, and one cannot form a product as a set of families. One remark saves it, that every pair lies in a countable group. That this is no pedantry is shown by [[cat.partners.eg-all-sets]]. All sets, ordered by containing, have all limits, and still there is no partner, because no set contains all sets. The witness with ordinal numbers says the same and is linked. In the margin answer the question whether this is a circle, since the free group is countable and so stands on the list itself. It is none, for the list was described without knowing this. Name the index set $T$ and the subgroup $E$ here, because $I$ and $F$ have other meanings in the general theorem. The proof that teaches most is that of [[cat.adjunction.initial]]. A product reaches everything, but in too many ways. "What $x$ and $y$
-      generate" is replaced by the part on which all arrows from the product to itself agree. Put the two proofs side by side, line for line. The hinge is the opening once more. Among the maps of the eight elements to themselves that respect addition and keep $x$ and $y$, there are eight, and exactly the four elements that $x$ and $y$ generate stay in place under all of them. Of [[cat.adjunction.freyd]] show step 3, and steps 1 and 2 in one sentence each. Link the page on the category of solutions and do not define initial objects again. The page opens with three small groups and not with the column, because the product can be seen there. The column returns at the end. x.cat.partners.two-ways finds the circles once more, without chains, and gives a case in which only the limits fail.
+      The wrong turn: then multiply all groups with two chosen elements. Each set $s$ gives a group $\{s\}$ with one element, so there is no set of them, and one cannot form a product as a set of families. One remark saves it, that every pair lies in a countable group. That this is no pedantry is shown by [[cat.partners.eg-all-sets]]. All sets, ordered by containing, have a limit for every diagram that is indexed by a set, and the functor to the category with one object and one arrow keeps them. Still it has no left partner, because no set contains all sets. The witness with ordinal numbers says the same and is linked. In the margin answer the question whether this is a circle, since the free group is countable and so belongs to the collection itself. It is none, for the collection was described without knowing this. Name the index set $J$ and the subgroup $U$ here, because $I$ and $F$ have other meanings in the general theorem. The proof that teaches most is that of [[cat.adjunction.initial]]. A product reaches everything, but in too many ways. "What $x$ and $y$
+      generate" is replaced by the part on which all arrows from the product to itself agree. Put the two proofs side by side, line for line. The second half, the part that stays in place, can be seen in the opening. Among the maps of the eight elements to themselves that respect addition and keep $x$ and $y$, there are eight, and exactly the four elements that $x$ and $y$ generate stay in place under all of them. For the first half one must add the group with four elements to the list, since no arrow leads from one of the three marked groups to it. Of [[cat.adjunction.freyd]] show step 3, and steps 1 and 2 in one sentence each. Link the page on the category of solutions and do not define initial objects again. The page opens with three small groups and not with the column, because the product can be seen there. The column returns at the end. x.cat.partners.two-ways finds the circles once more, without chains, and gives a case in which all small limits exist, and a set of candidates too, and only the keeping of limits fails.
 
   - id: why-times-distributes
     question: Why is $2\cdot(3+4)$ the same as $2\cdot3+2\cdot4$?
     role: spine
     answer: >-
-      Because multiplying by a set $B$ is a left partner. A map of two variables is a map to a set of functions. Left partners keep sums, So the bracket can be multiplied out in every category in which for each $K$ there is an object $K^B$ whose incoming arrows $A\to K^B$ are the arrows $A\times B\to K$. Where the law fails, some such object is missing. That the arrows from $B$ to $K$ form some object is not enough. Linear maps form a vector space, and the law fails for vector spaces.
+      Because multiplying by a set $B$ is a left partner. A map of two variables is a map to a set of functions. Left partners keep sums. So the bracket can be multiplied out in every category in which for each $K$ there is an object $K^B$ whose incoming arrows $A\to K^B$ are the arrows $A\times B\to K$. Where the law fails, some such object is missing. That the arrows from $B$ to $K$ form some object is not enough. Linear maps form a vector space, and the law fails for vector spaces.
     opening: >-
       Everybody learns the law for brackets first and the laws for powers later. Go the other way. Colour the seven rows of a rectangle with two columns, each place
       black or white. A colouring is a choice of one of four dominoes for each row. For the first three rows and the last four rows one can choose
@@ -188,4 +189,4 @@ readings:
       colourings and not a rule for powers. Otherwise the argument goes in a circle. The wrong turn: products and sums exist for groups and for vector spaces too, so
       the law holds there. For lines one side has dimension $3$ and the other $4$. So one learns by wrong addition that something is missing. An exponential is explained here in
       the words of [[cat.exponentials.set]], an object $K^B$ with an arrow of evaluation. The notation for transposes is that of [[cat.transpose.correspondence]],
-      whose part 3 is quoted, with its reason for sets. The proof that teaches most is that of [[cat.partners.distributive]]. It is the proof that left partners keep colimits, with one sum in place of all colimits, and it asks only for exponentials by the one object $B$. Two colours are enough for numbers, but for an isomorphism one needs all $K$. Say that an exponential may also be missing where the law holds. The page ends with x.cat.partners.brackets.
+      whose part 3 is quoted, with its reason for sets. The proof that teaches most is that of [[cat.partners.distributive]]. It is the proof that left partners keep colimits, with one sum in place of all colimits, and it asks only for exponentials by the one object $B$. Counting colourings with two colours is enough for numbers. In a general category no single $K$ need be enough, and the proof puts for $K$ the two sides themselves. Say that an exponential may also be missing where the law holds. The page ends with x.cat.partners.brackets.

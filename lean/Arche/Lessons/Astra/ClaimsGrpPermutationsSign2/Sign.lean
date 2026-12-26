@@ -10,7 +10,7 @@ theorem matrix {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     rw [h,Matrix.permMatrix_mulVec]
     ext j
     simp [Pi.single_apply,eq_comm]
-    simp only [Equiv.eq_symm_apply,eq_comm (σ i)]
+    simp only [Equiv.eq_symm_apply,eq_comm]
   rw [e,Matrix.det_permutation,sign_inv]
 
 theorem onlySign {ι : Type*} [Fintype ι] [DecidableEq ι] (h : 2 ≤ Fintype.card ι) :

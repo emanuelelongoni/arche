@@ -40,7 +40,7 @@ theorem what_carries_over (p : ℝ → ℝ) (r a' b : ℝ)
     rw [shift, sigmoid_lt_iff]
     unfold a
     linarith [log_pos (show (1 : ℝ) < 1000 by norm_num)]
-  refine ⟨by dsimp [a]; ring, ?_, shift, smaller, ?_, ?_, ?_⟩
+  refine ⟨by ring, ?_, shift, smaller, ?_, ?_, ?_⟩
   · intro x
     rw [shift, logisticOdds, logisticOdds,
       show a' + b * x = log 1000 + (a + b * x) by unfold a; ring,

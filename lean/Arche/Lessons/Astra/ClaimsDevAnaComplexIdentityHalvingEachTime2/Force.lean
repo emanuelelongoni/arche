@@ -67,7 +67,7 @@ theorem certificate :
       (convex_ball (0:ℂ) 1).isPreconnected (sub (mem_ball_self (by norm_num)))
     filter_upwards [ball_mem_nhds (1/2:ℂ) (by norm_num : (0:ℝ) < 1/2)] with z hz
     rw [← Complex.taylorSeries_eq_on_ball' hz (hf.mono sub)]
-    simp [all]
+    simp only [all, mul_zero, zero_mul, tsum_zero, Pi.zero_apply]
   · intro s
     let p : ℂ[X] := ∏ a ∈ s, (X - C a)
     have roots (z : ℂ) : p.eval z = 0 ↔ z ∈ s := by

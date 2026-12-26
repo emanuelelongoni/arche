@@ -134,7 +134,7 @@ theorem turns (i : ℤ) (x : ZMod n) : cornerMap n (rot n ^ i) x = x + i := by
   | negSucc m =>
     rw [zpow_negSucc, map_inv]
     apply (cornerMap n (rot n ^ (m+1))).injective
-    rw [Perm.apply_inv_self, cornerMap_rot_pow]
+    rw [show ∀ (f : Perm (ZMod n)), f (f⁻¹ x) = x from fun f => f.apply_symm_apply x, cornerMap_rot_pow]
     push_cast
     ring
 

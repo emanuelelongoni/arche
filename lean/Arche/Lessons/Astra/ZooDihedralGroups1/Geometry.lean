@@ -122,23 +122,25 @@ open Matrix
 lemma vertex_int (k : ℤ) :
     xy (v (k : ZMod n)) = ![sin (theta n k),cos (theta n k)] := by
   have aux (j : ℕ) : v (j : ZMod n) = Complex.exp (theta n j * Complex.I) := by
-    rw [v_natCast,ζ,← Complex.exp_nat_mul]
+    rw [v_natCast,ζ,← Complex.exp_natCast_mul]
     congr 1
     unfold theta
     push_cast
     ring
   cases k with
   | ofNat j =>
-    rw [Int.cast_natCast,aux]
+    rw [show (Int.ofNat j : ZMod n) = (j : ZMod n) from Int.cast_natCast _,aux]
     simp [xy,Complex.exp_mul_I]
+    exact ⟨rfl,rfl⟩
   | negSucc j =>
-    rw [Int.negSucc_eq,Int.cast_neg,Int.cast_natCast,v_neg,aux]
+    rw [show Int.negSucc j = -(↑(j+1) : ℤ) by omega,Int.cast_neg,Int.cast_natCast,v_neg,aux]
     have neg : theta n (-(↑(j+1) : ℤ)) = - theta n (j+1 : ℕ) := by
       unfold theta
       push_cast
       ring
     rw [neg]
     simp [xy,Complex.exp_mul_I]
+    exact ⟨rfl,rfl⟩
 
 lemma matrices (k : ℤ) (z : ℂ) :
     xy (plane n (ρ n ^ k) z) = cw (theta n k) *ᵥ xy z ∧
@@ -212,6 +214,61 @@ lemma reflection (a : ℝ) :
     exact ⟨x,by simpa [hy] using d⟩
   · rintro ⟨x,rfl⟩
     simpa using action x 0
+
+def list (n : ℕ) (b : Bool) (k : ZMod n) : DihedralGroup n :=
+  if b then σ n * ρ n ^ k.val else ρ n ^ k.val
+
+lemma listing : Function.Bijective (fun p : Bool × ZMod n => list n p.1 p.2) := by
+  apply (Nat.bijective_iff_injective_and_card _).mpr
+  refine ⟨?_,by rw [Nat.card_prod,Nat.card_zmod,DihedralGroup.nat_card]; simp⟩
+  rintro ⟨b,i⟩ ⟨d,j⟩
+  cases b <;> cases d <;> simp [list,ρ,σ]
+
+def AngleFacts (n : ℕ) (k : ℤ) : Prop :=
+  let t := theta n k
+  let a := t/2
+  mirrorMat t = !![-1,0;0,1] * cw t ∧
+  (mirrorMat t)ᵀ = mirrorMat t ∧ (cw t).det = 1 ∧ (mirrorMat t).det = -1 ∧
+  u a = cw (-a) *ᵥ ![0,1] ∧
+  (∀ x y : ℝ, mirrorMat t *ᵥ (x • u a + y • w a) = x • u a - y • w a) ∧
+  (∀ v : Vec, mirrorMat t *ᵥ v = v ↔ ∃ x : ℝ, v = x • u a)
+
+omit [NeZero n] in
+lemma facts (k : ℤ) : AngleFacts n k := by
+  simpa only [AngleFacts,two_mul,add_halves] using reflection (theta n k / 2)
+
+theorem normal_form (n : ℕ) [NeZero n] :
+    orderOf (ρ n) = n ∧ orderOf (σ n) = 2 ∧ σ n * ρ n * σ n = (ρ n)⁻¹ ∧
+    Function.Bijective (fun p : Bool × ZMod n => list n p.1 p.2) ∧
+    (∀ a b k l : ℤ, (σ n ^ a * ρ n ^ k) * (σ n ^ b * ρ n ^ l) =
+      σ n ^ (a+b) * ρ n ^ ((if Even b then k else -k) + l)) ∧
+    (∀ k : ℤ, ρ n ^ k * σ n = σ n * ρ n ^ (-k) ∧ orderOf (σ n * ρ n ^ k) = 2) ∧
+    (∀ i j : ℤ, (σ n * ρ n ^ i) * (σ n * ρ n ^ j) = ρ n ^ (j-i) ∧
+      theta n (j-i) = 2 * (π * (j-i : ℝ) / n)) ∧
+    ((zpowers (ρ n)).index = 2 ∧ (zpowers (ρ n)).Normal ∧
+      IsComplement' (zpowers (ρ n)) (zpowers (σ n))) ∧
+    Function.Injective (plane n) ∧ (3 ≤ n → (plane n).range = D n) ∧
+    (∀ k : ℕ, cw (theta n 1)^k = cw (theta n k)) ∧
+    (∀ k : ℤ, AngleFacts n k ∧ ∀ z : ℂ,
+      xy (plane n (ρ n ^ k) z) = cw (theta n k) *ᵥ xy z ∧
+      xy (plane n (σ n * ρ n ^ k) z) = mirrorMat (theta n k) *ᵥ xy z) ∧
+    cw (theta 1 1) = 1 ∧ cw (theta 2 1) = -1 ∧
+    mirrorMat (theta 2 1) = !![1,0;0,-1] := by
+  refine ⟨orderOf_r_one,orderOf_sr _,by simp [σ,ρ],listing,rule,?_,?_,complement,
+    plane_injective,plane_range,cw_pow n,fun k => ⟨facts k,matrices k⟩,?_,?_,?_⟩
+  · intro k
+    simp [ρ,σ,orderOf_sr]
+  · intro i j
+    simp [ρ,σ,theta]
+    ring
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [cw,theta]
+  · rw [show theta 2 1 = π by norm_num [theta]]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [cw]
+  · rw [show theta 2 1 = π by norm_num [theta]]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [mirrorMat]
 
 end
 end Arche.Lessons.Astra.ZooDihedralGroups1.Geometry

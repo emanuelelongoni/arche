@@ -46,7 +46,7 @@ Modulo $2$ they become $X$ and $1$. Modulo $3$ they become $1$ and $X$. If $3X +
 So the factorisation is real. And now one sees [how it was made][^sheets]. A remainder modulo $6$ is a pair of a remainder modulo $2$ and one modulo $3$. So a polynomial modulo $6$ is [a pair of polynomials, one on each sheet][^crt].
 
 [^sheets]: ![sheets]
-  The polynomials on the two sheets. In each column $X$ is multiplied by $1$, and the product is $X$ on both sheets.
+  The polynomials on the two sheets. Multiply the two entries in each row. The product is $X$ on both sheets.
 
 [^crt]: This is the Chinese remainder theorem, applied to each coefficient. [What do many coprime ideals give?](/read/dev.ring.crt.family.many-ideals)
 

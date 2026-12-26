@@ -19,24 +19,24 @@ lemma bounds (h x y : ℝ) (hp : 0 < h) (hl : h < 1) :
     h * len x y ≤ z ∧ z ≤ (2-h)*len x y ∧
     (h * len x y = z ↔ x = -y) ∧ (z = (2-h)*len x y ↔ x = y) := by
   intro z
-  have zl : z^2 - (h * len x y)^2 = (1-h)*(x+y)^2 := by
+  have zl : z^2 - (h * len x y)^2 = 2*(1-h)*(x+y)^2 := by
     unfold z
     rw [mul_pow, sqLen, sqLen]
     ring
-  have zu : ((2-h)*len x y)^2 - z^2 = (1-h)*(x-y)^2 := by
+  have zu : ((2-h)*len x y)^2 - z^2 = 2*(1-h)*(x-y)^2 := by
     unfold z
     rw [mul_pow, sqLen, sqLen]
     ring
-  have h₀ : 0 < 1-h := by linarith
+  have h₀ : 0 < 2*(1-h) := by linarith
   have l := mul_nonneg hp.le (posLen x y)
   have u := mul_nonneg (show 0 ≤ 2-h by linarith) (posLen x y)
   have p : 0 ≤ z := posLen _ _
   refine ⟨le_of_sq_le_sq (by nlinarith [mul_nonneg h₀.le (sq_nonneg (x+y))]) p,
     le_of_sq_le_sq (by nlinarith [mul_nonneg h₀.le (sq_nonneg (x-y))]) u, ?_, ?_⟩
   · rw [← sq_eq_sq₀ l p, eq_comm, ← sub_eq_zero, zl]
-    simp [h₀.ne', eq_neg_iff_add_eq_zero]
+    simp [(show 1-h ≠ 0 by linarith), eq_neg_iff_add_eq_zero]
   · rw [← sq_eq_sq₀ p u, eq_comm, ← sub_eq_zero, zu]
-    simp [h₀.ne', sub_eq_zero]
+    simp [(show 1-h ≠ 0 by linarith), sub_eq_zero]
 
 theorem m1 :
     (∀ x y : ℝ, let z := len (x+0.99*y) (0.99*x+y)
@@ -46,7 +46,7 @@ theorem m1 :
     (∀ x y : ℝ, (x+0.99*y = 1.98 ∧ 0.99*x+y = 2) ↔ x = 0 ∧ y = 2) ∧
     (∀ x y : ℝ, (x+0.99*y = 2 ∧ 0.99*x+y = 1.98) ↔ x = 2 ∧ y = 0) := by
   refine ⟨fun x y => ?_, ?_, ?_, ?_⟩
-  · convert bounds 0.01 x y (by norm_num) (by norm_num) using 1 <;> norm_num
+  · convert bounds 0.01 x y (by norm_num) (by norm_num) using 1; norm_num
   all_goals
     intro x y
     constructor <;> rintro ⟨hx,hy⟩ <;> constructor <;> linarith

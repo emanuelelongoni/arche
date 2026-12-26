@@ -14,8 +14,11 @@ private theorem matchPair {P Q S T : ℂ} (h : P ≠ Q) (k : S ≠ T) :
     · intro z
       simp [hc]
     · intro w
-      simp [hc]
-  · rw [show c * (Q - P) = T - S from div_mul_cancel₀ _ (sub_ne_zero.mpr h.symm)]
+      simp only [add_sub_cancel_right]
+      rw [mul_div_cancel₀ _ hc]
+      ring
+  · change S + c * (Q - P) = T
+    rw [show c * (Q - P) = T - S from div_mul_cancel₀ _ (sub_ne_zero.mpr h.symm)]
     ring
   · intro x y
     rw [dist_eq_norm, dist_eq_norm, ← norm_mul]

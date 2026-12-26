@@ -104,4 +104,44 @@ theorem m7 :
     rw [map_mul, map_inv, mul_inv_eq_one] at hh
     exact huv hh
 
+private def term (n : ℕ) : Icc (0:ℝ) 1 :=
+  ⟨1 / (n:ℝ), by
+    refine ⟨by positivity, ?_⟩
+    by_cases h : n = 0
+    · simp [h]
+    · exact one_div_le_one_div_of_le (by norm_num : (0:ℝ) < 1)
+        (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr h) |>.trans (by norm_num)⟩
+
+theorem m10 :
+    (∀ cl : Set X → Set X, (∀ A, A ⊆ cl A) → Monotone cl →
+      ∀ f : X → X, Injective f → (∀ A, f '' cl A = cl (f '' A)) →
+      cl (range f) = range f → ∀ y ∉ range f, ∀ n : ℕ,
+        f^[n] y ∉ cl ((fun m : ℕ => f^[m] y) '' Ioi n)) ∧
+    (∀ n : ℕ, 1 ≤ n → (term n).val = 1 / (n:ℝ) ∧
+      term n ∉ closure (term '' Ioi n)) := by
+  constructor
+  · intro cl _ mono f hf comm closed y hy n
+    have fixed (k : ℕ) : cl (range (f^[k+1])) = range (f^[k+1]) := by
+      induction k with
+      | zero => exact closed
+      | succ k ih =>
+        have e : range (f^[k+1+1]) = f '' range (f^[k+1]) := by
+          rw [← Set.range_comp, iterate_succ' f (k+1)]
+        rw [e, ← comm, ih]
+    have sub : (fun m : ℕ => f^[m] y) '' Ioi n ⊆ range (f^[n+1]) := by
+      rintro _ ⟨m, hm, rfl⟩
+      exact later hm y
+    intro h
+    exact ((m2 f hf y hy).1 n).2 (fixed n ▸ mono sub h)
+  · intro n hn
+    refine ⟨rfl, ?_⟩
+    have sub : term '' Ioi n ⊆ Iic (term (n+1)) := by
+      rintro _ ⟨m, hm, rfl⟩
+      change 1 / (m:ℝ) ≤ 1 / ((↑(n+1 : ℕ)):ℝ)
+      exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast (show n+1 ≤ m from hm))
+    have lt : term (n+1) < term n := by
+      change 1 / ((↑(n+1 : ℕ)):ℝ) < 1 / (n:ℝ)
+      exact one_div_lt_one_div_of_lt (by positivity) (by exact_mod_cast Nat.lt_succ_self n)
+    exact fun h => lt.not_ge (closure_minimal sub isClosed_Iic h)
+
 end Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Trail

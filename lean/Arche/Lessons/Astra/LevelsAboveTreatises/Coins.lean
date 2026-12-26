@@ -42,5 +42,28 @@ theorem bound {ι : Type*} [Fintype ι] (z : ι → ℂ) (c : ℂ)
   rw [sub_sub_sub_cancel_right,←dist_eq_norm,←dist_eq_norm,←dist_eq_norm,touch,touch] at eq
   nlinarith [apart i j ne]
 
+def point (x y : ℝ) : ℂ := ⟨x, y * √3⟩
+lemma sq (x y a b : ℝ) :
+    dist (point x y) (point a b) ^ 2 = (x-a)^2 + 3 * (y-b)^2 := by
+  rw [dist_eq_norm,Complex.sq_norm,Complex.normSq_apply]
+  simp only [point,Complex.sub_re,Complex.sub_im]
+  rw [←sub_mul,←pow_two (a := (y-b)*√3),mul_pow,Real.sq_sqrt (by norm_num)]
+  ring
+
+theorem six : ∃ z : Fin 6 → ℂ, (∀ i, dist (z i) 0 = 2) ∧
+    ∀ i j, i ≠ j → 2 ≤ dist (z i) (z j) := by
+  let z : Fin 6 → ℂ := ![point 2 0,point 1 1,point (-1) 1,
+    point (-2) 0,point (-1) (-1),point 1 (-1)]
+  refine ⟨z,?_,?_⟩
+  · intro i
+    suffices h : dist (z i) (point 0 0)^2 = 4 by
+      rw [show point 0 0 = 0 by ext <;> simp [point]] at h
+      nlinarith [dist_nonneg (x := z i) (y := 0)]
+    fin_cases i <;> norm_num [z,sq]
+  · intro i j h
+    suffices a : 4 ≤ dist (z i) (z j)^2 by
+      nlinarith [dist_nonneg (x := z i) (y := z j)]
+    fin_cases i <;> fin_cases j <;> first | exact (h rfl).elim | norm_num [z,sq]
+
 end
 end Arche.Lessons.Astra.LevelsAboveTreatises.Coins

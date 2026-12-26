@@ -218,11 +218,12 @@ lemma localMean (p : V → ℝ) (v : V)
       unfold w
       rcases hi with a|a <;> rw [a] <;> split_ifs <;> first | contradiction | linarith
   rw [eq_div_iff pos.ne',← sub_eq_zero (a := p v * _),mul_sum,←sum_sub_distrib]
+  apply Iff.of_eq
   congr 1
   unfold flux
   apply sum_congr rfl
   intro i _
-  unfold current drop
+  unfold current drop w
   split_ifs with a b b
   · rw [a,b]; ring
   · rw [a]; ring

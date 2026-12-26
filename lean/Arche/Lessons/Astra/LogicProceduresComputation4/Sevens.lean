@@ -49,15 +49,14 @@ private theorem procedures (digits : ℕ → ℕ) :
     omega
   · have cut : Computable (fun n => decide (n < m)) :=
       Primrec.nat_lt.decide.to_comp.comp Computable.id (Computable.const m)
-    exact cut.of_eq fun n => by rw [show (n < m) = (n ≤ m-1) by exact propext (by omega)]
+    exact cut.of_eq fun n => by by_cases hn : n < m <;> simp [hn,show n ≤ m-1 ↔ n < m by omega]
 
-/-- Check the decimal convention on the first seven of π, in position 13. -/
+/-- Check the decimal convention on the seven in position 13 of π. -/
 theorem digitCheck : piDigit 13 = 7 := by
   have h : ⌊Real.pi * 10^13⌋₊ = 31415926535897 := by
     apply (Nat.floor_eq_iff (by positivity)).mpr
     constructor <;> norm_num <;> linarith [Real.pi_gt_d20,Real.pi_lt_d20]
   rw [piDigit,h]
-  decide
 
 /-- logic.procedures.eg-sevens. The alternatives describe the two kinds
 of programs without deciding which one works for the digits of π. -/

@@ -111,7 +111,6 @@ lemma square : Function.Injective symmetries ∧ symmetries.range = P p1 := by
   · rintro _ ⟨x,rfl⟩
     exact (show ∀ x, symmetry x • p1 = p1 by decide +kernel) x
   · rw [eight,← Nat.card_congr (MonoidHom.ofInjective inj').toEquiv,DihedralGroup.nat_card]
-    decide
 
 lemma dihedral (p : Pairing) : Nonempty (P p ≃* DihedralGroup 4) := by
   obtain ⟨g,hg⟩ := φ_surjective (swap p1 p)

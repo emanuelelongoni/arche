@@ -107,4 +107,46 @@ theorem model (h : Fits m n t a b) : Model m n t a b := by
     obtain ⟨z,hz⟩ := bij.2 g
     exact ⟨z,hz,fun w hw => bij.1 (hw.trans hz.symm)⟩
 
+theorem necessary (h : Fits m n t a b) : t ^ n ≡ 1 [ZMOD (m : ℤ)] := by
+  have e := conjugate h.1 n
+  rw [h.1.right, one_mul, inv_one, mul_one] at e
+  have z : a ^ (t ^ n) = a ^ (1 : ℤ) := e.symm.trans (zpow_one a).symm
+  have f := zpow_eq_zpow_iff_modEq.mp z
+  rwa [(model h).2.1] at f
+
+theorem universal (h : Fits m n t a b) (s : Rel m n t c d) :
+    ∃! f : G →* H, f a = c ∧ f b = d := by
+  let e := Equiv.ofBijective _ ((iff_forms h.1).mp h)
+  let f : G → H := fun g => form c d (e.symm g)
+  have value (x : Fin m × Fin n) : f (form a b x) = form c d x := by
+    change form c d (e.symm (e x)) = _
+    rw [e.symm_apply_apply]
+  have mul (x y : G) : f (x*y) = f x * f y := by
+    obtain ⟨i,rfl⟩ := ((iff_forms h.1).mp h).2 x
+    obtain ⟨j,rfl⟩ := ((iff_forms h.1).mp h).2 y
+    rw [← product h.1,value,value,value,product s]
+  let F : G →* H := MonoidHom.mk' f mul
+  refine ⟨F,⟨?_,?_⟩,?_⟩
+  · change f a = c
+    exact (congrArg f (letters h.1).1.symm).trans ((value _).trans (letters s).1)
+  · change f b = d
+    exact (congrArg f (letters h.1).2.symm).trans ((value _).trans (letters s).2)
+  · rintro k ⟨ka,kb⟩
+    ext x
+    obtain ⟨z,rfl⟩ := ((iff_forms h.1).mp h).2 x
+    change k (form a b z) = f (form a b z)
+    rw [value]
+    simp [form,ka,kb]
+
+theorem unique (h : Fits m n t a b) (s : Fits m n t c d) :
+    ∃ e : G ≃* H, e a = c ∧ e b = d := by
+  obtain ⟨f,⟨fa,fb⟩,_⟩ := universal h s.1
+  have sur : Function.Surjective f := by
+    intro x
+    obtain ⟨z,rfl⟩ := ((iff_forms s.1).mp s).2 x
+    exact ⟨form a b z, by simp [form,fa,fb]⟩
+  have : Finite G := Finite.of_surjective _ ((iff_forms h.1).mp h).2
+  exact ⟨MulEquiv.ofBijective f ((Nat.bijective_iff_surjective_and_card f).mpr
+    ⟨sur,h.2.2.trans s.2.2.symm⟩),fa,fb⟩
+
 end Arche.Lessons.Astra.FreeWordsAndRelations1.Shared

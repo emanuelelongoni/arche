@@ -31,6 +31,7 @@ theorem zshift (i : ℤ) (z : ZMod m × ZMod n) :
     apply (α m n ^ (i+1)).injective
     rw [← Equiv.Perm.mul_apply,mul_inv_cancel,shift]
     simp
+    exact Prod.ext (by dsimp only; ring) rfl
 
 variable [NeZero n] (h : (t : ZMod m)^n = 1)
 
@@ -64,7 +65,7 @@ theorem conjugate : β h * α m n * (β h)⁻¹ = α m n ^ t := by
   simp
 
 theorem origin (i j : ℕ) :
-    (α m n ^ i * β h ^ j) (0,0) = (i,j) := by
+    (α m n ^ i * β h ^ j) (0,0) = ((i : ZMod m),(j : ZMod n)) := by
   rw [Equiv.Perm.mul_apply,iterate,shift]
   simp
 

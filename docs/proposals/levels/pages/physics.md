@@ -88,7 +88,7 @@ Paths that make something stationary.
    - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction)
 2. **Why do planets move on ellipses?** 4 atoms.
 3. **How do coupled things oscillate?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits)
 
 ## Small things
 

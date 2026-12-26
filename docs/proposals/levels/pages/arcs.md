@@ -108,7 +108,7 @@ Come nearer and nearer, and be sure that something is there at the end.
 Count too much, correct, and correct the correction. What is left after cancellation does not depend on how one counted.
 
 1. [What can be counted without making a list?](combinatorics.md#count-first) (Combinatorics). Inclusion, exclusion and cancelling pairs.
-2. [How can a sum over an order be undone?](combinatorics.md#orders-first) (Combinatorics). Inversion in any order, with one function that holds all the signs.
+2. [What do the chains of an order know?](combinatorics.md#orders-first) (Combinatorics). Inversion in any order, with one function that holds all the signs.
 3. [What is the average of something irregular?](numbers.md#arithmetic-functions) (Numbers). The same inversion for divisors.
 4. [What does an alternating sum know about a space?](topology.md#euler) (Topology). The alternating sum of the faces belongs to the space.
 5. [How can algebra count holes?](topology.md#homology) (Topology). The number becomes a list of groups.

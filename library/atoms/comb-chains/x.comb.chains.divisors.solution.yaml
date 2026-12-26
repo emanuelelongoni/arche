@@ -1,0 +1,44 @@
+id: x.comb.chains.divisors.solution
+kind: solution
+cluster: comb-chains
+status: draft
+title: A cube and a rectangle
+gist: Twenty divisors for the product of six primes, and one more than the smaller exponent for two primes.
+body: |-
+  *The answer*
+
+  (a) $20$. (b) $\min(a,b)+1$.
+
+  *The argument*
+
+  *Step 1.* For $N=30030$ the largest number is $\binom63=20$. A divisor is the product of a subset of the six primes, and one divisor divides another one exactly if the first subset is contained in the second. So the claim is [[comb.order.sperner]] for $n=6$.
+
+  *Step 2.* For $N=2^a3^b$ the largest number is $\min(a,b)+1$. Let $2^i3^j$ and $2^{i'}3^{j'}$ be two of the chosen divisors. If $i=i'$, one of them divides the other one. So different chosen divisors have different $i$, and in the same way different $j$. There are $a+1$ values of $i$ and $b+1$ values of $j$. Conversely let $c=\min(a,b)$. The divisors $2^i3^{c-i}$ with $0\le i\le c$ do not divide each other, because if one exponent is larger, the other one is smaller. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.chains.divisors
+requires:
+- atom: comb.order.sperner
+  capability: apply
+  reason: It gives the largest number of subsets of a set with six elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $N=30030$ the largest number is $\binom63=20$.
+  title: Six different primes
+- id: s2
+  output: For $N=2^a3^b$ the largest number is $\min(a,b)+1$.
+  title: Two primes
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Sperner.lean
+  declaration: Arche.Lessons.Next.N7Chains.Sperner.divisors
+  scope: Both answers as the largest number of divisors of which none divides another one, (b) for all a, b >= 0.
+    In (a) the divisors of 30030 are shown to be the products of the subsets of the six primes, with divisibility
+    as inclusion, and the certified theorem of Sperner is used for n = 6. In (b) the exponents are compared as in
+    the prose, and the divisors 2^i 3^(c-i) give the lower bound.

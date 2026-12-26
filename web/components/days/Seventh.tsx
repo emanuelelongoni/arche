@@ -20,7 +20,7 @@ export default function Seventh({ post }: PostProps) {
   // Corners as parts of the width and the height.
   const [at, setAt] = useState<P[]>([[0.55, 0.9], [0.95, 0.76], [0.72, 0.07]]);
   const [cut, setCut] = useState(false);
-  const [held, setHeld] = useState<number | null>(null);
+  const [held, setHeld] = useState<{ corner: number; pointer: number } | null>(null);
   useEffect(() => {
     let first = true;
     const watch = new ResizeObserver(([e]) => {
@@ -33,27 +33,29 @@ export default function Seventh({ post }: PostProps) {
     watch.observe(svg.current!);
     return () => watch.disconnect();
   }, []);
-  const [A, B, C] = at.map((p): P => [p[0] * box[0], p[1] * box[1]]);
+  // On a wide screen the words stand on the left, and no corner may go behind them.
+  const least = box[0] > 820 ? 510 / box[0] : 0.015;
+  const inside = (p: P): P => [Math.min(0.985, Math.max(least, p[0])), Math.min(0.97, Math.max(0.03, p[1]))];
+  const seen = at.map(inside);
+  const [A, B, C] = seen.map((p): P => [p[0] * box[0], p[1] * box[1]]);
   const [D, E, F] = [on(B, C, 1 / 3), on(C, A, 1 / 3), on(A, B, 1 / 3)];
   // Where the lines meet, as balance points of masses in the corners.
   const [X, Y, Z] = [mean(A, B, C, 1, 4, 2), mean(A, B, C, 2, 1, 4), mean(A, B, C, 4, 2, 1)];
-  // Too small for numbers, and no triangle at all.
   const flat = area(A, B, C) < 0.02 * box[0] * box[1];
-  const gone = area(A, B, C) < 1;
   const put = (i: number, p: P) => {
-    const next = at.map((q, j): P => (j === i ? [Math.min(0.985, Math.max(0.015, p[0])), Math.min(0.97, Math.max(0.03, p[1]))] : q));
-    setAt(next);
+    setAt(at.map((q, j): P => (j === i ? inside(p) : q)));
   };
   const drag = (e: PointerEvent) => {
-    if (held === null) return;
+    if (held?.pointer !== e.pointerId) return;
     const r = svg.current!.getBoundingClientRect();
-    put(held, [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
+    put(held.corner, [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
   };
+  const drop = (e: PointerEvent) => held?.pointer === e.pointerId && setHeld(null);
   const key = (i: number) => (e: KeyboardEvent) => {
     const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!by) return;
     e.preventDefault();
-    put(i, [at[i][0] + by[0] * 0.015, at[i][1] + by[1] * 0.025]);
+    put(i, [seen[i][0] + by[0] * 0.015, seen[i][1] + by[1] * 0.025]);
   };
   const pieces: [P, P, P][] = [[A, Z, B], [Z, X, B], [B, X, C], [X, Y, C], [C, Y, A], [Y, Z, A], [X, Y, Z]];
   return (
@@ -61,7 +63,7 @@ export default function Seventh({ post }: PostProps) {
       post={post}
       className={`${display.variable} ${text.variable}`}
       art={
-        <svg ref={svg} viewBox={`0 0 ${box[0]} ${box[1]}`} role="group" aria-label={gone ? "Three corners on one line." : "A triangle with a line from each corner to a point one third along the opposite side. The lines leave a small black triangle in the middle."} onPointerMove={drag} onPointerUp={() => setHeld(null)} onPointerCancel={() => setHeld(null)}>
+        <svg ref={svg} viewBox={`0 0 ${box[0]} ${box[1]}`} role="group" aria-label={flat ? "A triangle too thin or too small to show its pieces." : "A triangle with a line from each corner to a point one third along the opposite side. The lines leave a small black triangle in the middle."} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop}>
           <path d={path(A, B, X)} fill="#0E638E" />
           <path d={path(B, C, Y)} fill="#D42A20" />
           <path d={path(C, A, Z)} fill="#FAC22B" />
@@ -81,7 +83,12 @@ export default function Seventh({ post }: PostProps) {
               );
             })}
           {[A, B, C].map((p, i) => (
-            <g key={i} className="seventh__corner" tabIndex={0} role="button" aria-label={`Corner ${i + 1}. Drag it, or move it with the arrow keys.`} transform={`translate(${p[0]} ${p[1]})`} onKeyDown={key(i)} onPointerDown={(e) => (e.preventDefault(), svg.current!.setPointerCapture(e.pointerId), setHeld(i))}>
+            <g key={i} className="seventh__corner" tabIndex={0} role="button" aria-label={`Corner ${i + 1}. Drag it, or move it with the arrow keys.`} transform={`translate(${p[0]} ${p[1]})`} onKeyDown={key(i)} onPointerDown={(e) => {
+                e.preventDefault();
+                if (held) return;
+                svg.current!.setPointerCapture(e.pointerId);
+                setHeld({ corner: i, pointer: e.pointerId });
+              }}>
               <circle r="26" fill="transparent" />
               <circle r="9" fill="#F7F1E1" stroke="#111" strokeWidth="3" />
             </g>
@@ -90,7 +97,7 @@ export default function Seventh({ post }: PostProps) {
       }
     >
       <p className="stage__told" role="status">
-        {cut && gone ? "The three corners lie on one line. Move one of them off it to see the seven pieces." : cut ? "Seven pieces of the same area. A dashed line ends in the middle of a side, so it halves its triangle. And the half that touches the black one has a side as long on the same line, and the same corner opposite." : ""}
+        {cut && flat ? "The triangle is too thin or too small to show the pieces. Spread the corners apart." : cut ? "Seven pieces of the same area. A dashed line ends in the middle of a side, so it halves its triangle. And the half that touches the black one has a side as long on the same line, and the same corner opposite." : ""}
       </p>
       <div className="stage__acts">
         <button type="button" aria-pressed={cut} onClick={() => setCut(!cut)}>

@@ -7,27 +7,27 @@
 
     1. Write down $S$ for $p = 5, 13, 17, 29$.
     2. The map $(x, y, z) \mapsto (x, z, y)$ is its own inverse. What does a triple tell you about $p$ if this map does not change it? What must be true of the number of elements of $S$, so that there is such a triple for certain?
-    3. Draw each triple as a windmill: a square with the side $x$, and at each corner a rectangle with the sides $y$ and $z$, all four turned in the same direction. The area is $p$. Two different triples may give the *same outline*. Make a map from this observation, with formulas. Be careful: there are several cases.
+    3. Draw each triple as a windmill. Take the square of all points with both coordinates between $0$ and $x$. Put a rectangle on its upper side, which reaches from $0$ to $y$ to the right and from $x$ to $x + z$ upwards. Turn this rectangle about the centre of the square by one, two and three quarter turns. The square and the four rectangles have together the area $p$. Two different triples may give the *same outline*, if one may also turn the paper over. Make a map from this observation, with formulas. Be careful: there are several cases.
     4. Show that the new map is its own inverse as well and leaves exactly one triple alone. Where do you use that $p$ is a prime? What follows for $p$?
     5. Try the method on other numbers and other equations. What happens for a number that leaves the remainder $1$ and is no prime?
   good:
   - "The map in part 3 is given for every triple, and no triple lies between the cases."
   - "The one triple that stays is found, and it is proved that there is no other."
-  - "It says which numbers have been shown to exist, and that the proof does not find them."
+  - "It distinguishes what the argument with odd and even promises from any way that is given to find the two squares."
   note: |-
     To test part 1, count the triples for each of the four primes. Is the number of them what you expect from part 4? The proof is due to Don Zagier, who put it into one sentence in 1990 (*American Mathematical Monthly* 97), after an idea of Roger Heath-Brown. Look at it only after your own attempt.
   why: |-
-    *Counting twice, without counting.* Nobody finds out how many elements $S$ has. Two maps that pair them off say that the number is odd, and that this forces something to stay.
+    *Counting twice, without counting.* The proof does not need to know how many elements $S$ has. A map that leaves exactly one of them alone says that the number is odd. So the other map must leave something alone too.
 - id: congruences-to-order
   title: Congruences to order
   question: |-
     Turn a ring with $p$ places, for a prime $p$. What does not change is easy to count, and all the rest comes in groups of $p$. Make your own congruences in this way.
 
-    1. Put zeros and ones on a ring with $p$ places so that no two ones are neighbours. Count for $p = 3, 5, 7$. Which congruence do you get? Find a rule by which these numbers grow, and write down what you have proved about it.
+    1. Number the places of the ring, and put zeros and ones on them so that no two ones are neighbours. Count these arrangements for $p = 3, 5, 7$. Two of them are different if they differ at any place, even if one can be turned into the other. Then turn by one place. Which congruence do you get? Find a rule by which these numbers grow, and write down what you have proved about it.
     2. Take all permutations of $p$ points that are one single cycle. Conjugate them with one of them. Which do not change? Which known congruence comes out?
     3. Look for a third example that you have not seen anywhere.
     4. Now let the ring have $n$ places, where $n$ is no prime. Which sizes have the groups of arrangements? State a congruence for $n = p^2$, and then a sum over all divisors of $n$ that is divisible by $n$.
-    5. A congruence proved by turning has a reason. Take $\binom{2p}{p} \equiv 2$. For $p \ge 5$ it even holds modulo $p^3$, a theorem of Wolstenholme. Can one see the higher powers by turning more? How far do you get?
+    5. A congruence proved by turning has a reason. Begin with $\binom{2p}{p} \equiv 2$ modulo $p$. For $p \ge 5$ it even holds modulo $p^3$. This follows from [Wolstenholme's theorem](/atom/nt.modular.wolstenholme). Can one see the higher powers by turning more? How far do you get?
   good:
   - "For each congruence the set, the turning and the arrangements that do not change are named."
   - "It is said where $p$ must be a prime, and an $n$ is shown for which the statement fails."

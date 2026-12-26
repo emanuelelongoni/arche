@@ -473,3 +473,97 @@ with Fig("around", 190) as f:
     for x, y in ((180, 108), (194, 122), (200, 104), (176, 126)):
         f.dot(x, y, "a", 3.6)
     f.path("M176 126L180 108L200 104L194 122")
+
+# ---------------------------------------------------------------- What does a map of rings do to the points?
+folder("dev.ring.spec.map.make-twelve-zero")
+PR = [2, 3, 5, 7, 11, 13]
+
+with Fig("cut", 226) as f:
+    X = lambda i: 24 + 36 * i
+    f.box(8, 40, 240, 12, "wash", 6); f.text(128, 30, "ℤ")
+    for i, p in enumerate(PR):
+        f.dot(X(i), 74); f.text(X(i), 98, str(p))
+    f.text(238, 78, "…")
+    f.path("M42 106V126", "l"); f.path("M38 120L42 126L46 120", "l")
+    f.path("M160 106V126", "l"); f.path("M156 120L160 126L164 120", "l")
+    f.text(42, 146, "ℤ/12"); f.text(160, 146, "ℤ[1/12]")
+    f.box(78, 162, 170, 12, "wash", 6)
+    for i, p in enumerate(PR):
+        f.dot(X(i), 192, "a" if i > 1 else "c"); f.text(X(i), 216, str(p))
+    f.text(238, 196, "…")
+
+with Fig("curve", 186) as f:
+    X = lambda i: 24 + 36 * i
+    f.line(8, 148, 200, 148, "h")
+    # over 2 a fold, over 3, 7 and 11 one point, over 5 and 13 two
+    f.path(f"M{X(0)} 60C{X(0) + 14} 34 {X(1) - 14} 34 {X(1)} 60C{X(1) + 10} 78 {X(2) - 12} 92 {X(2)} 92"
+           f"S{X(3) - 10} 78 {X(3)} 60C{X(3) + 12} 40 {X(4) - 12} 40 {X(4)} 60C{X(4) + 10} 78 {X(5) - 14} 92 {X(5)} 92H{X(5) + 10}", "l")
+    f.path(f"M{X(0)} 60C{X(0) + 14} 86 {X(1) - 14} 86 {X(1)} 60C{X(1) + 10} 42 {X(2) - 12} 28 {X(2)} 28"
+           f"S{X(3) - 10} 42 {X(3)} 60C{X(3) + 12} 80 {X(4) - 12} 80 {X(4)} 60C{X(4) + 10} 42 {X(5) - 14} 28 {X(5)} 28H{X(5) + 10}", "l")
+    for i, p in enumerate(PR):
+        f.dot(X(i), 148); f.text(X(i), 172, str(p))
+        if p % 4 == 1:
+            f.dot(X(i), 28); f.dot(X(i), 92)
+        else:
+            f.dot(X(i), 60, "a", 4.6 if p == 2 else 7)
+        f.line(X(i), 108, X(i), 138, "h")
+    f.text(238, 64, "ℤ[_i_]"); f.text(238, 152, "ℤ")
+
+# ---------------------------------------------------------------- What does ab = 0 say about the shape of the points?
+folder("dev.ring.spec.minimal.two-that-meet")
+
+with Fig("cross", 170) as f:
+    at = lambda t, s: (20 + 36 * t, 78 + s * (t - 2.5) * 22)
+    for s in (1, -1):
+        f.line(*at(-.3, s), *at(5.6, s), "l")
+    for t, p in ((0, 2), (1, 3), (4, 7), (5, 11)):
+        for s in (1, -1):
+            x, y = at(t, s)
+            f.dot(x, y); f.text(x, y + (-12 if (t - 2.5) * s < 0 else 20), str(p))
+    f.dot(*at(2.5, 1), "a", 6); f.text(at(2.5, 1)[0], 104, "5")
+
+with Fig("hidden", 74) as f:
+    f.line(8, 34, 240, 34, "l")
+    for i, p in enumerate(PR):
+        x = 24 + 38 * i
+        f.dot(x, 34); f.text(x, 62, str(p))
+    f.path("M89 34a11 11 0 1 0 22 0a11 11 0 1 0 -22 0", "x")
+    f.text(100, 14, "_X_")
+
+# ---------------------------------------------------------------- What does the space of Z[X] look like?
+folder("dev.ring.spec.surface.where-curves-meet")
+
+with Fig("surface", 292) as f:
+    PS = [2, 3, 5, 7, 13]
+    X = {p: 26 + 44 * i for i, p in enumerate(PS)}
+    Y = lambda r: 248 - 14 * r
+    TOP = {3: 176, 7: 120}
+    curves = [lambda p: [0], lambda p: [5 % p], lambda p: [7 % p],
+              lambda p: [r for r in range(p) if (r * r + 1) % p == 0] or ["thick"]]
+    y = lambda p, r: TOP[p] if r == "thick" else Y(r)
+    for p in PS:
+        f.line(X[p], 258, X[p], 40, "h")
+        f.text(X[p], 282, str(p))
+    f.line(8, 264, 244, 264, "l")
+
+    def through(pts):
+        d = f"M{n1(pts[0][0] - 14)} {n1(pts[0][1])}L{n1(pts[0][0])} {n1(pts[0][1])}"
+        for (x, u), (z, v) in zip(pts, pts[1:]):
+            d += f"C{n1(x + 20)} {n1(u)} {n1(z - 20)} {n1(v)} {n1(z)} {n1(v)}"
+        return d + f"H{n1(pts[-1][0] + 14)}"
+
+    n1 = df.n1
+    for c in curves[:3]:
+        f.path(through([(X[p], y(p, c(p)[0])) for p in PS]), "l")
+    for k in (0, -1):
+        f.path(through([(X[p], y(p, curves[3](p)[k])) for p in PS]), "x")
+    for p in PS:
+        on = [y(p, r) for c in curves for r in c(p)]
+        for r in range(p):
+            f.dot(X[p], Y(r), "a" if Y(r) in on else "c", 2.8 if Y(r) in on else 2.2)
+            if on.count(Y(r)) > 1:
+                f.path(f"M{X[p] - 6.5} {Y(r)}a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0", "l")
+        if p in TOP:
+            f.dot(X[p], TOP[p], "a", 6)
+    f.text(218, Y(0) + 4, "_X_", "start", 12); f.text(218, Y(5) - 9, "_X_ − 5", "start", 12)
+    f.text(218, Y(7) + 4, "_X_ − 7", "start", 12); f.text(218, Y(8) - 8, "_X_² + 1", "start", 12)

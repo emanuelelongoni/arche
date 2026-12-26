@@ -1,0 +1,10 @@
+import Mathlib
+#check AddCircle.addOrderOf_coe_rat
+#check AddCircle.addOrderOf_period_div
+#check QuotientAddGroup.mk_surjective
+#check AddCommGroup.finite_of_fg_isAddTorsion
+#check isOfFinAddOrder_iff_nsmul_eq_zero
+#check IsOfFinAddOrder.of_nsmul_eq_zero
+#check not_finite
+#check addOrderOf_dvd_iff_zsmul_eq_zero
+#check Pi.smul_apply

@@ -7,7 +7,7 @@ gist: If the walls are written with the right side 1, the polar set is the hull 
 body: |-
   *The argument*
 
-  *Step 1.* Part (a) holds. By [[geo.polytopes.two-descriptions]] $P$ is given by finitely many inequalities, and those with the coefficient vector $0$ can be left out. As a ball around $0$ lies in $P$, all right sides are positive. Divide by them. So $P=\{x:\langle a_i,x\rangle\le1,\ i=1,\dots,m\}$. Let $Q$ be the convex hull of the $a_i$. If $0\notin Q$, there would be $u$ with $\langle u,a_i\rangle<0$ for all $i$ by [[geo.convex.separation]], and all $tu$ with $t\ge0$ would be in $P$, which is bounded. So $0\in Q$. We have $Q^\circ=P$, so $P^\circ=Q^{\circ\circ}=Q$ by [[geo.convex-bodies.polar]]. The other claims are (b) and (c) of the same theorem.
+  *Step 1.* Part (a) holds. By [[geo.polytopes.two-descriptions]] $P$ is given by finitely many inequalities, and those with the coefficient vector $0$ can be left out. As a ball around $0$ lies in $P$, all right sides are positive. Divide by them. So $P=\{x:\langle a_i,x\rangle\le1,\ i=1,\dots,m\}$. Let $Q$ be the convex hull of the $a_i$. The list is not empty, because $P$ is bounded and $d\ge1$. If $0\notin Q$, there would be $u$ with $\langle u,a_i\rangle<0$ for all $i$ by [[geo.convex.separation]], and all $tu$ with $t\ge0$ would be in $P$, which is bounded. So $0\in Q$. We have $Q^\circ=P$, so $P^\circ=Q^{\circ\circ}=Q$ by [[geo.convex-bodies.polar]]. The other claims are (b) and (c) of the same theorem.
 
   *Step 2.* Let $F\ne P$ be a face, and let $F=P_I$ with $I=I(x_0)$, $x_0\in F$, as in [[geo.walls.back]] (c). Then
   $$F^\ast=\{y\in P^\circ:\langle x_0,y\rangle=1\}=\operatorname{conv}\{a_i:i\in I\},$$

@@ -1,0 +1,22 @@
+id: ana.recurrence.criterion
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Return in infinite space
+gist: If a step keeps a measure and almost every point visits one region of finite size, then almost every point
+  of every region returns to it, even if the whole space is infinite.
+body: Let $\mu$ be a measure on $X$, where $\mu(X)=\infty$ is allowed, and let $T:X\to X$ preserve $\mu$. Suppose
+  that there is a measurable set $A$ with $\mu(A)<\infty$ such that almost every point of $X$ visits $A$ at some
+  time $n\ge0$. Then for every measurable $B\subseteq X$ almost every point of $B$ returns to $B$ infinitely often.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It says what it means to keep a measure and to visit a set.
+relations:
+- relation: generalises
+  target: ana.measure.recurrence
+  reason: Poincaré's theorem is the case in which the region is the whole space.

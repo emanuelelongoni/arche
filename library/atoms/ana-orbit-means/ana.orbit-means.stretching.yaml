@@ -1,0 +1,27 @@
+id: ana.orbit-means.stretching
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: Small places that are stretched over everything
+gist: If a step keeps a measure of total size one and each small place is carried by some power of the step over
+  the whole space in a nearly even way, then the space cannot be divided.
+body: |-
+  Let $T:X\to X$ preserve $\mu$ with $\mu(X)=1$. Let $\mathcal I$ be a set of measurable subsets of $X$ and $c>0$ a number with two properties.
+
+  (a) For every measurable $B$ and $\varepsilon>0$ there are finitely many disjoint members of $\mathcal I$ with a union $B'$ such that the points in exactly one of $B,B'$ form a set of measure less than $\varepsilon$.
+
+  (b) For each $I\in\mathcal I$ there is $n\ge0$ with $\mu(T^{-n}(A)\cap I)\ge c\,\mu(A)\,\mu(I)$ for all measurable $A$.
+
+  Then $T$ is ergodic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: It says what an ergodic map is.
+relations:
+- relation: illuminates
+  target: ana.ergodic.gauss-map
+  reason: The last step of the proof there, with the constant one half, is this lemma.

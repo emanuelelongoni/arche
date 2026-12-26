@@ -1,0 +1,23 @@
+id: x.comb.series.no-symmetry
+kind: problem
+cluster: comb-series
+status: draft
+title: A tree in which nothing can be exchanged
+gist: Find the smallest tree with more than one point that has no symmetry except the identity, and count its namings.
+body: |-
+  A symmetry of a tree is a permutation of its vertices that carries edges to edges. The identity is always one.
+
+  (a) Find the smallest $n\ge2$ for which some tree with $n$ vertices has no other symmetry.
+
+  (b) How many shapes of trees with this number $n$ of vertices have no other symmetry? How many of the $n^{n-2}$ trees with the vertices $1,\ldots,n$ have one of these shapes?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.series.weighted-shapes
+  capability: apply
+  reason: A shape with one symmetry has n! namings.
+cue: hinted
+difficulty:
+- idea

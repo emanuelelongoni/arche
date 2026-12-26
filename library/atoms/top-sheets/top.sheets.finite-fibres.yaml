@@ -1,0 +1,25 @@
+id: top.sheets.finite-fibres
+kind: statement
+cluster: top-sheets
+status: draft
+title: When a local homeomorphism is a covering
+gist: A local homeomorphism whose fibres all have the same finite number of points is a covering, and so is every
+  local homeomorphism from a compact space to a Hausdorff space.
+body: |-
+  Let $p:E\to X$ be continuous, let $E$ be a Hausdorff space, and suppose that every point of $E$ has an open neighbourhood that $p$ maps homeomorphically onto an open subset of $X$.
+
+  (a) If there is a number $n\ge1$ such that every fibre has exactly $n$ points, then $p$ is a covering.
+
+  (b) If $E$ is compact and $X$ is a Hausdorff space, then $p$ is a covering, and its fibres are finite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Coverings, sheets and fibres.
+relations:
+- relation: illuminates
+  target: top.coverings.false-local-homeomorphism
+  reason: There the fibres have one point or two.

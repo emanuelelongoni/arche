@@ -1,0 +1,58 @@
+id: x.nt.equations.three-squares.solution
+kind: solution
+cluster: nt-equations
+status: draft
+title: Half the sum and half the difference of the outer roots
+gist: The outer roots are the sum and the difference of two legs, and the middle root is the hypotenuse.
+body: |-
+  *The answer*
+
+  They are exactly the triples $r=|a-b|$, $s=c$, $t=a+b$, where $a,b,c$ are positive integers with $a^2+b^2=c^2$. The common difference is $2ab$, four times the area of the triangle with the legs $a$ and $b$.
+
+  *The argument*
+
+  *Step 1.* Every solution $r<s<t$ has this form. From $r^2+t^2=2s^2$ we see that $r$ and $t$ are both even or both odd. So $a=\frac{t+r}2$ and $b=\frac{t-r}2$ are positive integers with $a>b$, and
+  $$a^2+b^2=\frac{r^2+t^2}2=s^2.$$
+  Moreover $a+b=t$ and $a-b=r$.
+
+  *Step 2.* Every Pythagorean triple $a,b,c$ gives a solution. We have $(a+b)^2=c^2+2ab$ and $(a-b)^2=c^2-2ab$. The numbers $a$ and $b$ are different, since $2a^2=c^2$ would make $\sqrt2=\frac ca$ rational [[nt.approx.root-n]]. So $0<|a-b|<c<a+b$. $\blacksquare$
+
+  *Remarks*
+
+  The triangle with the sides $3,4,5$ gives $1,5,7$, and the one with $5,12,13$ gives $7,13,17$. The common difference is never a square. If $2ab$ were one, then the area $\frac{ab}2=\frac{2ab}4$ would be the square of a rational number. It is an integer, because one leg is even, so it would be the square of an integer. This is excluded by [[nt.elliptic.congruent]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.equations.three-squares
+requires:
+- atom: nt.approx.root-n
+  capability: apply
+  reason: The square root of two is irrational, so the legs are different.
+relations:
+- relation: uses
+  target: nt.elliptic.congruent
+  reason: It says that the common difference is never a square.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every solution $r<s<t$ has this form.
+  title: Every solution comes from a triple
+- id: s2
+  output: Every Pythagorean triple $a,b,c$ gives a solution.
+  title: Every triple gives a solution
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/Triangles.lean
+  declaration: Arche.Lessons.Next.N5Equations.Triangles.threeSquares
+  scope: The integers 0 < r < s < t with s² - r² = t² - s² are exactly the triples |a - b|, c, a + b with positive
+    integers a² + b² = c², and the common difference is 2ab, four times the number ab/2. Both steps follow the prose;
+    a ≠ b comes from the certified theorem on square roots. The remark that the difference is never a square is
+    proved from the certified theorem on areas of right triangles, by the evenness of the root of 2ab instead of
+    the integrality of the area. The examples 3, 4, 5 and 5, 12, 13 are included. The area is the number ab/2; no
+    triangle in a plane is formalised.

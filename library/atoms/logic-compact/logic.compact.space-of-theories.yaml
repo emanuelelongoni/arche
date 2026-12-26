@@ -1,0 +1,31 @@
+id: logic.compact.space-of-theories
+kind: statement
+cluster: logic-compact
+status: draft
+title: The space of all possible worlds
+gist: The sets of sentences that are true in some structure are the points of a compact space, and that is the compactness
+  theorem.
+body: |-
+  Let $L$ be a language. For an $L$-structure $M$ let $\operatorname{Th}(M)$ be the set of the sentences that are true in $M$. Let $S$ be the set of all $\operatorname{Th}(M)$. For a sentence $\varphi$ let $[\varphi]=\{t\in S:\varphi\in t\}$. The unions of sets $[\varphi]$ are the open sets of a topology on $S$.
+
+  (a) $S$ is a compact Hausdorff space.
+
+  (b) The closed subsets of $S$ are exactly the sets $\{t\in S:T\subseteq t\}$ for sets $T$ of sentences.
+
+  (c) The subsets of $S$ that are both open and closed are exactly the sets $[\varphi]$.
+
+  Conversely, the compactness theorem [[logic.models.compactness]] follows from (a).
+
+  *How to read it.* A point is what one can know about a structure from its true sentences. A closed set is described by a list of sentences, and an open and closed set by one sentence. So [[logic.compact.one-sentence]] is part (c), said for a closed set whose complement is closed too.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Structures and true sentences.
+relations:
+- relation: specialises
+  target: logic.types.type
+  reason: There the points are types of several elements.

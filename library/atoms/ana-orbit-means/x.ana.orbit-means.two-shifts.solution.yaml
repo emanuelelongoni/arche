@@ -1,0 +1,54 @@
+id: x.ana.orbit-means.two-shifts.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: Means over the cycles, and nothing at all
+gist: On a cycle the average is the mean of the entries there. On an endless row nothing stays, and the first unit
+  vector has sums that grow like a square root.
+body: |-
+  *The answer*
+
+  (a) Each entry is replaced by the mean of the entries on its cycle. The equation can be solved exactly if the entries of $x$ on each cycle have the sum $0$. (b) No vector except $0$ is fixed. (c) No for $e_0$. Yes for $e_0-e_5$, with $y=e_0+e_1+e_2+e_3+e_4$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map $U$ keeps lengths. A vector is fixed exactly if its entries are constant on each cycle of $\pi$. The projection of $x$ to these vectors replaces the entries on each cycle by their mean, because the difference is perpendicular to every vector that is constant on the cycles. By [[ana.measure.mean-ergodic]] this is the limit. If $x=y-Uy$, the sum of its entries on each cycle is $0$, since $U$ only permutes the entries on the cycle. Conversely let these sums be $0$. Let $q$ be a common multiple of the lengths of the cycles. Then $U^q=1$ and $s_q=0$, because $s_q$ has on each cycle the constant entry $\frac ql$ times the sum over the cycle, where $l$ is its length. So $s_{n+q}=s_n$ for all $n$, the sums are bounded, and [[ana.orbit-means.bounded-sums]] gives $y$.
+
+  *Step 2.* Part (b) holds. If $Ux=x$, then $x_{k-1}=x_k$ for all $k$. So $x$ is constant, and as $\sum x_k^2$ is finite, $x=0$. So the projection in [[ana.measure.mean-ergodic]] is $0$.
+
+  *Step 3.* Part (c) holds. The sum $s_n=e_0+e_1+\cdots+e_{n-1}$ has the length $\sqrt n$, which is not bounded. So $e_0$ is no difference. For $y=e_0+\cdots+e_4$ we have $y-Uy=(e_0+\cdots+e_4)-(e_1+\cdots+e_5)=e_0-e_5$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.two-shifts
+requires:
+- atom: ana.measure.mean-ergodic
+  capability: apply
+  reason: The averages tend to the projection to the fixed vectors.
+- atom: ana.orbit-means.bounded-sums
+  capability: apply
+  reason: A vector is a difference exactly if its sums are bounded.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Permutations
+- id: s2
+  output: Part (b) holds.
+  title: The endless row
+- id: s3
+  output: Part (c) holds.
+  title: One unit vector and two
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/TwoShifts.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.TwoShifts.two_shifts
+  scope: All three parts, by the steps of the prose, from the certificates of von Neumann's theorem and of ana.orbit-means.bounded-sums.
+    In (a) the common multiple q is the order of the permutation. In (b) and (c) U is a continuous linear map with
+    Ue_k = e_{k+1}, and it is proved that there is exactly one.

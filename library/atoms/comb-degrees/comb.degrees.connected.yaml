@@ -1,0 +1,21 @@
+id: comb.degrees.connected
+kind: statement
+cluster: comb-degrees
+status: draft
+title: The same degrees are exchanges apart
+gist: Two graphs with the same vertices and the same degree at every vertex are joined by a chain of exchanges of
+  two edges.
+body: Let $G$ and $H$ be graphs with the same set of vertices, and suppose that every vertex has the same degree
+  in $G$ as in $H$. Then a finite number of exchanges leads from $G$ to $H$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.degrees.exchange
+  capability: read
+  reason: Exchanges are defined there.
+relations:
+- relation: illuminates
+  target: comb.graphs.false-degrees
+  reason: The degrees do not determine a graph, and this says how much they leave open.

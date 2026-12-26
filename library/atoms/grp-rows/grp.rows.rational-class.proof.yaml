@@ -1,0 +1,53 @@
+id: grp.rows.rational-class.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: A value that every symmetry fixes
+gist: The symmetries of the field of the roots of unity send the value at an element to the values at its powers,
+  which are all equal, so the value is rational.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\zeta=e^{2\pi i/n}$ and let $\zeta^{a_1},\dots,\zeta^{a_d}$ be the eigenvalues of $g$ in a representation with the character $\chi$. For $j$ coprime to $n$ let $\sigma_j$ be the automorphism of $\mathbb Q(\zeta)$ with $\sigma_j(\zeta)=\zeta^j$. Then
+  $$\sigma_j(\chi(g))=\sum_i\zeta^{ja_i}=\chi(g^j)=\chi(g),$$
+  because $g^j$ is conjugate to $g$. By [[fld.galois.cyclotomic]] these are all automorphisms of the Galois extension $\mathbb Q(\zeta)/\mathbb Q$, so $\chi(g)$ is rational. As a sum of roots of unity it is an algebraic integer. By [[grp.chars.integers]] it is an integer.
+
+  *Step 2.* In $S_m$ every permutation is conjugate to its powers with coprime exponents, by [[grp.permutations.conjugate-to-coprime-powers]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.rational-class
+requires:
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The symmetries of the field raise the root of unity to the coprime powers.
+- atom: grp.chars.integers
+  capability: apply
+  reason: A rational algebraic integer is an integer.
+- atom: grp.permutations.conjugate-to-coprime-powers
+  capability: apply
+  reason: The condition holds in the symmetric groups.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: A value is a sum of roots of unity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\zeta=e^{2\pi i/n}$ and let $\zeta^{a_1},\dots,\zeta^{a_d}$ be the eigenvalues of $g$ in a representation
+    with the character $\chi$.
+  title: The value is rational
+- id: s2
+  output: In $S_m$ every permutation is conjugate to its powers with coprime exponents, by [[grp.permutations.conjugate-to-coprime-powers]].
+  title: Permutations
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/GaloisValues.lean
+  declaration: Arche.Lessons.Next.N11Rows.GaloisValues.rationalClass
+  scope: 'Both parts of the statement: if g has the order n and is conjugate to g^j for every j ≥ 1 coprime to n,
+    then every complex character has an integer value at g; and all characters of S_m have only integer values,
+    for every m ≥ 0. The proof follows Steps 1 and 2: each automorphism of ℚ(ζ) is a σ_j and carries χ(g) to χ(g^j)
+    = χ(g), so χ(g) is rational, and it is an algebraic integer. The conjugacy of a permutation to its powers with
+    coprime exponents is imported from the certified theorem that the prose cites. Characters are those of representations
+    on finite-dimensional complex spaces, the zero space included.'

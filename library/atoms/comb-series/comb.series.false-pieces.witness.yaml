@@ -1,0 +1,37 @@
+id: comb.series.false-pieces.witness
+kind: witness
+cluster: comb-series
+status: draft
+title: At most one point
+gist: If a set carries one structure as long as it has at most one element, the logarithm has a negative coefficient.
+body: |-
+  *The example*
+
+  Let a set with at most one element carry exactly one structure, and a larger set none. So $a_0=a_1=1$ and $a_n=0$ for $n\ge2$. The series is $1+X$, and
+  $$\log(1+X)=X-\frac{X^2}2+\frac{X^3}3-\cdots$$
+  So $c_2=-1$.
+
+  *Where the argument breaks*
+
+  If a structure on $\{1,2\}$ could be any set of pieces, then two structures on single points would give one on $\{1,2\}$. So $a_2\ge a_1^2$ would hold. Here this is false. The exponential formula needs that the pieces can be put next to each other freely.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.series.false-pieces
+requires:
+- atom: comb.partitions.exponential
+  capability: compare
+  reason: It assumes that the structures are sets of pieces.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Connected.lean
+  declaration: Arche.Lessons.Next.N7Series.Connected.falsePieces
+  scope: The claim is stated for all species (finite sets of structures, transported along bijections) with one
+    structure on the empty set, and refuted by the species with one structure on sets with at most one element.
+    Its series 1+X, all coefficients of the logarithm, c_2 = -1 and the failure of a_2 >= a_1^2 are proved. The
+    explanation that structures which can be put next to each other satisfy this inequality is not formalised.

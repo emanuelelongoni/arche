@@ -1,0 +1,51 @@
+id: x.ana.orbit-means.three-strips.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: One needs a direction that shrinks
+gist: Any finite number of strips from two on works, because the largest height is still less than one. Without
+  pressing the height of a point is a memory that is never lost.
+body: |-
+  *The answer*
+
+  (a) Yes, with the same proof. (b) No. The half $y<\frac12$ is not changed.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $t_0=0$ and $t_i=p_1+\cdots+p_i$. For $t_{i-1}\le x<t_i$ let
+  $$T(x,y)=\Bigl(\frac{x-t_{i-1}}{p_i},\ t_{i-1}+p_i\,y\Bigr).$$
+  It sends the standing strip $t_{i-1}\le x<t_i$ linearly onto the lying strip $t_{i-1}\le y<t_i$, divides widths by $p_i$ and multiplies heights by $p_i$. So it is a bijection that preserves area. Two points with the same $x$ lie in the same strip at each time, and after $n$ steps their distance is at most $q^n$ with $q=\max p_i<1$. For $T^{-1}$ the same holds for points with the same $y$. From here on the proof of [[ana.orbit-means.dough.proof]] needs no change.
+
+  *Step 2.* The map in (b) is not ergodic. The set $A$ of the points with $y<\frac12$ is equal to $R^{-1}(A)$ and has the area $\frac12$. By [[ana.measure.fubini]] $R$ preserves area, because for each fixed $y$ it is doubling. The proof fails in its second step in two ways. Two points on one vertical line do not come nearer to each other, so the averages over the future depend on $y$. And $R$ has no inverse, so there is no past. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.three-strips
+requires:
+- atom: ana.orbit-means.dough.proof
+  capability: apply
+  reason: The argument with the averages over the future and over the past.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: The area of a set is computed from its horizontal sections.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Many strips
+- id: s2
+  output: The map in (b) is not ergodic.
+  title: The dough that is not pressed
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/ThreeStrips.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.ThreeStrips.three_strips
+  scope: 'Both parts. (a) for any k ≥ 2 positive widths with the sum 1: the formula describes exactly one map, and
+    it is a bijection, preserves area and is ergodic; the first step is proved for k strips, and the later steps
+    are the lemmas of the proof for two strips, as the prose says. (b) R preserves area by Fubini and is not ergodic,
+    by the half y < 1/2; the two failures are stated too: points on one vertical line keep their distance, the average
+    of the function y over the future depends on y, and R is not injective.'

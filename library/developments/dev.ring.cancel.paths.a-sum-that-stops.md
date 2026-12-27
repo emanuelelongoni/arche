@@ -4,6 +4,7 @@ title: When does $1+a+a^2+\cdots$ have a meaning?
 status: draft
 commission: the reading "sum-without-end" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.paths.a-sum-that-stops/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -64,6 +65,11 @@ Check it: $f' = 3x^2 + 6x + 6$. No integral was needed.
 
 Back to the arrows. What is $A^2$? Write $A_{ij}$ for the entry of $A$ in row $i$ and column $j$. The entry of $A^2$ in row $i$ and column $j$ is the sum of the products $A_{iv}A_{vj}$ over all points $v$. Such a product is $1$ if there is an arrow from $i$ to $v$ and one from $v$ to $j$, and otherwise it is $0$. So the sum counts the points through which one can go from $i$ to $j$ in two steps.
 
+:::aloud
+$A_{ij}$ | A i j
+$(1 - A)^{-1}$ | the inverse of one minus A
+:::
+
 :::pause
 What does $A^k$ count? How does one get from $k$ to $k + 1$?
 +++
@@ -87,6 +93,8 @@ Why did the powers end? A path with four steps visits five points, counted with 
 Let finitely many points be given, and from each point to each other at most one arrow, such that no path with at least one step returns to its start. Let $A$ have the entry $1$ in row $i$ and column $j$ if there is an arrow from $i$ to $j$, and $0$ otherwise. If there are $n$ points, then $A^n = 0$. The matrix $1 - A$ has an inverse with integer entries, and its entry in row $i$ and column $j$ is the number of all paths from $i$ to $j$.
 :::
 
+::live ring-cancel/own-net show=count
+
 ::drills paths
 
 ## When the powers do not end
@@ -105,6 +113,8 @@ $$(1 - A)(1 - \tfrac12A) = 1 - \tfrac32A + \tfrac32A = 1 .$$
 
 Some entries are $-\tfrac12$, and they do not count anything.
 
+::live ring-cancel/own-net show=endless
+
 ::drills endless
 
 ## More room
@@ -117,6 +127,10 @@ But one sees what the inverse ought to be: $1 + x + x^2 + x^3 + \cdots$. What is
 Let $R$ be a commutative ring. A *power series* over $R$ is a sequence $a_0, a_1, a_2, \dots$ of elements of $R$, written $a_0 + a_1x + a_2x^2 + \cdots$. Sums are taken place by place, and the product with $b_0 + b_1x + b_2x^2 + \cdots$ has at the place $x^n$ the coefficient
 
 $$a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0 .$$
+:::
+
+:::aloud
+$a_0 + a_1x + a_2x^2 + \cdots$ | a zero plus a one x plus a two x squared, and so on
 :::
 
 Each coefficient of a product is a finite sum. Nobody puts a number in place of $x$, and nobody asks whether anything converges. The power series form [a commutative ring](/atom/ring.seq.series.ring), and in it

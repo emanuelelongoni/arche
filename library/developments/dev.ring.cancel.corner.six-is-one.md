@@ -4,6 +4,7 @@ title: Can a part of a ring have a one of its own?
 status: draft
 commission: the reading "how-subring-identity-recognised" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.corner.six-is-one/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -65,6 +66,11 @@ Let $R$ be a ring, commutative or not.
 (c) If $R$ is an integral domain (commutative, with $1 \ne 0$ and without zero divisors), then in (b) either $S = \{0\}$ or $e = 1$.
 :::
 
+:::aloud
+$eRe$ | e R e
+$\{ere : r \in R\}$ | the set of all e r e, with r in R
+:::
+
 The last claim is the wrong proof from above, repaired. If there are no zero divisors, $e(e - 1) = 0$ gives $e = 0$ or $e = 1$. If $e = 0$, then every $s = es$ in $S$ is $0$.
 
 Where does the name come from that some give to $eRe$? They call it a *corner*. Take the real matrices with four rows and columns, and let $e$ have the entries $1, 1, 0, 0$ on the diagonal and $0$ elsewhere. Then $er$ keeps the first two rows of $r$ and replaces the others by zeros, and $re$ does the same with the columns. [What is left of $r$ in $ere$ is a corner][^corner]. These matrices are multiplied as if there were only the corner. They form a copy of the ring of matrices with two rows and columns.
@@ -97,6 +103,8 @@ Let $n \ge 1$ and let $d \ge 1$ be a divisor of $n$. The multiples of $d$ on the
 :::
 
 For ten and two, $\gcd(2, 5) = 1$, and $6$ is even and leaves $1$ on division by $5$. For eight and two, $\gcd(2, 4) = 2$. There is no such number, since an even number does not leave $1$ on division by $4$.
+
+::live ring-cancel/own-one
 
 :::recall guess
 You wrote what may be the difference between $8$ and $10$. Compare.

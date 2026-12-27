@@ -4,6 +4,7 @@ title: What if $ab=1$, but $ba$ is not $1$?
 status: draft
 commission: the reading "what-one-sided-inverse-allow" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.one-shift.the-lost-constant/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -49,6 +50,8 @@ These three equations do most of the work on this page. For the polynomials, $e 
 
 One can see it on [a ladder][^ladder]. Let the rungs be the polynomials $1$, $x$, $\tfrac{x^2}{2}$, $\tfrac{x^3}{6}$ and so on, $\tfrac{x^k}{k!}$ in general. Differentiating goes down one rung, and integrating goes up one. Up and then down is no change. But whoever goes down from the lowest rung falls to $0$, and no way leads back. The element $e$ keeps the lowest rung and sends all others to $0$.
 
+::live ring-cancel/own-word show=ladder
+
 [^ladder]: ![ladder]
   $J$ climbs and $D$ descends. From the lowest rung $D$ leads to $0$.
 
@@ -83,6 +86,11 @@ What are they for the derivative? A right inverse of $D$ is a rule that finds an
 $$f \mapsto \int_0^x f + \ell(f) ,$$
 
 where $\ell$ is any [linear map from the polynomials to the numbers](/atom/ring.cancel.eg-calculus). To integrate from $1$ instead of from $0$ is one of them. The rule $J + eD^n$ takes $f^{(n)}(0)$ for the constant.
+
+:::aloud
+$\int_0^x f$ | the integral of f from 0 to x
+$f^{(n)}(0)$ | the n-th derivative of f, at 0
+:::
 
 :::recall guess
 This was your guess. Now you know the least number.
@@ -147,11 +155,18 @@ Let $K$ be a field, and let $ab = 1$ and $ba \ne 1$ in a $K$-algebra. Then the e
 If $a', b'$ is another such pair, in the same or in another $K$-algebra, then there is exactly one linear ring homomorphism from $T(a, b)$ to $T(a', b')$ that sends $a$ to $a'$ and $b$ to $b'$, and it is an isomorphism.
 :::
 
+:::aloud
+$b^ia^j$ | b to the i times a to the j
+$T(a, b)$ | T of a and b
+:::
+
 The [homomorphism][^hom] sends $b^ia^j$ to $b'^ia'^j$. There is no other choice. It exists because the $b^ia^j$ are a basis of $T(a, b)$, and [on a basis one may choose the values](/read/dev.lin.bases.maps.any-values). It respects products because the rule for products is the same on both sides. It is an isomorphism because the images are a basis too.
 
 [^hom]: A map between rings that respects sums and products and sends $1$ to $1$. It is an *isomorphism* if it is also a bijection. Then the two rings differ only in the names of their elements.
 
 So whoever has understood differentiation and integration of real polynomials has understood every pair with $ab = 1$ and $ba \ne 1$ in an algebra over the real numbers, as far as sums of products of $a$ and $b$ are concerned. What is lost need not be a single constant: $J^2D^2$ loses the constant and the linear term. But the pair $D^2, J^2$ still follows the rules of $D$ and $J$.
+
+::live ring-cancel/own-word show=rule
 
 ::drills coefficients
 

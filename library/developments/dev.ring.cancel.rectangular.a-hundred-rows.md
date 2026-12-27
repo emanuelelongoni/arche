@@ -4,6 +4,7 @@ title: What does $1-ab$ know about $1-ba$?
 status: draft
 commission: the reading "two-orders" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.rectangular.a-hundred-rows/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -37,6 +38,10 @@ $$1 - \bigl(1 - 100 + 100^2 - 100^3 + \cdots\bigr)J .$$
 If you did not know better, what would you write for the sum in the brackets?
 +++
 It is a geometric series with the ratio $-100$. The formula $\tfrac1{1 - q}$ would give $\tfrac1{1 + 100} = \tfrac1{101}$. For real numbers the formula holds only for $\lvert q \rvert < 1$. As a statement about sums this is wrong.
+:::
+
+:::aloud
+$\lvert q \rvert < 1$ | the absolute value of q is less than one
 :::
 
 But look what comes out: $1 - \tfrac1{101}J$. This is the inverse from the beginning. And whoever has it does not need the series any more. As $J^2 = 100J$,
@@ -92,6 +97,8 @@ For our matrix keep the column $u$ of ones, but let $v$ now be the row with the 
 
 This is of use in practice. Suppose that one knows the inverse of a large matrix $A$, and that one entry of $A$ changes. The new matrix is $A - uv$ with a column $u$ and a row $v$, and $A - uv = A\bigl(1 - (A^{-1}u)v\bigr)$. So a single number, $1 - vA^{-1}u$, tells whether the new matrix is invertible. If it is, the formula gives the inverse with little work.
 
+::live ring-cancel/own-pair show=inverse
+
 ::drills large
 
 ## Without the one
@@ -116,9 +123,15 @@ $$\lambda - ab = \lambda\bigl(1 - (\lambda^{-1}a)\,b\bigr) ,$$
 
 and we may exchange $\lambda^{-1}a$ and $b$. So $\lambda - ab$ is a unit if and only if $\lambda - ba$ is one. For square matrices with entries in a field this says that $ab$ and $ba$ have the same [eigenvalues][^eigen] other than $0$. For square matrices of one size $0$ is no exception either: if $ab$ is invertible, then $a$ reaches everything and $b$ kills only $0$. For square matrices each of these is enough for an inverse, so $ba$ is invertible too. The exception needs different sizes, or something like infinite dimension. The last problem looks at the eigenvectors themselves.
 
+:::aloud
+$\lambda$ | lambda
+:::
+
 [^eigen]: The numbers $\lambda$ such that $Ax = \lambda x$ for some $x \ne 0$. For a square matrix this means that $\lambda - A$ is not invertible. [Which lines does a map keep?](/read/dev.lin.invariant.lines.ten-times)
 
 For square matrices $ab$ and $ba$ share even more than their eigenvalues other than $0$. [They have the same characteristic polynomial](/atom/lin.charpoly.ab-ba). But this needs determinants.
+
+::live ring-cancel/own-pair show=lines
 
 ::drills orders
 

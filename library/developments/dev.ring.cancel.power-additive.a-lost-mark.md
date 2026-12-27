@@ -4,6 +4,7 @@ title: When is the power of a sum the sum of the powers?
 status: draft
 commission: the reading "wrong-formula" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.power-additive.a-lost-mark/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -43,6 +44,8 @@ With coefficients from the clock with three hours, $(X + 1)^3 = X^3 + 1$ is righ
 
 Recall that the [*characteristic*][^char] of a ring is the least $m \ge 1$ such that the sum of $m$ ones is $0$, and it is $0$ if there is none. The clock with $m$ hours has characteristic $m$, and so have the polynomials with coefficients from it. Now the question is: for which $m \ge 2$ and $n \ge 2$ does the formula hold in *all* commutative rings of characteristic $m$? Then we call it a *law*.
 
+::live ring-cancel/own-formula
+
 [^char]: In a ring of characteristic $m$ we have $mr = 0$ for every $r$. [What does the number one know about addition?](/read/dev.ring.cancel.divisible.the-half-turn)
 
 ::drills clocks
@@ -54,6 +57,10 @@ In every commutative ring
 $$\begin{aligned} (a + b)^n = a^n &+ \binom n1 a^{n - 1}b + \cdots \\ &+ \binom n{n - 1}ab^{n - 1} + b^n , \end{aligned}$$
 
 where [$\binom nk$ is the number of ways][^choose] to choose $k$ things among $n$. Here one chooses the brackets $(a + b)$ from which $b$ is taken. For the formula to be a law in characteristic $m$, it is enough that $m$ divides all the numbers in the middle, those with $0 < k < n$. It is also necessary: put $a = X$ and $b = 1$ in the polynomials over $\mathbb{Z}/m$. The coefficients of $(X + 1)^n$ are exactly these numbers. If the formula holds, those in the middle are $0$ on the clock with $m$ hours, and $m$ divides them.
+
+:::aloud
+$\binom nk$ | n choose k
+:::
 
 [^choose]: [In how many ways can one choose?](/read/dev.comb.tally.multinomial.how-many-choices) These numbers stand in the $n$-th row of Pascal's triangle.
 
@@ -77,6 +84,10 @@ and so on.
 
 :::atom ring.characteristic.prime-power | Powers of the prime
 Let $R$ be a commutative ring of prime characteristic $p$. Then $(a + b)^{p^k} = a^{p^k} + b^{p^k}$ for all $a, b \in R$ and all $k \ge 0$.
+:::
+
+:::aloud
+$a^{p^k}$ | a to the power p to the k
 :::
 
 This says something about Pascal's triangle too. For $n = 3, 9, 27, \dots$ all numbers in the middle of the $n$-th row are divisible by $3$. [In the picture the rows $3$ and $9$ are empty except for their ends][^pascal].

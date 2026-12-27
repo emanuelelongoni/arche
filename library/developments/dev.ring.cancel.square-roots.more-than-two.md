@@ -4,6 +4,7 @@ title: How many numbers have the square one?
 status: draft
 commission: the reading "square-one" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.square-roots.more-than-two/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -62,6 +63,8 @@ These are two solutions, unless $1 = -1$, as on the clock with two hours. Then t
 
 An extra square root of one tells a secret. On the clock with $n$ hours let $x^2 = 1$, but $x \ne 1$ and $x \ne -1$. Then $n$ divides the product $(x - 1)(x + 1)$ and divides neither factor. So a part of $n$ is in the one factor, and a part in the other. Computing the greatest common divisor of $x - 1$ and $n$ [splits $n$ into two smaller factors][^split].
 
+::live ring-cancel/own-roots show=split
+
 [^split]: Let $d$ be this divisor. If $d$ were $n$, then $n$ would divide $x - 1$. If $d$ were $1$, then $n$ would divide $x + 1$. So $1 < d < n$. For large numbers this is of use: a greatest common divisor is found quickly, and for factors no comparably quick method is known on ordinary computers.
 
 ::drills so
@@ -76,6 +79,11 @@ It is best to look at $a$ as something that acts. It moves every element $x$ of 
 
 :::atom ring.divisors.left | When can one cancel?
 Let $a$ be an element of a ring $R$. The map $x \mapsto ax$ from $R$ to $R$ is injective if and only if there is no $x \ne 0$ with $ax = 0$.
+:::
+
+:::aloud
+$x \mapsto ax$ | x goes to a x
+$\mathbb{Z}/8$ | Z mod eight
 :::
 
 The same holds for $x \mapsto xa$, with the products in the other order. And to divide by $a$? One asks for a $b$ with $ab = 1$ and $ba = 1$. Such a $b$ is the *inverse* of $a$, and an element that has one is called a *unit*. Whoever has $b$ can cancel: from $ax = ay$ one gets $bax = bay$, which is $x = y$. The converse is false. [Here are three elements:][^three]
@@ -177,6 +185,8 @@ On the clock with $33$ hours there are four, one for each pair of signs at $3$ a
 
 In general, one can show that more than two hours have the square one unless $n$ is $1$, $2$, $4$, a power of an odd prime, or twice such a power.
 :::
+
+::live ring-cancel/own-roots show=signs
 
 :::write whole-proof proof | Halves and signs, with nothing in front of you
 Let $R$ be a ring, not necessarily commutative, in which $2$ has an inverse $h$. Prove that $x \mapsto h(1 + x)$ is a bijection from the solutions of $x^2 = 1$ to the solutions of $e^2 = e$. Then find a ring in which the two equations have different numbers of solutions.

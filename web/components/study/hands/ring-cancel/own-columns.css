@@ -1,0 +1,35 @@
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+  gap: 10px 7px;
+  min-height: 262px;
+}
+.cols > div {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 340px;
+  font-feature-settings: "lnum", "tnum";
+}
+.cols span,
+.cols b {
+  min-width: 36px;
+  line-height: 27px;
+  text-align: center;
+  font-weight: 400;
+}
+.cols span {
+  background: var(--air-2);
+  border-radius: 6px;
+}
+.cols [data-zero] span {
+  background: #f3cf9f;
+}
+.cols b {
+  margin-top: 3px;
+  border-top: 1.5px solid var(--ink-3);
+  font-weight: 600;
+}

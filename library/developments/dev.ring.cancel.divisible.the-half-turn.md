@@ -4,6 +4,7 @@ title: What does the number one know about addition?
 status: draft
 commission: the reading "what-characteristic" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.divisible.the-half-turn/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -54,6 +55,8 @@ Let $A$ be an abelian group, written additively, and $n \ge 1$ a whole number su
 
 Here $na$ means $a + a + \cdots + a$ with $n$ terms. The proof is the line above: $1 = nu$, so $t = t(nu) = (nt)u = 0$. In the middle we have used that a whole number can be moved from one factor to the other. That is the distributive laws once more: $t(u + \cdots + u)$ and $(t + \cdots + t)u$ are both the sum $tu + \cdots + tu$.
 
+::live ring-cancel/own-angle
+
 ::drills angles
 
 :::recall guess
@@ -75,6 +78,10 @@ Let $R$ be a ring. If $k1 = 0$ for some whole number $k \ge 1$, the least such $
 :::
 
 On the clock with $n$ hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$. This ring, $\mathbb{Z}/n$, has characteristic $n$, and the integers have characteristic $0$. Take the pairs of an hour from the clock with four hours and an hour from the clock with six, with sums and products place by place. They have characteristic $12$, since $k(1, 1) = 0$ asks for $4 \mid k$ and $6 \mid k$. If the characteristic $c$ is not $0$, it is the [order of the element $1$ in the group of the addition](/read/dev.grp.foundations.order-of-power.come-back), and so the numbers $k$ with $k1 = 0$ are its multiples:
+
+:::aloud
+$4 \mid k$ | four divides k
+:::
 
 :::atom ring.characteristic.divisibility | Which multiples of one are zero?
 Let $R$ be a ring of characteristic $c$ and $n$ an integer. Then $n1 = 0$ if and only if $c$ divides $n$. If $c = 0$, this means $n = 0$.

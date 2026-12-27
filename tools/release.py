@@ -188,12 +188,14 @@ def command_prepare(args):
     read = lambda path: made.get(path) or astra.blob(files[path][1])  # noqa: E731
     linked, lost = release_tree.link(files, read, new.read, new.files, old)
     made |= linked
+    late = [u for u in held if u.startswith("story:") and u not in old.units() and new.parts(u)[0] not in files]
+    untold = release_tree.untold(files, read, late)
     trimmed = release_tree.trim(files, read)
-    sha = release_tree.commit(files, {**linked, **trimmed}, old.sha, args.title or f"Release of {datetime.date.today()}")
+    sha = release_tree.commit(files, {**linked, **trimmed, **untold}, old.sha, args.title or f"Release of {datetime.date.today()}")
     print(f"{sha}\n{len(yes)} texts approved, {len(held)} held back, {len(atoms)} atoms without a certificate held back"
           + "".join(f"\n{len(what)} files {how}" for what, how in ((linked, "of the plan name a reading that is new in them"),
                                                               (trimmed, "of /next left out what is not there")) if what)
-          + "".join(f"\nno place in the plan: {name}" for name in lost))
+          + "".join(f"\nno place in the plan: {name}" for name in lost) + "".join(f"\nwaits, its day leads to a reading: {u}" for u in late))
     wants = release_tree.wants(astra.Tree(sha), new, yes)
     if wants:
         sys.exit("release: not ready. These approved texts use what is held back:\n" + "\n".join(wants))

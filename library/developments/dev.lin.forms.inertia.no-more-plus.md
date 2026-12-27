@@ -63,7 +63,7 @@ On the span of the $e_i$ with positive coefficients $q$ is positive away from $0
 The largest dimension of such a subspace does not depend on a basis, so $p$ does not either. For $m$ use the same with $-q$. And $z = n - p - m$.
 :::
 
-For each coefficient $a \ne 0$ take the new coordinate $x^\prime = \sqrt{|a|}\,x$. Then $ax^2$ is $x^{\prime2}$ or $-x^{\prime2}$, so every coefficient that is not $0$ becomes $1$ or $-1$. So for real forms on spaces of the same finite dimension the question of this inquiry has an answer: *two forms are the same in different coordinates exactly if they have equally many plus signs and equally many minus signs.*
+For each coefficient $a \ne 0$ take the new coordinate $x^\prime = \sqrt{|a|}\,x$. Then $ax^2$ is $x^{\prime2}$ or $-x^{\prime2}$, so every coefficient that is not $0$ becomes $1$ or $-1$. So for real forms on spaces of the same finite dimension nothing else is left to compare: *two forms are the same in different coordinates exactly if they have equally many plus signs and equally many minus signs.*
 
 This also gives freedom. To count the signs one may choose the way that is easiest for this form, and one need not even complete squares. It is enough to find large subspaces.
 

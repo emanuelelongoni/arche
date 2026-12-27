@@ -172,5 +172,5 @@ Somebody has multiplied two matrices $A$ and $B$ of size $n$ and gives you the r
 
 (b) $D \ne 0$, so the kernel of $D$ is not the whole space. Its dimension is at most $n - 1$. So it has at most $2^{n-1}$ elements, which is half of all vectors. For all the others $Dx \ne 0$, and the test finds the difference.
 
-(c) Repeat the test ten times with independent vectors. If $C \ne AB$, the probability that no test finds a difference is at most $2^{-10} = \frac1{1024}$. *If $C = AB$, the test never complains. This test was found by Rūsiņš Freivalds.*
+(c) Repeat the test ten times with independent vectors. If $C \ne AB$, the probability that no test finds a difference is at most $2^{-10} = \frac1{1024}$. *If $C = AB$, the test never complains.* The test was found by Rūsiņš Freivalds.
 :::

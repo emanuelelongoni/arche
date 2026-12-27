@@ -1,0 +1,60 @@
+id: ana.quantum.look-later.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: The noted result keeps the parts apart
+gist: Different results stand in orthogonal registers, so the parts of the state cannot meet again.
+body: |-
+  *The idea*
+
+  Write the result into a register that nobody touches afterwards. Then the calculation for one result goes on beside the calculation for another one, and the two never mix.
+
+  *The argument*
+
+  *Step 1.* The operator $C$ exists. Number the elements of $J$ such that $J=\{0,\ldots,m-1\}$ and $o=0$. Let $S$ be the operator on $K$ with $Se_k=e_{k+1}$, where the index is calculated modulo $m$. Put $C=\sum_jP_j\otimes S^j$. Since the $P_j$ are projections with sum $1$, we have $P_jP_k=0$ for $j\ne k$. So
+  $$C^*C=\sum_{j,k}P_jP_k\otimes(S^j)^*S^k=\sum_jP_j\otimes1=1,$$
+  and $C(v\otimes e_0)=\sum_jP_jv\otimes e_j$.
+
+  *Step 2.* Both ways give the same probabilities. If one looks later, the state at the end is $\sum_jV_jP_j\psi\otimes e_j$, and the outcome $(j,a)$ has the probability $\langle V_jP_j\psi,E^j_aV_jP_j\psi\rangle$. If one looks at once, the outcome $j$ has the probability $|P_j\psi|^2$. If this is not $0$, the next state is $V_jP_j\psi$ divided by $|P_j\psi|$, and $a$ follows with the probability $\langle V_jP_j\psi,E^j_aV_jP_j\psi\rangle/|P_j\psi|^2$. The product is the same number. If $P_j\psi=0$, both numbers are $0$. The operators $V$ and $E^j_a\otimes e_je_j^*$ form a unitary operator and a measurement, since the $e_je_j^*$ are projections with sum $1$ and with products $0$.
+
+  *Step 3.* The operator $V$ needs only $r$ uses of $Q\otimes1$. Put $B_i=\sum_jB_{i,j}\otimes e_je_j^*$. These operators are unitary, and $V=B_r(Q\otimes1)B_{r-1}\cdots(Q\otimes1)B_0$, because on the part with $e_j$ in the register both sides are $V_j\otimes1$. $\blacksquare$
+
+  *Remarks*
+
+  If a method looks several times, one puts off the last look first, then the one before it, and so on. If for different results different numbers of questions follow, one fills up with questions at the idle place.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.look-later
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: After the outcome $j$ a pure state $\psi$ becomes $P_j\psi$ divided by its length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The operator $C$ exists.
+  title: The operator that takes the note
+- id: s2
+  output: Both ways give the same probabilities.
+  title: The probabilities
+  after:
+  - s1
+- id: s3
+  output: The operator $V$ needs only $r$ uses of $Q\otimes1$.
+  title: The number of uses
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/LookLater.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.LookLater.look_later
+  scope: 'The whole statement for any complex inner product space H of finite dimension and the tensor product H⊗K:
+    the unitary operator C = ∑P_j⊗S^j depending only on the P_j and o, both ways of measuring and the common probability
+    of each pair, that V is unitary and that the E^j_a⊗e_je_j* form a measurement, and the word for V with r uses
+    of Q⊗1. S^j is given directly as the cyclic shift that takes o to j. The remarks (several measurements in turn,
+    filling up with questions at the idle place) are not formalised.'

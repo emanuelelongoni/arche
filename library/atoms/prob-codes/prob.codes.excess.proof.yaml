@@ -1,0 +1,46 @@
+id: prob.codes.excess.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: A length is the logarithm of a room
+gist: Write each word length as the logarithm of the room that the word takes, and compare rooms with weights.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a). By [[prob.finite.source-coding]] (a) $q_1+\cdots+q_n\le1$. Since $l_i=\log_2\frac1{q_i}$,
+  $$L-H(X)=\sum_ip_i\log_2\frac1{q_i}-\sum_ip_i\log_2\frac1{p_i}=\sum_ip_i\log_2\frac{p_i}{q_i}.$$
+  By [[prob.codes.divergence]] (a) this is at least $0$, and it is $0$ only for $p=q$. For $p=q$ it is clearly $0$.
+
+  *Step 2.* Part (b). We have $r_i\le1$, so $l_i\ge0$, and $2^{-l_i}\le r_i$. So the sum of the $2^{-l_i}$ is at most $1$, and there is a prefix code with these lengths. By the choice of $l_i$ we have $\log_2\frac1{r_i}\le l_i<\log_2\frac1{r_i}+1$. Multiply by $p_i$ and add. In the middle stands $L$, and
+  $$\sum_ip_i\log_2\frac1{r_i}=\sum_ip_i\log_2\frac1{p_i}+\sum_ip_i\log_2\frac{p_i}{r_i}=H(X)+D_2(p\,\|\,r).$$
+  This gives both inequalities. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.codes.excess
+requires:
+- atom: prob.codes.divergence
+  capability: apply
+  reason: It is never negative, and zero only for equal chances.
+- atom: prob.finite.source-coding
+  capability: apply
+  reason: Which word lengths are possible.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The excess is a relative entropy
+- id: s2
+  output: Part (b).
+  title: A code for other chances
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/Excess.lean
+  declaration: Arche.Lessons.Next.N12Entropy.Excess.excess
+  scope: 'Both parts, for positive chances on a finite type, by the two steps of the prose: the length as the logarithm
+    of the room with Kraft''s inequality and the certificate of prob.codes.divergence, then the rounded logarithms,
+    the code from Kraft''s inequality, and the sum of the bounds. In (b) the lengths are the least integers above
+    the logarithms, and the bounds hold for every prefix code with these lengths. That D_2 is D divided by ln 2
+    is included.'

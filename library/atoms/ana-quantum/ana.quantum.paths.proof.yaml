@@ -1,0 +1,51 @@
+id: ana.quantum.paths.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Multiply out
+gist: Each coin step doubles the number of paths and gives each of them a factor, and at the end one collects those
+  with the same end.
+body: |-
+  *The idea*
+
+  Do not add at once. Follow each summand separately, and add only at the end.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A path is given by its choices at the $h$ coin steps, and each choice is possible.
+
+  *Step 2.* Part (b) holds. Use induction on the number of steps. Without steps there is one path. It is even and ends at $x$. Suppose that the statement holds for a list, and add a step. If it is reversible, each path goes on in one way and keeps its kind, and $e_z$ becomes $e_{\pi(z)}$. If it is a coin step at the place $i$, each path to $z$ goes on in two ways, and the number $h$ grows by one. The way to the bit $0$ keeps its kind. The way to the bit $1$ changes it exactly if $z_i=1$. These are the coefficients $1$ and $(-1)^{z_i}$ of the coin step, and the factor $\frac1{\sqrt2}$ occurs once more.
+
+  *Step 3.* Part (c) holds. The steps are unitary, so the vector in part (b) has the length $1$. The probabilities are the squares of its coordinates. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.paths
+requires:
+- atom: lin.spectral.unitary
+  capability: apply
+  reason: Unitary operators keep the length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The number of paths
+- id: s2
+  output: Part (b) holds.
+  title: The amplitudes
+- id: s3
+  output: Part (c) holds.
+  title: The probabilities
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/Paths.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.Paths.paths
+  scope: Parts (a), (b) and (c), and that both kinds of steps are unitary. A path is given by its h choices, and
+    different choices are shown to give different sequences of places. The induction adds one step at the end, as
+    in the prose, but keeps one signed summand for each path and collects the even and the odd ones at each z afterwards.

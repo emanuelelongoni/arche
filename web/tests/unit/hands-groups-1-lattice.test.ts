@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { D4, Q8, S3, V4, residues } from "../../components/study/hands/grp-foundations/groups.ts";
-import { drawn, inside, isSubgroup, join, meet, products, union } from "../../components/study/hands/grp-foundations/lattice.ts";
+import { drawn, inside, isSubgroup, join, meet, products, tangle, union } from "../../components/study/hands/grp-foundations/lattice.ts";
 
 test("the drawing of the subgroups: lines join what has nothing in between, and joins and meets are the right ones", () => {
   for (const g of [S3, V4, D4, Q8, residues(12), residues(16)]) {
@@ -18,4 +18,13 @@ test("the drawing of the subgroups: lines join what has nothing in between, and 
       }
   }
   assert.deepEqual([S3, D4, residues(12)].map((g) => drawn(g).lines.length), [8, 15, 7]);
+});
+
+test("no lines cross in the drawing for the square, and what lies below three subgroups stands in the middle", () => {
+  for (const g of [S3, V4, D4, Q8, residues(12)]) {
+    const d = drawn(g);
+    assert.ok(tangle(d.at.map((a) => a[0]), d.at.map((a) => a[1]), d.lines) < 1000, g.name);
+  }
+  const d = drawn(D4);
+  assert.equal(d.at[d.all.findIndex((h) => String(h) === "0,2")][0], 0.5);
 });

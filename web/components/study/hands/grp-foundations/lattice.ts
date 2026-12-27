@@ -11,6 +11,34 @@ export interface Drawn {
   top: number;
 }
 export const inside = (h: number[], k: number[]) => h.every((x) => k.includes(x));
+/** How often the lines cross or run through a dot, and then how far they go sideways. */
+export function tangle(across: number[], high: number[], lines: [number, number][]): number {
+  const at = ([i, j]: [number, number], y: number) => across[i] + ((across[j] - across[i]) * (y - high[i])) / (high[j] - high[i]);
+  let bad = 0;
+  lines.forEach((l, n) => {
+    across.forEach((x, k) => (bad += +(high[l[0]] < high[k] && high[k] < high[l[1]] && Math.abs(at(l, high[k]) - x) < 0.05)));
+    for (const m of lines.slice(0, n)) {
+      const [y, z] = [Math.max(high[l[0]], high[m[0]]), Math.min(high[l[1]], high[m[1]])];
+      if (y < z && (at(l, y) - at(m, y)) * (at(l, z) - at(m, z)) < -1e-9) bad++;
+    }
+  });
+  return bad * 1000 + lines.reduce((s, [i, j]) => s + (across[i] - across[j]) ** 2, 0);
+}
+/** Exchange two places in a row as long as this makes the drawing simpler. */
+function untangle(across: number[], high: number[], lines: [number, number][]) {
+  let now = tangle(across, high, lines);
+  for (let better = true; better; ) {
+    better = false;
+    for (const i of upTo(across.length))
+      for (const j of upTo(i)) {
+        if (high[i] !== high[j]) continue;
+        [across[i], across[j]] = [across[j], across[i]];
+        const next = tangle(across, high, lines);
+        if (next < now - 1e-9) [now, better] = [next, true];
+        else [across[i], across[j]] = [across[j], across[i]];
+      }
+  }
+}
 export function drawn(g: Group): Drawn {
   const all = subgroups(g);
   const below = (j: number) => upTo(all.length).filter((i) => i !== j && inside(all[i], all[j]));
@@ -28,6 +56,7 @@ export function drawn(g: Group): Drawn {
     const row = upTo(all.length).filter((j) => high[j] === r);
     row.map((j) => [mean(j), j]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, j], i) => (across[j] = (i + 1) / (row.length + 1)));
   }
+  untangle(across, high, lines);
   return { all, at: all.map((_, j) => [across[j], high[j]]), lines, top };
 }
 export const meet = (h: number[], k: number[]) => h.filter((x) => k.includes(x));

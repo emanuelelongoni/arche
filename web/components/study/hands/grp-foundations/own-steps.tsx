@@ -133,6 +133,8 @@ export default function OwnSteps({ show = "order" }: { show?: "order" | "undo" |
                     x={across(i, n)}
                     y={y}
                     now={v + 1}
+                    min={1}
+                    max={n}
                     kind="a"
                     label={`Where ${name} sends ${i + 1}`}
                     move={(x) => set(h.map((u, j) => (j === i ? clamp(Math.round((x - across(0, n)) / 76), 0, n - 1) : u)))}

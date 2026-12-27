@@ -9,6 +9,7 @@ purpose: >-
   back up, the correspondence theorem with its indices and normal subgroups, and what a quotient shows of a subgroup
   that does not contain N.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -45,11 +46,6 @@ Every homomorphism allows this, not only $\pi$.
 
 :::atom grp.homs.preimage-of-subgroup | Coming up
 Let $f \colon G \to Q$ be a homomorphism and $B$ a subgroup of $Q$. The elements that $f$ sends into $B$ form a subgroup $f^{-1}(B)$ of $G$, and it contains the kernel of $f$. If $B$ is normal in $Q$, then $f^{-1}(B)$ is normal in $G$.
-:::
-
-:::aloud
-$f^{-1}(B)$ | the preimage of B under f
-$H/N$ | H modulo N
 :::
 
 The last statement takes one line. If $f(x)$ lies in $B$ and $B$ is normal, then $f(gxg^{-1}) = f(g)f(x)f(g)^{-1}$ lies in $B$ too. And the elements of the kernel go to $e$, which lies in $B$.

@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the subgroups of the integers: why all cyclic groups of the same order are alike, why their
   subgroups belong to the divisors of the order, and how to find and compare them.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroups-of-z, capability: apply}
   - {atom: grp.foundations.lattice-of-z, capability: apply}

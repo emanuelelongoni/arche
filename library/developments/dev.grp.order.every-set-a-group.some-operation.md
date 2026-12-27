@@ -8,6 +8,7 @@ purpose: >-
   another, why every set that is not empty can be made into a group with the axiom of choice, and why this axiom
   cannot be avoided.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.translations-are-bijections, capability: apply}
@@ -79,7 +80,6 @@ Is there a construction that makes from any set $X$ a group? There is one, but i
 Let $X$ be a set, and let $\operatorname{Fin}(X)$ be the set of its finite subsets. For two of them let $A \triangle B$ consist of the elements that lie [in exactly one][^delta] of $A$ and $B$.
 
 :::aloud
-$\operatorname{Fin}(X)$ | the finite subsets of X
 $A \triangle B$ | the symmetric difference of A and B
 :::
 

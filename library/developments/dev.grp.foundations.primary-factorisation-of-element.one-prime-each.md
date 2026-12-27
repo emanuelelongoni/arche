@@ -8,6 +8,7 @@ purpose: >-
   only a product of commuting elements whose orders are powers of different primes, how to find these pieces as powers of it, and why they
   must commute.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.order-of-commuting-product, capability: apply}

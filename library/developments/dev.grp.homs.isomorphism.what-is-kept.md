@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows a few groups by their elements: when two groups are the same up to names, how to show it by a
   map and refute it by one difference, and how a multiplication can be carried to another set.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -46,11 +47,6 @@ A group has more than products. It has a neutral element, which we write $e$ in 
 
 :::atom grp.homs.hom-preserves-structure | The rest comes by itself
 Let $f \colon G \to H$ be a homomorphism. Then $f(e) = e$, $f(a^{-1}) = f(a)^{-1}$, and $f(a^k) = f(a)^k$ for every integer $k$.
-:::
-
-:::aloud
-$f \colon G \to H$ | f from G to H
-$G \cong H$ | G is isomorphic to H
 :::
 
 :::pause

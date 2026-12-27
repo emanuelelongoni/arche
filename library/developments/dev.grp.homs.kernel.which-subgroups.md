@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows what a homomorphism and a quotient group are: the kernel, how it determines every other
   fibre, why it is normal, and why every normal subgroup is a kernel.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.homomorphism, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -47,11 +48,6 @@ Its *image* $\operatorname{im} f$ is the set of all values. It is a subgroup of 
 :::
 
 Both contain $e$, since $f(e) = e$. If $f(a) = e$ and $f(b) = e$, then $f(ab) = e$ and $f(a^{-1}) = e$. And for two values, $f(a)f(b) = f(ab)$ and $f(a)^{-1} = f(a^{-1})$ are values again.
-
-:::aloud
-$\ker f$ | the kernel of f
-$\operatorname{im} f$ | the image of f
-:::
 
 ::drills two-subgroups
 

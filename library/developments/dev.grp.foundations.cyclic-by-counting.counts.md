@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the subgroups of a cyclic group: how many elements of each order there are, why a finite
   group is cyclic if the equations x^d = e have few solutions, and how to test a single element.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroups-of-cyclic, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -41,11 +42,6 @@ For $n \ge 1$ let $\varphi(n)$ be the number of integers $a$ with $1 \le a \le n
 :::
 
 So $\varphi(12) = 4$, from $1, 5, 7, 11$, and $\varphi(1) = 1$. For a prime $p$ we have $\varphi(p) = p - 1$.
-
-:::aloud
-$\varphi(n)$ | phi of n
-$\sum_{d \mid n}$ | the sum over all d that divide n
-:::
 
 What we did with $12$ works for every $n \ge 1$. Every cyclic group with $n$ elements is isomorphic to the residues modulo $n$. And an element of order $d$ generates a subgroup with $d$ elements, of which there is only one.
 

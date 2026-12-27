@@ -9,6 +9,7 @@ purpose: >-
   isomorphism theorem, each as the first one for a well chosen map, and what is left of the second when no subgroup is
   normal.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.first-isomorphism, capability: apply}
   - {atom: grp.homs.correspondence, capability: apply}
@@ -49,11 +50,6 @@ By the first isomorphism theorem, dividing out the kernel leaves the image.
 Let $H$ be a subgroup of $G$ and $N$ a normal subgroup. Then $HN$ is a subgroup, $H \cap N$ is normal in $H$, and
 
 $$H/(H \cap N) \;\cong\; HN/N, \qquad h(H \cap N) \mapsto hN .$$
-:::
-
-:::aloud
-$H \cap N$ | H intersected with N
-$HN/N$ | H N modulo N
 :::
 
 In the [diamond of $H$ and $N$][^general] these are two opposite sides.

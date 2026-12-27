@@ -8,6 +8,7 @@ purpose: >-
   intersection and to the subgroup that they generate, how to prove it without looking at products, and what a
   homomorphism does to intersections and joins.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.check-on-generators, capability: apply}
   - {atom: grp.foundations.join-is-products-from-the-union, capability: apply}

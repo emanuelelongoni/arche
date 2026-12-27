@@ -9,6 +9,7 @@ purpose: >-
   map on a quotient, the first isomorphism theorem, and the habit of recognising a quotient by a homomorphism with the
   right kernel.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
   - {atom: grp.homs.kernel-normal, capability: apply}
@@ -91,11 +92,6 @@ So the map on the quotient is injective exactly when $N$ is the whole kernel. An
 Let $f \colon G \to H$ be a homomorphism with kernel $K$. The rule $aK \mapsto f(a)$ is an isomorphism from $G/K$ to the image of $f$:
 
 $$G/\ker f \;\cong\; \operatorname{im} f .$$
-:::
-
-:::aloud
-$G/\ker f$ | G modulo the kernel of f
-$aK \mapsto f(a)$ | a K goes to f of a
 :::
 
 The two halves of the proof belong to the two directions of one sentence: $aK = bK$ if and only if $f(a) = f(b)$. Read from left to right, it says that the rule is a map. Read from right to left, it says that the map is injective.

@@ -8,6 +8,7 @@ purpose: >-
   circles of equal length, and what one can conclude about large powers, about groups of prime order, and about
   which orders occur.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.distinct-powers, capability: apply}
   - {atom: grp.foundations.finite-group-is-torsion, capability: apply}
@@ -43,10 +44,6 @@ Let $G$ be a finite group, and let $g$ be an element of order $n$. Begin at any 
 $$x, \quad gx, \quad g^2x, \quad g^3x, \quad \ldots$$
 
 When is $g^kx = x$? If one cancels $x$, this says $g^k = e$. So the answer does not depend on $x$. This is the whole idea. The walk from $x$ comes back after exactly as many steps as the walk from $e$.
-
-:::aloud
-$g^{|G|}$ | g to the order of G
-:::
 
 :::atom grp.foundations.order-divides-group-order | The order divides
 Let $G$ be a finite group and $g$ an element of $G$. Then $|g|$ divides $|G|$, and $g^{|G|} = e$.

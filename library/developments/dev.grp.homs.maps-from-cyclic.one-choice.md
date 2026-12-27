@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows when a homomorphism passes to a quotient: why a homomorphism out of a cyclic group is one choice
   under one condition, how this counts homomorphisms, and what changes with a second generator.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.homomorphism, capability: apply}
   - {atom: grp.homs.quotient-universal-property, capability: apply}

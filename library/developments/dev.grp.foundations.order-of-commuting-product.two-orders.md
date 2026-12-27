@@ -8,6 +8,7 @@ purpose: >-
   their product, how to build an element whose order is the least common multiple, and how everything is lost if the
   elements do not commute.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.exponent-divisibility-criterion, capability: apply}
   - {atom: grp.foundations.order-of-power, capability: apply}

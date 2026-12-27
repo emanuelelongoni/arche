@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the laws of a group and cancelling: which shorter lists of laws give the same thing, what
   finiteness can replace, and which lists that look just as good do not suffice.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.cancellation-left, capability: apply}
@@ -129,10 +130,6 @@ The positive integers with addition refute this. From $a + x = a + y$ we get $x 
 :::
 
 To cancel $a$ on the left says that the map $x \mapsto ax$ takes no value twice. To solve $ax = b$ for all $b$ says that it [reaches everything][^shift]. On the other side the same is true for $x \mapsto xa$. In a finite set the first gives the second: if $n$ elements have $n$ different images in a set with $n$ elements, nothing is left out.
-
-:::aloud
-$x \mapsto ax$ | x goes to a x
-:::
 
 [^shift]: ![shift]
   Above, a map that takes no value twice, from the positive integers to themselves: add $1$. It does not reach $1$, the hollow point. Below, such a map on five elements. It must reach all of them.

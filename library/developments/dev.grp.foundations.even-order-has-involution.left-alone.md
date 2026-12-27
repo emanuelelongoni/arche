@@ -8,6 +8,7 @@ purpose: >-
   even order has an element of order two, and gives the product of all elements of an abelian group and Wilson's
   theorem.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.order-of-element, capability: apply}
   - {atom: grp.foundations.finite-subgroup-test, capability: apply}
@@ -155,11 +156,6 @@ If $x^2 = 1$ modulo $p$, then $p$ divides $x^2 - 1 = (x - 1)(x + 1)$. As $p$ is 
 :::atom grp.foundations.wilson-theorem | Wilson's theorem
 Let $p$ be a prime. Then
 $$(p - 1)! \equiv -1 \pmod p .$$
-:::
-
-:::aloud
-$(p - 1)!$ | p minus one, factorial
-$\equiv -1 \pmod p$ | is congruent to minus one, modulo p
 :::
 
 :::atom grp.foundations.wilson-theorem.proof-pair-residues-with-inverses | One is left over

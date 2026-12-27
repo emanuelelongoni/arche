@@ -6,6 +6,7 @@ commission: the reading "finitely-many-reasons" of the inquiry "two-orders" in d
 checks: dev.grp.order.algebraic-closure-operator.who-is-responsible/checks/
 mathematics: dev.grp.order.algebraic-closure-operator.who-is-responsible/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

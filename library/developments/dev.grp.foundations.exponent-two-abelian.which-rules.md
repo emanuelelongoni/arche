@@ -8,6 +8,7 @@ purpose: >-
   why this works for squares and not for cubes, and how large a finite group is in which every element is its own
   inverse.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.laws-of-exponents, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}

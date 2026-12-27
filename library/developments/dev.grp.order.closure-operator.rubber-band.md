@@ -6,6 +6,7 @@ commission: the reading "smallest-closed-set" of the inquiry "two-orders" in doc
 checks: dev.grp.order.closure-operator.rubber-band/checks/
 mathematics: dev.grp.order.closure-operator.rubber-band/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

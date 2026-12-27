@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows that a finite group with few solutions of x^d = e is cyclic: why polynomials have few roots
   modulo a prime, why therefore the units modulo a prime have one generator, and where primality is used.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.cyclic-by-counting, capability: apply}
   - {atom: grp.foundations.generator-test, capability: apply}

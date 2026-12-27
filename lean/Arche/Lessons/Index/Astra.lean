@@ -71,6 +71,7 @@ import Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Rules
 import Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Stability
 import Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Unique
 import Arche.Lessons.Astra.AnaLaplaceToAlgebra2.Amounts
+import Arche.Lessons.Astra.AnaLaplaceToAlgebra3.Echo
 import Arche.Lessons.Astra.AnaLaplaceToAlgebra3.Half
 import Arche.Lessons.Astra.AnaLaplaceToAlgebra3.Zero
 import Arche.Lessons.Astra.AnaLengthAnalysis1.Dust
@@ -88,6 +89,7 @@ import Arche.Lessons.Astra.AnaLengthAnalysis3.Independence
 import Arche.Lessons.Astra.AnaLengthAnalysis3.Simplex
 import Arche.Lessons.Astra.AnaLengthAnalysis3.Small
 import Arche.Lessons.Astra.AnaSpreadHeatWave1.Cole
+import Arche.Lessons.Astra.AnaSpreadHeatWave1.Forget
 import Arche.Lessons.Astra.AnaSpreadHeatWave1.Recover
 import Arche.Lessons.Astra.AnaSpreadHeatWave1.Segment
 import Arche.Lessons.Astra.AnaSpreadHeatWave1.Settle
@@ -96,6 +98,8 @@ import Arche.Lessons.Astra.AnaSpreadHeatWave1.String
 import Arche.Lessons.Astra.AnaSpreadHeatWave2.Heat
 import Arche.Lessons.Astra.AnaSpreadHeatWave3.Loss
 import Arche.Lessons.Astra.AnaSpreadHeatWave3.Lumps
+import Arche.Lessons.Astra.AnaSpreadHeatWave3.Tones
+import Arche.Lessons.Astra.AnaSpreadHeatWave4.Shock
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Limits
@@ -158,6 +162,8 @@ import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.Angle
 import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.Beads
 import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.Comparison
 import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.Even
+import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.First
+import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.Frequencies
 import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns1.Square
 import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.Angle
 import Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.Shapes
@@ -247,6 +253,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Polygon
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Rest
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates2.Scale
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Characteristics
+import Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Films
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Memory
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Profiles
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Viscous
@@ -258,6 +265,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder1.Distance
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder1.Plane
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder1.Push
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder1.Radial
+import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Late
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Plane
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Radius
 import Arche.Lessons.Astra.ClaimsDevAnaSpreadSpaceThunder2.Sphere

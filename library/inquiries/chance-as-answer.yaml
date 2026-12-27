@@ -22,15 +22,15 @@
   question: |-
     For a law on finitely many real numbers $x$ with the weights $w(x) > 0$ let $A(\eta)$ be the logarithm of the sum of all $w(x)e^{\eta x}$.
 
-    1. Calculate $A$ for two independent sums, for example for the total of two dice. What happens to $A$ if independent numbers are added?
+    1. Let $x$ and $y$ be independent, with the weights $w_1(x)$ and $w_2(y)$ and the same $\eta$. Give each total $z$ the sum of the products $w_1(x)w_2(y)$ over all $x + y = z$ as its weight. How does the function $A$ of the total come from the two others? Try the total of two dice with the same weights. And what happens to $A$ and to the law if all weights are doubled?
     2. Which functions $A$ can occur? Collect properties that every such $A$ has, and find a convex function that is no $A$.
-    3. The best parameter for the average $\bar x$ is where $\eta\bar x - A(\eta)$ is greatest. Look at this greatest value as a function of $\bar x$. Draw it for one toss of a coin. Where have you seen this curve before?
-    4. In physics the numbers $x$ are energies, and $-\eta$ is the inverse of a temperature. Translate the theorem on slope and curvature into this language. What does it mean that a curvature cannot be negative?
+    3. The best parameter for the average $\bar x$ is where $\eta\bar x - A(\eta)$ is greatest. For a coin with the values $0$ and $1$ and both weights $1$, let $u$ run from $0$ to $1$, and draw the supremum of $\eta u - A(\eta)$ over all real $\eta$ as a function of $u$. For which $u$ is it a greatest value? What happens if the data are one single toss? Where have you seen this curve before?
+    4. In physics the numbers $x$ can be the energies of a system that exchanges heat with its surroundings. Then $-\eta = \frac{1}{k_BT}$ with the temperature $T$ and Boltzmann's constant $k_B$, or $\frac1T$ if one measures the temperature in units of energy. Translate the theorem on slope and curvature into this language. What does it mean that a curvature cannot be negative?
   good:
     - "The second part contains a proof that a certain convex function does not occur, and not only the feeling that it does not."
     - "In the third part the link to entropy is made with a formula."
     - "It is said which sentences of the last part are mathematics and which are physics."
   note: |-
-    Two checks. For the total of two dice $A$ is twice the function of one die. For the coin, with both weights $1$, the greatest value in the third part is $\bar x\ln\bar x + (1 - \bar x)\ln(1 - \bar x)$ for $0 < \bar x < 1$.
+    Two checks. For the total of two dice with the same weights, and with the weights of the total as in the first part, $A$ is twice the function of one die. For the coin the supremum in the third part is $u\ln u + (1 - u)\ln(1 - u)$ for $0 < u < 1$, and there it is a greatest value. For $u = 0$ and $u = 1$ it is $0$ and is not reached.
   why: |-
     *The same function was found by people who counted coins and by people who measured heat.*

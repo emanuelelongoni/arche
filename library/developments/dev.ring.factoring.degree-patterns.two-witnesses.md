@@ -76,7 +76,7 @@ So a new hope arises: if a polynomial is irreducible, then perhaps the degrees m
 
 Take $X^4 + 1$. [It is irreducible over the rational numbers][^pairs]. What do the primes $2$, $3$, $5$ and $7$ say?
 
-[^pairs]: [Which roots belong together?](/read/dev.ring.factoring.quartic.which-pairs) The proof is there, and also the factors modulo $3$, $5$ and $7$, too. They need a square root of $-2$, of $-1$ and of $2$.
+[^pairs]: [Which roots belong together?](/read/dev.ring.factoring.quartic.which-pairs) The proof is there, and also the factors modulo $3$, $5$ and $7$. They need a square root of $-2$, of $-1$ and of $2$.
 
 $$\begin{aligned} 2: \ &(X^2 + 1)(X^2 + 1) \\ 3: \ &(X^2 + X - 1)(X^2 - X - 1) \\ 5: \ &(X^2 - 2)(X^2 + 2) \\ 7: \ &(X^2 - 3X + 1)(X^2 + 3X + 1) \end{aligned}$$
 

@@ -28,7 +28,7 @@ def trip : (chains ℤ ringK).Z 1 := by
   have hm : d ℤ triangle ∈ C ℤ ringK 2 := by
     have he : d ℤ triangle =
         word ℤ [1,2] - word ℤ [0,2] + word ℤ [0,1] := by
-      simp only [triangle,word,d_join,d_one,mul_zero,sub_zero,mul_one,mul_sub]
+      simp only [triangle,word,d_join,d_vtx,mul_one,mul_sub]
       abel
     rw [he]
     exact Submodule.add_mem _ (Submodule.sub_mem _ (gen ℤ (l := [1,2]) (by
@@ -38,8 +38,7 @@ def trip : (chains ℤ ringK).Z 1 := by
   refine ⟨⟨d ℤ triangle,hm⟩,?_⟩
   apply LinearMap.mem_ker.mpr
   apply Subtype.ext
-  rw [bd_val]
-  exact Boundary.twice ℤ _
+  exact (bd_val (K := ringK) (R := ℤ) 0 ⟨_,hm⟩).trans (Boundary.twice ℤ _)
 
 lemma reversed : reflect.f 1 trip.val = -trip.val := by
   apply Subtype.ext
@@ -58,7 +57,7 @@ private lemma no_faces (x : (chains ℤ ringK).X 2) : x = 0 := by
     rw [List.toFinset_card_of_nodup hn,hl] at h
     omega
   · intro x y hx hy; rw [hx,hy,add_zero]
-  · intro r x hx; rw [hx,smul_zero]
+  · intro r x hx; subst x; exact smul_zero r _
 
 private lemma distinct : -trip.val ≠ trip.val := by
   intro he
@@ -90,4 +89,52 @@ theorem action :
     change (chains ℤ ringK).bd 1 x = reflect.f 1 trip.val - trip.val at hx
     rw [no_faces x,map_zero,reversed] at hx
     exact distinct (sub_eq_zero.mp hx.symm)
+
+def cone (L : Complex V) := ∃ a : V, ∀ s ∈ L.faces, insert a s ∈ L.faces
+
+def allEdges (L : Complex V) :=
+  {0,1} ∈ L.faces ∧ {1,2} ∈ L.faces ∧ {0,2} ∈ L.faces
+
+lemma impossible (L : Complex V) (hs : L.faces ⊆ ringK.faces) (he : allEdges L) : ¬ cone L := by
+  rintro ⟨v,h⟩
+  fin_cases v
+  · have := hs (h _ he.2.1)
+    exact (by decide : ¬ (insert (0:V) {1,2} : Finset V).card ≤ 2) this
+  · have := hs (h _ he.2.2)
+    exact (by decide : ¬ (insert (1:V) {0,2} : Finset V).card ≤ 2) this
+  · have := hs (h _ he.1)
+    exact (by decide : ¬ (insert (2:V) {0,1} : Finset V).card ≤ 2) this
+
+def covers (P : Finset V → Complex V) :=
+  (∀ s ∈ ringK.faces, (P s).faces ⊆ ringK.faces) ∧
+  (∀ s ∈ ringK.faces, ∀ t ∈ ringK.faces, s ⊆ t → (P s).faces ⊆ (P t).faces) ∧
+  (∀ s ∈ ringK.faces, s ∈ (P s).faces ∧ s.image ψ ∈ (P s).faces)
+
+theorem forced (P : Finset V → Complex V) (hp : covers P) (hb : cone (P {1})) :
+    ∃ e ∈ ringK.faces, e.card = 2 ∧ allEdges (P e) ∧ ¬ cone (P e) := by
+  have b : {1} ∈ ringK.faces := by change ({1} : Finset V).card ≤ 2; decide
+  have ab : {0,1} ∈ ringK.faces := by change ({0,1} : Finset V).card ≤ 2; decide
+  have bc : {1,2} ∈ ringK.faces := by change ({1,2} : Finset V).card ≤ 2; decide
+  have h := hp.2.2 _ b
+  rw [show ({1} : Finset V).image ψ = {0} by decide] at h
+  have hbc := hp.2.2 _ bc
+  rw [show ({1,2} : Finset V).image ψ = {0,2} by decide] at hbc
+  have yes (e) (he : e ∈ ringK.faces) (hc : e.card = 2) (ha : allEdges (P e)) :
+      ∃ e ∈ ringK.faces, e.card = 2 ∧ allEdges (P e) ∧ ¬ cone (P e) :=
+    ⟨e,he,hc,ha,impossible _ (hp.1 _ he) ha⟩
+  have up := hp.2.1 _ b _ bc (by decide)
+  have left := hp.2.1 _ b _ ab (by decide)
+  obtain ⟨v,hv⟩ := hb
+  fin_cases v
+  · exact yes _ bc (by decide) ⟨up (hv _ h.1), hbc⟩
+  · apply yes _ bc (by decide)
+    refine ⟨up ?_,hbc⟩
+    rw [show ({0,1} : Finset V) = insert 1 {0} by decide]
+    exact hv _ h.2
+  · apply yes _ ab (by decide)
+    refine ⟨(hp.2.2 _ ab).1,left ?_,left ?_⟩
+    · rw [show ({1,2} : Finset V) = insert 2 {1} by decide]
+      exact hv _ h.1
+    · rw [show ({0,2} : Finset V) = insert 2 {0} by decide]
+      exact hv _ h.2
 

@@ -6,6 +6,8 @@ commission: the reading "from-line-to-chance" of the inquiry "chance-as-answer" 
 checks: dev.prob.families.logistic.no-best-curve/checks/
 mathematics: dev.prob.families.logistic.no-best-curve/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Four pupils have learnt for $1$, $2$, $3$ and $4$ hours. The first two failed an examination, and the last two passed. (The numbers are invented.) How does the chance to pass depend on the hours?
@@ -50,6 +52,8 @@ Yes. If $b$ is very large, then the curve is nearly a step, and wherever the ste
 :::
 
 *Mistakes make the answer possible.* Our question is now: for which data exactly is there a best curve?
+
+::live prob-families/own-results
 
 ## The hill and its equation
 

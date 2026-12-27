@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Both are wrong'
+  ask: 'The two pupils with the fewest hours failed, and the two with the most passed. Why is no S-shaped curve the best?'
+  say: 'Put the middle of the curve between the two groups. Then each step to a steeper curve raises the chance of every observed result. The product comes as near to $1$ as one likes and never reaches it. So a slope that a program reports says only when it stopped.'
+- part: 'The hill and its equation'
+  ask: 'Which equation holds at a best $\beta$, and what does it say in words?'
+  say: '$\sum y_i x_i = \sum \sigma(x_i \cdot \beta)x_i$. On the left stands what was observed, on the right what the model expects. If the first entry of each $x_i$ is $1$, the number of the answers $1$ is the sum of the predicted chances. Since $L$ is concave, every solution is a maximum.'
+- part: 'Look along every direction'
+  ask: 'For which data is there no best $\beta$, and how does one see it?'
+  say: 'Exactly for those that some $\beta$ separates: $x_i \cdot \beta \ge 0$ for all answers $1$, $x_i \cdot \beta \le 0$ for all answers $0$, and not all of these products are $0$. If one goes in such a direction, no term of $L$ falls and at least one rises. If no $\beta$ separates, $L$ falls without end along every direction along which it changes at all.'
+- part: 'Two groups'
+  ask: 'What is $b$ for two groups, and what can one do if one of the four numbers in the table is $0$?'
+  say: 'It is the logarithm of the quotient of the odds of the two groups. If one of the four numbers is $0$, no finite $b$ is the best. One can report this as an interval that is open to one side. Or one subtracts $\kappa\|\beta\|^2$ with $\kappa > 0$: then there is exactly one maximum, but a part of the answer has been put in by hand.'

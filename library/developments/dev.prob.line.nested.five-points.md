@@ -6,6 +6,8 @@ commission: the reading "which-terms-needed" of the inquiry "straight-line" in d
 checks: dev.prob.line.nested.five-points/checks/
 mathematics: dev.prob.line.nested.five-points/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 At the places $-2, -1, 0, 1, 2$ somebody has measured the heights $1, 3, 2, 5, 4$. (The numbers are invented.) The best horizontal line misses the points by a sum of squares of $10$. The best sloping line, $y = 3 + 0.8x$, misses them by $3.6$. And there is a curve
@@ -34,6 +36,8 @@ Take the models one after the other: constants, lines, polynomials of degree at 
 [^sizes]: Two of these numbers are rounded. The gains are $6.4$, $\frac27$, $\frac{1}{10}$ and $\frac{45}{14}$.
 
 This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column is perpendicular to the old residual, the vector of the measured heights minus the fitted ones, with their signs. (A column that lies in the old subspace is always perpendicular to it.) So a gain alone does not show that the truth needs the new term. The question is how large a gain is *without any reason*.
+
+::live prob-line/own-points show=fit
 
 :::pause
 Let $W_0 \subset W$ be subspaces of the dimensions $r_0 < r$ that were chosen before the measurement, and suppose that the true heights $\mu$ already lie in $W_0$. (Then we call the new terms *useless*.) The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How much does the larger space gain on average?
@@ -79,6 +83,8 @@ Let $W_0 \subset W \subset \mathbb{R}^n$ be subspaces of the dimensions $r_0 < r
 By (b) the mean of the numerator is larger if the truth lies outside the smaller space. The surplus is the squared distance of the truth from this space, divided by the number of new dimensions. Whether one notices it depends on how large it is compared with $\sigma^2$.
 
 And the curve through all five points? It leaves no residual. So there is nothing left by which one could measure the noise, and nothing by which one could judge it. *A model that can explain everything has not been tested by anything.*
+
+::live prob-line/own-points show=quotient
 
 ::drills sides
 
@@ -155,6 +161,8 @@ The slope is $\frac{1}{10}(-2y_1 - y_2 + y_4 + 2y_5)$. It is at least $0.8$ for 
 [^eight]: They have the slopes $1$ (once), $0.9$ (four times) and $0.8$ (three times).
 
 Here the triangle has disappeared, and only a count of permutations is left. *In both tests the assumption gave a law without unknowns. For normal errors rotations give it, and here permutations give it, once the heights are known.*
+
+::live prob-line/own-points show=orders
 
 :::write whole-proof proof | A better instrument for the new results
 Old results $Y = \mu + \varepsilon$ are fitted by $PY$, where $P$ is the orthogonal projection onto a subspace of $\mathbb{R}^n$ with the dimension $r$. New results $Z = \mu + \delta$ at the same places come from another instrument. All $2n$ errors have the mean $0$, and any two are uncorrelated. The old ones have the variance $\sigma^2$, and the new ones have the variance $\tau^2$. Prove without looking back:

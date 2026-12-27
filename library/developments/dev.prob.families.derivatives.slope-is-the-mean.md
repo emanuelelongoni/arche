@@ -6,6 +6,8 @@ commission: the reading "which-laws-one-family" of the inquiry "chance-as-answer
 checks: dev.prob.families.derivatives.slope-is-the-mean/checks/
 mathematics: dev.prob.families.derivatives.slope-is-the-mean/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Here are three small sets of data. The numbers are invented, and the observations are independent.
@@ -119,6 +121,8 @@ For which data from the telephone does the same thing happen?
 +++
 If it never rings. The average is $0$, but the mean $\lambda = e^\eta$ is always positive.
 :::
+
+::live prob-families/own-law
 
 ## Who does not belong
 

@@ -6,6 +6,8 @@ commission: the reading "what-many-observations-tell" of the inquiry "statistics
 checks: dev.prob.statistics.glivenko.staircase/checks/
 mathematics: dev.prob.statistics.glivenko.staircase/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Draw a staircase from your data, which are independent observations with the same law. Above each number $t$ let its height be the share of the observations that are at most $t$. The staircase goes up by $\frac1n$ for each of $n$ observations, and by $\frac kn$ where $k$ of them are equal. With ten observations it is coarse. In [this example][^stairs], where the law has a smooth curve, two hundred are enough to come close to it.
@@ -57,6 +59,8 @@ For each set that is fixed beforehand the share tends to the chance, with the ch
 
 ::drills curve
 
+::live prob-statistics/own-stairs
+
 ## A duel of two explanations
 
 Now suppose that one knows more: the law is one of finitely many. The observations are again independent, all with the true law. Take two laws, the true one $p_0$ and a wrong one $p_1$. At first let there be finitely many possible results, and let $p_0(x)$ and $p_1(x)$ be their chances. (For [laws with densities][^dens] one takes the densities.) Multiply the chances that the laws give to the data. The quotient
@@ -94,6 +98,8 @@ Let finitely many different laws be given, one of them the true one, and for eac
 The rule "take the law that explains the data best" is called *maximum likelihood*.
 
 ::drills duel
+
+::live prob-statistics/duel
 
 ## A whole family of laws
 

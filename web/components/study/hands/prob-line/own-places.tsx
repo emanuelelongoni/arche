@@ -1,0 +1,74 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Choose, Grip } from "../kit";
+import { clamp, dec } from "../numbers";
+import { Say, graph, round } from "../prob-shared/parts";
+import { spread } from "./points";
+
+const GIVEN = [
+  { name: "evenly", at: [-1, -0.3, 0.3, 1] },
+  { name: "half at each end", at: [-1, -1, 1, 1] },
+  { name: "close together", at: [0.1, 0.2, 0.3, 0.4] },
+  { name: "all at one place", at: [0.4, 0.4, 0.4, 0.4] },
+];
+const [X, Y] = [(x: number) => 300 + x * 180, (sd: number) => 140 - sd * 62];
+
+/** Four places for a line between −1 and 1, and how sure the line then is above each place. */
+export default function OwnPlaces() {
+  const svg = useRef<SVGSVGElement>(null);
+  const [at, put] = useState([-0.2, 0, 0.1, 0.6]);
+  const { mean, S, above } = spread(at);
+  const move = (i: number, x: number) => put(at.map((v, j) => (j === i ? clamp(Math.round(x * 10) / 10, -1, 1) : v)));
+  const sd = (x: number) => Math.sqrt(above(x));
+  const seen = Math.max(...at) - Math.min(...at);
+  const middle = at.some((x) => Math.abs(x) < 1);
+  return (
+    <>
+      <p>Four heights are to be measured, at places between −1 and 1. Pull the places.</p>
+      <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.at.join() === at.join())} on={(i) => put(GIVEN[i].at)} label="Places to begin with" />
+      <div className="duo">
+        <svg ref={svg} viewBox="0 0 600 330" className="art" role="img" aria-label={S ? "The line with its standard deviation on both sides" : "All places are equal"}>
+          {S > 0 && (
+            <>
+              <path className="pb-band" d={`${graph(sd, -1.6, 1.6, X, Y, 0, 1.75)}${graph((x) => -sd(-x), -1.6, 1.6, (x) => X(-x), Y, -1.75, 0).replace("M", "L")}Z`} />
+              <path className="pb-line" d={`M${X(-1.6)} ${Y(0)}H${X(1.6)}`} />
+              <path className="guide" d={`M${round(X(mean))} ${Y(sd(mean))}V${Y(-sd(mean))}`} />
+            </>
+          )}
+          {!S && <path className="pb-line" d={`M${round(X(mean))} ${Y(0.5)}V${Y(-0.5)}`} />}
+          <path className="axis" d={`M${X(-1)} 270H${X(1)}M${X(-1)} 262v16M${X(1)} 262v16`} />
+          <text x={X(-1)} y={316}>
+            −1
+          </text>
+          <text x={X(1)} y={316}>
+            1
+          </text>
+          {at.map((x, i) => (
+            <Grip key={i} svg={svg} x={round(X(x))} y={270 - 15 * at.slice(0, i).filter((v) => v === x).length} now={x} says={dec(x, 1)} kind="a" label={`Place ${i + 1}`} move={(px) => move(i, (px - 300) / 180)} nudge={(d) => move(i, x + d / 10)} />
+          ))}
+        </svg>
+        <Say tall={12.2} narrow={16.7}>
+          {S ? (
+            <>
+              <p className="big">
+                The slope has the variance {dec(1 / S)} <i>σ</i>².
+              </p>
+              <p>
+                <i>S</i> = {dec(S)}. The line is surest above {dec(mean)}, where the variance of its height is ¼ <i>σ</i>².{" "}
+                {middle ? (S > 3 ? "No four places give less than 0.25 for the slope." : seen <= 0.5 ? "The places lie close together, and outside them the line is hardly known." : "Farther apart is better.") : at.filter((x) => x > 0).length === 2 ? "This is the least that four places allow. But nothing was measured in between, and you would not see it if the heights bent." : "Two at each end would be better still."}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="big">No slope at all.</p>
+              <p>
+                <i>S</i> = 0. The height above {dec(mean, 1)} is known with the variance ¼ <i>σ</i>², and every slope fits equally well.
+              </p>
+            </>
+          )}
+        </Say>
+      </div>
+    </>
+  );
+}

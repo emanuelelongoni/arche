@@ -6,6 +6,8 @@ commission: the reading "how-noise-is-measured" of the inquiry "straight-line" i
 checks: dev.prob.line.residual.three-angles/checks/
 mathematics: dev.prob.line.residual.three-angles/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Somebody measures the three angles of a triangle in the plane, each once, and finds $61$, $52$ and $70$ degrees. Together they are $183$ degrees. The true angles are not known, and nothing was measured twice. Suppose that the three errors have the mean $0$, the same [variance $\sigma^2$][^variance], and are uncorrelated.
@@ -136,6 +138,8 @@ has the $t$ law with $n - r$ degrees of freedom, for every $\beta$ and every $\s
 :::
 
 ::drills intervals
+
+::live prob-line/own-points show=slope
 
 ## Why the numbers in the table are larger
 

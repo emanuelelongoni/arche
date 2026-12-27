@@ -6,6 +6,8 @@ commission: the reading "wrong-proportions" of the inquiry "chance-as-answer" in
 checks: dev.prob.families.two-classes.half-are-ill/checks/
 mathematics: dev.prob.families.two-classes.half-are-ill/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 An illness strikes one person in ten thousand. Does it have to do with a certain dust? One could follow a million people for years, and would see about a hundred cases. That is too expensive.
@@ -117,6 +119,8 @@ No. Then only $15$ of the $30$ healthy persons with dust say so, and $85$ say no
 The same happens if healthy persons are asked at the gate of a factory, where many work in the dust. And one more thing must be said. Even a correct quotient of odds shows only that two things *go together*. Perhaps the dust makes ill. Perhaps the people who work in the dust also smoke more, and the smoke makes ill. The table cannot tell the difference.
 
 *A choice by class can be repaired by one factor for all odds.* If the choice depends on the observation too, this works only if both chances to be chosen are positive, for the ill and for the healthy, and their quotient is the same for every observation, up to observations that have together the chance $0$. If both chances are positive, but their quotient is not the same everywhere, one has to know it for each observation and divide the odds by it there. And if one of the classes is never chosen at some observation, no factor brings its odds back.
+
+::live prob-families/own-study
 
 :::write whole-proof proof | What selection does to the odds
 A person belongs to the class $C = 1$ with the chance $\pi$ and otherwise to $C = 0$, where $0 < \pi < 1$. The observation $X$ has finitely many values, with positive chances $p_1(x)$ and $p_0(x)$ in the two classes. A person with the class $c$ and the observation $x$ enters the study with the chance $s(c, x) > 0$. Prove without looking back:

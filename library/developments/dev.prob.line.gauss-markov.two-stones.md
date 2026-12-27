@@ -6,6 +6,8 @@ commission: the reading "why-least-squares" of the inquiry "straight-line" in do
 checks: dev.prob.line.gauss-markov.two-stones/checks/
 mathematics: dev.prob.line.gauss-markov.two-stones/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 You have two stones and a balance with two pans. The balance shows [by how much the left pan is heavier][^balance], but each time with an error. The error does not depend on what lies in the pans. It has the [mean $0$ and the variance $\sigma^2 > 0$][^variance], and the errors of two weighings are uncorrelated.
@@ -36,6 +38,8 @@ Take $\frac12Y_1 + \frac12Y_2$. This is $\beta_1 + \frac12\varepsilon_1 + \frac1
 :::
 
 The variance is halved, for *both* stones. The balance has not become better, and you have not worked longer. Where does the gain come from?
+
+::live prob-line/own-plan show=alone
 
 ## Uncertainty is a length
 
@@ -117,6 +121,8 @@ When one looks for the best solution of a system without a solution, squares are
 
 ::drills shortest
 
+::live prob-line/own-plan show=shortest
+
 ## Where should one measure?
 
 A straight line $y = c + dx$ is such a model. At the places $x_1, \dots, x_n$ one measures the heights $Y_i = c + dx_i + \varepsilon_i$, with errors as before and $\sigma > 0$. Let $\bar x$ be the average of the places, $x_i' = x_i - \bar x$, and $S = \sum x_i'^2$. We suppose that the places are not all equal, so $S > 0$.
@@ -143,6 +149,8 @@ The line is surest above the centre of the places, and [farther out it becomes l
   The band shows the height of the line with its standard deviation on both sides, for five places. The band is narrowest above the centre. The standard deviation is the root of the variance.
 
 ::drills places
+
+::live prob-line/own-places
 
 ## What if the estimate is not linear?
 

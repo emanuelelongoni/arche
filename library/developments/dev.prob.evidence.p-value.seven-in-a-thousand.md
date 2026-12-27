@@ -6,6 +6,8 @@ commission: the reading "when-evidence-count-against-hypothesis" of the inquiry 
 checks: dev.prob.evidence.p-value.seven-in-a-thousand/checks/
 mathematics: dev.prob.evidence.p-value.seven-in-a-thousand/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 A box is said to hold tickets with the numbers from $1$ to $100$, one of each. You draw four at random, without putting any back. The largest of them is $30$. If the box is as they say, a largest number of $30$ or less [comes up][^seven] in about seven of a thousand draws.
@@ -80,6 +82,8 @@ Let $p_0$ and $p_1$ be the chances of two laws, or their densities with respect 
 
 The points with $p_1 = k\,p_0$ may be treated in any way. One can even let a coin decide there. This makes the size exactly the one that is allowed, if $k$ is chosen well: the points with $p_1 > k\,p_0$ must not cost too much, and together with the points on the border they must cost enough.
 
+::live prob-evidence/own-test
+
 Now go back to the box, and test $100$ tickets against $40$. If the largest ticket is above $40$, the rival is impossible. Otherwise the quotient is always the same, about $43$. So reject if [the largest ticket is at most $40$][^forty].
 
 [^forty]: The size is $\binom{40}{4} : \binom{100}{4} \approx 0.023$, and the power is $1$. It is rare that a test is so good. An edge that moves is easy to see.
@@ -148,6 +152,8 @@ On $E_n$ the chance of each list under $p_0$ is at most $\frac{1}{20}$ of its ch
 :::
 
 The proof did not use that the rival is true. It has only to be fixed before the first observation. A bad rival can make you poor, but it does not make the promise false. Under the hypothesis the bet is fair at best: the mean of $\frac{p_1(X)}{p_0(X)}$ is at most $1$. It is hard to become rich in such a game, and so *a fortune is evidence that the game was not as they said*.
+
+::live prob-evidence/looking
 
 ::drills promises
 

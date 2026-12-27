@@ -6,6 +6,8 @@ commission: the reading "what-should-one-believe-after" of the inquiry "statisti
 checks: dev.prob.statistics.bayes.weighed-boxes/checks/
 mathematics: dev.prob.statistics.bayes.weighed-boxes/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 A box holds tickets with the numbers $1, 2, \dots, N$, one of each. Four are drawn at random, without putting any back, and the largest is $30$. How likely is it that $N$ lies between $30$ and $61$?
@@ -42,6 +44,8 @@ So the chance is $0.92$. The same list from $30$ to $61$ appears if one [tests e
 [^list]: See [What does ninety-five per cent refer to?](/read/dev.prob.evidence.duality.behind-a-curtain)
 
 And if the printer makes small boxes more often? Suppose that the old weight of the size $N$ is proportional to $\frac1N$. Then the chance of $N \le 61$ becomes $0.958$, and the mean $38.3$.
+
+::live prob-statistics/own-prior
 
 ## Is there a prior that says nothing?
 

@@ -6,6 +6,8 @@ commission: the reading "can-three-unrelated-guesses-help" of the inquiry "stati
 checks: dev.prob.statistics.stein-paradox.cat-bridge-book/checks/
 mathematics: dev.prob.statistics.stein-paradox.cat-bridge-book/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Three numbers have nothing to do with each other: the weight of a cat, the length of a bridge, and the price of a book. Each has been measured once. We suppose that the errors are independent and normal with the mean $0$, and we choose the units so that each variance is $1$. Then [each error is standard normal][^normal]. The results are $X_1, X_2, X_3$, and the true numbers are $\theta_1, \theta_2, \theta_3$.
@@ -109,6 +111,8 @@ Nothing. It is worth saying this slowly, since the theorem is easy to misunderst
   The mean of the total squared error for $d = 3$, if $\theta$ is at the distance shown from $0$. It always lies below $3$.
 
 The total is a sum of a squared weight, a squared length and a squared price, each in its own units. For a cat and a bridge nobody wants this sum. But often the sum is just what one wants: if a hospital estimates the success of thirty wards, or a town the number of pupils in forty schools, then many small errors count together. If the errors are independent and nearly normal with the same variance, a correction towards a common point can help there.
+
+::live prob-statistics/own-truth
 
 :::pause yes
 In the rule the correction points from $X$ towards $0$, though it can overshoot. Could one correct towards another point $p$ in place of $0$, chosen before the data are seen?

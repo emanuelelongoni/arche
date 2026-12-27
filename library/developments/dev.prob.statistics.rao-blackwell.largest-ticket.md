@@ -6,6 +6,8 @@ commission: the reading "how-well-can-parameter-estimated" of the inquiry "stati
 checks: dev.prob.statistics.rao-blackwell.largest-ticket/checks/
 mathematics: dev.prob.statistics.rao-blackwell.largest-ticket/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 A box contains tickets with the numbers $1, 2, 3, \dots$ up to a last number $N$, one of each. You draw four of them at random, without putting any back, and get $1$, $2$, $3$ and $30$. How large is $N$?
@@ -83,6 +85,8 @@ Here one sees why the word "sufficient" is needed. If the law of the rest depend
 
 ::drills average
 
+::live prob-statistics/own-rule show=error
+
 ## Is there a limit?
 
 One can always hope for a better rule. Is there a point at which this hope ends? Take a coin that shows heads with an unknown chance $\theta$ between $0$ and $1$. After $n$ independent tosses one takes the share of heads. It is unbiased and has the variance $\frac{\theta(1-\theta)}{n}$. Could a cleverer rule be unbiased with a smaller variance?
@@ -149,6 +153,8 @@ So "unbiased" is a property, and not a virtue. With the tickets too a small bias
 [^sixfive]: For $N = 40$ it is about $59.4$ against $61.5$. For $N$ from $4$ to $8$ the unbiased rule is better. And no rule at all is the best one for all $N$: the constant rule $4$ makes no error for $N = 4$, and the constant rule $5$ makes none for $N = 5$. A rule that is as good as both would have to answer $4$ and also $5$ to the draw $1, 2, 3, 4$, which is possible in both boxes.
 
 *What one should fear is the error, and the error has two parts.*
+
+::live prob-statistics/own-rule show=everywhere
 
 :::write whole-proof proof | The limit for finitely many outcomes
 A model has finitely many possible observations $x$. For $\theta$ in an open interval their chances $p_\theta(x)$ are positive and differentiable in $\theta$. A rule $S$ has the mean $m(\theta)$, not necessarily $\theta$. Prove without looking back:

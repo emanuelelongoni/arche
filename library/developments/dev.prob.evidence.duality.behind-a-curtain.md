@@ -6,6 +6,8 @@ commission: the reading "what-does-level-promise" of the inquiry "statistics" in
 checks: dev.prob.evidence.duality.behind-a-curtain/checks/
 mathematics: dev.prob.evidence.duality.behind-a-curtain/mathematics.yaml
 assumes: []
+raised: 2026-12-27
+mathematics-changed: no
 ---
 
 Somebody thinks of a number and does not tell you which. Behind a curtain two fair coins are tossed, independently. For each coin you are told a result: the number plus $1$ if the coin shows heads, and the number minus $1$ if it shows tails.
@@ -71,6 +73,8 @@ For each parameter $\theta$ let $A_\theta$ be an event, a set of observations wi
 :::
 
 The whole proof is that $\theta \in C(x)$ and $x \in A_\theta$ are two ways to say the same thing. The step is small, but it is useful: *whoever can test each single parameter can also give a list.*
+
+::live prob-evidence/own-table
 
 ## What the list does not say
 

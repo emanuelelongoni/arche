@@ -38,4 +38,49 @@ theorem presentation : Claim G := by
   change n • ((n : ℚ)⁻¹ • x) = x
   rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, mul_inv_cancel₀ (by positivity), one_smul]
 
+open Prufer
+
+private lemma separate (x : G) (hx : x ≠ 0) : ∃ g : G →+ Q, g x ≠ 0 := by
+  let n := if addOrderOf x = 0 then 2 else addOrderOf x
+  have hn : 1 < n := by
+    have h : addOrderOf x ≠ 1 := mt AddMonoid.addOrderOf_eq_one_iff.mp hx
+    unfold n
+    split_ifs <;> omega
+  have dn : n ∣ addOrderOf x := by
+    unfold n
+    split_ifs with h
+    · rw [h];exact dvd_zero _
+    · exact dvd_refl _
+  let r : Q := ((1 / (n : ℚ) : ℚ) : Q)
+  have ord : addOrderOf r = n := by
+    simpa [r] using AddCircle.addOrderOf_div_of_gcd_eq_one (p := (1 : ℚ))
+      (m := 1) (n := n) (by omega) (by simp)
+  let j := zmultiplesHom G x
+  let f := zmultiplesHom Q r
+  have ker : j.rangeRestrict.ker ≤ f.ker := by
+    intro a h
+    have e : a • x = 0 := congrArg Subtype.val (AddMonoidHom.mem_ker.mp h)
+    exact addOrderOf_dvd_iff_zsmul_eq_zero.mp
+      ((Int.natCast_dvd_natCast.mpr (ord.symm ▸ dn : addOrderOf r ∣ addOrderOf x)).trans
+        (addOrderOf_dvd_iff_zsmul_eq_zero.mpr e))
+  let ψ := j.rangeRestrict.liftOfSurjective j.rangeRestrict_surjective ⟨f,ker⟩
+  have hψ : ψ (j.rangeRestrict 1) = f 1 :=
+    AddMonoidHom.liftOfRightInverse_comp_apply _ _ _ _ _
+  obtain ⟨g,hg⟩ := Extension.extend (Closure.rat_quotient (zmultiples (1 : ℚ))) j.range ψ
+  have eq : g ((1 : ℤ) • x : G) = (1 : ℤ) • r := (hg (j.rangeRestrict 1)).trans hψ
+  rw [one_smul,one_smul] at eq
+  exact ⟨g,fun h => hn.ne ((ord.symm.trans (AddMonoid.addOrderOf_eq_one_iff.mpr (eq.symm.trans h))).symm)⟩
+
+theorem characters : Claim G := by
+  let I := {x : G // x ≠ 0}
+  choose χ hχ using fun x : I => separate G x.1 x.2
+  let Φ : G →+ I → Q := AddMonoidHom.pi χ
+  have inj : Injective Φ := by
+    apply (injective_iff_map_eq_zero Φ).mpr
+    intro x hx
+    by_contra h
+    exact hχ ⟨x,h⟩ (congrFun hx ⟨x,h⟩)
+  exact ⟨I → Q,inferInstance,(Closure.product (fun _ : I => Q)).mpr
+    (fun _ => Closure.rat_quotient (zmultiples 1)),Φ.range,⟨AddMonoidHom.ofInjective inj⟩⟩
+
 end Arche.Lessons.Astra.AbelianDivisible2.Embedding

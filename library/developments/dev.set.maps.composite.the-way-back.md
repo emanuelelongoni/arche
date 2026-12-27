@@ -6,6 +6,7 @@ commission: the reading "undo" of the inquiry "maps" in docs/proposals/levels, l
 checks: dev.set.maps.composite.the-way-back/checks/
 mathematics: dev.set.maps.composite.the-way-back/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

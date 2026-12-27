@@ -93,6 +93,12 @@ def check(path, root=ROOT):
             bad.append("`raised` is the day on which the reading was finished, as 2026-12-27")
         if not (here / "again.yaml").is_file():
             bad.append("a raised reading has an again.yaml")
+    if said := re.search(r"^mathematics-changed:(.*)$", body.split("\n---\n")[0], re.M):
+        claims = here / "mathematics.yaml"
+        if said[1].strip() not in ("yes", "no"):
+            bad.append("`mathematics-changed` is yes or no")
+        elif said[1].strip() == "no" and claims.is_file() and re.search(r"^ *status: open$", claims.read_text(encoding="utf-8"), re.M):
+            bad.append("`mathematics-changed: no`, and there is a claim without a certificate")
     shown = re.findall(r"^::worlds\s+(\S+)", body, re.M)
     if bool(shown) != (here / "worlds.yaml").is_file() or set(shown) - {"statement", "proof"}:
         bad.append("::worlds statement or ::worlds proof belongs to a worlds.yaml, and the other way round")

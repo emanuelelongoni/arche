@@ -6,6 +6,7 @@ commission: the reading "film" of the inquiry "before-forces" in docs/proposals/
 checks: dev.phys.observers.scale-free.film-without-a-clock/checks/
 mathematics: dev.phys.observers.scale-free.film-without-a-clock/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

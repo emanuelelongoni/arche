@@ -6,6 +6,7 @@ commission: the reading "what-measurements-see" of the inquiry "operators" in do
 checks: dev.ana.operators.dual-norm.stick-in-the-dark/checks/
 mathematics: dev.ana.operators.dual-norm.stick-in-the-dark/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

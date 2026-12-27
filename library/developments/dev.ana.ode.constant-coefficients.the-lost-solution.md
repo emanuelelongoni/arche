@@ -6,6 +6,7 @@ commission: the reading "what-equation-many-derivatives-ask" of the inquiry "exp
 checks: dev.ana.ode.constant-coefficients.the-lost-solution/checks/
 mathematics: dev.ana.ode.constant-coefficients.the-lost-solution/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

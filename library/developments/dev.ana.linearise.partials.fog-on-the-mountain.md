@@ -6,6 +6,7 @@ commission: the reading "enough-to-check-axes" of the inquiry "best-linear" in d
 checks: dev.ana.linearise.partials.fog-on-the-mountain/checks/
 mathematics: dev.ana.linearise.partials.fog-on-the-mountain/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

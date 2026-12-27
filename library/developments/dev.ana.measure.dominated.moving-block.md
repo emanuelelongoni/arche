@@ -6,6 +6,7 @@ commission: the reading "what-three-theorems" of the inquiry "limit-integral" in
 checks: dev.ana.measure.dominated.moving-block/checks/
 mathematics: dev.ana.measure.dominated.moving-block/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

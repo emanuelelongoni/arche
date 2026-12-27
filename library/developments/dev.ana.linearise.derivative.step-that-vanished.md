@@ -6,6 +6,7 @@ commission: the reading "slope-becomes-map" of the inquiry "best-linear" in docs
 checks: dev.ana.linearise.derivative.step-that-vanished/checks/
 mathematics: dev.ana.linearise.derivative.step-that-vanished/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

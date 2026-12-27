@@ -6,6 +6,7 @@ commission: the reading "maps-as-points" of the inquiry "operators" in docs/prop
 checks: dev.ana.operators.exponential.carousel/checks/
 mathematics: dev.ana.operators.exponential.carousel/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

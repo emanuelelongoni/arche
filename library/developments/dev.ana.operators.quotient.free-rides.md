@@ -6,6 +6,7 @@ commission: the reading "what-if-subspace-counts-as-zero" of the inquiry "operat
 checks: dev.ana.operators.quotient.free-rides/checks/
 mathematics: dev.ana.operators.quotient.free-rides/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

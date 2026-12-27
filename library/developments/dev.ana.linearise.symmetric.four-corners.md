@@ -6,6 +6,7 @@ commission: the reading "first-this-then-that" of the inquiry "best-linear" in d
 checks: dev.ana.linearise.symmetric.four-corners/checks/
 mathematics: dev.ana.linearise.symmetric.four-corners/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

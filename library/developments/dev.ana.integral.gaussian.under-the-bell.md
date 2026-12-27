@@ -6,6 +6,7 @@ commission: the reading "what-can-calculated" of the inquiry "riemann-integral" 
 checks: dev.ana.integral.gaussian.under-the-bell/checks/
 mathematics: dev.ana.integral.gaussian.under-the-bell/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "units" of the inquiry "before-forces" in docs/proposals
 checks: dev.phys.observers.one-constant.keys-on-a-string/checks/
 mathematics: dev.phys.observers.one-constant.keys-on-a-string/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

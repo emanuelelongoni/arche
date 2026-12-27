@@ -6,6 +6,7 @@ commission: the reading "can-every-map-be-stopped-half-way" of the inquiry "expo
 checks: dev.ana.ode.logarithm.wheels-that-turn-back/checks/
 mathematics: dev.ana.ode.logarithm.wheels-that-turn-back/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

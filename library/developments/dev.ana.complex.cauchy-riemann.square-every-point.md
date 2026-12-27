@@ -6,6 +6,7 @@ commission: the reading "what-complex-differentiability-say-about" of the inquir
 checks: dev.ana.complex.cauchy-riemann.square-every-point/checks/
 mathematics: dev.ana.complex.cauchy-riemann.square-every-point/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

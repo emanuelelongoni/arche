@@ -6,6 +6,7 @@ commission: the reading "what-powers-matrix-long-run" of the inquiry "exponentia
 checks: dev.ana.ode.stability.worse-before-better/checks/
 mathematics: dev.ana.ode.stability.worse-before-better/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

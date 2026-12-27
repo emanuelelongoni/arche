@@ -6,6 +6,7 @@ commission: the reading "which-linear-maps-continuous" of the inquiry "operators
 checks: dev.ana.operators.bounded.hairs-breadth/checks/
 mathematics: dev.ana.operators.bounded.hairs-breadth/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

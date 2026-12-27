@@ -6,6 +6,7 @@ commission: the reading "why-area-slope-inverse-each" of the inquiry "riemann-in
 checks: dev.ana.integral.fundamental-one.broken-milometer/checks/
 mathematics: dev.ana.integral.fundamental-one.broken-milometer/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

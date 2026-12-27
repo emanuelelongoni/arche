@@ -6,6 +6,7 @@ commission: the reading "collisions" of the inquiry "before-forces" in docs/prop
 checks: dev.phys.observers.elastic.from-a-boat/checks/
 mathematics: dev.phys.observers.elastic.from-a-boat/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

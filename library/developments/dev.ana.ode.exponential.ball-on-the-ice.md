@@ -6,6 +6,7 @@ commission: the reading "how-linear-law-change-solved" of the inquiry "exponenti
 checks: dev.ana.ode.exponential.ball-on-the-ice/checks/
 mathematics: dev.ana.ode.exponential.ball-on-the-ice/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

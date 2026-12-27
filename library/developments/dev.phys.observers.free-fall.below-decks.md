@@ -6,6 +6,7 @@ commission: the reading "ship" of the inquiry "before-forces" in docs/proposals/
 checks: dev.phys.observers.free-fall.below-decks/checks/
 mathematics: dev.phys.observers.free-fall.below-decks/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

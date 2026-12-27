@@ -24,7 +24,7 @@ The proof about the fence, by the parity of a ray, was worked out for this text.
 
 ## The twisted band over a table
 
-Chapter 6 is the longest proof. "Two names for one place" derives the rectangle on a curve from a sentence on trust: a bent closed surface in space has two sides. Here nothing is on trust. The steps are: a round that fills outside each of two sets, with a difference that fills outside their common part, fills outside both; an arc leaves no hole outside; outside a closed curve the linking number tells everything; a twisted band gives even numbers, and a thread with the number 2; then fractions show a way that whole numbers forbid. The text uses general position without a word on how to reach it: a tip, a ray, or a thread can be moved a little. It also uses that the linking number of a wild curve is that of a fine chain of segments near it, for which a reason in two sentences is given.
+Chapter 6 is the longest proof. "Two names for one place" proves the case of flat triangles and points here for the rest. The steps are: a round that fills outside each of two sets, with a difference that fills outside their common part, fills outside both; an arc leaves no hole outside; outside a closed curve the linking number tells everything; a twisted band gives even numbers, and a thread with the number 2; then fractions show a way that whole numbers forbid. The text uses general position without a word on how to reach it: a tip, a ray, or a thread can be moved a little. It also uses that the linking number of a wild curve is that of a fine chain of segments near it, for which a reason in two sentences is given.
 
 ## Theorems
 

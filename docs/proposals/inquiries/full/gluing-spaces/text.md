@@ -229,7 +229,7 @@ But if the point goes through the surface in the middle of a triangle, then one 
 Now walk on the surface along a closed path, and hold a short needle upright on it. Its tip never touches the surface. So it is always odd or always even, and at the end it stands on the side on which it began. The surface has two sides. And whoever stays on one side and knows a left and a right hand does not come back mirrored.
 :::
 
-*On trust:* the same is true of every closed surface that is laid into space without crossing itself, though it need not consist of flat triangles. The surface over a curve is bent, so we need this. The rest is what you have seen: a twisted band, its mirror image, and no room for them.
+The surface over a curve is bent, and it may be as wild as the curve, so counting hits is not yet enough for it. But the answer is the same. “Around nothing” proves in its sixth chapter that a twisted band with its edge on a table and the rest above it must cross itself, however wild it is. So two pairs share a mark.
 
 :::law Vaughan's theorem
 On every closed curve in the plane that does not cross itself there are four points that are the corners of a rectangle.

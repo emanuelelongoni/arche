@@ -14,13 +14,12 @@ Opened on 27 December 2026. They are articles of an encyclopaedia, and the origi
 | The Klein bottle does not fit into space without crossing itself | [Klein bottle](https://en.wikipedia.org/wiki/Klein_bottle) |
 | No method in four dimensions and more | [Classification of manifolds](https://en.wikipedia.org/wiki/Classification_of_manifolds) |
 
-Vaughan's proof is reported there as ending with the projective plane: the band and a disc along the curve. The text ends with the band and its mirror image instead, because then nothing has to be known about the inside of the curve.
+Vaughan's proof is reported there as ending with the projective plane: the band and a disc along the curve. The text ends with the band and its mirror image instead, because then nothing has to be known about the inside of the curve. That no such band stands over a table is proved for flat triangles here, and for any band in chapter 6 of "Around nothing" (`homology`).
 
 ## On trust
 
-1. A closed surface in space that does not cross itself has two sides, also if it is not made of flat triangles. Vaughan's theorem in the text rests on this. The case of flat triangles is proved.
-2. Two nets on a surface can be moved so that they cross only finitely often. The proof that surfaces with different numbers are different rests on this.
-3. In four dimensions and more no method decides whether two spaces are the same.
+1. Two nets on a surface can be moved so that they cross only finitely often. The proof that surfaces with different numbers are different rests on this.
+2. In four dimensions and more no method decides whether two spaces are the same.
 
 "The price of a turn" has the classification of surfaces glued from a polygon on trust. Here it is proved, with cuts and glue.
 

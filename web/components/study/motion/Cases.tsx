@@ -64,7 +64,7 @@ export function Cases({ state, onChange }: { state?: Partial<CasesState>; onChan
     ));
   };
   const gap = times[0] - times[1];
-  const words = gap === 0 ? "Both arrive together." : Math.abs(gap) < 0.005 ? "Less than 0.005 seconds lie between them." : `${gap > 0 ? "The single one" : n === 1 ? "The left one" : `The ${n}`} arrives first, by ${say(Math.abs(gap), 2)} seconds.`.replace(/^The (\d) arrives/, "The $1 arrive");
+  const words = gap === 0 ? "Both arrive together." : Math.abs(gap) < 0.005 ? "Less than 0.005 seconds lie between them." : `${gap > 0 ? (n === 1 ? "The right one" : "The single one") : n === 1 ? "The left one" : `The ${n}`} arrives first, by ${say(Math.abs(gap), 2)} seconds.`.replace(/^The (\d) arrives/, "The $1 arrive");
   const height = (k: "high" | "low", name: string) => (
     <label>
       {name}
@@ -99,7 +99,7 @@ export function Cases({ state, onChange }: { state?: Partial<CasesState>; onChan
           </select>
         </label>
         {height("high", "from")}
-        {height("low", "the single one from")}
+        {height("low", n === 1 ? "the right one from" : "the single one from")}
       </div>
       <svg viewBox="0 0 300 214" className="fig" role="img" aria-label="Paper cases that fall from two heights">
         <path className="l" d="M50 197H250" />
@@ -117,7 +117,7 @@ export function Cases({ state, onChange }: { state?: Partial<CasesState>; onChan
         <button type="button" onClick={clock.start} disabled={clock.running}>
           Let go
         </button>
-        <span aria-live="polite">{over ? words : "The race runs as fast as the real one. The final speed of a single case is taken as 1.4 metres per second, which is an estimate."}</span>
+        <span aria-live="polite">{over ? words : `The race runs as fast as the real one. ${law === "none" ? "Without air the speed of every case grows by 9.8 metres per second in each second." : "The final speed of a single case is taken as 1.4 metres per second, which is an estimate."}`}</span>
       </p>
     </div>
   );

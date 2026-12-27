@@ -5,6 +5,7 @@ status: draft
 commission: the reading "finitely-many-reasons" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.grp.order.algebraic-closure-operator.who-is-responsible/checks/
 mathematics: dev.grp.order.algebraic-closure-operator.who-is-responsible/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -75,6 +76,8 @@ Let $X = \{p, q, r\}$, and let all subsets be closed except $\{p, q\}$. Find one
 Whoever has $p$ and $q$ must have $r$. So let $s(p, q) = r$. For all other pairs the key should bring nothing new: let $s(x, y) = x$. Then a subset is closed under $s$ unless it contains $p$ and $q$ and not $r$.
 :::
 
+::live grp-order/own-family show=keys
+
 This is already the whole idea. For each finite set $F = \{a_1, \dots, a_n\}$ and each $x$ in $c(F)$ take a key with $n$ places. It sends $(a_1, \dots, a_n)$ to $x$, and every other list to its first entry. If $F$ is empty, the key has no place and is the element $x$. These are very many keys, and nobody would want to calculate with them. But they do what they should.
 
 :::pause
@@ -101,6 +104,8 @@ By adding, each $a$ becomes equal to $a + 4$, and each $a$ to $a + 6$. This give
 
 [^chain]: ![chain]
   The twelve remainders. Green steps change a number by $4$, red ones by $6$. The even numbers (dark) hang together, and so do the odd ones (light).
+
+::live grp-order/own-chain
 
 :::atom alg.closure.congruences | Congruences
 The congruences on an algebra $A$, ordered by inclusion, form a complete lattice. The infimum of a family is its intersection. In the supremum two elements $a$ and $b$ are related exactly when there is a chain from $a$ to $b$ in which each step belongs to one of the congruences of the family. A chain may have no step at all, so $a$ is always related to $a$.

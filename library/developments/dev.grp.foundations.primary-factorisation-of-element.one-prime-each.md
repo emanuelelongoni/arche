@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows the order of a product of commuting elements: why every element of finite order is in one way
   only a product of commuting elements whose orders are powers of different primes, how to find these pieces as powers of it, and why they
   must commute.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.order-of-commuting-product, capability: apply}
@@ -80,6 +81,8 @@ In the first column stand the exponents that are divisible by $5$. They give the
 
 [^grid]: ![grid]
   The exponents modulo $15$, with the remainders modulo $3$ on the left and modulo $5$ on top. In the shaded places at least one of the two remainders is $0$.
+
+::live grp-foundations/own-pieces show=table
 
 :::pause
 Read the pieces of $g$ from the table. And those of $g^2$?
@@ -160,6 +163,8 @@ For instance, $3$ has order $30$ in the group of the residues $1, \ldots, 30$ mo
 
 [^thirty]: ![thirty]
   The exponents modulo $30$ on a circle. The arrows point to half a turn, a third and a fifth of a turn. Added, they make one whole turn and one step, and that is the exponent $1$ (light dot).
+
+::live grp-foundations/own-pieces
 
 ::drills three-pieces
 

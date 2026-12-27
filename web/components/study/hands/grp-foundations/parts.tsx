@@ -51,6 +51,11 @@ export function Dial({ names, look, now, pick, label, children }: { names: strin
   );
 }
 
+const DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻";
+/** A sentence with its exponents as real raised digits, because the font of the page has only some of the small ones. */
+export const raised = (text: string): ReactNode =>
+  text.split(new RegExp(`([${DIGITS}]+)`)).map((t, i) => (i % 2 ? <sup key={i}>{[...t].map((c) => "0123456789−"[DIGITS.indexOf(c)]).join("")}</sup> : t));
+
 /** The elements side by side, to be put into a set or taken out again. */
 export function Chips({ names, look, on, label }: { names: string[]; look: (i: number) => Look; on?: (i: number) => void; label: string }) {
   return (

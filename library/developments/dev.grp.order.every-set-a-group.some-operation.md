@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows groups and the sizes of infinite sets: how a group structure is carried from one set to
   another, why every set that is not empty can be made into a group with the axiom of choice, and why this axiom
   cannot be avoided.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.translations-are-bijections, capability: apply}
@@ -38,6 +39,8 @@ With this operation $X$ is a group, and it is isomorphic to $G$. If $e$ is the i
 :::
 
 There is nothing to check, except that every element of $X$ is $f(a)$ for exactly one $a$. Call this $a$ its name. Every law of $G$ holds in $X$ because it holds for the names.
+
+::live grp-order/own-names
 
 So every finite set that is not empty can be made into a group: if it has $n$ elements, give them the names $0, 1, \ldots, n - 1$ and add modulo $n$. The empty set cannot, since a group has an identity. What about an infinite set of which we know nothing else, not even a way to put its elements in a list?
 
@@ -75,6 +78,11 @@ Is there a construction that makes from any set $X$ a group? There is one, but i
 
 Let $X$ be a set, and let $\operatorname{Fin}(X)$ be the set of its finite subsets. For two of them let $A \triangle B$ consist of the elements that lie [in exactly one][^delta] of $A$ and $B$.
 
+:::aloud
+$\operatorname{Fin}(X)$ | the finite subsets of X
+$A \triangle B$ | the symmetric difference of A and B
+:::
+
 [^delta]: ![delta]
   Two finite sets $A$ and $B$ of points, each inside its circle. The dark points form $A \triangle B$. The hollow ones do not lie in it.
 
@@ -88,6 +96,8 @@ An element lies in $(A \triangle B) \triangle C$ if it lies in exactly one of $A
 
 [^three]: ![three]
   The dark points lie in exactly one of the three sets or in all three. They form $(A \triangle B) \triangle C$, and also $A \triangle (B \triangle C)$.
+
+::live grp-order/three-sets
 
 ::drills in-exactly-one
 

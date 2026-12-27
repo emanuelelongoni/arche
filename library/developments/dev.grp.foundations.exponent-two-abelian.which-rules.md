@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows orders and subgroups: how a rule about the powers of all elements can force them to commute,
   why this works for squares and not for cubes, and how large a finite group is in which every element is its own
   inverse.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.laws-of-exponents, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -79,6 +80,8 @@ It is a group. For the law of brackets, both ways to multiply three triples give
 
 The first two entries are only added, so they commute. All the disorder is in the third entry. There the first coordinate of the left factor meets the second one of the right factor.
 
+::live grp-foundations/own-triples
+
 ::drills where-it-breaks
 
 ## Which rules for powers hold?
@@ -110,6 +113,8 @@ Why does the rule hold for $n = 6$ and for $n = 7$ in $S_3$?
 +++
 The elements of $S_3$ have the orders $1$, $2$ and $3$. So $x^6 = e$ and $x^7 = x$ for every $x$. For $n = 6$ both sides of the rule are $e$. For $n = 7$ both sides are $ab$.
 :::
+
+::live grp-foundations/power-of-product n=6
 
 ::drills safe-exponents
 
@@ -201,6 +206,8 @@ If $|G| = |G'| = 2^k$, choose such elements $a_1, \ldots, a_k$ in $G$ and $a'_1,
 :::
 
 So there is no such group with six elements, and for each $k$ there is essentially one with $2^k$. It consists of the sequences of $k$ zeros and ones, added place by place modulo $2$.
+
+::live grp-foundations/doubling
 
 ::drills sizes
 

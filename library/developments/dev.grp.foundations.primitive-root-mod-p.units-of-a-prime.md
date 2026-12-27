@@ -6,6 +6,7 @@ commission: units-prime in docs/proposals/levels/designs/cyclic.yaml
 purpose: >-
   For a reader who knows that a finite group with few solutions of x^d = e is cyclic: why polynomials have few roots
   modulo a prime, why therefore the units modulo a prime have one generator, and where primality is used.
+raised: 2026-12-27
 assumes:
   - {atom: grp.foundations.cyclic-by-counting, capability: apply}
   - {atom: grp.foundations.generator-test, capability: apply}
@@ -72,6 +73,8 @@ with a polynomial $q$ of degree $d - 1$. It has the same leading coefficient as 
 Now let $x$ be another root. Then $(x - r)\,q(x) = 0$ modulo $p$, and $x - r$ is not $0$. As $p$ is prime, $q(x) = 0$. So all other roots of $f$ are roots of $q$. By induction there are at most $d - 1$ of them. Together with $r$ these are at most $d$.
 :::
 
+::live grp-foundations/own-roots
+
 ::drills few-roots
 
 Now the rest is short.
@@ -107,6 +110,8 @@ How many primitive roots are there modulo $11$? Find them all from the one that 
 +++
 There are $\varphi(10) = 4$. They are the powers $2^k$ for which $k$ has no common divisor with $10$ except $1$: $2^1 = 2$, $2^3 = 8$, $2^7 = 7$ and $2^9 = 6$.
 :::
+
+::live grp-foundations/own-generator
 
 ::drills one-generates
 

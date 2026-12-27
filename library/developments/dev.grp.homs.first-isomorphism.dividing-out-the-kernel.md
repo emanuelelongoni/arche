@@ -8,6 +8,7 @@ purpose: >-
   For a reader who knows that the fibres of a homomorphism are the cosets of its kernel: when a homomorphism gives a
   map on a quotient, the first isomorphism theorem, and the habit of recognising a quotient by a homomorphism with the
   right kernel.
+raised: 2026-12-27
 assumes:
   - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
   - {atom: grp.homs.kernel-normal, capability: apply}
@@ -53,6 +54,8 @@ We only had to test one coset, because $f$ [is a homomorphism][^function].
 
 [^function]: For an arbitrary function every coset has to be tested. Let $h(x) = 0$ for even $x$ and $h(x) = x$ for odd $x$. This is constant on $2\mathbb{Z}$, but not on $1 + 2\mathbb{Z}$.
 
+::live grp-homs/own-rule
+
 :::atom grp.homs.quotient-universal-property | Passing through a quotient
 Let $f \colon G \to H$ be a homomorphism, and let $N$ be a normal subgroup of $G$. There is a map $g \colon G/N \to H$ with
 
@@ -90,6 +93,11 @@ Let $f \colon G \to H$ be a homomorphism with kernel $K$. The rule $aK \mapsto f
 $$G/\ker f \;\cong\; \operatorname{im} f .$$
 :::
 
+:::aloud
+$G/\ker f$ | G modulo the kernel of f
+$aK \mapsto f(a)$ | a K goes to f of a
+:::
+
 The two halves of the proof belong to the two directions of one sentence: $aK = bK$ if and only if $f(a) = f(b)$. Read from left to right, it says that the rule is a map. Read from right to left, it says that the map is injective.
 
 :::recall guess
@@ -102,6 +110,8 @@ Every homomorphism is now taken apart into [three steps][^steps]. First it forge
   The homomorphism $x \mapsto 4x$ from $\mathbb{Z}/6$ to itself. From left to right: the elements, the cosets of the kernel, the values, and the values among all elements of $\mathbb{Z}/6$, listed so that the arrows do not cross. Each kind of dot belongs to one coset, except the empty dots at $1$, $3$ and $5$ on the right, which are not values.
 
 If $G$ is finite, we can count. All cosets of the kernel have the same size, and there is one for each value. So $|G| = |\ker f| \cdot |\operatorname{im} f|$.
+
+::live grp-homs/own-map show=steps
 
 :::atom grp.homs.eg-circle-as-quotient | The circle
 Send $t$ to the rotation of the plane about the origin by $t$ full turns. This is a homomorphism from the additive group of the real numbers, with the kernel $\mathbb{Z}$. So $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of rotations.

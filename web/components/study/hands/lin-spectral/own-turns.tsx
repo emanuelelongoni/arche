@@ -7,6 +7,9 @@ import { say } from "../lin-det/parts";
 import { after, axisOf, put, turn, type V3 } from "./plane2";
 import "./own-turns.css";
 
+/** "about ", if `v` is not the number that is written with `n` places. */
+const about = (v: number, n: number) => (Math.abs(v - Number(v.toFixed(n))) > 1e-6 ? "about " : "");
+
 /** Two turns of the ball: about which axis, and by how many degrees. */
 const own = kept<{ p: 0 | 1 | 2; q: 0 | 1 | 2; a: number; b: number }>({ p: 2, q: 0, a: 90, b: 90 });
 const R = 165;
@@ -83,16 +86,16 @@ export default function OwnTurns() {
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           {got ? (
             <>
-              <p className="big">One turn by {dec(got.deg, 0)}° does the same.</p>
+              <p className="big">One turn by {about(got.deg, 0)}{dec(got.deg, 0)}° does the same.</p>
               <p>
-                Its axis goes through ({got.u.map((x) => short(x)).join(", ")}) and the opposite point. The trace of the matrix is {short(trace)}, and this is 1 + 2 cos {dec(got.deg, 0)}°.
+                Its axis goes through {got.u.some((x) => about(x, 2)) && "about "}({got.u.map((x) => short(x)).join(", ")}) and the opposite point. The trace of the matrix is {about(trace, 2)}{short(trace)}, and this is 1 + 2 cos <i>t</i> for the angle <i>t</i> of this turn.
               </p>
               <p>
                 {p === q || a % 360 === 0 || b % 360 === 0
                   ? "This one was to be expected: both turns had the same axis, or one of them did nothing."
                   : same
                     ? "In the other order one gets the same turn."
-                    : `In the other order the angle is the same, but the axis goes through (${back!.u.map((x) => short(x)).join(", ")}).`}
+                    : `In the other order the angle is the same, but the axis goes through ${back!.u.some((x) => about(x, 2)) ? "about " : ""}(${back!.u.map((x) => short(x)).join(", ")}).`}
               </p>
             </>
           ) : (

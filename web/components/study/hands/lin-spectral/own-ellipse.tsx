@@ -86,7 +86,7 @@ function Turn() {
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p>
-            ⟨<i>Au</i>, <i>u</i>⟩ = {n(value)}. {way ? <>In this direction the curve is {n(way)} away from the origin.</> : <>This is not positive, so in this direction there is no curve.</>}
+            ⟨<i>Au</i>, <i>u</i>⟩ {way && value < 0.005 ? <>is positive, but smaller than 0.005</> : <>= {n(value)}</>}. {way ? <>In this direction the curve is {n(way)} away from the origin.</> : <>This is not positive, so in this direction there is no curve.</>}
           </p>
           <p className="big">{good ? (all ? "Every direction is an axis." : <>An axis: <i>Au</i> = {n(value)} <i>u</i>.</>) : say("*Au* points to another direction.")}</p>
           <p>

@@ -32,5 +32,7 @@
   claim: >-
     Let A be a real m by n matrix with singular values s_1 >= ... >= s_p, p = min(m,n), and let 1 <= k < p with s_k = s_(k+1) > 0. Then there is more than one matrix of rank at most k whose distance from A is s_(k+1), and also more than one for which the sum of the squares of the entries of A - B is the least possible.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinSvdCompressFiftyTerms3/Tie.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms3.Tie.certificate
+    scope: "For every rectangular real matrix with a positive tie at the truncation boundary, two distinct matrices of rank at most k have operator error s_(k+1) and minimize squared entry error. Singular values are indexed from zero."

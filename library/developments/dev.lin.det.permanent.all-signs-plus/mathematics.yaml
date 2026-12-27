@@ -93,19 +93,21 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
-- id: m7
-  place: >-
-    What the tool "own-table" says under "What the signs were good for"
-  claim: >-
-    For a square table A of zeros and ones let p be the number of even and m the number of odd permutations whose product of entries is 1. Then per A = p + m and det A = p - m.
-  lean:
-    scope: To be written.
-    status: open
 - id: m8
   place: >-
     What the tool "board" says under "Signs put in by hand"
   claim: >-
     For the board of three by three squares without the middle one there are exactly two tilings by dominoes, and with the matrix K of the text, which has 1 for neighbours in a row and i for neighbours in a column, the determinant of K is 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinDetPermanentAllSignsPlus2/Board.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus2.Board.certificate
+    scope: "Exactly two domino tilings as bijections pairing black squares to white neighbours on the punctured three by three board. The complex weighted adjacency matrix has determinant zero."
+- id: m9
+  place: >-
+    What the tool "own-table" says under "What the signs were good for"
+  claim: >-
+    For a square table A of zeros and ones let p be the number of even and m the number of odd permutations whose product of entries is 1. Then per A = p + m and det A = p - m.
   lean:
     scope: To be written.
     status: open

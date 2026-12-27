@@ -81,5 +81,82 @@ lemma cantor_box : HasBox cantorSet (Real.log 2 / Real.log 3) := by
     filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds (Iio_mem_nhds one_pos)] with δ hp hu
     exact cantor_bound δ hp (le_of_lt hu)
 
+def Q := range ((↑) : ℚ → ℝ) ∩ Icc (0:ℝ) 1
+def square := {z : ℂ | z.re ∈ Q ∧ z.im ∈ Q}
+
+lemma square_cover (δ : ℝ) (hp : 0 < δ) :
+    Covers δ square (N (δ/2) (Icc (0:ℝ) 1) ^ 2) := by
+  obtain ⟨U,hU,d⟩ := covers_N (covers_of_bounded (isBounded_Icc (0:ℝ) 1)
+    (show 0 < δ/2 by positivity))
+  let n := N (δ/2) (Icc (0:ℝ) 1)
+  let V (p : Fin n × Fin n) := {z : ℂ | z.re ∈ U p.1 ∧ z.im ∈ U p.2}
+  have c : square ⊆ ⋃ p, V p := by
+    intro z hz
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (hU hz.1.2)
+    obtain ⟨j,hj⟩ := mem_iUnion.mp (hU hz.2.2)
+    exact mem_iUnion.mpr ⟨(i,j),hi,hj⟩
+  have a (i) (x y : ℝ) (hx : x ∈ U i) (hy : y ∈ U i) : |x-y| ≤ δ/2 := by
+    have h := (edist_le_ediam_of_mem hx hy).trans (d i)
+    rwa [edist_dist,Real.dist_eq,ENNReal.ofReal_le_ofReal_iff (by positivity)] at h
+  have b (p) : ediam (V p) ≤ ENNReal.ofReal δ := by
+    refine ediam_le ?_
+    intro z hz w hw
+    rw [edist_dist,dist_eq_norm]
+    refine ENNReal.ofReal_le_ofReal ((Complex.norm_le_abs_re_add_abs_im _).trans ?_)
+    rw [Complex.sub_re,Complex.sub_im]
+    linarith [a p.1 _ _ hz.1 hw.1,a p.2 _ _ hz.2 hw.2]
+  simpa [n,sq] using covers_of_index V c b
+
+lemma square_inside : (interior (closure square)).Nonempty := by
+  have sub : Ioo (0:ℝ) 1 ⊆ closure Q :=
+    (Rat.denseRange_cast.open_subset_closure_inter isOpen_Ioo).trans
+      (closure_mono (fun x hx => ⟨hx.2,Ioo_subset_Icc_self hx.1⟩))
+  let W := (Complex.re ⁻¹' Ioo 0 1) ∩ (Complex.im ⁻¹' Ioo 0 1)
+  have op : IsOpen W :=
+    (isOpen_Ioo.preimage Complex.continuous_re).inter (isOpen_Ioo.preimage Complex.continuous_im)
+  have ne : W.Nonempty := ⟨⟨1/2,1/2⟩,by norm_num [W]⟩
+  refine ne.mono (interior_maximal ?_ op)
+  let f := fun p : ℝ × ℝ => (⟨p.1,p.2⟩ : ℂ)
+  have fc : Continuous f := by
+    have eq : f = fun p => (p.1:ℂ) + p.2 * Complex.I := by
+      funext p; ext <;> simp [f]
+    rw [eq]; fun_prop
+  have contain : f '' (Q ×ˢ Q) ⊆ square := by
+    rintro _ ⟨p,hp,rfl⟩
+    exact hp
+  intro z hz
+  apply closure_mono contain
+  apply image_closure_subset_closure_image fc
+  refine ⟨(z.re,z.im),?_,rfl⟩
+  rw [closure_prod_eq]
+  exact ⟨sub hz.1,sub hz.2⟩
+
+lemma square_box : HasBox square 2 := by
+  have fin (δ) (h : 0 < δ) := Exists.intro _ (square_cover δ h)
+  have ne : square.Nonempty := by
+    have z : (0:ℝ) ∈ Q := ⟨⟨0,by simp⟩,by simp⟩
+    exact ⟨0,z,z⟩
+  apply sandwich
+  · have lower := dim_le_lower (E := closure square) fun δ hd => by
+      obtain ⟨n,hn⟩ := fin δ hd
+      obtain ⟨U,hU,d⟩ := hn
+      refine ⟨n,fun i => closure (U i),?_,fun i => (ediam_closure _).trans_le (d i)⟩
+      rw [← closure_iUnion_of_finite]
+      exact closure_mono hU
+    rw [Real.dimH_of_nonempty_interior square_inside,(box_closure square).1] at lower
+    simpa using lower
+  · refine upper_le (K := 9) (by norm_num) ?_ (positive ne fin)
+    filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds (Iio_mem_nhds one_pos)] with δ hp hu
+    have hp : 0 < δ := hp
+    have hu : δ < 1 := hu
+    have d := (N_interval (show 0 < δ/2 by positivity)).2
+    have c : (N (δ/2) (Icc (0:ℝ) 1):ℝ) ≤ 3/δ := d.trans (by field_simp; linarith)
+    have h := N_le (square_cover δ hp)
+    refine (Nat.cast_le.mpr h).trans ?_
+    rw [Nat.cast_pow]
+    refine (pow_le_pow_left₀ (by positivity) c 2).trans_eq ?_
+    rw [Real.rpow_neg hp.le,Real.rpow_two]
+    ring
+
 end Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight2.Boxes
 end

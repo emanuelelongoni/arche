@@ -35,4 +35,61 @@ theorem large :
   · rw [image,Cantor.cantor.2.2, ENNReal.ofReal_lt_one, div_lt_iff₀ (Real.log_pos (by norm_num)), one_mul]
     exact Real.log_lt_log (by norm_num) (by norm_num)
 
+lemma halfSet : ∃ K : Set ℝ, IsCompact K ∧ K.Nonempty ∧ dimH K = 1/2 := by
+  let S : Bool → ℝ → ℝ := fun i x => (x + if i then 3 else 0) / 4
+  have sim : ∀ i x y, dist (S i x) (S i y) = (1/4:ℝ) * dist x y := by
+    intro i x y
+    rw [Real.dist_eq, Real.dist_eq, ← abs_of_pos (by norm_num : 0 < (1:ℝ)/4), ← abs_mul]
+    congr 1
+    unfold S
+    ring
+  have incl : ∀ i, MapsTo (S i) (Ioo 0 1) (Ioo 0 1) := by
+    rintro i x ⟨a,b⟩
+    cases i <;> simp [S] <;> constructor <;> linarith
+  have dis : ∀ i j, i ≠ j → Disjoint (S i '' Ioo 0 1) (S j '' Ioo 0 1) := by
+    intro i j h
+    rw [disjoint_left]
+    rintro _ ⟨x,⟨a,b⟩,rfl⟩ ⟨y,⟨c,d⟩,e⟩
+    cases i <;> cases j <;> simp [S] at h e <;> linarith
+  have H := selfSimilar (r := fun _ => 1/4) (fun _ => by norm_num)
+    (fun _ => by norm_num) sim _ isOpen_Ioo (nonempty_Ioo.mpr zero_lt_one)
+      (isBounded_Ioo _ _) incl dis
+  obtain ⟨K,⟨c,n,e⟩,_⟩ := H.1
+  have eq : ∑ _j : Bool, (1/4 : ℝ) ^ (1/2 : ℝ) = 1 := by
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_bool, ← Real.sqrt_eq_rpow]
+    norm_num [Real.sqrt_div]
+  refine ⟨K,c,n,?_⟩
+  rw [(H.2.2 K c n e _ eq).2.2, ENNReal.ofReal_div_of_pos (by norm_num)]
+  norm_num
+
+theorem sure :
+    (∀ E : Set Plane, IsClosed E → Bornology.IsBounded E → dimH E = 1/2 →
+      (∀ᵐ θ ∂volume.restrict (Ico 0 Real.pi), dimH (p θ '' E) = 1/2) ∧
+      (∀ θ, dimH (p θ '' E) ≤ 1/2) ∧ (∀ θ, volume (p θ '' E) = 0)) ∧
+    ∃ E : Set Plane, IsClosed E ∧ Bornology.IsBounded E ∧ dimH E = 1/2 ∧
+      p 0 '' E = {0} ∧ dimH (p 0 '' E) ≠ 1/2 := by
+  constructor
+  · intro E c b d
+    have lt : (1:ℝ≥0∞)/2 < 1 := by norm_num
+    have ub (θ : ℝ) := ((p_lipschitz θ).dimH_image_le E).trans_eq d
+    refine ⟨?_,ub,fun θ => ?_⟩
+    · simpa [d,min_eq_left lt.le] using marstrand (Metric.isCompact_of_isClosed_isBounded c b)
+    · have h := hausdorffMeasure_of_dimH_lt (d := (1:ℝ≥0))
+        (show dimH (p θ '' E) < ↑(1:ℝ≥0) by simpa using (ub θ).trans_lt lt)
+      simpa [hausdorffMeasure_real] using h
+  · obtain ⟨K,c,⟨x,hx⟩,d⟩ := halfSet
+    let f : ℝ → Plane := PiLp.single (β := fun _ : Fin 2 => ℝ) 2 1
+    have iso : Isometry f := fun a b => PiLp.edist_single_same 2 (fun _ : Fin 2 => ℝ) 1 a b
+    have im : p 0 '' (f '' K) = {0} := by
+      ext y
+      constructor
+      · rintro ⟨_,⟨t,_,rfl⟩,rfl⟩
+        simp [p,f]
+      · rintro rfl
+        exact ⟨f x,⟨x,hx,rfl⟩, by simp [p,f]⟩
+    have cp := c.image iso.continuous
+    refine ⟨_,cp.isClosed,cp.isBounded,(iso.dimH_image K).trans d,im,?_⟩
+    rw [im,dimH_singleton]
+    exact (ENNReal.div_pos one_ne_zero (by finiteness)).ne
+
 end Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight2.Shadow

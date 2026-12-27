@@ -20,6 +20,8 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 | [horizon](horizon.md) | geometry | a tiled floor in a picture frame that one can pull at a corner and walk on | If the line at infinity is a line like any other, two lines always meet and three curves are one. |
 | [grids](grids.md) | rings | grids of numbers, discs that cover them or leave holes | Ideals are missing numbers, and discs show that there are only two kinds of them. |
 | [halves](halves.md) | topology | a small planet, a ring and a double ring, to turn and to raise mountains on | Peaks, angles, countries and winds count the same number, because a triangle has one half to share out. |
+| [cubes](cubes.md) | combinatorics | a corner full of cubes, to press on, and the walks, tables and trees that count them | One counts too much, with signs, and lets the wrong ones destroy each other in pairs. |
+| [undo](undo.md) | category theory | a painted board, and what is best above and below it | "Some" and "every", rounding, concepts, hulls, words and powers are best answers to steps that cannot be undone. |
 | [zero](zero.md) | rings | a printed square that can be read although one has rubbed out parts of it | Clocks, complex numbers, remainders, curves, two squares and a code that mends itself are one act: to say of a thing that it is zero. |
 
 ## What we propose as the rule for a treatise

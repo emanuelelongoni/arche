@@ -64,6 +64,7 @@ def idx (i : I) : Triangles :=
 
 lemma at_idx (i j : I) : coeff i (idx j) = if i = j then 1 else 0 := by
   cases i <;> simp [coeff,idx]
+  split <;> simp
 
 private lemma split :
     ∃ (p : Cycles →ₗ[ℤ] Z2) (s : Z2 →ₗ[ℤ] Cycles),
@@ -85,7 +86,9 @@ theorem cut (i j k : I) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
   let rim : Z2 →ₗ[ℤ] Triangles := (LinearMap.fst ℤ ℤ ℤ).smulRight (idx j) +
     (LinearMap.snd ℤ ℤ ℤ).smulRight (idx k)
   have hc (z : Z2) : coeff i (rim z) = 0 ∧ coeff j (rim z) = z.1 ∧ coeff k (rim z) = z.2 := by
-    simp [rim,at_idx,hij,hik,hjk,hjk.symm]
+    have hr : rim z = z.1 • idx j + z.2 • idx k := rfl
+    simp only [hr,map_add,map_smul,at_idx]
+    simp [hij,hik,hjk,hjk.symm]
   let Q := LinearMap.range (boundary i j k)
   let g : Z2 × Z2 →ₗ[ℤ] Cycles := s.coprod (d₂.comp rim)
   have he (u v : Z2) : g (u,v) = s u + d₂ (rim v) := rfl
@@ -116,7 +119,7 @@ theorem cut (i j k : I) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     obtain ⟨t,ht⟩ := (hp (x - s (p x))).mp (by rw [map_sub,hs,sub_self])
     let v : Z2 := (coeff j t - coeff i t, coeff k t - coeff i t)
     refine ⟨(p x,v),?_⟩
-    symmetry
+    symm
     apply sub_eq_zero.mp
     change Q.mkQ x - Q.mkQ (g _) = 0
     rw [← map_sub]
@@ -130,3 +133,18 @@ theorem cut (i j k : I) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     rw [map_sub,map_sub,zero_whole,sub_zero,ht,he,sub_add_eq_sub_sub]
   exact ⟨(LinearEquiv.ofBijective _ ⟨hinj,hsurj⟩).symm⟩
 
+theorem three_triangles_out (i j k : I) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    Nonempty ((Cycles ⧸ LinearMap.range (boundary i j k)) ≃ₗ[ℤ] Z2 × Z2) ∧
+    LinearMap.ker (boundary i j k) = ⊥ ∧
+    Module.finrank ℤ (Cycles ⧸ LinearMap.range (boundary i j k)) = 4 ∧
+    Module.finrank ℤ (LinearMap.ker (boundary i j k)) = 0 := by
+  obtain ⟨e⟩ := cut i j k hij hik hjk
+  refine ⟨⟨e⟩, no_two_cycles i j k, ?_, ?_⟩
+  · rw [e.finrank_eq]
+    simp [Z2,Module.finrank_prod]
+  · rw [no_two_cycles]
+    simp
+
+end
+
+end Arche.Lessons.Astra.ClaimsDevTopSimplicialTorusSevenTowns2.Cut

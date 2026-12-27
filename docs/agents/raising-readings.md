@@ -13,6 +13,8 @@ Look first at the five readings that are named there, in the site and in their s
 ## What a reading has where the mathematics asks for it
 
 - **Something in hand.** Ask what the reader would like to vary, and what would then change. If there is an honest answer, build it. The best kind is an example of the reader's own that goes on through the text: a map drawn near the definition is met again at each theorem, and each time the page says what the theorem gives for *it*, also when it gives nothing. One such thread is worth more than four separate toys. Most readings will have one tool, some two or three, and some none. A reading about how a proof runs, or about words and signs, is often better without.
+For the next three "none" is the usual answer.
+
 - **One statement in several settings** (`::worlds`), only if the settings are cases of one thing and each telling is exact by itself.
 - **The proof on the bench**, first of all on the page of the theorem (level 0). In a reading only if its story turns on what each condition is for.
 - **A large picture** (`:::figure`), where the picture carries the thought. The small pictures in the margin stay, and need no replacement.
@@ -24,17 +26,20 @@ Leave out what does not help. A tool that only shows again what the text said, a
 - The reader moves, and the page answers in a sentence. The sentence says what happened to *their* example, and why. Nothing moves by itself.
 - It answers well in every state that can be reached. Try the empty set, the trivial group, zero, equal things, the largest size. Often the odd case is the best part: in `set-maps/own-map` an empty source gives an injective map without a way back.
 - It begins with an example in which something happens, and offers two to four others by name, among them one for which the theorem says nothing.
+- Met again further down, it says something new at once, before the reader moves anything. If it would only show the same plate a second time, leave it out there.
 - It obeys the text: the same letters, the same names, the same order of a product, up is up.
 - The text must read whole without it. So put it *after* the sentence that it makes tangible, and never refer to it as the only place of a claim.
 - It works by touch, by mouse and with the arrow keys, and at a width of 390 as at 1440. It keeps its height while its words change (`--say`).
 - Its mathematics stands in a file of its own, without React, and a unit test compares it with a list of all cases, or with the definition.
-- What it says in general, for every example, is a claim. If no atom and no entry of `mathematics.yaml` states it, add an entry with `status: open` and `scope: To be written.` Numbers that the tool computes for one example need none. Until such an entry has its certificate, `tools/check.py` reports the missing file under "Lean build", and nothing else may fail.
+- What it says in general, for every example, is a claim. If no atom and no entry of `mathematics.yaml` states it, add an entry whose `lean:` has only `scope: To be written.` and `status: open`, without a path. Astra finds it. Numbers that the tool computes for one example need none.
 
 ## Where things go
 
 One folder for each area, named by the second and third word of the ID: `dev.lin.svd.axes…` has `web/components/study/hands/lin-svd/`. There is no list to enter a tool in. `::live lin-svd/own-map show=eigen` shows the default export of `own-map.tsx` and hands it `show`.
 
 - From `../kit`: `Scrub` (a number in a sentence), `Grip` (a point of a drawing, in one or two directions), `Choose` (one of a few), `kept` (the reader's example, shared by several tools of a page while it is open), `Mixed` (fractions). From `../numbers`: `clamp`, `dec`. The classes `duo`, `duo__say`, `big`, `lab`, `hands__acts` and `art` are in `web/app/hands.css`.
+- `lin-shared` has exact row reduction over the rationals and over the remainders by a prime, and a plane with two arrows to pull (from lane linear-1).
+- Round coordinates that come from sine and cosine. Otherwise server and browser write different digits, and React complains.
 - A tool brings its own style sheet, `import "./own-map.css"`. Look a class name up in all the others first. Change `kit.tsx`, `numbers.ts` and `hands.css` only by adding, and only for what two areas need.
 - A `.ts` file and a `.tsx` file in one folder may not have the same name, nor two files that differ in capital letters only.
 - An instrument that several readings of an area use (a permutation, a table of a group, a clock of remainders, a map of the plane, a graph) is one component with a value for each use. Look at the folders of others before you write one.
@@ -43,15 +48,20 @@ One folder for each area, named by the second and third word of the ID: `dev.lin
 ## How to see it
 
 ```sh
-cd web && npx next dev -p 3178        # start it again after a change in library/
+cd web && npx next dev -p 3190                                          # start it again after a change in library/
+node scripts/plates.mjs http://localhost:3190 dev.a.b.c.d dev.e.f.g.h   # every plate on two sheets, build/plates/1440.png and 390.png
 READINGS=dev.a.b.c.d,dev.e.f.g.h npx playwright test --trace off hands.spec -g "every width"   # after a build
 ```
 
-Look at every plate as a picture, at 1440 and at 390, and move it yourself into its odd cases. What reads well in the code often stands badly on the page.
+The browser tests start servers of their own on 3177 and 3178, so take another port, and stop your server before `tools/check.py` runs. Stopping `npx next` leaves its child `next-server` running: stop that too. Do not work on the site while the tests run.
+
+Look at every plate as a picture, and move it yourself into its odd cases. What reads well in the code often stands badly on the page: a label on a line, a sentence that says "some" of one thing, a name of a setting that does not fit the words before it.
+
+A test calls an SVG group that consists of straight lines "not visible". Give it a wider area that can be hit, which a finger needs anyway.
 
 ## Finishing
 
 - Correct what you find wrong in the text on the way, and say so in the pull request. Otherwise leave the wording alone: this is not a rewriting.
 - Write `raised:` with today's date when all of this is done, and not before. `python3 tools/hands.py` checks the forms.
-- Put about eight readings in one pull request, not a draft. Its text has a table: reading, what the reader takes in hand, why, new claims. Run `python3 tools/check.py --base <base> --record`.
+- Work in batches of about eight readings, one commit or more for each. If your session may push to one branch only, later batches come into the same pull request. It is not a draft. Its text has a table: reading, what the reader takes in hand, why, new claims. Run `python3 tools/check.py --base <base> --record`.
 - Say what has not happened: no independent review, and which claims have no certificate. Raising changes the text, so it comes back to Astra by itself.

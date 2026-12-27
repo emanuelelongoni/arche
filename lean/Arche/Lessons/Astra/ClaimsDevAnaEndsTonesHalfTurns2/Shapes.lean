@@ -61,3 +61,87 @@ lemma simple : Simple := by
   refine ⟨s a / v a, fun y hy => sub_eq_zero.mp ?_⟩
   exact zero ca cb (shot_sub hu hr (s a/v a)) (by simp [u0,r0]) (by simp [vn]) y hy
 
+def sine (n x : ℝ) := sin (n*x)
+def cosine (n x : ℝ) := cos (n*x)
+
+lemma ds (n x : ℝ) : HasDerivAt (sine n) (cosine n x * n) x := by
+  simpa [sine,cosine] using! ((hasDerivAt_id' x).const_mul n).sin
+
+lemma dc (n x : ℝ) : HasDerivAt (cosine n) (-sine n x * n) x := by
+  simpa [sine,cosine] using! ((hasDerivAt_id' x).const_mul n).cos
+
+lemma dds (n x : ℝ) : HasDerivAt (deriv (sine n)) (-(n^2)*sine n x) x := by
+  rw [show deriv (sine n) = fun z => cosine n z * n from funext fun z => (ds n z).deriv]
+  convert! (dc n x).mul_const n using 1
+  ring
+
+lemma ddc (n x : ℝ) : HasDerivAt (deriv (cosine n)) (-(n^2)*cosine n x) x := by
+  rw [show deriv (cosine n) = fun z => -sine n z * n from funext fun z => (dc n z).deriv]
+  convert! (ds n x).neg.mul_const n using 1
+  ring
+
+def RingMode (f : ℝ → ℝ) : Prop :=
+    f 0 = f 1 ∧ deriv f 0 = deriv f 1 ∧
+    ∀ x, HasDerivAt (deriv f) (-(4*π^2)*f x) x
+
+def Different {X : Type} (D : Set X) (f g : X → ℝ) : Prop :=
+  (∀ c : ℂ, ∃ x ∈ D, (f x : ℂ) ≠ c*g x) ∧ (∀ c : ℂ, ∃ x ∈ D, (g x : ℂ) ≠ c*f x)
+
+lemma ring_modes : RingMode (sine (2*π)) ∧ RingMode (cosine (2*π)) ∧
+    Different (Icc 0 1) (sine (2*π)) (cosine (2*π)) := by
+  refine ⟨⟨?_,?_,?_⟩,⟨?_,?_,?_⟩,?_,?_⟩
+  · simp [sine]
+  · rw [(ds ..).deriv,(ds ..).deriv]; simp [cosine]
+  · intro x; convert! dds (2*π) x using 1; ring
+  · simp [cosine]
+  · rw [(dc ..).deriv,(dc ..).deriv]; simp [sine]
+  · intro x; convert! ddc (2*π) x using 1; ring
+  · intro c
+    refine ⟨1/4,by norm_num,?_⟩
+    unfold sine cosine
+    rw [show 2*π*(1/4) = π/2 by ring, sin_pi_div_two, cos_pi_div_two]
+    simp
+  · intro c
+    exact ⟨0,by simp,by simp [sine,cosine]⟩
+
+def drum (m n : ℝ) (z : ℝ × ℝ) := sine m z.1 * sine n z.2
+
+def DrumMode (f : ℝ × ℝ → ℝ) : Prop :=
+    (∀ y, f (0,y) = 0 ∧ f (π,y) = 0) ∧ (∀ x, f (x,0) = 0 ∧ f (x,π) = 0) ∧
+    ∀ x y, -deriv (deriv (fun t => f (t,y))) x - deriv (deriv (fun t => f (x,t))) y = 5*f (x,y)
+
+lemma mode (m n : ℝ) (hm : sine m π = 0) (hn : sine n π = 0) (h : m^2+n^2=5) :
+    DrumMode (drum m n) := by
+  have h0 (j : ℝ) : sine j 0 = 0 := by simp [sine]
+  refine ⟨by simp [drum,h0,hm], by simp [drum,h0,hn], fun x y => ?_⟩
+  have dx : deriv (fun t => drum m n (t,y)) = fun t => deriv (sine m) t * sine n y :=
+    funext fun t => ((ds m t).differentiableAt.hasDerivAt.mul_const (sine n y)).deriv
+  have dy : deriv (fun t => drum m n (x,t)) = fun t => sine m x * deriv (sine n) t :=
+    funext fun t => ((ds n t).differentiableAt.hasDerivAt.const_mul (sine m x)).deriv
+  rw [dx,dy,((dds m x).mul_const (sine n y)).deriv,((dds n y).const_mul (sine m x)).deriv]
+  unfold drum
+  dsimp
+  linear_combination sine m x * sine n y * h
+
+lemma drum_modes : DrumMode (drum 1 2) ∧ DrumMode (drum 2 1) ∧
+    Different (Icc 0 π ×ˢ Icc 0 π) (drum 1 2) (drum 2 1) := by
+  refine ⟨mode _ _ (by simp [sine]) (by simp [sine]) (by norm_num),
+    mode _ _ (by simp [sine]) (by simp [sine]) (by norm_num),?_,?_⟩
+  · intro c
+    refine ⟨(π/2,π/4), by simp only [mem_prod,mem_Icc]; split_ands <;> linarith [pi_pos], ?_⟩
+    simp [drum,sine,show 2*(π/4) = π/2 by ring,show 2*(π/2) = π by ring]
+  · intro c
+    refine ⟨(π/4,π/2), by simp only [mem_prod,mem_Icc]; split_ands <;> linarith [pi_pos], ?_⟩
+    simp [drum,sine,show 2*(π/4) = π/2 by ring,show 2*(π/2) = π by ring]
+
+/-- Simplicity with a held left end covers all three string cases, even without the
+right condition. The ring and square have two independent modes each. -/
+theorem two_shapes :
+    Simple ∧ (RingMode (sine (2*π)) ∧ RingMode (cosine (2*π)) ∧
+      Different (Icc 0 1) (sine (2*π)) (cosine (2*π))) ∧
+    (DrumMode (drum 1 2) ∧ DrumMode (drum 2 1) ∧
+      Different (Icc 0 π ×ˢ Icc 0 π) (drum 1 2) (drum 2 1)) :=
+  ⟨simple,ring_modes,drum_modes⟩
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaEndsTonesHalfTurns2.Shapes

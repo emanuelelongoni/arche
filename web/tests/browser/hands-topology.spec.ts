@@ -170,3 +170,65 @@ test("polygons: points above only do not reach the length of the circle", async 
   for (let i = 0; i < 2; i++) await press(plate, "Halve every arc");
   await expect(plate).toContainText("this length is nearly that of the circle.");
 });
+
+test("the price of open sets: what is bought brings more with it, and costs arrivals", async ({ page }) => {
+  const plate = await plates(page, "dev.top.built.initial.every-open-set-has-a-price", "Sets to buy");
+  await expect(plate).toContainText("9 of the 9 maps are continuous.");
+  await press(plate, "{1}");
+  await press(plate, "{2}");
+  await expect(plate).toContainText("With these you have to take {1, 2} as well.");
+  await press(plate, "{3}");
+  await expect(plate).toContainText("8 of the 8 maps are continuous.");
+  await expect(plate).toContainText("3 of the 9 maps are continuous.");
+});
+
+test("orbits of shifts: the room shrinks with n, and glued numbers have none", async ({ page }) => {
+  await open(page, "/read/dev.top.built.orbit-space.when-orbits-stay-apart");
+  const plate = page.locator(".plate");
+  await expect(plate).toContainText("The room for each is 0.170.");
+  await plate.getByRole("slider", { name: "The denominator n" }).press("ArrowRight");
+  await expect(plate).toContainText("never more than 1/8");
+  await plate.getByRole("slider", { name: "The number y" }).press("ArrowLeft");
+  for (let i = 0; i < 17; i++) await plate.getByRole("slider", { name: "The number y" }).press("ArrowRight");
+  await expect(plate).toContainText("One orbit. The two numbers are glued.");
+});
+
+test("a cut: the theorem speaks only if both pieces keep the point and agree", async ({ page }) => {
+  const plate = await plates(page, "dev.top.built.patching.cut-and-join", "Who keeps the point 2");
+  await expect(plate).toContainText("Together they are no function at all.");
+  await press(plate, "the left one");
+  await expect(plate).toContainText("Each piece is continuous, and the whole jumps.");
+  for (let i = 0; i < 4; i++) await plate.getByRole("slider", { name: "Where the left curve comes to 2" }).press("ArrowUp");
+  await expect(plate).toContainText("Continuous, but not because of the theorem.");
+  await press(plate, "both pieces");
+  await expect(plate).toContainText("Together they are one continuous function.");
+});
+
+test("endless lists: with gates everywhere only 0 passes, for one map or for another", async ({ page }) => {
+  const plate = await plates(page, "dev.top.built.product-map.all-coordinates", "The map");
+  await expect(plate).toContainText("Exactly the t with |t| < 1/4 pass");
+  const many = plate.getByRole("slider", { name: "How many entries are restricted" });
+  for (let i = 0; i < 9; i++) await many.press("ArrowRight");
+  await expect(plate).toContainText("t = 0.20 fails at entry number 5.");
+  await expect(plate).toContainText("Only t = 0 passes.");
+  await press(plate, "1 everywhere");
+  await expect(plate).toContainText("though this map does not notice it");
+  await press(plate, "(t, 2t, 3t, …)");
+  await expect(plate).toContainText("Only t = 0 passes.");
+});
+
+test("a function on a glued interval has to agree with itself", async ({ page }) => {
+  const plate = await plates(page, "dev.top.built.quotient-map.the-superfluous-point", "What is glued");
+  await expect(plate).toContainText("This is no function on the glued space.");
+  await press(plate, "Make it fit");
+  await expect(plate).toContainText("it is continuous there.");
+  await press(plate, "all from ¼ to ¾");
+  await expect(plate).toContainText("¼ and ½ are one point now.");
+});
+
+test("two climbers reach the summit of the reader's own mountain", async ({ page }) => {
+  const plate = await plates(page, "dev.top.limits.pushout.factor.two-climbers", "A mountain to begin with");
+  await expect(plate).toContainText("The first climber turns round twice, the second turns round twice.");
+  await press(plate, "no dip in the east");
+  await expect(plate).toContainText("The first climber never turns round, the second turns round twice.");
+});

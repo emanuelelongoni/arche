@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-topology-construction-deserve" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.initial.every-open-set-has-a-price/checks/
 mathematics: dev.top.built.initial.every-open-set-has-a-price/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -15,6 +16,8 @@ Free? Take the real line as your set. Now try to arrive there. The map $t \mapst
 One can also spend nothing. If only the empty set and the whole are open, then every function *into* your set is continuous. But now a real function on your set is continuous only if it is constant.
 
 Every open set has a price. It makes it easier to leave, and harder to arrive.
+
+::live top-built/own-price
 
 When we build a new space, which open sets should we buy? We have answered this question four times, [with four different rules][^four]. Were they four different ideas?
 
@@ -34,6 +37,12 @@ The space that we get is strange. The points $(0, 0)$ and $(0, 1)$ lie in the sa
 Now add a second instrument, which shows $y$. Then horizontal strips are open too, and so are the rectangles in which strips meet, and all unions of rectangles. We have the usual plane again.
 
 In general let $X$ be a set, and let some functions $f_i$ from $X$ to spaces $Y_i$ be given, one for each $i$ in some index set. The sets $f_i^{-1}(U)$ with $U$ open in $Y_i$ have to be open. They do not always form a topology by themselves, but they [generate one][^generate].
+
+:::aloud
+$f_i^{-1}(U)$ | f i inverse of U
+$h : W \to X$ | h from W to X
+$f_i \circ h$ | f i after h
+:::
 
 [^generate]: Take all intersections of finitely many of the given sets, and then all unions of these. The whole set counts as the intersection of no sets. This topology is contained in every other one that contains the given sets. To see that a map into the space is continuous, it is enough to look at the given sets. [How few open sets does one have to name?](/read/dev.top.nearness.base-criterion.a-few-sets)
 
@@ -101,6 +110,10 @@ So the same set, known through its coordinates or through its roads, deserves tw
 Put the two statements next to each other. *Maps out* are given, take the *coarsest* topology, and you can test *maps in*. *Maps in* are given, take the *finest* topology, and you can test *maps out*. If one turns all arrows round and exchanges coarsest and finest, each statement becomes the other. This is called *duality*. Often it finds the second proof for you when you have the first.
 
 Watch it at work in the proof of the third statement. Suppose that a topology $\tau$ on $X$ *passes the test* for the instruments $f_i$, that is, that it has the second property, and let $\sigma$ be the initial topology.
+
+:::aloud
+$\tau,\ \sigma$ | tau, sigma
+:::
 
 - The map $x \mapsto x$ from $X$ with $\tau$ to $X$ with $\tau$ is continuous. By the test for $\tau$, all $f_i$ are continuous for $\tau$, since $f_i$ is this map followed by $f_i$. So $\tau$ is finer than $\sigma$, the coarsest topology of this kind.
 - All $f_i$ are continuous for $\sigma$. By the test for $\tau$, the map $x \mapsto x$ from $X$ with $\sigma$ to $X$ with $\tau$ is continuous. So every set that is open for $\tau$ is open for $\sigma$.

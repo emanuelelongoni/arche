@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-gluing-matching-work-with" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.limits.pushout.factor.two-climbers/checks/
 mathematics: dev.top.limits.pushout.factor.two-climbers/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,6 +45,8 @@ The picture shows something else that one would hardly have guessed. There is an
 
 It is [a theorem][^theorem] that this always works for ways of finitely many straight pieces, none of them level, if both feet are at the same height, both ways end on the summit, and nowhere on either way one is lower than the foot or higher than the summit. We do not prove it here.
 
+::live top-limits/own-climb
+
 [^theorem]: It is known as the mountain climbing problem. The idea is that $P$ is a net of finitely many roads. From the first point and from the last only one road leads away. At every other crossing the number of roads is even. So a walk that uses no road twice and starts at the first point can only get stuck at the last.
 
 ::drills climbers
@@ -54,6 +57,11 @@ What we have done with the climbers works for any two maps into one space.
 
 :::atom top.limits.pullback | The space of matching pairs
 Let $f : X \to Z$ and $g : Y \to Z$ be continuous maps. The *space of matching pairs*, or *pullback*, consists of all pairs $(x, y)$ in $X \times Y$ with $f(x) = g(y)$. It is a part of the product, and it has the topology of a part.
+:::
+
+:::aloud
+$f \circ a = g \circ b$ | f after a equals g after b
+$X \times Y$ | X times Y
 :::
 
 Two constructions are used, first a product and then a part. For both we know how to test a map that goes *in*. So we know it here too.

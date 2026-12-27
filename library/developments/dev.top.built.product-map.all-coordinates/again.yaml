@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two coordinates
+  ask: 'Why are open rectangles the right open sets for a plane, though a disc is no rectangle?'
+  say: 'A map into the plane sends into $U \times V$ exactly the points that its first coordinate sends into $U$ and its second into $V$. So a map is continuous as soon as both coordinates are. And the discs are unions of rectangles, so nothing changes in the usual topology.'
+- part: Infinitely many
+  ask: 'Why may a member of the base of a product restrict only finitely many coordinates?'
+  say: 'If all coordinates of a map $f$ are continuous, $f$ shall be continuous. The points that $f$ sends into $\prod_i U_i$ form an intersection, with one open set for each $i$. An infinite one need not be open. So one asks $U_i = X_i$ for all but finitely many $i$, for these do not disturb the intersection.'
+- part: Known by its coordinates
+  ask: 'How can one show that the product topology is the only one for which maps into the product are tested by their coordinates, without looking at any open set?'
+  say: 'Take two topologies that pass the test, and the map from the one to the other that moves nothing. Its coordinates are the projections, and these are continuous by the first test. So the map is continuous by the second test. Then exchange the two.'
+- part: Coming near, one entry at a time
+  ask: 'When does a sequence converge in a product? Why does a list with a single $1$ that moves to the right without end converge to the list of zeros?'
+  say: 'If and only if for each $i$ the coordinates number $i$ converge. An open set around a point contains one that restricts only finitely many coordinates. The $1$ leaves each place after one step, so every entry is $0$ from some moment on. Nothing is said about all entries at once.'
+- part: Maps out of a product
+  ask: 'A function of two numbers is continuous in $x$ for each fixed $y$, and in $y$ for each fixed $x$. Why need it not be continuous?'
+  say: 'One has looked only along a horizontal and a vertical line through each point. The function $\frac{xy}{x^2 + y^2}$, with the value $0$ at the origin, is continuous on all these lines. On the diagonal it is $\frac12$ everywhere but at the origin.'
+- part: Shadows
+  ask: 'Why do projections carry open sets to open sets, and not always closed sets to closed sets?'
+  say: 'The shadow of a non-empty open rectangle is open, and every open set is a union of these. But the closed set of all $(x, y)$ with $xy = 1$ has all $x \ne 0$ as its shadow. The points above numbers near $0$ run away upwards and downwards.'

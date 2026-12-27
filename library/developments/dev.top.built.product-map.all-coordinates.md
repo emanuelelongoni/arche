@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-coordinates-at-once" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.product-map.all-coordinates/checks/
 mathematics: dev.top.built.product-map.all-coordinates/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -44,6 +45,12 @@ Let us try the same with a family of spaces $X_i$, one for each $i$ in some set 
 
 Which sets shall be open? Let $f$ be a map from a space $W$ into the product whose coordinates $f_i$ are all continuous. For open sets $U_i$, one in each $X_i$, we write $\prod_i U_i$ for the set of all $x$ with $x_i$ in $U_i$ for every $i$. We find as before
 
+:::aloud
+$U \times V$ | U times V
+$\prod_i U_i$ | the product over i of the U i
+$\bigcap_i f_i^{-1}(U_i)$ | the intersection over i of f i inverse of U i
+:::
+
 $$f^{-1}\Bigl(\prod_i U_i\Bigr) = \bigcap_i f_i^{-1}(U_i) .$$
 
 On the right there is an intersection of open sets. For finitely many of them it is open. For infinitely many it need not be, and in the opening it was not. But there is a loophole. If $U_i$ is the *whole* space $X_i$, then $f_i^{-1}(U_i)$ is all of $W$, and it does not disturb the intersection. So we may allow infinitely many factors, if only finitely many of them restrict anything.
@@ -53,6 +60,8 @@ Let $(X_i)$ be a family of spaces. The *product topology* on the set $\prod_i X_
 :::
 
 They are a base, because the whole product is one of these sets, and the intersection of two of them is one again: two finite sets of restricted coordinates make a finite set.
+
+::live top-built/own-gates
 
 The map $p_i$ that sends each $x$ to its coordinate $x_i$ is called the $i$-th *projection*. It is continuous: $p_i^{-1}(U)$ is the set of all $x$ with $x_i$ in $U$, and this is a member of the base that restricts one coordinate. In fact we have allowed no more than necessary. If all projections are to be continuous, then all the sets $p_i^{-1}(U)$ have to be open, and with them their finite intersections, and these are the members of the base.
 

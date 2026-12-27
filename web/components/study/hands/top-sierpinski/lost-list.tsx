@@ -39,7 +39,7 @@ export default function LostList({ show = "list" }: { show?: "list" | "key" }) {
     <>
       <p>{show === "list" ? "Eight rows are possible, with the values at a, b, c. Press a row to take it into your list or to leave it out." : "Your list again. Now nobody tells you the key."}</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => small(g.rows).join() === ones.join())} on={(i) => own.set({ rows: GIVEN[i].rows })} label="A list to begin with" />
-      <div className="rows" role="group" aria-label="Your list">
+      <div className="bits" role="group" aria-label="Your list">
         {ROWS.map((s) => (
           <button key={s} type="button" aria-pressed={rows.includes(s)} aria-label={digits(s)} onClick={() => own.set({ rows: rows.includes(s) ? rows.filter((t) => t !== s) : [...rows, s] })}>
             {[0, 1, 2].map((x) => (

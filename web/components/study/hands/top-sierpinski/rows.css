@@ -1,11 +1,11 @@
 /* Maps from three points to two values, a row for each. */
-.page .plate .rows {
+.page .plate .bits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 9em));
   gap: 8px 12px;
   margin: 4px 0 18px;
 }
-.rows button {
+.bits button {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;
@@ -17,10 +17,10 @@
   border-radius: var(--r-md);
   cursor: pointer;
 }
-.rows button:hover {
+.bits button:hover {
   box-shadow: inset 0 0 0 2px var(--moss);
 }
-.rows i {
+.bits i {
   height: 32px;
   font-style: normal;
   line-height: 32px;
@@ -28,18 +28,18 @@
   border-radius: 4px;
   box-shadow: inset 0 0 0 1px var(--rule-strong);
 }
-.rows [aria-pressed="true"] {
+.bits [aria-pressed="true"] {
   background: var(--air-2);
 }
-.rows [aria-pressed="true"] i {
+.bits [aria-pressed="true"] i {
   color: var(--ink);
 }
-.rows [aria-pressed="true"] i[data-one] {
+.bits [aria-pressed="true"] i[data-one] {
   color: var(--air);
   background: var(--canopy);
 }
 @media (max-width: 720px) {
-  .page .plate .rows {
+  .page .plate .bits {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

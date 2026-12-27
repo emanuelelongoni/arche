@@ -92,7 +92,7 @@ function Three({ a }: { a: Pieces }) {
             ? `The boundary contains the whole interval from ${thick - 1} to ${thick}: around each number there are numbers of the set and others.`
             : nothing(b)
               ? "It has no boundary."
-              : `${b.points.filter(Boolean).length === 1 ? "One number is" : `${b.points.filter(Boolean).length} numbers are`} on the boundary, and ${shut ? "all of them belong" : b.points.some((p, n) => p && a.points[n]) ? "some of them belong" : "none of them belongs"} to the set.`}
+              : `${b.points.filter(Boolean).length === 1 ? "One number is" : `${b.points.filter(Boolean).length} numbers are`} on the boundary, and ${shut ? "all of them belong" : ["none of them belongs", "one of them belongs"][b.points.filter((p, n) => p && a.points[n]).length] ?? "some of them belong"} to the set.`}
         </p>
       </div>
     </>

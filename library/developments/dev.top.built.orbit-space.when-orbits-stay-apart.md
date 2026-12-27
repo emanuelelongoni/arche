@@ -5,6 +5,7 @@ status: draft
 commission: the tangent "what-orbits-form" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.orbit-space.when-orbits-stay-apart/checks/
 mathematics: dev.top.built.orbit-space.when-orbits-stay-apart/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -29,6 +30,12 @@ In both cases a group moves the points of the line. A number $g$ of the group mo
 [^orbit]: A group $G$ *acts* on $X$ if each $g$ moves each point $x$ to a point $gx$, so that $1x = x$ and $g(hx) = (gh)x$. The orbit of $x$ consists of all $gx$. Two orbits are equal or have no common point. [What is an arbitrary action made of?](/read/dev.grp.actions.decomposition-into-orbits.pieces)
 
 Let $G$ be a group that acts on a space $X$ so that for each $g$ the map $x \mapsto gx$ is continuous. Write $X / G$ for the space of orbits, and $q$ for the map that sends each point to its orbit. A set of orbits is open if the points in these orbits form an open set of $X$.
+
+:::aloud
+$x \mapsto gx$ | x goes to g x
+$X / G$ | X modulo G, or X over G
+$\lbrace x, y \rbrace$ | the pair of x and y, in no order
+:::
 
 Gluing along a group has an advantage over gluing in general. Let $U$ be an open set of $X$. Which points lie in the orbits that meet $U$? All points $gu$ with $u$ in $U$. For each $g$ [the set $gU$][^moved] of these points is open. So their union is open. Hence $q(U)$ is an open set of orbits: the map $q$ carries open sets to open sets.
 
@@ -99,6 +106,8 @@ Let a group $G$ act on a space $X$ so that each map $x \mapsto gx$ is continuous
 We have shown that $X / G$ is a Hausdorff space if $E$ is closed. Conversely, let $X / G$ be a Hausdorff space and $(x, y)$ a pair outside $E$. The orbits of $x$ and $y$ have open sets $V$ and $V'$ around them without a common orbit. The points in the orbits of $V$ and the points in the orbits of $V'$ form open sets of $X$, and their product contains $(x, y)$ and no point of $E$.
 
 Now look at the lines again. For the shifts by whole numbers $E$ consists of the lines $y = x + n$. They keep their distance, and a point between two of them has room around it. For the shifts by fractions the lines $y = x + r$ come near to every point of the plane. But $(0, \sqrt 2)$ lies on none of them. So $E$ is not closed.
+
+::live top-built/own-shifts
 
 :::pause
 It remains to show the third statement. Let $G$ be finite and $X$ a Hausdorff space. Why is $E$ closed?

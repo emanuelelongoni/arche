@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-a-part-inherits" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.patching.cut-and-join/checks/
 mathematics: dev.top.built.patching.cut-and-join/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -29,6 +30,12 @@ Let $A$ be a subset of a space $X$. A set $V \subseteq A$ is *open in $A$* if th
 :::
 
 We call $U \cap A$ the *trace* of $U$ in $A$. Traces of unions are unions of traces, and the same holds for intersections. So the traces of the open sets [are a topology][^space] on $A$.
+
+:::aloud
+$U \cap A$ | the intersection of U and A
+$V \subseteq A$ | V is contained in A
+$[0, 1)$ | the interval from zero to one, with zero and without one
+:::
 
 [^space]: The empty set and the whole are open, and with them all unions of open sets and the intersection of any two. $\varnothing$ and $A$ are the traces of $\varnothing$ and $X$. [Which sets lie all around a point?](/read/dev.top.nearness.axioms.all-around)
 
@@ -90,6 +97,8 @@ Moreover, if on each part a continuous map into the same space $Y$ is given, and
 :::
 
 The last sentence adds only one thing: the value at a point does not depend on the part in which we look, so there is a function on $X$, and only one.
+
+::live top-built/own-joint
 
 :::pause
 The parts $(-\infty, 0)$ and $[0, \infty)$ cover the line, and they do not even overlap. Why does the theorem say nothing about them?

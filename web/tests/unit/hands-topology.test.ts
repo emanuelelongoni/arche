@@ -5,6 +5,11 @@ import { ALL, fault, generated, isTopology, unions } from "../../components/stud
 import { classes, closed, discrete, namings, opens, toggle, type Order } from "../../components/study/hands/top-nearness/order.ts";
 import { POINTS, boundary, closure, interior, name, orbit, swap, type Fill, type Pieces } from "../../components/study/hands/top-nearness/pieces.ts";
 import { DIGITS, STROKES, arms, cornerGate, shape, strokeGate, used } from "../../components/study/hands/top-nearness/segments.ts";
+import { GATES, MAPS, bound } from "../../components/study/hands/top-built/gates.ts";
+import { clash, fitted, glued, height } from "../../components/study/hands/top-built/glue.ts";
+import { into } from "../../components/study/hands/top-built/price.ts";
+import { UNIT, apart, orbit as shifted } from "../../components/study/hands/top-built/shifts.ts";
+import { along, at as heightAt, roads, walk, type Pair } from "../../components/study/hands/top-limits/climb.ts";
 import { far, rim, room, type Traveller } from "../../components/study/hands/top-limits/balls.ts";
 import { preimage, value, type Curve } from "../../components/study/hands/top-limits/preimage.ts";
 import { TURN, above, halve, length } from "../../components/study/hands/top-net/polygon.ts";
@@ -191,4 +196,73 @@ test("polygons in a circle: more corners are never shorter, and those above cann
     for (let i = 0; i < 12; i++) full = halve(full, true);
     assert.ok(Math.abs(bound - length(full)) < 1e-4);
   }
+});
+
+test("the price of open sets: more of them, more maps out and fewer maps in", () => {
+  const all = subsets(upTo(8)).filter(isTopology);
+  assert.equal(all.length, 29);
+  const lamp = [[], [1], [0, 1]];
+  for (const open of all) {
+    const inside = (places: number[], u: number) => places.flatMap((x, i) => (u & (1 << x) ? [i] : []));
+    const maps = upTo(3).flatMap((a) => upTo(3).map((b) => [a, b]));
+    assert.deepEqual(into(open), maps.filter((m) => open.every((u) => lamp.some((v) => v.join() === inside(m, u).join()))));
+    for (const finer of all) if (open.every((u) => finer.includes(u))) assert.ok(into(finer).length <= into(open).length);
+    assert.equal(into(open).length === 3, open.length === 8);
+  }
+});
+
+test("orbits of shifts: the distance of two orbits, and the room that is always left or never", () => {
+  for (const n of upTo(12).map((i) => i + 1))
+    for (const x of [0, 137, UNIT / 10, 9000])
+      for (const y of [0, 4620, 12345, UNIT / 3, -777]) {
+        const [a, b] = [shifted(x, n, -2 * UNIT, 2 * UNIT), shifted(y, n, -2 * UNIT, 2 * UNIT)];
+        const least = Math.min(...a.flatMap((p) => b.map((q) => Math.abs(p - q))));
+        assert.equal(apart(x, y, n), least);
+        assert.ok(least / 2 <= UNIT / (4 * n));
+        assert.equal(least === 0, Number.isInteger(((x - y) * n) / UNIT));
+      }
+});
+
+test("gates: the bound is right for the first thousand entries, and 0 if they leave no room", () => {
+  MAPS.forEach(({ c }, m) =>
+    GATES.forEach(({ w }, g) => {
+      const quotient = (n: number) => w(n) / c(n);
+      for (const k of [1, 2, 5, 12]) assert.ok(Math.abs(bound(m, g, k) - Math.min(...upTo(k).map((i) => quotient(i + 1)))) < 1e-12);
+      const least = Math.min(...upTo(1000).map((i) => quotient(i + 1)));
+      if (bound(m, g, Infinity) === 0) assert.ok(least <= 1e-3);
+      else assert.equal(bound(m, g, Infinity), least);
+    }),
+  );
+});
+
+test("glued intervals: a function fits exactly if it has the same value at all glued points", () => {
+  const values = [0, 1, 2.5];
+  const grid = upTo(41).map((i) => i / 40);
+  for (const a of values) for (const b of values) for (const c of values) for (const d of values) for (const e of values)
+    for (const how of [0, 1, 2]) {
+      const f = [a, b, c, d, e];
+      const fits = (g: number[]) => grid.every((s) => grid.every((t) => !glued(s, t, how) || Math.abs(height(g, s) - height(g, t)) < 1e-9));
+      assert.equal(clash(f, how) === null, fits(f));
+      assert.ok(fits(fitted(f, how)));
+    }
+});
+
+test("two climbers: whatever the mountain, the walk ends on the summit and nobody breaks the promise", () => {
+  const heights = [0.25, 0.75, 1, 1.5, 2, 2.75];
+  for (const a of heights) for (const b of heights) for (const c of heights) for (const d of heights) {
+    if (a === b || c === d) continue;
+    const [f, g] = [[0, a, b, 3], [0, c, d, 3]];
+    const way = walk(f, g);
+    assert.deepEqual(way.at(-1)!.map((v) => Math.round(v * 1e6) / 1e6), [3, 3]);
+    for (const [p, q] of roads(f, g)) for (const u of [0, 0.3, 1]) {
+      const [s, t]: Pair = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+      assert.ok(Math.abs(heightAt(f, s) - heightAt(g, t)) < 1e-9);
+    }
+    for (const u of upTo(11)) {
+      const [s, t] = along(way, f, u / 10);
+      assert.ok(Math.abs(heightAt(f, s) - heightAt(g, t)) < 1e-9);
+    }
+  }
+  // The mountain of the text: each climber turns round twice.
+  assert.equal(walk([0, 2, 1, 3], [0, 1.5, 0.5, 3]).length, 6);
 });

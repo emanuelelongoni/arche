@@ -18,6 +18,7 @@
 | Forbidden primes | Why do two primes know about each other? | `reciprocity` | about 9,700 | 39 | 8 |
 | Home again | Must a walk without a plan come home? | `walks` | about 10,800 | 38 | 8 |
 | Which one first? | When may two limits change places? | `exchange` | about 9,600 | 39 | 8 |
+| All in one row | What separates easy problems from hard ones? | `hard` | about 11,000 | 31 | 8 |
 | Few points decide | When must many sets share a point? | `helly` | about 10,800 | 47 | 9 |
 | One colour more | Why are fewer colours not enough? | `colouring` | about 11,500 | 39 | 8 |
 | All places alike | What can a rule do that treats all places alike? | `fourier-series` | about 8,700 | 33 | 8 |

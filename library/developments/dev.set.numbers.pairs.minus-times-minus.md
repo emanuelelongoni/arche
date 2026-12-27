@@ -113,6 +113,8 @@ Now look at the sum $x y + x (-y) + (-x)(-y)$ in two ways. The first two terms t
 
 So nobody had a choice. *Whoever wants negative numbers and wants to go on multiplying out brackets has to take minus times minus as plus.* The rule is the price of the law $x (y + z) = x y + x z$, and it is a small price.
 
+::proofs rule-and-price
+
 :::pause
 Somebody decrees that $(-1) \cdot (-1) = -1$, and otherwise wants to keep all laws. Show them where this leads.
 +++

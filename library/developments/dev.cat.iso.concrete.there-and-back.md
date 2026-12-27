@@ -116,6 +116,8 @@ A homomorphism makes no such promise either. It says: if $ab = c$, then $f(a)f(b
 
 > A bijection that respects a *relation* may make new pairs true. A bijection that respects an *operation* cannot: for all $a$ and $b$ the result was already there, and there is no room for a second one.
 
+::proofs one-result
+
 The map from the divisors of $6$ to those of $8$ made one more pair true. $2$ does not divide $3$, but the image $2$ divides the image $4$. [There was room for it][^room]. This is why nothing has to be checked on the way back for [monoids][^monoid], rings and vector spaces. They are described by operations. For orders and for spaces something has to be checked, because in them some things may hold or not hold.
 
 [^room]: ![room]

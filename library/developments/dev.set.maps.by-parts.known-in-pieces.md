@@ -86,6 +86,8 @@ To give a map $\coprod_i X_i \to S$ is to give one map $X_i \to S$ for each $i$,
 
 What have the two constructions to do with each other? Let the $X_i$ again be subsets that cover $X$. Then $X$ is what remains of the disjoint union if one forgets the marks. The map $(i, x) \mapsto x$ from $\coprod_i X_i$ to $X$ is surjective, and it sends two entries to the same place exactly if they are entries of the same town. And a map *out of* $X$ is then [a map out of the disjoint union that has equal values on such entries][^forget]. This is the condition on the overlaps. So gluing is done in two steps: first put everything side by side, where nothing can go wrong, and then declare some points to be the same.
 
+::proofs towns-and-marks
+
 [^forget]: If $q : E \to X$ is surjective, then the maps $f$ from $X$ to a set $Y$ correspond to those maps $g : E \to Y$ for which $q(e) = q(e')$ implies $g(e) = g(e')$. The correspondence is $g = f \circ q$. [What does a map forget?](/read/dev.set.maps.quotient.what-a-map-forgets)
 
 ## Turn the arrows round

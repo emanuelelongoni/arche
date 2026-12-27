@@ -67,6 +67,8 @@ The second point is a problem at the end, for subgroups. For products it goes in
 
 Now look at the finite groups again. Subgroups of finite groups are finite, and so are products of two, or of a hundred. But *an infinite product* of groups with at least two elements is infinite. By the second and the third point, then, some group has no best finite quotient. For $\mathbb{Z}$ the $M$ are the $n\mathbb{Z}$ with $n \ge 1$, and their intersection contains only $0$. All clocks together forget nothing of an integer. The image of $\mathbb{Z}$ in the product of all clocks is $\mathbb{Z}$ itself, and this is no clock.
 
+::proofs one-more-hour
+
 ::live cat-universal/clocks
 
 ::drills conditions

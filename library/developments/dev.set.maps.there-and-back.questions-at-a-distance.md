@@ -147,6 +147,8 @@ No. The points that were brought along have the same values as points of $A$. On
 
 Two directions that answer each other in this manner form a *Galois connection*. It is an idea that one meets again and again, [with groups][^groups] and [with equations][^equations], where all inclusions are reversed.
 
+::proofs third-journey
+
 [^groups]: See [Which subgroups does a quotient have?](/read/dev.grp.homs.correspondence.subgroups-of-a-quotient) This is for later. A quotient of a group is an image of it, and its subgroups match those subgroups above that come back unchanged.
 
 [^equations]: Send a set of points to the equations that hold at all of them, and a set of equations to its solutions. More equations never have more solutions. See [the equations of a subspace](/read/dev.lin.dual.annihilator.equations-of-a-subspace).

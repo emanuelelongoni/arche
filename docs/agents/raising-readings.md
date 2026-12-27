@@ -57,6 +57,10 @@ The browser tests start servers of their own on 3177 and 3178, so take another p
 
 Look at every plate as a picture, and move it yourself into its odd cases. What reads well in the code often stands badly on the page: a label on a line, a sentence that says "some" of one thing, a name of a setting that does not fit the words before it.
 
+Read the drills of the part before you place a tool, and put it after a pile whose answer it would show.
+
+A rule such as `width` in a class of another style sheet reaches SVG shapes too. Look a class name up in all style sheets before you use it.
+
 A test calls an SVG group that consists of straight lines "not visible". Give it a wider area that can be hit, which a finger needs anyway.
 
 ## Finishing

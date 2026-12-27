@@ -139,10 +139,10 @@ readings:
       brownian/what-know-about-harmonic-functions: In the plane and in space the mean over the neighbours becomes the mean over a sphere. A motion without steps gives the function there, from its values on the border.
     note: >-
       The clock takes a few lines: stand beside the hour, cut the clock open there, and it is the gambler with one coin who wants eleven. The wrong turn is that the farthest hour comes last. It breaks because each hour must first be
-      approached, and from then on the start plays no role. Then ask what the page is for: what if there is no symmetry? Look one step ahead. The proof that teaches most is the first step of prob.chains.harmonic.proof, known from the
-      page on the long run and now used with goals: where the function is largest, all possible next values are as large, so the largest value travels to a goal. This gives uniqueness, and with it the right to guess. The second surprise
-      is the refuted claim, a new street that makes the way from $a$ to $b$ longer. The way there and back takes $4$ steps before and after. That the two are equal is an accident of this small map. What cannot grow is this time divided
-      by the number of streets. State prob.chains.commute and fold its proof. Close with x.prob.chains.patterns.
+      approached, and from then on the start plays no role. Then ask what the page is for: what if there is no symmetry? Look one step ahead. The proof that teaches most is the first step of prob.chains.harmonic.proof, which some
+      readers have met on the page on the long run. Give it in full: where the function is largest, all possible next values are as large, so the largest value travels to a goal. This gives uniqueness, and with it the right to guess.
+      The second surprise is the refuted claim, a new street that makes the way from $a$ to $b$ longer. The way there and back takes $4$ steps before and after. That the two are equal is an accident of this small map. What cannot grow
+      is this time divided by the number of streets. State prob.chains.commute and fold its proof. Close with x.prob.chains.patterns.
 
   - id: how-many-shuffles
     question: How many shuffles are enough?
@@ -253,9 +253,10 @@ readings:
       three points with the middle one last. Then the rule of prob.chains.metropolis: propose, and refuse just often enough. The unknown sum cancels. Try it on three places in a row with the weights $1$, $2$, $3$. For the time the chain
       is defined on all colourings, proper or not, and step 1 of prob.mixing.colourings.proof shows that the equilibrium stays. The equilibrium is a mean over all starts, so the distance to it is at most the largest distance of two
       starts. Say this in a line. The second wrong turn: give both walkers the same cell and the same colour. At the cell $v$ where they differ at least $5$ of the $9$ colours repair it. At each of its $4$ neighbours $2$ colours do
-      harm, so the mean number of differences is at most $1+\frac{8-5}{900}$. Exchange these two colours for the second walker at the neighbours of $v$. Then one does harm, and the bound is $1-\frac1{900}$. The mean number of
-      differences is at least the chance that there is one, and $100\left(1-\frac1{900}\right)^{8290}<\frac1{100}$. The neighbouring pairs must include improper colourings, since a path of single changes may need them. This is step 2 of
-      prob.mixing.colourings.proof and teaches most. The picture has two grids that differ in one cell, with the nine colours sorted. Close with x.prob.mixing.swap-any-two.
+      harm, so the mean number of differences is at most $1+\frac{8-5}{900}$. Exchange these two colours for the second walker at the neighbours of $v$. Then one does harm, and the bound is $1-\frac1{900}$. This exchange is step 2 of
+      prob.mixing.colourings.proof and teaches most. The mean number of differences is at least the chance that there is one, and $100\left(1-\frac1{900}\right)^{8290}<\frac1{100}$. The neighbouring pairs must include improper
+      colourings. Two proper colourings that differ in $k$ cells need not be joined by $k$ single changes through proper ones: exchange the colours of two neighbouring cells. The picture has two grids that differ in one cell, with the
+      nine colours sorted. Close with x.prob.mixing.swap-any-two.
 
   - id: when-may-one-stop
     question: When may one stop?

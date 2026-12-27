@@ -4,6 +4,7 @@ import { F, decided, parts, type Point } from "../../components/study/hands/cat-
 import { broken, divisors, isomorphism, pairs, primes, spot } from "../../components/study/hands/cat-iso/orders.ts";
 import { ASK16, ASK8, EIGHT, SIXTEEN, looks, type Group } from "../../components/study/hands/cat-maps/groups.ts";
 import { reached, send, then as next, undo, type Frame } from "../../components/study/hands/cat-maps/moves.ts";
+import * as N from "../../components/study/hands/set-numbers/counting.ts";
 import { ALL, LAWFUL, after, then, trouble, undoes } from "../../components/study/hands/cat-products/tables.ts";
 import { upTo } from "../../components/study/hands/set-maps/maps.ts";
 import { PLANS, classes, clash, gcd, image, lastRight, preimage, said, value, walk, type Rule } from "../../components/study/hands/set-maps/sets.ts";
@@ -122,4 +123,93 @@ test("the hidden groups are groups, the questions tell them apart, and cyclic on
   assert.deepEqual(row(EIGHT, "C₄"), [4, 8, 8, 8, 8]);
   for (const q of ASK16.filter((x) => x.cyclic)) assert.equal(new Set(SIXTEEN.map((G) => looks(G, q))).size, 1);
   for (const [Gs, qs] of [[EIGHT, ASK8], [SIXTEEN, ASK16]] as const) assert.equal(new Set(Gs.map((G) => qs.map((q) => looks(G, q)).join())).size, Gs.length);
+});
+
+test("a town: the faults are those of the definitions, and an order is carried out if no door is asked for a second number", () => {
+  for (const road of [false, true])
+    for (const next of lists(4, road ? 7 : 6).map((o) => [...o, 5, road ? 6 : 0])) {
+      const t = { next, road };
+      const { way, back } = N.journey(t);
+      const walk = upTo(40).reduce((o) => [...o, N.sign(t, o.at(-1)!)], [0]);
+      assert.deepEqual(way, [...new Set(walk)].filter((x) => back >= 0 || x < N.HOUSES));
+      if (back >= 0) upTo(40).forEach((k) => k >= back && assert.equal(walk[k], way[back + ((k - back) % (way.length - back))]));
+      const { home, meet, left, lost } = N.faults(t);
+      const all = upTo(road ? 50 : 6);
+      assert.equal(home.length > 0, all.some((x) => N.sign(t, x) === 0));
+      assert.equal(meet.length > 0, new Set(all.map((x) => N.sign(t, x))).size < all.length);
+      assert.equal(left.length > 0 || lost, upTo(road ? 20 : 6).some((x) => !walk.includes(x)));
+      // Six houses cannot satisfy the first two postulates.
+      if (!road) assert.ok(home.length || meet.length);
+      for (const { g } of N.ORDERS) {
+        const values = walk.reduce<number[]>((o, _, k) => [...o, k ? g(o[k - 1]) : 1], []);
+        const clean = walk.every((x, k) => values[walk.indexOf(x)] === values[k]);
+        assert.equal(N.carried(t, g).quarrel === null, clean);
+      }
+    }
+});
+
+test("shuffles: a common one is found exactly if there is one, and then the two can be exchanged", () => {
+  const S4 = lists(4, 4).filter((f) => new Set(f).size === 4);
+  for (const a of S4)
+    for (const b of S4) {
+      const c = N.common(a, b);
+      const is = S4.some((s) => [a, b].every((p) => upTo(4).some((i) => N.same(N.times(s, i), p))));
+      assert.equal(c !== null, is);
+      if (!c) continue;
+      assert.deepEqual([N.times(c.c, c.i), N.times(c.c, c.j)], [a, b]);
+      assert.deepEqual(N.then(a, b), N.then(b, a));
+    }
+});
+
+test("stamps: from the first amount on everything can be paid, and the one before cannot", () => {
+  for (let a = 1; a <= 12; a++)
+    for (let b = 1; b <= 12; b++) {
+      const paid = (n: number) => upTo(n + 1).some((i) => upTo(n + 1).some((j) => i * a + j * b === n));
+      const from = N.fromHere(a, b);
+      if (from < 0) assert.ok(N.gcd(a, b) > 1);
+      else {
+        assert.ok(from === 0 || !paid(from - 1));
+        for (let n = from; n < from + 2 * a; n++) assert.ok(paid(n));
+        // The picture has twelve rows, and the first cases are in it.
+        assert.ok(from + a <= 12 * a);
+      }
+      for (let n = 0; n < 40; n++) assert.equal(N.payable(n, a, b), paid(n));
+    }
+});
+
+test("rules for pairs: sum and product are rules for integers, place by place is none", () => {
+  const pairs = upTo(81).map((i): N.Pair => [i % 9, Math.floor(i / 9)]);
+  for (const x of pairs)
+    for (const y of pairs) {
+      assert.equal(N.value(N.RULES[0].make(x, y)), N.value(x) + N.value(y));
+      assert.ok(N.value(N.RULES[1].make(x, y)) === N.value(x) * N.value(y));
+      assert.equal(N.spoils(0, x, y) ?? N.spoils(1, x, y), null);
+      assert.equal(N.spoils(2, x, y) === null, N.value(x) === 0 && N.value(y) === 0);
+    }
+});
+
+test("lists that settle: from the place on all differences are small, and from the one before they are not", () => {
+  const far = (list: number, from: number, e: number) => upTo(10).some((i) => upTo(10).some((j) => Math.abs(N.LISTS[list].at(from + i) - N.LISTS[list].at(from + j)) >= 1 / e - 1e-13));
+  for (let e = 2; e <= 14; e++) {
+    for (const list of [0, 1, 2]) {
+      const place = N.settled(list, e);
+      assert.ok(place >= 1 && place <= 30);
+      assert.ok(!far(list, place, e), `${list} ${e}`);
+      if (place > 1) assert.ok(far(list, place - 1, e), `${list} ${e}`);
+    }
+    for (const list of [3, 4]) assert.equal(N.settled(list, e), 0);
+  }
+  assert.deepEqual([1, 2, 3, 4, 5].map(N.LISTS[1].at), [1, 1.4, 1.41, 1.414, 1.4142]);
+});
+
+test("a + b√2: signs and roots agree with a search", () => {
+  for (let a = -5; a <= 5; a++)
+    for (let b = -5; b <= 5; b++) {
+      assert.equal(N.side(a, b), Math.sign(a + b * Math.SQRT2));
+      const r = N.rootOf(a, b);
+      const is = upTo(121).some((i) => upTo(121).some((j) => ((c, d) => c * c + 2 * d * d === a && 2 * c * d === b)((i - 60) / 12, (j - 60) / 12)));
+      assert.equal(r !== null, is, `${a} ${b}`);
+      if (r) assert.deepEqual([r[0] ** 2 + 2 * r[1] ** 2, 2 * r[0] * r[1]], [a, b]);
+      if (r && (a || b)) assert.ok(N.side(a, b) > 0 && N.side(a, -b) > 0);
+    }
 });

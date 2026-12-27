@@ -5,6 +5,7 @@ status: draft
 commission: the reading "pairs-as-numbers" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.pairs.minus-times-minus/checks/
 mathematics: dev.set.numbers.pairs.minus-times-minus/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -30,6 +31,11 @@ Now there is nothing in it but sums of numbers with which one counts. And here i
 
 :::atom set.numbers.integers | The integers
 For pairs of natural numbers let $(m, n) \sim (m', n')$ mean that $m + n' = m' + n$. An *integer* is a class of this relation. The class of $(m, n)$ is written $[m, n]$.
+:::
+
+:::aloud
+$(m, n) \sim (m', n')$ | the pair m, n is related to the pair m prime, n prime
+$[m, n]$ | the class of the pair m, n
 :::
 
 One can see them. [Each integer is a diagonal][^diagonals] in the grid of all pairs.
@@ -86,6 +92,8 @@ For the product follow with a pencil. Multiply $m + n' = m' + n$ by $p$. Multipl
 For the third part, note that each diagonal of the grid begins at an edge: at $(n, 0)$ or at $(0, n)$. One writes $n$ for $[n, 0]$, and then $[0, n]$ is $-n$. The numbers with which one counts sit among the new ones as if they had always been there. The laws are checked by writing out both sides. And a product of two integers that are not $0$ is, up to the sign, a product of two natural numbers that are not $0$. So it is not $0$.
 
 ::drills questions
+
+::live set-numbers/rule
 
 ## Could it have been decreed differently?
 

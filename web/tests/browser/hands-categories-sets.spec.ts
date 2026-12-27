@@ -160,3 +160,72 @@ test("cups, tiles and hidden groups", async ({ page }) => {
   await press(sixteen, "the quaternion group");
   await expect(sixteen).toContainText("You have won, with 4 questions.");
 });
+
+test("a town of one's own carries out an order or not, and its walk is a picture of the numbers", async ({ page }) => {
+  await open(page, "set.numbers.recursion.postman");
+  const [town, walk] = [plate(page, "The order: 1 on the door"), plate(page, "Your town once more")];
+  await expect(town).toContainText("A quarrel at house 2: 4 is written there, and now it should be 64.");
+  await expect(walk).toContainText("6 is the first number that falls on an earlier one: on 2.");
+  await press(town, "a circle");
+  await press(town, "always the opposite");
+  await expect(town).toContainText("It is good luck.");
+  await expect(walk).toContainText("wound up on a circle, from its beginning on");
+  await key(page, town.getByRole("slider", { name: "The sign of house 0" }), "ArrowLeft");
+  await expect(town).toContainText("Something is left over: houses 1, 2, 3, 4 and 5.");
+  await press(town, "a road without end");
+  await expect(town).toContainText("The order is carried out, and so is every other.");
+  await expect(walk).toContainText("No two numbers fall together.");
+  // The finger pulls the sign of house 5 back to house 3.
+  const five = (await town.getByRole("slider", { name: "The sign of house 5" }).boundingBox())!;
+  const three = (await town.getByRole("slider", { name: "The sign of house 3" }).boundingBox())!;
+  await page.mouse.move(five.x + five.width / 2, five.y + 50);
+  await page.mouse.down();
+  await page.mouse.move(three.x + three.width / 2, three.y + 50, { steps: 6 });
+  await page.mouse.up();
+  await expect(town).toContainText("There is a meeting: 2 and 5 point to 3.");
+  await expect(town).toContainText("the endless road");
+});
+
+test("shuffles, stamps, sweets, pairs, lists and two orders answer for the example of the reader", async ({ page }) => {
+  await open(page, "set.numbers.laws.same-step");
+  const cards = plate(page, "Two shuffles of four cards");
+  await expect(cards).toContainText("The order matters");
+  await key(page, cards.getByRole("slider").first(), "ArrowRight");
+  await expect(cards).toContainText("But only because a, done like this, moves no card.");
+  await press(cards, "a, and twice a");
+  await expect(cards).toContainText("Done once it is a, and done twice it is b.");
+
+  await open(page, "set.numbers.least.nobody-in-the-middle");
+  const stamps = plate(page, "Stamps for");
+  await expect(stamps).toContainText("From 8 on everything can be paid.");
+  await key(page, stamps.getByRole("slider").first(), "ArrowRight", "ArrowRight");
+  await expect(stamps).toContainText("There are gaps for ever.");
+  const bag = plate(page, "the child and the aunt");
+  for (const _ of [1, 2, 3]) await press(bag, "Eat a red one");
+  await expect(bag).toContainText("Now the end can be foretold: 19 moves more.");
+  await press(bag, "Eat all the blue ones");
+  await expect(bag).toContainText("The bag is empty after 22 moves.");
+
+  await open(page, "set.numbers.pairs.minus-times-minus");
+  const pairs = plate(page, "place by place");
+  await expect(pairs).toContainText("Minus times minus");
+  await press(pairs, "place by place");
+  await expect(pairs).toContainText("a rule for pairs, and not for integers");
+
+  await open(page, "set.numbers.reals.three-dots");
+  const list = plate(page, "the list has to name a place");
+  await expect(list).toContainText("From N = 10 on");
+  await press(list, "1, 0, 1, 0, …");
+  await expect(plate(page, "you may name a place")).toContainText("No place is late enough.");
+  const rest = plate(page, "something is left over");
+  await expect(rest).toContainText("0.999 is already above 1 − d.");
+  await press(rest, "smaller than every 1⁄10ⁿ");
+  await press(rest, "Take the smaller one");
+  await expect(rest).toContainText("1 − 10d is above every member of the list, and it is smaller than before.");
+
+  await open(page, "set.numbers.unique.three-books");
+  const two = plate(page, "the squares of this world");
+  await expect(two).toContainText("positive in the usual order, and negative in the other one");
+  await key(page, two.getByRole("slider"), "ArrowRight", "ArrowRight", "ArrowRight", "ArrowUp");
+  await expect(two).toContainText("It is the square of 1 + √2.");
+});

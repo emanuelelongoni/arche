@@ -5,6 +5,7 @@ status: draft
 commission: the reading "counting-on" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.recursion.postman/checks/
 mathematics: dev.set.numbers.recursion.postman/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -46,6 +47,11 @@ Let $N$ be a set with an element $0$ and a map $s : N \to N$. The *Dedekind–Pe
 If they hold, the elements of $N$ are called *numbers*, and $s(n)$ is the *successor* of $n$.
 :::
 
+:::aloud
+$s(n)$ | s of n
+$s(m) = s(n)$ | s of m equals s of n
+:::
+
 The first two are plain. The map $s$ is [injective, and it misses an element][^injective]. The third needs a moment. We should like to say "every house is reached after some number of steps". But we have no numbers yet! They are what we want to describe. So we speak of sets of houses instead. A set that contains the post office, and with each house the next one, contains every house to which the postman comes. If the town had houses that are never reached, one could leave them all out, and the rest would still be such a set.
 
 [^injective]: *Injective*: no value is taken twice. [A map of a finite set to itself that is injective misses nothing](/read/dev.set.maps.composite.the-way-back). So the first two postulates already make the town infinite.
@@ -59,6 +65,8 @@ So none of the three can be left out. Each forbids something that the others all
 :::
 
 ::drills towns
+
+::live set-numbers/town
 
 The third postulate is what makes proofs possible. To show something for every number, let $A$ be the set of the numbers for which it is true. Show that $0$ is in $A$, and that with $n$ also $s(n)$ is in $A$. This is a [*proof by induction*][^induction].
 
@@ -147,6 +155,11 @@ The equations are an order for the postman: *walk in the town $N$, and write on 
 
 [^undone]: Nobody had to look at a single element. That something which is described by its maps is unique up to names is an idea [that works for much more than numbers](/read/dev.cat.products.comparison.known-by-arrows).
 
+:::aloud
+$\varphi(n)$ | phi of n
+$\psi \circ \varphi$ | psi after phi
+:::
+
 That is all one can ask for. We did not say *what* the numbers are. We said what one may do with them, and showed that this leaves only the names open. Whatever can be said with the first house and the next one is true in all such towns or in none. So we write $\mathbb{N}$ for any of them, and $n + 1$ for $s(n)$.
 
 But is there such a town at all?
@@ -183,6 +196,8 @@ A walker in some town comes to a house where they have been before. Must the wal
 +++
 Yes. The next house depends only on the house where one is. If $r(m) = r(n)$, then $r(m + 1) = g(r(m)) = g(r(n)) = r(n + 1)$, and so on by induction. From here on the walk repeats what it has done between the two visits.
 :::
+
+::live set-numbers/town show=walk
 
 So a walk either never comes to the same house twice, or it runs into a circle and stays there. If the town has only finitely many houses, it must be the second. This small remark is met everywhere. It is the first half of the reason why [the powers of an element of a finite group come back](/read/dev.grp.foundations.order-of-power.come-back). (The other half is that there two houses never have the same next one, so that the circle contains the beginning.) And it will tell us in the last problem why the decimals of a fraction repeat.
 

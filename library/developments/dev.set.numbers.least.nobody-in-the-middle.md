@@ -5,6 +5,7 @@ status: draft
 commission: the reading "least" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.least.nobody-in-the-middle/checks/
 mathematics: dev.set.numbers.least.nobody-in-the-middle/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -80,6 +81,8 @@ One link in an endless chain is missing, and it is the first. All others hold. I
 
 ::drills first-cases
 
+::live set-numbers/stamps
+
 ## One theorem, three proofs
 
 Take a claim that is needed all the time: *every natural number $n > 1$ is divisible by a prime number.* A number greater than $1$ is *prime* if it is not a product of two smaller numbers. Let us prove it with each of the three tools.
@@ -135,6 +138,8 @@ What helps is to say what "below" is to mean. For bags $(r, b)$ with $r$ red and
 $$r' < r , \quad \text{or} \quad r' = r \text{ and } b' < b .$$
 
 So the red ones count first, and the blue ones only if the red ones are equal. It is how one looks up a word in a dictionary. Each move leads to a bag that lies below, whatever the aunt does. Between $(3, 0)$ and $(2, 0)$ there are infinitely many bags, $(2, 1), (2, 2), (2, 3), \dots$ And yet nobody can go down for ever, by the same reason: once the number of red ones has reached the least value that it takes, only the blue ones can go down.
+
+::live set-numbers/sweets
 
 So strong induction works for bags: *if a claim is true for a bag whenever it is true for all bags below it, then it is true for all bags.* The proof is the one that you know. If the claim were false for some bag, it would be false for one below, and so on for ever.
 

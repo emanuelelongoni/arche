@@ -5,6 +5,7 @@ status: draft
 commission: the reading "arithmetic" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.laws.same-step/checks/
 mathematics: dev.set.numbers.laws.same-step/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -171,6 +172,11 @@ The proof of $k^{m + n} = k^m \cdot k^n$ used of the product only that brackets 
 
 $$g^{m + n} = g^m \circ g^n .$$
 
+:::aloud
+$g^n$ | g to the n
+$g^m \circ g^n$ | g to the m, after g to the n
+:::
+
 And here is something even simpler. *One $g$ can pass any number of others*: $g \circ g^n = g^n \circ g$. For both sides begin with $g$, and each step adds one more $g$ at the end. So several can pass too, one at a time:
 
 $$g^m \circ g^n = g^n \circ g^m .$$
@@ -182,6 +188,8 @@ Two different things may well get into each other's way. Let $a$ mean "put on yo
 +++
 They are not equal. In one order the socks end up over the shoes. The argument is about $g^m$ and $g^n$, repetitions of *one* thing. Neither of $a$ and $b$ is a repetition of the other, nor are they both repetitions of a third.
 :::
+
+::live set-numbers/shuffles
 
 Now go back to the numbers. All we know is what comes next, so take for $g$ the one step $s$. To get to $m + n$, go $m$ steps from $0$ and then $n$ steps more. To get to $n + m$, go $n$ steps first. So $m + n = n + m$ says that $m$ steps and $n$ steps can be exchanged, and they can, because **all steps are the same step**. The small claim $s(n) + m = s(n + m)$ was just this: one step can pass $m$ others. It is no law about apples. It is what is left when one thing is repeated and nothing else is done.
 

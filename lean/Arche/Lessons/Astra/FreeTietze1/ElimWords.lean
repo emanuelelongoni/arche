@@ -59,7 +59,7 @@ lemma subst_ok (hx : x ∈ X) (hw : Uses (X \ {x}) w) (ok : Ok X R) :
     Ok (X \ {x}) (sub x w '' R) := by
   rintro _ ⟨r,hr,rfl⟩
   apply sub_uses hw
-  rw [insert_diff_singleton,insert_eq_of_mem hx]
+  rw [insert_sdiff_singleton,insert_eq_of_mem hx]
   exact ok _ hr
 
 def rest (x : A) (w : W A) (R : Set (W A)) := sub x w '' (R \ {eqn x w})
@@ -104,5 +104,53 @@ lemma general (ok : Ok X R) (hx : x ∈ X) (hw : Uses (X \ {x}) w) (h : eqn x w 
     apply agree
     intro a ha
     rw [MonoidHom.comp_apply,d a ha,fy a ha,MonoidHom.id_apply]
-  exact ⟨{σ with invFun := τ, left_inv := fun z => DFunLike.congr_fun left z,
-      right_inv := fun z => DFunLike.congr_fun right z}, fx,fy,d⟩
+  let iso : P X R ≃* P Y S :=
+    { σ with
+      invFun := τ
+      left_inv := fun z => DFunLike.congr_fun left z
+      right_inv := fun z => DFunLike.congr_fun right z }
+  exact ⟨iso,fx,fy,d⟩
+
+def single (x : A) (b : Bool) (u v : W A) := u ++ (x,b) :: v
+def solve (b : Bool) (u v : W A) :=
+  cond b (FreeGroup.invRev u ++ FreeGroup.invRev v) (v ++ u)
+
+lemma solve_uses (b : Bool) (hu : Uses X u) (hv : Uses X v) :
+    Uses X (solve b u v) := by
+  intro p hp
+  cases b
+  · exact (List.mem_append.mp hp).elim (hv p) (hu p)
+  · exact (List.mem_append.mp hp).elim (inv_uses hu p) (inv_uses hv p)
+
+lemma swap (f : A → G) (x : A) (b : Bool) (u v : W A) :
+    ev f (single x b u v) = 1 ↔ ev f (eqn x (solve b u v)) = 1 := by
+  cases b
+  · have e : ev f (eqn x (solve false u v)) =
+        (ev f u)⁻¹ * ev f (single x false u v) * ev f u := by
+      simp [solve,single,ev_append,mul_assoc]
+    rw [e]
+    simp
+  · have e : ev f (eqn x (solve true u v)) =
+        ev f v * (ev f (single x true u v))⁻¹ * (ev f v)⁻¹ := by
+      simp [solve,single,ev_append,ev_inv,mul_assoc]
+    rw [e]
+    simp
+
+open Subgroup in
+lemma closure {s t : W A}
+    (hs : s ∈ R) (e : ∀ (S : Set (W A)), val X S s = 1 ↔ val X S t = 1) :
+    normalClosure (rels X R) = normalClosure (rels X (insert t (R \ {s}))) := by
+  apply le_antisymm
+  · apply normalClosure_le_normal
+    rintro _ ⟨r,hr,rfl⟩
+    by_cases rs : r = s
+    · subst r
+      rw [← PresentedGroup.mk_eq_one_iff,← val_mk,e]
+      exact kill (mem_insert _ _)
+    · exact subset_normalClosure ⟨r,Or.inr ⟨hr,rs⟩,rfl⟩
+  · apply normalClosure_le_normal
+    rintro _ ⟨r,hr,rfl⟩
+    rcases hr with rfl|hr
+    · rw [← PresentedGroup.mk_eq_one_iff,← val_mk,← e]
+      exact kill hs
+    · exact subset_normalClosure ⟨r,hr.1,rfl⟩

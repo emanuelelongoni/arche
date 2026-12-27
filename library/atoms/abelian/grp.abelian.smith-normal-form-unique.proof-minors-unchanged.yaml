@@ -22,19 +22,25 @@ source:
   last: 371
 cited_uses:
 - atom: grp.abelian.relation-matrix
-  citation: '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in
-    each row and vanishes on a matrix with two equal rows.'
+  citation: '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in each row
+    and vanishes on a matrix with two equal rows.'
 proves: grp.abelian.smith-normal-form-unique
 scope_review: reconciled
 references:
 - grp.abelian.relation-matrix
 annotations:
   uses_note:
-  - '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in each row
-    and vanishes on a matrix with two equal rows.'
+  - '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in each row and vanishes
+    on a matrix with two equal rows.'
   packaging:
   - An invariant of the operations, computed once for $A$ and once for $D$.
 requires:
 - atom: grp.abelian.relation-matrix
   capability: apply
   reason: The determinantal divisors are gcds of minors and the Smith diagonal is a divisor chain.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm3/Minors.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm3.Minors.certificate
+  scope: Proves gcd invariance by multilinear row expansion, sorting and transpose, computes every determinantal
+    divisor on a divisibility chain, recovers the ordered entries by division, and proves unique existence using
+    the prior corner lemma for existence. Includes diag(2,3).

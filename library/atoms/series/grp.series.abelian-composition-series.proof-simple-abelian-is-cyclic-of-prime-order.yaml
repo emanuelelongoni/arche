@@ -36,8 +36,8 @@ references:
 - grp.series.order-from-factors
 annotations:
   uses_note:
-  - '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]]
-    (the downward induction is its proof, written out for a group not yet known to be finite).'
+  - '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]] (the
+    downward induction is its proof, written out for a group not yet known to be finite).'
   packaging:
   - Direct; induction down the series.
 requires:
@@ -53,3 +53,8 @@ requires:
 - atom: grp.cosets.cosets-same-size
   capability: apply
   reason: Use the size of the next term as the common size of the cosets at each step.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionSeries1/Abelian.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionSeries1.Abelian.abelian
+  scope: Both parts via prime cyclic quotients, downward induction for finiteness and orders, and uniqueness of
+    integer factorization for every multiplicity and length.

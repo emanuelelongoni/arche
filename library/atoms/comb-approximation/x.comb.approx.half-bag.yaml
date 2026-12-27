@@ -1,0 +1,23 @@
+id: x.comb.approx.half-bag
+kind: problem
+cluster: comb-approximation
+status: draft
+title: Greed with a second look
+gist: Filling the bag by value for each kilogram can fail badly, but one more comparison makes it at least half
+  as good as the best.
+body: |-
+  There are $n\ge1$ things with weights $w_i$ and values $v_i$, and a bag that carries the weight $W$, as in [[comb.approx.knapsack]]. So $w_i\le W$ for all $i$. Number the things such that $\frac{v_1}{w_1}\ge\frac{v_2}{w_2}\ge\cdots\ge\frac{v_n}{w_n}$. Put the things $1,2,3,\ldots$ into the bag until the next one, say $j$, does not fit any more, or until all things are in it.
+
+  (a) Find for each $c>0$ an example in which the bag that is packed in this way has a value of less than $c\operatorname{opt}$.
+
+  (b) If some thing $j$ did not fit, compare the value of the packed bag with $v_j$, and take the better one: the packed bag, or the thing $j$ alone. Show that this gives at least $\frac12\operatorname{opt}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: comb.approx.knapsack
+  capability: read
+cue: hinted
+difficulty:
+- idea

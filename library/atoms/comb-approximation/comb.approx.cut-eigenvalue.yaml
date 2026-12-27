@@ -1,0 +1,31 @@
+id: comb.approx.cut-eigenvalue
+kind: statement
+cluster: comb-approximation
+status: draft
+title: An eigenvalue limits every cut
+gist: The largest eigenvalue of the Laplace matrix bounds not only every cut but also the value that arbitrary unit
+  vectors reach.
+body: |-
+  Let $G$ be a graph with $n\ge1$ vertices and weights $w_{xy}\ge0$ on its edges. Let $L$ be the symmetric matrix with rows and columns for the vertices whose entry at $(x,x)$ is the sum of the weights of all edges at $x$, whose entry at $(x,y)$ is $-w_{xy}$ if $xy$ is an edge, and $0$ for all other pairs $x\ne y$. Let $\lambda$ be the largest eigenvalue of $L$. Let $\operatorname{mc}(G)$ be the largest weight of a cut and $\sigma(G)$ the largest value for unit vectors, as in [[comb.approx.goemans-williamson]]. Then
+  $$\operatorname{mc}(G)\le\sigma(G)\le\frac{n\lambda}4.$$
+
+  *Two examples*
+
+  (a) For the pentagon with weights $1$ we have $\lambda=\frac{5+\sqrt5}2$, and $\sigma(G)=\frac{25+5\sqrt5}8\approx4.52$ is equal to the bound.
+
+  (b) For $n\ge2$ vertices of which any two are joined by an edge of weight $1$ we have $\lambda=n$, so no cut separates more than $\frac{n^2}4$ of the $\frac{n(n-1)}2$ edges. For even $n$ a division into halves separates exactly so many.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.goemans-williamson
+  capability: read
+  reason: The largest weight $\operatorname{mc}(G)$ of a cut, and the largest value $\sigma(G)$ for unit vectors.
+relations:
+- relation: illuminates
+  target: comb.approx.eg-pentagon
+  reason: For the pentagon the bound is attained by the five vectors there.
+parts:
+- id: two-examples
+  title: Two examples

@@ -48,6 +48,8 @@ $|1 - 1000h| \le 1$ means $h \le \frac{2}{1000}$. So one needs at least $500$ st
 
 With $499$ steps the factor is about $-1.004$, and with $100$ steps it is $-9$. It does not matter that the fast part of the solution has died out long ago. The method makes a small error in each step, and this error starts a new fast part.
 
+::live ana-steps/thermometer
+
 Such a law is called *stiff*: it contains motions that die out very fast, and one is interested in the slow ones. Chemical reactions are of this kind, and electrical circuits, and [heat on a fine grid][^heat].
 
 [^heat]: Heat flows from each point of the grid to its neighbours. The finer the grid, the faster the smallest unevenness disappears, and the smaller the steps in time must be.
@@ -96,6 +98,11 @@ $$\langle f(t, x) - f(t, w),\ x - w\rangle \le 0$$
 
 for all $t$, $x$ and $w$.
 
+:::aloud
+$f(t, x)$ | f of t and x
+$\langle f(t, x) - f(t, w),\ x - w\rangle$ | the inner product of the difference of the two values of f with x minus w
+:::
+
 The difference of the two speeds [never points away][^apart].
 
 [^apart]: For two solutions $x$ and $w$ the derivative of $\|x - w\|^2$ is twice this inner product. So the distance does not grow.
@@ -136,6 +143,11 @@ For each $h > 0$ and each complex $\lambda$ with $h\lambda \ne 2$ the values cal
 
 The proof is a picture. Let $z = h\lambda$. The factor has the absolute value $\frac{|2 + z|}{|2 - z|}$, which compares two distances: [is $z$ nearer to $-2$ or to $2$?][^halfplane]
 
+:::aloud
+$\operatorname{Re}\lambda$ | the real part of lambda
+$\frac{|2 + z|}{|2 - z|}$ | the absolute value of two plus z, divided by the absolute value of two minus z
+:::
+
 [^halfplane]: ![halfplane]
   Where one step does not enlarge: for Euler's method in the disc on the left, for the trapezium rule in the whole left half of the plane.
 
@@ -148,6 +160,8 @@ By $\frac{1 - 50}{1 + 50} = -\frac{49}{51} \approx -0.96$. After ten steps about
 :::
 
 It does die out, but very slowly, and with changing sign. For $z \to -\infty$ the factor tends to $-1$, and that of the implicit method, $\frac{1}{1 - z}$, tends to $0$. So the less exact method is better at forgetting. With $100$ steps the trapezium rule has forgotten too, and then it is far more exact than the other: its error is less than $10^{-8}$.
+
+::live ana-steps/thermometer show=three
 
 ::drills compare
 

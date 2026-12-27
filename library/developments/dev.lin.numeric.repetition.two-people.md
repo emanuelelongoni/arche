@@ -62,6 +62,12 @@ Go through the people in order. Let $d$ be the largest old error. The errors of 
 
 There is even no need to assume that a solution exists. One round brings any two points closer together, by the factor $q$ at least, and a step of this kind [has a point that it leaves alone][^banach].
 
+:::aloud
+$\max_i$ | the maximum over i
+$\sum_{j \ne i}|a_{ij}|$ | the sum over all j different from i of the absolute value of a i j
+$q^k$ | q to the k
+:::
+
 [^banach]: This is the theorem of Banach, from [When does repeating a step lead to a solution?](/read/dev.ana.contract.banach.repeating-a-step) A point stays where it is exactly if it satisfies all equations.
 
 ::drills rounds
@@ -85,6 +91,8 @@ In the method of Gauss and Seidel one can also exchange the roles: Clara solves 
 An error $d$ in $x$ becomes the error $-\frac{d}{0.99}$ in Clara's $y$, and Hugo's $x$ is then wrong by $\frac{d}{0.9801}$. Every round makes the error larger. The staircase is the same, and they walk down it.
 :::
 
+::live lin-numeric/two-people
+
 ## What decides in general
 
 One round is a step $x \mapsto Gx + c$ with a fixed matrix $G$ and a fixed vector $c$. If $x$ is the solution, then $x = Gx + c$, and by subtraction
@@ -92,6 +100,12 @@ One round is a step $x \mapsto Gx + c$ with a fixed matrix $G$ and a fixed vecto
 $$x_k - x = G^k(x_0 - x) .$$
 
 So the question is whether the powers of $G$ go to zero. If $v$ is an eigenvector for $\lambda$, then $G^k v = \lambda^k v$. So every $\lambda$ must have $|\lambda| < 1$. This is also enough, for [every matrix, with a basis of eigenvectors or without][^powers].
+
+:::aloud
+$x \mapsto Gx + c$ | x goes to G x plus c
+$G^k(x_0 - x)$ | G to the k, applied to x zero minus x
+$|\lambda| < 1$ | the absolute value of lambda is less than one
+:::
 
 [^powers]: The theorem is [here](/atom/lin.positive.powers-vanish). In a basis of eigenvectors it is clear at once. Complex eigenvalues must be counted too, even if $G$ is real.
 
@@ -127,6 +141,8 @@ $$\|y_k - x\| \le q^k\,\|y_0 - x\| + \frac{\eta}{1 - q} .$$
 :::
 
 The error of the last round counts fully, the one before is multiplied by $q$, the one before that by $q^2$, and so on. Altogether they are at most $\eta(1 + q + q^2 + \cdots)$, however long one goes on.
+
+::live lin-numeric/two-people show=mistake
 
 Compare this with elimination. There an error made at the beginning is worked into all that follows, and nobody comes back to it. Here the matrix is never changed. In each round it is asked again, with all its digits.
 

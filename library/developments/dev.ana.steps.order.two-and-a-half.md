@@ -27,6 +27,11 @@ $$z_{k+1} = z_k + h\,f(z_k) .$$
 
 Let us count errors for $y' = y$ from $1$, at the time $1$. The third column belongs to a second method, which we shall find in a moment.
 
+:::aloud
+$y' = f(y)$ | y prime is f of y
+$z_{k+1} = z_k + h\,f(z_k)$ | z k plus one is z k, plus h times f of z k
+:::
+
 | steps | Euler | the other one |
 |---|---|---|
 | $10$ | $0.125$ | $0.0042$ |
@@ -76,6 +81,11 @@ $$C\,\frac{e^{LT} - 1}{L}\,h^p .$$
 :::
 
 If the second condition holds with one $C$ for all $h$, one says that the method has the *order* $p$ for this curve. Euler's method has the order $1$.
+
+:::aloud
+$e^{LT}$ | e to the L T
+$Ch^{p+1}$ | C times h to the p plus one
+:::
 
 :::pause
 Let $E_k$ be the error after $k$ steps. Which inequality leads from $E_k$ to $E_{k+1}$? And what does $E_0 = 0$ give for $E_3$?
@@ -163,7 +173,9 @@ If each step is rounded, a further error of up to $\rho$ is added in each of the
 
 $$\frac{e^{LT} - 1}{L}\Bigl(Ch^p + \frac{\rho}{h}\Bigr) .$$
 
-The first part falls with $h$, and the second one grows. So [there is a best size of the step][^best], and a method of high order reaches its best with few steps. That is its real advantage.
+The first part falls with $h$, and the second one grows. So [this bound is best for a certain size of the step][^best], and for a method of high order few steps are enough to come there. That is its real advantage.
+
+::live ana-steps/own-steps
 
 [^best]: ![best]
   The bound $Ch + \frac\rho h$ is smallest where its two parts are equal.

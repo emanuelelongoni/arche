@@ -60,6 +60,12 @@ and for each $A$ there are $b \ne 0$ and $e \ne 0$ for which the two sides are e
 
 The quotients are *relative* errors: how large is the error, compared with the thing itself? For the proof, [look at the two ends][^norms] of the ellipse. As $b = Ax$, it is at most $\sigma_{\max}$ times as long as $x$. And $e = A(y - x)$ is at least $\sigma_{\min}$ times as long as $y - x$. So
 
+:::aloud
+$\sigma_{\max}$ | sigma max
+$\kappa(A)$ | kappa of A
+$\frac{\lVert y - x\rVert}{\lVert x\rVert}$ | the length of y minus x, divided by the length of x
+:::
+
 $$\|b\| \le \sigma_{\max}\|x\|, \qquad \|y - x\| \le \frac{\|e\|}{\sigma_{\min}} .$$
 
 Multiply the two, and divide by $\|x\|\,\|b\|$.
@@ -67,6 +73,8 @@ Multiply the two, and divide by $\|x\|\,\|b\|$.
 [^norms]: The number $\sigma_{\max}$ is the norm $\|A\|$ of the linear map, from [When is a linear map continuous?](/read/dev.ana.operators.bounded.hairs-breadth) And $\sigma_{\min}$ is $1$ divided by $\|A^{-1}\|$. So $\kappa(A) = \|A\|\,\|A^{-1}\|$.
 
 For our matrix $\kappa = \frac{1.99}{0.01} = 199$. Half a percent, more exactly $\frac{1}{199}$, has become $1$. The bound was reached.
+
+::live lin-numeric/own-pair
 
 :::note
 *A promise for the worst case.* Most right sides and most changes do less harm. If $b$ lies on the short axis and $e$ on the long one, the relative error even becomes $199$ times smaller.
@@ -120,6 +128,11 @@ $$\varepsilon = \frac{\|r\|}{\|A\|\,\|y\| + \|b\|} .$$
 
 That it cannot be smaller is quickly seen. From $(A + E)y = b + e$ we get $r = Ey - e$, so $\|r\| \le \varepsilon\,(\|A\|\,\|y\| + \|b\|)$. The other half says that no waste is needed. One splits $r$ between the two sides in proportion to their sizes, and [a matrix with only one direction][^rankone] produces its part.
 
+:::aloud
+$\varepsilon$ | epsilon
+$\lVert E\rVert \le \varepsilon\lVert A\rVert$ | the norm of E is at most epsilon times the norm of A
+:::
+
 [^rankone]: Take $E$ to be the matrix that sends $y$ to the part of $r$ that it has to produce, and every vector perpendicular to $y$ to $0$. Its norm is the length of this part, divided by $\|y\|$.
 
 This $\varepsilon$ can be calculated from $A$, $b$ and $y$, however $y$ was found. It is called the *backward error* of $y$, since it lies on the side of the data and not on the side of the answer.
@@ -151,6 +164,8 @@ Let $\rho = \frac{\|y - x\|}{\|x\|}$ be the relative error. Then $\|y\| \le (1 +
 [^inv]: If $(A + E)z = 0$, then $z = -A^{-1}Ez$ and $\|z\| \le \varepsilon\kappa\|z\|$. As $\varepsilon\kappa < 1$, $z = 0$.
 
 If the work is as exact as the usual arithmetic of a machine allows, $\varepsilon$ is about $10^{-16}$. With $\kappa = 199$ the answer has some thirteen correct digits. With $\kappa = 10^{16}$ the theorem promises nothing.
+
+::live lin-numeric/own-pair show=answer
 
 :::note
 *A rule of thumb.* A condition number of $10^k$ can cost $k$ digits. The digits are not lost by anybody. They were never in the data.

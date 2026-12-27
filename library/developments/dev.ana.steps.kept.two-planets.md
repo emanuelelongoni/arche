@@ -69,6 +69,8 @@ To check the identity, use $q_1 - hp_1 = q$ and $p_1 + hq = p$: the left side is
 
 The step does not keep the energy. It keeps [something close to the energy][^nearby], exactly and for ever. That is worth more than a small error that adds up.
 
+::live ana-steps/own-swing
+
 [^nearby]: So the calculated swing is not a bad copy of our swing. Its points lie on the path of a slightly different swing.
 
 ::drills swing
@@ -95,6 +97,12 @@ is a bijection of $\mathbb{R}^{2n}$. If $a$ and $b$ are continuously differentia
 :::
 
 For such $a$ and $b$ the true motion keeps volumes too, as long as it goes on. In Euler's step for the swing areas grow by the factor $1 + h^2$. So for $h \ne 0$ no closed curve around a region can be carried onto itself: the region inside would have to become larger and yet be the same.
+
+:::aloud
+$q' = a(p)$ | q prime is a of p
+$p_1 = p + h\,b(q)$ | p one is p plus h times b of q
+$\mathbb{R}^{2n}$ | R to the two n, or: R two n
+:::
 
 :::note
 *More than volume.* Suppose that the whole law comes from an energy, $a = \nabla K$ and $b = -\nabla U$ with twice continuously differentiable $K$ and $U$. Then the true motion keeps something finer than volume, a sum of areas. The step made of shears [keeps this too](/atom/ana.steps.shears).
@@ -124,6 +132,8 @@ The second part is an old friend. In a bounded region there are only finitely ma
 
 Try it with the swing, with $h = \frac{1}{10}$ and all numbers rounded to whole ones. From $(1000, 0)$ the calculation is back at $(1000, 0)$ after $1068$ steps, which are $17$ turns. One can let it run for ten thousand steps, turn the time round, and arrive exactly at $(1000, 0)$ again. With Euler's method, with steps of $\frac{1}{100}$ and no rounding at all, a thousand steps forward and a thousand back lead from $(1, 0)$ to about $(1.105, 0)$.
 
+::live ana-steps/own-swing show=whole
+
 ::drills no-loss
 
 ## The same backwards
@@ -133,6 +143,10 @@ The second program of the beginning used a step that looks the same from both en
 $$\begin{gathered} \tilde p = p + \tfrac h2b(q), \qquad q_1 = q + h\,a(\tilde p), \\ p_1 = \tilde p + \tfrac h2b(q_1) . \end{gathered}$$
 
 It is made of shears, so all we have said is true of it. And there is something new: the step with $-h$ [undoes the step with $h$][^palindrome]. The true motion has this property too. It has a surprising consequence for the error.
+
+:::aloud
+$\tilde p$ | p tilde
+:::
 
 [^palindrome]: Read the three lines from the bottom to the top. Subtracting is adding with $-h$. In the push followed by a drift the order would be reversed.
 
@@ -147,6 +161,11 @@ After the true motion one stands $c\,h^{p+1}$ away from the point where the meth
 :::
 
 So a symmetric step that has the order $1$ at all has at least the order $2$. Leapfrog gets this without asking for the force more than once in each step, since the force at the end of a step is used again at the beginning of the next one.
+
+:::aloud
+$\Phi_h(x)$ | phi h of x
+$\Phi_{-h}(\Phi_h(x)) = x$ | phi minus h of phi h of x is x
+:::
 
 ## What the planet keeps
 

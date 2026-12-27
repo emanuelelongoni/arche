@@ -32,6 +32,11 @@ Let a point $x$ in $\mathbb{R}^d$ move by a linear law $x' = Ax$. After the time
 
 For numbers the two agree. For matrices expand both up to $h^2$.
 
+:::aloud
+$e^{h(A + B)}x$ | e to the h times A plus B, applied to x
+$e^{hA}e^{hB}x$ | e to the h A, times e to the h B, applied to x
+:::
+
 :::pause
 What are the terms with $h^2$ in $e^{hA}e^{hB}$ and in $e^{h(A + B)}$? What is their difference?
 +++
@@ -41,6 +46,10 @@ In the first, $\frac{A^2}{2} + AB + \frac{B^2}{2}$. In the second, $\frac12(A + 
 So everything depends on the *commutator* $[A, B] = AB - BA$. If it is $0$, the order does not matter. If not, one round of taking turns is wrong by about $\frac{h^2}{2}[A, B]$.
 
 And the whole way? As in every calculation in steps, there are $\frac1h$ rounds up to the time $1$. They use up one power of $h$, and what remains is an error of the size of $h$. So with more and shorter turns the two motions become one.
+
+:::aloud
+$[A, B]$ | the commutator of A and B
+:::
 
 :::atom ana.steps.two-motions | The price of taking turns
 Let $A$ and $B$ be real matrices with $d$ rows and $d$ columns, and let $\|\cdot\|$ be the norm of linear maps. For $n \ge 1$
@@ -123,6 +132,8 @@ $DT = 0$, and $TD$ has a single entry $1$, in the second row and the last column
 :::
 
 So the commutator of two motions is itself a motion, and [by taking turns one can go in its direction][^slow]. A car is more complicated, since it cannot turn on the spot. But whoever parks a car by going forwards and backwards with the wheel turned now this way and now that lives on a commutator.
+
+::live ana-steps/own-robot
 
 [^slow]: It is slow. Four moves of size $h$ bring one only $h^2$ to the side. So half the size needs four times as many rounds and twice the total time.
 

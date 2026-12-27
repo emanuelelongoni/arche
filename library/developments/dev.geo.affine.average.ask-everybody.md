@@ -18,7 +18,7 @@ Now they find a coin. It cannot be cut. The equation is the same, but $x, y, z$ 
 
 So let us ask in general. **If a question has a symmetry, must one of its answers have it too?**
 
-:::pause yes
+:::pause no
 The equation $x^2 = 1$ does not change if we replace $x$ by $-x$. Has it an answer that does not change either?
 +++
 No. The answers are $1$ and $-1$, and they are exchanged. The only number that does not change is $0$, and $0$ is no answer.
@@ -63,7 +63,7 @@ $g \in G$ | g in G
 :::pause
 Which of these hypotheses does the coin violate? And $x^2 = 1$?
 +++
-For the coin one cannot divide by $3$, or by $6$. Its answers contain all combinations with *whole* weights that add up to $1$, but $\frac16$ is not whole.
+For the coin one cannot divide by $3$, or by $6$. If debts are allowed, its answers contain all combinations with *whole* weights that add up to $1$, but $\frac16$ is not whole.
 
 For $x^2 = 1$ one can divide by $2$, but the answers $1$ and $-1$ form no flat. Their average is $0$, and this is no answer.
 :::
@@ -95,7 +95,7 @@ In the first part apply an average of such maps to a vector $w$ of $W$.
 In the third part write $v = p(v) + (v - p(v))$.
 +++
 1. Let $p = \sum c_ip_i$ with $\sum c_i = 1$ and all $p_i$ in $X$. It is linear with values in $W$, and $p(w) = \sum c_iw = w$. So $p$ is in $X$. A basis of $W$, completed to a basis of $V$, gives a point: send the added basis vectors to $0$.
-2. The values lie in $W$, since $g$ carries $W$ into itself. For $w$ in $W$ also $g^{-1}w$ is in $W$, so $g\,p(g^{-1}w) = g\,g^{-1}w = w$. And $g$ is linear, so an average of the $p_i$ is sent to the average of the $g * p_i$.
+2. The values lie in $W$, since $g$ carries $W$ into itself. For $w$ in $W$ also $g^{-1}w$ is in $W$, so $g\,p(g^{-1}w) = g\,g^{-1}w = w$. And $g$ is linear, so an average of the $p_i$ is sent to the average of the $g * p_i$. So $G$ acts on $X$ by affine maps, for the identity leaves $p$ alone, and $g * (h * p) = (gh) * p$, because $h^{-1}g^{-1} = (gh)^{-1}$.
 3. Now $p(gv) = g\,p(v)$ for all $g$ and $v$. So $p(v) = 0$ implies $p(gv) = 0$, and $G$ carries $U$ into itself. Always $v = p(v) + (v - p(v))$, with $p(v)$ in $W$ and $p(v - p(v)) = p(v) - p(v) = 0$. If $v = w + u$ is any such sum, then $p(v) = w$. So there is only one.
 :::
 
@@ -150,7 +150,7 @@ In the last step $hg$ runs through all of $G$. So $h(c)$ has the property that o
 
 What have we gained? There are no vector spaces any more. $A$ may be a finite group with $M$ elements. If $M$ and $N$ have no common divisor except $1$, then multiplication by $N$ is a bijection of $A$. For there are whole numbers $k$ and $l$ with $kN + lM = 1$, and so $a = kNa + lMa = N(ka)$ for each $a$, since $Ma = 0$. So one can divide by $N$: multiply by $k$.
 
-Now even subgroups can be points. Let $A$ be a commutative normal subgroup of a group $G$. A *complement* of $A$ is a subgroup $K$ with exactly one element in each coset of $A$. There may be [several of them](/read/dev.grp.products.complements.count-and-conjugacy). Are they conjugate?
+Now even cosets of a subgroup can be points. Let $A$ be a commutative normal subgroup of a group $G$. A *complement* of $A$ is a subgroup $K$ with exactly one element in each coset of $A$. There may be [several of them](/read/dev.grp.products.complements.count-and-conjugacy). Are they conjugate?
 
 :::write conjugate proof | Two complements
 Let $K$ and $K'$ be two complements of the commutative normal subgroup $A$ of $G$. Let $K$ have $N$ elements, and suppose that $a \mapsto a^N$ is a bijection of $A$. (This is multiplication by $N$, if the product of $A$ is written with $+$.) Show that $K' = aKa^{-1}$ for some $a$ in $A$.
@@ -174,8 +174,8 @@ Let $G$ be finite, and let the numbers of elements of $A$ and of $G/A$ have no c
 |---|---|---|
 | places in the plane | vectors | a centre |
 | answers of a linear equation | answers with $0$ on the right | a symmetric answer |
-| linear maps $V \to W$ that keep $W$ | linear maps $V \to W$ that are $0$ on $W$ | an invariant complement |
-| cosets of a complement $K$ | elements of $A$ | a conjugate of $K$ that contains $K'$ |
+| linear maps $V \to W$ that leave each vector of $W$ alone | linear maps $V \to W$ that are $0$ on $W$ | a projection, and the vectors that it sends to $0$ form an invariant complement |
+| cosets of a complement $K$ | elements of $A$ | for $K'$, a coset $aK$, and then $K'$ lies in $aKa^{-1}$ |
 
 ::drills shifts
 
@@ -203,9 +203,9 @@ So if the loaf can be shared fairly among the elements of $G$, then *every* flat
 
 This is worth looking for in other places. Instead of testing a claim on all objects, find one object that maps to all others in a suitable way, and test it there.
 
-It also shows where to go if $G$ is infinite. Then no constant function has the sum $1$, and the shift by $1$ on a line leaves no point alone. But one can ask for shares that are *almost* fair. [For some infinite groups][^mean] there are such shares, and for others there are none.
+It also shows where to go if $G$ is infinite. Then only finitely many elements may get a share other than $0$, and no constant function has the sum $1$. The theorem can fail as well. The whole numbers act on the line by shifts, and the shift by $1$ leaves no point alone. But one can ask for shares that are *almost* fair. [For some infinite groups][^mean] there are such shares, and for others there are none.
 
-[^mean]: *A look ahead.* Give each of the whole numbers $1, \dots, n$ the share $\frac1n$. If one moves all shares by one place, only the two ends change, by $\frac2n$ together. So the whole numbers, which act on the line by shifts, have almost fair shares. In general one asks for more than one shift: for any finite list of elements of the group and any $\varepsilon > 0$, there should be a finite, non-empty set in the group whose equal shares change by less than $\varepsilon$ in all under *each* element of the list. Groups that allow this are called [amenable](/atom/grp.amenable.means).
+[^mean]: *A look ahead.* Give each of the whole numbers $1, \dots, n$ the share $\frac1n$. If one moves all shares by one place, only the two ends change, by $\frac2n$ together. A shift by $k$ places changes at most $|k|$ times as much. So the whole numbers have almost fair shares. In general one asks this for more than one element at once: for any finite list of elements of the group and any $\varepsilon > 0$, there should be a finite, non-empty set in the group whose equal shares change by less than $\varepsilon$ in all under *each* element of the list. Groups that allow this are called [amenable](/atom/grp.amenable.means).
 
 :::recall guess
 Your guess at the beginning:
@@ -244,11 +244,11 @@ For the loaf the shifts are the triples with sum $0$, and those that are not cha
 :::
 
 :::write perpendicular proof | Positive weights are enough
-Let $G$ be a finite group of invertible linear maps of $\mathbb R^n$. An *inner product* $B$ gives each pair of vectors a number $B(v, w)$. It is linear in $v$ and in $w$, one may exchange $v$ and $w$, and $B(v, v) > 0$ for $v \ne 0$. Do the inner products form a flat? Show in any case that there is an inner product with $B(gv, gw) = B(v, w)$ for all $g$ in $G$. So in a suitable sense every finite group of matrices consists of maps that keep lengths and angles.
+Let $n \ge 1$, and let $G$ be a finite group of invertible linear maps of $\mathbb R^n$. An *inner product* $B$ gives each pair of vectors a number $B(v, w)$. It is linear in $v$ and in $w$, one may exchange $v$ and $w$, and $B(v, v) > 0$ for $v \ne 0$. Do the inner products form a flat? Show in any case that there is an inner product with $B(gv, gw) = B(v, w)$ for all $g$ in $G$. So in a suitable sense every finite group of matrices consists of maps that keep lengths and angles.
 +++ hint
 Which averages of inner products are inner products for certain?
 +++
-For $n \ge 1$ they form no flat. For an inner product $B$ also $3B$ is one, and $2 \cdot B + (-1) \cdot 3B = -B$ is an average with weights that add up to $1$, but it is no inner product.
+They form no flat. For an inner product $B$ also $3B$ is one, and $2 \cdot B + (-1) \cdot 3B = -B$ is an average with weights that add up to $1$, but it is no inner product.
 
 But averages with *positive* weights are inner products, since a sum of positive numbers is positive. Our average uses only the weights $\frac1N$. So take any inner product $B_0$, for example the usual one, and let
 $$B(v, w) = \tfrac1N \sum_{g \in G} B_0(gv, gw) .$$

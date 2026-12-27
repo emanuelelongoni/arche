@@ -37,4 +37,4 @@ Without an atom, as far as a search shows: where a walk can settle, what the slo
 
 ## Checked, and not
 
-`check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script. No sentence has been compared with a certificate, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
+`check.mjs` tests by numbers what the pieces and many sentences say. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and the pieces were used by a script. No sentence has been compared with a certificate, and the corrected text waits for its second independent reading. GPT-6.3 Astra reviewed the mathematics at 636960948 (round 1), and its findings were worked in. Safari, Firefox and a real phone were not tried.

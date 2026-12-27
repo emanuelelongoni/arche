@@ -38,7 +38,7 @@ for (const r of [3.1, 3.3, 3.44]) {
   near(y[N], Math.E, 1e-4);
 }
 for (const m of Object.values(X.machines)) for (const f of m) assert(X.factor(f) < 0.9);
-// the pictures lie on the sheet
+// walks of the centre stay on the sheet (other points may fall outside, and the piece says so)
 for (const m of Object.values(X.machines)) {
   let p = [0.5, 0.5];
   for (let i = 0; i < 20000; i++) {

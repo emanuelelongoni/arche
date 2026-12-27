@@ -44,7 +44,7 @@ export function integrate(F, a, y, h) {
 
 /** Moves some maps [a, b, c, d, e, f] from their usual window into the unit square: (x, y) goes to (sx + u, sy + v). */
 const into = (maps, s, u, v) => maps.map(([a, b, c, d, e, f]) => [a, b, c, d, s * e + u - a * u - b * v, s * f + v - c * u - d * v]);
-/** Maps of the unit square, y upwards: x' = ax + by + e, y' = cx + dy + f. */
+/** Maps of the plane; the sheet shows the unit square, y upwards, and some of them send a part of it outside: x' = ax + by + e, y' = cx + dy + f. */
 export const machines = {
   "Three halves": [[0.5, 0, 0, 0.5, 0, 0], [0.5, 0, 0, 0.5, 0.5, 0], [0.5, 0, 0, 0.5, 0.25, 0.5]],
   "Eight thirds": [0, 1, 2].flatMap((i) => [0, 1, 2].filter((j) => i !== 1 || j !== 1).map((j) => [1 / 3, 0, 0, 1 / 3, i / 3, j / 3])),

@@ -132,7 +132,7 @@ export const pieces = {
       S("polyline", { points: pts.map((p) => p.join()).join(" "), class: "thin" }, svg);
       for (const [a, b] of pts) S("circle", { cx: a, cy: b, r: 3.4, class: "now" }, svg);
       const n = settle();
-      says.innerHTML = inline(`$r = ${r.toFixed(3)}$. ${n === 1 ? "The walk settles on one place." : n ? `In the end the walk goes through ${n} places in turn.` : "No loop of up to 64 places."}`);
+      says.innerHTML = inline(`$r = ${r.toFixed(3)}$. ${n === 1 ? "After $3000$ steps the next place is less than $0.00001$ away." : n ? `After $3000$ steps the walk is back within $0.00001$ after ${n} more.` : "After $3000$ steps the walk does not come back within $0.00001$ in $64$ more."}`);
       if (all) chart();
     };
     const chart = () => {
@@ -181,10 +181,10 @@ export const pieces = {
       S("line", { x1: 0, y1: sy(0), x2: 640, y2: sy(0), class: "axis" }, svg);
       walk.slice(-6).forEach((y, i, l) => S("polyline", { points: y.map((v, j) => `${((j / N) * 640).toFixed(1)},${sy(v).toFixed(1)}`).join(" "), class: "guess-line", style: `opacity:${i === l.length - 1 ? 1 : 0.1 + 0.08 * i};stroke-width:${i === l.length - 1 ? 4 : 2}` }, svg));
       const n = walk.length - 1;
-      says.textContent = n ? `After ${n} ${n === 1 ? "step" : "steps"}. The last two guesses differ by at most ${Math.max(...walk[n].map((v, i) => Math.abs(v - walk[n - 1][i]))).toPrecision(3)}.` : "The first guess.";
+      says.textContent = n ? `After ${n} ${n === 1 ? "step" : "steps"}. The largest difference found between the last two guesses is about ${Math.max(...walk[n].map((v, i) => Math.abs(v - walk[n - 1][i]))).toPrecision(3)}.` : "The first guess.";
     };
     box.append(
-      el(`<figcaption>${inline("The time runs from $0$ to $4$. The dark curve is the present guess, the pale ones are those before it.")}</figcaption>`),
+      el(`<figcaption>${inline("The time runs from $0$ to $4$. The dark curve is the present guess, the pale ones are those before it. Each integral is a sum of $300$ narrow strips. A curve that leaves the frame goes on outside it.")}</figcaption>`),
       choice(Object.entries(laws).map(([k, v]) => [k, v[0]]), law, (k) => ((law = k), reset())),
       choice(Object.entries(starts).map(([k, v]) => [k, v[0]]), start, (k) => ((start = k), reset())),
       buttons([["Again", () => go(1)], ["Ten times", () => go(10)], ["Begin again", reset]]),
@@ -293,6 +293,7 @@ export const pieces = {
       el('<p class="quiet">Other machines, with other copies:</p>'),
       choice(Object.keys(X.machines).map((k) => [k, k]), "Three halves", (k) => ((maps = X.machines[k]), wipe(cat))),
     );
+    side.append(el('<p class="quiet">The sheet has 512 dots in each direction, and places are rounded to them. What a machine puts outside the sheet is lost.</p>'));
     box.append(cv, side);
     wipe(cat);
   },

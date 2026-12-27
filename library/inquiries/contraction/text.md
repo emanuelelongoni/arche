@@ -8,9 +8,9 @@ form: chapters
 # Press it again
 @ Where does a walk go?
 
-Take a calculator, set it to radians, type any number, and press the key $\cos$. Press it again. And again. After some twenty presses the first digits stop changing, and after about sixty the display stands still:
+Take a calculator, set it to radians, type any number, and press the key $\cos$. Press it again. And again. After some twenty presses the first digits stop changing, and after about sixty, if the calculator keeps enough digits, the first ten stand still:
 $$0.7390851332$$
-Whoever begins with another number gets the same display. Nobody asked the calculator a question, and it has given an answer. What was the question?
+Whoever begins with another number gets the same ten digits. Nobody asked the calculator a question, and it has given an answer. What was the question?
 
 :::piece bench
 :::
@@ -33,12 +33,12 @@ It seems that a curve that is flat where it meets the diagonal draws the walk in
 ## What the calculator was asked
 
 :::law Where a walk can settle
-Let $T$ be continuous, and let $x_{n+1} = T(x_n)$. If the walk $x_0, x_1, x_2, \dots$ converges to $p$, then $T(p) = p$.
+Let $T$ be continuous, and let $x_{n+1} = T(x_n)$. If the walk $x_0, x_1, x_2, \dots$ converges to a point $p$ where $T$ is defined, then $T(p) = p$.
 :::
 
 *Proof.* As $x_n \to p$ and $T$ is continuous, $T(x_n) \to T(p)$. But $T(x_n)$ is $x_{n+1}$, and this is the same walk without its first place. So it also tends to $p$. A sequence has only one limit, so $T(p) = p$. $\square$
 
-So the calculator was asked to solve the equation $\cos x = x$. In general, *if* a walk settles, it settles on a solution of $T(x) = x$. Such a solution is called a *fixed point* of $T$. No formula gives the fixed point of the cosine. The walk gives as many digits as one likes.
+So the calculator was asked to solve the equation $\cos x = x$. In general, *if* a walk settles, it settles on a solution of $T(x) = x$. Such a solution is called a *fixed point* of $T$. We need no formula for the fixed point of the cosine. The walk gives as many digits as one likes.
 
 Everything hangs on the word "if".
 
@@ -50,11 +50,11 @@ A first answer, however rough. **When does repeating a step lead to a solution?*
 
 Here is an equation that somebody really has to solve. It will be with us to the end.
 
-A comet moves round the sun in an ellipse. It is fast near the sun and slow far away. Johannes Kepler found how the time and the place are related. Measure time by a number $M$ that grows evenly and gains $2\pi$ in each turn. Describe the place by an angle $E$. Then
+A comet moves round the sun in an ellipse. It is fast near the sun and slow far away. Johannes Kepler found how the time and the place are related. Measure time by a number $M$ that grows evenly and gains $2\pi$ in each turn. Describe the place by an angle $E$. Both are $0$ when the comet is nearest to the sun. Then
 $$M = E - e \sin E .$$
-Here $e$ says how long and thin the ellipse is. It lies between $0$, a circle, and $1$. For Mars it is about $0.093$, and for Halley's comet about $0.967$. When one knows $E$, one knows the place: with the sun at the origin and half of the long axis as the unit, it is $\left(\cos E - e,\ \sqrt{1 - e^2}\,\sin E\right)$.
+Here $e$ says how long and thin the ellipse is. It is $0$ for a circle, and always less than $1$. For Mars it is about $0.093$, and for Halley's comet about $0.967$. When one knows $E$, one knows the place: with the sun at the origin, the first axis pointing to the place nearest to the sun, and half of the long axis as the unit, it is $\left(\cos E - e,\ \sqrt{1 - e^2}\,\sin E\right)$.
 
-So from the place one gets the time at once. But one wants the opposite. Tonight it is $M = 1$. *Where is the comet?* One has to solve $1 = E - e \sin E$ for $E$, and there is no way to get $E$ alone on one side.
+So from the place one gets the time at once. But one wants the opposite. Tonight it is $M = 1$. *Where is the comet?* One has to solve $1 = E - e \sin E$ for $E$, and it is hard to see how one could get $E$ alone on one side.
 
 :::try kepler
 Bring Kepler's equation into the form $E = T(E)$, so that one can walk. What do you expect for Mars, and what for the comet?
@@ -122,7 +122,7 @@ $$d(x_n, p) \le \frac{q^n}{1 - q}\, d(x_0, x_1) .$$
 *Proof.* By the last three steps there is at most one fixed point, and each walk crowds together. As $X$ is complete, it converges to some $p$. As $d(Tx_n, Tp) \le q\, d(x_n, p)$, the walk $Tx_n$ converges to $Tp$. But it is the same walk without its first place, so $Tp = p$. All later places are within $\frac{q^n}{1-q}\, d(x_0, x_1)$ of $x_n$, and so their limit $p$ is too. $\square$
 
 :::read R:dev.ana.contract.banach.repeating-a-step | When does repeating a step lead to a solution?
-The same theorem at a slower pace, with a second proof that does not walk at all. Open it if "complete" or "distance" was too quick for you here.
+The same theorem at a slower pace, with a second proof that does not add up the lengths of the steps. Open it if "complete" or "distance" was too quick for you here.
 :::
 
 ## The comet is found
@@ -143,7 +143,7 @@ For the cosine $n \ge \frac{\log\left(10^{-10}(1 - q)\right)}{\log q}$ with $q =
 And how many did it really take? For the cosine only $55$. For the comet at $M = 1$ only $20$, and at $M = 0.1$ it was $64$. The theorem has promised the right thing, and it was far too careful.
 :::
 
-Why was it too careful? The factor $q$ has to be good for *all* pairs, also for those far from the goal. For the comet, $e = 0.967$ is needed only where $\cos E$ is near $1$, that is, near the sun. At $M = 1$ the walk ends at $E = 1.911$, and there the slope of the step is $e \cos E = -0.32$. Near the goal each step cuts the error to a third.
+Why was it too careful? The factor $q$ has to be good for *all* pairs, also for those far from the goal. For the comet, $e = 0.967$ is needed only where $\cos E$ is near $1$ or $-1$, that is, near the two ends of the long axis. At $M = 1$ the walk ends at $E = 1.911$, and there the slope of the step is $e \cos E = -0.32$. Near the goal each step cuts the error to a third.
 
 ## Ask the walk itself
 
@@ -158,7 +158,7 @@ Nothing forbids you to call $x_{n-1}$ the beginning of the walk.
 Apply the estimate of the theorem to the walk that begins at $x_{n-1}$. After one step it is at $x_n$, and $d(x_n, p) \le \frac{q^1}{1-q}\,d(x_{n-1}, x_n)$.
 :::
 
-This is what a program uses in order to know when to stop. For the cosine $\frac{q}{1-q}$ is about $5.3$. So when the display changes by less than $10^{-11}$, ten digits are right.
+This is what a program uses in order to know when to stop. For the cosine $\frac{q}{1-q}$ is about $5.3$. So when the last step was shorter than $10^{-11}$, the error is below $6 \cdot 10^{-11}$. This speaks of the true length of the step. A display that stands still may hide a change in the digits that it does not show.
 
 It is even more useful than it looks. *It does not matter how you came to $x_{n-1}$.* You may have guessed it, or a friend may have told you. Take any $x$ and make one step. Then the length of this step tells you how far you are from the solution, though you do not know the solution:
 $$d(x, p) \le \frac{1}{1 - q}\,d(x, Tx) .$$
@@ -174,14 +174,14 @@ Let $a_n = d(y_n, p)$. What can you say about $a_{n+1}$?
 +++ Ours
 $a_{n+1} \le d(y_{n+1}, Ty_n) + d(Ty_n, Tp) \le \varepsilon + q\,a_n$. So $a_1 \le \varepsilon + q a_0$, and $a_2 \le \varepsilon + q\varepsilon + q^2 a_0$, and so on:
 $$a_n \le \varepsilon\,(1 + q + q^2 + \cdots) + q^n a_0 \le \frac{\varepsilon}{1 - q} + q^n a_0 .$$
-The mistakes do not add up. An old mistake is made smaller by each new step, like everything else.
+An old mistake is made smaller by each new step, like everything else. A single one fades away. If a new one is made in each step, they can add up, but never to more than $\frac{\varepsilon}{1 - q}$ in the long run.
 :::
 
-So a walk by a contraction forgives. If you press a wrong key in the middle, nothing is lost but time. A long calculation of the usual kind is ruined by one slip. This one forgets it.
+So a walk by a contraction forgives. If you press a wrong key in the middle, nothing is lost but time, as long as you stay where the step is a contraction. A long calculation of the usual kind is ruined by one slip. This one forgets it.
 
 The same line of thought answers a question about the comet. The clock is never exactly right. If the time $M$ is wrong by $\delta$, how wrong is the place $E$? Let $T$ and $S$ be two steps, both contractions with the factor $q$, with $d(Tx, Sx) \le \delta$ for all $x$. Let $p$ and $s$ be their fixed points. Then $d(p, s) = d(Tp, Ss) \le d(Tp, Ts) + d(Ts, Ss) \le q\,d(p, s) + \delta$, and so
 $$d(p, s) \le \frac{\delta}{1 - q} .$$
-*A small change of the question changes the answer only a little.* For Mars the factor $\frac1{1-e}$ is $1.1$. For Halley's comet it is about $30$. It must be so. When the comet passes the sun, it is so fast that a small mistake in the time means a large one in the place.
+*A small change of the question changes the answer only a little.* For Mars the factor $\frac1{1-e}$ is $1.1$. For Halley's comet it is about $30$. It must be so. When the comet passes the sun, it is so fast that a small mistake in the time means a large one in the place. In numbers, $M = E - e\sin E$ grows with the slope $1 - e\cos E$, so $E$ grows with $M$ at the rate $\frac1{1 - e\cos E}$, and at $E = 0$ this is just $\frac1{1-e}$.
 
 :::answer 1
 You have a theorem now. **When does repeating a step lead to a solution?** Compare with your first answer. What do you know now that one could not see by pressing keys?
@@ -201,7 +201,7 @@ Put one $x$ alone on one side. There are several $x$ to choose from.
 +++ Ours
 - $x = 1 - x^3$. It is the most natural one, and it does not work.
 - $x(x^2 + 1) = 1$, so $x = \frac1{1 + x^2}$. It works.
-- $x^3 = 1 - x$, so $x = \sqrt[3]{1 - x}$. It works too, a little more slowly.
+- $x^3 = 1 - x$, so $x = \sqrt[3]{1 - x}$. It works too, a little more slowly, if one begins near enough to the solution. From $0$ it only jumps between $0$ and $1$.
 
 There are infinitely many others. One can add the same thing on both sides, and divide by whatever is not zero.
 :::
@@ -246,7 +246,9 @@ has exactly the zeros of $f$ as fixed points. One corrects $x$ by a part of the 
 :::try best
 Find by trial the $m$ for which the walk needs the fewest presses. Then calculate the slope of $T_m$ at $p$, and explain what you have found.
 +++ Ours
-$T_m'(p) = 1 - \frac{f'(p)}m$. This lies between $-1$ and $1$ exactly when $m > \frac{f'(p)}2$. Here $f'(p) = 3p^2 + 1 = 2.397$. So for $m$ below $1.2$ the walk does not settle on $p$, for a large $m$ it is slow, and *the best $m$ is $f'(p)$ itself*. Then the slope is $0$.
+$T_m'(p) = 1 - \frac{f'(p)}m$. For positive $m$ this lies between $-1$ and $1$ exactly when $m > \frac{f'(p)}2$. Here $f'(p) = 3p^2 + 1 = 2.397$, and half of it is $1.198$. If $m$ is smaller, the solution pushes the walk away. If $m$ is larger, it draws in every walk that begins near enough, but slowly when $m$ is large. *Near the solution the best $m$ is $f'(p)$ itself*, for then the slope is $0$.
+
+For one single start another $m$ can be quicker by luck. With $m = \frac1{1-p}$ the walk from $1$ arrives in one step.
 :::
 
 So the best step is $x - \frac{f(x)}{f'(p)}$. It is a nice discovery, with one flaw. To know $f'(p)$ one would have to know $p$, and then one would not need a walk.
@@ -262,7 +264,7 @@ $$N(x) = x - \frac{f(x)}{f'(x)} .$$
 
 This is *Newton's method*. One usually meets it with a picture: replace the curve by its tangent, and go to where the tangent is zero. Here it came out of the wish for a flat step. Is it really flat?
 $$N'(x) = 1 - \frac{f'(x)^2 - f(x) f''(x)}{f'(x)^2} = \frac{f(x) f''(x)}{f'(x)^2}, \qquad N'(p) = 0,$$
-if $f'(p) \neq 0$ and $f$ has a second derivative. By the last theorem the walk converges if it begins near enough. But something better is true. If the slope is $0$, the factor $q$ gets better and better on the way.
+if $f'(p) \neq 0$ and $f$ has a continuous second derivative. By the last theorem the walk converges if it begins near enough. But something better is true. If the slope is $0$, the factor $q$ gets better and better on the way.
 
 :::law Newton's method
 Let $f$ have a continuous second derivative near $p$, with $f(p) = 0$ and $f'(p) \ne 0$. Then there is a constant $C$ such that for all $x$ near $p$
@@ -273,16 +275,16 @@ $$|N(x) - p| \le C\,|x - p|^2 .$$
 $$N(x) - p = \frac{f''(t)}{2 f'(x)}\,(x - p)^2 .$$
 Near $p$ the fraction is bounded by some $C$. $\square$
 
-An error of $0.001$ becomes one of about $0.000001$, and then of $0.000000000001$. *The number of correct digits doubles in each step.* From $x = 1$ the walk for $x^3 + x = 1$ goes
+An error of $0.001$ becomes one of about $0.000001$, and then of $0.000000000001$. *Near the solution, each step gives about twice as many correct digits, or more.* From $x = 1$ the walk for $x^3 + x = 1$ goes
 $$1,\quad 0.75,\quad 0.6860,\quad 0.682340,\quad 0.68232780395,\quad 0.6823278038280194,$$
 and $\frac1{1+x^2}$ would need about eighty steps for this. For the square root of $2$, with $f(x) = x^2 - 2$, Newton's step is $\frac12\left(x + \frac2x\right)$, the quick one on our bench.
 
 :::try exact
-For the square root one can see the squaring exactly. Let $u = \frac{x - \sqrt2}{x + \sqrt2}$, and let $u'$ be the same for $x' = \frac12\left(x + \frac2x\right)$. Show that $u' = u^2$. For which starts does the walk go to $\sqrt2$?
+For the square root one can see the squaring exactly. Let $x$ be neither $0$ nor $-\sqrt2$. Let $u = \frac{x - \sqrt2}{x + \sqrt2}$, and let $u'$ be the same for $x' = \frac12\left(x + \frac2x\right)$. Show that $u' = u^2$. For which starts does the walk go to $\sqrt2$?
 +++ Ours
 $x' - \sqrt2 = \frac{x^2 + 2 - 2\sqrt2\,x}{2x} = \frac{(x - \sqrt2)^2}{2x}$, and in the same way $x' + \sqrt2 = \frac{(x + \sqrt2)^2}{2x}$. The quotient is $u^2$.
 
-So after $n$ steps $u_n = u_0^{2^n}$. The walk goes to $\sqrt2$ when $u_n \to 0$, so when $|u_0| < 1$. This says that $x$ is nearer to $\sqrt2$ than to $-\sqrt2$, that is, $x > 0$. For $x < 0$ it goes to $-\sqrt2$, and from $0$ one cannot take a step.
+So after $n$ steps $u_n = u_0^{2^n}$. The walk goes to $\sqrt2$ when $u_n \to 0$, so when $|u_0| < 1$. This says that $x$ is nearer to $\sqrt2$ than to $-\sqrt2$, that is, $x > 0$. For $x < 0$ it goes to $-\sqrt2$, which is itself a fixed point, and from $0$ one cannot take a step.
 
 Behind the mean of $x$ and $\frac2x$ there is hidden the simplest of all steps, squaring.
 :::
@@ -340,7 +342,7 @@ $\sin^2 x = x^2 - \frac{x^4}3 + \cdots$. So what is $\frac1{\sin^2 x} - \frac1{x
 $$\frac1{\sin^2x} - \frac1{x^2} = \frac{x^2 - \sin^2 x}{x^2\sin^2x} = \frac{\frac{x^4}3 - \cdots}{x^4 - \cdots} \to \frac13 \quad \text{as } x \to 0 .$$
 As $x_n \to 0$, the number $\frac1{x_n^2}$ grows in each step by an amount that tends to $\frac13$. So the average growth over $n$ steps tends to $\frac13$ as well: $\frac1n \cdot \frac1{x_n^2} \to \frac13$. (The starting value $\frac1{x_0^2}$, divided by $n$, does not matter.) So
 $$x_n \sqrt n \to \sqrt3, \qquad x_n \approx \sqrt{\tfrac3n} .$$
-For $n = 1000$ this is $0.0548$, and we had $0.0546$. The limit does not depend on where one begins, as long as $\sin x_0$ is not $0$. (For a negative $x_0$ the sign is reversed.)
+For $n = 1000$ this is $0.0548$, and we had $0.0546$. The limit does not depend on where one begins, as long as $\sin x_0$ is not $0$. (If $\sin x_0$ is negative, the sign is reversed.)
 :::
 
 For ten digits one would have to press $\sin$ more than $10^{20}$ times. With the cosine it was $55$. *A factor below $1$ is worth more than any theorem of mere existence.*
@@ -359,11 +361,13 @@ Up to $r = 3$ the slope at $p$ is at least $-1$. *Move $r$ slowly beyond $3$.* W
 +++ A hint
 If $a$ and $b$ are the two places, then $b = ra(1-a)$ and $a = rb(1-b)$. Subtract the two equations and divide by $a - b$. Then add them.
 +++ Ours
-The walk no longer settles on one place. It jumps between two.
+The walk no longer settles on one place. For $r$ a little above $3$ it comes closer and closer to jumping between two. (Only a walk that meets $p$ or $0$ exactly stays there.)
 
 Subtracting: $b - a = r(a - b)(1 - a - b)$, so $1 - a - b = -\frac1r$ and $a + b = \frac{r+1}r$. Adding: $a + b = r(a + b) - r(a^2 + b^2)$. With $a^2 + b^2 = (a+b)^2 - 2ab$ this gives $ab = \frac{r+1}{r^2}$. So $a$ and $b$ are the zeros of
 $$x^2 - \frac{r+1}r\,x + \frac{r+1}{r^2} .$$
 There are two different real ones exactly when $\frac{(r+1)^2}{r^2} > \frac{4(r+1)}{r^2}$, that is, when $r + 1 > 4$. *The pair is born at the moment when the fixed point lets go*, at $r = 3$.
+
+Conversely, the two zeros do change places. If $a$ is one of them, then $ra^2 = (r+1)a - \frac{r+1}r$, so $T(a) = ra - ra^2 = \frac{r+1}r - a$, and that is the other one.
 :::
 
 If one makes *two* steps at a time, then $a$ and $b$ are fixed points of the double step. So the theorem on slopes applies to it. By the chain rule the slope of the double step at $a$ is $T'(b)\,T'(a) = r^2(1 - 2a)(1 - 2b)$. With the sum and the product from above it is $4 + 2r - r^2$. Its size is less than $1$ for $3 < r < 1 + \sqrt6 = 3.449\dots$ For these $r$ the pair draws in the walks that begin near it. After that it lets go in its turn, and there are four places, and then eight. *On trust:* the doublings come faster and faster, and end at $r = 3.5699\dots$ Beyond this there are $r$ for which the walk never comes to rest and never repeats itself.
@@ -371,9 +375,9 @@ If one makes *two* steps at a time, then $a$ and $b$ are fixed points of the dou
 :::try cot
 There is a walk of this kind that one can understand completely. Newton's method for $x^2 + 1 = 0$ looks for a zero that does not exist among the real numbers. The step is $\frac12\left(x - \frac1x\right)$. Put $x = \cot\theta$. What does the step do to $\theta$?
 +++ Ours
-$\frac12\left(\cot\theta - \tan\theta\right) = \frac{\cos^2\theta - \sin^2\theta}{2\sin\theta\cos\theta} = \cot 2\theta$. It *doubles the angle*. Two walkers who start with angles that differ by a millionth of a degree are, after some twenty-seven steps, in quite different places. Each step doubles the ignorance. The contraction forgets where one began, and this walk magnifies it.
+$\frac12\left(\cot\theta - \tan\theta\right) = \frac{\cos^2\theta - \sin^2\theta}{2\sin\theta\cos\theta} = \cot 2\theta$. It *doubles the angle*, for as long as one can take a step. (From $x = 1$, an angle of $45$ degrees, one comes to $0$ and cannot go on.) Two walkers who start with angles that differ by a millionth of a degree are, after some twenty-seven steps, in quite different places. Each step doubles the ignorance. The contraction forgets where one began, and this walk magnifies it.
 
-It cannot settle, for if it did, then by the first theorem on where a walk can settle, its limit would solve $x^2 = -1$. (The step is not continuous at $0$. But near $0$ it leads far away, so it cannot settle there either.)
+A walk that goes on for ever cannot settle, for if it did, then by the first theorem on where a walk can settle, its limit would solve $x^2 = -1$. (The step is not continuous at $0$. But near $0$ it leads far away, so it cannot settle there either.)
 :::
 
 ## Two steps at a time
@@ -401,7 +405,7 @@ The cosine on the whole line is an example. It has the slope $1$ in places. But 
 
 A law of nature seldom says where something is. It says how it changes. The simplest such law: *something grows at a speed equal to its own size*,
 $$y'(t) = y(t), \qquad y(0) = 1 .$$
-The unknown is not a number here. It is a whole function, the future of $y$. Does the law, together with the present, determine the future? You may know the solution $e^t$. Forget it for a moment. Could there be another one? And what about a law whose solution nobody can write down?
+The unknown is not a number here. It is a whole function, the future of $y$. Does the law, together with the present, determine the future? You may know the solution $e^t$. Forget it for a moment. Could there be another one? And what about a law for whose solution we have no formula?
 
 ## Make a step
 
@@ -451,9 +455,9 @@ Compare $Ty$ and $Tz$ for two functions $y$ and $z$. What must one know about $F
 +++ A hint
 $|Ty(t) - Tz(t)| \le \int_0^t |F(s, y(s)) - F(s, z(s))|\,ds$. You want to have $|y(s) - z(s)|$ under the integral.
 +++ Ours
-One needs a number $L$ with $|F(t, y) - F(t, z)| \le L\,|y - z|$ for all $t$, $y$, $z$. Two things in different places may have different speeds, but only in proportion to how far apart they are. Then
+It is enough to have a number $L$ with $|F(t, y) - F(t, z)| \le L\,|y - z|$ for all $t$, $y$, $z$. Two things in different places may have different speeds, but only in proportion to how far apart they are. Then
 $$|Ty(t) - Tz(t)| \le \int_0^t L\,|y(s) - z(s)|\,ds \le L\,t\,d(y, z) \le Lb\,d(y,z) .$$
-So $T$ is a contraction with the factor $Lb$, if $b < \frac1L$. For a short time there is exactly one future.
+So $T$ is a contraction with the factor $Lb$, if $Lb < 1$. For a short time there is exactly one future.
 :::
 
 Only for a short time? One could start again at the end of it, with the place that one has reached. But there is a more beautiful way. Do not estimate too early.
@@ -480,7 +484,7 @@ Consider the law $y' = 3y^{2/3}$ with $y(0) = 0$. (Here $y^{2/3}$ means $\left(\
 +++ Ours
 $(t^3)' = 3t^2 = 3(t^3)^{2/3}$, so both are solutions. The law is continuous. But near $0$ there is no $L$: $\frac{3h^{2/3} - 0}{h - 0} = \frac3{\sqrt[3]h}$ is as large as you like for small $h$.
 
-There are infinitely many futures. For each $c \ge 0$ one can stay at $0$ until the time $c$ and then go off with $(t - c)^3$. The law does not say when to leave. And the walk? From $y_0 = 0$ it stays at $0$. From a small positive start it is led to $t^3$. So here it does matter where one begins.
+There are infinitely many futures. For each $c \ge 0$ one can stay at $0$ until the time $c$ and then go off with $(t - c)^3$. The law does not say when to leave. And the walk? From $y_0 = 0$ it stays at $0$. From a positive constant it is led to $t^3$. For from $c\,t^a$ the step makes $\frac{3}{a'}c^{2/3}\,t^{a'}$ with $a' = 1 + \frac23a$. The exponents go to $3$, since each step cuts their distance from $3$ to two thirds. The factors go to $1$, since each step cuts their logarithm to two thirds and adds $\log\frac3{a'}$, which tends to $0$. So here it does matter where one begins.
 :::
 
 :::read R:dev.ana.contract.picard.one-future | When does a law of change fix the future?
@@ -507,6 +511,7 @@ One must say what a point is, what the distance between two pictures is, that th
 
 **The step.** Let $f_1, f_2, f_3$ be the three maps of the plane that make the copies, each a shrinking by $\frac12$ and a shift. Then
 $$T(A) = f_1(A) \cup f_2(A) \cup f_3(A) .$$
+This is a picture again. A continuous map sends a bounded closed set to a bounded closed set, and three such sets together are one too.
 
 **The distance.** When are two pictures close to each other?
 
@@ -517,7 +522,7 @@ Two pictures should look alike from a few steps away. So each black point of the
 +++ Ours
 With the first idea two sets that have a single point in common would be at the distance $0$.
 
-Better: let $d(A, B)$ be the smallest number $r$ such that each point of $A$ has a point of $B$ at a distance of at most $r$, *and* each point of $B$ has a point of $A$ at a distance of at most $r$. Both halves are needed, for a single dot in $B$ is near to $B$, but $B$ is not near to the dot.
+Better: let $d(A, B)$ be the smallest number $r$ such that each point of $A$ has a point of $B$ at a distance of at most $r$, *and* each point of $B$ has a point of $A$ at a distance of at most $r$. Both halves are needed, for a single dot in $B$ is near to $B$, but $B$ need not be near to the dot. (There is a smallest such $r$. How far $a$ is from the nearest point of $B$ changes continuously with $a$, so it has a largest value on the bounded closed set $A$, and the same holds the other way round.)
 
 If $d(A, B) = 0$, each point of $A$ is a limit of points of $B$, and as $B$ is closed, it belongs to $B$. In the same way $B$ is contained in $A$. And a detour is not shorter: go from $a$ to a near $b$, and from there to a near $c$.
 :::
@@ -530,14 +535,14 @@ Let $r = d(A, B)$. A point of $T(A)$ has the form $f_i(a)$. There is a $b$ in $B
 
 **No gaps.** This is the only part where one has to work a little. We need it only for our walk $A_0,\ A_1 = T(A_0),\ A_2, \dots$, with $d(A_n, A_{n+1}) \le q^n c$. Let $r_n = \frac{q^n c}{1-q}$ be the bound for the rest of the way. So $d(A_n, A_m) \le r_n$ for all $m \ge n$.
 
-*Proof that it settles.* Let $U_n$ be the union of all $A_m$ with $m \ge n$, together with all limits of its points. The sets $U_1 \supseteq U_2 \supseteq U_3 \supseteq \dots$ are closed and not empty. They are bounded, because every point of $U_n$ is within $r_n$ of a point of $A_n$. Let $K$ be what they all have in common. We claim $d(A_n, K) \le r_n$.
+*Proof that it settles.* Let $U_n$ be the union of all $A_m$ with $m \ge n$, together with all limits of its points. The sets $U_1 \supseteq U_2 \supseteq U_3 \supseteq \dots$ are closed and not empty. They are bounded, because every point of $U_n$ is within $r_n$ of a point of $A_n$. For a point of some $A_m$ this is the bound above, and it passes to limits, because $A_n$ is bounded and closed. Let $K$ be what they all have in common. We claim $d(A_n, K) \le r_n$.
 
 Each point of $K$ belongs to $U_n$, so it is within $r_n$ of $A_n$. Conversely, let $x$ be a point of $A_n$. For each $m \ge n$ there is a point $x_m$ in $A_m$ within $r_n$ of $x$. The $x_m$ are bounded, so a part of them converges to some $y$, which is also within $r_n$ of $x$. For each $k$, the $x_m$ with $m \ge k$ lie in $U_k$, so $y$ lies in $U_k$. So $y$ belongs to $K$. In particular $K$ is not empty. It is closed and bounded, so it is a point of our space. And $r_n \to 0$. $\square$
 
 That $K$ is a fixed point, and the only one, now follows as before: $d(T(A_n), T(K)) \le q\,d(A_n, K) \to 0$, so $A_{n+1}$ converges to $T(K)$ and to $K$.
 
 :::law Hutchinson's theorem
-Let $f_1, \dots, f_k$ be maps of the plane that shrink all distances at least by a factor $q < 1$. Then there is exactly one bounded closed set $K$, not empty, with
+Let $f_1, \dots, f_k$ be one or more maps of the plane that shrink all distances at least by a factor $q < 1$. Then there is exactly one bounded closed set $K$, not empty, with
 $$K = f_1(K) \cup \dots \cup f_k(K) .$$
 From every bounded closed set $A$ that is not empty, the walk $A, T(A), T^2(A), \dots$ converges to $K$.
 :::
@@ -553,9 +558,9 @@ Why does the dust fall on the picture $K$, though the point began anywhere?
 +++ A hint
 How far is $f_i(x)$ from $K$, if $x$ is at the distance $s$ from it?
 +++ Ours
-Let $y$ be a point of $K$ at the distance $s$ from $x$. Then $f_i(y)$ belongs to $f_i(K)$, so to $K$, and it is within $qs$ of $f_i(x)$. *Whichever* map is chosen, the distance from $K$ is multiplied by at most $q$. After ten steps it is less than a thousandth, for $q = \frac12$, and the eye sees the point on $K$.
+Let $y$ be a point of $K$ at the distance $s$ from $x$. Then $f_i(y)$ belongs to $f_i(K)$, so to $K$, and it is within $qs$ of $f_i(x)$. *Whichever* map is chosen, the distance from $K$ is multiplied by at most $q$. After ten steps it is less than a thousandth of what it was, for $q = \frac12$. If the point began on the sheet, the eye now sees it on $K$.
 
-That the dust comes near *every* point of $K$ needs chance, and not just any order of choices. *On trust:* if the choices are independent and each map has a positive chance, this happens with probability $1$.
+Whether the dust comes near *every* point of $K$ depends on the order of the choices. If one takes the same map for ever, the point only runs to one place. *On trust:* if the choices are independent, and each map has a positive chance that is the same in every step, the dust comes near every point of $K$ with probability $1$.
 :::
 
 ## The question backwards
@@ -588,7 +593,7 @@ For each of these problems one has to choose a space, a distance and a step. Ope
 +++ A hint
 Look at the error in the form $1 - ax$.
 +++ Ours
-$1 - aT(x) = 1 - 2ax + a^2x^2 = (1 - ax)^2$. So the error $1 - ax$ is squared in each step. The walk goes to $\frac1a$ exactly when $|1 - ax_0| < 1$, that is, $0 < x_0 < \frac2a$. (For $x_0 = 0$ or $\frac2a$ it goes to $0$, and otherwise it runs away.) The number of correct digits doubles each time. It is Newton's method for $f(x) = \frac1x - a$, and one never has to divide.
+$1 - aT(x) = 1 - 2ax + a^2x^2 = (1 - ax)^2$. So the error $1 - ax$ is squared in each step. The walk goes to $\frac1a$ exactly when $|1 - ax_0| < 1$, that is, $0 < x_0 < \frac2a$. (For $x_0 = 0$ or $\frac2a$ it goes to $0$, and otherwise it runs away.) And $1 - ax$ is the error of $x$ as a share of $\frac1a$, so the number of correct digits doubles each time. For $x \ne 0$ it is Newton's method for $f(x) = \frac1x - a$, and one never has to divide.
 :::
 
 :::try matrix
@@ -600,7 +605,7 @@ The points are $x = (x_1, \dots, x_n)$, and the right side is the step. Which di
 +++ Ours
 Let $d(x, y)$ be the largest of the $|x_i - y_i|$. With this distance the space of all $n$-tuples is complete, because each coordinate is. The $i$-th coordinate of $Tx - Ty$ is $a_{i1}(x_1 - y_1) + \dots + a_{in}(x_n - y_n)$, and in size this is at most $(|a_{i1}| + \dots + |a_{in}|)\,d(x, y) \le q\,d(x, y)$. So $T$ is a contraction, and Banach's theorem gives the rest. It also gives a way to compute the solution.
 
-The condition depends on the distance. If the sums of the *columns* are at most $q$, one takes $|x_1 - y_1| + \dots + |x_n - y_n|$ in its place.
+The condition depends on the distance. If the sizes $|a_{ij}|$ add up to at most $q$ in each *column*, one takes $|x_1 - y_1| + \dots + |x_n - y_n|$ in its place.
 :::
 
 :::try pages
@@ -616,13 +621,13 @@ The circle, "important is what the important link to", is a definition after all
 :::
 
 :::try implicit
-**A curve that nobody can write down.** The equation $y + \frac12\sin(xy) = x$ is to define $y$ as a function of $x$, for $-1 \le x \le 1$. Show that for each such $x$ there is exactly one $y$, and that $y$ depends continuously on $x$.
+**A curve without a formula at hand.** The equation $y + \frac12\sin(xy) = x$ is to define $y$ as a function of $x$, for $-1 \le x \le 1$. Show that for each such $x$ there is exactly one $y$, and that $y$ depends continuously on $x$.
 +++ A hint
 For a fixed $x$ this is Kepler's equation in disguise. For the second part remember how the comet depends on the clock.
 +++ Ours
 For a fixed $x$ let $T_x(y) = x - \frac12\sin(xy)$. By the mean value theorem $|T_x(y) - T_x(z)| \le \frac12|x|\,|y - z| \le \frac12|y - z|$. So there is exactly one $y = y(x)$.
 
-Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ only at $s = y(x')$. It is at most $|x - x'| + \frac12|x - x'|\,|s|$, and $|s| \le |x'| + \frac12 \le \frac32$. So it is at most $\frac74|x - x'|$. As with the comet, $|y(x) - y(x')| \le \frac12|y(x) - y(x')| + \frac74|x - x'|$, and so $|y(x) - y(x')| \le \frac72|x - x'|$. The function is continuous. Nobody has a formula for it, and we did not need one.
+Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ only at $s = y(x')$. It is at most $|x - x'| + \frac12|x - x'|\,|s|$, and $|s| \le |x'| + \frac12 \le \frac32$. So it is at most $\frac74|x - x'|$. As with the comet, $|y(x) - y(x')| \le \frac12|y(x) - y(x')| + \frac74|x - x'|$, and so $|y(x) - y(x')| \le \frac72|x - x'|$. The function is continuous. We did not need a formula for it.
 :::
 
 ## Still open
@@ -641,18 +646,18 @@ Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ onl
 :::
 
 :::ours
-**Our answer.** If a walk settles, and the step is continuous, it settles on a solution. It is sure to settle if the step brings any two points closer by one common factor below $1$, and if nothing is missing from the space. Then there is exactly one solution, every start leads to it, and the length of the last step says how far one still is. Mistakes on the way are forgotten.
+**Our answer.** If a walk settles on a place where the step is defined and continuous, that place is a solution. It is sure to settle if the step brings any two points closer by one common factor below $1$, and if nothing is missing from the space. Then there is exactly one solution, every start leads to it, and the length of the last step says how far one still is. A single mistake on the way is forgotten, and small ones in every step do only limited harm.
 
-One seldom has such a step from the beginning, and one makes it. One can choose another form of the equation, correct with a better slope, make several steps at a time, stay in a smaller part of the space, or measure the distance in another way. If the slope at the solution is $0$, the number of correct digits doubles.
+One seldom has such a step from the beginning, and one makes it. One can choose another form of the equation, correct with a better slope, make several steps at a time, stay in a smaller part of the space, or measure the distance in another way. With Newton's method, near a zero where the slope is not $0$, each step gives about twice as many correct digits.
 
-Without the common factor, on a bounded closed interval, the walk still arrives, but nobody can say when. Without room to come closer, it may jump between several places, or never come to rest.
+If any two points come closer, but without a common factor, the walk still arrives on a bounded closed interval. How fast, this alone does not say. Where the step does not bring points closer, a walk may jump between several places, or never come to rest.
 
 And a point need not be a number. If it is a function, the theorem says that a law has one future. If it is a picture, it says that there is exactly one picture made of these copies of itself.
 :::
 
 :::found
 - Where a walk can settle, and when it must
-- How far one still is, and why mistakes are forgotten
+- How far one still is, and why a mistake is forgotten
 - Kepler's equation, solved for every time
 - What the slope at a fixed point decides
 - Newton's method, found as the flattest step, and why the digits double

@@ -38,4 +38,22 @@ theorem who_stays :
   simp only [fixed_iff]
   decide
 
+theorem where_fermat_stops :
+    (∀ z : G, (7 : G) ∣ (z + 1)^7 - (z^7 + 1)) ∧
+    (∀ z : G, Stays z → Stays (z + 1)) ∧
+    (∀ n : ℕ, Stays n) ∧
+    (∀ n : ℕ, (n : G) ≠ ⟨0,1⟩ ∧ (n : G) ≠ ⟨2,1⟩) ∧
+    (⟨0,1⟩ : G)^7 = -⟨0,1⟩ ∧ ¬ Stays ⟨0,1⟩ ∧ ¬ (∀ z, Stays z) := by
+  have bad : ¬ Stays ⟨0,1⟩ := by rw [fixed_iff]; decide
+  refine ⟨?_, ?_, ?_, ?_, by decide, bad, fun h => bad (h _)⟩
+  · intro z
+    change (↑(7 : ℕ) : G) ∣ _
+    rw [← cl_eq, map_pow, map_add, map_add, map_pow, map_one, add_pow_char, one_pow]
+  · intro z
+    simp [fixed_iff]
+  · intro n
+    simp [fixed_iff]
+  · intro n
+    constructor <;> intro h <;> have e := congrArg (fun x : G => x.im) h <;> simp at e
+
 end Arche.Lessons.Astra.ClaimsDevRingGaussPowerMirrorBySeven2.Mirror

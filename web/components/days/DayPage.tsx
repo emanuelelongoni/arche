@@ -91,7 +91,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   const at = home ? today : date;
   useEffect(() => {
     const look = () => tell(location.hash === STORY);
-    if (early.current) tell(true);
+    if (early.current || location.hash === STORY) tell(true);
     window.addEventListener("popstate", look);
     return () => window.removeEventListener("popstate", look);
   }, []);

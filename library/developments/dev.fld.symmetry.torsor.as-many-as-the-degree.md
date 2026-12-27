@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-many-enough" of the inquiry "symmetric-extension" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.symmetry.torsor.as-many-as-the-degree/checks/
 mathematics: dev.fld.symmetry.torsor.as-many-as-the-degree/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.embeddings.normal, capability: apply}
   - {atom: fld.embeddings.separable, capability: apply}
@@ -25,6 +26,8 @@ The number is $a=2\cos40^\circ$, up to rounding. By a formula for the cosine, $(
 
 The three numbers are the roots of $X^3-3X+1$, which is irreducible over $\mathbb{Q}$. So there is an automorphism of $\mathbb{Q}(a)$ that sends $a$ to $a^2-2$. This field of real numbers has a hidden movement in it, which returns after three steps.
 
+::live fld-symmetry/doubling
+
 The field $\mathbb{Q}(\sqrt[3]2)$ has degree $3$ too. But its only automorphism is the identity.
 
 :::write guess line
@@ -40,6 +43,11 @@ Let $L/K$ be a finite extension and $G=\operatorname{Aut}(L/K)$ the group of its
 [^embeddings]: Let $\Omega$ be a field that contains $K$ and is so large that the minimal polynomials over $K$ of the elements of $L$ split over it. Then there is at least one embedding of $L$ into $\Omega$ over $K$, and there are at most $[L:K]$. [In how many ways does a field embed?](/read/dev.fld.embeddings.count.consistent-choices)
 
 Let $S$ be the set of the embeddings $x:L\to\Omega$ over $K$, with $\Omega$ large enough. If $g$ is an automorphism and $x$ an embedding, one can first move $L$ in itself and then embed it. This gives a new embedding. We write $g\cdot x=x\circ g^{-1}$, and so $G$ [acts][^inverse] on $S$.
+
+:::aloud
+$g\cdot x$ | g acting on x
+$x\circ g^{-1}$ | x after g inverse
+:::
 
 [^inverse]: With $x\circ g$ instead, $gh$ would act as first $g$, then $h$, in the wrong order. The inverse repairs this.
 
@@ -62,11 +70,17 @@ Here is what the field of $\sqrt[3]2$ lacks. It has three embeddings, but they a
 
 ::drills places
 
+::live fld-embeddings/places show=symmetries
+
 ## Three numbers in a row
 
 We now have
 
 $$|G|\;\le\;|S|\;\le\;[L:K] .$$
+
+:::aloud
+$|G|$ | the number of elements of G
+:::
 
 There are two reasons why a field may have too few symmetries, one for each sign $\le$. And we know both of them.
 

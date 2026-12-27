@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-do-roots-coincide" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.perfect.roots-coincide/checks/
 mathematics: dev.fld.embeddings.perfect.roots-coincide/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.embeddings.count, capability: apply}
   - {atom: fld.embeddings.separable, capability: apply}
@@ -45,6 +46,11 @@ $$f'=c_1+2c_2X+\dots+nc_nX^{n-1},$$
 where $kc$ means $c+c+\dots+c$ with $k$ summands.
 :::
 
+:::aloud
+$f'$ | f prime
+$f'(r)$ | f prime of r
+:::
+
 The rules $(f+g)'=f'+g'$ and $(fg)'=f'g+fg'$ hold too. For powers of $X$ one [checks them][^product] by counting. Every polynomial is a sum of such powers with constant factors, and both sides of the rules respect this.
 
 [^product]: $X^iX^j=X^{i+j}$, and $(i+j)X^{i+j-1}=iX^{i-1}X^j+X^i\,jX^{j-1}$.
@@ -58,6 +64,8 @@ The square $(X-r)^2$ divides $f$ exactly if $X-r$ divides $h$, that is, if $h(r)
 :::
 
 So the multiple roots of a polynomial $f\ne0$ are the common roots of $f$ and $f'$, in every field. And this has a consequence that no graph shows. There is a common root in some larger field exactly if $f$ and $f'$ have a common factor over $K$ that is not constant. And [common factors][^common] can be found by division, without leaving $K$. So one can find out whether $f$ has a multiple root *anywhere*, in any extension, and never see a root.
+
+::live fld-embeddings/shared-factor
 
 [^common]: If $f'=0$, then $f$ itself is the common factor. Otherwise divide $f$ by $f'$, then $f'$ by the remainder, and so on, as with whole numbers. If the last divisor is a constant, one can write $uf+vf'=1$ with polynomials $u,v$ over $K$, and then no field contains a common root. If it is not constant, it has a root in [some extension](/atom/ring.splitting.root). [The statement](/atom/ring.multiple.coprime)
 

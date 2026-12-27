@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: All equations at once
+  ask: 'An algebraic element $a$ satisfies infinitely many equations over $K$. Why are they all consequences of a single one?'
+  say: 'Among the polynomials over $K$ other than $0$ that vanish at $a$ take a monic one of least degree, $m$. Divide any other one by it. The
+    remainder vanishes at $a$ too and has smaller degree, so it is $0$. So the polynomials that vanish at $a$ are the multiples of $m$.'
+- part: 'What does it generate?'
+  ask: 'One only adds and multiplies, starting from $K$ and an algebraic $a$. Why can one divide in the result?'
+  say: 'With the minimal polynomial, of degree $n$, all higher powers fold back onto $1,a,\dots,a^{n-1}$, and these are a basis of $K[a]$. So $K[a]$
+    is a ring inside a field, of finite dimension over $K$. In such a ring multiplication by an element other than $0$ reaches everything, also $1$.'
+- part: Four ways to be the shortest
+  ask: 'You have a monic polynomial $p$ over $K$ with $p(a)=0$. How can you find out whether it is the shortest, if you cannot factor it?'
+  say: 'Look at the field instead: $p$ is the minimal polynomial exactly if its degree is $[K(a):K]$. The other tests are that no polynomial over $K$
+    of smaller degree except $0$ vanishes at $a$, that $p$ divides all that vanish at $a$, and that $p$ is irreducible over $K$.'
+- part: It depends on who is looking
+  ask: 'What can happen to the minimal polynomial of $a$ if the small field $K$ is replaced by a larger one, $M$?'
+  say: 'The old equation is still an equation over $M$. So the new minimal polynomial divides the old one, and the degree stays the same or falls. It
+    need not fall to a divisor: for a cube root of $2$ that is not real, it falls from $3$ to $2$ if the real one is added to $\mathbb{Q}$.'
+- part: When nothing folds back
+  ask: 'What becomes of $K[a]$ and $K(a)$ if $a$ satisfies no equation over $K$ except $0=0$?'
+  say: 'Different polynomials have different values at $a$, so $K[a]$ is a copy of the polynomials $K[X]$. It has infinite dimension, and it is not a
+    field, for $\frac1a$ is missing. $K(a)$ is a copy of the field of fractions of polynomials.'
+- part: Rings on the way
+  ask: 'How can one recognise an algebraic extension $L/K$ without speaking of a polynomial?'
+  say: 'It is algebraic exactly if every ring between $K$ and $L$ is a field. One looks at one element at a time: $K[a]$ is a field if $a$ is
+    algebraic over $K$, and not if $a$ is transcendental.'

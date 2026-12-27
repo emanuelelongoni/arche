@@ -1,0 +1,46 @@
+.eight {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.eight button {
+  padding: 4px;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.eight button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.eight [aria-pressed="true"] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+.eight [data-gone] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.eight [data-gone] svg {
+  opacity: 0.32;
+}
+.eight svg {
+  display: block;
+  width: 100%;
+}
+.eight path {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+}
+.eight circle {
+  fill: var(--ink-3);
+}
+.eight [data-root="0"] {
+  fill: var(--canopy);
+}
+.eight [data-root="1"] {
+  fill: var(--air-2);
+  stroke: var(--other);
+  stroke-width: 3;
+}

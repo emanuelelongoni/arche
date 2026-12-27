@@ -5,6 +5,7 @@ status: draft
 commission: the reading "one-equation-or-none" of the inquiry "seen-from-below" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.extensions.one-element.one-equation-or-none/checks/
 mathematics: dev.fld.extensions.one-element.one-equation-or-none/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.extensions.finite-domain, capability: apply}
   - {atom: fld.extensions.product-basis, capability: apply}
@@ -32,6 +33,12 @@ Which equations with rational coefficients are true for $a$? Try to describe all
 Let us be more general. Let $L$ be a field, $K$ a field inside it, in short an extension $L/K$, and $a$ an element of $L$. In the example $K=\mathbb{Q}$ and $L=\mathbb{C}$. An equation for $a$ over $K$ says that $f(a)=0$ for some [polynomial][^poly] $f$ with coefficients in $K$. So we collect these polynomials:
 
 $$I=\lbrace f\in K[X] : f(a)=0\rbrace .$$
+
+:::aloud
+$K[X]$ | K X
+$K[a]$ | K, with a in square brackets
+$K(a)$ | K of a
+:::
 
 [^poly]: A polynomial is a list of coefficients, and any element may be put in the place of $X$. To calculate first and then put in $a$ is the same as the other way round. [What a polynomial ring is for](/read/dev.ring.quotient.kill.polynomial-ring).
 
@@ -63,6 +70,8 @@ A polynomial over $K$ that is not constant and is not the product of two polynom
 
 This is the answer to the riddle. An equation is true for $a$ exactly when its polynomial is a multiple of $X^3-2$. The polynomial $X^2+X-3$ is not. And it does not matter which of the three numbers I had in mind.
 
+::live fld-extensions/own-equation
+
 :::recall guess
 Is this what you described?
 :::
@@ -87,6 +96,8 @@ Let $a$ in $L$ be algebraic over $K$. There is exactly one monic polynomial $m$ 
 
 If $m$ has degree $n$, then $1,a,\dots,a^{n-1}$ is a basis of $K[a]$ over $K$. The ring $K[a]$ is a field, so it is the smallest field $K(a)$ that contains $K$ and $a$, and $[K(a):K]=n$. One also says that $a$ has *degree* $n$ over $K$.
 :::
+
+::live fld-extensions/own-equation show=fold
 
 The equation even shows us the inverse of $a$. From $a^3=2$ we get $a\cdot a^2=2$, so $\frac1a=\frac12a^2$. In general, let $m=X^n+\dots+c_1X+c_0$. If $a\ne0$, then $c_0\ne0$, for otherwise $m$ would be a multiple of $X$, and it is irreducible and not $X$ itself, which does not vanish at $a$. Put in $a$, bring $c_0$ to the other side and divide by $-c_0$. The left side is then $a$ times something, and the right side is $1$.
 

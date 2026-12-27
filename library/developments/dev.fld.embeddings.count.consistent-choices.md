@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-places" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.count.consistent-choices/checks/
 mathematics: dev.fld.embeddings.count.consistent-choices/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.embeddings.one-root, capability: apply}
   - {atom: fld.embeddings.extend, capability: apply}
@@ -16,6 +17,8 @@ Every positive number has two square roots, and somebody has to decide which one
 Three roots, two choices for each: there are eight ways to print the book. Look at the equations that are made from these three roots and from rational numbers by adding and multiplying. In how many of the eight ways do all the true ones stay true?
 
 Not in all. The book says $\sqrt2\cdot\sqrt3=\sqrt6$. If the printer changes the sign of $\sqrt2$ and of $\sqrt3$, then $\sqrt6$ must stay as it is. The signs of the first two decide the third. So [at most four][^signs] of the eight ways are good.
+
+::live fld-embeddings/printer
 
 [^signs]: ![signs]
   The eight choices of signs for $\sqrt2,\sqrt3,\sqrt6$. In the filled ones the product of the first two signs is the third.
@@ -156,6 +159,8 @@ So the number of different values is the degree of $a$. If you know groups, you 
 And what of the sum of all values, or their product? They lie in $K$. Up to sign, the sum and the product of the roots of the minimal polynomial are coefficients of it, and each root is taken equally often. One of the problems uses this to find an inverse without solving any equation.
 
 ::drills values
+
+::live fld-embeddings/own-values
 
 :::write whole-proof proof | At most the degree, without looking back
 Let $L/K$ be a finite extension and $\sigma:K\to\Omega$ an embedding. Prove that at most $[L:K]$ embeddings of $L$ into $\Omega$ extend $\sigma$. You may use that the embeddings of $E(a)$ that extend $\tau:E\to\Omega$ correspond to the roots in $\Omega$ of the carried minimal polynomial of $a$ over $E$, and that in a tower the degrees multiply.

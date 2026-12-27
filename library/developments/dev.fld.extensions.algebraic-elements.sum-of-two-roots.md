@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-sums-stay-algebraic" of the inquiry "seen-from-below" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.extensions.algebraic-elements.sum-of-two-roots/checks/
 mathematics: dev.fld.extensions.algebraic-elements.sum-of-two-roots/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.extensions.one-element, capability: apply}
   - {atom: fld.extensions.minimal-polynomial, capability: apply}
@@ -37,6 +38,10 @@ $$a^ib^j,\qquad 0\leq i<m,\quad 0\leq j<n .$$
   For $a=\sqrt2$ and $b=\sqrt[3]3$. Times $a$ is a step to the right, times $b$ a step up. A step out of the grid leads back into it. Here it leads to one product with a factor, in general to a combination. Two of these steps are drawn.
 
 All these expressions form a ring inside the field $L$. It is spanned by finitely many elements over $K$. [So it is a field][^room], and its dimension over $K$ is at most $mn$. It is the smallest field inside $L$ that contains $K$, $a$ and $b$, and it is written $K(a,b)$.
+
+:::aloud
+$K(a,b)$ | K of a and b
+:::
 
 [^room]: A ring inside a field that contains $K$ and has finite dimension over $K$ is itself a field: multiplication by $u\ne0$ is linear and sends only $0$ to $0$. In finite dimension it therefore reaches everything, also $1$. [What does a small field see in a larger one?](/read/dev.fld.extensions.finite-domain.room-to-divide)
 
@@ -107,9 +112,16 @@ c^4 & 49 & 0 & 0 & 20
 
 The row of $c^4$ is ten times the row of $c^2$ minus the row of $c^0$. So $c^4=10c^2-1$.
 
+::live fld-extensions/own-powers
+
 There is also a way to write down an equation at once. It needs determinants. If you do not know them, go on to the section after the next.
 
 Multiplication by $c$ is a linear map from $L=K(a,b)$ to itself. In a basis it has a [matrix][^matrix] $M_c$ with entries in $K$. Its columns are the coordinates of $c$ times the basis elements. To add or multiply numbers is to add or multiply their matrices. Every square matrix is a root of its own characteristic polynomial $\chi(X)=\det(XI-M_c)$, [by the theorem of Cayley and Hamilton](/atom/lin.charpoly.cayley-hamilton). So multiplication by $\chi(c)$ is the zero map. It sends $1$ to $\chi(c)$, and so $\chi(c)=0$.
+
+:::aloud
+$\chi(X)$ | chi of X
+$\det(XI-M_c)$ | the determinant of X times I, minus M c
+:::
 
 [^matrix]: For $c=\sqrt2+\sqrt3$ and the basis $1,\sqrt2,\sqrt3,\sqrt6$ it is
 
@@ -130,6 +142,8 @@ Let $f$ be the minimal polynomial of $a$, and $d$ its degree. Then $f$ is also t
 So this recipe always gives an equation, but not always the shortest. For a rational number $q$ in a field of degree $4$ over $\mathbb{Q}$ it gives $(X-q)^4$.
 
 ::drills equation
+
+::live fld-extensions/own-powers show=matrix
 
 ## Two proofs of one theorem
 

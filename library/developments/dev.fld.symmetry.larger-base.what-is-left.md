@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-remains" of the inquiry "symmetric-extension" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.symmetry.larger-base.what-is-left/checks/
 mathematics: dev.fld.symmetry.larger-base.what-is-left/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: fld.galois.group, capability: apply}
   - {atom: fld.symmetry.torsor, capability: apply}
@@ -40,6 +41,12 @@ What is it in the field of real numbers that matters for the symmetries of $L$? 
 
 Let $L/K$ be a finite [Galois extension][^galois], and let $E$ be any other extension of $K$. We want to use $E$ as the new base. Both should lie in one larger field. Then let $LE$ be the smallest field in it that contains $L$ and $E$. It consists of the quotients of sums of products of elements of $L$ and $E$.
 
+:::aloud
+$LE$ | L E
+$L\cap E$ | L intersected with E
+$\sigma|_L$ | sigma, restricted to L
+:::
+
 [^galois]: This means that the elements of $K$ are the only ones that all automorphisms of $L$ over $K$ fix. It also means that $L/K$ is normal and separable, and that there are $[L:K]$ automorphisms. [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
 
 An automorphism of $LE$ over $E$ is a symmetry of the large field that respects the new base. What does it do with $L$?
@@ -61,6 +68,8 @@ $$\operatorname{Aut}(LE/E)\to\operatorname{Aut}\bigl(L/(L\cap E)\bigr).$$
 :::
 
 That is the answer to the question about the real numbers. Of the field of real numbers only the part in $L$ matters, and this is $L\cap\mathbb{R}=\mathbb{Q}(c)$. It contains $\mathbb{Q}(c)$ and is not all of $L$, and $L$ has degree $2$ over $\mathbb{Q}(c)$. In the picture [the two marked sides][^diamond] have the same group.
+
+::live fld-symmetry/base
 
 [^diamond]: ![diamond]
   Four fields. The two sides with a double mark have the same group and the same degree. The field $K$ lies in $L\cap E$ and is not drawn.

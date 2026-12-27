@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What the rational numbers see
+  ask: 'If one looks at $L$ only as a vector space over $\mathbb{Q}$, what is kept and what is forgotten?'
+  say: 'Kept are sums and rational multiples, and so the number of coordinates, the degree $[L:\mathbb{Q}]$. Forgotten is the product of two elements.
+    $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt3)$ are the same as spaces, but only the first contains a number with the square $2$.'
+- part: Multiplying without loss
+  ask: 'Why does every $a\ne0$ have an inverse in a commutative ring $A$ that contains a field $K$ and has finite dimension over it, if a product in
+    $A$ is $0$ only when a factor is? What breaks if one of the two conditions is missing?'
+  say: 'Multiplication by $a$ is a linear map that loses nothing, and in finite dimension such a map reaches everything, so also $1$. In $K[X]$ the
+    dimension is infinite, and multiplication by $X$ misses $1$. In $K\times K$ multiplication by $(1,0)$ loses the second entry.'
+- part: 'The inverse, worked out'
+  ask: 'The proof by dimension names no inverse. How does one find it all the same?'
+  say: 'Write $v$ with unknown coordinates and compare the coordinates in $av=1$. This gives as many linear equations as unknowns. If the family is a
+    basis, they have exactly one solution for each $a\ne0$, because the inverse exists and has only one description.'
+- part: Coordinates of coordinates
+  ask: 'Let $K\subseteq M\subseteq L$ be fields, with finite degrees. Why do the degrees multiply?'
+  say: 'An element of $L$ is $c_1y_1+\dots+c_ny_n$ with exactly one choice of the $c_j$ in $M$, and each $c_j$ is a combination of $x_1,\dots,x_m$
+    with exactly one choice of coefficients in $K$. So the products $x_iy_j$ are a basis of $L$ over $K$.'
+- part: Two coordinates
+  ask: 'Why does every extension $L/K$ of degree $2$ come from one square root, if $1+1\ne0$ in $K$?'
+  say: 'Take any $a$ in $L$ outside $K$. Then $1,a$ is a basis, so $a^2=pa+q$ with $p,q$ in $K$. Complete the square: $s=a-\frac p2$ has its square in
+    $K$ and is not in $K$ itself, so $L=K(s)$.'
+- part: Where nothing can be halved
+  ask: 'Does the statement on square roots survive in a field where $1+1=0$, perhaps with another proof?'
+  say: 'Not in general. The field with four elements has degree $2$ over $\lbrace0,1\rbrace$, but the only elements whose square is $0$ or $1$ are $0$
+    and $1$ themselves. So no square root of an element of $\lbrace0,1\rbrace$ generates it.'

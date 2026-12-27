@@ -5,6 +5,7 @@ status: draft
 commission: the reading "a-space-with-a-product" of the inquiry "seen-from-below" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.extensions.finite-domain.room-to-divide/checks/
 mathematics: dev.fld.extensions.finite-domain.room-to-divide/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: lin.coords.basis, capability: apply}
   - {atom: lin.dimension.injective-iff-surjective, capability: state}
@@ -42,7 +43,16 @@ Let $L$ be a field, and let $K$ be a subset of it that is a field with the same 
 
 For example, every complex number is $a+bi$ for exactly one pair of real numbers. So $1,i$ is a basis of $\mathbb{C}$ over $\mathbb{R}$, and $[\mathbb{C}:\mathbb{R}]=2$. What is finite is the number of coordinates, not the number of elements.
 
+:::aloud
+$L/K$ | L over K
+$[L:K]$ | the degree of L over K
+:::
+
 How much did we forget? The number $\sqrt2$ is not rational, so $a+b\sqrt2=a'+b'\sqrt2$ with rational coefficients only if $a=a'$ and $b=b'$. The same holds for $\sqrt3$. Let $\mathbb{Q}(\sqrt2)$ be the set of the numbers $a+b\sqrt2$ with rational $a$ and $b$, and $\mathbb{Q}(\sqrt3)$ that of the numbers $a+b\sqrt3$. As spaces they are the same: send $a+b\sqrt2$ to $a+b\sqrt3$, and sums and rational multiples are respected. But in the first some element has the square $2$. In the second there is none. For
+
+:::aloud
+$\mathbb{Q}(\sqrt2)$ | Q of root two
+:::
 
 $$(a+b\sqrt3)^2=a^2+3b^2+2ab\sqrt3$$
 
@@ -141,6 +151,8 @@ So $1,\sqrt2,\sqrt3,\sqrt6$ is a basis of $L$, and $[L:\mathbb{Q}]=4$. Comparing
 $$-\frac{333+127\sqrt2+533\sqrt3+743\sqrt6}{22466} .$$
 
 Nobody would have guessed this. But we knew before that there is something of this form.
+
+::live fld-extensions/own-inverse
 
 The brackets show what happened: a number in $L$ has two coordinates in $M$, and [each of these has two coordinates in $\mathbb{Q}$][^grid].
 

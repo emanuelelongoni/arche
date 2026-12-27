@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: No room to be independent
+  ask: 'Let $a$ and $b$ be algebraic over $K$. Why must $a+b$ satisfy an equation over $K$, although nobody has seen it?'
+  say: 'All powers of $a+b$ lie in the space that the finitely many products $a^ib^j$ span, with $i$ and $j$ below the degrees of the equations of $a$
+    and $b$. If there are $mn$ products, the $mn+1$ powers $1,\dots,(a+b)^{mn}$ are dependent, and a dependence is an equation.'
+- part: Where every element has an equation
+  ask: 'How can one catch the degree of a finite extension from two sides without calculating?'
+  say: 'From above by counting products that span it. From below because the degree of each element divides the degree of the extension: in
+    $K\subseteq K(c)\subseteq L$ the degrees multiply.'
+- part: Finding the equation
+  ask: 'How does one get an equation for a given element $c$ of a finite extension, and when is it not the shortest?'
+  say: 'Write $1,c,c^2,\dots$ in coordinates until one row depends on those before it. That gives the shortest one. Or take the characteristic
+    polynomial of multiplication by $c$. If the extension has degree $n$ and $c$ has degree $d$, this is the minimal polynomial to the power $\frac
+    nd$, so it is the shortest only if $c$ generates the whole field.'
+- part: Two proofs of one theorem
+  ask: 'One proof finds no room for the powers of $a+b$, the other writes down a determinant. What does each know that the other does not?'
+  say: 'The first needs only a finite dimension, and so it speaks of every element of a finite extension. The second sees the coefficients: if $a$ and
+    $b$ have equations with whole coefficients and leading coefficient $1$, so has $a+b$.'
+- part: When the coefficients are roots themselves
+  ask: 'A number satisfies an equation whose coefficients are only algebraic over $K$. Why is the number itself algebraic over $K$?'
+  say: 'The equation has finitely many coefficients, and they generate a finite extension $M$ of $K$. The number generates a finite extension of $M$.
+    The degrees multiply, so all lies in a finite extension of $K$, and there every element has an equation over $K$.'
+- part: 'Every element, and all together'
+  ask: 'Every element of $L$ is algebraic over $K$. Why does it not follow that $[L:K]$ is finite?'
+  say: 'Each element lies in some finite extension, but there need not be one that contains them all. The union of the fields
+    $\mathbb{Q}(\sqrt[2^n]2)$ has elements of every degree $2^n$, so its own degree is not finite.'

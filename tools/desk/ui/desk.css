@@ -151,6 +151,7 @@ del { color: var(--miss); text-decoration-thickness: 1px; background: var(--miss
 .leaves a:hover path { stroke: var(--ink); stroke-width: 1.6; }
 .leaf--online { fill: var(--canopy); }
 .leaf--ready { fill: var(--fruit); }
+.leaf--passing { fill: var(--moss); }
 .leaf--waiting { fill: #F7E3C2; stroke: var(--fruit); stroke-width: .9; }
 .leaf--rework { fill: var(--air); stroke: var(--canopy); stroke-width: .9; }
 .leaf--planned { fill: var(--air-4); }
@@ -185,6 +186,17 @@ tbody th button:hover { text-decoration: underline; text-decoration-thickness: 1
 .gate > div:first-child { padding-left: 0; }
 .gate b { display: block; font: 400 52px/1.05 var(--font-display); letter-spacing: -.02em; font-feature-settings: "lnum"; }
 .gate p { color: var(--ink-3); font-size: 16px; line-height: 1.4; margin-top: 6px; }
+
+/* ---- published ---- */
+.seek { width: min(420px, 100%); margin: 34px 0 20px; padding: 9px 18px 10px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--air-2); }
+.entry { border-bottom: 1px solid var(--rule-soft); }
+.entry summary { display: grid; grid-template-columns: 1fr auto; gap: 0 24px; align-items: baseline; padding: 9px 0 10px; cursor: pointer; list-style: none; }
+.entry summary::-webkit-details-marker { display: none; }
+.entry summary:hover .text__title { color: var(--canopy); }
+.entry > :not(summary) { margin: 0 0 8px; }
+.entry > .plain { margin-bottom: 14px; }
+.diff { font: 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 50vh; overflow: auto; padding: 14px 18px; background: var(--air-2); border: 1px solid var(--rule-soft); border-radius: 12px; }
+.text--two { grid-template-columns: 1fr auto; gap: 0 24px; }
 
 /* ---- the rest ---- */
 dialog { width: min(720px, calc(100vw - 32px)); border: 0; border-radius: 22px; padding: 32px 36px 34px; background: var(--air); color: var(--ink); box-shadow: 0 40px 90px -30px rgba(21, 36, 27, .45); }

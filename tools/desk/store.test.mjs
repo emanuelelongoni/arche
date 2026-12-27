@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
-import { Refused, Store, checks, decide, handing, sane, standing } from "./store.mjs";
+import { Refused, Store, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
 const at = "2026-12-26T20:00:00Z";
@@ -87,6 +87,46 @@ test("what Claude gets holds everything once", (t) => {
   s.put("notes", "n1", { ...note, handed: at });
   s.put("verdicts", text.id, { ...s.all("verdicts")[text.id], handed: at });
   assert.equal(handing(s.read(), [text]).words, "");
+});
+
+const finished = (id, more) => ({ ...text, id, title: id, ready: true, route: "lot", why: "Batch “b”.", batch: "b", asked: false, ...more });
+
+test("a batch passes when its drawn texts are approved, and stops at a comment on any of them", (t) => {
+  const s = desk(t), drawn = finished("reading:a", { asked: true }), mate = finished("reading:b"), late = finished("reading:c", { ready: false }), all = [drawn, mate, late];
+  const how = () => all.map((x) => passes(x, s.read(), all));
+  assert.deepEqual(how(), [null, null, null]);
+  decide(s, drawn, "approve", { how: "read" });
+  assert.deepEqual(how(), ["read", "batch", null]);
+  s.put("notes", "n1", { ...note, text: late.id });
+  assert.deepEqual(how(), ["read", null, null]);
+});
+
+test("a batch of which nothing was drawn, or the drawn text changed, does not pass", (t) => {
+  const s = desk(t), drawn = finished("reading:a", { asked: true }), mate = finished("reading:b");
+  assert.equal(passes(mate, s.read(), [mate]), null);
+  decide(s, drawn, "approve");
+  assert.equal(passes(mate, s.read(), [{ ...drawn, mark: "m2" }, mate]), null);
+});
+
+test("what the editor should read never goes by itself, what is automatic does", (t) => {
+  const s = desk(t), mine = finished("story:A", { route: "yours", batch: null, asked: true }), small = finished("reading:b", { route: "automatic", batch: null });
+  assert.equal(passes(mine, s.read(), [mine]), null);
+  assert.equal(passes(small, s.read(), [small]), "automatic");
+  assert.equal(passes({ ...small, ready: false }, s.read(), [small]), null);
+  s.put("verdicts", mine.id, { verdict: "approve", mark: mine.mark, title: "A", at }); // from before the desk kept how
+  assert.equal(passes(mine, s.read(), [mine]), "listed");
+});
+
+test("one yes covers the list that was seen, and no other", (t) => {
+  const s = desk(t), small = finished("reading:b", { route: "automatic", batch: null, why: "A small correction." }), drill = { id: "drills:z", mark: "d1", title: "Z", route: "automatic", why: "Exercises.", ready: true };
+  const seen = release(s.read(), [small], [drill]);
+  assert.equal(seen.length, 2);
+  assert.throws(() => letGo(s, seen, [{ ...small, mark: "m2" }], [drill]), Refused);
+  assert.throws(() => letGo(s, [], [], []), Refused);
+  letGo(s, seen, [small], [drill]);
+  letGo(s, seen, [small], [drill], new Date(Date.now() + 5));
+  assert.equal(Object.keys(s.all("releases")).length, 1);
+  assert.match(handing(s.read(), [small]).words, /^- reading:b \(`reading:b` as of `m1`\): automatic; route automatic; A small correction\.$/m);
 });
 
 test("a link that two branches add stands once", () => {

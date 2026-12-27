@@ -1,0 +1,72 @@
+# From draft to published
+
+The owner decided this process on 27 December 2026. Nothing goes online without one yes of theirs for each release, which covers its whole list. Publishing without that yes is not allowed.
+
+## The path of a text
+
+1. **Written and merged** into the working branch, `claude/inquiry-uniform-fibres`, when the checks pass. That needs no approval and puts nothing online. While Astra is reviewing, the writer keeps the pull request open and answers there.
+2. **Formalised.** Each claim has its Lean certificate, and so has each theorem that the text takes from the library.
+3. **Reviewed.** Astra has settled the exact wording, or read an earlier one with the same mathematics.
+4. **Read for the house style** by a session that did not write it, against [house-style.md](house-style.md). It repairs what it finds, declares that the mathematics is the same (`tools/astra.py same`), and leaves a note in `read/`.
+5. **Triaged**: [routes.yaml](routes.yaml) gives each kind of text its route.
+6. **Released** with everything it uses, and written into the log.
+
+A text that changes after step 4 is read again, and its note renewed. If its mathematics changed, Astra reads it again too.
+
+## The three routes
+
+| Route | The owner |
+|---|---|
+| `yours` | reads it, or the places that its note marks |
+| `lot` | reads the few texts of its batch that were drawn by lot; the others pass when those are approved |
+| `automatic` | is not asked to read it |
+
+A note can send any text to `yours`. It must do so if the text speaks about religion, living people or philosophical positions, or if Astra and Claude did not come to agree about it. A small correction of what is online goes automatically, but never on the route `yours`.
+
+A batch is drawn from finished texts only: `python3 tools/release.py draw --name "Raised readings, first batch" --n 7 texts.txt`. The draw spreads over the subjects, and anyone can repeat it from the day and the name. If a comment on a drawn text is of a general kind, search the whole batch, repair what has the same fault, and draw a small new lot. While a comment on any text of a batch is open, the batch does not pass.
+
+## The note of a house reader
+
+`read/<kind>~<name>.yaml`:
+
+```yaml
+text: 5e93e96e6b157fd6e0ab     # tools/astra.py fingerprint of the text as it now stands, all 20 characters
+by: Opus 5.6
+day: 2026-12-28
+route: yours                    # only if it must go to the owner; then `why` says why
+why: It retells an argument about God.
+look:                           # two to four places, each with one question. Never "check the mathematics".
+  - at: "The first words of the paragraph, as they stand on the page"
+    ask: Does this opening earn its length?
+found:                          # which rules of house-style.md it broke, and what was done
+  - {rule: on-trust, did: "Proved the lemma in three lines."}
+```
+
+## The log
+
+`log.jsonl` has one line for each release and one for each text that it published, changed or withdrew. Lines are only added, and only by the session that moves `online`:
+
+```sh
+python3 tools/release.py log --release <commit> --yes <file with what the desk copied> --at <time in UTC>
+python3 tools/release.py show reading:<id>      # every publication of a text, with the command that shows what changed
+python3 tools/release.py check
+```
+
+It refuses to write if any text changed without a yes for exactly that version. Each line holds the version and the one before, the route and its reason, what the owner was asked to look at, how it was approved, and what Lean and Astra had said. `approved` is one of
+
+- `read`: approved on the page of the text;
+- `listed`: approved from the list, for one text or many at once;
+- `batch`: passed with its batch, not read by the owner;
+- `automatic`: passed by rule, not read by the owner;
+- `unrecorded`: before 27 December 2026, when nobody kept a log. Those lines were rebuilt from the history of the site.
+
+`version` is the fingerprint of `tools/astra.py`. The commit of a release has the full text. Atoms are counted for each release, not listed. A release whose `time` is `merge` has the minute of its merge, because the host no longer knows when it was online.
+
+The repository is public: no line, note or batch quotes the owner's comments.
+
+## When the owner raises something
+
+1. Name the kind of problem. If [house-style.md](house-style.md) has it, the process failed: say there how, and sharpen the rule or its check.
+2. If it is new, repair the text. When the kind comes up a second time, or at once if the owner says "everywhere", add it to the list with a check if a machine can see it, and to the guide of the writers it concerns.
+3. Search every waiting and every published text for it. Repair each with the smallest edit that does it, never by writing the text anew. Keep the names of `:::write` and of stored answers.
+4. Tell the owner the rule, how many texts it touched, and three examples of before and after.

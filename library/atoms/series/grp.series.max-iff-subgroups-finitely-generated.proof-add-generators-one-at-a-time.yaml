@@ -16,14 +16,14 @@ source:
   last: 255
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second
-    half is also [[x.grp.order.chains-and-antichains.09]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second half
+    is also [[x.grp.order.chains-and-antichains.09]].'
 - atom: grp.order.union-of-chain-of-subgroups
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second
-    half is also [[x.grp.order.chains-and-antichains.09]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second half
+    is also [[x.grp.order.chains-and-antichains.09]].'
 - atom: x.grp.order.chains-and-antichains.09
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second
-    half is also [[x.grp.order.chains-and-antichains.09]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second half
+    is also [[x.grp.order.chains-and-antichains.09]].'
 proves: grp.series.max-iff-subgroups-finitely-generated
 scope_review: reconciled
 references:
@@ -33,22 +33,25 @@ references:
 - x.grp.order.chains-and-antichains.09
 annotations:
   uses_note:
-  - '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second half
-    is also [[x.grp.order.chains-and-antichains.09]].'
+  - '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second half is also
+    [[x.grp.order.chains-and-antichains.09]].'
   packaging:
-  - 'Contrapositive for the first half, by a sequence built with one choice at each step (dependent choice);
-    direct for the second. The move is [[tech.iterate-until-the-chain-stabilises]], read backwards in
-    the first half: a construction that could be repeated without end is what Max forbids.'
+  - 'Contrapositive for the first half, by a sequence built with one choice at each step (dependent choice); direct
+    for the second. The move is [[tech.iterate-until-the-chain-stabilises]], read backwards in the first half: a
+    construction that could be repeated without end is what Max forbids.'
 requires:
 - atom: grp.series.chain-conditions
   capability: interpret
-  reason: Use eventual constancy of ascending subgroup chains as Max and violate it with a strictly ascending
-    sequence.
+  reason: Use eventual constancy of ascending subgroup chains as Max and violate it with a strictly ascending sequence.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Enlarge a finitely generated subgroup by an element outside it and capture a finite generating set
-    in one term of an ascending sequence.
+  reason: Enlarge a finitely generated subgroup by an element outside it and capture a finite generating set in
+    one term of an ascending sequence.
 - atom: grp.order.union-of-chain-of-subgroups
   capability: apply
-  reason: Identify the union of an ascending sequence as a subgroup to which the finite generation assumption
-    applies.
+  reason: Identify the union of an ascending sequence as a subgroup to which the finite generation assumption applies.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesChainConditions1/Generators.lean
+  declaration: Arche.Lessons.Astra.SeriesChainConditions1.Generators.addOne
+  scope: Iteratively adds one element to force a strictly growing sequence if any subgroup lacks finite generators.
+    Conversely captures generators of the directed union in one member. Includes finite generation of the group.

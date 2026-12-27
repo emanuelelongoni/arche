@@ -7,7 +7,7 @@ checks: dev.prob.evidence.p-value.seven-in-a-thousand/checks/
 mathematics: dev.prob.evidence.p-value.seven-in-a-thousand/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 A box is said to hold tickets with the numbers from $1$ to $100$, one of each. You draw four at random, without putting any back. The largest of them is $30$. If the box is as they say, a largest number of $30$ or less [comes up][^seven] in about seven of a thousand draws.
@@ -49,7 +49,7 @@ Is there any draw of four tickets that would *not* be so rare?
 No. All sets of four tickets have the same chance $\frac{1}{3921225}$, and one of them must come. That something very rare has happened is no evidence by itself. Here it happens at every draw.
 :::
 
-So one has to ask how likely the same draw is *if something else is true*. If the box holds only $40$ tickets, then the chance of the draw $1, 2, 3, 30$ is $\frac{1}{91390}$. This is about $43$ times as large. A draw counts against a hypothesis if a rival explains it much better.
+So for a single draw one asks how likely it is *if something else is true*. If the box holds only $40$ tickets, then the chance of the draw $1, 2, 3, 30$ is $\frac{1}{91390}$. This is about $43$ times as large. A draw counts against a hypothesis if a rival explains it much better. (There is also a way with one law only: one fixes beforehand which results count as extreme. It comes below.)
 
 Let us make this precise. There are two laws, $p_0$ for the hypothesis and $p_1$ for its rival. A *test* names the results for which we reject the hypothesis. It can fail in two ways, and so it has two numbers. Its *size* is the chance to reject if $p_0$ is true. Its *power* is the chance to reject if $p_1$ is true. We want a small size and a large power.
 
@@ -185,8 +185,8 @@ This was your answer at the beginning:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The chance of the data under a hypothesis is not the chance of the hypothesis given the data.
-- That something rare has happened is not yet evidence. It counts against a hypothesis if a rival explains it much better.
-- The best test first takes what costs nothing. Then it buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide.
+- That something rare has happened is not yet evidence. It counts against a hypothesis if a rival explains it much better, or if it belongs to the results that were called extreme beforehand, and these together are rare.
+- With finitely many results the best test first takes what costs nothing. Then it buys the results with the largest quotient $\frac{p_1}{p_0}$ first, until the purse is empty. For the last one a coin may have to decide. With densities one takes the results whose quotient lies above a border, and on the border a coin may decide.
 - A p-value promises how rarely a true hypothesis is rejected, if its calculation took into account how you choose what to report, when you look, and when you stop. The quotient of chances for a rival that was fixed before may be watched at any time.
 :::
 
@@ -229,7 +229,7 @@ The logarithm turns the product into a sum of independent numbers. Calculate the
 
 (c) The mean of the logarithm of the factor is $\frac35\ln\frac65 + \frac25\ln\frac45 \approx 0.1094 - 0.0893 = 0.0201$. It is positive. By the law of large numbers $\frac1n\ln R_n$ converges to it with the chance $1$, so $R_n$ grows beyond every bound.
 
-(d) With the rival $q$ the mean of the logarithm is $\frac45\ln 2q + \frac15\ln 2(1-q)$. Its derivative $\frac{4}{5q} - \frac{1}{5(1-q)}$ is $0$ for $q = \frac45$, and there is the maximum, since the function is concave. So the best rival is the truth. The promise holds for each rival, but in the long run, with the chance $1$, the logarithm of the fortune grows fastest if the rival is right.
+(d) With $q = 0$ the first head takes the whole fortune, and with $q = 1$ the first tail does. One of these comes sooner or later, with the chance $1$. So let $0 < q < 1$. With such a rival $q$ the mean of the logarithm is $\frac45\ln 2q + \frac15\ln 2(1-q)$. Its derivative $\frac{4}{5q} - \frac{1}{5(1-q)}$ is $0$ for $q = \frac45$, and there is the maximum, since the function is concave. So the best rival is the truth. The promise holds for each rival, but in the long run, with the chance $1$, the logarithm of the fortune grows fastest if the rival is right.
 :::
 
 :::write polygon-of-tests proof | The polygon of all tests

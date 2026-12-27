@@ -166,12 +166,85 @@ private theorem dependent (hu : Sol l u p)
     rw [heq]
     exact h x ⟨hx.1,he⟩ x ⟨le_rfl,hx.2⟩
 
-#check Tendsto.atBot_div_const
-#check Tendsto.atBot_add_const_right
-#check Tendsto.abs_atBot
-#check Tendsto.atTop_mul_pos
-#check Tendsto.atTop_mul_const
-#check Tendsto.atTop_mul_pos_const
-#check Tendsto.atTop_mul_pos
-#check HasDerivWithinAt.div_const
 
+private theorem diverge (hu : Sol l u p) {k : ℝ} (hk : k ≠ 0)
+    (hw : ∀ x ∈ I, p x * B l x - u x * P l x = k)
+    (r : ℝ) (hr : r ∈ I) (hb : ∀ x ∈ Ioc 0 r, B l x ∈ Ioo (1/2) 2) :
+    Tendsto (fun x => |u x|) (𝓝[>] 0) atTop := by
+  let Q := fun x => u x / B l x / k
+  let H := fun x => Q x - log x / 4
+  let H' := fun x => 1 / (x * (B l x)^2) - x⁻¹ / 4
+  have sub : Ioc 0 r ⊆ I := fun _ ht => ⟨ht.1,ht.2.trans hr.2⟩
+  have hd t (ht : t ∈ Ioc 0 r) : HasDerivWithinAt H (H' t) (Ioc 0 r) t := by
+    have ht0 := ht.1.ne'
+    have hB : B l t ≠ 0 := by linarith [(hb t ht).1]
+    have h1 := (hu t (sub ht)).1
+    have h2 := ((basic l).1 t (sub ht)).1
+    have hq : HasDerivWithinAt Q (1 / (t * B l t ^ 2)) I t := by
+      convert! ((h1.div h2 hB).div_const k) using 1
+      field_simp
+      linarith [hw t (sub ht)]
+    exact (hq.mono sub).sub ((Real.hasDerivAt_log ht0).div_const 4).hasDerivWithinAt
+  have hm : MonotoneOn H (Ioc 0 r) := by
+    apply monotoneOn_of_hasDerivWithinAt_nonneg (f' := H') (convex_Ioc _ _)
+      (fun x hx => (hd x hx).continuousWithinAt)
+      (fun x hx => (hd x (interior_subset hx)).mono interior_subset)
+    intro x hx
+    have ht := interior_subset hx
+    have h0 : 0 < x := ht.1
+    have hx0 : 0 < B l x := by linarith [(hb x ht).1]
+    have hx1 := (hb x ht).2
+    unfold H'
+    field_simp
+    nlinarith
+  have he : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Ioc 0 r := by
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
+      (gt_mem_nhds hr.1)] with t ht ht'
+    exact ⟨ht,le_of_lt ht'⟩
+  have hq : Tendsto (fun x => |Q x|) (𝓝[>] 0) atTop := by
+    apply tendsto_atTop.2
+    intro b
+    filter_upwards [he, Real.tendsto_log_nhdsGT_zero.eventually
+      (eventually_le_atBot (-4*(b + H r)))] with t ht ht'
+    have hh : Q t - log t / 4 ≤ H r := hm ht ⟨hr.1,le_rfl⟩ ht.2
+    linarith [neg_le_abs (Q t)]
+  have hy : Tendsto (fun x => |B l x|) (𝓝[>] 0) (𝓝 1) := by
+    simpa [(basic l).2.2] using ((basic l).2.1.tendsto.mono_left
+      (nhdsWithin_le_nhds (s := Ioi 0))).abs
+  apply ((hq.atTop_mul_const (abs_pos.mpr hk)).atTop_mul_pos zero_lt_one hy).congr'
+  filter_upwards [he] with t ht
+  have hB : B l t ≠ 0 := by linarith [(hb t ht).1]
+  dsimp [Q]
+  rw [← abs_mul, ← abs_mul, div_mul_cancel₀ _ hk, div_mul_cancel₀ _ hB]
+
+/-- The pressure x u' is differentiated on the half-open interval, including a
+left derivative at the upper endpoint. -/
+theorem m5 (l : ℝ) (u : ℝ → ℝ) (hd : DifferentiableOn ℝ u (Ioc 0 1))
+    (he : ∀ x ∈ Ioc (0:ℝ) 1,
+      HasDerivWithinAt (fun t => t * derivWithin u (Ioc 0 1) t) (-l * u x) (Ioc 0 1) x)
+    (hn : ¬ ∃ c : ℝ, ∀ x ∈ Ioc (0:ℝ) 1, u x = c * B l x) :
+    Tendsto (fun x => |u x|) (𝓝[>] 0) atTop := by
+  let p := fun t => t * derivWithin u I t
+  have hu : Sol l u p := by
+    intro x hx
+    refine ⟨?_,he x hx⟩
+    rw [show p x / x = derivWithin u I x from mul_div_cancel_left₀ _ hx.1.ne']
+    exact (hd x hx).hasDerivWithinAt
+  have hy : B l ⁻¹' Ioo (1/2) 2 ∈ 𝓝 0 := (basic l).2.1.preimage_mem_nhds
+    (Ioo_mem_nhds (by rw [(basic l).2.2];norm_num) (by rw [(basic l).2.2];norm_num))
+  obtain ⟨s,hs,hsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp hy
+  let r := min s 1
+  have hr : r ∈ I := ⟨lt_min hs zero_lt_one,min_le_right _ _⟩
+  have hb : ∀ x ∈ Ioc 0 r, B l x ∈ Ioo (1/2) 2 := by
+    intro x hx
+    apply hsub
+    rw [Metric.mem_closedBall,dist_zero_right,Real.norm_of_nonneg hx.1.le]
+    exact hx.2.trans (min_le_left _ _)
+  obtain ⟨k,hk⟩ := wronskian hu
+  by_cases hz : k = 0
+  · subst k
+    exact (hn (dependent hu hk r hr fun x hx => (hb x hx).1)).elim
+  exact diverge hu hz hk r hr hb
+
+end Arche.Lessons.Astra.ClaimsDevAnaEndsSingularHangingChain1.Unbounded
+end

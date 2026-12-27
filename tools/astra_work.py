@@ -140,9 +140,11 @@ class Library:
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
         self.base = astra.Tree(ahead) if ahead else self.main
         self.pulls = []  # (number, branch, tree, changed units)
+        self.bases = {}  # number: the branch into which it goes
         self.changed = {}  # branch: the paths that its pull request changes
         for pull in waiting(skip):
             tree = astra.Tree(f"origin/{pull['head']['ref']}")
+            self.bases[pull["number"]] = f"origin/{pull['base']['ref']}"
             self.changed[pull["head"]["ref"]] = set(astra.git(
                 "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
@@ -186,12 +188,9 @@ def uncertified(library, busy, dealt):
             if not name.startswith(need + "."):
                 users[need] += 1
     base = library.base
-    still_open = set(open_files(base))
     for place, tree, branch, names, kinds in places:
         for path in open_files(tree, library.changed.get(branch)):
-            # what is certified in the base branch, perhaps through a copy of the pull request, is done
-            if f"file:{path}" not in seen and (path not in base.files or path in still_open) and (
-                    f"file:{path}" not in dealt or fresh_entries(tree, path, dealt[f"file:{path}"])):
+            if f"file:{path}" not in seen and pending(library, tree, path, dealt):
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))
         for name in names:
@@ -229,8 +228,13 @@ def fresh_name(stem, claims, folders=()):
     return f"{stem}{n}"
 
 
-def fresh_entries(tree, path, dealt):
-    return [i for i in open_entries(tree.read(path)) if f"{path}#{i}" not in dealt]
+def pending(library, tree, path, dealt):
+    """The open entries of a file that are new work: neither dealt with, nor certified in the base branch, perhaps
+    through a copy of the pull request."""
+    base = library.base
+    done = set(entries(base.read(path), "certified")) if path in base.files else set()
+    gone = dealt.get(f"file:{path}", ())
+    return [i for i in entries(tree.read(path), "open") if i not in done and f"{path}#{i}" not in gone]
 
 
 def answered_for(claim):
@@ -246,11 +250,11 @@ def taken(claims):
         if not holds(c, claims):
             continue
         closed = c["state"] == "done" and c.get("turn") == CLOSED and c["units"][0].startswith("file:")
-        entries = answered_for(c) if closed else None
-        if entries is None:
+        answered = answered_for(c) if closed else None
+        if answered is None:
             busy |= set(c["units"])
         else:
-            dealt.setdefault(c["units"][0], set()).update(entries)
+            dealt.setdefault(c["units"][0], set()).update(answered)
     return busy, dealt
 
 
@@ -267,20 +271,24 @@ def to_certify(library, claims):
     stem = camel(" ".join(first[4])) if first[0][2] >= 0 else camel("claims " + about(first[3]))
     piece = {"name": fresh_name(stem, claims, folders), "kind": "certify",
              "units": [t[3] for t in some], "start": first[2]}
-    if first[3] in dealt:
-        piece["only"] = fresh_entries(first[1], first[3][5:], dealt[first[3]])
+    if first[3].startswith("file:"):
+        path = first[3][5:]
+        some = pending(library, first[1], path, dealt)
+        if some != entries(first[1].read(path), "open"):
+            piece["only"] = some
     return piece
 
 
 def to_review(library, claims, records, only=None):
     """The next text to read; with `only`, the first of these units that Astra has not read, in their order."""
     busy = {u for c in claims if holds(c, claims) for u in c["units"]}
-    done = {(r["unit"], r["text"]) for r in records[0]}
+    read, wanted, same = records
+    done = {(r["unit"], r["text"]) for r in [*read, *same]}  # the owner: Astra reviews a change if and only if the mathematics changed
     todo = []  # (unit, tree), the most important first
     for _, _, tree, units in library.pulls:
         units = sorted(units, key=lambda u: astra.ORDER.index(u.split(":")[0]))
         todo += [(u, tree) for u in units if (u, tree.fingerprint(u)) not in done]
-    rest = astra.queue(*astra.present("origin/main", astra.AHEAD), *records)
+    rest = astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted)
     todo += [(u, t) for u, t, _ in rest if t.sha == library.base.sha] + [(u, t) for u, t, _ in rest if t.sha != library.base.sha]
     first = {}
     for u, t in todo:
@@ -362,9 +370,11 @@ def branch_of(name):
 
 
 def run(*args, cwd=None):
-    r = subprocess.run([str(a) for a in args], cwd=cwd or work(), capture_output=True, text=True)
+    args = [str(a) for a in args]
+    r = astra.patient(lambda: subprocess.run(args, cwd=cwd or work(), capture_output=True, text=True),
+                      lambda r: args[:2] == ["git", "push"] and "[rejected]" not in r.stderr)
     if r.returncode:
-        sys.exit(f"astra: {' '.join(map(str, args[:3]))}: {(r.stdout + r.stderr).strip()[-3000:]}")
+        sys.exit(f"astra: {' '.join(args[:3])}: {(r.stdout + r.stderr).strip()[-3000:]}")
     return r.stdout
 
 
@@ -447,8 +457,33 @@ def notes(claim, library):
     return out
 
 
+def may_push():
+    """What GitHub says when this session tries to push, without pushing anything; empty if it may."""
+    r = astra.patient(lambda: subprocess.run(
+        ["git", "-C", str(astra.ROOT), "push", "-q", "--dry-run", "origin", "HEAD:refs/heads/codex/cert-try"],
+        capture_output=True, text=True), lambda r: True)
+    return r.stderr.strip()[-600:] if r.returncode else ""
+
+
+def note_same(library, read, _, same):
+    """Record which texts of open pull requests keep the mathematics of their earlier ones; how many there were."""
+    count = 0
+    for number, _, tree, units in library.pulls:
+        found = astra.unchanged(tree, library.bases[number], units, read, same)
+        if found:
+            astra.note_same(number, tree, found)
+        count += len(found)
+    return count
+
+
 def next_piece(kind, wait):
     refresh()
+    refused = may_push() if kind != "review" else ""
+    if refused:  # certificates could not be handed in, reviews can
+        print(f"GitHub does not let this session push, so it gets reviews only. Tell the owner, with these words:\n{refused}\n")
+        if kind == "certify":
+            return 1
+        kind = "review"
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo = plan()
@@ -456,7 +491,10 @@ def next_piece(kind, wait):
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
-        return choose(kind, claims, library, todo, astra.records())
+        records = astra.ledger()
+        if note_same(library, *records):
+            records = astra.ledger()
+        return choose(kind, claims, library, todo, records)
 
     for _ in range(6):
         claim = pick()
@@ -481,9 +519,12 @@ def next_piece(kind, wait):
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
               f"Read the whole discussion there: gh api 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
     if claim["kind"] == "review":
+        last = {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
             tree = astra.Tree(claim["shas"][unit])
             print(f"{unit}\n  commit {tree.sha}\n  " + "\n  ".join(tree.parts(unit)))
+            if unit in last and astra.git("cat-file", "-t", last[unit], fails=True).strip() == "commit":
+                print(f"  read before at {last[unit]}: begin with what changed since, git diff {last[unit][:12]} {tree.sha[:12]} -- <file>")
             print("  rests on:\n    " + "\n    ".join(tree.context(unit)))
     else:
         mathlib, begun = prepare(claim)
@@ -507,13 +548,13 @@ def next_piece(kind, wait):
     return 0
 
 
-def open_entries(text):
-    """IDs of the entries whose own certificate is open; `id:` comes first in each entry."""
+def entries(text, status):
+    """IDs of the entries whose own certificate has this status; `id:` comes first in each entry."""
     out, last = [], None
     for line in text.splitlines():
         found = re.match(r" *- id: *(\S+)", line)
         last = found[1].strip("'\"") if found else last
-        if re.fullmatch(r" *status: open", line) and last not in out:
+        if re.fullmatch(rf" *status: {status}", line) and last not in out:
             out.append(last)
     return out
 
@@ -559,7 +600,7 @@ def finish(claim, path, settled):
     have = {line.split("|")[0].strip() for line in rows if line.strip()}
     asked = [u[5:] for u in claim["units"] if u.startswith("atom:")]
     for path in (u[5:] for u in claim["units"] if u.startswith("file:")):
-        asked += [f"{path}#{i}" for i in claim.get("only") or open_entries((work() / path).read_text(encoding="utf-8"))]
+        asked += [f"{path}#{i}" for i in claim.get("only") or entries((work() / path).read_text(encoding="utf-8"), "open")]
     left = [a for a in asked if a not in have]
     silent = [a for a in left if a.split("#")[-1] not in text]
     if silent:
@@ -588,8 +629,9 @@ def post(claim, path, settled):
 
 def show_board():
     refresh()
-    claims, records = board(), astra.records()
+    claims, (read, wanted, same) = board(), astra.ledger()
     library = Library(plan()["skip"])
+    known = {(r["unit"], r["text"]) for r in [*read, *same]}
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -603,8 +645,8 @@ def show_board():
         waits = place < len(library.pulls)
         counts["in pull requests" if waits else "files of claims" if kind < 0 else f"of kind {PROVED[kind]}"] += 1
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
-    print(f"to review: {len(astra.queue(*astra.present('origin/main', astra.AHEAD), *records))} units, "
-          f"and {sum(len(p[3]) for p in library.pulls)} that pull requests change")
+    print(f"to review: {len(astra.queue(*astra.present('origin/main', astra.AHEAD), read, wanted))} units, "
+          f"and {sum((u, t.fingerprint(u)) not in known for _, _, t, units in library.pulls for u in units)} that pull requests change")
 
 
 def main(argv=None):

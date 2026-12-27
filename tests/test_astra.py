@@ -188,3 +188,31 @@ def test_a_guide_is_read_with_its_claims(repo):
     tree = astra.Tree(commit(repo, {f"{guide}.md": "Read.\n", f"{guide}.mathematics.yaml": "- id: one\n"}))
     assert [u for u in tree.units() if u.startswith("guide:")] == ["guide:reading-a-proof"]
     assert tree.parts("guide:reading-a-proof") == [f"{guide}.md", f"{guide}.mathematics.yaml"]
+
+
+def test_a_passing_refusal_is_tried_again_and_nothing_is_posted_twice(monkeypatch):
+    calls, answers = [], []
+
+    def run(args, **_):
+        calls.append(args)
+        code, text = answers.pop(0)
+        return subprocess.CompletedProcess(args, code, "{}", text)
+    monkeypatch.setattr(astra.subprocess, "run", run)
+    monkeypatch.setattr(astra, "PAUSES", (0, 0))
+
+    def tries(first, *more):
+        calls.clear()
+        answers[:] = [(1, first), (0, ""), (0, "")]
+        try:
+            astra.gh("issues/1/comments", *more)
+        except RuntimeError:
+            assert len(calls) == 1
+        return len(calls)
+    assert tries("gh: Bad credentials (HTTP 401)") == 2
+    assert tries("gh: Bad gateway (HTTP 502)") == 2
+    assert tries("gh: Not Found (HTTP 404)") == 1
+    new = {"body": "x"}
+    assert tries("gh: Forbidden (HTTP 403)", new) == 2
+    assert tries("error connecting to api.github.com", new) == 2
+    assert tries("gh: Bad gateway (HTTP 502)", new) == 1  # it may have been posted
+    assert tries("gh: Bad gateway (HTTP 502)", new, "PATCH") == 2

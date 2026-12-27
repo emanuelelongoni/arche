@@ -1,0 +1,155 @@
+// Everything that is written, in one throwaway checkout, with the site built there: the base branch, main and every open
+// pull request, drafts too, but not Astra's certificates, which come as pull requests of their own. The folder is for looking only. Conflicts are settled roughly, and nothing in it is
+// ever pushed.
+import { execFile, spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { promisify } from "node:util";
+
+const exec = promisify(execFile);
+export const run = async (command, args, options = {}) => (await exec(command, args, { maxBuffer: 1 << 28, ...options })).stdout.trim();
+const BASE = "claude/inquiry-uniform-fibres";
+
+/** Runs a long command and hands on its last line now and then; its whole output goes into the error if it fails. */
+export function long(command, args, options, tell = () => {}) {
+  return new Promise((done, fail) => {
+    const child = spawn(command, args, { ...options, stdio: ["ignore", "pipe", "pipe"] });
+    let all = "";
+    for (const stream of [child.stdout, child.stderr]) stream.on("data", (piece) => {
+      all = (all + piece).slice(-20000);
+      const line = all.trim().split("\n").at(-1).replace(/\x1b\[[0-9;]*m/g, "").trim();
+      if (line && !line.startsWith(">")) tell(line.slice(0, 120));
+    });
+    child.on("error", fail);
+    child.on("close", (code) => (code ? fail(new Error(`${command} ${args.slice(0, 3).join(" ")} failed:\n${all.slice(-3000)}`)) : done(all)));
+  });
+}
+
+/** `order.yaml` keeps one line for each link of a reading; two branches that add the same link leave it there twice. */
+export function onceEach(text) {
+  let seen = new Set();
+  return text.split("\n").filter((line) => {
+    if (/^\S/.test(line)) seen = new Set();
+    const key = line.match(/^  [^ -][^:]*(?=: )/)?.[0];
+    return !key || (!seen.has(key) && seen.add(key));
+  }).join("\n");
+}
+
+/**
+ * `objects.tsx` lists the things that compute, and every thread adds its own at the same place. Of two versions that
+ * git could not join, `other` gives the entries and imports that `text` has lost.
+ */
+export function joined(text, other) {
+  const entries = (t) => new Map([...t.matchAll(/^  "?([\w-]+)"?: \{\n[\s\S]*?^  \},\n/gm)].map((m) => [m[1], m[0]]));
+  const lost = [...entries(other)].filter(([name]) => !entries(text).has(name)).map(([, entry]) => entry);
+  const imports = [...other.matchAll(/^import .*from .*;\n/gm)].map((m) => m[0]).filter((line) => !text.includes(line) && lost.some((entry) => line.match(/\w+/g).some((word) => /^[A-Z]/.test(word) && new RegExp(`\\b${word}\\b`).test(entry))));
+  return text.replace(/^import /m, `${imports.join("")}import `).replace(/^\};$/m, `${lost.join("").replaceAll("$", "$$$$")}};`);
+}
+
+/** What the desk cannot do without, said before anything begins. */
+export async function ready() {
+  if (Number(process.versions.node.split(".")[0]) < 22) throw new Error(`The desk needs Node 22 or later; this is ${process.version}. On a Mac: brew install node`);
+  await run("git", ["--version"]).catch(() => { throw new Error("The desk needs git. On a Mac: xcode-select --install"); });
+  await run("gh", ["--version"]).catch(() => { throw new Error("The desk needs GitHub's command line. On a Mac: brew install gh, then gh auth login"); });
+  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch(() => { throw new Error("GitHub does not let you in. Run: gh auth login"); });
+}
+
+/** The open pull requests that are gathered, and a sign that changes when one of them, or a branch they build on, does. */
+export async function open(repo) {
+  const all = JSON.parse(await run("gh", ["api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], { cwd: repo }));
+  const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
+    .map((p) => ({ n: p.number, branch: p.head.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
+    // Where two touch the same lines the later one counts, so drafts come first and the newest work last.
+    .sort((a, b) => b.draft - a.draft || a.n - b.n);
+  const heads = await run("git", ["-C", repo, "ls-remote", "origin", ...[BASE, "main", "online"].map((b) => `refs/heads/${b}`)]);
+  const sign = createHash("sha256").update(JSON.stringify([heads.split("\n").sort(), pulls.map((p) => [p.n, p.sha, p.draft])])).digest("hex");
+  return { pulls, sign };
+}
+
+/** Of these pull requests, those that hold a file which this error names. */
+export async function blamed(repo, pulls, error) {
+  // Behind the error stand the files that only lead to it.
+  error = error.split(/^(Import traces?:| +at .*node_modules)/m)[0];
+  const found = [];
+  for (const p of pulls) {
+    const files = (await run("git", ["-C", repo, "diff", "--name-only", `origin/${BASE}...origin/${p.branch}`])).split("\n");
+    if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
+  }
+  return found;
+}
+
+/** What the site and the counts are made from. When it is the same as before, nothing has to be built. */
+export const made = async (site) => createHash("sha256").update((await run("git", ["-C", site, "ls-tree", "HEAD"])).split("\n").filter((l) => !/\t(tools|tests|jobs|\..*|[A-Z]+\.md)$/.test(l)).join("\n")).digest("hex");
+
+/** The checkout, brought up to date with these pull requests. `tell(step, detail)` is called as it goes. */
+export async function gather(repo, site, pulls, tell) {
+  const git = (...args) => run("git", ["-C", repo, ...args]);
+  const there = (...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args]);
+  tell("Fetching what was written");
+  const branches = ["main", ...pulls.map((p) => p.branch)];
+  await git("fetch", "-q", "origin", ...[BASE, "online", ...branches].map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`));
+  if (existsSync(join(site, ".git"))) {
+    await there("merge", "--abort").catch(() => {});
+    await there("checkout", "-q", "--detach", "-f", `origin/${BASE}`);
+  } else {
+    await git("worktree", "prune");
+    await git("worktree", "add", "-q", "--detach", site, `origin/${BASE}`);
+  }
+  // Style sheets and lists of checks grow at their ends: keep both sides.
+  const unions = join(site, "..", "unions");
+  writeFileSync(unions, "*.css merge=union\nweb/scripts/check-pages.mjs merge=union\n");
+  for (const [i, branch] of branches.entries()) {
+    tell("Putting the branches together", `${i + 1} of ${branches.length}`);
+    try {
+      await there("-c", `core.attributesFile=${unions}`, "merge", "-q", "--no-edit", "-X", "theirs", `origin/${branch}`);
+    } catch (e) {
+      // What is left is a file deleted on one side or added on both: the newer side counts.
+      const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);
+      if (!files.length) throw e;
+      for (const f of files) await there("checkout", "--theirs", "--", f).then(() => there("add", "--", f), () => there("rm", "-q", "--cached", "--", f));
+      await there("commit", "-q", "--no-edit");
+    }
+    const list = "web/components/study/objects.tsx", before = await there("show", `HEAD^1:${list}`).catch(() => "");
+    const whole = joined(readFileSync(join(site, list), "utf8"), before);
+    if (whole !== readFileSync(join(site, list), "utf8")) {
+      writeFileSync(join(site, list), whole);
+      await there("commit", "-qam", "Things that compute, from both sides");
+    }
+  }
+  const order = join(site, "docs/proposals/levels/order.yaml");
+  writeFileSync(order, onceEach(readFileSync(order, "utf8")));
+}
+
+/** The site, built in the checkout, after everything else the computer has to do (`nice`). The packages are installed again only when their list has changed. */
+export async function build(site, tell) {
+  const web = join(site, "web"), stamp = `${site}.packages`, env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
+  const wanted = createHash("sha256").update(readFileSync(join(web, "package-lock.json"))).digest("hex");
+  if (!existsSync(join(web, "node_modules")) || !existsSync(stamp) || readFileSync(stamp, "utf8") !== wanted) {
+    tell("Installing the site's packages");
+    await long("nice", ["npm", "ci", "--no-audit", "--no-fund"], { cwd: web, env }, (line) => tell("Installing the site's packages", line));
+    writeFileSync(stamp, wanted);
+  }
+  tell("Building the site");
+  await long("nice", ["npm", "run", "build"], { cwd: web, env }, (line) => tell("Building the site", line));
+}
+
+/** The texts, the levels and the numbers. Needs a Python of 3.10 or later; brings its own copy of PyYAML if there is none. */
+export async function count(tools, site, file, tell) {
+  tell("Counting");
+  const own = join(site, "..", "python");
+  const fine = (python, what) => run(python, ["-c", `import sys; assert sys.version_info >= (3, 10); ${what}`]).then(() => true, () => false);
+  let python = null;
+  for (const p of [join(own, "bin", "python"), "python3", "python3.14", "python3.13", "python3.12", "python3.11", "python3.10"]) if (await fine(p, "import yaml")) { python = p; break; }
+  if (!python) {
+    for (const p of ["python3", "python3.14", "python3.13", "python3.12", "python3.11", "python3.10"]) if (await fine(p, "import venv")) {
+      await run(p, ["-m", "venv", own]);
+      python = join(own, "bin", "python");
+      await run(python, ["-m", "pip", "install", "-q", "pyyaml"]);
+      break;
+    }
+  }
+  if (!python) throw new Error("The desk needs Python 3.10 or later. On a Mac: brew install python");
+  mkdirSync(join(file, ".."), { recursive: true });
+  await long("nice", [python, join(tools, "collect.py"), site, file], { cwd: site }, () => {});
+}

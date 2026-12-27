@@ -52,6 +52,7 @@ WAIT = 4.5 * 3600  # seconds; the job on GitHub ends after five hours and a half
 TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 BOTS = {"github-actions[bot]", "chatgpt-codex-connector[bot]"}  # Codex in the cloud may write under its own name
 RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
+SAME = re.compile(r"<!-- astra-same (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "treatise": "library/treatises", "subject": "library/subjects",
@@ -167,8 +168,23 @@ def blob(sha):
 blobs = []
 
 
+PAUSES = (5, 20, 60, 120)  # seconds
+
+
+def patient(call, passing):
+    """The result of a command, tried again after each pause while it fails and `passing(result)` says that this may pass."""
+    result = call()
+    for pause in PAUSES:
+        if not result.returncode or not passing(result):
+            break
+        time.sleep(pause)
+        result = call()
+    return result
+
+
 def git(*args, fails=False):
-    run = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    run = patient(lambda: subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True),
+                  lambda _: args[0] == "fetch" and not fails)
     if run.returncode and not fails:
         sys.exit(f"astra: git {args[0]}: {run.stderr.strip()}")
     return run.stdout
@@ -180,7 +196,15 @@ def gh(path, body=None, method=None):
     args = ["gh", "api", f"repos/{REPO}/{path}"] + (["-X", method] if method else [])
     if body is not None:
         args += ["--input", "-"]
-    run = subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True)
+    creates = body is not None and method in (None, "POST")
+
+    def passing(result):
+        code = re.search(r"\(HTTP (\d+)\)", result.stderr)
+        if creates:  # again only if nothing was created: a second comment or pull request would do harm
+            return code[1] in ("401", "403", "429") if code else "error connecting" in result.stderr
+        return not code or code[1] not in ("400", "404", "410", "422")
+    run = patient(lambda: subprocess.run(args, input=None if body is None else json.dumps(body), capture_output=True, text=True),
+                  passing)
     if run.returncode:
         raise RuntimeError(f"GitHub refused {path.split('?')[0]}: {run.stderr.strip()[:300]}")
     return json.loads(run.stdout or "null")
@@ -200,16 +224,30 @@ def ours(comment):
     return comment["author_association"] in TRUSTED or comment["user"]["login"] in BOTS
 
 
-def records():
-    """(what was read, which atoms a pull request asked for), from those who may write here and the workflow."""
-    read, wanted = [], set()
+def ledger():
+    """(what was read, which atoms a pull request asked for, which texts kept the mathematics of an earlier one).
+
+    From those who may write here and the workflow. A text that kept the mathematics of one that was read counts as read.
+    """
+    read, wanted, same = [], set(), []
     for c in comments(LEDGER):
         if ours(c):
             for found in RECORD.findall(c["body"]):
                 read.append({**json.loads(found), "url": c["html_url"]})
             for found in WANTED.findall(c["body"]):
                 wanted |= set(json.loads(found))
-    return read, wanted
+            for found in SAME.findall(c["body"]):
+                same.append({**json.loads(found), "url": c["html_url"]})
+    done, more = {(r["unit"], r["text"]) for r in read}, True
+    while more:  # one change after another
+        more = [s for s in same if (s["unit"], s["was"]) in done and (s["unit"], s["text"]) not in done]
+        done |= {(s["unit"], s["text"]) for s in more}
+        read += more
+    return read, wanted, same
+
+
+def records():
+    return ledger()[:2]
 
 
 def present(ref, ahead=None):
@@ -237,6 +275,87 @@ def queue(found, trees, read, wanted):
 def record(unit, tree, **more):
     line = {"unit": unit, "text": tree.fingerprint(unit), "sha": tree.sha, **more}
     return f"<!-- astra-record {json.dumps(line)} -->"
+
+
+# ---- changes that leave the mathematics alone ----
+
+def says_same(tree, unit):
+    """Whether the front matter of a text says that its last change left the mathematics alone."""
+    paths = [p for p in tree.parts(unit) if p.endswith(".md")]
+    front = re.match(r"---\n(.*?\n)---\n", tree.read(paths[0]), re.S) if paths else None
+    return bool(front and re.search(r"^mathematics-changed: *['\"]?no['\"]?\s*(#.*)?$", front[1], re.M))
+
+
+def bare(value):
+    """YAML without its certificates, which prove what is there and add nothing to it."""
+    if isinstance(value, dict):
+        return {k: bare(v) for k, v in value.items() if k != "lean"}
+    return [bare(v) for v in value] if isinstance(value, list) else value
+
+
+def only_certificates(old, tree, unit):
+    """Whether two texts of a unit differ in nothing but their `lean:` blocks."""
+    try:
+        import yaml
+    except ImportError:  # then the text is read once more, which does no harm
+        return False
+    before, after = old.parts(unit), tree.parts(unit)
+    return before == after and all(
+        old.files[p] == tree.files[p]
+        or p.endswith(".yaml") and bare(yaml.safe_load(old.read(p))) == bare(yaml.safe_load(tree.read(p))) for p in after)
+
+
+def new_claims(old, tree, unit):
+    """IDs of the claims, drills or atoms that the later text has and the earlier one has not, or has opened again."""
+    def ids(where, open_only):
+        out, last = set(), None
+        for path in where.parts(unit):
+            if path.endswith(".yaml") and not path.endswith("/again.yaml"):
+                for line in where.read(path).splitlines():
+                    found = re.match(r" *(?:- )?id: *(\S+)", line)
+                    last = found[1] if found else last
+                    if (found and not open_only) or (open_only and re.fullmatch(r" *status: open", line)):
+                        out.add(last)
+        return out
+    return sorted((ids(tree, False) - ids(old, False)) | (ids(tree, True) - ids(old, True)))
+
+
+def same_mark(unit, tree, old, why):
+    line = {"unit": unit, "text": tree.fingerprint(unit), "was": old.fingerprint(unit), "sha": tree.sha, "why": why}
+    return f"<!-- astra-same {json.dumps(line).replace('<', chr(92) + 'u003c').replace('>', chr(92) + 'u003e')} -->"
+
+
+def unchanged(tree, base, units, read, same):
+    """(unit, its earlier tree, the reason) for each unit of a pull request of which can be seen that its mathematics
+    is that of its earlier text: its front matter says so in this pull request, or only certificates were added."""
+    known = {(r["unit"], r["text"]) for r in [*read, *same]}
+    last = {r["unit"]: r for r in read}
+    old, out, seen_at = None, [], {}
+    for unit in units:
+        if (unit, tree.fingerprint(unit)) in known:
+            continue
+        sha = last[unit]["sha"] if unit in last else None
+        if sha and sha not in seen_at:  # the commit may be gone with its branch
+            seen_at[sha] = Tree(sha) if git("cat-file", "-t", sha, fails=True).strip() == "commit" else None
+        seen = seen_at.get(sha)
+        if seen and seen.has(unit) and only_certificates(seen, tree, unit):
+            out.append((unit, seen, "only certificates were added"))
+            continue
+        if says_same(tree, unit):
+            old = old or Tree(git("merge-base", base, tree.sha).strip())
+            # a line that was there before speaks of an earlier change
+            if old.has(unit) and not says_same(old, unit) and not new_claims(old, tree, unit):
+                out.append((unit, old, "its front matter says so"))
+    return out
+
+
+def note_same(number, tree, found):
+    """Put on record that these texts of a pull request keep the mathematics of their earlier ones."""
+    for i in range(0, len(found), 60):  # a comment holds 65,536 characters
+        some = found[i:i + 60]
+        comment(LEDGER, f"#{number} at `{tree.sha[:9]}` leaves the mathematics of these texts as it was:\n\n"
+                + "\n".join(f"- `{u}`: {quiet(why)}" for u, _, why in some) + "\n",
+                *(same_mark(u, tree, old, why) for u, old, why in some))
 
 
 def comment(issue, text, *marks):
@@ -459,10 +578,34 @@ def api(args):
 
 # ---- the commands ----
 
+def declare(args, top):
+    if args.units and not args.why:
+        top.error("say with --why what was changed and who compared the texts")
+    pull = gh(f"pulls/{args.pr}")
+    tree, units = pull_units(args.pr)
+    if args.units:
+        old = Tree(args.since or git("merge-base", pull["base"]["sha"], tree.sha).strip())
+        found = []
+        for unit in args.units:
+            if not tree.has(unit) or not old.has(unit):
+                sys.exit(f"astra: {unit} is new, so its mathematics is")
+            new = new_claims(old, tree, unit)
+            if new:
+                sys.exit(f"astra: {unit} has new or open claims: {', '.join(new)}")
+            found.append((unit, old, args.why))
+    else:
+        read, _, same = ledger()
+        found = unchanged(tree, pull["base"]["sha"], units, read, same)
+    if found:
+        note_same(args.pr, tree, found)
+    print("\n".join([f"{u}: {why}" for u, _, why in found] + [f"{len(found)} texts keep the mathematics of their earlier ones"]))
+    return 0
+
+
 def main(argv=None):
     top = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = top.add_subparsers(dest="command", required=True)
-    for name in ("queue", "want", "mark", "api"):
+    for name in ("queue", "want", "mark", "same", "api"):
         p = sub.add_parser(name)
         p.add_argument("--ref", default="origin/main")
         if name == "want":
@@ -471,6 +614,11 @@ def main(argv=None):
             p.add_argument("units", nargs="+")
             p.add_argument("--sha", required=True)
             p.add_argument("--note", required=True)
+        if name == "same":
+            p.add_argument("units", nargs="*", help="none: those of which it can be seen, by their front matter or their files")
+            p.add_argument("--pr", type=int, required=True)
+            p.add_argument("--since", help="the commit with the earlier text; if left out, where the pull request began")
+            p.add_argument("--why", help="what was changed, and who compared the two texts")
         if name == "api":
             p.add_argument("units", nargs="*")
             p.add_argument("--pr", type=int)
@@ -487,6 +635,8 @@ def main(argv=None):
         if not args.pr and not args.units:
             top.error("name units, or a pull request with --pr")
         return api(args)
+    if args.command == "same":
+        return declare(args, top)
     if args.command == "want":
         print(f"{want(pull_units(args.pr)[1], args.pr)} atoms asked for; the queue holds them once they are merged")
         return 0

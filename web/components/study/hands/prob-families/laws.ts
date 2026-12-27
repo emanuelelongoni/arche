@@ -14,7 +14,7 @@ export const LAWS: Law[] = [
   { name: "lamps", A: (e) => -Math.log(-e), mean: (e) => -1 / e, eta: (m) => -1 / m, from: -1.4, to: -0.06 },
 ];
 
-/** The logarithm of the product of the chances for one observation on average, up to a term without η. */
+/** The logarithm of the product of the chances or densities, divided by the number of observations, up to a term without η. */
 export const hill = (law: Law, average: number, eta: number) => eta * average - law.A(eta);
 
 /** The top of the hill, or null if it has none. Its height is then 0 for the coin and the telephone. */

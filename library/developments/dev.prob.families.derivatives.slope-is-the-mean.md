@@ -7,7 +7,7 @@ checks: dev.prob.families.derivatives.slope-is-the-mean/checks/
 mathematics: dev.prob.families.derivatives.slope-is-the-mean/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Here are three small sets of data. The numbers are invented, and the observations are independent.
@@ -20,7 +20,7 @@ Three lamps burn for $5$, $1$ and $6$ months. The density of the burning time $x
 
 In each case multiply the chances, or the densities, of all the data. Then look for the parameter that makes the product [as large as possible][^ml].
 
-[^ml]: This parameter explains the data best. The method is called *maximum likelihood*.
+[^ml]: Among these laws the one with this parameter gives the observed data the largest chance, or the largest density. That is not a chance of the parameter. The method is called *maximum likelihood*.
 
 :::write guess line | Three results
 Find the best parameter in at least two of the three cases. Do you see something that they have in common?
@@ -128,7 +128,7 @@ If it never rings. The average is $0$, but the mean $\lambda = e^\eta$ is always
 
 In an exponential family the density $w(x)e^{\eta x - A(\eta)}$ is $0$ only where $w(x)$ is, and this does not depend on $\eta$. So *all laws of one family allow the same observations.* The laws that are spread evenly from $0$ to $\theta$ do not, since $\theta$ is the end of what is allowed. So they are not an exponential family, in whatever way one writes them.
 
-That is why they gave another answer at the beginning. An edge does not speak through an average.
+What gave another answer at the beginning was the edge. The density $\frac1\theta$ of each observation grows as $\theta$ becomes smaller, and only the largest observation stops this, since $\theta$ must not be less. So here the largest observation decides, and not the average.
 
 ::drills equation
 
@@ -178,11 +178,11 @@ The burning times of lamps are independent with the density $\frac1m e^{-x/m}$ f
 +++ hint
 Add up all the hours that all lamps have burned.
 +++
-(a) The average of the failures is always less than $c$, whatever $m$ is. The lamps that live long have been left out.
+(a) If at least one lamp has failed, the average of the failures is less than $c$, whatever $m$ is. If none has failed, there is no average. The lamps that live long have been left out.
 
 (b) Let $W = t_1 + \dots + t_k + (n-k)c$ be the sum of all burning hours. The product is $m^{-k}e^{-W/m}$. Its logarithm $-k\ln m - \frac Wm$ has the derivative $\frac{W - km}{m^2}$. It is positive for $m < \frac Wk$ and negative for $m > \frac Wk$. So the best $m$ is $\frac Wk$.
 
-(c) The first estimate is $50$ hours. The second one is $\frac{30 + 70 + 800}{2} = 450$ hours. If no lamp fails, the product is $e^{-W/m}$, and it grows with $m$ for ever. The data give no upper bound for $m$. *All hours count, but one divides by the failures only.*
+(c) The first estimate is $50$ hours. The second one is $\frac{30 + 70 + 800}{2} = 450$ hours. If no lamp fails, there is nothing to average in (a). In (b) the product is then $e^{-W/m}$, and it grows with $m$ for ever. The data give no upper bound for $m$. *All hours count, but one divides by the failures only.*
 :::
 
 :::write cycles-of-permutations proof | A family of permutations
@@ -204,7 +204,7 @@ Give each permutation $g$ of $n$ things the weight $w^{c(g)}$, where $w > 0$ and
 
 (c) $A'(\eta) = \sum_{j=0}^{n-1}\frac{e^\eta}{e^\eta + j} = \sum_{j=0}^{n-1}\frac{w}{w+j}$. For $w = 1$ this is $1 + \frac12 + \dots + \frac1n$.
 
-(d) $A''(\eta) = \sum_{j=0}^{n-1}\frac{jw}{(w+j)^2}$. Each term is the variance of a coin with the chance $\frac{w}{w+j}$. *Indeed the number of cycles has the same law as the number of heads if one tosses $n$ independent coins with these chances.* One sees it from the product in (a).
+(d) $A''(\eta) = \sum_{j=0}^{n-1}\frac{jw}{(w+j)^2}$. Each term is the variance of a coin with the chance $\frac{w}{w+j}$. *Indeed the number of cycles has the same law as the number of heads if one tosses $n$ independent coins with these chances.* For let $Z(w)$ be the product in (a). The mean of $z^{c(g)}$ is $\frac{Z(wz)}{Z(w)} = \prod_{j=0}^{n-1}\frac{wz + j}{w + j}$ for each $z > 0$. The factor with $j$ is the mean of $z^x$ for one coin, where $x$ is $1$ with the chance $\frac{w}{w+j}$ and otherwise $0$. For independent coins these means are multiplied. So both laws give the same polynomial in $z$, and its coefficients are the chances.
 :::
 
 :::write least-assumption proof | The law that assumes the least

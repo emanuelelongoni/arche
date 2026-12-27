@@ -30,7 +30,8 @@ export default function OwnLaw() {
   const f = (e: number) => hill(law, average, e);
   const go = (e: number) => walk(clamp(e, law.from, law.to));
   const steep = average - mean;
-  const at = Math.abs(steep) < 0.004;
+  const at = best !== null && Math.abs(eta - best) < 1e-9;
+  const near = !at && Math.abs(steep) < 0.004;
   const [x, y] = [X(eta), Y(Math.max(f(eta), peak - 1.9))];
   // The tangent, as long as fits.
   const tilt = -(steep * 130 * (law.to - law.from)) / 540;
@@ -51,7 +52,7 @@ export default function OwnLaw() {
         {BEFORE[which]} <Scrub value={sum} min={data.from} max={data.to} px={18} label={data.says(sum)} on={put} /> {AFTER[which](sum)}. Walk on the hill.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 370" className="art" role="img" aria-label="The logarithm of the product of the chances, above η">
+        <svg ref={svg} viewBox="0 0 600 370" className="art" role="img" aria-label="The logarithm of the product of the chances or densities, divided by the number of observations, up to a constant, above η">
           <path className="axis" d="M30 322H570" />
           <text x={570} y={358} className="sym">
             η
@@ -72,9 +73,11 @@ export default function OwnLaw() {
                 ? `The hill rises ${average ? "to the right" : "to the left"} for ever. The mean comes nearer to ${dec(average, 0)}, and no law of the family has it.`
                 : at
                   ? "This is the top: the two agree."
-                  : steep > 0
-                    ? "The mean is below your average, so the hill still rises to the right."
-                    : "The mean is above your average, so the top lies to the left."}
+                  : near
+                    ? `You are very near the top. It lies a little to the ${steep > 0 ? "right" : "left"}.`
+                    : steep > 0
+                      ? "The mean is below your average, so the hill still rises to the right."
+                      : "The mean is above your average, so the top lies to the left."}
             </p>
           </Say>
           <p className="hands__acts">

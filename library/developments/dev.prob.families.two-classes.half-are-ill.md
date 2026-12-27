@@ -7,7 +7,7 @@ checks: dev.prob.families.two-classes.half-are-ill/checks/
 mathematics: dev.prob.families.two-classes.half-are-ill/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 An illness strikes one person in ten thousand. Does it have to do with a certain dust? One could follow a million people for years, and would see about a hundred cases. That is too expensive.

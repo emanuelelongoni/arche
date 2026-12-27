@@ -45,7 +45,7 @@ export default function OwnStudy() {
             <span>{count(d)}</span>
             <span>{d && b ? dec(b / d) : "–"}</span>
           </div>
-          <p className="lab">These are the numbers that one expects on average. In the country the odds are 0.0002 and 0.00006, and their quotient is 3.5.</p>
+          <p className="lab">These are the numbers that one expects on average. In the country the odds are 60 : 299970 and 40 : 699930, and their quotient is exactly 3.5.</p>
         </div>
         <Say tall={9.2} narrow={12.5}>
           {q === null ? (

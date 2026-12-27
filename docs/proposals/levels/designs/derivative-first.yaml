@@ -2,7 +2,7 @@ title: What a slope knows
 question: What does the derivative know about the function?
 answer: >-
   At one point it knows the best straight line. Knowing the slope at every point of an interval, one knows the function up to a constant. The step from the points to the interval is the mean value theorem: every average slope is a slope somewhere. From it one reads where a function rises, how it bends and how far it can get. Several derivatives at one point give a
-  polynomial that stays close to the function near this point, with an error that has a formula. All derivatives at one point together need not know the function.
+  polynomial that stays close to the function near this point, and if there is one derivative more on the way, the error has a formula. All derivatives at one point together need not know the function.
 belongs: >-
   A reading belongs if it draws a conclusion about a function of one real variable from its derivatives, or finds derivatives by rules. Derivatives between spaces with a length stand in *The best linear map*. Equations that contain the derivative stand in *Repeating a step*, and areas in *Adding up what changes*
 readings:
@@ -19,7 +19,7 @@ readings:
       - find the slope of a function at a point by writing down the error
       - derive the rules for products, composites and inverses from calculations with small errors
       - tell where the usual short proof of the chain rule divides by zero, and repair it
-      - prove that at a highest point inside an interval the slope is 0, and Rolle's theorem from it
+      - prove that at a highest point inside an interval the slope, if there is one, is 0, and Rolle's theorem from it
       - use the mean value theorem to bound a difference or to count the solutions of an equation
     needs:
       line-gaps/what-missing-between-fractions: Least upper bounds. The page recalls that a continuous function on a closed interval has a highest point.
@@ -38,7 +38,7 @@ readings:
       places-for-a-field/when-do-roots-coincide: The formula for the slope of a polynomial makes sense over any field, without a limit.
     note: >-
       Two halves: calculating at a point, and passing from points to an interval. Say at the turn that the rules alone do not give the second half. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$.
-      Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, the rules resting on the approximation, the others on it and on the highest point.
+      Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, for a path in the plane that does not end where it began, the velocity is somewhere a multiple of the chord, perhaps zero. If the path is closed, the equation of the theorem holds but says nothing. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, the rules resting on the approximation, the others on it and on the highest point.
 
   - id: what-sign-say
     question: What does the sign of a slope say?
@@ -79,7 +79,7 @@ readings:
     role: spine
     exists: dev.ana.deriv.taylor.wandering-centre
     answer: >-
-      The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance, and it has the form of the next term, taken at a point in between, or of an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and
+      The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance. If a real function has one derivative more on an open interval that contains both points, the error has the form of the next term, taken at a point in between. If this last derivative is also continuous, the same calculation gives the error as an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and
       whose derivatives at a point are all 0. If on an open interval no derivative is negative at any point, the series at each of its points gives the function near this point.
     opening: >-
       Take a calculator that can only add, subtract, multiply and divide. How does it find the sine of one tenth? It writes $0.1-\frac{0.001}6$ and has nine correct digits after one more term. What must one know about the sine at the single point 0 to calculate it elsewhere, and how does one know which digits are right?
@@ -92,7 +92,7 @@ readings:
     needs:
       derivative-first/what-rules: The mean value theorem for two functions.
       derivative-first/what-sign-say: A bound for the slope bounds the growth.
-      riemann-integral/why-area-slope-inverse-each: The change of a function is the integral of its slope.
+      riemann-integral/why-area-slope-inverse-each: The change of a function is the integral of its slope, if the slope can be integrated in the sense of Riemann.
       riemann-integral/what-can-calculated: Integration by parts.
       series/which-tests-decide: A geometric series and series under it.
     helps:
@@ -108,5 +108,5 @@ readings:
       series-memory/what-names-change: The derivatives at one point can also be the answers to a question of counting.
       split-ring/how-many-theorems: If $f$ is a polynomial, its Taylor polynomial of degree at most $n$ at $a$ is the remainder on division by $(x - a)^{n + 1}$. To prescribe values at several points is to prescribe remainders for several divisors $x - a_i$. One theorem covers both.
     note: >-
-      Move the centre: keep $x$ and let the centre $t$ walk from $a$ to $x$. The error as a function of $t$ has a derivative that collapses to one term. This one observation gives both forms of the error, by the mean value theorem and by the integral, and the map shows them side by side. Do not present them as two theorems.
-      Then the function $e^{-1/x^2}$. Bernstein's theorem is the surprise at the end: signs alone decide. Pictures: the sine with its first four polynomials; the centre that walks and the error that shrinks.
+      Move the centre: keep $x$ and let the centre $t$ walk from $a$ to $x$. The error as a function of $t$ has a derivative that collapses to one term. This one calculation gives both forms of the error, and the map shows them side by side. Say what each needs. The mean value theorem needs only that the derivative of order $n+1$ exists, the integral that it is continuous.
+      Then the function $e^{-1/x^2}$. Bernstein's theorem is the surprise at the end: signs alone decide. Pictures: the sine with its first four polynomials; the centre that walks and the error that is 0 at the end. On the way it need not shrink all the time.

@@ -5,6 +5,7 @@ import * as X from "./math.js";
 const coin = () => (Math.random() < 0.5 ? 1 : -1);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const times = (n) => (n === 0 ? "never" : n === 1 ? "once" : `${n} times`);
 const path = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
 const hint = (text) => el(`<figcaption>${text}</figcaption>`);
 
@@ -26,7 +27,7 @@ export const pieces = {
       S("text", { x: 6, y: 292, class: "small" }, svg).textContent = "left";
       const at = h.at(-1), heads = steps.filter((s) => s > 0).length;
       const where = at ? `${many(Math.abs(at), "house")} to the ${at > 0 ? "right" : "left"}` : "at home";
-      const seen = zero.length ? `Home again ${zero.length === 1 ? "once" : `${zero.length} times`}, last after ${zero.at(-1)} tosses.` : "Not home again yet.";
+      const seen = zero.length ? `Home again ${times(zero.length)}, last after ${zero.at(-1)} tosses.` : "Not home again yet.";
       says.textContent = steps.length ? `${many(heads, "head")}, ${many(steps.length - heads, "tail")}: ${where}. ${seen}` : "Nobody has tossed yet. The walker is at home.";
       for (const b of more.children) b.disabled = steps.length >= 5000 && b.textContent !== "Begin again";
     };
@@ -62,8 +63,8 @@ export const pieces = {
     const fresh = () => {
       if (s !== 0 && s !== 1) return;
       do {
-        steps = Array.from({ length: N }, (_, i) => (i < N / 2 ? 1 : -1)).sort(() => Math.random() - 0.5);
-      } while (X.lowest(steps) < 1 || Math.min(...X.heights(steps)) < -4);
+        steps = Array.from({ length: N }, coin);
+      } while (!X.isLevel(steps) || Math.min(...X.heights(steps)) > -2 || Math.min(...X.heights(steps)) < -4);
       moved = false;
       s = 0;
       draw();
@@ -155,7 +156,7 @@ export const pieces = {
           S("line", { x1: x(t), x2: x(t), y1: 22 + 50 * r, y2: 40 + 50 * r, class: r === 2 ? "tick tick--both" : "tick", "stroke-width": long > 200 && r < 2 ? 1.6 : 4 }, rows);
         }
       });
-      says.textContent = `After ${many(n, "toss", "tosses")}: the first coin was level ${count[0]} times, the second ${count[1]} times, and both together ${count[2]} times.`;
+      says.textContent = `After ${many(n, "toss", "tosses")}: the first coin was level ${times(count[0])}, the second ${times(count[1])}, and both together ${times(count[2])}.`;
       for (const b of [...act.children].slice(0, 3)) b.disabled = n >= T;
     };
     const go = (k) => () => {
@@ -203,7 +204,7 @@ export const pieces = {
       });
       for (const x of [-130, 130]) S("circle", { cx: x, r: 7, class: "nail" }, wall);
       S("circle", { cy: -140, r: 8, class: "mark" }, wall);
-      if (word.length > most) S("text", { y: 60, class: "middle" }, wall).textContent = `the first ${most} of ${word.length} letters`;
+      if (word.length > most) [`first ${most} of`, `${word.length} letters`].forEach((s, i) => (S("text", { y: 40 + 24 * i, class: "middle" }, wall).textContent = s));
 
       left.replaceChildren();
       const far = Math.max(4, ...plane.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y)))) + 1, U = 100 / far;
@@ -258,7 +259,9 @@ export const pieces = {
       S("rect", { x: 0, y: 0, width: 33 * K, height: 32 * K, class: "frame" }, svg);
       for (const i of start) {
         const y = (32 - h[i]) * K, right = i === 1 || i === 4;
-        S("line", { x1: right ? 18 * K : -6, x2: right ? 33 * K + 6 : 18 * K, y1: y, y2: y, class: "level" }, svg);
+        const [x1, x2] = { 1: [18, 33], 2: [0, 18], 3: [14, 25], 4: [24, 33] }[i];
+        S("line", { x1: x1 * K, x2: x2 * K, y1: y, y2: y, class: "level" }, svg);
+        S("line", { x1: right ? x2 * K : -7, x2: right ? 33 * K + 7 : x1 * K, y1: y, y2: y, class: "lead" }, svg);
         S("text", { x: right ? 33 * K + 20 : -20, y: y + 7, class: "middle middle--name" }, svg).textContent = names[i];
       }
       area.textContent = `Sum of the areas: ${X.area(h).toFixed(1)}. ${fits ? "The squares fit." : "The squares do not fit."}`;
@@ -299,7 +302,8 @@ export const pieces = {
     const side = el("<div></div>"), says = el('<div class="says" aria-live="polite"></div>');
     const lines = all.map(([a, b, c, d], k) => {
       const g = group(svg), at = { x1: a * U, y1: -b * U, x2: c * U, y2: -d * U };
-      S("line", { ...at, class: "reach" }, g);
+      const wide = b === d; // the part that can be pressed keeps away from the corners
+      S("rect", { x: a * U + (wide ? 9 : -13), y: -d * U + (wide ? -13 : 9), width: wide ? U - 18 : 26, height: wide ? 26 : U - 18, class: "reach" }, g);
       const l = S("line", { ...at, class: "road" }, g);
       press(g, "", () => {
         shut.has(k) ? shut.delete(k) : shut.add(k);
@@ -330,7 +334,7 @@ export const pieces = {
     const way = ["0,0", "1,0", "1,1", "0,1", "-1,1", "-1,0", "-1,-1", "0,-1", "1,-1", "2,-1", "2,0", "2,1", "3,1"];
     const inWay = (p, q) => way.some((w, i) => (w === p && way[i + 1] === q) || (w === q && way[i + 1] === p));
     side.append(hint("The larger a black point, the more surely one comes home from there before reaching the border."), says, buttons([["Open all", plan(() => false)], ["A comb", plan((a, b, c, d) => b === d && b !== 0)], ["A corridor", plan((a, b, c, d) => !inWay(`${a},${b}`, `${c},${d}`))], ["Close ten by chance", () => {
-      const free = all.map((_, k) => k).filter((k) => !shut.has(k)).sort(() => Math.random() - 0.5);
+      const free = all.map((_, k) => k).filter((k) => !shut.has(k) && X.dist(all[k][0], all[k][1]) && X.dist(all[k][2], all[k][3])).sort(() => Math.random() - 0.5);
       free.slice(0, 10).forEach((k) => shut.add(k));
       draw();
     }]]));
@@ -351,15 +355,15 @@ export const pieces = {
         const [x1, y1] = spot(r.from), [x2, y2] = spot(r.to);
         S("line", { x1, y1, x2, y2, class: "ray", "stroke-width": Math.max(1.3, 15 * d ** (-0.62 * r.stage)) }, svg);
       }
-      if (J < 4) for (const r of rays) if (r.stage < J) S("circle", { cx: spot(r.to)[0], cy: spot(r.to)[1], r: 4, class: "walker" }, svg);
+      if (J < (d === 2 ? 4 : 3)) for (const r of rays) if (r.stage < J) S("circle", { cx: spot(r.to)[0], cy: spot(r.to)[1], r: 4, class: "walker" }, svg);
       S("circle", { cx: 90, cy: 445, r: 11, class: "mark" }, svg);
       const k = d ** (J + 1);
       says.innerHTML = `<p>Stage ${J}: ${k} rays with ${many(2 ** J, "street")} each. The way uses each of these streets with the chance 1 in ${k}.</p><p>Sum of the squares of the chances, over all streets drawn: <b>${X.crowding(d, J).toFixed(3)}</b>.</p>`;
       act.children[0].disabled = J === 0;
-      act.children[1].disabled = J === 4;
+      act.children[1].disabled = J === (d === 2 ? 4 : 3);
     };
     const act = buttons([["One stage less", () => (J--, draw())], ["One stage more", () => (J++, draw())]]);
-    side.append(choice([[2, "In the plane"], [3, "In space"]], d, (v) => ((d = v), draw())), says, act);
+    side.append(choice([[2, "In the plane"], [3, "In space"]], d, (v) => ((d = v), (J = Math.min(J, d === 2 ? 4 : 3)), draw())), says, act);
     box.append(side);
     draw();
   },

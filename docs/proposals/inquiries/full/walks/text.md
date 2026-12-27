@@ -264,7 +264,7 @@ So the mean time is the number of positions, exactly $43\,252\,003\,274\,489\,85
 
 With one turn each second this is about a hundred times the age of the universe. We have not used anything about the cube except the number of its positions, and that a turn can be undone.
 
-A finite net therefore holds no secret for our question. In it the walker surely comes home, and the mean time is a number. With infinitely many places the mean time is infinite, if they come home surely. The question that remains is this "if".
+A finite net therefore holds no secret for our question. In it the walker surely comes home, and the mean time is a number. In an infinite net of this kind the mean time is infinite even if they surely come home. The question that remains is this "if".
 
 :::answer 1
 **Must a walk without a plan come home?** What do you say now about the line, about finite nets, about the time? Which of your proofs would still work in a town with streets in two directions?
@@ -428,7 +428,7 @@ The horizontal lines are the places. There are six: the top, the bottom, and fou
 :::piece squares
 :::
 
-The piece can do two things, and for the first one you need only look. *Send walkers off from one of the four inner lines, and see how many of them reach the top before the bottom.*
+*Leave the sliders alone for now. Send walkers off from one of the four inner lines, and see how many of them reach the top before the bottom.*
 
 :::try observe
 Compare the shares with the height of the line from which the walkers started. What do you guess?
@@ -474,7 +474,7 @@ A narrow and high rectangle is hard to get through. A wide and low one is easy.
 
 ## The least area
 
-The rectangle can do something else. Take its four inner lines and move them to wrong heights. *This is the second thing in the piece.* Each square is then drawn with the difference of its two heights as its side. The squares do not fit any more. They overlap, and there are gaps. The sum of their areas is written below.
+The rectangle can do something else. Take its four inner lines and move them to wrong heights. *The four sliders do this.* Each square is then drawn with the difference of its two heights as its side. The squares do not fit any more. They overlap, and there are gaps. The sum of their areas is written below.
 
 :::try settle
 Move the lines, and try to make the sum of the areas as small as possible. Then press "Let them settle", which puts each line at the mean of its neighbours, again and again. What do you find?

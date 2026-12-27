@@ -2,12 +2,11 @@
 
 import { Choose, kept, Scrub } from "../kit";
 import { dec } from "../numbers";
-import { least, moved, polar, product, size, type Point } from "./loops";
-import { at, CX, CY, Hold, ONE, Plane, Said, through } from "./plane";
+import { above, around, least, moved, size, type Point } from "./loops";
+import { at, complex, CX, CY, Hold, ONE, Plane, Said, through } from "./plane";
 
 const FIRST: Point[] = [[0.7, 0.6], [-0.9, 0.3], [0.2, -0.9], [1.9, 0.9]];
 const own = kept({ all: FIRST, k: 4, R: 1.4, c: [0.9, -0.7] as Point });
-const STEPS = Array.from({ length: 720 }, (_, i) => i / 720);
 const count = (n: number) => (n === 1 ? "one zero" : `${n || "no"} zeros`);
 
 /** The reader's own zeros and a disc: the values go round 0 as often as there are zeros inside. With `leash`, a constant is added. */
@@ -17,10 +16,10 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
   const edge = zeros.some((a) => Math.abs(size(a) - R) < 1e-6);
   const inside = (l: Point[]) => l.filter((a) => size(a) < R).length;
   const leash = show === "leash";
-  const values = STEPS.map((t) => product(zeros, polar(R, t)));
-  const dog = STEPS.map((t) => product(zeros, polar(R, t), c));
+  const values = around(zeros, R);
+  const dog = leash ? around(zeros, R, c) : [];
   // Directions are true. Distances are drawn as their k-th root, so that everything finds room.
-  const most = Math.max(...values.map(size), ...(leash ? dog.map(size) : [])) ** (1 / k);
+  const most = Math.max(...values.map(size), ...dog.map(size)) ** (1 / k);
   const short = (w: Point): Point => {
     const r = size(w);
     const s = r ? (2.75 * r ** (1 / k)) / most / r : 0;
@@ -29,10 +28,13 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
   const min = least(zeros, R);
   const after = moved(zeros, c);
   const n = inside(zeros);
-  // Both numbers are computed with rounding, so neither verdict is given too near its border.
-  const safe = size(c) < min - 1e-6;
+  const safe = leash && !edge ? above(zeros, R, size(c)) : null;
+  // The moved zeros are computed with rounding, so nothing is said about one that is too near the edge.
   const near = after.some((a) => Math.abs(size(a) - R) < 5e-3);
   const m = inside(after);
+  const away = after.filter(([x, y]) => Math.abs(x) > 4 || Math.abs(y) > 3);
+  // The dot of the post has the radius 6 in the drawing.
+  const hidden = !edge && Math.min(...[...values, ...dog].map((w) => size(short(w)))) * ONE < 7;
   return (
     <>
       <p>{leash ? "Your zeros again. Now a constant c is added to the function: this is the dog, and c is the leash. Pull the ring to change it." : "Place the zeros of a polynomial f yourself, and make the disc larger or smaller. The point z goes once round the edge."}</p>
@@ -83,7 +85,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
         ) : (
           <>
             <p className="big">
-              |c| = {dec(size(c), 2)}, and the smallest value of |f| at the edge is about {dec(min, 2)}. {safe ? `The leash is short enough: ${count(n)} before and after.` : size(c) > min + 1e-6 ? "The leash is too long at some place." : "So the leash just reaches the post."}
+              |c| = {dec(size(c), 2)}, and the smallest value of |f| at the edge is about {dec(min, 2)}. {safe ? `The leash is short enough: ${count(n)} before and after.` : safe === false ? "The leash is too long at some place." : "The two are too close for this calculation to decide."}
             </p>
             <p>
               {safe
@@ -93,11 +95,12 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
                   : m === n
                     ? `Nothing is promised now. The count is still ${m}, but the theorem does not say so.`
                     : `Nothing is promised now. In fact the disc had ${count(n)}, and with c it has ${m}.`}
+              {away.length > 0 && ` Outside the drawing: ${away.map((a) => complex(a, 2)).join(", ")}.`}
             </p>
           </>
         )}
       </Said>
-      <p className="lab">The second drawing shows f(z){leash ? " in green and f(z) + c in orange" : ""}. The directions seen from 0 are true, the distances are pressed together.</p>
+      <p className="lab">The second drawing shows f(z){leash ? " in green and f(z) + c in orange" : ""}. The directions seen from 0 are true, the distances are pressed together.{hidden && " Here a curve comes so close to 0 that the point hides on which side it passes."}</p>
     </>
   );
 }

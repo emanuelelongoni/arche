@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { area, crossings, distance, highest, least, line, LINES, back, moved, mul, inverse, polar, power, product, regions, ROUND, said, size, sub, turns, type Point } from "../../components/study/hands/ana-complex/loops.ts";
+import { above, area, around, crossings, distance, highest, least, line, LINES, back, moved, mul, inverse, polar, power, product, regions, ROUND, said, size, sub, turns, type Point } from "../../components/study/hands/ana-complex/loops.ts";
 import { block, cut, hits, measures, ways } from "../../components/study/hands/ana-fourier/more.ts";
 import { caught, fejer, meanSquare, saw, sawSum, sawTop, share, shares, sum, value } from "../../components/study/hands/ana-fourier/waves.ts";
 import { after, error, wound } from "../../components/study/hands/ana-transform/bells.ts";
@@ -131,8 +131,29 @@ test("bells: each transform is the integral of the one before, and the sums at t
 test("zeros on the border: the leash that just reaches, and moved zeros too near the edge", () => {
   // f = z - (1.5 + 2i) and |c| = 1/2: the zero of f + c lies on the circle with the radius 3.
   const [a, c]: Point[] = [[1.5, 2], [-0.3, -0.4]];
-  assert.ok(!(size(c) < least([a], 3) - 1e-6));
+  assert.notEqual(above([a], 3, size(c)), true);
   assert.ok(Math.abs(size(moved([a], c)[0]) - 3) < 5e-3);
   // Both zeros of z² + 0.2 + 0.3i lie just outside the radius 0.6.
   for (const z of moved([[0, 0], [0, 0]], [0.2, 0.3])) assert.ok(size(z) > 0.6 && size(z) - 0.6 < 5e-3);
+});
+
+test("the leash: safe only if every arc is, and narrow troughs are found", () => {
+  const four: Point[] = [[-3, 0.1], [2, 2.2], [3.1, 1.3], [3, -1.5]];
+  near(least(four, 3), 0.34855, 1e-4);
+  assert.equal(above(four, 3, 0.7), false);
+  assert.equal(above(four, 3, 0.3), true);
+  // Three zeros a hair beside the edge: the least value is positive, but too small to tell from 0.
+  assert.notEqual(above([[3, 0.1], [3, 0.1], [3, 0.1]], 3, 0), false);
+  let undecided = 0;
+  const at = (n: number) => ((n * 7919) % 61) / 10 - 3;
+  for (let i = 0; i < 300; i++) {
+    const zeros = Array.from({ length: 1 + (i % 4) }, (_, j): Point => [at(8 * i + j), at(8 * i + j + 31) * 0.9]);
+    const [R, c] = [0.2 + (i % 29) / 10, [at(5 * i + 3) / 2, at(5 * i + 11) / 2] as Point];
+    const safe = above(zeros, R, size(c));
+    if (safe === null) undecided++;
+    const inside = (l: Point[]) => l.filter((a) => size(a) < R).length;
+    if (safe) assert.equal(inside(moved(zeros, c)), inside(zeros));
+    if (zeros.every((a) => Math.abs(size(a) - R) > 0.02)) assert.equal(turns(around(zeros, R), [0, 0]), inside(zeros));
+  }
+  assert.ok(undecided < 5, `${undecided}`);
 });

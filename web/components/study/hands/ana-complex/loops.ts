@@ -86,14 +86,45 @@ export function moved(zeros: Point[], c: Point): Point[] {
     });
   return r;
 }
-/** The least size of the product on the circle round 0 with the radius R. */
+/** About the least size of the product on the circle round 0 with the radius R: the lowest place found from many beginnings, the directions of the zeros among them. */
 export const least = (zeros: Point[], R: number, c: Point = [0, 0]) => {
   const f = (t: number) => size(product(zeros, polar(R, t), c));
-  let best = 0;
-  for (let i = 1; i < 720; i++) if (f(i / 720) < f(best)) best = i / 720;
-  for (let d = 1 / 720; d > 1e-9; d /= 2) for (const t of [best - d, best + d]) if (f(t) < f(best)) best = t;
-  return f(best);
+  const all = Array.from({ length: 720 }, (_, i) => f(i / 720));
+  const low = all.flatMap((v, i) => (v <= all[(i + 1) % 720] && v <= all[(i + 719) % 720] ? [i / 720] : []));
+  return Math.min(...[...low, ...zeros.map(([x, y]) => Math.atan2(y, x) / TAU)].map((t) => {
+    for (let d = 1 / 720; d > 1e-10; d /= 2) for (const u of [t - d, t + d]) if (f(u) < f(t)) t = u;
+    return f(t);
+  }));
 };
+/**
+ * Whether the product is larger than `length` on the whole circle: true and false are proved, up to a margin for rounding, and null means undecided.
+ * On an arc whose points are at most h from its middle w, the product is at least that of the numbers |w - a| - h.
+ */
+export function above(zeros: Point[], R: number, length: number, budget = 20000): boolean | null {
+  const margin = 1e-9 * (1 + length);
+  if (least(zeros, R) < length - margin) return false;
+  const arcs = Array.from({ length: 64 }, (_, i): [number, number] => [(i + 0.5) / 64, 1 / 128]);
+  for (let i = 0; i < arcs.length; i++) {
+    if (i > budget) return null;
+    const [t, half] = arcs[i];
+    const w = polar(R, t);
+    const far = zeros.map((a) => size(sub(w, a)));
+    if (far.reduce((s, d) => s * d, 1) < length - margin) return false;
+    const h = TAU * R * half;
+    if (far.reduce((s, d) => s * Math.max(0, d - h), 1) <= length + margin) arcs.push([t - half / 2, half / 2], [t + half / 2, half / 2]);
+  }
+  return true;
+}
+/** The values on the circle, with more points wherever their direction changes fast. */
+export function around(zeros: Point[], R: number, c: Point = [0, 0], step = 0.15): Point[] {
+  const f = (t: number) => product(zeros, polar(R, t), c);
+  const between = (s: number, v: Point, t: number, w: Point, depth: number): Point[] => {
+    if (!depth || Math.abs(Math.atan2(cross(v, w), v[0] * w[0] + v[1] * w[1])) < step) return [v];
+    const m = f((s + t) / 2);
+    return [...between(s, v, (s + t) / 2, m, depth - 1), ...between((s + t) / 2, m, t, w, depth - 1)];
+  };
+  return Array.from({ length: 360 }, (_, i) => between(i / 360, f(i / 360), (i + 1) / 360, f((i + 1) / 360), 14)).flat();
+}
 /** Where the product of the distances to pins on the unit circle is largest on this circle: the place in turns, and the product. */
 export function highest(pins: number[]): [number, number] {
   const all = pins.map((t) => polar(1, t));

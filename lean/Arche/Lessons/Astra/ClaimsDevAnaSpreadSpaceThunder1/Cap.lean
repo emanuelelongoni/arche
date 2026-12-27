@@ -47,7 +47,7 @@ private theorem proj (a : E 3) (ha : ‖a‖ = 1) :
     rw [smul_apply,smul_eq_mul]
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (measure_lt_top _ _)
   apply by_polynomials
-  · rw [ae_map_iff hm.aemeasurable measurableSet_Icc]
+  · rw [ae_map_iff (p := fun x => x ∈ Icc (-1:ℝ) 1) hm.aemeasurable measurableSet_Icc]
     exact ae_of_all _ fun θ => abs_le.mp (by simpa [ha,norm_eq_of_mem_sphere θ] using abs_real_inner_le_norm a θ.val)
   · exact Measure.ae_smul_measure (ae_restrict_mem measurableSet_Icc) _
   · intro p

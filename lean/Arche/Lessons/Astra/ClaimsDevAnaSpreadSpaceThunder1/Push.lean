@@ -15,8 +15,8 @@ theorem line (t : ℝ) :
   have overlap (ht : 0 ≤ t) : u t = 1 / 2 * max (1 - max (3 - t) (-1)) 0 := by
     unfold u
     rw [setIntegral_indicator measurableSet_Icc, Icc_inter_Icc, setIntegral_const,
-      smul_eq_mul, mul_one, volume_real_Icc, sup_eq_max, inf_eq_min,
-      min_eq_right (by linarith : 1 ≤ 3 + t)]
+      smul_eq_mul, mul_one, volume_real_Icc,
+      inf_eq_right (by linarith : 1 ≤ 3 + t)]
   refine ⟨?_, ?_, ?_⟩
   · intro h k
     rw [overlap h, max_eq_left (show -1 ≤ 3 - t by linarith),
@@ -48,7 +48,7 @@ theorem shell (t : ℝ) (ht : 2 < t) :
     ring
   · apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le hl]
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun r : ℝ => 4 * π * r ^ 2 * (1 - (t - r) ^ 2)) (g := fun r : ℝ => 4 * r) (by fun_prop) (by fun_prop) ?_
     intro r hr
     have : 0 < r := by linarith [hr.1]
     positivity

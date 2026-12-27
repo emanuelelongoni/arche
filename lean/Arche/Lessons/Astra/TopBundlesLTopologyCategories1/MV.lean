@@ -126,4 +126,91 @@ def boundary (n : ℕ) : W R d k ↥(U ∩ V) n →ₗ[R] W R d k Y (n+1) where
   map_add' x y := Subtype.ext (funext fun i => map_add (shifted R c n _) (x.val i) (y.val i))
   map_smul' r x := Subtype.ext (funext fun i => map_smul (shifted R c n _) r (x.val i))
 
+include c in
+lemma firstExact (n : ℕ) : Exact (both R d k U V n) (diff R d k U V n) := by
+  have ex := (mayerVietoris (R := R) c.left c.right c.full).choose_spec.2.1
+  intro x
+  constructor
+  · intro h
+    have aux (i : Fin k) : ∃ y : HC R Y ∅ (n-d*i),
+        (n < d*i → y = 0) ∧ toBoth R U V _ y = (x.1.val i,x.2.val i) := by
+      by_cases hi : n < d*i
+      · exact ⟨0,fun _ => rfl,by rw [x.1.property i hi,x.2.property i hi,map_zero];rfl⟩
+      obtain ⟨y,hy⟩ := (ex _ (x.1.val i,x.2.val i)).mp (congrFun (congrArg Subtype.val h) i)
+      exact ⟨y,fun z => (hi z).elim,hy⟩
+    choose y hy eq using aux
+    exact ⟨⟨y,hy⟩,Prod.ext (Subtype.ext (funext fun i => congrArg Prod.fst (eq i)))
+      (Subtype.ext (funext fun i => congrArg Prod.snd (eq i)))⟩
+  · rintro ⟨y,rfl⟩
+    exact Subtype.ext (funext fun i => (ex _).apply_apply_eq_zero (y.val i))
+
+lemma shift_exact (n q : ℕ) (h : q ≤ n) :
+    Exact (minus R U V (n-q)) (shifted R c n q) ∧
+    Exact (shifted R c n q) (toBoth R U V (n+1-q)) := by
+  have s := (mayerVietoris (R := R) c.left c.right c.full).choose_spec.2.2
+  unfold shifted
+  rw [dite_eq_left h]
+  suffices aux : ∀ m (e : n-q+1 = m),
+      let f : HC R ↥(U ∩ V) ∅ (n-q) →ₗ[R] HC R Y ∅ m := e ▸ D R c (n-q)
+      Exact (minus R U V (n-q)) f ∧ Exact f (toBoth R U V m) from aux _ (by omega)
+  rintro _ rfl
+  exact ⟨s.1 _,s.2.1 _⟩
+
+lemma secondExact (n : ℕ) : Exact (diff R d k U V n) (boundary R d k c n) := by
+  intro x
+  constructor
+  · intro h
+    have aux (i : Fin k) : ∃ y : HC R U ∅ (n-d*i) × HC R V ∅ (n-d*i),
+        (n < d*i → y = 0) ∧ minus R U V _ y = x.val i := by
+      by_cases hi : n < d*i
+      · exact ⟨0,fun _ => rfl,by rw [x.property i hi,map_zero]⟩
+      obtain ⟨y,hy⟩ := ((shift_exact R c _ _ (le_of_not_gt hi)).1 (x.val i)).mp
+        (congrFun (congrArg Subtype.val h) i)
+      exact ⟨y,fun z => (hi z).elim,hy⟩
+    choose y hy eq using aux
+    exact ⟨(⟨fun i => (y i).1,fun i h => congrArg Prod.fst (hy i h)⟩,
+      ⟨fun i => (y i).2,fun i h => congrArg Prod.snd (hy i h)⟩),Subtype.ext (funext eq)⟩
+  · rintro ⟨y,rfl⟩
+    refine Subtype.ext (funext fun i => ?_)
+    change shifted R c n (d*i) _ = 0
+    by_cases hi : d*i ≤ n
+    · exact (shift_exact R c _ _ hi).1.apply_apply_eq_zero (y.1.val i,y.2.val i)
+    · rw [shifted,dite_eq_right hi]; rfl
+
+lemma thirdExact (n : ℕ) : Exact (boundary R d k c n) (both R d k U V (n+1)) := by
+  intro x
+  have inj := (mayerVietoris (R := R) c.left c.right c.full).choose_spec.2.2.2.2
+  constructor
+  · intro h
+    have aux (i : Fin k) : ∃ y : HC R ↥(U ∩ V) ∅ (n-d*i),
+        (n < d*i → y = 0) ∧ shifted R c n (d*i) y = x.val i := by
+      have eq : toBoth R U V _ (x.val i) = 0 := Prod.ext
+        (congrFun (congrArg (fun y => y.1.val) h) i) (congrFun (congrArg (fun y => y.2.val) h) i)
+      by_cases hi : n < d*i
+      · have j : Injective (toBoth R U V (n+1-d*i)) := by rw [show n+1-d*i=0 by omega]; exact inj
+        exact ⟨0,fun _ => rfl, by rw [map_zero];exact j ((map_zero _).trans eq.symm)⟩
+      obtain ⟨y,hy⟩ := ((shift_exact R c _ _ (le_of_not_gt hi)).2 (x.val i)).mp eq
+      exact ⟨y,fun z => (hi z).elim,hy⟩
+    choose y hy eq using aux
+    exact ⟨⟨y,hy⟩,Subtype.ext (funext eq)⟩
+  · rintro ⟨y,rfl⟩
+    have eq (i : Fin k) : toBoth R U V _ (shifted R c n (d*i) (y.val i)) = 0 := by
+      by_cases hi : d*i ≤ n
+      · exact (shift_exact R c _ _ hi).2.apply_apply_eq_zero _
+      · rw [y.property i (lt_of_not_ge hi),map_zero,map_zero]
+    exact Prod.ext (Subtype.ext (funext fun i => congrArg Prod.fst (eq i)))
+      (Subtype.ext (funext fun i => congrArg Prod.snd (eq i)))
+
+include c in
+lemma degreeZero : Injective (both R d k U V 0) := by
+  apply (injective_iff_map_eq_zero _).mpr
+  intro x h
+  refine Subtype.ext (funext fun i => ?_)
+  have inj := (mayerVietoris (R := R) c.left c.right c.full).choose_spec.2.2.2.2
+  have j : Injective (toBoth R U V (0-d*i)) := by rw [Nat.zero_sub]; exact inj
+  apply j
+  rw [show (0 : W R d k Y 0).val i = 0 from rfl,map_zero]
+  exact Prod.ext (congrFun (congrArg (fun y => y.1.val) h) i)
+    (congrFun (congrArg (fun y => y.2.val) h) i)
+
 end Arche.Lessons.Astra.TopBundlesLTopologyCategories1.MV

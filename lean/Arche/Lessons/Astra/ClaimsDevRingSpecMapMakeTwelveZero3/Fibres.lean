@@ -80,8 +80,10 @@ private lemma field_size :
   let b := AdjoinRoot.powerBasis' h
   rw [Nat.card_congr ((reduction d p).toEquiv.trans b.basis.equivFun.toEquiv),
     Nat.card_fun, Nat.card_fin]
-  simp [b,AdjoinRoot.powerBasis'_dim,reduced,natDegree_X_pow_sub_C,
-    Nat.card_eq_fintype_card,ZMod.card]
+  rw [show b.dim = 2 by rw [show b.dim = (reduced d p).natDegree from
+        AdjoinRoot.powerBasis'_dim h, reduced, natDegree_X_pow_sub_C], Nat.card_eq_fintype_card, ZMod.card]
+private lemma mod_two : ∀ x : ZMod 2, x = x^2 ∧ x = -x := by decide
+
 
 private lemma nonsquare (h : ¬ IsSquare (d : ZMod p)) :
     (fibre d p).ncard = 1 ∧
@@ -117,8 +119,7 @@ theorem certificate :
     · have pe : p = 2 := (Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp
         (by exact_mod_cast two)
       subst p
-      have hsq : ∀ x : ZMod 2, x = x^2 ∧ x = -x := by decide
-      obtain ⟨hs,hn⟩ := hsq d
+      obtain ⟨hs,hn⟩ := mod_two d
       rw [split d 2 _ hs, ← hn,Set.pair_eq_singleton,Set.ncard_singleton]
     · have hd0 := (ZMod.intCast_zmod_eq_zero_iff_dvd d p).mpr hd
       rw [split d p 0 (by simp [hd0]),neg_zero,Set.pair_eq_singleton,Set.ncard_singleton]

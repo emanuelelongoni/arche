@@ -55,3 +55,76 @@ theorem factorAtAPoint :
   refine ⟨pair (((a _).const_mul 3).add ((b _).const_mul 2)) ((a _).add ((b _).const_mul 3)) ?_,
     pair (((a _).pow 2).sub ((b _).pow 2)) (((a _).const_mul 2).mul (b _)) ?_,
     pair (b _) (((a _).const_mul 5).add (b _).sin) ?_⟩ <;> norm_num [Pi.single_apply]
+
+def disc : Set ℂ := {z | ‖z‖ ∈ Ioo (0:ℝ) 1}
+
+private lemma discArea : volume.real disc = π := by
+  have hd : disc = ball (0:ℂ) 1 \ {0} := by
+    ext z
+    simp [disc, mem_ball, norm_pos_iff, and_comm]
+  rw [measureReal_def, hd, measure_diff_null (measure_singleton _), Complex.volume_ball]
+  simp
+
+private lemma total : (∫ z in disc, 4 * ‖z‖ ^ 2) = 2 * π := by
+  let g : ℝ → ℝ := (Ioo 0 1).indicator (fun r => 4 * r ^ 2)
+  have hr : (∫ x in Ioi (0:ℝ), x * g x) = 1 := by
+    calc
+      _ = ∫ x in Ioi (0:ℝ), (Ioo 0 1).indicator (fun r => 4 * r ^ 3) x := by
+        refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+        unfold g
+        simp only [indicator]
+        split <;> ring
+      _ = 1 := by
+        rw [setIntegral_indicator measurableSet_Ioo, inter_eq_right.mpr Ioo_subset_Ioi_self,
+          integral_Ioo_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one,
+          intervalIntegral.integral_const_mul, integral_pow]
+        norm_num
+  rw [← integral_indicator (show MeasurableSet disc from measurableSet_Ioo.preimage measurable_norm)]
+  change (∫ z : ℂ, g ‖z‖) = 2 * π
+  rw [integral_fun_norm_addHaar (volume : Measure ℂ) g, Complex.finrank_real_complex]
+  simp only [Nat.reduceSub, pow_one, smul_eq_mul, hr, mul_one, nsmul_eq_mul]
+  rw [measureReal_def, Complex.volume_ball]
+  simp
+
+theorem notInjective :
+    (∀ z : ℂ, z ∈ disc ↔ z.re^2 + z.im^2 ∈ Ioo (0:ℝ) 1) ∧
+    (∀ z : ℂ, (z^2).re = z.re^2 - z.im^2 ∧ (z^2).im = 2*z.re*z.im) ∧
+    (fun z : ℂ => z^2) '' disc = disc ∧
+    ¬ InjOn (fun z : ℂ => z^2) disc ∧
+    volume.real ((fun z : ℂ => z^2) '' disc) = π ∧
+    (∫ z in disc, 4 * (z.re^2 + z.im^2)) = 2 * π ∧
+    volume.real ((fun z : ℂ => z^2) '' disc) ≠ (∫ z in disc, 4 * (z.re^2 + z.im^2)) := by
+  have he (z : ℂ) : z.re^2 + z.im^2 = ‖z‖^2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]; ring
+  have hs (z : ℂ) : z^2 ∈ disc ↔ z ∈ disc := by
+    simp only [disc, mem_setOf_eq, norm_pow, mem_Ioo]
+    have h := norm_nonneg z
+    constructor <;> rintro ⟨a,b⟩ <;> constructor <;> nlinarith
+  have hm : (fun z : ℂ => z^2) '' disc = disc := by
+    ext z
+    constructor
+    · rintro ⟨w,hw,rfl⟩
+      exact (hs w).mpr hw
+    · intro hz
+      obtain ⟨w,hw⟩ := IsAlgClosed.exists_pow_nat_eq z (n := 2) (by decide)
+      exact ⟨w, (hs w).mp (hw.symm ▸ hz), hw⟩
+  refine ⟨?_, ?_, hm, ?_, hm.symm ▸ ?_, ?_, ?_⟩
+  · intro z
+    rw [he, ← hs z]
+    simp only [disc, mem_setOf_eq, norm_pow]
+  · intro z
+    simp only [sq, Complex.mul_re, Complex.mul_im]
+    constructor <;> ring
+  · intro hi
+    have ha : (2 : ℂ)⁻¹ ∈ disc := by norm_num [disc]
+    have hb : -(2 : ℂ)⁻¹ ∈ disc := by simpa [disc] using ha
+    have := hi ha hb (by simp)
+    norm_num at this
+  · exact discArea
+  · simp_rw [he]
+    exact total
+  · simp_rw [he, hm, discArea, total]
+    linarith [Real.pi_pos]
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaLebesgueChangeOfVariablesCrowdedField2.Factor

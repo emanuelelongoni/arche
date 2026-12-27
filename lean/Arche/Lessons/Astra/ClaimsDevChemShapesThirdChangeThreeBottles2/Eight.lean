@@ -42,6 +42,7 @@ private theorem criterion (a d x y : R) : reaches a d (a+x) (a+y) ↔ rel d x y 
       simp only [act]
       linear_combination -h
 
+/-- A complete transversal of the stabilizer orbits on the free places. -/
 def Count (d : R) (n : ℕ) : Prop :=
   ∀ a : R, ∃ p : Fin n → R,
     (∀ i, p i ≠ a ∧ p i ≠ a+d) ∧
@@ -57,14 +58,44 @@ private theorem table (d : R) {n : ℕ} (q : Fin n → R)
   simp only [criterion]
   exact hits y (by simpa using ha) (by simpa using hb)
 
+private lemma stabilizer (a d : R) (g : G) :
+    keeps a d g ↔ g = r 0 ∨ g = sr (-(a+a+d)) ∨
+      (d+d = 0 ∧ (g = r d ∨ g = sr (-(a+a)))) := by
+  constructor
+  · cases g with
+    | r k =>
+      rintro (⟨h,_⟩|⟨h,j⟩) <;> simp only [act] at *
+      · left; congr 1; linear_combination h
+      · right; right; refine ⟨?_,.inl ?_⟩
+        · linear_combination j - h
+        · congr 1; linear_combination h
+    | sr k =>
+      rintro (⟨h,j⟩|⟨h,_⟩) <;> simp only [act] at *
+      · right; right; refine ⟨?_,.inr ?_⟩
+        · linear_combination h - j
+        · congr 1; linear_combination -h
+      · right; left; congr 1; linear_combination -h
+  · rintro (rfl|rfl|⟨h,rfl|rfl⟩)
+    · left; simp [act]
+    · right; simp only [act]; constructor <;> abel
+    · right; simp only [act]; constructor
+      · abel
+      · linear_combination h
+    · left; simp only [act]; constructor
+      · abel
+      · linear_combination -h
+
 theorem certificate :
     Nat.card G = 16 ∧ (∀ g h : G, ∀ x, act (g*h) x = act g (act h x)) ∧
+    (∀ a d g, keeps a d g ↔ g = r 0 ∨ g = sr (-(a+a+d)) ∨
+      (d+d = 0 ∧ (g = r d ∨ g = sr (-(a+a))))) ∧
+    (∀ d : R, d ≠ 0 → (d+d = 0 ↔ d = 4)) ∧
     Count 1 3 ∧ Count 2 4 ∧ Count 3 3 ∧ Count 4 2 := by
-  refine ⟨by simp,?_,?_,?_,?_,?_⟩
+  refine ⟨DihedralGroup.nat_card,?_,stabilizer,by decide,?_,?_,?_,?_⟩
   · rintro (i|i) (j|j) x <;> simp [act] <;> abel
-  · apply table 1 ![2,3,4]  <;> simp only [ExistsUnique,rel] <;> decide
-  · apply table 2 ![1,3,4,5]  <;> simp only [ExistsUnique,rel] <;> decide
-  · apply table 3 ![1,4,5]  <;> simp only [ExistsUnique,rel] <;> decide
-  · apply table 4 ![1,2]  <;> simp only [ExistsUnique,rel] <;> decide
+  · apply table 1 ![2,3,4] <;> first | decide | unfold ExistsUnique rel; decide
+  · apply table 2 ![1,3,4,5] <;> first | decide | unfold ExistsUnique rel; decide
+  · apply table 3 ![1,4,5] <;> first | decide | unfold ExistsUnique rel; decide
+  · apply table 4 ![1,2] <;> first | decide | unfold ExistsUnique rel; decide
 
 end Arche.Lessons.Astra.ClaimsDevChemShapesThirdChangeThreeBottles2.Eight

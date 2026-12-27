@@ -5,6 +5,7 @@ status: draft
 commission: many-ideals in docs/proposals/levels/designs/split-ring.yaml
 mathematics: dev.ring.crt.family.many-ideals/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows which pairs of remainders occur for two ideals: when the remainders for several ideals can be
   chosen freely, how to write down an element that has them, and what changes when the ideals are not coprime in pairs,

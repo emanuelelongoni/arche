@@ -6,6 +6,7 @@ commission: the reading "first-chase" of the inquiry "sequences" in docs/proposa
 checks: dev.mod.sequences.short-five.not-yet-right/checks/
 mathematics: dev.mod.sequences.short-five.not-yet-right/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

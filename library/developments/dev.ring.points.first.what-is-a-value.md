@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-is-a-value" of the inquiry "ideal-points" in docs/proposals/levels/designs/ideal-points.yaml (issue 1293)
 mathematics: dev.ring.points.first.what-is-a-value/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

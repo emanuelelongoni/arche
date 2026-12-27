@@ -6,6 +6,7 @@ commission: the reading "a-way-back" of the inquiry "sequences" in docs/proposal
 checks: dev.mod.sequences.sections.two-small-clocks/checks/
 mathematics: dev.mod.sequences.sections.two-small-clocks/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

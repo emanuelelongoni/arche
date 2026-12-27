@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-generators-at-one-point" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.fewest.hundred-columns/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

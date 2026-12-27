@@ -5,6 +5,7 @@ status: draft
 commission: units in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.units/checks/
 raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows ring maps, ideals and kernels: what a ring map must do to elements with an inverse, why a map
   out of a field loses nothing unless it loses everything, and why a map can be cancelled without being onto.

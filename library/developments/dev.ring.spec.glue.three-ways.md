@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-can-be-glued" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.glue.three-ways/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

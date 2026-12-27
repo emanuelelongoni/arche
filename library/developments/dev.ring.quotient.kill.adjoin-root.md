@@ -4,6 +4,7 @@ title: How does one adjoin a root?
 status: draft
 commission: adjoin-root in docs/proposals/levels/designs/kill.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows quotient rings and polynomial rings: how a root of a polynomial is made where there was none,
   how one computes with it, when the result is a field, and why two roots of the same irreducible polynomial cannot be

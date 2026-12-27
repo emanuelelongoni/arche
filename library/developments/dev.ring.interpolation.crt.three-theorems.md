@@ -4,6 +4,7 @@ title: How many theorems is the theorem on remainders?
 status: draft
 commission: how-many-theorems in docs/proposals/levels/designs/split-ring.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who can solve several congruences at once, and who knows linear maps: how the same line of algebra finds
   a polynomial with given values and splits a vector space along an operator, and how to recognise it in a problem that

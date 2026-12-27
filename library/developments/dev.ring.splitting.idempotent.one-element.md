@@ -6,6 +6,7 @@ commission: reading 7 in docs/vision/maps/iteration-1.md
 checks: dev.ring.splitting.idempotent.one-element/checks/
 mathematics: dev.ring.splitting.idempotent.one-element/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: ring.divisors.ring, capability: state}
   - {atom: ring.split.ideals, capability: apply}

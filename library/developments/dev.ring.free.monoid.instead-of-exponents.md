@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-exponents" of the inquiry "polynomial-choices" in docs/proposals/levels/designs/polynomial-choices.yaml (issue 1293)
 mathematics: dev.ring.free.monoid.instead-of-exponents/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

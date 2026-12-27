@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-ring-has-a-basis" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
 mathematics: dev.mod.free.basis.exactly-one-way/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

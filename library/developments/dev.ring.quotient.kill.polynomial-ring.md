@@ -4,6 +4,7 @@ title: What is a polynomial ring for?
 status: draft
 commission: polynomial-ring in docs/proposals/levels/designs/kill.yaml
 raised: 2026-12-27
+mathematics-changed: no
 purpose: >-
   For a reader who knows ring maps and has computed with polynomials: why a polynomial is more than a function, what
   the ring maps out of a polynomial ring are, how one changes coefficients, and how polynomials describe the subring

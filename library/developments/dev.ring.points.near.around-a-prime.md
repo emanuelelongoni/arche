@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-is-seen-near-a-point" of the inquiry "ideal-points" in docs/proposals/levels/designs/ideal-points.yaml (issue 1293)
 mathematics: dev.ring.points.near.around-a-prime/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

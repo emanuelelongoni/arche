@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-many-basis-elements" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
 mathematics: dev.mod.free.rank.how-many/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

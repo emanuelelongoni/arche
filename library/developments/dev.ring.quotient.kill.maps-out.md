@@ -6,6 +6,7 @@ commission: maps-out in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.maps-out/checks/
 mathematics: dev.ring.quotient.kill.maps-out/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who knows how a quotient ring is made: how to define a ring map on a quotient by looking only at
   generators, how to recognise a quotient through a map, in which direction ideals travel along a ring map, and what

@@ -6,6 +6,7 @@ commission: the reading "what-is-left-over" of the inquiry "sequences" in docs/p
 checks: dev.mod.sequences.graph.nine-junctions/checks/
 mathematics: dev.mod.sequences.graph.nine-junctions/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

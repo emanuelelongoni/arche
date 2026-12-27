@@ -6,6 +6,7 @@ commission: the reading "two-ends-and-a-middle" of the inquiry "sequences" in do
 checks: dev.mod.sequences.short.lock-and-counter/checks/
 mathematics: dev.mod.sequences.short.lock-and-counter/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

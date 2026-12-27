@@ -6,6 +6,7 @@ commission: the reading "arrives-and-dies" of the inquiry "sequences" in docs/pr
 checks: dev.mod.sequences.ends.twice-on-four-hours/checks/
 mathematics: dev.mod.sequences.ends.twice-on-four-hours/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

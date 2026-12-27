@@ -4,6 +4,7 @@ title: What does a finite commutative ring fall into?
 status: draft
 commission: finite-rings in docs/proposals/levels/designs/split-ring.yaml
 raised: 2026-12-27
+mathematics-changed: no
 purpose: >-
   For a reader who knows how a central idempotent splits a ring: how to find the last pieces of a finite commutative
   ring, why every element of such a piece is a unit or nilpotent, why every way of splitting comes to the same end, and

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "which-properties-can-checked-at" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.checking.bring-a-solution/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

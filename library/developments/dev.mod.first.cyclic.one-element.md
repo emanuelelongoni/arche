@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-one-element-generates" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
 mathematics: dev.mod.first.cyclic.one-element/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-far-does-a-point-see" of the inquiry "local" in docs/proposals/levels/designs/local.yaml (issue 1632)
 mathematics: dev.ring.near.spread.is-fifty-possible/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

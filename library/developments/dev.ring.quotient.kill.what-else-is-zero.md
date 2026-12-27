@@ -5,6 +5,7 @@ status: draft
 commission: what-else-becomes-zero in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.what-else-is-zero/checks/
 raised: 2026-12-27
+mathematics-changed: no
 purpose: >-
   For a reader who knows rings, ring maps and quotient groups: which elements of a ring become zero when some are set to
   zero, why this leads to the definition of an ideal, the ring in which nothing more has become zero, and how to compare

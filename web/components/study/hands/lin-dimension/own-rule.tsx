@@ -156,7 +156,7 @@ export default function OwnRule({ show = "trail" }: { show?: "trail" | "fraction
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => (Object.keys(g.r) as (keyof Rule)[]).every((k) => g.r[k] === r[k]))} on={(i) => own.set(GIVEN[i].r)} label="A rule to begin with" />
       <RuleLine r={r} />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${(2 * W + 1) * S} ${(2 * H + 1) * S}`} className="art art--square" role="img" aria-label={`Pairs of whole numbers, and the trail through ${say(point)}`}>
+        <svg ref={svg} viewBox={`0 0 ${(2 * W + 1) * S} ${(2 * H + 1) * S}`} className="art art--square" role="group" aria-label={`Pairs of whole numbers, and the trail through ${say(point)}`}>
           <path className="axis" d={`M0 ${at([0, 0])[1]}H${(2 * W + 1) * S}M${at([0, 0])[0]} 0V${(2 * H + 1) * S}`} />
           <g className="lattice">
             {POINTS.map((p) => {
@@ -168,7 +168,7 @@ export default function OwnRule({ show = "trail" }: { show?: "trail" | "fraction
           {seen.map((p, i) => (
             <circle key={i} cx={at(p)[0]} cy={at(p)[1]} r={6} className="dot-b" />
           ))}
-          <Grip svg={svg} x={gx} y={gy} now={x} says={say(point)} kind="a" label="The point" move={(px, py) => put(Math.round(px / S - W - 0.5), Math.round(H + 0.5 - py / S))} nudge={(d, up) => (up ? put(x, y + d) : put(x + d, y))} />
+          <Grip svg={svg} x={gx} y={gy} now={x} min={-W} max={W} says={say(point)} kind="a" label="The point" move={(px, py) => put(Math.round(px / S - W - 0.5), Math.round(H + 0.5 - py / S))} nudge={(d, up) => (up ? put(x, y + d) : put(x + d, y))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as CSSProperties}>
           <Whole r={r} y={point} />

@@ -23,7 +23,7 @@ export default function ClockLoaf() {
   const people = N === 1 ? "One person gets" : `${N} people get`;
   return (
     <div className="duo">
-      <svg ref={svg} viewBox="0 0 460 440" className="art art--square clockface" role="img" aria-label={`A clock with ${M} hours. ${N} steps of ${s} lead from 0 to ${end}`}>
+      <svg ref={svg} viewBox="0 0 460 440" className="art art--square clockface" role="group" aria-label={`A clock with ${M} hours. ${N} steps of ${s} lead from 0 to ${end}`}>
         {Array.from({ length: M }, (_, h) => (
           <g key={h}>
             <circle cx={at(h)[0]} cy={at(h)[1]} r={5} />
@@ -35,7 +35,7 @@ export default function ClockLoaf() {
         <circle cx={at(1)[0]} cy={at(1)[1]} r={17} style={{ fill: "none" }} className="goal" />
         {s > 0 && <path className="hop hop-b" d={`M${Array.from({ length: N + 1 }, (_, k) => at((k * s) % M).join(" ")).join("L")}`} />}
         <circle cx={at(end)[0]} cy={at(end)[1]} r={11} className="dot-b" style={{ fill: "var(--field)" }} />
-        <Grip svg={svg} x={gx} y={gy} now={s} kind="a" label="The share of each person" move={(px, py) => put(Math.round((Math.atan2(px - X, Y - py) / (2 * Math.PI)) * M))} nudge={(d) => put(s + d)} />
+        <Grip svg={svg} x={gx} y={gy} now={s} min={0} max={M - 1} kind="a" label="The share of each person" move={(px, py) => put(Math.round((Math.atan2(px - X, Y - py) / (2 * Math.PI)) * M))} nudge={(d) => put(s + d)} />
       </svg>
       <div>
         <p>

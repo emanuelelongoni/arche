@@ -81,6 +81,7 @@ export default function Carry() {
   const met = line ? [0, 1].indexOf(t) : -1;
   const names = met < 0 ? ["P′", "Q′", "R′"] : ["P′", "Q′"].map((n, i) => (i === met ? `${n} = R′` : n)).concat("");
   const hold = met < 0 ? px(on(g[0], g[1], t)) : beside(g[met], g[1 - met]);
+  const stops = line ? Array.from({ length: 8 * W + 1 }, (_, i) => i / 4 - W).filter((u) => inside(on(g[0], g[1], u))) : [0];
   const flat = sort === 2 && !twice(g);
   const ts = (
     <>
@@ -110,17 +111,19 @@ export default function Carry() {
         <svg viewBox={`0 0 ${W * S} ${H * S}`} className="art art--square" role="img" aria-label="The given figure">
           <Paper pts={full(f, T)} labels={["P", "Q", "R"].slice(0, sort ? 3 : 2)} />
         </svg>
-        <svg ref={svg} viewBox={`0 0 ${W * S} ${H * S}`} className="art art--square" role="img" aria-label="Your figure">
+        <svg ref={svg} viewBox={`0 0 ${W * S} ${H * S}`} className="art art--square" role="group" aria-label="Your figure">
           <Paper pts={full(g, t)} labels={names.slice(0, sort ? 3 : 2)} mine />
           {met >= 0 && <path className="guide" d={`M${px(g[met]).join(" ")}L${hold.join(" ")}`} />}
           {g.map((p, i) => (
-            <Grip key={i} svg={svg} x={px(p)[0]} y={px(p)[1]} now={p[0]} says={`${p[0]}, ${p[1]}`} kind="b" label={["P′", "Q′", "R′"][i]} move={(x, y) => put(i, ...free(x, y))} nudge={(k, up) => (up ? put(i, p[0], p[1] + k) : put(i, p[0] + k, p[1]))} />
+            <Grip key={i} svg={svg} x={px(p)[0]} y={px(p)[1]} now={p[0]} min={0} max={W - 1} says={`${p[0]}, ${p[1]}`} kind="b" label={["P′", "Q′", "R′"][i]} move={(x, y) => put(i, ...free(x, y))} nudge={(k, up) => (up ? put(i, p[0], p[1] + k) : put(i, p[0] + k, p[1]))} />
           ))}
           {line && (
             <Grip
               svg={svg}              x={hold[0]}
               y={hold[1]}
               now={t}
+              min={Math.min(...stops)}
+              max={Math.max(...stops)}
               kind="a"
               label="R′ on the line"
               move={(x, y) => {

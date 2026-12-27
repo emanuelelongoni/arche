@@ -60,7 +60,7 @@ export default function OneTriangle() {
           ))}
           <Corners t={EVEN} />
         </svg>
-        <svg ref={svg} viewBox="0 0 460 380" className="art art--square" role="img" aria-label={`Your triangle, the images of the ${what}, and its own ${what}`}>
+        <svg ref={svg} viewBox="0 0 460 380" className="art art--square" role="group" aria-label={`Your triangle, the images of the ${what}, and its own ${what}`}>
           <path className="sheet-shape" d={`M${t.map((p) => p.map(R1).join(" ")).join("L")}Z`} />
           {t.map((p, i) => (
             <path key={i} className="hop hop-a" d={path(p, median(t, i))} />
@@ -68,7 +68,7 @@ export default function OneTriangle() {
           {heights === 1 && t.map((p, i) => <path key={i} className="hop hop-b" strokeDasharray="8 7" d={path(p, height(t, i))} />)}
           <Corners t={t} />
           {t.map((p, i) => (
-            <Grip key={i} svg={svg} x={R1(p[0])} y={R1(p[1])} now={Math.round(p[0])} says={`${Math.round(p[0])}, ${Math.round(p[1])}`} kind="a" label={`Corner ${NAMES[i]}`} move={(x, y) => put(i, x, y)} nudge={(d, up) => (up ? put(i, p[0], p[1] - d * 10) : put(i, p[0] + d * 10, p[1]))} />
+            <Grip key={i} svg={svg} x={R1(p[0])} y={R1(p[1])} now={Math.round(p[0])} min={30} max={430} says={`${Math.round(p[0])}, ${Math.round(p[1])}`} kind="a" label={`Corner ${NAMES[i]}`} move={(x, y) => put(i, x, y)} nudge={(d, up) => (up ? put(i, p[0], p[1] - d * 10) : put(i, p[0] + d * 10, p[1]))} />
           ))}
         </svg>
       </div>

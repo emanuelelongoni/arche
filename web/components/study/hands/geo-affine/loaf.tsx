@@ -39,7 +39,7 @@ export default function Loaf() {
       <p>Drag the green point: this is your answer, as unfair as you like. Then choose who is renamed.</p>
       <Choose names={GROUPS.map((g) => g.name)} at={at} on={group} label="Who is renamed" />
       <div className="duo">
-        <svg ref={svg} viewBox="20 0 520 460" className="art art--square" role="img" aria-label="All ways to share, your answer, its images and their average">
+        <svg ref={svg} viewBox="20 0 520 460" className="art art--square" role="group" aria-label="All ways to share, your answer, its images and their average">
           <path className="loaf-field" d={`M${C.map((c) => c.join(" ")).join("L")}Z`} />
           <path className="axis" d={`M${C.map((c) => c.join(" ")).join("L")}Z`} />
           {["x gets all", "y gets all", "z gets all"].map((t, i) => (
@@ -58,7 +58,7 @@ export default function Loaf() {
             );
           })}
           <circle cx={mx} cy={my} r={9} className="dot-b" />
-          <Grip svg={svg} x={x} y={y} now={s[0]} says={`x gets ${signed(s[0])}, y ${signed(s[1])} and z ${signed(s[2])} twelfths`} kind="a" label="Your answer" move={move} nudge={(d, up) => (up ? put(s[0] - d, s[1]) : put(s[0] - d, s[1] + d))} />
+          <Grip svg={svg} x={x} y={y} now={s[0]} min={-2} max={16} says={`x gets ${signed(s[0])}, y ${signed(s[1])} and z ${signed(s[2])} twelfths`} kind="a" label="Your answer" move={move} nudge={(d, up) => (up ? put(s[0] - d, s[1]) : put(s[0] - d, s[1] + d))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as CSSProperties}>
           <p>Your answer is {shares(s, 12)}.</p>

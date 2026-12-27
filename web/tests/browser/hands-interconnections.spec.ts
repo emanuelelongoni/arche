@@ -21,6 +21,7 @@ test("an unfair answer is averaged, and equal shares are looked for on a clock",
   await open(page, "/read/dev.geo.affine.average.ask-everybody");
   const [loaf, clock] = [page.locator(".plate").nth(0), page.locator(".plate").nth(1)];
   await expect(loaf).toContainText("6 different images");
+  await expect(loaf.getByRole("group", { name: /All ways to share/ }).getByRole("slider", { name: "Your answer" })).toHaveAttribute("aria-valuemax", "16");
   await loaf.getByRole("button", { name: "x and y exchanged" }).click();
   await expect(loaf).toContainText("every other point of the broken line");
   await clock.getByRole("slider", { name: "The share of each person" }).focus();

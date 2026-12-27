@@ -32,6 +32,7 @@ lemma base {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) {x : ℝ} (hx : x ∈ Icc (0:ℝ
   · funext n
     unfold tone b
     rw [mul_sub _ a x,mul_add,cos_sub,cos_add]
+    rw [← div_div]
     ring
   · rw [abs_of_nonneg (show 0 ≤ a+x by linarith)]
     unfold triangle
@@ -65,9 +66,11 @@ theorem certificate {a : ℝ} (ha : a ∈ Ioo (0:ℝ) 1) :
   refine ⟨fun _ hx => ⟨base ha hx,(base ha hx).summable.abs⟩,?_,?_⟩
   · refine ⟨fun x => ∑' n, tone a x n,fun _ hx => (base ha hx).tsum_eq,?_,?_⟩
     · intro x
+      dsimp only
       rw [neg]
-      exact tsum_neg _
+      exact tsum_neg
     · intro x
+      dsimp only
       rw [period a x]
   rintro F ⟨hf,ho,hp⟩ x t
   have all (y : ℝ) : HasSum (tone a y) (F y) := by

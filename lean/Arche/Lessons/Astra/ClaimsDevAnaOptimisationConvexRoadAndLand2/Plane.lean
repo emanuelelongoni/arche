@@ -46,7 +46,7 @@ private lemma bSecond (s t : ℝ) : second B 1 1 s t = 2*s^2 + 2*4*s*t + 2*t^2 :
   have eq : deriv (fun u => B (1+u*s,1+u*t)) =
       fun u => 2*(1+u*s)*s*(1+u*t)^2 + (1+u*s)^2*(2*(1+u*t)*t) := by
     funext u
-    simpa [B] using (((dx u).pow 2).mul ((dy u).pow 2)).deriv
+    simpa! [B] using (((dx u).pow 2).mul ((dy u).pow 2)).deriv
   rw [second,eq]
   refine HasDerivAt.deriv ?_
   convert! ((((dx 0).const_mul 2).mul_const s).mul ((dy 0).pow 2)).add

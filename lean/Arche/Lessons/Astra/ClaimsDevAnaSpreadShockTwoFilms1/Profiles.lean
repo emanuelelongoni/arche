@@ -58,4 +58,30 @@ theorem fan :
           max_eq_right (div_nonneg (le_of_not_ge hx) ht.le)]
     · rw [min_eq_right ((one_le_div ht).mpr (le_of_not_ge hxt)), max_eq_right zero_le_one]
 
+theorem traffic :
+    (∀ (r : ℝ → ℝ → ℝ) (x t : ℝ),
+      DifferentiableAt ℝ (r x) t → DifferentiableAt ℝ (fun z => r z t) x →
+      deriv (r x) t + deriv (fun z => r z t * (1-r z t)) x = 0 →
+      deriv (fun s => 1 - 2*r x s) t +
+        (1-2*r x t)*deriv (fun z => 1-2*r z t) x = 0) ∧
+    ((0-1/4)/(1-1/2) : ℝ) = -1/2 ∧
+    (let r := fun x t : ℝ => (1-x/t)/2
+     ∀ t : ℝ, 0 < t → r (-t) t = 1 ∧ r t t = 0 ∧
+       ∀ x : ℝ, |x| < t → deriv (r x) t + deriv (fun z => r z t*(1-r z t)) x = 0) := by
+  refine ⟨?_, by norm_num, ?_⟩
+  · intro r x t dt dx h
+    rw [(dx.hasDerivAt.fun_mul (dx.hasDerivAt.const_sub 1)).deriv] at h
+    rw [((dt.hasDerivAt.const_mul 2).const_sub 1).deriv,
+        ((dx.hasDerivAt.const_mul 2).const_sub 1).deriv]
+    linear_combination -2*h
+  · dsimp
+    intro t ht
+    refine ⟨by rw [neg_div, div_self ht.ne']; norm_num, by rw [div_self ht.ne']; norm_num, ?_⟩
+    intro x _
+    have dx := (((hasDerivAt_id' x).div_const t).const_sub 1).div_const 2
+    have dt := (((hasDerivAt_const t x).fun_div (hasDerivAt_id' t) ht.ne').const_sub 1).div_const 2
+    rw [dt.deriv, (dx.fun_mul (dx.const_sub 1)).deriv]
+    field_simp
+    ring
+
 end Arche.Lessons.Astra.ClaimsDevAnaSpreadShockTwoFilms1.Profiles

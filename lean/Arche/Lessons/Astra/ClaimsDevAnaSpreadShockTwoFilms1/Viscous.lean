@@ -88,3 +88,52 @@ theorem m6 (he : 0 < e) :
   refine ⟨dw he,up he,down he,pde he,fun s v h h1 h0 => ?_⟩
   linarith [flux_limit h h1 h.2.1 0,flux_limit h h0 h.2.2.1 0]
 
+def energy (v : ℝ → ℝ) (x : ℝ) := (v x)^3/6 - (v x)^2/4
+
+lemma d_energy {v : ℝ → ℝ} (hd : Differentiable ℝ v)
+    (eq : ∀ x, e * deriv v x = (v x)^2/2 - v x/2) (x : ℝ) :
+    HasDerivAt (energy v) (e * (deriv v x)^2) x := by
+  have d := (hd x).hasDerivAt
+  convert! ((d.pow 3).div_const 6).sub ((d.pow 2).div_const 4) using 1
+  norm_num
+  linear_combination deriv v x * eq x
+
+lemma e0 {v : ℝ → ℝ} {l : Filter ℝ} (h : Tendsto v l (𝓝 0)) :
+    Tendsto (energy v) l (𝓝 0) := by
+  simpa using ((h.pow 3).div_const 6).sub ((h.pow 2).div_const 4)
+
+lemma e1 {v : ℝ → ℝ} {l : Filter ℝ} (h : Tendsto v l (𝓝 1)) :
+    Tendsto (energy v) l (𝓝 (-(1/12))) := by
+  convert! ((h.pow 3).div_const 6).sub ((h.pow 2).div_const 4) using 2
+  norm_num
+
+theorem m7 (he : 0 < e) (s : ℝ) :
+    ¬ ∃ v, Wave e s v ∧ Tendsto v atBot (𝓝 0) ∧ Tendsto v atTop (𝓝 1) := by
+  rintro ⟨v,h,h0,h1⟩
+  have sp : s = 1/2 := by
+    linarith [flux_limit h h0 h.2.1 0,flux_limit h h1 h.2.2.1 0]
+  have eq (x : ℝ) : e * deriv v x = (v x)^2/2 - v x/2 := by
+    have z := flux_limit h h0 h.2.1 x
+    rw [flux,sp] at z
+    linarith
+  have d := d_energy (h.1.differentiable (by norm_num)) eq
+  have hm : Monotone (energy v) := monotone_of_deriv_nonneg
+    (fun x => (d x).differentiableAt) (fun x => by rw [(d x).deriv]; positivity)
+  have a : 0 ≤ energy v 0 := le_of_tendsto (e0 h0)
+    (by filter_upwards [eventually_le_atBot (0:ℝ)] with x hx using hm hx)
+  have b : energy v 0 ≤ -(1/12) := ge_of_tendsto (e1 h1)
+    (by filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx using hm hx)
+  linarith
+
+#check integrableOn_Ioi_deriv_of_nonneg'
+#check integral_comp_neg
+#check integral_Ioi_of_hasDerivAt_of_nonneg'
+#check integral_Iic_add_Ioi
+#check integral_Iic_eq_integral_Iio
+#check integral_comp_neg_Ioi
+#check Real.integral_comp_neg_Ioi
+#check Real.integral_comp_neg_Iic
+#check integral_comp_neg_Iic
+#check integral_Ioi_comp_neg
+#check Real.integral_Ioi_comp_neg
+

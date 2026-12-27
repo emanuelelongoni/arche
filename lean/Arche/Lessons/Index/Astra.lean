@@ -622,6 +622,9 @@ import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper
 import Arche.Lessons.Astra.NilpotentCommutatorCalculus1.Conjugate
 import Arche.Lessons.Astra.NilpotentCommutatorCalculus1.HallWitt
 import Arche.Lessons.Astra.NilpotentNilpotentGroups1.Centre
+import Arche.Lessons.Astra.NilpotentNormaliserCondition1.Chains
+import Arche.Lessons.Astra.NilpotentNormaliserCondition1.Normal
+import Arche.Lessons.Astra.NilpotentNormaliserCondition1.Powers
 import Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Delete
 import Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Embedding
 import Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Induction
@@ -666,6 +669,9 @@ import Arche.Lessons.Astra.PgroupsClassTwoAndOrderPCubed1.Classes
 import Arche.Lessons.Astra.PgroupsClassTwoAndOrderPCubed1.Pairs
 import Arche.Lessons.Astra.PgroupsClassTwoAndOrderPCubed1.Power
 import Arche.Lessons.Astra.PgroupsClassTwoAndOrderPCubed1.Shape
+import Arche.Lessons.Astra.PgroupsCyclicMaximalSubgroup1.Binomial
+import Arche.Lessons.Astra.PgroupsCyclicMaximalSubgroup1.Families
+import Arche.Lessons.Astra.PgroupsCyclicMaximalSubgroup1.Square
 import Arche.Lessons.Astra.PgroupsOrderPCubed1.Classification
 import Arche.Lessons.Astra.PgroupsOrderPCubed1.Eight
 import Arche.Lessons.Astra.PgroupsOrderPCubed1.Extend
@@ -687,6 +693,9 @@ import Arche.Lessons.Astra.ProductsGoursat1.Fibre
 import Arche.Lessons.Astra.ProductsGoursat1.Pairs
 import Arche.Lessons.Astra.ProductsGoursat1.Plane
 import Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums1.States
+import Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums2.Coordinates
+import Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums2.Finitary
+import Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums2.Internal
 import Arche.Lessons.Astra.ProductsInternalDirectProduct1.Component
 import Arche.Lessons.Astra.ProductsInternalDirectProduct1.Isolate
 import Arche.Lessons.Astra.ProductsInternalDirectProduct1.Many
@@ -700,6 +709,7 @@ import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Criterion
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Cyclic
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Inner
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Prime
+import Arche.Lessons.Astra.ProductsSemidirectProduct1.Centre
 import Arche.Lessons.Astra.SeriesFittingLemma1.Chains
 import Arche.Lessons.Astra.SeriesFittingLemma1.Fitting
 import Arche.Lessons.Astra.SeriesFittingLemma1.Linear
@@ -733,6 +743,9 @@ import Arche.Lessons.Astra.SeriesSubnormalSeries1.Product
 import Arche.Lessons.Astra.SeriesSubnormalSeries1.Unique
 import Arche.Lessons.Astra.SolvableDerivedSeries1.FiniteSeries
 import Arche.Lessons.Astra.SolvableDerivedSeries1.Length
+import Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Orders
+import Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.PGroups
+import Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Symmetric
 import Arche.Lessons.Astra.SolvableSchurZassenhaus1.Average
 import Arche.Lessons.Astra.SolvableSchurZassenhaus1.Conjugacy
 import Arche.Lessons.Astra.SolvableSchurZassenhaus1.Frattini

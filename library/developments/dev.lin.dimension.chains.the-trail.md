@@ -14,7 +14,7 @@ $$f(x, y) = (x + y,\ x - y)$$
 
 never sends two different pairs to the same pair. It is *one-to-one*.
 
-Is every pair the sum and the difference of some pair? If fractions are allowed, yes. For $(1, 0)$ take $\tfrac12$ and $\tfrac12$. If only whole numbers are allowed, no: nothing whole has the sum $1$ and the difference $0$. The same rule is *onto* for the one kind of numbers and [not for the other][^lattice].
+Is every pair the sum and the difference of some pair? If fractions are allowed, yes. For the sum $s$ and the difference $d$ take $\tfrac{s+d}2$ and $\tfrac{s-d}2$, for $(1, 0)$ this is $\tfrac12$ and $\tfrac12$. If only whole numbers are allowed, no: nothing whole has the sum $1$ and the difference $0$. The same rule is *onto* for the one kind of numbers and [not for the other][^lattice].
 
 [^lattice]: ![lattice]
   Pairs of whole numbers. The rule reaches only the dark points, where both entries are even or both are odd.
@@ -130,7 +130,7 @@ The trail is $1, \tfrac12, \tfrac14, \dots$. The first point has a gap around it
 
 The trail gave us a second thing: images that shrink for ever. Sometimes it is easier to forbid this.
 
-Take the fractions whose denominator is a power of $2$, and count two of them as equal if they differ by a whole number. With addition they form a group $D$. Think of [the hands of a clock][^clock] that may point to $\tfrac12$, to $\tfrac14$ and $\tfrac34$, to the eighths, and so on. This group is infinite, and it is no vector space. Yet every homomorphism $f : D \to D$ that is one-to-one is onto. Why? Look at its subgroups. A subgroup that contains a fraction with the denominator $2^n$, in lowest terms, contains all multiples of $\tfrac1{2^n}$. For $n = 0$ these are $0$. For $n \ge 1$ the numerator is odd, so it has an inverse modulo $2^n$. So if arbitrarily large denominators occur in a subgroup, it is all of $D$. Otherwise let $2^n$ be the largest one. Then the subgroup consists of the multiples of $\tfrac1{2^n}$ and is finite, with $2^n$ elements. From $D$ one can go down to a smaller subgroup, but from there on one is in a finite group. *Every descent ends.*
+Take the fractions whose denominator is a power of $2$, and count two of them as equal if they differ by a whole number. With addition they form a group $D$. Think of [the hands of a clock][^clock] that may point to $\tfrac12$, to $\tfrac14$ and $\tfrac34$, to the eighths, and so on. This group is infinite. With this addition it is no vector space, for in a vector space doubling sends everything to $0$ or is a bijection. Here $\tfrac12$ goes to $0$, and $\tfrac14$ does not. Yet every homomorphism $f : D \to D$ that is one-to-one is onto. Why? Look at its subgroups. A subgroup that contains a fraction with the denominator $2^n$, in lowest terms, contains all multiples of $\tfrac1{2^n}$. For $n = 0$ these are $0$. For $n \ge 1$ the numerator is odd, so it has an inverse modulo $2^n$. So if arbitrarily large denominators occur in a subgroup, it is all of $D$. Otherwise let $2^n$ be the largest one. Then the subgroup consists of the multiples of $\tfrac1{2^n}$ and is finite, with $2^n$ elements. From $D$ one can go down to a smaller subgroup, but from there on one is in a finite group. *Every descent ends.*
 
 [^clock]: ![clock]
   The group $D$, as far as the sixteenths. The larger the dot, the smaller the denominator. The subgroups that are not everything are finite: $1$, $2$, $4$, $8$, … positions of the hand.
@@ -181,13 +181,13 @@ The two halves are not the same theorem, and one cannot exchange the conditions.
 [^doubling]: ![doubling]
   One rule on two groups. On the left the images shrink. On the right the kernels grow.
 
-In a finite set, and in a space of finite dimension, both ways are closed. That is why we are used to having both conclusions at once.
+For maps of a finite set to itself, and for *linear* maps of a space of finite dimension to itself, both ways are closed. That is why we are used to having both conclusions at once.
 
 ::drills mirror
 
 ## Prove it once
 
-We have told the same story for points, vectors, distances, subgroups and ideals. A theory begins when one asks what the story needs. For the descent we found an answer: a one-to-one map, and a family of sets that contains the images and has no endless descent. This is a theorem about sets. It knows nothing of vectors or groups, and each time we only had to say which family we mean.
+We have told the same story for points, vectors, distances, subgroups and ideals. For the distances it was a gap that forbade the trail. In the other cases one can also name a family of sets. A theory begins when one asks what the story needs. For the descent we found an answer: a one-to-one map, and a family of sets that contains the images and has no endless descent. This is a theorem about sets. It knows nothing of vectors or groups, and each time we only had to say which family we mean.
 
 Notice what we did *not* have to assume. The map need not respect the whole structure, as multiplication by $a$ did not. And there need not be a number like the dimension that falls. It is enough that every descent ends, even if nobody can say beforehand after how many steps.
 
@@ -232,7 +232,7 @@ There are $n^2$ pairs, a finite set. So the rule $(x, y) \mapsto (x + y, x - y)$
 :::
 
 :::write enough proof | Just enough vectors
-Let $v_1, \dots, v_n$ be elements of $\mathbb Z^n$ such that every element of $\mathbb Z^n$ is a combination of them with integer coefficients. Show that the coefficients are determined. So no list of $n$ vectors that reaches everything can be wasteful, although for $n \ge 1$ the group $\mathbb Z^n$ cannot be made into a vector space.
+Let $v_1, \dots, v_n$ be elements of $\mathbb Z^n$ such that every element of $\mathbb Z^n$ is a combination of them with integer coefficients. Show that the coefficients are determined. So no list of $n$ vectors that reaches everything can be wasteful, although for $n \ge 1$ the group $\mathbb Z^n$ with its addition cannot be made into a vector space. (Doubling is not zero there, and it misses the first vector of the standard basis. In a vector space it would be zero or a bijection.)
 +++ hint
 Which map from $\mathbb Z^n$ to itself is onto here?
 +++ hint
@@ -240,7 +240,7 @@ You may use fractions to prove something about integers.
 +++
 Let $f(c_1, \dots, c_n) = c_1v_1 + \dots + c_nv_n$. This is a map from $\mathbb Z^n$ to itself, and it is onto. We have to show that it is one-to-one. The same formula gives a linear map $F$ from $\mathbb Q^n$ to itself. Its image is a subspace, and it contains $\mathbb Z^n$, so it contains the standard basis. So $F$ is onto. As $\mathbb Q^n$ has finite dimension, $F$ is one-to-one, and then so is $f$.
 
-(One can also use the first half of the theorem on groups. In $\mathbb Z^n$ one cannot go up for ever in the subgroups.)
+(One can also use the first half of the theorem on groups. In $\mathbb Z^n$ one cannot go up for ever in the subgroups. For the union of subgroups of which each contains the one before is a subgroup, and [every subgroup of $\mathbb Z^n$ is generated by finitely many elements](/atom/grp.abelian.subgroups-of-free-abelian). One of the subgroups contains all these generators, and there the list stops growing.)
 :::
 
 :::write all-at-once proof | Two trails in one
@@ -254,5 +254,5 @@ Let $T = \{f(y), f^2(y), \dots\}$. The points after $f^n(y)$ form the set $f^n(T
 
 If $\overline A = A$, it says that each point is different from all later ones. If $\overline A$ is the span, no vector of the trail is a combination of later ones. This is independence: in a relation that is not trivial, the first vector with a coefficient other than $0$ would be such a combination.
 
-For compact spaces it is not enough. In the interval from $0$ to $1$ no point of the list $1, \tfrac12, \tfrac13, \dots$ lies in the closure of the later ones, and there is room for all of them. The proof needed one $\delta$ for the whole trail. This came from the distances and not from the closure alone.
+For compact spaces it is not enough. On the interval from $0$ to $1$ take $f(x) = \tfrac{x}{1+x}$. It is continuous and one-to-one and the interval is compact, so $f(\overline A) = \overline{f(A)}$ for all $A$. It misses $1$ and sends $\tfrac1n$ to $\tfrac1{n+1}$, so the trail of $1$ is $1, \tfrac12, \tfrac13, \dots$ The points after $\tfrac1n$ lie between $0$ and $\tfrac1{n+1}$. So no point of the trail lies in the closure of the later ones, and there is room for all of them. The proof needed one $\delta$ for the whole trail. This came from the distances and not from the closure alone.
 :::

@@ -1,0 +1,246 @@
+owner: dev.geo.quotient-surfaces.net.three-arms
+piles:
+- name: on-the-orbits
+  title: One value for two points
+  show: 2
+  place: after the repaired cone
+  note: '*What survives the gluing?* A function lives on the glued surface only if it has the same value at all points that
+    were glued together. Test this before anything else.'
+  items:
+  - id: dev.geo.quotient-surfaces.net.three-arms/same-at-both
+    marks: {purpose: which-functions-survive, capability: recognise, about: [geo.quotient-surfaces.orbit-surface], needs: [],
+      world: C2, load: 1, belief: 'Only polynomials survive, or only those without mixed terms.'}
+    form: choice
+    many: true
+    question: Glue each point $v = (x, y)$ of $\mathbb C^2$ to $-v$. Which of these expressions have the same value at $v$
+      and at $-v$, wherever they are defined?
+    options:
+    - $x^2 + y^2$
+    - $x + y$
+    - $x^3y$
+    - $x^2y$
+    - $\frac yx$
+    notes:
+    - ''
+    - Take $v = (1, 0)$.
+    - ''
+    - Take $v = (1, 1)$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Both coordinates change their sign. So a monomial $x^ay^b$ is multiplied by $(-1)^{a+b}$, and it survives
+      exactly if $a + b$ is even. In the quotient the two signs cancel. So the direction $\frac yx$ is a function on the
+      glued surface wherever $x \ne 0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.quotient-surfaces.net.three-arms/two-free-numbers
+    marks: {purpose: free-coordinates, capability: apply, about: [geo.quotient-surfaces.three-chains], needs: [], world: C2,
+      load: 2, belief: 'Because $x$ is known only up to its sign, the pair $(x, y)$ is not determined.'}
+    form: yesno
+    question: Let $w$ and $t$ be any complex numbers with $w \ne 0$. Is there exactly one pair of opposite points $\pm(x,
+      y)$ in $\mathbb C^2$ with $x^2 = w$ and $\frac yx = t$?
+    answer: true
+    explanation: There are two numbers $x$ with $x^2 = w$, and they differ by the sign. Each of them determines $y = tx$.
+      If $x$ changes its sign, $y$ does too. So the two points are opposite to each other, and they form one pair.
+    lean:
+      scope: To be written.
+      status: open
+- name: chains
+  title: Into the corner
+  show: 2
+  place: after the chain of a cyclic corner
+  note: '*One quotient at a time.* Before you count lines, ask of each quotient of powers whether it has one value on glued
+    points, and what it does on the way into $0$.'
+  items:
+  - id: dev.geo.quotient-surfaces.net.three-arms/six-turns
+    marks: {purpose: length-of-a-chain, capability: apply, about: [geo.quotient-surfaces.chain], needs: [], world: C6, load: 2,
+      belief: A corner of order $n$ hides $n$ lines.}
+    form: numbers
+    question: Let $\eta = e^{2\pi i/6}$, and glue $(s, t)$ in $\mathbb C^2$ to all the points $(\eta^js, \eta^{-j}t)$. The
+      corner at $0$ is repaired by a chain of lines, one for each quotient $\frac{s^k}{t^{6-k}}$ with $1 \le k \le 5$. Give
+      the number of lines, the number of points in which two of them cross, and the number to which $\frac{s^2}{t^4}$ tends
+      if one walks into $0$ along the curve $s = 2t^2$.
+    rows:
+    - lines
+    - crossings
+    - the limit
+    answer:
+    - 5
+    - 4
+    - 4
+    explanation: There is one line for each $k$ from $1$ to $5$, and each line crosses the next, which makes $4$ crossings.
+      On the curve $s = 2t^2$ we have $s^2 = 4t^4$, so the quotient is $4$ all the way.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.quotient-surfaces.net.three-arms/not-inverse
+    marks: {purpose: why-inverse-numbers, capability: explain, about: [geo.quotient-surfaces.chain, geo.quotient-surfaces.false-factor-two.witness],
+      needs: [], world: C3, load: 2, belief: Every cyclic corner of order three is repaired by the same two quotients.}
+    form: fault
+    question: Let $\eta = e^{2\pi i/3}$, and glue $(s, t)$ in $\mathbb C^2$ to $(\eta s, \eta t)$ and to $(\eta^2s, \eta^2t)$.
+      Somebody wants to find lines that repair the corner at $0$. Which is the first line that is wrong?
+    lines:
+    - The functions $s^3$, $s^2t$, $st^2$ and $t^3$ have one value on glued points.
+    - All four are zero at $0$, so they do not tell from where one came.
+    - The quotient $\frac ts$, where $s \ne 0$, has one value on glued points.
+    - The quotient $\frac s{t^2}$, where $t \ne 0$, has one value on glued points, too.
+    - So the point $0$ can be given a line of values of $\frac ts$ and another one of $\frac s{t^2}$.
+    answer: 3
+    explanation: The quotient $\frac s{t^2}$ is multiplied by $\eta\cdot\eta^{-2} = \eta^{-1}$, so it has three values at
+      three glued points, unless $s = 0$. It would be a good quotient if $t$ were multiplied by $\eta^{-1}$. Here the direction
+      $\frac ts$ itself has one value on glued points, and one line is enough to repair the corner.
+    lean:
+      scope: To be written.
+      status: open
+- name: arms
+  title: Which net?
+  show: 2
+  place: after the net of the lines for all solids
+  note: '*From the poles to the net.* Three questions are enough: which kinds of poles are there, how often does the solid
+    come back about each, and where does the chain hang?'
+  items:
+  - id: dev.geo.quotient-surfaces.net.three-arms/tetrahedron-lines
+    marks: {purpose: from-numbers-to-net, capability: apply, about: [geo.quotient-surfaces.three-chains], needs: [], world: tetrahedron,
+      load: 1, belief: An arm for the number $n$ has $n$ lines of its own.}
+    form: numbers
+    question: A regular tetrahedron comes back to itself $2$ times in a full turn about the middle of an edge, $3$ times
+      about a corner and $3$ times about the middle of a face. Its $12$ rotations belong to a group $G$ of $24$ matrices
+      with determinant $1$. The points of $\mathbb C^2$, glued together by $G$, form a surface with one bad point. It is
+      repaired by one middle line and three chains that hang on it. Give the number of lines in the shortest chain, in each
+      of the two others, and in all, with the middle one.
+    rows:
+    - the shortest chain
+    - each of the others
+    - all lines
+    answer:
+    - 1
+    - 2
+    - 6
+    explanation: A pole with the number $n$ leaves a corner that is repaired by $n - 1$ lines. So the chains have $1$, $2$
+      and $2$ lines. With the middle line there are $1 + 1 + 2 + 2 = 6$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.quotient-surfaces.net.three-arms/left-alone
+    marks: {purpose: what-is-left-alone, capability: recognise, about: [geo.quotient-surfaces.three-chains], needs: [],
+      world: cube, load: 2, belief: A rotation leaves every vector alone whose direction it keeps.}
+    form: choice
+    question: Take all pairs $(\pm v, \ell)$ of a line $\ell$ through $0$ in $\mathbb C^2$ and two opposite vectors $v,
+      -v$ on it, with $v = 0$ allowed. The $24$ rotations of the cube act on these pairs by matrices with determinant $1$
+      that preserve lengths. On the sphere of all $\ell$ there are $26$ poles. Which pairs are left alone by at least one
+      rotation other than the identity?
+    options:
+    - All pairs in which $\ell$ is a pole
+    - Exactly the $26$ pairs in which $v = 0$ and $\ell$ is a pole
+    - All pairs with $v = 0$
+    - No pair at all
+    notes:
+    - If $M$ keeps the line $\ell$, it can still multiply its vectors by a number other than $\pm1$.
+    - ''
+    - Most directions are moved by every rotation except the identity.
+    - What does a turn about a corner do with the direction of this corner?
+    answer: 1
+    explanation: If $v \ne 0$ and $Mv = \pm v$, then $M$ has the eigenvalue $1$ or $-1$. The product of the two eigenvalues
+      is $1$, so the other one is the same, and $M = \pm e$. That is the identity as a rotation. For $v = 0$ only the direction
+      has to stay, and that happens exactly at the poles.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.quotient-surfaces.net.three-arms/pentagon-fork
+    marks: {purpose: from-numbers-to-net, capability: recognise, about: [geo.quotient-surfaces.three-chains], needs: [],
+      world: pentagon, load: 1, belief: Only the three solids give a net with a fork.}
+    form: yesno
+    question: The $10$ rotations that carry a flat regular pentagon to itself have three kinds of poles, with the numbers
+      $2$, $2$ and $5$. They belong to a group of $20$ matrices with determinant $1$. The surface that arises from $\mathbb
+      C^2$ when one glues together the points that these matrices exchange has one bad point, and this is repaired by lines,
+      as for the cube. Is there a line that three others cross?
+    answer: true
+    explanation: There are three kinds of poles, so three chains hang on the middle line, with $1$, $1$ and $4$ lines. The
+      middle line is crossed by the first line of each. Without a fork the net would belong to turns about one axis, and
+      then there are only two poles.
+    lean:
+      scope: To be written.
+      status: open
+- name: kinds
+  title: Matrices and lines
+  show: 1
+  place: after the conjugacy classes on the lines
+  note: '*Two lists that agree.* Each matrix other than $e$ belongs to one line. Matrices belong to the same line exactly
+    if one is conjugate to the other in the group.'
+  items:
+  - id: dev.geo.quotient-surfaces.net.three-arms/icosahedron-classes
+    marks: {purpose: classes-and-lines, capability: apply, about: [geo.quotient-surfaces.lines-and-classes, geo.quotient-surfaces.poles],
+      needs: [], world: icosahedron, load: 2, belief: 'Each rotation gives one conjugacy class for itself, or $g$ and its
+        powers are conjugate.'}
+    form: numbers
+    question: The $60$ rotations of a regular icosahedron belong to a group $G$ of $120$ matrices with determinant $1$.
+      The poles are the middles of $30$ edges, with the number $2$, the middles of $20$ faces, with the number $3$, and
+      $12$ corners, with the number $5$. Give the number of conjugacy classes of $G$, with that of the identity matrix $e$,
+      and the number of matrices in the class of $g$, where $g$ belongs to a corner and multiplies its direction by $e^{\pi
+      i/5}$ and the perpendicular direction by $e^{-\pi i/5}$.
+    rows:
+    - conjugacy classes
+    - matrices in the class of $g$
+    answer:
+    - 9
+    - 12
+    explanation: 'The powers $g^m$ with $1 \le m \le n - 1$ give $1 + 2 + 4 = 7$ classes, one for each line of the three
+      arms. The matrices $-e$ and $e$ give one class each. That makes $9$. The class of $g$ has one matrix for each of the
+      $12$ corners. Its inverse is conjugate to it: $g^{-1}$ is the matrix that belongs in this way to the opposite corner.'
+    lean:
+      scope: To be written.
+      status: open
+- name: orders
+  title: In equal steps
+  show: 2
+  place: after the orders of an invariant
+  note: '*Two numbers fix an arm.* You need the zero at the pole and half of the degree. All that lies between them follows,
+    and what does not balance is a point of the curve.'
+  items:
+  - id: dev.geo.quotient-surfaces.net.three-arms/five-steps
+    marks: {purpose: orders-in-steps, capability: apply, about: [geo.quotient-surfaces.three-chains], needs: [], world: icosahedron,
+      load: 2, belief: The first line of an arm has the order of the zero at the pole.}
+    form: numbers
+    question: For the group of $120$ matrices that belongs to the rotations of a regular icosahedron there is an invariant
+      form $F$ of degree $12$ with a simple zero at each of the $12$ corners. The number of a corner is $5$. The bad point
+      of the glued surface is repaired by a middle line and three chains. Give the orders of $F$ along the four lines of
+      the chain that belongs to the corners, from the free end on, and then along the middle line.
+    rows:
+    - first line, at the free end
+    - second line
+    - third line
+    - fourth line
+    - middle line
+    answer:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    explanation: In the middle the order is half the degree, $6$. From the multiplicity $1$ of the zero there are five equal
+      steps up to $6$, so each step is $1$. The value $1$ itself stands on no line. The first line has the order $2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.quotient-surfaces.net.three-arms/missing-at-the-end
+    marks: {purpose: what-is-missing, capability: apply, about: [geo.quotient-surfaces.balance], needs: [], world: any,
+      load: 1, belief: Twice the order is always the sum of the neighbours.}
+    form: numbers
+    question: Let $G$ be a finite group of matrices with determinant $1$ that preserve lengths, and let $F$ be a polynomial
+      that does not change under $G$. The bad point of the surface that arises from $\mathbb C^2$ by gluing together what
+      $G$ exchanges has been repaired by lines, as for the cube. The line at the free end of one arm is crossed by one other
+      line only. $F$ has the order $3$ along the end line and the order $4$ along the other one. In how many points, counted
+      with multiplicity, does the curve $F = 0$ meet the end line?
+    rows:
+    - points, with multiplicity
+    answer:
+    - 2
+    explanation: Twice the order along a line is the sum of the orders along the lines that cross it, plus the number of
+      the points in which the curve meets it. Here $2 \cdot 3 = 4 + 2$. For the cube this happens with the square of the
+      form of degree $6$ that is zero at the middles of the faces.
+    lean:
+      scope: To be written.
+      status: open

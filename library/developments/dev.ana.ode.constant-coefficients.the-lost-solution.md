@@ -66,7 +66,7 @@ Let $p(X) = (X - \lambda_1)^{m_1}\cdots(X - \lambda_r)^{m_r}$ with different com
 :::pause
 Prove (b) for one root $\lambda \ne 0$ in the same way: write $a_j = \lambda^ju_j$. What does $S - \lambda$ do to $u$?
 +++
-$((S - \lambda)a)_j = \lambda^{j + 1}u_{j + 1} - \lambda^{j + 1}u_j = \lambda^{j + 1}(u_{j + 1} - u_j)$. So $S - \lambda$ takes the differences of $u$, up to a factor that is not $0$. The sequence $\binom jk$ has the differences $\binom j{k - 1}$, so after $m > k$ steps it is $0$. And $u$ is determined by $u_0, \dots, u_{m - 1}$ and the condition that the $m$-th differences vanish. The $\binom jk$ with $k < m$ give every such beginning exactly once.
+$((S - \lambda)a)_j = \lambda^{j + 1}u_{j + 1} - \lambda^{j + 1}u_j = \lambda^{j + 1}(u_{j + 1} - u_j)$. So $S - \lambda$ takes the differences of $u$, up to a factor that is not $0$. For $k \ge 1$ the sequence $\binom jk$ has the differences $\binom j{k - 1}$, and for $k = 0$ it is constant and has the differences $0$. So after $m > k$ steps it is $0$. And $u$ is determined by $u_0, \dots, u_{m - 1}$ and the condition that the $m$-th differences vanish. The $\binom jk$ with $k < m$ give every such beginning exactly once.
 :::
 
 For example $a_{j + 2} = 4a_{j + 1} - 4a_j$ belongs to $X^2 - 4X + 4 = (X - 2)^2$. So $a_j = (\alpha + \beta j)2^j$.
@@ -80,10 +80,10 @@ Now we can say which setting is best. In the long run the slower of the two solu
 :::pause
 How fast do the solutions die out for $c < 1$, for $c = 1$ and for $c > 1$? For which $c$ is the slowest solution as fast as possible?
 +++
-For $c < 1$ the roots are $-c \pm i\sqrt{1 - c^2}$, and the solutions die out like $e^{-ct}$, swinging all the time. For $c > 1$ both roots are real, and the slower one is $-c + \sqrt{c^2 - 1} = \frac{-1}{c + \sqrt{c^2 - 1}}$, which lies between $-1$ and $0$. So for every $c \ne 1$ some solution dies out only like $e^{-rt}$ with an $r < 1$. For $c = 1$ all solutions are at most a constant times $(1 + t)e^{-t}$, and this is smaller in the long run than $e^{-rt}$ for every $r < 1$. *So $c = 1$ is best.*
+For $c < 1$ the roots are $-c \pm i\sqrt{1 - c^2}$, and every real solution other than $0$ swings to and fro between $Ce^{-ct}$ and $-Ce^{-ct}$, with a constant $C > 0$. For $c > 1$ both roots are real, and the slower one is $-c + \sqrt{c^2 - 1} = \frac{-1}{c + \sqrt{c^2 - 1}}$, which lies between $-1$ and $0$. So for every $c \ne 1$ some solution dies out only like $e^{-rt}$ with an $r < 1$. For $c = 1$ and $t \ge 0$ all solutions are at most a constant times $(1 + t)e^{-t}$, and this is smaller in the long run than $e^{-rt}$ for every $r < 1$. *So $c = 1$ is best.*
 :::
 
-The solution with $y(0) = 1$ and $y'(0) = 0$ is then $(1 + t)e^{-t}$. It is never $0$. The door closes without swinging through.
+The solution with $y(0) = 1$ and $y'(0) = 0$ is then $(1 + t)e^{-t}$. It stays positive for all $t \ge 0$. The door closes without swinging through.
 
 Does the lost solution come out of nothing? No. For two different roots $\lambda, \mu$ the function
 
@@ -97,16 +97,16 @@ What if the door does not move by itself? Somebody leans on it, or the wind come
 
 $$y'' + 2cy' + y = g(t)$$
 
-with a given function $g$. In the language of the laws with many numbers this is $x' = Ax + g(t)$, where $x = (y, y')$ and only the speed is pushed.
+with a given continuous function $g$. In the language of the laws with many numbers this is $x' = Ax + G(t)$ with $x = (y, y')$ and $G(t) = (0, g(t))$: only the speed is pushed.
 
 Without a push $e^{-tA}x(t)$ [does not change][^undo]. So watch this vector now.
 
 [^undo]: That is how we saw that there is only one solution: seen from the carousel a rider does not move. [What can one do in a space whose points are maps?](/read/dev.ana.operators.exponential.carousel)
 
 :::pause
-Let $x' = Ax + g$ and $w(t) = e^{-tA}x(t)$. What is the slope of $w$? Go back to $x$.
+Let $x' = Ax + G$ with any continuous $G$, and $w(t) = e^{-tA}x(t)$. What is the slope of $w$? Go back to $x$.
 +++
-$w' = -e^{-tA}Ax + e^{-tA}(Ax + g) = e^{-tA}g$. So $w(t) = x(0) + \int_0^te^{-sA}g(s)\,ds$. Apply $e^{tA}$.
+$w' = -e^{-tA}Ax + e^{-tA}(Ax + G) = e^{-tA}G$. So $w(t) = x(0) + \int_0^te^{-sA}G(s)\,ds$. Apply $e^{tA}$.
 :::
 
 :::atom ana.ode.variation | The answer to a push
@@ -115,7 +115,7 @@ Let $A$ be a complex $n$ by $n$ matrix, $J$ an interval, $t_0$ in $J$, and $g \c
 $$x(t) = e^{(t - t_0)A}x_0 + \int_{t_0}^te^{(t - s)A}g(s)\,ds .$$
 :::
 
-Read the integral slowly. At every past moment $s$ there was a small push $g(s)\,ds$. Since then the time $t - s$ has gone by, and the push has moved on by itself, by $e^{(t - s)A}$. *The state is the sum of what has become of all pushes of the past.*
+Read the integral slowly. At every past moment $s$ there was a small push $g(s)\,ds$. Since then the time $t - s$ has gone by, and the push has moved on by itself, by $e^{(t - s)A}$. *For $t \ge t_0$ the state is what has become of the beginning, plus what has become of all pushes since then.*
 
 For $y'' + y = g$ with $y(0) = y'(0) = 0$ a push of the size one at the time $s$ becomes $\sin(t - s)$ at the time $t$. So
 
@@ -135,7 +135,7 @@ Which polynomial in $D$ turns the push $\cos t$ into $0$? So which one turns $y$
 $(D^2 + 1)\cos t = 0$. So $(D^2 + 1)^2y = (D^2 + 1)\cos t = 0$. The polynomial $(X^2 + 1)^2$ has the roots $i$ and $-i$, *each of them twice*. That is where the factor $t$ comes from.
 :::
 
-If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *Resonance is a double root: one from the thing, one from the push.*
+If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *In resonance a root of the swing and a root of the push are the same, so it counts twice.* In general one takes for the push the polynomial of the smallest degree that kills it, and for a common root the two multiplicities are added.
 
 ::drills pushes
 
@@ -144,7 +144,7 @@ Let $\lambda$ be a complex number and $m \ge 1$. Prove without looking back that
 +++ hint
 Put $u = e^{-\lambda t}y$.
 +++
-For any such $y$ let $u = e^{-\lambda t}y$. So $y = e^{\lambda t}u$. By the product rule $(D - \lambda)(e^{\lambda t}u) = e^{\lambda t}u'$. Using this $m$ times we get $(D - \lambda)^my = e^{\lambda t}u^{(m)}$. As $e^{\lambda t}$ is never $0$, this is $0$ exactly if $u^{(m)} = 0$. A function whose derivative is $0$ is constant. So $u^{(m - 1)}$ is constant, $u^{(m - 2)}$ is a polynomial of degree at most $1$, and after $m$ steps $u$ is a polynomial of degree less than $m$. Conversely the $m$-th derivative of such a polynomial is $0$.
+For any such $y$ let $u = e^{-\lambda t}y$. So $y = e^{\lambda t}u$. By the product rule $(D - \lambda)(e^{\lambda t}u) = e^{\lambda t}u'$. Using this $m$ times we get $(D - \lambda)^my = e^{\lambda t}u^{(m)}$. As $e^{\lambda t}$ is never $0$, this is $0$ exactly if $u^{(m)} = 0$. A function whose derivative is $0$ is constant. So $u^{(m - 1)}$ is constant. For $m = 1$ this is $u$ itself. For $m \ge 2$ it follows that $u^{(m - 2)}$ is a polynomial of degree at most $1$, and so on. After $m$ steps $u$ is a polynomial of degree less than $m$. Conversely the $m$-th derivative of such a polynomial is $0$.
 :::
 
 ## What to take with you
@@ -152,11 +152,11 @@ For any such $y$ let $u = e^{-\lambda t}y$. So $y = e^{\lambda t}u$. By the prod
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A linear equation with constant coefficients asks which functions a polynomial in $D$ turns into $0$.
+- A linear equation with constant coefficients and without a push asks which functions a polynomial in $D$ turns into $0$.
 - $D - \lambda$ does to $e^{\lambda t}u$ what $D$ does to $u$. So a root that occurs $m$ times gives $e^{\lambda t}, te^{\lambda t}, \dots, t^{m - 1}e^{\lambda t}$.
 - For sequences the shift takes the place of $D$, and $\binom jk\lambda^j$ that of $\frac{t^k}{k!}e^{\lambda t}$, if $\lambda \ne 0$.
-- With a push the state is the sum of what has become of all pushes of the past.
-- If the push has a root in common with the thing, this root occurs twice, and a factor $t$ appears.
+- With a push the state is what has become of the beginning, plus what has become of all pushes since then.
+- Take the smallest polynomial that kills the push. If it has a root in common with the polynomial of the equation, the multiplicities are added, and a higher power of $t$ appears.
 :::
 
 ## Problems

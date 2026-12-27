@@ -16,7 +16,7 @@ Now hold the four at two metres, and the single one only half as high, at one me
 What do you expect: the four, the single one, or both at once? How sure are you?
 :::
 
-[Without air](/read/dev.phys.observers.free-fall.below-decks) the question would be easy. All bodies fall alike, so the one that starts lower arrives first. With air it depends on what the air does, and the paper cases are a perfect instrument to find out. When you put four into one another, [the air meets nearly the same shape][^nested]. Only the mass has changed, and by a factor that you know exactly.
+[Without air](/read/dev.phys.observers.free-fall.below-decks) the question would be easy. All bodies fall alike, so the one that starts lower arrives first. With air it depends on what the air does, and the paper cases are a perfect instrument to find out. When you put four into one another, [the air meets nearly the same shape][^nested]. So we count on four times the mass and the same push of the air at the same speed. That is an assumption, but a good one if the cases come from one packet.
 
 [^nested]: ![nested]
   One case and four. For the air there is hardly any difference.
@@ -41,7 +41,7 @@ How do the final speeds of four cases and of one compare? What would it be if th
 Four times the mass gives twice the final speed, because of the root. If the push were $kv$, the final speed would be $\frac{mg}k$, and the four would sink four times as fast.
 :::
 
-So this is what the strange heights are for. If the push goes with the square, the four sink twice as fast and have twice as far to go. Both should arrive together, or nearly so. If the push were in proportion to the speed, the four would sink four times as fast in the end. They would win, and from great heights by far.
+So this is what the strange heights are for. If the push goes with the square, the four sink twice as fast and have twice as far to go. Both should arrive together, or nearly so. If the push were in proportion to the speed, the four would sink four times as fast in the end. From great heights they would win by far. In a short fall the beginning counts as well, and we come to it below.
 
 ::live cases
 
@@ -67,7 +67,7 @@ What does this say about a case that is let go? About one that is thrown down fa
 The first gets faster all the time and approaches $W$. The second gets slower all the time and approaches $W$ as well. Neither ever has exactly the speed $W$. In the end they can't be told apart. The air makes a body forget how its fall began.
 :::
 
-And how long does it take? Ask when, not where. With $\tau = \frac Wg$ the equation says $v' = \frac1\tau\cdot\frac{W^2 - v^2}W$, and the time until the speed $v$ is an area:
+And how long does it take? Back to the case that is let go. Its speed goes from $0$ up towards $W$. Ask when, not where. With $\tau = \frac Wg$ the equation says $v' = \frac1\tau\cdot\frac{W^2 - v^2}W$, and for $0 \le v < W$ the time until the speed $v$ is an area:
 
 $$t = \tau\int_0^v\frac{W\,ds}{W^2 - s^2} = \frac\tau2\,\log\frac{W + v}{W - v} .$$
 
@@ -111,7 +111,7 @@ The single case falls from the height $h$, the four from $2h$, and $h$ is large 
 The single one arrives when $Wt$ is nearly $h + \ell\log2$. The four arrive when $2Wt$ is nearly $2h + 4\ell\log2$, so $Wt$ is nearly $h + 2\ell\log2$. The four are later by nearly $\frac{\ell\log2}W = \tau\log2$. In this limit the height drops out. The larger $h$ is, the closer the delay comes to $\tau\log2$.
 :::
 
-With $\ell = 20$ centimetres $\tau$ is a seventh of a second, and from a height of $1$ metre or more the four come in *a tenth of a second late*. From $20$ centimetres it would be $0.07$ seconds. This is the head start that the single case gets because it needs less time to reach its final speed. If you want both to arrive nearly together, lower the four by $2\ell\log2$, here by $28$ centimetres.
+With $\ell = 20$ centimetres $\tau$ is a seventh of a second, and from a height of $1$ metre or more the four come in *a tenth of a second late*. From $20$ centimetres it would be $0.07$ seconds. This is the head start that the single case gets because it needs less time to reach its final speed. If you want both to arrive nearly together, and $h$ is large compared with $\ell$, lower the four by about $2\ell\log2$, here by about $28$ centimetres.
 
 :::note
 *An honest test.* The delay should be nearly the same from all heights that are large compared with $\ell$. So make the race from $1$ and $2$ metres, and again in a stairwell from $3$ and $6$. By the square the four come in a tenth of a second late both times. If the push were in proportion to $v$, and the single case sank as fast as ours in the end, the four would come in first, by less than a tenth of a second in the low race and by about two thirds of a second in the high one. So the high race decides much better than the low one.
@@ -125,11 +125,11 @@ This was your guess about the four and the one.
 
 ## Where the square comes to an end
 
-The push $kv^2$ is no law of nature like the momentum in a collision. It is a good description within certain bounds. Air does two things to a moving body. It has to be pushed aside, which costs $\varrho d^2v^2$. And it sticks to the body and is dragged along, which costs something in proportion to $d\,v$. For large and fast bodies the first counts, for small and slow ones the second. The droplets of a fog sink so slowly because for them only the second is left.
+The push $kv^2$ is no law of nature like the momentum in a collision. It is a good description within certain bounds. Air does two things to a moving body. It has to be pushed aside, and the scale for this force is $\varrho d^2v^2$. And it sticks to the body and is dragged along. The scale for this is $\eta\,d\,v$, where $\eta$ measures how sticky the air is. These are only scales. The push itself is not simply a sum of two such terms. But if the first is much smaller than the second, as for the droplets of a fog, the push is nearly in proportion to the speed. If it is some thousand times as large, as here, the square is a useful approximation.
 
-The quotient of the two is a pure number, and [it says which case one is in][^reynolds]. For our paper cases it is several thousand.
+The quotient of the two scales is a pure number, and [it says which case one is in][^reynolds]. For our paper cases it is several thousand.
 
-[^reynolds]: It is called the *Reynolds number*, $\frac{\varrho\,d\,v}\eta$, where $\eta$ measures how sticky the air is. For $d = 0.07$ metres, $v = 1.4$ metres per second and air at room temperature it is about $6500$. The constant $C$ depends on it, slowly in this range, and there are ranges in which it jumps.
+[^reynolds]: It is called the *Reynolds number*, $\frac{\varrho\,d\,v}\eta$. For $d = 0.07$ metres, $v = 1.4$ metres per second and air at room temperature it is about $6500$. The constant $C$ depends on it, slowly in this range, and there are ranges in which it jumps.
 
 :::write whole-proof proof | The speed after a certain way, with nothing in front of you
 A body falls from rest with $m\,v' = mg - k\,v^2$. Do not calculate $v(t)$. Show that after the way $s$ its speed satisfies
@@ -168,11 +168,11 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write rain short | Why rain does not kill
-A drop of rain two millimetres thick has a mass of about $4.2$ milligrams. With the usual constant for a ball $k$ is about $1.04\cdot10^{-6}$ kilograms per metre. How fast does it arrive on the ground, if it falls from a cloud at $1000$ metres? How fast would it be without air? Would it make a difference if the cloud were twice as high?
+A drop of rain two millimetres thick has a mass of about $4.2$ milligrams. With the usual constant for a ball $k$ is about $1.04\cdot10^{-6}$ kilograms per metre. How fast does it arrive on the ground, if it falls from a cloud at $1000$ metres? How fast would it be without air? Would it make a difference, with air and without, if the cloud were twice as high?
 +++ hint
 Calculate $\ell$ first.
 +++
-$\ell = \frac mk$ is about $4$ metres, much less than $1000$. So the drop has its final speed $\sqrt{g\ell}$, about $6.3$ metres per second. The height of the cloud makes no difference that one could measure. Without air it would be $\sqrt{2gs} = \sqrt{2\cdot9.8\cdot1000} = 140$ metres per second.
+$\ell = \frac mk$ is about $4$ metres, much less than $1000$. So the drop has its final speed $\sqrt{g\ell}$, about $6.3$ metres per second. From $2000$ metres it would arrive with the same speed, as far as one could measure. Without air it would be $\sqrt{2gs} = \sqrt{2\cdot9.8\cdot1000} = 140$ metres per second, and from twice the height $\sqrt2$ times as much, about $198$.
 :::
 
 :::write up-and-down proof | Longer up or longer down?

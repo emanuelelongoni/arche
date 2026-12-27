@@ -139,7 +139,7 @@ theorem m8 (he : 0 < e) :
     d_energy (fun y => (dw he y).differentiableAt) eq x
   have pos (x : ℝ) : 0 ≤ D x := mul_nonneg he.le (sq_nonneg _)
   have dr (x : ℝ) : HasDerivAt (fun y => -P (-y)) (D (-x)) x := by
-    simpa [Function.comp_def] using ((h (-x)).comp x (h := fun t => -t)
+    simpa [Function.comp_def] using! ((h (-x)).comp x (h := fun t => -t)
       (hasDerivAt_id' x).neg).neg
   have l : Tendsto (fun y => -P (-y)) atTop (𝓝 (1/12)) := by
     simpa [Function.comp_def, P] using ((e1 (up he)).comp tendsto_neg_atTop_atBot).neg

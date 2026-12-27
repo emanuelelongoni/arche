@@ -55,11 +55,6 @@ The weights add up to $1$, so $c$ is a point of $X$. Let $h$ be in $G$. Since $h
 
 The proof is short because every hypothesis has one task. There must be a point to begin with. The group must be finite, so that one can ask everybody. The maps must respect averages. And the average must exist.
 
-:::aloud
-$\sum_{g \in G} \tfrac1N\, g(x)$ | the sum over all g in G of one over N times g of x
-$g \in G$ | g in G
-:::
-
 :::pause
 Which of these hypotheses does the coin violate? And $x^2 = 1$?
 +++
@@ -105,12 +100,6 @@ If $G$ is finite and one can divide by its number of elements, the theorem on av
 Let $G$ be a finite group with $N$ elements that acts by linear maps on a vector space $V$ of finite dimension over a field, and suppose that one can divide by $N$ in this field. If $G$ carries the subspace $W$ into itself, then there is a subspace $U$ that $G$ carries into itself too, with $V = W \oplus U$.
 :::
 
-:::aloud
-$p : V \to W$ | p from V to W
-$g * p$ | g star p
-$V = W \oplus U$ | V is the direct sum of W and U
-:::
-
 :::pause
 Let $F$ be a field in which one can divide by $6$, let $G$ rename the coordinates of $F^3$ in all ways, and let $W$ be the plane of all $(x, y, z)$ with $x + y + z = 0$. Begin with the map $p(x, y, z) = (x,\ y,\ -x-y)$, which is $0$ on the third axis. What is the average, and what is $U$?
 +++
@@ -132,11 +121,6 @@ if there is exactly one such point. Seen from any point $x_0$ this says $N\,(c -
 [^torsor]: Such a set $X$ is called a *torsor* under $A$. [Its points have no origin](/read/dev.grp.actions.torsor.points-without-origin), only differences.
 
 > **The theorem on averages.** Let $X$ be a non-empty set of points with a commutative group $A$ of shifts. Let a finite group $G$ of $N$ elements act on $X$, so that each $g$ carries shifts to shifts: $g(x + a) = g(x) + g{\cdot}a$, where $a \mapsto g{\cdot}a$ is a homomorphism from $A$ to itself. If multiplication by $N$ is a bijection of $A$, then some point of $X$ is left alone by all of $G$.
-
-:::aloud
-$a \mapsto g{\cdot}a$ | a goes to g dot a
-$g(x + a) = g(x) + g{\cdot}a$ | g of x plus a is g of x, plus g dot a
-:::
 
 :::write general proof | The same proof with less
 Prove it. Take the average $c$ of the points $g(x)$, for some point $x$, and show that $h(c) = c$ for each $h$ in $G$.

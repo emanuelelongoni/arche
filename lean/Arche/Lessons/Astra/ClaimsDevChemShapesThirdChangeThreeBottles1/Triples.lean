@@ -36,3 +36,35 @@ lemma extensions : ∀ s : S, s.card = 3 →
     (gaps s = [1,2,3] ∧ fromPair s 1 ∧ fromPair s 2 ∧ fromPair s 3) ∨
     (gaps s = [2,2,2] ∧ ¬ fromPair s 1 ∧ fromPair s 2 ∧ ¬ fromPair s 3) := by
   decide +kernel
+
+lemma orbits : ∀ s : S, s.card = 3 → ∀ t : S, t.card = 3 → (same s t ↔ gaps s = gaps t) := by
+  decide +kernel
+
+lemma insertions : ∀ i : I, ∀ d : I, 1 ≤ d → d ≤ 3 → ∀ j : Fin 3,
+    (∃ k : I, k ≠ i ∧ k ≠ i+d ∧ gaps {i,i+d,k} = gapList j) ↔
+      (j = 0 ∧ d ≠ 3) ∨ j = 1 ∨ (j = 2 ∧ d = 2) := by
+  decide +kernel
+
+theorem certificate :
+    (∀ s : S, s.card = 3 → ∀ t : S, t.card = 3 → (same s t ↔ gaps s = gaps t)) ∧
+    (∀ i : Fin 3, (rep i).card = 3 ∧ gaps (rep i) = gapList i) ∧
+    (∀ s : S, s.card = 3 → ∃! i : Fin 3, same (rep i) s) ∧
+    (∀ s : S, s.card = 3 →
+      (gaps s = [1,1,4] ∧ fromPair s 1 ∧ fromPair s 2 ∧ ¬ fromPair s 3) ∨
+      (gaps s = [1,2,3] ∧ fromPair s 1 ∧ fromPair s 2 ∧ fromPair s 3) ∨
+      (gaps s = [2,2,2] ∧ ¬ fromPair s 1 ∧ fromPair s 2 ∧ ¬ fromPair s 3)) ∧
+    (∀ i d : I, 1 ≤ d → d ≤ 3 → ∀ j : Fin 3,
+      (∃ k : I, k ≠ i ∧ k ≠ i+d ∧ gaps {i,i+d,k} = gapList j) ↔
+        (j = 0 ∧ d ≠ 3) ∨ j = 1 ∨ (j = 2 ∧ d = 2)) := by
+  refine ⟨orbits,by decide,?_,extensions,insertions⟩
+  intro s hs
+  have hi : Function.Injective gapList := by
+    exact fun i j => (by decide : ∀ i j, gapList i = gapList j → i = j) i j
+  obtain ⟨i,h⟩ : ∃ i, gaps s = gapList i := by
+    rcases extensions s hs with e|e|e
+    · exact ⟨0,e.1⟩
+    · exact ⟨1,e.1⟩
+    · exact ⟨2,e.1⟩
+  exact ⟨i,(table s hs i).mpr h,fun j hj => hi (((table s hs j).mp hj).symm.trans h)⟩
+
+end Arche.Lessons.Astra.ClaimsDevChemShapesThirdChangeThreeBottles1.Triples

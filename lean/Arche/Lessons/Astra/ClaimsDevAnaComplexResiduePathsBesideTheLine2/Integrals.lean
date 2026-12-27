@@ -132,9 +132,10 @@ private theorem waves (t : ℝ) (htp : 0 < t) :
         change (∫ x, G x) = _ at h
         rw [h, decay, Complex.ofReal_re, abs_of_pos htp]
   rw [integral_const_mul] at eq
-  rw [← eq]
-  have := pi_pos.ne'
-  field_simp
+  calc
+    _ = (π/3) * ((3/π) * ∫ x : ℝ, cos (2*π*x*t) / (x^2 + 9)) := by
+      rw [← mul_assoc, show (π/3)*(3/π) = 1 by have := pi_pos.ne'; field_simp, one_mul]
+    _ = _ := by rw [eq]
 
 theorem waves_and_poles :
     (∫ x : ℝ, cos (2*x) / (x^2 + 9)) = π/3 * Real.exp (-6) := by

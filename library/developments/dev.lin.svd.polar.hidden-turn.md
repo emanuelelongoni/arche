@@ -90,7 +90,7 @@ So the best $Q$ can be chosen for all $n$ directions at once. *The factor $U$ is
 :::write whole-proof proof | Two factors
 Let $A$ be an invertible real matrix. Prove without looking back that $A = UP$ with an orthogonal matrix $U$ and a symmetric matrix $P$ that has only positive eigenvalues, and that there is only one such pair. You may use the singular value decomposition, and that a positive matrix has only one positive root.
 +++ hint
-$Av_i = \sigma_iu_i$: first stretch, then turn.
+$Av_i = \sigma_iu_i$: first stretch, then carry the one basis to the other.
 +++
 Let $v_1, \dots, v_n$ and $u_1, \dots, u_n$ be orthonormal bases with $Av_i = \sigma_iu_i$. As $A$ is invertible, all $\sigma_i > 0$. Let $P$ be the matrix with $Pv_i = \sigma_iv_i$, and $U$ the one with $Uv_i = u_i$. $P$ is symmetric, because it is diagonal in an orthonormal basis, and its eigenvalues are the $\sigma_i$. $U$ carries an orthonormal basis to an orthonormal basis, so it is orthogonal. And $UPv_i = \sigma_iu_i = Av_i$ for all $i$, so $A = UP$.
 
@@ -117,7 +117,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write order proof | Does the order matter?
 Let $A = UP$ be an invertible real or complex matrix, with $P$ positive and $U^*U = I$.
 
-(a) Show that one can also turn first and stretch afterwards: $A = P^\prime U$ with the same $U$ and a positive matrix $P^\prime$.
+(a) Show that one can also apply $U$ first and stretch afterwards: $A = P^\prime U$ with the same $U$ and a positive matrix $P^\prime$.
 
 (b) Show that $P^\prime$ is the positive root of $AA^*$.
 

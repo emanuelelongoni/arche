@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-if-a-filter-decides-everything" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.compact-tests.every-set-decided/checks/
 mathematics: dev.top.filters.compact-tests.every-set-decided/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,12 @@ So such a limit has to take sides. The two sequences ask: which of them counts, 
 ## Large and small
 
 Suppose that we have such a limit, and let $\mathcal U$ be the family of all large sets. What do our rules say about it?
+
+:::aloud
+$\mathcal U$ | U, the family of the large sets
+$X \setminus A$ | X without A
+$f_* \mathcal U$ | the image of U under f
+:::
 
 - *The set of all places is large.* Its sequence is $1, 1, 1, \dots$
 - *If $A$ and $B$ are large, so is $A \cap B$.* The product of their sequences belongs to $A \cap B$, and $1 \cdot 1 = 1$.
@@ -123,6 +130,8 @@ And how many limits are there? In a [Hausdorff space][^hausdorff] a proper filte
 ::drills find
 
 This gives a limit to every bounded sequence. Let $\mathcal U$ be an ultrafilter on the places $1, 2, 3, \dots$ that contains all sets with a finite complement. A bounded sequence is a function from the places into a closed interval from $-M$ to $M$. The image of $\mathcal U$ under it is an ultrafilter on this interval, which is a compact Hausdorff space. So there is exactly one limit. That it obeys our rules is the first problem at the end.
+
+::live top-filters/own-verdict
 
 ::drills along
 

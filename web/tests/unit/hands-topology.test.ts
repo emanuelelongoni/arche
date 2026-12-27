@@ -9,6 +9,11 @@ import { GATES, MAPS, bound } from "../../components/study/hands/top-built/gates
 import { clash, fitted, glued, height } from "../../components/study/hands/top-built/glue.ts";
 import { into } from "../../components/study/hands/top-built/price.ts";
 import { UNIT, apart, orbit as shifted } from "../../components/study/hands/top-built/shifts.ts";
+import { TERMS, next as returns } from "../../components/study/hands/top-filters/back.ts";
+import { limit, open as undecided, type Verdict } from "../../components/study/hands/top-filters/decide.ts";
+import { FAMILIES, f as swing, outside } from "../../components/study/hands/top-filters/family.ts";
+import { reach, term } from "../../components/study/hands/top-filters/order.ts";
+import { SEQUENCES, remainder, stays } from "../../components/study/hands/top-filters/settle.ts";
 import { along, at as heightAt, roads, walk, type Pair } from "../../components/study/hands/top-limits/climb.ts";
 import { far, rim, room, type Traveller } from "../../components/study/hands/top-limits/balls.ts";
 import { preimage, value, type Curve } from "../../components/study/hands/top-limits/preimage.ts";
@@ -265,4 +270,66 @@ test("two climbers: whatever the mountain, the walk ends on the summit and nobod
   }
   // The mountain of the text: each climber turns round twice.
   assert.equal(walk([0, 2, 1, 3], [0, 1.5, 0.5, 3]).length, 6);
+});
+
+test("decided places: the limit of a repeating sequence is its value on the large class, sums included", () => {
+  const verdicts: Verdict[] = [null, 0, 1].flatMap((two) => [null, 0, 1, 2].map((three) => ({ two, three })));
+  const [a, b] = [[1, 3, 1, 3, 1, 2], [0, 2, 4, 1, 1, 0]];
+  for (const v of verdicts) {
+    assert.equal(undecided(v).length, (v.two === null ? 2 : 1) * (v.three === null ? 3 : 1));
+    const [la, lb] = [limit(v, a), limit(v, b)];
+    if (la === null || lb === null) continue;
+    assert.equal(limit(v, a.map((x, i) => x + b[i])), la + lb);
+    assert.equal(limit(v, a.map((x, i) => x * b[i])), la * lb);
+    // Moved by one place, a sequence takes the values of the next class.
+    assert.equal(limit(v, a, 1), limit(v, [...a.slice(1), a[0]]));
+  }
+});
+
+test("remainders: the sums of factorials settle down for every k, the plain numbers for k = 1 only", () => {
+  for (const k of upTo(40).map((i) => i + 1)) {
+    const from = SEQUENCES.map((_, i) => stays(i, k));
+    for (const i of [0, 1]) assert.ok(from[i] !== null && from[i]! <= Math.max(1, k - 1));
+    assert.equal(remainder(SEQUENCES[1].all(60).at(-1)! + 1n, k), 0);
+    assert.equal(from[2] !== null, k === 1);
+    assert.equal(from[3] !== null, Number.isInteger(Math.log2(k)));
+  }
+});
+
+test("close enough: a set of the family that works exists for the limit and for no other number", () => {
+  const sizes = [0.05, 0.1, 0.2, 0.4, 1, 3, 6];
+  FAMILIES.forEach(({ has, limit: y }, which) => {
+    for (const r of [0.05, 0.5, 2]) {
+      const bad = outside(which, r, 0.9, 1.1);
+      if (bad !== null) assert.ok(has(bad, r) && !(0.9 < swing(bad) && swing(bad) < 1.1));
+    }
+    for (const c of upTo(49).map((i) => i / 20)) {
+      const works = [0.2, 0.02].every((e) => [...sizes, 60, 0.001].some((r) => outside(which, r, c - e, c + e) === null));
+      assert.equal(works, c === y, `${which} ${c}`);
+    }
+  });
+});
+
+test("coming back: cluster points are those to whose smallest neighbourhoods one returns", () => {
+  TERMS.forEach(({ at, clusters, limit: l }, which) => {
+    for (const x of upTo(81).map((i) => i / 20 - 2)) {
+      const back = [1, 40, 1000].every((i) => returns(which, i, x - 0.02, x + 0.02) !== null);
+      assert.equal(back, clusters(x), `${which} ${x}`);
+      if (clusters(x)) assert.equal(returns(which, 1000, x - 0.02, x + 0.02, false) === null, l === x);
+    }
+    assert.deepEqual([at(1), at(2)].map((v) => Math.round(v * 100) / 100), [[-2, 1.5], [0.5, 0.33], [1, 0.5], [1, 0.5]][which]);
+  });
+});
+
+test("sums without an order: the reach of further terms, and its bound for p > 1", () => {
+  for (const p of [0.5, 1, 1.1, 2, 3])
+    for (const signs of [true, false])
+      for (const m of [1, 8, 40]) {
+        const { sum, up, down } = reach(p, signs, m, 1000);
+        const tail = upTo(1000).map((i) => term(m + 1 + i, p, signs));
+        assert.ok(Math.abs(sum - upTo(m).reduce((s, i) => s + term(i + 1, p, signs), 0)) < 1e-12);
+        assert.ok(Math.abs(up + down - tail.reduce((a, b) => a + b, 0)) < 1e-9);
+        if (p > 1) assert.ok(up - down < m ** (1 - p) / (p - 1));
+        else assert.ok(reach(p, signs, m, 100000).up > up + 1);
+      }
 });

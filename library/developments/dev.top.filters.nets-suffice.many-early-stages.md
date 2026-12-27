@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-does-one-converge-without-counting" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.nets-suffice.many-early-stages/checks/
 mathematics: dev.top.filters.nets-suffice.many-early-stages/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -91,6 +92,8 @@ Let $(x_i)$ be a net in a space $X$. A point $x$ is a *cluster point* of the net
 
 To converge to $x$ means: *from some stage on, always* in $U$. To have the cluster point $x$ means: *after each stage, once more* in $U$. A net that converges to $x$ has the cluster point $x$, since any stage and the one from which on it stays in $U$ have a common later one.
 
+::live top-filters/own-return
+
 In the example one can leave out all the $-1$, and what remains converges to $1$. Is that always possible? Let us try it with any net and a cluster point $x$ of it. Take an open set $U$ around $x$. We keep the stages $i$ at which $x_i$ is in $U$, and leave out the others. After each stage there is one that we have kept. But now what remains is always in $U$, and that is all we know. For a smaller open set $V$ we should perhaps have kept fewer stages. If we ask for *all* open sets at once, perhaps no stage is left, for the net need never be exactly at $x$.
 
 For a sequence there is a way out if $x$ has a list $V_1 \supseteq V_2 \supseteq \dots$ as above. Take a place where the sequence is in $V_1$, then a later one where it is in $V_2$, and so on. This is the third use of the numbers again, one demand after the other. And again we can do without it, if we let the demands be part of the stages. We keep a stage $i$ [*together with* an open set $U$][^returns] around $x$ that contains $x_i$.
@@ -99,6 +102,12 @@ For a sequence there is a way out if $x$ has a list $V_1 \supseteq V_2 \supseteq
   Twelve stages of a sequence, and four open sets around $x$, the smaller ones above. A full dot says that $x_i$ is in $U$. The full dots are the new stages.
 
 The new stages are the pairs $(i, U)$ of a stage $i$ and an open set $U$ around $x$ with $x_i \in U$. Let $(j, V)$ be later than $(i, U)$ if $j \ge i$ and $V \subseteq U$: farther to the right *and* higher up. At the stage $(i, U)$ the new net has the value $x_i$.
+
+:::aloud
+$(x_i)$ | the net x i
+$j \ge i$ | j is later than i
+$V_1 \supseteq V_2$ | V one contains V two
+:::
 
 *Do two such stages have a common later one?* Let $(i, U)$ and $(j, V)$ be given. Take a stage $k$ later than $i$ and than $j$. Perhaps $x_k$ is not in $U \cap V$. But $x$ is a cluster point, so there is $l \ge k$ with $x_l$ in $U \cap V$. The pair $(l, U \cap V)$ is later than both. So here we need that $x$ is a cluster point.
 

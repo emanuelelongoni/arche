@@ -232,3 +232,57 @@ test("two climbers reach the summit of the reader's own mountain", async ({ page
   await press(plate, "no dip in the east");
   await expect(plate).toContainText("The first climber never turns round, the second turns round twice.");
 });
+
+test("two decisions about large sets fix the limit, and a move changes it", async ({ page }) => {
+  const plate = await plates(page, "dev.top.filters.compact-tests.every-set-decided", "By 2");
+  await expect(plate).toContainText("The limit is not decided yet.");
+  await press(plate, "the odd ones");
+  await expect(plate).toContainText("The limit is 1.0.");
+  await press(plate, "the even ones");
+  await expect(plate).toContainText("The limit is not decided yet.");
+  await press(plate, "3, 6, 9, …");
+  await expect(plate).toContainText("The limit is 2.0.");
+  await expect(plate).toContainText("This limit does not ignore a move.");
+});
+
+test("remainders that settle down, and some that never do", async ({ page }) => {
+  const plate = await plates(page, "dev.top.filters.extend.settling-down", "The sequence");
+  await expect(plate).toContainText("From the term number 6 on, all terms are 7-close to each other.");
+  await plate.getByRole("slider", { name: "The number k" }).press("ArrowRight");
+  await expect(plate).toContainText("8-close to each other.");
+  await press(plate, "2, 4, 8, …");
+  await expect(plate).toContainText("But for another k they do change for ever.");
+  await press(plate, "1, 2, 3, …");
+  await expect(plate).toContainText("For k = 8 the remainders never stop changing.");
+});
+
+test("one sentence, four families: with 0 itself in every set the limit is lost", async ({ page }) => {
+  const plate = await plates(page, "dev.top.filters.filters-suffice.close-enough", "The family");
+  await expect(plate).toContainText("Not yet:");
+  const r = plate.getByRole("slider", { name: "The number r" });
+  await expect(async () => {
+    await r.press("ArrowRight");
+    await expect(plate).toContainText("f sends all of B into V.", { timeout: 50 });
+  }).toPass({ intervals: [10] });
+  await press(plate, "t → 0 from the right");
+  await expect(plate).toContainText("This y is not the limit along the family.");
+  await press(plate, "around 0, with 0");
+  await expect(plate).toContainText("this says that f is not continuous at 0.");
+});
+
+test("a sequence comes back to a cluster point, and not to another one", async ({ page }) => {
+  const plate = await plates(page, "dev.top.filters.nets-suffice.many-early-stages", "The sequence");
+  await expect(plate).toContainText("After the stage 5 it comes back into U, at the stage 6.");
+  const x = plate.getByRole("slider", { name: "The point x" });
+  for (let i = 0; i < 10; i++) await x.press("ArrowDown");
+  await expect(plate).toContainText("This x is no cluster point");
+  await press(plate, "1/2, 1/3, 2/3, 1/4, …");
+  await expect(plate).toContainText("This x is a cluster point");
+});
+
+test("further terms move the sum as far as one likes, unless p is greater than 1", async ({ page }) => {
+  const plate = await plates(page, "dev.top.filters.unordered-sums.no-first-term", "The signs");
+  await expect(plate).toContainText("So there is no unordered sum.");
+  await plate.getByRole("slider", { name: "The exponent p, in tenths" }).press("ArrowRight");
+  await expect(plate).toContainText("So the finite sums settle down");
+});

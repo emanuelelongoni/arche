@@ -13,7 +13,7 @@ test("points are chosen in the cosets, and the errors follow", async ({ page }) 
 
 test("a subgroup of pairs grows, and its cosets are put beside each other", async ({ page }) => {
   await open(page, "/read/dev.grp.products.goursat.matching-quotients");
-  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Put the cosets beside each other" }) });
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "C₆ × C₉" }) });
   await expect(plate).toContainText("3 cosets are matched with 3");
   await plate.getByRole("button", { name: "Put the cosets beside each other" }).click();
   await expect(plate.locator(".ctable > i").nth(2)).toHaveText("3");

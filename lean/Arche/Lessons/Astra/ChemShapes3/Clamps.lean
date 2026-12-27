@@ -102,3 +102,44 @@ theorem prism_witness :
     ∀ k : V, ∀ b : Bool, takes (move k b) exampleP exampleP → k = 0 ∧ b = false := by
   decide +kernel
 
+/-- For a hexagon either sign on the perpendicular coordinate is possible.
+A turn has equal signs on the plane and on its normal. -/
+def hexHanded (F : Form) :=
+  ∀ k : V, ∀ back flipNormal : Bool, takes (move k back) F F → back = flipNormal
+
+theorem no_hex (F : Form) : ¬ hexHanded F := by
+  intro h
+  have hm : move 0 false = id := by funext i; simp [move]
+  exact Bool.false_ne_true (h 0 false true (hm.symm ▸ planar F))
+
+inductive Shape | octahedron | hexagon | prism
+
+def possible : Shape → Prop
+  | .octahedron => ∃ F, oct F ∧ ¬ improper F F
+  | .hexagon => ∃ F, oct F ∧ hexHanded F
+  | .prism => ∃ F, prism F ∧ prismHanded F
+
+theorem ruled_out (s : Shape) : ¬ possible s ↔ s = .hexagon := by
+  cases s with
+  | octahedron =>
+    have h : possible .octahedron := ⟨left, by decide, by decide +kernel⟩
+    simp [h]
+  | hexagon =>
+    exact ⟨fun _ => rfl, fun _ ⟨F,_,h⟩ => no_hex F h⟩
+  | prism =>
+    have h : possible .prism := ⟨exampleP,prism_witness.1,prism_witness.2.1⟩
+    simp [h]
+
+/-- The three rotation classes, their mirror behaviour, and the exclusion test. -/
+theorem solution :
+    (oct axial ∧ oct left ∧ oct right ∧
+      turn axial axial ∧ turn left left ∧ turn right right ∧
+      improper left right ∧ improper right left ∧
+      ∀ F, oct F → classify F) ∧
+    (∀ F, ¬ hexHanded F) ∧
+    (prism exampleP ∧ prismHanded exampleP ∧
+      ∀ k : V, ∀ b : Bool, takes (move k b) exampleP exampleP → k = 0 ∧ b = false) ∧
+    (∀ s, ¬ possible s ↔ s = .hexagon) :=
+  ⟨octahedron,no_hex,prism_witness,ruled_out⟩
+
+end Arche.Lessons.Astra.ChemShapes3.Clamps

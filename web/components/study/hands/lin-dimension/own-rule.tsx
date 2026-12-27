@@ -3,7 +3,7 @@
 import { useRef, type CSSProperties } from "react";
 import { Choose, Frac, Grip, Scrub, kept, signed } from "../kit";
 import { clamp } from "../numbers";
-import { before, det, lost, origin, over, returns, same, send, steps, trail, type Pair, type Rule } from "./rules";
+import { before, det, lost, origin, over, returns, same, send, steps, trail, visible, type Pair, type Rule } from "./rules";
 import "./own-rule.css";
 
 const GIVEN: { name: string; r: Rule }[] = [
@@ -145,10 +145,10 @@ export default function OwnRule({ show = "trail" }: { show?: "trail" | "fraction
         </div>
       </>
     );
-  const start = det(r) ? origin(r, point).start : point;
-  const path = start ? trail(r, start, 12) : [];
-  const out = path.findIndex((p) => !inside(p));
-  const seen = out < 0 ? path : path.slice(0, out);
+  const { start, steps: k } = det(r) ? origin(r, point) : { start: point, steps: 0 };
+  // The trail up to the point and eleven steps beyond, as far as the drawing shows it.
+  const path = start ? trail(r, start, k + 12) : [];
+  const parts = path.slice(1).flatMap((q, i) => visible(path[i], q, W + 0.5, H + 0.5) ?? []);
   const [gx, gy] = at(point);
   return (
     <>
@@ -164,8 +164,8 @@ export default function OwnRule({ show = "trail" }: { show?: "trail" | "fraction
               return <circle key={p.join()} cx={at(p)[0]} cy={at(p)[1]} r={[4, 7, 10, 13][k]} data-steps={k} />;
             })}
           </g>
-          {seen.length > 1 && <path className="hop hop-b" strokeWidth={3} d={`M${seen.map((p) => at(p).join(" ")).join("L")}`} />}
-          {seen.map((p, i) => (
+          {parts.length > 0 && <path className="hop hop-b" strokeWidth={3} d={parts.map((s) => `M${s.map((p) => at(p).map((v) => Math.round(v * 10) / 10).join(" ")).join("L")}`).join("")} />}
+          {path.filter(inside).map((p, i) => (
             <circle key={i} cx={at(p)[0]} cy={at(p)[1]} r={6} className="dot-b" />
           ))}
           <Grip svg={svg} x={gx} y={gy} now={x} min={-W} max={W} says={say(point)} kind="a" label="The point" move={(px, py) => put(Math.round(px / S - W - 0.5), Math.round(H + 0.5 - py / S))} nudge={(d, up) => (up ? put(x, y + d) : put(x + d, y))} />

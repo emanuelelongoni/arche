@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { GROUPS, distinct, rename, sums, total, type Shares } from "../../components/study/hands/geo-affine/shares.ts";
 import { across, beside, heightIsMedian, onLines, pairs, triangles, twice, type Point } from "../../components/study/hands/geo-motions/figures.ts";
-import { before, det, lost, origin, returns, same, send, steps, trail, type Pair, type Rule } from "../../components/study/hands/lin-dimension/rules.ts";
+import { before, det, lost, origin, returns, same, send, steps, trail, visible, type Pair, type Rule } from "../../components/study/hands/lin-dimension/rules.ts";
 import { gcd } from "../../components/study/hands/numbers.ts";
 
 const span = (n: number) => Array.from({ length: 2 * n + 1 }, (_, i) => i - n);
@@ -99,6 +99,20 @@ test("a height runs through the middle of a side exactly if the two sides beside
   }
   assert.deepEqual(across([10, 10], [1, 1], [100, 50]), [[0, 0], [50, 50]]);
   assert.deepEqual(across([10, 10], [0, -3], [100, 50]).map((p) => p[1]).sort((x, y) => x - y), [0, 50]);
+});
+
+test("a trail that leaves the drawing and comes back is drawn up to the edge", () => {
+  const r: Rule = { a: 1, b: 1, c: 1, d: -1 };
+  const path = trail(r, [4, -3], 3);
+  assert.deepEqual(path, [[4, -3], [1, 7], [8, -6]]);
+  const [first, second] = [visible(path[0], path[1], 8.5, 6.5)![0], visible(path[1], path[2], 8.5, 6.5)![0]];
+  assert.deepEqual(first[0], [4, -3]);
+  assert.equal(first[1][1], 6.5);
+  assert.equal(second[0][1], 6.5);
+  assert.deepEqual(second[1], [8, -6]);
+  assert.equal(visible([9, 0], [9, 5], 8.5, 6.5), null);
+  assert.equal(visible([20, 0], [0, 20], 8.5, 6.5), null);
+  assert.deepEqual(visible([-2, 1], [3, 1], 8.5, 6.5), [[[-2, 1], [3, 1]]]);
 });
 
 test("the handle beside a line and its name: inside the drawing, and never on P, on Q or on their names", () => {

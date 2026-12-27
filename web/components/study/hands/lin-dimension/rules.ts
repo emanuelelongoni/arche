@@ -59,3 +59,14 @@ export const trail = (r: Rule, y: Pair, n: number) => {
   while (all.length < n) all.push(send(r, all[all.length - 1]));
   return all;
 };
+/** The part of the segment from p to q with |x| ≤ w and |y| ≤ h, as a list of one, or null. A trail may leave the drawing and come back. */
+export function visible(p: Pair, q: Pair, w: number, h: number): [[Pair, Pair]] | null {
+  let [lo, hi] = [0, 1];
+  for (const [k, m] of [[0, w], [1, h]]) {
+    const v = q[k] - p[k];
+    if (!v && Math.abs(p[k]) > m) return null;
+    if (v) [lo, hi] = [Math.max(lo, (-Math.sign(v) * m - p[k]) / v), Math.min(hi, (Math.sign(v) * m - p[k]) / v)];
+  }
+  const on = (t: number): Pair => [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+  return lo < hi ? [[on(lo), on(hi)]] : null;
+}

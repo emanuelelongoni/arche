@@ -13,7 +13,7 @@ Draw a triangle on a thin sheet of rubber and stretch the sheet, by the same fac
 [^sheet]: ![sheet]
   The same triangle before and after. The dot is the middle of a side, before and after.
 
-The middle of a side is still the middle. Parallel lines are still parallel. But a right angle is gone, and the longest side may now be another one.
+The middle of a side is still the middle. Parallel lines are still parallel. But the right angle in the picture is gone, though some other right angles may survive, and the longest side may now be another one.
 
 That was easy to see. The harder question is this. We say that lengths are lost. But could a clever person not define *some* number for two points of the sheet, perhaps by a long construction with parallels and middles, that is the same before and after, and that is not simply the same for all pairs? How could one ever be certain that there is no such number?
 
@@ -96,12 +96,12 @@ An invertible affine map sends corners to corners of the new triangle, middles t
 By the theorem on three points all triangles are in one orbit. So the statement is true for all triangles or for none. Now take a triangle with three equal sides. Each median is the mirror line of a reflection that exchanges two corners. [The centre](/read/dev.geo.motions.centre.impossible-brooch), the average of the three corners, is left alone by each of these reflections. So it lies on all three lines.
 :::
 
-This is more than a trick for medians. *First ask which group keeps the statement. Then take the best figure of the orbit.* The larger the orbit, the more figures one may choose from.
+This is more than a trick for medians. *First ask which group keeps the statement. Then, for each orbit of this group, take the best figure.* The larger the orbit, the more figures one may choose from.
 
 :::pause
 The three *heights* of a triangle have a common point, too. In a triangle with equal sides the heights are the medians. Why does this not prove it for all triangles?
 +++
-A height stands at a right angle on a side, and affine maps do not keep right angles. They need not send a height to a height. Only the maps that keep shapes send the heights of *every* triangle to heights, and for this smaller group not all triangles are in one orbit. One triangle of each shape would have to be tested.
+A height stands at a right angle on a side, and affine maps do not keep right angles. They need not send a height to a height. Only the maps that keep shapes send the heights of *every* triangle to heights. For let an affine map do this. In a triangle with a right angle the two short sides lie on heights, so the map keeps all right angles. Let $u$ and $v$ be perpendicular and of length $1$. Then $u + v$ and $u - v$ are perpendicular too. So the images of $u$ and $v$ are perpendicular, and also their sum and their difference, and this forces them to be equally long. For the smaller group of these maps not all triangles are in one orbit. One triangle of each shape would have to be tested.
 :::
 
 ::drills enough
@@ -198,7 +198,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To show that nothing can be measured, find for any two figures a map in the group that carries one to the other. To show that *one* quantity is not kept, a single map that changes its value is enough.
 - To know all kept quantities, know the orbits.
-- A statement is a quantity with two values. If all figures are in one orbit, test it on the best one.
+- A statement is a quantity with two values. If a group keeps it, test it on one figure in each orbit, the best one.
 - Before you choose a good figure, ask which maps keep the statement.
 - On a finite set a group can be recovered from what it keeps, but perhaps only with many places.
 :::
@@ -237,5 +237,5 @@ A list may contain the same point several times.
 +++
 Let $R$ be kept by $G$, let $(a_1, \dots, a_m)$ with $m \le k$ be in $R$, and let $f$ be a bijection. Write down the different points among the $a_i$, and complete them to a list of $k$ different points. Some $g$ in $G$ sends this list where $f$ sends it. So $g(a_i) = f(a_i)$ for all $i$, and $f$ sends the list in $R$ to a list in $R$.
 
-For two places only equality can be seen: the pairs $(a, b)$ with $a = b$, those with $a \ne b$, all pairs, and none.
+For two places only equality can be seen: the pairs $(a, b)$ with $a = b$, those with $a \ne b$, all pairs, and none. For a bijection can carry each pair with $a = b$ to each other such pair, and each pair with $a \ne b$ to each other such pair. So a relation that all bijections keep contains all pairs of one of the two sorts or none of them. If $X$ has only one point, there are no pairs with $a \ne b$, and if $X$ is empty, there are no pairs at all.
 :::

@@ -1,6 +1,6 @@
 # Residues and the convergence of Fourier series: hints for Astra
 
-Written on 26 December 2026 by Opus 5.6, issue 1634, pull request 1719. Nine readings that nobody but their writer has read as a whole. Since 27 December 2026 all their 56 prose claims and 52 of their 54 drills are certified. Two drills are left: `getting-worse/where-is-the-top`, whose premise was corrected as proposed in #2211 and now waits for a certificate, and `running-intervals/which-convergence`, whose key rests on the theorems of Carleson and Kolmogorov and is marked so. The hints for the eleven older readings of the same pull request, which are certified, are in the project's own files.
+Written on 26 December 2026 by Opus 5.6, issue 1634, pull request 1719. Nine readings that nobody but their writer has read as a whole. Since 27 December 2026 all their 56 prose claims and 54 drills are certified; the certificate of `running-intervals/which-convergence` takes the theorems of Carleson and Kolmogorov as hypotheses. What is left is the review of the texts. The hints for the eleven older readings of the same pull request, which are certified, are in the project's own files.
 
 ## Conventions
 

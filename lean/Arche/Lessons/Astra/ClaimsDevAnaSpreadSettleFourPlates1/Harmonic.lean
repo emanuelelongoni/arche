@@ -48,7 +48,7 @@ theorem m5 (u : ℂ → ℝ) (hc : ContinuousOn u punctured)
   have hv : ContinuousOn v K := (hc.mono hs).sub (continuousOn_const.mul
     (continuous_norm.continuousOn.log (fun w hw => (hn w hw).ne')).neg)
   apply sub_nonpos.mp
-  refine maximum hk hv ?_ z ⟨h.1,min_le_left _ _⟩
+  refine maximum hk hv ?_ z ⟨h.1,show r ≤ ‖z‖ from min_le_left _ _⟩
   intro w hw hpos
   change 0 < u w - ε * -Real.log ‖w‖ at hpos
   have ho : ‖w‖ < 1 := by

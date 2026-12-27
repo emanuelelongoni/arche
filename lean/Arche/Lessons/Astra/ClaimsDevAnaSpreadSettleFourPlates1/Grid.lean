@@ -54,7 +54,7 @@ private lemma nonpos (f : S I B → ℝ) (hf : system H f = 0) (x : S I B) : f x
     have bad : z.val.1 + 1 ≤ z.val.1 := hz' r
       (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr.trans he⟩)
     omega
-  · exact (max x).trans_eq eq
+  · exact (hmax x).trans_eq eq
 
 theorem certificate (I B : Finset Pt) (hd : Disjoint I B) (H : ClosedGrid I B) (g : B → ℝ) :
     ∃! f : S I B → ℝ,

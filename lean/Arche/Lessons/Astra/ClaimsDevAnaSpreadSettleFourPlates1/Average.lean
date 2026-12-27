@@ -33,7 +33,7 @@ theorem certificate (u : EuclideanSpace ℝ (Fin 2) → ℝ) (hc : Continuous u)
     rw [area x R hR, area y _ (by positivity)] at c
     change u x ≤ (1 + dist x y / R) ^ 2 * u y
     apply le_of_mul_le_mul_left _ (show 0 < R ^ 2 * π by positivity)
-    exact c.trans_eq (by field_simp; ring)
+    exact c.trans_eq (by field_simp)
   exact fun x y => le_antisymm (bound x y) (bound y x)
 
 end Arche.Lessons.Astra.ClaimsDevAnaSpreadSettleFourPlates1.Average

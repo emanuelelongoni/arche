@@ -88,4 +88,11 @@ theorem induct (h : IsSupersolvable G) : Claim G := by
   obtain ⟨_,c,s⟩ := Induct.tower G h
   exact finish c s
 
+theorem exchange (h : IsSupersolvable G) : Claim G := by
+  obtain ⟨S,hn,hf⟩ := prime_steps_of_cyclic h
+  obtain ⟨l,c⟩ := below hn hf 0
+  rw [tm_zero] at c
+  obtain ⟨_,c',s⟩ := Sort.sorted c
+  exact finish c' s
+
 end Arche.Lessons.Astra.SolvableSupersolvableGroups1.Tower

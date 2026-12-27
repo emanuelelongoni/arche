@@ -1,0 +1,30 @@
+# The two ways to the normal subgroup of order 4 in a group of order 12. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: there is only one subgroup of order 4. The ground: the group has twelve elements and four subgroups of order 3. Left stem: count eight elements of order 3, so four are left. Right stem: the group permutes the four subgroups, and so it is isomorphic to A4.
+caption: 'The left way ends at the normal subgroup. The right one also names the group.'
+height: {wide: 550, narrow: 650}
+ground: {wide: 420, narrow: 508}
+rooms:
+  goal:
+    text: 'There is only one<br>subgroup of order $4$'
+    wide: [50, 54, 50, 88]
+    narrow: [50, 56, 84, 92]
+    tone: goal
+  left:
+    text: '**Count**<br>$4 \cdot 2 = 8$ elements<br>have order $3$, and<br>only four are left'
+    wide: [23, 246, 36, 130]
+    narrow: [23, 276, 43, 160]
+  right:
+    text: '**Permute**<br>The group permutes<br>the four subgroups,<br>and it is $A_4$'
+    wide: [77, 246, 36, 130]
+    narrow: [77, 276, 43, 160]
+  ground:
+    text: 'Twelve elements, and four<br>subgroups of order $3$'
+    wide: [50, 486, 54, 90]
+    narrow: [50, 582, 84, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

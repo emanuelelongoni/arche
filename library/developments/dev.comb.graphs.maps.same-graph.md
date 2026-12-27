@@ -92,6 +92,8 @@ Do the degrees say everything? Try graphs in which all degrees are $2$.
 
 Take [a hexagon, and two separate triangles][^six]. In both graphs there are six vertices, and all have the degree $2$. But an isomorphism sends three mutual neighbours to three mutual neighbours, and the hexagon has no triangle. There is a second reason. In the hexagon one can go from each vertex to each other one, always from neighbour to neighbour. An isomorphism preserves such ways, and in the second graph there is none from one triangle to the other.
 
+::proofs triangle-ways
+
 [^six]: ![six]
   Six vertices of degree $2$, twice.
 

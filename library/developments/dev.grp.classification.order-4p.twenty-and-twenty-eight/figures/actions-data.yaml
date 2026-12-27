@@ -1,0 +1,30 @@
+# The two proofs that no two of the groups of order 4l are isomorphic. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: no two of the groups are isomorphic. The ground: the subgroups of order 4 in one group are all cyclic or all of type V4. Left stem: compare how many elements of H commute with a. Right stem: compare how many elements the centre has.
+caption: 'On both sides the first three numbers belong to $C_4$ and the last two to $V_4$. The left way uses that actions that are not equivalent give different groups. For the right one it is enough to calculate in each group.'
+height: {wide: 550, narrow: 650}
+ground: {wide: 420, narrow: 508}
+rooms:
+  goal:
+    text: 'No two of the groups with<br>$4\ell$ elements are isomorphic'
+    wide: [50, 54, 50, 88]
+    narrow: [50, 56, 84, 92]
+    tone: goal
+  left:
+    text: '**Compare actions**<br>So much of $H$<br>commutes with $a$:<br>$4$, $2$, $1$ or $4$, $2$'
+    wide: [23, 246, 36, 130]
+    narrow: [23, 276, 43, 160]
+  right:
+    text: '**Compare centres**<br>So many elements<br>lie in them:<br>$4\ell$, $2$, $1$ or $4\ell$, $2$'
+    wide: [77, 246, 36, 130]
+    narrow: [77, 276, 43, 160]
+  ground:
+    text: 'The subgroups of order $4$ are<br>all $C_4$, or they are all $V_4$'
+    wide: [50, 486, 54, 90]
+    narrow: [50, 582, 84, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

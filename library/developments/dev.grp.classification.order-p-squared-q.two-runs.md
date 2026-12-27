@@ -65,6 +65,8 @@ $q$ must divide $p^2 - 1 = (p - 1)(p + 1)$. As $q$ is a prime, it divides $p - 1
 
 For the order $12$ there is another way. A group with twelve elements and four subgroups of order $3$ permutes these four by conjugation, and one can show that it is isomorphic to the group of all even permutations of them. The count is shorter. The other way says more, for it [names the group](/atom/grp.classification.order-12-normal-sylow).
 
+::proofs count-permute
+
 ::drills allowed-numbers
 
 ## The two groups with $p^2$ elements

@@ -107,6 +107,8 @@ For the first bound colour the vertices one after another, in any order. When a 
 
 Of any three points in the ring of five, two are neighbours. So at most two committees can meet at the same hour. So $2 \cdot \chi \ge 5$, and three hours are needed. This is a second proof, and it does not speak of walks at all. It shows something that the first one did not: two hours have only four places.
 
+::proofs walk-places
+
 The bound from above is reached by the complete graphs and by the odd cycles. Rowland Brooks proved in 1941 that all other connected graphs with largest degree $D$ need at most $D$ colours.
 
 :::pause

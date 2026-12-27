@@ -1,0 +1,30 @@
+# The two proofs of the series of the Bell numbers. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, the series of the Bell numbers. The ground: a product of two series divides the set into two parts. Left stem: one new guest gives an equation for the derivative, and only one series that begins with 1 satisfies it. Right stem: the exponential of a series stands for any number of parts without an order, here for tables.
+caption: 'On the left one must know the series beforehand, and the equation confirms it. On the right one finds it, and in place of the tables one may take another structure, such as the circles of a permutation.'
+height: {wide: 550, narrow: 650}
+ground: {wide: 420, narrow: 508}
+rooms:
+  goal:
+    text: 'The Bell numbers have the<br>series $\exp(\exp(X) - 1)$'
+    wide: [50, 54, 50, 88]
+    narrow: [50, 56, 84, 92]
+    tone: goal
+  left:
+    text: '**A new guest**<br>$B'' = \exp(X) \cdot B$<br>has one solution that<br>begins with $1$'
+    wide: [23, 246, 36, 130]
+    narrow: [23, 276, 43, 160]
+  right:
+    text: '**A set of tables**<br>$\frac{A^k}{k!}$ stands for<br>$k$ tables without<br>an order'
+    wide: [77, 246, 36, 130]
+    narrow: [77, 276, 43, 160]
+  ground:
+    text: 'A product of series divides<br>the people into two parts'
+    wide: [50, 486, 54, 90]
+    narrow: [50, 582, 84, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

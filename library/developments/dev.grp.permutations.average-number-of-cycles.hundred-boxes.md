@@ -143,6 +143,8 @@ So let everybody choose among their possibilities with equal chances, whatever t
 
 This is a second proof of the formula for the average number of cycles. The first one sorted the cycles by their *length*, and this one sorts them by their *smallest point*, the person who began the table. In both the terms are $\tfrac11, \tfrac12, \dots, \tfrac1n$, but they stand for different things.
 
+::proofs length-smallest
+
 ::drills tables
 
 ::live grp-permutations/tables

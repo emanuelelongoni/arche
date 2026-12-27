@@ -127,6 +127,8 @@ For selections in which a letter may be repeated [this division failed](/read/de
 
 Now take the structure "these people sit at one table", which every non-empty set carries exactly once. Its series is $A = \exp(X) - 1$. So a set of tables has the series $\exp(\exp(X) - 1)$.
 
+::proofs guest-tables
+
 There is a second example that everybody has met. In a permutation of a finite set let each element point to the one that takes its place. If one follows the arrows, one comes back to the start. So the set falls into circles, the *cycles* of the permutation, and an element that stays is a circle of its own. Conversely, a set of circles gives a permutation.
 
 :::pause

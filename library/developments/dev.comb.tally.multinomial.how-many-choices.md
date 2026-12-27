@@ -117,6 +117,8 @@ This number is written $\binom n{k_1, \dots, k_r}$. For $r = 2$ it is $\binom n{
 
 How are the two proofs related? The first one makes a list that is too long, and divides. The second never counts anything twice. But look at [the maps][^tower]. From an arrangement with names one gets a word by forgetting the names. From a word one gets a set of places by forgetting which of the other letters stands where. The words are in the middle of a tower. The first proof comes down to them from above, and the second goes up to them from below.
 
+::proofs names-places
+
 [^tower]: ![tower]
   Each step forgets something, and all fibres of a step have the same size: $720 = 12 \cdot 60$ and $60 = 3 \cdot 20$.
 

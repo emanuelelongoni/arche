@@ -113,6 +113,8 @@ The first two columns are enough to tell the five apart.
 
 In $D_{2\ell}$ there are $2\ell$ reflections. The half turn is the only turn of order $2$, and it is the only element other than $e$ in the centre. In $\mathrm{Dic}_\ell$ the element $b^2$ commutes with $a$ and $b$, and it is the only element of order $2$. No other element except $e$ is in the centre. For the $a^i$ and $a^ib^2$ with $a^i \ne e$ do not commute with $b$, and the $a^ib$ and $a^ib^3$ do not commute with $a$. In $F_{4\ell}$ a map $x \mapsto cx + k$ commutes with $x \mapsto x + 1$ only if $c = 1$, and with a map $x \mapsto tx$, $t \ne 1$, only if $k = 0$. So the centre is trivial. And the elements of order $2$ are the $\ell$ maps $x \mapsto -x + k$.
 
+::proofs actions-data
+
 :::pause
 Which rows would you confuse if you knew only the number of elements of order $2$?
 +++

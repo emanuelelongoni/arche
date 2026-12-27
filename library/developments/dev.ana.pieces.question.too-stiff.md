@@ -130,7 +130,7 @@ $$\|e\|^2 \le \text{const} \cdot h\,\|f\| \cdot h\,\|e\| .$$
 Divide by $\|e\|$.
 
 :::atom ana.pieces.heights | Heights are better known than slopes
-Let a region in the plane be cut into triangles with the longest side $h$, each with an angle whose sine is at least $\sigma > 0$. Suppose that for each $g$ in $L^2$ the solution $z$ of $-\Delta z = g$ with the value $0$ on the border is continuous up to the border and satisfies $\|D^2z\| \le B\,\|g\|$. Then
+Let a region in the plane with straight sides be cut into triangles that meet only in whole sides or in corners. Let $h$ be the longest side of all, and let each triangle have an angle whose sine is at least $\sigma > 0$. Suppose that for each $g$ in $L^2$ the solution $z$ of $-\Delta z = g$ with the value $0$ on the border is continuous up to the border and satisfies $\|D^2z\| \le B\,\|g\|$. Then
 
 $$\|u - u_V\| \le \Bigl(13\,B\,\frac h\sigma\Bigr)^2\|f\| .$$
 
@@ -162,7 +162,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A linear question about the solution can be asked by a function $z$. The error of the answer is a product: the error of the solution and the error with which the space imitates $z$.
 - If $z$ itself lies in the space, the answer is exact. For a string and the height at a corner, $z$ is the shape under one finger.
-- If the load asks about itself, the error is a square. So the calculated membrane is never too soft, only too stiff.
+- If the form is symmetric and the load asks about itself, the error is a square. So the calculated membrane never gives way too much.
 - One can ask a question without knowing it. The error may ask about itself.
 :::
 

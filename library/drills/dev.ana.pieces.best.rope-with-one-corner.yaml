@@ -46,8 +46,8 @@ piles:
     - 0
     - 1
     explanation: As $u'' = -f \le 0$, the true shape is concave and lies above each of its chords. The calculated polygon
-      consists of chords. So its area is at most the true one, and smaller if there is any load. The steepest place of $u$
-      is at an end, where the first chord is less steep.
+      consists of chords. So its area is at most the true one, and smaller if there is any load. If the load is greater
+      than $0$ on the first piece, the first chord is less steep than $u$ at the end.
     lean:
       status: open
       scope: To be written.
@@ -109,13 +109,15 @@ piles:
     question: Take $-\varepsilon u'' + u' = 1$ with $u(0) = u(1) = 0$ and $\varepsilon = 0.05$.
     rows:
     - Calculated height in the middle, with two equal pieces
-    - Least number of equal pieces without a zigzag
+    - Least number of equal pieces for which the difference between $x$ and the calculated height does not grow and fall
+      in turns
     answer:
     - 2.5
     - 10
     explanation: With one tent $\varphi$ in the middle, $\int\varphi'\varphi = 0$, so the condition is $\varepsilon U \cdot
-      4 = \frac12$ and $U = \frac1{8\varepsilon} = 2.5$. The true height there is about $0.5$. The zigzag stops when $h
-      \le 2\varepsilon = 0.1$.
+      4 = \frac12$ and $U = \frac1{8\varepsilon} = 2.5$. The true height there is about $0.5$. The turns stop when $h \le
+      2\varepsilon = 0.1$. Already with a few pieces more than two the heights themselves may only rise and then fall, but
+      their distance from $x$ still goes up and down.
     lean:
       status: open
       scope: To be written.

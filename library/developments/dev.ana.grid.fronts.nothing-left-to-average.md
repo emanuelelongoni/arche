@@ -130,9 +130,9 @@ Here is the front with $r = \frac12$ after forty steps.
 | parabola | $1.20$ | $4$ |
 | looks first | $1$ | $4$ |
 
-The last rule is as steep as the parabola, and nothing is warmer than it was. It is orderly and yet no counterexample to the theorem, for [it is not linear][^nonlinear]. If one adds two tables and makes a step, the result is in general not the sum of the two results. Rules of this kind were found in the years after 1970, by V. P. Kolgan and Bram van Leer among others. A great part of the calculations of flying and flowing things rests on them.
+The last rule is as steep as the parabola, and nothing is warmer than it was. It keeps every falling front falling. This is no counterexample to the theorem, for [the rule is not linear][^nonlinear]. If one adds two tables and makes a step, the result is in general not the sum of the two results. Rules of this kind were found in the years after 1970, by V. P. Kolgan and Bram van Leer among others. A great part of the calculations of flying and flowing things rests on them.
 
-[^nonlinear]: The weights depend on the table. To choose the gentler one of two slopes is not a linear thing.
+[^nonlinear]: The weights depend on the table. Such a rule can still make a larger table smaller than a smaller one. For fixed weights this and a front that rises come together, and here they do not.
 
 ::live ana-grid/own-front look=1
 

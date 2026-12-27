@@ -54,7 +54,7 @@ $$\int_0^1(u - w)'v'\,dx$$
 is a sum over the pieces. On each piece $v'$ is a constant, and the integral of $(u - w)'$ is the difference of $u - w$ between its two ends. There $u$ and $w$ agree. [So the integral is $0$.][^between] The polygon $w$ gives the same answers as $u$ to all questions from $V$, and so it is the calculated one.
 
 [^between]: ![between]
-  Between two corners the string is steeper than the chord first, and then less steep. On average the two slopes are the same.
+  On this piece the string is steeper than the chord first, and then less steep. On every piece the mean of its slope is the slope of the chord.
 
 :::atom ana.pieces.string-exact | A string that is right at the corners
 Let $f$ be continuous and $-u'' = f$ on $[0, 1]$ with $u(0) = u(1) = 0$. For any choice of corners there is exactly one $u_V \in V$ that answers all questions from $V$ rightly, and
@@ -143,7 +143,9 @@ The true solution rises evenly, nearly like $u = x$, and close to the right end 
 [^layer]: ![layer]
   The true solution for $\varepsilon = \frac1{100}$, and the calculated one with ten pieces.
 
-The layer is much thinner than a piece. No polygon in $V$ can imitate it, and it would be no shame to miss it. But the calculation spoils the river far away from it too. The polygon with the true heights at all corners lies in $V$ as well, and its heights are much nearer to the truth. With fewer pieces it becomes worse: with two of them the calculated height in the middle is $12.5$, in place of $\frac12$. So the factor is [not only a weakness of the proof][^grows].
+The layer is much thinner than a piece. No polygon in $V$ can imitate it, and it would be no shame to miss it. But the calculation spoils the river far away from it too. The polygon with the true heights at all corners lies in $V$ as well, and its heights are much nearer to the truth. With two pieces it is much worse: the calculated height in the middle is $12.5$, in place of $\frac12$.
+
+In the table the *slopes* are only about $1.3$ times as wrong as they have to be, since no polygon with these corners can follow the layer. But with two pieces this quotient grows beyond every bound as $\varepsilon \to 0$. So a large factor is [not only a weakness of the proof][^grows].
 
 [^grows]: With two pieces the calculated height in the middle is $\frac1{8\varepsilon}$. For $\varepsilon \to 0$ the error of the slopes grows beyond every fixed multiple of the smallest possible one.
 

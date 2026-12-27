@@ -23,7 +23,7 @@
 
     1. Let a triangle have the corners $i$, $j$, $k$. Show that the integral of $\nabla\varphi_i \cdot \nabla\varphi_j$ over it is $-\frac12\cot\gamma$, where $\gamma$ is the angle at $k$. The size of the triangle does not matter!
     2. Conclude: for a function $u$ that is flat on every triangle, $\int|\nabla u|^2$ is a sum over all edges, $\sum w_{ij}(u_i - u_j)^2$. Find $w_{ij}$ for an edge with a triangle on both sides, and for an edge at the border.
-    3. Build a net of electric wires, one for each edge. Which resistance must the wire of an edge have, so that the heat produced in the net is $\int|\nabla u|^2$ for the voltages $u_i$? Which law of the net is the calculated solution of $-\Delta u = 0$ with given values on the border?
+    3. Suppose that no $w_{ij}$ is negative, and build a net of electric wires. Which resistance must the wire of an edge have, and what does $w_{ij} = 0$ mean, so that the heat produced in the net is $\int|\nabla u|^2$ for the voltages $u_i$? Which law of the net is the calculated solution of $-\Delta u = 0$ with given values on the border?
     4. If all $w_{ij}$ are at least $0$, no calculated height inside is above all the heights at the border. Prove it. When is $w_{ij}$ negative for an edge inside?
     5. Two triangles with a common edge form a quadrilateral. If it is convex, one may exchange the edge for the other diagonal. Show that at most one of the two choices gives a negative weight to its diagonal. What does this suggest to somebody who cuts a region into triangles?
   good:
@@ -42,7 +42,7 @@
 
     1. Solve the equation. Draw the solution for $\varepsilon = 1$ and for $\varepsilon = 0.01$.
     2. Now the form is $a(u, v) = \varepsilon\int u'v' + \int u'v$. Is it symmetric? Show that $a(v, v) = \varepsilon\int v'^2$. What does Céa's lemma say for $\varepsilon = 0.01$, and how much is this worth?
-    3. Calculate with $m$ equal pieces of the length $h$. Write the equation for three neighbouring heights and solve it. Put $P = \frac h{2\varepsilon}$. For which $P$ does the calculated smell swing up and down?
+    3. Calculate with $m$ equal pieces of the length $h$. Write the equation for three neighbouring heights and solve it. Put $P = \frac h{2\varepsilon}$. Take the particular solution $u_j = jh$ away. For which $P$ do the differences of neighbouring values of the rest change their sign from piece to piece?
     4. Take the slope of the wind's term only from the left, $\frac{u_j - u_{j-1}}h$. Show that this is the rule of part 3 with a larger $\varepsilon$. What has been gained, and what has been lost?
     5. Is there a changed strength $\varepsilon'$ for which the calculated heights are exactly right at all corners?
   good:
@@ -52,4 +52,4 @@
   note: |-
     Two checks. For $\varepsilon = 0.01$ and $h = 0.1$ one has $P = 5$. If the particular solution $u_j = jh$ is taken away, neighbouring differences have the quotient $-\frac32$ in part 3 and $11$ in part 4. For the true solution it is $e^{10}$.
   why: |-
-    *Being nearly the best is worth little if the best is bad.* No polygon with ten pieces can follow a wall of smell that is a hundredth wide. One can see it as a question about news: with a strong wind the news comes from one side, and a rule that listens to both sides hears an echo that is not there.
+    *Being nearly the best is worth little if the best is bad.* No polygon with ten equal pieces can follow a wall of smell that is a hundredth wide. One can see it as a question about news: with a strong wind the news comes from one side, and a rule that listens to both sides hears an echo that is not there.

@@ -102,7 +102,7 @@ differs from it by at most $2\sum_{|j| > n}|c_j|$.
 
 The same helps with heat on a ring. [There](/read/dev.ana.grid.heat.forty-steps-saved) the step in time had to be tiny. In the time $k$ the law $u_t = u_{xx}$ multiplies the wave $j$ by $e^{-j^2k}$. One can do just this, for any $k$, and make no error from the step at all.
 
-The way from the values to the waves and back looks expensive: $N$ sums with $N$ terms each. The [fast Fourier transform](/atom/ana.finfourier.fast) shares the work so well that it takes only about $N\log N$ operations. That is one reason why waves are used so much.
+The way from the values to the waves and back looks expensive: $N$ sums with $N$ terms each. If $N$ is a power of $2$, the [fast Fourier transform](/atom/ana.finfourier.fast) shares the work so well that it takes only about $N\log N$ operations. There are versions for other $N$ too, also for our odd ones. That is one reason why waves are used so much.
 
 ::drills divide
 
@@ -139,7 +139,7 @@ And if $f$ has a corner? Then it cannot be continued, not even a little. The fun
 
 | points | $9$ | $17$ | $33$ | $65$ |
 |---|---|---|---|---|
-| error | $0.26$ | $0.13$ | $0.064$ | $0.032$ |
+| error | $0.26$ | $0.13$ | $0.063$ | $0.032$ |
 
 Twice as many points, half the error. Straight lines from point to point do about as well, and they are much simpler.
 

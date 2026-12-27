@@ -126,7 +126,7 @@ It hears from both sides, and so the first theorem allows all $r$ from $-1$ to $
 
 | steps | asks the left | asks both |
 |---|---|---|
-| $10$ | $0.27$ | $0.54$ |
+| $10$ | $0.27$ | $0.55$ |
 | $20$ | $0.16$ | $0.26$ |
 | $40$ | $0.09$ | $0.21$ |
 | $80$ | $0.05$ | $1.3$ |

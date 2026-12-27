@@ -101,7 +101,7 @@ How far does a walker come? The steps to both sides nearly cancel. The mean of t
 
 Perhaps another rule is better. It could ask two neighbours on each side, or ten, and weigh them in a clever way. For the river the step was allowed to be as long as the distance of the places divided by the speed. Could one have the same here, $k = h$ or at least $k = \frac h{100}$?
 
-In a step a rule with $p$ neighbours on each side hears from places at most $ph$ away. After the time $t$ these are places at most $ph \cdot \frac tk$ away. If $\frac kh$ is always the same number, this is a fixed stretch of the rod. But heat has no greatest speed. [A fire that is lit anywhere][^fire], however far away, warms every place at once, if only by a tiny amount. So the table is deaf again to something that the truth hears.
+In a step a rule with $p$ neighbours on each side hears from places at most $ph$ away. After the time $t$ these are places at most $ph \cdot \frac tk$ away. If $\frac kh$ is always the same number, this is a fixed stretch, and on a line without ends there are places outside of it. But heat has no greatest speed. [A fire that is lit anywhere][^fire], however far away, warms every place at once, if only by a tiny amount. So the table is deaf again to something that the truth hears.
 
 [^fire]: In the law $u_t = u_{xx}$, that is. Nature has a greatest speed. For the temperatures of a rod the difference is far too small to be measured.
 
@@ -109,7 +109,7 @@ In a step a rule with $p$ neighbours on each side hears from places at most $ph$
 On a line without ends let each step of the length $k$ ask at most $p$ neighbours on each side, on a grid with the distance $h(k)$. If at some place, at some time $t > 0$, the calculated values converge to the true ones for all continuous starts $f \ge 0$ that are $0$ outside a bounded interval, then $\frac k{h(k)} \to 0$.
 :::
 
-So no such rule can take steps in proportion to $h$, as for a river. The argument never looked at the weights, so better ones cannot help.
+So on a long line no such rule can take steps in proportion to $h$, as for a river. The argument never looked at the weights, so better ones cannot help. Our short rod is soon heard from end to end, if $k = \frac h{100}$. There the argument says nothing, and one has to look at [the waves](/read/dev.ana.grid.lax.wave-nobody-put-in) instead.
 
 ## Ask at the end of the step
 

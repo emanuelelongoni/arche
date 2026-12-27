@@ -113,7 +113,7 @@ $$\|\nabla(u - u_V)\| \le 13\,\frac h\sigma\,\|D^2u\| ,$$
 where $\|w\|$ is the root of the integral of $|w|^2$ over the region.
 :::
 
-Here the second derivatives need not be bounded, and that is important. Already for the even load on a square they are not continuous at the corners of the square, where $-\Delta u = 1$ should hold and $u_{xx}$ and $u_{yy}$ are $0$ along the sides. [Are they at least square integrable?][^quoted] For regions without a corner that points inwards, yes. Here are the errors of the slopes for the square, with $\int|\nabla u|^2 \approx 0.0351$:
+Here the second derivatives need not be bounded, and that is important. Already for the even load on a square they are not continuous at the corners of the square, where $-\Delta u = 1$ should hold. For $u_{xx}$ is $0$ along the two level sides and $u_{yy}$ along the two upright ones, so both would have to be $0$ at a corner. [Are they at least square integrable?][^quoted] For regions without a corner that points inwards, yes. Here are the errors of the slopes for the square, with $\int|\nabla u|^2 \approx 0.0351$:
 
 | $m$ | $2$ | $4$ | $8$ | $16$ | $32$ |
 |---|---|---|---|---|---|
@@ -121,7 +121,7 @@ Here the second derivatives need not be bounded, and that is important. Already 
 
 [^quoted]: This is a theorem of its own, which we take from the literature: P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, 1985. If a corner of the region points inwards, the second derivatives may fail to be square integrable, and then one needs smaller triangles there.
 
-Twice as many pieces on each side, half the error, for four times as many unknowns. It is slow, but it does not mind corners, uneven loads or crooked borders. For smooth functions on a circle [waves](/read/dev.ana.grid.waves.backward-wheel) are far better, and here they are of little use.
+Twice as many pieces on each side, half the error, for four times as many unknowns. It is slow, but it works for uneven loads and for every region with straight sides whose corners all point outwards. With smaller triangles there it can also cope with corners that point inwards. For smooth functions on a circle [waves](/read/dev.ana.grid.waves.backward-wheel) are far better, and here they are of little use.
 
 ::drills mesh
 
@@ -148,8 +148,8 @@ The angles were used only here. For a right angle nothing depends on the lengths
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- That two surfaces are close to each other says nothing about their slopes, nor about their areas.
-- Small triangles are not enough. No triangle may be nearly flat, with an angle close to $180$ degrees. Thin ones with a right angle do no harm.
+- That two surfaces are close to each other says nothing about their slopes, and one can still have a far greater area than the other.
+- Small triangles are not enough. The plane through three points can have a wrong slope if the triangle is nearly flat, with an angle close to $180$ degrees. Without such triangles the estimate holds. Thin ones with a right angle do no harm.
 - A function that is $0$ at both ends of a side has the slope $0$ somewhere between. This small remark carries the whole estimate.
 - To estimate a calculated solution one needs only one good function in its space. The calculated one is at least as good.
 :::

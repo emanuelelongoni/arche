@@ -30,9 +30,9 @@ test("the tables of the river: the first four seconds, and the largest errors wi
   const one = G.step([1, 2, 1, 0, 0, 0, 0], two);
   assert.deepEqual(one.map((x) => x + 0), [1 - 2, 0, 3, 2, 0, 0, 0]);
   assert.deepEqual(G.step(one, two).map((x) => x + 0), [1, -2, -3, 4, 4, 0, 0]);
-  [[10, 0.27, 0.54], [20, 0.16, 0.26], [40, 0.09, 0.21], [80, 0.05, 1.3], [160, 0.02, 1700]].forEach(([n, left, both]) => {
-    near(G.travel("left", 0.5, n).wrong, left, 0.006);
-    assert.ok(Math.abs(G.travel("both", 0.5, n).wrong / both - 1) < 0.03);
+  [[10, 0.27, 0.55], [20, 0.16, 0.26], [40, 0.09, 0.21], [80, 0.05, 1.3], [160, 0.02, 1700]].forEach(([n, left, both]) => {
+    near(G.travel("left", 0.5, n).wrong, left, 0.0051);
+    assert.ok(Math.abs(G.travel("both", 0.5, n).wrong / both - 1) < 0.02);
   });
   assert.ok(G.travel("left", 1, 30).wrong < 1e-12);
   assert.deepEqual([G.hears("left", 1), G.hears("left", 1.1), G.hears("left", -0.1), G.hears("both", -1)], [true, false, false, true]);
@@ -67,7 +67,7 @@ test("waves on a grid: which wave is seen, the values are met, and the errors of
   // The peak is 3 / (5 - 4 cos): its shares fall by one half from wave to wave.
   const g = W.shares(W.grid(W.SHAPES[1].f, 61));
   for (let j = 0; j < 10; j++) near(Math.hypot(g[j].re, g[j].im), 2 ** -j, 1e-8);
-  [[9, 0.26], [17, 0.13], [33, 0.064], [65, 0.032]].forEach(([N, e]) => near(W.errors(W.SHAPES[2].f, N, 6000).waves, e, 0.006));
+  [[9, 0.26], [17, 0.13], [33, 0.063], [65, 0.032]].forEach(([N, e]) => near(W.errors(W.SHAPES[2].f, N, 6000).waves, e, 0.002));
 });
 
 test("a front: the weights are written into it, the table of the reading, and the rule that looks first", () => {

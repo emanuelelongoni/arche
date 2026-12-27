@@ -6,7 +6,7 @@ title: The error halves with the triangles
 gist: If no triangle is nearly flat, the slopes of the calculated solution are wrong by at most a constant times the longest
   side.
 body: |-
-  Let $\Omega\subset\mathbb R^2$ be a bounded region whose border consists of finitely many straight sides. Let its closure be the union of finitely many triangles, any two of which have nothing, one common corner or one common whole side in common. Let $h$ be the longest side of all triangles, and let $\sigma>0$ be such that each triangle has an angle whose sine is at least $\sigma$. Let $V$ be the space of the continuous functions on the closure of $\Omega$ that are of the form $\alpha+\beta\cdot x$ on each triangle and $0$ on the border.
+  Let $\Omega\subset\mathbb R^2$ be a bounded region. Let its closure be the union of finitely many triangles, any two of which have nothing, one common corner or one common whole side in common, and let the border of $\Omega$ be a union of sides of these triangles. Let $h$ be the longest side of all triangles, and let $\sigma>0$ be such that each triangle has an angle whose sine is at least $\sigma$. Let $V$ be the space of the continuous functions on the closure of $\Omega$ that are of the form $\alpha+\beta\cdot x$ on each triangle and $0$ on the border.
 
   Let $f\in L^2(\Omega)$, let $u\in H^1_0(\Omega)$ be the weak solution of $-\Delta u=f$ from [[ana.sobolev.dirichlet]], and let $u_V\in V$ satisfy $\int\nabla u_V\cdot\nabla v=\int fv$ for all $v\in V$. Suppose that $u$ is continuous on the closure of $\Omega$, is $0$ on the border, and has weak second derivatives in $L^2(\Omega)$. Let $|D^2u|^2=u_{xx}^2+2u_{xy}^2+u_{yy}^2$. Then
   $$\|\nabla(u-u_V)\|_{L^2}\le13\,\frac h\sigma\,\|D^2u\|_{L^2}.$$

@@ -16,7 +16,11 @@ body: |-
   *Step 2.* The factor in (b) is right, and $|g|\le1$. Collect the terms in $\frac{r(1+r)}2e^{-\mathrm i\theta}+(1-r^2)-\frac{r(1-r)}2e^{\mathrm i\theta}$. The part with $r$ gives $-\mathrm ir\sin\theta$ and the part with $r^2$ gives $r^2(\cos\theta-1)$. With $c=\cos\theta$
   $$\begin{aligned}|g|^2&=\bigl(1-r^2(1-c)\bigr)^2+r^2(1-c^2)\\&=1-r^2(1-r^2)(1-c)^2\le1.\end{aligned}$$
 
-  *Step 3.* In (c) the value is $\frac98$. At $0$ the three values are $1,1,0$, so the result is $\frac{r(1+r)}2+1-r^2=1+\frac{r(1-r)}2$. By [[ana.grid.no-order]] a rule that is exact for $1$, $x$ and $x^2$ and has no negative weight only shifts by whole grid points, and $r=\frac12$ is not whole. So one weight is negative. If the weight at the place $x-ih$ is negative, give $v$ the value $0$ there and $1$ elsewhere. As the weights add up to $1$, the result is greater than $1$. $\blacksquare$
+  *Step 3.* In (c) the value is $\frac98$. At $0$ the three values are $1,1,0$, so the result is $\frac{r(1+r)}2+1-r^2=1+\frac{r(1-r)}2$. By [[ana.grid.no-order]] a rule that is exact for $1$, $x$ and $x^2$ and has no negative weight only shifts by whole grid points, and $r=\frac12$ is not whole. So one weight is negative, and after one step the front rises somewhere.
+
+  It even leaves the interval from $0$ to $1$, for each choice of finitely many weights $a_m$ that is exact for $1$, $x$ and $x^2$ and each $r$ with $0<r<1$. Let $T_j=\sum_{m\ge j}a_m$ be the new value of the front at the place $jh$. As $\sum a_m=1$, we have $1-T_j=\sum_{m<j}a_m$. Count how often each $a_m$ occurs:
+  $$\begin{gathered}\sum_{j\ge1}T_j-\sum_{j\le0}(1-T_j)=\sum_mma_m=r,\\\sum_{j\ge1}(2j-1)T_j+\sum_{j\le0}(1-2j)(1-T_j)\\=\sum_mm^2a_m=r^2.\end{gathered}$$
+  If all $T_j$ were between $0$ and $1$, the second number would be at least $\sum_{j\ge1}T_j+\sum_{j\le0}(1-T_j)$, and this is at least $r$. But $r^2<r$. $\blacksquare$
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true

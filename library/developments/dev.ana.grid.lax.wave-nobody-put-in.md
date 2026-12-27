@@ -127,7 +127,7 @@ But look at the start. The sine wave contains nothing of the bad wave. Take inst
 |---|---|---|---|---|
 | error | $0.34$ | $0.81$ | $24$ | $170$ |
 
-Nobody has put the bad wave in on purpose. It was part of the shape. One can even find [a perfectly smooth start](/atom/ana.grid.false-reach) that contains a trace of all waves and for which the errors grow without bound.
+Nobody has put a bad wave in on purpose. With $20$ and $100$ places the wave with four columns to a period was part of the shape. With $40$ and $80$ places it was not, but its two neighbours were, and they grow almost as fast. One can even find [a perfectly smooth start](/atom/ana.grid.false-reach) that contains a trace of the bad wave on infinitely many grids, and for which the errors grow without bound.
 
 Must there be such a start whenever a family of rules is not stable? Suppose not. Then for each single start $x$ the values $S_k^nx$ stay bounded, since they converge to something bounded. For each $x$ there is a bound, and for different $x$ perhaps different ones. The [principle of uniform boundedness](/atom/ana.fourier.uniform-boundedness) says that on a complete space [there is then one bound for all][^principle] continuous linear maps $S_k^n$ together. And that is stability.
 

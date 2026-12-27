@@ -24,7 +24,7 @@ theorem certificate {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
     simp only [L, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
       Finset.sum_add_distrib, ← Finset.mul_sum] at e ⊢
     linarith
-  have d : HasFDerivAt L 0 p := by
+  have d : HasFDerivAt L (0 : E →L[ℝ] ℝ) p := by
     have h := df.hasFDerivAt.add (HasFDerivAt.sum (u := Finset.univ)
       (fun i _ => (dg i).hasFDerivAt.const_smul (w i)))
     rw [stationary] at h

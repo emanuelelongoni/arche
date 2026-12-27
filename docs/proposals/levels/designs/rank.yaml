@@ -31,7 +31,7 @@ readings:
       kill/maps-out: 'A ring map factors through $R/I$ exactly if it sends $I$ to zero. For linear maps with $\ker T\subseteq\ker S$ one gets more: $S=QT$ with a linear $Q$ defined on the whole target of $T$, not only on its image, because the image has a complement.'
       first-rings/what-one-sided-inverse-allow: The linear maps of a space to itself form a ring, and the shift is an element with an inverse on one side only.
     note: >-
-      The two statements are partners under duality: turn all arrows round, exchange kernel and image, and turn the inclusion round. Say so. For the second statement add that $R$ may be changed by any linear map into $\ker T$. In both proofs a choice is made, of a complement in one and of originals in the other, and this is where the scalars must form a field. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back that composes with it to the identity, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
+      The two statements are partners under duality: turn all arrows round, exchange kernel and image, and turn the inclusion round. Say so. For the second statement add that $R$ may be changed by any linear map into $\ker T$. In both proofs a choice is made, of a complement in one and of originals in the other, and over a field both choices can always be made. Over other rings they can fail. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back that composes with it to the identity, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
       is the shift of sequences, where $S\circ T$ is the identity and $T\circ S$ is not. The reader may be asked for all $R$ with $R\circ T=\mathrm{id}$ for $T(x)=(x,2x)$. Picture: $V$, $Y$ and $Z$ as three discs, with the kernel of $T$ inside that of $S$.
 
   - id: what-two-free-bases-leave
@@ -87,7 +87,7 @@ readings:
       compares: [lin.rank.row-is-column.comparison]
     leads:
       svd/how-well-can-matrix-compressed: A table of measured numbers rarely has small rank, but it may be close to one that has.
-      series-memory/what-recurrence-knows: The table with the entries $(i+j)^2$ is made from one sequence, the squares. The endless table with the entries $a_{i+j}$ has finite rank exactly if the sequence satisfies, from its start, a linear recurrence with constant coefficients and without a constant term. If the sequence is not zero, the rank is then the least order of such a recurrence. For the squares, over the rational numbers, both are $3$.
+      series-memory/what-recurrence-knows: The table with the entries $(i+j)^2$ is made from one sequence, the squares. For a sequence $a_0,a_1,\ldots$ take the endless table with the entries $a_{i+j}$, where $i$ and $j$ start at $0$. It has finite rank exactly if the sequence satisfies, from its start, a linear recurrence with constant coefficients and without a constant term. If the sequence is not zero, the rank is then the least order of such a recurrence. For the squares, over the rational numbers, both are $3$.
     note: >-
       The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs an inner product with positive lengths, over the real numbers or, with conjugation, over the complex ones. The page can shorten the comparison to the first three. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns can be stored in $r(m+n)$ numbers, which saves space if $r$ is small. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall
       thin rectangle times a low wide one.
@@ -114,7 +114,7 @@ readings:
       examples: [lin.rank.false-ab-ba.witness]
       refutes: [lin.rank.false-ab-ba]
     leads:
-      annihilate/what-powers-nilpotent-matrix-show: The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
+      canonical/what-chains-nilpotent-operator: The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
       nearness/what-lengths-say: Take real matrices with at least one row and one column. The distance $\operatorname{rank}(A - B)$ does not change if both matrices are shifted. Still it comes from no length of vectors, because for $A\ne0$ the length of $2A$ would be twice that of $A$, and the two have the same rank. There you see which two demands a distance must meet.
     note: >-
       The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same sum of diagonal entries. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.

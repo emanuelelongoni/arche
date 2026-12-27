@@ -1,4 +1,5 @@
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Structure
+import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Quotient
 open Filter Topology
 namespace Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Result
 open Arche.Lessons.Astra.FreeWordsAndRelations1.Shared
@@ -45,5 +46,44 @@ lemma example54 (h : Fits 5 4 4 a b) : b^2 ∈ center G := by
   intro g
   obtain ⟨z,rfl⟩ := ((iff_forms h.1).mp h).2 g
   exact ((ac.pow_right z.1.val).mul_right ((Commute.refl b).pow_pow 2 z.2.val)).symm.eq
+
+open Arche.Lessons.Astra.FreeWordsAndRelations1.Models
+def Conclusion (G : Type*) [Group G] : Prop :=
+  IsCyclic (commutator G) ∧ IsCyclic (G ⧸ commutator G) ∧
+  Nat.Coprime (Nat.card (commutator G)) (commutator G).index ∧
+  Odd (Nat.card (commutator G)) ∧
+  (Nat.card (commutator G) = 1 → IsCyclic G) ∧
+  (∃ (m n : ℕ) (_ : NeZero m) (_ : NeZero n) (r : ℤ) (a b : G),
+    Valid m n r ∧ Model m n r a b ∧ commutator G = zpowers a ∧
+    Nat.card (commutator G) = m ∧ (commutator G).index = n ∧
+    IsComplement' (zpowers a) (zpowers b) ∧
+    (m = 1 → a = 1) ∧
+    (∀ x ∈ commutator G, b*x*b⁻¹ = x → x = 1) ∧
+    (∀ (H : Type) [Group H] (x y : H), Fits m n r x y → ∃ e : G ≃* H, e a = x ∧ e b = y)) ∧
+  ExistsModel 5 4 4 ∧
+  (∀ (H : Type) [Group H] (x y : H), Fits 5 4 4 x y → y^2 ∈ center H)
+
+lemma assemble [IsZGroup G] (cp : Nat.Coprime (Nat.card (commutator G)) (commutator G).index) :
+    Conclusion G := by
+  obtain ⟨hq,hc⟩ := Derived.certificate G
+  obtain ⟨m,n,im,inn,r,a,b,v,h,e,ca,cb⟩ := Structure.split hc hq cp
+  have A : Nat.card (zpowers a) = m := by rw [← e,ca]
+  have B : Nat.card (zpowers b) = n := (Nat.card_zpowers b).trans (model h).2.2.1
+  have C := isComplement'_of_coprime (H := zpowers a) (K := zpowers b)
+    (by rw [A,B,h.2.2]) (by rw [A,B]; exact v.cop)
+  have one (hm : m = 1) : a = 1 := orderOf_eq_one_iff.mp ((model h).2.1.trans hm)
+  refine ⟨hc,hq,cp,ca.symm ▸ odd v,?_,⟨m,n,im,inn,r,a,b,v,model h,e,ca,cb,C,one,
+    fun x hx => fixed v h x (e ▸ hx),fun _ _ _ _ k => unique h k⟩,
+    direct _ _ _ (by decide),fun _ _ _ _ k => example54 k⟩
+  intro h1
+  have top := C.sup_eq_top
+  rw [one (ca.symm.trans h1),zpowers_one_eq_bot,bot_sup_eq] at top
+  exact isCyclic_iff_exists_zpowers_eq_top.mpr ⟨b,top⟩
+
+theorem first (G : Type*) [Group G] [Finite G] [IsZGroup G] : Conclusion G :=
+  assemble (Structure.hall G)
+
+theorem second (G : Type*) [Group G] [Finite G] [IsZGroup G] : Conclusion G :=
+  assemble (Quotient.coprime G (Derived.certificate G).2 (Derived.certificate G).1)
 
 end Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Result

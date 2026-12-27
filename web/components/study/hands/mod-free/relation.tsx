@@ -28,7 +28,10 @@ export default function Relation() {
       <Choose names={GIVEN.map((x) => `${x.a} ↦ ${x.u}, ${x.b} ↦ ${x.v}`)} at={GIVEN.findIndex((x) => x.a === a && x.b === b && x.u === u && x.v === v)} on={(i) => set(GIVEN[i])} label="Generators and images to begin with" />
       <div className="duo__say" aria-live="polite" style={{ "--say": "10em" } as React.CSSProperties}>
         <p>
-          The relations between {a} and {b} are the multiples of ({p}, −{q}), for {p} · {a} − {q} · {b} = 0. The images have to satisfy it: {p} · {times(u)} − {q} · {times(v)} = {signed(p * u - q * v)}.
+          The relations between {a} and {b} are the multiples of ({p}, −{q}), for {p} · {a} − {q} · {b} = 0. The images have to satisfy it:{" "}
+          <span style={{ whiteSpace: "nowrap" }}>
+            {p} · {times(u)} − {q} · {times(v)} = {signed(p * u - q * v)}.
+          </span>
         </p>
         <p className="big">{w === null ? "There is no such map." : "There is exactly one such map."}</p>
         <p>

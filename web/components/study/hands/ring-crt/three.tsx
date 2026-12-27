@@ -35,7 +35,7 @@ export default function Three({ show = "lists" }: { show?: "lists" | "weights" }
   const head = (
     <>
       <p>
-        {show === "lists" ? "I divide by" : "Your three moduli are"} {scrubs[0]}, by {scrubs[1]} and by {scrubs[2]}.
+        {show === "lists" ? "I divide by" : "Your three moduli are"} {scrubs[0]}, {show === "lists" && "by "}{scrubs[1]} and {show === "lists" && "by "}{scrubs[2]}.
       </p>
       <Choose names={GIVEN.map((g) => g.join(", "))} at={GIVEN.findIndex((g) => g.join() === m.join())} on={(i) => own.set({ m: GIVEN[i] })} label="Three moduli to begin with" />
     </>

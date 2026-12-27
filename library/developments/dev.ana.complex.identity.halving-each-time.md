@@ -162,8 +162,8 @@ It is never $0$, so $\frac1f$ is holomorphic on the whole plane, and $|\frac1f| 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look at the first coefficient that is not $0$. If a holomorphic function is not $0$ on a whole disc around its zero $a$, it is near $a$ the product of $(z - a)^m$ with something that is not $0$ there, and $m \ge 1$.
-- So zeros stand apart, or the function is $0$ on a disc. And what holds on a disc spreads over the whole connected open set.
+- Look at the first coefficient that is not $0$. If a holomorphic function is on no disc around its zero $a$ the constant $0$, it is near $a$ the product of $(z - a)^m$ with something that is not $0$ there, and $m \ge 1$.
+- So zeros stand apart, or the function is $0$ on a disc. And two holomorphic functions on a connected open set that agree on a disc in it agree on the whole set.
 - On a connected open set the values at points that crowd *inside* decide everything. If the points crowd only at the edge, two different functions may agree there.
 - A bounded holomorphic function on the whole plane is constant. If a function is not bounded, look for another one that is, such as $\frac1f$.
 - A condition on a holomorphic function often leaves only a short list. So ask first: which are on the list?

@@ -38,7 +38,7 @@ theorem certificate :
   have ga : g a = X := by simp [g,← pa,fa]
   have gb : g b = Y := by simp [g,← pb,fb]
   have gc : g c = Z := by simp [g,← pc,fc]
-  let : IsSimpleGroup L := seven.2.2.2.2.2.2.2.2.2.2.2.2.2
+  let : IsSimpleGroup L := seven.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   have inj : Function.Injective g := by
     apply (MonoidHom.ker_eq_bot_iff _).mp
     rcases Subgroup.Normal.eq_bot_or_eq_top g.ker with h|h

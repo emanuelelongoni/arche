@@ -2372,7 +2372,7 @@ How one shows that nothing is hidden, and which small orders allow it.
 
 ### How many groups have a given number of elements?
 
-It depends on the prime factors, and hardly at all on the size. For the orders with few prime factors that are treated here a normal Sylow subgroup is found by counting. It has a complement, and one lists the actions of the complement up to renaming. Where a normal subgroup has no complement this recipe stops, already for $C_4$, and powers of a prime resist.
+It depends on the prime factors, and hardly at all on the size. For the orders $pq$ and $p^2q$, with different primes $p$ and $q$, a normal Sylow subgroup is found by counting. A Sylow subgroup for the other prime is a complement, and one lists the actions of the complement up to renaming. A normal subgroup need not have a complement in general, as the subgroup of order two in $C_4$ shows. So this recipe does not reach the powers of a prime, and they resist.
 
 *What belongs here.* A reading belongs if it lists all groups of certain orders, or proves that a list has no repetitions. Proving only that an order admits no simple group is the next inquiry.
 
@@ -2381,7 +2381,7 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Opening:* There is one group of order $15$, and there are two of order $21$. Both numbers are products of two odd primes. Where does the difference come from?
    - *Afterwards the reader can* find the number of groups of order $pq$ by looking at $q-1$
    - *Afterwards the reader can* write the non-abelian one as affine maps, and by generators and relations, with a proof that the relations leave $pq$ elements and no fewer
-   - *Afterwards the reader can* explain why different $t$ do not give different groups
+   - *Afterwards the reader can* explain why all solutions $t \ne 1$ give isomorphic groups, and why $t = 1$ gives another one
    - *Needs* [Why are they all conjugate?](#sylow): The subgroup of order $q$ is the only one.
    - *Needs* [What does the twist of a semidirect product do?](#complements): The action turns numbers $t$ into groups.
    - *Helped by* [When do two twists give the same group?](#complements): The renaming of the generator is the simplest case of the criterion.
@@ -2410,7 +2410,7 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Needs* [When is a product of cyclic groups cyclic?](#direct): When a product of cyclic groups is cyclic.
    - *Leads to* [When is there a basis of eigenvectors?](linear.md#invariant): An element of order two acts on $C_3 \times C_3$ as an operator $T$ with $T^2 = 1$ over the field with three elements. It has a basis of eigenvectors, with eigenvalues $1$ or $-1$. The three possible pairs give three of the five groups of order $18$.
    - *Leads to* [How many numbers have the square one?](rings.md#first-rings): An automorphism $\beta$ with $\beta^2 = 1$ is a square root of one. It splits $P$ into a fixed and an inverted part because one can halve in $P$. There every square root of one becomes, by halving, an element equal to its own square.
-   - *For the writer:* Two of the groups of order $18$ have nine involutions. Only $D_9$ has an element of order nine.
+   - *For the writer:* Two of the groups of order $18$ have nine involutions. Of these two only $D_9$ has an element of order nine.
 4. **What are the groups of order up to fifteen?** **Exists:** `dev.grp.classification.up-to-fifteen.twenty-eight-groups`. 6 atoms.
    - *Answer:* There are $28$ of them. Order by order one asks for a large cyclic or normal subgroup and for its complement. Orders $8$ and $12$, with five groups each, need the most care, and $Q_8$ and the dicyclic group of order twelve are the two surprises. With order $8$ worked out first, the rest fits into one table.
    - *Opening:* Before order six every group is commutative. How many groups that you have not met appear before order sixteen?

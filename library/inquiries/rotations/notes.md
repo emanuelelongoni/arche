@@ -37,7 +37,7 @@ These atoms say something near to a claim of the text. The statements were opene
 | Angles of a triangle on a ball | `geo.surfaces.girard` |
 | 720° missing | `geo.surfaces.polyhedra` |
 | Triangles for each triple | `geo.tilings.triangle`, `geo.tilings.spherical` (would remove a part of number 3 above) |
-| Seventeen | `grp.crystal.seventeen` (stated there without a proof), `grp.crystal.bieberbach` |
+| Seventeen | `grp.crystal.bieberbach`. The count itself is stated in the library without a proof, and the text says "On trust" |
 | At most 84(g − 1) | `top.surfaces.symmetries` (for maps made of darts; the text takes a surface with a net) |
 | 24 heptagons with 168 motions | `top.surfaces.klein-map` |
 

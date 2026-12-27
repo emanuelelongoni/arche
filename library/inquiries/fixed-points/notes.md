@@ -21,9 +21,25 @@ Without a source: the class of problems of the kind "find another end".
 
 ## Theorems
 
-These have an atom with a certificate in the library. Each has still to be compared with the sentence here: Sperner's lemma, Brouwer's theorem, Cauchy's theorem, the congruence for fixed points, the centre of a $p$-group, Wilson's and Fermat's congruences, Chevalley and Warning.
+The atoms are on `claude/inquiry-uniform-fibres`, each with a certificate. Their statements were read. No certificate was compared.
 
-Without an atom, as far as a search by name shows: the two squares theorem by windmills with its walk and the case of numbers that are not prime, Smith's theorem.
+| Here | Atom | |
+|---|---|---|
+| When $-1$ is a square | `nt.reciprocity.minus-one` | same |
+| Two squares | `nt.q-series.two-squares` | follows from the number of ways that is given there; the proof by windmills is not in it |
+| Sperner's lemma | `top.simplicial.sperner` | the atom has repeated subdivision at the centres, in all dimensions; ours has any division of a triangle |
+| Brouwer's theorem | `top.loops.brouwer`, `top.simplicial.brouwer` | the second contains the triangle |
+| Fermat's congruence | `grp.actions.fermat-congruence-by-rotating-words` | same |
+| Cauchy's theorem | `grp.actions.cauchy` | that there is such an element. That their number is divisible by $p$ is not in the statement |
+| Lots and stabilisers | `grp.actions.orbit-stabiliser-finite-count` | same |
+| The law of $p$, the law of prime powers | `grp.actions.p-group-fixed-point-count-congruence` | the second is the same, the first is its case of a group with $p$ elements or one |
+| Sylow's theorem, the first part | `grp.sylow.existence` | same |
+| The centre, and groups with $p^2$ elements | `grp.pgroups.centre-nontrivial`, `grp.pgroups.order-p-squared` | same |
+| Where the centre is met | `grp.pgroups.normal-meets-centre` | same |
+| Wilson's congruence | `grp.foundations.wilson-theorem` | same |
+| Chevalley and Warning | `nt.modular.warning-count` | the atom has several polynomials over any finite field |
+
+Without an atom, as far as a search shows: the law of pairs, the windmills with their walk and the case of numbers that are not prime, Smith's theorem.
 
 ## Checked, and not
 

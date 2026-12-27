@@ -26,9 +26,9 @@ The atoms are on `claude/inquiry-uniform-fibres`. Their statements were read. No
 | What a trace is made of | `grp.extensions.character-values` | same; ours leaves out the case of equality with another number than the dimension |
 | The average | `grp.extensions.fixed-space-dimension` | same |
 | Everything falls into simple parts | `grp.extensions.maschke-over-real-or-complex` | same, over the complex numbers |
-| A rule that is blind to the moves | `grp.extensions.schur-lemma` | same, over the complex numbers and in finite dimension |
+| A rule that is blind to the moves | `grp.extensions.schur-nonzero-intertwiner-is-isomorphism`, `grp.extensions.schur-endomorphisms-are-scalars` | same, over the complex numbers and in finite dimension |
 | Perpendicular | `grp.extensions.character-orthogonality`, `grp.extensions.character-determines-representation` | same |
-| As many rows as kinds | `grp.extensions.character-table-facts` (1, 2), `grp.chars.group-algebra` | same; our proof does without the algebra |
+| As many rows as kinds | `grp.chars.group-algebra` | same; our proof does without the algebra |
 | The number of a kind | `grp.chars.central-character` | same, without the claim about whole numbers |
 | The ways back | `grp.rows.many-factors` | the case of equal classes and the product 1. The atom has the example with four cards too |
 | Averages of the powers of the cards in place | no atom looked for | |

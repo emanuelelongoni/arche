@@ -18,9 +18,22 @@ Without a source: the first ranking of web pages, and that the walk of chance co
 
 ## Theorems
 
-These have an atom with a certificate in the library. Each has still to be compared with the sentence here: Banach's theorem and its forms for powers and for a compact space, Picard's theorem, Newton's method, Kepler's equation, period doubling, self-similar sets.
+The atoms are on `claude/inquiry-uniform-fibres`, each with a certificate. Their statements were read. No certificate was compared.
 
-Without an atom, as far as a search by name shows: the rate of the repeated sine, the estimate for collages, the doubled angle in Newton's method for $x^2 + 1$.
+| Here | Atom | |
+|---|---|---|
+| Banach's theorem, with the estimate | `ana.contract.banach` | same |
+| The mean value theorem | `ana.deriv.mean-value` | same |
+| Newton's method | `ana.deriv.newton` | same, and there also that the walk arrives |
+| Closer, but no fixed point | `ana.contract.false-weak` | the claim that it always has one, refuted |
+| When there is no room to escape | `ana.contract.compact-weak` | that there is exactly one fixed point, in any compact space. That every walk converges to it is not in the atom |
+| Two steps at a time | `ana.contract.power` | the fixed point. That every walk with the map converges to it is not in the atom |
+| There are no gaps | `ana.contract.sup-norm` | same, for more general spaces |
+| One future | `ana.contract.picard` | the atom has the condition on a ball and a short time; ours has it for all $y$ and gets the whole of $[0, b]$ |
+| Hutchinson's theorem | `top.dynamics.hutchinson` | that there is exactly one such set. That the walk of sets converges to it is not in the atom |
+| Each start goes to the nearer zero | `ana.complex-dynamics.newton` | same |
+
+Without an atom, as far as a search shows: where a walk can settle, what the slope says, the estimate from the last step, the mistakes that do not add up, the change of the fixed point with the step, the rate of the repeated sine, the pair that is born at $r = 3$ (calculated in an example of the library), the estimate for collages, the doubled angle in Newton's method for $x^2 + 1$, and the four problems at the end. Kepler's equation is an exercise in the library.
 
 ## Checked, and not
 

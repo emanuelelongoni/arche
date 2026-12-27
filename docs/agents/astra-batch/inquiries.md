@@ -30,8 +30,8 @@ These stand in the texts with a proof, and a search found no atom for them, or n
 
 | Inquiry | Claims |
 |---|---|
-| fixed-points | The two squares theorem by windmills, with its walk, and which numbers besides primes it covers; Smith's theorem as the text states it |
-| contraction | The rate of the repeated sine; the estimate for collages; the doubled angle in Newton's method for x² + 1 |
+| fixed-points | The two squares theorem by windmills, with its walk, and which numbers besides primes it covers; Smith's theorem as the text states it; Sperner's lemma for any division of a triangle (`top.simplicial.sperner` has repeated subdivision at the centres); that the number of solutions of x^p = e is divisible by p |
+| contraction | What the slope at a fixed point decides, both parts; on a bounded closed interval every walk converges (`ana.contract.compact-weak` has only the fixed point); the same for a map with a power that is a contraction; one future on the whole of [0, b]; the walk of sets converges to Hutchinson's set; the rate of the repeated sine; the estimate for collages; the doubled angle in Newton's method for x² + 1 |
 | matching-c | The sheet with pins; the timetable; one side with two candidates each; at most one matching in a tree; the closing problems on the tournament, the trick and the subsets |
 | entropy | The line (a word inside the own part); the races; the list that learns, (k+1)/(m+2); thirteen coins; the infinite average; sorting; few heads; the single element in a union |
 | share-secret | How short a share can be; seven cards; the common number that the listener can find; knowing an exponent; the machine that finds periods; the dinner; the locks; the five cards; the liar |
@@ -73,7 +73,7 @@ These stand in the texts with a proof, and a search found no atom for them, or n
 | best-solution | The end of a fire, the number of matches, the rectangles, the cube; four lists without a stable plan; the world with i, and clocks; sand, 1 − ba, a world with one half; that the two colourings of the last peg are a best observation |
 | fourier-series | From five points to an oval; the areas in Napoleon's theorem; the list of factors; the camera; canons, from an endless one to a ring; three strokes; the largest gap occurs twice; two dice; the shares with a finite sum |
 | determinant | One factor for all figures; families that do not meet; Pythagoras for volumes; the largest box; the walker's sum; equal areas under kicks; the empty triangle; three neighbours |
-| characters | Averages of the powers of the cards in place; the ace; four pitches, six, nine, and the football; a large determinant. Four atoms that the notes name have no certificate on the base branch: `grp.extensions.schur-lemma`, `grp.extensions.character-table-facts`, `grp.extensions.false-character-table-determines-group`, `grp.rows.eg-table-a5` |
+| characters | Averages of the powers of the cards in place; the ace; four pitches, six, nine, and the football; a large determinant. Two atoms that the notes name have no certificate on the base branch: `grp.extensions.false-character-table-determines-group`, `grp.rows.eg-table-a5` |
 | constructible | Equations cannot tell twins apart; cubic equations by the third solution; nothing beyond three |
 
 ### Piece F
@@ -86,4 +86,4 @@ These stand in the texts with a proof, and a search found no atom for them, or n
 | primes-first | The bill must be paid; division and factorisation without carrying; bricks among the even numbers; the typical number of divisors |
 | diophantine | The triangle with 120°; the tangent; Bhāskara's w; y² = x³ + 7; powers of 2 and 3; the two machines |
 
-`rotations` names `grp.crystal.seventeen`, which has no certificate on the base branch either.
+In `rotations`, the count of the seventeen kinds is on trust. The library states it in `grp.crystal.seventeen` without a proof.

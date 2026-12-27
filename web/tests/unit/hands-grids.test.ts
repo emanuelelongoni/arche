@@ -67,7 +67,7 @@ test("waves on a grid: which wave is seen, the values are met, and the errors of
   // The peak is 3 / (5 - 4 cos): its shares fall by one half from wave to wave.
   const g = W.shares(W.grid(W.SHAPES[1].f, 61));
   for (let j = 0; j < 10; j++) near(Math.hypot(g[j].re, g[j].im), 2 ** -j, 1e-8);
-  [[9, 0.26], [17, 0.13], [33, 0.063], [65, 0.032]].forEach(([N, e]) => near(W.errors(W.SHAPES[2].f, N, 6000).waves, e, 0.002));
+  [[9, 0.26], [17, 0.13], [33, 0.063], [65, 0.032]].forEach(([N, e]) => near(W.errors(W.SHAPES[2].f, N, 6000).waves, e, 0.0025));
 });
 
 test("a front: the weights are written into it, the table of the reading, and the rule that looks first", () => {

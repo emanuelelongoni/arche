@@ -184,3 +184,188 @@ lemma max_iff (J : Set (Fin n)) : IsCoatom (par F J) ↔ ∃ i : Fin n, J = {i}�
       rw [h.2 _ k]
       exact full
   rw [co, Set.isCoatom_iff]
+
+lemma borel_max : IsCoatom (B F (n+1)) ↔ n+1 = 2 := by
+  rw [← empty, max_iff]
+  constructor
+  · rintro ⟨i,e⟩
+    have a : (Set.univ : Set (Fin n)) = {i} := by
+      simpa using congrArg (fun t : Set (Fin n) => tᶜ) e
+    have u := congrArg Set.ncard a
+    simp at u
+    omega
+  intro h
+  obtain rfl : n = 1 := by omega
+  exact ⟨0, by ext i; fin_cases i; simp⟩
+
+lemma stabilizer (i : Fin n) (g : G) :
+    g ∈ par F {i}ᶜ ↔ (V F i).map (mulVecLin g.val) = V F i := by
+  change (∀ j ∉ ({i}ᶜ : Set (Fin n)), _) ↔ _
+  simp
+
+def maximals (F : Type*) [Field F] (n : ℕ) :
+    Fin n ≃ {H : Subgroup (GL (Fin (n+1)) F) // B F (n+1) ≤ H ∧ IsCoatom H} :=
+  Equiv.ofBijective
+    (fun i => ⟨par F {i}ᶜ, contains _, (max_iff _).mpr ⟨i,rfl⟩⟩) (by
+      constructor
+      · intro i j h
+        have e : par F {i}ᶜ = par F {j}ᶜ := congrArg Subtype.val h
+        have := congrArg indices e
+        simpa [index_par] using this
+      · rintro ⟨H,hb,hm⟩
+        rw [← classify hb] at hm
+        obtain ⟨i,h⟩ := (max_iff _).mp hm
+        exact ⟨i, Subtype.ext ((congrArg (par F) h).symm.trans (classify hb))⟩)
+
+open scoped Classical in
+lemma order_by_cells [Finite F] (J : Set (Fin n)) :
+    Nat.card (par F J) = Nat.card (B F (n+1)) * ∑ w : W J, Nat.card F ^ inv w.val := by
+  have aux (w : W J) : cell F w.val ⊆ par F J := by
+    rw [cells]
+    exact Set.subset_iUnion_of_subset w.val (Set.subset_iUnion_of_subset w.property Set.Subset.rfl)
+  let f : (Σ w : W J, ↥(cell F w.val)) → par F J :=
+    fun p => ⟨p.2.val, aux p.1 p.2.property⟩
+  have hf : Function.Bijective f := by
+    constructor
+    · rintro ⟨⟨w,hw⟩,⟨g,hg⟩⟩ ⟨⟨v,hv⟩,⟨k,hk⟩⟩ h
+      obtain rfl : g = k := congrArg Subtype.val h
+      obtain rfl := (Bruhat.partition g).unique hg hk
+      rfl
+    · rintro ⟨g,hg⟩
+      change g ∈ (par F J : Set G) at hg
+      rw [cells] at hg
+      obtain ⟨w,hw,h⟩ := Set.mem_iUnion₂.mp hg
+      exact ⟨⟨⟨w,hw⟩,g,h⟩,rfl⟩
+  rw [← Nat.card_congr (Equiv.ofBijective f hf), Nat.card_sigma, mul_comm, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun w _ => Cells.size w.val
+
+open scoped Classical
+def cuts (J : Set (Fin n)) : Finset (Fin n) := Finset.univ.filter (· ∉ J)
+abbrev Labels (J : Set (Fin n)) := Fin ((cuts J).card+1)
+def block (J : Set (Fin n)) (i : Fin (n+1)) : Labels J :=
+  ⟨((cuts J).filter (fun k => k.val < i.val)).card,
+    Nat.lt_succ_of_le (Finset.card_filter_le _ _)⟩
+
+lemma between (J : Set (Fin n)) (i j : Fin (n+1)) :
+    block J i < block J j ↔ ∃ k ∉ J, i.val ≤ k.val ∧ k.val < j.val := by
+  rw [Fin.lt_def]
+  simp only [block]
+  constructor
+  · intro h
+    by_contra! e
+    apply not_le.mpr h
+    apply Finset.card_le_card
+    intro k hk
+    simp [cuts] at hk ⊢
+    exact ⟨hk.1, by by_contra! t; exact (e k hk.1 t).not_gt hk.2⟩
+  rintro ⟨k,hk,a,b⟩
+  apply Finset.card_lt_card
+  constructor
+  · intro x hx
+    simp [cuts] at hx ⊢
+    exact ⟨hx.1, by omega⟩
+  intro h
+  have u := h (show k ∈ (cuts J).filter (fun l => l.val < j.val) by simp [cuts,hk,b])
+  simp [a.not_gt] at u
+
+lemma triangular (J : Set (Fin n)) (g : G) :
+    g ∈ par F J ↔ g.val.BlockTriangular (block J) := by
+  constructor
+  · intro h i j e
+    obtain ⟨k,hk,a,b⟩ := (between J j i).mp e
+    exact (cut g k).mp (h k hk) i j a b
+  exact fun h k hk => (cut g k).mpr fun i j a b => h ((between J j i).mpr ⟨k,hk,a,b⟩)
+
+
+abbrev Fiber (J : Set (Fin n)) (a : Labels J) := {i // block J i = a}
+abbrev Upper (J : Set (Fin n)) := {p : Fin (n+1) × Fin (n+1) // block J p.1 < block J p.2}
+abbrev Pairs (J : Set (Fin n)) := {p : Labels J × Labels J // p.1 < p.2}
+abbrev m (J : Set (Fin n)) (a : Labels J) := Nat.card (Fiber J a)
+
+lemma upper_places (J : Set (Fin n)) :
+    Nat.card (Upper J) = ∑ p : Pairs J, m J p.val.1 * m J p.val.2 := by
+  let e : Upper J ≃ Σ p : Pairs J, Fiber J p.val.1 × Fiber J p.val.2 :=
+    { toFun := fun p => ⟨⟨(block J p.val.1,block J p.val.2),p.property⟩,
+        ⟨p.val.1,rfl⟩, ⟨p.val.2,rfl⟩⟩
+      invFun := fun p => ⟨(p.2.1.val,p.2.2.val), by
+        change block J _ < block J _
+        rw [p.2.1.property,p.2.2.property]
+        exact p.1.property⟩
+      left_inv := fun _ => rfl
+      right_inv := by
+        rintro ⟨⟨⟨a,b⟩,h⟩,⟨i,hi⟩,⟨j,hj⟩⟩
+        change block J i = a at hi
+        change block J j = b at hj
+        subst a b
+        rfl }
+  rw [Nat.card_congr e, Nat.card_sigma]
+  exact Finset.sum_congr rfl fun _ _ => Nat.card_prod
+
+abbrev Diags (F : Type*) [Field F] (J : Set (Fin n)) := ∀ a : Labels J, GL (Fiber J a) F
+
+def assemble {J : Set (Fin n)} (u : Upper J → F) (d : Diags F J) :
+    Matrix (Fin (n+1)) (Fin (n+1)) F := Matrix.of fun i j =>
+  if h : block J i < block J j then u ⟨(i,j), h⟩
+  else if e : block J j = block J i then (d (block J i)).val ⟨i,rfl⟩ ⟨j,e⟩ else 0
+
+variable {J : Set (Fin n)}
+
+lemma on_diag (u : Upper J → F) (d : Diags F J) (a : Labels J) :
+    (assemble u d).toSquareBlock (block J) a = (d a).val := by
+  ext ⟨i,hi⟩ ⟨j,hj⟩
+  subst a
+  change assemble u d i j = _
+  simp only [assemble, Matrix.of_apply, dite_eq_right (not_lt.mpr hj.le), dite_eq_left hj]
+
+lemma on_upper (u : Upper J → F) (d : Diags F J) (p : Upper J) :
+    assemble u d p.val.1 p.val.2 = u p := dif_pos p.property
+
+lemma below (u : Upper J → F) (d : Diags F J) : (assemble u d).BlockTriangular (block J) := by
+  intro i j h
+  simp [assemble, h.not_gt, h.ne]
+
+lemma invertible_iff (M : Matrix (Fin (n+1)) (Fin (n+1)) F)
+    (h : M.BlockTriangular (block J)) :
+    IsUnit M ↔ ∀ a : Labels J, (M.toSquareBlock (block J) a).det ≠ 0 := by
+  rw [Matrix.isUnit_iff_isUnit_det, h.det_fintype, isUnit_iff_ne_zero, Finset.prod_ne_zero_iff]
+  simp
+
+def pack (p : (Upper J → F) × Diags F J) : par F J := by
+  have hu := (invertible_iff _ (below p.1 p.2)).mpr fun a => by
+    rw [on_diag]
+    exact ((Matrix.isUnit_iff_isUnit_det _).mp (p.2 a).isUnit).ne_zero
+  exact ⟨hu.unit, (triangular J _).mpr (below p.1 p.2)⟩
+
+lemma bijective (F : Type*) [Field F] (J : Set (Fin n)) :
+    Function.Bijective (pack (F := F) (J := J)) := by
+  constructor
+  · rintro ⟨u,d⟩ ⟨v,e⟩ h
+    have a : assemble u d = assemble v e :=
+      congrArg (fun g : par F J => g.val.val) h
+    apply Prod.ext
+    · exact funext fun p => by rw [← on_upper u d p, a, on_upper]
+    · exact funext fun k => Units.ext (by rw [← on_diag u d k, a, on_diag])
+  intro g
+  have b := (triangular J _).mp g.property
+  have h := (invertible_iff _ b).mp g.val.isUnit
+  let d : Diags F J := fun k => GeneralLinearGroup.mkOfDetNeZero _ (h k)
+  let u : Upper J → F := fun p => g.val.val p.val.1 p.val.2
+  refine ⟨(u,d), Subtype.ext (Units.ext ?_)⟩
+  change assemble u d = g.val.val
+  ext i j
+  rcases lt_trichotomy (block J i) (block J j) with a|a|a
+  · exact on_upper u d ⟨(i,j),a⟩
+  · exact congrArg (fun M : Matrix (Fiber J (block J i)) _ F => M ⟨i,rfl⟩ ⟨j,a.symm⟩)
+      (on_diag u d (block J i))
+  · rw [below u d a, b a]
+
+lemma order_by_blocks [Finite F] (J : Set (Fin n)) :
+    Nat.card (par F J) = Nat.card F ^ (∑ p : Pairs J, m J p.val.1 * m J p.val.2) *
+      ∏ a : Labels J, Nat.card (GL (Fin (m J a)) F) := by
+  rw [← Nat.card_congr (Equiv.ofBijective _ (bijective F J)), Nat.card_prod,
+    Nat.card_fun, upper_places]
+  congr 1
+  unfold Diags
+  rw [Nat.card_pi]
+  exact Finset.prod_congr rfl fun a _ =>
+    Nat.card_congr (GeneralLinearGroup.reindex F (Finite.equivFin (Fiber J a))).toEquiv

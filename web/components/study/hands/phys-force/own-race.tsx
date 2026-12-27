@@ -50,7 +50,7 @@ export default function OwnRace() {
       </p>
       <Choose names={LAWS.map((l) => l.name)} at={LAWS.findIndex((l) => l.push === push)} on={(i) => set({ push: LAWS[i].push })} label="The push of the air" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 420" className="art art--square" role="img" aria-label={`Paper cases that fall from ${metres(high)} and from ${metres(low)}`}>
+        <svg ref={svg} viewBox="0 0 460 420" className="art art--square" role="group" aria-label={`Paper cases that fall from ${metres(high)} and from ${metres(low)}`}>
           <path className="axis" d={`M60 ${FLOOR}H400`} />
           {[1, 2, 3, 4, 5, 6].map((h) => (
             <g key={h}>
@@ -62,8 +62,8 @@ export default function OwnRace() {
           ))}
           {cup(150, n, high, many)}
           {cup(300, 1, low, one)}
-          <Grip svg={svg} x={98} y={Y(high)} now={high} says={metres(high)} kind="a" label="The height on the left" move={(_, y) => set({ high: height((FLOOR - y) / U) })} nudge={(d) => set({ high: height(high + d / 10) })} />
-          <Grip svg={svg} x={352} y={Y(low)} now={low} says={metres(low)} kind="b" label="The height on the right" move={(_, y) => set({ low: height((FLOOR - y) / U) })} nudge={(d) => set({ low: height(low + d / 10) })} />
+          <Grip svg={svg} x={98} y={Y(high)} now={high} min={0.2} max={TOP} says={metres(high)} kind="a" label="The height on the left" move={(_, y) => set({ high: height((FLOOR - y) / U) })} nudge={(d) => set({ high: height(high + d / 10) })} />
+          <Grip svg={svg} x={352} y={Y(low)} now={low} min={0.2} max={TOP} says={metres(low)} kind="b" label="The height on the right" move={(_, y) => set({ low: height((FLOOR - y) / U) })} nudge={(d) => set({ low: height(low + d / 10) })} />
         </svg>
         <div>
           <label className="zoom">
@@ -80,7 +80,7 @@ export default function OwnRace() {
             <p>
               {n === 1 && high === low
                 ? "These are two equal cases from one height, so whatever the air does, it does it to both."
-                : `To arrive exactly together with ${right}, ${left} would have to start at ${dec(same)} metres.`}
+                : `To arrive exactly together with ${right}, ${left} would have to start at ${Math.abs(same * 10 - Math.round(same * 10)) < 1e-9 ? short(same) : `about ${dec(same)}`} metres.`}
             </p>
             {!(n === 1 && high === low) && (
               <p>
@@ -90,7 +90,7 @@ export default function OwnRace() {
           </div>
         </div>
       </div>
-      <p className="lab" style={{ marginTop: 12 }}>Calculated. The final speed of a single case is taken as 1.4 metres per second, which is an estimate.</p>
+      <p className="lab" style={{ marginTop: 12 }}>Calculated{push === "none" ? ", with no air at all." : ". The final speed of a single case is taken as 1.4 metres per second, which is an estimate."}</p>
     </>
   );
 }

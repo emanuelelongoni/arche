@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { Choose, Grip, kept } from "../kit";
 import { clamp, dec } from "../numbers";
 import { fate, place, rate, rests, type Law } from "./lines";
@@ -14,6 +14,22 @@ const GIVEN: { name: string; law: Law; a: number }[] = [
 ];
 /** At most two decimals, and none that are 0. */
 const short = (v: number) => dec(v, 2).replace(/\.?0+$/, "");
+/** A place of rest exactly: between two of the five points it is a whole number and a fraction. */
+function Exact({ law, at }: { law: Law; at: number }) {
+  const i = Math.floor(at + 1e-9);
+  if (Math.abs(at - i) < 1e-9) return <>{i}</>;
+  // The rates are halves, so both numbers are whole.
+  let [n, d] = [Math.abs(2 * law[i]), Math.abs(2 * (law[i] - law[i + 1]))];
+  for (let k = n; k > 1; k--) if (n % k === 0 && d % k === 0) [n, d] = [n / k, d / k];
+  return (
+    <>
+      {i > 0 && i}
+      <span className="fr">
+        <sup>{n}</sup>⁄<sub>{d}</sub>
+      </span>
+    </>
+  );
+}
 const own = kept({ law: GIVEN[0].law, a: GIVEN[0].a });
 const [L, U, ZERO] = [40, 95, 150];
 const X = (x: number) => L + x * U;
@@ -40,7 +56,7 @@ export default function OwnLaw() {
   const f = rate(law, a);
   const path = Array.from({ length: 241 }, (_, i) => (i * LONG) / 240).map((t) => [t, place(law, a, t)]);
   const inside = path.filter(([, x]) => x >= -0.25 && x <= 4.25);
-  let says: [string, string];
+  let says: [ReactNode, ReactNode];
   if (goes.kind === "stays") says = ["It stays where it is.", "The rate there is 0. By this law it has always been there, and will always be."];
   else if (goes.kind === "leaves")
     says = [
@@ -53,14 +69,21 @@ export default function OwnLaw() {
     const edge = c > a ? Math.ceil(c - 1e-9) - 1 : Math.floor(c + 1e-9) + 1;
     const slope = Math.abs(rate(law, edge) / (edge - c));
     const other = Math.abs(beyond) < 1e-9 ? "Beyond this place your law is 0 on a whole piece." : beyond * f < 0 ? "From the other side one comes to it as well." : "On the other side the arrow leads away from it.";
-    says = [`It approaches ${short(c)} and never arrives.`, `Near ${short(c)}, on this side, the distance is halved again and again, each time in ${dec(Math.LN2 / slope)} units of time. ${other}`];
+    says = [
+      <>
+        It approaches <Exact law={law} at={c} /> and never arrives.
+      </>,
+      <>
+        Near <Exact law={law} at={c} />, on this side, the distance is halved again and again, each time in about {dec(Math.LN2 / slope)} units of time. {other}
+      </>,
+    ];
   }
   return (
     <>
       <p>Draw your own rule: pull the five points of the curve of <i>f</i> up and down. Then choose on the line where to begin. Or start with</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.law.every((v, i) => v === law[i]))} on={(i) => own.set({ law: GIVEN[i].law, a: GIVEN[i].a })} label="A law to begin with" />
       <div className="duo duo--even">
-        <svg ref={svg} viewBox="0 0 460 350" className="art art--square" role="img" aria-label={`The curve of f with the values ${law.map((v) => dec(v, 1)).join(", ")} at 0, 1, 2, 3, 4, and arrows on the line of states`}>
+        <svg ref={svg} viewBox="0 0 460 350" className="art art--square" role="group" aria-label={`The curve of f with the values ${law.map((v) => dec(v, 1)).join(", ")} at 0, 1, 2, 3, 4, and arrows on the line of states`}>
           <text x={L - 22} y={24} className="sym">
             f
           </text>
@@ -82,9 +105,9 @@ export default function OwnLaw() {
           ))}
           <path className="guide" d={`M${X(0)} ${TRACK}H${X(4)}M${X(a)} ${ZERO}V${TRACK}`} />
           <circle cx={X(a)} cy={ZERO} r={6} className="dot-b" />
-          <Grip svg={svg} x={X(a)} y={TRACK} now={a} says={dec(a)} kind="b" label="Where the motion begins" move={(x) => setA((x - L) / U)} nudge={(d) => setA(a + d / 10, 0.049)} />
+          <Grip svg={svg} x={X(a)} y={TRACK} now={a} min={0} max={4} says={dec(a)} kind="b" label="Where the motion begins" move={(x) => setA((x - L) / U)} nudge={(d) => setA(a + d / 10, 0.049)} />
           {law.map((v, i) => (
-            <Grip key={i} svg={svg} x={X(i)} y={F(v)} now={v} kind="a" label={`The rate at ${i}`} move={(_, y) => lift(i, (ZERO - y) / 60)} nudge={(d) => lift(i, v + d / 2)} />
+            <Grip key={i} svg={svg} x={X(i)} y={F(v)} now={v} min={-2} max={2} kind="a" label={`The rate at ${i}`} move={(_, y) => lift(i, (ZERO - y) / 60)} nudge={(d) => lift(i, v + d / 2)} />
           ))}
         </svg>
         <svg viewBox="0 0 460 350" className="art art--square" role="img" aria-label="The place as time goes on">

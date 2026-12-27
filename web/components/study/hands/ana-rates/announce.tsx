@@ -36,7 +36,7 @@ export default function Announce() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.from === from && g.to === to)} on={(i) => set({ from: GIVEN[i].from, to: GIVEN[i].to })} label="What somebody knows" />
       <div className="duo">
-      <svg ref={svg} viewBox="0 0 460 345" className="art art--square" role="img" aria-label={`One divided by the number of people from 1700 to 2020, and the line through the years from ${from} to ${to}`}>
+      <svg ref={svg} viewBox="0 0 460 345" className="art art--square" role="group" aria-label={`One divided by the number of people from 1700 to 2020, and the line through the years from ${from} to ${to}`}>
         <path className="axis" d={`M${L - 14} ${FLOOR}H${R + 14}`} />
         {[1700, 1800, 1900, 2000, 2100].map((y) => (
           <g key={y}>
@@ -51,8 +51,8 @@ export default function Announce() {
           <circle key={y} cx={X(y)} cy={Y(1 / people(y))} r={4} className={y >= from && y <= to ? "dot-a" : "unknown"} />
         ))}
         {lastDay <= END && <circle cx={X(lastDay)} cy={FLOOR} r={8} className="found" />}
-        <Grip svg={svg} x={X(from)} y={FLOOR} now={from} kind="a" label="The first year they know, on the line of years" move={(x) => setFrom(back(x))} nudge={(d) => setFrom(from + 10 * d)} />
-        <Grip svg={svg} x={X(to)} y={FLOOR} now={to} kind="a" label="The last year they know, on the line of years" move={(x) => setTo(back(x))} nudge={(d) => setTo(to + 10 * d)} />
+        <Grip svg={svg} x={X(from)} y={FLOOR} now={from} min={FIRST} max={to - 10} kind="a" label="The first year they know, on the line of years" move={(x) => setFrom(back(x))} nudge={(d) => setFrom(from + 10 * d)} />
+        <Grip svg={svg} x={X(to)} y={FLOOR} now={to} min={from + 10} max={LAST} kind="a" label="The last year they know, on the line of years" move={(x) => setTo(back(x))} nudge={(d) => setTo(to + 10 * d)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
         <p className="big">
@@ -66,7 +66,7 @@ export default function Announce() {
               ? `The hollow points tell what came. In ${LAST} there were ${people(LAST).toFixed(1)} billion people.`
               : to < LAST
                 ? "The hollow points tell what came: look whether they stay on the line."
-                : "Nobody knows the next points. Look how the last ones that are known lie beside the line."}
+                : "This ten-year series ends here. Look how its last points lie beside the line."}
         </p>
       </div>
       </div>

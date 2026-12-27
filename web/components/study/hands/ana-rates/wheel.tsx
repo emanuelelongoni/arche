@@ -39,7 +39,7 @@ export default function Wheel() {
       <p>Pull the tip of the arrow: to the side goes the place at the beginning, upwards the velocity divided by ω. Then let the wheel turn.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.p === p && g.q === q)} on={(i) => set({ p: GIVEN[i].p, q: GIVEN[i].q, turned: 0 })} label="A beginning" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 450" className="art art--square" role="img" aria-label={`A wheel of the radius ${dec(R)}, and its shadow on the floor at ${dec(x)}`}>
+        <svg ref={svg} viewBox="0 0 460 450" className="art art--square" role="group" aria-label={`A wheel of the radius ${dec(R)}, and its shadow on the floor at ${dec(x)}`}>
           <path className="guide" d={`M${X(-WIDEST)} ${CY}H${X(WIDEST)}M${CX} ${Y(WIDEST)}V${Y(-WIDEST)}`} />
           {R > 0 && <circle cx={CX} cy={CY} r={R * U} className="goal" />}
           <path className="axis" d={`M${X(-WIDEST) - 20} ${FLOOR}H${X(WIDEST) + 20}`} />
@@ -57,7 +57,7 @@ export default function Wheel() {
           <circle cx={X(x).toFixed(1)} cy={Y(y).toFixed(1)} r={6} className="dot-b" />
           <circle cx={X(x).toFixed(1)} cy={FLOOR} r={9} className="weight" />
           <path className="hop hop-a" d={`M${CX} ${CY}L${X(p)} ${Y(q)}`} />
-          <Grip svg={svg} x={X(p)} y={Y(q)} now={p} says={`place ${dec(p, 1)}, velocity divided by ω ${dec(q, 1)}`} kind="a" label="The tip of the arrow" move={(a, b) => tip((a - CX) / U, (CY - b) / U)} nudge={(d, upright) => tip(p + (upright ? 0 : d / 2), q + (upright ? d / 2 : 0))} />
+          <Grip svg={svg} x={X(p)} y={Y(q)} now={p} min={-WIDEST} max={WIDEST} says={`place ${dec(p, 1)}, velocity divided by ω ${dec(q, 1)}`} kind="a" label="The tip of the arrow" move={(a, b) => tip((a - CX) / U, (CY - b) / U)} nudge={(d, upright) => tip(p + (upright ? 0 : d / 2), q + (upright ? d / 2 : 0))} />
         </svg>
         <div>
           <p>

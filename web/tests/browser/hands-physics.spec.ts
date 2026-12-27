@@ -32,7 +32,7 @@ test("the last day depends on what one knows, and one power speaks of both ends"
   await expect(ends.nth(0)).toContainText("There is no last day.");
   await expect(ends.nth(1)).toContainText("With the power 1 neither end can be reached");
   await press(page, ends.nth(1).getByRole("slider", { name: "The power in the law" }), "ArrowLeft", 5);
-  await expect(ends.nth(1)).toContainText("It arrives at 0 at the time 2.00.");
+  await expect(ends.nth(1)).toContainText("It arrives at 0 after 2.00 units of time.");
   await expect(ends.nth(1)).toContainText("This is the bucket");
 });
 
@@ -42,6 +42,10 @@ test("a law that the reader draws says where the motion goes", async ({ page }) 
   await expect(law.locator(".big")).toHaveText("It approaches 3 and never arrives.");
   await pull(page, law.getByRole("slider", { name: "The rate at 3" }), 0, -70);
   await expect(law.locator(".big")).not.toHaveText("It approaches 3 and never arrives.");
+  await law.getByRole("button", { name: "a rest that repels" }).click();
+  await press(page, law.getByRole("slider", { name: "The rate at 0" }), "ArrowUp", 4);
+  await press(page, law.getByRole("slider", { name: "Where the motion begins" }), "ArrowLeft", 22);
+  await expect(law.locator(".big")).toHaveText("It approaches 1⁄3 and never arrives.");
   await law.getByRole("button", { name: "a whole piece of rest" }).click();
   await press(page, law.getByRole("slider", { name: "Where the motion begins" }), "ArrowRight", 7);
   await expect(law.locator(".big")).toHaveText("It stays where it is.");
@@ -61,7 +65,17 @@ test("a longer arrow swings further and not longer, and the reader's valley goes
   await expect(valleys).toHaveCount(2);
   await valleys.nth(0).getByRole("button", { name: "keys on a thread" }).click();
   await expect(valleys.nth(1)).toContainText("6.6 percent longer than the spring");
+  // At a level place the thing stays, and a time beyond the picture is written in it.
+  const [low, high] = ["left", "right"].map((side) => valleys.nth(0).getByRole("slider", { name: `The height of the valley on the ${side}` }));
+  await valleys.nth(0).getByRole("button", { name: "steeper outside" }).click();
+  await press(page, low, "ArrowDown", 11);
+  await press(page, high, "ArrowDown", 11);
+  await expect(valleys.nth(0).locator(".big")).toHaveText("Let go at 1, it stays there. The valley is level at this place.");
   await valleys.nth(1).getByRole("button", { name: "x⁴ : 4" }).click();
+  const out = valleys.nth(1).getByRole("slider", { name: "How far out the thing is let go" });
+  await press(page, out, "ArrowLeft", 18);
+  await expect(valleys.nth(1).locator("svg text", { hasText: "74.16" })).toBeVisible();
+  await press(page, out, "ArrowRight", 18);
   await expect(valleys.nth(1)).toContainText("Half as far out it would take 14.83, twice as long.");
   await pull(page, valleys.nth(1).getByRole("slider", { name: "The height of the valley on the left" }), 0, -60);
   await expect(valleys.nth(1)).toContainText("The second derivative at the bottom is");
@@ -77,9 +91,9 @@ test("the race and the fall answer for every height", async ({ page }) => {
   await expect(race.locator(".big")).toHaveText(/^The single one arrives first/);
 
   const fall = page.locator(".plate", { hasText: "Choose a body" });
-  await expect(fall.locator(".big")).toHaveText("A tennis ball falls 2 metres. Here you may leave the air out.");
+  await expect(fall.locator(".big")).toHaveText("A tennis ball falls 2 metres. Here you may leave the air out: it costs less than one percent of the time.");
   await fall.getByRole("button", { name: "a paper case" }).click();
-  await expect(fall.locator(".big")).toHaveText("A paper case falls 2 metres. Here only the final speed is left.");
+  await expect(fall.locator(".big")).toHaveText("A paper case falls 2 metres. Here it arrives almost at its final speed.");
   await press(page, fall.getByRole("slider", { name: "The height of the fall" }), "ArrowLeft", 12);
   await expect(fall.locator(".big")).toContainText("Here you must reckon with the air");
 });

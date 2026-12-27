@@ -99,7 +99,7 @@ This is a much better picture than the famous steep curve. Every fast growth loo
 [^reciprocal]: ![reciprocal]
   One divided by the number of people in billions, from 1850 to 2023. The red line is the law. It meets the bottom in 2026.
 
-From 1850 to about 1990 [the points stay near the line][^reciprocal], and in the same series they do so from 1700 on. This is the astonishing part, and the law does not explain it. Then the points leave the line and turn away from the bottom. By these estimates the greatest yearly increase, about $93$ million people, was around 1990. Since then the increase has on the whole got smaller, though not in every year, while the number of people went on growing.
+From 1850 to about 1990 [the points stay near the line][^reciprocal], and in the same series they do so from 1700 on. This is the astonishing part, and the law does not explain it. Then the points leave the line. They keep falling, but more slowly than the line, and so they come to lie above it. By these estimates the greatest yearly increase, about $93$ million people, was around 1990. Since then the increase has on the whole got smaller, though not in every year, while the number of people went on growing.
 
 ::live ana-rates/announce
 
@@ -166,7 +166,7 @@ We have watched one quantity once, and it grew all the time, at a rate that was 
 No. A quantity that always grows is at each place only once. So we can simply *define* $f(x)$ as the rate it had when it was there. Whatever happened, a law $x' = f(x)$ fits it.
 :::
 
-So the history of mankind, a single film, can refute the law $\frac1{200}x^2$, but not the claim that there is some law $f$. For that one needs a second film that comes through the same states. And for a bottle with a hole one can have as many films as one likes.
+So take a stretch of history on which the number of people only grew, always at a rate greater than $0$. It can refute the law $\frac1{200}x^2$, but not the claim that there is some law $f$. To refute that claim one has to see the same state again, with another rate. Here a second film helps. And for a bottle with a hole one can have as many films as one likes.
 
 *What you need.* A plastic bottle that is as wide at the bottom as further up, a nail, a felt pen, a basin and the clock of a phone. Make a clean hole of about three millimetres in the side near the bottom. Mark the heights $5$, $10$ and $20$ centimetres above the hole. The bottle must stay open at the top.
 

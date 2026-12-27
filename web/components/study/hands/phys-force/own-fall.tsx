@@ -30,7 +30,7 @@ export default function OwnFall() {
   const points = Array.from({ length: 145 }, (_, i) => LEFT + ((RIGHT - LEFT) * i) / 144);
   const curve = points.map((x) => `${X(x).toFixed(1)} ${Y(Math.log10(-Math.expm1(-2 * 10 ** x)) / 2).toFixed(1)}`).join("L");
   const off = 1 - free / t;
-  const verdict = off < 0.01 ? "Here you may leave the air out." : part > 0.99 ? "Here only the final speed is left." : "Here you must reckon with the air, and with the beginning too.";
+  const verdict = off < 0.01 ? "Here you may leave the air out: it costs less than one percent of the time." : part > 0.99 ? "Here it arrives almost at its final speed." : "Here you must reckon with the air, and with the beginning too.";
   const ratio = h / l;
   const times = ratio >= 1 ? `${Number(ratio.toPrecision(3))} times ℓ` : `${ratio < 0.01 ? dec(ratio, 4) : dec(ratio, 2)} of ℓ`;
   return (
@@ -38,7 +38,7 @@ export default function OwnFall() {
       <p>Choose a body, and pull the point to the height from which it falls. One curve serves for all bodies. Only the place on it differs.</p>
       <Choose names={NAMES.map((n) => BODIES[n].name)} at={NAMES.indexOf(body)} on={(i) => put({ body: NAMES[i], h })} label="A body" />
       <div className="duo">
-      <svg ref={svg} viewBox="0 0 460 350" className="art art--square" role="img" aria-label="The speed after a fall, with air and without, for heights measured in the length ℓ">
+      <svg ref={svg} viewBox="0 0 460 350" className="art art--square" role="group" aria-label="The speed after a fall, with air and without, for heights measured in the length ℓ">
         <path className="guide" d={`M${X(LEFT)} ${ONE}H${X(RIGHT)}M${X(0)} 40V310`} />
         <svg x={0} y={0} width={460} height={310} viewBox="0 0 460 310" overflow="hidden">
           <path className="way way--free" d={`M${X(LEFT)} ${Y((LEFT + Math.log10(2)) / 2).toFixed(1)}L${X(RIGHT)} ${Y((RIGHT + Math.log10(2)) / 2).toFixed(1)}`} />
@@ -61,7 +61,7 @@ export default function OwnFall() {
           without air
         </text>
         <path className="guide" d={`M${X(e).toFixed(1)} ${Y(Math.log10(part)).toFixed(1)}V310`} />
-        <Grip svg={svg} x={Number(X(e).toFixed(1))} y={Number(Y(Math.log10(part)).toFixed(1))} now={h} says={metres(h)} kind="a" label="The height of the fall" move={(x) => setH(l * 10 ** (LEFT + (x - L) / U))} nudge={(d) => setH(h * 10 ** (d * 0.1))} />
+        <Grip svg={svg} x={Number(X(e).toFixed(1))} y={Number(Y(Math.log10(part)).toFixed(1))} now={h} min={LOW} max={HIGH} says={metres(h)} kind="a" label="The height of the fall" move={(x) => setH(l * 10 ** (LEFT + (x - L) / U))} nudge={(d) => setH(h * 10 ** (d * 0.1))} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "18em" } as React.CSSProperties}>
         <p className="big">
@@ -70,7 +70,7 @@ export default function OwnFall() {
         <p>
           The height is {times}, for ℓ is about {l < 1 ? `${l * 100} centimetres` : `${l} metres`}. The fall takes {said(t)} seconds, {lost < 0.005 ? "hardly longer than without air" : `and ${said(free)} without air`}. The body arrives with {said(speed)} metres per second{fast - speed < 0.005 * fast ? "" : `, and not with ${said(fast)}`}. That is {part > 0.995 ? "as good as" : `${Math.round(part * 100)} percent of`} its final speed.
         </p>
-        {body === "drop" && part > 0.99 && <p>From twice this height it would arrive no faster, as far as one could measure.</p>}
+        {body === "drop" && part > 0.99 && <p>Doubling this height would add less than one percent of the final speed.</p>}
       </div>
       </div>
       <p className="lab" style={{ marginTop: 12 }}>Estimated: the lengths ℓ come from the mass, the width and usual values for the shape. The push of the air is taken to go with the square of the speed.</p>

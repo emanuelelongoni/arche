@@ -3,7 +3,7 @@ import test from "node:test";
 import { fate, place, rate, rests } from "../../components/study/hands/ana-rates/lines.ts";
 import { FIRST, LAST, announced, people } from "../../components/study/hands/ana-rates/people.ts";
 import { area, arrival, lastDay } from "../../components/study/hands/ana-rates/powers.ts";
-import { CORNER, FLAT, SPRING, THREAD, keepsTime, period, shaped, turn } from "../../components/study/hands/ana-rates/valleys.ts";
+import { CORNER, FLAT, SPRING, THREAD, keepsTime, nears, period, shaped, stays, turn } from "../../components/study/hands/ana-rates/valleys.ts";
 import { G, air, arrives, late, together, way } from "../../components/study/hands/phys-force/falls.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
@@ -66,8 +66,15 @@ test("valleys: known times of swings, and the two theorems on narrow ones", () =
   assert.ok(thread > 0.38 && thread < 0.42);
   // A lopsided valley with an edge: let go too far out on the low side, the thing does not come back.
   near(turn(SPRING, 1.5)!, -1.5, 1e-6);
-  assert.equal(turn({ v: (x) => (x > 0 ? x * x : -Math.expm1(x)) }, 2), null);
+  assert.equal(turn({ v: (x) => (x > 0 ? x * x : -Math.expm1(x)), slope: (x) => (x > 0 ? 2 * x : -Math.exp(x)), level: [] }, 2), null);
   near(period(shaped(4, 0.3, 0), 0.01)!, Math.PI, 1e-3);
+  // x²/2 − x⁴/4 is level at 1 and −1: there the thing stays, and from just inside it takes long.
+  const hills = shaped(1, 0, -0.25);
+  assert.ok(stays(hills, 1) && period(hills, 1) === null && period(hills, 1.2) === null);
+  assert.ok(period(hills, 0.95)! > 9);
+  // x²/2 + x³/3 is level at −1 with the height 1/6, which it also has at 1/2: from there the thing comes nearer to −1 for ever.
+  const hill = shaped(1, 1 / 3, 0);
+  assert.ok(!stays(hill, 0.5) && turn(hill, 0.5) === null && Math.abs(nears(hill, 0.5)! + 1) < 1e-9 && nears(hill, 0.45) === null && turn(hill, 0.45)! > -1);
 });
 
 test("falls: the ways and the times belong together, and the race ends as the text says", () => {

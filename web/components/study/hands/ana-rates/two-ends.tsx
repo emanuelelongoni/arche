@@ -13,6 +13,9 @@ const X = (s: number) => L + (s / WIDE) * (R - L);
 const Y = (v: number) => FLOOR - (Math.min(v, HIGH) / HIGH) * (FLOOR - TOP);
 const times = (v: number) => (v >= 1000 ? Math.round(v).toLocaleString("en") : v >= 100 ? dec(v, 0) : v >= 10 ? dec(v, 1) : v >= 0.1 ? dec(v) : String(Number(v.toPrecision(2))));
 
+/** A number of the text, with "about" before it if it is rounded. */
+const told = (v: number) => (Math.abs(Number(times(v).replaceAll(",", "")) - v) < 1e-9 * v ? times(v) : `about ${times(v)}`);
+
 /** The law x' = x^p out to infinity (`far`), and x' = −x^p down to the place of rest 0 (`rest`). */
 export default function TwoEnds({ show = "far" }: { show?: "far" | "rest" }) {
   const { p, a } = own.use();
@@ -36,7 +39,7 @@ export default function TwoEnds({ show = "far" }: { show?: "far" | "rest" }) {
         <sup>{power}</sup>, from <i>a</i> = <Scrub value={a} min={0.5} max={4} step={0.1} label="Where the motion begins" show={(v) => dec(v, 1)} on={setA} />.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 330" className="art art--square" role="img" aria-label={`The curve of one over s to the power ${dec(p, 1)}, and the area ${far ? "from a to the right" : "from 0 to a"}`}>
+        <svg ref={svg} viewBox="0 0 460 330" className="art art--square" role="group" aria-label={`The curve of one over s to the power ${dec(p, 1)}, and the area ${far ? "from a to the right" : "from 0 to a"}`}>
           <path className="under" d={`M${X(from).toFixed(1)} ${FLOOR}L${curve(from, to).join("L")}L${X(to).toFixed(1)} ${FLOOR}Z`} />
           <path className="law" d={`M${curve(top, WIDE).join("L")}`} />
           <path className="axis" d={`M${L} ${TOP - 10}V${FLOOR}H${R + 10}`} />
@@ -45,20 +48,20 @@ export default function TwoEnds({ show = "far" }: { show?: "far" | "rest" }) {
               {s}
             </text>
           ))}
-          <Grip svg={svg} x={X(a)} y={FLOOR} now={a} kind="a" label="Where the motion begins, on the line" move={(x) => setA(((x - L) / (R - L)) * WIDE)} nudge={(d) => setA(a + d / 10)} />
+          <Grip svg={svg} x={X(a)} y={FLOOR} now={a} min={0.5} max={4} kind="a" label="Where the motion begins, on the line" move={(x) => setA(((x - L) / (R - L)) * WIDE)} nudge={(d) => setA(a + d / 10)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": far ? "17em" : "20em" } as React.CSSProperties}>
           <p className="big">
             {far
               ? end < Infinity
-                ? `The whole area is ${times(end)}. That is the time of the last day.`
+                ? `The whole area is ${told(end)}. That is the time of the last day.`
                 : "The area grows beyond every bound. There is no last day."
               : end < Infinity
-                ? `It arrives at 0 at the time ${times(end)}.`
+                ? `It arrives at 0 after ${told(end)} units of time.`
                 : "The area is infinite. It comes nearer and nearer to 0, and never arrives."}
           </p>
           <div className="halves" role="img" aria-label={`The times of six steps, each a ${step}`}>
-            <p className="lab">How long each {step} takes</p>
+            <p className="lab">How long each {step} takes, rounded</p>
             {steps.map((s) => (
               <div key={s.said}>
                 <span>{s.said}</span>
@@ -67,7 +70,7 @@ export default function TwoEnds({ show = "far" }: { show?: "far" | "rest" }) {
               </div>
             ))}
           </div>
-          <p style={{ marginTop: 10 }}>{p === 1 ? `All take equally long, and there is no end of them.` : `Each takes ${dec(ratio, ratio < 0.995 || ratio > 1.005 ? 2 : 3)} times as long as the one before${ratio < 1 ? ", so all together they have a finite sum" : ""}.`}</p>
+          <p style={{ marginTop: 10 }}>{p === 1 ? `All take equally long, and there is no end of them.` : `Each takes ${Number.isInteger(p) ? dec(ratio) : `about ${dec(ratio, ratio < 0.995 || ratio > 1.005 ? 2 : 3)}`} times as long as the one before${ratio < 1 ? ", so all together they have a finite sum" : ""}.`}</p>
         </div>
       </div>
       {!far && (
@@ -75,7 +78,7 @@ export default function TwoEnds({ show = "far" }: { show?: "far" | "rest" }) {
           {p === 1
             ? "With the power 1 neither end can be reached: by x′ = x there is no last day, and by x′ = −x there is no arrival."
             : p > 1
-              ? `With the power ${dec(p, 1)} it is the other end that can be reached: by the law with the plus sign the last day comes at the time ${times(lastDay(p, a))}.`
+              ? `With the power ${dec(p, 1)} it is the other end that can be reached: by the law with the plus sign the last day comes after ${told(lastDay(p, a))} units of time.`
               : `With the power ${dec(p, 1)} the other end cannot be reached: by the law with the plus sign there is no last day.${p === 0.5 ? " This is the bucket, up to the unit of time." : ""}`}
         </p>
       )}

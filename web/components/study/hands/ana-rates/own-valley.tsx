@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { Choose, Grip, Scrub, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { CORNER, FLAT, THREAD, keepsTime, period, shaped, turn, type Valley } from "./valleys";
+import { CORNER, FLAT, THREAD, keepsTime, nears, period, shaped, stays, turn, type Valley } from "./valleys";
 import "./rates.css";
 
 /** A landscape of the reader's: its heights at −1 and at 1, and the second derivative at the bottom. */
@@ -43,6 +43,8 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
   const T = valley.bend ? (2 * Math.PI) / Math.sqrt(valley.bend) : null;
   const t = period(valley, h);
   const b = turn(valley, h);
+  const still = stays(valley, h);
+  const goal = nears(valley, h);
   const shape = (s: Partial<Shape>) => own.set({ left, right, bend, ...s, given: -1 });
   const far = (v: number) => own.set({ h: clamp(Math.round(v * 20) / 20, 0.05, FAR) });
   const side = (one: "left" | "right", v: number) => shape({ [one]: clamp(Math.round(v * 20) / 20, 0.1, 1.8) });
@@ -61,28 +63,28 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
   const offered = GIVEN.map((g, i) => ({ ...g, i })).filter((g) => show === "times" || !g.late);
   const part = T && t ? (t / T - 1) * 100 : 0;
   const compare = !T ? "" : Math.abs(part) < 0.05 ? "as long as the spring, as far as one can see here" : `${dec(Math.abs(part), 1)} percent ${part > 0 ? "longer" : "shorter"} than the spring`;
-  const times = all.flatMap(([a, p]) => (p === null ? [] : [[H(a), S(p)] as const]));
+  const times = all.map(([a, p]) => [H(a), p === null ? NaN : S(p)] as const);
   return (
     <>
       <p>
         {show === "spring"
           ? "Shape a valley with the two green points, and choose with the other one how far out the thing is let go. The dashed line is the spring at the bottom."
-          : "This is still your valley. The second picture shows the time of a swing for every distance at which the thing can be let go. The narrow swings stand on the left."}
+          : "This is still your valley. The second picture shows the time of a swing for sixty distances up to 1.8, joined by a line. The narrow swings stand on the left. Where the line leaves the picture at the top, a swing takes longer than 14. Where it is missing, the thing does not swing to and fro about 0."}
       </p>
       <Choose names={offered.map((g) => g.name)} at={offered.findIndex((g) => g.i === given)} on={(k) => own.set({ ...offered[k].shape, given: offered[k].i })} label="A valley to begin with" />
       <div className={show === "times" ? "duo duo--even" : "duo"}>
-        <svg ref={svg} viewBox="0 0 460 320" className="art art--square" role="img" aria-label="A valley with its lowest point at 0, and the place where the thing is let go">
+        <svg ref={svg} viewBox="0 0 460 320" className="art art--square" role="group" aria-label="A valley with a local minimum at 0, and the place where the thing is let go">
           {valley.bend ? <path className="beside beside--broken" d={line(ground.map(([x]) => [X(x), Y((valley.bend! * x * x) / 2)] as const), inside)} /> : null}
           <path className="law" d={line(ground.map(([x, v]) => [X(x), Y(v)] as const), inside)} />
           {b !== null && <path className="guide" d={`M${X(b).toFixed(1)} ${Y(valley.v(h)).toFixed(1)}H${X(h).toFixed(1)}`} />}
           {b !== null && <circle cx={X(b).toFixed(1)} cy={Y(valley.v(b)).toFixed(1)} r={5} className="weight" />}
           <path className="guide" d={`M${X(h).toFixed(1)} ${clamp(Y(valley.v(h)), 8, 300).toFixed(1)}V300`} />
-          <Grip svg={svg} x={X(-1)} y={Y(valley.v(-1))} now={left} kind="a" label="The height of the valley on the left" move={(_, y) => side("left", (FLOOR - y) / TALL)} nudge={(d) => side("left", valley.v(-1) + d / 20)} />
-          <Grip svg={svg} x={X(1)} y={Y(valley.v(1))} now={right} kind="a" label="The height of the valley on the right" move={(_, y) => side("right", (FLOOR - y) / TALL)} nudge={(d) => side("right", valley.v(1) + d / 20)} />
-          <Grip svg={svg} x={X(h)} y={300} now={h} kind="b" label="How far out the thing is let go" move={(x) => far((x - CX) / U)} nudge={(d) => far(h + d / 20)} />
+          <Grip svg={svg} x={X(-1)} y={Y(valley.v(-1))} now={left} min={0.1} max={1.8} kind="a" label="The height of the valley on the left" move={(_, y) => side("left", (FLOOR - y) / TALL)} nudge={(d) => side("left", valley.v(-1) + d / 20)} />
+          <Grip svg={svg} x={X(1)} y={Y(valley.v(1))} now={right} min={0.1} max={1.8} kind="a" label="The height of the valley on the right" move={(_, y) => side("right", (FLOOR - y) / TALL)} nudge={(d) => side("right", valley.v(1) + d / 20)} />
+          <Grip svg={svg} x={X(h)} y={300} now={h} min={0.05} max={FAR} kind="b" label="How far out the thing is let go" move={(x) => far((x - CX) / U)} nudge={(d) => far(h + d / 20)} />
         </svg>
         {show === "times" && (
-          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label="The time of a swing for each distance at which the thing is let go">
+          <svg viewBox="0 0 460 320" className="art art--square" role="img" aria-label={`The time of a swing for sixty distances at which the thing is let go. ${t === null ? `At ${short(h)} there is no swing.` : t > LONG ? `At ${short(h)} the time ${dec(t)} lies above the picture.` : ""}`}>
             <path className="axis" d={`M${H(0)} 20V${BOTTOM}H436`} />
             {[0, 5, 10].map((s) => (
               <text key={s} x={24} y={S(s) + 6}>
@@ -95,8 +97,18 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
               </text>
             ))}
             {T && T < LONG && <path className="beside beside--broken" d={`M${H(0)} ${S(T).toFixed(1)}H436`} />}
-            <path className="law" d={line(times, (q) => q[1] > 14)} />
-            {t !== null && t < LONG && <circle cx={H(h).toFixed(1)} cy={S(t).toFixed(1)} r={7} className="dot-b" />}
+            <svg x={0} y={10} width={460} height={300} viewBox="0 10 460 300" overflow="hidden">
+              <path className="law" d={line(times, (q) => !Number.isNaN(q[1]))} />
+            </svg>
+            {t !== null && t > LONG && (
+              <>
+                <path className="hop hop-b" d={`M${H(h).toFixed(1)} 62V34m-7 9l7 -9l7 9`} />
+                <text x={clamp(H(h), 70, 420)} y={86}>
+                  {dec(t)}
+                </text>
+              </>
+            )}
+            {t !== null && t <= LONG && <circle cx={H(h).toFixed(1)} cy={S(t).toFixed(1)} r={7} className="dot-b" />}
           </svg>
         )}
         <div className="duo__say" aria-live="polite" style={{ "--say": show === "spring" ? "15em" : "10em", gridColumn: show === "times" ? "1 / -1" : undefined } as React.CSSProperties}>
@@ -105,7 +117,7 @@ export default function OwnValley({ show = "spring" }: { show?: "spring" | "time
               The second derivative at the bottom is <Scrub value={bend} min={0.2} max={3} step={0.1} label="The second derivative at the bottom" show={(v) => dec(v, 1)} on={(v) => shape({ bend: Math.round(v * 10) / 10 })} />.
             </p>
           )}
-          <p className="big">{t === null ? `Let go at ${short(h)}, it does not swing about this lowest point.` : `Let go at ${short(h)}, it takes the time ${dec(t)} for one swing.`}</p>
+          <p className="big">{t === null ? `Let go at ${short(h)}, ${still ? "it stays there. The valley is level at this place." : goal !== null ? `it comes nearer and nearer to ${dec(goal)}, and never arrives.` : "it does not swing to and fro about 0."}` : `Let go at ${short(h)}, it takes the time ${dec(t)} for one swing.`}</p>
           {T ? (
             <p>
               {t !== null && `That is ${compare}, which takes ${dec(T)}. `}

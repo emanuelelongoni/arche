@@ -21,7 +21,8 @@ body: |-
   *Step 4.* At most $2T^2d$ further questions lower the degree. Choose as many disjoint sets $S$ as in the third step as possible, say $S_1,\ldots,S_k$. The sets $B_l\subseteq S_l$ of the third step are disjoint. At the input $z$ that has the answers so far and zeros at the other places each of them changes the value of $f$. So $k\le2T^2$ by part (a). Ask for all variables in $S_1,\ldots,S_k$. Every product with $d$ variables that occurs in $g$ has a variable in one of these sets, since $k$ was the largest possible number. So after the answers have been put in, no product with $d$ variables is left.
 
   *Step 5.* Part (b) holds. By [[ana.quantum.polynomials]] the degree is at most $2T$ at the beginning. Repeat the fourth step until the degree is $0$. Then the function that remains is constant, and its value is $f(x)$. The number of questions is at most
-  $$\sum_{d=1}^{2T}2T^2d=2T^2\cdot T(2T+1)=4T^4+2T^3.\qquad\blacksquare$$
+  $$\sum_{d=1}^{2T}2T^2d=2T^2\cdot T(2T+1)=4T^4+2T^3.$$
+  This is the bound in part (b). $\blacksquare$
 
   *Remarks*
 

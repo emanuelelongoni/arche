@@ -34,7 +34,7 @@ piles:
     marks: {purpose: estimate-noise, capability: apply, about: [prob.line.residual], needs: [], world: small data, load: 2,
       belief: Without a repeated measurement nothing can be said about the noise.}
     form: numbers
-    question: Estimate $\sigma^2$ from the residual, so that the estimate has the mean $\sigma^2$. The errors have the mean
+    question: Estimate $\sigma^2$ by the sum of the squares of the residual, divided by its number of degrees of freedom. The errors have the mean
       $0$ and the same variance $\sigma^2$, and any two are uncorrelated. The numbers are invented.
     rows:
     - 'one number was measured three times: $2, 4, 9$'
@@ -54,7 +54,7 @@ piles:
   title: What does one part say about the other?
   show: 2
   place: before "A quotient without an unknown"
-  note: '*First the angle, then the law.* Two sums of the same errors are uncorrelated if their lists of weights are perpendicular.
+  note: '*First the angle, then the law.* Let the errors have the same variance, and let any two be uncorrelated. Then two weighted sums of them are uncorrelated if their lists of weights are perpendicular.
     Whether they are independent is a second question, and the answer depends on the law of the errors.'
   items:
   - id: dev.prob.line.residual.three-angles/independent-parts
@@ -102,7 +102,7 @@ piles:
     - '0'
     explanation: The errors are $(1, 1)$, $(1, -1)$, $(-1, 1)$, $(-1, -1)$, all with the same chance. The average is right
       exactly for the two in the middle, and there the results differ. So the average and the difference of the results
-      are uncorrelated, but one tells whether the other is $0$.
+      are uncorrelated. Still, the error of the average is $0$ exactly if the results differ, and the difference is $0$ exactly if the average is wrong by $1$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbLineResidualThreeAngles2/Coins.lean
@@ -162,8 +162,7 @@ piles:
     answer:
     - 1
     explanation: The chance $0.95$ belongs to the method. If one repeats all six measurements, the interval will be another
-      one, and it contains $m$ with this chance. The model gives no chance to the statement that $m$ lies between the two
-      numbers $4$ and $10$. The single results scatter more than their average, and nothing says how many lie between $4$
+      one, and it contains $m$ with this chance. In this model $m$ is a fixed number and has no law, so the one interval from $4$ to $10$ either contains it or not. The single results scatter more than their average, and nothing says how many lie between $4$
       and $10$. And $m$ may lie outside.
     lean:
       status: certified

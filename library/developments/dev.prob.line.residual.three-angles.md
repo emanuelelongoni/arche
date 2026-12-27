@@ -25,12 +25,12 @@ $$183 - 180 = 3 = \varepsilon_1 + \varepsilon_2 + \varepsilon_3 .$$
 :::pause
 What is the mean of $(\varepsilon_1 + \varepsilon_2 + \varepsilon_3)^2$? Which estimate of $\sigma^2$ do you get from this?
 +++
-The sum has the weights $(1, 1, 1)$ and the variance $3\sigma^2$. So $\frac13(\varepsilon_1 + \varepsilon_2 + \varepsilon_3)^2$ has the mean $\sigma^2$. Here it is $\frac{9}{3} = 3$. The standard deviation of one measurement is then about $1.7$ degrees.
+The sum has the weights $(1, 1, 1)$ and the variance $3\sigma^2$. So $\frac13(\varepsilon_1 + \varepsilon_2 + \varepsilon_3)^2$ has the mean $\sigma^2$. Here it is $\frac{9}{3} = 3$. So we estimate the standard deviation of one measurement as $\sqrt3 \approx 1.7$ degrees.
 :::
 
-This is one single number, so the estimate is a poor one. But it is [right on average][^onaverage], and it needs nothing that we do not know.
+What we know of the errors does not tell us how far this estimate strays from $\sigma^2$. But it is [right on average][^onaverage], and it needs nothing that we do not know.
 
-[^onaverage]: If one measured many triangles with this instrument and averaged the estimates, the result would come close to $\sigma^2$, by the law of large numbers. The triangles need not be equal.
+[^onaverage]: Measure many triangles with this instrument, and let the three errors of one triangle be independent of those of the others and have the same joint law each time. Then the average of the estimates tends to $\sigma^2$, by the law of large numbers. The triangles need not be equal.
 
 Let us draw what happened. Subtract $60$ from each result, so that the true values have the sum $0$. The results become $Y = (1, -8, 10)$, a point in space. The true values are a point of the plane $W$ of all vectors with the sum $0$. The point $Y$ [does not lie in this plane][^plane]. Its shadow is $(0, -9, 9)$, and $(1, 1, 1)$ sticks out. The squared length of this vector is $3$, our estimate.
 
@@ -53,7 +53,7 @@ Test this with two measurements $Y_1$ and $Y_2$ of one length $m$. Let each erro
 $PY$ has the average as both entries. If the errors agree, the residual is $0$. If they differ, it is $(1, -1)$ or $(-1, 1)$, with the squared length $2$. The mean is $1$, and not $2$.
 :::
 
-The average has come closer to the two results than the truth is. It takes over the part of the noise that lies in $W$, and [only the rest is left][^rest].
+The point $PY$ is at most as far from $Y$ as the true point $(m, m)$ is, since it is the nearest point of $W$. The estimate takes over the part of the noise that lies in $W$, and [only the rest is left][^rest].
 
 [^rest]: ![rest]
   The noise $\varepsilon$ is split into a part in $W$, which the estimate takes over, and a part at right angles to it, which one can see.
@@ -62,7 +62,7 @@ Choose an orthonormal basis $u_1, \dots, u_{n-r}$ of the space perpendicular to 
 
 $$s^2 = \frac{\|Y - PY\|^2}{n - r} .$$
 
-For a plain average $W$ is a line, so one divides by $n - 1$. For a straight line through points one divides by $n - 2$.
+For a plain average $W$ is a line, so one divides by $n - 1$. For a straight line through $n > 2$ points, not all at the same place, one divides by $n - 2$.
 
 ::drills freedom
 
@@ -73,39 +73,39 @@ Here are five measurements that we shall keep. The numbers are invented. At the 
 [^five]: ![five]
   Five measured heights and their line. Is the slope real, or could a horizontal line have given such points?
 
-The slope is estimated with the variance $\frac{\sigma^2}{10}$, since the squares of the places have the sum $10$. We do not know $\sigma^2$, but we can put $s^2$ in its place. So the standard deviation of the slope is about $\sqrt{0.12} \approx 0.35$. Compared with it, the slope $0.8$ is large: it is $2.31$ times as large.
+The slope is estimated with the variance $\frac{\sigma^2}{10}$, since the places have the sum $0$ and their squares the sum $10$, so that the weights are the places divided by $10$. We do not know $\sigma^2$, but we can put $s^2$ in its place. So we estimate the standard deviation of the slope as $\sqrt{0.12} \approx 0.35$. Compared with it, the slope $0.8$ is large: it is $2.31$ times as large.
 
 But one has to be careful. We have used the same data twice, for the slope and for the noise. Could it be that a lucky estimate comes together with a small $s$?
 
 :::pause yes
 Take the two measurements with errors $\pm1$ again. You hear that the average is wrong by $1$. Does this tell you anything about the residual?
 +++
-If the average is wrong by $1$, both errors are $1$, or both are $-1$. So the residual is $0$. The part in $W$ and the part that sticks out are uncorrelated, and still one tells you everything about the other.
+If the average is wrong by $1$, both errors are $1$, or both are $-1$. So the residual is $0$. The part in $W$ and the part that sticks out are uncorrelated, and still the average, if it is wrong, tells you the whole residual. If it is right, it tells you the length of the residual.
 :::
 
 So right angles alone are not enough. We now suppose that the errors are [independent and normal][^normal]. Then $\frac1\sigma\varepsilon$ has the density
 
-[^normal]: A *standard normal* variable has the density $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$. An error is normal here if it is $\sigma$ times such a variable. The joint density of independent variables is the product of their densities.
+[^normal]: A *standard normal* variable has the density $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$. An error is normal here if it is $\sigma$ times such a variable, with $\sigma > 0$. The joint density of independent variables is the product of their densities.
 
 $$\frac{1}{(2\pi)^{n/2}}\,e^{-\frac12(x_1^2 + \dots + x_n^2)} = \frac{1}{(2\pi)^{n/2}}\,e^{-\frac12\|x\|^2} .$$
 
 Look at both sides. On the left stands a product, so the coordinates are independent. On the right there is only the length of $x$. *The density does not know which axes we have chosen.* So we may turn the axes: an orthogonal matrix keeps lengths and volumes. In the new axes the density has the same form, and so the new coordinates are again independent and standard normal.
 
-Now choose axes that suit the question. Take an orthonormal basis of $W$, and complete it by a basis of the space perpendicular to $W$. The part in $W$ uses the first coordinates, and the residual uses the others. So the two parts are independent.
+Now choose axes that suit the question. Take an orthonormal basis of $W$, and complete it by an orthonormal basis of the space perpendicular to $W$. The part in $W$ uses the first coordinates, and the residual uses the others. So the two parts are independent.
 
 :::atom prob.line.split | Perpendicular parts of a normal vector
 Let $Z$ have $n$ independent standard normal coordinates, and let $\mathbb{R}^n$ be the sum of subspaces that are perpendicular to each other. Then the orthogonal projections of $Z$ onto these subspaces are independent. In every orthonormal basis of a subspace the coordinates of its projection are again independent and standard normal.
 :::
 
-[Only normal errors][^only] have this property in every direction. For other errors the two parts are still uncorrelated, but nothing more is promised.
+This rested on a density that does not change under rotations. [Such a density is rare][^only] among independent errors. For other uncorrelated errors with the same variance the two parts are still uncorrelated, but nothing more is promised.
 
-[^only]: Among the laws for which the coordinates are independent and the law of the vector does not change under rotations, there are only the normal ones with the mean $0$, and the constant $0$. This is a theorem named after [Maxwell](/atom/prob.gaussian.maxwell).
+[^only]: Let $n \ge 2$. If the coordinates of a random vector are independent and its law does not change under any orthogonal change of the axes, then the coordinates are normal with the mean $0$ and the same variance, or all of them are $0$. This is a theorem named after [Maxwell](/atom/prob.gaussian.maxwell).
 
 ::drills two-parts
 
 ## A quotient without an unknown
 
-The slope is one case of an estimate with weights $a_0$ in $W$. Its error is $a_0^{\mathsf T}\varepsilon$, with the standard deviation $\sigma\|a_0\|$. So $Z = \frac{a_0^{\mathsf T}\varepsilon}{\sigma\|a_0\|}$ is standard normal. But we do not know $\sigma$, and use $s$:
+The slope is one case of an estimate with weights $a_0 \ne 0$ in $W$. Its error is $a_0^{\mathsf T}\varepsilon$, with the standard deviation $\sigma\|a_0\|$. So $Z = \frac{a_0^{\mathsf T}\varepsilon}{\sigma\|a_0\|}$ is standard normal. But we do not know $\sigma$, and use $s$:
 
 $$T = \frac{a_0^{\mathsf T}\varepsilon}{s\,\|a_0\|} = \frac{Z}{s/\sigma} .$$
 
@@ -117,9 +117,9 @@ It is called the *$t$ law* with $k$ degrees of freedom. William Gosset found it 
 |---|---|---|---|---|---|---|---|
 | $c$ | $12.71$ | $4.30$ | $3.18$ | $2.78$ | $2.23$ | $2.04$ | $1.96$ |
 
-For the slope we have $k = 3$. With the chance $0.95$, up to this small error, the error of the slope is at most $3.18 \cdot s\|a_0\| \approx 3.18 \cdot 0.35 \approx 1.1$. So we answer: *the slope lies between $-0.3$ and $1.9$*. The method, used with the exact number $c$, is right with the chance $0.95$, [whatever the true line and the true $\sigma$ are][^level].
+For the slope we have $k = 3$. With the chance $0.95$, up to this small error, the error of the slope is at most $3.18 \cdot s\|a_0\| \approx 3.18 \cdot 0.35 \approx 1.1$. So we answer with an interval of the level $0.95$, up to rounding: *from $-0.3$ to $1.9$*. The method, used with the exact number $c$, is right with the chance $0.95$, [whatever the true line and the true $\sigma$ are][^level].
 
-[^level]: The chance belongs to the method, before the data are there. For the one interval from $-0.3$ to $1.9$ the model contains no chance. The true slope either lies in it or not.
+[^level]: The chance belongs to the method, before the data are there. The true slope is a fixed number in this model and has no law. So the one interval from $-0.3$ to $1.9$ either contains it or not.
 
 So the slope could be $0$, although the points seem to rise. With $\sigma$ known one would take $1.96$. The rest is the price for not knowing it.
 
@@ -139,12 +139,14 @@ has the $t$ law with $n - r$ degrees of freedom, for every $\beta$ and every $\s
 
 ## Why the numbers in the table are larger
 
-On average $\frac{s^2}{\sigma^2}$ is $1$. Sometimes it is too small, and then $T$ becomes too large. Sometimes it is too large. Do the two not cancel?
+On average $\frac{s^2}{\sigma^2}$ is $1$. Sometimes it is smaller, and then $|T|$ becomes larger. Sometimes it is larger, and then $|T|$ becomes smaller. Do the two not cancel?
 
-They do not. For a fixed value $q$ of $\frac{s^2}{\sigma^2}$ the chance of $|T| \le c$ is $G(q) = P(|Z| \le c\sqrt q)$. The [graph of $G$ is bent downwards][^bent]. One loses more if $q$ is too small than one gains if $q$ is too large by the same amount. So the mean of $G$ is less than its value at the mean, $G(1)$.
+They do not. For a fixed value $q$ of $\frac{s^2}{\sigma^2}$ the chance of $|T| \le c$ is $G(q) = P(|Z| \le c\sqrt q)$. The [graph of $G$ is bent downwards][^bent]. So it lies [below its tangent][^tangent] at $q = 1$, except at the point $q = 1$ itself. The mean of $q$ is $1$, and at $1$ the tangent has the height $G(1)$. So the mean height of the tangent is $G(1)$, and the mean of $G$ is less, since $q$ is not constant.
 
 [^bent]: ![bent]
-  The chance that $T$ stays below $c$, for a given $q$. The dot halfway between two points of the graph lies below the graph.
+  The chance that $|T|$ is at most $c$, for a given $q$. The dot halfway between two points of the graph lies below the graph.
+
+[^tangent]: The slope of $G$ is $G'(q) = \frac{c}{\sqrt{2\pi q}}\,e^{-c^2q/2}$ for $q > 0$, and this decreases strictly when $q$ grows.
 
 :::atom prob.line.student | The price of not knowing the noise
 Let $T$ have the $t$ law with $k$ degrees of freedom, and let $Z$ be standard normal. For every $c > 0$
@@ -165,7 +167,7 @@ Let $W$ be a subspace of $\mathbb{R}^n$ of the dimension $r < n$, let $\mu \in W
 
 (b) If the errors have the mean $0$ and the same variance $\sigma^2$ and are uncorrelated, then $\|Y - PY\|^2$ has the mean $(n - r)\sigma^2$.
 
-(c) If the errors are independent and normal with the mean $0$ and the same variance $\sigma^2$, then $PY$ and $Y - PY$ are independent.
+(c) If the errors are independent and normal with the mean $0$ and the same variance $\sigma^2 > 0$, then $PY$ and $Y - PY$ are independent.
 +++ hint
 Choose an orthonormal basis of $W$, and complete it to one of $\mathbb{R}^n$.
 +++
@@ -194,11 +196,11 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write two-groups proof | Two groups
-In one group one has measured $3, 5, 7$, and in another one $8, 10, 12$. The numbers are invented. Suppose that all six results are independent and normal with the same unknown variance. Let the means be $m_1$ and $m_2$.
+In one group one has measured $3, 5, 7$, and in another one $8, 10, 12$. The numbers are invented. Suppose that all six results are independent and normal with the same unknown variance $\sigma^2 > 0$. Let the means be $m_1$ and $m_2$.
 
 (a) What is the space $W$, what is its dimension, and what is $PY$?
 
-(b) Find $s^2$, and an interval for $m_2 - m_1$ by a method that is right with the chance $0.95$.
+(b) Find $s^2$, and an interval for $m_2 - m_1$ by a method that is right with the chance $0.95$, up to the rounding of the table.
 
 (c) Somebody treats the two groups separately and uses only the second group for the noise in $m_2$. Which number of the table must be used then? What has one lost?
 +++ hint
@@ -212,15 +214,15 @@ Which vectors in $\mathbb{R}^6$ are constant on each group? What are the shortes
 :::
 
 :::write next-measurement proof | The next measurement
-Take the five heights $1, 3, 2, 5, 4$ at the places $-2, -1, 0, 1, 2$ with the line $y = 3 + 0.8x$ and $s^2 = 1.2$. The errors are independent and normal with the same variance. Now the height above the place $3$ is to be measured, with a new independent error of the same kind.
+Take the five heights $1, 3, 2, 5, 4$ at the places $-2, -1, 0, 1, 2$ with the line $y = 3 + 0.8x$ and $s^2 = 1.2$. The errors are independent and normal with the mean $0$ and the same variance $\sigma^2 > 0$. Now the height above the place $3$ is to be measured, with a new independent error of the same kind. The true line is supposed to hold there too.
 
 (a) What does the line say about the height above $3$? What is the variance of this estimate, as a multiple of $\sigma^2$?
 
 (b) Let $V$ be the new result. What is the variance of the difference between $V$ and the height of the fitted line?
 
-(c) Find an interval into which $V$ will fall, by a method that is right with the chance $0.95$.
+(c) Find an interval for $V$, by a method that is right with the chance $0.95$, up to the rounding of the table.
 
-(d) Suppose that one could measure at many places. Can the interval in (c) become as short as one likes? And that for the height of the true line?
+(d) Suppose that one measures $b$ times at each of the five places, always with independent errors of the same kind. Does the length of the interval in (c) tend to $0$ for $b \to \infty$? And that of the interval for the height of the true line above $3$?
 +++ hint
 Above $x$ the fitted height has the variance $\left(\frac15 + \frac{x^2}{10}\right)\sigma^2$.
 +++
@@ -230,7 +232,7 @@ Above $x$ the fitted height has the variance $\left(\frac15 + \frac{x^2}{10}\rig
 
 (c) The difference, divided by $\sigma\sqrt{2.1}$, is standard normal. It is independent of $s$, because it is made from $PY$ and the new error, and $s$ is made from the residual. So the quotient with $s$ has the $t$ law with $3$ degrees of freedom. The interval is $5.4 \pm 3.18 \cdot \sqrt{1.2 \cdot 2.1}$, about $5.4 \pm 5.0$.
 
-(d) The variance of the fitted height can be made as small as one likes. But the new error keeps the variance $\sigma^2$. So the interval for the true line can become short, and the one for a single new result cannot.
+(d) The variance of the fitted height is now $\frac{1.1\,\sigma^2}{b}$. For $b \to \infty$ the estimate $s$ tends to $\sigma$, and the number of the table to that of the normal law, about $1.96$. So the interval for the true line has a length that tends to $0$. For the difference between $V$ and the fitted height the variance is $\left(1 + \frac{1.1}{b}\right)\sigma^2$, since the new error keeps its variance. So the length of the interval for $V$ tends to about $2 \cdot 1.96\,\sigma$, and not to $0$. (With a small $s$ a single interval can be short by accident.)
 :::
 
 :::write counted-by-trace proof | Each result has a share
@@ -252,5 +254,5 @@ Let $P$ be the matrix of the orthogonal projection of $\mathbb{R}^n$ onto a subs
 
 (c) The residual is $(I - P)\varepsilon$, and $I - P$ is the projection onto the space perpendicular to $W$. Its $i$-th entry is a sum of the errors whose weights are the $i$-th row of $I - P$. As in (a) the squared length of this row is the diagonal entry $1 - h_i$.
 
-(d) Then the $i$-th entry of the residual is always $0$, and the fit passes through the $i$-th result, whatever it is. This happens for a line if all other places are equal: for the places $0, 0, 0, 4$ only the last result decides how high the line is above $4$. *Such a result cannot be checked by the others.*
+(d) Then the $i$-th entry of the residual is always $0$, and the fit passes through the $i$-th result, whatever it is. This happens for a line if all other places are equal and only this one is different: for the places $0, 0, 0, 4$ only the last result decides how high the line is above $4$. *Such a result cannot be checked by the others.*
 :::

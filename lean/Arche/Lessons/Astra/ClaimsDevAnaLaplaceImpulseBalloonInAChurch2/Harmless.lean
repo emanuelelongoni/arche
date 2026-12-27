@@ -133,12 +133,24 @@ lemma growing : ¬ Stable 0 (-1) := by
   · refine ⟨|A|+2,by positivity,?_⟩
     linarith [add_one_le_exp (|A|+2),exp_pos (-(|A|+2)),le_abs_self A]
 
-theorem certificate : Stable 1 1 ∧ ¬ Stable 0 1 ∧ ¬ Stable 0 (-1) ∧ Stable 3 2 := by
-  refine ⟨good _ _ (-p) (-q) ?_ ?_ ?_ ?_,resonance,growing,
-    good _ _ 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+theorem certificate : (Stable 1 1 ∧ ¬ Stable 0 1 ∧ ¬ Stable 0 (-1) ∧ Stable 3 2) ∧
+    ∀ z : ℂ, (z^2 + z + 1 = 0 ↔ z = p ∨ z = q) ∧
+      (z^2 + 1 = 0 ↔ z = Complex.I ∨ z = -Complex.I) ∧
+      (z^2 - 1 = 0 ↔ z = 1 ∨ z = -1) ∧
+      (z^2 + 3*z + 2 = 0 ↔ z = -1 ∨ z = -2) := by
+  refine ⟨⟨good _ _ (-p) (-q) ?_ ?_ ?_ ?_,resonance,growing,
+    good _ _ 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩,?_⟩
   · simpa using roots.2.2.1
   · simpa using roots.2.2.2
   · linear_combination -roots.1
   · simpa using roots.2.1
+  · intro z
+    have pair (r s : ℂ) : (z-r)*(z-s) = 0 ↔ z = r ∨ z = s := by
+      rw [mul_eq_zero,sub_eq_zero,sub_eq_zero]
+    refine ⟨?_,?_,?_,?_⟩
+    · rw [← pair,show z^2 + z + 1 = (z-p)*(z-q) by linear_combination z*roots.1 - roots.2.1]
+    · rw [← pair,show z^2 + 1 = (z-Complex.I)*(z- -Complex.I) by linear_combination Complex.I_sq]
+    · rw [← pair,show z^2 - 1 = (z-1)*(z- -1) by ring]
+    · rw [← pair,show z^2 + 3*z + 2 = (z- -1)*(z- -2) by ring]
 
 end Arche.Lessons.Astra.ClaimsDevAnaLaplaceImpulseBalloonInAChurch2.Harmless

@@ -52,4 +52,32 @@ theorem from_close_by (A : Set ℝ) (hm : MeasurableSet A) (hp : 0 < volume A) :
   obtain ⟨x,hx,h⟩ := ((ae_restrict_mem hm).and (density A)).exists
   exact ⟨x,hx,((show ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r from self_mem_nhdsWithin).and (h.eventually (lt_mem_nhds (by norm_num : (99:ℝ)/100 < 1)))).exists⟩
 
+/-- Even the bounds on open symmetric subintervals alone are impossible. -/
+theorem one_tenth : ¬ ∃ A : Set ℝ, MeasurableSet A ∧ A ⊆ Icc 0 1 ∧
+    ∀ x r : ℝ, 0 < r → Ioo (x-r) (x+r) ⊆ Icc 0 1 →
+      1/10 ≤ part A x r ∧ part A x r ≤ 9/10 := by
+  rintro ⟨A,hm,_,bounds⟩
+  have h : ∀ᵐ x ∂(volume : Measure ℝ),
+      Tendsto (part A x) (𝓝[>] 0) (𝓝 (A.indicator (fun _ => (1:ℝ)) x)) := by
+    filter_upwards [Besicovitch.ae_tendsto_measure_inter_div_of_measurableSet volume hm] with x hx
+    have ht := (ENNReal.tendsto_toReal (show A.indicator (1 : ℝ → ℝ≥0∞) x ≠ ∞ by
+      by_cases e : x ∈ A <;> simp [e])).comp hx
+    rw [show (A.indicator (1 : ℝ → ℝ≥0∞) x).toReal = A.indicator (fun _ => (1:ℝ)) x by
+      by_cases e : x ∈ A <;> simp [e]] at ht
+    apply ht.congr
+    intro r
+    simp only [Function.comp_apply,Real.closedBall_eq_Icc,ENNReal.toReal_div,part,Measure.real]
+    rw [measure_congr (ae_eq_set_inter (s := A) .rfl Ioo_ae_eq_Icc),
+      measure_congr Ioo_ae_eq_Icc]
+  have : NeZero (volume.restrict (Ioo (0:ℝ) 1)) := ⟨by simp [Real.volume_Ioo]⟩
+  obtain ⟨x,hx,lim⟩ := ((ae_restrict_mem (μ := volume)
+    (measurableSet_Ioo (a := (0:ℝ)) (b := 1))).and (ae_restrict_of_ae h)).exists
+  have ev : ∀ᶠ r in 𝓝[>] (0:ℝ), part A x r ∈ Icc (1/10) (9/10) := by
+    filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
+      (gt_mem_nhds hx.1),eventually_nhdsWithin_of_eventually_nhds
+      (gt_mem_nhds (sub_pos.mpr hx.2))] with r hr hrx hr1
+    exact bounds x r hr fun y hy => ⟨by linarith [hy.1],by linarith [hy.2]⟩
+  have hh := isClosed_Icc.mem_of_tendsto lim ev
+  by_cases e : x ∈ A <;> norm_num [e] at hh
+
 end Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass2.Density

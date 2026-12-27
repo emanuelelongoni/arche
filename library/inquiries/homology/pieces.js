@@ -196,7 +196,7 @@ export const pieces = {
         }
       }
       const all = n.every(Boolean), done = all && !cross && middle === w;
-      says.textContent = done ? "The rim runs once along the edge, and twice along the middle line." : n.every((x) => !x) ? "No square has been pressed. The rim is empty." : cross ? `The rim still runs across the band, along ${many(cross, "edge", "edges")}.` : "The rim does not run across the band any more.";
+      says.textContent = done ? "The rim runs once along the edge, and twice along the middle line." : n.every((x) => !x) ? "No square counts. The rim is empty." : cross ? `The rim still runs across the band, along ${many(cross, "edge", "edges")}.` : "The rim does not run across the band any more.";
     };
     box.append(says, buttons([["All against the clock", () => ((n = n.map(() => 1)), draw())], ["Empty", () => ((n = n.map(() => 0)), draw())]]));
     draw();

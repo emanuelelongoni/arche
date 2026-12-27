@@ -22,7 +22,7 @@ Nobody can touch a hole, but one can go round it. A thread laid round the straw 
 
 Lay a net over the cloth. It has *corners*, *edges* between them, and *faces*. A thread now runs along edges. We forget in which direction it runs and where it begins. We keep the edges that it uses an odd number of times, for out and back on the same edge is as good as nothing. What remains is a set of edges, and it has one property: *at each corner an even number of their ends meet*. (An edge that begins and ends in the same corner has two ends there.) We call such a set a **round**. It may consist of several closed threads, and the empty set is a round too.
 
-A **patch** is a set of faces. Go once round each of its faces, and count how often you use each edge. The **rim** of the patch consists of the edges that are used an odd number of times. An edge between two faces of the patch is used twice, and it does not count.
+A **patch** is a set of faces. Go once round each of its faces, and count how often you use each edge. The **rim** of the patch consists of the edges that are used an odd number of times. In a cloth an edge between two faces of the patch is used just twice, and it does not count.
 
 Two sets of edges can be *added*: what is in both of them vanishes. Two patches are added in the same way, and a face that is in both vanishes. So the sum of two rounds is a round, and the rim of a sum of patches is the sum of their rims.
 
@@ -84,11 +84,11 @@ The account has three entries. Let $p$ be the number of pieces that hang togethe
 :::try edge
 Add an edge between two corners that are there already. Show that either $p$ falls by $1$, or $h$ rises by $1$, and nothing else changes.
 +++ A hint
-Can the new edge belong to a round? In a net the number of corners at which an odd number of edges meet is even.
+Can the new edge belong to a round? Count at each corner the ends of edges. In a net the number of corners with an odd count is even.
 +++ Ours
-*The two corners lie in different pieces.* Then these become one, and $p$ falls by $1$. The new edge $e$ belongs to no round. For take away $e$ from such a round, and look only at the edges that lie in the one piece. There an odd number of edges meet at the end of $e$, and an even number at each other corner. But each edge has two ends, so the numbers at all corners have an even sum. This cannot be.
+*The two corners lie in different pieces.* Then these become one, and $p$ falls by $1$. The new edge $e$ belongs to no round. For take away $e$ from such a round, and look only at the edges that lie in the one piece. There an odd number of ends of edges meet at the end of $e$, and an even number at each other corner. But each edge has two ends, so these numbers have an even sum. This cannot be.
 
-*They lie in the same piece.* Then there is a way between them, and with $e$ it makes a round $r$. The new rounds are the old ones, and the old ones with $r$ added. So there are twice as many. The patches have not changed, and neither have the rims. So there are twice as many different rounds, and $h$ rises by $1$.
+*They lie in the same piece.* Then there is a way between them, and with $e$ it makes a round $r$. (If $e$ begins and ends in the same corner, $e$ alone is $r$.) The new rounds are the old ones, and the old ones with $r$ added. So there are twice as many. The patches have not changed, and neither have the rims. So there are twice as many different rounds, and $h$ rises by $1$.
 :::
 
 :::try face
@@ -365,13 +365,13 @@ What this says about holes is easy to picture. Two walls stand in a room, and a 
 
 ## Join it to a tip
 
-Choose a point $T$, the *tip*, and join each piece of a round to it: a segment $PQ$ gives the triangle $TPQ$, and a triangle $PQR$ the tetrahedron $TPQR$. All sides that contain $T$ cancel, since the round has no rim. So the round is the rim of what one gets. In the whole space, therefore, everything fills. The art is to choose the tip so that one misses certain points.
+Choose a point $T$, the *tip*, and join each piece of a round to it: a segment $PQ$ gives the triangle $TPQ$, and a triangle $PQR$ the tetrahedron $TPQR$. All sides that contain $T$ cancel, since the round has no rim. So the round is the rim of what one gets. In the whole space, therefore, every closed thread and every closed skin fills. (Points are different. A chain of points fills just when its numbers have the sum $0$, for otherwise something is left over at the tip.) The art is to choose the tip so that one misses certain points.
 
 *A closed thread fills outside each point $x$ that is not on it.* The triangle $TPQ$ misses $x$ if $T$ is not in the plane through $P$, $Q$ and $x$. If $x$ lies on the line $PQ$, but not between $P$ and $Q$, it is enough that $T$ is not on this line. So only finitely many planes and lines are forbidden, and they do not fill space.
 
 For a closed skin $S$ and a point $u$ that is not on it, choose the tip outside the planes of its triangles and outside the planes through $u$ and an edge. (If $u$ lies on the line of the edge, avoid this line.) Then $u$ lies on no side of a tetrahedron. Add up the numbers of the tetrahedra in which $u$ lies, with the sign $+$ or $-$ for the direction. The sum $n_u$ says how often $S$ **goes about** $u$. It does not depend on the tip. For go from $u$ along a ray that meets no edge, until you are outside of everything. In the end the sum is $0$. It changes only where the ray passes a triangle of the rim, that is, of $S$, by the number of this triangle, with a sign for the direction in which one passes. Between two tetrahedra it does not change, for there the common sides cancel. So $n_u$ can be read off from the ray and the skin alone.
 
-For the same reason $n_u$ changes in this way along *every* path, whenever the path passes through $S$, and nowhere else. The surface of a cube goes once about each point inside, and not at all about the points outside.
+For the same reason $n_u$ does not change as long as $u$ moves without meeting $S$. And if $u$ runs along finitely many segments that meet the triangles of $S$ only at inner points, never at a corner of the path and never lying along a triangle, it changes at each passage by the number of the triangle, with the sign for the direction. We shall count passages only along such paths. The surface of a cube goes once about each point inside, and not at all about the points outside.
 
 *If a closed skin goes $0$ times about each of finitely many points, it fills outside these points.* Join it to a tip as above. A point $u$ lies in some of the tetrahedra, and their numbers have the sum $0$. Cut a very small cube about $u$ out of each of them. Together one has cut out the cube $0$ times, so the rim is the same as before. And what is left avoids $u$ and can be cut into tetrahedra.
 
@@ -391,27 +391,29 @@ An arc has no hole, and it leaves none outside. A closed curve does.
 
 ## How often is a thread linked?
 
-Let $z$ and $c$ be two closed threads that do not meet. Fill $z$ in the whole space by a chain $s$, and choose the tip so that $c$ meets the triangles of $s$ only at inner points and never runs along one of them. Again only finitely many planes are forbidden. Now count how often $c$ passes through $s$, with a sign for the direction and with the numbers on the triangles and on $c$. This is the **linking number** $L(z, c)$.
+Let $z$ and $c$ be two closed threads that do not meet. Fill $z$ in the whole space by a chain $s$, and choose the tip so that $c$ meets the triangles of $s$ only at inner points and never runs along one of them. Again only finitely many planes are forbidden. Now count how often $c$ passes through $s$, with a sign for the direction and with the numbers on the triangles and on $c$. This is the **linking number** $L(z, c)$. If one adds two closed threads, on either side, the linking numbers are added too, for one can choose one tip that is good for all of them.
+
+We often want to *run along* a closed thread. A **closed way** is one that can be run through once, segment by segment. Every closed thread is a sum of closed ways, each multiplied by a number. For turn its segments so that all numbers are positive. Start along one of them. At each corner as much flows out as in, so one can go on, until one comes to a corner for the second time. Take away the closed way that one has found, multiplied by the smallest number on it. At least one segment disappears, and what is left is a closed thread again. After finitely many steps nothing is left. If the numbers were whole, all the factors are whole.
 
 :::piece link
 :::
 
 *Press a crossing to change which thread is above.* The number counts the crossings at which the violet thread runs above the gold one. It counts $+1$ if the gold thread, seen by somebody who runs along the violet one, passes from the left to the right, and $-1$ if it passes from the right to the left. Why is this the linking number? Let a curtain hang down from the violet thread, to a depth below both threads, and close it there by a floor. This is a filling. The gold thread passes through the curtain just where the violet one is above it, and it never reaches the floor.
 
-*The number does not depend on the choice of $s$.* Two fillings differ by a closed skin. Go once along $c$. The number of times that the skin goes about the place where one is changes with each passage, and in the end it is what it was at the beginning. So the passages add up to $0$.
+*The number does not depend on the choice of $s$.* Two fillings differ by a closed skin. By what we have just seen we may suppose that $c$ is a closed way. Go once along it. The number of times that the skin goes about the place where one is changes with each passage, and in the end it is what it was at the beginning. So the passages add up to $0$.
 
-*If $c$ is the rim of a chain $t$ that $z$ does not meet, then $L(z, c) = 0$.* For each point $x$ of $t$ there is a filling of $z$ that avoids $x$, and so it avoids a small ball about $x$. Finitely many of these balls cover $t$. Cut $t$ into triangles so small that each lies in one of them. Then for each small triangle there is a filling of $z$ that does not meet it at all, so its rim has the linking number $0$ with $z$. The sum of these rims is $c$.
+*If $c$ is the rim of a chain $t$ that $z$ does not meet, then $L(z, c) = 0$.* For each point $x$ of $t$ there is a filling of $z$ that avoids $x$, and so it avoids a small ball about $x$. Finitely many of these balls cover $t$. Cut $t$ into triangles so small that each lies in one of them. Then for each small triangle there is a filling of $z$ that does not meet it at all, so its rim has the linking number $0$ with $z$. The sum of these rims, each with the number of its triangle, is $c$.
 
-Now let $C$ be a wild closed curve that $z$ does not meet. Go once round it, in the order in which the curve itself runs, and note places so close to each other that the piece of $C$ between two neighbouring ones lies in a small ball that $z$ avoids. Join neighbouring places by segments. We call this a **fine polygon** for $C$, and its linking number with $z$ is $L(z, C)$. All fine polygons give the same number. For put more places in between. In each of the small balls a segment is replaced by a way with the same ends. Together with the segment it makes a closed thread in the ball, and this fills there, far from $z$. In the same way one may move each place a little. So we may always suppose that a fine polygon, too, meets the triangles of a given chain only at inner points and does not run along them: each new corner has to avoid only finitely many planes. If a part of $C$ avoids a chain, a polygon that is fine enough avoids it there as well.
+Now let $C$ be a wild closed curve that $z$ does not meet. Go once round it, in the order in which the curve itself runs, and note places so close to each other that the piece of $C$ between two neighbouring ones lies in a small ball that $z$ avoids. Join neighbouring places by segments. We call this a **fine polygon** for $C$, and its linking number with $z$ is $L(z, C)$. All fine polygons give the same number. For put more places in between. In each of the small balls a segment is replaced by a way with the same ends. Together with the segment it makes a closed thread in the ball, and this fills there, far from $z$. In the same way one may move each place a little. So we may always suppose that a fine polygon, too, meets the triangles of a given chain only at inner points and does not run along them: each new corner has to avoid only finitely many planes. If a part of $C$, with its two ends, avoids a chain, a polygon that is fine enough avoids it there as well.
 
 :::try circle
 Let $C$ be a closed curve in space that does not cross itself. Show that a closed thread $z$ outside $C$ with $L(z, C) = 0$ fills outside $C$. (Two arcs make a circle.)
 +++ A hint
 Let $C$ consist of the arcs $A$ and $B$ with the ends $u$ and $v$ in common. Then $z$ is the rim of a chain $a$ outside $A$ and of a chain $b$ outside $B$. How often does $a - b$ go about $u$, and how often about $v$?
 +++ Another hint
-Follow the arc $B$ from $u$ to $v$, and count its passages through $a - b$.
+Follow a fine polygon for the arc $B$ from $u$ to $v$, and count its passages through $a - b$.
 +++ Ours
-Let the skin $a - b$ go $n_u$ times about $u$ and $n_v$ times about $v$. Take a fine polygon for $C$ with corners at $u$ and at $v$, and follow the part that belongs to $B$, from $u$ to $v$. Each passage through the skin changes how often it goes about the point where one is. So the passages, with their signs, add up to $n_v - n_u$ or its opposite.
+Let the skin $a - b$ go $n_u$ times about $u$ and $n_v$ times about $v$. Take a fine polygon for $C$ with corners at $u$ and at $v$, which stay where they are, and follow the part that belongs to $B$, from $u$ to $v$. Each passage through the skin changes how often it goes about the point where one is. So the passages, with their signs, add up to $n_v - n_u$ or its opposite.
 
 But $B$ does not meet $b$, and neither does the polygon near it. So these are the passages through $a$. And $A$ does not meet $a$. So they are the passages of the whole polygon through $a$, and their sum is $L(z, C) = 0$. So $n_u = n_v = n$.
 
@@ -451,7 +453,7 @@ Two parts of the edge $C$ belong to $R_2$. In which directions does $C$ run thro
 +++ Ours
 Divide space into cubes, much smaller than the distance of $K_1$ and $K_2$. Take all cubes that $K_1$ meets, with the cubes that touch these. Let $S$ be the sum of the surfaces of all these cubes, where the squares between two of them cancel. It avoids $K_1$ and $K_2$, and it goes once about each point of $K_1$ and not about any point of $K_2$.
 
-Now $R_1 \cap R_2$ consists of $K_1$ and $K_2$, and $S$ avoids both. So we can cut $S$ into triangles so small that none meets both $R_1$ and $R_2$. Let $s$ be the sum of those that avoid $R_1$, and $w$ its rim. As before, $w$ avoids $R_1$ and $R_2$, that is, the whole band. And as before, $L(w, C)$ counts the passages through $S$ of those parts of $C$ that belong to $R_2$.
+Now $R_1 \cap R_2$ consists of $K_1$ and $K_2$, and $S$ avoids both. So we can cut $S$ into triangles so small that none meets both $R_1$ and $R_2$. Let $s$ be the sum of those that avoid $R_1$, and $w$ its rim. As before, $w$ avoids $R_1$ and $R_2$, that is, the whole band. And as before, $L(w, C)$ counts the passages through $S$ of those parts of a fine polygon for $C$ that belong to $R_2$. Let it have corners at the ends of $K_1$ and $K_2$.
 
 There are two such parts. As the band is twisted, the edge is one closed line that runs through the band twice in the same sense: along $R_1$ from $K_1$ to $K_2$, along $R_2$ from $K_2$ back to $K_1$, and then the same again on the other side. So both parts lead from $K_2$ to $K_1$, from outside to inside, and each contributes the same, $1$ or $-1$. Together this is $2$ or $-2$. If it is $-2$, turn $w$ round.
 :::
@@ -476,9 +478,9 @@ This chain has fractions on its segments. Cut them so that they meet only at the
 So the band crosses itself.
 :::
 
-It remains to find $p$. By the trick with the small cube there is a closed thread $z$, with whole numbers, that has the linking number $1$ or $-1$ with $C$. Move those of its corners that lie on the table a little away from it. Between the old thread and the new one lies a narrow strip that does not meet $C$, so the linking number stays the same. Now $z$ passes through the table at finitely many points $p_1, \dots, p_r$, none of them on $C$, and between two passages it runs only above or only below the table. Let $q$ be a point of the table far away. For each $p_i$ choose a way $a_i$ to $q$ under the table and a way $b_i$ over it.
+It remains to find $p$. By the trick with the small cube there is a closed thread $z$, with whole numbers, that has the linking number $1$ or $-1$ with $C$. Move those of its corners that lie on the table a little away from it. Between the old thread and the new one lies a narrow strip that does not meet $C$, so the linking number stays the same. Now divide $z$ into closed ways. One of them has an odd linking number with $C$, or the one of $z$ would be even. Let this one be $z$ from now on. It passes through the table finitely often, at the points $p_1, \dots, p_r$, one after the other and none of them on $C$, and between two passages it runs only above or only below the table. (It does pass through it. Otherwise join it to a tip on its own side, and its linking number is $0$.) Let $q$ be a point of the table far away. For each $p_i$ choose a way $a_i$ to $q$ under the table and a way $b_i$ over it.
 
-A piece of $z$ that runs above the table from $p_i$ to $p_j$ differs from $b_i - b_j$ by a closed thread. Join this thread to a tip above the table. What one gets meets the table at most in $p_i$, $p_j$ and $q$, so it does not meet $C$, and the linking number of this thread is $0$. The same is true below the table, with $a_i - a_j$. So one may put these ways in the place of all the pieces of $z$. Then $z$ becomes a sum of threads $b_i - a_i$ and $a_i - b_i$, one for each passage. If all their linking numbers were even, the one of $z$ would be even too. So one of the $p_i$ has an odd one. This is $p$.
+A piece of $z$ that runs above the table from $p_i$ to $p_j$ differs from $b_i - b_j$ by a closed thread. Join this thread to a tip above the table. What one gets meets the table at most in $p_i$, $p_j$ and $q$, so it does not meet $C$, and the linking number of this thread is $0$. The same is true below the table, with $a_i - a_j$. So one may put these ways in the place of all the pieces of $z$. Then $z$ becomes a sum of threads $b_i - a_i$ and $a_i - b_i$, one for each passage. If all their linking numbers were even, the one of $z$ would be even too, and it is odd. So one of the $p_i$ has an odd one. This is $p$.
 
 :::law No twisted band has its edge on a table
 Let a closed curve in the plane that does not cross itself be the edge of a Möbius band in space that lies otherwise on one side of the plane. Then the band crosses itself.
@@ -545,7 +547,7 @@ Choose a distance $t$. Join two points if they are at most $t$ apart, and fill e
 There is no need to choose the right $t$. One looks at all of them, and calls *short* what is probably an accident, and *long* what is probably meant. For this one must know which face fills which hole, and here the building up, one piece at a time, comes into its own.
 
 :::try bars
-Put in the pieces in the order in which they come, one at a time. When a face fills a hole, its rim was no rim before. Among all rounds that count as the same as this rim just before the face comes in, choose one whose last edge came in as early as possible. Show that this last edge is one that made a hole, and that two different faces never lead to the same edge.
+Count with even and odd again, and put in the pieces in the order in which they come, one at a time. When a face fills a hole, its rim was no rim before. Among all rounds that count as the same as this rim just before the face comes in, choose one whose last edge came in as early as possible. Show that this last edge is one that made a hole, and that two different faces never lead to the same edge.
 +++ A hint
 A round whose last edge is $e$ shows that $e$ closed something. For the second claim add the two rounds.
 +++ Ours
@@ -565,7 +567,7 @@ From $t = 1$ on the six sides are there, and they close a round. No triangle is 
 
 At $t = \sqrt3$ there are $12$ edges, all pairs but the three opposite ones. A triangle takes one point out of each opposite pair, so there are $8$. The account gives $6 - 12 + 8 = 2$. Each edge belongs to two triangles, and the whole is a closed surface: an octahedron. So $p = 1$, $c = 1$ and $h = 0$. The hole of the ring is filled, but six points in a plane enclose, as neighbours, a hollow ball.
 
-At $t = 2$ all $20$ triangles are there. Each round is a sum of triangles, so $h = 0$ again. The account gives $6 - 15 + 20 = 11 = 1 - 0 + c$, so $c = 10$. If one also puts in the solid tetrahedra, they fill all of these skins. For choose one of the points, $x$. To a skin add the rims of the tetrahedra that join $x$ to those of its triangles that do not contain $x$. Then only triangles with $x$ are left. But in a triangle $xyz$ no other one of them has the edge $yz$, so it would be in the rim. So nothing is left.
+At $t = 2$ all $20$ triangles are there. Each round is a sum of triangles, so $h = 0$ again. The account gives $6 - 15 + 20 = 11 = 1 - 0 + c$, so $c = 10$. All this is counted with even and odd. If one also puts in the solid tetrahedra, they fill all of these skins. For choose one of the points, $x$. To a skin add the rims of the tetrahedra that join $x$ to those of its triangles that do not contain $x$. Then only triangles with $x$ are left. But in a triangle $xyz$ no other one of them has the edge $yz$, so it would be in the rim. So nothing is left.
 :::
 
 # Your turn
@@ -598,7 +600,7 @@ Suppose that there is a skin. Divide it into the part that lies in the first bla
 +++ Ours
 Each of the blankets has $V - E + F = 1$, and what they have in common has $k$. So together they have $1 + 1 - k = 2 - k$. As $k \ge 1$, they are one piece, $p = 1$. So $h = 1 + c - (2 - k) = k - 1 + c$.
 
-There is no skin except the empty one. For let $q$ be one. Let $q_1$ be the part in the first blanket and $q_2$ the rest, in the second. As the sum has no rim, both have the same rim, and it lies in both blankets. It is a round in what they have in common, and that has no holes. So it is the rim of a patch $r$ in the common part. Then $q_1 + r$ is a skin of the first blanket, so it is empty, and $q_1 = r$. In the same way $q_2 = r$. So $q = r + r$ is empty, and $c = 0$.
+There is no skin except the empty one, if we count with even and odd. For let $q$ be one. Let $q_1$ be the part in the first blanket and $q_2$ the rest, in the second. As the sum has no rim, both have the same rim, and it lies in both blankets. It is a round in what they have in common, and that has no holes. So it is the rim of a patch $r$ in the common part. Then $q_1 + r$ is a skin of the first blanket, so it is empty, and $q_1 = r$. In the same way $q_2 = r$. So $q = r + r$ is empty, and $c = 0$.
 
 So there are $k - 1$ holes. Two strips that meet at both ends make a ring, and with three places where they meet there are two holes.
 :::
@@ -639,9 +641,9 @@ The shape made of numbers was studied by Anders Björner. Its alternating sum is
 :::ours
 **Our answer.** A hole is a round that is not a rim. One cannot point at it, but one can go round it, and two rounds go about the same if they differ only by the rim of something. How many holes there are is the number of rounds that are independent of each other in this sense. So a hole is no thing, and no place either. It is what is left when from all that closes one takes away all that is filled.
 
-For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a face, changes exactly one entry of the account, by one. It is enough to have a list that says which corners belong to each edge, and which edges to each face. A map is not needed.
+For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a face, changes exactly one entry of the account, by one. It is enough to have a list that says for each edge where it begins and ends, and for each face how often its rim runs through each edge, forwards and backwards. A map is not needed.
 
-One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. Both ways give the same number, if one counts with the same kind of numbers.
+One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. With fractions both ways give the same number.
 
 It depends on what one counts with. There are holes that vanish if one goes round twice, and whoever admits fractions does not see them. That is no defect. Because a band leaves something over for one kind of numbers and not for the other, it has no room above a table. And what the count forgets, the order of the steps and the size of the hole, can be kept if one does not add, or if one watches the holes come and go.
 :::
@@ -650,7 +652,7 @@ It depends on what one counts with. There are holes that vanish if one goes roun
 - Why a straw has one hole and a shirt three
 - An account in which each edge joins or makes a hole, and each face fills one or closes a skin
 - How sensors without a map can prove that a forest is watched
-- Why results split in one way into heights and a round
+- Why results split in just one way into differences of heights and a round
 - A hole that vanishes when one goes round it twice
 - Why no twisted band stands over a table with its edge on it, with a proof that also holds for wild bands
 - Two things with the same holes that are different, and holes with a beginning and an end

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "count-the-generators" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.rank.one-equals-two/checks/
 mathematics: dev.alg.laws.rank.one-equals-two/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -25,6 +26,11 @@ Now take other laws in the place of the group laws, whatever you like, and let t
 ## Count the maps
 
 Let a class of algebras be described by laws, and let $F(n)$ be its free algebra on $n$ generators. Suppose that a *finite* algebra $A$ with at least two elements belongs to the class, with $c$ elements. The homomorphisms from $F(n)$ to $A$ correspond to the ways of giving a value in $A$ to each generator. So there are $c^n$ of them. For $c \ge 2$ the numbers $1, c, c^2, c^3, \dots$ are all different.
+
+:::aloud
+$F(n)$ | F of n
+$c^n$ | c to the n
+:::
 
 :::atom alg.laws.rank | How many free generators?
 Let a class of algebras be described by laws, and let it contain a finite algebra with at least two elements. If the free algebras on the sets $X$ and $Y$ are isomorphic, then $X$ and $Y$ have the same number of elements.
@@ -87,6 +93,8 @@ In the class of the algebras with $m$, $l$, $r$ and the three laws the free alge
 :::
 
 And one can go on. Unpack $r(z)$, and $F$ is free on the three elements $l(z)$, $l(r(z))$ and $r(r(z))$. In the same way one generator among several can be replaced by two. So all free algebras on $1, 2, 3, \dots$ generators are isomorphic.
+
+::live alg-laws/parcels
 
 Where did the count go? It is not wrong. If an algebra $A$ of the class has $c$ elements, there are $c$ homomorphisms from $F$ if one counts with one generator, and $c^2$ if one counts with two. Both are right, because $c = c^2$. For a finite $c$ this holds only for $0$ and $1$.
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "once-for-all" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.first.once-for-all/checks/
 mathematics: dev.alg.structures.first.once-for-all/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -26,6 +27,12 @@ Whoever divides a group by the kernel of a homomorphism gets a copy of the image
 ## As many heaps as values
 
 Let $f : A \to B$ be a homomorphism between two algebras with the same keys. Put two elements of $A$ into one heap if $f$ gives them the same value. This relation is the [kernel][^kernel] of $f$. So there is one heap for each value that occurs, and no other. Send the heap of $a$ to the value $f(a)$. This matches the heaps with the values, one to one.
+
+:::aloud
+$\ker f$ | the kernel of f
+$A/{\ker f}$ | A modulo the kernel of f
+$\bar f$ | f bar
+:::
 
 [^kernel]: The *kernel* of $f$ is the relation $f(a) = f(b)$. It is a *congruence*: if the arguments of a key are exchanged for related ones, the result is exchanged for a related one. So one can calculate with its classes. In a group the class of $e$ is what one usually calls the kernel, and it knows all other classes. [More about congruences](/read/dev.alg.structures.quotient.what-one-may-forget).
 
@@ -55,6 +62,8 @@ Look back at the proof and search for a law. Did we need brackets that can be mo
 :::
 
 ::drills over
+
+::live alg-structures/by-value
 
 ## Maps out of a quotient
 
@@ -113,6 +122,11 @@ Let $\alpha$ be a congruence on $A$, and let $B$ be only a part of $A$, a subalg
 
 In general let $B^\alpha$ be the union of all heaps that $B$ touches. It is a subalgebra too, as we shall see. Restrict the projection $\pi$, which sends each $a$ to its heap, once to $B$ and once to $B^\alpha$. Both have the same image: the touched heaps. The first theorem says that $B$, divided by the relation $\alpha$ inside $B$, is this image, and that $B^\alpha$, divided in the same way, is this image too.
 
+:::aloud
+$B^\alpha$ | B upper alpha
+$\alpha|_B$ | alpha restricted to B
+:::
+
 :::atom alg.structures.second | A subalgebra and a congruence
 Let $B$ be a subalgebra of $A$ and $\alpha$ a congruence on $A$. The union $B^\alpha$ of all classes that meet $B$ is a subalgebra. Write $\alpha|_B$ and $\alpha|_{B^\alpha}$ for the relation $\alpha$ between elements of $B$ and of $B^\alpha$. Then
 
@@ -130,6 +144,8 @@ The image $\pi(B)$ is a subalgebra of $A/\alpha$. And $B^\alpha$ consists of all
 For groups let $\alpha$ relate the elements of the same coset of a normal subgroup $N$, and let $B$ be a subgroup $H$. The touched heaps are the cosets $hN$, and together they make up the set $HN$ of all products. Inside $H$ the class of $e$ is $H \cap N$. So we read [the second theorem for groups](/read/dev.grp.homs.isomorphism-theorems.second-and-third): $H/(H \cap N) \cong HN/N$. The strange group $HN$ is the union of the touched heaps, no more.
 
 ::drills part
+
+::live alg-structures/touched
 
 ## Dividing twice
 

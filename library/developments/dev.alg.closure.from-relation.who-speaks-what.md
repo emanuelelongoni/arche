@@ -5,6 +5,7 @@ status: draft
 commission: the reading "fits-all-of-these" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.from-relation.who-speaks-what/checks/
 mathematics: dev.alg.closure.from-relation.who-speaks-what/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -22,6 +23,8 @@ Ada and Ben want to talk. Which languages do *both* speak? English and French. A
 
 Now ask again. Which languages do Ada, Ben and Eva all speak? English and French. The question has gone there, back, and there again, and it stands still.
 
+::live alg-closure/languages
+
 [^table]: ![table]
   The same table as a picture. Rows: Ada, Ben, Cem, Dora, Eva. Columns: English, French, German, Italian, Spanish.
 
@@ -32,6 +35,12 @@ Is this always so? Begin with any group of people and any table, ask for the lan
 ## There and back
 
 Let $X$ and $Y$ be two sets, and let a table say which $x$ in $X$ *fits* which $y$ in $Y$. For $A \subseteq X$ let $\rho(A)$ be the set of all $y$ such that *every* $x$ in $A$ fits $y$. For $B \subseteq Y$ let $\lambda(B)$ be the set of all $x$ that fit *every* $y$ in $B$. ($\rho$ leads to the right, $\lambda$ to the left.)
+
+:::aloud
+$\rho(A)$ | rho of A
+$\lambda(B)$ | lambda of B
+$\lambda\rho$ | lambda rho
+:::
 
 When more people join a group, it never gains a common language. So both maps turn inclusion round: from $A \subseteq A'$ follows $\rho(A) \supseteq \rho(A')$.
 

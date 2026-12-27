@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-follows" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.derivation.rock-scissors-paper/checks/
 mathematics: dev.alg.laws.derivation.rock-scissors-paper/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -50,6 +51,10 @@ Let $E$ be a set of identities. An identity $t \approx t'$ is *derivable* from $
 Derivability is the smallest congruence on the algebra of terms that contains $E$ and in which one may insert terms: if $t \approx t'$ is derivable, then so is every identity that arises from it by inserting terms for the variables.
 :::
 
+:::aloud
+$t\approx t'$ | t approx t prime
+:::
+
 Remember the test for [congruences](/read/dev.alg.structures.quotient.what-one-may-forget): it is enough to change one place at a time. A chain does nothing else. It can be walked in both directions, two chains can be joined, and if one inserts terms everywhere in a chain, it is still a chain.
 
 Note that a derivation is a matter of writing. It does not mention a single algebra.
@@ -73,6 +78,8 @@ Even the other usual laws of lattices do not give it. On $\{0, 1\}$ let $x \wedg
 Silly algebras are often the best. An operation that returns one of its arguments, one that returns always the same element, or a table with two or three elements refutes a great many things that do not follow.
 
 ::drills refute
+
+::live alg-laws/own-table
 
 ## There is no third case
 

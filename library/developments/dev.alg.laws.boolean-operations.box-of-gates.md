@@ -5,6 +5,7 @@ status: draft
 commission: the reading "compose-from-few" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.boolean-operations.box-of-gates/checks/
 mathematics: dev.alg.laws.boolean-operations.box-of-gates/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -50,6 +51,8 @@ A set of operations on one set that contains all projections and all that can be
 
 ::drills respect
 
+::live alg-laws/own-wish
+
 ## One gate is enough
 
 Let us add a third kind of gate, "not", which turns $x$ into $1 - x$. And let there be at least one switch. What can we build now? *Everything.*
@@ -69,7 +72,13 @@ One case is missing. Which, and what do you do?
 If the lamp shall never burn, there is no such position, and nothing to connect. Then $x_1 \wedge (\text{not } x_1)$ will do.
 :::
 
+::live alg-laws/own-wish show=all
+
 And now throw all these gates away and take only one new kind, "not both", $x \mid y = 1 - xy$. It gives
+
+:::aloud
+$x\mid y$ | x stroke y
+:::
 
 $$\begin{aligned} x \mid x &= \text{not } x , \\ \text{not } (x \mid y) &= x \wedge y , \\ (\text{not } x) \mid (\text{not } y) &= x \vee y . \end{aligned}$$
 

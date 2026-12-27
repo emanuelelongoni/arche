@@ -5,6 +5,7 @@ status: draft
 commission: the reading "laws-and-models" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.models-laws.two-lists/checks/
 mathematics: dev.alg.closure.models-laws.two-lists/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -38,6 +39,8 @@ So the first one is right. The eleven pages contain nothing that does not follow
 
 ::drills list
 
+::live alg-closure/own-law
+
 ## Two questions that answer each other
 
 Now fix the operations of our algebras, that is, the [signature][^signature], and an infinite set $X$ of variables. There is a [table of what fits what][^fits]: on one side the algebras, on the other the laws, and an algebra fits a law if the law holds in it. So we have two questions.
@@ -48,6 +51,11 @@ Now fix the operations of our algebras, that is, the [signature][^signature], an
 
 - Given some algebras $\mathcal K$, which laws hold in all of them? Call them $\operatorname{Id}(\mathcal K)$.
 - Given some laws $E$, which algebras satisfy all of them? Call them $\operatorname{Mod}(E)$, the *models* of $E$.
+
+:::aloud
+$\operatorname{Id}(\mathcal K)$ | the identities of K
+$\operatorname{Mod}(E)$ | the models of E
+:::
 
 More laws never have more models, and more algebras never have more laws in common. Go there and back, and you get two closures. From laws to models to laws: *which laws hold in all models of $E$?* From algebras to laws to algebras: *which algebras satisfy all that is true in $\mathcal K$?*
 
@@ -102,6 +110,8 @@ And if one begins with the smaller group $\mathbb{Z}/2$? There $2x = 0$ holds as
 Notice what we have here. Four rotations of a square know a whole class of groups, some of them infinite, like the product of infinitely many copies. And three lines know the same class.
 
 ::drills small
+
+::live alg-closure/own-law show=models
 
 ## What to take with you
 

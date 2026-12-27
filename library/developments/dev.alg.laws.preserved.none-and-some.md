@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-a-law-survives" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.preserved.none-and-some/checks/
 mathematics: dev.alg.laws.preserved.none-and-some/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -13,6 +14,8 @@ A shepherd cannot count. He knows two words for the size of a flock: *none* and 
 His arithmetic is not bad. $x + y = y + x$ is true for him, and $x + 0 = x$, if $0$ is his "none". It does not matter how he sets the brackets. One would think that all our rules hold for him too, only with fewer numbers.
 
 One evening two flocks come home, and each is joined by a flock of the same size $z$. Afterwards the two are equally large. We conclude that they were equally large before: from $x + z = y + z$ follows $x = y$. The shepherd concludes the same, and he can be wrong. *None* and some is some, and *some* and some is some.
+
+::live alg-laws/shepherd
 
 :::write guess line
 The order and the brackets do not matter for him either. But this rule has not survived his ignorance. What distinguishes it from the others? Guess.
@@ -26,6 +29,10 @@ The shepherd's numbers are an *image* of ours. The [map][^fold] that sends $0$ t
   The numbers $0, 1, 2, \dots$, folded onto "none" and "some".
 
 Now let us say what we mean by a law. In $x + y = y + x$ there are two [terms][^terms], and the claim is that they have the same value, whatever one puts in for the variables.
+
+:::aloud
+$t\approx t'$ | t approx t prime
+:::
 
 [^terms]: A *term* is a formula built from variables and the symbols of the operations. It gets a value in an algebra as soon as each variable has one. [More about terms](/read/dev.alg.laws.unique-reading.open-places).
 

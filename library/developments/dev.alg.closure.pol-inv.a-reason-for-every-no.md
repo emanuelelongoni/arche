@@ -5,6 +5,7 @@ status: draft
 commission: the reading "operations-and-relations" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.pol-inv.a-reason-for-every-no/checks/
 mathematics: dev.alg.closure.pol-inv.a-reason-for-every-no/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -25,6 +26,11 @@ Is there always such a reason? Or can it happen that an operation cannot be buil
 The reason for "and" and "or" can be said with pairs. Let $\le$ be the set of the three pairs $(0,0)$, $(0,1)$ and $(1,1)$. Write two of these pairs as rows, one below the other, and apply $\wedge$ in each column. The new row is again one of the three. The same is true for $\vee$. But apply "not" to the row $(0, 1)$, and you get $(1, 0)$, and this is none of them.
 
 So a *reason* will be a set of rows. The rows may have two entries, or three, or a hundred.
+
+:::aloud
+$\varrho$ | rho
+$|A|^n$ | the number of elements of A, to the n
+:::
 
 :::atom alg.closure.invariant | An operation preserves a relation
 Let $A$ be a set. A *relation with $k$ places* on $A$ is a set $\varrho$ of rows $(a_1, \dots, a_k)$ of elements of $A$.
@@ -88,6 +94,8 @@ So [operations and relations][^table] are in the same position as people and lan
 [^table]: From a table of what fits what one gets two maps, and going there and back is a closure. [More about such tables](/read/dev.alg.closure.from-relation.who-speaks-what).
 
 ::drills reason
+
+::live alg-closure/own-gates
 
 ## On an infinite set one can be deceived
 

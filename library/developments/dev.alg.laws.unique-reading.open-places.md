@@ -5,6 +5,7 @@ status: draft
 commission: the reading "words-with-values" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.unique-reading.open-places/checks/
 mathematics: dev.alg.laws.unique-reading.open-places/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -63,6 +64,8 @@ The same cuts show the converse. Let a word have the numbers that the theorem de
 
 ::drills open
 
+::live alg-laws/calculator
+
 A small consequence: *no term is the beginning of another one.* For at the end of the first no place is open, and in a longer term there would still be an open place before the next symbol. This is why the machine needs no key "$=$". Telephone numbers need the same rule if a call is to begin at the last digit. Where they do not obey it, the exchange has to wait a little, to see whether another digit comes. In $2 + 3$ it does not hold. Already $2$ is a formula, and one never knows whether more will come.
 
 ## One value
@@ -75,6 +78,11 @@ A term is a word. How does it get a value? Draw it as a [tree][^trees], with the
 This works because each term can be read in only one way. The value of $s t_1 \cdots t_n$ is $s$ applied to the values of $t_1, \dots, t_n$, and there is only one choice of $s$ and of the $t_i$. So we have said for every term what its value is, and never twice. One calls this *recursion*.
 
 Now notice something simple. The terms themselves form an algebra $T(X)$. Its keys do nothing but write: the key $s$, applied to the terms $t_1, \dots, t_n$, writes the term $s t_1 \cdots t_n$. Then the rule for the value says
+
+:::aloud
+$T(X)$ | T of X
+$t(a)$ | t at a
+:::
 
 $$\begin{aligned} &\text{value of } s(t_1, \dots, t_n) \\ &= s(\text{value of } t_1, \dots, \text{value of } t_n) . \end{aligned}$$
 
@@ -94,6 +102,8 @@ You need not evaluate in numbers. The algebra $A$ is yours to choose, and this i
 
 ::drills value
 
+::live alg-laws/calculator show=values
+
 ## What given elements can reach
 
 Give yourself some elements $S$ of an algebra $A$. Which elements can be made from them with the keys? There are two answers.
@@ -101,6 +111,10 @@ Give yourself some elements $S$ of an algebra $A$. Which elements can be made fr
 *From inside.* Press keys on elements of $S$, then on the results, and so on. An element is reached if it is the value of some term at elements of $S$.
 
 *From outside.* Take the smallest subalgebra that contains $S$. It is what all subalgebras that contain $S$ have in common.
+
+:::aloud
+$\langle S\rangle$ | S in angle brackets
+:::
 
 The first answer builds, and the second one cuts away. The second is short, but it does not show a single element. For groups and for [vector spaces](/read/dev.lin.spaces.span.what-is-reached) you may know both.
 

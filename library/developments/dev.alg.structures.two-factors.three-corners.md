@@ -5,6 +5,7 @@ status: draft
 commission: the reading "two-quotients" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.two-factors.three-corners/checks/
 mathematics: dev.alg.structures.two-factors.three-corners/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -31,6 +32,10 @@ The places themselves can calculate. Two places are added by adding their rows a
 
 Nothing here depends on there being only two relations, or on where the maps come from.
 
+:::aloud
+$A/\alpha\times A/\beta$ | A modulo alpha, times A modulo beta
+:::
+
 :::atom alg.structures.product | Maps into a product
 Let $A_i$ be algebras with the same keys, one for each $i$ in some set, and let $C$ be another one. For any homomorphisms $f_i : C \to A_i$ there is exactly one homomorphism $f$ from $C$ to the product of the $A_i$ whose components are the $f_i$.
 
@@ -45,6 +50,11 @@ Back to the table. We want two things of it.
 - **No place is empty.** Take any row and any column. The row is the row of some $a$, and the column is the column of some $c$. We need an element $b$ in the row of $a$ and in the column of $c$. So one goes from $a$ along its row to $b$, and from there along a column to $c$.
 
 Write $\alpha \circ \beta$ for the relation "first [one step][^order] of $\alpha$, then one step of $\beta$".
+
+:::aloud
+$\alpha\cap\beta$ | alpha intersected with beta
+$\alpha\circ\beta$ | alpha and then beta
+:::
 
 [^order]: We read from left to right: $a$ is related to $c$ by $\alpha \circ \beta$ if there is a $b$ with $a \mathrel\alpha b \mathrel\beta c$. For maps one usually reads $g \circ f$ from right to left.
 
@@ -65,6 +75,8 @@ No. Let there be $n$ elements and $n$ places. If no place holds two elements, th
 :::
 
 ::drills table
+
+::live alg-structures/two-remainders
 
 ## What stands at a given place?
 
@@ -119,6 +131,8 @@ Take $d = a b^{-1} c$. To find its row, exchange $a$ for $b$, which stands in th
 :::
 
 [In a group three corners give the fourth.][^fourth] The laws of a group are used only to leave out $b b^{-1}$ and $b^{-1} b$. So a step along a row followed by one along a column can be replaced by a step along a column followed by one along a row. Read both ways backwards, and you have the exchange in the other direction. For the relations this says $\alpha \circ \beta = \beta \circ \alpha$. One says that the two *permute*.
+
+::live alg-structures/two-remainders show=corner
 
 [^fourth]: ![fourth]
   The way from $a$ over $b$ to $c$, and in red the way over the fourth corner.

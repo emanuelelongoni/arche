@@ -5,6 +5,7 @@ status: draft
 commission: the reading "best-answer" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.adjoint-exists.how-many-coffees/checks/
 mathematics: dev.alg.closure.adjoint-exists.how-many-coffees/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -43,7 +44,13 @@ This is a [Galois connection](/read/dev.alg.closure.from-relation.who-speaks-wha
 
 For the coffees, $3x \le y$ holds exactly when $x \le \lfloor \frac{y}{3} \rfloor$, where $\lfloor \ \rfloor$ means rounding down. *To divide by $3$ and round down is the best answer to multiplying by $3$.*
 
+:::aloud
+$\lfloor r\rfloor$ | the floor of r
+:::
+
 ::drills answer
+
+::live alg-closure/coffee
 
 ## What a map must respect
 
@@ -87,6 +94,11 @@ There is none. $\sqrt2$ is no fraction, and between each fraction below $\sqrt2$
 
 *Images.* Let $h : X \to Y$ be a map between sets. For $A \subseteq X$ let $h(A)$ be its image, and ask: which is the largest $A$ whose image lies in $B$? It is the inverse image:
 
+:::aloud
+$h(A)$ | h of A
+$h^{-1}(B)$ | h inverse of B
+:::
+
 $$h(A) \subseteq B \quad \text{exactly when} \quad A \subseteq h^{-1}(B) .$$
 
 So the image is a lower adjoint, and therefore $h(A \cup A') = h(A) \cup h(A')$. We need not check this. For $\cap$ it can fail, and nobody had promised it: if $h(1) = h(2)$, take $\{1\}$ and $\{2\}$.
@@ -107,6 +119,8 @@ So the inverse image [stands in the middle][^middle]. It is the best answer to o
 *If ... then.* Fix two sets $A, B \subseteq X$. Which is the largest $C \subseteq X$ such that $C \cap A \subseteq B$? An element outside $A$ does no harm, and an element of $A$ must lie in $B$. So $C$ consists of the $x$ for which this is true: *if $x$ is in $A$, then $x$ is in $B$.* "If $A$, then $B$" is a best answer as well: it is the weakest condition that gives $B$ together with $A$.
 
 ::drills known
+
+::live alg-closure/middle
 
 ## What to take with you
 

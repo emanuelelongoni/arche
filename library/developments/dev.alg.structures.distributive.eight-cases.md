@@ -5,6 +5,7 @@ status: draft
 commission: the reading "smallest-pieces" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.distributive.eight-cases/checks/
 mathematics: dev.alg.structures.distributive.eight-cases/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -17,6 +18,8 @@ Is it always so? For all positive whole numbers $a$, $b$, $c$,
 $$\begin{aligned} & \operatorname{lcm}\big(\gcd(a, b), \gcd(b, c), \gcd(c, a)\big) \\ &\quad = \gcd\big(\operatorname{lcm}(a, b), \operatorname{lcm}(b, c), \operatorname{lcm}(c, a)\big) . \end{aligned}$$
 
 This is true, and to prove it for all numbers one has to try only *eight* cases. In them $a$, $b$ and $c$ are $0$ or $1$. The greatest common divisor is replaced by the smaller of two numbers, and the least common multiple by the larger. [Here they are.][^eight]
+
+::live alg-structures/windows
 
 [^eight]: ![eight]
   Each column is one case, and a dark dot is $1$. Below stands the left side, and under it the right side. Both say what the majority of $a$, $b$, $c$ says.
@@ -101,6 +104,11 @@ The congruences on $A/\alpha$ [come from the congruences on $A$ that contain $\a
 
 It remains to find the pieces for the greatest common divisor and the least common multiple. These are the two keys of a [lattice][^lattice], $\wedge$ and $\vee$. In this lattice each of them can be distributed over the other,
 
+:::aloud
+$x\wedge(y\vee z)$ | x meet, y join z
+$x\vee(y\wedge z)$ | x join, y meet z
+:::
+
 $$\begin{aligned} x \wedge (y \vee z) &= (x \wedge y) \vee (x \wedge z) , \\ x \vee (y \wedge z) &= (x \vee y) \wedge (x \vee z) . \end{aligned}$$
 
 [^lattice]: In a lattice any two elements $x$, $y$ have a greatest lower bound $x \wedge y$ and a least upper bound $x \vee y$. For the positive whole numbers with "divides" as the order these are $\gcd$ and $\operatorname{lcm}$.
@@ -142,6 +150,8 @@ This was your guess.
 Take three numbers $a$, $b$, $c$, and suppose that the two sides of our equation are different. Then some window shows the difference, and in it there are only $0$ and $1$. So $a$, $b$, $c$ are seen there as zeros and ones, and this is one of the eight cases. In none of them do the sides differ. Hence the equation holds, for whole numbers, for sets, and in every distributive lattice, also in those that nobody has thought of yet.
 
 For the whole numbers one can name enough windows. Take a prime number $p$ and an exponent $k \ge 1$, and ask: does $p^k$ divide the number? It divides a greatest common divisor if it divides both numbers, and a least common multiple if it divides at least one of them. And two different numbers differ in the answer to at least one of these questions.
+
+::live alg-structures/windows show=windows
 
 :::pause
 Is the distributive law itself needed? Try the equation in the lattice of the subgroups of $\mathbb{Z}/2 \times \mathbb{Z}/2$, with the three subgroups that have two elements.

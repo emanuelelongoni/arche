@@ -1,5 +1,4 @@
-import Arche.Lessons.SimplicialCohomology.Torus
-import Arche.Lessons.Singular.Simplicial
+import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Groups
 
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Wedge
@@ -84,6 +83,7 @@ lemma cp_closed {a b : Co X 2} (ha : Closed a) (hb : Closed b) : Closed (cp a b)
   rw [show (0 : Fin 1).succ.succ.succ = 3 from rfl,show (0 : Fin 2).succ.succ = 2 from rfl,show (0 : Fin 3).succ = 1 from rfl]
   rw [faces σ 0 3 2 0 (by decide),faces σ 1 3 2 1 (by decide),faces σ 2 3 2 2 (by decide),
     faces σ 1 0 0 0 (by decide),faces σ 2 0 0 1 (by decide),faces σ 3 0 0 2 (by decide)]
+  rw [faces σ 0 3 2 0 (by decide)]
   rw [faces σ 0 3 2 0 (by decide)] at g
   simp only [smul_eq_mul]
   linear_combination b (Finsupp.single ((σ.comp (face 0)).comp (face 0)) 1) * h -
@@ -151,13 +151,13 @@ lemma compare {a b : Co (sp K) 2} (ha : Closed a) (hb : Closed b) :
   change [i,j,k].Pairwise (· < ·) at h
   let w : Fin 3 → V := ![i,j,k]
   have hw : List.ofFn w = [i,j,k] := rfl
-  let σ : C(Δ 3,sp K) := (ray w).codRestrict (sp K) (by
-    intro p
+  have goes (p) : ray w p ∈ sp K := by
     apply K.down hk
     intro v hv
     obtain ⟨u,rfl⟩ := ray_supp w p hv
     rw [← hw,List.mem_toFinset,List.mem_ofFn]
-    exact ⟨u,rfl⟩)
+    exact ⟨u,rfl⟩
+  let σ : C(Δ 3,sp K) := ⟨fun p => ⟨ray w p, goes p⟩,(ray w).continuous.subtype_mk goes⟩
   have e : (val (sp K)).comp σ = ray w := rfl
   have edge (u : Fin 3) : (val (sp K)).comp (σ.comp (face u)) = ray (w ∘ u.succAbove) := by
     rw [← ContinuousMap.comp_assoc,e,ray,aff_face]; rfl
@@ -168,3 +168,67 @@ lemma compare {a b : Co (sp K) 2} (ha : Closed a) (hb : Closed b) :
   rw [on_face K _ _ hk h σ w hw e,cp_single,cup_triangle _ _ _ _ _ _ hk h,
     LinearMap.comp_apply,LinearMap.comp_apply,
     on_face K _ _ _ ij _ _ rfl (edge 2),on_face K _ _ _ jk _ _ rfl (edge 0)]
+
+def iso (k : ℕ) : (chains ℚ K).H k ≃ₗ[ℚ] HAbs ℚ (sp K) k :=
+  (bridge ℚ K k).symm.trans (Simplicial.partA_abs (R := ℚ) K k).choose
+
+lemma pairing_eq {k : ℕ} {a : Co (sp K) (k+2)} (ha : Closed a) :
+    pairing (chains ℚ K) (k+1) (Cx.ccl (restr K a ha)) =
+      (evalH a ha).comp (iso K (k+1)).toLinearMap := by
+  apply LinearMap.ext
+  intro y
+  obtain ⟨z,rfl⟩ := Cx.hcl_onto y
+  have hz : (chains ℚ K).bd k z.val = 0 := z.property
+  have hz' : z.val.val ∈ Arche.Lessons.Simplicial.Chains.Z ℚ K false (k+2) :=
+    ⟨z.val.property,congrArg Subtype.val hz⟩
+  have hy : realise K (k+1) z.val ∈ Z (all (Sing ℚ (sp K))) (within ℚ ∅) (k+2) := by
+    refine ⟨trivial,?_⟩
+    change bd ℚ (sp K) (k+1) (realise K (k+1) z.val) ∈ (within ℚ (∅ : Set (sp K))).S (k+1)
+    rw [realise_bd,hz,map_zero]
+    exact Submodule.zero_mem _
+  have eq : iso K (k+1) (Cx.hcl z) = cls hy :=
+    (Simplicial.partA_abs (R := ℚ) K (k+1)).choose_spec _ hz' _ hy (realise_val K (k+1) z.val)
+  rw [LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,eq]
+  rfl
+
+/-- Every degree-one class is represented on singular edges. -/
+lemma lift_one (x : (chains ℚ K).HC 1) :
+    ∃ a : Co (sp K) 2, ∃ ha : Closed a, Cx.ccl (restr K a ha) = x := by
+  obtain ⟨a,ha,h⟩ := extendH ((pairing _ 1 x).comp (iso K 1).symm.toLinearMap)
+  refine ⟨a,ha,pairing_inj _ 1 ?_⟩
+  rw [pairing_eq K (k := 0) ha,h]
+  exact LinearMap.ext fun y => congrArg (pairing _ 1 x) ((iso K 1).symm_apply_apply y)
+
+/-- Detection of a product by its values on singular two-cycles. -/
+lemma detect {a b : Co (sp K) 2} (ha : Closed a) (hb : Closed b) :
+    prod (ofOrder K) (show 1+1=2 from rfl) (Cx.ccl (restr K a ha)) (Cx.ccl (restr K b hb)) = 0 ↔
+    evalH (cp a b) (cp_closed ha hb) = 0 := by
+  rw [← compare K ha hb,← (pairing_inj (chains ℚ K) 2).eq_iff,map_zero,
+    pairing_eq K (k := 1) (cp_closed ha hb)]
+  constructor
+  · intro h
+    refine LinearMap.ext fun y => ?_
+    obtain ⟨x,rfl⟩ := (iso K 2).surjective y
+    exact LinearMap.congr_fun h x
+  · intro h
+    rw [h,LinearMap.zero_comp]
+
+lemma obstruction : ¬ Nonempty (sp torus ≃ₕ sp bouquet) := by
+  rintro ⟨e⟩
+  obtain ⟨x,y,hxy⟩ := Torus.torus_bouquet.2.1
+  obtain ⟨a,ha,rfl⟩ := lift_one torus x
+  obtain ⟨b,hb,rfl⟩ := lift_one torus y
+  apply hxy (ofOrder torus)
+  apply (detect torus ha hb).mpr
+  apply LinearMap.ext
+  intro z
+  obtain ⟨w,rfl⟩ := (Homotopy.partB (R := ℚ) e.symm 2).surjective z
+  rw [natural _ ha hb, (detect bouquet (pull_closed _ ha) (pull_closed _ hb)).mp
+    (product_bouquet ℚ _ _ _)]
+  rfl
+
+theorem certificate : Groups.Claim ∧ (¬ Nonempty (sp torus ≃ₜ sp bouquet)) ∧
+    ¬ Nonempty (sp torus ≃ₕ sp bouquet) :=
+  ⟨Groups.homology,fun ⟨e⟩ => obstruction ⟨e.toHomotopyEquiv⟩,obstruction⟩
+
+end Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Wedge

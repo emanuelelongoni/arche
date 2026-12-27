@@ -1,4 +1,5 @@
-import Mathlib
+import Arche.Lessons.Astra.AnaLineariseSecondOrder1.Second
+import Arche.Lessons.Astra.AnaLineariseSecondOrder1.Margin
 open Filter Topology
 namespace Arche.Lessons.Astra.AnaLineariseSecondOrder1.Critical
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,7 +38,6 @@ lemma direction (e : Approx f a B) {u : E} (hu : 0 < B u u) :
     show (t • B u) u = t * B u u from rfl, smul_eq_mul]
   apply le_of_eq
   field_simp
-  <;> ring
 
 lemma higher (e : Approx f a B) {u : E} (hu : 0 < B u u) {S : Set E} (hs : S ∈ 𝓝 a) :
     ∃ x ∈ S, f a < f x := by
@@ -46,4 +46,47 @@ lemma higher (e : Approx f a B) {u : E} (hu : 0 < B u u) {S : Set E} (hs : S ∈
       (x := (0:ℝ)) (s := {(0:ℝ)}ᶜ)).tendsto
   obtain ⟨t,ht,gt⟩ := ((lim.eventually (eventually_mem_set.mpr hs)).and (direction e hu)).exists
   exact ⟨_,ht,gt⟩
+
+variable [FiniteDimensional ℝ E] [Nontrivial E]
+
+lemma strict (e : Approx f a B) (p : ∀ h : E, h ≠ 0 → 0 < B h h) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x : E, 0 < ‖x-a‖ → ‖x-a‖ < δ → f a < f x := by
+  obtain ⟨m,hm,lower⟩ := Margin.margin B p
+  obtain ⟨δ,hδ,H⟩ := rise e hm
+  refine ⟨δ,hδ,fun x hx hs => ?_⟩
+  simpa using H (x-a) (norm_pos_iff.mp hx) hs (lower _)
+
+theorem certificate {U : Set E} (o : IsOpen U) (ha : a ∈ U)
+    (d : ∀ x ∈ U, DifferentiableAt ℝ f x) (dd : DifferentiableAt ℝ (fderiv ℝ f) a)
+    (z : fderiv ℝ f a = 0) :
+    let Q := fun h : E => fderiv ℝ (fderiv ℝ f) a h h
+    ((∀ h, h ≠ 0 → 0 < Q h) →
+      ∃ δ : ℝ, 0 < δ ∧ ∀ x : E, 0 < ‖x-a‖ → ‖x-a‖ < δ → f a < f x) ∧
+    ((∀ h, h ≠ 0 → Q h < 0) →
+      ∃ δ : ℝ, 0 < δ ∧ ∀ x : E, 0 < ‖x-a‖ → ‖x-a‖ < δ → f x < f a) ∧
+    ((∃ u, 0 < Q u) → (∃ v, Q v < 0) → ∀ S ∈ 𝓝 a,
+      (∃ x ∈ S ∩ U, f a < f x) ∧ (∃ y ∈ S ∩ U, f y < f a)) ∧
+    (IsLocalMin f a → ∀ h, 0 ≤ Q h) ∧ (IsLocalMax f a → ∀ h, Q h ≤ 0) := by
+  let B := fderiv ℝ (fderiv ℝ f) a
+  have e : Approx f a B := by
+    simpa [Approx,B,z,Real.norm_eq_abs,smul_eq_mul] using Second.certificate o ha d dd
+  dsimp only
+  refine ⟨strict e,?_,?_,?_,?_⟩
+  · intro p
+    have hn : ∀ h : E, h ≠ 0 → 0 < (-B) h h := fun h hh => neg_pos.mpr (p h hh)
+    simpa using strict (opposite e) hn
+  · rintro ⟨u,hu⟩ ⟨v,hv⟩ S hs
+    have hS := inter_mem hs (o.mem_nhds ha)
+    refine ⟨higher e hu hS,?_⟩
+    obtain ⟨y,hy,lt⟩ := higher (opposite e) (show 0 < (-B) v v from neg_pos.mpr hv) hS
+    exact ⟨y,hy,neg_lt_neg_iff.mp lt⟩
+  · intro low h
+    by_contra! neg
+    obtain ⟨y,hy,lt⟩ := higher (opposite e) (show 0 < (-B) h h from neg_pos.mpr neg)
+      (S := {y | f a ≤ f y}) low
+    exact (neg_lt_neg_iff.mp lt).not_ge hy
+  · intro high h
+    by_contra! pos
+    obtain ⟨y,hy,lt⟩ := higher e pos (S := {y | f y ≤ f a}) high
+    exact lt.not_ge hy
 end Arche.Lessons.Astra.AnaLineariseSecondOrder1.Critical

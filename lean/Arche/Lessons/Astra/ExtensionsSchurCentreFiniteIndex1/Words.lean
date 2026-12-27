@@ -80,8 +80,8 @@ lemma shortest [Finite (commutatorSet G)] {g : G} (hg : g ∈ commutator G) :
     ∃ l : List (commutatorSet G), value l = g ∧
       l.length ≤ (center G).index * Nat.card (commutatorSet G) := by
   classical
-  letI : DecidableEq (commutatorSet G) := Classical.typeDecidableEq _
-  letI : BEq (commutatorSet G) := instBEqOfDecidableEq
+  let : DecidableEq (commutatorSet G) := Classical.typeDecidableEq _
+  let : BEq (commutatorSet G) := instBEqOfDecidableEq
   let n := (center G).index
   obtain ⟨l,hl⟩ := represented hg
   have p : ∃ k, ∃ w : List (commutatorSet G), value w = g ∧ w.length = k :=

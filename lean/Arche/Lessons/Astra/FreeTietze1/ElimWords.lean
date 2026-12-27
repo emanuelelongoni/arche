@@ -129,8 +129,7 @@ lemma swap (f : A → G) (x : A) (b : Bool) (u v : W A) :
         (ev f u)⁻¹ * ev f (single x false u v) * ev f u := by
       simp [solve,single,ev_append,mul_assoc]
     rw [e]
-    rw [mul_assoc,inv_mul_eq_one,eq_comm,← one_mul (ev f u)]
-    simp
+    rw [mul_assoc,inv_mul_eq_one,eq_comm (a := ev f u),mul_eq_right]
   · have e : ev f (eqn x (solve true u v)) =
         ev f v * (ev f (single x true u v))⁻¹ * (ev f v)⁻¹ := by
       simp [solve,single,ev_append,ev_inv,mul_assoc]

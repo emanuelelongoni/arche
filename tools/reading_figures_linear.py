@@ -1675,3 +1675,18 @@ if reading("dev.lin.inequalities.best.two-offers"):
             assert p + q >= 3 and p + 3 * q >= 5; f.arrow(X(4 * p + 6 * q), y + 24, X(4 * p + 6 * q), y, k="b", cut=(0, 5)); f.dot(X(4 * p + 6 * q), y, "b", 3.6)
         f.dot(X(14), y, "c", 5.5); f.text(X(14), y - 14, "14")
         f.text(62, 22, "plans", size=12); f.text(196, 98, "prices", size=12)
+
+if reading("dev.lin.inequalities.game.left-or-right"):
+    # The two lists (2, 0) and (0, 1), the segment between them, and the corner that comes along the diagonal.
+    with Fig("wall", 172) as f:
+        o, u = (62, 142), 84
+        at = lambda x, y: (o[0] + u * x, o[1] - u * y)
+        v = 2 / 3
+        assert abs(v / 3 + 2 * v / 3 - 2 / 3) < 1e-12
+        x, y = at(v, v)
+        f.box(o[0] - 34, y, x - o[0] + 34, o[1] + 24 - y, "wash", r=0)
+        f.line(*at(-0.42, 0), *at(2.2, 0), "h"); f.line(*at(0, -0.3), *at(0, 1.4), "h")
+        f.line(*at(-0.4, 1.2), *at(2.2, -0.1), "h")
+        f.line(*at(2, 0), *at(0, 1)); f.line(*at(-0.35, -0.35), *at(v, v), "l")
+        f.dot(*at(2, 0), "a", 4.4); f.dot(*at(0, 1), "a", 4.4); f.dot(x, y, "b", 5)
+        f.text(at(2, 0)[0], o[1] + 20, "left"); f.text(at(0, 1)[0] + 10, at(0, 1)[1] - 12, "right", "start")

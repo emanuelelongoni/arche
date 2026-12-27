@@ -1,0 +1,57 @@
+owner: dev.lin.perturb.range.shadow-of-a-sphere
+piles:
+- name: values
+  title: Which numbers are values
+  show: 1
+  place: before "Growing before it dies out"
+  note: '*Is there an orthonormal basis of eigenvectors?* If there is, draw the eigenvalues and take their averages. If not, split off a multiple of the identity and look at the rest.'
+  items:
+  - id: dev.lin.perturb.range.shadow-of-a-sphere/three-eigenvalues
+    marks: {purpose: values-of-a-normal-matrix, capability: apply, about: [lin.inequalities.numerical-range], needs: [], world: complex plane, load: 2}
+    form: choice
+    many: true
+    question: The diagonal matrix $A$ has the entries $0$, $1$ and $i$. Which numbers are values $\langle Av, v \rangle$ at complex unit vectors $v$?
+    options:
+    - $\frac12$
+    - $\frac12 + \frac12i$
+    - $\frac14 + \frac14i$
+    - $1 + i$
+    - $\frac34 + \frac12i$
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The values are the averages $p_1 \cdot 0 + p_2 \cdot 1 + p_3 \cdot i$. These are the numbers $s + ti$ with $s, t \ge 0$ and $s + t \le 1$, a triangle with its interior. For $1 + i$ the sum is $2$, for $\frac34 + \frac12i$ it is $1\frac14$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.range.shadow-of-a-sphere/moved-disc
+    marks: {purpose: values-of-a-block, capability: apply, about: [lin.inequalities.numerical-range], needs: [], world: matrices, load: 2}
+    form: numbers
+    question: 'The values $\langle Av, v \rangle$ of $A = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix}$ at complex unit vectors fill a closed disc. What are its centre and its radius?'
+    rows:
+    - centre
+    - radius
+    answer:
+    - 1
+    - 3
+    explanation: The value is $|v_1|^2 + |v_2|^2 + 6\,\overline{v_1}\,v_2 = 1 + 6\,\overline{v_1}\,v_2$. The number $2\,\overline{v_1}\,v_2$ runs through the closed disc with the radius $1$ around $0$.
+    lean: {status: open, scope: To be written.}
+- name: use
+  title: What the set decides
+  show: 1
+  place: before "What to take with you"
+  note: '*Two different questions.* Eigenvalues belong to special vectors. A value belongs to every unit vector, and two values bring all numbers between them.'
+  items:
+  - id: dev.lin.perturb.range.shadow-of-a-sphere/negative-eigenvalues
+    marks: {purpose: eigenvalues-against-values, capability: explain, about: [lin.inequalities.numerical-range], needs: [], world: matrices, load: 2, belief: If all eigenvalues lie to the left of the imaginary axis, all values on unit vectors do so too.}
+    form: yesno
+    question: All eigenvalues of a complex matrix $A$ have negative real parts. Must $\langle Av, v \rangle$ have a negative real part for every unit vector $v$?
+    answer: false
+    explanation: The matrix with the rows $(-1, 4)$ and $(0, -1)$ has only the eigenvalue $-1$. At $v = \frac1{\sqrt2}(1, 1)$ the value is $-1 + 2 = 1$. For a normal matrix it would be true, because then the values are averages of the eigenvalues.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.perturb.range.shadow-of-a-sphere/between-two-values
+    marks: {purpose: convexity, capability: explain, about: [lin.inequalities.numerical-range], needs: [], world: matrices, load: 1}
+    form: yesno
+    question: For a complex matrix $A$ with three rows there are complex unit vectors $v$ and $w$ with $\langle Av, v \rangle = 2$ and $\langle Aw, w \rangle = 2i$. Must there be a complex unit vector $u$ with $\langle Au, u \rangle = 1 + i$?
+    answer: true
+    explanation: The set of all these values is convex, and $1 + i$ is the midpoint between $2$ and $2i$. In general $u$ is not the midpoint of $v$ and $w$, made a unit vector.
+    lean: {status: open, scope: To be written.}

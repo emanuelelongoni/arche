@@ -1,0 +1,43 @@
+# How the two proofs of the minimax theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that a finite game has a value, drawn as two stems. The left one turns the game into two linear programs and uses that the
+  best plan and the best prices have the same value. The right one looks for a wall between a point and a closed convex set. Both stand on
+  finitely many choices on each side.
+caption: 'The proof on the left shows how to calculate the best choices. The one on the right shows why chance helps: it makes the set of the reachable points convex.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 490, narrow: 584}
+rooms:
+  goal:
+    text: 'both sides can hold<br>the same number $v$'
+    wide: [50, 50, 46, 84]
+    narrow: [50, 48, 74, 84]
+    tone: goal
+  plan:
+    text: '**Calculate**<br>a plan and prices<br>with the same sum'
+    wide: [22, 200, 34, 112]
+    narrow: [21, 206, 39, 126]
+  wall:
+    text: '**Look**<br>a wall gives<br>the probabilities'
+    wide: [78, 200, 34, 112]
+    narrow: [79, 206, 39, 126]
+  duality:
+    text: 'duality of<br>linear programs'
+    wide: [22, 376, 34, 90]
+    narrow: [21, 420, 39, 126]
+  closed:
+    text: 'what can be<br>reached is convex<br>and closed'
+    wide: [78, 376, 34, 112]
+    narrow: [79, 420, 39, 126]
+  ground:
+    text: 'finitely many choices, taken by chance'
+    wide: [50, 564, 54, 70]
+    narrow: [50, 664, 84, 70]
+    tone: ground
+struts:
+  - [plan, goal, 14, -20]
+  - [wall, goal, 14, 20]
+  - [duality, plan, 14, 0]
+  - [closed, wall, 14, 0]
+  - [ground, duality, 14, -16]
+  - [ground, closed, 14, 16]

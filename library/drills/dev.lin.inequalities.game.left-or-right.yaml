@@ -1,0 +1,58 @@
+owner: dev.lin.inequalities.game.left-or-right
+piles:
+- name: coins
+  title: Coins
+  show: 1
+  place: before "Rows against columns"
+  note: '*Make the two averages equal.* Each side chooses its probabilities so that the other side is indifferent between its two choices, if both are worth something.'
+  items:
+  - id: dev.lin.inequalities.game.left-or-right/six-and-three
+    marks: {purpose: value-of-a-small-game, capability: apply, about: [geo.convex.minimax], needs: [], world: games, load: 2}
+    form: numbers
+    question: You hide a coin in the left or in the right hand, and I guess where it is. If I find it on the left, I get $6$ from you, if I find it on the right, $3$, and otherwise nothing. How much can I secure for myself on average for each round, if I choose by chance with the best probabilities?
+    answer: 2
+    explanation: If I guess left with the probability $p$, I win $6p$ on average if the coin is on the left, and $3(1 - p)$ if it is on the right. They are equal for $p = \frac13$, and both are $2$. With another $p$ one of them is smaller.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.inequalities.game.left-or-right/larger-prize
+    marks: {purpose: effect-of-a-prize, capability: explain, about: [geo.convex.minimax], needs: [], world: games, load: 2, belief: Whoever wants to win should aim at the largest prize more often.}
+    form: yesno
+    question: A coin is hidden in the left or in the right hand. Whoever finds it on the left gets $2$, whoever finds it on the right gets $1$, and a wrong guess brings nothing. The guesser chooses the probabilities with which the least average gain is as large as possible. Now the prize on the left is raised from $2$ to $5$, and the guesser chooses again. Does the guesser now say "left" more often?
+    answer: false
+    explanation: With the prize $a$ on the left the two averages are $ap$ and $1 - p$. They are equal for $p = \frac1{a + 1}$. So $p$ falls from $\frac13$ to $\frac16$. The least average gain rises from $\frac23$ to $\frac56$.
+    lean: {status: open, scope: To be written.}
+- name: games
+  title: Rows and columns
+  show: 1
+  place: before "What the number does not say"
+  note: '*First without chance.* Find the least number of each row and the largest number of each column. Then compare the best row with the best column.'
+  items:
+  - id: dev.lin.inequalities.game.left-or-right/chance-needed
+    marks: {purpose: saddle-points, capability: apply, about: [geo.convex.minimax], needs: [], world: matrices, load: 3}
+    form: choice
+    many: true
+    question: The first player chooses a row, the second a column, and the first one gets the number in this place from the second one. In which games can one side secure a number with a fixed row, and the other side limit it to the same number with a fixed column?
+    options:
+    - $\begin{pmatrix} 3 & 1 \\ 2 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 5 \\ 4 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 2 \\ -1 & 3 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    explanation: In the first game the first row secures $1$, and the second column limits to $1$. In the last one the first row secures $0$, and the first column limits to $0$. In the second game a fixed row secures only $-1$, and a fixed column limits only to $1$. In the third one the best row secures $3$, and the best column limits to $4$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.inequalities.game.left-or-right/what-always-holds
+    marks: {purpose: properties-of-the-value, capability: explain, about: [geo.convex.minimax], needs: [], world: matrices, load: 3, belief: The value of a game is one of the numbers in its matrix.}
+    form: choice
+    many: true
+    question: 'The value of a real matrix $A$ is the number $v$ with this property: by choosing a row by chance one can secure at least $v$ on average, and by choosing a column by chance the other side can limit the average to $v$. Which statements hold for every $A$?'
+    options:
+    - If one adds $5$ to every entry of $A$, the value rises by $5$.
+    - If one doubles every entry of $A$, the value is doubled.
+    - The value is an entry of $A$.
+    - If one multiplies every entry of $A$ by $-1$, the value is multiplied by $-1$.
+    answer:
+    - 0
+    - 1
+    explanation: Every average rises by $5$, or is doubled, and the best choices remain the best. The matrix with the rows $(1, 0)$ and $(0, 1)$ has the value $\frac12$, which is no entry. With the other sign its value is $-\frac12$. But the matrix with the single row $(1, 0)$ has the value $0$, and the one with the row $(-1, 0)$ has the value $-1$, since the second player chooses the column.
+    lean: {status: open, scope: To be written.}

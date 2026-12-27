@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A whole disc
+  ask: 'The matrix with the rows $(0, 2)$ and $(0, 0)$ has only the eigenvalue $0$. Which values does it take on complex unit vectors?'
+  say: 'All numbers of the closed disc with the radius $1$ around $0$. The value is $2\,\overline{v_1}\,v_2$, and $2|v_1||v_2| \le |v_1|^2 + |v_2|^2 = 1$.'
+- part: The lines are the points of a sphere
+  ask: 'How do the lines through $0$ in $\mathbb{C}^2$ become the points of a sphere, and what does this do to $\langle Av, v \rangle$ for a matrix of size two?'
+  say: 'For a unit vector put $x + iy = 2\,\overline{v_1}\,v_2$ and $z = |v_1|^2 - |v_2|^2$. Then $x^2 + y^2 + z^2 = 1$, and the value is a constant plus fixed multiples of $x$, $y$ and $z$.'
+- part: The shadow of the sphere is that of the ball
+  ask: 'Why is the image of a sphere in the plane under a linear map convex, although the sphere is not?'
+  say: 'The map sends some line through $0$ to $0$. The parallel to it through any point of the ball meets the sphere, and there the image is the same. So the sphere has the same image as the ball, and the ball is convex.'
+- part: Every size
+  ask: 'How does one get from matrices of size two to all sizes?'
+  say: 'Two unit vectors with different values are independent. In an orthonormal basis of the plane that they span, the values of $A$ are those of a matrix of size two. So the segment between the two values consists of values.'
+- part: What a normal matrix shows
+  ask: 'What are the values of a normal matrix on complex unit vectors? Is this so only for normal matrices?'
+  say: 'All averages of the eigenvalues, so the smallest convex set that contains them. A matrix that is not normal can have such a set too: a small block can disappear in the polygon of the other eigenvalues.'
+- part: Growing before it dies out
+  ask: 'When does no solution of $x^\prime = Ax$ ever grow in length?'
+  say: 'Exactly if no value $\langle Av, v \rangle$ at a unit vector has a positive real part, because the derivative of $\|x\|^2$ is $2\operatorname{Re}\langle Ax, x \rangle$.'

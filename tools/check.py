@@ -32,7 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from affected_tests import changed_paths  # noqa: E402
-from lean_accept import forbidden_words  # noqa: E402
+from lean_accept import forbidden_words, in_parts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "emanuelelongoni/arche"
@@ -58,7 +58,7 @@ def only_imports(text):
 
 
 def lean_scope(changed, root=ROOT):
-    """(modules to build, declarations to ask for, imports of ours that lead nowhere)."""
+    """(modules to build, the declarations to ask each for, imports of ours that lead nowhere)."""
     texts = {path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
              for path in [root / "lean/Arche.lean", *sorted((root / "lean/Arche").rglob("*.lean"))] if path.exists()}
     names = {module(path) for path in texts}
@@ -86,7 +86,7 @@ def lean_scope(changed, root=ROOT):
         for name in importers[pending.pop()] - build - gathers:
             build.add(name)
             pending.append(name)
-    return sorted(build), sorted(set().union(*(named[name] for name in build))) if build else [], broken
+    return sorted(build), {name: sorted(named[name]) for name in sorted(build) if named[name]}, broken
 
 
 def gaps(changed, root=ROOT):
@@ -125,6 +125,7 @@ def content(report, fork, full):
         "atoms": py("tools/validate_atoms.py"),
         "drills": py("tools/drills.py"),
         "pages": py("tools/pages.py"),
+        "what a reader takes in hand": py("tools/hands.py"),
         "levels": py("tools/levels.py"),
         "frozen graph": py("tools/validate.py"),
         "anchor file": py("tools/gen_anchor_check.py", "--check"),
@@ -160,17 +161,26 @@ def lean(report, fork, full):
     environment = dict(os.environ, PATH=f"{Path.home()}/.elan/bin:{os.environ['PATH']}")
     if full:
         modules = ["Arche"]
-        declarations = run([sys.executable, "tools/validate_atoms.py", "--lean-checks"])[1]
-    else:
-        declarations = "".join(f"import {name}\n" for name in modules) + "".join(
-            f"#check {name}\n" for name in declarations)
     print(f"     building {'all of Lean' if full else f'{len(modules)} modules'}", flush=True)
     if not report.add("Lean build", run(["lake", "build", *modules], ROOT / "lean", env=environment)):
         return
     with tempfile.TemporaryDirectory() as folder:
         file = Path(folder) / "declarations.lean"
-        file.write_text(declarations, encoding="utf-8")
-        good, output, seconds = run(["lake", "env", "lean", str(file)], ROOT / "lean", env=environment)
+
+        def ask(some):
+            if full:
+                text = run([sys.executable, "tools/validate_atoms.py", "--lean-checks"])[1]
+            else:
+                text = "".join(f"import {name}\n" for name in some) + "".join(
+                    f"#check {declaration}\n" for name in some for declaration in declarations.get(name, []))
+            file.write_text(text, encoding="utf-8")
+            return subprocess.run(["lake", "env", "lean", str(file)], cwd=ROOT / "lean", env=environment,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+        start = time.time()
+        parts = in_parts(ask, modules)
+        good, output = not any(part.returncode for part in parts), "".join(part.stdout for part in parts)
+        seconds = time.time() - start
         errors = [line.split("declarations.lean:")[-1] for line in output.splitlines() if "error" in line]
         report.add("Lean declarations that the library names", (good, "\n".join(errors) or output, seconds))
 

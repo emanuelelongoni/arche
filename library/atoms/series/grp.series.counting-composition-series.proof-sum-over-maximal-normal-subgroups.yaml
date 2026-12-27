@@ -60,8 +60,7 @@ requires:
     order p.
 - atom: grp.order.product-of-coprime-lattices
   capability: apply
-  reason: Write subgroups of the coprime product as products so a maximal normal subgroup changes just one
-    coordinate.
+  reason: Write subgroups of the coprime product as products so a maximal normal subgroup changes just one coordinate.
 - atom: grp.homs.quotient-of-product
   capability: apply
   reason: Check that the quotient by a product of normal subgroups is the product of the coordinate quotients.
@@ -69,3 +68,9 @@ requires:
   capability: apply
   reason: Compute how each maximal normal step lowers composition length when applying the recurrence to coprime
     products.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionFactorsInPractice1/RecursiveCount.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionFactorsInPractice1.RecursiveCount.count
+  scope: The maximal-normal recursion and strict order decrease with trivial base, hyperplane recurrence on equivalent
+    flags, and product recursion by the two kinds of maximal normal subgroup and Pascal. Includes the numerical
+    values, plane count and failure without coprimality.

@@ -5,12 +5,16 @@ status: draft
 commission: the reading "which-axes-map-prefer" of the inquiry "svd" in docs/proposals/levels (issue 1651)
 checks: dev.lin.svd.axes.cross-on-rubber/checks/
 mathematics: dev.lin.svd.axes.cross-on-rubber/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
 Draw a cross of two perpendicular lines on a sheet of rubber. Now pull the sheet, by any invertible linear map $A$ of the plane. In general the two lines are not perpendicular any more.
 
 But you may turn the cross before you pull. *There is always a position in which the angle is a right angle before and after.* Why?
+
+::live lin-svd/own-map
 
 :::pause
 Let $v(\theta)$ be the unit vector in the direction $\theta$, and $w(\theta)$ the one that is a quarter turn further. Let $f(\theta)$ be the inner product of $Av(\theta)$ and $Aw(\theta)$. Compare $f(\theta)$ with $f(\theta + 90^\circ)$.
@@ -107,6 +111,10 @@ Find the eigenvectors and eigenvalues of $A^{\mathsf T}A$. Which cross stays a c
 $(1, 1)$ belongs to $45$, and $(1, -1)$ to $5$. So the singular values are $\sqrt{45}$ and $\sqrt5$. The images are $A(1, 1) = (3, 9)$ and $A(1, -1) = (3, -1)$, and $3 \cdot 3 - 9 \cdot 1 = 0$. They are perpendicular.
 :::
 
+The map that you pulled at the beginning has its numbers too.
+
+::live lin-svd/own-map show=longest
+
 The last sentence of the theorem has a nice reason. For $i \le p$ it follows from $Av_i = \sigma_iu_i$ that $A^*u_i = \sigma_iv_i$: [the adjoint goes back along the same axes][^back], and it stretches by the same numbers. If $A$ is invertible, the inverse goes back too, but it divides by these numbers. So it is the adjoint exactly if all of them are $1$.
 
 [^back]: $\langle A^*u_i, v_j \rangle = \langle u_i, Av_j \rangle$ is $\sigma_i$ for $j = i$ and $0$ for all other $j$. If $m > p$, the $u_i$ with $i > p$ are perpendicular to all $Av_j$, so $A^*u_i = 0$ for them.
@@ -130,6 +138,8 @@ Both eigenvalues are $1$. But $(0, 1)$ goes to $(100, 1)$. So $\sigma_1 > 100$. 
 An even simpler example is $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Its eigenvalues are $0$ and $0$, and its singular values are $1$ and $0$.
 
 What is true? An eigenvector of length $1$ is one of the vectors of length $1$, so $|\lambda| \le \sigma_1$. And if $A$ has an orthonormal basis of eigenvectors, as every real symmetric matrix has, then the singular values are the numbers $|\lambda|$. *Eigenvalues speak about one basis on both sides, and they tell what happens when the map is repeated. Singular values speak about one step.*
+
+::live lin-svd/own-map show=eigen
 
 ::drills compare
 

@@ -41,8 +41,7 @@ references:
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 annotations:
   uses_note:
-  - '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
-    [[grp.foundations.order-of-element]].'
+  - '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
 requires:
@@ -52,3 +51,8 @@ requires:
 - atom: grp.zoo.cn-subgroup-lattice
   capability: apply
   reason: Identifies the unique subgroup of each possible order.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers2/Generators.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers2.Generators.by_bezout
+  scope: All four parts via the Bezout subgroup identity and the cyclic isomorphism onto the order d subgroup, summing
+    the counts by order.

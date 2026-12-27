@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The statement
+  ask: What does the theorem ask of the space and of the step, and which three things does it promise?
+  say: 'The space is complete and not empty. The step $T$ maps it into itself, and one factor $q < 1$ serves for all pairs: $d(Tx, Ty) \le q\,d(x, y)$. Then
+    exactly one point $p$ has $Tp = p$, repeating $T$ leads there from every $x$, and after $n$ steps one is within $\frac{q^n}{1 - q}\,d(x, Tx)$ of it.'
+- part: A map on the ground
+  ask: A map of the town lies on the ground in that town. Why is there one point that lies on its own picture, and why not two?
+  say: 'The step takes each place to its picture on the ground, and it shrinks all distances by the scale of the map. Two points that stay would have the
+    same distance as their pictures, which are nearer. One such point is found by going to the picture again and again.'
+- part: The move it allows
+  ask: 'You are given an equation $x = T(x)$. What do you check, and what do you know then of a number that $T$ hardly moves?'
+  say: 'That $T$ stays in a complete part, that one factor $q < 1$ serves there for all pairs, and that the part is not empty. Then there is exactly one
+    solution, and a number that $T$ moves by at most $\varepsilon$ is within $\frac{\varepsilon}{1 - q}$ of it.'
+- part: Two proofs, and a third for compact spaces
+  ask: 'All three proofs look at $d(x, Tx)$, the distance by which a point is moved. What does each of them do with it?'
+  say: 'The walk adds it up along the way: all steps still to come are at most $\frac{q^n}{1 - q}\,d(x, Tx)$. The second bounds the distance of any two points
+    by how far they move, so points that hardly move crowd together. The third takes a point where it is smallest, which a compact space that is not empty has.'
+- part: No word can be spared
+  ask: Take away each of the four conditions in turn. Which example has no fixed point?
+  say: 'Not complete: $\tfrac12x$ on the numbers with $0 < x \le 1$. Empty: the empty space. Not into itself: $\tfrac12x$ from the numbers with $1 \le x \le 2$
+    to the line. No common factor: $\sqrt{1 + x^2}$ on the line.'
+- part: Techniques
+  ask: 'Turning the picture leaves your problem unchanged, and the problem has only one solution. What follows?'
+  say: The turned solution is a solution again. There is only one, so turning leaves the solution unchanged too.
+- part: Its neighbours
+  ask: '$T$ itself is not a contraction, but $T$ applied three times is one, on a complete space that is not empty. Has $T$ a fixed point?'
+  say: 'Yes, exactly one. Let $p$ be the only fixed point of $T^3$. Then $T^3(Tp) = T(T^3p) = Tp$, so $Tp$ is one as well, and $Tp = p$. And every fixed point
+    of $T$ is a fixed point of $T^3$.'

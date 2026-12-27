@@ -5,17 +5,26 @@ status: draft
 commission: the reading "why-has-contraction-fixed-point" of the inquiry "contraction" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.ana.contract.banach.repeating-a-step/checks/
 mathematics: dev.ana.contract.banach.repeating-a-step/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
-Think of a number. Halve it and add $1$. Do the same to the result, and again. From $10$ you get $6$, then $4$, $3$, $2\tfrac12$, $2\tfrac14$. From $0$ you get $1$, then $1\tfrac12$, $1\tfrac34$. [Wherever you begin, you are drawn to $2$][^walks].
+Think of a number. Halve it and add $1$. Do the same to the result, and again.
+
+:::live ana-contract/walk-said
+From $10$ you get $6$, then $4$, $3$, $2\tfrac12$, $2\tfrac14$. From $0$ you get $1$, then $1\tfrac12$, $1\tfrac34$. Wherever you begin, you are drawn to $2$.
+:::
 
 There is a reason to expect $2$: it is the number that the step leaves alone, because half of $2$, plus $1$, is $2$. In other words, $2$ solves the equation $x = \tfrac12x + 1$, and we have found the solution by walking to it.
 
-Now double a number and subtract $2$. Again $2$ is left alone. But start at $3$, right beside it, and you get $4$, $6$, $10$, $18$. The solution is there, and the walk runs away from it.
+Now double a number and subtract $2$. Again $2$ is left alone.
 
-[^walks]: ![walks]
-  Two walks for "halve and add $1$", from $10$ and from $0$.
+:::live ana-contract/walk-away-said
+But start at $3$, right beside it, and you get $4$, $6$, $10$, $18$. The solution is there, and the walk runs away from it.
+:::
+
+::live ana-contract/walks
 
 So here is a way of solving equations of the form $x = T(x)$: begin anywhere and repeat $T$. Sometimes it works. We would like to know when, and to know it *before* we have the solution, for otherwise we would not need the walk.
 
@@ -37,10 +46,9 @@ So let two walkers start at different places $x$ and $y$, and compare them with 
 
 $$\left|\left(\tfrac12x + 1\right) - \left(\tfrac12y + 1\right)\right| = \tfrac12\,|x - y| .$$
 
-[Any two walkers come closer][^two], and to say so we need no solution. For "double and subtract $2$" the distance doubles.
+Any two walkers come closer, and to say so we need no solution. For "double and subtract $2$" the distance doubles.
 
-[^two]: ![two]
-  Two walkers, and the gap between them after each step.
+::live ana-contract/two-walkers
 
 Of numbers we have used only that two of them have a distance. Let us ask for no more than that, since the things we want to find may not be numbers at all.
 
@@ -69,6 +77,10 @@ A *fixed point* of $T$ is a point $p$ with $Tp = p$.
 
 Notice the word *one*. A single $q$ must do for all pairs of points. For the moment this looks like a detail.
 
+A step from the numbers between $0$ and $1$ to themselves is a curve in a square. Draw one.
+
+::live ana-contract/own-step
+
 ::drills factor
 
 ## At most one solution
@@ -87,12 +99,11 @@ Here is a small trick. The walker who is one step ahead is also a walker. The tw
 
 $$d(x_n, x_{n+1}) \le q^n c .$$
 
-[Each step of the walk][^steps] is at most $q$ times as long as the step before.
-
-[^steps]: ![steps]
-  For $q = \tfrac12$. However many steps are added, the walk is never longer than $2c$.
+Each step of the walk is at most $q$ times as long as the step before.
 
 How far can such a walk go in all? At most $c + qc + q^2c + \cdots$. Call the sum of the first $m$ of these terms $s$. Then $s - qs = c - q^mc \le c$, and so $s \le \frac{c}{1-q}$, no matter how many terms we take. Endlessly many steps, and yet the walker stays within a fixed distance from the start.
+
+::live ana-contract/steps-laid
 
 The same holds from any later point. After $n$ steps the next step is at most $q^nc$ long, so all that is still to come is at most
 
@@ -126,10 +137,7 @@ All of these are fractions. Suppose we lived in a world with no other numbers. T
 
 With all real numbers there is something in the hole: $\frac{1 + \sqrt5}2 = 1.618\dots$ The walk was as good in the one world as in the other. The difference is in the world.
 
-:::note
-![hole]
-The walk from $2$, coming from both sides in turn. Among the fractions there is nothing where it closes in.
-:::
+::live ana-contract/hole
 
 A metric space is *complete* if every Cauchy sequence in it *converges* to a point of it: the distances to that point tend to $0$. The line, the plane and ordinary space are complete, and so is [every closed part of them][^closed]: the numbers from $\tfrac32$ to $2$, for example, both ends included.
 
@@ -156,6 +164,10 @@ $$d(T^n x, p) \le \frac{q^n}{1 - q}\,d(x, Tx) .$$
 :::
 
 The formula can be used before the walk begins. For $T(x) = 1 + \frac1x$ from $2$, the first step has the length $\tfrac12$ and $q = \tfrac49$. So after ten steps the error is at most $\tfrac95 \cdot \left(\tfrac49\right)^{10} \cdot \tfrac12$, which is less than $0.0003$.
+
+Here is the whole proof in one place. Each condition of the theorem is used by some line. Take one away, and say which line falls first.
+
+::bench ana.contract.banach carry
 
 :::recall guess
 This was your guess. Which of the three does it have: that points come closer, that one factor serves for all, that the space has no holes?

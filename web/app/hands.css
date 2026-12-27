@@ -1,0 +1,752 @@
+/* What the reader takes in hand: large pictures, a proof on the bench, one sentence in several settings, coming back. */
+
+/* ── Read it as ──────────────────────────────────────────────────────────────────────────── */
+.aloud .aloud__sign,
+.aloud .aloud__words {
+  display: block;
+}
+.aloud .aloud__sign {
+  margin-top: 9px;
+  color: var(--ink-2);
+}
+.aloud .aloud__words {
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+/* ── A plate: as wide as the text and its margin ─────────────────────────────────────────── */
+.page .plate {
+  --field: #eef3e4;
+  --other: #b9671a; /* the second walker, beside the green of the first */
+  clear: right; /* it reaches into the margin, so it waits for the notes there */
+  margin: 44px 0 52px;
+  padding: 26px 30px 24px;
+  box-sizing: border-box;
+  background: var(--field);
+  border-radius: var(--r-lg);
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+.page .plate p {
+  margin: 0 0 0.6em;
+}
+.page .plate svg + p {
+  margin-top: 14px;
+}
+.page .plate :last-child:is(p, div) > p:last-child,
+.page .plate > p:last-child {
+  margin-bottom: 0;
+}
+.plate--still > div {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.plate--still svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.plate--still figcaption {
+  margin-top: 16px;
+}
+@media (min-width: 1000px) {
+  .page--reading .plate {
+    margin-right: calc(-1 * (var(--gap) + var(--aside)));
+  }
+}
+@media (min-width: 1600px) {
+  .page--reading .plate {
+    margin-left: -56px;
+    margin-right: calc(-1 * (var(--gap) + var(--aside)) - 56px);
+    padding: 32px 40px 28px;
+    font-size: 19px;
+  }
+}
+@media (max-width: 720px) {
+  .page .plate {
+    margin-inline: -20px;
+    padding: 22px 20px;
+    border-radius: 0;
+  }
+}
+.plate .lab {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.plate .big {
+  font-size: 1.45em;
+  font-style: italic;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.plate .big b {
+  font-weight: 600;
+}
+.page .plate .hands__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  margin: 8px 0;
+}
+.plate button {
+  touch-action: manipulation;
+}
+[data-waits] :is(button, [role="slider"]) {
+  cursor: progress;
+}
+
+/* One of a few, side by side. */
+.choose {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 18px;
+  padding: 3px;
+  border-radius: 23px;
+  background: color-mix(in srgb, var(--canopy) 9%, transparent);
+}
+.choose button {
+  min-height: 40px;
+  padding: 4px 15px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.choose button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--air-2);
+  box-shadow: 0 1px 3px rgba(33, 51, 40, 0.18);
+}
+
+/* A number that can be dragged. */
+.scrub {
+  display: inline-block;
+  margin: 0 0.05em;
+  padding: 0 0.3em;
+  font-weight: 600;
+  line-height: 1.3;
+  font-feature-settings: "lnum";
+  color: var(--canopy-deep);
+  background: var(--moss-soft);
+  border-radius: 5px;
+  box-shadow: inset 0 -2px 0 var(--moss);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.scrub:is(:hover, :active) {
+  background: var(--canopy-tint);
+  box-shadow: inset 0 -2px 0 var(--canopy);
+}
+.fr {
+  white-space: nowrap;
+  margin-left: 0.08em;
+  font-size: 0.94em;
+}
+.fr :is(sup, sub) {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+/* ── Drawings ────────────────────────────────────────────────────────────────────────────── */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.art text {
+  font-family: var(--font-body);
+  font-size: 17px;
+  text-anchor: middle;
+  fill: var(--ink-3);
+}
+.art [data-start] {
+  text-anchor: start;
+}
+.art .cap {
+  font-size: 21px;
+  font-style: italic;
+  fill: var(--ink);
+}
+.art .sym {
+  font-size: 20px;
+  font-style: italic;
+  fill: var(--ink);
+}
+.art .sym--on {
+  fill: var(--air);
+}
+.art .obj {
+  font-size: 28px;
+  font-style: italic;
+  fill: var(--ink);
+}
+.art .num--goal {
+  font-weight: 600;
+  fill: var(--ink);
+}
+.art .num--pale {
+  font-size: 15px;
+  fill: var(--ink-4);
+}
+.art :is(.axis, .guide, .goal, .hop, .gap, .diag, .curve, .steep, .web, .raw) {
+  fill: none;
+}
+.art .axis {
+  stroke: var(--ink-4);
+}
+.art .guide {
+  stroke: var(--ink-4);
+  stroke-dasharray: 2 4;
+}
+.art .goal {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.art .hop {
+  stroke-width: 1.8;
+}
+.art .hop-a {
+  stroke: var(--canopy);
+}
+.art .hop-b {
+  stroke: var(--other);
+}
+.art .dot-a {
+  fill: var(--canopy);
+}
+.art .dot-b {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.art .gap {
+  stroke: var(--moss);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.art .hit {
+  fill: transparent;
+}
+.art .grab {
+  cursor: grab;
+  touch-action: none;
+}
+.art .grab:active {
+  cursor: grabbing;
+}
+.art .grab:focus {
+  outline: none;
+}
+.art .grab:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .bar {
+  fill: var(--canopy);
+}
+.art .hole {
+  fill: var(--field);
+  stroke: var(--miss);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.art .found {
+  fill: var(--fruit);
+}
+/* The words of a wide drawing do not shrink with it. */
+@media (max-width: 999.98px) {
+  .art:not(.art--square) text {
+    font-size: 22px;
+  }
+}
+@media (max-width: 720px) {
+  .art:not(.art--square) text {
+    font-size: 30px;
+  }
+  .art:not(.art--square) .num--pale {
+    display: none;
+  }
+}
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.zoom input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  accent-color: var(--canopy);
+}
+
+/* A picture and its words, side by side. The words keep their height while they change: --say is how tall they may become. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+.duo--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.duo__say {
+  min-height: var(--say, 9em);
+}
+.plate > * + .duo__say {
+  margin-top: 16px;
+}
+
+/* ── The reader's own step ───────────────────────────────────────────────────────────────── */
+.ownstep {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 12px 34px;
+  align-items: start;
+}
+.ownstep .choose {
+  margin-bottom: 12px;
+}
+.ownstep__said {
+  min-height: 11.5em;
+}
+.ownstep .field {
+  fill: var(--air-2);
+  cursor: crosshair;
+  touch-action: none;
+}
+.ownstep :is(text, .diag, .curve, .steep, .web, .raw) {
+  pointer-events: none;
+}
+.ownstep .diag {
+  stroke: var(--ink-5);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+.ownstep :is(.curve, .steep, .web, .raw) {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ownstep .curve {
+  stroke: var(--moss);
+  stroke-width: 4;
+}
+.ownstep .steep {
+  stroke: var(--evergreen);
+  stroke-width: 7;
+}
+.ownstep .raw {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.ownstep .web {
+  stroke-width: 1.7;
+}
+.gaps > div {
+  display: grid;
+  grid-template-columns: 4.2em 1fr 3.6em;
+  align-items: center;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+.gaps i {
+  height: 7px;
+  min-width: 1px;
+  background: var(--moss);
+  border-radius: 4px;
+}
+.gaps b {
+  font-weight: 400;
+  text-align: right;
+  font-feature-settings: "tnum", "lnum";
+}
+
+/* ── The proof on the bench ──────────────────────────────────────────────────────────────── */
+.page .bench {
+  --line: color-mix(in srgb, var(--moss-soft) 40%, transparent);
+  --faint: color-mix(in srgb, var(--moss-soft) 9%, transparent);
+  --far: color-mix(in srgb, var(--moss-soft) 24%, transparent);
+  --warm: #f3c78f;
+  color: var(--air);
+  background: var(--evergreen);
+}
+.bench .lab,
+.bench .drill__link {
+  color: var(--moss-soft);
+}
+.bench .drill__link {
+  display: block;
+}
+.bench button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+}
+.bench .drill__link {
+  font-size: 16.5px;
+  color: var(--moss-soft);
+}
+.conds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.cond {
+  min-height: 76px;
+  padding: 12px 14px;
+  line-height: 1.35;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.bench :is(.cond, .lines button):hover {
+  background: var(--faint);
+}
+.cond > span {
+  display: block;
+}
+.cond[aria-pressed="true"] {
+  border: 1px dashed var(--fruit);
+}
+.cond[aria-pressed="true"] .cond__was {
+  font-size: 0.86em;
+  opacity: 0.6;
+}
+.cond__now {
+  color: var(--warm);
+}
+.bench :is(.cond[data-lit="near"], [data-lit="near"] > button) {
+  color: var(--ink);
+  background: var(--moss-soft);
+}
+.bench :is(.cond[data-lit="far"], [data-lit="far"] > button) {
+  background: var(--far);
+}
+.bench__mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px 34px;
+}
+.page .lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page .lines li {
+  margin: 0;
+}
+.lines button {
+  display: grid;
+  grid-template-columns: 1.5em 1fr;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  transition: background var(--dur-fast);
+}
+.lines b {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--moss);
+}
+.lines [data-lit="self"] button {
+  box-shadow: inset 0 0 0 1.5px var(--moss-soft);
+}
+.lines [data-lit="near"] b {
+  color: var(--canopy);
+}
+.lines [data-state="wrong"] button {
+  box-shadow: inset 0 0 0 1px var(--moss);
+}
+.lines [data-state="first"] button {
+  color: #1d1205;
+  background: var(--fruit);
+}
+.lines [data-state="first"] b {
+  color: inherit;
+}
+.lines [data-state="falls"] button {
+  text-decoration-thickness: 1px;
+  opacity: 0.5;
+}
+.page .bench .bench__own {
+  margin: 0;
+  padding: 0 12px 6px calc(12px + 1.7em);
+  font-size: 0.92em;
+  line-height: 1.4;
+  color: var(--warm);
+}
+.bench__say {
+  min-height: 9em;
+}
+.bench__ex {
+  padding-top: 0.7em;
+  border-top: 1px solid var(--line);
+}
+
+/* ── Remainders, and being the opponent ──────────────────────────────────────────────────── */
+.trick {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px 34px;
+  align-items: center;
+}
+.trick__say {
+  min-height: 9em;
+}
+.trick .grid {
+  display: grid;
+  grid-template-columns: 3.4em repeat(var(--n), minmax(0, 1fr));
+  gap: 7px;
+  align-items: center;
+}
+.trick .grid__c {
+  grid-column: 1 / -1;
+  padding-left: 3.8em;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.trick .grid b {
+  font-weight: 400;
+  text-align: center;
+  color: var(--ink-3);
+}
+.trick .grid .grid__r {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 12px;
+}
+.trick .grid__r:not(:has(small)) {
+  justify-content: flex-end;
+}
+.trick .grid__r small {
+  font-size: 0.9em;
+  font-style: italic;
+}
+.trick .grid button,
+.refute button {
+  font: inherit;
+  font-size: 1.1em;
+  line-height: 1.15;
+  font-feature-settings: "lnum";
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.trick .grid button {
+  min-height: 60px;
+  padding: 4px;
+}
+:is(.trick .grid, .refute) button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.trick .grid [data-on="one"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.trick .grid [data-on="many"] {
+  background: #f3cf9f;
+}
+.trick .grid [data-on="none"] {
+  color: var(--ink-3);
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(74, 98, 83, 0.16) 6px 7px);
+}
+.trick .grid [data-last] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.refute {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 6px;
+}
+.refute button {
+  width: 48px;
+  height: 48px;
+}
+.refute [data-tried="no"] {
+  color: var(--ink-3);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.refute [data-tried="yes"] {
+  background: var(--fruit);
+}
+.refute__say {
+  min-height: 3em;
+}
+
+/* ── There and back ──────────────────────────────────────────────────────────────────────── */
+.round {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.round__eq {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1.15em;
+}
+.round__eq button {
+  min-height: 46px;
+  padding: 7px 20px;
+  font: inherit;
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: 23px;
+  cursor: pointer;
+}
+.round__eq [aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.page .plate .round__say {
+  margin-top: 8px;
+  text-align: center;
+}
+.round .edge path {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 1.6;
+}
+.round .edge[data-on] path {
+  stroke: var(--canopy);
+  stroke-width: 4.5;
+}
+
+/* ── The same sentence in other places ───────────────────────────────────────────────────── */
+.world {
+  display: grid;
+  max-width: 46rem;
+  font-size: 1.12em;
+  line-height: 1.55;
+}
+.world > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.world > [data-off] {
+  visibility: hidden;
+}
+.world strong {
+  font-weight: 400;
+  background: var(--canopy-tint);
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px var(--canopy-tint);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.page .world blockquote {
+  margin: 0.6em 0 0.6em 1.4em;
+  color: inherit;
+}
+.world__so {
+  font-size: 0.9em;
+  color: var(--ink-3);
+}
+.world dl {
+  margin: 0;
+}
+.world dl > div {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.world dt {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.world dd {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .duo,
+  .ownstep,
+  .bench__mid,
+  .trick {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .conds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .duo__say,
+  .ownstep__said,
+  .bench__say,
+  .trick__say {
+    min-height: 0;
+  }
+  .world dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .trick .grid {
+    grid-template-columns: 3em repeat(var(--n), minmax(0, 1fr));
+    gap: 4px;
+  }
+  .trick .grid button {
+    min-height: 52px;
+    font-size: 16px;
+  }
+}
+
+/* ── Coming back ─────────────────────────────────────────────────────────────────────────── */
+.comeback {
+  margin: -16px 0 30px;
+}
+.page .comeback p {
+  margin: 0;
+  color: var(--ink-3);
+}
+.part[data-back] > .prose:first-child h2 {
+  margin: 44px 0 4px;
+  font-size: 19px;
+  color: var(--ink-3);
+}
+.part__ask {
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.page .part__ask p {
+  margin: 0 0 0.3em;
+}
+
+/* Beside the text there is no room for these. */
+.sheet :is(.plate, .comeback) {
+  display: none;
+}
+@media print {
+  .comeback {
+    display: none;
+  }
+}

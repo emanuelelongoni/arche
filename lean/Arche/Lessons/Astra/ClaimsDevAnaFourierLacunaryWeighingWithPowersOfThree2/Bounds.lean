@@ -13,10 +13,10 @@ lemma period (n : ℕ) : Function.Periodic (e n) 1 := by
   push_cast
   rw [mul_add,mul_one,exp_add,mul_comm _ (n:ℂ),exp_nat_mul_two_pi_mul_I,mul_one]
 
-lemma quarter (n : ℕ) : e n (1/4) = I^n := by
+lemma quarter (n : ℕ) : e n (1/4) = I ^ n := by
   unfold e
   push_cast
-  rw [show 2*(π:ℂ)*I*n*(1/4) = n*(π/2*I) by ring, exp_nat_mul,exp_pi_div_two_mul_I]
+  rw [show 2*(π:ℂ)*I*n*(1/4) = n*(π/2*I) by ring, exp_natCast_mul,exp_pi_div_two_mul_I]
 
 lemma lower : 7 ≤ ‖f (1/4)‖ := by
   have h : (f (1/4)).im = 10 := by

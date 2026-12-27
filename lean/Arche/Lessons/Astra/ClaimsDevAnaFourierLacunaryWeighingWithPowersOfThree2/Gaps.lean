@@ -18,11 +18,13 @@ theorem certificate :
     specialize h n
     push_cast at h
     nlinarith [mul_lt_mul_of_pos_right b (show 0 < (n:ℝ)+1 by positivity)]
-  · rw [Nat.factorial_succ,Nat.cast_mul]
+  · dsimp only
+    rw [Nat.factorial_succ (n+1),Nat.cast_mul]
     gcongr
     push_cast
     linarith [Nat.cast_nonneg (α := ℝ) n]
-  · rw [Nat.fib_add_two (n := n+1),Nat.fib_add_two (n := n)]
+  · dsimp only
+    rw [Nat.fib_add_two (n := n+1),Nat.fib_add_two (n := n)]
     push_cast
     linarith [show (Nat.fib n : ℝ) ≤ Nat.fib (n+1) by exact_mod_cast Nat.fib_le_fib_succ]
 end Arche.Lessons.Astra.ClaimsDevAnaFourierLacunaryWeighingWithPowersOfThree2.Gaps

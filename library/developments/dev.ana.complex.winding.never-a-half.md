@@ -92,6 +92,8 @@ Measure the angle from the ray. Then the path is on the ray exactly when the fol
 
 This is the best way for the eye. It does not need any calculation.
 
+::proofs three-proofs
+
 ::live ana-complex/turns
 
 ::drills count

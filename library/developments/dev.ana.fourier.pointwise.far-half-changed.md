@@ -124,6 +124,8 @@ $$\hat f(n) = \int_0^1\frac{f(x) - f(x + h)}2\,e_{-n}(x)\,dx .$$
 So $|\hat f(n)|$ is at most half of the greatest change of $f$ on a way of the length $\frac1{2|n|}$.
 :::
 
+::proofs two-proofs
+
 This says more than the first proof. It gives a speed: if $f$ changes little on short ways, the shares are small early. And it needs neither a circle nor whole frequencies.
 
 :::atom ana.fourier.riemann-lebesgue | Fast waves average out

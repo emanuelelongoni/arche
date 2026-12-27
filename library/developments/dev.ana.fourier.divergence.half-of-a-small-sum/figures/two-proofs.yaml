@@ -1,0 +1,43 @@
+# How the proofs hang together. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Two proofs of one statement: there is a continuous function whose partial sums at 0 are not bounded. The first stem puts infinitely many blocks into one
+  function. It uses that the harmonic sum passes every bound. The second proof has two rooms: the norms of the partial sums are not bounded, which uses the
+  harmonic sum again, and maps that are bounded at each vector are bounded together, which uses that the space of the functions is complete.
+caption: 'The harmonic sum carries both proofs. In the first it is the half of a block that remains after the cut. In the second it is the size of the weight. The first proof builds $f$ from blocks, and the second leaves the building to a theorem that knows nothing of waves.'
+height: {wide: 520, narrow: 770}
+ground: {wide: 352, narrow: 564}
+rooms:
+  goal:
+    text: 'A continuous $f$ whose partial<br>sums at $0$ are not bounded'
+    wide: [50, 62, 44, 96]
+    narrow: [50, 62, 80, 96]
+    tone: goal
+  blocks:
+    text: 'Infinitely many<br>blocks, each at most<br>$2\pi$, in one function'
+    wide: [18, 238, 33, 108]
+    narrow: [23, 236, 43, 124]
+  norms:
+    text: 'The norms $L_N$ of<br>$f \mapsto S_Nf(0)$<br>are not bounded'
+    wide: [52, 238, 30, 108]
+    narrow: [50, 430, 42, 120]
+  together:
+    text: 'Bounded at each<br>vector, bounded<br>together'
+    wide: [85, 238, 28, 108]
+    narrow: [80, 236, 36, 124]
+  harmonic:
+    text: '$1 + \frac12 + \dots + \frac1n$<br>passes every bound'
+    wide: [35, 446, 30, 100]
+    narrow: [27, 660, 46, 104]
+    tone: ground
+  complete:
+    text: 'The space of the<br>functions is<br>complete'
+    wide: [85, 446, 28, 108]
+    narrow: [81, 660, 36, 120]
+    tone: ground
+struts:
+  - [blocks, goal, 14, -16]
+  - [norms, goal, 13, 0]
+  - [together, goal, 14, 16]
+  - [harmonic, blocks, 12, [0, -65]]
+  - [harmonic, norms, 12, 0]
+  - [complete, together, 12, [0, 45]]

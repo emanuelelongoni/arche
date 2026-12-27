@@ -141,6 +141,8 @@ Take for $X$ the continuous functions with the period $1$, and for $\mathcal T$ 
 
 Now we have two proofs. The first one shows the function and the numbers $N$. The second one shows none, but it says *why*: the weights have an unbounded absolute integral. It works in the same way for every other method to get back a function from its shares, and it needs only one number for each step. And it works at every other point as well as at $0$. So it was no accident.
 
+::proofs two-proofs
+
 :::pause
 The averages $\sigma_Nf(0)$ use the weight $F_N \ge 0$ with the integral $1$. What is the norm of $f \mapsto \sigma_Nf(0)$? Which theorem fits to this?
 +++

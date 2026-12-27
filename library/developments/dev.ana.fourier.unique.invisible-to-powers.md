@@ -152,6 +152,8 @@ Now look at $\int hp^k$. Outside the interval it stays bounded for all $k$. On t
 
 Both proofs show that the waves can point at a single place. The first does it with the weight $F_N$, the second with $p^k$.
 
+::proofs two-proofs
+
 ::drills unique
 
 ## Everything is there

@@ -147,6 +147,8 @@ For $R \to \infty$ this tends to $0$. So $f(z) = f(0)$.
 *Why discs, and not circles?* Two different circles have at most two points in common, however large they are. So that $f$ is bounded only says that the two averages differ by at most $2M$. There is no common part that would make this smaller for large circles.
 :::
 
+::proofs two-proofs
+
 The first proof gives more. [A holomorphic function on the whole plane that grows at most like $|z|^n$](/atom/ana.complex.liouville.comparison) is a polynomial of degree at most $n$. The second one asks for less: it needs averages only, and no multiplication of complex numbers. So it also works for bounded functions on the whole space whose value at each point is the average over every ball around it.
 
 And the sine? On the whole plane it must be unbounded. Going up the imaginary axis one sees it: $|\sin(iy)| = \frac{e^y - e^{-y}}2$ for $y > 0$. [The real line shows only a small part of the function.](/atom/ana.complex.false-real-liouville)

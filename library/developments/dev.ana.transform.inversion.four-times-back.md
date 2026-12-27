@@ -191,6 +191,8 @@ For part 2 compare $f$ with a multiple of the bell $\gamma$ that has the same va
 
 So the way back is right because *nothing else is possible*. Whatever respects both multiplying and differentiating is a number, and one test function tells us which.
 
+::proofs two-proofs
+
 Which of the two proofs is better? The first one works for more functions, also for some that are not smooth. The second shows where the theorem comes from. In quantum mechanics the multiplication by $x$ stands for the position of a particle, and the derivative, up to a factor, for its momentum. Then the exercise says: what commutes with position and momentum is only a number.
 
 ## Lengths stay

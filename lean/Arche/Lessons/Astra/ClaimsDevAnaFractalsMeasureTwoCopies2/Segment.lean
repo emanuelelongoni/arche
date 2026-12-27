@@ -39,8 +39,8 @@ theorem raise_by_stretching :
   have lt : Real.log 2 / Real.log 3 < 1 := by
     rw [div_lt_one (Real.log_pos (by norm_num))]
     exact Real.log_lt_log (by norm_num) (by norm_num)
-  apply a.not_gt
-  rw [← ENNReal.ofReal_one]
-  exact ENNReal.ofReal_lt_ofReal (by norm_num) lt
+  have b := ENNReal.toReal_mono ENNReal.ofReal_ne_top a
+  rw [ENNReal.toReal_one,ENNReal.toReal_ofReal (by positivity)] at b
+  exact lt.not_ge b
 
 end Arche.Lessons.Astra.ClaimsDevAnaFractalsMeasureTwoCopies2.Segment

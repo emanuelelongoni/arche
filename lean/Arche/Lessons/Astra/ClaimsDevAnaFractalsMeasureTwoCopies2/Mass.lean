@@ -63,10 +63,10 @@ theorem whichBound :
       (1/2) 7 (by norm_num) 1 (by norm_num) (by simpa using hg)
     simpa [ENNReal.coe_div (show (2 : ℝ≥0) ≠ 0 by norm_num)] using h.2.2
   · refine ⟨{0}, measurableSet_singleton _, ?_, ⟨Measure.dirac 0, by simp⟩,
-      dimH_singleton _, by simpa using hp⟩
+      dimH_singleton _, by simp⟩
     intro n
     refine ⟨fun _ => 0, singleton_subset_iff.mpr ?_⟩
-    exact mem_iUnion.mpr ⟨⟨0, by positivity⟩, le_rfl, by simp; positivity⟩
+    exact mem_iUnion.mpr ⟨⟨0, by positivity⟩, le_rfl, by simp⟩
   · have h := countable_range (fun q : ℚ => (q : ℝ))
     refine ⟨_, h.measurableSet, ?_, h.dimH_zero, h.dimH_zero.trans_lt hp⟩
     intro a b hab

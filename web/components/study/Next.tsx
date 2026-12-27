@@ -451,7 +451,8 @@ function Session({ items, one, heading, show, anew }: { items: Item[]; one: bool
 
 /** What an assessment found, in words: how far the reader seems to have come, and where it ends. */
 function Found({ data: d, belief: b, among, log }: { data: NextData; belief: Belief; among: boolean[]; log: Logged[] }) {
-  const own = d.readings.flatMap((_, i) => (among[i] ? [i] : []));  // Without one good answer the questions showed nothing of the kind, however probable a reading was before them.
+  const own = d.readings.flatMap((_, i) => (among[i] ? [i] : []));
+  // Without one good answer the questions showed nothing of the kind, however probable a reading was before them.
   const some = log.some((l) => l.result === "right");
   const has = (i: number) => some && b.held[i] >= 0.75;
   // The last ones that they seem to have, nearest to what was asked.

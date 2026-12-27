@@ -10,7 +10,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-On this page the whole numbers are the integers, so the negative ones are among them, and fractions may be negative too. I think of two such numbers and tell you only their sum and their difference. Then you know my numbers. If the sum is $7$ and the difference is $3$, they were $5$ and $2$. So the rule
+By whole numbers I mean the integers, so the negative ones are among them, and fractions may be negative too. I think of two such numbers and tell you only their sum and their difference. Then you know my numbers. If the sum is $7$ and the difference is $3$, they were $5$ and $2$. So the rule
 
 $$f(x, y) = (x + y,\ x - y)$$
 

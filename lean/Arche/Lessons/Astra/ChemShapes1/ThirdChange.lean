@@ -46,7 +46,6 @@ lemma insertions : ∀ i : I, ∀ d : I, 1 ≤ d → d ≤ 3 → ∀ j : Fin 3,
   decide +kernel
 
 def TripleClaim : Prop :=
-
     (∀ s : S, s.card = 3 → ∀ t : S, t.card = 3 → (same s t ↔ gaps s = gaps t)) ∧
     (∀ i : Fin 3, (rep i).card = 3 ∧ gaps (rep i) = gapList i) ∧
     (∀ s : S, s.card = 3 → ∃! i : Fin 3, same (rep i) s) ∧
@@ -93,3 +92,60 @@ def PairClaim : Prop :=
 lemma pairProof : PairClaim := by
   unfold PairClaim related
   decide +kernel
+
+/-- Numbering starts at zero, so the mirrors written as 3-i, 4-i, 5-i,
+2-i in the reading are here 1-i, 2-i, 3-i, 0-i. -/
+def stabilizer (a b : I) := Finset.univ.filter fun g : I × Bool =>
+  ({a,b} : S).image (move g) = {a,b}
+
+def Stabilizers : Prop :=
+  stabilizer 0 1 = {(0,false),(1,true)} ∧
+  stabilizer 0 2 = {(0,false),(2,true)} ∧
+  stabilizer 0 3 = {(0,false),(3,false),(3,true),(0,true)} ∧
+  move (1,true) 2 = 5 ∧ move (1,true) 3 = 4 ∧
+  move (2,true) 1 = 1 ∧ move (2,true) 4 = 4 ∧ move (2,true) 3 = 5 ∧
+  move (3,false) 1 = 4 ∧ move (3,true) 1 = 2 ∧ move (0,true) 1 = 5
+
+lemma stabilizers : Stabilizers := by
+  unfold Stabilizers
+  decide +kernel
+
+def free (a b : I) : S := ({a,b} : S)ᶜ
+
+/-- With a distinct third label the original pair must be kept setwise. -/
+def marked (a b x y : I) : Prop := ∃ g ∈ stabilizer a b, move g x = y
+instance (a b x y : I) : Decidable (marked a b x y) := by unfold marked; infer_instance
+
+def markedClass (a b x : I) : S := (stabilizer a b).image fun g => move g x
+
+lemma classKey : ∀ a b : I, a ≠ b → ∀ x ∈ free a b, ∀ y ∈ free a b,
+    (marked a b x y ↔ markedClass a b x = markedClass a b y) ∧
+    (marked a b x y ↔ gaps {a,b,x} = gaps {a,b,y}) := by
+  decide +kernel
+
+def number (d : ℕ) := if d = 1 then 2 else if d = 2 then 3 else 1
+
+def Counts : Prop := ∀ a b : I, a ≠ b →
+  ((free a b).image (markedClass a b)).card = number (gap a b) ∧
+  ((free a b).image (fun x => gaps {a,b,x})).card = number (gap a b) ∧
+  ∀ x ∈ free a b, ∀ y ∈ free a b,
+    (marked a b x y ↔ markedClass a b x = markedClass a b y) ∧
+    (marked a b x y ↔ same {a,b,x} {a,b,y})
+
+lemma counts : Counts := by
+  have size : ∀ a b : I, a ≠ b →
+      ((free a b).image (markedClass a b)).card = number (gap a b) ∧
+      ((free a b).image (fun x => gaps {a,b,x})).card = number (gap a b) := by
+    decide +kernel
+  have three : ∀ a b : I, a ≠ b → ∀ x ∈ free a b, ({a,b,x} : S).card = 3 := by
+    decide +kernel
+  intro a b ne
+  refine ⟨(size a b ne).1,(size a b ne).2,?_⟩
+  intro x hx y hy
+  rw [orbits _ (three a b ne x hx) _ (three a b ne y hy)]
+  exact classKey a b ne x hx y hy
+
+theorem certificate : PairClaim ∧ TripleClaim ∧ Stabilizers ∧ Counts :=
+  ⟨pairProof,triples,stabilizers,counts⟩
+
+end Arche.Lessons.Astra.ChemShapes1.ThirdChange

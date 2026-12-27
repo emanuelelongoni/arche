@@ -290,25 +290,25 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
 1. **Why do all the cosets of a subgroup have the same size?** **Exists:** `dev.grp.cosets.lagrange.equal-cosets`. 7 atoms.
    - *Answer:* Multiplication by $g$ carries $H$ onto $gH$ and can be undone, so every coset is a copy of $H$. This half is true for any subset. That two copies are equal or do not meet is the other half, and there one uses that $H$ is a subgroup.
    - *Opening:* The multiples of three slide along the number line and only three sets ever appear. In $S_3$, a far less orderly group, the same happens with $\lbrace e, (1\,2) \rbrace$.
-   - *Afterwards the reader can* prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup, such as the odd integers
+   - *Afterwards the reader can* prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup. The shifts of $\{0,1\}$ in $\mathbb Z$ overlap, those of the set of odd integers do not
    - *Afterwards the reader can* decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
    - *Afterwards the reader can* explain why a divisor of $|G|$ need not be the order of a subgroup
    - *Needs* [How does one recognise a subgroup?](#subgroups): What a subgroup is, and how one is recognised.
    - *Helped by* [Why does the order of an element divide the order of a finite group?](#order-of-element): The case of the powers of one element, drawn as circles.
-   - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): There the pieces are no longer equal, and the count becomes an average.
+   - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): There the pieces are orbits, which can differ in size, and the count becomes an average.
    - *For the writer:* Prove on the page that a subgroup $H$ of index two contains every square: if $g$ is not in $H$, multiplying by $g$ exchanges the two cosets. All eight three-cycles of $A_4$ are squares.
 2. **Why are the fibres of an orbit map cosets?** **Exists:** `dev.grp.actions.orbit-map.fibres-are-cosets`. 4 atoms.
    - *Answer:* If $g$ and $h$ both carry $x$ to $y$, then $h^{-1}g$ leaves $x$ alone. So one solution $h$ gives them all as the coset $hG_x$, and every point that is reached at all is reached equally often.
    - *Opening:* Ask each of the six permutations of $1, 2, 3$ only where it sends $1$. The answers form three piles of two, and only one of the piles is a subgroup.
    - *Afterwards the reader can* find every element that carries $x$ to $y$ from a single one
-   - *Afterwards the reader can* compute the size of an orbit from a stabiliser, and of a stabiliser from an orbit
+   - *Afterwards the reader can* for a finite group of known order compute the size of an orbit from a stabiliser and the other way round, and for any group match the orbit with the cosets of the stabiliser
    - *Afterwards the reader can* recognise the fibres of a homomorphism and the conjugators of two elements as the same theorem
-   - *Afterwards the reader can* explain why moves that cannot be undone break the count
+   - *Afterwards the reader can* explain why the count can break if moves cannot be undone
    - *Needs* [Why do all the cosets of a subgroup have the same size?](#fibres): The answer is stated with cosets, and the count uses that they have one size.
    - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Let the space of a covering be path connected. The loops at a point below permute the sheets above it, and those that leave one sheet in place form a subgroup of the fundamental group. The sheets correspond to its cosets.
 3. **How large is a product of two subgroups?** **Exists:** `dev.grp.cosets.product-formula.size`. 3 atoms.
-   - *Answer:* $HK$ is a union of cosets of $K$, one for each coset of $H \cap K$ in $H$, so $|HK|\,|H \cap K| = |H|\,|K|$. The formula holds whether or not $HK$ is a subgroup, and counting is a good way to find out which.
-   - *Opening:* In $S_3$ two subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
+   - *Answer:* $HK$ is a union of cosets of $K$, one for each coset of $H \cap K$ in $H$, so $|HK|\,|H \cap K| = |H|\,|K|$. The formula holds whether or not $HK$ is a subgroup, and sometimes a count decides it: if $|HK|$ does not divide the order of the group, $HK$ is no subgroup.
+   - *Opening:* In $S_3$ two different subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
    - *Afterwards the reader can* prove the formula by cutting $HK$ into cosets of $K$
    - *Afterwards the reader can* show by a count that two large subgroups must meet, or that they fill the group
    - *Afterwards the reader can* decide whether $HK$ is a subgroup by comparing it with $KH$
@@ -321,11 +321,11 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
    - *Afterwards the reader can* see the product as an orbit of $H \times K$, and so recognise the formula as orbit and stabiliser again
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The last section reads the count as an orbit with its stabiliser.
    - *Needs* [How large is a product of two subgroups?](#fibres): The formula is taken as known, and the question is what its denominator means.
-   - *Leads to* [In how many ways can an element of a double coset be written?](#index): Put $g$ between $h$ and $k$. The fibres stay even, but the subgroup now changes with $g$.
+   - *Leads to* [In how many ways can an element of a double coset be written?](#index): Put a fixed $g$ between $h$ and $k$. The fibres over the products $hgk$ still have one size, that of $H\cap gKg^{-1}$. With another $g$ it may be another one.
    - *Leads to* [How many solutions does a system of linear equations have?](linear.md#elimination): One solution of a linear system gives all the others by adding the kernel, for the same reason.
    - *Leads to* [What changes over a ring?](linear.md#tensors): In $hk = (hx)(x^{-1}k)$ a common element crosses the gap. Over a ring that need not be commutative this becomes a rule, $mr \otimes n = m \otimes rn$. So the scalar acts on the right of one and on the left of the other.
 5. **What survives of the product formula without finiteness?** **Exists:** `dev.grp.cosets.product-formula.without-finiteness`. 3 atoms.
-   - *Answer:* The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices, the matching gives $[H : H \cap K] \le [G : K]$, and equality means $HK = G$ only while the indices are finite.
+   - *Answer:* The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices, the matching gives $[H : H \cap K] \le [G : K]$. It reaches every coset of $K$ exactly when $HK=G$. So if $[G:K]$ is finite, equality means $HK = G$. If it is infinite, the two sizes can agree without that.
    - *Opening:* Put $6\mathbb{Z}$ and $10\mathbb{Z}$ into the product formula. Every number on the page becomes infinite, and yet something true about $2\mathbb{Z}$ and $30\mathbb{Z}$ is still in sight.
    - *Afterwards the reader can* separate the part of a proof that matches from the part that counts
    - *Afterwards the reader can* bound the index of an intersection, and say when the bound is reached
@@ -338,27 +338,27 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
    - *Leads to* [When do two flat pieces of a space meet?](geometry.md#affine): The cosets $aH$ and $bK$ meet exactly when $a^{-1}b$ lies in $HK$, and then in one coset of $H \cap K$. For lines and planes this is the test whether they meet: the shift between them must lie in the sum of their directions.
 6. **What is left of a group if we keep only how it moves itself?** *(bridge)* **Exists:** `dev.grp.actions.torsors.fibre-of-multiplication`. 6 atoms.
    - *Answer:* Forget the multiplication and keep only how the group moves its own elements. What is left is a set that is not empty, on which the group acts so that exactly one element carries any point to any other. Such a set is called a torsor. Choose any point as origin and it becomes the group. Two choices differ by one element. Differences make sense before any choice, positions do not.
-   - *Opening:* The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of themselves. Is this set a coset of some subgroup of $H \times K$?
+   - *Opening:* Fix an element $g$ of $HK$. The ways of writing it as $hk$ are as many as the elements of $H \cap K$, and look alike from each of themselves. Is this set a coset of some subgroup of $H \times K$?
    - *Afterwards the reader can* recognise a torsor among cosets, transporters, solutions of a linear equation and ordered bases
    - *Afterwards the reader can* turn a torsor into a group by choosing an origin, and say what changes with the choice
    - *Afterwards the reader can* explain why a section of a family of torsors is a choice of origin in every fibre at once
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): Transporters are the first examples.
    - *Needs* [How many ways can an element of $HK$ be written?](#fibres): The motivating fibre is the set of ways to write one element of $HK$.
-   - *Leads to* [When does a family give every vector exactly one name?](linear.md#basis): The ordered bases of $F^n$ are a torsor for the invertible matrices, so none of them is the first. There one sees what is gained by choosing one: every vector gets exactly one list of coordinates.
+   - *Leads to* [When does a family give every vector exactly one name?](linear.md#basis): The ordered bases of $F^n$ are a torsor for the invertible matrices, so any one of them can serve as the origin. There one sees what is gained by choosing one: every vector gets exactly one list of coordinates.
    - *Leads to* [What makes a section a homomorphism?](#complements): A section is a choice of origin in each coset, and one asks whether the choices can be made to multiply.
    - Joins: [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
 7. **When do two subgroups permute?** *(tangent)* **Exists:** `dev.grp.cosets.product-formula.permute`. 6 atoms.
    - *Answer:* Exactly when $HK$ is a subgroup, and normality of either is enough but not necessary. When they do permute, products behave as joins, and an intermediate subgroup splits along the same two factors.
    - *Opening:* In $D_4$ the subgroup generated by one reflection permutes with some subgroups and not with others. What does $HK = KH$ promise, if elements of $H$ and $K$ need not commute?
    - *Afterwards the reader can* use Dedekind's law to split a subgroup that lies between $H$ and $HK$
-   - *Afterwards the reader can* show with $D_4$ that the law fails when neither subgroup contains the other
+   - *Afterwards the reader can* show in $D_4$ that the law for joins, $(H\vee K)\cap L=H\vee(K\cap L)$, can fail even with $H\le L$ when $H$ and $K$ do not permute
    - *Afterwards the reader can* prove that a maximal subgroup which permutes with its conjugates is normal
    - *Needs* [How large is a product of two subgroups?](#fibres): It asks when $HK$ is a subgroup, and answers with $HK = KH$.
    - *Needs* [When do blocks multiply?](#quotient-group): What it means that a subgroup is normal.
    - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): Two subspaces always permute, because addition does not ask for an order. So everything that they reach together is one sum $u + w$.
    - *Leads to* [When do two quotients of a thing make up the whole?](algebra.md#structures): Go from $x$ to $xh$ and then to $xhk$. The two orders of steps always reach the same places exactly when $HK = KH$. The other page asks this for two ways of sorting into classes, and finds the reason for normal subgroups.
 8. **What does one gain by choosing a point in every coset?** *(tangent)* **Exists:** `dev.grp.cosets.transversals.coordinates`. 4 atoms.
-   - *Answer:* Coordinates. Every element of $G$ is $th$ in one way only, and choices for a chain of subgroups multiply to a choice for the whole chain. The price is that the chosen points need not form a subgroup, so the coordinates do not multiply as the elements do.
+   - *Answer:* Coordinates. Every element of $G$ is $th$ in one way only, and choices for a chain of subgroups multiply to a choice for the whole chain. The price is that the chosen points need not form a subgroup, and that the coordinates of a product need not be the products of the coordinates.
    - *Opening:* An hour and a number of minutes from $0$ to $59$ name each minute of the day once. The whole hours are a subgroup, the sixty numbers are chosen points in its cosets, and adding two times makes the minutes carry.
    - *Afterwards the reader can* choose a transversal, and write any element in the coordinates it gives
    - *Afterwards the reader can* build a transversal of $K$ in $G$ from one of $H$ in $G$ and one of $K$ in $H$

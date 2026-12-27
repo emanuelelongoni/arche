@@ -19,7 +19,7 @@ theorem certificate :
     unfold p
     erw [((gp z).mul (gq z)).fderiv]
     simp
-    <;> ring
+    ring
   refine ⟨by norm_num [g],?_,by simp,?_,mul,by simp [p],?_,by simp [p],?_⟩
   · intro h
     unfold g at h

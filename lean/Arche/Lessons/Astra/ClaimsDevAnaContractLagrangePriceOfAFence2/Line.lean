@@ -26,7 +26,7 @@ theorem certificate :
     · rintro ⟨h,k⟩
       apply ContinuousLinearMap.ext; intro w
       simp
-      <;> linear_combination w.1*h + w.2*k
+      linear_combination w.1*h + w.2*k
   refine ⟨by norm_num [g],by norm_num [f],by norm_num [g],by norm_num [f],?_,?_,?_⟩
   · rintro ⟨x,y⟩ e
     simp only [f,g] at *

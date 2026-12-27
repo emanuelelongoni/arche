@@ -144,7 +144,7 @@ For each parameter $\theta$ let $p_\theta$ be a random variable, a measurable fu
 
 (b) If $p_\theta(x) > \beta$, then $p_\theta(x) > \alpha$. Who promises more, and uses the same $p_\theta$, gives a longer list, or at least not a shorter one.
 
-(c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. An empty list does not contain the true parameter, so it comes with at most the chance $\alpha$, whichever law of the model is true. If $\alpha$ is small, then either something rare has happened, or the model is wrong.
+(c) Let there be one parameter only, and let $X$ be a number that is spread evenly from $0$ to $1$, with $p(x) = x$. For $x \le \alpha$ the list is empty. If $\theta$ is the true parameter, an empty list can occur only if $p_\theta(X) \le \alpha$, and this has at most the chance $\alpha$, whichever $\theta$ it is. If $\alpha$ is small, then either something rare has happened, or the model is wrong.
 :::
 
 :::recall guess

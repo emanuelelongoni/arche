@@ -1,0 +1,65 @@
+owner: dev.lin.inequalities.best.two-offers
+piles:
+- name: proofs
+  title: Which factors prove it
+  show: 2
+  place: before "Two offers"
+  note: '*Two things to check.* On the left no factor may be smaller than the one of the value. On the right stands the bound. A small bound is useless if the left side does not reach.'
+  items:
+  - id: dev.lin.inequalities.best.two-offers/at-most-sixteen
+    marks: {purpose: check-a-bound, capability: apply, about: [geo.convex.duality], needs: [], world: bakery, load: 2, belief: The smaller the bound, the better the factors, whatever stands on the left.}
+    form: choice
+    many: true
+    question: Let $x_1 + x_2 \le 4$, $x_1 + 3x_2 \le 6$ and $x_1, x_2 \ge 0$. Which factors of the two conditions prove that $3x_1 + 5x_2 \le 16$?
+    options:
+    - $2$ and $1$
+    - $1$ and $2$
+    - $3$ and $1$
+    - $2$ and $\frac12$
+    answer:
+    - 0
+    - 1
+    explanation: With $2, 1$ the sum is $3x_1 + 5x_2 \le 14$. With $1, 2$ it is $3x_1 + 7x_2 \le 16$, and because of $x_2 \ge 0$ this is enough. With $3, 1$ the bound is only $18$. With $2, \frac12$ the sum begins with $2\frac12x_1$, which is less than $3x_1$, so its right side $11$ is no bound.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.inequalities.best.two-offers/largest-value
+    marks: {purpose: find-value-and-proof, capability: apply, about: [geo.convex.duality], needs: [], world: inequalities, load: 3}
+    form: numbers
+    question: What is the largest value of $2x_1 + 3x_2$ for real $x_1, x_2 \ge 0$ with $x_1 + 2x_2 \le 6$ and $x_1 + x_2 \le 5$?
+    answer: 11
+    explanation: The sum of both conditions is $2x_1 + 3x_2 \le 11$. There is equality in both for $x_1 = 4$ and $x_2 = 1$, and the value there is $11$.
+    lean: {status: open, scope: To be written.}
+- name: equality
+  title: What must be used up
+  show: 2
+  place: before "When there is no best value"
+  note: '*Read it in one direction only.* A price other than zero means that nothing is left over. If nothing is left over, the price can still be zero.'
+  items:
+  - id: dev.lin.inequalities.best.two-offers/left-over
+    marks: {purpose: slack-and-price, capability: explain, about: [geo.convex.duality], needs: [], world: bakery, load: 2}
+    form: yesno
+    question: A bakery has a best plan, and in it $2$ kilograms of sugar are left over. The prices $y$ give the least bound. Must the price of sugar be $0$?
+    answer: true
+    explanation: The best value and the least bound are equal. So each product $y_i(b - Ax)_i$ is $0$, and for sugar the second factor is $2$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.inequalities.best.two-offers/nothing-left
+    marks: {purpose: slack-and-price-converse, capability: explain, about: [geo.convex.duality], needs: [], world: inequalities, load: 2, belief: If a condition holds with equality in a best plan, its price is positive.}
+    form: yesno
+    question: In a best plan a condition holds with equality, and $y$ gives the least bound. Must the factor $y_i$ of this condition be positive?
+    answer: false
+    explanation: Take $x \ge 0$, with $x \le 1$ and once more $x \le 1$, and the value $x$. The factors $1$ and $0$ give the least bound $1$. In the best plan $x = 1$ both conditions hold with equality.
+    lean: {status: open, scope: To be written.}
+  - id: dev.lin.inequalities.best.two-offers/what-can-happen
+    marks: {purpose: possible-outcomes, capability: explain, about: [geo.convex.duality], needs: [], world: inequalities, load: 3}
+    form: choice
+    many: true
+    question: Let $X$ be the set of the $x \ge 0$ with $Ax \le b$ and $Y$ the set of the $y \ge 0$ with $A^{\mathsf T}y \ge c$. Which cases can occur?
+    options:
+    - $X$ and $Y$ are both empty.
+    - $X$ is not empty, the values $c \cdot x$ are bounded above on $X$, and $Y$ is empty.
+    - $X$ and $Y$ are not empty, and the values $c \cdot x$ are not bounded above on $X$.
+    - $X$ is not empty, the values $c \cdot x$ are not bounded above on $X$, and $Y$ is empty.
+    answer:
+    - 0
+    - 3
+    explanation: If there is a plan and the values are bounded, the theorem gives a best $y$, so $Y$ is not empty. Each element of $Y$ is a bound, so with unbounded values there is none. An example for the last case is one condition $-x \le 0$ with the value $x$. For the first case take $x_1 - x_2 \le -1$ and $-x_1 + x_2 \le 0$ with the value $x_1$.
+    lean: {status: open, scope: To be written.}

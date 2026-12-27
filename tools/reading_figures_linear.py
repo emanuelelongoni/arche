@@ -1662,3 +1662,16 @@ if reading("dev.lin.inequalities.none.zero-below-minus-two"):
         f.line(*at(-0.18 * w[0], -0.18 * w[1]), *at(*w), "h")
         f.arrow(*o, *at(*b), cut=(0, 0), k="l"); f.dot(*at(*b), "b", 4)
         x, y = at(*b); f.text(x - 12, y + 2, "_b_")
+
+if reading("dev.lin.inequalities.best.two-offers"):
+    # Values of plans from below, bounds of prices from above, and 14 where they meet.
+    with Fig("gap", 112) as f:
+        X = lambda v: 128 + (v - 14) * 9
+        y = 56
+        f.line(14, y, 242, y, "h")
+        for a, b in ((2, 1), (1, 1.5), (4, 0)):
+            assert a + b <= 4 and a + 3 * b <= 6; f.arrow(X(3 * a + 5 * b), y - 24, X(3 * a + 5 * b), y, k="a", cut=(0, 5)); f.dot(X(3 * a + 5 * b), y, "a", 3.6)
+        for p, q in ((1, 2), (3, 1), (5, 0)):
+            assert p + q >= 3 and p + 3 * q >= 5; f.arrow(X(4 * p + 6 * q), y + 24, X(4 * p + 6 * q), y, k="b", cut=(0, 5)); f.dot(X(4 * p + 6 * q), y, "b", 3.6)
+        f.dot(X(14), y, "c", 5.5); f.text(X(14), y - 14, "14")
+        f.text(62, 22, "plans", size=12); f.text(196, 98, "prices", size=12)

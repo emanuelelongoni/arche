@@ -61,13 +61,6 @@ $$f \circ h = \mathrm{id}_Y ,$$
 
 a *right inverse* of $f$. Doubling, as a map from $\mathbb{N}$ to $\mathbb{N}$, has many left inverses and no right inverse.
 
-:::aloud
-$f : X \to Y$ | f, from X to Y
-$x \mapsto f(x)$ | x goes to f of x
-$g \circ f$ | g after f
-$\mathrm{id}_X$ | the identity of X
-:::
-
 ## Count the solutions
 
 Let us draw the source above and the target below, with an arrow from each $x$ to $f(x)$. Then everything depends on [how many arrows arrive at a point][^columns] of the target. In other words: how many solutions $x$ has the equation $f(x) = y$? The solutions form a set, the *fibre* of $f$ over $y$.
@@ -155,10 +148,6 @@ Let $f : X \to Y$ be a map.
 
 In the last case $f^{-1}(y)$ is the only solution of $f(x) = y$, and nothing has to be chosen. It works for the empty set too.
 
-:::aloud
-$f^{-1}(y)$ | f inverse of y
-:::
-
 ::drills both
 
 ## Two steps in a row
@@ -191,10 +180,6 @@ Doubling, as a map from $\mathbb{N}$ to itself, is injective and not surjective.
 Let $X$ and $Y$ be finite, with $n$ elements each, and let $f : X \to Y$ be a map. For $y \in Y$ let $k_y$ be the number of elements in the fibre over $y$. Every $x$ lies in one fibre only, the one over $f(x)$. So if we [add the numbers $k_y$][^sum], one for each $y$, we have counted every $x$ once:
 
 $$\sum_{y \in Y} k_y = n .$$
-
-:::aloud
-$\sum_{y \in Y} k_y$ | the sum of k y, over all y in Y
-:::
 
 [^sum]: The sign $\sum$ stands for a sum. The line below it says: one term for each element $y$ of $Y$. If $Y = \lbrace a, b, c \rbrace$, then $\sum_{y \in Y} k_y = k_a + k_b + k_c$. In the same way $\prod_{y \in Y} k_y = k_a \cdot k_b \cdot k_c$ stands for a product.
 

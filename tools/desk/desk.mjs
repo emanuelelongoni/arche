@@ -47,7 +47,7 @@ function page(path) {
   const text = list.texts.find((t) => t.path === here) ?? null;
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
   if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
-  const line = list.texts.filter((t) => t.ready === text.ready && !t.draft === !text.draft), at = line.indexOf(text);
+  const line = list.texts.filter((t) => t.ready === text.ready && !t.draft === !text.draft && !t.unraised === !text.unraised), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {

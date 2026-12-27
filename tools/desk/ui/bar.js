@@ -231,11 +231,11 @@
           decided && h("button.word", { onclick: () => this.send("undo", { ids: [text.id] }) }, "Undo"),
           !decided && open > 0 && h("button.word.back", { title: "⌥B", onclick: () => this.verdict("back") }, "Send back", h("span.long", {}, ` with ${many(open, "comment")}`)),
           !decided && old && h("button.word.main", { title: "This text changed after you opened it", onclick: () => location.reload() }, "Load the new version"),
-          !decided && !old && !text.draft && h("button.word.main", { disabled: open > 0, title: open ? "A comment asks for a change, so this text cannot be approved now. Send it back, or delete the comment." : "⌥A", onclick: () => this.verdict("approve") }, "Approve"),
+          !decided && !old && !text.draft && !text.unraised && h("button.word.main", { disabled: open > 0, title: open ? "A comment asks for a change, so this text cannot be approved now. Send it back, or delete the comment." : "⌥A", onclick: () => this.verdict("approve") }, "Approve"),
         ];
       }
       const stands = text && ({ approved: "Approved", back: `Sent back with ${many(open, "comment")}`, rejected: "Rejected" }[text.standing]
-        ?? `${text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.ready ? "Read by Astra" : "Not settled by Astra yet"} · ${left} left`);
+        ?? `${text.unraised ? "Gets the new design first" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.ready ? "Read by Astra" : "Not settled by Astra yet"} · ${left} left`);
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
         text?.changes && h("button.word", { "aria-expanded": String(this.panel === "changes"), onclick: () => this.show("changes") }, "Changes"),
@@ -373,7 +373,7 @@
       const at = document.activeElement;
       if (this.draft || at?.matches?.("textarea, input, select, math-field, [contenteditable=true]")) return;
       const { text, next, before } = this.page, open = this.open.length, free = text?.standing === "open";
-      const act = { KeyC: () => this.point(), KeyA: free && !open && !text.draft && (() => this.verdict("approve")), KeyB: free && open && (() => this.verdict("back")), ArrowRight: next && (() => { location.href = next.path; }), ArrowLeft: before && (() => { location.href = before.path; }) }[e.code];
+      const act = { KeyC: () => this.point(), KeyA: free && !open && !text.draft && !text.unraised && (() => this.verdict("approve")), KeyB: free && open && (() => this.verdict("back")), ArrowRight: next && (() => { location.href = next.path; }), ArrowLeft: before && (() => { location.href = before.path; }) }[e.code];
       if (!act) return;
       e.preventDefault();
       e.stopPropagation();

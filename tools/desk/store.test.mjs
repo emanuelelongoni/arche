@@ -55,6 +55,14 @@ test("names cannot lead out of the folder", () => {
   assert.equal(sane("verdicts", text.id), true);
 });
 
+test("a reading without the new design can be commented on, not approved", (t) => {
+  const s = desk(t), old = { ...text, unraised: true };
+  assert.throws(() => decide(s, old, "approve"), Refused);
+  s.put("notes", "n1", note);
+  decide(s, old, "back");
+  assert.equal(standing(old, s.read()), "back");
+});
+
 test("what Claude gets holds everything once", (t) => {
   const s = desk(t);
   s.put("notes", "n1", note);

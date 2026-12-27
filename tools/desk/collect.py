@@ -130,6 +130,8 @@ def unproved(files):
     return sum(len(re.findall(r"^\s+status: open\b", here.read(f), re.M)) for f in files if f.endswith((".yaml", ".json")))
 
 
+# The owner reads a reading only once it has the new design; whoever gives it that writes `raised: <day>` in its front matter.
+unraised = {u for u in present if u.startswith("reading:") and not re.search(r"^raised: *\S", here.read(here.parts(u)[0]).split("\n---", 1)[0], re.M)}
 texts = []
 for unit in present:
     kind, name = unit.split(":")
@@ -148,7 +150,8 @@ for unit in present:
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(parts[0], name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
-        "review": state, "left": left, "ready": state == "read" and not left and held.get(parts[0]) not in drafts,
+        "review": state, "left": left, "unraised": unit in unraised,
+        "ready": state == "read" and not left and held.get(parts[0]) not in drafts and unit not in unraised,
         "said": claim.get("said") if claim else None, "pull": held.get(parts[0]), "draft": held.get(parts[0]) in drafts,
     })
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
@@ -186,13 +189,14 @@ for unit in present:
     subject, _, address = place(kind, name)
     state = review(unit)
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
-                  "mark": present[unit][:10], "review": state, "left": 0, "ready": state == "read", "said": (latest.get(unit) or {}).get("said"),
+                  "mark": present[unit][:10], "review": state, "left": 0, "unraised": unit in unraised,
+                  "ready": state == "read" and unit not in unraised, "said": (latest.get(unit) or {}).get("said"),
                   "pull": None, "changes": changes(path)})
 
 
 # ---- every unit of the plan, on its level ----
 
-waits = {t["id"]: "ready" if t["ready"] else "waiting" for t in texts if "changes" not in t}
+waits = {t["id"]: "ready" if t["ready"] else "raising" if t["unraised"] else "waiting" for t in texts if "changes" not in t}
 
 
 def level(kind, planned):
@@ -247,6 +251,7 @@ out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({
     "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
     "texts": texts,
+    "unraised": sorted(unraised),
     "levels": by_level,
     "atoms": {"online": atoms_of(online), "written": atoms_of(here)},
     "online": {"sha": git("rev-parse", "--short", ONLINE).strip(), "at": git("log", "-1", "--format=%cI", ONLINE).strip()},

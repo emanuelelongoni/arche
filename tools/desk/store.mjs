@@ -78,6 +78,7 @@ export function decide(store, text, verdict, now = new Date()) {
   if (!["approve", "back", "reject"].includes(verdict)) throw new Refused("There is no such verdict.");
   if (verdict === "approve" && open) throw new Refused("There are open comments. Send it back with them, or delete them first.");
   if (verdict === "approve" && text.draft) throw new Refused("This is still being written, so there is nothing to approve yet.");
+  if (verdict === "approve" && text.unraised) throw new Refused("This reading gets the new design first. Read it after that.");
   if (verdict === "back" && !open) throw new Refused("Say first what should change.");
   store.put("verdicts", text.id, { verdict, mark: text.mark, title: text.title, at: now.toISOString() });
 }

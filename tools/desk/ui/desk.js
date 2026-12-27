@@ -53,8 +53,9 @@ function twice(label, sure, act, kind = "button") {
 
 const STANDS = {
   ready: ["To read", (t) => t.ready && t.standing === "open", "Finished, and read by Astra. They wait for you alone."],
-  waiting: ["Before Astra", (t) => !t.ready && !t.draft && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
-  writing: ["In progress", (t) => t.draft && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
+  waiting: ["Before Astra", (t) => !t.ready && !t.draft && !t.unraised && t.standing === "open", "Written, but Astra has not finished with them. You may read ahead; none goes online before both of you agree."],
+  raising: ["New design first", (t) => t.unraised && t.standing === "open", "Readings that do not have the new design yet. Nothing is asked of you here. Each comes back to you by itself when it has the design and Astra has read it."],
+  writing: ["In progress", (t) => t.draft && !t.unraised && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
   back: ["Sent back", (t) => t.standing === "back", "Your comments are with Claude. A text comes back to you when each has an answer."],
   approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
   rejected: ["Rejected", (t) => t.standing === "rejected", "These do not go online."],
@@ -68,17 +69,23 @@ const those = (stand) => S.texts.filter(STANDS[stand][1]);
 const drafts = {}; // what is typed for an assignment and not saved yet
 let opened; // the assignment that is unfolded
 
+/** Readings without the new design are not asked for, so an assignment of nothing else rests, as does one that names them in `after`. */
+const unraised = (id) => S.unraised?.includes(id) ?? false;
+const rests = (t) => (t.after ?? []).some(unraised) || (t.texts?.length > 0 && t.texts.every(unraised));
+const minutesOf = (t) => (t.minutes && t.texts?.some(unraised) ? Math.max(5, Math.round((t.minutes * t.texts.filter((id) => !unraised(id)).length) / t.texts.length)) : t.minutes);
+
 function today() {
   const tasks = Object.entries(S.tasks).map(([id, t]) => ({ id, ...t, answer: S.answers[id] ?? {} })).sort((a, b) => a.order - b.order);
-  const left = tasks.filter((t) => !t.answer.done), done = tasks.filter((t) => t.answer.done);
+  const later = tasks.filter((t) => !t.answer.done && rests(t));
+  const left = tasks.filter((t) => !t.answer.done && !rests(t)), done = tasks.filter((t) => t.answer.done);
   if (opened === undefined && left.length) opened = left[0].id;
   const read = those("ready"), first = read[0];
-  const minutes = left.reduce((sum, t) => sum + (t.minutes ?? 0), 0);
+  const minutes = left.reduce((sum, t) => sum + (minutesOf(t) ?? 0), 0);
   return [
     h("h1", {}, new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })),
-    h("p.lead", {}, left.length ? `${many(left.length, "assignment")}, the most useful first. All of them together take about ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}.` : Object.keys(S.tasks).length ? "Everything Claude asked of you is done." : "No assignments yet. When Claude gives you a file with some, drop it anywhere on this page."),
+    h("p.lead", {}, left.length ? `${many(left.length, "assignment")}, the most useful first. All of them together take about ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}.` : later.length ? "Nothing is asked of you now." : Object.keys(S.tasks).length ? "Everything Claude asked of you is done." : "No assignments yet. When Claude gives you a file with some, drop it anywhere on this page."),
     h("div.today", {},
-      h("div", {}, h("ul", {}, left.map(task)), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
+      h("div", {}, h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the readings have their new design: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
       h("aside.aside", {},
         first && h("section.next", {}, tree(), h("p", {}, `${many(read.length, "text")} to read. Next:`), h("h2", {}, rich(first.title)), h("a.button", { href: first.path }, "Begin")),
         S.board.dates?.length > 0 && facts("Coming up", S.board.dates.map((d) => [d.day, d.what])))),
@@ -90,10 +97,10 @@ function task(t) {
   const open = opened === t.id, draft = drafts[t.id] ??= { words: t.answer.words ?? "", choice: t.answer.choice ?? null };
   const verb = { read: "Read", decide: "Decide", check: "Check", do: "Do" }[t.kind] ?? "Do";
   const keep = (done) => send("answer", { id: t.id, words: draft.words.trim(), choice: draft.choice, done });
-  const texts = (t.texts ?? []).map((id) => S.texts.find((x) => x.id === id)).filter(Boolean);
+  const texts = (t.texts ?? []).filter((id) => !unraised(id)).map((id) => S.texts.find((x) => x.id === id)).filter(Boolean);
   const texted = texts.filter((x) => x.standing !== "open").length;
   return h("li.task", { "data-open": open }, 
-    h("button", { "aria-expanded": String(open), onclick() { opened = open ? null : t.id; draw(); } }, h("span", {}, t.title), h("span.small", {}, [t.answer.done ? "Done" : verb, t.due ? `by ${t.due}` : t.minutes && `${t.minutes} min`].filter(Boolean).join(" · "))),
+    h("button", { "aria-expanded": String(open), onclick() { opened = open ? null : t.id; draw(); } }, h("span", {}, t.title), h("span.small", {}, [t.answer.done ? "Done" : verb, t.due ? `by ${t.due}` : minutesOf(t) && `${minutesOf(t)} min`].filter(Boolean).join(" · "))),
     open && h("div.task__in", {},
       h("p", {}, rich(t.why)),
       t.steps && h("ol.steps", {}, t.steps.map((s) => h("li", {}, rich(s)))),
@@ -108,11 +115,12 @@ function task(t) {
 
 function stand(t) {
   const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
-  if (t.standing === "approved") return t.ready ? "Approved" : "Approved, Astra is reading";
+  if (t.standing === "approved") return t.unraised ? "Approved, gets the new design first" : t.ready ? "Approved" : "Approved, Astra is reading";
   if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
   if (t.standing === "rejected") return "Rejected";
   if (open) return `${many(open, "comment")}, not sent back yet`;
   if (settled) return "Changed after your comments";
+  if (t.unraised) return "Gets the new design first";
   if (t.draft) return "Still being written";
   return t.ready ? "" : { unread: "Not read by Astra", reading: "Astra is reading it", talk: "Astra and Claude discuss it", changed: "Changed since Astra read it" }[t.review] ?? `${many(t.left, "claim")} without a certificate`;
 }
@@ -132,7 +140,7 @@ function review() {
     some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
       h("header", {}, h("h2", {}, subject), h("p.small", {}, many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
       h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, stand(t) || KIND[t.kind])))])))))
-      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+      : h("p.nothing", {}, { ready: "Nothing waits for you.", waiting: "Astra has read everything.", raising: "Every reading has the new design.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
   ];
 }
 
@@ -148,14 +156,14 @@ function fixes(title, texts) {
       t.changes.length ? t.changes.slice(0, 6).map(paragraph) : h("p.small", {}, "Only links or marks changed, no words."),
       t.changes.length > 6 && h("details", {}, h("summary.plain", { style: "margin-top:10px" }, many(t.changes.length - 6, "more change")), t.changes.slice(6).map(paragraph)),
       h("div.fix__acts", {},
-        t.standing === "open" && !t.comments.some((c) => c.open) && h("button.button", { async onclick() { if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved."); } }, "Approve"),
+        t.standing === "open" && !t.unraised && !t.comments.some((c) => c.open) && h("button.button", { async onclick() { if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved."); } }, "Approve"),
         h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
 }
 
 
 // ---- project ----
 
-const STATES = [["online", "Online"], ["ready", "Waits for you"], ["waiting", "Waits for Astra"], ["planned", "Planned"]];
+const STATES = [["online", "Online"], ["ready", "Waits for you"], ["waiting", "Waits for Astra"], ["raising", "Gets the new design"], ["planned", "Planned"]];
 const LEAF = "M0 -1C.75 -.55 .75 .45 0 1C-.75 .45 -.75 -.55 0 -1Z";
 let subject = "";
 const svg = (tag, props, ...children) => {
@@ -189,7 +197,7 @@ const mine = (units) => (subject ? units.filter((u) => u.subject === subject) : 
 
 function sum(units, what = "online") {
   const t = tally(units), written = units.length - t.planned;
-  return h("div.sum", {}, h("div", {}, h("b", {}, n(t.online)), ` ${what}`), t.ready > 0 && h("div", {}, `${n(t.ready)} ${t.ready === 1 ? "waits" : "wait"} for you`), t.waiting > 0 && h("div", {}, `${n(t.waiting)} ${t.waiting === 1 ? "waits" : "wait"} for Astra`), t.planned > 0 && h("div", {}, `${n(t.planned)} planned`), !written && !t.planned && "none");
+  return h("div.sum", {}, h("div", {}, h("b", {}, n(t.online)), ` ${what}`), t.ready > 0 && h("div", {}, `${n(t.ready)} ${t.ready === 1 ? "waits" : "wait"} for you`), t.waiting > 0 && h("div", {}, `${n(t.waiting)} ${t.waiting === 1 ? "waits" : "wait"} for Astra`), t.raising > 0 && h("div", {}, `${n(t.raising)} ${t.raising === 1 ? "gets" : "get"} the new design`), t.planned > 0 && h("div", {}, `${n(t.planned)} planned`), !written && !t.planned && "none");
 }
 const share = (a, b, of) => h("div.bar", {}, h("i", { style: `width:${(a / of) * 100}%` }), h("i", { style: `width:${(b / of) * 100}%` }));
 
@@ -241,7 +249,7 @@ function tip(e) {
 // ---- going online ----
 
 function online() {
-  const yes = those("approved"), go = yes.filter((t) => t.ready), held = yes.filter((t) => !t.ready);
+  const yes = those("approved"), go = yes.filter((t) => t.ready), held = yes.filter((t) => !t.ready && !t.unraised), old = yes.filter((t) => t.unraised);
   const rows = (some) => some.map((t) => h("a.text", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, t.changes ? "Correction" : KIND[t.kind])));
   const at = S.online && new Date(S.online.at).toLocaleString("en-GB", { weekday: "long", hour: "2-digit", minute: "2-digit" });
   return [
@@ -251,6 +259,7 @@ function online() {
     at && h("p.small", {}, `The site online is as of ${at}.`),
     go.length > 0 && h("section.group", { style: "margin-top:48px" }, h("header", {}, h("h2", {}, "May go now"), h("button.button.button--main", { onclick: () => copy(`Please put these online:\n${go.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`)`).join("\n")}`) }, "Copy the request")), h("div", {}, rows(go))),
     held.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Held for Astra")), h("div", {}, rows(held))),
+    old.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Get the new design first"), h("p.small", {}, "You read them again after that")), h("div", {}, rows(old))),
     !yes.length && h("p.nothing", { style: "margin-top:48px" }, "What you approve appears here."),
   ];
 }

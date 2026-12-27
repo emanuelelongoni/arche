@@ -7,7 +7,7 @@ open Subgroup Shared IsoNumbers
 variable {m n : ℕ} [NeZero m] [NeZero n] {r s : ℤ}
 variable {G H : Type*} [Group G] [Group H] {a b : G} {c d : H}
 
-def unitOf (v : Valid m n r) : (ZMod m)ˣ :=
+noncomputable def unitOf (v : Valid m n r) : (ZMod m)ˣ :=
   (IsUnit.of_pow_eq_one (FreeWordsAndRelations1.Models.residue m n r v.rel) (NeZero.ne n)).unit
 
 def Occurs (G : Type*) [Group G] (t : ℤ) : Prop :=
@@ -42,7 +42,7 @@ lemma belongs (h : Fits m n r a b) (v : Valid m n r) (w : Valid m n s)
   apply mem_powers_iff_mem_zpowers.mp
   refine ⟨j.val, (power_iff h v w j.val).mp ?_⟩
   rw [← eq, mul_inv_rev,← mul_assoc, mul_assoc (a ^ u.val),mul_assoc (a ^ u.val),
-    conjugate h.1,← zpow_natCast, mul_inv_eq_iff_eq_mul,← zpow_add,← zpow_add,add_comm]
+    conjugate h.1,← zpow_natCast, eq_comm, mul_inv_eq_iff_eq_mul,← zpow_add,← zpow_add,add_comm]
 
 lemma invariant (h : Fits m n r a b) (h' : Fits m n s c d) (v : Valid m n r) (w : Valid m n s)
     (der : commutator G = zpowers a) (der' : commutator H = zpowers c) (e : G ≃* H) :
@@ -61,7 +61,7 @@ lemma construct (h : Fits m n r a b) (h' : Fits m n s c d) (v : Valid m n r) (w 
   have gen : closure {a,b ^ k} = ⊤ := by
     apply top_unique
     rw [← h.2.1]
-    apply closure_le.mpr
+    rw [closure_le]
     simp only [Set.insert_subset_iff, Set.singleton_subset_iff]
     exact ⟨subset_closure (by simp), (zpowers_le.mpr (subset_closure (by simp))) hb⟩
   obtain ⟨e,ec,ed⟩ := FreeWordsAndRelations1.Shared.unique h' ⟨rel,gen,h.2.2⟩

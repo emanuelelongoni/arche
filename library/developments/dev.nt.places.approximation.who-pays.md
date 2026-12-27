@@ -67,11 +67,11 @@ For $n = 6$ all three wishes are fulfilled, and $1 - x$ is less than $\frac1{100
 
 If finitely many places are given, it is easy to find a number that is large at one of them and small at the others. For $\infty$ take twice the product of the given primes. For a prime $p$ take the product of the other given primes, divided by a high power of $p$.
 
-::live nt-places/lever
-
 [^small]: For example $\frac{32768}{32793}$. The numerator is $2^{15}$, and the denominator is greater by $25$. So the distance from $1$ is $\frac{25}{32793}$.
 
 ::drills levers
+
+::live nt-places/lever
 
 :::atom nt.places.approximation | Finitely many wishes
 Let finitely many primes be given, and for each of them a fraction $x_p$. Let $x_\infty$ be one more fraction and $\varepsilon > 0$. Then there is one fraction $x$ with
@@ -108,8 +108,6 @@ $$|x|_\infty \cdot \prod_p |x|_p = 1 .$$
 
 So the modest wish cannot be fulfilled. If a fraction other than $0$ is small at some place, it is [large at another][^balance]. When we asked for two sizes, the primes $5$ and $41$ paid, and nobody had asked them.
 
-::live nt-places/balance
-
 [^balance]: ![balance]
   The sizes of $\frac{1024}{1025}$. The bars show their logarithms. What goes down at $2$ comes up at $5$ and at $41$. At $\infty$ the bar is too short to be seen.
 
@@ -118,6 +116,8 @@ So the modest wish cannot be fulfilled. If a fraction other than $0$ is small at
 :::
 
 ::drills balance
+
+::live nt-places/balance
 
 This also contains something very old. Let $x \ne 0$ be an *integer*. At each prime its size is at most $1$. So its usual size is at least $1$. That there is no integer between $0$ and $1$ follows from the balance.
 

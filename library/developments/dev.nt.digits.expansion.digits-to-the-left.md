@@ -85,12 +85,12 @@ No minus sign is needed. [Your computer writes negative numbers](/read/dev.ana.n
 
 A good picture is [a tree][^tree]. At the root nothing is known about $x$. At each step to the right one chooses one more digit, and there are $g$ branches. A finite path is a remainder. A path without end is a $g$-adic integer.
 
-::live nt-digits/to-the-left
-
 [^tree]: ![tree]
   The tree for $g = 3$ up to three digits, with the branches $0, 1, 2$ from top to bottom. The two paths through dark points belong to $\ldots 012$ and $\ldots 112$. They have the last two digits in common and then part.
 
 ::drills digits
+
+::live nt-digits/to-the-left
 
 ## A number that is its own square
 
@@ -210,9 +210,9 @@ The second solution has the last digit $4$. It is $-x = \ldots 50454$. There is 
 
 The same works for every polynomial $f$ with integer coefficients, if $f(r)$ is divisible by $p$ and the derivative $f'(r)$ is not. One says that $r$ is a *simple* root modulo $p$. This is [a theorem on the roots modulo $p$](/read/dev.ana.deriv.newton.what-was-dropped), and on that page the numbers $3$, $10$ and $2166$ appear in a much faster way. Without this condition it can fail: $x^2 = 3$ has a solution modulo $2$, but none modulo $4$.
 
-::live nt-digits/square-roots
-
 ::drills root
+
+::live nt-digits/square-roots
 
 :::recall guess
 Was there any place where you could choose a digit?

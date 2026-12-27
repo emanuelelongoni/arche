@@ -123,9 +123,9 @@ The distance is $\left|\frac{-16}2\right|_2 = \frac18$. So the root is $1 + 8 + 
 
 So none of the shoots was the beginning of nothing. A root modulo $2^n$ has a value of the size $2^{-n}$ at most, and the slope has the size $\frac12$. So for $n \ge 3$ there is a true root whose distance is at most $2^{-(n-1)}$, and only the digit that counts $2^{n-1}$ can be wrong. The wrong turn in our story was to take *all* digits of an approximate root seriously. The theorem says how many one may trust.
 
-::live nt-digits/square-roots show=start
-
 ::drills trust
+
+::live nt-digits/square-roots show=start
 
 ## Which numbers are squares?
 

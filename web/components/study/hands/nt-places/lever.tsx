@@ -31,7 +31,7 @@ export default function Lever() {
     const [zero, first] = [times(a, p) - times(b, p), times(rest, p) - times(b, p)];
     return k > 0 ? <One>{power(p, -zero)} from 0</One> : k < 0 ? <One>{power(p, -first)} from 1</One> : <>no wish fulfilled</>;
   };
-  const real = c === 1 ? "in the middle" : c > 1 ? `${near(1 / (1 + c ** n))} from 1` : `${near(c ** n / (1 + c ** n))} from 0`;
+  const real = c === 1 ? "in the middle" : c > 1 ? <>{near(1 / (1 + c ** n))} from 1</> : <>{near(c ** n / (1 + c ** n))} from 0</>;
   return (
     <>
       <p>
@@ -55,7 +55,9 @@ export default function Lever() {
           <span data-head="">distance of x</span>
           <span>∞</span>
           <span>{c >= 1e5 ? "large" : c < 0.001 ? "small" : Number(c.toPrecision(3))}</span>
-          <span>{real}</span>
+          <span>
+            <One>{real}</One>
+          </span>
           {PRIMES.flatMap((p, i) => [
             <span key={p}>{p}</span>,
             <span key={`${p}c`}>{e[i] ? <One>{power(p, -e[i])}</One> : "1"}</span>,
@@ -81,6 +83,7 @@ export default function Lever() {
     </>
   );
 }
+/** The usual distance in words: four places, or a power of ten if it is smaller. */
 function near(v: number) {
-  return v >= 0.0001 ? v.toFixed(4) : `about 10${[...String(Math.round(Math.log10(v)))].map((d) => (d === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)])).join("")}`;
+  return v >= 0.0001 ? v.toFixed(4) : <>about {power(10, Math.round(Math.log10(v)))}</>;
 }

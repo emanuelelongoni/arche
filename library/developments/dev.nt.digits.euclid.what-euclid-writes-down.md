@@ -201,9 +201,9 @@ And now the claim about the numerators is clear without any calculation: *turn t
 *What each reason sees.* The mirror needs matrices, but it gives all four numbers. The equation between the matrices also holds if some digits are negative, though then a list may have no value when it is read backwards. The count needs digits that are not negative. In return it says what the number $51$ counts, and it proves an equality [by matching](/read/dev.comb.tally.rules.same-number), without any formula.
 :::
 
-::live nt-digits/own-sheet show=back
-
 ::drills backwards
+
+::live nt-digits/own-sheet show=back
 
 :::write whole-proof proof | The last fraction but one, with nothing in front of you
 Let $a_0$ be an integer and $a_1, \dots, a_n$ integers that are at least $1$, with $n \ge 1$. Define $p_k$ and $q_k$ by $p_{-1} = 1$, $q_{-1} = 0$, $p_0 = a_0$, $q_0 = 1$ and the rules $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ for $1 \le k \le n$. Show that $p_n q_{n-1} - p_{n-1} q_n = (-1)^{n+1}$. Conclude that $p_n$ and $q_n$ are coprime, and find integers $x$ and $y$ with $p_n x + q_n y = 1$.

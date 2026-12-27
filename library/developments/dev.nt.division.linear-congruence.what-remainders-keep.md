@@ -134,8 +134,6 @@ For by the last theorem the solutions are exactly the numbers $x + k\frac md$ wi
 
 So one knows how many classes of solutions there are before one has found any of them.
 
-::live nt-division/clock
-
 ### Nobody twice, so everybody once
 
 Let $c$ and $m$ be coprime. Then $d = 1$, and multiplying by $c$ sends no two points of the clock to the same point. There are $m$ arrows and $m$ points, and no point is reached twice. So every point is reached, and also the point $1$.
@@ -155,6 +153,8 @@ A class $[x]$ with $[c][x] = [1]$ is called the *inverse* of $[c]$. It exists if
 A prime number is coprime to every integer that it does not divide. So if the modulus is a prime number, every class except $[0]$ has an inverse. On such a clock one can add, subtract, multiply, and divide by everything except $[0]$, as with fractions.
 
 ::drills dividing
+
+::live nt-division/clock
 
 ## Two clocks at once
 

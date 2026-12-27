@@ -215,12 +215,12 @@ If $k$ is even, then $\alpha < \beta$ if and only if $a_k < b_k$. If $k$ is odd,
 
 Such a place exists, because different numbers have different names. As long as the digits agree, $\alpha_j = a_j + \frac{1}{\alpha_{j+1}}$ and $\beta_j = a_j + \frac1{\beta_{j+1}}$, so the order of the rests [turns round][^order] with each step. At the place $k$ the rest with the larger integer part is larger.
 
-::live nt-approx/own-digits
-
 [^order]: ![order]
   The numbers from $1$ to $3$ by their first digit. Below, those that begin with $1$ by their second digit, and those that begin with $1, 2$ by their third. Each line has its own scale. The directions alternate.
 
 ::drills order
+
+::live nt-approx/own-digits
 
 ## One equation behind it all
 

@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "Questions to a string"
+  ask: >-
+    A loaded string is calculated with straight pieces. Why are the heights at the corners exactly right?
+  say: >-
+    Test the polygon $w$ whose corners lie on the true shape. The slope of a test function is constant on each piece, and the slope of $u - w$ has the
+    mean $0$ there. So $w$ answers all questions of the space rightly, and only one polygon does.
+- part: "The nearest one"
+  ask: >-
+    In which sense is the calculated solution the best one in its space, if the form is symmetric?
+  say: >-
+    The error satisfies $a(u - u_V, v) = 0$ for all $v$ in the space, so it is perpendicular to it. By Pythagoras nothing in the space is nearer to
+    $u$, if nearness is measured by $a(v, v)$. For the string this is the mean square of the slopes, and not of the heights.
+- part: "When something flows"
+  ask: >-
+    What is left of this if the form is not symmetric, and why?
+  say: >-
+    The error is at most $\frac Cc$ times the smallest possible one. For $e = u - u_V$ one has $c\|e\|^2 \le a(e, e) = a(e, u - v) \le C\|e\|\|u - v\|$,
+    because $v - u_V$ lies in the space and is not seen by $e$.
+- part: "What the factor hides"
+  ask: >-
+    What can happen if something is carried along much more than it spreads?
+  say: >-
+    Then $\frac Cc$ is large, and the calculated solution zigzags as long as the pieces are longer than $2\varepsilon$. One takes shorter pieces near the
+    thin layer, or gives more weight to the side from which the current comes.

@@ -1,0 +1,146 @@
+owner: dev.ana.pieces.best.rope-with-one-corner
+piles:
+- name: tent
+  title: One corner
+  show: 2
+  place: after the theorem about the corners
+  note: '*Use what you know.* At a corner the polygon has the true height, and between two corners it is straight. So nothing
+    has to be solved.'
+  items:
+  - id: dev.ana.pieces.best.rope-with-one-corner/corner-at-a-quarter
+    marks: {purpose: read-off-the-polygon, capability: apply, about: [ana.pieces.string-exact], needs: [], world: a string,
+      load: 1, belief: The calculated shape is right in the middle of the string.}
+    form: numbers
+    question: The load is $f = 32$, so the true height is $u(x) = 16x(1 - x)$. Calculate with one corner, at $\frac14$.
+    rows:
+    - Calculated height at $\frac14$
+    - Calculated height at $\frac12$
+    - True height at $\frac12$
+    answer:
+    - 3
+    - 2
+    - 4
+    explanation: At the corner the height is the true one, $16 \cdot \frac14 \cdot \frac34 = 3$. From there the polygon
+      falls in a straight line to $0$ at $1$. The middle is one third of this way, so the height there is $2$. The true
+      one is $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.best.rope-with-one-corner/always-true
+    marks: {purpose: polygon-below-the-string, capability: recognise, about: [ana.pieces.string-exact], needs: [], world: a
+        string, load: 2, belief: 'If the heights at the corners are right, the area is right too.'}
+    form: choice
+    many: true
+    question: The load $f$ is continuous and nowhere negative, and it pulls upwards. What is true for every choice of corners?
+    options:
+    - The polygon is right at every corner.
+    - The polygon lies nowhere above the string.
+    - The area below the polygon is right.
+    - The slope of the polygon at the ends is right.
+    notes:
+    - ''
+    - ''
+    - Compare a curve with its chords.
+    - Draw the first piece.
+    answer:
+    - 0
+    - 1
+    explanation: As $u'' = -f \le 0$, the true shape is concave and lies above each of its chords. The calculated polygon
+      consists of chords. So its area is at most the true one, and smaller if there is any load. The steepest place of $u$
+      is at an end, where the first chord is less steep.
+    lean:
+      status: open
+      scope: To be written.
+- name: near
+  title: How near is nearest?
+  show: 2
+  place: after the remark on imitation
+  note: '*Which case?* Without symmetry the factor is $\frac Cc$. With symmetry it is the root of this, and in the energy
+    itself it is $1$.'
+  items:
+  - id: dev.ana.pieces.best.rope-with-one-corner/plane-with-a-twist
+    marks: {purpose: cea-in-the-plane, capability: apply, about: [ana.pieces.cea], needs: [], world: the plane, load: 2,
+      belief: The calculated solution is always the nearest point.}
+    form: numbers
+    question: In the plane with the usual length let $a(v, w) = v \cdot w + v_2w_1 - v_1w_2$. Let $u = (3, 4)$, and let
+      $V$ be the first axis. So $u_V = (U, 0)$ with $a(u - u_V, e_1) = 0$ for $e_1 = (1, 0)$.
+    rows:
+    - $U$
+    - Square of the error $|u - u_V|$
+    - Square of the smallest distance from $u$ to the axis
+    answer:
+    - 7
+    - 32
+    - 16
+    explanation: We have $a(v, e_1) = v_1 + v_2$. So $3 + 4 = U$. The error is $(-4, 4)$, with the square $32$. The nearest
+      point of the axis is $(3, 0)$, with the square $16$. Here $a(v, v) = |v|^2$ and $|a(v, w)| \le \sqrt2|v||w|$, so the
+      factor $\sqrt2$ of the lemma is reached.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.best.rope-with-one-corner/three-factors
+    marks: {purpose: use-the-factor, capability: apply, about: [ana.pieces.cea], needs: [], world: a Hilbert space, load: 1,
+      belief: The bound is the same for all forms.}
+    form: numbers
+    question: For a form $a$ one knows the constants $c = 2$ and $C = 8$. Some element of $V$ is at the distance $0.1$ from
+      $u$, in the norm $\|\cdot\|$.
+    rows:
+    - Bound for $\|u - u_V\|$
+    - The same bound if $a$ is symmetric
+    answer:
+    - 0.4
+    - 0.2
+    explanation: Céa's lemma gives $\frac82 \cdot 0.1 = 0.4$. For a symmetric form the factor is $\sqrt4 = 2$, so the bound
+      is $0.2$. The true error can be smaller than both.
+    lean:
+      status: open
+      scope: To be written.
+- name: layer
+  title: Too long for the layer
+  show: 2
+  place: after the theorem about the current
+  note: '*Compare two lengths.* One is the length $h$ of a piece, the other one is twice the number $\varepsilon$. For two
+    pieces the equation can be solved in your head.'
+  items:
+  - id: dev.ana.pieces.best.rope-with-one-corner/two-pieces
+    marks: {purpose: solve-with-one-tent, capability: apply, about: [ana.pieces.layer], needs: [], world: a river with a
+        little spreading, load: 2, belief: 'The middle is right, as for the string.'}
+    form: numbers
+    question: Take $-\varepsilon u'' + u' = 1$ with $u(0) = u(1) = 0$ and $\varepsilon = 0.05$.
+    rows:
+    - Calculated height in the middle, with two equal pieces
+    - Least number of equal pieces without a zigzag
+    answer:
+    - 2.5
+    - 10
+    explanation: With one tent $\varphi$ in the middle, $\int\varphi'\varphi = 0$, so the condition is $\varepsilon U \cdot
+      4 = \frac12$ and $U = \frac1{8\varepsilon} = 2.5$. The true height there is about $0.5$. The zigzag stops when $h
+      \le 2\varepsilon = 0.1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.pieces.best.rope-with-one-corner/what-to-do
+    marks: {purpose: cure-the-zigzag, capability: recognise, about: [ana.pieces.layer], needs: [], world: a river with a
+        little spreading, load: 1, belief: A zigzag comes from rounding.}
+    form: choice
+    many: true
+    question: A calculation with a strong current zigzags. Which steps go to the cause, according to what was said here?
+    options:
+    - Take shorter pieces near the layer.
+    - Calculate with more digits.
+    - Draw a smooth line through the result.
+    - Give more weight to the side from which the current comes.
+    notes:
+    - ''
+    - Is the zigzag a rounding error?
+    - Would the line be the solution of anything?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The pieces are too long for the thin layer, or the side from which the water comes has too little weight.
+      More digits do not change the solution of the equations. A straight line through the zigzag hides it and has no theorem
+      behind it.
+    lean:
+      status: open
+      scope: To be written.

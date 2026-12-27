@@ -33,10 +33,10 @@ Take the models one after the other: constants, lines, polynomials of degree at 
 
 [^sizes]: Two of these numbers are rounded. The gains are $6.4$, $\frac27$, $\frac{1}{10}$ and $\frac{45}{14}$.
 
-This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column happens to be useless in exactly one way: its part outside the old subspace is perpendicular to the errors, or it has no such part. So a gain alone proves nothing. The question is how large a gain is *without any reason*.
+This happens with *any* new term, sensible or not. Add a column of numbers from a telephone book, and the sum of squares becomes smaller, unless the new column is perpendicular to the old residual, the vector of the distances that are left. (A column that lies in the old subspace is always perpendicular to it.) So a gain alone proves nothing. The question is how large a gain is *without any reason*.
 
 :::pause
-Let $W_0 \subset W$ be subspaces of the dimensions $r_0 < r$, and suppose that the true heights $\mu$ already lie in $W_0$. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How much does the larger space gain on average?
+Let $W_0 \subset W$ be subspaces of the dimensions $r_0 < r$ that were chosen before the measurement, and suppose that the true heights $\mu$ already lie in $W_0$. (Then we call the new terms *useless*.) The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How much does the larger space gain on average?
 +++
 Let $P_0$ and $P$ be the projections. The gain is $\|Y - P_0Y\|^2 - \|Y - PY\|^2$. By [Pythagoras][^triangle] this is $\|PY - P_0Y\|^2$. The vector $PY - P_0Y$ is the shadow of $Y$ in the part of $W$ that is perpendicular to $W_0$, and this part has the dimension $r - r_0$. As $\mu$ lies in $W_0$, only the noise has a shadow there. So [the mean is][^count] $(r - r_0)\sigma^2$.
 :::
@@ -46,7 +46,7 @@ Let $P_0$ and $P$ be the projections. The gain is $\|Y - P_0Y\|^2 - \|Y - PY\|^2
 
 [^count]: The shadow of the noise in a space of the dimension $d$ has $d$ coordinates, each with the variance $\sigma^2$. See [How does one measure the noise with the same data?](/read/dev.prob.line.residual.three-angles)
 
-*A useless term gains one $\sigma^2$ on average.*
+*A term that was fixed beforehand, adds one dimension and is not needed for the truth gains one $\sigma^2$ on average.*
 
 ## Compare two sides of a triangle
 
@@ -86,7 +86,7 @@ And the curve through all five points? It leaves no residual. So there is nothin
 
 A test asks whether the data speak against the smaller model. Often one has another question: with which model do I predict best?
 
-Suppose that you measure once more at the same places. The true heights are still $\mu$, and the new errors are uncorrelated with the old ones and have the same variance. How far will the new heights $Y'$ be from the fitted ones?
+Suppose that you measure once more at the same places. The true heights are still $\mu$. All errors, old and new, have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. How far will the new heights $Y'$ be from the fitted ones?
 
 For the old data the fit has taken over the part $P\varepsilon$ of the noise, and this made the distance *shorter*:
 
@@ -129,9 +129,9 @@ If one knows $\sigma^2$, one can repair the first row: for each model that was f
 ## A true term that one should leave out
 
 :::pause no
-The truth is a line with a slope $d \ne 0$. Is it always better, for predictions at these five places, to use a sloping line than a horizontal one?
+The truth is a line with a slope $d \ne 0$. Is it always better, for predictions at these five places, to fit a line with any slope than a horizontal one?
 +++
-Look at the first two columns for new data. The horizontal line has the mean $6\sigma^2 + 10d^2$ and the sloping one $7\sigma^2$. So if $10d^2 < \sigma^2$, the horizontal line predicts better on average, although it is certainly wrong.
+Look at the first two columns for new data. The horizontal line has the mean $6\sigma^2 + 10d^2$, and the line with a fitted slope has $7\sigma^2$. So if $10d^2 < \sigma^2$, the horizontal line predicts better on average, although it is certainly wrong.
 :::
 
 This is not a trick. If the true slope is small compared with the noise, its estimate is mostly noise. The horizontal line replaces the unknown slope by $0$. This misses the slope by $d$, and $d^2$ is then smaller than $\frac{\sigma^2}{10}$, the mean of the squared error of the estimate. A model that is a little wrong can be better than a true one that must be fitted to noise.
@@ -140,7 +140,7 @@ In general the smaller space $W_0$ predicts better on average exactly if
 
 $$\|P\mu - P_0\mu\|^2 < (r - r_0)\sigma^2 .$$
 
-*Each dimension costs one $\sigma^2$, and it is worth this price if it brings the truth nearer by more than that.* With ten times as many measurements at the same places the left side is ten times as large, and the right side is the same. So with more data one can afford more terms.
+*Each dimension costs one $\sigma^2$, and it is worth this price if it brings the truth nearer by more than that.* If one measures ten times at each place, with uncorrelated errors of the same variance, the left side is ten times as large, and the right side is the same. So with more data one can afford more terms.
 
 ::drills predict
 
@@ -154,7 +154,7 @@ The slope is $\frac{1}{10}(-2y_1 - y_2 + y_4 + 2y_5)$. It is at least $0.8$ for 
 
 [^eight]: They have the slopes $1$ (once), $0.9$ (four times) and $0.8$ (three times).
 
-Here the triangle has disappeared, and only a count of permutations is left. *One needs a law without unknowns under the assumption that is tested. Rotations give one, and so do permutations.*
+Here the triangle has disappeared, and only a count of permutations is left. *In both tests the assumption gave a law without unknowns. For normal errors rotations give it, and here permutations give it, once the heights are known.*
 
 :::write whole-proof proof | A better instrument for the new results
 Old results $Y = \mu + \varepsilon$ are fitted by $PY$, where $P$ is the orthogonal projection onto a subspace of $\mathbb{R}^n$ with the dimension $r$. New results $Z = \mu + \delta$ at the same places come from another instrument. All $2n$ errors have the mean $0$, and any two are uncorrelated. The old ones have the variance $\sigma^2$, and the new ones have the variance $\tau^2$. Prove without looking back:
@@ -183,7 +183,7 @@ This was your choice among the three curves:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- No new term takes the fit farther from the data. A useless one still gains $\sigma^2$ on average, if it adds a dimension.
+- No new term takes the fit farther from the data. One that was fixed beforehand and is not needed for the truth still gains $\sigma^2$ on average, if it adds a dimension.
 - Two models inside each other make a right-angled triangle. Take the squares of its short sides, divide each by its number of dimensions, and compare the two quotients.
 - The error on the old data is too friendly by $2r\sigma^2$ on average.
 - "Do the data speak against the smaller model?" and "Which model predicts better?" are two questions. A small true term can do harm.
@@ -206,7 +206,7 @@ Which vectors in $\mathbb{R}^9$ belong to equal means, and which to any three me
 
 (b) The numerator measures how much the averages of the groups differ, and the denominator how much the results within a group differ. If the means are equal, both have the mean $\sigma^2$. The method is called analysis of variance, but the question is about means.
 
-(c) The table for two groups holds for two groups that were chosen before the results were known. The largest and the smallest of three averages differ more than two given ones, even if all means are equal. So the chance to find a difference by accident is larger than the table says.
+(c) The table for two groups holds for two groups that were chosen before the results were known. The largest and the smallest of three averages differ at least as much as two given ones, and with a positive chance more. The noise within the two chosen groups does not make up for this: if all means are equal, the sums of squares within the three groups have the same law and are independent of all averages, so for the chosen pair the denominator has the same law as for a given pair and is independent of the difference. So the chance to find a difference by accident is larger than the table says.
 :::
 
 :::write shuffled-heights proof | Shuffle the heights

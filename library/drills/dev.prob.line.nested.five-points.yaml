@@ -34,7 +34,7 @@ piles:
       belief: A smaller sum of squares shows that the new term belongs to the model.}
     form: choice
     many: true
-    question: A model is fitted by least squares to twenty results. Then a further column is added to it, and the sum of
+    question: A model is fitted by least squares to twenty results. Then a further column is added to it, which was fixed before the measurement like the model itself, and the sum of
       the squared errors falls from $50$ to $48$. The errors have the mean $0$ and the same variance $\sigma^2$, and any
       two are uncorrelated. The old model has the dimension $5$. What follows?
     options:
@@ -43,7 +43,7 @@ piles:
     - With a column of random numbers the sum could have become larger.
     - The gain is smaller than the estimate of $\sigma^2$ from the larger model.
     notes:
-    - How much does a useless column gain on average?
+    - How much does a column gain on average that the truth does not need?
     - ''
     - Where is the nearest point of a larger space?
     - ''
@@ -51,9 +51,8 @@ piles:
     - 1
     - 3
     explanation: 'The new space contains the old one, so its nearest point cannot be farther away: the sum never grows.
-      As it became smaller, the column does not lie in the old space. If the column is useless, the gain has the mean $\sigma^2$.
-      The larger model leaves $20 - 6 = 14$ dimensions, so it estimates $\sigma^2$ by $\frac{48}{14} \approx 3.4$, and a
-      gain of $2$ is less than what a useless column gains on average, by this estimate.'
+      As it became smaller, the column does not lie in the old space. If the truth lies in the old space already, the gain has the mean $\sigma^2$.
+      The larger model leaves $20 - 6 = 14$ dimensions, so it estimates $\sigma^2$ by $\frac{48}{14} \approx 3.4$, and a gain of $2$ is less than what such a column gains on average, by this estimate.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints2/Gain.lean
@@ -70,10 +69,7 @@ piles:
     marks: {purpose: error-on-new-data, capability: apply, about: [prob.line.new-data], needs: [], world: three models of
         ten results, load: 1, belief: A model that fits the old results perfectly has no error on new ones.}
     form: numbers
-    question: Ten results are fitted by models of the dimensions below. All of these models contain the truth, and $\sigma^2
-      = 2$. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. Which mean has
-      the sum of the squared distances to ten *new* results at the same places? The new errors have the same variance and
-      are uncorrelated with the old ones and with each other.
+    question: Ten results are fitted by least squares. The models are subspaces of the dimensions below, they were fixed before the results were seen, and each contains the truth. Then ten *new* results are measured at the same places. All twenty errors have the mean $0$ and the variance $\sigma^2 = 2$, and any two are uncorrelated. Which mean has the sum of the squared distances of the new results from the fitted ones?
     rows:
     - dimension $2$
     - dimension $4$
@@ -95,8 +91,7 @@ piles:
       world: horizontal or sloping, load: 2, belief: A term that is really there always improves the predictions.}
     form: choice
     question: At $n$ places, not all equal, the true heights are $c + dx_i$ with $d \ne 0$. For new results at the same
-      places we want the smallest mean of the summed squared errors, and we compare the best horizontal and the best sloping
-      line by least squares. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated.
+      places we want the smallest mean of the summed squared errors, and we compare two fits by least squares: the best horizontal line, and the best line with any slope, $0$ included. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated.
       The same holds for the old and the new errors together. Here $S = \sum (x_i - \bar x)^2$. When is the horizontal line
       better?
     options:

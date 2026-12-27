@@ -42,6 +42,7 @@ One folder for each area, named by the second and third word of the ID: `dev.lin
 - `grp-foundations` has groups by their tables, all subgroups of a small group, and a dial (lane groups-1). `set-maps/layers.tsx` has rows of points with arrows between them, for maps between small finite sets (lane categories-sets). Until their pull requests are merged, look at them there and do not copy them.
 - A picture whose content changes keeps one height, or the text below it jumps. It should also fill its place in the smallest case.
 - The reading font has the raised digits 1, 2 and 3 but no others. Write powers with `<sup>`.
+- A `.ts` file that a unit test reads must import other `.ts` files with their ending, or node cannot load it.
 - Round coordinates that come from sine and cosine. Otherwise server and browser write different digits, and React complains.
 - A tool brings its own style sheet, `import "./own-map.css"`. Look a class name up in all the others first. Change `kit.tsx`, `numbers.ts` and `hands.css` only by adding, and only for what two areas need.
 - A `.ts` file and a `.tsx` file in one folder may not have the same name, nor two files that differ in capital letters only.

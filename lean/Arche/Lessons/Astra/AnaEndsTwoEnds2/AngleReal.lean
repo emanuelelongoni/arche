@@ -31,7 +31,7 @@ lemma spectrum {P : Coeff} {q w : ℝ → ℝ} (cq : ContinuousOn q P.I)
     intro h
     have hu := h P.left
     have hv := Identity.fluxEq (sol t) (Sol.zero P _) h P.left
-    simp [cx, ua, va] at hu hv
+    simp only [cx, ua, va, Pi.zero_apply, Complex.ofReal_eq_zero] at hu hv
     have eq := sin_sq_add_cos_sq A
     rw [hu, hv] at eq
     norm_num at eq
@@ -49,7 +49,7 @@ lemma spectrum {P : Coeff} {q w : ℝ → ℝ} (cq : ContinuousOn q P.I)
   · have eq : {x ∈ Ioo P.a P.b | u (Λ n) x = 0} =
         {x ∈ Ioo P.a P.b | sin (θ (Λ n) x) = 0} := by
       ext x
-      simp only [mem_setOf_eq]
+      simp only [mem_ofPred_eq]
       refine and_congr_right fun hx => ?_
       obtain ⟨R,hr,hu,_⟩ := rep (Λ n) x (Ioo_subset_Icc_self hx)
       rw [hu, mul_eq_zero, or_iff_right hr.ne']

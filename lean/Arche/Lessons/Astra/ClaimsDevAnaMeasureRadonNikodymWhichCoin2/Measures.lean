@@ -26,4 +26,28 @@ theorem counting :
     have a := congrArg (fun μ : Measure ℝ => μ univ) e
     norm_num [L,Real.volume_Icc] at a
 
+noncomputable abbrev H := L.restrict (Icc (0:ℝ) (1/2))
+
+theorem both_ways :
+    IsFiniteMeasure L ∧ IsFiniteMeasure H ∧
+    L.withDensity ((Icc (0:ℝ) (1/2)).indicator (fun _ => (1:ℝ≥0∞))) = H ∧
+    H (Ioc (1/2) 1) = 0 ∧ L (Ioc (1/2) 1) = ENNReal.ofReal (1/2) ∧
+    (¬ ∃ g : ℝ → ℝ≥0∞, H.withDensity g = L) ∧
+    ∀ (μ : Measure ℝ) (f : ℝ → ℝ≥0∞), Measurable f →
+      (∀ᵐ x ∂μ, f x ≠ 0) → (∀ᵐ x ∂μ, f x ≠ ∞) →
+      (μ.withDensity f).withDensity (fun x => (f x)⁻¹) = μ := by
+  have a : H (Ioc (1/2) 1) = 0 := by
+    rw [H,Measure.restrict_apply measurableSet_Ioc,show Ioc (1/2:ℝ) 1 ∩ Icc 0 (1/2) = ∅ by
+      ext x; simp; grind,measure_empty]
+  have b : L (Ioc (1/2) 1) = ENNReal.ofReal (1/2) := by
+    rw [L,Measure.restrict_apply measurableSet_Ioc,inter_eq_left.mpr
+      (show Ioc (1/2:ℝ) 1 ⊆ Icc 0 1 from fun x h => ⟨by linarith [h.1],h.2⟩),Real.volume_Ioc]
+    norm_num
+  refine ⟨inferInstance,inferInstance,withDensity_indicator_one measurableSet_Icc,a,b,?_,
+    fun _ _ => withDensity_inv_same⟩
+  rintro ⟨g,e⟩
+  have z := withDensity_absolutelyContinuous H g a
+  rw [e,b] at z
+  norm_num at z
+
 end Arche.Lessons.Astra.ClaimsDevAnaMeasureRadonNikodymWhichCoin2.Measures

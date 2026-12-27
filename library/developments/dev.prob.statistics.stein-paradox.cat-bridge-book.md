@@ -8,7 +8,7 @@ mathematics: dev.prob.statistics.stein-paradox.cat-bridge-book/mathematics.yaml
 assumes: []
 ---
 
-Three numbers have nothing to do with each other: the weight of a cat, the length of a bridge, and the price of a book. Each has been measured once. The units are chosen so that [each error is standard normal][^normal], and the errors are independent. The results are $X_1, X_2, X_3$, and the true numbers are $\theta_1, \theta_2, \theta_3$.
+Three numbers have nothing to do with each other: the weight of a cat, the length of a bridge, and the price of a book. Each has been measured once. We suppose that the errors are independent and normal with the mean $0$, and we choose the units so that each variance is $1$. Then [each error is standard normal][^normal]. The results are $X_1, X_2, X_3$, and the true numbers are $\theta_1, \theta_2, \theta_3$.
 
 [^normal]: A standard normal error has the density $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$. Its mean is $0$ and its variance is $1$.
 
@@ -32,7 +32,7 @@ Find the mean of the squared length $\|X\|^2$.
 $X_i = \theta_i + \varepsilon_i$ with errors $\varepsilon_i$ of the mean $0$ and the variance $1$. So $X_i^2$ has the mean $\theta_i^2 + 1$, and $\|X\|^2$ has the mean $\|\theta\|^2 + d$.
 :::
 
-So the vector of the results is [too long on average][^long]. The errors do not point outwards more often than inwards. But an error to the side makes a vector longer too, and in $d$ dimensions there are $d - 1$ directions to the side.
+So the mean of the squared length is [too large][^long]. The errors do not point outwards more often than inwards. But an error to the side makes a vector longer too, and in $d$ dimensions there are $d - 1$ directions to the side.
 
 [^long]: ![long]
   Errors in all directions around $\theta$. Most of the points lie farther from $0$ than $\theta$ does.
@@ -49,15 +49,17 @@ This is less than $1$. So for each $\theta$ there is a factor that is better tha
 
 $$\left(1 - \frac{a}{\|X\|^2}\right)X$$
 
-with a number $a$ near $d$. The data themselves say how much they should be shortened.
+with a number $a$ near $d$. The data themselves say how large the correction should be. It is subtracted in the direction of $X$. If $\|X\|^2$ is less than $a$, the factor is negative, and the result overshoots $0$. It can even be longer than $X$. So it is not clear at all that this helps.
 
 ## Does it work for every true value?
 
-So far this is only an idea. Let $h(x) = \frac{x}{\|x\|^2}$, so that the new rule is $X - a\,h(X)$. Its error is $(X - \theta) - a\,h(X)$. The mean of the squared length is
+So far this is only an idea. From here on let $d \ge 3$. Let $h(x) = \frac{x}{\|x\|^2}$, and $h(0) = 0$, so that the new rule is $X - a\,h(X)$. ($X = 0$ has the chance $0$.) [All the means that follow are finite.][^finite] Its error is $(X - \theta) - a\,h(X)$. The mean of the squared length is
 
 $$d \;-\; 2a \cdot \text{mean of } (X - \theta) \cdot h(X) \;+\; a^2 \cdot \text{mean of } \frac{1}{\|X\|^2} .$$
 
 The term in the middle looks bad, since it contains the unknown $\theta$. Here a small trick of Charles Stein helps. It is [an integration by parts][^parts].
+
+[^finite]: Near $0$ the density of $X$ is bounded, and $\frac{1}{\|x\|^2}$ has a finite integral over the unit ball, since $\int_0^1 r^{d-3}\,dr$ is finite for $d \ge 3$. Outside the ball $\frac{1}{\|x\|^2}$ is at most $1$. The derivative of $h_i$ for $x_i$ is at most $\frac{3}{\|x\|^2}$ in absolute value. And with the chance $1$ the other coordinates are not all $0$, so that $h_i$ is smooth in $x_i$ when they are held fixed.
 
 [^parts]: The derivative of $e^{-(z-m)^2/2}$ is $-(z-m)$ times this function. So the factor $z - m$ can be exchanged for a derivative of $g$.
 
@@ -92,7 +94,7 @@ So the answer to the question of the opening is yes. For $\theta = 0$ the mean f
 :::pause
 Where was $d \ge 3$ used?
 +++
-For $d = 2$ the sum of the derivatives is $0$, so there is nothing to gain in this way: the error is $2 + a^2q$. For $d = 1$ it is negative. Also, for $d \le 2$ the mean of $\frac{1}{\|X\|^2}$ is infinite. It is known that for $d = 1$ and $d = 2$ no rule at all is better than $X$ for all $\theta$.
+The mean $q$ of $\frac{1}{\|X\|^2}$ has to be finite. For $d = 1$ and $d = 2$ it is infinite, since the density of $X$ is positive near $0$. So for each $a \ne 0$ the correction $a\,h(X)$ has an infinite mean square, while the error of $X$ has a finite one. Then the new rule has an infinite mean of the squared error, for every $\theta$. And away from $0$ the sum of the derivatives, $\frac{d-2}{\|x\|^2}$, is not positive any more. It is known that for $d = 1$ and $d = 2$ no rule at all is better than $X$ for all $\theta$.
 :::
 
 ::drills shorten
@@ -106,17 +108,19 @@ Nothing. It is worth saying this slowly, since the theorem is easy to misunderst
 [^total]: ![total]
   The mean of the total squared error for $d = 3$, if $\theta$ is at the distance shown from $0$. It always lies below $3$.
 
-The total is a sum of a squared weight, a squared length and a squared price, each in its own units. For a cat and a bridge nobody wants this sum. But often the sum is just what one wants: if a hospital estimates the success of thirty wards, or a town the number of pupils in forty schools, then many small errors count together. There it is good to pull all estimates a little towards a common point.
+The total is a sum of a squared weight, a squared length and a squared price, each in its own units. For a cat and a bridge nobody wants this sum. But often the sum is just what one wants: if a hospital estimates the success of thirty wards, or a town the number of pupils in forty schools, then many small errors count together. If the errors are independent and nearly normal with the same variance, a correction towards a common point can help there.
 
 :::pause yes
-In the rule all results are pulled towards $0$. Could one pull them towards another point $p$ in place of $0$, chosen before the data are seen?
+In the rule the correction points from $X$ towards $0$, though it can overshoot. Could one correct towards another point $p$ in place of $0$, chosen before the data are seen?
 +++
-Yes. Replace $X$ by $X - p$ and $\theta$ by $\theta - p$, use the rule, and add $p$ again. The theorem holds for every $p$. One gains most if $\theta$ is near $p$. So a good guess is rewarded, and a bad one does not make things worse than before.
+Yes. Replace $X$ by $X - p$ and $\theta$ by $\theta - p$, use the rule, and add $p$ again. The theorem holds for every $p$. The gain [is largest for $\theta = p$][^most] and becomes smaller with the distance between them. So a good guess is rewarded, and a bad one does not make things worse than before.
 :::
+
+[^most]: The gain is $(d-2)^2$ times the mean of $\frac{1}{\|X - p\|^2}$. Write $\frac{1}{\|x\|^2} = \int_0^\infty e^{-t\|x\|^2}\,dt$ and take the mean first, coordinate by coordinate. With $m = \theta - p$ this gives $\int_0^\infty (1+2t)^{-d/2}\,e^{-t\|m\|^2/(1+2t)}\,dt$, and this decreases strictly if $\|m\|$ grows.
 
 This is the strangest side of the theorem. The rule wins for each point $p$. It is not the point $0$ that is special, but the plain vector $X$ that wastes something.
 
-And why three? A random walk on a grid returns to its starting point for certain in one and two dimensions, and in three dimensions it may never return. Lawrence Brown has shown that this is more than a resemblance. We only mention it here.
+And why three? Take a random walk on the points with whole coordinates that goes at each step to one of the neighbours, all equally likely. In one and two dimensions it returns to its starting point with the chance $1$, and in three dimensions it may never return. Lawrence Brown has shown that this is more than a resemblance. He connected the question whether a rule can be improved everywhere with the question whether a certain random motion always comes back. For the rule $X$ this is Brownian motion. We only mention it here.
 
 ::drills together
 
@@ -147,8 +151,8 @@ This was your guess at the beginning:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In $d$ dimensions the observed vector is too long: $\|X\|^2$ is too large by $d$ on average.
-- For $d \ge 3$ one can shorten it by an amount that the data determine, and gain for every true value at once.
+- In $d$ dimensions the mean of $\|X\|^2$ is too large by $d$.
+- For $d \ge 3$ and independent standard normal errors one can subtract a correction along $X$ whose size the data determine, and the mean of the total squared error becomes smaller for every true value.
 - The gain is in the total. A single coordinate may lose.
 - Integration by parts exchanges the unknown $\theta$ for a derivative that one can calculate.
 :::
@@ -156,13 +160,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write towards-their-mean proof | Towards their own average
-Let $d \ge 4$, and let $\bar X$ be the average of $X_1, \dots, X_d$. The means $\theta_i$ are unknown, and the errors are independent and standard normal. Let $D$ be the sum of the $(X_i - \bar X)^2$.
+Let $d \ge 4$, and let $\bar X$ be the average of $X_1, \dots, X_d$. The means $\theta_i$ are unknown, and the errors are independent and standard normal. Let $D$ be the sum of the $(X_i - \bar X)^2$. If $D = 0$, which has the chance $0$, one reports $X$.
 
 (a) Which part of the vector $X$ is $(\bar X, \dots, \bar X)$, and which part is $X - (\bar X, \dots, \bar X)$? How many dimensions does the second one have?
 
 (b) Show that the rule $\bar X + \left(1 - \frac{d-3}{D}\right)(X_i - \bar X)$ for $\theta_i$ is better than $X$ in total, for every $\theta$.
 
-(c) When does one gain most? Why is this a sensible rule for the forty schools of a town?
+(c) When does one gain most? You may use that the mean of $\frac{1}{\|X\|^2}$ in the theorem is largest for $\theta = 0$. When is this a sensible rule for the forty schools of a town?
 +++ hint
 The perpendicular parts of a vector of independent standard normal errors are independent, and in an orthonormal basis they are standard normal again.
 +++
@@ -170,11 +174,11 @@ The perpendicular parts of a vector of independent standard normal errors are in
 
 (b) Choose an orthonormal basis of $U$. In it the second part has $d - 1 \ge 3$ coordinates, each a true number plus a standard normal error, and the errors are independent. Its squared length is $D$. By the theorem with $d - 1$ in place of $d$ the factor $1 - \frac{(d-1)-2}{D}$ makes the mean of the squared error in $U$ smaller. The part on the line is the same for both rules. By Pythagoras the total squared error is the sum of the two parts.
 
-(c) If all $\theta_i$ are nearly equal, whatever their common value is. For schools of one town this is plausible, and nobody has to name the common value beforehand. If the schools are very different, then $D$ is large, and the rule changes little.
+(c) If all $\theta_i$ are equal, whatever their common value is. For then the true vector has the part $0$ in $U$, and there the gain is $(d-3)^2$ times the mean of $\frac1D$. For schools of one town it is plausible that the true numbers are not far apart, and nobody has to name a common value beforehand. But the errors must be independent and nearly normal with the same known variance, and the total must be what one cares about. If the schools are very different, then $D$ tends to be large, and the rule changes little.
 :::
 
-:::write harmonic-functions proof | Where do the best corrections come from?
-Let $u$ be a positive function with two continuous derivatives on $\mathbb{R}^d$. Consider the rule $\delta(x) = x + \nabla\ln u(x)$. You may integrate by parts and exchange means and sums as needed. $\Delta u$ is the sum of the second derivatives $\frac{\partial^2u}{\partial x_i^2}$.
+:::write harmonic-functions proof | Where do such corrections come from?
+Let $u$ be a positive function with two continuous derivatives on $\mathbb{R}^d$. Consider the rule $\delta(x) = x + \nabla\ln u(x)$. Suppose that all the means that occur are finite and that one may integrate by parts. $\Delta u$ is the sum of the second derivatives $\frac{\partial^2u}{\partial x_i^2}$.
 
 (a) Show that the mean of the total squared error is $d$ plus the mean of $2\Delta\ln u + \|\nabla\ln u\|^2$ at the point $X$.
 
@@ -192,5 +196,5 @@ Let $u$ be a positive function with two continuous derivatives on $\mathbb{R}^d$
 
 (c) Put the two results together. The mean is $d$ plus the mean of $2\frac{\Delta u}{u} - \|\nabla\ln u\|^2$. Both parts are at most $0$, and the second one is negative on a set with positive chance, since $u$ is not constant and $\nabla\ln u$ is continuous.
 
-(d) $\ln u = \frac{2-d}{2}\ln\|x\|^2$, so $\nabla\ln u = -(d-2)\frac{x}{\|x\|^2}$. This is the rule of the page. And $\Delta u = 0$ away from $0$: by (b) $\frac{\Delta u}{u} = \Delta\ln u + \|\nabla\ln u\|^2 = -\frac{(d-2)^2}{\|x\|^2} + \frac{(d-2)^2}{\|x\|^2}$. For $d = 3$ the function $\frac{1}{\|x\|}$ is the potential of a point mass. It has no value at $0$, so (c) does not apply as it stands, and the page has treated this case by hand. *The best corrections come from the same functions as gravity and electric fields.*
+(d) $\ln u = \frac{2-d}{2}\ln\|x\|^2$, so $\nabla\ln u = -(d-2)\frac{x}{\|x\|^2}$. This is the rule of the page. And $\Delta u = 0$ away from $0$: by (b) $\frac{\Delta u}{u} = \Delta\ln u + \|\nabla\ln u\|^2 = -\frac{(d-2)^2}{\|x\|^2} + \frac{(d-2)^2}{\|x\|^2}$. For $d = 3$ the function $\frac{1}{\|x\|}$ is the potential of a point mass. It has no value at $0$, so (c) does not apply as it stands, and the page has treated this case by hand. *Some corrections that help for every $\theta$ come from the same functions as gravity and electric fields.*
 :::

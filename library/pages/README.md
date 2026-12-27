@@ -43,6 +43,24 @@ The pages on [torsors](grp.actions.torsor.md) and [products](cat.products.binary
 
 Proofs side by side are not yet a comparison. Say how they are related: what they share, what each knows that the others do not, how one is got from another by forgetting something or by a choice, and which of them survives when the setting changes. For proofs of some length draw the map of proofs. In it a strut from below says that the statement above *uses* the one below, so word the rooms so that this is true. The page on [the tower law](grp.cosets.index-multiplicative.md) is the model. It ends with a part for advanced readers that treats the proofs as objects. Write such a part only where there is a theorem to tell.
 
+## The proof on the bench
+
+`::bench <atom>` shows a proof in one place, line by line, with the conditions of its theorem. The reader takes a condition away and says which line is the first that no longer follows; a line that is pressed shows what it rests on. It belongs on the page of a theorem whose conditions are each used by the proof, and it shows one proof, so the text says which. The page on [Banach's theorem](ana.contract.banach.md) is the model.
+
+It is written in `<atom id>.bench.yaml`:
+
+| Key | Holds |
+|---|---|
+| `conditions` | `id` (a letter) and `says`, a few words |
+| `lines` | `says`, and `uses`: the letters of conditions and the numbers of earlier lines that this line itself uses |
+| `without` | For each letter: `instead`, what holds in place of the condition; `stands`, the lines that still follow; `why` the first of the others falls; `still`, why the rest stands; `example`, where the theorem fails without the condition |
+
+A line that uses the condition may still stand for another reason; then `still` gives the reason. Everything else that does not rest on the condition stands, and `python3 tools/hands.py` checks this. An `example` needs a proof like any other claim.
+
+## Coming back
+
+`<atom id>.again.yaml` turns on "Come back to it" under the title: each part folds to one question, as [in a reading](../developments/README.md). It has the same form. The part `The statement` stands for the theorem itself, which is folded too, so ask for it first. A part without a question stays open; leave the problems so.
+
 ## Neighbours
 
 Each kind has `items`, and perhaps a `note` for the margin. An item has a `name`, what it `says`, the `atom` it leads to, and for the first kind perhaps an atom that says `more`.

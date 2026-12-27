@@ -57,6 +57,15 @@ def lean(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(args, cwd=LEAN, capture_output=True, text=True)
 
 
+def in_parts(ask, items: list) -> list:
+    """The answers of `ask` to all items. One process may map only so many files, so halve what is too much."""
+    answer = ask(items)
+    if len(items) > 1 and "memory mapping limit" in answer.stdout + (answer.stderr or ""):
+        middle = len(items) // 2
+        return in_parts(ask, items[:middle]) + in_parts(ask, items[middle:])
+    return [answer]
+
+
 def problems(certificates: list[list[str]], named: frozenset[str] = frozenset()) -> list[str]:
     bad = [f"{a} occurs {n} times" for a, n in Counter(r[0] for r in certificates).items() if n > 1]
     for atom, *_ in certificates:
@@ -82,13 +91,18 @@ def problems(certificates: list[list[str]], named: frozenset[str] = frozenset())
     # a file of its own for each run, so that two runs at once do not read each other's answers
     with tempfile.TemporaryDirectory() as folder:
         check = Path(folder) / "axioms.lean"
-        check.write_text("".join(f"import {module(f)}\n" for f in files)
-                         + "".join(f"#print axioms {r[2]}\n" for r in certificates), encoding="utf-8")
-        r = lean("lake", "env", "lean", str(check))
-    out = r.stdout + r.stderr
+
+        def ask(some: list[str]) -> subprocess.CompletedProcess:
+            check.write_text("".join(f"import {module(f)}\n" for f in some)
+                             + "".join(f"#print axioms {r[2]}\n" for r in certificates if r[1] in some),
+                             encoding="utf-8")
+            return lean("lake", "env", "lean", str(check))
+
+        parts = in_parts(ask, files)
+    out = "".join(r.stdout + r.stderr for r in parts)
     used = {x.strip() for m in re.findall(r"depends on axioms: \[([^\]]*)\]", out, re.S) for x in m.split(",")}
     answers = len(re.findall(r"depends on axioms|does not depend on any axioms", out))
-    if r.returncode or answers != len(certificates):
+    if any(r.returncode for r in parts) or answers != len(certificates):
         return [f"{answers} of {len(certificates)} declarations found", out[-2000:]]
     return [f"axiom {a}" for a in sorted(used - ALLOWED - named)]
 

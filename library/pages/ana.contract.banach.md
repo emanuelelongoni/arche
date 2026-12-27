@@ -152,6 +152,12 @@ In the last line no other proof can help, since the statement is false: $x \maps
 
 ## No word can be spared
 
+This is the first of the proofs, the walk, line by line. Take a condition away, and say which line falls first.
+
+::bench ana.contract.banach
+
+Here is another example for each condition. For “not empty” there is only one.
+
 | Without … | there is |
 | --- | --- |
 | “complete” | $x \mapsto \tfrac12x$ on the numbers with $0 < x \le 1$. The point where the walk leads is missing. |

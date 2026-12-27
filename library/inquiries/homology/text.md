@@ -20,11 +20,11 @@ Nobody can touch a hole, but one can go round it. A thread laid round the straw 
 
 ## Round and rim
 
-Lay a net over the cloth. It has *corners*, *edges* between them, and *faces*. A thread now runs along edges. We forget in which direction it runs and where it begins. What remains is a set of edges, and it has one property: *at each corner an even number of its edges meet*. We call such a set a **round**. It may consist of several closed threads, and the empty set is a round too.
+Lay a net over the cloth. It has *corners*, *edges* between them, and *faces*. A thread now runs along edges. We forget in which direction it runs and where it begins. We keep the edges that it uses an odd number of times, for out and back on the same edge is as good as nothing. What remains is a set of edges, and it has one property: *at each corner an even number of their ends meet*. (An edge that begins and ends in the same corner has two ends there.) We call such a set a **round**. It may consist of several closed threads, and the empty set is a round too.
 
-A **patch** is a set of faces. Its **rim** consists of the edges that belong to an odd number of its faces. If two faces of the patch share an edge, the edge is inside, and it does not count.
+A **patch** is a set of faces. Go once round each of its faces, and count how often you use each edge. The **rim** of the patch consists of the edges that are used an odd number of times. An edge between two faces of the patch is used twice, and it does not count.
 
-Two sets of edges can be *added*: what is in both of them vanishes. So the sum of two rounds is a round, and the rim of two patches together is the sum of their rims.
+Two sets of edges can be *added*: what is in both of them vanishes. Two patches are added in the same way, and a face that is in both vanishes. So the sum of two rounds is a round, and the rim of a sum of patches is the sum of their rims.
 
 :::piece cells
 :::
@@ -35,7 +35,7 @@ Two sets of edges can be *added*: what is in both of them vanishes. So the sum o
 Every rim is a round. Two rounds count as the same if their sum is a rim. So a round that is a rim counts as nothing.
 :::
 
-The first sentence needs a reason. The rim of one face meets each of its corners twice, and sums of rounds are rounds. The second sentence is an agreement, and everything that follows comes from it. A thread that runs along the edge of a patch can be drawn together across the patch. A round that is *not* a rim goes about something that is missing.
+The first sentence needs a reason. Whoever goes once round a face leaves each corner as often as they come to it, and sums of rounds are rounds. The second sentence is an agreement, and everything that follows comes from it. A round that is a rim can be got rid of by adding the rims of faces, one after the other, as you have just done. A round that is *not* a rim goes about something that is missing.
 
 :::try straw
 Cover a straw with a net. Show that the round at the upper end and the round at the lower end count as the same.
@@ -59,7 +59,7 @@ For the full sheet: from each square go to the left until you are off the sheet,
 *The sheet with holes.* Now each round belongs to one patch of the full sheet, and this patch contains certain ones of the $k$ dark squares. Any choice of them occurs, for instance with the rims of just these squares. Two rounds count as the same if their sum is the rim of a patch without dark squares, and that means that both patches contain *the same* dark squares. So there are as many different rounds as there are sets of holes, and that is $2^k$.
 :::
 
-So a round on the sheet says one thing only: which holes it goes about. The shirt has $2^3$ different rounds. Its number of holes is $3$, the number of independent rounds, and the round of the waist is the sum of the other three. Whoever counts four openings has counted one round twice.
+So a round on the sheet says one thing only: which holes it goes about. The shirt has $2^3$ different rounds. Its number of holes is $3$, the number of independent rounds, and the round of the waist is the sum of the other three. Whoever counts four openings has counted one round that is there already with the other three.
 
 :::found
 - What a round is, and what a rim is
@@ -70,11 +70,11 @@ So a round on the sheet says one thing only: which holes it goes about. The shir
 # One piece at a time
 @ How does one count if one cannot see?
 
-The sheet lay before our eyes, and we could count its holes without any theory. But if somebody gives us a list of ten thousand triangles, and says which edges they have in common, there is nothing to look at. Can one read off the number of holes from the list?
+The sheet lay before our eyes, and we could count its holes without any theory. But if somebody gives us only a list, with ten thousand triangles and the names of the edges and corners of each, there is nothing to look at. Can one read off the number of holes from the list?
 
 One can, and one need not even be clever. Build the thing up, one piece at a time, and keep an account.
 
-The account has three entries. Let $p$ be the number of pieces that hang together. Let there be $2^h$ different rounds, if rounds count as the same as before. And let there be $2^c$ **skins**: a skin is a patch without any rim, such as all faces of a hollow ball. The empty patch is a skin too, so a sheet of paper has $c = 0$.
+The account has three entries. Let $p$ be the number of pieces that hang together. Let there be $2^h$ different rounds, if rounds count as the same as before. And let there be $2^c$ **skins**: a skin is a patch without any rim, such as all faces of a hollow ball. The empty patch is a skin too, so a sheet of paper has $c = 0$, and a hollow ball, with two skins, has $c = 1$. As $h$ counts the independent rounds, $c$ counts the independent skins.
 
 :::piece build
 :::
@@ -207,22 +207,22 @@ For this we need directions. Give each edge of a net an arrow, in one way or the
 
 The numbers may be fractions, or real numbers. The proofs about edges and faces go through almost word for word, if one says “dimension” where we counted doublings: $h$ is now the dimension of the rounds, less the dimension of the rims. An edge that joins adds no round, an edge that does not adds one dimension. The equation $V - E + F = p - h + c$ holds as before.
 
-**Results** are also a number on each edge, but without any condition: the number says by how much one end is ahead of the other. The *sum* of results along a round is the sum over all edges of the result times the flow.
+**Results** are also a number on each edge, but without any condition: the number says by how much the beginning of the arrow is ahead of its end. If $A$ has beaten $B$ by $3$, an arrow from $A$ to $B$ carries a $3$. A *difference of heights* is, on each arrow, the height of its beginning less the height of its end. The *sum* of results along a round is the sum over all edges of the result times the flow.
 
 :::try heights
 Show: results are the differences of heights, one height for each corner, exactly if their sum along every round is $0$.
 +++ A hint
 Choose the height of one corner. How do the results fix the others?
 +++ Ours
-If there are heights, then a corner with the height $t$ contributes $t$ times what flows in, less $t$ times what flows out. That is $0$, and so is the sum along the round.
+If there are heights, then a corner with the height $t$ contributes $t$ times what flows out, less $t$ times what flows in. That is $0$, and so is the sum along the round.
 
-Suppose now that all sums along rounds are $0$. In each piece of the net choose a corner and give it the height $0$. Reach another corner along a way, and give it the sum of the results on the way. A second way gives the same number, since the first way there and the second one back form a round. And across each edge the difference of the heights is the result, for one may take a way to one end of it and then the edge.
+Suppose now that all sums along rounds are $0$. In each piece of the net choose a corner and give it the height $0$. Reach another corner along a way, add up the results on the way, and give the corner this sum with the opposite sign. (Against an arrow the result counts with the opposite sign.) A second way gives the same number, since the first way there and the second one back form a round. And across each edge the difference of the heights is the result, for one may take a way to one end of it and then the edge.
 :::
 
 :::piece scores
 :::
 
-*Press a game, and change its result.* On the right are the heights that fit best. What does not fit runs round in circles.
+*Press a game, and change its result.* An arrow goes from the winner to the loser. On the right are the heights that fit best: the squares of what is wrong with their differences, added up over all games, have the smallest sum. What does not fit is a round.
 
 :::try split
 Show that all results on a net can be written in exactly one way as a sum of two parts: differences of heights, and a round.
@@ -234,15 +234,17 @@ Then compare dimensions. How many dimensions have the differences of heights, if
 Let $d$ be a difference of heights and $r$ a round. The sum of $d$ along $r$ is $0$, as we have just seen. If something is of both kinds, then its sum along itself is $0$. That is a sum of squares, so it is $0$ on each edge. So nothing but $0$ is of both kinds, and there is at most one way to write results as such a sum.
 
 Two choices of heights give the same differences exactly if they differ by a constant on each piece. So the differences of heights have $V - p$ dimensions. The rounds have $E - V + p$: this is the account without faces. Together that is $E$, the dimension of all results. So the sums fill everything.
+
+These are also the heights that fit best. For $r$ is what the differences $d$ miss. With other heights one misses $r + d'$, where $d'$ is a difference of heights too. The sum of the squares is then that of $r$ and that of $d'$ together, since the products of $r$ and $d'$ add up to $0$.
 :::
 
-For our three teams the flow of $6$ is shared out over the three games, $2$ for each. What is left is that $A$ beats $B$ by $1$, that $B$ and $C$ are equal, and that $A$ beats $C$ by $1$. These come from heights: $A$ stands one goal above the other two. The rest is a round in which everybody beats the next one by $2$, as in the game of stone, scissors and paper. It says nothing about strength. *The results that cannot be ranked are exactly the rounds.*
+For our three teams the flow of $6$ is shared out over the three games, $2$ for each. What is left is that $A$ beats $B$ by $1$, that $B$ and $C$ are equal, and that $A$ beats $C$ by $1$. These come from heights: $A$ stands one goal above the other two. The rest is a round in which everybody beats the next one by $2$, as in the game of stone, scissors and paper. It says nothing about strength. *What the best heights leave over is always a round.*
 
 ## Round the lake
 
-Now put faces into the net. In a country with fields, each farmer has measured how much the ground rises along the edges of the field. Each of them has checked the work: round each field the sum is $0$. We say that the results *fit in each field*. Do they come from heights?
+Now put faces into the net. In a country with fields, each farmer has measured how much the ground falls along the edges of the field. Each of them has checked the work: round each field the sum is $0$. We say that the results *fit in each field*. Do they come from heights?
 
-If the country is a sheet without holes, they do, for each round is a sum of rims. But suppose that there is a lake in it. Nobody measures on the water. Somebody walks round the lake and adds up what the farmers say, and is $4$ metres higher at the end than at the start, in the same place. No farmer has made a mistake that anybody could point to.
+If the country is a sheet without holes, they do, for each round is a sum of rims. But suppose that there is a lake in it. Nobody measures on the water. Somebody walks round the lake and adds up what the farmers say, and is $4$ metres lower at the end than at the start, in the same place. No farmer has made a mistake that anybody could point to.
 
 :::try lake
 Suppose that the results fit in each field. Show that the sum along a round depends only on what the round counts as. Then show: results that fit in each field, if one counts as the same what differs only by differences of heights, have exactly $h$ dimensions.
@@ -293,19 +295,17 @@ If only even and odd are counted, then twice is nothing. So the edge of the band
 Now sew a disc to the band along its edge. In the disc the edge is a rim, so it counts as nothing. But it is as good as twice the middle line. So *twice the middle line counts as nothing*. And the line itself?
 
 :::try half
-Take the disc and the band as two faces with one corner on the edge, or take any net you like. Show: with even and odd this surface has $h = 1$ and $c = 1$. With fractions it has $h = 0$ and $c = 0$. With whole numbers only, the middle line is no rim, and its double is one.
+Find a net for this surface with very few pieces. Show: with even and odd this surface has $h = 1$ and $c = 1$. With fractions it has $h = 0$ and $c = 0$. With whole numbers only, the middle line is no rim, and its double is one.
 +++ A hint
-The surface is a disc whose edge is glued to itself, each point to the opposite one. So it has a net with one corner, one edge $a$ and one face, whose rim runs through $a$ twice.
+Cut along the middle line once more. What do the strip and the disc make together, and what is the rim of it?
 +++ Ours
-A band with a disc sewn to it can be cut open across the band. Then it is a single disc whose edge is glued to itself, opposite points together. So there is one corner, one edge $a$, which is a round, and one face, whose rim is $a + a$.
+Cut the band along its middle line. As before, one gets a long strip that closes to a ring. One side of it is the old edge, and there the disc is sewn on. A ring whose one side is closed by a disc is a larger disc. Its rim is the other side of the ring, and that is the middle line, run through twice. So there is a net with one corner on the middle line, one edge $a$, which is the middle line itself and a round, and one face, whose rim is $a + a$.
 
 *Even and odd.* The rim is empty. So $a$ is no rim, $h = 1$, and the face is a skin, $c = 1$.
 
 *Fractions.* The rim is $2a$. So $a$ is the rim of *half* a face, and nothing is left: $h = 0$. No multiple of the face has the rim $0$ except the multiple $0$, so $c = 0$.
 
-*Whole numbers.* The rims are the even multiples of $a$. So $a$ is not among them, and $2a$ is.
-
-The middle line of the band is a line across the disc through its centre, from one point of the edge to the opposite one. It differs from $a$ by the rim of half the disc. So it counts as $a$, or as $-a$, which differs from it by the rim $2a$.
+*Whole numbers.* The rims are the even multiples of $a$. So the middle line $a$ is not among them, and $2a$ is.
 :::
 
 So there is a hole that one feels only when going round it an odd number of times. With fractions it cannot be seen, for whoever may take half a face can fill it. With even and odd it looks like any other hole. The account holds in both cases, for $1 - 1 + 1 = 1 - 1 + 1 = 1 - 0 + 0$. The left side does not ask which numbers we use, but the split on the right side does.
@@ -339,9 +339,11 @@ Lay a closed curve on a table, one that does not cross itself. Let a twisted ban
 
 So let us look not at the band but at everything that is *outside* it. In that region of space we lay rounds of straight pieces.
 
-- A chain is a sum of short segments, or of triangles, or of tetrahedra, each with a direction and with a number, which may be a fraction. Pieces may be cut into smaller ones, and this changes nothing.
-- The rim of a triangle consists of its three sides, and that of a tetrahedron of its four faces. The rim of a segment is its end less its beginning.
-- A round is a chain with the rim $0$. A round *fills* in a region if it is the rim of a chain in the region.
+- A **chain** is a sum of finitely many points, or segments, or triangles, or tetrahedra, each with a direction and with a number, which may be a fraction. A piece with the opposite direction counts as the piece with the opposite number. Pieces may be cut into smaller ones, and this changes nothing.
+- The rim of a segment is its end less its beginning. The rim of a triangle $PQR$ consists of its sides $PQ$, $QR$ and $RP$. The rim of a tetrahedron consists of its four faces, each one going against the clock when one looks at it from outside, or each one the other way, if the tetrahedron has the opposite direction. A point has no rim.
+- A **round** is a chain with the rim $0$. Each rim is a round: in a triangle each corner is once an end and once a beginning, and in a tetrahedron two neighbouring faces run through their common edge in opposite directions. A round *fills* in a region if it is the rim of a chain in the region.
+
+A round of segments we call a **closed thread**, and a round of triangles a **closed skin**. The surface of a cube, for instance, cut into triangles that all go against the clock as seen from outside, is a closed skin.
 
 ## Two walls
 
@@ -359,34 +361,48 @@ $$a - \partial c_1 = b + \partial c_2 .$$
 The left side avoids $A$, and the right side avoids $B$. It is *one* chain, so it avoids both. Its rim is $z$, since a rim has no rim.
 :::
 
-What this says about holes is easy to picture. Two walls stand in a room, and a thread can be drawn together past each of them alone. If it cannot be drawn together past both, then the two ways of drawing it together form a closed skin, and this skin encloses something that belongs to both walls.
+What this says about holes is easy to picture. Two walls stand in a room, and a thread fills outside each of them alone. If it does not fill outside both together, then the two fillings, one less the other, form a closed skin that cannot be filled without meeting a point that belongs to both walls.
 
-We need two facts about space with a few points taken out. *A closed thread fills outside a point.* For join it to a tip by triangles, and choose the tip so that no triangle meets the point. *A closed skin outside finitely many points is, up to rims, a sum of small balls about these points.* For join it to a tip, too, and choose the tip so that no side of a tetrahedron meets one of the points. This makes a solid with the skin as its rim. Suppose that a point $u$ lies in the solid, counted $n_u$ times. Cut a small ball about $u$ out of it $n_u$ times. The rest avoids the points, and its rim is the skin less $n_u$ small spheres about each $u$. We say that the skin goes $n_u$ times about $u$.
+## Join it to a tip
+
+Choose a point $T$, the *tip*, and join each piece of a round to it: a segment $PQ$ gives the triangle $TPQ$, and a triangle $PQR$ the tetrahedron $TPQR$. All sides that contain $T$ cancel, since the round has no rim. So the round is the rim of what one gets. In the whole space, therefore, everything fills. The art is to choose the tip so that one misses certain points.
+
+*A closed thread fills outside each point $x$ that is not on it.* The triangle $TPQ$ misses $x$ if $T$ is not in the plane through $P$, $Q$ and $x$. If $x$ lies on the line $PQ$, but not between $P$ and $Q$, it is enough that $T$ is not on this line. So only finitely many planes and lines are forbidden, and they do not fill space.
+
+For a closed skin $S$ and a point $u$ that is not on it, choose the tip outside the planes of its triangles and outside the planes through $u$ and an edge. (If $u$ lies on the line of the edge, avoid this line.) Then $u$ lies on no side of a tetrahedron. Add up the numbers of the tetrahedra in which $u$ lies, with the sign $+$ or $-$ for the direction. The sum $n_u$ says how often $S$ **goes about** $u$. It does not depend on the tip. For go from $u$ along a ray that meets no edge, until you are outside of everything. In the end the sum is $0$. It changes only where the ray passes a triangle of the rim, that is, of $S$, by the number of this triangle, with a sign for the direction in which one passes. Between two tetrahedra it does not change, for there the common sides cancel. So $n_u$ can be read off from the ray and the skin alone.
+
+For the same reason $n_u$ changes in this way along *every* path, whenever the path passes through $S$, and nowhere else. The surface of a cube goes once about each point inside, and not at all about the points outside.
+
+*If a closed skin goes $0$ times about each of finitely many points, it fills outside these points.* Join it to a tip as above. A point $u$ lies in some of the tetrahedra, and their numbers have the sum $0$. Cut a very small cube about $u$ out of each of them. Together one has cut out the cube $0$ times, so the rim is the same as before. And what is left avoids $u$ and can be cut into tetrahedra.
 
 :::try arc
-Let $A$ be an arc, that is, a set that is the same as an interval, however wild it lies in space. Show that every closed thread outside $A$ fills outside $A$.
+Let $A$ be an arc. That is a set that one passes through from one end to the other in a certain time, without a jump and without coming to the same point twice, however wild it lies in space. Show that every closed thread outside $A$ fills outside $A$.
 +++ A hint
-Halve the arc. Use the last task with the two halves, which have one point in common.
+Halve the time. Use the task of the two walls with the two halves of the arc, which have one point in common.
 +++ Another hint
 Suppose that it does not fill. Then it does not fill outside one of the halves, nor outside one of the quarters, and so on.
 +++ Ours
-Let the halves be $A_1$ and $A_2$, with the point $m$ in common. Suppose that the thread $z$ fills outside each of them, as the rim of $a$ and of $b$. The skin $a - b$ goes about $m$ a certain number $n$ of times. Add to $b$ the surface of a very large ball, $n$ times. It avoids everything, it has no rim, and it goes once about $m$. So now $a - b$ goes $0$ times about $m$, and it fills outside $m$. By the last task $z$ fills outside $A$.
+Let the halves be $A_1$ and $A_2$, with the point $m$ in common. Suppose that the thread $z$ fills outside each of them, as the rim of $a$ and of $b$. The skin $a - b$ goes about $m$ a certain number $n$ of times. Add to $b$ the surface of a very large cube, $n$ times. It avoids $A$, it has no rim, and it goes once about $m$. So now $a - b$ goes $0$ times about $m$, and it fills outside $m$. By the task of the two walls $z$ fills outside $A$.
 
-So if $z$ does not fill outside $A$, it does not fill outside one of the halves, then not outside one half of this half, and so on. These parts shrink to a point $x$. Outside $x$ the thread fills, as the rim of a chain. The chain avoids $x$, so it avoids a small ball about $x$, and in this ball lies one of our parts. This is a contradiction.
+So if $z$ does not fill outside $A$, it does not fill outside one of the halves, then not outside one half of this half, and so on. The times shrink to one moment, and since there is no jump, the parts of the arc shrink to a point $x$. Outside $x$ the thread fills, as the rim of a chain. The chain avoids $x$, so it avoids a small ball about $x$, and in this ball lies one of our parts. This is a contradiction.
 :::
 
 An arc has no hole, and it leaves none outside. A closed curve does.
 
 ## How often is a thread linked?
 
-Let $z$ be a closed thread and $C$ a closed curve that it does not meet. Fill $z$ in the whole space by a chain $s$. Count how often $C$ passes through $s$, with a sign for the direction and with the numbers on the triangles. If $C$ is wild, take a chain of short segments with corners on $C$ in its place. This is the **linking number** $L(z, C)$.
+Let $z$ and $c$ be two closed threads that do not meet. Fill $z$ in the whole space by a chain $s$, and choose the tip so that $c$ meets the triangles of $s$ only at inner points and never runs along one of them. Again only finitely many planes are forbidden. Now count how often $c$ passes through $s$, with a sign for the direction and with the numbers on the triangles and on $c$. This is the **linking number** $L(z, c)$.
 
 :::piece link
 :::
 
-*Press a crossing to change which thread is above.* The number counts the crossings at which the violet thread runs above the gold one, each with its sign.
+*Press a crossing to change which thread is above.* The number counts the crossings at which the violet thread runs above the gold one. It counts $+1$ if the gold thread, seen by somebody who runs along the violet one, passes from the left to the right, and $-1$ if it passes from the right to the left. Why is this the linking number? Let a curtain hang down from the violet thread, to a depth below both threads, and close it there by a floor. This is a filling. The gold thread passes through the curtain just where the violet one is above it, and it never reaches the floor.
 
-The number does not depend on the choice of $s$. For two such chains differ by a closed skin, and a closed curve enters it as often as it leaves it. It is also $0$ if $C$ is the rim of a chain $t$ that $z$ does not meet. For then $s$ and $t$ meet in lines, and each of these lines begins and ends on $C$, as $t$ meets no rim of $s$. So the passages of $C$ through $s$ cancel in pairs. This is also why it does not matter which chain of short segments one takes in place of a wild curve. Two fine ones differ by the rim of a chain close to $C$.
+*The number does not depend on the choice of $s$.* Two fillings differ by a closed skin. Go once along $c$. The number of times that the skin goes about the place where one is changes with each passage, and in the end it is what it was at the beginning. So the passages add up to $0$.
+
+*If $c$ is the rim of a chain $t$ that $z$ does not meet, then $L(z, c) = 0$.* For each point $x$ of $t$ there is a filling of $z$ that avoids $x$, and so it avoids a small ball about $x$. Finitely many of these balls cover $t$. Cut $t$ into triangles so small that each lies in one of them. Then for each small triangle there is a filling of $z$ that does not meet it at all, so its rim has the linking number $0$ with $z$. The sum of these rims is $c$.
+
+Now let $C$ be a wild closed curve that $z$ does not meet. Go once round it, in the order in which the curve itself runs, and note places so close to each other that the piece of $C$ between two neighbouring ones lies in a small ball that $z$ avoids. Join neighbouring places by segments. We call this a **fine polygon** for $C$, and its linking number with $z$ is $L(z, C)$. All fine polygons give the same number. For put more places in between. In each of the small balls a segment is replaced by a way with the same ends. Together with the segment it makes a closed thread in the ball, and this fills there, far from $z$. In the same way one may move each place a little. So we may always suppose that a fine polygon, too, meets the triangles of a given chain only at inner points and does not run along them: each new corner has to avoid only finitely many planes. If a part of $C$ avoids a chain, a polygon that is fine enough avoids it there as well.
 
 :::try circle
 Let $C$ be a closed curve in space that does not cross itself. Show that a closed thread $z$ outside $C$ with $L(z, C) = 0$ fills outside $C$. (Two arcs make a circle.)
@@ -395,23 +411,23 @@ Let $C$ consist of the arcs $A$ and $B$ with the ends $u$ and $v$ in common. The
 +++ Another hint
 Follow the arc $B$ from $u$ to $v$, and count its passages through $a - b$.
 +++ Ours
-Let the skin $a - b$ go $n_u$ times about $u$ and $n_v$ times about $v$. Follow $B$ from $u$ to $v$. Each passage through the skin changes how often it goes about the point where one is. So the passages, with their signs, add up to $n_v - n_u$ or its opposite.
+Let the skin $a - b$ go $n_u$ times about $u$ and $n_v$ times about $v$. Take a fine polygon for $C$ with corners at $u$ and at $v$, and follow the part that belongs to $B$, from $u$ to $v$. Each passage through the skin changes how often it goes about the point where one is. So the passages, with their signs, add up to $n_v - n_u$ or its opposite.
 
-But $B$ does not meet $b$. So these are the passages of $B$ through $a$. And $A$ does not meet $a$. So they are the passages of the whole curve $C$ through $a$, and that is $L(z, C) = 0$. So $n_u = n_v = n$.
+But $B$ does not meet $b$, and neither does the polygon near it. So these are the passages through $a$. And $A$ does not meet $a$. So they are the passages of the whole polygon through $a$, and their sum is $L(z, C) = 0$. So $n_u = n_v = n$.
 
-Add the surface of a very large ball to $b$, $n$ times. Now $a - b$ goes $0$ times about both points, and it fills outside $A \cap B$. By the task of the two walls $z$ fills outside $C$.
+Add the surface of a very large cube to $b$, $n$ times. Now $a - b$ goes $0$ times about both points, and it fills outside $A \cap B$. By the task of the two walls $z$ fills outside $C$.
 :::
 
-So outside a closed curve there is at most one hole, for only the linking number tells one thread from another. That there is one is shown by a small trick with a sphere. It can be used twice.
+So outside a closed curve there is at most one hole, for only the linking number tells one thread from another. That there is one is shown by a small trick with a cube. It can be used twice.
 
 :::try split2
-Let $C$ consist of the arcs $A$ and $B$ as before. Take a small sphere about $u$ that does not contain $v$. Cut it into triangles so small that none meets both $A$ and $B$. Let $s$ be the sum of those that avoid $A$, and $z$ the rim of $s$. Show that $z$ avoids $C$ and that $L(z, C)$ is $1$ or $-1$.
+Let $C$ consist of the arcs $A$ and $B$ as before. Take the surface of a small cube about $u$, with $v$ outside, and all triangles going against the clock as seen from outside. Cut it so small that no triangle meets both $A$ and $B$. Why is this possible? Let $s$ be the sum of those that avoid $A$, and $z$ the rim of $s$. Show that $z$ avoids $C$ and that $L(z, C)$ is $1$ or $-1$.
 +++ A hint
-The rest of the sphere avoids $B$, and its rim is $-z$.
+The rest of the surface avoids $B$, and its rim is $-z$.
 +++ Ours
-As $s$ avoids $A$, so does $z$. The rest $s'$ of the sphere avoids $B$, and $z = -\partial s'$, since the whole sphere has no rim. So $z$ avoids $B$ too.
+$A$ and $B$ have only $u$ and $v$ in common, and these are not on the surface. So on the surface there is a positive distance between them. As $s$ avoids $A$, so does $z$. The rest $s'$ of the surface avoids $B$, and $z = -\partial s'$, since the whole surface has no rim. So $z$ avoids $B$ too.
 
-$L(z, C)$ counts the passages of $C$ through $s$. The arc $A$ does not meet $s$, so only $B$ counts. And $B$ does not meet $s'$. So we may count its passages through the whole sphere. $B$ leads from $u$ inside to $v$ outside, and the passages add up to one.
+$L(z, C)$ counts the passages of a fine polygon for $C$ through $s$. The arc $A$ does not meet $s$, so only the part for $B$ counts. And $B$ does not meet $s'$. So we may count its passages through the whole surface. This goes once about $u$ and not about $v$. So the passages from $u$ to $v$ add up to $1$ or $-1$.
 :::
 
 ## The band
@@ -423,7 +439,7 @@ Let $z$ be a closed thread with whole numbers that avoids $M$. Show that $L(z, C
 +++ A hint
 What does the edge count as on the band?
 +++ Ours
-On the band the edge less twice the middle line is a rim. Take a fine net on the band, and replace its faces by flat triangles with the same corners. If the net is fine, these are so close to the band that $z$ avoids them. So $L(z, C) = 2 L(z, m)$, and $L(z, m)$ is a whole number.
+On the band the edge less twice the middle line is a rim. Take a fine net of triangles on the band, which has the edge and the middle line among its lines, and replace its faces by flat triangles with the same corners. If the net is fine, these are so close to the band that $z$ avoids them. Their lines along $C$ and along $m$ are fine polygons for $C$ and for $m$. So a fine polygon for $C$, less twice one for $m$, is the rim of a chain that $z$ does not meet. Hence $L(z, C) = 2 L(z, m)$. And $L(z, m)$ is a whole number, as $z$ has whole numbers, and so has its filling.
 :::
 
 :::try two
@@ -433,7 +449,7 @@ Cut the band across at two places. It consists of two strips $R_1$ and $R_2$, wh
 +++ Another hint
 Two parts of the edge $C$ belong to $R_2$. In which directions does $C$ run through them?
 +++ Ours
-Divide space into cubes, much smaller than the distance of $K_1$ and $K_2$. Take all cubes that $K_1$ meets, with the cubes that touch these. The surface $S$ of this solid avoids $K_1$ and $K_2$, and it goes once about each point of $K_1$ and not about any point of $K_2$.
+Divide space into cubes, much smaller than the distance of $K_1$ and $K_2$. Take all cubes that $K_1$ meets, with the cubes that touch these. Let $S$ be the sum of the surfaces of all these cubes, where the squares between two of them cancel. It avoids $K_1$ and $K_2$, and it goes once about each point of $K_1$ and not about any point of $K_2$.
 
 Now $R_1 \cap R_2$ consists of $K_1$ and $K_2$, and $S$ avoids both. So we can cut $S$ into triangles so small that none meets both $R_1$ and $R_2$. Let $s$ be the sum of those that avoid $R_1$, and $w$ its rim. As before, $w$ avoids $R_1$ and $R_2$, that is, the whole band. And as before, $L(w, C)$ counts the passages through $S$ of those parts of $C$ that belong to $R_2$.
 
@@ -445,22 +461,24 @@ For a band without a twist the edge consists of two lines, which run in opposite
 Now the curve lies on the table, the band stands above, and we suppose that it does not cross itself. Hold a mirror under it: below the table hangs a second band $M'$, and the two have exactly the curve $C$ in common.
 
 :::try end
-There is a point $p$ on the table such that the following thread has an odd linking number with $C$: from $p$ up, over everything, down to a point $q$ of the table far away, and under the table back to $p$. Accept this for a moment. Let $a$ be a way from $p$ to $q$ *under* the table, and $b$ a way *over* it, such that $a$ avoids $M$ and $b$ avoids $M'$. Show first, with fractions, that $p$ and $q$ are joined by a way that avoids both bands. Then show, with whole numbers, that they are not.
+There is a point $p$ on the table such that the following thread has an odd linking number with $C$: from $p$ up, over everything, down to a point $q$ of the table far away, and under the table back to $p$. Accept this for a moment. Neither $p$ nor $q$ lies on $C$. Let $a$ be a way of segments from $p$ to $q$ that runs *under* the table except at its two ends, and $b$ one that runs *over* it except at its ends. So $a$ avoids $M$ and $b$ avoids $M'$. Show first, with fractions, that $p$ and $q$ are joined by a way that avoids both bands. Then show, with whole numbers, that they are not.
 +++ A hint
 *First.* The thread $a - b$ has an odd linking number $k$. Change $a$, so that it still avoids $M$, but has the linking number $0$ together with $b$. You have the thread $w$, and you may take a part of it.
 +++ Another hint
 *Then.* Let $\sigma$ be a way from $p$ to $q$ that avoids both bands. Consider the closed threads $\sigma - a$ and $\sigma - b$.
 +++ Ours
-*With fractions.* Let $k = L(a - b, C)$. Put $a' = a - \frac k2\, w$. As $w$ is closed, $a'$ still leads from $p$ to $q$, that is, its rim is $q - p$. It avoids $M$, as $a$ and $w$ do. And $L(a' - b, C) = k - \frac k2 \cdot 2 = 0$. So $a' - b$ fills outside $C$, by the task on the circle. Now $C = M \cap M'$. By the task of the two walls, with $q - p$ in place of $z$, there is a chain with the rim $q - p$ that avoids $M \cup M'$.
+*With fractions.* Let $k = L(a - b, C)$. It is odd: another way under the table differs from $a$ by a closed thread that can be joined to a tip under the table, and what one gets does not meet $C$. The same holds for $b$. Put $a' = a - \frac k2\, w$. As $w$ is closed, $a'$ still leads from $p$ to $q$, that is, its rim is $q - p$. It avoids $M$, as $a$ and $w$ do. And $L(a' - b, C) = k - \frac k2 \cdot 2 = 0$. So $a' - b$ fills outside $C$, by the task on the circle. Now $C = M \cap M'$. By the task of the two walls, with $q - p$ in place of $z$, there is a chain with the rim $q - p$ that avoids $M \cup M'$.
 
-This chain has fractions on its edges. But if $p$ and $q$ lay in different pieces of the region outside, take from the chain only what lies in the piece of $q$. Its rim would be $q$ alone. This is impossible, for the numbers in the rim of each segment have the sum $0$. So $p$ and $q$ lie in one piece, and there is a way $\sigma$ from $p$ to $q$ that avoids both bands.
+This chain has fractions on its segments. Cut them so that they meet only at their ends. Then they are the edges of a net. If $p$ and $q$ lay in different pieces of this net, take only the segments in the piece of $q$. Their rim would be $q$ alone. This is impossible, for the numbers in the rim of each segment have the sum $0$. So $p$ and $q$ lie in one piece, and there is a way $\sigma$ along the segments from $p$ to $q$. It avoids both bands.
 
 *With whole numbers.* The closed thread $\sigma - a$ avoids $M$. So its linking number with $C$ is even. The closed thread $\sigma - b$ avoids $M'$, which is a twisted band with the same edge. So its linking number is even too. Then so is that of the difference, $a - b$. But it is odd.
 
 So the band crosses itself.
 :::
 
-It remains to find $p$. By the trick with the small sphere there is a closed thread $z$, with whole numbers, that has the linking number $1$ or $-1$ with $C$. Let it pass through the table at finitely many points, and let $q$ be a point of the table far away. Between two passages $z$ runs only above or only below the table. So $z$ is, up to threads that stay on one side, a sum of threads of the kind described, one through each of these points. A thread that stays on one side of the table has the linking number $0$, for it fills there. So one of the points has an odd linking number, or the sum would be even. This is $p$.
+It remains to find $p$. By the trick with the small cube there is a closed thread $z$, with whole numbers, that has the linking number $1$ or $-1$ with $C$. Move those of its corners that lie on the table a little away from it. Between the old thread and the new one lies a narrow strip that does not meet $C$, so the linking number stays the same. Now $z$ passes through the table at finitely many points $p_1, \dots, p_r$, none of them on $C$, and between two passages it runs only above or only below the table. Let $q$ be a point of the table far away. For each $p_i$ choose a way $a_i$ to $q$ under the table and a way $b_i$ over it.
+
+A piece of $z$ that runs above the table from $p_i$ to $p_j$ differs from $b_i - b_j$ by a closed thread. Join this thread to a tip above the table. What one gets meets the table at most in $p_i$, $p_j$ and $q$, so it does not meet $C$, and the linking number of this thread is $0$. The same is true below the table, with $a_i - a_j$. So one may put these ways in the place of all the pieces of $z$. Then $z$ becomes a sum of threads $b_i - a_i$ and $a_i - b_i$, one for each passage. If all their linking numbers were even, the one of $z$ would be even too. So one of the $p_i$ has an odd one. This is $p$.
 
 :::law No twisted band has its edge on a table
 Let a closed curve in the plane that does not cross itself be the edge of a Möbius band in space that lies otherwise on one side of the plane. Then the band crosses itself.
@@ -468,7 +486,11 @@ Let a closed curve in the plane that does not cross itself be the edge of a Möb
 
 If the band did not cross itself, then fractions would show a way from $p$ to $q$ past both bands, for *half* of a thread sets the count right. And whole numbers would show that there is none. A half that is there for some numbers and not for others, seen first on a strip of paper, decides here what has room in space.
 
-Herbert Vaughan found a use for this about 1977. For each two points of a closed curve in the plane mark a point above their middle, as high as they are apart. As the two points have no order, these marks form a twisted band whose edge is the curve. So the band crosses itself, and there are two pairs of points with the same middle and the same distance. They are the corners of a rectangle. *On each closed curve in the plane that does not cross itself lie the four corners of a rectangle.*
+Herbert Vaughan found a use for this about 1977. Let a closed curve in the plane be given that does not cross itself. For each two of its points mark a point above their middle, as high as they are apart. If one point is taken twice, the mark is the point itself.
+
+What do the pairs look like, if their two points have no order? Run once round the curve while a clock hand turns once round. So each angle stands for a point of the curve. A pair consists of the angles $\theta - s$ and $\theta + s$, with $s$ between $0°$ and $180°$. But $\theta + 180°$ and $180° - s$ give the same pair. So it is enough to let $\theta$ run from $0°$ to $180°$. This is a strip, and its two ends are glued upside down. *The pairs form a twisted band.* Its edge consists of the points that are taken twice, with $s = 0°$ or $s = 180°$.
+
+The marks bring this band into space, with its edge on the curve and the rest above the plane. If different pairs always had different marks, it would not cross itself. So there are two different pairs with the same mark. This mark is not in the plane, since there each point is the mark of one pair only. So the two pairs have the same middle and the same distance, which is not $0$. They are the ends of the two diagonals of a rectangle. *On each closed curve in the plane that does not cross itself lie the four corners of a rectangle.*
 
 # What holes do not tell
 @ When do two things have the same holes and differ all the same?
@@ -479,9 +501,9 @@ What has been lost? We add rounds, and in a sum the order does not matter. But s
 
 ## Shuffling cups
 
-Three cups stand in a row. Give each arrow of a net a *shuffle* of the three cups. Whoever walks along the arrow shuffles so, and against the arrow the shuffle is undone. Suppose that round each face, done one after the other, the shuffles bring each cup back to its place. These are results that fit in each field, but they are shuffles and not numbers.
+Three cups stand in a row. Give each arrow of a net a *shuffle* of the three cups. Whoever walks along an arrow shuffles so, and against the arrow the shuffle is undone. Suppose that round each face, done one after the other, the shuffles bring each cup back to its place. These are results that fit in each field, but they are shuffles and not numbers.
 
-A closed thread may be *pulled*: across a face, or by taking out a piece that runs along an edge and straight back. Then what it does to the cups does not change. So a thread that moves a cup cannot be pulled together to a point.
+A closed thread may be *pulled*: across a face, or by taking out a piece that runs along an edge and straight back. If the place where it begins stays the same, what it does to the cups does not change. If one lets it begin somewhere else, the shuffle may be another one, but a thread that moves no cup still moves none. So a thread that moves a cup cannot be pulled together to a point. (*On trust:* everything that one can do by pulling a thread without a break comes down to these steps.)
 
 :::try rimloop
 Cut a round piece out of a torus. Show that the rim of the hole counts as nothing, and yet cannot be pulled together to a point on what is left.
@@ -498,13 +520,13 @@ Cut out the hole at a corner. Then the surface is a polygon with the sides $a$, 
 :::
 
 :::try ears
-Let $a$ and $b$ be closed threads that begin in the same corner, and run round $a$, round $b$, back round $a$ and back round $b$. Show that on the torus this can always be pulled together, but not on the ball with two ears. So the two are different.
+Let $a$ and $b$ be closed threads that begin in the same corner, and run round $a$, round $b$, back round $a$ and back round $b$. Show that on the torus this can always be pulled together. On the ball with two ears there are $a$ and $b$ for which it cannot. So the two are different.
 +++ A hint
 What does the face of the torus say about $a\,b\,a^{-1}b^{-1}$?
 +++ Ours
 For the two sides of the square, this thread is the rim of the square, and it can be pulled across it. Now take any two closed threads. Pushed onto the net, each is a row of steps $a$ and $b$, forwards and backwards. Across the square one may exchange a step $a$ and a step $b$ that follow one another. So one can do the two threads in either order.
 
-On the ball with ears let $a$ and $b$ be the two ears, let them do the shuffles of the last task, and let the ball do nothing. The faces lie only on the ball, so all fits. But $a\,b\,a^{-1}b^{-1}$ moves the cups.
+On the ball with ears choose a corner on the ball. Let $a$ go from there over the ball to the first ear, once round it, and back the same way, and let $b$ do so with the second ear. Let the ears do the two shuffles of the last task, and let the ball do nothing. The faces lie only on the ball, so all fits. But $a\,b\,a^{-1}b^{-1}$ moves the cups.
 :::
 
 So rounds see less than threads. In return they can be calculated. For rounds there is an elimination that always comes to an end. For threads, no method can decide for every net whether a given thread can be pulled together. (*On trust.*)
@@ -532,7 +554,7 @@ The last edge $e$ of the chosen round belongs to a round whose other edges are o
 Suppose that a face $f$ and a later face $g$ lead to the same edge $e$, with the chosen rounds $r$ and $s$. Both contain $e$ as their last edge. So $r + s$ is a round whose last edge is older than $e$. Now $r$ counts as the same as the rim of $f$, so $r$ is a rim once $f$ is there. Just before $g$ comes in, $f$ is there already, so $r + s$ counts as the same as $s$. But then $s$ was not chosen with its last edge as early as possible. (And $r + s$ is not empty, or $s$ would be a rim already.)
 :::
 
-So each hole has a day on which it begins and a day on which it ends, or it lasts for ever. Whoever draws the bars throws nothing away and need not decide beforehand what is large.
+So each hole has a day on which it begins and a day on which it ends, or it lasts for ever. Whoever draws the bars keeps the beginning and the end of every hole, and need not decide beforehand what is large. (Pieces and skins are not in this picture. They would need bars of their own.)
 
 :::try six
 Six points are the corners of a regular hexagon with the side $1$. For which $t$ is there a hole? What happens at $t = \sqrt3$, and what at $t = 2$?
@@ -543,7 +565,7 @@ From $t = 1$ on the six sides are there, and they close a round. No triangle is 
 
 At $t = \sqrt3$ there are $12$ edges, all pairs but the three opposite ones. A triangle takes one point out of each opposite pair, so there are $8$. The account gives $6 - 12 + 8 = 2$. Each edge belongs to two triangles, and the whole is a closed surface: an octahedron. So $p = 1$, $c = 1$ and $h = 0$. The hole of the ring is filled, but six points in a plane enclose, as neighbours, a hollow ball.
 
-At $t = 2$ all $20$ triangles are there. Each round is a sum of triangles, so $h = 0$ again. The account gives $6 - 15 + 20 = 11 = 1 - 0 + c$, so $c = 10$. If one also puts in the solid tetrahedra, they fill all of these skins.
+At $t = 2$ all $20$ triangles are there. Each round is a sum of triangles, so $h = 0$ again. The account gives $6 - 15 + 20 = 11 = 1 - 0 + c$, so $c = 10$. If one also puts in the solid tetrahedra, they fill all of these skins. For choose one of the points, $x$. To a skin add the rims of the tetrahedra that join $x$ to those of its triangles that do not contain $x$. Then only triangles with $x$ are left. But in a triangle $xyz$ no other one of them has the edge $yz$, so it would be in the rim. So nothing is left.
 :::
 
 # Your turn
@@ -554,17 +576,17 @@ In each problem a net has to be found, or a round, or a filling.
 ## Four problems
 
 :::try cube
-**The drilled cube.** Drill three square tunnels through a wooden cube, each from the middle of one face to the middle of the opposite one. They meet in the centre. How many holes has the surface of what is left? And how many has the wood itself, as a solid?
+**The drilled cube.** Drill three square tunnels through a wooden cube, each from the middle of one face to the middle of the opposite one. They are equally wide, their walls are parallel to the faces of the cube, and they meet in the centre. How many holes has the surface of what is left? And how many has the wood itself, as a solid?
 +++ A hint
 What is left can be pulled together to a scaffolding of beams. Which corners and edges does it have?
 +++ Another hint
 For the surface count corners, edges and faces. It is easier to begin with the surface of the cube and to ask what each drilling does to the number $V - E + F$.
 +++ Ours
-*The wood.* It can be shrunk to its scaffolding, the $8$ corners and $12$ edges of the cube. The edges make $12 - 8 + 1 = 5$ independent rounds, and there are no faces. So the wood has $5$ holes. (Six windows, and the sum of all their rounds, turned suitably, is nothing. This is the shirt once more, with six openings.)
+*The wood.* What is left are $8$ blocks at the corners of the cube, and $12$ bars, one along each edge, each between two blocks. Shrink each block to its centre and each bar to the line between two centres. So there remains a scaffolding with $8$ corners and $12$ edges. The edges make $12 - 8 + 1 = 5$ independent rounds, and there are no faces. So the wood has $5$ holes. (Six windows, and the sum of all their rounds, turned suitably, is nothing. This is the shirt once more, with six openings.)
 
 *The surface.* Begin with the surface of the cube, which has the number $2$. Each of the six windows takes away one face, so $2 - 6 = -4$ remains. Inside runs the surface of the three tunnels. It is like the surface of a cross with six arms whose ends are open: a ball with six openings, with the number $2 - 6 = -4$. The two are sewn together along six closed lines. On a closed line there are as many corners as edges, so nothing changes in the sum. The surface has the number $-8$. It is one piece and has two sides, so $p = c = 1$ and $h = 2 + 8 = 10$. It is a ball with five handles.
 
-The surface has twice as many holes as the wood. The other five belong to the empty space outside.
+The surface has twice as many holes as the wood. The empty space has the other five: the chamber in the centre and the space around the cube are joined by six passages, and a net with two corners and six edges between them has $6 - 2 + 1 = 5$ independent rounds.
 :::
 
 :::try blankets
@@ -608,16 +630,16 @@ For $n = 30$ the corners are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$, ten of them. 
 
 ## Still open
 
-The shape made of numbers was studied by Anders Björner. Its alternating sum is $1$ less the sum of the $\mu(k)$, and how fast this last sum can grow is one of the deep questions about primes. If it stays below every power $n^{1/2 + \varepsilon}$, up to a factor that depends on $\varepsilon$, then the Riemann hypothesis is true, and conversely. Nobody knows whether it does. So one of the famous problems of mathematics asks how well the holes in even and in odd dimensions balance in a shape that a child can begin to draw.
+The shape made of numbers was studied by Anders Björner. Its alternating sum is $1$ less the sum of the $\mu(k)$, and how fast this last sum can grow is one of the deep questions about primes. If for every $\varepsilon > 0$ its absolute value is at most $n^{1/2 + \varepsilon}$ times a number that depends only on $\varepsilon$, then the Riemann hypothesis is true, and conversely. (*On trust.*) Nobody knows whether this is so. So one of the famous problems of mathematics asks how well the holes in even and in odd dimensions balance in a shape that a child can begin to draw.
 
 :::answer 3
 **What is a hole?** Answer for the last time. How is it found, with which numbers does one count it, and what does the count leave out?
 :::
 
 :::ours
-**Our answer.** A hole is a round that is not a rim. One cannot point at it, but one can go round it, and two rounds go about the same if together they are the rim of something. So a hole is no thing, and no place either. It is what is left when from all that closes one takes away all that is filled.
+**Our answer.** A hole is a round that is not a rim. One cannot point at it, but one can go round it, and two rounds go about the same if they differ only by the rim of something. How many holes there are is the number of rounds that are independent of each other in this sense. So a hole is no thing, and no place either. It is what is left when from all that closes one takes away all that is filled.
 
-For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a face, changes exactly one entry of the account, by one. A list of neighbours is enough for it, and a map is not needed.
+For this reason it can be counted without being seen. Put in one piece after another. Each piece, a corner, an edge or a face, changes exactly one entry of the account, by one. It is enough to have a list that says which corners belong to each edge, and which edges to each face. A map is not needed.
 
 One can go round a hole, and one can also find it by measuring. Where everything fits in each small place and does not fit as a whole, there is one. Both ways give the same number, if one counts with the same kind of numbers.
 
@@ -628,7 +650,7 @@ It depends on what one counts with. There are holes that vanish if one goes roun
 - Why a straw has one hole and a shirt three
 - An account in which each edge joins or makes a hole, and each face fills one or closes a skin
 - How sensors without a map can prove that a forest is watched
-- Why results that cannot be ranked are exactly the rounds
+- Why results split in one way into heights and a round
 - A hole that vanishes when one goes round it twice
 - Why no twisted band stands over a table with its edge on it, with a proof that also holds for wild bands
 - Two things with the same holes that are different, and holes with a beginning and an end

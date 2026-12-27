@@ -87,7 +87,7 @@ export const pieces = {
       }));
       net.draw.corners.forEach((list) => list.forEach(([x, y]) => S("circle", { cx: x, cy: y, r: 6, class: "build__corner" }, svg)));
       const { p, h, c } = count(), v = net.V - E.size + F.size;
-      sum.innerHTML = `<span><b>${p}</b> ${p === 1 ? "piece" : "pieces"}</span><span><b>${h}</b> ${h === 1 ? "hole" : "holes"}</span><span><b>${c}</b> ${c === 1 ? "skin" : "skins"}</span>`;
+      sum.innerHTML = `<span><b>${p}</b> ${p === 1 ? "piece" : "pieces"}</span><span><b>${h}</b> ${h === 1 ? "hole" : "holes"}</span><span><b>${c}</b> ${c === 1 ? "independent skin" : "independent skins"}</span>`;
       says.textContent = `${text} ${`${net.V} − ${E.size} + ${F.size} = ${signed(v)}`.replace(/ /g, "\u00a0")} ${`= ${p} − ${h} + ${c}.`.replace(/ /g, "\u00a0")}`;
       tools.children[0].disabled = E.size === net.edges.length && F.size === net.faces.length;
     };

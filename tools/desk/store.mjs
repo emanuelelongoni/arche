@@ -90,9 +90,10 @@ export function checks(text) {
   if (open) lacks.push(proof.at(-1));
   if (used) proof.push(bare.length ? `${bare.length} of the ${count(used, "theorem")} it takes from the library ${bare.length === 1 ? "has" : "have"} no Lean certificate: ${bare.map((b) => b.title).join("; ")}.` : `${used === 1 ? "The theorem it takes from the library is" : `All ${used} theorems it takes from the library are`} certified in Lean.`);
   if (bare.length) lacks.push(proof.at(-1));
+  if (text.lean?.unlisted) lacks.push("Claude has not listed yet which of its own claims need a Lean certificate.");
   if (text.review !== "read") lacks.push(REVIEW[text.review]);
   if (text.house === false) lacks.push("Claude has not read it for the house style yet.");
-  return { lean: { state: lacks.some((l) => proof.includes(l)) ? "open" : own || used ? "done" : "none", says: proof }, astra: { state: text.review === "read" ? "done" : "open", says: REVIEW[text.review] }, lacks };
+  return { lean: { state: text.lean?.unlisted || lacks.some((l) => proof.includes(l)) ? "open" : own || used ? "done" : "none", says: proof }, astra: { state: text.review === "read" ? "done" : "open", says: REVIEW[text.review] }, lacks };
 }
 
 /** Writes a verdict, if the rules allow it. `sure` says that the editor was told what is not finished and approves all the same. */

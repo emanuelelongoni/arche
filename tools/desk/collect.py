@@ -125,6 +125,7 @@ def in_chapters(tree):
 
 written = in_chapters(here)
 planned_only = {u for u in present if u.startswith("inquiry:")} - written  # assignments of the old form: they are read with the plan
+CLAIMS = "mathematics.yaml"
 replaced = {f"design:{u.partition(':')[2]}" for u in written}
 before = {u: mark for u, mark in before.items() if u not in written - in_chapters(online)}  # the old form was another text
 pulls = {}
@@ -173,7 +174,7 @@ def lean(files):
     claims = sum(len(re.findall(r"^\s+status: certified\b", t, re.M)) for t in own)
     claims += sum(len(json.loads(here.read(f))) for f in files if "/certificates/" in f)
     names = {w for f in files if not f.endswith(".svg") for w in re.findall(r"[a-z][\w-]*(?:\.[\w-]+)+", here.read(f))}
-    used = {n for n in names if kind_of.get(n) in ("statement", "refuted", "proof")}
+    used = {n for n in names if kind_of.get(n) in ("statement", "refuted-claim", "proof")}
     sure = {n for n in used if n in certified or any(p in certified for p in proofs_of[n])}
     return {"claims": claims, "open": sum(len(re.findall(r"^\s+status: open\b", t, re.M)) for t in own),
             "used": len(used), "bare": [{"id": n, "title": title_of(None, n)} for n in sorted(used - sure)]}
@@ -202,7 +203,8 @@ def place_of(unit):
 def files_of(units):
     """The files of a text, with the list of certificates that a page above the inquiries keeps beside it."""
     files = [f for u in units for f in here.parts(u)]
-    files += [f for f in (f"library/inquiries/{u.partition(':')[2]}/notes.md" for u in units if u in written) if f in here.files]  # names the atoms that prove it
+    # The notes of an inquiry name the atoms that prove it; its list of claims has what no atom says.
+    files += [f for u in units if u in written for f in (f"library/inquiries/{u.partition(':')[2]}/{n}" for n in ("notes.md", CLAIMS)) if f in here.files]
     beside = [f"{astra.KINDS[k]}/certificates/{n}.json" for k, n in (u.split(":") for u in units)]
     return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
 
@@ -229,7 +231,7 @@ def triage(unit, changed=None):
 
 def finished(text):
     """Nothing is missing any more: certificates, those of the library included, Astra's review, the reading for the house style."""
-    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["draft"] or text["rests"])
+    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["lean"].get("unlisted") or text["draft"] or text["rests"])
 
 
 texts, covered = [], set()
@@ -245,6 +247,8 @@ for unit in present:
     states = [review(u) for u in [unit, *also]]
     state = next(s for s in ("unread", "reading", "talk", "changed", "read") if s in states)
     proved = lean(files_of([unit, *also]))
+    if unit in written:
+        proved["unlisted"] = f"library/inquiries/{name}/{CLAIMS}" not in here.files
     claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,

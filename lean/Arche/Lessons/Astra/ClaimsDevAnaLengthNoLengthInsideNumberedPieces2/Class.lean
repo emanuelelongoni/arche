@@ -5,7 +5,7 @@ open Real
 def same (x : ℝ) := ∃ q : ℚ, (q : ℝ) = x - √2
 
 theorem certificate : same (√2 + 1/3) ∧ ¬ same (2*√2) ∧ ¬ same (3-√2) ∧ same (√2-7) := by
-  refine ⟨⟨1/3,by norm_num; ring⟩,?_,?_,⟨-7,by norm_num; ring⟩⟩
+  refine ⟨⟨1/3,by norm_num⟩,?_,?_,⟨-7,by norm_num⟩⟩
   · rintro ⟨q,h⟩
     exact irrational_sqrt_two ⟨q,by linarith⟩
   · rintro ⟨q,h⟩

@@ -17,14 +17,14 @@ lemma positive {A : Set ℝ} (h : MeasurableSet A) (p : 0 < volume A) : Hits A :
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
   have pos : 0 < 1 / (n + 1 : ℝ) := by positivity
   obtain ⟨x, hx, y, hy, eq⟩ := Set.mem_sub.mp (incl (show 1 / (n + 1 : ℝ) ∈ Metric.ball 0 ε by
-    simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos pos] using hn))
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos pos]; exact hn))
   exact ⟨n + 1, by omega, x, hx, y, hy, by rw [Real.dist_eq, eq, abs_of_pos pos, Nat.cast_add, Nat.cast_one]⟩
 
-lemma omit (f : ℕ → ℝ) (hf : ∀ i j, i ≠ j → Irrational (f i - f j)) :
+lemma misses (f : ℕ → ℝ) (hf : ∀ i j, i ≠ j → Irrational (f i - f j)) :
     ¬ Hits (range f) := by
   rintro ⟨n, hn, _, ⟨i, rfl⟩, _, ⟨j, rfl⟩, eq⟩
   have pos : 0 < 1 / (n : ℝ) := by positivity
-  have ne : i ≠ j := by rintro rfl; simp [pos.ne'] at eq
+  have ne : i ≠ j := by rintro rfl; rw [dist_self] at eq; exact pos.ne eq
   rw [Real.dist_eq] at eq
   rcases le_total (f j) (f i) with h | h
   · rw [abs_of_nonneg (sub_nonneg.mpr h)] at eq
@@ -65,3 +65,32 @@ lemma orbit_irr (i j : ℕ) (h : i ≠ j) : Irrational (orbit i - orbit j) := by
   unfold orbit Int.fract
   push_cast
   ring
+
+theorem certificate :
+    (∀ A : Set ℝ, MeasurableSet A → A ⊆ Icc 0 1 → volume A = 1 / 1000 → Hits A) ∧
+    (MeasurableSet (range seq) ∧ (range seq ∩ Icc 0 2).Infinite ∧ ¬ Hits (range seq)) ∧
+    (MeasurableSet (range orbit) ∧ range orbit ⊆ Ico 0 1 ∧
+      (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∃ x ∈ range orbit, x ∈ Ioo a b) ∧
+      ¬ Hits (range orbit)) ∧
+    (∀ A : Set ℝ, MeasurableSet A → volume Aᶜ = 0 → volume A = ⊤ ∧ Hits A) := by
+  refine ⟨fun A h _ hv => positive h (by rw [hv]; norm_num),
+    ⟨(countable_range _).measurableSet, ?_, misses seq seq_irr⟩,
+    ⟨(countable_range _).measurableSet, ?_, fun _ _ => visit, misses orbit orbit_irr⟩, ?_⟩
+  · have inj : Function.Injective seq := by
+      intro i j e
+      by_contra ne
+      exact (seq_irr i j ne).ne_zero (sub_eq_zero.mpr e)
+    apply (infinite_range_of_injective inj).mono
+    rintro _ ⟨i, rfl⟩
+    refine ⟨mem_range_self _, ?_⟩
+    unfold seq
+    refine ⟨by positivity, (div_le_iff₀ (by positivity)).mpr ?_⟩
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Nat.cast_nonneg (α := ℝ) i]
+  · rintro _ ⟨i, rfl⟩
+    exact ⟨Int.fract_nonneg _, Int.fract_lt_one _⟩
+  · intro A h hv
+    have eq : volume A = ⊤ := (measure_eq_measure_of_null_sdiff (subset_univ A)
+      (by rw [Set.compl_eq_univ_sdiff] at hv; exact hv)).trans Real.volume_univ
+    exact ⟨eq, positive h (by rw [eq]; exact ENNReal.zero_lt_top)⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaLengthNoLengthInsideNumberedPieces2.Distances

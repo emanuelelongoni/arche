@@ -11,7 +11,7 @@ def band (i : Fin 1000) := Ico ((i:ℝ)/1000) (((i:ℝ)+1)/1000)
 def arc (i : Fin 1000) := lift '' band i
 
 private lemma sub (i : Fin 1000) : band i ⊆ Ico (0:ℝ) (0+1) := by
-  have h : (i:ℝ) + 1 ≤ 1000 := by exact_mod_cast i.isLt
+  have h : (i:ℝ) + 1 ≤ 1000 := by exact_mod_cast (show i.val + 1 ≤ 1000 from i.isLt)
   exact Ico_subset_Ico (by positivity) (by linarith)
 
 private lemma measurable (i : Fin 1000) : MeasurableSet (arc i) := by
@@ -39,9 +39,10 @@ private lemma size (i : Fin 1000) : volume (arc i) = 1/1000 := by
       exact (AddCircle.injOn_coe_Ico 1 0 (sub i hy) hx ey) ▸ hy
     · exact fun h => ⟨⟨x,h,rfl⟩,sub i h⟩
   rw [← mp.map_eq, Measure.map_apply mp.measurable (measurable i),
-    Measure.restrict_congr_set ae, Measure.restrict_apply (measurable i)]
+    Measure.restrict_congr_set ae, Measure.restrict_apply (mp.measurable (measurable i))]
   change volume (lift ⁻¹' arc i ∩ Ico 0 (0+1)) = _
   rw [eq, band, Real.volume_Ico, show ((i:ℝ)+1)/1000 - i/1000 = 1/1000 by ring]
+  rw [one_div, ENNReal.ofReal_inv_of_pos (by norm_num)]
   norm_num
 
 private lemma turn (i : Fin 1000) :
@@ -52,10 +53,10 @@ private lemma turn (i : Fin 1000) :
     refine ⟨lift (y-i/1000),⟨y-i/1000,?_,rfl⟩,?_⟩
     · simp only [band, mem_Ico, Fin.val_zero, Nat.cast_zero] at hy ⊢
       constructor <;> linarith
-    · unfold lift
-      rw [← AddCircle.coe_add,sub_add_cancel]
+    · dsimp [lift]
+      rw [sub_add_cancel]
   · rintro ⟨_,⟨y,hy,rfl⟩,rfl⟩
-    refine ⟨y+i/1000,?_,AddCircle.coe_add _ _⟩
+    refine ⟨y+i/1000,?_,AddCircle.coe_add 1 _ _⟩
     simp only [band, mem_Ico, Fin.val_zero, Nat.cast_zero] at hy ⊢
     constructor <;> linarith
 
@@ -72,9 +73,9 @@ theorem certificate :
     have eq := AddCircle.injOn_coe_Ico 1 0 (sub j hy) (sub i hx) e
     simp only [band,mem_Ico] at hx hy
     rcases lt_or_gt_of_ne ne with h|h
-    · have h' : (i:ℝ)+1 ≤ j := by exact_mod_cast h
+    · have h' : (i:ℝ)+1 ≤ j := by exact_mod_cast (show i.val+1 ≤ j.val from h)
       linarith
-    · have h' : (j:ℝ)+1 ≤ i := by exact_mod_cast h
+    · have h' : (j:ℝ)+1 ≤ i := by exact_mod_cast (show j.val+1 ≤ i.val from h)
       linarith
   · apply eq_univ_of_forall
     intro x

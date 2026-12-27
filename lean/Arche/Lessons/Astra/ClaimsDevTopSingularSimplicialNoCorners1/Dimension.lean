@@ -40,7 +40,7 @@ theorem certificate :
   refine ⟨fun e => ?_⟩
   have hn : Manifold (Eu m) n := fun x =>
     ⟨Set.univ,isOpen_univ,Set.mem_univ x,⟨(Homeomorph.Set.univ _).trans e⟩⟩
-  haveI := (near (R := ℤ) hn 0).2 m h
+  have := (near (R := ℤ) hn 0).2 m h
   obtain ⟨u⟩ := (space_pair (R := ℤ) m).1
   exact zero_ne_one (u.symm.injective (Subsingleton.elim _ _) : (0 : ℤ) = 1)
 

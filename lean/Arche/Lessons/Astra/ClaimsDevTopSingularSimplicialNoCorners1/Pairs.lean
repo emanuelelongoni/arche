@@ -1,7 +1,8 @@
-import Arche.Lessons.Singular.Excision
+import Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Sphere
 
 open Arche.Lessons.Singular Pairs Chains Excision Homotopy
 open Metric Real Function
+open scoped ContinuousMap
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsDevTopSingularSimplicialNoCorners1.Pairs
 
@@ -49,7 +50,7 @@ def equiv (n : ℕ) : M n ≃ₕ ↥(Sph n) where
 
 def angle : C(M 2,Circle) where
   toFun p := ⟨Complex.orthonormalBasisOneI.repr.symm (direction 2 p).val,
-    mem_sphere_zero_iff_norm.mpr (by simp [mem_sphere_zero_iff_norm.mp (direction 2 p).property])⟩
+    mem_sphere_zero_iff_norm.mpr (by rw [LinearIsometryEquiv.norm_map]; exact mem_sphere_zero_iff_norm.mp (direction 2 p).property)⟩
   continuous_toFun := by fun_prop
 
 def lifts {k : ℕ} (σ : C(Δ k,M 2)) (g : C(Δ k,ℝ)) : Prop :=
@@ -85,3 +86,32 @@ lemma turn_rule {σ : C(Δ 2,M 2)} {g : C(Δ 2,ℝ)} (h : lifts σ g) :
   change deg f = deg g
   rw [deg,deg,fl,fl]
   omega
+
+def count : (C(Δ 2,M 2) →₀ ℤ) →ₗ[ℤ] ℤ := Finsupp.linearCombination ℤ turns
+
+lemma cancel (σ : C(Δ 3,M 2)) : count (bd ℤ (M 2) 2 (Finsupp.single σ 1)) = 0 := by
+  obtain ⟨g,hg⟩ := liftExists σ
+  have faceTurn (i : Fin 3) : turns (σ.comp (face i)) =
+      ⌊g (corner (i.succAbove 1))/(2*π)⌋ - ⌊g (corner (i.succAbove 0))/(2*π)⌋ := by
+    rw [turn_rule (g := g.comp (face i)) (fun x => hg _)]
+    simp only [deg,ContinuousMap.comp_apply,face,aff_corner]
+  rw [bd_single, map_sum, Fin.sum_univ_three]
+  simp only [count,map_smul,Finsupp.linearCombination_single,one_smul,faceTurn]
+  norm_num [Fin.succAbove] <;> ring
+
+abbrev cycles := Z (all (Sing ℤ (M 2))) (within ℤ ∅) 2
+abbrev borders := B (all (Sing ℤ (M 2))) (within ℤ ∅) 2
+
+def winding : HAbs ℤ (M 2) 1 →ₗ[ℤ] ℤ := by
+  refine (borders.comap cycles.subtype).liftQ (count.comp cycles.subtype) ?_
+  intro x hx
+  change x.val ∈ borders at hx
+  obtain ⟨a,_,q,hq,ha⟩ := mem_B.mp hx
+  change count x.val = 0
+  have z : q = 0 := by
+    change q ∈ Finsupp.supported ℤ ℤ {σ : C(Δ 2,M 2) | ∀ t, σ t ∈ (∅ : Set (M 2))} at hq
+    ext σ
+    by_contra hn
+    exact hq (Finsupp.mem_support_iff.mpr hn) (corner 0)
+  rw [← ha,z,add_zero]
+  exact hom_ext (f := count.comp (bd ℤ (M 2) 2)) (g := 0) cancel a

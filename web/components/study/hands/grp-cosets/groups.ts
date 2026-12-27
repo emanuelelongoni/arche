@@ -42,12 +42,14 @@ export const S4 = permutations("permutations of 1, 2, 3, 4", [[2, 1, 3, 4], [2, 
 export const A4 = permutations("even permutations of 1, 2, 3, 4", [[2, 3, 1, 4], [2, 1, 4, 3]]);
 /** The numbers modulo n, added. */
 export const clock = (n: number, name = `clock with ${n} hours`): Group => ({ name, names: upTo(n).map(String), t: table(n, (i, j) => (i + j) % n), sum: true });
-/** The symmetries of a square: r is a quarter turn, s a reflection, and rs = sr⁻¹. The element sᵗrⁱ is i + 4t. */
-export const D4: Group = {
-  name: "symmetries of a square",
-  names: ["e", "r", "r²", "r³", "s", "sr", "sr²", "sr³"],
-  t: table(8, (x, y) => mod((y < 4 ? x % 4 : -(x % 4)) + y, 4) + (x < 4 === y < 4 ? 0 : 4)),
-};
+/** The symmetries of a regular polygon with n corners: r is the least turn, s a reflection, and rs = sr⁻¹. The element sᵗrⁱ is i + nt. */
+export const dihedral = (n: number, name: string): Group => ({
+  name,
+  names: upTo(2 * n).map((x) => `${x < n ? "" : "s"}${x % n ? `r${x % n > 1 ? "⁰¹²³⁴⁵⁶⁷⁸⁹"[x % n] : ""}` : x ? "" : "e"}`),
+  t: table(2 * n, (x, y) => mod((y < n ? x % n : -(x % n)) + y, n) + (x < n === y < n ? 0 : n)),
+});
+export const D4 = dihedral(4, "symmetries of a square");
+export const D6 = dihedral(6, "symmetries of a hexagon");
 /** The eight quaternions. The element x + 4 is −x. */
 const SIGN = [[0, 0, 0, 0], [0, 4, 0, 4], [0, 4, 4, 0], [0, 0, 4, 4]];
 export const Q8: Group = {

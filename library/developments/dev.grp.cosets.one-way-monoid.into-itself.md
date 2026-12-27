@@ -6,6 +6,7 @@ commission: one-way in docs/proposals/levels/designs/quotient-group.yaml
 purpose: >-
   For a reader who knows how normality is tested on generators: a subgroup that is conjugated properly into itself,
   what the elements that do this have in common, and why it can only happen when everything in sight is infinite.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.normal-subgroup, capability: apply}
   - {atom: grp.cosets.normality-on-generators, capability: apply}
@@ -43,6 +44,11 @@ What makes this possible? Could it happen in a finite group? Suppose that you ha
 Let $H$ be a subgroup of a group $G$, and let $x$ be in $G$. We say that $x$ *passes* for $H$ if $xHx^{-1} \subseteq H$. The set of all $x$ that pass is $M(H)$.
 :::
 
+:::aloud
+$xHx^{-1} \subseteq H$ | x H x inverse is contained in H
+$M(H)$ | M of H
+:::
+
 So $d$ passes, and $d^{-1}$ does not.
 
 :::pause
@@ -53,6 +59,8 @@ We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^
 
 [^exponents]: ![exponents]
   The exponents $k$. The maps with a filled dot pass, those with a hollow one do not. For the dark dot the inverse passes as well.
+
+::live grp-cosets/stretch
 
 If $x$ and $y$ pass, then $xy$ passes. In our example this is clear, since the exponents $k$ are added. It is so in every group. A set with an associative multiplication and an identity is called a *monoid*. Inverses are not required.
 
@@ -123,6 +131,8 @@ So a left coset [can lie properly inside][^sides] a right coset of the same subg
 
 [^sides]: ![sides]
   The maps $t \mapsto 2t + c$ in the two cosets, one dot for each $c$. The rows go on at both ends.
+
+::live grp-cosets/stretch show=sides
 
 ::drills sides
 

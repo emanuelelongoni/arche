@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-powers-do" of the inquiry "division" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.grp.cosets.fermat-euler.what-powers-do/checks/
 mathematics: dev.grp.cosets.fermat-euler.what-powers-do/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -18,6 +19,8 @@ Add the two jokers. Now the pack has $54$ cards, and it does not come back after
 What happens to one card? Count the places from the top, beginning with $0$. A card at the place $x$ in the upper half gets $x$ cards of the lower half before it, so it goes to $2x$. A card in the lower half stands at $x = 26 + y$ and goes to $2y + 1 = 2x - 51$. So in both halves it goes to $2x$ *modulo $51$*. After $k$ shuffles it is at $2^k x$ modulo $51$.
 
 The first and the last card never move. The card at the place $1$ is back if and only if $2^k \equiv 1 \pmod{51}$, and then [all the others are back too](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles). And indeed $2^8 = 256 = 5 \cdot 51 + 1$. With $54$ cards the modulus is $53$.
+
+::live grp-cosets/shuffle
 
 :::write guess line
 Multiply by a number $a$ again and again, modulo $m$. Do you always come back to $1$? If so, what could the number of steps depend on? Guess in one line.
@@ -39,6 +42,12 @@ Suppose that $a^k \equiv 1$ with $k \ge 1$. Then $a \cdot a^{k-1} \equiv 1$. So 
 
 The least $k \ge 1$ with $a^k \equiv 1 \pmod m$ is called the *order* of $a$ modulo $m$. The order of $2$ modulo $51$ is $8$. That it is $52$ modulo $53$ we shall see soon.
 
+:::aloud
+$a \equiv b \pmod m$ | a is congruent to b modulo m
+:::
+
+::live grp-cosets/rounds
+
 ::drills returns
 
 ## At the latest after how many steps?
@@ -51,6 +60,11 @@ For an integer $m \ge 1$ let $\varphi(m)$ be the number of integers from $1$ to 
 
 :::atom grp.foundations.units-mod-n-form-a-group | The classes with an inverse
 Let $m \ge 1$. The class of $a$ modulo $m$ has an inverse if and only if $a$ and $m$ are coprime. So there are $\varphi(m)$ classes with an inverse. Products and inverses of such classes are again such classes.
+:::
+
+:::aloud
+$\varphi(m)$ | phi of m
+$(p - 1)!$ | p minus one, factorial
 :::
 
 The last sentence holds because $a a'$ has the inverse $b b'$, if $a$ has the inverse $b$ and $a'$ the inverse $b'$. And the inverse of $b$ is $a$.
@@ -97,6 +111,8 @@ Euler's theorem gives *a* number of steps after which the powers are back. The f
 Let $k$ be the order of $a$ modulo $m$, and let $a^n \equiv 1$ with $n \ge 0$. Divide: $n = qk + r$ with $0 \le r < k$. Then $1 \equiv a^n = (a^k)^q a^r \equiv a^r$. But $k$ was the least positive exponent, so $r = 0$. So *the order divides every exponent $n$ with $a^n \equiv 1$*. In particular it divides $\varphi(m)$.
 
 This settles the pack with the jokers. The order of $2$ modulo the prime $53$ divides $52$. If it were smaller than $52$, it would divide $4$ or $26$. But $2^4 = 16$, and $2^{26} \equiv -1 \pmod{53}$. So it is $52$.
+
+::live grp-cosets/rounds show=all
 
 So for a base $a$ that is coprime to $m$, exponents may be replaced by others that are congruent modulo $\varphi(m)$. There are [two clocks][^two]: the bases live modulo $m$, and the exponents modulo $\varphi(m)$.
 
@@ -171,6 +187,8 @@ Now $341$. We have $2^{10} = 1024 = 3 \cdot 341 + 1$, so $2^{340} = (2^{10})^{34
 +++
 No, $341 = 11 \cdot 31$. If $n$ does not divide the base and fails the test, it is certainly not prime. If it passes, it need not be prime. With the base $3$ one gets $3^{340} \equiv 56 \pmod{341}$, so this base exposes the number. But $561 = 3 \cdot 11 \cdot 17$ passes the test [for every base that is coprime to it](/atom/grp.cosets.false-converse-of-fermat.witness).
 :::
+
+::live grp-cosets/fermat
 
 ::drills tests
 

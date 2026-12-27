@@ -9,6 +9,7 @@ purpose: >-
   For a reader who has cut HK into cosets of K: the matching of cosets in an arbitrary group, what it says about
   indices, and the two steps that can fail when sets are infinite: to divide sizes, and to conclude from equal sizes that an
   injective map misses nothing.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.index, capability: state}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
@@ -50,7 +51,14 @@ $$h\,(H \cap K) \longmapsto hK$$
 sends different cosets of $H \cap K$ in $H$ to different cosets of $K$ in $G$. The cosets that it reaches are those that lie in $HK$.
 :::
 
+:::aloud
+$6\mathbb{Z}$ | six Z
+$h(H \cap K) \mapsto hK$ | the coset of h goes to the coset h K
+:::
+
 This explains the table: $6\mathbb{Z}$ is made of five cosets of $30\mathbb{Z}$, and so $2\mathbb{Z}$ is made of five cosets of $10\mathbb{Z}$. It is still worth trying where $HK$ is not a subgroup.
+
+::live grp-cosets/indices
 
 What was said about a single product survives too. If $g = hk$, then every way to write $g$ is $(hx)(x^{-1}k)$ for [exactly one $x$](/atom/grp.cosets.product-fibre-inverse) in $H \cap K$, in any group.
 
@@ -134,6 +142,8 @@ Something stands in it if $ah = bk$ for some $h$ in $H$ and $k$ in $K$. Then $a^
 :::
 
 So a cell that is not empty holds exactly one coset of $H \cap K$. There cannot be more of these cosets than cells, and this is the bound.
+
+::live grp-cosets/residues m=4 n=6 x=5
 
 ::drills cells
 

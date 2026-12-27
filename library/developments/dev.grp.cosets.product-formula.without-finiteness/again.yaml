@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The part that needs no counting
+  ask: 'Which part of the proof of the product formula is true in every group?'
+  say: 'That $h(H \cap K) \mapsto hK$ matches the cosets of $H \cap K$ in $H$ with the cosets of $K$ that lie in $HK$. Only the division of $|H|$ by $|H \cap K|$ needs finite numbers.'
+- part: Equal in number
+  ask: 'There are as many cosets of $H \cap K$ in $H$ as cosets of $K$ in $G$. Does $HK = G$ follow?'
+  say: 'Yes, if the number is finite, because then the matching cannot miss anything. If it is infinite, no: take the even integers for $H$ and $\lbrace 0 \rbrace$ for $K$ in $\mathbb{Z}$.'
+- part: Large subgroups
+  ask: 'Two subgroups have finite index in a group that may be infinite. What about their intersection?'
+  say: 'It has finite index too, at most the product of the two. For $[G : H \cap K] = [G : H] \cdot [H : H \cap K]$, and the second factor is at most $[G : K]$.'
+- part: A table of cosets
+  ask: 'Put each element into the row of its coset of $H$ and the column of its coset of $K$. What stands in a cell, and when is it empty?'
+  say: 'One coset of $H \cap K$ or nothing. The cell of $aH$ and $bK$ is empty exactly when $a^{-1}b$ does not lie in $HK$. So no cell is empty exactly when $HK = G$.'

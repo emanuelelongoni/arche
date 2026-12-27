@@ -8,16 +8,22 @@ import "./parts.css";
 /** How an element looks: in the set that is spoken of (`on`), in a second one (`warm`), pale (`soft`), or crossed out (`out`). */
 export type Look = "on" | "warm" | "soft" | "out" | undefined;
 
-/** One element of a group, to be touched or only to be seen. */
-export function El({ g, x, look, ring, label, pressed, on, children }: { g: Group; x: number; look?: Look; ring?: boolean; label?: string; pressed?: boolean; on?: () => void; children?: ReactNode }) {
-  const inner = children ?? tight(g, x);
+/** One element of a group, to be touched or only to be seen, with a small line `under` it if there is something to say. */
+export function El({ g, x, look, ring, label, pressed, on, under, children }: { g: Group; x: number; look?: Look; ring?: boolean; label?: string; pressed?: boolean; on?: () => void; under?: ReactNode; children?: ReactNode }) {
+  const inner = (
+    <>
+      {children ?? tight(g, x)}
+      {under !== undefined && <small>{under}</small>}
+    </>
+  );
+  const kind = under === undefined ? "cel" : "cel cel--two";
   const long = tight(g, x).length > 5 || undefined;
   return on ? (
-    <button type="button" className="cel" data-look={look} data-ring={ring || undefined} data-long={long} aria-label={label ?? g.names[x]} aria-pressed={pressed} onClick={on}>
+    <button type="button" className={kind} data-look={look} data-ring={ring || undefined} data-long={long} aria-label={label ?? g.names[x]} aria-pressed={pressed} onClick={on}>
       {inner}
     </button>
   ) : (
-    <span className="cel" data-look={look} data-ring={ring || undefined} data-long={long}>
+    <span className={kind} data-look={look} data-ring={ring || undefined} data-long={long}>
       {inner}
     </span>
   );

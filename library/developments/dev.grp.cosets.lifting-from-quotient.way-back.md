@@ -7,6 +7,7 @@ purpose: >-
   For a reader who can calculate in a quotient group: which facts about $N$ and $G/N$ give a fact about $G$, why the
   quotient by the centre is never cyclic unless it is trivial, and when a coset of order $k$ contains an element of
   order $k$.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.cosets.order-in-quotient, capability: apply}
@@ -55,6 +56,12 @@ since $n$ and $m$ commute with everything.
 
 So $G/Z(G)$ is cyclic only if $G$ is abelian, and then it has one element. This is a statement about all groups, and it excludes many numbers.
 
+:::aloud
+$Z(G)$ | the centre of G
+$G/Z(G)$ | G modulo its centre
+$g^iN$ | g to the i, times N
+:::
+
 :::atom grp.cosets.central-quotient-not-prime | The index of the centre
 1. The index $[G : Z(G)]$ is never a prime.
 2. If $G$ is not abelian, this index is at least $4$ or infinite. If it is $4$, then the square of each element of $G/Z(G)$ is the identity of $G/Z(G)$.
@@ -93,6 +100,8 @@ The same holds for the group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$,
   $D_4$ as three abelian subgroups. The two light dots in the middle are the centre, which they share.
 
 This fits the statement *Cyclic over central*. If one coset $gZ$ generated the quotient, $Z$ and $g$ together would generate the whole group. But here they generate only one of the three abelian subgroups, with four of the eight elements.
+
+::live grp-cosets/climb
 
 :::atom grp.pgroups.false-abelian-central-quotient | Abelian is not enough
 *"If $G/Z(G)$ is abelian, then $G$ is abelian."*
@@ -190,6 +199,8 @@ In the example $g = 1$, $k = 4$, and $g^k$ is $4$, which has order $d = 3$. So $
 
 [^lift]: ![lift]
   The residues modulo $12$. The dark dots are $N = \lbrace 0, 4, 8 \rbrace$, and the light filled ones the coset $\lbrace 1, 5, 9 \rbrace$. In steps of $9$ one is back at $0$ after four steps.
+
+::live grp-cosets/climb show=orders
 
 ::drills a-good-member
 

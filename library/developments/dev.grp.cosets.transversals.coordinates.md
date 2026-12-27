@@ -7,6 +7,7 @@ purpose: >-
   For a reader who knows cosets and Lagrange's theorem: how one chosen element in each coset gives every element of the
   group two coordinates, how such choices multiply along a chain of subgroups, and what keeps the coordinates from
   multiplying as the elements do.
+raised: 2026-12-27
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.left-cosets-partition, capability: apply}
@@ -44,6 +45,11 @@ If two points of one coset were marked, an element would get two names. If none 
 Let $H$ be a subgroup of $G$. A *left transversal* of $H$ in $G$ is a set $T \subseteq G$ that contains exactly one element of each left coset $gH$. A *right transversal* contains exactly one element of each right coset $Hg$.
 :::
 
+:::aloud
+$g = th$ | g is t times h
+$T \subseteq G$ | T is a subset of G
+:::
+
 :::atom grp.cosets.transversal-unique-factorisation | Every element in one way
 A set $T \subseteq G$ is a left transversal of $H$ exactly when every $g$ in $G$ can be written $g = th$ with $t \in T$ and $h \in H$ in one way only.
 :::
@@ -51,6 +57,8 @@ A set $T \subseteq G$ is a left transversal of $H$ exactly when every $g$ in $G$
 So the definition asks for just what is needed: one point in each coset means one name for each element. We have shown one half. For the other half, suppose that every $g$ has exactly one name $th$. The names tell us that $g$ lies in $tH$, so each coset contains some $t$. And if $t$ and $t'$ lie in the same coset, then $t' = th$ for some $h$. So $t'$ has the names $t' \cdot e$ and $t \cdot h$, and they must agree. Hence $t = t'$.
 
 One may always choose. If there are infinitely many cosets and no rule picks the points, one needs the axiom of choice for it. For the integers there is a rule, and it is division with remainder.
+
+::live grp-cosets/own-points groups=s3,z12,d4z
 
 ::drills two-names
 
@@ -169,6 +177,8 @@ For a transversal that is a subgroup must contain $e$, which is the point it has
 [^four]: ![four]
   Two cosets in each group, the subgroup $N$ on the left. An arc joins $x$ to $x^2$, or to $2x$ if we write a sum. A dark dot outside $N$ goes to the neutral element.
 
+::live grp-cosets/own-points show=carry groups=z12,z8,z4,z6,s3,a3
+
 ::drills without-carrying
 
 The sizes do not decide how many there are: $\mathbb{Z}/6$ and $S_3$ have the same size, and so have the two subgroups.
@@ -197,6 +207,8 @@ The number of cosets is the same on both sides, but [the cosets themselves can d
 
 [^sides]: ![sides]
   The four elements of $S_3$ outside $H$. The rows are left cosets, the columns right cosets. The dark dots are those of $T$: one in each row, but both in one column.
+
+::live grp-cosets/own-points show=sides groups=s3,d4s,z12
 
 ::drills both-sides
 

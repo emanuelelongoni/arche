@@ -1,0 +1,37 @@
+.page .plate .rounds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 24px;
+  margin: 0 0 9px;
+}
+.rounds b {
+  position: relative;
+  min-width: 1.9em;
+  padding: 3px 0;
+  font-weight: 400;
+  text-align: center;
+  background: var(--moss-soft);
+  border-radius: 99px;
+}
+.rounds b:first-child {
+  color: var(--air);
+  background: var(--canopy);
+}
+.rounds b:not(:last-of-type)::after,
+.rounds[data-back] b::after {
+  content: "→";
+  position: absolute;
+  left: 100%;
+  width: 24px;
+  color: var(--ink-3);
+}
+.rounds i {
+  color: var(--ink-3);
+}
+.rounds__all {
+  min-height: 4em;
+}
+.rounds__all[data-tall] {
+  min-height: 10em;
+}

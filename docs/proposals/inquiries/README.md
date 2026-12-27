@@ -18,6 +18,10 @@
 | Forbidden primes | Why do two primes know about each other? | `reciprocity` | about 9,700 | 39 | 8 |
 | Home again | Must a walk without a plan come home? | `walks` | about 10,800 | 38 | 8 |
 | Which one first? | When may two limits change places? | `exchange` | about 9,600 | 39 | 8 |
+| Few points decide | When must many sets share a point? | `helly` | about 10,800 | 47 | 9 |
+| One colour more | Why are fewer colours not enough? | `colouring` | about 11,500 | 39 | 8 |
+| All places alike | What can a rule do that treats all places alike? | `fourier-series` | about 8,700 | 33 | 8 |
+| Paid in primes | Who decides how many primes there are? | `primes-first` | about 8,600 | 37 | 8 |
 | The left sock | What does it cost to choose? | `choice` | about 9,600 | 30 | 7 |
 | Every drawing has a twin | What can be drawn with a ruler and a compass? | `constructible` | about 10,200 | 32 | 9 |
 | Two names for one place | How is a new space made from old ones? | `gluing-spaces` | about 9,500 | 26 | 7 |

@@ -1,0 +1,28 @@
+.piece--fourteen,.piece--tickets,.piece--turns,.piece--disc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:start}
+.body>.piece--coins,.body>.piece--boxes{max-width:460px}.body>.piece--streets,.body>.piece--rules{max-width:560px}
+.bond{stroke:#aab1b9;stroke-width:2.5}.bond--bad{stroke:#c22a1c;stroke-width:6}
+.paint circle,.paint rect{fill:#fff;stroke:var(--ink);stroke-width:2.2}.paint--1 circle,.paint--1 rect{fill:#7f9400}.paint--2 circle,.paint--2 rect{fill:#ffd75e}.paint--3 circle,.paint--3 rect{fill:#2b4d8c}.paint--4 circle,.paint--4 rect{fill:#f3b3a6}
+.paint--bad circle,.paint--bad rect{stroke:#c22a1c;stroke-width:5}
+.paint__number{font:700 20px Hanken,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}.paint--3 .paint__number{fill:#fff}
+.paint__name{font:600 17px Hanken,sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.piece--coins .press:focus-visible,.piece--boxes .press:focus-visible,.piece--tickets .press:focus-visible,.piece--disc .press:focus-visible,.piece--streets .press:focus-visible,.piece--rules .press:focus-visible{outline:0}
+.paint.press:focus-visible circle,.paint.press:focus-visible rect{stroke-width:6}
+.arrow{fill:none;stroke:var(--you);stroke-width:3.2}.arrow__tip{fill:var(--you);stroke:none}
+.arrow--on{stroke:var(--ink)}.arrow__tip.arrow--on{fill:var(--ink)}
+.arrow--back{stroke:#d96c00}.arrow__tip.arrow--back{fill:#d96c00}.arrow.arrow--back{stroke-dasharray:7 4}
+.streets__gold{stroke:var(--gold);stroke-width:13;stroke-linecap:round}.wide{stroke:transparent;stroke-width:24}.wide--slim{stroke-width:15}
+.streets__gold,.arrow,.arrow__tip,.rules__line{pointer-events:none}
+g.press:hover .arrow{stroke-width:5}g.press:focus-visible .wide{stroke:#d9dfc0}
+.corner{fill:#fff;stroke:var(--ink);stroke-width:2.5;pointer-events:none}.corner--on{fill:var(--gold)}
+.fourteen__circle{fill:none;stroke:var(--ink);stroke-width:2}.fourteen__corner{fill:var(--you);stroke:var(--ink);stroke-width:2}
+.middle{font:600 18px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}.piece--fourteen .says{min-height:3em}
+.tickets__station{fill:#eef0f2}.tickets__name{font:700 30px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}.tickets__sets{min-height:4.8em}.tickets__sets span{display:inline-block;margin-right:.9em;white-space:nowrap}
+.piece--tickets .says{min-height:3em}.piece--tickets .paint__number{font-size:26px}
+.turns__point{fill:#fff;stroke:var(--ink);stroke-width:2}.turns__point--turn{fill:#ffd75e}.turns__name{font:600 19px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}.turns__middle{font:600 22px Hanken,sans-serif;text-anchor:middle;fill:var(--quiet)}
+.turns__key{margin-top:0}.turns__key span{color:var(--you);font-weight:600}.turns__key .turns__back{color:#a85200}.piece--turns .says{min-height:4.5em}
+.disc__field{fill:#fff;stroke:none}.disc__field--mixed{fill:#ffd75e}.disc__point rect{fill:#fff;stroke:var(--ink);stroke-width:2}.disc__point--plus rect{fill:#e6ecc4}.disc__point--minus rect{fill:#fff}
+.disc__point:hover rect,.disc__point:focus-visible rect{stroke-width:4}.disc__word{font:600 17px Hanken,sans-serif;text-anchor:middle;fill:var(--quiet);letter-spacing:1px}.disc__label{font:700 20px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}
+.disc__point text{pointer-events:none}.piece--disc .says{min-height:3em}
+.rules__line{stroke:var(--you);stroke-width:3.5}g.press:hover .rules__line{stroke-width:7}g.press:focus-visible .rules__line{stroke:var(--ink);stroke-width:7}.rules__point{fill:#fff;stroke:var(--ink);stroke-width:2.5}.rules__point--on{fill:var(--gold)}g.press:focus-visible .rules__point{stroke-width:5}
+.piece--rules .says,.piece--coins .says,.piece--boxes .says,.piece--streets .says{min-height:3em}
+@media(max-width:760px){.piece--fourteen,.piece--tickets,.piece--turns,.piece--disc{grid-template-columns:minmax(0,1fr)}.disc__word{font-size:18px}.disc__label{font-size:21px}.turns__name{font-size:21px}.piece--rules .says{min-height:4.5em}.tickets__sets{min-height:6.4em}}

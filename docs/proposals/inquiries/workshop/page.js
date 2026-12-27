@@ -1,5 +1,6 @@
-// Turns the text of a pilot into chapters: Markdown with a few blocks of its own.
+// Puts a chapter on the page: text, tasks with their hints, the question asked again, and the pieces.
 import { inline, md as plain, el, store } from "./kit.js";
+import { blocks } from "./parse.js";
 
 /** A list may follow a line of text without an empty line between. */
 export const md = (s) => {
@@ -11,55 +12,6 @@ export const md = (s) => {
   }
   return plain(out.join("\n"));
 };
-
-/** Round quotation marks outside formulas, and a stop after a formula goes into it, so that no line begins with it. */
-const set = (text) =>
-  text
-    .split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/)
-    .map((t, i) => (i % 2 ? t : t.replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’")))
-    .join("")
-    .replace(/(\$\$[\s\S]*?\$\$)|\$([^$]+)\$([.,;:?])/g, (all, block, t, stop) => (block ? all : `$${t}\\mathord{${stop}}$`));
-
-export function parse(source) {
-  const text = set(source);
-  const [head, ...chapters] = text.split(/^# /m);
-  const meta = Object.fromEntries([...head.matchAll(/^(\w+): (.*)$/gm)].map(([, k, v]) => [k, v]));
-  return {
-    ...meta,
-    chapters: chapters.map((c) => {
-      const [title, ask, ...rest] = c.split("\n");
-      return { title, ask: ask.replace(/^@ /, ""), body: rest.join("\n") };
-    }),
-  };
-}
-
-/** The blocks of a chapter, in order: { kind, arg, parts } or { kind: "text", text }. */
-export function blocks(body) {
-  const all = [];
-  let text = [];
-  let open = null;
-  const flush = () => {
-    if (text.join("").trim()) all.push({ kind: "text", text: text.join("\n") });
-    text = [];
-  };
-  for (const line of body.split("\n")) {
-    const start = line.match(/^:::(\w+) ?(.*)$/);
-    if (start) {
-      flush();
-      open = { kind: start[1], arg: start[2], parts: [{ label: "", text: "" }] };
-    } else if (line === ":::") {
-      all.push(open);
-      open = null;
-    } else if (open && line.startsWith("+++ ")) open.parts.push({ label: line.slice(4), text: "" });
-    else if (open) open.parts[open.parts.length - 1].text += `${line}\n`;
-    else if (line.startsWith("## ")) {
-      flush();
-      all.push({ kind: "h2", text: line.slice(3) });
-    } else text.push(line);
-  }
-  flush();
-  return all;
-}
 
 /** A field that keeps what is written in it. */
 function field(key, label, rows) {

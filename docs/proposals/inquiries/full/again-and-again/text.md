@@ -1,7 +1,9 @@
 title: Again and again
 question: When does repeating a step lead to a solution?
 design: contraction
-sees: You have to know what a derivative and an integral are, and that a sequence of real numbers whose places crowd together has a limit. The mean value theorem is used by name. Everything else is said here.
+needs: derivative, integral, a sequence whose places crowd together has a limit, the mean value theorem by name
+colour: #b32d17
+form: chapters
 
 # Press it again
 @ Where does a walk go?
@@ -38,10 +40,10 @@ Let $T$ be continuous, and let $x_{n+1} = T(x_n)$. If the walk $x_0, x_1, x_2, \
 
 So the calculator was asked to solve the equation $\cos x = x$. In general, *if* a walk settles, it settles on a solution of $T(x) = x$. Such a solution is called a *fixed point* of $T$. No formula gives the fixed point of the cosine. The walk gives as many digits as one likes.
 
-The sentence begins with "if", and the whole inquiry is about this word.
+Everything hangs on the word "if".
 
 :::answer 0
-A first answer, however rough. **When does repeating a step lead to a solution?** You will be asked again as you go on, and all your answers are kept.
+A first answer, however rough. **When does repeating a step lead to a solution?**
 :::
 
 ## Where is the comet?
@@ -79,10 +81,10 @@ They should come closer to each other. For "halve and add $1$" the distance betw
 
 It is natural to ask for a bit more than "closer". There should be *one* factor $q < 1$, the same for all pairs, with
 $$|T(x) - T(y)| \le q\,|x - y| .$$
-Whether it is really necessary to have one factor for all, is a question that we take up in the fourth chapter.
+Is it really necessary to have one factor for all? Keep the doubt. It will turn out to be well founded.
 :::
 
-Such a map is called a *contraction*, with the factor $q$. For the distance of two numbers we write $|x - y|$. But look at the proofs that follow, and you will see that they use only three things about distance: that it is $0$ only between a point and itself, that it is the same in both directions, and that a detour is never shorter than the direct way. So we write $d(x, y)$ for the distance, and leave open what $x$ and $y$ are. In the fifth chapter they will be functions, and in the sixth they will be pictures.
+Such a map is called a *contraction*, with the factor $q$. For the distance of two numbers we write $|x - y|$. But look at the proofs that follow, and you will see that they use only three things about distance: that it is $0$ only between a point and itself, that it is the same in both directions, and that a detour is never shorter than the direct way. So we write $d(x, y)$ for the distance, and leave open what $x$ and $y$ are. They need not be numbers. Functions have distances too, and so do pictures.
 
 ## Build the proof
 
@@ -141,7 +143,7 @@ For the cosine $n \ge \frac{\log\left(10^{-10}(1 - q)\right)}{\log q}$ with $q =
 And how many did it really take? For the cosine only $55$. For the comet at $M = 1$ only $20$, and at $M = 0.1$ it was $64$. The theorem has promised the right thing, and it was far too careful.
 :::
 
-Why was it too careful? It is worth stopping here, because the next chapter grows out of this question. The factor $q$ has to be good for *all* pairs, also for those far from the goal. For the comet, $e = 0.967$ is needed only where $\cos E$ is near $1$, that is, near the sun. At $M = 1$ the walk ends at $E = 1.911$, and there the slope of the step is $e \cos E = -0.32$. Near the goal each step cuts the error to a third.
+Why was it too careful? The factor $q$ has to be good for *all* pairs, also for those far from the goal. For the comet, $e = 0.967$ is needed only where $\cos E$ is near $1$, that is, near the sun. At $M = 1$ the walk ends at $E = 1.911$, and there the slope of the step is $e \cos E = -0.32$. Near the goal each step cuts the error to a third.
 
 ## Ask the walk itself
 
@@ -208,7 +210,7 @@ The first and the third are related: $\sqrt[3]{1-x}$ undoes $1 - x^3$. They have
 
 ## The slope decides
 
-Now we can prove the guess from the first chapter.
+Now we can prove what the calculator let us guess at the beginning.
 
 :::law What the slope says
 Let $T$ have a continuous derivative near a fixed point $p$.
@@ -376,7 +378,7 @@ It cannot settle, for if it did, then by the first theorem on where a walk can s
 
 ## Two steps at a time
 
-The thought of making several steps at a time also works in our favour. We shall need it in the next chapter. Write $T^m$ for "$T$, done $m$ times".
+The thought of making several steps at a time also works in our favour. Write $T^m$ for "$T$, done $m$ times".
 
 :::try power
 Let $T$ map a complete space to itself. Suppose that $T$ is not a contraction, but $T^m$ is, for some $m$. Show that $T$ has exactly one fixed point, and that every walk with $T$ converges to it.
@@ -563,7 +565,7 @@ One can also be given a picture $A$, say a fern, and ask for the maps. If one co
 :::try collage
 Is there a way to see how good the maps are *without* running the machine?
 +++ A hint
-You have proved it already, in the second chapter, for any contraction.
+You have proved it already, for any contraction, when you asked how far a walk still has to go.
 +++ Ours
 $d(x, p) \le \frac1{1-q}\,d(x, Tx)$ says here
 $$d(A, K) \le \frac{1}{1 - q}\; d\bigl(A,\ f_1(A) \cup \dots \cup f_k(A)\bigr) .$$
@@ -630,9 +632,9 @@ Now take $x$ and $x'$. We need the distance between $T_x(s)$ and $T_{x'}(s)$ onl
 :::piece basins
 :::
 
-*Press on a place where colours meet, to enlarge it.* *On trust:* wherever two of the colours meet, the third is there as well. So the border is not a line, and it looks like parts of itself. It is a picture of the kind of the last chapter, though made in another way.
+*Press on a place where colours meet, to enlarge it.* *On trust:* wherever two of the colours meet, the third is there as well. So the border is not a line, and it looks like parts of itself. It is a relative of the fern, though made in another way.
 
-**A step that nobody understands.** Take a positive whole number. If it is even, halve it. If it is odd, take three times the number and add $1$. From $6$ one goes to $3, 10, 5, 16, 8, 4, 2, 1$, and then $4, 2, 1$ for ever. Do all numbers lead to $1$? It has been tested for all numbers up to more than $10^{20}$, and nobody can prove it. *Why does nothing in this inquiry help?* You can now say it exactly. With the usual distance the numbers do not come closer to one another. So one would need another distance, one for which the step is a contraction, if one agrees to stay at $1$ after arriving there. Nobody can name one. *On trust:* Czesław Bessaga proved in 1959 that there is such a distance, with a complete space, as soon as there is no other loop than $4, 2, 1$. But that is a part of what we do not know, and even then a number could come nearer to $1$ for ever and not arrive.
+**A step that nobody understands.** Take a positive whole number. If it is even, halve it. If it is odd, take three times the number and add $1$. From $6$ one goes to $3, 10, 5, 16, 8, 4, 2, 1$, and then $4, 2, 1$ for ever. Do all numbers lead to $1$? It has been tested for all numbers up to more than $10^{20}$, and nobody can prove it. *Why does nothing that we have help?* You can now say it exactly. With the usual distance the numbers do not come closer to one another. So one would need another distance, one for which the step is a contraction, if one agrees to stay at $1$ after arriving there. Nobody can name one. *On trust:* Czesław Bessaga proved in 1959 that there is such a distance, with a complete space, as soon as there is no other loop than $4, 2, 1$. But that is a part of what we do not know, and even then a number could come nearer to $1$ for ever and not arrive.
 
 :::answer 3
 **When does repeating a step lead to a solution?** Answer for the last time. Say what one has to know about the step, what about the space, and what one gets for it.

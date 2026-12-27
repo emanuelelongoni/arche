@@ -1,0 +1,114 @@
+# How to write an inquiry
+
+For the writer of the next one. The models are the two in `full/`: [One is left over](full/one-left-over/text.md) and [Again and again](full/again-and-again/text.md). The owner said of them, on 27 December 2026: "Now, *this* is world-class." Read both to the end before you begin, once as a reader on the built page, with the pieces, and once as text.
+
+## What it is
+
+A reading gives an answer. An inquiry is one question that the reader holds until they can answer it. In length and substance it stands between a treatise and a reading.
+
+1. **One question, asked four times.** A reader can begin to answer it on the first page and cannot finish there. Each new answer is written beside the earlier ones. If the honest answer at the end is the one given at the beginning, the question is wrong.
+2. **About seven chapters, 8,000 to 11,000 words**, a formula counted as one. Each is a sitting and has its own question, which the one before has made necessary. Test: could two of them change places? Then the thread is missing.
+3. **It begins with something in the hand** that needs no knowledge: thirteen points to join, a key on a calculator. No definition before the reader misses it.
+4. **The reader tries before nearly every proof**, about thirty tasks. The hints go up in steps, and none gives the whole away. "Ours" is a complete proof, not a sketch. Keep a failed attempt when it teaches: the pairing that says nothing, the step that runs away.
+5. **The same idea comes back in subjects that seem to have nothing to do with each other**, and each return adds something. A second example of the same thing is not a return.
+6. **About seven pieces to work with**, each where it *is* the mathematics. The reader acts, and the text under it answers what they did. Nothing plays by itself. Leave out a piece that only decorates.
+7. **One chapter on where the idea ends**: what fails, what stays silent, what is slow. Give the counterexamples.
+8. **At the end four problems** in which the reader has to choose the set, the step or the table, then what is still open in mathematics, then our answer to the question.
+9. **It is understood without the readings.** A reading is linked where a reader may want more, with the reason to open it.
+
+It goes beyond the design. The design in `docs/proposals/levels/designs/<name>.yaml` gives the question, a first answer and the readings. Look for the surprising relatives yourself, and take the most beautiful proof, not the usual one. Aim for at least one thing that a mathematician has not seen told this way.
+
+## The words
+
+- Simple, exact English in short sentences. Say what is true, under which conditions. It must also be a pleasure to read: one voice, a movement from each thing to the next, no row of settings one after another.
+- **A page does not speak about itself** (the owner, 27 December 2026): no "this inquiry", "in the next chapter", "you will be asked again". Show it. `check.mjs` finds most of these.
+- **No visible prerequisites.** They go into `needs:` in the head, which is not shown.
+- Nothing about AI, Lean or certificates on the page.
+- Do not explain what the reader plainly knows, and do not say how signs are read aloud.
+- No dashes (— –), no "Proof A", no closing maxim at the end of every section, no praise of the reader, no rhetorical drum roll.
+- `*On trust:*` marks what is said without proof. Use it seldom, never in the main line of the argument. Better: find a proof that fits.
+- History only with a source that you have opened. Words such as "first" and "because of" are usually wrong. Be fair to the people you name.
+
+## The files
+
+One folder for each inquiry, `full/<name>/`. Nobody else writes in it, and you write nowhere else. If something in `workshop/` stands in your way, say so in your pull request and help yourself inside your folder.
+
+| File | What it holds |
+|---|---|
+| `text.md` | the head and the chapters |
+| `pieces.js` | `export const pieces = { name(box) { … } }`, one function for each `:::piece name`, two spaces before the name |
+| `math.js` | the mathematics of the pieces, as plain functions without a page |
+| `check.mjs` | tests `math.js` and, by numbers, every number and claim in the text that a computer can test |
+| `style.css` | the style of your pieces only |
+| `notes.md` | sources, which theorem has an atom, what was checked and what was not (see below) |
+
+The head and the blocks:
+
+```
+title: Again and again
+question: When does repeating a step lead to a solution?
+design: contraction
+needs: derivative, integral, limits of sequences
+colour: #b32d17
+form: chapters
+
+# Press it again
+@ Where does a walk go?
+
+Text with $x^2$, *stress*, **a word that matters**, [a link](R:id-of-a-reading).
+
+:::piece bench
+:::
+
+:::try name
+The task.
++++ A hint
++++ Another hint
++++ Ours
+The complete answer.
+:::
+
+:::answer 0
+A first answer, however rough. **The question?**
+:::
+
+:::law The name of the theorem
+The statement.
+:::
+
+:::read R:id-of-a-reading | Its title
+Why one might open it here.
+:::
+
+:::found
+What the reader has in hand at the end of a chapter.
+:::
+```
+
+`:::answer 0` to `3` stand near the beginning, twice on the way, and at the end. After the last one comes `:::ours` with our answer. `## ` begins a section. A task's name is the key under which the reader's words are kept, so never rename one that has been shown to somebody.
+
+**Colour.** One dark colour for each inquiry, readable as text on white (contrast at least 4.5), not yet taken by another. In your pieces use `var(--you)` for what the reader moves, `var(--ink)`, `var(--quiet)`, and `var(--gold)` for what is found.
+
+**Pieces.** Import from `../draw.js`: `S` (an SVG element), `picture`, `line` (the sentence that answers), `buttons`, `choice`, `slider`, `press` (something drawn that can be pressed, with the keyboard too), `num`, `inline`, `el`, `store`, `calm`, `glide`. Every piece works with the keyboard and with a finger, at 390 pixels as well, and respects reduced motion. Its size does not jump while one uses it. The best pieces are the proof itself: then `check.mjs` can test the theorem on the piece's own code.
+
+## The way to work
+
+1. Read the design and its readings, the neighbouring treatises in `library/treatises/`, and the inquiries in `full/`. Do not tell again what they tell.
+2. Write down the seven questions and the four answers that a good reader would give, before any prose. Ask of each chapter what it adds to the answer.
+3. Write the text whole, then the pieces, then read it again as somebody who does not know the answer. Work every task yourself without looking at "Ours".
+4. Read each sentence as a statement and try to break it: the trivial case, the empty set, equal things, the infinite case. Most errors found in this library stood in the prose round correct theorems.
+5. Check, build and look:
+
+```sh
+node docs/proposals/inquiries/workshop/check.mjs <name>
+node docs/proposals/inquiries/workshop/build.mjs /tmp/inq <name>
+node docs/proposals/inquiries/workshop/look.mjs /tmp/inq <name> /tmp/look
+```
+
+`build` needs `web/node_modules` (`npm ci` in `web/`). Look at the pictures, all pieces included, and use each piece by a script or by hand at both sizes.
+
+6. Write `notes.md`: a table of sources for names, years and quoted facts; for each theorem the atom of the library that states it, compared word by word, with its conditions, or "no atom"; each `On trust`; what was checked, and what was not. This is the list from which Astra works later.
+
+## Before anybody sees it online
+
+The place on the site is not built yet. Nothing goes online without certificates, without Astra's review and without the owner's word. Say in each pull request what has not been checked.

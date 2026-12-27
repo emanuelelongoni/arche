@@ -1,12 +1,14 @@
 title: One is left over
 question: When does a number prove that a thing is there?
 design: fixed-points
-sees: You have to know what a remainder is, and to follow a proof. Groups come in from the fourth chapter on, and what is needed of them is said there. The third chapter uses the idea of a limit.
+needs: remainders, how to follow a proof; limits in the third chapter
+colour: #1c4fd6
+form: chapters
 
 # Partners
 @ What does an odd number know?
 
-Most proofs that something exists show it to you. This inquiry is about proofs that do not. They count something else, find a number, and say: so it must be there. You will build a few of them yourself. By the end you should be able to say when such a proof can work, and how one goes about looking for it.
+Most proofs that something exists show it to you. Some do not. They count something else, find a number, and say: so it must be there.
 
 We begin with almost nothing.
 
@@ -15,10 +17,10 @@ We begin with almost nothing.
 
 Thirteen points cannot be put into pairs without leaving one over. Of course not, thirteen is odd. But look at what you were *not* told. Suppose somebody else joins the points, in a closed room, by a rule that you do not know. They come out and say only that nobody has two partners. You still know that some point is alone. You do not know which one. You could not point at it. You have a proof that it is there.
 
-That is the whole idea, and the rest of this inquiry is about what can be done with it.
+That is the whole idea. It is almost nothing, and it reaches very far.
 
 :::answer 0
-Before you go on, a first answer, however rough. **When does a number prove that a thing is there?** You will be asked again after each few chapters, and nothing you write is lost.
+A first answer, however rough. **When does a number prove that a thing is there?**
 :::
 
 ## The rule in the closed room
@@ -58,7 +60,7 @@ Neither the people nor the handshakes are the right set. In a handshake there ar
 +++ Ours
 Let $X$ be the set of all pairs $(\text{person}, \text{handshake})$ in which the person takes part in the handshake. The partner of (Ann, her handshake with Bo) is (Bo, the same handshake). Nobody is alone, so $X$ is even. But if each of nine people had shaken three hands, $X$ would have $27$ elements. So it cannot be.
 
-The same argument gives more. Whatever happened at the meeting, *the number of people who shook an odd number of hands is even*. For the size of $X$ is the sum over all people of the hands they shook, and a sum is even only if it has an even number of odd terms. We shall need this in the third chapter, where nobody shakes hands.
+The same argument gives more. Whatever happened at the meeting, *the number of people who shook an odd number of hands is even*. For the size of $X$ is the sum over all people of the hands they shook, and a sum is even only if it has an even number of odd terms. The sentence will come back where nobody shakes hands.
 :::
 
 **The whole numbers.** Send $n$ to $-n$. Only $0$ is alone. Now send $n$ to $1 - n$ instead. This is an involution too, and nobody is alone, because $n = 1 - n$ has no solution in whole numbers. So is the set of whole numbers odd, or even? The question has no answer. The law needs a finite set, and here one sees that it does.
@@ -108,7 +110,7 @@ Let $p$ be a prime other than $2$. Among the remainders of $p$ there is one whos
 
 Notice which of the ways was used. The set $\{1, -1\}$ is always alone. If the size is even, there must be another one, and that other one is what we were looking for.
 
-And notice what went wrong on the first attempt. The involution was the natural one, and it was useless, because the number it was applied to was always even. *The set has to be chosen so that its size says something.* That will be the real work in each chapter from now on.
+And notice what went wrong on the first attempt. The involution was the natural one, and it was useless, because the number it was applied to was always even. *The set has to be chosen so that its size says something.* From now on this is the real work.
 
 # Windmills
 @ Which primes are the sum of two squares?
@@ -205,7 +207,7 @@ The number of windmills is never found. It is only shown to be odd, and nobody n
 
 So far this is a proof that shows nothing. It says that a prime of a hundred digits is a sum of two squares, and it seems to give no idea of which. But the two involutions together do more than that.
 
-*Start at the thin cross, and take turns: swap, recut, swap, recut.* The piece above does it if you press "Walk".
+*Start at the thin cross, and take turns: swap, recut, swap, recut.* Press "Walk" to see it done.
 
 :::try walk
 Do it by hand for $p = 13$, beginning with $(1, 1, 3)$. Where does it stop? Then explain why, for every such prime, this walk must stop at a windmill with $y = z$.
@@ -217,7 +219,7 @@ For $13$: from $(1,1,3)$ swap leads to $(1,3,1)$. Here $1 < 3 - 1$, so the first
 In general: go through the rooms, and never go back through the door you have come in by. You cannot come to a room for the second time. For take the first room that you come to again. If it is not the thin cross, it would need three doors, two for the first visit and another for coming back. If it is the thin cross, it would need two working doors, and it has only one. There are finitely many rooms, so the walk must end. It ends in a room with only one working door. The thin cross is the only one where recut does not work. So it is one where swap does not work, and there $y = z$. (For $5$ there is only one windmill, and one has arrived before the first step.)
 :::
 
-So the proof contains a method after all. The method may be slow. For $41$ the walk passes all eleven windmills, and for a large prime there are very many. (Does it always pass all of them? Try it with the piece above, up to $229$.) But one follows a corridor and never has to search. The thought "a corridor with two ends" is stronger than the law of pairs, and it is what the next chapter is about.
+So the proof contains a method after all. The method may be slow. For $41$ the walk passes all eleven windmills, and for a large prime there are very many. (Does it always pass all of them? Let the windmills walk for $229$.) But one follows a corridor and never has to search. The thought "a corridor with two ends" is stronger than the law of pairs, and it deserves to be looked at by itself.
 
 ## Take the prime away
 
@@ -237,7 +239,7 @@ So: *if $n$ leaves $1$ on division by $4$, is not a square, and half the number 
 
 This last point deserves a moment. For $21$ and for $65$ the count gives the same answer, "even". One of them is a sum of two squares and the other is not. An even number does not say that nothing is there. It says nothing.
 
-Which numbers are sums of two squares, and in how many ways, is a question with a full answer. It is found by admitting a number $i$ with $i^2 = -1$ and asking which primes then stop being primes. The square root of $-1$ from the first chapter is the first step there.
+Which numbers are sums of two squares, and in how many ways, is a question with a full answer. It is found by admitting a number $i$ with $i^2 = -1$ and asking which primes then stop being primes. The square root of $-1$ that the pairs gave us is the first step there.
 
 :::read R:dev.nt.whole.gaussian-table.when-i-is-admitted | When $i$ is admitted
 The other road to the same theorem. It is longer, and it explains more: there you see all the ways to write a number as two squares, and why there are that many.
@@ -250,7 +252,7 @@ You have now seen a number prove that two squares exist. **When does a number pr
 # Corridors
 @ Can a remainder say something about things that are not finite?
 
-In the last chapter you walked from room to room, and the walk had to end where you wanted. Let us take the rooms seriously.
+From windmill to windmill you walked as if from room to room, and the walk had to end where you wanted. Let us take the rooms seriously.
 
 Imagine a house in which every room has at most two doors. Some doors lead to another room and some lead outside. Go in from outside, and always leave a room by the door through which you did not come. You cannot walk in a circle, for the reason you found with the windmills. So one of two things happens. You come out of the house again by another door, or you end in a room that has only one door.
 
@@ -410,7 +412,7 @@ For $p = 2$ this is the law of pairs. All three ways to use it are still there. 
 This is where groups come in. A *group* is a set with a multiplication for which $(xy)z = x(yz)$, with an element $e$ that changes nothing, and with an inverse $x^{-1}$ for each $x$. Think of the symmetries of some figure, with "first do $y$, then $x$" as the product $xy$. The order in which one multiplies may matter.
 
 :::read R:dev.grp.actions.fixed-point-congruence.modulo-p | What does a prime see of a group action?
-Come back to this after the next chapter. If groups are new to you, begin with [how little one needs for a group](R:dev.grp.foundations.one-sided-axioms.how-little).
+If groups are new to you, begin with [how little one needs for a group](R:dev.grp.foundations.one-sided-axioms.how-little).
 :::
 
 A group with an even number of elements contains an element other than $e$ whose square is $e$. That is the law of pairs again: pair $x$ with $x^{-1}$. Alone are those with $x = x^{-1}$, that is, $x^2 = e$. One of them is $e$ itself, and as the size is even, there is another.
@@ -587,7 +589,7 @@ A method is understood only when one knows where it ends.
 
 **It does not say how many.** The number of windmills with $y = z$ is odd. *On trust:* it is exactly one, for a prime is a sum of two squares in only one way. Parity does not see the difference between one and three.
 
-**It must be finite.** Or it must be made finite, and then one needs a second idea to come back, as we needed limits in the third chapter.
+**It must be finite.** Or it must be made finite, and then one needs a second idea to come back, as we needed limits for Brouwer's theorem.
 
 ## Another kind of number
 
@@ -614,7 +616,7 @@ That is worth writing down, because it is general. Suppose that the thing is not
 # Your turn
 @ Can you choose the set?
 
-In each of the following problems there is a set to choose, and a rule or a group that acts on it. The hints lead a little further each time. Do not open them too early. If you solve one of these alone, you will have learned more than from the rest of this page.
+Each time there is a set to choose, and a rule or a group that acts on it. The hints lead a little further each time. Do not open them too early: one of these solved alone is worth more than all that was shown to you.
 
 ## Four problems
 

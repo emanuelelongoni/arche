@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-peaks-count" of the inquiry "second-order" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.top.morse.heights.seven-summits/checks/
 mathematics: dev.top.morse.heights.seven-summits/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -62,6 +64,8 @@ There can also be three stretches, or more. A pass at which three valleys meet i
 
 An even slope has $r = 1$ and counts as no pass, an ordinary pass counts once, and a monkey saddle counts twice.
 
+::live top-morse/own-ring
+
 ::drills rings
 
 ## The water rises
@@ -86,6 +90,8 @@ A stretch of $k$ lower neighbours contains $k - 1$ pairs. If there are $r$ stret
 At a peak the lower neighbours fill the whole ring. Then there are as many pairs as neighbours, and the change is $1$.
 :::
 
+::live top-morse/own-ring show=change
+
 That is all. In the end everything is wet, and $N$ is the count of the whole surface. We add up the changes.
 
 :::atom top.morse.heights | The count of a landscape
@@ -96,7 +102,11 @@ $$\begin{aligned}&\#\text{pits} - \#\text{passes} + \#\text{peaks} \\ &\quad= \#
 
 Look at the two sides. The left one is about the landscape, about high and low. The right one *does not know the heights at all*. You may choose new heights as wildly as you like, raise valleys and sink summits. New peaks appear, others go. But the number of pits minus passes plus peaks remains the same, always.
 
-And the proof is only an exchange of the order. The number on the right was counted corner by corner, and each corner saw only its own ring.
+::live top-morse/own-country
+
+And the proof is only an exchange of the order. The number on the right was counted corner by corner, and each corner saw only its own ring. You can watch this on your island.
+
+::live top-morse/own-country show=water
 
 ::drills water
 
@@ -166,6 +176,8 @@ Each quadrilateral has four corners, and each corner belongs to four quadrilater
 :::
 
 So *every* landscape on a ring has as many passes as it has pits and peaks together. There are always a lowest and a highest corner. Hence there are at least two passes, whatever one does. On a ball one can do without passes. On a ring one cannot. The shape of a surface forces something on every function that lives on it.
+
+::live top-morse/own-country on=ring
 
 :::note
 *Smooth landscapes.* Let $f$ be a smooth function on a smooth closed surface, and suppose that at each level place the second derivative is of one of the three kinds: positive in every direction, negative in every direction, or of both signs. Then the number of pits minus passes plus peaks is the Euler characteristic, too. The [test by the second derivative](/read/dev.ana.linearise.critical.every-direction-up) recognises the three kinds. We do not prove this here. That in every dimension the shape forces such places is the content of Morse's inequalities. For spaces made of triangles and their relatives in other dimensions there is [a version without derivatives](/atom/top.morse.inequalities).

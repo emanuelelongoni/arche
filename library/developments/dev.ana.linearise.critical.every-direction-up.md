@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-second-derivative-decide" of the inquiry "second-order" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.linearise.critical.every-direction-up/checks/
 mathematics: dev.ana.linearise.critical.every-direction-up/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ How is this possible? Look again at the line $y = mx$ with $m > 0$. The height i
 | $0.01$ | $x = 0.005$ |
 
 Each line has a stretch of its own on which all is well. But the stretches become shorter and shorter, the more the line turns towards the $x$-axis. There is no *common* stretch for all directions. This is the whole trouble, and this page is about how to get such a common stretch.
+
+::live ana-linearise/turn-line
 
 ::drills lines
 
@@ -157,6 +161,8 @@ The same calculation settles all cases with two variables. For $A \ne 0$
 $$\begin{aligned}&As^2 + 2Bst + Ct^2 \\ &\quad= A\left(s + \tfrac BAt\right)^2 + \frac{AC - B^2}A\,t^2 .\end{aligned}$$
 
 So the form is positive for all $(s, t) \ne (0, 0)$ exactly if $A > 0$ and $AC - B^2 > 0$. It is negative for all of them exactly if $A < 0$ and $AC - B^2 > 0$. And if $AC - B^2 < 0$, it takes both signs. (This is true for $A = 0$ as well. Then $B \ne 0$, and one sees it at $2Bst + Ct^2 = t\,(2Bs + Ct)$.) In more variables one goes on [completing squares][^forms], or uses the determinants of [the corners of the matrix](/atom/lin.forms.definite-minors).
+
+::live ana-linearise/own-form
 
 [^forms]: How many squares with a plus and how many with a minus appear does not depend on the way one has chosen. [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)
 

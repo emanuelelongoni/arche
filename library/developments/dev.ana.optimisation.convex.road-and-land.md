@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-local-minimum-global" of the inquiry "second-order" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.optimisation.convex.road-and-land/checks/
 mathematics: dev.ana.optimisation.convex.road-and-land/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -68,6 +70,8 @@ Is $1$ enough? Directly to the left of the line the ground is lower than $1$. So
   The strong lines have the height $1$: the straight line $x = 1$, and on both sides of it curves that come closer and closer to it. Between the straight line and the curves on its right the ground is higher than $1$.
 
 But nobody gets by with $1$ exactly. On the line $x = 1$ we have $f_x = 2$, so directly to the right of each of its points the ground is higher than $1$. There is a wall of ground on the right of the line. It becomes thinner and lower, and it never ends. The best crossing would lie at infinity. *The pass exists, but it is infinitely far away.* On the road this cannot happen, for between two places of a road there is only a bounded piece.
+
+::live ana-optimisation/way-out
 
 ::drills country
 
@@ -192,6 +196,8 @@ If all angles are less than $120$ degrees, there is a point inside from which on
 [^errors]: [Which solution is best when none exists?](/read/dev.lin.nearest.best.three-points)
 
 ::drills build
+
+::live ana-optimisation/three-villages
 
 ## From memory
 

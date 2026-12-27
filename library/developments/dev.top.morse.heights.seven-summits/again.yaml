@@ -1,0 +1,34 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two summits
+  ask: 'An island without hollows has two summits. Why can it not have two ordinary passes between them?'
+  say: 'Walk in a ring, over one pass and back over the other. The whole ring is on high ground, and at the passes it falls
+    towards the inside. So there would be low ground inside without a way out to the sea, and at its lowest place a
+    hollow. This is a picture and not yet a proof. The count gives the proof.'
+- part: A country made of triangles
+  ask: 'A corner of a surface made of triangles has lower and higher neighbours. How does one see whether it is a pit, a
+    slope, a pass or a peak?'
+  say: 'Go once around the ring of its neighbours, and count the separate stretches of lower ones. If all are higher, it is a
+    pit, and if all are lower, a peak. Otherwise $r$ stretches count as $r - 1$ passes, so one stretch is an even
+    slope.'
+- part: The water rises
+  ask: 'Why does the number of pits minus passes plus peaks not depend on the heights?'
+  say: 'Let the water rise over a closed surface of finitely many triangles whose corners have different heights, and count
+    corners minus edges plus triangles of all that is wet. A pit and a peak change this number by $1$, and a corner
+    that counts as $r - 1$ passes by $1 - r$. In the end all is wet, and corners minus edges plus triangles of the
+    whole surface knows nothing of the heights.'
+- part: The number of a ball
+  ask: 'How does one find the number of a convex body with flat faces without counting its corners?'
+  say: 'Cut its faces into triangles, and hold it so that all corners have different heights. A lowest corner nearby is the
+    lowest of all, so there is one pit, and in the same way one peak. The lower neighbours of any other corner form
+    one stretch, so there is no pass. The number is $1 - 0 + 1 = 2$.'
+- part: Back to the island
+  ask: 'An island made of triangles has one coast, seven summits and no hollow. Why has it six passes? What must one count
+    beside the island?'
+  say: 'The sea. Replace it by one deep corner that is joined to the whole coast. This makes a ball in the sense of topology,
+    and the sea is its only pit. The number of a ball is $2$, which was taken on trust for all triangles. So $1 -
+    \#\text{passes} + 7 = 2$, where a monkey saddle counts as two passes.'
+- part: The number of a ring
+  ask: 'Why must every landscape on the surface of a ring have passes, although a ball can do without them?'
+  say: 'The number of a ring is $0$, as one sees with a net of $mn$ corners, $3mn$ edges and $2mn$ triangles. So there are as
+    many passes as pits and peaks together. There are always a lowest and a highest corner, so there are at least two
+    passes, where a monkey saddle counts as two.'

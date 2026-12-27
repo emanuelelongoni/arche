@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-invertible-derivative-give" of the inquiry "implicit" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.contract.inverse-function.arm-and-elbow/checks/
 mathematics: dev.ana.contract.inverse-function.arm-and-elbow/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -63,6 +65,8 @@ Now we should correct again. But the arm is in a new position, and there the der
   The places of the hand, seen from above, and around the target ten times as large. After two corrections one hardly sees a difference.
 
 It works, with a matrix that is right only for a position that we have long left. Why?
+
+::live ana-contract/arm show=correct
 
 ::drills correct
 
@@ -202,6 +206,8 @@ In the stretched arm both columns of the derivative are at right angles to the a
 $$\beta \approx 2\sqrt\varepsilon .$$
 
 One millimetre is $\varepsilon = \frac1{250}$ of a forearm of $25$ centimetres, and then $\beta$ is about $7$ degrees. The root is the trouble. If $\varepsilon$ is a hundred times smaller, $\beta$ is only ten times smaller. Here the solution changes *much* faster than what is asked for, and no factor bounds it. In the other direction, outwards, there is no solution at all.
+
+::live ana-contract/arm show=field
 
 ::drills limits
 

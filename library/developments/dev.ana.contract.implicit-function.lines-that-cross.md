@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-equation-solvable" of the inquiry "implicit" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.contract.implicit-function.lines-that-cross/checks/
 mathematics: dev.ana.contract.implicit-function.lines-that-cross/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -124,6 +126,8 @@ In both cases $F_y = 3y^2$ is $0$ at $(0, 0)$. But $y^3 = x$ has exactly one sol
 
 So the theorem gives a condition that is *enough*. If it fails, nothing is decided, and one must look more closely. In the same way, a level place need not be a crossing. At $(1, 1)$ the contour line of the height $-1$ is, near this place, a single point.
 
+::live ana-contract/height-line
+
 ::drills crossing
 
 ## Several unknowns
@@ -196,6 +200,8 @@ It is the stretched arm again. Two positions of the elbow meet, and a small chan
 :::
 
 So the two pictures of this page are one. The curve of the roots is smooth everywhere. It is even the graph of a function, if one solves for $c$. But at the turning point one cannot solve for $t$.
+
+::live ana-contract/roots-move
 
 ::drills roots
 

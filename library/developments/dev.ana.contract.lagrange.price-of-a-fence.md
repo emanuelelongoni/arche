@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-best-point-on-surface" of the inquiry "implicit" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.contract.lagrange.price-of-a-fence/checks/
 mathematics: dev.ana.contract.lagrange.price-of-a-fence/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -22,6 +24,8 @@ You may only look at the map. How do you recognise the highest point of the path
 Follow the path on the map. As long as it crosses contour lines, you are going up or down. So where you are highest, the path crosses no contour line. There it only touches one.
 
 This can be said with derivatives. Let $f(x, y)$ be the height of the ground, and let the path consist of the solutions of $g(x, y) = 0$. The derivative $Df(a)$ tells how the height changes for a small step from $a$, and [it is $0$ for steps along the contour line][^gradient]. The derivative $Dg(a)$ is $0$ for steps along the path. If the two lines touch, these are the same steps. So $Df(a)$ should be a multiple of $Dg(a)$.
+
+::live ana-contract/own-path
 
 [^gradient]: To first order. A row of partial derivatives $(f_x, f_y)$ takes the step $(s, t)$ to the number $f_x\,s + f_y\,t$. Read as an arrow, it is perpendicular to the contour line and points uphill.
 
@@ -149,6 +153,8 @@ Find the two prices in the garden. Then move the first fence to $x \le 2 + t$ an
 +++
 At $(2, 1)$ we have $Df = (-2, 0)$, $Dg_1 = (1, 0)$ and $Dg_2 = (0, 1)$. So $\lambda_1 = 2$ and $\lambda_2 = 0$. With the new fence the least value is $(1 - t)^2$ for small $t$, and its slope at $t = 0$ is $-2$.
 :::
+
+::live ana-contract/own-garden
 
 For equations the multipliers gave candidates only. Here something better happens, if all functions are [*convex*][^convex], that is, if between two points no function is above the straight line between its two values.
 

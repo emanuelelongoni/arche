@@ -17,23 +17,23 @@ export default function NamesStory() {
 
       <February />
 
-      <p>Others did it at one stroke. In Rome, Thursday, 4 October 1582 was followed by Friday, 15 October. In London, Wednesday, 2 September 1752 was followed by Thursday, 14 September. It is often told that people rioted there and shouted for their eleven days. No record of the time speaks of such riots. The story seems to go back to satire, above all to a picture by Hogarth that mocks an election, with a placard on the floor.</p>
+      <p>Others did it at one stroke. In Rome, Thursday, 4 October 1582 was followed by Friday, 15 October. In London, Wednesday, 2 September 1752 was followed by Thursday, 14 September. It is often told that people rioted there and shouted for their eleven days. There is no good evidence for such riots. The story seems to go back to satire, above all to a picture by Hogarth that mocks an election, with a placard on the floor.</p>
       <p>What would they have rioted about? Nobody had lost a day. On that Thursday everybody was exactly one day older than on that Wednesday. Only the names had jumped.</p>
 
       <Jumps />
 
       <h3>What a name can’t tell you</h3>
       <p>Of two days one can say which came later. But how much is 25 December plus 2 January? That is not a hard question. It is not a question at all. A day is not a quantity.</p>
-      <p>But the way from one day to another is. Take two days, and hold them fast. In the Hebrew, the Persian and the Ethiopian calendar they have quite different names. But the number of days from the first to the second is the same in all of them. It has a direction too: forwards it counts plus, backwards minus. And you can add a number to a day: in a hundred days it will be the day that it will be, whatever it is called.</p>
+      <p>But the way from one day to another is. Take two days, and hold them fast, each at noon, since not every calendar begins its days at midnight. In the Hebrew, the Persian and the Ethiopian calendar they have quite different names. But the number of days from the first to the second is the same in all of them. It has a direction too: forwards it counts plus, backwards minus. And you can add a number to a day: in a hundred days it will be the day that it will be, whatever it is called.</p>
 
       <SameSteps />
 
-      <p>So there are two kinds of thing. Days, and steps between days. A day and a day make a step, a day and a step make a day, a step and a step make a step. The steps have a zero: stay where you are. The days have none. Mathematicians call such a thing a torsor. It is a ruler from which somebody has rubbed off all numbers and left the marks. <To id="dev.grp.actions.torsor.points-without-origin">One can do a surprising amount with it</To> without ever choosing where to begin.</p>
+      <p>So there are two kinds of thing. Days, and steps between days. A day and a day make a step, a day and a step make a day, a step and a step make a step. The steps have a zero: stay where you are. The days have none. Mathematicians call such a thing a torsor. It is like a ruler that goes on for ever on both sides, with marks at equal distances, from which somebody has rubbed off all numbers. From any mark to any other there is exactly one step. <To id="dev.grp.actions.torsor.points-without-origin">One can do a surprising amount with it</To> without ever choosing where to begin.</p>
 
       <Ruler />
 
       <h3>A day before all others</h3>
-      <p>Whoever calculates needs a beginning all the same, and any will do. In 1583, a year after the reform in Rome, the scholar Joseph Scaliger looked for one that lay before everything that has been handed down in writing, so that historians might be spared negative numbers. From the cycles by which people counted he worked out the year 4713 before Christ, in the old calendar carried back to a time when nobody used it.</p>
+      <p>To give every day a number, one needs a beginning all the same, and any will do. In 1583, a year after the reform in Rome, the scholar Joseph Scaliger looked for one that lay before everything that has been handed down in writing, so that historians might be spared negative numbers. From the cycles by which people counted he worked out the year 4713 before Christ, in the old calendar carried back to a time when nobody used it.</p>
       <p>Astronomers still count from there, from noon on the first of January of that year, day after day, without months and years. The day that began in Greenwich at noon on 2 January 2027 has the number 2,461,408. If a star flares up twice, one subtracts.</p>
       <p>When the first Sputnik flew, in 1957, people at the Smithsonian observatory followed it with a computer, and wanted to fit the count of days into half of one of its memory cells. So they took off two million four hundred thousand days, and half a day to boot, which moved the beginning from noon to midnight. Not one interval was changed by it. A new beginning costs one subtraction, and it is a subtraction that cancels.</p>
 

@@ -103,8 +103,8 @@ export function Ruler() {
   return (
     <Plate
       height={156}
-      says="A ruler with marks but no numbers. An arrow of three steps and one of four, one after the other, lead as far as one arrow of seven steps."
-      caption="A ruler without numbers. No mark is the first, but three steps and then four are seven, wherever one sets out."
+      says="A piece of an endless ruler with marks but no numbers. An arrow of three steps and one of four, one after the other, lead as far as one arrow of seven steps."
+      caption="A piece of a ruler that has no numbers and no end on either side. No mark is the zero. Three steps and then four are seven, wherever one sets out."
     >
       <rect className="soft edge" x={6} y={96} width={W - 12} height={48} />
       <path className="l" d={Array.from({ length: 13 }, (_, n) => path([[x(n), 96], [x(n), 118]])).join("")} />

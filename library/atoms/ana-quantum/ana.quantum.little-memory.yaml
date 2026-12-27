@@ -1,0 +1,41 @@
+id: ana.quantum.little-memory
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Little memory is enough
+gist: The probability of a result can be calculated exactly by going through all paths one after the other. This
+  takes very long and needs only a few numbers on the paper.
+body: |-
+  Take a list of steps with $h$ coin steps and a start $x\in\{0,1\}^n$ as in [[ana.quantum.paths]], and a set $Z\subseteq\{0,1\}^n$. Consider the following calculation.
+
+  *The calculation*
+
+  Keep two words $z\in\{0,1\}^n$ and $w\in\{0,1\}^h$, two integers $D$ and $S$, and what is needed to follow one path. Put $S=0$. For each $z\in Z$, one after the other, do this. Put $D=0$. For each $w\in\{0,1\}^h$, one after the other, follow the path from $x$ that makes the choices in $w$. If it ends at $z$, add $1$ to $D$ if the path is even, and $-1$ if it is odd. After the last $w$ add $D^2$ to $S$.
+
+  *What it gives*
+
+  (a) At the end the outcome of the steps lies in $Z$ with the probability $\frac S{2^h}$, exactly.
+
+  (b) At each moment $|D|\le2^h$ and $0\le S\le2^h$.
+
+  (c) At most $2^{n+h}$ paths are followed.
+
+  So beside the list of steps, and a way to decide whether $z\in Z$, one needs $n+h$ bits for $z$ and $w$, about $2h$ bits for $D$ and $S$, and the space for a single path, whose earlier places need not be kept.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.paths
+  capability: read
+  reason: Steps, paths, and the numbers $a_z$ and $b_z$.
+relations:
+- relation: contrasts-with
+  target: logic.complexity.savitch
+  reason: There memory is used again by a search in the middle, and the space can become a square. Here a simple
+    count is enough.
+parts:
+- id: the-calculation
+  title: The calculation
+- id: what-it-gives
+  title: What it gives

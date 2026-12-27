@@ -40,8 +40,13 @@ requires:
   reason: Choose a composition series for each finite factor of the given series.
 - atom: grp.series.splicing-series
   capability: apply
-  reason: Lift each such chain into its gap so that the consecutive factor groups are isomorphic to those of
-    the chosen chain.
+  reason: Lift each such chain into its gap so that the consecutive factor groups are isomorphic to those of the
+    chosen chain.
 - atom: grp.series.subnormal-subgroup
   capability: apply
   reason: Put any specified subnormal subgroup into a witnessing series before refining it.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionSeries1/Splicing.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionSeries1.Splicing.certificate
+  scope: Splices a composition series of the leading quotient into the recursively refined tail, preserving each
+    old term. Includes both subgroup consequences.

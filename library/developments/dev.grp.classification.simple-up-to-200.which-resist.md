@@ -9,6 +9,7 @@ purpose: >-
   remove all but two.
 mathematics: dev.grp.classification.simple-up-to-200.which-resist/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.classification.simple-order-filters, capability: apply}

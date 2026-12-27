@@ -8,6 +8,7 @@ purpose: >-
   at most fifteen elements. Most orders are settled by a general theorem. The orders eight and twelve need a closer
   look, and each brings a group that is easy to overlook.
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.cosets.index-two-normal, capability: apply}
   - {atom: grp.pgroups.order-p-squared-classification, capability: state}

@@ -6,6 +6,7 @@ commission: the reading "how-count-overlaps" of the inquiry "counting-means" in 
 checks: dev.comb.tally.exactly.what-overlaps/checks/
 mathematics: dev.comb.tally.exactly.what-overlaps/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

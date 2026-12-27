@@ -6,6 +6,7 @@ commission: the reading "when-series-multiply" of the inquiry "series-memory" in
 checks: dev.comb.genfun.operations.series-multiply/checks/
 mathematics: dev.comb.genfun.operations.series-multiply/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

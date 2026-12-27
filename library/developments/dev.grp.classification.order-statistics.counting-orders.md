@@ -9,6 +9,7 @@ purpose: >-
   agreement of numbers proves, and what it does not.
 mathematics: dev.grp.classification.order-statistics.counting-orders/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.classification.order-up-to-15, capability: apply}
   - {atom: grp.classification.standard-invariants, capability: apply}

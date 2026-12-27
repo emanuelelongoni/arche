@@ -6,6 +6,7 @@ commission: the reading "what-recurrence-knows" of the inquiry "series-memory" i
 checks: dev.comb.genfun.solutions.recurrence-knows/checks/
 mathematics: dev.comb.genfun.solutions.recurrence-knows/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

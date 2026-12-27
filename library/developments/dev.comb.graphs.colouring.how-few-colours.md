@@ -6,6 +6,7 @@ commission: the reading "how-few-colours" of the inquiry "graph-means" in docs/p
 checks: dev.comb.graphs.colouring.how-few-colours/checks/
 mathematics: dev.comb.graphs.colouring.how-few-colours/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

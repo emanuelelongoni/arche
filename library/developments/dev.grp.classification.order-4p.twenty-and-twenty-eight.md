@@ -8,6 +8,7 @@ purpose: >-
   prime and for the order eighteen. Which groups there are is decided by the solutions of one congruence, and by the
   part of a group of nine elements that an involution leaves alone.
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.classification.order-p-squared-q-scheme, capability: apply}
   - {atom: grp.homs.aut-of-cyclic, capability: apply}

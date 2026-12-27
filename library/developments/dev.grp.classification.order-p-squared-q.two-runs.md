@@ -8,6 +8,7 @@ purpose: >-
   Sylow subgroups normal, the two groups whose order is the square of a prime, and a plan in two runs that lists every
   group of order p squared times q once.
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.existence, capability: apply}
   - {atom: grp.sylow.counting, capability: apply}

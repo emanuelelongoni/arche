@@ -8,6 +8,7 @@ purpose: >-
   into classes and seen to be simple, and how three matrices over two elements that obey six relations show that it is
   the group of the plane with seven points.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.simple-group, capability: apply}
   - {atom: grp.actions.class-equation, capability: apply}

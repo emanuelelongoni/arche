@@ -6,6 +6,7 @@ commission: the reading "what-counting-twice-gives" of the inquiry "counting-mea
 checks: dev.comb.tally.double-count.two-ways/checks/
 mathematics: dev.comb.tally.double-count.two-ways/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "when-same-number" of the inquiry "counting-means" in do
 checks: dev.comb.tally.rules.same-number/checks/
 mathematics: dev.comb.tally.rules.same-number/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

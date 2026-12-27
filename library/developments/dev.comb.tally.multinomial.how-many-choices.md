@@ -6,6 +6,7 @@ commission: the reading "how-many-choices" of the inquiry "counting-means" in do
 checks: dev.comb.tally.multinomial.how-many-choices/checks/
 mathematics: dev.comb.tally.multinomial.how-many-choices/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

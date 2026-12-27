@@ -6,6 +6,7 @@ commission: the reading "how-many-cycles-has-permutation" of the inquiry "cycles
 checks: dev.grp.permutations.average-number-of-cycles.hundred-boxes/checks/
 mathematics: dev.grp.permutations.average-number-of-cycles.hundred-boxes/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

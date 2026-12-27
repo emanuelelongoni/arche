@@ -6,6 +6,7 @@ commission: the reading "what-sign" of the inquiry "cycles" in docs/proposals/le
 checks: dev.grp.permutations.sign.twenty-five-exchanges/checks/
 mathematics: dev.grp.permutations.sign.twenty-five-exchanges/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "which-errors-build-group" of the inquiry "cocycle" in d
 checks: dev.grp.extensions.group-from-cocycle.one-equation-is-enough/checks/
 mathematics: dev.grp.extensions.group-from-cocycle.one-equation-is-enough/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sections.cocycle, capability: apply}
   - {atom: grp.sections.change, capability: apply}

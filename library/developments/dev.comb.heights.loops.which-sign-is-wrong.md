@@ -6,6 +6,7 @@ commission: the reading "when-differences-come-from-heights" of the inquiry "gra
 checks: dev.comb.heights.loops.which-sign-is-wrong/checks/
 mathematics: dev.comb.heights.loops.which-sign-is-wrong/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

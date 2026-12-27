@@ -6,6 +6,7 @@ commission: the reading "what-generates-symmetric-group" of the inquiry "cycles"
 checks: dev.grp.permutations.transposition-graph.five-chairs/checks/
 mathematics: dev.grp.permutations.transposition-graph.five-chairs/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

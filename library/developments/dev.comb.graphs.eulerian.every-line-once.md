@@ -6,6 +6,7 @@ commission: the reading "when-every-line-once" of the inquiry "graph-means" in d
 checks: dev.comb.graphs.eulerian.every-line-once/checks/
 mathematics: dev.comb.graphs.eulerian.every-line-once/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

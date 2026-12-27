@@ -8,6 +8,7 @@ purpose: >-
   constructions give a second group in all other cases. That nothing else can happen is proved with a smallest
   counterexample, and the reader sees how much such a group must satisfy.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.order-pq, capability: apply}
   - {atom: grp.homs.aut-of-cyclic, capability: apply}

@@ -6,6 +6,7 @@ commission: the reading "how-permutation-cut-into-cycles" of the inquiry "cycles
 checks: dev.grp.permutations.cycle-decomposition.eight-shuffles/checks/
 mathematics: dev.grp.permutations.cycle-decomposition.eight-shuffles/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

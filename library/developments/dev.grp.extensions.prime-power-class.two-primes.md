@@ -9,6 +9,7 @@ purpose: >-
   counting does not.
 mathematics: dev.grp.extensions.prime-power-class.two-primes/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.pgroups.centre-nontrivial, capability: apply}
   - {atom: grp.actions.class-size-is-centraliser-index, capability: apply}

@@ -6,6 +6,7 @@ commission: the reading "when-same-graph" of the inquiry "graph-means" in docs/p
 checks: dev.comb.graphs.maps.same-graph/checks/
 mathematics: dev.comb.graphs.maps.same-graph/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

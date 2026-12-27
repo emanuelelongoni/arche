@@ -6,6 +6,7 @@ commission: the reading "when-can-one-go" of the inquiry "graph-means" in docs/p
 checks: dev.comb.graphs.connected.every-point/checks/
 mathematics: dev.comb.graphs.connected.every-point/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

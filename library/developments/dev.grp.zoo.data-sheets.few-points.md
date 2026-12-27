@@ -8,6 +8,7 @@ purpose: >-
   about a small group from an action on few points. It is carried out for a group with twenty elements and one with
   twenty-one, and then for all permutations of five things.
 raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normal-union-of-classes, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}

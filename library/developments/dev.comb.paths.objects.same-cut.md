@@ -6,6 +6,7 @@ commission: the reading "what-last-step-tells" of the inquiry "series-memory" in
 checks: dev.comb.paths.objects.same-cut/checks/
 mathematics: dev.comb.paths.objects.same-cut/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

@@ -6,6 +6,7 @@ commission: the reading "what-names-change" of the inquiry "series-memory" in do
 checks: dev.comb.genfun.labelled.names-change/checks/
 mathematics: dev.comb.genfun.labelled.names-change/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

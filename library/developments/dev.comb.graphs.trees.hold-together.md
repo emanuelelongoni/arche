@@ -6,6 +6,7 @@ commission: the reading "what-holds-together" of the inquiry "graph-means" in do
 checks: dev.comb.graphs.trees.hold-together/checks/
 mathematics: dev.comb.graphs.trees.hold-together/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 

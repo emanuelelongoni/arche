@@ -6,6 +6,7 @@ commission: the reading "when-two-permutations-conjugate" of the inquiry "cycles
 checks: dev.grp.permutations.conjugacy-is-cycle-type.other-names/checks/
 mathematics: dev.grp.permutations.conjugacy-is-cycle-type.other-names/mathematics.yaml
 raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 

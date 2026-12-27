@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Take the root apart'
+  ask: 'The equations have rational coefficients, and $a + \sqrt2\,b$ is a solution of $Av = 0$ with rational columns $a$ and $b$. What follows?'
+  say: 'Both $a$ and $b$ are solutions. For $Aa + \sqrt2\,Ab = 0$, and if an entry of $Ab$ were not $0$, then $\sqrt2$ would be a fraction.'
+- part: 'Elimination stays at home'
+  ask: 'A system $Av = 0$ with coefficients in $K$ has a nonzero solution in a larger field. Why has it one in $K$?'
+  say: 'Elimination never leaves $K$, and its result counts the rank for both fields. So the rank $r$ is the same, and in both cases the solutions have dimension $n - r$. If this is not $0$ for the one, it is not $0$ for the other.'
+- part: 'Marks in the matrix'
+  ask: 'How does one find the rank from determinants? What does one square part with the determinant $0$ prove?'
+  say: 'The rank is the size of the largest square part with a determinant other than $0$. One such part of size $k$ shows that the rank is at least $k$. A single part with the determinant $0$ says nothing about the rank of the whole, unless it is the only part of its size.'
+- part: 'Rank as equations'
+  ask: 'A real matrix is changed a little. Can its rank become larger? Can it become smaller?'
+  say: 'Larger, yes: $\begin{pmatrix} 1 & t \\ t & 1 \end{pmatrix}$ has rank $1$ for $t = 1$ and rank $2$ near by. Smaller, no, if the change is small enough: a part with a determinant other than $0$ keeps one. How small depends on the matrix.'

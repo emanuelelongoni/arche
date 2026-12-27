@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-map-computed-from-another" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.factor.from-what-you-know/checks/
 mathematics: dev.lin.rank.factor.from-what-you-know/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -40,6 +41,11 @@ Let $T : V \to Y$ and $S : V \to Z$ be linear maps between vector spaces over a 
 The map $R$ is determined by $S$ and $T$ on $\operatorname{im} T$, and on a complement of $\operatorname{im} T$ it can be chosen freely.
 :::
 
+:::aloud
+$\ker T \subseteq \ker S$ | the kernel of T is contained in the kernel of S
+$S = R \circ T$ | S is R after T
+:::
+
 Let $\ker T \subseteq \ker S$. We have to answer: what is $R(y)$?
 
 *First let $y$ be a value of $T$*, say $y = T(v)$. Then we want $R(y) = S(v)$. But perhaps $y = T(v')$ as well, for another $v'$. Which of the two shall we take? It does not matter. The difference $v - v'$ is in $\ker T$, so it is in $\ker S$, and $S(v) = S(v')$. So $R$ is well defined on $\operatorname{im} T$. It is linear there, because $T(v) + rT(v') = T(v + rv')$ is sent to $S(v + rv') = S(v) + rS(v')$.
@@ -47,6 +53,8 @@ Let $\ker T \subseteq \ker S$. We have to answer: what is $R(y)$?
 *Then the rest of $Y$.* Nobody will ever tell you a value outside $\operatorname{im} T$. But a linear map on $Y$ has to say something there too. Choose [a complement](/read/dev.lin.bases.existence.always-a-basis) $C$ of $\operatorname{im} T$ in $Y$, and let $R$ be $0$ on $C$. Each $y$ is $T(v) + c$ in exactly one way, with one value $T(v)$ and one $c$ in $C$, and we put $R(y) = S(v)$. This is linear, since the parts of a sum are the sums of the parts, and the same holds for multiples. Instead of $0$ any linear map on $C$ would do.
 
 And if $S$ does *not* forget all that $T$ forgets? Then there is a $v$ with $T(v) = 0$ and $S(v) \ne 0$. So $v$ and $0$ are a pair of cases: you are told the same, and the answers differ. There is always either a formula or such a pair, and nothing third.
+
+::live lin-rank/own-factor
 
 :::pause
 We looked only for *linear* maps $R$. Could a cleverer function, with squares and case distinctions, find $S(v)$ from $T(v)$ where no linear one can?
@@ -79,6 +87,8 @@ Choose only for the members $z_i$ of a *basis* of $Z$: some $v_i$ with $T(v_i) =
 
 How many plans are there? If $R$ is one, then so is $R + N$, for every linear $N : Z \to V$ with values in $\ker T$. And there are no others, since two plans differ by something that $T$ does not notice.
 
+::live lin-rank/own-factor show=reach
+
 Compare the two theorems. [Turn all arrows round][^partners], exchange the names $V$ and $Y$, and exchange "kernel" with "image" and "is contained in" with "contains". Then one theorem becomes the other. Two theorems for the price of one idea: this is called *duality*, and you will meet it again.
 
 [^partners]: ![partners]
@@ -96,6 +106,10 @@ Let $T : V \to Y$ be a linear map between vector spaces over a field, of any dim
 - $T$ is injective if and only if there is a linear map $R : Y \to V$ with $R \circ T = \mathrm{id}_V$.
 - $T$ is surjective if and only if there is a linear map $R : Y \to V$ with $T \circ R = \mathrm{id}_Y$.
 - If $V$ and $Y$ have the same finite dimension, then each of the equations $R \circ T = \mathrm{id}_V$ and $T \circ R = \mathrm{id}_Y$ implies the other.
+:::
+
+:::aloud
+$\mathrm{id}_V$ | the identity of V
 :::
 
 For the first take $S = \mathrm{id}_V$ in the first theorem: $\ker T \subseteq \{0\}$. For the second take $S = \mathrm{id}_Y$ in the second: $Y \subseteq \operatorname{im} T$. In the third part $T$ is injective or surjective by the first two, so [it is both](/read/dev.lin.dimension.equal.two-for-one). Then compose the equation with $T^{-1}$: this gives $R = T^{-1}$. Here is how the first two parts stand on the two theorems of this page.

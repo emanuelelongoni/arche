@@ -28,3 +28,50 @@
   white-space: nowrap;
   font-feature-settings: "lnum";
 }
+.page .plate .forms {
+  font-size: 1.15em;
+  font-feature-settings: "lnum";
+}
+.page .plate .forms p {
+  margin: 0;
+  padding: 7px 0;
+}
+.page .plate .forms .scrub {
+  min-width: 1.7em;
+  text-align: center;
+}
+.tab--own {
+  gap: 7px 0.7em;
+  padding: 7px 0.5em;
+  font-size: 1.12em;
+}
+.tab--own .scrub {
+  display: inline-block;
+  min-width: 1.9em;
+  padding-block: 6px;
+}
+.page .plate .steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.steps button {
+  min-height: 44px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.95em;
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.steps button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.steps button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}

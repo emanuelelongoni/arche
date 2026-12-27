@@ -3,6 +3,7 @@ id: dev.lin.pivot.lu.factorisation
 title: When is elimination a factorisation?
 status: draft
 mathematics: dev.lin.pivot.lu.factorisation/mathematics.yaml
+raised: 2026-12-27
 commission: factorisation in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can eliminate and knows determinants: how the steps of an elimination become a triangular factor,
@@ -83,6 +84,11 @@ Let $A$ be an invertible $n$ by $n$ matrix over a field, and let $\Delta_k$ be t
 - In this case $L$ and $U$ are determined by $A$, and the diagonal entries of $U$ are $\Delta_k / \Delta_{k-1}$.
 :::
 
+:::aloud
+$\Delta_k$ | delta k
+$u_{11}$ | u one one
+:::
+
 :::atom lin.pivot.lu-minors.proof | Why the test works
 Suppose that $A = LU$. The upper left block of $A$ is the product of the blocks of $L$ and $U$, so $\Delta_k = u_{11} \cdots u_{kk}$. Since $A$ is invertible, $\Delta_n \neq 0$. So no $u_{ii}$ is $0$, and no $\Delta_k$ either.
 
@@ -100,6 +106,8 @@ For which $t$ does the matrix with the rows $(1, 2, 1)$, $(2, t, 3)$, $(1, 1, 1)
 +++
 The minors are $1$, $t - 4$ and $1$. So it has one for all $t$ except $4$.
 :::
+
+::live lin-pivot/own-lu
 
 ::drills corner-blocks
 
@@ -131,6 +139,8 @@ There are two orders of the rows $(1, 0)$ and $(1, 1)$. Which of them have an LU
 +++
 Both. The top left entry is $1$ in either case, and the determinant is $1$ or $-1$. So both minors are different from $0$. One is free to choose the pivot, and in numerical work with real numbers one takes, among the entries that are still available in the column, the one with the largest absolute value, because small pivots make rounding errors grow.
 :::
+
+::live lin-pivot/own-lu show=orders
 
 ## The determinant is a by-product
 

@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { signed } from "../kit";
+import { Scrub, signed } from "../kit";
 import type { Q } from "./exact";
 import "./parts.css";
 
@@ -30,6 +30,21 @@ export function Table({ of }: { of: ReactNode[][] }) {
   );
 }
 
+/** The same with whole numbers that the reader pulls. `name` says of an entry what it is called. */
+export function OwnTable({ of, on, min = -9, max = 9, name = (i, j) => `Row ${i + 1}, column ${j + 1}`, lit }: { of: number[][]; on: (rows: number[][]) => void; min?: number; max?: number; name?: (i: number, j: number) => string; lit?: (i: number, j: number) => boolean }) {
+  return (
+    <span className="tab tab--own" style={{ "--cols": of[0].length } as React.CSSProperties}>
+      {of.map((r, i) =>
+        r.map((v, j) => (
+          <span key={`${i}${j}`} data-lit={lit?.(i, j) || undefined}>
+            <Scrub value={v} min={min} max={max} px={18} label={name(i, j)} on={(to) => on(of.map((s, k) => (k === i ? s.map((o, l) => (l === j ? to : o)) : s)))} />
+          </span>
+        )),
+      )}
+    </span>
+  );
+}
+
 /** A combination such as 2a − ½b. What has the coefficient 0 is left out, and with nothing left it is 0. A term without `v` is a number alone. */
 export function Combination({ of }: { of: { c: Q; v?: ReactNode }[] }) {
   const some = of.filter(({ c }) => c[0]);
@@ -55,6 +70,20 @@ export function Combination({ of }: { of: { c: Q; v?: ReactNode }[] }) {
 
 /** A vector by its coordinates, which stay on one line. */
 export const Triple = ({ v }: { v: number[] }) => <span className="triple">({v.map(signed).join(", ")})</span>;
+
+/** A rational vector on one line. */
+export const Vector = ({ v }: { v: Q[] }) => (
+  <span className="triple">
+    (
+    {v.map((x, i) => (
+      <Fragment key={i}>
+        {i > 0 && ", "}
+        <Ratio v={x} />
+      </Fragment>
+    ))}
+    )
+  </span>
+);
 
 /** a, b and c. */
 export const and = (o: ReactNode[]) =>

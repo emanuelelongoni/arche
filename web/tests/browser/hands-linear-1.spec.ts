@@ -188,3 +188,77 @@ test("lamps with neighbours, a bakery, and a basket in other units", async ({ pa
   await copy.getByRole("group", { name: "Unit for flour" }).getByRole("button", { name: "gram", exact: true }).click();
   await expect(copy).toContainText("1\u202f000\u202f000 times as high for flour and the same for sugar");
 });
+
+test("a formula or two cases that look alike, and machines that reach an order or not", async ({ page }) => {
+  await open(page, "dev.lin.rank.factor.from-what-you-know");
+  const told = plates(page, "Asked, number at x");
+  await expect(told).toContainText("There is a formula.");
+  await told.getByRole("button", { name: "x + y + z" }).click();
+  await expect(told).toContainText("(1, −1, 1)");
+  const made = plates(page, "Machine 1, number 1");
+  await step(page, made, "Machine 3, number 1", ["ArrowLeft"]);
+  await expect(made).toContainText("It cannot be made.");
+});
+
+test("square parts of a matrix, and steps that keep the rank", async ({ page }) => {
+  await open(page, "dev.lin.rank.minors.root-in-the-answer");
+  const parts = plates(page, "Row 1, column 1");
+  await expect(parts).toContainText("This alone says nothing.");
+  await parts.getByRole("button", { name: "row 2" }).click();
+  await expect(parts).toContainText("This part is not square.");
+  await parts.getByRole("button", { name: "row 3" }).click();
+  await expect(parts).toContainText("So the rank is at least 2.");
+  await open(page, "dev.lin.rank.normal.sixteen-matrices");
+  const coins = page.locator(".plate", { hasText: "Take steps" });
+  await coins.getByRole("button", { name: "exchange rows 1 and 2" }).click();
+  await coins.getByRole("button", { name: "add row 1 to row 2" }).click();
+  await coins.getByRole("button", { name: "add column 1 to column 2" }).click();
+  await expect(coins).toContainText("This is the simplest one of its class");
+  await coins.getByRole("button", { name: "Row 2, column 2: 1" }).click();
+  await expect(coins).toContainText("Rank 1.");
+});
+
+test("the number of solutions, over the rational numbers and with remainders", async ({ page }) => {
+  await open(page, "dev.lin.systems.how-many-solutions");
+  const own = plates(page, "Right side 3");
+  await step(page, own.nth(0), "Right side 3", ["ArrowRight"]);
+  await expect(own.nth(0)).toContainText("Take the first + the second − the third. On the left everything cancels, and it says 0 = −1.");
+  await own.nth(1).getByRole("button", { name: "by 3" }).click();
+  await expect(own.nth(1)).toContainText("Of the 27 right sides, 9 have solutions, and each of these has 3.");
+});
+
+test("a table that cannot be, and three lines without a common point", async ({ page }) => {
+  await open(page, "dev.lin.systems.obstruction.no-solution");
+  const table = plates(page, "Sum of row 1");
+  await expect(table).toContainText("There is no such table.");
+  await step(page, table, "Sum of row 3", ["ArrowRight"]);
+  await expect(table).toContainText("Both ask for 10.");
+  const lines = plates(page, "Equation 1, right side");
+  await lines.getByRole("button", { name: "4, 0, 8" }).click();
+  await expect(lines).toContainText("It is (2, 2).");
+});
+
+test("two factors, or another order of the rows", async ({ page }) => {
+  await open(page, "dev.lin.pivot.lu.factorisation");
+  const own = plates(page, "Row 1, column 1");
+  await own.getByRole("button", { name: "a pivot turns 0" }).click();
+  await expect(own).toContainText("It stops at the second pivot: it is 0.");
+  const orders = page.locator(".plate", { hasText: "Your matrix is still here" });
+  await expect(orders).toContainText("4 of the 6 orders work");
+  await orders.getByRole("button", { name: "1, 3, 2" }).click();
+  await expect(orders).toContainText("Here are the two factors.");
+});
+
+test("own steps on two rows end at the reduced matrix", async ({ page }) => {
+  await open(page, "dev.lin.pivot.unique.same-form");
+  const road = plates(page, "Row 1, column 1");
+  await road.getByRole("button", { name: "a gap" }).click();
+  await step(page, road, "The number, above", ["ArrowRight"]);
+  await road.getByRole("button", { name: /row 1 to row 2/ }).click();
+  await expect(road).toContainText("1 step so far");
+  await step(page, road, "The number, above", ["ArrowLeft"]);
+  await road.getByRole("button", { name: /row 2 to row 1/ }).click();
+  await expect(road).toContainText("You are there, after 2 steps.");
+  const own = plates(page, "Times the first row");
+  await expect(own).toContainText("It begins at place 3.");
+});

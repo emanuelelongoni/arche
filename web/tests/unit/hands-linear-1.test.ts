@@ -14,6 +14,11 @@ import { SQUARE, after, buttons, plan } from "../../components/study/hands/lin-d
 import { area, curve, hidden, places, weights } from "../../components/study/hands/lin-dual/weights.ts";
 import { MAPS, diagonal, square, tableIn } from "../../components/study/hands/lin-bases/tables.ts";
 import { CORNERS, groups, inner, plane, type V3 as W3 } from "../../components/study/hands/lin-spaces/cube.ts";
+import { add, many, rankOf, swap, turned } from "../../components/study/hands/lin-rank/coins.ts";
+import { det, good as nonzero, part, size } from "../../components/study/hands/lin-rank/minors.ts";
+import { fill } from "../../components/study/hands/lin-systems/margins.ts";
+import { ORDERS, lu, minors } from "../../components/study/hands/lin-pivot/lu.ts";
+import { end, exact, exchange, plus, same, times as scaled } from "../../components/study/hands/lin-pivot/road.ts";
 import { hours } from "../../components/study/hands/lin-spaces/hours.ts";
 import { PRIMES, byPowers, good, parts, period, powers, sum } from "../../components/study/hands/lin-spaces/lists.ts";
 import { reach, state, type Net } from "../../components/study/hands/lin-spaces/network.ts";
@@ -302,4 +307,102 @@ test("the hall: a shortest plan, or lamps that speak against it; all on is alway
   }
   assert.deepEqual(plan(SQUARE, Array(9).fill(1)).x, [1, 0, 1, 0, 1, 0, 1, 0, 1]);
   assert.deepEqual(copied(2, 1000), { amount: 2000, perKilo: 2000000, back: 2 });
+});
+
+const threeByThree = (from: number[], every = 1) =>
+  all(9, from)
+    .filter((_, i) => i % every === 0)
+    .map((l) => [l.slice(0, 3), l.slice(3, 6), l.slice(6)]);
+
+test("the largest square part with a determinant other than 0 has the size of the rank", () => {
+  assert.equal(det([]), 1);
+  assert.equal(det([[2, 1, 1], [4, 3, 3], [8, 7, 9]]), 4);
+  for (const a of threeByThree([-1, 0, 2], 7)) {
+    const r = rank(QQ, a.map((s) => s.map((n) => q(n))));
+    assert.equal(size(a), r);
+    for (const k of [0, 1, 2, 3]) assert.equal(nonzero(a, k).length > 0, k <= r);
+    for (const { rows, cols } of nonzero(a, 2)) assert.notEqual(det(part(a, rows, cols)), 0);
+  }
+});
+
+test("tables of zeros and ones: how many have each rank, and which are met by steps", () => {
+  for (const n of [2, 3]) {
+    const tables = all(n * n, [0, 1]).map((l) => upTo(n).map((i) => l.slice(i * n, i * n + n)));
+    for (const r of upTo(n + 1)) assert.equal(tables.filter((a) => rankOf(a) === r).length, many(n, r));
+    const classes = new Set<string>();
+    const met = new Set<string>();
+    for (const a of tables) {
+      if (met.has(a.join(";"))) continue;
+      const here = [a];
+      met.add(a.join(";"));
+      for (const b of here)
+        for (const f of [(x: number[][]) => add(x, 0, 1), (x: number[][]) => add(x, n - 1, 0), (x: number[][]) => swap(x, 0, 1), (x: number[][]) => swap(x, 0, n - 1)])
+          for (const c of [f(b), turned(f(turned(b)))])
+            if (!met.has(c.join(";"))) {
+              met.add(c.join(";"));
+              here.push(c);
+            }
+      assert.ok(here.every((b) => rankOf(b) === rankOf(a)));
+      assert.equal(here.length, many(n, rankOf(a)));
+      classes.add(a.join(";"));
+    }
+    assert.equal(classes.size, n + 1);
+  }
+});
+
+test("a table with given sums: the corner is asked for twice", () => {
+  for (const own of all(4, [-3, 0, 5]))
+    for (const [r, c] of [[[6, 15, 24], [12, 15, 19]], [[6, 15, 24], [12, 15, 18]], [[-2, 7, 0], [1, 1, 9]]]) {
+      const { table, byRow, byColumn } = fill(own, r, c);
+      assert.equal(byRow - byColumn, r[0] + r[1] + r[2] - c[0] - c[1] - c[2]);
+      table.forEach((s, i) => assert.equal(s[0] + s[1] + s[2], r[i]));
+      for (const j of [0, 1]) assert.equal(table[0][j] + table[1][j] + table[2][j], c[j]);
+    }
+});
+
+test("three equations: the contradiction uses as few of them as the tool says", () => {
+  for (const flat of all(9, [-1, 0, 1]).filter((_, i) => i % 5 === 0)) {
+    const e = [flat.slice(0, 3), flat.slice(3, 6), flat.slice(6)];
+    const A = e.map((r) => r.slice(0, 2).map((n) => q(n)));
+    const { witness } = solve(QQ, A, e.map((r) => q(r[2])));
+    if (!witness) continue;
+    const used = upTo(3).filter((i) => witness[i][0]);
+    if (used.length === 3) assert.equal(rank(QQ, A), 2);
+    if (used.length === 2) {
+      const [a, b] = used.map((i) => e[i]);
+      assert.ok(a[0] * b[1] === a[1] * b[0]);
+      assert.ok((a[0] || a[1]) && (b[0] || b[1]));
+    }
+    if (used.length === 1) assert.ok(!e[used[0]][0] && !e[used[0]][1] && e[used[0]][2]);
+  }
+});
+
+test("two triangular factors: exactly if no corner determinant is 0, and some order of the rows always works", () => {
+  for (const a of threeByThree([-1, 0, 2], 5)) {
+    const { L, U, stop } = lu(a);
+    const m = minors(a);
+    if (stop === undefined) {
+      assert.deepEqual(times(QQ, L, U).map((r) => r.map(num)), a);
+      if (m[2]) m.forEach((d, k) => assert.ok(Math.abs(num(U[k][k]) - d / (k ? m[k - 1] : 1)) < 1e-9));
+    }
+    if (m[2]) {
+      assert.equal(stop === undefined, m.every((d) => d));
+      if (stop !== undefined) assert.equal(m.findIndex((d) => !d), stop);
+      assert.ok(ORDERS.some((o) => lu(o.map((i) => a[i])).stop === undefined));
+    }
+  }
+});
+
+test("no step moves the end of the road", () => {
+  for (const flat of all(6, [-1, 0, 2])) {
+    const a = exact([flat.slice(0, 3), flat.slice(3)]);
+    const { R, pivots } = end(a);
+    for (const b of [plus(a, 0, 1, q(-3, 2)), plus(a, 1, 0, q(5)), scaled(a, 0, q(-1, 7)), scaled(a, 1, q(4)), exchange(a)]) assert.ok(same(end(b).R, R));
+    for (const c of all(2, [-2, 0, 3])) {
+      const v = upTo(3).map((j) => num(R[0][j]) * c[0] + num(R[1][j]) * c[1]);
+      const first = v.findIndex((n) => n);
+      if (first >= 0) assert.ok(pivots.includes(first));
+      pivots.forEach((p, i) => assert.equal(v[p] - c[i], 0));
+    }
+  }
 });

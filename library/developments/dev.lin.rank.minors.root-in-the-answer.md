@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-rank-seen-without-choosing" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.minors.root-in-the-answer/checks/
 mathematics: dev.lin.rank.minors.root-in-the-answer/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -96,6 +97,8 @@ For example, let
 $$A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 1 & 1 \end{pmatrix} .$$
 
 The second row is twice the first. So the determinant is $0$, and the rank is at most $2$. The part from the first two rows and the first two columns has the determinant $4 - 4 = 0$. This alone says nothing. But the rows $1, 3$ and the columns $1, 2$ give $1 - 2 = -1$. So the rank is $2$.
+
+::live lin-rank/own-parts
 
 Now look at the theorem about larger fields again. The determinants of the parts are calculated from the entries. They are the same elements, whether one thinks of them in $K$ or in $L$, and $0$ is $0$. So the rank is the same. *This is the whole second proof.*
 

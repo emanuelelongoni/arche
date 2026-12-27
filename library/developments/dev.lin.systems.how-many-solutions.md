@@ -5,6 +5,7 @@ status: draft
 commission: reading 5 in docs/vision/maps/iteration-1.md
 checks: dev.lin.systems.how-many-solutions/checks/
 mathematics: dev.lin.systems.how-many-solutions/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: lin.pivot.product, capability: apply}
   - {atom: lin.pivot.invertible, capability: read}
@@ -55,6 +56,8 @@ Let $Av_0 = b$. Then the solutions of $Av = b$ are exactly the columns $v_0 + k$
 
 A system therefore has no solution, or as many as $N$ has elements. The set $N$ does not depend on $b$.
 
+::live lin-systems/own-system
+
 :::note
 ![shift]
 The solutions of $x - 2y = 0$ are a line $N$ through $0$. The solutions of $x - 2y = 3$ are the same line, moved by one of them, $v$. Each arrow is a copy of $v$.
@@ -90,6 +93,10 @@ Here the solutions are a line, and over $\mathbb{F}_p$ [a line has only $p$ poin
 
 [^line]: ![line]
   All pairs $(x, y)$ over $\mathbb{F}_5$. The five filled ones solve $x + 2y = 1$.
+
+:::aloud
+$\mathbb{F}_p$ | F p, or: the field with p elements
+:::
 
 So exactly two is possible after all. It happens when the solutions form a line, and the line has only two points.
 
@@ -185,6 +192,8 @@ Take any matrix over a field with $q$ elements, and choose the right side at ran
 +++
 Each of the $q^n$ columns $v$ solves exactly one system, the one with the right side $Av$. So [the average is $q^n / q^m = q^{n-m}$](/atom/lin.systems.average-solutions), whatever the matrix is. With as many equations as unknowns it is $1$.
 :::
+
+::live lin-systems/own-system show=all
 
 ::drills count
 

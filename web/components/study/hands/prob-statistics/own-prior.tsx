@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { dec } from "../numbers";
 import { last } from "../prob-evidence/table";
-import { Say, round } from "../prob-shared/parts";
+import { Say, about, round } from "../prob-shared/parts";
 import { after, before, listed, mean, type Shape } from "./prior";
 
 const SHAPES: Shape[] = ["even", "falling"];
@@ -38,19 +38,19 @@ export default function OwnPrior() {
             </text>
           ))}
         </svg>
-        <Say tall={10.7} narrow={14}>
+        <Say tall={10.7} narrow={15.4}>
           {now ? (
             <>
               <p className="big">
-                {possible === 1 ? `The box holds ${to} tickets.` : `On average ${dec(mean(old), 1)} before, and ${dec(mean(now), 1)} after.`}
+                {possible === 1 ? `The box holds ${to} tickets.` : `On average ${about(mean(old), 1)} before, and ${about(mean(now), 1)} after.`}
               </p>
               <p>
                 {possible === 1
                   ? "It is the only size that this printer makes and that can hold your ticket."
                   : last(m) >= to
                     ? `All sizes from ${Math.max(from, m)} to ${to} are still possible, and they all lie in the confidence list from ${m} to ${last(m)}. So the chance that N is in the list is 1.`
-                    : from > last(m) ? `The confidence list from ${m} to ${last(m)} contains no size of this printer. So the chance that N is in the list is 0.` : `The size lies in the confidence list from ${m} to ${last(m)} with the chance ${dec(listed(now, m), 3)}.`}{" "}
-                {gone > 0 && possible > 1 ? `The draw has excluded sizes that had the weight ${dec(gone)} together.` : ""}
+                    : from > last(m) ? `The confidence list from ${m} to ${last(m)} contains no size of this printer. So the chance that N is in the list is 0.` : `The size lies in the confidence list from ${m} to ${last(m)} with the chance ${listed(now, m) > 0.9995 ? "above 0.999" : about(listed(now, m), 3)}.`}{" "}
+                {gone > 0 && possible > 1 ? `The draw has excluded sizes that had the weight ${about(gone)} together.` : ""}
               </p>
             </>
           ) : (

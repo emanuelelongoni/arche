@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { dec } from "../numbers";
-import { Pieces, Say } from "../prob-shared/parts";
+import { Pieces, Say, about } from "../prob-shared/parts";
 import { errors } from "./truth";
 
 const GIVEN = [
@@ -35,7 +35,7 @@ export default function OwnTruth() {
         />
         <Say tall={7.7} narrow={7.7}>
           <p className="big">
-            {a === 0 ? "You report the results as they are: 3." : Math.abs(saves) < 1e-9 ? "The total is 3, as without a correction." : saves > 0 ? `The total falls from 3 to ${saves < 0.005 ? "a little less" : dec(total)}.` : `The total rises from 3 to ${dec(total)}.`}
+            {a === 0 ? "You report the results as they are: 3." : Math.abs(saves) < 1e-9 ? "The total is 3, as without a correction." : saves > 0 ? `The total falls from 3 to ${saves < 0.005 ? "a little less" : about(total)}.` : `The total rises from 3 to ${about(total)}.`}
           </p>
           <p>
             {a === 0 ? "Each of the three has the mean squared error 1." : a > 2 ? "With a above 2 the correction is too large for every true value." : a === 2 ? "With a = 2 nothing is gained and nothing is lost in total, whatever the true numbers are." : worse.length ? `The ${worse.join(" and the ")} would have been estimated better alone.` : "Here each of the three gains."}

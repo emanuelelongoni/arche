@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { Choose, Grip, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { Say, graph, round } from "../prob-shared/parts";
+import { Say, about, equals, graph, round } from "../prob-shared/parts";
 import { PLACES, asFar, beyond3, compare, height, rest, slope, slopes } from "./points";
 
 const own = kept<{ y: number[]; degree: number }>({ y: [1, 3, 2, 5, 4], degree: 1 });
@@ -24,11 +24,11 @@ function Fit({ y, degree }: { y: number[]; degree: number }) {
   return (
     <>
       <p className="big">
-        {r ? `It misses your points by ${dec(r)}.` : "It meets all your points."} Above 3 it says {dec(at3, 1)}.
+        {r ? `It misses your points by ${about(r)}.` : "It meets all your points."} Above 3 it says {about(at3, 1)}.
       </p>
       <p>
-        Sums of squares, from the horizontal line to degree 4: {[0, 1, 2, 3, 4].map((k) => dec(rest(y, k))).join(", ")}.{" "}
-        {!rest(y, 0) ? "Nothing is left to gain." : !rest(y, 1) ? "The points lie on a line, and the further terms are 0." : degree > 1 && Math.abs(at3 - line) > 6 ? `The sloping line says ${dec(line, 1)} above 3. The higher terms helped at the five places, and here they lead far away.` : "None of them is larger than the one before."}
+        Sums of squares, rounded, from the horizontal line to degree 4: {[0, 1, 2, 3, 4].map((k) => dec(rest(y, k))).join(", ")}.{" "}
+        {!rest(y, 0) ? "Nothing is left to gain." : !rest(y, 1) ? "The points lie on a line, and the further terms are 0." : degree > 1 && Math.abs(at3 - line) > 6 ? `The sloping line says ${about(line, 1)} above 3. The higher terms helped at the five places, and here they lead far away.` : "None of them is larger than the one before."}
       </p>
     </>
   );
@@ -55,10 +55,10 @@ function Quotient({ y, degree }: { y: number[]; degree: number }) {
   return (
     <>
       <p className="big">
-        <i>F</i> = {dec(c.gain / d, below < 1 ? 3 : 2)} : {dec(below, below < 0.1 ? 4 : below < 1 ? 3 : 2)} = {dec(c.F, c.F < 10 ? 2 : c.F < 100 ? 1 : 0)}
+        <i>F</i> ≈ {dec(c.gain / d, below < 1 ? 3 : 2)} : {dec(below, below < 0.1 ? 4 : below < 1 ? 3 : 2)} ≈ {dec(c.F, c.F < 10 ? 2 : c.F < 100 ? 1 : 0)}
       </p>
       <p>
-        First the gain for {d === 1 ? "the one new dimension" : `each of ${d} new dimensions`}, then the rest for {4 - d === 1 ? "the one dimension that remains" : `each of ${4 - d} dimensions that remain`}. If the true heights are all equal and the errors are independent and normal with one variance, <i>F</i> is at least so large with the chance {c.chance < 0.001 ? "below 0.001" : dec(c.chance, 3)}.{" "}
+        First the gain for {d === 1 ? "the one new dimension" : `each of ${d} new dimensions`}, then the rest for {4 - d === 1 ? "the one dimension that remains" : `each of ${4 - d} dimensions that remain`}. If the true heights are all equal and the errors are independent and normal with one variance, <i>F</i> is at least so large with the chance {c.chance < 0.001 ? "below 0.001" : about(c.chance, 3)}.{" "}
         {c.chance <= 0.05 ? "By the usual habit you would reject the horizontal line." : "By the usual habit this is not rare enough."} {d === 3 ? "Only one dimension measures the noise, so F must be very large before it is rare." : ""}
       </p>
     </>
@@ -71,14 +71,14 @@ function Orders({ y }: { y: number[] }) {
   return (
     <>
       <p className="big">
-        {n === 120 ? "All 120" : `${n} of the 120`} orders have a slope at least as far from 0 as yours: {dec(n / 120)}.
+        {n === 120 ? "All 120" : `${n} of the 120`} orders have a slope at least as far from 0 as yours: {about(n / 120)}.
       </p>
       <p>
         {!rest(y, 0)
           ? "All heights are equal, so every order gives the slope 0. The count says nothing."
           : normal === null
             ? "The test with normal errors has no residual to divide by. The count needs none."
-            : `With normal errors the t law gives ${normal < 0.001 ? "less than 0.001" : dec(normal, 3)} for the same slope of ${dec(slope(y))}.`}{" "}
+            : `With normal errors the t law gives ${normal < 0.001 ? "less than 0.001" : about(normal, 3)} for the same slope of ${dec(slope(y))}, if the true line is horizontal.`}{" "}
         {n <= 2 && "Fewer than two are not possible: an order and the same order turned round lie equally far from 0."}
       </p>
     </>
@@ -92,10 +92,10 @@ function Slope({ y }: { y: number[] }) {
   return r ? (
     <>
       <p className="big">
-        {dec(b)} ± {dec(wide)}: from {dec(b - wide)} to {dec(b + wide)}
+        About {dec(b)} ± {dec(wide)}: from {dec(b - wide)} to {dec(b + wide)}
       </p>
       <p>
-        Your points miss their line by {dec(r)} in all, so <i>s</i>² = {dec(r / 3)} and <i>s</i> = {dec(s)}. {Math.abs(b) < wide ? "The interval contains 0. So the points could come from a horizontal line." : "The interval does not contain 0."} If you had known beforehand that <i>σ</i> is {dec(s)}, you would have taken ± {dec((1.96 * s) / Math.sqrt(10))}.
+        Your points miss their line by {about(r)} in all, so <i>s</i>² {equals(r / 3)} and <i>s</i> {equals(s)}. {Math.abs(b) < wide ? "The interval contains 0. So the points could come from a horizontal line." : "The interval does not contain 0."} If you had known beforehand that <i>σ</i> is this number, you would have taken about ± {dec((1.96 * s) / Math.sqrt(10))}.
       </p>
     </>
   ) : (

@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { dec } from "../numbers";
 import "./prob.css";
 
 /** The words beside a drawing: they keep their height while they change. `narrow` is how tall they may become in the slim column of a tablet. */
@@ -62,3 +63,11 @@ export function Pieces({ rows, full }: { rows: { name: ReactNode; parts: number[
     </div>
   );
 }
+
+const exact = (x: number, places: number) => Math.abs(x * 10 ** places - Math.round(x * 10 ** places)) < 1e-6;
+
+/** A number, with "about" where it is rounded. */
+export const about = (x: number, places = 2) => `${exact(x, places) ? "" : "about "}${dec(x, places)}`;
+
+/** The same after a sign in a formula: "= 1.2" or "≈ 1.10". */
+export const equals = (x: number, places = 2) => `${exact(x, places) ? "=" : "≈"} ${dec(x, places)}`;

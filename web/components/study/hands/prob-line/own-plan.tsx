@@ -149,7 +149,7 @@ function Shortest({ plan }: { plan: Plan }) {
           )}
         </p>
       ) : (
-        <p>Here nothing can be chosen. As many results as unknown numbers leave one unbiased list for each stone.</p>
+        <p>Here nothing can be chosen. Two results and two unknown weights leave one unbiased list for each stone, since both weights can be found.</p>
       )}
     </>
   );

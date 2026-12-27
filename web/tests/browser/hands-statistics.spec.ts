@@ -28,7 +28,7 @@ test("the five heights are the same in three parts", async ({ page }) => {
   await open(page, read("line.nested.five-points"));
   const plates = page.locator(".plate", { has: page.getByRole("slider", { name: "Height above 0" }) });
   await expect(plates).toHaveCount(3);
-  await expect(plates.nth(1)).toContainText("F = 6.40 : 1.20 = 5.33");
+  await expect(plates.nth(1)).toContainText("F ≈ 6.40 : 1.20 ≈ 5.33");
   await expect(plates.nth(2)).toContainText("16 of the 120 orders");
   await plates.nth(0).getByRole("button", { name: "degree 4" }).click();
   await expect(plates.nth(0)).toContainText("Above 3 it says −24.0.");
@@ -98,7 +98,7 @@ test("a pupil is moved to the other answer, and a study loses a cell", async ({ 
   await expect(plate).toContainText("All with more than 3.5 hours passed");
   await open(page, read("families.two-classes.half-are-ill"));
   const study = page.locator(".plate", { has: page.locator(".pb-table") });
-  await expect(study).toContainText("is 1.17, and not 3.5.");
+  await expect(study).toContainText("is about 1.17, and not 3.5.");
   await study.getByRole("button", { name: "two errors that cancel" }).click();
   await expect(study).toContainText("is 3.50, as in the country.");
 });
@@ -130,7 +130,7 @@ test("more observations, a duel between equal coins, and three numbers", async (
   await expect(duel).toContainText("There is no duel.");
   await open(page, read("statistics.stein-paradox.cat-bridge-book"));
   const three = page.locator(".plate", { has: page.getByRole("slider", { name: "The factor a" }) });
-  await expect(three).toContainText("The total falls from 3 to 2.87.");
+  await expect(three).toContainText("The total falls from 3 to about 2.87.");
   await three.getByRole("button", { name: "all at 0" }).click();
   await expect(three).toContainText("The total falls from 3 to 2.00.");
 });

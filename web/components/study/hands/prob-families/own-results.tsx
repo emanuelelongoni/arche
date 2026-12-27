@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
-import { Say, graph, round } from "../prob-shared/parts";
+import { Say, about, graph, round } from "../prob-shared/parts";
 import { answer, logChance, sigma, type Pupil } from "./sigma";
 
 const pupils = (hours: number[], results: string): Pupil[] => hours.map((h, i) => ({ hours: h, passed: results[i] === "p" }));
@@ -16,9 +16,6 @@ const GIVEN = [
 ];
 const [X, Y] = [(h: number) => 45 + h * 64, (c: number) => 270 - c * 210];
 const key = (all: Pupil[]) => all.map((p) => `${p.hours}${+p.passed}`).join();
-
-/** A number, with "about" where it is rounded. */
-const about = (x: number, places = 2) => `${Math.abs(x * 10 ** places - Math.round(x * 10 ** places)) < 1e-6 ? "" : "about "}${dec(x, places)}`;
 
 function Said({ all }: { all: Pupil[] }) {
   const a = answer(all);

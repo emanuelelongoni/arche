@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
-import { Say, graph, round } from "../prob-shared/parts";
+import { Say, about, equals, graph, round } from "../prob-shared/parts";
 import { spread } from "./points";
 
 const GIVEN = [
@@ -52,18 +52,18 @@ export default function OwnPlaces() {
           {S ? (
             <>
               <p className="big">
-                The slope has the variance {dec(1 / S)} <i>σ</i>².
+                The slope has the variance {about(1 / S)} <i>σ</i>².
               </p>
               <p>
-                <i>S</i> = {dec(S)}. The line is surest above {dec(mean)}, where the variance of its height is ¼ <i>σ</i>².{" "}
-                {middle ? (S > 3 ? "No four places give less than 0.25 for the slope." : seen <= 0.5 ? "The places lie close together, and outside them the line is hardly known." : "Farther apart is better.") : at.filter((x) => x > 0).length === 2 ? "This is the least that four places allow. But nothing was measured in between, and you would not see it if the heights bent." : "Two at each end would be better still."}
+                <i>S</i> {equals(S)}. The line is surest above {about(mean)}, where the variance of its height is ¼ <i>σ</i>².{" "}
+                {middle ? (S > 3 ? "No four places between −1 and 1 give less than 0.25." : seen <= 0.5 ? "The places lie close together, and outside them the line is hardly known." : "Farther apart is better.") : at.filter((x) => x > 0).length === 2 ? "This is the least that four places allow. But nothing was measured in between, and you would not see it if the heights bent." : "Two at each end would be better still."}
               </p>
             </>
           ) : (
             <>
               <p className="big">No slope at all.</p>
               <p>
-                <i>S</i> = 0. The height above {dec(mean, 1)} is known with the variance ¼ <i>σ</i>², and every slope fits equally well.
+                <i>S</i> = 0. The height above {about(mean, 1)} is known with the variance ¼ <i>σ</i>², and every slope fits equally well.
               </p>
             </>
           )}

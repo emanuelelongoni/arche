@@ -2,7 +2,7 @@
 
 import { Choose, Scrub, kept } from "../kit";
 import { dec } from "../numbers";
-import { Pieces, Say, graph } from "../prob-shared/parts";
+import { Pieces, Say, about, graph } from "../prob-shared/parts";
 import { averaged, judge, type Rule } from "./rule";
 
 const own = kept<{ rule: Rule; N: number }>({ rule: { u: 0.5, v: 1, w: 0 }, N: 40 });
@@ -20,6 +20,7 @@ const exact = (x: number) => String(Math.round(x * 1e4) / 1e4);
 /** The rule after averaging, in words. */
 const inWords = ({ u, w }: { u: number; w: number }) => (u ? `${u === 1 ? "" : `${exact(u)} times `}the largest ticket${w ? `, ${w < 0 ? "minus" : "plus"}\u00a0${Math.abs(w)}` : ""}` : `the fixed number ${w}`);
 const amount = (x: number) => (x >= 100 ? dec(x, 0) : dec(x, 1));
+const amounts = (x: number) => about(x, x >= 100 ? 0 : 1);
 
 function Error({ rule, N }: { rule: Rule; N: number }) {
   const [was, now] = [judge(rule, N), judge(averaged(rule), N)];
@@ -43,11 +44,11 @@ function Error({ rule, N }: { rule: Rule; N: number }) {
       </div>
       <Say tall={12.2} narrow={18.5}>
         <p className="big">
-          Mean squared error {amount(was.error)}
-          {rule.v ? `, and averaged ${amount(now.error)}` : ""}.
+          Mean squared error {amounts(was.error)}
+          {rule.v ? `, and averaged ${amounts(now.error)}` : ""}.
         </p>
         <p>
-          {Math.abs(was.bias) < 1e-9 ? "For this box your rule is right on average. " : `For this box your rule is ${dec(Math.abs(was.bias), 1)} too ${was.bias > 0 ? "large" : "small"} on average. `}
+          {Math.abs(was.bias) < 1e-9 ? "For this box your rule is right on average. " : `For this box your rule is ${about(Math.abs(was.bias), 1)} too ${was.bias > 0 ? "large" : "small"} on average. `}
           {N === 4
             ? "All four tickets are drawn, so every draw is the same, and there is no variance."
             : !rule.v
@@ -93,10 +94,10 @@ function Everywhere({ rule, N }: { rule: Rule; N: number }) {
           quotient of the errors
         </text>
       </svg>
-      <Say tall={13.7} narrow={20}>
+      <Say tall={15.1} narrow={21.4}>
         <p className="big">{same ? "Averaged, yours is the unbiased rule itself." : !wins.length ? "Averaged, your rule is nowhere better than the unbiased one." : wins.length === SIZES.length ? "Averaged, your rule is better for all these boxes." : `Averaged, your rule is better for N from ${spans(wins)}.`}</p>
         <p>
-          The green curve divides the mean squared error of your rule after averaging by that of the unbiased rule, <span style={{ whiteSpace: "nowrap" }}>1.25 times</span> the largest ticket minus&nbsp;1. Yours is now {inWords(mine)}. For {N} tickets the roots of the two errors are {dec(root(mine, N), 1)} and {dec(root(UNBIASED, N), 1)}.
+          The green curve divides the mean squared error of your rule after averaging by that of the unbiased rule, <span style={{ whiteSpace: "nowrap" }}>1.25 times</span> the largest ticket minus&nbsp;1. Yours is now {inWords(mine)}. For {N} tickets the roots of the two errors are {about(root(mine, N), 1)} and {about(root(UNBIASED, N), 1)}.
         </p>
       </Say>
     </div>

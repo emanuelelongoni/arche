@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Scrub } from "../kit";
 import { dec } from "../numbers";
-import { Say, round } from "../prob-shared/parts";
+import { Say, about, equals, round } from "../prob-shared/parts";
 import { heads, rho, wrongWins } from "./duel-odds";
 
-const small = (x: number) => (x > 0 && x < 0.0005 ? "less than 0.0005" : dec(x, 3));
+const small = (x: number) => (x > 0 && x < 0.0005 ? "less than 0.0005" : about(x, 3));
 
 /** Two coins: how often the wrong one explains the tosses at least as well as the true one, and the bound. */
 export default function Duel() {
@@ -56,8 +56,8 @@ export default function Duel() {
                 This happens for {q > p ? (from === n ? `${n} heads only` : `${from} heads or more`) : (() => {
                   const last = all.filter((h) => h.wrong).length - 1;
                   return last ? `${last} heads or fewer` : "0 heads only";
-                })()}, the bars in the other colour. Here <i>ρ</i> = {dec(r, 3)}, and the bound <i>ρⁿ</i> is {small(r ** n)}.{" "}
-                {r ** n > 0.3 && n > 1 ? "The two laws are close, and so few tosses do not decide between them." : ""}
+                })()}, the bars in the other colour. Here <i>ρ</i> {equals(r, 3)}, and the bound <i>ρⁿ</i> is {small(r ** n)}.{" "}
+                {r ** n > 0.3 && n > 1 ? "So few tosses do not yet decide well between these two laws." : ""}
               </p>
             </>
           )}

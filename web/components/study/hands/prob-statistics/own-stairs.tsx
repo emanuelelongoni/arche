@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose } from "../kit";
 import { dec } from "../numbers";
-import { Say, round } from "../prob-shared/parts";
+import { Say, about, round } from "../prob-shared/parts";
 import { F, farthest, observe, type Law } from "./stairs";
 
 const LAWS: Law[] = ["even", "die"];
@@ -47,13 +47,13 @@ export default function OwnStairs() {
           ))}
         </svg>
         <div>
-          <Say tall={12.2} narrow={18.5}>
+          <Say tall={13.6} narrow={19.9}>
             <p className="big">
-              {n} observations: the greatest distance is {dec(far.d, 3)}.
+              {n} observations: the greatest distance is {about(far.d, 3)}.
             </p>
             <p>
-              It is found {far.below ? "just before" : "at"} {dec(far.at, law === "even" ? 2 : 0)}, where the share of the observations is {dec(share, 3)} and the chance is {dec(F(law, far.at), 3)}.{" "}
-              {was === null ? "" : far.d > was + 5e-4 ? `Before it was ${dec(was, 3)}. More observations can also bring bad luck, and the theorem speaks only about the end.` : `Before it was ${dec(was, 3)}.`}
+              It is found {far.below ? "just before" : "at"} {dec(far.at, law === "even" ? 2 : 0)}, where the share of the observations is {about(share, 3)} and the chance is {about(F(law, far.at), 3)}.{" "}
+              {was === null ? "" : far.d > was + 5e-4 ? `Before it was ${about(was, 3)}. More observations can also bring bad luck, and the theorem speaks only about the end.` : `Before it was ${about(was, 3)}.`}
               {n >= MOST ? " Here the drawing ends." : ""}
             </p>
           </Say>

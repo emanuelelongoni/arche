@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { dec } from "../numbers";
-import { Say } from "../prob-shared/parts";
+import { Say, about } from "../prob-shared/parts";
 import { quotient, repaired, seen, type Shares } from "./study";
 
 const GIVEN: { name: string; s: Shares }[] = [
@@ -26,7 +26,7 @@ export default function OwnStudy() {
   return (
     <>
       <p>
-        You plan the study. Of the ill you ask {part(0, "Per cent of the ill with dust")} per cent of those with dust and {part(1, "Per cent of the ill without dust")} per cent of those without. Of each 9999 healthy persons you ask {part(2, "Of 9999 healthy persons with dust")} with dust and {part(3, "Of 9999 healthy persons without dust")} without.
+        You plan the study. Of the ill you ask {part(0, "Per cent of the ill with dust")} per cent of those with dust and {part(1, "Per cent of the ill without dust")} per cent of those without. Of every 9999 healthy persons with dust you ask {part(2, "Of 9999 healthy persons with dust")}, and of every 9999 healthy persons without dust {part(3, "Of 9999 healthy persons without dust")}.
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.s.join() === s.join())} on={(i) => put(GIVEN[i].s)} label="A study to begin with" />
       <div className="duo">
@@ -47,7 +47,7 @@ export default function OwnStudy() {
           </div>
           <p className="lab">These are the numbers that one expects on average. In the country the odds are 60 : 299970 and 40 : 699930, and their quotient is exactly 3.5.</p>
         </div>
-        <Say tall={9.2} narrow={12.5}>
+        <Say tall={9.2} narrow={13.9}>
           {q === null ? (
             <>
               <p className="big">One cell is empty, and no quotient is left.</p>
@@ -56,7 +56,7 @@ export default function OwnStudy() {
           ) : (
             <>
               <p className="big">
-                The quotient of the odds is {dec(q)}
+                The quotient of the odds is {about(q)}
                 {repaired(s) ? ", as in the country." : ", and not 3.5."}
               </p>
               <p>
@@ -64,7 +64,7 @@ export default function OwnStudy() {
                   ? "You choose by the illness alone. All odds are multiplied by one number, and it cancels."
                   : repaired(s)
                     ? "You choose by the dust too, but by the same factor among the ill and among the healthy. It cancels."
-                    : `The odds with dust were multiplied by ${dec((s[0] * 99.99) / s[2], 0)}, and those without by ${dec((s[1] * 99.99) / s[3], 0)}. No single number repairs both.`}
+                    : `The odds with dust were multiplied by ${about((s[0] * 99.99) / s[2], 0)}, and those without by ${about((s[1] * 99.99) / s[3], 0)}. No single number repairs both.`}
               </p>
             </>
           )}

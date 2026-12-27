@@ -6,7 +6,7 @@ title: One hot point and a very exact rule
 gist: A rule that takes the average of the old and the new exchange with the neighbours can turn heat into cold.
 body: |-
   Let $s>0$. All places are integers $j$, and at the beginning $v_0=1$ and $v_j=0$ for $j\ne0$. One step of the rule of Crank and Nicolson gives the bounded numbers $w_j$ with
-  $$w_j-\frac s2(w_{j+1}-2w_j+w_{j-1})=v_j+\frac s2(v_{j+1}-2v_j+v_{j-1}).$$
+  $$\begin{aligned}&w_j-\tfrac s2(w_{j+1}-2w_j+w_{j-1})\\&\qquad=v_j+\tfrac s2(v_{j+1}-2v_j+v_{j-1}).\end{aligned}$$
 
   (a) Show that $w=2y-v$, where $y$ is the bounded solution of $y_j-\frac s2(y_{j+1}-2y_j+y_{j-1})=v_j$.
 

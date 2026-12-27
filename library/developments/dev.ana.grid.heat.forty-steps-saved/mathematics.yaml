@@ -1,0 +1,57 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: First table
+  claim: Let v_0(j) = 1 - |2j/M - 1| for 0 <= j <= M, keep the ends at 0 and make n steps of v(j) + s(v(j+1) - 2v(j) + v(j-1))
+    with s = M^2/(10 n). The value at j = M/2 is, rounded, 0.307, 0.3034, 0.3022, 9*10^29 for (M,n) = (10,20), (20,80),
+    (100,2000), (100,1960). The solution of u_t = u_xx on [0,1] with this start and ends at 0 has the value 0.3021 at x
+    = 1/2, t = 1/10.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"exactly 2000 steps"'
+  claim: For h = 1/100, the least n with (1/10)/n <= h^2/2 is 2000.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"the value after n steps at the place j is the average temperature"'
+  claim: Let f be a function on the integers and (Sf)(j) = (f(j-1) + f(j+1))/2. Then (S^n f)(j) = 2^(-n) sum over i of binomial(n,i)
+    f(j + 2i - n), the expected value of f(j + X_n) for a walk X_n of n independent steps +1 or -1 with chance 1/2 each.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"The mean of the square of the distance is n"'
+  claim: For the walk X_n of n independent steps +1 or -1 with chance 1/2 each, the expected value of X_n^2 is n.
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"The same argument works for a rod whose ends are kept at 0"'
+  claim: Let s > 0, w_0 = w_M = 0 and w_j - s(w_(j+1) - 2w_j + w_(j-1)) = v_j for 0 < j < M. Then min(0, min v) <= w_j <=
+    max(0, max v) for all j, and for each v there is exactly one such w.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: Table with the new neighbours
+  claim: With the same start, M = 100 and n = 20, 100, 200 steps of the equations with the new values up to the time 1/10,
+    the value in the middle is, rounded, 0.309, 0.3036, 0.3029.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: Whole proof
+  claim: If two calculations with the new neighbours on a ring begin with values that differ by at most epsilon, their results
+    differ by at most epsilon.
+  lean:
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem "A plate"
+  claim: On the grid Z^2 the rule (1-4s)v + s(sum of the four neighbours) has weights >= 0 if and only if 0 <= s <= 1/4.
+    The chessboard pattern is multiplied by 1 - 8s, which is less than -1 for s > 1/4.
+  lean:
+    scope: To be written.
+    status: open

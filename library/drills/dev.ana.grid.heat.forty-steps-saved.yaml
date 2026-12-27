@@ -1,0 +1,125 @@
+owner: dev.ana.grid.heat.forty-steps-saved
+piles:
+- name: give
+  title: How long may a step be?
+  show: 2
+  place: after the reader's own rod
+  note: '*Look at the weight in the middle.* A place keeps $1 - 2s$ of its own temperature. As long as this is not negative,
+    you calculate averages.'
+  items:
+  - id: dev.ana.grid.heat.forty-steps-saved/three-places
+    marks: {purpose: step-by-hand, capability: apply, about: [ana.grid.heat-steps], needs: [], world: a rod, load: 1, belief: A
+        place gives away heat and receives none.}
+    form: numbers
+    question: The temperatures are $0, 8, 4, 0$ at the places $1$ to $4$, and $0$ everywhere else. Make one step with $s
+      = \frac14$.
+    rows:
+    - New value at the place $1$
+    - New value at the place $2$
+    - New value at the place $3$
+    - New value at the place $4$
+    answer:
+    - 2
+    - 5
+    - 4
+    - 1
+    explanation: Each new value is a quarter of both neighbours and half of the place itself. At the place $2$ this is $0
+      + 4 + 1$, at the place $3$ it is $2 + 2 + 0$. Together the new values are $12$ again. Heat is only moved.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.heat.forty-steps-saved/how-many-steps
+    marks: {purpose: price-of-a-finer-picture, capability: apply, about: [ana.grid.heat-steps], needs: [], world: a rod,
+      load: 2, belief: Twice as many pieces need twice as many steps.}
+    form: numbers
+    question: A rod of the length $1$ is cut into $50$ pieces. One calculates with the old neighbours up to the time $\frac15$.
+    rows:
+    - Least number of steps with $s \le \frac12$
+    - By what is this number multiplied for $100$ pieces?
+    - By what is the work multiplied, if each place costs the same in each step?
+    answer:
+    - 1000
+    - 4
+    - 8
+    explanation: Here $h^2 = \frac1{2500}$, so $k \le \frac1{5000}$, and $\frac15$ divided by this is $1000$. With $100$
+      pieces $h^2$ is a quarter, so there are four times as many steps, each with twice as many places.
+    lean:
+      status: open
+      scope: To be written.
+- name: new
+  title: With the new neighbours
+  show: 3
+  place: after the rule of the mean
+  note: '*Check without solving.* Put the new values into the equations. Then look at the hottest place, before the step
+    and after it.'
+  items:
+  - id: dev.ana.grid.heat.forty-steps-saved/ring-of-three
+    marks: {purpose: solve-a-small-step, capability: apply, about: [ana.grid.heat-implicit], needs: [], world: a ring of
+        three places, load: 2, belief: The new neighbours change the result only a little.}
+    form: numbers
+    question: Three places form a ring, so each has the two others as neighbours. The old temperatures are $4, 0, 0$. Take
+      $s = 1$.
+    rows:
+    - First place, calculated with the old neighbours
+    - Second place, calculated with the old neighbours
+    - First place, calculated with the new neighbours
+    - Second place, calculated with the new neighbours
+    answer:
+    - -4
+    - 4
+    - 2
+    - 1
+    explanation: With the old neighbours the first place gets $4 + (0 - 4) + (0 - 4) = -4$ and each other one $4$. With
+      the new ones let the first be $a$ and the two others $b$. Then $a = 4 + 2(b - a)$ and $b = 0 + (a - b)$, so $a = 2b$
+      and $b = 1$. The values $2, 1, 1$ lie between $0$ and $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.heat.forty-steps-saved/very-long-step
+    marks: {purpose: safe-is-not-exact, capability: recognise, about: [ana.grid.heat-implicit], needs: [], world: a ring,
+      load: 2, belief: A step that is always safe is also exact.}
+    form: choice
+    many: true
+    question: On a ring somebody makes one single step with the new neighbours and $s = 1000$. What is certain?
+    options:
+    - No place becomes hotter than the hottest one was.
+    - The new values are close to the true ones.
+    - There is exactly one possible result.
+    - The sum of all temperatures becomes smaller.
+    notes:
+    - ''
+    - What does the bound for the error say about a long step?
+    - ''
+    - Add up all the equations.
+    answer:
+    - 0
+    - 2
+    explanation: By the argument with the hottest and the coldest place all new values stay between the old ones, for every
+      $s > 0$. The equations have exactly one solution. The bound for the error contains the length of the step, so a very
+      long one may be far from the truth. Adding all equations shows that the sum of all values does not change.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.grid.heat.forty-steps-saved/ten-neighbours
+    marks: {purpose: heat-has-no-speed, capability: recognise, about: [ana.grid.heat-reach], needs: [], world: a line, load: 2,
+      belief: With enough neighbours one may take steps in proportion to the distance.}
+    form: choice
+    question: A rule asks ten old neighbours on each side, with excellent weights. The steps have the length $k = \frac
+      h{100}$ on every grid. What can one say for a line without ends?
+    options:
+    - It converges to the truth for every start.
+    - For some start it does not converge to the truth.
+    - It explodes for some start.
+    - It converges if the weights are not negative.
+    notes:
+    - How far does it hear up to the time $t$?
+    - ''
+    - A rule can also fail quietly, by giving $0$.
+    - Do the weights change what is heard?
+    answer: 1
+    explanation: Up to the time $t$ the rule hears at most $10h \cdot \frac tk = 1000\,t$ far. In truth a fire that is further
+      away is felt too. The weights play no role in this. For $h \to 0$ the quotient $\frac kh$ stays $\frac1{100}$ and
+      does not go to $0$.
+    lean:
+      status: open
+      scope: To be written.

@@ -141,9 +141,9 @@ No. The numbers $1$ and $4$ have the same remainder. But $2^1 = 2$ has the remai
 What should they be told instead? Whether $x$ is even or odd. Since $2^2 = 3 + 1$, multiplying by $2^2$ does not change the remainder. The powers $1, 2, 4, 8, 16, \dots$ have the remainders $1, 2, 1, 2, 1, \dots$. The rule was not bad. It was given on the wrong classes.
 :::
 
-::live set-maps/told
-
 ::drills rules
+
+::live set-maps/told
 
 ## What every map is made of
 

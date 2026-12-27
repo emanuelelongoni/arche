@@ -13,9 +13,11 @@ const key = async (page: Page, at: Locator, ...keys: string[]) => {
 test("a rule is safe or not, a map is taken apart, a lamp has as many colours as the divisor says", async ({ page }) => {
   await open(page, "set.maps.quotient.what-a-map-forgets");
   const rule = plate(page, "You think of a whole number");
-  await expect(rule).toContainText("I cannot know it.");
-  await key(page, rule.getByRole("slider").first(), "ArrowLeft");
-  await expect(rule).toContainText("22 leaves the remainder 1.");
+  await expect(rule).toContainText("x2 grows by 12x + 36");
+  await press(rule, "2x");
+  await expect(rule).toContainText("But 20 leaves 1, and 26 leaves 0.");
+  await key(page, rule.getByRole("slider").last(), "ArrowLeft");
+  await expect(rule).toContainText("26 leaves the remainder 1.");
   await key(page, rule.getByRole("slider").last(), "ArrowLeft", "ArrowLeft");
   await expect(rule).toContainText("the remainder is always 0");
   const stages = plate(page, "Pull a letter sideways");

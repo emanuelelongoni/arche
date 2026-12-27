@@ -7,14 +7,14 @@ import { clash, value, type Rule } from "./sets";
 import "./told.css";
 
 const RULES: { name: React.ReactNode; rule: Rule; of: (x: React.ReactNode) => React.ReactNode }[] = [
-  { name: <>2<sup>x</sup></>, rule: "power", of: (x) => <>2<sup>{x}</sup></> },
   { name: <>x<sup>2</sup></>, rule: "square", of: (x) => <>{x}<sup>2</sup></> },
+  { name: <>2<sup>x</sup></>, rule: "power", of: (x) => <>2<sup>{x}</sup></> },
   { name: "x itself", rule: "x", of: (x) => x },
 ];
 
 /** Somebody is told the remainder of x on division by m, and shall find that of a rule on division by n. */
 export default function Told() {
-  const [{ r, m, n }, set] = useState({ r: 0, m: 3, n: 3 });
+  const [{ r, m, n }, set] = useState({ r: 0, m: 6, n: 4 });
   const put = (change: object) => set({ r, m, n, ...change });
   const { rule, of } = RULES[r];
   const bad = clash(rule, m, n);

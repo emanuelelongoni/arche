@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { broken, divisors, isomorphism, pairs, spot } from "./orders";
+import { broken, divisors, isomorphism, pairs, primes, spot } from "./orders";
 import "./divisors.css";
 
 const GIVEN = [
@@ -18,9 +18,12 @@ const [W, H] = [440, 390];
 function Order({ n, to, held, pair, press }: { n: number; to?: number[]; held?: number; pair: number[]; press?: (i: number) => void }) {
   const all = divisors(n);
   const at = all.map((d) => spot(n, d));
-  const [wide, high] = [Math.max(1, ...at.map(([x]) => Math.abs(x))), Math.max(1, ...at.map(([, y]) => y))];
-  const [dx, dy] = [Math.min(110, 175 / wide), Math.min(105, 320 / high)];
-  const place = (i: number) => [W / 2 + at[i][0] * dx, H / 2 + (high / 2 - at[i][1]) * dy];
+  const xs = at.map(([x]) => x);
+  const [low, wide, high] = [Math.min(...xs), Math.max(...xs) - Math.min(...xs), Math.max(1, ...at.map(([, y]) => y))];
+  const [dx, dy] = [Math.min(110, 330 / (wide || 1)), Math.min(105, 320 / high)];
+  const place = (i: number) => [W / 2 + (at[i][0] - low - wide / 2) * dx, H / 2 + (high / 2 - at[i][1]) * dy];
+  // With three primes the numbers stand too close for a word beside them.
+  const under = primes(n).length > 2;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="art art--square divisors" role="group" aria-label={`The divisors of ${n}`}>
       {all.flatMap((a, i) =>
@@ -55,7 +58,7 @@ function Order({ n, to, held, pair, press }: { n: number; to?: number[]; held?: 
             {d}
           </text>
           {to && (
-            <text x={27} y={7} className="to" data-start="">
+            <text x={under ? 0 : 27} y={under ? 39 : 7} className="to" data-start={under ? undefined : ""}>
               ↦ {to[i]}
             </text>
           )}

@@ -8,6 +8,7 @@ import { lampAt } from "../../lib/days/midnight.ts";
 import { codeOf, pairOf } from "../../lib/days/pair.ts";
 import { fold } from "../../lib/days/solid.ts";
 import { BREAKS, cell, flight, project, RISE, ROUND, STEPS, TRUE_VIEW } from "../../lib/days/stairs.ts";
+import { onCopy, scaleFor, TURN } from "../../lib/days/isle.ts";
 import { quarrels } from "../../lib/days/clocks.ts";
 import { culprit, odd, withChecks } from "../../lib/days/seven.ts";
 import { cornerOf, NAMES, type Sides } from "../../lib/days/corner.ts";
@@ -83,6 +84,24 @@ test("the staircase only climbs, and its end hides its beginning exactly", () =>
     const [p, q] = [project(a.x, a.y, a.z, TRUE_VIEW), project(b.x, b.y, b.z, TRUE_VIEW)];
     assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9);
   }
+});
+test("the turned copy of the island fits on a sheet of any shape", () => {
+  for (const [W, H] of [[2560, 540], [990, 600], [390, 500], [540, 2560], [320, 320], [5120, 700]]) {
+    const scale = scaleFor(W, H);
+    assert.ok(scale > 0.1 && scale <= 0.42);
+    assert.ok(scale * (W * Math.cos(TURN) + H * Math.abs(Math.sin(TURN))) + 8 < W);
+    assert.ok(scale * (W * Math.abs(Math.sin(TURN)) + H * Math.cos(TURN)) + 8 < H);
+  }
+  assert.equal(scaleFor(1440, 800), 0.42);
+});
+test("a press near a corner of the turned copy is on it, and one beside it is not", () => {
+  // The upper right corner at 1200 by 720, twenty pixels of the sheet inside both edges, and twenty outside.
+  const corner = (inside: number) => {
+    const [x, y] = [0.42 * (600 - inside), -0.42 * (360 - inside)];
+    return onCopy(x * Math.cos(TURN) - y * Math.sin(TURN), x * Math.sin(TURN) + y * Math.cos(TURN), 1200, 720);
+  };
+  assert.equal(corner(20), true);
+  assert.equal(corner(-20), false);
 });
 test("no setting of the clocks changes the sum of the disagreements", () => {
   let x = 7;

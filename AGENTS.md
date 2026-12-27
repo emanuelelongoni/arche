@@ -69,22 +69,27 @@ Change them only as far as your ticket requires. After merging `origin/main`, do
 ## Checks before you ask for review
 
 ```sh
-python3 tools/validate_atoms.py            # atom schema, IDs, targets, cycles, ledgers; must exit 0
+python3 tools/check.py                     # --base origin/claude/inquiry-uniform-fibres for a pull request into that branch
 python3 tools/validate_atoms.py --report   # paste the changed cluster rows into the PR
-python3 tools/validate.py                  # the frozen graph must still pass
-python3 tools/gen_anchor_check.py --check
 python3 tools/lint_atom_edits.py --base <base>   # each atom you changed against its earlier version; paste the table into the PR
-python3 tools/affected_tests.py --run      # the Python tests your change can affect; often none
-(cd lean && lake build)                    # when you add or change a Lean certificate; CI runs it anyway
 ```
 
-Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine check. It takes minutes and mostly retests content you did not touch.
+**GitHub checks no pull request and no merge** (the owner, 26 December 2026): its minutes are billed in a private repository, so the session that makes a change does the work. `tools/check.py` runs what the change can affect and nothing else:
 
-- **Content only** (`library/`, `lean/`, `docs/`): run the validators, the Lean build of what you added, and `tools/affected_tests.py --run`. That last command compares your worktree with `origin/main` and runs only the tests that name a file you changed, which for new atoms is none.
-- **Tools, schema or tests**: run `tools/affected_tests.py --run` locally and leave the full suite to CI, which runs it after the merge to `main`.
-- **On a pull request CI runs only the Lean job (`anchors`).** The validators, the linters and the full Python suite (`graph`) and the site checks (`web`) run only after a merge to `main`. So run the checks above yourself before a merge: nothing on GitHub catches an error in them earlier. A check that runs only on `main` never holds up a merge, but if it fails there after yours, the fix is yours.
+- the validators and linters on the whole library, about half a minute;
+- the Python tests that [`tools/affected_tests.py`](tools/affected_tests.py) selects, often none;
+- Lean: the modules you changed, those that import them, those your atoms name, and each declaration named there;
+- for a change in `web/`, the types, tests and build of the site, and every page of it.
 
-Certificates may use TauCeti, Hex and Foundation beside Mathlib. Search them and our own files with `tools/lean_search.py`, and share lemmas instead of copying them: [docs/agents/lean-libraries.md](docs/agents/lean-libraries.md) says for what and how. A fresh worktree has no Mathlib. Copy the packages of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; CI reports them only after a merge to `main`. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
+Before a merge:
+
+1. Merge the newest base branch into yours and commit. The result of the merge is what must pass.
+2. Push and open the pull request, then run `python3 tools/check.py --record` (with `--base` as above). It must end with 0 failed. `--record` writes the commit and the result into the description of the open pull request, as "Checks in the session". Whoever merges compares that commit with the newest one, and runs the command if they differ or the line is missing.
+3. Do not wait for a check from GitHub: none will come.
+
+While you work, `--only content`, `tests`, `lean` or `web` runs one part. Do not run the full Python suite as a routine: it mostly retests content you did not touch. The safety net on GitHub ([`validate.yml`](.github/workflows/validate.yml)) builds all of Lean and runs the full suite on `main`, Monday and Thursday night. If it fails after a merge of yours, the fix is yours. Lean is not ready in a fresh cloud checkout until `bash tools/cloud_lean.sh` has run.
+
+Certificates may use TauCeti, Hex and Foundation beside Mathlib. Search them and our own files with `tools/lean_search.py`, and share lemmas instead of copying them: [docs/agents/lean-libraries.md](docs/agents/lean-libraries.md) says for what and how. A fresh worktree has no Mathlib. Copy the packages of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; `tools/check.py` looks for them too. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
 
 Fix every error, and every warning your change introduced. Computational evidence goes in `library/evidence/replays/` with the command, tool version, result and the exact atom IDs it covers. Prefer local SageMath or GAP to a remote service.
 
@@ -109,7 +114,7 @@ These rules are for every reviewer. Astra reports every finding, not only P0 and
 
 ### Lean and computed evidence (`lean/`, `library/evidence/`)
 
-- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for CI.
+- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for `tools/check.py`, whose result the pull request shows.
 - P1: `sorry`, `native_decide` or a new axiom behind a claim presented as proved.
 
 ### Code (`web/`, `tools/`)

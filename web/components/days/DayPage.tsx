@@ -55,6 +55,11 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   const [today, setToday] = useState(date);
   const [turned, setTurned] = useState<string | null>(null);
   const [door, choose] = useDoor();
+  // The story is closed until somebody asks for it: by the button, or by an address that ends in #story. The way back closes it.
+  const [told, tell] = useState(false);
+  // Somebody may press the button before the page has woken up. Then the address says so now, and the router is about to tidy it.
+  const early = useRef(typeof location !== "undefined" && location.hash === STORY);
+  const shows = useRef(date);
   const touched = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -66,7 +71,12 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
       clearTimeout(wait);
       const now = new Date();
       const local = dateAt(now.getTime());
-      if (first || !touched.current || !home) setToday(local);
+      if (first || !touched.current || !home) {
+        setToday(local);
+        // A page that turns closes its story. The first look only corrects the server's date.
+        if (!first && home && local !== shows.current) tell(false);
+        shows.current = local;
+      }
       else setTurned(local);
       first = false;
       const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
@@ -79,14 +89,18 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   }, [home]);
 
   const at = home ? today : date;
-  // The story is closed until somebody asks for it: by the button, or by an address that ends in #story. The way back closes it.
-  const [told, tell] = useState(false);
   useEffect(() => {
     const look = () => tell(location.hash === STORY);
-    look();
+    if (early.current) tell(true);
     window.addEventListener("popstate", look);
     return () => window.removeEventListener("popstate", look);
-  }, [at]);
+  }, []);
+  // From one day to another without a new page.
+  const from = useRef(date);
+  useEffect(() => {
+    if (from.current !== date) tell(location.hash === STORY);
+    from.current = date;
+  }, [date]);
   const close = () => {
     tell(false);
     history.replaceState(history.state, "", location.pathname);
@@ -181,6 +195,8 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
                   touched.current = false;
                   setTurned(null);
                   setToday(turned);
+                  shows.current = turned;
+                  tell(false);
                   scrollTo(0, 0);
                 }}
               >

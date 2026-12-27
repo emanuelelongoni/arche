@@ -55,7 +55,7 @@ A ring in which $1\ne0$ and one may divide by everything except $0$ is a *field*
 
 The same holds for polynomials with coefficients in a field $F$. *Let $f$ have a degree of at least $1$, and let it not be a product of two polynomials of lower degree. Declare $f=0$, and one may divide.* {field} The proof is as before, with $f$ in the place of $p$. As $f$ is a multiple of $d$, either $d$ is a number that is not zero, or it is $f$ times such a number. In the second case $a$ would be a multiple of $f$. In the first one divides by the number, and has $1$.
 
-[[#zeros]]One consequence carries all that follows. **In a field, a polynomial of degree $d$ is zero at no more than $d$ places.**
+[[#zeros]]One consequence carries all that follows. **In a field, a polynomial of degree $d$ is zero at no more than $d$ places.** (The polynomial $0$ is zero everywhere, and we give it no degree. But when we speak of all polynomials of degree below some number, or of at most some degree, $0$ is one of them.)
 
 *Proof.* Let $f(a)=0$. Then $f$ becomes zero if one says $x-a=0$, so $f=(x-a)h$, and $h$ has the degree $d-1$. If $f$ is zero at another place $b$, then $(b-a)\,h(b)=0$, and so $h(b)=0$. So $f$ has at most one zero more than $h$. Go on in this way until the degree is $0$. $\square$
 

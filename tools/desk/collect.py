@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""What the editor's desk shows: the texts that are not online yet with the state of each, and the numbers of the project.
+
+    python3 tools/desk/collect.py <checkout> <file>
+
+<checkout> holds everything that is written, open pull requests included (tools/desk/prepare.mjs makes it). Writes one JSON
+file: the texts that wait, with what changed in those that are online already; every unit of the plan on its level, 0 to 6;
+and the numbers. Reads the claims and records of Astra's reviews from GitHub.
+"""
+import collections
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+checkout, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+os.chdir(checkout)
+import astra  # noqa: E402
+import astra_work  # noqa: E402
+
+ONLINE = "origin/online"
+FIRST_DAY = datetime.date(2026, 12, 25)
+KINDS = {"reading": "Reading", "page": "Page", "treatise": "Treatise", "subject": "Subject", "arc": "Arc", "atlas": "Atlas",
+         "guide": "Guide", "story": "Story of the day", "design": "Plan of an inquiry"}
+
+# the families of atoms and the plan name some subjects differently; the desk uses the plan's names
+SAME = {"Group theory": "Groups", "Ring theory": "Rings", "Categories": "Category theory", "Logic": "Logic and sets", "Universal algebra": "Algebras", "Number theory": "Numbers"}
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+
+
+def plain(text):
+    """The text as it is read: no addresses, no marks for notes. Formulas keep their $ and are set by the desk."""
+    text = re.sub(r"\[\^[^\]]+\]:?", "", re.sub(r"\[([^\]^][^\]]*)\](?:\([^)]*\)|\[\^[^\]]*\])", r"\1", text))
+    return re.sub(r"(?<![\w*])\*{1,2}([^*$]+)\*{1,2}(?![\w*])", r"\1", text)
+
+
+def slug(text):
+    return re.sub(r"\W+", "-", text.lower()).strip("-")
+
+
+# ---- where a text belongs ----
+
+levels = Path("docs/proposals/levels")
+subject_of, treatise_of, inquiry_of, designs = {}, {}, {}, {}
+for path in sorted((levels / "units").glob("*.yaml")):
+    unit = yaml.safe_load(path.read_text())
+    for treatise in unit.get("treatises", []):
+        for inquiry in treatise["inquiries"]:
+            subject_of[inquiry["id"]], treatise_of[inquiry["id"]] = unit["title"], treatise["title"]
+for path in sorted((levels / "designs").glob("*.yaml")):
+    designs[path.stem] = yaml.safe_load(path.read_text())
+    for r in designs[path.stem].get("readings", []):
+        if r.get("exists"):
+            inquiry_of[r["exists"]] = path.stem
+names = json.loads(Path("web/data/subjects.json").read_text())
+keys = {s["key"]: s["title"] for s in names["subjects"]}
+days = re.search(r"PLAN: PostId\[\] = \[(.*?)\]", Path("web/lib/days/days.ts").read_text(), re.S)
+plan = re.findall(r'"(\w+)"', days[1])
+
+
+def place(kind, name):
+    """(subject, group, address on the site)"""
+    if kind == "reading":
+        inquiry = inquiry_of.get(name)
+        return subject_of.get(inquiry, "Not in the plan"), designs[inquiry]["title"] if inquiry else "Readings", f"/read/{name}"
+    if kind == "design":
+        return subject_of.get(name, "Not in the plan"), "Plans of inquiries", f"/inquiry/{name}"
+    if kind == "page":
+        key = name.split(".")[0]
+        said = keys.get(names["under"].get(key, key), key)
+        return SAME.get(said, said), "Full pages", f"/atom/{name}"
+    if kind == "story":
+        day = FIRST_DAY + datetime.timedelta(plan.index(name.lower()))
+        return "Page of the day", "Stories", f"/day/{day}"
+    if kind == "guide":
+        return "How to study", "Guides", f"/guide/{name}"
+    return "Treatises and above", {"treatise": "Treatises", "subject": "Subjects"}.get(kind, "Arcs and atlas"), f"/{kind}/{name}"
+
+
+# ---- the state of each text ----
+
+def title_of(path, name):
+    """The title of a text. A full page has that of its atom."""
+    path = here.atoms.get(name, path)
+    found = re.search(r"^(?:title|question|name): *(.+)$", here.read(path), re.M)
+    return found[1].strip("\"'") if found else name
+
+
+here, online = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE)
+claims, (read, _) = astra_work.board(), astra.records()
+done = {(r["unit"], r["text"]) for r in read}
+latest = {u: c for c in claims if c["kind"] == "review" for u in c["units"]}
+present = {u: here.fingerprint(u) for u in here.units()}
+before = {u: online.fingerprint(u) for u in online.units()}
+pulls = {}
+for p in json.loads(subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], capture_output=True, text=True, check=True).stdout):
+    if not p["head"]["ref"].startswith("codex/") and not p["draft"]:
+        pulls[p["number"]] = p
+held = {}
+for n, p in pulls.items():
+    git("fetch", "-q", "origin", p["head"]["ref"])
+    base = git("merge-base", "FETCH_HEAD", f"origin/{p['base']['ref']}").strip()
+    for f in git("diff", "--name-only", "--diff-filter=A", base, "FETCH_HEAD").split("\n"):
+        held.setdefault(f, n)
+
+
+def review(unit):
+    claim, fresh = latest.get(unit), (unit, present[unit]) in done
+    if claim is None:
+        return "read" if fresh else "unread"
+    if claim["state"] == "working":
+        return "reading"
+    if claim.get("turn") != astra_work.CLOSED:
+        return "talk"
+    return "read" if fresh else "changed"
+
+
+def unproved(files):
+    return sum(len(re.findall(r"^\s+status: open\b", here.read(f), re.M)) for f in files if f.endswith((".yaml", ".json")))
+
+
+texts = []
+for unit in present:
+    kind, name = unit.split(":")
+    if kind not in KINDS or unit in before:
+        continue
+    subject, group, path = place(kind, name)
+    also = [f"drills:{name}"] if f"drills:{name}" in present else []
+    if kind == "design" and f"inquiry:{name}" in present and f"inquiry:{name}" not in before:
+        also = [f"inquiry:{name}"]
+    parts = here.parts(unit)
+    states = [review(u) for u in [unit, *also]]
+    state = next(s for s in ("unread", "reading", "talk", "changed", "read") if s in states)
+    left = unproved(parts + [f for u in also for f in here.parts(u)])
+    claim = latest.get(unit)
+    texts.append({
+        "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
+        "title": designs[name]["title"] if kind == "design" else title_of(parts[0], name),
+        "mark": "-".join(present[u][:10] for u in [unit, *also]),
+        "review": state, "left": left, "ready": state == "read" and not left,
+        "said": claim.get("said") if claim else None, "pull": held.get(parts[0]),
+    })
+texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
+
+
+# ---- corrections to what is online ----
+
+def changes(path):
+    """What changed since it went online: paragraphs, each a list of [how, words], how being "=", "+" or "-"."""
+    with tempfile.TemporaryDirectory() as folder:
+        old, new = Path(folder, "old"), Path(folder, "new")
+        old.write_text(plain(git("show", f"{ONLINE}:{path}")))
+        new.write_text(plain(here.read(path)))
+        # Leaves with 1 when the files differ, so git() would take it for a failure.
+        body = subprocess.run(["git", "diff", "--no-index", "--word-diff=porcelain", r"--word-diff-regex=(\$[^$]+\$|[^[:space:]$])+", "-U0", old, new], capture_output=True, text=True).stdout
+    out, line = [], []
+    for row in body.split("\n"):
+        if row.startswith(("@@", "diff", "index", "---", "+++", "\\")):
+            continue
+        if row == "~":
+            out.append(line)
+            line = []
+        elif row:
+            line.append(["=" if row[0] == " " else row[0], row[1:]])
+    return [p for p in out if any(words.strip() for _, words in p)]
+
+
+for unit in present:
+    kind, name = unit.split(":")
+    if kind not in ("reading", "page") or unit not in before:
+        continue
+    path = here.parts(unit)[0]
+    if here.files[path] == online.files.get(online.parts(unit)[0]):
+        continue
+    subject, _, address = place(kind, name)
+    state = review(unit)
+    texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
+                  "mark": present[unit][:10], "review": state, "left": 0, "ready": state == "read", "said": (latest.get(unit) or {}).get("said"),
+                  "pull": None, "changes": changes(path)})
+
+
+# ---- every unit of the plan, on its level ----
+
+waits = {t["id"]: "ready" if t["ready"] else "waiting" for t in texts if "changes" not in t}
+
+
+def level(kind, planned):
+    """The written units of a kind with their state, and the planned ones, given as (name in the plan, title, subject)."""
+    units, taken = [], set()
+    for unit in present:
+        if unit.split(":")[0] != kind:
+            continue
+        name = unit.split(":")[1]
+        head = here.read(here.parts(unit)[0]).split("\n---", 1)[0]
+        said = dict(re.findall(r"^(subject|treatise|arc|turn): *(.+)$", head, re.M))
+        title = designs[name]["title"] if kind == "design" else title_of(here.parts(unit)[0], name)
+        subject = said.get("subject") or place(kind, name)[0]
+        subject = title if kind == "subject" else "Logic and sets" if subject == "Logic" else subject
+        taken |= {name, said.get(kind if kind != "atlas" else "turn", name)}
+        units.append({"title": title, "subject": subject, "state": "online" if unit in before else waits[unit], "path": place(kind, name)[2], "id": unit})
+    return units + [{"title": t, "subject": s, "state": "planned"} for n, t, s in planned if n not in taken]
+
+
+plans = [yaml.safe_load(p.read_text()) for p in sorted((levels / "units").glob("*.yaml"))]
+above = yaml.safe_load((levels / "arcs.yaml").read_text())
+wanted = []  # the readings that nobody has written
+for unit in plans:
+    for treatise in unit.get("treatises", []):
+        for inquiry in treatise["inquiries"]:
+            source = designs.get(inquiry["id"], inquiry)
+            wanted += [(None, r["question"], unit["title"]) for r in source.get("readings", []) if not r.get("exists")]
+by_level = [
+    {"n": 6, "name": "Atlas", "says": "one question put to every subject", "units": level("atlas", [(t["id"], t["title"], "Mathematics") for t in above["turns"]])},
+    {"n": 5, "name": "Arcs", "says": "one idea through several subjects", "units": level("arc", [(a["id"], a["title"], "Mathematics") for a in above["arcs"]])},
+    {"n": 4, "name": "Subjects", "says": "a field, its history and its neighbours", "units": level("subject", [(u["id"], u["title"], u["title"]) for u in plans])},
+    {"n": 3, "name": "Treatises", "says": "one argument beside one scene", "units": level("treatise", [(t["id"], t["title"], u["title"]) for u in plans for t in u.get("treatises", [])])},
+    {"n": 2, "name": "Inquiries", "says": "a few readings round one question", "units": level("design", [(i["id"], i.get("question", i["id"]), u["title"]) for u in plans for t in u.get("treatises", []) for i in t["inquiries"]])},
+    {"n": 1, "name": "Readings", "says": "one question, answered on a page", "units": level("reading", wanted)},
+    {"n": 0, "name": "Full pages", "says": "one statement or definition, taught", "units": level("page", [])},
+]
+
+
+# ---- the numbers ----
+
+def atoms_of(tree):
+    found = [tree.read(p) for p in tree.atoms.values()]
+    proofs = [a for a in found if re.search(r"^kind: proof$", a, re.M)]
+    return {"atoms": len(found), "proofs": len(proofs), "certified": sum(bool(re.search(r"^lean:", a, re.M)) for a in proofs)}
+
+
+library = astra_work.Library(astra_work.plan()["skip"])
+lacks = collections.Counter()
+for (at, _, kind), *_ in astra_work.uncertified(library, *astra_work.taken(claims)):
+    lacks["pulls" if at < len(library.pulls) else "claims" if kind < 0 else astra_work.PROVED[kind]] += 1
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps({
+    "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
+    "texts": texts,
+    "levels": by_level,
+    "atoms": {"online": atoms_of(online), "written": atoms_of(here)},
+    "online": {"sha": git("rev-parse", "--short", ONLINE).strip(), "at": git("log", "-1", "--format=%cI", ONLINE).strip()},
+    "astra": {"working": sum(c["state"] == "working" and bool(astra_work.holds(c, claims)) for c in claims),
+              "day": sum(c["state"] == "done" and astra_work.age(c) < 24 for c in claims),
+              "ours": sum(c["state"] == "done" and c.get("turn") == astra_work.OPUS and not astra_work.followed(c, claims) for c in claims),
+              "lacks": dict(lacks)},
+    "pulls": [{"n": n, "title": re.sub(r"\s*\((?:waits?|open|sample|do not)[^)]*\)", "", p["title"]), "url": p["html_url"],
+               "texts": sum(t["pull"] == n for t in texts), "ready": sum(t["pull"] == n and t["ready"] for t in texts)} for n, p in sorted(pulls.items(), reverse=True)],
+}))
+print(collections.Counter((t["kind"], t["review"], bool(t["left"])) for t in texts))
+for one in by_level:
+    print(one["n"], one["name"], dict(collections.Counter(u["state"] for u in one["units"])))

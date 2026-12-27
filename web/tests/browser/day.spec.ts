@@ -142,17 +142,45 @@ test("the story opens on a press, at its own address too, and closes again", asy
   await expect(page).toHaveURL(/2026-12-25$/);
   await expect(page.getByRole("link", { name: "Read the story" })).toBeFocused();
 });
+test("the small map follows one finger, up and down too, and beside it the page scrolls", async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage();
+  await page.goto("/day/2026-12-26");
+  const canvas = page.locator(".stage__art canvas");
+  await expect(canvas).toHaveAttribute("data-at", /./);
+  const at = async () => (await canvas.getAttribute("data-at"))!.split(" ").map(Number);
+  const box = (await canvas.boundingBox())!;
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type: string, ...points: number[][]) =>
+    cdp.send("Input.dispatchTouchEvent", { type: type as "touchStart", touchPoints: points.map(([x, y], id) => ({ x: box.x + x * box.width, y: box.y + y * box.height, id })) });
+  const [x, y] = await at();
+  await touch("touchStart", [x, y]);
+  for (let k = 1; k <= 8; k++) await touch("touchMove", [x, y - 0.01 * k]);
+  // A second finger changes nothing.
+  await touch("touchStart", [x, y - 0.08], [x + 0.1, y]);
+  await touch("touchMove", [x, y - 0.1], [x + 0.1, y]);
+  await expect.poll(async () => Math.abs((await at())[1] - (y - 0.1)) < 0.01).toBe(true);
+  expect(Math.abs((await at())[0] - x)).toBeLessThan(0.01);
+  await touch("touchEnd");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  const before = await at();
+  await touch("touchStart", [0.04, 0.95]);
+  for (let k = 1; k <= 10; k++) await touch("touchMove", [0.04, 0.95 - 0.04 * k]);
+  await touch("touchEnd");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20);
+  expect(await at()).toEqual(before);
+});
+
 test("on the second day a key pressed often enough forgets where it began", async ({ page }) => {
   await at(page, "2026-12-26T10:00:00");
   await page.goto("/");
   await page.getByRole("link", { name: "Read the story" }).click();
   const row = page.locator(".cosine li");
   for (const start of ["3", "-1987"]) {
-    await page.getByLabel("Any number").fill(start);
+    await page.getByLabel("A number").fill(start);
     for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "ten times" }).click();
     await expect(row.last()).toHaveText(/70\s*0\.739085133/);
   }
-  await page.getByLabel("Any number").fill("x");
+  await page.getByLabel("A number").fill("x");
   await expect(page.getByRole("button", { name: "ten times" })).toBeDisabled();
 });
 
@@ -247,4 +275,41 @@ test("a triangle that is too thin shows no pieces, and the page says so; no corn
   await page.mouse.move(words!.x + 60, words!.y + 60, { steps: 5 });
   await page.mouse.up();
   expect((await page.getByRole("button", { name: "Corner 1" }).boundingBox())!.x).toBeGreaterThanOrEqual(words!.x + words!.width - 1);
+});
+
+test("the story opens also for somebody who presses before the page has woken up", async ({ page }) => {
+  await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: 6 });
+  await page.clock.setFixedTime(new Date("2026-12-27T12:00:00+01:00"));
+  for (const wait of [0, 400, 800, 1000]) {
+    await page.goto("/", { waitUntil: "commit" });
+    await page.waitForTimeout(wait);
+    await page.getByRole("link", { name: "Read the story" }).click();
+    await expect(page.locator("#story-title"), `after ${wait} ms`).toBeVisible();
+    await page.waitForTimeout(500);
+    await expect(page.locator("#story-title"), `still, after ${wait} ms`).toBeVisible();
+  }
+});
+
+test("a choice is kept in the account though its page is left before anything could be stored", async ({ browser }) => {
+  const page = await (await browser.newContext()).newPage();
+  await page.goto("/account");
+  await page.getByLabel("Your email address").fill("hurry@example.org");
+  await page.getByRole("button", { name: "Send me a code" }).click();
+  await page.getByLabel(/The code we sent/).fill("123456");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText("You are signed in as")).toBeVisible();
+  // On the front page the browser's own store never opens.
+  await page.addInitScript(() => {
+    if (location.pathname === "/") indexedDB.open = () => ({}) as IDBOpenDBRequest;
+  });
+  await page.goto("/");
+  await page.getByLabel("My own work first").check();
+  await page.goto("/desk");
+  await expect(page.locator(".standing")).toHaveAttribute("data-state", "same");
+  const kept = await page.evaluate(async () => {
+    const name = (await indexedDB.databases()).map((d) => d.name!).find((n) => n.startsWith("arche-study."))!;
+    const db = await new Promise<IDBDatabase>((yes) => (((r) => (r.onsuccess = () => yes(r.result)))(indexedDB.open(name))));
+    return new Promise((yes) => ((r) => (r.onsuccess = () => yes(r.result?.kind)))(db.transaction("papers").objectStore("papers").get("set:door")));
+  });
+  expect(kept).toBe("work");
 });

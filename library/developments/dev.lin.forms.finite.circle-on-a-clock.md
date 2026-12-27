@@ -87,9 +87,13 @@ $$ax^2 + by^2 = c$$
 has $s - 1$ solutions in $K^2$ if $-ab$ is a square in $K$, and $s + 1$ solutions if it is not.
 :::
 
-The proof is the same. A first point $P$ exists by the theorem before. The direction $(x, y)$ is one with $ax^2 + by^2 = 0$ exactly if $x \ne 0$ and $\bigl(\frac{by}x\bigr)^2 = -ab$. [There is a second proof][^signs], which counts square roots.
+The idea of the proof is the same. Let $q = ax^2 + by^2$, with the symmetric product $\beta$. A first point $P$ exists by the theorem before. There are $s + 1$ lines through $P$, one for each direction $D$. The vector $P + tD$ lies on the conic if
 
-[^signs]: Let $\eta(u)$ be $1$ if $u \ne 0$ is a square, $-1$ if it is not, and $0$ for $u = 0$. Then $x^2 = u$ has $1 + \eta(u)$ solutions. Multiply this for the two squares, add over all ways to split $c$, and the result is $s - \eta(-ab)$. This way goes on to equations of higher degree, where no point helps to count.
+$$t\bigl(2\beta(P, D) + t\,q(D)\bigr) = 0 .$$
+
+So there is a second point on the line exactly if $q(D) \ne 0$ and $\beta(P, D) \ne 0$. Exactly one direction is perpendicular to $P$, and it belongs to the tangent. For it $q(D) \ne 0$, because $q(P) \ne 0$ and $q$ is nondegenerate. So the number of points is $1$ for $P$, and $s$ for the other directions, less the number of directions with $q(D) = 0$. There are two of these, or none: the direction $(x, y)$ is one with $ax^2 + by^2 = 0$ exactly if $x \ne 0$ and $\bigl(\frac{by}x\bigr)^2 = -ab$. [There is a second proof][^signs], which counts square roots.
+
+[^signs]: Let $\eta(u)$ be $1$ if $u \ne 0$ is a square, $-1$ if it is not, and $0$ for $u = 0$. Then $x^2 = u$ has $1 + \eta(u)$ solutions. So the number of points is the sum of $\bigl(1 + \eta(\frac ua)\bigr)\bigl(1 + \eta(\frac{c - u}b)\bigr)$ over all $u$. The ones give $s$. The terms with one $\eta$ add up to $0$, because there are as many squares as non-squares among the elements other than $0$. For $u \ne c$ the last term is $\eta(ab)\,\eta(\frac u{c - u})$, and $\frac u{c - u}$ takes every value except $-1$ once. So these terms add up to $-\eta(ab)\eta(-1)$. Together this is $s - \eta(-ab)$. For equations of higher degree a line through a known point can leave an equation of degree two or more, so one point need not give the count. Sums of this kind are still of use there.
 
 :::pause
 Here is a test. Every one of the $s^2$ pairs $(x, y)$ gives $x^2 + y^2$ *some* value. How many pairs give the value $0$? Check that everything adds up to $s^2$, for $s = 7$ and for $s = 5$.
@@ -110,7 +114,7 @@ Over a finite field one might expect more, because there is no positive and nega
 :::pause
 Where does this end? What is left, and how much of it can still be changed?
 +++
-It ends when one variable is left, because one variable is not enough for the value $1$. What remains is $dx_n^2$ with some $d \ne 0$. Replacing $x_n$ by $tx_n$ changes $d$ by the factor $t^2$. And [the determinant is known up to squares](/read/dev.lin.forms.diagonal.table-of-squares), so more cannot be changed. So there are two cases: $d$ is a square, or it is not.
+It ends when one variable is left, because then we can no longer be sure of the value $1$. What remains is $dx_n^2$ with some $d \ne 0$. Replacing $x_n$ by $tx_n$ changes $d$ by the factor $t^2$. And [the determinant is known up to squares](/read/dev.lin.forms.diagonal.table-of-squares), so more cannot be changed. And $dx_n^2$ has the value $1$ exactly if $d$ is a square. So there are two cases: $d$ is a square, or it is not. And any two elements that are not squares differ by a square factor: multiplying by one of them makes non-squares out of the squares other than $0$, and there are equally many of both, so all non-squares arise in this way.
 :::
 
 :::atom lin.forms.finite-classification | Two kinds in every dimension

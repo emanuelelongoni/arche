@@ -15,6 +15,7 @@ private theorem kernel (R : ℝ) :
   · intro r hr
     have h : 0 < R ^ 2 - r ^ 2 := sub_pos.mpr (pow_lt_pow_left₀ hr.2 hr.1.le (by decide))
     convert (((hasDerivAt_const r (R ^ 2)).sub ((hasDerivAt_id' r).pow 2)).sqrt h.ne').neg using 1
+    simp only [Pi.sub_apply, Pi.pow_apply]
     ring
   · intro r hr
     exact mul_nonneg hr.1.le (inv_nonneg.mpr (sqrt_nonneg _))

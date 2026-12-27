@@ -79,7 +79,7 @@ export async function open(repo) {
   return { pulls, sign };
 }
 
-/** Of these pull requests, those that hold a file which this error names. */
+/** Of these pull requests, those that hold a file which this error names. The type checker names files from inside `web`. */
 export async function blamed(repo, pulls, error) {
   // Files that only lead to the error say nothing. The message may begin in the middle of a list of them.
   error = error.replace(/^.*\[(Client Component \w+|Server Component)\]$/gm, "").split(/^(Import traces?:| +at .*node_modules)/m)[0];
@@ -88,7 +88,7 @@ export async function blamed(repo, pulls, error) {
     // A pull request on top of another answers only for what it adds itself.
     const own = (base) => run("git", ["-C", repo, "diff", "--name-only", `origin/${base}...origin/${p.branch}`]);
     const files = (await own(p.base).catch(() => own(BASE))).split("\n");
-    if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
+    if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f.replace(/^web\//, "")) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
   }
   return found;
 }

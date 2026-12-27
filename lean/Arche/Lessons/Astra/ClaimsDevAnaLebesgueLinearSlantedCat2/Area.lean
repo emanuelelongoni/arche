@@ -60,4 +60,57 @@ theorem which :
   · simpa [sub_eq_add_neg] using mt (test 1 1 1 (-1)).mp (by norm_num)
   · simpa using mt (test 1 1 1 1).mp (by norm_num)
 
+def forces (E : Set P) : Prop :=
+  ∀ A : P ≃ₗ[ℝ] P, A '' E = E → keeps A
+
+lemma sufficient (E : Set P) (b : Bornology.IsBounded E)
+    (n : (interior E).Nonempty) : forces E := by
+  intro A eq T _
+  have h := addHaar_image_linearMap volume A.toLinearMap E
+  rw [LinearEquiv.coe_toLinearMap,eq] at h
+  have pos := (isOpen_interior.measure_pos volume n).trans_le (measure_mono interior_subset)
+  have one : ENNReal.ofReal |LinearMap.det A.toLinearMap| = 1 := by
+    apply (ENNReal.mul_left_inj pos.ne' b.measure_lt_top.ne).mp
+    rw [one_mul,h.symm]
+  change volume (A.toLinearMap '' T) = _
+  rw [addHaar_image_linearMap,one,one_mul]
+
+theorem disc :
+    forces {x : P | x 0 ^ 2 + x 1 ^ 2 ≤ 1} ∧
+    (∀ r : ℝ, 0 < r → ∀ R : P ≃L[ℝ] P, forces (R '' Icc (fun _ => -r) (fun _ => r))) ∧
+    ¬ forces univ ∧ ¬ forces {x : P | x 1 = 0} := by
+  let A : P ≃ₗ[ℝ] P := LinearEquiv.smulOfUnit (M := P) (Units.mk0 (2:ℝ) (by norm_num))
+  have act (x : P) : A x = 2 • x := by
+    change (2 : ℝ) • x = (2:ℕ) • x
+    simp [two_smul]
+  have no : ¬ keeps A := by
+    have e : (A : P → P) = fun x => ![2*x 0,2*x 1] := by
+      funext x
+      rw [act]
+      ext i
+      fin_cases i <;> simp [two_smul]
+    rw [e]
+    simpa using mt (test 2 0 0 2).mp (by norm_num)
+  refine ⟨?_,?_,fun h => no (h A (image_univ.trans A.surjective.range_eq)),fun h => no (h A ?_)⟩
+  · apply sufficient
+    · refine (isCompact_Icc (a := fun _ : Fin 2 => (-1:ℝ)) (b := fun _ => 1)).isBounded.subset ?_
+      intro x hx
+      change x 0 ^ 2 + x 1 ^ 2 ≤ 1 at hx
+      constructor <;> intro i <;> fin_cases i <;> simp <;> nlinarith [sq_nonneg (x 0),sq_nonneg (x 1)]
+    · exact ⟨0,mem_interior_iff_mem_nhds.mpr
+        (IsOpen.mem_nhds (isOpen_lt (f := fun x : P => x 0^2+x 1^2) (by fun_prop)
+          (continuous_const (y := (1:ℝ)))) (by simp) |>.mono (fun x hx => le_of_lt hx))⟩
+  · intro r hr R
+    apply sufficient _ (isCompact_Icc.image R.continuous).isBounded
+    let W := Set.pi univ (fun _ : Fin 2 => Ioo (-r) r)
+    have o : IsOpen W := isOpen_set_pi finite_univ fun _ _ => isOpen_Ioo
+    have h : (0 : P) ∈ W := fun _ _ => ⟨neg_lt_zero.mpr hr,hr⟩
+    have sub : W ⊆ Icc (fun _ => -r) (fun _ => r) :=
+      fun x hx => ⟨fun j => (hx j trivial).1.le, fun j => (hx j trivial).2.le⟩
+    exact ⟨R 0,interior_maximal (image_mono sub) (R.isOpenMap _ o) (mem_image_of_mem _ h)⟩
+  · ext y
+    obtain ⟨x,rfl⟩ := A.surjective y
+    rw [A.injective.mem_set_image]
+    simp [act,two_smul,← two_mul]
+
 end Arche.Lessons.Astra.ClaimsDevAnaLebesgueLinearSlantedCat2.Area

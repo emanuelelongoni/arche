@@ -23,7 +23,7 @@ lemma value (a t : ℝ) (ht : |t| ≤ 1/2) : f a t = ↑(cos (2*π*a*t)) := by
     change AddCircle.liftIco 1 0 (wave a) ((0:ℝ) : T) = _
     rw [AddCircle.liftIco_coe_apply (by simp)]
     simp [wave]
-    <;> ring_nf
+    ring_nf
   · rw [AddCircle.liftIco_coe_apply ⟨by linarith, by linarith⟩, wave]
     congr 2
     ring
@@ -66,7 +66,7 @@ private lemma small :
     ring
   · apply Eventually.of_forall
     intro x
-    simpa using (hasDerivAt_id' x).pow 3
+    simpa using! (hasDerivAt_id' x).pow 3
   · filter_upwards [self_mem_nhdsWithin] with x hx
     exact mul_ne_zero (by norm_num) (pow_ne_zero _ hx)
   · simpa using ((show Continuous (fun x : ℝ => sin (π*x)-π*x*cos (π*x)) by fun_prop).tendsto
@@ -96,7 +96,7 @@ private lemma basel : HasSum (fun n : ℕ => 1 / ((n:ℝ)+1)^2) (π^2/6) := by
       nlinarith [sq_abs x, abs_nonneg x]
     refine continuousOn_tsum (f := reciprocal) ?_ (summableBase.mul_left (4/3)) ?_
     · intro n
-      exact continuousOn_const.div (by fun_prop) fun x hx =>
+      exact continuousOn_const.div (show ContinuousOn (fun x : ℝ => ((n:ℝ)+1)^2-x^2) _ by fun_prop) fun x hx =>
         ((show 0 ≤ 3/4 * ((n:ℝ)+1)^2 by positivity).trans_lt (ht n x hx)).ne'
     · intro n x hx
       have he := ht n x hx
@@ -125,25 +125,25 @@ private lemma basel : HasSum (fun n : ℕ => 1 / ((n:ℝ)+1)^2) (π^2/6) := by
     have eq : (fun n => -1/(2*x) * term x n) = fun n => reciprocal n x := by
       ext n
       unfold reciprocal term
-      rw [← neg_sub ((n:ℝ)+1)^2, div_neg]
+      rw [← neg_sub (((n:ℝ)+1)^2), div_neg]
       field_simp
-      <;> ring
     rw [eq] at hs
-    rw [hs.tsum_eq, sinc_of_ne_zero (mul_ne_zero pi_ne_zero h0),cot_eq_cos_div_sin]
+    rw [hs.tsum_eq, Pi.div_apply, sinc_of_ne_zero (mul_ne_zero pi_ne_zero h0),cot_eq_cos_div_sin]
     have := sin_ne goodx
     field_simp
-    <;> ring
+    ring
   have h := tendsto_nhds_unique cs he
   have e : π^3/3 / (2*π*sinc (π*0)) = π^2/6 := by
     simp only [mul_zero,sinc_zero,mul_one]
     field_simp
+    norm_num
   simpa [reciprocal] using (summableBase.hasSum_iff.mpr (h.trans e))
 
 theorem certificate :
     (∀ a : ℝ, (∀ n : ℤ, a ≠ n) →
       (∀ t : ℝ, |t| ≤ 1/2 → f a t = ↑(cos (2*π*a*t))) ∧
       (∀ n : ℤ, AddCircle.fourierCoeff (f a) n =
-        ↑(((-1:ℝ)^n * sin (π*a)/(2*π)) * (2*a/(a^2-(n:ℝ)^2)))) ∧
+        ↑(((-1:ℝ)^n * sin (π*a)/(2*π)) * (2*a/(a^2-(n:ℝ)^2)) : ℝ)) ∧
       HasSum (fun j : ℕ => 2*a/(a^2-((j:ℝ)+1)^2)) (π*cot (π*a)-1/a)) ∧
     HasSum (fun n : ℕ => 1 / ((n:ℝ)+1)^2) (π^2/6) := by
   refine ⟨fun a ha => ⟨value a, ?_, corner ha⟩,basel⟩

@@ -1,4 +1,5 @@
 import Arche.Lessons.FourierSeries.Pointwise
+import Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged1.Fresnel
 
 namespace Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged1.Gauss
 
@@ -237,3 +238,13 @@ lemma finish (existsC : ∃ C, Limit C) :
   simp only [Complex.ofReal_natCast,G,chirp,w] at e
   apply e.trans
   ring
+
+theorem certificate :
+    Tendsto (fun p : ℝ × ℝ => ∫ x in -p.1..p.2,
+      Complex.exp (2 * π * Complex.I * (x:ℂ)^2)) atTop (𝓝 ((1+Complex.I)/2)) ∧
+    ∀ N : ℕ, 0 < N → (∑ j ∈ range N, Complex.exp (2 * π * Complex.I * (j:ℂ)^2 / N)) =
+      (Real.sqrt N : ℂ) * (1+Complex.I) * (1 + Complex.I ^ (-(N:ℤ))) / 2 :=
+  finish Fresnel.converges
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaFourierPointwiseFarHalfChanged1.Gauss

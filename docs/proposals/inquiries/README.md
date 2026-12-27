@@ -15,6 +15,9 @@
 | The crossing | Can a list be complete? | `one-argument` | about 11,000 | 33 | 7 |
 | The price of a turn | Which turns can live together? | `rotations` | about 11,800 | 32 | 10 |
 | Weight and room | How far can a message be squeezed? | `entropy` | about 11,700 | 49 | 10 |
+| Forbidden primes | Why do two primes know about each other? | `reciprocity` | about 9,700 | 39 | 8 |
+| Home again | Must a walk without a plan come home? | `walks` | about 10,800 | 38 | 8 |
+| Which one first? | When may two limits change places? | `exchange` | about 9,600 | 39 | 8 |
 | Again and again | When does repeating a step lead to a solution? | `contraction` | about 8,000 | 33 | 7 |
 
 A formula counts as one word. For comparison, the median reading has about 3,000 words in its source file, the treatises 1,900 to 3,700, and the text files of the earlier experiments 900 to 5,000 with their code.

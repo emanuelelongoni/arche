@@ -1,10 +1,10 @@
 // Reads the text of an inquiry: its head, its chapters, and the blocks of a chapter. No page is needed, so the check and the build use it too.
 
-/** Round quotation marks outside formulas, and a stop after a formula goes into it, so that no line begins with it. */
+/** Round quotation marks outside formulas (a mark straight after a formula closes), and a stop after a formula goes into it, so that no line begins with it. */
 const set = (text) =>
   text
     .split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/)
-    .map((t, i) => (i % 2 ? t : t.replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’")))
+    .map((t, i) => (i % 2 ? t : t.replace(i ? /([\s(])"/g : /(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’")))
     .join("")
     .replace(/(\$\$[\s\S]*?\$\$)|\$([^$]+)\$([.,;:?])/g, (all, block, t, stop) => (block ? all : `$${t}\\mathord{${stop}}$`));
 

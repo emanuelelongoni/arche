@@ -59,7 +59,7 @@ export async function ready() {
 export async function open(repo) {
   const all = JSON.parse(await run("gh", ["api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], { cwd: repo }));
   const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
-    .map((p) => ({ n: p.number, branch: p.head.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
+    .map((p) => ({ n: p.number, branch: p.head.ref, base: p.base.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
     // Where two touch the same lines the later one counts, so drafts come first and the newest work last.
     .sort((a, b) => b.draft - a.draft || a.n - b.n);
   const heads = await run("git", ["-C", repo, "ls-remote", "origin", ...[BASE, "main", "online"].map((b) => `refs/heads/${b}`)]);
@@ -69,11 +69,13 @@ export async function open(repo) {
 
 /** Of these pull requests, those that hold a file which this error names. */
 export async function blamed(repo, pulls, error) {
-  // Behind the error stand the files that only lead to it.
-  error = error.split(/^(Import traces?:| +at .*node_modules)/m)[0];
+  // Files that only lead to the error say nothing. The message may begin in the middle of a list of them.
+  error = error.replace(/^.*\[(Client Component \w+|Server Component)\]$/gm, "").split(/^(Import traces?:| +at .*node_modules)/m)[0];
   const found = [];
   for (const p of pulls) {
-    const files = (await run("git", ["-C", repo, "diff", "--name-only", `origin/${BASE}...origin/${p.branch}`])).split("\n");
+    // A pull request on top of another answers only for what it adds itself.
+    const own = (base) => run("git", ["-C", repo, "diff", "--name-only", `origin/${base}...origin/${p.branch}`]);
+    const files = (await own(p.base).catch(() => own(BASE))).split("\n");
     if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
   }
   return found;

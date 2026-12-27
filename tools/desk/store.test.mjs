@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { joined, onceEach } from "./prepare.mjs";
+import { blamed, joined, onceEach } from "./prepare.mjs";
 import { Refused, Store, decide, handing, sane, standing } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A" };
@@ -85,4 +86,28 @@ test("what two branches add to the list of things that compute is kept from both
   assert.equal(both.match(/^import .* from/gm).length, 2);
   assert.ok(both.startsWith('"use client";'));
   assert.equal(joined(both, with_("Boat")), both);
+});
+
+test("a pull request answers for the files that do not build, not for those that lead to them or for the one below it", async (t) => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-"));
+  t.after(() => rmSync(repo, { recursive: true }));
+  const git = (...args) => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@localhost", "-c", "commit.gpgsign=false", ...args]);
+  const branch = (name, from, file) => {
+    git("checkout", "-q", "--detach", ...(from ? [`origin/${from}`] : []));
+    mkdirSync(join(repo, "web"), { recursive: true });
+    writeFileSync(join(repo, "web", file), name);
+    git("add", ".");
+    git("commit", "-qm", name);
+    git("update-ref", `refs/remotes/origin/${name}`, "HEAD");
+  };
+  git("init", "-q");
+  git("commit", "-q", "--allow-empty", "-m", "start");
+  git("update-ref", "refs/remotes/origin/claude/inquiry-uniform-fibres", "HEAD");
+  branch("below", null, "Live.tsx");
+  branch("broken", "below", "parts.tsx");
+  branch("fine", "below", "other.tsx");
+  const pulls = [{ n: 1, branch: "below", base: "claude/inquiry-uniform-fibres" }, { n: 2, branch: "broken", base: "below" }, { n: 3, branch: "fine", base: "below" }];
+  const names = async (error) => (await blamed(repo, pulls, error)).map((p) => p.n);
+  assert.deepEqual(await names("    ./web/Live.tsx [Client Component SSR]\n    ./web/other.tsx [Server Component]\n\n./web/parts.tsx:3:1\nExport Vector doesn't exist\n"), [2]);
+  assert.deepEqual(await names("./web/Live.tsx:3:1\nUnexpected token\n"), [1]);
 });

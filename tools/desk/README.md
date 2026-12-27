@@ -12,7 +12,7 @@ It opens http://localhost:4600/_desk/. The first start takes about five minutes,
 
 - **Gathers.** `prepare.mjs` merges the base branch, main and every open pull request, drafts too, into a throwaway checkout and builds the site there. Astra's `codex/` branches come in once they are merged. `collect.py` counts: every text that waits, what changed in those that are online, and every unit of the plan on its level, 0 to 6.
 - **Keeps itself up to date.** While the desk or a page is open, it looks every ten minutes for what was pushed. The new site is built in a second copy, with low priority, and takes the place of the first when it answers, so reading never pauses. "Fetched …" at the top fetches at once, or turns this off. The desk sees only what is pushed to an open pull request.
-- **Leaves out what does not build.** If the build fails, the pull requests that hold a file named in the error wait outside until they are pushed again, and Review names them.
+- **Leaves out what does not build.** If the build fails, the pull requests that hold a file named in the error wait outside until one of them is pushed again or the desk is started anew, and Review names them.
 - **Serves the real site**, with all links, drills and scenes, and lays a bar over each page (`ui/bar.js`). Stories of the next nine days come from a second server whose clock is ahead (`later.cjs`).
 - **Keeps** what the editor writes in `.desk/data`, one JSON file for each thing. The folder stands beside the main checkout, also when the desk is started from a worktree, and git ignores it. **The repository is public, so none of it belongs in a commit.**
 

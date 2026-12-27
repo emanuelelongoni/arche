@@ -114,8 +114,9 @@ async function refresh() {
     say("Looking for what is new");
     await ready();
     let { pulls, sign } = await pullRequests(REPO);
-    // What did not build last time and was not touched since will not build now.
-    let out = live.out.filter((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha));
+    // What did not build last time will not build now, unless one of those left out was touched since, which may mend the others too.
+    // A desk that has just been started tries them all: it may be a newer one that knows better whom to blame.
+    let out = tried !== null && live.out.every((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha)) ? live.out : [];
     pulls = pulls.filter((p) => !out.some((o) => o.n === p.n));
     tried = sign;
     await stop(copy);

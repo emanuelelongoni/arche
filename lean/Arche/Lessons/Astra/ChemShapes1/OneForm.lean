@@ -333,3 +333,51 @@ lemma squarePairs : (pairs D).ncard = 2 := by
     rintro (rfl|rfl)
     · exact ⟨0,1,by decide,by rw [c 0 1 (by decide),ite_eq_right (by decide)]⟩
     · exact ⟨0,2,by decide,by rw [c 0 2 (by decide),ite_eq_left (by decide)]⟩
+
+def same (P : I → V) (p q : S) : Prop :=
+  (QuotientGroup.mk p : S ⧸ group P true) = QuotientGroup.mk q
+
+theorem certificate :
+    (∀ P : I → V, Function.Injective P → PairTransitive P → Regular P) ∧
+    (∀ P : I → V, Regular P →
+      PairTransitive P ∧ (∀ b, (pairs (acts P b)).ncard = 1) ∧
+      (acts P false).ncard = 24 ∧ (acts P true).ncard = 12 ∧
+      forms P false = 1 ∧ forms P true = 2 ∧
+      (∃ σ A u, Moves P σ A u ∧ A.det = -1) ∧
+      (∀ p σ A u, Moves P σ A u → A.det = -1 → ¬ same P p (p * σ))) ∧
+    ∀ r : ℝ, 0 < r →
+      (∀ b, (pairs (acts (square r) b)).ncard = 2 ∧
+        (acts (square r) b).ncard = 8 ∧ forms (square r) b = 3) ∧
+      ∀ p σ A u, Moves (square r) σ A u → same (square r) p (p * σ) := by
+  refine ⟨fun _ => first,?_,?_⟩
+  · intro P h
+    obtain ⟨a,b,c,e⟩ := tetra h
+    have m : (acts P false).ncard = 24 := by
+      rw [a,Set.ncard_univ,Nat.card_perm,Nat.card_fin]; rfl
+    have n : (acts P true).ncard = 12 := by
+      rw [b,← Nat.card_coe_set_eq]
+      have t := (alternatingGroup I).index_mul_card
+      rw [alternatingGroup.index_eq_two,Nat.card_perm,Nat.card_fin] at t
+      norm_num [I,Nat.factorial] at t
+      exact t
+    have f := count (P := P) (b := false)
+    have g := count (P := P) (b := true)
+    rw [m] at f
+    rw [n] at g
+    refine ⟨c,tetraPairs h,m,n,by omega,by omega,⟨_,exchange h 0 1 (by decide)⟩,?_⟩
+    intro p σ A u w z
+    rw [same,QuotientGroup.eq,inv_mul_cancel_left]
+    exact e _ _ _ w z
+  · intro r h
+    constructor
+    · intro b
+      have n : (acts (square r) b).ncard = 8 := by rw [squareActs h b,dSize]
+      have m := count (P := square r) (b := b)
+      rw [n] at m
+      exact ⟨by rw [squareActs h b,squarePairs],n,by omega⟩
+    · intro p σ A u m
+      rw [same,QuotientGroup.eq,inv_mul_cancel_left]
+      change σ ∈ acts (square r) true
+      rw [squareActs h,← squareActs h false]
+      exact ⟨_,_,m,by simp⟩
+end Arche.Lessons.Astra.ChemShapes1.OneForm

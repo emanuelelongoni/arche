@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What ought to have a limit
+  ask: A sequence settles and does not converge. Whose fault is it?
+  say: 'The fault of the space: a point is missing. In a *complete* metric space every Cauchy sequence converges to a point of the space.'
+- part: Three ways to tell somebody where it is
+  ask: The steps of a Cauchy sequence may have no finite total length. How does the test with short steps still decide about it?
+  say: 'Skip. Choose places so late that the steps between the chosen terms are shorter than $\frac12, \frac14, \frac18, \dots$ Their total length is finite, so the chosen
+    terms converge, if short steps always arrive. And if a subsequence of a Cauchy sequence converges, all of it does.'
+- part: Complete or closed?
+  ask: What is the difference between "complete" and "closed"? When do they mean the same?
+  say: 'Closed is how a set lies in a larger space, and complete is what a space is by itself. A complete part of a metric space is always closed in it. A closed part is
+    complete if the larger space is complete.'
+- part: No gap in the wall
+  ask: Why has $b_n$ a positive distance from the space that the other basis vectors span? Why does this help?
+  say: 'That space has one dimension less, so by the step before it is complete, hence closed, and $b_n$ does not lie on it. Now $|t_n|$ times this distance is at most
+    the length of $t_1b_1 + \cdots + t_nb_n$. So coordinates settle when the vectors settle, and numbers that settle converge.'
+- part: Same limits, other gaps
+  ask: Two distances agree about all limits, and the space is complete for only one of them. How can that be?
+  say: 'The limits do not tell which sequences ought to have one. Drawn on a strip, with $h(x) = \frac x{1 + |x|}$, the line has the same convergent sequences as before. But
+    now $1, 2, 3, \dots$ settles, at an end where no number stands.'

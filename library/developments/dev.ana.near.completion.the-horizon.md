@@ -5,6 +5,7 @@ status: draft
 commission: the reading "how-gaps-are-filled" of the inquiry "nearness" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.near.completion.the-horizon/checks/
 mathematics: dev.ana.near.completion.the-horizon/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,10 @@ Somebody has only the table of these distances, and has never seen the drawing. 
 Suppose that we add a point $p$ to which the lamps converge. How far is it from the lamp $5$? We have no choice. The distance from $p$ to the lamp $5$ is close to the distance from the lamp $n$ to the lamp $5$ if $n$ is large. So it must be
 
 $$\lim_{n \to \infty}\left|\tfrac1n - \tfrac15\right| = \tfrac15 .$$
+
+:::aloud
+$\lim_{n \to \infty}\left|\tfrac1n - \tfrac15\right|$ | the limit, as n tends to infinity, of the absolute value of one over n minus one fifth
+:::
 
 All the lamps together have decided how far each of them is from a point that does not exist.
 
@@ -60,6 +65,8 @@ But [two sequences can wish for the same place][^same]. The lamps $1, 2, 3, \dot
 [^moving]: It exists, for $|d(x_m, y_m) - d(x_n, y_n)| \le d(x_m, x_n) + d(y_m, y_n)$, so these numbers settle. If $x_1', x_2', \dots$ wishes for the same place as $x_1, x_2, \dots$, then $d(x_n, y_n)$ and $d(x_n', y_n)$ differ by at most $d(x_n, x_n')$, which goes to $0$. So the limit is the same, and in the same way one may exchange $y_1, y_2, \dots$ And the triangle inequality holds for each $n$, so it holds in the limit.
 
 Where are the old points? The point $x$ is the wish $x, x, x, \dots$, which has been granted already. The distances of old points stay what they were.
+
+::live ana-near/wishes
 
 And now the question on which everything depends. We have added points for the sequences of *old* points. But now there are new points, and sequences of new points. Have we made new gaps?
 
@@ -133,6 +140,8 @@ Let $i : X \to Y$ be a completion of a metric space, and let $f$ be a bounded co
 
 No. The lamps that are bright and dark in turn refute it. What helps is a promise with *one* $\delta$ for each $\varepsilon$, everywhere the same: that $f$ is [uniformly continuous][^uniform]. Then a sequence that settles is taken to a sequence that settles. If the values lie in a complete space, they converge there, and this is the value at the missing point.
 
+::live ana-near/horizon
+
 [^uniform]: For each $\varepsilon > 0$ there is a $\delta > 0$ such that $d(f(x), f(x')) < \varepsilon$ for *all* $x$ and $x'$ with $d(x, x') < \delta$. [We met this promise](/read/dev.ana.near.limits.distances-alone) when we asked which maps keep Cauchy sequences. (It is more than one needs. On the fractions $x^2$ is not uniformly continuous, and it can be continued to all real numbers.)
 
 :::atom top.compact.extension | What is known on a dense part is known
@@ -150,6 +159,11 @@ Finally, let $\delta$ belong to $\varepsilon$ for $f$. If $x$ and $x'$ are close
 The first builder has made a completion $Y$ out of sequences, and the second a completion $Y'$ out of functions. Their points look quite different. Is it the same space?
 
 Both contain $X$, by maps $i$ and $i'$. On $X$ we know which point of $Y$ belongs to which point of $Y'$: to $i(x)$ belongs $i'(x)$. This keeps distances. And $X$ is dense in $Y$, and $Y'$ is complete. So the theorem gives exactly one continuous map $\varphi : Y \to Y'$ that continues this. In the same way there is a map $\psi : Y' \to Y$ back.
+
+:::aloud
+$\varphi : Y \to Y'$ | phi, from Y to Y prime
+$\psi \circ \varphi$ | psi after phi
+:::
 
 :::pause
 Why does one arrive at the same point if one goes to $Y'$ by $\varphi$ and back by $\psi$?

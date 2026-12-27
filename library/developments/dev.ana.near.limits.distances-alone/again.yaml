@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Only one limit
+  ask: Why does a sequence have at most one limit? Which laws of a distance does the argument use, and where?
+  say: 'A term far out is close to $p$ and to $q$. The detour by way of it is not shorter than $d(p, q)$ (the triangle inequality), and it does not
+    matter in which direction one measures. So $d(p, q)$ is smaller than every positive number, hence $0$. And only equal points have the distance $0$.'
+- part: What the halving distance is like
+  ask: Why is each point of a ball its centre, for the halving distance?
+  say: 'Because the distance of two integers is at most the larger one of their distances from any third integer. If $x$ and $q$ are both closer to $p$ than $r$,
+    they are closer than $r$ to each other. In most metric spaces this is false.'
+- part: To settle, and to arrive
+  ask: What is the difference between settling and arriving? Which of the two follows from the other in every metric space?
+  say: 'A sequence settles if its late terms are as close to each other as one likes. It arrives if there is a point of the space to which it converges.
+    Whatever converges settles. The sums $1, 5, 21, 85, \dots$ settle for the halving distance, and no integer is their limit.'
+- part: What must a map promise?
+  ask: Why does it not help a Cauchy sequence that a map is continuous? Which promise helps?
+  say: 'Continuity gives a $\delta$ at each point, and it may shrink from point to point. In a Cauchy sequence both points move, so one needs one $\delta$
+    for all pairs: uniform continuity. The map $\frac1x$ on the numbers with $0 < x \le 1$ is continuous and sends $1, \frac12, \frac13, \dots$ to
+    $1, 2, 3, \dots$'
+- part: A row of witnesses
+  ask: Suppose that $f$ is not continuous at $p$. How does one get a sequence that shows it?
+  say: 'There is an $\varepsilon > 0$ for which no $\delta$ is good enough. Let $\delta = 1, \frac12, \frac13, \dots$ fail one after the other. Each failure has a
+    witness $x_n$ with $d(x_n, p) < \frac1n$ and $d(f(x_n), f(p)) \ge \varepsilon$. So $x_n \to p$, and the images do not converge to $f(p)$.'
+- part: Two distances with the same limits
+  ask: When do two distances on a set agree about all limits?
+  say: 'Exactly when around every point each ball of the one contains a ball of the other, in both directions. If this fails, a row of witnesses gives a sequence about
+    which they disagree.'

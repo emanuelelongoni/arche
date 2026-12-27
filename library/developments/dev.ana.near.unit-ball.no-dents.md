@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-lengths-say" of the inquiry "nearness" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.near.unit-ball.no-dents/checks/
 mathematics: dev.ana.near.unit-ball.no-dents/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -35,6 +36,8 @@ Take the share $1 - s$ of the first arm and the share $s$ of the second, for any
 
 On squared paper one cannot take half a step, and so the star of the first step has its dents. But of many steps one can take one part along one arm and the rest along the other. The more steps there are, the better every share can be met. So the dents fill up.
 
+::live ana-near/own-shape
+
 On the telephone dents are possible, because the second arm is not as good from there: in the middle of one fast road there is usually no fast road in the direction of the other.
 
 Lengths of journeys add up when one follows the other. Besides this we have used two things about the country. It is the same everywhere. And a part of the way costs the same part of the length. Which distances are of this kind?
@@ -64,6 +67,11 @@ Let $V$ be a vector space over the real numbers. A *norm* gives to each $v$ in $
 - $\|v\| = 0$ only for $v = 0$;
 - $\|tv\| = |t|\,\|v\|$;
 - $\|v + w\| \le \|v\| + \|w\|$.
+:::
+
+:::aloud
+$\|v\|$ | the norm of v, or: the length of v
+$\|tv\| = |t|\,\|v\|$ | the norm of t v is the absolute value of t times the norm of v
 :::
 
 :::atom ana.near.norm-metric | Which distances come from lengths
@@ -106,6 +114,8 @@ Let $N(v) \ge 0$ be defined for all $v$ in a real vector space, with $N(v) = 0$ 
 
 So one can [see the triangle inequality][^balls]. And the shape gives the length back: for $v \ne 0$, enlarge or shrink $B$ from $0$ until $v$ lies on its edge. The factor is the length of $v$.
 
+::live ana-near/own-shape show=length
+
 [^balls]: ![balls]
   Value at most $1$, for $|x| + |y|$, for $\sqrt{x^2 + y^2}$ and for the larger of $|x|$ and $|y|$. The star belongs to $\left(\sqrt{|x|} + \sqrt{|y|}\right)^2$. It has dents: $(1, 0)$ and $(0, 1)$ get $1$, but their sum gets $4$.
 
@@ -127,6 +137,8 @@ In the hexagon the side from $(1, 0)$ to $(1, 1)$ is the shift $(0, 1)$. It is i
 (Stanisław Gołąb proved [in 1932](https://arxiv.org/abs/0708.2900) that for every norm in the plane this number lies between $3$ and $4$, ends included. We only quote this.)
 :::
 
+::live ana-near/own-shape show=pi
+
 ::drills ball
 
 ## Can two lengths disagree about a limit?
@@ -139,6 +151,11 @@ If there is a number $C$ with $\|v\|_{\text{mine}} \le C\,\|v\|_{\text{yours}}$ 
   The diamond lies in the disc, the disc in the square, and the square in the diamond of twice the size. So these three agree about all limits.
 
 Now let $\|\cdot\|$ be *any* length on $\mathbb R^n$. Let $t_1, \dots, t_n$ be the coordinates of $v$. Compare the length with the sum $|v|_1 = |t_1| + \cdots + |t_n|$ of their absolute values. One direction is quick. Let $b_1, \dots, b_n$ be the vectors of the [usual basis][^basis], and $C$ the largest of their lengths. Then
+
+:::aloud
+$\mathbb R^n$ | R n
+$|v|_1$ | the one-norm of v
+:::
 
 $$\|v\| = \|t_1b_1 + \cdots + t_nb_n\| \le |t_1|\,\|b_1\| + \cdots + |t_n|\,\|b_n\| \le C\,|v|_1 .$$
 
@@ -166,9 +183,16 @@ Let $V$ be a real vector space with a finite basis. For any two norms on $V$ the
 
 In $\mathbb R^n$ we shall never disagree about a limit, however strange our lengths are.
 
+::live ana-near/own-shape show=compare
+
 ## Where they disagree
 
 How different were two days? Compare the curves of their temperatures. You may take the largest gap between them, or the area between them. Both are lengths, [on the vector space][^functions] of continuous functions $f$ for $0 \le x \le 1$: the *height* $\max|f(x)|$ and the *area* $\int_0^1|f(x)|\,dx$.
+
+:::aloud
+$\max|f(x)|$ | the maximum of the absolute value of f of x
+$\int_0^1|f(x)|\,dx$ | the integral from zero to one of the absolute value of f of x, d x
+:::
 
 [^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). If a continuous $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$.
 

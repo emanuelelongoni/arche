@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-distances-say" of the inquiry "nearness" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.near.limits.distances-alone/checks/
 mathematics: dev.ana.near.limits.distances-alone/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -41,6 +42,12 @@ The words "closer and closer" are not enough for a limit. The numbers $1, \tfrac
 
 :::atom top.baire.sequences | Convergence
 Let $d(x, y)$ be the distance of $x$ and $y$. The sequence $x_1, x_2, x_3, \dots$ *converges* to $p$ if for every $\varepsilon > 0$ there is an $N$ such that $d(x_n, p) < \varepsilon$ for all $n \ge N$. One writes $x_n \to p$ and calls $p$ a *limit* of the sequence.
+:::
+
+:::aloud
+$d(x, y)$ | d of x and y
+$\varepsilon$ | epsilon
+$x_n \to p$ | x n tends to p
 :::
 
 So the sums converge to $-1$. We would like to say that $-1$ is *the* limit. But could they converge to $5$ as well?
@@ -96,6 +103,8 @@ $$\dots, -11, -3, 5, 13, 21, \dots$$
 
 Look at this ball from $13$ and not from $5$, and nothing changes: the same numbers differ from $13$ by a multiple of $8$. For the halving distance *every point of a ball is its centre*. For let $q$ be in $B(p, r)$. If $x$ is in $B(p, r)$ too, then its distance from $q$ is at most the larger of $d(x, p)$ and $d(p, q)$, so it is less than $r$, and $x$ is in $B(q, r)$. The other way round it is the same. So two balls with the same radius are equal, or they have no point in common.
 
+::live ana-near/balls
+
 :::note
 *Two subjects, one fact.* If you know groups: the ball around $0$ consists of the multiples of $8$ and is a subgroup, and the ball around $5$ is one of its cosets. That each of its points is a centre says that [a coset can be named by any of its elements](/read/dev.grp.cosets.lagrange.equal-cosets).
 :::
@@ -111,6 +120,8 @@ From the $n$th sum on, any two of them differ by a multiple of $4^n$, because on
 A sequence $x_1, x_2, \dots$ in a metric space is a *Cauchy sequence* if for every $\varepsilon > 0$ there is an $N$ such that $d(x_m, x_n) < \varepsilon$ for all $m, n \ge N$. It settles among its own members.
 
 Is there an integer $s$ to which our sums converge? Multiply and add: $3s_n + 1 = 4^n$. On the right we see that $3s_n + 1 \to 0$. But if $s_n \to s$, then $3s_n + 1 \to 3s + 1$, for the difference $3(s_n - s)$ can be halved at least as often as $s_n - s$. There is only one limit, so $3s + 1 = 0$. [No integer does this][^third-of-minus-one]. The sums settle, and there is nothing where they settle.
+
+::live ana-near/own-walk
 
 [^third-of-minus-one]: A fraction does: $-\tfrac13$. A fraction with an odd denominator can be halved as often as its numerator. In this sense $s_n - \left(-\tfrac13\right) = \tfrac{4^n}3$ is as small as $4^n$. More about [such sizes of fractions](/atom/nt.padic.absolute-value).
 
@@ -145,6 +156,11 @@ In a metric space
 Now let $f$ be a map from one metric space to another. We write $d$ for both distances. If $x_n \to p$, we would like to have $f(x_n) \to f(p)$. What must $f$ promise for that?
 
 Somebody names an $\varepsilon > 0$ and wants $f(x_n)$ to be closer to $f(p)$ than $\varepsilon$, for all late $n$. All we know is that $x_n$ is as close to $p$ as we like. So $f$ has to tell us how close is close enough: a $\delta > 0$ such that $d(x, p) < \delta$ implies $d(f(x), f(p)) < \varepsilon$. If it has such an answer for every $\varepsilon$, it is *continuous at* $p$.
+
+:::aloud
+$\delta$ | delta
+$d(f(x), f(p))$ | d of f of x and f of p
+:::
 
 Next, let $x_1, x_2, \dots$ be only a Cauchy sequence. We would like $f(x_1), f(x_2), \dots$ to be one too. But now no $p$ is given at which to ask for $\delta$. We must compare $f(x_m)$ with $f(x_n)$, and both points move.
 
@@ -195,6 +211,8 @@ and $\frac1{\sqrt x}$ exceeds every $L$ when $x$ is small enough. For $x = \tfra
 :::
 
 How a map changes distances depends on what distance means. Take $f(x) = 1 + 2x$ on the integers. For the usual distance it doubles every distance. For the halving distance, it *halves* every distance, because the difference $2(x - y)$ can be halved once more than $x - y$. Start at $0$ and apply $f$ again and again: you get $1, 3, 7, 15, \dots$, our sums from the beginning. And $-1$ is the number that $f$ leaves alone. Is this an accident? If a map multiplies all distances by at most one common factor below $1$, and the space is complete and not empty, then [such a walk always leads to the solution of $x = f(x)$](/read/dev.ana.contract.banach.repeating-a-step). Our space is not complete, and we were lucky. With $1 + 4x$ the same walk gives $1, 5, 21, 85, \dots$, and we know that it arrives nowhere.
+
+::live ana-near/own-walk show=pair
 
 ::drills promises
 

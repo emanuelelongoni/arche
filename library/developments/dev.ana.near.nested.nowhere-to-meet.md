@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-is-complete" of the inquiry "nearness" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.near.nested.nowhere-to-meet/checks/
 mathematics: dev.ana.near.nested.nowhere-to-meet/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -30,6 +31,8 @@ And after eight? Finish the argument.
 +++
 Take a moment a little after eight, say $a$. From some evening on, the lamp is fully bright from $a$ on. So the area between $f$ and the height $1$ after the moment $a$ is $0$, and $f = 1$ there. This holds for every $a$ after eight. So $f$ is $0$ at eight and $1$ immediately afterwards. It jumps, and it is not continuous.
 :::
+
+::live ana-near/evening
 
 ## What ought to have a limit
 
@@ -73,6 +76,11 @@ For each of them one can ask whether there is always something at the place. We 
 
 :::atom ana.near.nested | A point inside all fences
 A metric space $X$ is complete exactly if this holds: whenever $A_1 \supseteq A_2 \supseteq A_3 \supseteq \cdots$ are closed subsets of $X$, none of them empty, and their diameters go to $0$, some point lies in all of them.
+:::
+
+:::aloud
+$A_1 \supseteq A_2$ | A one contains A two
+$\infty$ | infinity
 :::
 
 *From footprints to fences.* Let $X$ be complete, and let such sets be given. Leave a footprint inside each fence: choose $x_n$ in $A_n$. From the $N$th on all footprints are inside $A_N$, so they are no farther apart than its diameter. So they settle, and they converge to some $p$. And since $A_N$ is closed and contains all but finitely many of them, it contains $p$. This holds for each $N$.
@@ -208,6 +216,8 @@ So the limits do not tell which sequences *ought* to have a limit. The distance 
 ::drills strip
 
 And the evenings? They settle if you measure the area. If you measure the *largest gap* between two curves, they do not settle at all. For take the moment of some evening at which the light has grown to $\tfrac12$. On all evenings that are at least twice as quick, it is $1$ at that moment. So the gap is at least $\tfrac12$. And for the largest gap nothing is missing among the continuous curves. (You can prove this in the first problem.)
+
+::live ana-near/evening show=gap
 
 :::recall guess
 Is the curve that you guessed a limit of the evenings if one measures the largest gap? And if one measures the area and may use curves with jumps?

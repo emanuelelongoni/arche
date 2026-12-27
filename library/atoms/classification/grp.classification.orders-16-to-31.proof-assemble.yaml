@@ -16,14 +16,14 @@ source:
   last: 367
 cited_uses:
 - atom: grp.homs.correspondence
-  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
-    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]] and
+    [[x.grp.classification.orders-16-to-31-and-counting.03]].
 - atom: grp.sylow.no-simple-below-60
-  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
-    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]] and
+    [[x.grp.classification.orders-16-to-31-and-counting.03]].
 - atom: x.grp.classification.orders-16-to-31-and-counting.03
-  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
-    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]] and
+    [[x.grp.classification.orders-16-to-31-and-counting.03]].
 proves: grp.classification.orders-16-to-31
 scope_review: reconciled
 references:
@@ -42,11 +42,10 @@ references:
 - x.grp.classification.orders-16-to-31-and-counting.03
 annotations:
   uses_note:
-  - The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
-    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+  - The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]] and [[x.grp.classification.orders-16-to-31-and-counting.03]].
   packaging:
-  - Assembly of cited results; for two orders, an exhaustive computer search whose completeness is argued
-    above. This is not a proof a reader can check line by line, and the lesson does not claim one.
+  - Assembly of cited results; for two orders, an exhaustive computer search whose completeness is argued above.
+    This is not a proof a reader can check line by line, and the lesson does not claim one.
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -84,5 +83,10 @@ requires:
     search.
 - atom: x.grp.classification.orders-16-to-31-and-counting.03.solution
   capability: apply
-  reason: Read the multiplication law built from the normal subgroup, lift action and power in constructing
-    every candidate table.
+  reason: Read the multiplication law built from the normal subgroup, lift action and power in constructing every
+    candidate table.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersToAndCounting1/Assembly.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersToAndCounting1.Assembly.certificate
+  scope: All sixteen class counts, 65 and 93 totals. The exceptional orders 16 and 24 use exhaustive prime-index
+    extensions, kernel-checked tables and explicit isomorphisms, with no reliance on Python correctness.

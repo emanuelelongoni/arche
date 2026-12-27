@@ -69,7 +69,7 @@ readings:
       characters/why-characters-orthogonal: Let $T$ commute with an irreducible complex representation of a finite group. It has an eigenvalue $\lambda$. The group keeps the kernel of $T-\lambda$, so this is the whole space and $T=\lambda$. This lemma of Schur gives the orthogonality of the characters.
       annihilate/why-operator-satisfy-own-polynomial: The first relation among $v,Tv,T^2v,\ldots$ becomes a tool of its own.
     note: >-
-      The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which returns. The statement on $AB$ and $BA$ is here because it says for square matrices of the same size over a field that the two products have the same characteristic polynomial, hence the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
+      The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which is kept by a single turn. The statement on $AB$ and $BA$ is here because it says for square matrices of the same size over a field that the two products have the same characteristic polynomial, hence the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
 
   - id: what-kept-subspace-look-like
     exists: dev.lin.invariant.blocks.deck-of-cards
@@ -105,7 +105,7 @@ readings:
     question: When is there a basis of eigenvectors?
     role: spine
     answer: >-
-      The eigenvectors for one eigenvalue form together with zero a subspace, its eigenspace, and the dimension of this is at most the multiplicity of the root. There is a basis of eigenvectors exactly when the polynomial has all its roots in the field and every one of these dimensions is as large as possible. It is enough that some product of different factors of degree one vanishes at the operator.
+      The eigenvectors for one eigenvalue form together with zero a subspace, its eigenspace, and the dimension of this is at most the multiplicity of the root. There is a basis of eigenvectors exactly when the polynomial has all its roots in the field and every one of these dimensions is as large as possible. It is enough that a product of factors $t-\lambda$ with different numbers $\lambda$ in the field vanishes at the operator.
       So over the complex numbers every operator of finite order has such a basis.
     opening: >-
       Transposing is a linear map on the square matrices of one size, at least two, and doing it twice changes nothing. Every real matrix is the sum of a symmetric one and one that changes its sign. So two eigenspaces fill the whole space. What happens to this argument in characteristic two?

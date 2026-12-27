@@ -23,8 +23,8 @@ lemma products (F : orderCycleTemplateSlots m ≃ Fin n) :
   constructor
   · rintro ⟨d,rfl⟩
     refine ⟨fun b => ((d.toAdd b.1 b.2).val : ℤ), ?_⟩
-    rw [← Multiplicative.ofAdd_toAdd d, conjugacyRotationProductOfCycles, word]
-    simp only [zpow_natCast]
+    exact (show word F _ = _ by unfold word; simp only [zpow_natCast]).trans
+      (conjugacyRotationProductOfCycles F d.toAdd).symm
   · rintro ⟨e,rfl⟩
     change word F e ∈ conjugacyRotationSubgroup F
     rw [conjugacyRotationSubgroupGeneratedByCycles, word]

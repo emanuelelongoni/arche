@@ -3,6 +3,7 @@ import { run } from "./engine.js";
 /** One file for each treatise, subject, arc and turn of the atlas, fetched only when its page is opened. */
 const SCENES = {
   loops: () => import("./loops.js"),
+  topology: () => import("./topology.js"),
   table: () => import("./table.js"),
   waves: () => import("./waves.js"),
   primes: () => import("./primes.js"),

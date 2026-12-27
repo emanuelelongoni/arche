@@ -367,6 +367,12 @@
   --k: #C42A1A;
   --ff: Ysabeau,sans-serif;
 }
+.treatise[data-style=topology] {
+  --b: #A12A1D;
+  --c: #FFF2DF;
+  --k: #FFCE45;
+  --ff: Zilla,serif;
+}
 .treatise[data-style=film] {
   --b: #E9E5DC;
   --c: #1b1917;
@@ -494,6 +500,9 @@
   background: none;
 }
 .treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"], [data-style="linear"]) .top {
+  --sign: var(--c);
+}
+.treatise[data-style="topology"] .top {
   --sign: var(--c);
 }
 .treatise .pin {

@@ -91,7 +91,7 @@ You need neither a clock nor the number $g$ to test this. Hang a second weight b
 *What to expect.* A stretch of $25$ centimetres gives about one second for each bob. Keep the swing on the thread small. At fifteen degrees to each side it takes about $0.4$ percent longer than the smallest swings. Rubber does not pull quite in proportion to its stretch, and it has some weight itself. So don't be surprised if the two part after some time. A steel spring does better. These are calculations. We have not done the experiment.
 :::
 
-If the two do not keep together, the reason can be found. Hang something light on the keys, a tenth of their weight, and then only a twentieth. If the pull is in proportion, the band gets longer by a tenth of $d$, and by a twentieth. One such load is only a hint, because it tells the average over a whole piece of the band's way. What counts is where the quotient goes when the loads get smaller and smaller. If in the end the band gives way by more than this share of $d$, it is softer at this place than we thought, and small bobs take longer than small swings on the thread. What counts is not the whole stretch, but how the pull changes *near the place of rest*.
+If the two do not keep together, the reason can be found. Hang something light on the keys, a tenth of their weight, and then only a twentieth. If the pull is in proportion, the band gets longer by a tenth of $d$, and by a twentieth. One such load is only a hint, because it tells the average over a whole piece of the band's way. So divide the extra stretch by the extra weight, and see where the quotient goes when the loads, and with them the extra stretch, get smaller and smaller. If it goes to something greater than $d$ divided by the weight of the keys, the band is softer at this place than we thought, and small bobs take longer than small swings on the thread. What counts is not the whole stretch, but how the pull changes *near the place of rest*.
 
 This last remark is the key to the first riddle.
 
@@ -137,7 +137,7 @@ The landscape with a corner you nearly know. In $V(x) = g\,|x|$ a thing falls fr
 Here is a test, then, that you can do with your ears or your eyes. Let the swings get narrower and narrower. *Where do their times go?*
 
 - They approach a positive number, if the landscape is smooth and $V''(0) > 0$. That is the theorem.
-- They grow beyond every bound, if it is smooth and $V''(0) = 0$. For then the push at distances up to $h$ is at most $\eta h$, where $\eta$ goes to $0$ with $h$. So weakly pushed, a thing that is let go at rest at the distance $h$ needs at least the time $\sqrt{2/\eta}$ only to reach the middle.
+- They grow beyond every bound, if it is smooth and $V''(0) = 0$. For then the push at distances up to $h$ is at most $\eta h$, where $\eta$ goes to $0$ with $h$. Take a swing through the middle, and let $h$ be its greatest distance from there. At that distance the thing is at rest for a moment, and so weakly pushed, it needs at least the time $\sqrt{2/\eta}$ only to come back to the middle.
 - If they go to $0$, as for the ball, the landscape is not smooth at the bottom.
 
 Here *smooth* means that $V$ has a continuous second derivative. To compare two widths is not enough. In the landscape $x^4 - x^6$ there are a wide and a narrow swing that take equally long, and yet there is no parabola at the bottom.

@@ -17,20 +17,20 @@ theorem certificate :
   have d (z : E) := (((gp z).pow 2).add ((gq z).pow 2)).sub_const 1
   have mul (z w : E) : fderiv ℝ p z w = z.2*w.1 + z.1*w.2 := by
     unfold p
-    rw [((gp z).mul (gq z)).fderiv]
+    erw [((gp z).mul (gq z)).fderiv]
     simp
     <;> ring
   refine ⟨by norm_num [g],?_,by simp,?_,mul,by simp [p],?_,by simp [p],?_⟩
   · intro h
     unfold g at h
-    rw [(d _).fderiv] at h
+    erw [(d _).fderiv] at h
     have := DFunLike.congr_fun h ((1,0):E)
     norm_num at this
   · intro z hz
     unfold g at *
-    rw [((d z).pow 2).fderiv]
-    simp [hz]
-  · ext w
+    erw [((d z).pow 2).fderiv]
+    simp [Pi.add_apply,hz]
+  · apply ContinuousLinearMap.ext; intro w
     simp [mul]
   · intro h
     have m := mul (0,3) (1,0)

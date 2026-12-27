@@ -16,7 +16,7 @@ theorem certificate :
   have eq (z : E) (l : ℝ) : fderiv ℝ f z = l • fderiv ℝ g z ↔
       3 = l*(2*z.1) ∧ 4 = l*(2*z.2) := by
     unfold f g
-    rw [(((a z).const_mul 3).add ((b z).const_mul 4)).fderiv,
+    erw [(((a z).const_mul 3).add ((b z).const_mul 4)).fderiv,
       ((((a z).pow 2).add ((b z).pow 2)).sub_const 25).fderiv]
     constructor
     · intro h
@@ -24,7 +24,7 @@ theorem certificate :
       · simpa [two_mul] using DFunLike.congr_fun h ((1,0):E)
       · simpa [two_mul] using DFunLike.congr_fun h ((0,1):E)
     · rintro ⟨h,k⟩
-      ext w
+      apply ContinuousLinearMap.ext; intro w
       simp
       <;> linear_combination w.1*h + w.2*k
   refine ⟨by norm_num [g],by norm_num [f],by norm_num [g],by norm_num [f],?_,?_,?_⟩

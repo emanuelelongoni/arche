@@ -1,6 +1,5 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
-# Without certificate so far: the numbers in the notes of where-to-measure and shuffled.
-# They were recomputed exactly (fractions) and by an independent reviewer.
+# The certificates for what the notes assert are in lean/Arche/Drills/Claims/ChanceAndLines.lean.
 - id: where-to-measure
   title: Where should one measure?
   question: |-
@@ -9,13 +8,13 @@
     1. You believe in a straight line and want to know its slope. Compare several choices of six places. Which one is best, and can you prove it for every even $n \ge 2$? What about odd $n \ge 3$?
     2. Now you believe in a parabola $c + dx + ex^2$ and want to know $e$. Try eight measurements at three places. How often should one measure at each of them? What does the list of weights for $e$ look like in the best case that you find?
     3. Your best choice in the first part has a great weakness, if the straight line should be a wrong model. Which one? What would you give up to be protected, and how much does it cost?
-    4. Look for a principle that covers both cases. It may help to turn the question round: a list of weights with the right products is given, and one asks which places make it short.
+    4. Look for a principle that covers both cases. It may help to choose the places and the weights together. How short can the list of weights be, if its products with the columns of the model must pick out the number that you want?
   good:
     - "The best choice for a line is proved to be the best among all choices, and not only compared with some others."
     - "It is said for which question a choice of places is good. No choice is simply the best."
     - "The third part has numbers in it."
   note: |-
-    Two checks. For the slope from six measurements the variance $\frac{\sigma^2}{6}$ can be reached. For $e$ from eight measurements the variance $\frac{\sigma^2}{2}$ can be reached. For eight places at equal distances from $-1$ to $1$ the smallest variance for $e$ is about $0.89\sigma^2$.
+    Three checks. For the slope from six measurements the variance $\frac{\sigma^2}{6}$ can be reached. For $e$ from eight measurements the variance $\frac{\sigma^2}{2}$ can be reached. For eight places at equal distances from $-1$ to $1$ the smallest variance for $e$ is about $0.89\sigma^2$.
   why: |-
     *The noise is not chosen, but the angle is.* The best estimate from bad places can be worse than a simple estimate from good ones.
 - id: shuffled
@@ -46,7 +45,7 @@
     4. Measure once more on another day at the same places. Compare the error on the new results with the error on the old ones. What did you expect?
   good:
     - "The plan was written before the measurement, and changes of the plan are mentioned."
-    - "Each assumption is named, with a reason to believe or to doubt it. That the errors are independent is the one that is most often forgotten."
+    - "Each assumption is named, with a reason to believe or to doubt it. The independence of the errors is among them: could measurements of the same day share an error?"
     - "The result is said in words that do not promise more than the method does."
   why: |-
     *The theorem begins after the model.* Whether the model is any good is decided at the table with the pendulum.

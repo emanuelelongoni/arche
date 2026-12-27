@@ -1,14 +1,14 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
-# Without certificate so far: what the notes assert. It was recalculated by an independent reviewer.
+# The certificates for what the notes assert are in lean/Arche/Drills/Claims/ChanceAndLines.lean.
 - id: rank-the-players
   title: Who is the best player?
   question: |-
-    In a tournament each player $i$ has an unknown strength $s_i$, a real number. The model says that $i$ wins a game against $j$ with the chance $\sigma(s_i - s_j)$, and that all games are independent. Somebody hands you a list of games and results.
+    In a tournament each player $i$ has an unknown strength $s_i$, a real number. The model says that $i$ wins a game against $j$ with the chance $\sigma(s_i - s_j)$, and that all games are independent. Every game has a winner, and who plays whom was fixed beforehand. Somebody hands you the list of the games and their results. The best strengths are those for which the chance of these results is greatest.
 
     1. Which numbers of the list are enough to find the best strengths? Write down the equations that the best strengths satisfy, and say them in words.
-    2. The strengths are never determined completely. What can be added without changing any chance?
+    2. The strengths are never determined completely. What can be added without changing the chance of any possible pairing? And what more can be changed without changing the chances of the games in the list, if some players never met, not even through others?
     3. For which lists of results are there best strengths? Draw an arrow from the winner to the loser of each game, and look for a condition on the picture. Begin with three players.
-    4. What does your condition say about a player who has won all games? What would you do about such a player in practice?
+    4. What does your condition say about a player who has played at least one game and has won all of them? What would you do about such a player in practice?
     5. Do you believe the model? Find results of three players that speak against it.
   good:
     - "The condition of the third part is stated for pictures with any number of players, and at least one direction is proved."
@@ -23,10 +23,10 @@
   question: |-
     For a law on finitely many real numbers $x$ with the weights $w(x) > 0$ let $A(\eta)$ be the logarithm of the sum of all $w(x)e^{\eta x}$.
 
-    1. Let $x$ and $y$ be independent, with the weights $w_1(x)$ and $w_2(y)$ and the same $\eta$. Give each total $z$ the sum of the products $w_1(x)w_2(y)$ over all $x + y = z$ as its weight. How does the function $A$ of the total come from the two others? Try the total of two dice with the same weights. And what happens to $A$ and to the law if all weights are doubled?
+    1. Let $x$ and $y$ be independent, with the weights $w_1(x)$ and $w_2(y)$ and the same $\eta$. Give each total $z$ the sum of the products $w_1(x)w_2(y)$ over all $x + y = z$ as its weight. How does the function $A$ of the total come from the two others? Try the total of two dice with the same weights. And what happens to $A$ and to the law of the total if the weights of the total are doubled? What if instead $w_1$ and $w_2$ are both doubled?
     2. Which functions $A$ can occur? Collect properties that every such $A$ has, and find a convex function that is no $A$.
-    3. The best parameter for the average $\bar x$ is where $\eta\bar x - A(\eta)$ is greatest. For a coin with the values $0$ and $1$ and both weights $1$, let $u$ run from $0$ to $1$, and draw the supremum of $\eta u - A(\eta)$ over all real $\eta$ as a function of $u$. For which $u$ is it a greatest value? What happens if the data are one single toss? Where have you seen this curve before?
-    4. In physics the numbers $x$ can be the energies of a system that exchanges heat with its surroundings. Then $-\eta = \frac{1}{k_BT}$ with the temperature $T$ and Boltzmann's constant $k_B$, or $\frac1T$ if one measures the temperature in units of energy. Translate the theorem on slope and curvature into this language. What does it mean that a curvature cannot be negative?
+    3. For independent observations with this law and the average $\bar x$, a parameter $\eta$ is best if $\eta\bar x - A(\eta)$ is greatest there. There need not be such a parameter. For a coin with the values $0$ and $1$ and both weights $1$, let $u$ run from $0$ to $1$, and draw the supremum of $\eta u - A(\eta)$ over all real $\eta$ as a function of $u$. For which $u$ is it a greatest value? What happens if the data are one single toss? Where have you seen this curve before?
+    4. In physics the numbers $x$ can be the energies of a system in equilibrium with a large heat bath of the temperature $T > 0$. In the canonical model its law is the one above with fixed energies, fixed weights and $-\eta = \frac{1}{k_BT}$, where $k_B$ is Boltzmann's constant. Translate the theorem on slope and curvature into this language. What does it mean that a curvature cannot be negative?
   good:
     - "The second part contains a proof that a certain convex function does not occur, and not only the feeling that it does not."
     - "In the third part the link to entropy is made with a formula."

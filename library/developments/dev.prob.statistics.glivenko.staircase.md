@@ -112,7 +112,7 @@ $$\frac{\sqrt{nI}}{nI} = \frac{1}{\sqrt{nI}} .$$
 [^line]: ![line]
   Three samples of the same size. The lines have almost the same slope, and their heights at $\theta_0$ differ. The zeros scatter around $\theta_0$.
 
-:::atom prob.evidence.likelihood-limit | The error of the maximum likelihood estimator
+:::atom prob.evidence.likelihood-limit | The error of a root of the likelihood equation
 Let the observations be independent with the law of the parameter $\theta_0$. Let the densities be positive on the same set for all parameters of an open interval, with logarithms that have three continuous derivatives for $\theta$. Suppose that at the true $\theta_0$ the first derivative has the mean $0$ and the variance $I$ with $0 < I < \infty$, that the second one has the mean $-I$, and that near $\theta_0$ the third one is bounded by a function of the observation with a finite mean. Let $\hat\theta_n$ be calculated from the observations. Suppose that $U_n(\hat\theta_n) = 0$ with a chance that tends to $1$, and that for every $\eta > 0$ the chance of $|\hat\theta_n - \theta_0| < \eta$ tends to $1$. Then the law of $\sqrt n\,(\hat\theta_n - \theta_0)$ tends to the normal law with the mean $0$ and the variance $\frac1I$.
 :::
 

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "when-approximate-root-become-root" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.padic.hensel.what-will-last/checks/
 mathematics: dev.nt.padic.hensel.what-will-last/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.padic.ultrametric, capability: apply}
   - {atom: nt.padic.expansion, capability: apply}
@@ -43,11 +44,18 @@ So the roots come in pairs that differ only in the newest digit. One step later 
 
 This also proves something. If one always follows the root that lives, all digits but the newest one stay as they are. So the digits settle, and in the end there is a $2$-adic number whose square is $17$. Our list of approximate roots was full of false ones, and still there is a true one behind it. And your guess? The equation modulo $64$ cannot know that $9$ and $55$ will be lost. We would like to know at least this, without following the shoots for ever: is there a true root nearby?
 
+::live nt-digits/square-roots show=shoots
+
 ## Small is not enough
 
 How good is an approximate root $a$ of a polynomial $f$? We measure its value $f(a)$ with [the size at $p$](/read/dev.nt.places.approximation.who-pays). If $p^n$ divides $f(a)$, then $|f(a)|_p \le p^{-n}$. One might hope that a small value is enough.
 
 It is not. Take $x^2 = 3$ and $p = 3$. Here $0$ is a root modulo $3$. But a $3$-adic number whose square is $3$ would have a size whose square is $\frac13$, and sizes are powers of $3$ with *integers* as exponents. For $x^2 = 5$ and $p = 2$ even $1$ is a root modulo $4$. But a $2$-adic number whose square is $5$ would have the size $1$, so it would be an odd $2$-adic integer. The square of every odd $2$-adic integer leaves the remainder $1$ modulo $8$, and $5$ does not.
+
+:::aloud
+$|f(a)|_p$ | the size of f of a at p
+$f'(a)$ | f prime of a, or: the slope at a
+:::
 
 What is the reason in both cases? Look at the first steps of the expansion that [we know from Newton's method](/read/dev.ana.deriv.newton.what-was-dropped):
 $$f(a + h) = f(a) + f'(a)\,h + c\,h^2 .$$
@@ -114,6 +122,8 @@ The distance is $\left|\frac{-16}2\right|_2 = \frac18$. So the root is $1 + 8 + 
 :::
 
 So none of the shoots was the beginning of nothing. A root modulo $2^n$ has a value of the size $2^{-n}$ at most, and the slope has the size $\frac12$. So for $n \ge 3$ there is a true root whose distance is at most $2^{-(n-1)}$, and only the digit that counts $2^{n-1}$ can be wrong. The wrong turn in our story was to take *all* digits of an approximate root seriously. The theorem says how many one may trust.
+
+::live nt-digits/square-roots show=start
 
 ::drills trust
 

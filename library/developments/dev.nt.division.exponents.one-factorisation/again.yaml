@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Splitting comes to an end
+  ask: 'Two things have to be shown about factorisation into primes. Which is the easy one, and why does it hold in the small world too?'
+  say: 'That every number from $2$ on is a product of primes. The least divisor greater than $1$ is prime, one splits it off, and the rest becomes
+    smaller, so this ends. In the small world too the parts are smaller than the whole. That there is only one product is the other half, and
+    there it fails.'
+- part: 'First reason: a prime cannot be shared out'
+  ask: 'Which property of a prime makes factorisation unique, and where does it come from?'
+  say: 'If a prime divides a product, it divides one of the factors. It comes from $px + ay = 1$ for a prime $p$ that does not divide $a$: multiply
+    by $b$. In every world of positive integers that contains $1$ and all products of its members, this property of the unsplittable members and
+    unique splitting say the same.'
+- part: 'Second reason: subtract'
+  ask: 'Take the least number with two factorisations. How does one get a smaller one from it?'
+  say: 'Let $n = p_1 \cdots p_k = q_1 \cdots q_l$ with $p_1 < q_1$ and no common prime. Subtract $p_1q_2 \cdots q_l$. What is left is positive,
+    a multiple of $p_1$, and equal to $(q_1 - p_1)q_2 \cdots q_l$. It has one factorisation, so $p_1$ divides $q_1 - p_1$ and then $q_1$, which
+    cannot be.'
+- part: What each of them uses
+  ask: 'Why run the proof of a true theorem in a world where the theorem is false? And what does it mean if a proof stops?'
+  say: 'There the proof has to stop somewhere, and the line where it stops shows what it needs: integers with $px + ay = 1$, or differences. But
+    that a proof stops does not make the theorem false. Among the odd positive integers one cannot subtract, and factorisation is unique.'
+- part: A number is a list
+  ask: 'What do the exponents of its primes tell about products, divisors and sums?'
+  say: 'For positive integers: in a product they are added, $m$ divides $n$ exactly if no exponent of $m$ is larger, and the greatest common divisor
+    has the smaller one of two. About a sum they know less. If $v_p(m) < v_p(n)$, then $v_p(m + n) = v_p(m)$, and if both are equal it can be
+    larger.'
+- part: Roots
+  ask: 'Why is the root of a positive integer either an integer or not a fraction at all?'
+  say: 'All exponents of the square of a positive fraction are even. If $n = r^2$ is an integer, then $2v_p(r) = v_p(n) \ge 0$ for each prime
+    $p$. So no exponent of $r$ is negative, and $r$ is an integer.'

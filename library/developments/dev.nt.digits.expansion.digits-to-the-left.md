@@ -5,6 +5,7 @@ status: draft
 commission: the reading "digits-to-the-left" of the inquiry "approximations" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.digits.expansion.digits-to-the-left/checks/
 mathematics: dev.nt.digits.expansion.digits-to-the-left/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -55,6 +56,11 @@ We call $r_n$ the remainder of $x$ modulo $g^n$. Sums and products are formed re
 
 The second condition says that the remainders fit together: whoever knows the last $n + 1$ digits knows the last $n$. The usual laws for sums and products hold because they hold for remainders. Sums and products fit together again, because numbers that are congruent modulo $g^{n+1}$ are congruent modulo $g^n$. And every integer $c$ is among these numbers, as the system of its own remainders. Different integers give different systems, because their difference is not divisible by every $g^n$.
 
+:::aloud
+$\ldots 66667$ | six repeating to the left, and seven at the end
+$r_{n+1} \equiv r_n \pmod{g^n}$ | r n plus one is congruent to r n modulo g to the n
+:::
+
 :::atom nt.digits.expansion | Digits without an end on the left
 Let $g \ge 2$. Every $g$-adic integer has exactly one sequence of digits $a_0, a_1, a_2, \dots$ from $0$ to $g - 1$ with
 
@@ -78,6 +84,8 @@ No minus sign is needed. [Your computer writes negative numbers](/read/dev.ana.n
 :::
 
 A good picture is [a tree][^tree]. At the root nothing is known about $x$. At each step to the right one chooses one more digit, and there are $g$ branches. A finite path is a remainder. A path without end is a $g$-adic integer.
+
+::live nt-digits/to-the-left
 
 [^tree]: ![tree]
   The tree for $g = 3$ up to three digits, with the branches $0, 1, 2$ from top to bottom. The two paths through dark points belong to $\ldots 012$ and $\ldots 112$. They have the last two digits in common and then part.
@@ -201,6 +209,8 @@ as remainders, written in base ten as usual, and $x = \ldots 16213$ with the dig
 The second solution has the last digit $4$. It is $-x = \ldots 50454$. There is no third one. And there is no $7$-adic integer with the square $3$, because $3$ is not even a square modulo $7$.
 
 The same works for every polynomial $f$ with integer coefficients, if $f(r)$ is divisible by $p$ and the derivative $f'(r)$ is not. One says that $r$ is a *simple* root modulo $p$. This is [a theorem on the roots modulo $p$](/read/dev.ana.deriv.newton.what-was-dropped), and on that page the numbers $3$, $10$ and $2166$ appear in a much faster way. Without this condition it can fail: $x^2 = 3$ has a solution modulo $2$, but none modulo $4$.
+
+::live nt-digits/square-roots
 
 ::drills root
 

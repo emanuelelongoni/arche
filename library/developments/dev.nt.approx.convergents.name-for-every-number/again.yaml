@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A rectangle that never ends
+  ask: 'Cut squares from a rectangle of $\sqrt2$ by $1$. What does one see, and what does it prove?'
+  say: 'After the first square the strip has the ratio $\sqrt2 + 1$, and after two more squares the same shape is there again. So the cutting
+    never ends. For a fraction it ends, because it is Euclid''s algorithm. So $\sqrt2$ is not a fraction.'
+- part: How close?
+  ask: 'Why is it wise to stop just before a large digit?'
+  say: 'The error is known exactly, because the rest $\alpha_{k+1}$ is all that was thrown away. For irrational $\alpha$ it is less than $\frac{1}{a_{k+1}q_k^2}$
+    and more than $\frac{1}{(a_{k+1} + 2)q_k^2}$. So the next digit decides.'
+- part: Is every list a name?
+  ask: 'Somebody invents digits $a_0, a_1, a_2, \dots$ without end. Why is there a number with these digits, and why is it irrational?'
+  say: 'For integers with $a_k \ge 1$ from $k = 1$ on, the intervals between neighbouring convergents lie one inside the other, and their lengths
+    tend to $0$. They have one common point $\alpha$. And $0 < |q_k\alpha - p_k| < \frac{1}{q_{k+1}}$ becomes as small as one likes, which is
+    impossible for a fraction.'
+- part: Nobody does better
+  ask: 'In which sense is a convergent best, and why does the proof look at two arrows in a grid?'
+  say: 'For irrational $\alpha$ no $q$ with $1 \le q < q_{k+1}$ makes $|q\alpha - p|$ smaller than $|q_k\alpha - p_k|$. Two neighbouring convergents
+    are arrows that reach every point of the grid and end on different sides of the line. So in a point with $q < q_{k+1}$ their distances add
+    up. For $\left|\alpha - \frac pq\right|$ other fractions can win.'
+- part: Which number is larger?
+  ask: 'Two irrational numbers have the same digits up to a place. How does one see which is larger, and why is it not as with decimal digits?'
+  say: 'At an even place the number with the larger digit is larger, at an odd place it is smaller. Each fraction bar turns the order round, because
+    $\frac1x$ becomes smaller when $x > 0$ becomes larger.'
+- part: One equation behind it all
+  ask: 'One equation is used for the error, for the intervals and for the grid. Which one, and what does it say in each place?'
+  say: '$p_kq_{k-1} - p_{k-1}q_k = \pm1$. Divided by $q_kq_{k-1}$ it is the distance of two neighbouring convergents. As a determinant it says
+    that two arrows reach every point of the grid.'

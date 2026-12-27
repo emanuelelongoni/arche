@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Calculate as in school
+  ask: 'What exactly is a number with digits that go on to the left for ever?'
+  say: 'It is the system of its remainders $r_n$ modulo $g^n$, which have to fit together: $r_{n+1} \equiv r_n$ modulo $g^n$. One calculates with
+    each remainder. This works because the last $n$ digits of a sum or product depend only on the last $n$ digits of the two numbers.'
+- part: A number that is its own square
+  ask: 'In base ten there is a number other than $0$ and $1$ with $e^2 = e$. Where does it come from, and what does it destroy?'
+  say: 'From the Chinese remainder theorem: for each $n$ exactly one remainder modulo $10^n$ is $1$ modulo $2^n$ and $0$ modulo $5^n$, and these
+    fit together. So $e(e - 1) = 0$ although no factor is $0$. A $10$-adic integer is a pair of a $2$-adic and a $5$-adic one, and $e$ is $(1,
+    0)$.'
+- part: A prime number as base
+  ask: 'Why can one divide so well if the base is a prime $p$?'
+  say: 'If the last digit is not $0$, every remainder $r_n$ with $n \ge 1$ has exactly one inverse modulo $p^n$, and because there is only one,
+    the inverses fit together. Every $x \ne 0$ is $p^v$ times such a unit. So a product of numbers other than $0$ is not $0$.'
+- part: What is small here?
+  ask: 'When are two $p$-adic integers close, and what is simpler than with real numbers?'
+  say: 'When many of their last digits agree: $|x| = p^{-v}$ if $x \ne 0$ ends in exactly $v$ zeros. A sum is never larger than the larger of
+    its two terms, so small errors do not add up. In every triangle the two longest sides are equal, and every point of a ball is a centre.'
+- part: An equation that the fractions cannot solve
+  ask: 'How does one find a number with the square $2$ in base seven, and why is there no choice after the first digit?'
+  say: 'Solve it modulo $7$, then modulo $49$, and so on. If $r^2 \equiv 2$ modulo $7^n$, the next digit $t$ satisfies a linear congruence with
+    the factor $2r$, and $7$ does not divide $2r$. So exactly one digit fits. For a root that is not simple this can fail.'
+- part: Two ways to fill the holes
+  ask: 'How can the same fractions have different holes?'
+  say: 'Because a hole depends on what is called close. The fractions $1, \frac32, \frac75, \dots$ run into a hole for the usual distance, the
+    integers $3, 10, 108, \dots$ into one for the size at $7$. To fill the holes for the usual distance gives the real numbers, for the size at
+    a prime $p$ the field $\mathbb Q_p$.'

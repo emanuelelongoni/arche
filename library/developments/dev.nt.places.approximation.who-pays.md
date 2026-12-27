@@ -5,6 +5,7 @@ status: draft
 commission: the reading "what-p-adic-number" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.places.approximation.who-pays/checks/
 mathematics: dev.nt.places.approximation.who-pays/mathematics.yaml
+raised: 2026-12-27
 assumes:
   - {atom: nt.digits.units, capability: apply}
   - {atom: nt.padic.ultrametric, capability: apply}
@@ -28,6 +29,11 @@ This is the *size of $x$ at $p$*. For integers it is the size that we know from 
 
 :::note
 *The sign $\infty$.* It is only a name for the usual size, next to the names $2, 3, 5, \dots$ of the others. Nothing here is infinite. The primes and the sign $\infty$ are called *places*.
+:::
+
+:::aloud
+$|x|_p$ | the size of x at p
+$|x|_\infty$ | the usual size of x, or: the size of x at infinity
 :::
 
 What do all these sizes have in common, so that we may call them by one name?
@@ -60,6 +66,8 @@ For $n = 6$ all three wishes are fulfilled, and $1 - x$ is less than $\frac1{100
 [Fractions with smaller numbers][^small] do it too. But the trick works always. It needs only a number $c > 0$ whose size is larger than $1$ where $x$ is to be close to $1$, and less than $1$ where $x$ is to be close to $0$.
 
 If finitely many places are given, it is easy to find a number that is large at one of them and small at the others. For $\infty$ take twice the product of the given primes. For a prime $p$ take the product of the other given primes, divided by a high power of $p$.
+
+::live nt-places/lever
 
 [^small]: For example $\frac{32768}{32793}$. The numerator is $2^{15}$, and the denominator is greater by $25$. So the distance from $1$ is $\frac{25}{32793}$.
 
@@ -99,6 +107,8 @@ $$|x|_\infty \cdot \prod_p |x|_p = 1 .$$
 :::
 
 So the modest wish cannot be fulfilled. If a fraction other than $0$ is small at some place, it is [large at another][^balance]. When we asked for two sizes, the primes $5$ and $41$ paid, and nobody had asked them.
+
+::live nt-places/balance
 
 [^balance]: ![balance]
   The sizes of $\frac{1024}{1025}$. The bars show their logarithms. What goes down at $2$ comes up at $5$ and at $41$. At $\infty$ the bar is too short to be seen.

@@ -5,6 +5,7 @@ status: draft
 commission: the reading "why-one-factorisation" of the inquiry "division" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.division.exponents.one-factorisation/checks/
 mathematics: dev.nt.division.exponents.one-factorisation/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -28,6 +29,8 @@ What do the ordinary numbers have that the numbers $1, 5, 9, 13, \dots$ do not h
 :::
 
 ::drills worlds
+
+::live nt-division/small-world
 
 ## Splitting comes to an end
 
@@ -114,6 +117,8 @@ The second proof subtracts. The difference of two numbers with the remainder $1$
 
 That a proof stops does not yet mean that the theorem is false. In the world of all odd positive integers one cannot subtract either, for the difference of two odd numbers is even. But factorisation is unique there, because it is the ordinary one. A proof that stops shows only what it needs.
 
+::live nt-division/small-world show=many
+
 ::proofs two-reasons
 
 The [two reasons][^descent] go different ways. The first finds a statement about *one* prime and *one* product, and it can be taken to other systems of numbers in which one can divide with a small remainder. There are many, and the polynomials in one variable with rational coefficients are one of them. The second is shorter, but it needs the order of the positive integers: for a least number, and for $p_1 < q_1$.
@@ -139,6 +144,11 @@ Let $p$ be a prime and $n \ne 0$ an integer. The *exponent* of $p$ in $n$, writt
 :::
 
 For positive $n$ this is the number of times that $p$ occurs among the primes of $n$. It occurs at least $e$ times if $p^e$ divides $n$, because $p^e$ times the primes of the quotient is the only factorisation.
+
+:::aloud
+$v_p(n)$ | v p of n, or: the exponent of p in n
+$p^e$ | p to the e
+:::
 
 So $360 = 2^3 \cdot 3^2 \cdot 5$ has $v_2 = 3$, $v_3 = 2$, $v_5 = 1$, and all other exponents are $0$. The list of its exponents says everything about a positive number, and questions about multiplying become questions about adding and comparing.
 

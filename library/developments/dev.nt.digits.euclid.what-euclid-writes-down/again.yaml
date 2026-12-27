@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: From the numbers back to the shape
+  ask: 'Somebody tells you only how many squares of each size were cut from a rectangle. How do you find its shape?'
+  say: 'Begin at the end. The last strip has the last number as its ratio. Each strip before it has its own number of squares, plus one divided
+    by the ratio of the next strip. So the shape is a continued fraction, and the lengths cannot be found.'
+- part: How many names has a number?
+  ask: 'Why does a fraction have exactly two finite continued fractions, and an irrational number none?'
+  say: 'If the last digit is at least $2$, or there is only one digit, then all digits are forced: each is the integer part of what is left. The
+    other name replaces the last digit $c$ by $c - 1, 1$. And with integers, sums and turning upside down one never leaves the fractions.'
+- part: Beginning at the front
+  ask: 'How can one evaluate a continued fraction from the first digit on, without knowing where it ends?'
+  say: 'One digit $a$ is the matrix with the rows $a, 1$ and $1, 0$. In a product the brackets do not matter, so one may multiply from the left.
+    This gives $p_k = a_kp_{k-1} + p_{k-2}$, the same rule for $q_k$, and $p_nq_{n-1} - p_{n-1}q_n = (-1)^{n+1}$, for digits that are integers
+    and at least $1$ after the first.'
+- part: The last but one
+  ask: 'What does the fraction without the last digit know about the greatest common divisor of $a$ and $b$?'
+  say: 'It gives integers $x$ and $y$ with $ax + by = \gcd(a, b)$, up to the sign, because $p_nq_{n-1} - p_{n-1}q_n = \pm1$ and $a$ and $b$ are
+    $\gcd(a, b)$ times $p_n$ and $q_n$. The second name of the fraction gives the other sign.'
+- part: Backwards
+  ask: 'Read the digits from the other end. What stays the same, and what are the two reasons?'
+  say: 'If all digits are at least $1$, the numerator stays the same. The matrices are symmetric, so reflecting their product reverses the order.
+    Or the numerator counts the ways to cover a strip with coloured squares and with dominoes, and one can turn the strip round.'

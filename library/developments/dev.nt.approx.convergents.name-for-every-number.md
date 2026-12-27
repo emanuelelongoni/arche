@@ -5,6 +5,7 @@ status: draft
 commission: the reading "name-for-every-number" of the inquiry "approximations" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.approx.convergents.name-for-every-number/checks/
 mathematics: dev.nt.approx.convergents.name-for-every-number/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -54,6 +55,11 @@ Let $\dfrac{p_k}{q_k} = [a_0; a_1, \dots, a_k]$ in lowest terms, with $q_k \ge 1
 :::
 
 The numbers $p_k$ and $q_k$ come from the digits by [the rule that we know][^rule]. The number $\alpha_k$ is what remains to be treated after $k$ steps. We call it the *rest*. If $\alpha$ has the digits $a_0, a_1, a_2, \dots$, we write $\alpha = [a_0; a_1, a_2, \dots]$.
+
+:::aloud
+$\alpha_{k+1}$ | alpha k plus one, or: the rest after k plus one steps
+$\frac{p_k}{q_k}$ | p k over q k, or: the convergent number k
+:::
 
 [^newton]: Whoever [looks for the side of a square of area $2$](/read/dev.ana.deriv.newton.what-was-dropped) by correcting a guess goes from $1$ to $\frac32$, $\frac{17}{12}$ and $\frac{577}{408}$. The last one is a convergent as well, namely $\frac{p_7}{q_7}$.
 
@@ -113,6 +119,8 @@ The digit $15$ stands after $\frac{22}7$. So $\frac{22}7$ is a good place to sto
 :::
 
 Does the digit $292$ itself have a reason? None is known. Nobody has found a pattern in the digits of $\pi$, and nobody knows whether there is a largest one.
+
+::live nt-approx/own-number
 
 ::drills error
 
@@ -185,6 +193,8 @@ We have $|7\pi - 22| = 0.0088\dots$ and $|99\pi - 311| = 0.0176\dots$ So here $\
 There are *two meanings of "best"*. In the first one a large denominator has to pay for itself. If only the distance counts, other fractions can win too.
 :::
 
+::live nt-approx/own-number show=best
+
 ::drills closest
 
 ## Which number is larger?
@@ -204,6 +214,8 @@ If $k$ is even, then $\alpha < \beta$ if and only if $a_k < b_k$. If $k$ is odd,
 :::
 
 Such a place exists, because different numbers have different names. As long as the digits agree, $\alpha_j = a_j + \frac{1}{\alpha_{j+1}}$ and $\beta_j = a_j + \frac1{\beta_{j+1}}$, so the order of the rests [turns round][^order] with each step. At the place $k$ the rest with the larger integer part is larger.
+
+::live nt-approx/own-digits
 
 [^order]: ![order]
   The numbers from $1$ to $3$ by their first digit. Below, those that begin with $1$ by their second digit, and those that begin with $1, 2$ by their third. Each line has its own scale. The directions alternate.

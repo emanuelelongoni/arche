@@ -1,0 +1,128 @@
+.art .cut rect {
+  fill: color-mix(in srgb, var(--moss) 34%, var(--air-2));
+  stroke: var(--field);
+  stroke-width: 1.6;
+}
+.art .cut rect[data-at="1"] {
+  fill: var(--air-2);
+}
+.nt-books {
+  display: inline-grid;
+  gap: 1px 20px;
+  text-align: right;
+  font-feature-settings: "tnum", "lnum";
+}
+.nt-books > * {
+  padding: 2px 6px;
+}
+.nt-books [data-head] {
+  color: var(--ink-3);
+}
+.nt-books [data-on] {
+  background: var(--moss-soft);
+  border-radius: 4px;
+}
+.page .plate .nt-scroll {
+  overflow-x: auto;
+}
+.nt-cells {
+  display: flex;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 14px;
+}
+.nt-cells button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  font-feature-settings: "lnum";
+  color: var(--ink);
+  background: color-mix(in srgb, var(--moss) 34%, var(--air-2));
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.nt-cells button[data-on="no"] {
+  color: var(--ink-3);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.nt-cells button[aria-pressed="true"] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+.nt-cells button[data-pair] {
+  outline: 2.5px dashed var(--other);
+  outline-offset: 1px;
+}
+.art .nt-arrow {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+}
+.art .nt-arrow[data-on] {
+  stroke: var(--canopy);
+  stroke-width: 3.2;
+}
+.art .nt-tap {
+  cursor: pointer;
+}
+.art .nt-tap:focus {
+  outline: none;
+}
+.art .nt-tap:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .nt-goal {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.nt-table {
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+}
+.nt-table > * {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 44px;
+  font-feature-settings: "lnum";
+}
+.nt-table b {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.nt-table button {
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.nt-table button[data-on="none"] {
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(74, 98, 83, 0.16) 6px 7px);
+}
+.nt-table button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+/* What changes keeps its height, where words and drawing stand side by side. */
+.nt-keep {
+  min-height: var(--keep);
+}
+@media (max-width: 720px) {
+  .nt-keep {
+    min-height: 0;
+  }
+}

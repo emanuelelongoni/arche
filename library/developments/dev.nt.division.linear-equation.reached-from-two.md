@@ -5,6 +5,7 @@ status: draft
 commission: the reading "reached-from-two" of the inquiry "division" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.division.linear-equation.reached-from-two/checks/
 mathematics: dev.nt.division.linear-equation.reached-from-two/mathematics.yaml
+raised: 2026-12-27
 assumes: []
 ---
 
@@ -74,9 +75,15 @@ Let $a \ge 0$ and $b \ge 1$ be integers. Divide $a$ by $b$, then $b$ by the rema
 So $d$ is the greatest common divisor of $a$ and $b$, written $\gcd(a, b)$, and there are integers $x$ and $y$ with $ax + by = \gcd(a, b)$.
 :::
 
+:::aloud
+$\gcd(a, b)$ | the greatest common divisor of a and b, or: g c d of a and b
+:::
+
 The divisions must come to an end, because the remainders are whole numbers that become smaller each time and never fall below $0$. Changing the sign of $a$ or of $b$, or exchanging the two, changes neither of the two sets. So for all integers $a$ and $b$, not both $0$, there is such a number $d$. For $a = b = 0$ every integer is a common divisor, and there is no greatest. But the two statements hold with $d = 0$, and so one puts $\gcd(0, 0) = 0$.
 
 Nobody had to factorise anything. We found what $1071$ and $462$ have in common without knowing a single prime factor of either.
+
+::live nt-division/own-pair
 
 :::pause yes
 Somebody hands you a positive number $t$ and does not say how it was found. You check that $t$ divides $a$ and $b$, and that $t = ax + by$ for certain integers $x$ and $y$. Is this enough to know that $t$ is the greatest common divisor?
@@ -163,6 +170,8 @@ The midpoint is $(\tfrac72, -\tfrac12)$. It lies on the line, but not on the gri
 
 ::drills solutions
 
+::live nt-division/own-pair show=books
+
 ## Without change
 
 Now back to the coins, and to the condition that we dropped: $x$ and $y$ must not be negative. Write the numbers $3x + 5y$ into [a table][^table], but only for $x$ from $0$ to $4$. The integer $y$ may be anything.
@@ -195,6 +204,8 @@ cannot be paid.
 :::
 
 For $97$ and $101$ the sum of two partners is $9797 - 198 = 9599$. So this is the largest amount that cannot be paid. The $9600$ amounts from $0$ to $9599$ form $4800$ pairs, and $4800$ amounts cannot be paid. We have counted them without a list.
+
+::live nt-division/coins
 
 :::recall guess
 This was your guess. If it was far too small, you are in good company.

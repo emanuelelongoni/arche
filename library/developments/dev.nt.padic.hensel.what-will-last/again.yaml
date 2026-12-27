@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Shoots that die
+  ask: 'Modulo $2^n$ the equation $x^2 = 17$ has four roots, and two of them die in the next step. Why do they come in pairs, and why is there
+    a true root all the same?'
+  say: 'For $n \ge 3$ the equation modulo $2^n$ does not see the newest digit, because the slope $2r$ brings one more factor $2$. One step later
+    exactly one of the two is still a root. If one always follows the one that lives, all digits but the newest stay, and they form a $2$-adic
+    number with the square $17$.'
+- part: Small is not enough
+  ask: 'Why is a small value $f(a)$ no proof that there is a root near $a$?'
+  say: 'Because a change of $a$ changes the value only after it has been multiplied by the slope. If $p$ divides the slope $f''(a)$, a digit is
+    seen late. For $x^2 = 5$ and $p = 2$ the start $1$ is a root modulo $4$, and there is no root at all.'
+- part: Newton does not run away
+  ask: 'What must be small compared with what, so that Newton''s method leads to a root? Why does no step spoil the ones before?'
+  say: 'If $f$ has $p$-adic integers as coefficients and $a$ is one, then $|f(a)|_p < |f''(a)|_p^2$ is enough. Then the slope keeps its size at
+    each step, and the values become small very fast. A sum of small steps is not larger than the largest one, so the points stay near and converge.'
+- part: What did the dead shoots know?
+  ask: 'The root $1$ of $x^2 = 17$ modulo $16$ dies modulo $32$, and still there is a root near $1$. What was wrong?'
+  say: 'Only its newest digit. The distance of the true root is $\left|\frac{f(a)}{f''(a)}\right|_p$, here $\frac18$. So the last three digits
+    of $1$ are right, and the fourth is not. The theorem says how many digits of an approximate root one may trust.'
+- part: Which numbers are squares?
+  ask: 'How can one see from finitely many digits whether a $p$-adic number is a square?'
+  say: 'Write it as $p^nu$ with a unit $u$. The exponent $n$ has to be even. For odd $p$ the last digit of $u$ has to be a square modulo $p$,
+    and for $p = 2$ the unit has to be $1$ modulo $8$. That this is enough is Hensel''s lemma.'
+- part: Solutions other than zero
+  ask: 'An equation has integer coefficients, and all its terms have the same degree. What do solutions modulo the powers of $p$ have to do with
+    a solution in $\mathbb Q_p$?'
+  say: 'There is a solution other than zero in $\mathbb Q_p$ exactly if for every $n \ge 1$ there is one modulo $p^n$ in integers that are not
+    all divisible by $p$. So one power without such a solution is enough to say no.'

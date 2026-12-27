@@ -221,4 +221,67 @@ lemma bijective : Function.Bijective action := by
   have := Nat.mul_le_mul_left (Nat.card action.range) (show 2 ≤ action.range.index by omega)
   omega
 
+abbrev f : J →* Perm L := (moeb F).comp J.subtype
+
+lemma f_inj : Function.Injective f :=
+  moeb_injective.comp Subtype.val_injective
+
+lemma square : d^2 = r 0 := by decide +kernel
+
+lemma atZero : ∀ w ∈ V 0, w ∈ f.range := by
+  have dj : D^2 ∈ J := by
+    rw [J,← δ_ker,MonoidHom.mem_ker,scale,δ_aff,QuotientGroup.eq_one_iff]
+    exact ⟨two,rfl⟩
+  have a : r 0 ∈ f.range := ⟨⟨_,dj⟩,by change moeb F (D^2) = _; rw [map_pow,dAct,square]⟩
+  have b : t ∈ f.range := ⟨⟨T,flip_mem⟩,tAct⟩
+  have c : s 0 ∈ f.range := (show r 0 * t = s 0 by decide +kernel) ▸ mul_mem a b
+  intro w hw
+  simp only [V,Finset.mem_insert,Finset.mem_singleton] at hw
+  rcases hw with rfl|rfl|rfl|rfl
+  exacts [one_mem _,a,c,mul_mem a c]
+
+lemma closed : (∀ a ∈ V 0, ∀ b ∈ V 0, a*b ∈ V 0) ∧
+    (∀ a ∈ V 0, a⁻¹ ∈ V 0) := by
+  constructor
+  · intro a ha b hb
+    simp only [V,Finset.mem_insert,Finset.mem_singleton] at ha hb
+    rcases ha with rfl|rfl|rfl|rfl <;> rcases hb with rfl|rfl|rfl|rfl <;> decide +kernel
+  intro a ha
+  simp only [V,Finset.mem_insert,Finset.mem_singleton] at ha
+  rcases ha with rfl|rfl|rfl|rfl <;> decide +kernel
+
+def base : Subgroup J where
+  carrier := {g | f g ∈ V 0}
+  one_mem' := by simp [V]
+  mul_mem' := by
+    intro a b ha hb
+    change f (a*b) ∈ V 0
+    rw [map_mul]
+    exact closed.1 _ ha _ hb
+  inv_mem' := by
+    intro a ha
+    change f a⁻¹ ∈ V 0
+    rw [map_inv]
+    exact closed.2 _ ha
+
+lemma size : Nat.card base = 4 := by
+  let e : base → ↥(V 0) := fun g => ⟨f g.val,g.property⟩
+  have bij : Function.Bijective e := by
+    refine ⟨fun _ _ h => Subtype.ext (f_inj (congrArg Subtype.val h)),?_⟩
+    rintro ⟨w,hw⟩
+    obtain ⟨g,rfl⟩ := atZero w hw
+    exact ⟨⟨g,hw⟩,rfl⟩
+  rw [Nat.card_congr (Equiv.ofBijective e bij),Nat.card_eq_fintype_card,Fintype.card_coe]
+  exact (tables.1 0).1
+
+def S : Sylow 2 J := Sylow.ofCard base (by
+  rw [size,psl.1]
+  have h := Nat.prime_two.pow_dvd_iff_le_factorization (n := 60) (k := 2) (by decide)
+  have h' := Nat.prime_two.pow_dvd_iff_le_factorization (n := 60) (k := 3) (by decide)
+  rw [show (60:ℕ).factorization 2 = 2 by
+    have := h.mp (by decide)
+    have := mt h'.mpr (by decide)
+    omega]
+  rfl)
+
 end Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Five

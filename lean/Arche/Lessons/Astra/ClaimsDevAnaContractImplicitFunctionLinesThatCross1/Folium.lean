@@ -49,7 +49,7 @@ theorem certificate :
   refine ⟨critical, by norm_num [F], by norm_num [F], fun t => by unfold F; constructor <;> ring,
     ha,hb,?_,?_⟩
   · have e : a*b = 2 := by
-      apply (pow_left_inj₀ (by positivity) (by positivity) (by decide : (3:ℕ) ≠ 0)).mp
+      refine (pow_left_inj₀ ?_ ?_ (by decide : (3:ℕ) ≠ 0)).mp ?_ <;> try positivity
       rw [mul_pow, ca, cb]
       norm_num
     unfold F
@@ -64,7 +64,7 @@ theorem certificate :
   · by_cases h : x = 0
     · rw [h] at eq
       have : y^3 = 0 := by simpa using eq
-      exact (pow_eq_zero this).le.trans hb.le
+      exact (eq_zero_of_pow_eq_zero this).le.trans hb.le
     by_cases g : y = 0
     · exact g.le.trans hb.le
     have p : 0 < 27*x^3*y^3 := by positivity
@@ -77,6 +77,6 @@ theorem certificate :
     have z : (2*x^3-y^3)^2 = 0 := by
       apply (mul_eq_zero.mp (show (2*x^3-y^3)^2 * (x^3+4*y^3) = 0 by
         rw [id]; simp [yy,cb])).resolve_right p.ne'
-    exact (pow_left_inj₀ hx ha.le (by decide : (3:ℕ) ≠ 0)).mp (by linarith [pow_eq_zero z, show y^3 = 4 by rw [yy,cb]])
+    exact (pow_left_inj₀ hx ha.le (by decide : (3:ℕ) ≠ 0)).mp (by linarith [eq_zero_of_pow_eq_zero z, show y^3 = 4 by rw [yy,cb]])
 
 end Arche.Lessons.Astra.ClaimsDevAnaContractImplicitFunctionLinesThatCross1.Folium

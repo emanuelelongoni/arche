@@ -111,7 +111,7 @@ private theorem factor {H K : Subgroup G} (ah : Admissible automorphism H)
         left_inv := inv f
         right_inv := inv f.symm }
     exact Subgroup.characteristic_iff_le_comap.mp hx a hz
-  exact ⟨s.1, cs, ((characteristically_simple (Factor H K)).1.out 0 2).mp cs⟩
+  exact ⟨s.1, cs, ((characteristically_simple (Factor H K)).1.out 1 3).mp cs⟩
 
 omit [Finite G] in
 private theorem matching (hS : CharSeries S) (hT : CharSeries T) :

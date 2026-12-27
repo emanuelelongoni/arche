@@ -42,8 +42,8 @@ lemma simple (m : MinimalNormal A) (d : IsDirectProduct A B) : IsSimpleGroup A :
   have nl' := normalInFactorLiftsByConjugation A B d.2.2.2
     (by rw [← mul_normal, d.2.2.1, coe_top]) L
   rcases m.2.2 _ nl' (map_subtype_le L) with e|e
-  · exact Or.inl (map_subtype_inj.mp (by rw [e, map_bot]))
-  · exact Or.inr (map_subtype_inj.mp (by rw [e, map_top, range_subtype]))
+  · exact Or.inl (map_subtype_inj.mp (by rw [e, Subgroup.map_bot]))
+  · exact Or.inr (map_subtype_inj.mp (by rw [e, Subgroup.map_top, range_subtype]))
 
 lemma unitProduct : ProductAt (⊥ : Subgroup G) :=
   ⟨0,fun _ => ⊥,⟨fun _ => by dsimp; infer_instance, by simp, by simp⟩,by simp [prefixJoin]⟩
